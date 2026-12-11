@@ -102,9 +102,12 @@
           <ul class="prayer-list" id="prayerList" style="margin-top:0.85rem;"></ul>
         </div>
 
-        <div class="prayer-footer">
-          <span data-i18n="tawkitSource">Kilde: Tawkit.net (Harstad)</span>
-          <a href="https://offline.tawkit.net/" target="_blank" rel="noopener">Tawkit Live ↗</a>
+        <div>
+          <button type="button" class="monthly-prayer-btn" onclick="openMonthlyPrayerModal()" data-i18n="monthlyBtn">📅 Månedsplan (Skriv ut / Last ned)</button>
+          <div class="prayer-footer" style="margin-top:0.65rem;">
+            <span data-i18n="tawkitSource">Kilde: Tawkit.net (Harstad)</span>
+            <a href="https://offline.tawkit.net/" target="_blank" rel="noopener">Tawkit Live ↗</a>
+          </div>
         </div>
       </div>
     </section>
@@ -299,12 +302,15 @@
       <button class="modal-close" onclick="closeModal('buildingModal')">✕</button>
       <h2 class="modal-title" data-i18n="buildingTitle">Vår moské – Apotekergården</h2>
       <p class="modal-sub" data-i18n="buildingSub"></p>
-      <div class="grid-2" style="margin-bottom:1rem;">
-        <img src="images/mosque-hall-1.jpg" alt="Moské" style="width:100%;height:190px;object-fit:cover;border-radius:10px;">
-        <img src="images/mosque-hall-2.jpg" alt="Moské" style="width:100%;height:190px;object-fit:cover;border-radius:10px;">
+      <div style="margin-bottom:1rem;">
+        <img src="images/mosque-exterior.jpg" alt="Apotekergården – Strandgata 19" style="width:100%;height:240px;object-fit:cover;border-radius:12px;margin-bottom:0.85rem;">
+        <div class="grid-2">
+          <img src="images/mosque-hall-1.jpg" alt="Bønnerom 1" style="width:100%;height:175px;object-fit:cover;border-radius:10px;">
+          <img src="images/mosque-hall-2.jpg" alt="Bønnerom 2" style="width:100%;height:175px;object-fit:cover;border-radius:10px;">
+        </div>
       </div>
       <div class="card">
-        <h3>Aktuell vedlikeholdsstatus: Takreparasjon & forsikring</h3>
+        <h3>Aktuell vedlikeholdsstatus: Takreparasjon og oppgradering av bygget</h3>
         <div class="progress-box">
           <div class="progress-meta"><span>Innsamlet: kr 85 000</span><span>Mål: kr 300 000 (28%)</span></div>
           <div class="progress-track"><div class="progress-fill" style="width:28%;"></div></div>
@@ -463,6 +469,49 @@
         <li><button class="footer-link-btn" style="color:var(--primary);" onclick="openModal('donateModal')">Støtt oss — Vipps & Frivillig Nødfond</button></li>
         <li><button class="footer-link-btn" style="color:var(--primary);" onclick="openModal('contactModal')">Kontakt (post@norkultursenter.no) & Nødhjelp</button></li>
       </ul>
+    </div>
+  </div>
+
+
+  <!-- 11. MONTHLY PRAYER TIMES MODAL (View + Print/PDF + Download CSV) -->
+  <div class="modal-backdrop" id="monthlyPrayerModal" onclick="if(event.target===this) closeModal('monthlyPrayerModal')">
+    <div class="modal-box" style="max-width:960px;">
+      <button class="modal-close" onclick="closeModal('monthlyPrayerModal')">✕</button>
+      <h2 class="modal-title" data-i18n="monthlyTitle">Månedlige bønnetider – Harstad</h2>
+      <p class="modal-sub" data-i18n="monthlySub"></p>
+
+      <div class="monthly-controls">
+        <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+          <select id="monthSelect" onchange="renderMonthlyPrayerTable()"></select>
+          <select id="yearSelect" onchange="renderMonthlyPrayerTable()">
+            <option value="2026" selected>2026</option>
+            <option value="2027">2027</option>
+          </select>
+        </div>
+        <div class="monthly-actions">
+          <button type="button" class="btn-primary" onclick="printMonthlyPrayers()" data-i18n="printBtn">🖨️ Skriv ut / Lagre PDF</button>
+          <button type="button" class="btn-outline" onclick="downloadMonthlyPrayersCSV()" data-i18n="downloadCsvBtn">⬇️ Last ned tabell (CSV)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="monthly-table">
+          <thead>
+            <tr>
+              <th data-i18n="colDay">Dag</th>
+              <th data-i18n="colDate">Dato</th>
+              <th data-i18n="fajr">Fajr</th>
+              <th data-i18n="sunriseLabel">Soloppgang</th>
+              <th data-i18n="dhuhr">Dhuhr</th>
+              <th data-i18n="asr">Asr</th>
+              <th data-i18n="maghrib">Maghrib</th>
+              <th data-i18n="isha">Isha</th>
+            </tr>
+          </thead>
+          <tbody id="monthlyPrayerBody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:0.8rem;color:var(--muted);">* Fredagsbønn (Jumuah) i Strandgata 19: kl. 12:30. Tidene er veiledende for Harstad (68.8°N) basert på Tawkit.net.</p>
     </div>
   </div>
 

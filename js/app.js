@@ -5,6 +5,26 @@ let currentNewsFilter = "all";
 
 const DEFAULT_SLIDES = [
   {
+    id: 0,
+    image: "images/mosque-exterior.jpg",
+    badge: { nb: "Apotekergården • Strandgata 19", en: "Apotekergården • Strandgata 19", ar: "مبنى المركز • Strandgata 19", ur: "مسجد کی عمارت • Strandgata 19" },
+    title: {
+      nb: "Nor Kultursenter Harstad – Et åpent samlingspunkt i sentrum",
+      en: "Nor Kultursenter Harstad – An Open Community Center in Town",
+      ar: "مركز نور الثقافي هارستاد – بيتنا الجامع في قلب المدينة",
+      ur: "نور کلچرل سینٹر ہارسٹاد – شہر کے مرکز میں ہمارا کمیونٹی سینٹر"
+    },
+    summary: {
+      nb: "Vårt historiske bygg i Strandgata 19 (1 291 m², gjeldfri eiendom) rommer bønnerom, undervisning og aktiviteter for hele familien.",
+      en: "Our historic building at Strandgata 19 (1,291 m², debt-free property) hosts prayers, education, and activities for the whole family.",
+      ar: "مبنانا التاريخي في Strandgata 19 (بمساحة 1,291 م²، خالٍ من القروض) يحتضن الصلوات والمدرسة والأنشطة لجميع أفراد العائلة.",
+      ur: "Strandgata 19 میں ہماری تاریخی عمارت (1,291 m²، قرض سے پاک) نماز، تعلیم اور خاندانی سرگرمیوں کا مرکز ہے۔"
+    },
+    actionText: { nb: "Se vår moské", en: "Explore Our Mosque", ar: "تعرّف على المبنى", ur: "عمارت دیکھیں" },
+    actionType: "modal",
+    actionTarget: "buildingModal"
+  },
+  {
     id: 1,
     image: "images/mosque-hall-1.jpg",
     badge: { nb: "Velkommen til moskeen", en: "Welcome to the Mosque", ar: "أهلاً بكم في المسجد", ur: "مسجد میں خوش آمدید" },
@@ -26,7 +46,8 @@ const DEFAULT_SLIDES = [
   },
   {
     id: 2,
-    image: "images/mosque-hall-2.jpg",
+    image: "images/activity-school.jpg",
+    fallback: "images/mosque-hall-2.jpg",
     badge: { nb: "Undervisning & Skole", en: "Education & School", ar: "الدروس والمدرسة", ur: "تعلیم اور اسکول" },
     title: {
       nb: "Koranskole, arabisk og gratis leksehjelp for barn og unge",
@@ -46,7 +67,8 @@ const DEFAULT_SLIDES = [
   },
   {
     id: 3,
-    image: "images/mosque-community.jpg",
+    image: "images/activity-family.jpg",
+    fallback: "images/mosque-community.jpg",
     badge: { nb: "Fellesskap & Samhold", en: "Community & Unity", ar: "الترابط المجتمعي", ur: "اتحاد اور بھائی چارہ" },
     title: {
       nb: "Månedlig familietreff og kaffetreff i moskeen",
@@ -89,7 +111,8 @@ const DEFAULT_NEWS = [
     id: 102,
     cat: "school",
     date: "2026-12-12",
-    image: "images/mosque-hall-3.jpg",
+    image: "images/activity-school.jpg",
+    fallback: "images/mosque-hall-3.jpg",
     title: {
       nb: "Koranskole & arabisk – lørdag og søndag",
       en: "Quran & Arabic School – Saturday & Sunday",
@@ -107,7 +130,8 @@ const DEFAULT_NEWS = [
     id: 103,
     cat: "women",
     date: "2026-12-13",
-    image: "images/mosque-hall-2.jpg",
+    image: "images/activity-women.jpg",
+    fallback: "images/mosque-hall-2.jpg",
     title: {
       nb: "Ukentlig undervisning og sosialt treff for kvinner",
       en: "Weekly Study Circle & Social Gathering for Women",
@@ -125,7 +149,8 @@ const DEFAULT_NEWS = [
     id: 104,
     cat: "youth",
     date: "2026-12-18",
-    image: "images/mosque-community.jpg",
+    image: "images/activity-youth.jpg",
+    fallback: "images/mosque-community.jpg",
     title: {
       nb: "Ungdomskveld, dialog og gratis leksehjelp",
       en: "Youth Evening, Dialogue & Free Homework Help",
@@ -143,7 +168,7 @@ const DEFAULT_NEWS = [
     id: 105,
     cat: "news",
     date: "2026-12-20",
-    image: "images/mosque-hall-1.jpg",
+    image: "images/mosque-exterior.jpg",
     title: {
       nb: "Dugnad og oppdatering om vedlikehold av taket",
       en: "Community Dugnad & Roof Maintenance Update",
@@ -161,7 +186,8 @@ const DEFAULT_NEWS = [
     id: 106,
     cat: "news",
     date: "2026-12-26",
-    image: "images/mosque-community.jpg",
+    image: "images/activity-family.jpg",
+    fallback: "images/mosque-community.jpg",
     title: {
       nb: "Månedlig familietreff med felles middag",
       en: "Monthly Family Gathering & Shared Dinner",
@@ -178,12 +204,12 @@ const DEFAULT_NEWS = [
 ];
 
 function getSlides() {
-  const saved = localStorage.getItem("nks_slides_v2");
+  const saved = localStorage.getItem("nks_slides_v3");
   return saved ? JSON.parse(saved) : DEFAULT_SLIDES;
 }
 
 function getNews() {
-  const saved = localStorage.getItem("nks_news_v2");
+  const saved = localStorage.getItem("nks_news_v3");
   return saved ? JSON.parse(saved) : DEFAULT_NEWS;
 }
 
@@ -206,6 +232,8 @@ function setLanguage(lang) {
   renderNews();
   renderPrayerTimes();
   renderBylaws();
+  populateMonthDropdown();
+  renderMonthlyPrayerTable();
 }
 
 function renderSlides() {
@@ -221,7 +249,7 @@ function renderSlides() {
 
     return `
       <div class="slide ${idx === currentSlide ? "active" : ""}">
-        <img src="${s.image}" alt="${s.title[currentLang] || s.title.nb}" class="slide-img">
+        <img src="${s.image}" onerror="this.onerror=null;this.src='${s.fallback || 'images/mosque-hall-1.jpg'}'" alt="${s.title[currentLang] || s.title.nb}" class="slide-img">
         <div class="slide-overlay">
           <span class="slide-badge">${s.badge[currentLang] || s.badge.nb}</span>
           <h2>${s.title[currentLang] || s.title.nb}</h2>
@@ -265,7 +293,7 @@ function renderNews() {
 
   grid.innerHTML = items.map(item => `
     <article class="news-card">
-      <img src="${item.image}" alt="${item.title[currentLang] || item.title.nb}" class="news-card-img">
+      <img src="${item.image}" onerror="this.onerror=null;this.src='${item.fallback || 'images/mosque-hall-1.jpg'}'" alt="${item.title[currentLang] || item.title.nb}" class="news-card-img">
       <div class="news-card-body">
         <div class="news-meta">
           <span>${item.cat.toUpperCase()}</span>
@@ -289,7 +317,7 @@ function filterNews(cat, btn) {
 function openNewsDetail(id) {
   const item = getNews().find(n => n.id === id);
   if (!item) return;
-  document.getElementById("detailImg").src = item.image;
+  const dImg = document.getElementById("detailImg"); dImg.onerror = function(){ this.onerror=null; this.src = item.fallback || "images/mosque-hall-1.jpg"; }; dImg.src = item.image;
   document.getElementById("detailTitle").textContent = item.title[currentLang] || item.title.nb;
   document.getElementById("detailDate").textContent = item.date;
   document.getElementById("detailBody").textContent = item.summary[currentLang] || item.summary.nb;
@@ -306,33 +334,81 @@ const HARSTAD_PRAYERS = [
   { key: "jumuah", time: "12:30" }
 ];
 
+function getHarstadNow() {
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Oslo",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false
+  }).formatToParts(now);
+  const h = Number(parts.find(p => p.type === "hour").value);
+  const m = Number(parts.find(p => p.type === "minute").value);
+  const s = Number(parts.find(p => p.type === "second").value);
+  return { now, h, m, s, totalSec: h * 3600 + m * 60 + s };
+}
+
+function formatCountdown(diffSec) {
+  const hrs = Math.floor(diffSec / 3600);
+  const mins = Math.floor((diffSec % 3600) / 60);
+  const secs = diffSec % 60;
+  return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
 function renderPrayerTimes() {
   const t = TRANSLATIONS[currentLang];
   const list = document.getElementById("prayerList");
   const dateEl = document.getElementById("todayDate");
   if (!list) return;
 
-  const now = new Date();
+  const { now, totalSec } = getHarstadNow();
   if (dateEl) {
     dateEl.textContent = now.toLocaleDateString(currentLang === "nb" ? "nb-NO" : currentLang, {
+      timeZone: "Europe/Oslo",
       weekday: "short", day: "numeric", month: "short", year: "numeric"
     });
   }
 
-  const nowMinutes = now.getHours() * 60 + now.getMinutes();
-  let nextIdx = HARSTAD_PRAYERS.findIndex(p => {
-    if (p.key === "jumuah") return false;
-    const [h, m] = p.time.split(":").map(Number);
-    return h * 60 + m > nowMinutes;
-  });
-  if (nextIdx === -1) nextIdx = 0;
+  let nextIdx = -1;
+  let diffSec = 0;
+  for (let i = 0; i < HARSTAD_PRAYERS.length; i++) {
+    const p = HARSTAD_PRAYERS[i];
+    if (p.key === "jumuah") continue;
+    const [ph, pm] = p.time.split(":").map(Number);
+    const pSec = ph * 3600 + pm * 60;
+    if (pSec > totalSec) {
+      nextIdx = i;
+      diffSec = pSec - totalSec;
+      break;
+    }
+  }
+  if (nextIdx === -1) {
+    nextIdx = 0; // Next prayer is Fajr tomorrow
+    const [fh, fm] = HARSTAD_PRAYERS[0].time.split(":").map(Number);
+    diffSec = (24 * 3600 - totalSec) + (fh * 3600 + fm * 60);
+  }
 
-  list.innerHTML = HARSTAD_PRAYERS.map((p, i) => `
-    <li class="prayer-row ${i === nextIdx ? "next-prayer" : ""}">
-      <span>${t[p.key] || p.key}</span>
-      <strong>${p.time}</strong>
-    </li>
-  `).join("");
+  const pointerChar = t.dir === "rtl" ? "◀" : "▶";
+  const badgeLabel = t.nextBadge || "Neste";
+  const countdownStr = formatCountdown(diffSec);
+
+  list.innerHTML = HARSTAD_PRAYERS.map((p, i) => {
+    const isNext = i === nextIdx;
+    return `
+      <li class="prayer-row ${isNext ? "next-prayer" : ""}">
+        <span class="prayer-name-wrap">
+          ${isNext ? `<span class="prayer-pointer" aria-hidden="true">${pointerChar}</span>` : ""}
+          <span>${t[p.key] || p.key}</span>
+          ${isNext ? `<span class="next-badge">${badgeLabel}</span>` : ""}
+        </span>
+        <span>
+          ${isNext ? `<span class="next-countdown">-${countdownStr}</span>` : ""}
+          <strong>${p.time}</strong>
+        </span>
+      </li>
+    `;
+  }).join("");
 }
 
 // Live Harstad Weather & Sunrise/Sunset (MET Norway API)
@@ -475,7 +551,7 @@ function addSlideFromAdmin(e) {
       actionType: "scroll",
       actionTarget: "#newsSection"
     });
-    localStorage.setItem("nks_slides_v2", JSON.stringify(slides));
+    localStorage.setItem("nks_slides_v3", JSON.stringify(slides));
     currentSlide = 0;
     renderSlides();
     alert("✔ Nytt bilde/annonse publisert i forsiden!");
@@ -506,7 +582,7 @@ function addNewsFromAdmin(e) {
     title: { nb: title, en: title, ar: title, ur: title },
     summary: { nb: summary, en: summary, ar: summary, ur: summary }
   });
-  localStorage.setItem("nks_news_v2", JSON.stringify(items));
+  localStorage.setItem("nks_news_v3", JSON.stringify(items));
   renderNews();
   alert("✔ Nyhet/aktivitet publisert på forsiden!");
   e.target.reset();
@@ -530,6 +606,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setLanguage(currentLang);
   startSliderAuto();
   fetchHarstadWeatherAndSun();
+  setInterval(renderPrayerTimes, 1000);
 
   const slider = document.querySelector(".hero-slider");
   if (slider) {
@@ -560,4 +637,199 @@ function renderBylaws() {
       `).join("")}
     </div>
   `;
+}
+
+
+// ================= MONTHLY PRAYER TIMES (HARSTAD) - VIEW, PRINT/PDF & CSV =================
+const HARSTAD_MONTHLY_ANCHORS = [
+  // [fajr, sunrise, dhuhr, asr, maghrib, isha] in minutes from midnight (15th of each month, Harstad / Tawkit reference)
+  [370, 615, 728, 795, 865, 1020], // Jan
+  [310, 505, 732, 835, 960, 1085], // Feb
+  [245, 385, 725, 895, 1075, 1190], // Mar
+  [215, 305, 775, 1015, 1255, 1345], // Apr (DST)
+  [165, 195, 770, 1065, 1365, 1410], // May (Midnight sun approach)
+  [140, 165, 775, 1085, 1390, 1425], // Jun (Midnight sun - Aqraab/Tawkit estimation)
+  [155, 185, 780, 1075, 1375, 1415], // Jul
+  [205, 290, 778, 1025, 1270, 1350], // Aug
+  [275, 405, 768, 955, 1145, 1245], // Sep
+  [335, 515, 755, 880, 1015, 1130], // Oct
+  [355, 585, 718, 790, 875, 1025], // Nov (Standard time)
+  [375, 620, 722, 798, 880, 1030]  // Dec
+];
+
+function minsToHHMM(totalMins) {
+  const m = ((Math.round(totalMins) % 1440) + 1440) % 1440;
+  const hh = Math.floor(m / 60);
+  const mm = m % 60;
+  return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+}
+
+function getMonthlyPrayerRows(year, monthIdx) {
+  const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+  const curr = HARSTAD_MONTHLY_ANCHORS[monthIdx];
+  const prev = HARSTAD_MONTHLY_ANCHORS[(monthIdx + 11) % 12];
+  const next = HARSTAD_MONTHLY_ANCHORS[(monthIdx + 1) % 12];
+  const locale = currentLang === "nb" ? "nb-NO" : currentLang;
+  const rows = [];
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dt = new Date(year, monthIdx, d);
+    const dayName = dt.toLocaleDateString(locale, { weekday: "short" });
+    const dateStr = `${year}-${String(monthIdx + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    const isFriday = dt.getDay() === 5;
+
+    // Smooth daily interpolation around the 15th of the month
+    const times = curr.map((val, idx) => {
+      let interpolated;
+      if (d <= 15) {
+        const ratio = (15 - d) / 30;
+        interpolated = val + (prev[idx] - val) * ratio;
+      } else {
+        const ratio = (d - 15) / 30;
+        interpolated = val + (next[idx] - val) * ratio;
+      }
+      return minsToHHMM(interpolated);
+    });
+
+    rows.push({
+      dayNum: d,
+      dayName,
+      dateStr,
+      isFriday,
+      fajr: times[0],
+      sunrise: times[1],
+      dhuhr: times[2],
+      asr: times[3],
+      maghrib: times[4],
+      isha: times[5]
+    });
+  }
+  return rows;
+}
+
+function populateMonthDropdown() {
+  const sel = document.getElementById("monthSelect");
+  if (!sel) return;
+  const currentVal = sel.value !== "" ? Number(sel.value) : new Date().getMonth();
+  const locale = currentLang === "nb" ? "nb-NO" : currentLang;
+  sel.innerHTML = Array.from({ length: 12 }, (_, m) => {
+    const name = new Date(2026, m, 1).toLocaleDateString(locale, { month: "long" });
+    return `<option value="${m}" ${m === currentVal ? "selected" : ""}>${name}</option>`;
+  }).join("");
+}
+
+function openMonthlyPrayerModal() {
+  populateMonthDropdown();
+  renderMonthlyPrayerTable();
+  openModal("monthlyPrayerModal");
+}
+
+function renderMonthlyPrayerTable() {
+  const body = document.getElementById("monthlyPrayerBody");
+  const monthSel = document.getElementById("monthSelect");
+  const yearSel = document.getElementById("yearSelect");
+  if (!body || !monthSel || !yearSel) return;
+
+  const year = Number(yearSel.value);
+  const monthIdx = Number(monthSel.value);
+  const rows = getMonthlyPrayerRows(year, monthIdx);
+  const todayStr = new Date().toISOString().split("T")[0];
+
+  body.innerHTML = rows.map(r => `
+    <tr class="${r.dateStr === todayStr ? "is-today" : ""} ${r.isFriday ? "is-friday" : ""}">
+      <td>${r.dayName}${r.isFriday ? " ★" : ""}</td>
+      <td>${r.dateStr}</td>
+      <td>${r.fajr}</td>
+      <td>${r.sunrise}</td>
+      <td>${r.dhuhr}</td>
+      <td>${r.asr}</td>
+      <td>${r.maghrib}</td>
+      <td>${r.isha}</td>
+    </tr>
+  `).join("");
+}
+
+function printMonthlyPrayers() {
+  const t = TRANSLATIONS[currentLang];
+  const year = Number(document.getElementById("yearSelect").value);
+  const monthIdx = Number(document.getElementById("monthSelect").value);
+  const monthLabel = document.getElementById("monthSelect").selectedOptions[0].textContent;
+  const rows = getMonthlyPrayerRows(year, monthIdx);
+
+  const printWin = window.open("", "_blank");
+  if (!printWin) {
+    window.print();
+    return;
+  }
+
+  printWin.document.write(`
+    <!DOCTYPE html>
+    <html lang="${currentLang}" dir="${t.dir}">
+    <head>
+      <meta charset="UTF-8">
+      <title>${t.monthlyTitle} - ${monthLabel} ${year}</title>
+      <style>
+        body { font-family: Arial, sans-serif; padding: 20px; color: #122B25; }
+        .p-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid #C8A253; padding-bottom: 12px; margin-bottom: 16px; }
+        .p-head img { width: 58px; height: 58px; border-radius: 8px; }
+        h1 { margin: 0; font-size: 20px; color: #122B25; }
+        p { margin: 4px 0 0; font-size: 13px; color: #555; }
+        table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        th, td { border: 1px solid #CBD5E1; padding: 5px 7px; text-align: center; }
+        th { background: #122B25; color: #FFFFFF; }
+        tr.fri { background: #FEF9EC; font-weight: bold; }
+        .p-foot { margin-top: 12px; font-size: 11px; color: #555; display: flex; justify-content: space-between; }
+        @media print { body { padding: 0; } }
+      </style>
+    </head>
+    <body>
+      <div class="p-head">
+        <div>
+          <h1>${t.brandTitle} — ${t.monthlyTitle}</h1>
+          <p>${monthLabel} ${year} • Strandgata 19, 9405 Harstad • Org.nr. 995 361 485</p>
+        </div>
+        <img src="${new URL("images/logo.png", window.location.href).href}" alt="Logo">
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>${t.colDay}</th><th>${t.colDate}</th><th>${t.fajr}</th><th>${t.sunriseLabel}</th>
+            <th>${t.dhuhr}</th><th>${t.asr}</th><th>${t.maghrib}</th><th>${t.isha}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(r => `
+            <tr class="${r.isFriday ? "fri" : ""}">
+              <td>${r.dayName}</td><td>${r.dateStr}</td><td>${r.fajr}</td><td>${r.sunrise}</td>
+              <td>${r.dhuhr}</td><td>${r.asr}</td><td>${r.maghrib}</td><td>${r.isha}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+      <div class="p-foot">
+        <span>${t.jumuah}: 12:30</span>
+        <span>${t.tawkitSource} • post@norkultursenter.no</span>
+      </div>
+      <script>window.onload = function(){ window.print(); };</script>
+    </body>
+    </html>
+  `);
+  printWin.document.close();
+}
+
+function downloadMonthlyPrayersCSV() {
+  const t = TRANSLATIONS[currentLang];
+  const year = Number(document.getElementById("yearSelect").value);
+  const monthIdx = Number(document.getElementById("monthSelect").value);
+  const rows = getMonthlyPrayerRows(year, monthIdx);
+
+  const header = [t.colDay, t.colDate, t.fajr, t.sunriseLabel, t.dhuhr, t.asr, t.maghrib, t.isha].join(",");
+  const lines = rows.map(r => [r.dayName, r.dateStr, r.fajr, r.sunrise, r.dhuhr, r.asr, r.maghrib, r.isha].join(","));
+  const csvContent = "\uFEFF" + [header, ...lines].join("\n");
+
+  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `Nor_Kultursenter_Harstad_PrayerTimes_${year}_${String(monthIdx + 1).padStart(2, "0")}.csv`;
+  a.click();
 }
