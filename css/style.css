@@ -1,0 +1,1074 @@
+/* ==========================================================================
+   NOR KULTURSENTER HARSTAD - ELEGANT ISLAMIC EMERALD & GOLD STYLESHEET (v2)
+   Supports: Norsk (LTR), English (LTR), العربية (RTL), اردو (RTL)
+   ========================================================================== */
+
+:root {
+  --emerald-950: #051D17;
+  --emerald-900: #093528;
+  --emerald-800: #0E4D3B;
+  --emerald-700: #176B53;
+  --emerald-100: #E6EFEA;
+  --emerald-50:  #EEF4F1;
+
+  --gold-600:    #9A7414;
+  --gold-500:    #C59B27;
+  --gold-400:    #DFB848;
+  --gold-100:    #F6EBD0;
+
+  --ivory-bg:    #FAF8F3;
+  --white:       #FFFFFF;
+  --text-main:   #172622;
+  --text-muted:  #4A5D57;
+  --border-soft: #D5E0DC;
+  --danger:      #B91C1C;
+  --success:     #15803D;
+
+  --radius-sm:   8px;
+  --radius-md:   14px;
+  --radius-lg:   22px;
+  --shadow-sm:   0 4px 14px rgba(14, 77, 59, 0.06);
+  --shadow-md:   0 12px 30px rgba(14, 77, 59, 0.10);
+  --shadow-lg:   0 20px 45px rgba(9, 53, 40, 0.16);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--ivory-bg);
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+[dir="rtl"] body,
+[dir="rtl"] input,
+[dir="rtl"] select,
+[dir="rtl"] textarea,
+[dir="rtl"] button {
+  font-family: 'Cairo', 'Amiri', system-ui, sans-serif;
+}
+
+h1, h2, h3, .brand-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--emerald-800);
+  line-height: 1.25;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] .brand-title {
+  font-family: 'Amiri', 'Cairo', serif;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: 1220px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.islamic-divider {
+  height: 6px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--emerald-800) 0px,
+    var(--emerald-800) 10px,
+    var(--gold-500) 10px,
+    var(--gold-500) 15px
+  );
+}
+
+/* ==========================================================================
+   HEADER & NAVIGATION (Public Links Only — No Public Admin Link)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg, var(--emerald-900) 0%, var(--emerald-800) 100%);
+  color: var(--white);
+  border-bottom: 3px solid var(--gold-500);
+  box-shadow: var(--shadow-md);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+  color: var(--white);
+}
+
+.brand-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  border: 2px solid var(--gold-500);
+  object-fit: cover;
+}
+
+.brand-text .brand-title {
+  color: var(--gold-100);
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: block;
+}
+
+.brand-text .brand-sub {
+  font-size: 0.78rem;
+  color: var(--gold-400);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--emerald-100);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--white);
+  background: rgba(197, 155, 39, 0.22);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.lang-switcher {
+  display: flex;
+  background: rgba(5, 29, 23, 0.55);
+  border: 1px solid rgba(197, 155, 39, 0.5);
+  border-radius: 999px;
+  padding: 0.2rem;
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: var(--emerald-100);
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lang-btn.active {
+  background: var(--gold-500);
+  color: var(--emerald-950);
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--gold-500);
+  color: var(--gold-100);
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--radius-sm);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero {
+  background: radial-gradient(circle at top right, var(--emerald-700), var(--emerald-950));
+  color: var(--white);
+  padding-block: 3.25rem 3.75rem;
+  position: relative;
+  border-bottom: 4px solid var(--gold-500);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(197, 155, 39, 0.18);
+  border: 1px solid var(--gold-500);
+  color: var(--gold-100);
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  color: var(--white);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  margin-bottom: 1rem;
+}
+
+.hero h1 span {
+  color: var(--gold-400);
+}
+
+.hero p {
+  color: var(--emerald-100);
+  font-size: 1.05rem;
+  margin-bottom: 1.65rem;
+  max-width: 58ch;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.weather-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(9, 53, 40, 0.85);
+  border: 1px solid rgba(197, 155, 39, 0.45);
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  color: var(--gold-100);
+}
+
+.hero-visual {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 3px solid var(--gold-500);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-visual img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.hero-caption {
+  background: rgba(5, 29, 23, 0.92);
+  color: var(--gold-100);
+  padding: 0.75rem 1rem;
+  font-size: 0.86rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(197, 155, 39, 0.4);
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.35rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-gold {
+  background: var(--gold-500);
+  color: var(--emerald-950);
+  border-color: var(--gold-500);
+}
+
+.btn-gold:hover {
+  background: var(--gold-400);
+  transform: translateY(-1px);
+}
+
+.btn-emerald {
+  background: var(--emerald-800);
+  color: var(--white);
+  border-color: var(--emerald-800);
+}
+
+.btn-emerald:hover {
+  background: var(--emerald-700);
+  border-color: var(--gold-500);
+}
+
+.btn-outline-light {
+  background: transparent;
+  color: var(--gold-100);
+  border-color: var(--gold-500);
+}
+
+.btn-outline-light:hover {
+  background: rgba(197, 155, 39, 0.2);
+}
+
+.btn-outline-emerald {
+  background: var(--white);
+  color: var(--emerald-800);
+  border-color: var(--emerald-800);
+}
+
+.btn-outline-emerald:hover {
+  background: var(--emerald-50);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: var(--white);
+  border-color: var(--danger);
+}
+
+.btn-danger:hover {
+  opacity: 0.92;
+}
+
+.btn-sm {
+  padding: 0.42rem 0.85rem;
+  font-size: 0.83rem;
+}
+
+/* ==========================================================================
+   SECTIONS & HEADINGS
+   ========================================================================== */
+.section {
+  padding-block: 4rem;
+}
+
+.section-alt {
+  background-color: var(--emerald-50);
+  border-block: 1px solid var(--border-soft);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 720px;
+  margin-inline: auto;
+  margin-bottom: 2.5rem;
+}
+
+.section-kicker {
+  display: inline-block;
+  color: var(--gold-600);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.35rem;
+}
+
+.section-header h2 {
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  margin-bottom: 0.6rem;
+}
+
+.section-header p {
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   PRAYER TIMES WIDGET & MONTHLY TABLE
+   ========================================================================== */
+.prayer-wrapper {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-soft);
+  border-top: 5px solid var(--gold-500);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.prayer-top-bar {
+  background: linear-gradient(135deg, var(--emerald-900), var(--emerald-800));
+  color: var(--white);
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.prayer-location h3 {
+  color: var(--gold-100);
+  font-size: 1.45rem;
+  margin-bottom: 0.25rem;
+}
+
+.prayer-dates {
+  font-size: 0.9rem;
+  color: var(--emerald-100);
+}
+
+.countdown-box {
+  background: rgba(5, 29, 23, 0.72);
+  border: 2px solid var(--gold-500);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.4rem;
+  text-align: center;
+  min-width: 230px;
+}
+
+.countdown-label {
+  font-size: 0.82rem;
+  color: var(--gold-400);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.countdown-prayer-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.countdown-timer {
+  font-family: 'Courier New', monospace;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--gold-100);
+  letter-spacing: 0.06em;
+}
+
+.prayer-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.9rem;
+  padding: 1.65rem 1.75rem;
+  background: var(--ivory-bg);
+}
+
+.prayer-slot {
+  background: var(--white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 0.75rem;
+  text-align: center;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.prayer-slot .slot-name {
+  font-weight: 700;
+  color: var(--emerald-800);
+  font-size: 0.98rem;
+  margin-bottom: 0.35rem;
+}
+
+.prayer-slot .slot-time {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.prayer-slot .slot-iqamah {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.prayer-slot.active {
+  background: linear-gradient(160deg, var(--emerald-800), var(--emerald-900));
+  color: var(--white);
+  border: 2px solid var(--gold-500);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.prayer-slot.active .slot-name {
+  color: var(--gold-400);
+}
+
+.prayer-slot.active .slot-time {
+  color: var(--white);
+}
+
+.prayer-slot.active .slot-iqamah {
+  color: var(--gold-100);
+}
+
+.prayer-toolbar {
+  padding: 1rem 1.75rem;
+  background: var(--white);
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.prayer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.prayer-controls select,
+.form-control {
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--text-main);
+  font-size: 0.92rem;
+}
+
+.monthly-table-container {
+  padding: 0 1.75rem 1.75rem;
+  overflow-x: auto;
+}
+
+.prayer-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.prayer-table th {
+  background: var(--emerald-800);
+  color: var(--gold-100);
+  padding: 0.7rem 0.5rem;
+  border: 1px solid var(--emerald-700);
+  font-weight: 700;
+}
+
+.prayer-table td {
+  padding: 0.55rem 0.5rem;
+  border: 1px solid var(--border-soft);
+}
+
+.prayer-table tr:nth-child(even) {
+  background: var(--ivory-bg);
+}
+
+.prayer-table tr.today-row {
+  background: var(--gold-100);
+  font-weight: 700;
+  outline: 2px solid var(--gold-500);
+}
+
+.prayer-table tr.friday-row {
+  background: var(--emerald-50);
+}
+
+.polar-note {
+  padding: 0.75rem 1.75rem;
+  background: var(--gold-100);
+  color: var(--emerald-900);
+  font-size: 0.86rem;
+  border-top: 1px solid var(--gold-400);
+}
+
+/* ==========================================================================
+   ACTIVITIES & NEWS GRID
+   ========================================================================== */
+.cards-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 1.5rem;
+}
+
+.cards-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+  border-bottom: 3px solid var(--gold-500);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.card-img-wrap {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--emerald-900);
+}
+
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 1.35rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-tag {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--emerald-50);
+  color: var(--emerald-800);
+  border: 1px solid var(--border-soft);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.card-body h3 {
+  font-size: 1.22rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-body p {
+  color: var(--text-muted);
+  font-size: 0.93rem;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.card-meta {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--gold-600);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+/* ==========================================================================
+   MEMBERSHIP (BANKID) & DONATION
+   ========================================================================== */
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.panel-box {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-soft);
+  border-top: 4px solid var(--emerald-800);
+  padding: 1.85rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.tab-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.35rem;
+  border-bottom: 2px solid var(--border-soft);
+  padding-bottom: 0.65rem;
+}
+
+.tab-btn {
+  background: var(--emerald-50);
+  border: 1px solid var(--border-soft);
+  color: var(--emerald-800);
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--emerald-800);
+  color: var(--white);
+  border-color: var(--gold-500);
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+  color: var(--text-main);
+}
+
+.form-group .form-control {
+  width: 100%;
+}
+
+.bankid-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--emerald-50);
+  border: 1px solid var(--emerald-700);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  margin-block: 1rem;
+  font-size: 0.88rem;
+}
+
+.donation-card {
+  background: linear-gradient(155deg, var(--emerald-900), var(--emerald-800));
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--gold-500);
+  padding: 1.85rem;
+  box-shadow: var(--shadow-md);
+}
+
+.donation-card h3 {
+  color: var(--gold-100);
+  font-size: 1.45rem;
+  margin-bottom: 0.65rem;
+}
+
+.payment-detail {
+  background: rgba(5, 29, 23, 0.65);
+  border: 1px solid rgba(197, 155, 39, 0.45);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-block: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.payment-detail strong {
+  color: var(--gold-400);
+  font-size: 1.15rem;
+  display: block;
+}
+
+/* ==========================================================================
+   BYLAWS (VEDTEKTER) ACCORDION
+   ========================================================================== */
+.accordion-item {
+  background: var(--white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  margin-bottom: 0.85rem;
+  overflow: hidden;
+}
+
+.accordion-header {
+  width: 100%;
+  background: var(--white);
+  border: none;
+  padding: 1.05rem 1.35rem;
+  text-align: start;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--emerald-800);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.accordion-header:hover {
+  background: var(--emerald-50);
+}
+
+.accordion-body {
+  padding: 0 1.35rem 1.2rem;
+  color: var(--text-muted);
+  display: none;
+  border-top: 1px solid var(--border-soft);
+  padding-top: 0.9rem;
+}
+
+.accordion-item.open .accordion-body {
+  display: block;
+}
+
+/* ==========================================================================
+   MODALS (BANKID, ADMIN LOGIN & RBAC ADMIN DASHBOARD)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 29, 23, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 2000;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-box {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border-top: 5px solid var(--gold-500);
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.75rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.25rem;
+  gap: 0.75rem;
+}
+
+.close-modal {
+  background: var(--emerald-50);
+  border: 1px solid var(--border-soft);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.admin-list-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.65rem;
+  background: var(--ivory-bg);
+}
+
+.perm-badge {
+  display: inline-block;
+  background: var(--emerald-50);
+  color: var(--emerald-800);
+  border: 1px solid var(--border-soft);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  margin-inline-end: 0.3rem;
+  margin-top: 0.25rem;
+}
+
+.perm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.6rem;
+  background: var(--ivory-bg);
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.perm-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-error {
+  display: none;
+  background: #FEF2F2;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   FOOTER & DISCREET ADMIN LOCK ICON
+   ========================================================================== */
+.site-footer {
+  background: var(--emerald-950);
+  color: var(--emerald-100);
+  border-top: 4px solid var(--gold-500);
+  padding-block: 3rem 1.75rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.site-footer h4 {
+  color: var(--gold-400);
+  margin-bottom: 0.75rem;
+  font-size: 1.05rem;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--gold-100);
+}
+
+.admin-lock-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(197, 155, 39, 0.32);
+  color: rgba(246, 235, 208, 0.65);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-lock-trigger:hover,
+.admin-lock-trigger.authenticated {
+  background: rgba(197, 155, 39, 0.22);
+  border-color: var(--gold-500);
+  color: var(--gold-400);
+}
+
+/* ==========================================================================
+   RESPONSIVE & PRINT STYLES
+   ========================================================================== */
+@media (max-width: 960px) {
+  .hero-grid,
+  .two-col-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .prayer-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    background: var(--emerald-900);
+    flex-direction: column;
+    padding: 1rem;
+    border-bottom: 2px solid var(--gold-500);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .mobile-menu-btn {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 560px) {
+  .prayer-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #prayer-section,
+  #prayer-section * {
+    visibility: visible;
+  }
+  #prayer-section {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+  }
+  .prayer-toolbar,
+  .countdown-box {
+    display: none !important;
+  }
+  .prayer-table th {
+    background: #0E4D3B !important;
+    color: #FFFFFF !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

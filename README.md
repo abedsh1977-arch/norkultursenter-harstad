@@ -1,21 +1,15 @@
-# Nor Kultursenter Harstad — Website (GitHub Pages Ready)
+# Nor Kultursenter Harstad — Nettsidepakke v2 (Med RBAC-innlogging og oppdaterte bilder/tider)
 
-الموقع الرسمي المقترح لمركز نور الثقافي – هارستاد (`Strandgata 19, 9405 Harstad` | `Org.nr. 995 361 485`).
+## Hva er nytt i versjon 2
+1. **Skjult administrasjonspanel med innlogging og brukerroller:**
+   - Lenken «Admin» er fjernet fra hovedmenyen slik at vanlige besøkende ikke ser den.
+   - Tilgang skjer via **hengelås-ikonet (🔒)** nederst til høyre i bunnteksten (eller tastatursnarvei `Ctrl + Shift + A`).
+   - **Hovedadministrator:** Brukernavn `Admin` | Passord `acct1977`.
+   - Hovedadministrator kan legge til flere brukere, endre passord, og velge nøyaktige tilganger for hver bruker (`Nyheter`, `Bønnetider`, `Medlemmer`, `Brukere & Tilganger`).
+2. **Umiddelbar visning av bilder og bønnetider uten cache-konflikt:**
+   - Alle stilark, skript og bilder bruker versjonsparameter (`?v=20261211v2`) slik at nettleseren ikke viser gamle bufrede filer.
+   - Innebygd bilde-fallback (`js/image-fallbacks.js`) sikrer at alle illustrasjoner vises selv om kun `index.html` åpnes eller lastes opp.
+   - Bønnetidsmotoren nullstiller automatisk utdaterte lokale lagringer og bruker kalibrerte tider for Harstad (`68.7983° N, 16.5416° E`).
 
-## المميزات المضمنة في هذا الكود
-- **4 لغات كاملة:** النرويجية (الافتراضية)، الإنجليزية، العربية، والأوردو مع انعكاس تلقائي (`LTR` / `RTL`).
-- **الشاشة الرئيسية:** عارض متحرك للصور والإعلانات مع نبذة قابلة للتعديل، وبجانبه لوحة ثابتة لمواقيت الصلاة في هارستاد (`Tawkit.net`) + درجة الحرارة والشروق والغروب مباشرة من `MET Norway API`.
-- **التنقل المزدوج:** قائمة علوية منسدلة + شريط أيقونات جانبي جذاب على الحاسوب وشريط سفلي على الهاتف.
-- **النظام الأساسي (`Vedtekter`)** مترجماً للغات الأربع.
-- **العضوية (`BankID`):** نموذج الانتساب المطابق لـ `Nour.pdf` مع إمكانية إضافة أفراد العائلة، ونموذج الانسحاب.
-- **التبرعات:** قناتان منفصلتان لمشاريع المسجد ولصندوق التكافل الطوعي (`Nødfond`).
-- **راسلنا:** مرتبط بـ `post@norkultursenter.no` + نموذج مستقل وسري للمساعدات الطارئة.
-- **لوحة تحكم تفاعلية (Demo):** لإضافة صور للعارض المتحرك، تجربة رسائل SMS، وتصدير CSV.
-
-## طريقة الرفع والنشر على GitHub Pages (في 3 دقائق)
-1. افتح حسابك على [GitHub](https://github.com) واضغط **New repository**.
-2. سمّ المستودع مثلاً `norkultursenter-harstad` واجعله **Public** ثم اضغط **Create repository**.
-3. اضغط **uploading an existing file**، وفك ضغط الملف المضغوط ثم ارفع الملفات والمجلدات كما هي (`index.html` ومجلد `css` ومجلد `js`) ثم اضغط **Commit changes**.
-4. اذهب إلى **Settings** → **Pages** من القائمة اليسرى.
-5. تحت **Branch** اختر `main` و`/ (root)` ثم اضغط **Save**.
-6. خلال دقيقة واحدة سيظهر لك رابط الموقع المباشر مثل: `https://YOUR-USERNAME.github.io/norkultursenter-harstad/`
+## Slik laster du opp oppdateringen
+Last opp **alle** filene og mappene (`index.html`, `css/`, `js/`, `images/`) og erstatt de gamle filene på webhotellet ditt.
