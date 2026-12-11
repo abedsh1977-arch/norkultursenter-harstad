@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=20261211v8">
 </head>
 <body>
 
@@ -32,6 +32,7 @@
             <button onclick="openModal('membershipModal')">🪪 <span data-i18n="navMembership">Medlemskap (BankID)</span></button>
             <button onclick="openModal('bylawsModal')">📜 <span data-i18n="navBylaws">Vedtekter</span></button>
             <button onclick="openModal('buildingModal')">🕌 <span data-i18n="navBuilding">Moské & Byggprosjekt</span></button>
+            <button onclick="openModal('galleryModal')">📷 <span data-i18n="qGallery">Bildegalleri</span></button>
             <button onclick="openModal('aboutModal')">🏛️ <span data-i18n="navAbout">Om oss & Komiteer</span></button>
             <button onclick="openModal('donateModal')">💛 <span data-i18n="navDonate">Støtt oss</span></button>
             <button onclick="openModal('contactModal')">✉️ <span data-i18n="navContact">Kontakt & Nødhjelp</span></button>
@@ -53,6 +54,7 @@
       </div>
     </div>
   </header>
+  <div class="islamic-divider"></div>
 
   <!-- Floating Side Quick-Access Icons Bar (Desktop) -->
   <aside class="side-quick-bar" aria-label="Hurtignavigasjon">
@@ -60,6 +62,7 @@
     <button class="side-icon-btn" onclick="openModal('donateModal')">💛 <span class="tooltip" data-i18n="qDonate">Støtt oss (Vipps)</span></button>
     <button class="side-icon-btn" onclick="openModal('bylawsModal')">📜 <span class="tooltip" data-i18n="qBylaws">Vedtekter</span></button>
     <button class="side-icon-btn" onclick="openModal('buildingModal')">🕌 <span class="tooltip" data-i18n="qBuilding">Vår moské</span></button>
+    <button class="side-icon-btn" onclick="openModal('galleryModal')">📷 <span class="tooltip" data-i18n="qGallery">Bildegalleri</span></button>
     <button class="side-icon-btn" onclick="openModal('aboutModal')">🏛️ <span class="tooltip" data-i18n="qAbout">Om senteret</span></button>
     <button class="side-icon-btn" onclick="openModal('contactModal')">✉️ <span class="tooltip" data-i18n="qContact">Kontakt & Hjelp</span></button>
   </aside>
@@ -448,6 +451,16 @@
         </div>
       </div>
 
+        <div class="card" style="margin-top:1rem;">
+          <h3>📷 Last opp ekte bilde til bildegalleriet (رفع صورة حقيقية للمعرض)</h3>
+          <form onsubmit="addPhotoFromAdmin(event)" style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.75rem;align-items:flex-end;">
+            <div class="form-group" style="flex:1;min-width:200px;margin:0;"><label>Bildetekst / وصف الصورة</label><input id="admPhotoCaption" required></div>
+            <div class="form-group" style="flex:1;min-width:200px;margin:0;"><label>Velg bilde / اختر صورة</label><input type="file" id="admPhotoFile" accept="image/*" required></div>
+            <button type="submit" class="btn-gold">Last opp til galleri</button>
+          </form>
+        </div>
+      </div>
+
       <!-- TAB 2: PRAYER TIMES & IQAMAH -->
       <div id="admin-panel-prayer" style="display:none;">
         <div class="card">
@@ -592,10 +605,30 @@
     </div>
   </div>
 
-  <script src="js/translations.js"></script>
-  <script src="js/bylaws.js"></script>
-  <script src="js/tawkit-engine.js"></script>
-  <script src="js/auth-admin.js"></script>
-  <script src="js/app.js"></script>
+
+  <!-- 12. PHOTO GALLERY MODAL -->
+  <div class="modal-backdrop" id="galleryModal" onclick="if(event.target===this) closeModal('galleryModal')">
+    <div class="modal-box" style="max-width:940px;">
+      <button class="modal-close" onclick="closeModal('galleryModal')">✕</button>
+      <h2 class="modal-title" data-i18n="galleryTitle">Bildegalleri – Nor Kultursenter Harstad</h2>
+      <p class="modal-sub" data-i18n="gallerySub"></p>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </div>
+
+  <!-- 13. LIGHTBOX MODAL -->
+  <div class="modal-backdrop" id="lightboxModal" onclick="if(event.target===this) openModal('galleryModal')">
+    <div class="modal-box" style="max-width:860px;padding:1rem;text-align:center;">
+      <button class="modal-close" onclick="openModal('galleryModal')">✕</button>
+      <img id="lightboxImg" src="" alt="" style="max-width:100%;max-height:72vh;border-radius:10px;margin-bottom:0.65rem;">
+      <p id="lightboxCaption" style="font-weight:700;color:var(--primary);"></p>
+    </div>
+  </div>
+
+  <script src="js/translations.js?v=20261211v8"></script>
+  <script src="js/bylaws.js?v=20261211v8"></script>
+  <script src="js/tawkit-engine.js?v=20261211v8"></script>
+  <script src="js/auth-admin.js?v=20261211v8"></script>
+  <script src="js/app.js?v=20261211v8"></script>
 </body>
 </html>

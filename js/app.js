@@ -234,6 +234,7 @@ function setLanguage(lang) {
   renderBylaws();
   populateMonthDropdown();
   renderMonthlyPrayerTable();
+  renderGallery();
 }
 
 function renderSlides() {
@@ -786,14 +787,14 @@ function printMonthlyPrayers() {
       <meta charset="UTF-8">
       <title>${t.monthlyTitle} - ${monthLabel} ${year}</title>
       <style>
-        body { font-family: Arial, sans-serif; padding: 20px; color: #122B25; }
-        .p-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid #C8A253; padding-bottom: 12px; margin-bottom: 16px; }
+        body { font-family: Arial, sans-serif; padding: 20px; color: #0B2239; }
+        .p-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid #C89B3C; padding-bottom: 12px; margin-bottom: 16px; }
         .p-head img { width: 58px; height: 58px; border-radius: 8px; }
-        h1 { margin: 0; font-size: 20px; color: #122B25; }
+        h1 { margin: 0; font-size: 20px; color: #0B2239; }
         p { margin: 4px 0 0; font-size: 13px; color: #555; }
         table { width: 100%; border-collapse: collapse; font-size: 12px; }
         th, td { border: 1px solid #CBD5E1; padding: 5px 7px; text-align: center; }
-        th { background: #122B25; color: #FFFFFF; }
+        th { background: #0B2239; color: #FFFFFF; }
         tr.fri { background: #FEF9EC; font-weight: bold; }
         .p-foot { margin-top: 12px; font-size: 11px; color: #555; display: flex; justify-content: space-between; }
         @media print { body { padding: 0; } }
@@ -849,4 +850,68 @@ function downloadMonthlyPrayersCSV() {
   a.href = URL.createObjectURL(blob);
   a.download = `Nor_Kultursenter_Harstad_PrayerTimes_${year}_${String(monthIdx + 1).padStart(2, "0")}.csv`;
   a.click();
+}
+
+
+// ================= REAL PHOTO GALLERY & LIGHTBOX =================
+const DEFAULT_GALLERY = [
+  { src: "images/mosque-exterior.jpg", caption: { nb: "Apotekergården – Strandgata 19 (Utvendig)", en: "Apotekergården – Strandgata 19 (Exterior)", ar: "واجهة مبنى المركز – Strandgata 19", ur: "مسجد کی عمارت کا بیرونی منظر" } },
+  { src: "images/mosque-hall-1.jpg", caption: { nb: "Bønnerommet – Hovedsal", en: "Main Prayer Hall", ar: "قاعة الصلاة الرئيسية", ur: "مرکزی مصلیٰ ہال" } },
+  { src: "images/mosque-hall-2.jpg", caption: { nb: "Bønnerommet – Innvendig", en: "Prayer Hall Interior", ar: "المصلى من الداخل", ur: "مصلیٰ کا اندرونی منظر" } },
+  { src: "images/mosque-hall-3.jpg", caption: { nb: "Bønnerommet & Koranstativ", en: "Prayer Hall & Quran Stand", ar: "المصلى وحامل المصحف", ur: "مصلیٰ اور رحل" } },
+  { src: "images/mosque-community.jpg", caption: { nb: "Fellesskap i moskeen", en: "Community Gathering at the Mosque", ar: "لقاء أخوي في المسجد", ur: "مسجد میں اجتماع" } },
+  { src: "images/activity-school.jpg", caption: { nb: "Koranskole & arabisk", en: "Quran & Arabic School", ar: "مدرسة القرآن واللغة العربية", ur: "قرآن اور عربی اسکول" } },
+  { src: "images/activity-women.jpg", caption: { nb: "Kvinnegruppe & undervisning", en: "Women's Study Circle", ar: "اللقاء التعليمي والاجتماعي للنساء", ur: "خواتین کی علمی نشست" } },
+  { src: "images/activity-youth.jpg", caption: { nb: "Ungdom & leksehjelp", en: "Youth & Homework Help", ar: "الشباب والمساعدة المدرسية", ur: "نوجوان اور ہوم ورک مدد" } },
+  { src: "images/activity-family.jpg", caption: { nb: "Månedlig familietreff", en: "Monthly Family Dinner", ar: "ملتقى العائلات الشهري", ur: "ماہانہ فیملی عشائیہ" } }
+];
+
+function getGallery() {
+  const saved = localStorage.getItem("nks_gallery_v8");
+  return saved ? JSON.parse(saved) : DEFAULT_GALLERY;
+}
+
+function renderGallery() {
+  const grid = document.getElementById("galleryGrid");
+  if (!grid) return;
+  const items = getGallery();
+  grid.innerHTML = items.map((item, idx) => {
+    const cap = typeof item.caption === "string" ? item.caption : (item.caption[currentLang] || item.caption.nb);
+    return `
+      <figure class="gallery-card" onclick="openLightbox(${idx})">
+        <img src="${item.src}" alt="${cap}">
+        <figcaption>${cap}</figcaption>
+      </figure>
+    `;
+  }).join("");
+}
+
+function openLightbox(idx) {
+  const items = getGallery();
+  const item = items[idx];
+  if (!item) return;
+  const cap = typeof item.caption === "string" ? item.caption : (item.caption[currentLang] || item.caption.nb);
+  document.getElementById("lightboxImg").src = item.src;
+  document.getElementById("lightboxCaption").textContent = cap;
+  openModal("lightboxModal");
+}
+
+function addPhotoFromAdmin(e) {
+  e.preventDefault();
+  const cap = document.getElementById("admPhotoCaption").value.trim();
+  const fileInp = document.getElementById("admPhotoFile");
+  if (!fileInp.files || !fileInp.files[0]) {
+    alert("Vennligst velg et bilde fra enheten / يرجى اختيار صورة من جهازك.");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const items = getGallery();
+    items.unshift({ src: ev.target.result, caption: { nb: cap, en: cap, ar: cap, ur: cap } });
+    localStorage.setItem("nks_gallery_v8", JSON.stringify(items));
+    renderGallery();
+    alert("✔ Bildet er lagt til i bildegalleriet!");
+    e.target.reset();
+  };
+  reader.readAsDataURL(fileInp.files[0]);
 }

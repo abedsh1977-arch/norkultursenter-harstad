@@ -1,22 +1,25 @@
 /* Nor Kultursenter Harstad - v2.0 Stylesheet
    Clean Home Page (News & Activities) + Dedicated Popup Pages
-   Palette: Deep Forest Green (#122B25), Warm Gold (#C8A253), Nordic Fjord (#2A5C6B), Soft Off-White (#F8F9F7)
+   Palette: Deep Forest Green (#0B2239), Warm Gold (#C89B3C), Nordic Fjord (#2A5C6B), Soft Off-White (#F8F9F7)
 */
 :root {
-  --primary: #122B25;
-  --primary-light: #1C3F37;
-  --accent: #C8A253;
-  --accent-hover: #B28D3F;
-  --secondary: #2A5C6B;
-  --bg: #F8F9F7;
+  /* Andalusian Royal Deep Blue & Antique Gold Palette */
+  --primary: #0B2239;
+  --primary-dark: #07192C;
+  --primary-light: #153E66;
+  --accent: #C89B3C;
+  --accent-hover: #E5BF63;
+  --accent-light: #F7E8C3;
+  --secondary: #153E66;
+  --bg: #FAF7F0;
   --surface: #FFFFFF;
-  --text: #1E2926;
-  --muted: #5A6B66;
-  --border: #DCE3E0;
+  --text: #13202E;
+  --muted: #47586B;
+  --border: #CFDCE8;
   --danger: #B91C1C;
   --success: #15803D;
   --radius: 14px;
-  --shadow: 0 8px 24px rgba(18, 43, 37, 0.08);
+  --shadow: 0 8px 24px rgba(11, 34, 57, 0.08);
   --font-latin: 'Inter', system-ui, -apple-system, sans-serif;
   --font-ar: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
   --font-ur: 'Noto Naskh Arabic', 'IBM Plex Sans Arabic', serif;
@@ -71,7 +74,7 @@ button, input, select, textarea { font-family: inherit; }
   height: 52px;
   object-fit: contain;
   border-radius: 10px;
-  background: #122B25;
+  background: #0B2239;
   border: 1px solid rgba(200, 162, 83, 0.45);
   padding: 2px;
 }
@@ -234,7 +237,7 @@ button, input, select, textarea { font-family: inherit; }
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  background: rgba(18, 43, 37, 0.95);
+  background: rgba(11, 34, 57, 0.95);
   padding: 0.55rem;
   border-radius: 16px;
   border: 1px solid rgba(200, 162, 83, 0.5);
@@ -325,7 +328,7 @@ button, input, select, textarea { font-family: inherit; }
 .slide-overlay {
   position: relative;
   z-index: 2;
-  background: linear-gradient(to top, rgba(18, 43, 37, 0.95) 0%, rgba(18, 43, 37, 0.72) 55%, rgba(18, 43, 37, 0.08) 100%);
+  background: linear-gradient(to top, rgba(11, 34, 57, 0.95) 0%, rgba(11, 34, 57, 0.72) 55%, rgba(11, 34, 57, 0.08) 100%);
   padding: 2.2rem 2rem 2.75rem;
   color: #FFFFFF;
 }
@@ -356,7 +359,7 @@ button, input, select, textarea { font-family: inherit; }
   top: 50%;
   transform: translateY(-50%);
   z-index: 5;
-  background: rgba(18, 43, 37, 0.72);
+  background: rgba(11, 34, 57, 0.72);
   color: #fff;
   border: 1px solid rgba(200, 162, 83, 0.65);
   width: 42px;
@@ -420,7 +423,7 @@ button, input, select, textarea { font-family: inherit; }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.5rem;
-  background: rgba(42, 92, 107, 0.42);
+  background: rgba(21, 62, 102, 0.42);
   padding: 0.7rem;
   border-radius: 10px;
   text-align: center;
@@ -479,7 +482,7 @@ button, input, select, textarea { font-family: inherit; }
   flex-direction: column;
   align-items: center;
   gap: 0.45rem;
-  box-shadow: 0 2px 8px rgba(18, 43, 37, 0.04);
+  box-shadow: 0 2px 8px rgba(11, 34, 57, 0.04);
   cursor: pointer;
 }
 .quick-card:hover {
@@ -491,7 +494,7 @@ button, input, select, textarea { font-family: inherit; }
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: rgba(18, 43, 37, 0.07);
+  background: rgba(11, 34, 57, 0.07);
   color: var(--primary);
   display: flex;
   align-items: center;
@@ -561,7 +564,7 @@ button, input, select, textarea { font-family: inherit; }
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: 0 3px 14px rgba(18, 43, 37, 0.05);
+  box-shadow: 0 3px 14px rgba(11, 34, 57, 0.05);
   transition: transform 0.2s, box-shadow 0.2s;
   display: flex;
   flex-direction: column;
@@ -608,7 +611,7 @@ button, input, select, textarea { font-family: inherit; }
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(12, 28, 24, 0.68);
+  background: rgba(5, 17, 31, 0.68);
   backdrop-filter: blur(3px);
   z-index: 2000;
   display: none;
@@ -634,7 +637,7 @@ button, input, select, textarea { font-family: inherit; }
   position: absolute;
   top: 1rem;
   inset-inline-end: 1rem;
-  background: #EEF3F1;
+  background: #EDF3F8;
   color: var(--primary);
   border: none;
   width: 36px;
@@ -704,7 +707,7 @@ button, input, select, textarea { font-family: inherit; }
 .table-wrap { overflow-x: auto; margin-bottom: 0.9rem; }
 table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 th, td { padding: 0.6rem 0.7rem; border: 1px solid var(--border); text-align: start; }
-th { background: #EEF3F1; color: var(--primary); font-weight: 700; }
+th { background: #EDF3F8; color: var(--primary); font-weight: 700; }
 
 .bankid-box {
   background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%);
@@ -844,7 +847,7 @@ th { background: #EEF3F1; color: var(--primary); font-weight: 700; }
   text-align: center;
   font-weight: 700;
   color: var(--primary);
-  background: #EEF3F1;
+  background: #EDF3F8;
   padding: 0.65rem 1rem;
   border-radius: 10px;
   margin-bottom: 1rem;
@@ -871,7 +874,7 @@ th { background: #EEF3F1; color: var(--primary); font-weight: 700; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #F1F5F3;
+  background: #EDF3F8;
 }
 .bylaw-item summary::-webkit-details-marker { display: none; }
 .bylaw-item summary::after {
@@ -982,7 +985,7 @@ th { background: #EEF3F1; color: var(--primary); font-weight: 700; }
   font-weight: 600;
 }
 .monthly-table tr.is-today {
-  background: rgba(18, 43, 37, 0.12);
+  background: rgba(11, 34, 57, 0.12);
   outline: 2px solid var(--accent);
   font-weight: 700;
 }
@@ -1035,7 +1038,7 @@ th { background: #EEF3F1; color: var(--primary); font-weight: 700; }
 }
 .perm-badge {
   display: inline-block;
-  background: #EEF3F1;
+  background: #EDF3F8;
   color: var(--primary);
   border: 1px solid var(--border);
   font-size: 0.74rem;
@@ -1056,4 +1059,53 @@ th { background: #EEF3F1; color: var(--primary); font-weight: 700; }
   border-radius: 8px;
   margin-bottom: 0.6rem;
   background: var(--bg);
+}
+
+/* Andalusian Geometric Divider Strip */
+.islamic-divider {
+  height: 6px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--primary) 0px,
+    var(--primary) 10px,
+    var(--accent) 10px,
+    var(--accent) 15px,
+    var(--primary-light) 15px,
+    var(--primary-light) 20px
+  );
+}
+
+/* Real Photo Gallery Grid & Lightbox */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+}
+.gallery-card {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.gallery-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+.gallery-card img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  display: block;
+}
+.gallery-card figcaption {
+  padding: 0.55rem 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+@media (max-width: 768px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
 }
