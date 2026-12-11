@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="nb" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nor Kultursenter Harstad | مركز نور الثقافي هارستاد</title>
+  <meta name="description" content="Nor Kultursenter Harstad (Org.nr. 995 361 485) – Strandgata 19, 9405 Harstad. Bønnetider, medlemskap med BankID, aktiviteter og byggutvikling.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Urgent Alert Banner -->
+  <div class="alert-banner" id="alertBanner">
+    <span data-i18n="alert">Generalforsamling og oppdateringer publiseres nå åpent her og via SMS til alle 548 medlemmer.</span>
+    <button onclick="document.getElementById('alertBanner').style.display='none'" aria-label="Lukk">✕</button>
+  </div>
+
+  <!-- Top Header & Dropdown Menu -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <!-- Custom SVG Emblem inspired by official Nor Kultursenter Harstad Logo -->
+        <svg class="brand-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Nor Kultursenter Logo">
+          <rect width="100" height="100" rx="14" fill="#0D201B"/>
+          <path d="M50 10 C32 22 20 34 20 50 V84 H80 V50 C80 34 68 22 50 10 Z" stroke="#C8A253" stroke-width="3" fill="#122B25"/>
+          <path d="M26 56 L42 36 L55 50 L66 39 L76 56" stroke="#F5F5F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M26 68 Q40 62 54 68 Q66 73 76 68" stroke="#C8A253" stroke-width="2.2" fill="none"/>
+          <path d="M54 64 V54 Q62 46 70 54 V64 Z" stroke="#F5F5F0" stroke-width="2" fill="#1C3F37"/>
+          <line x1="72" y1="64" x2="72" y2="43" stroke="#C8A253" stroke-width="2.2"/>
+          <circle cx="62" cy="46" r="2" fill="#C8A253"/>
+        </svg>
+        <div class="brand-text">
+          <h1 data-i18n="brandTitle">NOR KULTURSENTER</h1>
+          <span data-i18n="brandSub">Harstad • Strandgata 19</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <div class="nav-item"><a href="#top" class="nav-link active" data-i18n="navHome">Hjem</a></div>
+        <div class="nav-item">
+          <button class="nav-link" data-i18n="navPages">Sider ▾</button>
+          <div class="dropdown-menu">
+            <a href="#about" data-i18n="navAbout">Om oss & Komiteer</a>
+            <a href="#bylaws" data-i18n="navBylaws">Vedtekter</a>
+            <a href="#building" data-i18n="navBuilding">Byggutvikling</a>
+            <a href="#activities" data-i18n="navActivities">Aktiviteter & Skole</a>
+            <a href="#membership" data-i18n="navMembership">Medlemskap (BankID)</a>
+            <a href="#donate" data-i18n="navDonate">Støtt oss</a>
+            <a href="#contact" data-i18n="navContact">Kontakt & Hjelp</a>
+          </div>
+        </div>
+        <div class="nav-item"><a href="#building" class="nav-link" data-i18n="navBuilding">Byggutvikling</a></div>
+        <div class="nav-item"><a href="#activities" class="nav-link" data-i18n="navActivities">Aktiviteter & Skole</a></div>
+        <div class="nav-item"><a href="#membership" class="nav-link" data-i18n="navMembership">Medlemskap (BankID)</a></div>
+        <div class="nav-item"><a href="#contact" class="nav-link" data-i18n="navContact">Kontakt & Hjelp</a></div>
+      </nav>
+
+      <div class="header-actions">
+        <select id="langSelect" class="lang-select" onchange="setLanguage(this.value)" aria-label="Velg språk">
+          <option value="nb">Norsk</option>
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+          <option value="ur">اردو</option>
+        </select>
+        <a href="#donate" class="btn-gold" data-i18n="navDonate">Støtt oss</a>
+        <button class="mobile-menu-btn" onclick="document.getElementById('mainNav').classList.toggle('open')" aria-label="Meny">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Option 2: Sticky Side Quick-Access Icons Bar (Desktop) -->
+  <aside class="side-quick-bar" aria-label="Hurtignavigasjon">
+    <a href="#membership" class="side-icon-btn">🪪 <span class="tooltip" data-i18n="qMember">Bli medlem</span></a>
+    <a href="#activities" class="side-icon-btn">📅 <span class="tooltip" data-i18n="qActivities">Aktiviteter</span></a>
+    <a href="#building" class="side-icon-btn">🕌 <span class="tooltip" data-i18n="qBuilding">Byggprosjekt</span></a>
+    <a href="#donate" class="side-icon-btn">💛 <span class="tooltip" data-i18n="qDonate">Vipps & Nødfond</span></a>
+    <a href="#bylaws" class="side-icon-btn">📜 <span class="tooltip" data-i18n="qBylaws">Vedtekter</span></a>
+    <a href="#contact" class="side-icon-btn">🔒 <span class="tooltip" data-i18n="qHelp">Konfidensiell hjelp</span></a>
+  </aside>
+
+  <main class="container" id="top">
+
+    <!-- HERO: Center Image Slider + Fixed Info Panel (Prayer Times, Weather, Sunrise/Sunset) -->
+    <section class="hero-grid">
+      <div class="hero-slider">
+        <div id="sliderSlides"></div>
+        <button class="slider-nav slider-prev" onclick="prevSlide()" aria-label="Forrige">❮</button>
+        <button class="slider-nav slider-next" onclick="nextSlide()" aria-label="Neste">❯</button>
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
+
+      <div class="info-panel" id="prayerPanel">
+        <div>
+          <div class="panel-header">
+            <h3 data-i18n="prayerTitle">Bønnetider – Harstad</h3>
+            <span class="panel-date" id="todayDate"></span>
+          </div>
+
+          <div class="weather-sun-bar" style="margin-top:0.85rem;">
+            <div class="ws-item">
+              <small data-i18n="tempLabel">Temperatur</small>
+              <strong id="harstadTemp">...</strong>
+            </div>
+            <div class="ws-item">
+              <small data-i18n="sunriseLabel">Soloppgang</small>
+              <strong id="harstadSunrise">...</strong>
+            </div>
+            <div class="ws-item">
+              <small data-i18n="sunsetLabel">Solnedgang</small>
+              <strong id="harstadSunset">...</strong>
+            </div>
+          </div>
+
+          <ul class="prayer-list" id="prayerList" style="margin-top:0.85rem;"></ul>
+        </div>
+
+        <div class="prayer-footer">
+          <span data-i18n="tawkitSource">Kilde: Tawkit.net (Harstad)</span>
+          <a href="https://offline.tawkit.net/" target="_blank" rel="noopener">Tawkit Live ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Access Icon Cards -->
+    <section class="quick-icons-grid">
+      <a href="#membership" class="quick-card"><div class="q-icon">🪪</div><span data-i18n="qMember">Bli medlem</span></a>
+      <a href="#activities" class="quick-card"><div class="q-icon">📅</div><span data-i18n="qActivities">Aktiviteter</span></a>
+      <a href="#building" class="quick-card"><div class="q-icon">🕌</div><span data-i18n="qBuilding">Byggprosjekt</span></a>
+      <a href="#donate" class="quick-card"><div class="q-icon">💛</div><span data-i18n="qDonate">Vipps & Nødfond</span></a>
+      <a href="#bylaws" class="quick-card"><div class="q-icon">📜</div><span data-i18n="qBylaws">Vedtekter</span></a>
+      <a href="#contact" class="quick-card"><div class="q-icon">🔒</div><span data-i18n="qHelp">Konfidensiell hjelp</span></a>
+    </section>
+
+    <!-- 1. ABOUT & 5 COMMITTEES -->
+    <section class="section" id="about">
+      <div class="section-header">
+        <h2 data-i18n="aboutTitle">Om senteret, åpenhet og de 5 komiteene</h2>
+        <p data-i18n="aboutDesc">Nor Kultursenter Harstad (Org.nr. 995 361 485) har 548 godkjente medlemmer og eier det historiske bygget «Apotekergården» (Strandgata 19, 1 291 m², gjeldfri eiendom fra 1894–1898).</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>1. Teknisk- og vedlikeholdskomité</h3><p>Takreparasjon, forsikring, oppfølging av Harstad kommune og organisering av faglært dugnad.</p></div>
+        <div class="card"><h3>2. Prosjekt- og finansieringskomité</h3><p>Tilskuddssøknader (Kulturminnefondet, Samfunnsløftet, IMDi, BUFDIR) og regnskapsmessig kontroll.</p></div>
+        <div class="card"><h3>3. Utdannings-, oppvekst- og kvinnekomité</h3><p>Koranskole, arabisk, gratis leksehjelp, kvinnekurs og forebyggende seminarer for ungdom.</p></div>
+        <div class="card"><h3>4. Sosial-, samholds- og dawahkomité</h3><p>Velkomstordning for nye familier, sykebesøk, samholdstiltak og behandling av nødfondsøknader.</p></div>
+        <div class="card"><h3>5. Ungdoms-, idretts- og fritidskomité</h3><p>Ungdomsklubb knyttet til moskeen, sport, turer og tidlig planlegging av Eid-lokaler.</p></div>
+        <div class="card" style="background:#EEF3F1;"><h3>Åpenhet & Styrearbeid</h3><p>7 styremedlemmer (minst 40 % kvinner), 2 års periode, åpen dør-politikk og SMS-varsling til alle medlemmer.</p></div>
+      </div>
+    </section>
+
+    <!-- 2. BYLAWS (VEDTEKTER) IN 4 LANGUAGES -->
+    <section class="section" id="bylaws">
+      <div class="section-header">
+        <h2 data-i18n="bylawsTitle">Senterets vedtekter (4 språk)</h2>
+        <p data-i18n="bylawsDesc">Her kan alle medlemmer lese vedtektene i sin helhet på sitt foretrukne språk for full åpenhet.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h3 data-i18n="bylaw1T">§ 1 Navn og formål</h3><p data-i18n="bylaw1B"></p></div>
+        <div class="card"><h3 data-i18n="bylaw2T">§ 2 Medlemskap</h3><p data-i18n="bylaw2B"></p></div>
+        <div class="card"><h3 data-i18n="bylaw3T">§ 3 Styre og kjønnsbalanse</h3><p data-i18n="bylaw3B"></p></div>
+        <div class="card"><h3 data-i18n="bylaw4T">§ 4 Økonomi og åpenhet</h3><p data-i18n="bylaw4B"></p></div>
+      </div>
+    </section>
+
+    <!-- 3. BUILDING DEVELOPMENT -->
+    <section class="section" id="building">
+      <div class="section-header">
+        <h2 data-i18n="buildingTitle">Byggutvikling og fremdriftsplan (Apotekergården)</h2>
+        <p data-i18n="buildingDesc">Trinnvis oppussing av Strandgata 19. Medlemmer med faglig erfaring inviteres til å gi innspill og delta på dugnad.</p>
+      </div>
+      <div class="card" style="margin-bottom:1.25rem;">
+        <h3 data-i18n="roofGoal">Førsteprioritet: Takreparasjon & bygningsforsikring</h3>
+        <div class="progress-box">
+          <div class="progress-meta"><span>Innsamlet / المحصّل: kr 85 000</span><span>Mål / الهدف: kr 300 000 (28%)</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:28%;"></div></div>
+        </div>
+        <p>Strandgata 19 (1 291 m², gjeldfri): 1. Tak og forsikring → 2. Brukstillatelse, 1. og 2. etasje → 3. Underetasje (skole & seminarrom) → 4. Ungdomsklubb & loftsleiligheter.</p>
+      </div>
+    </section>
+
+    <!-- 4. ACTIVITIES & EDUCATION -->
+    <section class="section" id="activities">
+      <div class="section-header">
+        <h2 data-i18n="activitiesTitle">Aktiviteter, koranskole og leksehjelp</h2>
+        <p data-i18n="activitiesDesc">Oversikt over faste ukentlige og månedlige tilbud for barn, ungdom, kvinner og familier.</p>
+      </div>
+      <div class="filter-pills">
+        <button class="pill active" onclick="filterActivities('all', this)">Alle / الكل</button>
+        <button class="pill" onclick="filterActivities('school', this)">Skole / المدرسة</button>
+        <button class="pill" onclick="filterActivities('women', this)">Kvinner / النساء</button>
+        <button class="pill" onclick="filterActivities('youth', this)">Ungdom / الشباب</button>
+      </div>
+      <div class="grid-3">
+        <div class="card activity-card" data-cat="school"><h3>Koranskole & Arabisk</h3><p>Lørdag & søndag kl. 11:00–14:00 • Strandgata 19.</p></div>
+        <div class="card activity-card" data-cat="school"><h3>Gratis Leksehjelp</h3><p>Onsdager kl. 16:30–18:30 for grunnskole og videregående.</p></div>
+        <div class="card activity-card" data-cat="women"><h3>Undervisning for kvinner</h3><p>Søndager kl. 14:30–16:00 i tilrettelagt kvinneavdeling.</p></div>
+        <div class="card activity-card" data-cat="youth"><h3>Ungdomstreff & Seminar</h3><p>Annenhver fredag etter Isha – idrett, dialog og forebygging.</p></div>
+      </div>
+    </section>
+
+    <!-- 5. MEMBERSHIP PORTAL (BankID + Nour.pdf Form + Withdrawal) -->
+    <section class="section" id="membership">
+      <div class="section-header">
+        <h2 data-i18n="memTitle">Digitalt medlemskap (BankID)</h2>
+        <p data-i18n="memDesc">Elektronisk innmelding og utmelding i tråd med trossamfunnsloven og GDPR.</p>
+      </div>
+
+      <div class="bankid-box">
+        <div>
+          <h3 data-i18n="bankidTitle" style="color:#fff;margin-bottom:0.25rem;">Bekreft identitet med BankID</h3>
+          <p data-i18n="bankidSub" style="color:#C7D2FE;font-size:0.9rem;">For å sikre korrekt 11-sifret fødselsnummer og gyldig elektronisk signatur.</p>
+          <div id="bankidStatus" style="margin-top:0.4rem;font-size:0.88rem;"></div>
+        </div>
+        <button type="button" class="bankid-btn" onclick="simulateBankID()" data-i18n="bankidBtn">Logg inn med BankID (Demo)</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchMemTab('tabJoinPanel', this)" data-i18n="tabJoin">Registreringsskjema (Innmelding)</button>
+        <button class="tab-btn" onclick="switchMemTab('tabLeavePanel', this)" data-i18n="tabLeave">Utmeldingsskjema</button>
+      </div>
+
+      <!-- Registration Form matching Nour.pdf -->
+      <div id="tabJoinPanel" class="tab-panel active card">
+        <div id="joinFormWrap" style="opacity:0.55;pointer-events:none;transition:opacity 0.3s;">
+          <div class="notice-box" data-i18n="nourNotice">Støtt Nor kultursenter ved å registrere deg og din familie. Det koster ingenting, og er til stor hjelp for Nor kultursenter Harstad.</div>
+          <div class="notice-box danger" data-i18n="nourWarn">NB: du/dere kan ikke være registrert i to trossamfunn samtidig.</div>
+
+          <form onsubmit="handleJoinSubmit(event)">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Fornavn / الاسم الأول</th><th>Etternavn / العائلة</th><th>Personnummer (11 siffer)</th><th></th></tr>
+                </thead>
+                <tbody id="familyTableBody">
+                  <tr>
+                    <td><input type="text" placeholder="Fornavn" required style="width:100%;padding:0.4rem;"></td>
+                    <td><input type="text" placeholder="Etternavn" required style="width:100%;padding:0.4rem;"></td>
+                    <td><input type="text" maxlength="11" placeholder="11 siffer" class="fnr-input" required style="width:100%;padding:0.4rem;"></td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <button type="button" class="btn-outline" onclick="addFamilyRow()" style="margin-bottom:1.2rem;">+ Legg til familiemedlem / إضافة فرد من العائلة</button>
+
+            <div class="form-grid">
+              <div class="form-group"><label>Adresse / العنوان</label><input type="text" required placeholder="Strandgata 19"></div>
+              <div class="form-group"><label>Postnr / الرمز البريدي</label><input type="text" maxlength="4" required placeholder="9405"></div>
+              <div class="form-group"><label>Kommune / البلدية</label><input type="text" value="Harstad" required></div>
+              <div class="form-group"><label>Mobilnr / الجوال (SMS)</label><input type="tel" required placeholder="8 siffer"></div>
+              <div class="form-group"><label>Foretrukket SMS-språk / لغة الرسائل</label>
+                <select><option value="nb">Norsk</option><option value="ar">العربية</option><option value="en">English</option><option value="ur">اردو</option></select>
+              </div>
+              <div class="form-group"><label>Dato / التاريخ</label><input type="date" id="joinDate" readonly></div>
+            </div>
+
+            <label style="display:flex;align-items:center;gap:0.5rem;margin:0.8rem 0 1.1rem;font-size:0.9rem;">
+              <input type="checkbox" required> Jeg bekrefter at jeg ikke er registrert i et annet trossamfunn og godtar personvernerklæringen (GDPR).
+            </label>
+            <button type="submit" class="btn-primary">Signer med BankID og send inn / التوقيع والإرسال</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Withdrawal Form -->
+      <div id="tabLeavePanel" class="tab-panel card">
+        <div id="leaveFormWrap" style="opacity:0.55;pointer-events:none;transition:opacity 0.3s;">
+          <form onsubmit="handleLeaveSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group"><label>Fullt navn / الاسم الكامل</label><input type="text" required></div>
+              <div class="form-group"><label>Personnummer (11 siffer)</label><input type="text" maxlength="11" required></div>
+              <div class="form-group"><label>Dato / التاريخ</label><input type="date" id="leaveDate" readonly></div>
+              <div class="form-group"><label>Årsak (valgfritt / اختياري)</label>
+                <select><option>Ønsker ikke å oppgi</option><option>Flytting fra Harstad</option><option>Annet</option></select>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary" style="background:var(--danger);">Bekreft utmelding med BankID / تأكيد الانسحاب</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DONATIONS & SEPARATE NØDFOND -->
+    <section class="section" id="donate">
+      <div class="section-header">
+        <h2 data-i18n="donateTitle">Donasjoner og frivillig nødfond (Vipps)</h2>
+        <p data-i18n="donateDesc">Strengt regnskapsmessig skille mellom drift/byggprosjekter og det frivillige solidaritetsfondet (§ 5).</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>🕌 Kanal 1: Moskédrift & Byggprosjekt</h3>
+          <p style="margin-bottom:0.85rem;">Til takreparasjon (kr 300 000), 1. etasje, koranskole og daglig drift.</p>
+          <p><strong>Vipps (Drift/Bygg):</strong> # [Sett inn Vipps-nr 1]</p>
+          <p style="margin-bottom:1rem;"><strong>Kontonr.:</strong> [Sett inn hovedkonto]</p>
+          <button class="btn-gold" onclick="alert('Kobles til Vipps ePayment / Recurring API for Drift & Bygg')">Støtt med Vipps</button>
+        </div>
+        <div class="card" style="border-color:var(--accent);">
+          <h3>💛 Kanal 2: Frivillig Solidaritets- og Nødfond</h3>
+          <p style="margin-bottom:0.85rem;">100 % frivillige medlemsdonasjoner — helt atskilt fra statstilskudd (§ 5). Hjelper medlemmer i akutte kriser med streng taushetsplikt.</p>
+          <p><strong>Vipps (Nødfond):</strong> # [Sett inn separat Vipps-nr 2]</p>
+          <p style="margin-bottom:1rem;"><strong>Egen bankkonto:</strong> [Sett inn egen Nødfond-konto]</p>
+          <button class="btn-primary" onclick="alert('Kobles til separat Vipps MSN for Nødfond')">Gi til Nødfond</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT & CONFIDENTIAL AID -->
+    <section class="section" id="contact">
+      <div class="section-header">
+        <h2 data-i18n="contactTitle">Kontakt oss & Konfidensiell nødhjelp</h2>
+        <p data-i18n="contactDesc">Åpen dør-politikk: Send vanlige henvendelser til post@norkultursenter.no, eller bruk det krypterte skjemaet for nødhjelp.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>✉️ Raسلنا / Kontakt oss (post@norkultursenter.no)</h3>
+          <form onsubmit="handleGeneralContact(event)" style="margin-top:0.85rem;">
+            <div class="form-group"><label>Navn (valgfritt / الاسم)</label><input type="text"></div>
+            <div class="form-group"><label>E-post / Mobil</label><input type="text" required></div>
+            <div class="form-group"><label>Melding / الرسالة</label><textarea rows="4" required></textarea></div>
+            <button type="submit" class="btn-primary">Send til post@norkultursenter.no</button>
+          </form>
+        </div>
+        <div class="card" style="background:#F3F7F6;">
+          <h3>🔒 Konfidensiell søknad – Nødfond</h3>
+          <p style="margin-bottom:0.85rem;font-size:0.86rem;">Sendes aldri på vanlig e-post. Kryptert tilgang kun for tremannsutvalget.</p>
+          <form onsubmit="handleAidSubmit(event)">
+            <div class="form-group"><label>Navn / الاسم</label><input type="text" required></div>
+            <div class="form-group"><label>Mobilnr / رقم الهاتف</label><input type="tel" required></div>
+            <div class="form-group"><label>Kategori / نوع الحالة</label>
+              <select><option>Akutt økonomisk krise / أزمة مالية</option><option>Sykdom / ظرف صحي</option><option>Gravferd / جنازة</option><option>Familierådgivning / استشارة أسرية</option></select>
+            </div>
+            <div class="form-group"><label>Kort beskrivelse / وصف موجز</label><textarea rows="3" required></textarea></div>
+            <button type="submit" class="btn-gold">Send kryptert søknad</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <h4>NOR KULTURSENTER HARSTAD</h4>
+        <ul>
+          <li>Strandgata 19, 9405 Harstad («Apotekergården»)</li>
+          <li>Org.nr.: 995 361 485</li>
+          <li>E-post: <a href="mailto:post@norkultursenter.no">post@norkultursenter.no</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Juridisk & Åpenhet</h4>
+        <ul>
+          <li><a href="javascript:void(0)" onclick="openModal('privacyModal')" data-i18n="privacyLink">Personvernerklæring (GDPR)</a></li>
+          <li><a href="javascript:void(0)" onclick="openModal('sitemapModal')" data-i18n="sitemapLink">Nettstedskart (Sitemap)</a></li>
+          <li><a href="#bylaws" data-i18n="navBylaws">Vedtekter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Administrasjon</h4>
+        <p style="font-size:0.86rem;margin-bottom:0.75rem;">Enkel styreportal for bilder, aktiviteter, medlemsregister og SMS.</p>
+        <button class="btn-gold" onclick="openModal('adminModal')" data-i18n="adminBtn">Styreportal (Admin Demo)</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Sticky Bar -->
+  <div class="mobile-bottom-bar">
+    <a href="#prayerPanel">🕌 <span>Bønn</span></a>
+    <a href="#donate">💛 <span>Vipps</span></a>
+    <a href="#membership">🪪 <span>Medlem</span></a>
+  </div>
+
+  <!-- ADMIN DASHBOARD DEMO MODAL -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('adminModal')">✕</button>
+      <h2 style="color:var(--primary);margin-bottom:1rem;">⚙️ Styreportal / لوحة تحكم المجلس (Demo)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>🖼️ Legg til bilde i forsiden (Slider)</h3>
+          <form onsubmit="addSlideFromAdmin(event)" style="margin-top:0.6rem;">
+            <div class="form-group"><label>Tittel / العنوان</label><input id="admTitle" required></div>
+            <div class="form-group"><label>Kort tekst / نبذة عن النشاط</label><textarea id="admSummary" rows="2" required></textarea></div>
+            <div class="form-group"><label>Bilde-URL (valgfritt)</label><input id="admImg" placeholder="https://..."></div>
+            <button type="submit" class="btn-primary">Publiser til forsiden</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>📱 Send gruppe-SMS til medlemmer</h3>
+          <div class="form-group" style="margin-top:0.6rem;">
+            <label>Mottakerliste</label>
+            <select><option>Alle aktive medlemmer (548)</option><option>Kvinner</option><option>Ungdom</option><option>Dugnad / Håndverkere</option></select>
+          </div>
+          <div class="form-group">
+            <label>SMS-tekst (Norsk / العربية / اردو)</label>
+            <textarea id="admSmsText" rows="3" oninput="updateSmsCounter()" placeholder="Skriv melding..."></textarea>
+            <small id="smsCountInfo" style="color:var(--muted);">0 tegn</small>
+          </div>
+          <button class="btn-gold" onclick="alert('Kobles til Sveve.no / Link Mobility SMS API')">Send SMS (Demo)</button>
+        </div>
+      </div>
+      <div class="card" style="margin-top:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
+        <div><strong>📋 Medlemsregister (548 medlemmer)</strong><p style="font-size:0.85rem;">Eksporter godkjent liste til Statsforvalteren (CSV).</p></div>
+        <button class="btn-outline" onclick="exportMembersCSV()">Eksporter CSV (Demo)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVACY MODAL -->
+  <div class="modal-backdrop" id="privacyModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('privacyModal')">✕</button>
+      <h2 style="color:var(--primary);margin-bottom:0.75rem;">Personvernerklæring (GDPR) / إقرار الخصوصية</h2>
+      <p style="font-size:0.92rem;margin-bottom:0.6rem;"><strong>Behandlingsansvarlig:</strong> Nor Kultursenter Harstad (Org.nr. 995 361 485), Strandgata 19, 9405 Harstad. Kontakt: post@norkultursenter.no.</p>
+      <p style="font-size:0.92rem;margin-bottom:0.6rem;"><strong>Formål og rettslig grunnlag:</strong> Innsamling av navn og fødselsnummer skjer med hjemmel i trossamfunnsloven og GDPR art. 9 for medlemsregistrering og lovpålagt rapportering til Statsforvalteren.</p>
+      <p style="font-size:0.92rem;"><strong>Sikkerhet:</strong> Alle fødselsnumre og søknader til Nødfond lagres kryptert (AES-256) innenfor EU/EØS. Ingen sporingskapsler (cookies) til reklame brukes.</p>
+    </div>
+  </div>
+
+  <!-- SITEMAP MODAL -->
+  <div class="modal-backdrop" id="sitemapModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('sitemapModal')">✕</button>
+      <h2 style="color:var(--primary);margin-bottom:0.75rem;">Nettstedskart / خريطة الموقع</h2>
+      <ul style="padding-inline-start:1.2rem;line-height:2;">
+        <li><a href="#top" onclick="closeModal('sitemapModal')">/ — Forside (Slider, Bønnetider, Vær)</a></li>
+        <li><a href="#about" onclick="closeModal('sitemapModal')">/#about — Om oss & 5 komiteer</a></li>
+        <li><a href="#bylaws" onclick="closeModal('sitemapModal')">/#bylaws — Vedtekter (NB, EN, AR, UR)</a></li>
+        <li><a href="#building" onclick="closeModal('sitemapModal')">/#building — Byggutvikling (Apotekergården)</a></li>
+        <li><a href="#activities" onclick="closeModal('sitemapModal')">/#activities — Aktiviteter & Koranskole</a></li>
+        <li><a href="#membership" onclick="closeModal('sitemapModal')">/#membership — Innmelding & Utmelding (BankID)</a></li>
+        <li><a href="#donate" onclick="closeModal('sitemapModal')">/#donate — Vipps & Frivillig Nødfond</a></li>
+        <li><a href="#contact" onclick="closeModal('sitemapModal')">/#contact — Kontakt (post@norkultursenter.no) & Nødhjelp</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="js/translations.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
