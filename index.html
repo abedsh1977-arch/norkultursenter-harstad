@@ -1,691 +1,601 @@
 <!DOCTYPE html>
-<html lang="no" dir="ltr">
+<html lang="nb" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nor Kultursenter Harstad — Bønnetider, Aktiviteter &amp; Fellesskap</title>
-  <meta name="description" content="Offisiell nettside for Nor Kultursenter Harstad. Presise bønnetider for Harstad, koranskole, kvinne- og ungdomsaktiviteter, nyheter og BankID-medlemskap." />
-  <link rel="icon" type="image/png" href="images/logo.png?v=20261211v3" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="css/style.css?v=20261211v3" />
-  <!-- Embedded Image Fallback Registry so graphics display even if images/ subfolder is omitted -->
-  <script src="js/image-fallbacks.js?v=20261211v3"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nor Kultursenter Harstad | مركز نور الثقافي هارستاد</title>
+  <meta name="description" content="Nor Kultursenter Harstad (Org.nr. 995 361 485) – Strandgata 19, 9405 Harstad. Nyheter, aktiviteter, bønnetider og medlemskap.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <!-- ======================================================================
-       HEADER & 4-LANGUAGE PUBLIC NAVIGATION (No public Admin link)
-       ====================================================================== -->
+  <!-- Top Header with Official Logo & Dropdown Menu -->
   <header class="site-header">
-    <div class="container header-inner">
-      <a href="#home" class="brand">
-        <img src="images/logo.png?v=20261211v3" onerror="window.nkhImgError(this, 'images/logo.png')" alt="Nor Kultursenter Harstad Logo" class="brand-logo" />
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <img src="images/logo.png" alt="Nor Kultursenter Harstad Logo" class="brand-logo">
         <div class="brand-text">
-          <span class="brand-title" data-i18n="brandTitle">Nor Kultursenter</span>
-          <span class="brand-sub" data-i18n="brandSub">Harstad • Fellesskap &amp; Kultur</span>
+          <h1 data-i18n="brandTitle">NOR KULTURSENTER</h1>
+          <span data-i18n="brandSub">Harstad • Strandgata 19</span>
         </div>
       </a>
 
-      <ul class="nav-links" id="main-nav-links">
-        <li><a href="#home" data-i18n="navHome">Hjem</a></li>
-        <li><a href="#prayer-section" data-i18n="navPrayer">Bønnetider</a></li>
-        <li><a href="#activities" data-i18n="navActivities">Aktiviteter</a></li>
-        <li><a href="#news" data-i18n="navNews">Nyheter</a></li>
-        <li><a href="#membership" data-i18n="navMembership">Medlemskap</a></li>
-        <li><a href="#bylaws" data-i18n="navBylaws">Vedtekter</a></li>
-      </ul>
+      <nav class="main-nav" id="mainNav">
+        <div class="nav-item"><a href="#top" class="nav-link active" data-i18n="navHome">Hjem</a></div>
+        <div class="nav-item"><a href="#newsSection" class="nav-link" data-i18n="navActivities">Nyheter & Aktiviteter</a></div>
+        <div class="nav-item">
+          <button class="nav-link" data-i18n="navPages">Meny / Sider ▾</button>
+          <div class="dropdown-menu">
+            <button onclick="openModal('membershipModal')">🪪 <span data-i18n="navMembership">Medlemskap (BankID)</span></button>
+            <button onclick="openModal('bylawsModal')">📜 <span data-i18n="navBylaws">Vedtekter</span></button>
+            <button onclick="openModal('buildingModal')">🕌 <span data-i18n="navBuilding">Moské & Byggprosjekt</span></button>
+            <button onclick="openModal('aboutModal')">🏛️ <span data-i18n="navAbout">Om oss & Komiteer</span></button>
+            <button onclick="openModal('donateModal')">💛 <span data-i18n="navDonate">Støtt oss</span></button>
+            <button onclick="openModal('contactModal')">✉️ <span data-i18n="navContact">Kontakt & Nødhjelp</span></button>
+          </div>
+        </div>
+        <div class="nav-item"><button class="nav-link" onclick="openModal('membershipModal')" data-i18n="navMembership">Medlemskap (BankID)</button></div>
+        <div class="nav-item"><button class="nav-link" onclick="openModal('contactModal')" data-i18n="navContact">Kontakt & Nødhjelp</button></div>
+      </nav>
 
       <div class="header-actions">
-        <div class="lang-switcher" role="group" aria-label="Language Switcher">
-          <button type="button" class="lang-btn active" data-lang="no">NO</button>
-          <button type="button" class="lang-btn" data-lang="ar">عربي</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="ur">اردو</button>
-        </div>
-        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Menu">☰</button>
+        <select id="langSelect" class="lang-select" onchange="setLanguage(this.value)" aria-label="Velg språk">
+          <option value="nb">Norsk</option>
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+          <option value="ur">اردو</option>
+        </select>
+        <button class="btn-gold" onclick="openModal('donateModal')" data-i18n="navDonate">Støtt oss</button>
+        <button class="mobile-menu-btn" onclick="document.getElementById('mainNav').classList.toggle('open')" aria-label="Meny">☰</button>
       </div>
     </div>
   </header>
 
-  <!-- ======================================================================
-       HERO SECTION WITH BUILDING EXTERIOR & LIVE WEATHER
-       ====================================================================== -->
-  <section id="home" class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="hero-badge">
-          <span>☪</span>
-          <span data-i18n="heroBadge">Offisiell portal • Harstad, Norge</span>
-        </div>
-        <h1 data-i18n="heroTitle" data-i18n-html="true">
-          Et samlende hjem for <span>tro, kunnskap og fellesskap</span> i Harstad
-        </h1>
-        <p data-i18n="heroDesc">
-          Nor Kultursenter Harstad tilbyr presise bønnetider for nordområdene, koran- og språkskole, kvinne- og ungdomsprogrammer samt trygge familieaktiviteter for hele lokalsamfunnet.
-        </p>
+  <!-- Floating Side Quick-Access Icons Bar (Desktop) -->
+  <aside class="side-quick-bar" aria-label="Hurtignavigasjon">
+    <button class="side-icon-btn" onclick="openModal('membershipModal')">🪪 <span class="tooltip" data-i18n="qMember">Bli medlem</span></button>
+    <button class="side-icon-btn" onclick="openModal('donateModal')">💛 <span class="tooltip" data-i18n="qDonate">Støtt oss (Vipps)</span></button>
+    <button class="side-icon-btn" onclick="openModal('bylawsModal')">📜 <span class="tooltip" data-i18n="qBylaws">Vedtekter</span></button>
+    <button class="side-icon-btn" onclick="openModal('buildingModal')">🕌 <span class="tooltip" data-i18n="qBuilding">Vår moské</span></button>
+    <button class="side-icon-btn" onclick="openModal('aboutModal')">🏛️ <span class="tooltip" data-i18n="qAbout">Om senteret</span></button>
+    <button class="side-icon-btn" onclick="openModal('contactModal')">✉️ <span class="tooltip" data-i18n="qContact">Kontakt & Hjelp</span></button>
+  </aside>
 
-        <div class="hero-cta-group">
-          <a href="#prayer-section" class="btn btn-gold" data-i18n="heroBtnPrayer">Se dagens bønnetider</a>
-          <a href="#membership" class="btn btn-outline-light" data-i18n="heroBtnJoin">Bli medlem (BankID)</a>
-        </div>
+  <!-- CLEAN HOME PAGE: ONLY Hero Slider + Fixed Prayer/Weather Panel + Quick Icons + News & Activities -->
+  <main class="container" id="top">
 
-        <div class="weather-pill">
-          <span>❄</span>
-          <span id="harstad-weather-text" data-i18n="weatherLoading">Laster vær for Harstad...</span>
-        </div>
+    <section class="hero-grid">
+      <!-- Center Image Slider with Real Mosque Photos -->
+      <div class="hero-slider">
+        <div id="sliderSlides"></div>
+        <button class="slider-nav slider-prev" onclick="prevSlide()" aria-label="Forrige">❮</button>
+        <button class="slider-nav slider-next" onclick="nextSlide()" aria-label="Neste">❯</button>
+        <div class="slider-dots" id="sliderDots"></div>
       </div>
 
-      <div class="hero-visual">
-        <img src="images/building-exterior.png?v=20261211v3" onerror="window.nkhImgError(this, 'images/building-exterior.png')" alt="Nor Kultursenter Harstad Bygning" />
-        <div class="hero-caption">
-          <span data-i18n="buildingCaptionLeft">Nor Kultursenter Harstad — Samlingspunkt i nord</span>
-          <span data-i18n="buildingCaptionRight">68.80° N • 16.54° Ø</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="islamic-divider"></div>
-
-  <!-- ======================================================================
-       HARSTAD PRAYER TIMES & MONTHLY TIMETABLE (TAWKIT CALIBRATED)
-       ====================================================================== -->
-  <section id="prayer-section" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-kicker" data-i18n="prayerKicker">Kalibrert etter Tawkit.net &amp; Norsk Islamsk Råd</span>
-        <h2 data-i18n="prayerTitle">Bønnetider for Harstad</h2>
-        <p data-i18n="prayerSubtitle">Nøyaktige tider tilpasset Harstads høye breddegrad (68.80° N), inkludert mørketid og midnattssol.</p>
-      </div>
-
-      <div class="prayer-wrapper">
-        <div class="prayer-top-bar">
-          <div class="prayer-location">
-            <h3 data-i18n="prayerCityTitle">Harstad, Troms (Europe/Oslo)</h3>
-            <div class="prayer-dates" id="today-date-display">---</div>
+      <!-- Fixed Info Panel: Harstad Prayer Times + Weather + Sunrise/Sunset -->
+      <div class="info-panel" id="prayerPanel">
+        <div>
+          <div class="panel-header">
+            <h3 data-i18n="prayerTitle">Bønnetider – Harstad</h3>
+            <span class="panel-date" id="todayDate"></span>
           </div>
 
-          <div class="countdown-box">
-            <div class="countdown-label" data-i18n="nextPrayerLabel">Neste bønn om</div>
-            <div class="countdown-prayer-name" id="countdown-prayer-name">---</div>
-            <div class="countdown-timer" id="countdown-timer">--:--:--</div>
+          <div class="weather-sun-bar" style="margin-top:0.85rem;">
+            <div class="ws-item">
+              <small data-i18n="tempLabel">Temperatur</small>
+              <strong id="harstadTemp">...</strong>
+            </div>
+            <div class="ws-item">
+              <small data-i18n="sunriseLabel">Soloppgang</small>
+              <strong id="harstadSunrise">...</strong>
+            </div>
+            <div class="ws-item">
+              <small data-i18n="sunsetLabel">Solnedgang</small>
+              <strong id="harstadSunset">...</strong>
+            </div>
           </div>
+
+          <ul class="prayer-list" id="prayerList" style="margin-top:0.85rem;"></ul>
         </div>
 
-        <div class="prayer-cards-grid">
-          <div class="prayer-slot" data-prayer="fajr">
-            <div class="slot-name" data-i18n="fajr">Fajr</div>
-            <div class="slot-time" id="time-fajr">--:--</div>
-            <div class="slot-iqamah" id="iqamah-fajr">Iqamah: --:--</div>
-          </div>
-          <div class="prayer-slot" data-prayer="sunrise">
-            <div class="slot-name" data-i18n="sunrise">Soloppgang</div>
-            <div class="slot-time" id="time-sunrise">--:--</div>
-            <div class="slot-iqamah">—</div>
-          </div>
-          <div class="prayer-slot" data-prayer="dhuhr">
-            <div class="slot-name" data-i18n="dhuhr">Dhuhr</div>
-            <div class="slot-time" id="time-dhuhr">--:--</div>
-            <div class="slot-iqamah" id="iqamah-dhuhr">Iqamah: --:--</div>
-          </div>
-          <div class="prayer-slot" data-prayer="asr">
-            <div class="slot-name" data-i18n="asr">Asr</div>
-            <div class="slot-time" id="time-asr">--:--</div>
-            <div class="slot-iqamah" id="iqamah-asr">Iqamah: --:--</div>
-          </div>
-          <div class="prayer-slot" data-prayer="maghrib">
-            <div class="slot-name" data-i18n="maghrib">Maghrib</div>
-            <div class="slot-time" id="time-maghrib">--:--</div>
-            <div class="slot-iqamah" id="iqamah-maghrib">Iqamah: --:--</div>
-          </div>
-          <div class="prayer-slot" data-prayer="isha">
-            <div class="slot-name" data-i18n="isha">Isha</div>
-            <div class="slot-time" id="time-isha">--:--</div>
-            <div class="slot-iqamah" id="iqamah-isha">Iqamah: --:--</div>
+        <div>
+          <button type="button" class="monthly-prayer-btn" onclick="openMonthlyPrayerModal()" data-i18n="monthlyBtn">📅 Månedsplan (Skriv ut / Last ned)</button>
+          <div class="prayer-footer" style="margin-top:0.65rem;">
+            <span data-i18n="tawkitSource">Kilde: Tawkit.net (Harstad)</span>
+            <a href="https://offline.tawkit.net/" target="_blank" rel="noopener">Tawkit Live ↗</a>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="polar-note" data-i18n="polarNote">
-          Merk: I mørketiden (november–januar) og midnattssolen (mai–juli) beregnes Fajr og Isha etter godkjent høy-breddegradsmodell (Tawkit / MWL) for 68.80° N.
+    <!-- Quick Access Icon Buttons (Open Dedicated Popup Pages) -->
+    <section class="quick-icons-grid">
+      <button class="quick-card" onclick="openModal('membershipModal')"><div class="q-icon">🪪</div><span data-i18n="qMember">Bli medlem</span></button>
+      <button class="quick-card" onclick="openModal('donateModal')"><div class="q-icon">💛</div><span data-i18n="qDonate">Støtt oss (Vipps)</span></button>
+      <button class="quick-card" onclick="openModal('bylawsModal')"><div class="q-icon">📜</div><span data-i18n="qBylaws">Vedtekter</span></button>
+      <button class="quick-card" onclick="openModal('buildingModal')"><div class="q-icon">🕌</div><span data-i18n="qBuilding">Vår moské</span></button>
+      <button class="quick-card" onclick="openModal('aboutModal')"><div class="q-icon">🏛️</div><span data-i18n="qAbout">Om senteret</span></button>
+      <button class="quick-card" onclick="openModal('contactModal')"><div class="q-icon">✉️</div><span data-i18n="qContact">Kontakt & Hjelp</span></button>
+    </section>
+
+    <!-- Main Home Page Content: News & Activities -->
+    <section class="news-section" id="newsSection">
+      <div class="section-top">
+        <div>
+          <h2 data-i18n="newsHeading">Aktuelt, nyheter og aktiviteter</h2>
+          <p data-i18n="newsSub">Siste oppdateringer, undervisning og arrangementer i Nor Kultursenter Harstad.</p>
         </div>
-
-        <div class="prayer-toolbar">
-          <div class="prayer-controls">
-            <label for="month-selector" style="font-weight:700;" data-i18n="selectMonthLabel">Velg måned:</label>
-            <select id="month-selector">
-              <option value="2026-01">Januar 2026</option>
-              <option value="2026-02">Februar 2026</option>
-              <option value="2026-03">Mars 2026</option>
-              <option value="2026-04">April 2026</option>
-              <option value="2026-05">Mai 2026</option>
-              <option value="2026-06">Juni 2026</option>
-              <option value="2026-07">Juli 2026</option>
-              <option value="2026-08">August 2026</option>
-              <option value="2026-09">September 2026</option>
-              <option value="2026-10">Oktober 2026</option>
-              <option value="2026-11">November 2026</option>
-              <option value="2026-12" selected>Desember 2026</option>
-              <option value="2027-01">Januar 2027</option>
-              <option value="2027-02">Februar 2027</option>
-              <option value="2027-03">Mars 2027</option>
-            </select>
-          </div>
-
-          <div class="prayer-controls">
-            <button type="button" class="btn btn-sm btn-primary" id="btn-print-pdf" data-i18n="btnPrintPdf">Skriv ut / Lagre PDF</button>
-            <button type="button" class="btn btn-sm btn-outline-primary" id="btn-export-csv" data-i18n="btnExportCsv">Last ned CSV</button>
-            <button type="button" class="btn btn-sm btn-gold" id="btn-import-tawkit" data-i18n="btnImportTawkit">Importer Tawkit-fil</button>
-            <input type="file" id="tawkit-file-input" accept=".csv,.json,.txt" style="display:none;" />
-          </div>
-        </div>
-
-        <div class="monthly-table-container">
-          <table class="prayer-table">
-            <thead>
-              <tr>
-                <th data-i18n="thDate">Dato</th>
-                <th data-i18n="thDay">Dag</th>
-                <th data-i18n="thFajr">Fajr</th>
-                <th data-i18n="thSunrise">Soloppgang</th>
-                <th data-i18n="thDhuhr">Dhuhr</th>
-                <th data-i18n="thAsr">Asr</th>
-                <th data-i18n="thMaghrib">Maghrib</th>
-                <th data-i18n="thIsha">Isha</th>
-              </tr>
-            </thead>
-            <tbody id="monthly-prayer-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       ACTIVITIES & GENERATED ILLUSTRATIONS
-       ====================================================================== -->
-  <section id="activities" class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-kicker" data-i18n="actKicker">Våre faste tilbud</span>
-        <h2 data-i18n="actTitle">Aktiviteter og programmer</h2>
-        <p data-i18n="actSubtitle">Meningsfulle og inkluderende tilbud for barn, ungdom, kvinner og familier i Harstad.</p>
-      </div>
-
-      <div class="cards-grid-4">
-        <article class="card">
-          <div class="card-img-wrap">
-            <img src="images/activity-quran.png?v=20261211v3" onerror="window.nkhImgError(this, 'images/activity-quran.png')" alt="Koran- og arabiskskole" />
-          </div>
-          <div class="card-body">
-            <span class="card-tag" data-i18n="act1Tag">Utdanning</span>
-            <h3 data-i18n="act1Title">Koran- og arabiskskole</h3>
-            <p data-i18n="act1Desc">Ukentlig undervisning i koranlesing, tajwid, arabisk språk og islamsk etikk for barn og unge i trygge omgivelser.</p>
-            <div class="card-meta" data-i18n="act1Meta">Lørdag &amp; Søndag • kl. 11:00 – 14:00</div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-img-wrap">
-            <img src="images/activity-women.png?v=20261211v3" onerror="window.nkhImgError(this, 'images/activity-women.png')" alt="Kvinne- og søsteraktiviteter" />
-          </div>
-          <div class="card-body">
-            <span class="card-tag" data-i18n="act2Tag">Søsterskap</span>
-            <h3 data-i18n="act2Title">Kvinne- og søsteraktiviteter</h3>
-            <p data-i18n="act2Desc">Sosiale treff, kunnskapssirkler, helse- og familietemaer samt felles samlinger for kvinner i alle aldre.</p>
-            <div class="card-meta" data-i18n="act2Meta">Onsdager • kl. 17:30 – 19:30</div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-img-wrap">
-            <img src="images/activity-youth.png?v=20261211v3" onerror="window.nkhImgError(this, 'images/activity-youth.png')" alt="Ungdoms- og idrettsprogram" />
-          </div>
-          <div class="card-body">
-            <span class="card-tag" data-i18n="act3Tag">Ungdom</span>
-            <h3 data-i18n="act3Title">Ungdoms- og idrettsprogram</h3>
-            <p data-i18n="act3Desc">Idrettsaktiviteter, leksehjelp, lederutvikling og sosiale kvelder som styrker tilhørighet og mestring.</p>
-            <div class="card-meta" data-i18n="act3Meta">Fredager • kl. 18:00 – 21:00</div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-img-wrap">
-            <img src="images/activity-family.png?v=20261211v3" onerror="window.nkhImgError(this, 'images/activity-family.png')" alt="Familie- og fellesskapsarrangementer" />
-          </div>
-          <div class="card-body">
-            <span class="card-tag" data-i18n="act4Tag">Familie</span>
-            <h3 data-i18n="act4Title">Familie- og fellesskapsarrangementer</h3>
-            <p data-i18n="act4Desc">Eid-feiringer, felles iftar i Ramadan, utflukter og åpne kulturdager for hele familien i Harstad.</p>
-            <div class="card-meta" data-i18n="act4Meta">Månedlige samlinger &amp; høytider</div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       NEWS & ANNOUNCEMENTS
-       ====================================================================== -->
-  <section id="news" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-kicker" data-i18n="newsKicker">Oppdateringer fra senteret</span>
-        <h2 data-i18n="newsTitle">Siste nyheter og kunngjøringer</h2>
-        <p data-i18n="newsSubtitle">Hold deg oppdatert på kommende arrangementer, kurs og viktig informasjon fra styret.</p>
-      </div>
-
-      <div class="cards-grid-3" id="news-cards-container"></div>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       MEMBERSHIP (BANKID) & DONATION
-       ====================================================================== -->
-  <section id="membership" class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-kicker" data-i18n="memKicker">Bli en del av fellesskapet</span>
-        <h2 data-i18n="memTitle">Medlemskap og støtte</h2>
-        <p data-i18n="memSubtitle">Registrer deg som medlem eller administrer medlemskapet ditt trygt med BankID-bekreftelse.</p>
-      </div>
-
-      <div class="two-col-grid">
-        <div class="panel-box">
-          <div class="tab-buttons">
-            <button type="button" class="tab-btn active" id="tab-btn-register" data-i18n="tabRegister">Innmelding (Nytt medlem)</button>
-            <button type="button" class="tab-btn" id="tab-btn-withdraw" data-i18n="tabWithdraw">Utmelding</button>
-          </div>
-
-          <div id="membership-receipt-banner" style="display:none;background:var(--andalus-blue-50);border:1px solid var(--success);color:var(--andalus-blue-900);padding:0.9rem;border-radius:8px;margin-bottom:1rem;"></div>
-
-          <form id="membership-register-form">
-            <div class="form-group">
-              <label for="mem-name" data-i18n="lblFullName">Fullt navn</label>
-              <input type="text" id="mem-name" class="form-control" required />
-            </div>
-            <div class="form-group">
-              <label for="mem-dob" data-i18n="lblBirthDate">Fødselsdato (DD.MM.ÅÅÅÅ)</label>
-              <input type="text" id="mem-dob" class="form-control" placeholder="01.01.1990" required />
-            </div>
-            <div class="form-group">
-              <label for="mem-address" data-i18n="lblAddress">Bostedsadresse i Harstad</label>
-              <input type="text" id="mem-address" class="form-control" required />
-            </div>
-            <div class="form-group">
-              <label for="mem-phone" data-i18n="lblPhone">Mobilnummer</label>
-              <input type="tel" id="mem-phone" class="form-control" required />
-            </div>
-            <div class="form-group">
-              <label for="mem-email" data-i18n="lblEmail">E-postadresse</label>
-              <input type="email" id="mem-email" class="form-control" required />
-            </div>
-            <div class="form-group">
-              <label for="mem-type" data-i18n="lblMemType">Medlemskapstype</label>
-              <select id="mem-type" class="form-control">
-                <option value="Voksenmedlem" data-i18n="memTypeAdult">Voksenmedlem (fra 18 år)</option>
-                <option value="Familiemedlemskap" data-i18n="memTypeFamily">Familiemedlemskap</option>
-                <option value="Ungdomsmedlem" data-i18n="memTypeYouth">Ungdomsmedlem (15–17 år)</option>
-              </select>
-            </div>
-
-            <div class="bankid-badge">
-              <span style="font-size:1.4rem;">🔐</span>
-              <span data-i18n="bankidInfo">Digital signering: Ved innsending bekreftes søknaden elektronisk med BankID i samsvar med norsk personopplysningslov (GDPR) og Brønnøysundregistrenes krav.</span>
-            </div>
-
-            <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="btnSubmitBankId">Signer og send med BankID</button>
-          </form>
-
-          <form id="membership-withdraw-form" style="display:none;">
-            <div class="form-group">
-              <label for="with-name" data-i18n="lblFullName">Fullt navn</label>
-              <input type="text" id="with-name" class="form-control" required />
-            </div>
-            <div class="form-group">
-              <label for="with-dob" data-i18n="lblBirthDate">Fødselsdato (DD.MM.ÅÅÅÅ)</label>
-              <input type="text" id="with-dob" class="form-control" placeholder="01.01.1990" required />
-            </div>
-            <div class="form-group">
-              <label for="with-email" data-i18n="lblEmail">E-postadresse</label>
-              <input type="email" id="with-email" class="form-control" required />
-            </div>
-            <div class="form-group">
-              <label for="with-reason" data-i18n="lblWithdrawReason">Årsak til utmelding (valgfritt)</label>
-              <textarea id="with-reason" rows="3" class="form-control"></textarea>
-            </div>
-
-            <div class="bankid-badge">
-              <span style="font-size:1.4rem;">🔐</span>
-              <span data-i18n="bankidInfo">Digital signering: Ved innsending bekreftes søknaden elektronisk med BankID i samsvar med norsk personopplysningslov (GDPR) og Brønnøysundregistrenes krav.</span>
-            </div>
-
-            <button type="submit" class="btn btn-gold" style="width:100%;" data-i18n="btnWithdrawBankId">Bekreft utmelding med BankID</button>
-          </form>
-        </div>
-
-        <aside class="donation-card">
-          <h3 data-i18n="donateTitle">Støtt Nor Kultursenter Harstad</h3>
-          <p style="color:var(--andalus-blue-100);margin-bottom:1.25rem;" data-i18n="donateDesc">
-            Ditt bidrag går uavkortet til drift av senteret, undervisning for barn og unge, og sosiale tiltak i Harstad.
-          </p>
-
-          <div class="payment-detail">
-            <div>
-              <span style="font-size:0.82rem;color:var(--andalus-blue-100);" data-i18n="vippsLabel">Vipps-nummer</span>
-              <strong id="vipps-number">940594</strong>
-            </div>
-            <button type="button" class="btn btn-sm btn-gold" data-copy-target="vipps-number" data-i18n="copyBtn">Kopier</button>
-          </div>
-
-          <div class="payment-detail">
-            <div>
-              <span style="font-size:0.82rem;color:var(--andalus-blue-100);" data-i18n="kontoLabel">Kontonummer (SpareBank 1)</span>
-              <strong id="bank-account-number">4750.42.88910</strong>
-            </div>
-            <button type="button" class="btn btn-sm btn-gold" data-copy-target="bank-account-number" data-i18n="copyBtn">Kopier</button>
-          </div>
-
-          <div style="margin-top:1.35rem;padding-top:1rem;border-top:1px solid rgba(197,155,39,0.35);font-size:0.86rem;color:var(--andalus-gold-100);">
-            ☪ Registrert frivillig forening i Brønnøysundregistrene • Harstad
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       BYLAWS (VEDTEKTER)
-       ====================================================================== -->
-  <section id="bylaws" class="section">
-    <div class="container" style="max-width:860px;">
-      <div class="section-header">
-        <span class="section-kicker" data-i18n="bylawsKicker">Åpenhet og styring</span>
-        <h2 data-i18n="bylawsTitle">Vedtekter for Nor Kultursenter Harstad</h2>
-        <p data-i18n="bylawsSubtitle">Senterets formål, medlemsrettigheter og organisatoriske rammer.</p>
-      </div>
-
-      <div class="accordion-item open">
-        <button type="button" class="accordion-header">
-          <span data-i18n="bylaw1Title">§ 1. Navn og formål</span>
-          <span>+</span>
-        </button>
-        <div class="accordion-body" data-i18n="bylaw1Body">
-          Foreningens navn er Nor Kultursenter Harstad. Formålet er å være et religiøst, kulturelt og sosialt samlingspunkt som fremmer kunnskap, integrering, dialog og gode oppvekstvilkår for muslimer og lokalsamfunnet i Harstad.
+        <div class="filter-pills">
+          <button class="pill active" onclick="filterNews('all', this)" data-i18n="fAll">Alle</button>
+          <button class="pill" onclick="filterNews('news', this)" data-i18n="fNews">Nyheter</button>
+          <button class="pill" onclick="filterNews('school', this)" data-i18n="fSchool">Skole & Barn</button>
+          <button class="pill" onclick="filterNews('women', this)" data-i18n="fWomen">Kvinner</button>
+          <button class="pill" onclick="filterNews('youth', this)" data-i18n="fYouth">Ungdom</button>
         </div>
       </div>
 
-      <div class="accordion-item">
-        <button type="button" class="accordion-header">
-          <span data-i18n="bylaw2Title">§ 2. Medlemskap og personvern</span>
-          <span>+</span>
-        </button>
-        <div class="accordion-body" data-i18n="bylaw2Body">
-          Enhver person bosatt i Norge som slutter opp om senterets formål kan bli medlem. Medlemsregisteret føres sikkert i henhold til GDPR, og inn- og utmelding signeres elektronisk via BankID.
-        </div>
-      </div>
+      <div class="news-grid" id="newsGrid"></div>
+    </section>
 
-      <div class="accordion-item">
-        <button type="button" class="accordion-header">
-          <span data-i18n="bylaw3Title">§ 3. Årsmøte og styre</span>
-          <span>+</span>
-        </button>
-        <div class="accordion-body" data-i18n="bylaw3Body">
-          Årsmøtet er foreningens øverste myndighet og avholdes innen utgangen av mars hvert år. Styret velges av årsmøtet og har ansvar for daglig drift, økonomi og aktivitetsplan.
-        </div>
-      </div>
+  </main>
 
-      <div class="accordion-item">
-        <button type="button" class="accordion-header">
-          <span data-i18n="bylaw4Title">§ 4. Økonomi og regnskap</span>
-          <span>+</span>
-        </button>
-        <div class="accordion-body" data-i18n="bylaw4Body">
-          Foreningen er en ideell, ikke-kommersiell organisasjon. Alle midler og gaver benyttes utelukkende til å oppfylle foreningens formål i tråd med god regnskapsskikk.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       FOOTER WITH DISCREET ADMIN LOCK ICON
-       ====================================================================== -->
+  <!-- Clean Footer -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
+    <div class="footer-grid">
+      <div style="display:flex;gap:0.9rem;align-items:flex-start;">
+        <img src="images/logo.png" alt="Logo" style="width:62px;height:62px;border-radius:10px;border:1px solid rgba(200,162,83,0.4);">
         <div>
-          <h4 data-i18n="brandTitle">Nor Kultursenter Harstad</h4>
-          <p style="font-size:0.9rem;opacity:0.9;" data-i18n="footerAbout">
-            Et åpent og inkluderende kultur- og trossenter i Harstad for bønn, utdanning og fellesskap.
-          </p>
-        </div>
-
-        <div>
-          <h4 data-i18n="footerContactTitle">Kontaktinformasjon</h4>
-          <p style="font-size:0.9rem;" data-i18n="footerAddress">Harstad sentrum, 9405 Harstad, Norge</p>
-          <p style="font-size:0.9rem;margin-top:0.35rem;">E-post: post@norkultursenter.no</p>
-        </div>
-
-        <div>
-          <h4 data-i18n="navPrayer">Bønnetider</h4>
-          <p style="font-size:0.9rem;">Jumu'ah (Fredagsbønn): kl. 12:30</p>
-          <p style="font-size:0.9rem;margin-top:0.35rem;">Koordinater: 68.7983° N, 16.5416° E</p>
+          <h4>NOR KULTURSENTER HARSTAD</h4>
+          <ul>
+            <li>Strandgata 19, 9405 Harstad («Apotekergården»)</li>
+            <li>Org.nr.: 995 361 485</li>
+            <li>E-post: <a href="mailto:post@norkultursenter.no">post@norkultursenter.no</a></li>
+          </ul>
         </div>
       </div>
-
-      <div class="footer-bottom">
-        <span data-i18n="footerRights">© 2026 Nor Kultursenter Harstad. Alle rettigheter reservert.</span>
-        <!-- Discreet lock icon for authorized administrators only -->
-        <button type="button" id="admin-lock-btn" class="admin-lock-trigger" aria-label="Administrasjon" title="Administrasjon">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-        </button>
+      <div>
+        <h4>Juridisk & Åpenhet</h4>
+        <ul>
+          <li><button class="footer-link-btn" onclick="openModal('privacyModal')" data-i18n="privacyLink">Personvernerklæring (GDPR)</button></li>
+          <li><button class="footer-link-btn" onclick="openModal('sitemapModal')" data-i18n="sitemapLink">Nettstedskart (Sitemap)</button></li>
+          <li><button class="footer-link-btn" onclick="openModal('bylawsModal')" data-i18n="navBylaws">Vedtekter</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Bønnetider & Tilgang</h4>
+        <p style="font-size:0.86rem;margin-bottom:0.75rem;">Fredagsbønn (Jumuah): kl. 12:30 • Strandgata 19, Harstad.</p>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <button type="button" class="btn-gold" onclick="openMonthlyPrayerModal()" data-i18n="monthlyBtn">📅 Månedsplan</button>
+          <button type="button" id="admin-lock-btn" class="admin-lock-trigger" aria-label="Administrasjon" title="Administrasjon (Innlogging kreves)">🔒</button>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- ======================================================================
-       BANKID ELECTRONIC SIGNATURE MODAL
-       ====================================================================== -->
-  <div class="modal-backdrop" id="bankid-modal" role="dialog" aria-modal="true">
-    <div class="modal-box" style="max-width:480px;">
-      <div class="modal-header">
-        <h3>🔐 BankID Signering</h3>
-        <button type="button" class="close-modal" id="btn-cancel-bankid">✕</button>
-      </div>
-      <div id="bankid-summary-box" style="background:var(--andalus-blue-50);padding:1rem;border-radius:10px;margin-bottom:1.25rem;border:1px solid var(--border-soft);"></div>
-      <button type="button" class="btn btn-primary" id="btn-confirm-bankid-sign" style="width:100%;">Fullfør signering med BankID</button>
+  <!-- Mobile Bottom Sticky Bar -->
+  <div class="mobile-bottom-bar">
+    <a href="#prayerPanel">🕌 <span>Bønn</span></a>
+    <button onclick="openModal('donateModal')">💛 <span>Vipps</span></button>
+    <button onclick="openModal('membershipModal')">🪪 <span>Medlem</span></button>
+  </div>
+
+  <!-- ================= DEDICATED SUB-PAGE MODALS ================= -->
+
+  <!-- 1. NEWS DETAIL MODAL -->
+  <div class="modal-backdrop" id="newsDetailModal" onclick="if(event.target===this) closeModal('newsDetailModal')">
+    <div class="modal-box" style="max-width:650px;">
+      <button class="modal-close" onclick="closeModal('newsDetailModal')">✕</button>
+      <img id="detailImg" src="" alt="" style="width:100%;height:260px;object-fit:cover;border-radius:10px;margin-bottom:1rem;">
+      <small id="detailDate" style="color:var(--secondary);font-weight:700;"></small>
+      <h2 id="detailTitle" class="modal-title" style="margin-top:0.25rem;"></h2>
+      <p id="detailBody" style="color:var(--text);font-size:0.96rem;margin-top:0.65rem;"></p>
     </div>
   </div>
 
-  <!-- ======================================================================
-       ADMINISTRATOR LOGIN MODAL (USERNAME & PASSWORD)
-       ====================================================================== -->
-  <div class="modal-backdrop" id="admin-login-modal" role="dialog" aria-modal="true">
-    <div class="modal-box" style="max-width:430px;">
-      <div class="modal-header">
-        <h3 data-i18n="loginTitle">Innlogging for administratorer</h3>
-        <button type="button" class="close-modal" id="btn-close-login">✕</button>
+  <!-- 2. MEMBERSHIP MODAL (BankID + Nour.pdf Registration + Withdrawal) -->
+  <div class="modal-backdrop" id="membershipModal" onclick="if(event.target===this) closeModal('membershipModal')">
+    <div class="modal-box" id="memModalWrap">
+      <button class="modal-close" onclick="closeModal('membershipModal')">✕</button>
+      <h2 class="modal-title" data-i18n="memTitle">Digitalt medlemskap (BankID)</h2>
+      <p class="modal-sub" data-i18n="memSub"></p>
+
+      <div class="bankid-box">
+        <div>
+          <h3 data-i18n="bankidTitle" style="color:#fff;margin-bottom:0.2rem;">Bekreft identitet med BankID</h3>
+          <p data-i18n="bankidSub" style="color:#C7D2FE;font-size:0.88rem;"></p>
+          <div id="bankidStatus" style="margin-top:0.35rem;font-size:0.86rem;"></div>
+        </div>
+        <button type="button" class="bankid-btn" onclick="simulateBankID()" data-i18n="bankidBtn">Logg inn med BankID (Demo)</button>
       </div>
 
-      <div id="admin-login-error" class="login-error" data-i18n="loginErrorMsg">
-        Feil brukernavn eller passord. Vennligst prøv igjen.
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('memModalWrap','tabJoinPanel',this)" data-i18n="tabJoin">Registreringsskjema</button>
+        <button class="tab-btn" onclick="switchTab('memModalWrap','tabLeavePanel',this)" data-i18n="tabLeave">Utmeldingsskjema</button>
       </div>
 
+      <div id="tabJoinPanel" class="tab-panel active">
+        <div id="joinFormWrap" style="opacity:0.55;pointer-events:none;transition:opacity 0.3s;">
+          <div class="notice-box" data-i18n="nourNotice"></div>
+          <div class="notice-box danger" data-i18n="nourWarn"></div>
+          <form onsubmit="handleJoinSubmit(event)">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Fornavn / الاسم الأول</th><th>Etternavn / العائلة</th><th>Personnummer (11 siffer)</th><th></th></tr></thead>
+                <tbody id="familyTableBody">
+                  <tr>
+                    <td><input type="text" placeholder="Fornavn" required style="width:100%;padding:0.4rem;"></td>
+                    <td><input type="text" placeholder="Etternavn" required style="width:100%;padding:0.4rem;"></td>
+                    <td><input type="text" maxlength="11" placeholder="11 siffer" class="fnr-input" required style="width:100%;padding:0.4rem;"></td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <button type="button" class="btn-outline" onclick="addFamilyRow()" style="margin-bottom:1rem;">+ Legg til familiemedlem / إضافة فرد من العائلة</button>
+
+            <div class="form-grid">
+              <div class="form-group"><label>Adresse / العنوان</label><input type="text" required placeholder="Strandgata 19"></div>
+              <div class="form-group"><label>Postnr / الرمز البريدي</label><input type="text" maxlength="4" required placeholder="9405"></div>
+              <div class="form-group"><label>Kommune / البلدية</label><input type="text" value="Harstad" required></div>
+              <div class="form-group"><label>Mobilnr / الجوال (SMS)</label><input type="tel" required placeholder="8 siffer"></div>
+              <div class="form-group"><label>SMS-språk / لغة الرسائل</label>
+                <select><option value="nb">Norsk</option><option value="ar">العربية</option><option value="en">English</option><option value="ur">اردو</option></select>
+              </div>
+              <div class="form-group"><label>Dato / التاريخ</label><input type="date" id="joinDate" readonly></div>
+            </div>
+
+            <label style="display:flex;align-items:center;gap:0.5rem;margin:0.65rem 0 1rem;font-size:0.88rem;">
+              <input type="checkbox" required> Jeg bekrefter at jeg ikke er registrert i et annet trossamfunn og godtar GDPR.
+            </label>
+            <button type="submit" class="btn-primary">Signer med BankID og send inn / التوقيع والإرسال</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="tabLeavePanel" class="tab-panel">
+        <div id="leaveFormWrap" style="opacity:0.55;pointer-events:none;transition:opacity 0.3s;">
+          <form onsubmit="handleLeaveSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group"><label>Fullt navn / الاسم الكامل</label><input type="text" required></div>
+              <div class="form-group"><label>Personnummer (11 siffer)</label><input type="text" maxlength="11" required></div>
+              <div class="form-group"><label>Dato / التاريخ</label><input type="date" id="leaveDate" readonly></div>
+              <div class="form-group"><label>Årsak (valgfritt / اختياري)</label>
+                <select><option>Ønsker ikke å oppgi</option><option>Flytting fra Harstad</option><option>Annet</option></select>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary" style="background:var(--danger);">Bekreft utmelding med BankID / تأكيد الانسحاب</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. BYLAWS MODAL (4 Languages) -->
+  <div class="modal-backdrop" id="bylawsModal" onclick="if(event.target===this) closeModal('bylawsModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('bylawsModal')">✕</button>
+      <h2 class="modal-title" data-i18n="bylawsTitle">Vedtekter</h2>
+      <p class="modal-sub" data-i18n="bylawsSub"></p>
+      <div id="bylawsDynamicContent"></div>
+    </div>
+  </div>
+
+  <!-- 4. ABOUT US MODAL -->
+  <div class="modal-backdrop" id="aboutModal" onclick="if(event.target===this) closeModal('aboutModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('aboutModal')">✕</button>
+      <h2 class="modal-title" data-i18n="aboutTitle">Om Nor Kultursenter Harstad</h2>
+      <p class="modal-sub" data-i18n="aboutSub"></p>
+      <div class="grid-2">
+        <div class="card"><h3>Teknisk- og vedlikeholdskomité</h3><p>Ivaretar bygget i Strandgata 19, sikkerhet, vedlikehold og frivillig dugnad.</p></div>
+        <div class="card"><h3>Utdannings- og kvinnekomité</h3><p>Koranskole, arabisk, gratis leksehjelp og ukentlige tilbud for kvinner.</p></div>
+        <div class="card"><h3>Sosial- og samholdskomité</h3><p>Velkomst for nye familier i Harstad, sykebesøk og solidaritetsarbeid.</p></div>
+        <div class="card"><h3>Ungdoms- og fritidskomité</h3><p>Aktiviteter for ungdom, idrett, turer og organisering av Eid-feiringer.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. OUR MOSQUE & BUILDING MODAL -->
+  <div class="modal-backdrop" id="buildingModal" onclick="if(event.target===this) closeModal('buildingModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('buildingModal')">✕</button>
+      <h2 class="modal-title" data-i18n="buildingTitle">Vår moské – Apotekergården</h2>
+      <p class="modal-sub" data-i18n="buildingSub"></p>
+      <div style="margin-bottom:1rem;">
+        <img src="images/mosque-exterior.jpg" alt="Apotekergården – Strandgata 19" style="width:100%;height:240px;object-fit:cover;border-radius:12px;margin-bottom:0.85rem;">
+        <div class="grid-2">
+          <img src="images/mosque-hall-1.jpg" alt="Bønnerom 1" style="width:100%;height:175px;object-fit:cover;border-radius:10px;">
+          <img src="images/mosque-hall-2.jpg" alt="Bønnerom 2" style="width:100%;height:175px;object-fit:cover;border-radius:10px;">
+        </div>
+      </div>
+      <div class="card">
+        <h3>Aktuell vedlikeholdsstatus: Takreparasjon og oppgradering av bygget</h3>
+        <div class="progress-box">
+          <div class="progress-meta"><span>Innsamlet: kr 85 000</span><span>Mål: kr 300 000 (28%)</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:28%;"></div></div>
+        </div>
+        <p>Har du faglig erfaring innen bygg, elektro eller tømring og ønsker å bidra på dugnad? Send oss gjerne en melding via «Kontakt oss».</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. DONATIONS & SEPARATE NØDFOND MODAL -->
+  <div class="modal-backdrop" id="donateModal" onclick="if(event.target===this) closeModal('donateModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('donateModal')">✕</button>
+      <h2 class="modal-title" data-i18n="donateTitle">Støtt senteret (Vipps & Nødfond)</h2>
+      <p class="modal-sub" data-i18n="donateSub"></p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>🕌 Kanal 1: Moskédrift & Vedlikehold</h3>
+          <p style="margin-bottom:0.75rem;">Til takreparasjon, oppussing av lokaler, koranskole og daglig drift.</p>
+          <p><strong>Vipps (Drift/Bygg):</strong> # [Vipps-nr 1]</p>
+          <p style="margin-bottom:0.9rem;"><strong>Kontonr.:</strong> [Hovedkonto]</p>
+          <button class="btn-gold" onclick="alert('Kobles til Vipps ePayment / Recurring API')">Støtt med Vipps</button>
+        </div>
+        <div class="card" style="border-color:var(--accent);">
+          <h3>💛 Kanal 2: Frivillig Nødfond</h3>
+          <p style="margin-bottom:0.75rem;">100 % frivillige donasjoner — helt atskilt fra statstilskudd (§ 5) til medlemmer i akutte kriser.</p>
+          <p><strong>Vipps (Nødfond):</strong> # [Separat Vipps-nr 2]</p>
+          <p style="margin-bottom:0.9rem;"><strong>Egen bankkonto:</strong> [Nødfond-konto]</p>
+          <button class="btn-primary" onclick="alert('Kobles til separat Vipps MSN for Nødfond')">Gi til Nødfond</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. CONTACT & CONFIDENTIAL AID MODAL -->
+  <div class="modal-backdrop" id="contactModal" onclick="if(event.target===this) closeModal('contactModal')">
+    <div class="modal-box" id="contactModalWrap">
+      <button class="modal-close" onclick="closeModal('contactModal')">✕</button>
+      <h2 class="modal-title" data-i18n="contactTitle">Kontakt oss & Konfidensiell nødhjelp</h2>
+      <p class="modal-sub" data-i18n="contactSub"></p>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('contactModalWrap','tabGeneralContact',this)">✉️ Raسلنا / Kontakt (post@norkultursenter.no)</button>
+        <button class="tab-btn" onclick="switchTab('contactModalWrap','tabAidContact',this)">🔒 Konfidensiell nødhjelp (Nødfond)</button>
+      </div>
+
+      <div id="tabGeneralContact" class="tab-panel active">
+        <form onsubmit="handleGeneralContact(event)">
+          <div class="form-grid">
+            <div class="form-group"><label>Navn (valgfritt / الاسم)</label><input type="text"></div>
+            <div class="form-group"><label>E-post / Mobil</label><input type="text" required></div>
+          </div>
+          <div class="form-group"><label>Melding / الرسالة</label><textarea rows="4" required></textarea></div>
+          <button type="submit" class="btn-primary">Send til post@norkultursenter.no</button>
+        </form>
+      </div>
+
+      <div id="tabAidContact" class="tab-panel">
+        <div class="notice-box">🔒 Sendes aldri på vanlig e-post. Kun tremannsutvalget for Nødfond har kryptert tilgang.</div>
+        <form onsubmit="handleAidSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group"><label>Navn / الاسم</label><input type="text" required></div>
+            <div class="form-group"><label>Mobilnr / الهاتف</label><input type="tel" required></div>
+          </div>
+          <div class="form-group"><label>Kategori / نوع الحالة</label>
+            <select><option>Akutt økonomisk krise / أزمة مالية</option><option>Sykdom / ظرف صحي</option><option>Gravferd / جنازة</option><option>Familierådgivning / استشارة أسرية</option></select>
+          </div>
+          <div class="form-group"><label>Beskrivelse / وصف موجز</label><textarea rows="3" required></textarea></div>
+          <button type="submit" class="btn-gold">Send kryptert søknad</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8A. ADMIN LOGIN MODAL (RBAC - Master: Admin / acct1977) -->
+  <div class="modal-backdrop" id="admin-login-modal" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal-box" style="max-width:420px;">
+      <button class="modal-close" id="btn-close-login">✕</button>
+      <h2 class="modal-title">🔐 Innlogging for styret</h2>
+      <p class="modal-sub">Kun for autoriserte styremedlemmer og administratorer.</p>
+      <div id="admin-login-error" class="login-error">Feil brukernavn eller passord. Vennligst prøv igjen.</div>
       <form id="admin-login-form">
-        <div class="form-group">
-          <label for="login-username" data-i18n="loginUserLbl">Brukernavn</label>
-          <input type="text" id="login-username" class="form-control" autocomplete="username" required />
-        </div>
-        <div class="form-group">
-          <label for="login-password" data-i18n="loginPassLbl">Passord</label>
-          <input type="password" id="login-password" class="form-control" autocomplete="current-password" required />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="loginBtn">Logg inn</button>
+        <div class="form-group"><label for="login-username">Brukernavn / اسم المستخدم</label><input type="text" id="login-username" required></div>
+        <div class="form-group"><label for="login-password">Passord / كلمة المرور</label><input type="password" id="login-password" required></div>
+        <button type="submit" class="btn-primary" style="width:100%;">Logg inn / دخول</button>
       </form>
     </div>
   </div>
 
-  <!-- ======================================================================
-       ROLE-BASED ADMINISTRATION DASHBOARD MODAL
-       ====================================================================== -->
-  <div class="modal-backdrop" id="admin-modal" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-header">
+  <!-- 8B. RBAC ADMIN PORTAL MODAL -->
+  <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this) closeModal('adminModal')">
+    <div class="modal-box" id="adminModalWrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.75rem;padding-inline-end:2.5rem;flex-wrap:wrap;">
         <div>
-          <h3 data-i18n="adminTitle">Administrasjonspanel</h3>
-          <div id="admin-current-user-label" style="font-size:0.84rem;color:var(--andalus-gold-600);font-weight:700;"></div>
+          <h2 class="modal-title" style="margin:0;">⚙️ Styreportal / لوحة تحكم المجلس</h2>
+          <div id="admin-current-user-label" style="font-size:0.84rem;color:var(--accent);font-weight:700;"></div>
         </div>
-        <div style="display:flex;align-items:center;gap:0.5rem;">
-          <button type="button" class="btn btn-sm btn-outline-primary" id="btn-admin-logout" data-i18n="adminLogout">Logg ut</button>
-          <button type="button" class="close-modal" id="btn-close-admin">✕</button>
-        </div>
+        <button type="button" class="btn-outline" id="btn-admin-logout">Logg ut / خروج</button>
+      </div>
+      <button class="modal-close" onclick="closeModal('adminModal')">✕</button>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="admin-tab-news">🖼️ Bilder & Nyheter</button>
+        <button class="tab-btn" id="admin-tab-prayer">🕌 Bønnetider & Iqamah</button>
+        <button class="tab-btn" id="admin-tab-members">📱 SMS & Medlemmer</button>
+        <button class="tab-btn" id="admin-tab-users">👥 Brukere & Tilganger</button>
       </div>
 
-      <!-- Permission-Gated Tabs -->
-      <div class="tab-buttons">
-        <button type="button" class="tab-btn active" id="admin-tab-news" data-i18n="tabAdminNews">Nyheter</button>
-        <button type="button" class="tab-btn" id="admin-tab-prayer" data-i18n="tabAdminPrayer">Bønnetider</button>
-        <button type="button" class="tab-btn" id="admin-tab-members" data-i18n="tabAdminMembers">Medlemmer</button>
-        <button type="button" class="tab-btn" id="admin-tab-users" data-i18n="tabAdminUsers">Brukere &amp; Tilganger</button>
-      </div>
-
-      <!-- TAB 1: NEWS MANAGEMENT -->
+      <!-- TAB 1: SLIDER & NEWS -->
       <div id="admin-panel-news">
-        <h4 style="margin-bottom:0.75rem;color:var(--andalus-blue-800);" data-i18n="adminAddNewsTitle">Legg til nyhet / kunngjøring</h4>
-        <form id="admin-news-form" style="margin-bottom:1.5rem;">
-          <div class="form-group">
-            <label for="admin-news-title" data-i18n="adminNewsTitleLbl">Tittel</label>
-            <input type="text" id="admin-news-title" class="form-control" required />
+        <div class="grid-2">
+          <div class="card">
+            <h3>🖼️ Legg til bilde i forsiden (Slider)</h3>
+            <form onsubmit="addSlideFromAdmin(event)" style="margin-top:0.5rem;">
+              <div class="form-group"><label>Tittel / العنوان</label><input id="admTitle" required></div>
+              <div class="form-group"><label>Kort tekst / نبذة عن النشاط</label><textarea id="admSummary" rows="2" required></textarea></div>
+              <div class="form-group"><label>Last opp bilde / ارفع صورة</label><input type="file" id="admFile" accept="image/*"></div>
+              <button type="submit" class="btn-primary">Publiser i karusellen</button>
+            </form>
           </div>
-          <div class="form-group">
-            <label for="admin-news-tag" data-i18n="adminNewsTagLbl">Kategori</label>
-            <input type="text" id="admin-news-tag" class="form-control" value="Kunngjøring" />
+          <div class="card">
+            <h3>📰 Legg til nyhet / aktivitet</h3>
+            <form onsubmit="addNewsFromAdmin(event)" style="margin-top:0.5rem;">
+              <div class="form-group"><label>Tittel / العنوان</label><input id="admNewsTitle" required></div>
+              <div class="form-group"><label>Kategori</label>
+                <select id="admNewsCat"><option value="news">Nyheter</option><option value="school">Skole & Barn</option><option value="women">Kvinner</option><option value="youth">Ungdom</option></select>
+              </div>
+              <div class="form-group"><label>Tekst / التفاصيل</label><textarea id="admNewsSummary" rows="2" required></textarea></div>
+              <button type="submit" class="btn-primary">Publiser nyhet</button>
+            </form>
           </div>
-          <div class="form-group">
-            <label for="admin-news-desc" data-i18n="adminNewsDescLbl">Innhold</label>
-            <textarea id="admin-news-desc" rows="3" class="form-control" required></textarea>
-          </div>
-          <div class="form-group">
-            <label for="admin-news-preset" data-i18n="adminNewsImgLbl">Bilde (velg standard eller last opp)</label>
-            <select id="admin-news-preset" class="form-control" style="margin-bottom:0.5rem;">
-              <option value="images/news-banner.png">Standard kunngjøringsbanner</option>
-              <option value="images/building-exterior.png">Senterets bygning (Harstad)</option>
-              <option value="images/activity-quran.png">Koran- og arabiskskole</option>
-              <option value="images/activity-women.png">Kvinneaktiviteter</option>
-              <option value="images/activity-youth.png">Ungdomsprogram</option>
-              <option value="images/activity-family.png">Familiearrangement</option>
-            </select>
-            <input type="file" id="admin-news-file" accept="image/*" class="form-control" />
-          </div>
-          <button type="submit" class="btn btn-primary" data-i18n="btnPublishNews">Publiser nyhet</button>
-        </form>
-
-        <h4 style="margin-bottom:0.65rem;color:var(--andalus-blue-800);" data-i18n="adminPublishedList">Publiserte nyheter</h4>
-        <div id="admin-news-list"></div>
+        </div>
       </div>
 
       <!-- TAB 2: PRAYER TIMES & IQAMAH -->
       <div id="admin-panel-prayer" style="display:none;">
-        <h4 style="margin-bottom:0.65rem;color:var(--andalus-blue-800);" data-i18n="adminIqamahTitle">Iqamah-tillegg (minutter etter adhan)</h4>
-        <form id="admin-iqamah-form" style="margin-bottom:1.5rem;">
-          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0.5rem;margin-bottom:0.85rem;">
-            <div>
-              <label style="font-size:0.78rem;">Fajr</label>
-              <input type="number" id="iqamah-input-fajr" class="form-control" min="0" max="60" value="20" />
+        <div class="card">
+          <h3>🕌 Iqamah-tillegg (minutter etter adhan)</h3>
+          <form onsubmit="saveIqamahFromAdmin(event)" style="margin-top:0.75rem;">
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0.5rem;margin-bottom:0.9rem;">
+              <div class="form-group"><label>Fajr</label><input type="number" id="iqamah-input-fajr" min="0" max="60" value="20"></div>
+              <div class="form-group"><label>Dhuhr</label><input type="number" id="iqamah-input-dhuhr" min="0" max="60" value="15"></div>
+              <div class="form-group"><label>Asr</label><input type="number" id="iqamah-input-asr" min="0" max="60" value="15"></div>
+              <div class="form-group"><label>Maghrib</label><input type="number" id="iqamah-input-maghrib" min="0" max="60" value="10"></div>
+              <div class="form-group"><label>Isha</label><input type="number" id="iqamah-input-isha" min="0" max="60" value="15"></div>
             </div>
-            <div>
-              <label style="font-size:0.78rem;">Dhuhr</label>
-              <input type="number" id="iqamah-input-dhuhr" class="form-control" min="0" max="60" value="15" />
+            <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+              <button type="submit" class="btn-gold">Lagre Iqamah-tider</button>
+              <button type="button" class="btn-outline" id="btn-reset-harstad-prayer">Tilbakestill standard Harstad-tider</button>
             </div>
-            <div>
-              <label style="font-size:0.78rem;">Asr</label>
-              <input type="number" id="iqamah-input-asr" class="form-control" min="0" max="60" value="15" />
-            </div>
-            <div>
-              <label style="font-size:0.78rem;">Maghrib</label>
-              <input type="number" id="iqamah-input-maghrib" class="form-control" min="0" max="60" value="10" />
-            </div>
-            <div>
-              <label style="font-size:0.78rem;">Isha</label>
-              <input type="number" id="iqamah-input-isha" class="form-control" min="0" max="60" value="15" />
-            </div>
-          </div>
-          <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
-            <button type="submit" class="btn btn-gold btn-sm" data-i18n="btnSaveIqamah">Lagre Iqamah-tider</button>
-            <button type="button" class="btn btn-outline-primary btn-sm" id="btn-reset-harstad-prayer" data-i18n="btnResetPrayer">Tilbakestill standard Harstad-tider</button>
-          </div>
-        </form>
-      </div>
-
-      <!-- TAB 3: MEMBER REGISTRY -->
-      <div id="admin-panel-members" style="display:none;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;flex-wrap:wrap;gap:0.5rem;">
-          <h4 style="color:var(--andalus-blue-800);">Registrerte BankID-innmeldinger / utmeldinger</h4>
-          <button type="button" class="btn btn-sm btn-primary" id="btn-export-members-csv">Last ned medlemsliste (CSV)</button>
+          </form>
         </div>
-        <div id="admin-members-list"></div>
       </div>
 
-      <!-- TAB 4: USER & PERMISSION MANAGEMENT (MASTER ADMIN) -->
+      <!-- TAB 3: MEMBERS & SMS -->
+      <div id="admin-panel-members" style="display:none;">
+        <div class="grid-2">
+          <div class="card">
+            <h3>📱 Send gruppe-SMS</h3>
+            <div class="form-group" style="margin-top:0.5rem;"><label>Mottakere</label>
+              <select><option>Alle aktive medlemmer (548)</option><option>Kvinner</option><option>Ungdom</option><option>Dugnad</option></select>
+            </div>
+            <div class="form-group">
+              <label>SMS-tekst</label>
+              <textarea id="admSmsText" rows="3" oninput="updateSmsCounter()" placeholder="Skriv melding..."></textarea>
+              <small id="smsCountInfo" style="color:var(--muted);">0 tegn</small>
+            </div>
+            <button class="btn-gold" onclick="alert('Kobles til Sveve.no / Link Mobility SMS API')">Send SMS (Demo)</button>
+          </div>
+          <div class="card">
+            <h3>📋 Medlemsregister (548)</h3>
+            <p style="margin:0.5rem 0 1rem;">Eksporter godkjent medlemsliste i CSV-format for årsrapportering til Statsforvalteren.</p>
+            <button class="btn-outline" onclick="exportMembersCSV()">Eksporter CSV (Demo)</button>
+            <div id="admin-members-list" style="margin-top:0.85rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: USERS & PERMISSIONS (RBAC) -->
       <div id="admin-panel-users" style="display:none;">
-        <h4 style="margin-bottom:0.75rem;color:var(--andalus-blue-800);">Legg til ny bruker og velg tilganger (إضافة مستخدم وتحديد صلاحياته)</h4>
-        <form id="admin-add-user-form" style="margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border-soft);">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0.75rem;">
-            <div class="form-group">
-              <label for="new-user-fullname">Fullt navn / الاسم</label>
-              <input type="text" id="new-user-fullname" class="form-control" placeholder="f.eks. Ahmed Ali" required />
+        <div class="card" style="margin-bottom:1rem;">
+          <h3>👥 Opprett ny bruker og velg tilganger (إضافة مستخدم وصلاحياته)</h3>
+          <form id="admin-add-user-form" style="margin-top:0.65rem;">
+            <div class="form-grid">
+              <div class="form-group"><label for="new-user-fullname">Fullt navn / الاسم</label><input type="text" id="new-user-fullname" required></div>
+              <div class="form-group"><label for="new-user-username">Brukernavn / اسم المستخدم</label><input type="text" id="new-user-username" required></div>
+              <div class="form-group"><label for="new-user-password">Passord / كلمة المرور</label><input type="password" id="new-user-password" required></div>
             </div>
             <div class="form-group">
-              <label for="new-user-username">Brukernavn / اسم المستخدم</label>
-              <input type="text" id="new-user-username" class="form-control" placeholder="ahmed" required />
+              <label>Tilganger / الصلاحيات:</label>
+              <div class="perm-grid">
+                <label class="perm-checkbox"><input type="checkbox" id="perm-new-news" checked> Bilder & Nyheter</label>
+                <label class="perm-checkbox"><input type="checkbox" id="perm-new-prayer"> Bønnetider & Iqamah</label>
+                <label class="perm-checkbox"><input type="checkbox" id="perm-new-members"> SMS & Medlemmer</label>
+                <label class="perm-checkbox"><input type="checkbox" id="perm-new-users"> Brukeradministrasjon</label>
+              </div>
             </div>
-            <div class="form-group">
-              <label for="new-user-password">Passord / كلمة المرور</label>
-              <input type="password" id="new-user-password" class="form-control" required />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>Tilganger / الصلاحيات الممنوحة للمستخدم:</label>
-            <div class="perm-grid">
-              <label class="perm-checkbox">
-                <input type="checkbox" id="perm-new-news" checked />
-                <span>Nyheter &amp; kunngjøringer (إدارة الأخبار)</span>
-              </label>
-              <label class="perm-checkbox">
-                <input type="checkbox" id="perm-new-prayer" />
-                <span>Bønnetider &amp; Iqamah (تعديل المواقيت)</span>
-              </label>
-              <label class="perm-checkbox">
-                <input type="checkbox" id="perm-new-members" />
-                <span>Medlemsregister (سجل الأعضاء)</span>
-              </label>
-              <label class="perm-checkbox">
-                <input type="checkbox" id="perm-new-users" />
-                <span>Brukeradministrasjon (إدارة المستخدمين)</span>
-              </label>
-            </div>
-          </div>
-
-          <button type="submit" class="btn btn-primary btn-sm">Opprett bruker / إنشاء المستخدم</button>
-        </form>
-
-        <h4 style="margin-bottom:0.65rem;color:var(--andalus-blue-800);">Eksisterende brukere / المستخدمون الحاليون</h4>
+            <button type="submit" class="btn-primary">Opprett bruker / إنشاء المستخدم</button>
+          </form>
+        </div>
         <div id="admin-users-list"></div>
       </div>
     </div>
   </div>
 
-  <!-- Scripts with cache-busting parameter -->
-  <script src="js/translations.js?v=20261211v3"></script>
-  <script src="js/prayer-times.js?v=20261211v3"></script>
-  <script src="js/auth-admin.js?v=20261211v3"></script>
-  <script src="js/app.js?v=20261211v3"></script>
+  <!-- 9. PRIVACY MODAL -->
+  <div class="modal-backdrop" id="privacyModal" onclick="if(event.target===this) closeModal('privacyModal')">
+    <div class="modal-box" style="max-width:650px;">
+      <button class="modal-close" onclick="closeModal('privacyModal')">✕</button>
+      <h2 class="modal-title">Personvernerklæring (GDPR) / إقرار الخصوصية</h2>
+      <p style="font-size:0.92rem;margin-bottom:0.6rem;"><strong>Behandlingsansvarlig:</strong> Nor Kultursenter Harstad (Org.nr. 995 361 485), Strandgata 19, 9405 Harstad. Kontakt: post@norkultursenter.no.</p>
+      <p style="font-size:0.92rem;margin-bottom:0.6rem;"><strong>Formål:</strong> Innsamling av navn og fødselsnummer skjer med hjemmel i trossamfunnsloven og GDPR art. 9 for medlemsregistrering og lovpålagt rapportering.</p>
+      <p style="font-size:0.92rem;"><strong>Sikkerhet:</strong> Alle fødselsnumre og nødhjelpssøknader lagres kryptert (AES-256) innenfor EU/EØS. Ingen reklame-cookies brukes.</p>
+    </div>
+  </div>
+
+  <!-- 10. SITEMAP MODAL -->
+  <div class="modal-backdrop" id="sitemapModal" onclick="if(event.target===this) closeModal('sitemapModal')">
+    <div class="modal-box" style="max-width:560px;">
+      <button class="modal-close" onclick="closeModal('sitemapModal')">✕</button>
+      <h2 class="modal-title">Nettstedskart / خريطة الموقع</h2>
+      <ul style="padding-inline-start:1.2rem;line-height:2.1;">
+        <li><a href="#top" onclick="closeModal('sitemapModal')">Forside — Bildekarusell, Bønnetider, Vær & Nyheter</a></li>
+        <li><button class="footer-link-btn" style="color:var(--primary);" onclick="openModal('membershipModal')">Medlemskap — Innmelding & Utmelding (BankID)</button></li>
+        <li><button class="footer-link-btn" style="color:var(--primary);" onclick="openModal('bylawsModal')">Vedtekter (NB, EN, AR, UR)</button></li>
+        <li><button class="footer-link-btn" style="color:var(--primary);" onclick="openModal('buildingModal')">Vår moské — Strandgata 19</button></li>
+        <li><button class="footer-link-btn" style="color:var(--primary);" onclick="openModal('aboutModal')">Om senteret & Komiteer</button></li>
+        <li><button class="footer-link-btn" style="color:var(--primary);" onclick="openModal('donateModal')">Støtt oss — Vipps & Frivillig Nødfond</button></li>
+        <li><button class="footer-link-btn" style="color:var(--primary);" onclick="openModal('contactModal')">Kontakt (post@norkultursenter.no) & Nødhjelp</button></li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- 11. MONTHLY PRAYER TIMES MODAL (View + Print/PDF + Download CSV) -->
+  <div class="modal-backdrop" id="monthlyPrayerModal" onclick="if(event.target===this) closeModal('monthlyPrayerModal')">
+    <div class="modal-box" style="max-width:960px;">
+      <button class="modal-close" onclick="closeModal('monthlyPrayerModal')">✕</button>
+      <h2 class="modal-title" data-i18n="monthlyTitle">Månedlige bønnetider – Harstad</h2>
+      <p class="modal-sub" data-i18n="monthlySub"></p>
+
+      <div class="monthly-controls">
+        <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+          <select id="monthSelect" onchange="renderMonthlyPrayerTable()"></select>
+          <select id="yearSelect" onchange="renderMonthlyPrayerTable()">
+            <option value="2026" selected>2026</option>
+            <option value="2027">2027</option>
+          </select>
+        </div>
+        <div class="monthly-actions">
+          <button type="button" class="btn-primary" onclick="printMonthlyPrayers()" data-i18n="printBtn">🖨️ Skriv ut / Lagre PDF</button>
+          <button type="button" class="btn-outline" onclick="downloadMonthlyPrayersCSV()" data-i18n="downloadCsvBtn">⬇️ Last ned tabell (CSV)</button>
+          <button type="button" class="btn-gold" onclick="document.getElementById('tawkitImportInput').click()">📂 Importer Tawkit-fil</button>
+          <input type="file" id="tawkitImportInput" accept=".csv,.json,.txt" style="display:none;" onchange="handleTawkitImport(this)">
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="monthly-table">
+          <thead>
+            <tr>
+              <th data-i18n="colDay">Dag</th>
+              <th data-i18n="colDate">Dato</th>
+              <th data-i18n="fajr">Fajr</th>
+              <th data-i18n="sunriseLabel">Soloppgang</th>
+              <th data-i18n="dhuhr">Dhuhr</th>
+              <th data-i18n="asr">Asr</th>
+              <th data-i18n="maghrib">Maghrib</th>
+              <th data-i18n="isha">Isha</th>
+            </tr>
+          </thead>
+          <tbody id="monthlyPrayerBody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:0.8rem;color:var(--muted);">* Fredagsbønn (Jumuah) i Strandgata 19: kl. 12:30. Tidene er veiledende for Harstad (68.8°N) basert på Tawkit.net.</p>
+    </div>
+  </div>
+
+  <script src="js/translations.js"></script>
+  <script src="js/bylaws.js"></script>
+  <script src="js/tawkit-engine.js"></script>
+  <script src="js/auth-admin.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

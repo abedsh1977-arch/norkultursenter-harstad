@@ -184,7 +184,7 @@
       return;
     }
 
-    const modal = document.getElementById("admin-modal");
+    const modal = document.getElementById("adminModal");
     if (!modal) return;
 
     const userBanner = document.getElementById("admin-current-user-label");
@@ -215,8 +215,8 @@
       activateAdminTab(firstAllowedTab.btnId, firstAllowedTab.panelId);
     }
 
-    if (hasPermission("manage_prayer") && window.PrayerEngine) {
-      const offsets = window.PrayerEngine.getIqamahOffsets();
+    if (hasPermission("manage_prayer") && window.TawkitEngine) {
+      const offsets = window.TawkitEngine.getIqamahOffsets();
       ["fajr", "dhuhr", "asr", "maghrib", "isha"].forEach((k) => {
         const inp = document.getElementById(`iqamah-input-${k}`);
         if (inp) inp.value = offsets[k];
@@ -261,7 +261,7 @@
       members = [];
     }
     if (!members.length) {
-      container.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;">Ingen BankID-registreringer eller utmeldinger registrert ennå.</p>`;
+      container.innerHTML = `<p style="color:var(--muted);font-size:0.9rem;">Ingen BankID-registreringer eller utmeldinger registrert ennå.</p>`;
       return;
     }
     container.innerHTML = members
@@ -272,7 +272,7 @@
       <div class="admin-list-item">
         <div>
           <strong>${escapeHtml(m.name)}</strong> <span class="perm-badge">${escapeHtml(m.action)}</span>
-          <div style="font-size:0.82rem;color:var(--text-muted);margin-top:0.2rem;">
+          <div style="font-size:0.82rem;color:var(--muted);margin-top:0.2rem;">
             Ref: <code>${escapeHtml(m.referenceId)}</code> • Født: ${escapeHtml(m.dob)} • E-post: ${escapeHtml(m.email)}
           </div>
         </div>
@@ -336,10 +336,10 @@
           .join("");
 
         const actionsHtml = u.isMaster
-          ? `<span class="perm-badge" style="background:var(--andalus-gold-100);color:var(--andalus-blue-900);border-color:var(--andalus-gold-500);">Hovedadministrator</span>`
+          ? `<span class="perm-badge" style="background:#FEF9EC;color:var(--primary);border-color:var(--accent);">Hovedadministrator</span>`
           : `
             <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm btn-outline-emerald" onclick="window.NkhAuth.toggleEditUser('${u.id}')">Rediger tilganger</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="window.NkhAuth.toggleEditUser('${u.id}')">Rediger tilganger</button>
               <button type="button" class="btn btn-sm btn-danger" onclick="window.NkhAuth.deleteUser('${u.id}')">Slett</button>
             </div>
           `;
@@ -347,7 +347,7 @@
         const editPanel = u.isMaster
           ? ""
           : `
-          <div id="edit-user-box-${u.id}" style="display:none;width:100%;margin-top:0.75rem;padding-top:0.75rem;border-top:1px dashed var(--border-soft);">
+          <div id="edit-user-box-${u.id}" style="display:none;width:100%;margin-top:0.75rem;padding-top:0.75rem;border-top:1px dashed var(--border);">
             <div class="perm-grid" style="margin-bottom:0.65rem;">
               <label class="perm-checkbox"><input type="checkbox" id="ed-perm-news-${u.id}" ${u.permissions.manage_news ? "checked" : ""}> Nyheter (الأخبار)</label>
               <label class="perm-checkbox"><input type="checkbox" id="ed-perm-prayer-${u.id}" ${u.permissions.manage_prayer ? "checked" : ""}> Bønnetider (المواقيت)</label>
@@ -356,7 +356,7 @@
             </div>
             <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
               <input type="password" id="ed-pass-${u.id}" class="form-control" placeholder="Nytt passord (valgfritt)" style="max-width:240px;" />
-              <button type="button" class="btn btn-sm btn-emerald" onclick="window.NkhAuth.saveUserEdit('${u.id}')">Lagre endringer</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="window.NkhAuth.saveUserEdit('${u.id}')">Lagre endringer</button>
             </div>
           </div>
         `;
@@ -364,7 +364,7 @@
         return `
         <div class="admin-list-item">
           <div style="flex:1;min-width:220px;">
-            <strong>${escapeHtml(u.fullName)}</strong> <span style="color:var(--text-muted);font-size:0.85rem;">(@${escapeHtml(u.username)})</span>
+            <strong>${escapeHtml(u.fullName)}</strong> <span style="color:var(--muted);font-size:0.85rem;">(@${escapeHtml(u.username)})</span>
             <div>${activePerms || '<span style="font-size:0.8rem;color:var(--danger);">Ingen tilganger valgt</span>'}</div>
           </div>
           ${actionsHtml}
@@ -443,7 +443,7 @@
       logoutBtn.addEventListener("click", () => {
         sessionStorage.removeItem(SESSION_STORAGE_KEY);
         updateLockIndicator();
-        document.getElementById("admin-modal")?.classList.remove("open");
+        document.getElementById("adminModal")?.classList.remove("open");
       });
     }
 
@@ -504,8 +504,8 @@
     document.getElementById("btn-export-members-csv")?.addEventListener("click", exportMembersCsv);
     document.getElementById("btn-reset-harstad-prayer")?.addEventListener("click", () => {
       if (!hasPermission("manage_prayer")) return;
-      if (window.PrayerEngine) {
-        window.PrayerEngine.resetToDefaultHarstad();
+      if (window.TawkitEngine) {
+        window.TawkitEngine.resetDefault(); if(window.renderPrayerTimes) renderPrayerTimes(); if(window.renderMonthlyPrayerTable) renderMonthlyPrayerTable();;
         alert("Bønnetider og Iqamah er tilbakestilt til standard kalibrerte Harstad-tider.");
       }
     });
