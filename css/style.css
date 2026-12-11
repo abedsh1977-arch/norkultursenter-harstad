@@ -1,35 +1,36 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD - ELEGANT ISLAMIC EMERALD & GOLD STYLESHEET (v2)
+   NOR KULTURSENTER HARSTAD - ANDALUSIAN DEEP BLUE & GOLD STYLESHEET (v3)
+   Inspired by Andalusian Zellige Cobalt Blue & Alhambra Antique Gold
    Supports: Norsk (LTR), English (LTR), العربية (RTL), اردو (RTL)
    ========================================================================== */
 
 :root {
-  --emerald-950: #051D17;
-  --emerald-900: #093528;
-  --emerald-800: #0E4D3B;
-  --emerald-700: #176B53;
-  --emerald-100: #E6EFEA;
-  --emerald-50:  #EEF4F1;
+  --andalus-blue-950: #05111F;
+  --andalus-blue-900: #07192C;
+  --andalus-blue-800: #0B2239;
+  --andalus-blue-700: #153E66;
+  --andalus-blue-100: #DCE8F2;
+  --andalus-blue-50:  #EDF3F8;
 
-  --gold-600:    #9A7414;
-  --gold-500:    #C59B27;
-  --gold-400:    #DFB848;
-  --gold-100:    #F6EBD0;
+  --andalus-gold-600: #9A721E;
+  --andalus-gold-500: #C89B3C;
+  --andalus-gold-400: #E5BF63;
+  --andalus-gold-100: #F7E8C3;
 
-  --ivory-bg:    #FAF8F3;
-  --white:       #FFFFFF;
-  --text-main:   #172622;
-  --text-muted:  #4A5D57;
-  --border-soft: #D5E0DC;
-  --danger:      #B91C1C;
-  --success:     #15803D;
+  --ivory-bg:         #FAF7F0;
+  --white:            #FFFFFF;
+  --text-main:        #13202E;
+  --text-muted:       #47586B;
+  --border-soft:      #CFDCE8;
+  --danger:           #B91C1C;
+  --success:          #15803D;
 
-  --radius-sm:   8px;
-  --radius-md:   14px;
-  --radius-lg:   22px;
-  --shadow-sm:   0 4px 14px rgba(14, 77, 59, 0.06);
-  --shadow-md:   0 12px 30px rgba(14, 77, 59, 0.10);
-  --shadow-lg:   0 20px 45px rgba(9, 53, 40, 0.16);
+  --radius-sm:        8px;
+  --radius-md:        14px;
+  --radius-lg:        22px;
+  --shadow-sm:        0 4px 14px rgba(7, 25, 44, 0.07);
+  --shadow-md:        0 12px 30px rgba(7, 25, 44, 0.12);
+  --shadow-lg:        0 20px 45px rgba(5, 17, 31, 0.20);
 }
 
 *, *::before, *::after {
@@ -61,7 +62,7 @@ body {
 
 h1, h2, h3, .brand-title {
   font-family: 'Playfair Display', Georgia, serif;
-  color: var(--emerald-800);
+  color: var(--andalus-blue-800);
   line-height: 1.25;
 }
 
@@ -84,15 +85,18 @@ img {
   padding-inline: 1.25rem;
 }
 
+/* Andalusian Zellige Blue & Gold Geometric Strip */
 .islamic-divider {
-  height: 6px;
+  height: 7px;
   width: 100%;
   background-image: repeating-linear-gradient(
     45deg,
-    var(--emerald-800) 0px,
-    var(--emerald-800) 10px,
-    var(--gold-500) 10px,
-    var(--gold-500) 15px
+    var(--andalus-blue-800) 0px,
+    var(--andalus-blue-800) 10px,
+    var(--andalus-gold-500) 10px,
+    var(--andalus-gold-500) 15px,
+    var(--andalus-blue-700) 15px,
+    var(--andalus-blue-700) 20px
   );
 }
 
@@ -103,9 +107,9 @@ img {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: linear-gradient(135deg, var(--emerald-900) 0%, var(--emerald-800) 100%);
+  background: linear-gradient(135deg, var(--andalus-blue-900) 0%, var(--andalus-blue-800) 100%);
   color: var(--white);
-  border-bottom: 3px solid var(--gold-500);
+  border-bottom: 3px solid var(--andalus-gold-500);
   box-shadow: var(--shadow-md);
 }
 
@@ -129,12 +133,12 @@ img {
   width: 50px;
   height: 50px;
   border-radius: 12px;
-  border: 2px solid var(--gold-500);
+  border: 2px solid var(--andalus-gold-500);
   object-fit: cover;
 }
 
 .brand-text .brand-title {
-  color: var(--gold-100);
+  color: var(--andalus-gold-100);
   font-size: 1.2rem;
   font-weight: 700;
   display: block;
@@ -142,7 +146,7 @@ img {
 
 .brand-text .brand-sub {
   font-size: 0.78rem;
-  color: var(--gold-400);
+  color: var(--andalus-gold-400);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -155,7 +159,7 @@ img {
 }
 
 .nav-links a {
-  color: var(--emerald-100);
+  color: var(--andalus-blue-100);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.92rem;
@@ -166,7 +170,7 @@ img {
 
 .nav-links a:hover {
   color: var(--white);
-  background: rgba(197, 155, 39, 0.22);
+  background: rgba(200, 155, 60, 0.24);
 }
 
 .header-actions {
@@ -177,8 +181,8 @@ img {
 
 .lang-switcher {
   display: flex;
-  background: rgba(5, 29, 23, 0.55);
-  border: 1px solid rgba(197, 155, 39, 0.5);
+  background: rgba(5, 17, 31, 0.60);
+  border: 1px solid rgba(200, 155, 60, 0.55);
   border-radius: 999px;
   padding: 0.2rem;
 }
@@ -186,7 +190,7 @@ img {
 .lang-btn {
   background: transparent;
   border: none;
-  color: var(--emerald-100);
+  color: var(--andalus-blue-100);
   padding: 0.28rem 0.65rem;
   border-radius: 999px;
   font-size: 0.8rem;
@@ -196,15 +200,15 @@ img {
 }
 
 .lang-btn.active {
-  background: var(--gold-500);
-  color: var(--emerald-950);
+  background: var(--andalus-gold-500);
+  color: var(--andalus-blue-950);
 }
 
 .mobile-menu-btn {
   display: none;
   background: transparent;
-  border: 1px solid var(--gold-500);
-  color: var(--gold-100);
+  border: 1px solid var(--andalus-gold-500);
+  color: var(--andalus-gold-100);
   padding: 0.4rem 0.65rem;
   border-radius: var(--radius-sm);
   font-size: 1.25rem;
@@ -212,14 +216,14 @@ img {
 }
 
 /* ==========================================================================
-   HERO SECTION
+   HERO SECTION (ANDALUSIAN ROYAL BLUE & GOLD)
    ========================================================================== */
 .hero {
-  background: radial-gradient(circle at top right, var(--emerald-700), var(--emerald-950));
+  background: radial-gradient(circle at top right, var(--andalus-blue-700), var(--andalus-blue-950));
   color: var(--white);
   padding-block: 3.25rem 3.75rem;
   position: relative;
-  border-bottom: 4px solid var(--gold-500);
+  border-bottom: 4px solid var(--andalus-gold-500);
 }
 
 .hero-grid {
@@ -233,9 +237,9 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(197, 155, 39, 0.18);
-  border: 1px solid var(--gold-500);
-  color: var(--gold-100);
+  background: rgba(200, 155, 60, 0.18);
+  border: 1px solid var(--andalus-gold-500);
+  color: var(--andalus-gold-100);
   padding: 0.35rem 0.95rem;
   border-radius: 999px;
   font-size: 0.85rem;
@@ -250,11 +254,11 @@ img {
 }
 
 .hero h1 span {
-  color: var(--gold-400);
+  color: var(--andalus-gold-400);
 }
 
 .hero p {
-  color: var(--emerald-100);
+  color: var(--andalus-blue-100);
   font-size: 1.05rem;
   margin-bottom: 1.65rem;
   max-width: 58ch;
@@ -271,19 +275,19 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  background: rgba(9, 53, 40, 0.85);
-  border: 1px solid rgba(197, 155, 39, 0.45);
+  background: rgba(7, 25, 44, 0.88);
+  border: 1px solid rgba(200, 155, 60, 0.50);
   padding: 0.65rem 1.1rem;
   border-radius: var(--radius-md);
   font-size: 0.9rem;
-  color: var(--gold-100);
+  color: var(--andalus-gold-100);
 }
 
 .hero-visual {
   position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 3px solid var(--gold-500);
+  border: 3px solid var(--andalus-gold-500);
   box-shadow: var(--shadow-lg);
 }
 
@@ -294,14 +298,14 @@ img {
 }
 
 .hero-caption {
-  background: rgba(5, 29, 23, 0.92);
-  color: var(--gold-100);
+  background: rgba(5, 17, 31, 0.94);
+  color: var(--andalus-gold-100);
   padding: 0.75rem 1rem;
   font-size: 0.86rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px solid rgba(197, 155, 39, 0.4);
+  border-top: 1px solid rgba(200, 155, 60, 0.45);
 }
 
 /* ==========================================================================
@@ -323,45 +327,45 @@ img {
 }
 
 .btn-gold {
-  background: var(--gold-500);
-  color: var(--emerald-950);
-  border-color: var(--gold-500);
+  background: var(--andalus-gold-500);
+  color: var(--andalus-blue-950);
+  border-color: var(--andalus-gold-500);
 }
 
 .btn-gold:hover {
-  background: var(--gold-400);
+  background: var(--andalus-gold-400);
   transform: translateY(-1px);
 }
 
-.btn-emerald {
-  background: var(--emerald-800);
+.btn-primary {
+  background: var(--andalus-blue-800);
   color: var(--white);
-  border-color: var(--emerald-800);
+  border-color: var(--andalus-blue-800);
 }
 
-.btn-emerald:hover {
-  background: var(--emerald-700);
-  border-color: var(--gold-500);
+.btn-primary:hover {
+  background: var(--andalus-blue-700);
+  border-color: var(--andalus-gold-500);
 }
 
 .btn-outline-light {
   background: transparent;
-  color: var(--gold-100);
-  border-color: var(--gold-500);
+  color: var(--andalus-gold-100);
+  border-color: var(--andalus-gold-500);
 }
 
 .btn-outline-light:hover {
-  background: rgba(197, 155, 39, 0.2);
+  background: rgba(200, 155, 60, 0.22);
 }
 
-.btn-outline-emerald {
+.btn-outline-primary {
   background: var(--white);
-  color: var(--emerald-800);
-  border-color: var(--emerald-800);
+  color: var(--andalus-blue-800);
+  border-color: var(--andalus-blue-800);
 }
 
-.btn-outline-emerald:hover {
-  background: var(--emerald-50);
+.btn-outline-primary:hover {
+  background: var(--andalus-blue-50);
 }
 
 .btn-danger {
@@ -387,7 +391,7 @@ img {
 }
 
 .section-alt {
-  background-color: var(--emerald-50);
+  background-color: var(--andalus-blue-50);
   border-block: 1px solid var(--border-soft);
 }
 
@@ -400,7 +404,7 @@ img {
 
 .section-kicker {
   display: inline-block;
-  color: var(--gold-600);
+  color: var(--andalus-gold-600);
   font-weight: 700;
   font-size: 0.85rem;
   text-transform: uppercase;
@@ -424,13 +428,13 @@ img {
   background: var(--white);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-soft);
-  border-top: 5px solid var(--gold-500);
+  border-top: 5px solid var(--andalus-gold-500);
   box-shadow: var(--shadow-md);
   overflow: hidden;
 }
 
 .prayer-top-bar {
-  background: linear-gradient(135deg, var(--emerald-900), var(--emerald-800));
+  background: linear-gradient(135deg, var(--andalus-blue-900), var(--andalus-blue-800));
   color: var(--white);
   padding: 1.5rem 1.75rem;
   display: flex;
@@ -441,19 +445,19 @@ img {
 }
 
 .prayer-location h3 {
-  color: var(--gold-100);
+  color: var(--andalus-gold-100);
   font-size: 1.45rem;
   margin-bottom: 0.25rem;
 }
 
 .prayer-dates {
   font-size: 0.9rem;
-  color: var(--emerald-100);
+  color: var(--andalus-blue-100);
 }
 
 .countdown-box {
-  background: rgba(5, 29, 23, 0.72);
-  border: 2px solid var(--gold-500);
+  background: rgba(5, 17, 31, 0.78);
+  border: 2px solid var(--andalus-gold-500);
   border-radius: var(--radius-md);
   padding: 0.85rem 1.4rem;
   text-align: center;
@@ -462,7 +466,7 @@ img {
 
 .countdown-label {
   font-size: 0.82rem;
-  color: var(--gold-400);
+  color: var(--andalus-gold-400);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -477,7 +481,7 @@ img {
   font-family: 'Courier New', monospace;
   font-size: 1.75rem;
   font-weight: 800;
-  color: var(--gold-100);
+  color: var(--andalus-gold-100);
   letter-spacing: 0.06em;
 }
 
@@ -501,7 +505,7 @@ img {
 
 .prayer-slot .slot-name {
   font-weight: 700;
-  color: var(--emerald-800);
+  color: var(--andalus-blue-800);
   font-size: 0.98rem;
   margin-bottom: 0.35rem;
 }
@@ -519,15 +523,15 @@ img {
 }
 
 .prayer-slot.active {
-  background: linear-gradient(160deg, var(--emerald-800), var(--emerald-900));
+  background: linear-gradient(160deg, var(--andalus-blue-800), var(--andalus-blue-950));
   color: var(--white);
-  border: 2px solid var(--gold-500);
+  border: 2px solid var(--andalus-gold-500);
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
 }
 
 .prayer-slot.active .slot-name {
-  color: var(--gold-400);
+  color: var(--andalus-gold-400);
 }
 
 .prayer-slot.active .slot-time {
@@ -535,7 +539,7 @@ img {
 }
 
 .prayer-slot.active .slot-iqamah {
-  color: var(--gold-100);
+  color: var(--andalus-gold-100);
 }
 
 .prayer-toolbar {
@@ -579,10 +583,10 @@ img {
 }
 
 .prayer-table th {
-  background: var(--emerald-800);
-  color: var(--gold-100);
+  background: var(--andalus-blue-800);
+  color: var(--andalus-gold-100);
   padding: 0.7rem 0.5rem;
-  border: 1px solid var(--emerald-700);
+  border: 1px solid var(--andalus-blue-700);
   font-weight: 700;
 }
 
@@ -596,21 +600,21 @@ img {
 }
 
 .prayer-table tr.today-row {
-  background: var(--gold-100);
+  background: var(--andalus-gold-100);
   font-weight: 700;
-  outline: 2px solid var(--gold-500);
+  outline: 2px solid var(--andalus-gold-500);
 }
 
 .prayer-table tr.friday-row {
-  background: var(--emerald-50);
+  background: var(--andalus-blue-50);
 }
 
 .polar-note {
   padding: 0.75rem 1.75rem;
-  background: var(--gold-100);
-  color: var(--emerald-900);
+  background: var(--andalus-gold-100);
+  color: var(--andalus-blue-900);
   font-size: 0.86rem;
-  border-top: 1px solid var(--gold-400);
+  border-top: 1px solid var(--andalus-gold-400);
 }
 
 /* ==========================================================================
@@ -632,7 +636,7 @@ img {
   background: var(--white);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-soft);
-  border-bottom: 3px solid var(--gold-500);
+  border-bottom: 3px solid var(--andalus-gold-500);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
   display: flex;
@@ -648,7 +652,7 @@ img {
 .card-img-wrap {
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: var(--emerald-900);
+  background: var(--andalus-blue-900);
 }
 
 .card-img-wrap img {
@@ -667,8 +671,8 @@ img {
 .card-tag {
   display: inline-block;
   align-self: flex-start;
-  background: var(--emerald-50);
-  color: var(--emerald-800);
+  background: var(--andalus-blue-50);
+  color: var(--andalus-blue-800);
   border: 1px solid var(--border-soft);
   padding: 0.2rem 0.65rem;
   border-radius: 999px;
@@ -692,7 +696,7 @@ img {
 .card-meta {
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--gold-600);
+  color: var(--andalus-gold-600);
   padding-top: 0.75rem;
   border-top: 1px solid var(--border-soft);
 }
@@ -711,7 +715,7 @@ img {
   background: var(--white);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-soft);
-  border-top: 4px solid var(--emerald-800);
+  border-top: 4px solid var(--andalus-blue-800);
   padding: 1.85rem;
   box-shadow: var(--shadow-sm);
 }
@@ -726,9 +730,9 @@ img {
 }
 
 .tab-btn {
-  background: var(--emerald-50);
+  background: var(--andalus-blue-50);
   border: 1px solid var(--border-soft);
-  color: var(--emerald-800);
+  color: var(--andalus-blue-800);
   padding: 0.5rem 0.95rem;
   border-radius: var(--radius-sm);
   font-weight: 700;
@@ -737,9 +741,9 @@ img {
 }
 
 .tab-btn.active {
-  background: var(--emerald-800);
+  background: var(--andalus-blue-800);
   color: var(--white);
-  border-color: var(--gold-500);
+  border-color: var(--andalus-gold-500);
 }
 
 .form-group {
@@ -762,8 +766,8 @@ img {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  background: var(--emerald-50);
-  border: 1px solid var(--emerald-700);
+  background: var(--andalus-blue-50);
+  border: 1px solid var(--andalus-blue-700);
   padding: 0.85rem 1rem;
   border-radius: var(--radius-md);
   margin-block: 1rem;
@@ -771,23 +775,23 @@ img {
 }
 
 .donation-card {
-  background: linear-gradient(155deg, var(--emerald-900), var(--emerald-800));
+  background: linear-gradient(155deg, var(--andalus-blue-900), var(--andalus-blue-800));
   color: var(--white);
   border-radius: var(--radius-lg);
-  border: 2px solid var(--gold-500);
+  border: 2px solid var(--andalus-gold-500);
   padding: 1.85rem;
   box-shadow: var(--shadow-md);
 }
 
 .donation-card h3 {
-  color: var(--gold-100);
+  color: var(--andalus-gold-100);
   font-size: 1.45rem;
   margin-bottom: 0.65rem;
 }
 
 .payment-detail {
-  background: rgba(5, 29, 23, 0.65);
-  border: 1px solid rgba(197, 155, 39, 0.45);
+  background: rgba(5, 17, 31, 0.70);
+  border: 1px solid rgba(200, 155, 60, 0.48);
   border-radius: var(--radius-md);
   padding: 1rem;
   margin-block: 0.9rem;
@@ -798,7 +802,7 @@ img {
 }
 
 .payment-detail strong {
-  color: var(--gold-400);
+  color: var(--andalus-gold-400);
   font-size: 1.15rem;
   display: block;
 }
@@ -822,7 +826,7 @@ img {
   text-align: start;
   font-weight: 700;
   font-size: 1rem;
-  color: var(--emerald-800);
+  color: var(--andalus-blue-800);
   cursor: pointer;
   display: flex;
   justify-content: space-between;
@@ -830,7 +834,7 @@ img {
 }
 
 .accordion-header:hover {
-  background: var(--emerald-50);
+  background: var(--andalus-blue-50);
 }
 
 .accordion-body {
@@ -851,7 +855,7 @@ img {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(5, 29, 23, 0.78);
+  background: rgba(5, 17, 31, 0.80);
   display: none;
   align-items: center;
   justify-content: center;
@@ -866,7 +870,7 @@ img {
 .modal-box {
   background: var(--white);
   border-radius: var(--radius-lg);
-  border-top: 5px solid var(--gold-500);
+  border-top: 5px solid var(--andalus-gold-500);
   width: 100%;
   max-width: 780px;
   max-height: 90vh;
@@ -886,7 +890,7 @@ img {
 }
 
 .close-modal {
-  background: var(--emerald-50);
+  background: var(--andalus-blue-50);
   border: 1px solid var(--border-soft);
   width: 34px;
   height: 34px;
@@ -911,8 +915,8 @@ img {
 
 .perm-badge {
   display: inline-block;
-  background: var(--emerald-50);
-  color: var(--emerald-800);
+  background: var(--andalus-blue-50);
+  color: var(--andalus-blue-800);
   border: 1px solid var(--border-soft);
   font-size: 0.74rem;
   font-weight: 700;
@@ -957,9 +961,9 @@ img {
    FOOTER & DISCREET ADMIN LOCK ICON
    ========================================================================== */
 .site-footer {
-  background: var(--emerald-950);
-  color: var(--emerald-100);
-  border-top: 4px solid var(--gold-500);
+  background: var(--andalus-blue-950);
+  color: var(--andalus-blue-100);
+  border-top: 4px solid var(--andalus-gold-500);
   padding-block: 3rem 1.75rem;
 }
 
@@ -971,13 +975,13 @@ img {
 }
 
 .site-footer h4 {
-  color: var(--gold-400);
+  color: var(--andalus-gold-400);
   margin-bottom: 0.75rem;
   font-size: 1.05rem;
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   padding-top: 1.25rem;
   display: flex;
   justify-content: space-between;
@@ -985,7 +989,7 @@ img {
   flex-wrap: wrap;
   gap: 0.75rem;
   font-size: 0.85rem;
-  color: var(--gold-100);
+  color: var(--andalus-gold-100);
 }
 
 .admin-lock-trigger {
@@ -996,17 +1000,17 @@ img {
   height: 34px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(197, 155, 39, 0.32);
-  color: rgba(246, 235, 208, 0.65);
+  border: 1px solid rgba(200, 155, 60, 0.35);
+  color: rgba(247, 232, 195, 0.68);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .admin-lock-trigger:hover,
 .admin-lock-trigger.authenticated {
-  background: rgba(197, 155, 39, 0.22);
-  border-color: var(--gold-500);
-  color: var(--gold-400);
+  background: rgba(200, 155, 60, 0.24);
+  border-color: var(--andalus-gold-500);
+  color: var(--andalus-gold-400);
 }
 
 /* ==========================================================================
@@ -1027,10 +1031,10 @@ img {
     position: absolute;
     top: 100%;
     inset-inline: 0;
-    background: var(--emerald-900);
+    background: var(--andalus-blue-900);
     flex-direction: column;
     padding: 1rem;
-    border-bottom: 2px solid var(--gold-500);
+    border-bottom: 2px solid var(--andalus-gold-500);
   }
 
   .nav-links.open {
@@ -1066,8 +1070,8 @@ img {
     display: none !important;
   }
   .prayer-table th {
-    background: #0E4D3B !important;
-    color: #FFFFFF !important;
+    background: #0B2239 !important;
+    color: #F7E8C3 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

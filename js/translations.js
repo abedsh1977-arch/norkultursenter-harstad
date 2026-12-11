@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD - 4-LANGUAGE TRANSLATION DICTIONARY (v2)
+   NOR KULTURSENTER HARSTAD - 4-LANGUAGE TRANSLATION DICTIONARY (v3)
    Languages: Norsk (no), العربية (ar), English (en), اردو (ur)
    ========================================================================== */
 

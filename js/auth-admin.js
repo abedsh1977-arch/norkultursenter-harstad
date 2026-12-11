@@ -336,7 +336,7 @@
           .join("");
 
         const actionsHtml = u.isMaster
-          ? `<span class="perm-badge" style="background:var(--gold-100);color:var(--emerald-900);border-color:var(--gold-500);">Hovedadministrator</span>`
+          ? `<span class="perm-badge" style="background:var(--andalus-gold-100);color:var(--andalus-blue-900);border-color:var(--andalus-gold-500);">Hovedadministrator</span>`
           : `
             <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
               <button type="button" class="btn btn-sm btn-outline-emerald" onclick="window.NkhAuth.toggleEditUser('${u.id}')">Rediger tilganger</button>

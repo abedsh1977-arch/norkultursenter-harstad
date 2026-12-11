@@ -63,10 +63,10 @@
   }
 
   function resolveImageWithFallback(imgPath) {
-    if (!imgPath) return "images/news-banner.png?v=20261211v2";
+    if (!imgPath) return "images/news-banner.png?v=20261211v3";
     if (imgPath.startsWith("data:")) return imgPath;
     const cleanKey = imgPath.split("?")[0];
-    return `${cleanKey}?v=20261211v2`;
+    return `${cleanKey}?v=20261211v3`;
   }
 
   function renderNewsGrid() {
@@ -302,7 +302,7 @@
         <p><strong>Navn:</strong> ${escapeHtml(payload.name)}</p>
         <p><strong>Fødselsdato:</strong> ${escapeHtml(payload.dob)}</p>
         <p><strong>E-post:</strong> ${escapeHtml(payload.email)}</p>
-        <p style="margin-top:0.5rem;font-size:0.85rem;color:var(--emerald-800);">
+        <p style="margin-top:0.5rem;font-size:0.85rem;color:var(--andalus-blue-800);">
           Mottaker: <strong>Nor Kultursenter Harstad</strong>
         </p>
       `;

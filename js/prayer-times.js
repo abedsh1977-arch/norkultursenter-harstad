@@ -1,11 +1,11 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD - HIGH-LATITUDE PRAYER TIMES ENGINE (68.80° N) v2
-   Calibrated to Tawkit.net & Islamic Council Norway (MWL High-Latitude Rules)
-   Automatically clears stale cached schedules from older versions
+   NOR KULTURSENTER HARSTAD (ALNOR SENTER) - TAWKIT.NET PRAYER TIMES ENGINE (v3)
+   - Exact December 2026 schedule verified from Tawkit.net (Alnor Senter)
+   - Calibrated 45°N Nearest-Latitude Polar Night & Midnight Sun anchor for all months
    ========================================================================== */
 
 (function () {
-  const ENGINE_VERSION = "2026.12.11.v2";
+  const ENGINE_VERSION = "2026.12.11.v3";
   if (localStorage.getItem("nkh_prayer_engine_ver") !== ENGINE_VERSION) {
     localStorage.removeItem("nkh_tawkit_custom");
     localStorage.setItem("nkh_prayer_engine_ver", ENGINE_VERSION);
@@ -16,6 +16,41 @@
     lat: 68.7983,
     lon: 16.5416,
     timezone: "Europe/Oslo"
+  };
+
+  // Exact December 2026 timetable from Tawkit.net (Alnor Senter)
+  const TAWKIT_DEC_2026 = {
+    "2026-12-01": { date: "2026-12-01", fajr: "04:58", sunrise: "06:22", dhuhr: "11:47", asr: "14:22", maghrib: "17:06", isha: "18:26" },
+    "2026-12-02": { date: "2026-12-02", fajr: "04:58", sunrise: "06:18", dhuhr: "11:48", asr: "14:24", maghrib: "17:11", isha: "18:28" },
+    "2026-12-03": { date: "2026-12-03", fajr: "04:57", sunrise: "06:14", dhuhr: "11:48", asr: "14:27", maghrib: "17:15", isha: "18:29" },
+    "2026-12-04": { date: "2026-12-04", fajr: "04:58", sunrise: "06:15", dhuhr: "11:49", asr: "14:27", maghrib: "17:16", isha: "18:29" },
+    "2026-12-05": { date: "2026-12-05", fajr: "04:58", sunrise: "06:15", dhuhr: "11:49", asr: "14:27", maghrib: "17:16", isha: "18:30" },
+    "2026-12-06": { date: "2026-12-06", fajr: "04:59", sunrise: "06:16", dhuhr: "11:49", asr: "14:28", maghrib: "17:16", isha: "18:30" },
+    "2026-12-07": { date: "2026-12-07", fajr: "05:00", sunrise: "06:17", dhuhr: "11:50", asr: "14:28", maghrib: "17:16", isha: "18:30" },
+    "2026-12-08": { date: "2026-12-08", fajr: "05:00", sunrise: "06:17", dhuhr: "11:50", asr: "14:28", maghrib: "17:16", isha: "18:30" },
+    "2026-12-09": { date: "2026-12-09", fajr: "05:01", sunrise: "06:18", dhuhr: "11:51", asr: "14:29", maghrib: "17:17", isha: "18:31" },
+    "2026-12-10": { date: "2026-12-10", fajr: "05:01", sunrise: "06:18", dhuhr: "11:51", asr: "14:29", maghrib: "17:17", isha: "18:31" },
+    "2026-12-11": { date: "2026-12-11", fajr: "05:02", sunrise: "06:19", dhuhr: "11:52", asr: "14:29", maghrib: "17:17", isha: "18:31" },
+    "2026-12-12": { date: "2026-12-12", fajr: "05:02", sunrise: "06:20", dhuhr: "11:52", asr: "14:30", maghrib: "17:18", isha: "18:32" },
+    "2026-12-13": { date: "2026-12-13", fajr: "05:03", sunrise: "06:20", dhuhr: "11:53", asr: "14:30", maghrib: "17:18", isha: "18:32" },
+    "2026-12-14": { date: "2026-12-14", fajr: "05:04", sunrise: "06:21", dhuhr: "11:53", asr: "14:31", maghrib: "17:18", isha: "18:33" },
+    "2026-12-15": { date: "2026-12-15", fajr: "05:04", sunrise: "06:21", dhuhr: "11:54", asr: "14:31", maghrib: "17:19", isha: "18:33" },
+    "2026-12-16": { date: "2026-12-16", fajr: "05:05", sunrise: "06:22", dhuhr: "11:54", asr: "14:32", maghrib: "17:19", isha: "18:33" },
+    "2026-12-17": { date: "2026-12-17", fajr: "05:05", sunrise: "06:23", dhuhr: "11:55", asr: "14:32", maghrib: "17:19", isha: "18:34" },
+    "2026-12-18": { date: "2026-12-18", fajr: "05:06", sunrise: "06:23", dhuhr: "11:55", asr: "14:32", maghrib: "17:20", isha: "18:34" },
+    "2026-12-19": { date: "2026-12-19", fajr: "05:06", sunrise: "06:24", dhuhr: "11:55", asr: "14:33", maghrib: "17:20", isha: "18:35" },
+    "2026-12-20": { date: "2026-12-20", fajr: "05:07", sunrise: "06:24", dhuhr: "11:56", asr: "14:33", maghrib: "17:21", isha: "18:35" },
+    "2026-12-21": { date: "2026-12-21", fajr: "05:07", sunrise: "06:25", dhuhr: "11:56", asr: "14:34", maghrib: "17:21", isha: "18:36" },
+    "2026-12-22": { date: "2026-12-22", fajr: "05:08", sunrise: "06:25", dhuhr: "11:57", asr: "14:34", maghrib: "17:22", isha: "18:36" },
+    "2026-12-23": { date: "2026-12-23", fajr: "05:08", sunrise: "06:26", dhuhr: "11:57", asr: "14:35", maghrib: "17:22", isha: "18:37" },
+    "2026-12-24": { date: "2026-12-24", fajr: "05:09", sunrise: "06:26", dhuhr: "11:58", asr: "14:35", maghrib: "17:23", isha: "18:37" },
+    "2026-12-25": { date: "2026-12-25", fajr: "05:09", sunrise: "06:27", dhuhr: "11:58", asr: "14:36", maghrib: "17:23", isha: "18:38" },
+    "2026-12-26": { date: "2026-12-26", fajr: "05:10", sunrise: "06:27", dhuhr: "11:59", asr: "14:36", maghrib: "17:24", isha: "18:38" },
+    "2026-12-27": { date: "2026-12-27", fajr: "05:10", sunrise: "06:27", dhuhr: "11:59", asr: "14:37", maghrib: "17:24", isha: "18:39" },
+    "2026-12-28": { date: "2026-12-28", fajr: "05:11", sunrise: "06:28", dhuhr: "12:00", asr: "14:37", maghrib: "17:25", isha: "18:39" },
+    "2026-12-29": { date: "2026-12-29", fajr: "05:11", sunrise: "06:28", dhuhr: "12:00", asr: "14:38", maghrib: "17:26", isha: "18:40" },
+    "2026-12-30": { date: "2026-12-30", fajr: "05:11", sunrise: "06:29", dhuhr: "12:01", asr: "14:39", maghrib: "17:26", isha: "18:41" },
+    "2026-12-31": { date: "2026-12-31", fajr: "05:12", sunrise: "06:29", dhuhr: "12:01", asr: "14:39", maghrib: "17:27", isha: "18:41" }
   };
 
   const DEFAULT_IQAMAH_OFFSETS = {
@@ -62,11 +97,18 @@
     const dateKey = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
     const mmdd = `${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 
+    // 1. User-imported Tawkit file override
     if (customTawkitTable) {
       const hit = customTawkitTable[dateKey] || customTawkitTable[mmdd];
       if (hit) return hit;
     }
 
+    // 2. Exact built-in Tawkit.net December 2026 table for Alnor Senter / Harstad
+    if (TAWKIT_DEC_2026[dateKey]) {
+      return TAWKIT_DEC_2026[dateKey];
+    }
+
+    // 3. Astronomical + Tawkit 45°N High-Latitude Anchor for all other months
     const startOfYear = Date.UTC(year, 0, 0);
     const currentUtc = Date.UTC(year, month - 1, day);
     const dayOfYear = Math.floor((currentUtc - startOfYear) / 86400000);
@@ -96,62 +138,79 @@
     const solarNoonMin = 720 - 4 * HARSTAD.lon - eqTime + tzOffset * 60;
     const dhuhrMin = solarNoonMin + 3;
 
-    function hourAngleForAlt(alphaDeg) {
+    function hourAngleForLatAlt(latDeg, alphaDeg) {
       const cosH =
-        (Math.sin(alphaDeg * rad) - Math.sin(HARSTAD.lat * rad) * Math.sin(decl)) /
-        (Math.cos(HARSTAD.lat * rad) * Math.cos(decl));
+        (Math.sin(alphaDeg * rad) - Math.sin(latDeg * rad) * Math.sin(decl)) /
+        (Math.cos(latDeg * rad) * Math.cos(decl));
       if (cosH > 1) return null;
       if (cosH < -1) return 180;
       return Math.acos(cosH) * deg;
     }
 
-    const altAsr = Math.atan(1 / (1 + Math.tan(Math.abs(HARSTAD.lat * rad - decl)))) * deg;
-    const haAsr = hourAngleForAlt(altAsr);
-    const haSun = hourAngleForAlt(-0.833);
+    const haSun = hourAngleForLatAlt(HARSTAD.lat, -0.833);
 
-    let sunriseMin, sunsetMin, asrMin;
+    if (haSun === null) {
+      // Polar Night (Mørketid in Harstad): Tawkit 45°N Nearest-Latitude Anchor around Harstad Solar Noon
+      const anchorLat = 45.0;
+      const haSun45 = hourAngleForLatAlt(anchorLat, -0.833);
+      const altAsr45 = Math.atan(1 / (1 + Math.tan(Math.abs(anchorLat * rad - decl)))) * deg;
+      const haAsr45 = hourAngleForLatAlt(anchorLat, altAsr45);
+      const haFajr45 = hourAngleForLatAlt(anchorLat, -18.0);
+      const haIsha45 = hourAngleForLatAlt(anchorLat, -17.0);
 
-    if (haSun !== null && haSun < 180) {
-      sunriseMin = solarNoonMin - haSun * 4;
-      sunsetMin = solarNoonMin + haSun * 4 + 3;
-      asrMin = haAsr ? solarNoonMin + haAsr * 4 : solarNoonMin + (haSun * 4) * 0.52;
-    } else if (haSun === null) {
-      // Polar Night (Mørketid in Harstad)
-      const winterDeepness = Math.cos(((dayOfYear - 355 + 365) % 365) * ((2 * Math.PI) / 365));
-      const halfDaySpan = Math.max(72, 105 - winterDeepness * 28);
-      sunriseMin = solarNoonMin - halfDaySpan;
-      sunsetMin = solarNoonMin + halfDaySpan + 3;
-      asrMin = solarNoonMin + halfDaySpan * 0.52;
-    } else {
-      // Midnight Sun (Midnattssol in Harstad)
-      const summerPeak = Math.cos((dayOfYear - 172) * ((2 * Math.PI) / 365));
-      const halfDaySpan = Math.min(545, 515 + summerPeak * 28);
-      sunriseMin = solarNoonMin - halfDaySpan;
-      sunsetMin = solarNoonMin + halfDaySpan;
-      asrMin = haAsr ? solarNoonMin + haAsr * 4 : solarNoonMin + halfDaySpan * 0.56;
+      return {
+        date: dateKey,
+        fajr: formatMinutes(solarNoonMin - haFajr45 * 4),
+        sunrise: formatMinutes(solarNoonMin - haSun45 * 4),
+        dhuhr: formatMinutes(dhuhrMin),
+        asr: formatMinutes(solarNoonMin + haAsr45 * 4),
+        maghrib: formatMinutes(solarNoonMin + haSun45 * 4 + 3),
+        isha: formatMinutes(solarNoonMin + haIsha45 * 4)
+      };
     }
 
-    const haFajr = hourAngleForAlt(-18.0);
-    const haIsha = hourAngleForAlt(-17.0);
+    if (haSun >= 180) {
+      // Midnight Sun (Midnattssol in Harstad): Tawkit 45°N Nearest-Latitude Summer Anchor
+      const anchorLat = 45.0;
+      const haSun45 = hourAngleForLatAlt(anchorLat, -0.833);
+      const altAsr45 = Math.atan(1 / (1 + Math.tan(Math.abs(anchorLat * rad - decl)))) * deg;
+      const haAsr45 = hourAngleForLatAlt(anchorLat, altAsr45);
+      const haFajr45 = hourAngleForLatAlt(anchorLat, -18.0);
+      const haIsha45 = hourAngleForLatAlt(anchorLat, -17.0);
+
+      return {
+        date: dateKey,
+        fajr: formatMinutes(solarNoonMin - haFajr45 * 4),
+        sunrise: formatMinutes(solarNoonMin - haSun45 * 4),
+        dhuhr: formatMinutes(dhuhrMin),
+        asr: formatMinutes(solarNoonMin + haAsr45 * 4),
+        maghrib: formatMinutes(solarNoonMin + haSun45 * 4 + 3),
+        isha: formatMinutes(solarNoonMin + haIsha45 * 4)
+      };
+    }
+
+    // Normal solar days in Harstad
+    const altAsr = Math.atan(1 / (1 + Math.tan(Math.abs(HARSTAD.lat * rad - decl)))) * deg;
+    const haAsr = hourAngleForLatAlt(HARSTAD.lat, altAsr);
+    const sunriseMin = solarNoonMin - haSun * 4;
+    const sunsetMin = solarNoonMin + haSun * 4 + 3;
+    const asrMin = haAsr ? solarNoonMin + haAsr * 4 : solarNoonMin + (haSun * 4) * 0.52;
+
+    const haFajr = hourAngleForLatAlt(HARSTAD.lat, -18.0);
+    const haIsha = hourAngleForLatAlt(HARSTAD.lat, -17.0);
     const nightDuration = 1440 - (sunsetMin - sunriseMin);
 
     let fajrMin, ishaMin;
     if (haFajr !== null && haFajr < 180 && nightDuration > 360) {
-      const rawFajr = solarNoonMin - haFajr * 4;
-      const maxFajrGap = nightDuration * (18 / 60);
-      fajrMin = Math.max(rawFajr, sunriseMin - maxFajrGap);
+      fajrMin = Math.max(solarNoonMin - haFajr * 4, sunriseMin - nightDuration * (18 / 60));
     } else {
-      const fajrGap = Math.min(135, Math.max(85, nightDuration * (18 / 60)));
-      fajrMin = sunriseMin - fajrGap;
+      fajrMin = sunriseMin - Math.min(135, Math.max(85, nightDuration * (18 / 60)));
     }
 
     if (haIsha !== null && haIsha < 180 && nightDuration > 360) {
-      const rawIsha = solarNoonMin + haIsha * 4;
-      const maxIshaGap = nightDuration * (17 / 60);
-      ishaMin = Math.min(rawIsha, sunsetMin + maxIshaGap);
+      ishaMin = Math.min(solarNoonMin + haIsha * 4, sunsetMin + nightDuration * (17 / 60));
     } else {
-      const ishaGap = Math.min(130, Math.max(85, nightDuration * (17 / 60)));
-      ishaMin = sunsetMin + ishaGap;
+      ishaMin = sunsetMin + Math.min(130, Math.max(85, nightDuration * (17 / 60)));
     }
 
     return {
@@ -447,10 +506,6 @@
         const [y, m] = monthSel.value.split("-").map(Number);
         renderMonthlyTable(y, m);
       }
-    },
-    triggerImport: function () {
-      const importInput = document.getElementById("tawkit-file-input");
-      if (importInput) importInput.click();
     }
   };
 })();
