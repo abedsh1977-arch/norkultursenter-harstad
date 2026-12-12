@@ -103,6 +103,7 @@
       }
     });
 
+    updateBylawsPdfButtonLabel();
     const archSearch = document.getElementById("archive-search-input");
     if (archSearch) archSearch.placeholder = dict.searchMembersPh ? `${dict.navNews}...` : "...";
 
@@ -999,7 +1000,73 @@
     `;
   }
 
+
+  const BYLAWS_PDF_LABELS = {
+    nb: "📄 Last ned PDF",
+    en: "📄 Download PDF",
+    ar: "📄 تنزيل النظام الأساسي (PDF)",
+    ur: "📄 PDF ڈاؤن لوڈ کریں",
+    so: "📄 Soo degso PDF",
+    tr: "📄 PDF İndir",
+    ku: "📄 PDF Daxe"
+  };
+
+  const BYLAWS_ADOPTION_NOTICE = {
+    nb: "Vedtatt av generalforsamlingen den 06.12.2026",
+    en: "Adopted by the General Assembly on 06.12.2026",
+    ar: "تم اعتماد النظام الأساسي من خلال الجمعية العمومية بتاريخ 06.12.2026",
+    ur: "جنرل اسمبلی کی جانب سے 06.12.2026 کو منظور شدہ",
+    so: "Waxaa ansixiyay Golaha Guud taariikhdu markay ahayd 06.12.2026",
+    tr: "06.12.2026 tarihinde Genel Kurul tarafından kabul edilmiştir",
+    ku: "Di 06.12.2026 de ji aliyê Civata Giştî ve hatiye pejirandin"
+  };
+
+  function getBylawsAdoptionText(lang) {
+    return BYLAWS_ADOPTION_NOTICE[lang] || BYLAWS_ADOPTION_NOTICE.nb;
+  }
+
+  function updateBylawsPdfButtonLabel() {
+    const btn = document.getElementById("btn-download-bylaws-pdf");
+    if (btn) btn.textContent = BYLAWS_PDF_LABELS[currentLang] || BYLAWS_PDF_LABELS.nb;
+  }
+
+  function printBylawsFallbackPdf() {
+    const pr = document.getElementById("print-root");
+    if (!pr || !window.NKS_BYLAWS) return;
+    const activeLang = (bylawsShowOriginal || !window.NKS_BYLAWS.languages[currentLang]) ? "nb" : currentLang;
+    const chapters = window.NKS_BYLAWS.languages[activeLang] || [];
+    const meta = window.NKS_BYLAWS.meta || {};
+    const isRtl = activeLang === "ar" || activeLang === "ur";
+    pr.innerHTML = `
+      <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
+        <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
+          <img src="images/logo.png" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
+          <div>
+            <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(meta.orgTitle || "NOR KULTURSENTER HARSTAD")}</div>
+            <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
+            <div style="font-size:9pt;font-weight:700;color:#0b2239;margin-top:3px;">${U.escapeHtml(getBylawsAdoptionText(activeLang))}</div>
+          </div>
+        </div>
+        <p style="text-align:center;font-weight:700;margin:0 0 12px;">${U.escapeHtml(meta.bismillah || "")}</p>
+        ${chapters.map(ch => `
+          <div style="margin-bottom:12px;page-break-inside:avoid;">
+            <h3 style="margin:0 0 6px;font-size:11pt;border-bottom:1px solid #ccc;padding-bottom:3px;">${U.escapeHtml(ch.title)}</h3>
+            ${(ch.intro || []).map(p => `<p style="margin:0 0 6px;font-size:9.5pt;"><em>${U.escapeHtml(p)}</em></p>`).join("")}
+            ${(ch.clauses || []).map(cl => `
+              <div style="margin:0 0 5px;font-size:9.5pt;">
+                <strong>${cl.num}.</strong> ${U.escapeHtml(cl.text)}
+                ${(cl.notes || []).map(nt => `<div style="margin:2px 0 2px 14px;color:#444;">${U.escapeHtml(nt)}</div>`).join("")}
+                ${(cl.sub && cl.sub.length) ? `<ul style="margin:3px 0 5px 18px;padding:0;">${cl.sub.map(si => `<li>${U.escapeHtml(si)}</li>`).join("")}</ul>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        `).join("")}
+      </div>`;
+    window.print();
+  }
+
   function renderBylawsModal() {
+    updateBylawsPdfButtonLabel();
     const filtersEl = document.getElementById("bylaws-cat-filters");
     const container = document.getElementById("bylaws-content-container");
     if (!filtersEl || !container || !window.NKS_BYLAWS) return;
@@ -1029,7 +1096,10 @@
 
     container.innerHTML = `
       <div class="alert-box alert-info" style="font-size:0.84rem;">
-        <strong>${U.escapeHtml(meta.orgTitle)}</strong> — ${U.escapeHtml(U.pickLang(meta.legalNote, currentLang))}
+        <div><strong>${U.escapeHtml(meta.orgTitle)}</strong> — ${U.escapeHtml(U.pickLang(meta.legalNote, currentLang))}</div>
+        <div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(11,34,57,0.22);font-weight:800;color:var(--andalus-deep);">
+          🏛️ ${U.escapeHtml(getBylawsAdoptionText(activeLang))}
+        </div>
       </div>
       <div dir="${activeLang === "ar" || activeLang === "ur" ? "rtl" : "ltr"}">
         <p style="text-align:center;font-weight:700;color:var(--andalus-teal);margin-bottom:14px;">${U.escapeHtml(meta.bismillah)}</p>
@@ -1836,6 +1906,35 @@
 
       const gCat = e.target.closest("[data-gal-cat]");
       if (gCat) { galleryCat = gCat.dataset.galCat; renderGalleryModal(); return; }
+
+      // Bylaws PDF download (checks uploaded PDF in docs/, or falls back cleanly to formatted A4 Print-to-PDF)
+      const pdfLink = e.target.closest("#btn-download-bylaws-pdf");
+      if (pdfLink) {
+        e.preventDefault();
+        const candidates = [
+          "docs/NKS_vedtekter_06.12.2026.pdf",
+          "docs/NKS_vedtekter.pdf",
+          "docs/NKS_vedtekter_16.11.26.pdf"
+        ];
+        (async () => {
+          for (const href of candidates) {
+            try {
+              const res = await fetch(href, { method: "HEAD" });
+              if (res.ok) {
+                const a = document.createElement("a");
+                a.href = href;
+                a.download = href.split("/").pop();
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                return;
+              }
+            } catch {}
+          }
+          printBylawsFallbackPdf();
+        })();
+        return;
+      }
 
       // Bylaws filters & Norwegian original toggle
       const bCat = e.target.closest("[data-bylaw-cat]");
