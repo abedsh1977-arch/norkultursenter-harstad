@@ -190,7 +190,7 @@
     ar: {
       title: "💐 مناسبات اجتماعية",
       sub: "أحدث التهاني والمواساة لأسر الجالية في هارستاد",
-      allBtn: "عرض جميع التهاني والتعازي",
+      allBtn: "عرض جميع المناسبات الاجتماعية",
       allPill: "الكل",
       grPill: "🎉 التهاني",
       coPill: "🕊️ التعازي"
@@ -284,7 +284,8 @@
     }
     if (grid) {
       const list = getSortedGreetings().filter(g => greetingsFilter === "all" || g.type === greetingsFilter);
-      grid.innerHTML = list.map(buildGreetingCardHtml).join("");
+      const sortedAll = getSortedGreetings().filter(g => greetingsFilter === "all" || g.type === greetingsFilter);
+      grid.innerHTML = sortedAll.map(buildGreetingCardHtml).join("");
     }
   }
 
