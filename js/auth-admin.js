@@ -264,13 +264,24 @@
   function hydrateGreetingsLangs(list) {
     if (!Array.isArray(list)) return [];
     return list.map(item => {
-      if (!item || !item.id || !GREETING_I18N_SEED[item.id]) return item;
-      const seed = GREETING_I18N_SEED[item.id];
+      if (!item) return item;
+      const arT = (item.title && item.title.ar) || "";
+      const arM = (item.message && item.message.ar) || "";
+      const combined = arT + " " + arM;
+      const seed = (item.id && GREETING_I18N_SEED[item.id])
+        || (combined.includes("العيد المبارك") ? GREETING_I18N_SEED.gr_3 : null)
+        || (combined.includes("الزواج السعيد") ? GREETING_I18N_SEED.gr_2 : null)
+        || ((combined.includes("فقيد الجالية") || combined.includes("إنا لله وإنا إليه راجعون")) ? GREETING_I18N_SEED.gr_1 : null);
+      if (!seed) return item;
       const title = { ...(item.title || {}) };
       const message = { ...(item.message || {}) };
       LANGS.forEach(l => {
-        if (!title[l] || !String(title[l]).trim()) title[l] = seed[l].title;
-        if (!message[l] || !String(message[l]).trim()) message[l] = seed[l].message;
+        const curT = String(title[l] || "").trim();
+        const curM = String(message[l] || "").trim();
+        const hasArScriptT = l !== "ar" && l !== "ur" && /[\u0600-\u06FF]/.test(curT);
+        const hasArScriptM = l !== "ar" && l !== "ur" && /[\u0600-\u06FF]/.test(curM);
+        if (!curT || hasArScriptT || (l !== "ar" && curT === arT)) title[l] = seed[l].title;
+        if (!curM || hasArScriptM || (l !== "ar" && curM === arM)) message[l] = seed[l].message;
       });
       return { ...item, title, message };
     });
@@ -1396,20 +1407,74 @@
     }));
   }
 
-  // ---- TAB 3: QURAN SCHOOL & KNIGHT OF THE MONTH ("فارس الشهر") ----
+  // ---- TAB 3: QURAN SCHOOL & KNIGHT OF THE MONTH ("فارس الشهر") + ARCHIVE EDIT/DELETE ----
+  let editingKnightArchiveIdx = null;
+
   function renderAdmQuran() {
     const box = document.getElementById("adm-quran");
     if (!box) return;
     const lang = getLang();
+    const isAr = lang === "ar";
     const qs = STORE.quranSchool;
+    qs.knightArchive = Array.isArray(qs.knightArchive) ? qs.knightArchive : [];
     const kn = qs.knight || {};
+
+    const nameNote = isAr
+      ? "اسم الطفل (يُحفظ كما يُكتب بالعربية أو اللاتينية دون ترجمة)"
+      : "Barnets navn (beholdes nøyaktig slik det skrives, uten oversettelse)";
+    const archHead = isAr
+      ? `🏅 أرشيف فرسان الشهر السابقين (${qs.knightArchive.length})`
+      : `🏅 Arkiv – Tidligere månedens riddere (${qs.knightArchive.length})`;
+    const editArchHead = isAr
+      ? "✏️ تعديل بيانات فارس في الأرشيف"
+      : "✏️ Rediger arkivert ridder";
+
+    const editingArchItem = (editingKnightArchiveIdx !== null && qs.knightArchive[editingKnightArchiveIdx])
+      ? qs.knightArchive[editingKnightArchiveIdx]
+      : null;
+
+    const archiveRows = qs.knightArchive.map((a, idx) => `
+      <tr>
+        <td><strong dir="auto">${escapeHtml(typeof a.name === "object" ? (a.name.ar || pickLang(a.name, lang)) : (a.name || ""))}</strong></td>
+        <td>${escapeHtml(pickLang(a.month, lang))}</td>
+        <td style="white-space:normal;min-width:200px;">${escapeHtml(pickLang(a.message, lang))}</td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="btn btn-outline btn-sm adm-edit-kn-arch" data-idx="${idx}">${escapeHtml(tMain("btnEdit"))}</button>
+          <button type="button" class="btn btn-danger btn-sm adm-del-kn-arch" data-idx="${idx}">${escapeHtml(tMain("btnDelete"))}</button>
+        </td>
+      </tr>
+    `).join("");
+
+    const archEditFormHtml = editingArchItem ? `
+      <div style="border:1.5px solid var(--gold);border-radius:12px;padding:12px;margin:12px 0;background:#fdfaf3;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="color:var(--andalus-deep);">${escapeHtml(editArchHead)}</strong>
+          <button type="button" class="btn btn-outline btn-sm" id="adm-kn-arch-cancel">${isAr ? "إلغاء" : "Avbryt"}</button>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>${escapeHtml(nameNote)}</label>
+            <input type="text" id="adm-kn-arch-name" class="form-control" dir="auto" value="${escapeHtml(typeof editingArchItem.name === "object" ? (editingArchItem.name.ar || pickLang(editingArchItem.name, lang)) : (editingArchItem.name || ""))}" />
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(tAdm("lblMonth"))} (${lang.toUpperCase()})</label>
+            <input type="text" id="adm-kn-arch-month" class="form-control" value="${escapeHtml(pickLang(editingArchItem.month, lang))}" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>${escapeHtml(tAdm("lblEncouragement"))} (${lang.toUpperCase()})</label>
+          <textarea rows="2" id="adm-kn-arch-msg" class="form-control">${escapeHtml(pickLang(editingArchItem.message, lang))}</textarea>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-kn-arch-save">${isAr ? "💾 حفظ تعديل الأرشيف" : "💾 Lagre endring"}</button>
+      </div>
+    ` : "";
 
     box.innerHTML = `
       <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("knightHead"))}</h4>
       <div class="form-grid-2">
         <div class="form-group">
-          <label>${escapeHtml(tAdm("lblStudentName"))}</label>
-          <input type="text" id="adm-kn-name" class="form-control" value="${escapeHtml(kn.name || "")}" />
+          <label>${escapeHtml(nameNote)}</label>
+          <input type="text" id="adm-kn-name" class="form-control" dir="auto" value="${escapeHtml(typeof kn.name === "object" ? (kn.name.ar || pickLang(kn.name, lang)) : (kn.name || ""))}" />
         </div>
         <div class="form-group">
           <label>${escapeHtml(tAdm("lblMonth"))} (${lang.toUpperCase()})</label>
@@ -1426,6 +1491,25 @@
       </div>
       <div id="adm-kn-status" class="alert-box alert-success" style="display:none;"></div>
       <button type="button" class="btn btn-gold" id="adm-kn-save">${escapeHtml(tAdm("btnArchiveKnight"))}</button>
+
+      <hr style="margin:20px 0;border:none;border-top:1px solid var(--border);" />
+      <h4 style="margin:0 0 8px;color:var(--andalus-deep);">${escapeHtml(archHead)}</h4>
+      ${archEditFormHtml}
+      ${qs.knightArchive.length ? `
+        <div class="table-responsive" style="margin-bottom:16px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>${escapeHtml(tAdm("lblStudentName"))}</th>
+                <th>${escapeHtml(tAdm("lblMonth"))}</th>
+                <th>${escapeHtml(tAdm("lblEncouragement"))}</th>
+                <th>${escapeHtml(tAdm("colActions"))}</th>
+              </tr>
+            </thead>
+            <tbody>${archiveRows}</tbody>
+          </table>
+        </div>
+      ` : `<p style="font-size:0.86rem;color:var(--ink-muted);">${isAr ? "لا يوجد عناصر في أرشيف فرسان الشهر حالياً." : "Ingen arkiverte riddere ennå."}</p>`}
 
       <hr style="margin:20px 0;border:none;border-top:1px solid var(--border);" />
       <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("quranInfoHead"))}</h4>
@@ -1468,19 +1552,74 @@
       const newMsg = document.getElementById("adm-kn-msg").value.trim();
       if (!newName) return;
 
-      if (kn.name && kn.name !== newName) {
+      const prevNameStr = typeof kn.name === "object" ? (kn.name.ar || pickLang(kn.name, lang)) : (kn.name || "");
+      if (prevNameStr && prevNameStr !== newName) {
         qs.knightArchive = qs.knightArchive || [];
-        qs.knightArchive.unshift({ name: kn.name, month: kn.month, message: kn.message });
+        qs.knightArchive.unshift({ name: prevNameStr, month: kn.month, message: kn.message });
       }
       const [trMonth, trMsg] = await Promise.all([
         autoTranslateToAllLangs(newMonth, lang),
         autoTranslateToAllLangs(newMsg, lang)
       ]);
+      // Keep child's name verbatim as typed (no translation)
       qs.knight = { name: newName, month: trMonth, message: trMsg, photo: pendingKnightPhoto };
       saveStore();
+      renderAdmQuran();
       const st = document.getElementById("adm-kn-status");
-      if (st) { st.style.display = "block"; st.textContent = tAdm("savedOk"); }
+      if (st) { st.style.display = "block"; st.textContent = "✅ " + tAdm("savedOk"); }
     });
+
+    box.querySelectorAll(".adm-edit-kn-arch").forEach(btn => {
+      btn.addEventListener("click", () => {
+        editingKnightArchiveIdx = Number(btn.dataset.idx);
+        renderAdmQuran();
+      });
+    });
+
+    box.querySelectorAll(".adm-del-kn-arch").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!confirm(tAdm("confirmDel"))) return;
+        const idx = Number(btn.dataset.idx);
+        qs.knightArchive.splice(idx, 1);
+        if (editingKnightArchiveIdx === idx) editingKnightArchiveIdx = null;
+        saveStore();
+        renderAdmQuran();
+      });
+    });
+
+    const cancelArchBtn = document.getElementById("adm-kn-arch-cancel");
+    if (cancelArchBtn) {
+      cancelArchBtn.addEventListener("click", () => {
+        editingKnightArchiveIdx = null;
+        renderAdmQuran();
+      });
+    }
+
+    const saveArchBtn = document.getElementById("adm-kn-arch-save");
+    if (saveArchBtn && editingKnightArchiveIdx !== null) {
+      saveArchBtn.addEventListener("click", async () => {
+        const aName = document.getElementById("adm-kn-arch-name").value.trim();
+        const aMonth = document.getElementById("adm-kn-arch-month").value.trim();
+        const aMsg = document.getElementById("adm-kn-arch-msg").value.trim();
+        if (!aName) return;
+        const prev = qs.knightArchive[editingKnightArchiveIdx] || {};
+        const [trM, trMsg] = await Promise.all([
+          autoTranslateToAllLangs(aMonth, lang),
+          autoTranslateToAllLangs(aMsg, lang)
+        ]);
+        qs.knightArchive[editingKnightArchiveIdx] = {
+          ...prev,
+          name: aName,
+          month: { ...(typeof prev.month === "object" ? prev.month : {}), ...trM, [lang]: aMonth },
+          message: { ...(typeof prev.message === "object" ? prev.message : {}), ...trMsg, [lang]: aMsg }
+        };
+        editingKnightArchiveIdx = null;
+        saveStore();
+        renderAdmQuran();
+        const st = document.getElementById("adm-kn-status");
+        if (st) { st.style.display = "block"; st.textContent = "✅ " + tAdm("savedOk"); }
+      });
+    }
 
     document.getElementById("adm-qs-save").addEventListener("click", async () => {
       const sc = document.getElementById("adm-qs-sched").value.trim();

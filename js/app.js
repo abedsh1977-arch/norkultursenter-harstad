@@ -265,14 +265,81 @@
     }
   };
 
+  const _grRuntimeTransCache = {};
+
+  function isArabicScriptText(str) {
+    return /[\u0600-\u06FF]/.test(String(str || ""));
+  }
+
+  function matchSeedByArabicContent(item) {
+    if (!item) return null;
+    if (item.id && GREETING_FALLBACKS[item.id]) return GREETING_FALLBACKS[item.id];
+    const arTitle = (item.title && (item.title.ar || U.pickLang(item.title, "ar"))) || "";
+    const arMsg = (item.message && (item.message.ar || U.pickLang(item.message, "ar"))) || "";
+    const combined = `${arTitle} ${arMsg}`;
+    if (combined.includes("العيد المبارك")) return GREETING_FALLBACKS.gr_3;
+    if (combined.includes("الزواج السعيد")) return GREETING_FALLBACKS.gr_2;
+    if (combined.includes("فقيد الجالية") || combined.includes("إنا لله وإنا إليه راجعون")) return GREETING_FALLBACKS.gr_1;
+    return null;
+  }
+
+  function queueDynamicGreetingTranslation(item, field, sourceText, targetLang) {
+    if (!sourceText || targetLang === "ar") return;
+    const cacheKey = `${targetLang}::${sourceText}`;
+    if (_grRuntimeTransCache[cacheKey]) return;
+    _grRuntimeTransCache[cacheKey] = "pending";
+    const apiMap = { nb: "no", en: "en", ar: "ar", ur: "ur", so: "so", tr: "tr", ku: "ku" };
+    const toCode = apiMap[targetLang] || "no";
+    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(sourceText.slice(0, 480))}&langpair=ar|${toCode}`;
+    fetch(url)
+      .then(r => r.ok ? r.json() : null)
+      .then(j => {
+        const translated = j && j.responseData && j.responseData.translatedText;
+        if (translated && !/MYMEMORY WARNING/i.test(translated) && translated.trim() !== sourceText.trim()) {
+          _grRuntimeTransCache[cacheKey] = translated.trim();
+          if (item && item[field] && typeof item[field] === "object") {
+            item[field][targetLang] = translated.trim();
+            try { S.save(true); } catch {}
+          }
+          renderGreetingsSection();
+          if (document.getElementById("modal-greetings") && document.getElementById("modal-greetings").classList.contains("open")) {
+            renderGreetingsModal();
+          }
+        }
+      })
+      .catch(() => {});
+  }
+
   function resolveGreetingField(item, field) {
     const obj = item && item[field];
-    if (obj && typeof obj === "object" && obj[currentLang] && String(obj[currentLang]).trim()) {
-      return String(obj[currentLang]).trim();
+    const rawVal = (obj && typeof obj === "object" && obj[currentLang]) ? String(obj[currentLang]).trim() : "";
+    const arVal = (obj && typeof obj === "object" && obj.ar) ? String(obj.ar).trim() : "";
+
+    // Detect if stored value is untranslated Arabic copied into a non-Arabic language key
+    const isUnTranslatedArabic = currentLang !== "ar" && currentLang !== "ur" && isArabicScriptText(rawVal);
+    const isDuplicateOfArabic = currentLang !== "ar" && arVal && rawVal === arVal;
+
+    if (rawVal && !isUnTranslatedArabic && !isDuplicateOfArabic) {
+      return rawVal;
     }
-    const fb = item && GREETING_FALLBACKS[item.id] && GREETING_FALLBACKS[item.id][currentLang];
-    if (fb && fb[field]) return fb[field];
-    if (item && item.type === "condolence") {
+
+    // 1. Check built-in multilingual seed by ID or Arabic text signature
+    const seed = matchSeedByArabicContent(item);
+    if (seed && seed[currentLang] && seed[currentLang][field]) {
+      if (obj && typeof obj === "object") obj[currentLang] = seed[currentLang][field];
+      return seed[currentLang][field];
+    }
+
+    // 2. Check runtime translation cache or trigger live translation for custom Arabic cards
+    const srcForTrans = arVal || rawVal || U.pickLang(obj, "ar");
+    if (srcForTrans && currentLang !== "ar") {
+      const cached = _grRuntimeTransCache[`${currentLang}::${srcForTrans}`];
+      if (cached && cached !== "pending") return cached;
+      queueDynamicGreetingTranslation(item, field, srcForTrans, currentLang);
+    }
+
+    // 3. Fallback by type if non-Arabic UI and no source text
+    if (currentLang !== "ar" && item && item.type === "condolence") {
       const condFb = {
         nb: { title: "Kondolanse", message: "Vi lyser fred over minnet og ber om styrke for familien." },
         en: { title: "Condolences", message: "May the departed rest in mercy and peace." },
@@ -281,9 +348,10 @@
         tr: { title: "Başsağlığı", message: "Merhuma rahmet, ailesine sabır dileriz." },
         ku: { title: "Sersaxî", message: "Xwedê rehma xwe lê bike." }
       }[currentLang];
-      if (condFb && condFb[field]) return condFb[field];
+      if (condFb && condFb[field] && !srcForTrans) return condFb[field];
     }
-    return U.pickLang(obj, currentLang);
+
+    return rawVal || U.pickLang(obj, currentLang);
   }
 
   function buildGreetingCardHtml(item) {
@@ -1024,6 +1092,18 @@
   // =========================================================================
   // 10. QURAN SCHOOL + KNIGHT OF THE MONTH, MOSQUE & QIBLA, GALLERY, BOARD, BYLAWS
   // =========================================================================
+  function getVerbatimKnightName(nameVal) {
+    if (!nameVal) return "—";
+    if (typeof nameVal === "string") return nameVal.trim();
+    if (typeof nameVal === "object") {
+      if (nameVal.ar && String(nameVal.ar).trim()) return String(nameVal.ar).trim();
+      for (const k of ["nb", "en", "ur", "so", "tr", "ku"]) {
+        if (nameVal[k] && String(nameVal[k]).trim()) return String(nameVal[k]).trim();
+      }
+    }
+    return String(nameVal);
+  }
+
   function renderQuranSchoolModal() {
     const body = document.getElementById("quran-school-body");
     if (!body) return;
@@ -1037,7 +1117,7 @@
         ${qs.knightArchive.map(a => `
           <div class="board-card">
             <span class="board-role-badge">${U.escapeHtml(U.pickLang(a.month, currentLang))}</span>
-            <h4>⭐ ${U.escapeHtml(a.name)}</h4>
+            <h4 dir="auto">⭐ ${U.escapeHtml(getVerbatimKnightName(a.name))}</h4>
             <p class="board-bio">${U.escapeHtml(U.pickLang(a.message, currentLang))}</p>
           </div>
         `).join("")}
@@ -1048,7 +1128,7 @@
         <img src="${kn.photo || "images/activity-school.jpg"}" class="knight-photo" alt="${U.escapeHtml(kn.name || "")}" />
         <div class="knight-info">
           <span class="knight-badge">🏆 ${U.escapeHtml(U.tMain("knightTitle"))} — ${U.escapeHtml(U.pickLang(kn.month, currentLang))}</span>
-          <h4>🌟 ${U.escapeHtml(kn.name || "—")}</h4>
+          <h4 dir="auto">🌟 ${U.escapeHtml(getVerbatimKnightName(kn.name))}</h4>
           <p style="margin:0 0 6px;font-size:0.9rem;color:var(--ink);">${U.escapeHtml(U.pickLang(kn.message, currentLang))}</p>
           <small style="color:var(--ink-muted);">${U.escapeHtml(U.tMain("knightSubtitle"))}</small>
         </div>

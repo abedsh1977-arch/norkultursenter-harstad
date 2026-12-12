@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.17" />
+  <link rel="stylesheet" href="css/styles.css?v=10.18" />
 </head>
 <body>
   <header class="site-header">
@@ -54,15 +54,16 @@
     </div>
   </main>
 
-  <script src="js/translations.js?v=10.17"></script>
-  <script src="js/site-data.js?v=10.17"></script>
-  <script src="js/auth-admin.js?v=10.17"></script>
+  <script src="js/translations.js?v=10.18"></script>
+  <script src="js/site-data.js?v=10.18"></script>
+  <script src="js/auth-admin.js?v=10.18"></script>
   <script>
     (function () {
       const U = window.NKS_UTILS;
       const S = window.NKS_STORE;
-      let lang = localStorage.getItem("nks_lang") || "ar";
+      let lang = localStorage.getItem("nks_lang") || "nb";
       let filter = "all";
+      const runtimeCache = {};
 
       const FALLBACKS = {
         gr_3: {
@@ -94,23 +95,90 @@
         }
       };
 
+      const UI_LABELS = {
+        nb: { title: "💐 Hilsener & kondolanser", sub: "Alle hilsener og kondolanser til familiene i Harstad", back: "← Hjem", all: "Alle", gr: "🎉 Hilsener", co: "🕊️ Kondolanser", badgeGr: "🎉 Hilsen", badgeCo: "🕊️ Kondolanse" },
+        en: { title: "💐 Greetings & Condolences", sub: "All greetings and condolences for families in Harstad", back: "← Home", all: "All", gr: "🎉 Greetings", co: "🕊️ Condolences", badgeGr: "🎉 Greeting", badgeCo: "🕊️ Condolence" },
+        ar: { title: "💐 مناسبات اجتماعية", sub: "جميع التهاني والمواساة لأسر الجالية في هارستاد", back: "← الرئيسية", all: "الكل", gr: "🎉 التهاني", co: "🕊️ التعازي", badgeGr: "🎉 تهنئة", badgeCo: "🕊️ تعزية ومواساة" },
+        ur: { title: "💐 مبارکباد اور تعزیت", sub: "ہارسٹاڈ کے خاندانوں کے لیے تمام مبارکباد اور تعزیت", back: "← ہوم", all: "سب", gr: "🎉 مبارکباد", co: "🕊️ تعزیت", badgeGr: "🎉 مبارکباد", badgeCo: "🕊️ تعزیت" },
+        so: { title: "💐 Hambalyo & Tacsi", sub: "Dhammaan hambalyada iyo tacsida qoysaska Harstad", back: "← Bogga hore", all: "Dhammaan", gr: "🎉 Hambalyo", co: "🕊️ Tacsi", badgeGr: "🎉 Hambalyo", badgeCo: "🕊️ Tacsi" },
+        tr: { title: "💐 Tebrikler & Taziye", sub: "Harstad aileleri için tüm tebrik ve taziye kartları", back: "← Ana Sayfa", all: "Tümü", gr: "🎉 Tebrikler", co: "🕊️ Taziye", badgeGr: "🎉 Tebrikler", badgeCo: "🕊️ Taziye" },
+        ku: { title: "💐 Pîrozbahî & Sersaxî", sub: "Hemû pîrozbahî û sersaxî ji bo malbatên li Harstad", back: "← Serûpel", all: "Hemû", gr: "🎉 Pîrozbahî", co: "🕊️ Sersaxî", badgeGr: "🎉 Pîrozbahî", badgeCo: "🕊️ Sersaxî" }
+      };
+
+      function isArabic(s) { return /[\u0600-\u06FF]/.test(String(s || "")); }
+
+      function matchSeed(item) {
+        if (!item) return null;
+        if (item.id && FALLBACKS[item.id]) return FALLBACKS[item.id];
+        const arT = (item.title && item.title.ar) || "";
+        const arM = (item.message && item.message.ar) || "";
+        const c = arT + " " + arM;
+        if (c.includes("العيد المبارك")) return FALLBACKS.gr_3;
+        if (c.includes("الزواج السعيد")) return FALLBACKS.gr_2;
+        if (c.includes("فقيد الجالية") || c.includes("إنا لله وإنا إليه راجعون")) return FALLBACKS.gr_1;
+        return null;
+      }
+
+      function translateOnFly(item, field, arText) {
+        if (!arText || lang === "ar") return;
+        const key = lang + "::" + arText;
+        if (runtimeCache[key]) return;
+        runtimeCache[key] = "pending";
+        const apiMap = { nb: "no", en: "en", ur: "ur", so: "so", tr: "tr", ku: "ku" };
+        fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(arText.slice(0, 480))}&langpair=ar|${apiMap[lang] || "no"}`)
+          .then(r => r.ok ? r.json() : null)
+          .then(j => {
+            const tr = j && j.responseData && j.responseData.translatedText;
+            if (tr && !/MYMEMORY WARNING/i.test(tr) && tr.trim() !== arText.trim()) {
+              runtimeCache[key] = tr.trim();
+              if (item && item[field] && typeof item[field] === "object") {
+                item[field][lang] = tr.trim();
+                try { S.save(true); } catch {}
+              }
+              render();
+            }
+          }).catch(() => {});
+      }
+
       function pickField(item, field) {
         const obj = item && item[field];
-        if (obj && typeof obj === "object" && obj[lang] && String(obj[lang]).trim()) return String(obj[lang]).trim();
-        const fb = item && FALLBACKS[item.id] && FALLBACKS[item.id][lang];
-        if (fb && fb[field]) return fb[field];
-        return U ? U.pickLang(obj, lang) : (typeof obj === "string" ? obj : "");
+        const raw = (obj && typeof obj === "object" && obj[lang]) ? String(obj[lang]).trim() : "";
+        const arVal = (obj && typeof obj === "object" && obj.ar) ? String(obj.ar).trim() : "";
+        const badArabic = lang !== "ar" && lang !== "ur" && isArabic(raw);
+        const dupArabic = lang !== "ar" && arVal && raw === arVal;
+        if (raw && !badArabic && !dupArabic) return raw;
+
+        const seed = matchSeed(item);
+        if (seed && seed[lang] && seed[lang][field]) return seed[lang][field];
+
+        const src = arVal || raw || (U ? U.pickLang(obj, "ar") : "");
+        if (src && lang !== "ar") {
+          const cached = runtimeCache[lang + "::" + src];
+          if (cached && cached !== "pending") return cached;
+          translateOnFly(item, field, src);
+        }
+        return raw || (U ? U.pickLang(obj, lang) : (typeof obj === "string" ? obj : ""));
       }
 
       function render() {
         const dict = (window.NKS_I18N && window.NKS_I18N[lang]) || {};
+        const ui = UI_LABELS[lang] || UI_LABELS.nb;
         document.documentElement.lang = lang;
         document.documentElement.dir = dict.dir || (lang === "ar" || lang === "ur" ? "rtl" : "ltr");
         const sel = document.getElementById("gr-page-lang");
         if (sel) sel.value = lang;
 
         const customTitle = S && S.get().settings && S.get().settings.greetingsTitle && S.get().settings.greetingsTitle[lang];
-        document.getElementById("gr-page-title").textContent = customTitle || (lang === "nb" ? "💐 Hilsener & kondolanser" : (lang === "en" ? "💐 Greetings & Condolences" : "💐 مناسبات اجتماعية"));
+        const cleanCustom = (customTitle && !(lang !== "ar" && lang !== "ur" && isArabic(customTitle))) ? customTitle : "";
+        document.getElementById("gr-page-title").textContent = cleanCustom || ui.title;
+        document.getElementById("gr-page-sub").textContent = ui.sub;
+        const backBtn = document.querySelector('a[href="index.html#greetings-section"]');
+        if (backBtn) backBtn.textContent = ui.back;
+
+        const fBtns = document.querySelectorAll("#gr-page-filters .filter-pill");
+        if (fBtns[0]) fBtns[0].textContent = ui.all;
+        if (fBtns[1]) fBtns[1].textContent = ui.gr;
+        if (fBtns[2]) fBtns[2].textContent = ui.co;
 
         const list = ((S && S.get().greetings) || [])
           .slice()
@@ -119,7 +187,7 @@
 
         document.getElementById("gr-page-grid").innerHTML = list.map(item => {
           const isCond = item.type === "condolence";
-          const badge = isCond ? (lang === "nb" ? "🕊️ Kondolanse" : "🕊️ تعزية ومواساة") : (lang === "nb" ? "🎉 Hilsen" : "🎉 تهنئة");
+          const badge = isCond ? ui.badgeCo : ui.badgeGr;
           return `
             <article class="news-card">
               <div class="news-thumb-wrap">
