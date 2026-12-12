@@ -773,9 +773,9 @@
       <div class="carousel-slide ${idx === heroSlideIdx ? "active" : ""}" data-slide-idx="${idx}">
         <img src="${item.image || "images/mosque-exterior.jpg"}" alt="${U.escapeHtml(resolveGreetingField(item, "title"))}" />
         <img src="images/logo.png" class="img-watermark" alt="" />
-        <div class="carousel-overlay" style="padding:14px 18px;">
+        <div class="carousel-overlay">
           <span class="carousel-cat-pill">${U.escapeHtml(getCategoryLabel(item.category))}</span>
-          <h2 class="carousel-title" style="margin:4px 0 8px;">${U.escapeHtml(U.pickLang(item.title, currentLang))}</h2>
+          <h2 class="carousel-title">${U.escapeHtml(U.pickLang(item.title, currentLang))}</h2>
           <div class="carousel-controls">
             <button type="button" class="carousel-btn-read" data-open-article="${item.id}">${U.escapeHtml(U.tMain("readMore"))} →</button>
             <span style="font-size:0.78rem;opacity:0.85;">${U.escapeHtml(item.date)}</span>
