@@ -2838,7 +2838,7 @@
   function bindAdminEvents() {
     // Delegated click listener ensures #admin-lock-btn ALWAYS works regardless of load order
     document.addEventListener("click", (e) => {
-      const lockBtn = e.target.closest("#admin-lock-btn");
+      const lockBtn = e.target.closest("#admin-open-btn, #admin-lock-btn");
       if (lockBtn) {
         e.preventDefault();
         handleAdminEntry();
