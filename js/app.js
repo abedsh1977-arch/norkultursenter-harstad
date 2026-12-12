@@ -79,6 +79,7 @@
     else if (id === "modal-sitemap") renderSitemapModal();
     else if (id === "modal-contact") renderContactModal();
     else if (id === "modal-monthly-plan") renderMonthlyPlanModal();
+    else if (id === "modal-greetings") renderGreetingsModal();
   }
 
   // =========================================================================
@@ -166,6 +167,126 @@
     `).join("");
   }
 
+
+  let greetingsFilter = "all"; // all | greeting | condolence
+
+  const GREETINGS_UI = {
+    nb: {
+      title: "💐 Hilsener & kondolanser",
+      sub: "Nyeste hilsener og kondolanser til familiene i Harstad",
+      allBtn: "Vis alle hilsener & kondolanser",
+      allPill: "Alle",
+      grPill: "🎉 Hilsener",
+      coPill: "🕊️ Kondolanser"
+    },
+    en: {
+      title: "💐 Greetings & Condolences",
+      sub: "Latest greetings and condolences for families in Harstad",
+      allBtn: "View all greetings & condolences",
+      allPill: "All",
+      grPill: "🎉 Greetings",
+      coPill: "🕊️ Condolences"
+    },
+    ar: {
+      title: "💐 التهاني والتعازي الاجتماعية",
+      sub: "أحدث التهاني والمواساة لأسر الجالية في هارستاد",
+      allBtn: "عرض جميع التهاني والتعازي",
+      allPill: "الكل",
+      grPill: "🎉 التهاني",
+      coPill: "🕊️ التعازي"
+    },
+    ur: {
+      title: "💐 مبارکباد اور تعزیت",
+      sub: "ہارسٹاڈ کے خاندانوں کے لیے تازہ ترین مبارکباد اور تعزیت",
+      allBtn: "تمام مبارکباد اور تعزیت دیکھیں",
+      allPill: "سب",
+      grPill: "🎉 مبارکباد",
+      coPill: "🕊️ تعزیت"
+    },
+    so: {
+      title: "💐 Hambalyo & Tacsi",
+      sub: "Hambalyadii iyo tacsadii ugu dambaysay ee qoysaska Harstad",
+      allBtn: "Eeg dhammaan hambalyada & tacsida",
+      allPill: "Dhammaan",
+      grPill: "🎉 Hambalyo",
+      coPill: "🕊️ Tacsi"
+    },
+    tr: {
+      title: "💐 Tebrikler & Taziye",
+      sub: "Harstad aileleri için en güncel tebrik ve taziye kartları",
+      allBtn: "Tüm tebrik ve taziyeleri gör",
+      allPill: "Tümü",
+      grPill: "🎉 Tebrikler",
+      coPill: "🕊️ Taziye"
+    },
+    ku: {
+      title: "💐 Pîrozbahî & Sersaxî",
+      sub: "Pîrozbahî û sersaxiyên herî dawî ji bo malbatên li Harstad",
+      allBtn: "Hemû pîrozbahî û sersaxiyan bibîne",
+      allPill: "Hemû",
+      grPill: "🎉 Pîrozbahî",
+      coPill: "🕊️ Sersaxî"
+    }
+  };
+
+  function getSortedGreetings() {
+    const arr = (S.get().greetings || []).slice();
+    return arr.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  }
+
+  function buildGreetingCardHtml(item) {
+    const isCond = item.type === "condolence";
+    const badge = isCond
+      ? (currentLang === "ar" ? "🕊️ تعزية ومواساة" : "🕊️ Kondolanse")
+      : (currentLang === "ar" ? "🎉 تهنئة" : "🎉 Hilsen");
+    return `
+      <article class="news-card">
+        <div class="news-thumb-wrap">
+          <img src="${item.image || ""}" class="news-thumb" alt="${U.escapeHtml(U.pickLang(item.title, currentLang))}" />
+          <img src="images/logo.png" class="img-watermark" alt="" />
+          <span class="news-cat-tag">${U.escapeHtml(badge)}</span>
+        </div>
+        <div class="news-body">
+          <div class="news-meta"><span>📅 ${U.escapeHtml(item.date || "")}</span></div>
+          <h3 class="news-card-title">${U.escapeHtml(U.pickLang(item.title, currentLang))}</h3>
+          <p class="news-card-excerpt">${U.escapeHtml(U.pickLang(item.message, currentLang))}</p>
+        </div>
+      </article>`;
+  }
+
+  function renderGreetingsSection() {
+    const ui = GREETINGS_UI[currentLang] || GREETINGS_UI.nb;
+    const tEl = document.getElementById("greetings-section-title");
+    const sEl = document.getElementById("greetings-section-sub");
+    const bEl = document.getElementById("btn-open-all-greetings");
+    const mEl = document.getElementById("greetings-modal-title");
+    if (tEl) tEl.textContent = ui.title;
+    if (sEl) sEl.textContent = ui.sub;
+    if (bEl) bEl.textContent = ui.allBtn;
+    if (mEl) mEl.textContent = ui.title;
+
+    const homeGrid = document.getElementById("home-greetings-grid");
+    if (homeGrid) {
+      homeGrid.innerHTML = getSortedGreetings().slice(0, 3).map(buildGreetingCardHtml).join("");
+    }
+  }
+
+  function renderGreetingsModal() {
+    const ui = GREETINGS_UI[currentLang] || GREETINGS_UI.nb;
+    const pills = document.getElementById("greetings-filter-pills");
+    const grid = document.getElementById("archive-greetings-grid");
+    if (pills) {
+      pills.innerHTML =
+        `<button type="button" class="filter-pill ${greetingsFilter === "all" ? "active" : ""}" data-gr-filter="all">${U.escapeHtml(ui.allPill)}</button>` +
+        `<button type="button" class="filter-pill ${greetingsFilter === "greeting" ? "active" : ""}" data-gr-filter="greeting">${U.escapeHtml(ui.grPill)}</button>` +
+        `<button type="button" class="filter-pill ${greetingsFilter === "condolence" ? "active" : ""}" data-gr-filter="condolence">${U.escapeHtml(ui.coPill)}</button>`;
+    }
+    if (grid) {
+      const list = getSortedGreetings().filter(g => greetingsFilter === "all" || g.type === greetingsFilter);
+      grid.innerHTML = list.map(buildGreetingCardHtml).join("");
+    }
+  }
+
   function refreshAllViews() {
     applySectionVisibility();
     renderTicker();
@@ -175,6 +296,7 @@
     renderWisdomCard();
     renderPillarsSection();
     renderHomeNews();
+    renderGreetingsSection();
 
     // Refresh any currently open modal so language updates live everywhere
     document.querySelectorAll(".modal-backdrop.open").forEach(m => {

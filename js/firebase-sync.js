@@ -114,6 +114,7 @@
     if (meta.communitySection) patch.communitySection = meta.communitySection;
     if (meta.visibility) patch.visibility = meta.visibility;
     if (meta.staticPages) patch.staticPages = meta.staticPages;
+    if (Array.isArray(meta.greetings)) patch.greetings = meta.greetings;
 
     // Reconstruct ordered news list from sharded nks_news docs
     const newsOrder = Array.isArray(meta.newsOrder) ? meta.newsOrder : [];
@@ -314,7 +315,8 @@
         settings: store.settings || {},
         communitySection: store.communitySection || null,
         visibility: store.visibility || null,
-        staticPages: store.staticPages || {}
+        staticPages: store.staticPages || {},
+        greetings: store.greetings || []
       }));
 
       await db.collection(COL_META).doc(DOC_META).set(metaPayload);

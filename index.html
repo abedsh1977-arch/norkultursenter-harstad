@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.8" />
+  <link rel="stylesheet" href="css/styles.css?v=10.9" />
 </head>
 <body>
   <!-- ======================================================================
@@ -262,6 +262,24 @@
         </div>
       </div>
     </section>
+
+    <!-- ======================================================================
+         6B. GREETINGS & CONDOLENCES (Separate from News — Latest 3 on Home)
+         ====================================================================== -->
+    <section class="news-section" id="greetings-section" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="greetings-section-title">💐 التهاني والتعازي الاجتماعية</h2>
+            <p class="section-sub" id="greetings-section-sub">أحدث التهاني والمواساة لأسر الجالية في هارستاد</p>
+          </div>
+          <button type="button" class="btn btn-outline" id="btn-open-all-greetings">عرض جميع التهاني والتعازي</button>
+        </div>
+        <div class="news-grid" id="home-greetings-grid">
+          <!-- Always capped to 3 latest items on Homepage -->
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ======================================================================
@@ -501,6 +519,20 @@
     </div>
   </div>
 
+  <!-- Full Greetings & Condolences Modal -->
+  <div class="modal-backdrop" id="modal-greetings">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-head">
+        <h3 id="greetings-modal-title">💐 التهاني والتعازي الاجتماعية</h3>
+        <button type="button" class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="filter-pills" id="greetings-filter-pills"></div>
+        <div class="news-grid" id="archive-greetings-grid"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Admin Login Modal (Admin / acct1977) -->
   <div class="modal-backdrop" id="modal-admin-login">
     <div class="modal-dialog modal-sm">
@@ -545,6 +577,7 @@
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-dhikr" data-i18n="admTabDhikr">Dhikr & Påminnelser</button>
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-quran" data-i18n="admTabQuran">Koranskole</button>
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-gallery" data-i18n="admTabGallery">Galleri</button>
+          <button type="button" class="admin-tab-btn" data-adm-tab="adm-greetings">💐 التهاني والتعازي</button>
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-members" data-i18n="admTabMembers">Medlemmer</button>
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-sms" data-i18n="admTabSms">Masse-SMS</button>
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-community" data-i18n="admTabCommunity">Fellesskap & Seksjoner</button>
@@ -556,6 +589,7 @@
         <div id="adm-dhikr" class="admin-panel-section"></div>
         <div id="adm-quran" class="admin-panel-section"></div>
         <div id="adm-gallery" class="admin-panel-section"></div>
+        <div id="adm-greetings" class="admin-panel-section"></div>
         <div id="adm-members" class="admin-panel-section"></div>
         <div id="adm-sms" class="admin-panel-section"></div>
         <div id="adm-community" class="admin-panel-section"></div>
@@ -568,15 +602,15 @@
   <div id="print-root" aria-hidden="true"></div>
 
   <!-- Scripts (Static architecture — works on any web host / GitHub Pages) -->
-  <script src="js/translations.js?v=10.8"></script>
-  <script src="js/tawkit-engine.js?v=10.8"></script>
-  <script src="js/bylaws.js?v=10.8"></script>
-  <script src="js/site-data.js?v=10.8"></script>
-  <script src="js/auth-admin.js?v=10.8"></script>
-  <script src="js/app.js?v=10.8"></script>
+  <script src="js/translations.js?v=10.9"></script>
+  <script src="js/tawkit-engine.js?v=10.9"></script>
+  <script src="js/bylaws.js?v=10.9"></script>
+  <script src="js/site-data.js?v=10.9"></script>
+  <script src="js/auth-admin.js?v=10.9"></script>
+  <script src="js/app.js?v=10.9"></script>
   <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-sync.js?v=10.8"></script>
+  <script src="js/firebase-sync.js?v=10.9"></script>
 </body>
 </html>
