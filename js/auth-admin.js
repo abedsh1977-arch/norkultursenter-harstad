@@ -1577,12 +1577,55 @@
     STORE.ticker = STORE.ticker || [];
     const editTk = editingTickerId ? STORE.ticker.find(t => t.id === editingTickerId) : null;
 
+    const TK_IMP_I18N = {
+      nb: {
+        checkbox: "🚨 Viktig kunngjøring (fet rød tekst med blinkende effekt)",
+        badge: "🚨 Viktig",
+        toggleTitle: "Bytt mellom viktig (blinkende rød) og vanlig"
+      },
+      en: {
+        checkbox: "🚨 Important News (bold red text with blinking attention effect)",
+        badge: "🚨 Important",
+        toggleTitle: "Toggle Important (blinking red) / Normal"
+      },
+      ar: {
+        checkbox: "🚨 خبر هام (لون أحمر عريض ويظهر بشكل متقطع كالغماز للفت الانتباه)",
+        badge: "🚨 خبر هام",
+        toggleTitle: "تبديل خبر هام (أحمر متقطع) / عادي"
+      },
+      ur: {
+        checkbox: "🚨 اہم خبر (گہرا سرخ، موٹا اور جھلملاتا متن)",
+        badge: "🚨 اہم خبر",
+        toggleTitle: "اہم (سرخ جھلملاتا) / عام تبدیل کریں"
+      },
+      so: {
+        checkbox: "🚨 War muhiim ah (guduud buuran oo libiqsanaya)",
+        badge: "🚨 Muhiim",
+        toggleTitle: "U beddel muhiim / caadi"
+      },
+      tr: {
+        checkbox: "🚨 Önemli Duyuru (kalın kırmızı, yanıp sönen dikkat çekici metin)",
+        badge: "🚨 Önemli",
+        toggleTitle: "Önemli (yanıp sönen kırmızı) / Normal değiştir"
+      },
+      ku: {
+        checkbox: "🚨 Nûçeya Girîng (sor a qalind û bi çirûskê)",
+        badge: "🚨 Girîng",
+        toggleTitle: "Girîng / Asayî biguherîne"
+      }
+    };
+    const tkImp = TK_IMP_I18N[lang] || TK_IMP_I18N.nb;
+
     const rows = STORE.ticker.map(tk => `
-      <tr>
-        <td style="white-space:normal;min-width:220px;">${escapeHtml(pickLang(tk.text, lang))}</td>
+      <tr style="${tk.important ? "background:#fff5f5;" : ""}">
+        <td style="white-space:normal;min-width:220px;">
+          ${tk.important ? `<span style="display:inline-block;background:#dc2626;color:#fff;font-size:0.72rem;font-weight:800;padding:2px 7px;border-radius:99px;margin-inline-end:6px;">${escapeHtml(tkImp.badge)}</span>` : ""}
+          <span style="${tk.important ? "color:#c81e1e;font-weight:800;" : ""}">${escapeHtml(pickLang(tk.text, lang))}</span>
+        </td>
         <td>${escapeHtml(tk.startDate || "—")} → ${escapeHtml(tk.endDate || "—")}</td>
         <td>${tk.active ? "✅" : "⏸️"}</td>
         <td style="white-space:nowrap;">
+          <button type="button" class="btn ${tk.important ? "btn-danger" : "btn-outline"} btn-sm adm-imp-tk" data-id="${tk.id}" title="${escapeHtml(tkImp.toggleTitle)}">🚨</button>
           <button type="button" class="btn btn-outline btn-sm adm-edit-tk" data-id="${tk.id}">${escapeHtml(tMain("btnEdit"))}</button>
           <button type="button" class="btn btn-outline btn-sm adm-toggle-tk" data-id="${tk.id}">${tk.active ? "⏸️" : "▶️"}</button>
           <button type="button" class="btn btn-danger btn-sm adm-del-tk" data-id="${tk.id}">${escapeHtml(tMain("btnDelete"))}</button>
@@ -1622,6 +1665,10 @@
           <input type="date" id="adm-tk-end" class="form-control" value="${escapeHtml((editTk && editTk.endDate) || "2027-12-31")}" />
         </div>
       </div>
+      <label style="display:flex;align-items:center;gap:9px;font-size:0.88rem;font-weight:800;color:#b91c1c;background:#fef2f2;border:1.5px solid #fecaca;border-radius:10px;padding:9px 12px;margin-bottom:12px;cursor:pointer;">
+        <input type="checkbox" id="adm-tk-important" ${editTk && editTk.important ? "checked" : ""} style="width:17px;height:17px;accent-color:#dc2626;" />
+        <span>${escapeHtml(tkImp.checkbox)}</span>
+      </label>
       <div class="form-grid-2">${langFields}</div>
       <div id="adm-tk-status" class="alert-box alert-success" style="display:none;"></div>
       <button type="button" class="btn btn-primary" id="adm-tk-add">${escapeHtml(saveLbl)}</button>
@@ -1670,17 +1717,19 @@
 
       const startDate = document.getElementById("adm-tk-start").value;
       const endDate = document.getElementById("adm-tk-end").value;
+      const important = !!(document.getElementById("adm-tk-important") && document.getElementById("adm-tk-important").checked);
 
       if (editingTickerId) {
         const idx = STORE.ticker.findIndex(t => t.id === editingTickerId);
         if (idx >= 0) {
-          STORE.ticker[idx] = { ...STORE.ticker[idx], startDate, endDate, text: textObj };
+          STORE.ticker[idx] = { ...STORE.ticker[idx], startDate, endDate, important, text: textObj };
         }
         editingTickerId = null;
       } else {
         STORE.ticker.unshift({
           id: "tk_" + Date.now(),
           active: true,
+          important,
           startDate,
           endDate,
           text: textObj
@@ -1691,6 +1740,11 @@
       const st = document.getElementById("adm-tk-status");
       if (st) { st.style.display = "block"; st.textContent = "✅ " + tAdm("savedOk"); }
     });
+
+    box.querySelectorAll(".adm-imp-tk").forEach(b => b.addEventListener("click", () => {
+      const item = STORE.ticker.find(t => t.id === b.dataset.id);
+      if (item) { item.important = !item.important; saveStore(); renderAdmTicker(); }
+    }));
 
     box.querySelectorAll(".adm-edit-tk").forEach(b => b.addEventListener("click", () => {
       editingTickerId = b.dataset.id;

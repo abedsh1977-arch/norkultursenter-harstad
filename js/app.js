@@ -462,14 +462,18 @@
       return true;
     });
 
-    const texts = activeItems.map(tk => U.pickLang(tk.text, currentLang)).filter(Boolean);
-    if (!texts.length) {
-      texts.push(`${U.tMain("brandName")} — ${U.tMain("footerAddress")}`);
+    const entries = activeItems
+      .map(tk => ({ text: U.pickLang(tk.text, currentLang), important: !!tk.important }))
+      .filter(e => e.text);
+    if (!entries.length) {
+      entries.push({ text: `${U.tMain("brandName")} — ${U.tMain("footerAddress")}`, important: false });
     }
 
     const sec = (store.settings && Number(store.settings.tickerSpeedSec)) || 72;
     track.style.setProperty("--ticker-duration", `${Math.max(25, sec)}s`);
-    const unit = texts.map(txt => `<span class="ticker-item">${U.escapeHtml(txt)}</span>`).join(`<span class="ticker-sep">✦</span>`);
+    const unit = entries.map(e =>
+      `<span class="ticker-item${e.important ? " ticker-item-important" : ""}">${U.escapeHtml(e.text)}</span>`
+    ).join(`<span class="ticker-sep">✦</span>`);
     track.innerHTML = unit + `<span class="ticker-sep">✦</span>` + unit + `<span class="ticker-sep">✦</span>`;
   }
 
