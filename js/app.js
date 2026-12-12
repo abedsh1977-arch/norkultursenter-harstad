@@ -109,12 +109,66 @@
     refreshAllViews();
   }
 
+  function applySectionVisibility() {
+    const vis = (S.get().visibility) || {};
+    const map = [
+      ["section-ticker-bar", vis.ticker !== false],
+      ["section-currency-bar", vis.currency !== false],
+      ["wisdom-card", vis.wisdom !== false],
+      ["section-quick-icons", vis.quickIcons !== false],
+      ["section-pillars", vis.pillars !== false],
+      ["news-section", vis.news !== false]
+    ];
+    map.forEach(([id, show]) => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = show ? "" : "none";
+    });
+  }
+
+  function renderPillarsSection() {
+    const sec = document.getElementById("section-pillars");
+    const grid = document.getElementById("home-pillars-grid");
+    const titleEl = document.getElementById("pillars-section-title");
+    const subEl = document.getElementById("pillars-section-sub");
+    if (!sec || !grid) return;
+
+    const store = S.get();
+    const vis = store.visibility || {};
+    const cs = store.communitySection;
+    if (vis.pillars === false) {
+      sec.style.display = "none";
+      return;
+    }
+
+    if (cs && titleEl) titleEl.textContent = U.pickLang(cs.title, currentLang) || U.tMain("pillarsTitle");
+    if (cs && subEl) subEl.textContent = U.pickLang(cs.subtitle, currentLang) || U.tMain("pillarsSub");
+
+    const pillars = (cs && Array.isArray(cs.pillars)) ? cs.pillars.filter(p => p.visible !== false) : [];
+    if (!pillars.length) {
+      sec.style.display = "none";
+      return;
+    }
+    sec.style.display = "";
+    grid.innerHTML = pillars.map(pl => `
+      <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
+        <div class="pillar-icon-badge">
+          <img src="${U.escapeHtml(pl.icon || "images/icon-about.png")}" alt="" />
+        </div>
+        <h3>${U.escapeHtml(U.pickLang(pl.title, currentLang))}</h3>
+        <p>${U.escapeHtml(U.pickLang(pl.desc, currentLang))}</p>
+        <button type="button" class="pillar-btn" data-modal="${U.escapeHtml(pl.modalTarget || "modal-about")}">${U.escapeHtml(U.pickLang(pl.btnLabel, currentLang))}</button>
+      </article>
+    `).join("");
+  }
+
   function refreshAllViews() {
+    applySectionVisibility();
     renderTicker();
     renderClockAndPrayers();
     renderWeatherUI();
     renderHeroCarousel();
     renderWisdomCard();
+    renderPillarsSection();
     renderHomeNews();
 
     // Refresh any currently open modal so language updates live everywhere

@@ -54,9 +54,42 @@
       .replace(/'/g, "&#39;");
   }
 
+  function buildDefaultCommunitySection() {
+    const i18n = window.NKS_I18N || {};
+    function mapKey(k) {
+      const o = {};
+      LANGS.forEach(l => { o[l] = (i18n[l] && i18n[l][k]) || (i18n.nb && i18n.nb[k]) || ""; });
+      return o;
+    }
+    return {
+      title: mapKey("pillarsTitle"),
+      subtitle: mapKey("pillarsSub"),
+      pillars: [
+        {
+          id: "p1", visible: true, icon: "images/icon-mosque.png", goldTop: false, modalTarget: "modal-about",
+          title: mapKey("pillar1Title"), desc: mapKey("pillar1Desc"), btnLabel: mapKey("pillar1Btn")
+        },
+        {
+          id: "p2", visible: true, icon: "images/icon-about.png", goldTop: false, modalTarget: "modal-board",
+          title: mapKey("pillar2Title"), desc: mapKey("pillar2Desc"), btnLabel: mapKey("pillar2Btn")
+        },
+        {
+          id: "p3", visible: true, icon: "images/icon-quran.svg", goldTop: true, modalTarget: "modal-quran-school",
+          title: mapKey("pillar3Title"), desc: mapKey("pillar3Desc"), btnLabel: mapKey("pillar3Btn")
+        }
+      ]
+    };
+  }
+
+  function buildDefaultVisibility() {
+    return { ticker: true, currency: true, wisdom: true, quickIcons: true, pillars: true, news: true };
+  }
+
   // Merge default data + published multi-device site-data.js + local browser edits cleanly
   function buildBaseStore() {
     const def = JSON.parse(JSON.stringify(window.NKS_DEFAULT_DATA || {}));
+    def.communitySection = def.communitySection || buildDefaultCommunitySection();
+    def.visibility = { ...buildDefaultVisibility(), ...(def.visibility || {}) };
     const pub = window.NKS_PUBLISHED_DATA ? JSON.parse(JSON.stringify(window.NKS_PUBLISHED_DATA)) : null;
     if (!pub) {
       def.customWisdom = def.customWisdom || [];
@@ -70,6 +103,8 @@
       ...(pub.quranSchool ? { quranSchool: { ...(def.quranSchool || {}), ...pub.quranSchool } } : {}),
       ...(pub.gallery ? { gallery: { ...(def.gallery || {}), ...pub.gallery } } : {}),
       ...(pub.staticPages ? { staticPages: { ...(def.staticPages || {}), ...pub.staticPages } } : {}),
+      ...(pub.communitySection ? { communitySection: pub.communitySection } : {}),
+      visibility: { ...def.visibility, ...(pub.visibility || {}) },
       customWisdom: pub.customWisdom || [],
       settings: { ...(def.settings || {}), ...(pub.settings || {}) },
       _publishedAt: pub.publishedAt || ""
@@ -101,6 +136,9 @@
         ...base,
         ...saved,
         customWisdom: saved.customWisdom !== undefined ? saved.customWisdom : base.customWisdom,
+        communitySection: saved.communitySection || base.communitySection,
+        visibility: { ...(base.visibility || buildDefaultVisibility()), ...(saved.visibility || {}) },
+        staticPages: { ...(base.staticPages || {}), ...(saved.staticPages || {}) },
         quranSchool: { ...(base.quranSchool || {}), ...(saved.quranSchool || {}) },
         gallery: { ...(base.gallery || {}), ...(saved.gallery || {}) },
         settings: { ...(base.settings || {}), ...(saved.settings || {}) }
@@ -439,6 +477,7 @@
     renderAdmGallery();
     renderAdmMembers();
     renderAdmSms();
+    renderAdmCommunity();
     renderAdmSettings();
   }
 
@@ -1489,6 +1528,235 @@
     });
   }
 
+  // ---- TAB 6B: COMMUNITY OVERVIEW, ABOUT/MOSQUE TEXTS & SECTION VISIBILITY ----
+  function renderAdmCommunity() {
+    const box = document.getElementById("adm-community");
+    if (!box) return;
+    const lang = getLang();
+    const isAr = lang === "ar";
+    STORE.visibility = { ...buildDefaultVisibility(), ...(STORE.visibility || {}) };
+    STORE.communitySection = STORE.communitySection || buildDefaultCommunitySection();
+    STORE.staticPages = STORE.staticPages || { about: {}, mosque: {} };
+    const vis = STORE.visibility;
+    const cs = STORE.communitySection;
+
+    const L = {
+      visHead: isAr ? "التحكم بإظهار وإخفاء أقسام الصفحة الرئيسية" : "Vis / Skjul seksjoner på forsiden",
+      visTicker: isAr ? "شريط الأخبار المتحرك" : "Nyhetsstripe",
+      visCurrency: isAr ? "شريط أسعار الصرف (NOK / USD / EUR)" : "Valutakurser (NOK / USD / EUR)",
+      visWisdom: isAr ? "مربع الأذكار والتذكيرات العشوائية" : "Påminnelse-, vers- & dhikr-boks",
+      visIcons: isAr ? "شريط الأيقونات السريعة السبع" : "Hurtigikoner (7 ikoner)",
+      visPillars: isAr ? "قسم «نبذة عن المجتمع وبرامجنا الأساسية»" : "Seksjon «Vårt fellesskap og kjerneaktiviteter»",
+      visNews: isAr ? "قسم «أحدث الأخبار والأنشطة»" : "Seksjon «Siste nyheter & aktiviteter»",
+      saveVis: isAr ? "حفظ إعدادات الظهور" : "Lagre visningsvalg",
+      commHead: isAr ? "تعديل نبذة المجتمع والبطاقات الثلاث (مع إظهار أو إخفاء كل بطاقة)" : "Rediger fellesskapsseksjon og de 3 kortene (med vis/skjul pr. kort)",
+      secTitle: isAr ? "عنوان القسم الرئيسي" : "Seksjonstittel",
+      secSub: isAr ? "الوصف الفرعي للقسم" : "Undertekst for seksjonen",
+      cardShow: isAr ? "إظهار هذه البطاقة في الموقع" : "Vis dette kortet på forsiden",
+      cardIcon: isAr ? "الأيقونة الموحّدة" : "Enhetlig ikon",
+      cardTitle: isAr ? "عنوان البطاقة" : "Korttittel",
+      cardDesc: isAr ? "نص النبذة" : "Beskrivelse",
+      cardBtn: isAr ? "نص الزر" : "Knappetekst",
+      cardTarget: isAr ? "النافذة التي يفتحها الزر" : "Målmodal for knappen",
+      saveComm: isAr ? "حفظ تعديلات نبذة المجتمع (وترجمة تلقائية لباقي اللغات)" : "Lagre fellesskapskort (auto-oversett alle 7 språk)",
+      pagesHead: isAr ? "تعديل محتوى نافذتي «عن المركز» و«مسجدنا»" : "Rediger innhold for «Om senteret» og «Vår moské»",
+      aboutLbl: isAr ? "نص نافذة «عن المركز»" : "Tekst i «Om senteret»",
+      mosqueLbl: isAr ? "نص نافذة «مسجدنا»" : "Tekst i «Vår moské»",
+      savePages: isAr ? "حفظ نصوص «عن المركز» و«مسجدنا»" : "Lagre «Om senteret» & «Vår moské»"
+    };
+
+    const iconChoices = [
+      ["images/icon-mosque.png", isAr ? "أيقونة المسجد" : "Moské"],
+      ["images/icon-about.png", isAr ? "أيقونة المركز" : "Om senteret"],
+      ["images/icon-quran.svg", isAr ? "أيقونة مدرسة القرآن" : "Koranskolen"],
+      ["images/icon-member.png", isAr ? "أيقونة العضوية / الإدارة" : "Medlem / Styre"],
+      ["images/icon-bylaws.png", isAr ? "أيقونة النظام الأساسي" : "Vedtekter"],
+      ["images/icon-gallery.png", isAr ? "أيقونة معرض الصور" : "Galleri"],
+      ["images/icon-vipps.png", isAr ? "أيقونة التبرع Vipps" : "Støtt oss"],
+      ["images/icon-contact.png", isAr ? "أيقونة التواصل" : "Kontakt"]
+    ];
+
+    const modalChoices = [
+      ["modal-about", tMain("ddAbout")],
+      ["modal-board", tMain("ddBoard")],
+      ["modal-quran-school", tMain("ddQuranSchool")],
+      ["modal-mosque", tMain("ddMosque")],
+      ["modal-gallery", tMain("ddGallery")],
+      ["modal-bylaws", tMain("ddBylaws")],
+      ["modal-membership", tMain("navMember")],
+      ["modal-donate", tMain("btnDonate")],
+      ["modal-contact", tMain("navContact")]
+    ];
+
+    const pillarCardsEditor = (cs.pillars || []).map((pl, idx) => `
+      <div style="border:1.5px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;background:${pl.visible !== false ? "#ffffff" : "#f8fafc"};opacity:${pl.visible !== false ? "1" : "0.75"};">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <strong style="color:var(--andalus-royal);display:inline-flex;align-items:center;gap:8px;">
+            <img src="${escapeHtml(pl.icon || "images/icon-about.png")}" style="width:28px;height:28px;object-fit:contain;" />
+            #${idx + 1}: ${escapeHtml(pickLang(pl.title, lang))}
+          </strong>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.84rem;font-weight:800;cursor:pointer;color:var(--andalus-deep);">
+            <input type="checkbox" class="adm-pl-vis" data-idx="${idx}" ${pl.visible !== false ? "checked" : ""} />
+            <span>${escapeHtml(L.cardShow)}</span>
+          </label>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>${escapeHtml(L.cardIcon)}</label>
+            <select class="form-control adm-pl-icon" data-idx="${idx}">
+              ${iconChoices.map(([v, t]) => `<option value="${v}" ${pl.icon === v ? "selected" : ""}>${escapeHtml(t)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(L.cardTarget)}</label>
+            <select class="form-control adm-pl-target" data-idx="${idx}">
+              ${modalChoices.map(([v, t]) => `<option value="${v}" ${pl.modalTarget === v ? "selected" : ""}>${escapeHtml(t)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(L.cardTitle)} (${lang.toUpperCase()})</label>
+            <input type="text" class="form-control adm-pl-title" data-idx="${idx}" value="${escapeHtml(pickLang(pl.title, lang))}" />
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(L.cardBtn)} (${lang.toUpperCase()})</label>
+            <input type="text" class="form-control adm-pl-btn" data-idx="${idx}" value="${escapeHtml(pickLang(pl.btnLabel, lang))}" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>${escapeHtml(L.cardDesc)} (${lang.toUpperCase()})</label>
+          <textarea rows="2" class="form-control adm-pl-desc" data-idx="${idx}">${escapeHtml(pickLang(pl.desc, lang))}</textarea>
+        </div>
+      </div>
+    `).join("");
+
+    // Strip basic <p> tags for clean plain editing while supporting multi-paragraph text
+    function htmlToPlain(h) {
+      return String(h || "")
+        .replace(/<\/p>\s*<p>/gi, "\n\n")
+        .replace(/<br\s*\/?>/gi, "\n")
+        .replace(/<\/li>/gi, "\n")
+        .replace(/<li[^>]*>/gi, "• ")
+        .replace(/<[^>]+>/g, "")
+        .trim();
+    }
+
+    function plainToHtml(txt) {
+      const lines = String(txt || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
+      return lines.map(l => `<p>${escapeHtml(l)}</p>`).join("");
+    }
+
+    box.innerHTML = `
+      <!-- 1. Section Visibility Toggles -->
+      <div style="border:1.5px solid #cbd7e6;border-radius:12px;padding:14px;background:#f7fbff;margin-bottom:18px;">
+        <h4 style="margin:0 0 10px;color:var(--andalus-deep);">👁️ ${escapeHtml(L.visHead)}</h4>
+        <div class="form-grid-2" style="gap:8px;margin-bottom:12px;">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.88rem;cursor:pointer;"><input type="checkbox" id="vis-ticker" ${vis.ticker !== false ? "checked" : ""} /><span>${escapeHtml(L.visTicker)}</span></label>
+          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.88rem;cursor:pointer;"><input type="checkbox" id="vis-currency" ${vis.currency !== false ? "checked" : ""} /><span>${escapeHtml(L.visCurrency)}</span></label>
+          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.88rem;cursor:pointer;"><input type="checkbox" id="vis-wisdom" ${vis.wisdom !== false ? "checked" : ""} /><span>${escapeHtml(L.visWisdom)}</span></label>
+          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.88rem;cursor:pointer;"><input type="checkbox" id="vis-icons" ${vis.quickIcons !== false ? "checked" : ""} /><span>${escapeHtml(L.visIcons)}</span></label>
+          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.88rem;cursor:pointer;"><input type="checkbox" id="vis-pillars" ${vis.pillars !== false ? "checked" : ""} /><span>${escapeHtml(L.visPillars)}</span></label>
+          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.88rem;cursor:pointer;"><input type="checkbox" id="vis-news" ${vis.news !== false ? "checked" : ""} /><span>${escapeHtml(L.visNews)}</span></label>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-save-vis">${escapeHtml(L.saveVis)}</button>
+      </div>
+
+      <!-- 2. Community Overview Heading & 3 Editable Cards -->
+      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">🏛️ ${escapeHtml(L.commHead)}</h4>
+      <div class="form-grid-2">
+        <div class="form-group"><label>${escapeHtml(L.secTitle)} (${lang.toUpperCase()})</label><input type="text" id="adm-cs-title" class="form-control" value="${escapeHtml(pickLang(cs.title, lang))}" /></div>
+        <div class="form-group"><label>${escapeHtml(L.secSub)} (${lang.toUpperCase()})</label><input type="text" id="adm-cs-sub" class="form-control" value="${escapeHtml(pickLang(cs.subtitle, lang))}" /></div>
+      </div>
+
+      ${pillarCardsEditor}
+
+      <div id="adm-comm-status" class="alert-box alert-success" style="display:none;"></div>
+      <button type="button" class="btn btn-gold" id="adm-save-comm">${escapeHtml(L.saveComm)}</button>
+
+      <hr style="margin:22px 0;border:none;border-top:1px solid var(--border);" />
+
+      <!-- 3. About & Mosque Modal Texts -->
+      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">📝 ${escapeHtml(L.pagesHead)}</h4>
+      <div class="form-group">
+        <label>${escapeHtml(L.aboutLbl)} (${lang.toUpperCase()})</label>
+        <textarea rows="4" id="adm-pg-about" class="form-control">${escapeHtml(htmlToPlain(pickLang(STORE.staticPages.about, lang)))}</textarea>
+      </div>
+      <div class="form-group">
+        <label>${escapeHtml(L.mosqueLbl)} (${lang.toUpperCase()})</label>
+        <textarea rows="4" id="adm-pg-mosque" class="form-control">${escapeHtml(htmlToPlain(pickLang(STORE.staticPages.mosque, lang)))}</textarea>
+      </div>
+      <button type="button" class="btn btn-primary" id="adm-save-pages">${escapeHtml(L.savePages)}</button>
+    `;
+
+    document.getElementById("adm-save-vis").addEventListener("click", () => {
+      STORE.visibility = {
+        ticker: document.getElementById("vis-ticker").checked,
+        currency: document.getElementById("vis-currency").checked,
+        wisdom: document.getElementById("vis-wisdom").checked,
+        quickIcons: document.getElementById("vis-icons").checked,
+        pillars: document.getElementById("vis-pillars").checked,
+        news: document.getElementById("vis-news").checked
+      };
+      saveStore();
+      const st = document.getElementById("adm-comm-status");
+      if (st) { st.style.display = "block"; st.textContent = tAdm("savedOk"); }
+    });
+
+    document.getElementById("adm-save-comm").addEventListener("click", async () => {
+      const st = document.getElementById("adm-comm-status");
+      if (st) { st.style.display = "block"; st.textContent = tAdm("translating"); }
+
+      const newSecTitle = document.getElementById("adm-cs-title").value.trim();
+      const newSecSub = document.getElementById("adm-cs-sub").value.trim();
+      if (newSecTitle && newSecTitle !== pickLang(cs.title, lang)) {
+        cs.title = await autoTranslateToAllLangs(newSecTitle, lang);
+      }
+      if (newSecSub && newSecSub !== pickLang(cs.subtitle, lang)) {
+        cs.subtitle = await autoTranslateToAllLangs(newSecSub, lang);
+      }
+
+      for (let idx = 0; idx < (cs.pillars || []).length; idx++) {
+        const pl = cs.pillars[idx];
+        pl.visible = box.querySelector(`.adm-pl-vis[data-idx="${idx}"]`).checked;
+        pl.icon = box.querySelector(`.adm-pl-icon[data-idx="${idx}"]`).value;
+        pl.modalTarget = box.querySelector(`.adm-pl-target[data-idx="${idx}"]`).value;
+
+        const nt = box.querySelector(`.adm-pl-title[data-idx="${idx}"]`).value.trim();
+        const nd = box.querySelector(`.adm-pl-desc[data-idx="${idx}"]`).value.trim();
+        const nb = box.querySelector(`.adm-pl-btn[data-idx="${idx}"]`).value.trim();
+
+        if (nt && nt !== pickLang(pl.title, lang)) pl.title = await autoTranslateToAllLangs(nt, lang);
+        if (nd && nd !== pickLang(pl.desc, lang)) pl.desc = await autoTranslateToAllLangs(nd, lang);
+        if (nb && nb !== pickLang(pl.btnLabel, lang)) pl.btnLabel = await autoTranslateToAllLangs(nb, lang);
+      }
+
+      saveStore();
+      renderAdmCommunity();
+      const st2 = document.getElementById("adm-comm-status");
+      if (st2) { st2.style.display = "block"; st2.textContent = tAdm("savedOk"); }
+    });
+
+    document.getElementById("adm-save-pages").addEventListener("click", async () => {
+      const st = document.getElementById("adm-comm-status");
+      if (st) { st.style.display = "block"; st.textContent = tAdm("translating"); }
+      const abTxt = document.getElementById("adm-pg-about").value.trim();
+      const moTxt = document.getElementById("adm-pg-mosque").value.trim();
+      if (abTxt) {
+        const trAb = await autoTranslateToAllLangs(abTxt, lang);
+        const abObj = {};
+        LANGS.forEach(l => { abObj[l] = plainToHtml(trAb[l]); });
+        STORE.staticPages.about = abObj;
+      }
+      if (moTxt) {
+        const trMo = await autoTranslateToAllLangs(moTxt, lang);
+        const moObj = {};
+        LANGS.forEach(l => { moObj[l] = plainToHtml(trMo[l]); });
+        STORE.staticPages.mosque = moObj;
+      }
+      saveStore();
+      if (st) { st.style.display = "block"; st.textContent = tAdm("savedOk"); }
+    });
+  }
+
   // ---- TAB 7: BOARD (WITH BIO), DONATIONS (VIPPS/BANK/QR) & SITE CONSTANTS ----
   function renderAdmSettings() {
     const box = document.getElementById("adm-settings");
@@ -1732,6 +2000,8 @@
           gallery: STORE.gallery || {},
           board: STORE.board || [],
           settings: STORE.settings || {},
+          communitySection: STORE.communitySection || buildDefaultCommunitySection(),
+          visibility: STORE.visibility || buildDefaultVisibility(),
           staticPages: STORE.staticPages || {}
         };
         const fileText =

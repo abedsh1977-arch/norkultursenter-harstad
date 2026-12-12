@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="woodL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c99738"/>
+      <stop offset="100%" stop-color="#7c5218"/>
+    </linearGradient>
+    <linearGradient id="woodR" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dfaf52"/>
+      <stop offset="100%" stop-color="#8b5e1e"/>
+    </linearGradient>
+    <linearGradient id="coverGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#194a7a"/>
+      <stop offset="100%" stop-color="#0b2239"/>
+    </linearGradient>
+    <linearGradient id="pageL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="85%" stop-color="#f7ecd4"/>
+      <stop offset="100%" stop-color="#e3cfa4"/>
+    </linearGradient>
+    <linearGradient id="pageR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="85%" stop-color="#f7ecd4"/>
+      <stop offset="100%" stop-color="#dfc898"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#0b2239" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <!-- Rehal Wooden Bookstand -->
+  <g filter="url(#sh)">
+    <path d="M22 68 L64 92 L96 112 L84 118 L58 98 L20 77 Z" fill="url(#woodL)" stroke="#5c3b0e" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M106 68 L64 92 L32 112 L44 118 L70 98 L108 77 Z" fill="url(#woodR)" stroke="#5c3b0e" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Dark Royal Blue Hardcover -->
+    <path d="M12 36 Q38 26 64 40 Q90 26 116 36 L112 76 Q88 67 64 82 Q40 67 16 76 Z" fill="url(#coverGrad)" stroke="#c99738" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Left Open Page -->
+    <path d="M18 30 Q41 20 64 36 L64 76 Q41 62 20 70 Z" fill="url(#pageL)" stroke="#c99738" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Right Open Page -->
+    <path d="M110 30 Q87 20 64 36 L64 76 Q87 62 108 70 Z" fill="url(#pageR)" stroke="#c99738" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Decorative Calligraphy Lines (Left Page) -->
+    <g stroke="#123c69" stroke-width="2.1" stroke-linecap="round" opacity="0.72">
+      <path d="M27 40 Q42 35 55 43" fill="none"/>
+      <path d="M27 48 Q42 43 55 51" fill="none"/>
+      <path d="M27 56 Q42 51 55 59" fill="none"/>
+      <path d="M29 63 Q42 59 53 65" fill="none"/>
+    </g>
+    <!-- Decorative Calligraphy Lines (Right Page) -->
+    <g stroke="#123c69" stroke-width="2.1" stroke-linecap="round" opacity="0.72">
+      <path d="M101 40 Q86 35 73 43" fill="none"/>
+      <path d="M101 48 Q86 43 73 51" fill="none"/>
+      <path d="M101 56 Q86 51 73 59" fill="none"/>
+      <path d="M99 63 Q86 59 75 65" fill="none"/>
+    </g>
+    <!-- Center Gold Bookmark Ribbon -->
+    <path d="M64 36 L64 86 L60 82 L64 78 L68 82 L64 86" fill="#c99738" stroke="#9e711d" stroke-width="1.4"/>
+    <!-- Golden Star & Crescent Accent Above -->
+    <path d="M64 9 A9 9 0 1 0 73 19 A7 7 0 1 1 64 9 Z" fill="#e3b963" stroke="#9e711d" stroke-width="1"/>
+  </g>
+</svg>

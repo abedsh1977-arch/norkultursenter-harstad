@@ -1,7 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — 7-LANGUAGE DICTIONARY & 30 REMINDERS (v10.2)
-   Languages: nb (Norsk), en (English), ar (العربية), ur (اردو),
-              so (Soomaali), tr (Türkçe), ku (Kurdî)
+   NOR KULTURSENTER HARSTAD — 7-LANGUAGE DICTIONARY & 30 REMINDERS (v10.3)
    ========================================================================== */
 window.NKS_I18N = {
   "nb": {
@@ -184,7 +182,8 @@ window.NKS_I18N = {
     "under15ReportBtn": "Rapport: Registrert før 15 år (bekreftelse)",
     "allMembersBtn": "Vis alle medlemmer",
     "searchMembersPh": "Søk med fornavn, etternavn, fødselsnummer, telefon eller adresse...",
-    "admTabDhikr": "Dhikr & Påminnelser"
+    "admTabDhikr": "Dhikr & Påminnelser",
+    "admTabCommunity": "Fellesskap & Seksjoner"
   },
   "en": {
     "dir": "ltr",
@@ -366,7 +365,8 @@ window.NKS_I18N = {
     "under15ReportBtn": "Report: Registered Before Age 15 (Confirmation)",
     "allMembersBtn": "Show All Members",
     "searchMembersPh": "Search by first/last name, National ID, phone, or address...",
-    "admTabDhikr": "Dhikr & Reminders"
+    "admTabDhikr": "Dhikr & Reminders",
+    "admTabCommunity": "Community & Sections"
   },
   "ar": {
     "dir": "rtl",
@@ -548,7 +548,8 @@ window.NKS_I18N = {
     "under15ReportBtn": "تقرير المسجلين قبل سن 15 (لتأكيد العضوية)",
     "allMembersBtn": "عرض جميع الأعضاء",
     "searchMembersPh": "بحث بالاسم الأول أو الأخير أو الرقم الوطني أو الهاتف أو العنوان...",
-    "admTabDhikr": "الأذكار والتذكيرات"
+    "admTabDhikr": "الأذكار والتذكيرات",
+    "admTabCommunity": "نبذة المجتمع والأقسام"
   },
   "ur": {
     "dir": "rtl",
@@ -730,7 +731,8 @@ window.NKS_I18N = {
     "under15ReportBtn": "رپورٹ: 15 سال سے قبل رجسٹرڈ ارکان",
     "allMembersBtn": "تمام ارکان دکھائیں",
     "searchMembersPh": "نام، شناختی نمبر، فون یا پتہ تلاش کریں...",
-    "admTabDhikr": "اذکار اور یاد دہانیاں"
+    "admTabDhikr": "اذکار اور یاد دہانیاں",
+    "admTabCommunity": "کمیونٹی اور سیکشنز"
   },
   "so": {
     "dir": "ltr",
@@ -912,7 +914,8 @@ window.NKS_I18N = {
     "under15ReportBtn": "Warbixin: La diiwaangeliyay 15 sano ka hor",
     "allMembersBtn": "Muuji dhammaan xubnaha",
     "searchMembersPh": "Raadi magac, aqoonsi, telefoon ama ciwaan...",
-    "admTabDhikr": "Dikri & Xasuusin"
+    "admTabDhikr": "Dikri & Xasuusin",
+    "admTabCommunity": "Bulshada & Qaybaha"
   },
   "tr": {
     "dir": "ltr",
@@ -1094,7 +1097,8 @@ window.NKS_I18N = {
     "under15ReportBtn": "Rapor: 15 Yaşından Önce Kayıtlı Üyeler",
     "allMembersBtn": "Tüm Üyeleri Göster",
     "searchMembersPh": "Ad, soyad, kimlik no, telefon veya adres ile ara...",
-    "admTabDhikr": "Zikir & Hatırlatmalar"
+    "admTabDhikr": "Zikir & Hatırlatmalar",
+    "admTabCommunity": "Topluluk & Bölümler"
   },
   "ku": {
     "dir": "ltr",
@@ -1276,7 +1280,8 @@ window.NKS_I18N = {
     "under15ReportBtn": "Rapor: Endamên berî 15 salî tomarkirî",
     "allMembersBtn": "Hemû endaman nîşan bide",
     "searchMembersPh": "Bi nav, nasname, telefon an navnîşanê bigere...",
-    "admTabDhikr": "Zikir & Bîranîn"
+    "admTabDhikr": "Zikir & Bîranîn",
+    "admTabCommunity": "Civak & Beş"
   }
 };
 

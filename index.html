@@ -37,22 +37,22 @@
           </button>
           <div class="dropdown-menu" role="menu">
             <button type="button" class="dropdown-item" data-modal="modal-quran-school">
-              <span class="di-icon">📖</span><span data-i18n="ddQuranSchool">Koranskolen</span>
+              <img src="images/icon-quran.svg" class="di-img" alt="" /><span data-i18n="ddQuranSchool">Koranskolen</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-mosque">
-              <span class="di-icon">🕌</span><span data-i18n="ddMosque">Vår moské & Qibla</span>
+              <img src="images/icon-mosque.png" class="di-img" alt="" /><span data-i18n="ddMosque">Vår moské & Qibla</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-gallery">
-              <span class="di-icon">🖼️</span><span data-i18n="ddGallery">Bilde- & Videogalleri</span>
+              <img src="images/icon-gallery.png" class="di-img" alt="" /><span data-i18n="ddGallery">Bilde- & Videogalleri</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-board">
-              <span class="di-icon">👥</span><span data-i18n="ddBoard">Styret (Ledelse)</span>
+              <img src="images/icon-member.png" class="di-img" alt="" /><span data-i18n="ddBoard">Styret (Ledelse)</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-about">
-              <span class="di-icon">🏛️</span><span data-i18n="ddAbout">Om senteret</span>
+              <img src="images/icon-about.png" class="di-img" alt="" /><span data-i18n="ddAbout">Om senteret</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-bylaws">
-              <span class="di-icon">📜</span><span data-i18n="ddBylaws">Vedtekter</span>
+              <img src="images/icon-bylaws.png" class="di-img" alt="" /><span data-i18n="ddBylaws">Vedtekter</span>
             </button>
           </div>
         </div>
@@ -87,14 +87,14 @@
        ====================================================================== -->
   <div class="ticker-wrapper" id="top">
     <div class="ticker-ribbon" aria-hidden="true"></div>
-    <div class="ticker-bar">
+    <div class="ticker-bar" id="section-ticker-bar">
       <div class="ticker-track-wrap">
         <div class="ticker-track" id="news-ticker-track">
           <span class="ticker-item">Velkommen til Nor Kultursenter Harstad – Strandgata 19</span>
         </div>
       </div>
     </div>
-    <div class="currency-strip-row">
+    <div class="currency-strip-row" id="section-currency-bar">
       <div class="currency-pill" id="currency-rates-pill" title="Norges Bank / Live FX">
         <span class="fx-label" data-i18n="fxLabel">Valuta (NOK)</span><span class="fx-colon">:</span>
         <span class="fx-pair" dir="ltr">1 USD = <strong id="fx-usd">—</strong> NOK</span>
@@ -188,7 +188,7 @@
     <!-- ======================================================================
          4. SEVEN TRANSPARENT QUICK ICONS (Changes background on hover/active)
          ====================================================================== -->
-    <section class="quick-icons-section" aria-label="Quick Access">
+    <section class="quick-icons-section" id="section-quick-icons" aria-label="Quick Access">
       <div class="container">
         <div class="quick-icons-grid">
           <button type="button" class="quick-icon-btn" data-modal="modal-membership">
@@ -226,33 +226,16 @@
     <!-- ======================================================================
          5. COMMUNITY & QURAN SCHOOL OVERVIEW PILLARS
          ====================================================================== -->
-    <section class="pillars-section">
+    <section class="pillars-section" id="section-pillars">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title" data-i18n="pillarsTitle">Vårt fellesskap og kjerneaktiviteter</h2>
-            <p class="section-sub" data-i18n="pillarsSub"></p>
+            <h2 class="section-title" id="pillars-section-title" data-i18n="pillarsTitle">Vårt fellesskap og kjerneaktiviteter</h2>
+            <p class="section-sub" id="pillars-section-sub" data-i18n="pillarsSub"></p>
           </div>
         </div>
-        <div class="pillars-grid">
-          <article class="pillar-card">
-            <div class="pillar-icon-badge">🕌</div>
-            <h3 data-i18n="pillar1Title">Nor Kultursenter Harstad</h3>
-            <p data-i18n="pillar1Desc"></p>
-            <button type="button" class="pillar-btn" data-modal="modal-about" data-i18n="pillar1Btn">Les mer</button>
-          </article>
-          <article class="pillar-card">
-            <div class="pillar-icon-badge">🤝</div>
-            <h3 data-i18n="pillar2Title">Verdier, dialog & fellesskap</h3>
-            <p data-i18n="pillar2Desc"></p>
-            <button type="button" class="pillar-btn" data-modal="modal-board" data-i18n="pillar2Btn">Møt styret</button>
-          </article>
-          <article class="pillar-card gold-top">
-            <div class="pillar-icon-badge">📖</div>
-            <h3 data-i18n="pillar3Title">Koranskolen & helgeskole</h3>
-            <p data-i18n="pillar3Desc"></p>
-            <button type="button" class="pillar-btn" data-modal="modal-quran-school" data-i18n="pillar3Btn">Åpne Koranskolen</button>
-          </article>
+        <div class="pillars-grid" id="home-pillars-grid">
+          <!-- Rendered dynamically by app.js with Admin edit & show/hide support -->
         </div>
       </div>
     </section>
@@ -562,6 +545,7 @@
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-gallery" data-i18n="admTabGallery">Galleri</button>
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-members" data-i18n="admTabMembers">Medlemmer</button>
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-sms" data-i18n="admTabSms">Masse-SMS</button>
+          <button type="button" class="admin-tab-btn" data-adm-tab="adm-community" data-i18n="admTabCommunity">Fellesskap & Seksjoner</button>
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-settings" data-i18n="admTabSettings">Konstanter</button>
         </div>
 
@@ -572,6 +556,7 @@
         <div id="adm-gallery" class="admin-panel-section"></div>
         <div id="adm-members" class="admin-panel-section"></div>
         <div id="adm-sms" class="admin-panel-section"></div>
+        <div id="adm-community" class="admin-panel-section"></div>
         <div id="adm-settings" class="admin-panel-section"></div>
       </div>
     </div>

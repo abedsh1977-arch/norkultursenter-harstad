@@ -99,9 +99,9 @@ button, input, select, textarea {
   color: #ffffff;
   background-color: var(--andalus-deep);
   background-image:
-    linear-gradient(120deg, rgba(11, 34, 57, 0.90) 0%, rgba(18, 60, 105, 0.84) 55%, rgba(21, 94, 117, 0.86) 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23e3b963' stroke-opacity='0.22' stroke-width='1'%3E%3Cpath d='M40 0L52 28L80 40L52 52L40 80L28 52L0 40L28 28Z'/%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Cpath d='M0 0L28 28M80 0L52 28M80 80L52 52M0 80L28 52'/%3E%3Cpath d='M40 12L68 40L40 68L12 40Z' stroke-opacity='0.14'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: cover, 72px 72px;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 80 80'%3E%3Cg fill='none'%3E%3Cpath d='M40 0L52 28L80 40L52 52L40 80L28 52L0 40L28 28Z' stroke='%23e3b963' stroke-opacity='0.26' stroke-width='1.15'/%3E%3Ccircle cx='40' cy='40' r='14' stroke='%237cc4e8' stroke-opacity='0.24' stroke-width='1.1'/%3E%3Cpath d='M0 0L28 28M80 0L52 28M80 80L52 52M0 80L28 52' stroke='%23e3b963' stroke-opacity='0.20' stroke-width='1'/%3E%3Cpath d='M40 12L68 40L40 68L12 40Z' stroke='%2393d5f2' stroke-opacity='0.20' stroke-width='1'/%3E%3Ccircle cx='40' cy='40' r='3.5' fill='%23e3b963' fill-opacity='0.25'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(120deg, #0a2038 0%, #123c69 52%, #145a73 100%);
+  background-size: 68px 68px, cover;
   border-bottom: 3px solid var(--gold);
   box-shadow: 0 4px 20px rgba(11, 34, 57, 0.28);
 }
@@ -243,6 +243,14 @@ button, input, select, textarea {
   width: 22px;
   text-align: center;
   flex-shrink: 0;
+}
+
+.dropdown-item .di-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+  background: transparent;
 }
 
 .header-actions {
@@ -1008,7 +1016,7 @@ html[dir="rtl"] .ticker-track {
 
 .pillars-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 16px;
 }
 
@@ -1029,15 +1037,23 @@ html[dir="rtl"] .ticker-track {
 }
 
 .pillar-icon-badge {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: var(--andalus-light);
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: rgba(232, 241, 248, 0.55);
+  border: 1px solid rgba(18, 60, 105, 0.12);
   color: var(--andalus-royal);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.4rem;
+  padding: 6px;
+}
+
+.pillar-icon-badge img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  background: transparent;
 }
 
 .pillar-card h3 {
@@ -1375,9 +1391,9 @@ img.img-watermark,
   color: #e8f0f7;
   background-color: var(--andalus-deep);
   background-image:
-    linear-gradient(155deg, rgba(11, 34, 57, 0.92) 0%, rgba(18, 60, 105, 0.86) 60%, rgba(21, 94, 117, 0.88) 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23e3b963' stroke-opacity='0.22' stroke-width='1'%3E%3Cpath d='M40 0L52 28L80 40L52 52L40 80L28 52L0 40L28 28Z'/%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Cpath d='M0 0L28 28M80 0L52 28M80 80L52 52M0 80L28 52'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: cover, 76px 76px;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none'%3E%3Cpath d='M40 0L52 28L80 40L52 52L40 80L28 52L0 40L28 28Z' stroke='%23e3b963' stroke-opacity='0.27' stroke-width='1.15'/%3E%3Ccircle cx='40' cy='40' r='14' stroke='%237cc4e8' stroke-opacity='0.24' stroke-width='1.1'/%3E%3Cpath d='M0 0L28 28M80 0L52 28M80 80L52 52M0 80L28 52' stroke='%23e3b963' stroke-opacity='0.20' stroke-width='1'/%3E%3Cpath d='M40 12L68 40L40 68L12 40Z' stroke='%2393d5f2' stroke-opacity='0.20' stroke-width='1'/%3E%3Ccircle cx='40' cy='40' r='3.5' fill='%23e3b963' fill-opacity='0.25'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(155deg, #0a2038 0%, #123c69 58%, #145a73 100%);
+  background-size: 74px 74px, cover;
   border-top: 4px solid var(--gold);
   padding-block: 36px 24px;
   margin-top: 26px;
