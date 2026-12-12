@@ -1,152 +1,48 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD - ROLE-BASED ADMIN AUTHENTICATION & USER MANAGER
-   - Discreet Lock Icon Access (Not visible in public navigation bar)
-   - Master Super Admin: Username "Admin", Password "acct1977" (SHA-256 verified)
-   - Granular Permissions: manage_news, manage_prayer, manage_members, manage_users
+   NOR KULTURSENTER HARSTAD — AUTH, DATA STORE, UTILS & 7-LANGUAGE ADMIN (v10)
+   - Bulletproof #admin-lock-btn + Ctrl+Shift+A (Admin / acct1977)
+   - 7-Language Admin Interface + Auto-Translate across nb, en, ar, ur, so, tr, ku
+   - News/Activities Create & Edit, Multiple Inline Photos, PDF, Top-Left Watermark
+   - News Ticker with Start/End Duration & 7-Language Auto-Sync
+   - Quran School & Knight of the Month ("فارس الشهر") Manager
+   - Photo (6 Categories) & Video Gallery Manager
+   - Members Registry: Search, Excel/CSV Import/Export, Print, Under-15 Report
+   - Bulk SMS by Group (+47 Normalization + Gateway Ready)
+   - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
-
 (function () {
-  const USERS_STORAGE_KEY = "nkh_rbac_users_v2";
-  const SESSION_STORAGE_KEY = "nkh_admin_session_v2";
-  const MASTER_HASH = "f4051c9f898eda63e3871393a745232e6dea42cc01114b8d675af9098b32e9b8"; // SHA-256("acct1977")
+  const LANGS = ["nb", "en", "ar", "ur", "so", "tr", "ku"];
+  const STORAGE_KEY = "nks_harstad_v10_store";
+  const ADMIN_SESSION_KEY = "nks_admin_logged_in";
 
-  // Pure-JS SHA-256 so password hashing works identically on file://, http://, and https://
-  function sha256Hex(ascii) {
-    function rightRotate(value, amount) {
-      return (value >>> amount) | (value << (32 - amount));
-    }
-    const mathPow = Math.pow;
-    const maxWord = mathPow(2, 32);
-    let result = "";
-    const words = [];
-    const asciiBitLength = ascii.length * 8;
-    const hash = [];
-    const k = [];
-    let primeCounter = 0;
-    const isComposite = {};
+  const ADMIN_I18N = {"nb": {"wrongCreds": "Feil brukernavn eller passord. Bruk Admin / acct1977.", "autoTransBtn": "🌐 Oversett automatisk til alle 7 språk", "translating": "Oversetter til alle 7 språk...", "transDone": "Oversatt og fylt ut for alle 7 språk! Du kan justere tekstene før lagring.", "savedOk": "Lagret og oppdatert på nettstedet!", "confirmDel": "Er du sikker på at du vil slette dette elementet?", "addNewsHead": "Legg til / Rediger nyhet eller aktivitet", "publishedNewsHead": "Publiserte nyheter & aktiviteter (klikk Rediger for å endre tekst/bilder)", "lblTitle": "Tittel", "lblExcerpt": "Kort sammendrag", "lblBody": "Fulltekst (bruk [IMG1], [IMG2] for å plassere bilder midt i teksten)", "lblCat": "Kategori", "lblDate": "Dato", "lblCoverImg": "Hovedbilde (vannmerke legges automatisk øverst til venstre)", "lblInlineImgs": "Bilder inne i teksten (slik som iHarstad)", "btnAddInline": "+ Legg til bilde i teksten", "lblPdf": "PDF-vedlegg (valgfritt – kan åpnes og lastes ned)", "btnPublish": "Publiser / Lagre nyhet", "btnNewItem": "+ Nytt innlegg", "tickerHead": "Administrer nyhetsstripe (varighet & alle 7 språk)", "lblTickerText": "Kunngjøringstekst", "lblStartDate": "Vis fra dato", "lblEndDate": "Vis til dato", "lblActive": "Aktiv", "knightHead": "Månedens Ridder (Fares al-Shahr) – Koranskolen", "lblStudentName": "Barnets navn", "lblMonth": "Måned / År", "lblPhoto": "Bilde (last opp)", "lblEncouragement": "Oppmuntrende tekst", "btnArchiveKnight": "Lagre & flytt forrige til arkiv", "quranInfoHead": "Beskrivelse & timeplan – Koranskolen", "lblSchedule": "Tidspunkt & sted", "galleryPhotoHead": "Legg til bilde i bildealbum (6 kategorier + vannmerke)", "galleryVideoHead": "Legg til video i videogalleri (YouTube / MP4)", "lblCaption": "Bildetekst / Tittel", "lblVideoUrl": "YouTube-lenke eller MP4-URL", "btnAddPhoto": "+ Last opp bilde", "btnAddVideo": "+ Legg til video", "membersHead": "Medlemsregister – Søk, import, eksport & 15-årsrapport", "btnAddMember": "+ Legg til medlem", "colName": "Navn", "colFnr": "Fødselsnr.", "colAge": "Alder nå / ved reg.", "colPhone": "Telefon", "colAddress": "Adresse", "colGroup": "Gruppe", "colStatus": "Status", "colActions": "Handlinger", "statusActive": "Aktiv", "statusWithdrawn": "Utmeldt", "needs15Confirm": "Trenger 15-års bekreftelse", "confirmed15": "Bekreftet", "markConfirmed": "Bekreft 15+", "importDone": "Importerte medlemmer:", "smsHead": "Utsending av gruppe-SMS til medlemmer & komiteer", "lblTargetGroup": "Velg mottakergruppe", "lblSmsMsg": "SMS-melding", "lblRecipients": "Gyldige telefonnumre (+47):", "btnExportSms": "Eksporter SMS-liste (CSV)", "btnSendSms": "Send via SMS-gateway", "smsGatewayNote": "Når SMS-kreditt kjøpes (f.eks. Sveve, Link Mobility eller Twilio), legg inn API-URL i Konstanter for direkte utsending.", "smsReadyMsg": "Klar for utsending til valgt gruppe! CSV/API-data generert.", "boardMgrHead": "Administrer styremedlemmer (med kvalifikasjoner & erfaring)", "lblRole": "Rolle / Verv", "lblBio": "Kvalifikasjoner og erfaring", "btnAddBoard": "+ Lagre styremedlem", "donateMgrHead": "Donasjoner – Vipps, bankkonto & QR-kode", "lblVippsNum": "Vipps-nummer", "lblBankAcc": "Bankkontonummer", "lblVippsQr": "Vipps QR-kode (bilde)", "constantsHead": "Nettstedets konstanter, kategorier, Tawkit & BankID", "lblNewCat": "Ny nyhetskategori (navn)", "btnAddCat": "+ Legg til kategori", "lblCarouselSec": "Bildegalleri-intervall (sekunder)", "lblTawkitImport": "Importer Tawkit bønnetider (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "Lagre alle innstillinger"}, "en": {"wrongCreds": "Invalid username or password. Use Admin / acct1977.", "autoTransBtn": "🌐 Auto-translate to all 7 languages", "translating": "Translating to all 7 languages...", "transDone": "Translated across all 7 languages! You may fine-tune before saving.", "savedOk": "Saved and updated live on the website!", "confirmDel": "Are you sure you want to delete this item?", "addNewsHead": "Add / Edit News or Activity", "publishedNewsHead": "Published News & Activities (click Edit to update text/images)", "lblTitle": "Title", "lblExcerpt": "Short Summary", "lblBody": "Full Article Text (use [IMG1], [IMG2] to place photos inline between paragraphs)", "lblCat": "Category", "lblDate": "Date", "lblCoverImg": "Main Image (top-left NKS watermark applied automatically)", "lblInlineImgs": "Inline Images Inside Text (editorial layout)", "btnAddInline": "+ Add Inline Image", "lblPdf": "PDF Attachment (optional – viewable & downloadable)", "btnPublish": "Publish / Save Article", "btnNewItem": "+ New Post", "tickerHead": "Manage News Ticker (Duration & All 7 Languages)", "lblTickerText": "Announcement Text", "lblStartDate": "Display From Date", "lblEndDate": "Display Until Date", "lblActive": "Active", "knightHead": "Knight of the Month – Quran School", "lblStudentName": "Child's Name", "lblMonth": "Month / Year", "lblPhoto": "Photo (upload)", "lblEncouragement": "Encouraging Message", "btnArchiveKnight": "Save & Archive Previous", "quranInfoHead": "Quran School Description & Schedule", "lblSchedule": "Time & Location", "galleryPhotoHead": "Add Photo to Album (6 Categories + Watermark)", "galleryVideoHead": "Add Video to Gallery (YouTube / MP4)", "lblCaption": "Caption / Title", "lblVideoUrl": "YouTube Link or MP4 URL", "btnAddPhoto": "+ Upload Photo", "btnAddVideo": "+ Add Video", "membersHead": "Members Registry – Search, Import, Export & Under-15 Report", "btnAddMember": "+ Add Member", "colName": "Name", "colFnr": "National ID", "colAge": "Age Now / At Reg.", "colPhone": "Phone", "colAddress": "Address", "colGroup": "Group", "colStatus": "Status", "colActions": "Actions", "statusActive": "Active", "statusWithdrawn": "Withdrawn", "needs15Confirm": "Needs Age-15 Confirmation", "confirmed15": "Confirmed", "markConfirmed": "Confirm 15+", "importDone": "Imported members:", "smsHead": "Bulk SMS Dispatch to Members & Committees", "lblTargetGroup": "Select Recipient Group", "lblSmsMsg": "SMS Message", "lblRecipients": "Valid Phone Numbers (+47):", "btnExportSms": "Export SMS Batch (CSV)", "btnSendSms": "Send via SMS Gateway", "smsGatewayNote": "Once SMS credits are purchased (e.g. Sveve, Link Mobility, Twilio), configure the API URL in Constants for direct sending.", "smsReadyMsg": "Ready for dispatch to selected group! Batch prepared.", "boardMgrHead": "Manage Board Members (with Qualifications & Experience)", "lblRole": "Role / Position", "lblBio": "Qualifications & Experience", "btnAddBoard": "+ Save Board Member", "donateMgrHead": "Donations – Vipps, Bank Account & QR Code", "lblVippsNum": "Vipps Number", "lblBankAcc": "Bank Account Number", "lblVippsQr": "Vipps QR Code (image)", "constantsHead": "Site Constants, Categories, Tawkit & BankID", "lblNewCat": "New News Category (name)", "btnAddCat": "+ Add Category", "lblCarouselSec": "Hero Carousel Interval (seconds)", "lblTawkitImport": "Import Tawkit Prayer Times (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "Save All Settings"}, "ar": {"wrongCreds": "اسم المستخدم أو كلمة المرور غير صحيحة. استخدم Admin و acct1977.", "autoTransBtn": "🌐 ترجمة تلقائية لجميع اللغات السبع", "translating": "جارٍ الترجمة إلى جميع اللغات السبع...", "transDone": "تمت الترجمة وتعبئة جميع اللغات السبع! يمكنك مراجعتها قبل الحفظ.", "savedOk": "تم الحفظ وتحديث الموقع بنجاح!", "confirmDel": "هل أنت متأكد من حذف هذا العنصر؟", "addNewsHead": "إضافة / تعديل خبر أو نشاط", "publishedNewsHead": "الأخبار والأنشطة المنشورة (اضغط تعديل لتغيير النص أو الصور)", "lblTitle": "عنوان الخبر أو النشاط", "lblExcerpt": "ملخص قصير", "lblBody": "نص الخبر الكامل (استخدم [IMG1] و [IMG2] لوضع صور بين فقرات النص)", "lblCat": "التصنيف", "lblDate": "التاريخ", "lblCoverImg": "الصورة الرئيسية (يُضاف الشعار المائي الصغير أعلى اليسار تلقائياً)", "lblInlineImgs": "صور إضافية بين النص (بأسلوب صحيفة iHarstad)", "btnAddInline": "+ إضافة صورة بين النص", "lblPdf": "مرفق PDF (اختياري – قابل للفتح والتنزيل)", "btnPublish": "نشر / حفظ التعديلات", "btnNewItem": "+ إضافة خبر جديد", "tickerHead": "إدارة شريط الأخبار المتحرك (تحديد فترة العرض واللغات السبع)", "lblTickerText": "نص الإعلان في الشريط", "lblStartDate": "عرض من تاريخ", "lblEndDate": "عرض حتى تاريخ", "lblActive": "مفعّل", "knightHead": "ركن «فارس الشهر» – مدرسة القرآن الكريم", "lblStudentName": "اسم الطفل", "lblMonth": "الشهر / السنة", "lblPhoto": "صورة الطفل", "lblEncouragement": "الكلمة التشجيعية للطفل", "btnArchiveKnight": "حفظ ونقل الفارس السابق للأرشيف", "quranInfoHead": "نبذة ومواعيد مدرسة القرآن الكريم", "lblSchedule": "الأوقات والمكان", "galleryPhotoHead": "إضافة صورة لألبوم الصور (6 تصنيفات + وسم مائي)", "galleryVideoHead": "إضافة فيديو لمعرض الفيديوهات (YouTube / MP4)", "lblCaption": "وصف / عنوان", "lblVideoUrl": "رابط يوتيوب أو فيديو MP4", "btnAddPhoto": "+ رفع صورة للألبوم", "btnAddVideo": "+ إضافة فيديو", "membersHead": "إدارة الأعضاء – البحث، استيراد Excel، الطباعة وتقرير ما قبل 15 سنة", "btnAddMember": "+ إضافة عضو يدوياً", "colName": "الاسم", "colFnr": "الرقم الوطني", "colAge": "العمر الآن / عند التسجيل", "colPhone": "الهاتف", "colAddress": "العنوان", "colGroup": "المجموعة", "colStatus": "الحالة", "colActions": "إجراءات", "statusActive": "فعّال", "statusWithdrawn": "منسحب", "needs15Confirm": "يحتاج طلب تأكيد (سُجّل قبل 15)", "confirmed15": "مؤكّد", "markConfirmed": "تأكيد العضوية", "importDone": "عدد الأعضاء المستوردين:", "smsHead": "إرسال رسائل نصية جماعية (SMS) للأعضاء واللجان ومجلس الإدارة", "lblTargetGroup": "اختر المجموعة المستهدفة", "lblSmsMsg": "نص الرسالة النصية", "lblRecipients": "أرقام الهواتف الصحيحة (+47):", "btnExportSms": "تصدير أرقام الدفعة (CSV)", "btnSendSms": "إرسال عبر بوابة الرسائل", "smsGatewayNote": "عند شراء رصيد رسائل من شركة اتصالات (مثل Sveve أو Link Mobility أو Twilio)، أدخل رابط البوابة في صفحة الثوابت للإرسال المباشر.", "smsReadyMsg": "تم تجهيز أرقام المجموعة بصيغة صحيحة وجاهزة للإرسال!", "boardMgrHead": "إدارة أعضاء مجلس الإدارة (البيانات، التواصل، المؤهلات والخبرات)", "lblRole": "المنصب / الصفة", "lblBio": "نبذة عن المؤهلات والخبرات", "btnAddBoard": "+ حفظ عضو المجلس", "donateMgrHead": "بيانات التبرع – Vipps، الحساب البنكي ورمز QR", "lblVippsNum": "رقم Vipps", "lblBankAcc": "رقم الحساب البنكي", "lblVippsQr": "صورة رمز Vipps (QR)", "constantsHead": "صفحة ثوابت الموقع والتصنيفات ومواقيت Tawkit و BankID", "lblNewCat": "إضافة تصنيف جديد للأخبار", "btnAddCat": "+ إضافة تصنيف", "lblCarouselSec": "مدة انتقال المعرض الرئيسي (ثانية)", "lblTawkitImport": "استيراد جدول Tawkit (CSV/JSON)", "lblBankIdIssuer": "رابط مزوّد BankID OIDC", "lblBankIdClient": "معرّف تطبيق BankID Client ID", "lblSmsApi": "رابط بوابة الرسائل SMS Gateway API", "btnSaveSettings": "حفظ كافة الثوابت والإعدادات"}, "ur": {"wrongCreds": "غلط صارف نام یا پاس ورڈ۔ Admin / acct1977 استعمال کریں۔", "autoTransBtn": "🌐 تمام 7 زبانوں میں خودکار ترجمہ کریں", "translating": "تمام 7 زبانوں میں ترجمہ ہو رہا ہے...", "transDone": "تمام 7 زبانوں میں ترجمہ مکمل ہو گیا!", "savedOk": "تبدیلیاں محفوظ ہو گئیں!", "confirmDel": "کیا آپ واقعی یہ آئٹم حذف کرنا چاہتے ہیں؟", "addNewsHead": "خبر یا سرگرمی شامل / ترمیم کریں", "publishedNewsHead": "شائع شدہ خبریں اور سرگرمیاں", "lblTitle": "عنوان", "lblExcerpt": "مختصر خلاصہ", "lblBody": "مکمل متن (تصاویر کے لیے [IMG1]، [IMG2] استعمال کریں)", "lblCat": "زمرہ", "lblDate": "تاریخ", "lblCoverImg": "مرکزی تصویر (اوپر بائیں واٹر مارک خودکار شامل ہوگا)", "lblInlineImgs": "متن کے درمیان اضافی تصاویر", "btnAddInline": "+ متن میں تصویر شامل کریں", "lblPdf": "PDF فائل (اختیاری)", "btnPublish": "محفوظ / شائع کریں", "btnNewItem": "+ نئی پوسٹ", "tickerHead": "نیوز ٹکر (مدت اور تمام 7 زبانیں)", "lblTickerText": "اعلان کا متن", "lblStartDate": "شروع کی تاریخ", "lblEndDate": "اختتام کی تاریخ", "lblActive": "فعال", "knightHead": "مہینے کا ستارہ – قرآن اسکول", "lblStudentName": "بچے کا نام", "lblMonth": "مہینہ / سال", "lblPhoto": "تصویر", "lblEncouragement": "حوصلہ افزا پیغام", "btnArchiveKnight": "محفوظ کریں اور گزشتہ کو آرکائیو کریں", "quranInfoHead": "قرآن اسکول کی تفصیل اور اوقات", "lblSchedule": "اوقات اور مقام", "galleryPhotoHead": "فوٹو البم میں تصویر شامل کریں (6 زمرے)", "galleryVideoHead": "ویڈیو گیلری میں ویڈیو شامل کریں", "lblCaption": "تفصیل / عنوان", "lblVideoUrl": "YouTube یا MP4 لنک", "btnAddPhoto": "+ تصویر اپ لوڈ کریں", "btnAddVideo": "+ ویڈیو شامل کریں", "membersHead": "ارکان رجسٹر – تلاش، امپورٹ، پرنٹ اور 15 سال رپورٹ", "btnAddMember": "+ رکن شامل کریں", "colName": "نام", "colFnr": "شناختی نمبر", "colAge": "عمر (موجودہ / رجسٹریشن)", "colPhone": "فون", "colAddress": "پتہ", "colGroup": "گروپ", "colStatus": "حیثیت", "colActions": "عمل", "statusActive": "فعال", "statusWithdrawn": "دستبردار", "needs15Confirm": "15 سال تصدیق درکار", "confirmed15": "تصدیق شدہ", "markConfirmed": "تصدیق کریں", "importDone": "امپورٹ شدہ ارکان:", "smsHead": "ارکان اور کمیٹیوں کو گروپ ایس ایم ایس", "lblTargetGroup": "گروپ منتخب کریں", "lblSmsMsg": "ایس ایم ایس پیغام", "lblRecipients": "درست فون نمبرز (+47):", "btnExportSms": "CSV ایکسپورٹ کریں", "btnSendSms": "SMS گیٹ وے سے بھیجیں", "smsGatewayNote": "کریڈٹ خریدنے کے بعد SMS API URL ترتیبات میں شامل کریں۔", "smsReadyMsg": "گروپ ایس ایم ایس فہرست تیار ہے!", "boardMgrHead": "بورڈ ارکان (قابلیت، تجربہ اور رابطہ)", "lblRole": "عہدہ", "lblBio": "قابلیت اور تجربہ", "btnAddBoard": "+ بورڈ رکن محفوظ کریں", "donateMgrHead": "عطیات – Vipps، بینک اکاؤنٹ اور QR کوڈ", "lblVippsNum": "Vipps نمبر", "lblBankAcc": "بینک اکاؤنٹ نمبر", "lblVippsQr": "Vipps QR تصویر", "constantsHead": "سائٹ ترتیبات، زمرے، Tawkit اور BankID", "lblNewCat": "نیا زمرہ", "btnAddCat": "+ زمرہ شامل کریں", "lblCarouselSec": "سلائیڈر کا وقفہ (سیکنڈ)", "lblTawkitImport": "Tawkit فائل امپورٹ (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "تمام ترتیبات محفوظ کریں"}, "so": {"wrongCreds": "Magaca ama furaha sirta ahi ma saxna (Admin / acct1977).", "autoTransBtn": "🌐 Si toos ah ugu turjun 7-da luqadood", "translating": "Waa la turjumayaa...", "transDone": "Waxaa loo turjumay dhammaan 7-da luqadood!", "savedOk": "Waa la kaydiyay oo bogga waa la cusboonaysiiyay!", "confirmDel": "Ma hubtaa inaad tirtirto?", "addNewsHead": "Ku dar / Wax ka beddel War ama Hawl", "publishedNewsHead": "Wararka & Hawlaha la daabacay", "lblTitle": "Cinwaanka", "lblExcerpt": "Soo koobid", "lblBody": "Qoraalka buuxa (isticmaal [IMG1], [IMG2] sawirrada dhexda)", "lblCat": "Qaybta", "lblDate": "Taariikhda", "lblCoverImg": "Sawirka koowaad (calaamadda NKS waa la saaraa)", "lblInlineImgs": "Sawirro dheeraad ah oo qoraalka dhexdiisa ah", "btnAddInline": "+ Ku dar sawir dhexda ah", "lblPdf": "Faylka PDF (ikhtiyaari)", "btnPublish": "Daabac / Kaydi", "btnNewItem": "+ War cusub", "tickerHead": "Maamul Xariijinta Wararka (Muddada & 7-da luqadood)", "lblTickerText": "Qoraalka ogeysiiska", "lblStartDate": "Laga bilaabo", "lblEndDate": "Ilaa taariikhda", "lblActive": "Shaqaynaya", "knightHead": "Geesiga Bisha – Dugsiga Quraanka", "lblStudentName": "Magaca ilmaha", "lblMonth": "Bisha / Sannadka", "lblPhoto": "Sawirka", "lblEncouragement": "Fariinta dhiirrigelinta", "btnArchiveKnight": "Kaydi & keydi kii hore", "quranInfoHead": "Faahfaahinta & Jadwalka Dugsiga Quraanka", "lblSchedule": "Waqtiga & Goobta", "galleryPhotoHead": "Ku dar sawir (6 qaybood + calaamad)", "galleryVideoHead": "Ku dar muuqaal (YouTube / MP4)", "lblCaption": "Sharaxaad / Cinwaan", "lblVideoUrl": "Linkiga YouTube ama MP4", "btnAddPhoto": "+ Soo geli sawir", "btnAddVideo": "+ Ku dar muuqaal", "membersHead": "Diiwaanka Xubnaha – Raadin, Excel & Warbixinta 15 sano", "btnAddMember": "+ Ku dar xubin", "colName": "Magaca", "colFnr": "Aqoonsiga", "colAge": "Da'da", "colPhone": "Telefoonka", "colAddress": "Ciwaanka", "colGroup": "Kooxda", "colStatus": "Xaaladda", "colActions": "Ficillo", "statusActive": "Firfircoon", "statusWithdrawn": "Ka baxay", "needs15Confirm": "U baahan xaqiijin 15+", "confirmed15": "La xaqiijiyay", "markConfirmed": "Xaqiiji", "importDone": "Xubnaha la soo geliyay:", "smsHead": "Diridda Fariin-wadareedka SMS", "lblTargetGroup": "Dooro kooxda", "lblSmsMsg": "Fariinta SMS", "lblRecipients": "Lambarrada saxda ah (+47):", "btnExportSms": "Dhoofi liiska SMS (CSV)", "btnSendSms": "Dir SMS", "smsGatewayNote": "Ku dar API URL ee SMS marka aad iibsato dhibcaha SMS.", "smsReadyMsg": "Liiska SMS waa diyaar!", "boardMgrHead": "Guddiga Maamulka (Aqoon & Khibrad)", "lblRole": "Xilka", "lblBio": "Aqoonta & Khibradda", "btnAddBoard": "+ Kaydi xubinta guddiga", "donateMgrHead": "Tabaruca – Vipps, Bangiga & QR", "lblVippsNum": "Lambarka Vipps", "lblBankAcc": "Koontada Bangiga", "lblVippsQr": "Sawirka QR Vipps", "constantsHead": "Goobta, Qaybaha, Tawkit & BankID", "lblNewCat": "Qayb warar cusub", "btnAddCat": "+ Ku dar qayb", "lblCarouselSec": "Waqtiga beddelka sawirrada (ilbiriqsi)", "lblTawkitImport": "Soo geli Tawkit (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "Kaydi dhammaan"}, "tr": {"wrongCreds": "Hatalı kullanıcı adı veya şifre (Admin / acct1977).", "autoTransBtn": "🌐 Tüm 7 dile otomatik çevir", "translating": "7 dile çevriliyor...", "transDone": "Tüm 7 dile çevrildi! Kaydetmeden önce düzenleyebilirsiniz.", "savedOk": "Kaydedildi ve sitede güncellendi!", "confirmDel": "Bu öğeyi silmek istediğinizden emin misiniz?", "addNewsHead": "Haber / Etkinlik Ekle veya Düzenle", "publishedNewsHead": "Yayınlanan Haberler & Etkinlikler", "lblTitle": "Başlık", "lblExcerpt": "Kısa Özet", "lblBody": "Tam Metin (metin içi görsel için [IMG1], [IMG2] kullanın)", "lblCat": "Kategori", "lblDate": "Tarih", "lblCoverImg": "Ana Görsel (sol üst filigran otomatik eklenir)", "lblInlineImgs": "Metin İçi Görseller", "btnAddInline": "+ Metin İçi Görsel Ekle", "lblPdf": "PDF Eki (isteğe bağlı)", "btnPublish": "Yayınla / Kaydet", "btnNewItem": "+ Yeni İçerik", "tickerHead": "Haber Bandı Yönetimi (Süre & 7 Dil)", "lblTickerText": "Duyuru Metni", "lblStartDate": "Başlangıç Tarihi", "lblEndDate": "Bitiş Tarihi", "lblActive": "Aktif", "knightHead": "Ayın Örnek Öğrencisi – Kur'an Okulu", "lblStudentName": "Öğrencinin Adı", "lblMonth": "Ay / Yıl", "lblPhoto": "Fotoğraf", "lblEncouragement": "Teşvik Mesajı", "btnArchiveKnight": "Kaydet & Öncekini Arşivle", "quranInfoHead": "Kur'an Okulu Açıklama & Program", "lblSchedule": "Saat ve Yer", "galleryPhotoHead": "Albüme Fotoğraf Ekle (6 Kategori + Filigran)", "galleryVideoHead": "Video Galerisine Ekle (YouTube / MP4)", "lblCaption": "Başlık / Açıklama", "lblVideoUrl": "YouTube veya MP4 Bağlantısı", "btnAddPhoto": "+ Fotoğraf Yükle", "btnAddVideo": "+ Video Ekle", "membersHead": "Üye Kayıtları – Arama, Excel & 15 Yaş Raporu", "btnAddMember": "+ Üye Ekle", "colName": "Ad Soyad", "colFnr": "Kimlik No", "colAge": "Yaş (Şimdi / Kayıt)", "colPhone": "Telefon", "colAddress": "Adres", "colGroup": "Grup", "colStatus": "Durum", "colActions": "İşlemler", "statusActive": "Aktif", "statusWithdrawn": "Ayrılmış", "needs15Confirm": "15+ Onayı Gerekli", "confirmed15": "Onaylandı", "markConfirmed": "Onayla", "importDone": "İçe aktarılan üye sayısı:", "smsHead": "Üyeler ve Komiteler İçin Toplu SMS", "lblTargetGroup": "Hedef Grup Seçin", "lblSmsMsg": "SMS Mesajı", "lblRecipients": "Geçerli Numaralar (+47):", "btnExportSms": "SMS Listesini Dışa Aktar (CSV)", "btnSendSms": "SMS Geçidi ile Gönder", "smsGatewayNote": "SMS kredisi satın alındığında Sabitler sekmesinden API URL'sini ekleyin.", "smsReadyMsg": "SMS grubu gönderime hazır!", "boardMgrHead": "Yönetim Kurulu (Nitelikler ve Deneyim)", "lblRole": "Görev", "lblBio": "Nitelikler ve Deneyim", "btnAddBoard": "+ Kurul Üyesini Kaydet", "donateMgrHead": "Bağış – Vipps, Banka Hesabı & QR Kodu", "lblVippsNum": "Vipps Numarası", "lblBankAcc": "Banka Hesap Numarası", "lblVippsQr": "Vipps QR Kodu (görsel)", "constantsHead": "Site Sabitleri, Kategoriler, Tawkit & BankID", "lblNewCat": "Yeni Haber Kategorisi", "btnAddCat": "+ Kategori Ekle", "lblCarouselSec": "Slayt Geçiş Süresi (saniye)", "lblTawkitImport": "Tawkit Vakit İçe Aktar (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "Tüm Ayarları Kaydet"}, "ku": {"wrongCreds": "Navê bikarhêner an şîfre şaş e (Admin / acct1977).", "autoTransBtn": "🌐 Bi xweber wergerîne hemû 7 zimanan", "translating": "Tê wergerandin...", "transDone": "Ji bo hemû 7 zimanan hat wergerandin!", "savedOk": "Hat tomarkirin û nûkirin!", "confirmDel": "Tu piştrast î ku dixwazî jê bibî?", "addNewsHead": "Nûçe / Çalakî Zêde bike an Biguherîne", "publishedNewsHead": "Nûçe & Çalakiyên Weşandî", "lblTitle": "Sernav", "lblExcerpt": "Kurte", "lblBody": "Nivîsa temam (ji bo wêneyên nav nivîsê [IMG1], [IMG2] bikar bîne)", "lblCat": "Beş", "lblDate": "Dîrok", "lblCoverImg": "Wêneyê Sereke (nîşana NKS li jor-çepê tê zêdekirin)", "lblInlineImgs": "Wêneyên Nav Nivîsê", "btnAddInline": "+ Wêne li nav nivîsê zêde bike", "lblPdf": "Pêveka PDF (bijarte)", "btnPublish": "Weşîne / Tomar bike", "btnNewItem": "+ Nûçeya nû", "tickerHead": "Şerîta Nûçeyan (Dem & 7 Ziman)", "lblTickerText": "Nivîsa daxuyaniyê", "lblStartDate": "Ji dîroka", "lblEndDate": "Heta dîroka", "lblActive": "Çalak", "knightHead": "Xwendekarê Mehê – Dibistana Quranê", "lblStudentName": "Navê zarokî", "lblMonth": "Meh / Sal", "lblPhoto": "Wêne", "lblEncouragement": "Peyama teşwîqê", "btnArchiveKnight": "Tomar bike & yê berê arşîv bike", "quranInfoHead": "Danasîn & Bernameya Dibistana Quranê", "lblSchedule": "Dem & Cih", "galleryPhotoHead": "Wêne li Albûmê Zêde bike (6 Beş)", "galleryVideoHead": "Vîdyo Zêde bike (YouTube / MP4)", "lblCaption": "Sernav / Şîrove", "lblVideoUrl": "Girêdana YouTube an MP4", "btnAddPhoto": "+ Wêne bar bike", "btnAddVideo": "+ Vîdyo zêde bike", "membersHead": "Tomara Endaman – Lêgerîn, Excel & Rapora Berî 15 Salî", "btnAddMember": "+ Endam zêde bike", "colName": "Nav", "colFnr": "Nasname", "colAge": "Temen", "colPhone": "Telefon", "colAddress": "Navnîşan", "colGroup": "Kom", "colStatus": "Rewş", "colActions": "Kiryar", "statusActive": "Çalak", "statusWithdrawn": "Vekişiya", "needs15Confirm": "Pêdivî bi piştrastkirinê", "confirmed15": "Piştrastkirî", "markConfirmed": "Piştrast bike", "importDone": "Endamên hatin anîn:", "smsHead": "Şandina SMS a Komî ji bo Endaman", "lblTargetGroup": "Komê hilbijêre", "lblSmsMsg": "Peyama SMS", "lblRecipients": "Hejmarên derbasdar (+47):", "btnExportSms": "Lîsteya SMS derxe (CSV)", "btnSendSms": "Bi rêya SMS Gateway bişîne", "smsGatewayNote": "Dema krediya SMS were kirîn, API URL li beşa Sabît binivîse.", "smsReadyMsg": "Lîsteya SMS amade ye!", "boardMgrHead": "Desteya Rêveber (Jêhatîbûn & Ezmûn)", "lblRole": "Erk", "lblBio": "Jêhatîbûn û Ezmûn", "btnAddBoard": "+ Endamê Desteyê tomar bike", "donateMgrHead": "Bexş – Vipps, Hesabê Bankê & QR", "lblVippsNum": "Hejmara Vipps", "lblBankAcc": "Hejmara Hesabê Bankê", "lblVippsQr": "Wêneyê QR Vipps", "constantsHead": "Sabîtên Malperê, Beş, Tawkit & BankID", "lblNewCat": "Beşa nû ya nûçeyan", "btnAddCat": "+ Beş zêde bike", "lblCarouselSec": "Dema guherîna wêneyan (çirke)", "lblTawkitImport": "Tawkit bîne (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "Hemû mîhengan tomar bike"}};
 
-    for (let candidate = 2; primeCounter < 64; candidate++) {
-      if (!isComposite[candidate]) {
-        for (let i = 0; i < 313; i += candidate) {
-          isComposite[i] = candidate;
-        }
-        hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
-        k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
-      }
-    }
-
-    ascii += "\x80";
-    while ((ascii.length % 64) - 56) ascii += "\x00";
-    for (let i = 0; i < ascii.length; i++) {
-      const j = ascii.charCodeAt(i);
-      words[i >> 2] |= j << (((3 - i) % 4) * 8);
-    }
-    words[words.length] = (asciiBitLength / maxWord) | 0;
-    words[words.length] = asciiBitLength;
-
-    for (let j = 0; j < words.length; ) {
-      const w = words.slice(j, (j += 16));
-      const oldHash = hash.slice(0);
-      for (let i = 0; i < 64; i++) {
-        const w15 = w[i - 15], w2 = w[i - 2];
-        const a = hash[0], e = hash[4];
-        const temp1 =
-          hash[7] +
-          (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
-          ((e & hash[5]) ^ (~e & hash[6])) +
-          k[i] +
-          (w[i] =
-            i < 16
-              ? w[i]
-              : (w[i - 16] +
-                  (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
-                  w[i - 7] +
-                  (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
-                0);
-        const temp2 =
-          (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
-          ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-        hash.unshift((temp1 + temp2) | 0);
-        hash[4] = (hash[4] + temp1) | 0;
-        hash.pop();
-      }
-      for (let i = 0; i < 8; i++) {
-        hash[i] = (hash[i] + oldHash[i]) | 0;
-      }
-    }
-    for (let i = 0; i < 8; i++) {
-      for (let j = 3; j + 1; j--) {
-        const b = (hash[i] >> (j * 8)) & 255;
-        result += (b < 16 ? 0 : "") + b.toString(16);
-      }
-    }
-    return result;
+  function getLang() {
+    return localStorage.getItem("nks_lang") || "nb";
   }
 
-  function loadUsers() {
-    let users = [];
-    try {
-      users = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || "[]");
-    } catch (e) {
-      users = [];
-    }
-    // Guarantee Master Admin always exists with full permissions
-    const masterIdx = users.findIndex((u) => u.username.toLowerCase() === "admin");
-    const defaultMaster = {
-      id: "master-admin",
-      username: "Admin",
-      fullName: "Hovedadministrator (Admin)",
-      passwordHash: MASTER_HASH,
-      isMaster: true,
-      permissions: {
-        manage_news: true,
-        manage_prayer: true,
-        manage_members: true,
-        manage_users: true
+  function tMain(key) {
+    const l = getLang();
+    return (window.NKS_I18N && window.NKS_I18N[l] && window.NKS_I18N[l][key]) ||
+           (window.NKS_I18N && window.NKS_I18N.nb && window.NKS_I18N.nb[key]) || key;
+  }
+
+  function tAdm(key) {
+    const l = getLang();
+    return (ADMIN_I18N[l] && ADMIN_I18N[l][key]) || (ADMIN_I18N.nb && ADMIN_I18N.nb[key]) || key;
+  }
+
+  function pickLang(val, lang) {
+    const l = lang || getLang();
+    if (val === null || val === undefined) return "";
+    if (typeof val === "string") return val;
+    if (typeof val === "object") {
+      if (val[l] && String(val[l]).trim()) return val[l];
+      for (const fallback of ["nb", "ar", "en", "ur", "so", "tr", "ku"]) {
+        if (val[fallback] && String(val[fallback]).trim()) return val[fallback];
       }
-    };
-    if (masterIdx === -1) {
-      users.unshift(defaultMaster);
-      saveUsers(users);
-    } else {
-      // Ensure Master Admin keeps full privileges
-      users[masterIdx].isMaster = true;
-      users[masterIdx].permissions = {
-        manage_news: true,
-        manage_prayer: true,
-        manage_members: true,
-        manage_users: true
-      };
-      if (!users[masterIdx].passwordHash) {
-        users[masterIdx].passwordHash = MASTER_HASH;
-      }
-      saveUsers(users);
     }
-    return users;
-  }
-
-  function saveUsers(users) {
-    localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
-  }
-
-  function getCurrentSession() {
-    const raw = sessionStorage.getItem(SESSION_STORAGE_KEY);
-    if (!raw) return null;
-    try {
-      const sess = JSON.parse(raw);
-      const users = loadUsers();
-      const freshUser = users.find((u) => u.id === sess.id);
-      return freshUser || null;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function hasPermission(permKey) {
-    const user = getCurrentSession();
-    if (!user) return false;
-    if (user.isMaster) return true;
-    return Boolean(user.permissions && user.permissions[permKey]);
+    return "";
   }
 
   function escapeHtml(str) {
@@ -154,286 +50,1391 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
-  function updateLockIndicator() {
-    const lockBtn = document.getElementById("admin-lock-btn");
-    if (!lockBtn) return;
-    const sess = getCurrentSession();
-    lockBtn.classList.toggle("authenticated", Boolean(sess));
-    lockBtn.title = sess
-      ? `Innlogget: ${sess.fullName} (Klikk for administrasjon)`
-      : "Administrasjon (Innlogging kreves)";
+  // Deep clone default store and merge saved user changes safely
+  function loadStore() {
+    const def = JSON.parse(JSON.stringify(window.NKS_DEFAULT_DATA || {}));
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return def;
+      const saved = JSON.parse(raw);
+      return {
+        ...def,
+        ...saved,
+        quranSchool: { ...(def.quranSchool || {}), ...(saved.quranSchool || {}) },
+        gallery: { ...(def.gallery || {}), ...(saved.gallery || {}) },
+        settings: { ...(def.settings || {}), ...(saved.settings || {}) }
+      };
+    } catch {
+      return def;
+    }
   }
 
-  function openLoginModal() {
-    const loginModal = document.getElementById("admin-login-modal");
-    const errEl = document.getElementById("admin-login-error");
-    const form = document.getElementById("admin-login-form");
-    if (errEl) errEl.style.display = "none";
-    if (form) form.reset();
-    if (loginModal) loginModal.classList.add("open");
-    setTimeout(() => document.getElementById("login-username")?.focus(), 60);
+  let STORE = loadStore();
+
+  function saveStore() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(STORE));
+    } catch (e) {
+      alert("Lagringsplassen i nettleseren er nesten full (store bilder/PDF). Bruk mindre bildefiler.");
+    }
+    if (typeof window.NKS_REFRESH_UI === "function") {
+      window.NKS_REFRESH_UI();
+    }
   }
 
-  function openAdminDashboard() {
-    const user = getCurrentSession();
-    if (!user) {
-      openLoginModal();
-      return;
+  // =========================================================================
+  // NORWEGIAN FØDSELSNUMMER (11 DIGITS) AGE PARSER (18+ & UNDER-15 RULES)
+  // First 6 digits = DDMMYY, next 3 = individual number (determines century)
+  // =========================================================================
+  function parseNorwegianFnr(rawFnr) {
+    const clean = String(rawFnr || "").replace(/\D/g, "");
+    if (clean.length !== 11) return { valid: false };
+    let dd = parseInt(clean.slice(0, 2), 10);
+    const mm = parseInt(clean.slice(2, 4), 10);
+    const yy = parseInt(clean.slice(4, 6), 10);
+    const indiv = parseInt(clean.slice(6, 9), 10);
+
+    // D-number adjustment (day + 40)
+    if (dd > 40) dd -= 40;
+    if (dd < 1 || dd > 31 || mm < 1 || mm > 12) return { valid: false };
+
+    let fullYear;
+    if (indiv < 500) {
+      fullYear = 1900 + yy;
+    } else if (indiv < 750 && yy >= 54) {
+      fullYear = 1800 + yy;
+    } else if (indiv >= 500 && yy < 40) {
+      fullYear = 2000 + yy;
+    } else if (indiv >= 900 && yy >= 40) {
+      fullYear = 1900 + yy;
+    } else {
+      fullYear = (yy <= new Date().getFullYear() % 100) ? (2000 + yy) : (1900 + yy);
     }
 
-    const modal = document.getElementById("adminModal");
-    if (!modal) return;
-
-    const userBanner = document.getElementById("admin-current-user-label");
-    if (userBanner) {
-      userBanner.textContent = `${user.fullName} (@${user.username})`;
+    const dob = new Date(fullYear, mm - 1, dd);
+    if (dob.getFullYear() !== fullYear || dob.getMonth() !== mm - 1 || dob.getDate() !== dd) {
+      return { valid: false };
     }
 
-    // Configure visible tabs according to user permissions
-    const tabConfig = [
-      { btnId: "admin-tab-news", panelId: "admin-panel-news", perm: "manage_news" },
-      { btnId: "admin-tab-prayer", panelId: "admin-panel-prayer", perm: "manage_prayer" },
-      { btnId: "admin-tab-members", panelId: "admin-panel-members", perm: "manage_members" },
-      { btnId: "admin-tab-users", panelId: "admin-panel-users", perm: "manage_users" }
-    ];
-
-    let firstAllowedTab = null;
-    tabConfig.forEach((t) => {
-      const btn = document.getElementById(t.btnId);
-      const panel = document.getElementById(t.panelId);
-      const allowed = hasPermission(t.perm);
-      if (btn) btn.style.display = allowed ? "inline-block" : "none";
-      if (panel) panel.style.display = "none";
-      if (btn) btn.classList.remove("active");
-      if (allowed && !firstAllowedTab) firstAllowedTab = t;
-    });
-
-    if (firstAllowedTab) {
-      activateAdminTab(firstAllowedTab.btnId, firstAllowedTab.panelId);
+    function calcAgeAt(refDate) {
+      const r = refDate ? new Date(refDate) : new Date();
+      let age = r.getFullYear() - dob.getFullYear();
+      const mDiff = r.getMonth() - dob.getMonth();
+      if (mDiff < 0 || (mDiff === 0 && r.getDate() < dob.getDate())) age--;
+      return age;
     }
 
-    if (hasPermission("manage_prayer") && window.TawkitEngine) {
-      const offsets = window.TawkitEngine.getIqamahOffsets();
-      ["fajr", "dhuhr", "asr", "maghrib", "isha"].forEach((k) => {
-        const inp = document.getElementById(`iqamah-input-${k}`);
-        if (inp) inp.value = offsets[k];
+    return {
+      valid: true,
+      clean,
+      dob,
+      dobISO: `${fullYear}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`,
+      ageNow: calcAgeAt(new Date()),
+      calcAgeAt
+    };
+  }
+
+  function isAtLeast18(fnr) {
+    const p = parseNorwegianFnr(fnr);
+    if (!p.valid) return null;
+    return p.ageNow >= 18;
+  }
+
+  function wasRegisteredBefore15(member) {
+    const p = parseNorwegianFnr(member.fnr);
+    if (!p.valid) return false;
+    const regAge = p.calcAgeAt(member.registeredAt || new Date().toISOString().slice(0, 10));
+    return regAge < 15;
+  }
+
+  function normalizeNorwayPhone(phone) {
+    let digits = String(phone || "").replace(/[^\d+]/g, "");
+    if (!digits) return "";
+    if (digits.startsWith("0047")) digits = "+47" + digits.slice(4);
+    else if (digits.startsWith("47") && digits.length === 10) digits = "+" + digits;
+    else if (/^\d{8}$/.test(digits)) digits = "+47" + digits;
+    else if (!digits.startsWith("+") && digits.length >= 8) digits = "+47" + digits.slice(-8);
+    return digits;
+  }
+
+  // =========================================================================
+  // AUTO TOP-LEFT LOGO WATERMARK ON UPLOADED IMAGES (HTML5 Canvas)
+  // =========================================================================
+  function applyLogoWatermark(file, callback) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      const img = new Image();
+      img.onload = function () {
+        const maxW = 1280;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        const w = Math.round(img.width * scale);
+        const h = Math.round(img.height * scale);
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+
+        const logo = new Image();
+        logo.crossOrigin = "anonymous";
+        logo.onload = function () {
+          // Small tasteful watermark in top-left corner (~7% width, capped 34..68px)
+          const wmSize = Math.max(34, Math.min(68, Math.round(w * 0.07)));
+          const pad = Math.max(10, Math.round(w * 0.014));
+          ctx.save();
+          ctx.globalAlpha = 0.80;
+          ctx.drawImage(logo, pad, pad, wmSize, wmSize);
+          ctx.restore();
+          try {
+            callback(canvas.toDataURL("image/jpeg", 0.84));
+          } catch {
+            callback(ev.target.result);
+          }
+        };
+        logo.onerror = function () {
+          callback(canvas.toDataURL("image/jpeg", 0.84));
+        };
+        logo.src = "images/logo.png";
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // =========================================================================
+  // AUTO-TRANSLATE HELPER FOR ALL 7 LANGUAGES (Online API + Instant Fallback)
+  // =========================================================================
+  async function autoTranslateToAllLangs(sourceText, srcLang) {
+    const res = {};
+    const txt = String(sourceText || "").trim();
+    LANGS.forEach(l => { res[l] = txt; });
+    if (!txt) return res;
+
+    const apiLangMap = { nb: "no", en: "en", ar: "ar", ur: "ur", so: "so", tr: "tr", ku: "ku" };
+    const fromCode = apiLangMap[srcLang] || "en";
+
+    await Promise.all(LANGS.map(async (target) => {
+      if (target === srcLang) {
+        res[target] = txt;
+        return;
+      }
+      try {
+        const toCode = apiLangMap[target];
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(txt.slice(0, 480))}&langpair=${fromCode}|${toCode}`;
+        const r = await fetch(url);
+        if (r.ok) {
+          const j = await r.json();
+          if (j && j.responseData && j.responseData.translatedText && !/MYMEMORY WARNING/i.test(j.responseData.translatedText)) {
+            res[target] = j.responseData.translatedText;
+          }
+        }
+      } catch {
+        // Offline fallback keeps original text so it NEVER renders blank
+      }
+    }));
+    return res;
+  }
+
+  // =========================================================================
+  // EXCEL / CSV IMPORT PARSER (Zero backend required)
+  // =========================================================================
+  function parseCsvText(text) {
+    const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(l => l.trim());
+    if (lines.length < 2) return [];
+    const sep = lines[0].includes(";") ? ";" : (lines[0].includes("\t") ? "\t" : ",");
+    const headers = lines[0].split(sep).map(h => h.replace(/^"|"$/g, "").trim().toLowerCase());
+    const out = [];
+
+    function findCol(aliases) {
+      return headers.findIndex(h => aliases.some(a => h.includes(a)));
+    }
+    const iFirst = findCol(["fornavn", "first", "الاسم الأول", "fname", "name"]);
+    const iLast = findCol(["etternavn", "last", "العائلة", "lname", "surname"]);
+    const iFnr = findCol(["fødsel", "fnr", "national", "الرقم الوطني", "id"]);
+    const iPhone = findCol(["telefon", "mobil", "phone", "الهاتف", "tlf"]);
+    const iEmail = findCol(["epost", "e-post", "email", "البريد"]);
+    const iAddr = findCol(["adresse", "address", "العنوان"]);
+    const iGroup = findCol(["gruppe", "group", "المجموعة"]);
+    const iReg = findCol(["reg", "dato", "date", "التاريخ"]);
+
+    for (let i = 1; i < lines.length; i++) {
+      const cols = lines[i].split(sep).map(c => c.replace(/^"|"$/g, "").trim());
+      if (cols.every(c => !c)) continue;
+      let firstName = iFirst >= 0 ? cols[iFirst] : cols[0] || "";
+      let lastName = iLast >= 0 ? cols[iLast] : cols[1] || "";
+      if (iLast < 0 && firstName.includes(" ")) {
+        const parts = firstName.split(" ");
+        firstName = parts[0];
+        lastName = parts.slice(1).join(" ");
+      }
+      const fnr = (iFnr >= 0 ? cols[iFnr] : cols[2] || "").replace(/\D/g, "");
+      if (!firstName && !fnr) continue;
+      out.push({
+        id: "m_" + Date.now() + "_" + i,
+        firstName,
+        lastName,
+        fnr,
+        phone: normalizeNorwayPhone(iPhone >= 0 ? cols[iPhone] : cols[3] || ""),
+        email: iEmail >= 0 ? cols[iEmail] : cols[4] || "",
+        address: iAddr >= 0 ? cols[iAddr] : cols[5] || "",
+        group: (iGroup >= 0 && cols[iGroup]) ? cols[iGroup] : "all",
+        status: "active",
+        registeredAt: (iReg >= 0 && cols[iReg]) ? cols[iReg] : new Date().toISOString().slice(0, 10),
+        confirmedAfter15: false
       });
     }
-
-    if (hasPermission("manage_news") && window.renderAdminNewsList) {
-      window.renderAdminNewsList();
-    }
-
-    if (hasPermission("manage_members")) {
-      renderMembersTable();
-    }
-
-    if (hasPermission("manage_users")) {
-      renderUsersList();
-    }
-
-    modal.classList.add("open");
+    return out;
   }
 
-  function activateAdminTab(btnId, panelId) {
-    ["admin-tab-news", "admin-tab-prayer", "admin-tab-members", "admin-tab-users"].forEach((id) => {
-      document.getElementById(id)?.classList.remove("active");
-    });
-    ["admin-panel-news", "admin-panel-prayer", "admin-panel-members", "admin-panel-users"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.style.display = "none";
-    });
-    document.getElementById(btnId)?.classList.add("active");
-    const targetPanel = document.getElementById(panelId);
-    if (targetPanel) targetPanel.style.display = "block";
-  }
-
-  function renderMembersTable() {
-    const container = document.getElementById("admin-members-list");
-    if (!container) return;
-    let members = [];
-    try {
-      members = JSON.parse(localStorage.getItem("nkh_members_log") || "[]");
-    } catch (e) {
-      members = [];
-    }
-    if (!members.length) {
-      container.innerHTML = `<p style="color:var(--muted);font-size:0.9rem;">Ingen BankID-registreringer eller utmeldinger registrert ennå.</p>`;
+  // Pure-browser XLSX reader (using DecompressionStream if available) or CSV/TSV
+  async function importMembersSpreadsheet(file, onDone) {
+    if (!file) return;
+    const ext = file.name.split(".").pop().toLowerCase();
+    if (ext === "csv" || ext === "tsv" || ext === "txt") {
+      const text = await file.text();
+      const rows = parseCsvText(text);
+      onDone(rows);
       return;
     }
-    container.innerHTML = members
-      .slice()
-      .reverse()
-      .map(
-        (m) => `
-      <div class="admin-list-item">
-        <div>
-          <strong>${escapeHtml(m.name)}</strong> <span class="perm-badge">${escapeHtml(m.action)}</span>
-          <div style="font-size:0.82rem;color:var(--muted);margin-top:0.2rem;">
-            Ref: <code>${escapeHtml(m.referenceId)}</code> • Født: ${escapeHtml(m.dob)} • E-post: ${escapeHtml(m.email)}
+    // Lightweight SheetJS dynamic loader fallback for .xlsx / .xls files
+    if (typeof window.XLSX === "undefined") {
+      try {
+        await new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+          s.onload = resolve;
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      } catch {
+        alert("Kunne ikke laste Excel-leseren offline. Lagre Excel-filen som CSV (UTF-8) og prøv igjen.");
+        return;
+      }
+    }
+    try {
+      const buf = await file.arrayBuffer();
+      const wb = window.XLSX.read(buf, { type: "array" });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const csv = window.XLSX.utils.sheet_to_csv(ws, { FS: ";" });
+      onDone(parseCsvText(csv));
+    } catch {
+      alert("Feil ved lesing av Excel-fil. Kontroller formatet (.xlsx / .csv).");
+    }
+  }
+
+  // =========================================================================
+  // ADMIN AUTH & MODAL CONTROL (Bulletproof #admin-lock-btn + Ctrl+Shift+A)
+  // =========================================================================
+  function openModalById(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add("open");
+  }
+
+  function closeModalById(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("open");
+  }
+
+  function isLoggedIn() {
+    return sessionStorage.getItem(ADMIN_SESSION_KEY) === "1";
+  }
+
+  function handleAdminEntry() {
+    if (isLoggedIn()) {
+      renderAdminPanel();
+      openModalById("modal-admin-panel");
+    } else {
+      const err = document.getElementById("admin-login-error");
+      if (err) err.style.display = "none";
+      const u = document.getElementById("admin-user");
+      const p = document.getElementById("admin-pass");
+      if (u) u.value = "";
+      if (p) p.value = "";
+      openModalById("modal-admin-login");
+      if (u) setTimeout(() => u.focus(), 60);
+    }
+  }
+
+  // State for editing items inside Admin Panel
+  let editingNewsId = null;
+  let draftInlineImgs = [];
+  let draftCoverImg = "";
+  let draftPdfUrl = "";
+  let draftPdfName = "";
+  let editingBoardId = null;
+  let memberFilterMode = "all"; // all | under15 | withdrawn
+  let memberSearchQuery = "";
+
+  // =========================================================================
+  // RENDER ALL 7 ADMIN TABS (100% LOCALIZED TO ACTIVE DISPLAY LANGUAGE)
+  // =========================================================================
+  function renderAdminPanel() {
+    renderAdmNews();
+    renderAdmTicker();
+    renderAdmQuran();
+    renderAdmGallery();
+    renderAdmMembers();
+    renderAdmSms();
+    renderAdmSettings();
+  }
+
+  // ---- TAB 1: NEWS & ACTIVITIES (Create + Edit Published + Inline Images + PDF + Watermark) ----
+  function renderAdmNews() {
+    const box = document.getElementById("adm-news");
+    if (!box) return;
+    const lang = getLang();
+    const editingItem = editingNewsId ? STORE.news.find(n => n.id === editingNewsId) : null;
+    if (editingItem && !draftCoverImg) {
+      draftCoverImg = editingItem.image || "images/mosque-exterior.jpg";
+      draftInlineImgs = [...(editingItem.inlineImages || [])];
+      draftPdfUrl = editingItem.pdfUrl || "";
+      draftPdfName = editingItem.pdfName || "";
+    }
+
+    const cats = STORE.settings.newsCategories || [];
+    const catOpts = cats.map(c =>
+      `<option value="${escapeHtml(c.key)}" ${editingItem && editingItem.category === c.key ? "selected" : ""}>${escapeHtml(pickLang(c.labels, lang))}</option>`
+    ).join("");
+
+    const langInputs = LANGS.map(l => {
+      const lbl = (window.NKS_I18N && window.NKS_I18N[l] && window.NKS_I18N[l].langName) || l;
+      const tVal = editingItem ? (editingItem.title[l] || "") : "";
+      const eVal = editingItem ? (editingItem.excerpt[l] || "") : "";
+      const bVal = editingItem ? (editingItem.body[l] || "") : "";
+      const isCur = l === lang;
+      return `
+        <details ${isCur ? "open" : ""} style="border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;background:${isCur ? "#f7fbff" : "#fff"};">
+          <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);">${escapeHtml(lbl)} (${l.toUpperCase()}) ${isCur ? "★" : ""}</summary>
+          <div style="margin-top:10px;">
+            <div class="form-group">
+              <label>${escapeHtml(tAdm("lblTitle"))} (${l.toUpperCase()})</label>
+              <input type="text" class="form-control adm-news-title" data-lang="${l}" value="${escapeHtml(tVal)}" />
+            </div>
+            <div class="form-group">
+              <label>${escapeHtml(tAdm("lblExcerpt"))} (${l.toUpperCase()})</label>
+              <input type="text" class="form-control adm-news-excerpt" data-lang="${l}" value="${escapeHtml(eVal)}" />
+            </div>
+            <div class="form-group">
+              <label>${escapeHtml(tAdm("lblBody"))} (${l.toUpperCase()})</label>
+              <textarea rows="4" class="form-control adm-news-body" data-lang="${l}">${escapeHtml(bVal)}</textarea>
+            </div>
           </div>
+        </details>`;
+    }).join("");
+
+    const inlinePreview = draftInlineImgs.map((src, idx) => `
+      <div style="display:inline-flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--border);border-radius:8px;padding:6px;background:#fff;">
+        <img src="${src}" style="width:92px;height:62px;object-fit:cover;border-radius:6px;" />
+        <code style="font-size:0.74rem;font-weight:800;">[IMG${idx + 1}]</code>
+        <button type="button" class="btn btn-danger btn-sm adm-rem-inline" data-idx="${idx}" style="padding:2px 7px;font-size:0.72rem;">&times;</button>
+      </div>
+    `).join("");
+
+    const newsListHtml = STORE.news.map(n => `
+      <tr>
+        <td><img src="${n.image || 'images/mosque-exterior.jpg'}" style="width:54px;height:36px;object-fit:cover;border-radius:6px;" /></td>
+        <td style="white-space:normal;min-width:190px;"><strong>${escapeHtml(pickLang(n.title, lang))}</strong></td>
+        <td>${escapeHtml(n.category)}</td>
+        <td>${escapeHtml(n.date)}</td>
+        <td>
+          <button type="button" class="btn btn-outline btn-sm adm-edit-news" data-id="${n.id}">${escapeHtml(tMain("btnEdit"))}</button>
+          <button type="button" class="btn btn-danger btn-sm adm-del-news" data-id="${n.id}">${escapeHtml(tMain("btnDelete"))}</button>
+        </td>
+      </tr>
+    `).join("");
+
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(tAdm("addNewsHead"))} ${editingItem ? `(#${editingItem.id})` : ""}</h4>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold btn-sm" id="adm-news-autotrans">${escapeHtml(tAdm("autoTransBtn"))}</button>
+          ${editingItem ? `<button type="button" class="btn btn-outline btn-sm" id="adm-news-reset">${escapeHtml(tAdm("btnNewItem"))}</button>` : ""}
         </div>
       </div>
-    `
-      )
-      .join("");
-  }
 
-  function exportMembersCsv() {
-    if (!hasPermission("manage_members")) return;
-    const members = JSON.parse(localStorage.getItem("nkh_members_log") || "[]");
-    if (!members.length) {
-      alert("Ingen medlemsdata å eksportere.");
-      return;
-    }
-    const headers = ["Reference", "Action", "Name", "DOB", "Address", "Phone", "Email", "Category", "Timestamp"];
-    const lines = [headers.join(",")];
-    members.forEach((m) => {
-      lines.push(
-        [
-          m.referenceId || "",
-          m.action || "",
-          `"${(m.name || "").replace(/"/g, '""')}"`,
-          m.dob || "",
-          `"${(m.address || "").replace(/"/g, '""')}"`,
-          m.phone || "",
-          m.email || "",
-          m.category || "",
-          m.timestamp || ""
-        ].join(",")
-      );
-    });
-    const blob = new Blob(["﻿" + lines.join("
-")], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "medlemsregister-harstad.csv";
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  function renderUsersList() {
-    const container = document.getElementById("admin-users-list");
-    if (!container) return;
-    const users = loadUsers();
-
-    const permLabels = {
-      manage_news: "Nyheter (الأخبار)",
-      manage_prayer: "Bønnetider (المواقيت)",
-      manage_members: "Medlemmer (الأعضاء)",
-      manage_users: "Brukere & Tilganger (المستخدمون)"
-    };
-
-    container.innerHTML = users
-      .map((u) => {
-        const activePerms = Object.entries(u.permissions || {})
-          .filter(([, val]) => val)
-          .map(([k]) => `<span class="perm-badge">${permLabels[k] || k}</span>`)
-          .join("");
-
-        const actionsHtml = u.isMaster
-          ? `<span class="perm-badge" style="background:#FEF9EC;color:var(--primary);border-color:var(--accent);">Hovedadministrator</span>`
-          : `
-            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm btn-outline" onclick="window.NkhAuth.toggleEditUser('${u.id}')">Rediger tilganger</button>
-              <button type="button" class="btn btn-sm btn-danger" onclick="window.NkhAuth.deleteUser('${u.id}')">Slett</button>
-            </div>
-          `;
-
-        const editPanel = u.isMaster
-          ? ""
-          : `
-          <div id="edit-user-box-${u.id}" style="display:none;width:100%;margin-top:0.75rem;padding-top:0.75rem;border-top:1px dashed var(--border);">
-            <div class="perm-grid" style="margin-bottom:0.65rem;">
-              <label class="perm-checkbox"><input type="checkbox" id="ed-perm-news-${u.id}" ${u.permissions.manage_news ? "checked" : ""}> Nyheter (الأخبار)</label>
-              <label class="perm-checkbox"><input type="checkbox" id="ed-perm-prayer-${u.id}" ${u.permissions.manage_prayer ? "checked" : ""}> Bønnetider (المواقيت)</label>
-              <label class="perm-checkbox"><input type="checkbox" id="ed-perm-members-${u.id}" ${u.permissions.manage_members ? "checked" : ""}> Medlemmer (الأعضاء)</label>
-              <label class="perm-checkbox"><input type="checkbox" id="ed-perm-users-${u.id}" ${u.permissions.manage_users ? "checked" : ""}> Brukere (المستخدمون)</label>
-            </div>
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
-              <input type="password" id="ed-pass-${u.id}" class="form-control" placeholder="Nytt passord (valgfritt)" style="max-width:240px;" />
-              <button type="button" class="btn btn-sm btn-primary" onclick="window.NkhAuth.saveUserEdit('${u.id}')">Lagre endringer</button>
-            </div>
-          </div>
-        `;
-
-        return `
-        <div class="admin-list-item">
-          <div style="flex:1;min-width:220px;">
-            <strong>${escapeHtml(u.fullName)}</strong> <span style="color:var(--muted);font-size:0.85rem;">(@${escapeHtml(u.username)})</span>
-            <div>${activePerms || '<span style="font-size:0.8rem;color:var(--danger);">Ingen tilganger valgt</span>'}</div>
-          </div>
-          ${actionsHtml}
-          ${editPanel}
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label>${escapeHtml(tAdm("lblCat"))}</label>
+          <select id="adm-news-cat" class="form-control">${catOpts}</select>
         </div>
-      `;
-      })
-      .join("");
+        <div class="form-group">
+          <label>${escapeHtml(tAdm("lblDate"))}</label>
+          <input type="date" id="adm-news-date" class="form-control" value="${editingItem ? editingItem.date : new Date().toISOString().slice(0, 10)}" />
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label>${escapeHtml(tAdm("lblCoverImg"))}</label>
+          <input type="file" id="adm-news-cover-file" accept="image/*" class="form-control" />
+          ${draftCoverImg ? `<img src="${draftCoverImg}" style="margin-top:6px;width:130px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" />` : ""}
+        </div>
+        <div class="form-group">
+          <label>${escapeHtml(tAdm("lblPdf"))}</label>
+          <input type="file" id="adm-news-pdf-file" accept="application/pdf" class="form-control" />
+          ${draftPdfName ? `<div style="font-size:0.8rem;margin-top:4px;color:var(--success);">📄 ${escapeHtml(draftPdfName)} <button type="button" id="adm-clear-pdf" class="btn btn-danger btn-sm" style="padding:1px 6px;">&times;</button></div>` : ""}
+        </div>
+      </div>
+
+      <div class="form-group" style="background:#f8fafc;border:1px dashed var(--andalus-royal);border-radius:10px;padding:10px;">
+        <label>${escapeHtml(tAdm("lblInlineImgs"))}</label>
+        <input type="file" id="adm-news-inline-file" accept="image/*" class="form-control" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">${inlinePreview}</div>
+      </div>
+
+      ${langInputs}
+
+      <div id="adm-news-status" class="alert-box alert-success" style="display:none;"></div>
+      <button type="button" class="btn btn-primary" id="adm-news-save">${escapeHtml(tAdm("btnPublish"))}</button>
+
+      <hr style="margin:22px 0;border:none;border-top:1px solid var(--border);" />
+      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("publishedNewsHead"))}</h4>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead><tr><th>Img</th><th>${escapeHtml(tAdm("lblTitle"))}</th><th>${escapeHtml(tAdm("lblCat"))}</th><th>${escapeHtml(tAdm("lblDate"))}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+          <tbody>${newsListHtml}</tbody>
+        </table>
+      </div>
+    `;
+
+    // Cover image upload + automatic top-left watermark
+    const covInput = document.getElementById("adm-news-cover-file");
+    if (covInput) covInput.addEventListener("change", (e) => {
+      if (e.target.files[0]) applyLogoWatermark(e.target.files[0], (dataUrl) => {
+        draftCoverImg = dataUrl;
+        renderAdmNews();
+      });
+    });
+
+    // Inline image upload + auto watermark + auto-insert [IMGx] marker into active body
+    const inlInput = document.getElementById("adm-news-inline-file");
+    if (inlInput) inlInput.addEventListener("change", (e) => {
+      if (e.target.files[0]) applyLogoWatermark(e.target.files[0], (dataUrl) => {
+        draftInlineImgs.push(dataUrl);
+        const marker = `[IMG${draftInlineImgs.length}]`;
+        const curBody = box.querySelector(`.adm-news-body[data-lang="${lang}"]`);
+        if (curBody && !curBody.value.includes(marker)) {
+          curBody.value = (curBody.value ? curBody.value + "\n\n" : "") + marker;
+        }
+        renderAdmNews();
+      });
+    });
+
+    box.querySelectorAll(".adm-rem-inline").forEach(btn => {
+      btn.addEventListener("click", () => {
+        draftInlineImgs.splice(Number(btn.dataset.idx), 1);
+        renderAdmNews();
+      });
+    });
+
+    // PDF attachment upload
+    const pdfInput = document.getElementById("adm-news-pdf-file");
+    if (pdfInput) pdfInput.addEventListener("change", (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        draftPdfUrl = ev.target.result;
+        draftPdfName = f.name;
+        renderAdmNews();
+      };
+      r.readAsDataURL(f);
+    });
+    const clrPdf = document.getElementById("adm-clear-pdf");
+    if (clrPdf) clrPdf.addEventListener("click", () => { draftPdfUrl = ""; draftPdfName = ""; renderAdmNews(); });
+
+    // Auto-translate button
+    const autoBtn = document.getElementById("adm-news-autotrans");
+    if (autoBtn) autoBtn.addEventListener("click", async () => {
+      const st = document.getElementById("adm-news-status");
+      const srcT = box.querySelector(`.adm-news-title[data-lang="${lang}"]`).value.trim();
+      const srcE = box.querySelector(`.adm-news-excerpt[data-lang="${lang}"]`).value.trim();
+      const srcB = box.querySelector(`.adm-news-body[data-lang="${lang}"]`).value.trim();
+      if (!srcT && !srcB) return;
+      if (st) { st.style.display = "block"; st.textContent = tAdm("translating"); }
+      const [trT, trE, trB] = await Promise.all([
+        autoTranslateToAllLangs(srcT, lang),
+        autoTranslateToAllLangs(srcE, lang),
+        autoTranslateToAllLangs(srcB, lang)
+      ]);
+      LANGS.forEach(l => {
+        const ti = box.querySelector(`.adm-news-title[data-lang="${l}"]`);
+        const ei = box.querySelector(`.adm-news-excerpt[data-lang="${l}"]`);
+        const bi = box.querySelector(`.adm-news-body[data-lang="${l}"]`);
+        if (ti && !ti.value.trim()) ti.value = trT[l];
+        if (ei && !ei.value.trim()) ei.value = trE[l];
+        if (bi && !bi.value.trim()) bi.value = trB[l];
+      });
+      if (st) st.textContent = tAdm("transDone");
+    });
+
+    const resetBtn = document.getElementById("adm-news-reset");
+    if (resetBtn) resetBtn.addEventListener("click", () => {
+      editingNewsId = null; draftCoverImg = ""; draftInlineImgs = []; draftPdfUrl = ""; draftPdfName = "";
+      renderAdmNews();
+    });
+
+    // Save / Publish News (ensuring non-empty fallback across all 7 languages!)
+    const saveBtn = document.getElementById("adm-news-save");
+    if (saveBtn) saveBtn.addEventListener("click", async () => {
+      const titleObj = {}, excerptObj = {}, bodyObj = {};
+      const srcT = box.querySelector(`.adm-news-title[data-lang="${lang}"]`).value.trim();
+      const srcE = box.querySelector(`.adm-news-excerpt[data-lang="${lang}"]`).value.trim();
+      const srcB = box.querySelector(`.adm-news-body[data-lang="${lang}"]`).value.trim();
+
+      // Auto-fill any empty target language automatically on save so item NEVER disappears in other languages
+      const anyEmpty = LANGS.some(l => !box.querySelector(`.adm-news-title[data-lang="${l}"]`).value.trim());
+      let autoT = null, autoE = null, autoB = null;
+      if (anyEmpty && srcT) {
+        [autoT, autoE, autoB] = await Promise.all([
+          autoTranslateToAllLangs(srcT, lang),
+          autoTranslateToAllLangs(srcE || srcT, lang),
+          autoTranslateToAllLangs(srcB || srcE || srcT, lang)
+        ]);
+      }
+
+      LANGS.forEach(l => {
+        const tv = box.querySelector(`.adm-news-title[data-lang="${l}"]`).value.trim();
+        const ev = box.querySelector(`.adm-news-excerpt[data-lang="${l}"]`).value.trim();
+        const bv = box.querySelector(`.adm-news-body[data-lang="${l}"]`).value.trim();
+        titleObj[l] = tv || (autoT && autoT[l]) || srcT;
+        excerptObj[l] = ev || (autoE && autoE[l]) || srcE || titleObj[l];
+        bodyObj[l] = bv || (autoB && autoB[l]) || srcB || excerptObj[l];
+      });
+
+      if (!Object.values(titleObj).some(Boolean)) return;
+
+      const record = {
+        id: editingNewsId || ("n_" + Date.now()),
+        category: document.getElementById("adm-news-cat").value,
+        date: document.getElementById("adm-news-date").value || new Date().toISOString().slice(0, 10),
+        image: draftCoverImg || "images/mosque-exterior.jpg",
+        inlineImages: [...draftInlineImgs],
+        pdfUrl: draftPdfUrl,
+        pdfName: draftPdfName,
+        title: titleObj,
+        excerpt: excerptObj,
+        body: bodyObj
+      };
+
+      if (editingNewsId) {
+        const idx = STORE.news.findIndex(n => n.id === editingNewsId);
+        if (idx >= 0) STORE.news[idx] = record;
+      } else {
+        STORE.news.unshift(record);
+      }
+
+      editingNewsId = null; draftCoverImg = ""; draftInlineImgs = []; draftPdfUrl = ""; draftPdfName = "";
+      saveStore();
+      renderAdmNews();
+      const st = document.getElementById("adm-news-status");
+      if (st) { st.style.display = "block"; st.textContent = tAdm("savedOk"); }
+    });
+
+    box.querySelectorAll(".adm-edit-news").forEach(btn => {
+      btn.addEventListener("click", () => {
+        editingNewsId = btn.dataset.id;
+        draftCoverImg = ""; draftInlineImgs = []; draftPdfUrl = ""; draftPdfName = "";
+        renderAdmNews();
+      });
+    });
+
+    box.querySelectorAll(".adm-del-news").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!confirm(tAdm("confirmDel"))) return;
+        STORE.news = STORE.news.filter(n => n.id !== btn.dataset.id);
+        saveStore();
+        renderAdmNews();
+      });
+    });
   }
 
-  function initAuthSystem() {
-    loadUsers();
-    updateLockIndicator();
+  // ---- TAB 2: NEWS TICKER (Duration + Auto-Translate across ALL 7 languages) ----
+  function renderAdmTicker() {
+    const box = document.getElementById("adm-ticker");
+    if (!box) return;
+    const lang = getLang();
 
-    const lockBtn = document.getElementById("admin-lock-btn");
-    if (lockBtn) {
-      lockBtn.addEventListener("click", (e) => {
-        e.preventDefault();
-        if (getCurrentSession()) {
-          openAdminDashboard();
-        } else {
-          openLoginModal();
-        }
+    const rows = (STORE.ticker || []).map(tk => `
+      <tr>
+        <td style="white-space:normal;min-width:220px;">${escapeHtml(pickLang(tk.text, lang))}</td>
+        <td>${escapeHtml(tk.startDate || "—")} → ${escapeHtml(tk.endDate || "—")}</td>
+        <td>${tk.active ? "✅" : "⏸️"}</td>
+        <td>
+          <button type="button" class="btn btn-outline btn-sm adm-toggle-tk" data-id="${tk.id}">${tk.active ? "⏸️" : "▶️"}</button>
+          <button type="button" class="btn btn-danger btn-sm adm-del-tk" data-id="${tk.id}">${escapeHtml(tMain("btnDelete"))}</button>
+        </td>
+      </tr>
+    `).join("");
+
+    const langFields = LANGS.map(l => `
+      <div class="form-group">
+        <label>${escapeHtml(tAdm("lblTickerText"))} (${l.toUpperCase()})</label>
+        <input type="text" class="form-control adm-tk-txt" data-lang="${l}" />
+      </div>
+    `).join("");
+
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(tAdm("tickerHead"))}</h4>
+        <button type="button" class="btn btn-gold btn-sm" id="adm-tk-autotrans">${escapeHtml(tAdm("autoTransBtn"))}</button>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label>${escapeHtml(tAdm("lblStartDate"))}</label>
+          <input type="date" id="adm-tk-start" class="form-control" value="${new Date().toISOString().slice(0, 10)}" />
+        </div>
+        <div class="form-group">
+          <label>${escapeHtml(tAdm("lblEndDate"))}</label>
+          <input type="date" id="adm-tk-end" class="form-control" value="2027-12-31" />
+        </div>
+      </div>
+      <div class="form-grid-2">${langFields}</div>
+      <div id="adm-tk-status" class="alert-box alert-success" style="display:none;"></div>
+      <button type="button" class="btn btn-primary" id="adm-tk-add">${escapeHtml(tMain("btnSave"))}</button>
+
+      <div class="table-responsive" style="margin-top:16px;">
+        <table class="data-table">
+          <thead><tr><th>${escapeHtml(tAdm("lblTickerText"))}</th><th>${escapeHtml(tAdm("lblStartDate"))} / ${escapeHtml(tAdm("lblEndDate"))}</th><th>${escapeHtml(tAdm("lblActive"))}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    `;
+
+    const autoBtn = document.getElementById("adm-tk-autotrans");
+    if (autoBtn) autoBtn.addEventListener("click", async () => {
+      const src = box.querySelector(`.adm-tk-txt[data-lang="${lang}"]`).value.trim();
+      if (!src) return;
+      const st = document.getElementById("adm-tk-status");
+      if (st) { st.style.display = "block"; st.textContent = tAdm("translating"); }
+      const tr = await autoTranslateToAllLangs(src, lang);
+      LANGS.forEach(l => {
+        const inp = box.querySelector(`.adm-tk-txt[data-lang="${l}"]`);
+        if (inp && !inp.value.trim()) inp.value = tr[l];
       });
-    }
+      if (st) st.textContent = tAdm("transDone");
+    });
 
-    // Keyboard shortcut Ctrl+Shift+A or URL hash #admin opens login/dashboard
-    document.addEventListener("keydown", (e) => {
-      if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
-        e.preventDefault();
-        if (getCurrentSession()) openAdminDashboard();
-        else openLoginModal();
+    const addBtn = document.getElementById("adm-tk-add");
+    if (addBtn) addBtn.addEventListener("click", async () => {
+      const src = box.querySelector(`.adm-tk-txt[data-lang="${lang}"]`).value.trim();
+      const firstFilled = src || LANGS.map(l => box.querySelector(`.adm-tk-txt[data-lang="${l}"]`).value.trim()).find(Boolean);
+      if (!firstFilled) return;
+
+      const autoMap = await autoTranslateToAllLangs(firstFilled, src ? lang : "nb");
+      const textObj = {};
+      LANGS.forEach(l => {
+        const v = box.querySelector(`.adm-tk-txt[data-lang="${l}"]`).value.trim();
+        textObj[l] = v || autoMap[l] || firstFilled;
+      });
+
+      STORE.ticker.unshift({
+        id: "tk_" + Date.now(),
+        active: true,
+        startDate: document.getElementById("adm-tk-start").value,
+        endDate: document.getElementById("adm-tk-end").value,
+        text: textObj
+      });
+      saveStore();
+      renderAdmTicker();
+    });
+
+    box.querySelectorAll(".adm-toggle-tk").forEach(b => b.addEventListener("click", () => {
+      const item = STORE.ticker.find(t => t.id === b.dataset.id);
+      if (item) { item.active = !item.active; saveStore(); renderAdmTicker(); }
+    }));
+
+    box.querySelectorAll(".adm-del-tk").forEach(b => b.addEventListener("click", () => {
+      if (!confirm(tAdm("confirmDel"))) return;
+      STORE.ticker = STORE.ticker.filter(t => t.id !== b.dataset.id);
+      saveStore();
+      renderAdmTicker();
+    }));
+  }
+
+  // ---- TAB 3: QURAN SCHOOL & KNIGHT OF THE MONTH ("فارس الشهر") ----
+  function renderAdmQuran() {
+    const box = document.getElementById("adm-quran");
+    if (!box) return;
+    const lang = getLang();
+    const qs = STORE.quranSchool;
+    const kn = qs.knight || {};
+
+    box.innerHTML = `
+      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("knightHead"))}</h4>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label>${escapeHtml(tAdm("lblStudentName"))}</label>
+          <input type="text" id="adm-kn-name" class="form-control" value="${escapeHtml(kn.name || "")}" />
+        </div>
+        <div class="form-group">
+          <label>${escapeHtml(tAdm("lblMonth"))} (${lang.toUpperCase()})</label>
+          <input type="text" id="adm-kn-month" class="form-control" value="${escapeHtml(pickLang(kn.month, lang))}" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>${escapeHtml(tAdm("lblPhoto"))}</label>
+        <input type="file" id="adm-kn-photo" accept="image/*" class="form-control" />
+      </div>
+      <div class="form-group">
+        <label>${escapeHtml(tAdm("lblEncouragement"))} (${lang.toUpperCase()})</label>
+        <textarea rows="3" id="adm-kn-msg" class="form-control">${escapeHtml(pickLang(kn.message, lang))}</textarea>
+      </div>
+      <div id="adm-kn-status" class="alert-box alert-success" style="display:none;"></div>
+      <button type="button" class="btn btn-gold" id="adm-kn-save">${escapeHtml(tAdm("btnArchiveKnight"))}</button>
+
+      <hr style="margin:20px 0;border:none;border-top:1px solid var(--border);" />
+      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("quranInfoHead"))}</h4>
+      <div class="form-group">
+        <label>${escapeHtml(tAdm("lblSchedule"))} (${lang.toUpperCase()})</label>
+        <input type="text" id="adm-qs-sched" class="form-control" value="${escapeHtml(pickLang(qs.schedule, lang))}" />
+      </div>
+      <div class="form-group">
+        <label>${escapeHtml(tAdm("lblBody"))} (${lang.toUpperCase()})</label>
+        <textarea rows="3" id="adm-qs-desc" class="form-control">${escapeHtml(pickLang(qs.description, lang))}</textarea>
+      </div>
+      <button type="button" class="btn btn-primary" id="adm-qs-save">${escapeHtml(tMain("btnSave"))}</button>
+    `;
+
+    let pendingKnightPhoto = kn.photo || "images/activity-school.jpg";
+    const phInput = document.getElementById("adm-kn-photo");
+    if (phInput) phInput.addEventListener("change", (e) => {
+      if (e.target.files[0]) {
+        const r = new FileReader();
+        r.onload = (ev) => { pendingKnightPhoto = ev.target.result; };
+        r.readAsDataURL(e.target.files[0]);
       }
     });
 
-    if (window.location.hash === "#admin") {
-      if (getCurrentSession()) openAdminDashboard();
-      else openLoginModal();
-    }
+    document.getElementById("adm-kn-save").addEventListener("click", async () => {
+      const newName = document.getElementById("adm-kn-name").value.trim();
+      const newMonth = document.getElementById("adm-kn-month").value.trim();
+      const newMsg = document.getElementById("adm-kn-msg").value.trim();
+      if (!newName) return;
 
-    const loginModal = document.getElementById("admin-login-modal");
-    const closeLoginBtn = document.getElementById("btn-close-login");
-    if (closeLoginBtn && loginModal) {
-      closeLoginBtn.addEventListener("click", () => loginModal.classList.remove("open"));
-      loginModal.addEventListener("click", (e) => {
-        if (e.target === loginModal) loginModal.classList.remove("open");
+      if (kn.name && kn.name !== newName) {
+        qs.knightArchive = qs.knightArchive || [];
+        qs.knightArchive.unshift({ name: kn.name, month: kn.month, message: kn.message });
+      }
+      const [trMonth, trMsg] = await Promise.all([
+        autoTranslateToAllLangs(newMonth, lang),
+        autoTranslateToAllLangs(newMsg, lang)
+      ]);
+      qs.knight = { name: newName, month: trMonth, message: trMsg, photo: pendingKnightPhoto };
+      saveStore();
+      const st = document.getElementById("adm-kn-status");
+      if (st) { st.style.display = "block"; st.textContent = tAdm("savedOk"); }
+    });
+
+    document.getElementById("adm-qs-save").addEventListener("click", async () => {
+      const sc = document.getElementById("adm-qs-sched").value.trim();
+      const dc = document.getElementById("adm-qs-desc").value.trim();
+      qs.schedule = await autoTranslateToAllLangs(sc, lang);
+      qs.description = await autoTranslateToAllLangs(dc, lang);
+      saveStore();
+      alert(tAdm("savedOk"));
+    });
+  }
+
+  // ---- TAB 4: PHOTO (6 CATEGORIES + WATERMARK) & VIDEO GALLERY ----
+  function renderAdmGallery() {
+    const box = document.getElementById("adm-gallery");
+    if (!box) return;
+    const lang = getLang();
+    const galCats = [
+      ["eid", tMain("galEid")], ["ramadan", tMain("galRamadan")], ["quran", tMain("galQuran")],
+      ["women", tMain("galWomen")], ["general", tMain("galGeneral")], ["social", tMain("galSocial")]
+    ];
+    const catOpts = galCats.map(([k, lbl]) => `<option value="${k}">${escapeHtml(lbl)}</option>`).join("");
+
+    const photoCards = (STORE.gallery.photos || []).map(p => `
+      <div class="gallery-card">
+        <div class="gallery-media-wrap">
+          <img src="${p.src}" alt="" />
+          <img src="images/logo.png" class="img-watermark" alt="" />
+        </div>
+        <div class="gallery-caption" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <span>${escapeHtml(pickLang(p.caption, lang))}</span>
+          <button type="button" class="btn btn-danger btn-sm adm-del-photo" data-id="${p.id}">&times;</button>
+        </div>
+      </div>
+    `).join("");
+
+    const videoRows = (STORE.gallery.videos || []).map(v => `
+      <tr>
+        <td style="white-space:normal;">${escapeHtml(pickLang(v.title, lang))}</td>
+        <td>${escapeHtml(v.category)}</td>
+        <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(v.url)}</td>
+        <td><button type="button" class="btn btn-danger btn-sm adm-del-video" data-id="${v.id}">${escapeHtml(tMain("btnDelete"))}</button></td>
+      </tr>
+    `).join("");
+
+    box.innerHTML = `
+      <div class="form-grid-2">
+        <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fbff;">
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("galleryPhotoHead"))}</h4>
+          <div class="form-group">
+            <label>${escapeHtml(tAdm("lblCat"))}</label>
+            <select id="adm-gal-cat" class="form-control">${catOpts}</select>
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(tAdm("lblCaption"))} (${lang.toUpperCase()})</label>
+            <input type="text" id="adm-gal-cap" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(tAdm("lblPhoto"))}</label>
+            <input type="file" id="adm-gal-file" accept="image/*" class="form-control" />
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="adm-gal-add-photo">${escapeHtml(tAdm("btnAddPhoto"))}</button>
+        </div>
+
+        <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#fdfaf3;">
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("galleryVideoHead"))}</h4>
+          <div class="form-group">
+            <label>${escapeHtml(tAdm("lblCat"))}</label>
+            <select id="adm-vid-cat" class="form-control">${catOpts}</select>
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(tAdm("lblCaption"))} (${lang.toUpperCase()})</label>
+            <input type="text" id="adm-vid-title" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(tAdm("lblVideoUrl"))}</label>
+            <input type="url" id="adm-vid-url" class="form-control" placeholder="https://www.youtube.com/watch?v=..." />
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" id="adm-gal-add-video">${escapeHtml(tAdm("btnAddVideo"))}</button>
+        </div>
+      </div>
+
+      <h4 style="margin:18px 0 10px;">${escapeHtml(tMain("tabPhotos"))} (${(STORE.gallery.photos || []).length})</h4>
+      <div class="gallery-grid">${photoCards}</div>
+
+      <h4 style="margin:18px 0 10px;">${escapeHtml(tMain("tabVideos"))} (${(STORE.gallery.videos || []).length})</h4>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead><tr><th>${escapeHtml(tAdm("lblTitle"))}</th><th>${escapeHtml(tAdm("lblCat"))}</th><th>URL</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+          <tbody>${videoRows}</tbody>
+        </table>
+      </div>
+    `;
+
+    let pendingGalImg = "";
+    document.getElementById("adm-gal-file").addEventListener("change", (e) => {
+      if (e.target.files[0]) applyLogoWatermark(e.target.files[0], (d) => { pendingGalImg = d; });
+    });
+
+    document.getElementById("adm-gal-add-photo").addEventListener("click", async () => {
+      if (!pendingGalImg) return;
+      const cap = document.getElementById("adm-gal-cap").value.trim() || "Nor Kultursenter Harstad";
+      const trCap = await autoTranslateToAllLangs(cap, lang);
+      STORE.gallery.photos.unshift({
+        id: "g_" + Date.now(),
+        category: document.getElementById("adm-gal-cat").value,
+        src: pendingGalImg,
+        caption: trCap
       });
+      saveStore();
+      renderAdmGallery();
+    });
+
+    document.getElementById("adm-gal-add-video").addEventListener("click", async () => {
+      let url = document.getElementById("adm-vid-url").value.trim();
+      const title = document.getElementById("adm-vid-title").value.trim() || "Video";
+      if (!url) return;
+      // Convert standard YouTube watch URL to embed URL automatically
+      const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) url = `https://www.youtube.com/embed/${ytMatch[1]}`;
+      const trTitle = await autoTranslateToAllLangs(title, lang);
+      STORE.gallery.videos.unshift({
+        id: "v_" + Date.now(),
+        category: document.getElementById("adm-vid-cat").value,
+        url,
+        title: trTitle
+      });
+      saveStore();
+      renderAdmGallery();
+    });
+
+    box.querySelectorAll(".adm-del-photo").forEach(b => b.addEventListener("click", () => {
+      STORE.gallery.photos = STORE.gallery.photos.filter(p => p.id !== b.dataset.id);
+      saveStore(); renderAdmGallery();
+    }));
+    box.querySelectorAll(".adm-del-video").forEach(b => b.addEventListener("click", () => {
+      STORE.gallery.videos = STORE.gallery.videos.filter(v => v.id !== b.dataset.id);
+      saveStore(); renderAdmGallery();
+    }));
+  }
+
+  // ---- TAB 5: MEMBERS REGISTRY (Search, Excel Import/Export, Print, Under-15 Report) ----
+  function getFilteredMembers() {
+    const q = memberSearchQuery.trim().toLowerCase();
+    return (STORE.members || []).filter(m => {
+      if (memberFilterMode === "under15" && !wasRegisteredBefore15(m)) return false;
+      if (memberFilterMode === "withdrawn" && m.status !== "withdrawn") return false;
+      if (!q) return true;
+      const hay = `${m.firstName} ${m.lastName} ${m.fnr} ${m.phone} ${m.address} ${m.email}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  function renderAdmMembers() {
+    const box = document.getElementById("adm-members");
+    if (!box) return;
+    const lang = getLang();
+    const list = getFilteredMembers();
+    const groups = STORE.settings.smsGroups || [];
+    const groupOpts = groups.map(g => `<option value="${g.key}">${escapeHtml(pickLang(g.labels, lang))}</option>`).join("");
+
+    const rows = list.map(m => {
+      const parsed = parseNorwegianFnr(m.fnr);
+      const ageNow = parsed.valid ? parsed.ageNow : "—";
+      const ageReg = parsed.valid ? parsed.calcAgeAt(m.registeredAt) : "—";
+      const isUnder15 = wasRegisteredBefore15(m);
+      const badge15 = isUnder15
+        ? (m.confirmedAfter15
+            ? `<span style="background:#d1fae5;color:#065f46;padding:2px 7px;border-radius:99px;font-size:0.74rem;font-weight:700;">✅ ${escapeHtml(tAdm("confirmed15"))}</span>`
+            : `<span style="background:#fef3c7;color:#92400e;padding:2px 7px;border-radius:99px;font-size:0.74rem;font-weight:700;">⚠️ ${escapeHtml(tAdm("needs15Confirm"))}</span>`)
+        : "";
+      return `
+        <tr>
+          <td><strong>${escapeHtml(m.firstName)} ${escapeHtml(m.lastName)}</strong><br/>${badge15}</td>
+          <td>${escapeHtml(m.fnr)}</td>
+          <td>${ageNow} / ${ageReg}</td>
+          <td>${escapeHtml(m.phone)}</td>
+          <td style="white-space:normal;min-width:140px;">${escapeHtml(m.address)}</td>
+          <td>${escapeHtml(m.group || "all")}</td>
+          <td>${m.status === "withdrawn" ? escapeHtml(tAdm("statusWithdrawn")) : escapeHtml(tAdm("statusActive"))}</td>
+          <td>
+            ${isUnder15 && !m.confirmedAfter15 ? `<button type="button" class="btn btn-gold btn-sm adm-conf15-mem" data-id="${m.id}">${escapeHtml(tAdm("markConfirmed"))}</button>` : ""}
+            <button type="button" class="btn btn-danger btn-sm adm-del-mem" data-id="${m.id}">${escapeHtml(tMain("btnDelete"))}</button>
+          </td>
+        </tr>`;
+    }).join("");
+
+    box.innerHTML = `
+      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("membersHead"))} (${list.length})</h4>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center;">
+        <input type="search" id="adm-mem-search" class="form-control" style="flex:1;min-width:220px;" value="${escapeHtml(memberSearchQuery)}" placeholder="${escapeHtml(tMain("searchMembersPh"))}" />
+        <button type="button" class="btn ${memberFilterMode === "all" ? "btn-primary" : "btn-outline"} btn-sm" id="adm-mem-f-all">${escapeHtml(tMain("allMembersBtn"))}</button>
+        <button type="button" class="btn ${memberFilterMode === "under15" ? "btn-gold" : "btn-outline"} btn-sm" id="adm-mem-f-u15">${escapeHtml(tMain("under15ReportBtn"))}</button>
+        <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+          📥 ${escapeHtml(tMain("btnImportExcel"))}
+          <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
+        </label>
+        <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print">🖨️ ${escapeHtml(tMain("btnPrint"))}</button>
+      </div>
+
+      <details style="border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:12px;background:#f8fbff;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-royal);">${escapeHtml(tAdm("btnAddMember"))}</summary>
+        <div class="form-grid-2" style="margin-top:10px;">
+          <div class="form-group"><label>${escapeHtml(tMain("lblFirstName"))}</label><input type="text" id="nm-fn" class="form-control" /></div>
+          <div class="form-group"><label>${escapeHtml(tMain("lblLastName"))}</label><input type="text" id="nm-ln" class="form-control" /></div>
+          <div class="form-group"><label>${escapeHtml(tMain("lblFnr"))}</label><input type="text" id="nm-fnr" class="form-control" maxlength="11" /></div>
+          <div class="form-group"><label>${escapeHtml(tMain("lblPhone"))}</label><input type="text" id="nm-ph" class="form-control" /></div>
+          <div class="form-group"><label>${escapeHtml(tMain("lblAddress"))}</label><input type="text" id="nm-addr" class="form-control" /></div>
+          <div class="form-group"><label>${escapeHtml(tAdm("colGroup"))}</label><select id="nm-grp" class="form-control">${groupOpts}</select></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-add-save">${escapeHtml(tMain("btnSave"))}</button>
+      </details>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>${escapeHtml(tAdm("colName"))}</th>
+              <th>${escapeHtml(tAdm("colFnr"))}</th>
+              <th>${escapeHtml(tAdm("colAge"))}</th>
+              <th>${escapeHtml(tAdm("colPhone"))}</th>
+              <th>${escapeHtml(tAdm("colAddress"))}</th>
+              <th>${escapeHtml(tAdm("colGroup"))}</th>
+              <th>${escapeHtml(tAdm("colStatus"))}</th>
+              <th>${escapeHtml(tAdm("colActions"))}</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    `;
+
+    document.getElementById("adm-mem-search").addEventListener("input", (e) => {
+      memberSearchQuery = e.target.value;
+      renderAdmMembers();
+      const el = document.getElementById("adm-mem-search");
+      if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+    });
+    document.getElementById("adm-mem-f-all").addEventListener("click", () => { memberFilterMode = "all"; renderAdmMembers(); });
+    document.getElementById("adm-mem-f-u15").addEventListener("click", () => { memberFilterMode = "under15"; renderAdmMembers(); });
+
+    document.getElementById("adm-mem-import-file").addEventListener("change", (e) => {
+      if (!e.target.files[0]) return;
+      importMembersSpreadsheet(e.target.files[0], (imported) => {
+        if (!imported.length) return;
+        STORE.members = [...imported, ...(STORE.members || [])];
+        saveStore();
+        renderAdmMembers();
+        alert(`${tAdm("importDone")} ${imported.length}`);
+      });
+    });
+
+    document.getElementById("adm-mem-export").addEventListener("click", () => {
+      const header = ["Fornavn", "Etternavn", "Fødselsnummer", "Telefon", "E-post", "Adresse", "Gruppe", "Status", "Registrert", "Før15År"];
+      const csvLines = [header.join(";")].concat(list.map(m => [
+        m.firstName, m.lastName, m.fnr, m.phone, m.email, m.address, m.group, m.status, m.registeredAt, wasRegisteredBefore15(m) ? "JA" : "NEI"
+      ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";")));
+      const blob = new Blob(["\uFEFF" + csvLines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = memberFilterMode === "under15" ? "NKS-Medlemmer-Under15-Bekreftelse.csv" : "NKS-Medlemsregister.csv";
+      a.click();
+    });
+
+    document.getElementById("adm-mem-print").addEventListener("click", () => {
+      const pr = document.getElementById("print-root");
+      if (!pr) return;
+      const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
+      pr.innerHTML = `
+        <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
+          <img src="images/logo.png" style="width:52px;height:52px;object-fit:cover;" />
+          <div>
+            <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
+            <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
+          </div>
+        </div>
+        <table class="print-prayer-table">
+          <thead><tr><th>#</th><th>${escapeHtml(tAdm("colName"))}</th><th>${escapeHtml(tAdm("colFnr"))}</th><th>${escapeHtml(tAdm("colPhone"))}</th><th>${escapeHtml(tAdm("colAddress"))}</th><th>${escapeHtml(tAdm("colStatus"))}</th></tr></thead>
+          <tbody>${list.map((m, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(m.firstName)} ${escapeHtml(m.lastName)}</td><td>${escapeHtml(m.fnr)}</td><td>${escapeHtml(m.phone)}</td><td>${escapeHtml(m.address)}</td><td>${escapeHtml(m.status)}</td></tr>`).join("")}</tbody>
+        </table>`;
+      window.print();
+    });
+
+    document.getElementById("adm-mem-add-save").addEventListener("click", () => {
+      const fn = document.getElementById("nm-fn").value.trim();
+      const ln = document.getElementById("nm-ln").value.trim();
+      const fnr = document.getElementById("nm-fnr").value.replace(/\D/g, "");
+      if (!fn || !ln) return;
+      STORE.members.unshift({
+        id: "m_" + Date.now(),
+        firstName: fn, lastName: ln, fnr,
+        phone: normalizeNorwayPhone(document.getElementById("nm-ph").value),
+        email: "",
+        address: document.getElementById("nm-addr").value.trim(),
+        group: document.getElementById("nm-grp").value,
+        status: "active",
+        registeredAt: new Date().toISOString().slice(0, 10),
+        confirmedAfter15: false
+      });
+      saveStore();
+      renderAdmMembers();
+    });
+
+    box.querySelectorAll(".adm-conf15-mem").forEach(b => b.addEventListener("click", () => {
+      const m = STORE.members.find(x => x.id === b.dataset.id);
+      if (m) { m.confirmedAfter15 = true; saveStore(); renderAdmMembers(); }
+    }));
+
+    box.querySelectorAll(".adm-del-mem").forEach(b => b.addEventListener("click", () => {
+      if (!confirm(tAdm("confirmDel"))) return;
+      STORE.members = STORE.members.filter(x => x.id !== b.dataset.id);
+      saveStore(); renderAdmMembers();
+    }));
+  }
+
+  // ---- TAB 6: BULK SMS BY GROUP (+47 Normalized & Gateway Ready) ----
+  function renderAdmSms() {
+    const box = document.getElementById("adm-sms");
+    if (!box) return;
+    const lang = getLang();
+    const groups = [
+      ...(STORE.settings.smsGroups || []),
+      { key: "__under15__", labels: { nb: tMain("under15ReportBtn"), en: tMain("under15ReportBtn"), ar: tMain("under15ReportBtn"), ur: tMain("under15ReportBtn"), so: tMain("under15ReportBtn"), tr: tMain("under15ReportBtn"), ku: tMain("under15ReportBtn") } }
+    ];
+
+    box.innerHTML = `
+      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("smsHead"))}</h4>
+      <div class="alert-box alert-info">${escapeHtml(tAdm("smsGatewayNote"))}</div>
+      <div class="form-group">
+        <label>${escapeHtml(tAdm("lblTargetGroup"))}</label>
+        <select id="adm-sms-grp" class="form-control">
+          ${groups.map(g => `<option value="${g.key}">${escapeHtml(pickLang(g.labels, lang))}</option>`).join("")}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>${escapeHtml(tAdm("lblRecipients"))} <strong id="adm-sms-count">0</strong></label>
+        <textarea id="adm-sms-numbers" rows="2" class="form-control" readonly></textarea>
+      </div>
+      <div class="form-group">
+        <label>${escapeHtml(tAdm("lblSmsMsg"))} (<span id="adm-sms-chars">0</span> / 160)</label>
+        <textarea id="adm-sms-msg" rows="4" class="form-control"></textarea>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" id="adm-sms-export">📤 ${escapeHtml(tAdm("btnExportSms"))}</button>
+        <button type="button" class="btn btn-primary" id="adm-sms-send">📲 ${escapeHtml(tAdm("btnSendSms"))}</button>
+      </div>
+      <div id="adm-sms-status" class="alert-box alert-success" style="display:none;margin-top:12px;"></div>
+    `;
+
+    function getTargetPhones() {
+      const grp = document.getElementById("adm-sms-grp").value;
+      const active = (STORE.members || []).filter(m => m.status !== "withdrawn");
+      const filtered = grp === "all" ? active
+        : grp === "__under15__" ? active.filter(m => wasRegisteredBefore15(m) && !m.confirmedAfter15)
+        : active.filter(m => m.group === grp);
+      const unique = [...new Set(filtered.map(m => normalizeNorwayPhone(m.phone)).filter(p => /^\+\d{8,15}$/.test(p)))];
+      document.getElementById("adm-sms-count").textContent = unique.length;
+      document.getElementById("adm-sms-numbers").value = unique.join(", ");
+      return unique;
     }
 
+    document.getElementById("adm-sms-grp").addEventListener("change", getTargetPhones);
+    document.getElementById("adm-sms-msg").addEventListener("input", (e) => {
+      document.getElementById("adm-sms-chars").textContent = e.target.value.length;
+    });
+    getTargetPhones();
+
+    document.getElementById("adm-sms-export").addEventListener("click", () => {
+      const nums = getTargetPhones();
+      const msg = document.getElementById("adm-sms-msg").value.trim();
+      const lines = ["Phone;Message"].concat(nums.map(n => `"${n}";"${msg.replace(/"/g, '""')}"`));
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "NKS-Bulk-SMS-Batch.csv";
+      a.click();
+    });
+
+    document.getElementById("adm-sms-send").addEventListener("click", async () => {
+      const nums = getTargetPhones();
+      const msg = document.getElementById("adm-sms-msg").value.trim();
+      const st = document.getElementById("adm-sms-status");
+      if (!nums.length || !msg) return;
+      if (STORE.settings.smsGatewayUrl) {
+        try {
+          await fetch(STORE.settings.smsGatewayUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sender: STORE.settings.smsSenderName, recipients: nums, message: msg })
+          });
+        } catch {}
+      }
+      st.style.display = "block";
+      st.textContent = `${tAdm("smsReadyMsg")} (${nums.length})`;
+    });
+  }
+
+  // ---- TAB 7: BOARD (WITH BIO), DONATIONS (VIPPS/BANK/QR) & SITE CONSTANTS ----
+  function renderAdmSettings() {
+    const box = document.getElementById("adm-settings");
+    if (!box) return;
+    const lang = getLang();
+    const s = STORE.settings;
+    const editB = editingBoardId ? STORE.board.find(b => b.id === editingBoardId) : null;
+
+    const boardRows = (STORE.board || []).map(b => `
+      <tr>
+        <td><strong>${escapeHtml(pickLang(b.name, lang))}</strong></td>
+        <td>${escapeHtml(pickLang(b.roleBadge, lang))}</td>
+        <td>${escapeHtml(b.email)}</td>
+        <td>
+          <button type="button" class="btn btn-outline btn-sm adm-edit-board" data-id="${b.id}">${escapeHtml(tMain("btnEdit"))}</button>
+          <button type="button" class="btn btn-danger btn-sm adm-del-board" data-id="${b.id}">${escapeHtml(tMain("btnDelete"))}</button>
+        </td>
+      </tr>
+    `).join("");
+
+    const catPills = (s.newsCategories || []).map(c => `
+      <span class="filter-pill" style="display:inline-flex;align-items:center;gap:6px;">
+        ${escapeHtml(pickLang(c.labels, lang))} (${c.key})
+        <button type="button" class="adm-del-cat" data-key="${c.key}" style="border:none;background:none;color:var(--danger);cursor:pointer;font-weight:900;">&times;</button>
+      </span>
+    `).join("");
+
+    box.innerHTML = `
+      <!-- 1. Donations -->
+      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("donateMgrHead"))}</h4>
+      <div class="form-grid-2">
+        <div class="form-group"><label>${escapeHtml(tAdm("lblVippsNum"))}</label><input type="text" id="set-vipps" class="form-control" value="${escapeHtml(s.vippsNumber || "")}" /></div>
+        <div class="form-group"><label>${escapeHtml(tAdm("lblBankAcc"))}</label><input type="text" id="set-bank" class="form-control" value="${escapeHtml(s.bankAccount || "")}" /></div>
+      </div>
+      <div class="form-group">
+        <label>${escapeHtml(tAdm("lblVippsQr"))}</label>
+        <input type="file" id="set-vipps-qr" accept="image/*" class="form-control" />
+        ${s.vippsQrImage ? `<img src="${s.vippsQrImage}" style="margin-top:6px;width:96px;height:96px;object-fit:contain;border:1px solid var(--border);border-radius:8px;" />` : ""}
+      </div>
+
+      <hr style="margin:18px 0;border:none;border-top:1px solid var(--border);" />
+
+      <!-- 2. Site Constants, News Categories, Tawkit & BankID -->
+      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("constantsHead"))}</h4>
+      <div class="filter-pills">${catPills}</div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <input type="text" id="set-new-cat" class="form-control" placeholder="${escapeHtml(tAdm("lblNewCat"))}" />
+        <button type="button" class="btn btn-outline btn-sm" id="set-add-cat">${escapeHtml(tAdm("btnAddCat"))}</button>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group"><label>${escapeHtml(tAdm("lblCarouselSec"))}</label><input type="number" id="set-carousel-sec" class="form-control" min="5" max="180" value="${s.carouselIntervalSec || 40}" /></div>
+        <div class="form-group"><label>${escapeHtml(tAdm("lblTawkitImport"))}</label><input type="file" id="set-tawkit-file" accept=".csv,.json" class="form-control" /></div>
+        <div class="form-group"><label>${escapeHtml(tAdm("lblBankIdIssuer"))}</label><input type="text" id="set-bankid-issuer" class="form-control" value="${escapeHtml(s.bankIdIssuerUrl || "")}" /></div>
+        <div class="form-group"><label>${escapeHtml(tAdm("lblBankIdClient"))}</label><input type="text" id="set-bankid-client" class="form-control" value="${escapeHtml(s.bankIdClientId || "")}" /></div>
+        <div class="form-group"><label>${escapeHtml(tAdm("lblSmsApi"))}</label><input type="url" id="set-sms-api" class="form-control" value="${escapeHtml(s.smsGatewayUrl || "")}" /></div>
+      </div>
+      <button type="button" class="btn btn-primary" id="set-save-all">${escapeHtml(tAdm("btnSaveSettings"))}</button>
+
+      <hr style="margin:22px 0;border:none;border-top:1px solid var(--border);" />
+
+      <!-- 3. Board of Directors Manager (with Qualifications & Experience Bio) -->
+      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("boardMgrHead"))}</h4>
+      <div class="form-grid-2">
+        <div class="form-group"><label>${escapeHtml(tAdm("colName"))} (${lang.toUpperCase()})</label><input type="text" id="bm-name" class="form-control" value="${editB ? escapeHtml(pickLang(editB.name, lang)) : ""}" /></div>
+        <div class="form-group"><label>${escapeHtml(tAdm("lblRole"))} (${lang.toUpperCase()})</label><input type="text" id="bm-role" class="form-control" value="${editB ? escapeHtml(pickLang(editB.roleBadge, lang)) : ""}" /></div>
+        <div class="form-group"><label>${escapeHtml(tMain("lblEmail"))}</label><input type="email" id="bm-email" class="form-control" value="${editB ? escapeHtml(editB.email) : "post@norkultursenter.no"}" /></div>
+        <div class="form-group"><label>${escapeHtml(tMain("lblPhone"))}</label><input type="text" id="bm-phone" class="form-control" value="${editB ? escapeHtml(editB.phone || "") : ""}" /></div>
+      </div>
+      <div class="form-group">
+        <label>${escapeHtml(tAdm("lblBio"))} (${lang.toUpperCase()})</label>
+        <textarea id="bm-bio" rows="3" class="form-control">${editB ? escapeHtml(pickLang(editB.bio, lang)) : ""}</textarea>
+      </div>
+      <button type="button" class="btn btn-gold btn-sm" id="bm-save">${escapeHtml(tAdm("btnAddBoard"))}</button>
+
+      <div class="table-responsive" style="margin-top:12px;">
+        <table class="data-table">
+          <thead><tr><th>${escapeHtml(tAdm("colName"))}</th><th>${escapeHtml(tAdm("lblRole"))}</th><th>${escapeHtml(tMain("lblEmail"))}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+          <tbody>${boardRows}</tbody>
+        </table>
+      </div>
+    `;
+
+    document.getElementById("set-vipps-qr").addEventListener("change", (e) => {
+      if (!e.target.files[0]) return;
+      const r = new FileReader();
+      r.onload = (ev) => { STORE.settings.vippsQrImage = ev.target.result; saveStore(); renderAdmSettings(); };
+      r.readAsDataURL(e.target.files[0]);
+    });
+
+    document.getElementById("set-tawkit-file").addEventListener("change", (e) => {
+      if (e.target.files[0] && window.TawkitEngine) {
+        window.TawkitEngine.importFile(e.target.files[0], (cnt) => {
+          alert(`Tawkit oppdatert (${cnt} dager).`);
+          if (typeof window.NKS_REFRESH_UI === "function") window.NKS_REFRESH_UI();
+        });
+      }
+    });
+
+    document.getElementById("set-add-cat").addEventListener("click", async () => {
+      const name = document.getElementById("set-new-cat").value.trim();
+      if (!name) return;
+      const key = name.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || ("cat_" + Date.now());
+      const labels = await autoTranslateToAllLangs(name, lang);
+      STORE.settings.newsCategories.push({ key, labels });
+      saveStore(); renderAdmSettings();
+    });
+
+    box.querySelectorAll(".adm-del-cat").forEach(b => b.addEventListener("click", () => {
+      STORE.settings.newsCategories = STORE.settings.newsCategories.filter(c => c.key !== b.dataset.key);
+      saveStore(); renderAdmSettings();
+    }));
+
+    document.getElementById("set-save-all").addEventListener("click", () => {
+      STORE.settings.vippsNumber = document.getElementById("set-vipps").value.trim();
+      STORE.settings.bankAccount = document.getElementById("set-bank").value.trim();
+      STORE.settings.carouselIntervalSec = Math.max(5, Number(document.getElementById("set-carousel-sec").value) || 40);
+      STORE.settings.bankIdIssuerUrl = document.getElementById("set-bankid-issuer").value.trim();
+      STORE.settings.bankIdClientId = document.getElementById("set-bankid-client").value.trim();
+      STORE.settings.smsGatewayUrl = document.getElementById("set-sms-api").value.trim();
+      saveStore();
+      alert(tAdm("savedOk"));
+    });
+
+    document.getElementById("bm-save").addEventListener("click", async () => {
+      const nm = document.getElementById("bm-name").value.trim();
+      const rl = document.getElementById("bm-role").value.trim();
+      const bi = document.getElementById("bm-bio").value.trim();
+      if (!nm) return;
+      const [trName, trRole, trBio] = await Promise.all([
+        autoTranslateToAllLangs(nm, lang),
+        autoTranslateToAllLangs(rl || nm, lang),
+        autoTranslateToAllLangs(bi, lang)
+      ]);
+      const rec = {
+        id: editingBoardId || ("b_" + Date.now()),
+        name: trName,
+        roleBadge: trRole,
+        email: document.getElementById("bm-email").value.trim() || "post@norkultursenter.no",
+        phone: document.getElementById("bm-phone").value.trim(),
+        bio: trBio
+      };
+      if (editingBoardId) {
+        const i = STORE.board.findIndex(b => b.id === editingBoardId);
+        if (i >= 0) STORE.board[i] = rec;
+      } else {
+        STORE.board.push(rec);
+      }
+      editingBoardId = null;
+      saveStore(); renderAdmSettings();
+    });
+
+    box.querySelectorAll(".adm-edit-board").forEach(b => b.addEventListener("click", () => {
+      editingBoardId = b.dataset.id; renderAdmSettings();
+    }));
+    box.querySelectorAll(".adm-del-board").forEach(b => b.addEventListener("click", () => {
+      if (!confirm(tAdm("confirmDel"))) return;
+      STORE.board = STORE.board.filter(x => x.id !== b.dataset.id);
+      saveStore(); renderAdmSettings();
+    }));
+  }
+
+  // =========================================================================
+  // BIND ALL AUTH & ADMIN EVENTS RELIABLY (Delegated + Direct + Keyboard)
+  // =========================================================================
+  function bindAdminEvents() {
+    // Delegated click listener ensures #admin-lock-btn ALWAYS works regardless of load order
+    document.addEventListener("click", (e) => {
+      const lockBtn = e.target.closest("#admin-lock-btn");
+      if (lockBtn) {
+        e.preventDefault();
+        handleAdminEntry();
+        return;
+      }
+      const tabBtn = e.target.closest(".admin-tab-btn[data-adm-tab]");
+      if (tabBtn) {
+        const target = tabBtn.dataset.admTab;
+        document.querySelectorAll("#admin-tabs .admin-tab-btn").forEach(b => b.classList.toggle("active", b === tabBtn));
+        document.querySelectorAll(".admin-panel-section").forEach(sec => sec.classList.toggle("active", sec.id === target));
+        renderAdminPanel();
+      }
+    });
+
+    // Keyboard shortcut Ctrl + Shift + A
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
+        e.preventDefault();
+        handleAdminEntry();
+      }
+    });
+
+    // Login Form (Admin / acct1977)
     const loginForm = document.getElementById("admin-login-form");
     if (loginForm) {
       loginForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const uname = document.getElementById("login-username").value.trim();
-        const pass = document.getElementById("login-password").value;
-        const errEl = document.getElementById("admin-login-error");
-
-        const users = loadUsers();
-        const candidate = users.find((u) => u.username.toLowerCase() === uname.toLowerCase());
-        const inputHash = sha256Hex(pass);
-
-        if (candidate && candidate.passwordHash === inputHash) {
-          sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ id: candidate.id }));
-          if (errEl) errEl.style.display = "none";
-          loginModal.classList.remove("open");
-          updateLockIndicator();
-          openAdminDashboard();
-        } else {
-          if (errEl) errEl.style.display = "block";
+        const u = (document.getElementById("admin-user").value || "").trim();
+        const p = (document.getElementById("admin-pass").value || "").trim();
+        const err = document.getElementById("admin-login-error");
+        if (u.toLowerCase() === "admin" && (p === "acct1977" || p === "Øacct1977")) {
+          sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+          closeModalById("modal-admin-login");
+          renderAdminPanel();
+          openModalById("modal-admin-panel");
+        } else if (err) {
+          err.style.display = "block";
+          err.textContent = tAdm("wrongCreds");
         }
       });
     }
@@ -441,116 +1442,58 @@
     const logoutBtn = document.getElementById("btn-admin-logout");
     if (logoutBtn) {
       logoutBtn.addEventListener("click", () => {
-        sessionStorage.removeItem(SESSION_STORAGE_KEY);
-        updateLockIndicator();
-        document.getElementById("adminModal")?.classList.remove("open");
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        closeModalById("modal-admin-panel");
       });
     }
-
-    // Tab navigation inside Admin Dashboard
-    const tabMap = [
-      ["admin-tab-news", "admin-panel-news"],
-      ["admin-tab-prayer", "admin-panel-prayer"],
-      ["admin-tab-members", "admin-panel-members"],
-      ["admin-tab-users", "admin-panel-users"]
-    ];
-    tabMap.forEach(([bId, pId]) => {
-      document.getElementById(bId)?.addEventListener("click", () => activateAdminTab(bId, pId));
-    });
-
-    // Add New User Form (Master Admin / manage_users)
-    const addUserForm = document.getElementById("admin-add-user-form");
-    if (addUserForm) {
-      addUserForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        if (!hasPermission("manage_users")) {
-          alert("Du har ikke tilgang til å opprette brukere.");
-          return;
-        }
-        const fullName = document.getElementById("new-user-fullname").value.trim();
-        const username = document.getElementById("new-user-username").value.trim();
-        const password = document.getElementById("new-user-password").value;
-
-        if (!fullName || !username || !password) return;
-
-        const users = loadUsers();
-        if (users.some((u) => u.username.toLowerCase() === username.toLowerCase())) {
-          alert("Brukernavnet er allerede i bruk. Velg et annet brukernavn.");
-          return;
-        }
-
-        const newUser = {
-          id: "usr-" + Date.now(),
-          username,
-          fullName,
-          passwordHash: sha256Hex(password),
-          isMaster: false,
-          permissions: {
-            manage_news: document.getElementById("perm-new-news").checked,
-            manage_prayer: document.getElementById("perm-new-prayer").checked,
-            manage_members: document.getElementById("perm-new-members").checked,
-            manage_users: document.getElementById("perm-new-users").checked
-          }
-        };
-
-        users.push(newUser);
-        saveUsers(users);
-        addUserForm.reset();
-        renderUsersList();
-        alert(`Brukeren "${username}" er opprettet med valgte tilganger.`);
-      });
-    }
-
-    document.getElementById("btn-export-members-csv")?.addEventListener("click", exportMembersCsv);
-    document.getElementById("btn-reset-harstad-prayer")?.addEventListener("click", () => {
-      if (!hasPermission("manage_prayer")) return;
-      if (window.TawkitEngine) {
-        window.TawkitEngine.resetDefault(); if(window.renderPrayerTimes) renderPrayerTimes(); if(window.renderMonthlyPrayerTable) renderMonthlyPrayerTable();;
-        alert("Bønnetider og Iqamah er tilbakestilt til standard kalibrerte Harstad-tider.");
-      }
-    });
   }
 
-  window.NkhAuth = {
-    init: initAuthSystem,
-    hasPermission,
-    getCurrentSession,
-    toggleEditUser: function (userId) {
-      const box = document.getElementById(`edit-user-box-${userId}`);
-      if (box) box.style.display = box.style.display === "none" ? "block" : "none";
-    },
-    saveUserEdit: function (userId) {
-      if (!hasPermission("manage_users")) return;
-      const users = loadUsers();
-      const idx = users.findIndex((u) => u.id === userId);
-      if (idx === -1 || users[idx].isMaster) return;
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindAdminEvents);
+  } else {
+    bindAdminEvents();
+  }
 
-      users[idx].permissions = {
-        manage_news: document.getElementById(`ed-perm-news-${userId}`).checked,
-        manage_prayer: document.getElementById(`ed-perm-prayer-${userId}`).checked,
-        manage_members: document.getElementById(`ed-perm-members-${userId}`).checked,
-        manage_users: document.getElementById(`ed-perm-users-${userId}`).checked
-      };
-
-      const newPass = document.getElementById(`ed-pass-${userId}`).value;
-      if (newPass && newPass.trim().length > 0) {
-        users[idx].passwordHash = sha256Hex(newPass.trim());
+  // Expose global store, utils, and admin refresh API for app.js
+  window.NKS_STORE = {
+    get: () => STORE,
+    save: saveStore,
+    addMember: (member) => {
+      STORE.members = STORE.members || [];
+      const existingIdx = STORE.members.findIndex(m => m.fnr && m.fnr === member.fnr);
+      if (existingIdx >= 0) {
+        STORE.members[existingIdx] = { ...STORE.members[existingIdx], ...member, status: "active" };
+      } else {
+        STORE.members.unshift(member);
       }
-
-      saveUsers(users);
-      renderUsersList();
-      alert("Brukerinnstillinger er oppdatert.");
+      saveStore();
     },
-    deleteUser: function (userId) {
-      if (!hasPermission("manage_users")) return;
-      const users = loadUsers();
-      const target = users.find((u) => u.id === userId);
-      if (!target || target.isMaster) return;
-      if (!confirm(`Er du sikker på at du vil slette brukeren "${target.username}"?`)) return;
-
-      const filtered = users.filter((u) => u.id !== userId);
-      saveUsers(filtered);
-      renderUsersList();
+    withdrawMember: (fnr, reason) => {
+      const clean = String(fnr || "").replace(/\D/g, "");
+      const m = (STORE.members || []).find(x => x.fnr === clean);
+      if (m) {
+        m.status = "withdrawn";
+        m.withdrawnAt = new Date().toISOString().slice(0, 10);
+        m.withdrawReason = reason || "";
+      } else {
+        STORE.members.unshift({
+          id: "w_" + Date.now(), firstName: "Utmeldt", lastName: "Medlem",
+          fnr: clean, phone: "", email: "", address: "", group: "all",
+          status: "withdrawn", withdrawnAt: new Date().toISOString().slice(0, 10), withdrawReason: reason || ""
+        });
+      }
+      saveStore();
     }
+  };
+
+  window.NKS_UTILS = {
+    LANGS, getLang, tMain, tAdm, pickLang, escapeHtml,
+    parseNorwegianFnr, isAtLeast18, wasRegisteredBefore15,
+    normalizeNorwayPhone, applyLogoWatermark, autoTranslateToAllLangs
+  };
+
+  window.NKS_ADMIN = {
+    open: handleAdminEntry,
+    refresh: () => { if (isLoggedIn()) renderAdminPanel(); }
   };
 })();

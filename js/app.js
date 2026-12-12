@@ -1,917 +1,1390 @@
-let currentLang = localStorage.getItem("nks_lang") || "nb";
-let currentSlide = 0;
-let slideInterval = null;
-let currentNewsFilter = "all";
+/* ==========================================================================
+   NOR KULTURSENTER HARSTAD — MAIN FRONTEND ENGINE (v10)
+   - Full 7-Language UI Engine (nb, en, ar, ur, so, tr, ku) with RTL/LTR
+   - Live Digital Clock (Europe/Oslo) & Tawkit Prayer Times + Countdown
+   - Live Weather for Harstad (MET Norway / Yr.no Nordic model via CORS-safe API)
+   - Live NOK Exchange Rates (USD / EUR)
+   - News Ticker (50% white transparent, date-filtered, 7-language)
+   - Main Hero Carousel (40s interval, max 6 slides) + Daily Wisdom / Ayah Box
+   - Fixed 6 Home News Cards + Full Searchable Archive Modal
+   - Editorial Article View (Inline Images, Watermark, PDF, Formatted Print)
+   - Single-Page A4 Printable Monthly Prayer Timetable (with Logo & Month)
+   - Quran School + Knight of the Month ("فارس الشهر") + Archive
+   - Photo Gallery (6 Categories) + Video Gallery
+   - Verbatim Bylaws with Chapter Filter & Toggle Original Norwegian
+   - BankID-First Membership Portal (18+ Family Member Rule via DDMMYY + Withdrawal)
+   ========================================================================== */
+(function () {
+  const U = window.NKS_UTILS;
+  const S = window.NKS_STORE;
 
-const DEFAULT_SLIDES = [
-  {
-    id: 0,
-    image: "images/mosque-exterior.jpg",
-    badge: { nb: "Apotekergården • Strandgata 19", en: "Apotekergården • Strandgata 19", ar: "مبنى المركز • Strandgata 19", ur: "مسجد کی عمارت • Strandgata 19" },
-    title: {
-      nb: "Nor Kultursenter Harstad – Et åpent samlingspunkt i sentrum",
-      en: "Nor Kultursenter Harstad – An Open Community Center in Town",
-      ar: "مركز نور الثقافي هارستاد – بيتنا الجامع في قلب المدينة",
-      ur: "نور کلچرل سینٹر ہارسٹاد – شہر کے مرکز میں ہمارا کمیونٹی سینٹر"
-    },
-    summary: {
-      nb: "Vårt historiske bygg i Strandgata 19 (1 291 m², gjeldfri eiendom) rommer bønnerom, undervisning og aktiviteter for hele familien.",
-      en: "Our historic building at Strandgata 19 (1,291 m², debt-free property) hosts prayers, education, and activities for the whole family.",
-      ar: "مبنانا التاريخي في Strandgata 19 (بمساحة 1,291 م²، خالٍ من القروض) يحتضن الصلوات والمدرسة والأنشطة لجميع أفراد العائلة.",
-      ur: "Strandgata 19 میں ہماری تاریخی عمارت (1,291 m²، قرض سے پاک) نماز، تعلیم اور خاندانی سرگرمیوں کا مرکز ہے۔"
-    },
-    actionText: { nb: "Se vår moské", en: "Explore Our Mosque", ar: "تعرّف على المبنى", ur: "عمارت دیکھیں" },
-    actionType: "modal",
-    actionTarget: "buildingModal"
-  },
-  {
-    id: 1,
-    image: "images/mosque-hall-1.jpg",
-    badge: { nb: "Velkommen til moskeen", en: "Welcome to the Mosque", ar: "أهلاً بكم في المسجد", ur: "مسجد میں خوش آمدید" },
-    title: {
-      nb: "Bønnerommet i Strandgata 19 står klart for fellesskapet",
-      en: "Our Prayer Hall at Strandgata 19 Welcomes Everyone",
-      ar: "مصلى مركز نور الثقافي في Strandgata 19 يرحّب بكم",
-      ur: "Strandgata 19 میں ہمارا مصلیٰ سب کے لیے کھلا ہے"
-    },
-    summary: {
-      nb: "Daglige fellesbønner, fredagsbønn (Jumuah) kl. 12:30 og hyggelig samvær for alle i Harstad.",
-      en: "Daily congregational prayers, Friday prayer (Jumuah) at 12:30, and warm community gatherings in Harstad.",
-      ar: "الصلوات الخمس جماعة يومياً، وصلاة الجمعة الساعة 12:30، ولقاءات أخوية دافئة لأبناء الجالية في هارستاد.",
-      ur: "پانچوں نمازیں باجماعت، نمازِ جمعہ 12:30 بجے، اور ہارسٹاد کمیونٹی کے لیے پُرخلوص اجتماعات۔"
-    },
-    actionText: { nb: "Se aktiviteter", en: "View Activities", ar: "تصفح الأنشطة", ur: "سرگرمیاں دیکھیں" },
-    actionType: "scroll",
-    actionTarget: "#newsSection"
-  },
-  {
-    id: 2,
-    image: "images/activity-school.jpg",
-    fallback: "images/mosque-hall-2.jpg",
-    badge: { nb: "Undervisning & Skole", en: "Education & School", ar: "الدروس والمدرسة", ur: "تعلیم اور اسکول" },
-    title: {
-      nb: "Koranskole, arabisk og gratis leksehjelp for barn og unge",
-      en: "Quran School, Arabic & Free Homework Help for Youth",
-      ar: "مدرسة القرآن واللغة العربية والمساعدة المدرسية المجانية",
-      ur: "قرآن اسکول، عربی کلاسز اور مفت ہوم ورک مدد"
-    },
-    summary: {
-      nb: "Helgeundervisning for barn, ukentlig leksehjelp og faste undervisningsdager for kvinner i trygge rammer.",
-      en: "Weekend classes for children, weekly homework support, and dedicated women's study sessions.",
-      ar: "دروس أسبوعية للأطفال في عطلة نهاية الأسبوع، ومساعدة في الواجبات المدرسية، ولقاءات تعليمية مخصصة للنساء.",
-      ur: "بچوں کے لیے ویک اینڈ کلاسز، ہفتہ وار ہوم ورک مدد، اور خواتین کے لیے خصوصی تعلیمی نشستیں۔"
-    },
-    actionText: { nb: "Bli medlem", en: "Join Member", ar: "سجّل كعضو", ur: "رکن بنیں" },
-    actionType: "modal",
-    actionTarget: "membershipModal"
-  },
-  {
-    id: 3,
-    image: "images/activity-family.jpg",
-    fallback: "images/mosque-community.jpg",
-    badge: { nb: "Fellesskap & Samhold", en: "Community & Unity", ar: "الترابط المجتمعي", ur: "اتحاد اور بھائی چارہ" },
-    title: {
-      nb: "Månedlig familietreff og kaffetreff i moskeen",
-      en: "Monthly Family Gatherings & Community Evenings",
-      ar: "ملتقى العائلات الشهري ولقاءات التعارف والأخوّة",
-      ur: "ماہانہ فیملی اجتماع اور کمیونٹی ملاقاتیں"
-    },
-    summary: {
-      nb: "Vi samler familier, nyinnflyttede, unge og eldre på tvers av nasjonaliteter til felles glede og støtte.",
-      en: "Bringing together families, newcomers, youth, and elders across all backgrounds for fellowship and support.",
-      ar: "نجمع العائلات والوافدين الجدد والشباب وكبار السن من مختلف الجاليات لتعزيز الألفة والتكافل في هارستاد.",
-      ur: "مختلف پس منظر سے تعلق رکھنے والے خاندانوں، نئے آنے والوں، نوجوانوں اور بزرگوں کے لیے باہمی محبت کے پروگرام۔"
-    },
-    actionText: { nb: "Kontakt oss", en: "Contact Us", ar: "تواصل معنا", ur: "رابطہ کریں" },
-    actionType: "modal",
-    actionTarget: "contactModal"
+  let currentLang = U.getLang();
+  let homeNewsCat = "all";
+  let archiveNewsCat = "all";
+  let archiveQuery = "";
+  let galleryMode = "photos";
+  let galleryCat = "all";
+  let bylawsCat = "all";
+  let bylawsShowOriginal = false;
+  let wisdomIndex = 0;
+  let heroSlideIdx = 0;
+  let heroTimer = null;
+  let activeArticleId = null;
+
+  // BankID session state for Membership Portal
+  let bankIdSession = null;
+  let membershipActionTab = "register";
+  let familyChildrenDraft = [];
+
+  // Cached live weather & FX state
+  let liveWeather = { temp: null, code: null, sunrise: null, sunset: null, loaded: false };
+  let liveFx = { usd: null, eur: null };
+
+  // =========================================================================
+  // 1. MODAL & NAVIGATION HELPERS
+  // =========================================================================
+  function openModal(id) {
+    document.querySelectorAll(".modal-backdrop.open").forEach(m => {
+      if (m.id !== "modal-admin-panel") m.classList.remove("open");
+    });
+    const el = document.getElementById(id);
+    if (!el) return;
+    renderModalContent(id);
+    el.classList.add("open");
+    // Close mobile nav & dropdown
+    const nav = document.getElementById("main-nav");
+    const dd = document.getElementById("pages-dropdown");
+    if (nav) nav.classList.remove("open");
+    if (dd) dd.classList.remove("open");
   }
-];
 
-const DEFAULT_NEWS = [
-  {
-    id: 101,
-    cat: "news",
-    date: "2026-12-11",
-    image: "images/mosque-hall-1.jpg",
-    title: {
-      nb: "Fredagsbønn (Jumuah) og ukentlig samling",
-      en: "Friday Prayer (Jumuah) & Weekly Gathering",
-      ar: "صلاة الجمعة واللقاء الأسبوعي في المسجد",
-      ur: "نمازِ جمعہ اور ہفتہ وار اجتماع"
-    },
-    summary: {
-      nb: "Khutbah starter kl. 12:30 i hovedsalen i Strandgata 19. Velkommen til alle brødre og søstre!",
-      en: "Khutbah starts at 12:30 in the main hall at Strandgata 19. Warm welcome to all brothers and sisters!",
-      ar: "تبدأ خطبة الجمعة الساعة 12:30 ظهراً في قاعة الصلاة بـ Strandgata 19. أهلاً بجميع الإخوة والأخوات.",
-      ur: "خطبہ جمعہ 12:30 بجے Strandgata 19 کے مرکزی ہال میں شروع ہوگا۔ تمام بھائیوں اور بہنوں کو خوش آمدید!"
-    }
-  },
-  {
-    id: 102,
-    cat: "school",
-    date: "2026-12-12",
-    image: "images/activity-school.jpg",
-    fallback: "images/mosque-hall-3.jpg",
-    title: {
-      nb: "Koranskole & arabisk – lørdag og søndag",
-      en: "Quran & Arabic School – Saturday & Sunday",
-      ar: "مدرسة القرآن واللغة العربية – السبت والأحد",
-      ur: "قرآن اور عربی اسکول – ہفتہ اور اتوار"
-    },
-    summary: {
-      nb: "Undervisning kl. 11:00–14:00 for barn og unge. Nye elever kan melde seg på direkte via kontaktskjemaet.",
-      en: "Classes from 11:00–14:00 for children and youth. New students are always welcome to join.",
-      ar: "تُعقد الدروس من 11:00 إلى 14:00 للأطفال والناشئة. نرحب بتسجيل الطلاب الجدد في أي وقت.",
-      ur: "بچوں اور نوجوانوں کے لیے 11:00 سے 14:00 تک کلاسز۔ نئے طلبہ کا ہمیشہ خیرمقدم کیا جاتا ہے۔"
-    }
-  },
-  {
-    id: 103,
-    cat: "women",
-    date: "2026-12-13",
-    image: "images/activity-women.jpg",
-    fallback: "images/mosque-hall-2.jpg",
-    title: {
-      nb: "Ukentlig undervisning og sosialt treff for kvinner",
-      en: "Weekly Study Circle & Social Gathering for Women",
-      ar: "اللقاء التعليمي والاجتماعي الأسبوعي للنساء",
-      ur: "خواتین کے لیے ہفتہ وار درس اور سماجی نشست"
-    },
-    summary: {
-      nb: "Hver søndag kl. 14:30–16:00 i tilrettelagte lokaler. Tema: Koranrefleksjon, oppvekst og nettverk.",
-      en: "Every Sunday 14:30–16:00. Focus on Quran reflection, family life, and community networking.",
-      ar: "كل يوم أحد من 14:30 إلى 16:00 في القاعة المخصصة؛ تدبر قرآني، تربية، وتعارف بين الأخوات.",
-      ur: "ہر اتوار 14:30 سے 16:00 تک خواتین کے مخصوص ہال میں درسِ قرآن اور باہمی ملاقات۔"
-    }
-  },
-  {
-    id: 104,
-    cat: "youth",
-    date: "2026-12-18",
-    image: "images/activity-youth.jpg",
-    fallback: "images/mosque-community.jpg",
-    title: {
-      nb: "Ungdomskveld, dialog og gratis leksehjelp",
-      en: "Youth Evening, Dialogue & Free Homework Help",
-      ar: "أمسية الشباب والمساعدة المدرسية المجانية",
-      ur: "نوجوانوں کی نشست اور مفت ہوم ورک مدد"
-    },
-    summary: {
-      nb: "Onsdager kl. 16:30 (leksehjelp) og annenhver fredag etter Isha for ungdom i Harstad med samtaler og aktiviteter.",
-      en: "Wednesdays at 16:30 (homework help) and every second Friday after Isha with activities and youth talks.",
-      ar: "الأربعاء الساعة 16:30 للمساعدة المدرسية، والجمعة كل أسبوعين بعد العشاء لأنشطة وحوارات الشباب.",
-      ur: "بدھ کو 16:30 بجے ہوم ورک مدد اور ہر دوسرے جمعہ عشاء کے بعد نوجوانوں کی سرگرمیاں۔"
-    }
-  },
-  {
-    id: 105,
-    cat: "news",
-    date: "2026-12-20",
-    image: "images/mosque-exterior.jpg",
-    title: {
-      nb: "Dugnad og oppdatering om vedlikehold av taket",
-      en: "Community Dugnad & Roof Maintenance Update",
-      ar: "يوم العمل التطوعي (Dugnad) ومستجدات صيانة السقف",
-      ur: "رضاکارانہ کام (Dugnad) اور چھت کی مرمت کی تازہ خبر"
-    },
-    summary: {
-      nb: "Takk til alle som bidrar! Følg fremdriften i vedlikeholdet av Strandgata 19 under «Vår moské» i menyen.",
-      en: "Thank you to everyone contributing! Follow maintenance progress for Strandgata 19 under 'Our Mosque' in the menu.",
-      ar: "شكراً لكل المساهمين والمتطوعين؛ يمكنكم متابعة تفاصيل ومراحل الصيانة من خلال أيقونة «مسجدنا والمبنى».",
-      ur: "تمام تعاون کرنے والوں کا شکریہ! مرمت کی تفصیلات مینو میں 'ہماری مسجد' کے تحت دیکھیں۔"
-    }
-  },
-  {
-    id: 106,
-    cat: "news",
-    date: "2026-12-26",
-    image: "images/activity-family.jpg",
-    fallback: "images/mosque-community.jpg",
-    title: {
-      nb: "Månedlig familietreff med felles middag",
-      en: "Monthly Family Gathering & Shared Dinner",
-      ar: "ملتقى العائلات الشهري ووجبة العشاء المشتركة",
-      ur: "ماہانہ فیملی اجتماع اور مشترکہ عشائیہ"
-    },
-    summary: {
-      nb: "Siste lørdag i måneden samles familier og nyinnflyttede i Harstad til hyggelig fellesskap og mat.",
-      en: "On the last Saturday of each month, families and newcomers gather for dinner and community bonding.",
-      ar: "في السبت الأخير من كل شهر تجتمع العائلات والوافدون الجدد في هارستاد في أجواء أخوية دافئة.",
-      ur: "ہر مہینے کے آخری ہفتے کو خاندان اور نئے آنے والے افراد مشترکہ عشائیے اور ملاقات کے لیے جمع ہوتے ہیں۔"
-    }
+  function closeModal(el) {
+    if (el) el.classList.remove("open");
   }
-];
 
-function getSlides() {
-  const saved = localStorage.getItem("nks_slides_v3");
-  return saved ? JSON.parse(saved) : DEFAULT_SLIDES;
-}
+  function renderModalContent(id) {
+    if (id === "modal-news-archive") renderArchiveNews();
+    else if (id === "modal-quran-school") renderQuranSchoolModal();
+    else if (id === "modal-mosque") renderMosqueModal();
+    else if (id === "modal-gallery") renderGalleryModal();
+    else if (id === "modal-board") renderBoardModal();
+    else if (id === "modal-about") renderAboutModal();
+    else if (id === "modal-bylaws") renderBylawsModal();
+    else if (id === "modal-membership") renderMembershipModal();
+    else if (id === "modal-donate") renderDonateModal();
+    else if (id === "modal-privacy") renderPrivacyModal();
+    else if (id === "modal-sitemap") renderSitemapModal();
+    else if (id === "modal-contact") renderContactModal();
+    else if (id === "modal-monthly-plan") renderMonthlyPlanModal();
+  }
 
-function getNews() {
-  const saved = localStorage.getItem("nks_news_v3");
-  return saved ? JSON.parse(saved) : DEFAULT_NEWS;
-}
+  // =========================================================================
+  // 2. LANGUAGE SWITCHING (100% UNIFIED ACROSS ENTIRE SITE & ALL MODALS)
+  // =========================================================================
+  function applyLanguage(lang) {
+    if (!window.NKS_I18N || !window.NKS_I18N[lang]) lang = "nb";
+    currentLang = lang;
+    localStorage.setItem("nks_lang", lang);
 
-function setLanguage(lang) {
-  currentLang = TRANSLATIONS[lang] ? lang : "nb";
-  localStorage.setItem("nks_lang", currentLang);
-  const t = TRANSLATIONS[currentLang];
-  document.documentElement.lang = currentLang;
-  document.documentElement.dir = t.dir;
+    const dict = window.NKS_I18N[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = dict.dir || "ltr";
 
-  const sel = document.getElementById("langSelect");
-  if (sel) sel.value = currentLang;
+    const sel = document.getElementById("lang-selector");
+    if (sel && sel.value !== lang) sel.value = lang;
 
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.getAttribute("data-i18n");
-    if (t[key]) el.textContent = t[key];
-  });
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key] !== undefined) {
+        el.textContent = dict[key];
+      }
+    });
 
-  renderSlides();
-  renderNews();
-  renderPrayerTimes();
-  renderBylaws();
-  populateMonthDropdown();
-  renderMonthlyPrayerTable();
-  renderGallery();
-}
+    const archSearch = document.getElementById("archive-search-input");
+    if (archSearch) archSearch.placeholder = dict.searchMembersPh ? `${dict.navNews}...` : "...";
 
-function renderSlides() {
-  const slides = getSlides();
-  const container = document.getElementById("sliderSlides");
-  const dotsWrap = document.getElementById("sliderDots");
-  if (!container || !dotsWrap) return;
+    refreshAllViews();
+  }
 
-  container.innerHTML = slides.map((s, idx) => {
-    const btnHtml = s.actionType === "modal"
-      ? `<button class="btn-gold" onclick="openModal('${s.actionTarget}')">${s.actionText[currentLang] || s.actionText.nb}</button>`
-      : `<a href="${s.actionTarget || '#newsSection'}" class="btn-gold">${s.actionText[currentLang] || s.actionText.nb}</a>`;
+  function refreshAllViews() {
+    renderTicker();
+    renderClockAndPrayers();
+    renderWeatherUI();
+    renderHeroCarousel();
+    renderWisdomCard();
+    renderHomeNews();
 
-    return `
-      <div class="slide ${idx === currentSlide ? "active" : ""}">
-        <img src="${s.image}" onerror="this.onerror=null;this.src='${s.fallback || 'images/mosque-hall-1.jpg'}'" alt="${s.title[currentLang] || s.title.nb}" class="slide-img">
-        <div class="slide-overlay">
-          <span class="slide-badge">${s.badge[currentLang] || s.badge.nb}</span>
-          <h2>${s.title[currentLang] || s.title.nb}</h2>
-          <p>${s.summary[currentLang] || s.summary.nb}</p>
-          ${btnHtml}
-        </div>
-      </div>
-    `;
-  }).join("");
-
-  dotsWrap.innerHTML = slides.map((_, idx) => `
-    <button class="slider-dot ${idx === currentSlide ? "active" : ""}" onclick="goToSlide(${idx})" aria-label="Slide ${idx + 1}"></button>
-  `).join("");
-}
-
-function nextSlide() {
-  const slides = getSlides();
-  currentSlide = (currentSlide + 1) % slides.length;
-  renderSlides();
-}
-function prevSlide() {
-  const slides = getSlides();
-  currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-  renderSlides();
-}
-function goToSlide(idx) {
-  currentSlide = idx;
-  renderSlides();
-}
-function startSliderAuto() {
-  clearInterval(slideInterval);
-  slideInterval = setInterval(nextSlide, 6000);
-}
-
-// Render News & Activities Cards
-function renderNews() {
-  const t = TRANSLATIONS[currentLang];
-  const grid = document.getElementById("newsGrid");
-  if (!grid) return;
-  const items = getNews().filter(item => currentNewsFilter === "all" || item.cat === currentNewsFilter);
-
-  grid.innerHTML = items.map(item => `
-    <article class="news-card">
-      <img src="${item.image}" onerror="this.onerror=null;this.src='${item.fallback || 'images/mosque-hall-1.jpg'}'" alt="${item.title[currentLang] || item.title.nb}" class="news-card-img">
-      <div class="news-card-body">
-        <div class="news-meta">
-          <span>${item.cat.toUpperCase()}</span>
-          <span>${item.date}</span>
-        </div>
-        <h3>${item.title[currentLang] || item.title.nb}</h3>
-        <p>${item.summary[currentLang] || item.summary.nb}</p>
-        <button class="btn-outline" onclick="openNewsDetail(${item.id})">${t.readMore}</button>
-      </div>
-    </article>
-  `).join("");
-}
-
-function filterNews(cat, btn) {
-  currentNewsFilter = cat;
-  document.querySelectorAll(".filter-pills .pill").forEach(p => p.classList.remove("active"));
-  btn.classList.add("active");
-  renderNews();
-}
-
-function openNewsDetail(id) {
-  const item = getNews().find(n => n.id === id);
-  if (!item) return;
-  const dImg = document.getElementById("detailImg"); dImg.onerror = function(){ this.onerror=null; this.src = item.fallback || "images/mosque-hall-1.jpg"; }; dImg.src = item.image;
-  document.getElementById("detailTitle").textContent = item.title[currentLang] || item.title.nb;
-  document.getElementById("detailDate").textContent = item.date;
-  document.getElementById("detailBody").textContent = item.summary[currentLang] || item.summary.nb;
-  openModal("newsDetailModal");
-}
-
-// Live Harstad Prayer Times powered by TawkitEngine (Exact Dec 2026 + 45°N Calibration)
-function getTodayHarstadPrayers() {
-  const now = new Date();
-  const osloParts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Europe/Oslo", year: "numeric", month: "2-digit", day: "2-digit"
-  }).formatToParts(now);
-  const y = Number(osloParts.find(p => p.type === "year").value);
-  const m = Number(osloParts.find(p => p.type === "month").value);
-  const d = Number(osloParts.find(p => p.type === "day").value);
-  const dayData = window.TawkitEngine.computeDay(y, m, d);
-  return {
-    dayData,
-    list: [
-      { key: "fajr", time: dayData.fajr },
-      { key: "dhuhr", time: dayData.dhuhr },
-      { key: "asr", time: dayData.asr },
-      { key: "maghrib", time: dayData.maghrib },
-      { key: "isha", time: dayData.isha },
-      { key: "jumuah", time: "12:30" }
-    ]
-  };
-}
-
-function getHarstadNow() {
-  const now = new Date();
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/Oslo",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false
-  }).formatToParts(now);
-  const h = Number(parts.find(p => p.type === "hour").value);
-  const m = Number(parts.find(p => p.type === "minute").value);
-  const s = Number(parts.find(p => p.type === "second").value);
-  return { now, h, m, s, totalSec: h * 3600 + m * 60 + s };
-}
-
-function formatCountdown(diffSec) {
-  const hrs = Math.floor(diffSec / 3600);
-  const mins = Math.floor((diffSec % 3600) / 60);
-  const secs = diffSec % 60;
-  return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-}
-
-function renderPrayerTimes() {
-  const t = TRANSLATIONS[currentLang];
-  const list = document.getElementById("prayerList");
-  const dateEl = document.getElementById("todayDate");
-  if (!list) return;
-
-  const { now, totalSec } = getHarstadNow();
-  if (dateEl) {
-    dateEl.textContent = now.toLocaleDateString(currentLang === "nb" ? "nb-NO" : currentLang, {
-      timeZone: "Europe/Oslo",
-      weekday: "short", day: "numeric", month: "short", year: "numeric"
+    // Refresh any currently open modal so language updates live everywhere
+    document.querySelectorAll(".modal-backdrop.open").forEach(m => {
+      if (m.id === "modal-article" && activeArticleId) openArticleDetail(activeArticleId);
+      else if (m.id === "modal-admin-panel" && window.NKS_ADMIN) window.NKS_ADMIN.refresh();
+      else renderModalContent(m.id);
     });
   }
 
-  let nextIdx = -1;
-  let diffSec = 0;
-  const { list: HARSTAD_PRAYERS } = getTodayHarstadPrayers();
-  for (let i = 0; i < HARSTAD_PRAYERS.length; i++) {
-    const p = HARSTAD_PRAYERS[i];
-    if (p.key === "jumuah") continue;
-    const [ph, pm] = p.time.split(":").map(Number);
-    const pSec = ph * 3600 + pm * 60;
-    if (pSec > totalSec) {
-      nextIdx = i;
-      diffSec = pSec - totalSec;
-      break;
+  // =========================================================================
+  // 3. LIVE NEWS TICKER (Date-filtered + 7-Language Guaranteed)
+  // =========================================================================
+  function renderTicker() {
+    const track = document.getElementById("news-ticker-track");
+    if (!track) return;
+    const store = S.get();
+    const today = new Date().toISOString().slice(0, 10);
+    const activeItems = (store.ticker || []).filter(tk => {
+      if (!tk.active) return false;
+      if (tk.startDate && today < tk.startDate) return false;
+      if (tk.endDate && today > tk.endDate) return false;
+      return true;
+    });
+
+    const texts = activeItems.map(tk => U.pickLang(tk.text, currentLang)).filter(Boolean);
+    if (!texts.length) {
+      texts.push(`${U.tMain("brandName")} — ${U.tMain("footerAddress")}`);
+    }
+
+    const html = texts.map(txt => `<span class="ticker-item">${U.escapeHtml(txt)}</span>`).join(`<span class="ticker-sep">✦</span>`);
+    track.innerHTML = html + `<span class="ticker-sep">✦</span>` + html;
+  }
+
+  // =========================================================================
+  // 4. LIVE DIGITAL CLOCK, PRAYER TIMES & COUNTDOWN (Europe/Oslo / Tawkit)
+  // =========================================================================
+  function getHarstadNowParts() {
+    const now = new Date();
+    try {
+      const fmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Oslo",
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit",
+        hour12: false
+      });
+      const parts = {};
+      fmt.formatToParts(now).forEach(p => { parts[p.type] = p.value; });
+      return {
+        year: parseInt(parts.year, 10),
+        month: parseInt(parts.month, 10),
+        day: parseInt(parts.day, 10),
+        hour: parseInt(parts.hour === "24" ? "0" : parts.hour, 10),
+        minute: parseInt(parts.minute, 10),
+        second: parseInt(parts.second, 10),
+        now
+      };
+    } catch {
+      return {
+        year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate(),
+        hour: now.getHours(), minute: now.getMinutes(), second: now.getSeconds(), now
+      };
     }
   }
-  if (nextIdx === -1) {
-    nextIdx = 0; // Next prayer is Fajr tomorrow
-    const [fh, fm] = HARSTAD_PRAYERS[0].time.split(":").map(Number);
-    diffSec = (24 * 3600 - totalSec) + (fh * 3600 + fm * 60);
+
+  function formatLocalizedDate(dateObj, lang) {
+    const localeMap = {
+      nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", so: "so-SO", tr: "tr-TR", ku: "ku"
+    };
+    try {
+      return new Intl.DateTimeFormat(localeMap[lang] || "nb-NO", {
+        timeZone: "Europe/Oslo", weekday: "short", day: "numeric", month: "short", year: "numeric"
+      }).format(dateObj);
+    } catch {
+      return dateObj.toLocaleDateString();
+    }
   }
 
-  const pointerChar = t.dir === "rtl" ? "◀" : "▶";
-  const badgeLabel = t.nextBadge || "Neste";
-  const countdownStr = formatCountdown(diffSec);
+  function timeToSecs(hhmm) {
+    const [h, m] = String(hhmm || "00:00").split(":").map(Number);
+    return (h * 3600) + (m * 60);
+  }
 
-  list.innerHTML = HARSTAD_PRAYERS.map((p, i) => {
-    const isNext = i === nextIdx;
+  function formatCountdown(diffSec) {
+    if (diffSec < 0) diffSec += 86400;
+    const h = Math.floor(diffSec / 3600);
+    const m = Math.floor((diffSec % 3600) / 60);
+    const s = diffSec % 60;
+    return `-${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function renderClockAndPrayers() {
+    const p = getHarstadNowParts();
+    const clockEl = document.getElementById("live-digital-clock");
+    if (clockEl) {
+      clockEl.textContent = `${String(p.hour).padStart(2, "0")}:${String(p.minute).padStart(2, "0")}:${String(p.second).padStart(2, "0")}`;
+    }
+
+    const dateEl = document.getElementById("prayer-date-display");
+    if (dateEl) {
+      dateEl.textContent = formatLocalizedDate(p.now, currentLang);
+    }
+
+    if (!window.TawkitEngine) return;
+    const todayTimes = window.TawkitEngine.computeDay(p.year, p.month, p.day);
+    const offsets = window.TawkitEngine.getIqamahOffsets();
+
+    // Update Sunrise & Sunset accurately from live solar data or calibrated Tawkit schedule (never blank "—")
+    const srEl = document.getElementById("sun-sunrise");
+    const ssEl = document.getElementById("sun-sunset");
+    if (srEl) srEl.textContent = liveWeather.sunrise || todayTimes.sunrise || "06:20";
+    if (ssEl) ssEl.textContent = liveWeather.sunset || todayTimes.maghrib || "17:18";
+
+    const nowSecs = p.hour * 3600 + p.minute * 60 + p.second;
+    const prayers = [
+      { key: "fajr", time: todayTimes.fajr, iq: offsets.fajr },
+      { key: "dhuhr", time: todayTimes.dhuhr, iq: offsets.dhuhr },
+      { key: "asr", time: todayTimes.asr, iq: offsets.asr },
+      { key: "maghrib", time: todayTimes.maghrib, iq: offsets.maghrib },
+      { key: "isha", time: todayTimes.isha, iq: offsets.isha }
+    ];
+
+    let nextKey = "fajr";
+    let nextDiff = null;
+    for (const pr of prayers) {
+      const diff = timeToSecs(pr.time) - nowSecs;
+      if (diff > 0) {
+        nextKey = pr.key;
+        nextDiff = diff;
+        break;
+      }
+    }
+    if (nextDiff === null) {
+      // Next prayer is tomorrow's Fajr
+      const tmr = new Date(p.now.getTime() + 86400000);
+      const tmrTimes = window.TawkitEngine.computeDay(tmr.getFullYear(), tmr.getMonth() + 1, tmr.getDate());
+      nextKey = "fajr";
+      nextDiff = (86400 - nowSecs) + timeToSecs(tmrTimes.fajr);
+      prayers[0].nextDisplayTime = tmrTimes.fajr;
+    }
+
+    const listEl = document.getElementById("prayer-times-list");
+    if (!listEl) return;
+
+    const jumuahTime = (S.get().settings && S.get().settings.jumuahTime) || "12:30";
+    const rowsHtml = prayers.map(pr => {
+      const isNext = pr.key === nextKey;
+      const iqTime = window.TawkitEngine.addMinutes(pr.time, pr.iq);
+      return `
+        <div class="prayer-row ${isNext ? "next-prayer" : ""}">
+          <div class="prayer-name-wrap">
+            ${isNext ? "▶" : ""}
+            <span>${U.escapeHtml(U.tMain(pr.key))}</span>
+            ${isNext ? `<span class="next-badge">${U.escapeHtml(U.tMain("nextLabel"))}</span>` : ""}
+          </div>
+          <div class="prayer-time-wrap">
+            ${isNext ? `<span class="prayer-countdown">${formatCountdown(nextDiff)}</span>` : `<span class="prayer-iqamah-note">+${pr.iq}m (${iqTime})</span>`}
+            <span class="prayer-time-val">${U.escapeHtml(pr.time)}</span>
+          </div>
+        </div>`;
+    }).join("") + `
+      <div class="prayer-row">
+        <div class="prayer-name-wrap">🕌 <span>${U.escapeHtml(U.tMain("jumuah"))}</span></div>
+        <div class="prayer-time-wrap"><span class="prayer-time-val">${U.escapeHtml(jumuahTime)}</span></div>
+      </div>`;
+
+    listEl.innerHTML = rowsHtml;
+  }
+
+  // =========================================================================
+  // 5. LIVE WEATHER FOR HARSTAD (MET Norway / Yr.no + Open-Meteo Fallback)
+  // =========================================================================
+  function mapWeatherSymbol(code, isMetSymbol) {
+    if (isMetSymbol) {
+      const s = String(code || "").toLowerCase();
+      if (s.includes("thunder")) return { icon: "⛈️", key: "wxThunder" };
+      if (s.includes("sleet")) return { icon: "🌨️", key: "wxSleet" };
+      if (s.includes("snow")) return { icon: "❄️", key: "wxSnow" };
+      if (s.includes("rain") || s.includes("drizzle")) return { icon: "🌧️", key: "wxRain" };
+      if (s.includes("fog")) return { icon: "🌫️", key: "wxFog" };
+      if (s.includes("partlycloudy") || s.includes("fair")) return { icon: "⛅", key: "wxPartly" };
+      if (s.includes("cloudy")) return { icon: "☁️", key: "wxCloudy" };
+      return { icon: "☀️", key: "wxClear" };
+    }
+    // WMO Weather interpretation codes (Open-Meteo MET Norway model)
+    const c = Number(code);
+    if (c === 0) return { icon: "☀️", key: "wxClear" };
+    if (c === 1 || c === 2) return { icon: "⛅", key: "wxPartly" };
+    if (c === 3) return { icon: "☁️", key: "wxCloudy" };
+    if (c === 45 || c === 48) return { icon: "🌫️", key: "wxFog" };
+    if ((c >= 51 && c <= 65) || (c >= 80 && c <= 82)) return { icon: "🌧️", key: "wxRain" };
+    if (c === 66 || c === 67) return { icon: "🌨️", key: "wxSleet" };
+    if ((c >= 71 && c <= 77) || c === 85 || c === 86) return { icon: "❄️", key: "wxSnow" };
+    if (c >= 95) return { icon: "⛈️", key: "wxThunder" };
+    return { icon: "⛅", key: "wxPartly" };
+  }
+
+  function renderWeatherUI() {
+    const tempEl = document.getElementById("weather-temp");
+    const statusEl = document.getElementById("weather-status-display");
+    if (tempEl) {
+      tempEl.textContent = liveWeather.temp !== null ? `${Math.round(liveWeather.temp)}°C` : "-1°C";
+    }
+    if (statusEl) {
+      const info = mapWeatherSymbol(liveWeather.code, liveWeather.isMet);
+      statusEl.innerHTML = `${info.icon} <span id="weather-desc-text">${U.escapeHtml(U.tMain(info.key))}</span>`;
+    }
+  }
+
+  async function fetchLiveWeather() {
+    // Primary: Open-Meteo using MET Norway Nordic model (identical source to Yr.no, CORS-friendly)
+    try {
+      const omUrl = "https://api.open-meteo.com/v1/forecast?latitude=68.7983&longitude=16.5416&current=temperature_2m,weather_code&daily=sunrise,sunset&timezone=Europe%2FOslo&models=metno_seamless";
+      const r = await fetch(omUrl);
+      if (r.ok) {
+        const d = await r.json();
+        if (d && d.current) {
+          liveWeather.temp = d.current.temperature_2m;
+          liveWeather.code = d.current.weather_code;
+          liveWeather.isMet = false;
+          liveWeather.loaded = true;
+          if (d.daily && d.daily.sunrise && d.daily.sunrise[0] && d.daily.sunrise[0].includes("T")) {
+            const sr = d.daily.sunrise[0].split("T")[1].slice(0, 5);
+            const ss = d.daily.sunset[0].split("T")[1].slice(0, 5);
+            // During Polar Night Open-Meteo may return identical/empty times; only override if distinct valid daylight
+            if (sr && ss && sr !== ss) {
+              liveWeather.sunrise = sr;
+              liveWeather.sunset = ss;
+            }
+          }
+          renderWeatherUI();
+          renderClockAndPrayers();
+          return;
+        }
+      }
+    } catch {}
+
+    // Secondary: Direct MET Norway Locationforecast API (Yr.no backend)
+    try {
+      const metUrl = "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=68.7983&lon=16.5416";
+      const r2 = await fetch(metUrl);
+      if (r2.ok) {
+        const j = await r2.json();
+        const ts = j.properties.timeseries[0];
+        liveWeather.temp = ts.data.instant.details.air_temperature;
+        liveWeather.code = (ts.data.next_1_hours && ts.data.next_1_hours.summary.symbol_code) || "partlycloudy_day";
+        liveWeather.isMet = true;
+        liveWeather.loaded = true;
+        renderWeatherUI();
+      }
+    } catch {
+      renderWeatherUI();
+    }
+  }
+
+  // =========================================================================
+  // 6. LIVE NOK EXCHANGE RATES (USD & EUR)
+  // =========================================================================
+  async function fetchExchangeRates() {
+    const usdEl = document.getElementById("fx-usd");
+    const eurEl = document.getElementById("fx-eur");
+    try {
+      const r = await fetch("https://api.frankfurter.app/latest?from=NOK&to=USD,EUR");
+      if (r.ok) {
+        const j = await r.json();
+        if (j && j.rates && j.rates.USD && j.rates.EUR) {
+          liveFx.usd = (1 / j.rates.USD).toFixed(2);
+          liveFx.eur = (1 / j.rates.EUR).toFixed(2);
+        }
+      }
+    } catch {
+      try {
+        const r2 = await fetch("https://open.er-api.com/v6/latest/NOK");
+        if (r2.ok) {
+          const j2 = await r2.json();
+          if (j2 && j2.rates && j2.rates.USD && j2.rates.EUR) {
+            liveFx.usd = (1 / j2.rates.USD).toFixed(2);
+            liveFx.eur = (1 / j2.rates.EUR).toFixed(2);
+          }
+        }
+      } catch {}
+    }
+    if (usdEl) usdEl.textContent = liveFx.usd ? `${liveFx.usd} kr` : "10.95 kr";
+    if (eurEl) eurEl.textContent = liveFx.eur ? `${liveFx.eur} kr` : "11.65 kr";
+  }
+
+  // =========================================================================
+  // 7. HERO CAROUSEL (Auto-advances every 40s, max 6 activities) & WISDOM BOX
+  // =========================================================================
+  function getCategoryLabel(catKey) {
+    const cats = (S.get().settings && S.get().settings.newsCategories) || [];
+    const found = cats.find(c => c.key === catKey);
+    if (found) return U.pickLang(found.labels, currentLang);
+    return catKey;
+  }
+
+  function renderHeroCarousel() {
+    const slidesWrap = document.getElementById("hero-carousel-slides");
+    const dotsWrap = document.getElementById("carousel-dots");
+    if (!slidesWrap || !dotsWrap) return;
+
+    const store = S.get();
+    const maxSlides = (store.settings && store.settings.maxHeroSlides) || 6;
+    const slides = (store.news || []).slice(0, maxSlides);
+    if (!slides.length) return;
+    if (heroSlideIdx >= slides.length) heroSlideIdx = 0;
+
+    slidesWrap.innerHTML = slides.map((item, idx) => `
+      <div class="carousel-slide ${idx === heroSlideIdx ? "active" : ""}" data-slide-idx="${idx}">
+        <img src="${item.image || "images/mosque-exterior.jpg"}" alt="${U.escapeHtml(U.pickLang(item.title, currentLang))}" />
+        <img src="images/logo.png" class="img-watermark" alt="" />
+        <div class="carousel-overlay">
+          <span class="carousel-cat-pill">${U.escapeHtml(getCategoryLabel(item.category))}</span>
+          <h2 class="carousel-title">${U.escapeHtml(U.pickLang(item.title, currentLang))}</h2>
+          <p class="carousel-excerpt">${U.escapeHtml(U.pickLang(item.excerpt, currentLang))}</p>
+          <div class="carousel-controls">
+            <button type="button" class="carousel-btn-read" data-open-article="${item.id}">${U.escapeHtml(U.tMain("readMore"))} →</button>
+            <span style="font-size:0.78rem;opacity:0.85;">${U.escapeHtml(item.date)}</span>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    dotsWrap.innerHTML = slides.map((_, idx) => `
+      <button type="button" class="carousel-dot ${idx === heroSlideIdx ? "active" : ""}" data-dot-idx="${idx}" aria-label="Slide ${idx + 1}"></button>
+    `).join("");
+
+    startHeroTimer(slides.length);
+  }
+
+  function goToHeroSlide(idx) {
+    const slides = document.querySelectorAll("#hero-carousel-slides .carousel-slide");
+    const dots = document.querySelectorAll("#carousel-dots .carousel-dot");
+    if (!slides.length) return;
+    heroSlideIdx = ((idx % slides.length) + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle("active", i === heroSlideIdx));
+    dots.forEach((d, i) => d.classList.toggle("active", i === heroSlideIdx));
+  }
+
+  function startHeroTimer(count) {
+    if (heroTimer) clearInterval(heroTimer);
+    if (count <= 1) return;
+    const sec = (S.get().settings && S.get().settings.carouselIntervalSec) || 40;
+    heroTimer = setInterval(() => goToHeroSlide(heroSlideIdx + 1), sec * 1000);
+  }
+
+  function renderWisdomCard() {
+    const items = window.NKS_WISDOM_ITEMS || [];
+    if (!items.length) return;
+    const w = items[wisdomIndex % items.length];
+    const elAr = document.getElementById("wisdom-arabic");
+    const elTxt = document.getElementById("wisdom-text");
+    const elRef = document.getElementById("wisdom-ref");
+    const elSea = document.getElementById("wisdom-season");
+    if (elAr) elAr.textContent = w.arabic;
+    if (elTxt) elTxt.textContent = U.pickLang(w.text, currentLang);
+    if (elRef) elRef.textContent = U.pickLang(w.ref, currentLang);
+    if (elSea) elSea.textContent = U.pickLang(w.season, currentLang);
+  }
+
+  // =========================================================================
+  // 8. HOME LATEST NEWS (FIXED 6 SLOTS) + FULL ARCHIVE + EDITORIAL DETAIL & PRINT
+  // =========================================================================
+  function buildNewsCardHtml(item) {
+    const pdfBadge = item.pdfUrl ? `<span style="font-size:0.75rem;color:var(--andalus-royal);font-weight:800;">📄 PDF</span>` : "";
     return `
-      <li class="prayer-row ${isNext ? "next-prayer" : ""}">
-        <span class="prayer-name-wrap">
-          ${isNext ? `<span class="prayer-pointer" aria-hidden="true">${pointerChar}</span>` : ""}
-          <span>${t[p.key] || p.key}</span>
-          ${isNext ? `<span class="next-badge">${badgeLabel}</span>` : ""}
-        </span>
-        <span>
-          ${isNext ? `<span class="next-countdown">-${countdownStr}</span>` : ""}
-          <strong>${p.time}</strong>
-        </span>
-      </li>
+      <article class="news-card">
+        <div class="news-thumb-wrap">
+          <img src="${item.image || "images/mosque-exterior.jpg"}" class="news-thumb" alt="${U.escapeHtml(U.pickLang(item.title, currentLang))}" />
+          <img src="images/logo.png" class="img-watermark" alt="" />
+          <span class="news-cat-tag">${U.escapeHtml(getCategoryLabel(item.category))}</span>
+        </div>
+        <div class="news-body">
+          <div class="news-meta">
+            <span>📅 ${U.escapeHtml(item.date)}</span>
+            ${pdfBadge}
+          </div>
+          <h3 class="news-card-title">${U.escapeHtml(U.pickLang(item.title, currentLang))}</h3>
+          <p class="news-card-excerpt">${U.escapeHtml(U.pickLang(item.excerpt, currentLang))}</p>
+          <div class="news-card-actions">
+            <button type="button" class="btn btn-outline btn-sm" data-open-article="${item.id}">${U.escapeHtml(U.tMain("readMore"))}</button>
+            <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:var(--andalus-deep);" data-print-article-id="${item.id}" title="${U.escapeHtml(U.tMain("printArticle"))}">🖨️</button>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function renderHomeNews() {
+    const filtersEl = document.getElementById("home-news-filters");
+    const gridEl = document.getElementById("home-news-grid");
+    if (!filtersEl || !gridEl) return;
+
+    const store = S.get();
+    const cats = store.settings.newsCategories || [];
+    filtersEl.innerHTML =
+      `<button type="button" class="filter-pill ${homeNewsCat === "all" ? "active" : ""}" data-home-cat="all">${U.escapeHtml(U.tMain("catAll"))}</button>` +
+      cats.map(c => `<button type="button" class="filter-pill ${homeNewsCat === c.key ? "active" : ""}" data-home-cat="${c.key}">${U.escapeHtml(U.pickLang(c.labels, currentLang))}</button>`).join("");
+
+    const filtered = (store.news || []).filter(n => homeNewsCat === "all" || n.category === homeNewsCat);
+    // Strict cap of 6 news cards on Homepage for smooth browsing
+    const capped = filtered.slice(0, (store.settings && store.settings.maxHomeNews) || 6);
+    gridEl.innerHTML = capped.map(buildNewsCardHtml).join("");
+  }
+
+  function renderArchiveNews() {
+    const filtersEl = document.getElementById("archive-news-filters");
+    const gridEl = document.getElementById("archive-news-grid");
+    if (!filtersEl || !gridEl) return;
+
+    const store = S.get();
+    const cats = store.settings.newsCategories || [];
+    filtersEl.innerHTML =
+      `<button type="button" class="filter-pill ${archiveNewsCat === "all" ? "active" : ""}" data-arch-cat="all">${U.escapeHtml(U.tMain("catAll"))}</button>` +
+      cats.map(c => `<button type="button" class="filter-pill ${archiveNewsCat === c.key ? "active" : ""}" data-arch-cat="${c.key}">${U.escapeHtml(U.pickLang(c.labels, currentLang))}</button>`).join("");
+
+    const q = archiveQuery.trim().toLowerCase();
+    const filtered = (store.news || []).filter(n => {
+      if (archiveNewsCat !== "all" && n.category !== archiveNewsCat) return false;
+      if (!q) return true;
+      const text = `${U.pickLang(n.title, currentLang)} ${U.pickLang(n.excerpt, currentLang)} ${U.pickLang(n.body, currentLang)}`.toLowerCase();
+      return text.includes(q);
+    });
+    gridEl.innerHTML = filtered.map(buildNewsCardHtml).join("");
+  }
+
+  function renderArticleBodyWithInlineImages(item) {
+    const rawBody = U.pickLang(item.body, currentLang) || U.pickLang(item.excerpt, currentLang);
+    const inlines = item.inlineImages || [];
+    const usedIdx = new Set();
+
+    const paragraphs = rawBody.split(/\n+/).map(p => p.trim()).filter(Boolean);
+    const blocks = paragraphs.map(p => {
+      const m = p.match(/^\[IMG(\d+)\]$/i);
+      if (m) {
+        const idx = parseInt(m[1], 10) - 1;
+        if (inlines[idx]) {
+          usedIdx.add(idx);
+          return `<div class="article-inline-img-wrap"><img src="${inlines[idx]}" class="inline-photo" alt="" /><img src="images/logo.png" class="img-watermark" alt="" /></div>`;
+        }
+        return "";
+      }
+      return `<p>${U.escapeHtml(p)}</p>`;
+    });
+
+    // Append any extra inline images that were uploaded without explicit [IMGx] tags
+    inlines.forEach((src, idx) => {
+      if (!usedIdx.has(idx)) {
+        blocks.push(`<div class="article-inline-img-wrap"><img src="${src}" class="inline-photo" alt="" /><img src="images/logo.png" class="img-watermark" alt="" /></div>`);
+      }
+    });
+
+    return blocks.join("");
+  }
+
+  function openArticleDetail(id) {
+    const item = (S.get().news || []).find(n => n.id === id);
+    if (!item) return;
+    activeArticleId = id;
+    const titleEl = document.getElementById("article-modal-title");
+    const bodyEl = document.getElementById("article-modal-body");
+    if (titleEl) titleEl.textContent = U.pickLang(item.title, currentLang);
+
+    const pdfBlock = item.pdfUrl ? `
+      <div style="margin-top:16px;padding:12px;border:1px solid var(--border);border-radius:10px;background:#f4f8fc;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <span>📄 <strong>${U.escapeHtml(item.pdfName || "Attachment.pdf")}</strong></span>
+        <div style="display:flex;gap:8px;">
+          <a href="${item.pdfUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">${U.escapeHtml(U.tMain("downloadPdf"))}</a>
+          <a href="${item.pdfUrl}" download="${U.escapeHtml(item.pdfName || "document.pdf")}" class="btn btn-primary btn-sm">⬇️ PDF</a>
+        </div>
+      </div>` : "";
+
+    if (bodyEl) {
+      bodyEl.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:0.85rem;color:var(--ink-muted);">
+          <span class="board-role-badge">${U.escapeHtml(getCategoryLabel(item.category))}</span>
+          <span>📅 ${U.escapeHtml(item.date)}</span>
+        </div>
+        <div class="article-inline-img-wrap" style="margin-top:0;">
+          <img src="${item.image || "images/mosque-exterior.jpg"}" class="inline-photo" alt="" />
+          <img src="images/logo.png" class="img-watermark" alt="" />
+        </div>
+        <div class="article-content-block">${renderArticleBodyWithInlineImages(item)}</div>
+        ${pdfBlock}
+      `;
+    }
+    const modal = document.getElementById("modal-article");
+    if (modal) modal.classList.add("open");
+  }
+
+  function printArticleById(id) {
+    const item = (S.get().news || []).find(n => n.id === id);
+    const pr = document.getElementById("print-root");
+    if (!item || !pr) return;
+    const isRtl = document.documentElement.dir === "rtl";
+    pr.innerHTML = `
+      <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,sans-serif;padding:4mm;">
+        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <img src="images/logo.png" style="width:54px;height:54px;border-radius:8px;" />
+            <div>
+              <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(U.tMain("footerOrgName"))}</div>
+              <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
+            </div>
+          </div>
+          <div style="font-size:9pt;text-align:end;">
+            <div><strong>${U.escapeHtml(getCategoryLabel(item.category))}</strong></div>
+            <div>${U.escapeHtml(item.date)}</div>
+          </div>
+        </div>
+        <h1 style="font-size:16pt;margin:0 0 10px;">${U.escapeHtml(U.pickLang(item.title, currentLang))}</h1>
+        <img src="${item.image || "images/mosque-exterior.jpg"}" style="width:100%;max-height:260px;object-fit:cover;border-radius:8px;margin-bottom:12px;" />
+        <div style="font-size:10.5pt;line-height:1.7;">${renderArticleBodyWithInlineImages(item)}</div>
+      </div>`;
+    window.print();
+  }
+
+  // =========================================================================
+  // 9. SINGLE-PAGE A4 MONTHLY PRAYER TIMETABLE (With Logo & Month Info)
+  // =========================================================================
+  function renderMonthlyPlanModal() {
+    const picker = document.getElementById("monthly-plan-picker");
+    const body = document.getElementById("monthly-plan-body");
+    if (!picker || !body || !window.TawkitEngine) return;
+
+    if (!picker.value) {
+      const p = getHarstadNowParts();
+      picker.value = `${p.year}-${String(p.month).padStart(2, "0")}`;
+    }
+
+    const [yStr, mStr] = picker.value.split("-");
+    const year = parseInt(yStr, 10);
+    const month = parseInt(mStr, 10);
+    const daysInMonth = new Date(year, month, 0).getDate();
+    const jumuahTime = (S.get().settings && S.get().settings.jumuahTime) || "12:30";
+
+    const rows = [];
+    for (let d = 1; d <= daysInMonth; d++) {
+      const t = window.TawkitEngine.computeDay(year, month, d);
+      const dt = new Date(year, month - 1, d);
+      const isFri = dt.getDay() === 5;
+      rows.push(`
+        <tr style="${isFri ? "font-weight:800;background:#fdf6e7;" : ""}">
+          <td>${String(d).padStart(2, "0")}.${String(month).padStart(2, "0")}</td>
+          <td>${U.escapeHtml(t.fajr)}</td>
+          <td>${U.escapeHtml(t.sunrise)}</td>
+          <td>${U.escapeHtml(t.dhuhr)}</td>
+          <td>${U.escapeHtml(t.asr)}</td>
+          <td>${U.escapeHtml(t.maghrib)}</td>
+          <td>${U.escapeHtml(t.isha)}</td>
+        </tr>`);
+    }
+
+    const monthTitle = new Intl.DateTimeFormat(currentLang === "ar" ? "ar-EG" : (currentLang === "en" ? "en-GB" : "nb-NO"), {
+      month: "long", year: "numeric"
+    }).format(new Date(year, month - 1, 1));
+
+    const tableHtml = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="images/logo.png" style="width:50px;height:50px;border-radius:8px;object-fit:cover;" />
+          <div>
+            <h4 style="margin:0;font-size:1.05rem;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
+            <div style="font-size:0.8rem;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
+          </div>
+        </div>
+        <div style="font-size:0.78rem;color:#444;">${U.escapeHtml(U.tMain("sourceTawkit"))}</div>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table print-prayer-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>${U.escapeHtml(U.tMain("fajr"))}</th>
+              <th>${U.escapeHtml(U.tMain("sunriseLabel"))}</th>
+              <th>${U.escapeHtml(U.tMain("dhuhr"))}</th>
+              <th>${U.escapeHtml(U.tMain("asr"))}</th>
+              <th>${U.escapeHtml(U.tMain("maghrib"))}</th>
+              <th>${U.escapeHtml(U.tMain("isha"))}</th>
+            </tr>
+          </thead>
+          <tbody>${rows.join("")}</tbody>
+        </table>
+      </div>`;
+
+    body.innerHTML = tableHtml;
+    body.dataset.printHtml = tableHtml;
+  }
+
+  // =========================================================================
+  // 10. QURAN SCHOOL + KNIGHT OF THE MONTH, MOSQUE & QIBLA, GALLERY, BOARD, BYLAWS
+  // =========================================================================
+  function renderQuranSchoolModal() {
+    const body = document.getElementById("quran-school-body");
+    if (!body) return;
+    const qs = S.get().quranSchool || {};
+    const kn = qs.knight || {};
+    const qNews = (S.get().news || []).filter(n => n.category === "quran");
+
+    const archiveHtml = (qs.knightArchive || []).length ? `
+      <h4 style="margin:16px 0 8px;color:var(--andalus-deep);">🏅 ${U.escapeHtml(U.tMain("knightArchive"))}</h4>
+      <div class="board-grid">
+        ${qs.knightArchive.map(a => `
+          <div class="board-card">
+            <span class="board-role-badge">${U.escapeHtml(U.pickLang(a.month, currentLang))}</span>
+            <h4>⭐ ${U.escapeHtml(a.name)}</h4>
+            <p class="board-bio">${U.escapeHtml(U.pickLang(a.message, currentLang))}</p>
+          </div>
+        `).join("")}
+      </div>` : "";
+
+    body.innerHTML = `
+      <div class="knight-banner">
+        <img src="${kn.photo || "images/activity-school.jpg"}" class="knight-photo" alt="${U.escapeHtml(kn.name || "")}" />
+        <div class="knight-info">
+          <span class="knight-badge">🏆 ${U.escapeHtml(U.tMain("knightTitle"))} — ${U.escapeHtml(U.pickLang(kn.month, currentLang))}</span>
+          <h4>🌟 ${U.escapeHtml(kn.name || "—")}</h4>
+          <p style="margin:0 0 6px;font-size:0.9rem;color:var(--ink);">${U.escapeHtml(U.pickLang(kn.message, currentLang))}</p>
+          <small style="color:var(--ink-muted);">${U.escapeHtml(U.tMain("knightSubtitle"))}</small>
+        </div>
+      </div>
+
+      <div class="alert-box alert-info">🕒 <strong>${U.escapeHtml(U.pickLang(qs.schedule, currentLang))}</strong></div>
+      <p style="font-size:0.95rem;line-height:1.75;">${U.escapeHtml(U.pickLang(qs.description, currentLang))}</p>
+
+      ${archiveHtml}
+
+      ${qNews.length ? `<h4 style="margin:20px 0 10px;color:var(--andalus-deep);">📖 ${U.escapeHtml(U.tMain("catQuran"))}</h4><div class="news-grid">${qNews.map(buildNewsCardHtml).join("")}</div>` : ""}
     `;
-  }).join("");
-}
+  }
 
-// Live Harstad Weather & Sunrise/Sunset (MET Norway API)
-async function fetchHarstadWeatherAndSun() {
-  const tempEl = document.getElementById("harstadTemp");
-  const srEl = document.getElementById("harstadSunrise");
-  const ssEl = document.getElementById("harstadSunset");
+  function renderMosqueModal() {
+    const body = document.getElementById("mosque-modal-body");
+    if (!body) return;
+    const sp = (S.get().staticPages && S.get().staticPages.mosque) || {};
+    body.innerHTML = `
+      <div class="form-grid-2" style="align-items:center;margin-bottom:16px;">
+        <div>${U.pickLang(sp, currentLang)}</div>
+        <div style="background:#f4f8fc;border:1.5px solid var(--gold);border-radius:14px;padding:16px;text-align:center;">
+          <h4 style="margin:0 0 8px;color:var(--andalus-deep);">🧭 ${U.escapeHtml(U.tMain("qiblaTitle"))}</h4>
+          <svg viewBox="0 0 140 140" width="120" height="120" style="margin:0 auto 8px;display:block;">
+            <circle cx="70" cy="70" r="62" fill="#0b2239" stroke="#c99738" stroke-width="3"/>
+            <text x="70" y="22" fill="#e3b963" font-size="11" font-weight="800" text-anchor="middle">N</text>
+            <text x="70" y="126" fill="#fff" font-size="10" text-anchor="middle">S</text>
+            <text x="122" y="74" fill="#fff" font-size="10" text-anchor="middle">E</text>
+            <text x="18" y="74" fill="#fff" font-size="10" text-anchor="middle">W</text>
+            <g transform="rotate(146 70 70)">
+              <polygon points="70,22 77,70 63,70" fill="#c99738"/>
+              <polygon points="70,114 75,70 65,70" fill="#4b6b8a"/>
+            </g>
+            <circle cx="70" cy="70" r="5" fill="#fff"/>
+          </svg>
+          <p style="margin:0;font-size:0.84rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("qiblaDesc"))}</p>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-card"><div class="gallery-media-wrap"><img src="images/mosque-exterior.jpg" alt="" /></div></div>
+        <div class="gallery-card"><div class="gallery-media-wrap"><img src="images/mosque-hall-1.jpg" alt="" /></div></div>
+        <div class="gallery-card"><div class="gallery-media-wrap"><img src="images/mosque-hall-2.jpg" alt="" /></div></div>
+      </div>
+      <div style="margin-top:14px;text-align:center;">
+        <a href="https://maps.google.com/?q=Strandgata+19,+9405+Harstad,+Norway" target="_blank" rel="noopener" class="btn btn-primary">📍 Strandgata 19, 9405 Harstad (Google Maps)</a>
+      </div>
+    `;
+  }
 
-  try {
-    const res = await fetch("https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=68.7983&lon=16.5416");
-    if (res.ok) {
-      const data = await res.json();
-      const temp = data.properties.timeseries[0].data.instant.details.air_temperature;
-      if (tempEl) tempEl.textContent = `${Math.round(temp)}°C`;
+  function renderGalleryModal() {
+    const filtersEl = document.getElementById("gallery-cat-filters");
+    const gridEl = document.getElementById("gallery-content-grid");
+    if (!filtersEl || !gridEl) return;
+
+    document.querySelectorAll("#gallery-mode-tabs .admin-tab-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.galMode === galleryMode);
+    });
+
+    const cats = [
+      ["all", U.tMain("galAll")], ["eid", U.tMain("galEid")], ["ramadan", U.tMain("galRamadan")],
+      ["quran", U.tMain("galQuran")], ["women", U.tMain("galWomen")],
+      ["general", U.tMain("galGeneral")], ["social", U.tMain("galSocial")]
+    ];
+    filtersEl.innerHTML = cats.map(([k, lbl]) =>
+      `<button type="button" class="filter-pill ${galleryCat === k ? "active" : ""}" data-gal-cat="${k}">${U.escapeHtml(lbl)}</button>`
+    ).join("");
+
+    const gal = S.get().gallery || { photos: [], videos: [] };
+    if (galleryMode === "photos") {
+      const items = (gal.photos || []).filter(p => galleryCat === "all" || p.category === galleryCat);
+      gridEl.innerHTML = items.map(p => `
+        <div class="gallery-card">
+          <div class="gallery-media-wrap">
+            <img src="${p.src}" alt="${U.escapeHtml(U.pickLang(p.caption, currentLang))}" />
+            <img src="images/logo.png" class="img-watermark" alt="" />
+          </div>
+          <div class="gallery-caption">${U.escapeHtml(U.pickLang(p.caption, currentLang))}</div>
+        </div>
+      `).join("");
+    } else {
+      const vids = (gal.videos || []).filter(v => galleryCat === "all" || v.category === galleryCat);
+      gridEl.innerHTML = vids.map(v => {
+        const isMp4 = /\.mp4(\?|$)/i.test(v.url || "");
+        const media = isMp4
+          ? `<video src="${U.escapeHtml(v.url)}" controls></video>`
+          : `<iframe src="${U.escapeHtml(v.url)}" allowfullscreen loading="lazy"></iframe>`;
+        return `
+          <div class="gallery-card">
+            <div class="gallery-media-wrap">${media}</div>
+            <div class="gallery-caption">${U.escapeHtml(U.pickLang(v.title, currentLang))}</div>
+          </div>`;
+      }).join("");
     }
-  } catch { if (tempEl) tempEl.textContent = "-1°C"; }
-
-  try {
-    const today = new Date().toISOString().split("T")[0];
-    const sRes = await fetch(`https://api.met.no/weatherapi/sunrise/3.0/sun?lat=68.7983&lon=16.5416&date=${today}&offset=+01:00`);
-    if (sRes.ok) {
-      const sData = await sRes.json();
-      const rise = sData.properties.sunrise?.time;
-      const set = sData.properties.sunset?.time;
-      if (srEl) srEl.textContent = rise ? rise.slice(11, 16) : "—";
-      if (ssEl) ssEl.textContent = set ? set.slice(11, 16) : "—";
-    }
-  } catch {
-    if (srEl) srEl.textContent = "10:15";
-    if (ssEl) ssEl.textContent = "13:30";
   }
-}
 
-// Modal Management (Sub-pages)
-function openModal(id) {
-  document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
-  const el = document.getElementById(id);
-  if (el) {
-    el.classList.add("open");
-    document.body.style.overflow = "hidden";
+  function renderBoardModal() {
+    const grid = document.getElementById("board-members-grid");
+    if (!grid) return;
+    const list = S.get().board || [];
+    grid.innerHTML = list.map(m => `
+      <article class="board-card">
+        <span class="board-role-badge">${U.escapeHtml(U.pickLang(m.roleBadge, currentLang))}</span>
+        <h4>${U.escapeHtml(U.pickLang(m.name, currentLang))}</h4>
+        <div class="board-contact">
+          <span>${U.escapeHtml(U.tMain("boardContactLbl"))}</span>
+          <a href="mailto:${U.escapeHtml(m.email)}">${U.escapeHtml(m.email)}</a>
+          ${m.phone && !m.phone.includes("000 00") ? ` • <a href="tel:${U.escapeHtml(m.phone)}">${U.escapeHtml(m.phone)}</a>` : ""}
+        </div>
+        <p class="board-bio">
+          <strong>${U.escapeHtml(U.tMain("boardBioLbl"))}</strong> ${U.escapeHtml(U.pickLang(m.bio, currentLang))}
+        </p>
+      </article>
+    `).join("");
   }
-  const nav = document.getElementById("mainNav");
-  if (nav) nav.classList.remove("open");
-}
 
-function closeModal(id) {
-  const el = document.getElementById(id);
-  if (el) el.classList.remove("open");
-  document.body.style.overflow = "";
-}
-
-// Close modal on backdrop click or Escape
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape") {
-    document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
-    document.body.style.overflow = "";
+  function renderAboutModal() {
+    const body = document.getElementById("about-modal-body");
+    if (!body) return;
+    const sp = (S.get().staticPages && S.get().staticPages.about) || {};
+    body.innerHTML = `
+      <div style="text-align:center;margin-bottom:14px;">
+        <img src="images/logo.png" alt="Logo" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
+      </div>
+      <div style="font-size:0.95rem;line-height:1.75;">${U.pickLang(sp, currentLang)}</div>
+    `;
   }
-});
 
-// Generic Tab Switcher inside Modals
-function switchTab(containerId, panelId, btn) {
-  const wrap = document.getElementById(containerId);
-  wrap.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  wrap.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-  btn.classList.add("active");
-  document.getElementById(panelId).classList.add("active");
-}
+  function renderBylawsModal() {
+    const filtersEl = document.getElementById("bylaws-cat-filters");
+    const container = document.getElementById("bylaws-content-container");
+    if (!filtersEl || !container || !window.NKS_BYLAWS) return;
 
-// BankID Demo & Membership Forms
-function simulateBankID() {
-  document.getElementById("bankidStatus").innerHTML = `<span style="color:#86EFAC;font-weight:700;">✔ BankID verifisert / تم التحقق (Demo)</span>`;
-  document.getElementById("joinFormWrap").style.opacity = "1";
-  document.getElementById("joinFormWrap").style.pointerEvents = "auto";
-  document.getElementById("leaveFormWrap").style.opacity = "1";
-  document.getElementById("leaveFormWrap").style.pointerEvents = "auto";
-  document.getElementById("joinDate").value = new Date().toISOString().split("T")[0];
-  document.getElementById("leaveDate").value = new Date().toISOString().split("T")[0];
-}
+    const cats = [
+      ["all", U.tMain("bylawsCatAll")],
+      ["identity", U.tMain("bylawsCatIdentity")],
+      ["purpose", U.tMain("bylawsCatPurpose")],
+      ["membership", U.tMain("bylawsCatMembership")],
+      ["rules", U.tMain("bylawsCatRules")],
+      ["assembly", U.tMain("bylawsCatAssembly")],
+      ["board", U.tMain("bylawsCatBoard")],
+      ["finance", U.tMain("bylawsCatFinance")],
+      ["amendments", U.tMain("bylawsCatAmendments")]
+    ];
 
-function addFamilyRow() {
-  const tbody = document.getElementById("familyTableBody");
-  const tr = document.createElement("tr");
-  tr.innerHTML = `
-    <td><input type="text" placeholder="Fornavn" required style="width:100%;padding:0.4rem;"></td>
-    <td><input type="text" placeholder="Etternavn" required style="width:100%;padding:0.4rem;"></td>
-    <td><input type="text" maxlength="11" placeholder="11 siffer" class="fnr-input" required style="width:100%;padding:0.4rem;"></td>
-    <td><button type="button" onclick="this.closest('tr').remove()" style="border:none;background:#FEE2E2;color:#B91C1C;padding:0.3rem 0.55rem;border-radius:6px;cursor:pointer;">✕</button></td>
-  `;
-  tbody.appendChild(tr);
-}
+    filtersEl.innerHTML = cats.map(([k, lbl]) =>
+      `<button type="button" class="filter-pill ${bylawsCat === k ? "active" : ""}" data-bylaw-cat="${k}">${U.escapeHtml(lbl)}</button>`
+    ).join("") + (currentLang !== "nb" ? `
+      <button type="button" class="filter-pill ${bylawsShowOriginal ? "active" : ""}" id="btn-toggle-bylaws-orig" style="border-color:var(--gold);">
+        🇳🇴 ${U.escapeHtml(U.pickLang(window.NKS_BYLAWS.meta.showOriginalBtn, currentLang))}
+      </button>` : "");
 
-function handleJoinSubmit(e) {
-  e.preventDefault();
-  for (const inp of document.querySelectorAll(".fnr-input")) {
-    if (!/^\d{11}$/.test(inp.value.trim())) {
-      alert("Vennligst oppgi gyldig 11-sifret personnummer / يرجى إدخال رقم شخصي صحيح من 11 خانة.");
-      inp.focus();
+    const activeLang = (bylawsShowOriginal || !window.NKS_BYLAWS.languages[currentLang]) ? "nb" : currentLang;
+    const chapters = window.NKS_BYLAWS.languages[activeLang].filter(ch => bylawsCat === "all" || ch.cat === bylawsCat);
+    const meta = window.NKS_BYLAWS.meta;
+
+    container.innerHTML = `
+      <div class="alert-box alert-info" style="font-size:0.84rem;">
+        <strong>${U.escapeHtml(meta.orgTitle)}</strong> — ${U.escapeHtml(U.pickLang(meta.legalNote, currentLang))}
+      </div>
+      <div dir="${activeLang === "ar" || activeLang === "ur" ? "rtl" : "ltr"}">
+        <p style="text-align:center;font-weight:700;color:var(--andalus-teal);margin-bottom:14px;">${U.escapeHtml(meta.bismillah)}</p>
+        ${chapters.map(ch => `
+          <section class="bylaw-chapter">
+            <h4>${U.escapeHtml(ch.title)}</h4>
+            ${(ch.intro || []).map(p => `<p class="bylaw-clause"><em>${U.escapeHtml(p)}</em></p>`).join("")}
+            ${(ch.clauses || []).map(cl => `
+              <div class="bylaw-clause">
+                <strong>${cl.num}.</strong> ${U.escapeHtml(cl.text)}
+                ${(cl.notes || []).map(nt => `<div style="margin:4px 0 4px 16px;color:var(--ink-muted);">${U.escapeHtml(nt)}</div>`).join("")}
+                ${(cl.sub && cl.sub.length) ? `<ul class="bylaw-sublist">${cl.sub.map(si => `<li>${U.escapeHtml(si)}</li>`).join("")}</ul>` : ""}
+              </div>
+            `).join("")}
+          </section>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // 11. MEMBERSHIP PORTAL — BANKID LOGIN FIRST -> REGISTER (18+ RULE) / WITHDRAW
+  // =========================================================================
+  function renderMembershipModal() {
+    const body = document.getElementById("membership-modal-body");
+    if (!body) return;
+    const s = S.get().settings || {};
+
+    // STEP 1: MUST SIGN IN WITH BANKID FIRST
+    if (!bankIdSession) {
+      body.innerHTML = `
+        <div class="bankid-gate">
+          <div class="bankid-badge">🔐 BankID Norge (OIDC)</div>
+          <h4 style="margin:6px 0 8px;color:var(--andalus-deep);">${U.escapeHtml(U.tMain("bankIdStepTitle"))}</h4>
+          <p style="max-width:600px;margin:0 auto 16px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("bankIdStepDesc"))}</p>
+
+          <form id="bankid-login-form" style="max-width:460px;margin:0 auto;text-align:start;">
+            <div class="form-group">
+              <label for="bid-fnr">${U.escapeHtml(U.tMain("bankIdFnrLabel"))}</label>
+              <input type="text" id="bid-fnr" class="form-control" maxlength="11" placeholder="DDMMYYXXXXX" required />
+            </div>
+            <div class="form-group">
+              <label for="bid-name">${U.escapeHtml(U.tMain("bankIdNameLabel"))}</label>
+              <input type="text" id="bid-name" class="form-control" required />
+            </div>
+            <div id="bid-err" class="alert-box alert-error" style="display:none;"></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">🔐 ${U.escapeHtml(U.tMain("btnBankIdLogin"))}</button>
+          </form>
+
+          <p style="margin:14px 0 0;font-size:0.77rem;color:var(--ink-muted);">
+            ${U.escapeHtml(U.tMain("bankIdProtocolNote"))}<br/>
+            <code>Issuer: ${U.escapeHtml(s.bankIdIssuerUrl || "https://auth.bankid.no")} | Client: ${U.escapeHtml(s.bankIdClientId || "nks-harstad-oidc")}</code>
+          </p>
+        </div>`;
+
+      document.getElementById("bankid-login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fnr = document.getElementById("bid-fnr").value.replace(/\D/g, "");
+        const fullName = document.getElementById("bid-name").value.trim();
+        const parsed = U.parseNorwegianFnr(fnr);
+        const err = document.getElementById("bid-err");
+        if (!parsed.valid) {
+          err.style.display = "block";
+          err.textContent = U.tMain("errFnrInvalid");
+          return;
+        }
+        const parts = fullName.split(/\s+/);
+        bankIdSession = {
+          fnr: parsed.clean,
+          firstName: parts[0] || fullName,
+          lastName: parts.slice(1).join(" ") || "",
+          ageNow: parsed.ageNow
+        };
+        familyChildrenDraft = [];
+        renderMembershipModal();
+      });
       return;
     }
-  }
-  alert("✔ Registrering signert med BankID (Demo)!\nPDF-skjemaet lagres kryptert i medlemsregisteret.");
-  e.target.reset();
-}
 
-function handleLeaveSubmit(e) {
-  e.preventDefault();
-  alert("✔ Utmelding registrert (Demo)!\nUtmeldingsbekreftelse (PDF) sendes automatisk og nummeret fjernes fra SMS-listen.");
-  e.target.reset();
-}
-
-function handleGeneralContact(e) {
-  e.preventDefault();
-  alert("✔ Meldingen er klar for sending til post@norkultursenter.no!");
-  e.target.reset();
-}
-
-function handleAidSubmit(e) {
-  e.preventDefault();
-  const caseNo = Math.floor(1000 + Math.random() * 9000);
-  alert(`🔒 Konfidensiell søknad #${caseNo} mottatt (Demo).\nKun tremannsutvalget har tilgang — ingen data sendes via vanlig e-post.`);
-  e.target.reset();
-}
-
-// Admin Portal: Add Slide (Supports local image file upload OR default mosque image)
-function addSlideFromAdmin(e) {
-  e.preventDefault();
-  const title = document.getElementById("admTitle").value.trim();
-  const summary = document.getElementById("admSummary").value.trim();
-  const fileInput = document.getElementById("admFile");
-
-  const saveSlide = (imgSrc) => {
-    const slides = getSlides();
-    slides.unshift({
-      id: Date.now(),
-      image: imgSrc,
-      badge: { nb: "Nytt", en: "New", ar: "جديد", ur: "نیا" },
-      title: { nb: title, en: title, ar: title, ur: title },
-      summary: { nb: summary, en: summary, ar: summary, ur: summary },
-      actionText: { nb: "Se aktiviteter", en: "View Activities", ar: "تصفح الأنشطة", ur: "سرگرمیاں دیکھیں" },
-      actionType: "scroll",
-      actionTarget: "#newsSection"
-    });
-    localStorage.setItem("nks_slides_v3", JSON.stringify(slides));
-    currentSlide = 0;
-    renderSlides();
-    alert("✔ Nytt bilde/annonse publisert i forsiden!");
-    e.target.reset();
-  };
-
-  if (fileInput.files && fileInput.files[0]) {
-    const reader = new FileReader();
-    reader.onload = ev => saveSlide(ev.target.result);
-    reader.readAsDataURL(fileInput.files[0]);
-  } else {
-    saveSlide("images/mosque-hall-1.jpg");
-  }
-}
-
-// Admin Portal: Add News/Activity Card
-function addNewsFromAdmin(e) {
-  e.preventDefault();
-  const title = document.getElementById("admNewsTitle").value.trim();
-  const summary = document.getElementById("admNewsSummary").value.trim();
-  const cat = document.getElementById("admNewsCat").value;
-  const items = getNews();
-  items.unshift({
-    id: Date.now(),
-    cat,
-    date: new Date().toISOString().split("T")[0],
-    image: "images/mosque-hall-2.jpg",
-    title: { nb: title, en: title, ar: title, ur: title },
-    summary: { nb: summary, en: summary, ar: summary, ur: summary }
-  });
-  localStorage.setItem("nks_news_v3", JSON.stringify(items));
-  renderNews();
-  alert("✔ Nyhet/aktivitet publisert på forsiden!");
-  e.target.reset();
-}
-
-function updateSmsCounter() {
-  const txt = document.getElementById("admSmsText").value;
-  document.getElementById("smsCountInfo").textContent = `${txt.length} tegn (UTF-8 / العربية / اردو støttet)`;
-}
-
-function exportMembersCSV() {
-  const csv = "Fornavn,Etternavn,Mobilnr,Kommune,Sprak,Status\nOla,Nordmann,90000001,Harstad,nb,Aktiv\nAhmad,Ali,90000002,Harstad,ar,Aktiv\nBilal,Khan,90000003,Harstad,ur,Aktiv\n";
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "Nor_Kultursenter_Medlemmer_Demo.csv";
-  a.click();
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  setLanguage(currentLang);
-  startSliderAuto();
-  fetchHarstadWeatherAndSun();
-  setInterval(renderPrayerTimes, 1000);
-  if (window.NkhAuth) window.NkhAuth.init();
-
-  const slider = document.querySelector(".hero-slider");
-  if (slider) {
-    slider.addEventListener("mouseenter", () => clearInterval(slideInterval));
-    slider.addEventListener("mouseleave", startSliderAuto);
-  }
-});
-
-
-// Render Official Bylaws (NKS vedtekter 16.11.26) in active language
-function renderBylaws() {
-  const wrap = document.getElementById("bylawsDynamicContent");
-  if (!wrap || typeof BYLAWS_DATA === "undefined") return;
-  const data = BYLAWS_DATA[currentLang] || BYLAWS_DATA.nb;
-  wrap.innerHTML = `
-    <div class="bylaw-bismillah">${data.bismillah}</div>
-    <div style="margin-bottom:1rem;display:flex;justify-content:flex-end;">
-      <a href="docs/NKS_vedtekter_16.11.26.docx" download class="btn-outline">📄 ${data.downloadLabel}</a>
-    </div>
-    <div class="bylaw-accordion">
-      ${data.sections.map((sec, idx) => `
-        <details class="bylaw-item" ${idx === 0 ? "open" : ""}>
-          <summary>${sec.title}</summary>
-          <ul>
-            ${sec.items.map(it => `<li>${it}</li>`).join("")}
-          </ul>
-        </details>
-      `).join("")}
-    </div>
-  `;
-}
-
-
-// ================= MONTHLY PRAYER TIMES (HARSTAD) - VIEW, PRINT/PDF & CSV =================
-const HARSTAD_MONTHLY_ANCHORS = [
-  // [fajr, sunrise, dhuhr, asr, maghrib, isha] in minutes from midnight (15th of each month, Harstad / Tawkit reference)
-  [370, 615, 728, 795, 865, 1020], // Jan
-  [310, 505, 732, 835, 960, 1085], // Feb
-  [245, 385, 725, 895, 1075, 1190], // Mar
-  [215, 305, 775, 1015, 1255, 1345], // Apr (DST)
-  [165, 195, 770, 1065, 1365, 1410], // May (Midnight sun approach)
-  [140, 165, 775, 1085, 1390, 1425], // Jun (Midnight sun - Aqraab/Tawkit estimation)
-  [155, 185, 780, 1075, 1375, 1415], // Jul
-  [205, 290, 778, 1025, 1270, 1350], // Aug
-  [275, 405, 768, 955, 1145, 1245], // Sep
-  [335, 515, 755, 880, 1015, 1130], // Oct
-  [355, 585, 718, 790, 875, 1025], // Nov (Standard time)
-  [375, 620, 722, 798, 880, 1030]  // Dec
-];
-
-function minsToHHMM(totalMins) {
-  const m = ((Math.round(totalMins) % 1440) + 1440) % 1440;
-  const hh = Math.floor(m / 60);
-  const mm = m % 60;
-  return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
-}
-
-function getMonthlyPrayerRows(year, monthIdx) {
-  const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
-  const locale = currentLang === "nb" ? "nb-NO" : currentLang;
-  const rows = [];
-  for (let d = 1; d <= daysInMonth; d++) {
-    const dt = new Date(year, monthIdx, d);
-    const dayName = dt.toLocaleDateString(locale, { weekday: "short" });
-    const tData = window.TawkitEngine.computeDay(year, monthIdx + 1, d);
-    rows.push({
-      dayNum: d,
-      dayName,
-      dateStr: tData.date,
-      isFriday: dt.getDay() === 5,
-      fajr: tData.fajr,
-      sunrise: tData.sunrise,
-      dhuhr: tData.dhuhr,
-      asr: tData.asr,
-      maghrib: tData.maghrib,
-      isha: tData.isha
-    });
-  }
-  return rows;
-}
-
-function handleTawkitImport(input) {
-  if (!input.files || !input.files[0]) return;
-  window.TawkitEngine.importFile(input.files[0], (count) => {
-    renderPrayerTimes();
-    renderMonthlyPrayerTable();
-    alert(`✔ Tawkit-fil importert (${count} dager oppdatert)!`);
-  });
-}
-
-function saveIqamahFromAdmin(e) {
-  e.preventDefault();
-  const updated = {};
-  ["fajr", "dhuhr", "asr", "maghrib", "isha"].forEach(k => {
-    const inp = document.getElementById(`iqamah-input-${k}`);
-    if (inp) updated[k] = Number(inp.value) || 0;
-  });
-  window.TawkitEngine.saveIqamahOffsets(updated);
-  renderPrayerTimes();
-  alert("✔ Iqamah-tider lagret!");
-}
-
-function populateMonthDropdown() {
-  const sel = document.getElementById("monthSelect");
-  if (!sel) return;
-  const currentVal = sel.value !== "" ? Number(sel.value) : new Date().getMonth();
-  const locale = currentLang === "nb" ? "nb-NO" : currentLang;
-  sel.innerHTML = Array.from({ length: 12 }, (_, m) => {
-    const name = new Date(2026, m, 1).toLocaleDateString(locale, { month: "long" });
-    return `<option value="${m}" ${m === currentVal ? "selected" : ""}>${name}</option>`;
-  }).join("");
-}
-
-function openMonthlyPrayerModal() {
-  populateMonthDropdown();
-  renderMonthlyPrayerTable();
-  openModal("monthlyPrayerModal");
-}
-
-function renderMonthlyPrayerTable() {
-  const body = document.getElementById("monthlyPrayerBody");
-  const monthSel = document.getElementById("monthSelect");
-  const yearSel = document.getElementById("yearSelect");
-  if (!body || !monthSel || !yearSel) return;
-
-  const year = Number(yearSel.value);
-  const monthIdx = Number(monthSel.value);
-  const rows = getMonthlyPrayerRows(year, monthIdx);
-  const todayStr = new Date().toISOString().split("T")[0];
-
-  body.innerHTML = rows.map(r => `
-    <tr class="${r.dateStr === todayStr ? "is-today" : ""} ${r.isFriday ? "is-friday" : ""}">
-      <td>${r.dayName}${r.isFriday ? " ★" : ""}</td>
-      <td>${r.dateStr}</td>
-      <td>${r.fajr}</td>
-      <td>${r.sunrise}</td>
-      <td>${r.dhuhr}</td>
-      <td>${r.asr}</td>
-      <td>${r.maghrib}</td>
-      <td>${r.isha}</td>
-    </tr>
-  `).join("");
-}
-
-function printMonthlyPrayers() {
-  const t = TRANSLATIONS[currentLang];
-  const year = Number(document.getElementById("yearSelect").value);
-  const monthIdx = Number(document.getElementById("monthSelect").value);
-  const monthLabel = document.getElementById("monthSelect").selectedOptions[0].textContent;
-  const rows = getMonthlyPrayerRows(year, monthIdx);
-
-  const printWin = window.open("", "_blank");
-  if (!printWin) {
-    window.print();
-    return;
-  }
-
-  printWin.document.write(`
-    <!DOCTYPE html>
-    <html lang="${currentLang}" dir="${t.dir}">
-    <head>
-      <meta charset="UTF-8">
-      <title>${t.monthlyTitle} - ${monthLabel} ${year}</title>
-      <style>
-        body { font-family: Arial, sans-serif; padding: 20px; color: #0B2239; }
-        .p-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid #C89B3C; padding-bottom: 12px; margin-bottom: 16px; }
-        .p-head img { width: 58px; height: 58px; border-radius: 8px; }
-        h1 { margin: 0; font-size: 20px; color: #0B2239; }
-        p { margin: 4px 0 0; font-size: 13px; color: #555; }
-        table { width: 100%; border-collapse: collapse; font-size: 12px; }
-        th, td { border: 1px solid #CBD5E1; padding: 5px 7px; text-align: center; }
-        th { background: #0B2239; color: #FFFFFF; }
-        tr.fri { background: #FEF9EC; font-weight: bold; }
-        .p-foot { margin-top: 12px; font-size: 11px; color: #555; display: flex; justify-content: space-between; }
-        @media print { body { padding: 0; } }
-      </style>
-    </head>
-    <body>
-      <div class="p-head">
-        <div>
-          <h1>${t.brandTitle} — ${t.monthlyTitle}</h1>
-          <p>${monthLabel} ${year} • Strandgata 19, 9405 Harstad • Org.nr. 995 361 485</p>
+    // STEP 2: BANKID VERIFIED -> SHOW REGISTRATION OR WITHDRAWAL FORMS
+    const childrenHtml = familyChildrenDraft.map((ch, idx) => `
+      <div style="border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;background:#f8fbff;">
+        <div class="form-grid-2">
+          <div class="form-group" style="margin:0;"><label>${U.escapeHtml(U.tMain("lblFirstName"))}</label><input type="text" class="form-control ch-fn" data-idx="${idx}" value="${U.escapeHtml(ch.firstName)}" required /></div>
+          <div class="form-group" style="margin:0;"><label>${U.escapeHtml(U.tMain("lblFnr"))}</label><input type="text" class="form-control ch-fnr" data-idx="${idx}" maxlength="11" value="${U.escapeHtml(ch.fnr)}" placeholder="DDMMYYXXXXX" required /></div>
         </div>
-        <img src="${new URL("images/logo.png", window.location.href).href}" alt="Logo">
+        <div class="ch-age-msg" data-idx="${idx}" style="font-size:0.8rem;margin-top:6px;"></div>
+        <button type="button" class="btn btn-danger btn-sm ch-remove" data-idx="${idx}" style="margin-top:6px;">${U.escapeHtml(U.tMain("btnDelete"))}</button>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>${t.colDay}</th><th>${t.colDate}</th><th>${t.fajr}</th><th>${t.sunriseLabel}</th>
-            <th>${t.dhuhr}</th><th>${t.asr}</th><th>${t.maghrib}</th><th>${t.isha}</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${rows.map(r => `
-            <tr class="${r.isFriday ? "fri" : ""}">
-              <td>${r.dayName}</td><td>${r.dateStr}</td><td>${r.fajr}</td><td>${r.sunrise}</td>
-              <td>${r.dhuhr}</td><td>${r.asr}</td><td>${r.maghrib}</td><td>${r.isha}</td>
-            </tr>
-          `).join("")}
-        </tbody>
-      </table>
-      <div class="p-foot">
-        <span>${t.jumuah}: 12:30</span>
-        <span>${t.tawkitSource} • post@norkultursenter.no</span>
+    `).join("");
+
+    body.innerHTML = `
+      <div class="alert-box alert-success" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span>✅ BankID: <strong>${U.escapeHtml(bankIdSession.firstName)} ${U.escapeHtml(bankIdSession.lastName)}</strong> (${U.escapeHtml(bankIdSession.fnr)})</span>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-bid-logout">${U.escapeHtml(U.tMain("btnBankIdLogout"))}</button>
       </div>
-      <script>window.onload = function(){ window.print(); };</script>
-    </body>
-    </html>
-  `);
-  printWin.document.close();
-}
 
-function downloadMonthlyPrayersCSV() {
-  const t = TRANSLATIONS[currentLang];
-  const year = Number(document.getElementById("yearSelect").value);
-  const monthIdx = Number(document.getElementById("monthSelect").value);
-  const rows = getMonthlyPrayerRows(year, monthIdx);
+      <h4 style="margin:0 0 10px;">${U.escapeHtml(U.tMain("memberActionChoose"))}</h4>
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab-btn ${membershipActionTab === "register" ? "active" : ""}" data-mem-tab="register">${U.escapeHtml(U.tMain("tabRegisterMember"))}</button>
+        <button type="button" class="admin-tab-btn ${membershipActionTab === "withdraw" ? "active" : ""}" data-mem-tab="withdraw">${U.escapeHtml(U.tMain("tabWithdrawMember"))}</button>
+      </div>
 
-  const header = [t.colDay, t.colDate, t.fajr, t.sunriseLabel, t.dhuhr, t.asr, t.maghrib, t.isha].join(",");
-  const lines = rows.map(r => [r.dayName, r.dateStr, r.fajr, r.sunrise, r.dhuhr, r.asr, r.maghrib, r.isha].join(","));
-  const csvContent = "\uFEFF" + [header, ...lines].join("\n");
+      ${membershipActionTab === "register" ? `
+        <form id="member-reg-form">
+          <div class="form-grid-2">
+            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblFirstName"))}</label><input type="text" id="mr-fn" class="form-control" value="${U.escapeHtml(bankIdSession.firstName)}" required /></div>
+            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblLastName"))}</label><input type="text" id="mr-ln" class="form-control" value="${U.escapeHtml(bankIdSession.lastName)}" required /></div>
+            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblFnr"))}</label><input type="text" id="mr-fnr" class="form-control" value="${U.escapeHtml(bankIdSession.fnr)}" readonly /></div>
+            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblPhone"))}</label><input type="tel" id="mr-phone" class="form-control" placeholder="+47 ..." required /></div>
+            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblEmail"))}</label><input type="email" id="mr-email" class="form-control" required /></div>
+            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblAddress"))}</label><input type="text" id="mr-addr" class="form-control" required /></div>
+          </div>
 
-  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `Nor_Kultursenter_Harstad_PrayerTimes_${year}_${String(monthIdx + 1).padStart(2, "0")}.csv`;
-  a.click();
-}
+          <hr style="margin:14px 0;border:none;border-top:1px solid var(--border);" />
+          <h4 style="margin:0 0 6px;color:var(--andalus-deep);">${U.escapeHtml(U.tMain("lblFamilySection"))}</h4>
+          <div class="alert-box alert-warn" style="font-size:0.83rem;">⚠️ ${U.escapeHtml(U.tMain("lblAge18Rule"))}</div>
+          <div id="children-list-wrap">${childrenHtml}</div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-add-child" style="margin-bottom:14px;">${U.escapeHtml(U.tMain("btnAddChild"))}</button>
 
-
-// ================= REAL PHOTO GALLERY & LIGHTBOX =================
-const DEFAULT_GALLERY = [
-  { src: "images/mosque-exterior.jpg", caption: { nb: "Apotekergården – Strandgata 19 (Utvendig)", en: "Apotekergården – Strandgata 19 (Exterior)", ar: "واجهة مبنى المركز – Strandgata 19", ur: "مسجد کی عمارت کا بیرونی منظر" } },
-  { src: "images/mosque-hall-1.jpg", caption: { nb: "Bønnerommet – Hovedsal", en: "Main Prayer Hall", ar: "قاعة الصلاة الرئيسية", ur: "مرکزی مصلیٰ ہال" } },
-  { src: "images/mosque-hall-2.jpg", caption: { nb: "Bønnerommet – Innvendig", en: "Prayer Hall Interior", ar: "المصلى من الداخل", ur: "مصلیٰ کا اندرونی منظر" } },
-  { src: "images/mosque-hall-3.jpg", caption: { nb: "Bønnerommet & Koranstativ", en: "Prayer Hall & Quran Stand", ar: "المصلى وحامل المصحف", ur: "مصلیٰ اور رحل" } },
-  { src: "images/mosque-community.jpg", caption: { nb: "Fellesskap i moskeen", en: "Community Gathering at the Mosque", ar: "لقاء أخوي في المسجد", ur: "مسجد میں اجتماع" } },
-  { src: "images/activity-school.jpg", caption: { nb: "Koranskole & arabisk", en: "Quran & Arabic School", ar: "مدرسة القرآن واللغة العربية", ur: "قرآن اور عربی اسکول" } },
-  { src: "images/activity-women.jpg", caption: { nb: "Kvinnegruppe & undervisning", en: "Women's Study Circle", ar: "اللقاء التعليمي والاجتماعي للنساء", ur: "خواتین کی علمی نشست" } },
-  { src: "images/activity-youth.jpg", caption: { nb: "Ungdom & leksehjelp", en: "Youth & Homework Help", ar: "الشباب والمساعدة المدرسية", ur: "نوجوان اور ہوم ورک مدد" } },
-  { src: "images/activity-family.jpg", caption: { nb: "Månedlig familietreff", en: "Monthly Family Dinner", ar: "ملتقى العائلات الشهري", ur: "ماہانہ فیملی عشائیہ" } }
-];
-
-function getGallery() {
-  const saved = localStorage.getItem("nks_gallery_v8");
-  return saved ? JSON.parse(saved) : DEFAULT_GALLERY;
-}
-
-function renderGallery() {
-  const grid = document.getElementById("galleryGrid");
-  if (!grid) return;
-  const items = getGallery();
-  grid.innerHTML = items.map((item, idx) => {
-    const cap = typeof item.caption === "string" ? item.caption : (item.caption[currentLang] || item.caption.nb);
-    return `
-      <figure class="gallery-card" onclick="openLightbox(${idx})">
-        <img src="${item.src}" alt="${cap}">
-        <figcaption>${cap}</figcaption>
-      </figure>
+          <div id="mr-msg" style="display:none;"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">${U.escapeHtml(U.tMain("btnSubmitMember"))}</button>
+        </form>
+      ` : `
+        <form id="member-withdraw-form">
+          <div class="form-group">
+            <label>${U.escapeHtml(U.tMain("withdrawReasonLbl"))}</label>
+            <textarea id="mw-reason" rows="3" class="form-control"></textarea>
+          </div>
+          <div id="mw-msg" style="display:none;"></div>
+          <button type="submit" class="btn btn-danger" style="width:100%;">${U.escapeHtml(U.tMain("btnSubmitWithdraw"))}</button>
+        </form>
+      `}
     `;
-  }).join("");
-}
 
-function openLightbox(idx) {
-  const items = getGallery();
-  const item = items[idx];
-  if (!item) return;
-  const cap = typeof item.caption === "string" ? item.caption : (item.caption[currentLang] || item.caption.nb);
-  document.getElementById("lightboxImg").src = item.src;
-  document.getElementById("lightboxCaption").textContent = cap;
-  openModal("lightboxModal");
-}
+    document.getElementById("btn-bid-logout").addEventListener("click", () => {
+      bankIdSession = null;
+      renderMembershipModal();
+    });
 
-function addPhotoFromAdmin(e) {
-  e.preventDefault();
-  const cap = document.getElementById("admPhotoCaption").value.trim();
-  const fileInp = document.getElementById("admPhotoFile");
-  if (!fileInp.files || !fileInp.files[0]) {
-    alert("Vennligst velg et bilde fra enheten / يرجى اختيار صورة من جهازك.");
-    return;
+    body.querySelectorAll("[data-mem-tab]").forEach(b => b.addEventListener("click", () => {
+      membershipActionTab = b.dataset.memTab;
+      renderMembershipModal();
+    }));
+
+    if (membershipActionTab === "register") {
+      document.getElementById("btn-add-child").addEventListener("click", () => {
+        familyChildrenDraft.push({ firstName: "", fnr: "" });
+        renderMembershipModal();
+      });
+
+      body.querySelectorAll(".ch-fn").forEach(inp => inp.addEventListener("input", () => {
+        familyChildrenDraft[Number(inp.dataset.idx)].firstName = inp.value;
+      }));
+
+      body.querySelectorAll(".ch-fnr").forEach(inp => inp.addEventListener("input", () => {
+        const idx = Number(inp.dataset.idx);
+        const val = inp.value.replace(/\D/g, "");
+        familyChildrenDraft[idx].fnr = val;
+        const msgBox = body.querySelector(`.ch-age-msg[data-idx="${idx}"]`);
+        if (!msgBox) return;
+        if (val.length === 11) {
+          const parsed = U.parseNorwegianFnr(val);
+          if (!parsed.valid) {
+            msgBox.innerHTML = `<span style="color:var(--danger);font-weight:700;">❌ ${U.escapeHtml(U.tMain("errFnrInvalid"))}</span>`;
+          } else if (parsed.ageNow >= 18) {
+            msgBox.innerHTML = `<span style="color:var(--danger);font-weight:800;">⛔ (${parsed.ageNow}) ${U.escapeHtml(U.tMain("errAge18"))}</span>`;
+          } else {
+            msgBox.innerHTML = `<span style="color:var(--success);font-weight:700;">✅ OK (${parsed.ageNow})</span>`;
+          }
+        } else {
+          msgBox.innerHTML = "";
+        }
+      }));
+
+      body.querySelectorAll(".ch-remove").forEach(btn => btn.addEventListener("click", () => {
+        familyChildrenDraft.splice(Number(btn.dataset.idx), 1);
+        renderMembershipModal();
+      }));
+
+      document.getElementById("member-reg-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const msgEl = document.getElementById("mr-msg");
+        // Strictly enforce under-18 rule on every child via DDMMYY
+        for (const ch of familyChildrenDraft) {
+          const parsed = U.parseNorwegianFnr(ch.fnr);
+          if (!parsed.valid) {
+            msgEl.className = "alert-box alert-error";
+            msgEl.style.display = "block";
+            msgEl.textContent = U.tMain("errFnrInvalid");
+            return;
+          }
+          if (parsed.ageNow >= 18) {
+            msgEl.className = "alert-box alert-error";
+            msgEl.style.display = "block";
+            msgEl.textContent = U.tMain("errAge18");
+            return;
+          }
+        }
+
+        const today = new Date().toISOString().slice(0, 10);
+        const lastName = document.getElementById("mr-ln").value.trim();
+        const phone = U.normalizeNorwayPhone(document.getElementById("mr-phone").value);
+        const email = document.getElementById("mr-email").value.trim();
+        const address = document.getElementById("mr-addr").value.trim();
+
+        S.addMember({
+          id: "m_" + Date.now(),
+          firstName: document.getElementById("mr-fn").value.trim(),
+          lastName,
+          fnr: bankIdSession.fnr,
+          phone, email, address,
+          group: "all", status: "active", registeredAt: today, confirmedAfter15: true
+        });
+
+        familyChildrenDraft.forEach((ch, i) => {
+          S.addMember({
+            id: "mc_" + Date.now() + "_" + i,
+            firstName: ch.firstName.trim(),
+            lastName,
+            fnr: ch.fnr.replace(/\D/g, ""),
+            phone, email, address,
+            group: "quran_parents", status: "active", registeredAt: today, confirmedAfter15: false
+          });
+        });
+
+        familyChildrenDraft = [];
+        msgEl.className = "alert-box alert-success";
+        msgEl.style.display = "block";
+        msgEl.textContent = "✅ " + U.tMain("msgMemberSaved");
+      });
+    } else {
+      document.getElementById("member-withdraw-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const reason = document.getElementById("mw-reason").value.trim();
+        S.withdrawMember(bankIdSession.fnr, reason);
+        const msgEl = document.getElementById("mw-msg");
+        msgEl.className = "alert-box alert-success";
+        msgEl.style.display = "block";
+        msgEl.textContent = "✅ " + U.tMain("msgWithdrawSaved");
+      });
+    }
   }
-  const reader = new FileReader();
-  reader.onload = ev => {
-    const items = getGallery();
-    items.unshift({ src: ev.target.result, caption: { nb: cap, en: cap, ar: cap, ur: cap } });
-    localStorage.setItem("nks_gallery_v8", JSON.stringify(items));
-    renderGallery();
-    alert("✔ Bildet er lagt til i bildegalleriet!");
-    e.target.reset();
-  };
-  reader.readAsDataURL(fileInp.files[0]);
-}
+
+  // =========================================================================
+  // 12. DONATE (Vipps/Bank/QR), PRIVACY (GDPR), SITEMAP & CONTACT MODALS
+  // =========================================================================
+  function renderDonateModal() {
+    const body = document.getElementById("donate-modal-body");
+    if (!body) return;
+    const s = S.get().settings || {};
+    body.innerHTML = `
+      <div style="text-align:center;margin-bottom:14px;">
+        <img src="images/icon-vipps.png" alt="Vipps" style="width:74px;height:74px;margin:0 auto 8px;" />
+        <p style="margin:0;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
+      </div>
+      <div class="board-card" style="margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:0.82rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateVippsLbl"))}</div>
+            <strong style="font-size:1.35rem;color:var(--vipps);">${U.escapeHtml(s.vippsNumber || "123456")}</strong>
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(s.vippsNumber || "123456")}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
+        </div>
+        ${s.vippsQrImage ? `<div style="text-align:center;margin-top:10px;"><img src="${s.vippsQrImage}" alt="Vipps QR" style="width:170px;height:170px;object-fit:contain;margin:0 auto;border:1px solid var(--border);border-radius:10px;" /></div>` : ""}
+      </div>
+      <div class="board-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:0.82rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateBankLbl"))}</div>
+            <strong style="font-size:1.15rem;color:var(--andalus-deep);">${U.escapeHtml(s.bankAccount || "4750.00.00000")}</strong>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-copy-val="${U.escapeHtml(s.bankAccount || "4750.00.00000")}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderPrivacyModal() {
+    const body = document.getElementById("privacy-modal-body");
+    if (!body) return;
+    body.innerHTML = (window.NKS_PRIVACY_HTML && window.NKS_PRIVACY_HTML[currentLang]) || window.NKS_PRIVACY_HTML.nb;
+  }
+
+  function renderSitemapModal() {
+    const body = document.getElementById("sitemap-modal-body");
+    if (!body) return;
+    const links = [
+      ["modal-quran-school", "ddQuranSchool"],
+      ["modal-mosque", "ddMosque"],
+      ["modal-gallery", "ddGallery"],
+      ["modal-board", "ddBoard"],
+      ["modal-about", "ddAbout"],
+      ["modal-bylaws", "ddBylaws"],
+      ["modal-membership", "navMember"],
+      ["modal-donate", "btnDonate"],
+      ["modal-news-archive", "navNews"],
+      ["modal-monthly-plan", "monthlyPlanBtn"],
+      ["modal-privacy", "footerPrivacy"],
+      ["modal-contact", "navContact"]
+    ];
+    body.innerHTML = `
+      <div class="board-grid">
+        ${links.map(([mid, key]) => `
+          <button type="button" class="btn btn-outline" style="justify-content:flex-start;" data-modal="${mid}">
+            🔗 ${U.escapeHtml(U.tMain(key))}
+          </button>
+        `).join("")}
+      </div>`;
+  }
+
+  function renderContactModal() {
+    const body = document.getElementById("contact-modal-body");
+    if (!body) return;
+    body.innerHTML = `
+      <div class="alert-box alert-info">
+        <strong>${U.escapeHtml(U.tMain("footerOrgName"))}</strong><br/>
+        ${U.escapeHtml(U.tMain("footerAddress"))}<br/>
+        ${U.escapeHtml(U.tMain("footerEmail"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}
+      </div>
+      <form id="contact-send-form">
+        <div class="form-grid-2">
+          <div class="form-group"><label>${U.escapeHtml(U.tMain("lblFirstName"))}</label><input type="text" id="ct-name" class="form-control" required /></div>
+          <div class="form-group"><label>${U.escapeHtml(U.tMain("lblEmail"))}</label><input type="email" id="ct-email" class="form-control" required /></div>
+        </div>
+        <div class="form-group"><label>${U.escapeHtml(U.tMain("navContact"))}</label><textarea id="ct-msg" rows="4" class="form-control" required></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">✉️ ${U.escapeHtml(U.tMain("btnSendMsg"))}</button>
+      </form>
+    `;
+    document.getElementById("contact-send-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nm = encodeURIComponent(document.getElementById("ct-name").value.trim());
+      const msg = encodeURIComponent(document.getElementById("ct-msg").value.trim());
+      window.location.href = `mailto:post@norkultursenter.no?subject=Henvendelse%20fra%20${nm}&body=${msg}`;
+    });
+  }
+
+  // =========================================================================
+  // 13. GLOBAL EVENT LISTENERS & BOOTSTRAP
+  // =========================================================================
+  function bindEvents() {
+    // Language selector
+    const langSel = document.getElementById("lang-selector");
+    if (langSel) {
+      langSel.addEventListener("change", (e) => applyLanguage(e.target.value));
+    }
+
+    // Mobile menu & dropdown toggle
+    const mobToggle = document.getElementById("mobile-menu-toggle");
+    const mainNav = document.getElementById("main-nav");
+    if (mobToggle && mainNav) {
+      mobToggle.addEventListener("click", () => mainNav.classList.toggle("open"));
+    }
+
+    const ddBtn = document.getElementById("pages-dropdown-btn");
+    const ddWrap = document.getElementById("pages-dropdown");
+    if (ddBtn && ddWrap) {
+      ddBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = ddWrap.classList.toggle("open");
+        ddBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+
+    // Monthly plan picker & print button
+    const mpPicker = document.getElementById("monthly-plan-picker");
+    if (mpPicker) mpPicker.addEventListener("change", renderMonthlyPlanModal);
+
+    const mpPrint = document.getElementById("btn-print-monthly-plan");
+    if (mpPrint) mpPrint.addEventListener("click", () => {
+      const pr = document.getElementById("print-root");
+      const body = document.getElementById("monthly-plan-body");
+      if (pr && body) {
+        pr.innerHTML = body.dataset.printHtml || body.innerHTML;
+        window.print();
+      }
+    });
+
+    const artPrint = document.getElementById("btn-print-article");
+    if (artPrint) artPrint.addEventListener("click", () => {
+      if (activeArticleId) printArticleById(activeArticleId);
+    });
+
+    const archSearch = document.getElementById("archive-search-input");
+    if (archSearch) archSearch.addEventListener("input", (e) => {
+      archiveQuery = e.target.value;
+      renderArchiveNews();
+    });
+
+    // Global delegated clicks
+    document.addEventListener("click", (e) => {
+      // Close dropdown when clicking outside
+      if (ddWrap && !e.target.closest("#pages-dropdown")) {
+        ddWrap.classList.remove("open");
+      }
+
+      // Open modal buttons
+      const modalTrigger = e.target.closest("[data-modal]");
+      if (modalTrigger) {
+        e.preventDefault();
+        openModal(modalTrigger.getAttribute("data-modal"));
+        return;
+      }
+
+      if (e.target.closest("#btn-open-monthly-plan") || e.target.closest("#btn-footer-monthly-plan")) {
+        openModal("modal-monthly-plan");
+        return;
+      }
+
+      if (e.target.closest("#btn-open-all-news")) {
+        openModal("modal-news-archive");
+        return;
+      }
+
+      // Close modal buttons or backdrop click
+      if (e.target.closest("[data-close-modal]")) {
+        closeModal(e.target.closest(".modal-backdrop"));
+        return;
+      }
+      if (e.target.classList && e.target.classList.contains("modal-backdrop")) {
+        closeModal(e.target);
+        return;
+      }
+
+      // Carousel controls
+      if (e.target.closest("#carousel-prev")) { goToHeroSlide(heroSlideIdx - 1); return; }
+      if (e.target.closest("#carousel-next")) { goToHeroSlide(heroSlideIdx + 1); return; }
+      const dot = e.target.closest("[data-dot-idx]");
+      if (dot) { goToHeroSlide(Number(dot.dataset.dotIdx)); return; }
+
+      // Wisdom next button
+      if (e.target.closest("#btn-wisdom-next")) {
+        wisdomIndex++;
+        renderWisdomCard();
+        return;
+      }
+
+      // Article open & print buttons
+      const artBtn = e.target.closest("[data-open-article]");
+      if (artBtn) { openArticleDetail(artBtn.dataset.openArticle); return; }
+
+      const prBtn = e.target.closest("[data-print-article-id]");
+      if (prBtn) { printArticleById(prBtn.dataset.printArticleId); return; }
+
+      // News category filters (Home & Archive)
+      const hCat = e.target.closest("[data-home-cat]");
+      if (hCat) { homeNewsCat = hCat.dataset.homeCat; renderHomeNews(); return; }
+
+      const aCat = e.target.closest("[data-arch-cat]");
+      if (aCat) { archiveNewsCat = aCat.dataset.archCat; renderArchiveNews(); return; }
+
+      // Gallery mode & category filters
+      const gMode = e.target.closest("[data-gal-mode]");
+      if (gMode) { galleryMode = gMode.dataset.galMode; renderGalleryModal(); return; }
+
+      const gCat = e.target.closest("[data-gal-cat]");
+      if (gCat) { galleryCat = gCat.dataset.galCat; renderGalleryModal(); return; }
+
+      // Bylaws filters & Norwegian original toggle
+      const bCat = e.target.closest("[data-bylaw-cat]");
+      if (bCat) { bylawsCat = bCat.dataset.bylawCat; renderBylawsModal(); return; }
+
+      if (e.target.closest("#btn-toggle-bylaws-orig")) {
+        bylawsShowOriginal = !bylawsShowOriginal;
+        renderBylawsModal();
+        return;
+      }
+
+      // Copy buttons (Vipps / Bank account)
+      const cp = e.target.closest("[data-copy-val]");
+      if (cp) {
+        const v = cp.dataset.copyVal;
+        if (navigator.clipboard) navigator.clipboard.writeText(v).catch(() => {});
+        const orig = cp.textContent;
+        cp.textContent = "✅";
+        setTimeout(() => { cp.textContent = orig; }, 1200);
+      }
+    });
+
+    // Escape closes active modal
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+      }
+    });
+  }
+
+  function init() {
+    window.NKS_REFRESH_UI = refreshAllViews;
+    bindEvents();
+    applyLanguage(currentLang);
+    fetchLiveWeather();
+    fetchExchangeRates();
+    setInterval(renderClockAndPrayers, 1000);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
