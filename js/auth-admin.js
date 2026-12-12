@@ -2240,25 +2240,36 @@
   }
 
 
-  // ---- TAB: GREETINGS & CONDOLENCES (Expressive Image Cards, Separate from News) ----
+  // ---- TAB: GREETINGS & CONDOLENCES (Create + Edit + Replace Image + Delete) ----
+  let editingGreetingId = null;
   let draftGreetingImg = "";
+  let draftGreetingImgTouched = false;
+
   function renderAdmGreetings() {
     const box = document.getElementById("adm-greetings");
     if (!box) return;
     const lang = getLang();
     const isAr = lang === "ar";
     STORE.greetings = Array.isArray(STORE.greetings) && STORE.greetings.length ? STORE.greetings : [...DEFAULT_GREETINGS];
+    const editG = editingGreetingId ? STORE.greetings.find(g => g.id === editingGreetingId) : null;
+
+    if (editG && !draftGreetingImgTouched && !draftGreetingImg) {
+      draftGreetingImg = editG.image || "";
+    }
 
     const L = {
-      head: isAr ? "إضافة تهنئة أو تعزية (صورة تعبيرية مستقلة عن الأخبار)" : "Legg til hilsen eller kondolanse (uttrykksfullt kort)",
+      head: isAr ? "إضافة / تعديل تهنئة أو تعزية (صورة تعبيرية مستقلة عن الأخبار)" : "Legg til / rediger hilsen eller kondolanse",
       typeLbl: isAr ? "النوع" : "Type",
       typeGr: isAr ? "🎉 تهنئة / مناسبة سعيدة" : "🎉 Hilsen / Gratulasjon",
       typeCo: isAr ? "🕊️ تعزية ومواساة" : "🕊️ Kondolanse",
       dateLbl: isAr ? "التاريخ" : "Dato",
-      imgLbl: isAr ? "الصورة التعبيرية (يُضاف الشعار المائي تلقائياً)" : "Bildekort (vannmerke legges til)",
+      imgLbl: isAr ? "الصورة التعبيرية (رفع صورة جديدة يغيّر الصورة مع الشعار المائي تلقائياً)" : "Bildekort (ny opplasting bytter bilde med vannmerke)",
       titleLbl: isAr ? "العنوان المختصر" : "Tittel",
       msgLbl: isAr ? "نص التهنئة أو المواساة" : "Melding",
-      saveBtn: isAr ? "+ نشر التهنئة / التعزية" : "+ Publiser hilsen",
+      saveBtn: editG
+        ? (isAr ? "💾 حفظ تعديل التهنئة / التعزية" : "💾 Lagre endring")
+        : (isAr ? "+ نشر التهنئة / التعزية" : "+ Publiser hilsen"),
+      cancelBtn: isAr ? "إلغاء التعديل / جديد" : "Avbryt / Ny",
       listHead: isAr ? "التهاني والتعازي المنشورة (الأحدث يظهر أولاً)" : "Publiserte hilsener (nyeste først)"
     };
 
@@ -2268,23 +2279,34 @@
         <td>${g.type === "condolence" ? "🕊️" : "🎉"}</td>
         <td style="white-space:normal;min-width:190px;"><strong>${escapeHtml(pickLang(g.title, lang))}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(pickLang(g.message, lang))}</small></td>
         <td>${escapeHtml(g.date || "")}</td>
-        <td><button type="button" class="btn btn-danger btn-sm adm-del-gr" data-id="${g.id}">${escapeHtml(tMain("btnDelete"))}</button></td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="btn btn-outline btn-sm adm-edit-gr" data-id="${g.id}">${escapeHtml(tMain("btnEdit"))}</button>
+          <button type="button" class="btn btn-danger btn-sm adm-del-gr" data-id="${g.id}">${escapeHtml(tMain("btnDelete"))}</button>
+        </td>
       </tr>
     `).join("");
 
+    const curType = editG ? (editG.type || "greeting") : "greeting";
+    const curDate = editG ? (editG.date || new Date().toISOString().slice(0, 10)) : new Date().toISOString().slice(0, 10);
+    const curTitle = editG ? ((editG.title && editG.title[lang]) || pickLang(editG.title, lang)) : "";
+    const curMsg = editG ? ((editG.message && editG.message[lang]) || pickLang(editG.message, lang)) : "";
+
     box.innerHTML = `
-      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(L.head)}</h4>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(L.head)}${editG ? ` — ✏️ ${escapeHtml(pickLang(editG.title, lang))}` : ""}</h4>
+        ${editG ? `<button type="button" class="btn btn-outline btn-sm" id="adm-gr-cancel">${escapeHtml(L.cancelBtn)}</button>` : ""}
+      </div>
       <div class="form-grid-2">
         <div class="form-group">
           <label>${escapeHtml(L.typeLbl)}</label>
           <select id="adm-gr-type" class="form-control">
-            <option value="greeting">${escapeHtml(L.typeGr)}</option>
-            <option value="condolence">${escapeHtml(L.typeCo)}</option>
+            <option value="greeting" ${curType === "greeting" ? "selected" : ""}>${escapeHtml(L.typeGr)}</option>
+            <option value="condolence" ${curType === "condolence" ? "selected" : ""}>${escapeHtml(L.typeCo)}</option>
           </select>
         </div>
         <div class="form-group">
           <label>${escapeHtml(L.dateLbl)}</label>
-          <input type="date" id="adm-gr-date" class="form-control" value="${new Date().toISOString().slice(0, 10)}" />
+          <input type="date" id="adm-gr-date" class="form-control" value="${escapeHtml(curDate)}" />
         </div>
       </div>
       <div class="form-group">
@@ -2294,11 +2316,11 @@
       </div>
       <div class="form-group">
         <label>${escapeHtml(L.titleLbl)} (${lang.toUpperCase()})</label>
-        <input type="text" id="adm-gr-title" class="form-control" />
+        <input type="text" id="adm-gr-title" class="form-control" value="${escapeHtml(curTitle)}" />
       </div>
       <div class="form-group">
         <label>${escapeHtml(L.msgLbl)} (${lang.toUpperCase()})</label>
-        <textarea rows="2" id="adm-gr-msg" class="form-control"></textarea>
+        <textarea rows="2" id="adm-gr-msg" class="form-control">${escapeHtml(curMsg)}</textarea>
       </div>
       <div id="adm-gr-status" class="alert-box alert-success" style="display:none;"></div>
       <button type="button" class="btn btn-primary" id="adm-gr-save">${escapeHtml(L.saveBtn)}</button>
@@ -2315,12 +2337,32 @@
     function renderGrPreview() {
       const wrap = document.getElementById("adm-gr-preview");
       if (!wrap) return;
-      wrap.innerHTML = draftGreetingImg ? `<img src="${draftGreetingImg}" style="width:140px;height:86px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" />` : "";
+      wrap.innerHTML = draftGreetingImg
+        ? `<div style="display:flex;align-items:center;gap:8px;"><img src="${draftGreetingImg}" style="width:150px;height:94px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" /><button type="button" id="adm-gr-clear-img" class="btn btn-danger btn-sm">&times;</button></div>`
+        : "";
+      const clr = document.getElementById("adm-gr-clear-img");
+      if (clr) clr.addEventListener("click", () => {
+        draftGreetingImg = "";
+        draftGreetingImgTouched = true;
+        renderGrPreview();
+      });
     }
     renderGrPreview();
 
+    const cancelBtn = document.getElementById("adm-gr-cancel");
+    if (cancelBtn) cancelBtn.addEventListener("click", () => {
+      editingGreetingId = null;
+      draftGreetingImg = "";
+      draftGreetingImgTouched = false;
+      renderAdmGreetings();
+    });
+
     document.getElementById("adm-gr-file").addEventListener("change", (e) => {
-      if (e.target.files[0]) applyLogoWatermark(e.target.files[0], (d) => { draftGreetingImg = d; renderGrPreview(); });
+      if (e.target.files[0]) applyLogoWatermark(e.target.files[0], (d) => {
+        draftGreetingImg = d;
+        draftGreetingImgTouched = true;
+        renderGrPreview();
+      });
     });
 
     document.getElementById("adm-gr-save").addEventListener("click", async () => {
@@ -2329,28 +2371,58 @@
       if (!titleTxt && !msgTxt) return;
       const gType = document.getElementById("adm-gr-type").value;
       const gDate = document.getElementById("adm-gr-date").value || new Date().toISOString().slice(0, 10);
+      const existing = editingGreetingId ? STORE.greetings.find(g => g.id === editingGreetingId) : null;
+
       const [trTitle, trMsg] = await Promise.all([
         autoTranslateToAllLangs(titleTxt || msgTxt, lang),
         autoTranslateToAllLangs(msgTxt || titleTxt, lang)
       ]);
-      const chosenImg = draftGreetingImg || (gType === "condolence" ? DEFAULT_GREETINGS[2].image : DEFAULT_GREETINGS[0].image);
-      STORE.greetings.unshift({
-        id: "gr_" + Date.now(),
-        type: gType,
-        date: gDate,
-        image: chosenImg,
-        title: trTitle,
-        message: trMsg
-      });
+
+      const titleObj = existing && existing.title ? { ...existing.title, ...trTitle, [lang]: titleTxt || trTitle[lang] } : trTitle;
+      const msgObj = existing && existing.message ? { ...existing.message, ...trMsg, [lang]: msgTxt || trMsg[lang] } : trMsg;
+      const fallbackImg = gType === "condolence" ? DEFAULT_GREETINGS[2].image : DEFAULT_GREETINGS[0].image;
+      const chosenImg = draftGreetingImg || (draftGreetingImgTouched ? fallbackImg : ((existing && existing.image) || fallbackImg));
+
+      if (existing) {
+        const idx = STORE.greetings.findIndex(g => g.id === existing.id);
+        if (idx >= 0) {
+          STORE.greetings[idx] = { ...existing, type: gType, date: gDate, image: chosenImg, title: titleObj, message: msgObj };
+        }
+      } else {
+        STORE.greetings.unshift({
+          id: "gr_" + Date.now(),
+          type: gType,
+          date: gDate,
+          image: chosenImg,
+          title: titleObj,
+          message: msgObj
+        });
+      }
+
+      editingGreetingId = null;
       draftGreetingImg = "";
+      draftGreetingImgTouched = false;
       saveStore();
       renderAdmGreetings();
       const st = document.getElementById("adm-gr-status");
       if (st) { st.style.display = "block"; st.textContent = "✅ " + tAdm("savedOk"); }
     });
 
+    box.querySelectorAll(".adm-edit-gr").forEach(b => b.addEventListener("click", () => {
+      editingGreetingId = b.dataset.id;
+      draftGreetingImg = "";
+      draftGreetingImgTouched = false;
+      renderAdmGreetings();
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }));
+
     box.querySelectorAll(".adm-del-gr").forEach(b => b.addEventListener("click", () => {
       if (!confirm(tAdm("confirmDel"))) return;
+      if (editingGreetingId === b.dataset.id) {
+        editingGreetingId = null;
+        draftGreetingImg = "";
+        draftGreetingImgTouched = false;
+      }
       STORE.greetings = (STORE.greetings || []).filter(g => g.id !== b.dataset.id);
       saveStore();
       renderAdmGreetings();
