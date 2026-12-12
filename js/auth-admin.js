@@ -1760,7 +1760,9 @@
     }));
   }
 
-  // ---- TAB 5: MEMBERS REGISTRY (Search, Excel Import/Export, Print, Under-15 Report) ----
+  // ---- TAB 5: MEMBERS REGISTRY (Search, Full Edit with FNR Confirmation, Excel Import/Export, Print, Under-15 Report) ----
+  let editingMemberId = null;
+
   function getFilteredMembers() {
     const q = memberSearchQuery.trim().toLowerCase();
     return (STORE.members || []).filter(m => {
@@ -1776,9 +1778,93 @@
     const box = document.getElementById("adm-members");
     if (!box) return;
     const lang = getLang();
+    const isAr = lang === "ar";
     const list = getFilteredMembers();
     const groups = STORE.settings.smsGroups || [];
     const groupOpts = groups.map(g => `<option value="${g.key}">${escapeHtml(pickLang(g.labels, lang))}</option>`).join("");
+
+    const editM = editingMemberId ? (STORE.members || []).find(m => m.id === editingMemberId) : null;
+
+    const L = {
+      editHead: isAr ? "✏️ تعديل بيانات العضو" : "✏️ Rediger medlemsopplysninger",
+      fnrWarn: isAr
+        ? "تنبيه: الرقم الوطني (Fødselsnummer) معرّف رسمي حساس. لن يُحفظ أي تغيير إلا بعد تأكيد التنبيه وضغط زر «التعديل لاعتماد التعديلات»."
+        : "Advarsel: Fødselsnummer er en sensitiv identifikator. Endringer lagres ikke automatisk før du bekrefter og klikker «Lagre endringer».",
+      confirmFnrChange: isAr
+        ? "⚠️ تنبيه تأكيد: أنت على وشك تعديل الرقم الوطني (Fødselsnummer) لهذا العضو!\n\nهل أنت متأكد من أن الرقم الوطني الجديد صحيح وتريد اعتماده؟"
+        : "⚠️ Bekreftelse: Du er i ferd med å endre fødselsnummeret til dette medlemmet!\n\nEr du sikker på at det nye fødselsnummeret er riktig?",
+      invalidFnrMsg: isAr
+        ? "❌ الرقم الوطني المدخل غير صحيح (يجب أن يتكون من 11 رقماً بصيغة DDMMYYXXXXX صحيحة)."
+        : "❌ Ugyldig fødselsnummer (må være 11 sifre med gyldig dato DDMMYYXXXXX).",
+      applyEditBtn: isAr ? "💾 التعديل لاعتماد التعديلات" : "💾 Lagre endringer (Bekreft)",
+      cancelEditBtn: isAr ? "إلغاء التعديل" : "Avbryt",
+      lblRegDate: isAr ? "تاريخ التسجيل" : "Registrert dato",
+      lblConfirm15: isAr ? "تأكيد العضوية بعد سن 15" : "Bekreftet etter 15 år"
+    };
+
+    const editFormHtml = editM ? `
+      <div id="adm-mem-edit-card" style="border:2px solid var(--gold);border-radius:12px;padding:14px;margin-bottom:14px;background:#fdfaf3;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <strong style="color:var(--andalus-deep);font-size:1rem;">${escapeHtml(L.editHead)}: ${escapeHtml(editM.firstName)} ${escapeHtml(editM.lastName)}</strong>
+          <button type="button" class="btn btn-outline btn-sm" id="adm-mem-edit-cancel">${escapeHtml(L.cancelEditBtn)}</button>
+        </div>
+        <div class="alert-box alert-warn" style="font-size:0.82rem;margin-bottom:10px;">⚠️ ${escapeHtml(L.fnrWarn)}</div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>${escapeHtml(tMain("lblFirstName"))}</label>
+            <input type="text" id="em-fn" class="form-control" value="${escapeHtml(editM.firstName || "")}" />
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(tMain("lblLastName"))}</label>
+            <input type="text" id="em-ln" class="form-control" value="${escapeHtml(editM.lastName || "")}" />
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(tMain("lblFnr"))} <span style="color:#b45309;font-weight:700;">(⚠️)</span></label>
+            <input type="text" id="em-fnr" class="form-control" maxlength="11" value="${escapeHtml(editM.fnr || "")}" data-orig-fnr="${escapeHtml(editM.fnr || "")}" />
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(tMain("lblPhone"))}</label>
+            <input type="text" id="em-ph" class="form-control" value="${escapeHtml(editM.phone || "")}" />
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(tMain("lblEmail"))}</label>
+            <input type="email" id="em-email" class="form-control" value="${escapeHtml(editM.email || "")}" />
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(tMain("lblAddress"))}</label>
+            <input type="text" id="em-addr" class="form-control" value="${escapeHtml(editM.address || "")}" />
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(tAdm("colGroup"))}</label>
+            <select id="em-grp" class="form-control">
+              ${groups.map(g => `<option value="${g.key}" ${(editM.group || "all") === g.key ? "selected" : ""}>${escapeHtml(pickLang(g.labels, lang))}</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(tAdm("colStatus"))}</label>
+            <select id="em-status" class="form-control">
+              <option value="active" ${editM.status !== "withdrawn" ? "selected" : ""}>${escapeHtml(tAdm("statusActive"))}</option>
+              <option value="withdrawn" ${editM.status === "withdrawn" ? "selected" : ""}>${escapeHtml(tAdm("statusWithdrawn"))}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(L.lblRegDate)}</label>
+            <input type="date" id="em-reg" class="form-control" value="${escapeHtml(editM.registeredAt || new Date().toISOString().slice(0, 10))}" />
+          </div>
+          <div class="form-group" style="display:flex;align-items:center;padding-top:22px;">
+            <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;">
+              <input type="checkbox" id="em-conf15" ${editM.confirmedAfter15 ? "checked" : ""} />
+              <span>${escapeHtml(L.lblConfirm15)}</span>
+            </label>
+          </div>
+        </div>
+        <div id="adm-mem-edit-err" class="alert-box alert-error" style="display:none;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <button type="button" class="btn btn-primary" id="adm-mem-edit-save">${escapeHtml(L.applyEditBtn)}</button>
+          <button type="button" class="btn btn-outline" id="adm-mem-edit-cancel-2">${escapeHtml(L.cancelEditBtn)}</button>
+        </div>
+      </div>
+    ` : "";
 
     const rows = list.map(m => {
       const parsed = parseNorwegianFnr(m.fnr);
@@ -1791,7 +1877,7 @@
             : `<span style="background:#fef3c7;color:#92400e;padding:2px 7px;border-radius:99px;font-size:0.74rem;font-weight:700;">⚠️ ${escapeHtml(tAdm("needs15Confirm"))}</span>`)
         : "";
       return `
-        <tr>
+        <tr style="${editingMemberId === m.id ? "background:#fef9c3;" : ""}">
           <td><strong>${escapeHtml(m.firstName)} ${escapeHtml(m.lastName)}</strong><br/>${badge15}</td>
           <td>${escapeHtml(m.fnr)}</td>
           <td>${ageNow} / ${ageReg}</td>
@@ -1799,7 +1885,8 @@
           <td style="white-space:normal;min-width:140px;">${escapeHtml(m.address)}</td>
           <td>${escapeHtml(m.group || "all")}</td>
           <td>${m.status === "withdrawn" ? escapeHtml(tAdm("statusWithdrawn")) : escapeHtml(tAdm("statusActive"))}</td>
-          <td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn btn-outline btn-sm adm-edit-mem" data-id="${m.id}">${escapeHtml(tMain("btnEdit"))}</button>
             ${isUnder15 && !m.confirmedAfter15 ? `<button type="button" class="btn btn-gold btn-sm adm-conf15-mem" data-id="${m.id}">${escapeHtml(tAdm("markConfirmed"))}</button>` : ""}
             <button type="button" class="btn btn-danger btn-sm adm-del-mem" data-id="${m.id}">${escapeHtml(tMain("btnDelete"))}</button>
           </td>
@@ -1808,6 +1895,9 @@
 
     box.innerHTML = `
       <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("membersHead"))} (${list.length})</h4>
+
+      <div id="adm-mem-status" class="alert-box alert-success" style="display:none;margin-bottom:10px;"></div>
+      ${editFormHtml}
 
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center;">
         <input type="search" id="adm-mem-search" class="form-control" style="flex:1;min-width:220px;" value="${escapeHtml(memberSearchQuery)}" placeholder="${escapeHtml(tMain("searchMembersPh"))}" />
@@ -1853,6 +1943,77 @@
       </div>
     `;
 
+    // Note: Inputs inside #adm-mem-edit-card do NOT mutate STORE on input/change.
+    // Changes are committed ONLY when clicking #adm-mem-edit-save ("التعديل لاعتماد التعديلات").
+    const cancelEdit = () => {
+      editingMemberId = null;
+      renderAdmMembers();
+    };
+    const c1 = document.getElementById("adm-mem-edit-cancel");
+    const c2 = document.getElementById("adm-mem-edit-cancel-2");
+    if (c1) c1.addEventListener("click", cancelEdit);
+    if (c2) c2.addEventListener("click", cancelEdit);
+
+    const saveEditBtn = document.getElementById("adm-mem-edit-save");
+    if (saveEditBtn && editM) {
+      saveEditBtn.addEventListener("click", () => {
+        const errBox = document.getElementById("adm-mem-edit-err");
+        const fn = document.getElementById("em-fn").value.trim();
+        const ln = document.getElementById("em-ln").value.trim();
+        const newFnr = document.getElementById("em-fnr").value.replace(/\D/g, "");
+        const origFnr = String(editM.fnr || "").replace(/\D/g, "");
+
+        if (!fn || !ln) {
+          if (errBox) {
+            errBox.style.display = "block";
+            errBox.textContent = isAr ? "يرجى إدخال الاسم الأول واسم العائلة." : "Fornavn og etternavn må fylles ut.";
+          }
+          return;
+        }
+
+        if (newFnr) {
+          const parsedFnr = parseNorwegianFnr(newFnr);
+          if (!parsedFnr.valid) {
+            if (errBox) {
+              errBox.style.display = "block";
+              errBox.textContent = L.invalidFnrMsg;
+            }
+            return;
+          }
+        }
+
+        // Require explicit confirmation alert when National ID (Fødselsnummer) is modified
+        if (newFnr !== origFnr) {
+          if (!confirm(L.confirmFnrChange)) {
+            return;
+          }
+        }
+
+        const idx = (STORE.members || []).findIndex(x => x.id === editM.id);
+        if (idx >= 0) {
+          STORE.members[idx] = {
+            ...STORE.members[idx],
+            firstName: fn,
+            lastName: ln,
+            fnr: newFnr,
+            phone: normalizeNorwayPhone(document.getElementById("em-ph").value),
+            email: document.getElementById("em-email").value.trim(),
+            address: document.getElementById("em-addr").value.trim(),
+            group: document.getElementById("em-grp").value,
+            status: document.getElementById("em-status").value,
+            registeredAt: document.getElementById("em-reg").value || STORE.members[idx].registeredAt,
+            confirmedAfter15: document.getElementById("em-conf15").checked
+          };
+        }
+
+        editingMemberId = null;
+        saveStore(true);
+        renderAdmMembers();
+        const st = document.getElementById("adm-mem-status");
+        if (st) { st.style.display = "block"; st.textContent = "✅ " + tAdm("savedOk"); }
+      });
+    }
+
     document.getElementById("adm-mem-search").addEventListener("input", (e) => {
       memberSearchQuery = e.target.value;
       renderAdmMembers();
@@ -1867,7 +2028,7 @@
       importMembersSpreadsheet(e.target.files[0], (imported) => {
         if (!imported.length) return;
         STORE.members = [...imported, ...(STORE.members || [])];
-        saveStore();
+        saveStore(true);
         renderAdmMembers();
         alert(`${tAdm("importDone")} ${imported.length}`);
       });
@@ -1920,19 +2081,27 @@
         registeredAt: new Date().toISOString().slice(0, 10),
         confirmedAfter15: false
       });
-      saveStore();
+      saveStore(true);
       renderAdmMembers();
     });
 
+    box.querySelectorAll(".adm-edit-mem").forEach(b => b.addEventListener("click", () => {
+      editingMemberId = b.dataset.id;
+      renderAdmMembers();
+      const card = document.getElementById("adm-mem-edit-card");
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }));
+
     box.querySelectorAll(".adm-conf15-mem").forEach(b => b.addEventListener("click", () => {
       const m = STORE.members.find(x => x.id === b.dataset.id);
-      if (m) { m.confirmedAfter15 = true; saveStore(); renderAdmMembers(); }
+      if (m) { m.confirmedAfter15 = true; saveStore(true); renderAdmMembers(); }
     }));
 
     box.querySelectorAll(".adm-del-mem").forEach(b => b.addEventListener("click", () => {
       if (!confirm(tAdm("confirmDel"))) return;
+      if (editingMemberId === b.dataset.id) editingMemberId = null;
       STORE.members = STORE.members.filter(x => x.id !== b.dataset.id);
-      saveStore(); renderAdmMembers();
+      saveStore(true); renderAdmMembers();
     }));
   }
 
