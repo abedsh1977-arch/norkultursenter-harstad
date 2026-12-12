@@ -62,7 +62,13 @@
   }
 
   function closeModal(el) {
-    if (el) el.classList.remove("open");
+    if (el) {
+      if (el.id === "modal-quran-reader") {
+        const aud = el.querySelector("audio");
+        if (aud) { try { aud.pause(); } catch {} }
+      }
+      el.classList.remove("open");
+    }
   }
 
   function renderModalContent(id) {
@@ -80,6 +86,7 @@
     else if (id === "modal-contact") renderContactModal();
     else if (id === "modal-monthly-plan") renderMonthlyPlanModal();
     else if (id === "modal-greetings") renderGreetingsModal();
+    else if (id === "modal-quran-reader") renderQuranReaderModal();
   }
 
   // =========================================================================
@@ -88,6 +95,8 @@
   function applyLanguage(lang) {
     if (!window.NKS_I18N || !window.NKS_I18N[lang]) lang = "nb";
     currentLang = lang;
+    quranTransLang = null;
+    quranViewMode = null;
     localStorage.setItem("nks_lang", lang);
 
     const dict = window.NKS_I18N[lang];
@@ -105,6 +114,7 @@
     });
 
     updateBylawsPdfButtonLabel();
+    updateQuranReaderLabels();
     const archSearch = document.getElementById("archive-search-input");
     if (archSearch) archSearch.placeholder = dict.searchMembersPh ? `${dict.navNews}...` : "...";
 
@@ -1133,6 +1143,461 @@
     return String(nameVal);
   }
 
+  // =========================================================================
+  // 10A. HOLY QURAN BOOK-STYLE READER (604 Pages, 7 Languages, Flip & Audio)
+  // =========================================================================
+  const QURAN_SURAHS = [[1, "الفاتحة", "Al-Fatihah", 1], [2, "البقرة", "Al-Baqarah", 2], [3, "آل عمران", "Ali 'Imran", 50], [4, "النساء", "An-Nisa", 77], [5, "المائدة", "Al-Ma'idah", 106], [6, "الأنعام", "Al-An'am", 128], [7, "الأعراف", "Al-A'raf", 151], [8, "الأنفال", "Al-Anfal", 177], [9, "التوبة", "At-Tawbah", 187], [10, "يونس", "Yunus", 208], [11, "هود", "Hud", 221], [12, "يوسف", "Yusuf", 235], [13, "الرعد", "Ar-Ra'd", 249], [14, "إبراهيم", "Ibrahim", 255], [15, "الحجر", "Al-Hijr", 262], [16, "النحل", "An-Nahl", 267], [17, "الإسراء", "Al-Isra", 282], [18, "الكهف", "Al-Kahf", 293], [19, "مريم", "Maryam", 305], [20, "طه", "Taha", 312], [21, "الأنبياء", "Al-Anbya", 322], [22, "الحج", "Al-Hajj", 332], [23, "المؤمنون", "Al-Mu'minun", 342], [24, "النور", "An-Nur", 350], [25, "الفرقان", "Al-Furqan", 359], [26, "الشعراء", "Ash-Shu'ara", 367], [27, "النمل", "An-Naml", 377], [28, "القصص", "Al-Qasas", 385], [29, "العنكبوت", "Al-'Ankabut", 396], [30, "الروم", "Ar-Rum", 404], [31, "لقمان", "Luqman", 411], [32, "السجدة", "As-Sajdah", 415], [33, "الأحزاب", "Al-Ahzab", 418], [34, "سبأ", "Saba", 428], [35, "فاطر", "Fatir", 434], [36, "يس", "Ya-Sin", 440], [37, "الصافات", "As-Saffat", 446], [38, "ص", "Sad", 453], [39, "الزمر", "Az-Zumar", 458], [40, "غافر", "Ghafir", 467], [41, "فصلت", "Fussilat", 477], [42, "الشورى", "Ash-Shuraa", 483], [43, "الزخرف", "Az-Zukhruf", 489], [44, "الدخان", "Ad-Dukhan", 496], [45, "الجاثية", "Al-Jathiyah", 499], [46, "الأحقاف", "Al-Ahqaf", 502], [47, "محمد", "Muhammad", 507], [48, "الفتح", "Al-Fath", 511], [49, "الحجرات", "Al-Hujurat", 515], [50, "ق", "Qaf", 518], [51, "الذاريات", "Adh-Dhariyat", 520], [52, "الطور", "At-Tur", 523], [53, "النجم", "An-Najm", 526], [54, "القمر", "Al-Qamar", 528], [55, "الرحمن", "Al-Rahman", 531], [56, "الواقعة", "Al-Waqi'ah", 534], [57, "الحديد", "Al-Hadid", 537], [58, "المجادلة", "Al-Mujadila", 542], [59, "الحشر", "Al-Hashr", 545], [60, "الممتحنة", "Al-Mumtahanah", 549], [61, "الصف", "As-Saf", 551], [62, "الجمعة", "Al-Jumu'ah", 553], [63, "المنافقون", "Al-Munafiqun", 554], [64, "التغابن", "At-Taghabun", 556], [65, "الطلاق", "At-Talaq", 558], [66, "التحريم", "At-Tahrim", 560], [67, "الملك", "Al-Mulk", 562], [68, "القلم", "Al-Qalam", 564], [69, "الحاقة", "Al-Haqqah", 566], [70, "المعارج", "Al-Ma'arij", 568], [71, "نوح", "Nuh", 570], [72, "الجن", "Al-Jinn", 572], [73, "المزمل", "Al-Muzzammil", 574], [74, "المدثر", "Al-Muddaththir", 575], [75, "القيامة", "Al-Qiyamah", 577], [76, "الإنسان", "Al-Insan", 578], [77, "المرسلات", "Al-Mursalat", 580], [78, "النبأ", "An-Naba", 582], [79, "النازعات", "An-Nazi'at", 583], [80, "عبس", "'Abasa", 585], [81, "التكوير", "At-Takwir", 586], [82, "الانفطار", "Al-Infitar", 587], [83, "المطففين", "Al-Mutaffifin", 587], [84, "الانشقاق", "Al-Inshiqaq", 589], [85, "البروج", "Al-Buruj", 590], [86, "الطارق", "At-Tariq", 591], [87, "الأعلى", "Al-A'la", 591], [88, "الغاشية", "Al-Ghashiyah", 592], [89, "الفجر", "Al-Fajr", 593], [90, "البلد", "Al-Balad", 594], [91, "الشمس", "Ash-Shams", 595], [92, "الليل", "Al-Layl", 595], [93, "الضحى", "Ad-Duhaa", 596], [94, "الشرح", "Ash-Sharh", 596], [95, "التين", "At-Tin", 597], [96, "العلق", "Al-'Alaq", 597], [97, "القدر", "Al-Qadr", 598], [98, "البينة", "Al-Bayyinah", 598], [99, "الزلزلة", "Az-Zalzalah", 599], [100, "العاديات", "Al-'Adiyat", 599], [101, "القارعة", "Al-Qari'ah", 600], [102, "التكاثر", "At-Takathur", 600], [103, "العصر", "Al-'Asr", 601], [104, "الهمزة", "Al-Humazah", 601], [105, "الفيل", "Al-Fil", 601], [106, "قريش", "Quraysh", 602], [107, "الماعون", "Al-Ma'un", 602], [108, "الكوثر", "Al-Kawthar", 602], [109, "الكافرون", "Al-Kafirun", 603], [110, "النصر", "An-Nasr", 603], [111, "المسد", "Al-Masad", 603], [112, "الإخلاص", "Al-Ikhlas", 604], [113, "الفلق", "Al-Falaq", 604], [114, "الناس", "An-Nas", 604]];
+
+  const QURAN_LANG_EDITIONS = {
+    ar: { edition: "ar.muyassar", label: "العربية (التفسير الميسر)", qcom: (p) => `https://quran.com/ar/page/${p}` },
+    nb: { edition: "no.berg", label: "Norsk (Einar Berg)", qcom: (p) => `https://quran.com/page/${p}?translations=41` },
+    en: { edition: "en.sahih", label: "English (Saheeh International)", qcom: (p) => `https://quran.com/en/page/${p}` },
+    ur: { edition: "ur.jalandhry", label: "اردو (جالندھری)", qcom: (p) => `https://quran.com/ur/page/${p}` },
+    so: { edition: "so.abduh", label: "Soomaali (M. M. Cabduh)", qcom: (p) => `https://quran.com/page/${p}?translations=46` },
+    tr: { edition: "tr.diyanet", label: "Türkçe (Diyanet İşleri)", qcom: (p) => `https://quran.com/tr/page/${p}` },
+    ku: { edition: "ku.asan", label: "Kurdî (Burhan M. Amin)", qcom: (p) => `https://quran.com/page/${p}?translations=81` }
+  };
+
+  const QURAN_READER_UI = {
+    nb: {
+      iconLabel: "Den hellige Koranen",
+      modalTitle: "📖 Den hellige Koranen – Bokvisning",
+      modeBook: "📖 Bokvisning (Mushaf)",
+      modeTrans: "🌐 Med oversettelse",
+      surahLbl: "Surah",
+      pageLbl: "Side",
+      juzLbl: "Juz",
+      prevPage: "← Forrige side",
+      nextPage: "Neste side →",
+      audioLbl: "🔊 Lytt til resitasjon (Alafasy)",
+      loading: "Laster koransiden...",
+      errLoad: "Kunne ikke laste koransiden akkurat nå. Prøv igjen eller åpne direkte på Quran.com.",
+      retry: "Prøv igjen",
+      openQcom: "Åpne på Quran.com ↗",
+      swipeHint: "Tips: Bla med knappene, piltastene (←/→) eller sveip på mobil."
+    },
+    ar: {
+      iconLabel: "القرآن الكريم",
+      modalTitle: "📖 المصحف الشريف – تصفح كالكتاب",
+      modeBook: "📖 وضع المصحف (صفحتان)",
+      modeTrans: "🌐 وضع الترجمة / التفسير",
+      surahLbl: "السورة",
+      pageLbl: "الصفحة",
+      juzLbl: "الجزء",
+      prevPage: "→ الصفحة السابقة",
+      nextPage: "الصفحة التالية ←",
+      audioLbl: "🔊 الاستماع للتلاوة (مشاري العفاسي)",
+      loading: "جارٍ تحميل صفحات المصحف الشريف...",
+      errLoad: "تعذّر تحميل الصفحة حالياً، يرجى المحاولة مرة أخرى أو الفتح المباشر في موقع Quran.com.",
+      retry: "إعادة المحاولة",
+      openQcom: "فتح في Quran.com ↗",
+      swipeHint: "يمكنك تقليب الصفحات بالأزرار أو أسهم لوحة المفاتيح أو السحب على شاشة الهاتف."
+    },
+    en: {
+      iconLabel: "The Holy Quran",
+      modalTitle: "📖 The Holy Quran – Book Reader",
+      modeBook: "📖 Book Spread (Mushaf)",
+      modeTrans: "🌐 With Translation",
+      surahLbl: "Surah",
+      pageLbl: "Page",
+      juzLbl: "Juz",
+      prevPage: "← Previous Page",
+      nextPage: "Next Page →",
+      audioLbl: "🔊 Listen to Recitation (Alafasy)",
+      loading: "Loading Quran page...",
+      errLoad: "Could not load this page right now. Please retry or open directly on Quran.com.",
+      retry: "Retry",
+      openQcom: "Open on Quran.com ↗",
+      swipeHint: "Flip pages using buttons, arrow keys (←/→), or swipe on mobile."
+    },
+    ur: {
+      iconLabel: "قرآنِ کریم",
+      modalTitle: "📖 قرآنِ کریم – کتابی مطالعہ",
+      modeBook: "📖 مصحف (کتابی انداز)",
+      modeTrans: "🌐 ترجمہ کے ساتھ",
+      surahLbl: "سورۃ",
+      pageLbl: "صفحہ",
+      juzLbl: "پارہ",
+      prevPage: "→ پچھلا صفحہ",
+      nextPage: "اگلا صفحہ ←",
+      audioLbl: "🔊 تلاوت سنیں (العفاسی)",
+      loading: "قرآن کا صفحہ لوڈ ہو رہا ہے...",
+      errLoad: "صفحہ لوڈ نہیں ہو سکا، دوبارہ کوشش کریں یا Quran.com پر کھولیں۔",
+      retry: "دوبارہ کوشش کریں",
+      openQcom: "Quran.com پر کھولیں ↗",
+      swipeHint: "صفحات پلٹنے کے لیے بٹن یا موبائل پر سوائپ استعمال کریں۔"
+    },
+    so: {
+      iconLabel: "Quraanka Kariimka",
+      modalTitle: "📖 Quraanka Kariimka – Habka Buugga",
+      modeBook: "📖 Habka Kitaabka",
+      modeTrans: "🌐 Turjumaadda",
+      surahLbl: "Suuradda",
+      pageLbl: "Bogga",
+      juzLbl: "Juz",
+      prevPage: "← Bogga hore",
+      nextPage: "Bogga xiga →",
+      audioLbl: "🔊 Dhageyso Akhriska (Alafasy)",
+      loading: "Bogga Quraanka waa la soo dejinayaa...",
+      errLoad: "Bogga lama soo dejin karin hadda. Isku day mar kale ama ku fur Quran.com.",
+      retry: "Isku day mar kale",
+      openQcom: "Ku fur Quran.com ↗",
+      swipeHint: "U rog bogagga adigoo adeegsanaya badhamada ama fallaaraha."
+    },
+    tr: {
+      iconLabel: "Kur'an-ı Kerim",
+      modalTitle: "📖 Kur'an-ı Kerim – Kitap Görünümü",
+      modeBook: "📖 Mushaf (Kitap Modu)",
+      modeTrans: "🌐 Meal ile Oku",
+      surahLbl: "Sure",
+      pageLbl: "Sayfa",
+      juzLbl: "Cüz",
+      prevPage: "← Önceki Sayfa",
+      nextPage: "Sonraki Sayfa →",
+      audioLbl: "🔊 Tilavet Dinle (Alafasy)",
+      loading: "Sayfa yükleniyor...",
+      errLoad: "Sayfa şu anda yüklenemedi. Tekrar deneyin veya Quran.com üzerinden açın.",
+      retry: "Tekrar Dene",
+      openQcom: "Quran.com'da Aç ↗",
+      swipeHint: "Sayfaları düğmelerle, ok tuşlarıyla veya mobilde kaydırarak çevirebilirsiniz."
+    },
+    ku: {
+      iconLabel: "Qur'ana Pîroz",
+      modalTitle: "📖 Qur'ana Pîroz – Xwendina Pirtûkê",
+      modeBook: "📖 Şêwaza Pirtûkê",
+      modeTrans: "🌐 Bi Wergerê re",
+      surahLbl: "Sûre",
+      pageLbl: "Rûpel",
+      juzLbl: "Cuz",
+      prevPage: "← Rûpela Berê",
+      nextPage: "Rûpela Pêş →",
+      audioLbl: "🔊 Guhdariya Xwendinê (Alafasy)",
+      loading: "Rûpela Qur'anê tê barkirin...",
+      errLoad: "Niha rûpel nehat barkirin. Dîsa biceribîne an li ser Quran.com veke.",
+      retry: "Dîsa Biceribîne",
+      openQcom: "Li Quran.com Veke ↗",
+      swipeHint: "Bi bişkokan an tîrên klavyeyê rûpelan bizivirîne."
+    }
+  };
+
+  let quranPage = Math.max(1, Math.min(604, parseInt(localStorage.getItem("nks_quran_last_page") || "1", 10) || 1));
+  let quranViewMode = null; // null => auto ("book" for Arabic, "trans" for other languages)
+  let quranTransLang = null; // null => follow active site currentLang
+  let quranFontRem = 1.45;
+  let quranLastFlipDir = "";
+  let quranShowAudio = false;
+  const quranPageCache = {};
+  let quranRenderToken = 0;
+
+  function getQuranUi() {
+    return QURAN_READER_UI[currentLang] || QURAN_READER_UI.nb;
+  }
+
+  function updateQuranReaderLabels() {
+    const ui = getQuranUi();
+    const qiLbl = document.getElementById("qi-quran-book-label");
+    if (qiLbl) qiLbl.textContent = ui.iconLabel;
+    const ddLbl = document.getElementById("dd-quran-book-label");
+    if (ddLbl) ddLbl.textContent = ui.iconLabel;
+    const mTitle = document.getElementById("quran-reader-modal-title");
+    if (mTitle) mTitle.textContent = ui.modalTitle;
+    const extBtn = document.getElementById("btn-open-quran-external");
+    if (extBtn) {
+      const tLang = quranTransLang || currentLang;
+      const cfg = QURAN_LANG_EDITIONS[tLang] || QURAN_LANG_EDITIONS.en;
+      extBtn.href = cfg.qcom(quranPage);
+      extBtn.textContent = ui.openQcom;
+    }
+  }
+
+  function toArabicIndicDigits(n) {
+    return String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+  }
+
+  function getSurahForPage(pageNum) {
+    let found = QURAN_SURAHS[0];
+    for (const s of QURAN_SURAHS) {
+      if (s[3] <= pageNum) found = s;
+      else break;
+    }
+    return found;
+  }
+
+  async function fetchQuranPageEdition(pageNum, edition) {
+    const key = `${pageNum}::${edition}`;
+    if (quranPageCache[key]) return quranPageCache[key];
+    const url = `https://api.alquran.cloud/v1/page/${pageNum}/${edition}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const json = await res.json();
+    if (!json || json.code !== 200 || !json.data || !Array.isArray(json.data.ayahs)) {
+      throw new Error("Invalid payload");
+    }
+    quranPageCache[key] = json.data;
+    return json.data;
+  }
+
+  function stripLeadingBismillah(text, surahNum, ayahInSurah) {
+    if (ayahInSurah !== 1 || surahNum === 1 || surahNum === 9) return text;
+    // Strip standard Uthmani Bismillah prefix when API prepends it to ayah 1
+    const cleaned = String(text || "").replace(/^بِسْمِ\s+ٱللَّهِ\s+ٱلرَّحْمَٰنِ\s+ٱلرَّحِيمِ\s*/u, "").trim();
+    return cleaned || text;
+  }
+
+  function buildMushafSinglePageHtml(pageData, pageNum, ui) {
+    const ayahs = pageData.ayahs || [];
+    const juz = ayahs[0] ? ayahs[0].juz : "";
+    const surahNames = [...new Set(ayahs.map(a => a.surah && a.surah.name).filter(Boolean))].join(" • ");
+    let bodyHtml = "";
+    let flowOpen = false;
+
+    ayahs.forEach((a) => {
+      const sNum = a.surah ? a.surah.number : 1;
+      const isStart = a.numberInSurah === 1;
+      if (isStart) {
+        if (flowOpen) { bodyHtml += "</div>"; flowOpen = false; }
+        bodyHtml += `<div class="qr-surah-banner">${U.escapeHtml((a.surah && a.surah.name) || "")}</div>`;
+        if (sNum !== 1 && sNum !== 9) {
+          bodyHtml += `<div class="qr-bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`;
+        }
+      }
+      if (!flowOpen) {
+        bodyHtml += `<div class="qr-arabic-flow" style="font-size:${quranFontRem}rem;">`;
+        flowOpen = true;
+      }
+      const txt = stripLeadingBismillah(a.text, sNum, a.numberInSurah);
+      bodyHtml += `${U.escapeHtml(txt)} <span class="qr-ayah-num">﴿${toArabicIndicDigits(a.numberInSurah)}﴾</span> `;
+    });
+    if (flowOpen) bodyHtml += "</div>";
+
+    return `
+      <div class="qr-mushaf-page">
+        <div class="qr-page-frame">
+          <div class="qr-page-meta">
+            <span>${U.escapeHtml(surahNames)}</span>
+            <span>${U.escapeHtml(ui.juzLbl)} ${U.escapeHtml(currentLang === "ar" ? toArabicIndicDigits(juz) : juz)}</span>
+          </div>
+          ${bodyHtml}
+        </div>
+        <div class="qr-page-foot">— ${U.escapeHtml(ui.pageLbl)} ${currentLang === "ar" ? toArabicIndicDigits(pageNum) : pageNum} —</div>
+      </div>`;
+  }
+
+  function buildTranslationPageHtml(arData, trData, pageNum, ui, tLang) {
+    const ayahs = arData.ayahs || [];
+    const trAyahs = (trData && trData.ayahs) || [];
+    const juz = ayahs[0] ? ayahs[0].juz : "";
+    const surahNames = [...new Set(ayahs.map(a => a.surah && (currentLang === "ar" ? a.surah.name : `${a.surah.englishName} (${a.surah.name})` )).filter(Boolean))].join(" • ");
+    const trDir = (tLang === "ar" || tLang === "ur") ? "rtl" : "ltr";
+
+    let itemsHtml = "";
+    ayahs.forEach((a, idx) => {
+      const sNum = a.surah ? a.surah.number : 1;
+      if (a.numberInSurah === 1) {
+        const sHead = tLang === "ar"
+          ? ((a.surah && a.surah.name) || "")
+          : `${(a.surah && a.surah.englishName) || ""} — ${(a.surah && a.surah.name) || ""}`;
+        itemsHtml += `<div class="qr-surah-banner">${U.escapeHtml(sHead)}</div>`;
+        if (sNum !== 1 && sNum !== 9) {
+          itemsHtml += `<div class="qr-bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`;
+        }
+      }
+      const arTxt = stripLeadingBismillah(a.text, sNum, a.numberInSurah);
+      const trItem = trAyahs[idx];
+      const trTxt = trItem ? trItem.text : "";
+      itemsHtml += `
+        <div class="qr-trans-row">
+          <div class="qr-trans-ar" style="font-size:${quranFontRem}rem;">
+            ${U.escapeHtml(arTxt)} <span class="qr-ayah-num">﴿${toArabicIndicDigits(a.numberInSurah)}﴾</span>
+          </div>
+          ${trTxt ? `<div class="qr-trans-txt" dir="${trDir}"><strong>[${sNum}:${a.numberInSurah}]</strong> ${U.escapeHtml(trTxt)}</div>` : ""}
+        </div>`;
+    });
+
+    return `
+      <div class="qr-mushaf-page" dir="ltr">
+        <div class="qr-page-frame">
+          <div class="qr-page-meta" dir="${trDir}">
+            <span>${U.escapeHtml(surahNames)}</span>
+            <span>${U.escapeHtml(ui.juzLbl)} ${U.escapeHtml(juz)} • ${U.escapeHtml(ui.pageLbl)} ${pageNum} / 604</span>
+          </div>
+          <div class="qr-trans-list">${itemsHtml}</div>
+        </div>
+        <div class="qr-page-foot">— ${U.escapeHtml(ui.pageLbl)} ${pageNum} / 604 —</div>
+      </div>`;
+  }
+
+  function stepQuranPage(delta) {
+    const effectiveMode = quranViewMode || (currentLang === "ar" ? "book" : "trans");
+    const isSpread = effectiveMode === "book" && window.innerWidth > 860;
+    const step = isSpread ? (delta > 0 ? 2 : -2) : (delta > 0 ? 1 : -1);
+    let target = quranPage + step;
+    if (isSpread && target > 1 && target % 2 === 0) target = delta > 0 ? target + 1 : target - 1;
+    quranPage = Math.max(1, Math.min(604, target));
+    quranLastFlipDir = delta > 0 ? "next" : "prev";
+    localStorage.setItem("nks_quran_last_page", String(quranPage));
+    renderQuranReaderModal();
+  }
+
+  async function renderQuranReaderModal() {
+    updateQuranReaderLabels();
+    const body = document.getElementById("quran-reader-body");
+    if (!body) return;
+
+    const ui = getQuranUi();
+    const effectiveMode = quranViewMode || (currentLang === "ar" ? "book" : "trans");
+    const activeTLang = quranTransLang || currentLang;
+    const tCfg = QURAN_LANG_EDITIONS[activeTLang] || QURAN_LANG_EDITIONS.en;
+    const curSurah = getSurahForPage(quranPage);
+    const isSpread = effectiveMode === "book" && window.innerWidth > 860;
+
+    // Update header external Quran.com link
+    const extBtn = document.getElementById("btn-open-quran-external");
+    if (extBtn) {
+      extBtn.href = tCfg.qcom(quranPage);
+      extBtn.textContent = ui.openQcom;
+    }
+
+    const surahOptions = QURAN_SURAHS.map(s =>
+      `<option value="${s[3]}" ${s[0] === curSurah[0] ? "selected" : ""}>${s[0]}. ${U.escapeHtml(currentLang === "ar" || currentLang === "ur" ? s[1] : `${s[2]} – ${s[1]}`)}</option>`
+    ).join("");
+
+    const langOptions = Object.keys(QURAN_LANG_EDITIONS).map(k =>
+      `<option value="${k}" ${k === activeTLang ? "selected" : ""}>${U.escapeHtml(QURAN_LANG_EDITIONS[k].label)}</option>`
+    ).join("");
+
+    const audioSrc = `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${curSurah[0]}.mp3`;
+
+    body.innerHTML = `
+      <div class="qr-toolbar">
+        <div class="qr-toolbar-group">
+          <button type="button" class="btn ${effectiveMode === "book" ? "btn-primary" : "btn-outline"} btn-sm" id="qr-mode-book">${U.escapeHtml(ui.modeBook)}</button>
+          <button type="button" class="btn ${effectiveMode === "trans" ? "btn-primary" : "btn-outline"} btn-sm" id="qr-mode-trans">${U.escapeHtml(ui.modeTrans)}</button>
+        </div>
+        <div class="qr-toolbar-group">
+          <select id="qr-surah-select" aria-label="${U.escapeHtml(ui.surahLbl)}">${surahOptions}</select>
+          <label style="font-size:0.82rem;font-weight:700;display:inline-flex;align-items:center;gap:4px;">
+            ${U.escapeHtml(ui.pageLbl)}:
+            <input type="number" id="qr-page-input" min="1" max="604" value="${quranPage}" style="width:68px;" />
+            <span style="opacity:0.7;">/ 604</span>
+          </label>
+        </div>
+        ${effectiveMode === "trans" ? `<select id="qr-trans-lang-select">${langOptions}</select>` : ""}
+        <div class="qr-spacer"></div>
+        <div class="qr-toolbar-group">
+          <button type="button" class="btn btn-outline btn-sm" id="qr-font-dec" title="A-">A-</button>
+          <button type="button" class="btn btn-outline btn-sm" id="qr-font-inc" title="A+">A+</button>
+          <button type="button" class="btn ${quranShowAudio ? "btn-gold" : "btn-outline"} btn-sm" id="qr-toggle-audio">🔊</button>
+        </div>
+      </div>
+
+      ${quranShowAudio ? `
+        <div class="qr-audio-bar">
+          <span style="font-size:0.84rem;font-weight:700;color:var(--andalus-deep);">${U.escapeHtml(ui.audioLbl)} — ${U.escapeHtml(curSurah[1])}</span>
+          <audio controls preload="none" src="${audioSrc}"></audio>
+        </div>` : ""}
+
+      <div class="qr-book-stage" id="qr-book-stage">
+        <div style="text-align:center;padding:48px 16px;font-weight:700;color:var(--andalus-deep);">
+          📖 ${U.escapeHtml(ui.loading)}
+        </div>
+      </div>
+
+      <div class="qr-nav-bar">
+        <button type="button" class="btn btn-primary btn-sm" id="qr-btn-prev" ${quranPage <= 1 ? "disabled" : ""}>${U.escapeHtml(ui.prevPage)}</button>
+        <span style="font-size:0.8rem;color:var(--ink-muted);text-align:center;">${U.escapeHtml(ui.swipeHint)}</span>
+        <button type="button" class="btn btn-primary btn-sm" id="qr-btn-next" ${quranPage >= 604 ? "disabled" : ""}>${U.escapeHtml(ui.nextPage)}</button>
+      </div>
+    `;
+
+    // Bind toolbar & navigation controls
+    document.getElementById("qr-mode-book").addEventListener("click", () => { quranViewMode = "book"; renderQuranReaderModal(); });
+    document.getElementById("qr-mode-trans").addEventListener("click", () => { quranViewMode = "trans"; renderQuranReaderModal(); });
+    document.getElementById("qr-surah-select").addEventListener("change", (e) => {
+      quranPage = Math.max(1, Math.min(604, parseInt(e.target.value, 10) || 1));
+      quranLastFlipDir = "next";
+      localStorage.setItem("nks_quran_last_page", String(quranPage));
+      renderQuranReaderModal();
+    });
+    document.getElementById("qr-page-input").addEventListener("change", (e) => {
+      quranPage = Math.max(1, Math.min(604, parseInt(e.target.value, 10) || 1));
+      quranLastFlipDir = "next";
+      localStorage.setItem("nks_quran_last_page", String(quranPage));
+      renderQuranReaderModal();
+    });
+    const tSel = document.getElementById("qr-trans-lang-select");
+    if (tSel) tSel.addEventListener("change", (e) => { quranTransLang = e.target.value; renderQuranReaderModal(); });
+    document.getElementById("qr-font-dec").addEventListener("click", () => { quranFontRem = Math.max(1.05, +(quranFontRem - 0.12).toFixed(2)); renderQuranReaderModal(); });
+    document.getElementById("qr-font-inc").addEventListener("click", () => { quranFontRem = Math.min(2.35, +(quranFontRem + 0.12).toFixed(2)); renderQuranReaderModal(); });
+    document.getElementById("qr-toggle-audio").addEventListener("click", () => { quranShowAudio = !quranShowAudio; renderQuranReaderModal(); });
+    document.getElementById("qr-btn-prev").addEventListener("click", () => stepQuranPage(-1));
+    document.getElementById("qr-btn-next").addEventListener("click", () => stepQuranPage(1));
+
+    // Touch swipe page flipping on mobile
+    const stage = document.getElementById("qr-book-stage");
+    let touchStartX = null;
+    if (stage) {
+      stage.addEventListener("touchstart", (ev) => {
+        if (ev.touches && ev.touches.length === 1) touchStartX = ev.touches[0].clientX;
+      }, { passive: true });
+      stage.addEventListener("touchend", (ev) => {
+        if (touchStartX === null || !ev.changedTouches || !ev.changedTouches.length) return;
+        const dx = ev.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 55) {
+          // In RTL Arabic book: swipe right => next page, swipe left => prev page
+          const isRtlBook = effectiveMode === "book" || currentLang === "ar" || currentLang === "ur";
+          if (isRtlBook) stepQuranPage(dx > 0 ? 1 : -1);
+          else stepQuranPage(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    }
+
+    // Fetch & render Mushaf pages
+    const myToken = ++quranRenderToken;
+    const flipCls = quranLastFlipDir === "next" ? "qr-flip-next" : (quranLastFlipDir === "prev" ? "qr-flip-prev" : "");
+    quranLastFlipDir = "";
+
+    try {
+      if (effectiveMode === "book") {
+        if (isSpread && quranPage < 604) {
+          // Align spread: page 1 (Al-Fatihah) + page 2 (Al-Baqarah) OR odd right + even left
+          const rightP = quranPage;
+          const leftP = Math.min(604, quranPage + 1);
+          const [pRight, pLeft] = await Promise.all([
+            fetchQuranPageEdition(rightP, "quran-uthmani"),
+            fetchQuranPageEdition(leftP, "quran-uthmani")
+          ]);
+          if (myToken !== quranRenderToken) return;
+          stage.innerHTML = `<div class="qr-book-spread ${flipCls}">${buildMushafSinglePageHtml(pRight, rightP, ui)}${buildMushafSinglePageHtml(pLeft, leftP, ui)}</div>`;
+        } else {
+          const pData = await fetchQuranPageEdition(quranPage, "quran-uthmani");
+          if (myToken !== quranRenderToken) return;
+          stage.innerHTML = `<div class="qr-book-spread single-page ${flipCls}">${buildMushafSinglePageHtml(pData, quranPage, ui)}</div>`;
+        }
+      } else {
+        const [arData, trData] = await Promise.all([
+          fetchQuranPageEdition(quranPage, "quran-uthmani"),
+          fetchQuranPageEdition(quranPage, tCfg.edition).catch(() => fetchQuranPageEdition(quranPage, "en.sahih").catch(() => null))
+        ]);
+        if (myToken !== quranRenderToken) return;
+        stage.innerHTML = `<div class="qr-book-spread single-page ${flipCls}">${buildTranslationPageHtml(arData, trData, quranPage, ui, activeTLang)}</div>`;
+      }
+    } catch (err) {
+      if (myToken !== quranRenderToken) return;
+      stage.innerHTML = `
+        <div class="alert-box alert-warn" style="text-align:center;padding:22px;">
+          <p style="margin:0 0 12px;font-weight:700;">⚠️ ${U.escapeHtml(ui.errLoad)}</p>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="qr-retry-btn">↻ ${U.escapeHtml(ui.retry)}</button>
+            <a href="${U.escapeHtml(tCfg.qcom(quranPage))}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">${U.escapeHtml(ui.openQcom)}</a>
+          </div>
+        </div>`;
+      const rb = document.getElementById("qr-retry-btn");
+      if (rb) rb.addEventListener("click", () => renderQuranReaderModal());
+    }
+  }
+
   function renderQuranSchoolModal() {
     const body = document.getElementById("quran-school-body");
     if (!body) return;
@@ -1850,6 +2315,7 @@
     const body = document.getElementById("sitemap-modal-body");
     if (!body) return;
     const links = [
+      ["modal-quran-reader", "__quranBook__"],
       ["modal-quran-school", "ddQuranSchool"],
       ["modal-mosque", "ddMosque"],
       ["modal-gallery", "ddGallery"],
@@ -1867,7 +2333,7 @@
       <div class="board-grid">
         ${links.map(([mid, key]) => `
           <button type="button" class="btn btn-outline" style="justify-content:flex-start;" data-modal="${mid}">
-            🔗 ${U.escapeHtml(U.tMain(key))}
+            🔗 ${U.escapeHtml(key === "__quranBook__" ? getQuranUi().iconLabel : U.tMain(key))}
           </button>
         `).join("")}
       </div>`;
@@ -2387,9 +2853,15 @@
 
     // Escape closes normal visitor modals ONLY (never accidentally closes Admin Panel!)
     document.addEventListener("keydown", (e) => {
+      const qrModal = document.getElementById("modal-quran-reader");
+      if (qrModal && qrModal.classList.contains("open") && document.activeElement && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT") {
+        const isRtlBook = (quranViewMode || (currentLang === "ar" ? "book" : "trans")) === "book" || currentLang === "ar" || currentLang === "ur";
+        if (e.key === "ArrowLeft") { e.preventDefault(); stepQuranPage(isRtlBook ? 1 : -1); return; }
+        if (e.key === "ArrowRight") { e.preventDefault(); stepQuranPage(isRtlBook ? -1 : 1); return; }
+      }
       if (e.key === "Escape") {
         document.querySelectorAll(".modal-backdrop.open").forEach(m => {
-          if (m.id !== "modal-admin-panel") m.classList.remove("open");
+          if (m.id !== "modal-admin-panel") closeModal(m);
         });
       }
     });

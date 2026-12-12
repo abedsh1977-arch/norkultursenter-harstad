@@ -2257,6 +2257,7 @@
     const iconChoices = [
       ["images/icon-mosque.png", isAr ? "أيقونة المسجد" : "Moské"],
       ["images/icon-about.png", isAr ? "أيقونة المركز" : "Om senteret"],
+      ["images/icon-quran-book.png", isAr ? "أيقونة القرآن الكريم (المصحف)" : "Den hellige Koranen (Mushaf)"],
       ["images/icon-quran.svg", isAr ? "أيقونة مدرسة القرآن" : "Koranskolen"],
       ["images/icon-member.png", isAr ? "أيقونة العضوية / الإدارة" : "Medlem / Styre"],
       ["images/icon-bylaws.png", isAr ? "أيقونة النظام الأساسي" : "Vedtekter"],
@@ -2268,6 +2269,7 @@
     const modalChoices = [
       ["modal-about", tMain("ddAbout")],
       ["modal-board", tMain("ddBoard")],
+      ["modal-quran-reader", isAr ? "القرآن الكريم (تصفح كالكتاب)" : "Den hellige Koranen"],
       ["modal-quran-school", tMain("ddQuranSchool")],
       ["modal-mosque", tMain("ddMosque")],
       ["modal-gallery", tMain("ddGallery")],
