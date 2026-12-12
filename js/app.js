@@ -1383,30 +1383,321 @@
       </div>`;
   }
 
+  let contactActiveTab = "message"; // "message" (راسلنا) | "help" (طلب المساعدة)
+
   function renderContactModal() {
     const body = document.getElementById("contact-modal-body");
     if (!body) return;
+
+    const C_TXT = {
+      nb: {
+        tabMsg: "✉️ Kontakt oss (Send melding)",
+        tabHelp: "🤝 Be om hjelp & støtte",
+        fullName: "Fullt navn (fornavn og etternavn) *",
+        fullNamePh: "Skriv inn hele navnet ditt",
+        phone: "Telefonnummer *",
+        phonePh: "+47 XXX XX XXX",
+        email: "E-postadresse *",
+        emailOpt: "E-postadresse (valgfritt)",
+        subject: "Emne / Tema",
+        subOpts: ["Generell henvendelse", "Koranskolen & påmelding", "Medlemskap", "Skole- eller nabobesøk i moskeen", "Frivillig arbeid / Dugnad", "Annet"],
+        msgLbl: "Melding *",
+        msgPh: "Skriv din melding her...",
+        sendMsgBtn: "Send melding til senteret",
+        helpNote: "Alle forespørsler om hjelp behandles strengt konfidensielt av senterets sosialkomité og ledelse.",
+        helpType: "Type hjelp du trenger *",
+        helpOpts: ["Sosial eller økonomisk bistand (Zakaat / Nødhjelp)", "Religiøs eller familieveiledning", "Praktisk hjelp, språkhjelp eller ny i Harstad", "Begravelseshjelp (Janazah)", "Annen støtte"],
+        helpDesc: "Beskriv behovet ditt *",
+        helpPh: "Forklar kort hvordan vi kan hjelpe deg...",
+        sendHelpBtn: "Send hjelpeforespørsel (konfidensielt)",
+        errFullName: "Vennligst skriv inn både fornavn og etternavn (fullt navn).",
+        errPhone: "Vennligst oppgi et gyldig telefonnummer (minst 8 siffer).",
+        sentOk: "Forespørselen er klargjort og åpnet i e-postprogrammet ditt. Du kan også kopiere teksten under ved behov:"
+      },
+      en: {
+        tabMsg: "✉️ Contact Us (Send Message)",
+        tabHelp: "🤝 Request Help & Support",
+        fullName: "Full Name (First & Last Name) *",
+        fullNamePh: "Enter your full name",
+        phone: "Phone Number *",
+        phonePh: "+47 XXX XX XXX",
+        email: "Email Address *",
+        emailOpt: "Email Address (optional)",
+        subject: "Subject / Topic",
+        subOpts: ["General Inquiry", "Quran School & Enrollment", "Membership", "Mosque Visit / School Tour", "Volunteering", "Other"],
+        msgLbl: "Message *",
+        msgPh: "Write your message here...",
+        sendMsgBtn: "Send Message to the Center",
+        helpNote: "All requests for assistance are handled strictly confidentially by the center's Social Committee and leadership.",
+        helpType: "Type of Assistance Needed *",
+        helpOpts: ["Social or Financial Aid (Zakaat / Relief)", "Religious or Family Counseling", "Practical / Language Support / New in Harstad", "Funeral Assistance (Janazah)", "Other Support"],
+        helpDesc: "Describe how we can help *",
+        helpPh: "Briefly describe your situation and how we can assist...",
+        sendHelpBtn: "Submit Confidential Help Request",
+        errFullName: "Please enter your full name (both first and last name).",
+        errPhone: "Please enter a valid phone number (at least 8 digits).",
+        sentOk: "Your request has been prepared in your email app. You can also copy the message below if needed:"
+      },
+      ar: {
+        tabMsg: "✉️ راسلنا (استفسار عام)",
+        tabHelp: "🤝 طلب المساعدة والدعم",
+        fullName: "الاسم الكامل (الاسم الأول واسم العائلة) *",
+        fullNamePh: "أدخل اسمك الكامل",
+        phone: "رقم الهاتف *",
+        phonePh: "+47 XXX XX XXX",
+        email: "البريد الإلكتروني *",
+        emailOpt: "البريد الإلكتروني (اختياري)",
+        subject: "موضوع الرسالة",
+        subOpts: ["استفسار عام", "مدرسة القرآن الكريم والتسجيل", "شؤون العضوية", "تنسيق زيارة للمسجد أو المدارس", "التطوع والمشاركة في الأنشطة", "أخرى"],
+        msgLbl: "نص الرسالة *",
+        msgPh: "اكتب رسالتك هنا...",
+        sendMsgBtn: "إرسال الرسالة إلى المركز",
+        helpNote: "تُعامل جميع طلبات المساعدة بسرّية وخصوصية تامة من قِبل اللجنة الاجتماعية وإدارة المركز.",
+        helpType: "نوع المساعدة المطلوبة *",
+        helpOpts: ["مساعدة اجتماعية أو مالية (صندوق الزكاة / التكافل)", "استشارة دينية أو أسرية", "مساعدة عملية أو لغوية أو استقبال أسر جديدة في هارستاد", "خدمات الجنائز والدفن", "مساعدة أخرى"],
+        helpDesc: "تفاصيل طلب المساعدة *",
+        helpPh: "اشرح باختصار كيف يمكننا مساعدتك...",
+        sendHelpBtn: "إرسال طلب المساعدة (بسرّية تامة)",
+        errFullName: "يرجى كتابة الاسم كاملاً (الاسم الأول واسم العائلة على الأقل).",
+        errPhone: "يرجى إدخال رقم هاتف صحيح (8 أرقام على الأقل).",
+        sentOk: "تم تجهيز رسالتك وفتح تطبيق البريد لإرسالها، كما يمكنك نسخ نصها مباشرة من الأسفل:"
+      },
+      ur: {
+        tabMsg: "✉️ ہم سے رابطہ کریں",
+        tabHelp: "🤝 مدد کی درخواست",
+        fullName: "مکمل نام (پہلا اور آخری نام) *",
+        fullNamePh: "اپنا مکمل نام درج کریں",
+        phone: "فون نمبر *",
+        phonePh: "+47 XXX XX XXX",
+        email: "ای میل *",
+        emailOpt: "ای میل (اختیاری)",
+        subject: "موضوع",
+        subOpts: ["عمومی استفسار", "قرآن اسکول", "رکنیت", "مسجد کا دورہ", "رضاکارانہ خدمت", "دیگر"],
+        msgLbl: "پیغام *",
+        msgPh: "اپنا پیغام یہاں لکھیں...",
+        sendMsgBtn: "پیغام بھیجیں",
+        helpNote: "مدد کی تمام درخواستیں مکمل رازداری کے ساتھ دیکھی جاتی ہیں۔",
+        helpType: "مدد کی نوعیت *",
+        helpOpts: ["سماجی یا مالی امداد (زکوٰۃ)", "دینی یا خاندانی مشاورت", "عملی مدد / ہارسٹاڈ میں نئے خاندان", "تجہیز و تکفین (جنازہ)", "دیگر"],
+        helpDesc: "تفصیلات *",
+        helpPh: "مختصراً بتائیں کہ ہم آپ کی کیسے مدد کر سکتے ہیں...",
+        sendHelpBtn: "مدد کی درخواست بھیجیں",
+        errFullName: "براہِ کرم اپنا مکمل نام (پہلا اور آخری نام) لکھیں۔",
+        errPhone: "براہِ کرم درست فون نمبر درج کریں۔",
+        sentOk: "آپ کی درخواست ای میل کے لیے تیار ہو گئی ہے:"
+      },
+      so: {
+        tabMsg: "✉️ Nala Soo Xiriir (Fariin)",
+        tabHelp: "🤝 Codso Caawimaad",
+        fullName: "Magaca Buuxa (Magaca Hore & Dambe) *",
+        fullNamePh: "Geli magacaaga oo buuxa",
+        phone: "Lambarka Telefoonka *",
+        phonePh: "+47 XXX XX XXX",
+        email: "Iimaylka *",
+        emailOpt: "Iimaylka (ikhtiyaari)",
+        subject: "Mawduuca",
+        subOpts: ["Su'aal Guud", "Dugsiga Quraanka", "Xubinnimada", "Booqashada Masjidka", "Mutadawacnimo", "Kale"],
+        msgLbl: "Fariinta *",
+        msgPh: "Halkan ku qor fariintaada...",
+        sendMsgBtn: "Dir Fariinta",
+        helpNote: "Dhammaan codsiyada caawimaadda waxaa loo maareeyaa si qarsoodi ah oo xushmad leh.",
+        helpType: "Nooca Caawimaadda *",
+        helpOpts: ["Taageero Bulsho ama Maaliyadeed (Zakaat)", "La-talin Diini ama Qoys", "Caawimaad Farsamo / Luqad / Qoys Cusub", "Adeegga Janaasada", "Kale"],
+        helpDesc: "Faahfaahinta Codsiga *",
+        helpPh: "Si kooban u sharax sida aan kuu caawin karno...",
+        sendHelpBtn: "Dir Codsiga Caawimaadda",
+        errFullName: "Fadlan geli magacaaga oo buuxa (magaca hore iyo kan dambe).",
+        errPhone: "Fadlan geli lambar telefoon oo sax ah.",
+        sentOk: "Codsigaaga waa loo diyaariyey iimaylka:"
+      },
+      tr: {
+        tabMsg: "✉️ Bize Yazın (Mesaj)",
+        tabHelp: "🤝 Yardım & Destek Talebi",
+        fullName: "Ad Soyad (Tam İsim) *",
+        fullNamePh: "Adınızı ve soyadınızı yazın",
+        phone: "Telefon Numarası *",
+        phonePh: "+47 XXX XX XXX",
+        email: "E-posta Adresi *",
+        emailOpt: "E-posta (isteğe bağlı)",
+        subject: "Konu",
+        subOpts: ["Genel Bilgi", "Kur'an Okulu", "Üyelik", "Cami Ziyareti", "Gönüllülük", "Diğer"],
+        msgLbl: "Mesajınız *",
+        msgPh: "Mesajınızı buraya yazın...",
+        sendMsgBtn: "Mesajı Gönder",
+        helpNote: "Tüm yardım talepleri Sosyal Komite tarafından tamamen gizlilik içinde değerlendirilir.",
+        helpType: "İhtiyaç Duyulan Destek Türü *",
+        helpOpts: ["Sosyal veya Maddi Destek (Zekât)", "Dini veya Aile Danışmanlığı", "Harstad'a Yeni Gelenler / Dil & Pratik Destek", "Cenaze Hizmetleri", "Diğer"],
+        helpDesc: "Talep Detayları *",
+        helpPh: "Size nasıl yardımcı olabileceğimizi kısaca açıklayın...",
+        sendHelpBtn: "Gizli Yardım Talebi Gönder",
+        errFullName: "Lütfen adınızı ve soyadınızı eksiksiz yazınız.",
+        errPhone: "Lütfen geçerli bir telefon numarası giriniz.",
+        sentOk: "Talebiniz e-posta uygulamanızda hazırlandı:"
+      },
+      ku: {
+        tabMsg: "✉️ Ji Me Re Binivîse (Peyam)",
+        tabHelp: "🤝 Daxwaza Alîkariyê",
+        fullName: "Navê Temam (Nav û Paşnav) *",
+        fullNamePh: "Nav û paşnavê xwe binivîse",
+        phone: "Hejmara Telefonê *",
+        phonePh: "+47 XXX XX XXX",
+        email: "E-name *",
+        emailOpt: "E-name (bijarte)",
+        subject: "Mijar",
+        subOpts: ["Pirsa Giştî", "Dibistana Quranê", "Endamtî", "Serdana Mizgeftê", "Dilxwazî", "Din"],
+        msgLbl: "Peyam *",
+        msgPh: "Peyama xwe li vir binivîse...",
+        sendMsgBtn: "Peyamê Bişîne",
+        helpNote: "Hemû daxwazên alîkariyê bi nepenîtiya temam têne parastin.",
+        helpType: "Cureyê Alîkariyê *",
+        helpOpts: ["Alîkariya Civakî an Darayî (Zekat)", "Şêwirmendiya Olî an Malbatî", "Alîkariya Ziman / Malbatên Nû li Harstad", "Xizmetên Cenazeyê", "Din"],
+        helpDesc: "Hûrguliyên Daxwazê *",
+        helpPh: "Bi kurtî binivîse em çawa dikarin alîkariya we bikin...",
+        sendHelpBtn: "Daxwaza Alîkariyê Bişîne",
+        errFullName: "Ji kerema xwe nav û paşnavê xwe bi temamî binivîse.",
+        errPhone: "Ji kerema xwe hejmara telefonê ya rast binivîse.",
+        sentOk: "Daxwaza we ji bo e-nameyê amade bû:"
+      }
+    };
+
+    const ct = C_TXT[currentLang] || C_TXT.nb;
+
     body.innerHTML = `
-      <div class="alert-box alert-info">
+      <div class="alert-box alert-info" style="font-size:0.86rem;">
         <strong>${U.escapeHtml(U.tMain("footerOrgName"))}</strong><br/>
         ${U.escapeHtml(U.tMain("footerAddress"))}<br/>
         ${U.escapeHtml(U.tMain("footerEmail"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}
       </div>
-      <form id="contact-send-form">
-        <div class="form-grid-2">
-          <div class="form-group"><label>${U.escapeHtml(U.tMain("lblFirstName"))}</label><input type="text" id="ct-name" class="form-control" required /></div>
-          <div class="form-group"><label>${U.escapeHtml(U.tMain("lblEmail"))}</label><input type="email" id="ct-email" class="form-control" required /></div>
-        </div>
-        <div class="form-group"><label>${U.escapeHtml(U.tMain("navContact"))}</label><textarea id="ct-msg" rows="4" class="form-control" required></textarea></div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">✉️ ${U.escapeHtml(U.tMain("btnSendMsg"))}</button>
-      </form>
+
+      <div class="admin-tabs" id="contact-mode-tabs">
+        <button type="button" class="admin-tab-btn ${contactActiveTab === "message" ? "active" : ""}" data-ct-tab="message">${U.escapeHtml(ct.tabMsg)}</button>
+        <button type="button" class="admin-tab-btn ${contactActiveTab === "help" ? "active" : ""}" data-ct-tab="help">${U.escapeHtml(ct.tabHelp)}</button>
+      </div>
+
+      ${contactActiveTab === "message" ? `
+        <form id="contact-send-form">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="ct-name">${U.escapeHtml(ct.fullName)}</label>
+              <input type="text" id="ct-name" class="form-control" placeholder="${U.escapeHtml(ct.fullNamePh)}" required />
+            </div>
+            <div class="form-group">
+              <label for="ct-phone">${U.escapeHtml(ct.phone)}</label>
+              <input type="tel" id="ct-phone" class="form-control" placeholder="${U.escapeHtml(ct.phonePh)}" required />
+            </div>
+            <div class="form-group">
+              <label for="ct-email">${U.escapeHtml(ct.email)}</label>
+              <input type="email" id="ct-email" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="ct-subject">${U.escapeHtml(ct.subject)}</label>
+              <select id="ct-subject" class="form-control">
+                ${ct.subOpts.map(o => `<option value="${U.escapeHtml(o)}">${U.escapeHtml(o)}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="ct-msg">${U.escapeHtml(ct.msgLbl)}</label>
+            <textarea id="ct-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.msgPh)}" required></textarea>
+          </div>
+          <div id="ct-feedback" style="display:none;"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">✉️ ${U.escapeHtml(ct.sendMsgBtn)}</button>
+        </form>
+      ` : `
+        <div class="alert-box alert-warn" style="font-size:0.84rem;">🔒 ${U.escapeHtml(ct.helpNote)}</div>
+        <form id="help-request-form">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="hlp-name">${U.escapeHtml(ct.fullName)}</label>
+              <input type="text" id="hlp-name" class="form-control" placeholder="${U.escapeHtml(ct.fullNamePh)}" required />
+            </div>
+            <div class="form-group">
+              <label for="hlp-phone">${U.escapeHtml(ct.phone)}</label>
+              <input type="tel" id="hlp-phone" class="form-control" placeholder="${U.escapeHtml(ct.phonePh)}" required />
+            </div>
+            <div class="form-group">
+              <label for="hlp-email">${U.escapeHtml(ct.emailOpt)}</label>
+              <input type="email" id="hlp-email" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="hlp-type">${U.escapeHtml(ct.helpType)}</label>
+              <select id="hlp-type" class="form-control">
+                ${ct.helpOpts.map(o => `<option value="${U.escapeHtml(o)}">${U.escapeHtml(o)}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="hlp-msg">${U.escapeHtml(ct.helpDesc)}</label>
+            <textarea id="hlp-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.helpPh)}" required></textarea>
+          </div>
+          <div id="hlp-feedback" style="display:none;"></div>
+          <button type="submit" class="btn btn-gold" style="width:100%;">🤝 ${U.escapeHtml(ct.sendHelpBtn)}</button>
+        </form>
+      `}
     `;
-    document.getElementById("contact-send-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nm = encodeURIComponent(document.getElementById("ct-name").value.trim());
-      const msg = encodeURIComponent(document.getElementById("ct-msg").value.trim());
-      window.location.href = `mailto:post@norkultursenter.no?subject=Henvendelse%20fra%20${nm}&body=${msg}`;
+
+    body.querySelectorAll("[data-ct-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        contactActiveTab = btn.dataset.ctTab;
+        renderContactModal();
+      });
     });
+
+    function validateNameAndPhone(fullName, phone, fbEl) {
+      if (fullName.split(/\s+/).filter(Boolean).length < 2) {
+        fbEl.className = "alert-box alert-error";
+        fbEl.style.display = "block";
+        fbEl.textContent = ct.errFullName;
+        return false;
+      }
+      if (phone.replace(/\D/g, "").length < 8) {
+        fbEl.className = "alert-box alert-error";
+        fbEl.style.display = "block";
+        fbEl.textContent = ct.errPhone;
+        return false;
+      }
+      return true;
+    }
+
+    const msgForm = document.getElementById("contact-send-form");
+    if (msgForm) {
+      msgForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fb = document.getElementById("ct-feedback");
+        const fullName = document.getElementById("ct-name").value.trim();
+        const phone = U.normalizeNorwayPhone(document.getElementById("ct-phone").value.trim()) || document.getElementById("ct-phone").value.trim();
+        const email = document.getElementById("ct-email").value.trim();
+        const subject = document.getElementById("ct-subject").value;
+        const msg = document.getElementById("ct-msg").value.trim();
+        if (!validateNameAndPhone(fullName, phone, fb)) return;
+
+        const bodyText = `Navn / الاسم الكامل: ${fullName}\nTelefon / رقم الهاتف: ${phone}\nE-post / البريد الإلكتروني: ${email}\nEmne / الموضوع: ${subject}\n\n${msg}`;
+        fb.className = "alert-box alert-success";
+        fb.style.display = "block";
+        fb.innerHTML = `✅ ${U.escapeHtml(ct.sentOk)}<pre style="white-space:pre-wrap;margin:8px 0 0;font-size:0.8rem;background:#fff;padding:8px;border-radius:6px;border:1px solid #b7e4c7;">${U.escapeHtml(bodyText)}</pre>`;
+        window.location.href = `mailto:post@norkultursenter.no?subject=${encodeURIComponent("[Kontakt] " + subject + " - " + fullName)}&body=${encodeURIComponent(bodyText)}`;
+      });
+    }
+
+    const helpForm = document.getElementById("help-request-form");
+    if (helpForm) {
+      helpForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fb = document.getElementById("hlp-feedback");
+        const fullName = document.getElementById("hlp-name").value.trim();
+        const phone = U.normalizeNorwayPhone(document.getElementById("hlp-phone").value.trim()) || document.getElementById("hlp-phone").value.trim();
+        const email = document.getElementById("hlp-email").value.trim() || "—";
+        const helpType = document.getElementById("hlp-type").value;
+        const msg = document.getElementById("hlp-msg").value.trim();
+        if (!validateNameAndPhone(fullName, phone, fb)) return;
+
+        const bodyText = `[KONFIDENSIELT / سري - طلب مساعدة]\nNavn / الاسم الكامل: ${fullName}\nTelefon / رقم الهاتف: ${phone}\nE-post / البريد الإلكتروني: ${email}\nType / نوع المساعدة: ${helpType}\n\n${msg}`;
+        fb.className = "alert-box alert-success";
+        fb.style.display = "block";
+        fb.innerHTML = `✅ ${U.escapeHtml(ct.sentOk)}<pre style="white-space:pre-wrap;margin:8px 0 0;font-size:0.8rem;background:#fff;padding:8px;border-radius:6px;border:1px solid #b7e4c7;">${U.escapeHtml(bodyText)}</pre>`;
+        window.location.href = `mailto:post@norkultursenter.no?subject=${encodeURIComponent("[Hjelpeforespørsel / طلب مساعدة] " + helpType + " - " + fullName)}&body=${encodeURIComponent(bodyText)}`;
+      });
+    }
   }
 
   // =========================================================================
