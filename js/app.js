@@ -1740,15 +1740,74 @@
     `).join("");
   }
 
+  const _aboutRuntimeTransCache = {};
+
+  function resolveAboutPageHtml() {
+    const sp = (S.get().staticPages && S.get().staticPages.about) || {};
+    const raw = (typeof sp === "object" && sp[currentLang]) ? String(sp[currentLang]).trim() : "";
+    const nbVal = (typeof sp === "object" && sp.nb) ? String(sp.nb).trim() : "";
+    const isRtlLang = currentLang === "ar" || currentLang === "ur";
+    const looksNb = U.looksLikeNorwegianAbout && U.looksLikeNorwegianAbout(raw || nbVal);
+    const badLang = (currentLang !== "nb") && (
+      !raw ||
+      raw === nbVal ||
+      (U.looksLikeNorwegianAbout && U.looksLikeNorwegianAbout(raw)) ||
+      (isRtlLang && !/[\u0600-\u06FF]/.test(raw))
+    );
+
+    if (raw && !badLang) return raw;
+
+    // 1. Built-in verified 7-language translation for the Center mission text
+    if (looksNb && U.ABOUT_CENTER_I18N && U.ABOUT_CENTER_I18N[currentLang]) {
+      if (typeof sp === "object") sp[currentLang] = U.ABOUT_CENTER_I18N[currentLang];
+      return U.ABOUT_CENTER_I18N[currentLang];
+    }
+
+    // 2. For any custom admin-edited About text missing a translation, translate live once
+    const sourceHtml = nbVal || raw || U.pickLang(sp, "nb");
+    if (sourceHtml && currentLang !== "nb") {
+      const cacheKey = `${currentLang}::${sourceHtml.slice(0, 120)}`;
+      if (_aboutRuntimeTransCache[cacheKey] && _aboutRuntimeTransCache[cacheKey] !== "pending") {
+        return _aboutRuntimeTransCache[cacheKey];
+      }
+      if (!_aboutRuntimeTransCache[cacheKey] && U.autoTranslateToAllLangs) {
+        _aboutRuntimeTransCache[cacheKey] = "pending";
+        const plain = sourceHtml
+          .replace(/<\/p>\s*<p>/gi, "\n")
+          .replace(/<br\s*\/?>/gi, "\n")
+          .replace(/<\/li>/gi, "\n")
+          .replace(/<[^>]+>/g, "")
+          .trim();
+        U.autoTranslateToAllLangs(plain, "nb").then(trMap => {
+          const translated = trMap && trMap[currentLang];
+          if (translated && translated.trim() && translated.trim() !== plain) {
+            const htmlOut = translated.split(/\n+/).map(s => s.trim()).filter(Boolean)
+              .map(line => `<p>${U.escapeHtml(line)}</p>`).join("");
+            _aboutRuntimeTransCache[cacheKey] = htmlOut;
+            if (typeof sp === "object") {
+              sp[currentLang] = htmlOut;
+              try { S.save(true); } catch {}
+            }
+            const m = document.getElementById("modal-about");
+            if (m && m.classList.contains("open")) renderAboutModal();
+          }
+        }).catch(() => {});
+      }
+    }
+
+    return (U.ABOUT_CENTER_I18N && U.ABOUT_CENTER_I18N[currentLang]) || U.pickLang(sp, currentLang);
+  }
+
   function renderAboutModal() {
     const body = document.getElementById("about-modal-body");
     if (!body) return;
-    const sp = (S.get().staticPages && S.get().staticPages.about) || {};
+    const isRtlLang = currentLang === "ar" || currentLang === "ur";
+    const contentHtml = resolveAboutPageHtml();
     body.innerHTML = `
       <div style="text-align:center;margin-bottom:14px;">
         <img src="images/logo.png" alt="Logo" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
       </div>
-      <div style="font-size:0.95rem;line-height:1.75;">${U.pickLang(sp, currentLang)}</div>
+      <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${contentHtml}</div>
     `;
   }
 

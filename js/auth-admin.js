@@ -287,6 +287,156 @@
     });
   }
 
+
+  const ABOUT_CENTER_I18N = {
+    nb: `<p>Nor Kultursenter Harstad (Org.nr. 995 361 485) er et ideelt, religiøst og kulturelt trossamfunn med besøksadresse i historiske «Apotekergården», Strandgata 19, 9405 Harstad.</p>
+<p>Senteret har egne bønnesaler for kvinner og menn, undervisningsrom for Koranskolen, og sosiale fellesrom for familier, ungdom og dialog med lokalsamfunnet i Harstad. All virksomhet bygger på åpenhet, frivillighet, demokratisk styring og respekt for både islamske verdier og norsk lovgivning.</p>
+<h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Vårt samfunnsoppdrag</h4>
+<p><strong>NOR Kultursenter Harstad ønsker å være mer enn et religiøst samlingssted – integrering, inkludering og fellesskap.</strong></p>
+<p>Vi ønsker å være en aktiv samfunnsaktør som bidrar til integrering, inkludering, mangfold og et trygt fellesskap i lokalsamfunnet. Gjennom frivillig arbeid, undervisning, kulturelle, sosiale og sportslige aktiviteter ønsker vi å:</p>
+<ul style="margin:6px 0 12px;padding-inline-start:20px;line-height:1.8;">
+  <li>Fremme integrering og deltakelse i det norske samfunnet.</li>
+  <li>Forebygge utenforskap, ensomhet og diskriminering.</li>
+  <li>Skape trygge møteplasser for barn, ungdom, kvinner og familier.</li>
+  <li>Fremme psykisk helse, trivsel og livskvalitet.</li>
+  <li>Styrke utdanning, kunnskap og personlig utvikling.</li>
+  <li>Bygge broer mellom ulike kulturer, religioner og samfunnsgrupper.</li>
+  <li>Fremme dialog, samarbeid og gjensidig respekt.</li>
+  <li>Bidra til et inkluderende, mangfoldig og bærekraftig lokalsamfunn.</li>
+</ul>
+<p>Gjennom samarbeid med offentlige myndigheter, næringslivet, frivillige organisasjoner og andre lokale aktører ønsker NOR Kultursenter å bidra til en positiv samfunnsutvikling og skape muligheter for alle, uavhengig av bakgrunn, kultur og religion.</p>`,
+    ar: `<p>مركز نور الثقافي في هارستاد (رقم التسجيل: 995 361 485) هو جمعية دينية وثقافية غير ربحية، يقع مقرّها في المبنى التاريخي «Apotekergården» في العنوان: Strandgata 19, 9405 Harstad.</p>
+<p>يضمّ المركز قاعات صلاة مستقلة للرجال والنساء، وقاعات دراسية لمدرسة القرآن الكريم، ومساحات اجتماعية مشتركة للأسر والشباب والحوار مع المجتمع المحلي في هارستاد. وتقوم جميع أنشطة المركز على الشفافية والعمل التطوعي والإدارة الديمقراطية، واحترام القيم الإسلامية والقوانين النرويجية معاً.</p>
+<h4 style="margin:14px 0 6px;color:var(--andalus-deep);">رسالتنا المجتمعية</h4>
+<p><strong>يسعى مركز نور الثقافي في هارستاد إلى أن يكون أكثر من مجرد مكانٍ للقاء الديني — بل منصةً للاندماج والشمول والتعايش المجتمعي.</strong></p>
+<p>نطمح إلى أن نكون فاعلاً مجتمعياً نشطاً يُسهم في الاندماج والشمول والتنوّع وبناء مجتمع محلي آمن ومتماسك. ومن خلال العمل التطوعي، والتعليم، والأنشطة الثقافية والاجتماعية والرياضية، نسعى إلى:</p>
+<ul style="margin:6px 0 12px;padding-inline-start:20px;line-height:1.9;">
+  <li>تعزيز الاندماج والمشاركة الفاعلة في المجتمع النرويجي.</li>
+  <li>الوقاية من التهميش والعزلة والتمييز.</li>
+  <li>توفير مساحات لقاء آمنة للأطفال والشباب والنساء والأسر.</li>
+  <li>تعزيز الصحة النفسية والرفاهية وجودة الحياة.</li>
+  <li>دعم التعليم والمعرفة والتطوير الشخصي.</li>
+  <li>بناء جسور التواصل بين الثقافات والأديان وفئات المجتمع المختلفة.</li>
+  <li>تعزيز الحوار والتعاون والاحترام المتبادل.</li>
+  <li>المساهمة في بناء مجتمع محلي شامل ومتنوع ومستدام.</li>
+</ul>
+<p>ومن خلال التعاون مع السلطات الرسمية، وقطاع الأعمال، والمنظمات التطوعية، وسائر الجهات المحلية الفاعلة، يطمح مركز نور الثقافي إلى الإسهام في تنمية مجتمعية إيجابية وفتح آفاق وفرص للجميع، بغضّ النظر عن الخلفية أو الثقافة أو الدين.</p>`,
+    en: `<p>Nor Kultursenter Harstad (Org. no. 995 361 485) is a non-profit religious and cultural community located in the historic «Apotekergården» building at Strandgata 19, 9405 Harstad.</p>
+<p>The center features separate prayer halls for women and men, classrooms for the Quran School, and welcoming social spaces for families, youth, and dialogue with the local community in Harstad. All activities are built on transparency, volunteerism, democratic governance, and respect for both Islamic values and Norwegian law.</p>
+<h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Our Community Mission</h4>
+<p><strong>NOR Kultursenter Harstad aims to be more than a religious gathering place – a hub for integration, inclusion, and community.</strong></p>
+<p>We strive to be an active contributor in society that promotes integration, inclusion, diversity, and a safe local community. Through voluntary work, education, and cultural, social, and sports activities, we aim to:</p>
+<ul style="margin:6px 0 12px;padding-inline-start:20px;line-height:1.8;">
+  <li>Promote integration and active participation in Norwegian society.</li>
+  <li>Prevent social exclusion, loneliness, and discrimination.</li>
+  <li>Create safe meeting places for children, youth, women, and families.</li>
+  <li>Promote mental health, well-being, and quality of life.</li>
+  <li>Strengthen education, knowledge, and personal development.</li>
+  <li>Build bridges between different cultures, religions, and community groups.</li>
+  <li>Foster dialogue, cooperation, and mutual respect.</li>
+  <li>Contribute to an inclusive, diverse, and sustainable local community.</li>
+</ul>
+<p>Through collaboration with public authorities, local businesses, voluntary organizations, and other local partners, NOR Kultursenter seeks to contribute to positive societal development and create opportunities for everyone, regardless of background, culture, or religion.</p>`,
+    ur: `<p>نور کلچرل سینٹر ہارسٹاڈ (Org.nr. 995 361 485) ایک غیر منافع بخش دینی و ثقافتی کمیونٹی مرکز ہے جو تاریخی عمارت «Apotekergården»، Strandgata 19, 9405 Harstad میں واقع ہے۔</p>
+<p>اس مرکز میں خواتین اور مردوں کے لیے علیحدہ نماز ہال، قرآن اسکول کے لیے تدریسی کمرے، اور خاندانوں، نوجوانوں اور ہارسٹاڈ کی مقامی کمیونٹی کے ساتھ مکالمے کے لیے سماجی مشترکہ کمرے موجود ہیں۔ تمام سرگرمیاں شفافیت، رضاکارانہ خدمت، جمہوری انتظام اور اسلامی اقدار و نارویجن قوانین کے احترام پر مبنی ہیں۔</p>
+<h4 style="margin:14px 0 6px;color:var(--andalus-deep);">ہمارا سماجی مشن</h4>
+<p><strong>نور کلچرل سینٹر ہارسٹاڈ محض ایک دینی اجتماع گاہ سے بڑھ کر انضمام، شمولیت اور باہمی ربط کا مرکز بننا چاہتا ہے۔</strong></p>
+<p>ہم معاشرے کے ایک فعال رکن کے طور پر انضمام، شمولیت، تنوع اور ایک محفوظ مقامی کمیونٹی کے فروغ میں کردار ادا کرنا چاہتے ہیں۔ رضاکارانہ کام، تعلیم اور ثقافتی، سماجی و کھیلوں کی سرگرمیوں کے ذریعے ہمارے مقاصد ہیں:</p>
+<ul style="margin:6px 0 12px;padding-inline-start:20px;line-height:1.9;">
+  <li>نارویجن معاشرے میں انضمام اور فعال شرکت کو فروغ دینا۔</li>
+  <li>تنہائی، احساسِ محرومی اور امتیاز کی روک تھام کرنا۔</li>
+  <li>بچوں، نوجوانوں، خواتین اور خاندانوں کے لیے محفوظ ملاقات گاہیں قائم کرنا۔</li>
+  <li>ذہنی صحت، خوشحالی اور معیارِ زندگی کو بہتر بنانا۔</li>
+  <li>تعلیم، علم اور ذاتی ترقی کو مضبوط بنانا۔</li>
+  <li>مختلف ثقافتوں، مذاہب اور سماجی گروہوں کے درمیان پل تعمیر کرنا۔</li>
+  <li>مکالمہ، تعاون اور باہمی احترام کو فروغ دینا۔</li>
+  <li>ایک جامع، متنوع اور پائیدار مقامی معاشرے کی تعمیر میں حصہ ڈالنا۔</li>
+</ul>
+<p>سرکاری اداروں، کاروباری طبقے، رضاکارانہ تنظیموں اور دیگر مقامی شراکت داروں کے تعاون سے نور کلچرل سینٹر پس منظر، ثقافت یا مذہب سے بالاتر ہو کر مثبت سماجی ترقی اور سب کے لیے یکساں مواقع پیدا کرنے کا خواہاں ہے۔</p>`,
+    so: `<p>Nor Kultursenter Harstad (Org.nr. 995 361 485) waa urur diimeed iyo dhaqameed aan faa'iido doon ahayn oo xaruntiisu tahay dhismaha taariikhiga ah ee «Apotekergården», Strandgata 19, 9405 Harstad.</p>
+<p>Xaruntu waxay leedahay hoolal salaadeed oo u gaar ah dumarka iyo ragga, fasallo waxbarasho oo loogu talagalay Dugsiga Quraanka, iyo goobo bulsho oo ay ku kulmaan qoysaska, dhallinyarada iyo wada-hadalka bulshada deegaanka Harstad. Dhammaan hawlaha waxaa lagu dhisaa daahfurnaan, mutadawacnimo, maamul dimoqraadi ah iyo ixtiraamka qiyamka Islaamka iyo sharciga Norway.</p>
+<h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Hadafkeenna Bulsho</h4>
+<p><strong>NOR Kultursenter Harstad waxay doonaysaa inay noqoto wax ka badan goob kulan diimeed – is-dhexgal, ka-qaybgal iyo wada-jir.</strong></p>
+<p>Waxaan doonaynaa inaan noqonno jilaa bulsho oo firfircoon oo ka qayb qaata is-dhexgalka, ka-qaybgalka, kala-duwanaanshaha iyo bulsho ammaan ah. Anagoo adeegsanayna shaqo mutadawacnimo, waxbarasho, dhaqan, arrimo bulsho iyo ciyaaro, waxaan hiigsanaynaa:</p>
+<ul style="margin:6px 0 12px;padding-inline-start:20px;line-height:1.8;">
+  <li>Horumarinta is-dhexgalka iyo ka-qaybgalka bulshada Norway.</li>
+  <li>Ka hortagga faquuqa, kalinimada iyo takoorka.</li>
+  <li>Abuurista goobo kulan oo ammaan ah oo loogu talagalay carruurta, dhallinyarada, dumarka iyo qoysaska.</li>
+  <li>Kor u qaadidda caafimaadka maskaxda, fayo-qabka iyo tayada nolosha.</li>
+  <li>Xoojinta waxbarashada, aqoonta iyo horumarka shakhsiga.</li>
+  <li>Dhisidda buundooyin u dhexeeya dhaqamada, diimaha iyo kooxaha bulshada ee kala duwan.</li>
+  <li>Horumarinta wada-hadalka, iskaashiga iyo is-ixtiraamka.</li>
+  <li>Ka qayb qaadashada bulsho loo dhan yahay, kala duwan oo waarta.</li>
+</ul>
+<p>Anagoo la kaashanayna hay'adaha dowladda, ganacsiga, ururrada mutadawaciinta iyo jilayaasha kale ee deegaanka, NOR Kultursenter waxay doonaysaa inay gacan ka geysato horumar bulsho oo togan isla markaana u abuurto fursado qof kasta, iyadoon loo eegin asalkiisa, dhaqankiisa ama diintiisa.</p>`,
+    tr: `<p>Nor Kultursenter Harstad (Org.nr. 995 361 485), tarihi «Apotekergården» binasında (Strandgata 19, 9405 Harstad) faaliyet gösteren kâr amacı gütmeyen dinî ve kültürel bir topluluktur.</p>
+<p>Merkezde kadınlar ve erkekler için ayrı ibadet salonları, Kur'an Okulu için derslikler ile aileler, gençler ve Harstad yerel toplumuyla diyalog için sosyal ortak alanlar bulunmaktadır. Tüm faaliyetler şeffaflık, gönüllülük, demokratik yönetim ve hem İslami değerlere hem de Norveç yasalarına saygı ilkelerine dayanmaktadır.</p>
+<h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Toplumsal Misyonumuz</h4>
+<p><strong>NOR Kultursenter Harstad, yalnızca dinî bir buluşma yeri olmanın ötesinde; uyum, kapsayıcılık ve birliktelik merkezi olmayı hedeflemektedir.</strong></p>
+<p>Yerel toplumda uyum, kapsayıcılık, çeşitlilik ve güvenli bir birlikteliğe katkı sunan aktif bir toplumsal paydaş olmayı arzuluyoruz. Gönüllü çalışmalar, eğitim, kültürel, sosyal ve sportif faaliyetler aracılığıyla şunları amaçlıyoruz:</p>
+<ul style="margin:6px 0 12px;padding-inline-start:20px;line-height:1.8;">
+  <li>Norveç toplumuna uyumu ve aktif katılımı teşvik etmek.</li>
+  <li>Dışlanmayı, yalnızlığı ve ayrımcılığı önlemek.</li>
+  <li>Çocuklar, gençler, kadınlar ve aileler için güvenli buluşma alanları oluşturmak.</li>
+  <li>Ruh sağlığını, esenliği ve yaşam kalitesini desteklemek.</li>
+  <li>Eğitimi, bilgiyi ve kişisel gelişimi güçlendirmek.</li>
+  <li>Farklı kültürler, dinler ve toplumsal gruplar arasında köprüler kurmak.</li>
+  <li>Diyalog, iş birliği ve karşılıklı saygıyı teşvik etmek.</li>
+  <li>Kapsayıcı, çeşitliliğe açık ve sürdürülebilir bir yerel topluma katkıda bulunmak.</li>
+</ul>
+<p>Kamu kurumları, iş dünyası, gönüllü kuruluşlar ve diğer yerel paydaşlarla iş birliği içinde NOR Kultursenter, kökeni, kültürü ve dini ne olursa olsun herkes için olumlu bir toplumsal gelişime katkı sunmayı ve fırsatlar oluşturmayı hedeflemektedir.</p>`,
+    ku: `<p>Nor Kultursenter Harstad (Org.nr. 995 361 485) civakeke olî û çandî ya ne-qezenc e ku navnîşana wê li avahiya dîrokî ya «Apotekergården», Strandgata 19, 9405 Harstad e.</p>
+<p>Navend xwedî salonên nimêjê yên cuda ji bo jin û mêran, polên xwendinê ji bo Dibistana Quranê, û cihên civakî yên hevpar ji bo malbat, ciwan û diyaloga bi civaka herêmî ya Harstadê re ye. Hemû çalakî li ser zelalî, dilxwazî, rêveberiya demokratîk û rêzgirtina hem li nirxên Îslamî û hem jî li qanûnên Norwêcê hatine avakirin.</p>
+<h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Erka Me ya Civakî</h4>
+<p><strong>NOR Kultursenter Harstad dixwaze ji cihê civîna olî wêdetir bibe – navendeke tevlîbûn, hevgirtin û hevbeşiyê.</strong></p>
+<p>Em dixwazin bibin aktorekî civakî yê çalak ku beşdarî tevlîbûn, pirrengî û civakeke ewle li herêmê dibe. Bi rêya xebata dilxwazî, perwerde, çalakiyên çandî, civakî û werzişî em armanc dikin ku:</p>
+<ul style="margin:6px 0 12px;padding-inline-start:20px;line-height:1.8;">
+  <li>Tevlîbûn û beşdarbûna di civaka Norwêcî de pêş bixin.</li>
+  <li>Pêşî li dûrxistin, tenêtî û cudakariyê bigirin.</li>
+  <li>Cihên hevdîtinê yên ewle ji bo zarok, ciwan, jin û malbatan ava bikin.</li>
+  <li>Tenduristiya derûnî, rehetî û kalîteya jiyanê xurt bikin.</li>
+  <li>Perwerde, zanîn û pêşkeftina kesane bihêz bikin.</li>
+  <li>Piran di navbera çand, ol û komên civakî yên cuda de ava bikin.</li>
+  <li>Diyalog, hevkarî û rêzgirtina dualî pêş bixin.</li>
+  <li>Beşdarî civakeke herêmî ya tevlîker, pirreng û domdar bibin.</li>
+</ul>
+<p>Bi hevkariya saziyên giştî, sektora kar, rêxistinên dilxwaz û aktorên din ên herêmî, NOR Kultursenter dixwaze beşdarî pêşveçûneke civakî ya erênî bibe û ji bo her kesî, bêyî cudahiya paşxane, çand an ol, derfetan biafirîne.</p>`
+  };
+
+  function looksLikeNorwegianAbout(htmlStr) {
+    const s = String(htmlStr || "");
+    return /samfunnsoppdrag|er et ideelt|besøksadresse i historiske|bønnesaler for kvinner og menn|integrering,\s*inkludering/i.test(s);
+  }
+
+  function hydrateStaticPagesLangs(obj) {
+    if (!obj || typeof obj !== "object") return obj;
+    obj.staticPages = obj.staticPages || {};
+    const ab = obj.staticPages.about;
+    const isAboutMissionText = !ab || typeof ab !== "object" ||
+      Object.values(ab).some(v => looksLikeNorwegianAbout(v));
+
+    if (isAboutMissionText) {
+      const merged = (ab && typeof ab === "object") ? { ...ab } : {};
+      const nbVal = String(merged.nb || "").trim();
+      LANGS.forEach(l => {
+        const cur = String(merged[l] || "").trim();
+        const isUntranslatedNb = (l !== "nb") && (
+          !cur ||
+          cur === nbVal ||
+          looksLikeNorwegianAbout(cur) ||
+          ((l === "ar" || l === "ur") && !/[\u0600-\u06FF]/.test(cur))
+        );
+        if (isUntranslatedNb) {
+          merged[l] = ABOUT_CENTER_I18N[l];
+        } else if (l === "nb" && !cur) {
+          merged.nb = ABOUT_CENTER_I18N.nb;
+        }
+      });
+      obj.staticPages.about = merged;
+    }
+    return obj;
+  }
+
   function migrateLegacyIcons(obj) {
     if (obj && obj.communitySection && Array.isArray(obj.communitySection.pillars)) {
       obj.communitySection.pillars.forEach(p => {
@@ -296,7 +446,7 @@
     return obj;
   }
 
-  let STORE = migrateLegacyIcons(loadStore());
+  let STORE = hydrateStaticPagesLangs(migrateLegacyIcons(loadStore()));
   STORE.greetings = hydrateGreetingsLangs(STORE.greetings || DEFAULT_GREETINGS);
 
   function saveStore(skipCloudPush) {
@@ -330,6 +480,7 @@
       staticPages: patch.staticPages ? { ...(STORE.staticPages || {}), ...patch.staticPages } : STORE.staticPages
     };
     migrateLegacyIcons(STORE);
+    hydrateStaticPagesLangs(STORE);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(STORE));
     } catch {}
@@ -461,30 +612,79 @@
   // =========================================================================
   // AUTO-TRANSLATE HELPER FOR ALL 7 LANGUAGES (Online API + Instant Fallback)
   // =========================================================================
+  function detectSourceLang(text, hintLang) {
+    const s = String(text || "");
+    const hasAr = /[\u0600-\u06FF]/.test(s);
+    if (hasAr) {
+      return hintLang === "ur" ? "ur" : "ar";
+    }
+    if (hintLang && hintLang !== "ar" && hintLang !== "ur") return hintLang;
+    if (/[æøåÆØÅ]|\b(og|er|til|med|for|som|av|vi|vårt|senteret)\b/i.test(s)) return "nb";
+    return "en";
+  }
+
+  function splitIntoTransChunks(text, maxLen) {
+    const lines = String(text || "").split(/\n/);
+    const chunks = [];
+    let buf = "";
+    for (const line of lines) {
+      if ((buf ? buf.length + 1 : 0) + line.length <= maxLen) {
+        buf = buf ? (buf + "\n" + line) : line;
+      } else {
+        if (buf) { chunks.push(buf); buf = ""; }
+        if (line.length <= maxLen) {
+          buf = line;
+        } else {
+          const words = line.split(/\s+/);
+          let wbuf = "";
+          for (const w of words) {
+            if ((wbuf ? wbuf.length + 1 : 0) + w.length <= maxLen) {
+              wbuf = wbuf ? (wbuf + " " + w) : w;
+            } else {
+              if (wbuf) chunks.push(wbuf);
+              wbuf = w;
+            }
+          }
+          if (wbuf) buf = wbuf;
+        }
+      }
+    }
+    if (buf) chunks.push(buf);
+    return chunks.length ? chunks : [String(text || "")];
+  }
+
   async function autoTranslateToAllLangs(sourceText, srcLang) {
     const res = {};
     const txt = String(sourceText || "").trim();
     LANGS.forEach(l => { res[l] = txt; });
     if (!txt) return res;
 
+    const effectiveSrc = detectSourceLang(txt, srcLang);
     const apiLangMap = { nb: "no", en: "en", ar: "ar", ur: "ur", so: "so", tr: "tr", ku: "ku" };
-    const fromCode = apiLangMap[srcLang] || "en";
+    const fromCode = apiLangMap[effectiveSrc] || "en";
+    const chunks = splitIntoTransChunks(txt, 420);
 
     await Promise.all(LANGS.map(async (target) => {
-      if (target === srcLang) {
+      if (target === effectiveSrc) {
         res[target] = txt;
         return;
       }
       try {
         const toCode = apiLangMap[target];
-        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(txt.slice(0, 480))}&langpair=${fromCode}|${toCode}`;
-        const r = await fetch(url);
-        if (r.ok) {
-          const j = await r.json();
-          if (j && j.responseData && j.responseData.translatedText && !/MYMEMORY WARNING/i.test(j.responseData.translatedText)) {
-            res[target] = j.responseData.translatedText;
+        const translatedParts = [];
+        for (const chunk of chunks) {
+          const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=${fromCode}|${toCode}`;
+          const r = await fetch(url);
+          if (r.ok) {
+            const j = await r.json();
+            if (j && j.responseData && j.responseData.translatedText && !/MYMEMORY WARNING/i.test(j.responseData.translatedText)) {
+              translatedParts.push(j.responseData.translatedText);
+              continue;
+            }
           }
+          translatedParts.push(chunk);
         }
+        res[target] = translatedParts.join("\n");
       } catch {
         // Offline fallback keeps original text so it NEVER renders blank
       }
@@ -3139,7 +3339,8 @@
   window.NKS_UTILS = {
     LANGS, getLang, tMain, tAdm, pickLang, escapeHtml,
     parseNorwegianFnr, isAtLeast18, wasRegisteredBefore15,
-    normalizeNorwayPhone, applyLogoWatermark, autoTranslateToAllLangs
+    normalizeNorwayPhone, applyLogoWatermark, autoTranslateToAllLangs,
+    ABOUT_CENTER_I18N, looksLikeNorwegianAbout
   };
 
   window.NKS_ADMIN = {
