@@ -157,12 +157,38 @@
 
   let STORE = loadStore();
 
-  function saveStore() {
+  function saveStore(skipCloudPush) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(STORE));
     } catch (e) {
       alert("Lagringsplassen i nettleseren er nesten full (store bilder/PDF). Bruk mindre bildefiler.");
     }
+    if (typeof window.NKS_REFRESH_UI === "function") {
+      window.NKS_REFRESH_UI();
+    }
+    // Auto-sync public changes to Firebase Firestore whenever admin saves!
+    if (!skipCloudPush && isLoggedIn() && window.NKS_FIREBASE && typeof window.NKS_FIREBASE.schedulePush === "function") {
+      window.NKS_FIREBASE.schedulePush();
+    }
+  }
+
+  function applyCloudUpdate(patch) {
+    if (!patch || typeof patch !== "object") return;
+    // Preserve strictly private local members list (GDPR)
+    const localMembers = STORE.members || [];
+    STORE = {
+      ...STORE,
+      ...patch,
+      members: localMembers,
+      quranSchool: patch.quranSchool ? { ...(STORE.quranSchool || {}), ...patch.quranSchool } : STORE.quranSchool,
+      gallery: patch.gallery ? { ...(STORE.gallery || {}), ...patch.gallery } : STORE.gallery,
+      settings: patch.settings ? { ...(STORE.settings || {}), ...patch.settings } : STORE.settings,
+      visibility: patch.visibility ? { ...(STORE.visibility || {}), ...patch.visibility } : STORE.visibility,
+      staticPages: patch.staticPages ? { ...(STORE.staticPages || {}), ...patch.staticPages } : STORE.staticPages
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(STORE));
+    } catch {}
     if (typeof window.NKS_REFRESH_UI === "function") {
       window.NKS_REFRESH_UI();
     }
@@ -252,7 +278,7 @@
     reader.onload = function (ev) {
       const img = new Image();
       img.onload = function () {
-        const maxW = 1280;
+        const maxW = 960;
         const scale = img.width > maxW ? maxW / img.width : 1;
         const w = Math.round(img.width * scale);
         const h = Math.round(img.height * scale);
@@ -273,13 +299,13 @@
           ctx.drawImage(logo, pad, pad, wmSize, wmSize);
           ctx.restore();
           try {
-            callback(canvas.toDataURL("image/jpeg", 0.84));
+            callback(canvas.toDataURL("image/jpeg", 0.78));
           } catch {
             callback(ev.target.result);
           }
         };
         logo.onerror = function () {
-          callback(canvas.toDataURL("image/jpeg", 0.84));
+          callback(canvas.toDataURL("image/jpeg", 0.78));
         };
         logo.src = "images/logo.png";
       };
@@ -456,19 +482,35 @@
   // RENDER ALL 7 ADMIN TABS (100% LOCALIZED TO ACTIVE DISPLAY LANGUAGE)
   // =========================================================================
   function renderAdminPanel() {
+    const lang = getLang();
+    const pushLbl = document.getElementById("lbl-cloud-push");
+    if (pushLbl) {
+      const pMap = {
+        nb: "Synkroniser alt til Firebase",
+        en: "Sync All to Firebase",
+        ar: "مزامنة الكل مع Firebase الآن",
+        ur: "ابھی Firebase سے ہم آہنگ کریں",
+        so: "La midee Firebase hadda",
+        tr: "Şimdi Firebase ile Eşitle",
+        ku: "Niha bi Firebase re Hevdem bike"
+      };
+      pushLbl.textContent = pMap[lang] || pMap.nb;
+    }
     const pubLbl = document.getElementById("lbl-publish-all");
     if (pubLbl) {
-      const lang = getLang();
       const map = {
-        nb: "Publiser til mobil/alle (site-data.js)",
-        en: "Publish to Phones/All (site-data.js)",
-        ar: "نشر التعديلات للهاتف والزوار (site-data.js)",
-        ur: "موبائل اور سب کے لیے شائع کریں (site-data.js)",
-        so: "U daabac Mobilka/Dhammaan (site-data.js)",
-        tr: "Mobil/Herkes İçin Yayınla (site-data.js)",
-        ku: "Ji bo Mobîl/Hemûyan Weşîne (site-data.js)"
+        nb: "Sikkerhetskopi (site-data.js)",
+        en: "Backup (site-data.js)",
+        ar: "نسخة احتياطية (site-data.js)",
+        ur: "بیک اپ (site-data.js)",
+        so: "Kayd (site-data.js)",
+        tr: "Yedek (site-data.js)",
+        ku: "Kopiya Parastinê (site-data.js)"
       };
       pubLbl.textContent = map[lang] || map.nb;
+    }
+    if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.refreshBadge === "function") {
+      window.NKS_FIREBASE.refreshBadge();
     }
     renderAdmNews();
     renderAdmTicker();
@@ -1106,7 +1148,19 @@
     if (phInput) phInput.addEventListener("change", (e) => {
       if (e.target.files[0]) {
         const r = new FileReader();
-        r.onload = (ev) => { pendingKnightPhoto = ev.target.result; };
+        r.onload = (ev) => {
+          const im = new Image();
+          im.onload = () => {
+            const maxS = 420;
+            const sc = Math.min(1, maxS / Math.max(im.width, im.height));
+            const c = document.createElement("canvas");
+            c.width = Math.round(im.width * sc);
+            c.height = Math.round(im.height * sc);
+            c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+            pendingKnightPhoto = c.toDataURL("image/jpeg", 0.78);
+          };
+          im.src = ev.target.result;
+        };
         r.readAsDataURL(e.target.files[0]);
       }
     });
@@ -1984,6 +2038,15 @@
       });
     }
 
+    const cloudPushBtn = document.getElementById("btn-admin-cloud-push");
+    if (cloudPushBtn) {
+      cloudPushBtn.addEventListener("click", () => {
+        if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.pushAll === "function") {
+          window.NKS_FIREBASE.pushAll(true);
+        }
+      });
+    }
+
     const publishBtn = document.getElementById("btn-admin-export-publish");
     if (publishBtn) {
       publishBtn.addEventListener("click", () => {
@@ -2038,6 +2101,7 @@
   window.NKS_STORE = {
     get: () => STORE,
     save: saveStore,
+    applyCloudUpdate,
     addMember: (member) => {
       STORE.members = STORE.members || [];
       const existingIdx = STORE.members.findIndex(m => m.fnr && m.fnr === member.fnr);
@@ -2046,7 +2110,7 @@
       } else {
         STORE.members.unshift(member);
       }
-      saveStore();
+      saveStore(true);
     },
     withdrawMember: (fnr, reason) => {
       const clean = String(fnr || "").replace(/\D/g, "");
@@ -2062,7 +2126,7 @@
           status: "withdrawn", withdrawnAt: new Date().toISOString().slice(0, 10), withdrawReason: reason || ""
         });
       }
-      saveStore();
+      saveStore(true);
     }
   };
 
