@@ -107,6 +107,10 @@
     if (archSearch) archSearch.placeholder = dict.searchMembersPh ? `${dict.navNews}...` : "...";
 
     refreshAllViews();
+    const admModal = document.getElementById("modal-admin-panel");
+    if (admModal && admModal.classList.contains("open") && window.NKS_ADMIN && typeof window.NKS_ADMIN.refreshLanguage === "function") {
+      window.NKS_ADMIN.refreshLanguage();
+    }
   }
 
   function applySectionVisibility() {
@@ -1777,12 +1781,24 @@
         return;
       }
 
-      // Close modal buttons or backdrop click
+      // Close modal buttons (with unsaved-draft protection on Admin Panel)
       if (e.target.closest("[data-close-modal]")) {
-        closeModal(e.target.closest(".modal-backdrop"));
+        const modalEl = e.target.closest(".modal-backdrop");
+        if (modalEl && modalEl.id === "modal-admin-panel" && window.NKS_ADMIN && window.NKS_ADMIN.hasUnsavedDraft && window.NKS_ADMIN.hasUnsavedDraft()) {
+          const isAr = currentLang === "ar";
+          const msg = isAr
+            ? "لديك مسودة خبر/نشاط لم تُنشر بعد. هل تريد إغلاق لوحة التحكم؟ (سيتم الاحتفاظ بالمسودة مؤقتاً)"
+            : "Du har et utkast som ikke er publisert ennå. Vil du lukke kontrollpanelet?";
+          if (!confirm(msg)) return;
+        }
+        closeModal(modalEl);
         return;
       }
+      // Backdrop click closes normal visitor modals ONLY — NEVER accidentally closes Admin Panel!
       if (e.target.classList && e.target.classList.contains("modal-backdrop")) {
+        if (e.target.id === "modal-admin-panel" || e.target.id === "modal-admin-login") {
+          return;
+        }
         closeModal(e.target);
         return;
       }
@@ -1849,10 +1865,12 @@
       wCard.addEventListener("mouseleave", () => { wisdomPaused = false; });
     }
 
-    // Escape closes active modal
+    // Escape closes normal visitor modals ONLY (never accidentally closes Admin Panel!)
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => {
+          if (m.id !== "modal-admin-panel") m.classList.remove("open");
+        });
       }
     });
   }

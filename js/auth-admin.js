@@ -454,6 +454,7 @@
 
   function handleAdminEntry() {
     if (isLoggedIn()) {
+      captureNewsDraftFromDom();
       renderAdminPanel();
       openModalById("modal-admin-panel");
     } else {
@@ -468,8 +469,9 @@
     }
   }
 
-  // State for editing items inside Admin Panel
+  // State for editing items inside Admin Panel (preserved across image uploads & tab switches!)
   let editingNewsId = null;
+  let newsDraft = null;
   let draftInlineImgs = [];
   let draftCoverImg = "";
   let draftPdfUrl = "";
@@ -477,6 +479,61 @@
   let editingBoardId = null;
   let memberFilterMode = "all"; // all | under15 | withdrawn
   let memberSearchQuery = "";
+
+  function createEmptyNewsDraft() {
+    const title = {}, excerpt = {}, body = {};
+    LANGS.forEach(l => { title[l] = ""; excerpt[l] = ""; body[l] = ""; });
+    const cats = (STORE.settings && STORE.settings.newsCategories) || [];
+    return {
+      category: (cats[0] && cats[0].key) || "general",
+      date: new Date().toISOString().slice(0, 10),
+      title,
+      excerpt,
+      body
+    };
+  }
+
+  function loadNewsDraftFromItem(item) {
+    const d = createEmptyNewsDraft();
+    if (!item) return d;
+    d.category = item.category || d.category;
+    d.date = item.date || d.date;
+    LANGS.forEach(l => {
+      d.title[l] = (item.title && item.title[l]) || "";
+      d.excerpt[l] = (item.excerpt && item.excerpt[l]) || "";
+      d.body[l] = (item.body && item.body[l]) || "";
+    });
+    return d;
+  }
+
+  function captureNewsDraftFromDom() {
+    const box = document.getElementById("adm-news");
+    if (!box) return;
+    const catEl = document.getElementById("adm-news-cat");
+    const dateEl = document.getElementById("adm-news-date");
+    if (!catEl && !dateEl) return;
+    if (!newsDraft) newsDraft = createEmptyNewsDraft();
+    if (catEl) newsDraft.category = catEl.value;
+    if (dateEl) newsDraft.date = dateEl.value;
+    LANGS.forEach(l => {
+      const ti = box.querySelector(`.adm-news-title[data-lang="${l}"]`);
+      const ei = box.querySelector(`.adm-news-excerpt[data-lang="${l}"]`);
+      const bi = box.querySelector(`.adm-news-body[data-lang="${l}"]`);
+      if (ti) newsDraft.title[l] = ti.value;
+      if (ei) newsDraft.excerpt[l] = ei.value;
+      if (bi) newsDraft.body[l] = bi.value;
+    });
+  }
+
+  function hasUnsavedNewsDraft() {
+    captureNewsDraftFromDom();
+    if (!newsDraft) return false;
+    const hasText = LANGS.some(l =>
+      (newsDraft.title[l] && newsDraft.title[l].trim()) ||
+      (newsDraft.body[l] && newsDraft.body[l].trim())
+    );
+    return !!(hasText || draftCoverImg || draftInlineImgs.length || draftPdfName);
+  }
 
   // =========================================================================
   // RENDER ALL 7 ADMIN TABS (100% LOCALIZED TO ACTIVE DISPLAY LANGUAGE)
@@ -731,23 +788,29 @@
     if (!box) return;
     const lang = getLang();
     const editingItem = editingNewsId ? STORE.news.find(n => n.id === editingNewsId) : null;
-    if (editingItem && !draftCoverImg) {
+
+    // Initialize draft only if not yet created; NEVER overwrite in-progress typing!
+    if (!newsDraft) {
+      newsDraft = editingItem ? loadNewsDraftFromItem(editingItem) : createEmptyNewsDraft();
+    }
+    if (editingItem && !draftCoverImg && !newsDraft._mediaLoaded) {
       draftCoverImg = editingItem.image || "images/mosque-exterior.jpg";
       draftInlineImgs = [...(editingItem.inlineImages || [])];
       draftPdfUrl = editingItem.pdfUrl || "";
       draftPdfName = editingItem.pdfName || "";
+      newsDraft._mediaLoaded = true;
     }
 
     const cats = STORE.settings.newsCategories || [];
     const catOpts = cats.map(c =>
-      `<option value="${escapeHtml(c.key)}" ${editingItem && editingItem.category === c.key ? "selected" : ""}>${escapeHtml(pickLang(c.labels, lang))}</option>`
+      `<option value="${escapeHtml(c.key)}" ${newsDraft.category === c.key ? "selected" : ""}>${escapeHtml(pickLang(c.labels, lang))}</option>`
     ).join("");
 
     const langInputs = LANGS.map(l => {
       const lbl = (window.NKS_I18N && window.NKS_I18N[l] && window.NKS_I18N[l].langName) || l;
-      const tVal = editingItem ? (editingItem.title[l] || "") : "";
-      const eVal = editingItem ? (editingItem.excerpt[l] || "") : "";
-      const bVal = editingItem ? (editingItem.body[l] || "") : "";
+      const tVal = (newsDraft.title && newsDraft.title[l]) || "";
+      const eVal = (newsDraft.excerpt && newsDraft.excerpt[l]) || "";
+      const bVal = (newsDraft.body && newsDraft.body[l]) || "";
       const isCur = l === lang;
       return `
         <details ${isCur ? "open" : ""} style="border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;background:${isCur ? "#f7fbff" : "#fff"};">
@@ -769,14 +832,6 @@
         </details>`;
     }).join("");
 
-    const inlinePreview = draftInlineImgs.map((src, idx) => `
-      <div style="display:inline-flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--border);border-radius:8px;padding:6px;background:#fff;">
-        <img src="${src}" style="width:92px;height:62px;object-fit:cover;border-radius:6px;" />
-        <code style="font-size:0.74rem;font-weight:800;">[IMG${idx + 1}]</code>
-        <button type="button" class="btn btn-danger btn-sm adm-rem-inline" data-idx="${idx}" style="padding:2px 7px;font-size:0.72rem;">&times;</button>
-      </div>
-    `).join("");
-
     const newsListHtml = STORE.news.map(n => `
       <tr>
         <td><img src="${n.image || 'images/mosque-exterior.jpg'}" style="width:54px;height:36px;object-fit:cover;border-radius:6px;" /></td>
@@ -795,7 +850,7 @@
         <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(tAdm("addNewsHead"))} ${editingItem ? `(#${editingItem.id})` : ""}</h4>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-gold btn-sm" id="adm-news-autotrans">${escapeHtml(tAdm("autoTransBtn"))}</button>
-          ${editingItem ? `<button type="button" class="btn btn-outline btn-sm" id="adm-news-reset">${escapeHtml(tAdm("btnNewItem"))}</button>` : ""}
+          <button type="button" class="btn btn-outline btn-sm" id="adm-news-reset">${escapeHtml(tAdm("btnNewItem"))}</button>
         </div>
       </div>
 
@@ -806,7 +861,7 @@
         </div>
         <div class="form-group">
           <label>${escapeHtml(tAdm("lblDate"))}</label>
-          <input type="date" id="adm-news-date" class="form-control" value="${editingItem ? editingItem.date : new Date().toISOString().slice(0, 10)}" />
+          <input type="date" id="adm-news-date" class="form-control" value="${escapeHtml(newsDraft.date || new Date().toISOString().slice(0, 10))}" />
         </div>
       </div>
 
@@ -814,19 +869,19 @@
         <div class="form-group">
           <label>${escapeHtml(tAdm("lblCoverImg"))}</label>
           <input type="file" id="adm-news-cover-file" accept="image/*" class="form-control" />
-          ${draftCoverImg ? `<img src="${draftCoverImg}" style="margin-top:6px;width:130px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" />` : ""}
+          <div id="adm-news-cover-preview"></div>
         </div>
         <div class="form-group">
           <label>${escapeHtml(tAdm("lblPdf"))}</label>
           <input type="file" id="adm-news-pdf-file" accept="application/pdf" class="form-control" />
-          ${draftPdfName ? `<div style="font-size:0.8rem;margin-top:4px;color:var(--success);">📄 ${escapeHtml(draftPdfName)} <button type="button" id="adm-clear-pdf" class="btn btn-danger btn-sm" style="padding:1px 6px;">&times;</button></div>` : ""}
+          <div id="adm-news-pdf-preview"></div>
         </div>
       </div>
 
       <div class="form-group" style="background:#f8fafc;border:1px dashed var(--andalus-royal);border-radius:10px;padding:10px;">
         <label>${escapeHtml(tAdm("lblInlineImgs"))}</label>
         <input type="file" id="adm-news-inline-file" accept="image/*" class="form-control" />
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">${inlinePreview}</div>
+        <div id="adm-news-inline-preview" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"></div>
       </div>
 
       ${langInputs}
@@ -844,16 +899,74 @@
       </div>
     `;
 
-    // Cover image upload + automatic top-left watermark
+    // Helper functions to update ONLY media previews without touching any typed text or date!
+    function renderCoverPreview() {
+      const wrap = document.getElementById("adm-news-cover-preview");
+      if (!wrap) return;
+      wrap.innerHTML = draftCoverImg
+        ? `<div style="display:flex;align-items:center;gap:8px;margin-top:6px;"><img src="${draftCoverImg}" style="width:130px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" /><button type="button" id="adm-clear-cover" class="btn btn-danger btn-sm" style="padding:2px 8px;">&times;</button></div>`
+        : "";
+      const clr = document.getElementById("adm-clear-cover");
+      if (clr) clr.addEventListener("click", () => { draftCoverImg = ""; renderCoverPreview(); });
+    }
+
+    function renderPdfPreview() {
+      const wrap = document.getElementById("adm-news-pdf-preview");
+      if (!wrap) return;
+      wrap.innerHTML = draftPdfName
+        ? `<div style="font-size:0.8rem;margin-top:4px;color:var(--success);">📄 ${escapeHtml(draftPdfName)} <button type="button" id="adm-clear-pdf" class="btn btn-danger btn-sm" style="padding:1px 6px;">&times;</button></div>`
+        : "";
+      const clr = document.getElementById("adm-clear-pdf");
+      if (clr) clr.addEventListener("click", () => { draftPdfUrl = ""; draftPdfName = ""; renderPdfPreview(); });
+    }
+
+    function renderInlinePreview() {
+      const wrap = document.getElementById("adm-news-inline-preview");
+      if (!wrap) return;
+      wrap.innerHTML = draftInlineImgs.map((src, idx) => `
+        <div style="display:inline-flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--border);border-radius:8px;padding:6px;background:#fff;">
+          <img src="${src}" style="width:92px;height:62px;object-fit:cover;border-radius:6px;" />
+          <code style="font-size:0.74rem;font-weight:800;">[IMG${idx + 1}]</code>
+          <button type="button" class="btn btn-danger btn-sm adm-rem-inline" data-idx="${idx}" style="padding:2px 7px;font-size:0.72rem;">&times;</button>
+        </div>
+      `).join("");
+      wrap.querySelectorAll(".adm-rem-inline").forEach(btn => {
+        btn.addEventListener("click", () => {
+          draftInlineImgs.splice(Number(btn.dataset.idx), 1);
+          renderInlinePreview();
+        });
+      });
+    }
+
+    renderCoverPreview();
+    renderPdfPreview();
+    renderInlinePreview();
+
+    // Live-bind ALL text, category, and date inputs to newsDraft so NOTHING is ever lost!
+    const catEl = document.getElementById("adm-news-cat");
+    const dateEl = document.getElementById("adm-news-date");
+    if (catEl) catEl.addEventListener("change", () => { newsDraft.category = catEl.value; });
+    if (dateEl) dateEl.addEventListener("change", () => { newsDraft.date = dateEl.value; });
+    box.querySelectorAll(".adm-news-title").forEach(el => {
+      el.addEventListener("input", () => { newsDraft.title[el.dataset.lang] = el.value; });
+    });
+    box.querySelectorAll(".adm-news-excerpt").forEach(el => {
+      el.addEventListener("input", () => { newsDraft.excerpt[el.dataset.lang] = el.value; });
+    });
+    box.querySelectorAll(".adm-news-body").forEach(el => {
+      el.addEventListener("input", () => { newsDraft.body[el.dataset.lang] = el.value; });
+    });
+
+    // Cover image upload + automatic top-left watermark (updates preview ONLY, keeps all text!)
     const covInput = document.getElementById("adm-news-cover-file");
     if (covInput) covInput.addEventListener("change", (e) => {
       if (e.target.files[0]) applyLogoWatermark(e.target.files[0], (dataUrl) => {
         draftCoverImg = dataUrl;
-        renderAdmNews();
+        renderCoverPreview();
       });
     });
 
-    // Inline image upload + auto watermark + auto-insert [IMGx] marker into active body
+    // Inline image upload + auto watermark + auto-insert [IMGx] marker (keeps all typed text!)
     const inlInput = document.getElementById("adm-news-inline-file");
     if (inlInput) inlInput.addEventListener("change", (e) => {
       if (e.target.files[0]) applyLogoWatermark(e.target.files[0], (dataUrl) => {
@@ -862,19 +975,14 @@
         const curBody = box.querySelector(`.adm-news-body[data-lang="${lang}"]`);
         if (curBody && !curBody.value.includes(marker)) {
           curBody.value = (curBody.value ? curBody.value + "\n\n" : "") + marker;
+          newsDraft.body[lang] = curBody.value;
         }
-        renderAdmNews();
+        renderInlinePreview();
+        inlInput.value = "";
       });
     });
 
-    box.querySelectorAll(".adm-rem-inline").forEach(btn => {
-      btn.addEventListener("click", () => {
-        draftInlineImgs.splice(Number(btn.dataset.idx), 1);
-        renderAdmNews();
-      });
-    });
-
-    // PDF attachment upload
+    // PDF attachment upload (updates preview ONLY, keeps all text!)
     const pdfInput = document.getElementById("adm-news-pdf-file");
     if (pdfInput) pdfInput.addEventListener("change", (e) => {
       const f = e.target.files[0];
@@ -883,20 +991,19 @@
       r.onload = (ev) => {
         draftPdfUrl = ev.target.result;
         draftPdfName = f.name;
-        renderAdmNews();
+        renderPdfPreview();
       };
       r.readAsDataURL(f);
     });
-    const clrPdf = document.getElementById("adm-clear-pdf");
-    if (clrPdf) clrPdf.addEventListener("click", () => { draftPdfUrl = ""; draftPdfName = ""; renderAdmNews(); });
 
-    // Auto-translate button
+    // Auto-translate button (also saves translated values into newsDraft immediately!)
     const autoBtn = document.getElementById("adm-news-autotrans");
     if (autoBtn) autoBtn.addEventListener("click", async () => {
+      captureNewsDraftFromDom();
       const st = document.getElementById("adm-news-status");
-      const srcT = box.querySelector(`.adm-news-title[data-lang="${lang}"]`).value.trim();
-      const srcE = box.querySelector(`.adm-news-excerpt[data-lang="${lang}"]`).value.trim();
-      const srcB = box.querySelector(`.adm-news-body[data-lang="${lang}"]`).value.trim();
+      const srcT = (newsDraft.title[lang] || "").trim();
+      const srcE = (newsDraft.excerpt[lang] || "").trim();
+      const srcB = (newsDraft.body[lang] || "").trim();
       if (!srcT && !srcB) return;
       if (st) { st.style.display = "block"; st.textContent = tAdm("translating"); }
       const [trT, trE, trB] = await Promise.all([
@@ -908,31 +1015,39 @@
         const ti = box.querySelector(`.adm-news-title[data-lang="${l}"]`);
         const ei = box.querySelector(`.adm-news-excerpt[data-lang="${l}"]`);
         const bi = box.querySelector(`.adm-news-body[data-lang="${l}"]`);
-        if (ti && !ti.value.trim()) ti.value = trT[l];
-        if (ei && !ei.value.trim()) ei.value = trE[l];
-        if (bi && !bi.value.trim()) bi.value = trB[l];
+        if (ti && !ti.value.trim()) { ti.value = trT[l]; newsDraft.title[l] = trT[l]; }
+        if (ei && !ei.value.trim()) { ei.value = trE[l]; newsDraft.excerpt[l] = trE[l]; }
+        if (bi && !bi.value.trim()) { bi.value = trB[l]; newsDraft.body[l] = trB[l]; }
       });
       if (st) st.textContent = tAdm("transDone");
     });
 
+    // Explicit Reset / New Post button
     const resetBtn = document.getElementById("adm-news-reset");
     if (resetBtn) resetBtn.addEventListener("click", () => {
-      editingNewsId = null; draftCoverImg = ""; draftInlineImgs = []; draftPdfUrl = ""; draftPdfName = "";
+      editingNewsId = null;
+      newsDraft = createEmptyNewsDraft();
+      draftCoverImg = "";
+      draftInlineImgs = [];
+      draftPdfUrl = "";
+      draftPdfName = "";
       renderAdmNews();
     });
 
-    // Save / Publish News (ensuring non-empty fallback across all 7 languages!)
+    // Save / Publish News (with auto-translation + instant toast + Firebase sync)
     const saveBtn = document.getElementById("adm-news-save");
     if (saveBtn) saveBtn.addEventListener("click", async () => {
+      captureNewsDraftFromDom();
       const titleObj = {}, excerptObj = {}, bodyObj = {};
-      const srcT = box.querySelector(`.adm-news-title[data-lang="${lang}"]`).value.trim();
-      const srcE = box.querySelector(`.adm-news-excerpt[data-lang="${lang}"]`).value.trim();
-      const srcB = box.querySelector(`.adm-news-body[data-lang="${lang}"]`).value.trim();
+      const srcT = (newsDraft.title[lang] || "").trim();
+      const srcE = (newsDraft.excerpt[lang] || "").trim();
+      const srcB = (newsDraft.body[lang] || "").trim();
 
-      // Auto-fill any empty target language automatically on save so item NEVER disappears in other languages
-      const anyEmpty = LANGS.some(l => !box.querySelector(`.adm-news-title[data-lang="${l}"]`).value.trim());
+      const anyEmpty = LANGS.some(l => !(newsDraft.title[l] || "").trim());
       let autoT = null, autoE = null, autoB = null;
       if (anyEmpty && srcT) {
+        const st = document.getElementById("adm-news-status");
+        if (st) { st.style.display = "block"; st.textContent = tAdm("translating"); }
         [autoT, autoE, autoB] = await Promise.all([
           autoTranslateToAllLangs(srcT, lang),
           autoTranslateToAllLangs(srcE || srcT, lang),
@@ -941,9 +1056,9 @@
       }
 
       LANGS.forEach(l => {
-        const tv = box.querySelector(`.adm-news-title[data-lang="${l}"]`).value.trim();
-        const ev = box.querySelector(`.adm-news-excerpt[data-lang="${l}"]`).value.trim();
-        const bv = box.querySelector(`.adm-news-body[data-lang="${l}"]`).value.trim();
+        const tv = (newsDraft.title[l] || "").trim();
+        const ev = (newsDraft.excerpt[l] || "").trim();
+        const bv = (newsDraft.body[l] || "").trim();
         titleObj[l] = tv || (autoT && autoT[l]) || srcT;
         excerptObj[l] = ev || (autoE && autoE[l]) || srcE || titleObj[l];
         bodyObj[l] = bv || (autoB && autoB[l]) || srcB || excerptObj[l];
@@ -953,8 +1068,8 @@
 
       const record = {
         id: editingNewsId || ("n_" + Date.now()),
-        category: document.getElementById("adm-news-cat").value,
-        date: document.getElementById("adm-news-date").value || new Date().toISOString().slice(0, 10),
+        category: newsDraft.category || "general",
+        date: newsDraft.date || new Date().toISOString().slice(0, 10),
         image: draftCoverImg || "images/mosque-exterior.jpg",
         inlineImages: [...draftInlineImgs],
         pdfUrl: draftPdfUrl,
@@ -971,18 +1086,33 @@
         STORE.news.unshift(record);
       }
 
-      editingNewsId = null; draftCoverImg = ""; draftInlineImgs = []; draftPdfUrl = ""; draftPdfName = "";
+      editingNewsId = null;
+      newsDraft = createEmptyNewsDraft();
+      draftCoverImg = "";
+      draftInlineImgs = [];
+      draftPdfUrl = "";
+      draftPdfName = "";
       saveStore();
       renderAdmNews();
       const st = document.getElementById("adm-news-status");
-      if (st) { st.style.display = "block"; st.textContent = tAdm("savedOk"); }
+      if (st) { st.style.display = "block"; st.textContent = "✅ " + tAdm("savedOk"); }
+      if (typeof window.NKS_TOAST === "function" && (!window.NKS_FIREBASE || !window.NKS_FIREBASE.isReady())) {
+        window.NKS_TOAST("✅ " + tAdm("savedOk"), "success", 4500);
+      }
     });
 
     box.querySelectorAll(".adm-edit-news").forEach(btn => {
       btn.addEventListener("click", () => {
         editingNewsId = btn.dataset.id;
-        draftCoverImg = ""; draftInlineImgs = []; draftPdfUrl = ""; draftPdfName = "";
+        const found = STORE.news.find(n => n.id === editingNewsId);
+        newsDraft = loadNewsDraftFromItem(found);
+        draftCoverImg = (found && found.image) || "images/mosque-exterior.jpg";
+        draftInlineImgs = found && Array.isArray(found.inlineImages) ? [...found.inlineImages] : [];
+        draftPdfUrl = (found && found.pdfUrl) || "";
+        draftPdfName = (found && found.pdfName) || "";
+        newsDraft._mediaLoaded = true;
         renderAdmNews();
+        box.scrollTop = 0;
       });
     });
 
@@ -2003,10 +2133,15 @@
       }
       const tabBtn = e.target.closest(".admin-tab-btn[data-adm-tab]");
       if (tabBtn) {
+        captureNewsDraftFromDom();
         const target = tabBtn.dataset.admTab;
         document.querySelectorAll("#admin-tabs .admin-tab-btn").forEach(b => b.classList.toggle("active", b === tabBtn));
         document.querySelectorAll(".admin-panel-section").forEach(sec => sec.classList.toggle("active", sec.id === target));
-        renderAdminPanel();
+        // Only render the newly opened tab if empty (preserves all typed drafts across every tab!)
+        const secEl = document.getElementById(target);
+        if (secEl && !secEl.innerHTML.trim()) {
+          renderAdminPanel();
+        }
       }
     });
 
@@ -2138,6 +2273,18 @@
 
   window.NKS_ADMIN = {
     open: handleAdminEntry,
-    refresh: () => { if (isLoggedIn()) renderAdminPanel(); }
+    hasUnsavedDraft: hasUnsavedNewsDraft,
+    refreshLanguage: () => {
+      if (isLoggedIn()) {
+        captureNewsDraftFromDom();
+        renderAdminPanel();
+      }
+    },
+    refresh: () => {
+      // Never wipe active admin inputs during background sync; only update header badge!
+      if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.refreshBadge === "function") {
+        window.NKS_FIREBASE.refreshBadge();
+      }
+    }
   };
 })();

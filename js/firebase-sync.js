@@ -33,6 +33,41 @@
   let hasCloudMeta = false;
   let lastStatus = "connecting"; // connecting | synced | pushing | empty | error
   let lastErrorMsg = "";
+  let lastSyncClock = "";
+  let activeSyncToast = null;
+
+  function ensureToastContainer() {
+    let c = document.getElementById("nks-toast-container");
+    if (!c) {
+      c = document.createElement("div");
+      c.id = "nks-toast-container";
+      c.className = "nks-toast-container";
+      c.setAttribute("aria-live", "polite");
+      document.body.appendChild(c);
+    }
+    return c;
+  }
+
+  function showToast(message, type, durationMs, replaceEl) {
+    const container = ensureToastContainer();
+    const el = replaceEl && replaceEl.parentNode ? replaceEl : document.createElement("div");
+    el.className = "nks-toast toast-" + (type || "info");
+    el.innerHTML = `<span></span><button type="button" class="nks-toast-close" aria-label="Close">&times;</button>`;
+    el.querySelector("span").textContent = message;
+    el.querySelector(".nks-toast-close").addEventListener("click", () => {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    });
+    if (!el.parentNode) container.appendChild(el);
+    if (el._hideTimer) clearTimeout(el._hideTimer);
+    if (durationMs && durationMs > 0) {
+      el._hideTimer = setTimeout(() => {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, durationMs);
+    }
+    return el;
+  }
+
+  window.NKS_TOAST = showToast;
 
   function getLang() {
     return (window.NKS_UTILS && window.NKS_UTILS.getLang()) || localStorage.getItem("nks_lang") || "nb";
@@ -44,9 +79,10 @@
     const badge = document.getElementById("firebase-sync-badge");
     if (!badge) return;
     const isAr = getLang() === "ar";
+    const timeSuffix = lastSyncClock ? ` • ${lastSyncClock}` : "";
     const styles = {
       connecting: { bg: "#e8f1f8", fg: "#0b2239", txt: isAr ? "⏳ جارٍ الاتصال بـ Firebase..." : "⏳ Kobler til Firebase..." },
-      synced:     { bg: "#d1fae5", fg: "#065f46", txt: isAr ? "🟢 متصل بـ Firebase (مزامنة فورية)" : "🟢 Firebase tilkoblet (sanntid)" },
+      synced:     { bg: "#d1fae5", fg: "#065f46", txt: (isAr ? "🟢 متزامن مع Firebase" : "🟢 Synkronisert med Firebase") + timeSuffix },
       pushing:    { bg: "#fef3c7", fg: "#92400e", txt: isAr ? "🔄 جارٍ النشر لجميع الأجهزة..." : "🔄 Synkroniserer til alle enheter..." },
       empty:      { bg: "#e0f2fe", fg: "#075985", txt: isAr ? "☁️ Firebase جاهز — اضغط «مزامنة الكل» للنشر الأول" : "☁️ Firebase klar — klikk Synkroniser alle" },
       error:      { bg: "#fee2e2", fg: "#991b1b", txt: (isAr ? "⚠️ خطأ Firebase: " : "⚠️ Firebase-feil: ") + (detail || "") }
@@ -195,6 +231,13 @@
 
     pushing = true;
     updateStatusBadge("pushing");
+    const isArNow = getLang() === "ar";
+    activeSyncToast = showToast(
+      isArNow ? "🔄 جارٍ حفظ ومزامنة التعديلات مع السحابة (Firebase)..." : "🔄 Lagrer og synkroniserer til Firebase...",
+      "info",
+      0,
+      activeSyncToast
+    );
 
     try {
       const nowIso = new Date().toISOString();
@@ -279,25 +322,33 @@
       lastCloudMeta = metaPayload;
 
       pushing = false;
+      const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+      lastSyncClock = nowTime.slice(0, 5);
       updateStatusBadge("synced");
-      if (showAlertOnSuccess) {
-        const isAr = getLang() === "ar";
-        alert(isAr
-          ? "✅ تمت المزامنة مع Firebase بنجاح! جميع الأخبار والصور والتعديلات أصبحت ظاهرة الآن على الهاتف وجميع الأجهزة."
-          : "✅ Synkronisert med Firebase! Alle nyheter, bilder og innstillinger er nå oppdatert på alle mobiler og enheter.");
-      }
+      const isAr = getLang() === "ar";
+      activeSyncToast = showToast(
+        isAr
+          ? `✅ تم النشر والمزامنة بنجاح (${nowTime}) — التحديث ظاهر الآن على الهاتف وجميع الأجهزة.`
+          : `✅ Publisert og synkronisert (${nowTime}) — oppdatert på alle mobiler og enheter.`,
+        "success",
+        6500,
+        activeSyncToast
+      );
       return true;
     } catch (err) {
       pushing = false;
       console.error("Firebase push error:", err);
       const code = (err && err.code) || (err && err.message) || "error";
       updateStatusBadge("error", code);
-      if (showAlertOnSuccess) {
-        const isAr = getLang() === "ar";
-        alert(isAr
-          ? `⚠️ تعذّر الحفظ في Firebase (${code}). تأكد من إنشاء Firestore Database في لوحة Firebase وتفعيل صلاحيات القراءة والكتابة (Rules).`
-          : `⚠️ Kunne ikke lagre i Firebase (${code}). Kontroller at Firestore Database er opprettet og at Rules tillater skriving.`);
-      }
+      const isArErr = getLang() === "ar";
+      activeSyncToast = showToast(
+        isArErr
+          ? `⚠️ تعذّرت المزامنة مع Firebase (${code}). تحقق من اتصال الإنترنت أو قواعد Firestore Rules.`
+          : `⚠️ Synkronisering feilet (${code}). Kontroller internett eller Firestore Rules.`,
+        "error",
+        10000,
+        activeSyncToast
+      );
       return false;
     }
   }
