@@ -98,12 +98,44 @@ button, input, select, textarea {
   z-index: 900;
   color: #ffffff;
   background-color: var(--andalus-deep);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 80 80'%3E%3Cg fill='none'%3E%3Cpath d='M40 0L52 28L80 40L52 52L40 80L28 52L0 40L28 28Z' stroke='%23e3b963' stroke-opacity='0.26' stroke-width='1.15'/%3E%3Ccircle cx='40' cy='40' r='14' stroke='%237cc4e8' stroke-opacity='0.24' stroke-width='1.1'/%3E%3Cpath d='M0 0L28 28M80 0L52 28M80 80L52 52M0 80L28 52' stroke='%23e3b963' stroke-opacity='0.20' stroke-width='1'/%3E%3Cpath d='M40 12L68 40L40 68L12 40Z' stroke='%2393d5f2' stroke-opacity='0.20' stroke-width='1'/%3E%3Ccircle cx='40' cy='40' r='3.5' fill='%23e3b963' fill-opacity='0.25'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(120deg, #0a2038 0%, #123c69 52%, #145a73 100%);
-  background-size: 68px 68px, cover;
+  background-image: linear-gradient(120deg, #0a2038 0%, #123c69 52%, #145a73 100%);
   border-bottom: 3px solid var(--gold);
   box-shadow: 0 4px 20px rgba(11, 34, 57, 0.28);
+}
+
+/* Rajab 12-fold Islamic Geometric Pattern with Aesthetic Transparency Gradient (Header) */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("../images/pattern-rajab.svg");
+  background-repeat: repeat;
+  background-position: center;
+  background-size: 215px auto;
+  opacity: 0.54;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.48) 24%,
+    rgba(0, 0, 0, 0.16) 50%,
+    rgba(0, 0, 0, 0.48) 76%,
+    rgba(0, 0, 0, 0.96) 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.48) 24%,
+    rgba(0, 0, 0, 0.16) 50%,
+    rgba(0, 0, 0, 0.48) 76%,
+    rgba(0, 0, 0, 0.96) 100%
+  );
+}
+
+.site-header > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .header-inner {
@@ -458,6 +490,8 @@ html[dir="rtl"] .ticker-track {
 
 /* Prayer Times Card */
 .prayer-card {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(165deg, #0b2239 0%, #103254 100%);
   color: #ffffff;
   border-radius: var(--radius-lg);
@@ -467,6 +501,26 @@ html[dir="rtl"] .ticker-track {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.prayer-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("../images/pattern-rajab.svg");
+  background-repeat: repeat;
+  background-position: top center;
+  background-size: 210px auto;
+  opacity: 0.34;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.04) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.04) 100%);
+}
+
+.prayer-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .prayer-header {
@@ -1388,15 +1442,35 @@ img.img-watermark,
    8. FOOTER — ANDALUSIAN BLUE PATTERN + ENLARGED LOGO ONLY IN FOOTER
    ========================================================================== */
 .site-footer {
+  position: relative;
+  overflow: hidden;
   color: #e8f0f7;
   background-color: var(--andalus-deep);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none'%3E%3Cpath d='M40 0L52 28L80 40L52 52L40 80L28 52L0 40L28 28Z' stroke='%23e3b963' stroke-opacity='0.27' stroke-width='1.15'/%3E%3Ccircle cx='40' cy='40' r='14' stroke='%237cc4e8' stroke-opacity='0.24' stroke-width='1.1'/%3E%3Cpath d='M0 0L28 28M80 0L52 28M80 80L52 52M0 80L28 52' stroke='%23e3b963' stroke-opacity='0.20' stroke-width='1'/%3E%3Cpath d='M40 12L68 40L40 68L12 40Z' stroke='%2393d5f2' stroke-opacity='0.20' stroke-width='1'/%3E%3Ccircle cx='40' cy='40' r='3.5' fill='%23e3b963' fill-opacity='0.25'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(155deg, #0a2038 0%, #123c69 58%, #145a73 100%);
-  background-size: 74px 74px, cover;
+  background-image: linear-gradient(155deg, #091d33 0%, #123c69 58%, #145a73 100%);
   border-top: 4px solid var(--gold);
   padding-block: 36px 24px;
   margin-top: 26px;
+}
+
+/* Rajab 12-fold Islamic Geometric Pattern with Aesthetic Top-to-Bottom & Edge Transparency Gradient (Footer) */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("../images/pattern-rajab.svg");
+  background-repeat: repeat;
+  background-position: top center;
+  background-size: 255px auto;
+  opacity: 0.56;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.55) 54%, rgba(0, 0, 0, 0.10) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.55) 54%, rgba(0, 0, 0, 0.10) 100%);
+}
+
+.site-footer > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .footer-grid {
