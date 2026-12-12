@@ -565,6 +565,12 @@
     if (!listEl) return;
 
     const jumuahTime = (S.get().settings && S.get().settings.jumuahTime) || "12:30";
+    const isFridayHarstad = new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay() === 5;
+    const jumuahRowHtml = isFridayHarstad ? `
+      <div class="prayer-row">
+        <div class="prayer-name-wrap">🕌 <span>${U.escapeHtml(U.tMain("jumuah"))}</span></div>
+        <div class="prayer-time-wrap"><span class="prayer-time-val">${U.escapeHtml(jumuahTime)}</span></div>
+      </div>` : "";
     const rowsHtml = prayers.map(pr => {
       const isNext = pr.key === nextKey;
       const iqTime = window.TawkitEngine.addMinutes(pr.time, pr.iq);
@@ -580,11 +586,7 @@
             <span class="prayer-time-val">${U.escapeHtml(pr.time)}</span>
           </div>
         </div>`;
-    }).join("") + `
-      <div class="prayer-row">
-        <div class="prayer-name-wrap">🕌 <span>${U.escapeHtml(U.tMain("jumuah"))}</span></div>
-        <div class="prayer-time-wrap"><span class="prayer-time-val">${U.escapeHtml(jumuahTime)}</span></div>
-      </div>`;
+    }).join("") + jumuahRowHtml;
 
     listEl.innerHTML = rowsHtml;
   }
