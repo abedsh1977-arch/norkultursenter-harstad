@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مناسبات اجتماعية — Nor Kultursenter Harstad</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=10.16" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <div class="header-logo-wrap">
+          <img src="images/logo.png" alt="Nor Kultursenter Harstad" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Nor Kultursenter</span>
+          <span class="brand-sub">Strandgata 19 • Harstad</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <select id="gr-page-lang" class="lang-select" aria-label="Language">
+          <option value="ar">🇸🇦 العربية</option>
+          <option value="nb">🇳🇴 Norsk</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="ur">🇵🇰 اردو</option>
+          <option value="so">🇸🇴 Soomaali</option>
+          <option value="tr">🇹🇷 Türkçe</option>
+          <option value="ku">☀️ Kurdî</option>
+        </select>
+        <a href="index.html#greetings-section" class="btn btn-outline btn-sm">← الرئيسية</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="news-section" style="padding-top:28px;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title" id="gr-page-title">💐 مناسبات اجتماعية</h1>
+          <p class="section-sub" id="gr-page-sub">جميع التهاني والمواساة لأسر الجالية في هارستاد</p>
+        </div>
+      </div>
+      <div class="filter-pills" id="gr-page-filters">
+        <button type="button" class="filter-pill active" data-filter="all">الكل</button>
+        <button type="button" class="filter-pill" data-filter="greeting">🎉 التهاني</button>
+        <button type="button" class="filter-pill" data-filter="condolence">🕊️ التعازي</button>
+      </div>
+      <div class="news-grid" id="gr-page-grid"></div>
+    </div>
+  </main>
+
+  <script src="js/translations.js?v=10.16"></script>
+  <script src="js/site-data.js?v=10.16"></script>
+  <script src="js/auth-admin.js?v=10.16"></script>
+  <script>
+    (function () {
+      const U = window.NKS_UTILS;
+      const S = window.NKS_STORE;
+      let lang = localStorage.getItem("nks_lang") || "ar";
+      let filter = "all";
+
+      const FALLBACKS = {
+        gr_3: {
+          nb: { title: "Gratulerer med høytiden til familiene i Harstad", message: "Styret ved Nor Kultursenter sender de varmeste hilsener og ønsker om fred, glede og velsignelse." },
+          en: { title: "Warmest Eid & Holiday Greetings to Families in Harstad", message: "The board of Nor Kultursenter extends warm wishes for peace, joy, and blessings to all families." },
+          ar: { title: "تهانينا بحلول العيد المبارك لأسر الجالية في هارستاد", message: "يتقدم مجلس إدارة مركز نور الثقافي بأصدق التهاني والتبريكات لجميع الأسر والأبناء، سائلين الله أن يعيده بالخير واليمن والبركات." }
+        },
+        gr_2: {
+          nb: { title: "Gratulerer med bryllupet til familien i fellesskapet", message: "Vi ønsker ekteparet et liv fylt med kjærlighet, harmoni og velsignelse." },
+          en: { title: "Congratulations on the Blessed Marriage", message: "May Allah bless the couple and unite them in goodness and happiness." },
+          ar: { title: "مبارك الزواج السعيد لأسرة المركز الكريمة", message: "بارك الله لكما وبارك عليكما وجمع بينكما في خير، وألف مبروك للأسرة الكريمة." }
+        },
+        gr_1: {
+          nb: { title: "Våre varmeste kondolanser ved bortgang i fellesskapet", message: "Vi lyser fred over minnet og ber om styrke og tålmodighet for familien." },
+          en: { title: "Heartfelt Condolences to the Bereaved Family", message: "To Allah we belong and to Him we return; may the departed rest in mercy and peace." },
+          ar: { title: "تعازينا ومواساتنا القلبية في فقيد الجالية", message: "إنا لله وإنا إليه راجعون؛ نسأل الله للفقيد الرحمة والمغفرة ولذويه جميل الصبر والسلوان." }
+        }
+      };
+
+      function pickField(item, field) {
+        const obj = item && item[field];
+        if (obj && typeof obj === "object" && obj[lang] && String(obj[lang]).trim()) return String(obj[lang]).trim();
+        const fb = item && FALLBACKS[item.id] && FALLBACKS[item.id][lang];
+        if (fb && fb[field]) return fb[field];
+        return U ? U.pickLang(obj, lang) : (typeof obj === "string" ? obj : "");
+      }
+
+      function render() {
+        const dict = (window.NKS_I18N && window.NKS_I18N[lang]) || {};
+        document.documentElement.lang = lang;
+        document.documentElement.dir = dict.dir || (lang === "ar" || lang === "ur" ? "rtl" : "ltr");
+        const sel = document.getElementById("gr-page-lang");
+        if (sel) sel.value = lang;
+
+        const customTitle = S && S.get().settings && S.get().settings.greetingsTitle && S.get().settings.greetingsTitle[lang];
+        document.getElementById("gr-page-title").textContent = customTitle || (lang === "nb" ? "💐 Hilsener & kondolanser" : (lang === "en" ? "💐 Greetings & Condolences" : "💐 مناسبات اجتماعية"));
+
+        const list = ((S && S.get().greetings) || [])
+          .slice()
+          .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
+          .filter(g => filter === "all" || g.type === filter);
+
+        document.getElementById("gr-page-grid").innerHTML = list.map(item => {
+          const isCond = item.type === "condolence";
+          const badge = isCond ? (lang === "nb" ? "🕊️ Kondolanse" : "🕊️ تعزية ومواساة") : (lang === "nb" ? "🎉 Hilsen" : "🎉 تهنئة");
+          return `
+            <article class="news-card">
+              <div class="news-thumb-wrap">
+                <img src="${item.image || ""}" class="news-thumb" alt="" />
+                <img src="images/logo.png" class="img-watermark" alt="" />
+                <span class="news-cat-tag">${badge}</span>
+              </div>
+              <div class="news-body">
+                <div class="news-meta"><span>📅 ${item.date || ""}</span></div>
+                <h3 class="news-card-title">${pickField(item, "title")}</h3>
+                <p class="news-card-excerpt">${pickField(item, "message")}</p>
+              </div>
+            </article>`;
+        }).join("");
+      }
+
+      document.getElementById("gr-page-lang").addEventListener("change", (e) => {
+        lang = e.target.value;
+        localStorage.setItem("nks_lang", lang);
+        render();
+      });
+      document.getElementById("gr-page-filters").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-filter]");
+        if (!b) return;
+        filter = b.dataset.filter;
+        document.querySelectorAll("#gr-page-filters .filter-pill").forEach(x => x.classList.toggle("active", x === b));
+        render();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
