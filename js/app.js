@@ -1519,15 +1519,16 @@
       </div>
 
       ${membershipActionTab === "register" ? `
-        <form id="member-reg-form">
+        <form id="member-reg-form" novalidate>
           <div class="form-grid-2">
-            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblFirstName"))}</label><input type="text" id="mr-fn" class="form-control" value="${U.escapeHtml(bankIdSession.firstName)}" required /></div>
-            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblLastName"))}</label><input type="text" id="mr-ln" class="form-control" value="${U.escapeHtml(bankIdSession.lastName)}" required /></div>
-            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblFnr"))}</label><input type="text" id="mr-fnr" class="form-control" value="${U.escapeHtml(bankIdSession.fnr)}" readonly /></div>
-            <div class="form-group"><label>${currentLang === "ar" ? "الجنسية" : (currentLang === "en" ? "Nationality" : "Nasjonalitet")}</label><input type="text" id="mr-nat" class="form-control" placeholder="${currentLang === "ar" ? "مثال: سوري / نرويجي..." : "Norsk / Syrisk..."}" required /></div>
-            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblPhone"))}</label><input type="tel" id="mr-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="+47 ..." required /></div>
-            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblEmail"))}</label><input type="email" id="mr-email" class="form-control" required /></div>
-            <div class="form-group" style="grid-column:1/-1;"><label>${U.escapeHtml(U.tMain("lblAddress"))}</label><input type="text" id="mr-addr" class="form-control" required /></div>
+            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblFirstName"))} *</label><input type="text" id="mr-fn" class="form-control" value="${U.escapeHtml(bankIdSession.firstName)}" required /></div>
+            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblLastName"))} *</label><input type="text" id="mr-ln" class="form-control" value="${U.escapeHtml(bankIdSession.lastName)}" required /></div>
+            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblFnr"))} *</label><input type="text" id="mr-fnr" class="form-control" value="${U.escapeHtml(bankIdSession.fnr)}" readonly required /></div>
+            <div class="form-group"><label>${currentLang === "ar" ? "تاريخ تقديم طلب الانتساب *" : (currentLang === "en" ? "Application Date *" : "Registreringsdato *")}</label><input type="date" id="mr-date" class="form-control" value="${U.escapeHtml(getTodayHarstadISO())}" readonly required /></div>
+            <div class="form-group"><label>${currentLang === "ar" ? "الجنسية *" : (currentLang === "en" ? "Nationality *" : "Nasjonalitet *")}</label><input type="text" id="mr-nat" class="form-control" placeholder="${currentLang === "ar" ? "مثال: سوري / نرويجي..." : "Norsk / Syrisk..."}" required /></div>
+            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblPhone"))} *</label><input type="tel" id="mr-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="+47 ..." required /></div>
+            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblEmail"))} *</label><input type="email" id="mr-email" class="form-control" required /></div>
+            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblAddress"))} *</label><input type="text" id="mr-addr" class="form-control" required /></div>
           </div>
 
           <hr style="margin:14px 0;border:none;border-top:1px solid var(--border);" />
@@ -1536,17 +1537,31 @@
           <div id="children-list-wrap">${childrenHtml}</div>
           <button type="button" class="btn btn-outline btn-sm" id="btn-add-child" style="margin-bottom:14px;">${U.escapeHtml(U.tMain("btnAddChild"))}</button>
 
-          <div id="mr-msg" style="display:none;"></div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">${U.escapeHtml(U.tMain("btnSubmitMember"))}</button>
+          <div id="mr-confirm-box" class="alert-box alert-warn" style="display:none;margin-bottom:12px;"></div>
+          <div id="mr-msg" style="display:none;margin-bottom:12px;"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="submit" id="btn-mr-prepare" class="btn btn-primary" style="flex:1;">${U.escapeHtml(U.tMain("btnSubmitMember"))}</button>
+            <button type="button" id="btn-mr-confirm-final" class="btn btn-gold" style="display:none;flex:1;">✅ ${currentLang === "ar" ? "تأكيد واعتماد طلب الانتساب" : (currentLang === "en" ? "Confirm & Submit Application" : "Bekreft og send inn søknad")}</button>
+          </div>
         </form>
       ` : `
-        <form id="member-withdraw-form">
-          <div class="form-group">
-            <label>${U.escapeHtml(U.tMain("withdrawReasonLbl"))}</label>
-            <textarea id="mw-reason" rows="3" class="form-control"></textarea>
+        <form id="member-withdraw-form" novalidate>
+          <div class="form-grid-2">
+            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblFirstName"))} *</label><input type="text" id="mw-fn" class="form-control" value="${U.escapeHtml(bankIdSession.firstName)}" required /></div>
+            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblLastName"))} *</label><input type="text" id="mw-ln" class="form-control" value="${U.escapeHtml(bankIdSession.lastName)}" required /></div>
+            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblFnr"))} *</label><input type="text" id="mw-fnr" class="form-control" value="${U.escapeHtml(bankIdSession.fnr)}" readonly required /></div>
+            <div class="form-group"><label>${currentLang === "ar" ? "تاريخ طلب الانسحاب *" : (currentLang === "en" ? "Withdrawal Date *" : "Utmeldingsdato *")}</label><input type="date" id="mw-date" class="form-control" value="${U.escapeHtml(getTodayHarstadISO())}" readonly required /></div>
           </div>
-          <div id="mw-msg" style="display:none;"></div>
-          <button type="submit" class="btn btn-danger" style="width:100%;">${U.escapeHtml(U.tMain("btnSubmitWithdraw"))}</button>
+          <div class="form-group">
+            <label>${U.escapeHtml(U.tMain("withdrawReasonLbl"))} *</label>
+            <textarea id="mw-reason" rows="3" class="form-control" placeholder="${currentLang === "ar" ? "يرجى كتابة سبب الانسحاب (حقل إجباري)..." : (currentLang === "en" ? "Please enter your reason for withdrawal (required)..." : "Skriv årsaken til utmelding (obligatorisk)...")}" required></textarea>
+          </div>
+          <div id="mw-confirm-box" class="alert-box alert-warn" style="display:none;margin-bottom:12px;"></div>
+          <div id="mw-msg" style="display:none;margin-bottom:12px;"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="submit" id="btn-mw-prepare" class="btn btn-danger" style="flex:1;">${U.escapeHtml(U.tMain("btnSubmitWithdraw"))}</button>
+            <button type="button" id="btn-mw-confirm-final" class="btn btn-gold" style="display:none;flex:1;">✅ ${currentLang === "ar" ? "تأكيد واعتماد الانسحاب" : (currentLang === "en" ? "Confirm & Submit Withdrawal" : "Bekreft og send inn utmelding")}</button>
+          </div>
         </form>
       `}
     `;
@@ -1596,69 +1611,181 @@
         renderMembershipModal();
       }));
 
-      document.getElementById("member-reg-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const msgEl = document.getElementById("mr-msg");
-        // Strictly enforce under-18 rule on every child via DDMMYY
-        for (const ch of familyChildrenDraft) {
-          const parsed = U.parseNorwegianFnr(ch.fnr);
-          if (!parsed.valid) {
-            msgEl.className = "alert-box alert-error";
-            msgEl.style.display = "block";
-            msgEl.textContent = U.tMain("errFnrInvalid");
-            return;
-          }
-          if (parsed.ageNow >= 18) {
-            msgEl.className = "alert-box alert-error";
-            msgEl.style.display = "block";
-            msgEl.textContent = U.tMain("errAge18");
-            return;
-          }
-        }
+      const errRequiredAll = currentLang === "ar"
+        ? "❌ جميع حقول النموذج إجبارية التعبئة قبل الحفظ. يرجى تعبئة كافة الحقول المطلوبة."
+        : (currentLang === "en"
+            ? "❌ All form fields are mandatory before saving. Please fill in every required field."
+            : "❌ Alle felt i skjemaet er obligatoriske før lagring. Vennligst fyll ut alle påkrevde felt.");
 
-        const today = new Date().toISOString().slice(0, 10);
-        const lastName = document.getElementById("mr-ln").value.trim();
-        const nationality = (document.getElementById("mr-nat") ? document.getElementById("mr-nat").value.trim() : "");
-        const phone = U.normalizeNorwayPhone(document.getElementById("mr-phone").value);
+      function validateRegFields() {
+        const fn = document.getElementById("mr-fn").value.trim();
+        const ln = document.getElementById("mr-ln").value.trim();
+        const regDate = document.getElementById("mr-date").value.trim() || getTodayHarstadISO();
+        const nationality = document.getElementById("mr-nat").value.trim();
+        const rawPhone = document.getElementById("mr-phone").value.trim();
+        const phone = U.normalizeNorwayPhone(rawPhone);
         const email = document.getElementById("mr-email").value.trim();
         const address = document.getElementById("mr-addr").value.trim();
 
+        if (!fn || !ln || !regDate || !nationality || !rawPhone || !email || !address) {
+          return { ok: false, msg: errRequiredAll };
+        }
+        if (phone.replace(/\D/g, "").length < 8) {
+          return {
+            ok: false,
+            msg: currentLang === "ar" ? "❌ يرجى إدخال رقم هاتف صحيح (8 أرقام على الأقل)." : "❌ Vennligst oppgi et gyldig telefonnummer (minst 8 siffer)."
+          };
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          return {
+            ok: false,
+            msg: currentLang === "ar" ? "❌ يرجى إدخال بريد إلكتروني صحيح." : "❌ Vennligst oppgi en gyldig e-postadresse."
+          };
+        }
+        for (const ch of familyChildrenDraft) {
+          if (!ch.firstName || !ch.firstName.trim() || !ch.fnr || !ch.fnr.trim()) {
+            return { ok: false, msg: errRequiredAll };
+          }
+          const parsed = U.parseNorwegianFnr(ch.fnr);
+          if (!parsed.valid) return { ok: false, msg: U.tMain("errFnrInvalid") };
+          if (parsed.ageNow >= 18) return { ok: false, msg: U.tMain("errAge18") };
+        }
+        return { ok: true, data: { fn, ln, regDate, nationality, phone, email, address } };
+      }
+
+      const mrConfirmBox = document.getElementById("mr-confirm-box");
+      const mrConfirmBtn = document.getElementById("btn-mr-confirm-final");
+      const mrMsgEl = document.getElementById("mr-msg");
+
+      document.getElementById("member-reg-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        mrMsgEl.style.display = "none";
+        const check = validateRegFields();
+        if (!check.ok) {
+          mrConfirmBox.style.display = "none";
+          mrConfirmBtn.style.display = "none";
+          mrMsgEl.className = "alert-box alert-error";
+          mrMsgEl.style.display = "block";
+          mrMsgEl.textContent = check.msg;
+          return;
+        }
+        const d = check.data;
+        const summaryText = currentLang === "ar"
+          ? `📋 مراجعة وتأكيد طلب الانتساب: الاسم: ${d.fn} ${d.ln} | الرقم الوطني: ${bankIdSession.fnr} | تاريخ التسجيل: ${d.regDate} | عدد أفراد الأسرة المضافين: ${familyChildrenDraft.length}. اضغط على زر «تأكيد واعتماد طلب الانتساب» لإتمام الحفظ.`
+          : `📋 Bekreft søknad om medlemskap: Navn: ${d.fn} ${d.ln} | Fødselsnr.: ${bankIdSession.fnr} | Dato: ${d.regDate} | Familiemedlemmer: ${familyChildrenDraft.length}. Klikk «Bekreft og send inn søknad» for å lagre.`;
+        mrConfirmBox.style.display = "block";
+        mrConfirmBox.textContent = summaryText;
+        mrConfirmBtn.style.display = "inline-flex";
+      });
+
+      mrConfirmBtn.addEventListener("click", () => {
+        const check = validateRegFields();
+        if (!check.ok) {
+          mrConfirmBox.style.display = "none";
+          mrConfirmBtn.style.display = "none";
+          mrMsgEl.className = "alert-box alert-error";
+          mrMsgEl.style.display = "block";
+          mrMsgEl.textContent = check.msg;
+          return;
+        }
+        const d = check.data;
         S.addMember({
           id: "m_" + Date.now(),
-          firstName: document.getElementById("mr-fn").value.trim(),
-          lastName,
+          firstName: d.fn,
+          lastName: d.ln,
           fnr: bankIdSession.fnr,
-          nationality,
-          phone, email, address,
-          group: "all", status: "active", registeredAt: today, confirmedAfter15: true
+          nationality: d.nationality,
+          phone: d.phone,
+          email: d.email,
+          address: d.address,
+          group: "all",
+          status: "active",
+          registeredAt: d.regDate,
+          confirmedAfter15: true
         });
 
         familyChildrenDraft.forEach((ch, i) => {
           S.addMember({
             id: "mc_" + Date.now() + "_" + i,
             firstName: ch.firstName.trim(),
-            lastName,
+            lastName: d.ln,
             fnr: ch.fnr.replace(/\D/g, ""),
-            nationality,
-            phone, email, address,
-            group: "quran_parents", status: "active", registeredAt: today, confirmedAfter15: false
+            nationality: d.nationality,
+            phone: d.phone,
+            email: d.email,
+            address: d.address,
+            group: "quran_parents",
+            status: "active",
+            registeredAt: d.regDate,
+            confirmedAfter15: false
           });
         });
 
         familyChildrenDraft = [];
-        msgEl.className = "alert-box alert-success";
-        msgEl.style.display = "block";
-        msgEl.textContent = "✅ " + U.tMain("msgMemberSaved");
+        mrConfirmBox.style.display = "none";
+        mrConfirmBtn.style.display = "none";
+        mrMsgEl.className = "alert-box alert-success";
+        mrMsgEl.style.display = "block";
+        mrMsgEl.textContent = `✅ ${U.tMain("msgMemberSaved")} (${d.regDate})`;
       });
     } else {
+      const mwConfirmBox = document.getElementById("mw-confirm-box");
+      const mwConfirmBtn = document.getElementById("btn-mw-confirm-final");
+      const mwMsgEl = document.getElementById("mw-msg");
+      const errWithdrawReq = currentLang === "ar"
+        ? "❌ جميع الحقول بما فيها سبب الانسحاب إجبارية التعبئة قبل الحفظ."
+        : (currentLang === "en"
+            ? "❌ All fields including the reason for withdrawal are mandatory before saving."
+            : "❌ Alle felt inkludert årsak til utmelding er obligatoriske før lagring.");
+
+      function validateWithdrawFields() {
+        const fn = document.getElementById("mw-fn").value.trim();
+        const ln = document.getElementById("mw-ln").value.trim();
+        const wDate = document.getElementById("mw-date").value.trim() || getTodayHarstadISO();
+        const reason = document.getElementById("mw-reason").value.trim();
+        if (!fn || !ln || !wDate || !reason) {
+          return { ok: false, msg: errWithdrawReq };
+        }
+        return { ok: true, data: { fn, ln, wDate, reason } };
+      }
+
       document.getElementById("member-withdraw-form").addEventListener("submit", (e) => {
         e.preventDefault();
-        const reason = document.getElementById("mw-reason").value.trim();
-        S.withdrawMember(bankIdSession.fnr, reason);
-        const msgEl = document.getElementById("mw-msg");
-        msgEl.className = "alert-box alert-success";
-        msgEl.style.display = "block";
-        msgEl.textContent = "✅ " + U.tMain("msgWithdrawSaved");
+        mwMsgEl.style.display = "none";
+        const check = validateWithdrawFields();
+        if (!check.ok) {
+          mwConfirmBox.style.display = "none";
+          mwConfirmBtn.style.display = "none";
+          mwMsgEl.className = "alert-box alert-error";
+          mwMsgEl.style.display = "block";
+          mwMsgEl.textContent = check.msg;
+          return;
+        }
+        const d = check.data;
+        mwConfirmBox.style.display = "block";
+        mwConfirmBox.textContent = currentLang === "ar"
+          ? `⚠️ تأكيد طلب الانسحاب: الاسم: ${d.fn} ${d.ln} | الرقم الوطني: ${bankIdSession.fnr} | تاريخ الانسحاب: ${d.wDate} | السبب: «${d.reason}». اضغط على زر «تأكيد واعتماد الانسحاب» لإتمام الحفظ.`
+          : `⚠️ Bekreft utmelding: Navn: ${d.fn} ${d.ln} | Fødselsnr.: ${bankIdSession.fnr} | Dato: ${d.wDate} | Årsak: «${d.reason}». Klikk «Bekreft og send inn utmelding» for å lagre.`;
+        mwConfirmBtn.style.display = "inline-flex";
+      });
+
+      mwConfirmBtn.addEventListener("click", () => {
+        const check = validateWithdrawFields();
+        if (!check.ok) {
+          mwConfirmBox.style.display = "none";
+          mwConfirmBtn.style.display = "none";
+          mwMsgEl.className = "alert-box alert-error";
+          mwMsgEl.style.display = "block";
+          mwMsgEl.textContent = check.msg;
+          return;
+        }
+        const d = check.data;
+        S.withdrawMember(bankIdSession.fnr, d.reason, d.wDate, d.fn, d.ln);
+        mwConfirmBox.style.display = "none";
+        mwConfirmBtn.style.display = "none";
+        mwMsgEl.className = "alert-box alert-success";
+        mwMsgEl.style.display = "block";
+        mwMsgEl.textContent = `✅ ${U.tMain("msgWithdrawSaved")} (${d.wDate})`;
       });
     }
   }

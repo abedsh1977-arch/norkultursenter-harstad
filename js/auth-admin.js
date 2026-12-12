@@ -1904,7 +1904,10 @@
           <td dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;white-space:nowrap;">${escapeHtml(m.phone)}</td>
           <td style="white-space:normal;min-width:140px;">${escapeHtml(m.address)}</td>
           <td>${escapeHtml(m.group || "all")}</td>
-          <td>${m.status === "withdrawn" ? escapeHtml(tAdm("statusWithdrawn")) : escapeHtml(tAdm("statusActive"))}</td>
+          <td style="white-space:normal;min-width:130px;">${m.status === "withdrawn"
+            ? `<span style="color:var(--danger);font-weight:700;">${escapeHtml(tAdm("statusWithdrawn"))}</span>${m.withdrawnAt ? `<br/><small>📅 ${escapeHtml(m.withdrawnAt)}</small>` : ""}${m.withdrawReason ? `<br/><small style="color:var(--ink-muted);">📝 ${escapeHtml(m.withdrawReason)}</small>` : ""}`
+            : `<span style="color:var(--success);font-weight:700;">${escapeHtml(tAdm("statusActive"))}</span>${m.registeredAt ? `<br/><small>📅 ${escapeHtml(m.registeredAt)}</small>` : ""}`
+          }</td>
           <td style="white-space:nowrap;">
             <button type="button" class="btn btn-outline btn-sm adm-edit-mem" data-id="${m.id}">${escapeHtml(tMain("btnEdit"))}</button>
             ${isUnder15 && !m.confirmedAfter15 ? `<button type="button" class="btn btn-gold btn-sm adm-conf15-mem" data-id="${m.id}">${escapeHtml(tAdm("markConfirmed"))}</button>` : ""}
@@ -2961,18 +2964,30 @@
       }
       saveStore(true);
     },
-    withdrawMember: (fnr, reason) => {
+    withdrawMember: (fnr, reason, withdrawnDate, firstName, lastName) => {
       const clean = String(fnr || "").replace(/\D/g, "");
+      const wDate = withdrawnDate || new Date().toISOString().slice(0, 10);
       const m = (STORE.members || []).find(x => x.fnr === clean);
       if (m) {
+        if (firstName) m.firstName = firstName;
+        if (lastName) m.lastName = lastName;
         m.status = "withdrawn";
-        m.withdrawnAt = new Date().toISOString().slice(0, 10);
+        m.withdrawnAt = wDate;
         m.withdrawReason = reason || "";
       } else {
         STORE.members.unshift({
-          id: "w_" + Date.now(), firstName: "Utmeldt", lastName: "Medlem",
-          fnr: clean, phone: "", email: "", address: "", group: "all",
-          status: "withdrawn", withdrawnAt: new Date().toISOString().slice(0, 10), withdrawReason: reason || ""
+          id: "w_" + Date.now(),
+          firstName: firstName || "Utmeldt",
+          lastName: lastName || "Medlem",
+          fnr: clean,
+          phone: "",
+          email: "",
+          address: "",
+          group: "all",
+          status: "withdrawn",
+          registeredAt: wDate,
+          withdrawnAt: wDate,
+          withdrawReason: reason || ""
         });
       }
       saveStore(true);
