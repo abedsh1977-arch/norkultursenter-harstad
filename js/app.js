@@ -1497,9 +1497,10 @@
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblFirstName"))}</label><input type="text" id="mr-fn" class="form-control" value="${U.escapeHtml(bankIdSession.firstName)}" required /></div>
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblLastName"))}</label><input type="text" id="mr-ln" class="form-control" value="${U.escapeHtml(bankIdSession.lastName)}" required /></div>
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblFnr"))}</label><input type="text" id="mr-fnr" class="form-control" value="${U.escapeHtml(bankIdSession.fnr)}" readonly /></div>
+            <div class="form-group"><label>${currentLang === "ar" ? "الجنسية" : (currentLang === "en" ? "Nationality" : "Nasjonalitet")}</label><input type="text" id="mr-nat" class="form-control" placeholder="${currentLang === "ar" ? "مثال: سوري / نرويجي..." : "Norsk / Syrisk..."}" required /></div>
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblPhone"))}</label><input type="tel" id="mr-phone" class="form-control" placeholder="+47 ..." required /></div>
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblEmail"))}</label><input type="email" id="mr-email" class="form-control" required /></div>
-            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblAddress"))}</label><input type="text" id="mr-addr" class="form-control" required /></div>
+            <div class="form-group" style="grid-column:1/-1;"><label>${U.escapeHtml(U.tMain("lblAddress"))}</label><input type="text" id="mr-addr" class="form-control" required /></div>
           </div>
 
           <hr style="margin:14px 0;border:none;border-top:1px solid var(--border);" />
@@ -1590,6 +1591,7 @@
 
         const today = new Date().toISOString().slice(0, 10);
         const lastName = document.getElementById("mr-ln").value.trim();
+        const nationality = (document.getElementById("mr-nat") ? document.getElementById("mr-nat").value.trim() : "");
         const phone = U.normalizeNorwayPhone(document.getElementById("mr-phone").value);
         const email = document.getElementById("mr-email").value.trim();
         const address = document.getElementById("mr-addr").value.trim();
@@ -1599,6 +1601,7 @@
           firstName: document.getElementById("mr-fn").value.trim(),
           lastName,
           fnr: bankIdSession.fnr,
+          nationality,
           phone, email, address,
           group: "all", status: "active", registeredAt: today, confirmedAfter15: true
         });
@@ -1609,6 +1612,7 @@
             firstName: ch.firstName.trim(),
             lastName,
             fnr: ch.fnr.replace(/\D/g, ""),
+            nationality,
             phone, email, address,
             group: "quran_parents", status: "active", registeredAt: today, confirmedAfter15: false
           });

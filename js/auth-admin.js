@@ -497,7 +497,8 @@
     }
     const iFirst = findCol(["fornavn", "first", "الاسم الأول", "fname", "name"]);
     const iLast = findCol(["etternavn", "last", "العائلة", "lname", "surname"]);
-    const iFnr = findCol(["fødsel", "fnr", "national", "الرقم الوطني", "id"]);
+    const iFnr = findCol(["fødsel", "fnr", "national id", "الرقم الوطني", "id"]);
+    const iNat = findCol(["nasjonalitet", "nationality", "الجنسية", "statsborgerskap"]);
     const iPhone = findCol(["telefon", "mobil", "phone", "الهاتف", "tlf"]);
     const iEmail = findCol(["epost", "e-post", "email", "البريد"]);
     const iAddr = findCol(["adresse", "address", "العنوان"]);
@@ -521,6 +522,7 @@
         firstName,
         lastName,
         fnr,
+        nationality: iNat >= 0 ? cols[iNat] : "",
         phone: normalizeNorwayPhone(iPhone >= 0 ? cols[iPhone] : cols[3] || ""),
         email: iEmail >= 0 ? cols[iEmail] : cols[4] || "",
         address: iAddr >= 0 ? cols[iAddr] : cols[5] || "",
@@ -1769,7 +1771,7 @@
       if (memberFilterMode === "under15" && !wasRegisteredBefore15(m)) return false;
       if (memberFilterMode === "withdrawn" && m.status !== "withdrawn") return false;
       if (!q) return true;
-      const hay = `${m.firstName} ${m.lastName} ${m.fnr} ${m.phone} ${m.address} ${m.email}`.toLowerCase();
+      const hay = `${m.firstName} ${m.lastName} ${m.fnr} ${m.nationality || ""} ${m.phone} ${m.address} ${m.email}`.toLowerCase();
       return hay.includes(q);
     });
   }
@@ -1785,6 +1787,17 @@
 
     const editM = editingMemberId ? (STORE.members || []).find(m => m.id === editingMemberId) : null;
 
+    const natLabelMap = {
+      nb: "Nasjonalitet",
+      en: "Nationality",
+      ar: "الجنسية",
+      ur: "قومیت",
+      so: "Jinsiyadda",
+      tr: "Uyruk",
+      ku: "Netewe"
+    };
+    const natLbl = natLabelMap[lang] || "Nasjonalitet";
+
     const L = {
       editHead: isAr ? "✏️ تعديل بيانات العضو" : "✏️ Rediger medlemsopplysninger",
       fnrWarn: isAr
@@ -1799,7 +1812,9 @@
       applyEditBtn: isAr ? "💾 التعديل لاعتماد التعديلات" : "💾 Lagre endringer (Bekreft)",
       cancelEditBtn: isAr ? "إلغاء التعديل" : "Avbryt",
       lblRegDate: isAr ? "تاريخ التسجيل" : "Registrert dato",
-      lblConfirm15: isAr ? "تأكيد العضوية بعد سن 15" : "Bekreftet etter 15 år"
+      lblConfirm15: isAr ? "تأكيد العضوية بعد سن 15" : "Bekreftet etter 15 år",
+      lblNat: natLbl,
+      natPh: isAr ? "مثال: سوري / نرويجي..." : "Norsk / Syrisk..."
     };
 
     const editFormHtml = editM ? `
@@ -1821,6 +1836,10 @@
           <div class="form-group">
             <label>${escapeHtml(tMain("lblFnr"))} <span style="color:#b45309;font-weight:700;">(⚠️)</span></label>
             <input type="text" id="em-fnr" class="form-control" maxlength="11" value="${escapeHtml(editM.fnr || "")}" data-orig-fnr="${escapeHtml(editM.fnr || "")}" />
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(L.lblNat)}</label>
+            <input type="text" id="em-nat" class="form-control" value="${escapeHtml(editM.nationality || "")}" placeholder="${escapeHtml(L.natPh)}" />
           </div>
           <div class="form-group">
             <label>${escapeHtml(tMain("lblPhone"))}</label>
@@ -1851,7 +1870,7 @@
             <label>${escapeHtml(L.lblRegDate)}</label>
             <input type="date" id="em-reg" class="form-control" value="${escapeHtml(editM.registeredAt || new Date().toISOString().slice(0, 10))}" />
           </div>
-          <div class="form-group" style="display:flex;align-items:center;padding-top:22px;">
+          <div class="form-group" style="display:flex;align-items:center;padding-top:10px;grid-column:1/-1;">
             <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;">
               <input type="checkbox" id="em-conf15" ${editM.confirmedAfter15 ? "checked" : ""} />
               <span>${escapeHtml(L.lblConfirm15)}</span>
@@ -1880,6 +1899,7 @@
         <tr style="${editingMemberId === m.id ? "background:#fef9c3;" : ""}">
           <td><strong>${escapeHtml(m.firstName)} ${escapeHtml(m.lastName)}</strong><br/>${badge15}</td>
           <td>${escapeHtml(m.fnr)}</td>
+          <td>${escapeHtml(m.nationality || "—")}</td>
           <td>${ageNow} / ${ageReg}</td>
           <td>${escapeHtml(m.phone)}</td>
           <td style="white-space:normal;min-width:140px;">${escapeHtml(m.address)}</td>
@@ -1917,7 +1937,9 @@
           <div class="form-group"><label>${escapeHtml(tMain("lblFirstName"))}</label><input type="text" id="nm-fn" class="form-control" /></div>
           <div class="form-group"><label>${escapeHtml(tMain("lblLastName"))}</label><input type="text" id="nm-ln" class="form-control" /></div>
           <div class="form-group"><label>${escapeHtml(tMain("lblFnr"))}</label><input type="text" id="nm-fnr" class="form-control" maxlength="11" /></div>
+          <div class="form-group"><label>${escapeHtml(L.lblNat)}</label><input type="text" id="nm-nat" class="form-control" placeholder="${escapeHtml(L.natPh)}" /></div>
           <div class="form-group"><label>${escapeHtml(tMain("lblPhone"))}</label><input type="text" id="nm-ph" class="form-control" /></div>
+          <div class="form-group"><label>${escapeHtml(tMain("lblEmail"))}</label><input type="email" id="nm-email" class="form-control" /></div>
           <div class="form-group"><label>${escapeHtml(tMain("lblAddress"))}</label><input type="text" id="nm-addr" class="form-control" /></div>
           <div class="form-group"><label>${escapeHtml(tAdm("colGroup"))}</label><select id="nm-grp" class="form-control">${groupOpts}</select></div>
         </div>
@@ -1930,6 +1952,7 @@
             <tr>
               <th>${escapeHtml(tAdm("colName"))}</th>
               <th>${escapeHtml(tAdm("colFnr"))}</th>
+              <th>${escapeHtml(L.lblNat)}</th>
               <th>${escapeHtml(tAdm("colAge"))}</th>
               <th>${escapeHtml(tAdm("colPhone"))}</th>
               <th>${escapeHtml(tAdm("colAddress"))}</th>
@@ -1943,8 +1966,8 @@
       </div>
     `;
 
-    // Note: Inputs inside #adm-mem-edit-card do NOT mutate STORE on input/change.
-    // Changes are committed ONLY when clicking #adm-mem-edit-save ("التعديل لاعتماد التعديلات").
+    // Inputs inside #adm-mem-edit-card do NOT mutate STORE automatically.
+    // Changes are saved ONLY upon clicking #adm-mem-edit-save ("التعديل لاعتماد التعديلات").
     const cancelEdit = () => {
       editingMemberId = null;
       renderAdmMembers();
@@ -1996,6 +2019,7 @@
             firstName: fn,
             lastName: ln,
             fnr: newFnr,
+            nationality: document.getElementById("em-nat").value.trim(),
             phone: normalizeNorwayPhone(document.getElementById("em-ph").value),
             email: document.getElementById("em-email").value.trim(),
             address: document.getElementById("em-addr").value.trim(),
@@ -2035,9 +2059,9 @@
     });
 
     document.getElementById("adm-mem-export").addEventListener("click", () => {
-      const header = ["Fornavn", "Etternavn", "Fødselsnummer", "Telefon", "E-post", "Adresse", "Gruppe", "Status", "Registrert", "Før15År"];
+      const header = ["Fornavn", "Etternavn", "Fødselsnummer", "Nasjonalitet", "Telefon", "E-post", "Adresse", "Gruppe", "Status", "Registrert", "Før15År"];
       const csvLines = [header.join(";")].concat(list.map(m => [
-        m.firstName, m.lastName, m.fnr, m.phone, m.email, m.address, m.group, m.status, m.registeredAt, wasRegisteredBefore15(m) ? "JA" : "NEI"
+        m.firstName, m.lastName, m.fnr, m.nationality || "", m.phone, m.email, m.address, m.group, m.status, m.registeredAt, wasRegisteredBefore15(m) ? "JA" : "NEI"
       ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";")));
       const blob = new Blob(["\uFEFF" + csvLines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
@@ -2059,8 +2083,8 @@
           </div>
         </div>
         <table class="print-prayer-table">
-          <thead><tr><th>#</th><th>${escapeHtml(tAdm("colName"))}</th><th>${escapeHtml(tAdm("colFnr"))}</th><th>${escapeHtml(tAdm("colPhone"))}</th><th>${escapeHtml(tAdm("colAddress"))}</th><th>${escapeHtml(tAdm("colStatus"))}</th></tr></thead>
-          <tbody>${list.map((m, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(m.firstName)} ${escapeHtml(m.lastName)}</td><td>${escapeHtml(m.fnr)}</td><td>${escapeHtml(m.phone)}</td><td>${escapeHtml(m.address)}</td><td>${escapeHtml(m.status)}</td></tr>`).join("")}</tbody>
+          <thead><tr><th>#</th><th>${escapeHtml(tAdm("colName"))}</th><th>${escapeHtml(tAdm("colFnr"))}</th><th>${escapeHtml(L.lblNat)}</th><th>${escapeHtml(tAdm("colPhone"))}</th><th>${escapeHtml(tAdm("colAddress"))}</th><th>${escapeHtml(tAdm("colStatus"))}</th></tr></thead>
+          <tbody>${list.map((m, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(m.firstName)} ${escapeHtml(m.lastName)}</td><td>${escapeHtml(m.fnr)}</td><td>${escapeHtml(m.nationality || "—")}</td><td>${escapeHtml(m.phone)}</td><td>${escapeHtml(m.address)}</td><td>${escapeHtml(m.status)}</td></tr>`).join("")}</tbody>
         </table>`;
       window.print();
     });
@@ -2072,9 +2096,12 @@
       if (!fn || !ln) return;
       STORE.members.unshift({
         id: "m_" + Date.now(),
-        firstName: fn, lastName: ln, fnr,
+        firstName: fn,
+        lastName: ln,
+        fnr,
+        nationality: document.getElementById("nm-nat").value.trim(),
         phone: normalizeNorwayPhone(document.getElementById("nm-ph").value),
-        email: "",
+        email: document.getElementById("nm-email").value.trim(),
         address: document.getElementById("nm-addr").value.trim(),
         group: document.getElementById("nm-grp").value,
         status: "active",
