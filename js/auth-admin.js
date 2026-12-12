@@ -2270,7 +2270,7 @@
         ? (isAr ? "💾 حفظ تعديل التهنئة / التعزية" : "💾 Lagre endring")
         : (isAr ? "+ نشر التهنئة / التعزية" : "+ Publiser hilsen"),
       cancelBtn: isAr ? "إلغاء التعديل / جديد" : "Avbryt / Ny",
-      listHead: isAr ? "التهاني والتعازي المنشورة (الأحدث يظهر أولاً)" : "Publiserte hilsener (nyeste først)"
+      listHead: isAr ? "المناسبات الاجتماعية المنشورة (الأحدث يظهر أولاً)" : "Publiserte hilsener (nyeste først)"
     };
 
     const rows = STORE.greetings.slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).map(g => `
@@ -2294,6 +2294,13 @@
     box.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
         <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(L.head)}${editG ? ` — ✏️ ${escapeHtml(pickLang(editG.title, lang))}` : ""}</h4>
+      <div class="form-group" style="margin-top:8px;width:100%;max-width:460px;">
+        <label>${escapeHtml(isAr ? "عنوان القسم الرئيسي (قابل للتعديل من لوحة التحكم)" : "Seksjonstittel (redigerbar)")}</label>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="adm-gr-section-title" class="form-control" value="${escapeHtml((STORE.settings && STORE.settings.greetingsTitle && STORE.settings.greetingsTitle[lang]) || (isAr ? "💐 مناسبات اجتماعية" : "💐 Hilsener & kondolanser"))}" />
+          <button type="button" class="btn btn-gold btn-sm" id="adm-gr-save-sec-title">${escapeHtml(isAr ? "حفظ العنوان" : "Lagre")}</button>
+        </div>
+      </div>
         ${editG ? `<button type="button" class="btn btn-outline btn-sm" id="adm-gr-cancel">${escapeHtml(L.cancelBtn)}</button>` : ""}
       </div>
       <div class="form-grid-2">
@@ -2349,7 +2356,19 @@
     }
     renderGrPreview();
 
-    const cancelBtn = document.getElementById("adm-gr-cancel");
+    const saveSecBtn = document.getElementById("adm-gr-save-sec-title");
+    if (saveSecBtn) saveSecBtn.addEventListener("click", async () => {
+      const val = (document.getElementById("adm-gr-section-title").value || "").trim();
+      if (!val) return;
+      STORE.settings = STORE.settings || {};
+      const tr = await autoTranslateToAllLangs(val, lang);
+      STORE.settings.greetingsTitle = { ...(STORE.settings.greetingsTitle || {}), ...tr, [lang]: val };
+      saveStore();
+      const st = document.getElementById("adm-gr-status");
+      if (st) { st.style.display = "block"; st.textContent = "✅ " + tAdm("savedOk"); }
+    });
+
+        const cancelBtn = document.getElementById("adm-gr-cancel");
     if (cancelBtn) cancelBtn.addEventListener("click", () => {
       editingGreetingId = null;
       draftGreetingImg = "";

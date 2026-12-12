@@ -188,7 +188,7 @@
       coPill: "🕊️ Condolences"
     },
     ar: {
-      title: "💐 التهاني والتعازي الاجتماعية",
+      title: "💐 مناسبات اجتماعية",
       sub: "أحدث التهاني والمواساة لأسر الجالية في هارستاد",
       allBtn: "عرض جميع التهاني والتعازي",
       allPill: "الكل",
@@ -260,7 +260,8 @@
     const sEl = document.getElementById("greetings-section-sub");
     const bEl = document.getElementById("btn-open-all-greetings");
     const mEl = document.getElementById("greetings-modal-title");
-    if (tEl) tEl.textContent = ui.title;
+    const customTitle = (S.get().settings && S.get().settings.greetingsTitle && S.get().settings.greetingsTitle[currentLang]);
+    if (tEl) tEl.textContent = (customTitle && customTitle.trim()) ? customTitle.trim() : ui.title;
     if (sEl) sEl.textContent = ui.sub;
     if (bEl) bEl.textContent = ui.allBtn;
     if (mEl) mEl.textContent = ui.title;
