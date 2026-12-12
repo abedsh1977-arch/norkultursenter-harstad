@@ -395,6 +395,8 @@
     if (sEl) sEl.textContent = ui.sub;
     if (bEl) bEl.textContent = ui.allBtn;
     if (mEl) mEl.textContent = ui.title;
+    const admTabGr = document.getElementById("adm-tab-greetings-btn") || document.querySelector('[data-adm-tab="adm-greetings"]');
+    if (admTabGr) admTabGr.textContent = ui.title;
 
     const homeGrid = document.getElementById("home-greetings-grid");
     if (homeGrid) {

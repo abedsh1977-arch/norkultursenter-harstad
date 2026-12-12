@@ -712,6 +712,19 @@
       };
       pubLbl.textContent = map[lang] || map.nb;
     }
+    const admGrTabBtn = document.getElementById("adm-tab-greetings-btn") || document.querySelector('[data-adm-tab="adm-greetings"]');
+    if (admGrTabBtn) {
+      const grTabMap = {
+        nb: "💐 Hilsener & kondolanser",
+        en: "💐 Greetings & Condolences",
+        ar: "💐 مناسبات اجتماعية",
+        ur: "💐 مبارکباد اور تعزیت",
+        so: "💐 Hambalyo & Tacsi",
+        tr: "💐 Tebrikler & Taziye",
+        ku: "💐 Pîrozbahî & Sersaxî"
+      };
+      admGrTabBtn.textContent = grTabMap[lang] || grTabMap.nb;
+    }
     if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.refreshBadge === "function") {
       window.NKS_FIREBASE.refreshBadge();
     }
@@ -2655,20 +2668,138 @@
       draftGreetingImg = editG.image || "";
     }
 
+    const GR_ADM_I18N = {
+      nb: {
+        head: "Legg til / rediger hilsen eller kondolanse (uavhengig av nyheter)",
+        secTitleLbl: "Seksjonstittel på forsiden (redigerbar)",
+        defaultSecTitle: "💐 Hilsener & kondolanser",
+        saveSecBtn: "Lagre tittel",
+        typeLbl: "Type",
+        typeGr: "🎉 Hilsen / Gratulasjon",
+        typeCo: "🕊️ Kondolanse",
+        dateLbl: "Dato",
+        imgLbl: "Bildekort (ny opplasting bytter bilde med vannmerke automatisk)",
+        titleLbl: "Kort tittel",
+        msgLbl: "Melding",
+        saveEdit: "💾 Lagre endring",
+        saveNew: "+ Publiser hilsen / kondolanse",
+        cancelBtn: "Avbryt / Ny",
+        listHead: "Publiserte hilsener & kondolanser (nyeste først)",
+        colImg: "Bilde"
+      },
+      en: {
+        head: "Add / Edit Greeting or Condolence (separate from news)",
+        secTitleLbl: "Section Title on Homepage (editable)",
+        defaultSecTitle: "💐 Greetings & Condolences",
+        saveSecBtn: "Save Title",
+        typeLbl: "Type",
+        typeGr: "🎉 Greeting / Celebration",
+        typeCo: "🕊️ Condolence",
+        dateLbl: "Date",
+        imgLbl: "Card Image (uploading replaces the image with watermark automatically)",
+        titleLbl: "Short Title",
+        msgLbl: "Message",
+        saveEdit: "💾 Save Changes",
+        saveNew: "+ Publish Greeting / Condolence",
+        cancelBtn: "Cancel / New",
+        listHead: "Published Greetings & Condolences (newest first)",
+        colImg: "Image"
+      },
+      ar: {
+        head: "إضافة / تعديل تهنئة أو تعزية (صورة تعبيرية مستقلة عن الأخبار)",
+        secTitleLbl: "عنوان القسم الرئيسي (قابل للتعديل من لوحة التحكم)",
+        defaultSecTitle: "💐 مناسبات اجتماعية",
+        saveSecBtn: "حفظ العنوان",
+        typeLbl: "النوع",
+        typeGr: "🎉 تهنئة / مناسبة سعيدة",
+        typeCo: "🕊️ تعزية ومواساة",
+        dateLbl: "التاريخ",
+        imgLbl: "الصورة التعبيرية (رفع صورة جديدة يغيّر الصورة مع الشعار المائي تلقائياً)",
+        titleLbl: "العنوان المختصر",
+        msgLbl: "نص التهنئة أو المواساة",
+        saveEdit: "💾 حفظ تعديل التهنئة / التعزية",
+        saveNew: "+ نشر التهنئة / التعزية",
+        cancelBtn: "إلغاء التعديل / جديد",
+        listHead: "المناسبات الاجتماعية المنشورة (الأحدث يظهر أولاً)",
+        colImg: "الصورة"
+      },
+      ur: {
+        head: "مبارکباد یا تعزیت شامل / ترمیم کریں",
+        secTitleLbl: "ہوم پیج پر سیکشن کا عنوان (قابلِ ترمیم)",
+        defaultSecTitle: "💐 مبارکباد اور تعزیت",
+        saveSecBtn: "عنوان محفوظ کریں",
+        typeLbl: "قسم",
+        typeGr: "🎉 مبارکباد / خوشی کا موقع",
+        typeCo: "🕊️ تعزیت",
+        dateLbl: "تاریخ",
+        imgLbl: "تصویر (نئی تصویر اپ لوڈ کرنے پر واٹر مارک خودکار شامل ہوگا)",
+        titleLbl: "مختصر عنوان",
+        msgLbl: "پیغام",
+        saveEdit: "💾 تبدیلی محفوظ کریں",
+        saveNew: "+ مبارکباد / تعزیت شائع کریں",
+        cancelBtn: "منسوخ / نیا",
+        listHead: "شائع شدہ مبارکباد اور تعزیت (تازہ ترین پہلے)",
+        colImg: "تصویر"
+      },
+      so: {
+        head: "Ku dar / wax ka beddel hambalyo ama tacsi",
+        secTitleLbl: "Cinwaanka qaybta bogga hore (la beddeli karo)",
+        defaultSecTitle: "💐 Hambalyo & Tacsi",
+        saveSecBtn: "Kaydi cinwaanka",
+        typeLbl: "Nooca",
+        typeGr: "🎉 Hambalyo / Farxad",
+        typeCo: "🕊️ Tacsi",
+        dateLbl: "Taariikhda",
+        imgLbl: "Sawirka kaarka (calaamadda NKS si toos ah ayaa loogu daraa)",
+        titleLbl: "Cinwaan kooban",
+        msgLbl: "Fariinta",
+        saveEdit: "💾 Kaydi isbeddelka",
+        saveNew: "+ Daabac hambalyo / tacsi",
+        cancelBtn: "Jooji / Cusub",
+        listHead: "Hambalyada & tacsida la daabacay (kuwa ugu dambeeya)",
+        colImg: "Sawir"
+      },
+      tr: {
+        head: "Tebrik veya Taziye Ekle / Düzenle (haberlerden bağımsız)",
+        secTitleLbl: "Ana Sayfa Bölüm Başlığı (düzenlenebilir)",
+        defaultSecTitle: "💐 Tebrikler & Taziye",
+        saveSecBtn: "Başlığı Kaydet",
+        typeLbl: "Tür",
+        typeGr: "🎉 Tebrik / Mutlu Gün",
+        typeCo: "🕊️ Taziye",
+        dateLbl: "Tarih",
+        imgLbl: "Görsel Kartı (yeni yükleme otomatik filigran ekler)",
+        titleLbl: "Kısa Başlık",
+        msgLbl: "Mesaj",
+        saveEdit: "💾 Değişikliği Kaydet",
+        saveNew: "+ Tebrik / Taziye Yayınla",
+        cancelBtn: "İptal / Yeni",
+        listHead: "Yayınlanan Tebrik & Taziyeler (en yeni üstte)",
+        colImg: "Görsel"
+      },
+      ku: {
+        head: "Pîrozbahî an Sersaxî Zêde bike / Biguherîne",
+        secTitleLbl: "Sernavê beşê li serûpelê (dikare were guhertin)",
+        defaultSecTitle: "💐 Pîrozbahî & Sersaxî",
+        saveSecBtn: "Sernavî Tomar bike",
+        typeLbl: "Cure",
+        typeGr: "🎉 Pîrozbahî",
+        typeCo: "🕊️ Sersaxî",
+        dateLbl: "Dîrok",
+        imgLbl: "Wêneyê kartê (nîşana NKS bi xweber tê zêdekirin)",
+        titleLbl: "Sernavê kurt",
+        msgLbl: "Peyam",
+        saveEdit: "💾 Guhertinê Tomar bike",
+        saveNew: "+ Pîrozbahî / Sersaxî Biweşîne",
+        cancelBtn: "Betal bike / Nû",
+        listHead: "Pîrozbahî & Sersaxiyên Weşandî (yên herî nû pêşî)",
+        colImg: "Wêne"
+      }
+    };
+    const G = GR_ADM_I18N[lang] || GR_ADM_I18N.nb;
     const L = {
-      head: isAr ? "إضافة / تعديل تهنئة أو تعزية (صورة تعبيرية مستقلة عن الأخبار)" : "Legg til / rediger hilsen eller kondolanse",
-      typeLbl: isAr ? "النوع" : "Type",
-      typeGr: isAr ? "🎉 تهنئة / مناسبة سعيدة" : "🎉 Hilsen / Gratulasjon",
-      typeCo: isAr ? "🕊️ تعزية ومواساة" : "🕊️ Kondolanse",
-      dateLbl: isAr ? "التاريخ" : "Dato",
-      imgLbl: isAr ? "الصورة التعبيرية (رفع صورة جديدة يغيّر الصورة مع الشعار المائي تلقائياً)" : "Bildekort (ny opplasting bytter bilde med vannmerke)",
-      titleLbl: isAr ? "العنوان المختصر" : "Tittel",
-      msgLbl: isAr ? "نص التهنئة أو المواساة" : "Melding",
-      saveBtn: editG
-        ? (isAr ? "💾 حفظ تعديل التهنئة / التعزية" : "💾 Lagre endring")
-        : (isAr ? "+ نشر التهنئة / التعزية" : "+ Publiser hilsen"),
-      cancelBtn: isAr ? "إلغاء التعديل / جديد" : "Avbryt / Ny",
-      listHead: isAr ? "المناسبات الاجتماعية المنشورة (الأحدث يظهر أولاً)" : "Publiserte hilsener (nyeste først)"
+      ...G,
+      saveBtn: editG ? G.saveEdit : G.saveNew
     };
 
     const rows = STORE.greetings.slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).map(g => `
@@ -2693,10 +2824,10 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
         <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(L.head)}${editG ? ` — ✏️ ${escapeHtml(pickLang(editG.title, lang))}` : ""}</h4>
       <div class="form-group" style="margin-top:8px;width:100%;max-width:460px;">
-        <label>${escapeHtml(isAr ? "عنوان القسم الرئيسي (قابل للتعديل من لوحة التحكم)" : "Seksjonstittel (redigerbar)")}</label>
+        <label>${escapeHtml(L.secTitleLbl)}</label>
         <div style="display:flex;gap:8px;">
-          <input type="text" id="adm-gr-section-title" class="form-control" value="${escapeHtml((STORE.settings && STORE.settings.greetingsTitle && STORE.settings.greetingsTitle[lang]) || (isAr ? "💐 مناسبات اجتماعية" : "💐 Hilsener & kondolanser"))}" />
-          <button type="button" class="btn btn-gold btn-sm" id="adm-gr-save-sec-title">${escapeHtml(isAr ? "حفظ العنوان" : "Lagre")}</button>
+          <input type="text" id="adm-gr-section-title" class="form-control" value="${escapeHtml((STORE.settings && STORE.settings.greetingsTitle && STORE.settings.greetingsTitle[lang]) || L.defaultSecTitle)}" />
+          <button type="button" class="btn btn-gold btn-sm" id="adm-gr-save-sec-title">${escapeHtml(L.saveSecBtn)}</button>
         </div>
       </div>
         ${editG ? `<button type="button" class="btn btn-outline btn-sm" id="adm-gr-cancel">${escapeHtml(L.cancelBtn)}</button>` : ""}
@@ -2733,7 +2864,7 @@
       <h4 style="margin:18px 0 10px;color:var(--andalus-deep);">${escapeHtml(L.listHead)} (${STORE.greetings.length})</h4>
       <div class="table-responsive">
         <table class="data-table">
-          <thead><tr><th>Img</th><th>Type</th><th>${escapeHtml(L.titleLbl)}</th><th>${escapeHtml(L.dateLbl)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+          <thead><tr><th>${escapeHtml(L.colImg)}</th><th>${escapeHtml(L.typeLbl)}</th><th>${escapeHtml(L.titleLbl)}</th><th>${escapeHtml(L.dateLbl)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
