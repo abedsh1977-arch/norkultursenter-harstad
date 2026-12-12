@@ -485,6 +485,27 @@
     }
   }
 
+  function getHijriOffsetDays() {
+    const off = Number((S.get().settings && S.get().settings.hijriOffsetDays) || 0);
+    return Number.isFinite(off) ? Math.max(-3, Math.min(3, Math.round(off))) : 0;
+  }
+
+  function formatHijriDate(dateObj, lang) {
+    const offDays = getHijriOffsetDays();
+    const shifted = new Date(dateObj.getTime() + offDays * 86400000);
+    const locale = (lang === "ar" || lang === "ur") ? "ar-SA" : "en-US";
+    const opts = { timeZone: "Europe/Oslo", day: "numeric", month: "long", year: "numeric" };
+    try {
+      return new Intl.DateTimeFormat(`${locale}-u-ca-islamic-umalqura`, opts).format(shifted);
+    } catch {
+      try {
+        return new Intl.DateTimeFormat(`${locale}-u-ca-islamic-civil`, opts).format(shifted);
+      } catch {
+        return shifted.toLocaleDateString();
+      }
+    }
+  }
+
   function formatLocalizedDate(dateObj, lang) {
     const localeMap = {
       nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", so: "so-SO", tr: "tr-TR", ku: "ku"
@@ -520,7 +541,14 @@
 
     const dateEl = document.getElementById("prayer-date-display");
     if (dateEl) {
-      dateEl.textContent = formatLocalizedDate(p.now, currentLang);
+      const gregStr = formatLocalizedDate(p.now, currentLang);
+      const hijriStr = formatHijriDate(p.now, currentLang);
+      const noteStr = currentLang === "ar" ? "±1 يوم حسب الرؤية" : "±1d moon sighting";
+      dateEl.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:2px;line-height:1.3;">
+          <span style="font-weight:700;">${U.escapeHtml(gregStr)}</span>
+          <span style="font-size:0.78rem;color:var(--gold-dark, #a6761d);font-weight:700;" dir="auto">🌙 ${U.escapeHtml(hijriStr)} <small style="opacity:0.78;font-weight:600;">(${U.escapeHtml(noteStr)})</small></span>
+        </div>`;
     }
 
     if (!window.TawkitEngine) return;
@@ -1064,7 +1092,7 @@
         <div style="display:flex;align-items:center;gap:10px;">
           <img src="images/logo.png" style="width:50px;height:50px;border-radius:8px;object-fit:cover;" />
           <div>
-            <h4 style="margin:0;font-size:1.05rem;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
+            <h4 style="margin:0;font-size:1.05rem;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)} <span style="font-size:0.86rem;color:#8a6116;">(${U.escapeHtml(formatHijriDate(new Date(year, month - 1, 15), currentLang))})</span></h4>
             <div style="font-size:0.8rem;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
           </div>
         </div>

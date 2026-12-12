@@ -2497,6 +2497,7 @@
       <div class="form-grid-2">
         <div class="form-group"><label>${escapeHtml(tAdm("lblCarouselSec"))}</label><input type="number" id="set-carousel-sec" class="form-control" min="5" max="180" value="${s.carouselIntervalSec || 40}" /></div>
         <div class="form-group"><label>${lang === "ar" ? "مدة دورة شريط الأخبار بالثواني (كلما زاد الرقم أصبح أبطأ)" : "Nyhetsstripe-varighet (sekunder – høyere = saktere)"}</label><input type="number" id="set-ticker-sec" class="form-control" min="25" max="180" value="${s.tickerSpeedSec || 72}" /></div>
+        <div class="form-group"><label>${lang === "ar" ? "إزاحة التاريخ الهجري (أيام: -2 إلى +2)" : "Hijri-justering (dager: -2 til +2)"}</label><select id="set-hijri-offset" class="form-control">${[-2,-1,0,1,2].map(d => `<option value="${d}" ${Number(s.hijriOffsetDays || 0) === d ? "selected" : ""}>${d > 0 ? "+" + d : d}</option>`).join("")}</select></div>
         <div class="form-group"><label>${escapeHtml(tAdm("lblTawkitImport"))}</label><input type="file" id="set-tawkit-file" accept=".csv,.json" class="form-control" /></div>
         <div class="form-group"><label>${lang === "ar" ? "وضع تسجيل الدخول BankID" : "BankID-modus"}</label>
           <select id="set-bankid-mode" class="form-control">
@@ -2574,6 +2575,7 @@
       STORE.settings.bankAccount = document.getElementById("set-bank").value.trim();
       STORE.settings.carouselIntervalSec = Math.max(5, Number(document.getElementById("set-carousel-sec").value) || 40);
       STORE.settings.tickerSpeedSec = Math.max(25, Number(document.getElementById("set-ticker-sec").value) || 72);
+      STORE.settings.hijriOffsetDays = Number(document.getElementById("set-hijri-offset").value) || 0;
       STORE.settings.bankIdLiveMode = document.getElementById("set-bankid-mode").value;
       STORE.settings.bankIdIssuerUrl = document.getElementById("set-bankid-issuer").value.trim();
       STORE.settings.bankIdClientId = document.getElementById("set-bankid-client").value.trim();
