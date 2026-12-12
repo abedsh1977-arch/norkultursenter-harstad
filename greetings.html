@@ -8,13 +8,63 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.35" />
+  <link rel="stylesheet" href="css/styles.css?v=10.36" />
   <style id="nks-news-typography-styles">
     .news-card-title {
       font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif !important;
       font-size: 0.96rem !important;
       font-weight: 700 !important;
       line-height: 1.48 !important;
+    }
+  </style>
+  <style id="nks-brand-spacing-styles">
+    /* Consistent, optically equal spacing between Brand Name & Address across all 7 languages */
+    .site-header .brand-link {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 12px !important;
+    }
+    .site-header .brand-text {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      gap: 7px !important;
+    }
+    .site-header .brand-name {
+      display: block !important;
+      line-height: 1.24 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .site-header .brand-sub {
+      display: block !important;
+      line-height: 1.26 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    html[dir="rtl"] .site-header .brand-text,
+    html[lang="ar"] .site-header .brand-text,
+    html[lang="ur"] .site-header .brand-text {
+      gap: 8px !important;
+    }
+    html[dir="rtl"] .site-header .brand-name,
+    html[lang="ar"] .site-header .brand-name,
+    html[lang="ur"] .site-header .brand-name {
+      line-height: 1.32 !important;
+      padding-bottom: 1px !important;
+    }
+    @media (max-width: 768px) {
+      .site-header .brand-link {
+        gap: 10px !important;
+      }
+      .site-header .brand-text {
+        gap: 5px !important;
+      }
+      html[dir="rtl"] .site-header .brand-text,
+      html[lang="ar"] .site-header .brand-text,
+      html[lang="ur"] .site-header .brand-text {
+        gap: 7px !important;
+      }
     }
   </style>
 </head>
@@ -62,9 +112,9 @@
     </div>
   </main>
 
-  <script src="js/translations.js?v=10.35"></script>
-  <script src="js/site-data.js?v=10.35"></script>
-  <script src="js/auth-admin.js?v=10.35"></script>
+  <script src="js/translations.js?v=10.36"></script>
+  <script src="js/site-data.js?v=10.36"></script>
+  <script src="js/auth-admin.js?v=10.36"></script>
   <script>
     (function () {
       const U = window.NKS_UTILS;
@@ -173,6 +223,10 @@
         const ui = UI_LABELS[lang] || UI_LABELS.nb;
         document.documentElement.lang = lang;
         document.documentElement.dir = dict.dir || (lang === "ar" || lang === "ur" ? "rtl" : "ltr");
+        const bn = document.querySelector(".brand-name");
+        const bs = document.querySelector(".brand-sub");
+        if (bn && dict.brandName) bn.textContent = dict.brandName;
+        if (bs && dict.brandSub) bs.textContent = dict.brandSub;
         const sel = document.getElementById("gr-page-lang");
         if (sel) sel.value = lang;
 
