@@ -1498,7 +1498,7 @@
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblLastName"))}</label><input type="text" id="mr-ln" class="form-control" value="${U.escapeHtml(bankIdSession.lastName)}" required /></div>
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblFnr"))}</label><input type="text" id="mr-fnr" class="form-control" value="${U.escapeHtml(bankIdSession.fnr)}" readonly /></div>
             <div class="form-group"><label>${currentLang === "ar" ? "الجنسية" : (currentLang === "en" ? "Nationality" : "Nasjonalitet")}</label><input type="text" id="mr-nat" class="form-control" placeholder="${currentLang === "ar" ? "مثال: سوري / نرويجي..." : "Norsk / Syrisk..."}" required /></div>
-            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblPhone"))}</label><input type="tel" id="mr-phone" class="form-control" placeholder="+47 ..." required /></div>
+            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblPhone"))}</label><input type="tel" id="mr-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="+47 ..." required /></div>
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblEmail"))}</label><input type="email" id="mr-email" class="form-control" required /></div>
             <div class="form-group" style="grid-column:1/-1;"><label>${U.escapeHtml(U.tMain("lblAddress"))}</label><input type="text" id="mr-addr" class="form-control" required /></div>
           </div>
@@ -1919,7 +1919,7 @@
             </div>
             <div class="form-group">
               <label for="ct-phone">${U.escapeHtml(ct.phone)}</label>
-              <input type="tel" id="ct-phone" class="form-control" placeholder="${U.escapeHtml(ct.phonePh)}" required />
+              <input type="tel" id="ct-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.phonePh)}" required />
             </div>
             <div class="form-group">
               <label for="ct-email">${U.escapeHtml(ct.email)}</label>
@@ -1949,7 +1949,7 @@
             </div>
             <div class="form-group">
               <label for="hlp-phone">${U.escapeHtml(ct.phone)}</label>
-              <input type="tel" id="hlp-phone" class="form-control" placeholder="${U.escapeHtml(ct.phonePh)}" required />
+              <input type="tel" id="hlp-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.phonePh)}" required />
             </div>
             <div class="form-group">
               <label for="hlp-email">${U.escapeHtml(ct.emailOpt)}</label>

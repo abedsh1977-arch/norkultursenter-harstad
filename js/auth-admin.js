@@ -394,7 +394,7 @@
   }
 
   function normalizeNorwayPhone(phone) {
-    let digits = String(phone || "").replace(/[^\d+]/g, "");
+    let digits = String(phone || "").replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, "").replace(/[^\d+]/g, "");
     if (!digits) return "";
     if (digits.startsWith("0047")) digits = "+47" + digits.slice(4);
     else if (digits.startsWith("47") && digits.length === 10) digits = "+" + digits;
@@ -1843,7 +1843,7 @@
           </div>
           <div class="form-group">
             <label>${escapeHtml(tMain("lblPhone"))}</label>
-            <input type="text" id="em-ph" class="form-control" value="${escapeHtml(editM.phone || "")}" />
+            <input type="tel" id="em-ph" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" value="${escapeHtml(editM.phone || "")}" />
           </div>
           <div class="form-group">
             <label>${escapeHtml(tMain("lblEmail"))}</label>
@@ -1901,7 +1901,7 @@
           <td>${escapeHtml(m.fnr)}</td>
           <td>${escapeHtml(m.nationality || "—")}</td>
           <td>${ageNow} / ${ageReg}</td>
-          <td>${escapeHtml(m.phone)}</td>
+          <td dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;white-space:nowrap;">${escapeHtml(m.phone)}</td>
           <td style="white-space:normal;min-width:140px;">${escapeHtml(m.address)}</td>
           <td>${escapeHtml(m.group || "all")}</td>
           <td>${m.status === "withdrawn" ? escapeHtml(tAdm("statusWithdrawn")) : escapeHtml(tAdm("statusActive"))}</td>
@@ -1938,7 +1938,7 @@
           <div class="form-group"><label>${escapeHtml(tMain("lblLastName"))}</label><input type="text" id="nm-ln" class="form-control" /></div>
           <div class="form-group"><label>${escapeHtml(tMain("lblFnr"))}</label><input type="text" id="nm-fnr" class="form-control" maxlength="11" /></div>
           <div class="form-group"><label>${escapeHtml(L.lblNat)}</label><input type="text" id="nm-nat" class="form-control" placeholder="${escapeHtml(L.natPh)}" /></div>
-          <div class="form-group"><label>${escapeHtml(tMain("lblPhone"))}</label><input type="text" id="nm-ph" class="form-control" /></div>
+          <div class="form-group"><label>${escapeHtml(tMain("lblPhone"))}</label><input type="tel" id="nm-ph" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="+47 ..." /></div>
           <div class="form-group"><label>${escapeHtml(tMain("lblEmail"))}</label><input type="email" id="nm-email" class="form-control" /></div>
           <div class="form-group"><label>${escapeHtml(tMain("lblAddress"))}</label><input type="text" id="nm-addr" class="form-control" /></div>
           <div class="form-group"><label>${escapeHtml(tAdm("colGroup"))}</label><select id="nm-grp" class="form-control">${groupOpts}</select></div>
@@ -2084,7 +2084,7 @@
         </div>
         <table class="print-prayer-table">
           <thead><tr><th>#</th><th>${escapeHtml(tAdm("colName"))}</th><th>${escapeHtml(tAdm("colFnr"))}</th><th>${escapeHtml(L.lblNat)}</th><th>${escapeHtml(tAdm("colPhone"))}</th><th>${escapeHtml(tAdm("colAddress"))}</th><th>${escapeHtml(tAdm("colStatus"))}</th></tr></thead>
-          <tbody>${list.map((m, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(m.firstName)} ${escapeHtml(m.lastName)}</td><td>${escapeHtml(m.fnr)}</td><td>${escapeHtml(m.nationality || "—")}</td><td>${escapeHtml(m.phone)}</td><td>${escapeHtml(m.address)}</td><td>${escapeHtml(m.status)}</td></tr>`).join("")}</tbody>
+          <tbody>${list.map((m, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(m.firstName)} ${escapeHtml(m.lastName)}</td><td>${escapeHtml(m.fnr)}</td><td>${escapeHtml(m.nationality || "—")}</td><td dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;white-space:nowrap;">${escapeHtml(m.phone)}</td><td>${escapeHtml(m.address)}</td><td>${escapeHtml(m.status)}</td></tr>`).join("")}</tbody>
         </table>`;
       window.print();
     });
@@ -2153,7 +2153,7 @@
       </div>
       <div class="form-group">
         <label>${escapeHtml(tAdm("lblRecipients"))} <strong id="adm-sms-count">0</strong></label>
-        <textarea id="adm-sms-numbers" rows="2" class="form-control" readonly></textarea>
+        <textarea id="adm-sms-numbers" rows="3" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;font-family:monospace;" readonly></textarea>
       </div>
       <div class="form-group">
         <label>${escapeHtml(tAdm("lblSmsMsg"))} (<span id="adm-sms-chars">0</span> / 160)</label>
