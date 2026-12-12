@@ -1761,18 +1761,140 @@
     ku: "📄 PDF Daxe"
   };
 
+  const BYLAWS_ADOPTION_DATE = "06.12.2026";
+
   const BYLAWS_ADOPTION_NOTICE = {
     nb: "Vedtatt av generalforsamlingen den 06.12.2026",
     en: "Adopted by the General Assembly on 06.12.2026",
-    ar: "تم اعتماد النظام الأساسي من خلال الجمعية العمومية بتاريخ 06.12.2026",
+    ar: "تم اعتماد النظام الأساسي في الجمعية العمومية بتاريخ 06.12.2026",
     ur: "جنرل اسمبلی کی جانب سے 06.12.2026 کو منظور شدہ",
     so: "Waxaa ansixiyay Golaha Guud taariikhdu markay ahayd 06.12.2026",
     tr: "06.12.2026 tarihinde Genel Kurul tarafından kabul edilmiştir",
     ku: "Di 06.12.2026 de ji aliyê Civata Giştî ve hatiye pejirandin"
   };
 
+  const BYLAWS_ADOPTION_FOOTER = {
+    nb: "Nor Kultursenter Harstad — Vedtatt av generalforsamlingen den 06.12.2026",
+    en: "Nor Kultursenter Harstad — Officially adopted by the General Assembly on 06.12.2026",
+    ar: "مركز نور الثقافي هارستاد — تم اعتماد هذا النظام الأساسي في اجتماع الجمعية العمومية بتاريخ 06.12.2026",
+    ur: "نور کلچرل سینٹر ہارسٹاڈ — جنرل اسمبلی کے اجلاس میں مورخہ 06.12.2026 کو باضابطہ منظور شدہ",
+    so: "Nor Kultursenter Harstad — Waxaa si rasmi ah u ansixiyay Golaha Guud 06.12.2026",
+    tr: "Nor Kultursenter Harstad — 06.12.2026 tarihli Genel Kurul toplantısında resmen kabul edilmiştir",
+    ku: "Nor Kultursenter Harstad — Di civîna Civata Giştî ya 06.12.2026 de bi fermî hatiye pejirandin"
+  };
+
+  const BYLAWS_ADOPTION_KEYWORDS_RE = /(vedtatt|generalforsamling|ikraft|oppdatert|revidert|gjeldende|adopted|general assembly|effective|approved|الجمعية\s*العمومية|اعتماد|المعتمد|صودق|أُقر|أقر|منظور|ansixiyay|golaha\s*guud|genel\s*kurul|kabul|civata\s*giştî|pejirandin)/i;
+
+  function replaceBylawsOldDates(str, lang, forceAny202xDate) {
+    if (typeof str !== "string" || !str) return str;
+    let out = str
+      // Replace explicit previous bylaws draft/revision dates (16.11.2026 / 16.11.26 / 16.11.2025 / Arabic-Indic)
+      .replace(/\b16[.\/-]11[.\/-](?:20)?2[56]\b/g, BYLAWS_ADOPTION_DATE)
+      .replace(/\b202[56]-11-16\b/g, BYLAWS_ADOPTION_DATE)
+      .replace(/[١1][٦6][.\/-][١1][١1][.\/-](?:[٢2][٠0])?[٢2][٥5٦6]/g, BYLAWS_ADOPTION_DATE)
+      .replace(/\b16\.?\s*november\s*202[56]\b/gi, lang === "nb" ? "06. desember 2026" : "06 December 2026")
+      .replace(/\bnovember\s*16,?\s*202[56]\b/gi, "December 6, 2026")
+      .replace(/(?:16|١٦)\s*(?:نوفمبر|تشرين\s*الثاني)\s*(?:202[56]|٢٠٢[٥٦])/g, BYLAWS_ADOPTION_DATE)
+      .replace(/\b16\.?\s*kas[ıi]m\s*202[56]\b/gi, "06 Aralık 2026")
+      .replace(/\b16\.?\s*nofeembar\s*202[56]\b/gi, "06 Diseembar 2026")
+      .replace(/\b16\.?\s*mijdar\s*202[56]\b/gi, "06 Kanûna Pêşîn 2026")
+      .replace(/(?:16|١٦)\s*نومبر\s*(?:202[56]|٢٠٢[٥٦])/g, BYLAWS_ADOPTION_DATE)
+      .replace(/NKS_vedtekter_16\.11\.26\.pdf/gi, "NKS_vedtekter_06.12.2026.pdf");
+
+    // In bylaws metadata or adoption/General Assembly clauses, normalize any 202x date to 06.12.2026
+    if (forceAny202xDate || BYLAWS_ADOPTION_KEYWORDS_RE.test(out)) {
+      out = out
+        .replace(/\b\d{1,2}[.\/-]\d{1,2}[.\/-](?:20)?2\d\b/g, BYLAWS_ADOPTION_DATE)
+        .replace(/\b202\d-\d{2}-\d{2}\b/g, BYLAWS_ADOPTION_DATE)
+        .replace(/[٠-٩]{1,2}[.\/-][٠-٩]{1,2}[.\/-](?:٢٠)?٢[٠-٩]/g, BYLAWS_ADOPTION_DATE)
+        .replace(/\b\d{1,2}\.?\s*(?:januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember)\s*202\d\b/gi, "06. desember 2026")
+        .replace(/\b\d{1,2}\s*(?:January|February|March|April|May|June|July|August|September|October|November|December)\s*202\d\b/gi, "06 December 2026")
+        .replace(/(?:\d{1,2}|[٠-٩]{1,2})\s*(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر|كانون\s*الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أيلول|تشرين\s*الأول|تشرين\s*الثاني|كانون\s*الأول)\s*(?:202\d|٢٠٢[٠-٩])/g, BYLAWS_ADOPTION_DATE);
+    }
+    return out;
+  }
+
+  let _bylawsDatePatched = false;
+  function patchBylawsAdoptionDateEverywhere() {
+    if (_bylawsDatePatched) return;
+    _bylawsDatePatched = true;
+
+    // 1. Patch window.NKS_BYLAWS (meta + all chapters/clauses across all languages)
+    if (window.NKS_BYLAWS) {
+      const meta = window.NKS_BYLAWS.meta;
+      if (meta && typeof meta === "object") {
+        Object.keys(meta).forEach(k => {
+          if (k === "showOriginalBtn" || k === "bismillah") return;
+          const v = meta[k];
+          if (typeof v === "string") {
+            meta[k] = replaceBylawsOldDates(v, "nb", true);
+          } else if (v && typeof v === "object") {
+            Object.keys(v).forEach(l => {
+              if (typeof v[l] === "string") v[l] = replaceBylawsOldDates(v[l], l, true);
+            });
+          }
+        });
+      }
+      const langsObj = window.NKS_BYLAWS.languages;
+      if (langsObj && typeof langsObj === "object") {
+        Object.keys(langsObj).forEach(l => {
+          const chList = langsObj[l];
+          if (!Array.isArray(chList)) return;
+          chList.forEach(ch => {
+            if (!ch) return;
+            if (typeof ch.title === "string") ch.title = replaceBylawsOldDates(ch.title, l, false);
+            if (Array.isArray(ch.intro)) {
+              ch.intro = ch.intro.map(p => replaceBylawsOldDates(p, l, false));
+            }
+            if (Array.isArray(ch.clauses)) {
+              ch.clauses.forEach(cl => {
+                if (!cl) return;
+                if (typeof cl.text === "string") cl.text = replaceBylawsOldDates(cl.text, l, false);
+                if (Array.isArray(cl.notes)) cl.notes = cl.notes.map(nt => replaceBylawsOldDates(nt, l, false));
+                if (Array.isArray(cl.sub)) cl.sub = cl.sub.map(si => replaceBylawsOldDates(si, l, false));
+              });
+            }
+          });
+        });
+      }
+    }
+
+    // 2. Patch window.NKS_I18N (bylawsModalTitle and any other string referencing the old 16.11.2026 / 16.11.26 date)
+    if (window.NKS_I18N && typeof window.NKS_I18N === "object") {
+      Object.keys(window.NKS_I18N).forEach(l => {
+        const dict = window.NKS_I18N[l];
+        if (!dict || typeof dict !== "object") return;
+        Object.keys(dict).forEach(k => {
+          if (typeof dict[k] === "string") {
+            const force = k === "bylawsModalTitle";
+            dict[k] = replaceBylawsOldDates(dict[k], l, force);
+          }
+        });
+      });
+    }
+
+    // 3. Patch any staticPages / communitySection strings referencing 16.11.2026 / 16.11.26
+    try {
+      const st = S && S.get();
+      if (st && st.staticPages) {
+        Object.keys(st.staticPages).forEach(pgKey => {
+          const pg = st.staticPages[pgKey];
+          if (pg && typeof pg === "object") {
+            Object.keys(pg).forEach(l => {
+              if (typeof pg[l] === "string") pg[l] = replaceBylawsOldDates(pg[l], l, false);
+            });
+          }
+        });
+      }
+    } catch {}
+  }
+
   function getBylawsAdoptionText(lang) {
     return BYLAWS_ADOPTION_NOTICE[lang] || BYLAWS_ADOPTION_NOTICE.nb;
+  }
+
+  function getBylawsAdoptionFooterText(lang) {
+    return BYLAWS_ADOPTION_FOOTER[lang] || BYLAWS_ADOPTION_FOOTER.nb;
   }
 
   function updateBylawsPdfButtonLabel() {
@@ -1781,6 +1903,7 @@
   }
 
   function printBylawsFallbackPdf() {
+    patchBylawsAdoptionDateEverywhere();
     const pr = document.getElementById("print-root");
     if (!pr || !window.NKS_BYLAWS) return;
     const activeLang = (bylawsShowOriginal || !window.NKS_BYLAWS.languages[currentLang]) ? "nb" : currentLang;
@@ -1792,7 +1915,7 @@
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
           <img src="images/logo.png" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
           <div>
-            <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(meta.orgTitle || "NOR KULTURSENTER HARSTAD")}</div>
+            <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true))}</div>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
             <div style="font-size:9pt;font-weight:700;color:#0b2239;margin-top:3px;">${U.escapeHtml(getBylawsAdoptionText(activeLang))}</div>
           </div>
@@ -1811,11 +1934,15 @@
             `).join("")}
           </div>
         `).join("")}
+        <div style="margin-top:16px;padding-top:10px;border-top:2px solid #0b2239;font-size:9.5pt;font-weight:700;text-align:center;color:#0b2239;">
+          ${U.escapeHtml(getBylawsAdoptionFooterText(activeLang))}
+        </div>
       </div>`;
     window.print();
   }
 
   function renderBylawsModal() {
+    patchBylawsAdoptionDateEverywhere();
     updateBylawsPdfButtonLabel();
     const filtersEl = document.getElementById("bylaws-cat-filters");
     const container = document.getElementById("bylaws-content-container");
@@ -1843,10 +1970,12 @@
     const activeLang = (bylawsShowOriginal || !window.NKS_BYLAWS.languages[currentLang]) ? "nb" : currentLang;
     const chapters = window.NKS_BYLAWS.languages[activeLang].filter(ch => bylawsCat === "all" || ch.cat === bylawsCat);
     const meta = window.NKS_BYLAWS.meta;
+    const cleanOrgTitle = replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true);
+    const cleanLegalNote = replaceBylawsOldDates(U.pickLang(meta.legalNote, activeLang), activeLang, true);
 
     container.innerHTML = `
       <div class="alert-box alert-info" style="font-size:0.84rem;">
-        <div><strong>${U.escapeHtml(meta.orgTitle)}</strong> — ${U.escapeHtml(U.pickLang(meta.legalNote, currentLang))}</div>
+        <div><strong>${U.escapeHtml(cleanOrgTitle)}</strong> — ${U.escapeHtml(cleanLegalNote)}</div>
         <div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(11,34,57,0.22);font-weight:800;color:var(--andalus-deep);">
           🏛️ ${U.escapeHtml(getBylawsAdoptionText(activeLang))}
         </div>
@@ -1866,6 +1995,9 @@
             `).join("")}
           </section>
         `).join("")}
+        <div class="alert-box alert-success" style="margin-top:16px;text-align:center;font-weight:800;">
+          🏛️ ${U.escapeHtml(getBylawsAdoptionFooterText(activeLang))}
+        </div>
       </div>
     `;
   }
@@ -2799,9 +2931,7 @@
       if (pdfLink) {
         e.preventDefault();
         const candidates = [
-          "docs/NKS_vedtekter_06.12.2026.pdf",
-          "docs/NKS_vedtekter.pdf",
-          "docs/NKS_vedtekter_16.11.26.pdf"
+          "docs/NKS_vedtekter_06.12.2026.pdf"
         ];
         (async () => {
           for (const href of candidates) {
@@ -2890,6 +3020,7 @@
   }
 
   function init() {
+    patchBylawsAdoptionDateEverywhere();
     window.NKS_REFRESH_UI = refreshAllViews;
     bindEvents();
     checkBankIdCallbackReturn();
