@@ -408,9 +408,61 @@
     return /samfunnsoppdrag|er et ideelt|besøksadresse i historiske|bønnesaler for kvinner og menn|integrering,\s*inkludering/i.test(s);
   }
 
+  const MOSQUE_PAGE_I18N = {
+    nb: `<p>Vår moské ligger sentralt i Harstad i Strandgata 19 («Apotekergården»). Moskeen er åpen for de fem daglige bønnene, fredagsbønn (Jumuah kl. 12:30), tarawih i Ramadan og høytidsbønner.</p>
+<ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.85;">
+  <li>Separate bønnesaler og vaskerom (wudu) for menn og kvinner.</li>
+  <li>Parkering tilgjengelig i umiddelbar nærhet langs Strandgata og sentrum.</li>
+  <li>Besøk fra skoleklasser, naboer og foreninger er hjertelig velkommen etter avtale.</li>
+</ul>`,
+    ar: `<p>يقع مسجدنا في قلب مدينة هارستاد في العنوان: Strandgata 19 («أبوتيكرغوردن»). المسجد مفتوح للصلوات الخمس اليومية، وصلاة الجمعة (الساعة 12:30)، وصلاة التراويح في شهر رمضان، وصلوات العيدين.</p>
+<ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.9;">
+  <li>قاعات صلاة ومرافق وضوء مستقلة للرجال والنساء.</li>
+  <li>مواقف سيارات متاحة على بُعد خطوات على امتداد شارع Strandgata وفي وسط المدينة.</li>
+  <li>نرحّب ترحيباً حاراً بزيارات الصفوف المدرسية والجيران والجمعيات بالتنسيق المسبق.</li>
+</ul>`,
+    en: `<p>Our mosque is centrally located in Harstad at Strandgata 19 («Apotekergården»). The mosque is open for the five daily prayers, Friday prayer (Jumuah at 12:30), Tarawih prayers during Ramadan, and Eid prayers.</p>
+<ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.85;">
+  <li>Separate prayer halls and ablution (wudu) facilities for men and women.</li>
+  <li>Parking available in the immediate vicinity along Strandgata and in the city center.</li>
+  <li>Visits from school classes, neighbors, and organizations are warmly welcomed by appointment.</li>
+</ul>`,
+    ur: `<p>ہماری مسجد ہارسٹاڈ کے وسط میں Strandgata 19 («Apotekergården») پر واقع ہے۔ مسجد پنج وقتہ نماز، نمازِ جمعہ (12:30 بجے)، رمضان المبارک میں نمازِ تراویح اور عیدین کی نمازوں کے لیے کھلی رہتی ہے۔</p>
+<ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.9;">
+  <li>مردوں اور خواتین کے لیے علیحدہ نماز ہال اور وضو خانے موجود ہیں۔</li>
+  <li>Strandgata اور شہر کے مرکز کے قریب ہی پارکنگ کی سہولت دستیاب ہے۔</li>
+  <li>اسکول کے طلبہ، پڑوسیوں اور تنظیموں کے دوروں کا پیشگی وقت طے کر کے خیرمقدم کیا جاتا ہے۔</li>
+</ul>`,
+    so: `<p>Masjidkeennu wuxuu ku yaallaa bartamaha magaalada Harstad, Strandgata 19 («Apotekergården»). Masjidku wuxuu u furan yahay shanta salaadood ee maalinlaha ah, salaadda Jimcaha (12:30), taraawiixda bisha Ramadaan iyo salaadaha Ciidda.</p>
+<ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.85;">
+  <li>Hoolal salaadeed iyo meelo weeso (wudu) oo u kala gaar ah ragga iyo dumarka.</li>
+  <li>Baarkin baabuur ayaa laga helaa meel u dhow dhinaca Strandgata iyo bartamaha magaalada.</li>
+  <li>Booqashada ardayda dugsiyada, deriska iyo ururrada si diirran ayaa loo soo dhoweynayaa kaddib ballan-qaad.</li>
+</ul>`,
+    tr: `<p>Camimiz Harstad'ın merkezinde, Strandgata 19 («Apotekergården») adresinde yer almaktadır. Camimiz beş vakit namaz, Cuma namazı (12:30), Ramazan ayında teravih ve bayram namazları için açıktır.</p>
+<ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.85;">
+  <li>Erkekler ve kadınlar için ayrı ibadet salonları ve abdesthaneler bulunmaktadır.</li>
+  <li>Strandgata boyunca ve şehir merkezinde hemen yakın çevrede otopark imkânı mevcuttur.</li>
+  <li>Okul sınıflarının, komşuların ve derneklerin randevu ile gerçekleştireceği ziyaretler memnuniyetle karşılanır.</li>
+</ul>`,
+    ku: `<p>Mizgefta me li navenda Harstadê li Strandgata 19 («Apotekergården») cih digire. Mizgeft ji bo pênc nimêjên rojane, nimêja Înê (saet 12:30), terawîhê di meha Remezanê de û nimêjên cejnan vekirî ye.</p>
+<ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.85;">
+  <li>Salonên nimêjê û cihên destnimêjê yên cuda ji bo mêr û jinan hene.</li>
+  <li>Parka otomobîlan li nêzîkî Strandgata û navenda bajêr berdest e.</li>
+  <li>Serdanên polên dibistanan, cîranan û komeleyan bi hevrêziya pêşwext bi dilgermî têne pêşwazîkirin.</li>
+</ul>`
+  };
+
+  function looksLikeNorwegianMosque(htmlStr) {
+    const s = String(htmlStr || "");
+    return /vår moské ligger sentralt|de fem daglige bønnene|separate bønnesaler og vaskerom|parkering tilgjengelig i umiddelbar nærhet|besøk fra skoleklasser/i.test(s);
+  }
+
   function hydrateStaticPagesLangs(obj) {
     if (!obj || typeof obj !== "object") return obj;
     obj.staticPages = obj.staticPages || {};
+
+    // 1. Hydrate "About Center" across all 7 languages
     const ab = obj.staticPages.about;
     const isAboutMissionText = !ab || typeof ab !== "object" ||
       Object.values(ab).some(v => looksLikeNorwegianAbout(v));
@@ -434,6 +486,32 @@
       });
       obj.staticPages.about = merged;
     }
+
+    // 2. Hydrate "Our Mosque" across all 7 languages
+    const mo = obj.staticPages.mosque;
+    const isMosqueDefaultText = !mo || typeof mo !== "object" ||
+      Object.values(mo).some(v => looksLikeNorwegianMosque(v));
+
+    if (isMosqueDefaultText) {
+      const mergedM = (mo && typeof mo === "object") ? { ...mo } : {};
+      const nbMoVal = String(mergedM.nb || "").trim();
+      LANGS.forEach(l => {
+        const cur = String(mergedM[l] || "").trim();
+        const isUntranslatedNb = (l !== "nb") && (
+          !cur ||
+          cur === nbMoVal ||
+          looksLikeNorwegianMosque(cur) ||
+          ((l === "ar" || l === "ur") && !/[\u0600-\u06FF]/.test(cur))
+        );
+        if (isUntranslatedNb) {
+          mergedM[l] = MOSQUE_PAGE_I18N[l];
+        } else if (l === "nb" && !cur) {
+          mergedM.nb = MOSQUE_PAGE_I18N.nb;
+        }
+      });
+      obj.staticPages.mosque = mergedM;
+    }
+
     return obj;
   }
 
@@ -2648,18 +2726,20 @@
       if (st2) { st2.style.display = "block"; st2.textContent = tAdm("savedOk"); }
     });
 
+    const origAbPlain = htmlToPlain(pickLang(STORE.staticPages.about, lang));
+    const origMoPlain = htmlToPlain(pickLang(STORE.staticPages.mosque, lang));
     document.getElementById("adm-save-pages").addEventListener("click", async () => {
       const st = document.getElementById("adm-comm-status");
       if (st) { st.style.display = "block"; st.textContent = tAdm("translating"); }
       const abTxt = document.getElementById("adm-pg-about").value.trim();
       const moTxt = document.getElementById("adm-pg-mosque").value.trim();
-      if (abTxt) {
+      if (abTxt && abTxt !== origAbPlain) {
         const trAb = await autoTranslateToAllLangs(abTxt, lang);
         const abObj = {};
         LANGS.forEach(l => { abObj[l] = plainToHtml(trAb[l]); });
         STORE.staticPages.about = abObj;
       }
-      if (moTxt) {
+      if (moTxt && moTxt !== origMoPlain) {
         const trMo = await autoTranslateToAllLangs(moTxt, lang);
         const moObj = {};
         LANGS.forEach(l => { moObj[l] = plainToHtml(trMo[l]); });
@@ -3340,7 +3420,8 @@
     LANGS, getLang, tMain, tAdm, pickLang, escapeHtml,
     parseNorwegianFnr, isAtLeast18, wasRegisteredBefore15,
     normalizeNorwayPhone, applyLogoWatermark, autoTranslateToAllLangs,
-    ABOUT_CENTER_I18N, looksLikeNorwegianAbout
+    ABOUT_CENTER_I18N, looksLikeNorwegianAbout,
+    MOSQUE_PAGE_I18N, looksLikeNorwegianMosque
   };
 
   window.NKS_ADMIN = {

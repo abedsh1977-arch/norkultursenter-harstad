@@ -1639,13 +1639,72 @@
     `;
   }
 
+  const _mosqueRuntimeTransCache = {};
+
+  function resolveMosquePageHtml() {
+    const sp = (S.get().staticPages && S.get().staticPages.mosque) || {};
+    const raw = (typeof sp === "object" && sp[currentLang]) ? String(sp[currentLang]).trim() : "";
+    const nbVal = (typeof sp === "object" && sp.nb) ? String(sp.nb).trim() : "";
+    const isRtlLang = currentLang === "ar" || currentLang === "ur";
+    const looksNb = U.looksLikeNorwegianMosque && U.looksLikeNorwegianMosque(raw || nbVal);
+    const badLang = (currentLang !== "nb") && (
+      !raw ||
+      raw === nbVal ||
+      (U.looksLikeNorwegianMosque && U.looksLikeNorwegianMosque(raw)) ||
+      (isRtlLang && !/[\u0600-\u06FF]/.test(raw))
+    );
+
+    if (raw && !badLang) return raw;
+
+    // 1. Built-in verified 7-language translation for the Mosque page text
+    if (looksNb && U.MOSQUE_PAGE_I18N && U.MOSQUE_PAGE_I18N[currentLang]) {
+      if (typeof sp === "object") sp[currentLang] = U.MOSQUE_PAGE_I18N[currentLang];
+      return U.MOSQUE_PAGE_I18N[currentLang];
+    }
+
+    // 2. For any custom admin-edited Mosque text missing a translation, translate live once
+    const sourceHtml = nbVal || raw || U.pickLang(sp, "nb");
+    if (sourceHtml && currentLang !== "nb") {
+      const cacheKey = `${currentLang}::${sourceHtml.slice(0, 120)}`;
+      if (_mosqueRuntimeTransCache[cacheKey] && _mosqueRuntimeTransCache[cacheKey] !== "pending") {
+        return _mosqueRuntimeTransCache[cacheKey];
+      }
+      if (!_mosqueRuntimeTransCache[cacheKey] && U.autoTranslateToAllLangs) {
+        _mosqueRuntimeTransCache[cacheKey] = "pending";
+        const plain = sourceHtml
+          .replace(/<\/p>\s*<p>/gi, "\n")
+          .replace(/<br\s*\/?>/gi, "\n")
+          .replace(/<\/li>/gi, "\n")
+          .replace(/<[^>]+>/g, "")
+          .trim();
+        U.autoTranslateToAllLangs(plain, "nb").then(trMap => {
+          const translated = trMap && trMap[currentLang];
+          if (translated && translated.trim() && translated.trim() !== plain) {
+            const htmlOut = translated.split(/\n+/).map(s => s.trim()).filter(Boolean)
+              .map(line => `<p>${U.escapeHtml(line)}</p>`).join("");
+            _mosqueRuntimeTransCache[cacheKey] = htmlOut;
+            if (typeof sp === "object") {
+              sp[currentLang] = htmlOut;
+              try { S.save(true); } catch {}
+            }
+            const m = document.getElementById("modal-mosque");
+            if (m && m.classList.contains("open")) renderMosqueModal();
+          }
+        }).catch(() => {});
+      }
+    }
+
+    return (U.MOSQUE_PAGE_I18N && U.MOSQUE_PAGE_I18N[currentLang]) || U.pickLang(sp, currentLang);
+  }
+
   function renderMosqueModal() {
     const body = document.getElementById("mosque-modal-body");
     if (!body) return;
-    const sp = (S.get().staticPages && S.get().staticPages.mosque) || {};
+    const isRtlLang = currentLang === "ar" || currentLang === "ur";
+    const mosqueHtml = resolveMosquePageHtml();
     body.innerHTML = `
       <div class="form-grid-2" style="align-items:center;margin-bottom:16px;">
-        <div>${U.pickLang(sp, currentLang)}</div>
+        <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${mosqueHtml}</div>
         <div style="background:#f4f8fc;border:1.5px solid var(--gold);border-radius:14px;padding:16px;text-align:center;">
           <h4 style="margin:0 0 8px;color:var(--andalus-deep);">🧭 ${U.escapeHtml(U.tMain("qiblaTitle"))}</h4>
           <svg viewBox="0 0 140 140" width="120" height="120" style="margin:0 auto 8px;display:block;">
