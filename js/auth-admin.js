@@ -1203,49 +1203,65 @@
     });
   }
 
-  // ---- TAB 2: NEWS TICKER (Duration + Auto-Translate across ALL 7 languages) ----
+  // ---- TAB 2: NEWS TICKER (Edit + Duration + Auto-Translate across ALL 7 languages) ----
+  let editingTickerId = null;
+
   function renderAdmTicker() {
     const box = document.getElementById("adm-ticker");
     if (!box) return;
     const lang = getLang();
+    const isAr = lang === "ar";
+    STORE.ticker = STORE.ticker || [];
+    const editTk = editingTickerId ? STORE.ticker.find(t => t.id === editingTickerId) : null;
 
-    const rows = (STORE.ticker || []).map(tk => `
+    const rows = STORE.ticker.map(tk => `
       <tr>
         <td style="white-space:normal;min-width:220px;">${escapeHtml(pickLang(tk.text, lang))}</td>
         <td>${escapeHtml(tk.startDate || "—")} → ${escapeHtml(tk.endDate || "—")}</td>
         <td>${tk.active ? "✅" : "⏸️"}</td>
-        <td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="btn btn-outline btn-sm adm-edit-tk" data-id="${tk.id}">${escapeHtml(tMain("btnEdit"))}</button>
           <button type="button" class="btn btn-outline btn-sm adm-toggle-tk" data-id="${tk.id}">${tk.active ? "⏸️" : "▶️"}</button>
           <button type="button" class="btn btn-danger btn-sm adm-del-tk" data-id="${tk.id}">${escapeHtml(tMain("btnDelete"))}</button>
         </td>
       </tr>
     `).join("");
 
-    const langFields = LANGS.map(l => `
-      <div class="form-group">
-        <label>${escapeHtml(tAdm("lblTickerText"))} (${l.toUpperCase()})</label>
-        <input type="text" class="form-control adm-tk-txt" data-lang="${l}" />
-      </div>
-    `).join("");
+    const langFields = LANGS.map(l => {
+      const val = editTk ? ((editTk.text && editTk.text[l]) || "") : "";
+      return `
+        <div class="form-group">
+          <label>${escapeHtml(tAdm("lblTickerText"))} (${l.toUpperCase()})</label>
+          <input type="text" class="form-control adm-tk-txt" data-lang="${l}" value="${escapeHtml(val)}" />
+        </div>`;
+    }).join("");
+
+    const saveLbl = editTk
+      ? (isAr ? "💾 حفظ تعديل الخبر في الشريط" : "💾 Lagre endring i stripe")
+      : tMain("btnSave");
+    const cancelLbl = isAr ? "إلغاء التعديل / خبر جديد" : "Avbryt / Ny";
 
     box.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(tAdm("tickerHead"))}</h4>
-        <button type="button" class="btn btn-gold btn-sm" id="adm-tk-autotrans">${escapeHtml(tAdm("autoTransBtn"))}</button>
+        <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(tAdm("tickerHead"))}${editTk ? ` — ✏️ ${escapeHtml(pickLang(editTk.text, lang))}` : ""}</h4>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold btn-sm" id="adm-tk-autotrans">${escapeHtml(tAdm("autoTransBtn"))}</button>
+          ${editTk ? `<button type="button" class="btn btn-outline btn-sm" id="adm-tk-cancel">${escapeHtml(cancelLbl)}</button>` : ""}
+        </div>
       </div>
       <div class="form-grid-2">
         <div class="form-group">
           <label>${escapeHtml(tAdm("lblStartDate"))}</label>
-          <input type="date" id="adm-tk-start" class="form-control" value="${new Date().toISOString().slice(0, 10)}" />
+          <input type="date" id="adm-tk-start" class="form-control" value="${escapeHtml((editTk && editTk.startDate) || new Date().toISOString().slice(0, 10))}" />
         </div>
         <div class="form-group">
           <label>${escapeHtml(tAdm("lblEndDate"))}</label>
-          <input type="date" id="adm-tk-end" class="form-control" value="2027-12-31" />
+          <input type="date" id="adm-tk-end" class="form-control" value="${escapeHtml((editTk && editTk.endDate) || "2027-12-31")}" />
         </div>
       </div>
       <div class="form-grid-2">${langFields}</div>
       <div id="adm-tk-status" class="alert-box alert-success" style="display:none;"></div>
-      <button type="button" class="btn btn-primary" id="adm-tk-add">${escapeHtml(tMain("btnSave"))}</button>
+      <button type="button" class="btn btn-primary" id="adm-tk-add">${escapeHtml(saveLbl)}</button>
 
       <div class="table-responsive" style="margin-top:16px;">
         <table class="data-table">
@@ -1254,6 +1270,12 @@
         </table>
       </div>
     `;
+
+    const cancelBtn = document.getElementById("adm-tk-cancel");
+    if (cancelBtn) cancelBtn.addEventListener("click", () => {
+      editingTickerId = null;
+      renderAdmTicker();
+    });
 
     const autoBtn = document.getElementById("adm-tk-autotrans");
     if (autoBtn) autoBtn.addEventListener("click", async () => {
@@ -1275,23 +1297,43 @@
       const firstFilled = src || LANGS.map(l => box.querySelector(`.adm-tk-txt[data-lang="${l}"]`).value.trim()).find(Boolean);
       if (!firstFilled) return;
 
-      const autoMap = await autoTranslateToAllLangs(firstFilled, src ? lang : "nb");
+      const anyEmpty = LANGS.some(l => !box.querySelector(`.adm-tk-txt[data-lang="${l}"]`).value.trim());
+      const autoMap = anyEmpty ? await autoTranslateToAllLangs(firstFilled, src ? lang : "nb") : {};
       const textObj = {};
       LANGS.forEach(l => {
         const v = box.querySelector(`.adm-tk-txt[data-lang="${l}"]`).value.trim();
         textObj[l] = v || autoMap[l] || firstFilled;
       });
 
-      STORE.ticker.unshift({
-        id: "tk_" + Date.now(),
-        active: true,
-        startDate: document.getElementById("adm-tk-start").value,
-        endDate: document.getElementById("adm-tk-end").value,
-        text: textObj
-      });
+      const startDate = document.getElementById("adm-tk-start").value;
+      const endDate = document.getElementById("adm-tk-end").value;
+
+      if (editingTickerId) {
+        const idx = STORE.ticker.findIndex(t => t.id === editingTickerId);
+        if (idx >= 0) {
+          STORE.ticker[idx] = { ...STORE.ticker[idx], startDate, endDate, text: textObj };
+        }
+        editingTickerId = null;
+      } else {
+        STORE.ticker.unshift({
+          id: "tk_" + Date.now(),
+          active: true,
+          startDate,
+          endDate,
+          text: textObj
+        });
+      }
       saveStore();
       renderAdmTicker();
+      const st = document.getElementById("adm-tk-status");
+      if (st) { st.style.display = "block"; st.textContent = "✅ " + tAdm("savedOk"); }
     });
+
+    box.querySelectorAll(".adm-edit-tk").forEach(b => b.addEventListener("click", () => {
+      editingTickerId = b.dataset.id;
+      renderAdmTicker();
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }));
 
     box.querySelectorAll(".adm-toggle-tk").forEach(b => b.addEventListener("click", () => {
       const item = STORE.ticker.find(t => t.id === b.dataset.id);
@@ -1300,6 +1342,7 @@
 
     box.querySelectorAll(".adm-del-tk").forEach(b => b.addEventListener("click", () => {
       if (!confirm(tAdm("confirmDel"))) return;
+      if (editingTickerId === b.dataset.id) editingTickerId = null;
       STORE.ticker = STORE.ticker.filter(t => t.id !== b.dataset.id);
       saveStore();
       renderAdmTicker();
