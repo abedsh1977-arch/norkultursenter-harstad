@@ -142,8 +142,10 @@
       texts.push(`${U.tMain("brandName")} — ${U.tMain("footerAddress")}`);
     }
 
-    const html = texts.map(txt => `<span class="ticker-item">${U.escapeHtml(txt)}</span>`).join(`<span class="ticker-sep">✦</span>`);
-    track.innerHTML = html + `<span class="ticker-sep">✦</span>` + html;
+    const sec = (store.settings && Number(store.settings.tickerSpeedSec)) || 72;
+    track.style.setProperty("--ticker-duration", `${Math.max(25, sec)}s`);
+    const unit = texts.map(txt => `<span class="ticker-item">${U.escapeHtml(txt)}</span>`).join(`<span class="ticker-sep">✦</span>`);
+    track.innerHTML = unit + `<span class="ticker-sep">✦</span>` + unit + `<span class="ticker-sep">✦</span>`;
   }
 
   // =========================================================================
@@ -394,8 +396,8 @@
         }
       } catch {}
     }
-    if (usdEl) usdEl.textContent = liveFx.usd ? `${liveFx.usd} kr` : "10.95 kr";
-    if (eurEl) eurEl.textContent = liveFx.eur ? `${liveFx.eur} kr` : "11.65 kr";
+    if (usdEl) usdEl.textContent = liveFx.usd ? `${liveFx.usd}` : "10.85";
+    if (eurEl) eurEl.textContent = liveFx.eur ? `${liveFx.eur}` : "11.65";
   }
 
   // =========================================================================
@@ -922,18 +924,26 @@
           <h4 style="margin:6px 0 8px;color:var(--andalus-deep);">${U.escapeHtml(U.tMain("bankIdStepTitle"))}</h4>
           <p style="max-width:600px;margin:0 auto 16px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("bankIdStepDesc"))}</p>
 
-          <form id="bankid-login-form" style="max-width:460px;margin:0 auto;text-align:start;">
-            <div class="form-group">
-              <label for="bid-fnr">${U.escapeHtml(U.tMain("bankIdFnrLabel"))}</label>
-              <input type="text" id="bid-fnr" class="form-control" maxlength="11" placeholder="DDMMYYXXXXX" required />
+          ${s.bankIdLiveMode === "live" && s.bankIdIssuerUrl && s.bankIdClientId ? `
+            <div style="max-width:460px;margin:0 auto 14px;">
+              <button type="button" id="btn-bankid-oidc-redirect" class="btn btn-primary" style="width:100%;padding:12px 16px;font-size:1rem;">
+                🔐 ${U.escapeHtml(U.tMain("btnBankIdLogin"))} (Live OIDC)
+              </button>
             </div>
-            <div class="form-group">
-              <label for="bid-name">${U.escapeHtml(U.tMain("bankIdNameLabel"))}</label>
-              <input type="text" id="bid-name" class="form-control" required />
-            </div>
-            <div id="bid-err" class="alert-box alert-error" style="display:none;"></div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">🔐 ${U.escapeHtml(U.tMain("btnBankIdLogin"))}</button>
-          </form>
+          ` : `
+            <form id="bankid-login-form" style="max-width:460px;margin:0 auto;text-align:start;">
+              <div class="form-group">
+                <label for="bid-fnr">${U.escapeHtml(U.tMain("bankIdFnrLabel"))}</label>
+                <input type="text" id="bid-fnr" class="form-control" maxlength="11" placeholder="DDMMYYXXXXX" required />
+              </div>
+              <div class="form-group">
+                <label for="bid-name">${U.escapeHtml(U.tMain("bankIdNameLabel"))}</label>
+                <input type="text" id="bid-name" class="form-control" required />
+              </div>
+              <div id="bid-err" class="alert-box alert-error" style="display:none;"></div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">🔐 ${U.escapeHtml(U.tMain("btnBankIdLogin"))}</button>
+            </form>
+          `}
 
           <p style="margin:14px 0 0;font-size:0.77rem;color:var(--ink-muted);">
             ${U.escapeHtml(U.tMain("bankIdProtocolNote"))}<br/>
@@ -941,7 +951,29 @@
           </p>
         </div>`;
 
-      document.getElementById("bankid-login-form").addEventListener("submit", (e) => {
+      const oidcBtn = document.getElementById("btn-bankid-oidc-redirect");
+      if (oidcBtn) {
+        oidcBtn.addEventListener("click", () => {
+          const base = (s.bankIdIssuerUrl || "").replace(/\/+$/, "");
+          const authEndpoint = base.includes("/authorize") ? base : `${base}/authorize`;
+          const redirectUri = s.bankIdRedirectUri || (window.location.origin + window.location.pathname);
+          const state = "nks_" + Math.random().toString(36).slice(2);
+          sessionStorage.setItem("nks_bankid_state", state);
+          const params = new URLSearchParams({
+            client_id: s.bankIdClientId,
+            response_type: "code",
+            scope: "openid profile nnin",
+            redirect_uri: redirectUri,
+            state,
+            acr_values: "urn:bankid:bis"
+          });
+          window.location.href = `${authEndpoint}?${params.toString()}`;
+        });
+        return;
+      }
+
+      const bidForm = document.getElementById("bankid-login-form");
+      if (bidForm) bidForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const fnr = document.getElementById("bid-fnr").value.replace(/\D/g, "");
         const fullName = document.getElementById("bid-name").value.trim();
@@ -1137,6 +1169,11 @@
     const body = document.getElementById("donate-modal-body");
     if (!body) return;
     const s = S.get().settings || {};
+    const vippsCode = (s.vippsCode || "").trim();
+    const isVippsUrl = /^(https?:|vipps:)/i.test(vippsCode);
+    const codeLbl = currentLang === "ar" ? "كود / رابط Vipps:" : "Vipps-kode / lenke:";
+    const openVippsLbl = currentLang === "ar" ? "فتح في Vipps ↗" : "Åpne i Vipps ↗";
+
     body.innerHTML = `
       <div style="text-align:center;margin-bottom:14px;">
         <img src="images/icon-vipps.png" alt="Vipps" style="width:74px;height:74px;margin:0 auto 8px;" />
@@ -1150,7 +1187,18 @@
           </div>
           <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(s.vippsNumber || "123456")}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
         </div>
-        ${s.vippsQrImage ? `<div style="text-align:center;margin-top:10px;"><img src="${s.vippsQrImage}" alt="Vipps QR" style="width:170px;height:170px;object-fit:contain;margin:0 auto;border:1px solid var(--border);border-radius:10px;" /></div>` : ""}
+        ${vippsCode ? `
+          <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:0.8rem;color:var(--ink-muted);">${U.escapeHtml(codeLbl)}</div>
+              <code style="font-size:0.9rem;color:var(--andalus-deep);word-break:break-all;font-weight:700;">${U.escapeHtml(vippsCode)}</code>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" data-copy-val="${U.escapeHtml(vippsCode)}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
+              ${isVippsUrl ? `<a href="${U.escapeHtml(vippsCode)}" target="_blank" rel="noopener" class="btn btn-sm" style="background:var(--vipps);color:#fff;">${U.escapeHtml(openVippsLbl)}</a>` : ""}
+            </div>
+          </div>` : ""}
+        ${s.vippsQrImage ? `<div style="text-align:center;margin-top:12px;"><img src="${s.vippsQrImage}" alt="Vipps QR" style="width:180px;height:180px;object-fit:contain;margin:0 auto;border:1px solid var(--border);border-radius:10px;" /></div>` : ""}
       </div>
       <div class="board-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -1373,9 +1421,32 @@
     });
   }
 
+  function checkBankIdCallbackReturn() {
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      const fnr = (qs.get("bankid_fnr") || "").replace(/\D/g, "");
+      const name = (qs.get("bankid_name") || "").trim();
+      if (fnr.length === 11 && name) {
+        const parsed = U.parseNorwegianFnr(fnr);
+        if (parsed.valid) {
+          const parts = name.split(/\s+/);
+          bankIdSession = {
+            fnr: parsed.clean,
+            firstName: parts[0] || name,
+            lastName: parts.slice(1).join(" ") || "",
+            ageNow: parsed.ageNow
+          };
+          history.replaceState({}, document.title, window.location.pathname);
+          setTimeout(() => openModal("modal-membership"), 120);
+        }
+      }
+    } catch {}
+  }
+
   function init() {
     window.NKS_REFRESH_UI = refreshAllViews;
     bindEvents();
+    checkBankIdCallbackReturn();
     applyLanguage(currentLang);
     fetchLiveWeather();
     fetchExchangeRates();

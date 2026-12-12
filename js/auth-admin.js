@@ -1259,13 +1259,14 @@
       <!-- 1. Donations -->
       <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("donateMgrHead"))}</h4>
       <div class="form-grid-2">
-        <div class="form-group"><label>${escapeHtml(tAdm("lblVippsNum"))}</label><input type="text" id="set-vipps" class="form-control" value="${escapeHtml(s.vippsNumber || "")}" /></div>
+        <div class="form-group"><label>${escapeHtml(tAdm("lblVippsNum"))}</label><input type="text" id="set-vipps" class="form-control" value="${escapeHtml(s.vippsNumber || "")}" placeholder="123456" /></div>
+        <div class="form-group"><label>${lang === "ar" ? "كود / رابط Vipps (QR أو رابط الدفع المباشر)" : "Vipps-kode / betalingslenke (QR / URL)"}</label><input type="text" id="set-vipps-code" class="form-control" value="${escapeHtml(s.vippsCode || "")}" placeholder="https://qr.vipps.no/... / #123456" /></div>
         <div class="form-group"><label>${escapeHtml(tAdm("lblBankAcc"))}</label><input type="text" id="set-bank" class="form-control" value="${escapeHtml(s.bankAccount || "")}" /></div>
-      </div>
-      <div class="form-group">
-        <label>${escapeHtml(tAdm("lblVippsQr"))}</label>
-        <input type="file" id="set-vipps-qr" accept="image/*" class="form-control" />
-        ${s.vippsQrImage ? `<img src="${s.vippsQrImage}" style="margin-top:6px;width:96px;height:96px;object-fit:contain;border:1px solid var(--border);border-radius:8px;" />` : ""}
+        <div class="form-group">
+          <label>${escapeHtml(tAdm("lblVippsQr"))}</label>
+          <input type="file" id="set-vipps-qr" accept="image/*" class="form-control" />
+          ${s.vippsQrImage ? `<div style="display:flex;align-items:center;gap:8px;margin-top:6px;"><img src="${s.vippsQrImage}" style="width:76px;height:76px;object-fit:contain;border:1px solid var(--border);border-radius:8px;" /><button type="button" id="set-clear-vipps-qr" class="btn btn-danger btn-sm">&times;</button></div>` : ""}
+        </div>
       </div>
 
       <hr style="margin:18px 0;border:none;border-top:1px solid var(--border);" />
@@ -1280,9 +1281,17 @@
 
       <div class="form-grid-2">
         <div class="form-group"><label>${escapeHtml(tAdm("lblCarouselSec"))}</label><input type="number" id="set-carousel-sec" class="form-control" min="5" max="180" value="${s.carouselIntervalSec || 40}" /></div>
+        <div class="form-group"><label>${lang === "ar" ? "مدة دورة شريط الأخبار بالثواني (كلما زاد الرقم أصبح أبطأ)" : "Nyhetsstripe-varighet (sekunder – høyere = saktere)"}</label><input type="number" id="set-ticker-sec" class="form-control" min="25" max="180" value="${s.tickerSpeedSec || 72}" /></div>
         <div class="form-group"><label>${escapeHtml(tAdm("lblTawkitImport"))}</label><input type="file" id="set-tawkit-file" accept=".csv,.json" class="form-control" /></div>
-        <div class="form-group"><label>${escapeHtml(tAdm("lblBankIdIssuer"))}</label><input type="text" id="set-bankid-issuer" class="form-control" value="${escapeHtml(s.bankIdIssuerUrl || "")}" /></div>
+        <div class="form-group"><label>${lang === "ar" ? "وضع تسجيل الدخول BankID" : "BankID-modus"}</label>
+          <select id="set-bankid-mode" class="form-control">
+            <option value="demo" ${s.bankIdLiveMode !== "live" ? "selected" : ""}>${lang === "ar" ? "تجريبي / محلي (التحقق من الرقم الوطني)" : "Demo / Lokal (Fødselsnummer)"}</option>
+            <option value="live" ${s.bankIdLiveMode === "live" ? "selected" : ""}>${lang === "ar" ? "حقيقي (BankID Norge OIDC Redirect)" : "Produksjon (Ekte BankID OIDC Redirect)"}</option>
+          </select>
+        </div>
+        <div class="form-group"><label>${escapeHtml(tAdm("lblBankIdIssuer"))}</label><input type="text" id="set-bankid-issuer" class="form-control" value="${escapeHtml(s.bankIdIssuerUrl || "")}" placeholder="https://id.signicat.com/auth/open" /></div>
         <div class="form-group"><label>${escapeHtml(tAdm("lblBankIdClient"))}</label><input type="text" id="set-bankid-client" class="form-control" value="${escapeHtml(s.bankIdClientId || "")}" /></div>
+        <div class="form-group"><label>${lang === "ar" ? "رابط العودة BankID Redirect / Callback URL" : "BankID Redirect / Callback URL"}</label><input type="url" id="set-bankid-redirect" class="form-control" value="${escapeHtml(s.bankIdRedirectUri || "")}" placeholder="https://norkultursenter.no/api/bankid-callback" /></div>
         <div class="form-group"><label>${escapeHtml(tAdm("lblSmsApi"))}</label><input type="url" id="set-sms-api" class="form-control" value="${escapeHtml(s.smsGatewayUrl || "")}" /></div>
       </div>
       <button type="button" class="btn btn-primary" id="set-save-all">${escapeHtml(tAdm("btnSaveSettings"))}</button>
@@ -1341,12 +1350,19 @@
       saveStore(); renderAdmSettings();
     }));
 
+    const clrQr = document.getElementById("set-clear-vipps-qr");
+    if (clrQr) clrQr.addEventListener("click", () => { STORE.settings.vippsQrImage = ""; saveStore(); renderAdmSettings(); });
+
     document.getElementById("set-save-all").addEventListener("click", () => {
       STORE.settings.vippsNumber = document.getElementById("set-vipps").value.trim();
+      STORE.settings.vippsCode = document.getElementById("set-vipps-code").value.trim();
       STORE.settings.bankAccount = document.getElementById("set-bank").value.trim();
       STORE.settings.carouselIntervalSec = Math.max(5, Number(document.getElementById("set-carousel-sec").value) || 40);
+      STORE.settings.tickerSpeedSec = Math.max(25, Number(document.getElementById("set-ticker-sec").value) || 72);
+      STORE.settings.bankIdLiveMode = document.getElementById("set-bankid-mode").value;
       STORE.settings.bankIdIssuerUrl = document.getElementById("set-bankid-issuer").value.trim();
       STORE.settings.bankIdClientId = document.getElementById("set-bankid-client").value.trim();
+      STORE.settings.bankIdRedirectUri = document.getElementById("set-bankid-redirect").value.trim();
       STORE.settings.smsGatewayUrl = document.getElementById("set-sms-api").value.trim();
       saveStore();
       alert(tAdm("savedOk"));

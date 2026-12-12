@@ -86,19 +86,20 @@
        Positioned between top header navigation and main hero carousel
        ====================================================================== -->
   <div class="ticker-wrapper" id="top">
-    <div class="container">
-      <div class="ticker-bar">
-        <span class="ticker-badge">📢 <span data-i18n="tickerLabel">Siste nytt</span></span>
-        <div class="ticker-track-wrap">
-          <div class="ticker-track" id="news-ticker-track">
-            <span class="ticker-item">Velkommen til Nor Kultursenter Harstad – Strandgata 19</span>
-          </div>
+    <div class="ticker-ribbon" aria-hidden="true"></div>
+    <div class="ticker-bar">
+      <div class="ticker-track-wrap">
+        <div class="ticker-track" id="news-ticker-track">
+          <span class="ticker-item">Velkommen til Nor Kultursenter Harstad – Strandgata 19</span>
         </div>
-        <div class="currency-pill" id="currency-rates-pill" title="Norges Bank / Live FX">
-          <span data-i18n="fxLabel">Valuta (NOK)</span>:
-          <span>USD <strong id="fx-usd">—</strong></span>
-          <span>EUR <strong id="fx-eur">—</strong></span>
-        </div>
+      </div>
+    </div>
+    <div class="currency-strip-row">
+      <div class="currency-pill" id="currency-rates-pill" title="Norges Bank / Live FX">
+        <span class="fx-label" data-i18n="fxLabel">Valuta (NOK)</span><span class="fx-colon">:</span>
+        <span class="fx-pair" dir="ltr">1 USD = <strong id="fx-usd">—</strong> NOK</span>
+        <span class="fx-dot">•</span>
+        <span class="fx-pair" dir="ltr">1 EUR = <strong id="fx-eur">—</strong> NOK</span>
       </div>
     </div>
   </div>
