@@ -1788,6 +1788,10 @@
   function replaceBylawsOldDates(str, lang, forceAny202xDate) {
     if (typeof str !== "string" || !str) return str;
     let out = str
+      // Replace placeholder adoption dates (XX.XX.2026, XX.XX.XXXX, DD.MM.2026, __.__.2026, xxxxx, etc.)
+      .replace(/\b(?:XX|DD|__)[.\/-](?:XX|MM|__)[.\/-](?:20\d\d|XXXX|YYYY|____|\d\d)\b/gi, BYLAWS_ADOPTION_DATE)
+      .replace(/(?:\b|\s)X{3,}(?:[.\/-]X+)*(?:[.\/-](?:20\d\d|\d\d))?\b/gi, (m) => (m.startsWith(" ") ? " " : "") + BYLAWS_ADOPTION_DATE)
+      .replace(/_{2,}[.\/-]_{2,}[.\/-](?:20\d\d|_{2,4})/g, BYLAWS_ADOPTION_DATE)
       // Replace explicit previous bylaws draft/revision dates (16.11.2026 / 16.11.26 / 16.11.2025 / Arabic-Indic)
       .replace(/\b16[.\/-]11[.\/-](?:20)?2[56]\b/g, BYLAWS_ADOPTION_DATE)
       .replace(/\b202[56]-11-16\b/g, BYLAWS_ADOPTION_DATE)
@@ -1801,7 +1805,7 @@
       .replace(/(?:16|١٦)\s*نومبر\s*(?:202[56]|٢٠٢[٥٦])/g, BYLAWS_ADOPTION_DATE)
       .replace(/NKS_vedtekter_16\.11\.26\.pdf/gi, "NKS_vedtekter_06.12.2026.pdf");
 
-    // In bylaws metadata or adoption/General Assembly clauses, normalize any 202x date to 06.12.2026
+    // In bylaws metadata or adoption/General Assembly clauses, normalize any 202x date or placeholder to 06.12.2026
     if (forceAny202xDate || BYLAWS_ADOPTION_KEYWORDS_RE.test(out)) {
       out = out
         .replace(/\b\d{1,2}[.\/-]\d{1,2}[.\/-](?:20)?2\d\b/g, BYLAWS_ADOPTION_DATE)
@@ -1842,16 +1846,17 @@
           if (!Array.isArray(chList)) return;
           chList.forEach(ch => {
             if (!ch) return;
-            if (typeof ch.title === "string") ch.title = replaceBylawsOldDates(ch.title, l, false);
+            const isAdoptCh = typeof ch.title === "string" && (BYLAWS_ADOPTION_KEYWORDS_RE.test(ch.title) || /^IX\b/i.test(ch.title.trim()));
+            if (typeof ch.title === "string") ch.title = replaceBylawsOldDates(ch.title, l, isAdoptCh);
             if (Array.isArray(ch.intro)) {
-              ch.intro = ch.intro.map(p => replaceBylawsOldDates(p, l, false));
+              ch.intro = ch.intro.map(p => replaceBylawsOldDates(p, l, isAdoptCh));
             }
             if (Array.isArray(ch.clauses)) {
               ch.clauses.forEach(cl => {
                 if (!cl) return;
-                if (typeof cl.text === "string") cl.text = replaceBylawsOldDates(cl.text, l, false);
-                if (Array.isArray(cl.notes)) cl.notes = cl.notes.map(nt => replaceBylawsOldDates(nt, l, false));
-                if (Array.isArray(cl.sub)) cl.sub = cl.sub.map(si => replaceBylawsOldDates(si, l, false));
+                if (typeof cl.text === "string") cl.text = replaceBylawsOldDates(cl.text, l, isAdoptCh);
+                if (Array.isArray(cl.notes)) cl.notes = cl.notes.map(nt => replaceBylawsOldDates(nt, l, isAdoptCh));
+                if (Array.isArray(cl.sub)) cl.sub = cl.sub.map(si => replaceBylawsOldDates(si, l, isAdoptCh));
               });
             }
           });
