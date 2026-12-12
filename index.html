@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.36" />
+  <link rel="stylesheet" href="css/styles.css?v=10.37" />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <style id="nks-quran-reader-styles">
     .qr-toolbar {
@@ -260,6 +260,82 @@
       html[lang="ar"] .site-header .brand-text,
       html[lang="ur"] .site-header .brand-text {
         gap: 7px !important;
+      }
+    }
+  </style>
+  <style id="nks-pillars-layout-styles">
+    /* Community Pillar Cards: Larger, crystal-clear icon placed on the opposite side of the text (Right in LTR, Left in RTL) */
+    #home-pillars-grid .pillar-card {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+    }
+    #home-pillars-grid .pillar-main-row {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: flex-start !important;
+      justify-content: space-between !important;
+      gap: 16px !important;
+      width: 100% !important;
+    }
+    #home-pillars-grid .pillar-text-col {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      text-align: start !important;
+    }
+    #home-pillars-grid .pillar-text-col h3 {
+      margin: 0 0 8px !important;
+      line-height: 1.38 !important;
+    }
+    #home-pillars-grid .pillar-text-col p {
+      margin: 0 !important;
+      line-height: 1.65 !important;
+    }
+    #home-pillars-grid .pillar-icon-badge {
+      flex: 0 0 auto !important;
+      width: 88px !important;
+      height: 88px !important;
+      min-width: 88px !important;
+      padding: 6px !important;
+      margin: 0 !important;
+      border-radius: 16px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: linear-gradient(145deg, #f3f7fc 0%, #e7eff8 100%) !important;
+      border: 1px solid rgba(11, 34, 57, 0.08) !important;
+      box-shadow: 0 4px 12px rgba(11, 34, 57, 0.06) !important;
+    }
+    #home-pillars-grid .pillar-card.gold-top .pillar-icon-badge {
+      background: linear-gradient(145deg, #fdf8ec 0%, #f5e8c8 100%) !important;
+      border-color: rgba(201, 151, 56, 0.28) !important;
+    }
+    #home-pillars-grid .pillar-icon-badge img {
+      width: 74px !important;
+      height: 74px !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      object-fit: contain !important;
+      display: block !important;
+    }
+    #home-pillars-grid .pillar-footer-row {
+      margin-top: 16px !important;
+      display: flex !important;
+      justify-content: flex-start !important;
+    }
+    @media (max-width: 480px) {
+      #home-pillars-grid .pillar-main-row {
+        gap: 12px !important;
+      }
+      #home-pillars-grid .pillar-icon-badge {
+        width: 72px !important;
+        height: 72px !important;
+        min-width: 72px !important;
+        padding: 5px !important;
+      }
+      #home-pillars-grid .pillar-icon-badge img {
+        width: 60px !important;
+        height: 60px !important;
       }
     }
   </style>
@@ -873,15 +949,15 @@
   <div id="print-root" aria-hidden="true"></div>
 
   <!-- Scripts (Static architecture — works on any web host / GitHub Pages) -->
-  <script src="js/translations.js?v=10.36"></script>
-  <script src="js/tawkit-engine.js?v=10.36"></script>
-  <script src="js/bylaws.js?v=10.36"></script>
-  <script src="js/site-data.js?v=10.36"></script>
-  <script src="js/auth-admin.js?v=10.36"></script>
-  <script src="js/app.js?v=10.36"></script>
+  <script src="js/translations.js?v=10.37"></script>
+  <script src="js/tawkit-engine.js?v=10.37"></script>
+  <script src="js/bylaws.js?v=10.37"></script>
+  <script src="js/site-data.js?v=10.37"></script>
+  <script src="js/auth-admin.js?v=10.37"></script>
+  <script src="js/app.js?v=10.37"></script>
   <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-sync.js?v=10.36"></script>
+  <script src="js/firebase-sync.js?v=10.37"></script>
 </body>
 </html>

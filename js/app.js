@@ -167,12 +167,18 @@
     sec.style.display = "";
     grid.innerHTML = pillars.map(pl => `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
-        <div class="pillar-icon-badge">
-          <img src="${U.escapeHtml((pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png" : pl.icon) || "images/icon-about.png")}" alt="" />
+        <div class="pillar-main-row">
+          <div class="pillar-text-col">
+            <h3>${U.escapeHtml(U.pickLang(pl.title, currentLang))}</h3>
+            <p>${U.escapeHtml(U.pickLang(pl.desc, currentLang))}</p>
+          </div>
+          <div class="pillar-icon-badge">
+            <img src="${U.escapeHtml((pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png" : pl.icon) || "images/icon-about.png")}" alt="" />
+          </div>
         </div>
-        <h3>${U.escapeHtml(U.pickLang(pl.title, currentLang))}</h3>
-        <p>${U.escapeHtml(U.pickLang(pl.desc, currentLang))}</p>
-        <button type="button" class="pillar-btn" data-modal="${U.escapeHtml(pl.modalTarget || "modal-about")}">${U.escapeHtml(U.pickLang(pl.btnLabel, currentLang))}</button>
+        <div class="pillar-footer-row">
+          <button type="button" class="pillar-btn" data-modal="${U.escapeHtml(pl.modalTarget || "modal-about")}">${U.escapeHtml(U.pickLang(pl.btnLabel, currentLang))}</button>
+        </div>
       </article>
     `).join("");
   }
