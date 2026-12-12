@@ -1270,7 +1270,8 @@
         </details>`;
     }).join("");
 
-    const newsListHtml = STORE.news.map(n => `
+    const sortedAdmNews = (STORE.news || []).slice().sort((a, b) => String((b && b.date) || "").localeCompare(String((a && a.date) || "")));
+    const newsListHtml = sortedAdmNews.map(n => `
       <tr>
         <td><img src="${n.image || 'images/mosque-exterior.jpg'}" style="width:54px;height:36px;object-fit:cover;border-radius:6px;" /></td>
         <td style="white-space:normal;min-width:190px;"><strong>${escapeHtml(pickLang(n.title, lang))}</strong></td>
@@ -1523,6 +1524,7 @@
       } else {
         STORE.news.unshift(record);
       }
+      STORE.news.sort((a, b) => String((b && b.date) || "").localeCompare(String((a && a.date) || "")));
 
       editingNewsId = null;
       newsDraft = createEmptyNewsDraft();

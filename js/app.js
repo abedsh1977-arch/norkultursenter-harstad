@@ -758,6 +758,31 @@
     return catKey;
   }
 
+  function parseNewsDateScore(dateStr) {
+    const s = String(dateStr || "").trim();
+    if (!s) return 0;
+    const iso = s.match(/^(\d{4})[-.\/](\d{1,2})[-.\/](\d{1,2})/);
+    if (iso) return Date.UTC(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])) || 0;
+    const dmy = s.match(/^(\d{1,2})[-.\/](\d{1,2})[-.\/](\d{4})/);
+    if (dmy) return Date.UTC(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1])) || 0;
+    const t = Date.parse(s);
+    return Number.isNaN(t) ? 0 : t;
+  }
+
+  function getSortedNews() {
+    return (S.get().news || [])
+      .map((item, idx) => ({ item, idx }))
+      .sort((a, b) => {
+        const diff = parseNewsDateScore(b.item && b.item.date) - parseNewsDateScore(a.item && a.item.date);
+        if (diff !== 0) return diff;
+        const idA = Number(String((a.item && a.item.id) || "").replace(/\D/g, "")) || 0;
+        const idB = Number(String((b.item && b.item.id) || "").replace(/\D/g, "")) || 0;
+        if (idB !== idA) return idB - idA;
+        return a.idx - b.idx;
+      })
+      .map(x => x.item);
+  }
+
   function renderHeroCarousel() {
     const slidesWrap = document.getElementById("hero-carousel-slides");
     const dotsWrap = document.getElementById("carousel-dots");
@@ -765,7 +790,7 @@
 
     const store = S.get();
     const maxSlides = (store.settings && store.settings.maxHeroSlides) || 6;
-    const slides = (store.news || []).slice(0, maxSlides);
+    const slides = getSortedNews().slice(0, maxSlides);
     if (!slides.length) return;
     if (heroSlideIdx >= slides.length) heroSlideIdx = 0;
 
@@ -940,7 +965,7 @@
       `<button type="button" class="filter-pill ${homeNewsCat === "all" ? "active" : ""}" data-home-cat="all">${U.escapeHtml(U.tMain("catAll"))}</button>` +
       cats.map(c => `<button type="button" class="filter-pill ${homeNewsCat === c.key ? "active" : ""}" data-home-cat="${c.key}">${U.escapeHtml(U.pickLang(c.labels, currentLang))}</button>`).join("");
 
-    const filtered = (store.news || []).filter(n => homeNewsCat === "all" || n.category === homeNewsCat);
+    const filtered = getSortedNews().filter(n => homeNewsCat === "all" || n.category === homeNewsCat);
     // Strict cap of 6 news cards on Homepage for smooth browsing
     const capped = filtered.slice(0, (store.settings && store.settings.maxHomeNews) || 6);
     gridEl.innerHTML = capped.map(buildNewsCardHtml).join("");
@@ -958,7 +983,7 @@
       cats.map(c => `<button type="button" class="filter-pill ${archiveNewsCat === c.key ? "active" : ""}" data-arch-cat="${c.key}">${U.escapeHtml(U.pickLang(c.labels, currentLang))}</button>`).join("");
 
     const q = archiveQuery.trim().toLowerCase();
-    const filtered = (store.news || []).filter(n => {
+    const filtered = getSortedNews().filter(n => {
       if (archiveNewsCat !== "all" && n.category !== archiveNewsCat) return false;
       if (!q) return true;
       const text = `${U.pickLang(n.title, currentLang)} ${U.pickLang(n.excerpt, currentLang)} ${U.pickLang(n.body, currentLang)}`.toLowerCase();
@@ -1605,7 +1630,7 @@
     if (!body) return;
     const qs = S.get().quranSchool || {};
     const kn = qs.knight || {};
-    const qNews = (S.get().news || []).filter(n => n.category === "quran");
+    const qNews = getSortedNews().filter(n => n.category === "quran");
 
     const archiveHtml = (qs.knightArchive || []).length ? `
       <h4 style="margin:16px 0 8px;color:var(--andalus-deep);">🏅 ${U.escapeHtml(U.tMain("knightArchive"))}</h4>
@@ -2606,13 +2631,15 @@
       nb: {
         tabMsg: "✉️ Kontakt oss (Send melding)",
         tabHelp: "🤝 Be om hjelp & støtte",
+        allReqNote: "Alle felt merket med (*) er obligatoriske og må fylles ut før innsending.",
         fullName: "Fullt navn (fornavn og etternavn) *",
         fullNamePh: "Skriv inn hele navnet ditt",
         phone: "Telefonnummer *",
         phonePh: "+47 XXX XX XXX",
         email: "E-postadresse *",
-        emailOpt: "E-postadresse (valgfritt)",
-        subject: "Emne / Tema",
+        emailPh: "navn@eksempel.no",
+        subject: "Emne / Tema *",
+        choosePh: "-- Velg fra listen --",
         subOpts: ["Generell henvendelse", "Koranskolen & påmelding", "Medlemskap", "Skole- eller nabobesøk i moskeen", "Frivillig arbeid / Dugnad", "Annet"],
         msgLbl: "Melding *",
         msgPh: "Skriv din melding her...",
@@ -2623,20 +2650,24 @@
         helpDesc: "Beskriv behovet ditt *",
         helpPh: "Forklar kort hvordan vi kan hjelpe deg...",
         sendHelpBtn: "Send hjelpeforespørsel (konfidensielt)",
+        errAllRequired: "Alle felt er obligatoriske. Vennligst fyll ut samtlige felt før innsending.",
         errFullName: "Vennligst skriv inn både fornavn og etternavn (fullt navn).",
         errPhone: "Vennligst oppgi et gyldig telefonnummer (minst 8 siffer).",
+        errEmail: "Vennligst oppgi en gyldig e-postadresse.",
         sentOk: "Forespørselen er klargjort og åpnet i e-postprogrammet ditt. Du kan også kopiere teksten under ved behov:"
       },
       en: {
         tabMsg: "✉️ Contact Us (Send Message)",
         tabHelp: "🤝 Request Help & Support",
+        allReqNote: "All fields marked with (*) are mandatory and must be filled in before submitting.",
         fullName: "Full Name (First & Last Name) *",
         fullNamePh: "Enter your full name",
         phone: "Phone Number *",
         phonePh: "+47 XXX XX XXX",
         email: "Email Address *",
-        emailOpt: "Email Address (optional)",
-        subject: "Subject / Topic",
+        emailPh: "name@example.com",
+        subject: "Subject / Topic *",
+        choosePh: "-- Select an option --",
         subOpts: ["General Inquiry", "Quran School & Enrollment", "Membership", "Mosque Visit / School Tour", "Volunteering", "Other"],
         msgLbl: "Message *",
         msgPh: "Write your message here...",
@@ -2647,20 +2678,24 @@
         helpDesc: "Describe how we can help *",
         helpPh: "Briefly describe your situation and how we can assist...",
         sendHelpBtn: "Submit Confidential Help Request",
+        errAllRequired: "All fields are mandatory. Please complete every field before submitting.",
         errFullName: "Please enter your full name (both first and last name).",
         errPhone: "Please enter a valid phone number (at least 8 digits).",
+        errEmail: "Please enter a valid email address.",
         sentOk: "Your request has been prepared in your email app. You can also copy the message below if needed:"
       },
       ar: {
         tabMsg: "✉️ راسلنا (استفسار عام)",
         tabHelp: "🤝 طلب المساعدة والدعم",
+        allReqNote: "جميع الخانات المشار إليها بعلامة (*) إجبارية التعبئة قبل الإرسال.",
         fullName: "الاسم الكامل (الاسم الأول واسم العائلة) *",
         fullNamePh: "أدخل اسمك الكامل",
         phone: "رقم الهاتف *",
         phonePh: "+47 XXX XX XXX",
         email: "البريد الإلكتروني *",
-        emailOpt: "البريد الإلكتروني (اختياري)",
-        subject: "موضوع الرسالة",
+        emailPh: "example@email.com",
+        subject: "موضوع الرسالة *",
+        choosePh: "-- اختر من القائمة --",
         subOpts: ["استفسار عام", "مدرسة القرآن الكريم والتسجيل", "شؤون العضوية", "تنسيق زيارة للمسجد أو المدارس", "التطوع والمشاركة في الأنشطة", "أخرى"],
         msgLbl: "نص الرسالة *",
         msgPh: "اكتب رسالتك هنا...",
@@ -2671,20 +2706,24 @@
         helpDesc: "تفاصيل طلب المساعدة *",
         helpPh: "اشرح باختصار كيف يمكننا مساعدتك...",
         sendHelpBtn: "إرسال طلب المساعدة (بسرّية تامة)",
+        errAllRequired: "جميع الخانات إجبارية التعبئة. يرجى تعبئة كافة الحقول المطلوبة قبل الإرسال.",
         errFullName: "يرجى كتابة الاسم كاملاً (الاسم الأول واسم العائلة على الأقل).",
         errPhone: "يرجى إدخال رقم هاتف صحيح (8 أرقام على الأقل).",
+        errEmail: "يرجى إدخال عنوان بريد إلكتروني صحيح.",
         sentOk: "تم تجهيز رسالتك وفتح تطبيق البريد لإرسالها، كما يمكنك نسخ نصها مباشرة من الأسفل:"
       },
       ur: {
         tabMsg: "✉️ ہم سے رابطہ کریں",
         tabHelp: "🤝 مدد کی درخواست",
+        allReqNote: "(*) سے نشان زد تمام خانے لازمی ہیں، براہِ کرم بھیجنے سے پہلے سب پُر کریں۔",
         fullName: "مکمل نام (پہلا اور آخری نام) *",
         fullNamePh: "اپنا مکمل نام درج کریں",
         phone: "فون نمبر *",
         phonePh: "+47 XXX XX XXX",
         email: "ای میل *",
-        emailOpt: "ای میل (اختیاری)",
-        subject: "موضوع",
+        emailPh: "example@email.com",
+        subject: "موضوع *",
+        choosePh: "-- فہرست سے منتخب کریں --",
         subOpts: ["عمومی استفسار", "قرآن اسکول", "رکنیت", "مسجد کا دورہ", "رضاکارانہ خدمت", "دیگر"],
         msgLbl: "پیغام *",
         msgPh: "اپنا پیغام یہاں لکھیں...",
@@ -2695,20 +2734,24 @@
         helpDesc: "تفصیلات *",
         helpPh: "مختصراً بتائیں کہ ہم آپ کی کیسے مدد کر سکتے ہیں...",
         sendHelpBtn: "مدد کی درخواست بھیجیں",
+        errAllRequired: "تمام خانے لازمی ہیں۔ براہِ کرم بھیجنے سے پہلے تمام معلومات درج کریں۔",
         errFullName: "براہِ کرم اپنا مکمل نام (پہلا اور آخری نام) لکھیں۔",
         errPhone: "براہِ کرم درست فون نمبر درج کریں۔",
+        errEmail: "براہِ کرم درست ای میل پتہ درج کریں۔",
         sentOk: "آپ کی درخواست ای میل کے لیے تیار ہو گئی ہے:"
       },
       so: {
         tabMsg: "✉️ Nala Soo Xiriir (Fariin)",
         tabHelp: "🤝 Codso Caawimaad",
+        allReqNote: "Dhammaan goobaha leh (*) waa waajib in la buuxiyo ka hor inta aan la dirin.",
         fullName: "Magaca Buuxa (Magaca Hore & Dambe) *",
         fullNamePh: "Geli magacaaga oo buuxa",
         phone: "Lambarka Telefoonka *",
         phonePh: "+47 XXX XX XXX",
         email: "Iimaylka *",
-        emailOpt: "Iimaylka (ikhtiyaari)",
-        subject: "Mawduuca",
+        emailPh: "magac@example.com",
+        subject: "Mawduuca *",
+        choosePh: "-- Ka dooro liiska --",
         subOpts: ["Su'aal Guud", "Dugsiga Quraanka", "Xubinnimada", "Booqashada Masjidka", "Mutadawacnimo", "Kale"],
         msgLbl: "Fariinta *",
         msgPh: "Halkan ku qor fariintaada...",
@@ -2719,20 +2762,24 @@
         helpDesc: "Faahfaahinta Codsiga *",
         helpPh: "Si kooban u sharax sida aan kuu caawin karno...",
         sendHelpBtn: "Dir Codsiga Caawimaadda",
+        errAllRequired: "Dhammaan goobaha waa waajib. Fadlan buuxi dhammaan ka hor inta aanad dirin.",
         errFullName: "Fadlan geli magacaaga oo buuxa (magaca hore iyo kan dambe).",
         errPhone: "Fadlan geli lambar telefoon oo sax ah.",
+        errEmail: "Fadlan geli cinwaan iimayl oo sax ah.",
         sentOk: "Codsigaaga waa loo diyaariyey iimaylka:"
       },
       tr: {
         tabMsg: "✉️ Bize Yazın (Mesaj)",
         tabHelp: "🤝 Yardım & Destek Talebi",
+        allReqNote: "(*) ile işaretli tüm alanların gönderimden önce doldurulması zorunludur.",
         fullName: "Ad Soyad (Tam İsim) *",
         fullNamePh: "Adınızı ve soyadınızı yazın",
         phone: "Telefon Numarası *",
         phonePh: "+47 XXX XX XXX",
         email: "E-posta Adresi *",
-        emailOpt: "E-posta (isteğe bağlı)",
-        subject: "Konu",
+        emailPh: "ornek@eposta.com",
+        subject: "Konu *",
+        choosePh: "-- Listeden seçiniz --",
         subOpts: ["Genel Bilgi", "Kur'an Okulu", "Üyelik", "Cami Ziyareti", "Gönüllülük", "Diğer"],
         msgLbl: "Mesajınız *",
         msgPh: "Mesajınızı buraya yazın...",
@@ -2743,20 +2790,24 @@
         helpDesc: "Talep Detayları *",
         helpPh: "Size nasıl yardımcı olabileceğimizi kısaca açıklayın...",
         sendHelpBtn: "Gizli Yardım Talebi Gönder",
+        errAllRequired: "Tüm alanların doldurulması zorunludur. Lütfen eksik alan bırakmayınız.",
         errFullName: "Lütfen adınızı ve soyadınızı eksiksiz yazınız.",
         errPhone: "Lütfen geçerli bir telefon numarası giriniz.",
+        errEmail: "Lütfen geçerli bir e-posta adresi giriniz.",
         sentOk: "Talebiniz e-posta uygulamanızda hazırlandı:"
       },
       ku: {
         tabMsg: "✉️ Ji Me Re Binivîse (Peyam)",
         tabHelp: "🤝 Daxwaza Alîkariyê",
+        allReqNote: "Hemû qadên bi nîşana (*) pêwîst in û divê berî şandinê werin dagirtin.",
         fullName: "Navê Temam (Nav û Paşnav) *",
         fullNamePh: "Nav û paşnavê xwe binivîse",
         phone: "Hejmara Telefonê *",
         phonePh: "+47 XXX XX XXX",
         email: "E-name *",
-        emailOpt: "E-name (bijarte)",
-        subject: "Mijar",
+        emailPh: "nav@nimune.com",
+        subject: "Mijar *",
+        choosePh: "-- Ji lîsteyê hilbijêre --",
         subOpts: ["Pirsa Giştî", "Dibistana Quranê", "Endamtî", "Serdana Mizgeftê", "Dilxwazî", "Din"],
         msgLbl: "Peyam *",
         msgPh: "Peyama xwe li vir binivîse...",
@@ -2767,8 +2818,10 @@
         helpDesc: "Hûrguliyên Daxwazê *",
         helpPh: "Bi kurtî binivîse em çawa dikarin alîkariya we bikin...",
         sendHelpBtn: "Daxwaza Alîkariyê Bişîne",
+        errAllRequired: "Hemû qad pêwîst in. Ji kerema xwe berî şandinê hemû qadan dagire.",
         errFullName: "Ji kerema xwe nav û paşnavê xwe bi temamî binivîse.",
         errPhone: "Ji kerema xwe hejmara telefonê ya rast binivîse.",
+        errEmail: "Ji kerema xwe navnîşana e-nameya rast binivîse.",
         sentOk: "Daxwaza we ji bo e-nameyê amade bû:"
       }
     };
@@ -2787,8 +2840,10 @@
         <button type="button" class="admin-tab-btn ${contactActiveTab === "help" ? "active" : ""}" data-ct-tab="help">${U.escapeHtml(ct.tabHelp)}</button>
       </div>
 
+      <p style="margin:0 0 10px;font-size:0.82rem;color:var(--ink-muted);font-weight:600;">ℹ️ ${U.escapeHtml(ct.allReqNote)}</p>
+
       ${contactActiveTab === "message" ? `
-        <form id="contact-send-form">
+        <form id="contact-send-form" novalidate>
           <div class="form-grid-2">
             <div class="form-group">
               <label for="ct-name">${U.escapeHtml(ct.fullName)}</label>
@@ -2800,11 +2855,12 @@
             </div>
             <div class="form-group">
               <label for="ct-email">${U.escapeHtml(ct.email)}</label>
-              <input type="email" id="ct-email" class="form-control" required />
+              <input type="email" id="ct-email" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.emailPh)}" required />
             </div>
             <div class="form-group">
               <label for="ct-subject">${U.escapeHtml(ct.subject)}</label>
-              <select id="ct-subject" class="form-control">
+              <select id="ct-subject" class="form-control" required>
+                <option value="" selected disabled>${U.escapeHtml(ct.choosePh)}</option>
                 ${ct.subOpts.map(o => `<option value="${U.escapeHtml(o)}">${U.escapeHtml(o)}</option>`).join("")}
               </select>
             </div>
@@ -2813,12 +2869,12 @@
             <label for="ct-msg">${U.escapeHtml(ct.msgLbl)}</label>
             <textarea id="ct-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.msgPh)}" required></textarea>
           </div>
-          <div id="ct-feedback" style="display:none;"></div>
+          <div id="ct-feedback" style="display:none;margin-bottom:10px;"></div>
           <button type="submit" class="btn btn-primary" style="width:100%;">✉️ ${U.escapeHtml(ct.sendMsgBtn)}</button>
         </form>
       ` : `
         <div class="alert-box alert-warn" style="font-size:0.84rem;">🔒 ${U.escapeHtml(ct.helpNote)}</div>
-        <form id="help-request-form">
+        <form id="help-request-form" novalidate>
           <div class="form-grid-2">
             <div class="form-group">
               <label for="hlp-name">${U.escapeHtml(ct.fullName)}</label>
@@ -2829,12 +2885,13 @@
               <input type="tel" id="hlp-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.phonePh)}" required />
             </div>
             <div class="form-group">
-              <label for="hlp-email">${U.escapeHtml(ct.emailOpt)}</label>
-              <input type="email" id="hlp-email" class="form-control" />
+              <label for="hlp-email">${U.escapeHtml(ct.email)}</label>
+              <input type="email" id="hlp-email" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.emailPh)}" required />
             </div>
             <div class="form-group">
               <label for="hlp-type">${U.escapeHtml(ct.helpType)}</label>
-              <select id="hlp-type" class="form-control">
+              <select id="hlp-type" class="form-control" required>
+                <option value="" selected disabled>${U.escapeHtml(ct.choosePh)}</option>
                 ${ct.helpOpts.map(o => `<option value="${U.escapeHtml(o)}">${U.escapeHtml(o)}</option>`).join("")}
               </select>
             </div>
@@ -2843,7 +2900,7 @@
             <label for="hlp-msg">${U.escapeHtml(ct.helpDesc)}</label>
             <textarea id="hlp-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.helpPh)}" required></textarea>
           </div>
-          <div id="hlp-feedback" style="display:none;"></div>
+          <div id="hlp-feedback" style="display:none;margin-bottom:10px;"></div>
           <button type="submit" class="btn btn-gold" style="width:100%;">🤝 ${U.escapeHtml(ct.sendHelpBtn)}</button>
         </form>
       `}
@@ -2856,17 +2913,29 @@
       });
     });
 
-    function validateNameAndPhone(fullName, phone, fbEl) {
+    function validateAllFields(fullName, phone, email, topic, msg, fbEl) {
+      if (!fullName || !phone || !email || !topic || !msg) {
+        fbEl.className = "alert-box alert-error";
+        fbEl.style.display = "block";
+        fbEl.textContent = "❌ " + ct.errAllRequired;
+        return false;
+      }
       if (fullName.split(/\s+/).filter(Boolean).length < 2) {
         fbEl.className = "alert-box alert-error";
         fbEl.style.display = "block";
-        fbEl.textContent = ct.errFullName;
+        fbEl.textContent = "❌ " + ct.errFullName;
         return false;
       }
       if (phone.replace(/\D/g, "").length < 8) {
         fbEl.className = "alert-box alert-error";
         fbEl.style.display = "block";
-        fbEl.textContent = ct.errPhone;
+        fbEl.textContent = "❌ " + ct.errPhone;
+        return false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        fbEl.className = "alert-box alert-error";
+        fbEl.style.display = "block";
+        fbEl.textContent = "❌ " + ct.errEmail;
         return false;
       }
       return true;
@@ -2878,11 +2947,12 @@
         e.preventDefault();
         const fb = document.getElementById("ct-feedback");
         const fullName = document.getElementById("ct-name").value.trim();
-        const phone = U.normalizeNorwayPhone(document.getElementById("ct-phone").value.trim()) || document.getElementById("ct-phone").value.trim();
+        const rawPhone = document.getElementById("ct-phone").value.trim();
+        const phone = U.normalizeNorwayPhone(rawPhone) || rawPhone;
         const email = document.getElementById("ct-email").value.trim();
-        const subject = document.getElementById("ct-subject").value;
+        const subject = document.getElementById("ct-subject").value.trim();
         const msg = document.getElementById("ct-msg").value.trim();
-        if (!validateNameAndPhone(fullName, phone, fb)) return;
+        if (!validateAllFields(fullName, phone, email, subject, msg, fb)) return;
 
         const bodyText = `Navn / الاسم الكامل: ${fullName}\nTelefon / رقم الهاتف: ${phone}\nE-post / البريد الإلكتروني: ${email}\nEmne / الموضوع: ${subject}\n\n${msg}`;
         fb.className = "alert-box alert-success";
@@ -2898,11 +2968,12 @@
         e.preventDefault();
         const fb = document.getElementById("hlp-feedback");
         const fullName = document.getElementById("hlp-name").value.trim();
-        const phone = U.normalizeNorwayPhone(document.getElementById("hlp-phone").value.trim()) || document.getElementById("hlp-phone").value.trim();
-        const email = document.getElementById("hlp-email").value.trim() || "—";
-        const helpType = document.getElementById("hlp-type").value;
+        const rawPhone = document.getElementById("hlp-phone").value.trim();
+        const phone = U.normalizeNorwayPhone(rawPhone) || rawPhone;
+        const email = document.getElementById("hlp-email").value.trim();
+        const helpType = document.getElementById("hlp-type").value.trim();
         const msg = document.getElementById("hlp-msg").value.trim();
-        if (!validateNameAndPhone(fullName, phone, fb)) return;
+        if (!validateAllFields(fullName, phone, email, helpType, msg, fb)) return;
 
         const bodyText = `[KONFIDENSIELT / سري - طلب مساعدة]\nNavn / الاسم الكامل: ${fullName}\nTelefon / رقم الهاتف: ${phone}\nE-post / البريد الإلكتروني: ${email}\nType / نوع المساعدة: ${helpType}\n\n${msg}`;
         fb.className = "alert-box alert-success";
