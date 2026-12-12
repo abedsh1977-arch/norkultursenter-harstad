@@ -168,7 +168,7 @@
     grid.innerHTML = pillars.map(pl => `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
         <div class="pillar-icon-badge">
-          <img src="${U.escapeHtml(pl.icon || "images/icon-about.png")}" alt="" />
+          <img src="${U.escapeHtml((pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png" : pl.icon) || "images/icon-about.png")}" alt="" />
         </div>
         <h3>${U.escapeHtml(U.pickLang(pl.title, currentLang))}</h3>
         <p>${U.escapeHtml(U.pickLang(pl.desc, currentLang))}</p>

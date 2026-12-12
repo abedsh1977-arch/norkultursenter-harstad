@@ -74,7 +74,7 @@
           title: mapKey("pillar2Title"), desc: mapKey("pillar2Desc"), btnLabel: mapKey("pillar2Btn")
         },
         {
-          id: "p3", visible: true, icon: "images/icon-quran.svg", goldTop: true, modalTarget: "modal-quran-school",
+          id: "p3", visible: true, icon: "images/icon-quran-book.png", goldTop: true, modalTarget: "modal-quran-school",
           title: mapKey("pillar3Title"), desc: mapKey("pillar3Desc"), btnLabel: mapKey("pillar3Btn")
         }
       ]
@@ -287,7 +287,16 @@
     });
   }
 
-  let STORE = loadStore();
+  function migrateLegacyIcons(obj) {
+    if (obj && obj.communitySection && Array.isArray(obj.communitySection.pillars)) {
+      obj.communitySection.pillars.forEach(p => {
+        if (p && p.icon === "images/icon-quran.svg") p.icon = "images/icon-quran-book.png";
+      });
+    }
+    return obj;
+  }
+
+  let STORE = migrateLegacyIcons(loadStore());
   STORE.greetings = hydrateGreetingsLangs(STORE.greetings || DEFAULT_GREETINGS);
 
   function saveStore(skipCloudPush) {
@@ -320,6 +329,7 @@
       visibility: patch.visibility ? { ...(STORE.visibility || {}), ...patch.visibility } : STORE.visibility,
       staticPages: patch.staticPages ? { ...(STORE.staticPages || {}), ...patch.staticPages } : STORE.staticPages
     };
+    migrateLegacyIcons(STORE);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(STORE));
     } catch {}
@@ -2257,8 +2267,7 @@
     const iconChoices = [
       ["images/icon-mosque.png", isAr ? "أيقونة المسجد" : "Moské"],
       ["images/icon-about.png", isAr ? "أيقونة المركز" : "Om senteret"],
-      ["images/icon-quran-book.png", isAr ? "أيقونة القرآن الكريم (المصحف)" : "Den hellige Koranen (Mushaf)"],
-      ["images/icon-quran.svg", isAr ? "أيقونة مدرسة القرآن" : "Koranskolen"],
+      ["images/icon-quran-book.png", isAr ? "أيقونة القرآن الكريم / مدرسة القرآن" : "Koranen / Koranskolen"],
       ["images/icon-member.png", isAr ? "أيقونة العضوية / الإدارة" : "Medlem / Styre"],
       ["images/icon-bylaws.png", isAr ? "أيقونة النظام الأساسي" : "Vedtekter"],
       ["images/icon-gallery.png", isAr ? "أيقونة معرض الصور" : "Galleri"],
