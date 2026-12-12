@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.37" />
+  <link rel="stylesheet" href="css/styles.css?v=10.38" />
   <style id="nks-news-typography-styles">
     .news-card-title {
       font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif !important;
@@ -67,6 +67,111 @@
       }
     }
   </style>
+  <style id="nks-nocrop-media-styles">
+    /* Scale images proportionally to fit frames WITHOUT cropping logos, edges, or text */
+    .media-bg-blur {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      filter: blur(22px) brightness(0.42) saturate(1.1) !important;
+      transform: scale(1.14) !important;
+      z-index: 0 !important;
+      pointer-events: none !important;
+      user-select: none !important;
+    }
+
+    /* 1. Main Hero Carousel */
+    #hero-carousel .carousel-slide {
+      background: #081c30 !important;
+      overflow: hidden !important;
+    }
+    #hero-carousel .carousel-slide img.carousel-main-img,
+    #hero-carousel .carousel-slide > img:not(.img-watermark):not(.media-bg-blur) {
+      position: relative !important;
+      z-index: 1 !important;
+      width: 100% !important;
+      object-fit: contain !important;
+      object-position: center center !important;
+      background: transparent !important;
+      display: block !important;
+    }
+    #hero-carousel .carousel-slide img.img-watermark {
+      z-index: 2 !important;
+    }
+    #hero-carousel .carousel-overlay {
+      z-index: 3 !important;
+    }
+    #hero-carousel .carousel-nav-btn,
+    #hero-carousel .carousel-dots {
+      z-index: 4 !important;
+    }
+
+    /* 2. Photo Gallery & Mosque Modal Images */
+    .gallery-media-wrap {
+      position: relative !important;
+      background: #0c1f33 !important;
+      overflow: hidden !important;
+    }
+    .gallery-media-wrap img:not(.img-watermark):not(.media-bg-blur) {
+      position: relative !important;
+      z-index: 1 !important;
+      width: 100% !important;
+      object-fit: contain !important;
+      object-position: center center !important;
+      background: transparent !important;
+      display: block !important;
+    }
+    .gallery-media-wrap img.img-watermark {
+      z-index: 2 !important;
+    }
+
+    /* 3. News Cards & Greetings Cards Thumbnails */
+    .news-thumb-wrap {
+      position: relative !important;
+      background: #0c1f33 !important;
+      overflow: hidden !important;
+    }
+    .news-thumb-wrap img.news-thumb {
+      position: relative !important;
+      z-index: 1 !important;
+      width: 100% !important;
+      object-fit: contain !important;
+      object-position: center center !important;
+      background: transparent !important;
+      transform: none !important;
+    }
+    .news-card:hover .news-thumb-wrap img.news-thumb {
+      transform: none !important;
+    }
+    .news-thumb-wrap .img-watermark {
+      z-index: 2 !important;
+    }
+    .news-thumb-wrap .news-cat-tag {
+      z-index: 3 !important;
+    }
+
+    /* 4. Article Detail Inline & Main Photos */
+    .article-inline-img-wrap {
+      position: relative !important;
+      background: #0c1f33 !important;
+      overflow: hidden !important;
+    }
+    .article-inline-img-wrap img.inline-photo {
+      position: relative !important;
+      z-index: 1 !important;
+      width: 100% !important;
+      height: auto !important;
+      max-height: 75vh !important;
+      object-fit: contain !important;
+      object-position: center center !important;
+      display: block !important;
+    }
+    .article-inline-img-wrap .img-watermark {
+      z-index: 2 !important;
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -112,9 +217,9 @@
     </div>
   </main>
 
-  <script src="js/translations.js?v=10.37"></script>
-  <script src="js/site-data.js?v=10.37"></script>
-  <script src="js/auth-admin.js?v=10.37"></script>
+  <script src="js/translations.js?v=10.38"></script>
+  <script src="js/site-data.js?v=10.38"></script>
+  <script src="js/auth-admin.js?v=10.38"></script>
   <script>
     (function () {
       const U = window.NKS_UTILS;
@@ -254,6 +359,7 @@
             <article class="news-card">
               <div class="news-thumb-wrap">
                 <img src="${item.image || ""}" class="news-thumb" alt="" />
+                ${item.image ? `<img src="${item.image}" class="media-bg-blur" aria-hidden="true" alt="" />` : ""}
                 <img src="images/logo.png" class="img-watermark" alt="" />
                 <span class="news-cat-tag">${badge}</span>
               </div>
