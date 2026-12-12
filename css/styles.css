@@ -856,6 +856,21 @@ html[dir="rtl"] .ticker-track {
   border-radius: 99px;
 }
 
+.wisdom-card .wisdom-arabic,
+.wisdom-card .wisdom-translation,
+.wisdom-card .wisdom-season-badge,
+.wisdom-card #wisdom-ref {
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.wisdom-card.is-fading .wisdom-arabic,
+.wisdom-card.is-fading .wisdom-translation,
+.wisdom-card.is-fading .wisdom-season-badge,
+.wisdom-card.is-fading #wisdom-ref {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
 .wisdom-arabic {
   font-family: "Cairo", "Amiri", serif;
   font-size: 1.06rem;

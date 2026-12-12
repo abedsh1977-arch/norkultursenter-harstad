@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — 7-LANGUAGE DICTIONARY (v10)
+   NOR KULTURSENTER HARSTAD — 7-LANGUAGE DICTIONARY & 30 REMINDERS (v10.2)
    Languages: nb (Norsk), en (English), ar (العربية), ur (اردو),
               so (Soomaali), tr (Türkçe), ku (Kurdî)
    ========================================================================== */
@@ -183,7 +183,8 @@ window.NKS_I18N = {
     "btnImportExcel": "Importer Excel/CSV",
     "under15ReportBtn": "Rapport: Registrert før 15 år (bekreftelse)",
     "allMembersBtn": "Vis alle medlemmer",
-    "searchMembersPh": "Søk med fornavn, etternavn, fødselsnummer, telefon eller adresse..."
+    "searchMembersPh": "Søk med fornavn, etternavn, fødselsnummer, telefon eller adresse...",
+    "admTabDhikr": "Dhikr & Påminnelser"
   },
   "en": {
     "dir": "ltr",
@@ -364,7 +365,8 @@ window.NKS_I18N = {
     "btnImportExcel": "Import Excel/CSV",
     "under15ReportBtn": "Report: Registered Before Age 15 (Confirmation)",
     "allMembersBtn": "Show All Members",
-    "searchMembersPh": "Search by first/last name, National ID, phone, or address..."
+    "searchMembersPh": "Search by first/last name, National ID, phone, or address...",
+    "admTabDhikr": "Dhikr & Reminders"
   },
   "ar": {
     "dir": "rtl",
@@ -545,7 +547,8 @@ window.NKS_I18N = {
     "btnImportExcel": "استيراد من Excel/CSV",
     "under15ReportBtn": "تقرير المسجلين قبل سن 15 (لتأكيد العضوية)",
     "allMembersBtn": "عرض جميع الأعضاء",
-    "searchMembersPh": "بحث بالاسم الأول أو الأخير أو الرقم الوطني أو الهاتف أو العنوان..."
+    "searchMembersPh": "بحث بالاسم الأول أو الأخير أو الرقم الوطني أو الهاتف أو العنوان...",
+    "admTabDhikr": "الأذكار والتذكيرات"
   },
   "ur": {
     "dir": "rtl",
@@ -726,7 +729,8 @@ window.NKS_I18N = {
     "btnImportExcel": "Excel/CSV امپورٹ",
     "under15ReportBtn": "رپورٹ: 15 سال سے قبل رجسٹرڈ ارکان",
     "allMembersBtn": "تمام ارکان دکھائیں",
-    "searchMembersPh": "نام، شناختی نمبر، فون یا پتہ تلاش کریں..."
+    "searchMembersPh": "نام، شناختی نمبر، فون یا پتہ تلاش کریں...",
+    "admTabDhikr": "اذکار اور یاد دہانیاں"
   },
   "so": {
     "dir": "ltr",
@@ -907,7 +911,8 @@ window.NKS_I18N = {
     "btnImportExcel": "Soo geli Excel/CSV",
     "under15ReportBtn": "Warbixin: La diiwaangeliyay 15 sano ka hor",
     "allMembersBtn": "Muuji dhammaan xubnaha",
-    "searchMembersPh": "Raadi magac, aqoonsi, telefoon ama ciwaan..."
+    "searchMembersPh": "Raadi magac, aqoonsi, telefoon ama ciwaan...",
+    "admTabDhikr": "Dikri & Xasuusin"
   },
   "tr": {
     "dir": "ltr",
@@ -1088,7 +1093,8 @@ window.NKS_I18N = {
     "btnImportExcel": "Excel/CSV İçe Aktar",
     "under15ReportBtn": "Rapor: 15 Yaşından Önce Kayıtlı Üyeler",
     "allMembersBtn": "Tüm Üyeleri Göster",
-    "searchMembersPh": "Ad, soyad, kimlik no, telefon veya adres ile ara..."
+    "searchMembersPh": "Ad, soyad, kimlik no, telefon veya adres ile ara...",
+    "admTabDhikr": "Zikir & Hatırlatmalar"
   },
   "ku": {
     "dir": "ltr",
@@ -1269,7 +1275,8 @@ window.NKS_I18N = {
     "btnImportExcel": "Excel/CSV Bîne",
     "under15ReportBtn": "Rapor: Endamên berî 15 salî tomarkirî",
     "allMembersBtn": "Hemû endaman nîşan bide",
-    "searchMembersPh": "Bi nav, nasname, telefon an navnîşanê bigere..."
+    "searchMembersPh": "Bi nav, nasname, telefon an navnîşanê bigere...",
+    "admTabDhikr": "Zikir & Bîranîn"
   }
 };
 
@@ -1287,31 +1294,31 @@ window.NKS_WISDOM_ITEMS = [
   {
     "arabic": "﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾",
     "ref": {
-      "nb": "Koranen – Sura Ar-Ra'd (13:28)",
-      "en": "Quran – Surah Ar-Ra'd (13:28)",
+      "nb": "Koranen – Ar-Ra'd (13:28)",
+      "en": "Quran – Ar-Ra'd (13:28)",
       "ar": "سورة الرعد – الآية 28",
       "ur": "سورۃ الرعد – آیت 28",
-      "so": "Suuradda Ar-Racd – Aayadda 28",
-      "tr": "Ra'd Suresi – 28. Ayet",
-      "ku": "Sûreya Red – Ayeta 28"
+      "so": "Suuradda Ar-Racd (13:28)",
+      "tr": "Ra'd Suresi (13:28)",
+      "ku": "Sûreya Red (13:28)"
     },
     "season": {
-      "nb": "Daglig dhikr & ro",
-      "en": "Daily Dhikr & Peace",
-      "ar": "ذكر وطمأنينة",
-      "ur": "روزانہ ذکر",
-      "so": "Dikri & Xasilooni",
-      "tr": "Günlük Zikir",
-      "ku": "Zikir û Aramiya Dilî"
+      "nb": "Ro & dhikr",
+      "en": "Peace & Dhikr",
+      "ar": "طمأنينة وذكر",
+      "ur": "ذکر اور اطمینان",
+      "so": "Xasilooni & Dikri",
+      "tr": "Huzur & Zikir",
+      "ku": "Aramî & Zikir"
     },
     "text": {
-      "nb": "«Sannelig, ved å minnes Allah finner hjertene ro.» Sett av noen rolige minutter etter hver bønn til takknemlighet og bønn for familien og fellesskapet.",
-      "en": "“Verily, in the remembrance of Allah do hearts find rest.” Take a few calm moments after each prayer for gratitude and dua for family and community.",
-      "ar": "«ألا بذكر الله تطمئن القلوب» — خصّص دقائق هادئة بعد كل صلاة للاستغفار والدعاء لأهلك ولمجتمعك بالخير والبركة.",
-      "ur": "بے شک اللہ کے ذکر ہی سے دلوں کو اطمینان نصیب ہوتا ہے۔ ہر نماز کے بعد چند لمحے ذکر اور دعا کے لیے نکالیں۔",
-      "so": "Xuska Eebbe ayay quluubtu ku xasishaa. Qaado daqiiqado xasilloon salaad kasta ka dib si aad u ducaysato.",
-      "tr": "“Kalpler ancak Allah’ı anmakla huzur bulur.” Her namazdan sonra şükür ve dua için sakin birkaç dakika ayırın.",
-      "ku": "“Dil tenê bi bîranîna Xwedê aram dibin.” Piştî her nimêjê çend deqîqeyan ji bo zikir û duayê veqetînin."
+      "nb": "«Sannelig, ved å minnes Allah finner hjertene ro.» Sett av noen stille minutter etter hver bønn til dhikr og takknemlighet.",
+      "en": "“Verily, in the remembrance of Allah do hearts find rest.” Pause for a few calm moments after each prayer for gratitude and dhikr.",
+      "ar": "خصّص دقائق هادئة بعد كل صلاة للاستغفار وذكر الله، ففي ذكره طمأنينة القلب وسكينة النفس.",
+      "ur": "بے شک اللہ کے ذکر سے دلوں کو سکون ملتا ہے۔ ہر نماز کے بعد چند لمحے ذکر اور شکر کے لیے نکالیں۔",
+      "so": "Xuska Eebbe ayay quluubtu ku xasishaa. Qaado daqiiqado deggan salaad kasta ka dib.",
+      "tr": "“Kalpler ancak Allah’ı anmakla huzur bulur.” Her namazdan sonra şükür ve zikir için sakin dakikalar ayırın.",
+      "ku": "“Dil tenê bi bîranîna Xwedê aram dibin.” Piştî her nimêjê çend deqîqeyan ji bo zikir veqetînin."
     }
   },
   {
@@ -1326,22 +1333,22 @@ window.NKS_WISDOM_ITEMS = [
       "ku": "Sehîhê Buxarî (5027)"
     },
     "season": {
-      "nb": "Koranskolen & kunnskap",
-      "en": "Quran School & Learning",
-      "ar": "فضل تعلم القرآن",
+      "nb": "Koranen & kunnskap",
+      "en": "Quran & Learning",
+      "ar": "فضل القرآن",
       "ur": "قرآن کی تعلیم",
       "so": "Barashada Quraanka",
       "tr": "Kur'an Eğitimi",
       "ku": "Fêrbûna Quranê"
     },
     "text": {
-      "nb": "«De beste blant dere er de som lærer Koranen og underviser i den.» Oppmuntre barna til jevnlig deltakelse i Koranskolen og les en kort side sammen hjemme.",
-      "en": "“The best among you are those who learn the Quran and teach it.” Encourage children to attend Quran School regularly and recite together at home.",
-      "ar": "شجّع أبناءك على الانتظام في مدرسة القرآن الكريم، واجعلوا في البيت ورداً يومياً قصيراً يجمع العائلة على كلام الله.",
-      "ur": "تم میں سے بہترین وہ ہے جو قرآن سیکھے اور سکھائے۔ بچوں کو قرآن اسکول میں باقاعدگی سے شرکت کی ترغیب دیں۔",
-      "so": "Kuwii idiinku kheyrka badan waa kuwa barta Quraanka oo bara. Ku dhiirrigeli carruurta Dugsiga Quraanka.",
-      "tr": "“Sizin en hayırlınız Kur’an’ı öğrenen ve öğretendir.” Çocuklarımızı Kur'an Okuluna düzenli katılmaya teşvik edelim.",
-      "ku": "“Yê herî baş di nav we de ew e ku Quranê fêr dibe û fêr dike.” Zarokan ji bo Dibistana Quranê teşwîq bikin."
+      "nb": "«De beste blant dere er de som lærer Koranen og underviser i den.» Les noen vers sammen med familien hver dag.",
+      "en": "“The best among you are those who learn the Quran and teach it.” Recite a few verses together with family daily.",
+      "ar": "اجعل لبيتك ورداً يومياً ولو يسيراً من كتاب الله، وشجّع أبناءك على حُبّ القرآن وتلاوته.",
+      "ur": "تم میں سے بہترین وہ ہے جو قرآن سیکھے اور سکھائے۔ گھر میں روزانہ تلاوتِ قرآن کا معمول بنائیں۔",
+      "so": "Kuwii idiinku kheyrka badan waa kuwa barta Quraanka oo bara. Maalin walba aayado la akhri qoyskaaga.",
+      "tr": "“Sizin en hayırlınız Kur’an’ı öğrenen ve öğretendir.” Ailenizle her gün birkaç ayet okuyun.",
+      "ku": "“Yê herî baş ew e ku Quranê fêr dibe û fêr dike.” Her roj çend ayetan bi malbata xwe re bixwînin."
     }
   },
   {
@@ -1356,22 +1363,832 @@ window.NKS_WISDOM_ITEMS = [
       "ku": "Buxarî & Muslim"
     },
     "season": {
-      "nb": "Minner om gode vaner & fredag",
-      "en": "Virtuous Seasons & Friday",
-      "ar": "مواسم الطاعات والجمعة",
-      "ur": "نیک اعمال اور جمعہ",
-      "so": "Xilliyada Cibaadada & Jimcaha",
-      "tr": "İbadet Mevsimleri & Cuma",
-      "ku": "Demsalên Îbadetê & Înî"
+      "nb": "Gode vaner",
+      "en": "Consistency",
+      "ar": "المداومة على الخير",
+      "ur": "نیک اعمال میں استقامت",
+      "so": "Joogteynta Kheyrka",
+      "tr": "İstikrarlı İbadet",
+      "ku": "Berdewamiya Qenciyê"
     },
     "text": {
-      "nb": "«De mest elskede gjerningene hos Allah er de mest vedvarende, selv om de er små.» Husk sura Al-Kahf på fredag, salawat på Profeten ﷺ og vennlighet mot naboer.",
-      "en": "“The most beloved deeds to Allah are those done consistently, even if small.” Remember Surah Al-Kahf on Friday, sending blessings upon the Prophet ﷺ, and kindness to neighbors.",
-      "ar": "لا تنسَ قراءة سورة الكهف يوم الجمعة، والإكثار من الصلاة على النبي ﷺ، وصيام الإثنين والخميس والأيام البيض متى تيسّر.",
-      "ur": "اللہ کے نزدیک سب سے محبوب عمل وہ ہے جو مستقل کیا جائے چاہے تھوڑا ہی ہو۔ جمعہ کے دن سورۃ الکہف اور درود شریف کا اہتمام کریں۔",
-      "so": "Camalka Eebbe ugu jecel yahay waa kan joogtada ah xitaa haddii uu yar yahay. Xasuuso Suuradda Al-Kahf maalinta Jimcaha.",
-      "tr": "“Allah’a en sevimli amel, az da olsa devamlı olandır.” Cuma günü Kehf Suresini okumayı ve komşularımıza iyiliği unutmayalım.",
-      "ku": "“Karê herî hezkirî li cem Xwedê ew e ku berdewam be, her çend kêm be jî.” Roja Înê Sûreya Kehfê ji bîr nekin."
+      "nb": "«De mest elskede gjerningene hos Allah er de mest vedvarende, selv om de er små.» Hold fast ved en fast daglig god vane.",
+      "en": "“The most beloved deeds to Allah are those done consistently, even if small.” Keep one steady daily act of goodness.",
+      "ar": "القليل الدائم خير من الكثير المنقطع؛ حافظ على وردٍ ثابت من الذكر أو الصدقة أو صلة الرحم.",
+      "ur": "اللہ کے نزدیک سب سے محبوب عمل وہ ہے جو مستقل ہو چاہے تھوڑا ہی ہو۔ روزانہ کوئی نیک معمول قائم رکھیں۔",
+      "so": "Camalka Eebbe ugu jecel yahay waa kan joogtada ah xitaa haddii uu yar yahay.",
+      "tr": "“Allah’a en sevimli amel, az da olsa devamlı olandır.” Her gün küçük ama düzenli bir iyilik sürdürün.",
+      "ku": "“Karê herî hezkirî li cem Xwedê ew e ku berdewam be, her çend kêm be jî.”"
+    }
+  },
+  {
+    "arabic": "« سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ »",
+    "ref": {
+      "nb": "Sahih al-Bukhari (6406)",
+      "en": "Sahih al-Bukhari (6406)",
+      "ar": "رواه البخاري (6406)",
+      "ur": "صحیح بخاری (6406)",
+      "so": "Saxiix al-Bukhaari (6406)",
+      "tr": "Sahih-i Buhârî (6406)",
+      "ku": "Sehîhê Buxarî (6406)"
+    },
+    "season": {
+      "nb": "Daglig tasbih",
+      "en": "Daily Tasbih",
+      "ar": "كلمات خفيفات",
+      "ur": "روزانہ تسبیح",
+      "so": "Tasbiix Maalinle",
+      "tr": "Günlük Tesbih",
+      "ku": "Tesbîha Rojane"
+    },
+    "text": {
+      "nb": "«To ord som er lette på tungen, tunge på vektskålen og elsket av Den Nåderike: SubhanAllahi wa bihamdihi, SubhanAllahil-Azim.»",
+      "en": "“Two phrases light on the tongue, heavy on the scale, beloved to the Most Merciful: SubhanAllahi wa bihamdihi, SubhanAllahil-Azim.”",
+      "ar": "كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن؛ أكثر منهما في يومك.",
+      "ur": "دو کلمات زبان پر ہلکے، میزان میں بھاری اور رحمٰن کو محبوب ہیں: سبحان اللہ وبحمدہ، سبحان اللہ العظیم۔",
+      "so": "Laba eray oo carrabka u fudud, miisaanka ku culus, Eebbana jecel yahay: Subxaanallaahi wa bixamdihi.",
+      "tr": "Dilde hafif, mizanda ağır, Rahmân’a sevgili iki kelime: Sübhânallâhi ve bi-hamdihî, Sübhânallâhil-azîm.",
+      "ku": "Du gotinên li ser ziman sivik û li mêzînê giran: SubhanAllahi we bihemdihî, SubhanAllahil-Ezîm."
+    }
+  },
+  {
+    "arabic": "﴿ وَلْيَعْفُوا وَلْيَصْفَحُوا ۗ أَلَا تُحِبُّونَ أَن يَغْفِرَ اللَّهُ لَكُمْ ﴾",
+    "ref": {
+      "nb": "Koranen – An-Nur (24:22)",
+      "en": "Quran – An-Nur (24:22)",
+      "ar": "سورة النور – الآية 22",
+      "ur": "سورۃ النور – آیت 22",
+      "so": "Suuradda An-Nuur (24:22)",
+      "tr": "Nûr Suresi (24:22)",
+      "ku": "Sûreya Nûr (24:22)"
+    },
+    "season": {
+      "nb": "Tilgivelse & fred",
+      "en": "Forgiveness & Peace",
+      "ar": "التسامح وصفاء القلوب",
+      "ur": "درگزر اور معافی",
+      "so": "Cafis & Saamax",
+      "tr": "Affetme & Hoşgörü",
+      "ku": "Efûkirin & Aştî"
+    },
+    "text": {
+      "nb": "«La dem tilgi og bære over. Ønsker dere ikke at Allah skal tilgi dere?» Rens hjertet for nag og møt andre med vennlighet.",
+      "en": "“Let them pardon and overlook. Would you not love for Allah to forgive you?” Keep your heart clean and forgive generously.",
+      "ar": "طهّر قلبك، واعفُ واصفح؛ فالعفو باب لمغفرة الله وطمأنينة النفس وصفاء المجتمع.",
+      "ur": "معاف کرو اور درگزر کرو؛ کیا تم یہ نہیں چاہتے کہ اللہ تمہیں بخش دے؟ دل کو کینے سے پاک رکھیں۔",
+      "so": "Ha cafiyeen oo ha saamaxeen; miyaadan jeclayn in Eebbe idiin dembi dhaafo?",
+      "tr": "“Affetsinler, hoşgörsünler. Allah’ın sizi bağışlamasını arzu etmez misiniz?” Gönlümüzü kin ve kırgınlıktan arındıralım.",
+      "ku": "“Bila efû bikin û biborînin. Ma hûn naxwazin Xwedê we bibaxşîne?” Dilê xwe paqij bihêlin."
+    }
+  },
+  {
+    "arabic": "﴿ فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾",
+    "ref": {
+      "nb": "Koranen – Ash-Sharh (94:5–6)",
+      "en": "Quran – Ash-Sharh (94:5–6)",
+      "ar": "سورة الشرح – الآيتان 5–6",
+      "ur": "سورۃ الم نشرح – 5–6",
+      "so": "Suuradda Ash-Sharx (94:5–6)",
+      "tr": "İnşirah Suresi (94:5–6)",
+      "ku": "Sûreya Şerh (94:5–6)"
+    },
+    "season": {
+      "nb": "Håp & tillit",
+      "en": "Hope & Trust",
+      "ar": "الأمل والفرج",
+      "ur": "امید اور توکل",
+      "so": "Rajo & Kalsooni",
+      "tr": "Umut & Tevekkül",
+      "ku": "Hêvî & Tewekkul"
+    },
+    "text": {
+      "nb": "«Sannelig, med vanskeligheten følger lettelse.» Ha tillit til Allah i utfordrende tider — etter mørket kommer alltid lys.",
+      "en": "“Indeed, with hardship comes ease.” Trust in Allah during difficult moments; relief is always closer than we think.",
+      "ar": "مهما اشتدّت الصعاب فإن الفرج قريب؛ أحسن الظن بالله وثق بأن مع كل عسر يسرين.",
+      "ur": "بے شک مشکل کے ساتھ آسانی ہے۔ کٹھن وقت میں اللہ پر کامل بھروسہ رکھیں۔",
+      "so": "Hubaal culeyska waxaa la socda fudayd. Ku kalsoonow Eebbe xilliyada adag.",
+      "tr": "“Şüphesiz zorlukla beraber bir kolaylık vardır.” Zor zamanlarda Allah’a güvenin; her gecenin bir sabahı vardır.",
+      "ku": "“Bi rastî ligel zehmetiyê hêsanî heye.” Di demên teng de baweriya xwe bi Xwedê bînin."
+    }
+  },
+  {
+    "arabic": "« أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ »",
+    "ref": {
+      "nb": "Sahih Muslim (2702)",
+      "en": "Sahih Muslim (2702)",
+      "ar": "رواه مسلم (2702)",
+      "ur": "صحیح مسلم (2702)",
+      "so": "Saxiix Muslim (2702)",
+      "tr": "Sahih-i Müslim (2702)",
+      "ku": "Sehîhê Muslim (2702)"
+    },
+    "season": {
+      "nb": "Istighfar",
+      "en": "Seeking Forgiveness",
+      "ar": "الاستغفار",
+      "ur": "استغفار",
+      "so": "Istiqfaar",
+      "tr": "İstiğfar",
+      "ku": "Îstîxfar"
+    },
+    "text": {
+      "nb": "«Jeg ber Allah Den Allmektige om tilgivelse og vender meg til Ham i anger.» Istighfar åpner dører til ro, velsignelse og styrke.",
+      "en": "“I seek forgiveness from Allah the Almighty and repent to Him.” Regular istighfar brings peace, mercy, and barakah.",
+      "ar": "أكثر من الاستغفار في صباحك ومسائك، فهو سبب لنزول الرحمة وتفريج الهموم والبركة في الرزق.",
+      "ur": "صبح و شام کثرت سے استغفار کریں؛ یہ رحمت، برکت اور دل کے سکون کا ذریعہ ہے۔",
+      "so": "Badi istiqfaarta subax iyo galab; waxay furtaa albaabada naxariista iyo barakada.",
+      "tr": "Sabah akşam istiğfarı dilimizden düşürmeyelim; bağışlanma dilemek rahmet ve bereket kapılarını açar.",
+      "ku": "Sibeh û êvarê îstîxfarê pir bikin; ew deriyên rehmet û bereketê vedike."
+    }
+  },
+  {
+    "arabic": "« اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ »",
+    "ref": {
+      "nb": "Sahih Muslim (384)",
+      "en": "Sahih Muslim (384)",
+      "ar": "رواه مسلم (384)",
+      "ur": "صحیح مسلم (384)",
+      "so": "Saxiix Muslim (384)",
+      "tr": "Sahih-i Müslim (384)",
+      "ku": "Sehîhê Muslim (384)"
+    },
+    "season": {
+      "nb": "Salawat & fredag",
+      "en": "Blessings & Friday",
+      "ar": "الصلاة على النبي ﷺ",
+      "ur": "درود شریف",
+      "so": "Salliga Nebiga ﷺ",
+      "tr": "Salavat-ı Şerife",
+      "ku": "Selewat li ser Pêxember ﷺ"
+    },
+    "text": {
+      "nb": "«Den som sender én velsignelse over meg, vil Allah velsigne ti ganger.» Send salawat på Profeten ﷺ hver dag, særlig på fredager.",
+      "en": "“Whoever sends one blessing upon me, Allah sends ten blessings upon them.” Send salawat upon the Prophet ﷺ daily, especially on Fridays.",
+      "ar": "من صلّى على النبي ﷺ صلاةً صلّى الله عليه بها عشراً؛ أكثر من الصلاة والسلام عليه خاصةً يوم الجمعة.",
+      "ur": "جو شخص مجھ پر ایک مرتبہ درود بھیجتا ہے اللہ اس پر دس رحمتیں نازل فرماتا ہے۔ خاص طور پر جمعہ کے دن کثرت سے درود پڑھیں۔",
+      "so": "Qofkii mar igu salliya Eebbe toban jeer ayuu u naxariistaa. Badi salliga Nebiga ﷺ gaar ahaan Jimcaha.",
+      "tr": "“Bana bir salât getirene Allah on rahmet eder.” Özellikle Cuma günleri Efendimiz’e ﷺ bolca salavat getirelim.",
+      "ku": "“Yê carekê selewatê bîne ser min, Xwedê deh caran rehmetê lê dike.” Bi taybetî roja Înê selewatan pir bînin."
+    }
+  },
+  {
+    "arabic": "﴿ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ﴾",
+    "ref": {
+      "nb": "Koranen – Ibrahim (14:7)",
+      "en": "Quran – Ibrahim (14:7)",
+      "ar": "سورة إبراهيم – الآية 7",
+      "ur": "سورۃ ابراہیم – آیت 7",
+      "so": "Suuradda Ibraahiim (14:7)",
+      "tr": "İbrahim Suresi (14:7)",
+      "ku": "Sûreya Îbrahîm (14:7)"
+    },
+    "season": {
+      "nb": "Takknemlighet",
+      "en": "Gratitude",
+      "ar": "شكر النعم",
+      "ur": "شکر گزاری",
+      "so": "Mahadnaq",
+      "tr": "Şükür",
+      "ku": "Şukirkirin"
+    },
+    "text": {
+      "nb": "«Hvis dere er takknemlige, vil Jeg sannelig gi dere mer.» Si Alhamdulillah for helse, familie, trygghet og tro.",
+      "en": "“If you are grateful, I will surely increase you in favor.” Say Alhamdulillah for health, family, peace, and faith.",
+      "ar": "بالشكر تدوم النعم وتزداد؛ تذكّر نعم الله عليك اليوم في صحتك وأهلك وأمنك وقل: الحمد لله.",
+      "ur": "اگر تم شکر ادا کرو گے تو میں تمہیں ضرور اور زیادہ دوں گا۔ صحت، خاندان اور ایمان پر الحمدللہ کہیں۔",
+      "so": "Haddaad mahadnaqdaan waan idiin kordhin doonaa. Dheh Alxamdulillaah nimcooyinka caafimaadka iyo qoyska.",
+      "tr": "“Eğer şükrederseniz, elbette size nimetimi artırırım.” Sağlık, aile ve huzur için her gün Elhamdülillah diyelim.",
+      "ku": "“Heke hûn şukir bikin, ez ê bêguman ji we re zêde bikim.” Ji bo tenduristî û malbatê Elhemdu lîllah bêjin."
+    }
+  },
+  {
+    "arabic": "« تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ »",
+    "ref": {
+      "nb": "Jami' at-Tirmidhi (1956)",
+      "en": "Jami' at-Tirmidhi (1956)",
+      "ar": "رواه الترمذي (1956)",
+      "ur": "جامع ترمذی (1956)",
+      "so": "Tirmidi (1956)",
+      "tr": "Tirmizî (1956)",
+      "ku": "Tirmizî (1956)"
+    },
+    "season": {
+      "nb": "God oppførsel",
+      "en": "Good Character",
+      "ar": "حسن الخلق",
+      "ur": "حسنِ اخلاق",
+      "so": "Akhlaaq Wanaagsan",
+      "tr": "Güzel Ahlak",
+      "ku": "Exlaqê Baş"
+    },
+    "text": {
+      "nb": "«Ditt smil til din bror eller søster er en veldedighet (sadaqah).» Et varmt smil og vennlige ord sprer glede i hele lokalsamfunnet.",
+      "en": "“Your smile to your brother is an act of charity.” A warm smile and kind words brighten everyone's day.",
+      "ar": "الابتسامة الصادقة والكلمة الطيبة صدقة لا تكلّف شيئاً، لكنها تترك أثراً جميلاً في القلوب.",
+      "ur": "اپنے بھائی کے سامنے مسکرانا بھی صدقہ ہے۔ مسکراہٹ اور میٹھے بول سے معاشرے میں محبت پھیلائیں۔",
+      "so": "Dhoolla-caddaynta aad u dhoolla-caddayso walaalkaa waa sadaqo.",
+      "tr": "“Kardeşinin yüzüne tebessüm etmen senin için bir sadakadır.” Güler yüz ve tatlı dil gönülleri birleştirir.",
+      "ku": "“Kenîna te li rûyê birayê te ji bo te sedeqe ye.” Bi rûkenî û gotinên xweş dilan xweş bikin."
+    }
+  },
+  {
+    "arabic": "« اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ »",
+    "ref": {
+      "nb": "Sunan Abi Dawud (1522)",
+      "en": "Sunan Abi Dawud (1522)",
+      "ar": "رواه أبو داود (1522)",
+      "ur": "سنن ابی داؤد (1522)",
+      "so": "Abuu Daa'uud (1522)",
+      "tr": "Ebû Dâvûd (1522)",
+      "ku": "Ebû Dawûd (1522)"
+    },
+    "season": {
+      "nb": "Bønn etter salat",
+      "en": "After Prayer Dua",
+      "ar": "دعاء بعد الصلاة",
+      "ur": "نماز کے بعد دعا",
+      "so": "Ducada Salaadda ka dib",
+      "tr": "Namaz Sonrası Dua",
+      "ku": "Duaya Piştî Nimêjê"
+    },
+    "text": {
+      "nb": "«O Allah, hjelp meg til å minnes Deg, takke Deg og tilbe Deg på beste måte.» En vakker bønn Profeten ﷺ rådet oss å lese etter bønn.",
+      "en": "“O Allah, help me remember You, thank You, and worship You in the best manner.” A treasured prophetic supplication.",
+      "ar": "وصية نبوية عظيمة لا تتركها دُبر كل صلاة: اللهم أعنّي على ذكرك وشكرك وحسن عبادتك.",
+      "ur": "نبی کریم ﷺ کی پیاری وصیت: ہر نماز کے بعد اللہ سے اس کے ذکر، شکر اور بہترین عبادت کی توفیق مانگیں۔",
+      "so": "Allow iigu kaalmee xuskaaga, mahadnaqaaga iyo wanaajinta cibaadadaada.",
+      "tr": "“Allah’ım! Seni zikretmek, sana şükretmek ve sana güzelce kulluk etmek için bana yardım et.”",
+      "ku": "“Ya Rebbî! Ji bo zikir, şukir û îbadeta herî baş alîkariya min bike.”"
+    }
+  },
+  {
+    "arabic": "﴿ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ ﴾",
+    "ref": {
+      "nb": "Koranen – Al-Baqarah (2:201)",
+      "en": "Quran – Al-Baqarah (2:201)",
+      "ar": "سورة البقرة – الآية 201",
+      "ur": "سورۃ البقرۃ – آیت 201",
+      "so": "Suuradda Al-Baqarah (2:201)",
+      "tr": "Bakara Suresi (2:201)",
+      "ku": "Sûreya Beqere (2:201)"
+    },
+    "season": {
+      "nb": "Omfattende dua",
+      "en": "Comprehensive Dua",
+      "ar": "جوامع الدعاء",
+      "ur": "جامع دعا",
+      "so": "Duco Kooban oo Weyn",
+      "tr": "Kapsamlı Dua",
+      "ku": "Duaya Giştî"
+    },
+    "text": {
+      "nb": "«Vår Herre, gi oss godt i denne verden og godt i det hinsidige, og vern oss mot Ildens straff.» Den hyppigste bønnen til Profeten ﷺ.",
+      "en": "“Our Lord, grant us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.”",
+      "ar": "من أكثر أدعية النبي ﷺ؛ دعاء جامع لخيري الدنيا والآخرة في كلمات قليلة مباركة.",
+      "ur": "نبی کریم ﷺ کی سب سے زیادہ پڑھی جانے والی جامع دعا جو دنیا اور آخرت دونوں کی بھلائی پر مشتمل ہے۔",
+      "so": "Rabbiyow adduunyada wanaag nagu sii, aakhirana wanaag nagu sii, cadaabka naartana naga badbaadi.",
+      "tr": "“Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.”",
+      "ku": "“Rebbê me! Li dinyayê jî qencî bide me, li axretê jî qencî bide me û me ji ezabê agir biparêze.”"
+    }
+  },
+  {
+    "arabic": "« لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ »",
+    "ref": {
+      "nb": "Sahih al-Bukhari (4205)",
+      "en": "Sahih al-Bukhari (4205)",
+      "ar": "رواه البخاري (4205)",
+      "ur": "صحیح بخاری (4205)",
+      "so": "Saxiix al-Bukhaari (4205)",
+      "tr": "Sahih-i Buhârî (4205)",
+      "ku": "Sehîhê Buxarî (4205)"
+    },
+    "season": {
+      "nb": "Skatt fra Paradiset",
+      "en": "Treasure of Paradise",
+      "ar": "كنز من كنوز الجنة",
+      "ur": "جنت کا خزانہ",
+      "so": "Khasnadaha Jannada",
+      "tr": "Cennet Hazinesi",
+      "ku": "Gencîneya Bihiştê"
+    },
+    "text": {
+      "nb": "«Det finnes ingen makt eller styrke uten ved Allah.» Et skattkammer fra Paradiset når oppgavene føles tunge.",
+      "en": "“There is no power nor strength except through Allah.” A treasure from the treasures of Paradise.",
+      "ar": "كنز من كنوز الجنة؛ استعن بها عند كل أمرٍ صعب، فالحول والقوة كلها بيد الله وحده.",
+      "ur": "جنت کے خزانوں میں سے ایک خزانہ؛ جب کوئی کام مشکل لگے تو کثرت سے لاحول ولا قوۃ الا باللہ پڑھیں۔",
+      "so": "Awood iyo xeelad midna ma jirto Eebbe mooyee — waa khasnad ka mid ah khasnada Jannada.",
+      "tr": "“Güç ve kuvvet yalnızca Allah’tandır.” Cennet hazinelerinden biri olan bu zikri zor anlarda bolca söyleyelim.",
+      "ku": "“Tu hêz û quwet nîne ji bilî Xwedê.” Ew gencîneyek ji gencîneyên Bihiştê ye."
+    }
+  },
+  {
+    "arabic": "« مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ »",
+    "ref": {
+      "nb": "Sahih Muslim (2588)",
+      "en": "Sahih Muslim (2588)",
+      "ar": "رواه مسلم (2588)",
+      "ur": "صحیح مسلم (2588)",
+      "so": "Saxiix Muslim (2588)",
+      "tr": "Sahih-i Müslim (2588)",
+      "ku": "Sehîhê Muslim (2588)"
+    },
+    "season": {
+      "nb": "Gavmildhet",
+      "en": "Charity & Barakah",
+      "ar": "بركة الصدقة",
+      "ur": "صدقہ کی برکت",
+      "so": "Barakada Sadaqada",
+      "tr": "Sadakanın Bereketi",
+      "ku": "Bereketa Sedeqeyê"
+    },
+    "text": {
+      "nb": "«Veldedighet reduserer aldri rikdom.» Å dele med andre bringer velsignelse i hjemmet, hjertet og fellesskapet.",
+      "en": "“Charity never decreases wealth.” Giving generously brings barakah to your home, heart, and community.",
+      "ar": "الصدقة لا تُنقص المال بل تزيده بركةً وطهارة، وتدفع البلاء وتُدخل السرور على المحتاجين.",
+      "ur": "صدقہ کبھی مال کو کم نہیں کرتا بلکہ اس میں برکت اور دل میں سکون پیدا کرتا ہے۔",
+      "so": "Sadaqadu weligeed ma dhinto maalka, waxayse u kordhisaa barako.",
+      "tr": "“Sadaka malı asla eksiltmez.” Paylaşmak malımıza bereket, gönlümüze huzur katar.",
+      "ku": "“Sedeqe tu carî mal kêm nake.” Parvekirin bereketê tîne mal û civakê."
+    }
+  },
+  {
+    "arabic": "﴿ وَقُولُوا لِلنَّاسِ حُسْنًا ﴾",
+    "ref": {
+      "nb": "Koranen – Al-Baqarah (2:83)",
+      "en": "Quran – Al-Baqarah (2:83)",
+      "ar": "سورة البقرة – الآية 83",
+      "ur": "سورۃ البقرۃ – آیت 83",
+      "so": "Suuradda Al-Baqarah (2:83)",
+      "tr": "Bakara Suresi (2:83)",
+      "ku": "Sûreya Beqere (2:83)"
+    },
+    "season": {
+      "nb": "Vennlige ord",
+      "en": "Kind Speech",
+      "ar": "الكلمة الطيبة",
+      "ur": "اچھی بات کہنا",
+      "so": "Hadalka Wanaagsan",
+      "tr": "Güzel Söz",
+      "ku": "Gotina Xweş"
+    },
+    "text": {
+      "nb": "«Og tal vennlig til menneskene.» Velg ord som bygger broer, sprer respekt og bringer fred i hjem og samfunn.",
+      "en": "“And speak to people with kindness.” Choose words that build bridges, show respect, and spread peace.",
+      "ar": "تخيّر أطيب الكلمات في حديثك مع أهلك وجيرانك والناس جميعاً، فالكلمة الطيبة صدقة وتبني المحبة.",
+      "ur": "لوگوں سے بھلی بات کہو۔ ایسے الفاظ منتخب کریں جو دلوں کو جوڑیں اور احترام پیدا کریں۔",
+      "so": "Dadka kula hadal hadal wanaagsan oo xushmad iyo nabad leh.",
+      "tr": "“İnsanlara güzel söz söyleyin.” Gönüller arasında köprü kuran, saygılı ve nazik sözler seçelim.",
+      "ku": "“Bi mirovan re gotinên baş bibêjin.” Gotinên ku rêz û aştiyê belav dikin hilbijêrin."
+    }
+  },
+  {
+    "arabic": "« خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ »",
+    "ref": {
+      "nb": "Al-Mu'jam al-Awsat (Hasan)",
+      "en": "Al-Mu'jam al-Awsat (Hasan)",
+      "ar": "حديث حسن – رواه الطبراني",
+      "ur": "حدیث حسن – طبرانی",
+      "so": "Xadiis Xasan – Tabaraani",
+      "tr": "Hasen Hadis – Taberânî",
+      "ku": "Hedîsa Hesen – Teberanî"
+    },
+    "season": {
+      "nb": "Frivillighet & nytte",
+      "en": "Service to Others",
+      "ar": "نفع الناس والتطوع",
+      "ur": "خدمتِ خلق",
+      "so": "U Adeegidda Bulshada",
+      "tr": "İnsanlara Fayda",
+      "ku": "Xizmeta Mirovan"
+    },
+    "text": {
+      "nb": "«De beste menneskene er de som er mest til nytte for andre.» Frivillig innsats i moskeen og nabolaget har stor belønning.",
+      "en": "“The best of people are those most beneficial to others.” Volunteering for the mosque and neighbors carries great reward.",
+      "ar": "بادر إلى نفع الناس بما تستطيع من علم أو مساعدة أو عمل تطوعي في المركز والمجتمع، فذلك من أعظم القربات.",
+      "ur": "لوگوں میں سب سے بہترین وہ ہے جو دوسروں کو سب سے زیادہ فائدہ پہنچائے۔ رضاکارانہ خدمت بڑا اجر رکھتی ہے۔",
+      "so": "Dadka waxaa ugu khayr badan kan dadka ugu waxtarka badan.",
+      "tr": "“İnsanların en hayırlısı, insanlara en faydalı olandır.” Gönüllü hizmetler büyük ecir vesilesidir.",
+      "ku": "“Yê herî baş di nav mirovan de ew e ku herî zêde kêrî mirovan tê.”"
+    }
+  },
+  {
+    "arabic": "« رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي »",
+    "ref": {
+      "nb": "Koranen – Taha (20:25–26)",
+      "en": "Quran – Taha (20:25–26)",
+      "ar": "سورة طه – الآيتان 25–26",
+      "ur": "سورۃ طٰہٰ – 25–26",
+      "so": "Suuradda Daahaa (20:25–26)",
+      "tr": "Tâhâ Suresi (20:25–26)",
+      "ku": "Sûreya Taha (20:25–26)"
+    },
+    "season": {
+      "nb": "Studier & arbeid",
+      "en": "Study & Work Dua",
+      "ar": "دعاء التيسير",
+      "ur": "آسانی کی دعا",
+      "so": "Ducada Fududeynta",
+      "tr": "Kolaylık Duası",
+      "ku": "Duaya Hêsaniyê"
+    },
+    "text": {
+      "nb": "«Min Herre, gjør mitt bryst romslig og gjør min oppgave lett for meg.» En fin dua før eksamen, møter og dagens arbeid.",
+      "en": "“My Lord, expand for me my chest and ease for me my task.” A comforting dua before exams, work, or important meetings.",
+      "ar": "دعاء نبي الله موسى عليه السلام؛ ابدأ به يومك وعملك ومذاكرتك ليبارك الله لك وييسّر أمرك.",
+      "ur": "امتحان، کام یا کسی اہم ذمہ داری سے پہلے حضرت موسیٰ علیہ السلام کی یہ بابرکت دعا پڑھیں۔",
+      "so": "Rabbiyow laabtayda ii waasici, arrinkaygana ii fududee.",
+      "tr": "“Rabbim! Göğsüme genişlik ver, işimi kolaylaştır.” Sınav, iş ve önemli görüşmelerden önce okunacak güzel bir dua.",
+      "ku": "“Rebbê min! Sînga min fireh bike û karê min hêsan bike.”"
+    }
+  },
+  {
+    "arabic": "« أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ »",
+    "ref": {
+      "nb": "Sahih Muslim (2723)",
+      "en": "Sahih Muslim (2723)",
+      "ar": "أذكار الصباح – رواه مسلم",
+      "ur": "صبح کے اذکار – مسلم",
+      "so": "Adkaarta Subaxda – Muslim",
+      "tr": "Sabah Zikri – Müslim",
+      "ku": "Zikrên Sibehê – Muslim"
+    },
+    "season": {
+      "nb": "Morgen- & kveldsdhikr",
+      "en": "Morning & Evening",
+      "ar": "أذكار الصباح والمساء",
+      "ur": "صبح و شام کے اذکار",
+      "so": "Subax & Galab",
+      "tr": "Sabah & Akşam Zikri",
+      "ku": "Zikrên Sibeh & Êvarê"
+    },
+    "text": {
+      "nb": "«Vi har nådd morgenen og herredømmet tilhører Allah, og all lovprisning tilhører Allah.» Start og avslutt dagen i Allahs vern.",
+      "en": "“We have entered the morning and sovereignty belongs to Allah, and all praise is for Allah.” Begin and end each day under Allah's protection.",
+      "ar": "المحافظة على أذكار الصباح والمساء حصنٌ للمسلم وطمأنينة لقلبه وحفظٌ له بإذن الله طوال يومه.",
+      "ur": "صبح و شام کے اذکار مؤمن کے لیے روحانی حصار اور پورے دن کی حفاظت کا سبب ہیں۔",
+      "so": "Ilaalinta adkaarta subaxda iyo galabta waa dhufayska qofka Muslimka ah.",
+      "tr": "Sabah ve akşam zikirlerini korumak mümin için manevi bir kalkan ve gün boyu huzur kaynağıdır.",
+      "ku": "Parastina zikrên sibeh û êvarê keleha Misilman e û aramiya rojê dide."
+    }
+  },
+  {
+    "arabic": "« بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ »",
+    "ref": {
+      "nb": "Sunan Abi Dawud (5088)",
+      "en": "Sunan Abi Dawud (5088)",
+      "ar": "رواه أبو داود والترمذي",
+      "ur": "ابو داؤد و ترمذی",
+      "so": "Abuu Daa'uud & Tirmidi",
+      "tr": "Ebû Dâvûd & Tirmizî",
+      "ku": "Ebû Dawûd & Tirmizî"
+    },
+    "season": {
+      "nb": "Vern & trygghet",
+      "en": "Protection Dua",
+      "ar": "دعاء الحفظ",
+      "ur": "حفاظت کی دعا",
+      "so": "Ducada Ilaalinta",
+      "tr": "Korunma Duası",
+      "ku": "Duaya Parastinê"
+    },
+    "text": {
+      "nb": "«I Allahs navn, med hvis navn ingenting på jorden eller i himmelen kan skade, og Han er Den Allhørende, Den Allvitende.» Leses 3 ganger morgen og kveld.",
+      "en": "“In the name of Allah, with whose name nothing on earth or in heaven can harm.” Recite three times every morning and evening.",
+      "ar": "من قالها ثلاثاً صباحاً وثلاثاً مساءً لم يضره شيء بإذن الله؛ علّمها لأبنائك قبل الخروج من البيت.",
+      "ur": "جو شخص اسے صبح و شام تین تین مرتبہ پڑھے، اللہ کے حکم سے اسے کوئی چیز نقصان نہیں پہنچا سکتی۔",
+      "so": "Qofkii saddex jeer subax iyo galab akhriya waxba ma dhibaan idanka Eebbe.",
+      "tr": "Sabah ve akşam üçer defa okuyan kimseye Allah’ın izniyle hiçbir şey zarar vermez.",
+      "ku": "Yê sibeh û êvarê sê caran bixwîne, bi izna Xwedê tu tişt ziyanê nade wî."
+    }
+  },
+  {
+    "arabic": "﴿ وَبِالْوَالِدَيْنِ إِحْسَانًا ﴾",
+    "ref": {
+      "nb": "Koranen – Al-Isra (17:23)",
+      "en": "Quran – Al-Isra (17:23)",
+      "ar": "سورة الإسراء – الآية 23",
+      "ur": "سورۃ بنی اسرائیل – 23",
+      "so": "Suuradda Al-Israa (17:23)",
+      "tr": "İsrâ Suresi (17:23)",
+      "ku": "Sûreya Îsra (17:23)"
+    },
+    "season": {
+      "nb": "Familie & respekt",
+      "en": "Honoring Parents",
+      "ar": "برّ الوالدين",
+      "ur": "والدین سے حسنِ سلوک",
+      "so": "Baarrinimada Waalidka",
+      "tr": "Anne-Babaya İyilik",
+      "ku": "Rêza Dê û Bavan"
+    },
+    "text": {
+      "nb": "«Og vis godhet mot foreldrene.» Ring foreldrene dine i dag, vis takknemlighet og be for dem: Rabbi irhamhuma kama rabbayani saghira.",
+      "en": "“And be dutiful and good to parents.” Call your parents today, express gratitude, and pray for their mercy and wellbeing.",
+      "ar": "برّ الوالدين من أحب الأعمال إلى الله؛ تواصل مع والديك اليوم وأدخل السرور عليهما وادعُ لهما بالرحمة.",
+      "ur": "والدین سے حسنِ سلوک اللہ کو بے حد محبوب ہے۔ آج اپنے والدین سے محبت سے بات کریں اور ان کے لیے دعا کریں۔",
+      "so": "U sama-falidda waalidka waa camalka Eebbe ugu jecel yahay. La hadal waalidkaa maanta oo u ducee.",
+      "tr": "Anne ve babaya iyilik Allah katında en değerli amellerdendir. Bugün onları arayıp gönüllerini alalım ve dua edelim.",
+      "ku": "Qencîkirina li dê û bavan karekî herî pîroz e. Îro bi wan re biaxivin û ji wan re dua bikin."
+    }
+  },
+  {
+    "arabic": "« مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ جَارَهُ »",
+    "ref": {
+      "nb": "Sahih al-Bukhari (6018)",
+      "en": "Sahih al-Bukhari (6018)",
+      "ar": "متفق عليه",
+      "ur": "صحیح بخاری و مسلم",
+      "so": "Bukhaari & Muslim",
+      "tr": "Buhârî & Müslim",
+      "ku": "Buxarî & Muslim"
+    },
+    "season": {
+      "nb": "Godt naboskap",
+      "en": "Good Neighborliness",
+      "ar": "الإحسان إلى الجار",
+      "ur": "پڑوسیوں کا حق",
+      "so": "Deris-wanaagga",
+      "tr": "Komşuluk Hakkı",
+      "ku": "Mafê Cîrantiyê"
+    },
+    "text": {
+      "nb": "«Den som tror på Allah og den ytterste dag, skal vise ære og vennlighet mot sin nabo.» Godt naboskap er en kjerne i islamsk etikk.",
+      "en": "“Whoever believes in Allah and the Last Day should honor their neighbor.” Good neighborliness is central to Islamic character.",
+      "ar": "أكرم جارك بسلامٍ وابتسامةٍ وتعاونٍ وحسن معاملة، فالجار له حقٌ عظيم في الإسلام.",
+      "ur": "جو اللہ اور آخرت پر ایمان رکھتا ہے وہ اپنے پڑوسی کا اکرام کرے۔ اچھا پڑوسی بننا اسلام کی خوبصورت تعلیم ہے۔",
+      "so": "Qofkii Eebbe iyo maalinta aakhiro rumeeyay ha sharfo deriskiisa.",
+      "tr": "“Allah’a ve ahiret gününe iman eden komşusuna ikram etsin.” İyi komşuluk İslam ahlakının temelidir.",
+      "ku": "“Yê bawerî bi Xwedê û roja axretê tîne bila rêzê li cîranê xwe bigire.”"
+    }
+  },
+  {
+    "arabic": "« يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ »",
+    "ref": {
+      "nb": "Jami' at-Tirmidhi (2140)",
+      "en": "Jami' at-Tirmidhi (2140)",
+      "ar": "رواه الترمذي (2140)",
+      "ur": "جامع ترمذی (2140)",
+      "so": "Tirmidi (2140)",
+      "tr": "Tirmizî (2140)",
+      "ku": "Tirmizî (2140)"
+    },
+    "season": {
+      "nb": "Standhaftighet",
+      "en": "Steadfastness",
+      "ar": "الثبات على الحق",
+      "ur": "استقامت کی دعا",
+      "so": "Sugnaanta Diinta",
+      "tr": "İstikamet Duası",
+      "ku": "Duaya Sabitbûnê"
+    },
+    "text": {
+      "nb": "«O Du som vender hjertene, hold mitt hjerte standhaftig i Din tro.» Be alltid om veiledning og styrke i hjertet.",
+      "en": "“O Turner of hearts, keep my heart firm upon Your religion.” Always ask Allah for guidance and steadfastness.",
+      "ar": "من أكثر أدعية النبي ﷺ؛ اسأل الله دائماً الثبات على الإيمان والهداية والعمل الصالح.",
+      "ur": "اے دلوں کو پھیرنے والے! میرے دل کو اپنے دین پر ثابت قدم رکھ۔ ہمیشہ ہدایت اور استقامت کی دعا مانگیں۔",
+      "so": "Allow quluubta gediyaay, qalbigayga ku sug diintaada.",
+      "tr": "“Ey kalpleri halden hale çeviren Allah’ım! Kalbimi dinin üzere sabit kıl.”",
+      "ku": "“Ey Xwedayê ku dilan dizivirîne! Dilê min li ser dînê xwe sabit bike.”"
+    }
+  },
+  {
+    "arabic": "﴿ وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ ﴾",
+    "ref": {
+      "nb": "Koranen – Al-Ma'idah (5:2)",
+      "en": "Quran – Al-Ma'idah (5:2)",
+      "ar": "سورة المائدة – الآية 2",
+      "ur": "سورۃ المائدۃ – آیت 2",
+      "so": "Suuradda Al-Maa'idah (5:2)",
+      "tr": "Mâide Suresi (5:2)",
+      "ku": "Sûreya Maîde (5:2)"
+    },
+    "season": {
+      "nb": "Fellesskap & dugnad",
+      "en": "Teamwork & Unity",
+      "ar": "التعاون على البر",
+      "ur": "نیکی میں تعاون",
+      "so": "Iskaashiga Wanaagga",
+      "tr": "İyilikte Yardımlaşma",
+      "ku": "Hevkariya Qenciyê"
+    },
+    "text": {
+      "nb": "«Hjelp hverandre i godhet og gudsfrykt.» Sammen bygger vi et varmt, inkluderende og sterkt fellesskap i Harstad.",
+      "en": "“Cooperate with one another in righteousness and piety.” Together we build a warm and supportive community in Harstad.",
+      "ar": "بالتعاون الصادق وروح الفريق نبني مجتمعاً متماسكاً ومؤسسةً تخدم الجميع في هارستاد.",
+      "ur": "نیکی اور پرہیزگاری کے کاموں میں ایک دوسرے کی مدد کرو۔ مل جل کر مضبوط کمیونٹی تعمیر کریں۔",
+      "so": "Iska kaashada samafalka iyo Alle-ka-cabsiga si aan u dhisno bulsho midaysan.",
+      "tr": "“İyilik ve takva hususunda yardımlaşın.” Birlik ve dayanışma içinde güzel işler başaralım.",
+      "ku": "“Di qencî û teqwayê de alîkariya hev bikin.” Bi hev re civakeke xurt ava bikin."
+    }
+  },
+  {
+    "arabic": "« رَبِّ زِدْنِي عِلْمًا »",
+    "ref": {
+      "nb": "Koranen – Taha (20:114)",
+      "en": "Quran – Taha (20:114)",
+      "ar": "سورة طه – الآية 114",
+      "ur": "سورۃ طٰہٰ – آیت 114",
+      "so": "Suuradda Daahaa (20:114)",
+      "tr": "Tâhâ Suresi (20:114)",
+      "ku": "Sûreya Taha (20:114)"
+    },
+    "season": {
+      "nb": "Kunnskap & læring",
+      "en": "Seeking Knowledge",
+      "ar": "طلب العلم النافع",
+      "ur": "علم میں اضافہ",
+      "so": "Kordhinta Cilmiga",
+      "tr": "İlim Talebi",
+      "ku": "Lêgerîna Zanînê"
+    },
+    "text": {
+      "nb": "«Min Herre, øk meg i kunnskap.» Kunnskap som gagner mennesker er en livslang reise og en kilde til lys.",
+      "en": "“My Lord, increase me in knowledge.” Beneficial knowledge is a lifelong journey and a source of light.",
+      "ar": "اللهم انفعنا بما علّمتنا وعلّمنا ما ينفعنا وزدنا علماً؛ طلب العلم النافع عبادة ورفعة.",
+      "ur": "اے میرے رب! میرے علم میں اضافہ فرما۔ نفع بخش علم حاصل کرنا زندگی بھر کا روشن سفر ہے۔",
+      "so": "Rabbiyow cilmiga ii kordhi. Barashada cilmiga waxtarka leh waa nuur.",
+      "tr": "“Rabbim! İlmimi artır.” Faydalı ilim öğrenmek ömür boyu süren bereketli bir yolculuktur.",
+      "ku": "“Rebbê min! Zanîna min zêde bike.” Fêrbûna zanîna bikêr ronahiya jiyanê ye."
+    }
+  },
+  {
+    "arabic": "« الدُّعَاءُ هُوَ الْعِبَادَةُ »",
+    "ref": {
+      "nb": "Sunan at-Tirmidhi (2969)",
+      "en": "Sunan at-Tirmidhi (2969)",
+      "ar": "رواه الترمذي وأبو داود",
+      "ur": "ترمذی و ابو داؤد",
+      "so": "Tirmidi & Abuu Daa'uud",
+      "tr": "Tirmizî & Ebû Dâvûd",
+      "ku": "Tirmizî & Ebû Dawûd"
+    },
+    "season": {
+      "nb": "Bønnens kraft",
+      "en": "Power of Dua",
+      "ar": "فضل الدعاء",
+      "ur": "دعا کی اہمیت",
+      "so": "Fadliga Ducada",
+      "tr": "Duanın Fazileti",
+      "ku": "Fazîleta Duayê"
+    },
+    "text": {
+      "nb": "«Bønn (dua) er selve kjernen i tilbedelse.» Snakk med Allah i stillhet, be for dine kjære og for fred i verden.",
+      "en": "“Supplication (dua) is worship.” Turn to Allah sincerely—pray for your loved ones and for peace around the world.",
+      "ar": "لا تستصغر أي دعوة؛ فالله قريب مجيب، ادعُ لنفسك ولأهلك ولإخوانك وللمسلمين بالخير والسلام.",
+      "ur": "دعا ہی عبادت کا مغز ہے۔ اللہ تعالیٰ قریب اور دعا سننے والا ہے؛ اپنے اور سب کے لیے خیر کی دعا کریں۔",
+      "so": "Ducadu waa cibaado. Eebbe wuu dhow yahay wuuna aqbalaa ducada addoomadiisa.",
+      "tr": "“Dua ibadetin özüdür.” Kendimiz, ailemiz ve tüm insanlığın huzuru için gönülden dua edelim.",
+      "ku": "“Dua bingeha îbadetê ye.” Ji bo xwe, malbata xwe û aştiya cîhanê ji dil dua bikin."
+    }
+  },
+  {
+    "arabic": "« مَنْ قَرَأَ سُورَةَ الْكَهْفِ فِي يَوْمِ الْجُمُعَةِ أَضَاءَ لَهُ مِنَ النُّورِ مَا بَيْنَ الْجُمُعَتَيْنِ »",
+    "ref": {
+      "nb": "Al-Hakim & Al-Bayhaqi (Sahih)",
+      "en": "Al-Hakim & Al-Bayhaqi (Sahih)",
+      "ar": "رواه الحاكم والبيهقي (صحيح)",
+      "ur": "حاکم و بیہقی (صحیح)",
+      "so": "Al-Xaakim & Al-Bayhaqi",
+      "tr": "Hâkim & Beyhakî (Sahih)",
+      "ku": "Hakim & Beyheqî (Sehîh)"
+    },
+    "season": {
+      "nb": "Fredagens lys",
+      "en": "Friday Light",
+      "ar": "سنن يوم الجمعة",
+      "ur": "جمعہ کی سنتیں",
+      "so": "Sunnada Jimcaha",
+      "tr": "Cuma Sünneti",
+      "ku": "Sunnetên Roja Înê"
+    },
+    "text": {
+      "nb": "«Den som leser Sura Al-Kahf på fredag, vil få et lys som skinner for dem mellom de to fredagene.» Velkommen til fredagsbønn kl. 12:30.",
+      "en": "“Whoever recites Surah Al-Kahf on Friday will have a light shining for them between the two Fridays.” Join Jumuah at 12:30.",
+      "ar": "احرص على سنن يوم الجمعة: الغسل والتبكير وقراءة سورة الكهف والإكثار من الصلاة على النبي ﷺ والدعاء في ساعة الإجابة.",
+      "ur": "جمعہ کے دن سورۃ الکہف کی تلاوت، غسل اور کثرتِ درود کا اہتمام کریں۔ نمازِ جمعہ 12:30 بجے ادا کی جاتی ہے۔",
+      "so": "Xasuuso akhrinta Suuradda Al-Kahf maalinta Jimcaha iyo imaatinka salaadda Jimcaha 12:30.",
+      "tr": "Cuma günü Kehf Suresini okumayı, erken hazırlanmayı ve saat 12:30’daki Cuma namazını unutmayalım.",
+      "ku": "Roja Înê xwendina Sûreya Kehfê û amadebûna zû ji bo nimêja Înê (12:30) ji bîr nekin."
+    }
+  },
+  {
+    "arabic": "« اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي »",
+    "ref": {
+      "nb": "Jami' at-Tirmidhi (3513)",
+      "en": "Jami' at-Tirmidhi (3513)",
+      "ar": "رواه الترمذي وابن ماجه",
+      "ur": "ترمذی و ابن ماجہ",
+      "so": "Tirmidi & Ibnu Maajah",
+      "tr": "Tirmizî & İbn Mâce",
+      "ku": "Tirmizî & Îbn Mace"
+    },
+    "season": {
+      "nb": "Tilgivelsens dua",
+      "en": "Dua for Pardon",
+      "ar": "دعاء العفو والمغفرة",
+      "ur": "معافی کی دعا",
+      "so": "Ducada Cafiska",
+      "tr": "Bağışlanma Duası",
+      "ku": "Duaya Efûyê"
+    },
+    "text": {
+      "nb": "«O Allah, Du er Den Tilgivende og elsker tilgivelse, så tilgi meg.» En vakker bønn for alle netter, særlig i velsignede tider og Ramadan.",
+      "en": "“O Allah, You are Forgiving and love forgiveness, so forgive me.” Cherished in every season, especially in Ramadan.",
+      "ar": "دعاء علّمه النبي ﷺ لأم المؤمنين عائشة رضي الله عنها؛ ردّده في كل وقت وخصوصاً في مواسم الخيرات وليالي رمضان.",
+      "ur": "اے اللہ! تو معاف فرمانے والا ہے اور معاف کرنے کو پسند کرتا ہے، پس مجھے معاف فرما دے۔",
+      "so": "Allow waxaad tahay Cafiye jecel cafiska ee i cafi.",
+      "tr": "“Allah’ım! Sen çok affedicisin, affetmeyi seversin, beni de affet.”",
+      "ku": "“Ya Rebbî! Tu efûkar î û ji efûkirinê hez dikî, min jî efû bike.”"
+    }
+  },
+  {
+    "arabic": "﴿ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ ﴾",
+    "ref": {
+      "nb": "Koranen – Al-Baqarah (2:153)",
+      "en": "Quran – Al-Baqarah (2:153)",
+      "ar": "سورة البقرة – الآية 153",
+      "ur": "سورۃ البقرۃ – آیت 153",
+      "so": "Suuradda Al-Baqarah (2:153)",
+      "tr": "Bakara Suresi (2:153)",
+      "ku": "Sûreya Beqere (2:153)"
+    },
+    "season": {
+      "nb": "Tålmodighet & styrke",
+      "en": "Patience & Strength",
+      "ar": "الصبر والسكينة",
+      "ur": "صبر اور ہمت",
+      "so": "Sabir & Awood",
+      "tr": "Sabır & Metanet",
+      "ku": "Sebir & Hêz"
+    },
+    "text": {
+      "nb": "«Sannelig, Allah er med de tålmodige.» Søk styrke i bønn og tålmodighet når hverdagen prøver deg.",
+      "en": "“Indeed, Allah is with the patient.” Seek strength through prayer and patience whenever life feels demanding.",
+      "ar": "استعن بالصبر والصلاة عند كل ابتلاء؛ فمعيّة الله للصابرين أعظم سندٍ وطمأنينة للمؤمن.",
+      "ur": "بے شک اللہ صبر کرنے والوں کے ساتھ ہے۔ آزمائش میں نماز اور صبر سے مدد حاصل کریں۔",
+      "so": "Hubaal Eebbe wuxuu la jiraa kuwa samra. Kaasho sabirka iyo salaadda.",
+      "tr": "“Şüphesiz Allah sabredenlerle beraberdir.” Zorluklarda namaz ve sabırla güç bulalım.",
+      "ku": "“Bi rastî Xwedê ligel sebirkeran e.” Di zehmetiyan de bi sebir û nimêjê alîkariyê bixwazin."
+    }
+  },
+  {
+    "arabic": "« حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ »",
+    "ref": {
+      "nb": "Koranen – Aal-Imran (3:173)",
+      "en": "Quran – Aal-Imran (3:173)",
+      "ar": "سورة آل عمران – الآية 173",
+      "ur": "سورۃ آل عمران – 173",
+      "so": "Suuradda Aali Cimraan (3:173)",
+      "tr": "Âl-i İmrân Suresi (3:173)",
+      "ku": "Sûreya Alî Îmran (3:173)"
+    },
+    "season": {
+      "nb": "Tawakkul (Tillit)",
+      "en": "Reliance on Allah",
+      "ar": "التوكل على الله",
+      "ur": "توکل علی اللہ",
+      "so": "Tala-saarashada Eebbe",
+      "tr": "Allah’a Tevekkül",
+      "ku": "Baweriya bi Xwedê"
+    },
+    "text": {
+      "nb": "«Allah er tilstrekkelig for oss, og Han er den beste beskytter.» Gjør ditt beste og overlat utfallet med ro til Allah.",
+      "en": "“Sufficient for us is Allah, and He is the best Disposer of affairs.” Do your part sincerely and leave the outcome to Allah.",
+      "ar": "اعمل بالأسباب بإخلاص، ثم فوّض أمرك لله مطمئناً؛ فمن توكّل على الله فهو حسبه.",
+      "ur": "ہمارے لیے اللہ ہی کافی ہے اور وہ بہترین کارساز ہے۔ محنت کریں اور نتیجہ اللہ پر چھوڑ دیں۔",
+      "so": "Eebbe ayaa nagu filan, isagaana ugu fiican cid la talo-saarto.",
+      "tr": "“Allah bize yeter, O ne güzel vekildir.” Elimizden geleni yapıp sonucu huzurla Allah’a bırakalım.",
+      "ku": "“Xwedê ji me re bes e û Ew çi wekîlekî qenc e.” Karê xwe bikin û encamê bispêrin Xwedê."
+    }
+  },
+  {
+    "arabic": "« اللَّهُمَّ بَارِكْ لَنَا فِي أَوْقَاتِنَا وَأَهْلِينَا وَمُجْتَمَعِنَا »",
+    "ref": {
+      "nb": "Påminnelse fra Nor Kultursenter",
+      "en": "Nor Kultursenter Reminder",
+      "ar": "تذكير من مركز نور الثقافي",
+      "ur": "نور کلچرل سینٹر کی دعا",
+      "so": "Duco – Nor Kultursenter",
+      "tr": "Nor Kültür Merkezi Hatırlatması",
+      "ku": "Bîranîna Nor Kultursenter"
+    },
+    "season": {
+      "nb": "Velsignelse i fellesskapet",
+      "en": "Community Blessing",
+      "ar": "البركة في الوقت والأهل",
+      "ur": "وقت اور خاندان میں برکت",
+      "so": "Barakada Waqtiga & Qoyska",
+      "tr": "Vakit ve Aile Bereketi",
+      "ku": "Bereketa Dem û Malbatê"
+    },
+    "text": {
+      "nb": "«O Allah, velsign vår tid, våre familier og vårt fellesskap i Harstad.» Ta vare på båndene til familie, venner og moskeen.",
+      "en": "“O Allah, bless our time, our families, and our community in Harstad.” Nurture your ties with family, friends, and the mosque.",
+      "ar": "اللهم بارك لنا في أوقاتنا وأهلينا وأبنائنا، واحفظ مجتمعنا في هارستاد بالألفة والمودة والخير.",
+      "ur": "اے اللہ! ہمارے وقت، اہلِ خانہ اور ہارسٹاڈ کی کمیونٹی میں برکت، محبت اور خیر عطا فرما۔",
+      "so": "Allow noo barakee waqtigeenna, qoysaskeena iyo bulshadeenna ku nool Harstad.",
+      "tr": "Allah’ım! Vaktimizi, ailelerimizi ve Harstad’daki topluluğumuzu bereket, sevgi ve huzurla doldur.",
+      "ku": "Ya Rebbî! Dem, malbat û civaka me ya li Harstad bi bereket, hezkirin û aştiyê bixemilîne."
     }
   }
 ];

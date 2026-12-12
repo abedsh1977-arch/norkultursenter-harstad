@@ -26,7 +26,10 @@
   let galleryCat = "all";
   let bylawsCat = "all";
   let bylawsShowOriginal = false;
-  let wisdomIndex = 0;
+  let wisdomCurrentItem = null;
+  let wisdomBag = [];
+  let wisdomTimer = null;
+  let wisdomPaused = false;
   let heroSlideIdx = 0;
   let heroTimer = null;
   let activeArticleId = null;
@@ -460,18 +463,99 @@
     heroTimer = setInterval(() => goToHeroSlide(heroSlideIdx + 1), sec * 1000);
   }
 
-  function renderWisdomCard() {
-    const items = window.NKS_WISDOM_ITEMS || [];
-    if (!items.length) return;
-    const w = items[wisdomIndex % items.length];
+  function getTodayHarstadISO() {
+    const p = getHarstadNowParts();
+    return `${p.year}-${String(p.month).padStart(2, "0")}-${String(p.day).padStart(2, "0")}`;
+  }
+
+  function getActiveWisdomPool() {
+    const builtin = window.NKS_WISDOM_ITEMS || [];
+    const customAll = (S.get().customWisdom || []);
+    const today = getTodayHarstadISO();
+
+    const activeCustom = customAll.filter(d => {
+      if (!d || d.active === false) return false;
+      if (d.startDate && today < d.startDate) return false;
+      if (d.endDate && today > d.endDate) return false;
+      return true;
+    });
+
+    // If any scheduled seasonal dhikr has "priorityOnly" enabled (e.g. Ramadan), show those exclusively during its period!
+    const prioritySeasonal = activeCustom.filter(d => d.priorityOnly);
+    if (prioritySeasonal.length > 0) {
+      return prioritySeasonal;
+    }
+    return [...activeCustom, ...builtin];
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function pickNextRandomWisdom() {
+    const pool = getActiveWisdomPool();
+    if (!pool.length) return null;
+    if (!wisdomBag.length) {
+      wisdomBag = shuffleArray(pool);
+      // Avoid immediate back-to-back repeat when reshuffling
+      if (wisdomBag.length > 1 && wisdomCurrentItem && wisdomBag[0].arabic === wisdomCurrentItem.arabic) {
+        wisdomBag.push(wisdomBag.shift());
+      }
+    }
+    wisdomCurrentItem = wisdomBag.shift();
+    return wisdomCurrentItem;
+  }
+
+  function applyWisdomDom(w) {
+    if (!w) return;
     const elAr = document.getElementById("wisdom-arabic");
     const elTxt = document.getElementById("wisdom-text");
     const elRef = document.getElementById("wisdom-ref");
     const elSea = document.getElementById("wisdom-season");
-    if (elAr) elAr.textContent = w.arabic;
+    if (elAr) elAr.textContent = w.arabic || "";
     if (elTxt) elTxt.textContent = U.pickLang(w.text, currentLang);
     if (elRef) elRef.textContent = U.pickLang(w.ref, currentLang);
     if (elSea) elSea.textContent = U.pickLang(w.season, currentLang);
+  }
+
+  function advanceWisdomSmoothly() {
+    const card = document.getElementById("wisdom-card");
+    const nextItem = pickNextRandomWisdom();
+    if (!nextItem) return;
+    if (!card) {
+      applyWisdomDom(nextItem);
+      return;
+    }
+    card.classList.add("is-fading");
+    setTimeout(() => {
+      applyWisdomDom(nextItem);
+      card.classList.remove("is-fading");
+    }, 340);
+  }
+
+  function startWisdomTimer() {
+    if (wisdomTimer) clearInterval(wisdomTimer);
+    const sec = (S.get().settings && Number(S.get().settings.wisdomIntervalSec)) || 30;
+    wisdomTimer = setInterval(() => {
+      if (!wisdomPaused) advanceWisdomSmoothly();
+    }, Math.max(8, sec) * 1000);
+  }
+
+  function renderWisdomCard(forceNew) {
+    const pool = getActiveWisdomPool();
+    if (!pool.length) return;
+    const stillValid = wisdomCurrentItem && pool.some(p => p.arabic === wisdomCurrentItem.arabic);
+    if (forceNew || !stillValid) {
+      wisdomBag = [];
+      pickNextRandomWisdom();
+    }
+    applyWisdomDom(wisdomCurrentItem);
+    startWisdomTimer();
   }
 
   // =========================================================================
@@ -1364,10 +1448,10 @@
       const dot = e.target.closest("[data-dot-idx]");
       if (dot) { goToHeroSlide(Number(dot.dataset.dotIdx)); return; }
 
-      // Wisdom next button
+      // Wisdom next button (smooth random transition + reset timer)
       if (e.target.closest("#btn-wisdom-next")) {
-        wisdomIndex++;
-        renderWisdomCard();
+        advanceWisdomSmoothly();
+        startWisdomTimer();
         return;
       }
 
@@ -1412,6 +1496,13 @@
         setTimeout(() => { cp.textContent = orig; }, 1200);
       }
     });
+
+    // Pause calm wisdom auto-rotation while user hovers to read
+    const wCard = document.getElementById("wisdom-card");
+    if (wCard) {
+      wCard.addEventListener("mouseenter", () => { wisdomPaused = true; });
+      wCard.addEventListener("mouseleave", () => { wisdomPaused = false; });
+    }
 
     // Escape closes active modal
     document.addEventListener("keydown", (e) => {

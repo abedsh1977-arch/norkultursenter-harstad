@@ -547,7 +547,8 @@
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
         <h3 data-i18n="adminPanelTitle">Kontrollpanel</h3>
-        <div style="display:flex;gap:8px;align-items:center;">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold btn-sm" id="btn-admin-export-publish" title="Export js/site-data.js for all phones & visitors">☁️ <span id="lbl-publish-all">site-data.js</span></button>
           <button type="button" class="btn btn-danger btn-sm" id="btn-admin-logout" data-i18n="btnLogout">Logg ut</button>
           <button type="button" class="modal-close" data-close-modal>&times;</button>
         </div>
@@ -556,6 +557,7 @@
         <div class="admin-tabs" id="admin-tabs">
           <button type="button" class="admin-tab-btn active" data-adm-tab="adm-news" data-i18n="admTabNews">Nyheter</button>
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-ticker" data-i18n="admTabTicker">Nyhetsstripe</button>
+          <button type="button" class="admin-tab-btn" data-adm-tab="adm-dhikr" data-i18n="admTabDhikr">Dhikr & Påminnelser</button>
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-quran" data-i18n="admTabQuran">Koranskole</button>
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-gallery" data-i18n="admTabGallery">Galleri</button>
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-members" data-i18n="admTabMembers">Medlemmer</button>
@@ -565,6 +567,7 @@
 
         <div id="adm-news" class="admin-panel-section active"></div>
         <div id="adm-ticker" class="admin-panel-section"></div>
+        <div id="adm-dhikr" class="admin-panel-section"></div>
         <div id="adm-quran" class="admin-panel-section"></div>
         <div id="adm-gallery" class="admin-panel-section"></div>
         <div id="adm-members" class="admin-panel-section"></div>
@@ -581,6 +584,7 @@
   <script src="js/translations.js"></script>
   <script src="js/tawkit-engine.js"></script>
   <script src="js/bylaws.js"></script>
+  <script src="js/site-data.js"></script>
   <script src="js/auth-admin.js"></script>
   <script src="js/app.js"></script>
 </body>

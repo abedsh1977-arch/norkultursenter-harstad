@@ -54,22 +54,66 @@
       .replace(/'/g, "&#39;");
   }
 
-  // Deep clone default store and merge saved user changes safely
-  function loadStore() {
+  // Merge default data + published multi-device site-data.js + local browser edits cleanly
+  function buildBaseStore() {
     const def = JSON.parse(JSON.stringify(window.NKS_DEFAULT_DATA || {}));
+    const pub = window.NKS_PUBLISHED_DATA ? JSON.parse(JSON.stringify(window.NKS_PUBLISHED_DATA)) : null;
+    if (!pub) {
+      def.customWisdom = def.customWisdom || [];
+      return def;
+    }
+    const base = {
+      ...def,
+      ...(pub.board ? { board: pub.board } : {}),
+      ...(pub.ticker ? { ticker: pub.ticker } : {}),
+      ...(pub.news ? { news: pub.news } : {}),
+      ...(pub.quranSchool ? { quranSchool: { ...(def.quranSchool || {}), ...pub.quranSchool } } : {}),
+      ...(pub.gallery ? { gallery: { ...(def.gallery || {}), ...pub.gallery } } : {}),
+      ...(pub.staticPages ? { staticPages: { ...(def.staticPages || {}), ...pub.staticPages } } : {}),
+      customWisdom: pub.customWisdom || [],
+      settings: { ...(def.settings || {}), ...(pub.settings || {}) },
+      _publishedAt: pub.publishedAt || ""
+    };
+    if (Array.isArray(pub.extraNews) && pub.extraNews.length) {
+      const existingIds = new Set((base.news || []).map(n => n.id));
+      const toAdd = pub.extraNews.filter(n => !existingIds.has(n.id));
+      base.news = [...toAdd, ...(base.news || [])];
+    }
+    return base;
+  }
+
+  function loadStore() {
+    const base = buildBaseStore();
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return def;
+      if (!raw) return base;
       const saved = JSON.parse(raw);
-      return {
-        ...def,
+      // If site-data.js was updated on the server more recently than this device's cache, sync public content!
+      const serverPubAt = base._publishedAt || "";
+      const localPubAt = saved._publishedAt || "";
+      if (serverPubAt && serverPubAt > localPubAt) {
+        return {
+          ...base,
+          members: saved.members || base.members
+        };
+      }
+      const merged = {
+        ...base,
         ...saved,
-        quranSchool: { ...(def.quranSchool || {}), ...(saved.quranSchool || {}) },
-        gallery: { ...(def.gallery || {}), ...(saved.gallery || {}) },
-        settings: { ...(def.settings || {}), ...(saved.settings || {}) }
+        customWisdom: saved.customWisdom !== undefined ? saved.customWisdom : base.customWisdom,
+        quranSchool: { ...(base.quranSchool || {}), ...(saved.quranSchool || {}) },
+        gallery: { ...(base.gallery || {}), ...(saved.gallery || {}) },
+        settings: { ...(base.settings || {}), ...(saved.settings || {}) }
       };
+      // Ensure newly published extraNews items (e.g. Rajab post) appear even on existing browsers
+      if (window.NKS_PUBLISHED_DATA && Array.isArray(window.NKS_PUBLISHED_DATA.extraNews)) {
+        const ids = new Set((merged.news || []).map(n => n.id));
+        const missing = window.NKS_PUBLISHED_DATA.extraNews.filter(n => !ids.has(n.id));
+        if (missing.length) merged.news = [...missing, ...(merged.news || [])];
+      }
+      return merged;
     } catch {
-      return def;
+      return base;
     }
   }
 
@@ -374,13 +418,230 @@
   // RENDER ALL 7 ADMIN TABS (100% LOCALIZED TO ACTIVE DISPLAY LANGUAGE)
   // =========================================================================
   function renderAdminPanel() {
+    const pubLbl = document.getElementById("lbl-publish-all");
+    if (pubLbl) {
+      const lang = getLang();
+      const map = {
+        nb: "Publiser til mobil/alle (site-data.js)",
+        en: "Publish to Phones/All (site-data.js)",
+        ar: "نشر التعديلات للهاتف والزوار (site-data.js)",
+        ur: "موبائل اور سب کے لیے شائع کریں (site-data.js)",
+        so: "U daabac Mobilka/Dhammaan (site-data.js)",
+        tr: "Mobil/Herkes İçin Yayınla (site-data.js)",
+        ku: "Ji bo Mobîl/Hemûyan Weşîne (site-data.js)"
+      };
+      pubLbl.textContent = map[lang] || map.nb;
+    }
     renderAdmNews();
     renderAdmTicker();
+    renderAdmDhikr();
     renderAdmQuran();
     renderAdmGallery();
     renderAdmMembers();
     renderAdmSms();
     renderAdmSettings();
+  }
+
+  let editingDhikrId = null;
+
+  // ---- TAB 2B: CUSTOM & SEASONAL DHIKR / REMINDERS (30 Built-in + Custom Scheduled) ----
+  function renderAdmDhikr() {
+    const box = document.getElementById("adm-dhikr");
+    if (!box) return;
+    const lang = getLang();
+    const isAr = lang === "ar";
+    STORE.customWisdom = STORE.customWisdom || [];
+    const editItem = editingDhikrId ? STORE.customWisdom.find(d => d.id === editingDhikrId) : null;
+    const builtinCount = (window.NKS_WISDOM_ITEMS || []).length;
+    const curSec = (STORE.settings && Number(STORE.settings.wisdomIntervalSec)) || 30;
+
+    const L = {
+      head: isAr ? "إدارة الأذكار والتذكيرات الموسمية (مثلاً: رمضان، رجب، العشر الأواخر)" : "Administrer egne & sesongbaserte dhikr/påminnelser (f.eks. Ramadan)",
+      info: isAr
+        ? `يحتوي الموقع على ${builtinCount} تذكيراً جاهزاً تتبدل عشوائياً بهدوء كل ${curSec} ثانية. يمكنك إضافة أذكار مخصصة وتحديد تاريخ بداية ونهاية عرضها (مثل شهر رمضان المبارك)، ثم اضغط «نشر التعديلات للهاتف والزوار» لرفع ملف site-data.js ليظهر على جميع الهواتف.`
+        : `Nettstedet har ${builtinCount} innebygde påminnelser som bytter rolig og tilfeldig hvert ${curSec}. sekund. Legg til egne sesongpåminnelser (f.eks. Ramadan) med start- og sluttdato.`,
+      secLbl: isAr ? "مدة التغيير العشوائي الهادئ (ثانية)" : "Bytteintervall (sekunder – rolig overgang)",
+      arLbl: isAr ? "نص الآية أو الذكر بالعربية" : "Arabisk vers / dhikr-tekst",
+      seasonLbl: isAr ? "عنوان الموسم / الوسم (مثلاً: رمضان المبارك)" : "Sesong / merkelapp (f.eks. Ramadan Mubarak)",
+      refLbl: isAr ? "المصدر / المرجع" : "Kilde / referanse",
+      txtLbl: isAr ? "نص التذكير / الشرح" : "Påminnelsestekst / forklaring",
+      startLbl: isAr ? "بداية العرض (اختياري)" : "Vis fra dato (valgfritt)",
+      endLbl: isAr ? "نهاية العرض (اختياري)" : "Vis til dato (valgfritt)",
+      prioLbl: isAr ? "عرض أذكار هذا الموسم فقط خلال فترته (أولوية موسمية كرمضان)" : "Vis kun sesongens påminnelser i denne perioden (f.eks. under Ramadan)",
+      saveSpeed: isAr ? "حفظ المدة" : "Lagre intervall",
+      saveItem: isAr ? "حفظ الذكر / التذكير" : "Lagre påminnelse",
+      newItem: isAr ? "+ ذكر جديد" : "+ Ny påminnelse",
+      listHead: isAr ? "الأذكار والتذكيرات المخصصة المضافة" : "Egne / planlagte påminnelser"
+    };
+
+    const langFields = LANGS.map(l => {
+      const ln = (window.NKS_I18N && window.NKS_I18N[l] && window.NKS_I18N[l].langName) || l;
+      const isCur = l === lang;
+      return `
+        <details ${isCur ? "open" : ""} style="border:1px solid var(--border);border-radius:10px;padding:9px;margin-bottom:7px;background:${isCur ? "#f7fbff" : "#fff"};">
+          <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);">${escapeHtml(ln)} (${l.toUpperCase()}) ${isCur ? "★" : ""}</summary>
+          <div class="form-grid-2" style="margin-top:8px;">
+            <div class="form-group"><label>${escapeHtml(L.seasonLbl)} (${l.toUpperCase()})</label><input type="text" class="form-control adm-dh-sea" data-lang="${l}" value="${editItem ? escapeHtml((editItem.season && editItem.season[l]) || "") : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(L.refLbl)} (${l.toUpperCase()})</label><input type="text" class="form-control adm-dh-ref" data-lang="${l}" value="${editItem ? escapeHtml((editItem.ref && editItem.ref[l]) || "") : ""}" /></div>
+          </div>
+          <div class="form-group"><label>${escapeHtml(L.txtLbl)} (${l.toUpperCase()})</label><textarea rows="2" class="form-control adm-dh-txt" data-lang="${l}">${editItem ? escapeHtml((editItem.text && editItem.text[l]) || "") : ""}</textarea></div>
+        </details>`;
+    }).join("");
+
+    const rows = STORE.customWisdom.map(d => `
+      <tr>
+        <td style="white-space:normal;min-width:200px;"><strong>${escapeHtml(d.arabic || "")}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(pickLang(d.text, lang))}</small></td>
+        <td>${escapeHtml(pickLang(d.season, lang))}${d.priorityOnly ? " ⭐" : ""}</td>
+        <td>${escapeHtml(d.startDate || "∞")} → ${escapeHtml(d.endDate || "∞")}</td>
+        <td>${d.active ? "✅" : "⏸️"}</td>
+        <td>
+          <button type="button" class="btn btn-outline btn-sm adm-edit-dh" data-id="${d.id}">${escapeHtml(tMain("btnEdit"))}</button>
+          <button type="button" class="btn btn-outline btn-sm adm-tog-dh" data-id="${d.id}">${d.active ? "⏸️" : "▶️"}</button>
+          <button type="button" class="btn btn-danger btn-sm adm-del-dh" data-id="${d.id}">${escapeHtml(tMain("btnDelete"))}</button>
+        </td>
+      </tr>
+    `).join("");
+
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(L.head)}</h4>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold btn-sm" id="adm-dh-autotrans">${escapeHtml(tAdm("autoTransBtn"))}</button>
+          ${editItem ? `<button type="button" class="btn btn-outline btn-sm" id="adm-dh-reset">${escapeHtml(L.newItem)}</button>` : ""}
+        </div>
+      </div>
+
+      <div class="alert-box alert-info" style="font-size:0.84rem;">✨ ${escapeHtml(L.info)}</div>
+
+      <div style="display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding:10px;border:1px solid var(--border);border-radius:10px;background:#fdfaf3;">
+        <div class="form-group" style="margin:0;flex:1;min-width:200px;">
+          <label>${escapeHtml(L.secLbl)}</label>
+          <input type="number" id="adm-dh-speed" class="form-control" min="8" max="300" value="${curSec}" />
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="adm-dh-save-speed">${escapeHtml(L.saveSpeed)}</button>
+      </div>
+
+      <div class="form-group">
+        <label>${escapeHtml(L.arLbl)}</label>
+        <input type="text" id="adm-dh-arabic" class="form-control" dir="rtl" value="${editItem ? escapeHtml(editItem.arabic || "") : ""}" placeholder="﴿ ... ﴾ / اللهم ..." />
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group"><label>${escapeHtml(L.startLbl)}</label><input type="date" id="adm-dh-start" class="form-control" value="${editItem ? escapeHtml(editItem.startDate || "") : ""}" /></div>
+        <div class="form-group"><label>${escapeHtml(L.endLbl)}</label><input type="date" id="adm-dh-end" class="form-control" value="${editItem ? escapeHtml(editItem.endDate || "") : ""}" /></div>
+      </div>
+
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:700;margin-bottom:12px;cursor:pointer;">
+        <input type="checkbox" id="adm-dh-prio" ${editItem && editItem.priorityOnly ? "checked" : ""} />
+        <span>${escapeHtml(L.prioLbl)}</span>
+      </label>
+
+      ${langFields}
+
+      <div id="adm-dh-status" class="alert-box alert-success" style="display:none;"></div>
+      <button type="button" class="btn btn-primary" id="adm-dh-save">${escapeHtml(L.saveItem)}</button>
+
+      <h4 style="margin:18px 0 10px;color:var(--andalus-deep);">${escapeHtml(L.listHead)} (${STORE.customWisdom.length})</h4>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead><tr><th>${escapeHtml(L.arLbl)}</th><th>${escapeHtml(L.seasonLbl)}</th><th>${escapeHtml(L.startLbl)} / ${escapeHtml(L.endLbl)}</th><th>${escapeHtml(tAdm("lblActive"))}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    `;
+
+    document.getElementById("adm-dh-save-speed").addEventListener("click", () => {
+      STORE.settings.wisdomIntervalSec = Math.max(8, Number(document.getElementById("adm-dh-speed").value) || 30);
+      saveStore();
+      const st = document.getElementById("adm-dh-status");
+      if (st) { st.style.display = "block"; st.textContent = tAdm("savedOk"); }
+    });
+
+    const resetBtn = document.getElementById("adm-dh-reset");
+    if (resetBtn) resetBtn.addEventListener("click", () => { editingDhikrId = null; renderAdmDhikr(); });
+
+    document.getElementById("adm-dh-autotrans").addEventListener("click", async () => {
+      const srcSea = box.querySelector(`.adm-dh-sea[data-lang="${lang}"]`).value.trim();
+      const srcRef = box.querySelector(`.adm-dh-ref[data-lang="${lang}"]`).value.trim();
+      const srcTxt = box.querySelector(`.adm-dh-txt[data-lang="${lang}"]`).value.trim();
+      const st = document.getElementById("adm-dh-status");
+      if (!srcTxt && !srcSea) return;
+      if (st) { st.style.display = "block"; st.textContent = tAdm("translating"); }
+      const [trS, trR, trT] = await Promise.all([
+        autoTranslateToAllLangs(srcSea, lang),
+        autoTranslateToAllLangs(srcRef, lang),
+        autoTranslateToAllLangs(srcTxt, lang)
+      ]);
+      LANGS.forEach(l => {
+        const si = box.querySelector(`.adm-dh-sea[data-lang="${l}"]`);
+        const ri = box.querySelector(`.adm-dh-ref[data-lang="${l}"]`);
+        const ti = box.querySelector(`.adm-dh-txt[data-lang="${l}"]`);
+        if (si && !si.value.trim()) si.value = trS[l];
+        if (ri && !ri.value.trim()) ri.value = trR[l];
+        if (ti && !ti.value.trim()) ti.value = trT[l];
+      });
+      if (st) st.textContent = tAdm("transDone");
+    });
+
+    document.getElementById("adm-dh-save").addEventListener("click", async () => {
+      const arabic = document.getElementById("adm-dh-arabic").value.trim();
+      const srcSea = box.querySelector(`.adm-dh-sea[data-lang="${lang}"]`).value.trim();
+      const srcRef = box.querySelector(`.adm-dh-ref[data-lang="${lang}"]`).value.trim();
+      const srcTxt = box.querySelector(`.adm-dh-txt[data-lang="${lang}"]`).value.trim();
+      if (!arabic && !srcTxt) return;
+
+      const anyEmpty = LANGS.some(l => !box.querySelector(`.adm-dh-txt[data-lang="${l}"]`).value.trim());
+      let autoS = null, autoR = null, autoT = null;
+      if (anyEmpty) {
+        [autoS, autoR, autoT] = await Promise.all([
+          autoTranslateToAllLangs(srcSea || "Dhikr", lang),
+          autoTranslateToAllLangs(srcRef || "Nor Kultursenter", lang),
+          autoTranslateToAllLangs(srcTxt || arabic, lang)
+        ]);
+      }
+
+      const seasonObj = {}, refObj = {}, textObj = {};
+      LANGS.forEach(l => {
+        seasonObj[l] = box.querySelector(`.adm-dh-sea[data-lang="${l}"]`).value.trim() || (autoS && autoS[l]) || srcSea;
+        refObj[l] = box.querySelector(`.adm-dh-ref[data-lang="${l}"]`).value.trim() || (autoR && autoR[l]) || srcRef;
+        textObj[l] = box.querySelector(`.adm-dh-txt[data-lang="${l}"]`).value.trim() || (autoT && autoT[l]) || srcTxt || arabic;
+      });
+
+      const rec = {
+        id: editingDhikrId || ("cw_" + Date.now()),
+        active: true,
+        startDate: document.getElementById("adm-dh-start").value || "",
+        endDate: document.getElementById("adm-dh-end").value || "",
+        priorityOnly: document.getElementById("adm-dh-prio").checked,
+        arabic: arabic || srcTxt,
+        season: seasonObj,
+        ref: refObj,
+        text: textObj
+      };
+
+      if (editingDhikrId) {
+        const idx = STORE.customWisdom.findIndex(x => x.id === editingDhikrId);
+        if (idx >= 0) STORE.customWisdom[idx] = rec;
+      } else {
+        STORE.customWisdom.unshift(rec);
+      }
+      editingDhikrId = null;
+      saveStore();
+      renderAdmDhikr();
+      const st = document.getElementById("adm-dh-status");
+      if (st) { st.style.display = "block"; st.textContent = tAdm("savedOk"); }
+    });
+
+    box.querySelectorAll(".adm-edit-dh").forEach(b => b.addEventListener("click", () => { editingDhikrId = b.dataset.id; renderAdmDhikr(); }));
+    box.querySelectorAll(".adm-tog-dh").forEach(b => b.addEventListener("click", () => {
+      const it = STORE.customWisdom.find(x => x.id === b.dataset.id);
+      if (it) { it.active = !it.active; saveStore(); renderAdmDhikr(); }
+    }));
+    box.querySelectorAll(".adm-del-dh").forEach(b => b.addEventListener("click", () => {
+      if (!confirm(tAdm("confirmDel"))) return;
+      STORE.customWisdom = STORE.customWisdom.filter(x => x.id !== b.dataset.id);
+      saveStore(); renderAdmDhikr();
+    }));
   }
 
   // ---- TAB 1: NEWS & ACTIVITIES (Create + Edit Published + Inline Images + PDF + Watermark) ----
@@ -1452,6 +1713,39 @@
           err.style.display = "block";
           err.textContent = tAdm("wrongCreds");
         }
+      });
+    }
+
+    const publishBtn = document.getElementById("btn-admin-export-publish");
+    if (publishBtn) {
+      publishBtn.addEventListener("click", () => {
+        const nowIso = new Date().toISOString();
+        STORE._publishedAt = nowIso;
+        saveStore();
+        // GDPR-safe public payload: excludes private member personal IDs (fnr/phone/address)
+        const payload = {
+          publishedAt: nowIso,
+          news: STORE.news || [],
+          ticker: STORE.ticker || [],
+          customWisdom: STORE.customWisdom || [],
+          quranSchool: STORE.quranSchool || {},
+          gallery: STORE.gallery || {},
+          board: STORE.board || [],
+          settings: STORE.settings || {},
+          staticPages: STORE.staticPages || {}
+        };
+        const fileText =
+          "/* Published from Nor Kultursenter Admin Panel — Upload to js/site-data.js so all phones & visitors see updates */\n" +
+          "window.NKS_PUBLISHED_DATA = " + JSON.stringify(payload, null, 2) + ";\n";
+        const blob = new Blob([fileText], { type: "application/javascript;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "site-data.js";
+        a.click();
+        const isAr = getLang() === "ar";
+        alert(isAr
+          ? "تم تنزيل ملف site-data.js بنجاح! ارفعه داخل مجلد js/ في الاستضافة أو GitHub ليظهر كل ما أضفته تلقائياً على جميع الهواتف والأجهزة."
+          : "site-data.js lastet ned! Last filen opp i js/-mappen på webhotellet/GitHub slik at alle mobiler og besøkende ser oppdateringene.");
       });
     }
 
