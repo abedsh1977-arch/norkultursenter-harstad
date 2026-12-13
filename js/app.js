@@ -121,7 +121,13 @@
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const key = el.getAttribute("data-i18n");
       if (dict[key] !== undefined) {
-        el.textContent = dict[key];
+        let val = String(dict[key]);
+        if (key === "footerOrgNr" || key === "footerEmail") {
+          val = val
+            .replace(/(\d{3}\s\d{3}\s\d{3})/g, "\u2066$1\u2069")
+            .replace(/([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g, "\u2066$1\u2069");
+        }
+        el.textContent = val;
       }
     });
 
@@ -513,13 +519,13 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=10.69" class="wa-ico-img" alt="" />';
+    return '<img src="images/icon-whatsapp.png?v=10.70" class="wa-ico-img" alt="" />';
   }
   function printIconImgHtml() {
-    return '<img src="images/icon-print.png?v=10.69" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-print.png?v=10.70" class="act-ico-img" alt="" />';
   }
   function calIconImgHtml() {
-    return '<img src="images/icon-calendar.png?v=10.69" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-calendar.png?v=10.70" class="act-ico-img" alt="" />';
   }
 
   function updateWaIcsLabels() {
@@ -1419,7 +1425,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=10.69")) || (await loadImg("images/logo-main.png?v=10.69"));
+    const logoIm = (await loadImg("images/logo-main.png?v=10.70")) || (await loadImg("images/logo-main.png?v=10.70"));
     if (logoIm) {
       const logoSize = 124;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -1766,6 +1772,15 @@
       const visDdCnt = Array.from(ddWrap.querySelectorAll(".dropdown-item")).filter(b => b.style.display !== "none").length;
       ddWrap.style.display = visDdCnt > 0 ? "" : "none";
     }
+
+    // Auto-hide footer services column if all 5 community guides are hidden via Display Control
+    const ftSvcCol = document.getElementById("footer-col-services");
+    const ftGrid = document.querySelector(".site-footer .footer-grid");
+    if (ftSvcCol) {
+      const visFtCnt = Array.from(ftSvcCol.querySelectorAll("li")).filter(li => li.style.display !== "none").length;
+      ftSvcCol.style.display = visFtCnt > 0 ? "" : "none";
+      if (ftGrid) ftGrid.classList.toggle("cols-3", visFtCnt === 0);
+    }
   }
 
   function pickPillarLangOrDefault(obj, i18nKey) {
@@ -1813,7 +1828,7 @@
       const pTitle = kSet[0] ? pickPillarLangOrDefault(pl.title, kSet[0]) : U.pickLang(pl.title, currentLang);
       const pDesc = kSet[1] ? pickPillarLangOrDefault(pl.desc, kSet[1]) : U.pickLang(pl.desc, currentLang);
       const pBtn = kSet[2] ? pickPillarLangOrDefault(pl.btnLabel, kSet[2]) : U.pickLang(pl.btnLabel, currentLang);
-      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.69" : pl.icon) || "images/icon-about.png?v=10.69";
+      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.70" : pl.icon) || "images/icon-about.png?v=10.70";
       return `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
         <div class="pillar-main-row">
@@ -1822,7 +1837,7 @@
             <p dir="auto">${U.escapeHtml(pDesc)}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${safeImg(iconRaw, "images/icon-about.png?v=10.69")}" alt="" loading="lazy" />
+            <img src="${safeImg(iconRaw, "images/icon-about.png?v=10.70")}" alt="" loading="lazy" />
           </div>
         </div>
         <div class="pillar-footer-row">
@@ -3390,7 +3405,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <img src="images/logo-main.png?v=10.69" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
+            <img src="images/logo-main.png?v=10.70" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
             <div>
               <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle)} (${spanLabel})</h2>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -4147,7 +4162,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:14px;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img src="images/logo-main.png?v=10.69" style="width:54px;height:54px;border-radius:8px;" />
+            <img src="images/logo-main.png?v=10.70" style="width:54px;height:54px;border-radius:8px;" />
             <div>
               <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(U.tMain("footerOrgName"))}</div>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -4226,7 +4241,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=10.69" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.70" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -5665,7 +5680,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.69" style="width:54px;height:54px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.70" style="width:54px;height:54px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:14pt;color:#0b2239;">${U.escapeHtml(U.tMain("mosqueModalTitle"))} — ${U.escapeHtml(U.tMain("brandName"))}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -5826,7 +5841,7 @@
     const contentHtml = resolveAboutPageHtml();
     body.innerHTML = `
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/logo-main.png?v=10.69" alt="Logo" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
+        <img src="images/logo-main.png?v=10.70" alt="Logo" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
       </div>
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(contentHtml)}</div>
     `;
@@ -6030,7 +6045,7 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
-          <img src="images/logo-main.png?v=10.69" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.70" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
           <div>
             <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true))}</div>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -6662,15 +6677,15 @@
   // 12. DONATE (Vipps/Bank/QR), PRIVACY (GDPR), SITEMAP & CONTACT MODALS
   // =========================================================================
   const COMMUNITY_TOOLS_NAV = {
-    nb: { guide: "Guide til Harstad & Halal", janazah: "Gravferd & Janazah", zakat: "Zakat- & Fitr-kalkulator" },
-    en: { guide: "Harstad & Halal Guide", janazah: "Janazah & Burial Guide", zakat: "Zakat & Fitr Calculator" },
-    ar: { guide: "دليل هارستاد والحلال", janazah: "دليل الجنائز والدفن", zakat: "حاسبة الزكاة والفطر" },
-    ur: { guide: "ہارسٹاڈ اور حلال گائیڈ", janazah: "جنازہ اور تدفین گائیڈ", zakat: "زکوٰۃ اور فطرانہ کیلکولیٹر" },
-    fa: { guide: "راهنمای هارستاد و حلال", janazah: "راهنمای جنازه و دفن", zakat: "ماشین‌حساب زکات و فطر" },
-    ps: { guide: "د هارسټاد او حلال لارښود", janazah: "د جنازې او تدفین لارښود", zakat: "د زکات او سرسایې محاسبه" },
-    so: { guide: "Hagaha Harstad & Xalaal", janazah: "Hagaha Janaasada & Aaska", zakat: "Xisaabiyaha Zakada & Fidriga" },
-    tr: { guide: "Harstad & Helal Rehberi", janazah: "Cenaze (Janazah) Rehberi", zakat: "Zekât & Fitre Hesaplayıcı" },
-    ku: { guide: "Rêbera Harstad & Helal", janazah: "Rêbera Cenaze û Veşartinê", zakat: "Hesabkerê Zekat û Fitrê" }
+    nb: { guide: "Guide til Harstad & Halal", janazah: "Gravferd & Janazah", zakat: "Zakat- & Fitr-kalkulator", footerServicesHead: "Tjenester & guider" },
+    en: { guide: "Harstad & Halal Guide", janazah: "Janazah & Burial Guide", zakat: "Zakat & Fitr Calculator", footerServicesHead: "Services & Guides" },
+    ar: { guide: "دليل هارستاد والحلال", janazah: "دليل الجنائز والدفن", zakat: "حاسبة الزكاة والفطر", footerServicesHead: "الخدمات والأدلة المجتمعية" },
+    ur: { guide: "ہارسٹاڈ اور حلال گائیڈ", janazah: "جنازہ اور تدفین گائیڈ", zakat: "زکوٰۃ اور فطرانہ کیلکولیٹر", footerServicesHead: "سماجی خدمات اور گائیڈز" },
+    fa: { guide: "راهنمای هارستاد و حلال", janazah: "راهنمای جنازه و دفن", zakat: "ماشین‌حساب زکات و فطر", footerServicesHead: "خدمات و راهنماهای جامعه" },
+    ps: { guide: "د هارسټاد او حلال لارښود", janazah: "د جنازې او تدفین لارښود", zakat: "د زکات او سرسایې محاسبه", footerServicesHead: "ټولنیز خدمات او لارښودونه" },
+    so: { guide: "Hagaha Harstad & Xalaal", janazah: "Hagaha Janaasada & Aaska", zakat: "Xisaabiyaha Zakada & Fidriga", footerServicesHead: "Adeegyada & Hagayaasha" },
+    tr: { guide: "Harstad & Helal Rehberi", janazah: "Cenaze (Janazah) Rehberi", zakat: "Zekât & Fitre Hesaplayıcı", footerServicesHead: "Hizmetler & Rehberler" },
+    ku: { guide: "Rêbera Harstad & Helal", janazah: "Rêbera Cenaze û Veşartinê", zakat: "Hesabkerê Zekat û Fitrê", footerServicesHead: "Xizmet û Rêbername" }
   };
 
   function updateCommunityToolLabels() {
@@ -6682,6 +6697,7 @@
     setTxt("qi-harstad-guide-label", lbl.guide);
     setTxt("qi-janazah-label", lbl.janazah);
     setTxt("qi-zakat-label", lbl.zakat);
+    setTxt("ft-services-head", lbl.footerServicesHead || "Tjenester & guider");
     setTxt("ft-harstad-guide-label", "🧭 " + lbl.guide);
     setTxt("ft-janazah-label", "🕊️ " + lbl.janazah);
     setTxt("ft-zakat-label", "⚖️ " + lbl.zakat);
@@ -7188,7 +7204,7 @@
     body.innerHTML = `
       ${topTabsHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=10.69" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=10.70" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -7444,7 +7460,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.69" style="width:52px;height:52px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.70" style="width:52px;height:52px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -8251,7 +8267,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.69" style="width:48px;height:48px;border-radius:8px;" />
+          <img src="images/logo-main.png?v=10.70" style="width:48px;height:48px;border-radius:8px;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah)}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
