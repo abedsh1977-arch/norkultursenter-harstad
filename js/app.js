@@ -572,20 +572,21 @@
   }
 
   // =========================================================================
-  // 4B. NORWEGIAN PUBLIC HOLIDAYS (RØDE DAGER) + ISLAMIC EIDS AGENDA ENGINE
+  // 4B. NORWEGIAN PUBLIC HOLIDAYS (RØDE DAGER), SCHOOL CALENDAR & ISLAMIC EIDS
   // =========================================================================
   let holidaysModalYear = null;
-  let holidaysFilter = "all"; // all | norway | islamic
+  let holidaysFilter = "all"; // all | norway | islamic | school
   const _holidaysYearCache = {};
   let _lastHolidayBarKey = "";
 
   const HOLIDAYS_UI = {
     nb: {
       btnMini: "Offentlige helligdager",
-      modalTitle: "🗓️ Offentlige helligdager i Norge & høytider",
+      modalTitle: "🗓️ Helligdager, høytider & skoleruta i Norge",
       todayNo: "🇳🇴 Helligdag i dag:",
       todayEid: "🕌 Høytid i dag:",
       todayIsl: "🌙 Islamsk merkedag:",
+      todaySch: "🏫 Skoleruta i dag:",
       nextPrefix: "⏳ Neste:",
       todayBadge: "🎉 I dag!",
       tomorrow: "I morgen",
@@ -594,23 +595,27 @@
       filterAll: "Alle",
       filterNo: "🇳🇴 Offentlige helligdager (Norge)",
       filterIsl: "🌙 Islamske høytider",
+      filterSch: "🏫 Skoleruta & skoleferier",
       colDate: "Dato",
       colDay: "Dag",
-      colName: "Helligdag / Høytid",
+      colName: "Helligdag / Høytid / Skoleruta",
       colType: "Kategori",
       colStatus: "Status",
       tagNo: "🇳🇴 Offentlig fridag",
       tagEid: "🕌 Islamsk høytid",
       tagIsl: "🌙 Merkedag",
+      tagSch: "🏫 Skoleruta",
       legalTip: "⚖️ Trossamfunnsloven § 18 (Rett til fri): Arbeidstakere og elever som ikke tilhører Den norske kirke har rett til inntil 2 fridager per år ved egne religiøse høytider (som Id al-Fitr og Id al-Adha), ved varsel minst 14 dager i forveien.",
-      moonNote: "🌙 Islamske datoer er beregnet etter Umm al-Qura-kalenderen og kan variere med ±1 dag ved måneobservasjon."
+      moonNote: "🌙 Islamske datoer er beregnet etter Umm al-Qura-kalenderen og kan variere med ±1 dag ved måneobservasjon.",
+      schoolNote: "🏫 Skolestart og skoleferier følger standard norsk skolerute for Harstad / Troms (vinterferie uke 9, høstferie uke 40) og kan variere med noen dager mellom kommuner og planleggingsdager."
     },
     en: {
       btnMini: "Public Holidays",
-      modalTitle: "🗓️ Norwegian Public Holidays & Islamic Eids",
+      modalTitle: "🗓️ Norwegian Public Holidays, School Calendar & Eids",
       todayNo: "🇳🇴 Public Holiday:",
       todayEid: "🕌 Eid Mubarak:",
       todayIsl: "🌙 Islamic Occasion:",
+      todaySch: "🏫 School Calendar:",
       nextPrefix: "⏳ Next:",
       todayBadge: "🎉 Today!",
       tomorrow: "Tomorrow",
@@ -619,23 +624,27 @@
       filterAll: "All",
       filterNo: "🇳🇴 Public Holidays (Norway)",
       filterIsl: "🌙 Islamic Eids & Occasions",
+      filterSch: "🏫 School Start & Holidays",
       colDate: "Date",
       colDay: "Day",
-      colName: "Holiday / Occasion",
+      colName: "Holiday / School Date",
       colType: "Category",
       colStatus: "Status",
       tagNo: "🇳🇴 Public Holiday",
       tagEid: "🕌 Islamic Eid",
       tagIsl: "🌙 Islamic Day",
+      tagSch: "🏫 School Calendar",
       legalTip: "⚖️ Norwegian Religious Communities Act § 18: Employees and students outside the Church of Norway are entitled to up to 2 days off per year for their own religious holidays (such as Eid al-Fitr & Eid al-Adha) with at least 14 days' notice.",
-      moonNote: "🌙 Islamic dates follow the Umm al-Qura calendar and may shift by ±1 day depending on moon sighting."
+      moonNote: "🌙 Islamic dates follow the Umm al-Qura calendar and may shift by ±1 day depending on moon sighting.",
+      schoolNote: "🏫 School start and holiday dates follow the standard Harstad / Troms school calendar (winter break week 9, autumn break week 40) and may vary slightly by municipality or planning days."
     },
     ar: {
       btnMini: "العطلات الرسمية",
-      modalTitle: "🗓️ أجندة العطلات الرسمية في النرويج والأعياد",
+      modalTitle: "🗓️ العطلات الرسمية والأعياد والتقويم المدرسي في النرويج",
       todayNo: "🇳🇴 عطلة رسمية اليوم:",
       todayEid: "🕌 عيد مبارك اليوم:",
       todayIsl: "🌙 مناسبة إسلامية اليوم:",
+      todaySch: "🏫 التقويم المدرسي اليوم:",
       nextPrefix: "⏳ القادمة:",
       todayBadge: "🎉 اليوم!",
       tomorrow: "غداً",
@@ -644,23 +653,27 @@
       filterAll: "الكل",
       filterNo: "🇳🇴 العطلات الرسمية في النرويج",
       filterIsl: "🌙 الأعياد والمناسبات الإسلامية",
+      filterSch: "🏫 الدراسة والعطل المدرسية",
       colDate: "التاريخ",
       colDay: "اليوم",
-      colName: "العطلة / المناسبة",
+      colName: "العطلة / المناسبة / المدرسة",
       colType: "التصنيف",
       colStatus: "الحالة",
       tagNo: "🇳🇴 عطلة رسمية",
       tagEid: "🕌 عيد إسلامي",
       tagIsl: "🌙 مناسبة إسلامية",
+      tagSch: "🏫 التقويم المدرسي",
       legalTip: "⚖️ حق الإجازة في الأعياد الدينية في النرويج (Trossamfunnsloven § 18): يحق للموظفين والطلاب المسلمين في النرويج الحصول على يومي إجازة سنوياً في أعيادهم الدينية (مثل عيد الفطر وعيد الأضحى) بشرط إشعار جهة العمل أو المدرسة قبل 14 يوماً على الأقل.",
-      moonNote: "🌙 التواريخ الإسلامية محسوبة وفق تقويم أم القرى وقد تختلف بمقدار ±1 يوم حسب ثبوت رؤية الهلال."
+      moonNote: "🌙 التواريخ الإسلامية محسوبة وفق تقويم أم القرى وقد تختلف بمقدار ±1 يوم حسب ثبوت رؤية الهلال.",
+      schoolNote: "🏫 تواريخ بداية الدراسة وبداية العطل المدرسية محسوبة وفق التقويم المدرسي القياسي لبلدية هارستاد ومقاطعة ترومس (العطلة الشتوية الأسبوع 9، والعطلة الخريفية الأسبوع 40)، وقد تختلف بفارق أيام قليلة حسب البلدية أو أيام التخطيط المدرسي."
     },
     ur: {
       btnMini: "سرکاری تعطیلات",
-      modalTitle: "🗓️ ناروے کی سرکاری تعطیلات اور اسلامی عیدیں",
+      modalTitle: "🗓️ ناروے کی سرکاری تعطیلات، اسکول کیلنڈر اور عیدیں",
       todayNo: "🇳🇴 آج سرکاری تعطیل:",
       todayEid: "🕌 عید مبارک:",
       todayIsl: "🌙 اسلامی موقع:",
+      todaySch: "🏫 اسکول کیلنڈر:",
       nextPrefix: "⏳ آئندہ:",
       todayBadge: "🎉 آج!",
       tomorrow: "کل",
@@ -669,23 +682,27 @@
       filterAll: "سب",
       filterNo: "🇳🇴 ناروے کی سرکاری تعطیلات",
       filterIsl: "🌙 اسلامی عیدیں اور مواقع",
+      filterSch: "🏫 اسکول اور تعطیلات",
       colDate: "تاریخ",
       colDay: "دن",
-      colName: "تعطیل / موقع",
+      colName: "تعطیل / موقع / اسکول",
       colType: "قسم",
       colStatus: "حیثیت",
       tagNo: "🇳🇴 سرکاری تعطیل",
       tagEid: "🕌 اسلامی عید",
       tagIsl: "🌙 اسلامی دن",
+      tagSch: "🏫 اسکول کیلنڈر",
       legalTip: "⚖️ ناروے کا قانون (Trossamfunnsloven § 18): ملازمین اور طلبہ کو اپنے مذہبی تہواروں (عید الفطر اور عید الاضحیٰ) پر سال میں 2 دن کی چھٹی کا قانونی حق حاصل ہے (کم از کم 14 دن پہلے اطلاع کے ساتھ)۔",
-      moonNote: "🌙 اسلامی تاریخیں ام القریٰ کیلنڈر کے مطابق ہیں اور چاند نظر آنے کے مطابق ±1 دن کا فرق ہو سکتا ہے۔"
+      moonNote: "🌙 اسلامی تاریخیں ام القریٰ کیلنڈر کے مطابق ہیں اور چاند نظر آنے کے مطابق ±1 دن کا فرق ہو سکتا ہے۔",
+      schoolNote: "🏫 اسکول کے آغاز اور تعطیلات کی تاریخیں ہارسٹاڈ / ٹرومس کے معیاری اسکول کیلنڈر کے مطابق ہیں اور میونسپلٹی کے حساب سے معمولی فرق ہو سکتا ہے۔"
     },
     so: {
       btnMini: "Maalmaha Fasaxa",
-      modalTitle: "🗓️ Maalmaha Fasaxa Rasmiga ah ee Norway & Ciidaha",
+      modalTitle: "🗓️ Fasaxyada Norway, Dugsiyada & Ciidaha",
       todayNo: "🇳🇴 Maalin fasax ah:",
       todayEid: "🕌 Ciid Mubarak:",
       todayIsl: "🌙 Maalin Islaami ah:",
+      todaySch: "🏫 Jadwalka Dugsiga:",
       nextPrefix: "⏳ Xiga:",
       todayBadge: "🎉 Maanta!",
       tomorrow: "Berri",
@@ -694,23 +711,27 @@
       filterAll: "Dhammaan",
       filterNo: "🇳🇴 Fasaxyada Rasmiga ah (Norway)",
       filterIsl: "🌙 Ciidaha & Maalmaha Islaamka",
+      filterSch: "🏫 Dugsiyada & Fasaxyada Dugsiga",
       colDate: "Taariikhda",
       colDay: "Maalinta",
-      colName: "Fasaxa / Munaasabadda",
+      colName: "Fasaxa / Dugsiga",
       colType: "Nooca",
       colStatus: "Xaaladda",
       tagNo: "🇳🇴 Fasax Rasmi ah",
       tagEid: "🕌 Ciid Islaami ah",
       tagIsl: "🌙 Maalin Islaami ah",
+      tagSch: "🏫 Jadwalka Dugsiga",
       legalTip: "⚖️ Sharciga Norway (Trossamfunnsloven § 18): Shaqaalaha iyo ardayda Muslimiinta waxay xaq u leeyihiin ilaa 2 maalmood oo fasax ah sannadkii maalmaha Ciidda (iyadoo la ogeysiinayo ugu yaraan 14 maalmood ka hor).",
-      moonNote: "🌙 Taariikhaha Islaamku waxay ku xiran yihiin aragga bisha (±1 maalin)."
+      moonNote: "🌙 Taariikhaha Islaamku waxay ku xiran yihiin aragga bisha (±1 maalin).",
+      schoolNote: "🏫 Taariikhaha dugsigu waxay raacaan jadwalka Harstad / Troms waxayna ku kala duwanaan karaan dhowr maalmood degmooyinka."
     },
     tr: {
       btnMini: "Resmi Tatiller",
-      modalTitle: "🗓️ Norveç Resmi Tatilleri & Dini Bayramlar",
+      modalTitle: "🗓️ Norveç Resmi Tatilleri, Okul Takvimi & Bayramlar",
       todayNo: "🇳🇴 Bugün Resmi Tatil:",
       todayEid: "🕌 Bayramınız Mübarek:",
       todayIsl: "🌙 Dini Gün:",
+      todaySch: "🏫 Okul Takvimi:",
       nextPrefix: "⏳ Sıradaki:",
       todayBadge: "🎉 Bugün!",
       tomorrow: "Yarın",
@@ -719,23 +740,27 @@
       filterAll: "Tümü",
       filterNo: "🇳🇴 Norveç Resmi Tatilleri",
       filterIsl: "🌙 İslami Bayramlar & Günler",
+      filterSch: "🏫 Okul Başlangıcı & Tatilleri",
       colDate: "Tarih",
       colDay: "Gün",
-      colName: "Tatil / Özel Gün",
+      colName: "Tatil / Okul Günü",
       colType: "Kategori",
       colStatus: "Durum",
       tagNo: "🇳🇴 Resmi Tatil",
       tagEid: "🕌 Dini Bayram",
       tagIsl: "🌙 Mübarek Gün",
+      tagSch: "🏫 Okul Takvimi",
       legalTip: "⚖️ Norveç Dini Topluluklar Yasası § 18: Çalışanlar ve öğrenciler kendi dini bayramlarında (Ramazan ve Kurban Bayramı) en az 14 gün önceden bildirmek şartıyla yılda 2 güne kadar izin hakkına sahiptir.",
-      moonNote: "🌙 Dini günler hilal görülmesine göre ±1 gün değişiklik gösterebilir."
+      moonNote: "🌙 Dini günler hilal görülmesine göre ±1 gün değişiklik gösterebilir.",
+      schoolNote: "🏫 Okul başlangıç ve tatil tarihleri Harstad / Troms standart okul takvimine (kış tatili 9. hafta, sonbahar tatili 40. hafta) göredir; belediyelere göre birkaç gün değişebilir."
     },
     ku: {
       btnMini: "Betlaneyên Fermî",
-      modalTitle: "🗓️ Betlaneyên Fermî yên Norwêcê û Cejnên Îslamî",
+      modalTitle: "🗓️ Betlaneyên Norwêcê, Salnameya Dibistanê û Cejn",
       todayNo: "🇳🇴 Îro Betlane ye:",
       todayEid: "🕌 Cejna we Pîroz be:",
       todayIsl: "🌙 Roja Îslamî:",
+      todaySch: "🏫 Salnameya Dibistanê:",
       nextPrefix: "⏳ Ya Bê:",
       todayBadge: "🎉 Îro!",
       tomorrow: "Sibê",
@@ -744,16 +769,19 @@
       filterAll: "Hemû",
       filterNo: "🇳🇴 Betlaneyên Fermî (Norwêc)",
       filterIsl: "🌙 Cejn û Rojên Îslamî",
+      filterSch: "🏫 Dibistan û Betlaneyên Dibistanê",
       colDate: "Dîrok",
       colDay: "Roj",
-      colName: "Betlane / Cejn",
+      colName: "Betlane / Dibistan",
       colType: "Beş",
       colStatus: "Rewş",
       tagNo: "🇳🇴 Betlaneya Fermî",
       tagEid: "🕌 Cejna Îslamî",
       tagIsl: "🌙 Roja Îslamî",
+      tagSch: "🏫 Salnameya Dibistanê",
       legalTip: "⚖️ Qanûna Norwêcê (Trossamfunnsloven § 18): Karker û xwendekarên misilman mafê heta 2 rojên betlaneyê di salê de di cejnên xwe yên olî de hene (bi agahdarkirina herî kêm 14 roj berê).",
-      moonNote: "🌙 Dîrokên Îslamî li gorî dîtina heyvê dikarin ±1 roj biguherin."
+      moonNote: "🌙 Dîrokên Îslamî li gorî dîtina heyvê dikarin ±1 roj biguherin.",
+      schoolNote: "🏫 Dîrokên destpêka dibistanê û betlaneyan li gorî salnameya Harstad / Troms ne û dibe ku li gorî şaredariyan çend rojan biguherin."
     }
   };
 
@@ -784,6 +812,138 @@
 
   function addUtcDays(dt, days) {
     return new Date(dt.getTime() + days * 86400000);
+  }
+
+  function getIsoWeekMondayUTC(year, isoWeek) {
+    // ISO week 1 always contains Jan 4; find Monday of week 1 then add (isoWeek - 1) weeks
+    const jan4 = new Date(Date.UTC(year, 0, 4));
+    const dow = jan4.getUTCDay() || 7; // 1=Mon .. 7=Sun
+    const week1Mon = addUtcDays(jan4, 1 - dow);
+    return addUtcDays(week1Mon, (isoWeek - 1) * 7);
+  }
+
+  function getNorwegianSchoolDatesForYear(year) {
+    const ea = computeGregorianEasterUTC(year);
+
+    // 1. Start of Spring Semester (first Mon–Thu on or after Jan 2)
+    let springStart = new Date(Date.UTC(year, 0, 2));
+    while (springStart.getUTCDay() === 0 || springStart.getUTCDay() === 5 || springStart.getUTCDay() === 6) {
+      springStart = addUtcDays(springStart, 1);
+    }
+
+    // 2. Winter School Holiday Start (Vinterferie – Harstad / Troms: ISO Week 9)
+    const winterStart = getIsoWeekMondayUTC(year, 9);
+
+    // 3. Easter School Holiday Start (Påskeferie – Monday of Holy Week, Easter - 6 days)
+    const easterBreakStart = addUtcDays(ea, -6);
+
+    // 4. Summer School Holiday Start (Sommerferie – first Monday on or after June 19)
+    let summerStart = new Date(Date.UTC(year, 5, 19));
+    while (summerStart.getUTCDay() !== 1) {
+      summerStart = addUtcDays(summerStart, 1);
+    }
+
+    // 5. Start of New School Year (Skolestart – first Monday on or after August 16)
+    let schoolYearStart = new Date(Date.UTC(year, 7, 16));
+    while (schoolYearStart.getUTCDay() !== 1) {
+      schoolYearStart = addUtcDays(schoolYearStart, 1);
+    }
+
+    // 6. Autumn School Holiday Start (Høstferie – Harstad / Troms: ISO Week 40)
+    const autumnBreakStart = getIsoWeekMondayUTC(year, 40);
+
+    // 7. Christmas School Holiday Start (Juleferie – first weekday on or after Dec 21)
+    let xmasBreakStart = new Date(Date.UTC(year, 11, 21));
+    while (xmasBreakStart.getUTCDay() === 0 || xmasBreakStart.getUTCDay() === 6) {
+      xmasBreakStart = addUtcDays(xmasBreakStart, 1);
+    }
+
+    return [
+      {
+        iso: formatUtcIso(springStart), kind: "school", nbOfficial: "Skolestart etter juleferie",
+        names: {
+          nb: "Skolestart (etter juleferie / vårsemester)",
+          en: "School Resumes (Spring Term Start)",
+          ar: "بداية الدراسة (الفصل الربيعي بعد عطلة الشتاء)",
+          ur: "اسکول کا آغاز (موسمِ بہار سمسٹر)",
+          so: "Bilowga Dugsiga (Kaddib fasaxa jiilaalka)",
+          tr: "Okul Başlangıcı (Bahar Dönemi)",
+          ku: "Destpêka Dibistanê (Demsala Biharê)"
+        }
+      },
+      {
+        iso: formatUtcIso(winterStart), kind: "school", nbOfficial: "Vinterferie (uke 9)",
+        names: {
+          nb: "Start på vinterferie (uke 9 – Harstad/Troms)",
+          en: "Start of Winter School Holiday (Week 9 – Harstad/Troms)",
+          ar: "بداية العطلة المدرسية الشتوية (الأسبوع 9 – هارستاد/ترومس)",
+          ur: "سردیوں کی اسکول تعطیلات کا آغاز (ہفتہ 9)",
+          so: "Bilowga Fasaxa Jiilaalka ee Dugsiga (Usbuuca 9)",
+          tr: "Kış Okul Tatili Başlangıcı (9. Hafta – Harstad/Troms)",
+          ku: "Destpêka Betlaneya Zivistanê ya Dibistanê (Hefteya 9)"
+        }
+      },
+      {
+        iso: formatUtcIso(easterBreakStart), kind: "school", nbOfficial: "Påskeferie (skole)",
+        names: {
+          nb: "Start på påskeferie for skolene",
+          en: "Start of Easter School Holiday",
+          ar: "بداية عطلة الفصح المدرسية",
+          ur: "ایسٹر اسکول تعطیلات کا آغاز",
+          so: "Bilowga Fasaxa Easter ee Dugsiyada",
+          tr: "Paskalya Okul Tatili Başlangıcı",
+          ku: "Destpêka Betlaneya Paskalyayê ya Dibistanan"
+        }
+      },
+      {
+        iso: formatUtcIso(summerStart), kind: "school", nbOfficial: "Sommerferie (skole)",
+        names: {
+          nb: "Start på sommerferie for skolene",
+          en: "Start of Summer School Holiday",
+          ar: "بداية العطلة المدرسية الصيفية",
+          ur: "گرمیوں کی اسکول تعطیلات کا آغاز",
+          so: "Bilowga Fasaxa Xagaaga ee Dugsiyada",
+          tr: "Yaz Okul Tatili Başlangıcı",
+          ku: "Destpêka Betlaneya Havînê ya Dibistanan"
+        }
+      },
+      {
+        iso: formatUtcIso(schoolYearStart), kind: "school", nbOfficial: "Skolestart (nytt skoleår)",
+        names: {
+          nb: "Skolestart – nytt skoleår (høstsemester)",
+          en: "Start of New School Year (Autumn Term)",
+          ar: "بداية العام الدراسي الجديد (الفصل الخريفي)",
+          ur: "نئے تعلیمی سال کا آغاز (خزاں سمسٹر)",
+          so: "Bilowga Sannad-dugsiyeedka Cusub",
+          tr: "Yeni Eğitim-Öğretim Yılı Başlangıcı",
+          ku: "Destpêka Sala Nû ya Xwendinê"
+        }
+      },
+      {
+        iso: formatUtcIso(autumnBreakStart), kind: "school", nbOfficial: "Høstferie (uke 40)",
+        names: {
+          nb: "Start på høstferie (uke 40 – Harstad/Troms)",
+          en: "Start of Autumn School Holiday (Week 40 – Harstad/Troms)",
+          ar: "بداية العطلة المدرسية الخريفية (الأسبوع 40 – هارستاد/ترومس)",
+          ur: "خزاں کی اسکول تعطیلات کا آغاز (ہفتہ 40)",
+          so: "Bilowga Fasaxa Dayrta ee Dugsiga (Usbuuca 40)",
+          tr: "Sonbahar Okul Tatili Başlangıcı (40. Hafta – Harstad/Troms)",
+          ku: "Destpêka Betlaneya Payîzê ya Dibistanê (Hefteya 40)"
+        }
+      },
+      {
+        iso: formatUtcIso(xmasBreakStart), kind: "school", nbOfficial: "Juleferie (skole)",
+        names: {
+          nb: "Start på juleferie for skolene",
+          en: "Start of Christmas School Holiday",
+          ar: "بداية عطلة عيد الميلاد المدرسية",
+          ur: "کرسمس اسکول تعطیلات کا آغاز",
+          so: "Bilowga Fasaxa Kirismaska ee Dugsiyada",
+          tr: "Noel / Yılbaşı Okul Tatili Başlangıcı",
+          ku: "Destpêka Betlaneya Noelê ya Dibistanan"
+        }
+      }
+    ];
   }
 
   function getNorwegianHolidaysForYear(year) {
@@ -858,7 +1018,6 @@
         }
       } catch {}
     }
-    // Pure-JS tabular Islamic calendar fallback (never fails)
     const jd = Math.floor(shifted.getTime() / 86400000) + 2440588;
     let l = jd - 1948440 + 10632;
     const n = Math.floor((l - 1) / 10631);
@@ -923,7 +1082,10 @@
     const cacheKey = `${year}::${off}`;
     if (_holidaysYearCache[cacheKey]) return _holidaysYearCache[cacheKey];
 
-    const list = [...getNorwegianHolidaysForYear(year)];
+    const list = [
+      ...getNorwegianHolidaysForYear(year),
+      ...getNorwegianSchoolDatesForYear(year)
+    ];
     const startUtc = Date.UTC(year, 0, 1);
     const endUtc = Date.UTC(year + 1, 0, 1);
     for (let ts = startUtc; ts < endUtc; ts += 86400000) {
@@ -940,7 +1102,8 @@
       }
     }
 
-    list.sort((a, b) => a.iso.localeCompare(b.iso) || (a.kind === "norway" ? -1 : 1));
+    const kindOrder = { norway: 0, eid: 1, islamic: 2, school: 3 };
+    list.sort((a, b) => a.iso.localeCompare(b.iso) || ((kindOrder[a.kind] || 9) - (kindOrder[b.kind] || 9)));
     _holidaysYearCache[cacheKey] = list;
     return list;
   }
@@ -960,10 +1123,10 @@
   function getNextUpcomingHoliday(todayIso) {
     const y = parseInt(todayIso.slice(0, 4), 10);
     const combined = [...getAllHolidaysForYear(y), ...getAllHolidaysForYear(y + 1)];
-    // Prioritize official Norwegian public holidays and Islamic Eids (skip days 2-4 of Eid for "next upcoming" teaser)
+    // Prioritize official Norwegian public holidays, Islamic Eids, and school dates (skip days 2-4 of Eid)
     const found = combined.find(h => {
       if (h.iso <= todayIso) return false;
-      if (h.kind === "norway") return true;
+      if (h.kind === "norway" || h.kind === "school") return true;
       const nbTxt = (h.names && h.names.nb) || "";
       if (h.kind === "eid") return nbTxt.includes("1. dag");
       return true;
@@ -973,7 +1136,7 @@
 
   function formatHolidayDisplayName(h, lang) {
     const base = U.pickLang(h.names, lang);
-    if (h.kind === "norway" && lang !== "nb" && h.nbOfficial) {
+    if ((h.kind === "norway" || h.kind === "school") && lang !== "nb" && h.nbOfficial) {
       return `${base} (${h.nbOfficial})`;
     }
     return base;
@@ -1017,14 +1180,15 @@
     if (btnLbl) btnLbl.textContent = ui.btnMini;
 
     const todayList = getHolidaysOnIso(todayIso);
-    bar.classList.remove("is-today-no", "is-today-eid");
+    bar.classList.remove("is-today-no", "is-today-eid", "is-today-sch");
 
     if (todayList.length) {
       const hasEid = todayList.some(h => h.kind === "eid" || h.kind === "islamic");
       const hasNo = todayList.some(h => h.kind === "norway");
-      bar.classList.add(hasEid ? "is-today-eid" : "is-today-no");
+      const hasSch = todayList.some(h => h.kind === "school");
+      bar.classList.add(hasEid ? "is-today-eid" : (hasNo ? "is-today-no" : (hasSch ? "is-today-sch" : "is-today-no")));
       statusEl.innerHTML = todayList.map(h => {
-        const prefix = h.kind === "norway" ? ui.todayNo : (h.kind === "eid" ? ui.todayEid : ui.todayIsl);
+        const prefix = h.kind === "norway" ? ui.todayNo : (h.kind === "eid" ? ui.todayEid : (h.kind === "school" ? ui.todaySch : ui.todayIsl));
         return `<div class="prayer-holiday-today-badge"><span>${U.escapeHtml(prefix)}</span> <span>${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}</span></div>`;
       }).join("");
     } else {
@@ -1032,7 +1196,7 @@
       if (nextH) {
         const daysLeft = diffIsoDays(todayIso, nextH.iso);
         const countdownTxt = daysLeft === 1 ? ui.tomorrow : ui.inDays(daysLeft);
-        const icon = nextH.kind === "norway" ? "🇳🇴" : (nextH.kind === "eid" ? "🕌" : "🌙");
+        const icon = nextH.kind === "norway" ? "🇳🇴" : (nextH.kind === "eid" ? "🕌" : (nextH.kind === "school" ? "🏫" : "🌙"));
         statusEl.innerHTML = `<span class="prayer-holiday-next-hint">${U.escapeHtml(ui.nextPrefix)} ${icon} <strong>${U.escapeHtml(U.pickLang(nextH.names, currentLang))}</strong> (${U.escapeHtml(formatHolidayShortDate(nextH.iso, currentLang))} • ${U.escapeHtml(countdownTxt)})</span>`;
       } else {
         statusEl.innerHTML = "";
@@ -1067,6 +1231,7 @@
     const filtered = allItems.filter(h => {
       if (holidaysFilter === "norway") return h.kind === "norway";
       if (holidaysFilter === "islamic") return h.kind === "eid" || h.kind === "islamic";
+      if (holidaysFilter === "school") return h.kind === "school";
       return true;
     });
 
@@ -1077,7 +1242,7 @@
     if (todayHits.length) {
       highlightBanner = `
         <div class="alert-box alert-success" style="font-size:0.9rem;font-weight:700;">
-          🎉 ${todayHits.map(h => `${h.kind === "norway" ? ui.todayNo : (h.kind === "eid" ? ui.todayEid : ui.todayIsl)} <strong>${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}</strong>`).join(" • ")}
+          🎉 ${todayHits.map(h => `${h.kind === "norway" ? ui.todayNo : (h.kind === "eid" ? ui.todayEid : (h.kind === "school" ? ui.todaySch : ui.todayIsl))} <strong>${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}</strong>`).join(" • ")}
         </div>`;
     } else if (nextOverall) {
       const dLeft = diffIsoDays(todayIso, nextOverall.iso);
@@ -1089,12 +1254,14 @@
     }
 
     const noCount = allItems.filter(h => h.kind === "norway").length;
-    const islCount = allItems.filter(h => h.kind !== "norway").length;
+    const islCount = allItems.filter(h => h.kind === "eid" || h.kind === "islamic").length;
+    const schCount = allItems.filter(h => h.kind === "school").length;
 
     const filterPillsHtml = `
       <div class="filter-pills" id="holidays-filter-pills" style="margin-bottom:12px;">
         <button type="button" class="filter-pill ${holidaysFilter === "all" ? "active" : ""}" data-hol-filter="all">${U.escapeHtml(ui.filterAll)} (${allItems.length})</button>
         <button type="button" class="filter-pill ${holidaysFilter === "norway" ? "active" : ""}" data-hol-filter="norway">${U.escapeHtml(ui.filterNo)} (${noCount})</button>
+        <button type="button" class="filter-pill ${holidaysFilter === "school" ? "active" : ""}" data-hol-filter="school">${U.escapeHtml(ui.filterSch)} (${schCount})</button>
         <button type="button" class="filter-pill ${holidaysFilter === "islamic" ? "active" : ""}" data-hol-filter="islamic">${U.escapeHtml(ui.filterIsl)} (${islCount})</button>
       </div>`;
 
@@ -1110,7 +1277,9 @@
         ? `<span class="hol-badge-no">${U.escapeHtml(ui.tagNo)}</span>`
         : (h.kind === "eid"
             ? `<span class="hol-badge-eid">${U.escapeHtml(ui.tagEid)}</span>`
-            : `<span class="hol-badge-isl">${U.escapeHtml(ui.tagIsl)}</span>`);
+            : (h.kind === "school"
+                ? `<span class="hol-badge-sch">${U.escapeHtml(ui.tagSch)}</span>`
+                : `<span class="hol-badge-isl">${U.escapeHtml(ui.tagIsl)}</span>`));
       const statusTxt = isToday
         ? `<span style="color:#065f46;font-weight:800;">${U.escapeHtml(ui.todayBadge)}</span>`
         : (isPast
@@ -1149,6 +1318,7 @@
       ${tableHtml}
       <div class="alert-box alert-warn" style="margin-top:14px;font-size:0.83rem;line-height:1.65;">
         ${U.escapeHtml(ui.legalTip)}
+        <div style="margin-top:6px;opacity:0.9;">${U.escapeHtml(ui.schoolNote)}</div>
         <div style="margin-top:6px;opacity:0.88;">${U.escapeHtml(ui.moonNote)}</div>
       </div>`;
 
@@ -1169,12 +1339,13 @@
           <thead><tr><th>${U.escapeHtml(ui.colDate)}</th><th>${U.escapeHtml(ui.colDay)}</th><th>${U.escapeHtml(ui.colName)}</th><th>${U.escapeHtml(ui.colType)}</th></tr></thead>
           <tbody>${filtered.map(h => {
             const [yy, mm, dd] = h.iso.split("-");
-            const tLbl = h.kind === "norway" ? ui.tagNo : (h.kind === "eid" ? ui.tagEid : ui.tagIsl);
+            const tLbl = h.kind === "norway" ? ui.tagNo : (h.kind === "eid" ? ui.tagEid : (h.kind === "school" ? ui.tagSch : ui.tagIsl));
             return `<tr><td dir="ltr">${dd}.${mm}.${yy}</td><td>${U.escapeHtml(formatHolidayWeekday(h.iso, currentLang))}</td><td><strong>${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}</strong></td><td>${U.escapeHtml(tLbl)}</td></tr>`;
           }).join("")}</tbody>
         </table>
         <div style="margin-top:10px;font-size:8pt;color:#333;line-height:1.5;">
           <div>${U.escapeHtml(ui.legalTip)}</div>
+          <div style="margin-top:4px;">${U.escapeHtml(ui.schoolNote)}</div>
           <div style="margin-top:4px;">${U.escapeHtml(ui.moonNote)}</div>
         </div>
       </div>`;
@@ -1933,12 +2104,16 @@
       const dayHols = getHolidaysOnIso(iso);
       const holBadges = dayHols.map(h => {
         const nm = U.pickLang(h.names, currentLang);
-        const cls = h.kind === "norway" ? "mp-hol-tag" : "mp-hol-tag is-isl";
-        const ic = h.kind === "norway" ? "🇳🇴" : (h.kind === "eid" ? "🕌" : "🌙");
+        const cls = h.kind === "norway" ? "mp-hol-tag" : (h.kind === "school" ? "mp-hol-tag is-sch" : "mp-hol-tag is-isl");
+        const ic = h.kind === "norway" ? "🇳🇴" : (h.kind === "eid" ? "🕌" : (h.kind === "school" ? "🏫" : "🌙"));
         return `<span class="${cls}" title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}">${ic} ${U.escapeHtml(nm)}</span>`;
       }).join("");
       const rowBg = dayHols.length
-        ? (dayHols.some(h => h.kind !== "norway") ? "background:#ecfdf5;font-weight:800;" : "background:#fef2f2;font-weight:800;")
+        ? (dayHols.some(h => h.kind === "eid" || h.kind === "islamic")
+            ? "background:#ecfdf5;font-weight:800;"
+            : (dayHols.some(h => h.kind === "norway")
+                ? "background:#fef2f2;font-weight:800;"
+                : "background:#f0f9ff;font-weight:700;"))
         : (isFri ? "font-weight:800;background:#fdf6e7;" : "");
       rows.push(`
         <tr style="${rowBg}">
