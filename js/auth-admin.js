@@ -690,6 +690,22 @@
 
   const DEFAULT_HALAL_PLACES = [
     {
+      id: "hl_kamils",
+      type: "grocery",
+      name: "Kamils AS – Internasjonal matbutikk",
+      address: "Rikard Kaarbøs gate 14-16, 9405 Harstad",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Kamils+AS+Rikard+Kaarb%C3%B8s+gate+14-16%2C+9405+Harstad",
+      note: {
+        nb: "Internasjonal matbutikk i Harstad sentrum med utvalgte halal-produkter, krydder, ris og dagligvarer. Tlf: +47 92 94 55 50.",
+        en: "International grocery store in central Harstad offering selected halal products, spices, rice, and groceries. Phone: +47 92 94 55 50.",
+        ar: "متجر بقالة دولي في وسط هارستاد يوفّر منتجات حلال، بهارات، أرز ومواد غذائية متنوعة. الهاتف: 50 55 94 92 47+.",
+        ur: "ہارسٹاڈ سینٹر میں انٹرنیشنل گروسری اسٹور جہاں حلال مصنوعات، مصالحے اور چاول دستیاب ہیں۔ فون: +47 92 94 55 50۔",
+        so: "Dukaan raashin caalami ah oo ku yaalla bartamaha Harstad oo laga helo badeecooyin xalaal ah iyo xawaash. Tel: +47 92 94 55 50.",
+        tr: "Harstad merkezde helal ürünler, baharat, pirinç ve uluslararası gıda çeşitleri sunan market. Tel: +47 92 94 55 50.",
+        ku: "Firoşgeha xwarinên navneteweyî li navenda Harstadê bi berhemên helal, biharat û birinc. Tel: +47 92 94 55 50."
+      }
+    },
+    {
       id: "hl_1",
       type: "grocery",
       name: "Internasjonal & Asiatisk Matbutikk – Harstad Sentrum",
@@ -746,6 +762,8 @@
     }
     if (!Array.isArray(obj.settings.halalPlaces) || !obj.settings.halalPlaces.length) {
       obj.settings.halalPlaces = JSON.parse(JSON.stringify(DEFAULT_HALAL_PLACES));
+    } else if (!obj.settings.halalPlaces.some(h => h && (h.id === "hl_kamils" || /kamils/i.test(h.name || "")))) {
+      obj.settings.halalPlaces.unshift(JSON.parse(JSON.stringify(DEFAULT_HALAL_PLACES[0])));
     }
     if (!obj.settings.janazah || typeof obj.settings.janazah !== "object") {
       obj.settings.janazah = JSON.parse(JSON.stringify(DEFAULT_JANAZAH_CONFIG));
