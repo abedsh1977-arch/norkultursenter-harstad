@@ -379,8 +379,7 @@
       <article class="news-card">
         <div class="news-thumb-wrap">
           <img src="${item.image || ""}" class="news-thumb" alt="${U.escapeHtml(resolveGreetingField(item, "title"))}" />
-          ${item.image ? `<img src="${item.image}" class="media-bg-blur" aria-hidden="true" alt="" />` : ""}
-          <img src="images/logo.png" class="img-watermark" alt="" />
+          ${U.watermarkImgHtml(item.image, item.cleanWatermark)}
           <span class="news-cat-tag">${U.escapeHtml(badge)}</span>
         </div>
         <div class="news-body">
@@ -809,9 +808,8 @@
       const imgSrc = item.image || "images/mosque-exterior.jpg";
       return `
       <div class="carousel-slide ${idx === heroSlideIdx ? "active" : ""}" data-slide-idx="${idx}">
-        <img src="${imgSrc}" class="carousel-main-img" alt="${U.escapeHtml(U.pickLang(item.title, currentLang))}" />
-        <img src="${imgSrc}" class="media-bg-blur" aria-hidden="true" alt="" />
-        <img src="images/logo.png" class="img-watermark" alt="" />
+        <img src="${imgSrc}" alt="${U.escapeHtml(U.pickLang(item.title, currentLang))}" />
+        ${U.watermarkImgHtml(imgSrc, item.cleanWatermark)}
         <div class="carousel-overlay">
           <span class="carousel-cat-pill">${U.escapeHtml(getCategoryLabel(item.category))}</span>
           <h2 class="carousel-title">${U.escapeHtml(U.pickLang(item.title, currentLang))}</h2>
@@ -950,8 +948,7 @@
       <article class="news-card">
         <div class="news-thumb-wrap">
           <img src="${item.image || "images/mosque-exterior.jpg"}" class="news-thumb" alt="${U.escapeHtml(U.pickLang(item.title, currentLang))}" />
-          <img src="${item.image || "images/mosque-exterior.jpg"}" class="media-bg-blur" aria-hidden="true" alt="" />
-          <img src="images/logo.png" class="img-watermark" alt="" />
+          ${U.watermarkImgHtml(item.image || "images/mosque-exterior.jpg", item.cleanWatermark)}
           <span class="news-cat-tag">${U.escapeHtml(getCategoryLabel(item.category))}</span>
         </div>
         <div class="news-body">
@@ -1019,7 +1016,8 @@
         const idx = parseInt(m[1], 10) - 1;
         if (inlines[idx]) {
           usedIdx.add(idx);
-          return `<div class="article-inline-img-wrap"><img src="${inlines[idx]}" class="inline-photo" alt="" /><img src="images/logo.png" class="img-watermark" alt="" /></div>`;
+          const isClean = Array.isArray(item.inlineCleanFlags) && !!item.inlineCleanFlags[idx];
+          return `<div class="article-inline-img-wrap"><img src="${inlines[idx]}" class="inline-photo" alt="" />${U.watermarkImgHtml(inlines[idx], isClean)}</div>`;
         }
         return "";
       }
@@ -1029,7 +1027,8 @@
     // Append any extra inline images that were uploaded without explicit [IMGx] tags
     inlines.forEach((src, idx) => {
       if (!usedIdx.has(idx)) {
-        blocks.push(`<div class="article-inline-img-wrap"><img src="${src}" class="inline-photo" alt="" /><img src="images/logo.png" class="img-watermark" alt="" /></div>`);
+        const isClean = Array.isArray(item.inlineCleanFlags) && !!item.inlineCleanFlags[idx];
+        blocks.push(`<div class="article-inline-img-wrap"><img src="${src}" class="inline-photo" alt="" />${U.watermarkImgHtml(src, isClean)}</div>`);
       }
     });
 
@@ -1061,7 +1060,7 @@
         </div>
         <div class="article-inline-img-wrap" style="margin-top:0;">
           <img src="${item.image || "images/mosque-exterior.jpg"}" class="inline-photo" alt="" />
-          <img src="images/logo.png" class="img-watermark" alt="" />
+          ${U.watermarkImgHtml(item.image || "images/mosque-exterior.jpg", item.cleanWatermark)}
         </div>
         <div class="article-content-block">${renderArticleBodyWithInlineImages(item)}</div>
         ${pdfBlock}
@@ -1763,9 +1762,9 @@
         </div>
       </div>
       <div class="gallery-grid">
-        <div class="gallery-card"><div class="gallery-media-wrap"><img src="images/mosque-exterior.jpg" class="media-main-img" alt="" /><img src="images/mosque-exterior.jpg" class="media-bg-blur" aria-hidden="true" alt="" /></div></div>
-        <div class="gallery-card"><div class="gallery-media-wrap"><img src="images/mosque-hall-1.jpg" class="media-main-img" alt="" /><img src="images/mosque-hall-1.jpg" class="media-bg-blur" aria-hidden="true" alt="" /></div></div>
-        <div class="gallery-card"><div class="gallery-media-wrap"><img src="images/mosque-hall-2.jpg" class="media-main-img" alt="" /><img src="images/mosque-hall-2.jpg" class="media-bg-blur" aria-hidden="true" alt="" /></div></div>
+        <div class="gallery-card"><div class="gallery-media-wrap"><img src="images/mosque-exterior.jpg" alt="" /></div></div>
+        <div class="gallery-card"><div class="gallery-media-wrap"><img src="images/mosque-hall-1.jpg" alt="" /></div></div>
+        <div class="gallery-card"><div class="gallery-media-wrap"><img src="images/mosque-hall-2.jpg" alt="" /></div></div>
       </div>
       <div style="margin-top:14px;text-align:center;">
         <a href="https://maps.google.com/?q=Strandgata+19,+9405+Harstad,+Norway" target="_blank" rel="noopener" class="btn btn-primary">📍 Strandgata 19, 9405 Harstad (Google Maps)</a>
@@ -1797,9 +1796,8 @@
       gridEl.innerHTML = items.map(p => `
         <div class="gallery-card">
           <div class="gallery-media-wrap">
-            <img src="${p.src}" class="media-main-img" alt="${U.escapeHtml(U.pickLang(p.caption, currentLang))}" />
-            <img src="${p.src}" class="media-bg-blur" aria-hidden="true" alt="" />
-            <img src="images/logo.png" class="img-watermark" alt="" />
+            <img src="${p.src}" alt="${U.escapeHtml(U.pickLang(p.caption, currentLang))}" />
+            ${U.watermarkImgHtml(p.src, p.cleanWatermark)}
           </div>
           <div class="gallery-caption">${U.escapeHtml(U.pickLang(p.caption, currentLang))}</div>
         </div>
