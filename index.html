@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.46" />
+  <link rel="stylesheet" href="css/styles.css?v=10.47" />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <style id="nks-quran-reader-styles">
     .qr-toolbar {
@@ -162,13 +162,29 @@
     }
   </style>
   <style id="nks-news-typography-styles">
-    /* Compact, refined typography for Hero Carousel & News Headlines */
+    /* Preserve original photo colors across Hero Carousel; gentle gradient ONLY over the bottom ~1/3 behind text */
+    #hero-carousel .carousel-slide::before,
+    #hero-carousel .carousel-slide::after {
+      display: none !important;
+      background: none !important;
+    }
+    #hero-carousel .carousel-slide img {
+      filter: none !important;
+      opacity: 1 !important;
+    }
     #hero-carousel .carousel-overlay {
-      padding: 20px 16px 10px !important;
+      top: auto !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: 36% !important;
+      padding: 26px 16px 10px !important;
       background: linear-gradient(
         to top,
-        rgba(7, 22, 38, 0.88) 0%,
-        rgba(7, 22, 38, 0.56) 62%,
+        rgba(7, 22, 38, 0.78) 0%,
+        rgba(7, 22, 38, 0.42) 52%,
         rgba(7, 22, 38, 0) 100%
       ) !important;
     }
@@ -369,7 +385,7 @@
     }
   </style>
   <style id="nks-holidays-styles">
-    /* Compact Holiday Indicator + Small "Public Holidays" Button inside Prayer Card */
+    /* Compact Translucent Holiday Indicator + Subtle "Public Holidays" Button inside Prayer Card */
     .prayer-holiday-bar {
       display: flex;
       align-items: center;
@@ -379,24 +395,25 @@
       margin: 0 0 10px;
       padding: 6px 9px;
       border-radius: 10px;
-      background: #fdf9ef;
-      border: 1px solid #e3cf9d;
-      color: #0b2239;
+      background: rgba(253, 249, 239, 0.08);
+      border: 1px solid rgba(227, 207, 157, 0.24);
+      color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(4px);
     }
     .prayer-holiday-bar.is-today-no {
-      background: #fef2f2;
-      border-color: #fca5a5;
+      background: rgba(220, 38, 38, 0.16);
+      border-color: rgba(252, 165, 165, 0.42);
     }
     .prayer-holiday-bar.is-today-eid {
-      background: linear-gradient(135deg, #fef9e7 0%, #ecfdf5 100%);
-      border-color: #c99738;
+      background: linear-gradient(135deg, rgba(201, 151, 56, 0.18) 0%, rgba(16, 185, 129, 0.18) 100%);
+      border-color: rgba(201, 151, 56, 0.48);
     }
     .prayer-holiday-status {
       flex: 1 1 155px;
       min-width: 0;
       font-size: 0.74rem;
       line-height: 1.4;
-      color: #0b2239;
+      color: rgba(255, 255, 255, 0.9);
     }
     .prayer-holiday-today-badge {
       display: inline-flex;
@@ -404,18 +421,18 @@
       gap: 4px;
       font-weight: 800;
       font-size: 0.76rem;
-      color: #991b1b;
+      color: #fecaca;
     }
     .prayer-holiday-bar.is-today-eid .prayer-holiday-today-badge {
-      color: #065f46;
+      color: #a7f3d0;
     }
     .prayer-holiday-next-hint {
       font-size: 0.73rem;
-      color: #334155;
+      color: rgba(226, 236, 248, 0.88);
       font-weight: 600;
     }
     .prayer-holiday-next-hint strong {
-      color: #0b2239;
+      color: #ffffff;
       font-weight: 800;
     }
     .btn-holidays-mini {
@@ -425,18 +442,37 @@
       padding: 3px 9px;
       border-radius: 99px;
       font-size: 0.72rem;
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1.35;
       cursor: pointer;
       white-space: nowrap;
-      background: #0b2239;
+      background: rgba(11, 34, 57, 0.44);
       color: #f6dc9b;
-      border: 1px solid #c99738;
-      transition: background 0.16s ease, transform 0.16s ease;
+      border: 1px solid rgba(201, 151, 56, 0.45);
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
     }
     .btn-holidays-mini:hover {
-      background: #163a5f;
+      background: rgba(201, 151, 56, 0.22);
+      border-color: rgba(246, 220, 155, 0.75);
       transform: translateY(-1px);
+    }
+    /* Subtle inline FX source attribution inside currency pill */
+    #currency-rates-pill {
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 2px;
+    }
+    #currency-rates-pill .fx-source-sep {
+      opacity: 0.35;
+      margin: 0 3px;
+      font-weight: 400;
+    }
+    #currency-rates-pill .fx-source-inline {
+      font-size: 0.67rem;
+      font-weight: 500;
+      color: #64748b;
+      opacity: 0.92;
+      white-space: nowrap;
     }
     /* Holidays Agenda Modal Helpers */
     .hol-badge-no {
@@ -599,6 +635,8 @@
         <span class="fx-pair" dir="ltr">1 USD = <strong id="fx-usd">—</strong> NOK</span>
         <span class="fx-dot">•</span>
         <span class="fx-pair" dir="ltr">1 EUR = <strong id="fx-eur">—</strong> NOK</span>
+        <span class="fx-source-sep" aria-hidden="true">|</span>
+        <span class="fx-source-inline" id="fx-source-text">Kilde: Norges Bank</span>
       </div>
     </div>
   </div>
@@ -1144,15 +1182,15 @@
   <div id="print-root" aria-hidden="true"></div>
 
   <!-- Scripts (Static architecture — works on any web host / GitHub Pages) -->
-  <script src="js/translations.js?v=10.46"></script>
-  <script src="js/tawkit-engine.js?v=10.46"></script>
-  <script src="js/bylaws.js?v=10.46"></script>
-  <script src="js/site-data.js?v=10.46"></script>
-  <script src="js/auth-admin.js?v=10.46"></script>
-  <script src="js/app.js?v=10.46"></script>
+  <script src="js/translations.js?v=10.47"></script>
+  <script src="js/tawkit-engine.js?v=10.47"></script>
+  <script src="js/bylaws.js?v=10.47"></script>
+  <script src="js/site-data.js?v=10.47"></script>
+  <script src="js/auth-admin.js?v=10.47"></script>
+  <script src="js/app.js?v=10.47"></script>
   <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-sync.js?v=10.46"></script>
+  <script src="js/firebase-sync.js?v=10.47"></script>
 </body>
 </html>

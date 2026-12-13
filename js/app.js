@@ -1478,13 +1478,29 @@
     const usdEl = document.getElementById("fx-usd");
     const eurEl = document.getElementById("fx-eur");
     const pillEl = document.getElementById("currency-rates-pill");
+    const srcEl = document.getElementById("fx-source-text");
     if (usdEl) usdEl.textContent = liveFx.usd ? `${liveFx.usd}` : "10.85";
     if (eurEl) eurEl.textContent = liveFx.eur ? `${liveFx.eur}` : "11.65";
-    if (pillEl && liveFx.source) {
-      const srcLabel = (liveFx.source === "Norges Bank" && currentLang === "ar")
+
+    const srcPrefixMap = {
+      nb: "Kilde:",
+      en: "Source:",
+      ar: "المصدر:",
+      ur: "ماخذ:",
+      so: "Isha:",
+      tr: "Kaynak:",
+      ku: "Çavkanî:"
+    };
+    const rawSrc = liveFx.source || "Norges Bank";
+    const prefix = srcPrefixMap[currentLang] || srcPrefixMap.nb;
+    if (srcEl) {
+      srcEl.textContent = `${prefix} ${rawSrc}`;
+    }
+    if (pillEl) {
+      const tooltipSrc = (rawSrc === "Norges Bank" && currentLang === "ar")
         ? "البنك المركزي النرويجي (Norges Bank)"
-        : liveFx.source;
-      pillEl.title = liveFx.date ? `${srcLabel} (${liveFx.date})` : srcLabel;
+        : rawSrc;
+      pillEl.title = liveFx.date ? `${tooltipSrc} (${liveFx.date})` : tooltipSrc;
     }
   }
 
