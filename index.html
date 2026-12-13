@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.49" />
+  <link rel="stylesheet" href="css/styles.css?v=10.50" />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <style id="nks-quran-reader-styles">
     .qr-toolbar {
@@ -580,6 +580,282 @@
       }
     }
   </style>
+  <style id="nks-community-tools-styles">
+    /* Harstad Life Guide, Janazah Guide, Zakat Calculator & Donation Campaign Progress Bars */
+    .hg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .hg-card {
+      background: #ffffff;
+      border: 1px solid var(--border, #dce4ee);
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(11, 34, 57, 0.04);
+    }
+    .hg-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .hg-card h4 {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--andalus-deep, #0b2239);
+      line-height: 1.38;
+    }
+    .hg-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: #eef4fb;
+      color: #0b2239;
+      border: 1px solid #cbd7e6;
+      white-space: nowrap;
+    }
+    .hg-badge.is-gold {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+    .hg-badge.is-green {
+      background: #dcfce7;
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+    .hg-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--ink-muted, #475569);
+      line-height: 1.6;
+    }
+    .hg-emergency-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .hg-em-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .hg-em-num {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #b91c1c;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: block;
+    }
+    .hg-em-lbl {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #7f1d1d;
+    }
+    /* Janazah Steps */
+    .jz-contact-box {
+      background: linear-gradient(135deg, #0b2239 0%, #163a5f 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border: 1.5px solid #c99738;
+    }
+    .jz-contact-box h4 {
+      margin: 0 0 6px;
+      color: #f6dc9b;
+      font-size: 1rem;
+    }
+    .jz-contact-box a {
+      color: #fde68a;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+    .jz-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .jz-step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: #f8fbff;
+      border: 1px solid #d5e1ee;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .jz-num {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #0b2239;
+      color: #f6dc9b;
+      border: 1.5px solid #c99738;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.88rem;
+    }
+    .jz-step h5 {
+      margin: 0 0 4px;
+      font-size: 0.94rem;
+      color: #0b2239;
+    }
+    .jz-step p {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: #334155;
+    }
+    /* Zakat Calculator */
+    .zk-nisab-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #fdf9ef;
+      border: 1.5px solid #e3cf9d;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+    }
+    .zk-result-box {
+      background: linear-gradient(135deg, #0b2239 0%, #15385c 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+      border: 1.5px solid #c99738;
+    }
+    .zk-result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .zk-stat {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .zk-stat-lbl {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.8);
+      display: block;
+      margin-bottom: 3px;
+    }
+    .zk-stat-val {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #f6dc9b;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+    .zk-fitr-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .zk-fitr-stepper button {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid var(--andalus-deep, #0b2239);
+      background: #fff;
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+      color: #0b2239;
+    }
+    /* Donation Campaigns Progress Bars */
+    .don-campaigns-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .don-camp-card {
+      background: #fdfaf3;
+      border: 1.5px solid #e3cf9d;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .don-camp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .don-camp-title {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #0b2239;
+      line-height: 1.38;
+    }
+    .don-pct-pill {
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: #0b2239;
+      color: #f6dc9b;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+      direction: ltr;
+    }
+    .don-camp-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+    .don-prog-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 99px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .don-prog-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #0b2239 0%, #c99738 100%);
+      transition: width 0.35s ease;
+    }
+    .don-camp-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0b2239;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+  </style>
 </head>
 <body>
   <!-- ======================================================================
@@ -624,6 +900,15 @@
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-about">
               <img src="images/icon-about.png" class="di-img" alt="" /><span data-i18n="ddAbout">Om senteret</span>
+            </button>
+            <button type="button" class="dropdown-item" data-modal="modal-harstad-guide">
+              <span class="di-img" style="display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;">🧭</span><span id="dd-harstad-guide-label">Guide til Harstad &amp; Halal</span>
+            </button>
+            <button type="button" class="dropdown-item" data-modal="modal-janazah">
+              <span class="di-img" style="display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;">🕊️</span><span id="dd-janazah-label">Gravferd &amp; Janazah</span>
+            </button>
+            <button type="button" class="dropdown-item" data-modal="modal-zakat">
+              <span class="di-img" style="display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;">⚖️</span><span id="dd-zakat-label">Zakat- &amp; Fitr-kalkulator</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-bylaws">
               <img src="images/icon-bylaws.png" class="di-img" alt="" /><span data-i18n="ddBylaws">Vedtekter</span>
@@ -892,6 +1177,9 @@
             <li><button type="button" class="footer-link-btn" data-modal="modal-sitemap" data-i18n="footerSitemap">Nettstedskart (Sitemap)</button></li>
             <li><button type="button" class="footer-link-btn" data-modal="modal-bylaws" data-i18n="footerBylaws">Vedtekter</button></li>
             <li><button type="button" class="footer-link-btn" data-modal="modal-board" data-i18n="footerBoard">Styret & Kontakt</button></li>
+            <li><button type="button" class="footer-link-btn" data-modal="modal-harstad-guide" id="ft-harstad-guide-label">🧭 Guide til Harstad &amp; Halal</button></li>
+            <li><button type="button" class="footer-link-btn" data-modal="modal-janazah" id="ft-janazah-label">🕊️ Gravferd &amp; Janazah</button></li>
+            <li><button type="button" class="footer-link-btn" data-modal="modal-zakat" id="ft-zakat-label">⚖️ Zakat- &amp; Fitr-kalkulator</button></li>
           </ul>
         </div>
 
@@ -1057,14 +1345,50 @@
     </div>
   </div>
 
-  <!-- Donate Modal (Admin-editable Vipps, Bank Account & Vipps QR) -->
+  <!-- Donate Modal (Live Campaign Progress Bars + Vipps, Bank Account & QR + Zakat Link) -->
   <div class="modal-backdrop" id="modal-donate">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-xl">
       <div class="modal-head">
         <h3 data-i18n="donateModalTitle">Støtt oss</h3>
         <button type="button" class="modal-close" data-close-modal>&times;</button>
       </div>
       <div class="modal-body" id="donate-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Harstad Life, Services, BUA & Halal Guide Modal -->
+  <div class="modal-backdrop" id="modal-harstad-guide">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-head">
+        <h3 id="harstad-guide-modal-title">🧭 Guide til Harstad &amp; Halal</h3>
+        <button type="button" class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body" id="harstad-guide-body"></div>
+    </div>
+  </div>
+
+  <!-- Janazah & Muslim Burial Procedures in Harstad Modal -->
+  <div class="modal-backdrop" id="modal-janazah">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-head">
+        <h3 id="janazah-modal-title">🕊️ Gravferd &amp; Janazah i Harstad</h3>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="btn btn-gold btn-sm" id="btn-print-janazah">🖨️ <span data-i18n="btnPrint">Skriv ut</span></button>
+          <button type="button" class="modal-close" data-close-modal>&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" id="janazah-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Zakat & Zakat al-Fitr Calculator (NOK) Modal -->
+  <div class="modal-backdrop" id="modal-zakat">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-head">
+        <h3 id="zakat-modal-title">⚖️ Zakat- &amp; Fitr-kalkulator (NOK)</h3>
+        <button type="button" class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body" id="zakat-modal-body"></div>
     </div>
   </div>
 
@@ -1221,15 +1545,15 @@
   <div id="print-root" aria-hidden="true"></div>
 
   <!-- Scripts (Static architecture — works on any web host / GitHub Pages) -->
-  <script src="js/translations.js?v=10.49"></script>
-  <script src="js/tawkit-engine.js?v=10.49"></script>
-  <script src="js/bylaws.js?v=10.49"></script>
-  <script src="js/site-data.js?v=10.49"></script>
-  <script src="js/auth-admin.js?v=10.49"></script>
-  <script src="js/app.js?v=10.49"></script>
+  <script src="js/translations.js?v=10.50"></script>
+  <script src="js/tawkit-engine.js?v=10.50"></script>
+  <script src="js/bylaws.js?v=10.50"></script>
+  <script src="js/site-data.js?v=10.50"></script>
+  <script src="js/auth-admin.js?v=10.50"></script>
+  <script src="js/app.js?v=10.50"></script>
   <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-sync.js?v=10.49"></script>
+  <script src="js/firebase-sync.js?v=10.50"></script>
 </body>
 </html>

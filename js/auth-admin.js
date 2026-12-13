@@ -557,7 +557,154 @@
     return obj;
   }
 
-  let STORE = hydrateStaticPagesLangs(migrateLegacyIcons(loadStore()));
+
+  const DEFAULT_DONATION_CAMPAIGNS = [
+    {
+      id: "dc_building",
+      active: true,
+      targetNok: 150000,
+      raisedNok: 62500,
+      vippsCode: "",
+      title: {
+        nb: "Vedlikehold & utvikling av Apotekergården",
+        en: "Center Maintenance & Apotekergården Upgrades",
+        ar: "صيانة وتطوير مقر المركز (أبوتيكرغوردن)",
+        ur: "مرکز کی مرمت اور ترقیاتی منصوبہ",
+        so: "Dayactirka & horumarinta xarunta",
+        tr: "Merkez Bakım ve Geliştirme Projesi",
+        ku: "Parastin û pêşxistina avahiya navendê"
+      },
+      desc: {
+        nb: "Støtt oppvarming, vedlikehold og bedre fasiliteter for bønnesaler og undervisningsrom i Strandgata 19.",
+        en: "Support heating, upkeep, and improved facilities for prayer halls and classrooms at Strandgata 19.",
+        ar: "ساهم في دعم التدفئة والصيانة وتطوير قاعات الصلاة وفصول الدراسة في مقر المركز بـ Strandgata 19.",
+        ur: "نماز ہال اور تدریسی کمروں کی بہتری اور دیکھ بھال میں تعاون کریں۔",
+        so: "Taageer dayactirka hoolalka salaadda iyo fasallada waxbarashada ee Strandgata 19.",
+        tr: "Strandgata 19'daki ibadet salonları ve sınıfların bakım ve geliştirilmesine destek olun.",
+        ku: "Piştgiriya germkirin, parastin û başkirina salonên nimêj û polên xwendinê bikin."
+      }
+    },
+    {
+      id: "dc_iftar",
+      active: true,
+      targetNok: 50000,
+      raisedNok: 24000,
+      vippsCode: "",
+      title: {
+        nb: "Fellesskapsiftar & sosial støtte til familier",
+        en: "Community Iftar & Family Relief Fund",
+        ar: "مشروع إفطار الصائم والتكافل الأسري",
+        ur: "اجتماعی افطار اور خاندانی امدادی فنڈ",
+        so: "Afurka bulshada & taageerada qoysaska",
+        tr: "Topluluk İftarı ve Aile Yardımlaşma Fonu",
+        ku: "Îftara civakê û fona alîkariya malbatan"
+      },
+      desc: {
+        nb: "Bidra til felles måltider i Ramadan, høytidsgaver til barn og konfidensiell hjelp til trengende i Harstad.",
+        en: "Contribute to shared Ramadan meals, Eid gifts for children, and confidential support for families in Harstad.",
+        ar: "ساهم في موائد الإفطار الجماعي وهدايا العيد للأطفال ودعم الأسر المحتاجة في هارستاد بسرّية تامة.",
+        ur: "رمضان افطار، بچوں کے عید تحائف اور مستحق خاندانوں کی خفیہ مدد میں حصہ ڈالیں۔",
+        so: "Ka qayb qaado afurka Ramadaan, hadiyadaha carruurta iyo caawinta qoysaska.",
+        tr: "Ramazan iftarlarına, çocukların bayram hediyelerine ve ihtiyaç sahibi ailelere katkıda bulunun.",
+        ku: "Beşdarî xwarinên Remezanê, diyariyên zarokan û alîkariya malbatên hewcedar bibin."
+      }
+    },
+    {
+      id: "dc_children",
+      active: true,
+      targetNok: 35000,
+      raisedNok: 18500,
+      vippsCode: "",
+      title: {
+        nb: "Koranskolen & barne- og ungdomsaktiviteter",
+        en: "Quran School & Youth Activities",
+        ar: "دعم مدرسة القرآن الكريم وأنشطة الأطفال والشباب",
+        ur: "قرآن اسکول اور بچوں و نوجوانوں کی سرگرمیاں",
+        so: "Dugsiga Quraanka & hawlaha dhallinyarada",
+        tr: "Kur'an Okulu ve Çocuk-Gençlik Etkinlikleri",
+        ku: "Dibistana Quranê û çalakiyên zarok û ciwanan"
+      },
+      desc: {
+        nb: "Undervisningsmateriell, utflukter og trygge fritidstilbud for barn og unge i Harstad.",
+        en: "Learning materials, excursions, and safe weekend programs for children and youth in Harstad.",
+        ar: "توفير الوسائل التعليمية والرحلات والأنشطة التربوية والرياضية الآمنة لأبنائنا في هارستاد.",
+        ur: "ہارسٹاڈ کے بچوں کے لیے تعلیمی مواد، تفریحی پروگرام اور محفوظ سرگرمیاں۔",
+        so: "Qalabka waxbarashada, dalxiiska iyo hawlaha ammaanka ah ee carruurta Harstad.",
+        tr: "Harstad'daki çocuklar ve gençler için eğitim materyalleri, geziler ve güvenli etkinlikler.",
+        ku: "Kelûpelên perwerdeyê, geşt û çalakiyên ewle ji bo zarok û ciwanên li Harstad."
+      }
+    }
+  ];
+
+  const DEFAULT_HALAL_PLACES = [
+    {
+      id: "hl_1",
+      type: "grocery",
+      name: "Internasjonal & Asiatisk Matbutikk – Harstad Sentrum",
+      address: "Harstad Sentrum, 9405 Harstad",
+      mapsUrl: "https://www.google.com/maps/search/asiatisk+matbutikk+Harstad",
+      note: {
+        nb: "Krydder, ris, tørkede belgfrukter og utvalgte halal-produkter (spør i butikken eller sjekk merking).",
+        en: "Spices, rice, legumes, and selected halal products (check packaging / ask staff).",
+        ar: "بهارات وأرز وبقوليات ومنتجات حلال مختارة في وسط هارستاد (يُنصح بالتحقق من علامة الحلال أو السؤال داخل المحل).",
+        ur: "مصالحہ جات، چاول اور منتخب حلال مصنوعات (لیبل چیک کریں یا عملے سے پوچھیں)۔",
+        so: "Xawaash, bariis iyo alaabooyin xalaal ah oo la xushay (hubi calaamadda).",
+        tr: "Baharat, pirinç, bakliyat ve seçili helal ürünler (etiketleri kontrol edin).",
+        ku: "Biharat, birinc û berhemên helal ên bijartî li navenda Harstad."
+      }
+    },
+    {
+      id: "hl_2",
+      type: "grocery",
+      name: "Dagligvarekjeder i Harstad (REMA 1000 / Kiwi / Coop / Meny)",
+      address: "Harstad (flere utsalgssteder)",
+      mapsUrl: "https://www.google.com/maps/search/dagligvare+Harstad",
+      note: {
+        nb: "Fersk fisk, sjømat, vegetarprodukter, meierivarer og utvalgt frossen halal-kylling (f.eks. Alfathi / Halal-merket hos utvalgte butikker).",
+        en: "Fresh fish, seafood, dairy, vegetarian goods, and selected frozen halal chicken in larger branches.",
+        ar: "الأسماك الطازجة ومنتجات الألبان والخضار، كما تتوفر أحياناً أصناف دجاج حلال مجمد (تحقّق من شعار Halal المعتمد على العبوة).",
+        ur: "تازہ مچھلی، دودھ کی مصنوعات اور بڑے اسٹورز میں منتخب فروزن حلال چکن دستیاب ہوتا ہے۔",
+        so: "Kalluun cusub, caano iyo mararka qaar digaag barafaysan oo xalaal ah.",
+        tr: "Taze balık, süt ürünleri ve büyük şubelerde seçili dondurulmuş helal tavuk çeşitleri.",
+        ku: "Masîyên teze, berhemên şîr û li hin firoşgehên mezin mirîşka helal a qerisî."
+      }
+    }
+  ];
+
+  const DEFAULT_JANAZAH_CONFIG = {
+    coordinator: "Nor Kultursenter Harstad – Janazah-komité",
+    phone: "+47 900 00 000",
+    email: "post@norkultursenter.no",
+    cemeteryNote: {
+      nb: "Harstad kommune har eget tilrettelagt muslimsk gravfelt ved lokal gravplass (retning Qibla). Alle innbyggere har lovfestet rett til gravplass etter egen tro (Gravplassloven).",
+      en: "Harstad municipality provides a designated Muslim burial section aligned toward Qibla. All residents have a statutory right to a burial plot according to their faith (Norwegian Funeral Act).",
+      ar: "توفر بلدية هارستاد قسماً مخصصاً لدفن المسلمين باتجاه القبلة في المقبرة المحلية، ويكفل القانون النرويجي (Gravplassloven) لكل مقيم حق الدفن المجاني وفق شعائر دينه.",
+      ur: "ہارسٹاڈ میونسپلٹی میں مقامی قبرستان میں قبلہ رخ مسلم سیکشن موجود ہے اور ناروے کا قانون ہر رہائشی کو اپنے مذہب کے مطابق تدفین کا حق دیتا ہے۔",
+      so: "Degmada Harstad waxay leedahay qayb qabuuraha Muslimiinta ah oo u jeedda Qiblada, sharciga Norway-na wuxuu damaanad qaadayaa xaqa aaska.",
+      tr: "Harstad belediyesi yerel mezarlıkta Kıble yönünde Müslüman defin bölümü sunmaktadır. Norveç yasaları her sakine inancına uygun defin hakkı tanır.",
+      ku: "Şaredariya Harstadê li goristana herêmî beşekî taybet ji bo gorên misilmanan ber bi Qibleyê ve peyda dike."
+    }
+  };
+
+  function hydrateCommunityToolsDefaults(obj) {
+    if (!obj || typeof obj !== "object") return obj;
+    obj.settings = obj.settings || {};
+    if (!Array.isArray(obj.settings.donationCampaigns) || !obj.settings.donationCampaigns.length) {
+      obj.settings.donationCampaigns = JSON.parse(JSON.stringify(DEFAULT_DONATION_CAMPAIGNS));
+    }
+    if (!Array.isArray(obj.settings.halalPlaces) || !obj.settings.halalPlaces.length) {
+      obj.settings.halalPlaces = JSON.parse(JSON.stringify(DEFAULT_HALAL_PLACES));
+    }
+    if (!obj.settings.janazah || typeof obj.settings.janazah !== "object") {
+      obj.settings.janazah = JSON.parse(JSON.stringify(DEFAULT_JANAZAH_CONFIG));
+    }
+    if (!Number(obj.settings.zakatGoldNok)) obj.settings.zakatGoldNok = 950;
+    if (!Number(obj.settings.zakatSilverNok)) obj.settings.zakatSilverNok = 12;
+    if (!Number(obj.settings.zakatFitrNok)) obj.settings.zakatFitrNok = 120;
+    return obj;
+  }
+
+  let STORE = hydrateCommunityToolsDefaults(hydrateStaticPagesLangs(migrateLegacyIcons(loadStore())));
   STORE.greetings = hydrateGreetingsLangs(STORE.greetings || DEFAULT_GREETINGS);
 
   function saveStore(skipCloudPush) {
@@ -592,6 +739,7 @@
     };
     migrateLegacyIcons(STORE);
     hydrateStaticPagesLangs(STORE);
+    hydrateCommunityToolsDefaults(STORE);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(STORE));
     } catch {}
@@ -3462,6 +3610,9 @@
       ["modal-bylaws", tMain("ddBylaws")],
       ["modal-membership", tMain("navMember")],
       ["modal-donate", tMain("btnDonate")],
+      ["modal-harstad-guide", "Harstad Guide / Halal"],
+      ["modal-janazah", "Janazah / Gravferd"],
+      ["modal-zakat", "Zakat & Fitr Calculator"],
       ["modal-contact", tMain("navContact")]
     ];
 
@@ -3648,7 +3799,9 @@
     });
   }
 
-  // ---- TAB 7: BOARD (WITH BIO), DONATIONS (VIPPS/BANK/QR) & SITE CONSTANTS ----
+  // ---- TAB 7: BOARD (WITH BIO), DONATIONS (CAMPAIGNS/VIPPS/QR), ZAKAT, HALAL, JANAZAH & CONSTANTS ----
+  let editingCampaignId = null;
+  let editingHalalId = null;
   function renderAdmSettings() {
     const box = document.getElementById("adm-settings");
     if (!box) return;
@@ -3665,6 +3818,90 @@
       ku: { vippsCode: "Koda / Girêdana Vipps", tickerSec: "Dema şerîta nûçeyan (çirke)", hijriOff: "Rastkirina dîroka Hicrî (-2 heta +2 roj)", bidMode: "Moda BankID", bidDemo: "Demo / Herêmî", bidLive: "Zindî (BankID OIDC)", bidRedir: "BankID Redirect URL" }
     };
     const SL = SET_I18N[lang] || SET_I18N.nb;
+    const CT_ADM = {
+      nb: {
+        campHead: "💛 Donasjonskampanjer med fremdriftslinje (vises i Støtt oss)",
+        campTitle: "Kampanjetittel", campDesc: "Kort beskrivelse", campTarget: "Målbeløp (NOK)", campRaised: "Innsamlet så langt (NOK)", campVipps: "Eget Vipps-nr./lenke (valgfritt)", campSave: "Lagre kampanje", campNew: "+ Ny kampanje",
+        zakatHead: "⚖️ Zakat- & Zakat al-Fitr-satser (NOK)", zGold: "Gullpris pr. gram (NOK – for Nisab 85g)", zSilver: "Sølvpris pr. gram (NOK – for Nisab 595g)", zFitr: "Zakat al-Fitr pr. person (NOK)", zSave: "Lagre Zakat-satser",
+        halalHead: "🥩 Halal- & matbutikkguide i Harstad", hName: "Butikk / Restaurantnavn", hType: "Type", hTypeGro: "Dagligvare / Matbutikk", hTypeRes: "Restaurant / Kafé", hTypeOth: "Annet", hAddr: "Adresse", hMap: "Google Maps-lenke (valgfritt)", hNote: "Beskrivelse / Åpningstid", hSave: "Lagre sted", hNew: "+ Nytt sted",
+        janHead: "🕊️ Gravferd & Janazah-komité (kontaktinfo)", jCoord: "Komité / Kontaktperson", jPhone: "Nødtelefon (+47)", jEmail: "E-post", jCem: "Info om muslimsk gravfelt i Harstad", jSave: "Lagre Janazah-info"
+      },
+      en: {
+        campHead: "💛 Donation Campaigns with Progress Bars (shown in Donate modal)",
+        campTitle: "Campaign Title", campDesc: "Short Description", campTarget: "Target Goal (NOK)", campRaised: "Amount Raised (NOK)", campVipps: "Dedicated Vipps #/link (optional)", campSave: "Save Campaign", campNew: "+ New Campaign",
+        zakatHead: "⚖️ Zakat & Zakat al-Fitr Rates (NOK)", zGold: "Gold Price per gram (NOK – 85g Nisab)", zSilver: "Silver Price per gram (NOK – 595g Nisab)", zFitr: "Zakat al-Fitr per person (NOK)", zSave: "Save Zakat Rates",
+        halalHead: "🥩 Harstad Halal Shops & Food Directory", hName: "Shop / Restaurant Name", hType: "Type", hTypeGro: "Grocery / Market", hTypeRes: "Restaurant / Café", hTypeOth: "Other", hAddr: "Address", hMap: "Google Maps URL (optional)", hNote: "Description / Opening Hours", hSave: "Save Place", hNew: "+ New Place",
+        janHead: "🕊️ Janazah & Burial Committee Contacts", jCoord: "Committee / Coordinator Name", jPhone: "Emergency Phone (+47)", jEmail: "Email", jCem: "Local Muslim Cemetery Info (Harstad)", jSave: "Save Janazah Info"
+      },
+      ar: {
+        campHead: "💛 حملات التبرع بشريط التقدّم الحي (تظهر في نافذة التبرع)",
+        campTitle: "عنوان الحملة", campDesc: "وصف مختصر للحملة", campTarget: "المبلغ المستهدف (NOK)", campRaised: "المبلغ المجموع حتى الآن (NOK)", campVipps: "رقم أو رابط Vipps خاص بالحملة (اختياري)", campSave: "حفظ الحملة", campNew: "+ حملة جديدة",
+        zakatHead: "⚖️ إعدادات حاسبة الزكاة وزكاة الفطر (بالكرونة NOK)", zGold: "سعر غرام الذهب 24 (NOK – لحساب نصاب 85غ)", zSilver: "سعر غرام الفضة (NOK – لنصاب 595غ)", zFitr: "قيمة زكاة الفطر للفرد (NOK)", zSave: "حفظ أسعار الزكاة والفطر",
+        halalHead: "🥩 إدارة دليل المحلات والمطاعم الحلال في هارستاد", hName: "اسم المحل أو المطعم", hType: "النوع", hTypeGro: "بقالة / سوبرماركت", hTypeRes: "مطعم / مقهى", hTypeOth: "أخرى", hAddr: "العنوان", hMap: "رابط خرائط غوغل (اختياري)", hNote: "ملاحظات / المنتجات / أوقات العمل", hSave: "حفظ المكان", hNew: "+ مكان جديد",
+        janHead: "🕊️ بيانات لجنة الجنائز والدفن في هارستاد", jCoord: "اسم اللجنة أو المنسّق", jPhone: "رقم التواصل السريع (+47)", jEmail: "البريد الإلكتروني", jCem: "معلومات القسم الإسلامي في المقبرة", jSave: "حفظ بيانات لجنة الجنائز"
+      },
+      ur: {
+        campHead: "💛 عطیات مہمات (پروگریس بار کے ساتھ)",
+        campTitle: "مہم کا عنوان", campDesc: "مختصر تفصیل", campTarget: "ہدف (NOK)", campRaised: "جمع شدہ رقم (NOK)", campVipps: "مخصوص Vipps نمبر/لنک (اختیاری)", campSave: "مہم محفوظ کریں", campNew: "+ نئی مہم",
+        zakatHead: "⚖️ زکوٰۃ اور فطرانہ کی شرحیں (NOK)", zGold: "سونے کی قیمت فی گرام (NOK)", zSilver: "چاندی کی قیمت فی گرام (NOK)", zFitr: "فطرانہ فی فرد (NOK)", zSave: "شرحیں محفوظ کریں",
+        halalHead: "🥩 ہارسٹاڈ حلال دکانیں اور ریستوران", hName: "دکان / ریستوران کا نام", hType: "قسم", hTypeGro: "گروسری اسٹور", hTypeRes: "ریستوران", hTypeOth: "دیگر", hAddr: "پتہ", hMap: "گوگل میپس لنک (اختیاری)", hNote: "تفصیل / اوقات", hSave: "محفوظ کریں", hNew: "+ نیا مقام",
+        janHead: "🕊️ جنازہ کمیٹی کے رابطہ نمبر", jCoord: "کمیٹی / رابطہ کار", jPhone: "ہنگامی فون (+47)", jEmail: "ای میل", jCem: "مقامی مسلم قبرستان کی معلومات", jSave: "جنازہ معلومات محفوظ کریں"
+      },
+      so: {
+        campHead: "💛 Ololaha Tabaruca (oo leh cabbirka horumarka)",
+        campTitle: "Cinwaanka ololaha", campDesc: "Sharaxaad kooban", campTarget: "Hadafka (NOK)", campRaised: "Inta la ururiyay (NOK)", campVipps: "Vipps gaar ah (ikhtiyaari)", campSave: "Kaydi ololaha", campNew: "+ Olole cusub",
+        zakatHead: "⚖️ Qiimaha Zakada & Zakaatul Fidriga (NOK)", zGold: "Qiimaha dahabka / garaam (NOK)", zSilver: "Qiimaha qalinka / garaam (NOK)", zFitr: "Zakaatul Fidriga qofkiiba (NOK)", zSave: "Kaydi qiimaha",
+        halalHead: "🥩 Dukaamada & Maqaayadaha Xalaasha (Harstad)", hName: "Magaca dukaanka / maqaayadda", hType: "Nooca", hTypeGro: "Dukaan raashin", hTypeRes: "Maqaayad", hTypeOth: "Kale", hAddr: "Ciwaanka", hMap: "Linkiga Google Maps", hNote: "Faahfaahin / Saacadaha", hSave: "Kaydi", hNew: "+ Goob cusub",
+        janHead: "🕊️ Guddiga Janaasada & Aaska (Harstad)", jCoord: "Guddiga / Xiriiriyaha", jPhone: "Telefoonka degdegga ah (+47)", jEmail: "Iimaylka", jCem: "Macluumaadka qabuuraha Muslimiinta", jSave: "Kaydi xogta Janaasada"
+      },
+      tr: {
+        campHead: "💛 İlerleme Çubuklu Bağış Kampanyaları",
+        campTitle: "Kampanya Başlığı", campDesc: "Kısa Açıklama", campTarget: "Hedef Tutar (NOK)", campRaised: "Toplanan Tutar (NOK)", campVipps: "Özel Vipps No/Bağlantı (isteğe bağlı)", campSave: "Kampanyayı Kaydet", campNew: "+ Yeni Kampanya",
+        zakatHead: "⚖️ Zekât ve Fitre Birim Fiyatları (NOK)", zGold: "Gram Altın Fiyatı (NOK – 85g Nisap)", zSilver: "Gram Gümüş Fiyatı (NOK – 595g Nisap)", zFitr: "Kişi Başı Fitre (NOK)", zSave: "Zekât Oranlarını Kaydet",
+        halalHead: "🥩 Harstad Helal Market & Restoran Rehberi", hName: "İşletme Adı", hType: "Tür", hTypeGro: "Market", hTypeRes: "Restoran / Kafe", hTypeOth: "Diğer", hAddr: "Adres", hMap: "Google Maps Bağlantısı", hNote: "Açıklama / Saatler", hSave: "Yeri Kaydet", hNew: "+ Yeni Yer",
+        janHead: "🕊️ Cenaze (Janazah) Komitesi İletişim", jCoord: "Komite / Sorumlu Adı", jPhone: "Acil Telefon (+47)", jEmail: "E-posta", jCem: "Harstad Müslüman Mezarlığı Bilgisi", jSave: "Cenaze Bilgilerini Kaydet"
+      },
+      ku: {
+        campHead: "💛 Kampanyayên Bexşê (bi xeta pêşketinê)",
+        campTitle: "Sernavê Kampanyayê", campDesc: "Kurteşîrove", campTarget: "Armanc (NOK)", campRaised: "Komkirî (NOK)", campVipps: "Vipps a taybet (bijarte)", campSave: "Kampanyayê tomar bike", campNew: "+ Kampanyaya nû",
+        zakatHead: "⚖️ Nirxên Zekat û Fitrê (NOK)", zGold: "Bihayê zêrê / gram (NOK)", zSilver: "Bihayê zîvê / gram (NOK)", zFitr: "Fitrê ji bo her kesî (NOK)", zSave: "Nirxan tomar bike",
+        halalHead: "🥩 Rêbera Firoşgehên Helal li Harstad", hName: "Navê firoşgeh / xwaringehê", hType: "Cure", hTypeGro: "Market", hTypeRes: "Xwaringeh", hTypeOth: "Din", hAddr: "Navnîşan", hMap: "Girêdana Google Maps", hNote: "Şîrove / Demjimêr", hSave: "Cihê tomar bike", hNew: "+ Cihê nû",
+        janHead: "🕊️ Komîteya Cenaze û Veşartinê (Harstad)", jCoord: "Navê komîteyê / berpirsî", jPhone: "Telefona bilez (+47)", jEmail: "E-name", jCem: "Agahiya goristana misilmanan", jSave: "Agahiyan tomar bike"
+      }
+    };
+    const CTA = CT_ADM[lang] || CT_ADM.nb;
+    hydrateCommunityToolsDefaults(STORE);
+    const campaigns = s.donationCampaigns || [];
+    const editC = editingCampaignId ? campaigns.find(c => c.id === editingCampaignId) : null;
+    const halalList = s.halalPlaces || [];
+    const editH = editingHalalId ? halalList.find(h => h.id === editingHalalId) : null;
+    const jz = s.janazah || DEFAULT_JANAZAH_CONFIG;
+
+    const campRows = campaigns.map(c => {
+      const pct = c.targetNok > 0 ? Math.min(100, Math.round(((Number(c.raisedNok) || 0) / Number(c.targetNok)) * 100)) : 0;
+      return `
+        <tr>
+          <td style="white-space:normal;min-width:170px;"><strong>${escapeHtml(pickLang(c.title, lang))}</strong></td>
+          <td dir="ltr" style="white-space:nowrap;">${Number(c.raisedNok || 0).toLocaleString()} / ${Number(c.targetNok || 0).toLocaleString()} NOK (${pct}%)</td>
+          <td>${c.active !== false ? "✅" : "⏸️"}</td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn btn-outline btn-sm adm-edit-camp" data-id="${c.id}">${escapeHtml(tMain("btnEdit"))}</button>
+            <button type="button" class="btn btn-outline btn-sm adm-tog-camp" data-id="${c.id}">${c.active !== false ? "⏸️" : "▶️"}</button>
+            <button type="button" class="btn btn-danger btn-sm adm-del-camp" data-id="${c.id}">${escapeHtml(tMain("btnDelete"))}</button>
+          </td>
+        </tr>`;
+    }).join("");
+
+    const halalRows = halalList.map(h => `
+      <tr>
+        <td style="white-space:normal;min-width:160px;"><strong>${escapeHtml(h.name)}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(h.address || "")}</small></td>
+        <td>${escapeHtml(h.type === "restaurant" ? CTA.hTypeRes : (h.type === "other" ? CTA.hTypeOth : CTA.hTypeGro))}</td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="btn btn-outline btn-sm adm-edit-halal" data-id="${h.id}">${escapeHtml(tMain("btnEdit"))}</button>
+          <button type="button" class="btn btn-danger btn-sm adm-del-halal" data-id="${h.id}">${escapeHtml(tMain("btnDelete"))}</button>
+        </td>
+      </tr>
+    `).join("");
 
     const boardRows = (STORE.board || []).map(b => `
       <tr>
@@ -3728,6 +3965,85 @@
       <button type="button" class="btn btn-primary" id="set-save-all">${escapeHtml(tAdm("btnSaveSettings"))}</button>
 
       <hr style="margin:22px 0;border:none;border-top:1px solid var(--border);" />
+
+      <!-- 2B. Donation Campaigns with Progress Bars -->
+      <details ${editC ? "open" : ""} style="border:1.5px solid #e3cf9d;border-radius:12px;padding:12px;margin-bottom:14px;background:#fdfaf3;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.campHead)} (${campaigns.length})</summary>
+        <div style="margin-top:12px;">
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(CTA.campTitle)} (${lang.toUpperCase()})</label><input type="text" id="dc-title" class="form-control" value="${editC ? escapeHtml(pickLang(editC.title, lang)) : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.campVipps)}</label><input type="text" id="dc-vipps" class="form-control" dir="ltr" value="${editC ? escapeHtml(editC.vippsCode || "") : ""}" placeholder="123456 / https://qr.vipps.no/..." /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.campTarget)}</label><input type="number" id="dc-target" class="form-control" min="100" step="100" value="${editC ? Number(editC.targetNok || 50000) : 50000}" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.campRaised)}</label><input type="number" id="dc-raised" class="form-control" min="0" step="100" value="${editC ? Number(editC.raisedNok || 0) : 0}" /></div>
+          </div>
+          <div class="form-group"><label>${escapeHtml(CTA.campDesc)} (${lang.toUpperCase()})</label><textarea id="dc-desc" rows="2" class="form-control">${editC ? escapeHtml(pickLang(editC.desc, lang)) : ""}</textarea></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="btn btn-gold btn-sm" id="dc-save">${escapeHtml(CTA.campSave)}</button>
+            ${editC ? `<button type="button" class="btn btn-outline btn-sm" id="dc-cancel">${escapeHtml(CTA.campNew)}</button>` : ""}
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>${escapeHtml(CTA.campTitle)}</th><th>NOK</th><th>${escapeHtml(tAdm("lblActive"))}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+              <tbody>${campRows}</tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- 2C. Zakat & Zakat al-Fitr Calculator Rates -->
+      <details style="border:1.5px solid #cbd7e6;border-radius:12px;padding:12px;margin-bottom:14px;background:#f8fbff;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.zakatHead)}</summary>
+        <div class="form-grid-2" style="margin-top:12px;">
+          <div class="form-group"><label>${escapeHtml(CTA.zGold)}</label><input type="number" id="set-zakat-gold" class="form-control" min="1" step="1" value="${Number(s.zakatGoldNok || 950)}" /></div>
+          <div class="form-group"><label>${escapeHtml(CTA.zSilver)}</label><input type="number" id="set-zakat-silver" class="form-control" min="1" step="0.5" value="${Number(s.zakatSilverNok || 12)}" /></div>
+          <div class="form-group"><label>${escapeHtml(CTA.zFitr)}</label><input type="number" id="set-zakat-fitr" class="form-control" min="10" step="5" value="${Number(s.zakatFitrNok || 120)}" /></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="set-save-zakat">${escapeHtml(CTA.zSave)}</button>
+      </details>
+
+      <!-- 2D. Harstad Halal Directory Manager -->
+      <details ${editH ? "open" : ""} style="border:1.5px solid #a7f3d0;border-radius:12px;padding:12px;margin-bottom:14px;background:#f0fdf4;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.halalHead)} (${halalList.length})</summary>
+        <div style="margin-top:12px;">
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(CTA.hName)}</label><input type="text" id="hl-name" class="form-control" value="${editH ? escapeHtml(editH.name || "") : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.hType)}</label>
+              <select id="hl-type" class="form-control">
+                <option value="grocery" ${!editH || editH.type === "grocery" ? "selected" : ""}>${escapeHtml(CTA.hTypeGro)}</option>
+                <option value="restaurant" ${editH && editH.type === "restaurant" ? "selected" : ""}>${escapeHtml(CTA.hTypeRes)}</option>
+                <option value="other" ${editH && editH.type === "other" ? "selected" : ""}>${escapeHtml(CTA.hTypeOth)}</option>
+              </select>
+            </div>
+            <div class="form-group"><label>${escapeHtml(CTA.hAddr)}</label><input type="text" id="hl-addr" class="form-control" value="${editH ? escapeHtml(editH.address || "") : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.hMap)}</label><input type="url" id="hl-map" class="form-control" dir="ltr" value="${editH ? escapeHtml(editH.mapsUrl || "") : ""}" placeholder="https://maps.google.com/..." /></div>
+          </div>
+          <div class="form-group"><label>${escapeHtml(CTA.hNote)} (${lang.toUpperCase()})</label><textarea id="hl-note" rows="2" class="form-control">${editH ? escapeHtml(pickLang(editH.note, lang)) : ""}</textarea></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="btn btn-primary btn-sm" id="hl-save">${escapeHtml(CTA.hSave)}</button>
+            ${editH ? `<button type="button" class="btn btn-outline btn-sm" id="hl-cancel">${escapeHtml(CTA.hNew)}</button>` : ""}
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>${escapeHtml(CTA.hName)}</th><th>${escapeHtml(CTA.hType)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+              <tbody>${halalRows}</tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- 2E. Janazah Committee Contacts -->
+      <details style="border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;margin-bottom:16px;background:#f8fafc;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.janHead)}</summary>
+        <div style="margin-top:12px;">
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(CTA.jCoord)}</label><input type="text" id="jz-coord" class="form-control" value="${escapeHtml(jz.coordinator || "")}" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.jPhone)}</label><input type="tel" id="jz-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" value="${escapeHtml(jz.phone || "")}" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.jEmail)}</label><input type="email" id="jz-email" class="form-control" dir="ltr" value="${escapeHtml(jz.email || "")}" /></div>
+          </div>
+          <div class="form-group"><label>${escapeHtml(CTA.jCem)} (${lang.toUpperCase()})</label><textarea id="jz-cem" rows="2" class="form-control">${escapeHtml(pickLang(jz.cemeteryNote, lang))}</textarea></div>
+          <button type="button" class="btn btn-primary btn-sm" id="jz-save">${escapeHtml(CTA.jSave)}</button>
+        </div>
+      </details>
 
       <!-- 3. Board of Directors Manager (with Qualifications & Experience Bio) -->
       <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("boardMgrHead"))}</h4>
@@ -3842,6 +4158,142 @@
       STORE.board = STORE.board.filter(x => x.id !== b.dataset.id);
       saveStore(); renderAdmSettings();
     }));
+
+    // --- Donation Campaigns Listeners ---
+    const dcCancel = document.getElementById("dc-cancel");
+    if (dcCancel) dcCancel.addEventListener("click", () => { editingCampaignId = null; renderAdmSettings(); });
+
+    const dcSave = document.getElementById("dc-save");
+    if (dcSave) dcSave.addEventListener("click", async () => {
+      const tVal = document.getElementById("dc-title").value.trim();
+      const dVal = document.getElementById("dc-desc").value.trim();
+      const targetNok = Math.max(100, Number(document.getElementById("dc-target").value) || 50000);
+      const raisedNok = Math.max(0, Number(document.getElementById("dc-raised").value) || 0);
+      const vippsCode = document.getElementById("dc-vipps").value.trim();
+      if (!tVal) return;
+      resetTranslateReport();
+      const [trTitle, trDesc] = await Promise.all([
+        autoTranslateToAllLangs(tVal, lang),
+        autoTranslateToAllLangs(dVal || tVal, lang)
+      ]);
+      const warn = formatTranslateWarning(lang);
+      const list = STORE.settings.donationCampaigns || [];
+      if (editingCampaignId) {
+        const idx = list.findIndex(c => c.id === editingCampaignId);
+        if (idx >= 0) {
+          list[idx] = {
+            ...list[idx],
+            targetNok, raisedNok, vippsCode,
+            title: { ...(list[idx].title || {}), ...trTitle, [lang]: tVal },
+            desc: { ...(list[idx].desc || {}), ...trDesc, [lang]: dVal || tVal }
+          };
+        }
+        editingCampaignId = null;
+      } else {
+        list.unshift({
+          id: "dc_" + Date.now(),
+          active: true,
+          targetNok, raisedNok, vippsCode,
+          title: trTitle,
+          desc: trDesc
+        });
+      }
+      STORE.settings.donationCampaigns = list;
+      saveStore(); renderAdmSettings();
+      if (warn) alert(warn);
+    });
+
+    box.querySelectorAll(".adm-edit-camp").forEach(b => b.addEventListener("click", () => {
+      editingCampaignId = b.dataset.id; renderAdmSettings();
+    }));
+    box.querySelectorAll(".adm-tog-camp").forEach(b => b.addEventListener("click", () => {
+      const c = (STORE.settings.donationCampaigns || []).find(x => x.id === b.dataset.id);
+      if (c) { c.active = c.active === false ? true : false; saveStore(); renderAdmSettings(); }
+    }));
+    box.querySelectorAll(".adm-del-camp").forEach(b => b.addEventListener("click", () => {
+      if (!confirm(tAdm("confirmDel"))) return;
+      if (editingCampaignId === b.dataset.id) editingCampaignId = null;
+      STORE.settings.donationCampaigns = (STORE.settings.donationCampaigns || []).filter(x => x.id !== b.dataset.id);
+      saveStore(); renderAdmSettings();
+    }));
+
+    // --- Zakat Rates Listener ---
+    const zSave = document.getElementById("set-save-zakat");
+    if (zSave) zSave.addEventListener("click", () => {
+      STORE.settings.zakatGoldNok = Math.max(1, Number(document.getElementById("set-zakat-gold").value) || 950);
+      STORE.settings.zakatSilverNok = Math.max(1, Number(document.getElementById("set-zakat-silver").value) || 12);
+      STORE.settings.zakatFitrNok = Math.max(10, Number(document.getElementById("set-zakat-fitr").value) || 120);
+      saveStore();
+      alert(tAdm("savedOk"));
+    });
+
+    // --- Halal Directory Listeners ---
+    const hlCancel = document.getElementById("hl-cancel");
+    if (hlCancel) hlCancel.addEventListener("click", () => { editingHalalId = null; renderAdmSettings(); });
+
+    const hlSave = document.getElementById("hl-save");
+    if (hlSave) hlSave.addEventListener("click", async () => {
+      const name = document.getElementById("hl-name").value.trim();
+      const type = document.getElementById("hl-type").value;
+      const address = document.getElementById("hl-addr").value.trim();
+      const mapsUrl = document.getElementById("hl-map").value.trim();
+      const noteTxt = document.getElementById("hl-note").value.trim();
+      if (!name) return;
+      resetTranslateReport();
+      const trNote = await autoTranslateToAllLangs(noteTxt || name, lang);
+      const warn = formatTranslateWarning(lang);
+      const list = STORE.settings.halalPlaces || [];
+      if (editingHalalId) {
+        const idx = list.findIndex(x => x.id === editingHalalId);
+        if (idx >= 0) {
+          list[idx] = {
+            ...list[idx],
+            name, type, address, mapsUrl,
+            note: { ...(list[idx].note || {}), ...trNote, [lang]: noteTxt || name }
+          };
+        }
+        editingHalalId = null;
+      } else {
+        list.unshift({
+          id: "hl_" + Date.now(),
+          name, type, address, mapsUrl,
+          note: trNote
+        });
+      }
+      STORE.settings.halalPlaces = list;
+      saveStore(); renderAdmSettings();
+      if (warn) alert(warn);
+    });
+
+    box.querySelectorAll(".adm-edit-halal").forEach(b => b.addEventListener("click", () => {
+      editingHalalId = b.dataset.id; renderAdmSettings();
+    }));
+    box.querySelectorAll(".adm-del-halal").forEach(b => b.addEventListener("click", () => {
+      if (!confirm(tAdm("confirmDel"))) return;
+      if (editingHalalId === b.dataset.id) editingHalalId = null;
+      STORE.settings.halalPlaces = (STORE.settings.halalPlaces || []).filter(x => x.id !== b.dataset.id);
+      saveStore(); renderAdmSettings();
+    }));
+
+    // --- Janazah Committee Contacts Listener ---
+    const jzSave = document.getElementById("jz-save");
+    if (jzSave) jzSave.addEventListener("click", async () => {
+      const coordinator = document.getElementById("jz-coord").value.trim();
+      const phone = normalizeNorwayPhone(document.getElementById("jz-phone").value.trim()) || document.getElementById("jz-phone").value.trim();
+      const email = document.getElementById("jz-email").value.trim();
+      const cemTxt = document.getElementById("jz-cem").value.trim();
+      resetTranslateReport();
+      const trCem = cemTxt ? await autoTranslateToAllLangs(cemTxt, lang) : (jz.cemeteryNote || DEFAULT_JANAZAH_CONFIG.cemeteryNote);
+      const warn = formatTranslateWarning(lang);
+      STORE.settings.janazah = {
+        coordinator: coordinator || DEFAULT_JANAZAH_CONFIG.coordinator,
+        phone,
+        email: email || "post@norkultursenter.no",
+        cemeteryNote: cemTxt ? { ...(jz.cemeteryNote || {}), ...trCem, [lang]: cemTxt } : trCem
+      };
+      saveStore();
+      alert(warn || tAdm("savedOk"));
+    });
   }
 
 

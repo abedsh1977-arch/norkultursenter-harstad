@@ -89,6 +89,9 @@
     else if (id === "modal-greetings") renderGreetingsModal();
     else if (id === "modal-quran-reader") renderQuranReaderModal();
     else if (id === "modal-holidays") renderHolidaysModal();
+    else if (id === "modal-harstad-guide") renderHarstadGuideModal();
+    else if (id === "modal-janazah") renderJanazahModal();
+    else if (id === "modal-zakat") renderZakatModal();
   }
 
   // =========================================================================
@@ -117,6 +120,7 @@
 
     updateBylawsPdfButtonLabel();
     updateQuranReaderLabels();
+    updateCommunityToolLabels();
     const archSearch = document.getElementById("archive-search-input");
     if (archSearch) archSearch.placeholder = dict.searchMembersPh ? `${dict.navNews}...` : "...";
 
@@ -3689,6 +3693,35 @@
   // =========================================================================
   // 12. DONATE (Vipps/Bank/QR), PRIVACY (GDPR), SITEMAP & CONTACT MODALS
   // =========================================================================
+  const COMMUNITY_TOOLS_NAV = {
+    nb: { guide: "Guide til Harstad & Halal", janazah: "Gravferd & Janazah", zakat: "Zakat- & Fitr-kalkulator" },
+    en: { guide: "Harstad & Halal Guide", janazah: "Janazah & Burial Guide", zakat: "Zakat & Fitr Calculator" },
+    ar: { guide: "دليل هارستاد والحلال", janazah: "دليل الجنائز والدفن", zakat: "حاسبة الزكاة والفطر" },
+    ur: { guide: "ہارسٹاڈ اور حلال گائیڈ", janazah: "جنازہ اور تدفین گائیڈ", zakat: "زکوٰۃ اور فطرانہ کیلکولیٹر" },
+    so: { guide: "Hagaha Harstad & Xalaal", janazah: "Hagaha Janaasada & Aaska", zakat: "Xisaabiyaha Zakada & Fidriga" },
+    tr: { guide: "Harstad & Helal Rehberi", janazah: "Cenaze (Janazah) Rehberi", zakat: "Zekât & Fitre Hesaplayıcı" },
+    ku: { guide: "Rêbera Harstad & Helal", janazah: "Rêbera Cenaze û Veşartinê", zakat: "Hesabkerê Zekat û Fitrê" }
+  };
+
+  function updateCommunityToolLabels() {
+    const lbl = COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb;
+    const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    setTxt("dd-harstad-guide-label", lbl.guide);
+    setTxt("dd-janazah-label", lbl.janazah);
+    setTxt("dd-zakat-label", lbl.zakat);
+    setTxt("ft-harstad-guide-label", "🧭 " + lbl.guide);
+    setTxt("ft-janazah-label", "🕊️ " + lbl.janazah);
+    setTxt("ft-zakat-label", "⚖️ " + lbl.zakat);
+    setTxt("harstad-guide-modal-title", "🧭 " + lbl.guide);
+    setTxt("janazah-modal-title", "🕊️ " + lbl.janazah);
+    setTxt("zakat-modal-title", "⚖️ " + lbl.zakat + " (NOK)");
+  }
+
+  function formatNokNum(val) {
+    const n = Math.round(Number(val) || 0);
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  }
+
   function renderDonateModal() {
     const body = document.getElementById("donate-modal-body");
     if (!body) return;
@@ -3696,54 +3729,833 @@
     const vippsCode = (s.vippsCode || "").trim();
     const isVippsUrl = /^(https?:|vipps:)/i.test(vippsCode);
     const VIPPS_EXTRA_I18N = {
-      nb: { code: "Vipps-kode / lenke:", open: "Åpne i Vipps ↗" },
-      en: { code: "Vipps Code / Link:", open: "Open in Vipps ↗" },
-      ar: { code: "كود / رابط Vipps:", open: "فتح في Vipps ↗" },
-      ur: { code: "Vipps کوڈ / لنک:", open: "Vipps میں کھولیں ↗" },
-      so: { code: "Koodhka / Linkiga Vipps:", open: "Ku fur Vipps ↗" },
-      tr: { code: "Vipps Kodu / Bağlantısı:", open: "Vipps'te Aç ↗" },
-      ku: { code: "Koda / Girêdana Vipps:", open: "Li Vipps Veke ↗" }
+      nb: { code: "Vipps-kode / lenke:", open: "Åpne i Vipps ↗", campHead: "🎯 Aktive innsamlingskampanjer", raisedLbl: "Innsamlet", goalLbl: "Mål", zakatCta: "⚖️ Beregn Zakat & Zakat al-Fitr (NOK)" },
+      en: { code: "Vipps Code / Link:", open: "Open in Vipps ↗", campHead: "🎯 Active Fundraising Campaigns", raisedLbl: "Raised", goalLbl: "Goal", zakatCta: "⚖️ Calculate Zakat & Zakat al-Fitr (NOK)" },
+      ar: { code: "كود / رابط Vipps:", open: "فتح في Vipps ↗", campHead: "🎯 حملات ومشاريع التبرع الحالية", raisedLbl: "تم جمع", goalLbl: "الهدف", zakatCta: "⚖️ افتح حاسبة الزكاة وزكاة الفطر (NOK)" },
+      ur: { code: "Vipps کوڈ / لنک:", open: "Vipps میں کھولیں ↗", campHead: "🎯 جاری عطیات مہمات", raisedLbl: "جمع شدہ", goalLbl: "ہدف", zakatCta: "⚖️ زکوٰۃ اور فطرانہ کیلکولیٹر کھولیں" },
+      so: { code: "Koodhka / Linkiga Vipps:", open: "Ku fur Vipps ↗", campHead: "🎯 Ololayaasha Tabaruca ee Socda", raisedLbl: "La ururiyay", goalLbl: "Hadafka", zakatCta: "⚖️ Xisaabi Zakada & Zakaatul Fidriga" },
+      tr: { code: "Vipps Kodu / Bağlantısı:", open: "Vipps'te Aç ↗", campHead: "🎯 Aktif Bağış Kampanyaları", raisedLbl: "Toplanan", goalLbl: "Hedef", zakatCta: "⚖️ Zekât & Fitre Hesaplayıcıyı Aç (NOK)" },
+      ku: { code: "Koda / Girêdana Vipps:", open: "Li Vipps Veke ↗", campHead: "🎯 Kampanyayên Bexşê yên Çalak", raisedLbl: "Komkirî", goalLbl: "Armanc", zakatCta: "⚖️ Hesabkerê Zekat û Fitrê Veke (NOK)" }
     };
     const vx = VIPPS_EXTRA_I18N[currentLang] || VIPPS_EXTRA_I18N.nb;
-    const codeLbl = vx.code;
-    const openVippsLbl = vx.open;
+    const activeCampaigns = (s.donationCampaigns || []).filter(c => c && c.active !== false);
+
+    const campaignsHtml = activeCampaigns.length ? `
+      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${U.escapeHtml(vx.campHead)}</h4>
+      <div class="don-campaigns-wrap">
+        ${activeCampaigns.map(c => {
+          const target = Math.max(1, Number(c.targetNok) || 1);
+          const raised = Math.max(0, Number(c.raisedNok) || 0);
+          const pct = Math.min(100, Math.round((raised / target) * 100));
+          const cVipps = (c.vippsCode || "").trim() || (s.vippsNumber || "123456");
+          const cIsUrl = /^(https?:|vipps:)/i.test(cVipps);
+          return `
+            <div class="don-camp-card">
+              <div>
+                <div class="don-camp-head">
+                  <h5 class="don-camp-title">${U.escapeHtml(U.pickLang(c.title, currentLang))}</h5>
+                  <span class="don-pct-pill">${pct}%</span>
+                </div>
+                <p class="don-camp-desc">${U.escapeHtml(U.pickLang(c.desc, currentLang))}</p>
+              </div>
+              <div>
+                <div class="don-prog-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+                  <div class="don-prog-fill" style="width:${pct}%;"></div>
+                </div>
+                <div class="don-camp-meta" style="margin-top:6px;">
+                  <span dir="ltr">${formatNokNum(raised)} / ${formatNokNum(target)} NOK</span>
+                  ${cIsUrl
+                    ? `<a href="${U.escapeHtml(cVipps)}" target="_blank" rel="noopener" class="btn btn-sm" style="background:var(--vipps);color:#fff;padding:3px 9px;font-size:0.74rem;">${U.escapeHtml(vx.open)}</a>`
+                    : `<button type="button" class="btn btn-gold btn-sm" style="padding:3px 9px;font-size:0.74rem;" data-copy-val="${U.escapeHtml(cVipps)}">📋 Vipps ${U.escapeHtml(cVipps)}</button>`}
+                </div>
+              </div>
+            </div>`;
+        }).join("")}
+      </div>` : "";
 
     body.innerHTML = `
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png" alt="Vipps" style="width:74px;height:74px;margin:0 auto 8px;" />
-        <p style="margin:0;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
+        <img src="images/icon-vipps.png" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
+        <button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>
       </div>
-      <div class="board-card" style="margin-bottom:12px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div>
-            <div style="font-size:0.82rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateVippsLbl"))}</div>
-            <strong style="font-size:1.35rem;color:var(--vipps);">${U.escapeHtml(s.vippsNumber || "123456")}</strong>
+
+      ${campaignsHtml}
+
+      <div class="form-grid-2">
+        <div class="board-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:0.82rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateVippsLbl"))}</div>
+              <strong style="font-size:1.35rem;color:var(--vipps);" dir="ltr">${U.escapeHtml(s.vippsNumber || "123456")}</strong>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(s.vippsNumber || "123456")}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
           </div>
-          <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(s.vippsNumber || "123456")}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
+          ${vippsCode ? `
+            <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div style="min-width:0;flex:1;">
+                <div style="font-size:0.8rem;color:var(--ink-muted);">${U.escapeHtml(vx.code)}</div>
+                <code style="font-size:0.88rem;color:var(--andalus-deep);word-break:break-all;font-weight:700;" dir="ltr">${U.escapeHtml(vippsCode)}</code>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" data-copy-val="${U.escapeHtml(vippsCode)}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
+                ${isVippsUrl ? `<a href="${U.escapeHtml(vippsCode)}" target="_blank" rel="noopener" class="btn btn-sm" style="background:var(--vipps);color:#fff;">${U.escapeHtml(vx.open)}</a>` : ""}
+              </div>
+            </div>` : ""}
+          ${s.vippsQrImage ? `<div style="text-align:center;margin-top:12px;"><img src="${U.escapeHtml(U.safeMediaUrl ? U.safeMediaUrl(s.vippsQrImage) : s.vippsQrImage)}" alt="Vipps QR" style="width:165px;height:165px;object-fit:contain;margin:0 auto;border:1px solid var(--border);border-radius:10px;" /></div>` : ""}
         </div>
-        ${vippsCode ? `
-          <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-size:0.8rem;color:var(--ink-muted);">${U.escapeHtml(codeLbl)}</div>
-              <code style="font-size:0.9rem;color:var(--andalus-deep);word-break:break-all;font-weight:700;">${U.escapeHtml(vippsCode)}</code>
+
+        <div class="board-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:0.82rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateBankLbl"))}</div>
+              <strong style="font-size:1.15rem;color:var(--andalus-deep);" dir="ltr">${U.escapeHtml(s.bankAccount || "4750.00.00000")}</strong>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline btn-sm" data-copy-val="${U.escapeHtml(vippsCode)}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
-              ${isVippsUrl ? `<a href="${U.escapeHtml(vippsCode)}" target="_blank" rel="noopener" class="btn btn-sm" style="background:var(--vipps);color:#fff;">${U.escapeHtml(openVippsLbl)}</a>` : ""}
-            </div>
-          </div>` : ""}
-        ${s.vippsQrImage ? `<div style="text-align:center;margin-top:12px;"><img src="${s.vippsQrImage}" alt="Vipps QR" style="width:180px;height:180px;object-fit:contain;margin:0 auto;border:1px solid var(--border);border-radius:10px;" /></div>` : ""}
-      </div>
-      <div class="board-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div>
-            <div style="font-size:0.82rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateBankLbl"))}</div>
-            <strong style="font-size:1.15rem;color:var(--andalus-deep);">${U.escapeHtml(s.bankAccount || "4750.00.00000")}</strong>
+            <button type="button" class="btn btn-outline btn-sm" data-copy-val="${U.escapeHtml(s.bankAccount || "4750.00.00000")}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
           </div>
-          <button type="button" class="btn btn-outline btn-sm" data-copy-val="${U.escapeHtml(s.bankAccount || "4750.00.00000")}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
+          <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);font-size:0.82rem;color:var(--ink-muted);">
+            <strong>${U.escapeHtml(U.tMain("footerOrgName"))}</strong><br/>
+            ${U.escapeHtml(U.tMain("footerOrgNr"))}
+          </div>
         </div>
       </div>
     `;
+  }
+
+  // =========================================================================
+  // 12B. HARSTAD LIFE GUIDE (SERVICES, BUA & KIDS, HALAL DIRECTORY, TRANSPORT)
+  // =========================================================================
+  let harstadGuideTab = "services"; // services | kids | halal | transport
+
+  function renderHarstadGuideModal() {
+    const body = document.getElementById("harstad-guide-body");
+    if (!body) return;
+
+    const HG_I18N = {
+      nb: {
+        intro: "Praktisk oversikt for familier og nykommere i Harstad – offentlige tjenester, gratis fritidsutstyr for barn, halal-mat og vintertrygghet.",
+        tServ: "🏛️ Offentlige tjenester", tKids: "🎿 Barn & gratis utlån (BUA)", tHalal: "🥩 Halal & matbutikker", tTrans: "🚌 Transport & vinter",
+        openBtn: "Åpne nettside ↗", mapBtn: "📍 Google Maps ↗", quranBtn: "📖 Gå til Koranskolen",
+        halalTip: "💡 Tips: Du kan foreslå nye halal-butikker eller restauranter i Harstad via Kontakt-skjemaet, så legger styret dem inn her.",
+        emHead: "🚨 Viktige nødnumre i Norge", emFire: "Brann", emPol: "Politi", emAmb: "Ambulanse", emLeg: "Legevakt (24/7)",
+        typeGro: "Matbutikk", typeRes: "Restaurant", typeOth: "Annet",
+        services: [
+          { badge: "Kommune", title: "Barnehage, skole & SFO (Harstad kommune)", desc: "Søk barnehageplass, SFO-plass, skoleruta og søskenmoderasjon digitalt via Harstad kommune.", url: "https://www.harstad.kommune.no/barnehage-og-skole.495679.no.html" },
+          { badge: "Helse", title: "Helsenorge – Fastlege & resepter", desc: "Bytt eller finn fastlege, bestill legetime, se prøvesvar og vaksiner med BankID. Ved akutt behov utenom åpningstid: ring Legevakt 116 117.", url: "https://www.helsenorge.no/" },
+          { badge: "Familie & arbeid", title: "NAV Harstad", desc: "Barnetrygd, kontantstøtte, foreldrepenger, jobbsøking og økonomisk veiledning.", url: "https://www.nav.no/" },
+          { badge: "Skatt & ID", title: "Skatteetaten", desc: "Skattekort, skattemelding, flyttemelding (Folkeregisteret) og fødselsnummer.", url: "https://www.skatteetaten.no/" },
+          { badge: "Språk", title: "Harstad Voksenopplæring (Norskkurs)", desc: "Norskopplæring, samfunnskunnskap, forberedelse til Norskprøven og introduksjonsprogram.", url: "https://www.harstad.kommune.no/" },
+          { badge: "Gratis", title: "Harstad Bibliotek", desc: "Gratis utlån av bøker på flere språk, stille lesesaler for elever, PC og hjelp med lekser.", url: "https://www.harstadbibliotek.no/" }
+        ],
+        kids: [
+          { badge: "100% Gratis", gold: false, green: true, title: "BUA Harstad – Gratis lån av sportsutstyr", desc: "Lån ski, skøyter, akebrett, sykler, telt og friluftsutstyr helt gratis i én uke for barn, ungdom og voksne.", url: "https://www.bua.no/bua-harstad" },
+          { badge: "Støtte", gold: true, green: false, title: "Fritidskortet / Aktivitetskortet i Harstad", desc: "Økonomisk støtte og gratis aktiviteter for barn og unge slik at alle kan delta i idrett, musikk, svømming (Grottebadet) og kultur.", url: "https://www.harstad.kommune.no/" },
+          { badge: "Senteret", gold: true, green: false, title: "Koranskolen & ungdomsaktiviteter (NKS)", desc: "Helgeskole i Koran, arabisk og verdier samt trygge fellesskapsaktiviteter i Strandgata 19.", modal: "modal-quran-school" }
+        ],
+        transport: [
+          { badge: "Buss & båt", title: "Svipper – Kollektivtransport i Harstad & Troms", desc: "Rutetabeller, reiseplanlegger og billettkjøp for buss og hurtigbåt i Harstad og Troms.", url: "https://svipper.no/" },
+          { badge: "Vær", title: "Yr.no – Værvarsel & føreforhold (Harstad)", desc: "Følg temperatur, snøfall, vind og glatt føre før skolevei og bilturer.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
+          { badge: "Vintertips", title: "Trygg vinter i Nord-Norge", desc: "• Bruk alltid refleks i mørketiden (nov–feb).
+• Kle barn etter trelagsprinsippet (ull innerst, fleece/ull i midten, vindtett ytterst).
+• Bruk brodder på skoene når det er isete i Harstad.", url: "" }
+        ]
+      },
+      en: {
+        intro: "Practical guide for families and newcomers in Harstad – public services, free kids' sports gear, halal food directory, and winter safety.",
+        tServ: "🏛️ Public Services", tKids: "🎿 Kids & Free Gear (BUA)", tHalal: "🥩 Halal & Groceries", tTrans: "🚌 Transport & Winter",
+        openBtn: "Open Website ↗", mapBtn: "📍 Google Maps ↗", quranBtn: "📖 Open Quran School",
+        halalTip: "💡 Tip: Know another halal shop or restaurant in Harstad? Send it via the Contact form so the board can add it here.",
+        emHead: "🚨 Emergency Numbers in Norway", emFire: "Fire", emPol: "Police", emAmb: "Ambulance", emLeg: "Out-of-hours Doctor",
+        typeGro: "Grocery", typeRes: "Restaurant", typeOth: "Other",
+        services: [
+          { badge: "Municipality", title: "Kindergarten, School & SFO (Harstad kommune)", desc: "Apply for kindergarten (Barnehage), after-school care (SFO), school routes, and reduced fees.", url: "https://www.harstad.kommune.no/barnehage-og-skole.495679.no.html" },
+          { badge: "Health", title: "Helsenorge – GP (Fastlege) & Medical Care", desc: "Choose or change your GP, book appointments, and view prescriptions with BankID. Urgent medical care: call 116 117.", url: "https://www.helsenorge.no/" },
+          { badge: "Family & Work", title: "NAV Harstad", desc: "Child benefit (Barnetrygd), parental leave, job-seeking support, and family financial guidance.", url: "https://www.nav.no/" },
+          { badge: "Tax & ID", title: "Skatteetaten (Norwegian Tax Administration)", desc: "Tax deduction card, tax return, change of address (National Registry), and ID numbers.", url: "https://www.skatteetaten.no/" },
+          { badge: "Language", title: "Harstad Adult Education (Voksenopplæring)", desc: "Norwegian language courses, social studies, Norskprøven exam prep, and introduction program.", url: "https://www.harstad.kommune.no/" },
+          { badge: "Free", title: "Harstad Public Library", desc: "Free multilingual books, quiet study spaces for students, computers, and homework help.", url: "https://www.harstadbibliotek.no/" }
+        ],
+        kids: [
+          { badge: "100% Free", gold: false, green: true, title: "BUA Harstad – Free Sports & Outdoor Gear", desc: "Borrow skis, skates, sleds, bicycles, tents, and outdoor equipment completely free for up to a week.", url: "https://www.bua.no/bua-harstad" },
+          { badge: "Support", gold: true, green: false, title: "Fritidskortet / Aktivitetskortet Harstad", desc: "Municipal support cards helping children and youth join sports clubs, swimming (Grottebadet), and cultural activities.", url: "https://www.harstad.kommune.no/" },
+          { badge: "Center", gold: true, green: false, title: "Quran School & Youth Activities (NKS)", desc: "Weekend Quran, Arabic, and values classes plus safe family activities at Strandgata 19.", modal: "modal-quran-school" }
+        ],
+        transport: [
+          { badge: "Bus & Ferry", title: "Svipper – Public Transport in Harstad & Troms", desc: "Bus & express boat schedules, route planner, and mobile tickets across Harstad and Troms.", url: "https://svipper.no/" },
+          { badge: "Weather", title: "Yr.no – Harstad Weather & Road Conditions", desc: "Check temperature, snowfall, wind, and icy conditions before school or travel.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
+          { badge: "Winter Tips", title: "Staying Safe in Northern Norway Winter", desc: "• Always wear a light reflector (Refleks) during dark months (Nov–Feb).
+• Dress kids in 3 layers (wool base layer, fleece/wool middle, wind/waterproof outer).
+• Use shoe ice-grips (Brodder) on icy Harstad sidewalks.", url: "" }
+        ]
+      },
+      ar: {
+        intro: "مرجع عملي شامل لأسر الجالية والقادمين الجدد في هارستاد — الخدمات الحكومية الأساسية، استعارة أدوات الأطفال مجاناً، دليل الحلال، والمواصلات والشتاء.",
+        tServ: "🏛️ الخدمات الأساسية", tKids: "🎿 الأطفال و BUA المجانية", tHalal: "🥩 المحلات الحلال", tTrans: "🚌 المواصلات والشتاء",
+        openBtn: "فتح الموقع الرسمي ↗", mapBtn: "📍 الموقع على الخريطة ↗", quranBtn: "📖 فتح مدرسة القرآن",
+        halalTip: "💡 ملاحظة: يمكن لأي عضو اقتراح محل أو مطعم حلال جديد في هارستاد عبر نافذة التواصل ليضيفه المجلس فوراً من لوحة التحكم.",
+        emHead: "🚨 أرقام الطوارئ الأساسية في النرويج", emFire: "الإطفاء", emPol: "الشرطة", emAmb: "الإسعاف", emLeg: "الطوارئ الطبية 24/7",
+        typeGro: "بقالة / سوبرماركت", typeRes: "مطعم / مقهى", typeOth: "أخرى",
+        services: [
+          { badge: "البلدية", title: "الروضة والمدرسة و SFO (بلدية هارستاد)", desc: "التسجيل الإلكتروني في الروضة (Barnehage) والنشاط ما بعد المدرسة (SFO) وتقديم طلب تخفيض الرسوم للأسر.", url: "https://www.harstad.kommune.no/barnehage-og-skole.495679.no.html" },
+          { badge: "الصحة", title: "منصة Helsenorge — الطبيب العام والوصفات", desc: "اختيار أو تغيير الطبيب العام (Fastlege)، حجز المواعيد، والاطلاع على التحاليل عبر BankID. للحالات العاجلة خارج الدوام: 116 117.", url: "https://www.helsenorge.no/" },
+          { badge: "الأسرة والعمل", title: "مكتب العمل والرفاه (NAV Harstad)", desc: "التقديم على إعانة الأطفال (Barnetrygd)، إجازة الأمومة والأبوة، ودعم البحث عن عمل والاندماج.", url: "https://www.nav.no/" },
+          { badge: "الضرائب والسجل", title: "دائرة الضرائب (Skatteetaten)", desc: "إصدار البطاقة الضريبية (Skattekort)، الإقرار الضريبي، وتحديث عنوان السكن الرسمي في السجل المدني.", url: "https://www.skatteetaten.no/" },
+          { badge: "اللغة", title: "تعليم الكبار في هارستاد (Voksenopplæring)", desc: "دورات اللغة النرويجية، المواد الاجتماعية، التحضير لامتحان Norskprøven، وبرنامج التعريف للقادمين الجدد.", url: "https://www.harstad.kommune.no/" },
+          { badge: "مجاني", title: "مكتبة هارستاد العامة (Harstad Bibliotek)", desc: "استعارة كتب مجانية بعدة لغات، قاعات دراسة هادئة للطلاب، أجهزة حاسوب، وأنشطة عائلية مجانية.", url: "https://www.harstadbibliotek.no/" }
+        ],
+        kids: [
+          { badge: "مجاني 100%", gold: false, green: true, title: "BUA Harstad — استعارة مجانية لأدوات الرياضة والشتاء", desc: "يمكن لكل أسرة في هارستاد استعارة زلاجات الثلج، الزلاجات الجليدية، الدراجات، الخيام، وأدوات الرحلات مجاناً لمدة أسبوع كامل.", url: "https://www.bua.no/bua-harstad" },
+          { badge: "دعم للأطفال", gold: true, green: false, title: "بطاقة الأنشطة (Aktivitetskortet / Fritidskortet)", desc: "دعم مالي وبطاقات مخفّضة أو مجانية من بلدية هارستاد لتسهيل مشاركة الأطفال في الأندية الرياضية والمسبح (Grottebadet).", url: "https://www.harstad.kommune.no/" },
+          { badge: "المركز", gold: true, green: false, title: "مدرسة القرآن الكريم وأنشطة الشباب (المركز)", desc: "دروس نهاية الأسبوع في القرآن واللغة العربية والقيم مع أنشطة ترفيهية وتربوية آمنة في Strandgata 19.", modal: "modal-quran-school" }
+        ],
+        transport: [
+          { badge: "الحافلات", title: "Svipper — مواصلات هارستاد ومقاطعة ترومس", desc: "مواعيد الحافلات والعبارات السريعة وتخطيط الرحلات وشراء التذاكر مباشرة عبر التطبيق والموقع.", url: "https://svipper.no/" },
+          { badge: "الطقس", title: "Yr.no — طقس وحالة الطرق في هارستاد", desc: "متابعة درجات الحرارة والثلوج والرياح يومياً قبل التوجه للمدارس أو السفر بالسيارة.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
+          { badge: "إرشادات الشتاء", title: "نصائح السلامة في شتاء شمال النرويج", desc: "• احرص دائماً على وضع العاكس الضوئي (Refleks) على معطفك وحقائب الأطفال خلال أشهر الظلام.
+• ألبس الأطفال قاعدة الطبقات الثلاث: صوف (Ull) ملاصق للجسم، ثم طبقة دافئة، ثم طبقة خارجية مقاومة للرياح والمطر.
+• استخدم مانعات الانزلاق للأحذية (Brodder) في الأيام الجليدية.", url: "" }
+        ]
+      },
+      ur: {
+        intro: "ہارسٹاڈ کے خاندانوں اور نئے آنے والوں کے لیے عملی رہنمائی – سرکاری خدمات، بچوں کے لیے مفت کھیلوں کا سامان، حلال دکانیں اور موسمِ سرما کی حفاظت۔",
+        tServ: "🏛️ سرکاری خدمات", tKids: "🎿 بچے اور مفت BUA", tHalal: "🥩 حلال دکانیں", tTrans: "🚌 ٹرانسپورٹ اور سردی",
+        openBtn: "ویب سائٹ کھولیں ↗", mapBtn: "📍 گوگل میپس ↗", quranBtn: "📖 قرآن اسکول کھولیں",
+        halalTip: "💡 مشورہ: اگر آپ ہارسٹاڈ میں کسی اور حلال دکان کو جانتے ہیں تو رابطہ فارم کے ذریعے اطلاع دیں۔",
+        emHead: "🚨 ناروے کے ہنگامی نمبر", emFire: "فائر بریگیڈ", emPol: "پولیس", emAmb: "ایمبولینس", emLeg: "طبی ایمرجنسی",
+        typeGro: "گروسری", typeRes: "ریستوران", typeOth: "دیگر",
+        services: [
+          { badge: "بلدیہ", title: "Barnehage، اسکول اور SFO (ہارسٹاڈ)", desc: "کنڈرگارٹن، اسکول اور SFO میں آن لائن رجسٹریشن اور فیس میں رعایت۔", url: "https://www.harstad.kommune.no/barnehage-og-skole.495679.no.html" },
+          { badge: "صحت", title: "Helsenorge – فیملی ڈاکٹر اور طبی سہولت", desc: "BankID کے ذریعے ڈاکٹر کا انتخاب اور اپائنٹمنٹ۔ فوری طبی مدد: 116 117۔", url: "https://www.helsenorge.no/" },
+          { badge: "خاندان", title: "NAV Harstad", desc: "چائلڈ بینیفٹ (Barnetrygd)، ملازمت اور خاندانی امداد۔", url: "https://www.nav.no/" },
+          { badge: "ٹیکس", title: "Skatteetaten", desc: "ٹیکس کارڈ، پتہ کی تبدیلی اور شناختی ریکارڈ۔", url: "https://www.skatteetaten.no/" }
+        ],
+        kids: [
+          { badge: "مفت", gold: false, green: true, title: "BUA Harstad – مفت کھیلوں اور سردیوں کا سامان", desc: "سکی، سائیکل اور آؤٹ ڈور سامان ایک ہفتے کے لیے بالکل مفت مستعار لیں۔", url: "https://www.bua.no/bua-harstad" },
+          { badge: "تعاون", gold: true, green: false, title: "Aktivitetskortet / Fritidskortet", desc: "بچوں کی کھیلوں اور ثقافتی سرگرمیوں کے لیے بلدیاتی تعاون۔", url: "https://www.harstad.kommune.no/" },
+          { badge: "مرکز", gold: true, green: false, title: "قرآن اسکول اور نوجوانوں کی سرگرمیاں", desc: "ہفتہ وار قرآن، عربی اور تربیتی کلاسز Strandgata 19 میں۔", modal: "modal-quran-school" }
+        ],
+        transport: [
+          { badge: "بس", title: "Svipper – ہارسٹاڈ بس اور فیری", desc: "بسوں کے اوقات اور ٹکٹ کے لیے سرکاری ایپ اور ویب سائٹ۔", url: "https://svipper.no/" },
+          { badge: "موسم", title: "Yr.no – ہارسٹاڈ موسم", desc: "روزانہ درجہ حرارت اور برفباری کی تازہ صورتحال۔", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
+          { badge: "سردی", title: "شمالی ناروے میں سردی کی احتیاطی تدابیر", desc: "• اندھیرے میں ہمیشہ Refleks پہنیں۔
+• بچوں کو اونی لباس (Ull) اور برف پر پھسلن سے بچاؤ (Brodder) استعمال کرائیں۔", url: "" }
+        ]
+      },
+      so: {
+        intro: "Hage wax ku ool ah oo loogu talagalay qoysaska Harstad – adeegyada dowladda, qalabka ciyaaraha bilaashka ah (BUA), xalaasha iyo gaadiidka.",
+        tServ: "🏛️ Adeegyada Guud", tKids: "🎿 Carruurta & BUA", tHalal: "🥩 Goobaha Xalaasha", tTrans: "🚌 Gaadiidka & Jiilaalka",
+        openBtn: "Fur bogga ↗", mapBtn: "📍 Google Maps ↗", quranBtn: "📖 Fur Dugsiga Quraanka",
+        halalTip: "💡 Talo: Noo soo sheeg dukaamada cusub ee xalaasha adigoo adeegsanaya foomka xiriirka.",
+        emHead: "🚨 Lambarrada Degdegga ah (Norway)", emFire: "Dab-damis", emPol: "Boolis", emAmb: "Ambalaas", emLeg: "Dhakhtarka Degdegga",
+        typeGro: "Dukaan", typeRes: "Maqaayad", typeOth: "Kale",
+        services: [
+          { badge: "Degmada", title: "Barnehage, Dugsi & SFO (Harstad kommune)", desc: "Codso xanaanada carruurta (Barnehage) iyo SFO.", url: "https://www.harstad.kommune.no/barnehage-og-skole.495679.no.html" },
+          { badge: "Caafimaad", title: "Helsenorge – Fastlege & Legevakt", desc: "Dooro dhakhtarka qoyska adigoo adeegsanaya BankID. Xaalad degdeg ah: 116 117.", url: "https://www.helsenorge.no/" },
+          { badge: "Qoys", title: "NAV Harstad", desc: "Lacagta carruurta (Barnetrygd) iyo taageerada shaqada.", url: "https://www.nav.no/" },
+          { badge: "Canshuur", title: "Skatteetaten", desc: "Kaarka canshuurta iyo beddelka cinwaanka.", url: "https://www.skatteetaten.no/" }
+        ],
+        kids: [
+          { badge: "Bilaash", gold: false, green: true, title: "BUA Harstad – Amaah Bilaash ah", desc: "Si bilaash ah uga amaaho qalabka barafka, baaskiilada iyo ciyaaraha.", url: "https://www.bua.no/bua-harstad" },
+          { badge: "Taageero", gold: true, green: false, title: "Aktivitetskortet Harstad", desc: "Taageero dhaqaale oo loogu talagalay hawlaha carruurta.", url: "https://www.harstad.kommune.no/" },
+          { badge: "Xarunta", gold: true, green: false, title: "Dugsiga Quraanka (NKS)", desc: "Waxbarashada Quraanka iyo hawlaha dhallinyarada ee Strandgata 19.", modal: "modal-quran-school" }
+        ],
+        transport: [
+          { badge: "Bas", title: "Svipper – Gaadiidka Harstad & Troms", desc: "Jadwalka basaska iyo tigidhada.", url: "https://svipper.no/" },
+          { badge: "Cimilo", title: "Yr.no – Cimilada Harstad", desc: "La soco heerkulka iyo barafka maalinlaha ah.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
+          { badge: "Jiilaal", title: "Badbaadada Jiilaalka Waqooyiga Norway", desc: "• Had iyo jeer xiro iftiimiyaha (Refleks) xilliga mugdiga.
+• Isticmaal dharka dhogorta (Ull) iyo biraha barafka (Brodder).", url: "" }
+        ]
+      },
+      tr: {
+        intro: "Harstad'daki aileler ve yeni gelenler için pratik rehber – kamu hizmetleri, çocuklar için ücretsiz spor ekipmanı (BUA), helal ürünler ve kış güvenliği.",
+        tServ: "🏛️ Kamu Hizmetleri", tKids: "🎿 Çocuklar & Ücretsiz BUA", tHalal: "🥩 Helal & Marketler", tTrans: "🚌 Ulaşım & Kış",
+        openBtn: "Web Sitesini Aç ↗", mapBtn: "📍 Google Maps ↗", quranBtn: "📖 Kur'an Okulunu Aç",
+        halalTip: "💡 İpucu: Harstad'da bildiğiniz başka bir helal market veya restoranı İletişim formundan bildirebilirsiniz.",
+        emHead: "🚨 Norveç Acil Numaraları", emFire: "İtfaiye", emPol: "Polis", emAmb: "Ambulans", emLeg: "Nöbetçi Doktor",
+        typeGro: "Market", typeRes: "Restoran", typeOth: "Diğer",
+        services: [
+          { badge: "Belediye", title: "Anaokulu, Okul & SFO (Harstad kommune)", desc: "Barnehage ve SFO başvuruları ile aile ücret indirimleri.", url: "https://www.harstad.kommune.no/barnehage-og-skole.495679.no.html" },
+          { badge: "Sağlık", title: "Helsenorge – Aile Hekimi (Fastlege)", desc: "BankID ile doktor seçimi ve randevu. Mesai dışı acil tıbbi destek: 116 117.", url: "https://www.helsenorge.no/" },
+          { badge: "Aile & İş", title: "NAV Harstad", desc: "Çocuk yardımı (Barnetrygd), ebeveyn izni ve iş danışmanlığı.", url: "https://www.nav.no/" },
+          { badge: "Vergi", title: "Skatteetaten", desc: "Vergi kartı (Skattekort) ve adres değişikliği bildirimi.", url: "https://www.skatteetaten.no/" },
+          { badge: "Dil", title: "Harstad Yetişkin Eğitimi (Voksenopplæring)", desc: "Norveççe dil kursları ve Norskprøven hazırlığı.", url: "https://www.harstad.kommune.no/" },
+          { badge: "Ücretsiz", title: "Harstad Halk Kütüphanesi", desc: "Ücretsiz kitap ödünç alma, çalışma odaları ve ödev desteği.", url: "https://www.harstadbibliotek.no/" }
+        ],
+        kids: [
+          { badge: "%100 Ücretsiz", gold: false, green: true, title: "BUA Harstad – Ücretsiz Spor Ekipmanı", desc: "Kayak, paten, bisiklet ve kamp malzemelerini bir haftaya kadar ücretsiz ödünç alın.", url: "https://www.bua.no/bua-harstad" },
+          { badge: "Destek", gold: true, green: false, title: "Fritidskortet / Aktivitetskortet Harstad", desc: "Çocukların spor kulüpleri ve Grottebadet etkinliklerine katılımı için belediye desteği.", url: "https://www.harstad.kommune.no/" },
+          { badge: "Merkez", gold: true, green: false, title: "Kur'an Okulu & Gençlik Faaliyetleri", desc: "Strandgata 19'da hafta sonu Kur'an, değerler eğitimi ve güvenli etkinlikler.", modal: "modal-quran-school" }
+        ],
+        transport: [
+          { badge: "Otobüs", title: "Svipper – Harstad & Troms Toplu Taşıma", desc: "Otobüs ve feribot saatleri, güzergâh planlama ve biletler.", url: "https://svipper.no/" },
+          { badge: "Hava", title: "Yr.no – Harstad Hava Durumu", desc: "Sıcaklık, kar yağışı ve buzlanma durumunu günlük takip edin.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
+          { badge: "Kış İpuçları", title: "Kuzey Norveç Kış Güvenliği", desc: "• Karanlık aylarda mutlaka reflektör (Refleks) takın.
+• Çocuklara iç katman olarak yün (Ull) giydirin.
+• Buzlu günlerde ayakkabı kaymazı (Brodder) kullanın.", url: "" }
+        ]
+      },
+      ku: {
+        intro: "Rêbera pratîk ji bo malbat û nûhatiyên li Harstad – xizmetên giştî, amûrên werzişê yên belaş (BUA), firoşgehên helal û ewlehiya zivistanê.",
+        tServ: "🏛️ Xizmetên Giştî", tKids: "🎿 Zarok & BUA Belaş", tHalal: "🥩 Helal & Market", tTrans: "🚌 Veguhastin & Zivistan",
+        openBtn: "Malperê Veke ↗", mapBtn: "📍 Google Maps ↗", quranBtn: "📖 Dibistana Quranê",
+        halalTip: "💡 Têbînî: Hûn dikarin firoşgeheke nû ya helal bi rêya forma têkiliyê pêşniyar bikin.",
+        emHead: "🚨 Hejmarên Bilez li Norwêcê", emFire: "Agir", emPol: "Polîs", emAmb: "Ambûlans", emLeg: "Bijîşkê Bilez",
+        typeGro: "Market", typeRes: "Xwaringeh", typeOth: "Din",
+        services: [
+          { badge: "Şaredarî", title: "Barnehage, Dibistan & SFO (Harstad)", desc: "Tomarkirina zarokan ji bo baxçeyê zarokan û SFO.", url: "https://www.harstad.kommune.no/barnehage-og-skole.495679.no.html" },
+          { badge: "Tenduristî", title: "Helsenorge – Bijîşkê Malbatê", desc: "Hilbijartina bijîşk û randevû bi BankID. Bijîşkê bilez: 116 117.", url: "https://www.helsenorge.no/" },
+          { badge: "Malbat", title: "NAV Harstad", desc: "Alîkariya zarokan (Barnetrygd) û kar.", url: "https://www.nav.no/" },
+          { badge: "Bac", title: "Skatteetaten", desc: "Karta bacê û guherandina navnîşanê.", url: "https://www.skatteetaten.no/" }
+        ],
+        kids: [
+          { badge: "Belaş", gold: false, green: true, title: "BUA Harstad – Amûrên Werzişê yên Belaş", desc: "Skî, bîsîklet û kelûpelên derve heta hefteyekê belaş bistînin.", url: "https://www.bua.no/bua-harstad" },
+          { badge: "Piştgirî", gold: true, green: false, title: "Aktivitetskortet Harstad", desc: "Piştgiriya şaredariyê ji bo çalakiyên zarokan.", url: "https://www.harstad.kommune.no/" },
+          { badge: "Navend", gold: true, green: false, title: "Dibistana Quranê (NKS)", desc: "Dersên dawiya hefteyê li Strandgata 19.", modal: "modal-quran-school" }
+        ],
+        transport: [
+          { badge: "Otobûs", title: "Svipper – Veguhastina Harstad & Troms", desc: "Demjimêrên otobûsan û bilêtan.", url: "https://svipper.no/" },
+          { badge: "Hewa", title: "Yr.no – Hewaya Harstad", desc: "Germahî û berfê rojane bişopînin.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
+          { badge: "Zivistan", title: "Ewlehiya Zivistana Bakurê Norwêcê", desc: "• Di tarîtiyê de her tim Refleks bi kar bînin.
+• Cilên hirî (Ull) û Brodder ji bo cemedê bi kar bînin.", url: "" }
+        ]
+      }
+    };
+
+    const g = HG_I18N[currentLang] || HG_I18N.nb;
+    const halalPlaces = (S.get().settings && S.get().settings.halalPlaces) || [];
+
+    let tabContentHtml = "";
+    if (harstadGuideTab === "services") {
+      tabContentHtml = `
+        <div class="hg-grid">
+          ${g.services.map(item => `
+            <div class="hg-card">
+              <div>
+                <div class="hg-card-head">
+                  <h4>${U.escapeHtml(item.title)}</h4>
+                  <span class="hg-badge">${U.escapeHtml(item.badge)}</span>
+                </div>
+                <p style="margin-top:6px;">${U.escapeHtml(item.desc)}</p>
+              </div>
+              <a href="${U.escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.openBtn)}</a>
+            </div>
+          `).join("")}
+        </div>`;
+    } else if (harstadGuideTab === "kids") {
+      tabContentHtml = `
+        <div class="hg-grid">
+          ${g.kids.map(item => `
+            <div class="hg-card">
+              <div>
+                <div class="hg-card-head">
+                  <h4>${U.escapeHtml(item.title)}</h4>
+                  <span class="hg-badge ${item.green ? "is-green" : (item.gold ? "is-gold" : "")}">${U.escapeHtml(item.badge)}</span>
+                </div>
+                <p style="margin-top:6px;">${U.escapeHtml(item.desc)}</p>
+              </div>
+              ${item.modal
+                ? `<button type="button" class="btn btn-gold btn-sm" style="align-self:flex-start;" data-modal="${item.modal}">${U.escapeHtml(g.quranBtn)}</button>`
+                : `<a href="${U.escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.openBtn)}</a>`}
+            </div>
+          `).join("")}
+        </div>`;
+    } else if (harstadGuideTab === "halal") {
+      tabContentHtml = `
+        <div class="hg-grid">
+          ${halalPlaces.map(h => {
+            const tLbl = h.type === "restaurant" ? g.typeRes : (h.type === "other" ? g.typeOth : g.typeGro);
+            const mapHref = h.mapsUrl || `https://www.google.com/maps/search/${encodeURIComponent((h.name || "") + " " + (h.address || "Harstad"))}`;
+            return `
+              <div class="hg-card">
+                <div>
+                  <div class="hg-card-head">
+                    <h4>${U.escapeHtml(h.name)}</h4>
+                    <span class="hg-badge is-green">${U.escapeHtml(tLbl)}</span>
+                  </div>
+                  ${h.address ? `<div style="font-size:0.79rem;font-weight:700;color:var(--andalus-royal);margin-top:4px;">📍 ${U.escapeHtml(h.address)}</div>` : ""}
+                  <p style="margin-top:6px;">${U.escapeHtml(U.pickLang(h.note, currentLang))}</p>
+                </div>
+                <a href="${U.escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.mapBtn)}</a>
+              </div>`;
+          }).join("")}
+        </div>
+        <div class="alert-box alert-info" style="margin-top:12px;font-size:0.84rem;">${U.escapeHtml(g.halalTip)}</div>`;
+    } else {
+      tabContentHtml = `
+        <div class="hg-grid">
+          ${g.transport.map(item => `
+            <div class="hg-card">
+              <div>
+                <div class="hg-card-head">
+                  <h4>${U.escapeHtml(item.title)}</h4>
+                  <span class="hg-badge">${U.escapeHtml(item.badge)}</span>
+                </div>
+                <p style="margin-top:6px;white-space:pre-line;">${U.escapeHtml(item.desc)}</p>
+              </div>
+              ${item.url ? `<a href="${U.escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.openBtn)}</a>` : ""}
+            </div>
+          `).join("")}
+        </div>
+        <h4 style="margin:16px 0 6px;color:#991b1b;font-size:0.95rem;">${U.escapeHtml(g.emHead)}</h4>
+        <div class="hg-emergency-strip">
+          <div class="hg-em-box"><span class="hg-em-num">110</span><span class="hg-em-lbl">🚒 ${U.escapeHtml(g.emFire)}</span></div>
+          <div class="hg-em-box"><span class="hg-em-num">112</span><span class="hg-em-lbl">🚓 ${U.escapeHtml(g.emPol)}</span></div>
+          <div class="hg-em-box"><span class="hg-em-num">113</span><span class="hg-em-lbl">🚑 ${U.escapeHtml(g.emAmb)}</span></div>
+          <div class="hg-em-box"><span class="hg-em-num">116 117</span><span class="hg-em-lbl">🏥 ${U.escapeHtml(g.emLeg)}</span></div>
+        </div>`;
+    }
+
+    body.innerHTML = `
+      <p class="alert-box alert-info" style="font-size:0.87rem;">${U.escapeHtml(g.intro)}</p>
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab-btn ${harstadGuideTab === "services" ? "active" : ""}" data-hg-tab="services">${U.escapeHtml(g.tServ)}</button>
+        <button type="button" class="admin-tab-btn ${harstadGuideTab === "kids" ? "active" : ""}" data-hg-tab="kids">${U.escapeHtml(g.tKids)}</button>
+        <button type="button" class="admin-tab-btn ${harstadGuideTab === "halal" ? "active" : ""}" data-hg-tab="halal">${U.escapeHtml(g.tHalal)}</button>
+        <button type="button" class="admin-tab-btn ${harstadGuideTab === "transport" ? "active" : ""}" data-hg-tab="transport">${U.escapeHtml(g.tTrans)}</button>
+      </div>
+      ${tabContentHtml}
+    `;
+  }
+
+  // =========================================================================
+  // 12C. JANAZAH & MUSLIM BURIAL PROCEDURES GUIDE (HARSTAD / NORWAY)
+  // =========================================================================
+  function renderJanazahModal() {
+    const body = document.getElementById("janazah-modal-body");
+    if (!body) return;
+
+    const jz = (S.get().settings && S.get().settings.janazah) || {};
+    const JZ_I18N = {
+      nb: {
+        ayah: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ — «Vi tilhører Allah, og til Ham skal vi vende tilbake.»",
+        contactHead: "📞 Hurtigkontakt – Senterets Janazah-komité",
+        phoneLbl: "Telefon:", emailLbl: "E-post:",
+        cemHead: "🪦 Muslimsk gravfelt i Harstad",
+        stepsHead: "Steg-for-steg ved dødsfall i Harstad / Norge",
+        btnContact: "✉️ Send melding til senteret", btnGreetings: "🕊️ Kondolansekort",
+        steps: [
+          { t: "1. Medisinsk bekreftelse (Lege / 113 / 116 117)", d: "Tilkall lege eller legevakt (116 117) for å utstede dødsmelding. Informer sykehuset (UNN Harstad) eller legen umiddelbart om at familien ønsker islamsk gravferd så raskt som mulig." },
+          { t: "2. Kontakt Janazah-komiteen ved Nor Kultursenter", d: "Ta kontakt med komiteen slik at imam og frivillige for rituell vask (Ghusl) og svøping (Kafan) kan mobiliseres, og tidspunkt for Janazah-bønn i moskeen kunngjøres til fellesskapet." },
+          { t: "3. Begravelsesbyrå & gravferdsmelding", d: "Begravelsesbyrået bistår med transport, papirarbeid med kommunen/kirkevergen og bestilling av grav. Familien har rett til selv å utføre rituell vask og tilstedeværelse." },
+          { t: "4. Begravelse på muslimsk gravfelt (Gravplassloven)", d: "Etter norsk lov har enhver bosatt i kommunen rett til fri gravplass i tråd med egen tro. Graven orienteres mot Qibla, og felles bønn (Janazah) holdes før nedsettelse." },
+          { t: "5. Økonomisk støtte (NAV) & minnestund i senteret", d: "Familier med begrenset økonomi kan søke NAV om behovsprøvd gravferdsstønad. Senterets lokaler kan avtales for mottak av kondolanser (Azaa)." }
+        ]
+      },
+      en: {
+        ayah: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ — “To Allah we belong, and to Him we shall return.”",
+        contactHead: "📞 Quick Contact – Center Janazah Committee",
+        phoneLbl: "Phone:", emailLbl: "Email:",
+        cemHead: "🪦 Muslim Burial Section in Harstad",
+        stepsHead: "Step-by-Step Guide Upon a Death in Harstad / Norway",
+        btnContact: "✉️ Contact the Center", btnGreetings: "🕊️ Condolence Notices",
+        steps: [
+          { t: "1. Medical Certification (Doctor / 113 / 116 117)", d: "Contact a doctor or urgent care (116 117) to issue the official death certificate (Dødsmelding). Inform the hospital (UNN Harstad) immediately that the family requests an Islamic burial." },
+          { t: "2. Contact the Nor Kultursenter Janazah Committee", d: "Notify our committee promptly to arrange the Imam, volunteers for ritual washing (Ghusl) and shrouding (Kafan), and announce the Janazah prayer time to the Harstad community." },
+          { t: "3. Funeral Agency (Begravelsesbyrå)", d: "A licensed funeral agency coordinates transport, municipal paperwork, and cemetery booking. Families have the right to perform Islamic washing and shrouding." },
+          { t: "4. Burial at the Local Muslim Plot (Norwegian Funeral Act)", d: "Every resident in Norway has a legal right to a free burial plot in accordance with their faith, oriented toward Qibla, with Janazah prayer held at the mosque or graveside." },
+          { t: "5. Financial Aid (NAV Gravferdsstønad) & Condolences", d: "Low-income families may apply to NAV for funeral cost assistance. The center hall can also be arranged for receiving condolences and posting a community notice." }
+        ]
+      },
+      ar: {
+        ayah: "﴿ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ﴾",
+        contactHead: "📞 التواصل السريع مع لجنة الجنائز في المركز",
+        phoneLbl: "الهاتف:", emailLbl: "البريد الإلكتروني:",
+        cemHead: "🪦 القسم الإسلامي في مقبرة هارستاد",
+        stepsHead: "الإجراءات العملية خطوة بخطوة عند حدوث حالة وفاة في هارستاد / النرويج",
+        btnContact: "✉️ التواصل مع إدارة المركز", btnGreetings: "🕊️ قسم التعازي والمناسبات",
+        steps: [
+          { t: "1. التبليغ الطبي وإصدار شهادة الوفاة (Lege / 113 / 116 117)", d: "في حالة الوفاة بالمنزل يُتصل بالطوارئ الطبية (116 117) أو الإسعاف (113) لحضور الطبيب وإصدار شهادة الوفاة (Dødsmelding). ويُبلّغ المستشفى (UNN Harstad) فوراً برغبة الأسرة في الدفن الإسلامي الشرعي." },
+          { t: "2. التواصل الفوري مع لجنة الجنائز في مركز نور الثقافي", d: "تتولى اللجنة التنسيق مع الإمام وفريق التغسيل والتكفين (للرجال أو النساء)، وتحديد موعد صلاة الجنازة في المسجد وإبلاغ الجالية في هارستاد للمشاركة." },
+          { t: "3. التواصل مع مكتب خدمات الجنائز (Begravelsesbyrå)", d: "يتولى المكتب الإجراءات الرسمية مع البلدية ونقل الجثمان وتجهيز الصندوق وحجز موعد الدفن، مع حفظ حق الأسرة واللجنة الكامل في التغسيل والتكفين وفق السنة النبوية." },
+          { t: "4. الدفن في القسم الإسلامي بالمقبرة (قانون المقابر النرويجي)", d: "يكفل القانون النرويجي (Gravplassloven) لكل مقيم في البلدية حق الحصول على قبر مجاني وفق شعائر دينه، مع توجيه القبر نحو القبلة وإقامة صلاة الجنازة." },
+          { t: "5. الدعم المالي من NAV واستقبال العزاء في المركز", d: "يمكن للأسر ذات الدخل المحدود التقدم بطلب دعم مصاريف الدفن من NAV (Gravferdsstønad). كما يمكن التنسيق مع إدارة المركز لفتح القاعة لاستقبال المعزّين ونشر بطاقة تعزية." }
+        ]
+      },
+      ur: {
+        ayah: "﴿ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ﴾",
+        contactHead: "📞 فوری رابطہ – مرکز جنازہ کمیٹی",
+        phoneLbl: "فون:", emailLbl: "ای میل:",
+        cemHead: "🪦 ہارسٹاڈ میں مسلم قبرستان سیکشن",
+        stepsHead: "ناروے / ہارسٹاڈ میں وفات کی صورت میں مرحلہ وار رہنمائی",
+        btnContact: "✉️ مرکز سے رابطہ کریں", btnGreetings: "🕊️ تعزیتی پیغامات",
+        steps: [
+          { t: "1. طبی تصدیق (ڈاکٹر / 113 / 116 117)", d: "ڈیتھ سرٹیفکیٹ (Dødsmelding) کے لیے ڈاکٹر یا 116 117 پر رابطہ کریں اور اسپتال (UNN Harstad) کو اسلامی تدفین کی خواہش سے آگاہ کریں۔" },
+          { t: "2. نور کلچرل سینٹر کی جنازہ کمیٹی سے رابطہ", d: "امام، غسل و کفن کے رضاکاروں اور مسجد میں نمازِ جنازہ کے وقت کے اعلان کے لیے فوری رابطہ کریں۔" },
+          { t: "3. فیونرل ایجنسی (Begravelsesbyrå)", d: "ایجنسی بلدیہ اور قبرستان کے کاغذات و ٹرانسپورٹ کا انتظام کرتی ہے جبکہ غسل و کفن اسلامی طریقے سے انجام دیا جاتا ہے۔" },
+          { t: "4. مسلم قبرستان میں تدفین", d: "ناروے کے قانون کے مطابق ہر رہائشی کو اپنے مذہب کے مطابق مفت قبر کا حق حاصل ہے۔" },
+          { t: "5. NAV مالی امداد اور تعزیت", d: "کم آمدنی والے خاندان NAV سے تدفین کے اخراجات کے لیے امداد کی درخواست دے سکتے ہیں۔" }
+        ]
+      },
+      so: {
+        ayah: "﴿ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ﴾",
+        contactHead: "📞 Xiriirka Degdegga ah – Guddiga Janaasada",
+        phoneLbl: "Telefoon:", emailLbl: "Iimayl:",
+        cemHead: "🪦 Qaybta Qabuuraha Muslimiinta ee Harstad",
+        stepsHead: "Tallaabooyinka Aaska Islaamka ee Harstad / Norway",
+        btnContact: "✉️ La xiriir Xarunta", btnGreetings: "🕊️ Tacsida",
+        steps: [
+          { t: "1. Xaqiijinta Dhakhtarka (113 / 116 117)", d: "La xiriir dhakhtarka si loo helo warqadda dhimashada (Dødsmelding), uguna sheeg isbitaalka (UNN Harstad) in la rabo aas Islaami ah." },
+          { t: "2. La xiriir Guddiga Janaasada ee Xarunta", d: "Si degdeg ah ula xiriir guddiga si loo diyaariyo mayridda (Ghusl), karfanta (Kafan) iyo salaadda Janaasada." },
+          { t: "3. Xafiiska Aaska (Begravelsesbyrå)", d: "Waxay caawiyaan gaadiidka, waraaqaha degmada iyo diyaarinta qabriga." },
+          { t: "4. Aaska Qabuuraha Muslimiinta", d: "Sharciga Norway wuxuu siinayaa qof kasta oo deggen degmada xaq qabri bilaash ah oo waafaqsan diintiisa." },
+          { badge: "", t: "5. Taageerada NAV & Tacsida", d: "Qoysaska dakhligoodu yar yahay waxay NAV ka codsan karaan taageerada kharashka aaska (Gravferdsstønad)." }
+        ]
+      },
+      tr: {
+        ayah: "﴿ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ﴾",
+        contactHead: "📞 Acil İletişim – Merkez Cenaze (Janazah) Komitesi",
+        phoneLbl: "Telefon:", emailLbl: "E-posta:",
+        cemHead: "🪦 Harstad Müslüman Mezarlığı Bölümü",
+        stepsHead: "Harstad / Norveç'te Vefat Durumunda Adım Adım Rehber",
+        btnContact: "✉️ Merkezle İletişime Geç", btnGreetings: "🕊️ Taziye Kartları",
+        steps: [
+          { t: "1. Tıbbi Bildirim (Doktor / 113 / 116 117)", d: "Ölüm belgesi (Dødsmelding) için doktoru veya 116 117'yi arayın. Hastaneye (UNN Harstad) İslami defin talebinizi hemen bildirin." },
+          { t: "2. Nor Kultursenter Cenaze Komitesi ile İletişim", d: "İmam, gassal (gasl ve kefenleme) gönüllüleri ve camideki cenaze namazı duyurusu için komitemizle iletişime geçin." },
+          { t: "3. Cenaze Hizmetleri Bürosu (Begravelsesbyrå)", d: "Resmî belediye işlemleri, nakil ve mezarlık koordinasyonunu sağlar; gasl ve kefenleme İslami usullere göre yapılır." },
+          { t: "4. Müslüman Mezarlığına Defin (Gravplassloven)", d: "Norveç yasalarına göre belediyede ikamet eden herkes inancına uygun ücretsiz mezar yeri hakkına sahiptir." },
+          { t: "5. NAV Maddi Desteği & Taziye Salonu", d: "Düşük gelirli aileler NAV cenaze yardımına (Gravferdsstønad) başvurabilir. Taziye kabulü için merkez salonu ayarlanabilir." }
+        ]
+      },
+      ku: {
+        ayah: "﴿ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ﴾",
+        contactHead: "📞 Têkiliya Bilez – Komîteya Cenazeyê ya Navendê",
+        phoneLbl: "Telefon:", emailLbl: "E-name:",
+        cemHead: "🪦 Beşa Goristana Misilmanan li Harstad",
+        stepsHead: "Rêbera Gav bi Gav dema Mirinê li Harstad / Norwêcê",
+        btnContact: "✉️ Têkilî bi Navendê re", btnGreetings: "🕊️ Sersaxî",
+        steps: [
+          { t: "1. Pejirandina Bijîşkî (113 / 116 117)", d: "Bi bijîşk an 116 117 re têkilî daynin ji bo belgeya mirinê (Dødsmelding) û nexweşxaneyê ji veşartina Îslamî agahdar bikin." },
+          { t: "2. Têkilî bi Komîteya Cenazeyê ya Nor Kultursenter", d: "Ji bo şûştin (Xusl), kefenkirin û ragihandina nimêja cenazeyê li mizgeftê bi komîteyê re têkilî daynin." },
+          { t: "3. Ofîsa Xizmetên Cenazeyê (Begravelsesbyrå)", d: "Karên fermî yên şaredariyê, veguhestin û amadekirina gorê birêve dibe." },
+          { t: "4. Veşartin li Goristana Misilmanan", d: "Li gorî qanûna Norwêcê her niştecih mafê goreke belaş li gorî ola xwe heye." },
+          { t: "5. Piştgiriya NAV û Sersaxî", d: "Malbatên kêm-dahat dikarin ji NAV alîkariya lêçûna cenazeyê (Gravferdsstønad) bixwazin." }
+        ]
+      }
+    };
+
+    const j = JZ_I18N[currentLang] || JZ_I18N.nb;
+    const coord = jz.coordinator || "Nor Kultursenter Harstad – Janazah";
+    const phone = jz.phone || "";
+    const email = jz.email || "post@norkultursenter.no";
+    const cemNote = U.pickLang(jz.cemeteryNote, currentLang);
+
+    const stepsHtml = j.steps.map((st, idx) => `
+      <div class="jz-step">
+        <span class="jz-num">${idx + 1}</span>
+        <div>
+          <h5>${U.escapeHtml(st.t)}</h5>
+          <p>${U.escapeHtml(st.d)}</p>
+        </div>
+      </div>`).join("");
+
+    body.innerHTML = `
+      <p style="text-align:center;font-weight:800;color:var(--andalus-deep);font-size:1rem;margin:0 0 12px;">${U.escapeHtml(j.ayah)}</p>
+      <div class="jz-contact-box">
+        <h4>${U.escapeHtml(j.contactHead)}</h4>
+        <div style="font-size:0.9rem;line-height:1.7;">
+          <div><strong>${U.escapeHtml(coord)}</strong></div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:4px;">
+            ${phone ? `<span>${U.escapeHtml(j.phoneLbl)} <a href="tel:${U.escapeHtml(phone)}" dir="ltr" style="direction:ltr;unicode-bidi:isolate;">${U.escapeHtml(phone)}</a></span>` : ""}
+            <span>${U.escapeHtml(j.emailLbl)} <a href="mailto:${U.escapeHtml(email)}" dir="ltr">${U.escapeHtml(email)}</a></span>
+          </div>
+        </div>
+      </div>
+
+      ${cemNote ? `
+        <div class="alert-box alert-info" style="font-size:0.86rem;line-height:1.65;">
+          <strong>${U.escapeHtml(j.cemHead)}:</strong> ${U.escapeHtml(cemNote)}
+        </div>` : ""}
+
+      <h4 style="margin:12px 0 10px;color:var(--andalus-deep);">${U.escapeHtml(j.stepsHead)}</h4>
+      <div class="jz-steps">${stepsHtml}</div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+        <button type="button" class="btn btn-primary btn-sm" data-modal="modal-contact">${U.escapeHtml(j.btnContact)}</button>
+        <button type="button" class="btn btn-outline btn-sm" data-modal="modal-greetings">${U.escapeHtml(j.btnGreetings)}</button>
+      </div>
+    `;
+
+    const isRtl = document.documentElement.dir === "rtl";
+    body.dataset.printHtml = `
+      <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
+        <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
+          <img src="images/logo.png" style="width:48px;height:48px;border-radius:8px;" />
+          <div>
+            <h2 style="margin:0;font-size:13pt;">${U.escapeHtml((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah)}</h2>
+            <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
+          </div>
+        </div>
+        <p style="font-weight:800;margin:0 0 8px;">${U.escapeHtml(j.contactHead)}: ${U.escapeHtml(coord)} | ${U.escapeHtml(phone)} | ${U.escapeHtml(email)}</p>
+        ${cemNote ? `<p style="font-size:9pt;margin:0 0 10px;"><strong>${U.escapeHtml(j.cemHead)}:</strong> ${U.escapeHtml(cemNote)}</p>` : ""}
+        ${j.steps.map(st => `<div style="margin-bottom:8px;font-size:9.5pt;"><strong>${U.escapeHtml(st.t)}</strong><div style="color:#333;">${U.escapeHtml(st.d)}</div></div>`).join("")}
+      </div>`;
+  }
+
+  // =========================================================================
+  // 12D. INTERACTIVE ZAKAT & ZAKAT AL-FITR CALCULATOR (NOK)
+  // =========================================================================
+  let zakatActiveTab = "mal"; // mal | fitr
+  let zakatNisabBasis = "gold"; // gold (85g) | silver (595g)
+  let zakatFitrPeople = 4;
+
+  function renderZakatModal() {
+    const body = document.getElementById("zakat-modal-body");
+    if (!body) return;
+    const s = S.get().settings || {};
+    const goldPerG = Number(s.zakatGoldNok) || 950;
+    const silverPerG = Number(s.zakatSilverNok) || 12;
+    const fitrPerPerson = Number(s.zakatFitrNok) || 120;
+
+    const ZK_I18N = {
+      nb: {
+        tabMal: "⚖️ Zakat al-Mal (2,5 %)", tabFitr: "🌾 Zakat al-Fitr",
+        nisabBasis: "Nisab-grunnlag:", optGold: "Gull (85 g)", optSilver: "Sølv (595 g)",
+        rateLbl: "Pris pr. gram (NOK – kan justeres):", nisabValLbl: "Gjeldende Nisab:",
+        cashLbl: "Kontanter & bankinnskudd (NOK)", goldValLbl: "Gull & sølv (markedsverdi i NOK)",
+        sharesLbl: "Aksjer, fond & investeringer (NOK)", bizLbl: "Handelsvarer & utestående krav (NOK)",
+        debtLbl: "Trekk fra kortsiktig gjeld som forfaller (NOK)",
+        netLbl: "Netto zakat-pliktig formue", dueLbl: "Zakat å betale (2,5 %)",
+        statusDue: "✅ Over Nisab – Zakat er pliktig (hvis eid i 1 måneår)", statusBelow: "ℹ️ Under Nisab – Ingen Zakat påkrevd",
+        payDonateBtn: "💛 Betal via Vipps / Donasjon", resetBtn: "↺ Nullstill",
+        fitrIntro: "Zakat al-Fitr er pliktig for hvert medlem av husstanden (voksne og barn) og betales før Id al-Fitr-bønnen.",
+        fitrCountLbl: "Antall personer i familien", fitrRateLbl: "Sats pr. person (NOK)", fitrTotalLbl: "Total Zakat al-Fitr å betale",
+        noteFx: "Merk: Satsene kan tilpasses fritt etter dagens gullpris eller beløp kunngjort av styret."
+      },
+      en: {
+        tabMal: "⚖️ Zakat al-Mal (2.5%)", tabFitr: "🌾 Zakat al-Fitr",
+        nisabBasis: "Nisab Standard:", optGold: "Gold (85g)", optSilver: "Silver (595g)",
+        rateLbl: "Price per gram (NOK – editable):", nisabValLbl: "Current Nisab:",
+        cashLbl: "Cash & Bank Balances (NOK)", goldValLbl: "Gold & Silver Savings (NOK)",
+        sharesLbl: "Shares, Funds & Investments (NOK)", bizLbl: "Business Inventory & Receivables (NOK)",
+        debtLbl: "Deduct Immediate Debts Due (NOK)",
+        netLbl: "Net Zakatable Wealth", dueLbl: "Zakat Payable (2.5%)",
+        statusDue: "✅ Above Nisab – Zakat is Due (if held for 1 lunar year)", statusBelow: "ℹ️ Below Nisab – No Zakat Due",
+        payDonateBtn: "💛 Pay via Vipps / Donate", resetBtn: "↺ Reset",
+        fitrIntro: "Zakat al-Fitr is obligatory for every member of the household (adults and children) and must be given before the Eid al-Fitr prayer.",
+        fitrCountLbl: "Number of Family Members", fitrRateLbl: "Rate per Person (NOK)", fitrTotalLbl: "Total Zakat al-Fitr Due",
+        noteFx: "Note: You can adjust the gram price or per-person rate freely according to current market rates."
+      },
+      ar: {
+        tabMal: "⚖️ حاسبة زكاة المال (2.5%)", tabFitr: "🌾 حاسبة زكاة الفطر",
+        nisabBasis: "معيار النصاب:", optGold: "الذهب (85 غرام)", optSilver: "الفضة (595 غرام)",
+        rateLbl: "سعر الغرام بالكرونة (قابل للتعديل):", nisabValLbl: "قيمة النصاب الحالية:",
+        cashLbl: "النقد والأرصدة البنكية (NOK)", goldValLbl: "قيمة الذهب والفضة المدّخرة (NOK)",
+        sharesLbl: "الأسهم والصناديق والاستثمارات (NOK)", bizLbl: "عروض التجارة والديون المرجوّة (NOK)",
+        debtLbl: "يُخصم: الديون والالتزامات الحالة (NOK)",
+        netLbl: "صافي الوعاء الزكوي", dueLbl: "مقدار الزكاة الواجبة (2.5%)",
+        statusDue: "✅ بلغ المال النصاب — تجب الزكاة (بشرط مرور حول هجري كامل)", statusBelow: "ℹ️ لم يبلغ المال النصاب — لا تجب فيه زكاة",
+        payDonateBtn: "💛 الدفع عبر Vipps / نافذة التبرع", resetBtn: "↺ تصفير الحقول",
+        fitrIntro: "زكاة الفطر واجبة عن كل فرد في الأسرة (الكبار والصغار)، والأفضل إخراجها قبل صلاة عيد الفطر لتصل للمستحقين في وقتها.",
+        fitrCountLbl: "عدد أفراد الأسرة", fitrRateLbl: "قيمة زكاة الفطر للفرد (NOK)", fitrTotalLbl: "إجمالي زكاة الفطر الواجبة",
+        noteFx: "ملاحظة: الأسعار الافتراضية مضبوطة من إدارة المركز ويمكنك تعديلها يدوياً في أي لحظة حسب سعر السوق اليومي."
+      },
+      ur: {
+        tabMal: "⚖️ زکوٰۃ المال (2.5%)", tabFitr: "🌾 صدقہ فطر (زکوٰۃ الفطر)",
+        nisabBasis: "نصاب کا معیار:", optGold: "سونا (85 گرام)", optSilver: "چاندی (595 گرام)",
+        rateLbl: "فی گرام قیمت (NOK):", nisabValLbl: "موجودہ نصاب:",
+        cashLbl: "نقد رقم اور بینک بیلنس (NOK)", goldValLbl: "سونا اور چاندی (NOK)",
+        sharesLbl: "شیئرز اور سرمایہ کاری (NOK)", bizLbl: "تجارتی مال اور قابلِ وصول رقوم (NOK)",
+        debtLbl: "واجب الادا قرض منہا کریں (NOK)",
+        netLbl: "خالص قابلِ زکوٰۃ مال", dueLbl: "واجب الادا زکوٰۃ (2.5%)",
+        statusDue: "✅ نصاب مکمل ہے – زکوٰۃ واجب ہے (ایک قمری سال گزرنے پر)", statusBelow: "ℹ️ نصاب سے کم – زکوٰۃ واجب نہیں",
+        payDonateBtn: "💛 Vipps / عطیات کے ذریعے ادا کریں", resetBtn: "↺ ری سیٹ",
+        fitrIntro: "صدقہ فطر گھر کے ہر فرد (بڑے اور بچے) پر واجب ہے اور نمازِ عید الفطر سے قبل ادا کرنا لازم ہے۔",
+        fitrCountLbl: "خاندان کے افراد کی تعداد", fitrRateLbl: "فی فرد رقم (NOK)", fitrTotalLbl: "کل واجب الادا فطرانہ",
+        noteFx: "نوٹ: آپ سونے/چاندی یا فطرانہ کی شرح بازار کے مطابق خود بھی تبدیل کر سکتے ہیں۔"
+      },
+      so: {
+        tabMal: "⚖️ Zakaatul Maal (2.5%)", tabFitr: "🌾 Zakaatul Fidriga",
+        nisabBasis: "Heerka Nisaabka:", optGold: "Dahab (85g)", optSilver: "Qalin (595g)",
+        rateLbl: "Qiimaha garaamkiiba (NOK):", nisabValLbl: "Nisaabka hadda:",
+        cashLbl: "Lacagta caddaanka & bangiga (NOK)", goldValLbl: "Dahab & Qalin (NOK)",
+        sharesLbl: "Saamiyada & maalgashiga (NOK)", bizLbl: "Badeecad ganacsi (NOK)",
+        debtLbl: "Ka jar deynta degdegga ah (NOK)",
+        netLbl: "Hantida saafida ah", dueLbl: "Zakada waajibka ah (2.5%)",
+        statusDue: "✅ Waa gaaray Nisaabka – Zako ayaa ku waajibtay", statusBelow: "ℹ️ Kama gaarin Nisaabka – Zako kuma waajibin",
+        payDonateBtn: "💛 Ku bixi Vipps / Tabaruc", resetBtn: "↺ Nadiifi",
+        fitrIntro: "Zakaatul Fidrigu waxay ku waajibtay qof kasta oo qoyska ka mid ah waxaana la bixiyaa ka hor salaadda Ciidda.",
+        fitrCountLbl: "Tirada xubnaha qoyska", fitrRateLbl: "Qofkiiba (NOK)", fitrTotalLbl: "Wadarta Zakaatul Fidriga",
+        noteFx: "Ogeysiis: Waad beddeli kartaa qiimaha garaamka ama qofkiiba."
+      },
+      tr: {
+        tabMal: "⚖️ Zekât Hesaplama (%2,5)", tabFitr: "🌾 Fitre (Fıtır Sadakası)",
+        nisabBasis: "Nisap Ölçütü:", optGold: "Altın (85 gr)", optSilver: "Gümüş (595 gr)",
+        rateLbl: "Gram fiyatı (NOK – düzenlenebilir):", nisabValLbl: "Güncel Nisap:",
+        cashLbl: "Nakit & Banka Birikimleri (NOK)", goldValLbl: "Altın & Gümüş Değeri (NOK)",
+        sharesLbl: "Hisse, Fon & Yatırımlar (NOK)", bizLbl: "Ticari Mal & Alacaklar (NOK)",
+        debtLbl: "Vadesi Gelen Borçları Düş (NOK)",
+        netLbl: "Net Zekâta Tabi Varlık", dueLbl: "Ödenecek Zekât (%2,5)",
+        statusDue: "✅ Nisap Üzerinde – Zekât Gereklidir (1 kamerî yıl elde tutulduysa)", statusBelow: "ℹ️ Nisap Altında – Zekât Gerekmez",
+        payDonateBtn: "💛 Vipps / Bağış ile Öde", resetBtn: "↺ Sıfırla",
+        fitrIntro: "Fitre (Fıtır Sadakası) hanedeki her birey için gereklidir ve Ramazan Bayramı namazından önce verilmesi gerekir.",
+        fitrCountLbl: "Aile Bireyi Sayısı", fitrRateLbl: "Kişi Başı Fitre (NOK)", fitrTotalLbl: "Toplam Ödenecek Fitre",
+        noteFx: "Not: Gram fiyatını veya kişi başı fitre tutarını güncel piyasa değerine göre değiştirebilirsiniz."
+      },
+      ku: {
+        tabMal: "⚖️ Zekata Malê (2.5%)", tabFitr: "🌾 Zekata Fitrê",
+        nisabBasis: "Pîvana Nîsabê:", optGold: "Zêr (85g)", optSilver: "Zîv (595g)",
+        rateLbl: "Bihayê gramê (NOK):", nisabValLbl: "Nîsaba Niha:",
+        cashLbl: "Pereyê dest û bankê (NOK)", goldValLbl: "Zêr û zîv (NOK)",
+        sharesLbl: "Pişk û veberhênan (NOK)", bizLbl: "Malê bazirganiyê (NOK)",
+        debtLbl: "Deynên niha jê derxe (NOK)",
+        netLbl: "Sermayeya safî", dueLbl: "Zekata pêwîst (2.5%)",
+        statusDue: "✅ Gihîştiye Nîsabê – Zekat pêwîst e", statusBelow: "ℹ️ Li jêr Nîsabê ye – Zekat ne pêwîst e",
+        payDonateBtn: "💛 Bi Vipps / Bexşê Bide", resetBtn: "↺ Sifir bike",
+        fitrIntro: "Zekata Fitrê li ser her endamê malbatê pêwîst e û berî nimêja Cejnê tê dayîn.",
+        fitrCountLbl: "Hejmara endamên malbatê", fitrRateLbl: "Ji bo her kesî (NOK)", fitrTotalLbl: "Tevahiya Zekata Fitrê",
+        noteFx: "Têbînî: Hûn dikarin nirxa gramê an fitrê bi destî biguherînin."
+      }
+    };
+    const z = ZK_I18N[currentLang] || ZK_I18N.nb;
+
+    const tabsHtml = `
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab-btn ${zakatActiveTab === "mal" ? "active" : ""}" data-zk-tab="mal">${U.escapeHtml(z.tabMal)}</button>
+        <button type="button" class="admin-tab-btn ${zakatActiveTab === "fitr" ? "active" : ""}" data-zk-tab="fitr">${U.escapeHtml(z.tabFitr)}</button>
+      </div>`;
+
+    if (zakatActiveTab === "mal") {
+      const defRate = zakatNisabBasis === "silver" ? silverPerG : goldPerG;
+      const grams = zakatNisabBasis === "silver" ? 595 : 85;
+      body.innerHTML = `
+        ${tabsHtml}
+        <div class="zk-nisab-bar">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong>${U.escapeHtml(z.nisabBasis)}</strong>
+            <label style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
+              <input type="radio" name="zk-basis" value="gold" ${zakatNisabBasis === "gold" ? "checked" : ""} /> ${U.escapeHtml(z.optGold)}
+            </label>
+            <label style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
+              <input type="radio" name="zk-basis" value="silver" ${zakatNisabBasis === "silver" ? "checked" : ""} /> ${U.escapeHtml(z.optSilver)}
+            </label>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label for="zk-gram-rate" style="font-weight:700;">${U.escapeHtml(z.rateLbl)}</label>
+            <input type="number" id="zk-gram-rate" class="form-control" style="width:92px;padding:4px 8px;" min="1" step="0.5" value="${defRate}" />
+            <span style="font-weight:800;color:var(--andalus-deep);">${U.escapeHtml(z.nisabValLbl)} <strong id="zk-nisab-val" dir="ltr">${formatNokNum(grams * defRate)} NOK</strong></span>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group"><label for="zk-cash">${U.escapeHtml(z.cashLbl)}</label><input type="number" id="zk-cash" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
+          <div class="form-group"><label for="zk-gold">${U.escapeHtml(z.goldValLbl)}</label><input type="number" id="zk-gold" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
+          <div class="form-group"><label for="zk-shares">${U.escapeHtml(z.sharesLbl)}</label><input type="number" id="zk-shares" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
+          <div class="form-group"><label for="zk-biz">${U.escapeHtml(z.bizLbl)}</label><input type="number" id="zk-biz" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
+          <div class="form-group" style="grid-column:1/-1;"><label for="zk-debt" style="color:#991b1b;">${U.escapeHtml(z.debtLbl)}</label><input type="number" id="zk-debt" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
+        </div>
+
+        <div class="zk-result-box">
+          <div class="zk-result-grid">
+            <div class="zk-stat">
+              <span class="zk-stat-lbl">${U.escapeHtml(z.netLbl)}</span>
+              <span class="zk-stat-val" id="zk-net-out">0 NOK</span>
+            </div>
+            <div class="zk-stat">
+              <span class="zk-stat-lbl">${U.escapeHtml(z.dueLbl)}</span>
+              <span class="zk-stat-val" id="zk-due-out" style="font-size:1.35rem;color:#fde68a;">0 NOK</span>
+            </div>
+          </div>
+          <div id="zk-status-line" style="font-size:0.86rem;font-weight:700;margin-bottom:12px;color:#cbd5e1;">${U.escapeHtml(z.statusBelow)}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold btn-sm" data-modal="modal-donate">${U.escapeHtml(z.payDonateBtn)}</button>
+            <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35);" id="zk-copy-btn" data-copy-val="0 NOK">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
+            <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35);" id="zk-reset-btn">${U.escapeHtml(z.resetBtn)}</button>
+          </div>
+        </div>
+        <p style="margin:10px 0 0;font-size:0.78rem;color:var(--ink-muted);">${U.escapeHtml(z.noteFx)}</p>
+      `;
+
+      const recalcMal = () => {
+        const rate = Math.max(1, Number(document.getElementById("zk-gram-rate").value) || defRate);
+        const nisab = grams * rate;
+        const cash = Math.max(0, Number(document.getElementById("zk-cash").value) || 0);
+        const gVal = Math.max(0, Number(document.getElementById("zk-gold").value) || 0);
+        const sh = Math.max(0, Number(document.getElementById("zk-shares").value) || 0);
+        const bz = Math.max(0, Number(document.getElementById("zk-biz").value) || 0);
+        const db = Math.max(0, Number(document.getElementById("zk-debt").value) || 0);
+        const net = Math.max(0, cash + gVal + sh + bz - db);
+        const due = net >= nisab ? Math.round(net * 0.025) : 0;
+
+        document.getElementById("zk-nisab-val").textContent = `${formatNokNum(nisab)} NOK`;
+        document.getElementById("zk-net-out").textContent = `${formatNokNum(net)} NOK`;
+        document.getElementById("zk-due-out").textContent = `${formatNokNum(due)} NOK`;
+        const stLine = document.getElementById("zk-status-line");
+        if (stLine) {
+          stLine.textContent = net >= nisab ? z.statusDue : z.statusBelow;
+          stLine.style.color = net >= nisab ? "#a7f3d0" : "#cbd5e1";
+        }
+        const cpBtn = document.getElementById("zk-copy-btn");
+        if (cpBtn) cpBtn.dataset.copyVal = `${due} NOK`;
+      };
+
+      body.querySelectorAll('input[name="zk-basis"]').forEach(r => r.addEventListener("change", () => {
+        zakatNisabBasis = r.value;
+        renderZakatModal();
+      }));
+      body.querySelectorAll(".zk-inp, #zk-gram-rate").forEach(inp => inp.addEventListener("input", recalcMal));
+      document.getElementById("zk-reset-btn").addEventListener("click", () => {
+        body.querySelectorAll(".zk-inp").forEach(i => { i.value = ""; });
+        recalcMal();
+      });
+      recalcMal();
+    } else {
+      body.innerHTML = `
+        ${tabsHtml}
+        <div class="alert-box alert-info" style="font-size:0.87rem;">🌾 ${U.escapeHtml(z.fitrIntro)}</div>
+        <div class="form-grid-2" style="align-items:end;">
+          <div class="form-group">
+            <label for="zk-fitr-count">${U.escapeHtml(z.fitrCountLbl)}</label>
+            <div class="zk-fitr-stepper">
+              <button type="button" id="zk-fitr-dec" aria-label="-">−</button>
+              <input type="number" id="zk-fitr-count" class="form-control" style="width:90px;text-align:center;font-weight:800;" min="1" max="50" value="${zakatFitrPeople}" />
+              <button type="button" id="zk-fitr-inc" aria-label="+">+</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="zk-fitr-rate">${U.escapeHtml(z.fitrRateLbl)}</label>
+            <input type="number" id="zk-fitr-rate" class="form-control" min="10" step="5" value="${fitrPerPerson}" />
+          </div>
+        </div>
+
+        <div class="zk-result-box">
+          <div class="zk-result-grid">
+            <div class="zk-stat">
+              <span class="zk-stat-lbl">${U.escapeHtml(z.fitrTotalLbl)}</span>
+              <span class="zk-stat-val" id="zk-fitr-total" style="font-size:1.45rem;color:#fde68a;">${formatNokNum(zakatFitrPeople * fitrPerPerson)} NOK</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold btn-sm" data-modal="modal-donate">${U.escapeHtml(z.payDonateBtn)}</button>
+            <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35);" id="zk-fitr-copy" data-copy-val="${zakatFitrPeople * fitrPerPerson} NOK">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
+          </div>
+        </div>
+        <p style="margin:10px 0 0;font-size:0.78rem;color:var(--ink-muted);">${U.escapeHtml(z.noteFx)}</p>
+      `;
+
+      const recalcFitr = () => {
+        const cntEl = document.getElementById("zk-fitr-count");
+        const rateEl = document.getElementById("zk-fitr-rate");
+        zakatFitrPeople = Math.max(1, Math.min(50, parseInt(cntEl.value, 10) || 1));
+        const rate = Math.max(10, Number(rateEl.value) || fitrPerPerson);
+        const total = Math.round(zakatFitrPeople * rate);
+        document.getElementById("zk-fitr-total").textContent = `${formatNokNum(total)} NOK`;
+        const cp = document.getElementById("zk-fitr-copy");
+        if (cp) cp.dataset.copyVal = `${total} NOK`;
+      };
+
+      document.getElementById("zk-fitr-dec").addEventListener("click", () => {
+        const cntEl = document.getElementById("zk-fitr-count");
+        cntEl.value = Math.max(1, (parseInt(cntEl.value, 10) || 1) - 1);
+        recalcFitr();
+      });
+      document.getElementById("zk-fitr-inc").addEventListener("click", () => {
+        const cntEl = document.getElementById("zk-fitr-count");
+        cntEl.value = Math.min(50, (parseInt(cntEl.value, 10) || 1) + 1);
+        recalcFitr();
+      });
+      document.getElementById("zk-fitr-count").addEventListener("input", recalcFitr);
+      document.getElementById("zk-fitr-rate").addEventListener("input", recalcFitr);
+    }
   }
 
   function renderPrivacyModal() {
@@ -3768,6 +4580,9 @@
       ["modal-news-archive", "navNews"],
       ["modal-monthly-plan", "monthlyPlanBtn"],
       ["modal-holidays", "__holidays__"],
+      ["modal-harstad-guide", "__harstadGuide__"],
+      ["modal-janazah", "__janazah__"],
+      ["modal-zakat", "__zakat__"],
       ["modal-privacy", "footerPrivacy"],
       ["modal-contact", "navContact"]
     ];
@@ -3775,7 +4590,7 @@
       <div class="board-grid">
         ${links.map(([mid, key]) => `
           <button type="button" class="btn btn-outline" style="justify-content:flex-start;" data-modal="${mid}">
-            🔗 ${U.escapeHtml(key === "__quranBook__" ? getQuranUi().iconLabel : (key === "__holidays__" ? ((HOLIDAYS_UI[currentLang] || HOLIDAYS_UI.nb).modalTitle) : U.tMain(key)))}
+            🔗 ${U.escapeHtml(key === "__quranBook__" ? getQuranUi().iconLabel : (key === "__holidays__" ? ((HOLIDAYS_UI[currentLang] || HOLIDAYS_UI.nb).modalTitle) : (key === "__harstadGuide__" ? ("🧭 " + (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).guide) : (key === "__janazah__" ? ("🕊️ " + (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah) : (key === "__zakat__" ? ("⚖️ " + (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).zakat) : U.tMain(key))))))}
           </button>
         `).join("")}
       </div>`;
@@ -4213,6 +5028,16 @@
       }
     });
 
+    const jzPrint = document.getElementById("btn-print-janazah");
+    if (jzPrint) jzPrint.addEventListener("click", () => {
+      const pr = document.getElementById("print-root");
+      const body = document.getElementById("janazah-modal-body");
+      if (pr && body && body.dataset.printHtml) {
+        pr.innerHTML = body.dataset.printHtml;
+        window.print();
+      }
+    });
+
     const mpPrint = document.getElementById("btn-print-monthly-plan");
     if (mpPrint) mpPrint.addEventListener("click", () => {
       const pr = document.getElementById("print-root");
@@ -4367,6 +5192,13 @@
         renderHolidaysModal();
         return;
       }
+
+      // Harstad Guide tabs & Zakat Calculator tabs
+      const hgTab = e.target.closest("[data-hg-tab]");
+      if (hgTab) { harstadGuideTab = hgTab.dataset.hgTab; renderHarstadGuideModal(); return; }
+
+      const zkTab = e.target.closest("[data-zk-tab]");
+      if (zkTab) { zakatActiveTab = zkTab.dataset.zkTab; renderZakatModal(); return; }
 
       // Bylaws filters & Norwegian original toggle
       const bCat = e.target.closest("[data-bylaw-cat]");
