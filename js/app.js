@@ -519,13 +519,13 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=10.70" class="wa-ico-img" alt="" />';
+    return '<img src="images/icon-whatsapp.png?v=10.71" class="wa-ico-img" alt="" />';
   }
   function printIconImgHtml() {
-    return '<img src="images/icon-print.png?v=10.70" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-print.png?v=10.71" class="act-ico-img" alt="" />';
   }
   function calIconImgHtml() {
-    return '<img src="images/icon-calendar.png?v=10.70" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-calendar.png?v=10.71" class="act-ico-img" alt="" />';
   }
 
   function updateWaIcsLabels() {
@@ -1425,7 +1425,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=10.70")) || (await loadImg("images/logo-main.png?v=10.70"));
+    const logoIm = (await loadImg("images/logo-main.png?v=10.71")) || (await loadImg("images/logo-main.png?v=10.71"));
     if (logoIm) {
       const logoSize = 124;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -1828,7 +1828,7 @@
       const pTitle = kSet[0] ? pickPillarLangOrDefault(pl.title, kSet[0]) : U.pickLang(pl.title, currentLang);
       const pDesc = kSet[1] ? pickPillarLangOrDefault(pl.desc, kSet[1]) : U.pickLang(pl.desc, currentLang);
       const pBtn = kSet[2] ? pickPillarLangOrDefault(pl.btnLabel, kSet[2]) : U.pickLang(pl.btnLabel, currentLang);
-      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.70" : pl.icon) || "images/icon-about.png?v=10.70";
+      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.71" : pl.icon) || "images/icon-about.png?v=10.71";
       return `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
         <div class="pillar-main-row">
@@ -1837,7 +1837,7 @@
             <p dir="auto">${U.escapeHtml(pDesc)}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${safeImg(iconRaw, "images/icon-about.png?v=10.70")}" alt="" loading="lazy" />
+            <img src="${safeImg(iconRaw, "images/icon-about.png?v=10.71")}" alt="" loading="lazy" />
           </div>
         </div>
         <div class="pillar-footer-row">
@@ -2062,6 +2062,7 @@
     if (currentLang !== "ar" && item && item.type === "condolence") {
       const condFb = {
         nb: { title: "Kondolanse", message: "Vi lyser fred over minnet og ber om styrke for familien." },
+        ar: { title: "تعزية ومواساة", message: "إنا لله وإنا إليه راجعون؛ نسأل الله للفقيد الرحمة والمغفرة ولذويه جميل الصبر والسلوان." },
         en: { title: "Condolences", message: "May the departed rest in mercy and peace." },
         ur: { title: "تعزیت", message: "اللہ مرحوم کی مغفرت فرمائے اور اہلِ خانہ کو صبر دے۔" },
         fa: { title: "تسلیت", message: "خداوند مرحوم را رحمت و به خانواده صبر جمیل عطا فرماید." },
@@ -3405,7 +3406,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <img src="images/logo-main.png?v=10.70" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
+            <img src="images/logo-main.png?v=10.71" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
             <div>
               <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle)} (${spanLabel})</h2>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -3748,9 +3749,13 @@
       srcEl.textContent = `${prefix} ${rawSrc}`;
     }
     if (pillEl) {
-      const tooltipSrc = (rawSrc === "Norges Bank" && currentLang === "ar")
-        ? "البنك المركزي النرويجي (Norges Bank)"
-        : rawSrc;
+      const nbTipMap = {
+        ar: "البنك المركزي النرويجي (Norges Bank)",
+        ur: "ناروے کا مرکزی بینک (Norges Bank)",
+        fa: "بانک مرکزی ناروی (Norges Bank)",
+        ps: "د ناروې مرکزي بانک (Norges Bank)"
+      };
+      const tooltipSrc = (rawSrc === "Norges Bank" && nbTipMap[currentLang]) ? nbTipMap[currentLang] : rawSrc;
       pillEl.title = liveFx.date ? `${tooltipSrc} (${liveFx.date})` : tooltipSrc;
     }
   }
@@ -4162,7 +4167,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:14px;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img src="images/logo-main.png?v=10.70" style="width:54px;height:54px;border-radius:8px;" />
+            <img src="images/logo-main.png?v=10.71" style="width:54px;height:54px;border-radius:8px;" />
             <div>
               <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(U.tMain("footerOrgName"))}</div>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -4241,7 +4246,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=10.70" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.71" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -4300,15 +4305,15 @@
   const QURAN_SURAHS = [[1, "الفاتحة", "Al-Fatihah", 1], [2, "البقرة", "Al-Baqarah", 2], [3, "آل عمران", "Ali 'Imran", 50], [4, "النساء", "An-Nisa", 77], [5, "المائدة", "Al-Ma'idah", 106], [6, "الأنعام", "Al-An'am", 128], [7, "الأعراف", "Al-A'raf", 151], [8, "الأنفال", "Al-Anfal", 177], [9, "التوبة", "At-Tawbah", 187], [10, "يونس", "Yunus", 208], [11, "هود", "Hud", 221], [12, "يوسف", "Yusuf", 235], [13, "الرعد", "Ar-Ra'd", 249], [14, "إبراهيم", "Ibrahim", 255], [15, "الحجر", "Al-Hijr", 262], [16, "النحل", "An-Nahl", 267], [17, "الإسراء", "Al-Isra", 282], [18, "الكهف", "Al-Kahf", 293], [19, "مريم", "Maryam", 305], [20, "طه", "Taha", 312], [21, "الأنبياء", "Al-Anbya", 322], [22, "الحج", "Al-Hajj", 332], [23, "المؤمنون", "Al-Mu'minun", 342], [24, "النور", "An-Nur", 350], [25, "الفرقان", "Al-Furqan", 359], [26, "الشعراء", "Ash-Shu'ara", 367], [27, "النمل", "An-Naml", 377], [28, "القصص", "Al-Qasas", 385], [29, "العنكبوت", "Al-'Ankabut", 396], [30, "الروم", "Ar-Rum", 404], [31, "لقمان", "Luqman", 411], [32, "السجدة", "As-Sajdah", 415], [33, "الأحزاب", "Al-Ahzab", 418], [34, "سبأ", "Saba", 428], [35, "فاطر", "Fatir", 434], [36, "يس", "Ya-Sin", 440], [37, "الصافات", "As-Saffat", 446], [38, "ص", "Sad", 453], [39, "الزمر", "Az-Zumar", 458], [40, "غافر", "Ghafir", 467], [41, "فصلت", "Fussilat", 477], [42, "الشورى", "Ash-Shuraa", 483], [43, "الزخرف", "Az-Zukhruf", 489], [44, "الدخان", "Ad-Dukhan", 496], [45, "الجاثية", "Al-Jathiyah", 499], [46, "الأحقاف", "Al-Ahqaf", 502], [47, "محمد", "Muhammad", 507], [48, "الفتح", "Al-Fath", 511], [49, "الحجرات", "Al-Hujurat", 515], [50, "ق", "Qaf", 518], [51, "الذاريات", "Adh-Dhariyat", 520], [52, "الطور", "At-Tur", 523], [53, "النجم", "An-Najm", 526], [54, "القمر", "Al-Qamar", 528], [55, "الرحمن", "Al-Rahman", 531], [56, "الواقعة", "Al-Waqi'ah", 534], [57, "الحديد", "Al-Hadid", 537], [58, "المجادلة", "Al-Mujadila", 542], [59, "الحشر", "Al-Hashr", 545], [60, "الممتحنة", "Al-Mumtahanah", 549], [61, "الصف", "As-Saf", 551], [62, "الجمعة", "Al-Jumu'ah", 553], [63, "المنافقون", "Al-Munafiqun", 554], [64, "التغابن", "At-Taghabun", 556], [65, "الطلاق", "At-Talaq", 558], [66, "التحريم", "At-Tahrim", 560], [67, "الملك", "Al-Mulk", 562], [68, "القلم", "Al-Qalam", 564], [69, "الحاقة", "Al-Haqqah", 566], [70, "المعارج", "Al-Ma'arij", 568], [71, "نوح", "Nuh", 570], [72, "الجن", "Al-Jinn", 572], [73, "المزمل", "Al-Muzzammil", 574], [74, "المدثر", "Al-Muddaththir", 575], [75, "القيامة", "Al-Qiyamah", 577], [76, "الإنسان", "Al-Insan", 578], [77, "المرسلات", "Al-Mursalat", 580], [78, "النبأ", "An-Naba", 582], [79, "النازعات", "An-Nazi'at", 583], [80, "عبس", "'Abasa", 585], [81, "التكوير", "At-Takwir", 586], [82, "الانفطار", "Al-Infitar", 587], [83, "المطففين", "Al-Mutaffifin", 587], [84, "الانشقاق", "Al-Inshiqaq", 589], [85, "البروج", "Al-Buruj", 590], [86, "الطارق", "At-Tariq", 591], [87, "الأعلى", "Al-A'la", 591], [88, "الغاشية", "Al-Ghashiyah", 592], [89, "الفجر", "Al-Fajr", 593], [90, "البلد", "Al-Balad", 594], [91, "الشمس", "Ash-Shams", 595], [92, "الليل", "Al-Layl", 595], [93, "الضحى", "Ad-Duhaa", 596], [94, "الشرح", "Ash-Sharh", 596], [95, "التين", "At-Tin", 597], [96, "العلق", "Al-'Alaq", 597], [97, "القدر", "Al-Qadr", 598], [98, "البينة", "Al-Bayyinah", 598], [99, "الزلزلة", "Az-Zalzalah", 599], [100, "العاديات", "Al-'Adiyat", 599], [101, "القارعة", "Al-Qari'ah", 600], [102, "التكاثر", "At-Takathur", 600], [103, "العصر", "Al-'Asr", 601], [104, "الهمزة", "Al-Humazah", 601], [105, "الفيل", "Al-Fil", 601], [106, "قريش", "Quraysh", 602], [107, "الماعون", "Al-Ma'un", 602], [108, "الكوثر", "Al-Kawthar", 602], [109, "الكافرون", "Al-Kafirun", 603], [110, "النصر", "An-Nasr", 603], [111, "المسد", "Al-Masad", 603], [112, "الإخلاص", "Al-Ikhlas", 604], [113, "الفلق", "Al-Falaq", 604], [114, "الناس", "An-Nas", 604]];
 
   const QURAN_LANG_EDITIONS = {
-    ar: { edition: "ar.muyassar", label: "العربية (التفسير الميسر)", qcom: (p) => `https://quran.com/ar/page/${p}` },
     nb: { edition: "no.berg", label: "Norsk (Einar Berg)", qcom: (p) => `https://quran.com/page/${p}?translations=41` },
     en: { edition: "en.sahih", label: "English (Saheeh International)", qcom: (p) => `https://quran.com/en/page/${p}` },
-    ur: { edition: "ur.jalandhry", label: "اردو (جالندھری)", qcom: (p) => `https://quran.com/ur/page/${p}` },
-    fa: { edition: "fa.makarem", label: "دری / فارسی (مکارم شیرازی)", qcom: (p) => `https://quran.com/fa/page/${p}` },
-    ps: { edition: "ps.abdulwali", label: "پښتو (عبدالولي)", qcom: (p) => `https://quran.com/ps/page/${p}` },
+    ar: { edition: "ar.muyassar", label: "العربية (التفسير الميسر)", qcom: (p) => `https://quran.com/ar/page/${p}` },
     so: { edition: "so.abduh", label: "Soomaali (M. M. Cabduh)", qcom: (p) => `https://quran.com/page/${p}?translations=46` },
     tr: { edition: "tr.diyanet", label: "Türkçe (Diyanet İşleri)", qcom: (p) => `https://quran.com/tr/page/${p}` },
-    ku: { edition: "ku.asan", label: "Kurdî (Burhan M. Amin)", qcom: (p) => `https://quran.com/page/${p}?translations=81` }
+    ku: { edition: "ku.asan", label: "Kurdî (Burhan M. Amin)", qcom: (p) => `https://quran.com/page/${p}?translations=81` },
+    ur: { edition: "ur.jalandhry", label: "اردو (جالندھری)", qcom: (p) => `https://quran.com/ur/page/${p}` },
+    fa: { edition: "fa.makarem", label: "دری / فارسی (مکارم شیرازی)", qcom: (p) => `https://quran.com/fa/page/${p}` },
+    ps: { edition: "ps.abdulwali", label: "پښتو (عبدالولي)", qcom: (p) => `https://quran.com/ps/page/${p}` }
   };
 
   const QURAN_READER_UI = {
@@ -5680,7 +5685,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.70" style="width:54px;height:54px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.71" style="width:54px;height:54px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:14pt;color:#0b2239;">${U.escapeHtml(U.tMain("mosqueModalTitle"))} — ${U.escapeHtml(U.tMain("brandName"))}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -5841,7 +5846,7 @@
     const contentHtml = resolveAboutPageHtml();
     body.innerHTML = `
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/logo-main.png?v=10.70" alt="Logo" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
+        <img src="images/logo-main.png?v=10.71" alt="Logo" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
       </div>
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(contentHtml)}</div>
     `;
@@ -6045,14 +6050,14 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
-          <img src="images/logo-main.png?v=10.70" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.71" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
           <div>
             <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true))}</div>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
             <div style="font-size:9pt;font-weight:700;color:#0b2239;margin-top:3px;">${U.escapeHtml(getBylawsAdoptionText(activeLang))}</div>
           </div>
         </div>
-        <p style="text-align:center;font-weight:700;margin:0 0 12px;">${U.escapeHtml(meta.bismillah || "")}</p>
+        <p style="text-align:center;font-weight:700;margin:0 0 12px;">${U.escapeHtml(BYLAWS_BISMILLAH_I18N[activeLang] || meta.bismillah || "")}</p>
         ${chapters.map(ch => `
           <div style="margin-bottom:12px;page-break-inside:avoid;">
             <h3 style="margin:0 0 6px;font-size:11pt;border-bottom:1px solid #ccc;padding-bottom:3px;">${U.escapeHtml(ch.title)}</h3>
@@ -6074,60 +6079,177 @@
   }
 
 
+  const BYLAWS_BISMILLAH_I18N = {
+    nb: "BismiLLaahir-Rahmaanir-Rahiim (I Allahs navn, Den nåderike, Den barmhjertige)",
+    en: "Bismillahir-Rahmanir-Rahim (In the name of Allah, the Most Gracious, the Most Merciful)",
+    ar: "بسم الله الرحمن الرحيم",
+    so: "Bismillaahir-Raxmaanir-Raxiim (Magaca Eebbe Naxariista Guud iyo tan Gaarka ah)",
+    tr: "Bismillahirrahmanirrahim (Rahman ve Rahim olan Allah'ın adıyla)",
+    ku: "Bismillahirrahmanirrahim (Bi navê Xwedayê dilovan û mihrîban)",
+    ur: "بسم اللہ الرحمن الرحیم (اللہ کے نام سے جو بڑا مہربان نہایت رحم والا ہے)",
+    fa: "بسم الله الرحمن الرحیم (به نام خداوند بخشنده و مهربان)",
+    ps: "بسم الله الرحمن الرحیم (د لوی او مهربان الله په نوم)"
+  };
+
+  const BYLAWS_TR_UI = {
+    nb: { busy: (d, t) => `Oversetter vedtekter (${d}/${t})...`, err: "Kunne ikke fullføre oversettelsen akkurat nå (nettverk).", retry: "↻ Prøv oversettelse på nytt" },
+    en: { busy: (d, t) => `Translating bylaws (${d}/${t})...`, err: "Could not complete translation right now (network).", retry: "↻ Retry translation" },
+    ar: { busy: (d, t) => `جارٍ ترجمة النظام الأساسي (${d}/${t})...`, err: "تعذّر إكمال الترجمة حالياً بسبب الشبكة.", retry: "↻ إعادة المحاولة" },
+    so: { busy: (d, t) => `Turjumidda xeerarka (${d}/${t})...`, err: "Turjumaadda lama dhammaystiri karin hadda.", retry: "↻ Isku day mar kale" },
+    tr: { busy: (d, t) => `Tüzük çevriliyor (${d}/${t})...`, err: "Çeviri şu anda tamamlanamadı (ağ hatası).", retry: "↻ Tekrar dene" },
+    ku: { busy: (d, t) => `Rêzikname tê wergerandin (${d}/${t})...`, err: "Wergerandin niha bi ser neket.", retry: "↻ Dîsa biceribîne" },
+    ur: { busy: (d, t) => `آئین کا ترجمہ ہو رہا ہے (${d}/${t})...`, err: "ابھی ترجمہ مکمل نہیں ہو سکا (نیٹ ورک خرابی)۔", retry: "↻ دوبارہ کوشش کریں" },
+    fa: { busy: (d, t) => `در حال ترجمه اساسنامه به زبان دری (${d} از ${t})...`, err: "تکمیل ترجمه هم‌اکنون ممکن نشد (مشکل شبکه).", retry: "↻ تلاش دوباره برای ترجمه" },
+    ps: { busy: (d, t) => `اساسنامه پښتو ته ژباړل کېږي (${d} له ${t})...`, err: "اوس مهال ژباړه بشپړه نه شوه (د شبکې ستونزه).", retry: "↻ د ژباړې بیا هڅه" }
+  };
+
   const _bylawsTranslating = {};
-  function ensureBylawsLangTranslated(langCode) {
-    if ((langCode !== "fa" && langCode !== "ps") || !window.NKS_BYLAWS || !window.NKS_BYLAWS.languages) return;
-    if (window.NKS_BYLAWS.languages[langCode] || _bylawsTranslating[langCode]) return;
-    if (!U || typeof U.translateOneLang !== "function") return;
-    const srcLang = window.NKS_BYLAWS.languages.ar ? "ar" : "nb";
+  const _bylawsProgress = {};
+  const _bylawsFailed = {};
+
+  function chapterLooksUntranslatedNorwegian(ch, langCode) {
+    if (!ch || langCode === "nb") return false;
+    const sample = String(ch.title || "") + " " + String((ch.clauses && ch.clauses[0] && ch.clauses[0].text) || "");
+    if (isRtlLangCode(langCode) && !/[\u0600-\u06FF]/.test(sample)) return true;
+    return /\b(NAVN,\s*STATUS|MÅLSETTINGER|SKAL VÆRE|SAMFUNNETS NAVN|GENERELFORSAMLING)\b/i.test(sample);
+  }
+
+  function hasValidBylawsForLang(langCode) {
+    if (!window.NKS_BYLAWS || !window.NKS_BYLAWS.languages) return false;
+    const arr = window.NKS_BYLAWS.languages[langCode];
+    if (!Array.isArray(arr) || !arr.length) return false;
+    if (langCode === "nb") return true;
+    return !arr.every(ch => chapterLooksUntranslatedNorwegian(ch, langCode));
+  }
+
+  function restoreCachedBylawsLang(langCode) {
+    if (!window.NKS_BYLAWS || !window.NKS_BYLAWS.languages) return;
+    if (hasValidBylawsForLang(langCode)) return;
+    try {
+      const raw = localStorage.getItem("nks_bylaws_tr_v2_" + langCode) || localStorage.getItem("nks_bylaws_tr_v1_" + langCode);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length && !parsed.every(ch => chapterLooksUntranslatedNorwegian(ch, langCode))) {
+          window.NKS_BYLAWS.languages[langCode] = parsed;
+        }
+      }
+    } catch {}
+  }
+
+  async function translateSingleBylawsChapterFast(ch, srcLang, langCode) {
+    // Pack every text slot of this chapter into one flat array and translate via fast batcher
+    const slots = [];
+    const addSlot = (txt) => {
+      const idx = slots.length;
+      slots.push(String(txt || ""));
+      return idx;
+    };
+    const iTitle = addSlot(ch.title || "");
+    const iIntros = (ch.intro || []).map(p => addSlot(p));
+    const clauseMap = (ch.clauses || []).map(cl => ({
+      num: cl.num,
+      iText: addSlot(cl.text || ""),
+      iNotes: (cl.notes || []).map(nt => addSlot(nt)),
+      iSub: (cl.sub || []).map(si => addSlot(si))
+    }));
+
+    let translated = slots.slice();
+    let ok = false;
+    if (U && typeof U.translateBatchOneLang === "function") {
+      const res = await U.translateBatchOneLang(slots, srcLang, langCode);
+      if (res && Array.isArray(res.items) && res.items.length === slots.length) {
+        translated = res.items;
+        ok = !!(res.ok || res.partial);
+      }
+    } else if (U && typeof U.translateOneLang === "function") {
+      let anyOk = false;
+      translated = await Promise.all(slots.map(async (s) => {
+        const r = await U.translateOneLang(s, srcLang, langCode);
+        if (r && r.ok && r.text) { anyOk = true; return r.text; }
+        return s;
+      }));
+      ok = anyOk;
+    }
+
+    const built = {
+      cat: ch.cat,
+      title: replaceBylawsOldDates(translated[iTitle] || ch.title || "", langCode, /^IX\b/i.test(String(ch.title || "").trim())),
+      intro: iIntros.map(i => replaceBylawsOldDates(translated[i], langCode, false)),
+      clauses: clauseMap.map(cm => ({
+        num: cm.num,
+        text: replaceBylawsOldDates(translated[cm.iText], langCode, false),
+        ...(cm.iNotes.length ? { notes: cm.iNotes.map(i => replaceBylawsOldDates(translated[i], langCode, false)) } : {}),
+        ...(cm.iSub.length ? { sub: cm.iSub.map(i => replaceBylawsOldDates(translated[i], langCode, false)) } : {})
+      }))
+    };
+    return { ok, chapter: built };
+  }
+
+  function ensureBylawsLangTranslated(langCode, forceRetry) {
+    if (!langCode || langCode === "nb" || !window.NKS_BYLAWS || !window.NKS_BYLAWS.languages) return;
+    restoreCachedBylawsLang(langCode);
+    if (!forceRetry && hasValidBylawsForLang(langCode)) return;
+    if (_bylawsTranslating[langCode]) return;
+    if (!forceRetry && _bylawsFailed[langCode]) return;
+
+    const srcLang = (window.NKS_BYLAWS.languages.en && hasValidBylawsForLang("en"))
+      ? "en"
+      : ((window.NKS_BYLAWS.languages.ar && hasValidBylawsForLang("ar")) ? "ar" : "nb");
     const srcChapters = window.NKS_BYLAWS.languages[srcLang];
     if (!Array.isArray(srcChapters) || !srcChapters.length) return;
+
     _bylawsTranslating[langCode] = true;
+    _bylawsFailed[langCode] = false;
+    _bylawsProgress[langCode] = { done: 0, total: srcChapters.length };
+
+    const existing = Array.isArray(window.NKS_BYLAWS.languages[langCode]) ? window.NKS_BYLAWS.languages[langCode].slice() : [];
+    const outChapters = srcChapters.map((ch, idx) => (existing[idx] && !chapterLooksUntranslatedNorwegian(existing[idx], langCode)) ? existing[idx] : null);
+    let anySuccess = outChapters.some(Boolean);
+    let doneCount = outChapters.filter(Boolean).length;
+    _bylawsProgress[langCode] = { done: doneCount, total: srcChapters.length };
+
+    const refreshIfOpen = () => {
+      const m = document.getElementById("modal-bylaws");
+      if (m && m.classList.contains("open") && currentLang === langCode) {
+        renderBylawsModal();
+      }
+    };
 
     (async () => {
       try {
-        const outChapters = [];
-        for (const ch of srcChapters) {
-          const tTitleRes = await U.translateOneLang(ch.title || "", srcLang, langCode);
-          const newCh = {
-            cat: ch.cat,
-            title: (tTitleRes && tTitleRes.ok && tTitleRes.text) ? tTitleRes.text : ch.title,
-            intro: [],
-            clauses: []
-          };
-          for (const p of (ch.intro || [])) {
-            const r = await U.translateOneLang(p, srcLang, langCode);
-            newCh.intro.push((r && r.ok && r.text) ? r.text : p);
-          }
-          for (const cl of (ch.clauses || [])) {
-            const rTxt = await U.translateOneLang(cl.text || "", srcLang, langCode);
-            const newNotes = [];
-            for (const nt of (cl.notes || [])) {
-              const rn = await U.translateOneLang(nt, srcLang, langCode);
-              newNotes.push((rn && rn.ok && rn.text) ? rn.text : nt);
+        // Process 2 chapters concurrently so Chapters I & II appear in ~0.5s and all 9 finish in ~2-3s!
+        let cursor = 0;
+        const runWorker = async () => {
+          while (cursor < srcChapters.length) {
+            const idx = cursor++;
+            if (outChapters[idx]) continue;
+            const res = await translateSingleBylawsChapterFast(srcChapters[idx], srcLang, langCode);
+            if (res && res.ok && !chapterLooksUntranslatedNorwegian(res.chapter, langCode)) {
+              outChapters[idx] = res.chapter;
+              anySuccess = true;
+            } else {
+              outChapters[idx] = res ? res.chapter : srcChapters[idx];
             }
-            const newSub = [];
-            for (const si of (cl.sub || [])) {
-              const rs = await U.translateOneLang(si, srcLang, langCode);
-              newSub.push((rs && rs.ok && rs.text) ? rs.text : si);
+            doneCount++;
+            _bylawsProgress[langCode] = { done: doneCount, total: srcChapters.length };
+            // Progressive publish & incremental cache after each chapter!
+            const readyList = outChapters.map((c, j) => c || srcChapters[j]);
+            if (anySuccess) {
+              window.NKS_BYLAWS.languages[langCode] = readyList;
+              try { localStorage.setItem("nks_bylaws_tr_v2_" + langCode, JSON.stringify(readyList)); } catch {}
             }
-            newCh.clauses.push({
-              num: cl.num,
-              text: (rTxt && rTxt.ok && rTxt.text) ? rTxt.text : cl.text,
-              ...(newNotes.length ? { notes: newNotes } : {}),
-              ...(newSub.length ? { sub: newSub } : {})
-            });
+            refreshIfOpen();
           }
-          outChapters.push(newCh);
+        };
+        await Promise.all([runWorker(), runWorker()]);
+        if (!anySuccess) {
+          _bylawsFailed[langCode] = true;
         }
-        window.NKS_BYLAWS.languages[langCode] = outChapters;
-        try { localStorage.setItem("nks_bylaws_tr_v1_" + langCode, JSON.stringify(outChapters)); } catch {}
-        const m = document.getElementById("modal-bylaws");
-        if (m && m.classList.contains("open") && currentLang === langCode) {
-          renderBylawsModal();
-        }
-      } catch {} finally {
+      } catch {
+        if (!anySuccess) _bylawsFailed[langCode] = true;
+      } finally {
         _bylawsTranslating[langCode] = false;
+        refreshIfOpen();
       }
     })();
   }
@@ -6158,15 +6280,30 @@
         🇳🇴 ${U.escapeHtml(U.pickLang(window.NKS_BYLAWS.meta.showOriginalBtn, currentLang))}
       </button>` : "");
 
-    if ((currentLang === "fa" || currentLang === "ps") && !window.NKS_BYLAWS.languages[currentLang] && !bylawsShowOriginal) {
-      ensureBylawsLangTranslated(currentLang);
+    if (!bylawsShowOriginal && currentLang !== "nb") {
+      restoreCachedBylawsLang(currentLang);
+      if (!hasValidBylawsForLang(currentLang) && !_bylawsTranslating[currentLang] && !_bylawsFailed[currentLang]) {
+        ensureBylawsLangTranslated(currentLang, false);
+      }
     }
-    const isBylTranslating = !bylawsShowOriginal && (currentLang === "fa" || currentLang === "ps") && !window.NKS_BYLAWS.languages[currentLang];
-    const activeLang = (bylawsShowOriginal || !window.NKS_BYLAWS.languages[currentLang]) ? "nb" : currentLang;
-    const chapters = window.NKS_BYLAWS.languages[activeLang].filter(ch => bylawsCat === "all" || ch.cat === bylawsCat);
-    const meta = window.NKS_BYLAWS.meta;
+
+    const isBylTranslating = !bylawsShowOriginal && !!_bylawsTranslating[currentLang];
+    const isBylFailed = !bylawsShowOriginal && !!_bylawsFailed[currentLang] && !hasValidBylawsForLang(currentLang);
+    const hasLangReady = hasValidBylawsForLang(currentLang);
+    const activeLang = (bylawsShowOriginal || !hasLangReady) ? "nb" : currentLang;
+    const chapters = (window.NKS_BYLAWS.languages[activeLang] || []).filter(ch => bylawsCat === "all" || ch.cat === bylawsCat);
+    const meta = window.NKS_BYLAWS.meta || {};
     const cleanOrgTitle = replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true);
     const cleanLegalNote = replaceBylawsOldDates(U.pickLang(meta.legalNote, activeLang), activeLang, true);
+    const localizedBismillah = BYLAWS_BISMILLAH_I18N[activeLang] || meta.bismillah || "";
+    const trUi = BYLAWS_TR_UI[currentLang] || BYLAWS_TR_UI.nb;
+    const prog = _bylawsProgress[currentLang] || { done: 0, total: 9 };
+
+    const statusBannerHtml = isBylTranslating
+      ? `<div class="alert-box alert-warn" style="font-size:0.84rem;text-align:center;">⏳ ${U.escapeHtml(trUi.busy(prog.done, prog.total))}</div>`
+      : (isBylFailed
+          ? `<div class="alert-box alert-warn" style="font-size:0.84rem;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;"><span>⚠️ ${U.escapeHtml(trUi.err)}</span><button type="button" class="btn btn-gold btn-sm" id="btn-retry-bylaws-tr">${U.escapeHtml(trUi.retry)}</button></div>`
+          : "");
 
     container.innerHTML = `
       <div class="alert-box alert-info" style="font-size:0.84rem;">
@@ -6175,14 +6312,15 @@
           🏛️ ${U.escapeHtml(getBylawsAdoptionText(activeLang))}
         </div>
       </div>
+      ${statusBannerHtml}
       <div dir="${isRtlLangCode(activeLang) ? "rtl" : "ltr"}">
-        ${isBylTranslating ? `<div class="alert-box alert-warn" style="font-size:0.84rem;text-align:center;">⏳ ${currentLang === "ps" ? "اساسنامه پښتو ته ژباړل کېږي... مهرباني وکړئ یو څو ثانیې صبر وکړئ." : "در حال ترجمه اساسنامه به زبان دری... لطفاً چند لحظه صبر کنید."}</div>` : ""}<p style="text-align:center;font-weight:700;color:var(--andalus-teal);margin-bottom:14px;">${U.escapeHtml(meta.bismillah)}</p>
+        <p style="text-align:center;font-weight:700;color:var(--andalus-teal);margin-bottom:14px;">${U.escapeHtml(localizedBismillah)}</p>
         ${chapters.map(ch => `
           <section class="bylaw-chapter">
-            <h4>${U.escapeHtml(ch.title)}</h4>
-            ${(ch.intro || []).map(p => `<p class="bylaw-clause"><em>${U.escapeHtml(p)}</em></p>`).join("")}
+            <h4 dir="auto">${U.escapeHtml(ch.title)}</h4>
+            ${(ch.intro || []).map(p => `<p class="bylaw-clause" dir="auto"><em>${U.escapeHtml(p)}</em></p>`).join("")}
             ${(ch.clauses || []).map(cl => `
-              <div class="bylaw-clause">
+              <div class="bylaw-clause" dir="auto">
                 <strong>${cl.num}.</strong> ${U.escapeHtml(cl.text)}
                 ${(cl.notes || []).map(nt => `<div style="margin:4px 0 4px 16px;color:var(--ink-muted);">${U.escapeHtml(nt)}</div>`).join("")}
                 ${(cl.sub && cl.sub.length) ? `<ul class="bylaw-sublist">${cl.sub.map(si => `<li>${U.escapeHtml(si)}</li>`).join("")}</ul>` : ""}
@@ -6195,6 +6333,14 @@
         </div>
       </div>
     `;
+
+    const retryBtn = document.getElementById("btn-retry-bylaws-tr");
+    if (retryBtn) {
+      retryBtn.addEventListener("click", () => {
+        ensureBylawsLangTranslated(currentLang, true);
+        renderBylawsModal();
+      });
+    }
   }
 
   // =========================================================================
@@ -7204,7 +7350,7 @@
     body.innerHTML = `
       ${topTabsHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=10.70" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=10.71" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -7277,9 +7423,18 @@
 
     let finalQ = String(questionText || "").trim();
     if (finalQ && includeNorthCtx) {
-      const ctxTag = currentLang === "ar"
-        ? " (أقيم في شمال النرويج – هارستاد)"
-        : (currentLang === "nb" ? " (Bosatt i Nord-Norge – Harstad)" : " (Living in Northern Norway – Harstad)");
+      const ctxMap = {
+        nb: " (Bosatt i Nord-Norge – Harstad)",
+        en: " (Living in Northern Norway – Harstad)",
+        ar: " (أقيم في شمال النرويج – هارستاد)",
+        so: " (Waxaan ku noolahay Waqooyiga Norway – Harstad)",
+        tr: " (Kuzey Norveç – Harstad'da yaşıyorum)",
+        ku: " (Li Bakurê Norwêcê – Harstad dijîm)",
+        ur: " (شمالی ناروے – ہارسٹاڈ میں مقیم ہوں)",
+        fa: " (ساکن شمال ناروی – هارستاد هستم)",
+        ps: " (په شمالي ناروې – هارسټاد کې اوسېږم)"
+      };
+      const ctxTag = ctxMap[currentLang] || ctxMap.en;
       if (!finalQ.includes("Harstad") && !finalQ.includes("هارستاد")) finalQ += ctxTag;
     }
 
@@ -7288,7 +7443,7 @@
     }
 
     // If an admin-configured Qaf API endpoint exists, query it live inside the modal
-    if (qafApi && finalQ) {
+    if (qafApi && U.isSafeHttpsUrl && U.isSafeHttpsUrl(qafApi) && finalQ) {
       const replyEl = document.getElementById("enc-qaf-reply-box");
       if (replyEl) {
         replyEl.style.display = "block";
@@ -7460,7 +7615,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.70" style="width:52px;height:52px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.71" style="width:52px;height:52px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -7673,6 +7828,8 @@
         en: "On rainy or cold days, Harstad Library offers a free, welcoming, alcohol-free children's corner with games and books (and Harstad Cinema shows family films). On clear winter nights, Sollifjellet is great for viewing the Northern Lights.",
         ar: "في الأيام الممطرة أو الباردة توفّر مكتبة هارستاد ركناً مجانياً وآمناً تماماً للأطفال للقراءة والألعاب الهادئة (خالي من أي أجواء غير مناسبة)، كما تعرض سينما هارستاد أفلاماً عائلية؛ وفي الليالي الصافية يُعد Sollifjellet مكاناً رائعاً لمشاهدة الشفق القطبي (Nordlys) مع الأسرة.",
         ur: "بارش یا سردی کے دنوں میں ہارسٹاڈ لائبریری میں بچوں کے لیے مفت کتابیں اور پرسکون کھیل کا گوشہ موجود ہے، اور صاف راتوں میں Sollifjellet سے شمالی روشنیاں (Nordlys) دیکھی جا سکتی ہیں۔",
+        fa: "در روزهای بارانی و زمستانی، کتابخانه هارستاد بخش رایگان و امنی برای کودکان با کتاب‌ها و بازی‌های آرام دارد و در شب‌های صاف، کوه Sollifjellet برای تماشای شفق قطبی (Nordlys) با خانواده عالی است.",
+        ps: "په باراني او یخو ورځو کې د هارسټاد کتابتون د ماشومانو لپاره وړیا او خوندي برخه لري او په صافه شپه کې Sollifjellet له کورنۍ سره د شمالي رڼا (Nordlys) د لیدو لپاره غوره ځای دی.",
         so: "Maalmaha roobka iyo qabowga, Maktabadda Harstad waxay leedahay qayb carruur oo bilaash ah oo ammaan ah; habeenada caddana Sollifjellet waxaa laga daawadaa iftiinka Nordlys.",
         tr: "Yağmurlu ve soğuk günlerde Harstad Kütüphanesi'nin ücretsiz ve huzurlu çocuk bölümü aileler için idealdir; açık kış gecelerinde ise Sollifjellet'te Kuzey Işıkları (Nordlys) izlenebilir.",
         ku: "Di rojên baran û sar de Pirtûkxaneya Harstadê beşa zarokan a belaş û aram pêşkêş dike; di şevên vekirî de li Sollifjellet ronahiya bakur (Nordlys) tê dîtin."
@@ -8267,7 +8424,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.70" style="width:48px;height:48px;border-radius:8px;" />
+          <img src="images/logo-main.png?v=10.71" style="width:48px;height:48px;border-radius:8px;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah)}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -8719,7 +8876,7 @@
       const mailtoHref = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(bodyText)}`;
 
       let sentViaWebhook = false;
-      if (webhookUrl) {
+      if (webhookUrl && U.isSafeHttpsUrl && U.isSafeHttpsUrl(webhookUrl)) {
         try {
           const r = await fetch(webhookUrl, {
             method: "POST",
@@ -9568,6 +9725,8 @@
             en: "You have an unpublished draft. Close the admin panel anyway? (Draft will be kept temporarily.)",
             ar: "لديك مسودة خبر/نشاط لم تُنشر بعد. هل تريد إغلاق لوحة التحكم؟ (سيتم الاحتفاظ بالمسودة مؤقتاً)",
             ur: "آپ کا ایک غیر شائع شدہ مسودہ موجود ہے۔ کیا آپ کنٹرول پینل بند کرنا چاہتے ہیں؟",
+            fa: "شما یک پیش‌نویس منتشرنشده دارید. آیا می‌خواهید پنل مدیریت را ببندید؟ (پیش‌نویس موقتاً حفظ می‌شود)",
+            ps: "تاسو یوه ناخپره شوې مسوده لرئ. آیا غواړئ اداري پنل وتړئ؟ (مسوده په لنډمهاله توګه ساتل کېږي)",
             so: "Waxaad haysataa qoraal aan la daabicin. Ma rabtaa inaad xirto?",
             tr: "Yayınlanmamış bir taslağınız var. Yönetim panelini kapatmak istiyor musunuz?",
             ku: "Pêşnivîseke we ya neweşandî heye. Hûn dixwazin panelê bigirin?"
@@ -9793,17 +9952,26 @@
       const qs = new URLSearchParams(window.location.search);
       const fnr = (qs.get("bankid_fnr") || "").replace(/\D/g, "");
       const name = (qs.get("bankid_name") || "").trim();
+      const returnedState = (qs.get("state") || "").trim();
+      const expectedState = sessionStorage.getItem("nks_bankid_state") || "";
+      const s = (S.get() && S.get().settings) || {};
       if (fnr.length === 11 && name) {
+        // Always scrub sensitive query parameters from browser history immediately
+        history.replaceState({}, document.title, window.location.pathname);
+        // Security: require active live OIDC mode and matching one-time CSRF state token
+        if (s.bankIdLiveMode !== "live" || !expectedState || returnedState !== expectedState) {
+          return;
+        }
+        sessionStorage.removeItem("nks_bankid_state");
         const parsed = U.parseNorwegianFnr(fnr);
         if (parsed.valid) {
-          const parts = name.split(/\s+/);
+          const parts = name.slice(0, 120).split(/\s+/);
           bankIdSession = {
             fnr: parsed.clean,
-            firstName: parts[0] || name,
+            firstName: parts[0] || name.slice(0, 60),
             lastName: parts.slice(1).join(" ") || "",
             ageNow: parsed.ageNow
           };
-          history.replaceState({}, document.title, window.location.pathname);
           setTimeout(() => openModal("modal-membership"), 120);
         }
       }

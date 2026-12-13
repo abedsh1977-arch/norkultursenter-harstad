@@ -7,18 +7,18 @@
   <title>Hilsener &amp; kondolanser — Nor Kultursenter Harstad</title>
   <meta name="description" content="Hilsener, gratulasjoner og kondolanser for familier i Harstad – Nor Kultursenter Harstad." />
   <meta name="theme-color" content="#0b2239" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https: wss:;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https: wss:; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Hilsener &amp; kondolanser — Nor Kultursenter Harstad" />
-  <meta property="og:image" content="https://norkultursenter.no/images/logo-main.png?v=10.70" />
+  <meta property="og:image" content="https://norkultursenter.no/images/logo-main.png?v=10.71" />
   <script>
     (function(){try{var l=localStorage.getItem("nks_lang")||"nb";if(/^(nb|en|ar|ur|fa|ps|so|tr|ku)$/.test(l)){document.documentElement.lang=l;document.documentElement.dir=(l==="ar"||l==="ur"||l==="fa"||l==="ps")?"rtl":"ltr";}}catch(e){}})();
   </script>
-  <link rel="icon" type="image/png" href="images/logo-main.png?v=10.70" />
+  <link rel="icon" type="image/png" href="images/logo-main.png?v=10.71" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.70" />
+  <link rel="stylesheet" href="css/styles.css?v=10.71" />
   <style id="nks-news-typography-styles">
     .news-card-title {
       font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif !important;
@@ -382,7 +382,7 @@
     <div class="container header-inner">
       <a href="index.html" class="brand-link">
         <div class="header-logo-wrap">
-          <img src="images/logo-main.png?v=10.70" alt="Nor Kultursenter Harstad" />
+          <img src="images/logo-main.png?v=10.71" alt="Nor Kultursenter Harstad" />
         </div>
         <div class="brand-text">
           <span class="brand-name">Nor Kultursenter</span>
@@ -391,15 +391,15 @@
       </a>
       <div class="header-actions">
         <select id="gr-page-lang" class="lang-select" aria-label="Language">
-          <option value="ar">🇸🇦 العربية</option>
-          <option value="nb">🇳🇴 Norsk</option>
+                    <option value="nb">🇳🇴 Norsk</option>
           <option value="en">🇬🇧 English</option>
-          <option value="ur">🇵🇰 اردو</option>
-          <option value="fa">🇦🇫 دری</option>
-          <option value="ps">🇦🇫 پښتو</option>
+          <option value="ar">🇸🇦 العربية</option>
           <option value="so">🇸🇴 Soomaali</option>
           <option value="tr">🇹🇷 Türkçe</option>
           <option value="ku">☀️ Kurdî</option>
+          <option value="ur">🇵🇰 اردو</option>
+          <option value="fa">🇦🇫 دری</option>
+          <option value="ps">🇦🇫 پښتو</option>
         </select>
         <a href="index.html#greetings-section" class="btn btn-outline btn-sm">← الرئيسية</a>
       </div>
@@ -425,9 +425,9 @@
     </div>
   </main>
 
-  <script src="js/translations.js?v=10.70"></script>
-  <script src="js/site-data.js?v=10.70"></script>
-  <script src="js/auth-admin.js?v=10.70"></script>
+  <script src="js/translations.js?v=10.71"></script>
+  <script src="js/site-data.js?v=10.71"></script>
+  <script src="js/auth-admin.js?v=10.71"></script>
   <script>
     (function () {
       const U = window.NKS_UTILS;
@@ -591,7 +591,7 @@
                 <p class="occasion-msg">${esc(msgTxt)}</p>
                 <div class="occasion-foot">
                   <span class="occasion-date">📅 ${esc(item.date || "")}</span>
-                  <a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🔗 https://norkultursenter.no/greetings.html?id=" + encodeURIComponent(item.id || "") + "\n🌐 https://norkultursenter.no/")}" target="_blank" rel="noopener noreferrer" class="btn-wa-share occasion-wa-btn" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.70" class="wa-ico-img" alt="" /></a>
+                  <a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🔗 https://norkultursenter.no/greetings.html?id=" + encodeURIComponent(item.id || "") + "\n🌐 https://norkultursenter.no/")}" target="_blank" rel="noopener noreferrer" class="btn-wa-share occasion-wa-btn" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.71" class="wa-ico-img" alt="" /></a>
                 </div>
               </div>
             </article>`;
@@ -630,6 +630,6 @@
   <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-sync.js?v=10.70"></script>
+  <script src="js/firebase-sync.js?v=10.71"></script>
 </body>
 </html>
