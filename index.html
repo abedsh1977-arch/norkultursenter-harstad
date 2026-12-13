@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.43" />
+  <link rel="stylesheet" href="css/styles.css?v=10.44" />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <style id="nks-quran-reader-styles">
     .qr-toolbar {
@@ -358,6 +358,129 @@
       100% { opacity: 1; }
     }
   </style>
+  <style id="nks-holidays-styles">
+    /* Compact Holiday Indicator + Small "Public Holidays" Button inside Prayer Card */
+    .prayer-holiday-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      margin: 0 0 10px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      background: #fdf9ef;
+      border: 1px solid #e3cf9d;
+      color: #0b2239;
+    }
+    .prayer-holiday-bar.is-today-no {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+    .prayer-holiday-bar.is-today-eid {
+      background: linear-gradient(135deg, #fef9e7 0%, #ecfdf5 100%);
+      border-color: #c99738;
+    }
+    .prayer-holiday-status {
+      flex: 1 1 155px;
+      min-width: 0;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      color: #0b2239;
+    }
+    .prayer-holiday-today-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 800;
+      font-size: 0.76rem;
+      color: #991b1b;
+    }
+    .prayer-holiday-bar.is-today-eid .prayer-holiday-today-badge {
+      color: #065f46;
+    }
+    .prayer-holiday-next-hint {
+      font-size: 0.73rem;
+      color: #334155;
+      font-weight: 600;
+    }
+    .prayer-holiday-next-hint strong {
+      color: #0b2239;
+      font-weight: 800;
+    }
+    .btn-holidays-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1.35;
+      cursor: pointer;
+      white-space: nowrap;
+      background: #0b2239;
+      color: #f6dc9b;
+      border: 1px solid #c99738;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+    .btn-holidays-mini:hover {
+      background: #163a5f;
+      transform: translateY(-1px);
+    }
+    /* Holidays Agenda Modal Helpers */
+    .hol-badge-no {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      white-space: nowrap;
+    }
+    .hol-badge-eid {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      background: #dcfce7;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      white-space: nowrap;
+    }
+    .hol-badge-isl {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      white-space: nowrap;
+    }
+    .hol-row-past { opacity: 0.62; }
+    .hol-row-today { background: #dcfce7 !important; font-weight: 800; }
+    .hol-row-next { background: #fef9e7 !important; }
+    .mp-hol-tag {
+      display: inline-block;
+      margin-inline-start: 4px;
+      padding: 1px 5px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: #fee2e2;
+      color: #991b1b;
+      vertical-align: middle;
+    }
+    .mp-hol-tag.is-isl {
+      background: #dcfce7;
+      color: #065f46;
+    }
+  </style>
 </head>
 <body>
   <!-- ======================================================================
@@ -473,6 +596,13 @@
               <div class="digital-clock-time" id="live-digital-clock">00:00:00</div>
               <div class="digital-clock-tz" data-i18n="clockTz">Harstad</div>
             </div>
+          </div>
+
+          <div class="prayer-holiday-bar" id="prayer-holiday-bar">
+            <div class="prayer-holiday-status" id="prayer-holiday-status"></div>
+            <button type="button" class="btn-holidays-mini" id="btn-open-holidays" data-modal="modal-holidays">
+              🗓️ <span id="lbl-open-holidays">Offentlige helligdager</span>
+            </button>
           </div>
 
           <div class="weather-sun-grid">
@@ -837,6 +967,25 @@
     </div>
   </div>
 
+  <!-- Official Norwegian Public Holidays & Islamic Eids Agenda Modal -->
+  <div class="modal-backdrop" id="modal-holidays">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-head">
+        <h3 id="holidays-modal-title">🗓️ Offentlige helligdager &amp; høytider</h3>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <div style="display:inline-flex;align-items:center;gap:4px;">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-hol-year-prev" aria-label="Previous year">‹</button>
+            <select id="holidays-year-select" class="form-control" style="width:auto;padding:4px 10px;font-weight:800;"></select>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-hol-year-next" aria-label="Next year">›</button>
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-print-holidays">🖨️ <span data-i18n="btnPrint">Skriv ut</span></button>
+          <button type="button" class="modal-close" data-close-modal>&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" id="holidays-modal-body"></div>
+    </div>
+  </div>
+
   <!-- Monthly Prayer Times Print Modal (Single-Page A4) -->
   <div class="modal-backdrop" id="modal-monthly-plan">
     <div class="modal-dialog modal-xl">
@@ -971,15 +1120,15 @@
   <div id="print-root" aria-hidden="true"></div>
 
   <!-- Scripts (Static architecture — works on any web host / GitHub Pages) -->
-  <script src="js/translations.js?v=10.43"></script>
-  <script src="js/tawkit-engine.js?v=10.43"></script>
-  <script src="js/bylaws.js?v=10.43"></script>
-  <script src="js/site-data.js?v=10.43"></script>
-  <script src="js/auth-admin.js?v=10.43"></script>
-  <script src="js/app.js?v=10.43"></script>
+  <script src="js/translations.js?v=10.44"></script>
+  <script src="js/tawkit-engine.js?v=10.44"></script>
+  <script src="js/bylaws.js?v=10.44"></script>
+  <script src="js/site-data.js?v=10.44"></script>
+  <script src="js/auth-admin.js?v=10.44"></script>
+  <script src="js/app.js?v=10.44"></script>
   <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-sync.js?v=10.43"></script>
+  <script src="js/firebase-sync.js?v=10.44"></script>
 </body>
 </html>
