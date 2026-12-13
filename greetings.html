@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.54" />
+  <link rel="stylesheet" href="css/styles.css?v=10.57" />
   <style id="nks-news-typography-styles">
     .news-card-title {
       font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif !important;
@@ -128,9 +128,9 @@
     </div>
   </main>
 
-  <script src="js/translations.js?v=10.54"></script>
-  <script src="js/site-data.js?v=10.54"></script>
-  <script src="js/auth-admin.js?v=10.54"></script>
+  <script src="js/translations.js?v=10.57"></script>
+  <script src="js/site-data.js?v=10.57"></script>
+  <script src="js/auth-admin.js?v=10.57"></script>
   <script>
     (function () {
       const U = window.NKS_UTILS;
@@ -272,7 +272,7 @@
           const titleTxt = pickField(item, "title");
           const msgTxt = pickField(item, "message");
           return `
-            <article class="news-card">
+            <article class="news-card" data-gr-id="${esc(item.id || "")}">
               <div class="news-thumb-wrap">
                 <img src="${esc(imgUrl)}" class="news-thumb" loading="lazy" alt="${esc(titleTxt)}" />
                 ${U && U.watermarkImgHtml ? U.watermarkImgHtml(imgUrl, item.cleanWatermark) : ""}
@@ -283,7 +283,7 @@
                 <h3 class="news-card-title">${esc(titleTxt)}</h3>
                 <p class="news-card-excerpt">${esc(msgTxt)}</p>
                 <div class="news-card-actions" style="margin-top:10px;">
-                  <a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🌐 https://norkultursenter.no/greetings.html")}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa-share">💬 WhatsApp</a>
+                  <a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🔗 https://norkultursenter.no/greetings.html?id=" + encodeURIComponent(item.id || "") + "\n🌐 https://norkultursenter.no/")}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa-share">💬 WhatsApp</a>
                 </div>
               </div>
             </article>`;
@@ -304,11 +304,24 @@
       });
       window.NKS_REFRESH_UI = render;
       render();
+      try {
+        const targetId = new URLSearchParams(window.location.search).get("id");
+        if (targetId) {
+          setTimeout(() => {
+            const card = document.querySelector(`[data-gr-id="${CSS.escape ? CSS.escape(targetId) : targetId}"]`);
+            if (card) {
+              card.style.outline = "3px solid #c99738";
+              card.style.boxShadow = "0 0 0 4px rgba(201,151,56,0.22)";
+              card.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          }, 180);
+        }
+      } catch {}
     })();
   </script>
   <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-sync.js?v=10.54"></script>
+  <script src="js/firebase-sync.js?v=10.57"></script>
 </body>
 </html>

@@ -124,6 +124,8 @@
       greetings: true,
       showBuiltinWisdom: true,
       donationCampaigns: true,
+      dealsAlert: true,
+      autoGalleryNews: true,
       prayers: {
         fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true, jumuah: true, iqamah: true
       },
@@ -133,7 +135,7 @@
       services: {
         membership: true, donate: true, bylaws: true, mosque: true, gallery: true,
         quranReader: true, quranSchool: true, board: true, about: true,
-        harstadGuide: true, janazah: true, zakat: true, contact: true
+        deals: true, harstadGuide: true, janazah: true, zakat: true, contact: true
       },
       harstadTabs: {
         services: true, kids: true, halal: true, transport: true
@@ -771,6 +773,7 @@
     if (!Number(obj.settings.zakatGoldNok)) obj.settings.zakatGoldNok = 950;
     if (!Number(obj.settings.zakatSilverNok)) obj.settings.zakatSilverNok = 12;
     if (!Number(obj.settings.zakatFitrNok)) obj.settings.zakatFitrNok = 120;
+    if (!Array.isArray(obj.settings.deals)) obj.settings.deals = [];
     return obj;
   }
 
@@ -938,6 +941,154 @@
     };
     reader.readAsDataURL(file);
   }
+
+  function mapNewsCatToGalleryCat(catKey) {
+    const k = String(catKey || "").toLowerCase();
+    if (/eid|feast|bayram/.test(k)) return "eid";
+    if (/ramadan|fast|iftar/.test(k)) return "ramadan";
+    if (/quran|koran|school/.test(k)) return "quran";
+    if (/women|kvinne|sister/.test(k)) return "women";
+    if (/social|family|youth|aktiv/.test(k)) return "social";
+    return "general";
+  }
+
+  function buildNewsGalleryCardDataUrl(coverSrc, titleText, dateStr, lang) {
+    return new Promise((resolve) => {
+      if (!coverSrc) { resolve(""); return; }
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        try {
+          const W = 960;
+          const H = 640;
+          const canvas = document.createElement("canvas");
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext("2d");
+
+          // Center-crop cover image cleanly into 960x640
+          const srcRatio = img.width / img.height;
+          const dstRatio = W / H;
+          let sx = 0, sy = 0, sw = img.width, sh = img.height;
+          if (srcRatio > dstRatio) {
+            sw = img.height * dstRatio;
+            sx = (img.width - sw) / 2;
+          } else {
+            sh = img.width / dstRatio;
+            sy = (img.height - sh) / 2;
+          }
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+
+          // Elegant bottom royal-navy gradient scrim for crisp title & date legibility
+          const grad = ctx.createLinearGradient(0, H * 0.56, 0, H);
+          grad.addColorStop(0, "rgba(7, 22, 38, 0)");
+          grad.addColorStop(0.45, "rgba(7, 22, 38, 0.72)");
+          grad.addColorStop(1, "rgba(7, 22, 38, 0.94)");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, H * 0.56, W, H * 0.44);
+
+          // Subtle gold bottom accent bar
+          ctx.fillStyle = "#c99738";
+          ctx.fillRect(0, H - 7, W, 7);
+
+          const isRtl = lang === "ar" || lang === "ur" || /[\u0600-\u06FF]/.test(String(titleText || ""));
+          const fontFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
+          ctx.direction = isRtl ? "rtl" : "ltr";
+          ctx.textAlign = isRtl ? "right" : "left";
+          const padX = 36;
+          const anchorX = isRtl ? W - padX : padX;
+          const maxTextW = W - padX * 2;
+
+          // Wrap title cleanly to max 2 lines
+          ctx.font = `800 30px ${fontFam}`;
+          const words = String(titleText || "").trim().split(/\s+/);
+          const lines = [];
+          let cur = "";
+          for (const w of words) {
+            const cand = cur ? `${cur} ${w}` : w;
+            if (ctx.measureText(cand).width <= maxTextW) {
+              cur = cand;
+            } else {
+              if (cur) lines.push(cur);
+              cur = w;
+              if (lines.length === 1) break;
+            }
+          }
+          if (cur && lines.length < 2) lines.push(cur);
+          if (lines.length === 2 && ctx.measureText(lines[1]).width > maxTextW) {
+            while (lines[1].length > 4 && ctx.measureText(lines[1] + "…").width > maxTextW) {
+              lines[1] = lines[1].slice(0, -1);
+            }
+            lines[1] += "…";
+          }
+
+          // Date line above title
+          const dateY = lines.length > 1 ? H - 122 : H - 86;
+          if (dateStr) {
+            ctx.fillStyle = "#f6dc9b";
+            ctx.font = `700 20px ${fontFam}`;
+            ctx.fillText(`📅 ${dateStr}`, anchorX, dateY);
+          }
+
+          // Title lines
+          ctx.fillStyle = "#ffffff";
+          ctx.font = `800 30px ${fontFam}`;
+          lines.forEach((ln, idx) => {
+            const ty = (lines.length > 1 ? H - 78 : H - 40) + idx * 40;
+            ctx.fillText(ln, anchorX, ty);
+          });
+
+          resolve(canvas.toDataURL("image/jpeg", 0.82));
+        } catch {
+          resolve(coverSrc);
+        }
+      };
+      img.onerror = () => resolve(coverSrc);
+      img.src = coverSrc;
+    });
+  }
+
+  async function syncNewsPhotoToGallery(record, primaryLang) {
+    if (!record || !record.image) return;
+    STORE.visibility = mergeVisibility(STORE.visibility);
+    if (STORE.visibility.autoGalleryNews === false) return;
+    STORE.gallery = STORE.gallery || { photos: [], videos: [] };
+    STORE.gallery.photos = Array.isArray(STORE.gallery.photos) ? STORE.gallery.photos : [];
+
+    const displayTitle = pickLang(record.title, primaryLang || getLang());
+    const captionedSrc = await buildNewsGalleryCardDataUrl(
+      record.image,
+      displayTitle,
+      record.date || "",
+      primaryLang || getLang()
+    );
+
+    const captionObj = {};
+    LANGS.forEach(l => {
+      const t = (record.title && record.title[l]) ? String(record.title[l]).trim() : displayTitle;
+      captionObj[l] = record.date ? `${t} (${record.date})` : t;
+    });
+
+    const galCat = mapNewsCatToGalleryCat(record.category);
+    const existingIdx = STORE.gallery.photos.findIndex(p => p && p.sourceNewsId === record.id);
+    const photoRec = {
+      id: existingIdx >= 0 ? STORE.gallery.photos[existingIdx].id : ("gn_" + record.id),
+      sourceNewsId: record.id,
+      date: record.date || "",
+      category: galCat,
+      src: captionedSrc || record.image,
+      cleanWatermark: true,
+      visible: existingIdx >= 0 ? (STORE.gallery.photos[existingIdx].visible !== false) : (record.visible !== false),
+      caption: captionObj
+    };
+
+    if (existingIdx >= 0) {
+      STORE.gallery.photos[existingIdx] = photoRec;
+    } else {
+      STORE.gallery.photos.unshift(photoRec);
+    }
+  }
+
 
   // =========================================================================
   // RESILIENT MULTI-PROVIDER AUTO-TRANSLATE ENGINE FOR ALL 7 LANGUAGES
@@ -2364,6 +2515,7 @@
         STORE.news.unshift(record);
       }
       STORE.news.sort((a, b) => String((b && b.date) || "").localeCompare(String((a && a.date) || "")));
+      await syncNewsPhotoToGallery(record, srcLang);
 
       editingNewsId = null;
       newsDraft = createEmptyNewsDraft();
@@ -2423,6 +2575,9 @@
       btn.addEventListener("click", () => {
         if (!confirm(tAdm("confirmDel"))) return;
         STORE.news = STORE.news.filter(n => n.id !== btn.dataset.id);
+        if (STORE.gallery && Array.isArray(STORE.gallery.photos)) {
+          STORE.gallery.photos = STORE.gallery.photos.filter(p => !p || p.sourceNewsId !== btn.dataset.id);
+        }
         saveStore();
         renderAdmNews();
       });
@@ -3724,6 +3879,7 @@
       ["images/icon-bylaws.png", L.icBylaws],
       ["images/icon-gallery.png", L.icGallery],
       ["images/icon-vipps.png", L.icVipps],
+      ["images/icon-deals.png", "Harstad Deals"],
       ["images/icon-harstad-guide.png", "Harstad & Halal"],
       ["images/icon-janazah.png", "Janazah"],
       ["images/icon-zakat.png", "Zakat & Fitr"],
@@ -3740,6 +3896,7 @@
       ["modal-bylaws", tMain("ddBylaws")],
       ["modal-membership", tMain("navMember")],
       ["modal-donate", tMain("btnDonate")],
+      ["modal-deals", "Harstad Deals & Discounts"],
       ["modal-harstad-guide", "Harstad Guide / Halal"],
       ["modal-janazah", "Janazah / Gravferd"],
       ["modal-zakat", "Zakat & Fitr Calculator"],
@@ -3935,6 +4092,7 @@
   // ---- TAB 7: BOARD (WITH BIO), DONATIONS (CAMPAIGNS/VIPPS/QR), ZAKAT, HALAL, JANAZAH & CONSTANTS ----
   let editingCampaignId = null;
   let editingHalalId = null;
+  let editingDealId = null;
   function renderAdmSettings() {
     const box = document.getElementById("adm-settings");
     if (!box) return;
@@ -3957,49 +4115,49 @@
         campTitle: "Kampanjetittel", campDesc: "Kort beskrivelse", campTarget: "Målbeløp (NOK)", campRaised: "Innsamlet så langt (NOK)", campVipps: "Eget Vipps-nr./lenke (valgfritt)", campSave: "Lagre kampanje", campNew: "+ Ny kampanje",
         zakatHead: "⚖️ Zakat- & Zakat al-Fitr-satser (NOK)", zGold: "Gullpris pr. gram (NOK – for Nisab 85g)", zSilver: "Sølvpris pr. gram (NOK – for Nisab 595g)", zFitr: "Zakat al-Fitr pr. person (NOK)", zSave: "Lagre Zakat-satser",
         halalHead: "🥩 Halal- & matbutikkguide i Harstad", hName: "Butikk / Restaurantnavn", hType: "Type", hTypeGro: "Dagligvare / Matbutikk", hTypeRes: "Restaurant / Kafé", hTypeOth: "Annet", hAddr: "Adresse", hMap: "Google Maps-lenke (valgfritt)", hNote: "Beskrivelse / Åpningstid", hSave: "Lagre sted", hNew: "+ Nytt sted",
-        janHead: "🕊️ Gravferd & Janazah-komité (kontaktinfo)", jCoord: "Komité / Kontaktperson", jPhone: "Nødtelefon (+47)", jEmail: "E-post", jCem: "Info om muslimsk gravfelt i Harstad", jSave: "Lagre Janazah-info"
+        janHead: "🕊️ Gravferd & Janazah-komité (kontaktinfo)", jCoord: "Komité / Kontaktperson", jPhone: "Nødtelefon (+47)", jEmail: "E-post", jCem: "Info om muslimsk gravfelt i Harstad", jSave: "Lagre Janazah-info", dlHead: "🏷️ Tilbud & rabatter i Harstad-butikker (varsel på forsiden)", dlStore: "Butikknavn", dlBadge: "Rabattmerke (f.eks. -20%)", dlAddr: "Adresse (valgfritt)", dlMap: "Google Maps-lenke (valgfritt)", dlStart: "Vis fra dato", dlEnd: "Vis til dato", dlTitle: "Tilbudstittel", dlUrl: "Tilbudslenke (valgfritt)", dlDesc: "Beskrivelse av tilbudet", dlSave: "Lagre & publiser tilbud (7 språk)", dlNew: "+ Nytt tilbud"
       },
       en: {
         campHead: "💛 Donation Campaigns with Progress Bars (shown in Donate modal)",
         campTitle: "Campaign Title", campDesc: "Short Description", campTarget: "Target Goal (NOK)", campRaised: "Amount Raised (NOK)", campVipps: "Dedicated Vipps #/link (optional)", campSave: "Save Campaign", campNew: "+ New Campaign",
         zakatHead: "⚖️ Zakat & Zakat al-Fitr Rates (NOK)", zGold: "Gold Price per gram (NOK – 85g Nisab)", zSilver: "Silver Price per gram (NOK – 595g Nisab)", zFitr: "Zakat al-Fitr per person (NOK)", zSave: "Save Zakat Rates",
         halalHead: "🥩 Harstad Halal Shops & Food Directory", hName: "Shop / Restaurant Name", hType: "Type", hTypeGro: "Grocery / Market", hTypeRes: "Restaurant / Café", hTypeOth: "Other", hAddr: "Address", hMap: "Google Maps URL (optional)", hNote: "Description / Opening Hours", hSave: "Save Place", hNew: "+ New Place",
-        janHead: "🕊️ Janazah & Burial Committee Contacts", jCoord: "Committee / Coordinator Name", jPhone: "Emergency Phone (+47)", jEmail: "Email", jCem: "Local Muslim Cemetery Info (Harstad)", jSave: "Save Janazah Info"
+        janHead: "🕊️ Janazah & Burial Committee Contacts", jCoord: "Committee / Coordinator Name", jPhone: "Emergency Phone (+47)", jEmail: "Email", jCem: "Local Muslim Cemetery Info (Harstad)", jSave: "Save Janazah Info", dlHead: "🏷️ Harstad Store Deals & Discounts (Homepage Alert)", dlStore: "Store Name", dlBadge: "Discount Badge (e.g. -20%)", dlAddr: "Address (optional)", dlMap: "Google Maps URL (optional)", dlStart: "Display From", dlEnd: "Display Until", dlTitle: "Deal Title", dlUrl: "Deal URL (optional)", dlDesc: "Deal Description", dlSave: "Save & Publish Deal (7 langs)", dlNew: "+ New Deal"
       },
       ar: {
         campHead: "💛 حملات التبرع بشريط التقدّم الحي (تظهر في نافذة التبرع)",
         campTitle: "عنوان الحملة", campDesc: "وصف مختصر للحملة", campTarget: "المبلغ المستهدف (NOK)", campRaised: "المبلغ المجموع حتى الآن (NOK)", campVipps: "رقم أو رابط Vipps خاص بالحملة (اختياري)", campSave: "حفظ الحملة", campNew: "+ حملة جديدة",
         zakatHead: "⚖️ إعدادات حاسبة الزكاة وزكاة الفطر (بالكرونة NOK)", zGold: "سعر غرام الذهب 24 (NOK – لحساب نصاب 85غ)", zSilver: "سعر غرام الفضة (NOK – لنصاب 595غ)", zFitr: "قيمة زكاة الفطر للفرد (NOK)", zSave: "حفظ أسعار الزكاة والفطر",
         halalHead: "🥩 إدارة دليل المحلات والمطاعم الحلال في هارستاد", hName: "اسم المحل أو المطعم", hType: "النوع", hTypeGro: "بقالة / سوبرماركت", hTypeRes: "مطعم / مقهى", hTypeOth: "أخرى", hAddr: "العنوان", hMap: "رابط خرائط غوغل (اختياري)", hNote: "ملاحظات / المنتجات / أوقات العمل", hSave: "حفظ المكان", hNew: "+ مكان جديد",
-        janHead: "🕊️ بيانات لجنة الجنائز والدفن في هارستاد", jCoord: "اسم اللجنة أو المنسّق", jPhone: "رقم التواصل السريع (+47)", jEmail: "البريد الإلكتروني", jCem: "معلومات القسم الإسلامي في المقبرة", jSave: "حفظ بيانات لجنة الجنائز"
+        janHead: "🕊️ بيانات لجنة الجنائز والدفن في هارستاد", jCoord: "اسم اللجنة أو المنسّق", jPhone: "رقم التواصل السريع (+47)", jEmail: "البريد الإلكتروني", jCem: "معلومات القسم الإسلامي في المقبرة", jSave: "حفظ بيانات لجنة الجنائز", dlHead: "🏷️ إدارة عروض وتخفيضات متاجر هارستاد (تنبيه الصفحة الرئيسية)", dlStore: "اسم المتجر", dlBadge: "شارة الخصم (مثال: -20% أو عرض خاص)", dlAddr: "عنوان المتجر (اختياري)", dlMap: "رابط خرائط غوغل (اختياري)", dlStart: "بداية العرض", dlEnd: "نهاية العرض", dlTitle: "عنوان العرض", dlUrl: "رابط العرض (اختياري)", dlDesc: "تفاصيل العرض", dlSave: "حفظ ونشر العرض (7 لغات)", dlNew: "+ عرض جديد"
       },
       ur: {
         campHead: "💛 عطیات مہمات (پروگریس بار کے ساتھ)",
         campTitle: "مہم کا عنوان", campDesc: "مختصر تفصیل", campTarget: "ہدف (NOK)", campRaised: "جمع شدہ رقم (NOK)", campVipps: "مخصوص Vipps نمبر/لنک (اختیاری)", campSave: "مہم محفوظ کریں", campNew: "+ نئی مہم",
         zakatHead: "⚖️ زکوٰۃ اور فطرانہ کی شرحیں (NOK)", zGold: "سونے کی قیمت فی گرام (NOK)", zSilver: "چاندی کی قیمت فی گرام (NOK)", zFitr: "فطرانہ فی فرد (NOK)", zSave: "شرحیں محفوظ کریں",
         halalHead: "🥩 ہارسٹاڈ حلال دکانیں اور ریستوران", hName: "دکان / ریستوران کا نام", hType: "قسم", hTypeGro: "گروسری اسٹور", hTypeRes: "ریستوران", hTypeOth: "دیگر", hAddr: "پتہ", hMap: "گوگل میپس لنک (اختیاری)", hNote: "تفصیل / اوقات", hSave: "محفوظ کریں", hNew: "+ نیا مقام",
-        janHead: "🕊️ جنازہ کمیٹی کے رابطہ نمبر", jCoord: "کمیٹی / رابطہ کار", jPhone: "ہنگامی فون (+47)", jEmail: "ای میل", jCem: "مقامی مسلم قبرستان کی معلومات", jSave: "جنازہ معلومات محفوظ کریں"
+        janHead: "🕊️ جنازہ کمیٹی کے رابطہ نمبر", jCoord: "کمیٹی / رابطہ کار", jPhone: "ہنگامی فون (+47)", jEmail: "ای میل", jCem: "مقامی مسلم قبرستان کی معلومات", jSave: "جنازہ معلومات محفوظ کریں", dlHead: "🏷️ ہارسٹاڈ دکانوں کی آفرز اور رعایت (ہوم پیج الرٹ)", dlStore: "دکان کا نام", dlBadge: "رعایت بیج (مثلاً -20%)", dlAddr: "پتہ (اختیاری)", dlMap: "گوگل میپس لنک (اختیاری)", dlStart: "شروع کی تاریخ", dlEnd: "اختتام کی تاریخ", dlTitle: "آفر کا عنوان", dlUrl: "آفر لنک (اختیاری)", dlDesc: "آفر کی تفصیل", dlSave: "آفر محفوظ کریں (7 زبانیں)", dlNew: "+ نئی آفر"
       },
       so: {
         campHead: "💛 Ololaha Tabaruca (oo leh cabbirka horumarka)",
         campTitle: "Cinwaanka ololaha", campDesc: "Sharaxaad kooban", campTarget: "Hadafka (NOK)", campRaised: "Inta la ururiyay (NOK)", campVipps: "Vipps gaar ah (ikhtiyaari)", campSave: "Kaydi ololaha", campNew: "+ Olole cusub",
         zakatHead: "⚖️ Qiimaha Zakada & Zakaatul Fidriga (NOK)", zGold: "Qiimaha dahabka / garaam (NOK)", zSilver: "Qiimaha qalinka / garaam (NOK)", zFitr: "Zakaatul Fidriga qofkiiba (NOK)", zSave: "Kaydi qiimaha",
         halalHead: "🥩 Dukaamada & Maqaayadaha Xalaasha (Harstad)", hName: "Magaca dukaanka / maqaayadda", hType: "Nooca", hTypeGro: "Dukaan raashin", hTypeRes: "Maqaayad", hTypeOth: "Kale", hAddr: "Ciwaanka", hMap: "Linkiga Google Maps", hNote: "Faahfaahin / Saacadaha", hSave: "Kaydi", hNew: "+ Goob cusub",
-        janHead: "🕊️ Guddiga Janaasada & Aaska (Harstad)", jCoord: "Guddiga / Xiriiriyaha", jPhone: "Telefoonka degdegga ah (+47)", jEmail: "Iimaylka", jCem: "Macluumaadka qabuuraha Muslimiinta", jSave: "Kaydi xogta Janaasada"
+        janHead: "🕊️ Guddiga Janaasada & Aaska (Harstad)", jCoord: "Guddiga / Xiriiriyaha", jPhone: "Telefoonka degdegga ah (+47)", jEmail: "Iimaylka", jCem: "Macluumaadka qabuuraha Muslimiinta", jSave: "Kaydi xogta Janaasada", dlHead: "🏷️ Qiimo-dhimista Dukaamada Harstad (Ogeysiiska Bogga Hore)", dlStore: "Magaca dukaanka", dlBadge: "Calaamadda (-20%)", dlAddr: "Ciwaanka (ikhtiyaari)", dlMap: "Google Maps (ikhtiyaari)", dlStart: "Laga bilaabo", dlEnd: "Ilaa taariikhda", dlTitle: "Cinwaanka qiimo-dhimista", dlUrl: "Linkiga (ikhtiyaari)", dlDesc: "Faahfaahinta", dlSave: "Kaydi qiimo-dhimista (7 luqadood)", dlNew: "+ Cusub"
       },
       tr: {
         campHead: "💛 İlerleme Çubuklu Bağış Kampanyaları",
         campTitle: "Kampanya Başlığı", campDesc: "Kısa Açıklama", campTarget: "Hedef Tutar (NOK)", campRaised: "Toplanan Tutar (NOK)", campVipps: "Özel Vipps No/Bağlantı (isteğe bağlı)", campSave: "Kampanyayı Kaydet", campNew: "+ Yeni Kampanya",
         zakatHead: "⚖️ Zekât ve Fitre Birim Fiyatları (NOK)", zGold: "Gram Altın Fiyatı (NOK – 85g Nisap)", zSilver: "Gram Gümüş Fiyatı (NOK – 595g Nisap)", zFitr: "Kişi Başı Fitre (NOK)", zSave: "Zekât Oranlarını Kaydet",
         halalHead: "🥩 Harstad Helal Market & Restoran Rehberi", hName: "İşletme Adı", hType: "Tür", hTypeGro: "Market", hTypeRes: "Restoran / Kafe", hTypeOth: "Diğer", hAddr: "Adres", hMap: "Google Maps Bağlantısı", hNote: "Açıklama / Saatler", hSave: "Yeri Kaydet", hNew: "+ Yeni Yer",
-        janHead: "🕊️ Cenaze (Janazah) Komitesi İletişim", jCoord: "Komite / Sorumlu Adı", jPhone: "Acil Telefon (+47)", jEmail: "E-posta", jCem: "Harstad Müslüman Mezarlığı Bilgisi", jSave: "Cenaze Bilgilerini Kaydet"
+        janHead: "🕊️ Cenaze (Janazah) Komitesi İletişim", jCoord: "Komite / Sorumlu Adı", jPhone: "Acil Telefon (+47)", jEmail: "E-posta", jCem: "Harstad Müslüman Mezarlığı Bilgisi", jSave: "Cenaze Bilgilerini Kaydet", dlHead: "🏷️ Harstad Mağaza İndirimleri & Fırsatlar (Ana Sayfa Uyarısı)", dlStore: "Mağaza Adı", dlBadge: "İndirim Etiketi (ör. -20%)", dlAddr: "Adres (isteğe bağlı)", dlMap: "Google Maps (isteğe bağlı)", dlStart: "Başlangıç", dlEnd: "Bitiş", dlTitle: "Kampanya Başlığı", dlUrl: "Kampanya Linki (isteğe bağlı)", dlDesc: "Açıklama", dlSave: "Kaydet & Yayınla (7 dil)", dlNew: "+ Yeni Fırsat"
       },
       ku: {
         campHead: "💛 Kampanyayên Bexşê (bi xeta pêşketinê)",
         campTitle: "Sernavê Kampanyayê", campDesc: "Kurteşîrove", campTarget: "Armanc (NOK)", campRaised: "Komkirî (NOK)", campVipps: "Vipps a taybet (bijarte)", campSave: "Kampanyayê tomar bike", campNew: "+ Kampanyaya nû",
         zakatHead: "⚖️ Nirxên Zekat û Fitrê (NOK)", zGold: "Bihayê zêrê / gram (NOK)", zSilver: "Bihayê zîvê / gram (NOK)", zFitr: "Fitrê ji bo her kesî (NOK)", zSave: "Nirxan tomar bike",
         halalHead: "🥩 Rêbera Firoşgehên Helal li Harstad", hName: "Navê firoşgeh / xwaringehê", hType: "Cure", hTypeGro: "Market", hTypeRes: "Xwaringeh", hTypeOth: "Din", hAddr: "Navnîşan", hMap: "Girêdana Google Maps", hNote: "Şîrove / Demjimêr", hSave: "Cihê tomar bike", hNew: "+ Cihê nû",
-        janHead: "🕊️ Komîteya Cenaze û Veşartinê (Harstad)", jCoord: "Navê komîteyê / berpirsî", jPhone: "Telefona bilez (+47)", jEmail: "E-name", jCem: "Agahiya goristana misilmanan", jSave: "Agahiyan tomar bike"
+        janHead: "🕊️ Komîteya Cenaze û Veşartinê (Harstad)", jCoord: "Navê komîteyê / berpirsî", jPhone: "Telefona bilez (+47)", jEmail: "E-name", jCem: "Agahiya goristana misilmanan", jSave: "Agahiyan tomar bike", dlHead: "🏷️ Daxistinên Firoşgehên Harstad (Hişyariya Serûpelê)", dlStore: "Navê firoşgehê", dlBadge: "Nîşan (-20%)", dlAddr: "Navnîşan (bijarte)", dlMap: "Google Maps (bijarte)", dlStart: "Destpêk", dlEnd: "Dawî", dlTitle: "Sernavê daxistinê", dlUrl: "Girêdan (bijarte)", dlDesc: "Şîrove", dlSave: "Tomar bike (7 ziman)", dlNew: "+ Pêşniyara nû"
       }
     };
     const CTA = CT_ADM[lang] || CT_ADM.nb;
@@ -4008,6 +4166,23 @@
     const editC = editingCampaignId ? campaigns.find(c => c.id === editingCampaignId) : null;
     const halalList = s.halalPlaces || [];
     const editH = editingHalalId ? halalList.find(h => h.id === editingHalalId) : null;
+    const dealsList = s.deals || [];
+    const editD = editingDealId ? dealsList.find(d => d.id === editingDealId) : null;
+    const dealRows = dealsList.map(d => `
+      <tr style="${(d.visible === false || d.active === false) ? "opacity:0.55;" : ""}">
+        <td style="white-space:normal;min-width:170px;">
+          ${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-dl-chk" data-id="${d.id}" ${d.visible !== false && d.active !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}
+          <strong>${escapeHtml(d.storeName || "")}</strong>${d.badge ? ` <span style="background:#0b2239;color:#f6dc9b;border-radius:99px;padding:1px 7px;font-size:0.72rem;font-weight:800;">${escapeHtml(d.badge)}</span>` : ""}
+          <br/><small style="color:var(--ink-muted);">${escapeHtml(pickLang(d.title, lang))}</small>
+        </td>
+        <td style="white-space:nowrap;">${escapeHtml(d.startDate || "—")} → ${escapeHtml(d.endDate || "—")}</td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="btn btn-outline btn-sm adm-edit-dl" data-id="${d.id}">${escapeHtml(tMain("btnEdit"))}</button>
+          <button type="button" class="btn btn-outline btn-sm adm-tog-dl" data-id="${d.id}">${d.active !== false ? "⏸️" : "▶️"}</button>
+          <button type="button" class="btn btn-danger btn-sm adm-del-dl" data-id="${d.id}">${escapeHtml(tMain("btnDelete"))}</button>
+        </td>
+      </tr>
+    `).join("");
     const jz = s.janazah || DEFAULT_JANAZAH_CONFIG;
 
     const campRows = campaigns.map(c => {
@@ -4159,6 +4334,34 @@
             <table class="data-table">
               <thead><tr><th>${escapeHtml(CTA.hName)}</th><th>${escapeHtml(CTA.hType)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
               <tbody>${halalRows}</tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- 2D-2. Harstad Store Deals & Discounts Manager (7-Lang Auto-Translate + Super-Admin Visibility) -->
+      <details ${editD ? "open" : ""} style="border:1.5px solid #f59e0b;border-radius:12px;padding:12px;margin-bottom:14px;background:#fffbeb;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.dlHead)} (${dealsList.length})</summary>
+        <div style="margin-top:12px;">
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(CTA.dlStore)}</label><input type="text" id="dl-store" class="form-control" value="${editD ? escapeHtml(editD.storeName || "") : ""}" placeholder="Kamils AS / REMA 1000..." /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.dlBadge)}</label><input type="text" id="dl-badge" class="form-control" value="${editD ? escapeHtml(editD.badge || "") : ""}" placeholder="-20%" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.dlAddr)}</label><input type="text" id="dl-addr" class="form-control" value="${editD ? escapeHtml(editD.address || "") : ""}" placeholder="Rikard Kaarbøs gate 14-16, Harstad" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.dlMap)}</label><input type="url" id="dl-map" class="form-control" dir="ltr" value="${editD ? escapeHtml(editD.mapsUrl || "") : ""}" placeholder="https://maps.google.com/..." /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.dlStart)}</label><input type="date" id="dl-start" class="form-control" value="${editD ? escapeHtml(editD.startDate || getHarstadTodayISO()) : getHarstadTodayISO()}" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.dlEnd)}</label><input type="date" id="dl-end" class="form-control" value="${editD ? escapeHtml(editD.endDate || "") : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.dlTitle)} (${lang.toUpperCase()})</label><input type="text" id="dl-title" class="form-control" value="${editD ? escapeHtml(pickLang(editD.title, lang)) : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.dlUrl)}</label><input type="url" id="dl-url" class="form-control" dir="ltr" value="${editD ? escapeHtml(editD.url || "") : ""}" placeholder="https://..." /></div>
+          </div>
+          <div class="form-group"><label>${escapeHtml(CTA.dlDesc)} (${lang.toUpperCase()})</label><textarea id="dl-desc" rows="2" class="form-control">${editD ? escapeHtml(pickLang(editD.desc, lang)) : ""}</textarea></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="btn btn-gold btn-sm" id="dl-save">${escapeHtml(CTA.dlSave)}</button>
+            ${editD ? `<button type="button" class="btn btn-outline btn-sm" id="dl-cancel">${escapeHtml(CTA.dlNew)}</button>` : ""}
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>${escapeHtml(CTA.dlStore)} / ${escapeHtml(CTA.dlTitle)}</th><th>${escapeHtml(CTA.dlStart)} / ${escapeHtml(CTA.dlEnd)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+              <tbody>${dealRows}</tbody>
             </table>
           </div>
         </div>
@@ -4422,6 +4625,80 @@
       if (editingHalalId === b.dataset.id) editingHalalId = null;
       STORE.settings.halalPlaces = (STORE.settings.halalPlaces || []).filter(x => x.id !== b.dataset.id);
       saveStore(); renderAdmSettings();
+    }));
+
+    // --- Harstad Store Deals & Discounts Listeners ---
+    const dlCancel = document.getElementById("dl-cancel");
+    if (dlCancel) dlCancel.addEventListener("click", () => { editingDealId = null; renderAdmSettings(); });
+
+    const dlSave = document.getElementById("dl-save");
+    if (dlSave) dlSave.addEventListener("click", async () => {
+      const storeName = document.getElementById("dl-store").value.trim();
+      const badge = document.getElementById("dl-badge").value.trim();
+      const address = document.getElementById("dl-addr").value.trim();
+      const mapsUrl = document.getElementById("dl-map").value.trim();
+      const startDate = document.getElementById("dl-start").value || getHarstadTodayISO();
+      const endDate = document.getElementById("dl-end").value || "";
+      const titleTxt = document.getElementById("dl-title").value.trim();
+      const url = document.getElementById("dl-url").value.trim();
+      const descTxt = document.getElementById("dl-desc").value.trim();
+      if (!storeName && !titleTxt) return;
+
+      resetTranslateReport();
+      const [trTitle, trDesc] = await Promise.all([
+        autoTranslateToAllLangs(titleTxt || storeName, lang),
+        autoTranslateToAllLangs(descTxt || titleTxt || storeName, lang)
+      ]);
+      const warn = formatTranslateWarning(lang);
+      const list = STORE.settings.deals || [];
+      const nowStamp = String(Date.now());
+      if (editingDealId) {
+        const idx = list.findIndex(x => x.id === editingDealId);
+        if (idx >= 0) {
+          list[idx] = {
+            ...list[idx],
+            storeName: storeName || list[idx].storeName || "Harstad",
+            badge, address, mapsUrl, startDate, endDate, url,
+            updatedAt: nowStamp,
+            title: { ...(list[idx].title || {}), ...trTitle, [lang]: titleTxt || storeName },
+            desc: { ...(list[idx].desc || {}), ...trDesc, [lang]: descTxt || titleTxt || storeName }
+          };
+        }
+        editingDealId = null;
+      } else {
+        list.unshift({
+          id: "dl_" + nowStamp,
+          active: true,
+          visible: true,
+          updatedAt: nowStamp,
+          storeName: storeName || "Harstad",
+          badge, address, mapsUrl, startDate, endDate, url,
+          title: trTitle,
+          desc: trDesc
+        });
+      }
+      STORE.settings.deals = list;
+      saveStore(); renderAdmSettings(); renderAdmDisplay();
+      if (warn) alert(warn);
+    });
+
+    box.querySelectorAll(".adm-edit-dl").forEach(b => b.addEventListener("click", () => {
+      editingDealId = b.dataset.id; renderAdmSettings();
+    }));
+    box.querySelectorAll(".adm-vis-dl-chk").forEach(chk => chk.addEventListener("change", () => {
+      if (!isSuperAdmin()) return;
+      const it = (STORE.settings.deals || []).find(d => d.id === chk.dataset.id);
+      if (it) { it.visible = chk.checked; it.active = chk.checked; saveStore(); renderAdmSettings(); renderAdmDisplay(); }
+    }));
+    box.querySelectorAll(".adm-tog-dl").forEach(b => b.addEventListener("click", () => {
+      const it = (STORE.settings.deals || []).find(d => d.id === b.dataset.id);
+      if (it) { it.active = it.active === false ? true : false; saveStore(); renderAdmSettings(); renderAdmDisplay(); }
+    }));
+    box.querySelectorAll(".adm-del-dl").forEach(b => b.addEventListener("click", () => {
+      if (!confirm(tAdm("confirmDel"))) return;
+      if (editingDealId === b.dataset.id) editingDealId = null;
+      STORE.settings.deals = (STORE.settings.deals || []).filter(d => d.id !== b.dataset.id);
+      saveStore(); renderAdmSettings(); renderAdmDisplay();
     }));
 
     // --- Janazah Committee Contacts Listener ---
@@ -4831,7 +5108,7 @@
         secPrayerCard: "🕌 Bønnetidskort (hele kortet)", secCarousel: "🖼️ Hovedkarusell (bilder)",
         secWisdom: "✨ Påminnelse- & dhikr-boks", secIcons: "⚡ Hurtigikoner (hele raden)",
         secPillars: "🏛️ Fellesskap & kjerneaktiviteter", secNews: "📰 Siste nyheter & aktiviteter (hele seksjonen)",
-        secGreetings: "💐 Hilsener & kondolanser (hele seksjonen)",
+        secGreetings: "💐 Hilsener & kondolanser (hele seksjonen)", secDealsAlert: "🏷️ Tilbudsvarsel på forsiden (forsvinner etter visning)", autoGalNews: "🖼️ Lagre nyhetsbilder automatisk i galleriet (med tittel & dato)", dealsSub: "Tilbud & rabatter i Harstad:",
         prClock: "🕒 Digital klokke (Harstad)", prHolBar: "🗓️ Helligdagsstripe i bønnekortet",
         prWeather: "⛅ Vær, soloppgang & solnedgang", prMonthly: "📅 Knapp for Månedsplan (utskrift)",
         prIqamah: "⏱️ Iqamah-tider (+min)",
@@ -4842,7 +5119,7 @@
         hgTabsSub: "Faner i Harstad-guiden:",
         hgTabServ: "🏛️ Offentlige tjenester", hgTabKids: "🎿 Barn & BUA", hgTabHalal: "🥩 Halal & matbutikker", hgTabTrans: "🚌 Transport & vinter",
         photosSub: "Bildealbum:", videosSub: "Videogalleri:", boardSub: "Styremedlemmer:",
-        sv: { membership: "Medlemskap (BankID)", donate: "Støtt oss (Vipps)", bylaws: "Vedtekter", mosque: "Vår moské", gallery: "Galleri", quranReader: "Den hellige Koranen", quranSchool: "Koranskolen", board: "Styret", about: "Om senteret", harstadGuide: "Guide til Harstad & Halal", janazah: "Gravferd & Janazah", zakat: "Zakat- & Fitr-kalkulator", contact: "Kontakt & Hjelp" },
+        sv: { membership: "Medlemskap (BankID)", donate: "Støtt oss (Vipps)", bylaws: "Vedtekter", mosque: "Vår moské", gallery: "Galleri", quranReader: "Den hellige Koranen", quranSchool: "Koranskolen", board: "Styret", about: "Om senteret", deals: "Tilbud i Harstad", harstadGuide: "Guide til Harstad & Halal", janazah: "Gravferd & Janazah", zakat: "Zakat- & Fitr-kalkulator", contact: "Kontakt & Hjelp" },
         resetConfirm: "Vil du vise alle seksjoner, elementer, bønnetider og helligdager igjen?"
       },
       en: {
@@ -4864,7 +5141,7 @@
         secPrayerCard: "🕌 Prayer Times Card (Entire Card)", secCarousel: "🖼️ Main Hero Carousel",
         secWisdom: "✨ Daily Reminder & Dhikr Box", secIcons: "⚡ Quick Icons Bar (Entire Row)",
         secPillars: "🏛️ Community Overview Section", secNews: "📰 Latest News & Activities (Entire Section)",
-        secGreetings: "💐 Greetings & Condolences (Entire Section)",
+        secGreetings: "💐 Greetings & Condolences (Entire Section)", secDealsAlert: "🏷️ Homepage Deals Alert Strip (hides after viewed)", autoGalNews: "🖼️ Auto-save news images to Gallery (with title & date)", dealsSub: "Harstad Deals & Discounts:",
         prClock: "🕒 Live Digital Clock", prHolBar: "🗓️ Holiday Indicator inside Prayer Card",
         prWeather: "⛅ Weather, Sunrise & Sunset", prMonthly: "📅 Monthly Plan Print Button",
         prIqamah: "⏱️ Iqamah Offset Times (+min)",
@@ -4875,7 +5152,7 @@
         hgTabsSub: "Harstad Guide Tabs:",
         hgTabServ: "🏛️ Public Services", hgTabKids: "🎿 Kids & BUA", hgTabHalal: "🥩 Halal & Groceries", hgTabTrans: "🚌 Transport & Winter",
         photosSub: "Photo Album:", videosSub: "Video Gallery:", boardSub: "Board Members:",
-        sv: { membership: "Membership (BankID)", donate: "Donate (Vipps)", bylaws: "Bylaws", mosque: "Our Mosque", gallery: "Gallery", quranReader: "The Holy Quran", quranSchool: "Quran School", board: "Board", about: "About Center", harstadGuide: "Harstad & Halal Guide", janazah: "Janazah & Burial", zakat: "Zakat & Fitr Calculator", contact: "Contact & Help" },
+        sv: { membership: "Membership (BankID)", donate: "Donate (Vipps)", bylaws: "Bylaws", mosque: "Our Mosque", gallery: "Gallery", quranReader: "The Holy Quran", quranSchool: "Quran School", board: "Board", about: "About Center", deals: "Harstad Deals", harstadGuide: "Harstad & Halal Guide", janazah: "Janazah & Burial", zakat: "Zakat & Fitr Calculator", contact: "Contact & Help" },
         resetConfirm: "Restore visibility for all sections, posts, prayers, and holidays?"
       },
       ar: {
@@ -4897,7 +5174,7 @@
         secPrayerCard: "🕌 بطاقة مواقيت الصلاة بالكامل", secCarousel: "🖼️ المعرض الرئيسي المتحرك للصور",
         secWisdom: "✨ مربع الأذكار والتذكيرات العشوائية", secIcons: "⚡ شريط الأيقونات السريعة بالكامل",
         secPillars: "🏛️ قسم «نبذة عن المجتمع وبرامجنا»", secNews: "📰 قسم «الأخبار والأنشطة» بالكامل",
-        secGreetings: "💐 قسم «مناسبات اجتماعية» بالكامل",
+        secGreetings: "💐 قسم «مناسبات اجتماعية» بالكامل", secDealsAlert: "🏷️ تنبيه العروض بالصفحة الرئيسية (يختفي بعد الاطلاع)", autoGalNews: "🖼️ حفظ صور الأخبار والأنشطة تلقائياً في المعرض (مع العنوان والتاريخ)", dealsSub: "العروض والتخفيضات في هارستاد:",
         prClock: "🕒 الساعة الرقمية الحية", prHolBar: "🗓️ شريط العطلات داخل بطاقة الصلاة",
         prWeather: "⛅ الطقس والشروق والغروب", prMonthly: "📅 زر «الخطة الشهرية للطباعة»",
         prIqamah: "⏱️ أوقات الإقامة (+دقيقة)",
@@ -4908,7 +5185,7 @@
         hgTabsSub: "تبويبات دليل هارستاد:",
         hgTabServ: "🏛️ الخدمات الأساسية", hgTabKids: "🎿 الأطفال و BUA", hgTabHalal: "🥩 المحلات الحلال", hgTabTrans: "🚌 المواصلات والشتاء",
         photosSub: "ألبوم الصور:", videosSub: "معرض الفيديو:", boardSub: "أعضاء مجلس الإدارة:",
-        sv: { membership: "العضوية (BankID)", donate: "ادعمنا (Vipps)", bylaws: "النظام الأساسي", mosque: "مسجدنا والقبلة", gallery: "المعرض", quranReader: "القرآن الكريم", quranSchool: "مدرسة القرآن", board: "مجلس الإدارة", about: "عن المركز", harstadGuide: "دليل هارستاد والحلال", janazah: "دليل الجنائز والدفن", zakat: "حاسبة الزكاة والفطر", contact: "اتصل بنا وطلب المساعدة" },
+        sv: { membership: "العضوية (BankID)", donate: "ادعمنا (Vipps)", bylaws: "النظام الأساسي", mosque: "مسجدنا والقبلة", gallery: "المعرض", quranReader: "القرآن الكريم", quranSchool: "مدرسة القرآن", board: "مجلس الإدارة", about: "عن المركز", deals: "عروض وتخفيضات هارستاد", harstadGuide: "دليل هارستاد والحلال", janazah: "دليل الجنائز والدفن", zakat: "حاسبة الزكاة والفطر", contact: "اتصل بنا وطلب المساعدة" },
         resetConfirm: "هل تريد إعادة إظهار جميع الأقسام والعناصر ومواقيت الصلاة والعطل على الموقع؟"
       },
       ur: {
@@ -4923,7 +5200,7 @@
         gGalleryBoard: "9. گیلری اور بورڈ ارکان",
         secTicker: "📢 نیوز ٹکر", secCurrency: "💱 کرنسی ریٹس", secPrayerCard: "🕌 نماز کارڈ",
         secCarousel: "🖼️ مین سلائیڈر", secWisdom: "✨ روزانہ اذکار", secIcons: "⚡ فوری آئیکونز",
-        secPillars: "🏛️ کمیونٹی سیکشن", secNews: "📰 خبریں اور سرگرمیاں", secGreetings: "💐 مبارکباد اور تعزیت",
+        secPillars: "🏛️ کمیونٹی سیکشن", secNews: "📰 خبریں اور سرگرمیاں", secGreetings: "💐 مبارکباد اور تعزیت", secDealsAlert: "🏷️ ہوم پیج پر آفرز الرٹ", autoGalNews: "🖼️ خبروں کی تصاویر خودکار گیلری میں محفوظ کریں", dealsSub: "ہارسٹاڈ آفرز:",
         prClock: "🕒 ڈیجیٹل گھڑی", prHolBar: "🗓️ تعطیلات بار", prWeather: "⛅ موسم اور طلوع/غروب",
         prMonthly: "📅 ماہانہ شیڈول بٹن", prIqamah: "⏱️ اقامت کے اوقات",
         holCatNo: "🇳🇴 تمام سرکاری تعطیلات", holCatSch: "🏫 تمام اسکول تعطیلات", holCatIsl: "🌙 تمام اسلامی عیدیں",
@@ -4931,7 +5208,7 @@
         campGlobal: "🎯 عطیات مہمات دکھائیں", hgTabsSub: "ہارسٹاڈ گائیڈ ٹیبز:",
         hgTabServ: "🏛️ خدمات", hgTabKids: "🎿 بچے اور BUA", hgTabHalal: "🥩 حلال", hgTabTrans: "🚌 ٹرانسپورٹ",
         photosSub: "تصاویر:", videosSub: "ویڈیوز:", boardSub: "بورڈ ارکان:",
-        sv: { membership: "رکنیت", donate: "عطیات", bylaws: "آئین", mosque: "مسجد", gallery: "گیلری", quranReader: "قرآنِ کریم", quranSchool: "قرآن اسکول", board: "بورڈ", about: "مرکز", harstadGuide: "ہارسٹاڈ گائیڈ", janazah: "جنازہ گائیڈ", zakat: "زکوٰۃ کیلکولیٹر", contact: "رابطہ" },
+        sv: { membership: "رکنیت", donate: "عطیات", bylaws: "آئین", mosque: "مسجد", gallery: "گیلری", quranReader: "قرآنِ کریم", quranSchool: "قرآن اسکول", board: "بورڈ", about: "مرکز", deals: "ہارسٹاڈ آفرز", harstadGuide: "ہارسٹاڈ گائیڈ", janazah: "جنازہ گائیڈ", zakat: "زکوٰۃ کیلکولیٹر", contact: "رابطہ" },
         resetConfirm: "کیا آپ تمام سیکشنز اور آئٹمز کو دوبارہ ظاہر کرنا چاہتے ہیں؟"
       },
       so: {
@@ -4946,7 +5223,7 @@
         gGalleryBoard: "9. Sawirrada, Muuqaallada & Guddiga",
         secTicker: "📢 Xariijinta Wararka", secCurrency: "💱 Sarifka Lacagaha", secPrayerCard: "🕌 Kaarka Salaadda",
         secCarousel: "🖼️ Bandhigga Sawirrada", secWisdom: "✨ Sanduuqa Dikriga", secIcons: "⚡ Astaamaha Degdegga",
-        secPillars: "🏛️ Qaybta Bulshada", secNews: "📰 Wararka & Hawlaha", secGreetings: "💐 Hambalyo & Tacsi",
+        secPillars: "🏛️ Qaybta Bulshada", secNews: "📰 Wararka & Hawlaha", secGreetings: "💐 Hambalyo & Tacsi", secDealsAlert: "🏷️ Ogeysiiska Qiimo-dhimista", autoGalNews: "🖼️ Ku kaydi sawirrada wararka si toos ah", dealsSub: "Qiimo-dhimista Harstad:",
         prClock: "🕒 Saacadda", prHolBar: "🗓️ Xariijinta Fasaxyada", prWeather: "⛅ Cimilada & Qorraxda",
         prMonthly: "📅 Qorshaha Bisha", prIqamah: "⏱️ Iqaamada",
         holCatNo: "🇳🇴 Fasaxyada Norway", holCatSch: "🏫 Jadwalka Dugsiga", holCatIsl: "🌙 Ciidaha Islaamka",
@@ -4954,7 +5231,7 @@
         campGlobal: "🎯 Muuji Ololayaasha Tabaruca", hgTabsSub: "Qaybaha Hagaha Harstad:",
         hgTabServ: "🏛️ Adeegyada", hgTabKids: "🎿 Carruurta & BUA", hgTabHalal: "🥩 Xalaal", hgTabTrans: "🚌 Gaadiidka",
         photosSub: "Sawirro:", videosSub: "Muuqaallo:", boardSub: "Guddiga:",
-        sv: { membership: "Xubinnimo", donate: "Tabaruc", bylaws: "Xeerar", mosque: "Masjidka", gallery: "Sawirro", quranReader: "Quraanka", quranSchool: "Dugsiga Quraanka", board: "Guddiga", about: "Xarunta", harstadGuide: "Hagaha Harstad", janazah: "Janaasada", zakat: "Zakada", contact: "Xiriir" },
+        sv: { membership: "Xubinnimo", donate: "Tabaruc", bylaws: "Xeerar", mosque: "Masjidka", gallery: "Sawirro", quranReader: "Quraanka", quranSchool: "Dugsiga Quraanka", board: "Guddiga", about: "Xarunta", deals: "Qiimo-dhimis", harstadGuide: "Hagaha Harstad", janazah: "Janaasada", zakat: "Zakada", contact: "Xiriir" },
         resetConfirm: "Ma rabtaa inaad dib u muujiso dhammaan qaybaha bogga?"
       },
       tr: {
@@ -4969,7 +5246,7 @@
         gGalleryBoard: "9. Fotoğraf/Video Galerisi & Yönetim Kurulu",
         secTicker: "📢 Haber Bandı", secCurrency: "💱 Döviz Kurları", secPrayerCard: "🕌 Namaz Vakitleri Kartı",
         secCarousel: "🖼️ Ana Slayt", secWisdom: "✨ Günlük Zikir Kutusu", secIcons: "⚡ Hızlı Erişim Simgeleri",
-        secPillars: "🏛️ Topluluk Bölümü", secNews: "📰 Haberler & Etkinlikler", secGreetings: "💐 Tebrikler & Taziye",
+        secPillars: "🏛️ Topluluk Bölümü", secNews: "📰 Haberler & Etkinlikler", secGreetings: "💐 Tebrikler & Taziye", secDealsAlert: "🏷️ Ana Sayfa İndirim Uyarısı", autoGalNews: "🖼️ Haber görsellerini galeriye otomatik kaydet", dealsSub: "Harstad İndirimleri:",
         prClock: "🕒 Dijital Saat", prHolBar: "🗓️ Tatil Bildirim Şeridi", prWeather: "⛅ Hava Durumu & Güneş",
         prMonthly: "📅 Aylık İmsakiye Düğmesi", prIqamah: "⏱️ Kamet Süreleri",
         holCatNo: "🇳🇴 Norveç Resmi Tatilleri", holCatSch: "🏫 Okul Takvimi", holCatIsl: "🌙 Dini Bayramlar",
@@ -4977,7 +5254,7 @@
         campGlobal: "🎯 Bağış Kampanyalarını Göster", hgTabsSub: "Harstad Rehberi Sekmeleri:",
         hgTabServ: "🏛️ Kamu Hizmetleri", hgTabKids: "🎿 Çocuklar & BUA", hgTabHalal: "🥩 Helal", hgTabTrans: "🚌 Ulaşım & Kış",
         photosSub: "Fotoğraflar:", videosSub: "Videolar:", boardSub: "Yönetim Kurulu:",
-        sv: { membership: "Üyelik", donate: "Bağış", bylaws: "Tüzük", mosque: "Camimiz", gallery: "Galeri", quranReader: "Kur'an-ı Kerim", quranSchool: "Kur'an Okulu", board: "Yönetim", about: "Hakkımızda", harstadGuide: "Harstad & Helal", janazah: "Cenaze Rehberi", zakat: "Zekât & Fitre", contact: "İletişim" },
+        sv: { membership: "Üyelik", donate: "Bağış", bylaws: "Tüzük", mosque: "Camimiz", gallery: "Galeri", quranReader: "Kur'an-ı Kerim", quranSchool: "Kur'an Okulu", board: "Yönetim", about: "Hakkımızda", deals: "Harstad Fırsatları", harstadGuide: "Harstad & Helal", janazah: "Cenaze Rehberi", zakat: "Zekât & Fitre", contact: "İletişim" },
         resetConfirm: "Tüm bölüm, haber, namaz vakti ve tatilleri tekrar görünür yapmak istiyor musunuz?"
       },
       ku: {
@@ -4992,7 +5269,7 @@
         gGalleryBoard: "9. Galerî & Desteya Rêveber",
         secTicker: "📢 Şerîta Nûçeyan", secCurrency: "💱 Nirxên Diravan", secPrayerCard: "🕌 Karta Nimêjê",
         secCarousel: "🖼️ Wêneyên Sereke", secWisdom: "✨ Qutiya Zikirê", secIcons: "⚡ Îkonên Bilez",
-        secPillars: "🏛️ Beşa Civakê", secNews: "📰 Nûçe & Çalakî", secGreetings: "💐 Pîrozbahî & Sersaxî",
+        secPillars: "🏛️ Beşa Civakê", secNews: "📰 Nûçe & Çalakî", secGreetings: "💐 Pîrozbahî & Sersaxî", secDealsAlert: "🏷️ Hişyariya Daxistinan li Serûpelê", autoGalNews: "🖼️ Wêneyên nûçeyan bixweber li galeriyê tomar bike", dealsSub: "Daxistinên Harstad:",
         prClock: "🕒 Saeta Dîjîtal", prHolBar: "🗓️ Şerîta Betlaneyan", prWeather: "⛅ Hewa & Roj",
         prMonthly: "📅 Plana Mehane", prIqamah: "⏱️ Îqame",
         holCatNo: "🇳🇴 Betlaneyên Norwêcê", holCatSch: "🏫 Salnameya Dibistanê", holCatIsl: "🌙 Cejnên Îslamî",
@@ -5000,7 +5277,7 @@
         campGlobal: "🎯 Kampanyayên Bexşê Nîşan Bide", hgTabsSub: "Beşên Rêbera Harstad:",
         hgTabServ: "🏛️ Xizmet", hgTabKids: "🎿 Zarok & BUA", hgTabHalal: "🥩 Helal", hgTabTrans: "🚌 Veguhastin",
         photosSub: "Wêne:", videosSub: "Vîdyo:", boardSub: "Desteya Rêveber:",
-        sv: { membership: "Endamtî", donate: "Bexş", bylaws: "Rêzikname", mosque: "Mizgeft", gallery: "Galerî", quranReader: "Qur'an", quranSchool: "Dibistana Quranê", board: "Deste", about: "Navend", harstadGuide: "Rêbera Harstad", janazah: "Cenaze", zakat: "Zekat & Fitr", contact: "Têkilî" },
+        sv: { membership: "Endamtî", donate: "Bexş", bylaws: "Rêzikname", mosque: "Mizgeft", gallery: "Galerî", quranReader: "Qur'an", quranSchool: "Dibistana Quranê", board: "Deste", about: "Navend", deals: "Daxistinên Harstad", harstadGuide: "Rêbera Harstad", janazah: "Cenaze", zakat: "Zekat & Fitr", contact: "Têkilî" },
         resetConfirm: "Tu dixwazî hemû beş û hêmanên malperê dîsa nîşan bidî?"
       }
     };
@@ -5016,12 +5293,13 @@
     const secDefs = [
       ["ticker", L.secTicker], ["currency", L.secCurrency], ["prayerCard", L.secPrayerCard],
       ["heroCarousel", L.secCarousel], ["wisdom", L.secWisdom], ["quickIcons", L.secIcons],
-      ["pillars", L.secPillars], ["news", L.secNews], ["greetings", L.secGreetings]
+      ["pillars", L.secPillars], ["news", L.secNews], ["greetings", L.secGreetings],
+      ["dealsAlert", L.secDealsAlert]
     ];
     const secOn = secDefs.filter(([k]) => vis[k] !== false).length;
 
     // 2. Quick Icons & Services
-    const svcKeys = ["membership", "donate", "bylaws", "mosque", "gallery", "quranReader", "quranSchool", "board", "about", "harstadGuide", "janazah", "zakat", "contact"];
+    const svcKeys = ["membership", "donate", "bylaws", "mosque", "gallery", "quranReader", "quranSchool", "board", "about", "deals", "harstadGuide", "janazah", "zakat", "contact"];
     const svcOn = svcKeys.filter(k => vis.services[k] !== false).length;
 
     // 3. Prayer Elements & Individual Prayers
@@ -5058,12 +5336,13 @@
     const grPlOn = allGr.filter(g => g.visible !== false).length + allPl.filter(p => p.visible !== false).length;
     const grPlTotal = allGr.length + allPl.length;
 
-    // 8. Campaigns, Harstad Tabs, Halal Places
+    // 8. Campaigns, Deals, Harstad Tabs, Halal Places
     const allCamp = (STORE.settings && STORE.settings.donationCampaigns) || [];
+    const allDeals = (STORE.settings && STORE.settings.deals) || [];
     const allHalal = (STORE.settings && STORE.settings.halalPlaces) || [];
     const hgTabDefs = [["services", L.hgTabServ], ["kids", L.hgTabKids], ["halal", L.hgTabHalal], ["transport", L.hgTabTrans]];
-    const toolsOn = allCamp.filter(c => c.active !== false).length + allHalal.filter(h => h.visible !== false).length + hgTabDefs.filter(([k]) => vis.harstadTabs[k] !== false).length;
-    const toolsTotal = allCamp.length + allHalal.length + hgTabDefs.length;
+    const toolsOn = allCamp.filter(c => c.active !== false).length + allDeals.filter(d => d.visible !== false && d.active !== false).length + allHalal.filter(h => h.visible !== false).length + hgTabDefs.filter(([k]) => vis.harstadTabs[k] !== false).length;
+    const toolsTotal = allCamp.length + allDeals.length + allHalal.length + hgTabDefs.length;
 
     // 9. Gallery & Board
     const allPh = (STORE.gallery && STORE.gallery.photos) || [];
@@ -5186,12 +5465,16 @@
           ${hgTabDefs.map(([k, lbl]) => pill(`data-v-hgtab="${k}"`, vis.harstadTabs[k] !== false, escapeHtml(lbl))).join("")}
           ${allHalal.map(h => pill(`data-v-hl="${escapeHtml(h.id)}"`, h.visible !== false, `🥩 ${escapeHtml(h.name)}`)).join("")}
         </div>
+        ${allDeals.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.dealsSub)}</div><div class="vis-check-grid">${allDeals.map(d => pill(`data-v-deal="${escapeHtml(d.id)}"`, d.visible !== false && d.active !== false, `🏷️ ${escapeHtml(d.storeName || "")} — ${escapeHtml(pickLang(d.title, lang))}`)).join("")}</div>` : ""}
       `)}
 
       ${grp("galleryBoard", L.gGalleryBoard, `${gbOn} / ${gbTotal}`, `
         <div class="vis-group-actions">
           <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="galleryBoard" data-val="1">${escapeHtml(L.btnAll)}</button>
           <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="galleryBoard" data-val="0">${escapeHtml(L.btnNone)}</button>
+        </div>
+        <div class="vis-check-grid" style="margin-bottom:6px;">
+          ${pill('data-v-sec="autoGalleryNews"', vis.autoGalleryNews !== false, escapeHtml(L.autoGalNews))}
         </div>
         ${allPh.length ? `<div style="margin-top:8px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.photosSub)}</div><div class="vis-check-grid">${allPh.map(p => pill(`data-v-ph="${escapeHtml(p.id)}"`, p.visible !== false, `🖼️ ${escapeHtml(pickLang(p.caption, lang))}`)).join("")}</div>` : ""}
         ${allVd.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.videosSub)}</div><div class="vis-check-grid">${allVd.map(v => pill(`data-v-vd="${escapeHtml(v.id)}"`, v.visible !== false, `🎬 ${escapeHtml(pickLang(v.title, lang))}`)).join("")}</div>` : ""}
@@ -5224,6 +5507,7 @@
       ((STORE.communitySection && STORE.communitySection.pillars) || []).forEach(p => { p.visible = true; });
       ((STORE.settings && STORE.settings.donationCampaigns) || []).forEach(c => { c.active = true; });
       ((STORE.settings && STORE.settings.halalPlaces) || []).forEach(h => { h.visible = true; });
+      ((STORE.settings && STORE.settings.deals) || []).forEach(d => { d.visible = true; d.active = true; });
       ((STORE.gallery && STORE.gallery.photos) || []).forEach(p => { p.visible = true; });
       ((STORE.gallery && STORE.gallery.videos) || []).forEach(v => { v.visible = true; });
       (STORE.board || []).forEach(b => { b.visible = true; });
@@ -5262,6 +5546,7 @@
           ((STORE.settings && STORE.settings.donationCampaigns) || []).forEach(c => { c.active = on; });
           hgTabDefs.forEach(([k]) => { vis.harstadTabs[k] = on; });
           ((STORE.settings && STORE.settings.halalPlaces) || []).forEach(h => { h.visible = on; });
+          ((STORE.settings && STORE.settings.deals) || []).forEach(d => { d.visible = on; d.active = on; });
         } else if (grpKey === "galleryBoard") {
           ((STORE.gallery && STORE.gallery.photos) || []).forEach(p => { p.visible = on; });
           ((STORE.gallery && STORE.gallery.videos) || []).forEach(v => { v.visible = on; });
@@ -5305,6 +5590,9 @@
           if (it) it.active = on;
         } else if (chk.dataset.vHgtab) {
           vis.harstadTabs[chk.dataset.vHgtab] = on;
+        } else if (chk.dataset.vDeal) {
+          const it = ((STORE.settings && STORE.settings.deals) || []).find(d => d.id === chk.dataset.vDeal);
+          if (it) { it.visible = on; it.active = on; }
         } else if (chk.dataset.vHl) {
           const it = ((STORE.settings && STORE.settings.halalPlaces) || []).find(h => h.id === chk.dataset.vHl);
           if (it) it.visible = on;

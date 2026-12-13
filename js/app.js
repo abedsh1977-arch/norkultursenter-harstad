@@ -92,6 +92,7 @@
     else if (id === "modal-harstad-guide") renderHarstadGuideModal();
     else if (id === "modal-janazah") renderJanazahModal();
     else if (id === "modal-zakat") renderZakatModal();
+    else if (id === "modal-deals") renderDealsModal();
   }
 
   // =========================================================================
@@ -136,14 +137,98 @@
   // 2B. WHATSAPP SHARE & PHONE CALENDAR (.ICS) HELPERS (7 LANGUAGES)
   // =========================================================================
   const WA_ICS_UI = {
-    nb: { waBtn: "Del på WhatsApp", waShort: "WhatsApp", icsBtn: "Legg til i kalender (.ics)", icsAll: "Legg alle i kalender (.ics)", icsShort: "Kalender" },
-    en: { waBtn: "Share on WhatsApp", waShort: "WhatsApp", icsBtn: "Add to Calendar (.ics)", icsAll: "Add All to Calendar (.ics)", icsShort: "Calendar" },
-    ar: { waBtn: "مشاركة على واتساب", waShort: "واتساب", icsBtn: "أضف إلى التقويم (.ics)", icsAll: "أضف الكل للتقويم (.ics)", icsShort: "للتقويم" },
-    ur: { waBtn: "واٹس ایپ پر شیئر کریں", waShort: "واٹس ایپ", icsBtn: "کیلنڈر میں شامل کریں (.ics)", icsAll: "سب کیلنڈر میں شامل کریں (.ics)", icsShort: "کیلنڈر" },
-    so: { waBtn: "La wadaag WhatsApp", waShort: "WhatsApp", icsBtn: "Ku dar Kalandarka (.ics)", icsAll: "Ku dar dhammaan (.ics)", icsShort: "Kalandar" },
-    tr: { waBtn: "WhatsApp'ta Paylaş", waShort: "WhatsApp", icsBtn: "Takvime Ekle (.ics)", icsAll: "Tümünü Takvime Ekle (.ics)", icsShort: "Takvim" },
-    ku: { waBtn: "Li WhatsApp Parve bike", waShort: "WhatsApp", icsBtn: "Li Salnameyê Zêde bike (.ics)", icsAll: "Hemûyan Zêde bike (.ics)", icsShort: "Salname" }
+    nb: { waBtn: "Del på WhatsApp", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", waPdfBusy: "Lager PDF...", waPdfFallback: "PDF-filen ble lastet ned – legg den ved i WhatsApp-meldingen som åpnes.", icsBtn: "Legg til i kalender (.ics)", icsAll: "Legg alle i kalender (.ics)", icsShort: "Kalender" },
+    en: { waBtn: "Share on WhatsApp", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", waPdfBusy: "Building PDF...", waPdfFallback: "PDF downloaded — attach it in the WhatsApp message that opens.", icsBtn: "Add to Calendar (.ics)", icsAll: "Add All to Calendar (.ics)", icsShort: "Calendar" },
+    ar: { waBtn: "مشاركة على واتساب", waShort: "واتساب", waPdf: "مشاركة PDF على واتساب", waPdfBusy: "جارٍ تجهيز PDF...", waPdfFallback: "تم تنزيل ملف PDF بنجاح — يمكنك إرفاقه مباشرة في محادثة واتساب التي ستُفتح الآن.", icsBtn: "أضف إلى التقويم (.ics)", icsAll: "أضف الكل للتقويم (.ics)", icsShort: "للتقويم" },
+    ur: { waBtn: "واٹس ایپ پر شیئر کریں", waShort: "واٹس ایپ", waPdf: "واٹس ایپ (PDF)", waPdfBusy: "PDF بن رہا ہے...", waPdfFallback: "PDF فائل ڈاؤن لوڈ ہو گئی — اب کھلنے والے واٹس ایپ پیغام میں منسلک کریں۔", icsBtn: "کیلنڈر میں شامل کریں (.ics)", icsAll: "سب کیلنڈر میں شامل کریں (.ics)", icsShort: "کیلنڈر" },
+    so: { waBtn: "La wadaag WhatsApp", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", waPdfBusy: "Diyaarinaya PDF...", waPdfFallback: "Faylka PDF waa la soo dejiyay — ku lifaaq fariinta WhatsApp-ka.", icsBtn: "Ku dar Kalandarka (.ics)", icsAll: "Ku dar dhammaan (.ics)", icsShort: "Kalandar" },
+    tr: { waBtn: "WhatsApp'ta Paylaş", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", waPdfBusy: "PDF hazırlanıyor...", waPdfFallback: "PDF indirildi — açılan WhatsApp sohbetine ekleyebilirsiniz.", icsBtn: "Takvime Ekle (.ics)", icsAll: "Tümünü Takvime Ekle (.ics)", icsShort: "Takvim" },
+    ku: { waBtn: "Li WhatsApp Parve bike", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", waPdfBusy: "PDF tê amadekirin...", waPdfFallback: "Pelê PDF hat daxistin — di peyama WhatsAppê de pêve bike.", icsBtn: "Li Salnameyê Zêde bike (.ics)", icsAll: "Hemûyan Zêde bike (.ics)", icsShort: "Salname" }
   };
+
+  const DEALS_UI = {
+    nb: {
+      iconLabel: "Tilbud i Harstad",
+      alertLabel: "Nye tilbud & rabatter i Harstad",
+      modalTitle: "Tilbud & rabatter i Harstad",
+      intro: "Aktive tilbud og rabatter i butikker i Harstad (oppdateres av styret).",
+      empty: "Ingen aktive tilbud akkurat nå.",
+      mapBtn: "📍 Google Maps ↗",
+      linkBtn: "🔗 Åpne tilbud ↗",
+      endsIn: (d) => d <= 0 ? "⏳ Siste dag i dag!" : (d === 1 ? "⏳ Slutter i morgen" : `⏳ Slutter om ${d} dager`)
+    },
+    en: {
+      iconLabel: "Harstad Deals",
+      alertLabel: "New deals & discounts in Harstad",
+      modalTitle: "Harstad Deals & Discounts",
+      intro: "Active store deals and discounts in Harstad.",
+      empty: "No active deals right now.",
+      mapBtn: "📍 Google Maps ↗",
+      linkBtn: "🔗 Open Deal ↗",
+      endsIn: (d) => d <= 0 ? "⏳ Last day today!" : (d === 1 ? "⏳ Ends tomorrow" : `⏳ Ends in ${d} days`)
+    },
+    ar: {
+      iconLabel: "عروض هارستاد",
+      alertLabel: "عروض وتخفيضات جديدة في هارستاد",
+      modalTitle: "عروض وتخفيضات متاجر هارستاد",
+      intro: "العروض والتخفيضات الفعّالة في المحال التجارية بمدينة هارستاد.",
+      empty: "لا توجد عروض فعّالة حالياً.",
+      mapBtn: "📍 الموقع على الخريطة ↗",
+      linkBtn: "🔗 رابط العرض ↗",
+      endsIn: (d) => d <= 0 ? "⏳ اليوم الأخير للعرض!" : (d === 1 ? "⏳ ينتهي غداً" : (d === 2 ? "⏳ ينتهي خلال يومين" : (d <= 10 ? `⏳ ينتهي خلال ${d} أيام` : `⏳ ينتهي خلال ${d} يوماً`)))
+    },
+    ur: {
+      iconLabel: "ہارسٹاڈ آفرز",
+      alertLabel: "ہارسٹاڈ میں نئی رعایتیں اور آفرز",
+      modalTitle: "ہارسٹاڈ دکانوں کی آفرز اور رعایت",
+      intro: "ہارسٹاڈ کی دکانوں میں موجودہ فعال رعایتیں۔",
+      empty: "اس وقت کوئی فعال آفر موجود نہیں ہے۔",
+      mapBtn: "📍 گوگل میپس ↗",
+      linkBtn: "🔗 آفر کھولیں ↗",
+      endsIn: (d) => d <= 0 ? "⏳ آج آخری دن!" : (d === 1 ? "⏳ کل ختم ہو رہی ہے" : `⏳ ${d} دن باقی`)
+    },
+    so: {
+      iconLabel: "Qiimo-dhimis",
+      alertLabel: "Qiimo-dhimis cusub oo ka jira Harstad",
+      modalTitle: "Qiimo-dhimista Dukaamada Harstad",
+      intro: "Qiimo-dhimiska hadda ka jira dukaamada magaalada Harstad.",
+      empty: "Ma jiraan qiimo-dhimis hadda shaqaynaya.",
+      mapBtn: "📍 Google Maps ↗",
+      linkBtn: "🔗 Fur ↗",
+      endsIn: (d) => d <= 0 ? "⏳ Maalinta ugu dambaysa!" : (d === 1 ? "⏳ Berri ayay dhammaanaysaa" : `⏳ ${d} maalmood ayaa haray`)
+    },
+    tr: {
+      iconLabel: "Harstad Fırsatları",
+      alertLabel: "Harstad'da yeni indirim ve fırsatlar",
+      modalTitle: "Harstad Mağaza İndirimleri & Fırsatlar",
+      intro: "Harstad'daki mağazalarda geçerli güncel indirimler.",
+      empty: "Şu anda aktif bir indirim bulunmuyor.",
+      mapBtn: "📍 Google Maps ↗",
+      linkBtn: "🔗 Fırsatı Aç ↗",
+      endsIn: (d) => d <= 0 ? "⏳ Bugün son gün!" : (d === 1 ? "⏳ Yarın sona eriyor" : `⏳ ${d} gün kaldı`)
+    },
+    ku: {
+      iconLabel: "Daxistinên Harstad",
+      alertLabel: "Daxistin û pêşniyarên nû li Harstad",
+      modalTitle: "Daxistinên Firoşgehên Harstad",
+      intro: "Daxistinên çalak ên firoşgehên li Harstadê.",
+      empty: "Niha daxistineke çalak tune ye.",
+      mapBtn: "📍 Google Maps ↗",
+      linkBtn: "🔗 Pêşniyarê Veke ↗",
+      endsIn: (d) => d <= 0 ? "⏳ Îro roja dawî ye!" : (d === 1 ? "⏳ Sibê diqede" : `⏳ ${d} roj man`)
+    }
+  };
+
+  let highlightedDealId = "";
+
+  function getSiteOriginUrl() {
+    try {
+      if (window.location && /^https?:/i.test(window.location.protocol) && !/localhost|127\.0\.0\.1/i.test(window.location.hostname)) {
+        return window.location.origin + window.location.pathname.replace(/[^/]*$/, "");
+      }
+    } catch {}
+    return "https://norkultursenter.no/";
+  }
 
   function getWaIcsUi() {
     return WA_ICS_UI[currentLang] || WA_ICS_UI.nb;
@@ -151,11 +236,122 @@
 
   function updateWaIcsLabels() {
     const ui = getWaIcsUi();
+    const dui = DEALS_UI[currentLang] || DEALS_UI.nb;
     const setT = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
     setT("lbl-wa-prayers", ui.waShort);
     setT("lbl-wa-article", ui.waShort);
+    setT("lbl-wa-holidays", ui.waShort);
+    setT("lbl-wa-monthly-pdf", ui.waPdf);
     setT("lbl-ics-article", ui.icsShort);
     setT("lbl-ics-hol-all", ui.icsAll);
+    setT("qi-deals-label", dui.iconLabel);
+    setT("dd-deals-label", dui.modalTitle);
+    setT("ft-deals-label", "🏷️ " + dui.iconLabel);
+    setT("deals-modal-title", dui.modalTitle);
+  }
+
+  function getActiveDeals() {
+    const store = S.get();
+    const today = getTodayHarstadISO();
+    return ((store.settings && store.settings.deals) || []).filter(d => {
+      if (!d || d.active === false || d.visible === false) return false;
+      if (d.startDate && today < d.startDate) return false;
+      if (d.endDate && today > d.endDate) return false;
+      return true;
+    });
+  }
+
+  function getDealsFingerprint(deals) {
+    return deals.map(d => `${d.id}:${d.updatedAt || ""}:${d.startDate || ""}:${d.endDate || ""}:${d.badge || ""}:${d.storeName || ""}`).join("|");
+  }
+
+  function renderDealsAlertPill() {
+    const row = document.getElementById("section-deals-alert");
+    const txtEl = document.getElementById("deals-alert-text");
+    const cntEl = document.getElementById("deals-alert-count");
+    if (!row) return;
+    const vis = (S.get().visibility) || {};
+    if (vis.dealsAlert === false) {
+      row.style.display = "none";
+      return;
+    }
+    const deals = getActiveDeals();
+    if (!deals.length) {
+      row.style.display = "none";
+      return;
+    }
+    const fp = getDealsFingerprint(deals);
+    const seenFp = localStorage.getItem("nks_seen_deals_fp") || "";
+    if (seenFp === fp) {
+      row.style.display = "none";
+      return;
+    }
+    const ui = DEALS_UI[currentLang] || DEALS_UI.nb;
+    const storeNames = [...new Set(deals.map(d => d.storeName).filter(Boolean))].slice(0, 2).join(" • ");
+    if (txtEl) txtEl.textContent = storeNames ? `${ui.alertLabel} — ${storeNames}` : ui.alertLabel;
+    if (cntEl) cntEl.textContent = String(deals.length);
+    row.style.display = "flex";
+  }
+
+  function renderDealsModal() {
+    const body = document.getElementById("deals-modal-body");
+    if (!body) return;
+    const ui = DEALS_UI[currentLang] || DEALS_UI.nb;
+    const deals = getActiveDeals();
+    if (deals.length) {
+      try { localStorage.setItem("nks_seen_deals_fp", getDealsFingerprint(deals)); } catch {}
+      renderDealsAlertPill();
+    }
+    const today = getTodayHarstadISO();
+    const origin = getSiteOriginUrl();
+    const cards = deals.map(d => {
+      const title = U.pickLang(d.title, currentLang);
+      const desc = U.pickLang(d.desc, currentLang);
+      const daysLeft = d.endDate ? diffIsoDays(today, d.endDate) : 99;
+      const mapHref = d.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((d.storeName || "") + " " + (d.address || "Harstad"))}`;
+      const directUrl = `${origin}?open=deals&id=${encodeURIComponent(d.id)}`;
+      const waText = [
+        `🏷️ *${title}*`,
+        d.storeName ? `🏪 ${d.storeName}${d.address ? " – " + d.address : ""}` : "",
+        d.badge ? `🔥 ${d.badge}` : "",
+        desc || "",
+        d.endDate ? `📅 ${d.startDate ? d.startDate + " → " : ""}${d.endDate}` : "",
+        `🔗 ${directUrl}`,
+        `🌐 ${origin}`
+      ].filter(Boolean).join("\n");
+      const isHl = highlightedDealId && highlightedDealId === d.id;
+      return `
+        <article class="deal-card ${isHl ? "is-highlighted" : ""}" data-deal-card-id="${U.escapeHtml(d.id)}">
+          <div>
+            <div class="deal-card-top">
+              <div>
+                <h4 style="margin:0;color:var(--andalus-deep);">${U.escapeHtml(title)}</h4>
+                <div style="font-size:0.82rem;font-weight:700;color:var(--andalus-royal);margin-top:3px;">🏪 ${U.escapeHtml(d.storeName || "")}${d.address ? ` • ${U.escapeHtml(d.address)}` : ""}</div>
+              </div>
+              ${d.badge ? `<span class="deal-badge">${U.escapeHtml(d.badge)}</span>` : ""}
+            </div>
+            <p style="margin:8px 0 0;font-size:0.86rem;color:var(--ink-muted);line-height:1.6;">${U.escapeHtml(desc)}</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px dashed var(--border);">
+            <span class="deal-meta-dates">${d.endDate ? U.escapeHtml(ui.endsIn(daysLeft)) : ""}</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="${U.escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(ui.mapBtn)}</a>
+              ${d.url ? `<a href="${U.escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.linkBtn)}</a>` : ""}
+              <button type="button" class="btn btn-sm btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}">💬 ${U.escapeHtml(getWaIcsUi().waShort)}</button>
+            </div>
+          </div>
+        </article>`;
+    }).join("");
+
+    body.innerHTML = `
+      <p class="alert-box alert-info" style="font-size:0.86rem;">${U.escapeHtml(ui.intro)}</p>
+      ${deals.length ? `<div class="hg-grid">${cards}</div>` : `<div class="alert-box alert-warn">${U.escapeHtml(ui.empty)}</div>`}
+    `;
+    if (highlightedDealId) {
+      const targetEl = body.querySelector(`[data-deal-card-id="${highlightedDealId.replace(/"/g, "")}"]`);
+      if (targetEl) setTimeout(() => targetEl.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+      highlightedDealId = "";
+    }
   }
 
   function openWhatsAppShare(text) {
@@ -230,6 +426,7 @@
     const hijriStr = formatHijriDate(p.now, currentLang);
     const jumuahTime = (S.get().settings && S.get().settings.jumuahTime) || "12:30";
     const isFri = new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay() === 5;
+    const origin = getSiteOriginUrl();
     const lines = [
       `🕌 *${U.tMain("prayerTitle")}*`,
       `📅 ${gregStr}`,
@@ -243,7 +440,12 @@
       `• ${U.tMain("isha")}: *${t.isha}*`
     ];
     if (isFri) lines.push(`• ${U.tMain("jumuah")}: *${jumuahTime}*`);
-    lines.push("", `📍 ${U.tMain("brandName")} – Strandgata 19, Harstad`, "🌐 https://norkultursenter.no");
+    lines.push(
+      "",
+      `📍 ${U.tMain("brandName")} – Strandgata 19, Harstad`,
+      `🔗 ${origin}?open=prayers`,
+      `🌐 ${origin}`
+    );
     openWhatsAppShare(lines.join("\n"));
   }
 
@@ -253,12 +455,15 @@
     const title = U.pickLang(item.title, currentLang);
     const excerpt = U.pickLang(item.excerpt, currentLang);
     const cat = getCategoryLabel(item.category);
+    const origin = getSiteOriginUrl();
+    const directUrl = `${origin}?open=news&id=${encodeURIComponent(item.id)}`;
     const lines = [
       `📰 *${title}*`,
       `🏷️ ${cat} | 📅 ${item.date || ""}`,
       excerpt ? `\n${excerpt}` : "",
       `\n🏛️ ${U.tMain("brandName")} – Harstad`,
-      "🌐 https://norkultursenter.no"
+      `🔗 ${directUrl}`,
+      `🌐 ${origin}`
     ].filter(Boolean);
     openWhatsAppShare(lines.join("\n"));
   }
@@ -268,11 +473,12 @@
     if (!item) return;
     const title = U.pickLang(item.title, currentLang);
     const excerpt = U.pickLang(item.excerpt, currentLang);
+    const origin = getSiteOriginUrl();
     downloadIcsFile(`NKS-${item.date || "event"}.ics`, [{
       uid: `news-${item.id}`,
       iso: item.date || getTodayHarstadISO(),
       title: `${title} — ${U.tMain("brandName")}`,
-      desc: `${excerpt}\nhttps://norkultursenter.no`
+      desc: `${excerpt}\n${origin}?open=news&id=${encodeURIComponent(item.id)}\n${origin}`
     }]);
   }
 
@@ -283,15 +489,327 @@
     const badge = item.type === "condolence" ? ui.badgeCo : ui.badgeGr;
     const title = resolveGreetingField(item, "title");
     const msg = resolveGreetingField(item, "message");
+    const origin = getSiteOriginUrl();
+    const directUrl = `${origin}greetings.html?id=${encodeURIComponent(item.id)}`;
     const lines = [
       badge,
       `*${title}*`,
       msg,
       `📅 ${item.date || ""}`,
       `🏛️ ${U.tMain("brandName")} – Harstad`,
-      "🌐 https://norkultursenter.no/greetings.html"
+      `🔗 ${directUrl}`,
+      `🌐 ${origin}`
     ].filter(Boolean);
     openWhatsAppShare(lines.join("\n"));
+  }
+
+  function shareSingleHolidayWhatsApp(iso, title) {
+    const origin = getSiteOriginUrl();
+    const [yy, mm, dd] = String(iso || "").split("-");
+    const dateDisp = (dd && mm && yy) ? `${dd}.${mm}.${yy}` : iso;
+    const dayName = iso ? formatHolidayWeekday(iso, currentLang) : "";
+    const lines = [
+      `🗓️ *${title}*`,
+      `📅 ${dayName ? dayName + " – " : ""}${dateDisp}`,
+      `🏛️ ${U.tMain("brandName")} – Harstad`,
+      `🔗 ${origin}?open=holidays`,
+      `🌐 ${origin}`
+    ].filter(Boolean);
+    openWhatsAppShare(lines.join("\n"));
+  }
+
+  function shareHolidaysListWhatsApp() {
+    const list = window._nksLastHolidaysList || [];
+    const ui = HOLIDAYS_UI[currentLang] || HOLIDAYS_UI.nb;
+    const origin = getSiteOriginUrl();
+    const todayIso = getTodayHarstadISO();
+    const upcoming = list.filter(h => h.iso >= todayIso).slice(0, 8);
+    const chosen = upcoming.length ? upcoming : list.slice(0, 8);
+    const lines = [
+      `*${ui.modalTitle}*`,
+      "",
+      ...chosen.map(h => {
+        const [yy, mm, dd] = String(h.iso || "").split("-");
+        return `• ${dd}.${mm}.${yy} — ${h.title}`;
+      }),
+      "",
+      `🏛️ ${U.tMain("brandName")} – Harstad`,
+      `🔗 ${origin}?open=holidays`,
+      `🌐 ${origin}`
+    ];
+    openWhatsAppShare(lines.join("\n"));
+  }
+
+  // Pure-browser A4 Single-Page JPEG-in-PDF builder (100% offline, full Arabic/Urdu/Norwegian font rendering via Canvas)
+  function wrapJpegBytesAsA4PdfBlob(jpegUint8, imgWidth, imgHeight) {
+    const enc = new TextEncoder();
+    const chunks = [];
+    const offsets = [0];
+    let pos = 0;
+    const pushStr = (s) => {
+      const b = enc.encode(s);
+      chunks.push(b);
+      pos += b.length;
+    };
+    const pushBytes = (u8) => {
+      chunks.push(u8);
+      pos += u8.length;
+    };
+
+    pushStr("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+    // 1: Catalog
+    offsets.push(pos);
+    pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+    // 2: Pages
+    offsets.push(pos);
+    pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+    // 3: Page (A4 Portrait: 595.28 x 841.89 pt)
+    offsets.push(pos);
+    pushStr("3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n");
+    // 4: Image XObject (DCTDecode = JPEG)
+    offsets.push(pos);
+    pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgWidth} /Height ${imgHeight} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegUint8.length} >>\nstream\n`);
+    pushBytes(jpegUint8);
+    pushStr("\nendstream\nendobj\n");
+    // 5: Content stream drawing image to fill A4 cleanly
+    const content = "q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n";
+    offsets.push(pos);
+    pushStr(`5 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
+
+    const xrefPos = pos;
+    pushStr(`xref\n0 ${offsets.length}\n`);
+    pushStr("0000000000 65535 f \n");
+    for (let i = 1; i < offsets.length; i++) {
+      pushStr(String(offsets[i]).padStart(10, "0") + " 00000 n \n");
+    }
+    pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+    return new Blob(chunks, { type: "application/pdf" });
+  }
+
+  async function buildMonthlyPrayerA4PdfBlob(year, month) {
+    const W = 1240;
+    const H = 1754;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    const isRtl = currentLang === "ar" || currentLang === "ur";
+    const fontFamily = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
+
+    if (document.fonts && document.fonts.ready) {
+      try { await document.fonts.ready; } catch {}
+    }
+
+    // White A4 background
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle outer frame
+    ctx.strokeStyle = "#d9c89e";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(36, 36, W - 72, H - 72);
+
+    // Header banner (Royal Andalusian Navy)
+    ctx.fillStyle = "#0b2239";
+    ctx.fillRect(46, 46, W - 92, 138);
+    ctx.fillStyle = "#c99738";
+    ctx.fillRect(46, 180, W - 92, 5);
+
+    // Try loading logo cleanly
+    const loadImg = (src) => new Promise((resolve) => {
+      const im = new Image();
+      im.crossOrigin = "anonymous";
+      im.onload = () => resolve(im);
+      im.onerror = () => resolve(null);
+      im.src = src;
+    });
+    const logoIm = await loadImg("images/logo.png");
+    if (logoIm) {
+      const lx = isRtl ? W - 166 : 68;
+      ctx.save();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(lx - 4, 64, 102, 102);
+      ctx.drawImage(logoIm, lx, 68, 94, 94);
+      ctx.restore();
+    }
+
+    const mpLocaleMap = { nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", so: "so-SO", tr: "tr-TR", ku: "ku" };
+    const monthTitle = new Intl.DateTimeFormat(mpLocaleMap[currentLang] || "nb-NO", { month: "long", year: "numeric" }).format(new Date(year, month - 1, 1));
+    const hijriTitle = formatHijriDate(new Date(year, month - 1, 15), currentLang);
+    const jumuahTime = (S.get().settings && S.get().settings.jumuahTime) || "12:30";
+
+    ctx.direction = isRtl ? "rtl" : "ltr";
+    ctx.textAlign = isRtl ? "right" : "left";
+    const textAnchorX = isRtl ? W - 190 : 190;
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `800 32px ${fontFamily}`;
+    ctx.fillText(`${U.tMain("prayerTitle")} — ${monthTitle}`, textAnchorX, 102);
+
+    ctx.fillStyle = "#f6dc9b";
+    ctx.font = `700 22px ${fontFamily}`;
+    ctx.fillText(`${hijriTitle}  •  ${U.tMain("jumuah")}: ${jumuahTime}`, textAnchorX, 138);
+
+    ctx.fillStyle = "rgba(255,255,255,0.86)";
+    ctx.font = `600 18px ${fontFamily}`;
+    ctx.fillText(`${U.tMain("footerAddress")}  •  norkultursenter.no`, textAnchorX, 168);
+
+    // Table geometry
+    const tableX = 56;
+    const tableW = W - 112;
+    const startY = 206;
+    const daysInMonth = new Date(year, month, 0).getDate();
+    const headerH = 48;
+    const availH = H - startY - 86;
+    const rowH = Math.min(46, Math.floor((availH - headerH) / daysInMonth));
+
+    // Columns (7 columns: Date/Holiday + 6 times)
+    const colWidths = [350, 128, 128, 130, 128, 130, 134];
+    const colTitles = [
+      "#",
+      U.tMain("fajr"),
+      U.tMain("sunriseLabel"),
+      U.tMain("dhuhr"),
+      U.tMain("asr"),
+      U.tMain("maghrib"),
+      U.tMain("isha")
+    ];
+    const colOrder = isRtl ? [6, 5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5, 6];
+    const colX = [];
+    let cx = tableX;
+    colOrder.forEach((ci) => {
+      colX[ci] = { x: cx, w: colWidths[ci] };
+      cx += colWidths[ci];
+    });
+
+    // Header row
+    ctx.fillStyle = "#163a5f";
+    ctx.fillRect(tableX, startY, tableW, headerH);
+    ctx.fillStyle = "#f6dc9b";
+    ctx.font = `800 21px ${fontFamily}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    colTitles.forEach((lbl, ci) => {
+      ctx.fillText(lbl, colX[ci].x + colX[ci].w / 2, startY + headerH / 2);
+    });
+
+    // Data rows
+    for (let d = 1; d <= daysInMonth; d++) {
+      const ry = startY + headerH + (d - 1) * rowH;
+      const t = window.TawkitEngine.computeDay(year, month, d);
+      const dt = new Date(year, month - 1, d);
+      const isFri = dt.getDay() === 5;
+      const iso = `${year}-${String(month).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      const dayHols = getHolidaysOnIso(iso);
+
+      if (dayHols.length) {
+        ctx.fillStyle = dayHols.some(h => h.kind === "eid" || h.kind === "islamic")
+          ? "#ecfdf5"
+          : (dayHols.some(h => h.kind === "norway") ? "#fef2f2" : "#f0f9ff");
+      } else if (isFri) {
+        ctx.fillStyle = "#fdf6e7";
+      } else {
+        ctx.fillStyle = (d % 2 === 0) ? "#f8fafc" : "#ffffff";
+      }
+      ctx.fillRect(tableX, ry, tableW, rowH);
+
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(tableX, ry, tableW, rowH);
+
+      const dateText = `${String(d).padStart(2, "0")}.${String(month).padStart(2, "0")}`;
+      const holSuffix = dayHols.length ? ` • ${U.pickLang(dayHols[0].names, currentLang)}` : "";
+      const dateFull = (dateText + holSuffix).slice(0, 34);
+      const vals = [dateFull, t.fajr, t.sunrise, t.dhuhr, t.asr, t.maghrib, t.isha];
+
+      vals.forEach((val, ci) => {
+        ctx.fillStyle = (ci === 0 && dayHols.length) ? "#991b1b" : "#0b2239";
+        ctx.font = `${(isFri || dayHols.length) ? "800" : "600"} ${ci === 0 ? 18 : 20}px ${fontFamily}`;
+        if (ci === 0) {
+          ctx.textAlign = isRtl ? "right" : "left";
+          const padX = isRtl ? colX[ci].x + colX[ci].w - 12 : colX[ci].x + 12;
+          ctx.fillText(val, padX, ry + rowH / 2);
+        } else {
+          ctx.textAlign = "center";
+          ctx.fillText(val, colX[ci].x + colX[ci].w / 2, ry + rowH / 2);
+        }
+      });
+    }
+
+    // Footer
+    ctx.direction = isRtl ? "rtl" : "ltr";
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#475569";
+    ctx.font = `700 17px ${fontFamily}`;
+    ctx.fillText(`${U.tMain("footerOrgName")}  •  ${U.tMain("sourceTawkit")}  •  https://norkultursenter.no`, W / 2, H - 54);
+
+    const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.9);
+    const b64 = jpegDataUrl.split(",")[1];
+    const binStr = atob(b64);
+    const bytes = new Uint8Array(binStr.length);
+    for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+    return wrapJpegBytesAsA4PdfBlob(bytes, W, H);
+  }
+
+  async function shareMonthlyPlanPdfWhatsApp() {
+    const picker = document.getElementById("monthly-plan-picker");
+    const btnLbl = document.getElementById("lbl-wa-monthly-pdf");
+    if (!picker || !window.TawkitEngine) return;
+    if (!picker.value) {
+      const p = getHarstadNowParts();
+      picker.value = `${p.year}-${String(p.month).padStart(2, "0")}`;
+    }
+    const [yStr, mStr] = picker.value.split("-");
+    const year = parseInt(yStr, 10);
+    const month = parseInt(mStr, 10);
+    const ui = getWaIcsUi();
+    if (btnLbl) btnLbl.textContent = ui.waPdfBusy;
+
+    try {
+      const pdfBlob = await buildMonthlyPrayerA4PdfBlob(year, month);
+      const fileName = `NKS-Harstad-PrayerTimes-${year}-${String(month).padStart(2, "0")}.pdf`;
+      const origin = getSiteOriginUrl();
+      const directUrl = `${origin}?open=monthly-plan&month=${year}-${String(month).padStart(2, "0")}`;
+      const mpLocaleMap = { nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", so: "so-SO", tr: "tr-TR", ku: "ku" };
+      const monthTitle = new Intl.DateTimeFormat(mpLocaleMap[currentLang] || "nb-NO", { month: "long", year: "numeric" }).format(new Date(year, month - 1, 1));
+      const shareMsg = [
+        `🕌 *${U.tMain("prayerTitle")} — ${monthTitle}*`,
+        `📍 ${U.tMain("brandName")} – Strandgata 19, Harstad`,
+        `🔗 ${directUrl}`,
+        `🌐 ${origin}`
+      ].join("\n");
+
+      let sharedNative = false;
+      try {
+        if (typeof File !== "undefined" && navigator.share && navigator.canShare) {
+          const pdfFile = new File([pdfBlob], fileName, { type: "application/pdf" });
+          if (navigator.canShare({ files: [pdfFile] })) {
+            await navigator.share({ files: [pdfFile], title: `${U.tMain("prayerTitle")} — ${monthTitle}`, text: shareMsg });
+            sharedNative = true;
+          }
+        }
+      } catch (e) {
+        if (e && e.name === "AbortError") {
+          sharedNative = true;
+        }
+      }
+
+      if (!sharedNative) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(pdfBlob);
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(a.href), 2500);
+        if (typeof window.NKS_TOAST === "function") {
+          window.NKS_TOAST(ui.waPdfFallback, "info", 5500);
+        }
+        openWhatsAppShare(shareMsg);
+      }
+    } finally {
+      if (btnLbl) btnLbl.textContent = ui.waPdf;
+    }
   }
 
   function applySectionVisibility() {
@@ -356,7 +874,7 @@
     if (qiSec && qiGrid) {
       const visQiCnt = Array.from(qiGrid.querySelectorAll(".quick-icon-btn")).filter(b => b.style.display !== "none").length;
       qiSec.style.display = (vis.quickIcons !== false && visQiCnt > 0) ? "" : "none";
-      const cols = visQiCnt >= 9 ? 5 : (visQiCnt === 8 ? 4 : (visQiCnt > 0 ? visQiCnt : 5));
+      const cols = visQiCnt >= 11 ? 6 : (visQiCnt >= 9 ? 5 : (visQiCnt === 8 ? 4 : (visQiCnt > 0 ? visQiCnt : 5)));
       qiGrid.style.setProperty("--qi-cols", String(cols));
     }
 
@@ -557,6 +1075,7 @@
             try { S.save(true); } catch {}
           }
           renderGreetingsSection();
+    renderDealsAlertPill();
           renderHomeNews();
           if (document.getElementById("modal-greetings") && document.getElementById("modal-greetings").classList.contains("open")) {
             renderGreetingsModal();
@@ -714,7 +1233,10 @@
     }
 
     const sec = (store.settings && Number(store.settings.tickerSpeedSec)) || 72;
+    const totalChars = entries.reduce((acc, e) => acc + String((e && e.text) || "").length, 0);
+    const mobileFactor = totalChars > 260 ? 0.62 : (totalChars > 140 ? 0.70 : 0.78);
     track.style.setProperty("--ticker-duration", `${Math.max(25, sec)}s`);
+    track.style.setProperty("--nks-ticker-mobile-factor", String(mobileFactor));
     const unit = entries.map(e =>
       `<span class="ticker-item${e.important ? " ticker-item-important" : ""}">${U.escapeHtml(e.text)}</span>`
     ).join(`<span class="ticker-sep">✦</span>`);
@@ -1618,7 +2140,7 @@
           <td style="white-space:nowrap;">${U.escapeHtml(formatHolidayWeekday(h.iso, currentLang))}</td>
           <td style="white-space:normal;min-width:210px;"><strong>${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}</strong></td>
           <td>${tagHtml}</td>
-          <td style="white-space:nowrap;">${statusTxt} <button type="button" class="btn btn-sm btn-ics-cal" style="padding:2px 6px;font-size:0.72rem;margin-inline-start:4px;" data-ics-hol-iso="${h.iso}" data-ics-hol-title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}" title="${U.escapeHtml(getWaIcsUi().icsBtn)}">📅</button></td>
+          <td style="white-space:nowrap;">${statusTxt} <button type="button" class="btn btn-sm btn-wa-share" style="padding:2px 6px;font-size:0.72rem;margin-inline-start:4px;" data-wa-hol-iso="${h.iso}" data-wa-hol-title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}" title="${U.escapeHtml(getWaIcsUi().waBtn)}">💬</button><button type="button" class="btn btn-sm btn-ics-cal" style="padding:2px 6px;font-size:0.72rem;margin-inline-start:4px;" data-ics-hol-iso="${h.iso}" data-ics-hol-title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}" title="${U.escapeHtml(getWaIcsUi().icsBtn)}">📅</button></td>
         </tr>`);
     });
 
@@ -4847,6 +5369,7 @@
       ["modal-news-archive", "navNews", visSm.news !== false],
       ["modal-monthly-plan", "monthlyPlanBtn", visSm.prayerMonthlyBtn !== false],
       ["modal-holidays", "__holidays__", visSm.prayerHolidayBar !== false],
+      ["modal-deals", "__deals__", svSm.deals !== false],
       ["modal-harstad-guide", "__harstadGuide__", svSm.harstadGuide !== false],
       ["modal-janazah", "__janazah__", svSm.janazah !== false],
       ["modal-zakat", "__zakat__", svSm.zakat !== false],
@@ -4857,7 +5380,7 @@
       <div class="board-grid">
         ${links.map(([mid, key]) => `
           <button type="button" class="btn btn-outline" style="justify-content:flex-start;" data-modal="${mid}">
-            🔗 ${U.escapeHtml(key === "__quranBook__" ? getQuranUi().iconLabel : (key === "__holidays__" ? ((HOLIDAYS_UI[currentLang] || HOLIDAYS_UI.nb).modalTitle) : (key === "__harstadGuide__" ? ("🧭 " + (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).guide) : (key === "__janazah__" ? ("🕊️ " + (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah) : (key === "__zakat__" ? ("⚖️ " + (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).zakat) : U.tMain(key))))))}
+            🔗 ${U.escapeHtml(key === "__quranBook__" ? getQuranUi().iconLabel : (key === "__holidays__" ? ((HOLIDAYS_UI[currentLang] || HOLIDAYS_UI.nb).modalTitle) : (key === "__deals__" ? ("🏷️ " + (DEALS_UI[currentLang] || DEALS_UI.nb).modalTitle) : (key === "__harstadGuide__" ? ("🧭 " + (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).guide) : (key === "__janazah__" ? ("🕊️ " + (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah) : (key === "__zakat__" ? ("⚖️ " + (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).zakat) : U.tMain(key)))))))}
           </button>
         `).join("")}
       </div>`;
@@ -5339,6 +5862,12 @@
       if (list.length) downloadIcsFile("NKS-Harstad-Holidays.ics", list);
     });
 
+    const waHolBtn = document.getElementById("btn-wa-holidays");
+    if (waHolBtn) waHolBtn.addEventListener("click", shareHolidaysListWhatsApp);
+
+    const waMpPdfBtn = document.getElementById("btn-wa-monthly-pdf");
+    if (waMpPdfBtn) waMpPdfBtn.addEventListener("click", shareMonthlyPlanPdfWhatsApp);
+
     const archSearch = document.getElementById("archive-search-input");
     if (archSearch) archSearch.addEventListener("input", (e) => {
       archiveQuery = e.target.value;
@@ -5432,6 +5961,26 @@
 
       const waGr = e.target.closest("[data-wa-greeting]");
       if (waGr) { shareGreetingWhatsApp(waGr.dataset.waGreeting); return; }
+
+      const waTxt = e.target.closest("[data-wa-text]");
+      if (waTxt) { openWhatsAppShare(waTxt.dataset.waText); return; }
+
+      const waHolRow = e.target.closest("[data-wa-hol-iso]");
+      if (waHolRow) { shareSingleHolidayWhatsApp(waHolRow.dataset.waHolIso, waHolRow.dataset.waHolTitle || ""); return; }
+
+      if (e.target.closest("#btn-dismiss-deals-alert")) {
+        e.stopPropagation();
+        const deals = getActiveDeals();
+        if (deals.length) {
+          try { localStorage.setItem("nks_seen_deals_fp", getDealsFingerprint(deals)); } catch {}
+        }
+        renderDealsAlertPill();
+        return;
+      }
+      if (e.target.closest("#btn-open-deals-alert")) {
+        openModal("modal-deals");
+        return;
+      }
 
       const icsHol = e.target.closest("[data-ics-hol-iso]");
       if (icsHol) {
@@ -5601,6 +6150,34 @@
         fetchExchangeRates();
       }
     });
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const openType = (sp.get("open") || "").toLowerCase();
+      const itemId = sp.get("id") || sp.get("article") || "";
+      const monthParam = sp.get("month") || "";
+      if (openType === "news" || (!openType && sp.get("article"))) {
+        if (itemId) setTimeout(() => openArticleDetail(itemId), 200);
+        else setTimeout(() => openModal("modal-news-archive"), 200);
+      } else if (openType === "greeting") {
+        setTimeout(() => openModal("modal-greetings"), 200);
+      } else if (openType === "holidays") {
+        setTimeout(() => openModal("modal-holidays"), 200);
+      } else if (openType === "deals") {
+        highlightedDealId = itemId || "";
+        setTimeout(() => openModal("modal-deals"), 200);
+      } else if (openType === "monthly-plan") {
+        setTimeout(() => {
+          const pk = document.getElementById("monthly-plan-picker");
+          if (pk && /^\d{4}-\d{2}$/.test(monthParam)) pk.value = monthParam;
+          openModal("modal-monthly-plan");
+        }, 200);
+      } else if (openType === "prayers") {
+        setTimeout(() => {
+          const pc = document.querySelector(".prayer-card");
+          if (pc) pc.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 200);
+      }
+    } catch {}
     setInterval(() => renderClockAndPrayers(false), 1000);
   }
 
