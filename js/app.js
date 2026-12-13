@@ -18,6 +18,8 @@
   const U = window.NKS_UTILS;
   const S = window.NKS_STORE;
   const safeHref = (u, allowPdf) => U.escapeHtml((U && typeof U.sanitizeUrl === "function") ? (U.sanitizeUrl(u, allowPdf) || "#") : String(u || "#"));
+  const safeImg = (u, fb) => U.escapeHtml((U && typeof U.safeMediaUrl === "function") ? U.safeMediaUrl(u, fb || "images/mosque-exterior.jpg") : String(u || fb || "images/mosque-exterior.jpg"));
+  const safeHtml = (h) => (U && typeof U.sanitizeHtml === "function") ? U.sanitizeHtml(h) : U.escapeHtml(String(h || ""));
   const isRtlLangCode = (l) => l === "ar" || l === "ur" || l === "fa" || l === "ps";
 
   let currentLang = U.getLang();
@@ -511,13 +513,13 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=10.68" class="wa-ico-img" alt="" />';
+    return '<img src="images/icon-whatsapp.png?v=10.69" class="wa-ico-img" alt="" />';
   }
   function printIconImgHtml() {
-    return '<img src="images/icon-print.png?v=10.68" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-print.png?v=10.69" class="act-ico-img" alt="" />';
   }
   function calIconImgHtml() {
-    return '<img src="images/icon-calendar.png?v=10.68" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-calendar.png?v=10.69" class="act-ico-img" alt="" />';
   }
 
   function updateWaIcsLabels() {
@@ -1417,7 +1419,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=10.68")) || (await loadImg("images/logo-main.png?v=10.68"));
+    const logoIm = (await loadImg("images/logo-main.png?v=10.69")) || (await loadImg("images/logo-main.png?v=10.69"));
     if (logoIm) {
       const logoSize = 124;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -1766,6 +1768,17 @@
     }
   }
 
+  function pickPillarLangOrDefault(obj, i18nKey) {
+    const raw = (obj && typeof obj === "object" && obj[currentLang]) ? String(obj[currentLang]).trim() : "";
+    const nbVal = (obj && typeof obj === "object" && obj.nb) ? String(obj.nb).trim() : "";
+    const defTxt = U.tMain(i18nKey);
+    const isRtl = isRtlLangCode(currentLang);
+    const badFallback = (currentLang !== "nb") && (!raw || (isRtl && !/[\u0600-\u06FF]/.test(raw)) || (raw === nbVal && defTxt && defTxt !== nbVal));
+    if (!badFallback && raw) return raw;
+    if (defTxt && defTxt !== i18nKey) return defTxt;
+    return U.pickLang(obj, currentLang) || "";
+  }
+
   function renderPillarsSection() {
     const sec = document.getElementById("section-pillars");
     const grid = document.getElementById("home-pillars-grid");
@@ -1781,31 +1794,42 @@
       return;
     }
 
-    if (cs && titleEl) titleEl.textContent = U.pickLang(cs.title, currentLang) || U.tMain("pillarsTitle");
-    if (cs && subEl) subEl.textContent = U.pickLang(cs.subtitle, currentLang) || U.tMain("pillarsSub");
+    if (titleEl) titleEl.textContent = pickPillarLangOrDefault(cs && cs.title, "pillarsTitle");
+    if (subEl) subEl.textContent = pickPillarLangOrDefault(cs && cs.subtitle, "pillarsSub");
 
     const pillars = (cs && Array.isArray(cs.pillars)) ? cs.pillars.filter(p => p.visible !== false) : [];
     if (!pillars.length) {
       sec.style.display = "none";
       return;
     }
+    const pillarKeyMap = {
+      p1: ["pillar1Title", "pillar1Desc", "pillar1Btn"],
+      p2: ["pillar2Title", "pillar2Desc", "pillar2Btn"],
+      p3: ["pillar3Title", "pillar3Desc", "pillar3Btn"]
+    };
     sec.style.display = "";
-    grid.innerHTML = pillars.map(pl => `
+    grid.innerHTML = pillars.map((pl, idx) => {
+      const kSet = pillarKeyMap[pl.id] || pillarKeyMap["p" + (idx + 1)] || ["", "", ""];
+      const pTitle = kSet[0] ? pickPillarLangOrDefault(pl.title, kSet[0]) : U.pickLang(pl.title, currentLang);
+      const pDesc = kSet[1] ? pickPillarLangOrDefault(pl.desc, kSet[1]) : U.pickLang(pl.desc, currentLang);
+      const pBtn = kSet[2] ? pickPillarLangOrDefault(pl.btnLabel, kSet[2]) : U.pickLang(pl.btnLabel, currentLang);
+      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.69" : pl.icon) || "images/icon-about.png?v=10.69";
+      return `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
         <div class="pillar-main-row">
-          <div class="pillar-text-col">
-            <h3>${U.escapeHtml(U.pickLang(pl.title, currentLang))}</h3>
-            <p>${U.escapeHtml(U.pickLang(pl.desc, currentLang))}</p>
+          <div class="pillar-text-col" dir="auto">
+            <h3 dir="auto">${U.escapeHtml(pTitle)}</h3>
+            <p dir="auto">${U.escapeHtml(pDesc)}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${U.escapeHtml((pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.68" : pl.icon) || "images/icon-about.png?v=10.68")}" alt="" />
+            <img src="${safeImg(iconRaw, "images/icon-about.png?v=10.69")}" alt="" loading="lazy" />
           </div>
         </div>
         <div class="pillar-footer-row">
-          <button type="button" class="pillar-btn" data-modal="${U.escapeHtml(pl.modalTarget || "modal-about")}">${U.escapeHtml(U.pickLang(pl.btnLabel, currentLang))}</button>
+          <button type="button" class="pillar-btn" data-modal="${U.escapeHtml(pl.modalTarget || "modal-about")}">${U.escapeHtml(pBtn)}</button>
         </div>
-      </article>
-    `).join("");
+      </article>`;
+    }).join("");
   }
 
 
@@ -2142,10 +2166,30 @@
       enqueueObj(wisdomCurrentItem, "season");
       enqueueObj(wisdomCurrentItem, "ref");
     }
+    // Quran School, Board members, Gallery captions, and News categories
+    if (store.quranSchool) {
+      enqueueObj(store.quranSchool, "schedule");
+      enqueueObj(store.quranSchool, "description");
+      if (store.quranSchool.knight) {
+        enqueueObj(store.quranSchool.knight, "month");
+        enqueueObj(store.quranSchool.knight, "message");
+      }
+      (store.quranSchool.knightArchive || []).slice(0, 4).forEach(a => {
+        enqueueObj(a, "month");
+        enqueueObj(a, "message");
+      });
+    }
+    (store.board || []).slice(0, 8).forEach(m => {
+      enqueueObj(m, "roleBadge");
+      enqueueObj(m, "bio");
+    });
+    ((store.gallery && store.gallery.photos) || []).slice(0, 8).forEach(ph => enqueueObj(ph, "caption"));
+    ((store.gallery && store.gallery.videos) || []).slice(0, 4).forEach(v => enqueueObj(v, "title"));
+    ((store.settings && store.settings.newsCategories) || []).forEach(c => enqueueObj(c, "labels"));
 
     if (!queue.length) return;
     let updated = false;
-    Promise.all(queue.slice(0, 14).map(async (job) => {
+    Promise.all(queue.slice(0, 18).map(async (job) => {
       try {
         const res = await U.translateOneLang(job.srcTxt, job.srcLang, targetLang);
         if (res && res.ok && res.text && res.text.trim()) {
@@ -2165,6 +2209,11 @@
         renderHeroCarousel();
         renderHomeNews();
         if (wisdomCurrentItem) applyWisdomDom(wisdomCurrentItem);
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => {
+          if (m.id === "modal-quran-school") renderQuranSchoolModal();
+          else if (m.id === "modal-board") renderBoardModal();
+          else if (m.id === "modal-gallery") renderGalleryModal();
+        });
       }
     });
   }
@@ -3341,7 +3390,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <img src="images/logo-main.png?v=10.68" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
+            <img src="images/logo-main.png?v=10.69" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
             <div>
               <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle)} (${spanLabel})</h2>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -3802,7 +3851,7 @@
       const imgSrc = item.image || "images/mosque-exterior.jpg";
       return `
       <div class="carousel-slide ${idx === heroSlideIdx ? "active" : ""}" data-slide-idx="${idx}">
-        <img src="${imgSrc}" alt="${U.escapeHtml(U.pickLang(item.title, currentLang))}" />
+        <img src="${safeImg(imgSrc, "images/mosque-exterior.jpg")}" alt="${U.escapeHtml(U.pickLang(item.title, currentLang))}" />
         ${U.watermarkImgHtml(imgSrc, item.cleanWatermark)}
         <div class="carousel-overlay">
           <span class="carousel-cat-pill">${U.escapeHtml(getCategoryLabel(item.category))}</span>
@@ -4066,7 +4115,7 @@
       <div style="margin-top:16px;padding:12px;border:1px solid var(--border);border-radius:10px;background:#f4f8fc;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
         <span>📄 <strong>${U.escapeHtml(item.pdfName || "Attachment.pdf")}</strong></span>
         <div style="display:flex;gap:8px;">
-          <a href="${safeHref(item.pdfUrl, true)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">${U.escapeHtml(U.tMain("downloadPdf"))}</a>
+          <a href="${safeHref(item.pdfUrl, true)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(U.tMain("downloadPdf"))}</a>
           <a href="${safeHref(item.pdfUrl, true)}" download="${U.escapeHtml(item.pdfName || "document.pdf")}" class="btn btn-primary btn-sm">⬇️ PDF</a>
         </div>
       </div>` : "";
@@ -4078,7 +4127,7 @@
           <span>📅 ${U.escapeHtml(item.date)}</span>
         </div>
         <div class="article-inline-img-wrap" style="margin-top:0;">
-          <img src="${item.image || "images/mosque-exterior.jpg"}" class="inline-photo" alt="" />
+          <img src="${safeImg(item.image, "images/mosque-exterior.jpg")}" class="inline-photo" alt="" />
           ${U.watermarkImgHtml(item.image || "images/mosque-exterior.jpg", item.cleanWatermark)}
         </div>
         <div class="article-content-block">${renderArticleBodyWithInlineImages(item)}</div>
@@ -4098,7 +4147,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:14px;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img src="images/logo-main.png?v=10.68" style="width:54px;height:54px;border-radius:8px;" />
+            <img src="images/logo-main.png?v=10.69" style="width:54px;height:54px;border-radius:8px;" />
             <div>
               <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(U.tMain("footerOrgName"))}</div>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -4110,7 +4159,7 @@
           </div>
         </div>
         <h1 style="font-size:16pt;margin:0 0 10px;">${U.escapeHtml(U.pickLang(item.title, currentLang))}</h1>
-        <img src="${item.image || "images/mosque-exterior.jpg"}" style="width:100%;max-height:260px;object-fit:cover;border-radius:8px;margin-bottom:12px;" />
+        <img src="${safeImg(item.image, "images/mosque-exterior.jpg")}" style="width:100%;max-height:260px;object-fit:cover;border-radius:8px;margin-bottom:12px;" />
         <div style="font-size:10.5pt;line-height:1.7;">${renderArticleBodyWithInlineImages(item)}</div>
       </div>`;
     window.print();
@@ -4177,7 +4226,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=10.68" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.69" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -4742,7 +4791,7 @@
 
     body.innerHTML = `
       <div class="knight-banner">
-        <img src="${kn.photo || "images/activity-school.jpg"}" class="knight-photo" alt="${U.escapeHtml(kn.name || "")}" />
+        <img src="${safeImg(kn.photo, "images/activity-school.jpg")}" class="knight-photo" alt="${U.escapeHtml(kn.name || "")}" />
         <div class="knight-info">
           <span class="knight-badge">🏆 ${U.escapeHtml(U.tMain("knightTitle"))} — ${U.escapeHtml(U.pickLang(kn.month, currentLang))}</span>
           <h4 dir="auto">🌟 ${U.escapeHtml(getVerbatimKnightName(kn.name))}</h4>
@@ -5460,7 +5509,7 @@
           <small style="color:#475569;">${U.escapeHtml(mr.planPdfName || "NKS-Mosque-Plan.pdf")}</small>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a href="${safeHref(mr.planPdfUrl, true)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">${U.escapeHtml(ui.pdfOpen)}</a>
+          <a href="${safeHref(mr.planPdfUrl, true)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(ui.pdfOpen)}</a>
           <a href="${safeHref(mr.planPdfUrl, true)}" download="${U.escapeHtml(mr.planPdfName || "NKS-Mosque-Plan.pdf")}" class="btn btn-primary btn-sm">${U.escapeHtml(ui.pdfDl)}</a>
         </div>
       </div>` : "";
@@ -5479,7 +5528,7 @@
     if (mosqueActiveTab === "current") {
       panelHtml = `
         <div class="form-grid-2" style="align-items:center;margin-bottom:16px;">
-          <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${mosqueHtml}</div>
+          <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(mosqueHtml)}</div>
           <div style="background:#f4f8fc;border:1.5px solid var(--gold);border-radius:14px;padding:16px;text-align:center;">
             <h4 style="margin:0 0 8px;color:var(--andalus-deep);">🧭 ${U.escapeHtml(U.tMain("qiblaTitle"))}</h4>
             <svg viewBox="0 0 140 140" width="120" height="120" style="margin:0 auto 8px;display:block;">
@@ -5503,7 +5552,7 @@
           <div class="gallery-card"><div class="gallery-media-wrap"><img src="images/mosque-hall-2.jpg" alt="" /></div></div>
         </div>
         <div style="margin-top:14px;text-align:center;">
-          <a href="https://maps.google.com/?q=Strandgata+19,+9405+Harstad,+Norway" target="_blank" rel="noopener" class="btn btn-primary">📍 Strandgata 19, 9405 Harstad (Google Maps)</a>
+          <a href="https://maps.google.com/?q=Strandgata+19,+9405+Harstad,+Norway" target="_blank" rel="noopener noreferrer" class="btn btn-primary">📍 Strandgata 19, 9405 Harstad (Google Maps)</a>
         </div>
         ${(mqVis.vision !== false || mqVis.plan !== false) ? `
           <div class="mq-callout-strip">
@@ -5517,10 +5566,10 @@
       const intImg = mr.interiorPlanImage ? U.safeMediaUrl(mr.interiorPlanImage) : "";
       const extImg = mr.exteriorPlanImage ? U.safeMediaUrl(mr.exteriorPlanImage) : "";
       const intVisual = intImg
-        ? `<a href="${safeHref(intImg)}" target="_blank" rel="noopener" title="${U.escapeHtml(ui.zoomHint)}"><img src="${U.escapeHtml(intImg)}" alt="${U.escapeHtml(ui.interiorTitle)}" /></a><div class="mq-blueprint-note">${U.escapeHtml(ui.zoomHint)}</div>`
+        ? `<a href="${safeHref(intImg)}" target="_blank" rel="noopener noreferrer" title="${U.escapeHtml(ui.zoomHint)}"><img src="${U.escapeHtml(intImg)}" alt="${U.escapeHtml(ui.interiorTitle)}" /></a><div class="mq-blueprint-note">${U.escapeHtml(ui.zoomHint)}</div>`
         : buildInteriorFloorplanSvg(ui);
       const extVisual = extImg
-        ? `<a href="${safeHref(extImg)}" target="_blank" rel="noopener" title="${U.escapeHtml(ui.zoomHint)}"><img src="${U.escapeHtml(extImg)}" alt="${U.escapeHtml(ui.exteriorTitle)}" /></a><div class="mq-blueprint-note">${U.escapeHtml(ui.zoomHint)}</div>`
+        ? `<a href="${safeHref(extImg)}" target="_blank" rel="noopener noreferrer" title="${U.escapeHtml(ui.zoomHint)}"><img src="${U.escapeHtml(extImg)}" alt="${U.escapeHtml(ui.exteriorTitle)}" /></a><div class="mq-blueprint-note">${U.escapeHtml(ui.zoomHint)}</div>`
         : buildExteriorElevationSvg(ui);
 
       panelHtml = `
@@ -5616,7 +5665,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.68" style="width:54px;height:54px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.69" style="width:54px;height:54px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:14pt;color:#0b2239;">${U.escapeHtml(U.tMain("mosqueModalTitle"))} — ${U.escapeHtml(U.tMain("brandName"))}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -5676,10 +5725,13 @@
     } else {
       const vids = (gal.videos || []).filter(v => v && v.visible !== false && (galleryCat === "all" || v.category === galleryCat));
       gridEl.innerHTML = vids.map(v => {
-        const isMp4 = /\.mp4(\?|$)/i.test(v.url || "");
-        const media = isMp4
-          ? `<video src="${U.escapeHtml(v.url)}" controls></video>`
-          : `<iframe src="${U.escapeHtml(v.url)}" allowfullscreen loading="lazy"></iframe>`;
+        const cleanVid = (U && typeof U.sanitizeVideoEmbedUrl === "function") ? U.sanitizeVideoEmbedUrl(v.url) : "";
+        const isMp4 = /\.mp4(\?|$)/i.test(cleanVid);
+        const media = !cleanVid
+          ? `<div style="padding:20px;text-align:center;color:var(--ink-muted);font-size:0.85rem;">🎬 —</div>`
+          : (isMp4
+              ? `<video src="${U.escapeHtml(cleanVid)}" controls></video>`
+              : `<iframe src="${U.escapeHtml(cleanVid)}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>`);
         return `
           <div class="gallery-card">
             <div class="gallery-media-wrap">${media}</div>
@@ -5774,9 +5826,9 @@
     const contentHtml = resolveAboutPageHtml();
     body.innerHTML = `
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/logo-main.png?v=10.68" alt="Logo" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
+        <img src="images/logo-main.png?v=10.69" alt="Logo" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
       </div>
-      <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${contentHtml}</div>
+      <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(contentHtml)}</div>
     `;
   }
 
@@ -5900,6 +5952,30 @@
       }
     }
 
+
+    // Inject Dari (fa) & Pashto (ps) bylaws metadata + restore any cached translations
+    if (window.NKS_BYLAWS && window.NKS_BYLAWS.meta) {
+      if (window.NKS_BYLAWS.meta.legalNote && typeof window.NKS_BYLAWS.meta.legalNote === "object") {
+        window.NKS_BYLAWS.meta.legalNote.fa = window.NKS_BYLAWS.meta.legalNote.fa || "اساسنامه رسمی ثبت‌شده مرکز فرهنگی نور هارستاد (مصوب 06.12.2026).";
+        window.NKS_BYLAWS.meta.legalNote.ps = window.NKS_BYLAWS.meta.legalNote.ps || "د هارسټاد د نور کلتوري مرکز رسمي اساسنامه (د 06.12.2026 تصویب شوې).";
+      }
+      if (window.NKS_BYLAWS.meta.showOriginalBtn && typeof window.NKS_BYLAWS.meta.showOriginalBtn === "object") {
+        window.NKS_BYLAWS.meta.showOriginalBtn.fa = window.NKS_BYLAWS.meta.showOriginalBtn.fa || "نمایش متن اصلی نارویژی";
+        window.NKS_BYLAWS.meta.showOriginalBtn.ps = window.NKS_BYLAWS.meta.showOriginalBtn.ps || "اصلي نارویژي متن وښایاست";
+      }
+      ["fa", "ps"].forEach(lCode => {
+        if (!window.NKS_BYLAWS.languages[lCode]) {
+          try {
+            const cached = localStorage.getItem("nks_bylaws_tr_v1_" + lCode);
+            if (cached) {
+              const parsed = JSON.parse(cached);
+              if (Array.isArray(parsed) && parsed.length) window.NKS_BYLAWS.languages[lCode] = parsed;
+            }
+          } catch {}
+        }
+      });
+    }
+
     // 2. Patch window.NKS_I18N (bylawsModalTitle and any other string referencing the old 16.11.2026 / 16.11.26 date)
     if (window.NKS_I18N && typeof window.NKS_I18N === "object") {
       Object.keys(window.NKS_I18N).forEach(l => {
@@ -5954,7 +6030,7 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
-          <img src="images/logo-main.png?v=10.68" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.69" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
           <div>
             <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true))}</div>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -5980,6 +6056,65 @@
         </div>
       </div>`;
     window.print();
+  }
+
+
+  const _bylawsTranslating = {};
+  function ensureBylawsLangTranslated(langCode) {
+    if ((langCode !== "fa" && langCode !== "ps") || !window.NKS_BYLAWS || !window.NKS_BYLAWS.languages) return;
+    if (window.NKS_BYLAWS.languages[langCode] || _bylawsTranslating[langCode]) return;
+    if (!U || typeof U.translateOneLang !== "function") return;
+    const srcLang = window.NKS_BYLAWS.languages.ar ? "ar" : "nb";
+    const srcChapters = window.NKS_BYLAWS.languages[srcLang];
+    if (!Array.isArray(srcChapters) || !srcChapters.length) return;
+    _bylawsTranslating[langCode] = true;
+
+    (async () => {
+      try {
+        const outChapters = [];
+        for (const ch of srcChapters) {
+          const tTitleRes = await U.translateOneLang(ch.title || "", srcLang, langCode);
+          const newCh = {
+            cat: ch.cat,
+            title: (tTitleRes && tTitleRes.ok && tTitleRes.text) ? tTitleRes.text : ch.title,
+            intro: [],
+            clauses: []
+          };
+          for (const p of (ch.intro || [])) {
+            const r = await U.translateOneLang(p, srcLang, langCode);
+            newCh.intro.push((r && r.ok && r.text) ? r.text : p);
+          }
+          for (const cl of (ch.clauses || [])) {
+            const rTxt = await U.translateOneLang(cl.text || "", srcLang, langCode);
+            const newNotes = [];
+            for (const nt of (cl.notes || [])) {
+              const rn = await U.translateOneLang(nt, srcLang, langCode);
+              newNotes.push((rn && rn.ok && rn.text) ? rn.text : nt);
+            }
+            const newSub = [];
+            for (const si of (cl.sub || [])) {
+              const rs = await U.translateOneLang(si, srcLang, langCode);
+              newSub.push((rs && rs.ok && rs.text) ? rs.text : si);
+            }
+            newCh.clauses.push({
+              num: cl.num,
+              text: (rTxt && rTxt.ok && rTxt.text) ? rTxt.text : cl.text,
+              ...(newNotes.length ? { notes: newNotes } : {}),
+              ...(newSub.length ? { sub: newSub } : {})
+            });
+          }
+          outChapters.push(newCh);
+        }
+        window.NKS_BYLAWS.languages[langCode] = outChapters;
+        try { localStorage.setItem("nks_bylaws_tr_v1_" + langCode, JSON.stringify(outChapters)); } catch {}
+        const m = document.getElementById("modal-bylaws");
+        if (m && m.classList.contains("open") && currentLang === langCode) {
+          renderBylawsModal();
+        }
+      } catch {} finally {
+        _bylawsTranslating[langCode] = false;
+      }
+    })();
   }
 
   function renderBylawsModal() {
@@ -6008,6 +6143,10 @@
         🇳🇴 ${U.escapeHtml(U.pickLang(window.NKS_BYLAWS.meta.showOriginalBtn, currentLang))}
       </button>` : "");
 
+    if ((currentLang === "fa" || currentLang === "ps") && !window.NKS_BYLAWS.languages[currentLang] && !bylawsShowOriginal) {
+      ensureBylawsLangTranslated(currentLang);
+    }
+    const isBylTranslating = !bylawsShowOriginal && (currentLang === "fa" || currentLang === "ps") && !window.NKS_BYLAWS.languages[currentLang];
     const activeLang = (bylawsShowOriginal || !window.NKS_BYLAWS.languages[currentLang]) ? "nb" : currentLang;
     const chapters = window.NKS_BYLAWS.languages[activeLang].filter(ch => bylawsCat === "all" || ch.cat === bylawsCat);
     const meta = window.NKS_BYLAWS.meta;
@@ -6022,7 +6161,7 @@
         </div>
       </div>
       <div dir="${isRtlLangCode(activeLang) ? "rtl" : "ltr"}">
-        <p style="text-align:center;font-weight:700;color:var(--andalus-teal);margin-bottom:14px;">${U.escapeHtml(meta.bismillah)}</p>
+        ${isBylTranslating ? `<div class="alert-box alert-warn" style="font-size:0.84rem;text-align:center;">⏳ ${currentLang === "ps" ? "اساسنامه پښتو ته ژباړل کېږي... مهرباني وکړئ یو څو ثانیې صبر وکړئ." : "در حال ترجمه اساسنامه به زبان دری... لطفاً چند لحظه صبر کنید."}</div>` : ""}<p style="text-align:center;font-weight:700;color:var(--andalus-teal);margin-bottom:14px;">${U.escapeHtml(meta.bismillah)}</p>
         ${chapters.map(ch => `
           <section class="bylaw-chapter">
             <h4>${U.escapeHtml(ch.title)}</h4>
@@ -7038,7 +7177,7 @@
                 <div class="don-camp-meta" style="margin-top:6px;">
                   <span dir="ltr">${formatNokNum(raised)} / ${formatNokNum(target)} NOK</span>
                   ${cIsUrl
-                    ? `<a href="${safeHref(cVipps)}" target="_blank" rel="noopener" class="btn btn-sm" style="background:var(--vipps);color:#fff;padding:3px 9px;font-size:0.74rem;">${U.escapeHtml(vx.open)}</a>`
+                    ? `<a href="${safeHref(cVipps)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="background:var(--vipps);color:#fff;padding:3px 9px;font-size:0.74rem;">${U.escapeHtml(vx.open)}</a>`
                     : `<button type="button" class="btn btn-gold btn-sm" style="padding:3px 9px;font-size:0.74rem;" data-copy-val="${U.escapeHtml(cVipps)}">📋 Vipps ${U.escapeHtml(cVipps)}</button>`}
                 </div>
               </div>
@@ -7049,7 +7188,7 @@
     body.innerHTML = `
       ${topTabsHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=10.68" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=10.69" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -7073,7 +7212,7 @@
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-outline btn-sm" data-copy-val="${U.escapeHtml(vippsCode)}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
-                ${isVippsUrl ? `<a href="${safeHref(vippsCode)}" target="_blank" rel="noopener" class="btn btn-sm" style="background:var(--vipps);color:#fff;">${U.escapeHtml(vx.open)}</a>` : ""}
+                ${isVippsUrl ? `<a href="${safeHref(vippsCode)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="background:var(--vipps);color:#fff;">${U.escapeHtml(vx.open)}</a>` : ""}
               </div>
             </div>` : ""}
           ${s.vippsQrImage ? `<div style="text-align:center;margin-top:12px;"><img src="${U.escapeHtml(U.safeMediaUrl ? U.safeMediaUrl(s.vippsQrImage) : s.vippsQrImage)}" alt="Vipps QR" style="width:165px;height:165px;object-fit:contain;margin:0 auto;border:1px solid var(--border);border-radius:10px;" /></div>` : ""}
@@ -7305,7 +7444,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.68" style="width:52px;height:52px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.69" style="width:52px;height:52px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -8112,7 +8251,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.68" style="width:48px;height:48px;border-radius:8px;" />
+          <img src="images/logo-main.png?v=10.69" style="width:48px;height:48px;border-radius:8px;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah)}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -8422,7 +8561,7 @@
   function renderPrivacyModal() {
     const body = document.getElementById("privacy-modal-body");
     if (!body) return;
-    body.innerHTML = (window.NKS_PRIVACY_HTML && window.NKS_PRIVACY_HTML[currentLang]) || window.NKS_PRIVACY_HTML.nb;
+    body.innerHTML = safeHtml((window.NKS_PRIVACY_HTML && window.NKS_PRIVACY_HTML[currentLang]) || (window.NKS_PRIVACY_HTML && window.NKS_PRIVACY_HTML.nb) || "");
   }
 
   function renderSitemapModal() {

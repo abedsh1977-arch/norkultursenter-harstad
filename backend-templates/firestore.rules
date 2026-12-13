@@ -7,7 +7,7 @@ service cloud.firestore {
       allow write: if request.auth != null && request.auth.token.admin == true;
     }
 
-    // Optional community fuel prices document with strict schema & range validation (Harstad)
+    // Community fuel prices with strict schema & realistic range validation (Harstad)
     match /nks_fuel/{stationId} {
       allow read: if true;
       allow write: if request.resource.data.diesel is number
