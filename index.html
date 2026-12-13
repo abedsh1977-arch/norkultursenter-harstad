@@ -14,11 +14,11 @@
   <script>
     (function(){try{var l=localStorage.getItem("nks_lang");if(l&&/^(nb|en|ar|ur|so|tr|ku)$/.test(l)){document.documentElement.lang=l;document.documentElement.dir=(l==="ar"||l==="ur")?"rtl":"ltr";}}catch(e){}})();
   </script>
-  <link rel="icon" type="image/png" href="images/logo-main.png?v=10.60" />
+  <link rel="icon" type="image/png" href="images/logo-main.png?v=10.61" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.60" />
+  <link rel="stylesheet" href="css/styles.css?v=10.61" />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <style id="nks-quran-reader-styles">
     .qr-toolbar {
@@ -1304,11 +1304,18 @@
         text-align: center !important;
         vertical-align: middle !important;
       }
-      .mp-a4-sheet .print-prayer-table td:first-child,
-      .mp-a4-sheet .print-prayer-table th:first-child {
-        width: 31% !important;
+      .mp-a4-sheet .print-prayer-table th:nth-child(1),
+      .mp-a4-sheet .print-prayer-table td:nth-child(1) {
+        width: 24% !important;
         text-align: start !important;
-        padding-inline: 8px !important;
+        padding-inline: 7px !important;
+      }
+      .mp-a4-sheet .print-prayer-table th:nth-child(2),
+      .mp-a4-sheet .print-prayer-table td:nth-child(2) {
+        width: 13% !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+        padding-inline: 4px !important;
       }
       .mp-a4-sheet .print-prayer-table tr.mp-row-fri td {
         background: #fdf6e7 !important;
@@ -1342,7 +1349,7 @@
     <div class="container header-inner">
       <a href="#top" class="brand-link" id="brand-home-link">
         <div class="header-logo-wrap">
-          <img src="images/logo-main.png?v=10.60" alt="Nor Kultursenter Harstad" />
+          <img src="images/logo-main.png?v=10.61" alt="Nor Kultursenter Harstad" />
         </div>
         <div class="brand-text">
           <span class="brand-name" data-i18n="brandName">Nor Kultursenter</span>
@@ -1667,7 +1674,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-logo-wrap">
-            <img src="images/logo-main.png?v=10.60" alt="Nor Kultursenter Harstad Logo" />
+            <img src="images/logo-main.png?v=10.61" alt="Nor Kultursenter Harstad Logo" />
           </div>
           <div class="footer-col">
             <h4 data-i18n="footerOrgName">NOR KULTURSENTER HARSTAD</h4>
@@ -2077,15 +2084,15 @@
   <div id="print-root" aria-hidden="true"></div>
 
   <!-- Scripts (Static architecture — works on any web host / GitHub Pages) -->
-  <script src="js/translations.js?v=10.60"></script>
-  <script src="js/tawkit-engine.js?v=10.60"></script>
-  <script src="js/bylaws.js?v=10.60"></script>
-  <script src="js/site-data.js?v=10.60"></script>
-  <script src="js/auth-admin.js?v=10.60"></script>
-  <script src="js/app.js?v=10.60"></script>
+  <script src="js/translations.js?v=10.61"></script>
+  <script src="js/tawkit-engine.js?v=10.61"></script>
+  <script src="js/bylaws.js?v=10.61"></script>
+  <script src="js/site-data.js?v=10.61"></script>
+  <script src="js/auth-admin.js?v=10.61"></script>
+  <script src="js/app.js?v=10.61"></script>
   <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-sync.js?v=10.60"></script>
+  <script src="js/firebase-sync.js?v=10.61"></script>
 </body>
 </html>

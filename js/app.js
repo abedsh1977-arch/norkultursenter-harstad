@@ -939,7 +939,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=10.60")) || (await loadImg("images/logo.png"));
+    const logoIm = (await loadImg("images/logo-main.png?v=10.61")) || (await loadImg("images/logo.png"));
     if (logoIm) {
       const logoSize = 124;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -986,10 +986,12 @@
     const headerH = 52;
     const rowH = (bottomTableY - startY - headerH) / daysInMonth;
 
-    // Columns (7 columns: Date+Weekday+Islamic Occasion + 6 times; sum = 1144px)
-    const colWidths = [392, 125, 125, 126, 125, 126, 125];
+    // Columns (8 columns: Full Date DD.MM.YYYY + Islamic Occasion | Day | 6 times; sum = 1144px)
+    const mpUi = getMonthlyTableUi(currentLang);
+    const colWidths = [310, 132, 117, 117, 117, 117, 117, 117];
     const colTitles = [
-      "#",
+      mpUi.colDate,
+      mpUi.colDay,
       U.tMain("fajr"),
       U.tMain("sunriseLabel"),
       U.tMain("dhuhr"),
@@ -997,7 +999,7 @@
       U.tMain("maghrib"),
       U.tMain("isha")
     ];
-    const colOrder = isRtl ? [6, 5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5, 6];
+    const colOrder = isRtl ? [7, 6, 5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5, 6, 7];
     const colX = [];
     let cx = tableX;
     colOrder.forEach((ci) => {
@@ -1012,11 +1014,11 @@
     ctx.fillRect(tableX, startY + headerH - 3, tableW, 3);
 
     ctx.fillStyle = "#f6dc9b";
-    ctx.font = `800 22px ${fontFamily}`;
+    ctx.font = `800 21px ${fontFamily}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     colTitles.forEach((lbl, ci) => {
-      ctx.fillText(lbl, colX[ci].x + colX[ci].w / 2, startY + headerH / 2 - 1);
+      ctx.fillText(lbl, colX[ci].x + colX[ci].w / 2, startY + headerH / 2 - 1, colX[ci].w - 10);
     });
 
     // Data rows (Islamic occasions & Eids ONLY)
@@ -1047,23 +1049,24 @@
       ctx.lineWidth = 1;
       ctx.strokeRect(tableX, ry, tableW, rowH);
 
-      const wkDay = formatShortWeekday(year, month, d, currentLang);
-      const dateText = `${String(d).padStart(2, "0")}.${String(month).padStart(2, "0")}`;
-      const dateWithDay = wkDay ? `${dateText} (${wkDay})` : dateText;
+      const wkDay = formatWeekdayName(year, month, d, currentLang);
+      const dateText = `${String(d).padStart(2, "0")}.${String(month).padStart(2, "0")}.${year}`;
+      const safeDateLtr = `⁦${dateText}⁩`;
       const holSuffix = islHols.length ? ` • ${U.pickLang(islHols[0].names, currentLang)}` : "";
-      const dateFull = dateWithDay + holSuffix;
-      const vals = [dateFull, t.fajr, t.sunrise, t.dhuhr, t.asr, t.maghrib, t.isha];
+      const dateFull = safeDateLtr + holSuffix;
+      const vals = [dateFull, wkDay, t.fajr, t.sunrise, t.dhuhr, t.asr, t.maghrib, t.isha];
 
       vals.forEach((val, ci) => {
         ctx.fillStyle = (ci === 0 && islHols.length) ? "#065f46" : "#0b2239";
-        ctx.font = `${(isFri || islHols.length) ? "800" : "600"} ${ci === 0 ? 18.5 : 21}px ${fontFamily}`;
+        const fSize = ci === 0 ? 18 : (ci === 1 ? 18.5 : 20.5);
+        ctx.font = `${(isFri || islHols.length) ? "800" : "600"} ${fSize}px ${fontFamily}`;
         if (ci === 0) {
           ctx.textAlign = isRtl ? "right" : "left";
-          const padX = isRtl ? colX[ci].x + colX[ci].w - 14 : colX[ci].x + 14;
-          ctx.fillText(val, padX, ry + rowH / 2, colX[ci].w - 26);
+          const padX = isRtl ? colX[ci].x + colX[ci].w - 13 : colX[ci].x + 13;
+          ctx.fillText(val, padX, ry + rowH / 2, colX[ci].w - 24);
         } else {
           ctx.textAlign = "center";
-          ctx.fillText(val, colX[ci].x + colX[ci].w / 2, ry + rowH / 2);
+          ctx.fillText(val, colX[ci].x + colX[ci].w / 2, ry + rowH / 2, colX[ci].w - 10);
         }
       });
     }
@@ -1722,15 +1725,52 @@
     return `${p1.m} ${p1.y} – ${p2.m} ${p2.y}${era}`;
   }
 
-  function formatShortWeekday(year, month, day, lang) {
-    const dt = new Date(Date.UTC(year, month - 1, day, 12));
-    const localeMap = { nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", so: "so-SO", tr: "tr-TR", ku: "ku" };
-    try {
-      const s = new Intl.DateTimeFormat(localeMap[lang] || "nb-NO", { timeZone: "UTC", weekday: "short" }).format(dt);
-      return s.replace(/\.$/, "");
-    } catch {
-      return "";
+  const MP_TABLE_I18N = {
+    nb: {
+      colDate: "Dato",
+      colDay: "Dag",
+      days: ["Søndag", "Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag"]
+    },
+    en: {
+      colDate: "Date",
+      colDay: "Day",
+      days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+    },
+    ar: {
+      colDate: "التاريخ",
+      colDay: "اليوم",
+      days: ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"]
+    },
+    ur: {
+      colDate: "تاریخ",
+      colDay: "دن",
+      days: ["اتوار", "پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ"]
+    },
+    so: {
+      colDate: "Taariikhda",
+      colDay: "Maalinta",
+      days: ["Axad", "Isniin", "Talaado", "Arbaco", "Khamiis", "Jimce", "Sabti"]
+    },
+    tr: {
+      colDate: "Tarih",
+      colDay: "Gün",
+      days: ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"]
+    },
+    ku: {
+      colDate: "Dîrok",
+      colDay: "Roj",
+      days: ["Yekşem", "Duşem", "Sêşem", "Çarşem", "Pêncşem", "În", "Şemî"]
     }
+  };
+
+  function getMonthlyTableUi(lang) {
+    return MP_TABLE_I18N[lang] || MP_TABLE_I18N.nb;
+  }
+
+  function formatWeekdayName(year, month, day, lang) {
+    const dow = new Date(Date.UTC(year, month - 1, day, 12)).getUTCDay();
+    const tbl = getMonthlyTableUi(lang);
+    return (tbl.days && tbl.days[dow]) || "";
   }
 
   function formatLocalizedDate(dateObj, lang) {
@@ -3410,7 +3450,8 @@
       const isFri = dt.getDay() === 5;
       const iso = `${year}-${String(month).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
       const islHols = getIslamicHolidaysOnIso(iso);
-      const wkDay = formatShortWeekday(year, month, d, currentLang);
+      const wkDay = formatWeekdayName(year, month, d, currentLang);
+      const dateFullStr = `${String(d).padStart(2, "0")}.${String(month).padStart(2, "0")}.${year}`;
       const holBadges = islHols.map(h => {
         const nm = U.pickLang(h.names, currentLang);
         const ic = h.kind === "eid" ? "🕌" : "🌙";
@@ -3422,7 +3463,8 @@
         : (isFri ? "font-weight:800;background:#fdf6e7;" : "");
       rows.push(`
         <tr class="${rowCls}" style="${rowBg}">
-          <td style="white-space:normal;">${String(d).padStart(2, "0")}.${String(month).padStart(2, "0")}${wkDay ? ` <small style="opacity:0.82;">(${U.escapeHtml(wkDay)})</small>` : ""}${holBadges}</td>
+          <td style="white-space:normal;"><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;white-space:nowrap;">${dateFullStr}</span>${holBadges}</td>
+          <td style="white-space:nowrap;">${U.escapeHtml(wkDay)}</td>
           <td>${U.escapeHtml(t.fajr)}</td>
           <td>${U.escapeHtml(t.sunrise)}</td>
           <td>${U.escapeHtml(t.dhuhr)}</td>
@@ -3443,7 +3485,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=10.60" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.61" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -3453,11 +3495,13 @@
         <div style="font-size:0.78rem;color:#444;text-align:end;">${U.escapeHtml(U.tMain("sourceTawkit"))}</div>
       </div>`;
 
+    const mpTblUi = getMonthlyTableUi(currentLang);
     const tableMarkup = `
       <table class="data-table print-prayer-table">
         <thead>
           <tr>
-            <th>#</th>
+            <th>${U.escapeHtml(mpTblUi.colDate)}</th>
+            <th>${U.escapeHtml(mpTblUi.colDay)}</th>
             <th>${U.escapeHtml(U.tMain("fajr"))}</th>
             <th>${U.escapeHtml(U.tMain("sunriseLabel"))}</th>
             <th>${U.escapeHtml(U.tMain("dhuhr"))}</th>
