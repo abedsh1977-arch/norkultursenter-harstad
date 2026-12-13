@@ -940,7 +940,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=10.63")) || (await loadImg("images/logo.png"));
+    const logoIm = (await loadImg("images/logo-main.png?v=10.64")) || (await loadImg("images/logo.png"));
     if (logoIm) {
       const logoSize = 124;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -3486,7 +3486,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=10.63" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.64" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -5709,7 +5709,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.63" style="width:52px;height:52px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.64" style="width:52px;height:52px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -5846,6 +5846,22 @@
         so: "Meelo xeebeed oo deggen oo hareeraha Harstad ah oo qoysasku ku nastan karaan ama ku duban karaan cunto.",
         tr: "Harstad çevresinde ailece mangal yapabileceğiniz, kıyıdan balık tutabileceğiniz sakin fiyort ve piknik noktaları.",
         ku: "Peravên aram ên dora Harstadê ku malbat dikarin pîknîk bikin, masî bigirin û bêhna xwe vedin."
+      }
+    },
+    {
+      id: "hl_ls_ellis_lekeland", cat: "kids", icon: "🎪",
+      name: "Ellis Lekeland",
+      address: "Verkstedveien 15B, 9406 Harstad",
+      phone: "+47 46 52 96 10",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Ellis+Lekeland+Verkstedveien+15B+9406+Harstad",
+      note: {
+        nb: "Populært innendørs lekeland i Harstad med hoppeslott, sklier, klatrestativer og trygge lekeområder for barn – perfekt familieaktivitet på regnværs- og vinterdager. Tlf: +47 46 52 96 10.",
+        en: "Popular indoor children's play center in Harstad featuring bouncy castles, slides, climbing structures, and safe play zones — an ideal family outing on rainy or cold days. Phone: +47 46 52 96 10.",
+        ar: "مدينة ألعاب داخلية (مغلقة) مميزة ومناسبة جداً للأطفال والأسرة المسلمة في هارستاد، تضم نطاطيات هوائية وزحاليق ومساحات لعب آمنة؛ خيار مثالي للأيام الباردة أو الممطرة. الهاتف: 10 96 52 46 47+.",
+        ur: "ہارسٹاڈ میں بچوں کا مشہور انڈور پلے لینڈ جہاں جمپنگ کاسل، سلائیڈز اور محفوظ کھیل کا ماحول موجود ہے — سردی اور بارش کے دنوں میں خاندانوں کے لیے بہترین۔ فون: +47 46 52 96 10۔",
+        so: "Goob ciyaar oo gudaha ah oo loogu talagalay carruurta Harstad, lehna ciyaaro ammaan ah — aad ugu fiican qoysaska maalmaha qabowga iyo roobka. Tel: +47 46 52 96 10.",
+        tr: "Harstad'da şişme oyun alanları, kaydıraklar ve güvenli çocuk oyun bölümleri sunan popüler kapalı oyun parkı — yağmurlu ve soğuk günler için aile dostu ideal bir seçenek. Tel: +47 46 52 96 10.",
+        ku: "Qada lîstika zarokan a hundirîn a naskirî li Harstadê bi lîstikên ewle ji bo zarokan — di rojên sar û baranê de ji bo malbatan pir guncav e. Tel: +47 46 52 96 10."
       }
     },
     {
@@ -6157,6 +6173,7 @@
             const waMsg = [
               `${item.icon || "🏖️"} *${item.name}*`,
               item.address ? `📍 ${item.address}` : "",
+              item.phone ? `📞 ${item.phone}` : "",
               noteTxt,
               `🗺️ ${mapHref}`,
               `🏛️ ${U.tMain("brandName")} – ${origin}`
@@ -6169,6 +6186,7 @@
                     <span class="hg-badge ${item.cat === "beach" ? "is-gold" : "is-green"}">${U.escapeHtml(catBadge(item.cat))}</span>
                   </div>
                   ${item.address ? `<div style="font-size:0.78rem;font-weight:700;color:var(--andalus-royal);margin-top:4px;">📍 ${U.escapeHtml(item.address)}</div>` : ""}
+                  ${item.phone ? `<div style="font-size:0.78rem;font-weight:700;color:var(--andalus-deep);margin-top:2px;">📞 <a href="tel:${U.escapeHtml(item.phone.replace(/\s+/g, ""))}" dir="ltr" style="direction:ltr;unicode-bidi:isolate;color:inherit;text-decoration:underline;">${U.escapeHtml(item.phone)}</a></div>` : ""}
                   <p style="margin-top:6px;">${U.escapeHtml(noteTxt)}</p>
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">

@@ -937,7 +937,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.63" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.64" class="img-watermark" alt="" />`
       : "";
   }
 
