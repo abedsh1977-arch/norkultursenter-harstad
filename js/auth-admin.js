@@ -1579,37 +1579,37 @@
 
     const TK_IMP_I18N = {
       nb: {
-        checkbox: "🚨 Viktig kunngjøring (fet rød tekst med blinkende effekt)",
+        checkbox: "🚨 Viktig kunngjøring (rød vanlig tekst med blinkende effekt)",
         badge: "🚨 Viktig",
         toggleTitle: "Bytt mellom viktig (blinkende rød) og vanlig"
       },
       en: {
-        checkbox: "🚨 Important News (bold red text with blinking attention effect)",
+        checkbox: "🚨 Important News (regular red text with blinking attention effect)",
         badge: "🚨 Important",
         toggleTitle: "Toggle Important (blinking red) / Normal"
       },
       ar: {
-        checkbox: "🚨 خبر هام (لون أحمر عريض ويظهر بشكل متقطع كالغماز للفت الانتباه)",
+        checkbox: "🚨 خبر هام (خط عادي باللون الأحمر ويظهر بشكل متقطع كالغماز للفت الانتباه)",
         badge: "🚨 خبر هام",
         toggleTitle: "تبديل خبر هام (أحمر متقطع) / عادي"
       },
       ur: {
-        checkbox: "🚨 اہم خبر (گہرا سرخ، موٹا اور جھلملاتا متن)",
+        checkbox: "🚨 اہم خبر (عام سرخ اور جھلملاتا متن)",
         badge: "🚨 اہم خبر",
         toggleTitle: "اہم (سرخ جھلملاتا) / عام تبدیل کریں"
       },
       so: {
-        checkbox: "🚨 War muhiim ah (guduud buuran oo libiqsanaya)",
+        checkbox: "🚨 War muhiim ah (guduud caadi ah oo libiqsanaya)",
         badge: "🚨 Muhiim",
         toggleTitle: "U beddel muhiim / caadi"
       },
       tr: {
-        checkbox: "🚨 Önemli Duyuru (kalın kırmızı, yanıp sönen dikkat çekici metin)",
+        checkbox: "🚨 Önemli Duyuru (normal kırmızı, yanıp sönen dikkat çekici metin)",
         badge: "🚨 Önemli",
         toggleTitle: "Önemli (yanıp sönen kırmızı) / Normal değiştir"
       },
       ku: {
-        checkbox: "🚨 Nûçeya Girîng (sor a qalind û bi çirûskê)",
+        checkbox: "🚨 Nûçeya Girîng (sor a asayî û bi çirûskê)",
         badge: "🚨 Girîng",
         toggleTitle: "Girîng / Asayî biguherîne"
       }
@@ -1620,7 +1620,7 @@
       <tr style="${tk.important ? "background:#fff5f5;" : ""}">
         <td style="white-space:normal;min-width:220px;">
           ${tk.important ? `<span style="display:inline-block;background:#dc2626;color:#fff;font-size:0.72rem;font-weight:800;padding:2px 7px;border-radius:99px;margin-inline-end:6px;">${escapeHtml(tkImp.badge)}</span>` : ""}
-          <span style="${tk.important ? "color:#c81e1e;font-weight:800;" : ""}">${escapeHtml(pickLang(tk.text, lang))}</span>
+          <span style="${tk.important ? "color:#c81e1e;font-weight:400;" : ""}">${escapeHtml(pickLang(tk.text, lang))}</span>
         </td>
         <td>${escapeHtml(tk.startDate || "—")} → ${escapeHtml(tk.endDate || "—")}</td>
         <td>${tk.active ? "✅" : "⏸️"}</td>
