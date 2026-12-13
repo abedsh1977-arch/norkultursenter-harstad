@@ -124,6 +124,8 @@
       greetings: true,
       showBuiltinWisdom: true,
       donationCampaigns: true,
+      donationRecurring: true,
+      encyclopediaNorthNorway: true,
       dealsAlert: true,
       dealsWeekly: true,
       hiddenWeeklyStores: [],
@@ -137,7 +139,7 @@
       services: {
         membership: true, donate: true, bylaws: true, mosque: true, gallery: true,
         quranReader: true, quranSchool: true, board: true, about: true,
-        deals: true, harstadGuide: true, janazah: true, zakat: true, contact: true
+        encyclopedia: true, deals: true, harstadGuide: true, janazah: true, zakat: true, contact: true
       },
       harstadTabs: {
         services: true, kids: true, halal: true, transport: true
@@ -779,6 +781,20 @@
     if (!Number(obj.settings.zakatSilverNok)) obj.settings.zakatSilverNok = 12;
     if (!Number(obj.settings.zakatFitrNok)) obj.settings.zakatFitrNok = 120;
     if (!Array.isArray(obj.settings.deals)) obj.settings.deals = [];
+    if (!obj.settings.qafUrl) obj.settings.qafUrl = "https://qaf.ai/";
+    if (obj.settings.qafApiEndpoint === undefined) obj.settings.qafApiEndpoint = "";
+    if (!Array.isArray(obj.settings.customEncyclopedia)) obj.settings.customEncyclopedia = [];
+    if (!obj.settings.recurringDonation || typeof obj.settings.recurringDonation !== "object") {
+      obj.settings.recurringDonation = {
+        enabled: true,
+        amounts: [100, 200, 300, 500],
+        vippsRecurringUrl: "",
+        vippsRecurringApiUrl: "",
+        avtaleGiroKid: "",
+        taxDeductibleEnabled: false
+      };
+    }
+    if (!Array.isArray(obj.recurringPledges)) obj.recurringPledges = [];
     return obj;
   }
 
@@ -804,10 +820,12 @@
     if (!patch || typeof patch !== "object") return;
     // Preserve strictly private local members list (GDPR)
     const localMembers = STORE.members || [];
+    const localPledges = STORE.recurringPledges || [];
     STORE = {
       ...STORE,
       ...patch,
       members: localMembers,
+      recurringPledges: localPledges,
       quranSchool: patch.quranSchool ? { ...(STORE.quranSchool || {}), ...patch.quranSchool } : STORE.quranSchool,
       gallery: patch.gallery ? { ...(STORE.gallery || {}), ...patch.gallery } : STORE.gallery,
       greetings: hydrateGreetingsLangs(Array.isArray(patch.greetings) ? patch.greetings : (STORE.greetings || DEFAULT_GREETINGS)),
@@ -910,7 +928,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.61" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.62" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3877,6 +3895,7 @@
       ["images/icon-bylaws.png", L.icBylaws],
       ["images/icon-gallery.png", L.icGallery],
       ["images/icon-vipps.png", L.icVipps],
+      ["images/icon-encyclopedia.png", "Islamic Encyclopedia"],
       ["images/icon-deals.png", "Harstad Deals"],
       ["images/icon-harstad-guide.png", "Harstad & Halal"],
       ["images/icon-janazah.png", "Janazah"],
@@ -3894,6 +3913,7 @@
       ["modal-bylaws", tMain("ddBylaws")],
       ["modal-membership", tMain("navMember")],
       ["modal-donate", tMain("btnDonate")],
+      ["modal-encyclopedia", "Islamic Encyclopedia & Northern Norway"],
       ["modal-deals", "Harstad Deals & Discounts"],
       ["modal-harstad-guide", "Harstad Guide / Halal"],
       ["modal-janazah", "Janazah / Gravferd"],
@@ -4091,6 +4111,7 @@
   let editingCampaignId = null;
   let editingHalalId = null;
   let editingDealId = null;
+  let editingEncId = null;
   function renderAdmSettings() {
     const box = document.getElementById("adm-settings");
     if (!box) return;
@@ -4182,6 +4203,191 @@
       </tr>
     `).join("");
     const jz = s.janazah || DEFAULT_JANAZAH_CONFIG;
+    const recCfg = s.recurringDonation || { enabled: true, amounts: [100, 200, 300, 500], vippsRecurringUrl: "", vippsRecurringApiUrl: "", avtaleGiroKid: "", taxDeductibleEnabled: false };
+    const pledgesList = STORE.recurringPledges || [];
+    const customEncList = s.customEncyclopedia || [];
+    const editEnc = editingEncId ? customEncList.find(x => x.id === editingEncId) : null;
+    const REC_ENC_ADM = {
+      nb: {
+        recHead: "🔄 Fast månedlig giver (Faste gaver – Bank & Vipps Recurring)",
+        recEnable: "Aktiver fanen «Fast månedlig giver» i Støtt oss",
+        recAmounts: "Foreslåtte beløp pr. måned (NOK, adskilt med komma)",
+        recVippsUrl: "Direkte lenke til Vipps Faste Betalinger / giverportal (valgfritt)",
+        recVippsApi: "Vipps Recurring API Endpoint (Cloudflare Worker / Firebase Function)",
+        recKid: "AvtaleGiro / KID-nummer (valgfritt)",
+        recTax: "Vis merknad om skattefradrag (kun hvis godkjent av Skatteetaten)",
+        recSave: "Lagre innstillinger for faste gaver",
+        pledgeHead: "Registrerte faste givere (lokalt på enheten – GDPR)",
+        pledgeExport: "📤 Eksporter CSV",
+        encHead: "📚 Islamsk leksikon & Qaf AI-integrasjon",
+        qafUrl: "Qaf AI nettadresse / app-lenke",
+        qafApi: "Qaf AI API Endpoint (valgfritt – for direkte svar i vinduet senere)",
+        qafSave: "Lagre Qaf AI-innstillinger",
+        encAddHead: "Legg til / rediger eget spørsmål i leksikonet (auto-oversettes til alle 7 språk)",
+        encCat: "Kategori",
+        encTitle: "Spørsmål / Tittel",
+        encBody: "Svar / Forklaring",
+        encSave: "Lagre i leksikonet (7 språk)",
+        encNew: "+ Nytt spørsmål"
+      },
+      en: {
+        recHead: "🔄 Monthly Recurring Donations (Faste gaver – Bank & Vipps Recurring)",
+        recEnable: "Enable «Monthly Recurring Donor» tab inside Donate modal",
+        recAmounts: "Suggested monthly amounts (NOK, comma-separated)",
+        recVippsUrl: "Direct Vipps Recurring / Donor Portal URL (optional)",
+        recVippsApi: "Vipps Recurring API Endpoint (Cloudflare Worker / Firebase Function)",
+        recKid: "AvtaleGiro / KID Reference (optional)",
+        recTax: "Show tax deduction notice (enable only if Skatteetaten approved)",
+        recSave: "Save Recurring Donation Settings",
+        pledgeHead: "Recorded Monthly Donor Pledges (Local GDPR-private)",
+        pledgeExport: "📤 Export CSV",
+        encHead: "📚 Islamic Encyclopedia & Qaf AI Integration",
+        qafUrl: "Qaf AI Website / App URL",
+        qafApi: "Qaf AI API Endpoint (optional – for future in-modal live replies)",
+        qafSave: "Save Qaf AI Settings",
+        encAddHead: "Add / Edit Custom Encyclopedia Entry (auto-translated to all 7 languages)",
+        encCat: "Category",
+        encTitle: "Question / Topic Title",
+        encBody: "Answer / Explanation",
+        encSave: "Save to Encyclopedia (7 langs)",
+        encNew: "+ New Entry"
+      },
+      ar: {
+        recHead: "🔄 إعدادات التبرع الشهري الثابت (Faste gaver – التحويل البنكي وVipps Recurring)",
+        recEnable: "تفعيل تبويب «التبرع الشهري الثابت» داخل نافذة التبرع",
+        recAmounts: "المبالغ الشهرية المقترحة (NOK مفصولة بفاصلة)",
+        recVippsUrl: "رابط الاشتراك الشهري المباشر في Vipps (اختياري)",
+        recVippsApi: "رابط واجهة Vipps Recurring API الخلفية (Cloudflare Worker / Firebase)",
+        recKid: "رقم KID / AvtaleGiro (اختياري)",
+        recTax: "إظهار ملاحظة الإعفاء الضريبي Skattefradrag (يُفعّل فقط بعد اعتماد Skatteetaten)",
+        recSave: "حفظ إعدادات التبرع الشهري",
+        pledgeHead: "سجل تعهدات المتبرعين الشهريين (محلي على الجهاز لحماية الخصوصية GDPR)",
+        pledgeExport: "📤 تصدير CSV",
+        encHead: "📚 إدارة الموسوعة الإسلامية والربط مع تطبيق Qaf AI",
+        qafUrl: "رابط تطبيق / موقع Qaf AI",
+        qafApi: "رابط واجهة Qaf AI API (اختياري — للتكامل المباشر داخل النافذة مستقبلاً)",
+        qafSave: "حفظ إعدادات Qaf AI",
+        encAddHead: "إضافة / تعديل موضوع أو سؤال في الموسوعة (يُترجم تلقائياً لجميع اللغات السبع)",
+        encCat: "القسم",
+        encTitle: "عنوان الموضوع أو السؤال",
+        encBody: "الإجابة والشرح",
+        encSave: "حفظ ونشر في الموسوعة (7 لغات)",
+        encNew: "+ موضوع جديد"
+      },
+      ur: {
+        recHead: "🔄 ماہانہ مستقل عطیات (Faste gaver – بینک اور Vipps Recurring)",
+        recEnable: "عطیات ونڈو میں ماہانہ مستقل عطیات ٹیب فعال کریں",
+        recAmounts: "تجویز کردہ ماہانہ رقوم (NOK)",
+        recVippsUrl: "Vipps Recurring براہِ راست لنک (اختیاری)",
+        recVippsApi: "Vipps Recurring API Endpoint (اختیاری)",
+        recKid: "AvtaleGiro / KID نمبر (اختیاری)",
+        recTax: "ٹیکس چھوٹ (Skattefradrag) نوٹ دکھائیں",
+        recSave: "ماہانہ عطیات کی ترتیبات محفوظ کریں",
+        pledgeHead: "ماہانہ عطیہ دہندگان کے وعدے (مقامی GDPR)",
+        pledgeExport: "📤 CSV ایکسپورٹ",
+        encHead: "📚 اسلامی انسائیکلوپیڈیا اور Qaf AI",
+        qafUrl: "Qaf AI ویب/ایپ لنک",
+        qafApi: "Qaf AI API Endpoint (اختیاری)",
+        qafSave: "Qaf AI ترتیبات محفوظ کریں",
+        encAddHead: "انسائیکلوپیڈیا میں نیا سوال شامل / ترمیم کریں (7 زبانیں)",
+        encCat: "زمرہ",
+        encTitle: "عنوان / سوال",
+        encBody: "جواب / وضاحت",
+        encSave: "محفوظ کریں (7 زبانیں)",
+        encNew: "+ نیا سوال"
+      },
+      so: {
+        recHead: "🔄 Tabaruca Billeedka Joogtada ah (Faste gaver – Bank & Vipps)",
+        recEnable: "Shid qaybta tabaruca billeedka",
+        recAmounts: "Qaddarrada bisha (NOK)",
+        recVippsUrl: "Linkiga Vipps Faste Betalinger (ikhtiyaari)",
+        recVippsApi: "Vipps Recurring API Endpoint (ikhtiyaari)",
+        recKid: "AvtaleGiro / KID (ikhtiyaari)",
+        recTax: "Muuji ogeysiiska Skattefradrag",
+        recSave: "Kaydi mîhengaha",
+        pledgeHead: "Diiwaanka ballanqaadyada billeedka (GDPR)",
+        pledgeExport: "📤 Dhoofi CSV",
+        encHead: "📚 Qaamuuska Islaamka & Qaf AI",
+        qafUrl: "Linkiga Qaf AI",
+        qafApi: "Qaf AI API Endpoint (ikhtiyaari)",
+        qafSave: "Kaydi Qaf AI",
+        encAddHead: "Ku dar / wax ka beddel mawduuc (7 luqadood)",
+        encCat: "Qaybta",
+        encTitle: "Su'aal / Cinwaan",
+        encBody: "Jawaab / Faahfaahin",
+        encSave: "Kaydi (7 luqadood)",
+        encNew: "+ Cusub"
+      },
+      tr: {
+        recHead: "🔄 Aylık Düzenli Bağış (Faste gaver – Banka & Vipps Recurring)",
+        recEnable: "Bağış penceresinde «Aylık Düzenli Bağış» sekmesini etkinleştir",
+        recAmounts: "Önerilen aylık tutarlar (NOK, virgülle)",
+        recVippsUrl: "Doğrudan Vipps Düzenli Ödeme Bağlantısı (isteğe bağlı)",
+        recVippsApi: "Vipps Recurring API Endpoint (Cloudflare Worker)",
+        recKid: "AvtaleGiro / KID Numarası (isteğe bağlı)",
+        recTax: "Vergi indirimi (Skattefradrag) notunu göster",
+        recSave: "Düzenli Bağış Ayarlarını Kaydet",
+        pledgeHead: "Kayıtlı Aylık Bağış Taahhütleri (Yerel GDPR)",
+        pledgeExport: "📤 CSV Dışa Aktar",
+        encHead: "📚 İslam Ansiklopedisi & Qaf AI Entegrasyonu",
+        qafUrl: "Qaf AI Web / Uygulama Bağlantısı",
+        qafApi: "Qaf AI API Endpoint (isteğe bağlı)",
+        qafSave: "Qaf AI Ayarlarını Kaydet",
+        encAddHead: "Ansiklopediye Özel Konu Ekle / Düzenle (7 dilde otomatik çeviri)",
+        encCat: "Kategori",
+        encTitle: "Soru / Konu Başlığı",
+        encBody: "Cevap / Açıklama",
+        encSave: "Ansiklopediye Kaydet (7 dil)",
+        encNew: "+ Yeni Konu"
+      },
+      ku: {
+        recHead: "🔄 Bexşa Mehane ya Sabît (Faste gaver – Bank & Vipps Recurring)",
+        recEnable: "Beşa bexşa mehane çalak bike",
+        recAmounts: "Mîqdarên mehane (NOK)",
+        recVippsUrl: "Girêdana Vipps Recurring (bijarte)",
+        recVippsApi: "Vipps Recurring API Endpoint (bijarte)",
+        recKid: "AvtaleGiro / KID (bijarte)",
+        recTax: "Têbîniya kêmkirina bacê (Skattefradrag) nîşan bide",
+        recSave: "Mîhengan tomar bike",
+        pledgeHead: "Sozên Bexşkarên Mehane (Herêmî GDPR)",
+        pledgeExport: "📤 CSV Derxe",
+        encHead: "📚 Ansîklopediya Îslamî & Qaf AI",
+        qafUrl: "Girêdana Qaf AI",
+        qafApi: "Qaf AI API Endpoint (bijarte)",
+        qafSave: "Mîhengên Qaf AI tomar bike",
+        encAddHead: "Mijareke taybet li ansîklopediyê zêde bike (7 ziman)",
+        encCat: "Beş",
+        encTitle: "Pirs / Sernav",
+        encBody: "Bersiv / Şîrove",
+        encSave: "Tomar bike (7 ziman)",
+        encNew: "+ Mijara nû"
+      }
+    };
+    const RE = REC_ENC_ADM[lang] || REC_ENC_ADM.nb;
+    const encUiCats = (window.NKS_ENCYCLOPEDIA_UI && window.NKS_ENCYCLOPEDIA_UI[lang] && window.NKS_ENCYCLOPEDIA_UI[lang].cats) || { north_norway: "Nord-Norge", islam_pillars: "Islam", iman_pillars: "Iman", worship: "Worship", family_ethics: "Family" };
+    const encRows = customEncList.map(e => `
+      <tr style="${e.visible === false ? "opacity:0.55;" : ""}">
+        <td style="white-space:normal;min-width:190px;">
+          ${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-enc-chk" data-id="${e.id}" ${e.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}
+          <strong>${escapeHtml(pickLang(e.title, lang))}</strong>
+        </td>
+        <td>${escapeHtml(encUiCats[e.cat] || e.cat)}</td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="btn btn-outline btn-sm adm-edit-enc" data-id="${e.id}">${escapeHtml(tMain("btnEdit"))}</button>
+          <button type="button" class="btn btn-danger btn-sm adm-del-enc" data-id="${e.id}">${escapeHtml(tMain("btnDelete"))}</button>
+        </td>
+      </tr>
+    `).join("");
+    const pledgeRows = pledgesList.map(pl => `
+      <tr>
+        <td><strong>${escapeHtml(pl.name || "—")}</strong></td>
+        <td dir="ltr">${escapeHtml(String(pl.amountNok || 0))} NOK/mnd</td>
+        <td>${escapeHtml(pl.purpose || "")}</td>
+        <td dir="ltr">${escapeHtml(pl.phone || pl.email || "—")}</td>
+        <td>${escapeHtml(pl.date || "")}</td>
+        <td><button type="button" class="btn btn-danger btn-sm adm-del-pledge" data-id="${pl.id}">&times;</button></td>
+      </tr>
+    `).join("");
 
     const campRows = campaigns.map(c => {
       const pct = c.targetNok > 0 ? Math.min(100, Math.round(((Number(c.raisedNok) || 0) / Number(c.targetNok)) * 100)) : 0;
@@ -4362,6 +4568,79 @@
               <tbody>${dealRows}</tbody>
             </table>
           </div>
+        </div>
+      </details>
+
+      <!-- 2B-2. Recurring Monthly Donations (Faste gaver / Vipps Recurring & AvtaleGiro) -->
+      <details style="border:1.5px solid #c99738;border-radius:12px;padding:12px;margin-bottom:14px;background:#fffdf5;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(RE.recHead)} (${pledgesList.length})</summary>
+        <div style="margin-top:12px;">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:0.86rem;margin-bottom:10px;cursor:pointer;">
+            <input type="checkbox" id="rec-enabled" ${recCfg.enabled !== false ? "checked" : ""} />
+            <span>${escapeHtml(RE.recEnable)}</span>
+          </label>
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(RE.recAmounts)}</label><input type="text" id="rec-amounts" class="form-control" dir="ltr" value="${escapeHtml((Array.isArray(recCfg.amounts) ? recCfg.amounts : [100, 200, 300, 500]).join(", "))}" /></div>
+            <div class="form-group"><label>${escapeHtml(RE.recKid)}</label><input type="text" id="rec-kid" class="form-control" dir="ltr" value="${escapeHtml(recCfg.avtaleGiroKid || "")}" placeholder="Optional KID" /></div>
+            <div class="form-group"><label>${escapeHtml(RE.recVippsUrl)}</label><input type="url" id="rec-vipps-url" class="form-control" dir="ltr" value="${escapeHtml(recCfg.vippsRecurringUrl || "")}" placeholder="https://..." /></div>
+            <div class="form-group"><label>${escapeHtml(RE.recVippsApi)}</label><input type="url" id="rec-vipps-api" class="form-control" dir="ltr" value="${escapeHtml(recCfg.vippsRecurringApiUrl || "")}" placeholder="https://nks-vipps.workers.dev" /></div>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.84rem;margin-bottom:12px;cursor:pointer;">
+            <input type="checkbox" id="rec-tax" ${recCfg.taxDeductibleEnabled ? "checked" : ""} />
+            <span>${escapeHtml(RE.recTax)}</span>
+          </label>
+          <button type="button" class="btn btn-gold btn-sm" id="rec-save-cfg">${escapeHtml(RE.recSave)}</button>
+
+          ${pledgesList.length ? `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;flex-wrap:wrap;gap:6px;">
+              <strong style="font-size:0.86rem;color:var(--andalus-deep);">${escapeHtml(RE.pledgeHead)} (${pledgesList.length})</strong>
+              <button type="button" class="btn btn-outline btn-sm" id="rec-export-pledges">${escapeHtml(RE.pledgeExport)}</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>${escapeHtml(tAdm("colName"))}</th><th>NOK/mnd</th><th>#</th><th>${escapeHtml(tAdm("colPhone"))}</th><th>${escapeHtml(tAdm("lblDate"))}</th><th></th></tr></thead>
+                <tbody>${pledgeRows}</tbody>
+              </table>
+            </div>` : ""}
+        </div>
+      </details>
+
+      <!-- 2D-3. Islamic Encyclopedia & Qaf AI Manager -->
+      <details ${editEnc ? "open" : ""} style="border:1.5px solid #1d4e89;border-radius:12px;padding:12px;margin-bottom:14px;background:#f5f9ff;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(RE.encHead)} (${customEncList.length})</summary>
+        <div style="margin-top:12px;">
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(RE.qafUrl)}</label><input type="url" id="enc-qaf-url" class="form-control" dir="ltr" value="${escapeHtml(s.qafUrl || "https://qaf.ai/")}" /></div>
+            <div class="form-group"><label>${escapeHtml(RE.qafApi)}</label><input type="url" id="enc-qaf-api" class="form-control" dir="ltr" value="${escapeHtml(s.qafApiEndpoint || "")}" placeholder="https://..." /></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="enc-save-qaf" style="margin-bottom:14px;">${escapeHtml(RE.qafSave)}</button>
+
+          <hr style="margin:10px 0 12px;border:none;border-top:1px dashed #cbd7e6;" />
+          <strong style="display:block;margin-bottom:8px;color:var(--andalus-deep);font-size:0.88rem;">${escapeHtml(RE.encAddHead)}</strong>
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(RE.encCat)}</label>
+              <select id="enc-cat" class="form-control">
+                <option value="north_norway" ${!editEnc || editEnc.cat === "north_norway" ? "selected" : ""}>${escapeHtml(encUiCats.north_norway || "Northern Norway")}</option>
+                <option value="islam_pillars" ${editEnc && editEnc.cat === "islam_pillars" ? "selected" : ""}>${escapeHtml(encUiCats.islam_pillars || "5 Pillars of Islam")}</option>
+                <option value="iman_pillars" ${editEnc && editEnc.cat === "iman_pillars" ? "selected" : ""}>${escapeHtml(encUiCats.iman_pillars || "6 Articles of Faith")}</option>
+                <option value="worship" ${editEnc && editEnc.cat === "worship" ? "selected" : ""}>${escapeHtml(encUiCats.worship || "Purity & Worship")}</option>
+                <option value="family_ethics" ${editEnc && editEnc.cat === "family_ethics" ? "selected" : ""}>${escapeHtml(encUiCats.family_ethics || "Family & Ethics")}</option>
+              </select>
+            </div>
+            <div class="form-group"><label>${escapeHtml(RE.encTitle)} (${lang.toUpperCase()})</label><input type="text" id="enc-title" class="form-control" value="${editEnc ? escapeHtml(pickLang(editEnc.title, lang)) : ""}" /></div>
+          </div>
+          <div class="form-group"><label>${escapeHtml(RE.encBody)} (${lang.toUpperCase()})</label><textarea id="enc-body" rows="3" class="form-control">${editEnc ? escapeHtml(pickLang(editEnc.body, lang)) : ""}</textarea></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="btn btn-gold btn-sm" id="enc-save-item">${escapeHtml(RE.encSave)}</button>
+            ${editEnc ? `<button type="button" class="btn btn-outline btn-sm" id="enc-cancel-item">${escapeHtml(RE.encNew)}</button>` : ""}
+          </div>
+          ${customEncList.length ? `
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>${escapeHtml(RE.encTitle)}</th><th>${escapeHtml(RE.encCat)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+                <tbody>${encRows}</tbody>
+              </table>
+            </div>` : ""}
         </div>
       </details>
 
@@ -4696,6 +4975,106 @@
       if (!confirm(tAdm("confirmDel"))) return;
       if (editingDealId === b.dataset.id) editingDealId = null;
       STORE.settings.deals = (STORE.settings.deals || []).filter(d => d.id !== b.dataset.id);
+      saveStore(); renderAdmSettings(); renderAdmDisplay();
+    }));
+
+    // --- Recurring Monthly Donations Listeners ---
+    const recSaveBtn = document.getElementById("rec-save-cfg");
+    if (recSaveBtn) recSaveBtn.addEventListener("click", () => {
+      const rawAmts = (document.getElementById("rec-amounts").value || "").split(/[,;\s]+/).map(x => Math.round(Number(x))).filter(n => Number.isFinite(n) && n >= 20);
+      STORE.settings.recurringDonation = {
+        enabled: document.getElementById("rec-enabled").checked,
+        amounts: rawAmts.length ? rawAmts.slice(0, 6) : [100, 200, 300, 500],
+        vippsRecurringUrl: document.getElementById("rec-vipps-url").value.trim(),
+        vippsRecurringApiUrl: document.getElementById("rec-vipps-api").value.trim(),
+        avtaleGiroKid: document.getElementById("rec-kid").value.trim(),
+        taxDeductibleEnabled: document.getElementById("rec-tax").checked
+      };
+      saveStore();
+      alert(tAdm("savedOk"));
+    });
+
+    const expPledgeBtn = document.getElementById("rec-export-pledges");
+    if (expPledgeBtn) expPledgeBtn.addEventListener("click", () => {
+      const lines = ["Name;AmountNOK;Purpose;Method;Phone;Email;Date"].concat((STORE.recurringPledges || []).map(pl =>
+        [pl.name, pl.amountNok, pl.purpose, pl.method || "", pl.phone || "", pl.email || "", pl.date || ""].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";")
+      ));
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "NKS-Monthly-Donors-Pledges.csv";
+      a.click();
+    });
+
+    box.querySelectorAll(".adm-del-pledge").forEach(b => b.addEventListener("click", () => {
+      if (!confirm(tAdm("confirmDel"))) return;
+      STORE.recurringPledges = (STORE.recurringPledges || []).filter(p => p.id !== b.dataset.id);
+      saveStore(true); renderAdmSettings();
+    }));
+
+    // --- Islamic Encyclopedia & Qaf AI Listeners ---
+    const qafSaveBtn = document.getElementById("enc-save-qaf");
+    if (qafSaveBtn) qafSaveBtn.addEventListener("click", () => {
+      STORE.settings.qafUrl = document.getElementById("enc-qaf-url").value.trim() || "https://qaf.ai/";
+      STORE.settings.qafApiEndpoint = document.getElementById("enc-qaf-api").value.trim();
+      saveStore();
+      alert(tAdm("savedOk"));
+    });
+
+    const encCancelBtn = document.getElementById("enc-cancel-item");
+    if (encCancelBtn) encCancelBtn.addEventListener("click", () => { editingEncId = null; renderAdmSettings(); });
+
+    const encSaveBtn = document.getElementById("enc-save-item");
+    if (encSaveBtn) encSaveBtn.addEventListener("click", async () => {
+      const cat = document.getElementById("enc-cat").value || "north_norway";
+      const tVal = document.getElementById("enc-title").value.trim();
+      const bVal = document.getElementById("enc-body").value.trim();
+      if (!tVal || !bVal) return;
+      resetTranslateReport();
+      const [trT, trB] = await Promise.all([
+        autoTranslateToAllLangs(tVal, lang),
+        autoTranslateToAllLangs(bVal, lang)
+      ]);
+      const warn = formatTranslateWarning(lang);
+      const list = STORE.settings.customEncyclopedia || [];
+      if (editingEncId) {
+        const idx = list.findIndex(x => x.id === editingEncId);
+        if (idx >= 0) {
+          list[idx] = {
+            ...list[idx],
+            cat,
+            title: { ...(list[idx].title || {}), ...trT, [lang]: tVal },
+            body: { ...(list[idx].body || {}), ...trB, [lang]: bVal }
+          };
+        }
+        editingEncId = null;
+      } else {
+        list.unshift({
+          id: "cenc_" + Date.now(),
+          cat,
+          icon: cat === "north_norway" ? "❄️" : "📘",
+          visible: true,
+          title: trT,
+          body: trB
+        });
+      }
+      STORE.settings.customEncyclopedia = list;
+      saveStore(); renderAdmSettings(); renderAdmDisplay();
+      if (warn) alert(warn);
+    });
+
+    box.querySelectorAll(".adm-edit-enc").forEach(b => b.addEventListener("click", () => {
+      editingEncId = b.dataset.id; renderAdmSettings();
+    }));
+    box.querySelectorAll(".adm-vis-enc-chk").forEach(chk => chk.addEventListener("change", () => {
+      if (!isSuperAdmin()) return;
+      const it = (STORE.settings.customEncyclopedia || []).find(x => x.id === chk.dataset.id);
+      if (it) { it.visible = chk.checked; saveStore(); renderAdmSettings(); renderAdmDisplay(); }
+    }));
+    box.querySelectorAll(".adm-del-enc").forEach(b => b.addEventListener("click", () => {
+      if (!confirm(tAdm("confirmDel"))) return;
+      if (editingEncId === b.dataset.id) editingEncId = null;
+      STORE.settings.customEncyclopedia = (STORE.settings.customEncyclopedia || []).filter(x => x.id !== b.dataset.id);
       saveStore(); renderAdmSettings(); renderAdmDisplay();
     }));
 
@@ -5117,7 +5496,7 @@
         hgTabsSub: "Faner i Harstad-guiden:",
         hgTabServ: "🏛️ Offentlige tjenester", hgTabKids: "🎿 Barn & BUA", hgTabHalal: "🥩 Halal & matbutikker", hgTabTrans: "🚌 Transport & vinter",
         photosSub: "Bildealbum:", videosSub: "Videogalleri:", boardSub: "Styremedlemmer:",
-        sv: { membership: "Medlemskap (BankID)", donate: "Støtt oss (Vipps)", bylaws: "Vedtekter", mosque: "Vår moské", gallery: "Galleri", quranReader: "Den hellige Koranen", quranSchool: "Koranskolen", board: "Styret", about: "Om senteret", deals: "Tilbud i Harstad", harstadGuide: "Guide til Harstad & Halal", janazah: "Gravferd & Janazah", zakat: "Zakat- & Fitr-kalkulator", contact: "Kontakt & Hjelp" },
+        sv: { membership: "Medlemskap (BankID)", donate: "Støtt oss (Vipps)", bylaws: "Vedtekter", mosque: "Vår moské", gallery: "Galleri", quranReader: "Den hellige Koranen", quranSchool: "Koranskolen", board: "Styret", about: "Om senteret", encyclopedia: "Islamsk leksikon", deals: "Tilbud i Harstad", harstadGuide: "Guide til Harstad & Halal", janazah: "Gravferd & Janazah", zakat: "Zakat- & Fitr-kalkulator", contact: "Kontakt & Hjelp" },
         resetConfirm: "Vil du vise alle seksjoner, elementer, bønnetider og helligdager igjen?"
       },
       en: {
@@ -5150,7 +5529,7 @@
         hgTabsSub: "Harstad Guide Tabs:",
         hgTabServ: "🏛️ Public Services", hgTabKids: "🎿 Kids & BUA", hgTabHalal: "🥩 Halal & Groceries", hgTabTrans: "🚌 Transport & Winter",
         photosSub: "Photo Album:", videosSub: "Video Gallery:", boardSub: "Board Members:",
-        sv: { membership: "Membership (BankID)", donate: "Donate (Vipps)", bylaws: "Bylaws", mosque: "Our Mosque", gallery: "Gallery", quranReader: "The Holy Quran", quranSchool: "Quran School", board: "Board", about: "About Center", deals: "Harstad Deals", harstadGuide: "Harstad & Halal Guide", janazah: "Janazah & Burial", zakat: "Zakat & Fitr Calculator", contact: "Contact & Help" },
+        sv: { membership: "Membership (BankID)", donate: "Donate (Vipps)", bylaws: "Bylaws", mosque: "Our Mosque", gallery: "Gallery", quranReader: "The Holy Quran", quranSchool: "Quran School", board: "Board", about: "About Center", encyclopedia: "Islamic Encyclopedia", deals: "Harstad Deals", harstadGuide: "Harstad & Halal Guide", janazah: "Janazah & Burial", zakat: "Zakat & Fitr Calculator", contact: "Contact & Help" },
         resetConfirm: "Restore visibility for all sections, posts, prayers, and holidays?"
       },
       ar: {
@@ -5183,7 +5562,7 @@
         hgTabsSub: "تبويبات دليل هارستاد:",
         hgTabServ: "🏛️ الخدمات الأساسية", hgTabKids: "🎿 الأطفال و BUA", hgTabHalal: "🥩 المحلات الحلال", hgTabTrans: "🚌 المواصلات والشتاء",
         photosSub: "ألبوم الصور:", videosSub: "معرض الفيديو:", boardSub: "أعضاء مجلس الإدارة:",
-        sv: { membership: "العضوية (BankID)", donate: "ادعمنا (Vipps)", bylaws: "النظام الأساسي", mosque: "مسجدنا والقبلة", gallery: "المعرض", quranReader: "القرآن الكريم", quranSchool: "مدرسة القرآن", board: "مجلس الإدارة", about: "عن المركز", deals: "عروض وتخفيضات هارستاد", harstadGuide: "دليل هارستاد والحلال", janazah: "دليل الجنائز والدفن", zakat: "حاسبة الزكاة والفطر", contact: "اتصل بنا وطلب المساعدة" },
+        sv: { membership: "العضوية (BankID)", donate: "ادعمنا (Vipps)", bylaws: "النظام الأساسي", mosque: "مسجدنا والقبلة", gallery: "المعرض", quranReader: "القرآن الكريم", quranSchool: "مدرسة القرآن", board: "مجلس الإدارة", about: "عن المركز", encyclopedia: "الموسوعة الإسلامية", deals: "عروض وتخفيضات هارستاد", harstadGuide: "دليل هارستاد والحلال", janazah: "دليل الجنائز والدفن", zakat: "حاسبة الزكاة والفطر", contact: "اتصل بنا وطلب المساعدة" },
         resetConfirm: "هل تريد إعادة إظهار جميع الأقسام والعناصر ومواقيت الصلاة والعطل على الموقع؟"
       },
       ur: {
@@ -5206,7 +5585,7 @@
         campGlobal: "🎯 عطیات مہمات دکھائیں", hgTabsSub: "ہارسٹاڈ گائیڈ ٹیبز:",
         hgTabServ: "🏛️ خدمات", hgTabKids: "🎿 بچے اور BUA", hgTabHalal: "🥩 حلال", hgTabTrans: "🚌 ٹرانسپورٹ",
         photosSub: "تصاویر:", videosSub: "ویڈیوز:", boardSub: "بورڈ ارکان:",
-        sv: { membership: "رکنیت", donate: "عطیات", bylaws: "آئین", mosque: "مسجد", gallery: "گیلری", quranReader: "قرآنِ کریم", quranSchool: "قرآن اسکول", board: "بورڈ", about: "مرکز", deals: "ہارسٹاڈ آفرز", harstadGuide: "ہارسٹاڈ گائیڈ", janazah: "جنازہ گائیڈ", zakat: "زکوٰۃ کیلکولیٹر", contact: "رابطہ" },
+        sv: { membership: "رکنیت", donate: "عطیات", bylaws: "آئین", mosque: "مسجد", gallery: "گیلری", quranReader: "قرآنِ کریم", quranSchool: "قرآن اسکول", board: "بورڈ", about: "مرکز", encyclopedia: "اسلامی انسائیکلوپیڈیا", deals: "ہارسٹاڈ آفرز", harstadGuide: "ہارسٹاڈ گائیڈ", janazah: "جنازہ گائیڈ", zakat: "زکوٰۃ کیلکولیٹر", contact: "رابطہ" },
         resetConfirm: "کیا آپ تمام سیکشنز اور آئٹمز کو دوبارہ ظاہر کرنا چاہتے ہیں؟"
       },
       so: {
@@ -5229,7 +5608,7 @@
         campGlobal: "🎯 Muuji Ololayaasha Tabaruca", hgTabsSub: "Qaybaha Hagaha Harstad:",
         hgTabServ: "🏛️ Adeegyada", hgTabKids: "🎿 Carruurta & BUA", hgTabHalal: "🥩 Xalaal", hgTabTrans: "🚌 Gaadiidka",
         photosSub: "Sawirro:", videosSub: "Muuqaallo:", boardSub: "Guddiga:",
-        sv: { membership: "Xubinnimo", donate: "Tabaruc", bylaws: "Xeerar", mosque: "Masjidka", gallery: "Sawirro", quranReader: "Quraanka", quranSchool: "Dugsiga Quraanka", board: "Guddiga", about: "Xarunta", deals: "Qiimo-dhimis", harstadGuide: "Hagaha Harstad", janazah: "Janaasada", zakat: "Zakada", contact: "Xiriir" },
+        sv: { membership: "Xubinnimo", donate: "Tabaruc", bylaws: "Xeerar", mosque: "Masjidka", gallery: "Sawirro", quranReader: "Quraanka", quranSchool: "Dugsiga Quraanka", board: "Guddiga", about: "Xarunta", encyclopedia: "Qaamuuska Islaamka", deals: "Qiimo-dhimis", harstadGuide: "Hagaha Harstad", janazah: "Janaasada", zakat: "Zakada", contact: "Xiriir" },
         resetConfirm: "Ma rabtaa inaad dib u muujiso dhammaan qaybaha bogga?"
       },
       tr: {
@@ -5252,7 +5631,7 @@
         campGlobal: "🎯 Bağış Kampanyalarını Göster", hgTabsSub: "Harstad Rehberi Sekmeleri:",
         hgTabServ: "🏛️ Kamu Hizmetleri", hgTabKids: "🎿 Çocuklar & BUA", hgTabHalal: "🥩 Helal", hgTabTrans: "🚌 Ulaşım & Kış",
         photosSub: "Fotoğraflar:", videosSub: "Videolar:", boardSub: "Yönetim Kurulu:",
-        sv: { membership: "Üyelik", donate: "Bağış", bylaws: "Tüzük", mosque: "Camimiz", gallery: "Galeri", quranReader: "Kur'an-ı Kerim", quranSchool: "Kur'an Okulu", board: "Yönetim", about: "Hakkımızda", deals: "Harstad Fırsatları", harstadGuide: "Harstad & Helal", janazah: "Cenaze Rehberi", zakat: "Zekât & Fitre", contact: "İletişim" },
+        sv: { membership: "Üyelik", donate: "Bağış", bylaws: "Tüzük", mosque: "Camimiz", gallery: "Galeri", quranReader: "Kur'an-ı Kerim", quranSchool: "Kur'an Okulu", board: "Yönetim", about: "Hakkımızda", encyclopedia: "İslam Ansiklopedisi", deals: "Harstad Fırsatları", harstadGuide: "Harstad & Helal", janazah: "Cenaze Rehberi", zakat: "Zekât & Fitre", contact: "İletişim" },
         resetConfirm: "Tüm bölüm, haber, namaz vakti ve tatilleri tekrar görünür yapmak istiyor musunuz?"
       },
       ku: {
@@ -5275,7 +5654,7 @@
         campGlobal: "🎯 Kampanyayên Bexşê Nîşan Bide", hgTabsSub: "Beşên Rêbera Harstad:",
         hgTabServ: "🏛️ Xizmet", hgTabKids: "🎿 Zarok & BUA", hgTabHalal: "🥩 Helal", hgTabTrans: "🚌 Veguhastin",
         photosSub: "Wêne:", videosSub: "Vîdyo:", boardSub: "Desteya Rêveber:",
-        sv: { membership: "Endamtî", donate: "Bexş", bylaws: "Rêzikname", mosque: "Mizgeft", gallery: "Galerî", quranReader: "Qur'an", quranSchool: "Dibistana Quranê", board: "Deste", about: "Navend", deals: "Daxistinên Harstad", harstadGuide: "Rêbera Harstad", janazah: "Cenaze", zakat: "Zekat & Fitr", contact: "Têkilî" },
+        sv: { membership: "Endamtî", donate: "Bexş", bylaws: "Rêzikname", mosque: "Mizgeft", gallery: "Galerî", quranReader: "Qur'an", quranSchool: "Dibistana Quranê", board: "Deste", about: "Navend", encyclopedia: "Ansîklopediya Îslamî", deals: "Daxistinên Harstad", harstadGuide: "Rêbera Harstad", janazah: "Cenaze", zakat: "Zekat & Fitr", contact: "Têkilî" },
         resetConfirm: "Tu dixwazî hemû beş û hêmanên malperê dîsa nîşan bidî?"
       }
     };
@@ -5297,7 +5676,7 @@
     const secOn = secDefs.filter(([k]) => vis[k] !== false).length;
 
     // 2. Quick Icons & Services
-    const svcKeys = ["membership", "donate", "bylaws", "mosque", "gallery", "quranReader", "quranSchool", "board", "about", "deals", "harstadGuide", "janazah", "zakat", "contact"];
+    const svcKeys = ["membership", "donate", "bylaws", "mosque", "gallery", "quranReader", "encyclopedia", "quranSchool", "board", "about", "deals", "harstadGuide", "janazah", "zakat", "contact"];
     const svcOn = svcKeys.filter(k => vis.services[k] !== false).length;
 
     // 3. Prayer Elements & Individual Prayers
@@ -5458,6 +5837,8 @@
         </div>
         <div class="vis-check-grid">
           ${pill('data-v-sec="donationCampaigns"', vis.donationCampaigns !== false, escapeHtml(L.campGlobal))}
+          ${pill('data-v-sec="donationRecurring"', vis.donationRecurring !== false, escapeHtml(lang === "ar" ? "🔄 عرض تبويب التبرع الشهري الثابت" : "🔄 Monthly Recurring Donations Tab"))}
+          ${pill('data-v-sec="encyclopediaNorthNorway"', vis.encyclopediaNorthNorway !== false, escapeHtml(lang === "ar" ? "❄️ عرض قسم المسلم في شمال النرويج" : "❄️ Muslim in Northern Norway Section"))}
           ${allCamp.map(c => pill(`data-v-camp="${escapeHtml(c.id)}"`, c.active !== false, `💛 ${escapeHtml(pickLang(c.title, lang))}`)).join("")}
         </div>
         <div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.hgTabsSub)}</div>
@@ -6285,6 +6666,15 @@
     get: () => STORE,
     save: saveStore,
     applyCloudUpdate,
+    addRecurringPledge: (pledge) => {
+      STORE.recurringPledges = STORE.recurringPledges || [];
+      STORE.recurringPledges.unshift({
+        id: "pl_" + Date.now(),
+        date: getHarstadTodayISO(),
+        ...pledge
+      });
+      saveStore(true);
+    },
     addMember: (member) => {
       STORE.members = STORE.members || [];
       const existingIdx = STORE.members.findIndex(m => m.fnr && m.fnr === member.fnr);

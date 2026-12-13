@@ -14,11 +14,11 @@
   <script>
     (function(){try{var l=localStorage.getItem("nks_lang");if(l&&/^(nb|en|ar|ur|so|tr|ku)$/.test(l)){document.documentElement.lang=l;document.documentElement.dir=(l==="ar"||l==="ur")?"rtl":"ltr";}}catch(e){}})();
   </script>
-  <link rel="icon" type="image/png" href="images/logo-main.png?v=10.61" />
+  <link rel="icon" type="image/png" href="images/logo-main.png?v=10.62" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.61" />
+  <link rel="stylesheet" href="css/styles.css?v=10.62" />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <style id="nks-quran-reader-styles">
     .qr-toolbar {
@@ -1340,6 +1340,225 @@
       }
     }
   </style>
+  <style id="nks-encyclopedia-recurring-styles">
+    /* Comprehensive Islamic Encyclopedia + Northern Norway Section + Qaf AI */
+    .enc-mode-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .enc-mode-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd7e6;
+      background: #f8fbff;
+      color: #0b2239;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .enc-mode-btn:hover {
+      border-color: #c99738;
+      transform: translateY(-1px);
+    }
+    .enc-mode-btn.active {
+      background: linear-gradient(135deg, #0b2239 0%, #15385c 100%);
+      color: #f6dc9b;
+      border-color: #c99738;
+      box-shadow: 0 4px 12px rgba(11, 34, 57, 0.18);
+    }
+    .enc-mode-btn.is-north.active {
+      background: linear-gradient(135deg, #0c3554 0%, #155e75 100%);
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+    .enc-qaf-box {
+      background: linear-gradient(135deg, #091d31 0%, #133457 60%, #1a4569 100%);
+      color: #ffffff;
+      border: 1.5px solid #c99738;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(11, 34, 57, 0.14);
+    }
+    .enc-qaf-box h4 {
+      margin: 0 0 5px;
+      color: #f6dc9b;
+      font-size: 0.98rem;
+    }
+    .enc-qaf-box p {
+      margin: 0 0 10px;
+      font-size: 0.83rem;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.55;
+    }
+    .enc-qaf-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .enc-qaf-row input {
+      flex: 1 1 220px;
+      background: rgba(255, 255, 255, 0.96);
+      color: #0b2239;
+      border: 1px solid #c99738;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .enc-qaf-reply {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(246, 220, 155, 0.45);
+      font-size: 0.87rem;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+    .enc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .enc-item {
+      border: 1.5px solid #dce4ee;
+      border-radius: 12px;
+      background: #ffffff;
+      overflow: hidden;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .enc-item[open] {
+      border-color: #c99738;
+      box-shadow: 0 4px 14px rgba(11, 34, 57, 0.08);
+    }
+    .enc-item.is-north {
+      border-color: #bae6fd;
+      background: #f8fcff;
+    }
+    .enc-item.is-north[open] {
+      border-color: #0284c7;
+    }
+    .enc-item summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 800;
+      color: #0b2239;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+    .enc-item summary::-webkit-details-marker { display: none; }
+    .enc-item-body {
+      padding: 0 15px 14px;
+      border-top: 1px dashed #e2e8f0;
+      padding-top: 11px;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: #1e293b;
+      white-space: pre-line;
+    }
+    .enc-item-foot {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .enc-enum-box {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px solid #a7f3d0;
+      background: #f0fdf7;
+    }
+    .enum-pill-halal {
+      display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 0.75rem; font-weight: 800;
+      background: #dcfce7; color: #065f46; border: 1px solid #86efac; white-space: nowrap;
+    }
+    .enum-pill-check {
+      display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 0.75rem; font-weight: 800;
+      background: #fef3c7; color: #92400e; border: 1px solid #fde68a; white-space: nowrap;
+    }
+    .enum-pill-avoid {
+      display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 0.75rem; font-weight: 800;
+      background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; white-space: nowrap;
+    }
+    /* Recurring Monthly Donations (Faste gaver) */
+    .rec-hero-box {
+      background: linear-gradient(135deg, #0b2239 0%, #15385c 100%);
+      color: #ffffff;
+      border: 1.5px solid #c99738;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .rec-hero-box h4 { margin: 0 0 6px; color: #f6dc9b; font-size: 1.05rem; }
+    .rec-hero-box p { margin: 0; font-size: 0.87rem; color: rgba(255,255,255,0.9); line-height: 1.6; }
+    .rec-amt-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .rec-amt-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd7e6;
+      background: #ffffff;
+      color: #0b2239;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      direction: ltr;
+      transition: all 0.15s ease;
+    }
+    .rec-amt-btn.active {
+      background: #0b2239;
+      color: #f6dc9b;
+      border-color: #c99738;
+      box-shadow: 0 3px 10px rgba(11, 34, 57, 0.2);
+    }
+    .rec-copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: #f8fbff;
+      border: 1px solid #dce4ee;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .rec-copy-row small {
+      display: block;
+      font-size: 0.75rem;
+      color: #64748b;
+      font-weight: 700;
+    }
+    .rec-copy-row strong {
+      font-size: 0.96rem;
+      color: #0b2239;
+      word-break: break-word;
+    }
+    @media (max-width: 600px) {
+      .enc-mode-bar { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
   <!-- ======================================================================
@@ -1349,7 +1568,7 @@
     <div class="container header-inner">
       <a href="#top" class="brand-link" id="brand-home-link">
         <div class="header-logo-wrap">
-          <img src="images/logo-main.png?v=10.61" alt="Nor Kultursenter Harstad" />
+          <img src="images/logo-main.png?v=10.62" alt="Nor Kultursenter Harstad" />
         </div>
         <div class="brand-text">
           <span class="brand-name" data-i18n="brandName">Nor Kultursenter</span>
@@ -1369,6 +1588,9 @@
           <div class="dropdown-menu" role="menu">
             <button type="button" class="dropdown-item" data-modal="modal-quran-reader" data-vis-service="quranReader">
               <img src="images/icon-quran-book.png" class="di-img" alt="" /><span id="dd-quran-book-label">Den hellige Koranen</span>
+            </button>
+            <button type="button" class="dropdown-item" data-modal="modal-encyclopedia" data-vis-service="encyclopedia">
+              <img src="images/icon-encyclopedia.png?v=10.62" class="di-img" alt="" /><span id="dd-encyclopedia-label">Islamsk leksikon</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-quran-school" data-vis-service="quranSchool">
               <img src="images/icon-quran-book.png" class="di-img" alt="" /><span data-i18n="ddQuranSchool">Koranskolen</span>
@@ -1583,6 +1805,10 @@
             <img src="images/icon-quran-book.png" alt="القرآن الكريم" />
             <span id="qi-quran-book-label">Den hellige Koranen</span>
           </button>
+          <button type="button" class="quick-icon-btn" data-modal="modal-encyclopedia" data-vis-service="encyclopedia" id="qi-encyclopedia-btn">
+            <img src="images/icon-encyclopedia.png?v=10.62" alt="Islamsk leksikon" />
+            <span id="qi-encyclopedia-label">Islamsk leksikon</span>
+          </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-harstad-guide" data-vis-service="harstadGuide" id="qi-harstad-guide-btn">
             <img src="images/icon-harstad-guide.png" alt="" />
             <span id="qi-harstad-guide-label">Guide til Harstad &amp; Halal</span>
@@ -1674,7 +1900,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-logo-wrap">
-            <img src="images/logo-main.png?v=10.61" alt="Nor Kultursenter Harstad Logo" />
+            <img src="images/logo-main.png?v=10.62" alt="Nor Kultursenter Harstad Logo" />
           </div>
           <div class="footer-col">
             <h4 data-i18n="footerOrgName">NOR KULTURSENTER HARSTAD</h4>
@@ -1697,6 +1923,7 @@
             <li data-vis-service="janazah"><button type="button" class="footer-link-btn" data-modal="modal-janazah" id="ft-janazah-label">🕊️ Gravferd &amp; Janazah</button></li>
             <li data-vis-service="zakat"><button type="button" class="footer-link-btn" data-modal="modal-zakat" id="ft-zakat-label">⚖️ Zakat- &amp; Fitr-kalkulator</button></li>
             <li data-vis-service="deals"><button type="button" class="footer-link-btn" data-modal="modal-deals" id="ft-deals-label">🏷️ Tilbud i Harstad</button></li>
+            <li data-vis-service="encyclopedia"><button type="button" class="footer-link-btn" data-modal="modal-encyclopedia" id="ft-encyclopedia-label">📚 Islamsk leksikon</button></li>
           </ul>
         </div>
 
@@ -1886,6 +2113,23 @@
         <button type="button" class="modal-close" data-close-modal>&times;</button>
       </div>
       <div class="modal-body" id="deals-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Comprehensive Islamic Encyclopedia + Muslim in Northern Norway + Qaf AI Modal -->
+  <div class="modal-backdrop" id="modal-encyclopedia">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-head">
+        <h3 style="display:inline-flex;align-items:center;gap:8px;margin:0;">
+          <img src="images/icon-encyclopedia.png?v=10.62" alt="" style="width:28px;height:28px;object-fit:contain;" />
+          <span id="encyclopedia-modal-title">📚 Islamsk leksikon &amp; Muslim i Nord-Norge</span>
+        </h3>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="btn btn-gold btn-sm" id="btn-print-encyclopedia">🖨️ <span data-i18n="btnPrint">Skriv ut</span></button>
+          <button type="button" class="modal-close" data-close-modal>&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" id="encyclopedia-modal-body"></div>
     </div>
   </div>
 
@@ -2084,15 +2328,16 @@
   <div id="print-root" aria-hidden="true"></div>
 
   <!-- Scripts (Static architecture — works on any web host / GitHub Pages) -->
-  <script src="js/translations.js?v=10.61"></script>
-  <script src="js/tawkit-engine.js?v=10.61"></script>
-  <script src="js/bylaws.js?v=10.61"></script>
-  <script src="js/site-data.js?v=10.61"></script>
-  <script src="js/auth-admin.js?v=10.61"></script>
-  <script src="js/app.js?v=10.61"></script>
+  <script src="js/translations.js?v=10.62"></script>
+  <script src="js/tawkit-engine.js?v=10.62"></script>
+  <script src="js/bylaws.js?v=10.62"></script>
+  <script src="js/site-data.js?v=10.62"></script>
+  <script src="js/auth-admin.js?v=10.62"></script>
+  <script src="js/encyclopedia-data.js?v=10.62"></script>
+  <script src="js/app.js?v=10.62"></script>
   <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-sync.js?v=10.61"></script>
+  <script src="js/firebase-sync.js?v=10.62"></script>
 </body>
 </html>

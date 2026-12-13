@@ -93,6 +93,7 @@
     else if (id === "modal-janazah") renderJanazahModal();
     else if (id === "modal-zakat") renderZakatModal();
     else if (id === "modal-deals") renderDealsModal();
+    else if (id === "modal-encyclopedia") renderEncyclopediaModal();
   }
 
   // =========================================================================
@@ -939,7 +940,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=10.61")) || (await loadImg("images/logo.png"));
+    const logoIm = (await loadImg("images/logo-main.png?v=10.62")) || (await loadImg("images/logo.png"));
     if (logoIm) {
       const logoSize = 124;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -3485,7 +3486,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=10.61" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.62" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -5002,6 +5003,11 @@
     setTxt("harstad-guide-modal-title", "🧭 " + lbl.guide);
     setTxt("janazah-modal-title", "🕊️ " + lbl.janazah);
     setTxt("zakat-modal-title", "⚖️ " + lbl.zakat + " (NOK)");
+    const encUi = (window.NKS_ENCYCLOPEDIA_UI && (window.NKS_ENCYCLOPEDIA_UI[currentLang] || window.NKS_ENCYCLOPEDIA_UI.nb)) || { iconLabel: "Islamsk leksikon", modalTitle: "📚 Islamsk leksikon" };
+    setTxt("dd-encyclopedia-label", encUi.iconLabel);
+    setTxt("qi-encyclopedia-label", encUi.iconLabel);
+    setTxt("ft-encyclopedia-label", "📚 " + encUi.iconLabel);
+    setTxt("encyclopedia-modal-title", encUi.modalTitle);
   }
 
   function formatNokNum(val) {
@@ -5009,10 +5015,191 @@
     return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   }
 
+  let donateActiveTab = "recurring"; // "recurring" | "onetime"
+  let recurringAmount = 200;
+  let recurringPurposeKey = "mosque"; // "mosque" | "quran" | "relief"
+
+  const RECURRING_UI = {
+    nb: {
+      tabRec: "🔄 Fast månedlig giver",
+      tabOne: "💛 Engangsdonasjon & kampanjer",
+      heroTitle: "Bli fast månedlig giver (Faste gaver)",
+      heroDesc: "Et fast månedlig bidrag gir Nor Kultursenter Harstad forutsigbarhet til å dekke drift, oppvarming, Koranskolen og fellesskapsaktiviteter hele året.",
+      chooseAmt: "Velg månedlig beløp (NOK):",
+      customAmtPh: "Eget beløp (NOK)",
+      choosePurpose: "Velg formål:",
+      purposes: { mosque: "Moskeen & generell drift", quran: "Koranskolen & barn/ungdom", relief: "Sosial støtte & fellesskap" },
+      bankHead: "🏦 Alternativ 1: Fast bankoverføring / AvtaleGiro (0 % gebyr – klar nå)",
+      lblAcc: "Kontonummer", lblAmt: "Månedlig beløp", lblMsg: "Melding / Referanse", lblKid: "KID (AvtaleGiro)",
+      bankSteps: "Slik oppretter du i nettbanken din (SpareBank 1 Nord-Norge, DNB m.fl.) på 1 minutt:\n1. Åpne «Fast betaling» eller «Ny overføring» i mobilbanken.\n2. Lim inn kontonummeret, beløpet og meldingen over.\n3. Velg gjentakelse «Månedlig» og bekreft med BankID.",
+      vippsHead: "📱 Alternativ 2: Vipps Faste Betalinger (månedlig trekk)",
+      vippsBtnLive: "Start fast avtale med Vipps ↗",
+      vippsBtnLink: "Åpne Vipps fast giver-side ↗",
+      vippsNotActive: "Vipps Faste Betalinger aktiveres direkte her så snart Vipps-avtalen er koblet til. Du kan bruke Vipps-nummeret nedenfor eller fast bankoverføring i dag.",
+      vippsBusy: "⏳ Kobler til Vipps...",
+      vippsErr: "Kunne ikke starte Vipps-avtale akkurat nå. Prøv fast bankoverføring eller prøv igjen senere.",
+      taxNote: "🧾 Skattefradrag: Gaver fra kr 500 i året gir rett til skattefradrag etter gjeldende regler når fødselsnummer oppgis.",
+      pledgeToggle: "✍️ Registrer deg som fast giver hos senteret (valgfritt)",
+      pledgeDesc: "La styret vite at du har satt opp fast månedlig gave (lagres lokalt/konfidensielt for oversikt).",
+      pledgeName: "Fullt navn *", pledgePhone: "Telefon / E-post *", pledgeBtn: "Registrer fast giver-avtale",
+      pledgeOk: "✅ Tusen takk! Din faste giver-registrering er mottatt. Måtte Allah belønne deg rikelig."
+    },
+    en: {
+      tabRec: "🔄 Monthly Recurring Donor",
+      tabOne: "💛 One-Time Donation & Campaigns",
+      heroTitle: "Become a Monthly Recurring Donor (Faste gaver)",
+      heroDesc: "A regular monthly contribution gives Nor Kultursenter Harstad stable funding for mosque upkeep, heating, the Quran School, and community activities year-round.",
+      chooseAmt: "Choose monthly amount (NOK):",
+      customAmtPh: "Custom amount (NOK)",
+      choosePurpose: "Select purpose:",
+      purposes: { mosque: "Mosque & General Upkeep", quran: "Quran School & Youth", relief: "Social Relief & Community" },
+      bankHead: "🏦 Option 1: Monthly Bank Standing Order / AvtaleGiro (0% fees – Ready Now)",
+      lblAcc: "Bank Account", lblAmt: "Monthly Amount", lblMsg: "Payment Reference", lblKid: "KID (AvtaleGiro)",
+      bankSteps: "Set up in your Norwegian bank app (SpareBank 1 Nord-Norge, DNB, etc.) in 1 minute:\n1. Open “Fast betaling” (Standing Order) in your banking app.\n2. Paste the account number, monthly amount, and message above.\n3. Select “Monthly” frequency and confirm with BankID.",
+      vippsHead: "📱 Option 2: Vipps Recurring Payments (Vipps Faste Betalinger)",
+      vippsBtnLive: "Start Monthly Vipps Agreement ↗",
+      vippsBtnLink: "Open Vipps Monthly Donor Link ↗",
+      vippsNotActive: "Direct Vipps Recurring checkout will go live once the center's Vipps Recurring API is linked. You can use the Vipps number below or a monthly bank standing order today.",
+      vippsBusy: "⏳ Connecting to Vipps...",
+      vippsErr: "Could not start Vipps Recurring right now. Please use Bank Standing Order or try again.",
+      taxNote: "🧾 Tax Deduction: Donations of 500 NOK or more per year qualify for Norwegian tax deduction (Skattefradrag) when your national ID is registered.",
+      pledgeToggle: "✍️ Register your monthly pledge with the center (optional)",
+      pledgeDesc: "Let the center track expected monthly support (stored confidentially).",
+      pledgeName: "Full Name *", pledgePhone: "Phone or Email *", pledgeBtn: "Save Monthly Pledge",
+      pledgeOk: "✅ Thank you! Your monthly donor pledge has been recorded. May Allah reward you abundantly."
+    },
+    ar: {
+      tabRec: "🔄 التبرع الشهري الثابت (Faste gaver)",
+      tabOne: "💛 تبرع لمرة واحدة والحملات",
+      heroTitle: "كن متبرعاً شهرياً ثابتاً للمركز (الصدقة الجارية المستمرة)",
+      heroDesc: "أحب الأعمال إلى الله أدومها وإن قلّ؛ تبرعك الشهري الثابت يمنح مركز نور الثقافي بهارستاد استقراراً لتغطية الإيجار والتدفئة ومدرسة القرآن وأنشطة الجالية طوال العام.",
+      chooseAmt: "اختر قيمة التبرع الشهري (NOK):",
+      customAmtPh: "مبلغ آخر (NOK)",
+      choosePurpose: "اختر جهة الصرف:",
+      purposes: { mosque: "المسجد والمصاريف التشغيلية العامة", quran: "مدرسة القرآن وأنشطة الأطفال والشباب", relief: "صندوق التكافل والإفطار الأسري" },
+      bankHead: "🏦 الخيار الأول: التحويل البنكي الشهري التلقائي (Fast betaling / AvtaleGiro) — يعمل فوراً بدون عمولات",
+      lblAcc: "رقم الحساب البنكي", lblAmt: "المبلغ الشهري", lblMsg: "رسالة التحويل (Melding)", lblKid: "رقم KID (إن وُجد)",
+      bankSteps: "طريقة التفعيل في تطبيق بنكك النرويجي (SpareBank 1 Nord-Norge أو DNB وغيرها) خلال دقيقة واحدة:\n1. افتح خيار «Fast betaling» (دفع شهري ثابت) في تطبيق البنك.\n2. انسخ والصق رقم الحساب والمبلغ الشهري ورسالة التحويل أعلاه.\n3. اختر التكرار «Månedlig» (شهرياً) وأكّد عبر BankID.",
+      vippsHead: "📱 الخيار الثاني: الاشتراك الشهري عبر Vipps (Vipps Faste Betalinger)",
+      vippsBtnLive: "تفعيل الاشتراك الشهري عبر Vipps ↗",
+      vippsBtnLink: "فتح رابط الاشتراك الشهري في Vipps ↗",
+      vippsNotActive: "تم تجهيز البنية التقنية لـ Vipps Faste Betalinger بالكامل، وسيُفعّل الزر المباشر فور ربط مفاتيح Vipps من لوحة التحكم. يمكنك حالياً استخدام التحويل البنكي الشهري (بدون أي عمولة) أو رقم Vipps أدناه.",
+      vippsBusy: "⏳ جارٍ الاتصال ببوابة Vipps...",
+      vippsErr: "تعذّر بدء اشتراك Vipps الآن؛ يمكنك استخدام التحويل البنكي الشهري أو المحاولة لاحقاً.",
+      taxNote: "🧾 الإعفاء الضريبي (Skattefradrag): التبرعات ابتداءً من 500 كرونة سنوياً مؤهلة للخصم الضريبي وفق قواعد Skatteetaten عند تزويد المركز بالرقم الوطني.",
+      pledgeToggle: "✍️ تسجيل تعهّد متبرع شهري لدى إدارة المركز (اختياري)",
+      pledgeDesc: "إشعار اختياري لإدارة المركز بضبطك للتحويل الشهري لمتابعة الاستدامة المالية (يُحفظ بسرّية).",
+      pledgeName: "الاسم الكامل *", pledgePhone: "رقم الهاتف أو البريد الإلكتروني *", pledgeBtn: "تسجيل تعهّد التبرع الشهري",
+      pledgeOk: "✅ جزاكم الله خيراً! تم تسجيل تعهّدكم بالتبرع الشهري بنجاح."
+    },
+    ur: {
+      tabRec: "🔄 ماہانہ مستقل عطیہ (Faste gaver)",
+      tabOne: "💛 یک وقتی عطیہ اور مہمات",
+      heroTitle: "ماہانہ مستقل عطیہ دہندہ بنیں",
+      heroDesc: "آپ کا مستقل ماہانہ تعاون ہارسٹاڈ میں مسجد، قرآن اسکول اور کمیونٹی کی سرگرمیوں کو پورا سال مستحکم رکھتا ہے۔",
+      chooseAmt: "ماہانہ رقم منتخب کریں (NOK):",
+      customAmtPh: "مخصوص رقم (NOK)",
+      choosePurpose: "مقصد منتخب کریں:",
+      purposes: { mosque: "مسجد اور عمومی اخراجات", quran: "قرآن اسکول اور نوجوان", relief: "سماجی امداد اور افطار" },
+      bankHead: "🏦 طریقہ 1: ماہانہ بینک ٹرانسفر (Fast betaling / AvtaleGiro — 0% فیس)",
+      lblAcc: "بینک اکاؤنٹ", lblAmt: "ماہانہ رقم", lblMsg: "حوالہ پیغام", lblKid: "KID نمبر",
+      bankSteps: "اپنی نارویجن بینک ایپ میں 1 منٹ میں سیٹ کریں:\n1. «Fast betaling» کھولیں۔\n2. اوپر دیا گیا اکاؤنٹ، رقم اور پیغام کاپی پیسٹ کریں۔\n3. «Månedlig» (ماہانہ) منتخب کر کے BankID سے تصدیق کریں۔",
+      vippsHead: "📱 طریقہ 2: Vipps ماہانہ ادائیگی (Vipps Faste Betalinger)",
+      vippsBtnLive: "Vipps ماہانہ معاہدہ شروع کریں ↗",
+      vippsBtnLink: "Vipps ماہانہ لنک کھولیں ↗",
+      vippsNotActive: "Vipps Recurring API جڑنے کے بعد یہاں سے براہِ راست فعال ہو جائے گا۔ فی الحال بینک ٹرانسفر یا نیچے Vipps نمبر استعمال کریں۔",
+      vippsBusy: "⏳ Vipps سے رابطہ ہو رہا ہے...",
+      vippsErr: "ابھی Vipps شروع نہیں ہو سکا۔",
+      taxNote: "🧾 ٹیکس رعایت (Skattefradrag): سالانہ 500 NOK یا زائد عطیہ پر ٹیکس چھوٹ ملتی ہے۔",
+      pledgeToggle: "✍️ مرکز کے پاس اپنا ماہانہ عہد درج کریں (اختیاری)",
+      pledgeDesc: "انتظامیہ کی آگاہی کے لیے خفیہ اندراج۔",
+      pledgeName: "مکمل نام *", pledgePhone: "فون یا ای میل *", pledgeBtn: "ماہانہ عہد محفوظ کریں",
+      pledgeOk: "✅ جزاک اللہ خیر! آپ کا ماہانہ عہد محفوظ ہو گیا۔"
+    },
+    so: {
+      tabRec: "🔄 Tabaruc Billeed Joogto ah",
+      tabOne: "💛 Tabaruc Hal Mar ah & Ololayaal",
+      heroTitle: "Noqo Taageere Billeed Joogto ah (Faste gaver)",
+      heroDesc: "Tabaruca billeedka ah wuxuu Nor Kultursenter Harstad siiyaa xasillooni dhaqaale oo sanadka oo dhan ah.",
+      chooseAmt: "Dooro qaddarka bisha (NOK):",
+      customAmtPh: "Qaddar kale (NOK)",
+      choosePurpose: "Dooro ujeeddada:",
+      purposes: { mosque: "Masjidka & hawlaha guud", quran: "Dugsiga Quraanka & dhallinyarada", relief: "Taageerada bulshada" },
+      bankHead: "🏦 Habka 1aad: Xawaaladda Bangiga Billeedka (Fast betaling — 0% kharash)",
+      lblAcc: "Koontada Bangiga", lblAmt: "Qaddarka Bisha", lblMsg: "Fariinta / Tixraaca", lblKid: "KID (AvtaleGiro)",
+      bankSteps: "Ku samee abka bangigaaga 1 daqiiqo:\n1. Fur «Fast betaling».\n2. Koobiyeey oo geli koontada, qaddarka iyo fariinta.\n3. Dooro «Månedlig» oo ku xaqiiji BankID.",
+      vippsHead: "📱 Habka 2aad: Vipps Faste Betalinger (Billeed)",
+      vippsBtnLive: "Bilow heshiiska Vipps ↗",
+      vippsBtnLink: "Fur linkiga Vipps ↗",
+      vippsNotActive: "Vipps Faste Betalinger halkan ayuu ka shaqayn doonaa marka la xiro API-ga. Hadda isticmaal bangiga ama lambarka Vipps.",
+      vippsBusy: "⏳ Waxaa lagu xirmayaa Vipps...",
+      vippsErr: "Vipps hadda ma furmin; fadlan isticmaal bangiga.",
+      taxNote: "🧾 Canshuur-dhaafka (Skattefradrag): Tabaruca ka bilowda 500 NOK sanadkii wuxuu xaq u leeyahay canshuur-dhaaf.",
+      pledgeToggle: "✍️ Diiwaangeli ballanqaadkaaga billeedka (ikhtiyaari)",
+      pledgeDesc: "Si guddiga xaruntu u ogaado taageeradaada.",
+      pledgeName: "Magaca oo buuxa *", pledgePhone: "Telefoon / Iimayl *", pledgeBtn: "Kaydi ballanqaadka",
+      pledgeOk: "✅ Mahadsanid! Ballanqaadkaaga billeedka waa la diiwaangeliyay."
+    },
+    tr: {
+      tabRec: "🔄 Aylık Düzenli Bağış",
+      tabOne: "💛 Tek Seferlik Bağış & Kampanyalar",
+      heroTitle: "Aylık Düzenli Bağışçı Olun (Faste gaver)",
+      heroDesc: "Düzenli aylık katkınız, Nor Kultursenter Harstad'ın cami giderleri, ısınma, Kur'an Okulu ve toplum faaliyetleri için yıl boyu istikrar sağlar.",
+      chooseAmt: "Aylık tutar seçin (NOK):",
+      customAmtPh: "Diğer tutar (NOK)",
+      choosePurpose: "Amaç seçin:",
+      purposes: { mosque: "Cami & Genel Giderler", quran: "Kur'an Okulu & Gençlik", relief: "Sosyal Yardımlaşma" },
+      bankHead: "🏦 Seçenek 1: Banka Otomatik Ödeme / AvtaleGiro (%0 komisyon – Hemen Hazır)",
+      lblAcc: "Hesap Numarası", lblAmt: "Aylık Tutar", lblMsg: "Açıklama (Melding)", lblKid: "KID (AvtaleGiro)",
+      bankSteps: "Norveç banka uygulamanızda 1 dakikada kurun:\n1. «Fast betaling» menüsünü açın.\n2. Yukarıdaki hesap no, tutar ve açıklamayı yapıştırın.\n3. «Månedlig» (Aylık) seçip BankID ile onaylayın.",
+      vippsHead: "📱 Seçenek 2: Vipps Düzenli Ödeme (Vipps Faste Betalinger)",
+      vippsBtnLive: "Vipps Aylık Aboneliği Başlat ↗",
+      vippsBtnLink: "Vipps Aylık Bağış Sayfasını Aç ↗",
+      vippsNotActive: "Vipps Recurring API bağlantısı tamamlandığında doğrudan buradan aktif olacaktır. Bugün komisyonsuz banka talimatı veya aşağıdaki Vipps numarasını kullanabilirsiniz.",
+      vippsBusy: "⏳ Vipps'e bağlanılıyor...",
+      vippsErr: "Vipps şu anda başlatılamadı; banka talimatını kullanabilirsiniz.",
+      taxNote: "🧾 Vergi İndirimi (Skattefradrag): Yıllık 500 NOK ve üzeri bağışlar vergi indirimine tabidir.",
+      pledgeToggle: "✍️ Aylık bağış taahhüdünüzü merkeze bildirin (isteğe bağlı)",
+      pledgeDesc: "Yönetimin aylık bütçe planlaması için gizli kayıt.",
+      pledgeName: "Ad Soyad *", pledgePhone: "Telefon veya E-posta *", pledgeBtn: "Aylık Taahhüdü Kaydet",
+      pledgeOk: "✅ Teşekkürler! Aylık bağış taahhüdünüz kaydedildi."
+    },
+    ku: {
+      tabRec: "🔄 Bexşa Mehane ya Sabît",
+      tabOne: "💛 Bexşa Yek-Carî & Kampanya",
+      heroTitle: "Bibe Bexşkarê Mehane yê Sabît (Faste gaver)",
+      heroDesc: "Alîkariya te ya mehane ya sabît ji bo mizgeft, germkirin, Dibistana Quranê û çalakiyên Nor Kultursenter Harstad aramiyê peyda dike.",
+      chooseAmt: "Mîqdara mehane hilbijêre (NOK):",
+      customAmtPh: "Mîqdareke din (NOK)",
+      choosePurpose: "Armancê hilbijêre:",
+      purposes: { mosque: "Mizgeft & Xizmetên Giştî", quran: "Dibistana Quranê & Ciwan", relief: "Alîkariya Civakî" },
+      bankHead: "🏦 Rêya 1em: Veguhestina Bankê ya Mehane (Fast betaling — 0% komîsyon)",
+      lblAcc: "Hejmara Hesabê", lblAmt: "Mîqdara Mehane", lblMsg: "Peyam (Melding)", lblKid: "KID (AvtaleGiro)",
+      bankSteps: "Di sepana bankê ya Norwêcê de di 1 deqîqeyê de saz bike:\n1. «Fast betaling» veke.\n2. Hejmara hesabê, mîqdar û peyamê kopî bike.\n3. «Månedlig» (Mehane) hilbijêre û bi BankID piştrast bike.",
+      vippsHead: "📱 Rêya 2em: Vipps Faste Betalinger (Mehane)",
+      vippsBtnLive: "Peymana Vipps a Mehane Dest Pê Bike ↗",
+      vippsBtnLink: "Girêdana Vipps a Mehane Veke ↗",
+      vippsNotActive: "Dema Vipps Recurring API were girêdan dê li vir rasterast bixebite. Îro tu dikarî veguhestina bankê ya mehane bikar bînî.",
+      vippsBusy: "⏳ Bi Vipps re tê girêdan...",
+      vippsErr: "Niha Vipps venebû; tu dikarî veguhestina bankê bikar bînî.",
+      taxNote: "🧾 Kêmkirina Bacê (Skattefradrag): Bexşên ji 500 NOK salane mafê kêmkirina bacê hene.",
+      pledgeToggle: "✍️ Soza xwe ya mehane li cem navendê tomar bike (bijarte)",
+      pledgeDesc: "Ji bo plansaziya rêveberiyê bi nepenî tê parastin.",
+      pledgeName: "Navê Temam *", pledgePhone: "Telefon an E-name *", pledgeBtn: "Soza Mehane Tomar bike",
+      pledgeOk: "✅ Spas! Soza te ya bexşa mehane hat tomarkirin."
+    }
+  };
+
   function renderDonateModal() {
     const body = document.getElementById("donate-modal-body");
     if (!body) return;
     const s = S.get().settings || {};
+    const visDon = (S.get().visibility) || {};
+    const recCfg = s.recurringDonation || { enabled: true, amounts: [100, 200, 300, 500], vippsRecurringUrl: "", vippsRecurringApiUrl: "", avtaleGiroKid: "", taxDeductibleEnabled: false };
+    const showRecurring = visDon.donationRecurring !== false && recCfg.enabled !== false;
+    if (!showRecurring && donateActiveTab === "recurring") donateActiveTab = "onetime";
+
+    const rui = RECURRING_UI[currentLang] || RECURRING_UI.nb;
     const vippsCode = (s.vippsCode || "").trim();
     const isVippsUrl = /^(https?:|vipps:)/i.test(vippsCode);
     const VIPPS_EXTRA_I18N = {
@@ -5025,7 +5212,209 @@
       ku: { code: "Koda / Girêdana Vipps:", open: "Li Vipps Veke ↗", campHead: "🎯 Kampanyayên Bexşê yên Çalak", raisedLbl: "Komkirî", goalLbl: "Armanc", zakatCta: "⚖️ Hesabkerê Zekat û Fitrê Veke (NOK)" }
     };
     const vx = VIPPS_EXTRA_I18N[currentLang] || VIPPS_EXTRA_I18N.nb;
-    const visDon = (S.get().visibility) || {};
+
+    const topTabsHtml = showRecurring ? `
+      <div class="admin-tabs" style="margin-bottom:14px;">
+        <button type="button" class="admin-tab-btn ${donateActiveTab === "recurring" ? "active" : ""}" data-donate-tab="recurring">${U.escapeHtml(rui.tabRec)}</button>
+        <button type="button" class="admin-tab-btn ${donateActiveTab === "onetime" ? "active" : ""}" data-donate-tab="onetime">${U.escapeHtml(rui.tabOne)}</button>
+      </div>` : "";
+
+    if (showRecurring && donateActiveTab === "recurring") {
+      const presetAmts = (Array.isArray(recCfg.amounts) && recCfg.amounts.length) ? recCfg.amounts : [100, 200, 300, 500];
+      const bankAcc = s.bankAccount || "4750.00.00000";
+      const purposeText = (rui.purposes && rui.purposes[recurringPurposeKey]) || "Moské";
+      const refMessage = `Fast giver – ${recurringPurposeKey === "quran" ? "Koranskolen" : (recurringPurposeKey === "relief" ? "Sosial stotte" : "Nor Kultursenter")}`;
+
+      body.innerHTML = `
+        ${topTabsHtml}
+        <div class="rec-hero-box">
+          <h4>🔄 ${U.escapeHtml(rui.heroTitle)}</h4>
+          <p>${U.escapeHtml(rui.heroDesc)}</p>
+        </div>
+
+        <div class="form-grid-2" style="margin-bottom:12px;">
+          <div>
+            <label style="font-weight:800;font-size:0.86rem;color:var(--andalus-deep);display:block;">${U.escapeHtml(rui.chooseAmt)}</label>
+            <div class="rec-amt-pills">
+              ${presetAmts.map(a => `<button type="button" class="rec-amt-btn ${recurringAmount === a ? "active" : ""}" data-rec-amt="${a}">${a} NOK</button>`).join("")}
+            </div>
+            <input type="number" id="rec-custom-amt" class="form-control" min="20" step="10" value="${recurringAmount}" placeholder="${U.escapeHtml(rui.customAmtPh)}" />
+          </div>
+          <div>
+            <label for="rec-purpose-sel" style="font-weight:800;font-size:0.86rem;color:var(--andalus-deep);display:block;margin-bottom:8px;">${U.escapeHtml(rui.choosePurpose)}</label>
+            <select id="rec-purpose-sel" class="form-control">
+              <option value="mosque" ${recurringPurposeKey === "mosque" ? "selected" : ""}>🕌 ${U.escapeHtml(rui.purposes.mosque)}</option>
+              <option value="quran" ${recurringPurposeKey === "quran" ? "selected" : ""}>📖 ${U.escapeHtml(rui.purposes.quran)}</option>
+              <option value="relief" ${recurringPurposeKey === "relief" ? "selected" : ""}>🤝 ${U.escapeHtml(rui.purposes.relief)}</option>
+            </select>
+            ${recCfg.taxDeductibleEnabled ? `<div class="alert-box alert-info" style="margin-top:10px;font-size:0.8rem;">${U.escapeHtml(rui.taxNote)}</div>` : ""}
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <!-- Path 1: Instant Bank Standing Order / AvtaleGiro -->
+          <div class="board-card" style="border-color:#c99738;">
+            <h4 style="margin:0 0 10px;color:var(--andalus-deep);font-size:0.95rem;">${U.escapeHtml(rui.bankHead)}</h4>
+            <div class="rec-copy-row">
+              <div><small>${U.escapeHtml(rui.lblAcc)}</small><strong dir="ltr">${U.escapeHtml(bankAcc)}</strong></div>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-val="${U.escapeHtml(bankAcc)}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
+            </div>
+            <div class="rec-copy-row">
+              <div><small>${U.escapeHtml(rui.lblAmt)}</small><strong id="rec-bank-amt-disp" dir="ltr">${recurringAmount} NOK / mnd</strong></div>
+              <button type="button" class="btn btn-outline btn-sm" id="rec-copy-amt-btn" data-copy-val="${recurringAmount}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
+            </div>
+            <div class="rec-copy-row">
+              <div><small>${U.escapeHtml(rui.lblMsg)}</small><strong id="rec-bank-msg-disp" dir="ltr">${U.escapeHtml(refMessage)}</strong></div>
+              <button type="button" class="btn btn-outline btn-sm" id="rec-copy-msg-btn" data-copy-val="${U.escapeHtml(refMessage)}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
+            </div>
+            ${recCfg.avtaleGiroKid ? `
+              <div class="rec-copy-row">
+                <div><small>${U.escapeHtml(rui.lblKid)}</small><strong dir="ltr">${U.escapeHtml(recCfg.avtaleGiroKid)}</strong></div>
+                <button type="button" class="btn btn-outline btn-sm" data-copy-val="${U.escapeHtml(recCfg.avtaleGiroKid)}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
+              </div>` : ""}
+            <p style="margin:8px 0 0;font-size:0.8rem;color:var(--ink-muted);line-height:1.65;white-space:pre-line;">${U.escapeHtml(rui.bankSteps)}</p>
+          </div>
+
+          <!-- Path 2: Vipps Faste Betalinger (Recurring API + Direct Link Ready) -->
+          <div class="board-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <h4 style="margin:0 0 10px;color:var(--andalus-deep);font-size:0.95rem;">${U.escapeHtml(rui.vippsHead)}</h4>
+              ${recCfg.vippsRecurringApiUrl ? `
+                <button type="button" id="btn-start-vipps-recurring-api" class="btn" style="width:100%;background:var(--vipps,#ff5b24);color:#fff;font-weight:800;padding:11px 14px;border-radius:10px;">
+                  💛 ${U.escapeHtml(rui.vippsBtnLive)} (<span id="rec-vipps-amt-lbl">${recurringAmount}</span> NOK)
+                </button>
+                <div id="rec-vipps-api-msg" class="alert-box alert-warn" style="display:none;margin-top:8px;font-size:0.82rem;"></div>
+              ` : (recCfg.vippsRecurringUrl ? `
+                <a href="${U.escapeHtml(recCfg.vippsRecurringUrl)}" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%;display:inline-flex;justify-content:center;background:var(--vipps,#ff5b24);color:#fff;font-weight:800;padding:11px 14px;border-radius:10px;">
+                  💛 ${U.escapeHtml(rui.vippsBtnLink)}
+                </a>
+              ` : `
+                <div class="alert-box alert-info" style="font-size:0.82rem;line-height:1.6;">${U.escapeHtml(rui.vippsNotActive)}</div>
+              `)}
+
+              <div class="rec-copy-row" style="margin-top:10px;">
+                <div><small>${U.escapeHtml(U.tMain("donateVippsLbl"))}</small><strong style="color:var(--vipps);" dir="ltr">${U.escapeHtml(s.vippsNumber || "123456")}</strong></div>
+                <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(s.vippsNumber || "123456")}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
+              </div>
+              ${s.vippsQrImage ? `<div style="text-align:center;margin-top:8px;"><img src="${U.escapeHtml(U.safeMediaUrl ? U.safeMediaUrl(s.vippsQrImage) : s.vippsQrImage)}" alt="Vipps QR" style="width:128px;height:128px;object-fit:contain;margin:0 auto;border:1px solid var(--border);border-radius:10px;" /></div>` : ""}
+            </div>
+            <div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);font-size:0.79rem;color:var(--ink-muted);">
+              <strong>${U.escapeHtml(U.tMain("footerOrgName"))}</strong> • ${U.escapeHtml(U.tMain("footerOrgNr"))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Monthly Donor Pledge Registration -->
+        <details style="margin-top:14px;border:1px solid var(--border);border-radius:12px;padding:12px;background:#f8fbff;">
+          <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.88rem;">${U.escapeHtml(rui.pledgeToggle)}</summary>
+          <p style="margin:8px 0 10px;font-size:0.82rem;color:var(--ink-muted);">${U.escapeHtml(rui.pledgeDesc)}</p>
+          <form id="rec-pledge-form">
+            <div class="form-grid-2">
+              <div class="form-group"><label>${U.escapeHtml(rui.pledgeName)}</label><input type="text" id="rec-pl-name" class="form-control" required /></div>
+              <div class="form-group"><label>${U.escapeHtml(rui.pledgePhone)}</label><input type="text" id="rec-pl-contact" class="form-control" dir="ltr" required /></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">${U.escapeHtml(rui.pledgeBtn)}</button>
+            <div id="rec-pl-feedback" class="alert-box alert-success" style="display:none;margin-top:8px;font-size:0.84rem;"></div>
+          </form>
+        </details>
+      `;
+
+      const syncRecurringDisplays = () => {
+        const amtDisp = document.getElementById("rec-bank-amt-disp");
+        const amtCopy = document.getElementById("rec-copy-amt-btn");
+        const vLbl = document.getElementById("rec-vipps-amt-lbl");
+        if (amtDisp) amtDisp.textContent = `${recurringAmount} NOK / mnd`;
+        if (amtCopy) amtCopy.dataset.copyVal = String(recurringAmount);
+        if (vLbl) vLbl.textContent = String(recurringAmount);
+        body.querySelectorAll(".rec-amt-btn").forEach(b => {
+          b.classList.toggle("active", Number(b.dataset.recAmt) === recurringAmount);
+        });
+      };
+
+      body.querySelectorAll(".rec-amt-btn").forEach(btn => btn.addEventListener("click", () => {
+        recurringAmount = Number(btn.dataset.recAmt) || 200;
+        const inp = document.getElementById("rec-custom-amt");
+        if (inp) inp.value = String(recurringAmount);
+        syncRecurringDisplays();
+      }));
+
+      const custInp = document.getElementById("rec-custom-amt");
+      if (custInp) custInp.addEventListener("input", () => {
+        const v = Math.round(Number(custInp.value));
+        if (Number.isFinite(v) && v >= 20) {
+          recurringAmount = v;
+          syncRecurringDisplays();
+        }
+      });
+
+      const purpSel = document.getElementById("rec-purpose-sel");
+      if (purpSel) purpSel.addEventListener("change", () => {
+        recurringPurposeKey = purpSel.value || "mosque";
+        const newRef = `Fast giver – ${recurringPurposeKey === "quran" ? "Koranskolen" : (recurringPurposeKey === "relief" ? "Sosial stotte" : "Nor Kultursenter")}`;
+        const mDisp = document.getElementById("rec-bank-msg-disp");
+        const mCopy = document.getElementById("rec-copy-msg-btn");
+        if (mDisp) mDisp.textContent = newRef;
+        if (mCopy) mCopy.dataset.copyVal = newRef;
+      });
+
+      const apiBtn = document.getElementById("btn-start-vipps-recurring-api");
+      if (apiBtn && recCfg.vippsRecurringApiUrl) {
+        apiBtn.addEventListener("click", async () => {
+          const msgEl = document.getElementById("rec-vipps-api-msg");
+          const origHtml = apiBtn.innerHTML;
+          apiBtn.disabled = true;
+          apiBtn.textContent = rui.vippsBusy;
+          if (msgEl) msgEl.style.display = "none";
+          try {
+            const res = await fetch(recCfg.vippsRecurringApiUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                amountNok: recurringAmount,
+                purpose: purposeText,
+                interval: "MONTH",
+                lang: currentLang
+              })
+            });
+            const data = await res.json();
+            if (res.ok && data && data.vippsConfirmationUrl) {
+              window.location.href = data.vippsConfirmationUrl;
+              return;
+            }
+            throw new Error((data && data.error) || "Vipps error");
+          } catch {
+            if (msgEl) { msgEl.style.display = "block"; msgEl.textContent = "⚠️ " + rui.vippsErr; }
+          } finally {
+            apiBtn.disabled = false;
+            apiBtn.innerHTML = origHtml;
+          }
+        });
+      }
+
+      const plForm = document.getElementById("rec-pledge-form");
+      if (plForm) plForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nm = document.getElementById("rec-pl-name").value.trim();
+        const ct = document.getElementById("rec-pl-contact").value.trim();
+        if (!nm || !ct) return;
+        if (typeof S.addRecurringPledge === "function") {
+          S.addRecurringPledge({
+            name: nm,
+            phone: ct.includes("@") ? "" : ct,
+            email: ct.includes("@") ? ct : "",
+            amountNok: recurringAmount,
+            purpose: purposeText,
+            method: "Fast giver"
+          });
+        }
+        const fb = document.getElementById("rec-pl-feedback");
+        if (fb) { fb.style.display = "block"; fb.textContent = rui.pledgeOk; }
+        plForm.reset();
+      });
+      return;
+    }
+
+    // TAB 2: ONE-TIME DONATIONS & FUNDRAISING CAMPAIGNS
     const activeCampaigns = visDon.donationCampaigns === false ? [] : (s.donationCampaigns || []).filter(c => c && c.active !== false);
 
     const campaignsHtml = activeCampaigns.length ? `
@@ -5062,6 +5451,7 @@
       </div>` : "";
 
     body.innerHTML = `
+      ${topTabsHtml}
       <div style="text-align:center;margin-bottom:14px;">
         <img src="images/icon-vipps.png" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
@@ -5108,6 +5498,272 @@
         </div>
       </div>
     `;
+  }
+
+  // =========================================================================
+  // 12A. COMPREHENSIVE 7-LANGUAGE ISLAMIC ENCYCLOPEDIA + NORTHERN NORWAY + QAF AI
+  // =========================================================================
+  let encActiveCat = "all"; // "all" | "north_norway" | "islam_pillars" | "iman_pillars" | "worship" | "family_ethics"
+  let encSearchQuery = "";
+  let encEnumQuery = "";
+
+  function getAllEncyclopediaEntries() {
+    const builtin = Array.isArray(window.NKS_ENCYCLOPEDIA_ENTRIES) ? window.NKS_ENCYCLOPEDIA_ENTRIES : [];
+    const custom = ((S.get().settings && S.get().settings.customEncyclopedia) || []).filter(e => e && e.visible !== false);
+    const vis = (S.get().visibility) || {};
+    const combined = [...custom, ...builtin];
+    return combined.filter(e => {
+      if (e.cat === "north_norway" && vis.encyclopediaNorthNorway === false) return false;
+      return true;
+    });
+  }
+
+  async function launchQafAiSearch(questionText, includeNorthCtx) {
+    const s = S.get().settings || {};
+    const ui = (window.NKS_ENCYCLOPEDIA_UI && (window.NKS_ENCYCLOPEDIA_UI[currentLang] || window.NKS_ENCYCLOPEDIA_UI.nb)) || {};
+    const qafUrl = (s.qafUrl || "https://qaf.ai/").trim();
+    const qafApi = (s.qafApiEndpoint || "").trim();
+
+    let finalQ = String(questionText || "").trim();
+    if (finalQ && includeNorthCtx) {
+      const ctxTag = currentLang === "ar"
+        ? " (أقيم في شمال النرويج – هارستاد)"
+        : (currentLang === "nb" ? " (Bosatt i Nord-Norge – Harstad)" : " (Living in Northern Norway – Harstad)");
+      if (!finalQ.includes("Harstad") && !finalQ.includes("هارستاد")) finalQ += ctxTag;
+    }
+
+    if (finalQ && navigator.clipboard) {
+      try { await navigator.clipboard.writeText(finalQ); } catch {}
+    }
+
+    // If an admin-configured Qaf API endpoint exists, query it live inside the modal
+    if (qafApi && finalQ) {
+      const replyEl = document.getElementById("enc-qaf-reply-box");
+      if (replyEl) {
+        replyEl.style.display = "block";
+        replyEl.textContent = ui.qafApiLoading || "Loading...";
+      }
+      try {
+        const res = await fetch(qafApi, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: finalQ, lang: currentLang })
+        });
+        const data = await res.json();
+        const ans = data && (data.answer || data.response || data.text);
+        if (res.ok && ans && replyEl) {
+          replyEl.textContent = ans;
+          return;
+        }
+      } catch {}
+      if (replyEl) replyEl.textContent = ui.qafApiErr || "";
+    }
+
+    if (finalQ && typeof window.NKS_TOAST === "function") {
+      window.NKS_TOAST(ui.qafCopied || "✅ Copied!", "success", 5500);
+    }
+    const targetUrl = finalQ ? (qafUrl + (qafUrl.includes("?") ? "&" : "?") + "q=" + encodeURIComponent(finalQ)) : qafUrl;
+    window.open(targetUrl, "_blank", "noopener,noreferrer");
+  }
+
+  function renderEncyclopediaModal() {
+    const body = document.getElementById("encyclopedia-modal-body");
+    if (!body) return;
+    const ui = (window.NKS_ENCYCLOPEDIA_UI && (window.NKS_ENCYCLOPEDIA_UI[currentLang] || window.NKS_ENCYCLOPEDIA_UI.nb)) || {};
+    const cats = ui.cats || {};
+    const vis = (S.get().visibility) || {};
+    const showNorth = vis.encyclopediaNorthNorway !== false;
+    if (!showNorth && encActiveCat === "north_norway") encActiveCat = "all";
+
+    const allEntries = getAllEncyclopediaEntries();
+    const q = encSearchQuery.trim().toLowerCase();
+    const filtered = allEntries.filter(item => {
+      if (encActiveCat !== "all" && item.cat !== encActiveCat) return false;
+      if (!q) return true;
+      const hay = `${U.pickLang(item.title, currentLang)} ${U.pickLang(item.body, currentLang)} ${U.pickLang(item.title, "ar")} ${U.pickLang(item.title, "nb")}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    const enumData = Array.isArray(window.NKS_ENUMBERS_DATA) ? window.NKS_ENUMBERS_DATA : [];
+    const eq = (encEnumQuery || encSearchQuery).trim().toLowerCase();
+    const filteredEnums = enumData.filter(en => {
+      if (!eq) return true;
+      return `${en.code} ${U.pickLang(en.info, currentLang)} ${en.info.nb || ""} ${en.info.ar || ""}`.toLowerCase().includes(eq);
+    });
+    const showEnumsTable = showNorth && (encActiveCat === "north_norway" || (q && filteredEnums.length > 0));
+
+    const catOrder = ["all", ...(showNorth ? ["north_norway"] : []), "islam_pillars", "iman_pillars", "worship", "family_ethics"];
+    const catCounts = {};
+    catOrder.forEach(c => {
+      catCounts[c] = c === "all" ? allEntries.length : allEntries.filter(e => e.cat === c).length;
+    });
+
+    const isNorthMode = encActiveCat === "north_norway";
+    const origin = getSiteOriginUrl();
+
+    const cardsHtml = filtered.length ? filtered.map((item, idx) => {
+      const tStr = U.pickLang(item.title, currentLang);
+      const bStr = U.pickLang(item.body, currentLang);
+      const catLabel = cats[item.cat] || item.cat;
+      const isNorthItem = item.cat === "north_norway";
+      const waMsg = [
+        `📚 *${tStr}*`,
+        bStr,
+        "",
+        `🏛️ ${U.tMain("brandName")} – Harstad`,
+        `🔗 ${origin}?open=encyclopedia${isNorthItem ? "&mode=north" : ""}`
+      ].join("\n");
+      return `
+        <details class="enc-item ${isNorthItem ? "is-north" : ""}" ${idx === 0 && (q || encActiveCat !== "all") ? "open" : ""}>
+          <summary>
+            <span>${U.escapeHtml(item.icon || "📘")} ${U.escapeHtml(tStr)}</span>
+            <span class="hg-badge ${isNorthItem ? "is-green" : ""}">${U.escapeHtml(catLabel)}</span>
+          </summary>
+          <div class="enc-item-body">
+            <div>${U.escapeHtml(bStr)}</div>
+            <div class="enc-item-foot">
+              <button type="button" class="btn btn-sm btn-wa-share" data-wa-text="${U.escapeHtml(waMsg)}">💬 ${U.escapeHtml(ui.btnShare || "WhatsApp")}</button>
+              <button type="button" class="btn btn-outline btn-sm enc-ask-qaf-topic" data-qaf-q="${U.escapeHtml(tStr)}" data-qaf-north="${isNorthItem ? "1" : "0"}">🤖 ${U.escapeHtml(ui.qafBtn || "Qaf AI ↗")}</button>
+            </div>
+          </div>
+        </details>`;
+    }).join("") : `<div class="alert-box alert-warn">${U.escapeHtml(ui.empty || "")}</div>`;
+
+    const enumsHtml = showEnumsTable ? `
+      <div class="enc-enum-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h4 style="margin:0;color:#065f46;font-size:0.96rem;">${U.escapeHtml(ui.enumTitle || "")}</h4>
+          <input type="search" id="enc-enum-search" class="form-control" style="max-width:300px;padding:6px 10px;font-size:0.84rem;" value="${U.escapeHtml(encEnumQuery)}" placeholder="${U.escapeHtml(ui.enumSearchPh || "")}" />
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>${U.escapeHtml(ui.enumColCode || "Code")}</th>
+                <th>${U.escapeHtml(ui.enumColStatus || "Status")}</th>
+                <th>${U.escapeHtml(ui.enumColInfo || "Info")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filteredEnums.map(en => {
+                const stCls = en.status === "halal" ? "enum-pill-halal" : (en.status === "avoid" ? "enum-pill-avoid" : "enum-pill-check");
+                const stTxt = en.status === "halal" ? ui.stHalal : (en.status === "avoid" ? ui.stAvoid : ui.stCheck);
+                return `
+                  <tr>
+                    <td style="white-space:nowrap;"><strong>${U.escapeHtml(en.code)}</strong></td>
+                    <td><span class="${stCls}">${U.escapeHtml(stTxt || en.status)}</span></td>
+                    <td style="white-space:normal;min-width:210px;">${U.escapeHtml(U.pickLang(en.info, currentLang))}</td>
+                  </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>` : "";
+
+    body.innerHTML = `
+      <p class="alert-box alert-info" style="font-size:0.86rem;margin-bottom:12px;">${U.escapeHtml(ui.subtitle || "")}</p>
+
+      ${showNorth ? `
+        <div class="enc-mode-bar">
+          <button type="button" class="enc-mode-btn ${!isNorthMode ? "active" : ""}" data-enc-cat="all">${U.escapeHtml(ui.modeAll || "Full Encyclopedia")}</button>
+          <button type="button" class="enc-mode-btn is-north ${isNorthMode ? "active" : ""}" data-enc-cat="north_norway">${U.escapeHtml(ui.modeNorth || "Muslim in Northern Norway")}</button>
+        </div>` : ""}
+
+      <div style="margin-bottom:10px;">
+        <input type="search" id="enc-search-input" class="form-control" value="${U.escapeHtml(encSearchQuery)}" placeholder="${U.escapeHtml(ui.searchPh || "")}" />
+      </div>
+
+      <div class="filter-pills" style="margin-bottom:12px;">
+        ${catOrder.map(ck => `
+          <button type="button" class="filter-pill ${encActiveCat === ck ? "active" : ""}" data-enc-cat="${ck}">
+            ${U.escapeHtml(cats[ck] || ck)} (${catCounts[ck] || 0})
+          </button>`).join("")}
+      </div>
+
+      <!-- Qaf AI Research Integration Box -->
+      <div class="enc-qaf-box">
+        <h4>${U.escapeHtml(ui.qafTitle || "Qaf AI")}</h4>
+        <p>${U.escapeHtml(ui.qafDesc || "")}</p>
+        <div class="enc-qaf-row">
+          <input type="text" id="enc-qaf-input" value="${U.escapeHtml(encSearchQuery)}" placeholder="${U.escapeHtml(ui.qafPh || "")}" />
+          <button type="button" class="btn btn-gold btn-sm" id="btn-enc-ask-qaf">${U.escapeHtml(ui.qafBtn || "Ask Qaf AI ↗")}</button>
+        </div>
+        ${showNorth ? `
+          <label style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:0.8rem;color:#fde68a;cursor:pointer;font-weight:700;">
+            <input type="checkbox" id="enc-qaf-north-ctx" ${isNorthMode ? "checked" : ""} />
+            <span>${U.escapeHtml(ui.qafCtx || "")}</span>
+          </label>` : ""}
+        <div id="enc-qaf-reply-box" class="enc-qaf-reply" style="display:none;"></div>
+      </div>
+
+      <div class="enc-list">${cardsHtml}</div>
+      ${enumsHtml}
+
+      <div class="alert-box alert-warn" style="margin-top:16px;font-size:0.82rem;line-height:1.65;">
+        ${U.escapeHtml(ui.disclaimer || "")}
+      </div>
+    `;
+
+    // Build print-ready HTML
+    const isRtl = document.documentElement.dir === "rtl";
+    body.dataset.printHtml = `
+      <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
+        <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
+          <img src="images/logo-main.png?v=10.62" style="width:52px;height:52px;object-fit:contain;" />
+          <div>
+            <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
+            <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
+          </div>
+        </div>
+        ${filtered.map(item => `
+          <div style="margin-bottom:10px;page-break-inside:avoid;border-bottom:1px solid #e2e8f0;padding-bottom:8px;">
+            <h4 style="margin:0 0 4px;font-size:10.5pt;color:#0b2239;">${U.escapeHtml(item.icon || "")} ${U.escapeHtml(U.pickLang(item.title, currentLang))}</h4>
+            <div style="font-size:9.3pt;line-height:1.65;white-space:pre-line;color:#1e293b;">${U.escapeHtml(U.pickLang(item.body, currentLang))}</div>
+          </div>`).join("")}
+        <p style="margin-top:10px;font-size:8pt;color:#475569;">${U.escapeHtml(ui.disclaimer || "")}</p>
+      </div>`;
+
+    const sInp = document.getElementById("enc-search-input");
+    if (sInp) {
+      sInp.addEventListener("input", () => {
+        encSearchQuery = sInp.value;
+        renderEncyclopediaModal();
+        const fresh = document.getElementById("enc-search-input");
+        if (fresh) { fresh.focus(); fresh.setSelectionRange(fresh.value.length, fresh.value.length); }
+      });
+    }
+    const eInp = document.getElementById("enc-enum-search");
+    if (eInp) {
+      eInp.addEventListener("input", () => {
+        encEnumQuery = eInp.value;
+        renderEncyclopediaModal();
+        const fresh = document.getElementById("enc-enum-search");
+        if (fresh) { fresh.focus(); fresh.setSelectionRange(fresh.value.length, fresh.value.length); }
+      });
+    }
+    const qBtn = document.getElementById("btn-enc-ask-qaf");
+    if (qBtn) {
+      qBtn.addEventListener("click", () => {
+        const qVal = (document.getElementById("enc-qaf-input") && document.getElementById("enc-qaf-input").value) || "";
+        const nCtx = !!(document.getElementById("enc-qaf-north-ctx") && document.getElementById("enc-qaf-north-ctx").checked);
+        launchQafAiSearch(qVal, nCtx);
+      });
+    }
+    const qInp = document.getElementById("enc-qaf-input");
+    if (qInp) {
+      qInp.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          const nCtx = !!(document.getElementById("enc-qaf-north-ctx") && document.getElementById("enc-qaf-north-ctx").checked);
+          launchQafAiSearch(qInp.value, nCtx);
+        }
+      });
+    }
+    body.querySelectorAll(".enc-ask-qaf-topic").forEach(btn => {
+      btn.addEventListener("click", () => {
+        launchQafAiSearch(btn.dataset.qafQ || "", btn.dataset.qafNorth === "1");
+      });
+    });
   }
 
   // =========================================================================
@@ -5862,6 +6518,7 @@
       ["modal-news-archive", "navNews", visSm.news !== false],
       ["modal-monthly-plan", "monthlyPlanBtn", visSm.prayerMonthlyBtn !== false],
       ["modal-holidays", "__holidays__", visSm.prayerHolidayBar !== false],
+      ["modal-encyclopedia", "__encyclopedia__", svSm.encyclopedia !== false],
       ["modal-deals", "__deals__", svSm.deals !== false],
       ["modal-harstad-guide", "__harstadGuide__", svSm.harstadGuide !== false],
       ["modal-janazah", "__janazah__", svSm.janazah !== false],
@@ -5873,7 +6530,7 @@
       <div class="board-grid">
         ${links.map(([mid, key]) => `
           <button type="button" class="btn btn-outline" style="justify-content:flex-start;" data-modal="${mid}">
-            🔗 ${U.escapeHtml(key === "__quranBook__" ? getQuranUi().iconLabel : (key === "__holidays__" ? ((HOLIDAYS_UI[currentLang] || HOLIDAYS_UI.nb).modalTitle) : (key === "__deals__" ? ("🏷️ " + (DEALS_UI[currentLang] || DEALS_UI.nb).modalTitle) : (key === "__harstadGuide__" ? ("🧭 " + (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).guide) : (key === "__janazah__" ? ("🕊️ " + (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah) : (key === "__zakat__" ? ("⚖️ " + (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).zakat) : U.tMain(key)))))))}
+            🔗 ${U.escapeHtml(key === "__quranBook__" ? getQuranUi().iconLabel : (key === "__holidays__" ? ((HOLIDAYS_UI[currentLang] || HOLIDAYS_UI.nb).modalTitle) : (key === "__encyclopedia__" ? ((window.NKS_ENCYCLOPEDIA_UI && (window.NKS_ENCYCLOPEDIA_UI[currentLang] || window.NKS_ENCYCLOPEDIA_UI.nb).modalTitle) || "📚 Islamsk leksikon") : (key === "__deals__" ? ("🏷️ " + (DEALS_UI[currentLang] || DEALS_UI.nb).modalTitle) : (key === "__harstadGuide__" ? ("🧭 " + (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).guide) : (key === "__janazah__" ? ("🕊️ " + (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah) : (key === "__zakat__" ? ("⚖️ " + (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).zakat) : U.tMain(key))))))))}
           </button>
         `).join("")}
       </div>`;
@@ -6321,6 +6978,16 @@
       }
     });
 
+    const encPrint = document.getElementById("btn-print-encyclopedia");
+    if (encPrint) encPrint.addEventListener("click", () => {
+      const pr = document.getElementById("print-root");
+      const body = document.getElementById("encyclopedia-modal-body");
+      if (pr && body && body.dataset.printHtml) {
+        pr.innerHTML = body.dataset.printHtml;
+        window.print();
+      }
+    });
+
     const mpDlPdf = document.getElementById("btn-download-monthly-pdf");
     if (mpDlPdf) mpDlPdf.addEventListener("click", () => downloadMonthlyPlanPdf("lbl-dl-monthly-pdf"));
 
@@ -6557,6 +7224,12 @@
       const zkTab = e.target.closest("[data-zk-tab]");
       if (zkTab) { zakatActiveTab = zkTab.dataset.zkTab; renderZakatModal(); return; }
 
+      const encCatBtn = e.target.closest("[data-enc-cat]");
+      if (encCatBtn) { encActiveCat = encCatBtn.dataset.encCat || "all"; renderEncyclopediaModal(); return; }
+
+      const donTabBtn = e.target.closest("[data-donate-tab]");
+      if (donTabBtn) { donateActiveTab = donTabBtn.dataset.donateTab || "recurring"; renderDonateModal(); return; }
+
       // Bylaws filters & Norwegian original toggle
       const bCat = e.target.closest("[data-bylaw-cat]");
       if (bCat) { bylawsCat = bCat.dataset.bylawCat; renderBylawsModal(); return; }
@@ -6664,6 +7337,14 @@
         setTimeout(() => openModal("modal-greetings"), 200);
       } else if (openType === "holidays") {
         setTimeout(() => openModal("modal-holidays"), 200);
+      } else if (openType === "encyclopedia") {
+        const modeParam = (sp.get("mode") || "").toLowerCase();
+        if (modeParam === "north" || modeParam === "north_norway") encActiveCat = "north_norway";
+        setTimeout(() => openModal("modal-encyclopedia"), 200);
+      } else if (openType === "donate") {
+        const tParam = (sp.get("tab") || "").toLowerCase();
+        if (tParam === "recurring" || tParam === "onetime") donateActiveTab = tParam;
+        setTimeout(() => openModal("modal-donate"), 200);
       } else if (openType === "deals") {
         const tParam = (sp.get("tab") || "").toLowerCase();
         if (tParam === "weekly" || tParam === "local") dealsActiveTab = tParam;
