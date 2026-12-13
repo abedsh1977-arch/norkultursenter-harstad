@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.53" />
+  <link rel="stylesheet" href="css/styles.css?v=10.54" />
   <style id="nks-news-typography-styles">
     .news-card-title {
       font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif !important;
@@ -75,6 +75,14 @@
       }
     }
   </style>
+  <style id="nks-wa-ics-styles">
+    .btn-wa-share {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #e8f8ef; color: #128c4a; border: 1px solid #a7e3c2;
+      font-weight: 700; transition: all 0.15s ease;
+    }
+    .btn-wa-share:hover { background: #25d366; color: #fff; border-color: #1fb858; }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -120,9 +128,9 @@
     </div>
   </main>
 
-  <script src="js/translations.js?v=10.53"></script>
-  <script src="js/site-data.js?v=10.53"></script>
-  <script src="js/auth-admin.js?v=10.53"></script>
+  <script src="js/translations.js?v=10.54"></script>
+  <script src="js/site-data.js?v=10.54"></script>
+  <script src="js/auth-admin.js?v=10.54"></script>
   <script>
     (function () {
       const U = window.NKS_UTILS;
@@ -274,6 +282,9 @@
                 <div class="news-meta"><span>📅 ${esc(item.date || "")}</span></div>
                 <h3 class="news-card-title">${esc(titleTxt)}</h3>
                 <p class="news-card-excerpt">${esc(msgTxt)}</p>
+                <div class="news-card-actions" style="margin-top:10px;">
+                  <a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🌐 https://norkultursenter.no/greetings.html")}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa-share">💬 WhatsApp</a>
+                </div>
               </div>
             </article>`;
         }).join("");
@@ -298,6 +309,6 @@
   <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-sync.js?v=10.53"></script>
+  <script src="js/firebase-sync.js?v=10.54"></script>
 </body>
 </html>

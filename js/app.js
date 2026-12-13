@@ -121,6 +121,7 @@
     updateBylawsPdfButtonLabel();
     updateQuranReaderLabels();
     updateCommunityToolLabels();
+    updateWaIcsLabels();
     const archSearch = document.getElementById("archive-search-input");
     if (archSearch) archSearch.placeholder = dict.searchMembersPh ? `${dict.navNews}...` : "...";
 
@@ -129,6 +130,168 @@
     if (admModal && admModal.classList.contains("open") && window.NKS_ADMIN && typeof window.NKS_ADMIN.refreshLanguage === "function") {
       window.NKS_ADMIN.refreshLanguage();
     }
+  }
+
+  // =========================================================================
+  // 2B. WHATSAPP SHARE & PHONE CALENDAR (.ICS) HELPERS (7 LANGUAGES)
+  // =========================================================================
+  const WA_ICS_UI = {
+    nb: { waBtn: "Del på WhatsApp", waShort: "WhatsApp", icsBtn: "Legg til i kalender (.ics)", icsAll: "Legg alle i kalender (.ics)", icsShort: "Kalender" },
+    en: { waBtn: "Share on WhatsApp", waShort: "WhatsApp", icsBtn: "Add to Calendar (.ics)", icsAll: "Add All to Calendar (.ics)", icsShort: "Calendar" },
+    ar: { waBtn: "مشاركة على واتساب", waShort: "واتساب", icsBtn: "أضف إلى التقويم (.ics)", icsAll: "أضف الكل للتقويم (.ics)", icsShort: "للتقويم" },
+    ur: { waBtn: "واٹس ایپ پر شیئر کریں", waShort: "واٹس ایپ", icsBtn: "کیلنڈر میں شامل کریں (.ics)", icsAll: "سب کیلنڈر میں شامل کریں (.ics)", icsShort: "کیلنڈر" },
+    so: { waBtn: "La wadaag WhatsApp", waShort: "WhatsApp", icsBtn: "Ku dar Kalandarka (.ics)", icsAll: "Ku dar dhammaan (.ics)", icsShort: "Kalandar" },
+    tr: { waBtn: "WhatsApp'ta Paylaş", waShort: "WhatsApp", icsBtn: "Takvime Ekle (.ics)", icsAll: "Tümünü Takvime Ekle (.ics)", icsShort: "Takvim" },
+    ku: { waBtn: "Li WhatsApp Parve bike", waShort: "WhatsApp", icsBtn: "Li Salnameyê Zêde bike (.ics)", icsAll: "Hemûyan Zêde bike (.ics)", icsShort: "Salname" }
+  };
+
+  function getWaIcsUi() {
+    return WA_ICS_UI[currentLang] || WA_ICS_UI.nb;
+  }
+
+  function updateWaIcsLabels() {
+    const ui = getWaIcsUi();
+    const setT = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+    setT("lbl-wa-prayers", ui.waShort);
+    setT("lbl-wa-article", ui.waShort);
+    setT("lbl-ics-article", ui.icsShort);
+    setT("lbl-ics-hol-all", ui.icsAll);
+  }
+
+  function openWhatsAppShare(text) {
+    const url = `https://wa.me/?text=${encodeURIComponent(String(text || "").trim())}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  function escapeIcsText(str) {
+    return String(str || "")
+      .replace(/\\/g, "\\\\")
+      .replace(/\r?\n/g, "\\n")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,");
+  }
+
+  function parseIsoDateYmd(dateStr) {
+    const s = String(dateStr || "").trim();
+    const m1 = s.match(/^(\d{4})[-.\/](\d{1,2})[-.\/](\d{1,2})/);
+    if (m1) return { y: Number(m1[1]), m: Number(m1[2]), d: Number(m1[3]) };
+    const m2 = s.match(/^(\d{1,2})[-.\/](\d{1,2})[-.\/](\d{4})/);
+    if (m2) return { y: Number(m2[3]), m: Number(m2[2]), d: Number(m2[1]) };
+    return null;
+  }
+
+  function fmtIcsYmd(y, m, d) {
+    return `${y}${String(m).padStart(2, "0")}${String(d).padStart(2, "0")}`;
+  }
+
+  function downloadIcsFile(filename, events) {
+    if (!Array.isArray(events) || !events.length) return;
+    const nowStamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+    const lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Nor Kultursenter Harstad//Website Calendar//NO",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH"
+    ];
+    events.forEach((ev, idx) => {
+      const ymd = parseIsoDateYmd(ev.iso);
+      if (!ymd) return;
+      const startStr = fmtIcsYmd(ymd.y, ymd.m, ymd.d);
+      const nextDt = new Date(Date.UTC(ymd.y, ymd.m - 1, ymd.d + 1));
+      const endStr = fmtIcsYmd(nextDt.getUTCFullYear(), nextDt.getUTCMonth() + 1, nextDt.getUTCDate());
+      const uid = `${ev.uid || ("nks-" + startStr + "-" + idx)}@norkultursenter.no`;
+      lines.push("BEGIN:VEVENT");
+      lines.push(`UID:${uid}`);
+      lines.push(`DTSTAMP:${nowStamp}`);
+      lines.push(`DTSTART;VALUE=DATE:${startStr}`);
+      lines.push(`DTEND;VALUE=DATE:${endStr}`);
+      lines.push(`SUMMARY:${escapeIcsText(ev.title || "Nor Kultursenter Harstad")}`);
+      if (ev.desc) lines.push(`DESCRIPTION:${escapeIcsText(ev.desc)}`);
+      lines.push(`LOCATION:${escapeIcsText(ev.location || "Nor Kultursenter Harstad, Strandgata 19, 9405 Harstad")}`);
+      lines.push("END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    const blob = new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename || "norkultursenter-harstad.ics";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  }
+
+  function shareTodayPrayersWhatsApp() {
+    if (!window.TawkitEngine) return;
+    const p = getHarstadNowParts();
+    const t = window.TawkitEngine.computeDay(p.year, p.month, p.day);
+    const gregStr = formatLocalizedDate(p.now, currentLang);
+    const hijriStr = formatHijriDate(p.now, currentLang);
+    const jumuahTime = (S.get().settings && S.get().settings.jumuahTime) || "12:30";
+    const isFri = new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay() === 5;
+    const lines = [
+      `🕌 *${U.tMain("prayerTitle")}*`,
+      `📅 ${gregStr}`,
+      `🌙 ${hijriStr}`,
+      "",
+      `• ${U.tMain("fajr")}: *${t.fajr}*`,
+      `• ${U.tMain("sunriseLabel")}: ${t.sunrise}`,
+      `• ${U.tMain("dhuhr")}: *${t.dhuhr}*`,
+      `• ${U.tMain("asr")}: *${t.asr}*`,
+      `• ${U.tMain("maghrib")}: *${t.maghrib}*`,
+      `• ${U.tMain("isha")}: *${t.isha}*`
+    ];
+    if (isFri) lines.push(`• ${U.tMain("jumuah")}: *${jumuahTime}*`);
+    lines.push("", `📍 ${U.tMain("brandName")} – Strandgata 19, Harstad`, "🌐 https://norkultursenter.no");
+    openWhatsAppShare(lines.join("\n"));
+  }
+
+  function shareArticleWhatsApp(id) {
+    const item = (S.get().news || []).find(n => n.id === id);
+    if (!item) return;
+    const title = U.pickLang(item.title, currentLang);
+    const excerpt = U.pickLang(item.excerpt, currentLang);
+    const cat = getCategoryLabel(item.category);
+    const lines = [
+      `📰 *${title}*`,
+      `🏷️ ${cat} | 📅 ${item.date || ""}`,
+      excerpt ? `\n${excerpt}` : "",
+      `\n🏛️ ${U.tMain("brandName")} – Harstad`,
+      "🌐 https://norkultursenter.no"
+    ].filter(Boolean);
+    openWhatsAppShare(lines.join("\n"));
+  }
+
+  function downloadArticleIcs(id) {
+    const item = (S.get().news || []).find(n => n.id === id);
+    if (!item) return;
+    const title = U.pickLang(item.title, currentLang);
+    const excerpt = U.pickLang(item.excerpt, currentLang);
+    downloadIcsFile(`NKS-${item.date || "event"}.ics`, [{
+      uid: `news-${item.id}`,
+      iso: item.date || getTodayHarstadISO(),
+      title: `${title} — ${U.tMain("brandName")}`,
+      desc: `${excerpt}\nhttps://norkultursenter.no`
+    }]);
+  }
+
+  function shareGreetingWhatsApp(id) {
+    const item = (S.get().greetings || []).find(g => g.id === id);
+    if (!item) return;
+    const ui = GREETINGS_UI[currentLang] || GREETINGS_UI.nb;
+    const badge = item.type === "condolence" ? ui.badgeCo : ui.badgeGr;
+    const title = resolveGreetingField(item, "title");
+    const msg = resolveGreetingField(item, "message");
+    const lines = [
+      badge,
+      `*${title}*`,
+      msg,
+      `📅 ${item.date || ""}`,
+      `🏛️ ${U.tMain("brandName")} – Harstad`,
+      "🌐 https://norkultursenter.no/greetings.html"
+    ].filter(Boolean);
+    openWhatsAppShare(lines.join("\n"));
   }
 
   function applySectionVisibility() {
@@ -463,6 +626,9 @@
           <div class="news-meta"><span>📅 ${U.escapeHtml(item.date || "")}</span></div>
           <h3 class="news-card-title">${U.escapeHtml(resolveGreetingField(item, "title"))}</h3>
           <p class="news-card-excerpt">${U.escapeHtml(resolveGreetingField(item, "message"))}</p>
+          <div class="news-card-actions" style="margin-top:8px;">
+            <button type="button" class="btn btn-sm btn-wa-share" data-wa-greeting="${U.escapeHtml(item.id)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}">💬 ${U.escapeHtml(getWaIcsUi().waShort)}</button>
+          </div>
         </div>
       </article>`;
   }
@@ -1452,7 +1618,7 @@
           <td style="white-space:nowrap;">${U.escapeHtml(formatHolidayWeekday(h.iso, currentLang))}</td>
           <td style="white-space:normal;min-width:210px;"><strong>${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}</strong></td>
           <td>${tagHtml}</td>
-          <td style="white-space:nowrap;">${statusTxt}</td>
+          <td style="white-space:nowrap;">${statusTxt} <button type="button" class="btn btn-sm btn-ics-cal" style="padding:2px 6px;font-size:0.72rem;margin-inline-start:4px;" data-ics-hol-iso="${h.iso}" data-ics-hol-title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}" title="${U.escapeHtml(getWaIcsUi().icsBtn)}">📅</button></td>
         </tr>`);
     });
 
@@ -1496,6 +1662,7 @@
       printRows.push(`<tr><td dir="ltr">${dd}.${mm}.${yy}</td><td>${U.escapeHtml(formatHolidayWeekday(h.iso, currentLang))}</td><td><strong>${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}</strong></td><td>${U.escapeHtml(tLbl)}</td></tr>`);
     });
 
+    window._nksLastHolidaysList = filtered.map(h => ({ uid: `hol-${h.iso}-${(h.holKey || "").replace(/[^a-z0-9]/gi, "")}`, iso: h.iso, title: formatHolidayDisplayName(h, currentLang), desc: `${U.tMain("brandName")} – Harstad\nhttps://norkultursenter.no` }));
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
@@ -2110,9 +2277,13 @@
           </div>
           <h3 class="news-card-title">${U.escapeHtml(titleStr)}</h3>
           <p class="news-card-excerpt">${U.escapeHtml(U.pickLang(item.excerpt, currentLang))}</p>
-          <div class="news-card-actions">
+          <div class="news-card-actions" style="flex-wrap:wrap;gap:6px;">
             <button type="button" class="btn btn-outline btn-sm" data-open-article="${item.id}">${U.escapeHtml(U.tMain("readMore"))}</button>
-            <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:var(--andalus-deep);" data-print-article-id="${item.id}" title="${U.escapeHtml(U.tMain("printArticle"))}">🖨️</button>
+            <div style="display:inline-flex;gap:5px;">
+              <button type="button" class="btn btn-sm btn-wa-share" data-wa-article="${item.id}" title="${U.escapeHtml(getWaIcsUi().waBtn)}">💬</button>
+              <button type="button" class="btn btn-sm btn-ics-cal" data-ics-article="${item.id}" title="${U.escapeHtml(getWaIcsUi().icsBtn)}">📅</button>
+              <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:var(--andalus-deep);" data-print-article-id="${item.id}" title="${U.escapeHtml(U.tMain("printArticle"))}">🖨️</button>
+            </div>
           </div>
         </div>
       </article>`;
@@ -5149,6 +5320,25 @@
       if (activeArticleId) printArticleById(activeArticleId);
     });
 
+    const waPrBtn = document.getElementById("btn-wa-share-prayers");
+    if (waPrBtn) waPrBtn.addEventListener("click", shareTodayPrayersWhatsApp);
+
+    const waArtBtn = document.getElementById("btn-wa-article");
+    if (waArtBtn) waArtBtn.addEventListener("click", () => {
+      if (activeArticleId) shareArticleWhatsApp(activeArticleId);
+    });
+
+    const icsArtBtn = document.getElementById("btn-ics-article");
+    if (icsArtBtn) icsArtBtn.addEventListener("click", () => {
+      if (activeArticleId) downloadArticleIcs(activeArticleId);
+    });
+
+    const icsHolAllBtn = document.getElementById("btn-ics-holidays-all");
+    if (icsHolAllBtn) icsHolAllBtn.addEventListener("click", () => {
+      const list = window._nksLastHolidaysList || [];
+      if (list.length) downloadIcsFile("NKS-Harstad-Holidays.ics", list);
+    });
+
     const archSearch = document.getElementById("archive-search-input");
     if (archSearch) archSearch.addEventListener("input", (e) => {
       archiveQuery = e.target.value;
@@ -5233,6 +5423,26 @@
 
       const prBtn = e.target.closest("[data-print-article-id]");
       if (prBtn) { printArticleById(prBtn.dataset.printArticleId); return; }
+
+      const waArt = e.target.closest("[data-wa-article]");
+      if (waArt) { shareArticleWhatsApp(waArt.dataset.waArticle); return; }
+
+      const icsArt = e.target.closest("[data-ics-article]");
+      if (icsArt) { downloadArticleIcs(icsArt.dataset.icsArticle); return; }
+
+      const waGr = e.target.closest("[data-wa-greeting]");
+      if (waGr) { shareGreetingWhatsApp(waGr.dataset.waGreeting); return; }
+
+      const icsHol = e.target.closest("[data-ics-hol-iso]");
+      if (icsHol) {
+        downloadIcsFile(`NKS-${icsHol.dataset.icsHolIso}.ics`, [{
+          uid: `hol-${icsHol.dataset.icsHolIso}`,
+          iso: icsHol.dataset.icsHolIso,
+          title: icsHol.dataset.icsHolTitle || "Holiday",
+          desc: `${U.tMain("brandName")} – Harstad\nhttps://norkultursenter.no`
+        }]);
+        return;
+      }
 
       // News category filters (Home & Archive)
       const hCat = e.target.closest("[data-home-cat]");
