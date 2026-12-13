@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.40" />
+  <link rel="stylesheet" href="css/styles.css?v=10.41" />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <style id="nks-quran-reader-styles">
     .qr-toolbar {
@@ -1034,6 +1034,7 @@
       <div class="modal-head">
         <h3 data-i18n="adminPanelTitle">Kontrollpanel</h3>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span id="admin-current-user-badge" style="font-size:0.76rem;font-weight:800;padding:5px 10px;border-radius:99px;background:#fef3c7;color:#92400e;display:none;">🛡️ admin</span>
           <span id="firebase-sync-badge" style="font-size:0.76rem;font-weight:800;padding:5px 10px;border-radius:99px;background:#e8f1f8;color:#0b2239;">⏳ Firebase...</span>
           <button type="button" class="btn btn-primary btn-sm" id="btn-admin-cloud-push" title="Sync all content to Firebase now">☁️ <span id="lbl-cloud-push">Firebase Sync</span></button>
           <button type="button" class="btn btn-gold btn-sm" id="btn-admin-export-publish" title="Backup export js/site-data.js">💾 <span id="lbl-publish-all">site-data.js</span></button>
@@ -1053,6 +1054,7 @@
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-sms" data-i18n="admTabSms">Masse-SMS</button>
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-community" data-i18n="admTabCommunity">Fellesskap & Seksjoner</button>
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-settings" data-i18n="admTabSettings">Konstanter</button>
+          <button type="button" class="admin-tab-btn" id="adm-tab-users-btn" data-adm-tab="adm-users">👤 Brukere &amp; tilgang</button>
         </div>
 
         <div id="adm-news" class="admin-panel-section active"></div>
@@ -1065,6 +1067,7 @@
         <div id="adm-sms" class="admin-panel-section"></div>
         <div id="adm-community" class="admin-panel-section"></div>
         <div id="adm-settings" class="admin-panel-section"></div>
+        <div id="adm-users" class="admin-panel-section"></div>
       </div>
     </div>
   </div>
@@ -1073,15 +1076,15 @@
   <div id="print-root" aria-hidden="true"></div>
 
   <!-- Scripts (Static architecture — works on any web host / GitHub Pages) -->
-  <script src="js/translations.js?v=10.40"></script>
-  <script src="js/tawkit-engine.js?v=10.40"></script>
-  <script src="js/bylaws.js?v=10.40"></script>
-  <script src="js/site-data.js?v=10.40"></script>
-  <script src="js/auth-admin.js?v=10.40"></script>
-  <script src="js/app.js?v=10.40"></script>
+  <script src="js/translations.js?v=10.41"></script>
+  <script src="js/tawkit-engine.js?v=10.41"></script>
+  <script src="js/bylaws.js?v=10.41"></script>
+  <script src="js/site-data.js?v=10.41"></script>
+  <script src="js/auth-admin.js?v=10.41"></script>
+  <script src="js/app.js?v=10.41"></script>
   <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-sync.js?v=10.40"></script>
+  <script src="js/firebase-sync.js?v=10.41"></script>
 </body>
 </html>
