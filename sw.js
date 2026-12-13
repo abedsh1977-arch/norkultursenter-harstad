@@ -1,12 +1,12 @@
 /* Nor Kultursenter Harstad — Lightweight Offline Service Worker (v10.73) */
-const CACHE_NAME = "nks-harstad-v10-73";
+const CACHE_NAME = "nks-harstad-v10-74";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./greetings.html",
   "./manifest.json",
-  "./css/nks-overrides.css?v=10.73",
-  "./images/logo-main.png?v=10.73"
+  "./css/nks-overrides.css?v=10.74",
+  "./images/logo-main.png?v=10.74"
 ];
 
 self.addEventListener("install", (event) => {

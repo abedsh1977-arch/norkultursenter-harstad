@@ -2949,3 +2949,21 @@ textarea:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* --- nks-v64-egenberedskap-dsb --- */
+.hg-emergency-card .hg-checklist {
+  margin: 10px 0 12px;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 7px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #0b2239;
+}
+.hg-emergency-card .hg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}

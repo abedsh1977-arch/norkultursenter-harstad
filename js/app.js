@@ -565,13 +565,13 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=10.73" class="wa-ico-img" alt="" />';
+    return '<img src="images/icon-whatsapp.png?v=10.74" class="wa-ico-img" alt="" />';
   }
   function printIconImgHtml() {
-    return '<img src="images/icon-print.png?v=10.73" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-print.png?v=10.74" class="act-ico-img" alt="" />';
   }
   function calIconImgHtml() {
-    return '<img src="images/icon-calendar.png?v=10.73" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-calendar.png?v=10.74" class="act-ico-img" alt="" />';
   }
 
   function updateWaIcsLabels() {
@@ -1114,7 +1114,7 @@
               <p style="margin:8px 0 0;font-size:0.85rem;color:var(--ink-muted);line-height:1.6;">${U.escapeHtml(desc)}</p>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px dashed var(--border);">
-              <span class="deal-meta-dates date-with-ico"><img src="images/icon-calendar.png?v=10.73" class="date-ico-inline" alt="" /><span>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span></span>
+              <span class="deal-meta-dates date-with-ico"><img src="images/icon-calendar.png?v=10.74" class="date-ico-inline" alt="" /><span>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span></span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.openWeeklyBtn)}</a>
                 <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
@@ -1473,7 +1473,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=10.73")) || (await loadImg("images/logo-main.png?v=10.73"));
+    const logoIm = (await loadImg("images/logo-main.png?v=10.74")) || (await loadImg("images/logo-main.png?v=10.74"));
     if (logoIm) {
       const logoSize = 124;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -1888,7 +1888,7 @@
       const pTitle = kSet[0] ? pickPillarLangOrDefault(pl.title, kSet[0]) : U.pickLang(pl.title, currentLang);
       const pDesc = kSet[1] ? pickPillarLangOrDefault(pl.desc, kSet[1]) : U.pickLang(pl.desc, currentLang);
       const pBtn = kSet[2] ? pickPillarLangOrDefault(pl.btnLabel, kSet[2]) : U.pickLang(pl.btnLabel, currentLang);
-      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.73" : pl.icon) || "images/icon-about.png?v=10.73";
+      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.74" : pl.icon) || "images/icon-about.png?v=10.74";
       return `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
         <div class="pillar-main-row">
@@ -1897,7 +1897,7 @@
             <p dir="auto">${U.escapeHtml(pDesc)}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${safeImg(iconRaw, "images/icon-about.png?v=10.73")}" alt="" loading="lazy" />
+            <img src="${safeImg(iconRaw, "images/icon-about.png?v=10.74")}" alt="" loading="lazy" />
           </div>
         </div>
         <div class="pillar-footer-row">
@@ -2158,7 +2158,7 @@
           <h3 class="occasion-title">${U.escapeHtml(titleStr)}</h3>
           <p class="occasion-msg">${U.escapeHtml(msgStr)}</p>
           <div class="occasion-foot">
-            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=10.73" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date || "")}</span></span>
+            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=10.74" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date || "")}</span></span>
             <button type="button" class="btn-wa-share occasion-wa-btn" data-wa-greeting="${U.escapeHtml(item.id)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
           </div>
         </div>
@@ -3466,7 +3466,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <img src="images/logo-main.png?v=10.73" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
+            <img src="images/logo-main.png?v=10.74" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
             <div>
               <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle)} (${spanLabel})</h2>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -4085,7 +4085,7 @@
         </div>
         <div class="news-body">
           <div class="news-meta">
-            <span class="date-with-ico"><img src="images/icon-calendar.png?v=10.73" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+            <span class="date-with-ico"><img src="images/icon-calendar.png?v=10.74" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
             ${pdfBadge}
           </div>
           <h3 class="news-card-title">${U.escapeHtml(titleStr)}</h3>
@@ -4211,7 +4211,7 @@
       bodyEl.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:0.85rem;color:var(--ink-muted);">
           <span class="board-role-badge">${U.escapeHtml(getCategoryLabel(item.category))}</span>
-          <span class="date-with-ico"><img src="images/icon-calendar.png?v=10.73" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+          <span class="date-with-ico"><img src="images/icon-calendar.png?v=10.74" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
         </div>
         <div class="article-inline-img-wrap" style="margin-top:0;">
           <img src="${safeImg(item.image, "images/mosque-exterior.jpg")}" class="inline-photo" alt="" />
@@ -4234,7 +4234,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:14px;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img src="images/logo-main.png?v=10.73" style="width:54px;height:54px;border-radius:8px;" />
+            <img src="images/logo-main.png?v=10.74" style="width:54px;height:54px;border-radius:8px;" />
             <div>
               <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(U.tMain("footerOrgName"))}</div>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -4313,7 +4313,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=10.73" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.74" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -5752,7 +5752,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.73" style="width:54px;height:54px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.74" style="width:54px;height:54px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:14pt;color:#0b2239;">${U.escapeHtml(U.tMain("mosqueModalTitle"))} — ${U.escapeHtml(U.tMain("brandName"))}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -5914,7 +5914,7 @@
     const contentHtml = resolveAboutPageHtml();
     body.innerHTML = `
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/logo-main.png?v=10.73" alt="Logo" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
+        <img src="images/logo-main.png?v=10.74" alt="Logo" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
       </div>
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(contentHtml)}</div>
     `;
@@ -6118,7 +6118,7 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
-          <img src="images/logo-main.png?v=10.73" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.74" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
           <div>
             <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true))}</div>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -7418,7 +7418,7 @@
     body.innerHTML = `
       ${topTabsHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=10.73" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=10.74" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -7683,7 +7683,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.73" style="width:52px;height:52px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.74" style="width:52px;height:52px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -7904,6 +7904,137 @@
       }
     }
   ];
+
+
+  const DSB_EGENBEREDSKAP_URL = "https://www.dsb.no/sikkerhverdag/egenberedskap/egenberedskap-pa-flere-sprak/";
+  const EGENBEREDSKAP_I18N = {
+    nb: {
+      tabLbl: "🛡️ Egenberedskap (DSB)",
+      badge: "DSB • 32 språk",
+      title: "Egenberedskap i hjemmet (DSB-veileder)",
+      summary: "Direktoratet for samfunnssikkerhet og beredskap (DSB) anbefaler at alle husstander i Norge kan klare seg selv i minst én uke ved strømbrudd, uvær eller bortfall av vann og mobilnett.",
+      items: [
+        "💧 Drikkevann (ca. 20 liter per person) og mat som tåler lagring uten kjøling eller koking",
+        "🔥 Alternativ oppvarming, varme vinterklær, soveposer/pledd, lommelykt/hodelykt og stearinlys/fyrstikker",
+        "📻 DAB-radio på batteri/sveiv, oppladet powerbank og nedskrevne viktige telefonnumre på papir",
+        "🩺 Førstehjelpsutstyr, faste medisiner, hygieneartikler, jodtabletter (for barn/unge) og litt kontanter"
+      ],
+      cta: "Last ned DSB-brosjyren (PDF – Norsk / 32 språk) ↗",
+      note: "Brochure «Slik bidrar du til Norges beredskap» er tilgjengelig på 32 språk hos DSB."
+    },
+    en: {
+      tabLbl: "🛡️ Self-Preparedness (DSB)",
+      badge: "DSB • 32 Languages",
+      title: "Emergency Self-Preparedness at Home (DSB Guide)",
+      summary: "The Norwegian Directorate for Civil Protection (DSB) recommends every household be prepared to manage independently for at least one week during power, water, or telecom outages.",
+      items: [
+        "💧 Drinking water (~20 liters per person) and non-perishable food requiring no cooking",
+        "🔥 Alternative heating, warm winter clothing, blankets/sleeping bags, flashlights, and candles/matches",
+        "📻 Battery/crank DAB radio, charged power bank, and essential phone numbers written on paper",
+        "🩺 First-aid kit, essential medications, hygiene supplies, iodine tablets (under 40), and some cash"
+      ],
+      cta: "Download DSB Brochure (PDF – English / 32 Languages) ↗",
+      note: "Official DSB leaflet «Slik bidrar du til Norges beredskap» translated into 32 languages."
+    },
+    ar: {
+      tabLbl: "🛡️ الاستعداد الذاتي للطوارئ (DSB)",
+      badge: "DSB • متوفر بـ 32 لغة",
+      title: "الاستعداد الذاتي للطوارئ في المنزل (تعليمات DSB النرويجية)",
+      summary: "توصي مديرية الحماية المدنية والطوارئ النرويجية (DSB) بأن تكون كل أسرة مستعدة للاكتفاء الذاتي لمدة أسبوع على الأقل عند انقطاع الكهرباء أو الماء أو شبكات الاتصال أو العواصف الشتوية في شمال النرويج.",
+      items: [
+        "💧 مياه شرب مخزّنة (نحو 20 لتراً لكل فرد) وأغذية جافة أو معلّبة لا تحتاج إلى طهي أو تبريد",
+        "🔥 تدفئة بديلة، ملابس شتوية دافئة وبطانيات، مصابيح يدوية ببطاريات، وشموع وأعواد ثقاب",
+        "📻 راديو DAB يعمل بالبطارية أو اليد لمتابعة تنبيهات الطوارئ، باوربانك مشحون، وأرقام الطوارئ مكتوبة ورقياً",
+        "🩺 حقيبة إسعافات أولية، الأدوية الأساسية، مستلزمات النظافة، أقراص اليود (لمن هم دون 40 عاماً)، ومبلغ نقدي احتياطي"
+      ],
+      cta: "تحميل كتيّب DSB الإرشادي (PDF – العربية / 32 لغة) ↗",
+      note: "الكتيّب الرسمي الصادر عن DSB متاح للتنزيل مجاناً بصيغة PDF بأكثر من 32 لغة."
+    },
+    ur: {
+      tabLbl: "🛡️ ہنگامی تیاری (DSB)",
+      badge: "DSB • 32 زبانیں",
+      title: "گھر میں ہنگامی خود انحصاری (DSB گائیڈ)",
+      summary: "ناروے کا ادارہ برائے شہری تحفظ (DSB) سفارش کرتا ہے کہ ہر گھرانہ بجلی، پانی یا نیٹ ورک کی بندش کی صورت میں کم از کم ایک ہفتے کے لیے ضروری سامان تیار رکھے۔",
+      items: [
+        "💧 پینے کا پانی (تقریباً 20 لیٹر فی فرد) اور بغیر پکائے کھانے والی محفوظ اشیاء",
+        "🔥 متبادل حرارت، گرم سردیوں کے کپڑے، کمبل، ٹارچ اور موم بتیاں/ماچس",
+        "📻 بیٹری والا DAB ریڈیو، چارج شدہ پاور بینک اور کاغذ پر لکھے ہوئے اہم فون نمبرز",
+        "🩺 فرسٹ ایڈ کٹ، ضروری ادویات، صفائی کا سامان اور کچھ نقد رقم"
+      ],
+      cta: "DSB گائیڈ ڈاؤن لوڈ کریں (PDF – اردو / 32 زبانیں) ↗",
+      note: "DSB کا سرکاری کتابچہ 32 زبانوں میں PDF فارمیٹ میں دستیاب ہے۔"
+    },
+    fa: {
+      tabLbl: "🛡️ آمادگی اضطراری (DSB)",
+      badge: "DSB • ۳۲ زبان",
+      title: "آمادگی خودجوش اضطراری در منزل (راهنمای DSB)",
+      summary: "اداره حفاظت ملکی ناروی (DSB) توصیه می‌کند هر خانواده برای حداقل یک هفته قطعی برق، آب یا مخابرات در شرایط زمستانی آماده باشد.",
+      items: [
+        "💧 آب آشامیدنی (حدود ۲۰ لیتر برای هر نفر) و مواد غذایی خشک و کنسروی بدون نیاز به پخت‌وپز",
+        "🔥 گرمایش جایگزین، لباس گرم زمستانی، کمپل، چراغ‌قوه و شمع/گوگرد",
+        "📻 رادیو DAB باتری‌دار، پاوربانک شارژشده و شماره‌های مهم نوشته‌شده روی کاغذ",
+        "🩺 جعبه کمک‌های اولیه، داروهای ضروری، لوازم بهداشتی و مقدار کمی پول نقد"
+      ],
+      cta: "دانلود راهنمای DSB (PDF – دری / فارسی / ۳۲ زبان) ↗",
+      note: "بروشور رسمی DSB به ۳۲ زبان مختلف در فرمت PDF قابل دانلود است."
+    },
+    ps: {
+      tabLbl: "🛡️ د بیړنیو حالاتو چمتووالی (DSB)",
+      badge: "DSB • ۳۲ ژبې",
+      title: "په کور کې د بیړنیو حالاتو چمتووالی (د DSB لارښود)",
+      summary: "د ناروې د ملکي خوندیتوب اداره (DSB) سپارښتنه کوي چې هره کورنۍ د برېښنا، اوبو یا مخابراتو د پرې کېدو پر مهال لږ تر لږه د یوې اونۍ لپاره چمتووالی ولري.",
+      items: [
+        "💧 د څښاک پاکې اوبه (شاوخوا ۲۰ لیتره د هر کس لپاره) او وچ یا قطۍ خوراکي توکي",
+        "🔥 بدیله تودوخه، تودې ژمنۍ جامې، کمپلې، لاسي څراغ او شمعې/اورلګیت",
+        "📻 د بیټرۍ راډیو، چارج شوی پاوربانک او پر کاغذ لیکل شوې اړینې شمېرې",
+        "🩺 د لومړنیو مرستو بکس، اړین درمل، د پاکوالي توکي او لږ نغدې پیسې"
+      ],
+      cta: "د DSB لارښود ډاونلوډ کړئ (PDF – ۳۲ ژبې) ↗",
+      note: "د DSB رسمي لارښود په ۳۲ ژبو کې د PDF په بڼه شتون لري."
+    },
+    so: {
+      tabLbl: "🛡️ U-diyaargarowga Degdegga (DSB)",
+      badge: "DSB • 32 Luqadood",
+      title: "U-diyaargarowga Xaaladaha Degdegga ah (Hagaha DSB)",
+      summary: "Hay'adda DSB ee Norway waxay ku talinaysaa in qoys kastaa diyaar u ahaado inuu isku filnaado ugu yaraan hal toddobaad haddii korontadu ama biyuhu go'aan.",
+      items: [
+        "💧 Biyo cabitaan ah (~20 litir qofkiiba) iyo cunto qalalan oo aan u baahnayn karkarinta",
+        "🔥 Kuleyl dheeraad ah, dhar diirran, bustayaal, toosh iyo shumacyo",
+        "📻 Raadiye DAB oo baytari leh, power bank buuxa iyo telefoonno muhiim ah oo warqad ku qoran",
+        "🩺 Sanduuqa gargaarka degdegga ah, daawooyinka muhiimka ah iyo xoogaa lacag kaash ah"
+      ],
+      cta: "Soo degso Buug-yaraha DSB (PDF – Soomaali / 32 Luqadood) ↗",
+      note: "Buug-yaraha rasmiga ah ee DSB wuxuu ku diyaarsan yahay 32 luqadood."
+    },
+    tr: {
+      tabLbl: "🛡️ Acil Durum Hazırlığı (DSB)",
+      badge: "DSB • 32 Dil",
+      title: "Evde Acil Durum Hazırlığı (DSB Rehberi)",
+      summary: "Norveç Sivil Koruma Müdürlüğü (DSB), elektrik, su veya iletişim kesintilerine karşı her hanenin en az bir hafta kendi kendine yetebilecek hazırlığa sahip olmasını önerir.",
+      items: [
+        "💧 İçme suyu (kişi başı yaklaşık 20 litre) ve pişirme gerektirmeyen dayanıklı gıdalar",
+        "🔥 Yedek ısınma, sıcak kışlık giysiler, battaniye, el feneri ve mum/kibrit",
+        "📻 Pilli/kurmalı DAB radyo, dolu powerbank ve kâğıda yazılı önemli telefon numaraları",
+        "🩺 İlk yardım çantası, düzenli ilaçlar, hijyen malzemeleri ve bir miktar nakit para"
+      ],
+      cta: "DSB Rehberini İndir (PDF – Türkçe / 32 Dil) ↗",
+      note: "Resmî DSB broşürü 32 farklı dilde PDF olarak indirilebilir."
+    },
+    ku: {
+      tabLbl: "🛡️ Amadekariya Lezgîn (DSB)",
+      badge: "DSB • 32 Ziman",
+      title: "Amadekariya Rewşên Lezgîn li Malê (Rêbera DSB)",
+      summary: "Rêveberiya Parastina Sivîl a Norwêcê (DSB) pêşniyar dike ku her malbat ji bo qutbûna elektrîk, av an ragihandinê herî kêm hefteyekê amade be.",
+      items: [
+        "💧 Ava vexwarinê (nêzî 20 lître ji bo her kesî) û xwarinên hişk ên bê kelandin",
+        "🔥 Germahiya cîgir, cilên zivistanê yên germ, betanî, çira û mûm/kibrît",
+        "📻 Radyoya DAB a bi pîl, powerbanka dagirtî û hejmarên girîng ên li ser kaxezê nivîsandî",
+        "🩺 Çenteyê alîkariya destpêkê, dermanên pêwîst, kelûpelên paqijiyê û hinek pereyê neqd"
+      ],
+      cta: "Rêbera DSB Daxe (PDF – 32 Ziman) ↗",
+      note: "Rêbera fermî ya DSB bi 32 zimanan wek PDF berdest e."
+    }
+  };
 
   function renderHarstadGuideModal() {
     const body = document.getElementById("harstad-guide-body");
@@ -8155,8 +8286,9 @@
     };
 
     const g = HG_I18N[currentLang] || HG_I18N.nb;
+    const eb = EGENBEREDSKAP_I18N[currentLang] || EGENBEREDSKAP_I18N.nb;
     const hgVis = (S.get().visibility && S.get().visibility.harstadTabs) || {};
-    const hgVisibleTabs = ["services", "kids", "leisure", "halal", "transport"].filter(t => hgVis[t] !== false);
+    const hgVisibleTabs = ["services", "kids", "leisure", "halal", "transport", "preparedness"].filter(t => hgVis[t] !== false);
     if (hgVisibleTabs.length && !hgVisibleTabs.includes(harstadGuideTab)) harstadGuideTab = hgVisibleTabs[0];
     const halalPlaces = ((S.get().settings && S.get().settings.halalPlaces) || []).filter(h => h && h.visible !== false);
 
@@ -8262,6 +8394,45 @@
           }).join("")}
         </div>
         <div class="alert-box alert-info" style="margin-top:12px;font-size:0.84rem;">${U.escapeHtml(g.halalTip)}</div>`;
+    } else if (harstadGuideTab === "preparedness") {
+      const origin = getSiteOriginUrl();
+      const waPrepText = [
+        `🛡️ *${eb.title}*`,
+        eb.summary,
+        "",
+        ...eb.items,
+        "",
+        `📥 ${eb.cta}: ${DSB_EGENBEREDSKAP_URL}`,
+        `🏛️ ${U.tMain("brandName")} – ${origin}`
+      ].join("\n");
+      tabContentHtml = `
+        <div class="hg-card hg-emergency-card" style="border:1.5px solid #c99738;background:linear-gradient(145deg,#fffdf8 0%,#f7f1e3 100%);">
+          <div>
+            <div class="hg-card-head">
+              <h4 style="font-size:1.05rem;">🛡️ ${U.escapeHtml(eb.title)}</h4>
+              <span class="hg-badge is-gold">${U.escapeHtml(eb.badge)}</span>
+            </div>
+            <p style="margin-top:8px;font-size:0.9rem;color:#1e293b;">${U.escapeHtml(eb.summary)}</p>
+            <ul class="hg-checklist">
+              ${eb.items.map(it => `<li>${U.escapeHtml(it)}</li>`).join("")}
+            </ul>
+            <p style="font-size:0.8rem;color:#64748b;margin-top:4px;">ℹ️ ${U.escapeHtml(eb.note)}</p>
+          </div>
+          <div class="hg-actions" style="margin-top:10px;padding-top:10px;border-top:1px dashed #dec07c;">
+            <a href="${safeHref(DSB_EGENBEREDSKAP_URL)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" aria-label="${U.escapeHtml(eb.cta)}">
+              <img src="images/icon-bylaws.png?v=10.74" class="btn-ico-inline" alt="" />
+              <span>${U.escapeHtml(eb.cta)}</span>
+            </a>
+            <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waPrepText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
+          </div>
+        </div>
+        <h4 style="margin:16px 0 6px;color:#991b1b;font-size:0.95rem;">${U.escapeHtml(g.emHead)}</h4>
+        <div class="hg-emergency-strip">
+          <div class="hg-em-box"><span class="hg-em-num">110</span><span class="hg-em-lbl">🚒 ${U.escapeHtml(g.emFire)}</span></div>
+          <div class="hg-em-box"><span class="hg-em-num">112</span><span class="hg-em-lbl">🚓 ${U.escapeHtml(g.emPol)}</span></div>
+          <div class="hg-em-box"><span class="hg-em-num">113</span><span class="hg-em-lbl">🚑 ${U.escapeHtml(g.emAmb)}</span></div>
+          <div class="hg-em-box"><span class="hg-em-num">116 117</span><span class="hg-em-lbl">🏥 ${U.escapeHtml(g.emLeg)}</span></div>
+        </div>`;
     } else {
       tabContentHtml = `
         <div class="hg-grid">
@@ -8295,6 +8466,7 @@
         ${hgVis.leisure !== false ? `<button type="button" class="admin-tab-btn ${harstadGuideTab === "leisure" ? "active" : ""}" data-hg-tab="leisure">${U.escapeHtml(g.tLeisure)}</button>` : ""}
         ${hgVis.halal !== false ? `<button type="button" class="admin-tab-btn ${harstadGuideTab === "halal" ? "active" : ""}" data-hg-tab="halal">${U.escapeHtml(g.tHalal)}</button>` : ""}
         ${hgVis.transport !== false ? `<button type="button" class="admin-tab-btn ${harstadGuideTab === "transport" ? "active" : ""}" data-hg-tab="transport">${U.escapeHtml(g.tTrans)}</button>` : ""}
+        ${hgVis.preparedness !== false ? `<button type="button" class="admin-tab-btn ${harstadGuideTab === "preparedness" ? "active" : ""}" data-hg-tab="preparedness">${U.escapeHtml(eb.tabLbl)}</button>` : ""}
       </div>
       ${tabContentHtml}
     `;
@@ -8492,7 +8664,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.73" style="width:48px;height:48px;border-radius:8px;" />
+          <img src="images/logo-main.png?v=10.74" style="width:48px;height:48px;border-radius:8px;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah)}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -8811,26 +8983,26 @@
     const visSm = (S.get().visibility) || {};
     const svSm = visSm.services || {};
     const links = [
-      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=10.73", svSm.quranReader !== false],
-      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=10.73", svSm.quranSchool !== false],
-      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=10.73", svSm.mosque !== false],
-      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=10.73", svSm.gallery !== false],
-      ["modal-board", "ddBoard", "images/icon-member.png?v=10.73", svSm.board !== false],
-      ["modal-about", "ddAbout", "images/icon-about.png?v=10.73", svSm.about !== false],
-      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=10.73", svSm.bylaws !== false],
-      ["modal-membership", "navMember", "images/icon-member.png?v=10.73", svSm.membership !== false],
-      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=10.73", svSm.donate !== false],
-      ["modal-news-archive", "navNews", "images/icon-about.png?v=10.73", visSm.news !== false],
-      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=10.73", visSm.prayerMonthlyBtn !== false],
-      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=10.73", visSm.prayerHolidayBar !== false],
-      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=10.73", svSm.encyclopedia !== false],
-      ["modal-deals", "__deals__", "images/icon-deals.png?v=10.73", svSm.deals !== false],
-      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=10.73", visSm.fuelPrices !== false],
-      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=10.73", svSm.harstadGuide !== false],
-      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=10.73", svSm.janazah !== false],
-      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=10.73", svSm.zakat !== false],
-      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=10.73", svSm.privacy !== false],
-      ["modal-contact", "navContact", "images/icon-contact.png?v=10.73", svSm.contact !== false]
+      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=10.74", svSm.quranReader !== false],
+      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=10.74", svSm.quranSchool !== false],
+      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=10.74", svSm.mosque !== false],
+      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=10.74", svSm.gallery !== false],
+      ["modal-board", "ddBoard", "images/icon-member.png?v=10.74", svSm.board !== false],
+      ["modal-about", "ddAbout", "images/icon-about.png?v=10.74", svSm.about !== false],
+      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=10.74", svSm.bylaws !== false],
+      ["modal-membership", "navMember", "images/icon-member.png?v=10.74", svSm.membership !== false],
+      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=10.74", svSm.donate !== false],
+      ["modal-news-archive", "navNews", "images/icon-about.png?v=10.74", visSm.news !== false],
+      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=10.74", visSm.prayerMonthlyBtn !== false],
+      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=10.74", visSm.prayerHolidayBar !== false],
+      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=10.74", svSm.encyclopedia !== false],
+      ["modal-deals", "__deals__", "images/icon-deals.png?v=10.74", svSm.deals !== false],
+      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=10.74", visSm.fuelPrices !== false],
+      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=10.74", svSm.harstadGuide !== false],
+      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=10.74", svSm.janazah !== false],
+      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=10.74", svSm.zakat !== false],
+      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=10.74", svSm.privacy !== false],
+      ["modal-contact", "navContact", "images/icon-contact.png?v=10.74", svSm.contact !== false]
     ].filter(x => x[3]);
 
     const getSitemapLabel = (key) => {
