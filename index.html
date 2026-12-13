@@ -14,11 +14,11 @@
   <script>
     (function(){try{var l=localStorage.getItem("nks_lang");if(l&&/^(nb|en|ar|ur|so|tr|ku)$/.test(l)){document.documentElement.lang=l;document.documentElement.dir=(l==="ar"||l==="ur")?"rtl":"ltr";}}catch(e){}})();
   </script>
-  <link rel="icon" type="image/png" href="images/logo-main.png?v=10.65" />
+  <link rel="icon" type="image/png" href="images/logo-main.png?v=10.66" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.65" />
+  <link rel="stylesheet" href="css/styles.css?v=10.66" />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <style id="nks-quran-reader-styles">
     .qr-toolbar {
@@ -947,22 +947,82 @@
     }
   </style>
   <style id="nks-wa-ics-styles">
-    .btn-wa-share {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      background: #e8f8ef !important;
-      color: #128c4a !important;
-      border: 1px solid #a7e3c2 !important;
-      font-weight: 700 !important;
-      transition: background 0.15s ease, transform 0.15s ease;
+    .btn-wa-share,
+    .btn-wa-prayer {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 4px !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 3px 4px !important;
+      min-width: 28px;
+      min-height: 28px;
+      border-radius: 50% !important;
+      cursor: pointer;
+      opacity: 0.78;
+      text-decoration: none !important;
+      vertical-align: middle;
+      transition: opacity 0.18s ease, transform 0.18s ease, filter 0.18s ease;
     }
-    .btn-wa-share:hover {
-      background: #25d366 !important;
-      color: #ffffff !important;
-      border-color: #1fb858 !important;
-      transform: translateY(-1px);
+    .btn-wa-share:hover,
+    .btn-wa-prayer:hover,
+    .btn-wa-share:focus-visible,
+    .btn-wa-prayer:focus-visible {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      opacity: 1 !important;
+      transform: scale(1.16) translateY(-1px);
+    }
+    .btn-wa-share.wa-with-tag {
+      border-radius: 999px !important;
+      padding: 3px 6px !important;
+    }
+    .wa-ico-img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 1px 2px rgba(11, 34, 57, 0.2));
+      transition: filter 0.18s ease;
+    }
+    .btn-wa-share:hover .wa-ico-img,
+    .btn-wa-prayer:hover .wa-ico-img {
+      filter: drop-shadow(0 3px 6px rgba(18, 140, 74, 0.38));
+    }
+    .btn-wa-share.wa-sm {
+      min-width: 22px;
+      min-height: 22px;
+      padding: 1px 2px !important;
+    }
+    .btn-wa-share.wa-sm .wa-ico-img {
+      width: 17px;
+      height: 17px;
+    }
+    .btn-wa-prayer {
+      min-width: 34px;
+      min-height: 34px;
+      padding: 3px !important;
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+    .btn-wa-prayer .wa-ico-img {
+      width: 26px;
+      height: 26px;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.34));
+    }
+    .wa-pdf-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #15803d;
+      line-height: 1;
+    }
+    .modal-head .wa-pdf-tag {
+      color: #dcfce7;
     }
     .btn-ics-cal {
       display: inline-flex;
@@ -983,33 +1043,13 @@
     }
     .prayer-share-row {
       display: flex;
+      align-items: center;
       gap: 8px;
       margin-top: 8px;
     }
     .prayer-share-row .btn-monthly-plan {
       flex: 1;
       margin-top: 0 !important;
-    }
-    .btn-wa-prayer {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(37, 211, 102, 0.55);
-      background: rgba(37, 211, 102, 0.18);
-      color: #bbf7d0;
-      font-weight: 800;
-      font-size: 0.8rem;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.16s ease, transform 0.16s ease;
-    }
-    .btn-wa-prayer:hover {
-      background: #25d366;
-      color: #ffffff;
-      transform: translateY(-1px);
     }
   </style>
   <style id="nks-ticker-mobile-speed-styles">
@@ -1775,9 +1815,287 @@
       color: #8a6116;
     }
     .occasion-wa-btn {
-      padding: 4px 10px !important;
-      font-size: 0.75rem !important;
-      border-radius: 999px !important;
+      padding: 2px !important;
+      border-radius: 50% !important;
+    }
+  </style>
+  <style id="nks-mosque-masterplan-styles">
+    /* Our Mosque Multi-Section Masterplan (Current Status, Post-Renovation Interior/Exterior Plans & Execution Roadmap) */
+    .mq-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #dce4ee;
+    }
+    .mq-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd7e6;
+      background: #f8fbff;
+      color: #0b2239;
+      font-weight: 800;
+      font-size: 0.87rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .mq-tab-btn:hover {
+      border-color: #c99738;
+      background: #fffdf6;
+      transform: translateY(-1px);
+    }
+    .mq-tab-btn.active {
+      background: linear-gradient(135deg, #0b2239 0%, #15385c 100%);
+      color: #f6dc9b;
+      border-color: #c99738;
+      box-shadow: 0 4px 12px rgba(11, 34, 57, 0.18);
+    }
+    .mq-vision-banner {
+      background: linear-gradient(135deg, #091d31 0%, #133457 58%, #1a4569 100%);
+      color: #ffffff;
+      border: 1.5px solid #c99738;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(11, 34, 57, 0.15);
+    }
+    .mq-vision-banner h4 {
+      margin: 0 0 6px;
+      color: #f6dc9b;
+      font-size: 1.05rem;
+    }
+    .mq-vision-banner p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.72;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .mq-callout-strip {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fdfaf2 0%, #f5ebd4 100%);
+      border: 1.5px solid #dec07c;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .mq-plan-section {
+      background: #ffffff;
+      border: 1.5px solid #d5e1ee;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(11, 34, 57, 0.05);
+    }
+    .mq-plan-section.is-exterior {
+      border-color: #dec07c;
+      background: linear-gradient(180deg, #fffefb 0%, #fdfaf3 100%);
+    }
+    .mq-plan-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #cbd7e6;
+    }
+    .mq-plan-head h4 {
+      margin: 0;
+      color: #0b2239;
+      font-size: 1rem;
+    }
+    .mq-blueprint-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #cbd7e6;
+      background: #f4f8fc;
+      margin-bottom: 12px;
+    }
+    .mq-blueprint-frame img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      display: block;
+      background: #ffffff;
+      cursor: zoom-in;
+    }
+    .mq-blueprint-svg-wrap {
+      padding: 12px;
+      background: linear-gradient(180deg, #f8fbff 0%, #eef4fa 100%);
+    }
+    .mq-blueprint-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 310px;
+    }
+    .mq-blueprint-note {
+      font-size: 0.77rem;
+      color: #64748b;
+      text-align: center;
+      padding: 6px 10px;
+      background: #f1f5f9;
+      border-top: 1px solid #e2e8f0;
+      font-weight: 600;
+    }
+    .mq-zones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .mq-zone-card {
+      background: #f8fbff;
+      border: 1px solid #d5e1ee;
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+    .mq-plan-section.is-exterior .mq-zone-card {
+      background: #ffffff;
+      border-color: #e5d2a4;
+    }
+    .mq-zone-card h5 {
+      margin: 0 0 4px;
+      font-size: 0.88rem;
+      color: #0b2239;
+    }
+    .mq-zone-card p {
+      margin: 0;
+      font-size: 0.81rem;
+      line-height: 1.58;
+      color: #475569;
+    }
+    .mq-overall-box {
+      background: #fdfaf3;
+      border: 1.5px solid #e3cf9d;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .mq-overall-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .mq-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .mq-phase-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: #ffffff;
+      border: 1.5px solid #d5e1ee;
+      border-radius: 13px;
+      padding: 13px 14px;
+      box-shadow: 0 2px 8px rgba(11, 34, 57, 0.04);
+    }
+    .mq-phase-card.st-done {
+      border-color: #86efac;
+      background: #f3fdf7;
+    }
+    .mq-phase-card.st-in_progress {
+      border-color: #e3be6a;
+      background: #fffdf5;
+    }
+    .mq-phase-num {
+      flex: 0 0 32px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #0b2239;
+      color: #f6dc9b;
+      border: 1.5px solid #c99738;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.88rem;
+      margin-top: 2px;
+    }
+    .mq-phase-card.st-done .mq-phase-num {
+      background: #059669;
+      color: #ffffff;
+      border-color: #047857;
+    }
+    .mq-phase-body {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .mq-phase-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-bottom: 5px;
+    }
+    .mq-phase-top h5 {
+      margin: 0;
+      font-size: 0.94rem;
+      color: #0b2239;
+    }
+    .mq-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .mq-status-pill.st-done {
+      background: #dcfce7;
+      color: #065f46;
+      border: 1px solid #86efac;
+    }
+    .mq-status-pill.st-in_progress {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+    .mq-status-pill.st-planned {
+      background: #e2ecf7;
+      color: #1e3a5f;
+      border: 1px solid #cbd7e6;
+    }
+    .mq-phase-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .mq-phase-bar {
+      flex: 1 1 140px;
+      height: 8px;
+      border-radius: 99px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .mq-phase-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #0b2239 0%, #c99738 100%);
+    }
+    .mq-phase-card.st-done .mq-phase-bar-fill {
+      background: #10b981;
     }
   </style>
 </head>
@@ -1789,7 +2107,7 @@
     <div class="container header-inner">
       <a href="#top" class="brand-link" id="brand-home-link">
         <div class="header-logo-wrap">
-          <img src="images/logo-main.png?v=10.65" alt="Nor Kultursenter Harstad" />
+          <img src="images/logo-main.png?v=10.66" alt="Nor Kultursenter Harstad" />
         </div>
         <div class="brand-text">
           <span class="brand-name" data-i18n="brandName">Nor Kultursenter</span>
@@ -1811,7 +2129,7 @@
               <img src="images/icon-quran-book.png" class="di-img" alt="" /><span id="dd-quran-book-label">Den hellige Koranen</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-encyclopedia" data-vis-service="encyclopedia">
-              <img src="images/icon-encyclopedia.png?v=10.65" class="di-img" alt="" /><span id="dd-encyclopedia-label">Islamsk leksikon</span>
+              <img src="images/icon-encyclopedia.png?v=10.66" class="di-img" alt="" /><span id="dd-encyclopedia-label">Islamsk leksikon</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-quran-school" data-vis-service="quranSchool">
               <img src="images/icon-quran-book.png" class="di-img" alt="" /><span data-i18n="ddQuranSchool">Koranskolen</span>
@@ -1957,9 +2275,7 @@
             <button type="button" class="btn-monthly-plan" id="btn-open-monthly-plan">
               <span>📅</span><span data-i18n="monthlyPlanBtn">Månedsplan (Skriv ut / 1 side)</span>
             </button>
-            <button type="button" class="btn-wa-prayer" id="btn-wa-share-prayers" title="WhatsApp">
-              <span>💬</span><span id="lbl-wa-prayers">WhatsApp</span>
-            </button>
+            <button type="button" class="btn-wa-prayer" id="btn-wa-share-prayers" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.66" class="wa-ico-img" alt="" /></button>
           </div>
 
           <div class="prayer-footer">
@@ -2027,7 +2343,7 @@
             <span id="qi-quran-book-label">Den hellige Koranen</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-encyclopedia" data-vis-service="encyclopedia" id="qi-encyclopedia-btn">
-            <img src="images/icon-encyclopedia.png?v=10.65" alt="Islamsk leksikon" />
+            <img src="images/icon-encyclopedia.png?v=10.66" alt="Islamsk leksikon" />
             <span id="qi-encyclopedia-label">Islamsk leksikon</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-harstad-guide" data-vis-service="harstadGuide" id="qi-harstad-guide-btn">
@@ -2123,7 +2439,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-logo-wrap">
-            <img src="images/logo-main.png?v=10.65" alt="Nor Kultursenter Harstad Logo" />
+            <img src="images/logo-main.png?v=10.66" alt="Nor Kultursenter Harstad Logo" />
           </div>
           <div class="footer-col">
             <h4 data-i18n="footerOrgName">NOR KULTURSENTER HARSTAD</h4>
@@ -2180,7 +2496,7 @@
       <div class="modal-head">
         <h3 id="article-modal-title">—</h3>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm btn-wa-share" id="btn-wa-article" title="WhatsApp">💬 <span id="lbl-wa-article">WhatsApp</span></button>
+          <button type="button" class="btn-wa-share" id="btn-wa-article" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.66" class="wa-ico-img" alt="" /></button>
           <button type="button" class="btn btn-sm btn-ics-cal" id="btn-ics-article" title=".ics">📅 <span id="lbl-ics-article">.ics</span></button>
           <button type="button" class="btn btn-outline btn-sm" id="btn-print-article">🖨️ <span data-i18n="printArticle">Skriv ut artikkel</span></button>
           <button type="button" class="modal-close" data-close-modal>&times;</button>
@@ -2232,12 +2548,16 @@
     </div>
   </div>
 
-  <!-- Mosque & Qibla Modal -->
+  <!-- Mosque & Qibla + Renovation Masterplan Modal -->
   <div class="modal-backdrop" id="modal-mosque">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
         <h3 data-i18n="mosqueModalTitle">Vår moské</h3>
-        <button type="button" class="modal-close" data-close-modal>&times;</button>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn-wa-share" id="btn-wa-mosque" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.66" class="wa-ico-img" alt="" /></button>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-print-mosque">🖨️ <span data-i18n="btnPrint">Skriv ut</span></button>
+          <button type="button" class="modal-close" data-close-modal>&times;</button>
+        </div>
       </div>
       <div class="modal-body" id="mosque-modal-body"></div>
     </div>
@@ -2344,7 +2664,7 @@
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
         <h3 style="display:inline-flex;align-items:center;gap:8px;margin:0;">
-          <img src="images/icon-encyclopedia.png?v=10.65" alt="" style="width:28px;height:28px;object-fit:contain;" />
+          <img src="images/icon-encyclopedia.png?v=10.66" alt="" style="width:28px;height:28px;object-fit:contain;" />
           <span id="encyclopedia-modal-title">📚 Islamsk leksikon &amp; Muslim i Nord-Norge</span>
         </h3>
         <div style="display:flex;gap:8px;align-items:center;">
@@ -2403,7 +2723,7 @@
             <select id="holidays-year-select" class="form-control" style="width:auto;padding:4px 10px;font-weight:800;"></select>
             <button type="button" class="btn btn-outline btn-sm" id="btn-hol-year-next" aria-label="Next year">›</button>
           </div>
-          <button type="button" class="btn btn-sm btn-wa-share" id="btn-wa-holidays" title="WhatsApp">💬 <span id="lbl-wa-holidays">WhatsApp</span></button>
+          <button type="button" class="btn-wa-share" id="btn-wa-holidays" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.66" class="wa-ico-img" alt="" /></button>
           <button type="button" class="btn btn-sm btn-ics-cal" id="btn-ics-holidays-all">📅 <span id="lbl-ics-hol-all">Legg til i kalender (.ics)</span></button>
           <button type="button" class="btn btn-gold btn-sm" id="btn-print-holidays">🖨️ <span data-i18n="btnPrint">Skriv ut</span></button>
           <button type="button" class="modal-close" data-close-modal>&times;</button>
@@ -2421,7 +2741,7 @@
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <input type="month" id="monthly-plan-picker" class="form-control" style="width:auto;padding:5px 9px;" />
           <button type="button" class="btn btn-sm btn-pdf-save" id="btn-download-monthly-pdf" title="PDF">⬇️ <span id="lbl-dl-monthly-pdf">Lagre PDF</span></button>
-          <button type="button" class="btn btn-sm btn-wa-share" id="btn-wa-monthly-pdf" title="WhatsApp PDF">💬 <span id="lbl-wa-monthly-pdf">WhatsApp (PDF)</span></button>
+          <button type="button" class="btn-wa-share wa-with-tag" id="btn-wa-monthly-pdf" title="WhatsApp PDF" aria-label="WhatsApp PDF"><img src="images/icon-whatsapp.png?v=10.66" class="wa-ico-img" alt="" /><span class="wa-pdf-tag" id="lbl-wa-monthly-pdf">PDF</span></button>
           <button type="button" class="btn btn-gold btn-sm" id="btn-print-monthly-plan">🖨️ <span id="lbl-print-monthly-plan" data-i18n="btnPrint">Skriv ut</span></button>
           <button type="button" class="modal-close" data-close-modal>&times;</button>
         </div>
@@ -2551,16 +2871,16 @@
   <div id="print-root" aria-hidden="true"></div>
 
   <!-- Scripts (Static architecture — works on any web host / GitHub Pages) -->
-  <script src="js/translations.js?v=10.65"></script>
-  <script src="js/tawkit-engine.js?v=10.65"></script>
-  <script src="js/bylaws.js?v=10.65"></script>
-  <script src="js/site-data.js?v=10.65"></script>
-  <script src="js/auth-admin.js?v=10.65"></script>
-  <script src="js/encyclopedia-data.js?v=10.65"></script>
-  <script src="js/app.js?v=10.65"></script>
+  <script src="js/translations.js?v=10.66"></script>
+  <script src="js/tawkit-engine.js?v=10.66"></script>
+  <script src="js/bylaws.js?v=10.66"></script>
+  <script src="js/site-data.js?v=10.66"></script>
+  <script src="js/auth-admin.js?v=10.66"></script>
+  <script src="js/encyclopedia-data.js?v=10.66"></script>
+  <script src="js/app.js?v=10.66"></script>
   <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-sync.js?v=10.65"></script>
+  <script src="js/firebase-sync.js?v=10.66"></script>
 </body>
 </html>

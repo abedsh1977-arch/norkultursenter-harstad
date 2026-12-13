@@ -449,14 +449,24 @@
     return WA_ICS_UI[currentLang] || WA_ICS_UI.nb;
   }
 
+  function waIconImgHtml() {
+    return '<img src="images/icon-whatsapp.png?v=10.66" class="wa-ico-img" alt="" />';
+  }
+
   function updateWaIcsLabels() {
     const ui = getWaIcsUi();
     const dui = DEALS_UI[currentLang] || DEALS_UI.nb;
     const setT = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
-    setT("lbl-wa-prayers", ui.waShort);
-    setT("lbl-wa-article", ui.waShort);
-    setT("lbl-wa-holidays", ui.waShort);
-    setT("lbl-wa-monthly-pdf", ui.waPdf);
+    const setBtnMeta = (id, label) => {
+      const el = document.getElementById(id);
+      if (el) { el.title = label; el.setAttribute("aria-label", label); }
+    };
+    setBtnMeta("btn-wa-share-prayers", ui.waBtn);
+    setBtnMeta("btn-wa-article", ui.waBtn);
+    setBtnMeta("btn-wa-mosque", ui.waBtn);
+    setBtnMeta("btn-wa-holidays", ui.waBtn);
+    setBtnMeta("btn-wa-monthly-pdf", ui.waPdf);
+    setT("lbl-wa-monthly-pdf", "PDF");
     setT("lbl-dl-monthly-pdf", ui.dlPdf);
     setT("lbl-ics-article", ui.icsShort);
     setT("lbl-ics-hol-all", ui.icsAll);
@@ -584,7 +594,7 @@
               <span class="deal-meta-dates">📅 ${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <a href="${U.escapeHtml(st.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.openWeeklyBtn)}</a>
-                <button type="button" class="btn btn-sm btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}">💬 ${U.escapeHtml(getWaIcsUi().waShort)}</button>
+                <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
               </div>
             </div>
           </article>`;
@@ -627,7 +637,7 @@
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <a href="${U.escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(ui.mapBtn)}</a>
                 ${d.url ? `<a href="${U.escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.linkBtn)}</a>` : ""}
-                <button type="button" class="btn btn-sm btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}">💬 ${U.escapeHtml(getWaIcsUi().waShort)}</button>
+                <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
               </div>
             </div>
           </article>`;
@@ -940,7 +950,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=10.65")) || (await loadImg("images/logo.png"));
+    const logoIm = (await loadImg("images/logo-main.png?v=10.66")) || (await loadImg("images/logo.png"));
     if (logoIm) {
       const logoSize = 124;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -1164,7 +1174,7 @@
     if (!window.TawkitEngine) return;
     const { year, month } = getSelectedMonthlyPlanYm();
     const ui = getWaIcsUi();
-    if (btnLbl) btnLbl.textContent = ui.waPdfBusy;
+    if (btnLbl) btnLbl.textContent = "⏳";
 
     try {
       const pdfBlob = await buildMonthlyPrayerA4PdfBlob(year, month);
@@ -1209,7 +1219,7 @@
         openWhatsAppShare(shareMsg);
       }
     } finally {
-      if (btnLbl) btnLbl.textContent = ui.waPdf;
+      if (btnLbl) btnLbl.textContent = "PDF";
     }
   }
 
@@ -1552,7 +1562,7 @@
           <p class="occasion-msg">${U.escapeHtml(msgStr)}</p>
           <div class="occasion-foot">
             <span class="occasion-date">📅 ${U.escapeHtml(item.date || "")}</span>
-            <button type="button" class="btn btn-sm btn-wa-share occasion-wa-btn" data-wa-greeting="${U.escapeHtml(item.id)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}">💬 ${U.escapeHtml(getWaIcsUi().waShort)}</button>
+            <button type="button" class="btn-wa-share occasion-wa-btn" data-wa-greeting="${U.escapeHtml(item.id)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
           </div>
         </div>
       </article>`;
@@ -2628,7 +2638,7 @@
           <td style="white-space:nowrap;">${U.escapeHtml(formatHolidayWeekday(h.iso, currentLang))}</td>
           <td style="white-space:normal;min-width:210px;"><strong>${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}</strong></td>
           <td>${tagHtml}</td>
-          <td style="white-space:nowrap;">${statusTxt} <button type="button" class="btn btn-sm btn-wa-share" style="padding:2px 6px;font-size:0.72rem;margin-inline-start:4px;" data-wa-hol-iso="${h.iso}" data-wa-hol-title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}" title="${U.escapeHtml(getWaIcsUi().waBtn)}">💬</button><button type="button" class="btn btn-sm btn-ics-cal" style="padding:2px 6px;font-size:0.72rem;margin-inline-start:4px;" data-ics-hol-iso="${h.iso}" data-ics-hol-title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}" title="${U.escapeHtml(getWaIcsUi().icsBtn)}">📅</button></td>
+          <td style="white-space:nowrap;">${statusTxt} <button type="button" class="btn-wa-share wa-sm" style="margin-inline-start:4px;" data-wa-hol-iso="${h.iso}" data-wa-hol-title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button><button type="button" class="btn btn-sm btn-ics-cal" style="padding:2px 6px;font-size:0.72rem;margin-inline-start:4px;" data-ics-hol-iso="${h.iso}" data-ics-hol-title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}" title="${U.escapeHtml(getWaIcsUi().icsBtn)}">📅</button></td>
         </tr>`);
     });
 
@@ -3290,7 +3300,7 @@
           <div class="news-card-actions" style="flex-wrap:wrap;gap:6px;">
             <button type="button" class="btn btn-outline btn-sm" data-open-article="${item.id}">${U.escapeHtml(U.tMain("readMore"))}</button>
             <div style="display:inline-flex;gap:5px;">
-              <button type="button" class="btn btn-sm btn-wa-share" data-wa-article="${item.id}" title="${U.escapeHtml(getWaIcsUi().waBtn)}">💬</button>
+              <button type="button" class="btn-wa-share" data-wa-article="${item.id}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
               <button type="button" class="btn btn-sm btn-ics-cal" data-ics-article="${item.id}" title="${U.escapeHtml(getWaIcsUi().icsBtn)}">📅</button>
               <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:var(--andalus-deep);" data-print-article-id="${item.id}" title="${U.escapeHtml(U.tMain("printArticle"))}">🖨️</button>
             </div>
@@ -3491,7 +3501,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=10.65" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.66" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -4096,40 +4106,725 @@
     return (U.MOSQUE_PAGE_I18N && U.MOSQUE_PAGE_I18N[currentLang]) || U.pickLang(sp, currentLang);
   }
 
+  let mosqueActiveTab = "current"; // "current" | "vision" | "plan"
+
+  const MOSQUE_PLAN_UI = {
+    nb: {
+      tabCurrent: "🕌 Dagens moské & Qibla",
+      tabVision: "🏗️ Fremtidsvisjon & plantegninger",
+      tabPlan: "📋 Gjennomføringsplan & faser",
+      calloutText: "Se hvordan vi planlegger å oppgradere hele moskeen i Strandgata 19 – med innvendig og utvendig planløsning samt faser.",
+      calloutBtnVision: "🏗️ Se fremtidige planer",
+      calloutBtnPlan: "📋 Se gjennomføringsplan",
+      visionBannerTitle: "Fremtidsvisjon – Nor Kultursenter Harstad etter helhetsoppgradering",
+      interiorTitle: "📐 Innvendig plantegning & romfordeling (etter oppgradering)",
+      exteriorTitle: "🏛️ Utvendig plan, fasade & tilgjengelighet",
+      schematicInteriorNote: "Illustrativ planoversikt – styret kan laste opp endelige arkitekttegninger/3D-bilder direkte fra kontrollpanelet.",
+      schematicExteriorNote: "Illustrativ fasadeskisse av «Apotekergården» – kan erstattes med arkitekttegning eller 3D-modell fra kontrollpanelet.",
+      zoomHint: "🔍 Klikk på tegningen for å åpne i full størrelse",
+      svgMenHall: "Hovedbønnesal (Menn)",
+      svgQibla: "Qibla 146° SØ",
+      svgWomenHall: "Bønnesal (Kvinner)",
+      svgWudu: "Oppvarmet Wudu & HC",
+      svgSchool: "Koranskolen (Klasserom)",
+      svgFamily: "Familierom & Kjøkken",
+      svgOffice: "Bibliotek & Kontor",
+      svgFacadeTitle: "Apotekergården – Strandgata 19",
+      svgRoof: "Tak, snøsikring & isolasjon",
+      svgSign: "NOR KULTURSENTER HARSTAD",
+      svgRamp: "Rampe / HC-inngang",
+      svgHeat: "Varmepumpe & Energi",
+      svgPark: "Parkering & Barnevogn",
+      interiorZones: [
+        { icon: "🕌", t: "Hovedbønnesal (Menn)", d: "Utvidet sal orientert mot Qibla (146° SØ) med akustikkplater, varm belysning, nytt teppe og moderne lydanlegg." },
+        { icon: "🧕", t: "Bønnesal for kvinner", d: "Skjermet, lys og komfortabel bønnesal med egen inngang, lydoverføring og rolig barnekrok." },
+        { icon: "💧", t: "Oppvarmede Wudu- & HC-rom", d: "Moderne, sklisikre og oppvarmede vaskerom for menn og kvinner, inkludert universelt utformet toalett." },
+        { icon: "📖", t: "Koranskolens klasserom", d: "Lyse undervisningsrom med tavler og ergonomiske pulter for barn og ungdom i helgene." },
+        { icon: "☕", t: "Familie-, ungdomsrom & kjøkken", d: "Fellesareal for sosialt samvær, foredrag, Ramadan-iftar og ungdomskvelder." },
+        { icon: "📚", t: "Bibliotek & administrasjon", d: "Stille lesehjørne med flerspråklig litteratur samt ryddig kontor for styret og rådgivning." }
+      ],
+      exteriorZones: [
+        { icon: "🏛️", t: "Bevaringsverdig fasade & tak", d: "Skånsom rehabilitering av Apotekergårdens historiske fasade, taktekking og sikker snø-/vanndrenering." },
+        { icon: "❄️", t: "Arktisk isolasjon & oppvarming", d: "Etterisolering, nye energieffektive vinduer og varmepumper som gir lun varme og lavere strømregning." },
+        { icon: "♿", t: "Universell utforming (Rampe)", d: "Trinnfri adkomst for rullestol, eldre og barnevogner med varm, innbydende utebelysning." },
+        { icon: "🪧", t: "Verdig skilting & uteområde", d: "Tydelig NKS-skilt mot Strandgata, ryddig inngangsparti samt sone for sykler og parkering." }
+      ],
+      planBannerTitle: "Gjennomføringsplan, styring & kvalitetssikring",
+      overallLbl: "Samlet fremdrift i vedlikeholdsplanen",
+      stDone: "✅ Fullført",
+      stProg: "🔨 Pågår nå",
+      stPlan: "🗓️ Planlagt",
+      pdfHead: "📄 Vedlagte arkitekttegninger & prosjektplan (PDF)",
+      pdfOpen: "Åpne PDF ↗",
+      pdfDl: "⬇️ Last ned PDF",
+      supportCtaTitle: "💛 Vil du bidra til oppgraderingen av moskeen?",
+      supportCtaDesc: "Alle bidrag – faste månedlige gaver eller engangsbeløp – går direkte til vedlikehold og utvikling av Strandgata 19.",
+      supportCtaBtn: "💛 Støtt prosjektet nå"
+    },
+    en: {
+      tabCurrent: "🕌 Current Mosque & Qibla",
+      tabVision: "🏗️ Post-Renovation Vision & Plans",
+      tabPlan: "📋 Execution Plan & Phases",
+      calloutText: "Explore how we plan to fully renovate Strandgata 19 — including interior & exterior floorplans and our phased execution roadmap.",
+      calloutBtnVision: "🏗️ View Future Plans",
+      calloutBtnPlan: "📋 View Execution Plan",
+      visionBannerTitle: "Future Vision – Nor Kultursenter Harstad After Full Renovation",
+      interiorTitle: "📐 Interior Floorplan & Space Allocation (Post-Renovation)",
+      exteriorTitle: "🏛️ Exterior Plan, Facade & Accessibility",
+      schematicInteriorNote: "Illustrative schematic layout — the board can upload final architectural blueprints or 3D renders directly from the Admin Panel.",
+      schematicExteriorNote: "Illustrative exterior schematic of «Apotekergården» — replaceable with official architectural drawings from the Admin Panel.",
+      zoomHint: "🔍 Click blueprint image to view full size",
+      svgMenHall: "Men's Main Prayer Hall",
+      svgQibla: "Qibla 146° SE",
+      svgWomenHall: "Women's Prayer Hall",
+      svgWudu: "Heated Wudu & Accessible WC",
+      svgSchool: "Quran School Classrooms",
+      svgFamily: "Family Hall & Kitchen",
+      svgOffice: "Library & Office",
+      svgFacadeTitle: "Apotekergården – Strandgata 19",
+      svgRoof: "Roof, Snow Drainage & Insulation",
+      svgSign: "NOR KULTURSENTER HARSTAD",
+      svgRamp: "Step-Free Ramp Entry",
+      svgHeat: "Heat Pumps & Energy",
+      svgPark: "Parking & Stroller Bay",
+      interiorZones: [
+        { icon: "🕌", t: "Men's Main Prayer Hall", d: "Expanded Qibla-aligned hall (146° SE) with acoustic ceiling panels, warm LED lighting, new prayer carpet, and clear audio." },
+        { icon: "🧕", t: "Women's Prayer Hall", d: "Bright, private hall with dedicated entrance, clear audio link, and a calm family/mother-child corner." },
+        { icon: "💧", t: "Heated Wudu & Accessible WC", d: "Modern, slip-resistant heated ablution rooms for men and women plus a wheelchair-accessible restroom." },
+        { icon: "📖", t: "Quran School Classrooms", d: "Well-lit classrooms with modern boards and comfortable seating for weekend Quran and Arabic lessons." },
+        { icon: "☕", t: "Family/Youth Hall & Kitchen", d: "Welcoming shared lounge for community gatherings, Ramadan iftar, lectures, and youth evenings." },
+        { icon: "📚", t: "Library & Center Office", d: "Quiet multilingual reading nook and organized administrative office for board services and counseling." }
+      ],
+      exteriorZones: [
+        { icon: "🏛️", t: "Historic Facade & Roof", d: "Careful restoration of Apotekergården's facade, roof weatherproofing, and Arctic snow/rain drainage." },
+        { icon: "❄️", t: "Arctic Insulation & Heating", d: "Upgraded thermal insulation, energy-efficient windows, and modern heat pumps for warm winters and lower energy costs." },
+        { icon: "♿", t: "Accessible Entrance (Ramp)", d: "Step-free ramp for wheelchairs, elders, and strollers complemented by warm welcoming entrance lighting." },
+        { icon: "🪧", t: "Dignified Signage & Grounds", d: "Clear NKS exterior sign facing Strandgata, tidy courtyard, and organized parking/bike bay." }
+      ],
+      planBannerTitle: "Implementation Strategy, Governance & Quality Assurance",
+      overallLbl: "Overall Renovation Plan Progress",
+      stDone: "✅ Completed",
+      stProg: "🔨 In Progress",
+      stPlan: "🗓️ Planned",
+      pdfHead: "📄 Architectural Blueprints & Renovation Plan (PDF)",
+      pdfOpen: "Open PDF ↗",
+      pdfDl: "⬇️ Download PDF",
+      supportCtaTitle: "💛 Would you like to support the mosque renovation?",
+      supportCtaDesc: "Every contribution — monthly recurring gifts or one-time donations — goes directly toward upgrading Strandgata 19.",
+      supportCtaBtn: "💛 Support the Project"
+    },
+    ar: {
+      tabCurrent: "🕌 الوضع الحالي والقبلة",
+      tabVision: "🏗️ المسجد بعد الصيانة والمخططات",
+      tabPlan: "📋 خطة التنفيذ والمراحل",
+      calloutText: "اطّلع على الرؤية المستقبلية لمسجدنا بعد إكمال الصيانة الشاملة (المخطط الداخلي والخارجي وخطة التنفيذ المرحلية).",
+      calloutBtnVision: "🏗️ استعراض المخططات",
+      calloutBtnPlan: "📋 خطة التنفيذ",
+      visionBannerTitle: "الرؤية المستقبلية — كيف سيبدو مسجد ومركز نور الثقافي بعد إكمال الصيانة",
+      interiorTitle: "📐 المخطط الداخلي وتوزيع القاعات والمرافق",
+      exteriorTitle: "🏛️ المخطط الخارجي والواجهة وسهولة الوصول",
+      schematicInteriorNote: "مخطط توضيحي افتراضي — يمكن لإدارة المركز رفع المخططات الهندسية أو التصاميم ثلاثية الأبعاد مباشرة من لوحة التحكم.",
+      schematicExteriorNote: "تصوّر تخطيطي خارجي لمبنى «أبوتيكرغوردن» — يمكن استبداله بصورة الواجهة أو المخطط الخارجي من لوحة التحكم.",
+      zoomHint: "🔍 اضغط على المخطط لفتحه بالحجم الكامل",
+      svgMenHall: "قاعة الصلاة الرئيسية (للرجال)",
+      svgQibla: "اتجاه القبلة 146° جنوب شرق",
+      svgWomenHall: "قاعة صلاة النساء المستقلة",
+      svgWudu: "مواضئ مدفّأة ودورات مياه (HC)",
+      svgSchool: "فصول مدرسة القرآن الكريم",
+      svgFamily: "القاعة الأسرية والمطبخ",
+      svgOffice: "المكتبة ومكتب الإدارة",
+      svgFacadeTitle: "مبنى أبوتيكرغوردن – Strandgata 19",
+      svgRoof: "صيانة السقف والعزل الحراري",
+      svgSign: "مركز نور الثقافي هارستاد",
+      svgRamp: "منحدر ميسّر لذوي الهمم",
+      svgHeat: "مضخات التدفئة والطاقة",
+      svgPark: "المواقف ومدخل العربات",
+      interiorZones: [
+        { icon: "🕌", t: "قاعة الصلاة الرئيسية للرجال", d: "توسعة وتهيئة المصلى باتجاه القبلة (146° جنوب شرق) بعزل صوتي وإضاءة دافئة وسجاد جديد ومحراب ونظام صوت متكامل." },
+        { icon: "🧕", t: "قاعة صلاة النساء المستقلة", d: "قاعة مشرقة وهادئة بمدخل مستقل وربط صوتي واضح مع ركن مريح للأمهات والأطفال." },
+        { icon: "💧", t: "مرافق الوضوء المدفّأة ودورات المياه", d: "مواضئ حديثة مانعة للانزلاق ومدفّأة للرجال والنساء مع دورة مياه مهيّأة لذوي الاحتياجات الخاصة." },
+        { icon: "📖", t: "فصول مدرسة القرآن الكريم", d: "قاعات دراسية مشرقة ومجهّزة بسبورات حديثة ومقاعد مريحة لتعليم القرآن والعربية في عطلة نهاية الأسبوع." },
+        { icon: "☕", t: "القاعة الأسرية والمطبخ التحضيري", d: "مساحة اجتماعية رحبة لإفطار رمضان، لقاءات الأسر، المحاضرات، وبرامج الشباب." },
+        { icon: "📚", t: "المكتبة ومكتب الإدارة", d: "ركن قراءة هادئ بكتب متعددة اللغات ومكتب إداري منظّم لخدمة الأعضاء واستقبال الزوار." }
+      ],
+      exteriorZones: [
+        { icon: "🏛️", t: "ترميم الواجهة التاريخية والسقف", d: "صيانة الواجهة الأصيلة لمبنى «أبوتيكرغوردن» وتجديد السقف ونظام تصريف الأمطار والثلوج." },
+        { icon: "❄️", t: "العزل الحراري والتدفئة الموفّرة للطاقة", d: "تقوية العزل الحراري واستبدال النوافذ وتركيب مضخات تدفئة حديثة لمواجهة شتاء شمال النرويج بكفاءة." },
+        { icon: "♿", t: "مدخل ميسّر ومنحدر للجميع", d: "تسهيل الدخول لكبار السن وذوي الاحتياجات الخاصة وعربات الأطفال مع إضاءة خارجية دافئة وآمنة." },
+        { icon: "🪧", t: "لوحة تعريفية رسمية وتنظيم المحيط", d: "لوحة أنيقة باسم المركز على شارع Strandgata مع تنظيم المدخل ومواقف السيارات والدراجات." }
+      ],
+      planBannerTitle: "الخطة الموضوعة للتنفيذ والحوكمة والشفافية",
+      overallLbl: "نسبة التقدّم الإجمالية في خطة الصيانة",
+      stDone: "✅ مكتملة",
+      stProg: "🔨 قيد التنفيذ",
+      stPlan: "🗓️ مخطط لها",
+      pdfHead: "📄 ملف المخططات الهندسية وخطة الصيانة الكاملة (PDF)",
+      pdfOpen: "فتح الملف ↗",
+      pdfDl: "⬇️ تنزيل PDF",
+      supportCtaTitle: "💛 هل ترغب بالمساهمة في إعمار وصيانة مسجدنا؟",
+      supportCtaDesc: "كل مساهمة — سواءً بتبرع شهري ثابت أو لمرة واحدة — تُخصَّص مباشرة لإتمام مراحل صيانة وتطوير مقر المركز في Strandgata 19.",
+      supportCtaBtn: "💛 ساهم في دعم المشروع الآن"
+    },
+    ur: {
+      tabCurrent: "🕌 موجودہ مسجد اور قبلہ",
+      tabVision: "🏗️ مرمت کے بعد وژن اور نقشے",
+      tabPlan: "📋 عملدرآمد کا منصوبہ اور مراحل",
+      calloutText: "Strandgata 19 میں مسجد کی مکمل مرمت کے بعد اندرونی و بیرونی نقشے اور عملدرآمد کے مراحل دیکھیں۔",
+      calloutBtnVision: "🏗️ مستقبل کے نقشے دیکھیں",
+      calloutBtnPlan: "📋 عملدرآمد کے مراحل",
+      visionBannerTitle: "مستقبل کا وژن – جامع مرمت کے بعد نور کلچرل سینٹر ہارسٹاڈ",
+      interiorTitle: "📐 اندرونی نقشہ اور ہالز کی تقسیم",
+      exteriorTitle: "🏛️ بیرونی منصوبہ، عمارت کا منظر اور رسائی",
+      schematicInteriorNote: "توضیحی خاکہ – انتظامیہ کنٹرول پینل سے اصل انجینئرنگ نقشے اپ لوڈ کر سکتی ہے۔",
+      schematicExteriorNote: "بیرونی عمارت کا توضیحی خاکہ – کنٹرول پینل سے تبدیل کیا جا سکتا ہے۔",
+      zoomHint: "🔍 مکمل سائز میں دیکھنے کے لیے نقشے پر کلک کریں",
+      svgMenHall: "مرکزی نماز ہال (مرد)",
+      svgQibla: "قبلہ 146° جنوب مشرق",
+      svgWomenHall: "نماز ہال (خواتین)",
+      svgWudu: "گرم وضو خانے اور HC",
+      svgSchool: "قرآن اسکول کلاس رومز",
+      svgFamily: "فیملی ہال اور کچن",
+      svgOffice: "لائبریری اور دفتر",
+      svgFacadeTitle: "Apotekergården – Strandgata 19",
+      svgRoof: "چھت اور تھرمل انسولیشن",
+      svgSign: "نور کلچرل سینٹر ہارسٹاڈ",
+      svgRamp: "ریمپ / آسان داخلہ",
+      svgHeat: "ہیٹ پمپ اور توانائی",
+      svgPark: "پارکنگ اور سٹرولر ایریا",
+      interiorZones: [
+        { icon: "🕌", t: "مردوں کا مرکزی نماز ہال", d: "قبلہ رخ کشادہ ہال، جدید ساؤنڈ سسٹم، صوتی پینلز اور نیا قالین۔" },
+        { icon: "🧕", t: "خواتین کا علیحدہ نماز ہال", d: "علیحدہ داخلے، واضح آڈیو اور ماؤں و بچوں کے لیے پرسکون گوشے کے ساتھ۔" },
+        { icon: "💧", t: "جدید گرم وضو خانے", d: "مردوں اور خواتین کے لیے آرام دہ، غیر پھسلنے والے وضو خانے اور معذور افراد کے لیے سہولت۔" },
+        { icon: "📖", t: "قرآن اسکول کلاس رومز", d: "بچوں کے لیے روشن، محفوظ اور جدید تعلیمی کمرے۔" },
+        { icon: "☕", t: "فیملی ہال اور کچن", d: "رمضان افطار، خاندانی اجتماعات اور نوجوانوں کی سرگرمیوں کے لیے۔" },
+        { icon: "📚", t: "لائبریری اور انتظامی دفتر", d: "کثیر لسانی مطالعہ گوشہ اور کمیونٹی رہنمائی کا دفتر۔" }
+      ],
+      exteriorZones: [
+        { icon: "🏛️", t: "تاریخی عمارت اور چھت کی مرمت", d: "عمارت کے بیرونی حسن کی بحالی اور برف و بارش کے نکاس کا بہتر نظام۔" },
+        { icon: "❄️", t: "انسولیشن اور جدید ہیٹنگ", d: "سرد موسم کے لیے بہتر تھرمل انسولیشن، نئی کھڑکیاں اور ہیٹ پمپس۔" },
+        { icon: "♿", t: "آسان رسائی (ریمپ)", d: "بزرگوں، وہیل چیئر اور بچوں کی سٹرولر کے لیے محفوظ راستہ۔" },
+        { icon: "🪧", t: "نمایاں سائن بورڈ اور پارکنگ", d: "Strandgata پر خوبصورت سائن بورڈ اور منظم بیرونی احاطہ۔" }
+      ],
+      planBannerTitle: "عملدرآمد کی حکمتِ عملی اور شفافیت",
+      overallLbl: "منصوبے کی مجموعی پیش رفت",
+      stDone: "✅ مکمل",
+      stProg: "🔨 جاری",
+      stPlan: "🗓️ منصوبہ بند",
+      pdfHead: "📄 مکمل نقشے اور پراجیکٹ پلان (PDF)",
+      pdfOpen: "PDF کھولیں ↗",
+      pdfDl: "⬇️ PDF ڈاؤن لوڈ",
+      supportCtaTitle: "💛 کیا آپ مسجد کی مرمت میں حصہ ڈالنا چاہتے ہیں؟",
+      supportCtaDesc: "آپ کا ہر عطیہ براہِ راست Strandgata 19 کی تعمیر و ترقی میں استعمال ہوتا ہے۔",
+      supportCtaBtn: "💛 ابھی تعاون کریں"
+    },
+    so: {
+      tabCurrent: "🕌 Masjidka Hadda & Qibla",
+      tabVision: "🏗️ Aragtida Mustaqbalka & Naqshadaha",
+      tabPlan: "📋 Qorshaha Fulinta & Marxaladaha",
+      calloutText: "Eeg sida aan u qorshaynayno inaan u casriyeyno masjidka Strandgata 19 – naqshadaha gudaha, dibadda iyo marxaladaha fulinta.",
+      calloutBtnVision: "🏗️ Eeg Naqshadaha",
+      calloutBtnPlan: "📋 Eeg Qorshaha Fulinta",
+      visionBannerTitle: "Aragtida Mustaqbalka – Nor Kultursenter Harstad Kaddib Dayactirka",
+      interiorTitle: "📐 Naqshadda Gudaha & Qaybinta Hoolalka",
+      exteriorTitle: "🏛️ Qorshaha Dibadda, Wajiga Dhismaha & Helitaanka",
+      schematicInteriorNote: "Sawir tusaale ah – guddiga ayaa ka soo gelin kara naqshadaha rasmiga ah bogga maamulka.",
+      schematicExteriorNote: "Tusaalaha wajiga dibadda ee «Apotekergården» – waxaa lagu beddeli karaa sawirka rasmiga ah.",
+      zoomHint: "🔍 Guji sawirka si aad u aragto cabbir buuxa",
+      svgMenHall: "Hoolka Salaadda (Ragga)",
+      svgQibla: "Qibla 146° SE",
+      svgWomenHall: "Hoolka Salaadda (Dumarka)",
+      svgWudu: "Weesada Diirran & HC",
+      svgSchool: "Fasallada Dugsiga Quraanka",
+      svgFamily: "Hoolka Qoyska & Jikada",
+      svgOffice: "Maktabadda & Xafiiska",
+      svgFacadeTitle: "Apotekergården – Strandgata 19",
+      svgRoof: "Saqafka & Kulayl-xajinta",
+      svgSign: "NOR KULTURSENTER HARSTAD",
+      svgRamp: "Jidka Curyaamiinta",
+      svgHeat: "Kuleyliyaha & Tamarta",
+      svgPark: "Baarkinka & Gaariga Carruurta",
+      interiorZones: [
+        { icon: "🕌", t: "Hoolka Salaadda Ragga", d: "Hool ballaaran oo u jeeda Qiblada, lehna roog cusub, iftiin diirran iyo cod cad." },
+        { icon: "🧕", t: "Hoolka Salaadda Dumarka", d: "Hool u gaar ah dumarka oo leh albaab gaar ah iyo meel deggen oo carruurta." },
+        { icon: "💧", t: "Goobaha Weesada & Musqulaha", d: "Goobo weeso oo casri ah oo diirran iyo musqul u habboon dadka baahiyaha gaarka ah leh." },
+        { icon: "📖", t: "Fasallada Dugsiga Quraanka", d: "Fasallo iftiin leh oo loogu talagalay waxbarashada carruurta iyo dhallinyarada." },
+        { icon: "☕", t: "Hoolka Qoyska & Jikada", d: "Meel loogu talagalay afurka Ramadaan, kulamada qoysaska iyo hawlaha dhallinyarada." },
+        { icon: "📚", t: "Maktabadda & Xafiiska", d: "Gees akhris iyo xafiiska maamulka xarunta." }
+      ],
+      exteriorZones: [
+        { icon: "🏛️", t: "Wajiga Dhismaha & Saqafka", d: "Dayactirka saqafka, biyo-mareenka barafka iyo ilaalinta bilicda taariikhiga ah." },
+        { icon: "❄️", t: "Kulayl-xajinta & Kuleyliyaha", d: "Daaqado cusub iyo kuleyliyeyaal tamar-badbaadin leh oo loogu talagalay jiilaalka." },
+        { icon: "♿", t: "Albaab u Fudud Qof Kasta", d: "Jidka curyaamiinta, waayeelka iyo gaariga carruurta oo leh iftiin wanaagsan." },
+        { icon: "🪧", t: "Calaamadda Xarunta & Baarkinka", d: "Boodhka rasmiga ah ee NKS iyo habaynta aagga baarkinka." }
+      ],
+      planBannerTitle: "Qorshaha Fulinta & Daahfurnaanta",
+      overallLbl: "Horumarka Guud ee Mashruuca",
+      stDone: "✅ Dhammaaday",
+      stProg: "🔨 Socda",
+      stPlan: "🗓️ Qorshaysan",
+      pdfHead: "📄 Naqshadaha & Qorshaha Mashruuca (PDF)",
+      pdfOpen: "Fur PDF ↗",
+      pdfDl: "⬇️ Soo degso PDF",
+      supportCtaTitle: "💛 Ma rabtaa inaad taageerto dayactirka masjidka?",
+      supportCtaDesc: "Tabaruc kasta wuxuu toos u caawiyaa horumarinta xarunta Strandgata 19.",
+      supportCtaBtn: "💛 Taageer Mashruuca"
+    },
+    tr: {
+      tabCurrent: "🕌 Mevcut Cami & Kıble",
+      tabVision: "🏗️ Yenileme Vizyonu & Planlar",
+      tabPlan: "📋 Uygulama Planı & Aşamalar",
+      calloutText: "Strandgata 19'daki camimizin kapsamlı yenileme sonrası iç/dış planlarını ve aşamalı uygulama takvimini inceleyin.",
+      calloutBtnVision: "🏗️ Planları İncele",
+      calloutBtnPlan: "📋 Uygulama Planı",
+      visionBannerTitle: "Gelecek Vizyonu – Kapsamlı Yenileme Sonrası Nor Kultursenter Harstad",
+      interiorTitle: "📐 İç Mekân Planı ve Bölüm Dağılımı",
+      exteriorTitle: "🏛️ Dış Mekân Planı, Cephe ve Erişilebilirlik",
+      schematicInteriorNote: "Örnek yerleşim şeması — yönetim, kesin mimari çizimleri veya 3B görselleri kontrol panelinden yükleyebilir.",
+      schematicExteriorNote: "«Apotekergården» örnek cephe şeması — kontrol panelinden resmî çizimle değiştirilebilir.",
+      zoomHint: "🔍 Tam boyutta görmek için çizime tıklayın",
+      svgMenHall: "Ana İbadet Salonu (Erkekler)",
+      svgQibla: "Kıble 146° GD",
+      svgWomenHall: "Kadınlar İbadet Salonu",
+      svgWudu: "Isıtmalı Abdesthane & Engelli WC",
+      svgSchool: "Kur'an Okulu Sınıfları",
+      svgFamily: "Aile Salonu & Mutfak",
+      svgOffice: "Kütüphane & Ofis",
+      svgFacadeTitle: "Apotekergården – Strandgata 19",
+      svgRoof: "Çatı, Kar Tahliyesi & Yalıtım",
+      svgSign: "NOR KULTURSENTER HARSTAD",
+      svgRamp: "Engelsiz Giriş Rampası",
+      svgHeat: "Isı Pompası & Enerji",
+      svgPark: "Otopark & Bebek Arabası",
+      interiorZones: [
+        { icon: "🕌", t: "Erkekler Ana İbadet Salonu", d: "Kıble yönünde genişletilmiş salon, akustik tavan, sıcak aydınlatma, yeni halı ve kaliteli ses sistemi." },
+        { icon: "🧕", t: "Kadınlar İbadet Salonu", d: "Bağımsız girişli, ferah, ses bağlantılı ve anne-çocuk köşeli özel salon." },
+        { icon: "💧", t: "Isıtmalı Abdesthane & Engelli WC", d: "Kadın ve erkekler için modern kaymaz zeminli ısıtmalı abdesthaneler ve engelsiz lavabo." },
+        { icon: "📖", t: "Kur'an Okulu Sınıfları", d: "Hafta sonu dersleri için aydınlık, modern tahtalı ve güvenli derslikler." },
+        { icon: "☕", t: "Aile/Gençlik Salonu & Mutfak", d: "Ramazan iftarları, sohbetler ve gençlik etkinlikleri için ortak yaşam alanı." },
+        { icon: "📚", t: "Kütüphane & Yönetim Ofisi", d: "Çok dilli kitap köşesi ve üye hizmetleri için düzenli yönetim ofisi." }
+      ],
+      exteriorZones: [
+        { icon: "🏛️", t: "Tarihî Cephe & Çatı Restorasyonu", d: "Apotekergården'in tarihî dokusuna saygılı cephe yenileme ve kar/yağmur tahliyesi." },
+        { icon: "❄️", t: "Arktik Isı Yalıtımı & Isıtma", d: "Güçlendirilmiş yalıtım, verimli pencereler ve düşük tüketimli modern ısı pompaları." },
+        { icon: "♿", t: "Engelsiz Giriş Rampası", d: "Tekerlekli sandalye, yaşlılar ve bebek arabaları için basamaksız sıcak aydınlatmalı giriş." },
+        { icon: "🪧", t: "Şık Tabela & Çevre Düzeni", d: "Strandgata cephesinde belirgin NKS tabelası, düzenli giriş ve park/bisiklet alanı." }
+      ],
+      planBannerTitle: "Uygulama Stratejisi, Yönetim ve Mali Şeffaflık",
+      overallLbl: "Genel Yenileme İlerlemesi",
+      stDone: "✅ Tamamlandı",
+      stProg: "🔨 Devam Ediyor",
+      stPlan: "🗓️ Planlandı",
+      pdfHead: "📄 Mimari Çizimler & Proje Planı (PDF)",
+      pdfOpen: "PDF Aç ↗",
+      pdfDl: "⬇️ PDF İndir",
+      supportCtaTitle: "💛 Cami yenileme projesine destek olmak ister misiniz?",
+      supportCtaDesc: "Düzenli aylık veya tek seferlik tüm bağışlar doğrudan Strandgata 19'un yenilenmesine aktarılır.",
+      supportCtaBtn: "💛 Projeyi Destekle"
+    },
+    ku: {
+      tabCurrent: "🕌 Mizgefta Niha & Qible",
+      tabVision: "🏗️ Dîtina Paşerojê & Plan",
+      tabPlan: "📋 Plana Pêkanînê & Qonax",
+      calloutText: "Bibîne ka em çawa plan dikin mizgefta Strandgata 19 bi temamî nûjen bikin – plana hundir, derve û qonaxên pêkanînê.",
+      calloutBtnVision: "🏗️ Planan Bibîne",
+      calloutBtnPlan: "📋 Plana Pêkanînê",
+      visionBannerTitle: "Dîtina Paşerojê – Nor Kultursenter Harstad Piştî Nûjenkirinê",
+      interiorTitle: "📐 Plana Hundirîn & Dabeşkirina Salonan",
+      exteriorTitle: "🏛️ Plana Derve, Rûkar û Gihîştin",
+      schematicInteriorNote: "Nexşeya mînakî – rêveberî dikare planên mîmarî yên dawî ji panela kontrolê bar bike.",
+      schematicExteriorNote: "Nexşeya mînakî ya derve ya «Apotekergården» – dikare bi wêneya fermî were guhertin.",
+      zoomHint: "🔍 Ji bo mezinbûna temam li ser wêneyê bitikîne",
+      svgMenHall: "Salona Nimêjê (Mêr)",
+      svgQibla: "Qible 146° BR",
+      svgWomenHall: "Salona Nimêjê (Jin)",
+      svgWudu: "Destnimêja Germ & HC",
+      svgSchool: "Polên Dibistana Quranê",
+      svgFamily: "Salona Malbatê & Metbex",
+      svgOffice: "Pirtûkxane & Ofîs",
+      svgFacadeTitle: "Apotekergården – Strandgata 19",
+      svgRoof: "Ban & Îzolasyona Germahiyê",
+      svgSign: "NOR KULTURSENTER HARSTAD",
+      svgRamp: "Rêya Astengdaran",
+      svgHeat: "Pompeya Germahiyê",
+      svgPark: "Park & Ereboka Zarokan",
+      interiorZones: [
+        { icon: "🕌", t: "Salona Nimêjê ya Mêran", d: "Salona fireh ber bi Qibleyê ve bi xalîçeya nû, ronahiya germ û sîstema deng." },
+        { icon: "🧕", t: "Salona Nimêjê ya Jinan", d: "Salona taybet bi deriyê serbixwe û goşeyek aram ji bo dayik û zarokan." },
+        { icon: "💧", t: "Destnimêja Germ & HC", d: "Cihên destnimêjê yên nûjen û germ ji bo mêr, jin û kesên astengdar." },
+        { icon: "📖", t: "Polên Dibistana Quranê", d: "Polên ronak û ewle ji bo perwerdeya zarok û ciwanan." },
+        { icon: "☕", t: "Salona Malbatê & Metbex", d: "Qada civakî ji bo îftara Remezanê, civînan û çalakiyên ciwanan." },
+        { icon: "📚", t: "Pirtûkxane & Ofîsa Rêveberiyê", d: "Goşeya xwendinê ya pirzimanî û ofîsa rêveberiya navendê." }
+      ],
+      exteriorZones: [
+        { icon: "🏛️", t: "Rûkarê Dîrokî & Ban", d: "Parastina rûkarê dîrokî yê Apotekergården û nûjenkirina ban û avdestan." },
+        { icon: "❄️", t: "Îzolasyon & Germkirin", d: "Îzolasyona zivistanê, paceyên nû û pompeyên germahiyê yên aborî." },
+        { icon: "♿", t: "Deriyê Hêsan (Rampe)", d: "Rêya bê-pêpelûk ji bo astengdar, kal û erebokên zarokan." },
+        { icon: "🪧", t: "Tabela Fermî & Park", d: "Tabelaya xuya ya NKS li ser Strandgata û qada parkê ya rêkûpêk." }
+      ],
+      planBannerTitle: "Plana Pêkanînê, Rêveberî & Zelalî",
+      overallLbl: "Pêşketina Giştî ya Nûjenkirinê",
+      stDone: "✅ Temam bû",
+      stProg: "🔨 Berdewam e",
+      stPlan: "🗓️ Plankirî",
+      pdfHead: "📄 Planên Mîmarî & Plana Projeyê (PDF)",
+      pdfOpen: "PDF Veke ↗",
+      pdfDl: "⬇️ PDF Daxe",
+      supportCtaTitle: "💛 Tu dixwazî piştgiriya nûjenkirina mizgeftê bikî?",
+      supportCtaDesc: "Hemû bexş rasterast ji bo parastin û pêşxistina Strandgata 19 têne bikaranîn.",
+      supportCtaBtn: "💛 Piştgiriya Projeyê Bike"
+    }
+  };
+
+  function getMosqueRenovationData() {
+    const s = S.get().settings || {};
+    const def = (U && U.DEFAULT_MOSQUE_RENOVATION) || {
+      visionIntro: {}, interiorPlanImage: "", interiorDesc: {},
+      exteriorPlanImage: "", exteriorDesc: {}, planIntro: {},
+      planPdfUrl: "", planPdfName: "", phases: []
+    };
+    const mr = s.mosqueRenovation || def;
+    return {
+      ...def,
+      ...mr,
+      phases: (Array.isArray(mr.phases) && mr.phases.length) ? mr.phases : (def.phases || [])
+    };
+  }
+
+  function buildInteriorFloorplanSvg(ui) {
+    return `
+      <div class="mq-blueprint-svg-wrap">
+        <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${U.escapeHtml(ui.interiorTitle)}">
+          <defs>
+            <pattern id="mqGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#d8e4f0" stroke-width="0.7"/>
+            </pattern>
+          </defs>
+          <rect x="6" y="6" width="748" height="318" rx="14" fill="url(#mqGrid)" stroke="#0b2239" stroke-width="3"/>
+          <!-- Men's Main Prayer Hall (Left-Top, large Qibla hall) -->
+          <rect x="22" y="22" width="350" height="190" rx="10" fill="#e9f4ee" stroke="#0b2239" stroke-width="2.2"/>
+          <path d="M 356 88 Q 382 117 356 146" fill="#fef3c7" stroke="#c99738" stroke-width="3"/>
+          <line x1="62" y1="54" x2="330" y2="54" stroke="#86efac" stroke-width="1.2" stroke-dasharray="6,4"/>
+          <line x1="62" y1="86" x2="330" y2="86" stroke="#86efac" stroke-width="1.2" stroke-dasharray="6,4"/>
+          <line x1="62" y1="118" x2="330" y2="118" stroke="#86efac" stroke-width="1.2" stroke-dasharray="6,4"/>
+          <line x1="62" y1="150" x2="330" y2="150" stroke="#86efac" stroke-width="1.2" stroke-dasharray="6,4"/>
+          <line x1="62" y1="182" x2="330" y2="182" stroke="#86efac" stroke-width="1.2" stroke-dasharray="6,4"/>
+          <text x="190" y="106" text-anchor="middle" fill="#0b2239" font-size="16" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">🕌 ${U.escapeHtml(ui.svgMenHall)}</text>
+          <rect x="115" y="122" width="150" height="24" rx="12" fill="#0b2239"/>
+          <text x="190" y="138" text-anchor="middle" fill="#f6dc9b" font-size="11.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">🧭 ${U.escapeHtml(ui.svgQibla)}</text>
+
+          <!-- Women's Prayer Hall (Right-Top) -->
+          <rect x="394" y="22" width="212" height="145" rx="10" fill="#fdf6e7" stroke="#c99738" stroke-width="2.2"/>
+          <text x="500" y="92" text-anchor="middle" fill="#5c3f08" font-size="14.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">🧕 ${U.escapeHtml(ui.svgWomenHall)}</text>
+          <line x1="420" y1="115" x2="580" y2="115" stroke="#e5c87e" stroke-width="1.4" stroke-dasharray="5,4"/>
+          <line x1="420" y1="138" x2="580" y2="138" stroke="#e5c87e" stroke-width="1.4" stroke-dasharray="5,4"/>
+
+          <!-- Heated Wudu & Accessible WC (Far Right-Top) -->
+          <rect x="618" y="22" width="120" height="145" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <text x="678" y="88" text-anchor="middle" fill="#075985" font-size="12.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">💧</text>
+          <text x="678" y="110" text-anchor="middle" fill="#075985" font-size="11.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">${U.escapeHtml(ui.svgWudu)}</text>
+
+          <!-- Quran School Classrooms (Bottom-Left) -->
+          <rect x="22" y="224" width="245" height="84" rx="10" fill="#eef4fb" stroke="#1d4e89" stroke-width="2"/>
+          <text x="144" y="271" text-anchor="middle" fill="#0b2239" font-size="13.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">📖 ${U.escapeHtml(ui.svgSchool)}</text>
+
+          <!-- Family/Youth Hall & Kitchen (Bottom-Middle) -->
+          <rect x="279" y="224" width="246" height="84" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+          <text x="402" y="271" text-anchor="middle" fill="#3b0764" font-size="13.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">☕ ${U.escapeHtml(ui.svgFamily)}</text>
+
+          <!-- Library & Office (Bottom-Right) -->
+          <rect x="537" y="180" width="201" height="128" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <text x="637" y="248" text-anchor="middle" fill="#1e293b" font-size="13.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">📚 ${U.escapeHtml(ui.svgOffice)}</text>
+
+          <!-- Central Circulation Corridor -->
+          <rect x="394" y="180" width="131" height="32" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="4,3"/>
+          <text x="459" y="200" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700" font-family="Cairo,Plus Jakarta Sans,sans-serif">↕ Strandgata 19</text>
+        </svg>
+      </div>
+      <div class="mq-blueprint-note">${U.escapeHtml(ui.schematicInteriorNote)}</div>`;
+  }
+
+  function buildExteriorElevationSvg(ui) {
+    return `
+      <div class="mq-blueprint-svg-wrap" style="background:linear-gradient(180deg, #e7f1fa 0%, #f8fafc 74%, #e8e2d5 74%, #ded5c3 100%);">
+        <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${U.escapeHtml(ui.exteriorTitle)}">
+          <!-- Roof & Arctic Snow Protection -->
+          <polygon points="105,96 380,30 655,96" fill="#0b2239" stroke="#c99738" stroke-width="2.5"/>
+          <rect x="255" y="12" width="250" height="22" rx="11" fill="#0b2239" stroke="#c99738" stroke-width="1.2"/>
+          <text x="380" y="27" text-anchor="middle" fill="#f6dc9b" font-size="11.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">❄️ ${U.escapeHtml(ui.svgRoof)}</text>
+
+          <!-- Main Historic Facade Body -->
+          <rect x="130" y="96" width="500" height="128" rx="4" fill="#fffdf8" stroke="#0b2239" stroke-width="2.5"/>
+          <!-- Upper Windows -->
+          <rect x="160" y="114" width="54" height="38" rx="4" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.8"/>
+          <rect x="234" y="114" width="54" height="38" rx="4" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.8"/>
+          <rect x="472" y="114" width="54" height="38" rx="4" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.8"/>
+          <rect x="546" y="114" width="54" height="38" rx="4" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.8"/>
+
+          <!-- Official Center Signage -->
+          <rect x="302" y="112" width="156" height="34" rx="7" fill="#0b2239" stroke="#c99738" stroke-width="2"/>
+          <text x="380" y="133" text-anchor="middle" fill="#f6dc9b" font-size="10.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">${U.escapeHtml(ui.svgSign)}</text>
+
+          <!-- Warm Entrance Arch & Door -->
+          <path d="M 342 224 L 342 174 Q 380 148 418 174 L 418 224 Z" fill="#133457" stroke="#c99738" stroke-width="2.5"/>
+          <circle cx="380" cy="162" r="5" fill="#fde68a"/>
+
+          <!-- Lower Windows -->
+          <rect x="160" y="170" width="54" height="38" rx="4" fill="#e0f2fe" stroke="#1e3a5f" stroke-width="1.8"/>
+          <rect x="234" y="170" width="54" height="38" rx="4" fill="#e0f2fe" stroke="#1e3a5f" stroke-width="1.8"/>
+          <rect x="472" y="170" width="54" height="38" rx="4" fill="#e0f2fe" stroke="#1e3a5f" stroke-width="1.8"/>
+          <rect x="546" y="170" width="54" height="38" rx="4" fill="#e0f2fe" stroke="#1e3a5f" stroke-width="1.8"/>
+
+          <!-- Accessible Step-Free Ramp -->
+          <polygon points="295,224 465,224 492,240 268,240" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+          <rect x="295" y="246" width="170" height="22" rx="11" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
+          <text x="380" y="261" text-anchor="middle" fill="#065f46" font-size="11" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">♿ ${U.escapeHtml(ui.svgRamp)}</text>
+
+          <!-- Left Callout: Heat Pumps / Energy -->
+          <rect x="18" y="162" width="96" height="44" rx="9" fill="#fef3c7" stroke="#c99738" stroke-width="1.5"/>
+          <text x="66" y="182" text-anchor="middle" fill="#78350f" font-size="10.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">⚡ ${U.escapeHtml(ui.svgHeat)}</text>
+          <text x="66" y="198" text-anchor="middle" fill="#78350f" font-size="9.5" font-weight="700" font-family="Cairo,Plus Jakarta Sans,sans-serif">Harstad</text>
+
+          <!-- Right Callout: Parking & Strollers -->
+          <rect x="646" y="162" width="98" height="44" rx="9" fill="#eef4fb" stroke="#1d4e89" stroke-width="1.5"/>
+          <text x="695" y="188" text-anchor="middle" fill="#0b2239" font-size="10.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">🅿️ ${U.escapeHtml(ui.svgPark)}</text>
+        </svg>
+      </div>
+      <div class="mq-blueprint-note">${U.escapeHtml(ui.schematicExteriorNote)}</div>`;
+  }
+
+  function shareMosqueWhatsApp() {
+    const ui = MOSQUE_PLAN_UI[currentLang] || MOSQUE_PLAN_UI.nb;
+    const mr = getMosqueRenovationData();
+    const origin = getSiteOriginUrl();
+    const directUrl = `${origin}?open=mosque&tab=${encodeURIComponent(mosqueActiveTab)}`;
+    const visionTxt = U.pickLang(mr.visionIntro, currentLang);
+    const phases = mr.phases || [];
+    const avgPct = phases.length
+      ? Math.round(phases.reduce((acc, p) => acc + (Number(p.progress) || 0), 0) / phases.length)
+      : 0;
+    const lines = [
+      `🕌 *${U.tMain("mosqueModalTitle")} — ${U.tMain("brandName")}*`,
+      mosqueActiveTab === "vision" ? `🏗️ ${ui.tabVision}` : (mosqueActiveTab === "plan" ? `📋 ${ui.tabPlan} (${avgPct}%)` : `📍 Strandgata 19, 9405 Harstad`),
+      mosqueActiveTab === "current" ? `🧭 ${U.tMain("qiblaTitle")}: ${U.tMain("qiblaDesc")}` : visionTxt,
+      `🔗 ${directUrl}`,
+      `🌐 ${origin}`
+    ].filter(Boolean);
+    openWhatsAppShare(lines.join("\n"));
+  }
+
   function renderMosqueModal() {
     const body = document.getElementById("mosque-modal-body");
     if (!body) return;
     const isRtlLang = currentLang === "ar" || currentLang === "ur";
+    const ui = MOSQUE_PLAN_UI[currentLang] || MOSQUE_PLAN_UI.nb;
     const mosqueHtml = resolveMosquePageHtml();
-    body.innerHTML = `
-      <div class="form-grid-2" style="align-items:center;margin-bottom:16px;">
-        <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${mosqueHtml}</div>
-        <div style="background:#f4f8fc;border:1.5px solid var(--gold);border-radius:14px;padding:16px;text-align:center;">
-          <h4 style="margin:0 0 8px;color:var(--andalus-deep);">🧭 ${U.escapeHtml(U.tMain("qiblaTitle"))}</h4>
-          <svg viewBox="0 0 140 140" width="120" height="120" style="margin:0 auto 8px;display:block;">
-            <circle cx="70" cy="70" r="62" fill="#0b2239" stroke="#c99738" stroke-width="3"/>
-            <text x="70" y="22" fill="#e3b963" font-size="11" font-weight="800" text-anchor="middle">N</text>
-            <text x="70" y="126" fill="#fff" font-size="10" text-anchor="middle">S</text>
-            <text x="122" y="74" fill="#fff" font-size="10" text-anchor="middle">E</text>
-            <text x="18" y="74" fill="#fff" font-size="10" text-anchor="middle">W</text>
-            <g transform="rotate(146 70 70)">
-              <polygon points="70,22 77,70 63,70" fill="#c99738"/>
-              <polygon points="70,114 75,70 65,70" fill="#4b6b8a"/>
-            </g>
-            <circle cx="70" cy="70" r="5" fill="#fff"/>
-          </svg>
-          <p style="margin:0;font-size:0.84rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("qiblaDesc"))}</p>
+    const mr = getMosqueRenovationData();
+    const mqVis = (S.get().visibility && S.get().visibility.mosqueTabs) || {};
+    const visibleTabs = ["current", "vision", "plan"].filter(t => mqVis[t] !== false);
+    if (visibleTabs.length && !visibleTabs.includes(mosqueActiveTab)) {
+      mosqueActiveTab = visibleTabs[0];
+    }
+
+    const tabsHtml = visibleTabs.length > 1 ? `
+      <div class="mq-tabs-bar" role="tablist">
+        ${mqVis.current !== false ? `<button type="button" class="mq-tab-btn ${mosqueActiveTab === "current" ? "active" : ""}" data-mq-tab="current" role="tab">${U.escapeHtml(ui.tabCurrent)}</button>` : ""}
+        ${mqVis.vision !== false ? `<button type="button" class="mq-tab-btn ${mosqueActiveTab === "vision" ? "active" : ""}" data-mq-tab="vision" role="tab">${U.escapeHtml(ui.tabVision)}</button>` : ""}
+        ${mqVis.plan !== false ? `<button type="button" class="mq-tab-btn ${mosqueActiveTab === "plan" ? "active" : ""}" data-mq-tab="plan" role="tab">${U.escapeHtml(ui.tabPlan)}</button>` : ""}
+      </div>` : "";
+
+    const phases = mr.phases || [];
+    const overallPct = phases.length
+      ? Math.round(phases.reduce((acc, p) => acc + Math.max(0, Math.min(100, Number(p.progress) || 0)), 0) / phases.length)
+      : 0;
+
+    const pdfBlockHtml = mr.planPdfUrl ? `
+      <div style="margin:14px 0;padding:12px 14px;border:1.5px solid #cbd7e6;border-radius:12px;background:#f4f8fc;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <div>
+          <strong style="color:#0b2239;display:block;font-size:0.9rem;">${U.escapeHtml(ui.pdfHead)}</strong>
+          <small style="color:#475569;">${U.escapeHtml(mr.planPdfName || "NKS-Mosque-Plan.pdf")}</small>
         </div>
-      </div>
-      <div class="gallery-grid">
-        <div class="gallery-card"><div class="gallery-media-wrap"><img src="images/mosque-exterior.jpg" alt="" /></div></div>
-        <div class="gallery-card"><div class="gallery-media-wrap"><img src="images/mosque-hall-1.jpg" alt="" /></div></div>
-        <div class="gallery-card"><div class="gallery-media-wrap"><img src="images/mosque-hall-2.jpg" alt="" /></div></div>
-      </div>
-      <div style="margin-top:14px;text-align:center;">
-        <a href="https://maps.google.com/?q=Strandgata+19,+9405+Harstad,+Norway" target="_blank" rel="noopener" class="btn btn-primary">📍 Strandgata 19, 9405 Harstad (Google Maps)</a>
-      </div>
-    `;
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="${mr.planPdfUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">${U.escapeHtml(ui.pdfOpen)}</a>
+          <a href="${mr.planPdfUrl}" download="${U.escapeHtml(mr.planPdfName || "NKS-Mosque-Plan.pdf")}" class="btn btn-primary btn-sm">${U.escapeHtml(ui.pdfDl)}</a>
+        </div>
+      </div>` : "";
+
+    const supportCtaHtml = `
+      <div class="mq-callout-strip">
+        <div style="flex:1 1 260px;">
+          <strong style="color:#0b2239;display:block;font-size:0.94rem;">${U.escapeHtml(ui.supportCtaTitle)}</strong>
+          <span style="font-size:0.83rem;color:#5b503b;">${U.escapeHtml(ui.supportCtaDesc)}</span>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" data-modal="modal-donate">${U.escapeHtml(ui.supportCtaBtn)}</button>
+      </div>`;
+
+    let panelHtml = "";
+
+    if (mosqueActiveTab === "current") {
+      panelHtml = `
+        <div class="form-grid-2" style="align-items:center;margin-bottom:16px;">
+          <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${mosqueHtml}</div>
+          <div style="background:#f4f8fc;border:1.5px solid var(--gold);border-radius:14px;padding:16px;text-align:center;">
+            <h4 style="margin:0 0 8px;color:var(--andalus-deep);">🧭 ${U.escapeHtml(U.tMain("qiblaTitle"))}</h4>
+            <svg viewBox="0 0 140 140" width="120" height="120" style="margin:0 auto 8px;display:block;">
+              <circle cx="70" cy="70" r="62" fill="#0b2239" stroke="#c99738" stroke-width="3"/>
+              <text x="70" y="22" fill="#e3b963" font-size="11" font-weight="800" text-anchor="middle">N</text>
+              <text x="70" y="126" fill="#fff" font-size="10" text-anchor="middle">S</text>
+              <text x="122" y="74" fill="#fff" font-size="10" text-anchor="middle">E</text>
+              <text x="18" y="74" fill="#fff" font-size="10" text-anchor="middle">W</text>
+              <g transform="rotate(146 70 70)">
+                <polygon points="70,22 77,70 63,70" fill="#c99738"/>
+                <polygon points="70,114 75,70 65,70" fill="#4b6b8a"/>
+              </g>
+              <circle cx="70" cy="70" r="5" fill="#fff"/>
+            </svg>
+            <p style="margin:0;font-size:0.84rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("qiblaDesc"))}</p>
+          </div>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-card"><div class="gallery-media-wrap"><img src="images/mosque-exterior.jpg" alt="" /></div></div>
+          <div class="gallery-card"><div class="gallery-media-wrap"><img src="images/mosque-hall-1.jpg" alt="" /></div></div>
+          <div class="gallery-card"><div class="gallery-media-wrap"><img src="images/mosque-hall-2.jpg" alt="" /></div></div>
+        </div>
+        <div style="margin-top:14px;text-align:center;">
+          <a href="https://maps.google.com/?q=Strandgata+19,+9405+Harstad,+Norway" target="_blank" rel="noopener" class="btn btn-primary">📍 Strandgata 19, 9405 Harstad (Google Maps)</a>
+        </div>
+        ${(mqVis.vision !== false || mqVis.plan !== false) ? `
+          <div class="mq-callout-strip">
+            <div style="flex:1 1 250px;font-size:0.87rem;font-weight:700;color:#0b2239;">🏗️ ${U.escapeHtml(ui.calloutText)}</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${mqVis.vision !== false ? `<button type="button" class="btn btn-gold btn-sm" data-mq-tab="vision">${U.escapeHtml(ui.calloutBtnVision)}</button>` : ""}
+              ${mqVis.plan !== false ? `<button type="button" class="btn btn-outline btn-sm" data-mq-tab="plan">${U.escapeHtml(ui.calloutBtnPlan)}</button>` : ""}
+            </div>
+          </div>` : ""}`;
+    } else if (mosqueActiveTab === "vision") {
+      const intImg = mr.interiorPlanImage ? U.safeMediaUrl(mr.interiorPlanImage) : "";
+      const extImg = mr.exteriorPlanImage ? U.safeMediaUrl(mr.exteriorPlanImage) : "";
+      const intVisual = intImg
+        ? `<a href="${U.escapeHtml(intImg)}" target="_blank" rel="noopener" title="${U.escapeHtml(ui.zoomHint)}"><img src="${U.escapeHtml(intImg)}" alt="${U.escapeHtml(ui.interiorTitle)}" /></a><div class="mq-blueprint-note">${U.escapeHtml(ui.zoomHint)}</div>`
+        : buildInteriorFloorplanSvg(ui);
+      const extVisual = extImg
+        ? `<a href="${U.escapeHtml(extImg)}" target="_blank" rel="noopener" title="${U.escapeHtml(ui.zoomHint)}"><img src="${U.escapeHtml(extImg)}" alt="${U.escapeHtml(ui.exteriorTitle)}" /></a><div class="mq-blueprint-note">${U.escapeHtml(ui.zoomHint)}</div>`
+        : buildExteriorElevationSvg(ui);
+
+      panelHtml = `
+        <div class="mq-vision-banner">
+          <h4>✨ ${U.escapeHtml(ui.visionBannerTitle)}</h4>
+          <p>${U.escapeHtml(U.pickLang(mr.visionIntro, currentLang))}</p>
+        </div>
+
+        <!-- Interior Floorplan Section -->
+        <section class="mq-plan-section">
+          <div class="mq-plan-head">
+            <h4>${U.escapeHtml(ui.interiorTitle)}</h4>
+          </div>
+          <div class="mq-blueprint-frame">${intVisual}</div>
+          <p style="margin:0 0 10px;font-size:0.9rem;line-height:1.75;color:#1e293b;">${U.escapeHtml(U.pickLang(mr.interiorDesc, currentLang))}</p>
+          <div class="mq-zones-grid">
+            ${(ui.interiorZones || []).map(z => `
+              <div class="mq-zone-card">
+                <h5>${z.icon} ${U.escapeHtml(z.t)}</h5>
+                <p>${U.escapeHtml(z.d)}</p>
+              </div>`).join("")}
+          </div>
+        </section>
+
+        <!-- Exterior Plan & Facade Section -->
+        <section class="mq-plan-section is-exterior">
+          <div class="mq-plan-head">
+            <h4>${U.escapeHtml(ui.exteriorTitle)}</h4>
+          </div>
+          <div class="mq-blueprint-frame">${extVisual}</div>
+          <p style="margin:0 0 10px;font-size:0.9rem;line-height:1.75;color:#1e293b;">${U.escapeHtml(U.pickLang(mr.exteriorDesc, currentLang))}</p>
+          <div class="mq-zones-grid">
+            ${(ui.exteriorZones || []).map(z => `
+              <div class="mq-zone-card">
+                <h5>${z.icon} ${U.escapeHtml(z.t)}</h5>
+                <p>${U.escapeHtml(z.d)}</p>
+              </div>`).join("")}
+          </div>
+        </section>
+
+        ${pdfBlockHtml}
+        ${supportCtaHtml}`;
+    } else {
+      const stLabel = (st) => st === "done" ? ui.stDone : (st === "in_progress" ? ui.stProg : ui.stPlan);
+      const phasesHtml = phases.map((ph, idx) => {
+        const st = ph.status === "done" ? "done" : (ph.status === "in_progress" ? "in_progress" : "planned");
+        const pct = Math.max(0, Math.min(100, Math.round(Number(ph.progress) || 0)));
+        return `
+          <div class="mq-phase-card st-${st}">
+            <span class="mq-phase-num">${st === "done" ? "✓" : (idx + 1)}</span>
+            <div class="mq-phase-body">
+              <div class="mq-phase-top">
+                <h5>${U.escapeHtml(U.pickLang(ph.title, currentLang))}</h5>
+                <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  ${ph.timeframe ? `<span class="hg-badge">${U.escapeHtml(ph.timeframe)}</span>` : ""}
+                  <span class="mq-status-pill st-${st}">${U.escapeHtml(stLabel(st))}</span>
+                </div>
+              </div>
+              <p style="margin:0;font-size:0.86rem;line-height:1.68;color:#334155;">${U.escapeHtml(U.pickLang(ph.desc, currentLang))}</p>
+              <div class="mq-phase-meta">
+                <div class="mq-phase-bar"><div class="mq-phase-bar-fill" style="width:${pct}%;"></div></div>
+                <strong style="font-size:0.8rem;color:#0b2239;direction:ltr;">${pct}%</strong>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+
+      panelHtml = `
+        <div class="mq-vision-banner">
+          <h4>📋 ${U.escapeHtml(ui.planBannerTitle)}</h4>
+          <p>${U.escapeHtml(U.pickLang(mr.planIntro, currentLang))}</p>
+        </div>
+
+        <div class="mq-overall-box">
+          <div class="mq-overall-head">
+            <strong style="color:#0b2239;font-size:0.93rem;">📊 ${U.escapeHtml(ui.overallLbl)}</strong>
+            <span class="don-pct-pill">${overallPct}%</span>
+          </div>
+          <div class="don-prog-track" role="progressbar" aria-valuenow="${overallPct}" aria-valuemin="0" aria-valuemax="100">
+            <div class="don-prog-fill" style="width:${overallPct}%;"></div>
+          </div>
+        </div>
+
+        <div class="mq-timeline">${phasesHtml}</div>
+        ${pdfBlockHtml}
+        ${supportCtaHtml}`;
+    }
+
+    body.innerHTML = `${tabsHtml}${panelHtml}`;
+
+    // Build complete print-ready summary (Current + Vision + Interior/Exterior Plans + Phased Execution Plan)
+    const stLblPrint = (st) => st === "done" ? ui.stDone : (st === "in_progress" ? ui.stProg : ui.stPlan);
+    body.dataset.printHtml = `
+      <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
+        <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
+          <img src="images/logo-main.png?v=10.66" style="width:54px;height:54px;object-fit:contain;" />
+          <div>
+            <h2 style="margin:0;font-size:14pt;color:#0b2239;">${U.escapeHtml(U.tMain("mosqueModalTitle"))} — ${U.escapeHtml(U.tMain("brandName"))}</h2>
+            <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
+          </div>
+        </div>
+        <h3 style="margin:0 0 6px;font-size:11pt;color:#0b2239;">${U.escapeHtml(ui.visionBannerTitle)}</h3>
+        <p style="margin:0 0 10px;font-size:9.5pt;line-height:1.65;">${U.escapeHtml(U.pickLang(mr.visionIntro, currentLang))}</p>
+
+        <h3 style="margin:10px 0 5px;font-size:11pt;color:#0b2239;">${U.escapeHtml(ui.interiorTitle)}</h3>
+        ${mr.interiorPlanImage ? `<img src="${U.escapeHtml(mr.interiorPlanImage)}" style="width:100%;max-height:240px;object-fit:contain;border:1px solid #ccc;border-radius:6px;margin-bottom:8px;" />` : ""}
+        <p style="margin:0 0 10px;font-size:9.3pt;line-height:1.65;">${U.escapeHtml(U.pickLang(mr.interiorDesc, currentLang))}</p>
+
+        <h3 style="margin:10px 0 5px;font-size:11pt;color:#0b2239;">${U.escapeHtml(ui.exteriorTitle)}</h3>
+        ${mr.exteriorPlanImage ? `<img src="${U.escapeHtml(mr.exteriorPlanImage)}" style="width:100%;max-height:240px;object-fit:contain;border:1px solid #ccc;border-radius:6px;margin-bottom:8px;" />` : ""}
+        <p style="margin:0 0 10px;font-size:9.3pt;line-height:1.65;">${U.escapeHtml(U.pickLang(mr.exteriorDesc, currentLang))}</p>
+
+        <h3 style="margin:12px 0 6px;font-size:11pt;color:#0b2239;">${U.escapeHtml(ui.planBannerTitle)} (${overallPct}%)</h3>
+        <p style="margin:0 0 8px;font-size:9.3pt;line-height:1.65;">${U.escapeHtml(U.pickLang(mr.planIntro, currentLang))}</p>
+        ${phases.map((ph, idx) => `
+          <div style="margin-bottom:7px;padding:6px 8px;border:1px solid #cbd7e6;border-radius:6px;font-size:9pt;page-break-inside:avoid;">
+            <strong>${idx + 1}. ${U.escapeHtml(U.pickLang(ph.title, currentLang))}</strong> (${U.escapeHtml(ph.timeframe || "")} • ${U.escapeHtml(stLblPrint(ph.status))} • ${Number(ph.progress || 0)}%)
+            <div style="color:#333;margin-top:2px;">${U.escapeHtml(U.pickLang(ph.desc, currentLang))}</div>
+          </div>`).join("")}
+      </div>`;
   }
 
   function renderGalleryModal() {
@@ -5627,7 +6322,7 @@
           <div class="enc-item-body">
             <div>${U.escapeHtml(bStr)}</div>
             <div class="enc-item-foot">
-              <button type="button" class="btn btn-sm btn-wa-share" data-wa-text="${U.escapeHtml(waMsg)}">💬 ${U.escapeHtml(ui.btnShare || "WhatsApp")}</button>
+              <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waMsg)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
               <button type="button" class="btn btn-outline btn-sm enc-ask-qaf-topic" data-qaf-q="${U.escapeHtml(tStr)}" data-qaf-north="${isNorthItem ? "1" : "0"}">🤖 ${U.escapeHtml(ui.qafBtn || "Qaf AI ↗")}</button>
             </div>
           </div>
@@ -5714,7 +6409,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.65" style="width:52px;height:52px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.66" style="width:52px;height:52px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -6197,7 +6892,7 @@
                 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
                   <a href="${U.escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(g.mapBtn)}</a>
                   ${item.url ? `<a href="${U.escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(g.openBtn)}</a>` : ""}
-                  <button type="button" class="btn btn-sm btn-wa-share" data-wa-text="${U.escapeHtml(waMsg)}">💬 ${U.escapeHtml(getWaIcsUi().waShort)}</button>
+                  <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waMsg)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
                 </div>
               </div>`;
           }).join("")}
@@ -7505,6 +8200,19 @@
       }
     });
 
+    const mqPrint = document.getElementById("btn-print-mosque");
+    if (mqPrint) mqPrint.addEventListener("click", () => {
+      const pr = document.getElementById("print-root");
+      const body = document.getElementById("mosque-modal-body");
+      if (pr && body && body.dataset.printHtml) {
+        pr.innerHTML = body.dataset.printHtml;
+        window.print();
+      }
+    });
+
+    const waMqBtn = document.getElementById("btn-wa-mosque");
+    if (waMqBtn) waMqBtn.addEventListener("click", shareMosqueWhatsApp);
+
     const mpDlPdf = document.getElementById("btn-download-monthly-pdf");
     if (mpDlPdf) mpDlPdf.addEventListener("click", () => downloadMonthlyPlanPdf("lbl-dl-monthly-pdf"));
 
@@ -7738,6 +8446,15 @@
       const hgTab = e.target.closest("[data-hg-tab]");
       if (hgTab) { harstadGuideTab = hgTab.dataset.hgTab; renderHarstadGuideModal(); return; }
 
+      const mqTab = e.target.closest("[data-mq-tab]");
+      if (mqTab) {
+        mosqueActiveTab = mqTab.dataset.mqTab || "current";
+        renderMosqueModal();
+        const mqBody = document.getElementById("mosque-modal-body");
+        if (mqBody) mqBody.scrollTop = 0;
+        return;
+      }
+
       const lsF = e.target.closest("[data-ls-filter]");
       if (lsF) { harstadLeisureFilter = lsF.dataset.lsFilter || "all"; renderHarstadGuideModal(); return; }
 
@@ -7857,6 +8574,10 @@
         setTimeout(() => openModal("modal-greetings"), 200);
       } else if (openType === "holidays") {
         setTimeout(() => openModal("modal-holidays"), 200);
+      } else if (openType === "mosque") {
+        const mqParam = (sp.get("tab") || "").toLowerCase();
+        if (mqParam === "current" || mqParam === "vision" || mqParam === "plan") mosqueActiveTab = mqParam;
+        setTimeout(() => openModal("modal-mosque"), 200);
       } else if (openType === "encyclopedia") {
         const modeParam = (sp.get("mode") || "").toLowerCase();
         if (modeParam === "north" || modeParam === "north_norway") encActiveCat = "north_norway";

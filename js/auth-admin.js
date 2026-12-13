@@ -143,6 +143,9 @@
       },
       harstadTabs: {
         services: true, kids: true, leisure: true, halal: true, transport: true
+      },
+      mosqueTabs: {
+        current: true, vision: true, plan: true
       }
     };
   }
@@ -168,7 +171,8 @@
         ? [...o.hiddenWeeklyStores]
         : (Array.isArray(b.hiddenWeeklyStores) ? [...b.hiddenWeeklyStores] : []),
       services: { ...def.services, ...(b.services || {}), ...(o.services || {}) },
-      harstadTabs: { ...def.harstadTabs, ...(b.harstadTabs || {}), ...(o.harstadTabs || {}) }
+      harstadTabs: { ...def.harstadTabs, ...(b.harstadTabs || {}), ...(o.harstadTabs || {}) },
+      mosqueTabs: { ...def.mosqueTabs, ...(b.mosqueTabs || {}), ...(o.mosqueTabs || {}) }
     };
   }
 
@@ -763,6 +767,172 @@
     }
   };
 
+
+  const DEFAULT_MOSQUE_RENOVATION = {
+    visionIntro: {
+      nb: "Målet med helhetsoppgraderingen av Nor Kultursenter Harstad (Strandgata 19 – «Apotekergården») er å forvandle bygget til en moderne, energieffektiv, trygg og fullstendig tilrettelagt moské og kultursenter for alle generasjoner – med respekt for byggets historiske arkitektur i Harstad sentrum.",
+      en: "The goal of the comprehensive renovation of Nor Kultursenter Harstad (Strandgata 19 – «Apotekergården») is to transform the building into a modern, energy-efficient, safe, and fully accessible mosque and community center for all generations, while honoring its historic character in central Harstad.",
+      ar: "تهدف خطة الصيانة والتطوير الشاملة لمقر مركز نور الثقافي ومسجده في هارستاد (Strandgata 19 – مبنى «أبوتيكرغوردن») إلى تحويل المبنى بالكامل إلى مسجد ومركز ثقافي عصري، دافئ، موفّر للطاقة، وآمن ومُهيّأ لجميع الأجيال وذوي الاحتياجات الخاصة، مع الحفاظ على الطابع التاريخي العريق للمبنى في قلب المدينة.",
+      ur: "نور کلچرل سینٹر ہارسٹاڈ (Strandgata 19) کی جامع مرمت و تزئین کا مقصد اس عمارت کو تمام نسلوں کے لیے ایک جدید، محفوظ، گرم اور توانائی بچانے والی مسجد اور کمیونٹی سینٹر میں تبدیل کرنا ہے۔",
+      so: "Ujeeddada dayactirka guud ee Nor Kultursenter Harstad (Strandgata 19) waa in dhismaha loo beddelo masjid casri ah, diirran, ammaan ah oo u adeega dhammaan jiilasha bulshada Harstad.",
+      tr: "Nor Kultursenter Harstad'ın (Strandgata 19 – «Apotekergården») kapsamlı bakım ve yenileme projesinin amacı, tarihî dokuyu koruyarak binayı tüm nesiller için modern, enerji verimli, güvenli ve engelsiz bir cami ve kültür merkezine dönüştürmektir.",
+      ku: "Armanca nûjenkirin û parastina giştî ya Nor Kultursenter Harstad (Strandgata 19) ew e ku avahî bibe mizgeft û navendeke çandî ya nûjen, germ, ewle û guncav ji bo hemû nifşan."
+    },
+    interiorPlanImage: "",
+    interiorDesc: {
+      nb: "Det innvendige planoppsettet omorganiserer etasjene for best mulig flyt, akustikk og komfort: utvidet og Qibla-orientert hovedbønnesal for menn, skjermet og lys bønnesal for kvinner med egen tilgang, oppvarmede wudu- og toalettrom (inkl. HC-toalett), dedikerte klasserom for Koranskolen, samt familierom, kjøkken og administrasjonskontor.",
+      en: "The future interior floorplan reorganizes the floors for optimal flow, acoustics, and comfort: an expanded Qibla-oriented men's prayer hall, a bright private women's prayer hall with dedicated access, heated modern wudu & accessible restrooms, dedicated Quran School classrooms, plus a family lounge, kitchenette, and center office.",
+      ar: "يعيد المخطط الداخلي تنظيم طوابق المبنى لتحقيق أعلى مستوى من الراحة والانسيابية والعزل الصوتي: قاعة صلاة رئيسية واسعة للرجال موجّهة نحو القبلة (146° جنوب شرق) بمحراب ومنبر عصري، وقاعة صلاة مستقلة ومشرقة للنساء بمدخل خاص، ومرافق وضوء حديثة ومدفّأة ودورات مياه مهيأة لذوي الاحتياجات الخاصة، وفصول دراسية مجهّزة لمدرسة القرآن الكريم، إضافة إلى قاعة اجتماعية للأسر ومطبخ تحضيري ومكتبة ومكتب للإدارة.",
+      ur: "اندرونی نقشے کے تحت مردوں اور خواتین کے لیے علیحدہ اور کشادہ نماز ہال (قبلہ رخ)، جدید گرم وضو خانے، قرآن اسکول کے کلاس رومز، فیملی ہال، کچن اور دفتری کمرہ جدید معیار کے مطابق ترتیب دیے جائیں گے۔",
+      so: "Naqshadda gudaha waxay dib u habaynaysaa hoolalka salaadda ee ragga iyo dumarka, goobaha weesada ee diirran, fasallada Dugsiga Quraanka, hoolka qoysaska iyo xafiiska maamulka.",
+      tr: "İç mekân planı katları en iyi akış, akustik ve konfor için yeniden düzenler: Kıble yönünde (146° GD) genişletilmiş erkekler ibadet salonu, bağımsız girişli ferah kadınlar salonu, ısıtmalı modern abdesthaneler ve engelli lavabosu, Kur'an Okulu sınıfları, aile/gençlik salonu, mutfak ve yönetim ofisi.",
+      ku: "Plana hundirîn qatan ji nû ve saz dike: salona nimêjê ya fireh ji bo mêran ber bi Qibleyê ve, salona taybet a jinan, cihên destnimêjê yên germ û nûjen, polên Dibistana Quranê, salona malbatan û ofîsa rêveberiyê."
+    },
+    exteriorPlanImage: "",
+    exteriorDesc: {
+      nb: "Den utvendige planen ivaretar Apotekergårdens verneverdige nordnorske uttrykk samtidig som klimaskallet oppgraderes for arktisk klima: rehabilitert fasade og taktekking, etterisolering og energieffektive vinduer, varmepumper, tydelig og verdig NKS-skilting med varm inngangsbelysning, universelt utformet inngangsparti (rampe), samt ryddig parkering og sykkel-/barnevognsone.",
+      en: "The exterior plan preserves Apotekergården's historic Northern Norwegian character while upgrading the building envelope for the Arctic climate: restored facade and roof, thermal insulation and energy-efficient windows, heat pumps, dignified NKS signage with warm entrance lighting, step-free accessible ramp, and organized parking plus stroller/bike bay.",
+      ar: "يحافظ المخطط الخارجي على الطابع المعماري التاريخي الأصيل لمبنى «أبوتيكرغوردن» في هارستاد مع تطويره بالكامل لمواجهة مناخ شمال النرويج: ترميم الواجهة الخارجية والأسقف وتصريف الثلوج والأمطار، العزل الحراري وتحديث النوافذ ومضخات التدفئة الموفّرة للطاقة، تركيب لوحة تعريفية رسمية أنيقة للمركز مع إضاءة دافئة للمداخل، وتوفير منحدر ميسّر لذوي الاحتياجات الخاصة وعربات الأطفال مع تنظيم المواقف ومدخل الدراجات.",
+      ur: "بیرونی منصوبے کے تحت عمارت کی تاریخی شکل برقرار رکھتے ہوئے چھت اور دیواروں کی تھرمل انسولیشن، جدید ہیٹ پمپ، خوبصورت سائن بورڈ، معذور افراد کے لیے ریمپ اور منظم پارکنگ تیار کی جائے گی۔",
+      so: "Qorshaha dibadda wuxuu ilaalinayaa bilicda taariikhiga ah ee dhismaha iyadoo la cusboonaysiinayo saqafka, kulayl-xajinta (isolering), calaamadda xarunta, jidka curyaamiinta iyo baarkinka.",
+      tr: "Dış mekân planı, Apotekergården'in tarihî Kuzey Norveç dokusunu korurken binayı Arktik iklime hazırlar: çatı ve cephe restorasyonu, ısı yalıtımı, enerji verimli pencereler ve ısı pompaları, şık NKS tabelası, engelsiz giriş rampası ve düzenli otopark alanı.",
+      ku: "Plana derve rûyê dîrokî yê avahiyê diparêze û li hemberî hewaya sar a Bakurê Norwêcê nûjen dike: ban û rûkarê derve, îzolasyona germahiyê, tabela fermî ya NKS, rêya astengdaran û parka rêkûpêk."
+    },
+    planIntro: {
+      nb: "Prosjektet gjennomføres trinnvis for å sikre at moskeen kan holdes åpen for daglige bønner og fredagsbønn (Jumuah) så langt det er mulig. Arbeidet utføres i samarbeid med godkjente norske fagfolk (elektriker, rørlegger, tømrer og brannrådgiver) kombinert med organisert dugnadsinnsats fra medlemmene, med full økonomisk åpenhet overfor generalforsamlingen og i samsvar med krav fra Harstad kommune.",
+      en: "The renovation is executed in structured phases so the mosque can remain open for daily and Friday prayers wherever possible. Certified Norwegian contractors (electrical, plumbing, carpentry, and fire safety) work alongside organized community volunteer effort (dugnad), with full financial transparency reported to the General Assembly and in full compliance with Harstad municipality regulations.",
+      ar: "تُنفَّذ خطة الصيانة والتطوير على مراحل مدروسة ومتتابعة لضمان استمرار إقامة الصلوات الخمس وصلاة الجمعة دون انقطاع قدر الإمكان. يجمع التنفيذ بين الاستعانة بشركات ومقاولين نرويجيين معتمدين للأعمال الفنية التخصصية (الكهرباء، السباكة، العزل، والسلامة من الحرائق) وبين العمل التطوعي المنظّم لأبناء الجالية (Dugnad) للأعمال المساندة، مع التزام كامل بالشفافية المالية أمام الجمعية العمومية والامتثال التام لاشتراطات بلدية هارستاد.",
+      ur: "یہ منصوبہ مرحلہ وار نافذ کیا جا رہا ہے تاکہ روزانہ کی نمازیں اور جمعہ جاری رہ سکیں۔ تکنیکی کام مستند نارویجن ماہرین (الیکٹریشن، پلمبر، فائر سیفٹی) کے ذریعے اور معاون کام کمیونٹی کے رضاکاروں (Dugnad) کے ساتھ مکمل شفافیت سے انجام دیے جائیں گے۔",
+      so: "Mashruuca waxaa loo fulinayaa marxalado is-xiga si salaadaha maalinlaha ah iyo Jimcuhu u sii socdaan. Shaqooyinka farsamada waxaa qabanaya khubaro shati leh oo Norwiiji ah iyadoo ay garab socoto iskaa-wax-u-qabso (dugnad) iyo daahfurnaan maaliyadeed.",
+      tr: "Proje, günlük namazların ve Cuma namazının mümkün olduğunca kesintisiz sürmesi için aşamalı olarak yürütülmektedir. Teknik işler yetkili Norveçli uzman firmalar (elektrik, tesisat, yangın güvenliği) tarafından, destekleyici işler ise organize gönüllü çalışması (dugnad) ile tam mali şeffaflık ve Harstad belediyesi yönetmeliklerine uygun biçimde gerçekleştirilir.",
+      ku: "Proje qonax bi qonax tê pêkanîn da ku nimêjên rojane û Înê bê navber bidomin. Karên teknîkî bi pisporên destûrdar ên Norwêcî û karên alîkar bi xebata dilxwaz (dugnad) û zelaliya darayî ya temam têne kirin."
+    },
+    planPdfUrl: "",
+    planPdfName: "",
+    phases: [
+      {
+        id: "mp_1",
+        timeframe: "Fase 1",
+        status: "in_progress",
+        progress: 75,
+        title: {
+          nb: "Teknisk kartlegging, tegninger, godkjenninger & budsjett",
+          en: "Engineering Assessment, Blueprints, Permits & Budgeting",
+          ar: "التقييم الهندسي، إعداد المخططات، تصاريح البلدية والميزانية",
+          ur: "انجینئرنگ جائزہ، نقشے، بلدیاتی منظوری اور بجٹ",
+          so: "Qiimeynta farsamada, naqshadaha, oggolaanshaha & miisaaniyadda",
+          tr: "Teknik Değerlendirme, Mimari Çizimler, İzinler & Bütçeleme",
+          ku: "Nirxandina teknîkî, nexşe, destûrên şaredariyê û budce"
+        },
+        desc: {
+          nb: "Tilstandsvurdering av hele bygget, utarbeidelse av innvendige/utvendige plantegninger, brannsikkerhetsplan, dialog med Harstad kommune og kostnadsoverslag.",
+          en: "Full building condition survey, architectural interior/exterior drawings, fire-safety documentation, Harstad municipality approvals, and itemized cost estimates.",
+          ar: "فحص فني شامل لحالة المبنى، إعداد المخططات المعمارية الداخلية والخارجية، خطة السلامة من الحرائق، استكمال الموافقات اللازمة مع بلدية هارستاد، ووضع الميزانية التفصيلية للمراحل.",
+          ur: "عمارت کا مکمل تکنیکی معائنہ، اندرونی و بیرونی نقشے، فائر سیفٹی پلان اور ہارسٹاڈ میونسپلٹی سے منظوری۔",
+          so: "Baaritaanka xaaladda dhismaha, diyaarinta naqshadaha gudaha iyo dibadda, qorshaha badbaadada dabka iyo qiyaasta kharashka.",
+          tr: "Binanın kapsamlı durum tespiti, iç/dış mimari planların hazırlanması, yangın güvenliği projesi, Harstad belediyesi izinleri ve maliyet planlaması.",
+          ku: "Lêkolîna rewşa avahiyê, amadekirina planên hundir û derve, plana ewlehiya agir û destûrên şaredariya Harstadê."
+        }
+      },
+      {
+        id: "mp_2",
+        timeframe: "Fase 2",
+        status: "planned",
+        progress: 20,
+        title: {
+          nb: "Utvendig vedlikehold, fasade, tak, isolasjon & oppvarming",
+          en: "Exterior Maintenance, Roof, Facade, Insulation & Heating",
+          ar: "الصيانة الخارجية، السقف، الواجهة، العزل الحراري والتدفئة",
+          ur: "بیرونی مرمت، چھت، دیواروں کی انسولیشن اور ہیٹنگ سسٹم",
+          so: "Dayactirka dibadda, saqafka, kulayl-xajinta & kuleyliyaha",
+          tr: "Dış Cephe, Çatı, Isı Yalıtımı & Enerji Verimli Isıtma",
+          ku: "Parastina derve, ban, îzolasyona germahiyê û germkirin"
+        },
+        desc: {
+          nb: "Oppgradering av tak og drenering, rehabilitering av fasaden i Strandgata 19, etterisolering, utskifting av utette vinduer/dører og installasjon av energieffektive varmepumper.",
+          en: "Roof & snow-drainage maintenance, Strandgata 19 facade restoration, thermal insulation, replacement of drafty windows/doors, and installation of energy-efficient heat pumps.",
+          ar: "صيانة السقف ومجاري تصريف الأمطار والثلوج، ترميم وتجديد واجهة المبنى في Strandgata 19، تعزيز العزل الحراري وتحديث النوافذ والأبواب، وتركيب مضخات تدفئة حديثة لتقليل استهلاك الكهرباء في الشتاء.",
+          ur: "چھت اور نکاسیِ آب کی مرمت، بیرونی دیواروں کی تزئین، نئی کھڑکیاں اور توانائی بچانے والے ہیٹ پمپس کی تنصیب۔",
+          so: "Dayactirka saqafka iyo biyo-mareenka, dib-u-habaynta wajiga dhismaha, beddelidda daaqadaha iyo rakibidda kuleyliyeyaal tamar-badbaadin leh.",
+          tr: "Çatı ve kar/yağmur tahliyesinin yenilenmesi, cephe restorasyonu, ısı yalıtımı, kapı-pencere yenileme ve enerji tasarruflu ısı pompalarının kurulumu.",
+          ku: "Nûjenkirina ban û avdestan, restorekirina rûkarê derve, îzolasyona germahiyê û sazkirina pompeyên germahiyê."
+        }
+      },
+      {
+        id: "mp_3",
+        timeframe: "Fase 3",
+        status: "planned",
+        progress: 10,
+        title: {
+          nb: "Modernisering av bønnesaler (menn & kvinner) og wudu-rom",
+          en: "Men's & Women's Prayer Halls and Modern Wudu Facilities",
+          ar: "تجديد قاعتي الصلاة (للرجال والنساء) ومرافق الوضوء الحديثة",
+          ur: "مردوں اور خواتین کے نماز ہال اور جدید وضو خانوں کی تعمیرِ نو",
+          so: "Casriyeynta hoolalka salaadda (ragga & dumarka) iyo goobaha weesada",
+          tr: "Erkekler & Kadınlar İbadet Salonları ve Modern Abdesthaneler",
+          ku: "Nûjenkirina salonên nimêjê (mêr û jin) û cihên destnimêjê"
+        },
+        desc: {
+          nb: "Nye overflater, lyddempende akustikkplater, varm belysning, nytt bønneteppe med Qibla-linjer, oppgradert mihrab/lydanlegg og fullstendig fornyede, oppvarmede wudu- og toalettrom.",
+          en: "New interior finishes, acoustic ceiling panels, warm LED lighting, Qibla-aligned prayer carpets, upgraded mihrab & sound system, and fully renovated heated wudu & accessible restrooms.",
+          ar: "تجديد الأرضيات والجدران والأسقف بعوازل صوتية وإضاءة هادئة، فرش سجاد صلاة جديد متناسق مع اتجاه القبلة، تطوير المحراب ونظام الصوت، وإعادة بناء وتأهيل مواضئ ودورات مياه حديثة ومدفّأة للرجال والنساء وذوي الاحتياجات الخاصة.",
+          ur: "نیا ساؤنڈ سسٹم، صوتی پینلز، جدید لائٹنگ، قبلہ رخ نیا قالین، محراب کی تزئین اور جدید گرم وضو خانے۔",
+          so: "Dib-u-habayn buuxda oo lagu sameeyo hoolalka salaadda, roogag cusub, nidaamka codka, iftiinka iyo goobo weeso oo casri ah oo diirran.",
+          tr: "Akustik tavan panelleri, sıcak aydınlatma, Kıble çizgili yeni cami halısı, mihrap ve ses sistemi yenilemesi ile tamamen modern ısıtmalı abdesthane ve lavabolar.",
+          ku: "Nûjenkirina dîwar û banan, xalîçeya nû ya nimêjê li gorî Qibleyê, sîstema deng û mihrabê, û cihên destnimêjê yên nûjen û germ."
+        }
+      },
+      {
+        id: "mp_4",
+        timeframe: "Fase 4",
+        status: "planned",
+        progress: 0,
+        title: {
+          nb: "Koranskolen, ungdoms-/familierom, kjøkken & bibliotek",
+          en: "Quran School Classrooms, Family/Youth Hall, Kitchen & Library",
+          ar: "تأهيل فصول مدرسة القرآن والقاعة الأسرية والمطبخ والمكتبة",
+          ur: "قرآن اسکول کلاس رومز، فیملی ہال، کچن اور لائبریری",
+          so: "Fasallada Dugsiga Quraanka, hoolka qoysaska, jikada & maktabadda",
+          tr: "Kur'an Okulu Sınıfları, Aile/Gençlik Salonu, Mutfak & Kütüphane",
+          ku: "Polên Dibistana Quranê, salona malbatan, metbex û pirtûkxane"
+        },
+        desc: {
+          nb: "Innredning av lyse, trygge undervisningsrom med moderne tavler for barna, sosialt samlingsrom for familier og ungdom, oppgradert kjøkken for iftar og arrangementer, samt bibliotek og kontor.",
+          en: "Equipping bright, safe classrooms with modern teaching boards for children, a welcoming family & youth lounge, an upgraded kitchen for Ramadan iftar and community events, plus a library and office.",
+          ar: "تجهيز فصول دراسية مشرقة وآمنة لطلاب مدرسة القرآن الكريم بسبورات ومقاعد مريحة، وتهيئة قاعة اجتماعية للشباب والأسر، وتحديث المطبخ لخدمة موائد الإفطار والفعاليات، مع ركن مكتبة ومكتب إداري منظّم.",
+          ur: "بچوں کے لیے روشن اور محفوظ کلاس رومز، نوجوانوں و خاندانوں کا ہال، افطار کے لیے جدید کچن اور لائبریری کا قیام۔",
+          so: "Qalabaynta fasallada carruurta, qolka kulanka qoysaska iyo dhallinyarada, jiko casri ah oo loogu talagalay afurka iyo munaasabadaha, iyo maktabad.",
+          tr: "Çocuklar için aydınlık ve güvenli Kur'an Okulu sınıfları, gençlik ve aile buluşma salonu, iftar ve etkinlikler için yenilenmiş mutfak, kütüphane ve yönetim ofisi.",
+          ku: "Amadekirina polên ronak û ewle ji bo zarokan, salona civakî ji bo malbat û ciwanan, metbexa nûjen ji bo îftaran, pirtûkxane û ofîs."
+        }
+      },
+      {
+        id: "mp_5",
+        timeframe: "Fase 5",
+        status: "planned",
+        progress: 0,
+        title: {
+          nb: "Brann- & sikkerhetskontroll, skilting, møblering & åpning",
+          en: "Fire & Safety Inspection, Signage, Furnishings & Opening",
+          ar: "فحص السلامة من الحرائق، اللوحات، التأثيث والافتتاح الرسمي",
+          ur: "فائر سیفٹی معائنہ، سائن بورڈز، فرنیشنگ اور باضابطہ افتتاح",
+          so: "Kormeerka badbaadada, calaamadaha, qalabaynta & furitaanka rasmiga ah",
+          tr: "Yangın & Güvenlik Denetimi, Tabelalar, Tefrişat & Resmî Açılış",
+          ku: "Kontrola ewlehiyê, tabela, raxistin û vekirina fermî"
+        },
+        desc: {
+          nb: "Sluttkontroll av elektro, ventilasjon og brannvarsling, montering av utvendig skilt og tilgjengelig inngangsparti, sluttrapport til medlemmene og åpen dag for naboer og Harstad-samfunnet.",
+          en: "Final sign-off on electrical, ventilation, and fire-alarm systems, installation of exterior signage and accessible entry, final transparent report to members, and an Open Day for Harstad neighbors.",
+          ar: "الفحص النهائي للكهرباء والتهوية وأنظمة إنذار ومكافحة الحريق، تركيب اللوحات الخارجية وتجهيز المدخل الميسّر، تقديم التقرير المالي الختامي للأعضاء، وتنظيم يوم مفتوح لجيران المركز والمجتمع المحلي في هارستاد.",
+          ur: "بجلی، وینٹیلیشن اور فائر الارم کی حتمی جانچ، بیرونی سائن بورڈ، ارکان کو حتمی رپورٹ اور ہارسٹاڈ کمیونٹی کے لیے اوپن ڈے۔",
+          so: "Hubinta kama dambaysta ah ee korontada, hawo-qaadashada iyo digniinta dabka, warbixinta xubnaha iyo maalin furan oo loogu talagalay deriska Harstad.",
+          tr: "Elektrik, havalandırma ve yangın alarmı son kontrolleri, dış tabela montajı, üyelere şeffaf sonuç raporu ve Harstad halkı için Açık Gün etkinliği.",
+          ku: "Kontrola dawî ya elektrîk, hewa û alarma agir, rapora zelal ji bo endaman û Roja Vekirî ji bo cîranên Harstadê."
+        }
+      }
+    ]
+  };
+
   function hydrateCommunityToolsDefaults(obj) {
     if (!obj || typeof obj !== "object") return obj;
     obj.settings = obj.settings || {};
@@ -804,6 +974,16 @@
       };
     }
     if (!Array.isArray(obj.settings.customLeisurePlaces)) obj.settings.customLeisurePlaces = [];
+    if (!obj.settings.mosqueRenovation || typeof obj.settings.mosqueRenovation !== "object") {
+      obj.settings.mosqueRenovation = JSON.parse(JSON.stringify(DEFAULT_MOSQUE_RENOVATION));
+    } else {
+      const mr = obj.settings.mosqueRenovation;
+      if (!mr.visionIntro) mr.visionIntro = JSON.parse(JSON.stringify(DEFAULT_MOSQUE_RENOVATION.visionIntro));
+      if (!mr.interiorDesc) mr.interiorDesc = JSON.parse(JSON.stringify(DEFAULT_MOSQUE_RENOVATION.interiorDesc));
+      if (!mr.exteriorDesc) mr.exteriorDesc = JSON.parse(JSON.stringify(DEFAULT_MOSQUE_RENOVATION.exteriorDesc));
+      if (!mr.planIntro) mr.planIntro = JSON.parse(JSON.stringify(DEFAULT_MOSQUE_RENOVATION.planIntro));
+      if (!Array.isArray(mr.phases) || !mr.phases.length) mr.phases = JSON.parse(JSON.stringify(DEFAULT_MOSQUE_RENOVATION.phases));
+    }
     return obj;
   }
 
@@ -937,7 +1117,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.65" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.66" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3789,7 +3969,8 @@
     });
   }
 
-  // ---- TAB 6B: COMMUNITY OVERVIEW, ABOUT/MOSQUE TEXTS & SECTION VISIBILITY ----
+  // ---- TAB 6B: COMMUNITY OVERVIEW, ABOUT/MOSQUE TEXTS, MOSQUE RENOVATION PLAN & SECTION VISIBILITY ----
+  let editingMosquePhaseId = null;
   function renderAdmCommunity() {
     const box = document.getElementById("adm-community");
     if (!box) return;
@@ -4027,6 +4208,11 @@
         <textarea rows="4" id="adm-pg-mosque" class="form-control">${escapeHtml(htmlToPlain(pickLang(STORE.staticPages.mosque, lang)))}</textarea>
       </div>
       <button type="button" class="btn btn-primary" id="adm-save-pages">${escapeHtml(L.savePages)}</button>
+
+      <hr style="margin:22px 0;border:none;border-top:1px solid var(--border);" />
+
+      <!-- 4. Mosque Renovation Vision, Interior/Exterior Floorplans & Phased Execution Plan -->
+      <div id="adm-mosque-plan-box"></div>
     `;
 
     const saveVisBtn = document.getElementById("adm-save-vis");
@@ -4114,6 +4300,358 @@
         st.textContent = pWarn || ("✅ " + tAdm("savedOk"));
       }
     });
+
+    // Render Mosque Renovation Vision, Blueprints & Phases Editor
+    (function renderMosqueRenovationEditor() {
+      const wrap = document.getElementById("adm-mosque-plan-box");
+      if (!wrap) return;
+      hydrateCommunityToolsDefaults(STORE);
+      const mr = STORE.settings.mosqueRenovation;
+      const phases = Array.isArray(mr.phases) ? mr.phases : [];
+      const editPh = editingMosquePhaseId ? phases.find(p => p.id === editingMosquePhaseId) : null;
+
+      const MQ_ADM = {
+        nb: {
+          head: "🏗️ Prosjekt: Vedlikehold & fremtidig utforming av moskeen (Plan & tegninger)",
+          intro: "Rediger fremtidsvisjon, last opp innvendig og utvendig plantegning (bilde eller 3D-skisse), last opp PDF-tegninger og oppdater fremdriften i hver fase (auto-oversettes til alle 7 språk).",
+          visLbl: "Overordnet visjon etter ferdigstilt vedlikehold",
+          intImgLbl: "Innvendig plantegning / 3D-bilde (valgfritt – erstatter standard skisse)",
+          intDescLbl: "Forklaring av innvendig planløsning",
+          extImgLbl: "Utvendig plan / fasadetegning (valgfritt – erstatter standard skisse)",
+          extDescLbl: "Forklaring av utvendig oppgradering & fasade",
+          planIntroLbl: "Forklaring av gjennomføringsplan, dugnad & styring",
+          pdfLbl: "Fullstendige tegninger / prosjektplan (PDF – valgfritt)",
+          saveTexts: "💾 Lagre visjon, planer & tekst (7 språk)",
+          phHead: "📋 Faser i gjennomføringsplanen",
+          phTitle: "Fasetittel", phTime: "Fase / Tidsrom (f.eks. Fase 1 / Q2 2026)",
+          phStatus: "Status", stDone: "✅ Fullført", stProg: "🔨 Pågår", stPlan: "🗓️ Planlagt",
+          phPct: "Fremdrift (%)", phDesc: "Detaljert beskrivelse av fasen",
+          phSave: "Lagre fase (7 språk)", phNew: "+ Ny fase"
+        },
+        en: {
+          head: "🏗️ Mosque Renovation Project (Vision, Interior/Exterior Plans & Roadmap)",
+          intro: "Edit the post-renovation vision, upload interior & exterior floorplans/renders, attach an architectural PDF, and manage implementation phases (auto-translated to all 7 languages).",
+          visLbl: "Post-Renovation Vision Overview",
+          intImgLbl: "Interior Floorplan / 3D Render (optional – replaces default schematic)",
+          intDescLbl: "Interior Floorplan Explanation",
+          extImgLbl: "Exterior Plan / Facade Image (optional – replaces default schematic)",
+          extDescLbl: "Exterior Upgrade & Facade Explanation",
+          planIntroLbl: "Implementation Strategy, Contractors & Governance Explanation",
+          pdfLbl: "Full Architectural Blueprints / Plan PDF (optional)",
+          saveTexts: "💾 Save Vision & Plan Texts (7 langs)",
+          phHead: "📋 Implementation Plan Phases",
+          phTitle: "Phase Title", phTime: "Phase / Timeframe (e.g. Phase 1 / Q2 2026)",
+          phStatus: "Status", stDone: "✅ Completed", stProg: "🔨 In Progress", stPlan: "🗓️ Planned",
+          phPct: "Progress (%)", phDesc: "Phase Details",
+          phSave: "Save Phase (7 langs)", phNew: "+ New Phase"
+        },
+        ar: {
+          head: "🏗️ مشروع صيانة وتطوير المسجد بالكامل (الرؤية، المخطط الداخلي والخارجي، وخطة التنفيذ)",
+          intro: "يمكنك هنا تعديل الرؤية المستقبلية للمسجد، ورفع صور المخطط الداخلي والمخطط الخارجي (أو التصاميم ثلاثية الأبعاد)، وإرفاق ملف PDF للمخططات الهندسية، وإدارة مراحل خطة التنفيذ ونسبة الإنجاز لكل مرحلة (تُترجم تلقائياً لجميع اللغات السبع).",
+          visLbl: "نص الرؤية المستقبلية للمسجد بعد إكمال الصيانة",
+          intImgLbl: "صورة المخطط الداخلي أو التصميم (اختياري — يحلّ محل الرسم التوضيحي الافتراضي)",
+          intDescLbl: "شرح المخطط الداخلي وتوزيع القاعات",
+          extImgLbl: "صورة المخطط الخارجي أو الواجهة (اختياري — يحلّ محل الرسم التوضيحي الافتراضي)",
+          extDescLbl: "شرح المخطط الخارجي وتجديد الواجهة",
+          planIntroLbl: "شرح الخطة الموضوعة لتنفيذ الصيانة والحوكمة والشفافية",
+          pdfLbl: "ملف PDF للمخططات الهندسية أو خطة الصيانة (اختياري)",
+          saveTexts: "💾 حفظ الرؤية ونصوص المخططات والخطة (7 لغات)",
+          phHead: "📋 مراحل خطة التنفيذ ونسب الإنجاز",
+          phTitle: "عنوان المرحلة", phTime: "رقم المرحلة / الإطار الزمني (مثال: المرحلة 1 أو 2026)",
+          phStatus: "الحالة", stDone: "✅ مكتملة", stProg: "🔨 قيد التنفيذ", stPlan: "🗓️ مخطط لها",
+          phPct: "نسبة الإنجاز (%)", phDesc: "شرح تفاصيل وأعمال المرحلة",
+          phSave: "حفظ المرحلة (7 لغات)", phNew: "+ مرحلة جديدة"
+        },
+        ur: {
+          head: "🏗️ مسجد کی جامع مرمت اور مستقبل کا منصوبہ (نقشے اور عملدرآمد)",
+          intro: "مستقبل کا وژن، اندرونی اور بیرونی نقشے (تصویر یا PDF) اور مراحل یہاں سے اپ ڈیٹ کریں (7 زبانوں میں خودکار ترجمہ)۔",
+          visLbl: "مرمت کے بعد مسجد کا وژن",
+          intImgLbl: "اندرونی نقشہ / تصویر (اختیاری)", intDescLbl: "اندرونی نقشے کی وضاحت",
+          extImgLbl: "بیرونی نقشہ / عمارت کا منظر (اختیاری)", extDescLbl: "بیرونی منصوبے کی وضاحت",
+          planIntroLbl: "عملدرآمد کی حکمتِ عملی اور شفافیت", pdfLbl: "مکمل نقشہ جات PDF (اختیاری)",
+          saveTexts: "💾 وژن اور منصوبہ محفوظ کریں (7 زبانیں)",
+          phHead: "📋 عملدرآمد کے مراحل", phTitle: "مرحلے کا عنوان", phTime: "مدت / مرحلہ",
+          phStatus: "حیثیت", stDone: "✅ مکمل", stProg: "🔨 جاری", stPlan: "🗓️ منصوبہ بند",
+          phPct: "پیش رفت (%)", phDesc: "مرحلے کی تفصیل", phSave: "مرحلہ محفوظ کریں", phNew: "+ نیا مرحلہ"
+        },
+        so: {
+          head: "🏗️ Mashruuca Dayactirka & Naqshadda Masjidka (Gudaha, Dibadda & Qorshaha)",
+          intro: "Wax ka beddel aragtida mustaqbalka, soo geli naqshadaha gudaha iyo dibadda, oo maamul marxaladaha fulinta (7 luqadood).",
+          visLbl: "Aragtida guud ee dayactirka kaddib",
+          intImgLbl: "Sawirka naqshadda gudaha (ikhtiyaari)", intDescLbl: "Faahfaahinta naqshadda gudaha",
+          extImgLbl: "Sawirka naqshadda dibadda (ikhtiyaari)", extDescLbl: "Faahfaahinta qorshaha dibadda",
+          planIntroLbl: "Sharaxaadda qorshaha fulinta", pdfLbl: "Faylka PDF ee naqshadaha (ikhtiyaari)",
+          saveTexts: "💾 Kaydi qorshaha (7 luqadood)",
+          phHead: "📋 Marxaladaha fulinta", phTitle: "Cinwaanka marxaladda", phTime: "Waqtiga / Marxaladda",
+          phStatus: "Xaaladda", stDone: "✅ Dhammaaday", stProg: "🔨 Socda", stPlan: "🗓️ Qorshaysan",
+          phPct: "Horumarka (%)", phDesc: "Faahfaahinta marxaladda", phSave: "Kaydi marxaladda", phNew: "+ Marxalad cusub"
+        },
+        tr: {
+          head: "🏗️ Cami Bakım & Yenileme Projesi (İç/Dış Planlar ve Uygulama Takvimi)",
+          intro: "Yenileme sonrası vizyonu, iç/dış mimari plan görsellerini, PDF projeleri ve uygulama aşamalarını buradan yönetin (7 dile otomatik çeviri).",
+          visLbl: "Yenileme Sonrası Vizyon Özeti",
+          intImgLbl: "İç Mekân Planı / 3B Görsel (isteğe bağlı)", intDescLbl: "İç Mekân Planı Açıklaması",
+          extImgLbl: "Dış Cephe / Plan Görseli (isteğe bağlı)", extDescLbl: "Dış Mekân Planı Açıklaması",
+          planIntroLbl: "Uygulama Stratejisi ve Şeffaflık Açıklaması", pdfLbl: "Mimari Proje / Plan PDF (isteğe bağlı)",
+          saveTexts: "💾 Vizyon ve Plan Metinlerini Kaydet (7 dil)",
+          phHead: "📋 Uygulama Aşamaları", phTitle: "Aşama Başlığı", phTime: "Aşama / Zaman Aralığı",
+          phStatus: "Durum", stDone: "✅ Tamamlandı", stProg: "🔨 Devam Ediyor", stPlan: "🗓️ Planlandı",
+          phPct: "İlerleme (%)", phDesc: "Aşama Açıklaması", phSave: "Aşamayı Kaydet (7 dil)", phNew: "+ Yeni Aşama"
+        },
+        ku: {
+          head: "🏗️ Projeya Nûjenkirina Mizgeftê (Plana Hundir/Derve û Qonaxên Pêkanînê)",
+          intro: "Dîtina paşerojê, wêneyên planên hundir û derve, PDF û qonaxên pêkanînê li vir biguherîne (7 ziman).",
+          visLbl: "Dîtina giştî piştî nûjenkirinê",
+          intImgLbl: "Wêneyê plana hundir (bijarte)", intDescLbl: "Şîroveya plana hundir",
+          extImgLbl: "Wêneyê plana derve (bijarte)", extDescLbl: "Şîroveya plana derve",
+          planIntroLbl: "Şîroveya plana pêkanînê", pdfLbl: "Pelê PDF ê planan (bijarte)",
+          saveTexts: "💾 Plan û nivîsan tomar bike (7 ziman)",
+          phHead: "📋 Qonaxên pêkanînê", phTitle: "Sernavê qonaxê", phTime: "Qonax / Dem",
+          phStatus: "Rewş", stDone: "✅ Temam bû", stProg: "🔨 Berdewam e", stPlan: "🗓️ Plankirî",
+          phPct: "Pêşketin (%)", phDesc: "Hûrguliyên qonaxê", phSave: "Qonaxê tomar bike", phNew: "+ Qonaxa nû"
+        }
+      };
+      const M = MQ_ADM[lang] || MQ_ADM.nb;
+      const stBadge = (st) => st === "done" ? M.stDone : (st === "in_progress" ? M.stProg : M.stPlan);
+
+      const phaseRows = phases.map((ph, idx) => `
+        <tr>
+          <td><strong>#${idx + 1}</strong> ${escapeHtml(ph.timeframe || "")}</td>
+          <td style="white-space:normal;min-width:170px;"><strong>${escapeHtml(pickLang(ph.title, lang))}</strong></td>
+          <td style="white-space:nowrap;">${escapeHtml(stBadge(ph.status))} (${Number(ph.progress || 0)}%)</td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn btn-outline btn-sm adm-edit-mqph" data-id="${ph.id}">${escapeHtml(tMain("btnEdit"))}</button>
+            <button type="button" class="btn btn-danger btn-sm adm-del-mqph" data-id="${ph.id}">${escapeHtml(tMain("btnDelete"))}</button>
+          </td>
+        </tr>
+      `).join("");
+
+      wrap.innerHTML = `
+        <details ${editPh ? "open" : ""} style="border:1.5px solid #c99738;border-radius:14px;padding:14px;background:#fffdf6;">
+          <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.96rem;">${escapeHtml(M.head)}</summary>
+          <p class="alert-box alert-info" style="font-size:0.83rem;margin:10px 0 12px;">${escapeHtml(M.intro)}</p>
+
+          <div class="form-group">
+            <label>${escapeHtml(M.visLbl)} (${lang.toUpperCase()})</label>
+            <textarea rows="3" id="adm-mq-vis" class="form-control">${escapeHtml(pickLang(mr.visionIntro, lang))}</textarea>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>${escapeHtml(M.intImgLbl)}</label>
+              <input type="file" id="adm-mq-int-file" accept="image/*" class="form-control" />
+              ${mr.interiorPlanImage ? `<div style="display:flex;align-items:center;gap:8px;margin-top:6px;"><img src="${mr.interiorPlanImage}" style="width:130px;height:78px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" /><button type="button" id="adm-mq-int-clear" class="btn btn-danger btn-sm">&times;</button></div>` : ""}
+            </div>
+            <div class="form-group">
+              <label>${escapeHtml(M.extImgLbl)}</label>
+              <input type="file" id="adm-mq-ext-file" accept="image/*" class="form-control" />
+              ${mr.exteriorPlanImage ? `<div style="display:flex;align-items:center;gap:8px;margin-top:6px;"><img src="${mr.exteriorPlanImage}" style="width:130px;height:78px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" /><button type="button" id="adm-mq-ext-clear" class="btn btn-danger btn-sm">&times;</button></div>` : ""}
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>${escapeHtml(M.intDescLbl)} (${lang.toUpperCase()})</label>
+              <textarea rows="3" id="adm-mq-int-desc" class="form-control">${escapeHtml(pickLang(mr.interiorDesc, lang))}</textarea>
+            </div>
+            <div class="form-group">
+              <label>${escapeHtml(M.extDescLbl)} (${lang.toUpperCase()})</label>
+              <textarea rows="3" id="adm-mq-ext-desc" class="form-control">${escapeHtml(pickLang(mr.exteriorDesc, lang))}</textarea>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>${escapeHtml(M.planIntroLbl)} (${lang.toUpperCase()})</label>
+            <textarea rows="3" id="adm-mq-plan-intro" class="form-control">${escapeHtml(pickLang(mr.planIntro, lang))}</textarea>
+          </div>
+
+          <div class="form-group">
+            <label>${escapeHtml(M.pdfLbl)}</label>
+            <input type="file" id="adm-mq-pdf-file" accept="application/pdf" class="form-control" />
+            ${mr.planPdfName ? `<div style="font-size:0.82rem;margin-top:5px;color:var(--success);font-weight:700;">📄 ${escapeHtml(mr.planPdfName)} <button type="button" id="adm-mq-pdf-clear" class="btn btn-danger btn-sm" style="padding:1px 6px;">&times;</button></div>` : ""}
+          </div>
+
+          <div id="adm-mq-status" class="alert-box alert-success" style="display:none;margin-bottom:10px;"></div>
+          <button type="button" class="btn btn-gold" id="adm-mq-save-texts">${escapeHtml(M.saveTexts)}</button>
+
+          <hr style="margin:18px 0;border:none;border-top:1px dashed #d4be8a;" />
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(M.phHead)} (${phases.length})</h4>
+
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(M.phTitle)} (${lang.toUpperCase()})</label><input type="text" id="mqph-title" class="form-control" value="${editPh ? escapeHtml(pickLang(editPh.title, lang)) : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(M.phTime)}</label><input type="text" id="mqph-time" class="form-control" value="${editPh ? escapeHtml(editPh.timeframe || "") : ""}" placeholder="Fase ${phases.length + 1} / 2026" /></div>
+            <div class="form-group"><label>${escapeHtml(M.phStatus)}</label>
+              <select id="mqph-status" class="form-control">
+                <option value="planned" ${!editPh || editPh.status === "planned" ? "selected" : ""}>${escapeHtml(M.stPlan)}</option>
+                <option value="in_progress" ${editPh && editPh.status === "in_progress" ? "selected" : ""}>${escapeHtml(M.stProg)}</option>
+                <option value="done" ${editPh && editPh.status === "done" ? "selected" : ""}>${escapeHtml(M.stDone)}</option>
+              </select>
+            </div>
+            <div class="form-group"><label>${escapeHtml(M.phPct)}</label><input type="number" id="mqph-pct" class="form-control" min="0" max="100" step="5" value="${editPh ? Number(editPh.progress || 0) : 0}" /></div>
+          </div>
+          <div class="form-group"><label>${escapeHtml(M.phDesc)} (${lang.toUpperCase()})</label><textarea rows="2" id="mqph-desc" class="form-control">${editPh ? escapeHtml(pickLang(editPh.desc, lang)) : ""}</textarea></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="btn btn-primary btn-sm" id="mqph-save">${escapeHtml(M.phSave)}</button>
+            ${editPh ? `<button type="button" class="btn btn-outline btn-sm" id="mqph-cancel">${escapeHtml(M.phNew)}</button>` : ""}
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>${escapeHtml(M.phTitle)}</th><th>${escapeHtml(M.phStatus)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+              <tbody>${phaseRows}</tbody>
+            </table>
+          </div>
+        </details>
+      `;
+
+      // Media uploads (high clarity up to 1400px without watermark distortion on architectural plans)
+      function readBlueprintImage(file, onDone) {
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = (ev) => {
+          const im = new Image();
+          im.onload = () => {
+            const maxW = 1280;
+            const sc = im.width > maxW ? (maxW / im.width) : 1;
+            const c = document.createElement("canvas");
+            c.width = Math.round(im.width * sc);
+            c.height = Math.round(im.height * sc);
+            c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+            try { onDone(c.toDataURL("image/jpeg", 0.85)); } catch { onDone(ev.target.result); }
+          };
+          im.src = ev.target.result;
+        };
+        r.readAsDataURL(file);
+      }
+
+      document.getElementById("adm-mq-int-file").addEventListener("change", (e) => {
+        if (e.target.files[0]) readBlueprintImage(e.target.files[0], (d) => {
+          mr.interiorPlanImage = d; saveStore(); renderMosqueRenovationEditor();
+        });
+      });
+      document.getElementById("adm-mq-ext-file").addEventListener("change", (e) => {
+        if (e.target.files[0]) readBlueprintImage(e.target.files[0], (d) => {
+          mr.exteriorPlanImage = d; saveStore(); renderMosqueRenovationEditor();
+        });
+      });
+      const clrInt = document.getElementById("adm-mq-int-clear");
+      if (clrInt) clrInt.addEventListener("click", () => { mr.interiorPlanImage = ""; saveStore(); renderMosqueRenovationEditor(); });
+      const clrExt = document.getElementById("adm-mq-ext-clear");
+      if (clrExt) clrExt.addEventListener("click", () => { mr.exteriorPlanImage = ""; saveStore(); renderMosqueRenovationEditor(); });
+
+      document.getElementById("adm-mq-pdf-file").addEventListener("change", (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => {
+          mr.planPdfUrl = ev.target.result;
+          mr.planPdfName = f.name;
+          saveStore();
+          renderMosqueRenovationEditor();
+        };
+        r.readAsDataURL(f);
+      });
+      const clrPdf = document.getElementById("adm-mq-pdf-clear");
+      if (clrPdf) clrPdf.addEventListener("click", () => { mr.planPdfUrl = ""; mr.planPdfName = ""; saveStore(); renderMosqueRenovationEditor(); });
+
+      const origVis = pickLang(mr.visionIntro, lang);
+      const origInt = pickLang(mr.interiorDesc, lang);
+      const origExt = pickLang(mr.exteriorDesc, lang);
+      const origPln = pickLang(mr.planIntro, lang);
+
+      document.getElementById("adm-mq-save-texts").addEventListener("click", async () => {
+        const stEl = document.getElementById("adm-mq-status");
+        resetTranslateReport();
+        if (stEl) { stEl.className = "alert-box alert-info"; stEl.style.display = "block"; stEl.textContent = tAdm("translating"); }
+
+        const nv = document.getElementById("adm-mq-vis").value.trim();
+        const ni = document.getElementById("adm-mq-int-desc").value.trim();
+        const ne = document.getElementById("adm-mq-ext-desc").value.trim();
+        const np = document.getElementById("adm-mq-plan-intro").value.trim();
+
+        const [trV, trI, trE, trP] = await Promise.all([
+          (nv && nv !== origVis) ? autoTranslateToAllLangs(nv, lang) : null,
+          (ni && ni !== origInt) ? autoTranslateToAllLangs(ni, lang) : null,
+          (ne && ne !== origExt) ? autoTranslateToAllLangs(ne, lang) : null,
+          (np && np !== origPln) ? autoTranslateToAllLangs(np, lang) : null
+        ]);
+        if (trV) mr.visionIntro = { ...(mr.visionIntro || {}), ...trV, [lang]: nv };
+        if (trI) mr.interiorDesc = { ...(mr.interiorDesc || {}), ...trI, [lang]: ni };
+        if (trE) mr.exteriorDesc = { ...(mr.exteriorDesc || {}), ...trE, [lang]: ne };
+        if (trP) mr.planIntro = { ...(mr.planIntro || {}), ...trP, [lang]: np };
+
+        const w = formatTranslateWarning(lang);
+        saveStore();
+        if (stEl) {
+          stEl.className = w ? "alert-box alert-warn" : "alert-box alert-success";
+          stEl.style.display = "block";
+          stEl.textContent = w || ("✅ " + tAdm("savedOk"));
+        }
+      });
+
+      const phCancel = document.getElementById("mqph-cancel");
+      if (phCancel) phCancel.addEventListener("click", () => { editingMosquePhaseId = null; renderMosqueRenovationEditor(); });
+
+      document.getElementById("mqph-save").addEventListener("click", async () => {
+        const tVal = document.getElementById("mqph-title").value.trim();
+        const dVal = document.getElementById("mqph-desc").value.trim();
+        const timeframe = document.getElementById("mqph-time").value.trim();
+        const status = document.getElementById("mqph-status").value || "planned";
+        let progress = Math.max(0, Math.min(100, Math.round(Number(document.getElementById("mqph-pct").value) || 0)));
+        if (status === "done" && progress < 100) progress = 100;
+        if (!tVal) return;
+
+        resetTranslateReport();
+        const stEl = document.getElementById("adm-mq-status");
+        if (stEl) { stEl.className = "alert-box alert-info"; stEl.style.display = "block"; stEl.textContent = tAdm("translating"); }
+
+        const [trT, trD] = await Promise.all([
+          autoTranslateToAllLangs(tVal, lang),
+          autoTranslateToAllLangs(dVal || tVal, lang)
+        ]);
+        const w = formatTranslateWarning(lang);
+        const list = Array.isArray(mr.phases) ? mr.phases : [];
+        if (editingMosquePhaseId) {
+          const idx = list.findIndex(x => x.id === editingMosquePhaseId);
+          if (idx >= 0) {
+            list[idx] = {
+              ...list[idx],
+              timeframe, status, progress,
+              title: { ...(list[idx].title || {}), ...trT, [lang]: tVal },
+              desc: { ...(list[idx].desc || {}), ...trD, [lang]: dVal || tVal }
+            };
+          }
+          editingMosquePhaseId = null;
+        } else {
+          list.push({
+            id: "mp_" + Date.now(),
+            timeframe: timeframe || `Fase ${list.length + 1}`,
+            status, progress,
+            title: trT,
+            desc: trD
+          });
+        }
+        mr.phases = list;
+        saveStore();
+        renderMosqueRenovationEditor();
+        const stEl2 = document.getElementById("adm-mq-status");
+        if (stEl2) {
+          stEl2.className = w ? "alert-box alert-warn" : "alert-box alert-success";
+          stEl2.style.display = "block";
+          stEl2.textContent = w || ("✅ " + tAdm("savedOk"));
+        }
+      });
+
+      wrap.querySelectorAll(".adm-edit-mqph").forEach(b => b.addEventListener("click", () => {
+        editingMosquePhaseId = b.dataset.id; renderMosqueRenovationEditor();
+      }));
+      wrap.querySelectorAll(".adm-del-mqph").forEach(b => b.addEventListener("click", () => {
+        if (!confirm(tAdm("confirmDel"))) return;
+        if (editingMosquePhaseId === b.dataset.id) editingMosquePhaseId = null;
+        mr.phases = (mr.phases || []).filter(x => x.id !== b.dataset.id);
+        saveStore(); renderMosqueRenovationEditor();
+      }));
+    })();
   }
 
   // ---- TAB 7: BOARD (WITH BIO), DONATIONS (CAMPAIGNS/VIPPS/QR), ZAKAT, HALAL, JANAZAH & CONSTANTS ----
@@ -6128,6 +6666,12 @@
           ${hgTabDefs.map(([k, lbl]) => pill(`data-v-hgtab="${k}"`, vis.harstadTabs[k] !== false, escapeHtml(lbl))).join("")}
           ${allHalal.map(h => pill(`data-v-hl="${escapeHtml(h.id)}"`, h.visible !== false, `🥩 ${escapeHtml(h.name)}`)).join("")}
         </div>
+        <div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">🕌 ${escapeHtml(tMain("ddMosque"))}:</div>
+        <div class="vis-check-grid">
+          ${pill('data-v-mqtab="current"', vis.mosqueTabs.current !== false, "🕌 " + escapeHtml(lang === "ar" ? "الوضع الحالي والقبلة" : (lang === "nb" ? "Dagens moské & Qibla" : "Current Mosque & Qibla")))}
+          ${pill('data-v-mqtab="vision"', vis.mosqueTabs.vision !== false, "🏗️ " + escapeHtml(lang === "ar" ? "رؤية التطوير والمخططات" : (lang === "nb" ? "Fremtidsvisjon & plantegninger" : "Renovation Vision & Plans")))}
+          ${pill('data-v-mqtab="plan"', vis.mosqueTabs.plan !== false, "📋 " + escapeHtml(lang === "ar" ? "خطة التنفيذ والمراحل" : (lang === "nb" ? "Gjennomføringsplan & faser" : "Execution Plan & Phases")))}
+        </div>
         <div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.wkStoresSub)}</div>
         <div class="vis-check-grid">
           ${pill('data-v-sec="dealsWeekly"', vis.dealsWeekly !== false, escapeHtml(L.wkDealsGlobal))}
@@ -6260,6 +6804,8 @@
           if (it) it.active = on;
         } else if (chk.dataset.vHgtab) {
           vis.harstadTabs[chk.dataset.vHgtab] = on;
+        } else if (chk.dataset.vMqtab) {
+          vis.mosqueTabs[chk.dataset.vMqtab] = on;
         } else if (chk.dataset.vDeal) {
           const it = ((STORE.settings && STORE.settings.deals) || []).find(d => d.id === chk.dataset.vDeal);
           if (it) { it.visible = on; it.active = on; }
@@ -7002,7 +7548,8 @@
     parseNorwegianFnr, isAtLeast18, wasRegisteredBefore15,
     normalizeNorwayPhone, applyLogoWatermark, needsOverlayWatermark, watermarkImgHtml, autoTranslateToAllLangs, translateOneLang, getLastTranslateReport, resetTranslateReport, formatTranslateWarning,
     ABOUT_CENTER_I18N, looksLikeNorwegianAbout,
-    MOSQUE_PAGE_I18N, looksLikeNorwegianMosque
+    MOSQUE_PAGE_I18N, looksLikeNorwegianMosque,
+    DEFAULT_MOSQUE_RENOVATION
   };
 
   window.NKS_ADMIN = {

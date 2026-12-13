@@ -12,11 +12,11 @@
   <script>
     (function(){try{var l=localStorage.getItem("nks_lang")||"nb";if(/^(nb|en|ar|ur|so|tr|ku)$/.test(l)){document.documentElement.lang=l;document.documentElement.dir=(l==="ar"||l==="ur")?"rtl":"ltr";}}catch(e){}})();
   </script>
-  <link rel="icon" type="image/png" href="images/logo-main.png?v=10.65" />
+  <link rel="icon" type="image/png" href="images/logo-main.png?v=10.66" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.65" />
+  <link rel="stylesheet" href="css/styles.css?v=10.66" />
   <style id="nks-news-typography-styles">
     .news-card-title {
       font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif !important;
@@ -77,11 +77,40 @@
   </style>
   <style id="nks-wa-ics-styles">
     .btn-wa-share {
-      display: inline-flex; align-items: center; gap: 5px;
-      background: #e8f8ef; color: #128c4a; border: 1px solid #a7e3c2;
-      font-weight: 700; transition: all 0.15s ease;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 2px 4px !important;
+      min-width: 26px;
+      min-height: 26px;
+      border-radius: 50% !important;
+      opacity: 0.78;
+      text-decoration: none !important;
+      vertical-align: middle;
+      transition: opacity 0.18s ease, transform 0.18s ease, filter 0.18s ease;
     }
-    .btn-wa-share:hover { background: #25d366; color: #fff; border-color: #1fb858; }
+    .btn-wa-share:hover,
+    .btn-wa-share:focus-visible {
+      background: transparent !important;
+      border: none !important;
+      opacity: 1 !important;
+      transform: scale(1.16) translateY(-1px);
+    }
+    .wa-ico-img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 1px 2px rgba(11, 34, 57, 0.2));
+      transition: filter 0.18s ease;
+    }
+    .btn-wa-share:hover .wa-ico-img {
+      filter: drop-shadow(0 3px 6px rgba(18, 140, 74, 0.38));
+    }
   </style>
   <style id="nks-branding-hover-styles">
     .header-logo-wrap {
@@ -335,9 +364,8 @@
       color: #8a6116;
     }
     .occasion-wa-btn {
-      padding: 4px 10px !important;
-      font-size: 0.75rem !important;
-      border-radius: 999px !important;
+      padding: 2px !important;
+      border-radius: 50% !important;
     }
   </style>
 </head>
@@ -346,7 +374,7 @@
     <div class="container header-inner">
       <a href="index.html" class="brand-link">
         <div class="header-logo-wrap">
-          <img src="images/logo-main.png?v=10.65" alt="Nor Kultursenter Harstad" />
+          <img src="images/logo-main.png?v=10.66" alt="Nor Kultursenter Harstad" />
         </div>
         <div class="brand-text">
           <span class="brand-name">Nor Kultursenter</span>
@@ -387,9 +415,9 @@
     </div>
   </main>
 
-  <script src="js/translations.js?v=10.65"></script>
-  <script src="js/site-data.js?v=10.65"></script>
-  <script src="js/auth-admin.js?v=10.65"></script>
+  <script src="js/translations.js?v=10.66"></script>
+  <script src="js/site-data.js?v=10.66"></script>
+  <script src="js/auth-admin.js?v=10.66"></script>
   <script>
     (function () {
       const U = window.NKS_UTILS;
@@ -545,7 +573,7 @@
                 <p class="occasion-msg">${esc(msgTxt)}</p>
                 <div class="occasion-foot">
                   <span class="occasion-date">📅 ${esc(item.date || "")}</span>
-                  <a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🔗 https://norkultursenter.no/greetings.html?id=" + encodeURIComponent(item.id || "") + "\n🌐 https://norkultursenter.no/")}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa-share occasion-wa-btn">💬 WhatsApp</a>
+                  <a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🔗 https://norkultursenter.no/greetings.html?id=" + encodeURIComponent(item.id || "") + "\n🌐 https://norkultursenter.no/")}" target="_blank" rel="noopener noreferrer" class="btn-wa-share occasion-wa-btn" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.66" class="wa-ico-img" alt="" /></a>
                 </div>
               </div>
             </article>`;
@@ -584,6 +612,6 @@
   <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-sync.js?v=10.65"></script>
+  <script src="js/firebase-sync.js?v=10.66"></script>
 </body>
 </html>
