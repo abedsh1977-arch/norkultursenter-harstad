@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.51" />
+  <link rel="stylesheet" href="css/styles.css?v=10.52" />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <style id="nks-quran-reader-styles">
     .qr-toolbar {
@@ -856,6 +856,102 @@
       flex-wrap: wrap;
     }
   </style>
+  <style id="nks-display-control-styles">
+    /* Balanced 10-icon Quick Access Grid (5x2 on desktop, adaptive when items are hidden) */
+    #section-quick-icons .quick-icons-grid {
+      display: grid !important;
+      grid-template-columns: repeat(var(--qi-cols, 5), minmax(0, 1fr)) !important;
+      gap: 12px !important;
+    }
+    @media (max-width: 960px) {
+      #section-quick-icons .quick-icons-grid {
+        grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)) !important;
+      }
+    }
+    @media (max-width: 520px) {
+      #section-quick-icons .quick-icons-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+    }
+    .hero-grid.single-col {
+      grid-template-columns: 1fr !important;
+    }
+    /* Super-Admin Display Control Center UI */
+    .vis-group-card {
+      border: 1.5px solid #cbd7e6;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      background: #f8fbff;
+    }
+    .vis-group-card summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--andalus-deep, #0b2239);
+      font-size: 0.94rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      list-style: none;
+    }
+    .vis-group-card summary::-webkit-details-marker { display: none; }
+    .vis-count-pill {
+      padding: 2px 9px;
+      border-radius: 99px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: #e2ecf7;
+      color: #0b2239;
+      white-space: nowrap;
+      direction: ltr;
+    }
+    .vis-check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .vis-check-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border, #dce4ee);
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0b2239;
+      transition: border-color 0.15s, background 0.15s, opacity 0.15s;
+    }
+    .vis-check-pill.is-on {
+      border-color: #1d4e89;
+      background: #eff6ff;
+    }
+    .vis-check-pill.is-off {
+      opacity: 0.62;
+      background: #f8fafc;
+      text-decoration: line-through;
+      color: #64748b;
+    }
+    .vis-check-pill input[type="checkbox"],
+    .adm-vis-chk {
+      width: 17px;
+      height: 17px;
+      accent-color: #0b2239;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .vis-group-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+  </style>
 </head>
 <body>
   <!-- ======================================================================
@@ -875,7 +971,7 @@
 
       <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
         <a href="#top" class="nav-link active" data-i18n="navHome">Hjem</a>
-        <a href="#news-section" class="nav-link" data-i18n="navNews">Nyheter & Aktiviteter</a>
+        <a href="#news-section" class="nav-link" data-vis-section="news" data-i18n="navNews">Nyheter & Aktiviteter</a>
 
         <!-- Dropdown with NO duplicates from top nav & clean solid menu bg -->
         <div class="nav-dropdown" id="pages-dropdown">
@@ -883,41 +979,41 @@
             <span data-i18n="navPages">Sider & Tjenester</span> ▾
           </button>
           <div class="dropdown-menu" role="menu">
-            <button type="button" class="dropdown-item" data-modal="modal-quran-reader">
+            <button type="button" class="dropdown-item" data-modal="modal-quran-reader" data-vis-service="quranReader">
               <img src="images/icon-quran-book.png" class="di-img" alt="" /><span id="dd-quran-book-label">Den hellige Koranen</span>
             </button>
-            <button type="button" class="dropdown-item" data-modal="modal-quran-school">
+            <button type="button" class="dropdown-item" data-modal="modal-quran-school" data-vis-service="quranSchool">
               <img src="images/icon-quran-book.png" class="di-img" alt="" /><span data-i18n="ddQuranSchool">Koranskolen</span>
             </button>
-            <button type="button" class="dropdown-item" data-modal="modal-mosque">
+            <button type="button" class="dropdown-item" data-modal="modal-mosque" data-vis-service="mosque">
               <img src="images/icon-mosque.png" class="di-img" alt="" /><span data-i18n="ddMosque">Vår moské & Qibla</span>
             </button>
-            <button type="button" class="dropdown-item" data-modal="modal-gallery">
+            <button type="button" class="dropdown-item" data-modal="modal-gallery" data-vis-service="gallery">
               <img src="images/icon-gallery.png" class="di-img" alt="" /><span data-i18n="ddGallery">Bilde- & Videogalleri</span>
             </button>
-            <button type="button" class="dropdown-item" data-modal="modal-board">
+            <button type="button" class="dropdown-item" data-modal="modal-board" data-vis-service="board">
               <img src="images/icon-member.png" class="di-img" alt="" /><span data-i18n="ddBoard">Styret (Ledelse)</span>
             </button>
-            <button type="button" class="dropdown-item" data-modal="modal-about">
+            <button type="button" class="dropdown-item" data-modal="modal-about" data-vis-service="about">
               <img src="images/icon-about.png" class="di-img" alt="" /><span data-i18n="ddAbout">Om senteret</span>
             </button>
-            <button type="button" class="dropdown-item" data-modal="modal-harstad-guide">
-              <span class="di-img" style="display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;">🧭</span><span id="dd-harstad-guide-label">Guide til Harstad &amp; Halal</span>
+            <button type="button" class="dropdown-item" data-modal="modal-harstad-guide" data-vis-service="harstadGuide">
+              <img src="images/icon-harstad-guide.png" class="di-img" alt="" /><span id="dd-harstad-guide-label">Guide til Harstad &amp; Halal</span>
             </button>
-            <button type="button" class="dropdown-item" data-modal="modal-janazah">
-              <span class="di-img" style="display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;">🕊️</span><span id="dd-janazah-label">Gravferd &amp; Janazah</span>
+            <button type="button" class="dropdown-item" data-modal="modal-janazah" data-vis-service="janazah">
+              <img src="images/icon-janazah.png" class="di-img" alt="" /><span id="dd-janazah-label">Gravferd &amp; Janazah</span>
             </button>
-            <button type="button" class="dropdown-item" data-modal="modal-zakat">
-              <span class="di-img" style="display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;">⚖️</span><span id="dd-zakat-label">Zakat- &amp; Fitr-kalkulator</span>
+            <button type="button" class="dropdown-item" data-modal="modal-zakat" data-vis-service="zakat">
+              <img src="images/icon-zakat.png" class="di-img" alt="" /><span id="dd-zakat-label">Zakat- &amp; Fitr-kalkulator</span>
             </button>
-            <button type="button" class="dropdown-item" data-modal="modal-bylaws">
+            <button type="button" class="dropdown-item" data-modal="modal-bylaws" data-vis-service="bylaws">
               <img src="images/icon-bylaws.png" class="di-img" alt="" /><span data-i18n="ddBylaws">Vedtekter</span>
             </button>
           </div>
         </div>
 
-        <button type="button" class="nav-link" data-modal="modal-membership" data-i18n="navMember">Medlemskap (BankID)</button>
-        <button type="button" class="nav-link" data-modal="modal-contact" data-i18n="navContact">Kontakt & Hjelp</button>
+        <button type="button" class="nav-link" data-modal="modal-membership" data-vis-service="membership" data-i18n="navMember">Medlemskap (BankID)</button>
+        <button type="button" class="nav-link" data-modal="modal-contact" data-vis-service="contact" data-i18n="navContact">Kontakt & Hjelp</button>
       </nav>
 
       <div class="header-actions">
@@ -931,7 +1027,7 @@
           <option value="ku">☀️ Kurdî</option>
         </select>
 
-        <button type="button" class="btn-donate-top" data-modal="modal-donate">
+        <button type="button" class="btn-donate-top" data-modal="modal-donate" data-vis-service="donate">
           <span>💛</span><span class="hide-xs" data-i18n="btnDonate">Støtt oss</span>
         </button>
 
@@ -1058,32 +1154,44 @@
          ====================================================================== -->
     <section class="quick-icons-section" id="section-quick-icons" aria-label="Quick Access">
       <div class="container">
-        <div class="quick-icons-grid">
-          <button type="button" class="quick-icon-btn" data-modal="modal-membership">
+        <div class="quick-icons-grid" id="quick-icons-grid">
+          <button type="button" class="quick-icon-btn" data-modal="modal-membership" data-vis-service="membership">
             <img src="images/icon-member.png" alt="" />
             <span data-i18n="qiMember">Bli medlem</span>
           </button>
-          <button type="button" class="quick-icon-btn" data-modal="modal-donate">
+          <button type="button" class="quick-icon-btn" data-modal="modal-donate" data-vis-service="donate">
             <img src="images/icon-vipps.png" alt="" />
             <span data-i18n="qiVipps">Støtt oss (Vipps)</span>
           </button>
-          <button type="button" class="quick-icon-btn" data-modal="modal-bylaws">
+          <button type="button" class="quick-icon-btn" data-modal="modal-bylaws" data-vis-service="bylaws">
             <img src="images/icon-bylaws.png" alt="" />
             <span data-i18n="qiBylaws">Vedtekter</span>
           </button>
-          <button type="button" class="quick-icon-btn" data-modal="modal-mosque">
+          <button type="button" class="quick-icon-btn" data-modal="modal-mosque" data-vis-service="mosque">
             <img src="images/icon-mosque.png" alt="" />
             <span data-i18n="qiMosque">Vår moské</span>
           </button>
-          <button type="button" class="quick-icon-btn" data-modal="modal-gallery">
+          <button type="button" class="quick-icon-btn" data-modal="modal-gallery" data-vis-service="gallery">
             <img src="images/icon-gallery.png" alt="" />
             <span data-i18n="qiGallery">Galleri</span>
           </button>
-          <button type="button" class="quick-icon-btn" data-modal="modal-quran-reader" id="qi-quran-book-btn">
+          <button type="button" class="quick-icon-btn" data-modal="modal-quran-reader" data-vis-service="quranReader" id="qi-quran-book-btn">
             <img src="images/icon-quran-book.png" alt="القرآن الكريم" />
             <span id="qi-quran-book-label">Den hellige Koranen</span>
           </button>
-          <button type="button" class="quick-icon-btn" data-modal="modal-contact">
+          <button type="button" class="quick-icon-btn" data-modal="modal-harstad-guide" data-vis-service="harstadGuide" id="qi-harstad-guide-btn">
+            <img src="images/icon-harstad-guide.png" alt="" />
+            <span id="qi-harstad-guide-label">Guide til Harstad &amp; Halal</span>
+          </button>
+          <button type="button" class="quick-icon-btn" data-modal="modal-janazah" data-vis-service="janazah" id="qi-janazah-btn">
+            <img src="images/icon-janazah.png" alt="" />
+            <span id="qi-janazah-label">Gravferd &amp; Janazah</span>
+          </button>
+          <button type="button" class="quick-icon-btn" data-modal="modal-zakat" data-vis-service="zakat" id="qi-zakat-btn">
+            <img src="images/icon-zakat.png" alt="" />
+            <span id="qi-zakat-label">Zakat- &amp; Fitr-kalkulator</span>
+          </button>
+          <button type="button" class="quick-icon-btn" data-modal="modal-contact" data-vis-service="contact">
             <img src="images/icon-contact.png" alt="" />
             <span data-i18n="qiContact">Kontakt & Hjelp</span>
           </button>
@@ -1175,11 +1283,11 @@
           <ul class="footer-meta-list">
             <li><button type="button" class="footer-link-btn" data-modal="modal-privacy" data-i18n="footerPrivacy">Personvernerklæring (GDPR)</button></li>
             <li><button type="button" class="footer-link-btn" data-modal="modal-sitemap" data-i18n="footerSitemap">Nettstedskart (Sitemap)</button></li>
-            <li><button type="button" class="footer-link-btn" data-modal="modal-bylaws" data-i18n="footerBylaws">Vedtekter</button></li>
-            <li><button type="button" class="footer-link-btn" data-modal="modal-board" data-i18n="footerBoard">Styret & Kontakt</button></li>
-            <li><button type="button" class="footer-link-btn" data-modal="modal-harstad-guide" id="ft-harstad-guide-label">🧭 Guide til Harstad &amp; Halal</button></li>
-            <li><button type="button" class="footer-link-btn" data-modal="modal-janazah" id="ft-janazah-label">🕊️ Gravferd &amp; Janazah</button></li>
-            <li><button type="button" class="footer-link-btn" data-modal="modal-zakat" id="ft-zakat-label">⚖️ Zakat- &amp; Fitr-kalkulator</button></li>
+            <li data-vis-service="bylaws"><button type="button" class="footer-link-btn" data-modal="modal-bylaws" data-i18n="footerBylaws">Vedtekter</button></li>
+            <li data-vis-service="board"><button type="button" class="footer-link-btn" data-modal="modal-board" data-i18n="footerBoard">Styret & Kontakt</button></li>
+            <li data-vis-service="harstadGuide"><button type="button" class="footer-link-btn" data-modal="modal-harstad-guide" id="ft-harstad-guide-label">🧭 Guide til Harstad &amp; Halal</button></li>
+            <li data-vis-service="janazah"><button type="button" class="footer-link-btn" data-modal="modal-janazah" id="ft-janazah-label">🕊️ Gravferd &amp; Janazah</button></li>
+            <li data-vis-service="zakat"><button type="button" class="footer-link-btn" data-modal="modal-zakat" id="ft-zakat-label">⚖️ Zakat- &amp; Fitr-kalkulator</button></li>
           </ul>
         </div>
 
@@ -1523,6 +1631,7 @@
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-sms" data-i18n="admTabSms">Masse-SMS</button>
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-community" data-i18n="admTabCommunity">Fellesskap & Seksjoner</button>
           <button type="button" class="admin-tab-btn" data-adm-tab="adm-settings" data-i18n="admTabSettings">Konstanter</button>
+          <button type="button" class="admin-tab-btn" id="adm-tab-display-btn" data-adm-tab="adm-display">👁️ Visning &amp; innhold</button>
           <button type="button" class="admin-tab-btn" id="adm-tab-users-btn" data-adm-tab="adm-users">👤 Brukere &amp; tilgang</button>
         </div>
 
@@ -1536,6 +1645,7 @@
         <div id="adm-sms" class="admin-panel-section"></div>
         <div id="adm-community" class="admin-panel-section"></div>
         <div id="adm-settings" class="admin-panel-section"></div>
+        <div id="adm-display" class="admin-panel-section"></div>
         <div id="adm-users" class="admin-panel-section"></div>
       </div>
     </div>
@@ -1545,15 +1655,15 @@
   <div id="print-root" aria-hidden="true"></div>
 
   <!-- Scripts (Static architecture — works on any web host / GitHub Pages) -->
-  <script src="js/translations.js?v=10.51"></script>
-  <script src="js/tawkit-engine.js?v=10.51"></script>
-  <script src="js/bylaws.js?v=10.51"></script>
-  <script src="js/site-data.js?v=10.51"></script>
-  <script src="js/auth-admin.js?v=10.51"></script>
-  <script src="js/app.js?v=10.51"></script>
+  <script src="js/translations.js?v=10.52"></script>
+  <script src="js/tawkit-engine.js?v=10.52"></script>
+  <script src="js/bylaws.js?v=10.52"></script>
+  <script src="js/site-data.js?v=10.52"></script>
+  <script src="js/auth-admin.js?v=10.52"></script>
+  <script src="js/app.js?v=10.52"></script>
   <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-sync.js?v=10.51"></script>
+  <script src="js/firebase-sync.js?v=10.52"></script>
 </body>
 </html>

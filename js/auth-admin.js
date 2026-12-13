@@ -108,14 +108,66 @@
   }
 
   function buildDefaultVisibility() {
-    return { ticker: true, currency: true, wisdom: true, quickIcons: true, pillars: true, news: true };
+    return {
+      ticker: true,
+      currency: true,
+      prayerCard: true,
+      prayerClock: true,
+      prayerHolidayBar: true,
+      prayerWeather: true,
+      prayerMonthlyBtn: true,
+      heroCarousel: true,
+      wisdom: true,
+      quickIcons: true,
+      pillars: true,
+      news: true,
+      greetings: true,
+      showBuiltinWisdom: true,
+      donationCampaigns: true,
+      prayers: {
+        fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true, jumuah: true, iqamah: true
+      },
+      holidays: {
+        norway: true, school: true, islamic: true, hiddenKeys: []
+      },
+      services: {
+        membership: true, donate: true, bylaws: true, mosque: true, gallery: true,
+        quranReader: true, quranSchool: true, board: true, about: true,
+        harstadGuide: true, janazah: true, zakat: true, contact: true
+      },
+      harstadTabs: {
+        services: true, kids: true, halal: true, transport: true
+      }
+    };
+  }
+
+  function mergeVisibility(baseVis, overrideVis) {
+    const def = buildDefaultVisibility();
+    const b = baseVis && typeof baseVis === "object" ? baseVis : {};
+    const o = overrideVis && typeof overrideVis === "object" ? overrideVis : {};
+    return {
+      ...def,
+      ...b,
+      ...o,
+      prayers: { ...def.prayers, ...(b.prayers || {}), ...(o.prayers || {}) },
+      holidays: {
+        ...def.holidays,
+        ...(b.holidays || {}),
+        ...(o.holidays || {}),
+        hiddenKeys: Array.isArray(o.holidays && o.holidays.hiddenKeys)
+          ? [...o.holidays.hiddenKeys]
+          : (Array.isArray(b.holidays && b.holidays.hiddenKeys) ? [...b.holidays.hiddenKeys] : [])
+      },
+      services: { ...def.services, ...(b.services || {}), ...(o.services || {}) },
+      harstadTabs: { ...def.harstadTabs, ...(b.harstadTabs || {}), ...(o.harstadTabs || {}) }
+    };
   }
 
   // Merge default data + published multi-device site-data.js + local browser edits cleanly
   function buildBaseStore() {
     const def = JSON.parse(JSON.stringify(window.NKS_DEFAULT_DATA || {}));
     def.communitySection = def.communitySection || buildDefaultCommunitySection();
-    def.visibility = { ...buildDefaultVisibility(), ...(def.visibility || {}) };
+    def.visibility = mergeVisibility(def.visibility);
     const pub = window.NKS_PUBLISHED_DATA ? JSON.parse(JSON.stringify(window.NKS_PUBLISHED_DATA)) : null;
     if (!pub) {
       def.customWisdom = def.customWisdom || [];
@@ -130,7 +182,7 @@
       ...(pub.gallery ? { gallery: { ...(def.gallery || {}), ...pub.gallery } } : {}),
       ...(pub.staticPages ? { staticPages: { ...(def.staticPages || {}), ...pub.staticPages } } : {}),
       ...(pub.communitySection ? { communitySection: pub.communitySection } : {}),
-      visibility: { ...def.visibility, ...(pub.visibility || {}) },
+      visibility: mergeVisibility(def.visibility, pub.visibility),
       customWisdom: pub.customWisdom || [],
       settings: { ...(def.settings || {}), ...(pub.settings || {}) },
       _publishedAt: pub.publishedAt || ""
@@ -163,7 +215,7 @@
         ...saved,
         customWisdom: saved.customWisdom !== undefined ? saved.customWisdom : base.customWisdom,
         communitySection: saved.communitySection || base.communitySection,
-        visibility: { ...(base.visibility || buildDefaultVisibility()), ...(saved.visibility || {}) },
+        visibility: mergeVisibility(base.visibility, saved.visibility),
         staticPages: { ...(base.staticPages || {}), ...(saved.staticPages || {}) },
         quranSchool: { ...(base.quranSchool || {}), ...(saved.quranSchool || {}) },
         gallery: { ...(base.gallery || {}), ...(saved.gallery || {}) },
@@ -734,7 +786,7 @@
       gallery: patch.gallery ? { ...(STORE.gallery || {}), ...patch.gallery } : STORE.gallery,
       greetings: hydrateGreetingsLangs(Array.isArray(patch.greetings) ? patch.greetings : (STORE.greetings || DEFAULT_GREETINGS)),
       settings: patch.settings ? { ...(STORE.settings || {}), ...patch.settings } : STORE.settings,
-      visibility: patch.visibility ? { ...(STORE.visibility || {}), ...patch.visibility } : STORE.visibility,
+      visibility: patch.visibility ? mergeVisibility(STORE.visibility, patch.visibility) : mergeVisibility(STORE.visibility),
       staticPages: patch.staticPages ? { ...(STORE.staticPages || {}), ...patch.staticPages } : STORE.staticPages
     };
     migrateLegacyIcons(STORE);
@@ -1286,12 +1338,12 @@
       const raw = sessionStorage.getItem(ADMIN_USER_SESSION_KEY);
       if (!raw) {
         // Legacy active session defaults to Super-Admin "admin"
-        return { username: "admin", displayName: "admin", isSuperAdmin: true, permissions: [...ALL_DELEGATABLE_KEYS, "adm-users"] };
+        return { username: "admin", displayName: "admin", isSuperAdmin: true, permissions: [...ALL_DELEGATABLE_KEYS, "adm-display", "adm-users"] };
       }
       const sess = JSON.parse(raw);
       if (!sess || !sess.username) return null;
       if (sess.isSuperAdmin || String(sess.username).toLowerCase() === "admin") {
-        return { username: "admin", displayName: "admin", isSuperAdmin: true, permissions: [...ALL_DELEGATABLE_KEYS, "adm-users"] };
+        return { username: "admin", displayName: "admin", isSuperAdmin: true, permissions: [...ALL_DELEGATABLE_KEYS, "adm-display", "adm-users"] };
       }
       // Re-verify sub-user dynamically against STORE so revoked/edited permissions apply immediately
       const liveUser = getAdminUsers().find(u => u && String(u.username || "").toLowerCase() === String(sess.username).toLowerCase());
@@ -1304,7 +1356,7 @@
         username: liveUser.username,
         displayName: liveUser.displayName || liveUser.username,
         isSuperAdmin: false,
-        permissions: Array.isArray(liveUser.permissions) ? liveUser.permissions.filter(k => k !== "adm-users") : []
+        permissions: Array.isArray(liveUser.permissions) ? liveUser.permissions.filter(k => k !== "adm-users" && k !== "adm-display") : []
       };
     } catch {
       return null;
@@ -1324,7 +1376,7 @@
     const s = getCurrentAdminSession();
     if (!s) return false;
     if (s.isSuperAdmin) return true;
-    if (permKey === "adm-users") return false;
+    if (permKey === "adm-users" || permKey === "adm-display") return false;
     return Array.isArray(s.permissions) && s.permissions.includes(permKey);
   }
 
@@ -1538,6 +1590,19 @@
       };
       admGrTabBtn.textContent = grTabMap[lang] || grTabMap.nb;
     }
+    const admDispTabBtn = document.getElementById("adm-tab-display-btn") || document.querySelector('[data-adm-tab="adm-display"]');
+    if (admDispTabBtn) {
+      const dispTabMap = {
+        nb: "👁️ Visning & innhold",
+        en: "👁️ Display & Visibility",
+        ar: "👁️ العرض والظهور",
+        ur: "👁️ ڈسپلے اور ظہور",
+        so: "👁️ Muuqashada & Waxa Muuqda",
+        tr: "👁️ Görünürlük & Gösterim",
+        ku: "👁️ Xuyabûn û Nîşandan"
+      };
+      admDispTabBtn.textContent = dispTabMap[lang] || dispTabMap.nb;
+    }
     const admUsrTabBtn = document.getElementById("adm-tab-users-btn") || document.querySelector('[data-adm-tab="adm-users"]');
     if (admUsrTabBtn) {
       const usrTabMap = {
@@ -1566,7 +1631,7 @@
     if (hasPermission("adm-community")) renderAdmCommunity();
     if (hasPermission("adm-settings")) renderAdmSettings();
     if (hasPermission("adm-greetings")) renderAdmGreetings();
-    if (isSuperAdmin()) renderAdmUsers();
+    if (isSuperAdmin()) { renderAdmDisplay(); renderAdmUsers(); }
   }
 
   let editingDhikrId = null;
@@ -1717,7 +1782,7 @@
         <td style="white-space:normal;min-width:200px;"><strong>${escapeHtml(d.arabic || "")}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(pickLang(d.text, lang))}</small></td>
         <td>${escapeHtml(pickLang(d.season, lang))}${d.priorityOnly ? " ⭐" : ""}</td>
         <td>${escapeHtml(d.startDate || "∞")} → ${escapeHtml(d.endDate || "∞")}</td>
-        <td>${d.active ? "✅" : "⏸️"}</td>
+        <td style="text-align:center;">${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-dh-chk" data-id="${d.id}" ${d.active ? "checked" : ""} title="👁️" />` : (d.active ? "✅" : "⏸️")}</td>
         <td>
           <button type="button" class="btn btn-outline btn-sm adm-edit-dh" data-id="${d.id}">${escapeHtml(tMain("btnEdit"))}</button>
           <button type="button" class="btn btn-outline btn-sm adm-tog-dh" data-id="${d.id}">${d.active ? "⏸️" : "▶️"}</button>
@@ -1903,6 +1968,12 @@
     });
 
     box.querySelectorAll(".adm-edit-dh").forEach(b => b.addEventListener("click", () => { editingDhikrId = b.dataset.id; renderAdmDhikr(); }));
+    box.querySelectorAll(".adm-vis-dh-chk").forEach(chk => chk.addEventListener("change", () => {
+      if (!isSuperAdmin()) return;
+      const it = STORE.customWisdom.find(x => x.id === chk.dataset.id);
+      if (it) { it.active = chk.checked; saveStore(); renderAdmDhikr(); renderAdmDisplay(); }
+    }));
+
     box.querySelectorAll(".adm-tog-dh").forEach(b => b.addEventListener("click", () => {
       const it = STORE.customWisdom.find(x => x.id === b.dataset.id);
       if (it) { it.active = !it.active; saveStore(); renderAdmDhikr(); }
@@ -1969,8 +2040,10 @@
     }).join("");
 
     const sortedAdmNews = (STORE.news || []).slice().sort((a, b) => String((b && b.date) || "").localeCompare(String((a && a.date) || "")));
+    const superCanVis = isSuperAdmin();
     const newsListHtml = sortedAdmNews.map(n => `
-      <tr>
+      <tr style="${n.visible === false ? "opacity:0.55;background:#f8fafc;" : ""}">
+        ${superCanVis ? `<td style="text-align:center;"><input type="checkbox" class="adm-vis-chk adm-vis-news-chk" data-id="${n.id}" ${n.visible !== false ? "checked" : ""} title="👁️" /></td>` : ""}
         <td><img src="${n.image || 'images/mosque-exterior.jpg'}" style="width:54px;height:36px;object-fit:cover;border-radius:6px;" /></td>
         <td style="white-space:normal;min-width:190px;"><strong>${escapeHtml(pickLang(n.title, lang))}</strong></td>
         <td>${escapeHtml(n.category)}</td>
@@ -2030,7 +2103,7 @@
       <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("publishedNewsHead"))}</h4>
       <div class="table-responsive">
         <table class="data-table">
-          <thead><tr><th>Img</th><th>${escapeHtml(tAdm("lblTitle"))}</th><th>${escapeHtml(tAdm("lblCat"))}</th><th>${escapeHtml(tAdm("lblDate"))}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+          <thead><tr>${superCanVis ? "<th>👁️</th>" : ""}<th>Img</th><th>${escapeHtml(tAdm("lblTitle"))}</th><th>${escapeHtml(tAdm("lblCat"))}</th><th>${escapeHtml(tAdm("lblDate"))}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
           <tbody>${newsListHtml}</tbody>
         </table>
       </div>
@@ -2249,8 +2322,10 @@
       if (!Object.values(titleObj).some(Boolean)) return;
 
       const warn = formatTranslateWarning(lang);
+      const existingNewsRef = editingNewsId ? STORE.news.find(n => n.id === editingNewsId) : null;
       const record = {
         id: editingNewsId || ("n_" + Date.now()),
+        visible: existingNewsRef ? (existingNewsRef.visible !== false) : true,
         category: newsDraft.category || "general",
         date: newsDraft.date || getHarstadTodayISO(),
         image: draftCoverImg || "images/mosque-exterior.jpg",
@@ -2309,6 +2384,20 @@
         newsDraft._mediaLoaded = true;
         renderAdmNews();
         box.scrollTop = 0;
+      });
+    });
+
+    box.querySelectorAll(".adm-vis-news-chk").forEach(chk => {
+      chk.addEventListener("change", () => {
+        if (!isSuperAdmin()) return;
+        const item = (STORE.news || []).find(n => n.id === chk.dataset.id);
+        if (item) {
+          item.visible = chk.checked;
+          saveStore();
+          const tr = chk.closest("tr");
+          if (tr) { tr.style.opacity = chk.checked ? "" : "0.55"; tr.style.background = chk.checked ? "" : "#f8fafc"; }
+          renderAdmDisplay();
+        }
       });
     });
 
@@ -2379,7 +2468,7 @@
           <span style="${tk.important ? "color:#c81e1e;font-weight:400;" : ""}">${escapeHtml(pickLang(tk.text, lang))}</span>
         </td>
         <td>${escapeHtml(tk.startDate || "—")} → ${escapeHtml(tk.endDate || "—")}</td>
-        <td>${tk.active ? "✅" : "⏸️"}</td>
+        <td style="text-align:center;">${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-tk-chk" data-id="${tk.id}" ${tk.active ? "checked" : ""} title="👁️" />` : (tk.active ? "✅" : "⏸️")}</td>
         <td style="white-space:nowrap;">
           <button type="button" class="btn ${tk.important ? "btn-danger" : "btn-outline"} btn-sm adm-imp-tk" data-id="${tk.id}" title="${escapeHtml(tkImp.toggleTitle)}">🚨</button>
           <button type="button" class="btn btn-outline btn-sm adm-edit-tk" data-id="${tk.id}">${escapeHtml(tMain("btnEdit"))}</button>
@@ -2546,6 +2635,12 @@
       editingTickerId = b.dataset.id;
       renderAdmTicker();
       box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }));
+
+    box.querySelectorAll(".adm-vis-tk-chk").forEach(chk => chk.addEventListener("change", () => {
+      if (!isSuperAdmin()) return;
+      const item = STORE.ticker.find(t => t.id === chk.dataset.id);
+      if (item) { item.active = chk.checked; saveStore(); renderAdmTicker(); renderAdmDisplay(); }
     }));
 
     box.querySelectorAll(".adm-toggle-tk").forEach(b => b.addEventListener("click", () => {
@@ -2816,15 +2911,18 @@
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-          <span>${escapeHtml(pickLang(p.caption, lang))}</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;">
+            ${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-ph-chk" data-id="${p.id}" ${p.visible !== false ? "checked" : ""} title="👁️" />` : ""}
+            <span>${escapeHtml(pickLang(p.caption, lang))}</span>
+          </span>
           <button type="button" class="btn btn-danger btn-sm adm-del-photo" data-id="${p.id}">&times;</button>
         </div>
       </div>
     `).join("");
 
     const videoRows = (STORE.gallery.videos || []).map(v => `
-      <tr>
-        <td style="white-space:normal;">${escapeHtml(pickLang(v.title, lang))}</td>
+      <tr style="${v.visible === false ? "opacity:0.55;" : ""}">
+        <td style="white-space:normal;">${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-vid-chk" data-id="${v.id}" ${v.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}${escapeHtml(pickLang(v.title, lang))}</td>
         <td>${escapeHtml(v.category)}</td>
         <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(v.url)}</td>
         <td><button type="button" class="btn btn-danger btn-sm adm-del-video" data-id="${v.id}">${escapeHtml(tMain("btnDelete"))}</button></td>
@@ -2923,6 +3021,17 @@
       renderAdmGallery();
       if (vidWarn) alert(vidWarn);
     });
+
+    box.querySelectorAll(".adm-vis-ph-chk").forEach(chk => chk.addEventListener("change", () => {
+      if (!isSuperAdmin()) return;
+      const it = (STORE.gallery.photos || []).find(p => p.id === chk.dataset.id);
+      if (it) { it.visible = chk.checked; saveStore(); renderAdmDisplay(); }
+    }));
+    box.querySelectorAll(".adm-vis-vid-chk").forEach(chk => chk.addEventListener("change", () => {
+      if (!isSuperAdmin()) return;
+      const it = (STORE.gallery.videos || []).find(v => v.id === chk.dataset.id);
+      if (it) { it.visible = chk.checked; saveStore(); renderAdmDisplay(); }
+    }));
 
     box.querySelectorAll(".adm-del-photo").forEach(b => b.addEventListener("click", () => {
       STORE.gallery.photos = STORE.gallery.photos.filter(p => p.id !== b.dataset.id);
@@ -3488,7 +3597,7 @@
     if (!box) return;
     const lang = getLang();
     const isAr = lang === "ar";
-    STORE.visibility = { ...buildDefaultVisibility(), ...(STORE.visibility || {}) };
+    STORE.visibility = mergeVisibility(STORE.visibility);
     STORE.communitySection = STORE.communitySection || buildDefaultCommunitySection();
     STORE.staticPages = STORE.staticPages || { about: {}, mosque: {} };
     const vis = STORE.visibility;
@@ -3597,6 +3706,9 @@
       ["images/icon-bylaws.png", L.icBylaws],
       ["images/icon-gallery.png", L.icGallery],
       ["images/icon-vipps.png", L.icVipps],
+      ["images/icon-harstad-guide.png", "Harstad & Halal"],
+      ["images/icon-janazah.png", "Janazah"],
+      ["images/icon-zakat.png", "Zakat & Fitr"],
       ["images/icon-contact.png", L.icContact]
     ];
 
@@ -3674,8 +3786,8 @@
     }
 
     box.innerHTML = `
-      <!-- 1. Section Visibility Toggles -->
-      <div style="border:1.5px solid #cbd7e6;border-radius:12px;padding:14px;background:#f7fbff;margin-bottom:18px;">
+      <!-- 1. Section Visibility Toggles (Super-Admin "admin" ONLY) -->
+      ${isSuperAdmin() ? `<div style="border:1.5px solid #cbd7e6;border-radius:12px;padding:14px;background:#f7fbff;margin-bottom:18px;">
         <h4 style="margin:0 0 10px;color:var(--andalus-deep);">👁️ ${escapeHtml(L.visHead)}</h4>
         <div class="form-grid-2" style="gap:8px;margin-bottom:12px;">
           <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.88rem;cursor:pointer;"><input type="checkbox" id="vis-ticker" ${vis.ticker !== false ? "checked" : ""} /><span>${escapeHtml(L.visTicker)}</span></label>
@@ -3686,7 +3798,7 @@
           <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.88rem;cursor:pointer;"><input type="checkbox" id="vis-news" ${vis.news !== false ? "checked" : ""} /><span>${escapeHtml(L.visNews)}</span></label>
         </div>
         <button type="button" class="btn btn-primary btn-sm" id="adm-save-vis">${escapeHtml(L.saveVis)}</button>
-      </div>
+      </div>` : ""}
 
       <!-- 2. Community Overview Heading & 3 Editable Cards -->
       <h4 style="margin:0 0 10px;color:var(--andalus-deep);">🏛️ ${escapeHtml(L.commHead)}</h4>
@@ -3715,16 +3827,19 @@
       <button type="button" class="btn btn-primary" id="adm-save-pages">${escapeHtml(L.savePages)}</button>
     `;
 
-    document.getElementById("adm-save-vis").addEventListener("click", () => {
-      STORE.visibility = {
+    const saveVisBtn = document.getElementById("adm-save-vis");
+    if (saveVisBtn) saveVisBtn.addEventListener("click", () => {
+      if (!isSuperAdmin()) return;
+      STORE.visibility = mergeVisibility(STORE.visibility, {
         ticker: document.getElementById("vis-ticker").checked,
         currency: document.getElementById("vis-currency").checked,
         wisdom: document.getElementById("vis-wisdom").checked,
         quickIcons: document.getElementById("vis-icons").checked,
         pillars: document.getElementById("vis-pillars").checked,
         news: document.getElementById("vis-news").checked
-      };
+      });
       saveStore();
+      renderAdmDisplay();
       const st = document.getElementById("adm-comm-status");
       if (st) { st.style.display = "block"; st.textContent = tAdm("savedOk"); }
     });
@@ -3883,7 +3998,7 @@
         <tr>
           <td style="white-space:normal;min-width:170px;"><strong>${escapeHtml(pickLang(c.title, lang))}</strong></td>
           <td dir="ltr" style="white-space:nowrap;">${Number(c.raisedNok || 0).toLocaleString()} / ${Number(c.targetNok || 0).toLocaleString()} NOK (${pct}%)</td>
-          <td>${c.active !== false ? "✅" : "⏸️"}</td>
+          <td style="text-align:center;">${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-camp-chk" data-id="${c.id}" ${c.active !== false ? "checked" : ""} title="👁️" />` : (c.active !== false ? "✅" : "⏸️")}</td>
           <td style="white-space:nowrap;">
             <button type="button" class="btn btn-outline btn-sm adm-edit-camp" data-id="${c.id}">${escapeHtml(tMain("btnEdit"))}</button>
             <button type="button" class="btn btn-outline btn-sm adm-tog-camp" data-id="${c.id}">${c.active !== false ? "⏸️" : "▶️"}</button>
@@ -3893,8 +4008,8 @@
     }).join("");
 
     const halalRows = halalList.map(h => `
-      <tr>
-        <td style="white-space:normal;min-width:160px;"><strong>${escapeHtml(h.name)}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(h.address || "")}</small></td>
+      <tr style="${h.visible === false ? "opacity:0.55;" : ""}">
+        <td style="white-space:normal;min-width:160px;">${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-hl-chk" data-id="${h.id}" ${h.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}<strong>${escapeHtml(h.name)}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(h.address || "")}</small></td>
         <td>${escapeHtml(h.type === "restaurant" ? CTA.hTypeRes : (h.type === "other" ? CTA.hTypeOth : CTA.hTypeGro))}</td>
         <td style="white-space:nowrap;">
           <button type="button" class="btn btn-outline btn-sm adm-edit-halal" data-id="${h.id}">${escapeHtml(tMain("btnEdit"))}</button>
@@ -3904,8 +4019,8 @@
     `).join("");
 
     const boardRows = (STORE.board || []).map(b => `
-      <tr>
-        <td><strong>${escapeHtml(pickLang(b.name, lang))}</strong></td>
+      <tr style="${b.visible === false ? "opacity:0.55;" : ""}">
+        <td>${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-bd-chk" data-id="${b.id}" ${b.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}<strong>${escapeHtml(pickLang(b.name, lang))}</strong></td>
         <td>${escapeHtml(pickLang(b.roleBadge, lang))}</td>
         <td>${escapeHtml(b.email)}</td>
         <td>
@@ -4206,6 +4321,22 @@
     box.querySelectorAll(".adm-edit-camp").forEach(b => b.addEventListener("click", () => {
       editingCampaignId = b.dataset.id; renderAdmSettings();
     }));
+    box.querySelectorAll(".adm-vis-camp-chk").forEach(chk => chk.addEventListener("change", () => {
+      if (!isSuperAdmin()) return;
+      const c = (STORE.settings.donationCampaigns || []).find(x => x.id === chk.dataset.id);
+      if (c) { c.active = chk.checked; saveStore(); renderAdmSettings(); renderAdmDisplay(); }
+    }));
+    box.querySelectorAll(".adm-vis-hl-chk").forEach(chk => chk.addEventListener("change", () => {
+      if (!isSuperAdmin()) return;
+      const h = (STORE.settings.halalPlaces || []).find(x => x.id === chk.dataset.id);
+      if (h) { h.visible = chk.checked; saveStore(); renderAdmDisplay(); }
+    }));
+    box.querySelectorAll(".adm-vis-bd-chk").forEach(chk => chk.addEventListener("change", () => {
+      if (!isSuperAdmin()) return;
+      const b = (STORE.board || []).find(x => x.id === chk.dataset.id);
+      if (b) { b.visible = chk.checked; saveStore(); renderAdmDisplay(); }
+    }));
+
     box.querySelectorAll(".adm-tog-camp").forEach(b => b.addEventListener("click", () => {
       const c = (STORE.settings.donationCampaigns || []).find(x => x.id === b.dataset.id);
       if (c) { c.active = c.active === false ? true : false; saveStore(); renderAdmSettings(); }
@@ -4448,8 +4579,10 @@
       saveBtn: editG ? G.saveEdit : G.saveNew
     };
 
+    const superGrVis = isSuperAdmin();
     const rows = STORE.greetings.slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).map(g => `
-      <tr>
+      <tr style="${g.visible === false ? "opacity:0.55;background:#f8fafc;" : ""}">
+        ${superGrVis ? `<td style="text-align:center;"><input type="checkbox" class="adm-vis-chk adm-vis-gr-chk" data-id="${g.id}" ${g.visible !== false ? "checked" : ""} title="👁️" /></td>` : ""}
         <td><img src="${g.image || ""}" style="width:68px;height:44px;object-fit:cover;border-radius:6px;" /></td>
         <td>${g.type === "condolence" ? "🕊️" : "🎉"}</td>
         <td style="white-space:normal;min-width:190px;"><strong>${escapeHtml(pickLang(g.title, lang))}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(pickLang(g.message, lang))}</small></td>
@@ -4510,7 +4643,7 @@
       <h4 style="margin:18px 0 10px;color:var(--andalus-deep);">${escapeHtml(L.listHead)} (${STORE.greetings.length})</h4>
       <div class="table-responsive">
         <table class="data-table">
-          <thead><tr><th>${escapeHtml(L.colImg)}</th><th>${escapeHtml(L.typeLbl)}</th><th>${escapeHtml(L.titleLbl)}</th><th>${escapeHtml(L.dateLbl)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+          <thead><tr>${superGrVis ? "<th>👁️</th>" : ""}<th>${escapeHtml(L.colImg)}</th><th>${escapeHtml(L.typeLbl)}</th><th>${escapeHtml(L.titleLbl)}</th><th>${escapeHtml(L.dateLbl)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
@@ -4612,6 +4745,18 @@
       }
     });
 
+    box.querySelectorAll(".adm-vis-gr-chk").forEach(chk => chk.addEventListener("change", () => {
+      if (!isSuperAdmin()) return;
+      const it = (STORE.greetings || []).find(g => g.id === chk.dataset.id);
+      if (it) {
+        it.visible = chk.checked;
+        saveStore();
+        const tr = chk.closest("tr");
+        if (tr) { tr.style.opacity = chk.checked ? "" : "0.55"; tr.style.background = chk.checked ? "" : "#f8fafc"; }
+        renderAdmDisplay();
+      }
+    }));
+
     box.querySelectorAll(".adm-edit-gr").forEach(b => b.addEventListener("click", () => {
       editingGreetingId = b.dataset.id;
       draftGreetingImg = "";
@@ -4631,6 +4776,533 @@
       saveStore();
       renderAdmGreetings();
     }));
+  }
+
+  // ---- TAB: SUPER-ADMIN GLOBAL & GRANULAR DISPLAY CONTROL CENTER ("admin" ONLY) ----
+  let _openDisplayGroups = new Set(["sections", "services"]);
+
+  function renderAdmDisplay() {
+    const box = document.getElementById("adm-display");
+    if (!box) return;
+    if (!isSuperAdmin()) {
+      box.innerHTML = "";
+      return;
+    }
+
+    const lang = getLang();
+    STORE.visibility = mergeVisibility(STORE.visibility);
+    const vis = STORE.visibility;
+
+    const D_I18N = {
+      nb: {
+        head: "👁️ Full kontroll over visning & innhold på nettstedet (kun admin)",
+        intro: "Kryss av for det som skal vises på nettstedet, og fjern avkryssingen for å skjule det umiddelbart. Gjelder både hele seksjoner og hvert enkelt element (nyheter, nyhetsstripe, bønnetider, helligdager, ikoner, galleri m.m.).",
+        btnResetAll: "🔄 Vis alt (tilbakestill standard)",
+        btnAll: "☑️ Vis alle",
+        btnNone: "☐ Skjul alle",
+        gSections: "1. Hovedseksjoner på nettstedet (samlet)",
+        gServices: "2. Hurtigikoner & tjenester (forside, meny & bunntekst)",
+        gPrayer: "3. Bønnetider – kort, elementer & hver enkelt bønn",
+        gHolidays: "4. Helligdager, skoleruta & islamske høytider (samlet & detaljert)",
+        gNews: "5. Nyheter & aktiviteter (hvert enkelt innlegg)",
+        gTickerDhikr: "6. Nyhetsstripe & dhikr/påminnelser (detaljert)",
+        gGreetingsPillars: "7. Hilsener/kondolanser & fellesskapskort (detaljert)",
+        gTools: "8. Donasjonskampanjer, Harstad-guide & halal-steder",
+        gGalleryBoard: "9. Bilde-/videogalleri & styremedlemmer",
+        secTicker: "📢 Nyhetsstripe", secCurrency: "💱 Valutakurser (NOK/USD/EUR)",
+        secPrayerCard: "🕌 Bønnetidskort (hele kortet)", secCarousel: "🖼️ Hovedkarusell (bilder)",
+        secWisdom: "✨ Påminnelse- & dhikr-boks", secIcons: "⚡ Hurtigikoner (hele raden)",
+        secPillars: "🏛️ Fellesskap & kjerneaktiviteter", secNews: "📰 Siste nyheter & aktiviteter (hele seksjonen)",
+        secGreetings: "💐 Hilsener & kondolanser (hele seksjonen)",
+        prClock: "🕒 Digital klokke (Harstad)", prHolBar: "🗓️ Helligdagsstripe i bønnekortet",
+        prWeather: "⛅ Vær, soloppgang & solnedgang", prMonthly: "📅 Knapp for Månedsplan (utskrift)",
+        prIqamah: "⏱️ Iqamah-tider (+min)",
+        holCatNo: "🇳🇴 Alle offentlige helligdager (Norge)", holCatSch: "🏫 Hele skoleruta & skoleferier", holCatIsl: "🌙 Alle islamske høytider & merkedager",
+        holItemsSub: "Enkeltdager (fjern hake for å skjule en spesifikk dag):",
+        builtinDhikr: "✨ Vis de 30 innebygde påminnelsene",
+        campGlobal: "🎯 Vis donasjonskampanjer i «Støtt oss»",
+        hgTabsSub: "Faner i Harstad-guiden:",
+        hgTabServ: "🏛️ Offentlige tjenester", hgTabKids: "🎿 Barn & BUA", hgTabHalal: "🥩 Halal & matbutikker", hgTabTrans: "🚌 Transport & vinter",
+        photosSub: "Bildealbum:", videosSub: "Videogalleri:", boardSub: "Styremedlemmer:",
+        sv: { membership: "Medlemskap (BankID)", donate: "Støtt oss (Vipps)", bylaws: "Vedtekter", mosque: "Vår moské", gallery: "Galleri", quranReader: "Den hellige Koranen", quranSchool: "Koranskolen", board: "Styret", about: "Om senteret", harstadGuide: "Guide til Harstad & Halal", janazah: "Gravferd & Janazah", zakat: "Zakat- & Fitr-kalkulator", contact: "Kontakt & Hjelp" },
+        resetConfirm: "Vil du vise alle seksjoner, elementer, bønnetider og helligdager igjen?"
+      },
+      en: {
+        head: "👁️ Full Website Display & Visibility Control (Super Admin Only)",
+        intro: "Check any section or individual item to display it on the website, or uncheck to hide it immediately. Works globally and granularly across News, Ticker, Prayer Times, Holidays, Quick Icons, Gallery, and more.",
+        btnResetAll: "🔄 Show Everything (Reset Defaults)",
+        btnAll: "☑️ Show All",
+        btnNone: "☐ Hide All",
+        gSections: "1. Main Website Sections (Global)",
+        gServices: "2. Quick Icons & Services (Homepage, Menu & Footer)",
+        gPrayer: "3. Prayer Times Card – Elements & Individual Prayers",
+        gHolidays: "4. Public Holidays, School Calendar & Eids (Global & Granular)",
+        gNews: "5. News & Activities (Individual Posts)",
+        gTickerDhikr: "6. News Ticker & Dhikr / Reminders (Granular)",
+        gGreetingsPillars: "7. Social Occasions & Community Cards (Granular)",
+        gTools: "8. Donation Campaigns, Harstad Guide Tabs & Halal Places",
+        gGalleryBoard: "9. Photo/Video Gallery & Board Members",
+        secTicker: "📢 News Ticker", secCurrency: "💱 Currency Exchange Strip",
+        secPrayerCard: "🕌 Prayer Times Card (Entire Card)", secCarousel: "🖼️ Main Hero Carousel",
+        secWisdom: "✨ Daily Reminder & Dhikr Box", secIcons: "⚡ Quick Icons Bar (Entire Row)",
+        secPillars: "🏛️ Community Overview Section", secNews: "📰 Latest News & Activities (Entire Section)",
+        secGreetings: "💐 Greetings & Condolences (Entire Section)",
+        prClock: "🕒 Live Digital Clock", prHolBar: "🗓️ Holiday Indicator inside Prayer Card",
+        prWeather: "⛅ Weather, Sunrise & Sunset", prMonthly: "📅 Monthly Plan Print Button",
+        prIqamah: "⏱️ Iqamah Offset Times (+min)",
+        holCatNo: "🇳🇴 All Norwegian Public Holidays", holCatSch: "🏫 All School Calendar Dates", holCatIsl: "🌙 All Islamic Eids & Occasions",
+        holItemsSub: "Individual Dates (uncheck to hide a specific date):",
+        builtinDhikr: "✨ Show 30 Built-in Reminders",
+        campGlobal: "🎯 Show Fundraising Campaigns in Donate Modal",
+        hgTabsSub: "Harstad Guide Tabs:",
+        hgTabServ: "🏛️ Public Services", hgTabKids: "🎿 Kids & BUA", hgTabHalal: "🥩 Halal & Groceries", hgTabTrans: "🚌 Transport & Winter",
+        photosSub: "Photo Album:", videosSub: "Video Gallery:", boardSub: "Board Members:",
+        sv: { membership: "Membership (BankID)", donate: "Donate (Vipps)", bylaws: "Bylaws", mosque: "Our Mosque", gallery: "Gallery", quranReader: "The Holy Quran", quranSchool: "Quran School", board: "Board", about: "About Center", harstadGuide: "Harstad & Halal Guide", janazah: "Janazah & Burial", zakat: "Zakat & Fitr Calculator", contact: "Contact & Help" },
+        resetConfirm: "Restore visibility for all sections, posts, prayers, and holidays?"
+      },
+      ar: {
+        head: "👁️ التحكم الشامل بما يظهر على الموقع إجمالاً وتفصيلاً (حصرياً لـ admin)",
+        intro: "حدّد المربع بجانب أي قسم أو عنصر ليظهر فوراً في الموقع، أو أزل التحديد لإخفائه دون حذفه. يشمل التحكم الكامل بالأقسام العامة وكل خبر ونشاط، وشريط الأخبار، ومواقيت الصلاة، والعطلات الرسمية والمدرسية والأعياد، والأيقونات السريعة، والمعرض، ومجلس الإدارة.",
+        btnResetAll: "🔄 إظهار الكل (إعادة الضبط الافتراضي)",
+        btnAll: "☑️ إظهار الكل",
+        btnNone: "☐ إخفاء الكل",
+        gSections: "1. الأقسام الرئيسية للموقع (بشكل إجمالي)",
+        gServices: "2. الأيقونات السريعة والخدمات (الرئيسية والقائمة المنسدلة والتذييل)",
+        gPrayer: "3. مواقيت الصلاة (البطاقة وعناصرها وكل صلاة بالتفصيل)",
+        gHolidays: "4. جدول العطلات والإجازات (إجمالي بالتصنيف وتفصيلي لكل عطلة)",
+        gNews: "5. الأخبار والأنشطة بالتفصيل (تحديد كل خبر أو نشاط)",
+        gTickerDhikr: "6. شريط الأخبار المتحرك والأذكار بالتفصيل",
+        gGreetingsPillars: "7. المناسبات الاجتماعية (التهاني والتعازي) وبطاقات المجتمع",
+        gTools: "8. حملات التبرع وتبويبات دليل هارستاد والمحلات الحلال",
+        gGalleryBoard: "9. معرض الصور والفيديو وأعضاء مجلس الإدارة",
+        secTicker: "📢 شريط الأخبار المتحرك", secCurrency: "💱 شريط أسعار الصرف (NOK/USD/EUR)",
+        secPrayerCard: "🕌 بطاقة مواقيت الصلاة بالكامل", secCarousel: "🖼️ المعرض الرئيسي المتحرك للصور",
+        secWisdom: "✨ مربع الأذكار والتذكيرات العشوائية", secIcons: "⚡ شريط الأيقونات السريعة بالكامل",
+        secPillars: "🏛️ قسم «نبذة عن المجتمع وبرامجنا»", secNews: "📰 قسم «الأخبار والأنشطة» بالكامل",
+        secGreetings: "💐 قسم «مناسبات اجتماعية» بالكامل",
+        prClock: "🕒 الساعة الرقمية الحية", prHolBar: "🗓️ شريط العطلات داخل بطاقة الصلاة",
+        prWeather: "⛅ الطقس والشروق والغروب", prMonthly: "📅 زر «الخطة الشهرية للطباعة»",
+        prIqamah: "⏱️ أوقات الإقامة (+دقيقة)",
+        holCatNo: "🇳🇴 جميع العطلات الرسمية في النرويج", holCatSch: "🏫 جميع تواريخ الدراسة والعطل المدرسية", holCatIsl: "🌙 جميع الأعياد والمناسبات الإسلامية",
+        holItemsSub: "التحكم التفصيلي بكل عطلة ومناسبة (أزل التحديد لإخفائها):",
+        builtinDhikr: "✨ عرض الأذكار والتذكيرات الـ 30 الجاهزة",
+        campGlobal: "🎯 عرض حملات التبرع بشريط التقدّم في نافذة التبرع",
+        hgTabsSub: "تبويبات دليل هارستاد:",
+        hgTabServ: "🏛️ الخدمات الأساسية", hgTabKids: "🎿 الأطفال و BUA", hgTabHalal: "🥩 المحلات الحلال", hgTabTrans: "🚌 المواصلات والشتاء",
+        photosSub: "ألبوم الصور:", videosSub: "معرض الفيديو:", boardSub: "أعضاء مجلس الإدارة:",
+        sv: { membership: "العضوية (BankID)", donate: "ادعمنا (Vipps)", bylaws: "النظام الأساسي", mosque: "مسجدنا والقبلة", gallery: "المعرض", quranReader: "القرآن الكريم", quranSchool: "مدرسة القرآن", board: "مجلس الإدارة", about: "عن المركز", harstadGuide: "دليل هارستاد والحلال", janazah: "دليل الجنائز والدفن", zakat: "حاسبة الزكاة والفطر", contact: "اتصل بنا وطلب المساعدة" },
+        resetConfirm: "هل تريد إعادة إظهار جميع الأقسام والعناصر ومواقيت الصلاة والعطل على الموقع؟"
+      },
+      ur: {
+        head: "👁️ ویب سائٹ کے ڈسپلے اور ظہور کا مکمل کنٹرول (صرف admin)",
+        intro: "ویب سائٹ پر دکھانے کے لیے کسی بھی سیکشن یا آئٹم پر نشان لگائیں، یا فوراً چھپانے کے لیے نشان ہٹائیں۔",
+        btnResetAll: "🔄 سب دکھائیں (ڈیفالٹ بحال کریں)",
+        btnAll: "☑️ سب دکھائیں", btnNone: "☐ سب چھپائیں",
+        gSections: "1. ویب سائٹ کے مرکزی سیکشنز", gServices: "2. فوری آئیکونز اور خدمات",
+        gPrayer: "3. نماز کے اوقات (کارڈ اور ہر نماز)", gHolidays: "4. تعطیلات، اسکول کیلنڈر اور عیدیں",
+        gNews: "5. خبریں اور سرگرمیاں (انفرادی)", gTickerDhikr: "6. نیوز ٹکر اور اذکار",
+        gGreetingsPillars: "7. مبارکباد/تعزیت اور کمیونٹی کارڈز", gTools: "8. عطیات مہمات، ہارسٹاڈ گائیڈ اور حلال",
+        gGalleryBoard: "9. گیلری اور بورڈ ارکان",
+        secTicker: "📢 نیوز ٹکر", secCurrency: "💱 کرنسی ریٹس", secPrayerCard: "🕌 نماز کارڈ",
+        secCarousel: "🖼️ مین سلائیڈر", secWisdom: "✨ روزانہ اذکار", secIcons: "⚡ فوری آئیکونز",
+        secPillars: "🏛️ کمیونٹی سیکشن", secNews: "📰 خبریں اور سرگرمیاں", secGreetings: "💐 مبارکباد اور تعزیت",
+        prClock: "🕒 ڈیجیٹل گھڑی", prHolBar: "🗓️ تعطیلات بار", prWeather: "⛅ موسم اور طلوع/غروب",
+        prMonthly: "📅 ماہانہ شیڈول بٹن", prIqamah: "⏱️ اقامت کے اوقات",
+        holCatNo: "🇳🇴 تمام سرکاری تعطیلات", holCatSch: "🏫 تمام اسکول تعطیلات", holCatIsl: "🌙 تمام اسلامی عیدیں",
+        holItemsSub: "انفرادی تعطیلات:", builtinDhikr: "✨ 30 پہلے سے موجود اذکار دکھائیں",
+        campGlobal: "🎯 عطیات مہمات دکھائیں", hgTabsSub: "ہارسٹاڈ گائیڈ ٹیبز:",
+        hgTabServ: "🏛️ خدمات", hgTabKids: "🎿 بچے اور BUA", hgTabHalal: "🥩 حلال", hgTabTrans: "🚌 ٹرانسپورٹ",
+        photosSub: "تصاویر:", videosSub: "ویڈیوز:", boardSub: "بورڈ ارکان:",
+        sv: { membership: "رکنیت", donate: "عطیات", bylaws: "آئین", mosque: "مسجد", gallery: "گیلری", quranReader: "قرآنِ کریم", quranSchool: "قرآن اسکول", board: "بورڈ", about: "مرکز", harstadGuide: "ہارسٹاڈ گائیڈ", janazah: "جنازہ گائیڈ", zakat: "زکوٰۃ کیلکولیٹر", contact: "رابطہ" },
+        resetConfirm: "کیا آپ تمام سیکشنز اور آئٹمز کو دوبارہ ظاہر کرنا چاہتے ہیں؟"
+      },
+      so: {
+        head: "👁️ Maamulka Muuqashada Bogga oo Dhan (admin keliya)",
+        intro: "Calaamadee qaybta ama shayga aad rabto inuu ka muuqdo bogga, ama ka saar calaamadda si aad u qariso isla markiiba.",
+        btnResetAll: "🔄 Muuji Dhammaan",
+        btnAll: "☑️ Muuji dhammaan", btnNone: "☐ Qari dhammaan",
+        gSections: "1. Qaybaha Guud ee Bogga", gServices: "2. Astaamaha & Adeegyada",
+        gPrayer: "3. Waqtiyada Salaadda", gHolidays: "4. Fasaxyada, Dugsiga & Ciidaha",
+        gNews: "5. Wararka & Hawlaha (mid mid)", gTickerDhikr: "6. Xariijinta Wararka & Dikriga",
+        gGreetingsPillars: "7. Hambalyo/Tacsi & Kaararka Bulshada", gTools: "8. Ololaha Tabaruca & Hagaha Harstad",
+        gGalleryBoard: "9. Sawirrada, Muuqaallada & Guddiga",
+        secTicker: "📢 Xariijinta Wararka", secCurrency: "💱 Sarifka Lacagaha", secPrayerCard: "🕌 Kaarka Salaadda",
+        secCarousel: "🖼️ Bandhigga Sawirrada", secWisdom: "✨ Sanduuqa Dikriga", secIcons: "⚡ Astaamaha Degdegga",
+        secPillars: "🏛️ Qaybta Bulshada", secNews: "📰 Wararka & Hawlaha", secGreetings: "💐 Hambalyo & Tacsi",
+        prClock: "🕒 Saacadda", prHolBar: "🗓️ Xariijinta Fasaxyada", prWeather: "⛅ Cimilada & Qorraxda",
+        prMonthly: "📅 Qorshaha Bisha", prIqamah: "⏱️ Iqaamada",
+        holCatNo: "🇳🇴 Fasaxyada Norway", holCatSch: "🏫 Jadwalka Dugsiga", holCatIsl: "🌙 Ciidaha Islaamka",
+        holItemsSub: "Maalmaha gaarka ah:", builtinDhikr: "✨ Muuji 30-ka xusuusin",
+        campGlobal: "🎯 Muuji Ololayaasha Tabaruca", hgTabsSub: "Qaybaha Hagaha Harstad:",
+        hgTabServ: "🏛️ Adeegyada", hgTabKids: "🎿 Carruurta & BUA", hgTabHalal: "🥩 Xalaal", hgTabTrans: "🚌 Gaadiidka",
+        photosSub: "Sawirro:", videosSub: "Muuqaallo:", boardSub: "Guddiga:",
+        sv: { membership: "Xubinnimo", donate: "Tabaruc", bylaws: "Xeerar", mosque: "Masjidka", gallery: "Sawirro", quranReader: "Quraanka", quranSchool: "Dugsiga Quraanka", board: "Guddiga", about: "Xarunta", harstadGuide: "Hagaha Harstad", janazah: "Janaasada", zakat: "Zakada", contact: "Xiriir" },
+        resetConfirm: "Ma rabtaa inaad dib u muujiso dhammaan qaybaha bogga?"
+      },
+      tr: {
+        head: "👁️ Site Görünürlük ve İçerik Kontrol Merkezi (Yalnızca admin)",
+        intro: "Sitede görünmesini istediğiniz bölüm veya tekil öğeleri işaretleyin; işareti kaldırdığınızda anında gizlenir.",
+        btnResetAll: "🔄 Tümünü Göster (Varsayılan)",
+        btnAll: "☑️ Tümünü Göster", btnNone: "☐ Tümünü Gizle",
+        gSections: "1. Ana Sayfa Bölümleri (Genel)", gServices: "2. Hızlı Simgeler & Hizmetler",
+        gPrayer: "3. Namaz Vakitleri Kartı & Tekil Vakitler", gHolidays: "4. Resmi Tatiller, Okul Takvimi & Bayramlar",
+        gNews: "5. Haberler & Etkinlikler (Tekil Kontrol)", gTickerDhikr: "6. Haber Bandı & Zikir/Hatırlatmalar",
+        gGreetingsPillars: "7. Tebrik/Taziye & Topluluk Kartları", gTools: "8. Bağış Kampanyaları, Harstad Rehberi & Helal",
+        gGalleryBoard: "9. Fotoğraf/Video Galerisi & Yönetim Kurulu",
+        secTicker: "📢 Haber Bandı", secCurrency: "💱 Döviz Kurları", secPrayerCard: "🕌 Namaz Vakitleri Kartı",
+        secCarousel: "🖼️ Ana Slayt", secWisdom: "✨ Günlük Zikir Kutusu", secIcons: "⚡ Hızlı Erişim Simgeleri",
+        secPillars: "🏛️ Topluluk Bölümü", secNews: "📰 Haberler & Etkinlikler", secGreetings: "💐 Tebrikler & Taziye",
+        prClock: "🕒 Dijital Saat", prHolBar: "🗓️ Tatil Bildirim Şeridi", prWeather: "⛅ Hava Durumu & Güneş",
+        prMonthly: "📅 Aylık İmsakiye Düğmesi", prIqamah: "⏱️ Kamet Süreleri",
+        holCatNo: "🇳🇴 Norveç Resmi Tatilleri", holCatSch: "🏫 Okul Takvimi", holCatIsl: "🌙 Dini Bayramlar",
+        holItemsSub: "Tekil Tatil ve Özel Günler:", builtinDhikr: "✨ 30 Hazır Hatırlatmayı Göster",
+        campGlobal: "🎯 Bağış Kampanyalarını Göster", hgTabsSub: "Harstad Rehberi Sekmeleri:",
+        hgTabServ: "🏛️ Kamu Hizmetleri", hgTabKids: "🎿 Çocuklar & BUA", hgTabHalal: "🥩 Helal", hgTabTrans: "🚌 Ulaşım & Kış",
+        photosSub: "Fotoğraflar:", videosSub: "Videolar:", boardSub: "Yönetim Kurulu:",
+        sv: { membership: "Üyelik", donate: "Bağış", bylaws: "Tüzük", mosque: "Camimiz", gallery: "Galeri", quranReader: "Kur'an-ı Kerim", quranSchool: "Kur'an Okulu", board: "Yönetim", about: "Hakkımızda", harstadGuide: "Harstad & Helal", janazah: "Cenaze Rehberi", zakat: "Zekât & Fitre", contact: "İletişim" },
+        resetConfirm: "Tüm bölüm, haber, namaz vakti ve tatilleri tekrar görünür yapmak istiyor musunuz?"
+      },
+      ku: {
+        head: "👁️ Kontrola Tevahî ya Xuyabûna Malperê (Tenê admin)",
+        intro: "Her beş an hêmanê ku tu dixwazî li ser malperê xuya bibe nîşan bike, an nîşanê rake da ku yekser were veşartin.",
+        btnResetAll: "🔄 Hemûyan Nîşan Bide",
+        btnAll: "☑️ Hemûyan Nîşan Bide", btnNone: "☐ Hemûyan Veşêre",
+        gSections: "1. Beşên Sereke yên Malperê", gServices: "2. Îkonên Bilez & Xizmet",
+        gPrayer: "3. Demên Nimêjê (Kart & Her Nimêj)", gHolidays: "4. Betlane, Dibistan & Cejn",
+        gNews: "5. Nûçe & Çalakî (Yek bi Yek)", gTickerDhikr: "6. Şerîta Nûçeyan & Zikir",
+        gGreetingsPillars: "7. Pîrozbahî/Sersaxî & Kartên Civakê", gTools: "8. Kampanyayên Bexşê & Rêbera Harstad",
+        gGalleryBoard: "9. Galerî & Desteya Rêveber",
+        secTicker: "📢 Şerîta Nûçeyan", secCurrency: "💱 Nirxên Diravan", secPrayerCard: "🕌 Karta Nimêjê",
+        secCarousel: "🖼️ Wêneyên Sereke", secWisdom: "✨ Qutiya Zikirê", secIcons: "⚡ Îkonên Bilez",
+        secPillars: "🏛️ Beşa Civakê", secNews: "📰 Nûçe & Çalakî", secGreetings: "💐 Pîrozbahî & Sersaxî",
+        prClock: "🕒 Saeta Dîjîtal", prHolBar: "🗓️ Şerîta Betlaneyan", prWeather: "⛅ Hewa & Roj",
+        prMonthly: "📅 Plana Mehane", prIqamah: "⏱️ Îqame",
+        holCatNo: "🇳🇴 Betlaneyên Norwêcê", holCatSch: "🏫 Salnameya Dibistanê", holCatIsl: "🌙 Cejnên Îslamî",
+        holItemsSub: "Rojên Taybet:", builtinDhikr: "✨ 30 Bîranînên Amade Nîşan Bide",
+        campGlobal: "🎯 Kampanyayên Bexşê Nîşan Bide", hgTabsSub: "Beşên Rêbera Harstad:",
+        hgTabServ: "🏛️ Xizmet", hgTabKids: "🎿 Zarok & BUA", hgTabHalal: "🥩 Helal", hgTabTrans: "🚌 Veguhastin",
+        photosSub: "Wêne:", videosSub: "Vîdyo:", boardSub: "Desteya Rêveber:",
+        sv: { membership: "Endamtî", donate: "Bexş", bylaws: "Rêzikname", mosque: "Mizgeft", gallery: "Galerî", quranReader: "Qur'an", quranSchool: "Dibistana Quranê", board: "Deste", about: "Navend", harstadGuide: "Rêbera Harstad", janazah: "Cenaze", zakat: "Zekat & Fitr", contact: "Têkilî" },
+        resetConfirm: "Tu dixwazî hemû beş û hêmanên malperê dîsa nîşan bidî?"
+      }
+    };
+    const L = D_I18N[lang] || D_I18N.nb;
+
+    const pill = (attrs, checked, labelHtml) => `
+      <label class="vis-check-pill ${checked ? "is-on" : "is-off"}">
+        <input type="checkbox" ${attrs} ${checked ? "checked" : ""} />
+        <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;">${labelHtml}</span>
+      </label>`;
+
+    // 1. Global Sections
+    const secDefs = [
+      ["ticker", L.secTicker], ["currency", L.secCurrency], ["prayerCard", L.secPrayerCard],
+      ["heroCarousel", L.secCarousel], ["wisdom", L.secWisdom], ["quickIcons", L.secIcons],
+      ["pillars", L.secPillars], ["news", L.secNews], ["greetings", L.secGreetings]
+    ];
+    const secOn = secDefs.filter(([k]) => vis[k] !== false).length;
+
+    // 2. Quick Icons & Services
+    const svcKeys = ["membership", "donate", "bylaws", "mosque", "gallery", "quranReader", "quranSchool", "board", "about", "harstadGuide", "janazah", "zakat", "contact"];
+    const svcOn = svcKeys.filter(k => vis.services[k] !== false).length;
+
+    // 3. Prayer Elements & Individual Prayers
+    const prElDefs = [
+      ["prayerClock", L.prClock], ["prayerHolidayBar", L.prHolBar],
+      ["prayerWeather", L.prWeather], ["prayerMonthlyBtn", L.prMonthly]
+    ];
+    const prRowDefs = [
+      ["fajr", tMain("fajr")], ["dhuhr", tMain("dhuhr")], ["asr", tMain("asr")],
+      ["maghrib", tMain("maghrib")], ["isha", tMain("isha")], ["jumuah", tMain("jumuah")],
+      ["iqamah", L.prIqamah]
+    ];
+    const prOn = prElDefs.filter(([k]) => vis[k] !== false).length + prRowDefs.filter(([k]) => vis.prayers[k] !== false).length;
+    const prTotal = prElDefs.length + prRowDefs.length;
+
+    // 4. Holidays (Categories + Granular Individual Holiday Catalog)
+    const hiddenHolSet = new Set(Array.isArray(vis.holidays.hiddenKeys) ? vis.holidays.hiddenKeys : []);
+    const holCatalog = (typeof window.NKS_GET_HOLIDAY_CATALOG === "function") ? window.NKS_GET_HOLIDAY_CATALOG(lang) : [];
+    const holOnCount = holCatalog.filter(h => !hiddenHolSet.has(h.holKey)).length;
+
+    // 5. News & Activities
+    const allNews = (STORE.news || []).slice().sort((a, b) => String((b && b.date) || "").localeCompare(String((a && a.date) || "")));
+    const newsOn = allNews.filter(n => n.visible !== false).length;
+
+    // 6. Ticker & Dhikr
+    const allTk = STORE.ticker || [];
+    const allDh = STORE.customWisdom || [];
+    const tkDhOn = allTk.filter(t => t.active !== false).length + allDh.filter(d => d.active !== false).length + (vis.showBuiltinWisdom !== false ? 1 : 0);
+    const tkDhTotal = allTk.length + allDh.length + 1;
+
+    // 7. Greetings & Pillars
+    const allGr = (STORE.greetings || []).slice().sort((a, b) => String((b && b.date) || "").localeCompare(String((a && a.date) || "")));
+    const allPl = (STORE.communitySection && STORE.communitySection.pillars) || [];
+    const grPlOn = allGr.filter(g => g.visible !== false).length + allPl.filter(p => p.visible !== false).length;
+    const grPlTotal = allGr.length + allPl.length;
+
+    // 8. Campaigns, Harstad Tabs, Halal Places
+    const allCamp = (STORE.settings && STORE.settings.donationCampaigns) || [];
+    const allHalal = (STORE.settings && STORE.settings.halalPlaces) || [];
+    const hgTabDefs = [["services", L.hgTabServ], ["kids", L.hgTabKids], ["halal", L.hgTabHalal], ["transport", L.hgTabTrans]];
+    const toolsOn = allCamp.filter(c => c.active !== false).length + allHalal.filter(h => h.visible !== false).length + hgTabDefs.filter(([k]) => vis.harstadTabs[k] !== false).length;
+    const toolsTotal = allCamp.length + allHalal.length + hgTabDefs.length;
+
+    // 9. Gallery & Board
+    const allPh = (STORE.gallery && STORE.gallery.photos) || [];
+    const allVd = (STORE.gallery && STORE.gallery.videos) || [];
+    const allBd = STORE.board || [];
+    const gbOn = allPh.filter(p => p.visible !== false).length + allVd.filter(v => v.visible !== false).length + allBd.filter(b => b.visible !== false).length;
+    const gbTotal = allPh.length + allVd.length + allBd.length;
+
+    const grp = (key, title, countTxt, innerHtml) => `
+      <details class="vis-group-card" data-vis-grp="${key}" ${_openDisplayGroups.has(key) ? "open" : ""}>
+        <summary>
+          <span>${escapeHtml(title)}</span>
+          <span class="vis-count-pill">${escapeHtml(countTxt)}</span>
+        </summary>
+        ${innerHtml}
+      </details>`;
+
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(L.head)}</h4>
+        <button type="button" class="btn btn-gold btn-sm" id="adm-disp-reset-all">${escapeHtml(L.btnResetAll)}</button>
+      </div>
+      <div class="alert-box alert-info" style="font-size:0.84rem;margin-bottom:12px;">${escapeHtml(L.intro)}</div>
+
+      ${grp("sections", L.gSections, `${secOn} / ${secDefs.length}`, `
+        <div class="vis-group-actions">
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="sections" data-val="1">${escapeHtml(L.btnAll)}</button>
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="sections" data-val="0">${escapeHtml(L.btnNone)}</button>
+        </div>
+        <div class="vis-check-grid">
+          ${secDefs.map(([k, lbl]) => pill(`data-v-sec="${k}"`, vis[k] !== false, escapeHtml(lbl))).join("")}
+        </div>
+      `)}
+
+      ${grp("services", L.gServices, `${svcOn} / ${svcKeys.length}`, `
+        <div class="vis-group-actions">
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="services" data-val="1">${escapeHtml(L.btnAll)}</button>
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="services" data-val="0">${escapeHtml(L.btnNone)}</button>
+        </div>
+        <div class="vis-check-grid">
+          ${svcKeys.map(k => pill(`data-v-svc="${k}"`, vis.services[k] !== false, escapeHtml((L.sv && L.sv[k]) || k))).join("")}
+        </div>
+      `)}
+
+      ${grp("prayer", L.gPrayer, `${prOn} / ${prTotal}`, `
+        <div class="vis-group-actions">
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="prayer" data-val="1">${escapeHtml(L.btnAll)}</button>
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="prayer" data-val="0">${escapeHtml(L.btnNone)}</button>
+        </div>
+        <div class="vis-check-grid">
+          ${prElDefs.map(([k, lbl]) => pill(`data-v-sec="${k}"`, vis[k] !== false, escapeHtml(lbl))).join("")}
+          ${prRowDefs.map(([k, lbl]) => pill(`data-v-pr="${k}"`, vis.prayers[k] !== false, escapeHtml(lbl))).join("")}
+        </div>
+      `)}
+
+      ${grp("holidays", L.gHolidays, `${holOnCount} / ${holCatalog.length}`, `
+        <div class="vis-group-actions">
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="holidays" data-val="1">${escapeHtml(L.btnAll)}</button>
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="holidays" data-val="0">${escapeHtml(L.btnNone)}</button>
+        </div>
+        <div class="vis-check-grid">
+          ${pill('data-v-holcat="norway"', vis.holidays.norway !== false, escapeHtml(L.holCatNo))}
+          ${pill('data-v-holcat="school"', vis.holidays.school !== false, escapeHtml(L.holCatSch))}
+          ${pill('data-v-holcat="islamic"', vis.holidays.islamic !== false, escapeHtml(L.holCatIsl))}
+        </div>
+        ${holCatalog.length ? `
+          <div style="margin-top:12px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.holItemsSub)}</div>
+          <div class="vis-check-grid">
+            ${holCatalog.map(h => {
+              const icon = h.kind === "norway" ? "🇳🇴" : (h.kind === "school" ? "🏫" : (h.kind === "eid" ? "🕌" : "🌙"));
+              return pill(`data-v-holkey="${escapeHtml(h.holKey)}"`, !hiddenHolSet.has(h.holKey), `${icon} ${escapeHtml(h.label)}`);
+            }).join("")}
+          </div>` : ""}
+      `)}
+
+      ${grp("news", L.gNews, `${newsOn} / ${allNews.length}`, `
+        <div class="vis-group-actions">
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="news" data-val="1">${escapeHtml(L.btnAll)}</button>
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="news" data-val="0">${escapeHtml(L.btnNone)}</button>
+        </div>
+        <div class="vis-check-grid">
+          ${allNews.map(n => pill(`data-v-news="${escapeHtml(n.id)}"`, n.visible !== false, `📰 ${escapeHtml(pickLang(n.title, lang))} <small style="opacity:0.7;">(${escapeHtml(n.date || "")})</small>`)).join("")}
+        </div>
+      `)}
+
+      ${grp("tickerDhikr", L.gTickerDhikr, `${tkDhOn} / ${tkDhTotal}`, `
+        <div class="vis-group-actions">
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="tickerDhikr" data-val="1">${escapeHtml(L.btnAll)}</button>
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="tickerDhikr" data-val="0">${escapeHtml(L.btnNone)}</button>
+        </div>
+        <div class="vis-check-grid">
+          ${allTk.map(t => pill(`data-v-tk="${escapeHtml(t.id)}"`, t.active !== false, `📢 ${escapeHtml(pickLang(t.text, lang))}`)).join("")}
+          ${pill('data-v-sec="showBuiltinWisdom"', vis.showBuiltinWisdom !== false, escapeHtml(L.builtinDhikr))}
+          ${allDh.map(d => pill(`data-v-dh="${escapeHtml(d.id)}"`, d.active !== false, `✨ ${escapeHtml(d.arabic || pickLang(d.text, lang))}`)).join("")}
+        </div>
+      `)}
+
+      ${grp("greetingsPillars", L.gGreetingsPillars, `${grPlOn} / ${grPlTotal}`, `
+        <div class="vis-group-actions">
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="greetingsPillars" data-val="1">${escapeHtml(L.btnAll)}</button>
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="greetingsPillars" data-val="0">${escapeHtml(L.btnNone)}</button>
+        </div>
+        <div class="vis-check-grid">
+          ${allGr.map(g => pill(`data-v-gr="${escapeHtml(g.id)}"`, g.visible !== false, `${g.type === "condolence" ? "🕊️" : "🎉"} ${escapeHtml(pickLang(g.title, lang))}`)).join("")}
+          ${allPl.map((p, idx) => pill(`data-v-pl="${idx}"`, p.visible !== false, `🏛️ ${escapeHtml(pickLang(p.title, lang))}`)).join("")}
+        </div>
+      `)}
+
+      ${grp("tools", L.gTools, `${toolsOn} / ${toolsTotal}`, `
+        <div class="vis-group-actions">
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="tools" data-val="1">${escapeHtml(L.btnAll)}</button>
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="tools" data-val="0">${escapeHtml(L.btnNone)}</button>
+        </div>
+        <div class="vis-check-grid">
+          ${pill('data-v-sec="donationCampaigns"', vis.donationCampaigns !== false, escapeHtml(L.campGlobal))}
+          ${allCamp.map(c => pill(`data-v-camp="${escapeHtml(c.id)}"`, c.active !== false, `💛 ${escapeHtml(pickLang(c.title, lang))}`)).join("")}
+        </div>
+        <div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.hgTabsSub)}</div>
+        <div class="vis-check-grid">
+          ${hgTabDefs.map(([k, lbl]) => pill(`data-v-hgtab="${k}"`, vis.harstadTabs[k] !== false, escapeHtml(lbl))).join("")}
+          ${allHalal.map(h => pill(`data-v-hl="${escapeHtml(h.id)}"`, h.visible !== false, `🥩 ${escapeHtml(h.name)}`)).join("")}
+        </div>
+      `)}
+
+      ${grp("galleryBoard", L.gGalleryBoard, `${gbOn} / ${gbTotal}`, `
+        <div class="vis-group-actions">
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="galleryBoard" data-val="1">${escapeHtml(L.btnAll)}</button>
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="galleryBoard" data-val="0">${escapeHtml(L.btnNone)}</button>
+        </div>
+        ${allPh.length ? `<div style="margin-top:8px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.photosSub)}</div><div class="vis-check-grid">${allPh.map(p => pill(`data-v-ph="${escapeHtml(p.id)}"`, p.visible !== false, `🖼️ ${escapeHtml(pickLang(p.caption, lang))}`)).join("")}</div>` : ""}
+        ${allVd.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.videosSub)}</div><div class="vis-check-grid">${allVd.map(v => pill(`data-v-vd="${escapeHtml(v.id)}"`, v.visible !== false, `🎬 ${escapeHtml(pickLang(v.title, lang))}`)).join("")}</div>` : ""}
+        ${allBd.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.boardSub)}</div><div class="vis-check-grid">${allBd.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `👤 ${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+      `)}
+    `;
+
+    // Remember which <details> groups are open across instant live refreshes
+    box.querySelectorAll("details[data-vis-grp]").forEach(det => {
+      det.addEventListener("toggle", () => {
+        const k = det.dataset.visGrp;
+        if (det.open) _openDisplayGroups.add(k);
+        else _openDisplayGroups.delete(k);
+      });
+    });
+
+    const commitDisplay = () => {
+      saveStore();
+      renderAdmDisplay();
+    };
+
+    // Reset all visibility back to ON
+    document.getElementById("adm-disp-reset-all").addEventListener("click", () => {
+      if (!confirm(L.resetConfirm)) return;
+      STORE.visibility = buildDefaultVisibility();
+      (STORE.news || []).forEach(n => { n.visible = true; });
+      (STORE.ticker || []).forEach(t => { t.active = true; });
+      (STORE.customWisdom || []).forEach(d => { d.active = true; });
+      (STORE.greetings || []).forEach(g => { g.visible = true; });
+      ((STORE.communitySection && STORE.communitySection.pillars) || []).forEach(p => { p.visible = true; });
+      ((STORE.settings && STORE.settings.donationCampaigns) || []).forEach(c => { c.active = true; });
+      ((STORE.settings && STORE.settings.halalPlaces) || []).forEach(h => { h.visible = true; });
+      ((STORE.gallery && STORE.gallery.photos) || []).forEach(p => { p.visible = true; });
+      ((STORE.gallery && STORE.gallery.videos) || []).forEach(v => { v.visible = true; });
+      (STORE.board || []).forEach(b => { b.visible = true; });
+      saveStore();
+      renderAdminPanel();
+    });
+
+    // Bulk group show/hide buttons
+    box.querySelectorAll(".vis-bulk-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const grpKey = btn.dataset.bulk;
+        const on = btn.dataset.val === "1";
+        if (grpKey === "sections") {
+          secDefs.forEach(([k]) => { vis[k] = on; });
+        } else if (grpKey === "services") {
+          svcKeys.forEach(k => { vis.services[k] = on; });
+        } else if (grpKey === "prayer") {
+          prElDefs.forEach(([k]) => { vis[k] = on; });
+          prRowDefs.forEach(([k]) => { vis.prayers[k] = on; });
+        } else if (grpKey === "holidays") {
+          vis.holidays.norway = on;
+          vis.holidays.school = on;
+          vis.holidays.islamic = on;
+          vis.holidays.hiddenKeys = on ? [] : holCatalog.map(h => h.holKey);
+        } else if (grpKey === "news") {
+          (STORE.news || []).forEach(n => { n.visible = on; });
+        } else if (grpKey === "tickerDhikr") {
+          (STORE.ticker || []).forEach(t => { t.active = on; });
+          vis.showBuiltinWisdom = on;
+          (STORE.customWisdom || []).forEach(d => { d.active = on; });
+        } else if (grpKey === "greetingsPillars") {
+          (STORE.greetings || []).forEach(g => { g.visible = on; });
+          ((STORE.communitySection && STORE.communitySection.pillars) || []).forEach(p => { p.visible = on; });
+        } else if (grpKey === "tools") {
+          vis.donationCampaigns = on;
+          ((STORE.settings && STORE.settings.donationCampaigns) || []).forEach(c => { c.active = on; });
+          hgTabDefs.forEach(([k]) => { vis.harstadTabs[k] = on; });
+          ((STORE.settings && STORE.settings.halalPlaces) || []).forEach(h => { h.visible = on; });
+        } else if (grpKey === "galleryBoard") {
+          ((STORE.gallery && STORE.gallery.photos) || []).forEach(p => { p.visible = on; });
+          ((STORE.gallery && STORE.gallery.videos) || []).forEach(v => { v.visible = on; });
+          (STORE.board || []).forEach(b => { b.visible = on; });
+        }
+        commitDisplay();
+      });
+    });
+
+    // Individual checkboxes
+    box.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+      chk.addEventListener("change", () => {
+        const on = chk.checked;
+        if (chk.dataset.vSec) vis[chk.dataset.vSec] = on;
+        else if (chk.dataset.vSvc) vis.services[chk.dataset.vSvc] = on;
+        else if (chk.dataset.vPr) vis.prayers[chk.dataset.vPr] = on;
+        else if (chk.dataset.vHolcat) vis.holidays[chk.dataset.vHolcat] = on;
+        else if (chk.dataset.vHolkey) {
+          const hk = chk.dataset.vHolkey;
+          const set = new Set(Array.isArray(vis.holidays.hiddenKeys) ? vis.holidays.hiddenKeys : []);
+          if (on) set.delete(hk);
+          else set.add(hk);
+          vis.holidays.hiddenKeys = Array.from(set);
+        } else if (chk.dataset.vNews) {
+          const it = (STORE.news || []).find(n => n.id === chk.dataset.vNews);
+          if (it) it.visible = on;
+        } else if (chk.dataset.vTk) {
+          const it = (STORE.ticker || []).find(t => t.id === chk.dataset.vTk);
+          if (it) it.active = on;
+        } else if (chk.dataset.vDh) {
+          const it = (STORE.customWisdom || []).find(d => d.id === chk.dataset.vDh);
+          if (it) it.active = on;
+        } else if (chk.dataset.vGr) {
+          const it = (STORE.greetings || []).find(g => g.id === chk.dataset.vGr);
+          if (it) it.visible = on;
+        } else if (chk.dataset.vPl !== undefined) {
+          const pl = ((STORE.communitySection && STORE.communitySection.pillars) || [])[Number(chk.dataset.vPl)];
+          if (pl) pl.visible = on;
+        } else if (chk.dataset.vCamp) {
+          const it = ((STORE.settings && STORE.settings.donationCampaigns) || []).find(c => c.id === chk.dataset.vCamp);
+          if (it) it.active = on;
+        } else if (chk.dataset.vHgtab) {
+          vis.harstadTabs[chk.dataset.vHgtab] = on;
+        } else if (chk.dataset.vHl) {
+          const it = ((STORE.settings && STORE.settings.halalPlaces) || []).find(h => h.id === chk.dataset.vHl);
+          if (it) it.visible = on;
+        } else if (chk.dataset.vPh) {
+          const it = ((STORE.gallery && STORE.gallery.photos) || []).find(p => p.id === chk.dataset.vPh);
+          if (it) it.visible = on;
+        } else if (chk.dataset.vVd) {
+          const it = ((STORE.gallery && STORE.gallery.videos) || []).find(v => v.id === chk.dataset.vVd);
+          if (it) it.visible = on;
+        } else if (chk.dataset.vBd) {
+          const it = (STORE.board || []).find(b => b.id === chk.dataset.vBd);
+          if (it) it.visible = on;
+        }
+        commitDisplay();
+      });
+    });
   }
 
   // ---- TAB: ADMIN USERS & PERMISSIONS (Super-Admin "admin" Exclusive) ----
@@ -5051,7 +5723,7 @@
       const displayName = (document.getElementById("adm-usr-display").value || "").trim() || rawUsername;
       const password = (document.getElementById("adm-usr-pass").value || "").trim();
       const active = document.getElementById("adm-usr-active").checked;
-      const perms = Array.from(box.querySelectorAll(".adm-usr-perm:checked")).map(c => c.value).filter(k => k !== "adm-users");
+      const perms = Array.from(box.querySelectorAll(".adm-usr-perm:checked")).map(c => c.value).filter(k => k !== "adm-users" && k !== "adm-display");
 
       if (rawUsername.length < 3 || /\s/.test(rawUsername)) { showErr(L.errUserReq); return; }
       if (lowerU === "admin") { showErr(L.errReserved); return; }
@@ -5174,7 +5846,7 @@
             username: "admin",
             displayName: "admin",
             isSuperAdmin: true,
-            permissions: [...ALL_DELEGATABLE_KEYS, "adm-users"]
+            permissions: [...ALL_DELEGATABLE_KEYS, "adm-display", "adm-users"]
           }));
           clearAdminDomPanels();
           closeModalById("modal-admin-login");
@@ -5202,7 +5874,7 @@
             }
             return;
           }
-          const userPerms = Array.isArray(foundUser.permissions) ? foundUser.permissions.filter(k => k !== "adm-users") : [];
+          const userPerms = Array.isArray(foundUser.permissions) ? foundUser.permissions.filter(k => k !== "adm-users" && k !== "adm-display") : [];
           sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
           sessionStorage.setItem(ADMIN_USER_SESSION_KEY, JSON.stringify({
             username: foundUser.username,

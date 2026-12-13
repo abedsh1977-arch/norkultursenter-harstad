@@ -133,18 +133,76 @@
 
   function applySectionVisibility() {
     const vis = (S.get().visibility) || {};
+    const svcs = vis.services || {};
+
+    const showPrayer = vis.prayerCard !== false;
+    const showCar = vis.heroCarousel !== false;
+    const showWis = vis.wisdom !== false;
+    const showRightCol = showCar || showWis;
+
     const map = [
       ["section-ticker-bar", vis.ticker !== false],
       ["section-currency-bar", vis.currency !== false],
-      ["wisdom-card", vis.wisdom !== false],
-      ["section-quick-icons", vis.quickIcons !== false],
+      ["hero-carousel", showCar],
+      ["wisdom-card", showWis],
       ["section-pillars", vis.pillars !== false],
-      ["news-section", vis.news !== false]
+      ["news-section", vis.news !== false],
+      ["greetings-section", vis.greetings !== false],
+      ["prayer-holiday-bar", vis.prayerHolidayBar !== false],
+      ["btn-open-monthly-plan", vis.prayerMonthlyBtn !== false],
+      ["btn-footer-monthly-plan", vis.prayerMonthlyBtn !== false]
     ];
     map.forEach(([id, show]) => {
       const el = document.getElementById(id);
       if (el) el.style.display = show ? "" : "none";
     });
+
+    // Prayer card & internal sub-blocks
+    const pCard = document.querySelector(".prayer-card");
+    if (pCard) pCard.style.display = showPrayer ? "" : "none";
+    const clkBox = document.querySelector(".digital-clock-box");
+    if (clkBox) clkBox.style.display = vis.prayerClock !== false ? "" : "none";
+    const wxGrid = document.querySelector(".weather-sun-grid");
+    if (wxGrid) wxGrid.style.display = vis.prayerWeather !== false ? "" : "none";
+    const wxBar = document.querySelector(".weather-condition-bar");
+    if (wxBar) wxBar.style.display = vis.prayerWeather !== false ? "" : "none";
+
+    // Hero grid responsive adaptation if one side or both are hidden
+    const heroRight = document.querySelector(".hero-right-col");
+    if (heroRight) heroRight.style.display = showRightCol ? "" : "none";
+    const heroGrid = document.querySelector(".hero-grid");
+    if (heroGrid) heroGrid.classList.toggle("single-col", !showPrayer || !showRightCol);
+    const heroSec = document.querySelector(".hero-section");
+    if (heroSec) heroSec.style.display = (showPrayer || showRightCol) ? "" : "none";
+
+    // Section-linked nav elements (e.g. News link)
+    document.querySelectorAll("[data-vis-section]").forEach(el => {
+      const sk = el.getAttribute("data-vis-section");
+      el.style.display = vis[sk] !== false ? "" : "none";
+    });
+
+    // Individual services across Quick Icons, Dropdown, Top Nav & Footer
+    document.querySelectorAll("[data-vis-service]").forEach(el => {
+      const k = el.getAttribute("data-vis-service");
+      el.style.display = svcs[k] !== false ? "" : "none";
+    });
+
+    // Quick Icons Grid adaptive columns & container visibility
+    const qiSec = document.getElementById("section-quick-icons");
+    const qiGrid = document.getElementById("quick-icons-grid");
+    if (qiSec && qiGrid) {
+      const visQiCnt = Array.from(qiGrid.querySelectorAll(".quick-icon-btn")).filter(b => b.style.display !== "none").length;
+      qiSec.style.display = (vis.quickIcons !== false && visQiCnt > 0) ? "" : "none";
+      const cols = visQiCnt >= 9 ? 5 : (visQiCnt === 8 ? 4 : (visQiCnt > 0 ? visQiCnt : 5));
+      qiGrid.style.setProperty("--qi-cols", String(cols));
+    }
+
+    // Hide Pages dropdown if all its items are hidden
+    const ddWrap = document.getElementById("pages-dropdown");
+    if (ddWrap) {
+      const visDdCnt = Array.from(ddWrap.querySelectorAll(".dropdown-item")).filter(b => b.style.display !== "none").length;
+      ddWrap.style.display = visDdCnt > 0 ? "" : "none";
+    }
   }
 
   function renderPillarsSection() {
@@ -266,7 +324,7 @@
   };
 
   function getSortedGreetings() {
-    const arr = (S.get().greetings || []).slice();
+    const arr = (S.get().greetings || []).filter(g => g && g.visible !== false).slice();
     return arr.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
   }
 
@@ -1103,25 +1161,36 @@
     }
   };
 
-  function getAllHolidaysForYear(year) {
+  function isHolidayVisible(h) {
+    const hv = (S.get().visibility && S.get().visibility.holidays) || {};
+    if (h.kind === "norway" && hv.norway === false) return false;
+    if (h.kind === "school" && hv.school === false) return false;
+    if ((h.kind === "eid" || h.kind === "islamic") && hv.islamic === false) return false;
+    if (h.holKey && Array.isArray(hv.hiddenKeys) && hv.hiddenKeys.includes(h.holKey)) return false;
+    return true;
+  }
+
+  function getRawHolidaysForYear(year) {
     const off = getHijriOffsetDays();
     const cacheKey = `${year}::${off}`;
     if (_holidaysYearCache[cacheKey]) return _holidaysYearCache[cacheKey];
 
     const list = [
-      ...getNorwegianHolidaysForYear(year),
-      ...getNorwegianSchoolDatesForYear(year)
+      ...getNorwegianHolidaysForYear(year).map(h => ({ ...h, holKey: `no:${h.nbOfficial}` })),
+      ...getNorwegianSchoolDatesForYear(year).map(h => ({ ...h, holKey: `sch:${h.nbOfficial}` }))
     ];
     const startUtc = Date.UTC(year, 0, 1);
     const endUtc = Date.UTC(year + 1, 0, 1);
     for (let ts = startUtc; ts < endUtc; ts += 86400000) {
       const dt = new Date(ts);
       const hp = getHijriNumericPartsUTC(dt, off);
-      const ev = ISLAMIC_EVENTS_MAP[`${hp.month}-${hp.day}`];
+      const mdKey = `${hp.month}-${hp.day}`;
+      const ev = ISLAMIC_EVENTS_MAP[mdKey];
       if (ev) {
         list.push({
           iso: formatUtcIso(dt),
           kind: ev.kind,
+          holKey: `isl:${mdKey}`,
           hijriYear: hp.year,
           names: ev.names
         });
@@ -1133,6 +1202,29 @@
     _holidaysYearCache[cacheKey] = list;
     return list;
   }
+
+  function getAllHolidaysForYear(year) {
+    return getRawHolidaysForYear(year).filter(isHolidayVisible);
+  }
+
+  window.NKS_GET_HOLIDAY_CATALOG = function (lang) {
+    const l = lang || currentLang;
+    const refYear = parseInt(getTodayHarstadISO().slice(0, 4), 10) || 2026;
+    const seen = new Set();
+    const out = [];
+    const addList = [
+      ...getNorwegianHolidaysForYear(refYear).map(h => ({ holKey: `no:${h.nbOfficial}`, kind: "norway", label: U.pickLang(h.names, l) })),
+      ...getNorwegianSchoolDatesForYear(refYear).map(h => ({ holKey: `sch:${h.nbOfficial}`, kind: "school", label: U.pickLang(h.names, l) })),
+      ...Object.keys(ISLAMIC_EVENTS_MAP).map(md => ({ holKey: `isl:${md}`, kind: ISLAMIC_EVENTS_MAP[md].kind, label: U.pickLang(ISLAMIC_EVENTS_MAP[md].names, l) }))
+    ];
+    addList.forEach(item => {
+      if (!seen.has(item.holKey)) {
+        seen.add(item.holKey);
+        out.push(item);
+      }
+    });
+    return out;
+  };
 
   function getHolidaysOnIso(isoDate) {
     const y = parseInt(String(isoDate || "").slice(0, 4), 10);
@@ -1198,7 +1290,8 @@
 
     const todayIso = getTodayHarstadISO();
     const off = getHijriOffsetDays();
-    const key = `${todayIso}::${currentLang}::${off}`;
+    const hvSig = JSON.stringify((S.get().visibility && S.get().visibility.holidays) || {});
+    const key = `${todayIso}::${currentLang}::${off}::${hvSig}`;
     if (!force && _lastHolidayBarKey === key) return;
     _lastHolidayBarKey = key;
 
@@ -1479,10 +1572,11 @@
       prayers[0].nextDisplayTime = tmrTimes.fajr;
     }
 
+    const prVis = (S.get().visibility && S.get().visibility.prayers) || {};
     const jumuahTime = (S.get().settings && S.get().settings.jumuahTime) || "12:30";
     const srVal = liveWeather.sunrise || todayTimes.sunrise || "06:20";
     const ssVal = liveWeather.sunset || todayTimes.maghrib || "17:18";
-    const domKey = `${todayIso}::${nextKey}::${currentLang}::${getHijriOffsetDays()}::${jumuahTime}::${srVal}::${ssVal}`;
+    const domKey = `${todayIso}::${nextKey}::${currentLang}::${getHijriOffsetDays()}::${jumuahTime}::${srVal}::${ssVal}::${JSON.stringify(prVis)}`;
 
     // Fast path (every second): update ONLY the countdown textContent without rebuilding DOM!
     const cdEl = document.getElementById("prayer-next-countdown");
@@ -1513,12 +1607,14 @@
     if (!listEl) return;
 
     const isFridayHarstad = new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay() === 5;
-    const jumuahRowHtml = isFridayHarstad ? `
+    const showIqamah = prVis.iqamah !== false;
+    const jumuahRowHtml = (isFridayHarstad && prVis.jumuah !== false) ? `
       <div class="prayer-row">
         <div class="prayer-name-wrap">🕌 <span>${U.escapeHtml(U.tMain("jumuah"))}</span></div>
         <div class="prayer-time-wrap"><span class="prayer-time-val">${U.escapeHtml(jumuahTime)}</span></div>
       </div>` : "";
-    const rowsHtml = prayers.map(pr => {
+    const visiblePrayers = prayers.filter(pr => prVis[pr.key] !== false);
+    const rowsHtml = visiblePrayers.map(pr => {
       const isNext = pr.key === nextKey;
       const iqTime = window.TawkitEngine.addMinutes(pr.time, pr.iq);
       return `
@@ -1529,7 +1625,7 @@
             ${isNext ? `<span class="next-badge">${U.escapeHtml(U.tMain("nextLabel"))}</span>` : ""}
           </div>
           <div class="prayer-time-wrap">
-            ${isNext ? `<span class="prayer-countdown" id="prayer-next-countdown">${formatCountdown(nextDiff)}</span>` : `<span class="prayer-iqamah-note">+${pr.iq}m (${iqTime})</span>`}
+            ${isNext ? `<span class="prayer-countdown" id="prayer-next-countdown">${formatCountdown(nextDiff)}</span>` : (showIqamah ? `<span class="prayer-iqamah-note">+${pr.iq}m (${iqTime})</span>` : "")}
             <span class="prayer-time-val">${U.escapeHtml(pr.time)}</span>
           </div>
         </div>`;
@@ -1833,6 +1929,7 @@
 
   function getSortedNews() {
     return (S.get().news || [])
+      .filter(item => item && item.visible !== false)
       .map((item, idx) => ({ item, idx }))
       .sort((a, b) => {
         const diff = parseNewsDateScore(b.item && b.item.date) - parseNewsDateScore(a.item && a.item.date);
@@ -1902,7 +1999,8 @@
   }
 
   function getActiveWisdomPool() {
-    const builtin = window.NKS_WISDOM_ITEMS || [];
+    const vis = (S.get().visibility) || {};
+    const builtin = vis.showBuiltinWisdom === false ? [] : (window.NKS_WISDOM_ITEMS || []);
     const customAll = (S.get().customWisdom || []);
     const today = getTodayHarstadISO();
 
@@ -2862,7 +2960,7 @@
 
     const gal = S.get().gallery || { photos: [], videos: [] };
     if (galleryMode === "photos") {
-      const items = (gal.photos || []).filter(p => galleryCat === "all" || p.category === galleryCat);
+      const items = (gal.photos || []).filter(p => p && p.visible !== false && (galleryCat === "all" || p.category === galleryCat));
       gridEl.innerHTML = items.map(p => `
         <div class="gallery-card">
           <div class="gallery-media-wrap">
@@ -2873,7 +2971,7 @@
         </div>
       `).join("");
     } else {
-      const vids = (gal.videos || []).filter(v => galleryCat === "all" || v.category === galleryCat);
+      const vids = (gal.videos || []).filter(v => v && v.visible !== false && (galleryCat === "all" || v.category === galleryCat));
       gridEl.innerHTML = vids.map(v => {
         const isMp4 = /\.mp4(\?|$)/i.test(v.url || "");
         const media = isMp4
@@ -2891,7 +2989,7 @@
   function renderBoardModal() {
     const grid = document.getElementById("board-members-grid");
     if (!grid) return;
-    const list = S.get().board || [];
+    const list = (S.get().board || []).filter(m => m && m.visible !== false);
     grid.innerHTML = list.map(m => `
       <article class="board-card">
         <span class="board-role-badge">${U.escapeHtml(U.pickLang(m.roleBadge, currentLang))}</span>
@@ -3709,6 +3807,9 @@
     setTxt("dd-harstad-guide-label", lbl.guide);
     setTxt("dd-janazah-label", lbl.janazah);
     setTxt("dd-zakat-label", lbl.zakat);
+    setTxt("qi-harstad-guide-label", lbl.guide);
+    setTxt("qi-janazah-label", lbl.janazah);
+    setTxt("qi-zakat-label", lbl.zakat);
     setTxt("ft-harstad-guide-label", "🧭 " + lbl.guide);
     setTxt("ft-janazah-label", "🕊️ " + lbl.janazah);
     setTxt("ft-zakat-label", "⚖️ " + lbl.zakat);
@@ -3738,7 +3839,8 @@
       ku: { code: "Koda / Girêdana Vipps:", open: "Li Vipps Veke ↗", campHead: "🎯 Kampanyayên Bexşê yên Çalak", raisedLbl: "Komkirî", goalLbl: "Armanc", zakatCta: "⚖️ Hesabkerê Zekat û Fitrê Veke (NOK)" }
     };
     const vx = VIPPS_EXTRA_I18N[currentLang] || VIPPS_EXTRA_I18N.nb;
-    const activeCampaigns = (s.donationCampaigns || []).filter(c => c && c.active !== false);
+    const visDon = (S.get().visibility) || {};
+    const activeCampaigns = visDon.donationCampaigns === false ? [] : (s.donationCampaigns || []).filter(c => c && c.active !== false);
 
     const campaignsHtml = activeCampaigns.length ? `
       <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${U.escapeHtml(vx.campHead)}</h4>
@@ -3777,7 +3879,7 @@
       <div style="text-align:center;margin-bottom:14px;">
         <img src="images/icon-vipps.png" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
-        <button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>
+        ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
 
       ${campaignsHtml}
@@ -4011,7 +4113,10 @@
     };
 
     const g = HG_I18N[currentLang] || HG_I18N.nb;
-    const halalPlaces = (S.get().settings && S.get().settings.halalPlaces) || [];
+    const hgVis = (S.get().visibility && S.get().visibility.harstadTabs) || {};
+    const hgVisibleTabs = ["services", "kids", "halal", "transport"].filter(t => hgVis[t] !== false);
+    if (hgVisibleTabs.length && !hgVisibleTabs.includes(harstadGuideTab)) harstadGuideTab = hgVisibleTabs[0];
+    const halalPlaces = ((S.get().settings && S.get().settings.halalPlaces) || []).filter(h => h && h.visible !== false);
 
     let tabContentHtml = "";
     if (harstadGuideTab === "services") {
@@ -4097,10 +4202,10 @@
     body.innerHTML = `
       <p class="alert-box alert-info" style="font-size:0.87rem;">${U.escapeHtml(g.intro)}</p>
       <div class="admin-tabs">
-        <button type="button" class="admin-tab-btn ${harstadGuideTab === "services" ? "active" : ""}" data-hg-tab="services">${U.escapeHtml(g.tServ)}</button>
-        <button type="button" class="admin-tab-btn ${harstadGuideTab === "kids" ? "active" : ""}" data-hg-tab="kids">${U.escapeHtml(g.tKids)}</button>
-        <button type="button" class="admin-tab-btn ${harstadGuideTab === "halal" ? "active" : ""}" data-hg-tab="halal">${U.escapeHtml(g.tHalal)}</button>
-        <button type="button" class="admin-tab-btn ${harstadGuideTab === "transport" ? "active" : ""}" data-hg-tab="transport">${U.escapeHtml(g.tTrans)}</button>
+        ${hgVis.services !== false ? `<button type="button" class="admin-tab-btn ${harstadGuideTab === "services" ? "active" : ""}" data-hg-tab="services">${U.escapeHtml(g.tServ)}</button>` : ""}
+        ${hgVis.kids !== false ? `<button type="button" class="admin-tab-btn ${harstadGuideTab === "kids" ? "active" : ""}" data-hg-tab="kids">${U.escapeHtml(g.tKids)}</button>` : ""}
+        ${hgVis.halal !== false ? `<button type="button" class="admin-tab-btn ${harstadGuideTab === "halal" ? "active" : ""}" data-hg-tab="halal">${U.escapeHtml(g.tHalal)}</button>` : ""}
+        ${hgVis.transport !== false ? `<button type="button" class="admin-tab-btn ${harstadGuideTab === "transport" ? "active" : ""}" data-hg-tab="transport">${U.escapeHtml(g.tTrans)}</button>` : ""}
       </div>
       ${tabContentHtml}
     `;
@@ -4556,25 +4661,27 @@
   function renderSitemapModal() {
     const body = document.getElementById("sitemap-modal-body");
     if (!body) return;
+    const visSm = (S.get().visibility) || {};
+    const svSm = visSm.services || {};
     const links = [
-      ["modal-quran-reader", "__quranBook__"],
-      ["modal-quran-school", "ddQuranSchool"],
-      ["modal-mosque", "ddMosque"],
-      ["modal-gallery", "ddGallery"],
-      ["modal-board", "ddBoard"],
-      ["modal-about", "ddAbout"],
-      ["modal-bylaws", "ddBylaws"],
-      ["modal-membership", "navMember"],
-      ["modal-donate", "btnDonate"],
-      ["modal-news-archive", "navNews"],
-      ["modal-monthly-plan", "monthlyPlanBtn"],
-      ["modal-holidays", "__holidays__"],
-      ["modal-harstad-guide", "__harstadGuide__"],
-      ["modal-janazah", "__janazah__"],
-      ["modal-zakat", "__zakat__"],
-      ["modal-privacy", "footerPrivacy"],
-      ["modal-contact", "navContact"]
-    ];
+      ["modal-quran-reader", "__quranBook__", svSm.quranReader !== false],
+      ["modal-quran-school", "ddQuranSchool", svSm.quranSchool !== false],
+      ["modal-mosque", "ddMosque", svSm.mosque !== false],
+      ["modal-gallery", "ddGallery", svSm.gallery !== false],
+      ["modal-board", "ddBoard", svSm.board !== false],
+      ["modal-about", "ddAbout", svSm.about !== false],
+      ["modal-bylaws", "ddBylaws", svSm.bylaws !== false],
+      ["modal-membership", "navMember", svSm.membership !== false],
+      ["modal-donate", "btnDonate", svSm.donate !== false],
+      ["modal-news-archive", "navNews", visSm.news !== false],
+      ["modal-monthly-plan", "monthlyPlanBtn", visSm.prayerMonthlyBtn !== false],
+      ["modal-holidays", "__holidays__", visSm.prayerHolidayBar !== false],
+      ["modal-harstad-guide", "__harstadGuide__", svSm.harstadGuide !== false],
+      ["modal-janazah", "__janazah__", svSm.janazah !== false],
+      ["modal-zakat", "__zakat__", svSm.zakat !== false],
+      ["modal-privacy", "footerPrivacy", true],
+      ["modal-contact", "navContact", svSm.contact !== false]
+    ].filter(x => x[2]);
     body.innerHTML = `
       <div class="board-grid">
         ${links.map(([mid, key]) => `
