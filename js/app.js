@@ -41,7 +41,8 @@
 
   // Cached live weather & FX state
   let liveWeather = { temp: null, code: null, sunrise: null, sunset: null, loaded: false };
-  let liveFx = { usd: null, eur: null };
+  const FX_CACHE_KEY = "nks_fx_rates_cache_v1";
+  let liveFx = { usd: null, eur: null, date: "", source: "", updatedAt: 0 };
 
   // =========================================================================
   // 1. MODAL & NAVIGATION HELPERS
@@ -432,6 +433,7 @@
     renderTicker();
     renderClockAndPrayers();
     renderWeatherUI();
+    renderExchangeRatesUI();
     renderHeroCarousel();
     renderWisdomCard();
     renderPillarsSection();
@@ -728,34 +730,173 @@
   }
 
   // =========================================================================
-  // 6. LIVE NOK EXCHANGE RATES (USD & EUR)
+  // 6. LIVE NOK EXCHANGE RATES (Primary: Norges Bank API + Fallbacks + Cache)
   // =========================================================================
-  async function fetchExchangeRates() {
+  async function fetchJsonWithTimeout(url, timeoutMs) {
+    const ms = timeoutMs || 7000;
+    if (typeof AbortController === "undefined") {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return await r.json();
+    }
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
+    try {
+      const r = await fetch(url, { signal: ctrl.signal });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return await r.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function loadCachedExchangeRates() {
+    try {
+      const raw = localStorage.getItem(FX_CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.usd && parsed.eur) return parsed;
+    } catch {}
+    return null;
+  }
+
+  function saveCachedExchangeRates(fx) {
+    try {
+      localStorage.setItem(FX_CACHE_KEY, JSON.stringify({
+        usd: fx.usd,
+        eur: fx.eur,
+        date: fx.date || "",
+        source: fx.source || "",
+        updatedAt: fx.updatedAt || Date.now()
+      }));
+    } catch {}
+  }
+
+  function parseNorgesBankSdmxJson(json) {
+    const root = (json && json.data) || json;
+    if (!root || !root.dataSets || !root.dataSets[0] || !root.structure) return null;
+    const seriesMap = root.dataSets[0].series || {};
+    const dims = root.structure.dimensions || {};
+    const seriesDims = Array.isArray(dims.series) ? dims.series : [];
+    const obsDims = Array.isArray(dims.observation) ? dims.observation : [];
+    const baseIdx = seriesDims.findIndex(d => d && d.id === "BASE_CUR");
+    if (baseIdx < 0) return null;
+    const baseVals = seriesDims[baseIdx].values || [];
+
+    const seriesAttrs = (root.structure.attributes && Array.isArray(root.structure.attributes.series))
+      ? root.structure.attributes.series
+      : [];
+    const unitMultIdx = seriesAttrs.findIndex(a => a && a.id === "UNIT_MULT");
+    const unitMultVals = unitMultIdx >= 0 ? (seriesAttrs[unitMultIdx].values || []) : [];
+
+    const timeDim = obsDims.find(d => d && d.id === "TIME_PERIOD") || obsDims[0];
+    const timeVals = (timeDim && Array.isArray(timeDim.values)) ? timeDim.values : [];
+
+    const out = { usd: null, eur: null, date: "" };
+    Object.keys(seriesMap).forEach(seriesKey => {
+      const keyParts = seriesKey.split(":");
+      const curObj = baseVals[Number(keyParts[baseIdx])];
+      const curCode = curObj && curObj.id;
+      if (curCode !== "USD" && curCode !== "EUR") return;
+
+      const sObj = seriesMap[seriesKey] || {};
+      const obs = sObj.observations || {};
+      const obsKeys = Object.keys(obs);
+      if (!obsKeys.length) return;
+      const lastObsKey = obsKeys[obsKeys.length - 1];
+      const rawVal = Array.isArray(obs[lastObsKey]) ? Number(obs[lastObsKey][0]) : Number(obs[lastObsKey]);
+      if (!Number.isFinite(rawVal) || rawVal <= 0) return;
+
+      let divisor = 1;
+      if (unitMultIdx >= 0 && Array.isArray(sObj.attributes)) {
+        const multValIdx = sObj.attributes[unitMultIdx];
+        const multObj = unitMultVals[Number(multValIdx)];
+        const exp = multObj && Number(multObj.id);
+        if (Number.isFinite(exp) && exp > 0) divisor = Math.pow(10, exp);
+      }
+      const perOneUnit = rawVal / divisor;
+      if (curCode === "USD") out.usd = perOneUnit.toFixed(2);
+      if (curCode === "EUR") out.eur = perOneUnit.toFixed(2);
+
+      const tObj = timeVals[Number(lastObsKey)];
+      if (tObj && tObj.id && (!out.date || tObj.id > out.date)) out.date = tObj.id;
+    });
+
+    return (out.usd && out.eur) ? out : null;
+  }
+
+  function renderExchangeRatesUI() {
     const usdEl = document.getElementById("fx-usd");
     const eurEl = document.getElementById("fx-eur");
+    const pillEl = document.getElementById("currency-rates-pill");
+    if (usdEl) usdEl.textContent = liveFx.usd ? `${liveFx.usd}` : "10.85";
+    if (eurEl) eurEl.textContent = liveFx.eur ? `${liveFx.eur}` : "11.65";
+    if (pillEl && liveFx.source) {
+      const srcLabel = (liveFx.source === "Norges Bank" && currentLang === "ar")
+        ? "البنك المركزي النرويجي (Norges Bank)"
+        : liveFx.source;
+      pillEl.title = liveFx.date ? `${srcLabel} (${liveFx.date})` : srcLabel;
+    }
+  }
+
+  async function fetchExchangeRates() {
+    // 1. Show last cached real rate immediately so there is no flash or stale hardcoded fallback
+    const cached = loadCachedExchangeRates();
+    if (cached && !liveFx.usd) {
+      liveFx = { ...liveFx, ...cached };
+      renderExchangeRatesUI();
+    }
+
+    let fetched = null;
+
+    // 2. Primary source: Norges Bank Official SDMX-JSON API (Official NOK reference rates)
     try {
-      const r = await fetch("https://api.frankfurter.app/latest?from=NOK&to=USD,EUR");
-      if (r.ok) {
-        const j = await r.json();
-        if (j && j.rates && j.rates.USD && j.rates.EUR) {
-          liveFx.usd = (1 / j.rates.USD).toFixed(2);
-          liveFx.eur = (1 / j.rates.EUR).toFixed(2);
-        }
+      const nbJson = await fetchJsonWithTimeout(
+        "https://data.norges-bank.no/api/data/EXR/B.USD+EUR.NOK.SP?format=sdmx-json&lastNObservations=1&locale=en",
+        7000
+      );
+      const parsed = parseNorgesBankSdmxJson(nbJson);
+      if (parsed) {
+        fetched = { usd: parsed.usd, eur: parsed.eur, date: parsed.date, source: "Norges Bank" };
       }
-    } catch {
+    } catch {}
+
+    // 3. Fallback 1: Frankfurter API (European Central Bank reference rates)
+    if (!fetched) {
       try {
-        const r2 = await fetch("https://open.er-api.com/v6/latest/NOK");
-        if (r2.ok) {
-          const j2 = await r2.json();
-          if (j2 && j2.rates && j2.rates.USD && j2.rates.EUR) {
-            liveFx.usd = (1 / j2.rates.USD).toFixed(2);
-            liveFx.eur = (1 / j2.rates.EUR).toFixed(2);
-          }
+        const j = await fetchJsonWithTimeout("https://api.frankfurter.app/latest?from=NOK&to=USD,EUR", 6500);
+        if (j && j.rates && j.rates.USD && j.rates.EUR) {
+          fetched = {
+            usd: (1 / j.rates.USD).toFixed(2),
+            eur: (1 / j.rates.EUR).toFixed(2),
+            date: j.date || "",
+            source: "Frankfurter (ECB)"
+          };
         }
       } catch {}
     }
-    if (usdEl) usdEl.textContent = liveFx.usd ? `${liveFx.usd}` : "10.85";
-    if (eurEl) eurEl.textContent = liveFx.eur ? `${liveFx.eur}` : "11.65";
+
+    // 4. Fallback 2: ExchangeRate-API
+    if (!fetched) {
+      try {
+        const j2 = await fetchJsonWithTimeout("https://open.er-api.com/v6/latest/NOK", 6500);
+        if (j2 && j2.rates && j2.rates.USD && j2.rates.EUR) {
+          const dt = j2.time_last_update_utc ? new Date(j2.time_last_update_utc).toISOString().slice(0, 10) : "";
+          fetched = {
+            usd: (1 / j2.rates.USD).toFixed(2),
+            eur: (1 / j2.rates.EUR).toFixed(2),
+            date: dt,
+            source: "ExchangeRate-API"
+          };
+        }
+      } catch {}
+    }
+
+    if (fetched) {
+      liveFx = { ...fetched, updatedAt: Date.now() };
+      saveCachedExchangeRates(liveFx);
+    }
+    renderExchangeRatesUI();
   }
 
   // =========================================================================
@@ -3237,6 +3378,12 @@
     applyLanguage(currentLang);
     fetchLiveWeather();
     fetchExchangeRates();
+    setInterval(fetchExchangeRates, 60 * 60 * 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && (!liveFx.updatedAt || (Date.now() - liveFx.updatedAt) >= 60 * 60 * 1000)) {
+        fetchExchangeRates();
+      }
+    });
     setInterval(renderClockAndPrayers, 1000);
   }
 
