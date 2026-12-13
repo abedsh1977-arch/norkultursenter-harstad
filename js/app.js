@@ -22,6 +22,11 @@
   const safeHtml = (h) => (U && typeof U.sanitizeHtml === "function") ? U.sanitizeHtml(h) : U.escapeHtml(String(h || ""));
   const isRtlLangCode = (l) => l === "ar" || l === "ur" || l === "fa" || l === "ps";
 
+  function stripLeadingEmoji(str) {
+    return String(str || "").replace(/^[\s\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]+/u, "").trim();
+  }
+
+
   let currentLang = U.getLang();
   let homeNewsCat = "all";
   let archiveNewsCat = "all";
@@ -519,13 +524,13 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=10.71" class="wa-ico-img" alt="" />';
+    return '<img src="images/icon-whatsapp.png?v=10.72" class="wa-ico-img" alt="" />';
   }
   function printIconImgHtml() {
-    return '<img src="images/icon-print.png?v=10.71" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-print.png?v=10.72" class="act-ico-img" alt="" />';
   }
   function calIconImgHtml() {
-    return '<img src="images/icon-calendar.png?v=10.71" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-calendar.png?v=10.72" class="act-ico-img" alt="" />';
   }
 
   function updateWaIcsLabels() {
@@ -548,7 +553,7 @@
     setT("lbl-ics-hol-all", ui.icsAll);
     setT("qi-deals-label", dui.iconLabel);
     setT("dd-deals-label", dui.modalTitle);
-    setT("ft-deals-label", "🏷️ " + dui.iconLabel);
+    setT("ft-deals-label", dui.iconLabel);
     setT("deals-modal-title", dui.modalTitle);
   }
 
@@ -876,7 +881,7 @@
     setT("fuel-pill-p-lbl", ui.pillP);
     setT("fuel-pill-diesel", minD !== null ? `${formatKrPrice(minD)} kr` : "—");
     setT("fuel-pill-petrol", minP !== null ? `${formatKrPrice(minP)} kr` : "—");
-    setT("fuel-modal-title", ui.modalTitle);
+    setT("fuel-modal-title", stripLeadingEmoji(ui.modalTitle));
     pill.title = ui.modalTitle;
   }
 
@@ -902,7 +907,7 @@
     if (!body) return;
     const ui = FUEL_UI[currentLang] || FUEL_UI.nb;
     const titleEl = document.getElementById("fuel-modal-title");
-    if (titleEl) titleEl.textContent = ui.modalTitle;
+    if (titleEl) titleEl.textContent = stripLeadingEmoji(ui.modalTitle);
 
     const stations = getFuelStationsList();
     const field = fuelActiveTab === "petrol95" ? "petrol95" : "diesel";
@@ -1425,7 +1430,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=10.71")) || (await loadImg("images/logo-main.png?v=10.71"));
+    const logoIm = (await loadImg("images/logo-main.png?v=10.72")) || (await loadImg("images/logo-main.png?v=10.72"));
     if (logoIm) {
       const logoSize = 124;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -1828,7 +1833,7 @@
       const pTitle = kSet[0] ? pickPillarLangOrDefault(pl.title, kSet[0]) : U.pickLang(pl.title, currentLang);
       const pDesc = kSet[1] ? pickPillarLangOrDefault(pl.desc, kSet[1]) : U.pickLang(pl.desc, currentLang);
       const pBtn = kSet[2] ? pickPillarLangOrDefault(pl.btnLabel, kSet[2]) : U.pickLang(pl.btnLabel, currentLang);
-      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.71" : pl.icon) || "images/icon-about.png?v=10.71";
+      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.72" : pl.icon) || "images/icon-about.png?v=10.72";
       return `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
         <div class="pillar-main-row">
@@ -1837,7 +1842,7 @@
             <p dir="auto">${U.escapeHtml(pDesc)}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${safeImg(iconRaw, "images/icon-about.png?v=10.71")}" alt="" loading="lazy" />
+            <img src="${safeImg(iconRaw, "images/icon-about.png?v=10.72")}" alt="" loading="lazy" />
           </div>
         </div>
         <div class="pillar-footer-row">
@@ -3255,7 +3260,7 @@
       ? `${activeYears[0]} – ${activeYears[activeYears.length - 1]}`
       : String(activeYears[0]);
 
-    if (titleEl) titleEl.textContent = `${ui.modalTitle} (${spanLabel})`;
+    if (titleEl) titleEl.textContent = `${stripLeadingEmoji(ui.modalTitle)} (${spanLabel})`;
 
     if (yearSel) {
       const minY = Math.min(2024, curYear - 1);
@@ -3406,7 +3411,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <img src="images/logo-main.png?v=10.71" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
+            <img src="images/logo-main.png?v=10.72" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
             <div>
               <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle)} (${spanLabel})</h2>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -4167,7 +4172,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:14px;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img src="images/logo-main.png?v=10.71" style="width:54px;height:54px;border-radius:8px;" />
+            <img src="images/logo-main.png?v=10.72" style="width:54px;height:54px;border-radius:8px;" />
             <div>
               <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(U.tMain("footerOrgName"))}</div>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -4246,7 +4251,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=10.71" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.72" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -4492,7 +4497,7 @@
     const ddLbl = document.getElementById("dd-quran-book-label");
     if (ddLbl) ddLbl.textContent = ui.iconLabel;
     const mTitle = document.getElementById("quran-reader-modal-title");
-    if (mTitle) mTitle.textContent = ui.modalTitle;
+    if (mTitle) mTitle.textContent = stripLeadingEmoji(ui.modalTitle);
     const extBtn = document.getElementById("btn-open-quran-external");
     if (extBtn) {
       const tLang = quranTransLang || currentLang;
@@ -5685,7 +5690,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.71" style="width:54px;height:54px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.72" style="width:54px;height:54px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:14pt;color:#0b2239;">${U.escapeHtml(U.tMain("mosqueModalTitle"))} — ${U.escapeHtml(U.tMain("brandName"))}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -5846,7 +5851,7 @@
     const contentHtml = resolveAboutPageHtml();
     body.innerHTML = `
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/logo-main.png?v=10.71" alt="Logo" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
+        <img src="images/logo-main.png?v=10.72" alt="Logo" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
       </div>
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(contentHtml)}</div>
     `;
@@ -6050,7 +6055,7 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
-          <img src="images/logo-main.png?v=10.71" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.72" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
           <div>
             <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true))}</div>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -6844,17 +6849,17 @@
     setTxt("qi-janazah-label", lbl.janazah);
     setTxt("qi-zakat-label", lbl.zakat);
     setTxt("ft-services-head", lbl.footerServicesHead || "Tjenester & guider");
-    setTxt("ft-harstad-guide-label", "🧭 " + lbl.guide);
-    setTxt("ft-janazah-label", "🕊️ " + lbl.janazah);
-    setTxt("ft-zakat-label", "⚖️ " + lbl.zakat);
-    setTxt("harstad-guide-modal-title", "🧭 " + lbl.guide);
-    setTxt("janazah-modal-title", "🕊️ " + lbl.janazah);
-    setTxt("zakat-modal-title", "⚖️ " + lbl.zakat + " (NOK)");
+    setTxt("ft-harstad-guide-label", lbl.guide);
+    setTxt("ft-janazah-label", lbl.janazah);
+    setTxt("ft-zakat-label", lbl.zakat);
+    setTxt("harstad-guide-modal-title", lbl.guide);
+    setTxt("janazah-modal-title", lbl.janazah);
+    setTxt("zakat-modal-title", lbl.zakat + " (NOK)");
     const encUi = (window.NKS_ENCYCLOPEDIA_UI && (window.NKS_ENCYCLOPEDIA_UI[currentLang] || window.NKS_ENCYCLOPEDIA_UI.nb)) || { iconLabel: "Islamsk leksikon", modalTitle: "📚 Islamsk leksikon" };
     setTxt("dd-encyclopedia-label", encUi.iconLabel);
     setTxt("qi-encyclopedia-label", encUi.iconLabel);
-    setTxt("ft-encyclopedia-label", "📚 " + encUi.iconLabel);
-    setTxt("encyclopedia-modal-title", encUi.modalTitle);
+    setTxt("ft-encyclopedia-label", stripLeadingEmoji(encUi.iconLabel));
+    setTxt("encyclopedia-modal-title", stripLeadingEmoji(encUi.modalTitle));
   }
 
   function formatNokNum(val) {
@@ -7350,7 +7355,7 @@
     body.innerHTML = `
       ${topTabsHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=10.71" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=10.72" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -7615,7 +7620,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.71" style="width:52px;height:52px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.72" style="width:52px;height:52px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -8424,7 +8429,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.71" style="width:48px;height:48px;border-radius:8px;" />
+          <img src="images/logo-main.png?v=10.72" style="width:48px;height:48px;border-radius:8px;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah)}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -8743,36 +8748,50 @@
     const visSm = (S.get().visibility) || {};
     const svSm = visSm.services || {};
     const links = [
-      ["modal-quran-reader", "__quranBook__", svSm.quranReader !== false],
-      ["modal-quran-school", "ddQuranSchool", svSm.quranSchool !== false],
-      ["modal-mosque", "ddMosque", svSm.mosque !== false],
-      ["modal-gallery", "ddGallery", svSm.gallery !== false],
-      ["modal-board", "ddBoard", svSm.board !== false],
-      ["modal-about", "ddAbout", svSm.about !== false],
-      ["modal-bylaws", "ddBylaws", svSm.bylaws !== false],
-      ["modal-membership", "navMember", svSm.membership !== false],
-      ["modal-donate", "btnDonate", svSm.donate !== false],
-      ["modal-news-archive", "navNews", visSm.news !== false],
-      ["modal-monthly-plan", "monthlyPlanBtn", visSm.prayerMonthlyBtn !== false],
-      ["modal-holidays", "__holidays__", visSm.prayerHolidayBar !== false],
-      ["modal-encyclopedia", "__encyclopedia__", svSm.encyclopedia !== false],
-      ["modal-deals", "__deals__", svSm.deals !== false],
-      ["modal-harstad-guide", "__harstadGuide__", svSm.harstadGuide !== false],
-      ["modal-janazah", "__janazah__", svSm.janazah !== false],
-      ["modal-zakat", "__zakat__", svSm.zakat !== false],
-      ["modal-privacy", "footerPrivacy", true],
-      ["modal-contact", "navContact", svSm.contact !== false]
-    ].filter(x => x[2]);
+      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=10.72", svSm.quranReader !== false],
+      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=10.72", svSm.quranSchool !== false],
+      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=10.72", svSm.mosque !== false],
+      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=10.72", svSm.gallery !== false],
+      ["modal-board", "ddBoard", "images/icon-member.png?v=10.72", svSm.board !== false],
+      ["modal-about", "ddAbout", "images/icon-about.png?v=10.72", svSm.about !== false],
+      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=10.72", svSm.bylaws !== false],
+      ["modal-membership", "navMember", "images/icon-member.png?v=10.72", svSm.membership !== false],
+      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=10.72", svSm.donate !== false],
+      ["modal-news-archive", "navNews", "images/icon-about.png?v=10.72", visSm.news !== false],
+      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=10.72", visSm.prayerMonthlyBtn !== false],
+      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=10.72", visSm.prayerHolidayBar !== false],
+      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=10.72", svSm.encyclopedia !== false],
+      ["modal-deals", "__deals__", "images/icon-deals.png?v=10.72", svSm.deals !== false],
+      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=10.72", visSm.fuelPrices !== false],
+      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=10.72", svSm.harstadGuide !== false],
+      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=10.72", svSm.janazah !== false],
+      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=10.72", svSm.zakat !== false],
+      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=10.72", true],
+      ["modal-contact", "navContact", "images/icon-contact.png?v=10.72", svSm.contact !== false]
+    ].filter(x => x[3]);
+
+    const getSitemapLabel = (key) => {
+      if (key === "__quranBook__") return stripLeadingEmoji(getQuranUi().iconLabel);
+      if (key === "__holidays__") return stripLeadingEmoji((HOLIDAYS_UI[currentLang] || HOLIDAYS_UI.nb).modalTitle);
+      if (key === "__encyclopedia__") return stripLeadingEmoji((window.NKS_ENCYCLOPEDIA_UI && (window.NKS_ENCYCLOPEDIA_UI[currentLang] || window.NKS_ENCYCLOPEDIA_UI.nb).modalTitle) || "Islamsk leksikon");
+      if (key === "__deals__") return stripLeadingEmoji((DEALS_UI[currentLang] || DEALS_UI.nb).modalTitle);
+      if (key === "__fuel__") return stripLeadingEmoji((FUEL_UI[currentLang] || FUEL_UI.nb).modalTitle);
+      if (key === "__harstadGuide__") return (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).guide;
+      if (key === "__janazah__") return (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah;
+      if (key === "__zakat__") return (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).zakat;
+      return U.tMain(key);
+    };
+
     body.innerHTML = `
       <div class="board-grid">
-        ${links.map(([mid, key]) => `
-          <button type="button" class="btn btn-outline" style="justify-content:flex-start;" data-modal="${mid}">
-            🔗 ${U.escapeHtml(key === "__quranBook__" ? getQuranUi().iconLabel : (key === "__holidays__" ? ((HOLIDAYS_UI[currentLang] || HOLIDAYS_UI.nb).modalTitle) : (key === "__encyclopedia__" ? ((window.NKS_ENCYCLOPEDIA_UI && (window.NKS_ENCYCLOPEDIA_UI[currentLang] || window.NKS_ENCYCLOPEDIA_UI.nb).modalTitle) || "📚 Islamsk leksikon") : (key === "__deals__" ? ("🏷️ " + (DEALS_UI[currentLang] || DEALS_UI.nb).modalTitle) : (key === "__harstadGuide__" ? ("🧭 " + (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).guide) : (key === "__janazah__" ? ("🕊️ " + (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah) : (key === "__zakat__" ? ("⚖️ " + (COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).zakat) : U.tMain(key))))))))}
+        ${links.map(([mid, key, ico]) => `
+          <button type="button" class="btn btn-outline" style="justify-content:flex-start;gap:10px;align-items:center;" data-modal="${mid}">
+            <img src="${ico}" class="sm-ico" alt="" />
+            <span>${U.escapeHtml(getSitemapLabel(key))}</span>
           </button>
         `).join("")}
       </div>`;
   }
-
   let contactActiveTab = "message"; // "message" | "help" | "suggestion"
 
   function detectContactTextLang(text, uiLang) {
