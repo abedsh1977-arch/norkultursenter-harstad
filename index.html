@@ -14,11 +14,11 @@
   <script>
     (function(){try{var l=localStorage.getItem("nks_lang");if(l&&/^(nb|en|ar|ur|so|tr|ku)$/.test(l)){document.documentElement.lang=l;document.documentElement.dir=(l==="ar"||l==="ur")?"rtl":"ltr";}}catch(e){}})();
   </script>
-  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="icon" type="image/png" href="images/logo-main.png?v=10.58" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.57" />
+  <link rel="stylesheet" href="css/styles.css?v=10.58" />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <style id="nks-quran-reader-styles">
     .qr-toolbar {
@@ -1136,6 +1136,63 @@
       font-weight: 700;
     }
   </style>
+  <style id="nks-branding-hover-styles">
+    /* New Center Square Logo (شعار) in Header & Footer — seamless transparent framing */
+    .header-logo-wrap,
+    .footer-logo-wrap {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      overflow: visible !important;
+    }
+    .header-logo-wrap img,
+    .footer-logo-wrap img {
+      object-fit: contain !important;
+      background: transparent !important;
+      border-radius: 10px !important;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.38)) !important;
+    }
+
+    /* Golden Shield Watermark (درع) on Activities, News, Greetings & Gallery photos */
+    .img-watermark {
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      width: 44px !important;
+      height: 44px !important;
+      object-fit: contain !important;
+      opacity: 0.92 !important;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.58)) !important;
+      pointer-events: none !important;
+    }
+    #hero-carousel .img-watermark,
+    .article-inline-img-wrap .img-watermark {
+      width: 54px !important;
+      height: 54px !important;
+    }
+
+    /* Quick Access Homepage Icons: smooth icon enlargement + lift alongside color change on hover */
+    #section-quick-icons .quick-icon-btn {
+      overflow: visible !important;
+      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease !important;
+    }
+    #section-quick-icons .quick-icon-btn img {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease !important;
+      will-change: transform;
+    }
+    #section-quick-icons .quick-icon-btn:hover,
+    #section-quick-icons .quick-icon-btn:focus-visible {
+      transform: translateY(-3px) scale(1.03) !important;
+    }
+    #section-quick-icons .quick-icon-btn:hover img,
+    #section-quick-icons .quick-icon-btn:focus-visible img {
+      transform: scale(1.22) translateY(-2px) !important;
+      filter: drop-shadow(0 6px 10px rgba(11, 34, 57, 0.24)) !important;
+    }
+  </style>
 </head>
 <body>
   <!-- ======================================================================
@@ -1145,7 +1202,7 @@
     <div class="container header-inner">
       <a href="#top" class="brand-link" id="brand-home-link">
         <div class="header-logo-wrap">
-          <img src="images/logo.png" alt="Nor Kultursenter Harstad" />
+          <img src="images/logo-main.png?v=10.58" alt="Nor Kultursenter Harstad" />
         </div>
         <div class="brand-text">
           <span class="brand-name" data-i18n="brandName">Nor Kultursenter</span>
@@ -1470,7 +1527,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-logo-wrap">
-            <img src="images/logo.png" alt="Nor Kultursenter Harstad Logo" />
+            <img src="images/logo-main.png?v=10.58" alt="Nor Kultursenter Harstad Logo" />
           </div>
           <div class="footer-col">
             <h4 data-i18n="footerOrgName">NOR KULTURSENTER HARSTAD</h4>
@@ -1879,15 +1936,15 @@
   <div id="print-root" aria-hidden="true"></div>
 
   <!-- Scripts (Static architecture — works on any web host / GitHub Pages) -->
-  <script src="js/translations.js?v=10.57"></script>
-  <script src="js/tawkit-engine.js?v=10.57"></script>
-  <script src="js/bylaws.js?v=10.57"></script>
-  <script src="js/site-data.js?v=10.57"></script>
-  <script src="js/auth-admin.js?v=10.57"></script>
-  <script src="js/app.js?v=10.57"></script>
+  <script src="js/translations.js?v=10.58"></script>
+  <script src="js/tawkit-engine.js?v=10.58"></script>
+  <script src="js/bylaws.js?v=10.58"></script>
+  <script src="js/site-data.js?v=10.58"></script>
+  <script src="js/auth-admin.js?v=10.58"></script>
+  <script src="js/app.js?v=10.58"></script>
   <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-sync.js?v=10.57"></script>
+  <script src="js/firebase-sync.js?v=10.58"></script>
 </body>
 </html>

@@ -149,77 +149,291 @@
   const DEALS_UI = {
     nb: {
       iconLabel: "Tilbud i Harstad",
-      alertLabel: "Nye tilbud & rabatter i Harstad",
-      modalTitle: "Tilbud & rabatter i Harstad",
-      intro: "Aktive tilbud og rabatter i butikker i Harstad (oppdateres av styret).",
-      empty: "Ingen aktive tilbud akkurat nå.",
+      alertLabel: "Nye ukens tilbud i Harstad",
+      modalTitle: "Tilbud & kundeaviser i Harstad",
+      tabWeekly: "📰 Ukens kundeaviser",
+      tabLocal: "⭐ Lokale & utvalgte tilbud",
+      weekPrefix: "Uke",
+      weeklyIntro: "Direkte offisielle lenker til ukens ferske kundeaviser og tilbud i Harstad-butikker (oppdateres automatisk hver mandag hos butikkene).",
+      localIntro: "Spesialtilbud og lokale rabatter lagt inn av styret (f.eks. Kamils AS og sesongtilbud).",
+      empty: "Ingen ekstra lokale tilbud lagt inn akkurat nå – sjekk fanen «Ukens kundeaviser» for alle ukens tilbud i Harstad.",
+      openWeeklyBtn: "Åpne ukens tilbud ↗",
       mapBtn: "📍 Google Maps ↗",
       linkBtn: "🔗 Åpne tilbud ↗",
+      catAll: "Alle butikker",
+      catGro: "Dagligvare",
+      catHome: "Hjem & fritid",
+      catTech: "Elektronikk",
       endsIn: (d) => d <= 0 ? "⏳ Siste dag i dag!" : (d === 1 ? "⏳ Slutter i morgen" : `⏳ Slutter om ${d} dager`)
     },
     en: {
       iconLabel: "Harstad Deals",
-      alertLabel: "New deals & discounts in Harstad",
-      modalTitle: "Harstad Deals & Discounts",
-      intro: "Active store deals and discounts in Harstad.",
-      empty: "No active deals right now.",
+      alertLabel: "New weekly deals in Harstad",
+      modalTitle: "Harstad Deals & Weekly Flyers",
+      tabWeekly: "📰 This Week's Flyers",
+      tabLocal: "⭐ Local & Featured Deals",
+      weekPrefix: "Week",
+      weeklyIntro: "Direct official links to this week's flyers and store deals in Harstad (refreshed every Monday by the stores).",
+      localIntro: "Special and local Harstad offers added by the center board (e.g. Kamils AS and seasonal discounts).",
+      empty: "No extra local deals added right now — check the «This Week's Flyers» tab for all active weekly offers in Harstad.",
+      openWeeklyBtn: "Open Weekly Deals ↗",
       mapBtn: "📍 Google Maps ↗",
       linkBtn: "🔗 Open Deal ↗",
+      catAll: "All Stores",
+      catGro: "Groceries",
+      catHome: "Home & Everyday",
+      catTech: "Electronics",
       endsIn: (d) => d <= 0 ? "⏳ Last day today!" : (d === 1 ? "⏳ Ends tomorrow" : `⏳ Ends in ${d} days`)
     },
     ar: {
       iconLabel: "عروض هارستاد",
-      alertLabel: "عروض وتخفيضات جديدة في هارستاد",
+      alertLabel: "صدرت عروض الأسبوع الجديد في هارستاد",
       modalTitle: "عروض وتخفيضات متاجر هارستاد",
-      intro: "العروض والتخفيضات الفعّالة في المحال التجارية بمدينة هارستاد.",
-      empty: "لا توجد عروض فعّالة حالياً.",
+      tabWeekly: "📰 نشرات هذا الأسبوع في هارستاد",
+      tabLocal: "⭐ عروض مختارة ومحلية",
+      weekPrefix: "الأسبوع",
+      weeklyIntro: "روابط رسمية ومباشرة لنشرات وعروض هذا الأسبوع في أشهر متاجر هارستاد ومنصات العروض النرويجية (تتجدد تلقائياً كل يوم إثنين).",
+      localIntro: "عروض محلية وخاصة في هارستاد تُضيفها إدارة المركز (مثل Kamils AS وعروض المواسم ورمضان).",
+      empty: "لا توجد عروض محلية مضافة يدوياً حالياً — يمكنك تصفح جميع نشرات هذا الأسبوع مباشرة من تبويب «نشرات هذا الأسبوع في هارستاد».",
+      openWeeklyBtn: "فتح عروض الأسبوع ↗",
       mapBtn: "📍 الموقع على الخريطة ↗",
       linkBtn: "🔗 رابط العرض ↗",
+      catAll: "جميع المتاجر",
+      catGro: "سوبرماركت ومواد غذائية",
+      catHome: "المنزل واللوازم",
+      catTech: "إلكترونيات",
       endsIn: (d) => d <= 0 ? "⏳ اليوم الأخير للعرض!" : (d === 1 ? "⏳ ينتهي غداً" : (d === 2 ? "⏳ ينتهي خلال يومين" : (d <= 10 ? `⏳ ينتهي خلال ${d} أيام` : `⏳ ينتهي خلال ${d} يوماً`)))
     },
     ur: {
       iconLabel: "ہارسٹاڈ آفرز",
-      alertLabel: "ہارسٹاڈ میں نئی رعایتیں اور آفرز",
-      modalTitle: "ہارسٹاڈ دکانوں کی آفرز اور رعایت",
-      intro: "ہارسٹاڈ کی دکانوں میں موجودہ فعال رعایتیں۔",
-      empty: "اس وقت کوئی فعال آفر موجود نہیں ہے۔",
+      alertLabel: "ہارسٹاڈ میں اس ہفتے کی نئی رعایتیں",
+      modalTitle: "ہارسٹاڈ دکانوں کی ہفتہ وار آفرز",
+      tabWeekly: "📰 اس ہفتے کے اشتہارات",
+      tabLocal: "⭐ مقامی اور خصوصی آفرز",
+      weekPrefix: "ہفتہ",
+      weeklyIntro: "ہارسٹاڈ کی مشہور دکانوں کی ہفتہ وار رعایتوں کے براہِ راست سرکاری لنکس (ہر پیر کو نئی آفرز)۔",
+      localIntro: "مرکز کی انتظامیہ کی جانب سے شامل کردہ مقامی اور موسمی آفرز۔",
+      empty: "اس وقت کوئی اضافی مقامی آفر شامل نہیں — اس ہفتے کی تمام آفرز پہلے ٹیب میں دیکھیں۔",
+      openWeeklyBtn: "اس ہفتے کی آفرز کھولیں ↗",
       mapBtn: "📍 گوگل میپس ↗",
       linkBtn: "🔗 آفر کھولیں ↗",
+      catAll: "تمام دکانیں",
+      catGro: "گروسری",
+      catHome: "گھریلو سامان",
+      catTech: "الیکٹرانکس",
       endsIn: (d) => d <= 0 ? "⏳ آج آخری دن!" : (d === 1 ? "⏳ کل ختم ہو رہی ہے" : `⏳ ${d} دن باقی`)
     },
     so: {
       iconLabel: "Qiimo-dhimis",
-      alertLabel: "Qiimo-dhimis cusub oo ka jira Harstad",
+      alertLabel: "Qiimo-dhimiska toddobaadkan ee Harstad",
       modalTitle: "Qiimo-dhimista Dukaamada Harstad",
-      intro: "Qiimo-dhimiska hadda ka jira dukaamada magaalada Harstad.",
-      empty: "Ma jiraan qiimo-dhimis hadda shaqaynaya.",
+      tabWeekly: "📰 Wargeysyada Toddobaadkan",
+      tabLocal: "⭐ Qiimo-dhimis Gaar ah",
+      weekPrefix: "Usbuuca",
+      weeklyIntro: "Xiriiriyayaal rasmi ah oo toos u furaya qiimo-dhimiska toddobaadkan ee dukaamada Harstad (Isniin kasta).",
+      localIntro: "Qiimo-dhimis maxalli ah oo uu soo geliyay guddiga xarunta.",
+      empty: "Hadda ma jiraan qiimo-dhimis maxalli ah — ka eeg qaybta «Wargeysyada Toddobaadkan».",
+      openWeeklyBtn: "Fur qiimo-dhimiska ↗",
       mapBtn: "📍 Google Maps ↗",
       linkBtn: "🔗 Fur ↗",
+      catAll: "Dhammaan dukaamada",
+      catGro: "Raashinka",
+      catHome: "Guriga",
+      catTech: "Elektroonigga",
       endsIn: (d) => d <= 0 ? "⏳ Maalinta ugu dambaysa!" : (d === 1 ? "⏳ Berri ayay dhammaanaysaa" : `⏳ ${d} maalmood ayaa haray`)
     },
     tr: {
       iconLabel: "Harstad Fırsatları",
-      alertLabel: "Harstad'da yeni indirim ve fırsatlar",
-      modalTitle: "Harstad Mağaza İndirimleri & Fırsatlar",
-      intro: "Harstad'daki mağazalarda geçerli güncel indirimler.",
-      empty: "Şu anda aktif bir indirim bulunmuyor.",
+      alertLabel: "Harstad'da bu haftanın yeni indirimleri",
+      modalTitle: "Harstad Haftalık İndirim & Fırsatlar",
+      tabWeekly: "📰 Bu Haftanın Katalogları",
+      tabLocal: "⭐ Yerel & Özel Fırsatlar",
+      weekPrefix: "Hafta",
+      weeklyIntro: "Harstad'daki mağazaların her Pazartesi yenilenen haftalık indirim kataloglarına doğrudan resmî bağlantılar.",
+      localIntro: "Merkez yönetimi tarafından eklenen yerel ve dönemsel özel indirimler.",
+      empty: "Şu anda eklenmiş yerel fırsat yok — tüm haftalık kataloglar için ilk sekmeye bakın.",
+      openWeeklyBtn: "Haftalık Fırsatları Aç ↗",
       mapBtn: "📍 Google Maps ↗",
       linkBtn: "🔗 Fırsatı Aç ↗",
+      catAll: "Tüm Mağazalar",
+      catGro: "Market",
+      catHome: "Ev & Yaşam",
+      catTech: "Elektronik",
       endsIn: (d) => d <= 0 ? "⏳ Bugün son gün!" : (d === 1 ? "⏳ Yarın sona eriyor" : `⏳ ${d} gün kaldı`)
     },
     ku: {
       iconLabel: "Daxistinên Harstad",
-      alertLabel: "Daxistin û pêşniyarên nû li Harstad",
-      modalTitle: "Daxistinên Firoşgehên Harstad",
-      intro: "Daxistinên çalak ên firoşgehên li Harstadê.",
-      empty: "Niha daxistineke çalak tune ye.",
+      alertLabel: "Daxistinên vê hefteyê li Harstad",
+      modalTitle: "Daxistinên Heftane yên Harstad",
+      tabWeekly: "📰 Katalogên Vê Hefteyê",
+      tabLocal: "⭐ Daxistinên Herêmî",
+      weekPrefix: "Hefte",
+      weeklyIntro: "Girêdanên fermî yên katalogên daxistinan ên vê hefteyê li firoşgehên Harstadê (her Duşemê nû dibin).",
+      localIntro: "Daxistinên taybet ên ku ji aliyê rêveberiya navendê ve hatine zêdekirin.",
+      empty: "Niha daxistineke herêmî ya zêde tune ye — katalogên heftane di beşa yekem de bibîne.",
+      openWeeklyBtn: "Daxistinan Veke ↗",
       mapBtn: "📍 Google Maps ↗",
       linkBtn: "🔗 Pêşniyarê Veke ↗",
+      catAll: "Hemû Firoşgeh",
+      catGro: "Market",
+      catHome: "Mal û Jiyan",
+      catTech: "Elektronîk",
       endsIn: (d) => d <= 0 ? "⏳ Îro roja dawî ye!" : (d === 1 ? "⏳ Sibê diqede" : `⏳ ${d} roj man`)
     }
   };
 
+  const WEEKLY_DEAL_STORES = [
+    {
+      id: "wk_etilbudsavis", name: "eTilbudsavis — Harstad", cat: "all", icon: "📲",
+      url: "https://etilbudsavis.no/",
+      desc: {
+        nb: "Samler ukens kundeaviser fra alle store kjeder i Harstad og Norge på ett sted.",
+        en: "All weekly store flyers across Harstad and Norway gathered in one place.",
+        ar: "تطبيق ومنصة شاملة تجمع نشرات العروض الأسبوعية لجميع متاجر هارستاد والنرويج في مكان واحد.",
+        ur: "ہارسٹاڈ اور ناروے کی تمام بڑی دکانوں کے ہفتہ وار اشتہارات ایک جگہ۔",
+        so: "Hal meel ka hel dhammaan wargeysyada qiimo-dhimiska Harstad iyo Norway.",
+        tr: "Harstad ve Norveç'teki tüm büyük mağazaların haftalık broşürleri tek yerde.",
+        ku: "Hemû katalogên heftane yên firoşgehên Harstad û Norwêcê li yek cihî."
+      }
+    },
+    {
+      id: "wk_mattilbud", name: "Mattilbud — Dagligvare", cat: "all", icon: "🛒",
+      url: "https://mattilbud.no/",
+      desc: {
+        nb: "Sammenlign ukens mattilbud på tvers av REMA 1000, KIWI, Extra, Coop og Meny.",
+        en: "Compare this week's grocery deals across REMA 1000, KIWI, Extra, Coop, and Meny.",
+        ar: "مقارنة سريعة لأفضل عروض المواد الغذائية هذا الأسبوع بين REMA 1000 وKIWI وExtra وCoop وMeny.",
+        ur: "REMA 1000، KIWI، Extra اور Coop کی ہفتہ وار گروسری قیمتوں کا موازنہ کریں۔",
+        so: "Isbarbardhig qiimo-dhimiska raashinka ee REMA 1000, KIWI, Extra iyo Coop.",
+        tr: "REMA 1000, KIWI, Extra, Coop ve Meny haftalık gıda indirimlerini karşılaştırın.",
+        ku: "Daxistinên xwarinê yên REMA 1000, KIWI, Extra û Coop bi hev re berawird bike."
+      }
+    },
+    {
+      id: "wk_rema", name: "REMA 1000", cat: "gro", icon: "🔵",
+      url: "https://www.rema.no/kundeavis/",
+      desc: {
+        nb: "Ukens kundeavis og lave priser hos REMA 1000 i Harstad (bl.a. sentrum, Kanebogen og Seljestad).",
+        en: "This week's circular and everyday offers at REMA 1000 branches in Harstad.",
+        ar: "نشرة عروض هذا الأسبوع في فروع REMA 1000 بمدينة هارستاد (المركز وكانبوغن وغيرها).",
+        ur: "ہارسٹاڈ میں REMA 1000 کی اس ہفتے کی رعایتیں۔",
+        so: "Qiimo-dhimiska toddobaadkan ee REMA 1000 Harstad.",
+        tr: "Harstad REMA 1000 şubelerinin bu haftaki indirim kataloğu.",
+        ku: "Kataloga daxistinan a vê hefteyê ya REMA 1000 li Harstad."
+      }
+    },
+    {
+      id: "wk_kiwi", name: "KIWI", cat: "gro", icon: "🟢",
+      url: "https://kiwi.no/kundeavis/",
+      desc: {
+        nb: "Ukens tilbud, frukt & grønt og Trumf-fordeler hos KIWI i Harstad.",
+        en: "Weekly deals, fresh produce, and Trumf savings at KIWI in Harstad.",
+        ar: "عروض الأسبوع والخضار والفواكه الطازجة ومزايا Trumf في متاجر KIWI بهارستاد.",
+        ur: "ہارسٹاڈ میں KIWI کے ہفتہ وار پھل، سبزیاں اور آفرز۔",
+        so: "Qiimo-dhimiska toddobaadkan iyo khudaarta cusub ee KIWI Harstad.",
+        tr: "Harstad KIWI şubelerinde haftalık indirimler ve taze ürünler.",
+        ku: "Daxistinên heftane û fêkî û sebzeyên teze li KIWI Harstad."
+      }
+    },
+    {
+      id: "wk_extra", name: "Coop Extra", cat: "gro", icon: "🔴",
+      url: "https://www.coop.no/extra/kundeavis",
+      desc: {
+        nb: "Ukens kundeavis og medlemskupp hos Extra i Harstad.",
+        en: "Weekly flyer and Coop member specials at Extra stores in Harstad.",
+        ar: "نشرة هذا الأسبوع وعروض أعضاء Coop في فروع Coop Extra بهارستاد.",
+        ur: "ہارسٹاڈ میں Coop Extra کے ہفتہ وار ممبر آفرز۔",
+        so: "Qiimo-dhimiska toddobaadkan ee Coop Extra Harstad.",
+        tr: "Harstad Coop Extra mağazalarının haftalık broşürü ve üye fırsatları.",
+        ku: "Kataloga vê hefteyê ya Coop Extra li Harstad."
+      }
+    },
+    {
+      id: "wk_coop", name: "Coop Obs & Coop Prix", cat: "gro", icon: "🛍️",
+      url: "https://www.coop.no/kundeaviser",
+      desc: {
+        nb: "Alle ukens kundeaviser fra Coop Obs, Coop Prix og Coop Mega (inkl. familiepakker).",
+        en: "Weekly flyers from Coop Obs, Coop Prix, and Coop Mega including family packs.",
+        ar: "نشرات الأسبوع من Coop Obs وCoop Prix وCoop Mega بما فيها عروض العبوات العائلية.",
+        ur: "Coop Obs اور Coop Prix کی ہفتہ وار فیملی آفرز۔",
+        so: "Wargeysyada toddobaadkan ee Coop Obs iyo Coop Prix.",
+        tr: "Coop Obs, Coop Prix ve Coop Mega haftalık aile paketi fırsatları.",
+        ku: "Katalogên heftane yên Coop Obs û Coop Prix."
+      }
+    },
+    {
+      id: "wk_meny", name: "MENY", cat: "gro", icon: "🍽️",
+      url: "https://meny.no/tilbud/",
+      desc: {
+        nb: "Ukens ferskvarer, sjømat og middagstilbud hos MENY.",
+        en: "Weekly fresh seafood, bakery, and dinner offers at MENY.",
+        ar: "عروض الأسبوع على الأسماك الطازجة والمخبوزات والمنتجات المختارة في MENY.",
+        ur: "MENY پر تازہ مچھلی اور ہفتہ وار خصوصی آفرز۔",
+        so: "Qiimo-dhimiska toddobaadkan ee kalluunka iyo cuntada cusub ee MENY.",
+        tr: "MENY haftalık taze deniz ürünleri ve market indirimleri.",
+        ku: "Daxistinên heftane yên xwarinên teze li MENY."
+      }
+    },
+    {
+      id: "wk_europris", name: "Europris", cat: "home", icon: "🏠",
+      url: "https://www.europris.no/kundeavis",
+      desc: {
+        nb: "Ukens kupp på husholdning, rengjøring, kjøkkenutstyr og sesongvarer i Harstad.",
+        en: "Weekly bargains on household goods, cleaning supplies, kitchenware, and seasonal items.",
+        ar: "عروض الأسبوع على مستلزمات المنزل والمنظفات وأدوات المطبخ واللوازم الموسمية في هارستاد.",
+        ur: "گھریلو اشیاء، صفائی اور کچن کے سامان پر ہفتہ وار رعایتیں۔",
+        so: "Qiimo-dhimiska alaabta guriga iyo jikada ee Europris Harstad.",
+        tr: "Harstad Europris'te ev, temizlik ve mutfak ürünlerinde haftalık fırsatlar.",
+        ku: "Daxistinên heftane yên kelûpelên malê li Europris Harstad."
+      }
+    },
+    {
+      id: "wk_elkjop", name: "Elkjøp", cat: "tech", icon: "⚡",
+      url: "https://www.elkjop.no/kampanje",
+      desc: {
+        nb: "Ukens kampanjer på elektronikk, hvitevarer og småelektrisk i Harstad.",
+        en: "Weekly deals on electronics, home appliances, and tech in Harstad.",
+        ar: "عروض الأسبوع على الإلكترونيات والأجهزة المنزلية والهواتف في Elkjøp بهارستاد.",
+        ur: "الیکٹرانکس اور گھریلو آلات پر ہفتہ وار مہمات۔",
+        so: "Qiimo-dhimiska qalabka korontada iyo elektiroonigga ee Elkjøp.",
+        tr: "Elektronik ve beyaz eşyada haftalık Elkjøp kampanyaları.",
+        ku: "Kampanyayên heftane yên elektronîk û amûrên malê li Elkjøp."
+      }
+    }
+  ];
+
+  window.NKS_GET_WEEKLY_DEAL_STORES = function () {
+    return WEEKLY_DEAL_STORES.map(s => ({ id: s.id, name: s.name, icon: s.icon }));
+  };
+
+  let dealsActiveTab = "weekly"; // "weekly" | "local"
   let highlightedDealId = "";
+
+  function getHarstadIsoWeekInfo() {
+    const p = getHarstadNowParts();
+    const d = new Date(Date.UTC(p.year, p.month - 1, p.day));
+    const dayNum = d.getUTCDay() || 7; // Mon=1 .. Sun=7
+    const mon = new Date(d.getTime() - (dayNum - 1) * 86400000);
+    const sun = new Date(mon.getTime() + 6 * 86400000);
+    const thurs = new Date(mon.getTime() + 3 * 86400000);
+    const isoYear = thurs.getUTCFullYear();
+    const yearStart = new Date(Date.UTC(isoYear, 0, 1));
+    const weekNum = Math.ceil((((thurs - yearStart) / 86400000) + 1) / 7);
+    const fmtDm = (dt) => `${String(dt.getUTCDate()).padStart(2, "0")}.${String(dt.getUTCMonth() + 1).padStart(2, "0")}`;
+    return {
+      isoYear,
+      weekNum,
+      weekKey: `${isoYear}-W${String(weekNum).padStart(2, "0")}`,
+      rangeDisp: `${fmtDm(mon)} – ${fmtDm(sun)}`
+    };
+  }
+
+  function getVisibleWeeklyDealStores() {
+    const vis = (S.get().visibility) || {};
+    if (vis.dealsWeekly === false) return [];
+    const hidden = new Set(Array.isArray(vis.hiddenWeeklyStores) ? vis.hiddenWeeklyStores : []);
+    return WEEKLY_DEAL_STORES.filter(st => !hidden.has(st.id));
+  }
 
   function getSiteOriginUrl() {
     try {
@@ -265,6 +479,15 @@
     return deals.map(d => `${d.id}:${d.updatedAt || ""}:${d.startDate || ""}:${d.endDate || ""}:${d.badge || ""}:${d.storeName || ""}`).join("|");
   }
 
+  function getCombinedDealsAlertFingerprint() {
+    const wkStores = getVisibleWeeklyDealStores();
+    const customDeals = getActiveDeals();
+    const wk = getHarstadIsoWeekInfo();
+    const wkPart = wkStores.length ? `WK:${wk.weekKey}` : "";
+    const custPart = customDeals.length ? `CU:${getDealsFingerprint(customDeals)}` : "";
+    return [wkPart, custPart].filter(Boolean).join("|");
+  }
+
   function renderDealsAlertPill() {
     const row = document.getElementById("section-deals-alert");
     const txtEl = document.getElementById("deals-alert-text");
@@ -275,21 +498,30 @@
       row.style.display = "none";
       return;
     }
-    const deals = getActiveDeals();
-    if (!deals.length) {
+    const wkStores = getVisibleWeeklyDealStores();
+    const customDeals = getActiveDeals();
+    const totalCount = wkStores.length + customDeals.length;
+    if (!totalCount) {
       row.style.display = "none";
       return;
     }
-    const fp = getDealsFingerprint(deals);
+    const fp = getCombinedDealsAlertFingerprint();
     const seenFp = localStorage.getItem("nks_seen_deals_fp") || "";
     if (seenFp === fp) {
       row.style.display = "none";
       return;
     }
     const ui = DEALS_UI[currentLang] || DEALS_UI.nb;
-    const storeNames = [...new Set(deals.map(d => d.storeName).filter(Boolean))].slice(0, 2).join(" • ");
-    if (txtEl) txtEl.textContent = storeNames ? `${ui.alertLabel} — ${storeNames}` : ui.alertLabel;
-    if (cntEl) cntEl.textContent = String(deals.length);
+    const wk = getHarstadIsoWeekInfo();
+    const featuredNames = [
+      ...customDeals.map(d => d.storeName).filter(Boolean),
+      ...wkStores.filter(s => s.cat === "gro").map(s => s.name)
+    ];
+    const previewNames = [...new Set(featuredNames)].slice(0, 3).join(" • ");
+    if (txtEl) {
+      txtEl.textContent = `${ui.alertLabel} (${ui.weekPrefix} ${wk.weekNum})${previewNames ? " — " + previewNames : ""}`;
+    }
+    if (cntEl) cntEl.textContent = String(totalCount);
     row.style.display = "flex";
   }
 
@@ -297,56 +529,115 @@
     const body = document.getElementById("deals-modal-body");
     if (!body) return;
     const ui = DEALS_UI[currentLang] || DEALS_UI.nb;
+    const wk = getHarstadIsoWeekInfo();
+    const wkStores = getVisibleWeeklyDealStores();
     const deals = getActiveDeals();
-    if (deals.length) {
-      try { localStorage.setItem("nks_seen_deals_fp", getDealsFingerprint(deals)); } catch {}
+
+    const fp = getCombinedDealsAlertFingerprint();
+    if (fp) {
+      try { localStorage.setItem("nks_seen_deals_fp", fp); } catch {}
       renderDealsAlertPill();
     }
-    const today = getTodayHarstadISO();
-    const origin = getSiteOriginUrl();
-    const cards = deals.map(d => {
-      const title = U.pickLang(d.title, currentLang);
-      const desc = U.pickLang(d.desc, currentLang);
-      const daysLeft = d.endDate ? diffIsoDays(today, d.endDate) : 99;
-      const mapHref = d.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((d.storeName || "") + " " + (d.address || "Harstad"))}`;
-      const directUrl = `${origin}?open=deals&id=${encodeURIComponent(d.id)}`;
-      const waText = [
-        `🏷️ *${title}*`,
-        d.storeName ? `🏪 ${d.storeName}${d.address ? " – " + d.address : ""}` : "",
-        d.badge ? `🔥 ${d.badge}` : "",
-        desc || "",
-        d.endDate ? `📅 ${d.startDate ? d.startDate + " → " : ""}${d.endDate}` : "",
-        `🔗 ${directUrl}`,
-        `🌐 ${origin}`
-      ].filter(Boolean).join("\n");
-      const isHl = highlightedDealId && highlightedDealId === d.id;
-      return `
-        <article class="deal-card ${isHl ? "is-highlighted" : ""}" data-deal-card-id="${U.escapeHtml(d.id)}">
-          <div>
-            <div class="deal-card-top">
-              <div>
-                <h4 style="margin:0;color:var(--andalus-deep);">${U.escapeHtml(title)}</h4>
-                <div style="font-size:0.82rem;font-weight:700;color:var(--andalus-royal);margin-top:3px;">🏪 ${U.escapeHtml(d.storeName || "")}${d.address ? ` • ${U.escapeHtml(d.address)}` : ""}</div>
-              </div>
-              ${d.badge ? `<span class="deal-badge">${U.escapeHtml(d.badge)}</span>` : ""}
-            </div>
-            <p style="margin:8px 0 0;font-size:0.86rem;color:var(--ink-muted);line-height:1.6;">${U.escapeHtml(desc)}</p>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px dashed var(--border);">
-            <span class="deal-meta-dates">${d.endDate ? U.escapeHtml(ui.endsIn(daysLeft)) : ""}</span>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <a href="${U.escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(ui.mapBtn)}</a>
-              ${d.url ? `<a href="${U.escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.linkBtn)}</a>` : ""}
-              <button type="button" class="btn btn-sm btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}">💬 ${U.escapeHtml(getWaIcsUi().waShort)}</button>
-            </div>
-          </div>
-        </article>`;
-    }).join("");
 
-    body.innerHTML = `
-      <p class="alert-box alert-info" style="font-size:0.86rem;">${U.escapeHtml(ui.intro)}</p>
-      ${deals.length ? `<div class="hg-grid">${cards}</div>` : `<div class="alert-box alert-warn">${U.escapeHtml(ui.empty)}</div>`}
-    `;
+    if (highlightedDealId) {
+      dealsActiveTab = "local";
+    } else if (!wkStores.length && deals.length) {
+      dealsActiveTab = "local";
+    }
+
+    const origin = getSiteOriginUrl();
+    const today = getTodayHarstadISO();
+    const catLbl = (c) => c === "gro" ? ui.catGro : (c === "home" ? ui.catHome : (c === "tech" ? ui.catTech : ui.catAll));
+
+    const tabsHtml = `
+      <div class="admin-tabs" style="margin-bottom:12px;">
+        ${wkStores.length ? `<button type="button" class="admin-tab-btn ${dealsActiveTab === "weekly" ? "active" : ""}" data-deals-tab="weekly">${U.escapeHtml(ui.tabWeekly)} (${ui.weekPrefix} ${wk.weekNum})</button>` : ""}
+        <button type="button" class="admin-tab-btn ${dealsActiveTab === "local" ? "active" : ""}" data-deals-tab="local">${U.escapeHtml(ui.tabLocal)} (${deals.length})</button>
+      </div>`;
+
+    let contentHtml = "";
+    if (dealsActiveTab === "weekly" && wkStores.length) {
+      const weeklyCards = wkStores.map(st => {
+        const desc = U.pickLang(st.desc, currentLang);
+        const directUrl = `${origin}?open=deals&tab=weekly`;
+        const waText = [
+          `🏷️ *${st.name}* (${ui.weekPrefix} ${wk.weekNum} • ${wk.rangeDisp})`,
+          desc,
+          `🔗 ${st.url}`,
+          `🏛️ ${U.tMain("brandName")} – Harstad`,
+          `🌐 ${directUrl}`
+        ].filter(Boolean).join("\n");
+        return `
+          <article class="deal-card">
+            <div>
+              <div class="deal-card-top">
+                <div>
+                  <h4 style="margin:0;color:var(--andalus-deep);">${st.icon} ${U.escapeHtml(st.name)}</h4>
+                </div>
+                <span class="deal-badge">${U.escapeHtml(catLbl(st.cat))}</span>
+              </div>
+              <p style="margin:8px 0 0;font-size:0.85rem;color:var(--ink-muted);line-height:1.6;">${U.escapeHtml(desc)}</p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px dashed var(--border);">
+              <span class="deal-meta-dates">📅 ${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <a href="${U.escapeHtml(st.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.openWeeklyBtn)}</a>
+                <button type="button" class="btn btn-sm btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}">💬 ${U.escapeHtml(getWaIcsUi().waShort)}</button>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+
+      contentHtml = `
+        <p class="alert-box alert-info" style="font-size:0.85rem;">📅 <strong>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</strong> — ${U.escapeHtml(ui.weeklyIntro)}</p>
+        <div class="hg-grid">${weeklyCards}</div>`;
+    } else {
+      const cards = deals.map(d => {
+        const title = U.pickLang(d.title, currentLang);
+        const desc = U.pickLang(d.desc, currentLang);
+        const daysLeft = d.endDate ? diffIsoDays(today, d.endDate) : 99;
+        const mapHref = d.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((d.storeName || "") + " " + (d.address || "Harstad"))}`;
+        const directUrl = `${origin}?open=deals&id=${encodeURIComponent(d.id)}`;
+        const waText = [
+          `🏷️ *${title}*`,
+          d.storeName ? `🏪 ${d.storeName}${d.address ? " – " + d.address : ""}` : "",
+          d.badge ? `🔥 ${d.badge}` : "",
+          desc || "",
+          d.endDate ? `📅 ${d.startDate ? d.startDate + " → " : ""}${d.endDate}` : "",
+          `🔗 ${directUrl}`,
+          `🌐 ${origin}`
+        ].filter(Boolean).join("\n");
+        const isHl = highlightedDealId && highlightedDealId === d.id;
+        return `
+          <article class="deal-card ${isHl ? "is-highlighted" : ""}" data-deal-card-id="${U.escapeHtml(d.id)}">
+            <div>
+              <div class="deal-card-top">
+                <div>
+                  <h4 style="margin:0;color:var(--andalus-deep);">${U.escapeHtml(title)}</h4>
+                  <div style="font-size:0.82rem;font-weight:700;color:var(--andalus-royal);margin-top:3px;">🏪 ${U.escapeHtml(d.storeName || "")}${d.address ? ` • ${U.escapeHtml(d.address)}` : ""}</div>
+                </div>
+                ${d.badge ? `<span class="deal-badge">${U.escapeHtml(d.badge)}</span>` : ""}
+              </div>
+              <p style="margin:8px 0 0;font-size:0.86rem;color:var(--ink-muted);line-height:1.6;">${U.escapeHtml(desc)}</p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px dashed var(--border);">
+              <span class="deal-meta-dates">${d.endDate ? U.escapeHtml(ui.endsIn(daysLeft)) : ""}</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <a href="${U.escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(ui.mapBtn)}</a>
+                ${d.url ? `<a href="${U.escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.linkBtn)}</a>` : ""}
+                <button type="button" class="btn btn-sm btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}">💬 ${U.escapeHtml(getWaIcsUi().waShort)}</button>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+
+      contentHtml = `
+        <p class="alert-box alert-info" style="font-size:0.85rem;">${U.escapeHtml(ui.localIntro)}</p>
+        ${deals.length ? `<div class="hg-grid">${cards}</div>` : `<div class="alert-box alert-warn">${U.escapeHtml(ui.empty)}</div>`}`;
+    }
+
+    body.innerHTML = tabsHtml + contentHtml;
+
     if (highlightedDealId) {
       const targetEl = body.querySelector(`[data-deal-card-id="${highlightedDealId.replace(/"/g, "")}"]`);
       if (targetEl) setTimeout(() => targetEl.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
@@ -5970,13 +6261,15 @@
 
       if (e.target.closest("#btn-dismiss-deals-alert")) {
         e.stopPropagation();
-        const deals = getActiveDeals();
-        if (deals.length) {
-          try { localStorage.setItem("nks_seen_deals_fp", getDealsFingerprint(deals)); } catch {}
+        const fp = getCombinedDealsAlertFingerprint();
+        if (fp) {
+          try { localStorage.setItem("nks_seen_deals_fp", fp); } catch {}
         }
         renderDealsAlertPill();
         return;
       }
+      const dTab = e.target.closest("[data-deals-tab]");
+      if (dTab) { dealsActiveTab = dTab.dataset.dealsTab; renderDealsModal(); return; }
       if (e.target.closest("#btn-open-deals-alert")) {
         openModal("modal-deals");
         return;
@@ -6163,6 +6456,8 @@
       } else if (openType === "holidays") {
         setTimeout(() => openModal("modal-holidays"), 200);
       } else if (openType === "deals") {
+        const tParam = (sp.get("tab") || "").toLowerCase();
+        if (tParam === "weekly" || tParam === "local") dealsActiveTab = tParam;
         highlightedDealId = itemId || "";
         setTimeout(() => openModal("modal-deals"), 200);
       } else if (openType === "monthly-plan") {
