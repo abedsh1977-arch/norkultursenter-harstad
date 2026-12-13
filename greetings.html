@@ -12,11 +12,11 @@
   <script>
     (function(){try{var l=localStorage.getItem("nks_lang")||"nb";if(/^(nb|en|ar|ur|so|tr|ku)$/.test(l)){document.documentElement.lang=l;document.documentElement.dir=(l==="ar"||l==="ur")?"rtl":"ltr";}}catch(e){}})();
   </script>
-  <link rel="icon" type="image/png" href="images/logo-main.png?v=10.58" />
+  <link rel="icon" type="image/png" href="images/logo-main.png?v=10.59" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.58" />
+  <link rel="stylesheet" href="css/styles.css?v=10.59" />
   <style id="nks-news-typography-styles">
     .news-card-title {
       font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif !important;
@@ -97,16 +97,24 @@
       border-radius: 10px !important;
       filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.38)) !important;
     }
+    .news-thumb-wrap {
+      position: relative !important;
+    }
     .img-watermark {
+      position: absolute !important;
+      top: 6px !important;
+      left: 6px !important;
+      right: auto !important;
+      z-index: 4 !important;
       background: transparent !important;
       border: none !important;
       border-radius: 0 !important;
       box-shadow: none !important;
       padding: 0 !important;
-      width: 44px !important;
-      height: 44px !important;
+      width: 48px !important;
+      height: 48px !important;
       object-fit: contain !important;
-      opacity: 0.92 !important;
+      opacity: 0.96 !important;
       filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.58)) !important;
       pointer-events: none !important;
     }
@@ -117,7 +125,7 @@
     <div class="container header-inner">
       <a href="index.html" class="brand-link">
         <div class="header-logo-wrap">
-          <img src="images/logo-main.png?v=10.58" alt="Nor Kultursenter Harstad" />
+          <img src="images/logo-main.png?v=10.59" alt="Nor Kultursenter Harstad" />
         </div>
         <div class="brand-text">
           <span class="brand-name">Nor Kultursenter</span>
@@ -156,9 +164,9 @@
     </div>
   </main>
 
-  <script src="js/translations.js?v=10.58"></script>
-  <script src="js/site-data.js?v=10.58"></script>
-  <script src="js/auth-admin.js?v=10.58"></script>
+  <script src="js/translations.js?v=10.59"></script>
+  <script src="js/site-data.js?v=10.59"></script>
+  <script src="js/auth-admin.js?v=10.59"></script>
   <script>
     (function () {
       const U = window.NKS_UTILS;
@@ -350,6 +358,6 @@
   <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-sync.js?v=10.58"></script>
+  <script src="js/firebase-sync.js?v=10.59"></script>
 </body>
 </html>

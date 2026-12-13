@@ -880,10 +880,14 @@
   async function buildMonthlyPrayerA4PdfBlob(year, month) {
     const W = 1240;
     const H = 1754;
+    const SCALE = 1.6; // ~240 DPI crisp print & razor-sharp emblem
     const canvas = document.createElement("canvas");
-    canvas.width = W;
-    canvas.height = H;
+    canvas.width = Math.round(W * SCALE);
+    canvas.height = Math.round(H * SCALE);
     const ctx = canvas.getContext("2d");
+    ctx.scale(SCALE, SCALE);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
     const isRtl = currentLang === "ar" || currentLang === "ur";
     const fontFamily = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
 
@@ -902,11 +906,11 @@
 
     // Header banner (Royal Andalusian Navy)
     ctx.fillStyle = "#0b2239";
-    ctx.fillRect(46, 46, W - 92, 138);
+    ctx.fillRect(46, 46, W - 92, 144);
     ctx.fillStyle = "#c99738";
-    ctx.fillRect(46, 180, W - 92, 5);
+    ctx.fillRect(46, 186, W - 92, 5);
 
-    // Try loading logo cleanly
+    // Load high-resolution center emblem seamlessly (no white box)
     const loadImg = (src) => new Promise((resolve) => {
       const im = new Image();
       im.crossOrigin = "anonymous";
@@ -914,13 +918,18 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = await loadImg("images/logo.png");
+    const logoIm = (await loadImg("images/logo-main.png?v=10.59")) || (await loadImg("images/logo.png"));
     if (logoIm) {
-      const lx = isRtl ? W - 166 : 68;
+      const logoSize = 116;
+      const lx = isRtl ? W - 46 - 18 - logoSize : 46 + 18;
+      const ly = 46 + Math.round((140 - logoSize) / 2);
       ctx.save();
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(lx - 4, 64, 102, 102);
-      ctx.drawImage(logoIm, lx, 68, 94, 94);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 2;
+      ctx.drawImage(logoIm, lx, ly, logoSize, logoSize);
       ctx.restore();
     }
 
@@ -931,7 +940,7 @@
 
     ctx.direction = isRtl ? "rtl" : "ltr";
     ctx.textAlign = isRtl ? "right" : "left";
-    const textAnchorX = isRtl ? W - 190 : 190;
+    const textAnchorX = isRtl ? W - 198 : 198;
 
     ctx.fillStyle = "#ffffff";
     ctx.font = `800 32px ${fontFamily}`;
@@ -939,22 +948,22 @@
 
     ctx.fillStyle = "#f6dc9b";
     ctx.font = `700 22px ${fontFamily}`;
-    ctx.fillText(`${hijriTitle}  •  ${U.tMain("jumuah")}: ${jumuahTime}`, textAnchorX, 138);
+    ctx.fillText(`${hijriTitle}  •  ${U.tMain("jumuah")}: ${jumuahTime}`, textAnchorX, 139);
 
     ctx.fillStyle = "rgba(255,255,255,0.86)";
     ctx.font = `600 18px ${fontFamily}`;
-    ctx.fillText(`${U.tMain("footerAddress")}  •  norkultursenter.no`, textAnchorX, 168);
+    ctx.fillText(`${U.tMain("footerAddress")}  •  norkultursenter.no`, textAnchorX, 170);
 
     // Table geometry
     const tableX = 56;
     const tableW = W - 112;
-    const startY = 206;
+    const startY = 210;
     const daysInMonth = new Date(year, month, 0).getDate();
     const headerH = 48;
     const availH = H - startY - 86;
     const rowH = Math.min(46, Math.floor((availH - headerH) / daysInMonth));
 
-    // Columns (7 columns: Date/Holiday + 6 times)
+    // Columns (7 columns: Date/Islamic Occasion + 6 times)
     const colWidths = [350, 128, 128, 130, 128, 130, 134];
     const colTitles = [
       "#",
@@ -984,19 +993,17 @@
       ctx.fillText(lbl, colX[ci].x + colX[ci].w / 2, startY + headerH / 2);
     });
 
-    // Data rows
+    // Data rows (Islamic occasions & Eids ONLY)
     for (let d = 1; d <= daysInMonth; d++) {
       const ry = startY + headerH + (d - 1) * rowH;
       const t = window.TawkitEngine.computeDay(year, month, d);
       const dt = new Date(year, month - 1, d);
       const isFri = dt.getDay() === 5;
       const iso = `${year}-${String(month).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-      const dayHols = getHolidaysOnIso(iso);
+      const islHols = getIslamicHolidaysOnIso(iso);
 
-      if (dayHols.length) {
-        ctx.fillStyle = dayHols.some(h => h.kind === "eid" || h.kind === "islamic")
-          ? "#ecfdf5"
-          : (dayHols.some(h => h.kind === "norway") ? "#fef2f2" : "#f0f9ff");
+      if (islHols.length) {
+        ctx.fillStyle = "#ecfdf5";
       } else if (isFri) {
         ctx.fillStyle = "#fdf6e7";
       } else {
@@ -1009,17 +1016,17 @@
       ctx.strokeRect(tableX, ry, tableW, rowH);
 
       const dateText = `${String(d).padStart(2, "0")}.${String(month).padStart(2, "0")}`;
-      const holSuffix = dayHols.length ? ` • ${U.pickLang(dayHols[0].names, currentLang)}` : "";
-      const dateFull = (dateText + holSuffix).slice(0, 34);
+      const holSuffix = islHols.length ? ` • ${U.pickLang(islHols[0].names, currentLang)}` : "";
+      const dateFull = dateText + holSuffix;
       const vals = [dateFull, t.fajr, t.sunrise, t.dhuhr, t.asr, t.maghrib, t.isha];
 
       vals.forEach((val, ci) => {
-        ctx.fillStyle = (ci === 0 && dayHols.length) ? "#991b1b" : "#0b2239";
-        ctx.font = `${(isFri || dayHols.length) ? "800" : "600"} ${ci === 0 ? 18 : 20}px ${fontFamily}`;
+        ctx.fillStyle = (ci === 0 && islHols.length) ? "#065f46" : "#0b2239";
+        ctx.font = `${(isFri || islHols.length) ? "800" : "600"} ${ci === 0 ? 18 : 20}px ${fontFamily}`;
         if (ci === 0) {
           ctx.textAlign = isRtl ? "right" : "left";
           const padX = isRtl ? colX[ci].x + colX[ci].w - 12 : colX[ci].x + 12;
-          ctx.fillText(val, padX, ry + rowH / 2);
+          ctx.fillText(val, padX, ry + rowH / 2, colX[ci].w - 22);
         } else {
           ctx.textAlign = "center";
           ctx.fillText(val, colX[ci].x + colX[ci].w / 2, ry + rowH / 2);
@@ -1034,12 +1041,12 @@
     ctx.font = `700 17px ${fontFamily}`;
     ctx.fillText(`${U.tMain("footerOrgName")}  •  ${U.tMain("sourceTawkit")}  •  https://norkultursenter.no`, W / 2, H - 54);
 
-    const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.9);
+    const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.95);
     const b64 = jpegDataUrl.split(",")[1];
     const binStr = atob(b64);
     const bytes = new Uint8Array(binStr.length);
     for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
-    return wrapJpegBytesAsA4PdfBlob(bytes, W, H);
+    return wrapJpegBytesAsA4PdfBlob(bytes, canvas.width, canvas.height);
   }
 
   async function shareMonthlyPlanPdfWhatsApp() {
@@ -2211,6 +2218,10 @@
     return getAllHolidaysForYear(y).filter(h => h.iso === isoDate);
   }
 
+  function getIslamicHolidaysOnIso(isoDate) {
+    return getHolidaysOnIso(isoDate).filter(h => h && (h.kind === "eid" || h.kind === "islamic"));
+  }
+
   function diffIsoDays(fromIso, toIso) {
     const [y1, m1, d1] = fromIso.split("-").map(Number);
     const [y2, m2, d2] = toIso.split("-").map(Number);
@@ -3258,19 +3269,14 @@
       const dt = new Date(year, month - 1, d);
       const isFri = dt.getDay() === 5;
       const iso = `${year}-${String(month).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-      const dayHols = getHolidaysOnIso(iso);
-      const holBadges = dayHols.map(h => {
+      const islHols = getIslamicHolidaysOnIso(iso);
+      const holBadges = islHols.map(h => {
         const nm = U.pickLang(h.names, currentLang);
-        const cls = h.kind === "norway" ? "mp-hol-tag" : (h.kind === "school" ? "mp-hol-tag is-sch" : "mp-hol-tag is-isl");
-        const ic = h.kind === "norway" ? "🇳🇴" : (h.kind === "eid" ? "🕌" : (h.kind === "school" ? "🏫" : "🌙"));
-        return `<span class="${cls}" title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}">${ic} ${U.escapeHtml(nm)}</span>`;
+        const ic = h.kind === "eid" ? "🕌" : "🌙";
+        return `<span class="mp-hol-tag is-isl" title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}">${ic} ${U.escapeHtml(nm)}</span>`;
       }).join("");
-      const rowBg = dayHols.length
-        ? (dayHols.some(h => h.kind === "eid" || h.kind === "islamic")
-            ? "background:#ecfdf5;font-weight:800;"
-            : (dayHols.some(h => h.kind === "norway")
-                ? "background:#fef2f2;font-weight:800;"
-                : "background:#f0f9ff;font-weight:700;"))
+      const rowBg = islHols.length
+        ? "background:#ecfdf5;font-weight:800;"
         : (isFri ? "font-weight:800;background:#fdf6e7;" : "");
       rows.push(`
         <tr style="${rowBg}">
@@ -3292,7 +3298,7 @@
     const tableHtml = `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:10px;">
-          <img src="images/logo.png" style="width:50px;height:50px;border-radius:8px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.59" style="width:54px;height:54px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.05rem;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)} <span style="font-size:0.86rem;color:#8a6116;">(${U.escapeHtml(formatHijriDate(new Date(year, month - 1, 15), currentLang))})</span></h4>
             <div style="font-size:0.8rem;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>

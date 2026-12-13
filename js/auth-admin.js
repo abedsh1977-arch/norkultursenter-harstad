@@ -904,20 +904,13 @@
   // =========================================================================
   // CLEAN IMAGE OPTIMIZER + SINGLE NON-DUPLICATING WATERMARK HELPERS
   // =========================================================================
-  function needsOverlayWatermark(src, cleanFlag) {
-    const s = String(src || "").trim();
-    if (!s) return false;
-    // Newly uploaded clean images & unbaked seed gradients get the single crisp CSS overlay
-    if (cleanFlag === true) return true;
-    // Legacy uploaded data URLs already had the logo baked into their top-left pixels — never add a second overlay!
-    if (/^data:image\//i.test(s)) return false;
-    // Static image paths (images/...) have no baked watermark — render single CSS overlay
-    return true;
+  function needsOverlayWatermark(src) {
+    return Boolean(String(src || "").trim());
   }
 
-  function watermarkImgHtml(src, cleanFlag) {
-    return needsOverlayWatermark(src, cleanFlag)
-      ? `<img src="images/watermark-shield.png?v=10.58" class="img-watermark" alt="" />`
+  function watermarkImgHtml(src) {
+    return needsOverlayWatermark(src)
+      ? `<img src="images/watermark-shield.png?v=10.59" class="img-watermark" alt="" />`
       : "";
   }
 
