@@ -6,19 +6,20 @@
   <title>Nor Kultursenter Harstad — Strandgata 19</title>
   <meta name="description" content="Nor Kultursenter Harstad (Org.nr. 995 361 485) – Bønnetider for Harstad, Koranskolen, nyheter, medlemskap og aktiviteter i Strandgata 19." />
   <meta name="theme-color" content="#0b2239" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https: wss:;" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://norkultursenter.no/" />
   <meta property="og:title" content="Nor Kultursenter Harstad" />
   <meta property="og:description" content="Bønnetider for Harstad, Koranskolen, nyheter, offentlige helligdager og aktiviteter ved Nor Kultursenter Harstad (Strandgata 19)." />
-  <meta property="og:image" content="https://norkultursenter.no/images/logo.png" />
+  <meta property="og:image" content="https://norkultursenter.no/images/logo-main.png?v=10.67" />
   <script>
     (function(){try{var l=localStorage.getItem("nks_lang");if(l&&/^(nb|en|ar|ur|so|tr|ku)$/.test(l)){document.documentElement.lang=l;document.documentElement.dir=(l==="ar"||l==="ur")?"rtl":"ltr";}}catch(e){}})();
   </script>
-  <link rel="icon" type="image/png" href="images/logo-main.png?v=10.66" />
+  <link rel="icon" type="image/png" href="images/logo-main.png?v=10.67" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.66" />
+  <link rel="stylesheet" href="css/styles.css?v=10.67" />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <style id="nks-quran-reader-styles">
     .qr-toolbar {
@@ -2098,6 +2099,212 @@
       background: #10b981;
     }
   </style>
+  <style id="nks-fuel-and-ux-styles">
+    /* Dual Currency + Harstad Fuel Strip (Sleek & Balanced) */
+    #section-currency-bar.currency-strip-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      padding: 4px 12px;
+    }
+    .fuel-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 253, 247, 0.96) 0%, rgba(246, 238, 217, 0.94) 100%);
+      border: 1px solid rgba(201, 151, 56, 0.55);
+      box-shadow: 0 2px 8px rgba(11, 34, 57, 0.08);
+      color: #0b2239;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .fuel-pill:hover,
+    .fuel-pill:focus-visible {
+      transform: translateY(-1px);
+      border-color: #c99738;
+      box-shadow: 0 5px 14px rgba(11, 34, 57, 0.15);
+    }
+    .fuel-pill-ico {
+      width: 21px;
+      height: 21px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .fuel-pill-lbl {
+      color: #0b2239;
+      font-weight: 800;
+    }
+    .fuel-pill-pair {
+      color: #1e293b;
+      white-space: nowrap;
+    }
+    .fuel-pill-pair strong {
+      color: #065f46;
+      font-weight: 900;
+    }
+    .fuel-pill-dot {
+      opacity: 0.4;
+    }
+    /* Fuel Modal Stats & Station Cards */
+    .fuel-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .fuel-stat-card {
+      background: #f8fbff;
+      border: 1.5px solid #d5e1ee;
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .fuel-stat-card.is-low {
+      background: #ecfdf5;
+      border-color: #86efac;
+    }
+    .fuel-stat-card.is-spread {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+    .fuel-stat-card.is-high {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+    .fuel-stat-val {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #0b2239;
+      direction: ltr;
+    }
+    .fuel-stat-card.is-low .fuel-stat-val { color: #065f46; }
+    .fuel-stat-card.is-high .fuel-stat-val { color: #b91c1c; }
+    .fuel-stat-lbl {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #475569;
+    }
+    .fuel-station-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .fuel-station-card {
+      background: #ffffff;
+      border: 1.5px solid #dce4ee;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(11, 34, 57, 0.04);
+    }
+    .fuel-station-card.is-cheapest {
+      border-color: #10b981;
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdf7 100%);
+    }
+    .fuel-station-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .fuel-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 58px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      color: #ffffff;
+      background: #0b2239;
+      flex-shrink: 0;
+    }
+    .fuel-brand-badge.br-unox { background: #eab308; color: #0b2239; }
+    .fuel-brand-badge.br-circlek { background: #dc2626; color: #ffffff; }
+    .fuel-brand-badge.br-yx { background: #be123c; color: #ffffff; }
+    .fuel-brand-badge.br-st1 { background: #f59e0b; color: #7c2d12; }
+    .fuel-price-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 10px;
+      background: #0b2239;
+      color: #f6dc9b;
+      font-weight: 900;
+      font-size: 1rem;
+      direction: ltr;
+      min-width: 96px;
+    }
+    .fuel-station-card.is-cheapest .fuel-price-chip {
+      background: #065f46;
+      color: #ffffff;
+    }
+    .fuel-age-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #059669;
+    }
+    .fuel-age-tag.is-stale {
+      color: #b45309;
+    }
+    .fuel-update-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .fuel-inline-form {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .fuel-inline-form input {
+      width: 92px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd7e6;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #0b2239;
+      direction: ltr;
+    }
+    /* Sticky internal tabs inside long modals for smooth mobile navigation */
+    #modal-mosque .mq-tabs-bar,
+    #modal-encyclopedia .enc-mode-bar,
+    #modal-harstad-guide .admin-tabs,
+    #modal-deals .admin-tabs,
+    #modal-fuel .admin-tabs {
+      position: sticky;
+      top: -1px;
+      z-index: 6;
+      background: #ffffff;
+      padding-top: 6px;
+      padding-bottom: 8px;
+    }
+    @media (max-width: 600px) {
+      .fuel-summary-bar { gap: 6px; }
+      .fuel-stat-val { font-size: 0.98rem; }
+    }
+  </style>
 </head>
 <body>
   <!-- ======================================================================
@@ -2107,7 +2314,7 @@
     <div class="container header-inner">
       <a href="#top" class="brand-link" id="brand-home-link">
         <div class="header-logo-wrap">
-          <img src="images/logo-main.png?v=10.66" alt="Nor Kultursenter Harstad" />
+          <img src="images/logo-main.png?v=10.67" alt="Nor Kultursenter Harstad" />
         </div>
         <div class="brand-text">
           <span class="brand-name" data-i18n="brandName">Nor Kultursenter</span>
@@ -2126,40 +2333,40 @@
           </button>
           <div class="dropdown-menu" role="menu">
             <button type="button" class="dropdown-item" data-modal="modal-quran-reader" data-vis-service="quranReader">
-              <img src="images/icon-quran-book.png" class="di-img" alt="" /><span id="dd-quran-book-label">Den hellige Koranen</span>
+              <img src="images/icon-quran-book.png?v=10.67" class="di-img" alt="" /><span id="dd-quran-book-label">Den hellige Koranen</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-encyclopedia" data-vis-service="encyclopedia">
-              <img src="images/icon-encyclopedia.png?v=10.66" class="di-img" alt="" /><span id="dd-encyclopedia-label">Islamsk leksikon</span>
+              <img src="images/icon-encyclopedia.png?v=10.67" class="di-img" alt="" /><span id="dd-encyclopedia-label">Islamsk leksikon</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-quran-school" data-vis-service="quranSchool">
-              <img src="images/icon-quran-book.png" class="di-img" alt="" /><span data-i18n="ddQuranSchool">Koranskolen</span>
+              <img src="images/icon-quran-book.png?v=10.67" class="di-img" alt="" /><span data-i18n="ddQuranSchool">Koranskolen</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-mosque" data-vis-service="mosque">
-              <img src="images/icon-mosque.png" class="di-img" alt="" /><span data-i18n="ddMosque">Vår moské & Qibla</span>
+              <img src="images/icon-mosque.png?v=10.67" class="di-img" alt="" /><span data-i18n="ddMosque">Vår moské & Qibla</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-gallery" data-vis-service="gallery">
-              <img src="images/icon-gallery.png" class="di-img" alt="" /><span data-i18n="ddGallery">Bilde- & Videogalleri</span>
+              <img src="images/icon-gallery.png?v=10.67" class="di-img" alt="" /><span data-i18n="ddGallery">Bilde- & Videogalleri</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-board" data-vis-service="board">
-              <img src="images/icon-member.png" class="di-img" alt="" /><span data-i18n="ddBoard">Styret (Ledelse)</span>
+              <img src="images/icon-member.png?v=10.67" class="di-img" alt="" /><span data-i18n="ddBoard">Styret (Ledelse)</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-about" data-vis-service="about">
-              <img src="images/icon-about.png" class="di-img" alt="" /><span data-i18n="ddAbout">Om senteret</span>
+              <img src="images/icon-about.png?v=10.67" class="di-img" alt="" /><span data-i18n="ddAbout">Om senteret</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-harstad-guide" data-vis-service="harstadGuide">
-              <img src="images/icon-harstad-guide.png" class="di-img" alt="" /><span id="dd-harstad-guide-label">Guide til Harstad &amp; Halal</span>
+              <img src="images/icon-harstad-guide.png?v=10.67" class="di-img" alt="" /><span id="dd-harstad-guide-label">Guide til Harstad &amp; Halal</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-janazah" data-vis-service="janazah">
-              <img src="images/icon-janazah.png" class="di-img" alt="" /><span id="dd-janazah-label">Gravferd &amp; Janazah</span>
+              <img src="images/icon-janazah.png?v=10.67" class="di-img" alt="" /><span id="dd-janazah-label">Gravferd &amp; Janazah</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-zakat" data-vis-service="zakat">
-              <img src="images/icon-zakat.png" class="di-img" alt="" /><span id="dd-zakat-label">Zakat- &amp; Fitr-kalkulator</span>
+              <img src="images/icon-zakat.png?v=10.67" class="di-img" alt="" /><span id="dd-zakat-label">Zakat- &amp; Fitr-kalkulator</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-deals" data-vis-service="deals">
-              <img src="images/icon-deals.png" class="di-img" alt="" /><span id="dd-deals-label">Tilbud &amp; rabatter i Harstad</span>
+              <img src="images/icon-deals.png?v=10.67" class="di-img" alt="" /><span id="dd-deals-label">Tilbud &amp; rabatter i Harstad</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-bylaws" data-vis-service="bylaws">
-              <img src="images/icon-bylaws.png" class="di-img" alt="" /><span data-i18n="ddBylaws">Vedtekter</span>
+              <img src="images/icon-bylaws.png?v=10.67" class="di-img" alt="" /><span data-i18n="ddBylaws">Vedtekter</span>
             </button>
           </div>
         </div>
@@ -2210,10 +2417,17 @@
         <span class="fx-source-sep" aria-hidden="true">|</span>
         <span class="fx-source-inline" id="fx-source-text">Kilde: Norges Bank</span>
       </div>
+      <button type="button" class="fuel-pill" id="fuel-prices-pill" data-modal="modal-fuel" title="Drivstoffpriser i Harstad">
+        <img src="images/icon-fuel.png?v=10.67" class="fuel-pill-ico" alt="" />
+        <span class="fuel-pill-lbl" id="fuel-pill-label">Harstad</span>
+        <span class="fuel-pill-pair" dir="ltr"><span id="fuel-pill-d-lbl">Diesel</span> <strong id="fuel-pill-diesel">—</strong></span>
+        <span class="fuel-pill-dot">•</span>
+        <span class="fuel-pill-pair" dir="ltr"><span id="fuel-pill-p-lbl">95</span> <strong id="fuel-pill-petrol">—</strong></span>
+      </button>
     </div>
     <div class="deals-alert-row" id="section-deals-alert" style="display:none;">
       <div class="deals-alert-pill" id="btn-open-deals-alert" role="button" tabindex="0">
-        <img src="images/icon-deals.png" alt="" />
+        <img src="images/icon-deals.png?v=10.67" alt="" />
         <span id="deals-alert-text">Nye tilbud i Harstad</span>
         <span class="deals-alert-badge" id="deals-alert-count">1</span>
         <button type="button" class="deals-alert-dismiss" id="btn-dismiss-deals-alert" aria-label="Dismiss">&times;</button>
@@ -2275,7 +2489,7 @@
             <button type="button" class="btn-monthly-plan" id="btn-open-monthly-plan">
               <span>📅</span><span data-i18n="monthlyPlanBtn">Månedsplan (Skriv ut / 1 side)</span>
             </button>
-            <button type="button" class="btn-wa-prayer" id="btn-wa-share-prayers" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.66" class="wa-ico-img" alt="" /></button>
+            <button type="button" class="btn-wa-prayer" id="btn-wa-share-prayers" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.67" class="wa-ico-img" alt="" /></button>
           </div>
 
           <div class="prayer-footer">
@@ -2319,51 +2533,51 @@
       <div class="container">
         <div class="quick-icons-grid" id="quick-icons-grid">
           <button type="button" class="quick-icon-btn" data-modal="modal-membership" data-vis-service="membership">
-            <img src="images/icon-member.png" alt="" />
+            <img src="images/icon-member.png?v=10.67" alt="" />
             <span data-i18n="qiMember">Bli medlem</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-donate" data-vis-service="donate">
-            <img src="images/icon-vipps.png" alt="" />
+            <img src="images/icon-vipps.png?v=10.67" alt="" />
             <span data-i18n="qiVipps">Støtt oss (Vipps)</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-bylaws" data-vis-service="bylaws">
-            <img src="images/icon-bylaws.png" alt="" />
+            <img src="images/icon-bylaws.png?v=10.67" alt="" />
             <span data-i18n="qiBylaws">Vedtekter</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-mosque" data-vis-service="mosque">
-            <img src="images/icon-mosque.png" alt="" />
+            <img src="images/icon-mosque.png?v=10.67" alt="" />
             <span data-i18n="qiMosque">Vår moské</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-gallery" data-vis-service="gallery">
-            <img src="images/icon-gallery.png" alt="" />
+            <img src="images/icon-gallery.png?v=10.67" alt="" />
             <span data-i18n="qiGallery">Galleri</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-quran-reader" data-vis-service="quranReader" id="qi-quran-book-btn">
-            <img src="images/icon-quran-book.png" alt="القرآن الكريم" />
+            <img src="images/icon-quran-book.png?v=10.67" alt="القرآن الكريم" />
             <span id="qi-quran-book-label">Den hellige Koranen</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-encyclopedia" data-vis-service="encyclopedia" id="qi-encyclopedia-btn">
-            <img src="images/icon-encyclopedia.png?v=10.66" alt="Islamsk leksikon" />
+            <img src="images/icon-encyclopedia.png?v=10.67" alt="Islamsk leksikon" />
             <span id="qi-encyclopedia-label">Islamsk leksikon</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-harstad-guide" data-vis-service="harstadGuide" id="qi-harstad-guide-btn">
-            <img src="images/icon-harstad-guide.png" alt="" />
+            <img src="images/icon-harstad-guide.png?v=10.67" alt="" />
             <span id="qi-harstad-guide-label">Guide til Harstad &amp; Halal</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-janazah" data-vis-service="janazah" id="qi-janazah-btn">
-            <img src="images/icon-janazah.png" alt="" />
+            <img src="images/icon-janazah.png?v=10.67" alt="" />
             <span id="qi-janazah-label">Gravferd &amp; Janazah</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-zakat" data-vis-service="zakat" id="qi-zakat-btn">
-            <img src="images/icon-zakat.png" alt="" />
+            <img src="images/icon-zakat.png?v=10.67" alt="" />
             <span id="qi-zakat-label">Zakat- &amp; Fitr-kalkulator</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-deals" data-vis-service="deals" id="qi-deals-btn">
-            <img src="images/icon-deals.png" alt="" />
+            <img src="images/icon-deals.png?v=10.67" alt="" />
             <span id="qi-deals-label">Tilbud i Harstad</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-contact" data-vis-service="contact">
-            <img src="images/icon-contact.png" alt="" />
+            <img src="images/icon-contact.png?v=10.67" alt="" />
             <span data-i18n="qiContact">Kontakt & Hjelp</span>
           </button>
         </div>
@@ -2439,7 +2653,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-logo-wrap">
-            <img src="images/logo-main.png?v=10.66" alt="Nor Kultursenter Harstad Logo" />
+            <img src="images/logo-main.png?v=10.67" alt="Nor Kultursenter Harstad Logo" />
           </div>
           <div class="footer-col">
             <h4 data-i18n="footerOrgName">NOR KULTURSENTER HARSTAD</h4>
@@ -2496,7 +2710,7 @@
       <div class="modal-head">
         <h3 id="article-modal-title">—</h3>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <button type="button" class="btn-wa-share" id="btn-wa-article" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.66" class="wa-ico-img" alt="" /></button>
+          <button type="button" class="btn-wa-share" id="btn-wa-article" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.67" class="wa-ico-img" alt="" /></button>
           <button type="button" class="btn btn-sm btn-ics-cal" id="btn-ics-article" title=".ics">📅 <span id="lbl-ics-article">.ics</span></button>
           <button type="button" class="btn btn-outline btn-sm" id="btn-print-article">🖨️ <span data-i18n="printArticle">Skriv ut artikkel</span></button>
           <button type="button" class="modal-close" data-close-modal>&times;</button>
@@ -2554,7 +2768,7 @@
       <div class="modal-head">
         <h3 data-i18n="mosqueModalTitle">Vår moské</h3>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <button type="button" class="btn-wa-share" id="btn-wa-mosque" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.66" class="wa-ico-img" alt="" /></button>
+          <button type="button" class="btn-wa-share" id="btn-wa-mosque" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.67" class="wa-ico-img" alt="" /></button>
           <button type="button" class="btn btn-gold btn-sm" id="btn-print-mosque">🖨️ <span data-i18n="btnPrint">Skriv ut</span></button>
           <button type="button" class="modal-close" data-close-modal>&times;</button>
         </div>
@@ -2650,7 +2864,7 @@
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
         <h3 style="display:inline-flex;align-items:center;gap:8px;margin:0;">
-          <img src="images/icon-deals.png" alt="" style="width:28px;height:28px;object-fit:contain;" />
+          <img src="images/icon-deals.png?v=10.67" alt="" style="width:28px;height:28px;object-fit:contain;" />
           <span id="deals-modal-title">Tilbud &amp; rabatter i Harstad</span>
         </h3>
         <button type="button" class="modal-close" data-close-modal>&times;</button>
@@ -2659,12 +2873,29 @@
     </div>
   </div>
 
+  <!-- Harstad Fuel Prices Modal (Free Community/Admin Sync via Firebase + DrivstoffAppen link) -->
+  <div class="modal-backdrop" id="modal-fuel">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-head">
+        <h3 style="display:inline-flex;align-items:center;gap:8px;margin:0;">
+          <img src="images/icon-fuel.png?v=10.67" alt="" style="width:28px;height:28px;object-fit:contain;" />
+          <span id="fuel-modal-title">⛽ Drivstoffpriser i Harstad</span>
+        </h3>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" class="btn-wa-share" id="btn-wa-fuel" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.67" class="wa-ico-img" alt="" /></button>
+          <button type="button" class="modal-close" data-close-modal>&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" id="fuel-modal-body"></div>
+    </div>
+  </div>
+
   <!-- Comprehensive Islamic Encyclopedia + Muslim in Northern Norway + Qaf AI Modal -->
   <div class="modal-backdrop" id="modal-encyclopedia">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
         <h3 style="display:inline-flex;align-items:center;gap:8px;margin:0;">
-          <img src="images/icon-encyclopedia.png?v=10.66" alt="" style="width:28px;height:28px;object-fit:contain;" />
+          <img src="images/icon-encyclopedia.png?v=10.67" alt="" style="width:28px;height:28px;object-fit:contain;" />
           <span id="encyclopedia-modal-title">📚 Islamsk leksikon &amp; Muslim i Nord-Norge</span>
         </h3>
         <div style="display:flex;gap:8px;align-items:center;">
@@ -2723,7 +2954,7 @@
             <select id="holidays-year-select" class="form-control" style="width:auto;padding:4px 10px;font-weight:800;"></select>
             <button type="button" class="btn btn-outline btn-sm" id="btn-hol-year-next" aria-label="Next year">›</button>
           </div>
-          <button type="button" class="btn-wa-share" id="btn-wa-holidays" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.66" class="wa-ico-img" alt="" /></button>
+          <button type="button" class="btn-wa-share" id="btn-wa-holidays" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.67" class="wa-ico-img" alt="" /></button>
           <button type="button" class="btn btn-sm btn-ics-cal" id="btn-ics-holidays-all">📅 <span id="lbl-ics-hol-all">Legg til i kalender (.ics)</span></button>
           <button type="button" class="btn btn-gold btn-sm" id="btn-print-holidays">🖨️ <span data-i18n="btnPrint">Skriv ut</span></button>
           <button type="button" class="modal-close" data-close-modal>&times;</button>
@@ -2741,7 +2972,7 @@
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <input type="month" id="monthly-plan-picker" class="form-control" style="width:auto;padding:5px 9px;" />
           <button type="button" class="btn btn-sm btn-pdf-save" id="btn-download-monthly-pdf" title="PDF">⬇️ <span id="lbl-dl-monthly-pdf">Lagre PDF</span></button>
-          <button type="button" class="btn-wa-share wa-with-tag" id="btn-wa-monthly-pdf" title="WhatsApp PDF" aria-label="WhatsApp PDF"><img src="images/icon-whatsapp.png?v=10.66" class="wa-ico-img" alt="" /><span class="wa-pdf-tag" id="lbl-wa-monthly-pdf">PDF</span></button>
+          <button type="button" class="btn-wa-share wa-with-tag" id="btn-wa-monthly-pdf" title="WhatsApp PDF" aria-label="WhatsApp PDF"><img src="images/icon-whatsapp.png?v=10.67" class="wa-ico-img" alt="" /><span class="wa-pdf-tag" id="lbl-wa-monthly-pdf">PDF</span></button>
           <button type="button" class="btn btn-gold btn-sm" id="btn-print-monthly-plan">🖨️ <span id="lbl-print-monthly-plan" data-i18n="btnPrint">Skriv ut</span></button>
           <button type="button" class="modal-close" data-close-modal>&times;</button>
         </div>
@@ -2871,16 +3102,16 @@
   <div id="print-root" aria-hidden="true"></div>
 
   <!-- Scripts (Static architecture — works on any web host / GitHub Pages) -->
-  <script src="js/translations.js?v=10.66"></script>
-  <script src="js/tawkit-engine.js?v=10.66"></script>
-  <script src="js/bylaws.js?v=10.66"></script>
-  <script src="js/site-data.js?v=10.66"></script>
-  <script src="js/auth-admin.js?v=10.66"></script>
-  <script src="js/encyclopedia-data.js?v=10.66"></script>
-  <script src="js/app.js?v=10.66"></script>
+  <script src="js/translations.js?v=10.67"></script>
+  <script src="js/tawkit-engine.js?v=10.67"></script>
+  <script src="js/bylaws.js?v=10.67"></script>
+  <script src="js/site-data.js?v=10.67"></script>
+  <script src="js/auth-admin.js?v=10.67"></script>
+  <script src="js/encyclopedia-data.js?v=10.67"></script>
+  <script src="js/app.js?v=10.67"></script>
   <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-sync.js?v=10.66"></script>
+  <script src="js/firebase-sync.js?v=10.67"></script>
 </body>
 </html>

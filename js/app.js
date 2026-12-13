@@ -17,6 +17,7 @@
 (function () {
   const U = window.NKS_UTILS;
   const S = window.NKS_STORE;
+  const safeHref = (u, allowPdf) => U.escapeHtml((U && typeof U.sanitizeUrl === "function") ? (U.sanitizeUrl(u, allowPdf) || "#") : String(u || "#"));
 
   let currentLang = U.getLang();
   let homeNewsCat = "all";
@@ -93,6 +94,7 @@
     else if (id === "modal-janazah") renderJanazahModal();
     else if (id === "modal-zakat") renderZakatModal();
     else if (id === "modal-deals") renderDealsModal();
+    else if (id === "modal-fuel") renderFuelModal();
     else if (id === "modal-encyclopedia") renderEncyclopediaModal();
   }
 
@@ -450,7 +452,7 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=10.66" class="wa-ico-img" alt="" />';
+    return '<img src="images/icon-whatsapp.png?v=10.67" class="wa-ico-img" alt="" />';
   }
 
   function updateWaIcsLabels() {
@@ -464,6 +466,7 @@
     setBtnMeta("btn-wa-share-prayers", ui.waBtn);
     setBtnMeta("btn-wa-article", ui.waBtn);
     setBtnMeta("btn-wa-mosque", ui.waBtn);
+    setBtnMeta("btn-wa-fuel", ui.waBtn);
     setBtnMeta("btn-wa-holidays", ui.waBtn);
     setBtnMeta("btn-wa-monthly-pdf", ui.waPdf);
     setT("lbl-wa-monthly-pdf", "PDF");
@@ -537,6 +540,357 @@
     row.style.display = "flex";
   }
 
+  // =========================================================================
+  // 2C. HARSTAD FUEL PRICES MODULE (FREE COMMUNITY + ADMIN SYNC VIA FIREBASE)
+  // =========================================================================
+  let fuelActiveTab = "diesel"; // "diesel" | "petrol95"
+
+  const FUEL_UI = {
+    nb: {
+      pillLbl: "Harstad",
+      pillD: "Diesel",
+      pillP: "Bensin 95",
+      modalTitle: "⛽ Drivstoffpriser i Harstad",
+      tabDiesel: "🛢️ Diesel",
+      tabPetrol: "⛽ Bensin 95",
+      lowest: "Lavest",
+      spread: "Forskjell",
+      highest: "Høyest",
+      cheapestTag: "⭐ Billigst nå",
+      updateBtn: "Oppdater",
+      pricePh: "kr/L",
+      mapBtn: "📍 Kart ↗",
+      intro: "Gratis fellesskapstjeneste for Harstad – oppdater prisen du ser ved pumpen med ett klikk (synkroniseres automatisk via Firebase uten kostnad).",
+      appBtn: "📱 Åpne DrivstoffAppen ↗",
+      updatedOk: "✅ Prisen er oppdatert for alle i Harstad!",
+      errRange: "⚠️ Oppgi en gyldig pris mellom 12 og 45 kr/L.",
+      errCooldown: "⏳ Vent 30 sekunder før du oppdaterer samme stasjon på nytt.",
+      justNow: "Akkurat nå",
+      minsAgo: (m) => `${m} min siden`,
+      hoursAgo: (h) => `${h} t siden`,
+      staleTag: (h) => `⚠️ ${Math.floor(h / 24)}d+ siden (kan være utdatert)`
+    },
+    en: {
+      pillLbl: "Harstad",
+      pillD: "Diesel",
+      pillP: "Petrol 95",
+      modalTitle: "⛽ Harstad Fuel Prices",
+      tabDiesel: "🛢️ Diesel",
+      tabPetrol: "⛽ Petrol 95",
+      lowest: "Lowest",
+      spread: "Spread",
+      highest: "Highest",
+      cheapestTag: "⭐ Cheapest now",
+      updateBtn: "Update",
+      pricePh: "NOK/L",
+      mapBtn: "📍 Map ↗",
+      intro: "Free community fuel tracker for Harstad — update the pump price you see with one tap (synced live via Firebase at zero cost).",
+      appBtn: "📱 Open DrivstoffAppen ↗",
+      updatedOk: "✅ Price updated live for Harstad!",
+      errRange: "⚠️ Please enter a valid price between 12 and 45 NOK/L.",
+      errCooldown: "⏳ Please wait 30 seconds before updating the same station again.",
+      justNow: "Just now",
+      minsAgo: (m) => `${m}m ago`,
+      hoursAgo: (h) => `${h} hr ago`,
+      staleTag: (h) => `⚠️ ${Math.floor(h / 24)}d+ ago (likely outdated)`
+    },
+    ar: {
+      pillLbl: "وقود هارستاد",
+      pillD: "ديزل",
+      pillP: "بنزين 95",
+      modalTitle: "⛽ أسعار الوقود في هارستاد",
+      tabDiesel: "🛢️ ديزل (Diesel)",
+      tabPetrol: "⛽ بنزين 95 (Bensin)",
+      lowest: "الأقل",
+      spread: "الفرق",
+      highest: "الأعلى",
+      cheapestTag: "⭐ الأرخص حالياً",
+      updateBtn: "تحديث السعر",
+      pricePh: "السعر",
+      mapBtn: "📍 الخريطة ↗",
+      intro: "خدمة مجانية 100% لأبناء الجالية في هارستاد — يمكن لأي عضو أو مشرف تحديث سعر المحطة التي يمرّ بها بضغطة واحدة (تتزامن فوراً عبر Firebase بدون أي تكلفة).",
+      appBtn: "📱 فتح تطبيق DrivstoffAppen ↗",
+      updatedOk: "✅ تم تحديث سعر المحطة بنجاح للجميع في هارستاد!",
+      errRange: "⚠️ يُرجى إدخال سعر منطقي بين 12 و 45 كرونة للتر.",
+      errCooldown: "⏳ يُرجى الانتظار 30 ثانية قبل إعادة تحديث نفس المحطة.",
+      justNow: "الآن",
+      minsAgo: (m) => `منذ ${m} د`,
+      hoursAgo: (h) => h === 1 ? "منذ ساعة" : (h === 2 ? "منذ ساعتين" : `منذ ${h} ساعات`),
+      staleTag: (h) => `⚠️ منذ أكثر من ${Math.floor(h / 24)} يوم (قد يكون قديماً)`
+    },
+    ur: {
+      pillLbl: "ہارسٹاڈ ایندھن",
+      pillD: "ڈیزل",
+      pillP: "پیٹرول 95",
+      modalTitle: "⛽ ہارسٹاڈ ایندھن کی قیمتیں",
+      tabDiesel: "🛢️ ڈیزل (Diesel)",
+      tabPetrol: "⛽ پیٹرول 95",
+      lowest: "کم ترین",
+      spread: "فرق",
+      highest: "زیادہ ترین",
+      cheapestTag: "⭐ سب سے سستا",
+      updateBtn: "اپ ڈیٹ",
+      pricePh: "NOK",
+      mapBtn: "📍 نقشہ ↗",
+      intro: "ہارسٹاڈ کمیونٹی کے لیے 100% مفت سروس — پمپ پر دیکھی گئی قیمت ایک کلک میں اپ ڈیٹ کریں (Firebase کے ذریعے مفت ہم آہنگی)۔",
+      appBtn: "📱 DrivstoffAppen کھولیں ↗",
+      updatedOk: "✅ قیمت کامیابی سے اپ ڈیٹ ہو گئی!",
+      errRange: "⚠️ 12 سے 45 NOK کے درمیان درست قیمت درج کریں۔",
+      errCooldown: "⏳ اسی اسٹیشن کو دوبارہ اپ ڈیٹ کرنے سے پہلے 30 سیکنڈ انتظار کریں۔",
+      justNow: "ابھی",
+      minsAgo: (m) => `${m} منٹ پہلے`,
+      hoursAgo: (h) => `${h} گھنٹے پہلے`,
+      staleTag: (h) => `⚠️ ${Math.floor(h / 24)} دن+ پرانی قیمت`
+    },
+    so: {
+      pillLbl: "Shidaalka Harstad",
+      pillD: "Diesel",
+      pillP: "Bensin 95",
+      modalTitle: "⛽ Qiimaha Shidaalka Harstad",
+      tabDiesel: "🛢️ Diesel",
+      tabPetrol: "⛽ Bensin 95",
+      lowest: "Ugu hooseeya",
+      spread: "Farqiga",
+      highest: "Ugu sarreeya",
+      cheapestTag: "⭐ Ugu jaban",
+      updateBtn: "Cusboonaysii",
+      pricePh: "KR",
+      mapBtn: "📍 Khariidad ↗",
+      intro: "Adeeg bulsho oo 100% bilaash ah oo loogu talagalay Harstad – hal gujis ku cusboonaysii qiimaha kaalinta (Firebase bilaash ah).",
+      appBtn: "📱 Fur DrivstoffAppen ↗",
+      updatedOk: "✅ Qiimaha waa la cusboonaysiiyay!",
+      errRange: "⚠️ Geli qiimo sax ah oo u dhexeeya 12 ilaa 45 NOK.",
+      errCooldown: "⏳ Sug 30 ilbiriqsi ka hor intaadan mar kale cusboonaysiin.",
+      justNow: "Hadda",
+      minsAgo: (m) => `${m} daqiiqo kahor`,
+      hoursAgo: (h) => `${h} saac kahor`,
+      staleTag: (h) => `⚠️ ${Math.floor(h / 24)} maalin+ kahor (waa duugoobi karaa)`
+    },
+    tr: {
+      pillLbl: "Harstad Yakıt",
+      pillD: "Dizel",
+      pillP: "Benzin 95",
+      modalTitle: "⛽ Harstad Akaryakıt Fiyatları",
+      tabDiesel: "🛢️ Dizel (Diesel)",
+      tabPetrol: "⛽ Benzin 95",
+      lowest: "En Düşük",
+      spread: "Fark",
+      highest: "En Yüksek",
+      cheapestTag: "⭐ En Ucuz",
+      updateBtn: "Güncelle",
+      pricePh: "NOK",
+      mapBtn: "📍 Harita ↗",
+      intro: "Harstad topluluğu için %100 ücretsiz takip — istasyonda gördüğünüz fiyatı tek tıkla güncelleyin (Firebase ile ücretsiz senkronize edilir).",
+      appBtn: "📱 DrivstoffAppen'i Aç ↗",
+      updatedOk: "✅ Fiyat Harstad için güncellendi!",
+      errRange: "⚠️ Lütfen 12 ile 45 NOK arasında geçerli bir fiyat girin.",
+      errCooldown: "⏳ Aynı istasyonu tekrar güncellemeden önce 30 saniye bekleyin.",
+      justNow: "Şimdi",
+      minsAgo: (m) => `${m} dk önce`,
+      hoursAgo: (h) => `${h} sa önce`,
+      staleTag: (h) => `⚠️ ${Math.floor(h / 24)} gün+ önce (güncel olmayabilir)`
+    },
+    ku: {
+      pillLbl: "Şewata Harstad",
+      pillD: "Dîzel",
+      pillP: "Benzîn 95",
+      modalTitle: "⛽ Bihayên Şewatê li Harstad",
+      tabDiesel: "🛢️ Dîzel (Diesel)",
+      tabPetrol: "⛽ Benzîn 95",
+      lowest: "Herî Kêm",
+      spread: "Cudahî",
+      highest: "Herî Zêde",
+      cheapestTag: "⭐ Herî Erzan",
+      updateBtn: "Nû bike",
+      pricePh: "NOK",
+      mapBtn: "📍 Nexşe ↗",
+      intro: "Xizmeta civakî ya %100 belaş ji bo Harstad – bihayê îstasyonê bi klîkekê nû bike (bi Firebase belaş tê hevdemkirin).",
+      appBtn: "📱 DrivstoffAppen Veke ↗",
+      updatedOk: "✅ Biha ji bo Harstad hat nûkirin!",
+      errRange: "⚠️ Bihayekî rast di navbera 12 û 45 NOK de binivîse.",
+      errCooldown: "⏳ Berî nûkirina heman îstasyonê 30 çirkeyan bisekine.",
+      justNow: "Niha",
+      minsAgo: (m) => `${m} xulek berê`,
+      hoursAgo: (h) => `${h} saet berê`,
+      staleTag: (h) => `⚠️ ${Math.floor(h / 24)} roj+ berê (dibe ku kevn be)`
+    }
+  };
+
+  function getFuelStationsList() {
+    const s = S.get().settings || {};
+    return Array.isArray(s.fuelStations) ? s.fuelStations : [];
+  }
+
+  function formatFuelAge(isoStr, ui) {
+    if (!isoStr) return { text: "", stale: true };
+    const ms = Date.now() - Date.parse(isoStr);
+    if (!Number.isFinite(ms) || ms < 0) return { text: ui.justNow, stale: false };
+    const mins = Math.floor(ms / 60000);
+    if (mins < 2) return { text: ui.justNow, stale: false };
+    if (mins < 60) return { text: ui.minsAgo(mins), stale: false };
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return { text: ui.hoursAgo(hrs), stale: false };
+    return { text: ui.staleTag(hrs), stale: true };
+  }
+
+  function formatKrPrice(val) {
+    const n = Number(val);
+    if (!Number.isFinite(n) || n <= 0) return "—";
+    return n.toFixed(2).replace(".", ",");
+  }
+
+  function renderFuelPill() {
+    const pill = document.getElementById("fuel-prices-pill");
+    if (!pill) return;
+    const ui = FUEL_UI[currentLang] || FUEL_UI.nb;
+    const stations = getFuelStationsList();
+    const dPrices = stations.map(s => Number(s.diesel)).filter(n => Number.isFinite(n) && n > 0);
+    const pPrices = stations.map(s => Number(s.petrol95)).filter(n => Number.isFinite(n) && n > 0);
+    const minD = dPrices.length ? Math.min(...dPrices) : null;
+    const minP = pPrices.length ? Math.min(...pPrices) : null;
+
+    const setT = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+    setT("fuel-pill-label", ui.pillLbl);
+    setT("fuel-pill-d-lbl", ui.pillD);
+    setT("fuel-pill-p-lbl", ui.pillP);
+    setT("fuel-pill-diesel", minD !== null ? `${formatKrPrice(minD)} kr` : "—");
+    setT("fuel-pill-petrol", minP !== null ? `${formatKrPrice(minP)} kr` : "—");
+    setT("fuel-modal-title", ui.modalTitle);
+    pill.title = ui.modalTitle;
+  }
+
+  function shareFuelWhatsApp() {
+    const ui = FUEL_UI[currentLang] || FUEL_UI.nb;
+    const stations = getFuelStationsList();
+    const field = fuelActiveTab === "petrol95" ? "petrol95" : "diesel";
+    const sorted = stations.slice().sort((a, b) => (Number(a[field]) || 99) - (Number(b[field]) || 99));
+    const origin = getSiteOriginUrl();
+    const lines = [
+      `*${ui.modalTitle}* (${fuelActiveTab === "petrol95" ? ui.pillP : ui.pillD})`,
+      "",
+      ...sorted.slice(0, 6).map((st, idx) => `${idx === 0 ? "⭐" : "•"} ${st.name}: *${formatKrPrice(st[field])} NOK*`),
+      "",
+      `🏛️ ${U.tMain("brandName")} – Harstad`,
+      `🔗 ${origin}?open=fuel`
+    ];
+    openWhatsAppShare(lines.join("\n"));
+  }
+
+  function renderFuelModal() {
+    const body = document.getElementById("fuel-modal-body");
+    if (!body) return;
+    const ui = FUEL_UI[currentLang] || FUEL_UI.nb;
+    const titleEl = document.getElementById("fuel-modal-title");
+    if (titleEl) titleEl.textContent = ui.modalTitle;
+
+    const stations = getFuelStationsList();
+    const field = fuelActiveTab === "petrol95" ? "petrol95" : "diesel";
+    const sorted = stations.slice().sort((a, b) => (Number(a[field]) || 99) - (Number(b[field]) || 99));
+    const vals = sorted.map(s => Number(s[field])).filter(n => Number.isFinite(n) && n > 0);
+    const minV = vals.length ? Math.min(...vals) : 0;
+    const maxV = vals.length ? Math.max(...vals) : 0;
+    const spreadV = Math.max(0, maxV - minV);
+
+    const brandClass = (b) => {
+      const k = String(b || "").toLowerCase();
+      if (k.includes("uno")) return "br-unox";
+      if (k.includes("circle")) return "br-circlek";
+      if (k.includes("yx")) return "br-yx";
+      if (k.includes("st1")) return "br-st1";
+      return "";
+    };
+
+    const cardsHtml = sorted.map((st, idx) => {
+      const price = Number(st[field]) || 0;
+      const isCheapest = idx === 0 && price > 0;
+      const age = formatFuelAge(st.updatedAt, ui);
+      const mapUrl = st.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(st.name + " Harstad")}`;
+      return `
+        <article class="fuel-station-card ${isCheapest ? "is-cheapest" : ""}">
+          <div class="fuel-station-top">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+              <span class="fuel-brand-badge ${brandClass(st.brand)}">${U.escapeHtml(st.brand || "Fuel")}</span>
+              <div style="min-width:0;">
+                <strong style="color:#0b2239;font-size:0.95rem;display:block;">${U.escapeHtml(st.name)} ${isCheapest ? `<span class="hg-badge is-green" style="margin-inline-start:4px;">${U.escapeHtml(ui.cheapestTag)}</span>` : ""}</strong>
+                <small style="color:#64748b;">${U.escapeHtml(st.address || "Harstad")}</small>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;">
+              <span class="fuel-price-chip">${formatKrPrice(price)} KR</span>
+              <span class="fuel-age-tag ${age.stale ? "is-stale" : ""}">● ${U.escapeHtml(age.text)}</span>
+            </div>
+          </div>
+          <div class="fuel-update-row">
+            <a href="${safeHref(mapUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(ui.mapBtn)}</a>
+            <form class="fuel-inline-form" data-fuel-form="${U.escapeHtml(st.id)}">
+              <input type="number" step="0.01" min="12" max="45" value="${price.toFixed(2)}" placeholder="${U.escapeHtml(ui.pricePh)}" aria-label="${U.escapeHtml(st.name)}" required />
+              <button type="submit" class="btn btn-gold btn-sm">↻ ${U.escapeHtml(ui.updateBtn)}</button>
+            </form>
+          </div>
+        </article>`;
+    }).join("");
+
+    body.innerHTML = `
+      <div class="admin-tabs" style="margin-bottom:12px;">
+        <button type="button" class="admin-tab-btn ${fuelActiveTab === "diesel" ? "active" : ""}" data-fuel-tab="diesel">${U.escapeHtml(ui.tabDiesel)}</button>
+        <button type="button" class="admin-tab-btn ${fuelActiveTab === "petrol95" ? "active" : ""}" data-fuel-tab="petrol95">${U.escapeHtml(ui.tabPetrol)}</button>
+      </div>
+
+      <div class="fuel-summary-bar">
+        <div class="fuel-stat-card is-low">
+          <span class="fuel-stat-val">${formatKrPrice(minV)} KR</span>
+          <span class="fuel-stat-lbl">▼ ${U.escapeHtml(ui.lowest)}</span>
+        </div>
+        <div class="fuel-stat-card is-spread">
+          <span class="fuel-stat-val">${formatKrPrice(spreadV)} KR</span>
+          <span class="fuel-stat-lbl">↔ ${U.escapeHtml(ui.spread)}</span>
+        </div>
+        <div class="fuel-stat-card is-high">
+          <span class="fuel-stat-val">${formatKrPrice(maxV)} KR</span>
+          <span class="fuel-stat-lbl">▲ ${U.escapeHtml(ui.highest)}</span>
+        </div>
+      </div>
+
+      <div id="fuel-feedback-box" style="display:none;margin-bottom:10px;"></div>
+      <div class="fuel-station-list">${cardsHtml}</div>
+
+      <div class="mq-callout-strip" style="margin-top:14px;">
+        <span style="flex:1 1 240px;font-size:0.82rem;color:#5b503b;">${U.escapeHtml(ui.intro)}</span>
+        <a href="https://www.drivstoffappen.no/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.appBtn)}</a>
+      </div>
+    `;
+
+    body.querySelectorAll("[data-fuel-tab]").forEach(btn => btn.addEventListener("click", () => {
+      fuelActiveTab = btn.dataset.fuelTab === "petrol95" ? "petrol95" : "diesel";
+      renderFuelModal();
+    }));
+
+    body.querySelectorAll("[data-fuel-form]").forEach(form => form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const sid = form.dataset.fuelForm;
+      const inp = form.querySelector("input");
+      const fb = document.getElementById("fuel-feedback-box");
+      if (!inp || typeof S.updateFuelPrice !== "function") return;
+      const res = S.updateFuelPrice(sid, fuelActiveTab, inp.value);
+      if (!res.ok) {
+        if (fb) {
+          fb.className = "alert-box alert-warn";
+          fb.style.display = "block";
+          fb.textContent = res.reason === "cooldown" ? ui.errCooldown : ui.errRange;
+        }
+        return;
+      }
+      renderFuelModal();
+      const fb2 = document.getElementById("fuel-feedback-box");
+      if (fb2) {
+        fb2.className = "alert-box alert-success";
+        fb2.style.display = "block";
+        fb2.textContent = ui.updatedOk;
+      }
+      if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(ui.updatedOk, "success", 3200);
+    }));
+  }
+
   function renderDealsModal() {
     const body = document.getElementById("deals-modal-body");
     if (!body) return;
@@ -593,7 +947,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px dashed var(--border);">
               <span class="deal-meta-dates">📅 ${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <a href="${U.escapeHtml(st.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.openWeeklyBtn)}</a>
+                <a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.openWeeklyBtn)}</a>
                 <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
               </div>
             </div>
@@ -635,8 +989,8 @@
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px dashed var(--border);">
               <span class="deal-meta-dates">${d.endDate ? U.escapeHtml(ui.endsIn(daysLeft)) : ""}</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <a href="${U.escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(ui.mapBtn)}</a>
-                ${d.url ? `<a href="${U.escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.linkBtn)}</a>` : ""}
+                <a href="${safeHref(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(ui.mapBtn)}</a>
+                ${d.url ? `<a href="${safeHref(d.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.linkBtn)}</a>` : ""}
                 <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
               </div>
             </div>
@@ -950,7 +1304,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=10.66")) || (await loadImg("images/logo.png"));
+    const logoIm = (await loadImg("images/logo-main.png?v=10.67")) || (await loadImg("images/logo-main.png?v=10.67"));
     if (logoIm) {
       const logoSize = 124;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -1234,7 +1588,9 @@
 
     const map = [
       ["section-ticker-bar", vis.ticker !== false],
-      ["section-currency-bar", vis.currency !== false],
+      ["currency-rates-pill", vis.currency !== false],
+      ["fuel-prices-pill", vis.fuelPrices !== false],
+      ["section-currency-bar", (vis.currency !== false) || (vis.fuelPrices !== false)],
       ["hero-carousel", showCar],
       ["wisdom-card", showWis],
       ["section-pillars", vis.pillars !== false],
@@ -1329,7 +1685,7 @@
             <p>${U.escapeHtml(U.pickLang(pl.desc, currentLang))}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${U.escapeHtml((pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png" : pl.icon) || "images/icon-about.png")}" alt="" />
+            <img src="${U.escapeHtml((pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.67" : pl.icon) || "images/icon-about.png?v=10.67")}" alt="" />
           </div>
         </div>
         <div class="pillar-footer-row">
@@ -1612,6 +1968,7 @@
     renderPrayerHolidayBar(true);
     renderWeatherUI();
     renderExchangeRatesUI();
+    renderFuelPill();
     renderHeroCarousel();
     renderWisdomCard();
     renderPillarsSection();
@@ -2687,7 +3044,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <img src="images/logo.png" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
+            <img src="images/logo-main.png?v=10.67" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
             <div>
               <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle)} (${spanLabel})</h2>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -3390,8 +3747,8 @@
       <div style="margin-top:16px;padding:12px;border:1px solid var(--border);border-radius:10px;background:#f4f8fc;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
         <span>📄 <strong>${U.escapeHtml(item.pdfName || "Attachment.pdf")}</strong></span>
         <div style="display:flex;gap:8px;">
-          <a href="${item.pdfUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">${U.escapeHtml(U.tMain("downloadPdf"))}</a>
-          <a href="${item.pdfUrl}" download="${U.escapeHtml(item.pdfName || "document.pdf")}" class="btn btn-primary btn-sm">⬇️ PDF</a>
+          <a href="${safeHref(item.pdfUrl, true)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">${U.escapeHtml(U.tMain("downloadPdf"))}</a>
+          <a href="${safeHref(item.pdfUrl, true)}" download="${U.escapeHtml(item.pdfName || "document.pdf")}" class="btn btn-primary btn-sm">⬇️ PDF</a>
         </div>
       </div>` : "";
 
@@ -3422,7 +3779,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:14px;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img src="images/logo.png" style="width:54px;height:54px;border-radius:8px;" />
+            <img src="images/logo-main.png?v=10.67" style="width:54px;height:54px;border-radius:8px;" />
             <div>
               <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(U.tMain("footerOrgName"))}</div>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -3501,7 +3858,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=10.66" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.67" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -4644,8 +5001,8 @@
           <small style="color:#475569;">${U.escapeHtml(mr.planPdfName || "NKS-Mosque-Plan.pdf")}</small>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a href="${mr.planPdfUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">${U.escapeHtml(ui.pdfOpen)}</a>
-          <a href="${mr.planPdfUrl}" download="${U.escapeHtml(mr.planPdfName || "NKS-Mosque-Plan.pdf")}" class="btn btn-primary btn-sm">${U.escapeHtml(ui.pdfDl)}</a>
+          <a href="${safeHref(mr.planPdfUrl, true)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">${U.escapeHtml(ui.pdfOpen)}</a>
+          <a href="${safeHref(mr.planPdfUrl, true)}" download="${U.escapeHtml(mr.planPdfName || "NKS-Mosque-Plan.pdf")}" class="btn btn-primary btn-sm">${U.escapeHtml(ui.pdfDl)}</a>
         </div>
       </div>` : "";
 
@@ -4701,10 +5058,10 @@
       const intImg = mr.interiorPlanImage ? U.safeMediaUrl(mr.interiorPlanImage) : "";
       const extImg = mr.exteriorPlanImage ? U.safeMediaUrl(mr.exteriorPlanImage) : "";
       const intVisual = intImg
-        ? `<a href="${U.escapeHtml(intImg)}" target="_blank" rel="noopener" title="${U.escapeHtml(ui.zoomHint)}"><img src="${U.escapeHtml(intImg)}" alt="${U.escapeHtml(ui.interiorTitle)}" /></a><div class="mq-blueprint-note">${U.escapeHtml(ui.zoomHint)}</div>`
+        ? `<a href="${safeHref(intImg)}" target="_blank" rel="noopener" title="${U.escapeHtml(ui.zoomHint)}"><img src="${U.escapeHtml(intImg)}" alt="${U.escapeHtml(ui.interiorTitle)}" /></a><div class="mq-blueprint-note">${U.escapeHtml(ui.zoomHint)}</div>`
         : buildInteriorFloorplanSvg(ui);
       const extVisual = extImg
-        ? `<a href="${U.escapeHtml(extImg)}" target="_blank" rel="noopener" title="${U.escapeHtml(ui.zoomHint)}"><img src="${U.escapeHtml(extImg)}" alt="${U.escapeHtml(ui.exteriorTitle)}" /></a><div class="mq-blueprint-note">${U.escapeHtml(ui.zoomHint)}</div>`
+        ? `<a href="${safeHref(extImg)}" target="_blank" rel="noopener" title="${U.escapeHtml(ui.zoomHint)}"><img src="${U.escapeHtml(extImg)}" alt="${U.escapeHtml(ui.exteriorTitle)}" /></a><div class="mq-blueprint-note">${U.escapeHtml(ui.zoomHint)}</div>`
         : buildExteriorElevationSvg(ui);
 
       panelHtml = `
@@ -4800,7 +5157,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.66" style="width:54px;height:54px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.67" style="width:54px;height:54px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:14pt;color:#0b2239;">${U.escapeHtml(U.tMain("mosqueModalTitle"))} — ${U.escapeHtml(U.tMain("brandName"))}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -4958,7 +5315,7 @@
     const contentHtml = resolveAboutPageHtml();
     body.innerHTML = `
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/logo.png" alt="Logo" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
+        <img src="images/logo-main.png?v=10.67" alt="Logo" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
       </div>
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${contentHtml}</div>
     `;
@@ -5132,7 +5489,7 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
-          <img src="images/logo.png" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.67" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
           <div>
             <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true))}</div>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -5985,7 +6342,7 @@
                 </button>
                 <div id="rec-vipps-api-msg" class="alert-box alert-warn" style="display:none;margin-top:8px;font-size:0.82rem;"></div>
               ` : (recCfg.vippsRecurringUrl ? `
-                <a href="${U.escapeHtml(recCfg.vippsRecurringUrl)}" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%;display:inline-flex;justify-content:center;background:var(--vipps,#ff5b24);color:#fff;font-weight:800;padding:11px 14px;border-radius:10px;">
+                <a href="${safeHref(recCfg.vippsRecurringUrl)}" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%;display:inline-flex;justify-content:center;background:var(--vipps,#ff5b24);color:#fff;font-weight:800;padding:11px 14px;border-radius:10px;">
                   💛 ${U.escapeHtml(rui.vippsBtnLink)}
                 </a>
               ` : `
@@ -6142,7 +6499,7 @@
                 <div class="don-camp-meta" style="margin-top:6px;">
                   <span dir="ltr">${formatNokNum(raised)} / ${formatNokNum(target)} NOK</span>
                   ${cIsUrl
-                    ? `<a href="${U.escapeHtml(cVipps)}" target="_blank" rel="noopener" class="btn btn-sm" style="background:var(--vipps);color:#fff;padding:3px 9px;font-size:0.74rem;">${U.escapeHtml(vx.open)}</a>`
+                    ? `<a href="${safeHref(cVipps)}" target="_blank" rel="noopener" class="btn btn-sm" style="background:var(--vipps);color:#fff;padding:3px 9px;font-size:0.74rem;">${U.escapeHtml(vx.open)}</a>`
                     : `<button type="button" class="btn btn-gold btn-sm" style="padding:3px 9px;font-size:0.74rem;" data-copy-val="${U.escapeHtml(cVipps)}">📋 Vipps ${U.escapeHtml(cVipps)}</button>`}
                 </div>
               </div>
@@ -6153,7 +6510,7 @@
     body.innerHTML = `
       ${topTabsHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=10.67" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -6177,7 +6534,7 @@
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-outline btn-sm" data-copy-val="${U.escapeHtml(vippsCode)}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
-                ${isVippsUrl ? `<a href="${U.escapeHtml(vippsCode)}" target="_blank" rel="noopener" class="btn btn-sm" style="background:var(--vipps);color:#fff;">${U.escapeHtml(vx.open)}</a>` : ""}
+                ${isVippsUrl ? `<a href="${safeHref(vippsCode)}" target="_blank" rel="noopener" class="btn btn-sm" style="background:var(--vipps);color:#fff;">${U.escapeHtml(vx.open)}</a>` : ""}
               </div>
             </div>` : ""}
           ${s.vippsQrImage ? `<div style="text-align:center;margin-top:12px;"><img src="${U.escapeHtml(U.safeMediaUrl ? U.safeMediaUrl(s.vippsQrImage) : s.vippsQrImage)}" alt="Vipps QR" style="width:165px;height:165px;object-fit:contain;margin:0 auto;border:1px solid var(--border);border-radius:10px;" /></div>` : ""}
@@ -6409,7 +6766,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.66" style="width:52px;height:52px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.67" style="width:52px;height:52px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -6829,7 +7186,7 @@
                 </div>
                 <p style="margin-top:6px;">${U.escapeHtml(item.desc)}</p>
               </div>
-              <a href="${U.escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.openBtn)}</a>
+              <a href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.openBtn)}</a>
             </div>
           `).join("")}
         </div>`;
@@ -6847,7 +7204,7 @@
               </div>
               ${item.modal
                 ? `<button type="button" class="btn btn-gold btn-sm" style="align-self:flex-start;" data-modal="${item.modal}">${U.escapeHtml(g.quranBtn)}</button>`
-                : `<a href="${U.escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.openBtn)}</a>`}
+                : `<a href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.openBtn)}</a>`}
             </div>
           `).join("")}
         </div>`;
@@ -6890,8 +7247,8 @@
                   <p style="margin-top:6px;">${U.escapeHtml(noteTxt)}</p>
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-                  <a href="${U.escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(g.mapBtn)}</a>
-                  ${item.url ? `<a href="${U.escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(g.openBtn)}</a>` : ""}
+                  <a href="${safeHref(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(g.mapBtn)}</a>
+                  ${item.url ? `<a href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(g.openBtn)}</a>` : ""}
                   <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waMsg)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
                 </div>
               </div>`;
@@ -6913,7 +7270,7 @@
                   ${h.address ? `<div style="font-size:0.79rem;font-weight:700;color:var(--andalus-royal);margin-top:4px;">📍 ${U.escapeHtml(h.address)}</div>` : ""}
                   <p style="margin-top:6px;">${U.escapeHtml(U.pickLang(h.note, currentLang))}</p>
                 </div>
-                <a href="${U.escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.mapBtn)}</a>
+                <a href="${safeHref(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.mapBtn)}</a>
               </div>`;
           }).join("")}
         </div>
@@ -6930,7 +7287,7 @@
                 </div>
                 <p style="margin-top:6px;white-space:pre-line;">${U.escapeHtml(item.desc)}</p>
               </div>
-              ${item.url ? `<a href="${U.escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.openBtn)}</a>` : ""}
+              ${item.url ? `<a href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.openBtn)}</a>` : ""}
             </div>
           `).join("")}
         </div>
@@ -7118,7 +7475,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo.png" style="width:48px;height:48px;border-radius:8px;" />
+          <img src="images/logo-main.png?v=10.67" style="width:48px;height:48px;border-radius:8px;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah)}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -8213,6 +8570,9 @@
     const waMqBtn = document.getElementById("btn-wa-mosque");
     if (waMqBtn) waMqBtn.addEventListener("click", shareMosqueWhatsApp);
 
+    const waFuelBtn = document.getElementById("btn-wa-fuel");
+    if (waFuelBtn) waFuelBtn.addEventListener("click", shareFuelWhatsApp);
+
     const mpDlPdf = document.getElementById("btn-download-monthly-pdf");
     if (mpDlPdf) mpDlPdf.addEventListener("click", () => downloadMonthlyPlanPdf("lbl-dl-monthly-pdf"));
 
@@ -8578,6 +8938,8 @@
         const mqParam = (sp.get("tab") || "").toLowerCase();
         if (mqParam === "current" || mqParam === "vision" || mqParam === "plan") mosqueActiveTab = mqParam;
         setTimeout(() => openModal("modal-mosque"), 200);
+      } else if (openType === "fuel") {
+        setTimeout(() => openModal("modal-fuel"), 200);
       } else if (openType === "encyclopedia") {
         const modeParam = (sp.get("mode") || "").toLowerCase();
         if (modeParam === "north" || modeParam === "north_norway") encActiveCat = "north_norway";

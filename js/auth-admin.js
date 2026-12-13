@@ -80,6 +80,17 @@
     return fb;
   }
 
+  function sanitizeUrl(url, allowDataPdf) {
+    const s = String(url || "").trim();
+    if (!s) return "";
+    if (/^(?:javascript|vbscript|file):/i.test(s)) return "";
+    if (/^(?:https?:\/\/|mailto:|tel:|vipps:)/i.test(s)) return s;
+    if (allowDataPdf && /^data:application\/pdf;base64,[A-Za-z0-9+\/=\s]+$/i.test(s)) return s;
+    if (/^data:image\/(?:png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+\/=\s]+$/i.test(s)) return s;
+    if (/^[a-zA-Z0-9._\-\/]+(\?[a-zA-Z0-9._\-=&%#]+)?$/.test(s) && !s.includes("..")) return s;
+    return "";
+  }
+
   function buildDefaultCommunitySection() {
     const i18n = window.NKS_I18N || {};
     function mapKey(k) {
@@ -111,6 +122,7 @@
     return {
       ticker: true,
       currency: true,
+      fuelPrices: true,
       prayerCard: true,
       prayerClock: true,
       prayerHolidayBar: true,
@@ -933,6 +945,75 @@
     ]
   };
 
+  const DEFAULT_FUEL_STATIONS = [
+    {
+      id: "fs_unox_seljestad",
+      brand: "Uno-X",
+      name: "Uno-X Seljestad",
+      address: "Seljestadveien, 9406 Harstad",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Uno-X+Seljestad+Harstad",
+      diesel: 28.18,
+      petrol95: 25.49,
+      updatedAt: "2026-12-13T12:00:00Z",
+      updatedBy: "Harstad"
+    },
+    {
+      id: "fs_circlek_harstad",
+      brand: "Circle K",
+      name: "Circle K Harstad",
+      address: "Harstad Sentrum, 9405 Harstad",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Circle+K+Harstad",
+      diesel: 28.38,
+      petrol95: 25.79,
+      updatedAt: "2026-12-13T12:00:00Z",
+      updatedBy: "Harstad"
+    },
+    {
+      id: "fs_yx_harstad",
+      brand: "YX",
+      name: "YX Harstad",
+      address: "Harstad, 9405 Harstad",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=YX+Harstad",
+      diesel: 28.38,
+      petrol95: 25.69,
+      updatedAt: "2026-12-13T12:00:00Z",
+      updatedBy: "Harstad"
+    },
+    {
+      id: "fs_st1_bergseng",
+      brand: "ST1",
+      name: "ST1 Bergseng",
+      address: "Bergseng, 9408 Harstad",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=ST1+Bergseng+Harstad",
+      diesel: 28.38,
+      petrol95: 25.59,
+      updatedAt: "2026-12-13T12:00:00Z",
+      updatedBy: "Harstad"
+    },
+    {
+      id: "fs_st1_asby",
+      brand: "ST1",
+      name: "ST1 Åsby",
+      address: "Åsby, 9406 Harstad",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=ST1+%C3%85sby+Harstad",
+      diesel: 28.13,
+      petrol95: 25.39,
+      updatedAt: "2026-12-13T12:00:00Z",
+      updatedBy: "Harstad"
+    },
+    {
+      id: "fs_circlek_kanebogen",
+      brand: "Circle K",
+      name: "Circle K Kanebogen",
+      address: "Kanebogen, 9411 Harstad",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Circle+K+Kanebogen+Harstad",
+      diesel: 28.49,
+      petrol95: 25.89,
+      updatedAt: "2026-12-13T12:00:00Z",
+      updatedBy: "Harstad"
+    }
+  ];
+
   function hydrateCommunityToolsDefaults(obj) {
     if (!obj || typeof obj !== "object") return obj;
     obj.settings = obj.settings || {};
@@ -984,6 +1065,9 @@
       if (!mr.planIntro) mr.planIntro = JSON.parse(JSON.stringify(DEFAULT_MOSQUE_RENOVATION.planIntro));
       if (!Array.isArray(mr.phases) || !mr.phases.length) mr.phases = JSON.parse(JSON.stringify(DEFAULT_MOSQUE_RENOVATION.phases));
     }
+    if (!Array.isArray(obj.settings.fuelStations) || !obj.settings.fuelStations.length) {
+      obj.settings.fuelStations = JSON.parse(JSON.stringify(DEFAULT_FUEL_STATIONS));
+    }
     return obj;
   }
 
@@ -994,7 +1078,7 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(STORE));
     } catch (e) {
-      alert("Lagringsplassen i nettleseren er nesten full (store bilder/PDF). Bruk mindre bildefiler.");
+      alert(getLang() === "ar" ? "مساحة التخزين في المتصفح ممتلئة تقريباً (ملفات صور/PDF كبيرة). يُرجى استخدام ملفات أصغر." : (getLang() === "en" ? "Browser storage is nearly full (large images/PDF). Please use smaller files." : "Lagringsplassen i nettleseren er nesten full (store bilder/PDF). Bruk mindre bildefiler."));
     }
     if (typeof window.NKS_REFRESH_UI === "function") {
       window.NKS_REFRESH_UI();
@@ -1117,7 +1201,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.66" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.67" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -1336,6 +1420,7 @@
       return "ar";
     }
     if (hintLang && hintLang !== "ar" && hintLang !== "ur") return hintLang;
+    if (/[êîûÊÎÛ]|\b(ji|bo|û|bi|li|ye|ne|em|hûn)\b/i.test(s)) return "ku";
     if (/[æøåÆØÅ]|\b(og|er|til|med|for|som|av|vi|vårt|senteret|harstad)\b/i.test(s)) return "nb";
     if (/[ğışçĞİŞÇ]/.test(s)) return "tr";
     return "en";
@@ -1389,9 +1474,29 @@
     }
   }
 
+  const _transMemoCache = {};
+  function getTransCacheKey(fromCode, toCode, txt) {
+    return `${fromCode}>${toCode}::${txt.slice(0, 120)}::${txt.length}`;
+  }
+  function readTransCache(k) {
+    if (_transMemoCache[k]) return _transMemoCache[k];
+    try {
+      const v = sessionStorage.getItem("nks_tr_" + sha256Hex(k).slice(0, 16));
+      if (v) { _transMemoCache[k] = v; return v; }
+    } catch {}
+    return "";
+  }
+  function writeTransCache(k, val) {
+    _transMemoCache[k] = val;
+    try { sessionStorage.setItem("nks_tr_" + sha256Hex(k).slice(0, 16), val); } catch {}
+  }
+
   async function translateChunkResilient(chunk, fromCode, toCode) {
     const cleanChunk = String(chunk || "");
     if (!cleanChunk.trim() || fromCode === toCode) return { ok: true, text: cleanChunk };
+    const cKey = getTransCacheKey(fromCode, toCode, cleanChunk.trim());
+    const cached = readTransCache(cKey);
+    if (cached) return { ok: true, text: cached };
 
     // 1. Primary: Google Translate public endpoint (CORS-friendly, fast, all 7 languages)
     try {
@@ -1399,7 +1504,7 @@
       const gj = await fetchTransJson(gUrl, 7000);
       if (Array.isArray(gj) && Array.isArray(gj[0])) {
         const joined = gj[0].map(seg => (Array.isArray(seg) && typeof seg[0] === "string") ? seg[0] : "").join("").trim();
-        if (joined) return { ok: true, text: joined };
+        if (joined) { writeTransCache(cKey, joined); return { ok: true, text: joined }; }
       }
     } catch {}
 
@@ -1409,7 +1514,7 @@
       const mj = await fetchTransJson(mUrl, 6500);
       const mt = mj && mj.responseData && mj.responseData.translatedText;
       if (mt && typeof mt === "string" && mt.trim() && !/MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID LANGUAGE/i.test(mt)) {
-        return { ok: true, text: mt.trim() };
+        { writeTransCache(cKey, mt.trim()); return { ok: true, text: mt.trim() }; }
       }
     } catch {}
 
@@ -1418,7 +1523,7 @@
       const lUrl = `https://lingva.ml/api/v1/${encodeURIComponent(fromCode)}/${encodeURIComponent(toCode)}/${encodeURIComponent(cleanChunk)}`;
       const lj = await fetchTransJson(lUrl, 6500);
       if (lj && typeof lj.translation === "string" && lj.translation.trim()) {
-        return { ok: true, text: lj.translation.trim() };
+        { writeTransCache(cKey, lj.translation.trim()); return { ok: true, text: lj.translation.trim() }; }
       }
     } catch {}
 
@@ -1558,7 +1663,7 @@
           document.head.appendChild(s);
         });
       } catch {
-        alert("Kunne ikke laste Excel-leseren offline. Lagre Excel-filen som CSV (UTF-8) og prøv igjen.");
+        alert(getLang() === "ar" ? "تعذّر تحميل قارئ ملفات Excel بدون إنترنت. احفظ الملف بصيغة CSV (UTF-8) وأعد المحاولة." : (getLang() === "en" ? "Could not load Excel reader offline. Save as CSV (UTF-8) and retry." : "Kunne ikke laste Excel-leseren offline. Lagre Excel-filen som CSV (UTF-8) og prøv igjen."));
         return;
       }
     }
@@ -1569,7 +1674,7 @@
       const csv = window.XLSX.utils.sheet_to_csv(ws, { FS: ";" });
       onDone(parseCsvText(csv));
     } catch {
-      alert("Feil ved lesing av Excel-fil. Kontroller formatet (.xlsx / .csv).");
+      alert(getLang() === "ar" ? "خطأ أثناء قراءة ملف Excel. يُرجى التأكد من الصيغة (.xlsx أو .csv)." : (getLang() === "en" ? "Error reading Excel file. Please verify the format (.xlsx / .csv)." : "Feil ved lesing av Excel-fil. Kontroller formatet (.xlsx / .csv)."));
     }
   }
 
@@ -3822,7 +3927,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo.png" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.67" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -5411,6 +5516,28 @@
         </div>
       </details>
 
+      <!-- 2F. Harstad Fuel Prices Stations Manager (Free Community/Admin Sync via Firebase) -->
+      <details style="border:1.5px solid #c99738;border-radius:12px;padding:12px;margin-bottom:16px;background:#fffdf6;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">⛽ ${escapeHtml(lang === "ar" ? "إدارة محطات وأسعار الوقود في هارستاد (مجاني عبر Firebase)" : (lang === "en" ? "Harstad Fuel Prices & Stations (Free Firebase Sync)" : "Drivstoffpriser & stasjoner i Harstad (Gratis Firebase-synk)"))} (${(s.fuelStations || []).length})</summary>
+        <div style="margin-top:10px;">
+          <p class="alert-box alert-info" style="font-size:0.82rem;margin-bottom:10px;">${escapeHtml(lang === "ar" ? "يمكن تحديث أسعار الديزل والبنزين 95 من هنا أو مباشرة من نافذة الوقود في الموقع (مزامنة مجانية فورية عبر Firebase)." : (lang === "en" ? "Update Harstad Diesel & Petrol 95 prices here or directly from the Fuel modal (free live sync via Firebase)." : "Oppdater diesel- og bensinpriser her eller direkte fra drivstoffvinduet på forsiden (gratis synk via Firebase)."))}</p>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>${escapeHtml(lang === "ar" ? "المحطة" : "Stasjon")}</th><th>Diesel (NOK)</th><th>Bensin 95 (NOK)</th></tr></thead>
+              <tbody>
+                ${(s.fuelStations || []).map(fs => `
+                  <tr>
+                    <td><strong>${escapeHtml(fs.name)}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(fs.address || "")}</small></td>
+                    <td><input type="number" step="0.01" min="12" max="45" class="form-control adm-fs-diesel" data-id="${escapeHtml(fs.id)}" value="${Number(fs.diesel || 0).toFixed(2)}" style="min-width:92px;" dir="ltr" /></td>
+                    <td><input type="number" step="0.01" min="12" max="45" class="form-control adm-fs-petrol" data-id="${escapeHtml(fs.id)}" value="${Number(fs.petrol95 || 0).toFixed(2)}" style="min-width:92px;" dir="ltr" /></td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" id="adm-fuel-save" style="margin-top:10px;">💾 ${escapeHtml(lang === "ar" ? "حفظ أسعار الوقود" : (lang === "en" ? "Save Fuel Prices" : "Lagre drivstoffpriser"))}</button>
+        </div>
+      </details>
+
       <!-- 3. Board of Directors Manager (with Qualifications & Experience Bio) -->
       <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("boardMgrHead"))}</h4>
       <div class="form-grid-2">
@@ -5443,7 +5570,7 @@
     document.getElementById("set-tawkit-file").addEventListener("change", (e) => {
       if (e.target.files[0] && window.TawkitEngine) {
         window.TawkitEngine.importFile(e.target.files[0], (cnt) => {
-          alert(`Tawkit oppdatert (${cnt} dager).`);
+          alert(getLang() === "ar" ? `تم تحديث جدول مواقيت الصلاة (${cnt} يوماً).` : (getLang() === "en" ? `Tawkit updated (${cnt} days).` : `Tawkit oppdatert (${cnt} dager).`));
           if (typeof window.NKS_REFRESH_UI === "function") window.NKS_REFRESH_UI();
         });
       }
@@ -5916,6 +6043,35 @@
       };
       saveStore();
       alert(warn || tAdm("savedOk"));
+    });
+
+    // --- Harstad Fuel Stations Save Listener ---
+    const fuelSaveBtn = document.getElementById("adm-fuel-save");
+    if (fuelSaveBtn) fuelSaveBtn.addEventListener("click", () => {
+      const nowIso = new Date().toISOString();
+      const stations = STORE.settings.fuelStations || [];
+      stations.forEach(fs => {
+        const dInp = box.querySelector(`.adm-fs-diesel[data-id="${fs.id}"]`);
+        const pInp = box.querySelector(`.adm-fs-petrol[data-id="${fs.id}"]`);
+        const dVal = dInp ? Number(dInp.value) : NaN;
+        const pVal = pInp ? Number(pInp.value) : NaN;
+        let changed = false;
+        if (Number.isFinite(dVal) && dVal >= 12 && dVal <= 45 && Math.abs(dVal - Number(fs.diesel || 0)) > 0.001) {
+          fs.diesel = Math.round(dVal * 100) / 100;
+          changed = true;
+        }
+        if (Number.isFinite(pVal) && pVal >= 12 && pVal <= 45 && Math.abs(pVal - Number(fs.petrol95 || 0)) > 0.001) {
+          fs.petrol95 = Math.round(pVal * 100) / 100;
+          changed = true;
+        }
+        if (changed) {
+          fs.updatedAt = nowIso;
+          fs.updatedBy = "Admin";
+        }
+      });
+      STORE.settings.fuelStations = stations;
+      saveStore();
+      alert(tAdm("savedOk"));
     });
   }
 
@@ -6487,8 +6643,17 @@
       </label>`;
 
     // 1. Global Sections
+    const fuelSecLbl = {
+      nb: "⛽ Drivstoffpriser i Harstad (ved siden av valuta)",
+      en: "⛽ Harstad Fuel Prices (next to Currency)",
+      ar: "⛽ أسعار الوقود في هارستاد (بجانب أسعار الصرف)",
+      ur: "⛽ ہارسٹاڈ ایندھن کی قیمتیں (کرنسی کے ساتھ)",
+      so: "⛽ Qiimaha Shidaalka Harstad (dhinaca sarifka)",
+      tr: "⛽ Harstad Akaryakıt Fiyatları (döviz yanında)",
+      ku: "⛽ Bihayên Şewatê li Harstad (li kêleka diravan)"
+    }[lang] || "⛽ Drivstoffpriser i Harstad";
     const secDefs = [
-      ["ticker", L.secTicker], ["currency", L.secCurrency], ["prayerCard", L.secPrayerCard],
+      ["ticker", L.secTicker], ["currency", L.secCurrency], ["fuelPrices", fuelSecLbl], ["prayerCard", L.secPrayerCard],
       ["heroCarousel", L.secCarousel], ["wisdom", L.secWisdom], ["quickIcons", L.secIcons],
       ["pillars", L.secPillars], ["news", L.secNews], ["greetings", L.secGreetings],
       ["dealsAlert", L.secDealsAlert]
@@ -7490,10 +7655,38 @@
   }
 
   // Expose global store, utils, and admin refresh API for app.js
+  const _fuelCooldownMap = {};
+  function updateFuelPrice(stationId, fuelType, rawPrice) {
+    const val = Math.round(Number(String(rawPrice || "").replace(",", ".")) * 100) / 100;
+    if (!Number.isFinite(val) || val < 12 || val > 45) {
+      return { ok: false, reason: "range" };
+    }
+    const key = `${stationId}:${fuelType}`;
+    const now = Date.now();
+    if (!isLoggedIn() && _fuelCooldownMap[key] && (now - _fuelCooldownMap[key]) < 30000) {
+      return { ok: false, reason: "cooldown" };
+    }
+    hydrateCommunityToolsDefaults(STORE);
+    const st = (STORE.settings.fuelStations || []).find(s => s.id === stationId);
+    if (!st) return { ok: false, reason: "not_found" };
+    if (fuelType === "petrol95") st.petrol95 = val;
+    else st.diesel = val;
+    st.updatedAt = new Date().toISOString();
+    st.updatedBy = isLoggedIn() ? "Admin" : "Harstad";
+    _fuelCooldownMap[key] = now;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STORE)); } catch {}
+    if (typeof window.NKS_REFRESH_UI === "function") window.NKS_REFRESH_UI();
+    if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.schedulePush === "function") {
+      try { window.NKS_FIREBASE.schedulePush(); } catch {}
+    }
+    return { ok: true, station: st };
+  }
+
   window.NKS_STORE = {
     get: () => STORE,
     save: saveStore,
     applyCloudUpdate,
+    updateFuelPrice,
     addRecurringPledge: (pledge) => {
       STORE.recurringPledges = STORE.recurringPledges || [];
       STORE.recurringPledges.unshift({
@@ -7544,7 +7737,7 @@
   };
 
   window.NKS_UTILS = {
-    LANGS, getLang, tMain, tAdm, pickLang, escapeHtml, getHarstadTodayISO, safeMediaUrl,
+    LANGS, getLang, tMain, tAdm, pickLang, escapeHtml, getHarstadTodayISO, safeMediaUrl, sanitizeUrl,
     parseNorwegianFnr, isAtLeast18, wasRegisteredBefore15,
     normalizeNorwayPhone, applyLogoWatermark, needsOverlayWatermark, watermarkImgHtml, autoTranslateToAllLangs, translateOneLang, getLastTranslateReport, resetTranslateReport, formatTranslateWarning,
     ABOUT_CENTER_I18N, looksLikeNorwegianAbout,
