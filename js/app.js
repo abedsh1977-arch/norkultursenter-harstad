@@ -574,8 +574,9 @@
   // =========================================================================
   // 4B. NORWEGIAN PUBLIC HOLIDAYS (RØDE DAGER), SCHOOL CALENDAR & ISLAMIC EIDS
   // =========================================================================
-  let holidaysModalYear = null;
+  let holidaysModalYear = "auto"; // "auto" (smart rolling year window) or explicit year integer
   let holidaysFilter = "all"; // all | norway | islamic | school
+  let holidaysUpcomingOnly = false;
   const _holidaysYearCache = {};
   let _lastHolidayBarKey = "";
 
@@ -596,6 +597,9 @@
       filterNo: "🇳🇴 Offentlige helligdager (Norge)",
       filterIsl: "🌙 Islamske høytider",
       filterSch: "🏫 Skoleruta & skoleferier",
+      autoLbl: "Automatisk",
+      upcomingOnly: "⏳ Kun kommende",
+      yearDividerLbl: (y, cnt) => `📅 År ${y} (${cnt})`,
       colDate: "Dato",
       colDay: "Dag",
       colName: "Helligdag / Høytid / Skoleruta",
@@ -625,6 +629,9 @@
       filterNo: "🇳🇴 Public Holidays (Norway)",
       filterIsl: "🌙 Islamic Eids & Occasions",
       filterSch: "🏫 School Start & Holidays",
+      autoLbl: "Auto",
+      upcomingOnly: "⏳ Upcoming Only",
+      yearDividerLbl: (y, cnt) => `📅 Year ${y} (${cnt})`,
       colDate: "Date",
       colDay: "Day",
       colName: "Holiday / School Date",
@@ -654,6 +661,9 @@
       filterNo: "🇳🇴 العطلات الرسمية في النرويج",
       filterIsl: "🌙 الأعياد والمناسبات الإسلامية",
       filterSch: "🏫 الدراسة والعطل المدرسية",
+      autoLbl: "تلقائي",
+      upcomingOnly: "⏳ القادمة فقط",
+      yearDividerLbl: (y, cnt) => `📅 عام ${y} (${cnt})`,
       colDate: "التاريخ",
       colDay: "اليوم",
       colName: "العطلة / المناسبة / المدرسة",
@@ -683,6 +693,9 @@
       filterNo: "🇳🇴 ناروے کی سرکاری تعطیلات",
       filterIsl: "🌙 اسلامی عیدیں اور مواقع",
       filterSch: "🏫 اسکول اور تعطیلات",
+      autoLbl: "خودکار",
+      upcomingOnly: "⏳ صرف آئندہ",
+      yearDividerLbl: (y, cnt) => `📅 سال ${y} (${cnt})`,
       colDate: "تاریخ",
       colDay: "دن",
       colName: "تعطیل / موقع / اسکول",
@@ -712,6 +725,9 @@
       filterNo: "🇳🇴 Fasaxyada Rasmiga ah (Norway)",
       filterIsl: "🌙 Ciidaha & Maalmaha Islaamka",
       filterSch: "🏫 Dugsiyada & Fasaxyada Dugsiga",
+      autoLbl: "Toos",
+      upcomingOnly: "⏳ Kuwa soo socda",
+      yearDividerLbl: (y, cnt) => `📅 Sannadka ${y} (${cnt})`,
       colDate: "Taariikhda",
       colDay: "Maalinta",
       colName: "Fasaxa / Dugsiga",
@@ -741,6 +757,9 @@
       filterNo: "🇳🇴 Norveç Resmi Tatilleri",
       filterIsl: "🌙 İslami Bayramlar & Günler",
       filterSch: "🏫 Okul Başlangıcı & Tatilleri",
+      autoLbl: "Otomatik",
+      upcomingOnly: "⏳ Sadece Yaklaşanlar",
+      yearDividerLbl: (y, cnt) => `📅 ${y} Yılı (${cnt})`,
       colDate: "Tarih",
       colDay: "Gün",
       colName: "Tatil / Okul Günü",
@@ -770,6 +789,9 @@
       filterNo: "🇳🇴 Betlaneyên Fermî (Norwêc)",
       filterIsl: "🌙 Cejn û Rojên Îslamî",
       filterSch: "🏫 Dibistan û Betlaneyên Dibistanê",
+      autoLbl: "Xweber",
+      upcomingOnly: "⏳ Tenê Yên Bê",
+      yearDividerLbl: (y, cnt) => `📅 Sala ${y} (${cnt})`,
       colDate: "Dîrok",
       colDay: "Roj",
       colName: "Betlane / Dibistan",
@@ -1204,6 +1226,15 @@
     }
   }
 
+  function getSmartHolidayYears(todayIso) {
+    const parts = String(todayIso || "").split("-");
+    const curYear = parseInt(parts[0], 10) || new Date().getFullYear();
+    const curMonth = parseInt(parts[1], 10) || (new Date().getMonth() + 1);
+    // Final quarter (Oct–Dec): approaching the new year -> automatically display current year + next year (e.g. 2026 & 2027)
+    // From Jan 1 – Sep 30: display current year only (e.g. 2027 only), then Oct 2027 -> automatically 2027 & 2028!
+    return curMonth >= 10 ? [curYear, curYear + 1] : [curYear];
+  }
+
   function renderHolidaysModal() {
     const titleEl = document.getElementById("holidays-modal-title");
     const yearSel = document.getElementById("holidays-year-select");
@@ -1213,27 +1244,45 @@
     const ui = HOLIDAYS_UI[currentLang] || HOLIDAYS_UI.nb;
     const todayIso = getTodayHarstadISO();
     const curYear = parseInt(todayIso.slice(0, 4), 10);
-    if (!holidaysModalYear) holidaysModalYear = curYear;
+    const smartYears = getSmartHolidayYears(todayIso);
 
-    if (titleEl) titleEl.textContent = `${ui.modalTitle} (${holidaysModalYear})`;
+    if (!holidaysModalYear) holidaysModalYear = "auto";
+    const isAuto = holidaysModalYear === "auto";
+    const activeYears = isAuto ? smartYears : [Number(holidaysModalYear) || curYear];
+    const spanLabel = activeYears.length > 1
+      ? `${activeYears[0]} – ${activeYears[activeYears.length - 1]}`
+      : String(activeYears[0]);
+
+    if (titleEl) titleEl.textContent = `${ui.modalTitle} (${spanLabel})`;
 
     if (yearSel) {
       const minY = Math.min(2024, curYear - 1);
       const maxY = Math.max(2035, curYear + 5);
-      const opts = [];
+      const smartSpan = smartYears.length > 1 ? `${smartYears[0]} – ${smartYears[1]}` : String(smartYears[0]);
+      const opts = [
+        `<option value="auto" ${isAuto ? "selected" : ""}>✨ ${smartSpan} (${U.escapeHtml(ui.autoLbl)})</option>`
+      ];
       for (let y = minY; y <= maxY; y++) {
-        opts.push(`<option value="${y}" ${y === holidaysModalYear ? "selected" : ""}>${y}</option>`);
+        opts.push(`<option value="${y}" ${!isAuto && y === activeYears[0] ? "selected" : ""}>${y}</option>`);
       }
       yearSel.innerHTML = opts.join("");
     }
 
-    const allItems = getAllHolidaysForYear(holidaysModalYear);
-    const filtered = allItems.filter(h => {
+    const allItems = [];
+    activeYears.forEach(y => {
+      getAllHolidaysForYear(y).forEach(item => allItems.push({ ...item, _year: y }));
+    });
+
+    const catFiltered = allItems.filter(h => {
       if (holidaysFilter === "norway") return h.kind === "norway";
       if (holidaysFilter === "islamic") return h.kind === "eid" || h.kind === "islamic";
       if (holidaysFilter === "school") return h.kind === "school";
       return true;
     });
+
+    const filtered = holidaysUpcomingOnly
+      ? catFiltered.filter(h => h.iso >= todayIso)
+      : catFiltered;
 
     const todayHits = getHolidaysOnIso(todayIso);
     const nextOverall = getNextUpcomingHoliday(todayIso);
@@ -1253,21 +1302,35 @@
         </div>`;
     }
 
-    const noCount = allItems.filter(h => h.kind === "norway").length;
-    const islCount = allItems.filter(h => h.kind === "eid" || h.kind === "islamic").length;
-    const schCount = allItems.filter(h => h.kind === "school").length;
+    const countBase = holidaysUpcomingOnly ? allItems.filter(h => h.iso >= todayIso) : allItems;
+    const noCount = countBase.filter(h => h.kind === "norway").length;
+    const islCount = countBase.filter(h => h.kind === "eid" || h.kind === "islamic").length;
+    const schCount = countBase.filter(h => h.kind === "school").length;
 
     const filterPillsHtml = `
       <div class="filter-pills" id="holidays-filter-pills" style="margin-bottom:12px;">
-        <button type="button" class="filter-pill ${holidaysFilter === "all" ? "active" : ""}" data-hol-filter="all">${U.escapeHtml(ui.filterAll)} (${allItems.length})</button>
+        <button type="button" class="filter-pill ${holidaysFilter === "all" ? "active" : ""}" data-hol-filter="all">${U.escapeHtml(ui.filterAll)} (${countBase.length})</button>
         <button type="button" class="filter-pill ${holidaysFilter === "norway" ? "active" : ""}" data-hol-filter="norway">${U.escapeHtml(ui.filterNo)} (${noCount})</button>
         <button type="button" class="filter-pill ${holidaysFilter === "school" ? "active" : ""}" data-hol-filter="school">${U.escapeHtml(ui.filterSch)} (${schCount})</button>
         <button type="button" class="filter-pill ${holidaysFilter === "islamic" ? "active" : ""}" data-hol-filter="islamic">${U.escapeHtml(ui.filterIsl)} (${islCount})</button>
+        <button type="button" class="filter-pill hol-toggle-upcoming ${holidaysUpcomingOnly ? "active" : ""}" id="btn-hol-toggle-upcoming">${U.escapeHtml(ui.upcomingOnly)}</button>
       </div>`;
 
     const nextInViewIso = (filtered.find(h => h.iso > todayIso) || {}).iso || "";
+    const showYearDividers = activeYears.length > 1;
+    const yearCounts = {};
+    filtered.forEach(h => { yearCounts[h._year] = (yearCounts[h._year] || 0) + 1; });
 
-    const rowsHtml = filtered.map(h => {
+    let lastDividerYear = null;
+    const rowsHtmlParts = [];
+    filtered.forEach(h => {
+      if (showYearDividers && h._year !== lastDividerYear) {
+        lastDividerYear = h._year;
+        rowsHtmlParts.push(`
+          <tr class="hol-year-divider">
+            <td colspan="5">${U.escapeHtml(ui.yearDividerLbl(h._year, yearCounts[h._year] || 0))}</td>
+          </tr>`);
+      }
       const diff = diffIsoDays(todayIso, h.iso);
       const isToday = diff === 0;
       const isPast = diff < 0;
@@ -1286,15 +1349,15 @@
             ? `<span style="color:var(--ink-muted);">${U.escapeHtml(ui.passed)}</span>`
             : `<strong style="color:var(--andalus-royal);">${U.escapeHtml(diff === 1 ? ui.tomorrow : ui.inDays(diff))}</strong>`);
       const [yy, mm, dd] = h.iso.split("-");
-      return `
+      rowsHtmlParts.push(`
         <tr class="${rowCls}">
           <td dir="ltr" style="white-space:nowrap;font-weight:700;">${dd}.${mm}.${yy}</td>
           <td style="white-space:nowrap;">${U.escapeHtml(formatHolidayWeekday(h.iso, currentLang))}</td>
           <td style="white-space:normal;min-width:210px;"><strong>${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}</strong></td>
           <td>${tagHtml}</td>
           <td style="white-space:nowrap;">${statusTxt}</td>
-        </tr>`;
-    }).join("");
+        </tr>`);
+    });
 
     const tableHtml = `
       <div class="table-responsive">
@@ -1308,7 +1371,7 @@
               <th>${U.escapeHtml(ui.colStatus)}</th>
             </tr>
           </thead>
-          <tbody>${rowsHtml}</tbody>
+          <tbody>${rowsHtmlParts.join("")}</tbody>
         </table>
       </div>`;
 
@@ -1322,26 +1385,34 @@
         <div style="margin-top:6px;opacity:0.88;">${U.escapeHtml(ui.moonNote)}</div>
       </div>`;
 
-    // Store clean print-ready HTML
+    // Store clean print-ready HTML (with year dividers when spanning 2 years)
     const isRtl = document.documentElement.dir === "rtl";
+    let lastPrintYear = null;
+    const printRows = [];
+    filtered.forEach(h => {
+      if (showYearDividers && h._year !== lastPrintYear) {
+        lastPrintYear = h._year;
+        printRows.push(`<tr><td colspan="4" style="background:#eef4fa;font-weight:800;color:#0b2239;padding:4px 6px;">${U.escapeHtml(ui.yearDividerLbl(h._year, yearCounts[h._year] || 0))}</td></tr>`);
+      }
+      const [yy, mm, dd] = h.iso.split("-");
+      const tLbl = h.kind === "norway" ? ui.tagNo : (h.kind === "eid" ? ui.tagEid : (h.kind === "school" ? ui.tagSch : ui.tagIsl));
+      printRows.push(`<tr><td dir="ltr">${dd}.${mm}.${yy}</td><td>${U.escapeHtml(formatHolidayWeekday(h.iso, currentLang))}</td><td><strong>${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}</strong></td><td>${U.escapeHtml(tLbl)}</td></tr>`);
+    });
+
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:10px;">
             <img src="images/logo.png" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
             <div>
-              <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle)} (${holidaysModalYear})</h2>
+              <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle)} (${spanLabel})</h2>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
             </div>
           </div>
         </div>
         <table class="print-prayer-table">
           <thead><tr><th>${U.escapeHtml(ui.colDate)}</th><th>${U.escapeHtml(ui.colDay)}</th><th>${U.escapeHtml(ui.colName)}</th><th>${U.escapeHtml(ui.colType)}</th></tr></thead>
-          <tbody>${filtered.map(h => {
-            const [yy, mm, dd] = h.iso.split("-");
-            const tLbl = h.kind === "norway" ? ui.tagNo : (h.kind === "eid" ? ui.tagEid : (h.kind === "school" ? ui.tagSch : ui.tagIsl));
-            return `<tr><td dir="ltr">${dd}.${mm}.${yy}</td><td>${U.escapeHtml(formatHolidayWeekday(h.iso, currentLang))}</td><td><strong>${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}</strong></td><td>${U.escapeHtml(tLbl)}</td></tr>`;
-          }).join("")}</tbody>
+          <tbody>${printRows.join("")}</tbody>
         </table>
         <div style="margin-top:10px;font-size:8pt;color:#333;line-height:1.5;">
           <div>${U.escapeHtml(ui.legalTip)}</div>
@@ -4106,21 +4177,29 @@
 
     const holYearSel = document.getElementById("holidays-year-select");
     if (holYearSel) holYearSel.addEventListener("change", (e) => {
-      holidaysModalYear = parseInt(e.target.value, 10) || parseInt(getTodayHarstadISO().slice(0, 4), 10);
+      holidaysModalYear = e.target.value === "auto"
+        ? "auto"
+        : (parseInt(e.target.value, 10) || parseInt(getTodayHarstadISO().slice(0, 4), 10));
       renderHolidaysModal();
     });
 
     const holPrev = document.getElementById("btn-hol-year-prev");
     if (holPrev) holPrev.addEventListener("click", () => {
-      const curY = parseInt(getTodayHarstadISO().slice(0, 4), 10);
-      holidaysModalYear = Math.max(2024, (holidaysModalYear || curY) - 1);
+      const todayIso = getTodayHarstadISO();
+      const smartY = getSmartHolidayYears(todayIso);
+      const curY = parseInt(todayIso.slice(0, 4), 10);
+      const base = holidaysModalYear === "auto" ? smartY[0] : (Number(holidaysModalYear) || curY);
+      holidaysModalYear = Math.max(Math.min(2024, curY - 1), base - 1);
       renderHolidaysModal();
     });
 
     const holNext = document.getElementById("btn-hol-year-next");
     if (holNext) holNext.addEventListener("click", () => {
-      const curY = parseInt(getTodayHarstadISO().slice(0, 4), 10);
-      holidaysModalYear = Math.min(2035, (holidaysModalYear || curY) + 1);
+      const todayIso = getTodayHarstadISO();
+      const smartY = getSmartHolidayYears(todayIso);
+      const curY = parseInt(todayIso.slice(0, 4), 10);
+      const base = holidaysModalYear === "auto" ? smartY[smartY.length - 1] : (Number(holidaysModalYear) || curY);
+      holidaysModalYear = Math.min(Math.max(2035, curY + 5), base + 1);
       renderHolidaysModal();
     });
 
@@ -4279,9 +4358,15 @@
       const grF = e.target.closest("[data-gr-filter]");
       if (grF) { greetingsFilter = grF.dataset.grFilter; renderGreetingsModal(); return; }
 
-      // Holidays modal category filter
+      // Holidays modal category filter & upcoming-only toggle
       const holF = e.target.closest("[data-hol-filter]");
       if (holF) { holidaysFilter = holF.dataset.holFilter; renderHolidaysModal(); return; }
+
+      if (e.target.closest("#btn-hol-toggle-upcoming")) {
+        holidaysUpcomingOnly = !holidaysUpcomingOnly;
+        renderHolidaysModal();
+        return;
+      }
 
       // Bylaws filters & Norwegian original toggle
       const bCat = e.target.closest("[data-bylaw-cat]");
