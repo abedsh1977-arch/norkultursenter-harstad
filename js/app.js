@@ -137,13 +137,13 @@
   // 2B. WHATSAPP SHARE & PHONE CALENDAR (.ICS) HELPERS (7 LANGUAGES)
   // =========================================================================
   const WA_ICS_UI = {
-    nb: { waBtn: "Del på WhatsApp", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", waPdfBusy: "Lager PDF...", waPdfFallback: "PDF-filen ble lastet ned – legg den ved i WhatsApp-meldingen som åpnes.", icsBtn: "Legg til i kalender (.ics)", icsAll: "Legg alle i kalender (.ics)", icsShort: "Kalender" },
-    en: { waBtn: "Share on WhatsApp", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", waPdfBusy: "Building PDF...", waPdfFallback: "PDF downloaded — attach it in the WhatsApp message that opens.", icsBtn: "Add to Calendar (.ics)", icsAll: "Add All to Calendar (.ics)", icsShort: "Calendar" },
-    ar: { waBtn: "مشاركة على واتساب", waShort: "واتساب", waPdf: "مشاركة PDF على واتساب", waPdfBusy: "جارٍ تجهيز PDF...", waPdfFallback: "تم تنزيل ملف PDF بنجاح — يمكنك إرفاقه مباشرة في محادثة واتساب التي ستُفتح الآن.", icsBtn: "أضف إلى التقويم (.ics)", icsAll: "أضف الكل للتقويم (.ics)", icsShort: "للتقويم" },
-    ur: { waBtn: "واٹس ایپ پر شیئر کریں", waShort: "واٹس ایپ", waPdf: "واٹس ایپ (PDF)", waPdfBusy: "PDF بن رہا ہے...", waPdfFallback: "PDF فائل ڈاؤن لوڈ ہو گئی — اب کھلنے والے واٹس ایپ پیغام میں منسلک کریں۔", icsBtn: "کیلنڈر میں شامل کریں (.ics)", icsAll: "سب کیلنڈر میں شامل کریں (.ics)", icsShort: "کیلنڈر" },
-    so: { waBtn: "La wadaag WhatsApp", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", waPdfBusy: "Diyaarinaya PDF...", waPdfFallback: "Faylka PDF waa la soo dejiyay — ku lifaaq fariinta WhatsApp-ka.", icsBtn: "Ku dar Kalandarka (.ics)", icsAll: "Ku dar dhammaan (.ics)", icsShort: "Kalandar" },
-    tr: { waBtn: "WhatsApp'ta Paylaş", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", waPdfBusy: "PDF hazırlanıyor...", waPdfFallback: "PDF indirildi — açılan WhatsApp sohbetine ekleyebilirsiniz.", icsBtn: "Takvime Ekle (.ics)", icsAll: "Tümünü Takvime Ekle (.ics)", icsShort: "Takvim" },
-    ku: { waBtn: "Li WhatsApp Parve bike", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", waPdfBusy: "PDF tê amadekirin...", waPdfFallback: "Pelê PDF hat daxistin — di peyama WhatsAppê de pêve bike.", icsBtn: "Li Salnameyê Zêde bike (.ics)", icsAll: "Hemûyan Zêde bike (.ics)", icsShort: "Salname" }
+    nb: { waBtn: "Del på WhatsApp", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", dlPdf: "Lagre PDF (A4)", dlPdfDone: "Månedsplanen (PDF) er klar og lagret.", waPdfBusy: "Lager PDF...", waPdfFallback: "PDF-filen ble lastet ned – legg den ved i WhatsApp-meldingen som åpnes.", icsBtn: "Legg til i kalender (.ics)", icsAll: "Legg alle i kalender (.ics)", icsShort: "Kalender" },
+    en: { waBtn: "Share on WhatsApp", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", dlPdf: "Save PDF (A4)", dlPdfDone: "Monthly prayer schedule PDF is ready.", waPdfBusy: "Building PDF...", waPdfFallback: "PDF downloaded — attach it in the WhatsApp message that opens.", icsBtn: "Add to Calendar (.ics)", icsAll: "Add All to Calendar (.ics)", icsShort: "Calendar" },
+    ar: { waBtn: "مشاركة على واتساب", waShort: "واتساب", waPdf: "مشاركة PDF على واتساب", dlPdf: "حفظ PDF (A4)", dlPdfDone: "تم تجهيز وحفظ جدول مواقيت الصلاة الشهري بصيغة PDF.", waPdfBusy: "جارٍ تجهيز PDF...", waPdfFallback: "تم تنزيل ملف PDF بنجاح — يمكنك إرفاقه مباشرة في محادثة واتساب التي ستُفتح الآن.", icsBtn: "أضف إلى التقويم (.ics)", icsAll: "أضف الكل للتقويم (.ics)", icsShort: "للتقويم" },
+    ur: { waBtn: "واٹس ایپ پر شیئر کریں", waShort: "واٹس ایپ", waPdf: "واٹس ایپ (PDF)", dlPdf: "PDF محفوظ کریں", dlPdfDone: "ماہانہ نماز شیڈول PDF تیار ہے۔", waPdfBusy: "PDF بن رہا ہے...", waPdfFallback: "PDF فائل ڈاؤن لوڈ ہو گئی — اب کھلنے والے واٹس ایپ پیغام میں منسلک کریں۔", icsBtn: "کیلنڈر میں شامل کریں (.ics)", icsAll: "سب کیلنڈر میں شامل کریں (.ics)", icsShort: "کیلنڈر" },
+    so: { waBtn: "La wadaag WhatsApp", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", dlPdf: "Kaydi PDF (A4)", dlPdfDone: "Jadwalka bisha (PDF) waa diyaar.", waPdfBusy: "Diyaarinaya PDF...", waPdfFallback: "Faylka PDF waa la soo dejiyay — ku lifaaq fariinta WhatsApp-ka.", icsBtn: "Ku dar Kalandarka (.ics)", icsAll: "Ku dar dhammaan (.ics)", icsShort: "Kalandar" },
+    tr: { waBtn: "WhatsApp'ta Paylaş", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", dlPdf: "PDF Kaydet (A4)", dlPdfDone: "Aylık namaz vakitleri PDF hazırlandı.", waPdfBusy: "PDF hazırlanıyor...", waPdfFallback: "PDF indirildi — açılan WhatsApp sohbetine ekleyebilirsiniz.", icsBtn: "Takvime Ekle (.ics)", icsAll: "Tümünü Takvime Ekle (.ics)", icsShort: "Takvim" },
+    ku: { waBtn: "Li WhatsApp Parve bike", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", dlPdf: "PDF Tomar bike", dlPdfDone: "Plana mehane ya PDF amade ye.", waPdfBusy: "PDF tê amadekirin...", waPdfFallback: "Pelê PDF hat daxistin — di peyama WhatsAppê de pêve bike.", icsBtn: "Li Salnameyê Zêde bike (.ics)", icsAll: "Hemûyan Zêde bike (.ics)", icsShort: "Salname" }
   };
 
   const DEALS_UI = {
@@ -456,6 +456,7 @@
     setT("lbl-wa-article", ui.waShort);
     setT("lbl-wa-holidays", ui.waShort);
     setT("lbl-wa-monthly-pdf", ui.waPdf);
+    setT("lbl-dl-monthly-pdf", ui.dlPdf);
     setT("lbl-ics-article", ui.icsShort);
     setT("lbl-ics-hol-all", ui.icsAll);
     setT("qi-deals-label", dui.iconLabel);
@@ -877,10 +878,22 @@
     return new Blob(chunks, { type: "application/pdf" });
   }
 
+  function isMobileOrTabletDevice() {
+    try {
+      if (typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || "")) {
+        return true;
+      }
+      if (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(pointer: coarse)").matches && window.innerWidth <= 1024) {
+        return true;
+      }
+    } catch {}
+    return false;
+  }
+
   async function buildMonthlyPrayerA4PdfBlob(year, month) {
     const W = 1240;
     const H = 1754;
-    const SCALE = 1.6; // ~240 DPI crisp print & razor-sharp emblem
+    const SCALE = 2.0; // True 300 DPI A4 (2480 x 3508 px) for razor-sharp emblem & print quality
     const canvas = document.createElement("canvas");
     canvas.width = Math.round(W * SCALE);
     canvas.height = Math.round(H * SCALE);
@@ -899,18 +912,26 @@
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle outer frame
-    ctx.strokeStyle = "#d9c89e";
+    // Elegant double outer frame
+    ctx.strokeStyle = "#c99738";
     ctx.lineWidth = 3;
+    ctx.strokeRect(30, 30, W - 60, H - 60);
+    ctx.strokeStyle = "rgba(11, 34, 57, 0.22)";
+    ctx.lineWidth = 1;
     ctx.strokeRect(36, 36, W - 72, H - 72);
 
     // Header banner (Royal Andalusian Navy)
-    ctx.fillStyle = "#0b2239";
-    ctx.fillRect(46, 46, W - 92, 144);
+    const hdrX = 44, hdrY = 44, hdrW = W - 88, hdrH = 152;
+    const hdrGrad = ctx.createLinearGradient(hdrX, hdrY, hdrX + hdrW, hdrY + hdrH);
+    hdrGrad.addColorStop(0, "#091d31");
+    hdrGrad.addColorStop(0.55, "#0e2b48");
+    hdrGrad.addColorStop(1, "#091d31");
+    ctx.fillStyle = hdrGrad;
+    ctx.fillRect(hdrX, hdrY, hdrW, hdrH);
     ctx.fillStyle = "#c99738";
-    ctx.fillRect(46, 186, W - 92, 5);
+    ctx.fillRect(hdrX, hdrY + hdrH - 5, hdrW, 5);
 
-    // Load high-resolution center emblem seamlessly (no white box)
+    // Load high-resolution 640x640 transparent emblem seamlessly (no white box)
     const loadImg = (src) => new Promise((resolve) => {
       const im = new Image();
       im.crossOrigin = "anonymous";
@@ -918,16 +939,16 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=10.59")) || (await loadImg("images/logo.png"));
+    const logoIm = (await loadImg("images/logo-main.png?v=10.60")) || (await loadImg("images/logo.png"));
     if (logoIm) {
-      const logoSize = 116;
-      const lx = isRtl ? W - 46 - 18 - logoSize : 46 + 18;
-      const ly = 46 + Math.round((140 - logoSize) / 2);
+      const logoSize = 124;
+      const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
+      const ly = hdrY + Math.round((hdrH - 5 - logoSize) / 2);
       ctx.save();
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
-      ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
-      ctx.shadowBlur = 10;
+      ctx.shadowColor = "rgba(0, 0, 0, 0.48)";
+      ctx.shadowBlur = 12;
       ctx.shadowOffsetY = 2;
       ctx.drawImage(logoIm, lx, ly, logoSize, logoSize);
       ctx.restore();
@@ -935,36 +956,38 @@
 
     const mpLocaleMap = { nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", so: "so-SO", tr: "tr-TR", ku: "ku" };
     const monthTitle = new Intl.DateTimeFormat(mpLocaleMap[currentLang] || "nb-NO", { month: "long", year: "numeric" }).format(new Date(year, month - 1, 1));
-    const hijriTitle = formatHijriDate(new Date(year, month - 1, 15), currentLang);
+    const hijriRange = formatHijriMonthRange(year, month, currentLang);
     const jumuahTime = (S.get().settings && S.get().settings.jumuahTime) || "12:30";
 
     ctx.direction = isRtl ? "rtl" : "ltr";
     ctx.textAlign = isRtl ? "right" : "left";
-    const textAnchorX = isRtl ? W - 198 : 198;
+    ctx.textBaseline = "alphabetic";
+    const textAnchorX = isRtl ? hdrX + hdrW - 160 : hdrX + 160;
+    const maxHdrTextW = hdrW - 190;
 
     ctx.fillStyle = "#ffffff";
-    ctx.font = `800 32px ${fontFamily}`;
-    ctx.fillText(`${U.tMain("prayerTitle")} — ${monthTitle}`, textAnchorX, 102);
+    ctx.font = `800 33px ${fontFamily}`;
+    ctx.fillText(`${U.tMain("prayerTitle")} — ${monthTitle}`, textAnchorX, hdrY + 56, maxHdrTextW);
 
     ctx.fillStyle = "#f6dc9b";
     ctx.font = `700 22px ${fontFamily}`;
-    ctx.fillText(`${hijriTitle}  •  ${U.tMain("jumuah")}: ${jumuahTime}`, textAnchorX, 139);
+    ctx.fillText(`${hijriRange}   •   ${U.tMain("jumuah")}: ${jumuahTime}`, textAnchorX, hdrY + 96, maxHdrTextW);
 
-    ctx.fillStyle = "rgba(255,255,255,0.86)";
+    ctx.fillStyle = "rgba(255,255,255,0.88)";
     ctx.font = `600 18px ${fontFamily}`;
-    ctx.fillText(`${U.tMain("footerAddress")}  •  norkultursenter.no`, textAnchorX, 170);
+    ctx.fillText(`${U.tMain("footerAddress")}   •   norkultursenter.no`, textAnchorX, hdrY + 130, maxHdrTextW);
 
-    // Table geometry
-    const tableX = 56;
-    const tableW = W - 112;
-    const startY = 210;
+    // Table geometry — dynamically fills 100% of A4 height for 28/29/30/31-day months
+    const tableX = 48;
+    const tableW = W - 96; // 1144px
+    const startY = 212;
+    const bottomTableY = 1656;
     const daysInMonth = new Date(year, month, 0).getDate();
-    const headerH = 48;
-    const availH = H - startY - 86;
-    const rowH = Math.min(46, Math.floor((availH - headerH) / daysInMonth));
+    const headerH = 52;
+    const rowH = (bottomTableY - startY - headerH) / daysInMonth;
 
-    // Columns (7 columns: Date/Islamic Occasion + 6 times)
-    const colWidths = [350, 128, 128, 130, 128, 130, 134];
+    // Columns (7 columns: Date+Weekday+Islamic Occasion + 6 times; sum = 1144px)
+    const colWidths = [392, 125, 125, 126, 125, 126, 125];
     const colTitles = [
       "#",
       U.tMain("fajr"),
@@ -983,14 +1006,17 @@
     });
 
     // Header row
-    ctx.fillStyle = "#163a5f";
+    ctx.fillStyle = "#133457";
     ctx.fillRect(tableX, startY, tableW, headerH);
+    ctx.fillStyle = "#c99738";
+    ctx.fillRect(tableX, startY + headerH - 3, tableW, 3);
+
     ctx.fillStyle = "#f6dc9b";
-    ctx.font = `800 21px ${fontFamily}`;
+    ctx.font = `800 22px ${fontFamily}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     colTitles.forEach((lbl, ci) => {
-      ctx.fillText(lbl, colX[ci].x + colX[ci].w / 2, startY + headerH / 2);
+      ctx.fillText(lbl, colX[ci].x + colX[ci].w / 2, startY + headerH / 2 - 1);
     });
 
     // Data rows (Islamic occasions & Eids ONLY)
@@ -1003,30 +1029,38 @@
       const islHols = getIslamicHolidaysOnIso(iso);
 
       if (islHols.length) {
-        ctx.fillStyle = "#ecfdf5";
+        ctx.fillStyle = "#e8f8f0";
       } else if (isFri) {
-        ctx.fillStyle = "#fdf6e7";
+        ctx.fillStyle = "#fdf5e2";
       } else {
         ctx.fillStyle = (d % 2 === 0) ? "#f8fafc" : "#ffffff";
       }
       ctx.fillRect(tableX, ry, tableW, rowH);
 
-      ctx.strokeStyle = "#e2e8f0";
+      // Subtle vertical accent bar for Fridays or Islamic occasions
+      if (islHols.length || isFri) {
+        ctx.fillStyle = islHols.length ? "#059669" : "#c99738";
+        ctx.fillRect(isRtl ? tableX + tableW - 5 : tableX, ry, 5, rowH);
+      }
+
+      ctx.strokeStyle = "#d4dee8";
       ctx.lineWidth = 1;
       ctx.strokeRect(tableX, ry, tableW, rowH);
 
+      const wkDay = formatShortWeekday(year, month, d, currentLang);
       const dateText = `${String(d).padStart(2, "0")}.${String(month).padStart(2, "0")}`;
+      const dateWithDay = wkDay ? `${dateText} (${wkDay})` : dateText;
       const holSuffix = islHols.length ? ` • ${U.pickLang(islHols[0].names, currentLang)}` : "";
-      const dateFull = dateText + holSuffix;
+      const dateFull = dateWithDay + holSuffix;
       const vals = [dateFull, t.fajr, t.sunrise, t.dhuhr, t.asr, t.maghrib, t.isha];
 
       vals.forEach((val, ci) => {
         ctx.fillStyle = (ci === 0 && islHols.length) ? "#065f46" : "#0b2239";
-        ctx.font = `${(isFri || islHols.length) ? "800" : "600"} ${ci === 0 ? 18 : 20}px ${fontFamily}`;
+        ctx.font = `${(isFri || islHols.length) ? "800" : "600"} ${ci === 0 ? 18.5 : 21}px ${fontFamily}`;
         if (ci === 0) {
           ctx.textAlign = isRtl ? "right" : "left";
-          const padX = isRtl ? colX[ci].x + colX[ci].w - 12 : colX[ci].x + 12;
-          ctx.fillText(val, padX, ry + rowH / 2, colX[ci].w - 22);
+          const padX = isRtl ? colX[ci].x + colX[ci].w - 14 : colX[ci].x + 14;
+          ctx.fillText(val, padX, ry + rowH / 2, colX[ci].w - 26);
         } else {
           ctx.textAlign = "center";
           ctx.fillText(val, colX[ci].x + colX[ci].w / 2, ry + rowH / 2);
@@ -1034,14 +1068,24 @@
       });
     }
 
+    // Crisp outer border around the table
+    ctx.strokeStyle = "#0b2239";
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(tableX, startY, tableW, bottomTableY - startY);
+
     // Footer
+    const moonNote = HIJRI_MOON_NOTE[currentLang] || HIJRI_MOON_NOTE.nb;
     ctx.direction = isRtl ? "rtl" : "ltr";
     ctx.textAlign = "center";
-    ctx.fillStyle = "#475569";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#334155";
     ctx.font = `700 17px ${fontFamily}`;
-    ctx.fillText(`${U.tMain("footerOrgName")}  •  ${U.tMain("sourceTawkit")}  •  https://norkultursenter.no`, W / 2, H - 54);
+    ctx.fillText(`${U.tMain("footerOrgName")}  •  ${U.tMain("sourceTawkit")}  •  https://norkultursenter.no`, W / 2, 1684);
+    ctx.fillStyle = "#64748b";
+    ctx.font = `600 14.5px ${fontFamily}`;
+    ctx.fillText(`🌙 ${moonNote}`, W / 2, 1709);
 
-    const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.95);
+    const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.94);
     const b64 = jpegDataUrl.split(",")[1];
     const binStr = atob(b64);
     const bytes = new Uint8Array(binStr.length);
@@ -1049,17 +1093,72 @@
     return wrapJpegBytesAsA4PdfBlob(bytes, canvas.width, canvas.height);
   }
 
-  async function shareMonthlyPlanPdfWhatsApp() {
+  function getSelectedMonthlyPlanYm() {
     const picker = document.getElementById("monthly-plan-picker");
-    const btnLbl = document.getElementById("lbl-wa-monthly-pdf");
-    if (!picker || !window.TawkitEngine) return;
-    if (!picker.value) {
+    if (picker && !picker.value) {
       const p = getHarstadNowParts();
       picker.value = `${p.year}-${String(p.month).padStart(2, "0")}`;
     }
-    const [yStr, mStr] = picker.value.split("-");
-    const year = parseInt(yStr, 10);
-    const month = parseInt(mStr, 10);
+    const raw = (picker && picker.value) ? picker.value : "";
+    const [yStr, mStr] = raw.split("-");
+    const p = getHarstadNowParts();
+    return {
+      year: parseInt(yStr, 10) || p.year,
+      month: parseInt(mStr, 10) || p.month
+    };
+  }
+
+  async function downloadMonthlyPlanPdf(triggerLblId) {
+    if (!window.TawkitEngine) return;
+    const { year, month } = getSelectedMonthlyPlanYm();
+    const ui = getWaIcsUi();
+    const lblEl = triggerLblId ? document.getElementById(triggerLblId) : null;
+    const origText = lblEl ? lblEl.textContent : "";
+    if (lblEl) lblEl.textContent = ui.waPdfBusy;
+
+    try {
+      const pdfBlob = await buildMonthlyPrayerA4PdfBlob(year, month);
+      const fileName = `NKS-Harstad-PrayerTimes-${year}-${String(month).padStart(2, "0")}.pdf`;
+      const isIOS = typeof navigator !== "undefined" && (/iPad|iPhone|iPod/.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+
+      // On iPhone/iPad, native Share sheet lets the user save directly to Files or AirPrint with 1 tap
+      if (isIOS && typeof File !== "undefined" && navigator.share && navigator.canShare) {
+        try {
+          const pdfFile = new File([pdfBlob], fileName, { type: "application/pdf" });
+          if (navigator.canShare({ files: [pdfFile] })) {
+            await navigator.share({ files: [pdfFile], title: fileName });
+            return;
+          }
+        } catch (e) {
+          if (e && e.name === "AbortError") return;
+        }
+      }
+
+      const blobUrl = URL.createObjectURL(pdfBlob);
+      if (isIOS) {
+        window.open(blobUrl, "_blank");
+      } else {
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = fileName;
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+      if (typeof window.NKS_TOAST === "function") {
+        window.NKS_TOAST(`✅ ${ui.dlPdfDone}`, "success", 4000);
+      }
+    } finally {
+      if (lblEl && origText) lblEl.textContent = origText;
+    }
+  }
+
+  async function shareMonthlyPlanPdfWhatsApp() {
+    const btnLbl = document.getElementById("lbl-wa-monthly-pdf");
+    if (!window.TawkitEngine) return;
+    const { year, month } = getSelectedMonthlyPlanYm();
     const ui = getWaIcsUi();
     if (btnLbl) btnLbl.textContent = ui.waPdfBusy;
 
@@ -1590,6 +1689,47 @@
       } catch {
         return shifted.toLocaleDateString();
       }
+    }
+  }
+
+  function formatHijriMonthRange(year, month, lang) {
+    const offDays = getHijriOffsetDays();
+    const locale = (lang === "ar" || lang === "ur") ? "ar-SA" : "en-US";
+    const daysInMonth = new Date(year, month, 0).getDate();
+    const d1 = new Date(Date.UTC(year, month - 1, 1, 12) + offDays * 86400000);
+    const d2 = new Date(Date.UTC(year, month - 1, daysInMonth, 12) + offDays * 86400000);
+    const getMY = (dt) => {
+      for (const cal of ["islamic-umalqura", "islamic-civil"]) {
+        try {
+          const parts = new Intl.DateTimeFormat(`${locale}-u-ca-${cal}`, { timeZone: "UTC", month: "long", year: "numeric" }).formatToParts(dt);
+          let m = "", y = "", e = "";
+          parts.forEach(p => {
+            if (p.type === "month") m = p.value;
+            else if (p.type === "year") y = p.value;
+            else if (p.type === "era") e = p.value;
+          });
+          if (m && y) return { m, y, e };
+        } catch {}
+      }
+      return null;
+    };
+    const p1 = getMY(d1);
+    const p2 = getMY(d2);
+    if (!p1 || !p2) return formatHijriDate(new Date(year, month - 1, 15), lang);
+    const era = p2.e ? ` ${p2.e}` : "";
+    if (p1.m === p2.m && p1.y === p2.y) return `${p1.m} ${p1.y}${era}`;
+    if (p1.y === p2.y) return `${p1.m} – ${p2.m} ${p1.y}${era}`;
+    return `${p1.m} ${p1.y} – ${p2.m} ${p2.y}${era}`;
+  }
+
+  function formatShortWeekday(year, month, day, lang) {
+    const dt = new Date(Date.UTC(year, month - 1, day, 12));
+    const localeMap = { nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", so: "so-SO", tr: "tr-TR", ku: "ku" };
+    try {
+      const s = new Intl.DateTimeFormat(localeMap[lang] || "nb-NO", { timeZone: "UTC", weekday: "short" }).format(dt);
+      return s.replace(/\.$/, "");
+    } catch {
+      return "";
     }
   }
 
@@ -3270,17 +3410,19 @@
       const isFri = dt.getDay() === 5;
       const iso = `${year}-${String(month).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
       const islHols = getIslamicHolidaysOnIso(iso);
+      const wkDay = formatShortWeekday(year, month, d, currentLang);
       const holBadges = islHols.map(h => {
         const nm = U.pickLang(h.names, currentLang);
         const ic = h.kind === "eid" ? "🕌" : "🌙";
         return `<span class="mp-hol-tag is-isl" title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}">${ic} ${U.escapeHtml(nm)}</span>`;
       }).join("");
+      const rowCls = islHols.length ? "mp-row-isl" : (isFri ? "mp-row-fri" : "");
       const rowBg = islHols.length
         ? "background:#ecfdf5;font-weight:800;"
         : (isFri ? "font-weight:800;background:#fdf6e7;" : "");
       rows.push(`
-        <tr style="${rowBg}">
-          <td style="white-space:normal;">${String(d).padStart(2, "0")}.${String(month).padStart(2, "0")}${holBadges}</td>
+        <tr class="${rowCls}" style="${rowBg}">
+          <td style="white-space:normal;">${String(d).padStart(2, "0")}.${String(month).padStart(2, "0")}${wkDay ? ` <small style="opacity:0.82;">(${U.escapeHtml(wkDay)})</small>` : ""}${holBadges}</td>
           <td>${U.escapeHtml(t.fajr)}</td>
           <td>${U.escapeHtml(t.sunrise)}</td>
           <td>${U.escapeHtml(t.dhuhr)}</td>
@@ -3294,37 +3436,47 @@
     const monthTitle = new Intl.DateTimeFormat(mpLocaleMap[currentLang] || "nb-NO", {
       month: "long", year: "numeric"
     }).format(new Date(year, month - 1, 1));
+    const hijriRange = formatHijriMonthRange(year, month, currentLang);
+    const moonNote = HIJRI_MOON_NOTE[currentLang] || HIJRI_MOON_NOTE.nb;
+    const isRtl = document.documentElement.dir === "rtl";
 
-    const tableHtml = `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <img src="images/logo-main.png?v=10.59" style="width:54px;height:54px;object-fit:contain;" />
+    const headerHtml = `
+      <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="images/logo-main.png?v=10.60" style="width:60px;height:60px;object-fit:contain;" />
           <div>
-            <h4 style="margin:0;font-size:1.05rem;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)} <span style="font-size:0.86rem;color:#8a6116;">(${U.escapeHtml(formatHijriDate(new Date(year, month - 1, 15), currentLang))})</span></h4>
-            <div style="font-size:0.8rem;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
+            <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
+            <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
+            <div style="font-size:0.78rem;color:#444;margin-top:1px;">${U.escapeHtml(U.tMain("footerAddress"))} • norkultursenter.no</div>
           </div>
         </div>
-        <div style="font-size:0.78rem;color:#444;">${U.escapeHtml(U.tMain("sourceTawkit"))}</div>
-      </div>
-      <div class="table-responsive">
-        <table class="data-table print-prayer-table">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>${U.escapeHtml(U.tMain("fajr"))}</th>
-              <th>${U.escapeHtml(U.tMain("sunriseLabel"))}</th>
-              <th>${U.escapeHtml(U.tMain("dhuhr"))}</th>
-              <th>${U.escapeHtml(U.tMain("asr"))}</th>
-              <th>${U.escapeHtml(U.tMain("maghrib"))}</th>
-              <th>${U.escapeHtml(U.tMain("isha"))}</th>
-            </tr>
-          </thead>
-          <tbody>${rows.join("")}</tbody>
-        </table>
+        <div style="font-size:0.78rem;color:#444;text-align:end;">${U.escapeHtml(U.tMain("sourceTawkit"))}</div>
       </div>`;
 
-    body.innerHTML = tableHtml;
-    body.dataset.printHtml = tableHtml;
+    const tableMarkup = `
+      <table class="data-table print-prayer-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>${U.escapeHtml(U.tMain("fajr"))}</th>
+            <th>${U.escapeHtml(U.tMain("sunriseLabel"))}</th>
+            <th>${U.escapeHtml(U.tMain("dhuhr"))}</th>
+            <th>${U.escapeHtml(U.tMain("asr"))}</th>
+            <th>${U.escapeHtml(U.tMain("maghrib"))}</th>
+            <th>${U.escapeHtml(U.tMain("isha"))}</th>
+          </tr>
+        </thead>
+        <tbody>${rows.join("")}</tbody>
+      </table>`;
+
+    const footerHtml = `
+      <div class="mp-a4-footer" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding-top:6px;border-top:1px solid #d9c89e;font-size:0.76rem;color:#475569;">
+        <span>${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))} • https://norkultursenter.no</span>
+        <span>🌙 ${U.escapeHtml(moonNote)}</span>
+      </div>`;
+
+    body.innerHTML = `${headerHtml}<div class="table-responsive">${tableMarkup}</div>${footerHtml}`;
+    body.dataset.printHtml = `<div class="mp-a4-sheet" dir="${isRtl ? "rtl" : "ltr"}">${headerHtml}<div class="mp-a4-table-wrap">${tableMarkup}</div>${footerHtml}</div>`;
   }
 
   // =========================================================================
@@ -6125,8 +6277,15 @@
       }
     });
 
+    const mpDlPdf = document.getElementById("btn-download-monthly-pdf");
+    if (mpDlPdf) mpDlPdf.addEventListener("click", () => downloadMonthlyPlanPdf("lbl-dl-monthly-pdf"));
+
     const mpPrint = document.getElementById("btn-print-monthly-plan");
     if (mpPrint) mpPrint.addEventListener("click", () => {
+      if (isMobileOrTabletDevice()) {
+        downloadMonthlyPlanPdf("lbl-print-monthly-plan");
+        return;
+      }
       const pr = document.getElementById("print-root");
       const body = document.getElementById("monthly-plan-body");
       if (pr && body) {
