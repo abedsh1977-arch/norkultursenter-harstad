@@ -3855,9 +3855,7 @@
         transport: [
           { badge: "Buss & båt", title: "Svipper – Kollektivtransport i Harstad & Troms", desc: "Rutetabeller, reiseplanlegger og billettkjøp for buss og hurtigbåt i Harstad og Troms.", url: "https://svipper.no/" },
           { badge: "Vær", title: "Yr.no – Værvarsel & føreforhold (Harstad)", desc: "Følg temperatur, snøfall, vind og glatt føre før skolevei og bilturer.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
-          { badge: "Vintertips", title: "Trygg vinter i Nord-Norge", desc: "• Bruk alltid refleks i mørketiden (nov–feb).
-• Kle barn etter trelagsprinsippet (ull innerst, fleece/ull i midten, vindtett ytterst).
-• Bruk brodder på skoene når det er isete i Harstad.", url: "" }
+          { badge: "Vintertips", title: "Trygg vinter i Nord-Norge", desc: "• Bruk alltid refleks i mørketiden (nov–feb).\n• Kle barn etter trelagsprinsippet (ull innerst, fleece/ull i midten, vindtett ytterst).\n• Bruk brodder på skoene når det er isete i Harstad.", url: "" }
         ]
       },
       en: {
@@ -3883,9 +3881,7 @@
         transport: [
           { badge: "Bus & Ferry", title: "Svipper – Public Transport in Harstad & Troms", desc: "Bus & express boat schedules, route planner, and mobile tickets across Harstad and Troms.", url: "https://svipper.no/" },
           { badge: "Weather", title: "Yr.no – Harstad Weather & Road Conditions", desc: "Check temperature, snowfall, wind, and icy conditions before school or travel.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
-          { badge: "Winter Tips", title: "Staying Safe in Northern Norway Winter", desc: "• Always wear a light reflector (Refleks) during dark months (Nov–Feb).
-• Dress kids in 3 layers (wool base layer, fleece/wool middle, wind/waterproof outer).
-• Use shoe ice-grips (Brodder) on icy Harstad sidewalks.", url: "" }
+          { badge: "Winter Tips", title: "Staying Safe in Northern Norway Winter", desc: "• Always wear a light reflector (Refleks) during dark months (Nov–Feb).\n• Dress kids in 3 layers (wool base layer, fleece/wool middle, wind/waterproof outer).\n• Use shoe ice-grips (Brodder) on icy Harstad sidewalks.", url: "" }
         ]
       },
       ar: {
@@ -3911,9 +3907,7 @@
         transport: [
           { badge: "الحافلات", title: "Svipper — مواصلات هارستاد ومقاطعة ترومس", desc: "مواعيد الحافلات والعبارات السريعة وتخطيط الرحلات وشراء التذاكر مباشرة عبر التطبيق والموقع.", url: "https://svipper.no/" },
           { badge: "الطقس", title: "Yr.no — طقس وحالة الطرق في هارستاد", desc: "متابعة درجات الحرارة والثلوج والرياح يومياً قبل التوجه للمدارس أو السفر بالسيارة.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
-          { badge: "إرشادات الشتاء", title: "نصائح السلامة في شتاء شمال النرويج", desc: "• احرص دائماً على وضع العاكس الضوئي (Refleks) على معطفك وحقائب الأطفال خلال أشهر الظلام.
-• ألبس الأطفال قاعدة الطبقات الثلاث: صوف (Ull) ملاصق للجسم، ثم طبقة دافئة، ثم طبقة خارجية مقاومة للرياح والمطر.
-• استخدم مانعات الانزلاق للأحذية (Brodder) في الأيام الجليدية.", url: "" }
+          { badge: "إرشادات الشتاء", title: "نصائح السلامة في شتاء شمال النرويج", desc: "• احرص دائماً على وضع العاكس الضوئي (Refleks) على معطفك وحقائب الأطفال خلال أشهر الظلام.\n• ألبس الأطفال قاعدة الطبقات الثلاث: صوف (Ull) ملاصق للجسم، ثم طبقة دافئة، ثم طبقة خارجية مقاومة للرياح والمطر.\n• استخدم مانعات الانزلاق للأحذية (Brodder) في الأيام الجليدية.", url: "" }
         ]
       },
       ur: {
@@ -3937,8 +3931,7 @@
         transport: [
           { badge: "بس", title: "Svipper – ہارسٹاڈ بس اور فیری", desc: "بسوں کے اوقات اور ٹکٹ کے لیے سرکاری ایپ اور ویب سائٹ۔", url: "https://svipper.no/" },
           { badge: "موسم", title: "Yr.no – ہارسٹاڈ موسم", desc: "روزانہ درجہ حرارت اور برفباری کی تازہ صورتحال۔", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
-          { badge: "سردی", title: "شمالی ناروے میں سردی کی احتیاطی تدابیر", desc: "• اندھیرے میں ہمیشہ Refleks پہنیں۔
-• بچوں کو اونی لباس (Ull) اور برف پر پھسلن سے بچاؤ (Brodder) استعمال کرائیں۔", url: "" }
+          { badge: "سردی", title: "شمالی ناروے میں سردی کی احتیاطی تدابیر", desc: "• اندھیرے میں ہمیشہ Refleks پہنیں۔\n• بچوں کو اونی لباس (Ull) اور برف پر پھسلن سے بچاؤ (Brodder) استعمال کرائیں۔", url: "" }
         ]
       },
       so: {
@@ -3962,8 +3955,7 @@
         transport: [
           { badge: "Bas", title: "Svipper – Gaadiidka Harstad & Troms", desc: "Jadwalka basaska iyo tigidhada.", url: "https://svipper.no/" },
           { badge: "Cimilo", title: "Yr.no – Cimilada Harstad", desc: "La soco heerkulka iyo barafka maalinlaha ah.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
-          { badge: "Jiilaal", title: "Badbaadada Jiilaalka Waqooyiga Norway", desc: "• Had iyo jeer xiro iftiimiyaha (Refleks) xilliga mugdiga.
-• Isticmaal dharka dhogorta (Ull) iyo biraha barafka (Brodder).", url: "" }
+          { badge: "Jiilaal", title: "Badbaadada Jiilaalka Waqooyiga Norway", desc: "• Had iyo jeer xiro iftiimiyaha (Refleks) xilliga mugdiga.\n• Isticmaal dharka dhogorta (Ull) iyo biraha barafka (Brodder).", url: "" }
         ]
       },
       tr: {
@@ -3989,9 +3981,7 @@
         transport: [
           { badge: "Otobüs", title: "Svipper – Harstad & Troms Toplu Taşıma", desc: "Otobüs ve feribot saatleri, güzergâh planlama ve biletler.", url: "https://svipper.no/" },
           { badge: "Hava", title: "Yr.no – Harstad Hava Durumu", desc: "Sıcaklık, kar yağışı ve buzlanma durumunu günlük takip edin.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
-          { badge: "Kış İpuçları", title: "Kuzey Norveç Kış Güvenliği", desc: "• Karanlık aylarda mutlaka reflektör (Refleks) takın.
-• Çocuklara iç katman olarak yün (Ull) giydirin.
-• Buzlu günlerde ayakkabı kaymazı (Brodder) kullanın.", url: "" }
+          { badge: "Kış İpuçları", title: "Kuzey Norveç Kış Güvenliği", desc: "• Karanlık aylarda mutlaka reflektör (Refleks) takın.\n• Çocuklara iç katman olarak yün (Ull) giydirin.\n• Buzlu günlerde ayakkabı kaymazı (Brodder) kullanın.", url: "" }
         ]
       },
       ku: {
@@ -4015,8 +4005,7 @@
         transport: [
           { badge: "Otobûs", title: "Svipper – Veguhastina Harstad & Troms", desc: "Demjimêrên otobûsan û bilêtan.", url: "https://svipper.no/" },
           { badge: "Hewa", title: "Yr.no – Hewaya Harstad", desc: "Germahî û berfê rojane bişopînin.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
-          { badge: "Zivistan", title: "Ewlehiya Zivistana Bakurê Norwêcê", desc: "• Di tarîtiyê de her tim Refleks bi kar bînin.
-• Cilên hirî (Ull) û Brodder ji bo cemedê bi kar bînin.", url: "" }
+          { badge: "Zivistan", title: "Ewlehiya Zivistana Bakurê Norwêcê", desc: "• Di tarîtiyê de her tim Refleks bi kar bînin.\n• Cilên hirî (Ull) û Brodder ji bo cemedê bi kar bînin.", url: "" }
         ]
       }
     };
