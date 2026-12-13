@@ -3,12 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مناسبات اجتماعية — Nor Kultursenter Harstad</title>
+  <title>Hilsener &amp; kondolanser — Nor Kultursenter Harstad</title>
+  <meta name="description" content="Hilsener, gratulasjoner og kondolanser for familier i Harstad – Nor Kultursenter Harstad." />
+  <meta name="theme-color" content="#0b2239" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hilsener &amp; kondolanser — Nor Kultursenter Harstad" />
+  <meta property="og:image" content="https://norkultursenter.no/images/logo.png" />
+  <script>
+    (function(){try{var l=localStorage.getItem("nks_lang")||"nb";if(/^(nb|en|ar|ur|so|tr|ku)$/.test(l)){document.documentElement.lang=l;document.documentElement.dir=(l==="ar"||l==="ur")?"rtl":"ltr";}}catch(e){}})();
+  </script>
   <link rel="icon" type="image/png" href="images/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.45" />
+  <link rel="stylesheet" href="css/styles.css?v=10.46" />
   <style id="nks-news-typography-styles">
     .news-card-title {
       font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif !important;
@@ -112,9 +120,9 @@
     </div>
   </main>
 
-  <script src="js/translations.js?v=10.45"></script>
-  <script src="js/site-data.js?v=10.45"></script>
-  <script src="js/auth-admin.js?v=10.45"></script>
+  <script src="js/translations.js?v=10.46"></script>
+  <script src="js/site-data.js?v=10.46"></script>
+  <script src="js/auth-admin.js?v=10.46"></script>
   <script>
     (function () {
       const U = window.NKS_UTILS;
@@ -246,20 +254,25 @@
           .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
           .filter(g => filter === "all" || g.type === filter);
 
+        const esc = (U && U.escapeHtml) ? U.escapeHtml : (s => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"));
+        const safeUrl = (U && U.safeMediaUrl) ? U.safeMediaUrl : (u => String(u || ""));
         document.getElementById("gr-page-grid").innerHTML = list.map(item => {
           const isCond = item.type === "condolence";
           const badge = isCond ? ui.badgeCo : ui.badgeGr;
+          const imgUrl = safeUrl(item.image, "images/greeting-eid.jpg");
+          const titleTxt = pickField(item, "title");
+          const msgTxt = pickField(item, "message");
           return `
             <article class="news-card">
               <div class="news-thumb-wrap">
-                <img src="${item.image || ""}" class="news-thumb" alt="" />
-                ${U && U.watermarkImgHtml ? U.watermarkImgHtml(item.image, item.cleanWatermark) : ""}
-                <span class="news-cat-tag">${badge}</span>
+                <img src="${esc(imgUrl)}" class="news-thumb" loading="lazy" alt="${esc(titleTxt)}" />
+                ${U && U.watermarkImgHtml ? U.watermarkImgHtml(imgUrl, item.cleanWatermark) : ""}
+                <span class="news-cat-tag">${esc(badge)}</span>
               </div>
               <div class="news-body">
-                <div class="news-meta"><span>📅 ${item.date || ""}</span></div>
-                <h3 class="news-card-title">${pickField(item, "title")}</h3>
-                <p class="news-card-excerpt">${pickField(item, "message")}</p>
+                <div class="news-meta"><span>📅 ${esc(item.date || "")}</span></div>
+                <h3 class="news-card-title">${esc(titleTxt)}</h3>
+                <p class="news-card-excerpt">${esc(msgTxt)}</p>
               </div>
             </article>`;
         }).join("");
@@ -277,8 +290,13 @@
         document.querySelectorAll("#gr-page-filters .filter-pill").forEach(x => x.classList.toggle("active", x === b));
         render();
       });
+      window.NKS_REFRESH_UI = render;
       render();
     })();
   </script>
+  <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-sync.js?v=10.46"></script>
 </body>
 </html>

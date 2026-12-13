@@ -195,7 +195,9 @@
       allBtn: "Vis alle hilsener & kondolanser",
       allPill: "Alle",
       grPill: "🎉 Hilsener",
-      coPill: "🕊️ Kondolanser"
+      coPill: "🕊️ Kondolanser",
+      badgeGr: "🎉 Hilsen",
+      badgeCo: "🕊️ Kondolanse"
     },
     en: {
       title: "💐 Greetings & Condolences",
@@ -203,7 +205,9 @@
       allBtn: "View all greetings & condolences",
       allPill: "All",
       grPill: "🎉 Greetings",
-      coPill: "🕊️ Condolences"
+      coPill: "🕊️ Condolences",
+      badgeGr: "🎉 Greeting",
+      badgeCo: "🕊️ Condolence"
     },
     ar: {
       title: "💐 مناسبات اجتماعية",
@@ -211,7 +215,9 @@
       allBtn: "عرض جميع المناسبات الاجتماعية",
       allPill: "الكل",
       grPill: "🎉 التهاني",
-      coPill: "🕊️ التعازي"
+      coPill: "🕊️ التعازي",
+      badgeGr: "🎉 تهنئة",
+      badgeCo: "🕊️ تعزية ومواساة"
     },
     ur: {
       title: "💐 مبارکباد اور تعزیت",
@@ -219,7 +225,9 @@
       allBtn: "تمام مبارکباد اور تعزیت دیکھیں",
       allPill: "سب",
       grPill: "🎉 مبارکباد",
-      coPill: "🕊️ تعزیت"
+      coPill: "🕊️ تعزیت",
+      badgeGr: "🎉 مبارکباد",
+      badgeCo: "🕊️ تعزیت"
     },
     so: {
       title: "💐 Hambalyo & Tacsi",
@@ -227,7 +235,9 @@
       allBtn: "Eeg dhammaan hambalyada & tacsida",
       allPill: "Dhammaan",
       grPill: "🎉 Hambalyo",
-      coPill: "🕊️ Tacsi"
+      coPill: "🕊️ Tacsi",
+      badgeGr: "🎉 Hambalyo",
+      badgeCo: "🕊️ Tacsi"
     },
     tr: {
       title: "💐 Tebrikler & Taziye",
@@ -235,7 +245,9 @@
       allBtn: "Tüm tebrik ve taziyeleri gör",
       allPill: "Tümü",
       grPill: "🎉 Tebrikler",
-      coPill: "🕊️ Taziye"
+      coPill: "🕊️ Taziye",
+      badgeGr: "🎉 Tebrikler",
+      badgeCo: "🕊️ Taziye"
     },
     ku: {
       title: "💐 Pîrozbahî & Sersaxî",
@@ -243,7 +255,9 @@
       allBtn: "Hemû pîrozbahî û sersaxiyan bibîne",
       allPill: "Hemû",
       grPill: "🎉 Pîrozbahî",
-      coPill: "🕊️ Sersaxî"
+      coPill: "🕊️ Sersaxî",
+      badgeGr: "🎉 Pîrozbahî",
+      badgeCo: "🕊️ Sersaxî"
     }
   };
 
@@ -372,15 +386,15 @@
   }
 
   function buildGreetingCardHtml(item) {
+    const ui = GREETINGS_UI[currentLang] || GREETINGS_UI.nb;
     const isCond = item.type === "condolence";
-    const badge = isCond
-      ? (currentLang === "ar" ? "🕊️ تعزية ومواساة" : "🕊️ Kondolanse")
-      : (currentLang === "ar" ? "🎉 تهنئة" : "🎉 Hilsen");
+    const badge = isCond ? ui.badgeCo : ui.badgeGr;
+    const safeImg = U.safeMediaUrl ? U.safeMediaUrl(item.image, "images/greeting-eid.jpg") : (item.image || "");
     return `
       <article class="news-card">
         <div class="news-thumb-wrap">
-          <img src="${item.image || ""}" class="news-thumb" alt="${U.escapeHtml(resolveGreetingField(item, "title"))}" />
-          ${U.watermarkImgHtml(item.image, item.cleanWatermark)}
+          <img src="${U.escapeHtml(safeImg)}" class="news-thumb" loading="lazy" alt="${U.escapeHtml(resolveGreetingField(item, "title"))}" />
+          ${U.watermarkImgHtml(safeImg, item.cleanWatermark)}
           <span class="news-cat-tag">${U.escapeHtml(badge)}</span>
         </div>
         <div class="news-body">
@@ -431,7 +445,7 @@
   function refreshAllViews() {
     applySectionVisibility();
     renderTicker();
-    renderClockAndPrayers();
+    renderClockAndPrayers(true);
     renderPrayerHolidayBar(true);
     renderWeatherUI();
     renderExchangeRatesUI();
@@ -456,7 +470,7 @@
     const track = document.getElementById("news-ticker-track");
     if (!track) return;
     const store = S.get();
-    const today = new Date().toISOString().slice(0, 10);
+    const today = getTodayHarstadISO();
     const activeItems = (store.ticker || []).filter(tk => {
       if (!tk.active) return false;
       if (tk.startDate && today < tk.startDate) return false;
@@ -1166,35 +1180,31 @@
       </div>`;
   }
 
-  function renderClockAndPrayers() {
+  const HIJRI_MOON_NOTE = {
+    nb: "±1 dag etter måneobservasjon",
+    en: "±1d moon sighting",
+    ar: "±1 يوم حسب الرؤية",
+    ur: "چاند نظر آنے کے مطابق ±1 دن",
+    so: "±1 maalin aragga bisha",
+    tr: "Hilal görülmesine göre ±1 gün",
+    ku: "±1 roj li gorî dîtina heyvê"
+  };
+
+  let _lastPrayerDomKey = "";
+
+  function renderClockAndPrayers(forceFull) {
     const p = getHarstadNowParts();
     const clockEl = document.getElementById("live-digital-clock");
     if (clockEl) {
       clockEl.textContent = `${String(p.hour).padStart(2, "0")}:${String(p.minute).padStart(2, "0")}:${String(p.second).padStart(2, "0")}`;
     }
 
-    const dateEl = document.getElementById("prayer-date-display");
-    if (dateEl) {
-      const gregStr = formatLocalizedDate(p.now, currentLang);
-      const hijriStr = formatHijriDate(p.now, currentLang);
-      const noteStr = currentLang === "ar" ? "±1 يوم حسب الرؤية" : "±1d moon sighting";
-      dateEl.innerHTML = `
-        <div style="display:flex;flex-direction:column;gap:2px;line-height:1.3;">
-          <span style="font-weight:700;">${U.escapeHtml(gregStr)}</span>
-          <span style="font-size:0.78rem;color:var(--gold-dark, #a6761d);font-weight:700;" dir="auto">🌙 ${U.escapeHtml(hijriStr)} <small style="opacity:0.78;font-weight:600;">(${U.escapeHtml(noteStr)})</small></span>
-        </div>`;
-    }
-
+    const todayIso = `${p.year}-${String(p.month).padStart(2, "0")}-${String(p.day).padStart(2, "0")}`;
     renderPrayerHolidayBar(false);
+
     if (!window.TawkitEngine) return;
     const todayTimes = window.TawkitEngine.computeDay(p.year, p.month, p.day);
     const offsets = window.TawkitEngine.getIqamahOffsets();
-
-    // Update Sunrise & Sunset accurately from live solar data or calibrated Tawkit schedule (never blank "—")
-    const srEl = document.getElementById("sun-sunrise");
-    const ssEl = document.getElementById("sun-sunset");
-    if (srEl) srEl.textContent = liveWeather.sunrise || todayTimes.sunrise || "06:20";
-    if (ssEl) ssEl.textContent = liveWeather.sunset || todayTimes.maghrib || "17:18";
 
     const nowSecs = p.hour * 3600 + p.minute * 60 + p.second;
     const prayers = [
@@ -1216,7 +1226,6 @@
       }
     }
     if (nextDiff === null) {
-      // Next prayer is tomorrow's Fajr
       const tmr = new Date(p.now.getTime() + 86400000);
       const tmrTimes = window.TawkitEngine.computeDay(tmr.getFullYear(), tmr.getMonth() + 1, tmr.getDate());
       nextKey = "fajr";
@@ -1224,10 +1233,39 @@
       prayers[0].nextDisplayTime = tmrTimes.fajr;
     }
 
+    const jumuahTime = (S.get().settings && S.get().settings.jumuahTime) || "12:30";
+    const srVal = liveWeather.sunrise || todayTimes.sunrise || "06:20";
+    const ssVal = liveWeather.sunset || todayTimes.maghrib || "17:18";
+    const domKey = `${todayIso}::${nextKey}::${currentLang}::${getHijriOffsetDays()}::${jumuahTime}::${srVal}::${ssVal}`;
+
+    // Fast path (every second): update ONLY the countdown textContent without rebuilding DOM!
+    const cdEl = document.getElementById("prayer-next-countdown");
+    if (!forceFull && _lastPrayerDomKey === domKey && cdEl) {
+      cdEl.textContent = formatCountdown(nextDiff);
+      return;
+    }
+    _lastPrayerDomKey = domKey;
+
+    const dateEl = document.getElementById("prayer-date-display");
+    if (dateEl) {
+      const gregStr = formatLocalizedDate(p.now, currentLang);
+      const hijriStr = formatHijriDate(p.now, currentLang);
+      const noteStr = HIJRI_MOON_NOTE[currentLang] || HIJRI_MOON_NOTE.nb;
+      dateEl.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:2px;line-height:1.3;">
+          <span style="font-weight:700;">${U.escapeHtml(gregStr)}</span>
+          <span style="font-size:0.78rem;color:var(--gold-dark, #a6761d);font-weight:700;" dir="auto">🌙 ${U.escapeHtml(hijriStr)} <small style="opacity:0.78;font-weight:600;">(${U.escapeHtml(noteStr)})</small></span>
+        </div>`;
+    }
+
+    const srEl = document.getElementById("sun-sunrise");
+    const ssEl = document.getElementById("sun-sunset");
+    if (srEl) srEl.textContent = srVal;
+    if (ssEl) ssEl.textContent = ssVal;
+
     const listEl = document.getElementById("prayer-times-list");
     if (!listEl) return;
 
-    const jumuahTime = (S.get().settings && S.get().settings.jumuahTime) || "12:30";
     const isFridayHarstad = new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay() === 5;
     const jumuahRowHtml = isFridayHarstad ? `
       <div class="prayer-row">
@@ -1245,7 +1283,7 @@
             ${isNext ? `<span class="next-badge">${U.escapeHtml(U.tMain("nextLabel"))}</span>` : ""}
           </div>
           <div class="prayer-time-wrap">
-            ${isNext ? `<span class="prayer-countdown">${formatCountdown(nextDiff)}</span>` : `<span class="prayer-iqamah-note">+${pr.iq}m (${iqTime})</span>`}
+            ${isNext ? `<span class="prayer-countdown" id="prayer-next-countdown">${formatCountdown(nextDiff)}</span>` : `<span class="prayer-iqamah-note">+${pr.iq}m (${iqTime})</span>`}
             <span class="prayer-time-val">${U.escapeHtml(pr.time)}</span>
           </div>
         </div>`;
@@ -1696,11 +1734,13 @@
   // =========================================================================
   function buildNewsCardHtml(item) {
     const pdfBadge = item.pdfUrl ? `<span style="font-size:0.75rem;color:var(--andalus-royal);font-weight:800;">📄 PDF</span>` : "";
+    const safeImg = U.safeMediaUrl ? U.safeMediaUrl(item.image, "images/mosque-exterior.jpg") : (item.image || "images/mosque-exterior.jpg");
+    const titleStr = U.pickLang(item.title, currentLang);
     return `
       <article class="news-card">
         <div class="news-thumb-wrap">
-          <img src="${item.image || "images/mosque-exterior.jpg"}" class="news-thumb" alt="${U.escapeHtml(U.pickLang(item.title, currentLang))}" />
-          ${U.watermarkImgHtml(item.image || "images/mosque-exterior.jpg", item.cleanWatermark)}
+          <img src="${U.escapeHtml(safeImg)}" class="news-thumb" loading="lazy" alt="${U.escapeHtml(titleStr)}" />
+          ${U.watermarkImgHtml(safeImg, item.cleanWatermark)}
           <span class="news-cat-tag">${U.escapeHtml(getCategoryLabel(item.category))}</span>
         </div>
         <div class="news-body">
@@ -1708,7 +1748,7 @@
             <span>📅 ${U.escapeHtml(item.date)}</span>
             ${pdfBadge}
           </div>
-          <h3 class="news-card-title">${U.escapeHtml(resolveGreetingField(item, "title"))}</h3>
+          <h3 class="news-card-title">${U.escapeHtml(titleStr)}</h3>
           <p class="news-card-excerpt">${U.escapeHtml(U.pickLang(item.excerpt, currentLang))}</p>
           <div class="news-card-actions">
             <button type="button" class="btn btn-outline btn-sm" data-open-article="${item.id}">${U.escapeHtml(U.tMain("readMore"))}</button>
@@ -1769,7 +1809,7 @@
         if (inlines[idx]) {
           usedIdx.add(idx);
           const isClean = Array.isArray(item.inlineCleanFlags) && !!item.inlineCleanFlags[idx];
-          return `<div class="article-inline-img-wrap"><img src="${inlines[idx]}" class="inline-photo" alt="" />${U.watermarkImgHtml(inlines[idx], isClean)}</div>`;
+          return `<div class="article-inline-img-wrap"><img src="${U.escapeHtml(U.safeMediaUrl ? U.safeMediaUrl(inlines[idx]) : inlines[idx])}" class="inline-photo" loading="lazy" alt="" />${U.watermarkImgHtml(inlines[idx], isClean)}</div>`;
         }
         return "";
       }
@@ -1780,7 +1820,7 @@
     inlines.forEach((src, idx) => {
       if (!usedIdx.has(idx)) {
         const isClean = Array.isArray(item.inlineCleanFlags) && !!item.inlineCleanFlags[idx];
-        blocks.push(`<div class="article-inline-img-wrap"><img src="${src}" class="inline-photo" alt="" />${U.watermarkImgHtml(src, isClean)}</div>`);
+        blocks.push(`<div class="article-inline-img-wrap"><img src="${U.escapeHtml(U.safeMediaUrl ? U.safeMediaUrl(src) : src)}" class="inline-photo" loading="lazy" alt="" />${U.watermarkImgHtml(src, isClean)}</div>`);
       }
     });
 
@@ -1896,7 +1936,8 @@
         </tr>`);
     }
 
-    const monthTitle = new Intl.DateTimeFormat(currentLang === "ar" ? "ar-EG" : (currentLang === "en" ? "en-GB" : "nb-NO"), {
+    const mpLocaleMap = { nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", so: "so-SO", tr: "tr-TR", ku: "ku" };
+    const monthTitle = new Intl.DateTimeFormat(mpLocaleMap[currentLang] || "nb-NO", {
       month: "long", year: "numeric"
     }).format(new Date(year, month - 1, 1));
 
@@ -2559,7 +2600,7 @@
       gridEl.innerHTML = items.map(p => `
         <div class="gallery-card">
           <div class="gallery-media-wrap">
-            <img src="${p.src}" alt="${U.escapeHtml(U.pickLang(p.caption, currentLang))}" />
+            <img src="${U.escapeHtml(U.safeMediaUrl ? U.safeMediaUrl(p.src) : p.src)}" loading="lazy" alt="${U.escapeHtml(U.pickLang(p.caption, currentLang))}" />
             ${U.watermarkImgHtml(p.src, p.cleanWatermark)}
           </div>
           <div class="gallery-caption">${U.escapeHtml(U.pickLang(p.caption, currentLang))}</div>
@@ -3030,6 +3071,87 @@
       </div>
     `).join("");
 
+    const MEM_PORTAL_I18N = {
+      nb: {
+        appDate: "Registreringsdato *", nat: "Nasjonalitet *", natPh: "Norsk / Syrisk...",
+        confirmRegBtn: "Bekreft og send inn søknad", wDate: "Utmeldingsdato *",
+        wReasonPh: "Skriv årsaken til utmelding (obligatorisk)...", confirmWBtn: "Bekreft og send inn utmelding",
+        errAll: "❌ Alle felt i skjemaet er obligatoriske før lagring. Vennligst fyll ut alle påkrevde felt.",
+        errPhone: "❌ Vennligst oppgi et gyldig telefonnummer (minst 8 siffer).",
+        errEmail: "❌ Vennligst oppgi en gyldig e-postadresse.",
+        errWAll: "❌ Alle felt inkludert årsak til utmelding er obligatoriske før lagring.",
+        regSummary: (d, fnr, cnt) => `📋 Bekreft søknad om medlemskap: Navn: ${d.fn} ${d.ln} | Fødselsnr.: ${fnr} | Dato: ${d.regDate} | Familiemedlemmer: ${cnt}. Klikk «Bekreft og send inn søknad» for å lagre.`,
+        wSummary: (d, fnr) => `⚠️ Bekreft utmelding: Navn: ${d.fn} ${d.ln} | Fødselsnr.: ${fnr} | Dato: ${d.wDate} | Årsak: «${d.reason}». Klikk «Bekreft og send inn utmelding» for å lagre.`
+      },
+      en: {
+        appDate: "Application Date *", nat: "Nationality *", natPh: "Norwegian / Syrian...",
+        confirmRegBtn: "Confirm & Submit Application", wDate: "Withdrawal Date *",
+        wReasonPh: "Please enter your reason for withdrawal (required)...", confirmWBtn: "Confirm & Submit Withdrawal",
+        errAll: "❌ All form fields are mandatory before saving. Please fill in every required field.",
+        errPhone: "❌ Please enter a valid phone number (at least 8 digits).",
+        errEmail: "❌ Please enter a valid email address.",
+        errWAll: "❌ All fields including the reason for withdrawal are mandatory before saving.",
+        regSummary: (d, fnr, cnt) => `📋 Confirm membership application: Name: ${d.fn} ${d.ln} | National ID: ${fnr} | Date: ${d.regDate} | Family members: ${cnt}. Click «Confirm & Submit Application» to save.`,
+        wSummary: (d, fnr) => `⚠️ Confirm withdrawal: Name: ${d.fn} ${d.ln} | National ID: ${fnr} | Date: ${d.wDate} | Reason: «${d.reason}». Click «Confirm & Submit Withdrawal» to save.`
+      },
+      ar: {
+        appDate: "تاريخ تقديم طلب الانتساب *", nat: "الجنسية *", natPh: "مثال: سوري / نرويجي...",
+        confirmRegBtn: "تأكيد واعتماد طلب الانتساب", wDate: "تاريخ طلب الانسحاب *",
+        wReasonPh: "يرجى كتابة سبب الانسحاب (حقل إجباري)...", confirmWBtn: "تأكيد واعتماد الانسحاب",
+        errAll: "❌ جميع حقول النموذج إجبارية التعبئة قبل الحفظ. يرجى تعبئة كافة الحقول المطلوبة.",
+        errPhone: "❌ يرجى إدخال رقم هاتف صحيح (8 أرقام على الأقل).",
+        errEmail: "❌ يرجى إدخال بريد إلكتروني صحيح.",
+        errWAll: "❌ جميع الحقول بما فيها سبب الانسحاب إجبارية التعبئة قبل الحفظ.",
+        regSummary: (d, fnr, cnt) => `📋 مراجعة وتأكيد طلب الانتساب: الاسم: ${d.fn} ${d.ln} | الرقم الوطني: ${fnr} | تاريخ التسجيل: ${d.regDate} | عدد أفراد الأسرة المضافين: ${cnt}. اضغط على زر «تأكيد واعتماد طلب الانتساب» لإتمام الحفظ.`,
+        wSummary: (d, fnr) => `⚠️ تأكيد طلب الانسحاب: الاسم: ${d.fn} ${d.ln} | الرقم الوطني: ${fnr} | تاريخ الانسحاب: ${d.wDate} | السبب: «${d.reason}». اضغط على زر «تأكيد واعتماد الانسحاب» لإتمام الحفظ.`
+      },
+      ur: {
+        appDate: "درخواست کی تاریخ *", nat: "قومیت *", natPh: "نارویجن / پاکستانی...",
+        confirmRegBtn: "تصدیق کریں اور درخواست جمع کرائیں", wDate: "رکنیت ترک کرنے کی تاریخ *",
+        wReasonPh: "براہِ کرم وجہ درج کریں (لازمی)...", confirmWBtn: "تصدیق کریں اور جمع کرائیں",
+        errAll: "❌ محفوظ کرنے سے پہلے فارم کے تمام خانے پُر کرنا لازمی ہے۔",
+        errPhone: "❌ براہِ کرم درست فون نمبر درج کریں (کم از کم 8 ہندسے)۔",
+        errEmail: "❌ براہِ کرم درست ای میل پتہ درج کریں۔",
+        errWAll: "❌ وجہ سمیت تمام خانے پُر کرنا لازمی ہے۔",
+        regSummary: (d, fnr, cnt) => `📋 درخواست کی تصدیق: نام: ${d.fn} ${d.ln} | شناختی نمبر: ${fnr} | تاریخ: ${d.regDate} | اہلِ خانہ: ${cnt}۔`,
+        wSummary: (d, fnr) => `⚠️ دستبرداری کی تصدیق: نام: ${d.fn} ${d.ln} | شناختی نمبر: ${fnr} | تاریخ: ${d.wDate} | وجہ: «${d.reason}»۔`
+      },
+      so: {
+        appDate: "Taariikhda Codsiga *", nat: "Jinsiyadda *", natPh: "Norwiiji / Soomaali...",
+        confirmRegBtn: "Xaqiiji oo dir codsiga", wDate: "Taariikhda Ka-bixidda *",
+        wReasonPh: "Fadlan qor sababta ka-bixidda (waajib)...", confirmWBtn: "Xaqiiji oo dir ka-bixidda",
+        errAll: "❌ Dhammaan goobaha foomku waa waajib ka hor kaydinta.",
+        errPhone: "❌ Fadlan geli lambar telefoon oo sax ah (ugu yaraan 8 lambar).",
+        errEmail: "❌ Fadlan geli cinwaan iimayl oo sax ah.",
+        errWAll: "❌ Dhammaan goobaha oo ay ku jirto sababtu waa waajib.",
+        regSummary: (d, fnr, cnt) => `📋 Xaqiiji codsiga: Magaca: ${d.fn} ${d.ln} | Aqoonsiga: ${fnr} | Taariikhda: ${d.regDate} | Qoyska: ${cnt}.`,
+        wSummary: (d, fnr) => `⚠️ Xaqiiji ka-bixidda: Magaca: ${d.fn} ${d.ln} | Aqoonsiga: ${fnr} | Taariikhda: ${d.wDate} | Sababta: «${d.reason}».`
+      },
+      tr: {
+        appDate: "Başvuru Tarihi *", nat: "Uyruk *", natPh: "Norveç / Türk...",
+        confirmRegBtn: "Onayla ve Başvuruyu Gönder", wDate: "Ayrılma Tarihi *",
+        wReasonPh: "Lütfen ayrılma nedeninizi yazın (zorunlu)...", confirmWBtn: "Onayla ve Ayrılmayı Gönder",
+        errAll: "❌ Kaydetmeden önce formdaki tüm alanların doldurulması zorunludur.",
+        errPhone: "❌ Lütfen geçerli bir telefon numarası girin (en az 8 rakam).",
+        errEmail: "❌ Lütfen geçerli bir e-posta adresi girin.",
+        errWAll: "❌ Ayrılma nedeni dahil tüm alanların doldurulması zorunludur.",
+        regSummary: (d, fnr, cnt) => `📋 Başvuruyu onayla: Ad: ${d.fn} ${d.ln} | Kimlik No: ${fnr} | Tarih: ${d.regDate} | Aile bireyleri: ${cnt}.`,
+        wSummary: (d, fnr) => `⚠️ Ayrılmayı onayla: Ad: ${d.fn} ${d.ln} | Kimlik No: ${fnr} | Tarih: ${d.wDate} | Neden: «${d.reason}».`
+      },
+      ku: {
+        appDate: "Dîroka Daxwaznameyê *", nat: "Netewe *", natPh: "Norwêcî / Kurdî...",
+        confirmRegBtn: "Piştrast bike û bişîne", wDate: "Dîroka Vekişînê *",
+        wReasonPh: "Ji kerema xwe sedema vekişînê binivîse (pêwîst)...", confirmWBtn: "Piştrast bike û bişîne",
+        errAll: "❌ Hemû qadên formê berî tomarkirinê pêwîst in.",
+        errPhone: "❌ Ji kerema xwe hejmara telefonê ya rast binivîse (herî kêm 8 reqem).",
+        errEmail: "❌ Ji kerema xwe navnîşana e-nameya rast binivîse.",
+        errWAll: "❌ Hemû qad tevî sedema vekişînê pêwîst in.",
+        regSummary: (d, fnr, cnt) => `📋 Daxwaznameyê piştrast bike: Nav: ${d.fn} ${d.ln} | Nasname: ${fnr} | Dîrok: ${d.regDate} | Endamên malbatê: ${cnt}.`,
+        wSummary: (d, fnr) => `⚠️ Vekişînê piştrast bike: Nav: ${d.fn} ${d.ln} | Nasname: ${fnr} | Dîrok: ${d.wDate} | Sedem: «${d.reason}».`
+      }
+    };
+    const MP = MEM_PORTAL_I18N[currentLang] || MEM_PORTAL_I18N.nb;
+
     body.innerHTML = `
       <div class="alert-box alert-success" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
         <span>✅ BankID: <strong>${U.escapeHtml(bankIdSession.firstName)} ${U.escapeHtml(bankIdSession.lastName)}</strong> (${U.escapeHtml(bankIdSession.fnr)})</span>
@@ -3048,8 +3170,8 @@
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblFirstName"))} *</label><input type="text" id="mr-fn" class="form-control" value="${U.escapeHtml(bankIdSession.firstName)}" required /></div>
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblLastName"))} *</label><input type="text" id="mr-ln" class="form-control" value="${U.escapeHtml(bankIdSession.lastName)}" required /></div>
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblFnr"))} *</label><input type="text" id="mr-fnr" class="form-control" value="${U.escapeHtml(bankIdSession.fnr)}" readonly required /></div>
-            <div class="form-group"><label>${currentLang === "ar" ? "تاريخ تقديم طلب الانتساب *" : (currentLang === "en" ? "Application Date *" : "Registreringsdato *")}</label><input type="date" id="mr-date" class="form-control" value="${U.escapeHtml(getTodayHarstadISO())}" readonly required /></div>
-            <div class="form-group"><label>${currentLang === "ar" ? "الجنسية *" : (currentLang === "en" ? "Nationality *" : "Nasjonalitet *")}</label><input type="text" id="mr-nat" class="form-control" placeholder="${currentLang === "ar" ? "مثال: سوري / نرويجي..." : "Norsk / Syrisk..."}" required /></div>
+            <div class="form-group"><label>${U.escapeHtml(MP.appDate)}</label><input type="date" id="mr-date" class="form-control" value="${U.escapeHtml(getTodayHarstadISO())}" readonly required /></div>
+            <div class="form-group"><label>${U.escapeHtml(MP.nat)}</label><input type="text" id="mr-nat" class="form-control" placeholder="${U.escapeHtml(MP.natPh)}" required /></div>
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblPhone"))} *</label><input type="tel" id="mr-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="+47 ..." required /></div>
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblEmail"))} *</label><input type="email" id="mr-email" class="form-control" required /></div>
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblAddress"))} *</label><input type="text" id="mr-addr" class="form-control" required /></div>
@@ -3065,7 +3187,7 @@
           <div id="mr-msg" style="display:none;margin-bottom:12px;"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="submit" id="btn-mr-prepare" class="btn btn-primary" style="flex:1;">${U.escapeHtml(U.tMain("btnSubmitMember"))}</button>
-            <button type="button" id="btn-mr-confirm-final" class="btn btn-gold" style="display:none;flex:1;">✅ ${currentLang === "ar" ? "تأكيد واعتماد طلب الانتساب" : (currentLang === "en" ? "Confirm & Submit Application" : "Bekreft og send inn søknad")}</button>
+            <button type="button" id="btn-mr-confirm-final" class="btn btn-gold" style="display:none;flex:1;">✅ ${U.escapeHtml(MP.confirmRegBtn)}</button>
           </div>
         </form>
       ` : `
@@ -3074,17 +3196,17 @@
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblFirstName"))} *</label><input type="text" id="mw-fn" class="form-control" value="${U.escapeHtml(bankIdSession.firstName)}" required /></div>
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblLastName"))} *</label><input type="text" id="mw-ln" class="form-control" value="${U.escapeHtml(bankIdSession.lastName)}" required /></div>
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblFnr"))} *</label><input type="text" id="mw-fnr" class="form-control" value="${U.escapeHtml(bankIdSession.fnr)}" readonly required /></div>
-            <div class="form-group"><label>${currentLang === "ar" ? "تاريخ طلب الانسحاب *" : (currentLang === "en" ? "Withdrawal Date *" : "Utmeldingsdato *")}</label><input type="date" id="mw-date" class="form-control" value="${U.escapeHtml(getTodayHarstadISO())}" readonly required /></div>
+            <div class="form-group"><label>${U.escapeHtml(MP.wDate)}</label><input type="date" id="mw-date" class="form-control" value="${U.escapeHtml(getTodayHarstadISO())}" readonly required /></div>
           </div>
           <div class="form-group">
             <label>${U.escapeHtml(U.tMain("withdrawReasonLbl"))} *</label>
-            <textarea id="mw-reason" rows="3" class="form-control" placeholder="${currentLang === "ar" ? "يرجى كتابة سبب الانسحاب (حقل إجباري)..." : (currentLang === "en" ? "Please enter your reason for withdrawal (required)..." : "Skriv årsaken til utmelding (obligatorisk)...")}" required></textarea>
+            <textarea id="mw-reason" rows="3" class="form-control" placeholder="${U.escapeHtml(MP.wReasonPh)}" required></textarea>
           </div>
           <div id="mw-confirm-box" class="alert-box alert-warn" style="display:none;margin-bottom:12px;"></div>
           <div id="mw-msg" style="display:none;margin-bottom:12px;"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="submit" id="btn-mw-prepare" class="btn btn-danger" style="flex:1;">${U.escapeHtml(U.tMain("btnSubmitWithdraw"))}</button>
-            <button type="button" id="btn-mw-confirm-final" class="btn btn-gold" style="display:none;flex:1;">✅ ${currentLang === "ar" ? "تأكيد واعتماد الانسحاب" : (currentLang === "en" ? "Confirm & Submit Withdrawal" : "Bekreft og send inn utmelding")}</button>
+            <button type="button" id="btn-mw-confirm-final" class="btn btn-gold" style="display:none;flex:1;">✅ ${U.escapeHtml(MP.confirmWBtn)}</button>
           </div>
         </form>
       `}
@@ -3135,11 +3257,7 @@
         renderMembershipModal();
       }));
 
-      const errRequiredAll = currentLang === "ar"
-        ? "❌ جميع حقول النموذج إجبارية التعبئة قبل الحفظ. يرجى تعبئة كافة الحقول المطلوبة."
-        : (currentLang === "en"
-            ? "❌ All form fields are mandatory before saving. Please fill in every required field."
-            : "❌ Alle felt i skjemaet er obligatoriske før lagring. Vennligst fyll ut alle påkrevde felt.");
+      const errRequiredAll = MP.errAll;
 
       function validateRegFields() {
         const fn = document.getElementById("mr-fn").value.trim();
@@ -3157,13 +3275,13 @@
         if (phone.replace(/\D/g, "").length < 8) {
           return {
             ok: false,
-            msg: currentLang === "ar" ? "❌ يرجى إدخال رقم هاتف صحيح (8 أرقام على الأقل)." : "❌ Vennligst oppgi et gyldig telefonnummer (minst 8 siffer)."
+            msg: MP.errPhone
           };
         }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
           return {
             ok: false,
-            msg: currentLang === "ar" ? "❌ يرجى إدخال بريد إلكتروني صحيح." : "❌ Vennligst oppgi en gyldig e-postadresse."
+            msg: MP.errEmail
           };
         }
         for (const ch of familyChildrenDraft) {
@@ -3194,9 +3312,7 @@
           return;
         }
         const d = check.data;
-        const summaryText = currentLang === "ar"
-          ? `📋 مراجعة وتأكيد طلب الانتساب: الاسم: ${d.fn} ${d.ln} | الرقم الوطني: ${bankIdSession.fnr} | تاريخ التسجيل: ${d.regDate} | عدد أفراد الأسرة المضافين: ${familyChildrenDraft.length}. اضغط على زر «تأكيد واعتماد طلب الانتساب» لإتمام الحفظ.`
-          : `📋 Bekreft søknad om medlemskap: Navn: ${d.fn} ${d.ln} | Fødselsnr.: ${bankIdSession.fnr} | Dato: ${d.regDate} | Familiemedlemmer: ${familyChildrenDraft.length}. Klikk «Bekreft og send inn søknad» for å lagre.`;
+        const summaryText = MP.regSummary(d, bankIdSession.fnr, familyChildrenDraft.length);
         mrConfirmBox.style.display = "block";
         mrConfirmBox.textContent = summaryText;
         mrConfirmBtn.style.display = "inline-flex";
@@ -3256,11 +3372,7 @@
       const mwConfirmBox = document.getElementById("mw-confirm-box");
       const mwConfirmBtn = document.getElementById("btn-mw-confirm-final");
       const mwMsgEl = document.getElementById("mw-msg");
-      const errWithdrawReq = currentLang === "ar"
-        ? "❌ جميع الحقول بما فيها سبب الانسحاب إجبارية التعبئة قبل الحفظ."
-        : (currentLang === "en"
-            ? "❌ All fields including the reason for withdrawal are mandatory before saving."
-            : "❌ Alle felt inkludert årsak til utmelding er obligatoriske før lagring.");
+      const errWithdrawReq = MP.errWAll;
 
       function validateWithdrawFields() {
         const fn = document.getElementById("mw-fn").value.trim();
@@ -3287,9 +3399,7 @@
         }
         const d = check.data;
         mwConfirmBox.style.display = "block";
-        mwConfirmBox.textContent = currentLang === "ar"
-          ? `⚠️ تأكيد طلب الانسحاب: الاسم: ${d.fn} ${d.ln} | الرقم الوطني: ${bankIdSession.fnr} | تاريخ الانسحاب: ${d.wDate} | السبب: «${d.reason}». اضغط على زر «تأكيد واعتماد الانسحاب» لإتمام الحفظ.`
-          : `⚠️ Bekreft utmelding: Navn: ${d.fn} ${d.ln} | Fødselsnr.: ${bankIdSession.fnr} | Dato: ${d.wDate} | Årsak: «${d.reason}». Klikk «Bekreft og send inn utmelding» for å lagre.`;
+        mwConfirmBox.textContent = MP.wSummary(d, bankIdSession.fnr);
         mwConfirmBtn.style.display = "inline-flex";
       });
 
@@ -3323,8 +3433,18 @@
     const s = S.get().settings || {};
     const vippsCode = (s.vippsCode || "").trim();
     const isVippsUrl = /^(https?:|vipps:)/i.test(vippsCode);
-    const codeLbl = currentLang === "ar" ? "كود / رابط Vipps:" : "Vipps-kode / lenke:";
-    const openVippsLbl = currentLang === "ar" ? "فتح في Vipps ↗" : "Åpne i Vipps ↗";
+    const VIPPS_EXTRA_I18N = {
+      nb: { code: "Vipps-kode / lenke:", open: "Åpne i Vipps ↗" },
+      en: { code: "Vipps Code / Link:", open: "Open in Vipps ↗" },
+      ar: { code: "كود / رابط Vipps:", open: "فتح في Vipps ↗" },
+      ur: { code: "Vipps کوڈ / لنک:", open: "Vipps میں کھولیں ↗" },
+      so: { code: "Koodhka / Linkiga Vipps:", open: "Ku fur Vipps ↗" },
+      tr: { code: "Vipps Kodu / Bağlantısı:", open: "Vipps'te Aç ↗" },
+      ku: { code: "Koda / Girêdana Vipps:", open: "Li Vipps Veke ↗" }
+    };
+    const vx = VIPPS_EXTRA_I18N[currentLang] || VIPPS_EXTRA_I18N.nb;
+    const codeLbl = vx.code;
+    const openVippsLbl = vx.open;
 
     body.innerHTML = `
       <div style="text-align:center;margin-bottom:14px;">
@@ -3865,6 +3985,7 @@
       }
 
       if (e.target.closest("#btn-open-all-greetings")) {
+        e.preventDefault();
         openModal("modal-greetings");
         return;
       }
@@ -3878,10 +3999,16 @@
       if (e.target.closest("[data-close-modal]")) {
         const modalEl = e.target.closest(".modal-backdrop");
         if (modalEl && modalEl.id === "modal-admin-panel" && window.NKS_ADMIN && window.NKS_ADMIN.hasUnsavedDraft && window.NKS_ADMIN.hasUnsavedDraft()) {
-          const isAr = currentLang === "ar";
-          const msg = isAr
-            ? "لديك مسودة خبر/نشاط لم تُنشر بعد. هل تريد إغلاق لوحة التحكم؟ (سيتم الاحتفاظ بالمسودة مؤقتاً)"
-            : "Du har et utkast som ikke er publisert ennå. Vil du lukke kontrollpanelet?";
+          const unsavedMap = {
+            nb: "Du har et utkast som ikke er publisert ennå. Vil du lukke kontrollpanelet?",
+            en: "You have an unpublished draft. Close the admin panel anyway? (Draft will be kept temporarily.)",
+            ar: "لديك مسودة خبر/نشاط لم تُنشر بعد. هل تريد إغلاق لوحة التحكم؟ (سيتم الاحتفاظ بالمسودة مؤقتاً)",
+            ur: "آپ کا ایک غیر شائع شدہ مسودہ موجود ہے۔ کیا آپ کنٹرول پینل بند کرنا چاہتے ہیں؟",
+            so: "Waxaad haysataa qoraal aan la daabicin. Ma rabtaa inaad xirto?",
+            tr: "Yayınlanmamış bir taslağınız var. Yönetim panelini kapatmak istiyor musunuz?",
+            ku: "Pêşnivîseke we ya neweşandî heye. Hûn dixwazin panelê bigirin?"
+          };
+          const msg = unsavedMap[currentLang] || unsavedMap.nb;
           if (!confirm(msg)) return;
         }
         closeModal(modalEl);
@@ -3957,6 +4084,10 @@
         return;
       }
 
+      // Greetings modal category filter (All / Greetings / Condolences)
+      const grF = e.target.closest("[data-gr-filter]");
+      if (grF) { greetingsFilter = grF.dataset.grFilter; renderGreetingsModal(); return; }
+
       // Holidays modal category filter
       const holF = e.target.closest("[data-hol-filter]");
       if (holF) { holidaysFilter = holF.dataset.holFilter; renderHolidaysModal(); return; }
@@ -4003,6 +4134,21 @@
         });
       }
     });
+
+    // Responsive Quran book spread adaptation when rotating phone/tablet
+    let _qrResizeTimer = null;
+    let _qrLastWasWide = window.innerWidth > 860;
+    window.addEventListener("resize", () => {
+      clearTimeout(_qrResizeTimer);
+      _qrResizeTimer = setTimeout(() => {
+        const isWide = window.innerWidth > 860;
+        if (isWide !== _qrLastWasWide) {
+          _qrLastWasWide = isWide;
+          const qrModal = document.getElementById("modal-quran-reader");
+          if (qrModal && qrModal.classList.contains("open")) renderQuranReaderModal();
+        }
+      }, 180);
+    });
   }
 
   function checkBankIdCallbackReturn() {
@@ -4041,7 +4187,7 @@
         fetchExchangeRates();
       }
     });
-    setInterval(renderClockAndPrayers, 1000);
+    setInterval(() => renderClockAndPrayers(false), 1000);
   }
 
   if (document.readyState === "loading") {
