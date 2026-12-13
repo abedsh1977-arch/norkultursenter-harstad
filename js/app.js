@@ -301,18 +301,18 @@
       id: "wk_mattilbud", name: "Mattilbud — Dagligvare", cat: "all", icon: "🛒",
       url: "https://mattilbud.no/",
       desc: {
-        nb: "Sammenlign ukens mattilbud på tvers av REMA 1000, KIWI, Extra, Coop og Meny.",
-        en: "Compare this week's grocery deals across REMA 1000, KIWI, Extra, Coop, and Meny.",
-        ar: "مقارنة سريعة لأفضل عروض المواد الغذائية هذا الأسبوع بين REMA 1000 وKIWI وExtra وCoop وMeny.",
+        nb: "Sammenlign ukens mattilbud på tvers av REMA 1000, KIWI, Extra, Coop og Joker.",
+        en: "Compare this week's grocery deals across REMA 1000, KIWI, Extra, Coop, and Joker.",
+        ar: "مقارنة سريعة لأفضل عروض المواد الغذائية هذا الأسبوع بين REMA 1000 وKIWI وExtra وCoop وJoker.",
         ur: "REMA 1000، KIWI، Extra اور Coop کی ہفتہ وار گروسری قیمتوں کا موازنہ کریں۔",
         so: "Isbarbardhig qiimo-dhimiska raashinka ee REMA 1000, KIWI, Extra iyo Coop.",
-        tr: "REMA 1000, KIWI, Extra, Coop ve Meny haftalık gıda indirimlerini karşılaştırın.",
+        tr: "REMA 1000, KIWI, Extra, Coop ve Joker haftalık gıda indirimlerini karşılaştırın.",
         ku: "Daxistinên xwarinê yên REMA 1000, KIWI, Extra û Coop bi hev re berawird bike."
       }
     },
     {
       id: "wk_rema", name: "REMA 1000", cat: "gro", icon: "🔵",
-      url: "https://www.rema.no/kundeavis/",
+      url: "https://www.rema.no/kampanjer/",
       desc: {
         nb: "Ukens kundeavis og lave priser hos REMA 1000 i Harstad (bl.a. sentrum, Kanebogen og Seljestad).",
         en: "This week's circular and everyday offers at REMA 1000 branches in Harstad.",
@@ -363,16 +363,16 @@
       }
     },
     {
-      id: "wk_meny", name: "MENY", cat: "gro", icon: "🍽️",
-      url: "https://meny.no/tilbud/",
+      id: "wk_joker", name: "Joker", cat: "gro", icon: "🟠",
+      url: "https://joker.no/tilbud",
       desc: {
-        nb: "Ukens ferskvarer, sjømat og middagstilbud hos MENY.",
-        en: "Weekly fresh seafood, bakery, and dinner offers at MENY.",
-        ar: "عروض الأسبوع على الأسماك الطازجة والمخبوزات والمنتجات المختارة في MENY.",
-        ur: "MENY پر تازہ مچھلی اور ہفتہ وار خصوصی آفرز۔",
-        so: "Qiimo-dhimiska toddobaadkan ee kalluunka iyo cuntada cusub ee MENY.",
-        tr: "MENY haftalık taze deniz ürünleri ve market indirimleri.",
-        ku: "Daxistinên heftane yên xwarinên teze li MENY."
+        nb: "Ukens tilbud, Joker-kupp og søndagsåpne nærbutikktilbud hos Joker i Harstad.",
+        en: "Weekly deals, Joker specials, and convenient local offers at Joker in Harstad.",
+        ar: "عروض الأسبوع والتخفيضات المختارة في متاجر Joker بهارستاد (مفيد أيضاً للتسوق أيام الأحد).",
+        ur: "ہارسٹاڈ میں Joker اسٹور کی ہفتہ وار رعایتیں اور اتوار کو کھلی دکان کی آفرز۔",
+        so: "Qiimo-dhimiska toddobaadkan iyo dalabyada gaarka ah ee Joker Harstad.",
+        tr: "Harstad Joker marketlerinde haftalık indirimler ve Pazar günleri açık yerel fırsatlar.",
+        ku: "Daxistinên heftane û pêşniyarên taybet li firoşgehên Joker li Harstad."
       }
     },
     {
@@ -940,7 +940,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=10.62")) || (await loadImg("images/logo.png"));
+    const logoIm = (await loadImg("images/logo-main.png?v=10.63")) || (await loadImg("images/logo.png"));
     if (logoIm) {
       const logoSize = 124;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -3486,7 +3486,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=10.62" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.63" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -5709,7 +5709,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.62" style="width:52px;height:52px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.63" style="width:52px;height:52px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -5769,7 +5769,133 @@
   // =========================================================================
   // 12B. HARSTAD LIFE GUIDE (SERVICES, BUA & KIDS, HALAL DIRECTORY, TRANSPORT)
   // =========================================================================
-  let harstadGuideTab = "services"; // services | kids | halal | transport
+  let harstadGuideTab = "services"; // services | kids | leisure | halal | transport
+  let harstadLeisureFilter = "all"; // all | park | beach | kids
+
+  const HARSTAD_LEISURE_BUILTINS = [
+    {
+      id: "hl_ls_folkeparken", cat: "park", icon: "🌲",
+      name: "Folkeparken (Harstad)",
+      address: "Folkeparken, 9404 Harstad",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Folkeparken+Harstad",
+      note: {
+        nb: "Harstads største og mest populære friområde for familier: rolige skogsstier, tjern, tilrettelagte grillplasser for piknik, bærplukking om høsten og aking/ski om vinteren. God plass og ro for muslimske familier.",
+        en: "Harstad's largest family forest & recreation park: peaceful walking trails, lakes, picnic & barbecue spots (grillplasser), autumn berry picking, and winter sledding/skiing. Plenty of quiet space for Muslim families.",
+        ar: "أكبر متنزه طبيعي وعائلي في هارستاد: مسارات مشي هادئة بين الغابات، بحيرات صغيرة، أماكن مخصصة للشواء والنزهات الأسرية (Grillplasser)، قطف التوت في الخريف، والتزلج في الشتاء — مثالي لخصوصية الأسرة المسلمة.",
+        ur: "ہارسٹاڈ کا سب سے بڑا خاندانی پارک: پرسکون پگڈنڈیاں، جھیلیں، فیملی باربی کیو اور پکنک کے مقامات، اور سردیوں میں برف پر کھیل۔ مسلم خاندانوں کے لیے پرامن اور مناسب جگہ۔",
+        so: "Beerta ugu weyn ee qoysaska Harstad: waddooyin deggen oo kayn ah, harooyin, meelo hilibka lagu dubto (piknik) iyo baraf-ka-ciyaar jiilaalka. Waxay ku habboon tahay qoysaska Muslimiinta.",
+        tr: "Harstad'ın en büyük aile doğa parkı: sakin yürüyüş yolları, göletler, aile piknik ve mangal alanları (grillplasser) ve kışın kızak/kayak imkânı. Müslüman aileler için huzurlu ve geniş bir alan.",
+        ku: "Parka xwezayî ya herî mezin ji bo malbatan li Harstadê: rêyên meşê yên aram, gol, cihên pîknîk û biraştinê (grillplasser) û lîstika berfê di zivistanê de. Ji bo malbatên misilman guncav e."
+      }
+    },
+    {
+      id: "hl_ls_generalhagen", cat: "park", icon: "🌳",
+      name: "Generalhagen (Harstad Sentrum)",
+      address: "Sentrum, 9405 Harstad",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Generalhagen+Harstad",
+      note: {
+        nb: "Koselig og sentral bypark med grøntområder, benker og lekeplass i gangavstand fra sentrum og Nor Kultursenter – ideell for en hyggelig familieettermiddag.",
+        en: "Charming central green park with open lawns, benches, and a children's playground within walking distance of downtown and Nor Kultursenter — great for a relaxed family afternoon.",
+        ar: "حديقة خضراء هادئة في وسط مدينة هارستاد على بُعد خطوات من المركز الثقافي، تضم مسطحات خضراء ومقاعد للجلوس ومنطقة ألعاب للأطفال — مثالية لنزهة عائلية سريعة ومريحة.",
+        ur: "ہارسٹاڈ سینٹر اور نور کلچرل سینٹر کے قریب خوبصورت سرسبز پارک، جہاں بیٹھنے کی جگہ اور بچوں کا پلے گراؤنڈ موجود ہے۔",
+        so: "Beer cagaaran oo ku taalla bartamaha Harstad oo u dhow xarunta, lehna meel carruurtu ku ciyaarto iyo kuraas nasasho.",
+        tr: "Şehir merkezinde ve Nor Kultursenter'e yürüme mesafesinde yeşil alanlar, oturma bankları ve çocuk oyun alanı bulunan sakin şehir parkı.",
+        ku: "Parkeke kesk li navenda Harstadê nêzîkî navendê bi qadên kesk, kursî û qada lîstikê ya zarokan."
+      }
+    },
+    {
+      id: "hl_ls_trondenes", cat: "park", icon: "🌊",
+      name: "Trondenes Halvøy & Kyststien",
+      address: "Trondenesveien, 9404 Harstad",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Trondenes+Historiske+Senter+Harstad",
+      note: {
+        nb: "Nydelig og barnevognvennlig kyststi langs fjorden med åpne gressletter, frisk sjøluft og Trondenes Historiske Senter (familievennlig museum).",
+        en: "Scenic, stroller-friendly coastal walking trail along the fjord with open green lawns, sea views, and the family-friendly Trondenes Historical Center.",
+        ar: "ممشى ساحلي خلاب مناسب لعربات الأطفال على امتداد المضيق البحري مع مساحات خضراء واسعة وإطلالات بحرية هادئة ومركز تروندينس التاريخي المناسب للأسرة.",
+        ur: "سمندر کے کنارے خوبصورت اور پرسکون واکنگ ٹریک (بچوں کی سٹرولر کے لیے موزوں)، ہریالی اور خاندانی میوزیم۔",
+        so: "Waddo qurux badan oo xeebta dhinaceeda ah oo ku habboon qoysaska iyo gaariga carruurta, lehna muuqaal baddeed deggen.",
+        tr: "Bebek arabasına uygun fiyort kıyısı yürüyüş yolu, geniş yeşil alanlar ve aile dostu Trondenes Tarih Merkezi.",
+        ku: "Rêya meşê ya li ber peravê (ji bo ereboka zarokan guncav) bi dîmenên deryayê û Navenda Dîrokî ya Trondenes."
+      }
+    },
+    {
+      id: "hl_ls_grotavaer_ervika", cat: "beach", icon: "🏖️",
+      name: "Grøtavær & Ervika (Strender & Kyst)",
+      address: "Grøtavær / Ervika, Harstad",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Gr%C3%B8tav%C3%A6r+Harstad",
+      note: {
+        nb: "Vakre, hvite sandstrender og stille viker rett utenfor Harstad sentrum. Perfekt for sommerpiknik, sandslott for barna og rolige stunder i naturen borte fra trengsel.",
+        en: "Beautiful sandy beaches and quiet coastal coves just outside Harstad center. Ideal for summer family picnics, children's sand play, and calm views away from crowds.",
+        ar: "شواطئ رملية بيضاء خلابة وخلجان هادئة قريبة من هارستاد؛ مثالية للرحلات الصيفية الأسرية ولعب الأطفال على الرمل وتأمل الغروب في أجواء هادئة بعيداً عن الازدحام.",
+        ur: "ہارسٹاڈ کے قریب خوبصورت ریتیلے ساحل اور پرسکون مقامات، گرمیوں میں فیملی پکنک اور بچوں کے ریت پر کھیلنے کے لیے بہترین۔",
+        so: "Xeebaha bacaadka cad leh ee deggen ee u dhow Harstad, ku habboon piknikga xagaaga iyo ciyaarta carruurta.",
+        tr: "Harstad merkeze yakın sakin kumsallar ve koylar; yazın kalabalıktan uzak aile pikniği ve çocukların kum oyunu için ideal.",
+        ku: "Peravên qûma spî û aram nêzîkî Harstadê; ji bo pîknîka havînê ya malbatî û lîstika zarokan bê qerebalix."
+      }
+    },
+    {
+      id: "hl_ls_fjord_picnic", cat: "beach", icon: "🌅",
+      name: "Åsegarden, Røkenes & Sørvika",
+      address: "Harstad (Fjord & strandområder)",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=S%C3%B8rvika+Harstad",
+      note: {
+        nb: "Rolige og familievennlige fjord- og pikniksteder rundt Harstad der familier kan grille, fiske fra land eller nyte ettermiddagen i skjermede omgivelser.",
+        en: "Calm, family-friendly fjord shores and picnic areas around Harstad where families can barbecue, fish from the shore, or enjoy a peaceful afternoon.",
+        ar: "شواطئ ومضائق بحرية هادئة ومحبّبة للأسر حول هارستاد (أوسيغاردن، روكينيس، وسورفيكا) مناسبة للشواء العائلي، الصيد البسيط من الشاطئ، وجلسات الشاي الهادئة.",
+        ur: "ہارسٹاڈ کے گرد پرسکون ساحلی اور پکنک کے مقامات جہاں خاندان باربی کیو اور ماہی گیری سے لطف اندوز ہو سکتے ہیں۔",
+        so: "Meelo xeebeed oo deggen oo hareeraha Harstad ah oo qoysasku ku nastan karaan ama ku duban karaan cunto.",
+        tr: "Harstad çevresinde ailece mangal yapabileceğiniz, kıyıdan balık tutabileceğiniz sakin fiyort ve piknik noktaları.",
+        ku: "Peravên aram ên dora Harstadê ku malbat dikarin pîknîk bikin, masî bigirin û bêhna xwe vedin."
+      }
+    },
+    {
+      id: "hl_ls_playgrounds", cat: "kids", icon: "🎠",
+      name: "Lekeparker & Skolegårder i Harstad",
+      address: "Sentrum, Kanebogen, Seljestad & Heggen",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=lekeplass+Harstad",
+      note: {
+        nb: "Gratis, trygge og åpne lekeplasser og ballbinger ved nabolag og skoler (bl.a. Kanebogen, Seljestad, Stangnes og sentrum) – perfekt for aktiv og sunn barnelek hele året.",
+        en: "Free, safe outdoor playgrounds and mini-pitches in Harstad neighborhoods and schoolyards (Kanebogen, Seljestad, Stangnes & center) — great for active, healthy kids' play.",
+        ar: "ملاعب وحدائق أطفال مجانية وآمنة منتشرة في أحياء ومدارس هارستاد (وسط المدينة، كانبوغن، سيليستاد، هيغن) مزودة بأراجيح وملاعب كرة قدم مصغّرة للأطفال طوال العام.",
+        ur: "ہارسٹاڈ کے محلوں اور اسکولوں میں بچوں کے لیے مفت اور محفوظ پلے گراؤنڈز اور کھیل کے میدان۔",
+        so: "Garoomada ciyaarta carruurta ee bilaashka ah oo ammaanka ah ee ku yaalla xaafadaha iyo dugsiyada Harstad.",
+        tr: "Harstad mahalle ve okul bahçelerinde (Kanebogen, Seljestad, merkez) çocuklar için ücretsiz, güvenli oyun parkları ve mini sahalar.",
+        ku: "Parkên lîstikê yên belaş û ewle ji bo zarokan li tax û dibistanên Harstadê."
+      }
+    },
+    {
+      id: "hl_ls_grottebadet", cat: "kids", icon: "🏊",
+      name: "Grottebadet – Familiebadet i fjellet",
+      address: "Tordenskjolds gate 1, 9405 Harstad",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Grottebadet+Harstad",
+      url: "https://www.grottebadet.no/",
+      note: {
+        nb: "Populært innendørs badeland inne i fjellet med varmt vann, sklier og barnebasseng. Merk for muslimske familier: heldekkende badetøy (burkini i rent badestoff) er tillatt; rolige formiddags- eller familietimer anbefales.",
+        en: "Popular indoor warm waterpark inside the mountain with slides and kids' pools. Note for Muslim families: modest swimwear (clean burkini/swim fabric) is welcome; quieter morning/family hours are recommended.",
+        ar: "مدينة ألعاب مائية داخلية دافئة مشهورة داخل الجبل في هارستاد بها منزلقات ومسابح للأطفال. ملاحظة للأسرة المسلمة: يُسمح بملابس السباحة المحتشمة (البوركيني المخصص للسباحة)، ويُنصح باختيار الساعات الصباحية أو الأوقات الأقل ازدحاماً.",
+        ur: "پہاڑ کے اندر گرم پانی کا مشہور انڈور واٹر پارک اور بچوں کے پول۔ مسلم خاندانوں کے لیے نوٹ: باحیا سوئمنگ لباس (برقینی) کی اجازت ہے اور کم رش والے اوقات بہتر رہتے ہیں۔",
+        so: "Goob dabaal oo diirran oo ku dhex taal buurta Harstad. Ogeysiis qoysaska Muslimiinta: dharka dabaasha ee asturan (burkini) waa la oggol yahay.",
+        tr: "Dağ içine kurulu sıcak sulu kapalı su parkı ve çocuk havuzları. Müslüman aileler için not: temiz yüzme kumaşından tesettür mayo (haşema) kabul edilmektedir; sakin saatler tercih edilebilir.",
+        ku: "Parka avê ya hundirîn a germ di nav çiyê de bi hewzên zarokan. Têbînî ji bo malbatên misilman: cilên avjeniyê yên nixumandî (burkini) rêpêdayî ne."
+      }
+    },
+    {
+      id: "hl_ls_indoor_family", cat: "kids", icon: "📚",
+      name: "Harstad Bibliotek, Kino & Sollifjellet",
+      address: "Harstad Sentrum & Sollifjellet",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Harstad+Bibliotek",
+      url: "https://www.harstadbibliotek.no/",
+      note: {
+        nb: "På regnværs- og vinterdager tilbyr Harstad Bibliotek en gratis, alkohol-fri barneavdeling med bøker, spill og lesekroker (og Harstad Kino har familiefilmer). På klare vinterkvelder er Sollifjellet flott for å se nordlys med familien.",
+        en: "On rainy or cold days, Harstad Library offers a free, welcoming, alcohol-free children's corner with games and books (and Harstad Cinema shows family films). On clear winter nights, Sollifjellet is great for viewing the Northern Lights.",
+        ar: "في الأيام الممطرة أو الباردة توفّر مكتبة هارستاد ركناً مجانياً وآمناً تماماً للأطفال للقراءة والألعاب الهادئة (خالي من أي أجواء غير مناسبة)، كما تعرض سينما هارستاد أفلاماً عائلية؛ وفي الليالي الصافية يُعد Sollifjellet مكاناً رائعاً لمشاهدة الشفق القطبي (Nordlys) مع الأسرة.",
+        ur: "بارش یا سردی کے دنوں میں ہارسٹاڈ لائبریری میں بچوں کے لیے مفت کتابیں اور پرسکون کھیل کا گوشہ موجود ہے، اور صاف راتوں میں Sollifjellet سے شمالی روشنیاں (Nordlys) دیکھی جا سکتی ہیں۔",
+        so: "Maalmaha roobka iyo qabowga, Maktabadda Harstad waxay leedahay qayb carruur oo bilaash ah oo ammaan ah; habeenada caddana Sollifjellet waxaa laga daawadaa iftiinka Nordlys.",
+        tr: "Yağmurlu ve soğuk günlerde Harstad Kütüphanesi'nin ücretsiz ve huzurlu çocuk bölümü aileler için idealdir; açık kış gecelerinde ise Sollifjellet'te Kuzey Işıkları (Nordlys) izlenebilir.",
+        ku: "Di rojên baran û sar de Pirtûkxaneya Harstadê beşa zarokan a belaş û aram pêşkêş dike; di şevên vekirî de li Sollifjellet ronahiya bakur (Nordlys) tê dîtin."
+      }
+    }
+  ];
 
   function renderHarstadGuideModal() {
     const body = document.getElementById("harstad-guide-body");
@@ -5777,10 +5903,12 @@
 
     const HG_I18N = {
       nb: {
-        intro: "Praktisk oversikt for familier og nykommere i Harstad – offentlige tjenester, gratis fritidsutstyr for barn, halal-mat og vintertrygghet.",
-        tServ: "🏛️ Offentlige tjenester", tKids: "🎿 Barn & gratis utlån (BUA)", tHalal: "🥩 Halal & matbutikker", tTrans: "🚌 Transport & vinter",
+        intro: "Praktisk oversikt for familier og nykommere i Harstad – offentlige tjenester, gratis fritidsutstyr for barn, familievennlige parker & strender, halal-mat og vintertrygghet.",
+        tServ: "🏛️ Offentlige tjenester", tKids: "🎿 Barn & gratis utlån (BUA)", tLeisure: "🏖️ Familie, parker & strender", tHalal: "🥩 Halal & matbutikker", tTrans: "🚌 Transport & vinter",
         openBtn: "Åpne nettside ↗", mapBtn: "📍 Google Maps ↗", quranBtn: "📖 Gå til Koranskolen",
         halalTip: "💡 Tips: Du kan foreslå nye halal-butikker eller restauranter i Harstad via Kontakt-skjemaet, så legger styret dem inn her.",
+        lsIntro: "🌿 Familievennlig fritidsguide for muslimske familier i Harstad: trygge, alkoholfrie og rolige parker, lekeplasser, strender og innendørsaktiviteter. Husk gjerne reisebønneteppe – bønnetider og Qibla (146° SØ) finner du alltid på forsiden!",
+        lsAll: "Alle steder", lsPark: "🌳 Parker & natur", lsBeach: "🏖️ Strender & fjord", lsKids: "🎠 Barn & inneaktivitet",
         emHead: "🚨 Viktige nødnumre i Norge", emFire: "Brann", emPol: "Politi", emAmb: "Ambulanse", emLeg: "Legevakt (24/7)",
         typeGro: "Matbutikk", typeRes: "Restaurant", typeOth: "Annet",
         services: [
@@ -5803,10 +5931,12 @@
         ]
       },
       en: {
-        intro: "Practical guide for families and newcomers in Harstad – public services, free kids' sports gear, halal food directory, and winter safety.",
-        tServ: "🏛️ Public Services", tKids: "🎿 Kids & Free Gear (BUA)", tHalal: "🥩 Halal & Groceries", tTrans: "🚌 Transport & Winter",
+        intro: "Practical guide for families and newcomers in Harstad – public services, free kids' sports gear, Muslim-friendly family parks & beaches, halal food directory, and winter safety.",
+        tServ: "🏛️ Public Services", tKids: "🎿 Kids & Free Gear (BUA)", tLeisure: "🏖️ Family Parks & Beaches", tHalal: "🥩 Halal & Groceries", tTrans: "🚌 Transport & Winter",
         openBtn: "Open Website ↗", mapBtn: "📍 Google Maps ↗", quranBtn: "📖 Open Quran School",
         halalTip: "💡 Tip: Know another halal shop or restaurant in Harstad? Send it via the Contact form so the board can add it here.",
+        lsIntro: "🌿 Muslim-family leisure guide in Harstad: peaceful, alcohol-free parks, playgrounds, beaches, and indoor activities. Tip: Pack a travel prayer mat — live Harstad prayer times and Qibla (146° SE) are right on our homepage!",
+        lsAll: "All Places", lsPark: "🌳 Parks & Nature", lsBeach: "🏖️ Beaches & Fjords", lsKids: "🎠 Kids & Indoor Play",
         emHead: "🚨 Emergency Numbers in Norway", emFire: "Fire", emPol: "Police", emAmb: "Ambulance", emLeg: "Out-of-hours Doctor",
         typeGro: "Grocery", typeRes: "Restaurant", typeOth: "Other",
         services: [
@@ -5829,10 +5959,12 @@
         ]
       },
       ar: {
-        intro: "مرجع عملي شامل لأسر الجالية والقادمين الجدد في هارستاد — الخدمات الحكومية الأساسية، استعارة أدوات الأطفال مجاناً، دليل الحلال، والمواصلات والشتاء.",
-        tServ: "🏛️ الخدمات الأساسية", tKids: "🎿 الأطفال و BUA المجانية", tHalal: "🥩 المحلات الحلال", tTrans: "🚌 المواصلات والشتاء",
+        intro: "مرجع عملي شامل لأسر الجالية والقادمين الجدد في هارستاد — الخدمات الحكومية الأساسية، استعارة أدوات الأطفال مجاناً، دليل الترفيه والحدائق والشواطئ للأسرة المسلمة، دليل الحلال، والمواصلات والشتاء.",
+        tServ: "🏛️ الخدمات الأساسية", tKids: "🎿 الأطفال و BUA المجانية", tLeisure: "🏖️ ترفيه الأسرة والحدائق والشواطئ", tHalal: "🥩 المحلات الحلال", tTrans: "🚌 المواصلات والشتاء",
         openBtn: "فتح الموقع الرسمي ↗", mapBtn: "📍 الموقع على الخريطة ↗", quranBtn: "📖 فتح مدرسة القرآن",
         halalTip: "💡 ملاحظة: يمكن لأي عضو اقتراح محل أو مطعم حلال جديد في هارستاد عبر نافذة التواصل ليضيفه المجلس فوراً من لوحة التحكم.",
+        lsIntro: "🌿 دليل ترفيه واستجمام مختار بعناية للأسرة المسلمة في هارستاد: متنزهات هادئة، ملاعب أطفال، شواطئ عائلية، وأنشطة مغلقة آمنة وخالية من الأجواء غير المناسبة. نصيحة: اصطحب سجادة صلاة جيب، ومواقيت الصلاة واتجاه القبلة (146° جنوب شرق) متوفرة دائماً على الموقع!",
+        lsAll: "جميع الأماكن", lsPark: "🌳 حدائق ومتنزهات", lsBeach: "🏖️ شواطئ ومضائق", lsKids: "🎠 ألعاب أطفال ومغلقة",
         emHead: "🚨 أرقام الطوارئ الأساسية في النرويج", emFire: "الإطفاء", emPol: "الشرطة", emAmb: "الإسعاف", emLeg: "الطوارئ الطبية 24/7",
         typeGro: "بقالة / سوبرماركت", typeRes: "مطعم / مقهى", typeOth: "أخرى",
         services: [
@@ -5855,10 +5987,12 @@
         ]
       },
       ur: {
-        intro: "ہارسٹاڈ کے خاندانوں اور نئے آنے والوں کے لیے عملی رہنمائی – سرکاری خدمات، بچوں کے لیے مفت کھیلوں کا سامان، حلال دکانیں اور موسمِ سرما کی حفاظت۔",
-        tServ: "🏛️ سرکاری خدمات", tKids: "🎿 بچے اور مفت BUA", tHalal: "🥩 حلال دکانیں", tTrans: "🚌 ٹرانسپورٹ اور سردی",
+        intro: "ہارسٹاڈ کے خاندانوں اور نئے آنے والوں کے لیے عملی رہنمائی – سرکاری خدمات، مفت BUA سامان، مسلم خاندانوں کے لیے پارکس و ساحل، حلال دکانیں اور موسمِ سرما کی حفاظت۔",
+        tServ: "🏛️ سرکاری خدمات", tKids: "🎿 بچے اور مفت BUA", tLeisure: "🏖️ خاندانی تفریح، پارکس اور ساحل", tHalal: "🥩 حلال دکانیں", tTrans: "🚌 ٹرانسپورٹ اور سردی",
         openBtn: "ویب سائٹ کھولیں ↗", mapBtn: "📍 گوگل میپس ↗", quranBtn: "📖 قرآن اسکول کھولیں",
         halalTip: "💡 مشورہ: اگر آپ ہارسٹاڈ میں کسی اور حلال دکان کو جانتے ہیں تو رابطہ فارم کے ذریعے اطلاع دیں۔",
+        lsIntro: "🌿 ہارسٹاڈ میں مسلم خاندانوں کے لیے پرسکون اور محفوظ تفریحی مقامات: پارکس، بچوں کے پلے گراؤنڈز، ساحل اور انڈور سرگرمیاں۔",
+        lsAll: "تمام مقامات", lsPark: "🌳 پارکس اور فطرت", lsBeach: "🏖️ ساحل", lsKids: "🎠 بچوں کے کھیل",
         emHead: "🚨 ناروے کے ہنگامی نمبر", emFire: "فائر بریگیڈ", emPol: "پولیس", emAmb: "ایمبولینس", emLeg: "طبی ایمرجنسی",
         typeGro: "گروسری", typeRes: "ریستوران", typeOth: "دیگر",
         services: [
@@ -5879,10 +6013,12 @@
         ]
       },
       so: {
-        intro: "Hage wax ku ool ah oo loogu talagalay qoysaska Harstad – adeegyada dowladda, qalabka ciyaaraha bilaashka ah (BUA), xalaasha iyo gaadiidka.",
-        tServ: "🏛️ Adeegyada Guud", tKids: "🎿 Carruurta & BUA", tHalal: "🥩 Goobaha Xalaasha", tTrans: "🚌 Gaadiidka & Jiilaalka",
+        intro: "Hage wax ku ool ah oo loogu talagalay qoysaska Harstad – adeegyada dowladda, BUA, beeraha & xeebaha qoysaska Muslimiinta, xalaasha iyo gaadiidka.",
+        tServ: "🏛️ Adeegyada Guud", tKids: "🎿 Carruurta & BUA", tLeisure: "🏖️ Madadaalada Qoyska, Beeraha & Xeebaha", tHalal: "🥩 Goobaha Xalaasha", tTrans: "🚌 Gaadiidka & Jiilaalka",
         openBtn: "Fur bogga ↗", mapBtn: "📍 Google Maps ↗", quranBtn: "📖 Fur Dugsiga Quraanka",
         halalTip: "💡 Talo: Noo soo sheeg dukaamada cusub ee xalaasha adigoo adeegsanaya foomka xiriirka.",
+        lsIntro: "🌿 Goobo ammaan ah oo deggen oo ku habboon qoysaska Muslimiinta ee Harstad: beero, meelo carruurtu ku ciyaarto, xeebaha iyo hawlaha gudaha.",
+        lsAll: "Dhammaan", lsPark: "🌳 Beero & Dabeecad", lsBeach: "🏖️ Xeebaha", lsKids: "🎠 Carruurta & Gudaha",
         emHead: "🚨 Lambarrada Degdegga ah (Norway)", emFire: "Dab-damis", emPol: "Boolis", emAmb: "Ambalaas", emLeg: "Dhakhtarka Degdegga",
         typeGro: "Dukaan", typeRes: "Maqaayad", typeOth: "Kale",
         services: [
@@ -5903,10 +6039,12 @@
         ]
       },
       tr: {
-        intro: "Harstad'daki aileler ve yeni gelenler için pratik rehber – kamu hizmetleri, çocuklar için ücretsiz spor ekipmanı (BUA), helal ürünler ve kış güvenliği.",
-        tServ: "🏛️ Kamu Hizmetleri", tKids: "🎿 Çocuklar & Ücretsiz BUA", tHalal: "🥩 Helal & Marketler", tTrans: "🚌 Ulaşım & Kış",
+        intro: "Harstad'daki aileler ve yeni gelenler için pratik rehber – kamu hizmetleri, ücretsiz BUA ekipmanı, Müslüman ailelere uygun park & plajlar, helal marketler ve kış güvenliği.",
+        tServ: "🏛️ Kamu Hizmetleri", tKids: "🎿 Çocuklar & Ücretsiz BUA", tLeisure: "🏖️ Aile Parkları, Oyun Alanları & Plajlar", tHalal: "🥩 Helal & Marketler", tTrans: "🚌 Ulaşım & Kış",
         openBtn: "Web Sitesini Aç ↗", mapBtn: "📍 Google Maps ↗", quranBtn: "📖 Kur'an Okulunu Aç",
         halalTip: "💡 İpucu: Harstad'da bildiğiniz başka bir helal market veya restoranı İletişim formundan bildirebilirsiniz.",
+        lsIntro: "🌿 Harstad'daki Müslüman aileler için huzurlu, alkolsüz ve aile dostu parklar, çocuk oyun alanları, sakin plajlar ve kapalı mekânlar rehberi.",
+        lsAll: "Tüm Yerler", lsPark: "🌳 Park & Doğa", lsBeach: "🏖️ Plaj & Fiyort", lsKids: "🎠 Çocuk & Kapalı Alan",
         emHead: "🚨 Norveç Acil Numaraları", emFire: "İtfaiye", emPol: "Polis", emAmb: "Ambulans", emLeg: "Nöbetçi Doktor",
         typeGro: "Market", typeRes: "Restoran", typeOth: "Diğer",
         services: [
@@ -5929,10 +6067,12 @@
         ]
       },
       ku: {
-        intro: "Rêbera pratîk ji bo malbat û nûhatiyên li Harstad – xizmetên giştî, amûrên werzişê yên belaş (BUA), firoşgehên helal û ewlehiya zivistanê.",
-        tServ: "🏛️ Xizmetên Giştî", tKids: "🎿 Zarok & BUA Belaş", tHalal: "🥩 Helal & Market", tTrans: "🚌 Veguhastin & Zivistan",
+        intro: "Rêbera pratîk ji bo malbat û nûhatiyên li Harstad – xizmetên giştî, BUA, park û peravên guncav ji bo malbatên misilman, firoşgehên helal û zivistan.",
+        tServ: "🏛️ Xizmetên Giştî", tKids: "🎿 Zarok & BUA Belaş", tLeisure: "🏖️ Şahiyên Malbatê, Park û Perav", tHalal: "🥩 Helal & Market", tTrans: "🚌 Veguhastin & Zivistan",
         openBtn: "Malperê Veke ↗", mapBtn: "📍 Google Maps ↗", quranBtn: "📖 Dibistana Quranê",
         halalTip: "💡 Têbînî: Hûn dikarin firoşgeheke nû ya helal bi rêya forma têkiliyê pêşniyar bikin.",
+        lsIntro: "🌿 Rêbera park, qadên lîstika zarokan û peravên aram û guncav ji bo malbatên misilman li Harstadê.",
+        lsAll: "Hemû Cih", lsPark: "🌳 Park & Xweza", lsBeach: "🏖️ Perav", lsKids: "🎠 Zarok & Hundir",
         emHead: "🚨 Hejmarên Bilez li Norwêcê", emFire: "Agir", emPol: "Polîs", emAmb: "Ambûlans", emLeg: "Bijîşkê Bilez",
         typeGro: "Market", typeRes: "Xwaringeh", typeOth: "Din",
         services: [
@@ -5956,7 +6096,7 @@
 
     const g = HG_I18N[currentLang] || HG_I18N.nb;
     const hgVis = (S.get().visibility && S.get().visibility.harstadTabs) || {};
-    const hgVisibleTabs = ["services", "kids", "halal", "transport"].filter(t => hgVis[t] !== false);
+    const hgVisibleTabs = ["services", "kids", "leisure", "halal", "transport"].filter(t => hgVis[t] !== false);
     if (hgVisibleTabs.length && !hgVisibleTabs.includes(harstadGuideTab)) harstadGuideTab = hgVisibleTabs[0];
     const halalPlaces = ((S.get().settings && S.get().settings.halalPlaces) || []).filter(h => h && h.visible !== false);
 
@@ -5994,6 +6134,50 @@
                 : `<a href="${U.escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.openBtn)}</a>`}
             </div>
           `).join("")}
+        </div>`;
+    } else if (harstadGuideTab === "leisure") {
+      const customLs = ((S.get().settings && S.get().settings.customLeisurePlaces) || []).filter(x => x && x.visible !== false);
+      const allLeisure = [...customLs, ...HARSTAD_LEISURE_BUILTINS];
+      const filteredLs = allLeisure.filter(item => harstadLeisureFilter === "all" || item.cat === harstadLeisureFilter);
+      const catBadge = (c) => c === "beach" ? g.lsBeach : (c === "kids" ? g.lsKids : g.lsPark);
+      const origin = getSiteOriginUrl();
+
+      tabContentHtml = `
+        <div class="alert-box alert-success" style="font-size:0.85rem;margin-bottom:10px;">${U.escapeHtml(g.lsIntro)}</div>
+        <div class="filter-pills" style="margin-bottom:10px;">
+          <button type="button" class="filter-pill ${harstadLeisureFilter === "all" ? "active" : ""}" data-ls-filter="all">${U.escapeHtml(g.lsAll)} (${allLeisure.length})</button>
+          <button type="button" class="filter-pill ${harstadLeisureFilter === "park" ? "active" : ""}" data-ls-filter="park">${U.escapeHtml(g.lsPark)}</button>
+          <button type="button" class="filter-pill ${harstadLeisureFilter === "beach" ? "active" : ""}" data-ls-filter="beach">${U.escapeHtml(g.lsBeach)}</button>
+          <button type="button" class="filter-pill ${harstadLeisureFilter === "kids" ? "active" : ""}" data-ls-filter="kids">${U.escapeHtml(g.lsKids)}</button>
+        </div>
+        <div class="hg-grid">
+          ${filteredLs.map(item => {
+            const noteTxt = U.pickLang(item.note, currentLang);
+            const mapHref = item.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((item.name || "") + " Harstad")}`;
+            const waMsg = [
+              `${item.icon || "🏖️"} *${item.name}*`,
+              item.address ? `📍 ${item.address}` : "",
+              noteTxt,
+              `🗺️ ${mapHref}`,
+              `🏛️ ${U.tMain("brandName")} – ${origin}`
+            ].filter(Boolean).join("\n");
+            return `
+              <div class="hg-card">
+                <div>
+                  <div class="hg-card-head">
+                    <h4>${U.escapeHtml(item.icon || "🌿")} ${U.escapeHtml(item.name)}</h4>
+                    <span class="hg-badge ${item.cat === "beach" ? "is-gold" : "is-green"}">${U.escapeHtml(catBadge(item.cat))}</span>
+                  </div>
+                  ${item.address ? `<div style="font-size:0.78rem;font-weight:700;color:var(--andalus-royal);margin-top:4px;">📍 ${U.escapeHtml(item.address)}</div>` : ""}
+                  <p style="margin-top:6px;">${U.escapeHtml(noteTxt)}</p>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+                  <a href="${U.escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(g.mapBtn)}</a>
+                  ${item.url ? `<a href="${U.escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(g.openBtn)}</a>` : ""}
+                  <button type="button" class="btn btn-sm btn-wa-share" data-wa-text="${U.escapeHtml(waMsg)}">💬 ${U.escapeHtml(getWaIcsUi().waShort)}</button>
+                </div>
+              </div>`;
+          }).join("")}
         </div>`;
     } else if (harstadGuideTab === "halal") {
       tabContentHtml = `
@@ -6046,6 +6230,7 @@
       <div class="admin-tabs">
         ${hgVis.services !== false ? `<button type="button" class="admin-tab-btn ${harstadGuideTab === "services" ? "active" : ""}" data-hg-tab="services">${U.escapeHtml(g.tServ)}</button>` : ""}
         ${hgVis.kids !== false ? `<button type="button" class="admin-tab-btn ${harstadGuideTab === "kids" ? "active" : ""}" data-hg-tab="kids">${U.escapeHtml(g.tKids)}</button>` : ""}
+        ${hgVis.leisure !== false ? `<button type="button" class="admin-tab-btn ${harstadGuideTab === "leisure" ? "active" : ""}" data-hg-tab="leisure">${U.escapeHtml(g.tLeisure)}</button>` : ""}
         ${hgVis.halal !== false ? `<button type="button" class="admin-tab-btn ${harstadGuideTab === "halal" ? "active" : ""}" data-hg-tab="halal">${U.escapeHtml(g.tHalal)}</button>` : ""}
         ${hgVis.transport !== false ? `<button type="button" class="admin-tab-btn ${harstadGuideTab === "transport" ? "active" : ""}" data-hg-tab="transport">${U.escapeHtml(g.tTrans)}</button>` : ""}
       </div>
@@ -6536,7 +6721,148 @@
       </div>`;
   }
 
-  let contactActiveTab = "message"; // "message" (راسلنا) | "help" (طلب المساعدة)
+  let contactActiveTab = "message"; // "message" | "help" | "suggestion"
+
+  function detectContactTextLang(text, uiLang) {
+    const s = String(text || "");
+    if (/[؀-ۿ]/.test(s)) {
+      if (uiLang === "ur" || /[ٹڈڑںےھپچژگ]/.test(s)) return "ur";
+      return "ar";
+    }
+    if (uiLang && uiLang !== "ar" && uiLang !== "ur") return uiLang;
+    if (/[æøåÆØÅ]|(og|er|til|med|for|som|hei|takk|forslag|hjelp)/i.test(s)) return "nb";
+    if (/[ğışçĞİŞÇ]/.test(s)) return "tr";
+    return "en";
+  }
+
+  async function translateFieldForContact(text, srcLang, targetLang) {
+    const clean = String(text || "").trim();
+    if (!clean || srcLang === targetLang) return clean;
+    if (U && typeof U.translateOneLang === "function") {
+      try {
+        const res = await U.translateOneLang(clean, srcLang, targetLang);
+        if (res && res.text && res.text.trim()) return res.text.trim();
+      } catch {}
+    }
+    return clean;
+  }
+
+  async function dispatchBilingualContactEmail(opts) {
+    const {
+      deptKey, deptTagNb, deptTagAr, fullName, phone, email, topic, titleLine, message,
+      fbEl, submitBtn, ct
+    } = opts;
+
+    const s = S.get().settings || {};
+    const cEmails = s.contactEmails || {};
+    const toEmail = (
+      deptKey === "help" ? (cEmails.help || "post@norkultursenter.no")
+      : (deptKey === "suggestions" ? (cEmails.suggestions || "post@norkultursenter.no")
+      : (cEmails.general || "post@norkultursenter.no"))
+    ).trim() || "post@norkultursenter.no";
+    const webhookUrl = (cEmails.webhookUrl || "").trim();
+
+    const origBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = ct.translatingSend;
+    }
+    fbEl.className = "alert-box alert-info";
+    fbEl.style.display = "block";
+    fbEl.textContent = ct.translatingSend;
+
+    try {
+      const detectedLang = detectContactTextLang(`${titleLine || ""} ${message || ""}`, currentLang);
+      const topicSrcLang = currentLang;
+
+      // Always generate BOTH Norwegian (nb) AND Arabic (ar) versions for every incoming message
+      const [topicNb, topicAr, titleNb, titleAr, msgNb, msgAr] = await Promise.all([
+        translateFieldForContact(topic, topicSrcLang, "nb"),
+        translateFieldForContact(topic, topicSrcLang, "ar"),
+        titleLine ? translateFieldForContact(titleLine, detectedLang, "nb") : Promise.resolve(""),
+        titleLine ? translateFieldForContact(titleLine, detectedLang, "ar") : Promise.resolve(""),
+        translateFieldForContact(message, detectedLang, "nb"),
+        translateFieldForContact(message, detectedLang, "ar")
+      ]);
+
+      const todayIso = getTodayHarstadISO();
+      const lines = [
+        `[${deptTagNb} / ${deptTagAr}]`,
+        `Dato / التاريخ: ${todayIso}`,
+        `Mottaker-e-post / البريد المستلم: ${toEmail}`,
+        `Navn / الاسم الكامل: ${fullName}`,
+        `Telefon / رقم الهاتف: ${phone}`,
+        `E-post / البريد الإلكتروني: ${email}`,
+        `Opprinnelig språk / لغة الإرسال الأصلية: ${detectedLang.toUpperCase()} (UI: ${currentLang.toUpperCase()})`,
+        "",
+        "========== NORSK (النسخة النرويجية) ==========",
+        `Tema / Kategori: ${topicNb}`,
+        ...(titleNb ? [`Tittel: ${titleNb}`] : []),
+        msgNb,
+        "",
+        "========== العربية (النسخة العربية) ==========",
+        `الموضوع / القسم: ${topicAr}`,
+        ...(titleAr ? [`العنوان: ${titleAr}`] : []),
+        msgAr
+      ];
+
+      // If originally written in a language other than Norwegian or Arabic (en, ur, so, tr, ku), also include verbatim original
+      if (detectedLang !== "nb" && detectedLang !== "ar") {
+        lines.push(
+          "",
+          `========== ORIGINAL (${detectedLang.toUpperCase()}) ==========`,
+          `Topic: ${topic}`,
+          ...(titleLine ? [`Title: ${titleLine}`] : []),
+          message
+        );
+      }
+
+      const bodyText = lines.join("\n");
+      const mailSubject = `[${deptTagNb} / ${deptTagAr}] ${titleNb || topicNb} — ${fullName}`;
+      const mailtoHref = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(bodyText)}`;
+
+      let sentViaWebhook = false;
+      if (webhookUrl) {
+        try {
+          const r = await fetch(webhookUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              to: toEmail,
+              department: deptKey,
+              subject: mailSubject,
+              body: bodyText,
+              sender: { fullName, phone, email },
+              originalLang: detectedLang,
+              norwegian: { topic: topicNb, title: titleNb, message: msgNb },
+              arabic: { topic: topicAr, title: titleAr, message: msgAr }
+            })
+          });
+          if (r.ok) sentViaWebhook = true;
+        } catch {}
+      }
+
+      fbEl.className = "alert-box alert-success";
+      fbEl.style.display = "block";
+      fbEl.innerHTML = `
+        <div>✅ ${U.escapeHtml(sentViaWebhook ? ct.sentDirectOk : ct.sentOk)} (<strong dir="ltr">${U.escapeHtml(toEmail)}</strong>)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;">
+          <a href="${U.escapeHtml(mailtoHref)}" class="btn btn-primary btn-sm">✉️ ${U.escapeHtml(ct.openMailBtn)}</a>
+          <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(bodyText)}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
+        </div>
+        <pre style="white-space:pre-wrap;margin:6px 0 0;font-size:0.79rem;background:#fff;padding:8px;border-radius:6px;border:1px solid #b7e4c7;max-height:220px;overflow:auto;">${U.escapeHtml(bodyText)}</pre>
+      `;
+
+      if (!sentViaWebhook) {
+        window.location.href = mailtoHref;
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = origBtnHtml;
+      }
+    }
+  }
 
   function renderContactModal() {
     const body = document.getElementById("contact-modal-body");
@@ -6544,9 +6870,10 @@
 
     const C_TXT = {
       nb: {
-        tabMsg: "✉️ Kontakt oss (Send melding)",
-        tabHelp: "🤝 Be om hjelp & støtte",
-        allReqNote: "Alle felt merket med (*) er obligatoriske og må fylles ut før innsending.",
+        tabMsg: "✉️ Kontakt oss",
+        tabHelp: "🤝 Be om hjelp",
+        tabSug: "💡 Send ditt forslag",
+        allReqNote: "Alle felt merket med (*) er obligatoriske. Meldinger sendes automatisk med både norsk og arabisk versjon til riktig avdeling.",
         fullName: "Fullt navn (fornavn og etternavn) *",
         fullNamePh: "Skriv inn hele navnet ditt",
         phone: "Telefonnummer *",
@@ -6565,16 +6892,28 @@
         helpDesc: "Beskriv behovet ditt *",
         helpPh: "Forklar kort hvordan vi kan hjelpe deg...",
         sendHelpBtn: "Send hjelpeforespørsel (konfidensielt)",
+        sugNote: "Er du medlem i Nor Kultursenter Harstad? Del dine ideer og forslag for å utvikle senteret, aktivitetene, Koranskolen eller nettstedet. Alle felt er obligatoriske.",
+        sugArea: "Område for forslaget *",
+        sugOpts: ["Moskeen & fasiliteter", "Koranskolen & barn/ungdom", "Kulturelle & sosiale aktiviteter", "Kvinne- og familieprogrammer", "Nettsted & digitale tjenester", "Generell forbedring / Annet"],
+        sugTitle: "Kort tittel på forslaget *",
+        sugTitlePh: "F.eks. Helgeaktivitet for familier...",
+        sugDesc: "Beskriv forslaget ditt i detalj *",
+        sugDescPh: "Forklar ideen din og hvordan den kan gagne fellesskapet...",
+        sendSugBtn: "Send forslag til styret",
+        translatingSend: "⏳ Oversetter meldingen til norsk & arabisk og klargjør e-post...",
+        openMailBtn: "Åpne i e-postprogram",
         errAllRequired: "Alle felt er obligatoriske. Vennligst fyll ut samtlige felt før innsending.",
         errFullName: "Vennligst skriv inn både fornavn og etternavn (fullt navn).",
         errPhone: "Vennligst oppgi et gyldig telefonnummer (minst 8 siffer).",
         errEmail: "Vennligst oppgi en gyldig e-postadresse.",
-        sentOk: "Forespørselen er klargjort og åpnet i e-postprogrammet ditt. Du kan også kopiere teksten under ved behov:"
+        sentOk: "Forespørselen er klargjort på både norsk og arabisk for utsending til:",
+        sentDirectOk: "Forespørselen er sendt på både norsk og arabisk til:"
       },
       en: {
-        tabMsg: "✉️ Contact Us (Send Message)",
-        tabHelp: "🤝 Request Help & Support",
-        allReqNote: "All fields marked with (*) are mandatory and must be filled in before submitting.",
+        tabMsg: "✉️ Contact Us",
+        tabHelp: "🤝 Request Help",
+        tabSug: "💡 Send Your Suggestion",
+        allReqNote: "All fields marked with (*) are mandatory. Messages are automatically translated into BOTH Norwegian and Arabic before routing to the department email.",
         fullName: "Full Name (First & Last Name) *",
         fullNamePh: "Enter your full name",
         phone: "Phone Number *",
@@ -6593,16 +6932,28 @@
         helpDesc: "Describe how we can help *",
         helpPh: "Briefly describe your situation and how we can assist...",
         sendHelpBtn: "Submit Confidential Help Request",
+        sugNote: "For members of Nor Kultursenter Harstad: share your ideas and suggestions to improve our mosque, Quran school, community activities, or website. Every field is mandatory.",
+        sugArea: "Suggestion Area *",
+        sugOpts: ["Mosque & Facilities", "Quran School & Youth", "Cultural & Social Activities", "Women & Family Programs", "Website & Digital Services", "General Improvement / Other"],
+        sugTitle: "Suggestion Title *",
+        sugTitlePh: "e.g., Weekend family outdoor activity...",
+        sugDesc: "Detailed Suggestion *",
+        sugDescPh: "Describe your suggestion and how it benefits the community...",
+        sendSugBtn: "Submit Member Suggestion",
+        translatingSend: "⏳ Translating your message into Norwegian & Arabic...",
+        openMailBtn: "Open Email App",
         errAllRequired: "All fields are mandatory. Please complete every field before submitting.",
         errFullName: "Please enter your full name (both first and last name).",
         errPhone: "Please enter a valid phone number (at least 8 digits).",
         errEmail: "Please enter a valid email address.",
-        sentOk: "Your request has been prepared in your email app. You can also copy the message below if needed:"
+        sentOk: "Your message has been prepared in BOTH Norwegian & Arabic for:",
+        sentDirectOk: "Your message has been delivered in BOTH Norwegian & Arabic to:"
       },
       ar: {
-        tabMsg: "✉️ راسلنا (استفسار عام)",
-        tabHelp: "🤝 طلب المساعدة والدعم",
-        allReqNote: "جميع الخانات المشار إليها بعلامة (*) إجبارية التعبئة قبل الإرسال.",
+        tabMsg: "✉️ راسلنا",
+        tabHelp: "🤝 طلب المساعدة",
+        tabSug: "💡 أرسل مقترحك",
+        allReqNote: "جميع الخانات المشار إليها بعلامة (*) إجبارية التعبئة. تُترجم جميع الرسائل تلقائياً وتُرسل بالنرويجية والعربية معاً إلى البريد المخصص لكل قسم.",
         fullName: "الاسم الكامل (الاسم الأول واسم العائلة) *",
         fullNamePh: "أدخل اسمك الكامل",
         phone: "رقم الهاتف *",
@@ -6621,16 +6972,28 @@
         helpDesc: "تفاصيل طلب المساعدة *",
         helpPh: "اشرح باختصار كيف يمكننا مساعدتك...",
         sendHelpBtn: "إرسال طلب المساعدة (بسرّية تامة)",
+        sugNote: "ركن مخصص لأعضاء مركز نور الثقافي هارستاد لتقديم أفكارهم ومقترحاتهم التطويرية للمسجد والأنشطة ومدرسة القرآن والموقع الإلكتروني. جميع البيانات إجبارية الإدخال.",
+        sugArea: "مجال المقترح *",
+        sugOpts: ["المسجد والمرافق", "مدرسة القرآن والأطفال والشباب", "الأنشطة الثقافية والاجتماعية", "برامج الأسرة والأخوات", "الموقع الإلكتروني والخدمات الرقمية", "تطوير عام / أخرى"],
+        sugTitle: "عنوان المقترح *",
+        sugTitlePh: "مثال: تنظيم رحلة عائلية صيفية...",
+        sugDesc: "تفاصيل المقترح *",
+        sugDescPh: "اكتب فكرتك بالتفصيل وكيف يمكن أن تفيد المركز والجالية...",
+        sendSugBtn: "إرسال المقترح إلى مجلس الإدارة",
+        translatingSend: "⏳ جارٍ تجهيز وترجمة رسالتك بالنرويجية والعربية معاً...",
+        openMailBtn: "فتح تطبيق البريد",
         errAllRequired: "جميع الخانات إجبارية التعبئة. يرجى تعبئة كافة الحقول المطلوبة قبل الإرسال.",
         errFullName: "يرجى كتابة الاسم كاملاً (الاسم الأول واسم العائلة على الأقل).",
         errPhone: "يرجى إدخال رقم هاتف صحيح (8 أرقام على الأقل).",
         errEmail: "يرجى إدخال عنوان بريد إلكتروني صحيح.",
-        sentOk: "تم تجهيز رسالتك وفتح تطبيق البريد لإرسالها، كما يمكنك نسخ نصها مباشرة من الأسفل:"
+        sentOk: "تم تجهيز رسالتك باللغتين النرويجية والعربية معاً وفتح تطبيق البريد لإرسالها إلى:",
+        sentDirectOk: "تم إرسال رسالتك باللغتين النرويجية والعربية بنجاح إلى:"
       },
       ur: {
-        tabMsg: "✉️ ہم سے رابطہ کریں",
+        tabMsg: "✉️ رابطہ کریں",
         tabHelp: "🤝 مدد کی درخواست",
-        allReqNote: "(*) سے نشان زد تمام خانے لازمی ہیں، براہِ کرم بھیجنے سے پہلے سب پُر کریں۔",
+        tabSug: "💡 اپنی تجویز بھیجیں",
+        allReqNote: "(*) سے نشان زد تمام خانے لازمی ہیں۔ ہر پیغام خودکار طور پر نارویجن اور عربی دونوں زبانوں میں متعلقہ ای میل پر بھیجا جائے گا۔",
         fullName: "مکمل نام (پہلا اور آخری نام) *",
         fullNamePh: "اپنا مکمل نام درج کریں",
         phone: "فون نمبر *",
@@ -6649,16 +7012,28 @@
         helpDesc: "تفصیلات *",
         helpPh: "مختصراً بتائیں کہ ہم آپ کی کیسے مدد کر سکتے ہیں...",
         sendHelpBtn: "مدد کی درخواست بھیجیں",
+        sugNote: "مرکز کے ارکان اپنی مفید تجاویز یہاں بھیج سکتے ہیں۔ تمام خانے پُر کرنا لازمی ہے۔",
+        sugArea: "تجویز کا شعبہ *",
+        sugOpts: ["مسجد اور سہولیات", "قرآن اسکول اور نوجوان", "ثقافتی و سماجی سرگرمیاں", "خواتین اور خاندانی پروگرام", "ویب سائٹ اور ڈیجیٹل خدمات", "عمومی بہتری / دیگر"],
+        sugTitle: "تجویز کا عنوان *",
+        sugTitlePh: "مثلاً: خاندانی تفریحی پروگرام...",
+        sugDesc: "تجویز کی تفصیل *",
+        sugDescPh: "اپنی تجویز تفصیل سے لکھیں...",
+        sendSugBtn: "تجویز ارسال کریں",
+        translatingSend: "⏳ پیغام کا نارویجن اور عربی میں ترجمہ کیا جا رہا ہے...",
+        openMailBtn: "ای میل ایپ کھولیں",
         errAllRequired: "تمام خانے لازمی ہیں۔ براہِ کرم بھیجنے سے پہلے تمام معلومات درج کریں۔",
         errFullName: "براہِ کرم اپنا مکمل نام (پہلا اور آخری نام) لکھیں۔",
         errPhone: "براہِ کرم درست فون نمبر درج کریں۔",
         errEmail: "براہِ کرم درست ای میل پتہ درج کریں۔",
-        sentOk: "آپ کی درخواست ای میل کے لیے تیار ہو گئی ہے:"
+        sentOk: "آپ کا پیغام نارویجن اور عربی دونوں میں تیار ہو گیا ہے:",
+        sentDirectOk: "آپ کا پیغام نارویجن اور عربی میں کامیابی سے بھیج دیا گیا:"
       },
       so: {
-        tabMsg: "✉️ Nala Soo Xiriir (Fariin)",
+        tabMsg: "✉️ Nala Soo Xiriir",
         tabHelp: "🤝 Codso Caawimaad",
-        allReqNote: "Dhammaan goobaha leh (*) waa waajib in la buuxiyo ka hor inta aan la dirin.",
+        tabSug: "💡 Dir Soo-jeedintaada",
+        allReqNote: "Dhammaan goobaha leh (*) waa waajib. Fariin kasta waxaa si toos ah loogu turjumaa Norwiiji iyo Carabi labadaba.",
         fullName: "Magaca Buuxa (Magaca Hore & Dambe) *",
         fullNamePh: "Geli magacaaga oo buuxa",
         phone: "Lambarka Telefoonka *",
@@ -6677,16 +7052,28 @@
         helpDesc: "Faahfaahinta Codsiga *",
         helpPh: "Si kooban u sharax sida aan kuu caawin karno...",
         sendHelpBtn: "Dir Codsiga Caawimaadda",
+        sugNote: "Xubnaha xaruntu waxay halkan ku soo diri karaan talooyinkooda iyo soo-jeedintooda. Dhammaan goobaha waa waajib.",
+        sugArea: "Qaybta Soo-jeedinta *",
+        sugOpts: ["Masjidka & agabka", "Dugsiga Quraanka & dhallinyarada", "Hawlaha dhaqanka & bulshada", "Barnaamijyada qoyska", "Bogga internetka", "Horumarin guud / Kale"],
+        sugTitle: "Cinwaanka Soo-jeedinta *",
+        sugTitlePh: "Tusaale: Dalxiis qoys...",
+        sugDesc: "Faahfaahinta Soo-jeedinta *",
+        sugDescPh: "Sharax fikraddaada...",
+        sendSugBtn: "Dir Soo-jeedinta",
+        translatingSend: "⏳ Fariinta waxaa loo turjumayaa Norwiiji & Carabi...",
+        openMailBtn: "Fur Iimaylka",
         errAllRequired: "Dhammaan goobaha waa waajib. Fadlan buuxi dhammaan ka hor inta aanad dirin.",
         errFullName: "Fadlan geli magacaaga oo buuxa (magaca hore iyo kan dambe).",
         errPhone: "Fadlan geli lambar telefoon oo sax ah.",
         errEmail: "Fadlan geli cinwaan iimayl oo sax ah.",
-        sentOk: "Codsigaaga waa loo diyaariyey iimaylka:"
+        sentOk: "Fariintaada waxaa loogu diyaariyay Norwiiji iyo Carabi labadaba:",
+        sentDirectOk: "Fariintaada waxaa loogu diray Norwiiji iyo Carabi:"
       },
       tr: {
-        tabMsg: "✉️ Bize Yazın (Mesaj)",
-        tabHelp: "🤝 Yardım & Destek Talebi",
-        allReqNote: "(*) ile işaretli tüm alanların gönderimden önce doldurulması zorunludur.",
+        tabMsg: "✉️ Bize Yazın",
+        tabHelp: "🤝 Yardım Talebi",
+        tabSug: "💡 Önerinizi Gönderin",
+        allReqNote: "(*) ile işaretli tüm alanlar zorunludur. Gönderilen her mesaj otomatik olarak hem Norveççe hem Arapça hazırlanarak ilgili bölüm e-postasına yönlendirilir.",
         fullName: "Ad Soyad (Tam İsim) *",
         fullNamePh: "Adınızı ve soyadınızı yazın",
         phone: "Telefon Numarası *",
@@ -6705,16 +7092,28 @@
         helpDesc: "Talep Detayları *",
         helpPh: "Size nasıl yardımcı olabileceğimizi kısaca açıklayın...",
         sendHelpBtn: "Gizli Yardım Talebi Gönder",
+        sugNote: "Nor Kultursenter Harstad üyeleri için öneri ve fikir köşesi. Tüm alanların doldurulması zorunludur.",
+        sugArea: "Öneri Alanı *",
+        sugOpts: ["Cami & İmkânlar", "Kur'an Okulu & Gençlik", "Kültürel & Sosyal Etkinlikler", "Kadın & Aile Programları", "Web Sitesi & Dijital Hizmetler", "Genel Geliştirme / Diğer"],
+        sugTitle: "Öneri Başlığı *",
+        sugTitlePh: "Ör. Aile hafta sonu etkinliği...",
+        sugDesc: "Önerinizin Detayları *",
+        sugDescPh: "Fikrinizi ve topluluğa katkısını açıklayın...",
+        sendSugBtn: "Öneriyi Yönetime Gönder",
+        translatingSend: "⏳ Mesajınız Norveççe ve Arapçaya çevriliyor...",
+        openMailBtn: "E-posta Uygulamasını Aç",
         errAllRequired: "Tüm alanların doldurulması zorunludur. Lütfen eksik alan bırakmayınız.",
         errFullName: "Lütfen adınızı ve soyadınızı eksiksiz yazınız.",
         errPhone: "Lütfen geçerli bir telefon numarası giriniz.",
         errEmail: "Lütfen geçerli bir e-posta adresi giriniz.",
-        sentOk: "Talebiniz e-posta uygulamanızda hazırlandı:"
+        sentOk: "Mesajınız hem Norveççe hem Arapça olarak hazırlandı:",
+        sentDirectOk: "Mesajınız hem Norveççe hem Arapça olarak iletildi:"
       },
       ku: {
-        tabMsg: "✉️ Ji Me Re Binivîse (Peyam)",
+        tabMsg: "✉️ Ji Me Re Binivîse",
         tabHelp: "🤝 Daxwaza Alîkariyê",
-        allReqNote: "Hemû qadên bi nîşana (*) pêwîst in û divê berî şandinê werin dagirtin.",
+        tabSug: "💡 Pêşniyara Xwe Bişîne",
+        allReqNote: "Hemû qadên bi (*) pêwîst in. Hemû peyam bi xweber bi Norwêcî û Erebî têne wergerandin û şandin.",
         fullName: "Navê Temam (Nav û Paşnav) *",
         fullNamePh: "Nav û paşnavê xwe binivîse",
         phone: "Hejmara Telefonê *",
@@ -6733,31 +7132,30 @@
         helpDesc: "Hûrguliyên Daxwazê *",
         helpPh: "Bi kurtî binivîse em çawa dikarin alîkariya we bikin...",
         sendHelpBtn: "Daxwaza Alîkariyê Bişîne",
+        sugNote: "Beşa pêşniyaran ji bo endamên Nor Kultursenter Harstad. Hemû qad pêwîst in.",
+        sugArea: "Qada Pêşniyarê *",
+        sugOpts: ["Mizgeft & Derfet", "Dibistana Quranê & Ciwan", "Çalakiyên Çandî & Civakî", "Bernameyên Malbatê", "Malper & Xizmetên Dîjîtal", "Pêşxistina Giştî / Din"],
+        sugTitle: "Sernavê Pêşniyarê *",
+        sugTitlePh: "Mînak: Çalakiya malbatî...",
+        sugDesc: "Hûrguliyên Pêşniyarê *",
+        sugDescPh: "Fikra xwe bi berfirehî binivîse...",
+        sendSugBtn: "Pêşniyarê Bişîne",
+        translatingSend: "⏳ Peyama te bi Norwêcî û Erebî tê wergerandin...",
+        openMailBtn: "E-nameyê Veke",
         errAllRequired: "Hemû qad pêwîst in. Ji kerema xwe berî şandinê hemû qadan dagire.",
         errFullName: "Ji kerema xwe nav û paşnavê xwe bi temamî binivîse.",
         errPhone: "Ji kerema xwe hejmara telefonê ya rast binivîse.",
         errEmail: "Ji kerema xwe navnîşana e-nameya rast binivîse.",
-        sentOk: "Daxwaza we ji bo e-nameyê amade bû:"
+        sentOk: "Peyama te bi Norwêcî û Erebî amade bû ji bo:",
+        sentDirectOk: "Peyama te bi Norwêcî û Erebî hat şandin ji bo:"
       }
     };
 
     const ct = C_TXT[currentLang] || C_TXT.nb;
 
-    body.innerHTML = `
-      <div class="alert-box alert-info" style="font-size:0.86rem;">
-        <strong>${U.escapeHtml(U.tMain("footerOrgName"))}</strong><br/>
-        ${U.escapeHtml(U.tMain("footerAddress"))}<br/>
-        ${U.escapeHtml(U.tMain("footerEmail"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}
-      </div>
-
-      <div class="admin-tabs" id="contact-mode-tabs">
-        <button type="button" class="admin-tab-btn ${contactActiveTab === "message" ? "active" : ""}" data-ct-tab="message">${U.escapeHtml(ct.tabMsg)}</button>
-        <button type="button" class="admin-tab-btn ${contactActiveTab === "help" ? "active" : ""}" data-ct-tab="help">${U.escapeHtml(ct.tabHelp)}</button>
-      </div>
-
-      <p style="margin:0 0 10px;font-size:0.82rem;color:var(--ink-muted);font-weight:600;">ℹ️ ${U.escapeHtml(ct.allReqNote)}</p>
-
-      ${contactActiveTab === "message" ? `
+    let formHtml = "";
+    if (contactActiveTab === "message") {
+      formHtml = `
         <form id="contact-send-form" novalidate>
           <div class="form-grid-2">
             <div class="form-group">
@@ -6785,9 +7183,10 @@
             <textarea id="ct-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.msgPh)}" required></textarea>
           </div>
           <div id="ct-feedback" style="display:none;margin-bottom:10px;"></div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">✉️ ${U.escapeHtml(ct.sendMsgBtn)}</button>
-        </form>
-      ` : `
+          <button type="submit" id="btn-ct-submit" class="btn btn-primary" style="width:100%;">✉️ ${U.escapeHtml(ct.sendMsgBtn)}</button>
+        </form>`;
+    } else if (contactActiveTab === "help") {
+      formHtml = `
         <div class="alert-box alert-warn" style="font-size:0.84rem;">🔒 ${U.escapeHtml(ct.helpNote)}</div>
         <form id="help-request-form" novalidate>
           <div class="form-grid-2">
@@ -6816,9 +7215,61 @@
             <textarea id="hlp-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.helpPh)}" required></textarea>
           </div>
           <div id="hlp-feedback" style="display:none;margin-bottom:10px;"></div>
-          <button type="submit" class="btn btn-gold" style="width:100%;">🤝 ${U.escapeHtml(ct.sendHelpBtn)}</button>
-        </form>
-      `}
+          <button type="submit" id="btn-hlp-submit" class="btn btn-gold" style="width:100%;">🤝 ${U.escapeHtml(ct.sendHelpBtn)}</button>
+        </form>`;
+    } else {
+      formHtml = `
+        <div class="alert-box alert-info" style="font-size:0.84rem;">💡 ${U.escapeHtml(ct.sugNote)}</div>
+        <form id="suggestion-send-form" novalidate>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="sug-name">${U.escapeHtml(ct.fullName)}</label>
+              <input type="text" id="sug-name" class="form-control" placeholder="${U.escapeHtml(ct.fullNamePh)}" required />
+            </div>
+            <div class="form-group">
+              <label for="sug-phone">${U.escapeHtml(ct.phone)}</label>
+              <input type="tel" id="sug-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.phonePh)}" required />
+            </div>
+            <div class="form-group">
+              <label for="sug-email">${U.escapeHtml(ct.email)}</label>
+              <input type="email" id="sug-email" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.emailPh)}" required />
+            </div>
+            <div class="form-group">
+              <label for="sug-area">${U.escapeHtml(ct.sugArea)}</label>
+              <select id="sug-area" class="form-control" required>
+                <option value="" selected disabled>${U.escapeHtml(ct.choosePh)}</option>
+                ${ct.sugOpts.map(o => `<option value="${U.escapeHtml(o)}">${U.escapeHtml(o)}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="sug-title">${U.escapeHtml(ct.sugTitle)}</label>
+            <input type="text" id="sug-title" class="form-control" placeholder="${U.escapeHtml(ct.sugTitlePh)}" required />
+          </div>
+          <div class="form-group">
+            <label for="sug-msg">${U.escapeHtml(ct.sugDesc)}</label>
+            <textarea id="sug-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.sugDescPh)}" required></textarea>
+          </div>
+          <div id="sug-feedback" style="display:none;margin-bottom:10px;"></div>
+          <button type="submit" id="btn-sug-submit" class="btn btn-primary" style="width:100%;">💡 ${U.escapeHtml(ct.sendSugBtn)}</button>
+        </form>`;
+    }
+
+    body.innerHTML = `
+      <div class="alert-box alert-info" style="font-size:0.86rem;">
+        <strong>${U.escapeHtml(U.tMain("footerOrgName"))}</strong><br/>
+        ${U.escapeHtml(U.tMain("footerAddress"))}<br/>
+        ${U.escapeHtml(U.tMain("footerEmail"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}
+      </div>
+
+      <div class="admin-tabs" id="contact-mode-tabs">
+        <button type="button" class="admin-tab-btn ${contactActiveTab === "message" ? "active" : ""}" data-ct-tab="message">${U.escapeHtml(ct.tabMsg)}</button>
+        <button type="button" class="admin-tab-btn ${contactActiveTab === "help" ? "active" : ""}" data-ct-tab="help">${U.escapeHtml(ct.tabHelp)}</button>
+        <button type="button" class="admin-tab-btn ${contactActiveTab === "suggestion" ? "active" : ""}" data-ct-tab="suggestion">${U.escapeHtml(ct.tabSug)}</button>
+      </div>
+
+      <p style="margin:0 0 10px;font-size:0.82rem;color:var(--ink-muted);font-weight:600;">ℹ️ ${U.escapeHtml(ct.allReqNote)}</p>
+      ${formHtml}
     `;
 
     body.querySelectorAll("[data-ct-tab]").forEach(btn => {
@@ -6828,8 +7279,8 @@
       });
     });
 
-    function validateAllFields(fullName, phone, email, topic, msg, fbEl) {
-      if (!fullName || !phone || !email || !topic || !msg) {
+    function validateAllFields(fullName, phone, email, topic, msg, fbEl, extraReq) {
+      if (!fullName || !phone || !email || !topic || !msg || (extraReq !== undefined && !extraReq)) {
         fbEl.className = "alert-box alert-error";
         fbEl.style.display = "block";
         fbEl.textContent = "❌ " + ct.errAllRequired;
@@ -6858,7 +7309,7 @@
 
     const msgForm = document.getElementById("contact-send-form");
     if (msgForm) {
-      msgForm.addEventListener("submit", (e) => {
+      msgForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const fb = document.getElementById("ct-feedback");
         const fullName = document.getElementById("ct-name").value.trim();
@@ -6869,17 +7320,24 @@
         const msg = document.getElementById("ct-msg").value.trim();
         if (!validateAllFields(fullName, phone, email, subject, msg, fb)) return;
 
-        const bodyText = `Navn / الاسم الكامل: ${fullName}\nTelefon / رقم الهاتف: ${phone}\nE-post / البريد الإلكتروني: ${email}\nEmne / الموضوع: ${subject}\n\n${msg}`;
-        fb.className = "alert-box alert-success";
-        fb.style.display = "block";
-        fb.innerHTML = `✅ ${U.escapeHtml(ct.sentOk)}<pre style="white-space:pre-wrap;margin:8px 0 0;font-size:0.8rem;background:#fff;padding:8px;border-radius:6px;border:1px solid #b7e4c7;">${U.escapeHtml(bodyText)}</pre>`;
-        window.location.href = `mailto:post@norkultursenter.no?subject=${encodeURIComponent("[Kontakt] " + subject + " - " + fullName)}&body=${encodeURIComponent(bodyText)}`;
+        await dispatchBilingualContactEmail({
+          deptKey: "general",
+          deptTagNb: "Kontakt",
+          deptTagAr: "راسلنا",
+          fullName, phone, email,
+          topic: subject,
+          titleLine: "",
+          message: msg,
+          fbEl: fb,
+          submitBtn: document.getElementById("btn-ct-submit"),
+          ct
+        });
       });
     }
 
     const helpForm = document.getElementById("help-request-form");
     if (helpForm) {
-      helpForm.addEventListener("submit", (e) => {
+      helpForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const fb = document.getElementById("hlp-feedback");
         const fullName = document.getElementById("hlp-name").value.trim();
@@ -6890,11 +7348,47 @@
         const msg = document.getElementById("hlp-msg").value.trim();
         if (!validateAllFields(fullName, phone, email, helpType, msg, fb)) return;
 
-        const bodyText = `[KONFIDENSIELT / سري - طلب مساعدة]\nNavn / الاسم الكامل: ${fullName}\nTelefon / رقم الهاتف: ${phone}\nE-post / البريد الإلكتروني: ${email}\nType / نوع المساعدة: ${helpType}\n\n${msg}`;
-        fb.className = "alert-box alert-success";
-        fb.style.display = "block";
-        fb.innerHTML = `✅ ${U.escapeHtml(ct.sentOk)}<pre style="white-space:pre-wrap;margin:8px 0 0;font-size:0.8rem;background:#fff;padding:8px;border-radius:6px;border:1px solid #b7e4c7;">${U.escapeHtml(bodyText)}</pre>`;
-        window.location.href = `mailto:post@norkultursenter.no?subject=${encodeURIComponent("[Hjelpeforespørsel / طلب مساعدة] " + helpType + " - " + fullName)}&body=${encodeURIComponent(bodyText)}`;
+        await dispatchBilingualContactEmail({
+          deptKey: "help",
+          deptTagNb: "KONFIDENSIELT – Hjelpeforespørsel",
+          deptTagAr: "سري – طلب مساعدة",
+          fullName, phone, email,
+          topic: helpType,
+          titleLine: "",
+          message: msg,
+          fbEl: fb,
+          submitBtn: document.getElementById("btn-hlp-submit"),
+          ct
+        });
+      });
+    }
+
+    const sugForm = document.getElementById("suggestion-send-form");
+    if (sugForm) {
+      sugForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fb = document.getElementById("sug-feedback");
+        const fullName = document.getElementById("sug-name").value.trim();
+        const rawPhone = document.getElementById("sug-phone").value.trim();
+        const phone = U.normalizeNorwayPhone(rawPhone) || rawPhone;
+        const email = document.getElementById("sug-email").value.trim();
+        const area = document.getElementById("sug-area").value.trim();
+        const sugTitle = document.getElementById("sug-title").value.trim();
+        const msg = document.getElementById("sug-msg").value.trim();
+        if (!validateAllFields(fullName, phone, email, area, msg, fb, sugTitle)) return;
+
+        await dispatchBilingualContactEmail({
+          deptKey: "suggestions",
+          deptTagNb: "Medlemsforslag",
+          deptTagAr: "مقترح عضو",
+          fullName, phone, email,
+          topic: area,
+          titleLine: sugTitle,
+          message: msg,
+          fbEl: fb,
+          submitBtn: document.getElementById("btn-sug-submit"),
+          ct
+        });
       });
     }
   }
@@ -7220,6 +7714,9 @@
       // Harstad Guide tabs & Zakat Calculator tabs
       const hgTab = e.target.closest("[data-hg-tab]");
       if (hgTab) { harstadGuideTab = hgTab.dataset.hgTab; renderHarstadGuideModal(); return; }
+
+      const lsF = e.target.closest("[data-ls-filter]");
+      if (lsF) { harstadLeisureFilter = lsF.dataset.lsFilter || "all"; renderHarstadGuideModal(); return; }
 
       const zkTab = e.target.closest("[data-zk-tab]");
       if (zkTab) { zakatActiveTab = zkTab.dataset.zkTab; renderZakatModal(); return; }

@@ -142,7 +142,7 @@
         encyclopedia: true, deals: true, harstadGuide: true, janazah: true, zakat: true, contact: true
       },
       harstadTabs: {
-        services: true, kids: true, halal: true, transport: true
+        services: true, kids: true, leisure: true, halal: true, transport: true
       }
     };
   }
@@ -733,7 +733,7 @@
     {
       id: "hl_2",
       type: "grocery",
-      name: "Dagligvarekjeder i Harstad (REMA 1000 / Kiwi / Coop / Meny)",
+      name: "Dagligvarekjeder i Harstad (REMA 1000 / Kiwi / Coop / Joker)",
       address: "Harstad (flere utsalgssteder)",
       mapsUrl: "https://www.google.com/maps/search/dagligvare+Harstad",
       note: {
@@ -795,6 +795,15 @@
       };
     }
     if (!Array.isArray(obj.recurringPledges)) obj.recurringPledges = [];
+    if (!obj.settings.contactEmails || typeof obj.settings.contactEmails !== "object") {
+      obj.settings.contactEmails = {
+        general: "post@norkultursenter.no",
+        help: "post@norkultursenter.no",
+        suggestions: "post@norkultursenter.no",
+        webhookUrl: ""
+      };
+    }
+    if (!Array.isArray(obj.settings.customLeisurePlaces)) obj.settings.customLeisurePlaces = [];
     return obj;
   }
 
@@ -928,7 +937,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.62" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.63" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -4112,6 +4121,7 @@
   let editingHalalId = null;
   let editingDealId = null;
   let editingEncId = null;
+  let editingLeisureId = null;
   function renderAdmSettings() {
     const box = document.getElementById("adm-settings");
     if (!box) return;
@@ -4203,6 +4213,165 @@
       </tr>
     `).join("");
     const jz = s.janazah || DEFAULT_JANAZAH_CONFIG;
+    const ctEmails = s.contactEmails || { general: "post@norkultursenter.no", help: "post@norkultursenter.no", suggestions: "post@norkultursenter.no", webhookUrl: "" };
+    const customLeisure = s.customLeisurePlaces || [];
+    const editLs = editingLeisureId ? customLeisure.find(x => x.id === editingLeisureId) : null;
+    const CT_MAIL_LS_ADM = {
+      nb: {
+        emHead: "📧 E-postmottakere for «Kontakt, Hjelp & Forslag» (auto-oversettes til norsk & arabisk)",
+        emNote: "Alle meldinger fra nettstedet (uansett hvilke av de 7 språkene som brukes) sendes automatisk med både norsk og arabisk versjon til e-postadressen for hver avdeling.",
+        emGen: "E-post for generelle henvendelser (Kontakt oss)",
+        emHelp: "E-post for hjelpeforespørsler (Be om hjelp)",
+        emSug: "E-post for medlemsforslag (Send ditt forslag)",
+        emHook: "Valgfri server / Webhook API URL (for direkte innsending uten e-postklient)",
+        emSave: "Lagre avdelings-e-poster",
+        lsHead: "🏖️ Egne familie- & fritidssteder i Harstad (parker, lekeplasser, strender)",
+        lsName: "Stedsnavn",
+        lsCat: "Kategori",
+        lsCatPark: "🌳 Park & natur",
+        lsCatBeach: "🏖️ Strand & fjord",
+        lsCatKids: "🎠 Lekeplass & inneaktivitet",
+        lsAddr: "Område / Adresse",
+        lsMap: "Google Maps-lenke (valgfritt)",
+        lsNote: "Beskrivelse for muslimske familier (auto-oversettes til alle 7 språk)",
+        lsSave: "Lagre fritidssted (7 språk)",
+        lsNew: "+ Nytt sted"
+      },
+      en: {
+        emHead: "📧 Department Emails for «Contact, Help & Suggestions» (Auto-translated to Norwegian & Arabic)",
+        emNote: "Every message submitted in any of the 7 languages is automatically formatted in BOTH Norwegian and Arabic and routed to its department email below.",
+        emGen: "General Contact Email (Contact Us)",
+        emHelp: "Confidential Help Requests Email (Request Help)",
+        emSug: "Member Suggestions Email (Send Your Suggestion)",
+        emHook: "Optional Direct Email Webhook / API URL (for direct server dispatch)",
+        emSave: "Save Department Emails",
+        lsHead: "🏖️ Custom Family Leisure Places in Harstad (Parks, Playgrounds, Beaches)",
+        lsName: "Place Name",
+        lsCat: "Category",
+        lsCatPark: "🌳 Parks & Nature",
+        lsCatBeach: "🏖️ Beaches & Fjords",
+        lsCatKids: "🎠 Kids & Indoor Play",
+        lsAddr: "Area / Address",
+        lsMap: "Google Maps URL (optional)",
+        lsNote: "Family-friendly description (auto-translated to all 7 languages)",
+        lsSave: "Save Leisure Place (7 langs)",
+        lsNew: "+ New Place"
+      },
+      ar: {
+        emHead: "📧 عناوين البريد الإلكتروني لأقسام «راسلنا، طلب المساعدة، وأرسل مقترحك»",
+        emNote: "كل رسالة ترد من الموقع بأي لغة من اللغات السبع تُترجم تلقائياً وتُرسل بالنرويجية والعربية معاً إلى البريد المخصص لكل قسم أدناه (يمكنك تحديثها فور حجز الدومين وإنشاء الإيميلات الرسمية).",
+        emGen: "بريد قسم الاستفسارات العامة (راسلنا)",
+        emHelp: "بريد قسم طلب المساعدة السري (طلب المساعدة)",
+        emSug: "بريد قسم مقترحات الأعضاء (أرسل مقترحك)",
+        emHook: "رابط خادم إرسال مباشر Webhook / API (اختياري للإرسال الصامت المباشر مستقبلاً)",
+        emSave: "حفظ عناوين البريد للأقسام",
+        lsHead: "🏖️ إدارة أماكن الترفيه والحدائق والشواطئ الأسرية في هارستاد",
+        lsName: "اسم المكان",
+        lsCat: "التصنيف",
+        lsCatPark: "🌳 حدائق ومتنزهات وطبيعة",
+        lsCatBeach: "🏖️ شواطئ ومضائق بحرية",
+        lsCatKids: "🎠 ألعاب أطفال وأماكن مغلقة",
+        lsAddr: "المنطقة / العنوان",
+        lsMap: "رابط خرائط غوغل (اختياري)",
+        lsNote: "وصف المكان وملاءمته للأسرة المسلمة (يُترجم تلقائياً لجميع اللغات السبع)",
+        lsSave: "حفظ المكان الترفيهي (7 لغات)",
+        lsNew: "+ مكان جديد"
+      },
+      ur: {
+        emHead: "📧 رابطہ، مدد اور تجاویز کے لیے شعبہ وار ای میلز (نارویجن + عربی ترجمہ)",
+        emNote: "ویب سائٹ سے کسی بھی زبان میں بھیجا گیا پیغام خودکار طور پر نارویجن اور عربی دونوں میں متعلقہ ای میل پر بھیجا جائے گا۔",
+        emGen: "عمومی رابطہ ای میل",
+        emHelp: "مدد کی درخواست ای میل",
+        emSug: "ارکان کی تجاویز ای میل",
+        emHook: "اختیاری Webhook / API URL",
+        emSave: "ای میلز محفوظ کریں",
+        lsHead: "🏖️ ہارسٹاڈ کے خاندانی تفریحی مقامات (پارکس، ساحل، کھیل)",
+        lsName: "مقام کا نام",
+        lsCat: "زمرہ",
+        lsCatPark: "🌳 پارکس اور فطرت",
+        lsCatBeach: "🏖️ ساحل",
+        lsCatKids: "🎠 بچوں کے کھیل",
+        lsAddr: "پتہ / علاقہ",
+        lsMap: "گوگل میپس لنک (اختیاری)",
+        lsNote: "خاندانی تفصیل (7 زبانوں میں خودکار ترجمہ)",
+        lsSave: "مقام محفوظ کریں (7 زبانیں)",
+        lsNew: "+ نیا مقام"
+      },
+      so: {
+        emHead: "📧 Iimayllada Qaybaha «Xiriirka, Caawimaadda & Soo-jeedinta» (Norsk + Carabi)",
+        emNote: "Fariin kasta oo laga soo diro bogga si toos ah ayaa loogu turjumaa Norwiiji iyo Carabi labadaba waxaana loo diraa iimaylka qaybteeda.",
+        emGen: "Iimaylka Xiriirka Guud",
+        emHelp: "Iimaylka Codsiyada Caawimaadda",
+        emSug: "Iimaylka Soo-jeedinta Xubnaha",
+        emHook: "Webhook / API URL (ikhtiyaari)",
+        emSave: "Kaydi Iimayllada",
+        lsHead: "🏖️ Goobaha Madadaalada Qoyska ee Harstad",
+        lsName: "Magaca Goobta",
+        lsCat: "Nooca",
+        lsCatPark: "🌳 Beero & Dabeecad",
+        lsCatBeach: "🏖️ Xeebaha",
+        lsCatKids: "🎠 Ciyaaraha Carruurta",
+        lsAddr: "Ciwaanka",
+        lsMap: "Google Maps (ikhtiyaari)",
+        lsNote: "Faahfaahinta qoyska (7 luqadood)",
+        lsSave: "Kaydi Goobta (7 luqadood)",
+        lsNew: "+ Goob cusub"
+      },
+      tr: {
+        emHead: "📧 «İletişim, Yardım & Öneri» Bölüm E-postaları (Norveççe + Arapça Otomatik Çeviri)",
+        emNote: "Siteden 7 dilden herhangi biriyle gönderilen her mesaj otomatik olarak hem Norveççe hem Arapça hazırlanıp ilgili bölüm e-postasına yönlendirilir.",
+        emGen: "Genel İletişim E-postası",
+        emHelp: "Gizli Yardım Talepleri E-postası",
+        emSug: "Üye Önerileri E-postası",
+        emHook: "İsteğe Bağlı Webhook / API URL",
+        emSave: "Bölüm E-postalarını Kaydet",
+        lsHead: "🏖️ Harstad Aile & Dinlenme Yerleri (Parklar, Oyun Alanları, Plajlar)",
+        lsName: "Yer Adı",
+        lsCat: "Kategori",
+        lsCatPark: "🌳 Park & Doğa",
+        lsCatBeach: "🏖️ Plaj & Fiyort",
+        lsCatKids: "🎠 Çocuk & Kapalı Oyun",
+        lsAddr: "Adres / Bölge",
+        lsMap: "Google Maps Bağlantısı (isteğe bağlı)",
+        lsNote: "Aile dostu açıklama (7 dile otomatik çeviri)",
+        lsSave: "Yeri Kaydet (7 dil)",
+        lsNew: "+ Yeni Yer"
+      },
+      ku: {
+        emHead: "📧 E-nameyên Beşên «Têkilî, Alîkarî & Pêşniyar» (Norwêcî + Erebî)",
+        emNote: "Her peyama ku bi her yek ji 7 zimanan tê şandin bi xweber hem bi Norwêcî hem bi Erebî ji e-nameya beşa xwe re tê şandin.",
+        emGen: "E-nameya Têkiliya Giştî",
+        emHelp: "E-nameya Daxwazên Alîkariyê",
+        emSug: "E-nameya Pêşniyarên Endaman",
+        emHook: "Webhook / API URL (bijarte)",
+        emSave: "E-nameyan Tomar bike",
+        lsHead: "🏖️ Cihên Şahî û Bêhnvedanê yên Malbatê li Harstad",
+        lsName: "Navê Cihî",
+        lsCat: "Beş",
+        lsCatPark: "🌳 Park & Xweza",
+        lsCatBeach: "🏖️ Perav",
+        lsCatKids: "🎠 Lîstika Zarokan",
+        lsAddr: "Navnîşan",
+        lsMap: "Google Maps (bijarte)",
+        lsNote: "Şîrove ji bo malbatan (7 ziman)",
+        lsSave: "Cihî Tomar bike (7 ziman)",
+        lsNew: "+ Cihê nû"
+      }
+    };
+    const CML = CT_MAIL_LS_ADM[lang] || CT_MAIL_LS_ADM.nb;
+    const lsRows = customLeisure.map(ls => `
+      <tr style="${ls.visible === false ? "opacity:0.55;" : ""}">
+        <td style="white-space:normal;min-width:170px;">
+          ${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-ls-chk" data-id="${ls.id}" ${ls.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}
+          <strong>${escapeHtml(ls.name || "")}</strong>${ls.address ? `<br/><small style="color:var(--ink-muted);">${escapeHtml(ls.address)}</small>` : ""}
+        </td>
+        <td>${escapeHtml(ls.cat === "beach" ? CML.lsCatBeach : (ls.cat === "kids" ? CML.lsCatKids : CML.lsCatPark))}</td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="btn btn-outline btn-sm adm-edit-ls" data-id="${ls.id}">${escapeHtml(tMain("btnEdit"))}</button>
+          <button type="button" class="btn btn-danger btn-sm adm-del-ls" data-id="${ls.id}">${escapeHtml(tMain("btnDelete"))}</button>
+        </td>
+      </tr>
+    `).join("");
     const recCfg = s.recurringDonation || { enabled: true, amounts: [100, 200, 300, 500], vippsRecurringUrl: "", vippsRecurringApiUrl: "", avtaleGiroKid: "", taxDeductibleEnabled: false };
     const pledgesList = STORE.recurringPledges || [];
     const customEncList = s.customEncyclopedia || [];
@@ -4644,6 +4813,52 @@
         </div>
       </details>
 
+      <!-- 2D-4. Department Contact Emails (General, Help, Suggestions + Bilingual Auto-Translation) -->
+      <details style="border:1.5px solid #0284c7;border-radius:12px;padding:12px;margin-bottom:14px;background:#f0f9ff;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CML.emHead)}</summary>
+        <div style="margin-top:12px;">
+          <p class="alert-box alert-info" style="font-size:0.82rem;margin-bottom:10px;">${escapeHtml(CML.emNote)}</p>
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(CML.emGen)}</label><input type="email" id="ctm-general" class="form-control" dir="ltr" value="${escapeHtml(ctEmails.general || "post@norkultursenter.no")}" /></div>
+            <div class="form-group"><label>${escapeHtml(CML.emHelp)}</label><input type="email" id="ctm-help" class="form-control" dir="ltr" value="${escapeHtml(ctEmails.help || "post@norkultursenter.no")}" /></div>
+            <div class="form-group"><label>${escapeHtml(CML.emSug)}</label><input type="email" id="ctm-suggestions" class="form-control" dir="ltr" value="${escapeHtml(ctEmails.suggestions || "post@norkultursenter.no")}" /></div>
+            <div class="form-group"><label>${escapeHtml(CML.emHook)}</label><input type="url" id="ctm-webhook" class="form-control" dir="ltr" value="${escapeHtml(ctEmails.webhookUrl || "")}" placeholder="https://..." /></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="ctm-save">${escapeHtml(CML.emSave)}</button>
+        </div>
+      </details>
+
+      <!-- 2D-5. Custom Family Leisure Places in Harstad -->
+      <details ${editLs ? "open" : ""} style="border:1.5px solid #10b981;border-radius:12px;padding:12px;margin-bottom:14px;background:#ecfdf5;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CML.lsHead)} (${customLeisure.length})</summary>
+        <div style="margin-top:12px;">
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(CML.lsName)}</label><input type="text" id="ls-name" class="form-control" value="${editLs ? escapeHtml(editLs.name || "") : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(CML.lsCat)}</label>
+              <select id="ls-cat" class="form-control">
+                <option value="park" ${!editLs || editLs.cat === "park" ? "selected" : ""}>${escapeHtml(CML.lsCatPark)}</option>
+                <option value="beach" ${editLs && editLs.cat === "beach" ? "selected" : ""}>${escapeHtml(CML.lsCatBeach)}</option>
+                <option value="kids" ${editLs && editLs.cat === "kids" ? "selected" : ""}>${escapeHtml(CML.lsCatKids)}</option>
+              </select>
+            </div>
+            <div class="form-group"><label>${escapeHtml(CML.lsAddr)}</label><input type="text" id="ls-addr" class="form-control" value="${editLs ? escapeHtml(editLs.address || "") : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(CML.lsMap)}</label><input type="url" id="ls-map" class="form-control" dir="ltr" value="${editLs ? escapeHtml(editLs.mapsUrl || "") : ""}" placeholder="https://maps.google.com/..." /></div>
+          </div>
+          <div class="form-group"><label>${escapeHtml(CML.lsNote)} (${lang.toUpperCase()})</label><textarea id="ls-note" rows="2" class="form-control">${editLs ? escapeHtml(pickLang(editLs.note, lang)) : ""}</textarea></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="btn btn-gold btn-sm" id="ls-save">${escapeHtml(CML.lsSave)}</button>
+            ${editLs ? `<button type="button" class="btn btn-outline btn-sm" id="ls-cancel">${escapeHtml(CML.lsNew)}</button>` : ""}
+          </div>
+          ${customLeisure.length ? `
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>${escapeHtml(CML.lsName)}</th><th>${escapeHtml(CML.lsCat)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+                <tbody>${lsRows}</tbody>
+              </table>
+            </div>` : ""}
+        </div>
+      </details>
+
       <!-- 2E. Janazah Committee Contacts -->
       <details style="border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;margin-bottom:16px;background:#f8fafc;">
         <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.janHead)}</summary>
@@ -5078,6 +5293,73 @@
       saveStore(); renderAdmSettings(); renderAdmDisplay();
     }));
 
+    // --- Department Contact Emails Listener ---
+    const ctmSave = document.getElementById("ctm-save");
+    if (ctmSave) ctmSave.addEventListener("click", () => {
+      STORE.settings.contactEmails = {
+        general: document.getElementById("ctm-general").value.trim() || "post@norkultursenter.no",
+        help: document.getElementById("ctm-help").value.trim() || "post@norkultursenter.no",
+        suggestions: document.getElementById("ctm-suggestions").value.trim() || "post@norkultursenter.no",
+        webhookUrl: document.getElementById("ctm-webhook").value.trim()
+      };
+      saveStore();
+      alert(tAdm("savedOk"));
+    });
+
+    // --- Custom Harstad Family Leisure Places Listeners ---
+    const lsCancel = document.getElementById("ls-cancel");
+    if (lsCancel) lsCancel.addEventListener("click", () => { editingLeisureId = null; renderAdmSettings(); });
+
+    const lsSave = document.getElementById("ls-save");
+    if (lsSave) lsSave.addEventListener("click", async () => {
+      const name = document.getElementById("ls-name").value.trim();
+      const cat = document.getElementById("ls-cat").value || "park";
+      const address = document.getElementById("ls-addr").value.trim();
+      const mapsUrl = document.getElementById("ls-map").value.trim();
+      const noteTxt = document.getElementById("ls-note").value.trim();
+      if (!name) return;
+      resetTranslateReport();
+      const trNote = await autoTranslateToAllLangs(noteTxt || name, lang);
+      const warn = formatTranslateWarning(lang);
+      const list = STORE.settings.customLeisurePlaces || [];
+      if (editingLeisureId) {
+        const idx = list.findIndex(x => x.id === editingLeisureId);
+        if (idx >= 0) {
+          list[idx] = {
+            ...list[idx],
+            name, cat, address, mapsUrl,
+            note: { ...(list[idx].note || {}), ...trNote, [lang]: noteTxt || name }
+          };
+        }
+        editingLeisureId = null;
+      } else {
+        list.unshift({
+          id: "ls_" + Date.now(),
+          visible: true,
+          name, cat, address, mapsUrl,
+          note: trNote
+        });
+      }
+      STORE.settings.customLeisurePlaces = list;
+      saveStore(); renderAdmSettings(); renderAdmDisplay();
+      if (warn) alert(warn);
+    });
+
+    box.querySelectorAll(".adm-edit-ls").forEach(b => b.addEventListener("click", () => {
+      editingLeisureId = b.dataset.id; renderAdmSettings();
+    }));
+    box.querySelectorAll(".adm-vis-ls-chk").forEach(chk => chk.addEventListener("change", () => {
+      if (!isSuperAdmin()) return;
+      const it = (STORE.settings.customLeisurePlaces || []).find(x => x.id === chk.dataset.id);
+      if (it) { it.visible = chk.checked; saveStore(); renderAdmSettings(); renderAdmDisplay(); }
+    }));
+    box.querySelectorAll(".adm-del-ls").forEach(b => b.addEventListener("click", () => {
+      if (!confirm(tAdm("confirmDel"))) return;
+      if (editingLeisureId === b.dataset.id) editingLeisureId = null;
+      STORE.settings.customLeisurePlaces = (STORE.settings.customLeisurePlaces || []).filter(x => x.id !== b.dataset.id);
+      saveStore(); renderAdmSettings(); renderAdmDisplay();
+    }));
+
     // --- Janazah Committee Contacts Listener ---
     const jzSave = document.getElementById("jz-save");
     if (jzSave) jzSave.addEventListener("click", async () => {
@@ -5494,7 +5776,7 @@
         builtinDhikr: "✨ Vis de 30 innebygde påminnelsene",
         campGlobal: "🎯 Vis donasjonskampanjer i «Støtt oss»",
         hgTabsSub: "Faner i Harstad-guiden:",
-        hgTabServ: "🏛️ Offentlige tjenester", hgTabKids: "🎿 Barn & BUA", hgTabHalal: "🥩 Halal & matbutikker", hgTabTrans: "🚌 Transport & vinter",
+        hgTabServ: "🏛️ Offentlige tjenester", hgTabKids: "🎿 Barn & BUA", hgTabLeisure: "🏖️ Familie, parker & strender", hgTabHalal: "🥩 Halal & matbutikker", hgTabTrans: "🚌 Transport & vinter",
         photosSub: "Bildealbum:", videosSub: "Videogalleri:", boardSub: "Styremedlemmer:",
         sv: { membership: "Medlemskap (BankID)", donate: "Støtt oss (Vipps)", bylaws: "Vedtekter", mosque: "Vår moské", gallery: "Galleri", quranReader: "Den hellige Koranen", quranSchool: "Koranskolen", board: "Styret", about: "Om senteret", encyclopedia: "Islamsk leksikon", deals: "Tilbud i Harstad", harstadGuide: "Guide til Harstad & Halal", janazah: "Gravferd & Janazah", zakat: "Zakat- & Fitr-kalkulator", contact: "Kontakt & Hjelp" },
         resetConfirm: "Vil du vise alle seksjoner, elementer, bønnetider og helligdager igjen?"
@@ -5527,7 +5809,7 @@
         builtinDhikr: "✨ Show 30 Built-in Reminders",
         campGlobal: "🎯 Show Fundraising Campaigns in Donate Modal",
         hgTabsSub: "Harstad Guide Tabs:",
-        hgTabServ: "🏛️ Public Services", hgTabKids: "🎿 Kids & BUA", hgTabHalal: "🥩 Halal & Groceries", hgTabTrans: "🚌 Transport & Winter",
+        hgTabServ: "🏛️ Public Services", hgTabKids: "🎿 Kids & BUA", hgTabLeisure: "🏖️ Family Parks & Beaches", hgTabHalal: "🥩 Halal & Groceries", hgTabTrans: "🚌 Transport & Winter",
         photosSub: "Photo Album:", videosSub: "Video Gallery:", boardSub: "Board Members:",
         sv: { membership: "Membership (BankID)", donate: "Donate (Vipps)", bylaws: "Bylaws", mosque: "Our Mosque", gallery: "Gallery", quranReader: "The Holy Quran", quranSchool: "Quran School", board: "Board", about: "About Center", encyclopedia: "Islamic Encyclopedia", deals: "Harstad Deals", harstadGuide: "Harstad & Halal Guide", janazah: "Janazah & Burial", zakat: "Zakat & Fitr Calculator", contact: "Contact & Help" },
         resetConfirm: "Restore visibility for all sections, posts, prayers, and holidays?"
@@ -5560,7 +5842,7 @@
         builtinDhikr: "✨ عرض الأذكار والتذكيرات الـ 30 الجاهزة",
         campGlobal: "🎯 عرض حملات التبرع بشريط التقدّم في نافذة التبرع",
         hgTabsSub: "تبويبات دليل هارستاد:",
-        hgTabServ: "🏛️ الخدمات الأساسية", hgTabKids: "🎿 الأطفال و BUA", hgTabHalal: "🥩 المحلات الحلال", hgTabTrans: "🚌 المواصلات والشتاء",
+        hgTabServ: "🏛️ الخدمات الأساسية", hgTabKids: "🎿 الأطفال و BUA", hgTabLeisure: "🏖️ ترفيه الأسرة والحدائق والشواطئ", hgTabHalal: "🥩 المحلات الحلال", hgTabTrans: "🚌 المواصلات والشتاء",
         photosSub: "ألبوم الصور:", videosSub: "معرض الفيديو:", boardSub: "أعضاء مجلس الإدارة:",
         sv: { membership: "العضوية (BankID)", donate: "ادعمنا (Vipps)", bylaws: "النظام الأساسي", mosque: "مسجدنا والقبلة", gallery: "المعرض", quranReader: "القرآن الكريم", quranSchool: "مدرسة القرآن", board: "مجلس الإدارة", about: "عن المركز", encyclopedia: "الموسوعة الإسلامية", deals: "عروض وتخفيضات هارستاد", harstadGuide: "دليل هارستاد والحلال", janazah: "دليل الجنائز والدفن", zakat: "حاسبة الزكاة والفطر", contact: "اتصل بنا وطلب المساعدة" },
         resetConfirm: "هل تريد إعادة إظهار جميع الأقسام والعناصر ومواقيت الصلاة والعطل على الموقع؟"
@@ -5583,7 +5865,7 @@
         holCatNo: "🇳🇴 تمام سرکاری تعطیلات", holCatSch: "🏫 تمام اسکول تعطیلات", holCatIsl: "🌙 تمام اسلامی عیدیں",
         holItemsSub: "انفرادی تعطیلات:", builtinDhikr: "✨ 30 پہلے سے موجود اذکار دکھائیں",
         campGlobal: "🎯 عطیات مہمات دکھائیں", hgTabsSub: "ہارسٹاڈ گائیڈ ٹیبز:",
-        hgTabServ: "🏛️ خدمات", hgTabKids: "🎿 بچے اور BUA", hgTabHalal: "🥩 حلال", hgTabTrans: "🚌 ٹرانسپورٹ",
+        hgTabServ: "🏛️ خدمات", hgTabKids: "🎿 بچے اور BUA", hgTabLeisure: "🏖️ خاندانی تفریح اور پارکس", hgTabHalal: "🥩 حلال", hgTabTrans: "🚌 ٹرانسپورٹ",
         photosSub: "تصاویر:", videosSub: "ویڈیوز:", boardSub: "بورڈ ارکان:",
         sv: { membership: "رکنیت", donate: "عطیات", bylaws: "آئین", mosque: "مسجد", gallery: "گیلری", quranReader: "قرآنِ کریم", quranSchool: "قرآن اسکول", board: "بورڈ", about: "مرکز", encyclopedia: "اسلامی انسائیکلوپیڈیا", deals: "ہارسٹاڈ آفرز", harstadGuide: "ہارسٹاڈ گائیڈ", janazah: "جنازہ گائیڈ", zakat: "زکوٰۃ کیلکولیٹر", contact: "رابطہ" },
         resetConfirm: "کیا آپ تمام سیکشنز اور آئٹمز کو دوبارہ ظاہر کرنا چاہتے ہیں؟"
@@ -5606,7 +5888,7 @@
         holCatNo: "🇳🇴 Fasaxyada Norway", holCatSch: "🏫 Jadwalka Dugsiga", holCatIsl: "🌙 Ciidaha Islaamka",
         holItemsSub: "Maalmaha gaarka ah:", builtinDhikr: "✨ Muuji 30-ka xusuusin",
         campGlobal: "🎯 Muuji Ololayaasha Tabaruca", hgTabsSub: "Qaybaha Hagaha Harstad:",
-        hgTabServ: "🏛️ Adeegyada", hgTabKids: "🎿 Carruurta & BUA", hgTabHalal: "🥩 Xalaal", hgTabTrans: "🚌 Gaadiidka",
+        hgTabServ: "🏛️ Adeegyada", hgTabKids: "🎿 Carruurta & BUA", hgTabLeisure: "🏖️ Madadaalada Qoyska", hgTabHalal: "🥩 Xalaal", hgTabTrans: "🚌 Gaadiidka",
         photosSub: "Sawirro:", videosSub: "Muuqaallo:", boardSub: "Guddiga:",
         sv: { membership: "Xubinnimo", donate: "Tabaruc", bylaws: "Xeerar", mosque: "Masjidka", gallery: "Sawirro", quranReader: "Quraanka", quranSchool: "Dugsiga Quraanka", board: "Guddiga", about: "Xarunta", encyclopedia: "Qaamuuska Islaamka", deals: "Qiimo-dhimis", harstadGuide: "Hagaha Harstad", janazah: "Janaasada", zakat: "Zakada", contact: "Xiriir" },
         resetConfirm: "Ma rabtaa inaad dib u muujiso dhammaan qaybaha bogga?"
@@ -5629,7 +5911,7 @@
         holCatNo: "🇳🇴 Norveç Resmi Tatilleri", holCatSch: "🏫 Okul Takvimi", holCatIsl: "🌙 Dini Bayramlar",
         holItemsSub: "Tekil Tatil ve Özel Günler:", builtinDhikr: "✨ 30 Hazır Hatırlatmayı Göster",
         campGlobal: "🎯 Bağış Kampanyalarını Göster", hgTabsSub: "Harstad Rehberi Sekmeleri:",
-        hgTabServ: "🏛️ Kamu Hizmetleri", hgTabKids: "🎿 Çocuklar & BUA", hgTabHalal: "🥩 Helal", hgTabTrans: "🚌 Ulaşım & Kış",
+        hgTabServ: "🏛️ Kamu Hizmetleri", hgTabKids: "🎿 Çocuklar & BUA", hgTabLeisure: "🏖️ Aile Parkları & Plajlar", hgTabHalal: "🥩 Helal", hgTabTrans: "🚌 Ulaşım & Kış",
         photosSub: "Fotoğraflar:", videosSub: "Videolar:", boardSub: "Yönetim Kurulu:",
         sv: { membership: "Üyelik", donate: "Bağış", bylaws: "Tüzük", mosque: "Camimiz", gallery: "Galeri", quranReader: "Kur'an-ı Kerim", quranSchool: "Kur'an Okulu", board: "Yönetim", about: "Hakkımızda", encyclopedia: "İslam Ansiklopedisi", deals: "Harstad Fırsatları", harstadGuide: "Harstad & Helal", janazah: "Cenaze Rehberi", zakat: "Zekât & Fitre", contact: "İletişim" },
         resetConfirm: "Tüm bölüm, haber, namaz vakti ve tatilleri tekrar görünür yapmak istiyor musunuz?"
@@ -5652,7 +5934,7 @@
         holCatNo: "🇳🇴 Betlaneyên Norwêcê", holCatSch: "🏫 Salnameya Dibistanê", holCatIsl: "🌙 Cejnên Îslamî",
         holItemsSub: "Rojên Taybet:", builtinDhikr: "✨ 30 Bîranînên Amade Nîşan Bide",
         campGlobal: "🎯 Kampanyayên Bexşê Nîşan Bide", hgTabsSub: "Beşên Rêbera Harstad:",
-        hgTabServ: "🏛️ Xizmet", hgTabKids: "🎿 Zarok & BUA", hgTabHalal: "🥩 Helal", hgTabTrans: "🚌 Veguhastin",
+        hgTabServ: "🏛️ Xizmet", hgTabKids: "🎿 Zarok & BUA", hgTabLeisure: "🏖️ Şahiyên Malbatê & Park", hgTabHalal: "🥩 Helal", hgTabTrans: "🚌 Veguhastin",
         photosSub: "Wêne:", videosSub: "Vîdyo:", boardSub: "Desteya Rêveber:",
         sv: { membership: "Endamtî", donate: "Bexş", bylaws: "Rêzikname", mosque: "Mizgeft", gallery: "Galerî", quranReader: "Qur'an", quranSchool: "Dibistana Quranê", board: "Deste", about: "Navend", encyclopedia: "Ansîklopediya Îslamî", deals: "Daxistinên Harstad", harstadGuide: "Rêbera Harstad", janazah: "Cenaze", zakat: "Zekat & Fitr", contact: "Têkilî" },
         resetConfirm: "Tu dixwazî hemû beş û hêmanên malperê dîsa nîşan bidî?"
@@ -5719,7 +6001,7 @@
     const hiddenWkSet = new Set(Array.isArray(vis.hiddenWeeklyStores) ? vis.hiddenWeeklyStores : []);
     const allWkStores = (typeof window.NKS_GET_WEEKLY_DEAL_STORES === "function") ? window.NKS_GET_WEEKLY_DEAL_STORES() : [];
     const allHalal = (STORE.settings && STORE.settings.halalPlaces) || [];
-    const hgTabDefs = [["services", L.hgTabServ], ["kids", L.hgTabKids], ["halal", L.hgTabHalal], ["transport", L.hgTabTrans]];
+    const hgTabDefs = [["services", L.hgTabServ], ["kids", L.hgTabKids], ["leisure", L.hgTabLeisure], ["halal", L.hgTabHalal], ["transport", L.hgTabTrans]];
     const toolsOn = allCamp.filter(c => c.active !== false).length + allWkStores.filter(w => !hiddenWkSet.has(w.id)).length + allDeals.filter(d => d.visible !== false && d.active !== false).length + allHalal.filter(h => h.visible !== false).length + hgTabDefs.filter(([k]) => vis.harstadTabs[k] !== false).length;
     const toolsTotal = allCamp.length + allWkStores.length + allDeals.length + allHalal.length + hgTabDefs.length;
 
