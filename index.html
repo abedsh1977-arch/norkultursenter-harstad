@@ -12,2724 +12,20 @@
   <meta property="og:url" content="https://norkultursenter.no/" />
   <meta property="og:title" content="Nor Kultursenter Harstad" />
   <meta property="og:description" content="Bønnetider for Harstad, Koranskolen, nyheter, offentlige helligdager og aktiviteter ved Nor Kultursenter Harstad (Strandgata 19)." />
-  <meta property="og:image" content="https://norkultursenter.no/images/logo-main.png?v=10.72" />
+  <meta property="og:image" content="https://norkultursenter.no/images/logo-main.png?v=10.73" />
   <script>
     (function(){try{var l=localStorage.getItem("nks_lang");if(l&&/^(nb|en|ar|ur|fa|ps|so|tr|ku)$/.test(l)){document.documentElement.lang=l;document.documentElement.dir=(l==="ar"||l==="ur"||l==="fa"||l==="ps")?"rtl":"ltr";}}catch(e){}})();
   </script>
-  <link rel="icon" type="image/png" href="images/logo-main.png?v=10.72" />
+  <link rel="icon" type="image/png" href="images/logo-main.png?v=10.73" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.72" />
+  <link rel="canonical" href="https://norkultursenter.no/" />
+  <link rel="manifest" href="manifest.json?v=10.73" />
+  <link rel="apple-touch-icon" href="images/logo-main.png?v=10.73" />
+  <link rel="stylesheet" href="css/styles.css?v=10.73" />
+  <link rel="stylesheet" href="css/nks-overrides.css?v=10.73" />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
-  <style id="nks-quran-reader-styles">
-    .qr-toolbar {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      padding: 10px 12px; margin-bottom: 14px;
-      background: linear-gradient(135deg, #f8f4ea 0%, #eef4fa 100%);
-      border: 1px solid #d9c89e; border-radius: 12px;
-    }
-    .qr-toolbar select, .qr-toolbar input[type="number"] {
-      padding: 6px 10px; border-radius: 8px; border: 1px solid #c5b68f;
-      background: #fff; font-size: 0.88rem; color: #0b2239; font-weight: 700;
-    }
-    .qr-toolbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .qr-spacer { flex: 1; min-width: 8px; }
-    .qr-book-stage {
-      perspective: 1600px;
-      background: linear-gradient(180deg, #e9e0cb 0%, #dfd3b8 100%);
-      border-radius: 16px; padding: 14px;
-      box-shadow: inset 0 2px 10px rgba(61, 43, 14, 0.14);
-      user-select: text;
-    }
-    .qr-book-spread {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
-      direction: rtl;
-      background: #fdf8ec;
-      border-radius: 12px;
-      border: 2px solid #b89242;
-      box-shadow: 0 10px 28px rgba(11, 34, 57, 0.18);
-      overflow: hidden;
-      transition: transform 0.28s ease, opacity 0.24s ease;
-    }
-    .qr-book-spread.single-page { grid-template-columns: 1fr; }
-    .qr-book-spread.qr-flip-next { animation: qrFlipNext 0.34s ease; }
-    .qr-book-spread.qr-flip-prev { animation: qrFlipPrev 0.34s ease; }
-    @keyframes qrFlipNext {
-      0% { opacity: 0.35; transform: rotateY(-10deg) scale(0.985); }
-      100% { opacity: 1; transform: rotateY(0deg) scale(1); }
-    }
-    @keyframes qrFlipPrev {
-      0% { opacity: 0.35; transform: rotateY(10deg) scale(0.985); }
-      100% { opacity: 1; transform: rotateY(0deg) scale(1); }
-    }
-    .qr-mushaf-page {
-      position: relative;
-      padding: 18px 20px 22px;
-      background: radial-gradient(circle at center, #fffdf7 0%, #faf2df 100%);
-      min-height: 460px;
-      display: flex; flex-direction: column;
-    }
-    .qr-book-spread:not(.single-page) .qr-mushaf-page:first-child {
-      border-left: 1px solid #d4be8a;
-      box-shadow: inset 14px 0 22px -14px rgba(74, 53, 17, 0.26);
-    }
-    .qr-book-spread:not(.single-page) .qr-mushaf-page:last-child {
-      box-shadow: inset -14px 0 22px -14px rgba(74, 53, 17, 0.26);
-    }
-    .qr-page-frame {
-      flex: 1;
-      border: 2px double #c59b43;
-      border-radius: 10px;
-      padding: 14px 16px;
-      background: rgba(255, 253, 247, 0.82);
-    }
-    .qr-page-meta {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.78rem; font-weight: 800; color: #7a5b1e;
-      border-bottom: 1px solid #e4d4ad; padding-bottom: 6px; margin-bottom: 12px;
-    }
-    .qr-surah-banner {
-      text-align: center;
-      margin: 10px 0 10px;
-      padding: 7px 14px;
-      border-radius: 99px;
-      background: linear-gradient(90deg, #0b2239 0%, #164066 50%, #0b2239 100%);
-      color: #f4d68c;
-      border: 1.5px solid #c99738;
-      font-family: "Amiri", "Cairo", serif;
-      font-size: 1.08rem; font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-    .qr-bismillah {
-      text-align: center;
-      font-family: "Amiri Quran", "Amiri", serif;
-      font-size: 1.35rem; color: #0b2239;
-      margin: 4px 0 10px;
-    }
-    .qr-arabic-flow {
-      font-family: "Amiri Quran", "Amiri", serif;
-      color: #161c24;
-      text-align: justify;
-      text-align-last: center;
-      line-height: 2.35;
-      direction: rtl;
-    }
-    .qr-ayah-num {
-      display: inline-block;
-      font-family: "Amiri", "Cairo", sans-serif;
-      font-size: 0.76em;
-      color: #9e711b;
-      margin: 0 3px;
-      font-weight: 700;
-    }
-    .qr-trans-list {
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .qr-trans-row {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #fffefb;
-      border: 1px solid #e8dcc0;
-    }
-    .qr-trans-ar {
-      font-family: "Amiri Quran", "Amiri", serif;
-      color: #0b2239;
-      direction: rtl; text-align: right;
-      line-height: 2.2; margin-bottom: 6px;
-    }
-    .qr-trans-txt {
-      font-size: 0.94rem; line-height: 1.65; color: #2b3a4a;
-      border-top: 1px dashed #e5d8ba; padding-top: 6px;
-    }
-    .qr-page-foot {
-      text-align: center; margin-top: 10px;
-      font-size: 0.82rem; font-weight: 800; color: #7a5b1e;
-    }
-    .qr-nav-bar {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      margin-top: 12px; flex-wrap: wrap;
-    }
-    .qr-audio-bar {
-      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-      margin-top: 10px; padding: 8px 12px; border-radius: 10px;
-      background: #f1f6fb; border: 1px solid #d4e0ec;
-    }
-    .qr-audio-bar audio { flex: 1; min-width: 200px; height: 34px; }
-    @media (max-width: 860px) {
-      .qr-book-spread { grid-template-columns: 1fr !important; }
-      .qr-book-stage { padding: 8px; }
-      .qr-mushaf-page { padding: 10px; min-height: 360px; }
-      .qr-page-frame { padding: 10px 11px; }
-    }
-  </style>
-  <style id="nks-news-typography-styles">
-    /* Preserve original photo colors across Hero Carousel; gentle gradient ONLY over the bottom ~1/3 behind text */
-    #hero-carousel .carousel-slide::before,
-    #hero-carousel .carousel-slide::after {
-      display: none !important;
-      background: none !important;
-    }
-    #hero-carousel .carousel-slide img {
-      filter: none !important;
-      opacity: 1 !important;
-    }
-    #hero-carousel .carousel-overlay {
-      top: auto !important;
-      bottom: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      height: auto !important;
-      min-height: 0 !important;
-      max-height: 36% !important;
-      padding: 26px 16px 10px !important;
-      background: linear-gradient(
-        to top,
-        rgba(7, 22, 38, 0.78) 0%,
-        rgba(7, 22, 38, 0.42) 52%,
-        rgba(7, 22, 38, 0) 100%
-      ) !important;
-    }
-    #hero-carousel .carousel-cat-pill {
-      font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif !important;
-      font-size: 0.7rem !important;
-      font-weight: 600 !important;
-      padding: 2px 9px !important;
-      margin-bottom: 3px !important;
-    }
-    #hero-carousel .carousel-title {
-      font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif !important;
-      font-size: clamp(0.92rem, 1.3vw, 1.12rem) !important;
-      font-weight: 600 !important;
-      line-height: 1.42 !important;
-      letter-spacing: 0 !important;
-      margin: 3px 0 6px !important;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55) !important;
-    }
-    #hero-carousel .carousel-controls {
-      gap: 8px !important;
-      margin-top: 2px !important;
-    }
-    #hero-carousel .carousel-btn-read {
-      font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif !important;
-      font-size: 0.78rem !important;
-      font-weight: 600 !important;
-      padding: 4px 12px !important;
-    }
-    .news-card-title {
-      font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif !important;
-      font-size: 0.96rem !important;
-      font-weight: 700 !important;
-      line-height: 1.48 !important;
-    }
-    #article-modal-title {
-      font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif !important;
-      font-weight: 700 !important;
-      line-height: 1.4 !important;
-    }
-    @media (max-width: 768px) {
-      #hero-carousel .carousel-overlay {
-        padding: 16px 12px 9px !important;
-      }
-      #hero-carousel .carousel-title {
-        font-size: 0.86rem !important;
-        line-height: 1.38 !important;
-      }
-      #hero-carousel .carousel-btn-read {
-        font-size: 0.74rem !important;
-        padding: 3px 10px !important;
-      }
-    }
-  </style>
-  <style id="nks-brand-spacing-styles">
-    /* Consistent, optically equal spacing between Brand Name & Address across all 7 languages */
-    .site-header .brand-link {
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 12px !important;
-    }
-    .site-header .brand-text {
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: center !important;
-      gap: 7px !important;
-    }
-    .site-header .brand-name {
-      display: block !important;
-      line-height: 1.24 !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-    .site-header .brand-sub {
-      display: block !important;
-      line-height: 1.26 !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-    html[dir="rtl"] .site-header .brand-text,
-    html[lang="ar"] .site-header .brand-text,
-    html[lang="ur"] .site-header .brand-text,
-    html[lang="fa"] .site-header .brand-text,
-    html[lang="ps"] .site-header .brand-text {
-      gap: 8px !important;
-    }
-    html[dir="rtl"] .site-header .brand-name,
-    html[lang="ar"] .site-header .brand-name,
-    html[lang="ur"] .site-header .brand-name,
-    html[lang="fa"] .site-header .brand-name,
-    html[lang="ps"] .site-header .brand-name {
-      line-height: 1.32 !important;
-      padding-bottom: 1px !important;
-    }
-    @media (max-width: 768px) {
-      .site-header .brand-link {
-        gap: 10px !important;
-      }
-      .site-header .brand-text {
-        gap: 5px !important;
-      }
-      html[dir="rtl"] .site-header .brand-text,
-      html[lang="ar"] .site-header .brand-text,
-      html[lang="ur"] .site-header .brand-text,
-    html[lang="fa"] .site-header .brand-text,
-    html[lang="ps"] .site-header .brand-text {
-        gap: 7px !important;
-      }
-    }
-  </style>
-  <style id="nks-pillars-layout-styles">
-    /* Community Pillar Cards: Larger, crystal-clear icon placed on the opposite side of the text (Right in LTR, Left in RTL) */
-    #home-pillars-grid .pillar-card {
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: space-between !important;
-    }
-    #home-pillars-grid .pillar-main-row {
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: flex-start !important;
-      justify-content: space-between !important;
-      gap: 16px !important;
-      width: 100% !important;
-    }
-    #home-pillars-grid .pillar-text-col {
-      flex: 1 1 auto !important;
-      min-width: 0 !important;
-      text-align: start !important;
-    }
-    #home-pillars-grid .pillar-text-col h3 {
-      margin: 0 0 8px !important;
-      line-height: 1.38 !important;
-    }
-    #home-pillars-grid .pillar-text-col p {
-      margin: 0 !important;
-      line-height: 1.65 !important;
-    }
-    #home-pillars-grid .pillar-icon-badge {
-      flex: 0 0 auto !important;
-      width: 88px !important;
-      height: 88px !important;
-      min-width: 88px !important;
-      padding: 6px !important;
-      margin: 0 !important;
-      border-radius: 16px !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      background: linear-gradient(145deg, #f3f7fc 0%, #e7eff8 100%) !important;
-      border: 1px solid rgba(11, 34, 57, 0.08) !important;
-      box-shadow: 0 4px 12px rgba(11, 34, 57, 0.06) !important;
-    }
-    #home-pillars-grid .pillar-card.gold-top .pillar-icon-badge {
-      background: linear-gradient(145deg, #fdf8ec 0%, #f5e8c8 100%) !important;
-      border-color: rgba(201, 151, 56, 0.28) !important;
-    }
-    #home-pillars-grid .pillar-icon-badge img {
-      width: 74px !important;
-      height: 74px !important;
-      max-width: 100% !important;
-      max-height: 100% !important;
-      object-fit: contain !important;
-      display: block !important;
-    }
-    #home-pillars-grid .pillar-footer-row {
-      margin-top: 16px !important;
-      display: flex !important;
-      justify-content: flex-start !important;
-    }
-    @media (max-width: 480px) {
-      #home-pillars-grid .pillar-main-row {
-        gap: 12px !important;
-      }
-      #home-pillars-grid .pillar-icon-badge {
-        width: 72px !important;
-        height: 72px !important;
-        min-width: 72px !important;
-        padding: 5px !important;
-      }
-      #home-pillars-grid .pillar-icon-badge img {
-        width: 60px !important;
-        height: 60px !important;
-      }
-    }
-  </style>
-  <style id="nks-ticker-important-styles">
-    /* Urgent / Important Ticker Item: Regular weight red text with asymmetric indicator-style blink (longer visible, shorter pause) */
-    #news-ticker-track .ticker-item-important {
-      color: #d61c1c !important;
-      font-weight: 400 !important;
-      text-shadow: none !important;
-      animation: nksTickerImportantBlink 1.65s linear infinite !important;
-      will-change: opacity;
-    }
-    .ticker-bar:hover #news-ticker-track .ticker-item-important {
-      animation-play-state: paused !important;
-      opacity: 1 !important;
-    }
-    @keyframes nksTickerImportantBlink {
-      0%, 70% { opacity: 1; }
-      75%, 94% { opacity: 0.04; }
-      100% { opacity: 1; }
-    }
-  </style>
-  <style id="nks-holidays-styles">
-    /* Compact Translucent Holiday Indicator + Subtle "Public Holidays" Button inside Prayer Card */
-    .prayer-holiday-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px 8px;
-      margin: 0 0 10px;
-      padding: 6px 9px;
-      border-radius: 10px;
-      background: rgba(253, 249, 239, 0.08);
-      border: 1px solid rgba(227, 207, 157, 0.24);
-      color: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(4px);
-    }
-    .prayer-holiday-bar.is-today-no {
-      background: rgba(220, 38, 38, 0.16);
-      border-color: rgba(252, 165, 165, 0.42);
-    }
-    .prayer-holiday-bar.is-today-eid {
-      background: linear-gradient(135deg, rgba(201, 151, 56, 0.18) 0%, rgba(16, 185, 129, 0.18) 100%);
-      border-color: rgba(201, 151, 56, 0.48);
-    }
-    .prayer-holiday-status {
-      flex: 1 1 155px;
-      min-width: 0;
-      font-size: 0.74rem;
-      line-height: 1.4;
-      color: rgba(255, 255, 255, 0.9);
-    }
-    .prayer-holiday-today-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-weight: 800;
-      font-size: 0.76rem;
-      color: #fecaca;
-    }
-    .prayer-holiday-bar.is-today-eid .prayer-holiday-today-badge {
-      color: #a7f3d0;
-    }
-    .prayer-holiday-next-hint {
-      font-size: 0.73rem;
-      color: rgba(226, 236, 248, 0.88);
-      font-weight: 600;
-    }
-    .prayer-holiday-next-hint strong {
-      color: #ffffff;
-      font-weight: 800;
-    }
-    .btn-holidays-mini {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
-      border-radius: 99px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      line-height: 1.35;
-      cursor: pointer;
-      white-space: nowrap;
-      background: rgba(11, 34, 57, 0.44);
-      color: #f6dc9b;
-      border: 1px solid rgba(201, 151, 56, 0.45);
-      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
-    }
-    .btn-holidays-mini:hover {
-      background: rgba(201, 151, 56, 0.22);
-      border-color: rgba(246, 220, 155, 0.75);
-      transform: translateY(-1px);
-    }
-    /* Subtle inline FX source attribution inside currency pill */
-    #currency-rates-pill {
-      flex-wrap: wrap;
-      justify-content: center;
-      row-gap: 2px;
-    }
-    #currency-rates-pill .fx-source-sep {
-      opacity: 0.35;
-      margin: 0 3px;
-      font-weight: 400;
-    }
-    #currency-rates-pill .fx-source-inline {
-      font-size: 0.67rem;
-      font-weight: 500;
-      color: #64748b;
-      opacity: 0.92;
-      white-space: nowrap;
-    }
-    /* Holidays Agenda Modal Helpers */
-    .hol-badge-no {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-size: 0.73rem;
-      font-weight: 800;
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-      white-space: nowrap;
-    }
-    .hol-badge-eid {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-size: 0.73rem;
-      font-weight: 800;
-      background: #dcfce7;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
-      white-space: nowrap;
-    }
-    .hol-badge-isl {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-size: 0.73rem;
-      font-weight: 800;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fde68a;
-      white-space: nowrap;
-    }
-    .hol-badge-sch {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-size: 0.73rem;
-      font-weight: 800;
-      background: #e0f2fe;
-      color: #075985;
-      border: 1px solid #bae6fd;
-      white-space: nowrap;
-    }
-    .prayer-holiday-bar.is-today-sch {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: rgba(125, 211, 252, 0.45);
-    }
-    .prayer-holiday-bar.is-today-sch .prayer-holiday-today-badge {
-      color: #bae6fd;
-    }
-    .hol-row-past { opacity: 0.62; }
-    .hol-row-today { background: #dcfce7 !important; font-weight: 800; }
-    .hol-row-next { background: #fef9e7 !important; }
-    .hol-year-divider td {
-      background: linear-gradient(90deg, #0b2239 0%, #163a5f 100%) !important;
-      color: #f6dc9b !important;
-      font-weight: 800 !important;
-      font-size: 0.88rem !important;
-      letter-spacing: 0.3px;
-      padding: 7px 12px !important;
-      border-top: 2px solid #c99738 !important;
-      border-bottom: 1px solid #c99738 !important;
-    }
-    .filter-pill.hol-toggle-upcoming {
-      border-style: dashed;
-      border-color: #c99738;
-    }
-    .filter-pill.hol-toggle-upcoming.active {
-      border-style: solid;
-    }
-    .mp-hol-tag {
-      display: inline-block;
-      margin-inline-start: 4px;
-      padding: 1px 5px;
-      border-radius: 6px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      background: #fee2e2;
-      color: #991b1b;
-      vertical-align: middle;
-    }
-    .mp-hol-tag.is-isl {
-      background: #dcfce7;
-      color: #065f46;
-    }
-    .mp-hol-tag.is-sch {
-      background: #e0f2fe;
-      color: #075985;
-    }
-    @media print {
-      .mp-hol-tag {
-        font-size: 7.5pt !important;
-        padding: 1px 5px !important;
-        white-space: nowrap !important;
-        border: 0.5pt solid #86efac !important;
-      }
-    }
-  </style>
-  <style id="nks-community-tools-styles">
-    /* Harstad Life Guide, Janazah Guide, Zakat Calculator & Donation Campaign Progress Bars */
-    .hg-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 12px;
-      margin-top: 10px;
-    }
-    .hg-card {
-      background: #ffffff;
-      border: 1px solid var(--border, #dce4ee);
-      border-radius: 12px;
-      padding: 13px 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      box-shadow: 0 2px 8px rgba(11, 34, 57, 0.04);
-    }
-    .hg-card-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .hg-card h4 {
-      margin: 0;
-      font-size: 0.96rem;
-      color: var(--andalus-deep, #0b2239);
-      line-height: 1.38;
-    }
-    .hg-badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      background: #eef4fb;
-      color: #0b2239;
-      border: 1px solid #cbd7e6;
-      white-space: nowrap;
-    }
-    .hg-badge.is-gold {
-      background: #fef3c7;
-      color: #92400e;
-      border-color: #fde68a;
-    }
-    .hg-badge.is-green {
-      background: #dcfce7;
-      color: #065f46;
-      border-color: #a7f3d0;
-    }
-    .hg-card p {
-      margin: 0;
-      font-size: 0.85rem;
-      color: var(--ink-muted, #475569);
-      line-height: 1.6;
-    }
-    .hg-emergency-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .hg-em-box {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-radius: 10px;
-      padding: 8px 10px;
-      text-align: center;
-    }
-    .hg-em-num {
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: #b91c1c;
-      direction: ltr;
-      unicode-bidi: isolate;
-      display: block;
-    }
-    .hg-em-lbl {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #7f1d1d;
-    }
-    /* Janazah Steps */
-    .jz-contact-box {
-      background: linear-gradient(135deg, #0b2239 0%, #163a5f 100%);
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      border: 1.5px solid #c99738;
-    }
-    .jz-contact-box h4 {
-      margin: 0 0 6px;
-      color: #f6dc9b;
-      font-size: 1rem;
-    }
-    .jz-contact-box a {
-      color: #fde68a;
-      font-weight: 800;
-      text-decoration: underline;
-    }
-    .jz-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .jz-step {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      background: #f8fbff;
-      border: 1px solid #d5e1ee;
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .jz-num {
-      flex: 0 0 30px;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: #0b2239;
-      color: #f6dc9b;
-      border: 1.5px solid #c99738;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 0.88rem;
-    }
-    .jz-step h5 {
-      margin: 0 0 4px;
-      font-size: 0.94rem;
-      color: #0b2239;
-    }
-    .jz-step p {
-      margin: 0;
-      font-size: 0.86rem;
-      line-height: 1.65;
-      color: #334155;
-    }
-    /* Zakat Calculator */
-    .zk-nisab-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: #fdf9ef;
-      border: 1.5px solid #e3cf9d;
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      font-size: 0.86rem;
-    }
-    .zk-result-box {
-      background: linear-gradient(135deg, #0b2239 0%, #15385c 100%);
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 14px;
-      border: 1.5px solid #c99738;
-    }
-    .zk-result-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .zk-stat {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-    .zk-stat-lbl {
-      font-size: 0.76rem;
-      color: rgba(255, 255, 255, 0.8);
-      display: block;
-      margin-bottom: 3px;
-    }
-    .zk-stat-val {
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: #f6dc9b;
-      direction: ltr;
-      unicode-bidi: isolate;
-      display: inline-block;
-    }
-    .zk-fitr-stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .zk-fitr-stepper button {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1.5px solid var(--andalus-deep, #0b2239);
-      background: #fff;
-      font-size: 1.1rem;
-      font-weight: 900;
-      cursor: pointer;
-      color: #0b2239;
-    }
-    /* Donation Campaigns Progress Bars */
-    .don-campaigns-wrap {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .don-camp-card {
-      background: #fdfaf3;
-      border: 1.5px solid #e3cf9d;
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .don-camp-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .don-camp-title {
-      margin: 0;
-      font-size: 0.94rem;
-      font-weight: 800;
-      color: #0b2239;
-      line-height: 1.38;
-    }
-    .don-pct-pill {
-      padding: 2px 8px;
-      border-radius: 99px;
-      background: #0b2239;
-      color: #f6dc9b;
-      font-size: 0.74rem;
-      font-weight: 800;
-      white-space: nowrap;
-      direction: ltr;
-    }
-    .don-camp-desc {
-      margin: 0;
-      font-size: 0.82rem;
-      color: #475569;
-      line-height: 1.5;
-    }
-    .don-prog-track {
-      width: 100%;
-      height: 10px;
-      border-radius: 99px;
-      background: #e2e8f0;
-      overflow: hidden;
-    }
-    .don-prog-fill {
-      height: 100%;
-      border-radius: 99px;
-      background: linear-gradient(90deg, #0b2239 0%, #c99738 100%);
-      transition: width 0.35s ease;
-    }
-    .don-camp-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #0b2239;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-  </style>
-  <style id="nks-display-control-styles">
-    /* Balanced 10-icon Quick Access Grid (5x2 on desktop, adaptive when items are hidden) */
-    #section-quick-icons .quick-icons-grid {
-      display: grid !important;
-      grid-template-columns: repeat(var(--qi-cols, 5), minmax(0, 1fr)) !important;
-      gap: 12px !important;
-    }
-    @media (max-width: 960px) {
-      #section-quick-icons .quick-icons-grid {
-        grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)) !important;
-      }
-    }
-    @media (max-width: 520px) {
-      #section-quick-icons .quick-icons-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 10px !important;
-      }
-    }
-    .hero-grid.single-col {
-      grid-template-columns: 1fr !important;
-    }
-    /* Super-Admin Display Control Center UI */
-    .vis-group-card {
-      border: 1.5px solid #cbd7e6;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      background: #f8fbff;
-    }
-    .vis-group-card summary {
-      cursor: pointer;
-      font-weight: 800;
-      color: var(--andalus-deep, #0b2239);
-      font-size: 0.94rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      list-style: none;
-    }
-    .vis-group-card summary::-webkit-details-marker { display: none; }
-    .vis-count-pill {
-      padding: 2px 9px;
-      border-radius: 99px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      background: #e2ecf7;
-      color: #0b2239;
-      white-space: nowrap;
-      direction: ltr;
-    }
-    .vis-check-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .vis-check-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border, #dce4ee);
-      background: #ffffff;
-      cursor: pointer;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #0b2239;
-      transition: border-color 0.15s, background 0.15s, opacity 0.15s;
-    }
-    .vis-check-pill.is-on {
-      border-color: #1d4e89;
-      background: #eff6ff;
-    }
-    .vis-check-pill.is-off {
-      opacity: 0.62;
-      background: #f8fafc;
-      text-decoration: line-through;
-      color: #64748b;
-    }
-    .vis-check-pill input[type="checkbox"],
-    .adm-vis-chk {
-      width: 17px;
-      height: 17px;
-      accent-color: #0b2239;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .vis-group-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-  </style>
-  <style id="nks-wa-ics-styles">
-    .btn-wa-share,
-    .btn-wa-prayer {
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 4px !important;
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      padding: 3px 4px !important;
-      min-width: 28px;
-      min-height: 28px;
-      border-radius: 50% !important;
-      cursor: pointer;
-      opacity: 0.78;
-      text-decoration: none !important;
-      vertical-align: middle;
-      transition: opacity 0.18s ease, transform 0.18s ease, filter 0.18s ease;
-    }
-    .btn-wa-share:hover,
-    .btn-wa-prayer:hover,
-    .btn-wa-share:focus-visible,
-    .btn-wa-prayer:focus-visible {
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      opacity: 1 !important;
-      transform: scale(1.16) translateY(-1px);
-    }
-    .btn-wa-share.wa-with-tag {
-      border-radius: 999px !important;
-      padding: 3px 6px !important;
-    }
-    .wa-ico-img {
-      width: 22px;
-      height: 22px;
-      object-fit: contain;
-      display: block;
-      pointer-events: none;
-      filter: drop-shadow(0 1px 2px rgba(11, 34, 57, 0.2));
-      transition: filter 0.18s ease;
-    }
-    .btn-wa-share:hover .wa-ico-img,
-    .btn-wa-prayer:hover .wa-ico-img {
-      filter: drop-shadow(0 3px 6px rgba(18, 140, 74, 0.38));
-    }
-    .btn-wa-share.wa-sm {
-      min-width: 22px;
-      min-height: 22px;
-      padding: 1px 2px !important;
-    }
-    .btn-wa-share.wa-sm .wa-ico-img {
-      width: 17px;
-      height: 17px;
-    }
-    .btn-wa-prayer {
-      min-width: 34px;
-      min-height: 34px;
-      padding: 3px !important;
-      opacity: 0.85;
-      flex-shrink: 0;
-    }
-    .btn-wa-prayer .wa-ico-img {
-      width: 26px;
-      height: 26px;
-      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.34));
-    }
-    .wa-pdf-tag {
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: #15803d;
-      line-height: 1;
-    }
-    .modal-head .wa-pdf-tag {
-      color: #dcfce7;
-    }
-    .btn-ico-action {
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      padding: 3px 4px !important;
-      min-width: 28px;
-      min-height: 28px;
-      border-radius: 50% !important;
-      cursor: pointer;
-      opacity: 0.80;
-      vertical-align: middle;
-      transition: opacity 0.18s ease, transform 0.18s ease, filter 0.18s ease;
-    }
-    .btn-ico-action:hover,
-    .btn-ico-action:focus-visible {
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      opacity: 1 !important;
-      transform: scale(1.16) translateY(-1px);
-    }
-    .btn-ico-action .act-ico-img {
-      width: 22px;
-      height: 22px;
-      object-fit: contain;
-      display: block;
-      pointer-events: none;
-      filter: drop-shadow(0 1px 2px rgba(11, 34, 57, 0.22));
-      transition: filter 0.18s ease;
-    }
-    .btn-ico-action:hover .act-ico-img {
-      filter: drop-shadow(0 3px 6px rgba(11, 34, 57, 0.36));
-    }
-    .btn-ico-action.ico-sm {
-      min-width: 22px;
-      min-height: 22px;
-      padding: 1px 2px !important;
-    }
-    .btn-ico-action.ico-sm .act-ico-img {
-      width: 17px;
-      height: 17px;
-    }
-    .btn-ico-inline {
-      width: 18px;
-      height: 18px;
-      object-fit: contain;
-      display: inline-block;
-      vertical-align: middle;
-      flex-shrink: 0;
-      pointer-events: none;
-      filter: drop-shadow(0 1px 2px rgba(11, 34, 57, 0.22));
-    }
-    html[lang="fa"] body,
-    html[lang="ps"] body {
-      font-family: "Noto Sans Arabic", "Cairo", "IBM Plex Sans Arabic", sans-serif;
-    }
-    .btn-ics-cal {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      background: #eef4fb !important;
-      color: #0b2239 !important;
-      border: 1px solid #cbd7e6 !important;
-      font-weight: 700 !important;
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-    .btn-ics-cal:hover {
-      background: #0b2239 !important;
-      color: #f6dc9b !important;
-      border-color: #c99738 !important;
-      transform: translateY(-1px);
-    }
-    .prayer-share-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .prayer-share-row .btn-monthly-plan {
-      flex: 1;
-      margin-top: 0 !important;
-    }
-  </style>
-  <style id="nks-ticker-mobile-speed-styles">
-    /* Keep mobile ticker speed balanced relative to desktop without breaking admin duration setting */
-    #news-ticker-track {
-      --nks-ticker-mobile-factor: 0.72;
-      animation-duration: calc(var(--ticker-duration, 72s) * var(--nks-ticker-mobile-scale, 1)) !important;
-      will-change: transform;
-    }
-    @media (max-width: 768px) {
-      #news-ticker-track {
-        --nks-ticker-mobile-scale: var(--nks-ticker-mobile-factor, 0.72);
-      }
-    }
-  </style>
-  <style id="nks-deals-alert-styles">
-    .deals-alert-row {
-      display: flex;
-      justify-content: center;
-      padding: 6px 12px 2px;
-    }
-    .deals-alert-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #fffdf7 0%, #f7edd4 100%);
-      border: 1.5px solid #c99738;
-      box-shadow: 0 4px 14px rgba(11, 34, 57, 0.11);
-      color: #0b2239;
-      font-size: 0.83rem;
-      font-weight: 800;
-      cursor: pointer;
-      max-width: 100%;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-    .deals-alert-pill:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(11, 34, 57, 0.18);
-    }
-    .deals-alert-pill img {
-      width: 24px;
-      height: 24px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-    .deals-alert-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 21px;
-      height: 21px;
-      padding: 0 6px;
-      border-radius: 999px;
-      background: #0b2239;
-      color: #f6dc9b;
-      font-size: 0.72rem;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-    .deals-alert-dismiss {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 21px;
-      height: 21px;
-      border-radius: 999px;
-      border: none;
-      background: rgba(11, 34, 57, 0.12);
-      color: #0b2239;
-      font-size: 0.9rem;
-      font-weight: 900;
-      cursor: pointer;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-    .deals-alert-dismiss:hover {
-      background: #dc2626;
-      color: #ffffff;
-    }
-    .deal-card {
-      background: #ffffff;
-      border: 1.5px solid #e3cf9d;
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 4px 14px rgba(11, 34, 57, 0.05);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .deal-card.is-highlighted {
-      border-color: #c99738;
-      box-shadow: 0 0 0 3px rgba(201, 151, 56, 0.28);
-      background: #fffdf6;
-    }
-    .deal-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .deal-badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: #0b2239;
-      color: #f6dc9b;
-      font-size: 0.75rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .deal-meta-dates {
-      font-size: 0.78rem;
-      color: var(--ink-muted, #475569);
-      font-weight: 700;
-    }
-  </style>
-  <style id="nks-branding-hover-styles">
-    /* New Center Square Logo (شعار) in Header & Footer — seamless transparent framing */
-    .header-logo-wrap,
-    .footer-logo-wrap {
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      padding: 0 !important;
-      overflow: visible !important;
-    }
-    .header-logo-wrap img,
-    .footer-logo-wrap img {
-      object-fit: contain !important;
-      background: transparent !important;
-      border-radius: 10px !important;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.38)) !important;
-    }
-
-    /* Golden Shield Watermark (درع) on Activities, News, Greetings & Gallery photos */
-    .news-thumb-wrap,
-    .gallery-media-wrap,
-    .article-inline-img-wrap {
-      position: relative !important;
-    }
-    .img-watermark {
-      position: absolute !important;
-      top: 6px !important;
-      left: 6px !important;
-      right: auto !important;
-      z-index: 4 !important;
-      background: transparent !important;
-      border: none !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-      padding: 0 !important;
-      width: 48px !important;
-      height: 48px !important;
-      object-fit: contain !important;
-      opacity: 0.96 !important;
-      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.58)) !important;
-      pointer-events: none !important;
-    }
-    #hero-carousel .img-watermark,
-    .article-inline-img-wrap .img-watermark {
-      width: 56px !important;
-      height: 56px !important;
-    }
-
-    /* Quick Access Homepage Icons: smooth icon enlargement + lift alongside color change on hover */
-    #section-quick-icons .quick-icon-btn {
-      overflow: visible !important;
-      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease !important;
-    }
-    #section-quick-icons .quick-icon-btn img {
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease !important;
-      will-change: transform;
-    }
-    #section-quick-icons .quick-icon-btn:hover,
-    #section-quick-icons .quick-icon-btn:focus-visible {
-      transform: translateY(-3px) scale(1.03) !important;
-    }
-    #section-quick-icons .quick-icon-btn:hover img,
-    #section-quick-icons .quick-icon-btn:focus-visible img {
-      transform: scale(1.22) translateY(-2px) !important;
-      filter: drop-shadow(0 6px 10px rgba(11, 34, 57, 0.24)) !important;
-    }
-  </style>
-  <style id="nks-print-a4-styles">
-    .btn-pdf-save {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      background: #0b2239 !important;
-      color: #f6dc9b !important;
-      border: 1px solid #c99738 !important;
-      font-weight: 800 !important;
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-    .btn-pdf-save:hover {
-      background: #15385c !important;
-      transform: translateY(-1px);
-    }
-    @page {
-      size: A4 portrait;
-      margin: 7mm;
-    }
-    @media print {
-      html, body {
-        width: 100% !important;
-        height: auto !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #ffffff !important;
-        overflow: visible !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      body > *:not(#print-root) {
-        display: none !important;
-      }
-      #print-root {
-        display: block !important;
-        position: static !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #ffffff !important;
-      }
-      .mp-a4-sheet {
-        width: 100% !important;
-        height: 279mm !important;
-        min-height: 279mm !important;
-        max-height: 281mm !important;
-        box-sizing: border-box !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: space-between !important;
-        padding: 2mm 1mm !important;
-        border: 1pt solid #c99738 !important;
-        border-radius: 6px !important;
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
-        overflow: hidden !important;
-        background: #ffffff !important;
-      }
-      .mp-a4-header {
-        flex: 0 0 auto !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 12px !important;
-        padding: 6px 10px 8px !important;
-        border-bottom: 2pt solid #0b2239 !important;
-        margin-bottom: 6px !important;
-      }
-      .mp-a4-header img {
-        width: 64px !important;
-        height: 64px !important;
-        object-fit: contain !important;
-        flex-shrink: 0 !important;
-      }
-      .mp-a4-table-wrap {
-        flex: 1 1 auto !important;
-        display: flex !important;
-        flex-direction: column !important;
-        padding: 0 6px !important;
-        min-height: 0 !important;
-      }
-      .mp-a4-sheet .print-prayer-table {
-        width: 100% !important;
-        height: 100% !important;
-        border-collapse: collapse !important;
-        table-layout: fixed !important;
-      }
-      .mp-a4-sheet .print-prayer-table th {
-        padding: 6px 5px !important;
-        font-size: 10.2pt !important;
-        font-weight: 800 !important;
-        background: #edf3f9 !important;
-        color: #0b2239 !important;
-        border: 0.7pt solid #0b2239 !important;
-        border-bottom: 1.6pt solid #0b2239 !important;
-        text-align: center !important;
-      }
-      .mp-a4-sheet .print-prayer-table td {
-        padding: 3px 6px !important;
-        font-size: 10pt !important;
-        line-height: 1.24 !important;
-        border: 0.5pt solid #b8c6d4 !important;
-        color: #0b2239 !important;
-        text-align: center !important;
-        vertical-align: middle !important;
-      }
-      .mp-a4-sheet .print-prayer-table th:nth-child(1),
-      .mp-a4-sheet .print-prayer-table td:nth-child(1) {
-        width: 24% !important;
-        text-align: start !important;
-        padding-inline: 7px !important;
-      }
-      .mp-a4-sheet .print-prayer-table th:nth-child(2),
-      .mp-a4-sheet .print-prayer-table td:nth-child(2) {
-        width: 13% !important;
-        text-align: center !important;
-        white-space: nowrap !important;
-        padding-inline: 4px !important;
-      }
-      .mp-a4-sheet .print-prayer-table tr.mp-row-fri td {
-        background: #fdf6e7 !important;
-        font-weight: 800 !important;
-      }
-      .mp-a4-sheet .print-prayer-table tr.mp-row-isl td {
-        background: #ecfdf5 !important;
-        font-weight: 800 !important;
-      }
-      .mp-a4-footer {
-        flex: 0 0 auto !important;
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        gap: 8px !important;
-        padding: 6px 10px 4px !important;
-        margin-top: 5px !important;
-        border-top: 1pt solid #c99738 !important;
-        font-size: 8.4pt !important;
-        font-weight: 700 !important;
-        color: #334155 !important;
-      }
-    }
-  </style>
-  <style id="nks-encyclopedia-recurring-styles">
-    /* Comprehensive Islamic Encyclopedia + Northern Norway Section + Qaf AI */
-    .enc-mode-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .enc-mode-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1.5px solid #cbd7e6;
-      background: #f8fbff;
-      color: #0b2239;
-      font-weight: 800;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .enc-mode-btn:hover {
-      border-color: #c99738;
-      transform: translateY(-1px);
-    }
-    .enc-mode-btn.active {
-      background: linear-gradient(135deg, #0b2239 0%, #15385c 100%);
-      color: #f6dc9b;
-      border-color: #c99738;
-      box-shadow: 0 4px 12px rgba(11, 34, 57, 0.18);
-    }
-    .enc-mode-btn.is-north.active {
-      background: linear-gradient(135deg, #0c3554 0%, #155e75 100%);
-      color: #ffffff;
-      border-color: #38bdf8;
-    }
-    .enc-qaf-box {
-      background: linear-gradient(135deg, #091d31 0%, #133457 60%, #1a4569 100%);
-      color: #ffffff;
-      border: 1.5px solid #c99738;
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 6px 18px rgba(11, 34, 57, 0.14);
-    }
-    .enc-qaf-box h4 {
-      margin: 0 0 5px;
-      color: #f6dc9b;
-      font-size: 0.98rem;
-    }
-    .enc-qaf-box p {
-      margin: 0 0 10px;
-      font-size: 0.83rem;
-      color: rgba(255, 255, 255, 0.88);
-      line-height: 1.55;
-    }
-    .enc-qaf-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .enc-qaf-row input {
-      flex: 1 1 220px;
-      background: rgba(255, 255, 255, 0.96);
-      color: #0b2239;
-      border: 1px solid #c99738;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-    .enc-qaf-reply {
-      margin-top: 10px;
-      padding: 11px 13px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(246, 220, 155, 0.45);
-      font-size: 0.87rem;
-      line-height: 1.7;
-      white-space: pre-line;
-    }
-    .enc-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .enc-item {
-      border: 1.5px solid #dce4ee;
-      border-radius: 12px;
-      background: #ffffff;
-      overflow: hidden;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-    .enc-item[open] {
-      border-color: #c99738;
-      box-shadow: 0 4px 14px rgba(11, 34, 57, 0.08);
-    }
-    .enc-item.is-north {
-      border-color: #bae6fd;
-      background: #f8fcff;
-    }
-    .enc-item.is-north[open] {
-      border-color: #0284c7;
-    }
-    .enc-item summary {
-      cursor: pointer;
-      list-style: none;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-weight: 800;
-      color: #0b2239;
-      font-size: 0.95rem;
-      line-height: 1.45;
-    }
-    .enc-item summary::-webkit-details-marker { display: none; }
-    .enc-item-body {
-      padding: 0 15px 14px;
-      border-top: 1px dashed #e2e8f0;
-      padding-top: 11px;
-      font-size: 0.9rem;
-      line-height: 1.8;
-      color: #1e293b;
-      white-space: pre-line;
-    }
-    .enc-item-foot {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid #f1f5f9;
-    }
-    .enc-enum-box {
-      margin-top: 18px;
-      padding: 14px;
-      border-radius: 14px;
-      border: 1.5px solid #a7f3d0;
-      background: #f0fdf7;
-    }
-    .enum-pill-halal {
-      display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 0.75rem; font-weight: 800;
-      background: #dcfce7; color: #065f46; border: 1px solid #86efac; white-space: nowrap;
-    }
-    .enum-pill-check {
-      display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 0.75rem; font-weight: 800;
-      background: #fef3c7; color: #92400e; border: 1px solid #fde68a; white-space: nowrap;
-    }
-    .enum-pill-avoid {
-      display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 0.75rem; font-weight: 800;
-      background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; white-space: nowrap;
-    }
-    /* Recurring Monthly Donations (Faste gaver) */
-    .rec-hero-box {
-      background: linear-gradient(135deg, #0b2239 0%, #15385c 100%);
-      color: #ffffff;
-      border: 1.5px solid #c99738;
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .rec-hero-box h4 { margin: 0 0 6px; color: #f6dc9b; font-size: 1.05rem; }
-    .rec-hero-box p { margin: 0; font-size: 0.87rem; color: rgba(255,255,255,0.9); line-height: 1.6; }
-    .rec-amt-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 10px 0 12px;
-    }
-    .rec-amt-btn {
-      padding: 8px 16px;
-      border-radius: 10px;
-      border: 1.5px solid #cbd7e6;
-      background: #ffffff;
-      color: #0b2239;
-      font-weight: 800;
-      font-size: 0.92rem;
-      cursor: pointer;
-      direction: ltr;
-      transition: all 0.15s ease;
-    }
-    .rec-amt-btn.active {
-      background: #0b2239;
-      color: #f6dc9b;
-      border-color: #c99738;
-      box-shadow: 0 3px 10px rgba(11, 34, 57, 0.2);
-    }
-    .rec-copy-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 9px;
-      background: #f8fbff;
-      border: 1px solid #dce4ee;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-    .rec-copy-row small {
-      display: block;
-      font-size: 0.75rem;
-      color: #64748b;
-      font-weight: 700;
-    }
-    .rec-copy-row strong {
-      font-size: 0.96rem;
-      color: #0b2239;
-      word-break: break-word;
-    }
-    @media (max-width: 600px) {
-      .enc-mode-bar { grid-template-columns: 1fr; }
-    }
-  </style>
-  <style id="nks-greetings-distinct-styles">
-    /* Distinct, compact & dignified template for Social Occasions (Greetings & Condolences) — visually separated from News */
-    #greetings-section {
-      padding: 12px 0 42px !important;
-    }
-    .occasions-band {
-      background: linear-gradient(145deg, #fdfaf2 0%, #f6efe0 100%);
-      border: 1.5px solid #e5d2a4;
-      border-radius: 22px;
-      padding: 22px 24px 24px;
-      box-shadow: 0 8px 26px rgba(138, 97, 22, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      position: relative;
-      overflow: hidden;
-    }
-    .occasions-band::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #0b2239 0%, #c99738 35%, #e3be6a 50%, #c99738 65%, #0b2239 100%);
-    }
-    .occasions-band .section-head {
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px dashed rgba(184, 134, 40, 0.32);
-    }
-    .occasions-band .section-title {
-      color: #0b2239;
-      font-size: clamp(1.15rem, 1.8vw, 1.42rem);
-    }
-    .occasions-band .section-sub {
-      color: #6b5a3c;
-      font-size: 0.88rem;
-    }
-    .btn-occasions-all {
-      background: #ffffff !important;
-      color: #8a6116 !important;
-      border: 1.5px solid #cfa248 !important;
-      font-weight: 800 !important;
-      border-radius: 999px !important;
-      padding: 7px 16px !important;
-      font-size: 0.84rem !important;
-      box-shadow: 0 2px 8px rgba(184, 134, 40, 0.12);
-      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
-    }
-    .btn-occasions-all:hover {
-      background: #c99738 !important;
-      color: #ffffff !important;
-      transform: translateY(-1px);
-    }
-    .occasions-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 15px;
-    }
-    @media (max-width: 960px) {
-      .occasions-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    @media (max-width: 640px) {
-      .occasions-band {
-        padding: 16px 14px 18px;
-        border-radius: 16px;
-      }
-      .occasions-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-    }
-    .occasion-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      border-radius: 16px;
-      overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .occasion-card:hover {
-      transform: translateY(-3px);
-    }
-    /* Warm Champagne & Gold theme for Greetings */
-    .occasion-card.is-greeting {
-      background: linear-gradient(165deg, #fffdf8 0%, #fbf2dc 100%);
-      border: 1.5px solid #dec07c;
-      border-top: 4px solid #c99738;
-      box-shadow: 0 6px 18px rgba(166, 118, 29, 0.1);
-    }
-    .occasion-card.is-greeting:hover {
-      box-shadow: 0 10px 24px rgba(166, 118, 29, 0.18);
-    }
-    /* Serene Pearl & Deep Slate theme for Condolences */
-    .occasion-card.is-condolence {
-      background: linear-gradient(165deg, #f9fbfd 0%, #ecf1f6 100%);
-      border: 1.5px solid #c5d1df;
-      border-top: 4px solid #334155;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
-    }
-    .occasion-card.is-condolence:hover {
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
-    }
-    .occasion-media-frame {
-      padding: 10px 10px 0;
-    }
-    .occasion-thumb-wrap {
-      position: relative !important;
-      width: 100%;
-      height: 138px;
-      border-radius: 11px;
-      overflow: hidden;
-      border: 1px solid rgba(11, 34, 57, 0.1);
-      background: #0b2239;
-    }
-    .occasion-card.is-greeting .occasion-thumb-wrap {
-      border-color: rgba(201, 151, 56, 0.45);
-    }
-    .occasion-card.is-condolence .occasion-thumb-wrap {
-      border-color: rgba(51, 65, 85, 0.32);
-    }
-    .occasion-thumb {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-    .occasion-card:hover .occasion-thumb {
-      transform: scale(1.03);
-    }
-    .occasion-thumb-wrap .img-watermark {
-      width: 34px !important;
-      height: 34px !important;
-      top: 5px !important;
-      left: 5px !important;
-      opacity: 0.92 !important;
-    }
-    .occasion-pill {
-      position: absolute;
-      bottom: 7px;
-      inset-inline-start: 7px;
-      z-index: 4;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.1px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-    }
-    .occasion-card.is-greeting .occasion-pill {
-      background: linear-gradient(135deg, #b88628 0%, #d4a646 100%);
-      color: #ffffff;
-    }
-    .occasion-card.is-condolence .occasion-pill {
-      background: rgba(30, 41, 59, 0.92);
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-    .occasion-body {
-      flex: 1 1 auto;
-      display: flex;
-      flex-direction: column;
-      padding: 11px 14px 12px;
-      gap: 6px;
-    }
-    .occasion-title {
-      margin: 0;
-      font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif;
-      font-size: 0.93rem;
-      font-weight: 800;
-      line-height: 1.44;
-    }
-    .occasion-card.is-greeting .occasion-title {
-      color: #5c3f08;
-    }
-    .occasion-card.is-condolence .occasion-title {
-      color: #1e293b;
-    }
-    .occasion-msg {
-      margin: 0;
-      font-size: 0.82rem;
-      line-height: 1.62;
-      color: #475569;
-      flex: 1 1 auto;
-    }
-    .occasion-card.is-greeting .occasion-msg {
-      color: #5b503b;
-    }
-    .occasion-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 6px;
-      padding-top: 8px;
-      border-top: 1px dashed rgba(100, 116, 139, 0.25);
-    }
-    .occasion-card.is-greeting .occasion-foot {
-      border-top-color: rgba(184, 134, 40, 0.28);
-    }
-    .occasion-date {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #64748b;
-      direction: ltr;
-      unicode-bidi: isolate;
-      white-space: nowrap;
-    }
-    .occasion-card.is-greeting .occasion-date {
-      color: #8a6116;
-    }
-    .occasion-wa-btn {
-      padding: 2px !important;
-      border-radius: 50% !important;
-    }
-  </style>
-  <style id="nks-mosque-masterplan-styles">
-    /* Our Mosque Multi-Section Masterplan (Current Status, Post-Renovation Interior/Exterior Plans & Execution Roadmap) */
-    .mq-tabs-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1.5px solid #dce4ee;
-    }
-    .mq-tab-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 15px;
-      border-radius: 10px;
-      border: 1.5px solid #cbd7e6;
-      background: #f8fbff;
-      color: #0b2239;
-      font-weight: 800;
-      font-size: 0.87rem;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .mq-tab-btn:hover {
-      border-color: #c99738;
-      background: #fffdf6;
-      transform: translateY(-1px);
-    }
-    .mq-tab-btn.active {
-      background: linear-gradient(135deg, #0b2239 0%, #15385c 100%);
-      color: #f6dc9b;
-      border-color: #c99738;
-      box-shadow: 0 4px 12px rgba(11, 34, 57, 0.18);
-    }
-    .mq-vision-banner {
-      background: linear-gradient(135deg, #091d31 0%, #133457 58%, #1a4569 100%);
-      color: #ffffff;
-      border: 1.5px solid #c99738;
-      border-radius: 16px;
-      padding: 16px 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 20px rgba(11, 34, 57, 0.15);
-    }
-    .mq-vision-banner h4 {
-      margin: 0 0 6px;
-      color: #f6dc9b;
-      font-size: 1.05rem;
-    }
-    .mq-vision-banner p {
-      margin: 0;
-      font-size: 0.88rem;
-      line-height: 1.72;
-      color: rgba(255, 255, 255, 0.92);
-    }
-    .mq-callout-strip {
-      margin-top: 16px;
-      padding: 13px 16px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #fdfaf2 0%, #f5ebd4 100%);
-      border: 1.5px solid #dec07c;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .mq-plan-section {
-      background: #ffffff;
-      border: 1.5px solid #d5e1ee;
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(11, 34, 57, 0.05);
-    }
-    .mq-plan-section.is-exterior {
-      border-color: #dec07c;
-      background: linear-gradient(180deg, #fffefb 0%, #fdfaf3 100%);
-    }
-    .mq-plan-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed #cbd7e6;
-    }
-    .mq-plan-head h4 {
-      margin: 0;
-      color: #0b2239;
-      font-size: 1rem;
-    }
-    .mq-blueprint-frame {
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1.5px solid #cbd7e6;
-      background: #f4f8fc;
-      margin-bottom: 12px;
-    }
-    .mq-blueprint-frame img {
-      width: 100%;
-      max-height: 400px;
-      object-fit: contain;
-      display: block;
-      background: #ffffff;
-      cursor: zoom-in;
-    }
-    .mq-blueprint-svg-wrap {
-      padding: 12px;
-      background: linear-gradient(180deg, #f8fbff 0%, #eef4fa 100%);
-    }
-    .mq-blueprint-svg-wrap svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      max-height: 310px;
-    }
-    .mq-blueprint-note {
-      font-size: 0.77rem;
-      color: #64748b;
-      text-align: center;
-      padding: 6px 10px;
-      background: #f1f5f9;
-      border-top: 1px solid #e2e8f0;
-      font-weight: 600;
-    }
-    .mq-zones-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .mq-zone-card {
-      background: #f8fbff;
-      border: 1px solid #d5e1ee;
-      border-radius: 11px;
-      padding: 10px 12px;
-    }
-    .mq-plan-section.is-exterior .mq-zone-card {
-      background: #ffffff;
-      border-color: #e5d2a4;
-    }
-    .mq-zone-card h5 {
-      margin: 0 0 4px;
-      font-size: 0.88rem;
-      color: #0b2239;
-    }
-    .mq-zone-card p {
-      margin: 0;
-      font-size: 0.81rem;
-      line-height: 1.58;
-      color: #475569;
-    }
-    .mq-overall-box {
-      background: #fdfaf3;
-      border: 1.5px solid #e3cf9d;
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-    }
-    .mq-overall-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-    .mq-timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-    .mq-phase-card {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      background: #ffffff;
-      border: 1.5px solid #d5e1ee;
-      border-radius: 13px;
-      padding: 13px 14px;
-      box-shadow: 0 2px 8px rgba(11, 34, 57, 0.04);
-    }
-    .mq-phase-card.st-done {
-      border-color: #86efac;
-      background: #f3fdf7;
-    }
-    .mq-phase-card.st-in_progress {
-      border-color: #e3be6a;
-      background: #fffdf5;
-    }
-    .mq-phase-num {
-      flex: 0 0 32px;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: #0b2239;
-      color: #f6dc9b;
-      border: 1.5px solid #c99738;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 0.88rem;
-      margin-top: 2px;
-    }
-    .mq-phase-card.st-done .mq-phase-num {
-      background: #059669;
-      color: #ffffff;
-      border-color: #047857;
-    }
-    .mq-phase-body {
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-    .mq-phase-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px 10px;
-      margin-bottom: 5px;
-    }
-    .mq-phase-top h5 {
-      margin: 0;
-      font-size: 0.94rem;
-      color: #0b2239;
-    }
-    .mq-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .mq-status-pill.st-done {
-      background: #dcfce7;
-      color: #065f46;
-      border: 1px solid #86efac;
-    }
-    .mq-status-pill.st-in_progress {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fcd34d;
-    }
-    .mq-status-pill.st-planned {
-      background: #e2ecf7;
-      color: #1e3a5f;
-      border: 1px solid #cbd7e6;
-    }
-    .mq-phase-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-    .mq-phase-bar {
-      flex: 1 1 140px;
-      height: 8px;
-      border-radius: 99px;
-      background: #e2e8f0;
-      overflow: hidden;
-    }
-    .mq-phase-bar-fill {
-      height: 100%;
-      border-radius: 99px;
-      background: linear-gradient(90deg, #0b2239 0%, #c99738 100%);
-    }
-    .mq-phase-card.st-done .mq-phase-bar-fill {
-      background: #10b981;
-    }
-  </style>
-  <style id="nks-fuel-and-ux-styles">
-    /* Dual Currency + Harstad Fuel Strip (Sleek & Balanced) */
-    #section-currency-bar.currency-strip-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px 10px;
-      padding: 4px 12px;
-    }
-    .fuel-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 5px 13px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(255, 253, 247, 0.96) 0%, rgba(246, 238, 217, 0.94) 100%);
-      border: 1px solid rgba(201, 151, 56, 0.55);
-      box-shadow: 0 2px 8px rgba(11, 34, 57, 0.08);
-      color: #0b2239;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-    }
-    .fuel-pill:hover,
-    .fuel-pill:focus-visible {
-      transform: translateY(-1px);
-      border-color: #c99738;
-      box-shadow: 0 5px 14px rgba(11, 34, 57, 0.15);
-    }
-    .fuel-pill-ico {
-      width: 21px;
-      height: 21px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-    .fuel-pill-lbl {
-      color: #0b2239;
-      font-weight: 800;
-    }
-    .fuel-pill-pair {
-      color: #1e293b;
-      white-space: nowrap;
-    }
-    .fuel-pill-pair strong {
-      color: #065f46;
-      font-weight: 900;
-    }
-    .fuel-pill-dot {
-      opacity: 0.4;
-    }
-    /* Fuel Modal Stats & Station Cards */
-    .fuel-summary-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .fuel-stat-card {
-      background: #f8fbff;
-      border: 1.5px solid #d5e1ee;
-      border-radius: 12px;
-      padding: 10px 12px;
-      text-align: center;
-    }
-    .fuel-stat-card.is-low {
-      background: #ecfdf5;
-      border-color: #86efac;
-    }
-    .fuel-stat-card.is-spread {
-      background: #fffbeb;
-      border-color: #fde68a;
-    }
-    .fuel-stat-card.is-high {
-      background: #fef2f2;
-      border-color: #fecaca;
-    }
-    .fuel-stat-val {
-      display: block;
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: #0b2239;
-      direction: ltr;
-    }
-    .fuel-stat-card.is-low .fuel-stat-val { color: #065f46; }
-    .fuel-stat-card.is-high .fuel-stat-val { color: #b91c1c; }
-    .fuel-stat-lbl {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #475569;
-    }
-    .fuel-station-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .fuel-station-card {
-      background: #ffffff;
-      border: 1.5px solid #dce4ee;
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 2px 8px rgba(11, 34, 57, 0.04);
-    }
-    .fuel-station-card.is-cheapest {
-      border-color: #10b981;
-      background: linear-gradient(135deg, #ffffff 0%, #f0fdf7 100%);
-    }
-    .fuel-station-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .fuel-brand-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 58px;
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-size: 0.74rem;
-      font-weight: 900;
-      letter-spacing: 0.2px;
-      color: #ffffff;
-      background: #0b2239;
-      flex-shrink: 0;
-    }
-    .fuel-brand-badge.br-unox { background: #eab308; color: #0b2239; }
-    .fuel-brand-badge.br-circlek { background: #dc2626; color: #ffffff; }
-    .fuel-brand-badge.br-yx { background: #be123c; color: #ffffff; }
-    .fuel-brand-badge.br-st1 { background: #f59e0b; color: #7c2d12; }
-    .fuel-price-chip {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 5px 12px;
-      border-radius: 10px;
-      background: #0b2239;
-      color: #f6dc9b;
-      font-weight: 900;
-      font-size: 1rem;
-      direction: ltr;
-      min-width: 96px;
-    }
-    .fuel-station-card.is-cheapest .fuel-price-chip {
-      background: #065f46;
-      color: #ffffff;
-    }
-    .fuel-age-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #059669;
-    }
-    .fuel-age-tag.is-stale {
-      color: #b45309;
-    }
-    .fuel-update-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed #e2e8f0;
-    }
-    .fuel-inline-form {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .fuel-inline-form input {
-      width: 92px;
-      padding: 4px 8px;
-      border-radius: 8px;
-      border: 1.5px solid #cbd7e6;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: #0b2239;
-      direction: ltr;
-    }
-    /* Sticky internal tabs inside long modals for smooth mobile navigation */
-    #modal-mosque .mq-tabs-bar,
-    #modal-encyclopedia .enc-mode-bar,
-    #modal-harstad-guide .admin-tabs,
-    #modal-deals .admin-tabs,
-    #modal-fuel .admin-tabs {
-      position: sticky;
-      top: -1px;
-      z-index: 6;
-      background: #ffffff;
-      padding-top: 6px;
-      padding-bottom: 8px;
-    }
-    @media (max-width: 600px) {
-      .fuel-summary-bar { gap: 6px; }
-      .fuel-stat-val { font-size: 0.98rem; }
-    }
-  </style>
-
-  <style id="nks-v59-luxury-polish-styles">
-    /* ========================================================================
-       NKS HARSTAD — LUXURY ANDALUSIAN-SCANDINAVIAN VISUAL & RTL/LTR POLISH (v59)
-       ======================================================================== */
-    html[dir="rtl"] body,
-    html[dir="rtl"] button,
-    html[dir="rtl"] input,
-    html[dir="rtl"] select,
-    html[dir="rtl"] textarea {
-      font-family: "Noto Sans Arabic", "Cairo", "IBM Plex Sans Arabic", sans-serif;
-    }
-    html[dir="ltr"] body {
-      font-family: "Plus Jakarta Sans", "Cairo", system-ui, -apple-system, sans-serif;
-    }
-
-    /* Section Headers: Crisp Hierarchy & Subtle Royal Gold Accent */
-    .section-head {
-      align-items: flex-end !important;
-      gap: 16px !important;
-      margin-bottom: 22px !important;
-    }
-    .section-title {
-      color: #0b2239 !important;
-      font-weight: 800 !important;
-      letter-spacing: -0.01em;
-      position: relative;
-      display: inline-block;
-      padding-bottom: 8px;
-      margin: 0 0 6px !important;
-    }
-    .section-title::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      inset-inline-start: 0;
-      width: 54px;
-      height: 3.5px;
-      border-radius: 99px;
-      background: linear-gradient(90deg, #c99738 0%, #0b2239 100%);
-    }
-    .section-sub {
-      color: #475569 !important;
-      font-size: 0.94rem !important;
-      line-height: 1.65 !important;
-      margin: 4px 0 0 !important;
-    }
-
-    /* Community & Core Activities Pillars — Refined Luxury Cards */
-    #section-pillars {
-      padding: 34px 0 38px !important;
-    }
-    #home-pillars-grid {
-      display: grid !important;
-      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-      gap: 20px !important;
-      align-items: stretch !important;
-    }
-    @media (max-width: 960px) {
-      #home-pillars-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      }
-    }
-    @media (max-width: 640px) {
-      #home-pillars-grid {
-        grid-template-columns: 1fr !important;
-      }
-    }
-    #home-pillars-grid .pillar-card {
-      position: relative !important;
-      overflow: hidden !important;
-      background: linear-gradient(180deg, #ffffff 0%, #fcfbf8 100%) !important;
-      border: 1px solid rgba(11, 34, 57, 0.10) !important;
-      border-top: none !important;
-      border-radius: 20px !important;
-      padding: 24px 22px 20px !important;
-      box-shadow: 0 10px 28px rgba(11, 34, 57, 0.06), 0 2px 6px rgba(11, 34, 57, 0.03) !important;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease !important;
-    }
-    #home-pillars-grid .pillar-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #0b2239 0%, #164e63 55%, #c99738 100%);
-    }
-    #home-pillars-grid .pillar-card.gold-top::before {
-      background: linear-gradient(90deg, #b88424 0%, #e2b857 55%, #0b2239 100%);
-    }
-    #home-pillars-grid .pillar-card:hover {
-      transform: translateY(-4px) !important;
-      box-shadow: 0 18px 38px rgba(11, 34, 57, 0.11), 0 4px 10px rgba(201, 151, 56, 0.10) !important;
-      border-color: rgba(201, 151, 56, 0.45) !important;
-    }
-    #home-pillars-grid .pillar-text-col h3 {
-      font-size: 1.12rem !important;
-      font-weight: 800 !important;
-      color: #0b2239 !important;
-      margin: 0 0 9px !important;
-      line-height: 1.42 !important;
-    }
-    #home-pillars-grid .pillar-text-col p {
-      font-size: 0.91rem !important;
-      color: #475569 !important;
-      line-height: 1.72 !important;
-      margin: 0 !important;
-    }
-    #home-pillars-grid .pillar-icon-badge {
-      width: 82px !important;
-      height: 82px !important;
-      min-width: 82px !important;
-      border-radius: 18px !important;
-      padding: 8px !important;
-      background: linear-gradient(145deg, #f4f8fc 0%, #eaf1f9 100%) !important;
-      border: 1px solid rgba(11, 34, 57, 0.08) !important;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 6px 14px rgba(11, 34, 57, 0.07) !important;
-      transition: transform 0.24s ease !important;
-    }
-    #home-pillars-grid .pillar-card.gold-top .pillar-icon-badge {
-      background: linear-gradient(145deg, #fefaf0 0%, #f7ead0 100%) !important;
-      border-color: rgba(201, 151, 56, 0.30) !important;
-    }
-    #home-pillars-grid .pillar-card:hover .pillar-icon-badge {
-      transform: scale(1.04) !important;
-    }
-    #home-pillars-grid .pillar-icon-badge img {
-      width: 66px !important;
-      height: 66px !important;
-      filter: drop-shadow(0 3px 6px rgba(11, 34, 57, 0.14));
-    }
-    #home-pillars-grid .pillar-footer-row {
-      margin-top: 20px !important;
-      padding-top: 14px !important;
-      border-top: 1px dashed rgba(11, 34, 57, 0.10) !important;
-      display: flex !important;
-      justify-content: flex-start !important;
-    }
-    #home-pillars-grid .pillar-btn {
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 6px !important;
-      padding: 9px 18px !important;
-      border-radius: 12px !important;
-      font-size: 0.87rem !important;
-      font-weight: 700 !important;
-      color: #0b2239 !important;
-      background: #ffffff !important;
-      border: 1.5px solid rgba(11, 34, 57, 0.24) !important;
-      box-shadow: 0 2px 6px rgba(11, 34, 57, 0.04) !important;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease !important;
-      cursor: pointer !important;
-    }
-    #home-pillars-grid .pillar-btn:hover {
-      background: #0b2239 !important;
-      color: #f8e4b0 !important;
-      border-color: #0b2239 !important;
-      transform: translateY(-1px) !important;
-    }
-    #home-pillars-grid .pillar-card.gold-top .pillar-btn {
-      border-color: rgba(184, 132, 36, 0.50) !important;
-      color: #704c0c !important;
-      background: #fffdf8 !important;
-    }
-    #home-pillars-grid .pillar-card.gold-top .pillar-btn:hover {
-      background: linear-gradient(135deg, #c99738 0%, #a87920 100%) !important;
-      color: #ffffff !important;
-      border-color: #a87920 !important;
-    }
-
-    /* Elevated News Cards, Modals & Global Harmony */
-    .news-card {
-      border-radius: 18px !important;
-      border: 1px solid rgba(11, 34, 57, 0.09) !important;
-      box-shadow: 0 8px 22px rgba(11, 34, 57, 0.05) !important;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
-    }
-    .news-card:hover {
-      transform: translateY(-3px) !important;
-      box-shadow: 0 16px 32px rgba(11, 34, 57, 0.10) !important;
-      border-color: rgba(201, 151, 56, 0.42) !important;
-    }
-    .modal-backdrop {
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-    }
-    .modal-box {
-      border-radius: 20px !important;
-      border: 1px solid rgba(201, 151, 56, 0.28) !important;
-      box-shadow: 0 24px 60px rgba(9, 25, 43, 0.28) !important;
-    }
-    .modal-header {
-      border-bottom: 1.5px solid rgba(201, 151, 56, 0.22) !important;
-    }
-    .quick-icon-btn {
-      border-radius: 16px !important;
-      border: 1px solid rgba(11, 34, 57, 0.09) !important;
-      box-shadow: 0 4px 12px rgba(11, 34, 57, 0.04) !important;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
-    }
-    .quick-icon-btn:hover {
-      transform: translateY(-3px) !important;
-      box-shadow: 0 10px 22px rgba(11, 34, 57, 0.10) !important;
-      border-color: rgba(201, 151, 56, 0.55) !important;
-    }
-    .data-table th {
-      font-weight: 800 !important;
-      letter-spacing: 0.01em;
-    }
-    .btn.btn-outline {
-      border-radius: 11px !important;
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease !important;
-    }
-    .btn.btn-primary, .btn.btn-gold {
-      border-radius: 11px !important;
-    }
-    @media (max-width: 480px) {
-      #home-pillars-grid .pillar-card {
-        padding: 18px 16px 16px !important;
-      }
-      #home-pillars-grid .pillar-icon-badge {
-        width: 68px !important;
-        height: 68px !important;
-        min-width: 68px !important;
-      }
-      #home-pillars-grid .pillar-icon-badge img {
-        width: 54px !important;
-        height: 54px !important;
-      }
-    }
-
-    /* Balanced 4-Column Luxury Footer (v60) */
-    .site-footer {
-      padding: 36px 0 22px !important;
-    }
-    .site-footer .footer-grid {
-      display: grid !important;
-      grid-template-columns: 1.45fr 0.92fr 1.05fr 1.08fr !important;
-      gap: 24px 28px !important;
-      align-items: start !important;
-    }
-    .site-footer .footer-grid.cols-3 {
-      grid-template-columns: 1.45fr 1fr 1.15fr !important;
-    }
-    .site-footer .footer-brand {
-      display: flex !important;
-      align-items: flex-start !important;
-      gap: 14px !important;
-    }
-    .site-footer .footer-col h4 {
-      margin: 0 0 11px !important;
-      padding-bottom: 7px !important;
-      font-size: 0.96rem !important;
-      font-weight: 800 !important;
-      color: #f6dc9b !important;
-      border-bottom: 1px solid rgba(201, 151, 56, 0.28) !important;
-    }
-    .site-footer .footer-meta-list {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 7px !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      list-style: none !important;
-    }
-    .site-footer .footer-meta-list li {
-      font-size: 0.86rem !important;
-      line-height: 1.55 !important;
-      color: rgba(255, 255, 255, 0.88) !important;
-    }
-    .site-footer .footer-link-btn {
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 6px !important;
-      padding: 2px 0 !important;
-      font-size: 0.86rem !important;
-      color: rgba(255, 255, 255, 0.88) !important;
-      text-align: start !important;
-      transition: color 0.18s ease, transform 0.18s ease !important;
-    }
-    .site-footer .footer-link-btn:hover {
-      color: #f6dc9b !important;
-      transform: translateX(3px) !important;
-    }
-    html[dir="rtl"] .site-footer .footer-link-btn:hover {
-      transform: translateX(-3px) !important;
-    }
-    .site-footer .footer-actions-row {
-      margin-top: 12px !important;
-      display: flex !important;
-      flex-wrap: wrap !important;
-      gap: 8px !important;
-    }
-    .site-footer .footer-bottom {
-      margin-top: 24px !important;
-      padding-top: 14px !important;
-      border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
-    }
-    @media (max-width: 1024px) {
-      .site-footer .footer-grid,
-      .site-footer .footer-grid.cols-3 {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 24px 22px !important;
-      }
-    }
-    @media (max-width: 600px) {
-      .site-footer .footer-grid,
-      .site-footer .footer-grid.cols-3 {
-        grid-template-columns: 1fr !important;
-        gap: 20px !important;
-      }
-    }
-
-
-    /* Unified Custom 3D Service Icons Across Footer, Modals, Header & Sitemap (v62) */
-    .ft-ico {
-      width: 19px !important;
-      height: 19px !important;
-      object-fit: contain !important;
-      flex-shrink: 0 !important;
-      display: inline-block !important;
-      vertical-align: middle !important;
-      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
-      transition: transform 0.18s ease !important;
-    }
-    .site-footer .footer-link-btn:hover .ft-ico {
-      transform: scale(1.12);
-    }
-    .modal-title-with-ico {
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 9px !important;
-      margin: 0 !important;
-    }
-    .modal-head-ico {
-      width: 26px !important;
-      height: 26px !important;
-      object-fit: contain !important;
-      flex-shrink: 0 !important;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
-    }
-    .sm-ico {
-      width: 22px !important;
-      height: 22px !important;
-      object-fit: contain !important;
-      flex-shrink: 0 !important;
-      vertical-align: middle !important;
-    }
-    .btn-donate-top .btn-ico-inline {
-      width: 19px !important;
-      height: 19px !important;
-    }
-    .btn-holidays-mini .btn-ico-inline {
-      width: 14px !important;
-      height: 14px !important;
-    }
-
-  </style>
 
 </head>
 <body>
@@ -2740,7 +36,7 @@
     <div class="container header-inner">
       <a href="#top" class="brand-link" id="brand-home-link">
         <div class="header-logo-wrap">
-          <img src="images/logo-main.png?v=10.72" alt="Nor Kultursenter Harstad" />
+          <img src="images/logo-main.png?v=10.73" alt="Nor Kultursenter Harstad" />
         </div>
         <div class="brand-text">
           <span class="brand-name" data-i18n="brandName">Nor Kultursenter</span>
@@ -2759,40 +55,40 @@
           </button>
           <div class="dropdown-menu" role="menu">
             <button type="button" class="dropdown-item" data-modal="modal-quran-reader" data-vis-service="quranReader">
-              <img src="images/icon-quran-book.png?v=10.72" class="di-img" alt="" /><span id="dd-quran-book-label">Den hellige Koranen</span>
+              <img src="images/icon-quran-book.png?v=10.73" class="di-img" alt="" /><span id="dd-quran-book-label">Den hellige Koranen</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-encyclopedia" data-vis-service="encyclopedia">
-              <img src="images/icon-encyclopedia.png?v=10.72" class="di-img" alt="" /><span id="dd-encyclopedia-label">Islamsk leksikon</span>
+              <img src="images/icon-encyclopedia.png?v=10.73" class="di-img" alt="" /><span id="dd-encyclopedia-label">Islamsk leksikon</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-quran-school" data-vis-service="quranSchool">
-              <img src="images/icon-quran-book.png?v=10.72" class="di-img" alt="" /><span data-i18n="ddQuranSchool">Koranskolen</span>
+              <img src="images/icon-quran-book.png?v=10.73" class="di-img" alt="" /><span data-i18n="ddQuranSchool">Koranskolen</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-mosque" data-vis-service="mosque">
-              <img src="images/icon-mosque.png?v=10.72" class="di-img" alt="" /><span data-i18n="ddMosque">Vår moské & Qibla</span>
+              <img src="images/icon-mosque.png?v=10.73" class="di-img" alt="" /><span data-i18n="ddMosque">Vår moské & Qibla</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-gallery" data-vis-service="gallery">
-              <img src="images/icon-gallery.png?v=10.72" class="di-img" alt="" /><span data-i18n="ddGallery">Bilde- & Videogalleri</span>
+              <img src="images/icon-gallery.png?v=10.73" class="di-img" alt="" /><span data-i18n="ddGallery">Bilde- & Videogalleri</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-board" data-vis-service="board">
-              <img src="images/icon-member.png?v=10.72" class="di-img" alt="" /><span data-i18n="ddBoard">Styret (Ledelse)</span>
+              <img src="images/icon-member.png?v=10.73" class="di-img" alt="" /><span data-i18n="ddBoard">Styret (Ledelse)</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-about" data-vis-service="about">
-              <img src="images/icon-about.png?v=10.72" class="di-img" alt="" /><span data-i18n="ddAbout">Om senteret</span>
+              <img src="images/icon-about.png?v=10.73" class="di-img" alt="" /><span data-i18n="ddAbout">Om senteret</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-harstad-guide" data-vis-service="harstadGuide">
-              <img src="images/icon-harstad-guide.png?v=10.72" class="di-img" alt="" /><span id="dd-harstad-guide-label">Guide til Harstad &amp; Halal</span>
+              <img src="images/icon-harstad-guide.png?v=10.73" class="di-img" alt="" /><span id="dd-harstad-guide-label">Guide til Harstad &amp; Halal</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-janazah" data-vis-service="janazah">
-              <img src="images/icon-janazah.png?v=10.72" class="di-img" alt="" /><span id="dd-janazah-label">Gravferd &amp; Janazah</span>
+              <img src="images/icon-janazah.png?v=10.73" class="di-img" alt="" /><span id="dd-janazah-label">Gravferd &amp; Janazah</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-zakat" data-vis-service="zakat">
-              <img src="images/icon-zakat.png?v=10.72" class="di-img" alt="" /><span id="dd-zakat-label">Zakat- &amp; Fitr-kalkulator</span>
+              <img src="images/icon-zakat.png?v=10.73" class="di-img" alt="" /><span id="dd-zakat-label">Zakat- &amp; Fitr-kalkulator</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-deals" data-vis-service="deals">
-              <img src="images/icon-deals.png?v=10.72" class="di-img" alt="" /><span id="dd-deals-label">Tilbud &amp; rabatter i Harstad</span>
+              <img src="images/icon-deals.png?v=10.73" class="di-img" alt="" /><span id="dd-deals-label">Tilbud &amp; rabatter i Harstad</span>
             </button>
             <button type="button" class="dropdown-item" data-modal="modal-bylaws" data-vis-service="bylaws">
-              <img src="images/icon-bylaws.png?v=10.72" class="di-img" alt="" /><span data-i18n="ddBylaws">Vedtekter</span>
+              <img src="images/icon-bylaws.png?v=10.73" class="di-img" alt="" /><span data-i18n="ddBylaws">Vedtekter</span>
             </button>
           </div>
         </div>
@@ -2815,7 +111,7 @@
         </select>
 
         <button type="button" class="btn-donate-top" data-modal="modal-donate" data-vis-service="donate">
-          <img src="images/icon-vipps.png?v=10.72" class="btn-ico-inline" alt="" /><span class="hide-xs" data-i18n="btnDonate">Støtt oss</span>
+          <img src="images/icon-vipps.png?v=10.73" class="btn-ico-inline" alt="" /><span class="hide-xs" data-i18n="btnDonate">Støtt oss</span>
         </button>
 
         <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menu">☰</button>
@@ -2846,7 +142,7 @@
         <span class="fx-source-inline" id="fx-source-text">Kilde: Norges Bank</span>
       </div>
       <button type="button" class="fuel-pill" id="fuel-prices-pill" data-modal="modal-fuel" title="Drivstoffpriser i Harstad">
-        <img src="images/icon-fuel.png?v=10.72" class="fuel-pill-ico" alt="" />
+        <img src="images/icon-fuel.png?v=10.73" class="fuel-pill-ico" alt="" />
         <span class="fuel-pill-lbl" id="fuel-pill-label">Harstad</span>
         <span class="fuel-pill-pair" dir="ltr"><span id="fuel-pill-d-lbl">Diesel</span> <strong id="fuel-pill-diesel">—</strong></span>
         <span class="fuel-pill-dot">•</span>
@@ -2855,7 +151,7 @@
     </div>
     <div class="deals-alert-row" id="section-deals-alert" style="display:none;">
       <div class="deals-alert-pill" id="btn-open-deals-alert" role="button" tabindex="0">
-        <img src="images/icon-deals.png?v=10.72" alt="" />
+        <img src="images/icon-deals.png?v=10.73" alt="" />
         <span id="deals-alert-text">Nye tilbud i Harstad</span>
         <span class="deals-alert-badge" id="deals-alert-count">1</span>
         <button type="button" class="deals-alert-dismiss" id="btn-dismiss-deals-alert" aria-label="Dismiss">&times;</button>
@@ -2885,7 +181,7 @@
           <div class="prayer-holiday-bar" id="prayer-holiday-bar">
             <div class="prayer-holiday-status" id="prayer-holiday-status"></div>
             <button type="button" class="btn-holidays-mini" id="btn-open-holidays" data-modal="modal-holidays">
-              <img src="images/icon-calendar.png?v=10.72" class="btn-ico-inline" alt="" /> <span id="lbl-open-holidays">Offentlige helligdager</span>
+              <img src="images/icon-calendar.png?v=10.73" class="btn-ico-inline" alt="" /> <span id="lbl-open-holidays">Offentlige helligdager</span>
             </button>
           </div>
 
@@ -2915,9 +211,9 @@
 
           <div class="prayer-share-row">
             <button type="button" class="btn-monthly-plan" id="btn-open-monthly-plan">
-              <img src="images/icon-calendar.png?v=10.72" class="btn-ico-inline" alt="" /><span data-i18n="monthlyPlanBtn">Månedsplan (Skriv ut / 1 side)</span>
+              <img src="images/icon-calendar.png?v=10.73" class="btn-ico-inline" alt="" /><span data-i18n="monthlyPlanBtn">Månedsplan (Skriv ut / 1 side)</span>
             </button>
-            <button type="button" class="btn-wa-prayer" id="btn-wa-share-prayers" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.72" class="wa-ico-img" alt="" /></button>
+            <button type="button" class="btn-wa-prayer" id="btn-wa-share-prayers" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.73" class="wa-ico-img" alt="" /></button>
           </div>
 
           <div class="prayer-footer">
@@ -2961,51 +257,51 @@
       <div class="container">
         <div class="quick-icons-grid" id="quick-icons-grid">
           <button type="button" class="quick-icon-btn" data-modal="modal-membership" data-vis-service="membership">
-            <img src="images/icon-member.png?v=10.72" alt="" />
+            <img src="images/icon-member.png?v=10.73" alt="" />
             <span data-i18n="qiMember">Bli medlem</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-donate" data-vis-service="donate">
-            <img src="images/icon-vipps.png?v=10.72" alt="" />
+            <img src="images/icon-vipps.png?v=10.73" alt="" />
             <span data-i18n="qiVipps">Støtt oss (Vipps)</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-bylaws" data-vis-service="bylaws">
-            <img src="images/icon-bylaws.png?v=10.72" alt="" />
+            <img src="images/icon-bylaws.png?v=10.73" alt="" />
             <span data-i18n="qiBylaws">Vedtekter</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-mosque" data-vis-service="mosque">
-            <img src="images/icon-mosque.png?v=10.72" alt="" />
+            <img src="images/icon-mosque.png?v=10.73" alt="" />
             <span data-i18n="qiMosque">Vår moské</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-gallery" data-vis-service="gallery">
-            <img src="images/icon-gallery.png?v=10.72" alt="" />
+            <img src="images/icon-gallery.png?v=10.73" alt="" />
             <span data-i18n="qiGallery">Galleri</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-quran-reader" data-vis-service="quranReader" id="qi-quran-book-btn">
-            <img src="images/icon-quran-book.png?v=10.72" alt="القرآن الكريم" />
+            <img src="images/icon-quran-book.png?v=10.73" alt="القرآن الكريم" />
             <span id="qi-quran-book-label">Den hellige Koranen</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-encyclopedia" data-vis-service="encyclopedia" id="qi-encyclopedia-btn">
-            <img src="images/icon-encyclopedia.png?v=10.72" alt="Islamsk leksikon" />
+            <img src="images/icon-encyclopedia.png?v=10.73" alt="Islamsk leksikon" />
             <span id="qi-encyclopedia-label">Islamsk leksikon</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-harstad-guide" data-vis-service="harstadGuide" id="qi-harstad-guide-btn">
-            <img src="images/icon-harstad-guide.png?v=10.72" alt="" />
+            <img src="images/icon-harstad-guide.png?v=10.73" alt="" />
             <span id="qi-harstad-guide-label">Guide til Harstad &amp; Halal</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-janazah" data-vis-service="janazah" id="qi-janazah-btn">
-            <img src="images/icon-janazah.png?v=10.72" alt="" />
+            <img src="images/icon-janazah.png?v=10.73" alt="" />
             <span id="qi-janazah-label">Gravferd &amp; Janazah</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-zakat" data-vis-service="zakat" id="qi-zakat-btn">
-            <img src="images/icon-zakat.png?v=10.72" alt="" />
+            <img src="images/icon-zakat.png?v=10.73" alt="" />
             <span id="qi-zakat-label">Zakat- &amp; Fitr-kalkulator</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-deals" data-vis-service="deals" id="qi-deals-btn">
-            <img src="images/icon-deals.png?v=10.72" alt="" />
+            <img src="images/icon-deals.png?v=10.73" alt="" />
             <span id="qi-deals-label">Tilbud i Harstad</span>
           </button>
           <button type="button" class="quick-icon-btn" data-modal="modal-contact" data-vis-service="contact">
-            <img src="images/icon-contact.png?v=10.72" alt="" />
+            <img src="images/icon-contact.png?v=10.73" alt="" />
             <span data-i18n="qiContact">Kontakt & Hjelp</span>
           </button>
         </div>
@@ -3081,7 +377,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-logo-wrap">
-            <img src="images/logo-main.png?v=10.72" alt="Nor Kultursenter Harstad Logo" />
+            <img src="images/logo-main.png?v=10.73" alt="Nor Kultursenter Harstad Logo" />
           </div>
           <div class="footer-col">
             <h4 data-i18n="footerOrgName">NOR KULTURSENTER HARSTAD</h4>
@@ -3096,21 +392,21 @@
         <div class="footer-col" id="footer-col-legal">
           <h4 data-i18n="footerLegalHead">Juridisk &amp; Åpenhet</h4>
           <ul class="footer-meta-list">
-            <li><button type="button" class="footer-link-btn" data-modal="modal-privacy"><img src="images/icon-bylaws.png?v=10.72" class="ft-ico" alt="" /><span data-i18n="footerPrivacy">Personvernerklæring (GDPR)</span></button></li>
-            <li><button type="button" class="footer-link-btn" data-modal="modal-sitemap"><img src="images/icon-about.png?v=10.72" class="ft-ico" alt="" /><span data-i18n="footerSitemap">Nettstedskart (Sitemap)</span></button></li>
-            <li data-vis-service="bylaws"><button type="button" class="footer-link-btn" data-modal="modal-bylaws"><img src="images/icon-bylaws.png?v=10.72" class="ft-ico" alt="" /><span data-i18n="footerBylaws">Vedtekter</span></button></li>
-            <li data-vis-service="board"><button type="button" class="footer-link-btn" data-modal="modal-board"><img src="images/icon-member.png?v=10.72" class="ft-ico" alt="" /><span data-i18n="footerBoard">Styret &amp; Kontakt</span></button></li>
+            <li data-vis-service="privacy"><button type="button" class="footer-link-btn" data-modal="modal-privacy"><img src="images/icon-bylaws.png?v=10.73" class="ft-ico" alt="" /><span data-i18n="footerPrivacy">Personvernerklæring (GDPR)</span></button></li>
+            <li data-vis-service="sitemap"><button type="button" class="footer-link-btn" data-modal="modal-sitemap"><img src="images/icon-about.png?v=10.73" class="ft-ico" alt="" /><span data-i18n="footerSitemap">Nettstedskart (Sitemap)</span></button></li>
+            <li data-vis-service="bylaws"><button type="button" class="footer-link-btn" data-modal="modal-bylaws"><img src="images/icon-bylaws.png?v=10.73" class="ft-ico" alt="" /><span data-i18n="footerBylaws">Vedtekter</span></button></li>
+            <li data-vis-service="board"><button type="button" class="footer-link-btn" data-modal="modal-board"><img src="images/icon-member.png?v=10.73" class="ft-ico" alt="" /><span data-i18n="footerBoard">Styret &amp; Kontakt</span></button></li>
           </ul>
         </div>
 
         <div class="footer-col" id="footer-col-services">
           <h4 id="ft-services-head">Tjenester &amp; guider</h4>
           <ul class="footer-meta-list">
-            <li data-vis-service="harstadGuide"><button type="button" class="footer-link-btn" data-modal="modal-harstad-guide"><img src="images/icon-harstad-guide.png?v=10.72" class="ft-ico" alt="" /><span id="ft-harstad-guide-label">Guide til Harstad &amp; Halal</span></button></li>
-            <li data-vis-service="janazah"><button type="button" class="footer-link-btn" data-modal="modal-janazah"><img src="images/icon-janazah.png?v=10.72" class="ft-ico" alt="" /><span id="ft-janazah-label">Gravferd &amp; Janazah</span></button></li>
-            <li data-vis-service="zakat"><button type="button" class="footer-link-btn" data-modal="modal-zakat"><img src="images/icon-zakat.png?v=10.72" class="ft-ico" alt="" /><span id="ft-zakat-label">Zakat- &amp; Fitr-kalkulator</span></button></li>
-            <li data-vis-service="deals"><button type="button" class="footer-link-btn" data-modal="modal-deals"><img src="images/icon-deals.png?v=10.72" class="ft-ico" alt="" /><span id="ft-deals-label">Tilbud i Harstad</span></button></li>
-            <li data-vis-service="encyclopedia"><button type="button" class="footer-link-btn" data-modal="modal-encyclopedia"><img src="images/icon-encyclopedia.png?v=10.72" class="ft-ico" alt="" /><span id="ft-encyclopedia-label">Islamsk leksikon</span></button></li>
+            <li data-vis-service="harstadGuide"><button type="button" class="footer-link-btn" data-modal="modal-harstad-guide"><img src="images/icon-harstad-guide.png?v=10.73" class="ft-ico" alt="" /><span id="ft-harstad-guide-label">Guide til Harstad &amp; Halal</span></button></li>
+            <li data-vis-service="janazah"><button type="button" class="footer-link-btn" data-modal="modal-janazah"><img src="images/icon-janazah.png?v=10.73" class="ft-ico" alt="" /><span id="ft-janazah-label">Gravferd &amp; Janazah</span></button></li>
+            <li data-vis-service="zakat"><button type="button" class="footer-link-btn" data-modal="modal-zakat"><img src="images/icon-zakat.png?v=10.73" class="ft-ico" alt="" /><span id="ft-zakat-label">Zakat- &amp; Fitr-kalkulator</span></button></li>
+            <li data-vis-service="deals"><button type="button" class="footer-link-btn" data-modal="modal-deals"><img src="images/icon-deals.png?v=10.73" class="ft-ico" alt="" /><span id="ft-deals-label">Tilbud i Harstad</span></button></li>
+            <li data-vis-service="encyclopedia"><button type="button" class="footer-link-btn" data-modal="modal-encyclopedia"><img src="images/icon-encyclopedia.png?v=10.73" class="ft-ico" alt="" /><span id="ft-encyclopedia-label">Islamsk leksikon</span></button></li>
           </ul>
         </div>
 
@@ -3119,7 +415,7 @@
           <p style="margin:0;font-size:0.88rem;color:rgba(255,255,255,0.88);" data-i18n="footerJumuahInfo">Fredagsbønn (Jumuah): kl. 12:30 • Strandgata 19, Harstad</p>
           <div class="footer-actions-row">
             <button type="button" class="btn btn-gold btn-sm" id="btn-footer-monthly-plan">
-              <img src="images/icon-calendar.png?v=10.72" class="btn-ico-inline" alt="" /> <span data-i18n="monthlyPlanBtn">Månedsplan (Skriv ut / 1 side)</span>
+              <img src="images/icon-calendar.png?v=10.73" class="btn-ico-inline" alt="" /> <span data-i18n="monthlyPlanBtn">Månedsplan (Skriv ut / 1 side)</span>
             </button>
             
           </div>
@@ -3139,14 +435,14 @@
        ====================================================================== -->
 
   <!-- Article Detail Modal (Multiple inline images + PDF + Formatted Print) -->
-  <div class="modal-backdrop" id="modal-article">
+  <div class="modal-backdrop" id="modal-article" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
         <h3 id="article-modal-title">—</h3>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <button type="button" class="btn-wa-share" id="btn-wa-article" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.72" class="wa-ico-img" alt="" /></button>
-          <button type="button" class="btn btn-sm btn-ics-cal" id="btn-ics-article" title=".ics"><img src="images/icon-calendar.png?v=10.72" class="btn-ico-inline" alt="" /> <span id="lbl-ics-article">.ics</span></button>
-          <button type="button" class="btn btn-outline btn-sm" id="btn-print-article"><img src="images/icon-print.png?v=10.72" class="btn-ico-inline" alt="" /> <span data-i18n="printArticle">Skriv ut artikkel</span></button>
+          <button type="button" class="btn-wa-share" id="btn-wa-article" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.73" class="wa-ico-img" alt="" /></button>
+          <button type="button" class="btn btn-sm btn-ics-cal" id="btn-ics-article" title=".ics"><img src="images/icon-calendar.png?v=10.73" class="btn-ico-inline" alt="" /> <span id="lbl-ics-article">.ics</span></button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-print-article"><img src="images/icon-print.png?v=10.73" class="btn-ico-inline" alt="" /> <span data-i18n="printArticle">Skriv ut artikkel</span></button>
           <button type="button" class="modal-close" data-close-modal>&times;</button>
         </div>
       </div>
@@ -3155,10 +451,10 @@
   </div>
 
   <!-- Full News & Activities Archive Modal -->
-  <div class="modal-backdrop" id="modal-news-archive">
+  <div class="modal-backdrop" id="modal-news-archive" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
-        <h3 class="modal-title-with-ico"><img src="images/icon-about.png?v=10.72" class="modal-head-ico" alt="" /><span data-i18n="navNews">Nyheter &amp; Aktiviteter</span></h3>
+        <h3 class="modal-title-with-ico"><img src="images/icon-about.png?v=10.73" class="modal-head-ico" alt="" /><span data-i18n="navNews">Nyheter &amp; Aktiviteter</span></h3>
         <button type="button" class="modal-close" data-close-modal>&times;</button>
       </div>
       <div class="modal-body">
@@ -3172,10 +468,10 @@
   </div>
 
   <!-- Holy Quran Book-Style Reader Modal (Multilingual + Page Flip + Audio + Quran.com Link) -->
-  <div class="modal-backdrop" id="modal-quran-reader">
+  <div class="modal-backdrop" id="modal-quran-reader" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
-        <h3 class="modal-title-with-ico"><img src="images/icon-quran-book.png?v=10.72" class="modal-head-ico" alt="" /><span id="quran-reader-modal-title">القرآن الكريم</span></h3>
+        <h3 class="modal-title-with-ico"><img src="images/icon-quran-book.png?v=10.73" class="modal-head-ico" alt="" /><span id="quran-reader-modal-title">القرآن الكريم</span></h3>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <a href="https://quran.com/" id="btn-open-quran-external" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">Quran.com ↗</a>
           <button type="button" class="modal-close" data-close-modal>&times;</button>
@@ -3186,10 +482,10 @@
   </div>
 
   <!-- Quran School & Knight of the Month Modal -->
-  <div class="modal-backdrop" id="modal-quran-school">
+  <div class="modal-backdrop" id="modal-quran-school" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
-        <h3 class="modal-title-with-ico"><img src="images/icon-quran-book.png?v=10.72" class="modal-head-ico" alt="" /><span data-i18n="quranModalTitle">Koranskolen</span></h3>
+        <h3 class="modal-title-with-ico"><img src="images/icon-quran-book.png?v=10.73" class="modal-head-ico" alt="" /><span data-i18n="quranModalTitle">Koranskolen</span></h3>
         <button type="button" class="modal-close" data-close-modal>&times;</button>
       </div>
       <div class="modal-body" id="quran-school-body"></div>
@@ -3197,13 +493,13 @@
   </div>
 
   <!-- Mosque & Qibla + Renovation Masterplan Modal -->
-  <div class="modal-backdrop" id="modal-mosque">
+  <div class="modal-backdrop" id="modal-mosque" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
-        <h3 class="modal-title-with-ico"><img src="images/icon-mosque.png?v=10.72" class="modal-head-ico" alt="" /><span data-i18n="mosqueModalTitle">Vår moské</span></h3>
+        <h3 class="modal-title-with-ico"><img src="images/icon-mosque.png?v=10.73" class="modal-head-ico" alt="" /><span data-i18n="mosqueModalTitle">Vår moské</span></h3>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <button type="button" class="btn-wa-share" id="btn-wa-mosque" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.72" class="wa-ico-img" alt="" /></button>
-          <button type="button" class="btn btn-gold btn-sm" id="btn-print-mosque"><img src="images/icon-print.png?v=10.72" class="btn-ico-inline" alt="" /> <span data-i18n="btnPrint">Skriv ut</span></button>
+          <button type="button" class="btn-wa-share" id="btn-wa-mosque" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.73" class="wa-ico-img" alt="" /></button>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-print-mosque"><img src="images/icon-print.png?v=10.73" class="btn-ico-inline" alt="" /> <span data-i18n="btnPrint">Skriv ut</span></button>
           <button type="button" class="modal-close" data-close-modal>&times;</button>
         </div>
       </div>
@@ -3212,10 +508,10 @@
   </div>
 
   <!-- Photo (6 categories) & Video Gallery Modal -->
-  <div class="modal-backdrop" id="modal-gallery">
+  <div class="modal-backdrop" id="modal-gallery" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
-        <h3 class="modal-title-with-ico"><img src="images/icon-gallery.png?v=10.72" class="modal-head-ico" alt="" /><span data-i18n="galleryModalTitle">Galleri</span></h3>
+        <h3 class="modal-title-with-ico"><img src="images/icon-gallery.png?v=10.73" class="modal-head-ico" alt="" /><span data-i18n="galleryModalTitle">Galleri</span></h3>
         <button type="button" class="modal-close" data-close-modal>&times;</button>
       </div>
       <div class="modal-body">
@@ -3230,10 +526,10 @@
   </div>
 
   <!-- Board of Directors Modal (100% localized bios, qualifications & contact) -->
-  <div class="modal-backdrop" id="modal-board">
+  <div class="modal-backdrop" id="modal-board" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
-        <h3 class="modal-title-with-ico"><img src="images/icon-member.png?v=10.72" class="modal-head-ico" alt="" /><span data-i18n="boardModalTitle">Styret</span></h3>
+        <h3 class="modal-title-with-ico"><img src="images/icon-member.png?v=10.73" class="modal-head-ico" alt="" /><span data-i18n="boardModalTitle">Styret</span></h3>
         <button type="button" class="modal-close" data-close-modal>&times;</button>
       </div>
       <div class="modal-body">
@@ -3244,10 +540,10 @@
   </div>
 
   <!-- About Center Modal -->
-  <div class="modal-backdrop" id="modal-about">
+  <div class="modal-backdrop" id="modal-about" role="dialog" aria-modal="true">
     <div class="modal-dialog">
       <div class="modal-head">
-        <h3 class="modal-title-with-ico"><img src="images/icon-about.png?v=10.72" class="modal-head-ico" alt="" /><span data-i18n="ddAbout">Om senteret</span></h3>
+        <h3 class="modal-title-with-ico"><img src="images/icon-about.png?v=10.73" class="modal-head-ico" alt="" /><span data-i18n="ddAbout">Om senteret</span></h3>
         <button type="button" class="modal-close" data-close-modal>&times;</button>
       </div>
       <div class="modal-body" id="about-modal-body"></div>
@@ -3255,10 +551,10 @@
   </div>
 
   <!-- Official Verbatim Bylaws Modal (with classification & exact numbering) -->
-  <div class="modal-backdrop" id="modal-bylaws">
+  <div class="modal-backdrop" id="modal-bylaws" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
-        <h3 class="modal-title-with-ico"><img src="images/icon-bylaws.png?v=10.72" class="modal-head-ico" alt="" /><span data-i18n="bylawsModalTitle">Vedtekter</span></h3>
+        <h3 class="modal-title-with-ico"><img src="images/icon-bylaws.png?v=10.73" class="modal-head-ico" alt="" /><span data-i18n="bylawsModalTitle">Vedtekter</span></h3>
         <div style="display:flex;gap:8px;align-items:center;">
           <a href="docs/NKS_vedtekter_06.12.2026.pdf" id="btn-download-bylaws-pdf" download="NKS_vedtekter_06.12.2026.pdf" class="btn btn-gold btn-sm">📄 Last ned PDF</a>
           <button type="button" class="modal-close" data-close-modal>&times;</button>
@@ -3272,10 +568,10 @@
   </div>
 
   <!-- Membership Portal Modal (BankID Login FIRST -> Registration with 18+ rule OR Withdrawal) -->
-  <div class="modal-backdrop" id="modal-membership">
+  <div class="modal-backdrop" id="modal-membership" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
-        <h3 class="modal-title-with-ico"><img src="images/icon-member.png?v=10.72" class="modal-head-ico" alt="" /><span data-i18n="memberModalTitle">Medlemskap (BankID)</span></h3>
+        <h3 class="modal-title-with-ico"><img src="images/icon-member.png?v=10.73" class="modal-head-ico" alt="" /><span data-i18n="memberModalTitle">Medlemskap (BankID)</span></h3>
         <button type="button" class="modal-close" data-close-modal>&times;</button>
       </div>
       <div class="modal-body" id="membership-modal-body"></div>
@@ -3283,10 +579,10 @@
   </div>
 
   <!-- Donate Modal (Live Campaign Progress Bars + Vipps, Bank Account & QR + Zakat Link) -->
-  <div class="modal-backdrop" id="modal-donate">
+  <div class="modal-backdrop" id="modal-donate" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
-        <h3 class="modal-title-with-ico"><img src="images/icon-vipps.png?v=10.72" class="modal-head-ico" alt="" /><span data-i18n="donateModalTitle">Støtt oss</span></h3>
+        <h3 class="modal-title-with-ico"><img src="images/icon-vipps.png?v=10.73" class="modal-head-ico" alt="" /><span data-i18n="donateModalTitle">Støtt oss</span></h3>
         <button type="button" class="modal-close" data-close-modal>&times;</button>
       </div>
       <div class="modal-body" id="donate-modal-body"></div>
@@ -3294,11 +590,11 @@
   </div>
 
   <!-- Harstad Store Deals & Discounts Modal -->
-  <div class="modal-backdrop" id="modal-deals">
+  <div class="modal-backdrop" id="modal-deals" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
         <h3 style="display:inline-flex;align-items:center;gap:8px;margin:0;">
-          <img src="images/icon-deals.png?v=10.72" alt="" style="width:28px;height:28px;object-fit:contain;" />
+          <img src="images/icon-deals.png?v=10.73" alt="" style="width:28px;height:28px;object-fit:contain;" />
           <span id="deals-modal-title">Tilbud &amp; rabatter i Harstad</span>
         </h3>
         <button type="button" class="modal-close" data-close-modal>&times;</button>
@@ -3308,15 +604,15 @@
   </div>
 
   <!-- Harstad Fuel Prices Modal (Free Community/Admin Sync via Firebase + DrivstoffAppen link) -->
-  <div class="modal-backdrop" id="modal-fuel">
+  <div class="modal-backdrop" id="modal-fuel" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
         <h3 style="display:inline-flex;align-items:center;gap:8px;margin:0;">
-          <img src="images/icon-fuel.png?v=10.72" alt="" style="width:28px;height:28px;object-fit:contain;" />
+          <img src="images/icon-fuel.png?v=10.73" alt="" style="width:28px;height:28px;object-fit:contain;" />
           <span id="fuel-modal-title">Drivstoffpriser i Harstad</span>
         </h3>
         <div style="display:flex;gap:6px;align-items:center;">
-          <button type="button" class="btn-wa-share" id="btn-wa-fuel" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.72" class="wa-ico-img" alt="" /></button>
+          <button type="button" class="btn-wa-share" id="btn-wa-fuel" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.73" class="wa-ico-img" alt="" /></button>
           <button type="button" class="modal-close" data-close-modal>&times;</button>
         </div>
       </div>
@@ -3325,15 +621,15 @@
   </div>
 
   <!-- Comprehensive Islamic Encyclopedia + Muslim in Northern Norway + Qaf AI Modal -->
-  <div class="modal-backdrop" id="modal-encyclopedia">
+  <div class="modal-backdrop" id="modal-encyclopedia" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
         <h3 style="display:inline-flex;align-items:center;gap:8px;margin:0;">
-          <img src="images/icon-encyclopedia.png?v=10.72" alt="" style="width:28px;height:28px;object-fit:contain;" />
+          <img src="images/icon-encyclopedia.png?v=10.73" alt="" style="width:28px;height:28px;object-fit:contain;" />
           <span id="encyclopedia-modal-title">Islamsk leksikon &amp; Muslim i Nord-Norge</span>
         </h3>
         <div style="display:flex;gap:8px;align-items:center;">
-          <button type="button" class="btn btn-gold btn-sm" id="btn-print-encyclopedia"><img src="images/icon-print.png?v=10.72" class="btn-ico-inline" alt="" /> <span data-i18n="btnPrint">Skriv ut</span></button>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-print-encyclopedia"><img src="images/icon-print.png?v=10.73" class="btn-ico-inline" alt="" /> <span data-i18n="btnPrint">Skriv ut</span></button>
           <button type="button" class="modal-close" data-close-modal>&times;</button>
         </div>
       </div>
@@ -3342,10 +638,10 @@
   </div>
 
   <!-- Harstad Life, Services, BUA & Halal Guide Modal -->
-  <div class="modal-backdrop" id="modal-harstad-guide">
+  <div class="modal-backdrop" id="modal-harstad-guide" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
-        <h3 class="modal-title-with-ico"><img src="images/icon-harstad-guide.png?v=10.72" class="modal-head-ico" alt="" /><span id="harstad-guide-modal-title">Guide til Harstad &amp; Halal</span></h3>
+        <h3 class="modal-title-with-ico"><img src="images/icon-harstad-guide.png?v=10.73" class="modal-head-ico" alt="" /><span id="harstad-guide-modal-title">Guide til Harstad &amp; Halal</span></h3>
         <button type="button" class="modal-close" data-close-modal>&times;</button>
       </div>
       <div class="modal-body" id="harstad-guide-body"></div>
@@ -3353,12 +649,12 @@
   </div>
 
   <!-- Janazah & Muslim Burial Procedures in Harstad Modal -->
-  <div class="modal-backdrop" id="modal-janazah">
+  <div class="modal-backdrop" id="modal-janazah" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
-        <h3 class="modal-title-with-ico"><img src="images/icon-janazah.png?v=10.72" class="modal-head-ico" alt="" /><span id="janazah-modal-title">Gravferd &amp; Janazah i Harstad</span></h3>
+        <h3 class="modal-title-with-ico"><img src="images/icon-janazah.png?v=10.73" class="modal-head-ico" alt="" /><span id="janazah-modal-title">Gravferd &amp; Janazah i Harstad</span></h3>
         <div style="display:flex;gap:8px;align-items:center;">
-          <button type="button" class="btn btn-gold btn-sm" id="btn-print-janazah"><img src="images/icon-print.png?v=10.72" class="btn-ico-inline" alt="" /> <span data-i18n="btnPrint">Skriv ut</span></button>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-print-janazah"><img src="images/icon-print.png?v=10.73" class="btn-ico-inline" alt="" /> <span data-i18n="btnPrint">Skriv ut</span></button>
           <button type="button" class="modal-close" data-close-modal>&times;</button>
         </div>
       </div>
@@ -3367,10 +663,10 @@
   </div>
 
   <!-- Interactive Zakat & Zakat al-Fitr Calculator (NOK) Modal -->
-  <div class="modal-backdrop" id="modal-zakat">
+  <div class="modal-backdrop" id="modal-zakat" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
-        <h3 class="modal-title-with-ico"><img src="images/icon-zakat.png?v=10.72" class="modal-head-ico" alt="" /><span id="zakat-modal-title">Zakat- &amp; Fitr-kalkulator (NOK)</span></h3>
+        <h3 class="modal-title-with-ico"><img src="images/icon-zakat.png?v=10.73" class="modal-head-ico" alt="" /><span id="zakat-modal-title">Zakat- &amp; Fitr-kalkulator (NOK)</span></h3>
         <button type="button" class="modal-close" data-close-modal>&times;</button>
       </div>
       <div class="modal-body" id="zakat-modal-body"></div>
@@ -3378,19 +674,19 @@
   </div>
 
   <!-- Official Norwegian Public Holidays & Islamic Eids Agenda Modal -->
-  <div class="modal-backdrop" id="modal-holidays">
+  <div class="modal-backdrop" id="modal-holidays" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
-        <h3 class="modal-title-with-ico"><img src="images/icon-calendar.png?v=10.72" class="modal-head-ico" alt="" /><span id="holidays-modal-title">Offentlige helligdager &amp; høytider</span></h3>
+        <h3 class="modal-title-with-ico"><img src="images/icon-calendar.png?v=10.73" class="modal-head-ico" alt="" /><span id="holidays-modal-title">Offentlige helligdager &amp; høytider</span></h3>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <div style="display:inline-flex;align-items:center;gap:4px;">
             <button type="button" class="btn btn-outline btn-sm" id="btn-hol-year-prev" aria-label="Previous year">‹</button>
             <select id="holidays-year-select" class="form-control" style="width:auto;padding:4px 10px;font-weight:800;"></select>
             <button type="button" class="btn btn-outline btn-sm" id="btn-hol-year-next" aria-label="Next year">›</button>
           </div>
-          <button type="button" class="btn-wa-share" id="btn-wa-holidays" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.72" class="wa-ico-img" alt="" /></button>
-          <button type="button" class="btn btn-sm btn-ics-cal" id="btn-ics-holidays-all"><img src="images/icon-calendar.png?v=10.72" class="btn-ico-inline" alt="" /> <span id="lbl-ics-hol-all">Legg til i kalender (.ics)</span></button>
-          <button type="button" class="btn btn-gold btn-sm" id="btn-print-holidays"><img src="images/icon-print.png?v=10.72" class="btn-ico-inline" alt="" /> <span data-i18n="btnPrint">Skriv ut</span></button>
+          <button type="button" class="btn-wa-share" id="btn-wa-holidays" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.73" class="wa-ico-img" alt="" /></button>
+          <button type="button" class="btn btn-sm btn-ics-cal" id="btn-ics-holidays-all"><img src="images/icon-calendar.png?v=10.73" class="btn-ico-inline" alt="" /> <span id="lbl-ics-hol-all">Legg til i kalender (.ics)</span></button>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-print-holidays"><img src="images/icon-print.png?v=10.73" class="btn-ico-inline" alt="" /> <span data-i18n="btnPrint">Skriv ut</span></button>
           <button type="button" class="modal-close" data-close-modal>&times;</button>
         </div>
       </div>
@@ -3399,15 +695,15 @@
   </div>
 
   <!-- Monthly Prayer Times Print Modal (Single-Page A4) -->
-  <div class="modal-backdrop" id="modal-monthly-plan">
+  <div class="modal-backdrop" id="modal-monthly-plan" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
-        <h3 class="modal-title-with-ico"><img src="images/icon-calendar.png?v=10.72" class="modal-head-ico" alt="" /><span data-i18n="monthlyPlanBtn">Månedsplan</span></h3>
+        <h3 class="modal-title-with-ico"><img src="images/icon-calendar.png?v=10.73" class="modal-head-ico" alt="" /><span data-i18n="monthlyPlanBtn">Månedsplan</span></h3>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <input type="month" id="monthly-plan-picker" class="form-control" style="width:auto;padding:5px 9px;" />
           <button type="button" class="btn btn-sm btn-pdf-save" id="btn-download-monthly-pdf" title="PDF">⬇️ <span id="lbl-dl-monthly-pdf">Lagre PDF</span></button>
-          <button type="button" class="btn-wa-share wa-with-tag" id="btn-wa-monthly-pdf" title="WhatsApp PDF" aria-label="WhatsApp PDF"><img src="images/icon-whatsapp.png?v=10.72" class="wa-ico-img" alt="" /><span class="wa-pdf-tag" id="lbl-wa-monthly-pdf">PDF</span></button>
-          <button type="button" class="btn btn-gold btn-sm" id="btn-print-monthly-plan"><img src="images/icon-print.png?v=10.72" class="btn-ico-inline" alt="" /> <span id="lbl-print-monthly-plan" data-i18n="btnPrint">Skriv ut</span></button>
+          <button type="button" class="btn-wa-share wa-with-tag" id="btn-wa-monthly-pdf" title="WhatsApp PDF" aria-label="WhatsApp PDF"><img src="images/icon-whatsapp.png?v=10.73" class="wa-ico-img" alt="" /><span class="wa-pdf-tag" id="lbl-wa-monthly-pdf">PDF</span></button>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-print-monthly-plan"><img src="images/icon-print.png?v=10.73" class="btn-ico-inline" alt="" /> <span id="lbl-print-monthly-plan" data-i18n="btnPrint">Skriv ut</span></button>
           <button type="button" class="modal-close" data-close-modal>&times;</button>
         </div>
       </div>
@@ -3416,10 +712,10 @@
   </div>
 
   <!-- Privacy Policy (GDPR) & Legal Modal -->
-  <div class="modal-backdrop" id="modal-privacy">
+  <div class="modal-backdrop" id="modal-privacy" role="dialog" aria-modal="true">
     <div class="modal-dialog">
       <div class="modal-head">
-        <h3 class="modal-title-with-ico"><img src="images/icon-bylaws.png?v=10.72" class="modal-head-ico" alt="" /><span data-i18n="privacyModalTitle">Personvernerklæring (GDPR)</span></h3>
+        <h3 class="modal-title-with-ico"><img src="images/icon-bylaws.png?v=10.73" class="modal-head-ico" alt="" /><span data-i18n="privacyModalTitle">Personvernerklæring (GDPR)</span></h3>
         <button type="button" class="modal-close" data-close-modal>&times;</button>
       </div>
       <div class="modal-body" id="privacy-modal-body"></div>
@@ -3427,10 +723,10 @@
   </div>
 
   <!-- Sitemap Modal -->
-  <div class="modal-backdrop" id="modal-sitemap">
+  <div class="modal-backdrop" id="modal-sitemap" role="dialog" aria-modal="true">
     <div class="modal-dialog">
       <div class="modal-head">
-        <h3 class="modal-title-with-ico"><img src="images/icon-about.png?v=10.72" class="modal-head-ico" alt="" /><span data-i18n="sitemapModalTitle">Nettstedskart</span></h3>
+        <h3 class="modal-title-with-ico"><img src="images/icon-about.png?v=10.73" class="modal-head-ico" alt="" /><span data-i18n="sitemapModalTitle">Nettstedskart</span></h3>
         <button type="button" class="modal-close" data-close-modal>&times;</button>
       </div>
       <div class="modal-body" id="sitemap-modal-body"></div>
@@ -3438,10 +734,10 @@
   </div>
 
   <!-- Contact Modal -->
-  <div class="modal-backdrop" id="modal-contact">
+  <div class="modal-backdrop" id="modal-contact" role="dialog" aria-modal="true">
     <div class="modal-dialog">
       <div class="modal-head">
-        <h3 class="modal-title-with-ico"><img src="images/icon-contact.png?v=10.72" class="modal-head-ico" alt="" /><span data-i18n="contactModalTitle">Kontakt &amp; Hjelp</span></h3>
+        <h3 class="modal-title-with-ico"><img src="images/icon-contact.png?v=10.73" class="modal-head-ico" alt="" /><span data-i18n="contactModalTitle">Kontakt &amp; Hjelp</span></h3>
         <button type="button" class="modal-close" data-close-modal>&times;</button>
       </div>
       <div class="modal-body" id="contact-modal-body"></div>
@@ -3449,7 +745,7 @@
   </div>
 
   <!-- Full Greetings & Condolences Modal -->
-  <div class="modal-backdrop" id="modal-greetings">
+  <div class="modal-backdrop" id="modal-greetings" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-head">
         <h3 id="greetings-modal-title">💐 مناسبات اجتماعية</h3>
@@ -3463,7 +759,7 @@
   </div>
 
   <!-- Admin Login Modal -->
-  <div class="modal-backdrop" id="modal-admin-login">
+  <div class="modal-backdrop" id="modal-admin-login" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-sm">
       <div class="modal-head">
         <h3 data-i18n="adminLoginTitle">Administrasjon – Innlogging</h3>
@@ -3487,33 +783,60 @@
   </div>
 
   <!-- Full Multilingual Admin Control Panel Modal -->
-  <div class="modal-backdrop" id="modal-admin-panel">
-    <div class="modal-dialog modal-xl">
+  <div class="modal-backdrop" id="modal-admin-panel" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-xl admin-workspace-dialog">
       <div class="modal-head">
         <h3 data-i18n="adminPanelTitle">Kontrollpanel</h3>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <span id="admin-current-user-badge" style="font-size:0.76rem;font-weight:800;padding:5px 10px;border-radius:99px;background:#fef3c7;color:#92400e;display:none;">🛡️ admin</span>
           <span id="firebase-sync-badge" style="font-size:0.76rem;font-weight:800;padding:5px 10px;border-radius:99px;background:#e8f1f8;color:#0b2239;">⏳ Firebase...</span>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-admin-preview-site" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.35);">👁️ <span id="lbl-admin-preview">Forhåndsvis</span></button>
           <button type="button" class="btn btn-primary btn-sm" id="btn-admin-cloud-push" title="Sync all content to Firebase now">☁️ <span id="lbl-cloud-push">Firebase Sync</span></button>
           <button type="button" class="btn btn-gold btn-sm" id="btn-admin-export-publish" title="Backup export js/site-data.js">💾 <span id="lbl-publish-all">site-data.js</span></button>
           <button type="button" class="btn btn-danger btn-sm" id="btn-admin-logout" data-i18n="btnLogout">Logg ut</button>
-          <button type="button" class="modal-close" data-close-modal>&times;</button>
+          <button type="button" class="modal-close" id="btn-admin-close-x" data-close-modal>&times;</button>
         </div>
       </div>
       <div class="modal-body">
-        <div class="admin-tabs" id="admin-tabs">
-          <button type="button" class="admin-tab-btn active" data-adm-tab="adm-news" data-i18n="admTabNews">Nyheter</button>
-          <button type="button" class="admin-tab-btn" data-adm-tab="adm-ticker" data-i18n="admTabTicker">Nyhetsstripe</button>
-          <button type="button" class="admin-tab-btn" data-adm-tab="adm-dhikr" data-i18n="admTabDhikr">Dhikr & Påminnelser</button>
-          <button type="button" class="admin-tab-btn" data-adm-tab="adm-quran" data-i18n="admTabQuran">Koranskole</button>
-          <button type="button" class="admin-tab-btn" data-adm-tab="adm-gallery" data-i18n="admTabGallery">Galleri</button>
-          <button type="button" class="admin-tab-btn" id="adm-tab-greetings-btn" data-adm-tab="adm-greetings">💐 Hilsener &amp; kondolanser</button>
-          <button type="button" class="admin-tab-btn" data-adm-tab="adm-members" data-i18n="admTabMembers">Medlemmer</button>
-          <button type="button" class="admin-tab-btn" data-adm-tab="adm-sms" data-i18n="admTabSms">Masse-SMS</button>
-          <button type="button" class="admin-tab-btn" data-adm-tab="adm-community" data-i18n="admTabCommunity">Fellesskap & Seksjoner</button>
-          <button type="button" class="admin-tab-btn" data-adm-tab="adm-settings" data-i18n="admTabSettings">Konstanter</button>
-          <button type="button" class="admin-tab-btn" id="adm-tab-display-btn" data-adm-tab="adm-display">👁️ Visning &amp; innhold</button>
-          <button type="button" class="admin-tab-btn" id="adm-tab-users-btn" data-adm-tab="adm-users">👤 Brukere &amp; tilgang</button>
+        <div id="admin-subuser-banner" class="admin-subuser-banner" style="display:none;"></div>
+        <div id="admin-kpi-strip" class="admin-kpi-strip"></div>
+
+        <div class="admin-tab-groups" id="admin-tabs">
+          <div class="admin-tab-group" data-adm-group="content">
+            <div class="admin-tab-group-title" id="adm-grp-content">📰 Innhold &amp; Publisering</div>
+            <div class="admin-tab-group-btns">
+              <button type="button" class="admin-tab-btn active" data-adm-tab="adm-news" data-i18n="admTabNews">Nyheter</button>
+              <button type="button" class="admin-tab-btn" data-adm-tab="adm-ticker" data-i18n="admTabTicker">Nyhetsstripe</button>
+              <button type="button" class="admin-tab-btn" data-adm-tab="adm-dhikr" data-i18n="admTabDhikr">Dhikr &amp; Påminnelser</button>
+              <button type="button" class="admin-tab-btn" id="adm-tab-greetings-btn" data-adm-tab="adm-greetings">💐 Hilsener &amp; kondolanser</button>
+              <button type="button" class="admin-tab-btn" data-adm-tab="adm-gallery" data-i18n="admTabGallery">Galleri</button>
+            </div>
+          </div>
+
+          <div class="admin-tab-group" data-adm-group="programs">
+            <div class="admin-tab-group-title" id="adm-grp-programs">🏛️ Programmer &amp; Moské</div>
+            <div class="admin-tab-group-btns">
+              <button type="button" class="admin-tab-btn" data-adm-tab="adm-quran" data-i18n="admTabQuran">Koranskole</button>
+              <button type="button" class="admin-tab-btn" data-adm-tab="adm-community" data-i18n="admTabCommunity">Fellesskap &amp; Seksjoner</button>
+            </div>
+          </div>
+
+          <div class="admin-tab-group" data-adm-group="members">
+            <div class="admin-tab-group-title" id="adm-grp-members">👥 Medlemmer &amp; Kommunikasjon</div>
+            <div class="admin-tab-group-btns">
+              <button type="button" class="admin-tab-btn" data-adm-tab="adm-members" data-i18n="admTabMembers">Medlemmer</button>
+              <button type="button" class="admin-tab-btn" data-adm-tab="adm-sms" data-i18n="admTabSms">Masse-SMS</button>
+            </div>
+          </div>
+
+          <div class="admin-tab-group" data-adm-group="governance">
+            <div class="admin-tab-group-title" id="adm-grp-governance">⚙️ Styring &amp; Kontroll</div>
+            <div class="admin-tab-group-btns">
+              <button type="button" class="admin-tab-btn" data-adm-tab="adm-settings" data-i18n="admTabSettings">Konstanter</button>
+              <button type="button" class="admin-tab-btn" id="adm-tab-display-btn" data-adm-tab="adm-display">👁️ Visning &amp; innhold</button>
+              <button type="button" class="admin-tab-btn" id="adm-tab-users-btn" data-adm-tab="adm-users">👤 Brukere &amp; tilgang</button>
+            </div>
+          </div>
         </div>
 
         <div id="adm-news" class="admin-panel-section active"></div>
@@ -3536,16 +859,23 @@
   <div id="print-root" aria-hidden="true"></div>
 
   <!-- Scripts (Static architecture — works on any web host / GitHub Pages) -->
-  <script src="js/translations.js?v=10.72"></script>
-  <script src="js/tawkit-engine.js?v=10.72"></script>
-  <script src="js/bylaws.js?v=10.72"></script>
-  <script src="js/site-data.js?v=10.72"></script>
-  <script src="js/auth-admin.js?v=10.72"></script>
-  <script src="js/encyclopedia-data.js?v=10.72"></script>
-  <script src="js/app.js?v=10.72"></script>
+  <script src="js/translations.js?v=10.73"></script>
+  <script src="js/tawkit-engine.js?v=10.73"></script>
+  <script src="js/bylaws.js?v=10.73"></script>
+  <script src="js/site-data.js?v=10.73"></script>
+  <script src="js/auth-admin.js?v=10.73"></script>
+  <script src="js/encyclopedia-data.js?v=10.73"></script>
+  <script src="js/app.js?v=10.73"></script>
   <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-sync.js?v=10.72"></script>
+  <script src="js/firebase-sync.js?v=10.73"></script>
+  <script>
+    if ("serviceWorker" in navigator && /^https?:$/i.test(location.protocol)) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js?v=10.73").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>

@@ -56,7 +56,41 @@
   // =========================================================================
   // 1. MODAL & NAVIGATION HELPERS
   // =========================================================================
+  function isModalAllowedByVisibility(id) {
+    const vis = (S.get().visibility) || {};
+    const svcs = vis.services || {};
+    const svcMap = {
+      "modal-quran-reader": "quranReader",
+      "modal-quran-school": "quranSchool",
+      "modal-mosque": "mosque",
+      "modal-gallery": "gallery",
+      "modal-board": "board",
+      "modal-about": "about",
+      "modal-bylaws": "bylaws",
+      "modal-membership": "membership",
+      "modal-donate": "donate",
+      "modal-deals": "deals",
+      "modal-encyclopedia": "encyclopedia",
+      "modal-harstad-guide": "harstadGuide",
+      "modal-janazah": "janazah",
+      "modal-zakat": "zakat",
+      "modal-contact": "contact",
+      "modal-privacy": "privacy",
+      "modal-sitemap": "sitemap"
+    };
+    if (svcMap[id] && svcs[svcMap[id]] === false) return false;
+    if (id === "modal-fuel" && vis.fuelPrices === false) return false;
+    if (id === "modal-holidays" && vis.prayerHolidayBar === false) return false;
+    if (id === "modal-monthly-plan" && vis.prayerMonthlyBtn === false) return false;
+    if ((id === "modal-news-archive" || id === "modal-article") && vis.news === false) return false;
+    if (id === "modal-greetings" && vis.greetings === false) return false;
+    return true;
+  }
+
   function openModal(id) {
+    if (id !== "modal-admin-panel" && id !== "modal-admin-login" && !isModalAllowedByVisibility(id)) {
+      return;
+    }
     document.querySelectorAll(".modal-backdrop.open").forEach(m => {
       if (m.id !== "modal-admin-panel") m.classList.remove("open");
     });
@@ -64,6 +98,13 @@
     if (!el) return;
     renderModalContent(id);
     el.classList.add("open");
+    // Accessibility: focus the modal dialog close button or first focusable element
+    setTimeout(() => {
+      const firstBtn = el.querySelector(".modal-close, button, [href], input, select, textarea");
+      if (firstBtn && typeof firstBtn.focus === "function") {
+        try { firstBtn.focus({ preventScroll: true }); } catch {}
+      }
+    }, 30);
     // Close mobile nav & dropdown
     const nav = document.getElementById("main-nav");
     const dd = document.getElementById("pages-dropdown");
@@ -151,7 +192,7 @@
   }
 
   // =========================================================================
-  // 2B. WHATSAPP SHARE & PHONE CALENDAR (.ICS) HELPERS (7 LANGUAGES)
+  // 2B. WHATSAPP SHARE & PHONE CALENDAR (.ICS) HELPERS (9 LANGUAGES)
   // =========================================================================
   const WA_ICS_UI = {
     nb: { waBtn: "Del på WhatsApp", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", dlPdf: "Lagre PDF (A4)", dlPdfDone: "Månedsplanen (PDF) er klar og lagret.", waPdfBusy: "Lager PDF...", waPdfFallback: "PDF-filen ble lastet ned – legg den ved i WhatsApp-meldingen som åpnes.", icsBtn: "Legg til i kalender (.ics)", icsAll: "Legg alle i kalender (.ics)", icsShort: "Kalender" },
@@ -524,13 +565,13 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=10.72" class="wa-ico-img" alt="" />';
+    return '<img src="images/icon-whatsapp.png?v=10.73" class="wa-ico-img" alt="" />';
   }
   function printIconImgHtml() {
-    return '<img src="images/icon-print.png?v=10.72" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-print.png?v=10.73" class="act-ico-img" alt="" />';
   }
   function calIconImgHtml() {
-    return '<img src="images/icon-calendar.png?v=10.72" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-calendar.png?v=10.73" class="act-ico-img" alt="" />';
   }
 
   function updateWaIcsLabels() {
@@ -844,7 +885,9 @@
 
   function getFuelStationsList() {
     const s = S.get().settings || {};
-    return Array.isArray(s.fuelStations) ? s.fuelStations : [];
+    const vis = S.get().visibility || {};
+    const hidden = new Set(Array.isArray(vis.hiddenFuelStations) ? vis.hiddenFuelStations : []);
+    return (Array.isArray(s.fuelStations) ? s.fuelStations : []).filter(st => st && !hidden.has(st.id));
   }
 
   function formatFuelAge(isoStr, ui) {
@@ -1071,7 +1114,7 @@
               <p style="margin:8px 0 0;font-size:0.85rem;color:var(--ink-muted);line-height:1.6;">${U.escapeHtml(desc)}</p>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px dashed var(--border);">
-              <span class="deal-meta-dates">📅 ${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span>
+              <span class="deal-meta-dates date-with-ico"><img src="images/icon-calendar.png?v=10.73" class="date-ico-inline" alt="" /><span>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span></span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.openWeeklyBtn)}</a>
                 <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
@@ -1430,7 +1473,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=10.72")) || (await loadImg("images/logo-main.png?v=10.72"));
+    const logoIm = (await loadImg("images/logo-main.png?v=10.73")) || (await loadImg("images/logo-main.png?v=10.73"));
     if (logoIm) {
       const logoSize = 124;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -1778,13 +1821,25 @@
       ddWrap.style.display = visDdCnt > 0 ? "" : "none";
     }
 
-    // Auto-hide footer services column if all 5 community guides are hidden via Display Control
+    // Global WhatsApp share button visibility toggle
+    const showWa = vis.whatsappShare !== false;
+    document.querySelectorAll(".btn-wa-share, .btn-wa-prayer, .occasion-wa-btn").forEach(el => {
+      el.style.display = showWa ? "" : "none";
+    });
+
+    // Footer Legal & Services columns adaptive visibility
+    const ftLegCol = document.getElementById("footer-col-legal");
+    if (ftLegCol) {
+      const visLegCnt = Array.from(ftLegCol.querySelectorAll("li")).filter(li => li.style.display !== "none").length;
+      ftLegCol.style.display = (vis.footerLegal !== false && visLegCnt > 0) ? "" : "none";
+    }
     const ftSvcCol = document.getElementById("footer-col-services");
     const ftGrid = document.querySelector(".site-footer .footer-grid");
     if (ftSvcCol) {
       const visFtCnt = Array.from(ftSvcCol.querySelectorAll("li")).filter(li => li.style.display !== "none").length;
       ftSvcCol.style.display = visFtCnt > 0 ? "" : "none";
-      if (ftGrid) ftGrid.classList.toggle("cols-3", visFtCnt === 0);
+      const hiddenCols = (ftSvcCol.style.display === "none" ? 1 : 0) + (ftLegCol && ftLegCol.style.display === "none" ? 1 : 0);
+      if (ftGrid) ftGrid.classList.toggle("cols-3", hiddenCols === 1);
     }
   }
 
@@ -1833,7 +1888,7 @@
       const pTitle = kSet[0] ? pickPillarLangOrDefault(pl.title, kSet[0]) : U.pickLang(pl.title, currentLang);
       const pDesc = kSet[1] ? pickPillarLangOrDefault(pl.desc, kSet[1]) : U.pickLang(pl.desc, currentLang);
       const pBtn = kSet[2] ? pickPillarLangOrDefault(pl.btnLabel, kSet[2]) : U.pickLang(pl.btnLabel, currentLang);
-      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.72" : pl.icon) || "images/icon-about.png?v=10.72";
+      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.73" : pl.icon) || "images/icon-about.png?v=10.73";
       return `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
         <div class="pillar-main-row">
@@ -1842,7 +1897,7 @@
             <p dir="auto">${U.escapeHtml(pDesc)}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${safeImg(iconRaw, "images/icon-about.png?v=10.72")}" alt="" loading="lazy" />
+            <img src="${safeImg(iconRaw, "images/icon-about.png?v=10.73")}" alt="" loading="lazy" />
           </div>
         </div>
         <div class="pillar-footer-row">
@@ -2103,7 +2158,7 @@
           <h3 class="occasion-title">${U.escapeHtml(titleStr)}</h3>
           <p class="occasion-msg">${U.escapeHtml(msgStr)}</p>
           <div class="occasion-foot">
-            <span class="occasion-date">📅 ${U.escapeHtml(item.date || "")}</span>
+            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=10.73" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date || "")}</span></span>
             <button type="button" class="btn-wa-share occasion-wa-btn" data-wa-greeting="${U.escapeHtml(item.id)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
           </div>
         </div>
@@ -3411,7 +3466,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <img src="images/logo-main.png?v=10.72" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
+            <img src="images/logo-main.png?v=10.73" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
             <div>
               <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle)} (${spanLabel})</h2>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -3847,8 +3902,14 @@
   }
 
   function getSortedNews() {
+    const todayIso = getTodayHarstadISO();
     return (S.get().news || [])
-      .filter(item => item && item.visible !== false)
+      .filter(item => {
+        if (!item || item.visible === false) return false;
+        if (item.status === "draft") return false;
+        if (item.publishAt && String(item.publishAt).trim() > todayIso) return false;
+        return true;
+      })
       .map((item, idx) => ({ item, idx }))
       .sort((a, b) => {
         const diff = parseNewsDateScore(b.item && b.item.date) - parseNewsDateScore(a.item && a.item.date);
@@ -4024,7 +4085,7 @@
         </div>
         <div class="news-body">
           <div class="news-meta">
-            <span>📅 ${U.escapeHtml(item.date)}</span>
+            <span class="date-with-ico"><img src="images/icon-calendar.png?v=10.73" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
             ${pdfBadge}
           </div>
           <h3 class="news-card-title">${U.escapeHtml(titleStr)}</h3>
@@ -4111,7 +4172,8 @@
   }
 
   function openArticleDetail(id) {
-    const item = (S.get().news || []).find(n => n.id === id);
+    if (!isModalAllowedByVisibility("modal-article")) return;
+    const item = getSortedNews().find(n => n.id === id);
     if (!item) return;
     if ((currentLang === "fa" || currentLang === "ps") && U && typeof U.translateOneLang === "function" && item.body && typeof item.body === "object" && !item.body[currentLang]) {
       const srcL = item.body.ar ? "ar" : (item.body.en ? "en" : "nb");
@@ -4149,7 +4211,7 @@
       bodyEl.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:0.85rem;color:var(--ink-muted);">
           <span class="board-role-badge">${U.escapeHtml(getCategoryLabel(item.category))}</span>
-          <span>📅 ${U.escapeHtml(item.date)}</span>
+          <span class="date-with-ico"><img src="images/icon-calendar.png?v=10.73" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
         </div>
         <div class="article-inline-img-wrap" style="margin-top:0;">
           <img src="${safeImg(item.image, "images/mosque-exterior.jpg")}" class="inline-photo" alt="" />
@@ -4172,7 +4234,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:14px;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img src="images/logo-main.png?v=10.72" style="width:54px;height:54px;border-radius:8px;" />
+            <img src="images/logo-main.png?v=10.73" style="width:54px;height:54px;border-radius:8px;" />
             <div>
               <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(U.tMain("footerOrgName"))}</div>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -4251,7 +4313,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=10.72" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.73" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -4305,7 +4367,7 @@
   }
 
   // =========================================================================
-  // 10A. HOLY QURAN BOOK-STYLE READER (604 Pages, 7 Languages, Flip & Audio)
+  // 10A. HOLY QURAN BOOK-STYLE READER (604 Pages, 9 Languages, Flip & Audio)
   // =========================================================================
   const QURAN_SURAHS = [[1, "الفاتحة", "Al-Fatihah", 1], [2, "البقرة", "Al-Baqarah", 2], [3, "آل عمران", "Ali 'Imran", 50], [4, "النساء", "An-Nisa", 77], [5, "المائدة", "Al-Ma'idah", 106], [6, "الأنعام", "Al-An'am", 128], [7, "الأعراف", "Al-A'raf", 151], [8, "الأنفال", "Al-Anfal", 177], [9, "التوبة", "At-Tawbah", 187], [10, "يونس", "Yunus", 208], [11, "هود", "Hud", 221], [12, "يوسف", "Yusuf", 235], [13, "الرعد", "Ar-Ra'd", 249], [14, "إبراهيم", "Ibrahim", 255], [15, "الحجر", "Al-Hijr", 262], [16, "النحل", "An-Nahl", 267], [17, "الإسراء", "Al-Isra", 282], [18, "الكهف", "Al-Kahf", 293], [19, "مريم", "Maryam", 305], [20, "طه", "Taha", 312], [21, "الأنبياء", "Al-Anbya", 322], [22, "الحج", "Al-Hajj", 332], [23, "المؤمنون", "Al-Mu'minun", 342], [24, "النور", "An-Nur", 350], [25, "الفرقان", "Al-Furqan", 359], [26, "الشعراء", "Ash-Shu'ara", 367], [27, "النمل", "An-Naml", 377], [28, "القصص", "Al-Qasas", 385], [29, "العنكبوت", "Al-'Ankabut", 396], [30, "الروم", "Ar-Rum", 404], [31, "لقمان", "Luqman", 411], [32, "السجدة", "As-Sajdah", 415], [33, "الأحزاب", "Al-Ahzab", 418], [34, "سبأ", "Saba", 428], [35, "فاطر", "Fatir", 434], [36, "يس", "Ya-Sin", 440], [37, "الصافات", "As-Saffat", 446], [38, "ص", "Sad", 453], [39, "الزمر", "Az-Zumar", 458], [40, "غافر", "Ghafir", 467], [41, "فصلت", "Fussilat", 477], [42, "الشورى", "Ash-Shuraa", 483], [43, "الزخرف", "Az-Zukhruf", 489], [44, "الدخان", "Ad-Dukhan", 496], [45, "الجاثية", "Al-Jathiyah", 499], [46, "الأحقاف", "Al-Ahqaf", 502], [47, "محمد", "Muhammad", 507], [48, "الفتح", "Al-Fath", 511], [49, "الحجرات", "Al-Hujurat", 515], [50, "ق", "Qaf", 518], [51, "الذاريات", "Adh-Dhariyat", 520], [52, "الطور", "At-Tur", 523], [53, "النجم", "An-Najm", 526], [54, "القمر", "Al-Qamar", 528], [55, "الرحمن", "Al-Rahman", 531], [56, "الواقعة", "Al-Waqi'ah", 534], [57, "الحديد", "Al-Hadid", 537], [58, "المجادلة", "Al-Mujadila", 542], [59, "الحشر", "Al-Hashr", 545], [60, "الممتحنة", "Al-Mumtahanah", 549], [61, "الصف", "As-Saf", 551], [62, "الجمعة", "Al-Jumu'ah", 553], [63, "المنافقون", "Al-Munafiqun", 554], [64, "التغابن", "At-Taghabun", 556], [65, "الطلاق", "At-Talaq", 558], [66, "التحريم", "At-Tahrim", 560], [67, "الملك", "Al-Mulk", 562], [68, "القلم", "Al-Qalam", 564], [69, "الحاقة", "Al-Haqqah", 566], [70, "المعارج", "Al-Ma'arij", 568], [71, "نوح", "Nuh", 570], [72, "الجن", "Al-Jinn", 572], [73, "المزمل", "Al-Muzzammil", 574], [74, "المدثر", "Al-Muddaththir", 575], [75, "القيامة", "Al-Qiyamah", 577], [76, "الإنسان", "Al-Insan", 578], [77, "المرسلات", "Al-Mursalat", 580], [78, "النبأ", "An-Naba", 582], [79, "النازعات", "An-Nazi'at", 583], [80, "عبس", "'Abasa", 585], [81, "التكوير", "At-Takwir", 586], [82, "الانفطار", "Al-Infitar", 587], [83, "المطففين", "Al-Mutaffifin", 587], [84, "الانشقاق", "Al-Inshiqaq", 589], [85, "البروج", "Al-Buruj", 590], [86, "الطارق", "At-Tariq", 591], [87, "الأعلى", "Al-A'la", 591], [88, "الغاشية", "Al-Ghashiyah", 592], [89, "الفجر", "Al-Fajr", 593], [90, "البلد", "Al-Balad", 594], [91, "الشمس", "Ash-Shams", 595], [92, "الليل", "Al-Layl", 595], [93, "الضحى", "Ad-Duhaa", 596], [94, "الشرح", "Ash-Sharh", 596], [95, "التين", "At-Tin", 597], [96, "العلق", "Al-'Alaq", 597], [97, "القدر", "Al-Qadr", 598], [98, "البينة", "Al-Bayyinah", 598], [99, "الزلزلة", "Az-Zalzalah", 599], [100, "العاديات", "Al-'Adiyat", 599], [101, "القارعة", "Al-Qari'ah", 600], [102, "التكاثر", "At-Takathur", 600], [103, "العصر", "Al-'Asr", 601], [104, "الهمزة", "Al-Humazah", 601], [105, "الفيل", "Al-Fil", 601], [106, "قريش", "Quraysh", 602], [107, "الماعون", "Al-Ma'un", 602], [108, "الكوثر", "Al-Kawthar", 602], [109, "الكافرون", "Al-Kafirun", 603], [110, "النصر", "An-Nasr", 603], [111, "المسد", "Al-Masad", 603], [112, "الإخلاص", "Al-Ikhlas", 604], [113, "الفلق", "Al-Falaq", 604], [114, "الناس", "An-Nas", 604]];
 
@@ -5690,7 +5752,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.72" style="width:54px;height:54px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.73" style="width:54px;height:54px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:14pt;color:#0b2239;">${U.escapeHtml(U.tMain("mosqueModalTitle"))} — ${U.escapeHtml(U.tMain("brandName"))}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -5737,7 +5799,8 @@
 
     const gal = S.get().gallery || { photos: [], videos: [] };
     if (galleryMode === "photos") {
-      const items = (gal.photos || []).filter(p => p && p.visible !== false && (galleryCat === "all" || p.category === galleryCat));
+      const allowAutoNewsPhotos = !S.get().visibility || S.get().visibility.autoGalleryNews !== false;
+      const items = (gal.photos || []).filter(p => p && p.visible !== false && (allowAutoNewsPhotos || !p.sourceNewsId) && (galleryCat === "all" || p.category === galleryCat));
       gridEl.innerHTML = items.map(p => `
         <div class="gallery-card">
           <div class="gallery-media-wrap">
@@ -5851,7 +5914,7 @@
     const contentHtml = resolveAboutPageHtml();
     body.innerHTML = `
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/logo-main.png?v=10.72" alt="Logo" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
+        <img src="images/logo-main.png?v=10.73" alt="Logo" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
       </div>
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(contentHtml)}</div>
     `;
@@ -6055,7 +6118,7 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
-          <img src="images/logo-main.png?v=10.72" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.73" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
           <div>
             <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true))}</div>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -7355,7 +7418,7 @@
     body.innerHTML = `
       ${topTabsHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=10.72" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=10.73" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -7620,7 +7683,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.72" style="width:52px;height:52px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.73" style="width:52px;height:52px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -8429,7 +8492,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.72" style="width:48px;height:48px;border-radius:8px;" />
+          <img src="images/logo-main.png?v=10.73" style="width:48px;height:48px;border-radius:8px;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah)}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -8748,26 +8811,26 @@
     const visSm = (S.get().visibility) || {};
     const svSm = visSm.services || {};
     const links = [
-      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=10.72", svSm.quranReader !== false],
-      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=10.72", svSm.quranSchool !== false],
-      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=10.72", svSm.mosque !== false],
-      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=10.72", svSm.gallery !== false],
-      ["modal-board", "ddBoard", "images/icon-member.png?v=10.72", svSm.board !== false],
-      ["modal-about", "ddAbout", "images/icon-about.png?v=10.72", svSm.about !== false],
-      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=10.72", svSm.bylaws !== false],
-      ["modal-membership", "navMember", "images/icon-member.png?v=10.72", svSm.membership !== false],
-      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=10.72", svSm.donate !== false],
-      ["modal-news-archive", "navNews", "images/icon-about.png?v=10.72", visSm.news !== false],
-      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=10.72", visSm.prayerMonthlyBtn !== false],
-      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=10.72", visSm.prayerHolidayBar !== false],
-      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=10.72", svSm.encyclopedia !== false],
-      ["modal-deals", "__deals__", "images/icon-deals.png?v=10.72", svSm.deals !== false],
-      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=10.72", visSm.fuelPrices !== false],
-      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=10.72", svSm.harstadGuide !== false],
-      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=10.72", svSm.janazah !== false],
-      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=10.72", svSm.zakat !== false],
-      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=10.72", true],
-      ["modal-contact", "navContact", "images/icon-contact.png?v=10.72", svSm.contact !== false]
+      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=10.73", svSm.quranReader !== false],
+      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=10.73", svSm.quranSchool !== false],
+      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=10.73", svSm.mosque !== false],
+      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=10.73", svSm.gallery !== false],
+      ["modal-board", "ddBoard", "images/icon-member.png?v=10.73", svSm.board !== false],
+      ["modal-about", "ddAbout", "images/icon-about.png?v=10.73", svSm.about !== false],
+      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=10.73", svSm.bylaws !== false],
+      ["modal-membership", "navMember", "images/icon-member.png?v=10.73", svSm.membership !== false],
+      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=10.73", svSm.donate !== false],
+      ["modal-news-archive", "navNews", "images/icon-about.png?v=10.73", visSm.news !== false],
+      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=10.73", visSm.prayerMonthlyBtn !== false],
+      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=10.73", visSm.prayerHolidayBar !== false],
+      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=10.73", svSm.encyclopedia !== false],
+      ["modal-deals", "__deals__", "images/icon-deals.png?v=10.73", svSm.deals !== false],
+      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=10.73", visSm.fuelPrices !== false],
+      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=10.73", svSm.harstadGuide !== false],
+      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=10.73", svSm.janazah !== false],
+      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=10.73", svSm.zakat !== false],
+      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=10.73", svSm.privacy !== false],
+      ["modal-contact", "navContact", "images/icon-contact.png?v=10.73", svSm.contact !== false]
     ].filter(x => x[3]);
 
     const getSitemapLabel = (key) => {
@@ -9942,6 +10005,19 @@
         const isRtlBook = (quranViewMode || (currentLang === "ar" ? "book" : "trans")) === "book" || isRtlLangCode(currentLang);
         if (e.key === "ArrowLeft") { e.preventDefault(); stepQuranPage(isRtlBook ? 1 : -1); return; }
         if (e.key === "ArrowRight") { e.preventDefault(); stepQuranPage(isRtlBook ? -1 : 1); return; }
+      }
+      if (e.key === "Tab") {
+        const openModals = Array.from(document.querySelectorAll(".modal-backdrop.open"));
+        const topModal = openModals[openModals.length - 1];
+        if (topModal) {
+          const focusables = Array.from(topModal.querySelectorAll('button:not([disabled]), [href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+            .filter(el => el.offsetParent !== null);
+          if (focusables.length) {
+            const first = focusables[0], last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); return; }
+            if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); return; }
+          }
+        }
       }
       if (e.key === "Escape") {
         document.querySelectorAll(".modal-backdrop.open").forEach(m => {

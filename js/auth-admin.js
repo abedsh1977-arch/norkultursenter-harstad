@@ -45,7 +45,7 @@
   const ADMIN_MAX_FAILED_ATTEMPTS = 5;
   const ADMIN_LOCKOUT_MS = 5 * 60 * 1000;
 
-  const ADMIN_I18N = {"nb": {"wrongCreds": "Feil brukernavn eller passord.", "autoTransBtn": "🌐 Oversett automatisk til alle 9 språk", "translating": "Oversetter til alle 9 språk...", "transDone": "Oversatt og fylt ut for alle 9 språk! Du kan justere tekstene før lagring.", "savedOk": "Lagret og oppdatert på nettstedet!", "confirmDel": "Er du sikker på at du vil slette dette elementet?", "addNewsHead": "Legg til / Rediger nyhet eller aktivitet", "publishedNewsHead": "Publiserte nyheter & aktiviteter (klikk Rediger for å endre tekst/bilder)", "lblTitle": "Tittel", "lblExcerpt": "Kort sammendrag", "lblBody": "Fulltekst (bruk [IMG1], [IMG2] for å plassere bilder midt i teksten)", "lblCat": "Kategori", "lblDate": "Dato", "lblCoverImg": "Hovedbilde (vannmerke legges automatisk øverst til venstre)", "lblInlineImgs": "Bilder inne i teksten (slik som iHarstad)", "btnAddInline": "+ Legg til bilde i teksten", "lblPdf": "PDF-vedlegg (valgfritt – kan åpnes og lastes ned)", "btnPublish": "Publiser / Lagre nyhet", "btnNewItem": "+ Nytt innlegg", "tickerHead": "Administrer nyhetsstripe (varighet & alle 9 språk)", "lblTickerText": "Kunngjøringstekst", "lblStartDate": "Vis fra dato", "lblEndDate": "Vis til dato", "lblActive": "Aktiv", "knightHead": "Månedens Ridder (Fares al-Shahr) – Koranskolen", "lblStudentName": "Barnets navn", "lblMonth": "Måned / År", "lblPhoto": "Bilde (last opp)", "lblEncouragement": "Oppmuntrende tekst", "btnArchiveKnight": "Lagre & flytt forrige til arkiv", "quranInfoHead": "Beskrivelse & timeplan – Koranskolen", "lblSchedule": "Tidspunkt & sted", "galleryPhotoHead": "Legg til bilde i bildealbum (6 kategorier + vannmerke)", "galleryVideoHead": "Legg til video i videogalleri (YouTube / MP4)", "lblCaption": "Bildetekst / Tittel", "lblVideoUrl": "YouTube-lenke eller MP4-URL", "btnAddPhoto": "+ Last opp bilde", "btnAddVideo": "+ Legg til video", "membersHead": "Medlemsregister – Søk, import, eksport & 15-årsrapport", "btnAddMember": "+ Legg til medlem", "colName": "Navn", "colFnr": "Fødselsnr.", "colAge": "Alder nå / ved reg.", "colPhone": "Telefon", "colAddress": "Adresse", "colGroup": "Gruppe", "colStatus": "Status", "colActions": "Handlinger", "statusActive": "Aktiv", "statusWithdrawn": "Utmeldt", "needs15Confirm": "Trenger 15-års bekreftelse", "confirmed15": "Bekreftet", "markConfirmed": "Bekreft 15+", "importDone": "Importerte medlemmer:", "smsHead": "Utsending av gruppe-SMS til medlemmer & komiteer", "lblTargetGroup": "Velg mottakergruppe", "lblSmsMsg": "SMS-melding", "lblRecipients": "Gyldige telefonnumre (+47):", "btnExportSms": "Eksporter SMS-liste (CSV)", "btnSendSms": "Send via SMS-gateway", "smsGatewayNote": "Når SMS-kreditt kjøpes (f.eks. Sveve, Link Mobility eller Twilio), legg inn API-URL i Konstanter for direkte utsending.", "smsReadyMsg": "Klar for utsending til valgt gruppe! CSV/API-data generert.", "boardMgrHead": "Administrer styremedlemmer (med kvalifikasjoner & erfaring)", "lblRole": "Rolle / Verv", "lblBio": "Kvalifikasjoner og erfaring", "btnAddBoard": "+ Lagre styremedlem", "donateMgrHead": "Donasjoner – Vipps, bankkonto & QR-kode", "lblVippsNum": "Vipps-nummer", "lblBankAcc": "Bankkontonummer", "lblVippsQr": "Vipps QR-kode (bilde)", "constantsHead": "Nettstedets konstanter, kategorier, Tawkit & BankID", "lblNewCat": "Ny nyhetskategori (navn)", "btnAddCat": "+ Legg til kategori", "lblCarouselSec": "Bildegalleri-intervall (sekunder)", "lblTawkitImport": "Importer Tawkit bønnetider (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "Lagre alle innstillinger"}, "en": {"wrongCreds": "Invalid username or password.", "autoTransBtn": "🌐 Auto-translate to all 9 languages", "translating": "Translating to all 9 languages...", "transDone": "Translated across all 9 languages! You may fine-tune before saving.", "savedOk": "Saved and updated live on the website!", "confirmDel": "Are you sure you want to delete this item?", "addNewsHead": "Add / Edit News or Activity", "publishedNewsHead": "Published News & Activities (click Edit to update text/images)", "lblTitle": "Title", "lblExcerpt": "Short Summary", "lblBody": "Full Article Text (use [IMG1], [IMG2] to place photos inline between paragraphs)", "lblCat": "Category", "lblDate": "Date", "lblCoverImg": "Main Image (top-left NKS watermark applied automatically)", "lblInlineImgs": "Inline Images Inside Text (editorial layout)", "btnAddInline": "+ Add Inline Image", "lblPdf": "PDF Attachment (optional – viewable & downloadable)", "btnPublish": "Publish / Save Article", "btnNewItem": "+ New Post", "tickerHead": "Manage News Ticker (Duration & All 9 Languages)", "lblTickerText": "Announcement Text", "lblStartDate": "Display From Date", "lblEndDate": "Display Until Date", "lblActive": "Active", "knightHead": "Knight of the Month – Quran School", "lblStudentName": "Child's Name", "lblMonth": "Month / Year", "lblPhoto": "Photo (upload)", "lblEncouragement": "Encouraging Message", "btnArchiveKnight": "Save & Archive Previous", "quranInfoHead": "Quran School Description & Schedule", "lblSchedule": "Time & Location", "galleryPhotoHead": "Add Photo to Album (6 Categories + Watermark)", "galleryVideoHead": "Add Video to Gallery (YouTube / MP4)", "lblCaption": "Caption / Title", "lblVideoUrl": "YouTube Link or MP4 URL", "btnAddPhoto": "+ Upload Photo", "btnAddVideo": "+ Add Video", "membersHead": "Members Registry – Search, Import, Export & Under-15 Report", "btnAddMember": "+ Add Member", "colName": "Name", "colFnr": "National ID", "colAge": "Age Now / At Reg.", "colPhone": "Phone", "colAddress": "Address", "colGroup": "Group", "colStatus": "Status", "colActions": "Actions", "statusActive": "Active", "statusWithdrawn": "Withdrawn", "needs15Confirm": "Needs Age-15 Confirmation", "confirmed15": "Confirmed", "markConfirmed": "Confirm 15+", "importDone": "Imported members:", "smsHead": "Bulk SMS Dispatch to Members & Committees", "lblTargetGroup": "Select Recipient Group", "lblSmsMsg": "SMS Message", "lblRecipients": "Valid Phone Numbers (+47):", "btnExportSms": "Export SMS Batch (CSV)", "btnSendSms": "Send via SMS Gateway", "smsGatewayNote": "Once SMS credits are purchased (e.g. Sveve, Link Mobility, Twilio), configure the API URL in Constants for direct sending.", "smsReadyMsg": "Ready for dispatch to selected group! Batch prepared.", "boardMgrHead": "Manage Board Members (with Qualifications & Experience)", "lblRole": "Role / Position", "lblBio": "Qualifications & Experience", "btnAddBoard": "+ Save Board Member", "donateMgrHead": "Donations – Vipps, Bank Account & QR Code", "lblVippsNum": "Vipps Number", "lblBankAcc": "Bank Account Number", "lblVippsQr": "Vipps QR Code (image)", "constantsHead": "Site Constants, Categories, Tawkit & BankID", "lblNewCat": "New News Category (name)", "btnAddCat": "+ Add Category", "lblCarouselSec": "Hero Carousel Interval (seconds)", "lblTawkitImport": "Import Tawkit Prayer Times (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "Save All Settings"}, "ar": {"wrongCreds": "اسم المستخدم أو كلمة المرور غير صحيحة.", "autoTransBtn": "🌐 ترجمة تلقائية لجميع اللغات التسع", "translating": "جارٍ الترجمة إلى جميع اللغات التسع...", "transDone": "تمت الترجمة وتعبئة جميع اللغات التسع! يمكنك مراجعتها قبل الحفظ.", "savedOk": "تم الحفظ وتحديث الموقع بنجاح!", "confirmDel": "هل أنت متأكد من حذف هذا العنصر؟", "addNewsHead": "إضافة / تعديل خبر أو نشاط", "publishedNewsHead": "الأخبار والأنشطة المنشورة (اضغط تعديل لتغيير النص أو الصور)", "lblTitle": "عنوان الخبر أو النشاط", "lblExcerpt": "ملخص قصير", "lblBody": "نص الخبر الكامل (استخدم [IMG1] و [IMG2] لوضع صور بين فقرات النص)", "lblCat": "التصنيف", "lblDate": "التاريخ", "lblCoverImg": "الصورة الرئيسية (يُضاف الشعار المائي الصغير أعلى اليسار تلقائياً)", "lblInlineImgs": "صور إضافية بين النص (بأسلوب صحيفة iHarstad)", "btnAddInline": "+ إضافة صورة بين النص", "lblPdf": "مرفق PDF (اختياري – قابل للفتح والتنزيل)", "btnPublish": "نشر / حفظ التعديلات", "btnNewItem": "+ إضافة خبر جديد", "tickerHead": "إدارة شريط الأخبار المتحرك (تحديد فترة العرض واللغات التسع)", "lblTickerText": "نص الإعلان في الشريط", "lblStartDate": "عرض من تاريخ", "lblEndDate": "عرض حتى تاريخ", "lblActive": "مفعّل", "knightHead": "ركن «فارس الشهر» – مدرسة القرآن الكريم", "lblStudentName": "اسم الطفل", "lblMonth": "الشهر / السنة", "lblPhoto": "صورة الطفل", "lblEncouragement": "الكلمة التشجيعية للطفل", "btnArchiveKnight": "حفظ ونقل الفارس السابق للأرشيف", "quranInfoHead": "نبذة ومواعيد مدرسة القرآن الكريم", "lblSchedule": "الأوقات والمكان", "galleryPhotoHead": "إضافة صورة لألبوم الصور (6 تصنيفات + وسم مائي)", "galleryVideoHead": "إضافة فيديو لمعرض الفيديوهات (YouTube / MP4)", "lblCaption": "وصف / عنوان", "lblVideoUrl": "رابط يوتيوب أو فيديو MP4", "btnAddPhoto": "+ رفع صورة للألبوم", "btnAddVideo": "+ إضافة فيديو", "membersHead": "إدارة الأعضاء – البحث، استيراد Excel، الطباعة وتقرير ما قبل 15 سنة", "btnAddMember": "+ إضافة عضو يدوياً", "colName": "الاسم", "colFnr": "الرقم الوطني", "colAge": "العمر الآن / عند التسجيل", "colPhone": "الهاتف", "colAddress": "العنوان", "colGroup": "المجموعة", "colStatus": "الحالة", "colActions": "إجراءات", "statusActive": "فعّال", "statusWithdrawn": "منسحب", "needs15Confirm": "يحتاج طلب تأكيد (سُجّل قبل 15)", "confirmed15": "مؤكّد", "markConfirmed": "تأكيد العضوية", "importDone": "عدد الأعضاء المستوردين:", "smsHead": "إرسال رسائل نصية جماعية (SMS) للأعضاء واللجان ومجلس الإدارة", "lblTargetGroup": "اختر المجموعة المستهدفة", "lblSmsMsg": "نص الرسالة النصية", "lblRecipients": "أرقام الهواتف الصحيحة (+47):", "btnExportSms": "تصدير أرقام الدفعة (CSV)", "btnSendSms": "إرسال عبر بوابة الرسائل", "smsGatewayNote": "عند شراء رصيد رسائل من شركة اتصالات (مثل Sveve أو Link Mobility أو Twilio)، أدخل رابط البوابة في صفحة الثوابت للإرسال المباشر.", "smsReadyMsg": "تم تجهيز أرقام المجموعة بصيغة صحيحة وجاهزة للإرسال!", "boardMgrHead": "إدارة أعضاء مجلس الإدارة (البيانات، التواصل، المؤهلات والخبرات)", "lblRole": "المنصب / الصفة", "lblBio": "نبذة عن المؤهلات والخبرات", "btnAddBoard": "+ حفظ عضو المجلس", "donateMgrHead": "بيانات التبرع – Vipps، الحساب البنكي ورمز QR", "lblVippsNum": "رقم Vipps", "lblBankAcc": "رقم الحساب البنكي", "lblVippsQr": "صورة رمز Vipps (QR)", "constantsHead": "صفحة ثوابت الموقع والتصنيفات ومواقيت Tawkit و BankID", "lblNewCat": "إضافة تصنيف جديد للأخبار", "btnAddCat": "+ إضافة تصنيف", "lblCarouselSec": "مدة انتقال المعرض الرئيسي (ثانية)", "lblTawkitImport": "استيراد جدول Tawkit (CSV/JSON)", "lblBankIdIssuer": "رابط مزوّد BankID OIDC", "lblBankIdClient": "معرّف تطبيق BankID Client ID", "lblSmsApi": "رابط بوابة الرسائل SMS Gateway API", "btnSaveSettings": "حفظ كافة الثوابت والإعدادات"}, "ur": {"wrongCreds": "غلط صارف نام یا پاس ورڈ۔", "autoTransBtn": "🌐 تمام 9 زبانوں میں خودکار ترجمہ کریں", "translating": "تمام 9 زبانوں میں ترجمہ ہو رہا ہے...", "transDone": "تمام 9 زبانوں میں ترجمہ مکمل ہو گیا!", "savedOk": "تبدیلیاں محفوظ ہو گئیں!", "confirmDel": "کیا آپ واقعی یہ آئٹم حذف کرنا چاہتے ہیں؟", "addNewsHead": "خبر یا سرگرمی شامل / ترمیم کریں", "publishedNewsHead": "شائع شدہ خبریں اور سرگرمیاں", "lblTitle": "عنوان", "lblExcerpt": "مختصر خلاصہ", "lblBody": "مکمل متن (تصاویر کے لیے [IMG1]، [IMG2] استعمال کریں)", "lblCat": "زمرہ", "lblDate": "تاریخ", "lblCoverImg": "مرکزی تصویر (اوپر بائیں واٹر مارک خودکار شامل ہوگا)", "lblInlineImgs": "متن کے درمیان اضافی تصاویر", "btnAddInline": "+ متن میں تصویر شامل کریں", "lblPdf": "PDF فائل (اختیاری)", "btnPublish": "محفوظ / شائع کریں", "btnNewItem": "+ نئی پوسٹ", "tickerHead": "نیوز ٹکر (مدت اور تمام 7 زبانیں)", "lblTickerText": "اعلان کا متن", "lblStartDate": "شروع کی تاریخ", "lblEndDate": "اختتام کی تاریخ", "lblActive": "فعال", "knightHead": "مہینے کا ستارہ – قرآن اسکول", "lblStudentName": "بچے کا نام", "lblMonth": "مہینہ / سال", "lblPhoto": "تصویر", "lblEncouragement": "حوصلہ افزا پیغام", "btnArchiveKnight": "محفوظ کریں اور گزشتہ کو آرکائیو کریں", "quranInfoHead": "قرآن اسکول کی تفصیل اور اوقات", "lblSchedule": "اوقات اور مقام", "galleryPhotoHead": "فوٹو البم میں تصویر شامل کریں (6 زمرے)", "galleryVideoHead": "ویڈیو گیلری میں ویڈیو شامل کریں", "lblCaption": "تفصیل / عنوان", "lblVideoUrl": "YouTube یا MP4 لنک", "btnAddPhoto": "+ تصویر اپ لوڈ کریں", "btnAddVideo": "+ ویڈیو شامل کریں", "membersHead": "ارکان رجسٹر – تلاش، امپورٹ، پرنٹ اور 15 سال رپورٹ", "btnAddMember": "+ رکن شامل کریں", "colName": "نام", "colFnr": "شناختی نمبر", "colAge": "عمر (موجودہ / رجسٹریشن)", "colPhone": "فون", "colAddress": "پتہ", "colGroup": "گروپ", "colStatus": "حیثیت", "colActions": "عمل", "statusActive": "فعال", "statusWithdrawn": "دستبردار", "needs15Confirm": "15 سال تصدیق درکار", "confirmed15": "تصدیق شدہ", "markConfirmed": "تصدیق کریں", "importDone": "امپورٹ شدہ ارکان:", "smsHead": "ارکان اور کمیٹیوں کو گروپ ایس ایم ایس", "lblTargetGroup": "گروپ منتخب کریں", "lblSmsMsg": "ایس ایم ایس پیغام", "lblRecipients": "درست فون نمبرز (+47):", "btnExportSms": "CSV ایکسپورٹ کریں", "btnSendSms": "SMS گیٹ وے سے بھیجیں", "smsGatewayNote": "کریڈٹ خریدنے کے بعد SMS API URL ترتیبات میں شامل کریں۔", "smsReadyMsg": "گروپ ایس ایم ایس فہرست تیار ہے!", "boardMgrHead": "بورڈ ارکان (قابلیت، تجربہ اور رابطہ)", "lblRole": "عہدہ", "lblBio": "قابلیت اور تجربہ", "btnAddBoard": "+ بورڈ رکن محفوظ کریں", "donateMgrHead": "عطیات – Vipps، بینک اکاؤنٹ اور QR کوڈ", "lblVippsNum": "Vipps نمبر", "lblBankAcc": "بینک اکاؤنٹ نمبر", "lblVippsQr": "Vipps QR تصویر", "constantsHead": "سائٹ ترتیبات، زمرے، Tawkit اور BankID", "lblNewCat": "نیا زمرہ", "btnAddCat": "+ زمرہ شامل کریں", "lblCarouselSec": "سلائیڈر کا وقفہ (سیکنڈ)", "lblTawkitImport": "Tawkit فائل امپورٹ (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "تمام ترتیبات محفوظ کریں"}, "so": {"wrongCreds": "Magaca ama furaha sirta ahi ma saxna.", "autoTransBtn": "🌐 Si toos ah ugu turjun 9-ka luqadood", "translating": "Waa la turjumayaa...", "transDone": "Waxaa loo turjumay dhammaan 9-ka luqadood!", "savedOk": "Waa la kaydiyay oo bogga waa la cusboonaysiiyay!", "confirmDel": "Ma hubtaa inaad tirtirto?", "addNewsHead": "Ku dar / Wax ka beddel War ama Hawl", "publishedNewsHead": "Wararka & Hawlaha la daabacay", "lblTitle": "Cinwaanka", "lblExcerpt": "Soo koobid", "lblBody": "Qoraalka buuxa (isticmaal [IMG1], [IMG2] sawirrada dhexda)", "lblCat": "Qaybta", "lblDate": "Taariikhda", "lblCoverImg": "Sawirka koowaad (calaamadda NKS waa la saaraa)", "lblInlineImgs": "Sawirro dheeraad ah oo qoraalka dhexdiisa ah", "btnAddInline": "+ Ku dar sawir dhexda ah", "lblPdf": "Faylka PDF (ikhtiyaari)", "btnPublish": "Daabac / Kaydi", "btnNewItem": "+ War cusub", "tickerHead": "Maamul Xariijinta Wararka (Muddada & 9-ka luqadood)", "lblTickerText": "Qoraalka ogeysiiska", "lblStartDate": "Laga bilaabo", "lblEndDate": "Ilaa taariikhda", "lblActive": "Shaqaynaya", "knightHead": "Geesiga Bisha – Dugsiga Quraanka", "lblStudentName": "Magaca ilmaha", "lblMonth": "Bisha / Sannadka", "lblPhoto": "Sawirka", "lblEncouragement": "Fariinta dhiirrigelinta", "btnArchiveKnight": "Kaydi & keydi kii hore", "quranInfoHead": "Faahfaahinta & Jadwalka Dugsiga Quraanka", "lblSchedule": "Waqtiga & Goobta", "galleryPhotoHead": "Ku dar sawir (6 qaybood + calaamad)", "galleryVideoHead": "Ku dar muuqaal (YouTube / MP4)", "lblCaption": "Sharaxaad / Cinwaan", "lblVideoUrl": "Linkiga YouTube ama MP4", "btnAddPhoto": "+ Soo geli sawir", "btnAddVideo": "+ Ku dar muuqaal", "membersHead": "Diiwaanka Xubnaha – Raadin, Excel & Warbixinta 15 sano", "btnAddMember": "+ Ku dar xubin", "colName": "Magaca", "colFnr": "Aqoonsiga", "colAge": "Da'da", "colPhone": "Telefoonka", "colAddress": "Ciwaanka", "colGroup": "Kooxda", "colStatus": "Xaaladda", "colActions": "Ficillo", "statusActive": "Firfircoon", "statusWithdrawn": "Ka baxay", "needs15Confirm": "U baahan xaqiijin 15+", "confirmed15": "La xaqiijiyay", "markConfirmed": "Xaqiiji", "importDone": "Xubnaha la soo geliyay:", "smsHead": "Diridda Fariin-wadareedka SMS", "lblTargetGroup": "Dooro kooxda", "lblSmsMsg": "Fariinta SMS", "lblRecipients": "Lambarrada saxda ah (+47):", "btnExportSms": "Dhoofi liiska SMS (CSV)", "btnSendSms": "Dir SMS", "smsGatewayNote": "Ku dar API URL ee SMS marka aad iibsato dhibcaha SMS.", "smsReadyMsg": "Liiska SMS waa diyaar!", "boardMgrHead": "Guddiga Maamulka (Aqoon & Khibrad)", "lblRole": "Xilka", "lblBio": "Aqoonta & Khibradda", "btnAddBoard": "+ Kaydi xubinta guddiga", "donateMgrHead": "Tabaruca – Vipps, Bangiga & QR", "lblVippsNum": "Lambarka Vipps", "lblBankAcc": "Koontada Bangiga", "lblVippsQr": "Sawirka QR Vipps", "constantsHead": "Goobta, Qaybaha, Tawkit & BankID", "lblNewCat": "Qayb warar cusub", "btnAddCat": "+ Ku dar qayb", "lblCarouselSec": "Waqtiga beddelka sawirrada (ilbiriqsi)", "lblTawkitImport": "Soo geli Tawkit (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "Kaydi dhammaan"}, "tr": {"wrongCreds": "Hatalı kullanıcı adı veya şifre.", "autoTransBtn": "🌐 Tüm 9 dile otomatik çevir", "translating": "9 dile çevriliyor...", "transDone": "Tüm 9 dile çevrildi! Kaydetmeden önce düzenleyebilirsiniz.", "savedOk": "Kaydedildi ve sitede güncellendi!", "confirmDel": "Bu öğeyi silmek istediğinizden emin misiniz?", "addNewsHead": "Haber / Etkinlik Ekle veya Düzenle", "publishedNewsHead": "Yayınlanan Haberler & Etkinlikler", "lblTitle": "Başlık", "lblExcerpt": "Kısa Özet", "lblBody": "Tam Metin (metin içi görsel için [IMG1], [IMG2] kullanın)", "lblCat": "Kategori", "lblDate": "Tarih", "lblCoverImg": "Ana Görsel (sol üst filigran otomatik eklenir)", "lblInlineImgs": "Metin İçi Görseller", "btnAddInline": "+ Metin İçi Görsel Ekle", "lblPdf": "PDF Eki (isteğe bağlı)", "btnPublish": "Yayınla / Kaydet", "btnNewItem": "+ Yeni İçerik", "tickerHead": "Haber Bandı Yönetimi (Süre & 9 Dil)", "lblTickerText": "Duyuru Metni", "lblStartDate": "Başlangıç Tarihi", "lblEndDate": "Bitiş Tarihi", "lblActive": "Aktif", "knightHead": "Ayın Örnek Öğrencisi – Kur'an Okulu", "lblStudentName": "Öğrencinin Adı", "lblMonth": "Ay / Yıl", "lblPhoto": "Fotoğraf", "lblEncouragement": "Teşvik Mesajı", "btnArchiveKnight": "Kaydet & Öncekini Arşivle", "quranInfoHead": "Kur'an Okulu Açıklama & Program", "lblSchedule": "Saat ve Yer", "galleryPhotoHead": "Albüme Fotoğraf Ekle (6 Kategori + Filigran)", "galleryVideoHead": "Video Galerisine Ekle (YouTube / MP4)", "lblCaption": "Başlık / Açıklama", "lblVideoUrl": "YouTube veya MP4 Bağlantısı", "btnAddPhoto": "+ Fotoğraf Yükle", "btnAddVideo": "+ Video Ekle", "membersHead": "Üye Kayıtları – Arama, Excel & 15 Yaş Raporu", "btnAddMember": "+ Üye Ekle", "colName": "Ad Soyad", "colFnr": "Kimlik No", "colAge": "Yaş (Şimdi / Kayıt)", "colPhone": "Telefon", "colAddress": "Adres", "colGroup": "Grup", "colStatus": "Durum", "colActions": "İşlemler", "statusActive": "Aktif", "statusWithdrawn": "Ayrılmış", "needs15Confirm": "15+ Onayı Gerekli", "confirmed15": "Onaylandı", "markConfirmed": "Onayla", "importDone": "İçe aktarılan üye sayısı:", "smsHead": "Üyeler ve Komiteler İçin Toplu SMS", "lblTargetGroup": "Hedef Grup Seçin", "lblSmsMsg": "SMS Mesajı", "lblRecipients": "Geçerli Numaralar (+47):", "btnExportSms": "SMS Listesini Dışa Aktar (CSV)", "btnSendSms": "SMS Geçidi ile Gönder", "smsGatewayNote": "SMS kredisi satın alındığında Sabitler sekmesinden API URL'sini ekleyin.", "smsReadyMsg": "SMS grubu gönderime hazır!", "boardMgrHead": "Yönetim Kurulu (Nitelikler ve Deneyim)", "lblRole": "Görev", "lblBio": "Nitelikler ve Deneyim", "btnAddBoard": "+ Kurul Üyesini Kaydet", "donateMgrHead": "Bağış – Vipps, Banka Hesabı & QR Kodu", "lblVippsNum": "Vipps Numarası", "lblBankAcc": "Banka Hesap Numarası", "lblVippsQr": "Vipps QR Kodu (görsel)", "constantsHead": "Site Sabitleri, Kategoriler, Tawkit & BankID", "lblNewCat": "Yeni Haber Kategorisi", "btnAddCat": "+ Kategori Ekle", "lblCarouselSec": "Slayt Geçiş Süresi (saniye)", "lblTawkitImport": "Tawkit Vakit İçe Aktar (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "Tüm Ayarları Kaydet"}, "ku": {"wrongCreds": "Navê bikarhêner an şîfre şaş e.", "autoTransBtn": "🌐 Bi xweber wergerîne hemû 9 zimanan", "translating": "Tê wergerandin...", "transDone": "Ji bo hemû 9 zimanan hat wergerandin!", "savedOk": "Hat tomarkirin û nûkirin!", "confirmDel": "Tu piştrast î ku dixwazî jê bibî?", "addNewsHead": "Nûçe / Çalakî Zêde bike an Biguherîne", "publishedNewsHead": "Nûçe & Çalakiyên Weşandî", "lblTitle": "Sernav", "lblExcerpt": "Kurte", "lblBody": "Nivîsa temam (ji bo wêneyên nav nivîsê [IMG1], [IMG2] bikar bîne)", "lblCat": "Beş", "lblDate": "Dîrok", "lblCoverImg": "Wêneyê Sereke (nîşana NKS li jor-çepê tê zêdekirin)", "lblInlineImgs": "Wêneyên Nav Nivîsê", "btnAddInline": "+ Wêne li nav nivîsê zêde bike", "lblPdf": "Pêveka PDF (bijarte)", "btnPublish": "Weşîne / Tomar bike", "btnNewItem": "+ Nûçeya nû", "tickerHead": "Şerîta Nûçeyan (Dem & 9 Ziman)", "lblTickerText": "Nivîsa daxuyaniyê", "lblStartDate": "Ji dîroka", "lblEndDate": "Heta dîroka", "lblActive": "Çalak", "knightHead": "Xwendekarê Mehê – Dibistana Quranê", "lblStudentName": "Navê zarokî", "lblMonth": "Meh / Sal", "lblPhoto": "Wêne", "lblEncouragement": "Peyama teşwîqê", "btnArchiveKnight": "Tomar bike & yê berê arşîv bike", "quranInfoHead": "Danasîn & Bernameya Dibistana Quranê", "lblSchedule": "Dem & Cih", "galleryPhotoHead": "Wêne li Albûmê Zêde bike (6 Beş)", "galleryVideoHead": "Vîdyo Zêde bike (YouTube / MP4)", "lblCaption": "Sernav / Şîrove", "lblVideoUrl": "Girêdana YouTube an MP4", "btnAddPhoto": "+ Wêne bar bike", "btnAddVideo": "+ Vîdyo zêde bike", "membersHead": "Tomara Endaman – Lêgerîn, Excel & Rapora Berî 15 Salî", "btnAddMember": "+ Endam zêde bike", "colName": "Nav", "colFnr": "Nasname", "colAge": "Temen", "colPhone": "Telefon", "colAddress": "Navnîşan", "colGroup": "Kom", "colStatus": "Rewş", "colActions": "Kiryar", "statusActive": "Çalak", "statusWithdrawn": "Vekişiya", "needs15Confirm": "Pêdivî bi piştrastkirinê", "confirmed15": "Piştrastkirî", "markConfirmed": "Piştrast bike", "importDone": "Endamên hatin anîn:", "smsHead": "Şandina SMS a Komî ji bo Endaman", "lblTargetGroup": "Komê hilbijêre", "lblSmsMsg": "Peyama SMS", "lblRecipients": "Hejmarên derbasdar (+47):", "btnExportSms": "Lîsteya SMS derxe (CSV)", "btnSendSms": "Bi rêya SMS Gateway bişîne", "smsGatewayNote": "Dema krediya SMS were kirîn, API URL li beşa Sabît binivîse.", "smsReadyMsg": "Lîsteya SMS amade ye!", "boardMgrHead": "Desteya Rêveber (Jêhatîbûn & Ezmûn)", "lblRole": "Erk", "lblBio": "Jêhatîbûn û Ezmûn", "btnAddBoard": "+ Endamê Desteyê tomar bike", "donateMgrHead": "Bexş – Vipps, Hesabê Bankê & QR", "lblVippsNum": "Hejmara Vipps", "lblBankAcc": "Hejmara Hesabê Bankê", "lblVippsQr": "Wêneyê QR Vipps", "constantsHead": "Sabîtên Malperê, Beş, Tawkit & BankID", "lblNewCat": "Beşa nû ya nûçeyan", "btnAddCat": "+ Beş zêde bike", "lblCarouselSec": "Dema guherîna wêneyan (çirke)", "lblTawkitImport": "Tawkit bîne (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "Hemû mîhengan tomar bike"}, "fa": {"wrongCreds": "نام کاربری یا رمز عبور نادرست است.", "autoTransBtn": "🌐 ترجمه خودکار به همه ۹ زبان", "translating": "در حال ترجمه به همه ۹ زبان...", "transDone": "به همه ۹ زبان ترجمه شد! پیش از ذخیره می‌توانید آن را بررسی کنید.", "savedOk": "ذخیره و در سایت به‌روزرسانی شد!", "confirmDel": "آیا مطمئن هستید که می‌خواهید این مورد را حذف کنید؟", "addNewsHead": "افزودن / ویرایش خبر یا فعالیت", "publishedNewsHead": "اخبار و فعالیت‌های منتشرشده (برای تغییر روی ویرایش کلیک کنید)", "lblTitle": "عنوان خبر یا فعالیت", "lblExcerpt": "خلاصه کوتاه", "lblBody": "متن کامل (از [IMG1] و [IMG2] برای قرار دادن عکس در میان متن استفاده کنید)", "lblCat": "دسته‌بندی", "lblDate": "تاریخ", "lblCoverImg": "تصویر اصلی (نشان آبی مرکز خودکار در بالا-چپ افزوده می‌شود)", "lblInlineImgs": "تصاویر اضافی درون متن", "btnAddInline": "+ افزودن تصویر درون متن", "lblPdf": "فایل ضمیمه PDF (اختیاری)", "btnPublish": "انتشار / ذخیره تغییرات", "btnNewItem": "+ مطلب جدید", "tickerHead": "مدیریت نوار اخبار متحرک (مدت نمایش و همه ۹ زبان)", "lblTickerText": "متن اطلاعیه در نوار", "lblStartDate": "نمایش از تاریخ", "lblEndDate": "نمایش تا تاریخ", "lblActive": "فعال", "knightHead": "بخش «قهرمان ماه» – مکتب قرآن کریم", "lblStudentName": "نام کودک", "lblMonth": "ماه / سال", "lblPhoto": "عکس کودک", "lblEncouragement": "پیام تشویقی برای کودک", "btnArchiveKnight": "ذخیره و انتقال قبلی به آرشیف", "quranInfoHead": "معرفی و اوقات مکتب قرآن کریم", "lblSchedule": "زمان و مکان", "galleryPhotoHead": "افزودن عکس به آلبوم (۶ دسته + نشان آبی)", "galleryVideoHead": "افزودن ویدیو به گالری (YouTube / MP4)", "lblCaption": "توضیح / عنوان", "lblVideoUrl": "لینک یوتیوب یا ویدیوی MP4", "btnAddPhoto": "+ آپلود عکس", "btnAddVideo": "+ افزودن ویدیو", "membersHead": "مدیریت اعضا – جستجو، ورود Excel، چاپ و گزارش زیر ۱۵ سال", "btnAddMember": "+ افزودن عضو", "colName": "نام", "colFnr": "شماره ملی", "colAge": "سن فعلی / هنگام ثبت", "colPhone": "تیلفون", "colAddress": "آدرس", "colGroup": "گروه", "colStatus": "وضعیت", "colActions": "عملیات", "statusActive": "فعال", "statusWithdrawn": "منصرف‌شده", "needs15Confirm": "نیاز به تأیید ۱۵+ سال", "confirmed15": "تأییدشده", "markConfirmed": "تأیید ۱۵+", "importDone": "تعداد اعضای واردشده:", "smsHead": "ارسال پیامک گروهی (SMS) به اعضا و کمیته‌ها", "lblTargetGroup": "انتخاب گروه گیرندگان", "lblSmsMsg": "متن پیامک", "lblRecipients": "شماره‌های معتبر (+47):", "btnExportSms": "خروجی لیست SMS (CSV)", "btnSendSms": "ارسال از طریق درگاه SMS", "smsGatewayNote": "پس از خرید اعتبار پیامک، آدرس API را در بخش ثوابت وارد کنید.", "smsReadyMsg": "لیست شماره‌های گروه آماده ارسال شد!", "boardMgrHead": "مدیریت اعضای هیئت مدیره", "lblRole": "سمت / نقش", "lblBio": "تحصیلات و تجربیات", "btnAddBoard": "+ ذخیره عضو هیئت مدیره", "donateMgrHead": "اطلاعات کمک مالی – Vipps، حساب بانکی و کد QR", "lblVippsNum": "شماره Vipps", "lblBankAcc": "شماره حساب بانکی", "lblVippsQr": "تصویر QR Vipps", "constantsHead": "ثوابت سایت، دسته‌بندی‌ها، Tawkit و BankID", "lblNewCat": "دسته‌بندی جدید اخبار", "btnAddCat": "+ افزودن دسته", "lblCarouselSec": "مدت تغییر اسلاید اصلی (ثانیه)", "lblTawkitImport": "ورود جدول Tawkit (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "ذخیره تمام تنظیمات"}, "ps": {"wrongCreds": "کارن نوم یا پټنوم ناسم دی.", "autoTransBtn": "🌐 ټولو ۹ ژبو ته اتومات ژباړه", "translating": "ټولو ۹ ژبو ته ژباړل کېږي...", "transDone": "ټولو ۹ ژبو ته وژباړل شو! له ثبت مخکې یې کتلی شئ.", "savedOk": "ثبت او پر سایټ تازه شو!", "confirmDel": "آیا ډاډه یاست چې دا توکی حذف کړئ؟", "addNewsHead": "خبر یا فعالیت ورزیاتول / سمول", "publishedNewsHead": "خپاره شوي خبرونه او فعالیتونه", "lblTitle": "د خبر یا فعالیت سرلیک", "lblExcerpt": "لنډیز", "lblBody": "بشپړ متن (په متن کې د عکس لپاره [IMG1] او [IMG2] وکاروئ)", "lblCat": "کټګوري", "lblDate": "نېټه", "lblCoverImg": "اصلي انځور (د مرکز نښان پخپله کیڼ پورته لګېږي)", "lblInlineImgs": "په متن کې دننه انځورونه", "btnAddInline": "+ په متن کې انځور ورزیات کړئ", "lblPdf": "د PDF فایل (اختیاري)", "btnPublish": "خپرول / ثبتول", "btnNewItem": "+ نوی مطلب", "tickerHead": "د خبري پټۍ اداره (موده او ټولې ۹ ژبې)", "lblTickerText": "د خبرتیا متن", "lblStartDate": "د پیل نېټه", "lblEndDate": "د پای نېټه", "lblActive": "فعال", "knightHead": "د «میاشتې اتل» برخه – د قرآن کریم مدرسه", "lblStudentName": "د ماشوم نوم", "lblMonth": "میاشت / کال", "lblPhoto": "د ماشوم عکس", "lblEncouragement": "د هڅونې پیغام", "btnArchiveKnight": "ثبت کړئ او پخوانی آرشیف ته ولېږئ", "quranInfoHead": "د قرآن مدرسې پېژندنه او وختونه", "lblSchedule": "وخت او ځای", "galleryPhotoHead": "البوم ته عکس ورزیاتول (۶ برخې)", "galleryVideoHead": "ګالري ته ویډیو ورزیاتول (YouTube / MP4)", "lblCaption": "سرلیک / تشریح", "lblVideoUrl": "د یوټیوب یا MP4 لینک", "btnAddPhoto": "+ عکس پورته کړئ", "btnAddVideo": "+ ویډیو ورزیات کړئ", "membersHead": "د غړو راجستر – لټون، Excel واردول، چاپ او د ۱۵ کلنۍ راپور", "btnAddMember": "+ غړی ورزیات کړئ", "colName": "نوم", "colFnr": "ملي شمېره", "colAge": "اوسنی عمر / د ثبت پر مهال", "colPhone": "ټیلیفون", "colAddress": "پته", "colGroup": "ډله", "colStatus": "حالت", "colActions": "کړنې", "statusActive": "فعال", "statusWithdrawn": "وتلی", "needs15Confirm": "د ۱۵+ کلنۍ تایید ته اړتیا", "confirmed15": "تایید شوی", "markConfirmed": "۱۵+ تایید کړئ", "importDone": "وارد شوي غړي:", "smsHead": "غړو او کمیټو ته ډله‌ییز SMS لېږل", "lblTargetGroup": "د ترلاسه کوونکو ډله وټاکئ", "lblSmsMsg": "د SMS پیغام", "lblRecipients": "کره شمېرې (+47):", "btnExportSms": "د SMS لیست صادرول (CSV)", "btnSendSms": "د SMS دروازې له لارې لېږل", "smsGatewayNote": "د SMS کریډیټ اخیستلو وروسته API لینک په ثوابت برخه کې ولیکئ.", "smsReadyMsg": "د ډلې شمېرې لېږلو ته چمتو شوې!", "boardMgrHead": "د اداري پلاوي غړو اداره", "lblRole": "دنده / مقام", "lblBio": "زده‌کړې او تجربه", "btnAddBoard": "+ د پلاوي غړی ثبت کړئ", "donateMgrHead": "مرستې – Vipps، بانکي حساب او QR کوډ", "lblVippsNum": "د Vipps شمېره", "lblBankAcc": "د بانکي حساب شمېره", "lblVippsQr": "د Vipps QR انځور", "constantsHead": "د سایټ ثوابت، کټګورۍ، Tawkit او BankID", "lblNewCat": "نوې خبري کټګوري", "btnAddCat": "+ کټګوري ورزیات کړئ", "lblCarouselSec": "د سلایډ بدلون وخت (ثانیې)", "lblTawkitImport": "د Tawkit جدول واردول (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "ټول تنظیمات ثبت کړئ"}};
+  const ADMIN_I18N = {"nb": {"wrongCreds": "Feil brukernavn eller passord.", "autoTransBtn": "🌐 Oversett automatisk til alle 9 språk", "translating": "Oversetter til alle 9 språk...", "transDone": "Oversatt og fylt ut for alle 9 språk! Du kan justere tekstene før lagring.", "savedOk": "Lagret og oppdatert på nettstedet!", "confirmDel": "Er du sikker på at du vil slette dette elementet?", "addNewsHead": "Legg til / Rediger nyhet eller aktivitet", "publishedNewsHead": "Publiserte nyheter & aktiviteter (klikk Rediger for å endre tekst/bilder)", "lblTitle": "Tittel", "lblExcerpt": "Kort sammendrag", "lblBody": "Fulltekst (bruk [IMG1], [IMG2] for å plassere bilder midt i teksten)", "lblCat": "Kategori", "lblDate": "Dato", "lblCoverImg": "Hovedbilde (vannmerke legges automatisk øverst til venstre)", "lblInlineImgs": "Bilder inne i teksten (slik som iHarstad)", "btnAddInline": "+ Legg til bilde i teksten", "lblPdf": "PDF-vedlegg (valgfritt – kan åpnes og lastes ned)", "btnPublish": "Publiser / Lagre nyhet", "btnNewItem": "+ Nytt innlegg", "tickerHead": "Administrer nyhetsstripe (varighet & alle 9 språk)", "lblTickerText": "Kunngjøringstekst", "lblStartDate": "Vis fra dato", "lblEndDate": "Vis til dato", "lblActive": "Aktiv", "knightHead": "Månedens Ridder (Fares al-Shahr) – Koranskolen", "lblStudentName": "Barnets navn", "lblMonth": "Måned / År", "lblPhoto": "Bilde (last opp)", "lblEncouragement": "Oppmuntrende tekst", "btnArchiveKnight": "Lagre & flytt forrige til arkiv", "quranInfoHead": "Beskrivelse & timeplan – Koranskolen", "lblSchedule": "Tidspunkt & sted", "galleryPhotoHead": "Legg til bilde i bildealbum (6 kategorier + vannmerke)", "galleryVideoHead": "Legg til video i videogalleri (YouTube / MP4)", "lblCaption": "Bildetekst / Tittel", "lblVideoUrl": "YouTube-lenke eller MP4-URL", "btnAddPhoto": "+ Last opp bilde", "btnAddVideo": "+ Legg til video", "membersHead": "Medlemsregister – Søk, import, eksport & 15-årsrapport", "btnAddMember": "+ Legg til medlem", "colName": "Navn", "colFnr": "Fødselsnr.", "colAge": "Alder nå / ved reg.", "colPhone": "Telefon", "colAddress": "Adresse", "colGroup": "Gruppe", "colStatus": "Status", "colActions": "Handlinger", "statusActive": "Aktiv", "statusWithdrawn": "Utmeldt", "needs15Confirm": "Trenger 15-års bekreftelse", "confirmed15": "Bekreftet", "markConfirmed": "Bekreft 15+", "importDone": "Importerte medlemmer:", "smsHead": "Utsending av gruppe-SMS til medlemmer & komiteer", "lblTargetGroup": "Velg mottakergruppe", "lblSmsMsg": "SMS-melding", "lblRecipients": "Gyldige telefonnumre (+47):", "btnExportSms": "Eksporter SMS-liste (CSV)", "btnSendSms": "Send via SMS-gateway", "smsGatewayNote": "Når SMS-kreditt kjøpes (f.eks. Sveve, Link Mobility eller Twilio), legg inn API-URL i Konstanter for direkte utsending.", "smsReadyMsg": "Klar for utsending til valgt gruppe! CSV/API-data generert.", "boardMgrHead": "Administrer styremedlemmer (med kvalifikasjoner & erfaring)", "lblRole": "Rolle / Verv", "lblBio": "Kvalifikasjoner og erfaring", "btnAddBoard": "+ Lagre styremedlem", "donateMgrHead": "Donasjoner – Vipps, bankkonto & QR-kode", "lblVippsNum": "Vipps-nummer", "lblBankAcc": "Bankkontonummer", "lblVippsQr": "Vipps QR-kode (bilde)", "constantsHead": "Nettstedets konstanter, kategorier, Tawkit & BankID", "lblNewCat": "Ny nyhetskategori (navn)", "btnAddCat": "+ Legg til kategori", "lblCarouselSec": "Bildegalleri-intervall (sekunder)", "lblTawkitImport": "Importer Tawkit bønnetider (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "Lagre alle innstillinger"}, "en": {"wrongCreds": "Invalid username or password.", "autoTransBtn": "🌐 Auto-translate to all 9 languages", "translating": "Translating to all 9 languages...", "transDone": "Translated across all 9 languages! You may fine-tune before saving.", "savedOk": "Saved and updated live on the website!", "confirmDel": "Are you sure you want to delete this item?", "addNewsHead": "Add / Edit News or Activity", "publishedNewsHead": "Published News & Activities (click Edit to update text/images)", "lblTitle": "Title", "lblExcerpt": "Short Summary", "lblBody": "Full Article Text (use [IMG1], [IMG2] to place photos inline between paragraphs)", "lblCat": "Category", "lblDate": "Date", "lblCoverImg": "Main Image (top-left NKS watermark applied automatically)", "lblInlineImgs": "Inline Images Inside Text (editorial layout)", "btnAddInline": "+ Add Inline Image", "lblPdf": "PDF Attachment (optional – viewable & downloadable)", "btnPublish": "Publish / Save Article", "btnNewItem": "+ New Post", "tickerHead": "Manage News Ticker (Duration & All 9 Languages)", "lblTickerText": "Announcement Text", "lblStartDate": "Display From Date", "lblEndDate": "Display Until Date", "lblActive": "Active", "knightHead": "Knight of the Month – Quran School", "lblStudentName": "Child's Name", "lblMonth": "Month / Year", "lblPhoto": "Photo (upload)", "lblEncouragement": "Encouraging Message", "btnArchiveKnight": "Save & Archive Previous", "quranInfoHead": "Quran School Description & Schedule", "lblSchedule": "Time & Location", "galleryPhotoHead": "Add Photo to Album (6 Categories + Watermark)", "galleryVideoHead": "Add Video to Gallery (YouTube / MP4)", "lblCaption": "Caption / Title", "lblVideoUrl": "YouTube Link or MP4 URL", "btnAddPhoto": "+ Upload Photo", "btnAddVideo": "+ Add Video", "membersHead": "Members Registry – Search, Import, Export & Under-15 Report", "btnAddMember": "+ Add Member", "colName": "Name", "colFnr": "National ID", "colAge": "Age Now / At Reg.", "colPhone": "Phone", "colAddress": "Address", "colGroup": "Group", "colStatus": "Status", "colActions": "Actions", "statusActive": "Active", "statusWithdrawn": "Withdrawn", "needs15Confirm": "Needs Age-15 Confirmation", "confirmed15": "Confirmed", "markConfirmed": "Confirm 15+", "importDone": "Imported members:", "smsHead": "Bulk SMS Dispatch to Members & Committees", "lblTargetGroup": "Select Recipient Group", "lblSmsMsg": "SMS Message", "lblRecipients": "Valid Phone Numbers (+47):", "btnExportSms": "Export SMS Batch (CSV)", "btnSendSms": "Send via SMS Gateway", "smsGatewayNote": "Once SMS credits are purchased (e.g. Sveve, Link Mobility, Twilio), configure the API URL in Constants for direct sending.", "smsReadyMsg": "Ready for dispatch to selected group! Batch prepared.", "boardMgrHead": "Manage Board Members (with Qualifications & Experience)", "lblRole": "Role / Position", "lblBio": "Qualifications & Experience", "btnAddBoard": "+ Save Board Member", "donateMgrHead": "Donations – Vipps, Bank Account & QR Code", "lblVippsNum": "Vipps Number", "lblBankAcc": "Bank Account Number", "lblVippsQr": "Vipps QR Code (image)", "constantsHead": "Site Constants, Categories, Tawkit & BankID", "lblNewCat": "New News Category (name)", "btnAddCat": "+ Add Category", "lblCarouselSec": "Hero Carousel Interval (seconds)", "lblTawkitImport": "Import Tawkit Prayer Times (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "Save All Settings"}, "ar": {"wrongCreds": "اسم المستخدم أو كلمة المرور غير صحيحة.", "autoTransBtn": "🌐 ترجمة تلقائية لجميع اللغات التسع", "translating": "جارٍ الترجمة إلى جميع اللغات التسع...", "transDone": "تمت الترجمة وتعبئة جميع اللغات التسع! يمكنك مراجعتها قبل الحفظ.", "savedOk": "تم الحفظ وتحديث الموقع بنجاح!", "confirmDel": "هل أنت متأكد من حذف هذا العنصر؟", "addNewsHead": "إضافة / تعديل خبر أو نشاط", "publishedNewsHead": "الأخبار والأنشطة المنشورة (اضغط تعديل لتغيير النص أو الصور)", "lblTitle": "عنوان الخبر أو النشاط", "lblExcerpt": "ملخص قصير", "lblBody": "نص الخبر الكامل (استخدم [IMG1] و [IMG2] لوضع صور بين فقرات النص)", "lblCat": "التصنيف", "lblDate": "التاريخ", "lblCoverImg": "الصورة الرئيسية (يُضاف الشعار المائي الصغير أعلى اليسار تلقائياً)", "lblInlineImgs": "صور إضافية بين النص (بأسلوب صحيفة iHarstad)", "btnAddInline": "+ إضافة صورة بين النص", "lblPdf": "مرفق PDF (اختياري – قابل للفتح والتنزيل)", "btnPublish": "نشر / حفظ التعديلات", "btnNewItem": "+ إضافة خبر جديد", "tickerHead": "إدارة شريط الأخبار المتحرك (تحديد فترة العرض واللغات التسع)", "lblTickerText": "نص الإعلان في الشريط", "lblStartDate": "عرض من تاريخ", "lblEndDate": "عرض حتى تاريخ", "lblActive": "مفعّل", "knightHead": "ركن «فارس الشهر» – مدرسة القرآن الكريم", "lblStudentName": "اسم الطفل", "lblMonth": "الشهر / السنة", "lblPhoto": "صورة الطفل", "lblEncouragement": "الكلمة التشجيعية للطفل", "btnArchiveKnight": "حفظ ونقل الفارس السابق للأرشيف", "quranInfoHead": "نبذة ومواعيد مدرسة القرآن الكريم", "lblSchedule": "الأوقات والمكان", "galleryPhotoHead": "إضافة صورة لألبوم الصور (6 تصنيفات + وسم مائي)", "galleryVideoHead": "إضافة فيديو لمعرض الفيديوهات (YouTube / MP4)", "lblCaption": "وصف / عنوان", "lblVideoUrl": "رابط يوتيوب أو فيديو MP4", "btnAddPhoto": "+ رفع صورة للألبوم", "btnAddVideo": "+ إضافة فيديو", "membersHead": "إدارة الأعضاء – البحث، استيراد Excel، الطباعة وتقرير ما قبل 15 سنة", "btnAddMember": "+ إضافة عضو يدوياً", "colName": "الاسم", "colFnr": "الرقم الوطني", "colAge": "العمر الآن / عند التسجيل", "colPhone": "الهاتف", "colAddress": "العنوان", "colGroup": "المجموعة", "colStatus": "الحالة", "colActions": "إجراءات", "statusActive": "فعّال", "statusWithdrawn": "منسحب", "needs15Confirm": "يحتاج طلب تأكيد (سُجّل قبل 15)", "confirmed15": "مؤكّد", "markConfirmed": "تأكيد العضوية", "importDone": "عدد الأعضاء المستوردين:", "smsHead": "إرسال رسائل نصية جماعية (SMS) للأعضاء واللجان ومجلس الإدارة", "lblTargetGroup": "اختر المجموعة المستهدفة", "lblSmsMsg": "نص الرسالة النصية", "lblRecipients": "أرقام الهواتف الصحيحة (+47):", "btnExportSms": "تصدير أرقام الدفعة (CSV)", "btnSendSms": "إرسال عبر بوابة الرسائل", "smsGatewayNote": "عند شراء رصيد رسائل من شركة اتصالات (مثل Sveve أو Link Mobility أو Twilio)، أدخل رابط البوابة في صفحة الثوابت للإرسال المباشر.", "smsReadyMsg": "تم تجهيز أرقام المجموعة بصيغة صحيحة وجاهزة للإرسال!", "boardMgrHead": "إدارة أعضاء مجلس الإدارة (البيانات، التواصل، المؤهلات والخبرات)", "lblRole": "المنصب / الصفة", "lblBio": "نبذة عن المؤهلات والخبرات", "btnAddBoard": "+ حفظ عضو المجلس", "donateMgrHead": "بيانات التبرع – Vipps، الحساب البنكي ورمز QR", "lblVippsNum": "رقم Vipps", "lblBankAcc": "رقم الحساب البنكي", "lblVippsQr": "صورة رمز Vipps (QR)", "constantsHead": "صفحة ثوابت الموقع والتصنيفات ومواقيت Tawkit و BankID", "lblNewCat": "إضافة تصنيف جديد للأخبار", "btnAddCat": "+ إضافة تصنيف", "lblCarouselSec": "مدة انتقال المعرض الرئيسي (ثانية)", "lblTawkitImport": "استيراد جدول Tawkit (CSV/JSON)", "lblBankIdIssuer": "رابط مزوّد BankID OIDC", "lblBankIdClient": "معرّف تطبيق BankID Client ID", "lblSmsApi": "رابط بوابة الرسائل SMS Gateway API", "btnSaveSettings": "حفظ كافة الثوابت والإعدادات"}, "ur": {"wrongCreds": "غلط صارف نام یا پاس ورڈ۔", "autoTransBtn": "🌐 تمام 9 زبانوں میں خودکار ترجمہ کریں", "translating": "تمام 9 زبانوں میں ترجمہ ہو رہا ہے...", "transDone": "تمام 9 زبانوں میں ترجمہ مکمل ہو گیا!", "savedOk": "تبدیلیاں محفوظ ہو گئیں!", "confirmDel": "کیا آپ واقعی یہ آئٹم حذف کرنا چاہتے ہیں؟", "addNewsHead": "خبر یا سرگرمی شامل / ترمیم کریں", "publishedNewsHead": "شائع شدہ خبریں اور سرگرمیاں", "lblTitle": "عنوان", "lblExcerpt": "مختصر خلاصہ", "lblBody": "مکمل متن (تصاویر کے لیے [IMG1]، [IMG2] استعمال کریں)", "lblCat": "زمرہ", "lblDate": "تاریخ", "lblCoverImg": "مرکزی تصویر (اوپر بائیں واٹر مارک خودکار شامل ہوگا)", "lblInlineImgs": "متن کے درمیان اضافی تصاویر", "btnAddInline": "+ متن میں تصویر شامل کریں", "lblPdf": "PDF فائل (اختیاری)", "btnPublish": "محفوظ / شائع کریں", "btnNewItem": "+ نئی پوسٹ", "tickerHead": "نیوز ٹکر (مدت اور تمام 9 زبانیں)", "lblTickerText": "اعلان کا متن", "lblStartDate": "شروع کی تاریخ", "lblEndDate": "اختتام کی تاریخ", "lblActive": "فعال", "knightHead": "مہینے کا ستارہ – قرآن اسکول", "lblStudentName": "بچے کا نام", "lblMonth": "مہینہ / سال", "lblPhoto": "تصویر", "lblEncouragement": "حوصلہ افزا پیغام", "btnArchiveKnight": "محفوظ کریں اور گزشتہ کو آرکائیو کریں", "quranInfoHead": "قرآن اسکول کی تفصیل اور اوقات", "lblSchedule": "اوقات اور مقام", "galleryPhotoHead": "فوٹو البم میں تصویر شامل کریں (6 زمرے)", "galleryVideoHead": "ویڈیو گیلری میں ویڈیو شامل کریں", "lblCaption": "تفصیل / عنوان", "lblVideoUrl": "YouTube یا MP4 لنک", "btnAddPhoto": "+ تصویر اپ لوڈ کریں", "btnAddVideo": "+ ویڈیو شامل کریں", "membersHead": "ارکان رجسٹر – تلاش، امپورٹ، پرنٹ اور 15 سال رپورٹ", "btnAddMember": "+ رکن شامل کریں", "colName": "نام", "colFnr": "شناختی نمبر", "colAge": "عمر (موجودہ / رجسٹریشن)", "colPhone": "فون", "colAddress": "پتہ", "colGroup": "گروپ", "colStatus": "حیثیت", "colActions": "عمل", "statusActive": "فعال", "statusWithdrawn": "دستبردار", "needs15Confirm": "15 سال تصدیق درکار", "confirmed15": "تصدیق شدہ", "markConfirmed": "تصدیق کریں", "importDone": "امپورٹ شدہ ارکان:", "smsHead": "ارکان اور کمیٹیوں کو گروپ ایس ایم ایس", "lblTargetGroup": "گروپ منتخب کریں", "lblSmsMsg": "ایس ایم ایس پیغام", "lblRecipients": "درست فون نمبرز (+47):", "btnExportSms": "CSV ایکسپورٹ کریں", "btnSendSms": "SMS گیٹ وے سے بھیجیں", "smsGatewayNote": "کریڈٹ خریدنے کے بعد SMS API URL ترتیبات میں شامل کریں۔", "smsReadyMsg": "گروپ ایس ایم ایس فہرست تیار ہے!", "boardMgrHead": "بورڈ ارکان (قابلیت، تجربہ اور رابطہ)", "lblRole": "عہدہ", "lblBio": "قابلیت اور تجربہ", "btnAddBoard": "+ بورڈ رکن محفوظ کریں", "donateMgrHead": "عطیات – Vipps، بینک اکاؤنٹ اور QR کوڈ", "lblVippsNum": "Vipps نمبر", "lblBankAcc": "بینک اکاؤنٹ نمبر", "lblVippsQr": "Vipps QR تصویر", "constantsHead": "سائٹ ترتیبات، زمرے، Tawkit اور BankID", "lblNewCat": "نیا زمرہ", "btnAddCat": "+ زمرہ شامل کریں", "lblCarouselSec": "سلائیڈر کا وقفہ (سیکنڈ)", "lblTawkitImport": "Tawkit فائل امپورٹ (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "تمام ترتیبات محفوظ کریں"}, "so": {"wrongCreds": "Magaca ama furaha sirta ahi ma saxna.", "autoTransBtn": "🌐 Si toos ah ugu turjun 9-ka luqadood", "translating": "Waa la turjumayaa...", "transDone": "Waxaa loo turjumay dhammaan 9-ka luqadood!", "savedOk": "Waa la kaydiyay oo bogga waa la cusboonaysiiyay!", "confirmDel": "Ma hubtaa inaad tirtirto?", "addNewsHead": "Ku dar / Wax ka beddel War ama Hawl", "publishedNewsHead": "Wararka & Hawlaha la daabacay", "lblTitle": "Cinwaanka", "lblExcerpt": "Soo koobid", "lblBody": "Qoraalka buuxa (isticmaal [IMG1], [IMG2] sawirrada dhexda)", "lblCat": "Qaybta", "lblDate": "Taariikhda", "lblCoverImg": "Sawirka koowaad (calaamadda NKS waa la saaraa)", "lblInlineImgs": "Sawirro dheeraad ah oo qoraalka dhexdiisa ah", "btnAddInline": "+ Ku dar sawir dhexda ah", "lblPdf": "Faylka PDF (ikhtiyaari)", "btnPublish": "Daabac / Kaydi", "btnNewItem": "+ War cusub", "tickerHead": "Maamul Xariijinta Wararka (Muddada & 9-ka luqadood)", "lblTickerText": "Qoraalka ogeysiiska", "lblStartDate": "Laga bilaabo", "lblEndDate": "Ilaa taariikhda", "lblActive": "Shaqaynaya", "knightHead": "Geesiga Bisha – Dugsiga Quraanka", "lblStudentName": "Magaca ilmaha", "lblMonth": "Bisha / Sannadka", "lblPhoto": "Sawirka", "lblEncouragement": "Fariinta dhiirrigelinta", "btnArchiveKnight": "Kaydi & keydi kii hore", "quranInfoHead": "Faahfaahinta & Jadwalka Dugsiga Quraanka", "lblSchedule": "Waqtiga & Goobta", "galleryPhotoHead": "Ku dar sawir (6 qaybood + calaamad)", "galleryVideoHead": "Ku dar muuqaal (YouTube / MP4)", "lblCaption": "Sharaxaad / Cinwaan", "lblVideoUrl": "Linkiga YouTube ama MP4", "btnAddPhoto": "+ Soo geli sawir", "btnAddVideo": "+ Ku dar muuqaal", "membersHead": "Diiwaanka Xubnaha – Raadin, Excel & Warbixinta 15 sano", "btnAddMember": "+ Ku dar xubin", "colName": "Magaca", "colFnr": "Aqoonsiga", "colAge": "Da'da", "colPhone": "Telefoonka", "colAddress": "Ciwaanka", "colGroup": "Kooxda", "colStatus": "Xaaladda", "colActions": "Ficillo", "statusActive": "Firfircoon", "statusWithdrawn": "Ka baxay", "needs15Confirm": "U baahan xaqiijin 15+", "confirmed15": "La xaqiijiyay", "markConfirmed": "Xaqiiji", "importDone": "Xubnaha la soo geliyay:", "smsHead": "Diridda Fariin-wadareedka SMS", "lblTargetGroup": "Dooro kooxda", "lblSmsMsg": "Fariinta SMS", "lblRecipients": "Lambarrada saxda ah (+47):", "btnExportSms": "Dhoofi liiska SMS (CSV)", "btnSendSms": "Dir SMS", "smsGatewayNote": "Ku dar API URL ee SMS marka aad iibsato dhibcaha SMS.", "smsReadyMsg": "Liiska SMS waa diyaar!", "boardMgrHead": "Guddiga Maamulka (Aqoon & Khibrad)", "lblRole": "Xilka", "lblBio": "Aqoonta & Khibradda", "btnAddBoard": "+ Kaydi xubinta guddiga", "donateMgrHead": "Tabaruca – Vipps, Bangiga & QR", "lblVippsNum": "Lambarka Vipps", "lblBankAcc": "Koontada Bangiga", "lblVippsQr": "Sawirka QR Vipps", "constantsHead": "Goobta, Qaybaha, Tawkit & BankID", "lblNewCat": "Qayb warar cusub", "btnAddCat": "+ Ku dar qayb", "lblCarouselSec": "Waqtiga beddelka sawirrada (ilbiriqsi)", "lblTawkitImport": "Soo geli Tawkit (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "Kaydi dhammaan"}, "tr": {"wrongCreds": "Hatalı kullanıcı adı veya şifre.", "autoTransBtn": "🌐 Tüm 9 dile otomatik çevir", "translating": "9 dile çevriliyor...", "transDone": "Tüm 9 dile çevrildi! Kaydetmeden önce düzenleyebilirsiniz.", "savedOk": "Kaydedildi ve sitede güncellendi!", "confirmDel": "Bu öğeyi silmek istediğinizden emin misiniz?", "addNewsHead": "Haber / Etkinlik Ekle veya Düzenle", "publishedNewsHead": "Yayınlanan Haberler & Etkinlikler", "lblTitle": "Başlık", "lblExcerpt": "Kısa Özet", "lblBody": "Tam Metin (metin içi görsel için [IMG1], [IMG2] kullanın)", "lblCat": "Kategori", "lblDate": "Tarih", "lblCoverImg": "Ana Görsel (sol üst filigran otomatik eklenir)", "lblInlineImgs": "Metin İçi Görseller", "btnAddInline": "+ Metin İçi Görsel Ekle", "lblPdf": "PDF Eki (isteğe bağlı)", "btnPublish": "Yayınla / Kaydet", "btnNewItem": "+ Yeni İçerik", "tickerHead": "Haber Bandı Yönetimi (Süre & 9 Dil)", "lblTickerText": "Duyuru Metni", "lblStartDate": "Başlangıç Tarihi", "lblEndDate": "Bitiş Tarihi", "lblActive": "Aktif", "knightHead": "Ayın Örnek Öğrencisi – Kur'an Okulu", "lblStudentName": "Öğrencinin Adı", "lblMonth": "Ay / Yıl", "lblPhoto": "Fotoğraf", "lblEncouragement": "Teşvik Mesajı", "btnArchiveKnight": "Kaydet & Öncekini Arşivle", "quranInfoHead": "Kur'an Okulu Açıklama & Program", "lblSchedule": "Saat ve Yer", "galleryPhotoHead": "Albüme Fotoğraf Ekle (6 Kategori + Filigran)", "galleryVideoHead": "Video Galerisine Ekle (YouTube / MP4)", "lblCaption": "Başlık / Açıklama", "lblVideoUrl": "YouTube veya MP4 Bağlantısı", "btnAddPhoto": "+ Fotoğraf Yükle", "btnAddVideo": "+ Video Ekle", "membersHead": "Üye Kayıtları – Arama, Excel & 15 Yaş Raporu", "btnAddMember": "+ Üye Ekle", "colName": "Ad Soyad", "colFnr": "Kimlik No", "colAge": "Yaş (Şimdi / Kayıt)", "colPhone": "Telefon", "colAddress": "Adres", "colGroup": "Grup", "colStatus": "Durum", "colActions": "İşlemler", "statusActive": "Aktif", "statusWithdrawn": "Ayrılmış", "needs15Confirm": "15+ Onayı Gerekli", "confirmed15": "Onaylandı", "markConfirmed": "Onayla", "importDone": "İçe aktarılan üye sayısı:", "smsHead": "Üyeler ve Komiteler İçin Toplu SMS", "lblTargetGroup": "Hedef Grup Seçin", "lblSmsMsg": "SMS Mesajı", "lblRecipients": "Geçerli Numaralar (+47):", "btnExportSms": "SMS Listesini Dışa Aktar (CSV)", "btnSendSms": "SMS Geçidi ile Gönder", "smsGatewayNote": "SMS kredisi satın alındığında Sabitler sekmesinden API URL'sini ekleyin.", "smsReadyMsg": "SMS grubu gönderime hazır!", "boardMgrHead": "Yönetim Kurulu (Nitelikler ve Deneyim)", "lblRole": "Görev", "lblBio": "Nitelikler ve Deneyim", "btnAddBoard": "+ Kurul Üyesini Kaydet", "donateMgrHead": "Bağış – Vipps, Banka Hesabı & QR Kodu", "lblVippsNum": "Vipps Numarası", "lblBankAcc": "Banka Hesap Numarası", "lblVippsQr": "Vipps QR Kodu (görsel)", "constantsHead": "Site Sabitleri, Kategoriler, Tawkit & BankID", "lblNewCat": "Yeni Haber Kategorisi", "btnAddCat": "+ Kategori Ekle", "lblCarouselSec": "Slayt Geçiş Süresi (saniye)", "lblTawkitImport": "Tawkit Vakit İçe Aktar (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "Tüm Ayarları Kaydet"}, "ku": {"wrongCreds": "Navê bikarhêner an şîfre şaş e.", "autoTransBtn": "🌐 Bi xweber wergerîne hemû 9 zimanan", "translating": "Tê wergerandin...", "transDone": "Ji bo hemû 9 zimanan hat wergerandin!", "savedOk": "Hat tomarkirin û nûkirin!", "confirmDel": "Tu piştrast î ku dixwazî jê bibî?", "addNewsHead": "Nûçe / Çalakî Zêde bike an Biguherîne", "publishedNewsHead": "Nûçe & Çalakiyên Weşandî", "lblTitle": "Sernav", "lblExcerpt": "Kurte", "lblBody": "Nivîsa temam (ji bo wêneyên nav nivîsê [IMG1], [IMG2] bikar bîne)", "lblCat": "Beş", "lblDate": "Dîrok", "lblCoverImg": "Wêneyê Sereke (nîşana NKS li jor-çepê tê zêdekirin)", "lblInlineImgs": "Wêneyên Nav Nivîsê", "btnAddInline": "+ Wêne li nav nivîsê zêde bike", "lblPdf": "Pêveka PDF (bijarte)", "btnPublish": "Weşîne / Tomar bike", "btnNewItem": "+ Nûçeya nû", "tickerHead": "Şerîta Nûçeyan (Dem & 9 Ziman)", "lblTickerText": "Nivîsa daxuyaniyê", "lblStartDate": "Ji dîroka", "lblEndDate": "Heta dîroka", "lblActive": "Çalak", "knightHead": "Xwendekarê Mehê – Dibistana Quranê", "lblStudentName": "Navê zarokî", "lblMonth": "Meh / Sal", "lblPhoto": "Wêne", "lblEncouragement": "Peyama teşwîqê", "btnArchiveKnight": "Tomar bike & yê berê arşîv bike", "quranInfoHead": "Danasîn & Bernameya Dibistana Quranê", "lblSchedule": "Dem & Cih", "galleryPhotoHead": "Wêne li Albûmê Zêde bike (6 Beş)", "galleryVideoHead": "Vîdyo Zêde bike (YouTube / MP4)", "lblCaption": "Sernav / Şîrove", "lblVideoUrl": "Girêdana YouTube an MP4", "btnAddPhoto": "+ Wêne bar bike", "btnAddVideo": "+ Vîdyo zêde bike", "membersHead": "Tomara Endaman – Lêgerîn, Excel & Rapora Berî 15 Salî", "btnAddMember": "+ Endam zêde bike", "colName": "Nav", "colFnr": "Nasname", "colAge": "Temen", "colPhone": "Telefon", "colAddress": "Navnîşan", "colGroup": "Kom", "colStatus": "Rewş", "colActions": "Kiryar", "statusActive": "Çalak", "statusWithdrawn": "Vekişiya", "needs15Confirm": "Pêdivî bi piştrastkirinê", "confirmed15": "Piştrastkirî", "markConfirmed": "Piştrast bike", "importDone": "Endamên hatin anîn:", "smsHead": "Şandina SMS a Komî ji bo Endaman", "lblTargetGroup": "Komê hilbijêre", "lblSmsMsg": "Peyama SMS", "lblRecipients": "Hejmarên derbasdar (+47):", "btnExportSms": "Lîsteya SMS derxe (CSV)", "btnSendSms": "Bi rêya SMS Gateway bişîne", "smsGatewayNote": "Dema krediya SMS were kirîn, API URL li beşa Sabît binivîse.", "smsReadyMsg": "Lîsteya SMS amade ye!", "boardMgrHead": "Desteya Rêveber (Jêhatîbûn & Ezmûn)", "lblRole": "Erk", "lblBio": "Jêhatîbûn û Ezmûn", "btnAddBoard": "+ Endamê Desteyê tomar bike", "donateMgrHead": "Bexş – Vipps, Hesabê Bankê & QR", "lblVippsNum": "Hejmara Vipps", "lblBankAcc": "Hejmara Hesabê Bankê", "lblVippsQr": "Wêneyê QR Vipps", "constantsHead": "Sabîtên Malperê, Beş, Tawkit & BankID", "lblNewCat": "Beşa nû ya nûçeyan", "btnAddCat": "+ Beş zêde bike", "lblCarouselSec": "Dema guherîna wêneyan (çirke)", "lblTawkitImport": "Tawkit bîne (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "Hemû mîhengan tomar bike"}, "fa": {"wrongCreds": "نام کاربری یا رمز عبور نادرست است.", "autoTransBtn": "🌐 ترجمه خودکار به همه ۹ زبان", "translating": "در حال ترجمه به همه ۹ زبان...", "transDone": "به همه ۹ زبان ترجمه شد! پیش از ذخیره می‌توانید آن را بررسی کنید.", "savedOk": "ذخیره و در سایت به‌روزرسانی شد!", "confirmDel": "آیا مطمئن هستید که می‌خواهید این مورد را حذف کنید؟", "addNewsHead": "افزودن / ویرایش خبر یا فعالیت", "publishedNewsHead": "اخبار و فعالیت‌های منتشرشده (برای تغییر روی ویرایش کلیک کنید)", "lblTitle": "عنوان خبر یا فعالیت", "lblExcerpt": "خلاصه کوتاه", "lblBody": "متن کامل (از [IMG1] و [IMG2] برای قرار دادن عکس در میان متن استفاده کنید)", "lblCat": "دسته‌بندی", "lblDate": "تاریخ", "lblCoverImg": "تصویر اصلی (نشان آبی مرکز خودکار در بالا-چپ افزوده می‌شود)", "lblInlineImgs": "تصاویر اضافی درون متن", "btnAddInline": "+ افزودن تصویر درون متن", "lblPdf": "فایل ضمیمه PDF (اختیاری)", "btnPublish": "انتشار / ذخیره تغییرات", "btnNewItem": "+ مطلب جدید", "tickerHead": "مدیریت نوار اخبار متحرک (مدت نمایش و همه ۹ زبان)", "lblTickerText": "متن اطلاعیه در نوار", "lblStartDate": "نمایش از تاریخ", "lblEndDate": "نمایش تا تاریخ", "lblActive": "فعال", "knightHead": "بخش «قهرمان ماه» – مکتب قرآن کریم", "lblStudentName": "نام کودک", "lblMonth": "ماه / سال", "lblPhoto": "عکس کودک", "lblEncouragement": "پیام تشویقی برای کودک", "btnArchiveKnight": "ذخیره و انتقال قبلی به آرشیف", "quranInfoHead": "معرفی و اوقات مکتب قرآن کریم", "lblSchedule": "زمان و مکان", "galleryPhotoHead": "افزودن عکس به آلبوم (۶ دسته + نشان آبی)", "galleryVideoHead": "افزودن ویدیو به گالری (YouTube / MP4)", "lblCaption": "توضیح / عنوان", "lblVideoUrl": "لینک یوتیوب یا ویدیوی MP4", "btnAddPhoto": "+ آپلود عکس", "btnAddVideo": "+ افزودن ویدیو", "membersHead": "مدیریت اعضا – جستجو، ورود Excel، چاپ و گزارش زیر ۱۵ سال", "btnAddMember": "+ افزودن عضو", "colName": "نام", "colFnr": "شماره ملی", "colAge": "سن فعلی / هنگام ثبت", "colPhone": "تیلفون", "colAddress": "آدرس", "colGroup": "گروه", "colStatus": "وضعیت", "colActions": "عملیات", "statusActive": "فعال", "statusWithdrawn": "منصرف‌شده", "needs15Confirm": "نیاز به تأیید ۱۵+ سال", "confirmed15": "تأییدشده", "markConfirmed": "تأیید ۱۵+", "importDone": "تعداد اعضای واردشده:", "smsHead": "ارسال پیامک گروهی (SMS) به اعضا و کمیته‌ها", "lblTargetGroup": "انتخاب گروه گیرندگان", "lblSmsMsg": "متن پیامک", "lblRecipients": "شماره‌های معتبر (+47):", "btnExportSms": "خروجی لیست SMS (CSV)", "btnSendSms": "ارسال از طریق درگاه SMS", "smsGatewayNote": "پس از خرید اعتبار پیامک، آدرس API را در بخش ثوابت وارد کنید.", "smsReadyMsg": "لیست شماره‌های گروه آماده ارسال شد!", "boardMgrHead": "مدیریت اعضای هیئت مدیره", "lblRole": "سمت / نقش", "lblBio": "تحصیلات و تجربیات", "btnAddBoard": "+ ذخیره عضو هیئت مدیره", "donateMgrHead": "اطلاعات کمک مالی – Vipps، حساب بانکی و کد QR", "lblVippsNum": "شماره Vipps", "lblBankAcc": "شماره حساب بانکی", "lblVippsQr": "تصویر QR Vipps", "constantsHead": "ثوابت سایت، دسته‌بندی‌ها، Tawkit و BankID", "lblNewCat": "دسته‌بندی جدید اخبار", "btnAddCat": "+ افزودن دسته", "lblCarouselSec": "مدت تغییر اسلاید اصلی (ثانیه)", "lblTawkitImport": "ورود جدول Tawkit (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "ذخیره تمام تنظیمات"}, "ps": {"wrongCreds": "کارن نوم یا پټنوم ناسم دی.", "autoTransBtn": "🌐 ټولو ۹ ژبو ته اتومات ژباړه", "translating": "ټولو ۹ ژبو ته ژباړل کېږي...", "transDone": "ټولو ۹ ژبو ته وژباړل شو! له ثبت مخکې یې کتلی شئ.", "savedOk": "ثبت او پر سایټ تازه شو!", "confirmDel": "آیا ډاډه یاست چې دا توکی حذف کړئ؟", "addNewsHead": "خبر یا فعالیت ورزیاتول / سمول", "publishedNewsHead": "خپاره شوي خبرونه او فعالیتونه", "lblTitle": "د خبر یا فعالیت سرلیک", "lblExcerpt": "لنډیز", "lblBody": "بشپړ متن (په متن کې د عکس لپاره [IMG1] او [IMG2] وکاروئ)", "lblCat": "کټګوري", "lblDate": "نېټه", "lblCoverImg": "اصلي انځور (د مرکز نښان پخپله کیڼ پورته لګېږي)", "lblInlineImgs": "په متن کې دننه انځورونه", "btnAddInline": "+ په متن کې انځور ورزیات کړئ", "lblPdf": "د PDF فایل (اختیاري)", "btnPublish": "خپرول / ثبتول", "btnNewItem": "+ نوی مطلب", "tickerHead": "د خبري پټۍ اداره (موده او ټولې ۹ ژبې)", "lblTickerText": "د خبرتیا متن", "lblStartDate": "د پیل نېټه", "lblEndDate": "د پای نېټه", "lblActive": "فعال", "knightHead": "د «میاشتې اتل» برخه – د قرآن کریم مدرسه", "lblStudentName": "د ماشوم نوم", "lblMonth": "میاشت / کال", "lblPhoto": "د ماشوم عکس", "lblEncouragement": "د هڅونې پیغام", "btnArchiveKnight": "ثبت کړئ او پخوانی آرشیف ته ولېږئ", "quranInfoHead": "د قرآن مدرسې پېژندنه او وختونه", "lblSchedule": "وخت او ځای", "galleryPhotoHead": "البوم ته عکس ورزیاتول (۶ برخې)", "galleryVideoHead": "ګالري ته ویډیو ورزیاتول (YouTube / MP4)", "lblCaption": "سرلیک / تشریح", "lblVideoUrl": "د یوټیوب یا MP4 لینک", "btnAddPhoto": "+ عکس پورته کړئ", "btnAddVideo": "+ ویډیو ورزیات کړئ", "membersHead": "د غړو راجستر – لټون، Excel واردول، چاپ او د ۱۵ کلنۍ راپور", "btnAddMember": "+ غړی ورزیات کړئ", "colName": "نوم", "colFnr": "ملي شمېره", "colAge": "اوسنی عمر / د ثبت پر مهال", "colPhone": "ټیلیفون", "colAddress": "پته", "colGroup": "ډله", "colStatus": "حالت", "colActions": "کړنې", "statusActive": "فعال", "statusWithdrawn": "وتلی", "needs15Confirm": "د ۱۵+ کلنۍ تایید ته اړتیا", "confirmed15": "تایید شوی", "markConfirmed": "۱۵+ تایید کړئ", "importDone": "وارد شوي غړي:", "smsHead": "غړو او کمیټو ته ډله‌ییز SMS لېږل", "lblTargetGroup": "د ترلاسه کوونکو ډله وټاکئ", "lblSmsMsg": "د SMS پیغام", "lblRecipients": "کره شمېرې (+47):", "btnExportSms": "د SMS لیست صادرول (CSV)", "btnSendSms": "د SMS دروازې له لارې لېږل", "smsGatewayNote": "د SMS کریډیټ اخیستلو وروسته API لینک په ثوابت برخه کې ولیکئ.", "smsReadyMsg": "د ډلې شمېرې لېږلو ته چمتو شوې!", "boardMgrHead": "د اداري پلاوي غړو اداره", "lblRole": "دنده / مقام", "lblBio": "زده‌کړې او تجربه", "btnAddBoard": "+ د پلاوي غړی ثبت کړئ", "donateMgrHead": "مرستې – Vipps، بانکي حساب او QR کوډ", "lblVippsNum": "د Vipps شمېره", "lblBankAcc": "د بانکي حساب شمېره", "lblVippsQr": "د Vipps QR انځور", "constantsHead": "د سایټ ثوابت، کټګورۍ، Tawkit او BankID", "lblNewCat": "نوې خبري کټګوري", "btnAddCat": "+ کټګوري ورزیات کړئ", "lblCarouselSec": "د سلایډ بدلون وخت (ثانیې)", "lblTawkitImport": "د Tawkit جدول واردول (CSV/JSON)", "lblBankIdIssuer": "BankID OIDC Issuer URL", "lblBankIdClient": "BankID Client ID", "lblSmsApi": "SMS Gateway API URL", "btnSaveSettings": "ټول تنظیمات ثبت کړئ"}};
 
   function getLang() {
     return localStorage.getItem("nks_lang") || "nb";
@@ -272,7 +272,10 @@
       encyclopediaNorthNorway: true,
       dealsAlert: true,
       dealsWeekly: true,
+      whatsappShare: true,
+      footerLegal: true,
       hiddenWeeklyStores: [],
+      hiddenFuelStations: [],
       autoGalleryNews: true,
       prayers: {
         fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true, jumuah: true, iqamah: true
@@ -283,7 +286,7 @@
       services: {
         membership: true, donate: true, bylaws: true, mosque: true, gallery: true,
         quranReader: true, quranSchool: true, board: true, about: true,
-        encyclopedia: true, deals: true, harstadGuide: true, janazah: true, zakat: true, contact: true
+        encyclopedia: true, deals: true, harstadGuide: true, janazah: true, zakat: true, contact: true, privacy: true, sitemap: true
       },
       harstadTabs: {
         services: true, kids: true, leisure: true, halal: true, transport: true
@@ -314,6 +317,9 @@
       hiddenWeeklyStores: Array.isArray(o.hiddenWeeklyStores)
         ? [...o.hiddenWeeklyStores]
         : (Array.isArray(b.hiddenWeeklyStores) ? [...b.hiddenWeeklyStores] : []),
+      hiddenFuelStations: Array.isArray(o.hiddenFuelStations)
+        ? [...o.hiddenFuelStations]
+        : (Array.isArray(b.hiddenFuelStations) ? [...b.hiddenFuelStations] : []),
       services: { ...def.services, ...(b.services || {}), ...(o.services || {}) },
       harstadTabs: { ...def.harstadTabs, ...(b.harstadTabs || {}), ...(o.harstadTabs || {}) },
       mosqueTabs: { ...def.mosqueTabs, ...(b.mosqueTabs || {}), ...(o.mosqueTabs || {}) }
@@ -1415,6 +1421,100 @@
   let STORE = hydrateAllMultilingualStore(hydrateCommunityToolsDefaults(hydrateStaticPagesLangs(migrateLegacyIcons(loadStore()))));
   STORE.greetings = hydrateGreetingsLangs(STORE.greetings || DEFAULT_GREETINGS);
 
+
+  function logAdminAction(actionKey, detail) {
+    try {
+      const sess = getCurrentAdminSession();
+      const actor = (sess && (sess.displayName || sess.username)) || "admin";
+      STORE.adminActivityLog = Array.isArray(STORE.adminActivityLog) ? STORE.adminActivityLog : [];
+      STORE.adminActivityLog.unshift({
+        ts: new Date().toISOString().replace("T", " ").slice(0, 16),
+        user: actor,
+        action: String(actionKey || "save"),
+        detail: String(detail || "").slice(0, 120)
+      });
+      if (STORE.adminActivityLog.length > 25) STORE.adminActivityLog.length = 25;
+    } catch {}
+  }
+
+  function renderAdminWorkspaceChrome() {
+    const lang = getLang();
+    const sess = getCurrentAdminSession();
+
+    // 1. Localize Preview button & 4 tab-group titles
+    const GRP_UI = {
+      nb: { prev: "Forhåndsvis", content: "📰 Innhold & Publisering", programs: "🏛️ Programmer & Moské", members: "👥 Medlemmer & Kommunikasjon", gov: "⚙️ Styring & Kontroll", kpiMem: "Aktive medlemmer", kpiU15: "Trenger 15+-bekreftelse", kpiNews: "Nyheter (Utkast)", kpiDh: "Egne påminnelser", subTitle: "Velkommen", subDesc: "Du har tilgang til følgende områder:" },
+      en: { prev: "Preview Site", content: "📰 Content & Publishing", programs: "🏛️ Programs & Mosque", members: "👥 Members & Communication", gov: "⚙️ Governance & Control", kpiMem: "Active Members", kpiU15: "Pending 15+ Confirm", kpiNews: "News (Drafts)", kpiDh: "Custom Dhikr", subTitle: "Welcome", subDesc: "Your granted workspace sections:" },
+      ar: { prev: "معاينة الموقع", content: "📰 المحتوى والنشر", programs: "🏛️ البرامج والمرافق", members: "👥 الأعضاء والتواصل", gov: "⚙️ الإدارة والتحكم", kpiMem: "الأعضاء الفعّالون", kpiU15: "بانتظار تأكيد 15+ سنة", kpiNews: "الأخبار (المسودات)", kpiDh: "الأذكار الموسمية", subTitle: "مرحباً", subDesc: "الصلاحيات والأقسام الممنوحة لحسابك:" },
+      ur: { prev: "سائٹ دیکھیں", content: "📰 مواد اور اشاعت", programs: "🏛️ پروگرامز اور مسجد", members: "👥 ارکان اور رابطہ", gov: "⚙️ انتظام اور کنٹرول", kpiMem: "فعال ارکان", kpiU15: "15+ تصدیق زیر التوا", kpiNews: "خبریں (مسودات)", kpiDh: "خصوصی اذکار", subTitle: "خوش آمدید", subDesc: "آپ کو تفویض کردہ حصے:" },
+      fa: { prev: "پیش‌نمایش سایت", content: "📰 محتوا و انتشار", programs: "🏛️ برنامه‌ها و مسجد", members: "👥 اعضا و ارتباطات", gov: "⚙️ مدیریت و کنترل", kpiMem: "اعضای فعال", kpiU15: "در انتظار تأیید ۱۵+ سال", kpiNews: "اخبار (پیش‌نویس‌ها)", kpiDh: "اذکار ویژه", subTitle: "خوش آمدید", subDesc: "بخش‌های مجاز برای حساب شما:" },
+      ps: { prev: "د سایټ کتنه", content: "📰 منځپانګه او خپرول", programs: "🏛️ پروګرامونه او جومات", members: "👥 غړي او اړیکې", gov: "⚙️ اداره او کنټرول", kpiMem: "فعال غړي", kpiU15: "د ۱۵+ تایید په تمه", kpiNews: "خبرونه (مسودې)", kpiDh: "ځانګړي اذکار", subTitle: "ښه راغلاست", subDesc: "ستاسو لپاره مجاز برخې:" },
+      so: { prev: "Eeg Bogga", content: "📰 Waxa ku qoran & Daabacaadda", programs: "🏛️ Barnaamijyada & Masjidka", members: "👥 Xubnaha & Isgaarsiinta", gov: "⚙️ Maamulka & Xakamaynta", kpiMem: "Xubnaha Firfircoon", kpiU15: "Xaqiijin 15+ Sugaysa", kpiNews: "Wararka (Qabyo)", kpiDh: "Dikri Gaar ah", subTitle: "Soo dhawoow", subDesc: "Qaybaha laguu oggol yahay:" },
+      tr: { prev: "Siteyi Önizle", content: "📰 İçerik & Yayın", programs: "🏛️ Programlar & Cami", members: "👥 Üyeler & İletişim", gov: "⚙️ Yönetim & Kontrol", kpiMem: "Aktif Üyeler", kpiU15: "15+ Onay Bekleyen", kpiNews: "Haberler (Taslak)", kpiDh: "Özel Zikirler", subTitle: "Hoş geldiniz", subDesc: "Yetkili olduğunuz bölümler:" },
+      ku: { prev: "Malperê Bibîne", content: "📰 Naverok & Weşandin", programs: "🏛️ Bername & Mizgeft", members: "👥 Endam & Têkilî", gov: "⚙️ Rêveberî & Kontrol", kpiMem: "Endamên Çalak", kpiU15: "Piştrastkirina 15+", kpiNews: "Nûçe (Reşnivîs)", kpiDh: "Zikirên Taybet", subTitle: "Bi xêr hatî", subDesc: "Beşên destûrdayî ji bo te:" }
+    };
+    const G = GRP_UI[lang] || GRP_UI.nb;
+    const setT = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    setT("lbl-admin-preview", G.prev);
+    setT("adm-grp-content", G.content);
+    setT("adm-grp-programs", G.programs);
+    setT("adm-grp-members", G.members);
+    setT("adm-grp-governance", G.gov);
+
+    // Hide any tab group whose child tabs are all hidden (for sub-admins)
+    document.querySelectorAll("#admin-tabs .admin-tab-group").forEach(grpEl => {
+      const anyVis = Array.from(grpEl.querySelectorAll(".admin-tab-btn")).some(b => b.style.display !== "none");
+      grpEl.style.display = anyVis ? "" : "none";
+    });
+
+    // 2. Sub-Admin Permissions Welcome Banner
+    const subBanner = document.getElementById("admin-subuser-banner");
+    if (subBanner) {
+      if (sess && !sess.isSuperAdmin) {
+        const granted = ADMIN_PERMISSION_DEFS
+          .filter(d => d.group === "tabs" && hasPermission(d.key))
+          .map(d => `${d.icon} ${pickLang(d.labels, lang)}`);
+        subBanner.style.display = "block";
+        subBanner.innerHTML = `<strong>👋 ${escapeHtml(G.subTitle)}, ${escapeHtml(sess.displayName || sess.username)}</strong> — ${escapeHtml(G.subDesc)} <span style="font-weight:700;color:#1d4e89;">${escapeHtml(granted.join(" • "))}</span>`;
+      } else {
+        subBanner.style.display = "none";
+      }
+    }
+
+    // 3. Quick Executive KPI Strip (clickable cards jump straight to relevant tab)
+    const kpiWrap = document.getElementById("admin-kpi-strip");
+    if (!kpiWrap) return;
+    const cards = [];
+    if (hasPermission("adm-members")) {
+      const activeMem = (STORE.members || []).filter(m => m.status !== "withdrawn").length;
+      const u15Pending = (STORE.members || []).filter(m => m.status !== "withdrawn" && wasRegisteredBefore15(m) && !m.confirmedAfter15).length;
+      cards.push(`<button type="button" class="admin-kpi-card" data-kpi-jump="adm-members" data-kpi-filter="active"><div><span class="admin-kpi-lbl">${escapeHtml(G.kpiMem)}</span><span class="admin-kpi-val">${activeMem}</span></div><span class="admin-kpi-ico">👥</span></button>`);
+      cards.push(`<button type="button" class="admin-kpi-card ${u15Pending > 0 ? "is-alert" : ""}" data-kpi-jump="adm-members" data-kpi-filter="under15"><div><span class="admin-kpi-lbl">${escapeHtml(G.kpiU15)}</span><span class="admin-kpi-val">${u15Pending}</span></div><span class="admin-kpi-ico">${u15Pending > 0 ? "⚠️" : "✅"}</span></button>`);
+    }
+    if (hasPermission("adm-news")) {
+      const totalNews = (STORE.news || []).length;
+      const draftsCnt = (STORE.news || []).filter(n => n && (n.status === "draft" || (n.publishAt && n.publishAt > getHarstadTodayISO()))).length;
+      cards.push(`<button type="button" class="admin-kpi-card" data-kpi-jump="adm-news"><div><span class="admin-kpi-lbl">${escapeHtml(G.kpiNews)}</span><span class="admin-kpi-val">${totalNews}${draftsCnt ? ` <small style="font-size:0.78rem;color:#b45309;">(${draftsCnt})</small>` : ""}</span></div><span class="admin-kpi-ico">📰</span></button>`);
+    }
+    if (hasPermission("adm-dhikr")) {
+      const activeDh = (STORE.customWisdom || []).filter(d => d && d.active !== false).length;
+      cards.push(`<button type="button" class="admin-kpi-card" data-kpi-jump="adm-dhikr"><div><span class="admin-kpi-lbl">${escapeHtml(G.kpiDh)}</span><span class="admin-kpi-val">${activeDh}</span></div><span class="admin-kpi-ico">✨</span></button>`);
+    }
+    kpiWrap.innerHTML = cards.join("");
+    kpiWrap.style.display = cards.length ? "" : "none";
+    kpiWrap.querySelectorAll("[data-kpi-jump]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetTab = btn.dataset.kpiJump;
+        if (btn.dataset.kpiFilter) {
+          memberFilterMode = btn.dataset.kpiFilter;
+        }
+        const tabBtn = document.querySelector(`#admin-tabs .admin-tab-btn[data-adm-tab="${targetTab}"]`);
+        if (tabBtn) tabBtn.click();
+        if (targetTab === "adm-members") renderAdmMembers();
+      });
+    });
+  }
+
   function saveStore(skipCloudPush) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(STORE));
@@ -1554,7 +1654,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.72" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.73" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -1733,7 +1833,7 @@
 
 
   // =========================================================================
-  // RESILIENT MULTI-PROVIDER AUTO-TRANSLATE ENGINE FOR ALL 7 LANGUAGES
+  // RESILIENT MULTI-PROVIDER AUTO-TRANSLATE ENGINE FOR ALL 9 LANGUAGES
   // Providers: 1) Google Translate (gtx) -> 2) MyMemory -> 3) Lingva
   // Protects [IMG1]/[IMG2] tokens & reports any offline/partial fallback clearly
   // =========================================================================
@@ -2475,6 +2575,8 @@
     return {
       category: (cats[0] && cats[0].key) || "general",
       date: getHarstadTodayISO(),
+      status: "published",
+      publishAt: "",
       title,
       excerpt,
       body,
@@ -2487,6 +2589,8 @@
     if (!item) return d;
     d.category = item.category || d.category;
     d.date = item.date || d.date;
+    d.status = item.status === "draft" ? "draft" : "published";
+    d.publishAt = item.publishAt || "";
     LANGS.forEach(l => {
       const tv = (item.title && item.title[l]) || "";
       const ev = (item.excerpt && item.excerpt[l]) || "";
@@ -2510,6 +2614,10 @@
     if (!newsDraft) newsDraft = createEmptyNewsDraft();
     if (catEl) newsDraft.category = catEl.value;
     if (dateEl) newsDraft.date = dateEl.value;
+    const stEl = document.getElementById("adm-news-status-sel");
+    const pubAtEl = document.getElementById("adm-news-publish-at");
+    if (stEl) newsDraft.status = stEl.value;
+    if (pubAtEl) newsDraft.publishAt = pubAtEl.value;
     LANGS.forEach(l => {
       const ti = box.querySelector(`.adm-news-title[data-lang="${l}"]`);
       const ei = box.querySelector(`.adm-news-excerpt[data-lang="${l}"]`);
@@ -2615,6 +2723,7 @@
     }
     enforceAdminPermissions();
     if (!isLoggedIn()) return;
+    renderAdminWorkspaceChrome();
     if (hasPermission("adm-news")) renderAdmNews();
     if (hasPermission("adm-ticker")) renderAdmTicker();
     if (hasPermission("adm-dhikr")) renderAdmDhikr();
@@ -2851,6 +2960,7 @@
         <span>${escapeHtml(L.prioLbl)}</span>
       </label>
 
+      <div class="lang-readiness-bar" id="adm-dh-lang-bar"></div>
       ${langFields}
 
       <div id="adm-dh-status" class="alert-box alert-success" style="display:none;"></div>
@@ -2864,6 +2974,27 @@
         </table>
       </div>
     `;
+
+    function updateDhLangReadiness() {
+      const bar = document.getElementById("adm-dh-lang-bar");
+      if (!bar) return;
+      const doneCnt = LANGS.filter(l => {
+        const el = box.querySelector(`.adm-dh-txt[data-lang="${l}"]`);
+        return el && el.value.trim().length > 0;
+      }).length;
+      const lbl = lang === "ar" ? `اكتمال اللغات (${doneCnt}/9):` : (lang === "en" ? `Languages Ready (${doneCnt}/9):` : `Språk klare (${doneCnt}/9):`);
+      bar.innerHTML = `<span>🌐 ${escapeHtml(lbl)}</span>` + LANGS.map(l => {
+        const el = box.querySelector(`.adm-dh-txt[data-lang="${l}"]`);
+        const ok = el && el.value.trim().length > 0;
+        return `<button type="button" class="lang-ready-pill ${ok ? "is-done" : ""}" data-dh-focus="${l}">${ok ? "✓" : "•"} ${l.toUpperCase()}</button>`;
+      }).join("");
+      bar.querySelectorAll("[data-dh-focus]").forEach(btn => btn.addEventListener("click", () => {
+        const inp = box.querySelector(`.adm-dh-txt[data-lang="${btn.dataset.dhFocus}"]`);
+        if (inp) { const det = inp.closest("details"); if (det) det.open = true; inp.focus(); }
+      }));
+    }
+    updateDhLangReadiness();
+    box.querySelectorAll(".adm-dh-txt").forEach(el => el.addEventListener("input", updateDhLangReadiness));
 
     document.getElementById("adm-dh-save-speed").addEventListener("click", () => {
       STORE.settings.wisdomIntervalSec = Math.max(8, Number(document.getElementById("adm-dh-speed").value) || 30);
@@ -3071,7 +3202,7 @@
       <tr style="${n.visible === false ? "opacity:0.55;background:#f8fafc;" : ""}">
         ${superCanVis ? `<td style="text-align:center;"><input type="checkbox" class="adm-vis-chk adm-vis-news-chk" data-id="${n.id}" ${n.visible !== false ? "checked" : ""} title="👁️" /></td>` : ""}
         <td><img src="${escapeHtml(safeMediaUrl(n.image, "images/mosque-exterior.jpg"))}" style="width:54px;height:36px;object-fit:cover;border-radius:6px;" /></td>
-        <td style="white-space:normal;min-width:190px;"><strong>${escapeHtml(pickLang(n.title, lang))}</strong></td>
+        <td style="white-space:normal;min-width:190px;"><strong>${escapeHtml(pickLang(n.title, lang))}</strong>${n.status === "draft" ? ` <span class="news-status-draft">📝 Draft</span>` : (n.publishAt && n.publishAt > getHarstadTodayISO() ? ` <span class="news-status-sched">⏰ ${escapeHtml(n.publishAt)}</span>` : "")}</td>
         <td>${escapeHtml(n.category)}</td>
         <td>${escapeHtml(n.date)}</td>
         <td>
@@ -3103,6 +3234,20 @@
 
       <div class="form-grid-2">
         <div class="form-group">
+          <label>${lang === "ar" ? "حالة النشر" : (lang === "en" ? "Publish Status" : "Publiseringsstatus")}</label>
+          <select id="adm-news-status-sel" class="form-control">
+            <option value="published" ${newsDraft.status !== "draft" ? "selected" : ""}>✅ ${lang === "ar" ? "منشور على الموقع" : (lang === "en" ? "Published (Live)" : "Publisert")}</option>
+            <option value="draft" ${newsDraft.status === "draft" ? "selected" : ""}>📝 ${lang === "ar" ? "مسودة (مخفي عن الزوار)" : (lang === "en" ? "Draft (Hidden)" : "Utkast (Skjult)")}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>${lang === "ar" ? "جدولة النشر التلقائي (اختياري)" : (lang === "en" ? "Schedule Auto-Publish Date (Optional)" : "Planlagt publiseringsdato (valgfritt)")}</label>
+          <input type="date" id="adm-news-publish-at" class="form-control" value="${escapeHtml(newsDraft.publishAt || "")}" />
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group">
           <label>${escapeHtml(tAdm("lblCoverImg"))}</label>
           <input type="file" id="adm-news-cover-file" accept="image/*" class="form-control" />
           <div id="adm-news-cover-preview"></div>
@@ -3120,10 +3265,15 @@
         <div id="adm-news-inline-preview" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"></div>
       </div>
 
+      <div class="lang-readiness-bar" id="adm-news-lang-bar"></div>
       ${langInputs}
 
+      <div id="adm-news-preview-wrap" class="adm-preview-box" style="display:none;"></div>
       <div id="adm-news-status" class="alert-box alert-success" style="display:none;"></div>
-      <button type="button" class="btn btn-primary" id="adm-news-save">${escapeHtml(tAdm("btnPublish"))}</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn btn-primary" id="adm-news-save">${escapeHtml(tAdm("btnPublish"))}</button>
+        <button type="button" class="btn btn-outline" id="adm-news-live-preview">👁️ ${lang === "ar" ? "معاينة قبل النشر" : (lang === "en" ? "Preview Card" : "Forhåndsvis kort")}</button>
+      </div>
 
       <hr style="margin:22px 0;border:none;border-top:1px solid var(--border);" />
       <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("publishedNewsHead"))}</h4>
@@ -3181,12 +3331,66 @@
     renderInlinePreview();
 
     // Live-bind ALL text, category, and date inputs to newsDraft so NOTHING is ever lost!
+    function updateNewsLangReadiness() {
+      const bar = document.getElementById("adm-news-lang-bar");
+      if (!bar) return;
+      const doneCnt = LANGS.filter(l => (newsDraft.title[l] || "").trim().length > 0).length;
+      const lbl = lang === "ar" ? `اكتمال اللغات (${doneCnt}/9):` : (lang === "en" ? `Languages Ready (${doneCnt}/9):` : `Språk klare (${doneCnt}/9):`);
+      bar.innerHTML = `<span>🌐 ${escapeHtml(lbl)}</span>` + LANGS.map(l => {
+        const ok = (newsDraft.title[l] || "").trim().length > 0;
+        return `<button type="button" class="lang-ready-pill ${ok ? "is-done" : ""}" data-focus-lang="${l}">${ok ? "✓" : "•"} ${l.toUpperCase()}</button>`;
+      }).join("");
+      bar.querySelectorAll("[data-focus-lang]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const inp = box.querySelector(`.adm-news-title[data-lang="${btn.dataset.focusLang}"]`);
+          if (inp) {
+            const det = inp.closest("details");
+            if (det) det.open = true;
+            inp.focus();
+          }
+        });
+      });
+    }
+    updateNewsLangReadiness();
+
+    const prevBtn = document.getElementById("adm-news-live-preview");
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        captureNewsDraftFromDom();
+        const wrap = document.getElementById("adm-news-preview-wrap");
+        if (!wrap) return;
+        if (wrap.style.display === "block") { wrap.style.display = "none"; return; }
+        const pTitle = (newsDraft.title[lang] || "").trim() || "—";
+        const pExc = (newsDraft.excerpt[lang] || "").trim() || (newsDraft.body[lang] || "").trim().slice(0, 140);
+        const pImg = safeMediaUrl(draftCoverImg || "images/mosque-exterior.jpg");
+        wrap.style.display = "block";
+        wrap.innerHTML = `
+          <div style="font-size:0.78rem;font-weight:800;color:#8a6116;margin-bottom:8px;">👁️ ${lang === "ar" ? "معاينة بطاقة الخبر كما ستظهر للزوار:" : "Live Card Preview:"}</div>
+          <article class="news-card" style="max-width:360px;">
+            <div class="news-thumb-wrap">
+              <img src="${escapeHtml(pImg)}" class="news-thumb" alt="" />
+              ${watermarkImgHtml(pImg, draftCoverClean)}
+              <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
+            </div>
+            <div class="news-body">
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.73" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
+              <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
+            </div>
+          </article>`;
+      });
+    }
+
     const catEl = document.getElementById("adm-news-cat");
     const dateEl = document.getElementById("adm-news-date");
+    const stSelEl = document.getElementById("adm-news-status-sel");
+    const pubAtEl = document.getElementById("adm-news-publish-at");
     if (catEl) catEl.addEventListener("change", () => { newsDraft.category = catEl.value; });
     if (dateEl) dateEl.addEventListener("change", () => { newsDraft.date = dateEl.value; });
+    if (stSelEl) stSelEl.addEventListener("change", () => { newsDraft.status = stSelEl.value; });
+    if (pubAtEl) pubAtEl.addEventListener("change", () => { newsDraft.publishAt = pubAtEl.value; });
     box.querySelectorAll(".adm-news-title").forEach(el => {
-      el.addEventListener("input", () => { newsDraft.title[el.dataset.lang] = el.value; });
+      el.addEventListener("input", () => { newsDraft.title[el.dataset.lang] = el.value; updateNewsLangReadiness(); });
     });
     box.querySelectorAll(".adm-news-excerpt").forEach(el => {
       el.addEventListener("input", () => { newsDraft.excerpt[el.dataset.lang] = el.value; });
@@ -3352,6 +3556,8 @@
       const record = {
         id: editingNewsId || ("n_" + Date.now()),
         visible: existingNewsRef ? (existingNewsRef.visible !== false) : true,
+        status: newsDraft.status === "draft" ? "draft" : "published",
+        publishAt: newsDraft.publishAt || "",
         category: newsDraft.category || "general",
         date: newsDraft.date || getHarstadTodayISO(),
         image: draftCoverImg || "images/mosque-exterior.jpg",
@@ -3382,7 +3588,9 @@
       draftInlineCleanFlags = [];
       draftPdfUrl = "";
       draftPdfName = "";
+      logAdminAction("news_save", pickLang(record.title, "nb") || record.id);
       saveStore();
+      renderAdminWorkspaceChrome();
       renderAdmNews();
       const st = document.getElementById("adm-news-status");
       if (st) {
@@ -3441,7 +3649,7 @@
     });
   }
 
-  // ---- TAB 2: NEWS TICKER (Edit + Duration + Auto-Translate across ALL 7 languages) ----
+  // ---- TAB 2: NEWS TICKER (Edit + Duration + Auto-Translate across ALL 9 languages) ----
   let editingTickerId = null;
 
   function renderAdmTicker() {
@@ -4093,7 +4301,8 @@
   function getFilteredMembers() {
     const q = memberSearchQuery.trim().toLowerCase();
     return (STORE.members || []).filter(m => {
-      if (memberFilterMode === "under15" && !wasRegisteredBefore15(m)) return false;
+      if (memberFilterMode === "active" && m.status === "withdrawn") return false;
+      if (memberFilterMode === "under15" && !(wasRegisteredBefore15(m) && !m.confirmedAfter15 && m.status !== "withdrawn")) return false;
       if (memberFilterMode === "withdrawn" && m.status !== "withdrawn") return false;
       if (!q) return true;
       const hay = `${m.firstName} ${m.lastName} ${m.fnr} ${m.nationality || ""} ${m.phone} ${m.address} ${m.email}`.toLowerCase();
@@ -4362,14 +4571,16 @@
 
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center;">
         <input type="search" id="adm-mem-search" class="form-control" style="flex:1;min-width:220px;" value="${escapeHtml(memberSearchQuery)}" placeholder="${escapeHtml(tMain("searchMembersPh"))}" />
-        <button type="button" class="btn ${memberFilterMode === "all" ? "btn-primary" : "btn-outline"} btn-sm" id="adm-mem-f-all">${escapeHtml(tMain("allMembersBtn"))}</button>
-        <button type="button" class="btn ${memberFilterMode === "under15" ? "btn-gold" : "btn-outline"} btn-sm" id="adm-mem-f-u15">${escapeHtml(tMain("under15ReportBtn"))}</button>
+        <button type="button" class="btn ${memberFilterMode === "all" ? "btn-primary" : "btn-outline"} btn-sm" id="adm-mem-f-all">${escapeHtml(tMain("allMembersBtn"))} (${(STORE.members || []).length})</button>
+        <button type="button" class="btn ${memberFilterMode === "active" ? "btn-primary" : "btn-outline"} btn-sm" id="adm-mem-f-act">✅ ${escapeHtml(tAdm("statusActive"))} (${(STORE.members || []).filter(m => m.status !== "withdrawn").length})</button>
+        <button type="button" class="btn ${memberFilterMode === "withdrawn" ? "btn-danger" : "btn-outline"} btn-sm" id="adm-mem-f-wd">${escapeHtml(tAdm("statusWithdrawn"))} (${(STORE.members || []).filter(m => m.status === "withdrawn").length})</button>
+        <button type="button" class="btn ${memberFilterMode === "under15" ? "btn-gold" : "btn-outline"} btn-sm" id="adm-mem-f-u15">⚠️ ${escapeHtml(tMain("under15ReportBtn"))} (${(STORE.members || []).filter(m => m.status !== "withdrawn" && wasRegisteredBefore15(m) && !m.confirmedAfter15).length})</button>
         <label class="btn btn-outline btn-sm" style="cursor:pointer;">
           📥 ${escapeHtml(tMain("btnImportExcel"))}
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.72" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.73" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -4487,6 +4698,8 @@
       if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
     });
     document.getElementById("adm-mem-f-all").addEventListener("click", () => { memberFilterMode = "all"; renderAdmMembers(); });
+    document.getElementById("adm-mem-f-act").addEventListener("click", () => { memberFilterMode = "active"; renderAdmMembers(); });
+    document.getElementById("adm-mem-f-wd").addEventListener("click", () => { memberFilterMode = "withdrawn"; renderAdmMembers(); });
     document.getElementById("adm-mem-f-u15").addEventListener("click", () => { memberFilterMode = "under15"; renderAdmMembers(); });
 
     document.getElementById("adm-mem-import-file").addEventListener("change", (e) => {
@@ -4518,7 +4731,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.72" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.73" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -4606,8 +4819,9 @@
         <label>${escapeHtml(tAdm("lblRecipients"))} <strong id="adm-sms-count">0</strong></label>
         <textarea id="adm-sms-numbers" rows="3" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;font-family:monospace;" readonly></textarea>
       </div>
+      <div class="adm-sms-tpl-bar" id="adm-sms-tpls"></div>
       <div class="form-group">
-        <label>${escapeHtml(tAdm("lblSmsMsg"))} (<span id="adm-sms-chars">0</span> / 160)</label>
+        <label>${escapeHtml(tAdm("lblSmsMsg"))} (<span id="adm-sms-chars">0</span> / <span id="adm-sms-seg-max">160</span> • <strong id="adm-sms-segs">1 SMS</strong>)</label>
         <textarea id="adm-sms-msg" rows="4" class="form-control"></textarea>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -4630,9 +4844,48 @@
     }
 
     document.getElementById("adm-sms-grp").addEventListener("change", getTargetPhones);
-    document.getElementById("adm-sms-msg").addEventListener("input", (e) => {
-      document.getElementById("adm-sms-chars").textContent = e.target.value.length;
-    });
+    const smsTemplates = {
+      nb: [
+        ["🕌 Fredagsbønn", "Salam! Påminnelse om fredagsbønn (Jumuah) kl. 12:30 ved Nor Kultursenter Harstad, Strandgata 19. Velkommen!"],
+        ["🏛️ Generalforsamling", "Innkalling til generalforsamling ved Nor Kultursenter Harstad (Strandgata 19). Se tid og agenda på norkultursenter.no."],
+        ["🌙 Eid Mubarak", "Eid Mubarak! Nor Kultursenter Harstad ønsker deg og familien en velsignet og gledelig høytid."],
+        ["📖 Koranskolen", "Hei foresatte! Påminnelse om Koranskolen i helgen ved Nor Kultursenter Harstad. Vel møtt!"]
+      ],
+      ar: [
+        ["🕌 صلاة الجمعة", "السلام عليكم، تذكير بموعد صلاة الجمعة الساعة 12:30 في مركز نور الثقافي هارستاد (Strandgata 19)."],
+        ["🏛️ الجمعية العمومية", "دعوة كريمة لحضور اجتماع الجمعية العمومية لمركز نور الثقافي هارستاد. التفاصيل عبر norkultursenter.no"],
+        ["🌙 عيد مبارك", "تقبل الله منا ومنكم صالح الأعمال، وكل عام وأنتم بخير — مركز نور الثقافي هارستاد."],
+        ["📖 مدرسة القرآن", "السلام عليكم أولياء الأمور الكرام، تذكير بموعد مدرسة القرآن الكريم نهاية هذا الأسبوع في المركز."]
+      ],
+      en: [
+        ["🕌 Friday Prayer", "Salam! Reminder: Friday Prayer (Jumuah) at 12:30 at Nor Kultursenter Harstad, Strandgata 19."],
+        ["🏛️ General Assembly", "Invitation to the General Assembly at Nor Kultursenter Harstad. Details at norkultursenter.no."],
+        ["🌙 Eid Mubarak", "Eid Mubarak! Nor Kultursenter Harstad wishes you and your family peace and blessings."],
+        ["📖 Quran School", "Dear parents, friendly reminder of Quran School this weekend at Nor Kultursenter Harstad."]
+      ]
+    };
+    const activeTpls = smsTemplates[lang] || smsTemplates.nb;
+    const tplWrap = document.getElementById("adm-sms-tpls");
+    const msgArea = document.getElementById("adm-sms-msg");
+    function updateSmsCounter() {
+      const txt = msgArea.value || "";
+      const isUnicode = /[^\x00-\x7FæøåÆØÅ]/.test(txt);
+      const singleMax = isUnicode ? 70 : 160;
+      const multiMax = isUnicode ? 67 : 153;
+      const segs = txt.length <= singleMax ? 1 : Math.ceil(txt.length / multiMax);
+      document.getElementById("adm-sms-chars").textContent = txt.length;
+      document.getElementById("adm-sms-seg-max").textContent = String(singleMax);
+      document.getElementById("adm-sms-segs").textContent = `${segs} SMS${isUnicode ? " (Unicode)" : ""}`;
+    }
+    if (tplWrap) {
+      tplWrap.innerHTML = activeTpls.map(([lbl, body], i) => `<button type="button" class="adm-sms-tpl-btn" data-tpl-i="${i}">${escapeHtml(lbl)}</button>`).join("");
+      tplWrap.querySelectorAll("[data-tpl-i]").forEach(b => b.addEventListener("click", () => {
+        msgArea.value = activeTpls[Number(b.dataset.tplI)][1];
+        updateSmsCounter();
+        msgArea.focus();
+      }));
+    }
+    msgArea.addEventListener("input", updateSmsCounter);
     getTargetPhones();
 
     document.getElementById("adm-sms-export").addEventListener("click", () => {
@@ -4707,7 +4960,7 @@
       },
       ar: {
         visHead: "التحكم بإظهار وإخفاء أقسام الصفحة الرئيسية", visTicker: "شريط الأخبار المتحرك", visCurrency: "شريط أسعار الصرف (NOK / USD / EUR)",
-        visWisdom: "مربع الأذكار والتذكيرات العشوائية", visIcons: "شريط الأيقونات السريعة السبع",
+        visWisdom: "مربع الأذكار والتذكيرات العشوائية", visIcons: "شريط الأيقونات السريعة (12 أيقونة)",
         visPillars: "قسم «نبذة عن المجتمع وبرامجنا الأساسية»", visNews: "قسم «أحدث الأخبار والأنشطة»",
         saveVis: "حفظ إعدادات الظهور", commHead: "تعديل نبذة المجتمع والبطاقات الثلاث (مع إظهار أو إخفاء كل بطاقة)",
         secTitle: "عنوان القسم الرئيسي", secSub: "الوصف الفرعي للقسم", cardShow: "إظهار هذه البطاقة في الموقع",
@@ -7498,16 +7751,22 @@
       tr: "⛽ Harstad Akaryakıt Fiyatları (döviz yanında)",
       ku: "⛽ Bihayên Şewatê li Harstad (li kêleka diravan)"
     }[lang] || "⛽ Drivstoffpriser i Harstad";
+    const waLbl = lang === "ar" ? "💬 أزرار مشاركة واتساب (كامل الموقع)" : (lang === "en" ? "💬 WhatsApp Share Buttons (Site-wide)" : "💬 WhatsApp-delingsknapper (hele siden)");
+    const ftLegLbl = lang === "ar" ? "⚖️ عمود المعلومات القانونية في التذييل" : (lang === "en" ? "⚖️ Footer Legal & Transparency Column" : "⚖️ Bunnmeny: Juridisk & Åpenhet");
     const secDefs = [
       ["ticker", L.secTicker], ["currency", L.secCurrency], ["fuelPrices", fuelSecLbl], ["prayerCard", L.secPrayerCard],
       ["heroCarousel", L.secCarousel], ["wisdom", L.secWisdom], ["quickIcons", L.secIcons],
       ["pillars", L.secPillars], ["news", L.secNews], ["greetings", L.secGreetings],
-      ["dealsAlert", L.secDealsAlert]
+      ["dealsAlert", L.secDealsAlert], ["whatsappShare", waLbl], ["footerLegal", ftLegLbl]
     ];
     const secOn = secDefs.filter(([k]) => vis[k] !== false).length;
 
     // 2. Quick Icons & Services
-    const svcKeys = ["membership", "donate", "bylaws", "mosque", "gallery", "quranReader", "encyclopedia", "quranSchool", "board", "about", "deals", "harstadGuide", "janazah", "zakat", "contact"];
+    const svcKeys = ["membership", "donate", "bylaws", "mosque", "gallery", "quranReader", "encyclopedia", "quranSchool", "board", "about", "deals", "harstadGuide", "janazah", "zakat", "contact", "privacy", "sitemap"];
+    if (L.sv) {
+      L.sv.privacy = L.sv.privacy || tMain("footerPrivacy");
+      L.sv.sitemap = L.sv.sitemap || tMain("footerSitemap");
+    }
     const svcOn = svcKeys.filter(k => vis.services[k] !== false).length;
 
     // 3. Prayer Elements & Individual Prayers
@@ -7595,6 +7854,14 @@
         <div class="vis-check-grid">
           ${svcKeys.map(k => pill(`data-v-svc="${k}"`, vis.services[k] !== false, escapeHtml((L.sv && L.sv[k]) || k))).join("")}
         </div>
+        ${((STORE.settings && STORE.settings.fuelStations) || []).length ? `
+          <div style="margin-top:12px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">⛽ ${lang === "ar" ? "محطات الوقود في هارستاد (إظهار/إخفاء فردي):" : (lang === "en" ? "Harstad Fuel Stations (Individual Show/Hide):" : "Drivstoffstasjoner i Harstad (enkeltvis):")}</div>
+          <div class="vis-check-grid">
+            ${((STORE.settings && STORE.settings.fuelStations) || []).map(st => {
+              const hiddenFs = new Set(Array.isArray(vis.hiddenFuelStations) ? vis.hiddenFuelStations : []);
+              return pill(`data-v-fuelst="${escapeHtml(st.id)}"`, !hiddenFs.has(st.id), `⛽ ${escapeHtml(st.name)}`);
+            }).join("")}
+          </div>` : ""}
       `)}
 
       ${grp("prayer", L.gPrayer, `${prOn} / ${prTotal}`, `
@@ -7820,6 +8087,12 @@
         } else if (chk.dataset.vDeal) {
           const it = ((STORE.settings && STORE.settings.deals) || []).find(d => d.id === chk.dataset.vDeal);
           if (it) { it.visible = on; it.active = on; }
+        } else if (chk.dataset.vFuelst) {
+          const fid = chk.dataset.vFuelst;
+          const set = new Set(Array.isArray(vis.hiddenFuelStations) ? vis.hiddenFuelStations : []);
+          if (on) set.delete(fid);
+          else set.add(fid);
+          vis.hiddenFuelStations = Array.from(set);
         } else if (chk.dataset.vWkstore) {
           const sid = chk.dataset.vWkstore;
           const set = new Set(Array.isArray(vis.hiddenWeeklyStores) ? vis.hiddenWeeklyStores : []);
@@ -8394,9 +8667,37 @@
       if (!confirm(tAdm("confirmDel"))) return;
       if (editingAdminUserId === b.dataset.id) editingAdminUserId = null;
       setAdminUsers(getAdminUsers().filter(u => u.id !== b.dataset.id));
+      logAdminAction("user_delete", b.dataset.id);
       saveStore();
       renderAdmUsers();
     }));
+
+    // Admin Activity Audit Log (Super-Admin Governance)
+    const auditList = Array.isArray(STORE.adminActivityLog) ? STORE.adminActivityLog : [];
+    const auditTitle = lang === "ar" ? "📋 سجل نشاط المشرفين (آخر 25 عملية)" : (lang === "en" ? "📋 Admin Activity Audit Log (Last 25 Actions)" : "📋 Aktivitetslogg for administratorer (siste 25)");
+    const clearLbl = lang === "ar" ? "مسح السجل" : (lang === "en" ? "Clear Log" : "Tøm logg");
+    const emptyLog = lang === "ar" ? "لا توجد عمليات مسجلة بعد." : (lang === "en" ? "No recorded actions yet." : "Ingen registrerte hendelser ennå.");
+    const auditWrap = document.createElement("div");
+    auditWrap.style.marginTop = "22px";
+    auditWrap.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(auditTitle)}</h4>
+        ${auditList.length ? `<button type="button" class="btn btn-outline btn-sm" id="adm-clear-audit-log">${escapeHtml(clearLbl)}</button>` : ""}
+      </div>
+      ${auditList.length ? `
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead><tr><th>🕒</th><th>👤</th><th>⚡</th><th>📝</th></tr></thead>
+            <tbody>${auditList.map(ev => `<tr><td dir="ltr" style="white-space:nowrap;">${escapeHtml(ev.ts)}</td><td><strong>${escapeHtml(ev.user)}</strong></td><td><code>${escapeHtml(ev.action)}</code></td><td style="white-space:normal;">${escapeHtml(ev.detail)}</td></tr>`).join("")}</tbody>
+          </table>
+        </div>` : `<p style="font-size:0.84rem;color:var(--ink-muted);">${escapeHtml(emptyLog)}</p>`}`;
+    box.appendChild(auditWrap);
+    const clrLogBtn = document.getElementById("adm-clear-audit-log");
+    if (clrLogBtn) clrLogBtn.addEventListener("click", () => {
+      STORE.adminActivityLog = [];
+      saveStore(true);
+      renderAdmUsers();
+    });
   }
 
   // =========================================================================
@@ -8548,6 +8849,29 @@
           err.textContent = tAdm("wrongCreds") + (remTries > 0 ? ` (${remTries})` : " 🔒");
         }
       });
+    }
+
+    const previewSiteBtn = document.getElementById("btn-admin-preview-site");
+    if (previewSiteBtn) {
+      previewSiteBtn.addEventListener("click", () => {
+        if (hasPermission("adm-news")) captureNewsDraftFromDom();
+        closeModalById("modal-admin-panel");
+      });
+    }
+
+    const closeXBtn = document.getElementById("btn-admin-close-x");
+    if (closeXBtn) {
+      closeXBtn.addEventListener("click", (ev) => {
+        if (hasPermission("adm-news") && hasUnsavedNewsDraft()) {
+          const msg = getLang() === "ar"
+            ? "لديك مسودة خبر غير محفوظة في المحرر. هل تريد إغلاق لوحة التحكم (ستبقى المسودة محفوظة مؤقتاً أثناء الجلسة)؟"
+            : (getLang() === "en" ? "You have an unsaved news draft. Close the admin panel anyway?" : "Du har et ulagret nyhetsutkast. Vil du lukke kontrollpanelet?");
+          if (!confirm(msg)) {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+          }
+        }
+      }, true);
     }
 
     const cloudPushBtn = document.getElementById("btn-admin-cloud-push");
