@@ -693,16 +693,48 @@
   }
 
   // =========================================================================
-  // AUTO-TRANSLATE HELPER FOR ALL 7 LANGUAGES (Online API + Instant Fallback)
+  // RESILIENT MULTI-PROVIDER AUTO-TRANSLATE ENGINE FOR ALL 7 LANGUAGES
+  // Providers: 1) Google Translate (gtx) -> 2) MyMemory -> 3) Lingva
+  // Protects [IMG1]/[IMG2] tokens & reports any offline/partial fallback clearly
   // =========================================================================
+  const API_LANG_MAP = { nb: "no", en: "en", ar: "ar", ur: "ur", so: "so", tr: "tr", ku: "ku" };
+  let _transFailedLangs = new Set();
+
+  function resetTranslateReport() {
+    _transFailedLangs = new Set();
+  }
+
+  function getLastTranslateReport() {
+    const failedLangs = Array.from(_transFailedLangs);
+    return { hadFallback: failedLangs.length > 0, failedLangs };
+  }
+
+  function formatTranslateWarning(lang) {
+    const rep = getLastTranslateReport();
+    if (!rep.hadFallback) return "";
+    const codes = rep.failedLangs.map(l => l.toUpperCase()).join(", ");
+    const map = {
+      nb: `⚠️ Merk: Lagret, men automatisk oversettelse feilet for (${codes}) pga. nettverk/grense – originalteksten ble brukt midlertidig. Prøv «Oversett automatisk» på nytt senere.`,
+      en: `⚠️ Note: Saved, but auto-translation could not reach online service for (${codes}); original text was kept temporarily. You can retry Auto-translate later.`,
+      ar: `⚠️ تنبيه: تم الحفظ بنجاح، لكن تعذّر الاتصال بخدمة الترجمة التلقائية للغات (${codes}) فتم استخدام النص الأصلي مؤقتاً. يمكنك إعادة الضغط على «ترجمة تلقائية» لاحقاً.`,
+      ur: `⚠️ نوٹ: محفوظ ہو گیا، لیکن (${codes}) کے لیے خودکار ترجمہ سروس دستیاب نہ تھی اس لیے اصل متن عارضی طور پر رکھا گیا۔`,
+      so: `⚠️ Ogeysiis: Waa la kaydiyay, laakiin turjumaadda tooska ah way shaqeyn weyday (${codes}), qoraalka asalka ah ayaa si ku-meel-gaar ah loo hayay.`,
+      tr: `⚠️ Not: Kaydedildi, ancak (${codes}) için otomatik çeviri servisine ulaşılamadı; orijinal metin geçici olarak korundu.`,
+      ku: `⚠️ Agahdarî: Hat tomarkirin, lê wergerandina bixweber ji bo (${codes}) bi ser neket; nivîsa resen bi demkî hat parastin.`
+    };
+    return map[lang] || map.nb;
+  }
+
   function detectSourceLang(text, hintLang) {
     const s = String(text || "");
     const hasAr = /[\u0600-\u06FF]/.test(s);
     if (hasAr) {
-      return hintLang === "ur" ? "ur" : "ar";
+      if (hintLang === "ur" || /[ٹڈڑںےھپچژگ]/.test(s)) return "ur";
+      return "ar";
     }
     if (hintLang && hintLang !== "ar" && hintLang !== "ur") return hintLang;
-    if (/[æøåÆØÅ]|\b(og|er|til|med|for|som|av|vi|vårt|senteret)\b/i.test(s)) return "nb";
+    if (/[æøåÆØÅ]|\b(og|er|til|med|for|som|av|vi|vårt|senteret|harstad)\b/i.test(s)) return "nb";
+    if (/[ğışçĞİŞÇ]/.test(s)) return "tr";
     return "en";
   }
 
@@ -736,6 +768,95 @@
     return chunks.length ? chunks : [String(text || "")];
   }
 
+  async function fetchTransJson(url, timeoutMs) {
+    const ms = timeoutMs || 7000;
+    if (typeof AbortController === "undefined") {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return await r.json();
+    }
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
+    try {
+      const r = await fetch(url, { signal: ctrl.signal });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return await r.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function translateChunkResilient(chunk, fromCode, toCode) {
+    const cleanChunk = String(chunk || "");
+    if (!cleanChunk.trim() || fromCode === toCode) return { ok: true, text: cleanChunk };
+
+    // 1. Primary: Google Translate public endpoint (CORS-friendly, fast, all 7 languages)
+    try {
+      const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(fromCode)}&tl=${encodeURIComponent(toCode)}&dt=t&q=${encodeURIComponent(cleanChunk)}`;
+      const gj = await fetchTransJson(gUrl, 7000);
+      if (Array.isArray(gj) && Array.isArray(gj[0])) {
+        const joined = gj[0].map(seg => (Array.isArray(seg) && typeof seg[0] === "string") ? seg[0] : "").join("").trim();
+        if (joined) return { ok: true, text: joined };
+      }
+    } catch {}
+
+    // 2. Fallback 1: MyMemory Translation API
+    try {
+      const mUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(cleanChunk.slice(0, 480))}&langpair=${encodeURIComponent(fromCode)}|${encodeURIComponent(toCode)}`;
+      const mj = await fetchTransJson(mUrl, 6500);
+      const mt = mj && mj.responseData && mj.responseData.translatedText;
+      if (mt && typeof mt === "string" && mt.trim() && !/MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID LANGUAGE/i.test(mt)) {
+        return { ok: true, text: mt.trim() };
+      }
+    } catch {}
+
+    // 3. Fallback 2: Lingva Translate public API
+    try {
+      const lUrl = `https://lingva.ml/api/v1/${encodeURIComponent(fromCode)}/${encodeURIComponent(toCode)}/${encodeURIComponent(cleanChunk)}`;
+      const lj = await fetchTransJson(lUrl, 6500);
+      if (lj && typeof lj.translation === "string" && lj.translation.trim()) {
+        return { ok: true, text: lj.translation.trim() };
+      }
+    } catch {}
+
+    return { ok: false, text: cleanChunk };
+  }
+
+  async function translateOneLang(sourceText, srcLang, targetLang) {
+    const txt = String(sourceText || "").trim();
+    if (!txt) return { ok: true, text: "" };
+    const effectiveSrc = detectSourceLang(txt, srcLang);
+    if (targetLang === effectiveSrc) return { ok: true, text: txt };
+
+    const fromCode = API_LANG_MAP[effectiveSrc] || "en";
+    const toCode = API_LANG_MAP[targetLang] || "en";
+
+    // Split around [IMG1], [IMG2], ... tokens so inline image markers are NEVER altered
+    const segments = txt.split(/(\[IMG\d+\])/gi);
+    let allOk = true;
+    const outSegments = [];
+    for (const seg of segments) {
+      if (!seg) continue;
+      if (/^\[IMG\d+\]$/i.test(seg)) {
+        outSegments.push(seg.toUpperCase());
+        continue;
+      }
+      if (!seg.trim()) {
+        outSegments.push(seg);
+        continue;
+      }
+      const chunks = splitIntoTransChunks(seg, 420);
+      const translatedParts = [];
+      for (const ch of chunks) {
+        const resChunk = await translateChunkResilient(ch, fromCode, toCode);
+        if (!resChunk.ok) allOk = false;
+        translatedParts.push(resChunk.text);
+      }
+      outSegments.push(translatedParts.join("\n"));
+    }
+    return { ok: allOk, text: outSegments.join("") };
+  }
+
   async function autoTranslateToAllLangs(sourceText, srcLang) {
     const res = {};
     const txt = String(sourceText || "").trim();
@@ -743,9 +864,6 @@
     if (!txt) return res;
 
     const effectiveSrc = detectSourceLang(txt, srcLang);
-    const apiLangMap = { nb: "no", en: "en", ar: "ar", ur: "ur", so: "so", tr: "tr", ku: "ku" };
-    const fromCode = apiLangMap[effectiveSrc] || "en";
-    const chunks = splitIntoTransChunks(txt, 420);
 
     await Promise.all(LANGS.map(async (target) => {
       if (target === effectiveSrc) {
@@ -753,23 +871,11 @@
         return;
       }
       try {
-        const toCode = apiLangMap[target];
-        const translatedParts = [];
-        for (const chunk of chunks) {
-          const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=${fromCode}|${toCode}`;
-          const r = await fetch(url);
-          if (r.ok) {
-            const j = await r.json();
-            if (j && j.responseData && j.responseData.translatedText && !/MYMEMORY WARNING/i.test(j.responseData.translatedText)) {
-              translatedParts.push(j.responseData.translatedText);
-              continue;
-            }
-          }
-          translatedParts.push(chunk);
-        }
-        res[target] = translatedParts.join("\n");
+        const r = await translateOneLang(txt, effectiveSrc, target);
+        res[target] = r.text || txt;
+        if (!r.ok) _transFailedLangs.add(target);
       } catch {
-        // Offline fallback keeps original text so it NEVER renders blank
+        _transFailedLangs.add(target);
       }
     }));
     return res;
@@ -1147,14 +1253,19 @@
 
   function createEmptyNewsDraft() {
     const title = {}, excerpt = {}, body = {};
-    LANGS.forEach(l => { title[l] = ""; excerpt[l] = ""; body[l] = ""; });
+    const origT = {}, origE = {}, origB = {};
+    LANGS.forEach(l => {
+      title[l] = ""; excerpt[l] = ""; body[l] = "";
+      origT[l] = ""; origE[l] = ""; origB[l] = "";
+    });
     const cats = (STORE.settings && STORE.settings.newsCategories) || [];
     return {
       category: (cats[0] && cats[0].key) || "general",
       date: new Date().toISOString().slice(0, 10),
       title,
       excerpt,
-      body
+      body,
+      _orig: { title: origT, excerpt: origE, body: origB }
     };
   }
 
@@ -1164,9 +1275,15 @@
     d.category = item.category || d.category;
     d.date = item.date || d.date;
     LANGS.forEach(l => {
-      d.title[l] = (item.title && item.title[l]) || "";
-      d.excerpt[l] = (item.excerpt && item.excerpt[l]) || "";
-      d.body[l] = (item.body && item.body[l]) || "";
+      const tv = (item.title && item.title[l]) || "";
+      const ev = (item.excerpt && item.excerpt[l]) || "";
+      const bv = (item.body && item.body[l]) || "";
+      d.title[l] = tv;
+      d.excerpt[l] = ev;
+      d.body[l] = bv;
+      d._orig.title[l] = tv;
+      d._orig.excerpt[l] = ev;
+      d._orig.body[l] = bv;
     });
     return d;
   }
@@ -1393,27 +1510,40 @@
     const resetBtn = document.getElementById("adm-dh-reset");
     if (resetBtn) resetBtn.addEventListener("click", () => { editingDhikrId = null; renderAdmDhikr(); });
 
+    const origDhSea = {}, origDhRef = {}, origDhTxt = {};
+    LANGS.forEach(l => {
+      origDhSea[l] = editItem ? String((editItem.season && editItem.season[l]) || "").trim() : "";
+      origDhRef[l] = editItem ? String((editItem.ref && editItem.ref[l]) || "").trim() : "";
+      origDhTxt[l] = editItem ? String((editItem.text && editItem.text[l]) || "").trim() : "";
+    });
+
     document.getElementById("adm-dh-autotrans").addEventListener("click", async () => {
       const srcSea = box.querySelector(`.adm-dh-sea[data-lang="${lang}"]`).value.trim();
       const srcRef = box.querySelector(`.adm-dh-ref[data-lang="${lang}"]`).value.trim();
       const srcTxt = box.querySelector(`.adm-dh-txt[data-lang="${lang}"]`).value.trim();
       const st = document.getElementById("adm-dh-status");
       if (!srcTxt && !srcSea) return;
-      if (st) { st.style.display = "block"; st.textContent = tAdm("translating"); }
+      resetTranslateReport();
+      if (st) { st.className = "alert-box alert-info"; st.style.display = "block"; st.textContent = tAdm("translating"); }
       const [trS, trR, trT] = await Promise.all([
         autoTranslateToAllLangs(srcSea, lang),
         autoTranslateToAllLangs(srcRef, lang),
         autoTranslateToAllLangs(srcTxt, lang)
       ]);
       LANGS.forEach(l => {
+        if (l === lang) return;
         const si = box.querySelector(`.adm-dh-sea[data-lang="${l}"]`);
         const ri = box.querySelector(`.adm-dh-ref[data-lang="${l}"]`);
         const ti = box.querySelector(`.adm-dh-txt[data-lang="${l}"]`);
-        if (si && !si.value.trim()) si.value = trS[l];
-        if (ri && !ri.value.trim()) ri.value = trR[l];
-        if (ti && !ti.value.trim()) ti.value = trT[l];
+        if (si && srcSea) si.value = trS[l];
+        if (ri && srcRef) ri.value = trR[l];
+        if (ti && srcTxt) ti.value = trT[l];
       });
-      if (st) st.textContent = tAdm("transDone");
+      const warn = formatTranslateWarning(lang);
+      if (st) {
+        st.className = warn ? "alert-box alert-warn" : "alert-box alert-success";
+        st.textContent = warn || tAdm("transDone");
+      }
     });
 
     document.getElementById("adm-dh-save").addEventListener("click", async () => {
@@ -1423,23 +1553,52 @@
       const srcTxt = box.querySelector(`.adm-dh-txt[data-lang="${lang}"]`).value.trim();
       if (!arabic && !srcTxt) return;
 
-      const anyEmpty = LANGS.some(l => !box.querySelector(`.adm-dh-txt[data-lang="${l}"]`).value.trim());
-      let autoS = null, autoR = null, autoT = null;
-      if (anyEmpty) {
-        [autoS, autoR, autoT] = await Promise.all([
-          autoTranslateToAllLangs(srcSea || "Dhikr", lang),
-          autoTranslateToAllLangs(srcRef || "Nor Kultursenter", lang),
-          autoTranslateToAllLangs(srcTxt || arabic, lang)
-        ]);
+      const stPre = document.getElementById("adm-dh-status");
+      resetTranslateReport();
+
+      const seaChanged = !!editItem && srcSea !== origDhSea[lang];
+      const refChanged = !!editItem && srcRef !== origDhRef[lang];
+      const txtChanged = !!editItem && srcTxt !== origDhTxt[lang];
+      const anySeaEmpty = LANGS.some(l => l !== lang && !box.querySelector(`.adm-dh-sea[data-lang="${l}"]`).value.trim());
+      const anyRefEmpty = LANGS.some(l => l !== lang && !box.querySelector(`.adm-dh-ref[data-lang="${l}"]`).value.trim());
+      const anyTxtEmpty = LANGS.some(l => l !== lang && !box.querySelector(`.adm-dh-txt[data-lang="${l}"]`).value.trim());
+
+      const needS = (seaChanged || anySeaEmpty) && !!(srcSea || "Dhikr");
+      const needR = (refChanged || anyRefEmpty) && !!(srcRef || "Nor Kultursenter");
+      const needT = (txtChanged || anyTxtEmpty) && !!(srcTxt || arabic);
+
+      if ((needS || needR || needT) && stPre) {
+        stPre.className = "alert-box alert-info";
+        stPre.style.display = "block";
+        stPre.textContent = tAdm("translating");
       }
+
+      const [autoS, autoR, autoT] = await Promise.all([
+        needS ? autoTranslateToAllLangs(srcSea || "Dhikr", lang) : null,
+        needR ? autoTranslateToAllLangs(srcRef || "Nor Kultursenter", lang) : null,
+        needT ? autoTranslateToAllLangs(srcTxt || arabic, lang) : null
+      ]);
 
       const seasonObj = {}, refObj = {}, textObj = {};
       LANGS.forEach(l => {
-        seasonObj[l] = box.querySelector(`.adm-dh-sea[data-lang="${l}"]`).value.trim() || (autoS && autoS[l]) || srcSea;
-        refObj[l] = box.querySelector(`.adm-dh-ref[data-lang="${l}"]`).value.trim() || (autoR && autoR[l]) || srcRef;
-        textObj[l] = box.querySelector(`.adm-dh-txt[data-lang="${l}"]`).value.trim() || (autoT && autoT[l]) || srcTxt || arabic;
+        const sv = box.querySelector(`.adm-dh-sea[data-lang="${l}"]`).value.trim();
+        const rv = box.querySelector(`.adm-dh-ref[data-lang="${l}"]`).value.trim();
+        const tv = box.querySelector(`.adm-dh-txt[data-lang="${l}"]`).value.trim();
+        if (l === lang) {
+          seasonObj[l] = sv || (autoS && autoS[l]) || srcSea;
+          refObj[l] = rv || (autoR && autoR[l]) || srcRef;
+          textObj[l] = tv || (autoT && autoT[l]) || srcTxt || arabic;
+        } else {
+          const manS = !!editItem && sv && sv !== origDhSea[l];
+          const manR = !!editItem && rv && rv !== origDhRef[l];
+          const manT = !!editItem && tv && tv !== origDhTxt[l];
+          seasonObj[l] = manS ? sv : ((seaChanged || !sv) && autoS ? autoS[l] : (sv || srcSea));
+          refObj[l] = manR ? rv : ((refChanged || !rv) && autoR ? autoR[l] : (rv || srcRef));
+          textObj[l] = manT ? tv : ((txtChanged || !tv) && autoT ? autoT[l] : (tv || srcTxt || arabic));
+        }
       });
 
+      const warn = formatTranslateWarning(lang);
       const rec = {
         id: editingDhikrId || ("cw_" + Date.now()),
         active: true,
@@ -1462,7 +1621,11 @@
       saveStore();
       renderAdmDhikr();
       const st = document.getElementById("adm-dh-status");
-      if (st) { st.style.display = "block"; st.textContent = tAdm("savedOk"); }
+      if (st) {
+        st.className = warn ? "alert-box alert-warn" : "alert-box alert-success";
+        st.style.display = "block";
+        st.textContent = warn || ("✅ " + tAdm("savedOk"));
+      }
     });
 
     box.querySelectorAll(".adm-edit-dh").forEach(b => b.addEventListener("click", () => { editingDhikrId = b.dataset.id; renderAdmDhikr(); }));
@@ -1700,7 +1863,7 @@
       r.readAsDataURL(f);
     });
 
-    // Auto-translate button (also saves translated values into newsDraft immediately!)
+    // Auto-translate button (refreshes ALL other 6 languages from active display language!)
     const autoBtn = document.getElementById("adm-news-autotrans");
     if (autoBtn) autoBtn.addEventListener("click", async () => {
       captureNewsDraftFromDom();
@@ -1709,21 +1872,27 @@
       const srcE = (newsDraft.excerpt[lang] || "").trim();
       const srcB = (newsDraft.body[lang] || "").trim();
       if (!srcT && !srcB) return;
-      if (st) { st.style.display = "block"; st.textContent = tAdm("translating"); }
+      resetTranslateReport();
+      if (st) { st.className = "alert-box alert-info"; st.style.display = "block"; st.textContent = tAdm("translating"); }
       const [trT, trE, trB] = await Promise.all([
-        autoTranslateToAllLangs(srcT, lang),
-        autoTranslateToAllLangs(srcE, lang),
-        autoTranslateToAllLangs(srcB, lang)
+        srcT ? autoTranslateToAllLangs(srcT, lang) : null,
+        srcE ? autoTranslateToAllLangs(srcE, lang) : null,
+        srcB ? autoTranslateToAllLangs(srcB, lang) : null
       ]);
       LANGS.forEach(l => {
+        if (l === lang) return;
         const ti = box.querySelector(`.adm-news-title[data-lang="${l}"]`);
         const ei = box.querySelector(`.adm-news-excerpt[data-lang="${l}"]`);
         const bi = box.querySelector(`.adm-news-body[data-lang="${l}"]`);
-        if (ti && !ti.value.trim()) { ti.value = trT[l]; newsDraft.title[l] = trT[l]; }
-        if (ei && !ei.value.trim()) { ei.value = trE[l]; newsDraft.excerpt[l] = trE[l]; }
-        if (bi && !bi.value.trim()) { bi.value = trB[l]; newsDraft.body[l] = trB[l]; }
+        if (ti && trT) { ti.value = trT[l]; newsDraft.title[l] = trT[l]; }
+        if (ei && trE) { ei.value = trE[l]; newsDraft.excerpt[l] = trE[l]; }
+        if (bi && trB) { bi.value = trB[l]; newsDraft.body[l] = trB[l]; }
       });
-      if (st) st.textContent = tAdm("transDone");
+      const warn = formatTranslateWarning(lang);
+      if (st) {
+        st.className = warn ? "alert-box alert-warn" : "alert-box alert-success";
+        st.textContent = warn || tAdm("transDone");
+      }
     });
 
     // Explicit Reset / New Post button
@@ -1740,38 +1909,72 @@
       renderAdmNews();
     });
 
-    // Save / Publish News (with auto-translation + instant toast + Firebase sync)
+    // Save / Publish News (auto-translates new posts AND auto re-translates edited posts!)
     const saveBtn = document.getElementById("adm-news-save");
     if (saveBtn) saveBtn.addEventListener("click", async () => {
       captureNewsDraftFromDom();
+      const orig = newsDraft._orig || { title: {}, excerpt: {}, body: {} };
       const titleObj = {}, excerptObj = {}, bodyObj = {};
-      const srcT = (newsDraft.title[lang] || "").trim();
-      const srcE = (newsDraft.excerpt[lang] || "").trim();
-      const srcB = (newsDraft.body[lang] || "").trim();
 
-      const anyEmpty = LANGS.some(l => !(newsDraft.title[l] || "").trim());
-      let autoT = null, autoE = null, autoB = null;
-      if (anyEmpty && srcT) {
+      // Active display language is the primary source; fallback to first non-empty language
+      const srcLang = ((newsDraft.title[lang] || "").trim() || (newsDraft.body[lang] || "").trim())
+        ? lang
+        : (LANGS.find(l => (newsDraft.title[l] || "").trim() || (newsDraft.body[l] || "").trim()) || lang);
+
+      const srcT = (newsDraft.title[srcLang] || "").trim();
+      const srcE = (newsDraft.excerpt[srcLang] || "").trim();
+      const srcB = (newsDraft.body[srcLang] || "").trim();
+      if (!srcT && !srcB) return;
+
+      const tChanged = !!editingNewsId && srcT !== String((orig.title && orig.title[srcLang]) || "").trim();
+      const eChanged = !!editingNewsId && srcE !== String((orig.excerpt && orig.excerpt[srcLang]) || "").trim();
+      const bChanged = !!editingNewsId && srcB !== String((orig.body && orig.body[srcLang]) || "").trim();
+
+      const anyTEmpty = LANGS.some(l => l !== srcLang && !(newsDraft.title[l] || "").trim());
+      const anyEEmpty = LANGS.some(l => l !== srcLang && !(newsDraft.excerpt[l] || "").trim());
+      const anyBEmpty = LANGS.some(l => l !== srcLang && !(newsDraft.body[l] || "").trim());
+
+      const needT = (tChanged || anyTEmpty) && !!srcT;
+      const needE = (eChanged || anyEEmpty || tChanged) && !!(srcE || srcT);
+      const needB = (bChanged || anyBEmpty) && !!(srcB || srcE || srcT);
+
+      resetTranslateReport();
+      if (needT || needE || needB) {
         const st = document.getElementById("adm-news-status");
-        if (st) { st.style.display = "block"; st.textContent = tAdm("translating"); }
-        [autoT, autoE, autoB] = await Promise.all([
-          autoTranslateToAllLangs(srcT, lang),
-          autoTranslateToAllLangs(srcE || srcT, lang),
-          autoTranslateToAllLangs(srcB || srcE || srcT, lang)
-        ]);
+        if (st) { st.className = "alert-box alert-info"; st.style.display = "block"; st.textContent = tAdm("translating"); }
       }
+
+      const [autoT, autoE, autoB] = await Promise.all([
+        needT ? autoTranslateToAllLangs(srcT, srcLang) : null,
+        needE ? autoTranslateToAllLangs(srcE || srcT, srcLang) : null,
+        needB ? autoTranslateToAllLangs(srcB || srcE || srcT, srcLang) : null
+      ]);
 
       LANGS.forEach(l => {
         const tv = (newsDraft.title[l] || "").trim();
         const ev = (newsDraft.excerpt[l] || "").trim();
         const bv = (newsDraft.body[l] || "").trim();
-        titleObj[l] = tv || (autoT && autoT[l]) || srcT;
-        excerptObj[l] = ev || (autoE && autoE[l]) || srcE || titleObj[l];
-        bodyObj[l] = bv || (autoB && autoB[l]) || srcB || excerptObj[l];
+        if (l === srcLang) {
+          titleObj[l] = tv || srcT;
+          excerptObj[l] = ev || srcE || titleObj[l];
+          bodyObj[l] = bv || srcB || excerptObj[l];
+        } else {
+          const origT = String((orig.title && orig.title[l]) || "").trim();
+          const origE = String((orig.excerpt && orig.excerpt[l]) || "").trim();
+          const origB = String((orig.body && orig.body[l]) || "").trim();
+          const manT = !!editingNewsId && tv && tv !== origT;
+          const manE = !!editingNewsId && ev && ev !== origE;
+          const manB = !!editingNewsId && bv && bv !== origB;
+
+          titleObj[l] = manT ? tv : ((tChanged || !tv) && autoT ? autoT[l] : (tv || srcT));
+          excerptObj[l] = manE ? ev : ((eChanged || tChanged || !ev) && autoE ? autoE[l] : (ev || titleObj[l]));
+          bodyObj[l] = manB ? bv : ((bChanged || !bv) && autoB ? autoB[l] : (bv || excerptObj[l]));
+        }
       });
 
       if (!Object.values(titleObj).some(Boolean)) return;
 
+      const warn = formatTranslateWarning(lang);
       const record = {
         id: editingNewsId || ("n_" + Date.now()),
         category: newsDraft.category || "general",
@@ -1806,9 +2009,13 @@
       saveStore();
       renderAdmNews();
       const st = document.getElementById("adm-news-status");
-      if (st) { st.style.display = "block"; st.textContent = "✅ " + tAdm("savedOk"); }
-      if (typeof window.NKS_TOAST === "function" && (!window.NKS_FIREBASE || !window.NKS_FIREBASE.isReady())) {
-        window.NKS_TOAST("✅ " + tAdm("savedOk"), "success", 4500);
+      if (st) {
+        st.className = warn ? "alert-box alert-warn" : "alert-box alert-success";
+        st.style.display = "block";
+        st.textContent = warn || ("✅ " + tAdm("savedOk"));
+      }
+      if (typeof window.NKS_TOAST === "function" && (warn || !window.NKS_FIREBASE || !window.NKS_FIREBASE.isReady())) {
+        window.NKS_TOAST(warn || ("✅ " + tAdm("savedOk")), warn ? "warn" : "success", warn ? 7000 : 4500);
       }
     });
 
@@ -1962,34 +2169,62 @@
       renderAdmTicker();
     });
 
+    const origTkText = {};
+    LANGS.forEach(l => {
+      origTkText[l] = editTk ? String((editTk.text && editTk.text[l]) || "").trim() : "";
+    });
+
     const autoBtn = document.getElementById("adm-tk-autotrans");
     if (autoBtn) autoBtn.addEventListener("click", async () => {
       const src = box.querySelector(`.adm-tk-txt[data-lang="${lang}"]`).value.trim();
       if (!src) return;
       const st = document.getElementById("adm-tk-status");
-      if (st) { st.style.display = "block"; st.textContent = tAdm("translating"); }
+      resetTranslateReport();
+      if (st) { st.className = "alert-box alert-info"; st.style.display = "block"; st.textContent = tAdm("translating"); }
       const tr = await autoTranslateToAllLangs(src, lang);
       LANGS.forEach(l => {
+        if (l === lang) return;
         const inp = box.querySelector(`.adm-tk-txt[data-lang="${l}"]`);
-        if (inp && !inp.value.trim()) inp.value = tr[l];
+        if (inp) inp.value = tr[l];
       });
-      if (st) st.textContent = tAdm("transDone");
+      const warn = formatTranslateWarning(lang);
+      if (st) {
+        st.className = warn ? "alert-box alert-warn" : "alert-box alert-success";
+        st.textContent = warn || tAdm("transDone");
+      }
     });
 
     const addBtn = document.getElementById("adm-tk-add");
     if (addBtn) addBtn.addEventListener("click", async () => {
-      const src = box.querySelector(`.adm-tk-txt[data-lang="${lang}"]`).value.trim();
-      const firstFilled = src || LANGS.map(l => box.querySelector(`.adm-tk-txt[data-lang="${l}"]`).value.trim()).find(Boolean);
-      if (!firstFilled) return;
+      const curVal = box.querySelector(`.adm-tk-txt[data-lang="${lang}"]`).value.trim();
+      const srcLang = curVal ? lang : (LANGS.find(l => box.querySelector(`.adm-tk-txt[data-lang="${l}"]`).value.trim()) || lang);
+      const srcVal = box.querySelector(`.adm-tk-txt[data-lang="${srcLang}"]`).value.trim();
+      if (!srcVal) return;
 
-      const anyEmpty = LANGS.some(l => !box.querySelector(`.adm-tk-txt[data-lang="${l}"]`).value.trim());
-      const autoMap = anyEmpty ? await autoTranslateToAllLangs(firstFilled, src ? lang : "nb") : {};
+      const srcChanged = !!editTk && srcVal !== origTkText[srcLang];
+      const anyEmpty = LANGS.some(l => l !== srcLang && !box.querySelector(`.adm-tk-txt[data-lang="${l}"]`).value.trim());
+
+      resetTranslateReport();
+      const stPre = document.getElementById("adm-tk-status");
+      if ((srcChanged || anyEmpty) && stPre) {
+        stPre.className = "alert-box alert-info";
+        stPre.style.display = "block";
+        stPre.textContent = tAdm("translating");
+      }
+
+      const autoMap = (srcChanged || anyEmpty) ? await autoTranslateToAllLangs(srcVal, srcLang) : null;
       const textObj = {};
       LANGS.forEach(l => {
         const v = box.querySelector(`.adm-tk-txt[data-lang="${l}"]`).value.trim();
-        textObj[l] = v || autoMap[l] || firstFilled;
+        if (l === srcLang) {
+          textObj[l] = srcVal;
+        } else {
+          const manEdited = !!editTk && v && v !== origTkText[l];
+          textObj[l] = manEdited ? v : ((srcChanged || !v) && autoMap ? autoMap[l] : (v || srcVal));
+        }
       });
 
+      const warn = formatTranslateWarning(lang);
       const startDate = document.getElementById("adm-tk-start").value;
       const endDate = document.getElementById("adm-tk-end").value;
       const important = !!(document.getElementById("adm-tk-important") && document.getElementById("adm-tk-important").checked);
@@ -2013,7 +2248,11 @@
       saveStore();
       renderAdmTicker();
       const st = document.getElementById("adm-tk-status");
-      if (st) { st.style.display = "block"; st.textContent = "✅ " + tAdm("savedOk"); }
+      if (st) {
+        st.className = warn ? "alert-box alert-warn" : "alert-box alert-success";
+        st.style.display = "block";
+        st.textContent = warn || ("✅ " + tAdm("savedOk"));
+      }
     });
 
     box.querySelectorAll(".adm-imp-tk").forEach(b => b.addEventListener("click", () => {
@@ -3533,10 +3772,14 @@
       const gDate = document.getElementById("adm-gr-date").value || new Date().toISOString().slice(0, 10);
       const existing = editingGreetingId ? STORE.greetings.find(g => g.id === editingGreetingId) : null;
 
+      resetTranslateReport();
+      const stPre = document.getElementById("adm-gr-status");
+      if (stPre) { stPre.className = "alert-box alert-info"; stPre.style.display = "block"; stPre.textContent = tAdm("translating"); }
       const [trTitle, trMsg] = await Promise.all([
         autoTranslateToAllLangs(titleTxt || msgTxt, lang),
         autoTranslateToAllLangs(msgTxt || titleTxt, lang)
       ]);
+      const grWarn = formatTranslateWarning(lang);
 
       const titleObj = existing && existing.title ? { ...existing.title, ...trTitle, [lang]: titleTxt || trTitle[lang] } : trTitle;
       const msgObj = existing && existing.message ? { ...existing.message, ...trMsg, [lang]: msgTxt || trMsg[lang] } : trMsg;
@@ -3567,7 +3810,11 @@
       saveStore();
       renderAdmGreetings();
       const st = document.getElementById("adm-gr-status");
-      if (st) { st.style.display = "block"; st.textContent = "✅ " + tAdm("savedOk"); }
+      if (st) {
+        st.className = grWarn ? "alert-box alert-warn" : "alert-box alert-success";
+        st.style.display = "block";
+        st.textContent = grWarn || ("✅ " + tAdm("savedOk"));
+      }
     });
 
     box.querySelectorAll(".adm-edit-gr").forEach(b => b.addEventListener("click", () => {
@@ -4294,7 +4541,7 @@
   window.NKS_UTILS = {
     LANGS, getLang, tMain, tAdm, pickLang, escapeHtml,
     parseNorwegianFnr, isAtLeast18, wasRegisteredBefore15,
-    normalizeNorwayPhone, applyLogoWatermark, needsOverlayWatermark, watermarkImgHtml, autoTranslateToAllLangs,
+    normalizeNorwayPhone, applyLogoWatermark, needsOverlayWatermark, watermarkImgHtml, autoTranslateToAllLangs, translateOneLang, getLastTranslateReport, resetTranslateReport, formatTranslateWarning,
     ABOUT_CENTER_I18N, looksLikeNorwegianAbout,
     MOSQUE_PAGE_I18N, looksLikeNorwegianMosque
   };

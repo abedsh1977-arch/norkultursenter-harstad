@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.44" />
+  <link rel="stylesheet" href="css/styles.css?v=10.45" />
   <style id="nks-news-typography-styles">
     .news-card-title {
       font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif !important;
@@ -112,9 +112,9 @@
     </div>
   </main>
 
-  <script src="js/translations.js?v=10.44"></script>
-  <script src="js/site-data.js?v=10.44"></script>
-  <script src="js/auth-admin.js?v=10.44"></script>
+  <script src="js/translations.js?v=10.45"></script>
+  <script src="js/site-data.js?v=10.45"></script>
+  <script src="js/auth-admin.js?v=10.45"></script>
   <script>
     (function () {
       const U = window.NKS_UTILS;
@@ -182,20 +182,19 @@
         const key = lang + "::" + arText;
         if (runtimeCache[key]) return;
         runtimeCache[key] = "pending";
-        const apiMap = { nb: "no", en: "en", ur: "ur", so: "so", tr: "tr", ku: "ku" };
-        fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(arText.slice(0, 480))}&langpair=ar|${apiMap[lang] || "no"}`)
-          .then(r => r.ok ? r.json() : null)
-          .then(j => {
-            const tr = j && j.responseData && j.responseData.translatedText;
-            if (tr && !/MYMEMORY WARNING/i.test(tr) && tr.trim() !== arText.trim()) {
-              runtimeCache[key] = tr.trim();
-              if (item && item[field] && typeof item[field] === "object") {
-                item[field][lang] = tr.trim();
-                try { S.save(true); } catch {}
-              }
-              render();
+        const runner = (U && typeof U.translateOneLang === "function")
+          ? U.translateOneLang(arText, "ar", lang).then(r => (r && r.ok ? r.text : ""))
+          : Promise.resolve("");
+        runner.then(tr => {
+          if (tr && tr.trim() && tr.trim() !== arText.trim()) {
+            runtimeCache[key] = tr.trim();
+            if (item && item[field] && typeof item[field] === "object") {
+              item[field][lang] = tr.trim();
+              try { S.save(true); } catch {}
             }
-          }).catch(() => {});
+            render();
+          }
+        }).catch(() => {});
       }
 
       function pickField(item, field) {

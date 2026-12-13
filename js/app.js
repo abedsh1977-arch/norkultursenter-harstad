@@ -306,20 +306,19 @@
     const cacheKey = `${targetLang}::${sourceText}`;
     if (_grRuntimeTransCache[cacheKey]) return;
     _grRuntimeTransCache[cacheKey] = "pending";
-    const apiMap = { nb: "no", en: "en", ar: "ar", ur: "ur", so: "so", tr: "tr", ku: "ku" };
-    const toCode = apiMap[targetLang] || "no";
-    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(sourceText.slice(0, 480))}&langpair=ar|${toCode}`;
-    fetch(url)
-      .then(r => r.ok ? r.json() : null)
-      .then(j => {
-        const translated = j && j.responseData && j.responseData.translatedText;
-        if (translated && !/MYMEMORY WARNING/i.test(translated) && translated.trim() !== sourceText.trim()) {
+    const runner = (U && typeof U.translateOneLang === "function")
+      ? U.translateOneLang(sourceText, "ar", targetLang).then(r => (r && r.ok ? r.text : ""))
+      : Promise.resolve("");
+    runner
+      .then(translated => {
+        if (translated && translated.trim() && translated.trim() !== sourceText.trim()) {
           _grRuntimeTransCache[cacheKey] = translated.trim();
           if (item && item[field] && typeof item[field] === "object") {
             item[field][targetLang] = translated.trim();
             try { S.save(true); } catch {}
           }
           renderGreetingsSection();
+          renderHomeNews();
           if (document.getElementById("modal-greetings") && document.getElementById("modal-greetings").classList.contains("open")) {
             renderGreetingsModal();
           }
