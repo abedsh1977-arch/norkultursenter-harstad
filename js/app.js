@@ -940,7 +940,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=10.64")) || (await loadImg("images/logo.png"));
+    const logoIm = (await loadImg("images/logo-main.png?v=10.65")) || (await loadImg("images/logo.png"));
     if (logoIm) {
       const logoSize = 124;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -1534,20 +1534,25 @@
     const ui = GREETINGS_UI[currentLang] || GREETINGS_UI.nb;
     const isCond = item.type === "condolence";
     const badge = isCond ? ui.badgeCo : ui.badgeGr;
+    const themeCls = isCond ? "is-condolence" : "is-greeting";
     const safeImg = U.safeMediaUrl ? U.safeMediaUrl(item.image, "images/greeting-eid.jpg") : (item.image || "");
+    const titleStr = resolveGreetingField(item, "title");
+    const msgStr = resolveGreetingField(item, "message");
     return `
-      <article class="news-card">
-        <div class="news-thumb-wrap">
-          <img src="${U.escapeHtml(safeImg)}" class="news-thumb" loading="lazy" alt="${U.escapeHtml(resolveGreetingField(item, "title"))}" />
-          ${U.watermarkImgHtml(safeImg, item.cleanWatermark)}
-          <span class="news-cat-tag">${U.escapeHtml(badge)}</span>
+      <article class="occasion-card ${themeCls}">
+        <div class="occasion-media-frame">
+          <div class="occasion-thumb-wrap">
+            <img src="${U.escapeHtml(safeImg)}" class="occasion-thumb" loading="lazy" alt="${U.escapeHtml(titleStr)}" />
+            ${U.watermarkImgHtml(safeImg, item.cleanWatermark)}
+            <span class="occasion-pill">${U.escapeHtml(badge)}</span>
+          </div>
         </div>
-        <div class="news-body">
-          <div class="news-meta"><span>📅 ${U.escapeHtml(item.date || "")}</span></div>
-          <h3 class="news-card-title">${U.escapeHtml(resolveGreetingField(item, "title"))}</h3>
-          <p class="news-card-excerpt">${U.escapeHtml(resolveGreetingField(item, "message"))}</p>
-          <div class="news-card-actions" style="margin-top:8px;">
-            <button type="button" class="btn btn-sm btn-wa-share" data-wa-greeting="${U.escapeHtml(item.id)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}">💬 ${U.escapeHtml(getWaIcsUi().waShort)}</button>
+        <div class="occasion-body">
+          <h3 class="occasion-title">${U.escapeHtml(titleStr)}</h3>
+          <p class="occasion-msg">${U.escapeHtml(msgStr)}</p>
+          <div class="occasion-foot">
+            <span class="occasion-date">📅 ${U.escapeHtml(item.date || "")}</span>
+            <button type="button" class="btn btn-sm btn-wa-share occasion-wa-btn" data-wa-greeting="${U.escapeHtml(item.id)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}">💬 ${U.escapeHtml(getWaIcsUi().waShort)}</button>
           </div>
         </div>
       </article>`;
@@ -3486,7 +3491,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=10.64" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.65" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -5709,7 +5714,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.64" style="width:52px;height:52px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.65" style="width:52px;height:52px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
