@@ -18,6 +18,7 @@
   const U = window.NKS_UTILS;
   const S = window.NKS_STORE;
   const safeHref = (u, allowPdf) => U.escapeHtml((U && typeof U.sanitizeUrl === "function") ? (U.sanitizeUrl(u, allowPdf) || "#") : String(u || "#"));
+  const isRtlLangCode = (l) => l === "ar" || l === "ur" || l === "fa" || l === "ps";
 
   let currentLang = U.getLang();
   let homeNewsCat = "all";
@@ -144,6 +145,8 @@
     en: { waBtn: "Share on WhatsApp", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", dlPdf: "Save PDF (A4)", dlPdfDone: "Monthly prayer schedule PDF is ready.", waPdfBusy: "Building PDF...", waPdfFallback: "PDF downloaded — attach it in the WhatsApp message that opens.", icsBtn: "Add to Calendar (.ics)", icsAll: "Add All to Calendar (.ics)", icsShort: "Calendar" },
     ar: { waBtn: "مشاركة على واتساب", waShort: "واتساب", waPdf: "مشاركة PDF على واتساب", dlPdf: "حفظ PDF (A4)", dlPdfDone: "تم تجهيز وحفظ جدول مواقيت الصلاة الشهري بصيغة PDF.", waPdfBusy: "جارٍ تجهيز PDF...", waPdfFallback: "تم تنزيل ملف PDF بنجاح — يمكنك إرفاقه مباشرة في محادثة واتساب التي ستُفتح الآن.", icsBtn: "أضف إلى التقويم (.ics)", icsAll: "أضف الكل للتقويم (.ics)", icsShort: "للتقويم" },
     ur: { waBtn: "واٹس ایپ پر شیئر کریں", waShort: "واٹس ایپ", waPdf: "واٹس ایپ (PDF)", dlPdf: "PDF محفوظ کریں", dlPdfDone: "ماہانہ نماز شیڈول PDF تیار ہے۔", waPdfBusy: "PDF بن رہا ہے...", waPdfFallback: "PDF فائل ڈاؤن لوڈ ہو گئی — اب کھلنے والے واٹس ایپ پیغام میں منسلک کریں۔", icsBtn: "کیلنڈر میں شامل کریں (.ics)", icsAll: "سب کیلنڈر میں شامل کریں (.ics)", icsShort: "کیلنڈر" },
+    fa: { waBtn: "اشتراک در واتساپ", waShort: "واتساپ", waPdf: "واتساپ (PDF)", dlPdf: "ذخیره PDF (A4)", dlPdfDone: "جدول ماهانه اوقات نماز (PDF) آماده و ذخیره شد.", waPdfBusy: "در حال ساخت PDF...", waPdfFallback: "فایل PDF دانلود شد — اکنون آن را در پیام واتساپ ضمیمه کنید.", icsBtn: "افزودن به تقویم (.ics)", icsAll: "افزودن همه به تقویم (.ics)", icsShort: "تقویم" },
+    ps: { waBtn: "په واټساپ کې شریکول", waShort: "واټساپ", waPdf: "واټساپ (PDF)", dlPdf: "PDF ثبتول (A4)", dlPdfDone: "د میاشتني لمانځه مهالوېش PDF چمتو شو.", waPdfBusy: "PDF جوړېږي...", waPdfFallback: "PDF فایل ډاونلوډ شو — اوس یې د واټساپ پیغام سره مل کړئ.", icsBtn: "کالینډر ته ورزیاتول (.ics)", icsAll: "ټول کالینډر ته ورزیاتول (.ics)", icsShort: "کالینډر" },
     so: { waBtn: "La wadaag WhatsApp", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", dlPdf: "Kaydi PDF (A4)", dlPdfDone: "Jadwalka bisha (PDF) waa diyaar.", waPdfBusy: "Diyaarinaya PDF...", waPdfFallback: "Faylka PDF waa la soo dejiyay — ku lifaaq fariinta WhatsApp-ka.", icsBtn: "Ku dar Kalandarka (.ics)", icsAll: "Ku dar dhammaan (.ics)", icsShort: "Kalandar" },
     tr: { waBtn: "WhatsApp'ta Paylaş", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", dlPdf: "PDF Kaydet (A4)", dlPdfDone: "Aylık namaz vakitleri PDF hazırlandı.", waPdfBusy: "PDF hazırlanıyor...", waPdfFallback: "PDF indirildi — açılan WhatsApp sohbetine ekleyebilirsiniz.", icsBtn: "Takvime Ekle (.ics)", icsAll: "Tümünü Takvime Ekle (.ics)", icsShort: "Takvim" },
     ku: { waBtn: "Li WhatsApp Parve bike", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", dlPdf: "PDF Tomar bike", dlPdfDone: "Plana mehane ya PDF amade ye.", waPdfBusy: "PDF tê amadekirin...", waPdfFallback: "Pelê PDF hat daxistin — di peyama WhatsAppê de pêve bike.", icsBtn: "Li Salnameyê Zêde bike (.ics)", icsAll: "Hemûyan Zêde bike (.ics)", icsShort: "Salname" }
@@ -226,6 +229,44 @@
       catTech: "الیکٹرانکس",
       endsIn: (d) => d <= 0 ? "⏳ آج آخری دن!" : (d === 1 ? "⏳ کل ختم ہو رہی ہے" : `⏳ ${d} دن باقی`)
     },
+    fa: {
+      iconLabel: "تخفیف‌های هارستاد",
+      alertLabel: "تخفیف‌های جدید این هفته در هارستاد",
+      modalTitle: "تخفیف‌ها و مجله‌های هفتگی هارستاد",
+      tabWeekly: "📰 مجله‌های این هفته",
+      tabLocal: "⭐ تخفیف‌های محلی و ویژه",
+      weekPrefix: "هفته",
+      weeklyIntro: "لینک‌های رسمی و مستقیم مجله‌های تخفیف این هفته فروشگاه‌های هارستاد (هر دوشنبه تازه‌سازی می‌شود).",
+      localIntro: "تخفیف‌های ویژه و محلی هارستاد که توسط هیئت مدیره مرکز افزوده می‌شود (مانند Kamils AS).",
+      empty: "اکنون تخفیف محلی جداگانه‌ای ثبت نشده — همه تخفیف‌های این هفته را در تب نخست ببینید.",
+      openWeeklyBtn: "باز کردن تخفیف هفته ↗",
+      mapBtn: "📍 گوگل مپس ↗",
+      linkBtn: "🔗 باز کردن لینک ↗",
+      catAll: "همه فروشگاه‌ها",
+      catGro: "مواد غذایی",
+      catHome: "لوازم منزل",
+      catTech: "الکترونیک",
+      endsIn: (d) => d <= 0 ? "⏳ امروز روز آخر است!" : (d === 1 ? "⏳ فردا پایان می‌یابد" : `⏳ ${d} روز باقی مانده`)
+    },
+    ps: {
+      iconLabel: "د هارسټاد تخفیفونه",
+      alertLabel: "په هارسټاد کې د دې اونۍ نوي تخفیفونه",
+      modalTitle: "د هارسټاد پلورنځیو تخفیفونه او اوونیزې خبرتیاوې",
+      tabWeekly: "📰 د دې اونۍ مجلې",
+      tabLocal: "⭐ سیمه‌ییز او ځانګړي تخفیفونه",
+      weekPrefix: "اونۍ",
+      weeklyIntro: "د هارسټاد د مشهورو پلورنځیو د دې اونۍ تخفیفونو رسمي مستقیم لینکونه (هره دوشنبه تازه کېږي).",
+      localIntro: "ځانګړي او سیمه‌ییز تخفیفونه چې د مرکز ادارې لخوا ورزیات شوي دي (لکه Kamils AS).",
+      empty: "اوس مهال اضافي سیمه‌ییز تخفیف نشته — د دې اونۍ ټول تخفیفونه په لومړۍ برخه کې وګورئ.",
+      openWeeklyBtn: "د اونۍ تخفیف پرانیزئ ↗",
+      mapBtn: "📍 ګوګل نقشه ↗",
+      linkBtn: "🔗 تخفیف پرانیزئ ↗",
+      catAll: "ټول پلورنځي",
+      catGro: "خوراکي توکي",
+      catHome: "د کور سامان",
+      catTech: "برېښنایي توکي",
+      endsIn: (d) => d <= 0 ? "⏳ نن وروستۍ ورځ ده!" : (d === 1 ? "⏳ سبا پای ته رسېږي" : `⏳ ${d} ورځې پاتې دي`)
+    },
     so: {
       iconLabel: "Qiimo-dhimis",
       alertLabel: "Qiimo-dhimiska toddobaadkan ee Harstad",
@@ -294,6 +335,8 @@
         en: "All weekly store flyers across Harstad and Norway gathered in one place.",
         ar: "تطبيق ومنصة شاملة تجمع نشرات العروض الأسبوعية لجميع متاجر هارستاد والنرويج في مكان واحد.",
         ur: "ہارسٹاڈ اور ناروے کی تمام بڑی دکانوں کے ہفتہ وار اشتہارات ایک جگہ۔",
+        fa: "مجله‌های تخفیف هفتگی همه فروشگاه‌های هارستاد و ناروی در یک جا.",
+        ps: "د هارسټاد او ناروې د ټولو لویو پلورنځیو اوونیز تخفیفونه په یو ځای کې.",
         so: "Hal meel ka hel dhammaan wargeysyada qiimo-dhimiska Harstad iyo Norway.",
         tr: "Harstad ve Norveç'teki tüm büyük mağazaların haftalık broşürleri tek yerde.",
         ku: "Hemû katalogên heftane yên firoşgehên Harstad û Norwêcê li yek cihî."
@@ -307,6 +350,8 @@
         en: "Compare this week's grocery deals across REMA 1000, KIWI, Extra, Coop, and Joker.",
         ar: "مقارنة سريعة لأفضل عروض المواد الغذائية هذا الأسبوع بين REMA 1000 وKIWI وExtra وCoop وJoker.",
         ur: "REMA 1000، KIWI، Extra اور Coop کی ہفتہ وار گروسری قیمتوں کا موازنہ کریں۔",
+        fa: "مقایسه سریع تخفیف‌های مواد غذایی این هفته بین REMA 1000، KIWI، Extra و Coop.",
+        ps: "د REMA 1000، KIWI، Extra او Coop د دې اونۍ خوراکي بیو چټک پرتله.",
         so: "Isbarbardhig qiimo-dhimiska raashinka ee REMA 1000, KIWI, Extra iyo Coop.",
         tr: "REMA 1000, KIWI, Extra, Coop ve Joker haftalık gıda indirimlerini karşılaştırın.",
         ku: "Daxistinên xwarinê yên REMA 1000, KIWI, Extra û Coop bi hev re berawird bike."
@@ -320,6 +365,8 @@
         en: "This week's circular and everyday offers at REMA 1000 branches in Harstad.",
         ar: "نشرة عروض هذا الأسبوع في فروع REMA 1000 بمدينة هارستاد (المركز وكانبوغن وغيرها).",
         ur: "ہارسٹاڈ میں REMA 1000 کی اس ہفتے کی رعایتیں۔",
+        fa: "تخفیف‌های این هفته فروشگاه‌های REMA 1000 در هارستاد.",
+        ps: "په هارسټاد کې د REMA 1000 د دې اونۍ تخفیفونه.",
         so: "Qiimo-dhimiska toddobaadkan ee REMA 1000 Harstad.",
         tr: "Harstad REMA 1000 şubelerinin bu haftaki indirim kataloğu.",
         ku: "Kataloga daxistinan a vê hefteyê ya REMA 1000 li Harstad."
@@ -333,6 +380,8 @@
         en: "Weekly deals, fresh produce, and Trumf savings at KIWI in Harstad.",
         ar: "عروض الأسبوع والخضار والفواكه الطازجة ومزايا Trumf في متاجر KIWI بهارستاد.",
         ur: "ہارسٹاڈ میں KIWI کے ہفتہ وار پھل، سبزیاں اور آفرز۔",
+        fa: "تخفیف‌های هفته و میوه و سبزیجات تازه در KIWI هارستاد.",
+        ps: "په هارسټاد کې د KIWI اوونیز تخفیفونه او تازه مېوې او سبزیجات.",
         so: "Qiimo-dhimiska toddobaadkan iyo khudaarta cusub ee KIWI Harstad.",
         tr: "Harstad KIWI şubelerinde haftalık indirimler ve taze ürünler.",
         ku: "Daxistinên heftane û fêkî û sebzeyên teze li KIWI Harstad."
@@ -346,6 +395,8 @@
         en: "Weekly flyer and Coop member specials at Extra stores in Harstad.",
         ar: "نشرة هذا الأسبوع وعروض أعضاء Coop في فروع Coop Extra بهارستاد.",
         ur: "ہارسٹاڈ میں Coop Extra کے ہفتہ وار ممبر آفرز۔",
+        fa: "مجله تخفیف این هفته در شعبات Coop Extra هارستاد.",
+        ps: "په هارسټاد کې د Coop Extra د دې اونۍ تخفیفونه.",
         so: "Qiimo-dhimiska toddobaadkan ee Coop Extra Harstad.",
         tr: "Harstad Coop Extra mağazalarının haftalık broşürü ve üye fırsatları.",
         ku: "Kataloga vê hefteyê ya Coop Extra li Harstad."
@@ -359,6 +410,8 @@
         en: "Weekly flyers from Coop Obs, Coop Prix, and Coop Mega including family packs.",
         ar: "نشرات الأسبوع من Coop Obs وCoop Prix وCoop Mega بما فيها عروض العبوات العائلية.",
         ur: "Coop Obs اور Coop Prix کی ہفتہ وار فیملی آفرز۔",
+        fa: "تخفیف‌های این هفته Coop Obs و Coop Prix و بسته‌های خانوادگی.",
+        ps: "د Coop Obs او Coop Prix اوونیز کورني تخفیفونه.",
         so: "Wargeysyada toddobaadkan ee Coop Obs iyo Coop Prix.",
         tr: "Coop Obs, Coop Prix ve Coop Mega haftalık aile paketi fırsatları.",
         ku: "Katalogên heftane yên Coop Obs û Coop Prix."
@@ -372,6 +425,8 @@
         en: "Weekly deals, Joker specials, and convenient local offers at Joker in Harstad.",
         ar: "عروض الأسبوع والتخفيضات المختارة في متاجر Joker بهارستاد (مفيد أيضاً للتسوق أيام الأحد).",
         ur: "ہارسٹاڈ میں Joker اسٹور کی ہفتہ وار رعایتیں اور اتوار کو کھلی دکان کی آفرز۔",
+        fa: "تخفیف‌های این هفته فروشگاه Joker در هارستاد (یکشنبه‌ها نیز باز).",
+        ps: "په هارسټاد کې د Joker پلورنځي اوونیز تخفیفونه.",
         so: "Qiimo-dhimiska toddobaadkan iyo dalabyada gaarka ah ee Joker Harstad.",
         tr: "Harstad Joker marketlerinde haftalık indirimler ve Pazar günleri açık yerel fırsatlar.",
         ku: "Daxistinên heftane û pêşniyarên taybet li firoşgehên Joker li Harstad."
@@ -385,6 +440,8 @@
         en: "Weekly bargains on household goods, cleaning supplies, kitchenware, and seasonal items.",
         ar: "عروض الأسبوع على مستلزمات المنزل والمنظفات وأدوات المطبخ واللوازم الموسمية في هارستاد.",
         ur: "گھریلو اشیاء، صفائی اور کچن کے سامان پر ہفتہ وار رعایتیں۔",
+        fa: "تخفیف‌های هفته بر لوازم منزل، نظافت و آشپزخانه در Europris هارستاد.",
+        ps: "په Europris هارسټاد کې د کور او پخلنځي پر توکو اوونیز تخفیفونه.",
         so: "Qiimo-dhimiska alaabta guriga iyo jikada ee Europris Harstad.",
         tr: "Harstad Europris'te ev, temizlik ve mutfak ürünlerinde haftalık fırsatlar.",
         ku: "Daxistinên heftane yên kelûpelên malê li Europris Harstad."
@@ -398,6 +455,8 @@
         en: "Weekly deals on electronics, home appliances, and tech in Harstad.",
         ar: "عروض الأسبوع على الإلكترونيات والأجهزة المنزلية والهواتف في Elkjøp بهارستاد.",
         ur: "الیکٹرانکس اور گھریلو آلات پر ہفتہ وار مہمات۔",
+        fa: "تخفیف‌های این هفته لوازم برقی و الکترونیکی در Elkjøp هارستاد.",
+        ps: "په Elkjøp هارسټاد کې پر برېښنایي وسایلو اوونیز تخفیفونه.",
         so: "Qiimo-dhimiska qalabka korontada iyo elektiroonigga ee Elkjøp.",
         tr: "Elektronik ve beyaz eşyada haftalık Elkjøp kampanyaları.",
         ku: "Kampanyayên heftane yên elektronîk û amûrên malê li Elkjøp."
@@ -452,7 +511,13 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=10.67" class="wa-ico-img" alt="" />';
+    return '<img src="images/icon-whatsapp.png?v=10.68" class="wa-ico-img" alt="" />';
+  }
+  function printIconImgHtml() {
+    return '<img src="images/icon-print.png?v=10.68" class="act-ico-img" alt="" />';
+  }
+  function calIconImgHtml() {
+    return '<img src="images/icon-calendar.png?v=10.68" class="act-ico-img" alt="" />';
   }
 
   function updateWaIcsLabels() {
@@ -641,6 +706,54 @@
       minsAgo: (m) => `${m} منٹ پہلے`,
       hoursAgo: (h) => `${h} گھنٹے پہلے`,
       staleTag: (h) => `⚠️ ${Math.floor(h / 24)} دن+ پرانی قیمت`
+    },
+    fa: {
+      pillLbl: "تیل هارستاد",
+      pillD: "دیزل",
+      pillP: "پطرول 95",
+      modalTitle: "⛽ قیمت تیل در هارستاد",
+      tabDiesel: "🛢️ دیزل (Diesel)",
+      tabPetrol: "⛽ پطرول 95 (Bensin)",
+      lowest: "کمترین",
+      spread: "تفاوت",
+      highest: "بیشترین",
+      cheapestTag: "⭐ ارزان‌ترین",
+      updateBtn: "به‌روزرسانی",
+      pricePh: "NOK",
+      mapBtn: "📍 نقشه ↗",
+      intro: "خدمت ۱۰۰٪ رایگان برای جامعه هارستاد — قیمتی را که در تانک تیل می‌بینید با یک کلیک به‌روزرسانی کنید (همگام‌سازی رایگان با Firebase).",
+      appBtn: "📱 باز کردن DrivstoffAppen ↗",
+      updatedOk: "✅ قیمت با موفقیت برای همه در هارستاد به‌روزرسانی شد!",
+      errRange: "⚠️ لطفاً قیمت معتبری بین 12 تا 45 کرون وارد کنید.",
+      errCooldown: "⏳ لطفاً ۳۰ ثانیه پیش از به‌روزرسانی مجدد همان ایستگاه صبر کنید.",
+      justNow: "هم‌اکنون",
+      minsAgo: (m) => `${m} دقیقه پیش`,
+      hoursAgo: (h) => `${h} ساعت پیش`,
+      staleTag: (h) => `⚠️ بیش از ${Math.floor(h / 24)} روز پیش (ممکن است قدیمی باشد)`
+    },
+    ps: {
+      pillLbl: "د هارسټاد تیل",
+      pillD: "ډیزل",
+      pillP: "پټرول 95",
+      modalTitle: "⛽ په هارسټاد کې د تیلو بیې",
+      tabDiesel: "🛢️ ډیزل (Diesel)",
+      tabPetrol: "⛽ پټرول 95 (Bensin)",
+      lowest: "تر ټولو ټیټ",
+      spread: "توپیر",
+      highest: "تر ټولو لوړ",
+      cheapestTag: "⭐ تر ټولو ارزانه",
+      updateBtn: "تازه کول",
+      pricePh: "NOK",
+      mapBtn: "📍 نقشه ↗",
+      intro: "د هارسټاد ټولنې لپاره ۱۰۰٪ وړیا خدمت — د تانک بیه په یوه کلیک تازه کړئ (د Firebase له لارې وړیا همغږي).",
+      appBtn: "📱 DrivstoffAppen پرانیزئ ↗",
+      updatedOk: "✅ بیه په بریالیتوب سره تازه شوه!",
+      errRange: "⚠️ مهرباني وکړئ د 12 او 45 کرون ترمنځ سمه بیه ولیکئ.",
+      errCooldown: "⏳ مهرباني وکړئ د همدې پمپ بیا تازه کولو دمخه ۳۰ ثانیې صبر وکړئ.",
+      justNow: "همدا اوس",
+      minsAgo: (m) => `${m} دقیقې مخکې`,
+      hoursAgo: (h) => `${h} ساعته مخکې`,
+      staleTag: (h) => `⚠️ ${Math.floor(h / 24)} ورځې+ مخکې (کیدای شي زوړ وي)`
     },
     so: {
       pillLbl: "Shidaalka Harstad",
@@ -1266,7 +1379,7 @@
     ctx.scale(SCALE, SCALE);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
-    const isRtl = currentLang === "ar" || currentLang === "ur";
+    const isRtl = isRtlLangCode(currentLang);
     const fontFamily = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
 
     if (document.fonts && document.fonts.ready) {
@@ -1304,7 +1417,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=10.67")) || (await loadImg("images/logo-main.png?v=10.67"));
+    const logoIm = (await loadImg("images/logo-main.png?v=10.68")) || (await loadImg("images/logo-main.png?v=10.68"));
     if (logoIm) {
       const logoSize = 124;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -1319,7 +1432,7 @@
       ctx.restore();
     }
 
-    const mpLocaleMap = { nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", so: "so-SO", tr: "tr-TR", ku: "ku" };
+    const mpLocaleMap = { nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", fa: "fa-AF", ps: "ps-AF", so: "so-SO", tr: "tr-TR", ku: "ku" };
     const monthTitle = new Intl.DateTimeFormat(mpLocaleMap[currentLang] || "nb-NO", { month: "long", year: "numeric" }).format(new Date(year, month - 1, 1));
     const hijriRange = formatHijriMonthRange(year, month, currentLang);
     const jumuahTime = (S.get().settings && S.get().settings.jumuahTime) || "12:30";
@@ -1535,7 +1648,7 @@
       const fileName = `NKS-Harstad-PrayerTimes-${year}-${String(month).padStart(2, "0")}.pdf`;
       const origin = getSiteOriginUrl();
       const directUrl = `${origin}?open=monthly-plan&month=${year}-${String(month).padStart(2, "0")}`;
-      const mpLocaleMap = { nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", so: "so-SO", tr: "tr-TR", ku: "ku" };
+      const mpLocaleMap = { nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", fa: "fa-AF", ps: "ps-AF", so: "so-SO", tr: "tr-TR", ku: "ku" };
       const monthTitle = new Intl.DateTimeFormat(mpLocaleMap[currentLang] || "nb-NO", { month: "long", year: "numeric" }).format(new Date(year, month - 1, 1));
       const shareMsg = [
         `🕌 *${U.tMain("prayerTitle")} — ${monthTitle}*`,
@@ -1685,7 +1798,7 @@
             <p>${U.escapeHtml(U.pickLang(pl.desc, currentLang))}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${U.escapeHtml((pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.67" : pl.icon) || "images/icon-about.png?v=10.67")}" alt="" />
+            <img src="${U.escapeHtml((pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.68" : pl.icon) || "images/icon-about.png?v=10.68")}" alt="" />
           </div>
         </div>
         <div class="pillar-footer-row">
@@ -1739,6 +1852,26 @@
       badgeGr: "🎉 مبارکباد",
       badgeCo: "🕊️ تعزیت"
     },
+    fa: {
+      title: "💐 مناسبت‌های اجتماعی",
+      sub: "تازه‌ترین تبریکات و پیام‌های تسلیت برای خانواده‌های هارستاد",
+      allBtn: "مشاهده تمام مناسبت‌های اجتماعی",
+      allPill: "همه",
+      grPill: "🎉 تبریکات",
+      coPill: "🕊️ تسلیت‌ها",
+      badgeGr: "🎉 تبریک",
+      badgeCo: "🕊️ تسلیت و همدردی"
+    },
+    ps: {
+      title: "💐 ټولنیزې مناسبتونه",
+      sub: "د هارسټاد کورنیو لپاره تازه مبارکۍ او د تسلیت پیغامونه",
+      allBtn: "ټول ټولنیز مناسبتونه وګورئ",
+      allPill: "ټول",
+      grPill: "🎉 مبارکۍ",
+      coPill: "🕊️ تسلیتونه",
+      badgeGr: "🎉 مبارکي",
+      badgeCo: "🕊️ تسلیت او خواخوږي"
+    },
     so: {
       title: "💐 Hambalyo & Tacsi",
       sub: "Hambalyadii iyo tacsadii ugu dambaysay ee qoysaska Harstad",
@@ -1782,6 +1915,8 @@
       nb: { title: "Gratulerer med høytiden til familiene i Harstad", message: "Styret ved Nor Kultursenter sender de varmeste hilsener og ønsker om fred, glede og velsignelse." },
       en: { title: "Warmest Eid & Holiday Greetings to Families in Harstad", message: "The board of Nor Kultursenter extends warm wishes for peace, joy, and blessings to all families." },
       ur: { title: "ہارسٹاڈ کے خاندانوں کو عید مبارک", message: "نور کلچرل سینٹر کی انتظامیہ تمام خاندانوں کو دل کی گہرائیوں سے مبارکباد پیش کرتی ہے۔" },
+      fa: { title: "عید مبارک برای خانواده‌های گرامی در هارستاد", message: "هیئت مدیره مرکز فرهنگی نور بهترین تبریکات و آرزوهای صلح، خوشی و برکت را به همه خانواده‌ها تقدیم می‌دارد." },
+      ps: { title: "د هارسټاد درنو کورنیو ته د اختر مبارکي", message: "د نور کلتوري مرکز اداره ټولو کورنیو ته د زړه له کومې د اختر مبارکي او د سولې او برکت دعاوې وړاندې کوي." },
       so: { title: "Ciid Mubarak qoysaska reer Harstad", message: "Guddiga Nor Kultursenter wuxuu hambalyo iyo duco u dirayaa dhammaan qoysaska." },
       tr: { title: "Harstad ailelerine mübarek bayram dileklerimizle", message: "Nor Kultursenter yönetimi tüm ailelere sağlık, huzur ve bereket diler." },
       ku: { title: "Cejna we pîroz be ji bo malbatên li Harstad", message: "Desteya rêveber a Nor Kultursenter pîrozbahiyeke germ pêşkêşî hemû malbatan dike." },
@@ -1791,6 +1926,8 @@
       nb: { title: "Gratulerer med bryllupet til familien i fellesskapet", message: "Vi ønsker ekteparet et liv fylt med kjærlighet, harmoni og velsignelse." },
       en: { title: "Congratulations on the Blessed Marriage", message: "May Allah bless the couple and unite them in goodness and happiness." },
       ur: { title: "نکاح و شادی کی دلی مبارکباد", message: "اللہ تعالیٰ نوبیاہتا جوڑے کو برکت، محبت اور سکون عطا فرمائے۔" },
+      fa: { title: "تبریک ازدواج خجسته خانواده گرامی مرکز", message: "خداوند به زوج جوان برکت، محبت، خوشبختی و آرامش عطا فرماید." },
+      ps: { title: "د درنې کورنۍ د مبارک واده مبارکي", message: "الله تعالی دې نوي جوړې ته برکت، مینه، خوښي او سکون ورکړي." },
       so: { title: "Hambalyo aroos barakaysan", message: "Alle ha barakeeyo lamaanaha cusub, khayr iyo farxadna ha mideeyo." },
       tr: { title: "Mutlu evlilik için en içten tebriklerimizle", message: "Allah çiftimize saadet, muhabbet ve bereket versin." },
       ku: { title: "Pîrozbahiyeke ji dil ji bo zewaca pîroz", message: "Xwedê bereketa xwe bide ser zewaca wan." },
@@ -1800,6 +1937,8 @@
       nb: { title: "Våre varmeste kondolanser ved bortgang i fellesskapet", message: "Vi lyser fred over minnet og ber om styrke og tålmodighet for familien." },
       en: { title: "Heartfelt Condolences to the Bereaved Family", message: "To Allah we belong and to Him we return; may the departed rest in mercy and peace." },
       ur: { title: "مرحوم کے اہلِ خانہ سے دلی تعزیت", message: "انا للہ وانا الیہ راجعون؛ اللہ مرحوم کی مغفرت فرمائے اور اہلِ خانہ کو صبر دے۔" },
+      fa: { title: "تسلیت و همدردی صمیمانه به خانواده مرحوم", message: "إنا لله وإنا إليه راجعون؛ از خداوند برای مرحوم رحمت و مغفرت و برای بازماندگان صبر جمیل مسألت داریم." },
+      ps: { title: "د مرحوم درنې کورنۍ ته د زړه له کومې تسلیت", message: "إنا لله وإنا إليه راجعون؛ الله دې مرحوم ته جنت الفردوس او کورنۍ ته یې جمیل صبر ورکړي." },
       so: { title: "Tacsi tiiraanyo leh oo ku socota qoyska", message: "Innaa lillaahi wa innaa ilayhi raajicuun; Eebbe ha u naxariisto marxuumka." },
       tr: { title: "Merhumun ailesine başsağlığı ve sabır dileriz", message: "İnna lillah ve inna ileyhi raciun; merhuma rahmet, ailesine sabır dileriz." },
       ku: { title: "Sersaxiya ji dil ji bo malbata koçkirî", message: "Înna lîllah û înna îleyhî racîûn; Xwedê rehma xwe lê bike." },
@@ -1858,7 +1997,7 @@
     const arVal = (obj && typeof obj === "object" && obj.ar) ? String(obj.ar).trim() : "";
 
     // Detect if stored value is untranslated Arabic copied into a non-Arabic language key
-    const isUnTranslatedArabic = currentLang !== "ar" && currentLang !== "ur" && isArabicScriptText(rawVal);
+    const isUnTranslatedArabic = !isRtlLangCode(currentLang) && isArabicScriptText(rawVal);
     const isDuplicateOfArabic = currentLang !== "ar" && arVal && rawVal === arVal;
 
     if (rawVal && !isUnTranslatedArabic && !isDuplicateOfArabic) {
@@ -1886,6 +2025,8 @@
         nb: { title: "Kondolanse", message: "Vi lyser fred over minnet og ber om styrke for familien." },
         en: { title: "Condolences", message: "May the departed rest in mercy and peace." },
         ur: { title: "تعزیت", message: "اللہ مرحوم کی مغفرت فرمائے اور اہلِ خانہ کو صبر دے۔" },
+        fa: { title: "تسلیت", message: "خداوند مرحوم را رحمت و به خانواده صبر جمیل عطا فرماید." },
+        ps: { title: "تسلیت", message: "الله دې مرحوم وبښي او کورنۍ ته یې صبر ورکړي." },
         so: { title: "Tacsi", message: "Eebbe ha u naxariisto marxuumka." },
         tr: { title: "Başsağlığı", message: "Merhuma rahmet, ailesine sabır dileriz." },
         ku: { title: "Sersaxî", message: "Xwedê rehma xwe lê bike." }
@@ -1961,6 +2102,73 @@
     }
   }
 
+
+  // Non-blocking on-the-fly translator for legacy site-data items (news/ticker/wisdom) missing fa/ps keys
+  const _afghanLiveCache = {};
+  function ensureAfghanDynamicTranslations(targetLang) {
+    if (targetLang !== "fa" && targetLang !== "ps") return;
+    if (!U || typeof U.translateOneLang !== "function") return;
+    const store = S.get();
+    const queue = [];
+
+    const enqueueObj = (obj, field) => {
+      if (!obj || typeof obj !== "object") return;
+      const targetObj = field ? obj[field] : obj;
+      if (!targetObj || typeof targetObj !== "object") return;
+      if (targetObj[targetLang] && String(targetObj[targetLang]).trim()) return;
+      const srcLang = targetObj.ar ? "ar" : (targetObj.en ? "en" : (targetObj.nb ? "nb" : ""));
+      const srcTxt = srcLang ? String(targetObj[srcLang] || "").trim() : "";
+      if (!srcTxt) return;
+      const ck = `${targetLang}::${srcLang}::${srcTxt.slice(0, 80)}::${srcTxt.length}`;
+      if (_afghanLiveCache[ck] === "pending") return;
+      if (_afghanLiveCache[ck]) {
+        targetObj[targetLang] = _afghanLiveCache[ck];
+        return;
+      }
+      _afghanLiveCache[ck] = "pending";
+      queue.push({ targetObj, srcLang, srcTxt, ck });
+    };
+
+    // Active ticker items
+    (store.ticker || []).filter(t => t && t.active).slice(0, 6).forEach(tk => enqueueObj(tk, "text"));
+    // Latest 6 visible news cards (title & excerpt)
+    getSortedNews().slice(0, 6).forEach(n => {
+      enqueueObj(n, "title");
+      enqueueObj(n, "excerpt");
+    });
+    // Currently displayed wisdom item
+    if (wisdomCurrentItem) {
+      enqueueObj(wisdomCurrentItem, "text");
+      enqueueObj(wisdomCurrentItem, "season");
+      enqueueObj(wisdomCurrentItem, "ref");
+    }
+
+    if (!queue.length) return;
+    let updated = false;
+    Promise.all(queue.slice(0, 14).map(async (job) => {
+      try {
+        const res = await U.translateOneLang(job.srcTxt, job.srcLang, targetLang);
+        if (res && res.ok && res.text && res.text.trim()) {
+          _afghanLiveCache[job.ck] = res.text.trim();
+          job.targetObj[targetLang] = res.text.trim();
+          updated = true;
+        } else {
+          delete _afghanLiveCache[job.ck];
+        }
+      } catch {
+        delete _afghanLiveCache[job.ck];
+      }
+    })).then(() => {
+      if (updated && currentLang === targetLang) {
+        try { S.save(true); } catch {}
+        renderTicker();
+        renderHeroCarousel();
+        renderHomeNews();
+        if (wisdomCurrentItem) applyWisdomDom(wisdomCurrentItem);
+      }
+    });
+  }
+
   function refreshAllViews() {
     applySectionVisibility();
     renderTicker();
@@ -1974,6 +2182,7 @@
     renderPillarsSection();
     renderHomeNews();
     renderGreetingsSection();
+    ensureAfghanDynamicTranslations(currentLang);
 
     // Refresh any currently open modal so language updates live everywhere
     document.querySelectorAll(".modal-backdrop.open").forEach(m => {
@@ -2055,7 +2264,7 @@
   function formatHijriDate(dateObj, lang) {
     const offDays = getHijriOffsetDays();
     const shifted = new Date(dateObj.getTime() + offDays * 86400000);
-    const locale = (lang === "ar" || lang === "ur") ? "ar-SA" : "en-US";
+    const locale = isRtlLangCode(lang) ? "ar-SA" : "en-US";
     const opts = { timeZone: "Europe/Oslo", day: "numeric", month: "long", year: "numeric" };
     try {
       return new Intl.DateTimeFormat(`${locale}-u-ca-islamic-umalqura`, opts).format(shifted);
@@ -2070,7 +2279,7 @@
 
   function formatHijriMonthRange(year, month, lang) {
     const offDays = getHijriOffsetDays();
-    const locale = (lang === "ar" || lang === "ur") ? "ar-SA" : "en-US";
+    const locale = isRtlLangCode(lang) ? "ar-SA" : "en-US";
     const daysInMonth = new Date(year, month, 0).getDate();
     const d1 = new Date(Date.UTC(year, month - 1, 1, 12) + offDays * 86400000);
     const d2 = new Date(Date.UTC(year, month - 1, daysInMonth, 12) + offDays * 86400000);
@@ -2119,6 +2328,16 @@
       colDay: "دن",
       days: ["اتوار", "پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ"]
     },
+    fa: {
+      colDate: "تاریخ",
+      colDay: "روز",
+      days: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"]
+    },
+    ps: {
+      colDate: "نېټه",
+      colDay: "ورځ",
+      days: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"]
+    },
     so: {
       colDate: "Taariikhda",
       colDay: "Maalinta",
@@ -2148,7 +2367,7 @@
 
   function formatLocalizedDate(dateObj, lang) {
     const localeMap = {
-      nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", so: "so-SO", tr: "tr-TR", ku: "ku"
+      nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", fa: "fa-AF", ps: "ps-AF", so: "so-SO", tr: "tr-TR", ku: "ku"
     };
     try {
       return new Intl.DateTimeFormat(localeMap[lang] || "nb-NO", {
@@ -2309,6 +2528,70 @@
       legalTip: "⚖️ ناروے کا قانون (Trossamfunnsloven § 18): ملازمین اور طلبہ کو اپنے مذہبی تہواروں (عید الفطر اور عید الاضحیٰ) پر سال میں 2 دن کی چھٹی کا قانونی حق حاصل ہے (کم از کم 14 دن پہلے اطلاع کے ساتھ)۔",
       moonNote: "🌙 اسلامی تاریخیں ام القریٰ کیلنڈر کے مطابق ہیں اور چاند نظر آنے کے مطابق ±1 دن کا فرق ہو سکتا ہے۔",
       schoolNote: "🏫 اسکول کے آغاز اور تعطیلات کی تاریخیں ہارسٹاڈ / ٹرومس کے معیاری اسکول کیلنڈر کے مطابق ہیں اور میونسپلٹی کے حساب سے معمولی فرق ہو سکتا ہے۔"
+    },
+    fa: {
+      btnMini: "رخصتی‌های رسمی",
+      modalTitle: "🗓️ رخصتی‌های رسمی ناروی، تقویم مکتب و اعیاد اسلامی",
+      todayNo: "🇳🇴 امروز رخصتی رسمی است:",
+      todayEid: "🕌 عید مبارک امروز:",
+      todayIsl: "🌙 مناسبت اسلامی امروز:",
+      todaySch: "🏫 تقویم مکتب امروز:",
+      nextPrefix: "⏳ بعدی:",
+      todayBadge: "🎉 امروز!",
+      tomorrow: "فردا",
+      inDays: (n) => `تا ${n} روز دیگر`,
+      passed: "گذشته",
+      filterAll: "همه",
+      filterNo: "🇳🇴 رخصتی‌های رسمی ناروی",
+      filterIsl: "🌙 اعیاد و مناسبت‌های اسلامی",
+      filterSch: "🏫 شروع و رخصتی‌های مکاتب",
+      autoLbl: "خودکار",
+      upcomingOnly: "⏳ فقط آینده",
+      yearDividerLbl: (y, cnt) => `📅 سال ${y} (${cnt})`,
+      colDate: "تاریخ",
+      colDay: "روز",
+      colName: "رخصتی / مناسبت / مکتب",
+      colType: "دسته",
+      colStatus: "وضعیت",
+      tagNo: "🇳🇴 رخصتی رسمی",
+      tagEid: "🕌 عید اسلامی",
+      tagIsl: "🌙 مناسبت اسلامی",
+      tagSch: "🏫 تقویم مکتب",
+      legalTip: "⚖️ قانون ناروی (Trossamfunnsloven § 18): کارمندان و شاگردان مسلمان حق قانونی دارند سالانه تا ۲ روز برای اعیاد دینی خود (عید فطر و عید قربان) با اطلاع‌دهی حداقل ۱۴ روز قبل رخصتی بگیرند.",
+      moonNote: "🌙 تاریخ‌های اسلامی مطابق تقویم ام‌القری محاسبه شده و ممکن است با رؤیت هلال ±۱ روز تفاوت داشته باشد.",
+      schoolNote: "🏫 تاریخ‌های شروع و رخصتی مکاتب مطابق تقویم معیاری هارستاد / ترومس (رخصتی زمستانی هفته ۹، رخصتی خزانی هفته ۴۰) است."
+    },
+    ps: {
+      btnMini: "رسمي رخصتۍ",
+      modalTitle: "🗓️ د ناروې رسمي رخصتۍ، د ښوونځیو تقویم او اخترونه",
+      todayNo: "🇳🇴 نن رسمي رخصتي ده:",
+      todayEid: "🕌 اختر مو مبارک:",
+      todayIsl: "🌙 اسلامي مناسبت:",
+      todaySch: "🏫 د ښوونځي تقویم:",
+      nextPrefix: "⏳ راتلونکې:",
+      todayBadge: "🎉 نن!",
+      tomorrow: "سبا",
+      inDays: (n) => `${n} ورځې وروسته`,
+      passed: "تېر شوی",
+      filterAll: "ټول",
+      filterNo: "🇳🇴 د ناروې رسمي رخصتۍ",
+      filterIsl: "🌙 اسلامي اخترونه او ورځې",
+      filterSch: "🏫 ښوونځی او رخصتۍ",
+      autoLbl: "اتومات",
+      upcomingOnly: "⏳ یوازې راتلونکې",
+      yearDividerLbl: (y, cnt) => `📅 کال ${y} (${cnt})`,
+      colDate: "نېټه",
+      colDay: "ورځ",
+      colName: "رخصتي / مناسبت / ښوونځی",
+      colType: "کټګوري",
+      colStatus: "حالت",
+      tagNo: "🇳🇴 رسمي رخصتي",
+      tagEid: "🕌 اسلامي اختر",
+      tagIsl: "🌙 اسلامي ورځ",
+      tagSch: "🏫 د ښوونځي تقویم",
+      legalTip: "⚖️ د ناروې قانون (Trossamfunnsloven § 18): مسلمان کارکوونکي او زده‌کوونکي قانوني حق لري چې په کال کې تر ۲ ورځو پورې د خپلو اخترونو (کوچنی او لوی اختر) لپاره رخصتي واخلي (لږ تر لږه ۱۴ ورځې مخکې خبر ورکول).",
+      moonNote: "🌙 اسلامي نېټې د ام‌القری تقویم له مخې دي او د میاشتې لیدو پر بنسټ ±۱ ورځ توپیر کولی شي.",
+      schoolNote: "🏫 د ښوونځي پیل او رخصتۍ د هارسټاد / ترومس د معیاري تقویم (د ژمي رخصتي ۹مه اونۍ، د مني رخصتي ۴۰مه اونۍ) له مخې دي."
     },
     so: {
       btnMini: "Maalmaha Fasaxa",
@@ -2489,6 +2772,8 @@
           en: "School Resumes (Spring Term Start)",
           ar: "بداية الدراسة (الفصل الربيعي بعد عطلة الشتاء)",
           ur: "اسکول کا آغاز (موسمِ بہار سمسٹر)",
+          fa: "شروع مکاتب (سمستر بهاری پس از رخصتی زمستان)",
+          ps: "د ښوونځیو پیل (د پسرلي سمستر)",
           so: "Bilowga Dugsiga (Kaddib fasaxa jiilaalka)",
           tr: "Okul Başlangıcı (Bahar Dönemi)",
           ku: "Destpêka Dibistanê (Demsala Biharê)"
@@ -2501,6 +2786,8 @@
           en: "Start of Winter School Holiday (Week 9 – Harstad/Troms)",
           ar: "بداية العطلة المدرسية الشتوية (الأسبوع 9 – هارستاد/ترومس)",
           ur: "سردیوں کی اسکول تعطیلات کا آغاز (ہفتہ 9)",
+          fa: "شروع رخصتی زمستانی مکاتب (هفته ۹ – هارستاد/ترومس)",
+          ps: "د ښوونځیو د ژمي رخصتۍ پیل (۹مه اونۍ – هارسټاد)",
           so: "Bilowga Fasaxa Jiilaalka ee Dugsiga (Usbuuca 9)",
           tr: "Kış Okul Tatili Başlangıcı (9. Hafta – Harstad/Troms)",
           ku: "Destpêka Betlaneya Zivistanê ya Dibistanê (Hefteya 9)"
@@ -2513,6 +2800,8 @@
           en: "Start of Easter School Holiday",
           ar: "بداية عطلة الفصح المدرسية",
           ur: "ایسٹر اسکول تعطیلات کا آغاز",
+          fa: "شروع رخصتی عید پاک مکاتب",
+          ps: "د ښوونځیو د ایستر رخصتۍ پیل",
           so: "Bilowga Fasaxa Easter ee Dugsiyada",
           tr: "Paskalya Okul Tatili Başlangıcı",
           ku: "Destpêka Betlaneya Paskalyayê ya Dibistanan"
@@ -2525,6 +2814,8 @@
           en: "Start of Summer School Holiday",
           ar: "بداية العطلة المدرسية الصيفية",
           ur: "گرمیوں کی اسکول تعطیلات کا آغاز",
+          fa: "شروع رخصتی تابستانی مکاتب",
+          ps: "د ښوونځیو د اوړي رخصتۍ پیل",
           so: "Bilowga Fasaxa Xagaaga ee Dugsiyada",
           tr: "Yaz Okul Tatili Başlangıcı",
           ku: "Destpêka Betlaneya Havînê ya Dibistanan"
@@ -2537,6 +2828,8 @@
           en: "Start of New School Year (Autumn Term)",
           ar: "بداية العام الدراسي الجديد (الفصل الخريفي)",
           ur: "نئے تعلیمی سال کا آغاز (خزاں سمسٹر)",
+          fa: "شروع سال تعلیمی جدید (سمستر خزانی)",
+          ps: "د نوي تعلیمي کال پیل (د مني سمستر)",
           so: "Bilowga Sannad-dugsiyeedka Cusub",
           tr: "Yeni Eğitim-Öğretim Yılı Başlangıcı",
           ku: "Destpêka Sala Nû ya Xwendinê"
@@ -2549,6 +2842,8 @@
           en: "Start of Autumn School Holiday (Week 40 – Harstad/Troms)",
           ar: "بداية العطلة المدرسية الخريفية (الأسبوع 40 – هارستاد/ترومس)",
           ur: "خزاں کی اسکول تعطیلات کا آغاز (ہفتہ 40)",
+          fa: "شروع رخصتی خزانی مکاتب (هفته ۴۰ – هارستاد/ترومس)",
+          ps: "د ښوونځیو د مني رخصتۍ پیل (۴۰مه اونۍ – هارسټاد)",
           so: "Bilowga Fasaxa Dayrta ee Dugsiga (Usbuuca 40)",
           tr: "Sonbahar Okul Tatili Başlangıcı (40. Hafta – Harstad/Troms)",
           ku: "Destpêka Betlaneya Payîzê ya Dibistanê (Hefteya 40)"
@@ -2561,6 +2856,8 @@
           en: "Start of Christmas School Holiday",
           ar: "بداية عطلة عيد الميلاد المدرسية",
           ur: "کرسمس اسکول تعطیلات کا آغاز",
+          fa: "شروع رخصتی کریسمس مکاتب",
+          ps: "د ښوونځیو د کرسمس رخصتۍ پیل",
           so: "Bilowga Fasaxa Kirismaska ee Dugsiyada",
           tr: "Noel / Yılbaşı Okul Tatili Başlangıcı",
           ku: "Destpêka Betlaneya Noelê ya Dibistanan"
@@ -2574,51 +2871,51 @@
     return [
       {
         iso: `${year}-01-01`, kind: "norway", nbOfficial: "1. nyttårsdag",
-        names: { nb: "Første nyttårsdag", en: "New Year's Day", ar: "رأس السنة الميلادية", ur: "نیا سال", so: "Sannadka Cusub", tr: "Yılbaşı", ku: "Sersala Nû" }
+        names: { nb: "Første nyttårsdag", en: "New Year's Day", ar: "رأس السنة الميلادية", ur: "نیا سال", fa: "روز سال نو میلادی", ps: "نوی میلادي کال", so: "Sannadka Cusub", tr: "Yılbaşı", ku: "Sersala Nû" }
       },
       {
         iso: formatUtcIso(addUtcDays(ea, -3)), kind: "norway", nbOfficial: "Skjærtorsdag",
-        names: { nb: "Skjærtorsdag", en: "Maundy Thursday", ar: "خميس الفصح (عطلة الفصح)", ur: "ماونڈی جمعرات (ایسٹر تعطیل)", so: "Khamiista Easter", tr: "Kutsal Perşembe (Paskalya Tatili)", ku: "Pêncşema Pîroz" }
+        names: { nb: "Skjærtorsdag", en: "Maundy Thursday", ar: "خميس الفصح (عطلة الفصح)", ur: "ماونڈی جمعرات (ایسٹر تعطیل)", fa: "پنج‌شنبه عید پاک (رخصتی رسمی)", ps: "د ایستر پنجشنبه (رسمي رخصتي)", so: "Khamiista Easter", tr: "Kutsal Perşembe (Paskalya Tatili)", ku: "Pêncşema Pîroz" }
       },
       {
         iso: formatUtcIso(addUtcDays(ea, -2)), kind: "norway", nbOfficial: "Langfredag",
-        names: { nb: "Langfredag", en: "Good Friday", ar: "الجمعة العظيمة (عطلة الفصح)", ur: "گڈ فرائیڈے (ایسٹر تعطیل)", so: "Jimcaha Wanaagsan", tr: "Kutsal Cuma (Paskalya Tatili)", ku: "Îna Pîroz" }
+        names: { nb: "Langfredag", en: "Good Friday", ar: "الجمعة العظيمة (عطلة الفصح)", ur: "گڈ فرائیڈے (ایسٹر تعطیل)", fa: "جمعه عید پاک (رخصتی رسمی)", ps: "د ایستر جمعه (رسمي رخصتي)", so: "Jimcaha Wanaagsan", tr: "Kutsal Cuma (Paskalya Tatili)", ku: "Îna Pîroz" }
       },
       {
         iso: formatUtcIso(ea), kind: "norway", nbOfficial: "1. påskedag",
-        names: { nb: "Første påskedag", en: "Easter Sunday", ar: "أول أيام عيد الفصح", ur: "ایسٹر اتوار", so: "Maalinta 1aad ee Easter", tr: "Paskalya Pazarı", ku: "Roja 1em a Paskalyayê" }
+        names: { nb: "Første påskedag", en: "Easter Sunday", ar: "أول أيام عيد الفصح", ur: "ایسٹر اتوار", fa: "روز اول عید پاک", ps: "د ایستر لومړۍ ورځ", so: "Maalinta 1aad ee Easter", tr: "Paskalya Pazarı", ku: "Roja 1em a Paskalyayê" }
       },
       {
         iso: formatUtcIso(addUtcDays(ea, 1)), kind: "norway", nbOfficial: "2. påskedag",
-        names: { nb: "Andre påskedag", en: "Easter Monday", ar: "ثاني أيام عيد الفصح", ur: "ایسٹر پیر", so: "Maalinta 2aad ee Easter", tr: "Paskalya Pazartesisi", ku: "Roja 2em a Paskalyayê" }
+        names: { nb: "Andre påskedag", en: "Easter Monday", ar: "ثاني أيام عيد الفصح", ur: "ایسٹر پیر", fa: "روز دوم عید پاک", ps: "د ایستر دویمه ورځ", so: "Maalinta 2aad ee Easter", tr: "Paskalya Pazartesisi", ku: "Roja 2em a Paskalyayê" }
       },
       {
         iso: `${year}-05-01`, kind: "norway", nbOfficial: "Arbeidernes dag",
-        names: { nb: "Arbeidernes internasjonale kampdag", en: "Labour Day", ar: "عيد العمال العالمي", ur: "یومِ مزدور", so: "Maalinta Shaqaalaha", tr: "Emek ve Dayanışma Günü", ku: "Roja Karkeran" }
+        names: { nb: "Arbeidernes internasjonale kampdag", en: "Labour Day", ar: "عيد العمال العالمي", ur: "یومِ مزدور", fa: "روز جهانی کارگر", ps: "د کارګرانو نړیواله ورځ", so: "Maalinta Shaqaalaha", tr: "Emek ve Dayanışma Günü", ku: "Roja Karkeran" }
       },
       {
         iso: `${year}-05-17`, kind: "norway", nbOfficial: "Grunnlovsdagen (17. mai)",
-        names: { nb: "Grunnlovsdagen (Nasjonaldagen)", en: "Norwegian Constitution Day", ar: "اليوم الوطني النرويجي (يوم الدستور)", ur: "ناروے کا یومِ آئین (قومی دن)", so: "Maalinta Dastuurka Norway", tr: "Norveç Anayasa Günü (Ulusal Gün)", ku: "Roja Destûrê ya Norwêcê" }
+        names: { nb: "Grunnlovsdagen (Nasjonaldagen)", en: "Norwegian Constitution Day", ar: "اليوم الوطني النرويجي (يوم الدستور)", ur: "ناروے کا یومِ آئین (قومی دن)", fa: "روز ملی ناروی (روز قانون اساسی ۱۷ می)", ps: "د ناروې ملي ورځ (د اساسي قانون ورځ ۱۷ می)", so: "Maalinta Dastuurka Norway", tr: "Norveç Anayasa Günü (Ulusal Gün)", ku: "Roja Destûrê ya Norwêcê" }
       },
       {
         iso: formatUtcIso(addUtcDays(ea, 39)), kind: "norway", nbOfficial: "Kristi himmelfartsdag",
-        names: { nb: "Kristi himmelfartsdag", en: "Ascension Day", ar: "عيد الصعود (عطلة رسمية)", ur: "یومِ عروج (سرکاری تعطیل)", so: "Maalinta Kor-u-qaadista", tr: "Yükseliş Günü (Resmi Tatil)", ku: "Roja Hilkişînê" }
+        names: { nb: "Kristi himmelfartsdag", en: "Ascension Day", ar: "عيد الصعود (عطلة رسمية)", ur: "یومِ عروج (سرکاری تعطیل)", fa: "روز صعود (رخصتی رسمی)", ps: "د عروج ورځ (رسمي رخصتي)", so: "Maalinta Kor-u-qaadista", tr: "Yükseliş Günü (Resmi Tatil)", ku: "Roja Hilkişînê" }
       },
       {
         iso: formatUtcIso(addUtcDays(ea, 49)), kind: "norway", nbOfficial: "1. pinsedag",
-        names: { nb: "Første pinsedag", en: "Whit Sunday (Pentecost)", ar: "أول أيام عيد العنصرة", ur: "پینٹیکوسٹ اتوار", so: "Maalinta 1aad ee Pinse", tr: "Pentekost Pazarı", ku: "Roja 1em a Pînsê" }
+        names: { nb: "Første pinsedag", en: "Whit Sunday (Pentecost)", ar: "أول أيام عيد العنصرة", ur: "پینٹیکوسٹ اتوار", fa: "روز اول پنطیکاست (رخصتی رسمی)", ps: "د پینس لومړۍ ورځ", so: "Maalinta 1aad ee Pinse", tr: "Pentekost Pazarı", ku: "Roja 1em a Pînsê" }
       },
       {
         iso: formatUtcIso(addUtcDays(ea, 50)), kind: "norway", nbOfficial: "2. pinsedag",
-        names: { nb: "Andre pinsedag", en: "Whit Monday", ar: "ثاني أيام عيد العنصرة", ur: "پینٹیکوسٹ پیر", so: "Maalinta 2aad ee Pinse", tr: "Pentekost Pazartesisi", ku: "Roja 2em a Pînsê" }
+        names: { nb: "Andre pinsedag", en: "Whit Monday", ar: "ثاني أيام عيد العنصرة", ur: "پینٹیکوسٹ پیر", fa: "روز دوم پنطیکاست (رخصتی رسمی)", ps: "د پینس دویمه ورځ", so: "Maalinta 2aad ee Pinse", tr: "Pentekost Pazartesisi", ku: "Roja 2em a Pînsê" }
       },
       {
         iso: `${year}-12-25`, kind: "norway", nbOfficial: "1. juledag",
-        names: { nb: "Første juledag", en: "Christmas Day", ar: "أول أيام عيد الميلاد", ur: "کرسمس کا پہلا دن", so: "Maalinta 1aad ee Kirismaska", tr: "Noel (1. Gün)", ku: "Roja 1em a Noelê" }
+        names: { nb: "Første juledag", en: "Christmas Day", ar: "أول أيام عيد الميلاد", ur: "کرسمس کا پہلا دن", fa: "روز اول کریسمس", ps: "د کرسمس لومړۍ ورځ", so: "Maalinta 1aad ee Kirismaska", tr: "Noel (1. Gün)", ku: "Roja 1em a Noelê" }
       },
       {
         iso: `${year}-12-26`, kind: "norway", nbOfficial: "2. juledag",
-        names: { nb: "Andre juledag", en: "Boxing Day", ar: "ثاني أيام عيد الميلاد", ur: "کرسمس کا دوسرا دن", so: "Maalinta 2aad ee Kirismaska", tr: "Noel (2. Gün)", ku: "Roja 2em a Noelê" }
+        names: { nb: "Andre juledag", en: "Boxing Day", ar: "ثاني أيام عيد الميلاد", ur: "کرسمس کا دوسرا دن", fa: "روز دوم کریسمس", ps: "د کرسمس دویمه ورځ", so: "Maalinta 2aad ee Kirismaska", tr: "Noel (2. Gün)", ku: "Roja 2em a Noelê" }
       }
     ];
   }
@@ -2656,47 +2953,47 @@
   const ISLAMIC_EVENTS_MAP = {
     "9-1": {
       kind: "islamic",
-      names: { nb: "Første dag i Ramadan", en: "Start of Ramadan", ar: "بداية شهر رمضان المبارك", ur: "یکم رمضان المبارک", so: "Bilowga Bisha Ramadaan", tr: "Ramazan Ayının Başlangıcı", ku: "Destpêka Meha Remezanê" }
+      names: { nb: "Første dag i Ramadan", en: "Start of Ramadan", ar: "بداية شهر رمضان المبارك", ur: "یکم رمضان المبارک", fa: "آغاز ماه مبارک رمضان", ps: "د رمضان میاشتې پیل", so: "Bilowga Bisha Ramadaan", tr: "Ramazan Ayının Başlangıcı", ku: "Destpêka Meha Remezanê" }
     },
     "10-1": {
       kind: "eid",
-      names: { nb: "Id al-Fitr (1. dag)", en: "Eid al-Fitr (Day 1)", ar: "عيد الفطر المبارك (اليوم الأول)", ur: "عید الفطر (پہلا دن)", so: "Ciidul Fitr (Maalinta 1aad)", tr: "Ramazan Bayramı (1. Gün)", ku: "Cejna Remezanê (Roja 1em)" }
+      names: { nb: "Id al-Fitr (1. dag)", en: "Eid al-Fitr (Day 1)", ar: "عيد الفطر المبارك (اليوم الأول)", ur: "عید الفطر (پہلا دن)", fa: "عید سعید فطر (روز اول)", ps: "کوچنی اختر (لومړۍ ورځ)", so: "Ciidul Fitr (Maalinta 1aad)", tr: "Ramazan Bayramı (1. Gün)", ku: "Cejna Remezanê (Roja 1em)" }
     },
     "10-2": {
       kind: "eid",
-      names: { nb: "Id al-Fitr (2. dag)", en: "Eid al-Fitr (Day 2)", ar: "عيد الفطر المبارك (اليوم الثاني)", ur: "عید الفطر (دوسرا دن)", so: "Ciidul Fitr (Maalinta 2aad)", tr: "Ramazan Bayramı (2. Gün)", ku: "Cejna Remezanê (Roja 2em)" }
+      names: { nb: "Id al-Fitr (2. dag)", en: "Eid al-Fitr (Day 2)", ar: "عيد الفطر المبارك (اليوم الثاني)", ur: "عید الفطر (دوسرا دن)", fa: "عید سعید فطر (روز دوم)", ps: "کوچنی اختر (دویمه ورځ)", so: "Ciidul Fitr (Maalinta 2aad)", tr: "Ramazan Bayramı (2. Gün)", ku: "Cejna Remezanê (Roja 2em)" }
     },
     "10-3": {
       kind: "eid",
-      names: { nb: "Id al-Fitr (3. dag)", en: "Eid al-Fitr (Day 3)", ar: "عيد الفطر المبارك (اليوم الثالث)", ur: "عید الفطر (تیسرا دن)", so: "Ciidul Fitr (Maalinta 3aad)", tr: "Ramazan Bayramı (3. Gün)", ku: "Cejna Remezanê (Roja 3em)" }
+      names: { nb: "Id al-Fitr (3. dag)", en: "Eid al-Fitr (Day 3)", ar: "عيد الفطر المبارك (اليوم الثالث)", ur: "عید الفطر (تیسرا دن)", fa: "عید سعید فطر (روز سوم)", ps: "کوچنی اختر (دریمه ورځ)", so: "Ciidul Fitr (Maalinta 3aad)", tr: "Ramazan Bayramı (3. Gün)", ku: "Cejna Remezanê (Roja 3em)" }
     },
     "12-9": {
       kind: "islamic",
-      names: { nb: "Arafat-dagen", en: "Day of Arafah", ar: "يوم عرفة المبارك", ur: "یومِ عرفہ", so: "Maalinta Carafo", tr: "Arefe Günü", ku: "Roja Erefeyê" }
+      names: { nb: "Arafat-dagen", en: "Day of Arafah", ar: "يوم عرفة المبارك", ur: "یومِ عرفہ", fa: "روز عرفه", ps: "د عرفې ورځ", so: "Maalinta Carafo", tr: "Arefe Günü", ku: "Roja Erefeyê" }
     },
     "12-10": {
       kind: "eid",
-      names: { nb: "Id al-Adha (1. dag)", en: "Eid al-Adha (Day 1)", ar: "عيد الأضحى المبارك (اليوم الأول)", ur: "عید الاضحیٰ (پہلا دن)", so: "Ciidul Adxaa (Maalinta 1aad)", tr: "Kurban Bayramı (1. Gün)", ku: "Cejna Qurbanê (Roja 1em)" }
+      names: { nb: "Id al-Adha (1. dag)", en: "Eid al-Adha (Day 1)", ar: "عيد الأضحى المبارك (اليوم الأول)", ur: "عید الاضحیٰ (پہلا دن)", fa: "عید سعید قربان (روز اول)", ps: "لوی اختر (لومړۍ ورځ)", so: "Ciidul Adxaa (Maalinta 1aad)", tr: "Kurban Bayramı (1. Gün)", ku: "Cejna Qurbanê (Roja 1em)" }
     },
     "12-11": {
       kind: "eid",
-      names: { nb: "Id al-Adha (2. dag)", en: "Eid al-Adha (Day 2)", ar: "عيد الأضحى المبارك (اليوم الثاني)", ur: "عید الاضحیٰ (دوسرا دن)", so: "Ciidul Adxaa (Maalinta 2aad)", tr: "Kurban Bayramı (2. Gün)", ku: "Cejna Qurbanê (Roja 2em)" }
+      names: { nb: "Id al-Adha (2. dag)", en: "Eid al-Adha (Day 2)", ar: "عيد الأضحى المبارك (اليوم الثاني)", ur: "عید الاضحیٰ (دوسرا دن)", fa: "عید سعید قربان (روز دوم)", ps: "لوی اختر (دویمه ورځ)", so: "Ciidul Adxaa (Maalinta 2aad)", tr: "Kurban Bayramı (2. Gün)", ku: "Cejna Qurbanê (Roja 2em)" }
     },
     "12-12": {
       kind: "eid",
-      names: { nb: "Id al-Adha (3. dag)", en: "Eid al-Adha (Day 3)", ar: "عيد الأضحى المبارك (اليوم الثالث)", ur: "عید الاضحیٰ (تیسرا دن)", so: "Ciidul Adxaa (Maalinta 3aad)", tr: "Kurban Bayramı (3. Gün)", ku: "Cejna Qurbanê (Roja 3em)" }
+      names: { nb: "Id al-Adha (3. dag)", en: "Eid al-Adha (Day 3)", ar: "عيد الأضحى المبارك (اليوم الثالث)", ur: "عید الاضحیٰ (تیسرا دن)", fa: "عید سعید قربان (روز سوم)", ps: "لوی اختر (دریمه ورځ)", so: "Ciidul Adxaa (Maalinta 3aad)", tr: "Kurban Bayramı (3. Gün)", ku: "Cejna Qurbanê (Roja 3em)" }
     },
     "12-13": {
       kind: "eid",
-      names: { nb: "Id al-Adha (4. dag)", en: "Eid al-Adha (Day 4)", ar: "عيد الأضحى المبارك (اليوم الرابع)", ur: "عید الاضحیٰ (چوتھا دن)", so: "Ciidul Adxaa (Maalinta 4aad)", tr: "Kurban Bayramı (4. Gün)", ku: "Cejna Qurbanê (Roja 4em)" }
+      names: { nb: "Id al-Adha (4. dag)", en: "Eid al-Adha (Day 4)", ar: "عيد الأضحى المبارك (اليوم الرابع)", ur: "عید الاضحیٰ (چوتھا دن)", fa: "عید سعید قربان (روز چهارم)", ps: "لوی اختر (څلورمه ورځ)", so: "Ciidul Adxaa (Maalinta 4aad)", tr: "Kurban Bayramı (4. Gün)", ku: "Cejna Qurbanê (Roja 4em)" }
     },
     "1-1": {
       kind: "islamic",
-      names: { nb: "Islamsk nyttår (1. Muharram)", en: "Islamic New Year (1 Muharram)", ar: "رأس السنة الهجرية (1 محرم)", ur: "اسلامی نیا سال (یکم محرم)", so: "Sannadka Cusub ee Hijriga", tr: "Hicri Yılbaşı (1 Muharrem)", ku: "Sersala Hicrî (1 Muherem)" }
+      names: { nb: "Islamsk nyttår (1. Muharram)", en: "Islamic New Year (1 Muharram)", ar: "رأس السنة الهجرية (1 محرم)", ur: "اسلامی نیا سال (یکم محرم)", fa: "سال نو هجری قمری (۱ محرم)", ps: "اسلامي نوی کال (۱ محرم)", so: "Sannadka Cusub ee Hijriga", tr: "Hicri Yılbaşı (1 Muharrem)", ku: "Sersala Hicrî (1 Muherem)" }
     },
     "1-10": {
       kind: "islamic",
-      names: { nb: "Ashura-dagen (10. Muharram)", en: "Day of Ashura (10 Muharram)", ar: "يوم عاشوراء (10 محرم)", ur: "یومِ عاشورہ (10 محرم)", so: "Maalinta Caashuura", tr: "Aşure Günü (10 Muharrem)", ku: "Roja Aşûrayê" }
+      names: { nb: "Ashura-dagen (10. Muharram)", en: "Day of Ashura (10 Muharram)", ar: "يوم عاشوراء (10 محرم)", ur: "یومِ عاشورہ (10 محرم)", fa: "روز عاشورا (۱۰ محرم)", ps: "د عاشورا ورځ (۱۰ محرم)", so: "Maalinta Caashuura", tr: "Aşure Günü (10 Muharrem)", ku: "Roja Aşûrayê" }
     }
   };
 
@@ -2806,7 +3103,7 @@
   function formatHolidayShortDate(iso, lang) {
     const [y, m, d] = iso.split("-").map(Number);
     const dt = new Date(Date.UTC(y, m - 1, d));
-    const localeMap = { nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", so: "so-SO", tr: "tr-TR", ku: "ku" };
+    const localeMap = { nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", fa: "fa-AF", ps: "ps-AF", so: "so-SO", tr: "tr-TR", ku: "ku" };
     try {
       return new Intl.DateTimeFormat(localeMap[lang] || "nb-NO", { timeZone: "UTC", day: "numeric", month: "short" }).format(dt);
     } catch {
@@ -2817,7 +3114,7 @@
   function formatHolidayWeekday(iso, lang) {
     const [y, m, d] = iso.split("-").map(Number);
     const dt = new Date(Date.UTC(y, m - 1, d));
-    const localeMap = { nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", so: "so-SO", tr: "tr-TR", ku: "ku" };
+    const localeMap = { nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", fa: "fa-AF", ps: "ps-AF", so: "so-SO", tr: "tr-TR", ku: "ku" };
     try {
       return new Intl.DateTimeFormat(localeMap[lang] || "nb-NO", { timeZone: "UTC", weekday: "long" }).format(dt);
     } catch {
@@ -2995,7 +3292,7 @@
           <td style="white-space:nowrap;">${U.escapeHtml(formatHolidayWeekday(h.iso, currentLang))}</td>
           <td style="white-space:normal;min-width:210px;"><strong>${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}</strong></td>
           <td>${tagHtml}</td>
-          <td style="white-space:nowrap;">${statusTxt} <button type="button" class="btn-wa-share wa-sm" style="margin-inline-start:4px;" data-wa-hol-iso="${h.iso}" data-wa-hol-title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button><button type="button" class="btn btn-sm btn-ics-cal" style="padding:2px 6px;font-size:0.72rem;margin-inline-start:4px;" data-ics-hol-iso="${h.iso}" data-ics-hol-title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}" title="${U.escapeHtml(getWaIcsUi().icsBtn)}">📅</button></td>
+          <td style="white-space:nowrap;">${statusTxt} <button type="button" class="btn-wa-share wa-sm" style="margin-inline-start:4px;" data-wa-hol-iso="${h.iso}" data-wa-hol-title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button><button type="button" class="btn-ico-action ico-sm" style="margin-inline-start:3px;" data-ics-hol-iso="${h.iso}" data-ics-hol-title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}" title="${U.escapeHtml(getWaIcsUi().icsBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().icsBtn)}">${calIconImgHtml()}</button></td>
         </tr>`);
     });
 
@@ -3044,7 +3341,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <img src="images/logo-main.png?v=10.67" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
+            <img src="images/logo-main.png?v=10.68" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
             <div>
               <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle)} (${spanLabel})</h2>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -3068,6 +3365,8 @@
     en: "±1d moon sighting",
     ar: "±1 يوم حسب الرؤية",
     ur: "چاند نظر آنے کے مطابق ±1 دن",
+    fa: "±۱ روز مطابق رؤیت هلال",
+    ps: "د میاشتې لیدو له مخې ±۱ ورځ",
     so: "±1 maalin aragga bisha",
     tr: "Hilal görülmesine göre ±1 gün",
     ku: "±1 roj li gorî dîtina heyvê"
@@ -3373,6 +3672,8 @@
       en: "Source:",
       ar: "المصدر:",
       ur: "ماخذ:",
+      fa: "منبع:",
+      ps: "سرچینه:",
       so: "Isha:",
       tr: "Kaynak:",
       ku: "Çavkanî:"
@@ -3658,8 +3959,8 @@
             <button type="button" class="btn btn-outline btn-sm" data-open-article="${item.id}">${U.escapeHtml(U.tMain("readMore"))}</button>
             <div style="display:inline-flex;gap:5px;">
               <button type="button" class="btn-wa-share" data-wa-article="${item.id}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
-              <button type="button" class="btn btn-sm btn-ics-cal" data-ics-article="${item.id}" title="${U.escapeHtml(getWaIcsUi().icsBtn)}">📅</button>
-              <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:var(--andalus-deep);" data-print-article-id="${item.id}" title="${U.escapeHtml(U.tMain("printArticle"))}">🖨️</button>
+              <button type="button" class="btn-ico-action" data-ics-article="${item.id}" title="${U.escapeHtml(getWaIcsUi().icsBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().icsBtn)}">${calIconImgHtml()}</button>
+              <button type="button" class="btn-ico-action" data-print-article-id="${item.id}" title="${U.escapeHtml(U.tMain("printArticle"))}" aria-label="${U.escapeHtml(U.tMain("printArticle"))}">${printIconImgHtml()}</button>
             </div>
           </div>
         </div>
@@ -3738,6 +4039,24 @@
   function openArticleDetail(id) {
     const item = (S.get().news || []).find(n => n.id === id);
     if (!item) return;
+    if ((currentLang === "fa" || currentLang === "ps") && U && typeof U.translateOneLang === "function" && item.body && typeof item.body === "object" && !item.body[currentLang]) {
+      const srcL = item.body.ar ? "ar" : (item.body.en ? "en" : "nb");
+      const srcB = String(item.body[srcL] || "").trim();
+      const bKey = `artbody::${currentLang}::${item.id}`;
+      if (srcB && !_afghanLiveCache[bKey]) {
+        _afghanLiveCache[bKey] = "pending";
+        U.translateOneLang(srcB, srcL, currentLang).then(r => {
+          if (r && r.ok && r.text && r.text.trim()) {
+            _afghanLiveCache[bKey] = r.text.trim();
+            item.body[currentLang] = r.text.trim();
+            try { S.save(true); } catch {}
+            if (activeArticleId === item.id) openArticleDetail(item.id);
+          } else {
+            delete _afghanLiveCache[bKey];
+          }
+        }).catch(() => { delete _afghanLiveCache[bKey]; });
+      }
+    }
     activeArticleId = id;
     const titleEl = document.getElementById("article-modal-title");
     const bodyEl = document.getElementById("article-modal-body");
@@ -3779,7 +4098,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:14px;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img src="images/logo-main.png?v=10.67" style="width:54px;height:54px;border-radius:8px;" />
+            <img src="images/logo-main.png?v=10.68" style="width:54px;height:54px;border-radius:8px;" />
             <div>
               <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(U.tMain("footerOrgName"))}</div>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -3847,7 +4166,7 @@
         </tr>`);
     }
 
-    const mpLocaleMap = { nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", so: "so-SO", tr: "tr-TR", ku: "ku" };
+    const mpLocaleMap = { nb: "nb-NO", en: "en-GB", ar: "ar-EG", ur: "ur-PK", fa: "fa-AF", ps: "ps-AF", so: "so-SO", tr: "tr-TR", ku: "ku" };
     const monthTitle = new Intl.DateTimeFormat(mpLocaleMap[currentLang] || "nb-NO", {
       month: "long", year: "numeric"
     }).format(new Date(year, month - 1, 1));
@@ -3858,7 +4177,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=10.67" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.68" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -3921,6 +4240,8 @@
     nb: { edition: "no.berg", label: "Norsk (Einar Berg)", qcom: (p) => `https://quran.com/page/${p}?translations=41` },
     en: { edition: "en.sahih", label: "English (Saheeh International)", qcom: (p) => `https://quran.com/en/page/${p}` },
     ur: { edition: "ur.jalandhry", label: "اردو (جالندھری)", qcom: (p) => `https://quran.com/ur/page/${p}` },
+    fa: { edition: "fa.makarem", label: "دری / فارسی (مکارم شیرازی)", qcom: (p) => `https://quran.com/fa/page/${p}` },
+    ps: { edition: "ps.abdulwali", label: "پښتو (عبدالولي)", qcom: (p) => `https://quran.com/ps/page/${p}` },
     so: { edition: "so.abduh", label: "Soomaali (M. M. Cabduh)", qcom: (p) => `https://quran.com/page/${p}?translations=46` },
     tr: { edition: "tr.diyanet", label: "Türkçe (Diyanet İşleri)", qcom: (p) => `https://quran.com/tr/page/${p}` },
     ku: { edition: "ku.asan", label: "Kurdî (Burhan M. Amin)", qcom: (p) => `https://quran.com/page/${p}?translations=81` }
@@ -3994,6 +4315,40 @@
       retry: "دوبارہ کوشش کریں",
       openQcom: "Quran.com پر کھولیں ↗",
       swipeHint: "صفحات پلٹنے کے لیے بٹن یا موبائل پر سوائپ استعمال کریں۔"
+    },
+    fa: {
+      iconLabel: "قرآن کریم",
+      modalTitle: "📖 قرآن کریم – مطالعه کتابی",
+      modeBook: "📖 حالت مصحف (دو صفحه)",
+      modeTrans: "🌐 همراه با ترجمه",
+      surahLbl: "سوره",
+      pageLbl: "صفحه",
+      juzLbl: "جزء",
+      prevPage: "→ صفحه قبلی",
+      nextPage: "صفحه بعدی ←",
+      audioLbl: "🔊 شنیدن تلاوت (مشاری العفاسی)",
+      loading: "در حال بارگذاری صفحه قرآن کریم...",
+      errLoad: "بارگذاری صفحه ممکن نشد. دوباره تلاش کنید یا مستقیماً در Quran.com باز کنید.",
+      retry: "تلاش دوباره",
+      openQcom: "باز کردن در Quran.com ↗",
+      swipeHint: "برای ورق زدن از دکمه‌ها، کلیدهای جهت‌نما یا کشیدن روی صفحه موبایل استفاده کنید."
+    },
+    ps: {
+      iconLabel: "قرآن کریم",
+      modalTitle: "📖 قرآن کریم – د کتاب په بڼه مطالعه",
+      modeBook: "📖 مصحف (دوه پاڼې)",
+      modeTrans: "🌐 له ژباړې سره",
+      surahLbl: "سورت",
+      pageLbl: "پاڼه",
+      juzLbl: "سیپاره",
+      prevPage: "→ مخکنۍ پاڼه",
+      nextPage: "راتلونکې پاڼه ←",
+      audioLbl: "🔊 تلاوت واورئ (العفاسي)",
+      loading: "د قرآن پاڼه بارېږي...",
+      errLoad: "پاڼه بار نه شوه. بیا هڅه وکړئ یا یې په Quran.com کې پرانیزئ.",
+      retry: "بیا هڅه",
+      openQcom: "په Quran.com کې پرانیزئ ↗",
+      swipeHint: "د پاڼو اړولو لپاره تڼۍ یا پر موبایل سوایپ وکاروئ."
     },
     so: {
       iconLabel: "Quraanka Kariimka",
@@ -4156,7 +4511,7 @@
     const trAyahs = (trData && trData.ayahs) || [];
     const juz = ayahs[0] ? ayahs[0].juz : "";
     const surahNames = [...new Set(ayahs.map(a => a.surah && (currentLang === "ar" ? a.surah.name : `${a.surah.englishName} (${a.surah.name})` )).filter(Boolean))].join(" • ");
-    const trDir = (tLang === "ar" || tLang === "ur") ? "rtl" : "ltr";
+    const trDir = isRtlLangCode(tLang) ? "rtl" : "ltr";
 
     let itemsHtml = "";
     ayahs.forEach((a, idx) => {
@@ -4227,7 +4582,7 @@
     }
 
     const surahOptions = QURAN_SURAHS.map(s =>
-      `<option value="${s[3]}" ${s[0] === curSurah[0] ? "selected" : ""}>${s[0]}. ${U.escapeHtml(currentLang === "ar" || currentLang === "ur" ? s[1] : `${s[2]} – ${s[1]}`)}</option>`
+      `<option value="${s[3]}" ${s[0] === curSurah[0] ? "selected" : ""}>${s[0]}. ${U.escapeHtml(isRtlLangCode(currentLang) ? s[1] : `${s[2]} – ${s[1]}`)}</option>`
     ).join("");
 
     const langOptions = Object.keys(QURAN_LANG_EDITIONS).map(k =>
@@ -4314,7 +4669,7 @@
         touchStartX = null;
         if (Math.abs(dx) > 55) {
           // In RTL Arabic book: swipe right => next page, swipe left => prev page
-          const isRtlBook = effectiveMode === "book" || currentLang === "ar" || currentLang === "ur";
+          const isRtlBook = effectiveMode === "book" || isRtlLangCode(currentLang);
           if (isRtlBook) stepQuranPage(dx > 0 ? 1 : -1);
           else stepQuranPage(dx < 0 ? 1 : -1);
         }
@@ -4411,7 +4766,7 @@
     const sp = (S.get().staticPages && S.get().staticPages.mosque) || {};
     const raw = (typeof sp === "object" && sp[currentLang]) ? String(sp[currentLang]).trim() : "";
     const nbVal = (typeof sp === "object" && sp.nb) ? String(sp.nb).trim() : "";
-    const isRtlLang = currentLang === "ar" || currentLang === "ur";
+    const isRtlLang = isRtlLangCode(currentLang);
     const looksNb = U.looksLikeNorwegianMosque && U.looksLikeNorwegianMosque(raw || nbVal);
     const badLang = (currentLang !== "nb") && (
       !raw ||
@@ -4673,6 +5028,110 @@
       supportCtaTitle: "💛 کیا آپ مسجد کی مرمت میں حصہ ڈالنا چاہتے ہیں؟",
       supportCtaDesc: "آپ کا ہر عطیہ براہِ راست Strandgata 19 کی تعمیر و ترقی میں استعمال ہوتا ہے۔",
       supportCtaBtn: "💛 ابھی تعاون کریں"
+    },
+    fa: {
+      tabCurrent: "🕌 وضعیت فعلی و قبله",
+      tabVision: "🏗️ چشم‌انداز آینده و نقشه‌ها",
+      tabPlan: "📋 پلان اجرایی و مراحل",
+      calloutText: "چشم‌انداز بازسازی کامل مسجد در Strandgata 19 (نقشه داخلی، بیرونی و مراحل اجرا) را ببینید.",
+      calloutBtnVision: "🏗️ مشاهده نقشه‌ها",
+      calloutBtnPlan: "📋 پلان اجرایی",
+      visionBannerTitle: "چشم‌انداز آینده – مرکز فرهنگی نور هارستاد پس از بازسازی کامل",
+      interiorTitle: "📐 نقشه داخلی و تقسیم تالارها (پس از بازسازی)",
+      exteriorTitle: "🏛️ طرح بیرونی، نما و دسترسی آسان",
+      schematicInteriorNote: "طرح نمایشی — هیئت مدیره می‌تواند نقشه‌های مهندسی یا تصاویر سه‌بعدی را از پنل مدیریت آپلود کند.",
+      schematicExteriorNote: "نمای نمایشی ساختمان «Apotekergården» — قابل تعویض با طرح رسمی از پنل مدیریت.",
+      zoomHint: "🔍 برای مشاهده اندازه کامل روی نقشه کلیک کنید",
+      svgMenHall: "تالار نماز اصلی (مردان)",
+      svgQibla: "قبله ۱۴۶° جنوب‌شرق",
+      svgWomenHall: "تالار نماز زنان",
+      svgWudu: "وضوخانه گرم و HC",
+      svgSchool: "صنف‌های مکتب قرآن",
+      svgFamily: "سالن خانواده و آشپزخانه",
+      svgOffice: "کتابخانه و دفتر",
+      svgFacadeTitle: "Apotekergården – Strandgata 19",
+      svgRoof: "سقف، برف‌گیر و عایق",
+      svgSign: "مرکز فرهنگی نور هارستاد",
+      svgRamp: "رمپ / ورودی آسان",
+      svgHeat: "پمپ گرمایش و انرژی",
+      svgPark: "پارکینگ و کالسکه",
+      interiorZones: [
+        { icon: "🕌", t: "تالار نماز اصلی مردان", d: "تالار وسیع رو به قبله (۱۴۶° جنوب‌شرق) با عایق صوتی، روشنایی گرم، فرش جدید و سیستم صوتی پیشرفته." },
+        { icon: "🧕", t: "تالار نماز مستقل زنان", d: "فضای روشن و آرام با ورودی جداگانه، ارتباط صوتی شفاف و گوشه مادر و کودک." },
+        { icon: "💧", t: "وضوخانه‌های گرم و تشناب معلولین", d: "وضوخانه‌های مدرن و ضدلغزش برای مردان و زنان همراه با تشناب استاندارد ویلچر." },
+        { icon: "📖", t: "صنف‌های مکتب قرآن", d: "صنف‌های روشن و ایمن با تخته و میز مناسب برای آموزش کودکان و نوجوانان." },
+        { icon: "☕", t: "سالن خانوادگی و آشپزخانه", d: "فضای صمیمی برای افطارهای رمضان، نشست‌های خانوادگی، سخنرانی‌ها و جوانان." },
+        { icon: "📚", t: "کتابخانه و دفتر اداری", d: "گوشه مطالعه چندزبانه و دفتر منظم برای خدمات اعضا و مدیریت." }
+      ],
+      exteriorZones: [
+        { icon: "🏛️", t: "ترمیم نمای تاریخی و سقف", d: "حفظ زیبایی تاریخی ساختمان و نوسازی سقف و سیستم تخلیه برف و باران." },
+        { icon: "❄️", t: "عایق‌بندی قطبی و گرمایش", d: "عایق حرارتی قوی، کلکین‌های دوجداره و پمپ‌های گرمایش کم‌مصرف." },
+        { icon: "♿", t: "ورودی همگانی (رمپ)", d: "مسیر هموار بدون پله برای ویلچر، سالمندان و کالسکه کودکان همراه با نورپردازی گرم." },
+        { icon: "🪧", t: "تابلوی رسمی و محوطه منظم", d: "تابلوی شکیل مرکز رو به Strandgata و نظم‌دهی پارکینگ و بایسکل." }
+      ],
+      planBannerTitle: "استراتژی اجرا، نظارت و شفافیت مالی",
+      overallLbl: "پیشرفت کلی پروژه بازسازی",
+      stDone: "✅ تکمیل شده",
+      stProg: "🔨 در حال اجرا",
+      stPlan: "🗓️ برنامه‌ریزی شده",
+      pdfHead: "📄 نقشه‌های مهندسی و پلان پروژه (PDF)",
+      pdfOpen: "باز کردن PDF ↗",
+      pdfDl: "⬇️ دانلود PDF",
+      supportCtaTitle: "💛 می‌خواهید در بازسازی مسجد سهیم شوید؟",
+      supportCtaDesc: "تمام کمک‌های شما — ماهانه یا یک‌باره — مستقیماً برای ارتقای مقر مرکز در Strandgata 19 مصرف می‌شود.",
+      supportCtaBtn: "💛 حمایت از پروژه"
+    },
+    ps: {
+      tabCurrent: "🕌 اوسنی جومات او قبله",
+      tabVision: "🏗️ راتلونکی لید او نقشې",
+      tabPlan: "📋 د پلي کولو پلان او مرحلې",
+      calloutText: "په Strandgata 19 کې د جومات د بشپړې بیارغونې داخلي او بهرنۍ نقشې او مرحلې وګورئ.",
+      calloutBtnVision: "🏗️ نقشې وګورئ",
+      calloutBtnPlan: "📋 د پلي کولو پلان",
+      visionBannerTitle: "راتلونکی لید – له بشپړې بیارغونې وروسته د هارسټاد نور کلتوري مرکز",
+      interiorTitle: "📐 داخلي نقشه او د خونو وېش (له بیارغونې وروسته)",
+      exteriorTitle: "🏛️ بهرنی پلان، نما او اسانه لاسرسی",
+      schematicInteriorNote: "توضیحي خاکه — اداره کولی شي اصلي انجنیري نقشې د کنټرول پنل له لارې پورته کړي.",
+      schematicExteriorNote: "د «Apotekergården» بهرنۍ خاکه — له اداري پنل څخه بدلیدای شي.",
+      zoomHint: "🔍 په بشپړه اندازه د لیدلو لپاره پر نقشه کلیک وکړئ",
+      svgMenHall: "د نارینه وو اصلي سالون",
+      svgQibla: "قبله ۱۴۶° سویل ختیځ",
+      svgWomenHall: "د ښځینه وو سالون",
+      svgWudu: "ګرم اودس ځای او HC",
+      svgSchool: "د قرآن مدرسې خونې",
+      svgFamily: "کورنی هال او پخلنځی",
+      svgOffice: "کتابتون او دفتر",
+      svgFacadeTitle: "Apotekergården – Strandgata 19",
+      svgRoof: "بام او د تودوخې عایق",
+      svgSign: "د هارسټاد نور کلتوري مرکز",
+      svgRamp: "د ویلچر اسانه لاره",
+      svgHeat: "هیټ پمپ او انرژي",
+      svgPark: "پارکینګ او کراچۍ",
+      interiorZones: [
+        { icon: "🕌", t: "د نارینه وو اصلي د لمانځه سالون", d: "قبلې ته مخامخ پراخ سالون، غږیز عایق، نوې غالۍ، آرامه رڼا او عصري لوډسپیکر." },
+        { icon: "🧕", t: "د ښځینه وو جلا سالون", d: "روښانه او ارامه فضا له جلا دروازې او د میندو او ماشومانو گوشې سره." },
+        { icon: "💧", t: "عصري ګرم اودس ځایونه او HC", d: "د نارینه وو، ښځینه وو او معلولینو لپاره پاک او ګرم اودس ځایونه." },
+        { icon: "📖", t: "د قرآن مدرسې درسي خونې", d: "د ماشومانو او ځوانانو لپاره روښانه او خوندي صنفونه." },
+        { icon: "☕", t: "کورنی هال او پخلنځی", d: "د رمضان روژه مات، کورنیو غونډو او ځوانانو فعالیتونو لپاره." },
+        { icon: "📚", t: "کتابتون او اداري دفتر", d: "د مطالعې ارامه گوشه او د غړو د خدمتونو دفتر." }
+      ],
+      exteriorZones: [
+        { icon: "🏛️", t: "تاریخي نما او د بام ترمیم", d: "د ودانۍ د تاریخي ښکلا ساتنه او د واورې او باران د اوبو منظم وتل." },
+        { icon: "❄️", t: "د ژمي عایق او تودوخه", d: "قوي عایق، نوې کړکۍ او کم‌مصرفه هیټ پمپونه." },
+        { icon: "♿", t: "اسانه ننوتل (رمپ)", d: "د مشرانو، ویلچر او ماشومانو کراچۍ لپاره هواره لاره." },
+        { icon: "🪧", t: "رسمي لوحه او پارکینګ", d: "پر Strandgata ښکلې رسمي لوحه او منظم بهرنی چاپیریال." }
+      ],
+      planBannerTitle: "د پلي کولو تګلاره او مالي روڼتیا",
+      overallLbl: "د پروژې ټولیز پرمختګ",
+      stDone: "✅ بشپړ شو",
+      stProg: "🔨 روان دی",
+      stPlan: "🗓️ پلان شوی",
+      pdfHead: "📄 انجنیري نقشې او د پروژې پلان (PDF)",
+      pdfOpen: "PDF پرانیزئ ↗",
+      pdfDl: "⬇️ PDF ډاونلوډ",
+      supportCtaTitle: "💛 آیا غواړئ د جومات په بیارغونه کې برخه واخلئ؟",
+      supportCtaDesc: "ستاسو هره مرسته مستقیم د Strandgata 19 د بیارغونې لپاره لګول کېږي.",
+      supportCtaBtn: "💛 له پروژې ملاتړ وکړئ"
     },
     so: {
       tabCurrent: "🕌 Masjidka Hadda & Qibla",
@@ -4972,7 +5431,7 @@
   function renderMosqueModal() {
     const body = document.getElementById("mosque-modal-body");
     if (!body) return;
-    const isRtlLang = currentLang === "ar" || currentLang === "ur";
+    const isRtlLang = isRtlLangCode(currentLang);
     const ui = MOSQUE_PLAN_UI[currentLang] || MOSQUE_PLAN_UI.nb;
     const mosqueHtml = resolveMosquePageHtml();
     const mr = getMosqueRenovationData();
@@ -5157,7 +5616,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.67" style="width:54px;height:54px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.68" style="width:54px;height:54px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:14pt;color:#0b2239;">${U.escapeHtml(U.tMain("mosqueModalTitle"))} — ${U.escapeHtml(U.tMain("brandName"))}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -5256,7 +5715,7 @@
     const sp = (S.get().staticPages && S.get().staticPages.about) || {};
     const raw = (typeof sp === "object" && sp[currentLang]) ? String(sp[currentLang]).trim() : "";
     const nbVal = (typeof sp === "object" && sp.nb) ? String(sp.nb).trim() : "";
-    const isRtlLang = currentLang === "ar" || currentLang === "ur";
+    const isRtlLang = isRtlLangCode(currentLang);
     const looksNb = U.looksLikeNorwegianAbout && U.looksLikeNorwegianAbout(raw || nbVal);
     const badLang = (currentLang !== "nb") && (
       !raw ||
@@ -5311,11 +5770,11 @@
   function renderAboutModal() {
     const body = document.getElementById("about-modal-body");
     if (!body) return;
-    const isRtlLang = currentLang === "ar" || currentLang === "ur";
+    const isRtlLang = isRtlLangCode(currentLang);
     const contentHtml = resolveAboutPageHtml();
     body.innerHTML = `
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/logo-main.png?v=10.67" alt="Logo" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
+        <img src="images/logo-main.png?v=10.68" alt="Logo" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
       </div>
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${contentHtml}</div>
     `;
@@ -5327,6 +5786,8 @@
     en: "📄 Download PDF",
     ar: "📄 تنزيل النظام الأساسي (PDF)",
     ur: "📄 PDF ڈاؤن لوڈ کریں",
+    fa: "📄 دانلود اساسنامه (PDF)",
+    ps: "📄 اساسنامه ډاونلوډ کړئ (PDF)",
     so: "📄 Soo degso PDF",
     tr: "📄 PDF İndir",
     ku: "📄 PDF Daxe"
@@ -5339,6 +5800,8 @@
     en: "Adopted by the General Assembly on 06.12.2026",
     ar: "تم اعتماد النظام الأساسي في الجمعية العمومية بتاريخ 06.12.2026",
     ur: "جنرل اسمبلی کی جانب سے 06.12.2026 کو منظور شدہ",
+    fa: "مصوب مجمع عمومی به تاریخ 06.12.2026",
+    ps: "د عمومي غونډې لخوا په 06.12.2026 نېټه تصویب شوې",
     so: "Waxaa ansixiyay Golaha Guud taariikhdu markay ahayd 06.12.2026",
     tr: "06.12.2026 tarihinde Genel Kurul tarafından kabul edilmiştir",
     ku: "Di 06.12.2026 de ji aliyê Civata Giştî ve hatiye pejirandin"
@@ -5349,6 +5812,8 @@
     en: "Nor Kultursenter Harstad — Officially adopted by the General Assembly on 06.12.2026",
     ar: "مركز نور الثقافي هارستاد — تم اعتماد هذا النظام الأساسي في اجتماع الجمعية العمومية بتاريخ 06.12.2026",
     ur: "نور کلچرل سینٹر ہارسٹاڈ — جنرل اسمبلی کے اجلاس میں مورخہ 06.12.2026 کو باضابطہ منظور شدہ",
+    fa: "مرکز فرهنگی نور هارستاد — مصوب رسمی مجمع عمومی به تاریخ 06.12.2026",
+    ps: "د هارسټاد نور کلتوري مرکز — د 06.12.2026 عمومي غونډې لخوا په رسمي توګه تصویب شوې",
     so: "Nor Kultursenter Harstad — Waxaa si rasmi ah u ansixiyay Golaha Guud 06.12.2026",
     tr: "Nor Kultursenter Harstad — 06.12.2026 tarihli Genel Kurul toplantısında resmen kabul edilmiştir",
     ku: "Nor Kultursenter Harstad — Di civîna Civata Giştî ya 06.12.2026 de bi fermî hatiye pejirandin"
@@ -5485,11 +5950,11 @@
     const activeLang = (bylawsShowOriginal || !window.NKS_BYLAWS.languages[currentLang]) ? "nb" : currentLang;
     const chapters = window.NKS_BYLAWS.languages[activeLang] || [];
     const meta = window.NKS_BYLAWS.meta || {};
-    const isRtl = activeLang === "ar" || activeLang === "ur";
+    const isRtl = isRtlLangCode(activeLang);
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
-          <img src="images/logo-main.png?v=10.67" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.68" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
           <div>
             <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true))}</div>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -5556,7 +6021,7 @@
           🏛️ ${U.escapeHtml(getBylawsAdoptionText(activeLang))}
         </div>
       </div>
-      <div dir="${activeLang === "ar" || activeLang === "ur" ? "rtl" : "ltr"}">
+      <div dir="${isRtlLangCode(activeLang) ? "rtl" : "ltr"}">
         <p style="text-align:center;font-weight:700;color:var(--andalus-teal);margin-bottom:14px;">${U.escapeHtml(meta.bismillah)}</p>
         ${chapters.map(ch => `
           <section class="bylaw-chapter">
@@ -5723,6 +6188,28 @@
         errWAll: "❌ وجہ سمیت تمام خانے پُر کرنا لازمی ہے۔",
         regSummary: (d, fnr, cnt) => `📋 درخواست کی تصدیق: نام: ${d.fn} ${d.ln} | شناختی نمبر: ${fnr} | تاریخ: ${d.regDate} | اہلِ خانہ: ${cnt}۔`,
         wSummary: (d, fnr) => `⚠️ دستبرداری کی تصدیق: نام: ${d.fn} ${d.ln} | شناختی نمبر: ${fnr} | تاریخ: ${d.wDate} | وجہ: «${d.reason}»۔`
+      },
+      fa: {
+        appDate: "تاریخ درخواست *", nat: "تابعیت *", natPh: "افغانستانی / نارویژی...",
+        confirmRegBtn: "تأیید و ثبت نهایی درخواست", wDate: "تاریخ انصراف *",
+        wReasonPh: "لطفاً دلیل انصراف را بنویسید (الزامی)...", confirmWBtn: "تأیید و ثبت انصراف",
+        errAll: "❌ تمام خانه‌های فرم پیش از ذخیره الزامی هستند. لطفاً همه را تکمیل کنید.",
+        errPhone: "❌ لطفاً شماره تیلفون معتبر وارد کنید (حداقل ۸ رقم).",
+        errEmail: "❌ لطفاً ایمیل معتبر وارد کنید.",
+        errWAll: "❌ تمام خانه‌ها از جمله علت انصراف الزامی هستند.",
+        regSummary: (d, fnr, cnt) => `📋 تأیید درخواست عضویت: نام: ${d.fn} ${d.ln} | شماره ملی: ${fnr} | تاریخ: ${d.regDate} | اعضای خانواده: ${cnt}.`,
+        wSummary: (d, fnr) => `⚠️ تأیید انصراف: نام: ${d.fn} ${d.ln} | شماره ملی: ${fnr} | تاریخ: ${d.wDate} | دلیل: «${d.reason}».`
+      },
+      ps: {
+        appDate: "د غوښتنلیک نېټه *", nat: "تابعیت *", natPh: "افغان / نارویژي...",
+        confirmRegBtn: "تایید او غوښتنلیک ثبتول", wDate: "د وتلو نېټه *",
+        wReasonPh: "مهرباني وکړئ د وتلو لامل ولیکئ (اړین دی)...", confirmWBtn: "تایید او وتل ثبتول",
+        errAll: "❌ د ثبتولو دمخه د فورم ټولې برخې ډکول اړین دي.",
+        errPhone: "❌ مهرباني وکړئ سمه ټیلیفون شمېره ولیکئ (لږ تر لږه ۸ عددونه).",
+        errEmail: "❌ مهرباني وکړئ سم برېښنالیک ولیکئ.",
+        errWAll: "❌ د لامل په ګډون ټولې برخې ډکول اړین دي.",
+        regSummary: (d, fnr, cnt) => `📋 د غړیتوب تایید: نوم: ${d.fn} ${d.ln} | ملي شمېره: ${fnr} | نېټه: ${d.regDate} | د کورنۍ غړي: ${cnt}.`,
+        wSummary: (d, fnr) => `⚠️ د وتلو تایید: نوم: ${d.fn} ${d.ln} | ملي شمېره: ${fnr} | نېټه: ${d.wDate} | لامل: «${d.reason}».`
       },
       so: {
         appDate: "Taariikhda Codsiga *", nat: "Jinsiyadda *", natPh: "Norwiiji / Soomaali...",
@@ -6040,6 +6527,8 @@
     en: { guide: "Harstad & Halal Guide", janazah: "Janazah & Burial Guide", zakat: "Zakat & Fitr Calculator" },
     ar: { guide: "دليل هارستاد والحلال", janazah: "دليل الجنائز والدفن", zakat: "حاسبة الزكاة والفطر" },
     ur: { guide: "ہارسٹاڈ اور حلال گائیڈ", janazah: "جنازہ اور تدفین گائیڈ", zakat: "زکوٰۃ اور فطرانہ کیلکولیٹر" },
+    fa: { guide: "راهنمای هارستاد و حلال", janazah: "راهنمای جنازه و دفن", zakat: "ماشین‌حساب زکات و فطر" },
+    ps: { guide: "د هارسټاد او حلال لارښود", janazah: "د جنازې او تدفین لارښود", zakat: "د زکات او سرسایې محاسبه" },
     so: { guide: "Hagaha Harstad & Xalaal", janazah: "Hagaha Janaasada & Aaska", zakat: "Xisaabiyaha Zakada & Fidriga" },
     tr: { guide: "Harstad & Helal Rehberi", janazah: "Cenaze (Janazah) Rehberi", zakat: "Zekât & Fitre Hesaplayıcı" },
     ku: { guide: "Rêbera Harstad & Helal", janazah: "Rêbera Cenaze û Veşartinê", zakat: "Hesabkerê Zekat û Fitrê" }
@@ -6173,6 +6662,54 @@
       pledgeName: "مکمل نام *", pledgePhone: "فون یا ای میل *", pledgeBtn: "ماہانہ عہد محفوظ کریں",
       pledgeOk: "✅ جزاک اللہ خیر! آپ کا ماہانہ عہد محفوظ ہو گیا۔"
     },
+    fa: {
+      tabRec: "🔄 کمک ماهانه ثابت (Faste gaver)",
+      tabOne: "💛 کمک یک‌باره و کمپاین‌ها",
+      heroTitle: "حامی ماهانه ثابت مرکز شوید (صدقه جاریه مستمر)",
+      heroDesc: "کمک ماهانه ثابت شما ثبات مالی مرکز فرهنگی نور هارستاد را برای مصارف مسجد، گرمایش، مکتب قرآن و فعالیت‌های اجتماعی در طول سال تضمین می‌کند.",
+      chooseAmt: "مبلغ ماهانه را انتخاب کنید (NOK):",
+      customAmtPh: "مبلغ دلخواه (NOK)",
+      choosePurpose: "انتخاب هدف مصرف:",
+      purposes: { mosque: "مسجد و مصارف عمومی مرکز", quran: "مکتب قرآن و جوانان", relief: "صندوق کمک اجتماعی و افطار" },
+      bankHead: "🏦 گزینه ۱: انتقال بانکی ماهانه (Fast betaling / AvtaleGiro — بدون کارمزد)",
+      lblAcc: "شماره حساب بانکی", lblAmt: "مبلغ ماهانه", lblMsg: "پیام انتقال (Melding)", lblKid: "شماره KID",
+      bankSteps: "در اپلیکیشن بانک ناروی خود در ۱ دقیقه تنظیم کنید:\n1. بخش «Fast betaling» را باز کنید.\n2. شماره حساب، مبلغ و پیام بالا را کاپی و پیست کنید.\n3. تکرار «Månedlig» (ماهانه) را انتخاب و با BankID تأیید نمایید.",
+      vippsHead: "📱 گزینه ۲: پرداخت ماهانه Vipps (Vipps Faste Betalinger)",
+      vippsBtnLive: "شروع اشتراک ماهانه با Vipps ↗",
+      vippsBtnLink: "باز کردن صفحه حمایت ماهانه Vipps ↗",
+      vippsNotActive: "به‌محض اتصال درگاه Vipps Recurring این گزینه مستقیم فعال می‌شود؛ هم‌اکنون می‌توانید از انتقال بانکی ماهانه یا شماره Vipps زیر استفاده کنید.",
+      vippsBusy: "⏳ در حال اتصال به Vipps...",
+      vippsErr: "شروع Vipps اکنون ممکن نشد؛ از انتقال بانکی ماهانه استفاده کنید.",
+      taxNote: "🧾 کسر مالیات (Skattefradrag): کمک‌های از ۵۰۰ کرون در سال مشمول تخفیف مالیاتی هستند.",
+      pledgeToggle: "✍️ ثبت تعهد حامی ماهانه نزد مدیریت مرکز (اختیاری)",
+      pledgeDesc: "برای اطلاع مدیریت جهت برنامه‌ریزی مالی (به‌صورت محرمانه ذخیره می‌شود).",
+      pledgeName: "نام کامل *", pledgePhone: "تیلفون یا ایمیل *", pledgeBtn: "ثبت تعهد ماهانه",
+      pledgeOk: "✅ جزاکم الله خیراً! تعهد حمایت ماهانه شما با موفقیت ثبت شد."
+    },
+    ps: {
+      tabRec: "🔄 میاشتنۍ دوامداره مرسته (Faste gaver)",
+      tabOne: "💛 یو ځلي مرسته او کمپاینونه",
+      heroTitle: "د مرکز میاشتنی دوامداره ملاتړی شئ (صدقه جاریه)",
+      heroDesc: "ستاسو میاشتنۍ مرسته د هارسټاد نور کلتوري مرکز ته د جومات، تودوخې، قرآن مدرسې او ټولنیزو پروګرامونو لپاره کلنۍ ثبات ورکوي.",
+      chooseAmt: "میاشتنۍ اندازه وټاکئ (NOK):",
+      customAmtPh: "بله اندازه (NOK)",
+      choosePurpose: "موخه وټاکئ:",
+      purposes: { mosque: "جومات او عمومي لګښتونه", quran: "د قرآن مدرسه او ځوانان", relief: "ټولنیزه مرسته او روژه مات" },
+      bankHead: "🏦 لومړۍ لاره: میاشتنی بانکي انتقال (Fast betaling — بې له فیسه)",
+      lblAcc: "بانکي حساب", lblAmt: "میاشتنۍ اندازه", lblMsg: "د انتقال پیغام (Melding)", lblKid: "KID شمېره",
+      bankSteps: "په خپل نارویژي بانکي اپلیکیشن کې په ۱ دقیقه کې تنظیم کړئ:\n1. «Fast betaling» پرانیزئ.\n2. پورته بانکي حساب، اندازه او پیغام کاپي او پیسټ کړئ.\n3. «Månedlig» (میاشتنی) وټاکئ او په BankID یې تایید کړئ.",
+      vippsHead: "📱 دویمه لاره: د Vipps میاشتنی تړون (Vipps Faste Betalinger)",
+      vippsBtnLive: "د Vipps میاشتنی تړون پیل کړئ ↗",
+      vippsBtnLink: "د Vipps میاشتنۍ پاڼه پرانیزئ ↗",
+      vippsNotActive: "د Vipps Recurring تر نښلولو پورې تاسو کولی شئ نن له بانکي میاشتني انتقال یا لاندې Vipps شمېرې څخه کار واخلئ.",
+      vippsBusy: "⏳ له Vipps سره نښلول کېږي...",
+      vippsErr: "اوس مهال Vipps پیل نه شو؛ بانکي انتقال وکاروئ.",
+      taxNote: "🧾 د مالیې تخفیف (Skattefradrag): په کال کې له ۵۰۰ کرون څخه پورته مرستې د مالیې معافیت لري.",
+      pledgeToggle: "✍️ له مرکز سره خپله میاشتنۍ ژمنه ثبت کړئ (اختیاري)",
+      pledgeDesc: "د ادارې د خبرتیا لپاره په محرم ډول ثبتېږي.",
+      pledgeName: "بشپړ نوم *", pledgePhone: "ټیلیفون یا برېښنالیک *", pledgeBtn: "میاشتنۍ ژمنه ثبت کړئ",
+      pledgeOk: "✅ جزاکم الله خیراً! ستاسو میاشتنۍ ژمنه په بریالیتوب سره ثبت شوه."
+    },
     so: {
       tabRec: "🔄 Tabaruc Billeed Joogto ah",
       tabOne: "💛 Tabaruc Hal Mar ah & Ololayaal",
@@ -6264,6 +6801,8 @@
       en: { code: "Vipps Code / Link:", open: "Open in Vipps ↗", campHead: "🎯 Active Fundraising Campaigns", raisedLbl: "Raised", goalLbl: "Goal", zakatCta: "⚖️ Calculate Zakat & Zakat al-Fitr (NOK)" },
       ar: { code: "كود / رابط Vipps:", open: "فتح في Vipps ↗", campHead: "🎯 حملات ومشاريع التبرع الحالية", raisedLbl: "تم جمع", goalLbl: "الهدف", zakatCta: "⚖️ افتح حاسبة الزكاة وزكاة الفطر (NOK)" },
       ur: { code: "Vipps کوڈ / لنک:", open: "Vipps میں کھولیں ↗", campHead: "🎯 جاری عطیات مہمات", raisedLbl: "جمع شدہ", goalLbl: "ہدف", zakatCta: "⚖️ زکوٰۃ اور فطرانہ کیلکولیٹر کھولیں" },
+      fa: { code: "کد / لینک Vipps:", open: "باز کردن در Vipps ↗", campHead: "🎯 کمپاین‌های فعال کمک مالی", raisedLbl: "جمع‌آوری‌شده", goalLbl: "هدف", zakatCta: "⚖️ ماشین‌حساب زکات و فطر (NOK)" },
+      ps: { code: "د Vipps کوډ / لینک:", open: "په Vipps کې پرانیزئ ↗", campHead: "🎯 د مرستو روانې هڅې", raisedLbl: "راټول شوي", goalLbl: "موخه", zakatCta: "⚖️ د زکات او سرسایې محاسبه (NOK)" },
       so: { code: "Koodhka / Linkiga Vipps:", open: "Ku fur Vipps ↗", campHead: "🎯 Ololayaasha Tabaruca ee Socda", raisedLbl: "La ururiyay", goalLbl: "Hadafka", zakatCta: "⚖️ Xisaabi Zakada & Zakaatul Fidriga" },
       tr: { code: "Vipps Kodu / Bağlantısı:", open: "Vipps'te Aç ↗", campHead: "🎯 Aktif Bağış Kampanyaları", raisedLbl: "Toplanan", goalLbl: "Hedef", zakatCta: "⚖️ Zekât & Fitre Hesaplayıcıyı Aç (NOK)" },
       ku: { code: "Koda / Girêdana Vipps:", open: "Li Vipps Veke ↗", campHead: "🎯 Kampanyayên Bexşê yên Çalak", raisedLbl: "Komkirî", goalLbl: "Armanc", zakatCta: "⚖️ Hesabkerê Zekat û Fitrê Veke (NOK)" }
@@ -6510,7 +7049,7 @@
     body.innerHTML = `
       ${topTabsHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=10.67" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=10.68" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -6766,7 +7305,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.67" style="width:52px;height:52px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.68" style="width:52px;height:52px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -6840,6 +7379,8 @@
         en: "Harstad's largest family forest & recreation park: peaceful walking trails, lakes, picnic & barbecue spots (grillplasser), autumn berry picking, and winter sledding/skiing. Plenty of quiet space for Muslim families.",
         ar: "أكبر متنزه طبيعي وعائلي في هارستاد: مسارات مشي هادئة بين الغابات، بحيرات صغيرة، أماكن مخصصة للشواء والنزهات الأسرية (Grillplasser)، قطف التوت في الخريف، والتزلج في الشتاء — مثالي لخصوصية الأسرة المسلمة.",
         ur: "ہارسٹاڈ کا سب سے بڑا خاندانی پارک: پرسکون پگڈنڈیاں، جھیلیں، فیملی باربی کیو اور پکنک کے مقامات، اور سردیوں میں برف پر کھیل۔ مسلم خاندانوں کے لیے پرامن اور مناسب جگہ۔",
+        fa: "بزرگ‌ترین پارک طبیعی و خانوادگی هارستاد با مسیرهای پیاده‌روی آرام، جهیل‌ها، محل کباب و پیک‌نیک و بازی برف در زمستان — بسیار مناسب برای خانواده‌های مسلمان.",
+        ps: "د هارسټاد تر ټولو لوی کورنی پارک: ارامې لارې، جهیلونه، د کباب او پکنک ځایونه او په ژمي کې د واورې لوبې — د مسلمانو کورنیو لپاره ډېر مناسب.",
         so: "Beerta ugu weyn ee qoysaska Harstad: waddooyin deggen oo kayn ah, harooyin, meelo hilibka lagu dubto (piknik) iyo baraf-ka-ciyaar jiilaalka. Waxay ku habboon tahay qoysaska Muslimiinta.",
         tr: "Harstad'ın en büyük aile doğa parkı: sakin yürüyüş yolları, göletler, aile piknik ve mangal alanları (grillplasser) ve kışın kızak/kayak imkânı. Müslüman aileler için huzurlu ve geniş bir alan.",
         ku: "Parka xwezayî ya herî mezin ji bo malbatan li Harstadê: rêyên meşê yên aram, gol, cihên pîknîk û biraştinê (grillplasser) û lîstika berfê di zivistanê de. Ji bo malbatên misilman guncav e."
@@ -6855,6 +7396,8 @@
         en: "Charming central green park with open lawns, benches, and a children's playground within walking distance of downtown and Nor Kultursenter — great for a relaxed family afternoon.",
         ar: "حديقة خضراء هادئة في وسط مدينة هارستاد على بُعد خطوات من المركز الثقافي، تضم مسطحات خضراء ومقاعد للجلوس ومنطقة ألعاب للأطفال — مثالية لنزهة عائلية سريعة ومريحة.",
         ur: "ہارسٹاڈ سینٹر اور نور کلچرل سینٹر کے قریب خوبصورت سرسبز پارک، جہاں بیٹھنے کی جگہ اور بچوں کا پلے گراؤنڈ موجود ہے۔",
+        fa: "پارک سرسبز و مرکزی هارستاد در چند قدمی مرکز فرهنگی نور با چمنزار، چوکی و میدان بازی کودکان.",
+        ps: "د هارسټاد په مرکز کې د نور کلتوري مرکز ته نږدې شین پارک چې د ماشومانو د لوبو ځای او د ناستې څوکۍ لري.",
         so: "Beer cagaaran oo ku taalla bartamaha Harstad oo u dhow xarunta, lehna meel carruurtu ku ciyaarto iyo kuraas nasasho.",
         tr: "Şehir merkezinde ve Nor Kultursenter'e yürüme mesafesinde yeşil alanlar, oturma bankları ve çocuk oyun alanı bulunan sakin şehir parkı.",
         ku: "Parkeke kesk li navenda Harstadê nêzîkî navendê bi qadên kesk, kursî û qada lîstikê ya zarokan."
@@ -6870,6 +7413,8 @@
         en: "Scenic, stroller-friendly coastal walking trail along the fjord with open green lawns, sea views, and the family-friendly Trondenes Historical Center.",
         ar: "ممشى ساحلي خلاب مناسب لعربات الأطفال على امتداد المضيق البحري مع مساحات خضراء واسعة وإطلالات بحرية هادئة ومركز تروندينس التاريخي المناسب للأسرة.",
         ur: "سمندر کے کنارے خوبصورت اور پرسکون واکنگ ٹریک (بچوں کی سٹرولر کے لیے موزوں)، ہریالی اور خاندانی میوزیم۔",
+        fa: "مسیر پیاده‌روی ساحلی زیبا و مناسب کالسکه کودکان در کنار دریا همراه با موزیم تاریخی خانوادگی تروندنس.",
+        ps: "د سمندر پر غاړه ښکلې او ارامه د ګرځېدو لاره (د ماشومانو کراچۍ لپاره مناسبه) او د تروندنس تاریخي موزیم.",
         so: "Waddo qurux badan oo xeebta dhinaceeda ah oo ku habboon qoysaska iyo gaariga carruurta, lehna muuqaal baddeed deggen.",
         tr: "Bebek arabasına uygun fiyort kıyısı yürüyüş yolu, geniş yeşil alanlar ve aile dostu Trondenes Tarih Merkezi.",
         ku: "Rêya meşê ya li ber peravê (ji bo ereboka zarokan guncav) bi dîmenên deryayê û Navenda Dîrokî ya Trondenes."
@@ -6885,6 +7430,8 @@
         en: "Beautiful sandy beaches and quiet coastal coves just outside Harstad center. Ideal for summer family picnics, children's sand play, and calm views away from crowds.",
         ar: "شواطئ رملية بيضاء خلابة وخلجان هادئة قريبة من هارستاد؛ مثالية للرحلات الصيفية الأسرية ولعب الأطفال على الرمل وتأمل الغروب في أجواء هادئة بعيداً عن الازدحام.",
         ur: "ہارسٹاڈ کے قریب خوبصورت ریتیلے ساحل اور پرسکون مقامات، گرمیوں میں فیملی پکنک اور بچوں کے ریت پر کھیلنے کے لیے بہترین۔",
+        fa: "سواحل شنی سفید و خلیج‌های آرام در بیرون شهر هارستاد؛ عالی برای پیک‌نیک تابستانی خانواده و بازی کودکان.",
+        ps: "د هارسټاد په څنډه کې ښکلي شګلن ساحلونه او ارام ځایونه؛ د اوړي کورني پکنک او د ماشومانو لوبو لپاره غوره.",
         so: "Xeebaha bacaadka cad leh ee deggen ee u dhow Harstad, ku habboon piknikga xagaaga iyo ciyaarta carruurta.",
         tr: "Harstad merkeze yakın sakin kumsallar ve koylar; yazın kalabalıktan uzak aile pikniği ve çocukların kum oyunu için ideal.",
         ku: "Peravên qûma spî û aram nêzîkî Harstadê; ji bo pîknîka havînê ya malbatî û lîstika zarokan bê qerebalix."
@@ -6900,6 +7447,8 @@
         en: "Calm, family-friendly fjord shores and picnic areas around Harstad where families can barbecue, fish from the shore, or enjoy a peaceful afternoon.",
         ar: "شواطئ ومضائق بحرية هادئة ومحبّبة للأسر حول هارستاد (أوسيغاردن، روكينيس، وسورفيكا) مناسبة للشواء العائلي، الصيد البسيط من الشاطئ، وجلسات الشاي الهادئة.",
         ur: "ہارسٹاڈ کے گرد پرسکون ساحلی اور پکنک کے مقامات جہاں خاندان باربی کیو اور ماہی گیری سے لطف اندوز ہو سکتے ہیں۔",
+        fa: "سواحل آرام اطراف هارستاد برای کباب خانوادگی، ماهی‌گیری و عصرهای آرام در طبیعت.",
+        ps: "د هارسټاد شاوخوا ارام ساحلونه چیرې چې کورنۍ پکنک او کبان نیول کولی شي.",
         so: "Meelo xeebeed oo deggen oo hareeraha Harstad ah oo qoysasku ku nastan karaan ama ku duban karaan cunto.",
         tr: "Harstad çevresinde ailece mangal yapabileceğiniz, kıyıdan balık tutabileceğiniz sakin fiyort ve piknik noktaları.",
         ku: "Peravên aram ên dora Harstadê ku malbat dikarin pîknîk bikin, masî bigirin û bêhna xwe vedin."
@@ -6916,6 +7465,8 @@
         en: "Popular indoor children's play center in Harstad featuring bouncy castles, slides, climbing structures, and safe play zones — an ideal family outing on rainy or cold days. Phone: +47 46 52 96 10.",
         ar: "مدينة ألعاب داخلية (مغلقة) مميزة ومناسبة جداً للأطفال والأسرة المسلمة في هارستاد، تضم نطاطيات هوائية وزحاليق ومساحات لعب آمنة؛ خيار مثالي للأيام الباردة أو الممطرة. الهاتف: 10 96 52 46 47+.",
         ur: "ہارسٹاڈ میں بچوں کا مشہور انڈور پلے لینڈ جہاں جمپنگ کاسل، سلائیڈز اور محفوظ کھیل کا ماحول موجود ہے — سردی اور بارش کے دنوں میں خاندانوں کے لیے بہترین۔ فون: +47 46 52 96 10۔",
+        fa: "شهربازی سرپوشیده محبوب کودکان در هارستاد با قلعه بادی، سرسره و فضای بازی امن برای روزهای سرد و بارانی. تیلفون: +47 46 52 96 10.",
+        ps: "په هارسټاد کې د ماشومانو مشهور سرپټی لوبغالی چې د یخو او باراني ورځو لپاره د کورنیو غوره انتخاب دی. ټیلیفون: +47 46 52 96 10.",
         so: "Goob ciyaar oo gudaha ah oo loogu talagalay carruurta Harstad, lehna ciyaaro ammaan ah — aad ugu fiican qoysaska maalmaha qabowga iyo roobka. Tel: +47 46 52 96 10.",
         tr: "Harstad'da şişme oyun alanları, kaydıraklar ve güvenli çocuk oyun bölümleri sunan popüler kapalı oyun parkı — yağmurlu ve soğuk günler için aile dostu ideal bir seçenek. Tel: +47 46 52 96 10.",
         ku: "Qada lîstika zarokan a hundirîn a naskirî li Harstadê bi lîstikên ewle ji bo zarokan — di rojên sar û baranê de ji bo malbatan pir guncav e. Tel: +47 46 52 96 10."
@@ -6931,6 +7482,8 @@
         en: "Free, safe outdoor playgrounds and mini-pitches in Harstad neighborhoods and schoolyards (Kanebogen, Seljestad, Stangnes & center) — great for active, healthy kids' play.",
         ar: "ملاعب وحدائق أطفال مجانية وآمنة منتشرة في أحياء ومدارس هارستاد (وسط المدينة، كانبوغن، سيليستاد، هيغن) مزودة بأراجيح وملاعب كرة قدم مصغّرة للأطفال طوال العام.",
         ur: "ہارسٹاڈ کے محلوں اور اسکولوں میں بچوں کے لیے مفت اور محفوظ پلے گراؤنڈز اور کھیل کے میدان۔",
+        fa: "میدان‌های بازی رایگان و امن کودکان در محله‌ها و مکاتب هارستاد در تمام طول سال.",
+        ps: "د هارسټاد په کوڅو او ښوونځیو کې د ماشومانو لپاره وړیا او خوندي لوبغالي.",
         so: "Garoomada ciyaarta carruurta ee bilaashka ah oo ammaanka ah ee ku yaalla xaafadaha iyo dugsiyada Harstad.",
         tr: "Harstad mahalle ve okul bahçelerinde (Kanebogen, Seljestad, merkez) çocuklar için ücretsiz, güvenli oyun parkları ve mini sahalar.",
         ku: "Parkên lîstikê yên belaş û ewle ji bo zarokan li tax û dibistanên Harstadê."
@@ -6947,6 +7500,8 @@
         en: "Popular indoor warm waterpark inside the mountain with slides and kids' pools. Note for Muslim families: modest swimwear (clean burkini/swim fabric) is welcome; quieter morning/family hours are recommended.",
         ar: "مدينة ألعاب مائية داخلية دافئة مشهورة داخل الجبل في هارستاد بها منزلقات ومسابح للأطفال. ملاحظة للأسرة المسلمة: يُسمح بملابس السباحة المحتشمة (البوركيني المخصص للسباحة)، ويُنصح باختيار الساعات الصباحية أو الأوقات الأقل ازدحاماً.",
         ur: "پہاڑ کے اندر گرم پانی کا مشہور انڈور واٹر پارک اور بچوں کے پول۔ مسلم خاندانوں کے لیے نوٹ: باحیا سوئمنگ لباس (برقینی) کی اجازت ہے اور کم رش والے اوقات بہتر رہتے ہیں۔",
+        fa: "پارک آبی سرپوشیده گرم داخل کوه با سرسره و حوض کودکان. نکته برای خانواده‌های مسلمان: لباس شنای محجبه (بورکینی) مجاز است و ساعات خلوت‌تر توصیه می‌شود.",
+        ps: "د غره دننه ګرم اوبو پارک او د ماشومانو حوضونه. د مسلمانو کورنیو لپاره یادونه: اسلامي د لامبو جامې (بورکیني) اجازه لري او ارام وختونه غوره دي.",
         so: "Goob dabaal oo diirran oo ku dhex taal buurta Harstad. Ogeysiis qoysaska Muslimiinta: dharka dabaasha ee asturan (burkini) waa la oggol yahay.",
         tr: "Dağ içine kurulu sıcak sulu kapalı su parkı ve çocuk havuzları. Müslüman aileler için not: temiz yüzme kumaşından tesettür mayo (haşema) kabul edilmektedir; sakin saatler tercih edilebilir.",
         ku: "Parka avê ya hundirîn a germ di nav çiyê de bi hewzên zarokan. Têbînî ji bo malbatên misilman: cilên avjeniyê yên nixumandî (burkini) rêpêdayî ne."
@@ -7083,6 +7638,58 @@
           { badge: "بس", title: "Svipper – ہارسٹاڈ بس اور فیری", desc: "بسوں کے اوقات اور ٹکٹ کے لیے سرکاری ایپ اور ویب سائٹ۔", url: "https://svipper.no/" },
           { badge: "موسم", title: "Yr.no – ہارسٹاڈ موسم", desc: "روزانہ درجہ حرارت اور برفباری کی تازہ صورتحال۔", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
           { badge: "سردی", title: "شمالی ناروے میں سردی کی احتیاطی تدابیر", desc: "• اندھیرے میں ہمیشہ Refleks پہنیں۔\n• بچوں کو اونی لباس (Ull) اور برف پر پھسلن سے بچاؤ (Brodder) استعمال کرائیں۔", url: "" }
+        ]
+      },
+      fa: {
+        intro: "راهنمای عملی برای خانواده‌ها و تازه‌واردان در هارستاد – خدمات دولتی، وسایل رایگان BUA، پارک‌ها و سواحل خانوادگی، فروشگاه‌های حلال و ایمنی زمستان.",
+        tServ: "🏛️ خدمات دولتی", tKids: "🎿 کودکان و امانت رایگان (BUA)", tLeisure: "🏖️ تفریح خانواده، پارک و ساحل", tHalal: "🥩 حلال و فروشگاه‌ها", tTrans: "🚌 ترانسپورت و زمستان",
+        openBtn: "باز کردن وب‌سایت ↗", mapBtn: "📍 گوگل مپس ↗", quranBtn: "📖 رفتن به مکتب قرآن",
+        halalTip: "💡 نکته: اگر فروشگاه یا رستورانت حلال دیگری در هارستاد می‌شناسید از طریق فرم تماس اطلاع دهید.",
+        lsIntro: "🌿 راهنمای تفریح خانوادگی در هارستاد برای خانواده‌های مسلمان: پارک‌ها، میدان‌های بازی، سواحل آرام و مکان‌های سرپوشیده.",
+        lsAll: "همه مکان‌ها", lsPark: "🌳 پارک و طبیعت", lsBeach: "🏖️ ساحل و دریا", lsKids: "🎠 بازی کودکان و سرپوشیده",
+        emHead: "🚨 شماره‌های اضطراری در ناروی", emFire: "اطفائیه", emPol: "پولیس", emAmb: "آمبولانس", emLeg: "داکتر عاجل (24/7)",
+        typeGro: "فروشگاه", typeRes: "رستورانت", typeOth: "سایر",
+        services: [
+          { badge: "شاروالی", title: "کودکستان، مکتب و SFO (شاروالی هارستاد)", desc: "درخواست آنلاین کودکستان، مکتب، SFO و تخفیف خواهر و برادر.", url: "https://www.harstad.kommune.no/barnehage-og-skole.495679.no.html" },
+          { badge: "صحت", title: "Helsenorge – داکتر فامیلی و نسخه‌ها", desc: "انتخاب داکتر فامیلی و گرفتن نوبت با BankID. موارد عاجل: 116 117.", url: "https://www.helsenorge.no/" },
+          { badge: "خانواده", title: "NAV Harstad", desc: "کمک‌هزینه کودک (Barnetrygd)، جستجوی کار و مشاوره مالی.", url: "https://www.nav.no/" },
+          { badge: "مالیات", title: "Skatteetaten", desc: "کارت مالیاتی، اظهارنامه و تغییر آدرس رسمی.", url: "https://www.skatteetaten.no/" }
+        ],
+        kids: [
+          { badge: "۱۰۰٪ رایگان", gold: false, green: true, title: "BUA Harstad – امانت رایگان وسایل ورزشی", desc: "اسکی، بایسکل، اسکیت و وسایل تفریحی را برای یک هفته رایگان امانت بگیرید.", url: "https://www.bua.no/bua-harstad" },
+          { badge: "حمایت", gold: true, green: false, title: "Aktivitetskortet / Fritidskortet", desc: "حمایت مالی شاروالی برای شرکت کودکان در ورزش، شنا (Grottebadet) و فرهنگ.", url: "https://www.harstad.kommune.no/" },
+          { badge: "مرکز", gold: true, green: false, title: "مکتب قرآن و فعالیت‌های جوانان (NKS)", desc: "صنف‌های آخر هفته قرآن و ارزش‌های اسلامی در Strandgata 19.", modal: "modal-quran-school" }
+        ],
+        transport: [
+          { badge: "بس و کشتی", title: "Svipper – ترانسپورت عامه هارستاد و ترومس", desc: "جدول اوقات و خرید تکت بس و کشتی تندرو.", url: "https://svipper.no/" },
+          { badge: "آب‌وهوا", title: "Yr.no – پیش‌بینی آب‌وهوای هارستاد", desc: "بررسی دما، برف، باد و یخبندان پیش از سفر.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
+          { badge: "زمستان", title: "نکات ایمنی زمستان در شمال ناروی", desc: "• در فصل تاریکی همیشه شب‌رنگ (Refleks) ببندید.\n• لباس سه‌لایه پشمی (Ull) برای کودکان و یخ‌شکن کفش (Brodder) در روزهای یخبندان استفاده کنید.", url: "" }
+        ]
+      },
+      ps: {
+        intro: "په هارسټاد کې د کورنیو او نویو راغلو کسانو لپاره عملي لارښود – دولتي خدمات، د ماشومانو لپاره وړیا BUA وسایل، کورني پارکونه او ساحلونه، حلال پلورنځي او د ژمي خوندیتوب.",
+        tServ: "🏛️ دولتي خدمات", tKids: "🎿 ماشومان او وړیا BUA", tLeisure: "🏖️ کورنۍ تفریح، پارکونه او ساحل", tHalal: "🥩 حلال پلورنځي", tTrans: "🚌 ترانسپورت او ژمی",
+        openBtn: "ویب‌سایټ پرانیزئ ↗", mapBtn: "📍 ګوګل نقشه ↗", quranBtn: "📖 د قرآن مدرسې ته ورشئ",
+        halalTip: "💡 یادونه: که په هارسټاد کې بل حلال پلورنځی یا رستورانت پېژنئ د اړیکې فورم له لارې موږ ته خبر راکړئ.",
+        lsIntro: "🌿 په هارسټاد کې د مسلمانو کورنیو لپاره ارام او خوندي تفریحي ځایونه: پارکونه، د ماشومانو لوبغالي، ساحلونه او د ننه لوبې.",
+        lsAll: "ټول ځایونه", lsPark: "🌳 پارکونه او طبیعت", lsBeach: "🏖️ ساحل او سمندر", lsKids: "🎠 د ماشومانو لوبې",
+        emHead: "🚨 په ناروې کې بېړنۍ شمېرې", emFire: "اور وژنه", emPol: "پولیس", emAmb: "امبولانس", emLeg: "بېړنی ډاکټر (24/7)",
+        typeGro: "پلورنځی", typeRes: "رستورانت", typeOth: "نور",
+        services: [
+          { badge: "ښاروالي", title: "وړکتون، ښوونځی او SFO (د هارسټاد ښاروالي)", desc: "د وړکتون، ښوونځي او SFO لپاره آنلاین نوم‌لیکنه.", url: "https://www.harstad.kommune.no/barnehage-og-skole.495679.no.html" },
+          { badge: "روغتیا", title: "Helsenorge – کورنی ډاکټر او نسخې", desc: "د BankID له لارې د ډاکټر ټاکل او وخت اخیستل. بېړنۍ مرسته: 116 117.", url: "https://www.helsenorge.no/" },
+          { badge: "کورنۍ", title: "NAV Harstad", desc: "د ماشومانو مرسته (Barnetrygd)، کار موندنه او مالي لارښوونه.", url: "https://www.nav.no/" },
+          { badge: "مالیه", title: "Skatteetaten", desc: "مالیاتي کارت، د پتې بدلون او رسمي ثبت.", url: "https://www.skatteetaten.no/" }
+        ],
+        kids: [
+          { badge: "۱۰۰٪ وړیا", gold: false, green: true, title: "BUA Harstad – وړیا ورزشي وسایل", desc: "سکي، بایسکل او د ژمي وسایل د یوې اونۍ لپاره په بشپړه توګه وړیا په امانت واخلئ.", url: "https://www.bua.no/bua-harstad" },
+          { badge: "ملاتړ", gold: true, green: false, title: "Aktivitetskortet / Fritidskortet", desc: "په ورزش او لامبو (Grottebadet) کې د ماشومانو د ګډون مالي ملاتړ.", url: "https://www.harstad.kommune.no/" },
+          { badge: "مرکز", gold: true, green: false, title: "د قرآن مدرسه او د ځوانانو فعالیتونه (NKS)", desc: "په Strandgata 19 کې د اونۍ پای قرآن او اسلامي زده‌کړې.", modal: "modal-quran-school" }
+        ],
+        transport: [
+          { badge: "بس او کښتۍ", title: "Svipper – د هارسټاد او ترومس بسونه", desc: "د بسونو مهالوېش او ټکټ اخیستل.", url: "https://svipper.no/" },
+          { badge: "هوا", title: "Yr.no – د هارسټاد هوا پېژندنه", desc: "د تودوخې، واورې او یخ حالت ورځنۍ کتنه.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
+          { badge: "ژمی", title: "په شمالي ناروې کې د ژمي خوندیتوب", desc: "• په تیاره موسم کې تل Refleks وکاروئ.\n• ماشومانو ته وړینې جامې (Ull) او پر یخ د بوټانو یخ‌ماتوونکي (Brodder) واغوندئ.", url: "" }
         ]
       },
       so: {
@@ -7382,6 +7989,36 @@
           { t: "5. NAV مالی امداد اور تعزیت", d: "کم آمدنی والے خاندان NAV سے تدفین کے اخراجات کے لیے امداد کی درخواست دے سکتے ہیں۔" }
         ]
       },
+      fa: {
+        ayah: "﴿ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ﴾",
+        contactHead: "📞 تماس عاجل – کمیته جنازه مرکز",
+        phoneLbl: "تیلفون:", emailLbl: "ایمیل:",
+        cemHead: "🪦 بخش قبرستان مسلمانان در هارستاد",
+        stepsHead: "راهنمای گام‌به‌گام هنگام وفات در ناروی / هارستاد",
+        btnContact: "✉️ تماس با مرکز", btnGreetings: "🕊️ پیام‌های تسلیت",
+        steps: [
+          { t: "۱. تأیید طبی (داکتر / 113 / 116 117)", d: "برای صدور گواهی فوت (Dødsmelding) با داکتر یا 116 117 تماس بگیرید و شفاخانه (UNN Harstad) را از خواست دفن اسلامی آگاه سازید." },
+          { t: "۲. تماس با کمیته جنازه مرکز فرهنگی نور", d: "برای هماهنگی با امام، داوطلبان غسل و کفن و اعلام وقت نماز جنازه در مسجد فوراً تماس بگیرید." },
+          { t: "۳. دفتر خدمات جنازه (Begravelsesbyrå)", d: "دفتر جنازه امور اداری، انتقال و قبرستان را با شاروالی تنظیم می‌کند و غسل و کفن مطابق شریعت انجام می‌شود." },
+          { t: "۴. دفن در بخش مسلمانان قبرستان", d: "مطابق قانون ناروی هر مقیم حق قانونی دریافت قبر رایگان مطابق دین خود (رو به قبله) را دارد." },
+          { t: "۵. کمک‌هزینه NAV و تسلیت", d: "خانواده‌های کم‌درآمد می‌توانند برای کمک مصارف دفن به NAV درخواست دهند." }
+        ]
+      },
+      ps: {
+        ayah: "﴿ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ﴾",
+        contactHead: "📞 بېړنۍ اړیکه – د مرکز د جنازې کمیټه",
+        phoneLbl: "ټیلیفون:", emailLbl: "برېښنالیک:",
+        cemHead: "🪦 په هارسټاد کې د مسلمانانو هدیره",
+        stepsHead: "په ناروې / هارسټاد کې د وفات پر مهال ګام په ګام لارښود",
+        btnContact: "✉️ له مرکز سره اړیکه", btnGreetings: "🕊️ د تسلیت پیغامونه",
+        steps: [
+          { t: "۱. طبي تایید (ډاکټر / 113 / 116 117)", d: "د مړینې تصدیق (Dødsmelding) لپاره له ډاکټر یا 116 117 سره اړیکه ونیسئ او روغتون (UNN Harstad) د اسلامي تدفین څخه خبر کړئ." },
+          { t: "۲. د نور کلتوري مرکز د جنازې کمیټې سره اړیکه", d: "د امام، غسل او کفن رضاکارانو او په جومات کې د جنازې لمانځه د وخت اعلان لپاره سمدستي اړیکه ونیسئ." },
+          { t: "۳. د جنازې اداره (Begravelsesbyrå)", d: "دا اداره له ښاروالۍ سره رسمي اسناد او انتقال تنظیموي او غسل او کفن په اسلامي طریقه ترسره کېږي." },
+          { t: "۴. د مسلمانانو په هدیره کې خښول", d: "د ناروې قانون له مخې هر اوسېدونکی د خپل دین مطابق د وړیا قبر قانوني حق لري." },
+          { t: "۵. د NAV مالي مرسته او تسلیت", d: "کم عاید لرونکې کورنۍ کولی شي د تدفین لګښت لپاره له NAV څخه د مرستې غوښتنه وکړي." }
+        ]
+      },
       so: {
         ayah: "﴿ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ﴾",
         contactHead: "📞 Xiriirka Degdegga ah – Guddiga Janaasada",
@@ -7475,7 +8112,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.67" style="width:48px;height:48px;border-radius:8px;" />
+          <img src="images/logo-main.png?v=10.68" style="width:48px;height:48px;border-radius:8px;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah)}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -7558,6 +8195,34 @@
         fitrIntro: "صدقہ فطر گھر کے ہر فرد (بڑے اور بچے) پر واجب ہے اور نمازِ عید الفطر سے قبل ادا کرنا لازم ہے۔",
         fitrCountLbl: "خاندان کے افراد کی تعداد", fitrRateLbl: "فی فرد رقم (NOK)", fitrTotalLbl: "کل واجب الادا فطرانہ",
         noteFx: "نوٹ: آپ سونے/چاندی یا فطرانہ کی شرح بازار کے مطابق خود بھی تبدیل کر سکتے ہیں۔"
+      },
+      fa: {
+        tabMal: "⚖️ زکات مال (2.5%)", tabFitr: "🌾 زکات فطر (سرسایه)",
+        nisabBasis: "معیار نصاب:", optGold: "طلا (۸۵ گرام)", optSilver: "نقره (۵۹۵ گرام)",
+        rateLbl: "قیمت فی گرام (NOK):", nisabValLbl: "نصاب فعلی:",
+        cashLbl: "پول نقد و پس‌انداز بانکی (NOK)", goldValLbl: "ارزش طلا و نقره (NOK)",
+        sharesLbl: "سهام و سرمایه‌گذاری (NOK)", bizLbl: "اموال تجاری و طلب‌ها (NOK)",
+        debtLbl: "کسر بدهی‌های واجب‌الادا (NOK)",
+        netLbl: "خالص مال مشمول زکات", dueLbl: "زکات واجب (2.5%)",
+        statusDue: "✅ به حد نصاب رسیده — زکات واجب است (با گذشت یک سال قمری)", statusBelow: "ℹ️ کمتر از نصاب — زکات واجب نیست",
+        payDonateBtn: "💛 پرداخت از طریق Vipps / بخش کمک‌ها", resetBtn: "↺ پاک کردن",
+        fitrIntro: "زکات فطر بر هر فرد خانواده (بزرگ و کوچک) واجب است و باید پیش از نماز عید فطر پرداخت شود.",
+        fitrCountLbl: "تعداد اعضای خانواده", fitrRateLbl: "مبلغ برای هر نفر (NOK)", fitrTotalLbl: "مجموع زکات فطر",
+        noteFx: "نکته: قیمت روز طلا/نقره یا زکات فطر را می‌توانید مطابق بازار دستی تغییر دهید."
+      },
+      ps: {
+        tabMal: "⚖️ د مال زکات (2.5%)", tabFitr: "🌾 صدقة الفطر (سرسایه)",
+        nisabBasis: "د نصاب معیار:", optGold: "سره زر (۸۵ ګرامه)", optSilver: "سپین زر (۵۹۵ ګرامه)",
+        rateLbl: "د یو ګرام بیه (NOK):", nisabValLbl: "اوسنی نصاب:",
+        cashLbl: "نغدې پیسې او بانکي سپما (NOK)", goldValLbl: "د سرو او سپینو زرو ارزښت (NOK)",
+        sharesLbl: "اسهام او پانګونه (NOK)", bizLbl: "تجارتي مال او راتلونکې پیسې (NOK)",
+        debtLbl: "واجب الادا پورونه منفي کړئ (NOK)",
+        netLbl: "خالص زکاتي شتمني", dueLbl: "واجب زکات (2.5%)",
+        statusDue: "✅ نصاب بشپړ دی — زکات واجب دی (که یو قمري کال تېر شوی وي)", statusBelow: "ℹ️ له نصاب کم دی — زکات نشته",
+        payDonateBtn: "💛 د Vipps / مرستو له لارې ورکړه", resetBtn: "↺ بیا تنظیم",
+        fitrIntro: "سرسایه (صدقة الفطر) د کورنۍ پر هر غړي (لوی او کوچني) واجب ده او د کوچني اختر له لمانځه مخکې ورکول کېږي.",
+        fitrCountLbl: "د کورنۍ د غړو شمېر", fitrRateLbl: "د هر کس اندازه (NOK)", fitrTotalLbl: "ټوله واجب سرسایه",
+        noteFx: "یادونه: تاسو کولی شئ د سرو زرو یا سرسایې بیه د بازار مطابق پخپله بدله کړئ."
       },
       so: {
         tabMal: "⚖️ Zakaatul Maal (2.5%)", tabFitr: "🌾 Zakaatul Fidriga",
@@ -7801,10 +8466,12 @@
   function detectContactTextLang(text, uiLang) {
     const s = String(text || "");
     if (/[؀-ۿ]/.test(s)) {
-      if (uiLang === "ur" || /[ٹڈڑںےھپچژگ]/.test(s)) return "ur";
+      if (uiLang === "ps" || /[ټډړڼځڅښږېۍ]/.test(s)) return "ps";
+      if (uiLang === "ur" || /[ٹڈڑںےھ]/.test(s)) return "ur";
+      if (uiLang === "fa" || /[پچژگ]/.test(s)) return "fa";
       return "ar";
     }
-    if (uiLang && uiLang !== "ar" && uiLang !== "ur") return uiLang;
+    if (uiLang && !isRtlLangCode(uiLang)) return uiLang;
     if (/[æøåÆØÅ]|(og|er|til|med|for|som|hei|takk|forslag|hjelp)/i.test(s)) return "nb";
     if (/[ğışçĞİŞÇ]/.test(s)) return "tr";
     return "en";
@@ -8103,6 +8770,86 @@
         errEmail: "براہِ کرم درست ای میل پتہ درج کریں۔",
         sentOk: "آپ کا پیغام نارویجن اور عربی دونوں میں تیار ہو گیا ہے:",
         sentDirectOk: "آپ کا پیغام نارویجن اور عربی میں کامیابی سے بھیج دیا گیا:"
+      },
+      fa: {
+        tabMsg: "✉️ تماس با ما",
+        tabHelp: "🤝 درخواست کمک",
+        tabSug: "💡 ارسال پیشنهاد",
+        allReqNote: "تمام خانه‌های علامت‌دار (*) الزامی است. هر پیام به‌طور خودکار به هر دو زبان نارویژی و عربی ترجمه و به ایمیل بخش مربوطه ارسال می‌شود.",
+        fullName: "نام و تخلص کامل *",
+        fullNamePh: "نام کامل خود را بنویسید",
+        phone: "شماره تیلفون *",
+        phonePh: "+47 XXX XX XXX",
+        email: "ایمیل *",
+        emailPh: "example@email.com",
+        subject: "موضوع *",
+        choosePh: "-- از فهرست انتخاب کنید --",
+        subOpts: ["پرسش عمومی", "مکتب قرآن و ثبت‌نام", "عضویت", "بازدید از مسجد", "کار داوطلبانه", "سایر"],
+        msgLbl: "پیام *",
+        msgPh: "پیام خود را اینجا بنویسید...",
+        sendMsgBtn: "ارسال پیام به مرکز",
+        helpNote: "تمام درخواست‌های کمک به‌صورت کاملاً محرمانه توسط کمیته اجتماعی بررسی می‌شود.",
+        helpType: "نوع کمک مورد نیاز *",
+        helpOpts: ["کمک اجتماعی یا مالی (زکات)", "مشاوره دینی یا خانوادگی", "کمک عملی / تازه‌وارد در هارستاد", "خدمات جنازه", "سایر"],
+        helpDesc: "توضیح نیاز شما *",
+        helpPh: "به‌طور خلاصه توضیح دهید چگونه می‌توانیم کمک کنیم...",
+        sendHelpBtn: "ارسال درخواست کمک (محرمانه)",
+        sugNote: "اعضای مرکز فرهنگی نور می‌توانند پیشنهادهای خود را برای بهبود خدمات و فعالیت‌ها ارسال کنند. تمام خانه‌ها الزامی است.",
+        sugArea: "بخش پیشنهاد *",
+        sugOpts: ["مسجد و امکانات", "مکتب قرآن و جوانان", "فعالیت‌های فرهنگی و اجتماعی", "برنامه‌های زنان و خانواده", "وب‌سایت و خدمات دیجیتال", "بهبود عمومی / سایر"],
+        sugTitle: "عنوان کوتاه پیشنهاد *",
+        sugTitlePh: "مثال: برنامه خانوادگی آخر هفته...",
+        sugDesc: "توضیح کامل پیشنهاد *",
+        sugDescPh: "پیشنهاد خود و فایده آن برای جامعه را بنویسید...",
+        sendSugBtn: "ارسال پیشنهاد به هیئت مدیره",
+        translatingSend: "⏳ در حال ترجمه پیام به نارویژی و عربی و آماده‌سازی ایمیل...",
+        openMailBtn: "باز کردن برنامه ایمیل",
+        errAllRequired: "تمام خانه‌ها الزامی هستند. لطفاً همه را تکمیل کنید.",
+        errFullName: "لطفاً نام و تخلص کامل خود را بنویسید.",
+        errPhone: "لطفاً شماره تیلفون معتبر وارد کنید (حداقل ۸ رقم).",
+        errEmail: "لطفاً آدرس ایمیل معتبر وارد کنید.",
+        sentOk: "درخواست شما به دو زبان نارویژی و عربی آماده ارسال است به:",
+        sentDirectOk: "درخواست شما به دو زبان نارویژی و عربی با موفقیت ارسال شد به:"
+      },
+      ps: {
+        tabMsg: "✉️ له موږ سره اړیکه",
+        tabHelp: "🤝 د مرستې غوښتنه",
+        tabSug: "💡 خپل وړاندیز ولېږئ",
+        allReqNote: "د (*) نښې لرونکې ټولې برخې اړینې دي. هر پیغام په اتومات ډول نارویژي او عربي دواړو ژبو ته ژباړل کېږي او اړوند برېښنالیک ته لېږل کېږي.",
+        fullName: "بشپړ نوم او تخلص *",
+        fullNamePh: "خپل بشپړ نوم ولیکئ",
+        phone: "ټیلیفون شمېره *",
+        phonePh: "+47 XXX XX XXX",
+        email: "برېښنالیک *",
+        emailPh: "example@email.com",
+        subject: "موضوع *",
+        choosePh: "-- له لیست څخه وټاکئ --",
+        subOpts: ["عمومي پوښتنه", "د قرآن مدرسه او نوم‌لیکنه", "غړیتوب", "د جومات لیدنه", "رضاکارانه کار", "نور"],
+        msgLbl: "پیغام *",
+        msgPh: "خپل پیغام دلته ولیکئ...",
+        sendMsgBtn: "مرکز ته پیغام ولېږئ",
+        helpNote: "د مرستې ټولې غوښتنې په بشپړه توګه پټې او محرمې ساتل کېږي.",
+        helpType: "د مرستې ډول *",
+        helpOpts: ["ټولنیزه یا مالي مرسته (زکات)", "دیني یا کورنۍ مشوره", "عملي مرسته / هارسټاد کې نوي راغلي", "د جنازې مرسته", "نور"],
+        helpDesc: "د اړتیا تشریح *",
+        helpPh: "په لنډ ډول ولیکئ چې څنګه مرسته کولی شو...",
+        sendHelpBtn: "د مرستې غوښتنه ولېږئ (محرم)",
+        sugNote: "د هارسټاد نور کلتوري مرکز غړي کولی شي د مرکز د پرمختګ لپاره خپل وړاندیزونه ولېږي. ټولې برخې اړینې دي.",
+        sugArea: "د وړاندیز برخه *",
+        sugOpts: ["جومات او اسانتیاوې", "د قرآن مدرسه او ځوانان", "کلتوري او ټولنیز فعالیتونه", "د ښځو او کورنیو پروګرامونه", "ویب‌سایټ او ډیجیټل خدمات", "عمومي پرمختګ / نور"],
+        sugTitle: "د وړاندیز لنډ سرلیک *",
+        sugTitlePh: "بېلګه: د کورنیو تفریحي پروګرام...",
+        sugDesc: "د وړاندیز بشپړه تشریح *",
+        sugDescPh: "خپل نظر او ټولنې ته یې ګټه ولیکئ...",
+        sendSugBtn: "اداري پلاوي ته وړاندیز ولېږئ",
+        translatingSend: "⏳ پیغام نارویژي او عربي ته ژباړل کېږي...",
+        openMailBtn: "د برېښنالیک اپلیکیشن پرانیزئ",
+        errAllRequired: "ټولې برخې اړینې دي. مهرباني وکړئ ټولې ډکې کړئ.",
+        errFullName: "مهرباني وکړئ خپل بشپړ نوم او تخلص ولیکئ.",
+        errPhone: "مهرباني وکړئ سمه ټیلیفون شمېره ولیکئ (لږ تر لږه ۸ عددونه).",
+        errEmail: "مهرباني وکړئ سم برېښنالیک ولیکئ.",
+        sentOk: "ستاسو غوښتنه په نارویژي او عربي دواړو کې چمتو شوه:",
+        sentDirectOk: "ستاسو غوښتنه په بریالیتوب سره نارویژي او عربي کې ولېږل شوه:"
       },
       so: {
         tabMsg: "✉️ Nala Soo Xiriir",
@@ -8859,7 +9606,7 @@
     document.addEventListener("keydown", (e) => {
       const qrModal = document.getElementById("modal-quran-reader");
       if (qrModal && qrModal.classList.contains("open") && document.activeElement && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT") {
-        const isRtlBook = (quranViewMode || (currentLang === "ar" ? "book" : "trans")) === "book" || currentLang === "ar" || currentLang === "ur";
+        const isRtlBook = (quranViewMode || (currentLang === "ar" ? "book" : "trans")) === "book" || isRtlLangCode(currentLang);
         if (e.key === "ArrowLeft") { e.preventDefault(); stepQuranPage(isRtlBook ? 1 : -1); return; }
         if (e.key === "ArrowRight") { e.preventDefault(); stepQuranPage(isRtlBook ? -1 : 1); return; }
       }

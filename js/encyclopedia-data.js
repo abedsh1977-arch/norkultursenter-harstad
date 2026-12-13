@@ -1,9 +1,9 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — COMPREHENSIVE 7-LANGUAGE ISLAMIC ENCYCLOPEDIA
+   NOR KULTURSENTER HARSTAD — COMPREHENSIVE 9-LANGUAGE ISLAMIC ENCYCLOPEDIA
    - Full 5 Pillars of Islam, 6 Articles of Faith, Purity & Worship, Family/Ethics
    - Dedicated Special Section: Muslim in Northern Norway (Harstad / Arctic)
    - Interactive Norwegian Supermarket E-Numbers & Halal Ingredients Lookup
-   - Native 7-Language Content: nb, en, ar, ur, so, tr, ku
+   - Native 9-Language Content: nb, en, ar, ur, fa (Dari), ps (Pashto), so, tr, ku
    ========================================================================== */
 (function () {
   window.NKS_ENCYCLOPEDIA_UI = {
@@ -258,8 +258,81 @@
     "btnPrint": "Çap bike",
     "empty": "Tu encam nehat dîtin. Peyveke din biceribîne an ji Qaf AI bipirse.",
     "disclaimer": "⚖️ Têbînî: Ev ansîklopedî rêberiyeke giştî ya perwerdeyî ye. Ji bo pirsên taybet bi îmamê navendê an zanyaran re bişêwire."
+  },
+  "fa": {
+    "iconLabel": "دانشنامه اسلامی",
+    "modalTitle": "📚 دانشنامه اسلامی و مسلمان در شمال ناروی",
+    "subtitle": "راهنمای جامع درباره ارکان پنج‌گانه اسلام، ارکان شش‌گانه ایمان، عبادات، اخلاق — و بخش ویژه برای مسلمانان در شمال ناروی (هارستاد).",
+    "modeAll": "📚 تمام دانشنامه",
+    "modeNorth": "❄️ مسلمان در شمال ناروی (هارستاد)",
+    "searchPh": "جستجو در موضوعات، سوالات یا کدهای E (مثل BSU، E471، آفتاب نیمه‌شب، نماز)...",
+    "cats": {
+      "all": "همه موضوعات",
+      "north_norway": "❄️ مسلمان در شمال ناروی",
+      "islam_pillars": "🕌 ارکان ۵ گانه اسلام",
+      "iman_pillars": "✨ ارکان ۶ گانه ایمان",
+      "worship": "💧 طهارت و عبادات",
+      "family_ethics": "🤝 خانواده و اخلاق"
+    },
+    "qafTitle": "🤖 دستیار هوش مصنوعی قاف (Qaf AI) — پژوهش اسلامی",
+    "qafDesc": "سوال خود را اینجا بنویسید تا مستقیماً در پلتفرم Qaf AI با منابع معتبر جستجو شود.",
+    "qafPh": "سوال اسلامی خود را بنویسید...",
+    "qafCtx": "افزودن زمینه «اقامت در شمال ناروی – هارستاد» به سوال",
+    "qafBtn": "از Qaf AI بپرسید ↗",
+    "qafCopied": "✅ سوال شما کاپی شد — در صفحه Qaf AI که اکنون باز می‌شود پیست نمایید.",
+    "qafApiLoading": "⏳ در حال دریافت پاسخ از Qaf AI...",
+    "qafApiErr": "در حال حاضر اتصال مستقیم ممکن نشد؛ صفحه Qaf AI باز می‌شود.",
+    "enumTitle": "🔍 جدول کدهای E و مواد غذایی در فروشگاه‌های ناروی (حلال / بررسی / پرهیز)",
+    "enumSearchPh": "کد E یا نام ماده را جستجو کنید (مثل E120، E471، Løpe)...",
+    "enumColCode": "کد / ماده",
+    "enumColStatus": "وضعیت",
+    "enumColInfo": "توضیح و حکم در بازار ناروی",
+    "stHalal": "✅ حلال",
+    "stCheck": "⚠️ نیاز به بررسی",
+    "stAvoid": "⛔ پرهیز شود",
+    "btnShare": "واتساپ",
+    "btnPrint": "چاپ",
+    "empty": "موردی مطابق جستجوی شما یافت نشد.",
+    "disclaimer": "ℹ️ یادآوری علمی: این دانشنامه مرجع آموزشی عام بر اساس منابع معتبر اهل سنت است؛ برای مسائل خاص فقهی و شخصی با امام یا علمای معتبر مشورت نمایید."
+  },
+  "ps": {
+    "iconLabel": "اسلامي پوهنغونډ",
+    "modalTitle": "📚 اسلامي پوهنغونډ او په شمالي ناروې کې مسلمان",
+    "subtitle": "د اسلام د پنځو بناوو، د ایمان د شپږو ارکانو، عباداتو او اخلاقو هر اړخیز لارښود — او د شمالي ناروې (هارسټاد) مسلمانانو لپاره ځانګړې برخه.",
+    "modeAll": "📚 ټول پوهنغونډ",
+    "modeNorth": "❄️ په شمالي ناروې کې مسلمان (هارسټاد)",
+    "searchPh": "په موضوعاتو، پوښتنو یا E-کوډونو کې لټون وکړئ (لکه BSU، E471، د نیمې شپې لمر، لمونځ)...",
+    "cats": {
+      "all": "ټولې موضوعګانې",
+      "north_norway": "❄️ په شمالي ناروې کې مسلمان",
+      "islam_pillars": "🕌 د اسلام ۵ بناوې",
+      "iman_pillars": "✨ د ایمان ۶ ارکان",
+      "worship": "💧 طهارت او عبادات",
+      "family_ethics": "🤝 کورنۍ او اخلاق"
+    },
+    "qafTitle": "🤖 د قاف مصنوعي ځیرکتیا (Qaf AI) — اسلامي څېړنه",
+    "qafDesc": "خپله پوښتنه دلته ولیکئ تر څو په Qaf AI کې له معتبرو اسلامي سرچینو سره وپلټل شي.",
+    "qafPh": "خپله اسلامي پوښتنه ولیکئ...",
+    "qafCtx": "په پوښتنه کې د «شمالي ناروې – هارسټاد» یادونه ورزیاته کړئ",
+    "qafBtn": "له Qaf AI وپوښتئ ↗",
+    "qafCopied": "✅ ستاسو پوښتنه کاپي شوه — د Qaf AI په پرانیستل شوې پاڼه کې یې پیسټ کړئ.",
+    "qafApiLoading": "⏳ له Qaf AI څخه د ځواب ترلاسه کول...",
+    "qafApiErr": "اوس مهال مستقیمه اړیکه ممکنه نه ده؛ د Qaf AI پاڼه به پرانیستل شي.",
+    "enumTitle": "🔍 د ناروې په پلورنځیو کې د E-کوډونو او خوراکي توکو لارښود (حلال / پلټنه / ډډه)",
+    "enumSearchPh": "E-کوډ یا ماده ولټوئ (لکه E120، E471، Løpe)...",
+    "enumColCode": "کوډ / ماده",
+    "enumColStatus": "حالت",
+    "enumColInfo": "په ناروې کې حکم او تشریح",
+    "stHalal": "✅ حلال",
+    "stCheck": "⚠️ کتنه اړینه ده",
+    "stAvoid": "⛔ ډډه ترې وکړئ",
+    "btnShare": "واټساپ",
+    "btnPrint": "چاپ",
+    "empty": "ستاسو د لټون سره سم کوم مطلب ونه موندل شو.",
+    "disclaimer": "ℹ️ علمي یادونه: دا پوهنغونډ یو عمومي ښوونیز لارښود دی؛ د ځانګړو شخصي او فقهي مسایلو لپاره له معتمد امام یا عالمانو سره مشوره وکړئ."
   }
 };
+
   window.NKS_ENCYCLOPEDIA_ENTRIES = [
   {
     "id": "enc_isl_1",
@@ -272,7 +345,9 @@
       "ur": "پہلا رکن: کلمہ شہادت",
       "so": "Tiirka 1aad: Shahaadada",
       "tr": "1. Şart: Kelime-i Şehadet",
-      "ku": "Stûna 1em: Şehadet"
+      "ku": "Stûna 1em: Şehadet",
+      "fa": "رکن اول: شهادتین (لا إله إلا الله محمد رسول الله)",
+      "ps": "لومړۍ بنا: کلمه طیبه (لا إله إلا الله محمد رسول الله)"
     },
     "body": {
       "ar": "الشهادتان هما مفتاح الدخول في الإسلام وأساس جميع الأعمال:\n• شهادة أن لا إله إلا الله: تعني الإقرار القلبي واللفظي بأن الله وحده المستحق للعبادة دون سواه، وإفراده بالدعاء والتوكل والرجاء.\n• شهادة أن محمداً رسول الله: تعني الإيمان بأنه خاتم الأنبياء والمرسلين، وطاعته فيما أمر، وتصديقه فيما أخبر، وعبادة الله على سنته وهديه ﷺ.\n• من شروط الشهادة: العلم بمعناها، واليقين، والإخلاص، والصدق، والمحبة، والانقياد والقبول.",
@@ -281,7 +356,9 @@
       "ur": "کلمہ شہادت اسلام کی کنجی اور تمام اعمال کی بنیاد ہے:\n• «لا إله إلا الله»: دل اور زبان سے اقرار کرنا کہ اللہ کے سوا کوئی عبادت کے لائق نہیں۔\n• «محمد رسول الله»: حضرت محمد ﷺ کو آخری نبی ماننا اور آپ کی سنت و ہدایت کی پیروی کرنا۔\n• شہادت کی شرائط میں علم، یقین، اخلاص، سچائی اور محبت شامل ہیں۔",
       "so": "Shahaadadu waa furaha Islaamka iyo aasaaska cibaadada oo dhan:\n• «Laa ilaaha illallaah»: qirashada in Alle keliya xaq u leeyahay in la caabudo.\n• «Muxammadur Rasuulullaah»: rumaynta inuu yahay nebiga ugu dambeeyay iyo raacidda sunnadiisa.\n• Shuruudaha: aqoon, yaqiin, ikhlaas, run iyo jacayl.",
       "tr": "Kelime-i Şehadet, İslam'a girişin anahtarı ve tüm ibadetlerin temelidir:\n• «Allah'tan başka ilah yoktur»: Yalnızca Allah'a kulluk etmeyi, dua ve tevekkülü sadece O'na yöneltmeyi kalp ve dille ikrar etmek.\n• «Muhammed O'nun kulu ve elçisidir»: Hz. Muhammed'in (s.a.v.) son peygamber olduğuna inanmak ve sünnetine uymak.\n• Şartları: İlim, yakîn, ihlas, doğruluk, sevgi ve teslimiyettir.",
-      "ku": "Şehadet mifteya Îslamê û bingeha hemû îbadetan e:\n• «Ji Xwedê pê ve tu îlah tune ye»: Pejirandina bi dil û ziman ku tenê Xwedê hêjayî perestinê ye.\n• «Muhemmed qasidê Xwedê ye»: Bawerî bi pêxembertiya wî ya dawî û şopandina sunneta wî.\n• Şertên wê: Zanîn, baweriya teqez, îxlas, rastî û hezkirin in."
+      "ku": "Şehadet mifteya Îslamê û bingeha hemû îbadetan e:\n• «Ji Xwedê pê ve tu îlah tune ye»: Pejirandina bi dil û ziman ku tenê Xwedê hêjayî perestinê ye.\n• «Muhemmed qasidê Xwedê ye»: Bawerî bi pêxembertiya wî ya dawî û şopandina sunneta wî.\n• Şertên wê: Zanîn, baweriya teqez, îxlas, rastî û hezkirin in.",
+      "fa": "شهادتین اساس اسلام و دروازه ورود به دین است: گواهی دادن به این‌که هیچ معبود برحقی جز الله یکتا نیست و حضرت محمد (ص) بنده و فرستاده اوست.\n• معنای «لا إله إلا الله»: اخلاص تمام عبادات (نماز، دعا، نذر، توکل و ذبح) تنها برای الله متعال.\n• معنای «محمد رسول الله»: اطاعت از اوامر پیامبر (ص)، تصدیق اخبار او، دوری از نواهی او و عبادت خداوند مطابق سنت نبوی.",
+      "ps": "شهادتین د اسلام بنسټ او دین ته د ننوتلو دروازه ده: دا ګواهي ورکول چې له یوه الله پرته بل هیڅ برحقه معبود نشته او حضرت محمد (ص) د الله بنده او استازی دی.\n• د «لا إله إلا الله» معنی: ټول عبادتونه (لمونځ، دعا، توکل او نذر) یوازې د الله تعالی لپاره خاص کول.\n• د «محمد رسول الله» معنی: د پیغمبر (ص) اطاعت کول، د هغه د ویناوو تصدیق او د سنتو مطابق عبادت کول."
     }
   },
   {
@@ -295,7 +372,9 @@
       "ur": "دوسرا رکن: نماز (شرائط، ارکان اور اہمیت)",
       "so": "Tiirka 2aad: Oogidda Salaadda",
       "tr": "2. Şart: Namaz Kılmak (Şartları ve Rükünleri)",
-      "ku": "Stûna 2em: Nimêj (Şert û Stûnên Wê)"
+      "ku": "Stûna 2em: Nimêj (Şert û Stûnên Wê)",
+      "fa": "رکن دوم: اقامه نماز (شرایط، ارکان و خشوع)",
+      "ps": "دویمه بنا: لمونځ درول (شرطونه، ارکان او خشوع)"
     },
     "body": {
       "ar": "الصلاة عمود الدين وأول ما يُحاسب عليه العبد يوم القيامة، وهي خمس صلوات مفروضة في اليوم والليلة (الفجر، الظهر، العصر، المغرب، العشاء).\n• شروط صحة الصلاة: دخول الوقت، الطهارة من الحدث والنجاسة، ستر العورة، استقبال القبلة، والنية.\n• أركان الصلاة: القيام مع القدرة، تكبيرة الإحرام، قراءة الفاتحة، الركوع والرفع منه، السجود على الأعضاء السبعة، الجلوس بين السجدتين، التشهد الأخير، الطمأنينة، والترتيب والتسليم.\n• صلاة الجمعة واجبة على كل مسلم بالغ عاقل مقيم، وتُقام في مركز نور الثقافي بهارستاد الساعة 12:30.",
@@ -304,7 +383,9 @@
       "ur": "نماز دین کا ستون ہے اور دن رات میں پانچ نمازیں فرض ہیں: فجر، ظہر، عصر، مغرب اور عشاء۔\n• شرائط: وقت کا داخل ہونا، طہارت (وضو)، ستر پوشی، استقبالِ قبلہ (ہارسٹاڈ میں 146° جنوب مشرق) اور نیت۔\n• ارکان: قیام، تکبیر تحریمہ، سورۃ الفاتحہ، رکوع، سجود، اطمینان، قعدہ اخیرہ اور سلام۔\n• نمازِ جمعہ ہر جمعہ 12:30 بجے نور کلچرل سینٹر ہارسٹاڈ میں ادا کی جاتی ہے۔",
       "so": "Salaaddu waa tiirka diinta, waxayna ka kooban tahay shanta salaadood ee maalinlaha ah (Fajr, Dhuhr, Asr, Maghrib, Isha).\n• Shuruudaha: gelitaanka waqtiga, weesada, asturidda cawrada, u jeedsashada Qiblada (146° Harstad) iyo niyadda.\n• Tiirarka: istaagga, takbiirta, akhrinta Faatixada, rukuucda, sujuudda, deggenaanshaha iyo salaamidda.",
       "tr": "Namaz dinin direğidir; günde beş vakit (Sabah, Öğle, İkindi, Akşam, Yatsı) farzdır.\n• Şartları: Vaktin girmesi, abdest ve temizlik, setr-i avret, kıbleye yönelme (Harstad'da 146° GD) ve niyet.\n• Rükünleri: İftitah tekbiri, kıyam, kıraat (Fatiha), rükû, secde, tadil-i erkân, son oturuş ve selam.\n• Cuma namazı her Cuma 12:30'da Nor Kultursenter Harstad'da kılınmaktadır.",
-      "ku": "Nimêj stûna olê ye û rojê pênc caran ferz e (Sibê, Nîvro, Esir, Mexrib û Îşa).\n• Şertên wê: Hatina demê, destnimêj û paqijî, nixumandina ewretê, rûkirina Qibleyê (146° li Harstadê) û niyet.\n• Stûnên wê: Rawestan, tekbîra destpêkê, xwendina Fatîheyê, rukû, secde, aramî û silavdayîn in."
+      "ku": "Nimêj stûna olê ye û rojê pênc caran ferz e (Sibê, Nîvro, Esir, Mexrib û Îşa).\n• Şertên wê: Hatina demê, destnimêj û paqijî, nixumandina ewretê, rûkirina Qibleyê (146° li Harstadê) û niyet.\n• Stûnên wê: Rawestan, tekbîra destpêkê, xwendina Fatîheyê, rukû, secde, aramî û silavdayîn in.",
+      "fa": "نماز ستون دین و نخستین عملی است که روز قیامت از بنده پرسیده می‌شود؛ خداوند پنج نماز شبانه‌روزی (فجر، ظهر، عصر، مغرب و عشاء) را بر هر مسلمان بالغ و عاقل فرض کرده است.\n• شروط صحت نماز: طهارت (وضو/غسل)، پاکی بدن و لباس و مکان، ستر عورت، دخول وقت، رو به قبله (در هارستاد ۱۴۶ درجه جنوب‌شرق) و نیت.\n• ارکان اصلی: تکبیرةالاحرام، قیام با قرائت فاتحه، رکوع، اعتدال، دو سجده، تشهد آخر و سلام همراه با آرامش و خشوع.",
+      "ps": "لمونځ د دین ستن ده او د قیامت په ورځ به لومړی د لمانځه پوښتنه کېږي؛ الله تعالی په هر بالغ او عاقل مسلمان باندې په شپه او ورځ کې پنځه وخته لمونځونه (سحر، ماسپښین، مازدیګر، ماښام او ماخستن) فرض کړي دي.\n• د لمانځه شرطونه: طهارت (اودس/غسل)، د بدن، جامو او ځای پاکوالی، د عورت پټول، د وخت داخلېدل، قبلې ته مخ کول (په هارسټاد کې ۱۴۶ درجې سویل ختیځ) او نیت.\n• مهم ارکان: تکبیر تحریمه، قیام او قرائت، رکوع، قومه، دوه سجدې، وروستۍ ناسته او سلام په خشوع او اطمینان سره."
     }
   },
   {
@@ -318,7 +399,9 @@
       "ur": "تیسرا رکن: زکوٰۃ (شرائط، نصاب اور مصارف)",
       "so": "Tiirka 3aad: Bixinta Zakada",
       "tr": "3. Şart: Zekât Vermek (Şartları ve Verileceği Yerler)",
-      "ku": "Stûna 3em: Dayîna Zekatê"
+      "ku": "Stûna 3em: Dayîna Zekatê",
+      "fa": "رکن سوم: ادای زکات (شروط و مصارف هشت‌گانه)",
+      "ps": "دریمه بنا: زکات ورکول (شرطونه او اته مصارف)"
     },
     "body": {
       "ar": "الزكاة حق مالي واجب في مال مخصوص لطائفة مخصوصة، تطهّر المال والنفس وتحقق التكافل الاجتماعي.\n• شروط وجوب الزكاة: الإسلام، الملك التام، بلوغ النصاب (ما يعادل 85 غرام ذهب عيار 24 أو 595 غرام فضة)، ومرور حول هجري كامل (لغير الزروع والثمار).\n• المقدار الواجب في النقود والذهب وعروض التجارة: ربع العشر (2.5%).\n• مصارف الزكاة الثمانية (سورة التوبة: 60): الفقراء، المساكين، العاملون عليها، المؤلفة قلوبهم، في الرقاب، الغارمون، في سبيل الله، وابن السبيل.\n• يمكنك استخدام «حاسبة الزكاة وزكاة الفطر» المدمجة في الموقع لحساب مقدار زكاتك بالكرونة النرويجية (NOK).",
@@ -327,7 +410,9 @@
       "ur": "زکوٰۃ مال کی پاکیزگی اور معاشرے کی کفالت کے لیے ایک فرض مالی عبادت ہے۔\n• شرائط: صاحبِ نصاب ہونا (85 گرام سونا یا 595 گرام چاندی کی مالیت) اور ایک قمری سال گزرنا۔\n• شرح: نقدی، بینک بیلنس، سونے چاندی اور تجارتی مال پر 2.5 فیصد۔\n• مصارف (سورۃ التوبہ: 60): فقراء، مساکین، عاملین، تالیفِ قلب، غلام آزاد کرانا، مقروض، فی سبیل اللہ اور مسافر۔",
       "so": "Zakadu waa waajib maaliyadeed oo sanadle ah oo nadiifiya hantida isla markaana caawiya masaakiinta.\n• Shuruudaha: gaarista Nisaabka (85g dahab ama 595g qalin) iyo in hal sano oo Hijri ah uu ka soo wareego.\n• Qaddarka: 2.5% lacagta iyo hantida ganacsiga.",
       "tr": "Zekât, malı ve kalbi arındıran, toplumsal dayanışmayı güçlendiren farz bir mali ibadettir.\n• Şartları: Nisap miktarına (85 gr altın veya 595 gr gümüş değeri) ulaşmak ve üzerinden bir kamerî yıl geçmesi.\n• Oran: Nakit, altın/gümüş ve ticaret mallarında %2,5.\n• Zekât verilecek 8 sınıf Tevbe Suresi 60. ayette belirlenmiştir. Sitemizdeki NOK Zekât Hesaplayıcıyı kullanabilirsiniz.",
-      "ku": "Zekat îbadeteke darayî ya ferz e ku mal û dil paqij dike û alîkariya hejaran dike.\n• Şertên wê: Gihîştina Nîsabê (bihayê 85g zêr an 595g zîv) û derbasbûna saleke hicrî.\n• Rêje: Ji sedî 2.5 (2.5%) li ser pere, zêr û malê bazirganiyê. Hûn dikarin hesabkerê me yê NOK bikar bînin."
+      "ku": "Zekat îbadeteke darayî ya ferz e ku mal û dil paqij dike û alîkariya hejaran dike.\n• Şertên wê: Gihîştina Nîsabê (bihayê 85g zêr an 595g zîv) û derbasbûna saleke hicrî.\n• Rêje: Ji sedî 2.5 (2.5%) li ser pere, zêr û malê bazirganiyê. Hûn dikarin hesabkerê me yê NOK bikar bînin.",
+      "fa": "زکات حق مالی واجب برای فقرا و نیازمندان است که موجب پاکی و برکت مال می‌گردد؛ با رسیدن مال به حد نصاب (معادل ۸۵ گرام طلا) و گذشتن یک سال قمری، ۲.۵٪ آن پرداخت می‌شود.\n• مصارف هشت‌گانه (توبه: ۶۰): فقرا، مساکین، عاملین زکات، مؤلفةالقلوب، آزادسازی بردگان، بدهکاران نیازمند، در راه خدا، و در راه‌ماندگان.\n• برای محاسبه دقیق به کرون ناروی، می‌توانید از «ماشین‌حساب زکات و فطر» در همین سایت استفاده کنید.",
+      "ps": "زکات د بېوزلو او اړمنو واجب مالي حق دی چې شتمني پاکوي او برکت پکې اچوي؛ کله چې مال نصاب (د ۸۵ ګرامه سرو زرو ارزښت) ته ورسېږي او یو قمري کال پرې تېر شي، ۲.۵٪ زکات پرې فرضېږي.\n• اته مصارف (سوره توبه ۶۰): فقیران، مسکینان، د زکات راټولوونکي، مؤلفةالقلوب، د غلامانو ازادول، پوروړي، د الله په لاره کې او مسافران.\n• په ناروې کرون کې د دقیق حساب لپاره زموږ د سایټ «د زکات او سرسایې محاسبه کوونکی» وکاروئ."
     }
   },
   {
@@ -341,7 +426,9 @@
       "ur": "چوتھا رکن: رمضان کے روزے (ارکان، مفسدات اور رخصتیں)",
       "so": "Tiirka 4aad: Soonka Bisha Ramadaan",
       "tr": "4. Şart: Ramazan Orucu (Hükümleri ve Mazeretler)",
-      "ku": "Stûna 4em: Rojiya Meha Remezanê"
+      "ku": "Stûna 4em: Rojiya Meha Remezanê",
+      "fa": "رکن چهارم: روزه ماه مبارک رمضان (ارکان، مبطلات و اعذار)",
+      "ps": "څلورمه بنا: د رمضان میاشتې روژه (ارکان، ماتوونکي او عذرونه)"
     },
     "body": {
       "ar": "صيام شهر رمضان فرض على كل مسلم بالغ عاقل قادر مقيم، وهو مدرسة للتقوى والصبر والشعور بالمحتاجين.\n• أركان الصيام: النية قبل الفجر في صوم الفرض، والإمساك عن المفطرات من طلوع الفجر الصادق حتى غروب الشمس.\n• أبرز المفطرات: الأكل والشرب عمداً (أما الناسي فيتم صومه ولا قضاء عليه)، والجماع، والقيء عمداً، والحجامة وما في معنى الأكل والشرب كالإبر المغذية.\n• الأعذار المبيحة للفطر: المرض الذي يشق معه الصوم، السفر، الحمل والرضاعة عند الخوف، وكبر السن أو المرض المزمن (يُطعم عن كل يوم مسكيناً/الفدية)، والحيض والنفاس (يجب القضاء).",
@@ -350,7 +437,9 @@
       "ur": "رمضان کے روزے ہر عاقل، بالغ اور تندرست مسلمان پر فرض ہیں۔\n• ارکان: فجر سے پہلے نیت اور طلوعِ فجر سے غروبِ آفتاب تک کھانے پینے سے رکنا۔\n• بھول کر کھانے پینے سے روزہ نہیں ٹوٹتا۔\n• شرعی عذر: بیماری، سفر، حمل و رضاعت میں مشقت، حیض و نفاس (بعد میں قضا)، اور دائمی بیماری یا بڑھاپا (فدیہ)۔",
       "so": "Soonka Ramadaan wuxuu ku waajibay Muslim kasta oo qaangaar ah oo caafimaad qaba.\n• Tiirarka: niyadda ka hor fajarka iyo ka fogaanshaha cuntada iyo cabitaanka ilaa qorrax dhaca.\n• Qofkii hilmaam ku cuna soonkiisu waa sax.\n• Cudur-daarrada: xanuun, safar, uur/nuujin dhib leh iyo da' weyni (Fidyo).",
       "tr": "Ramazan orucu akıllı, ergen ve gücü yeten her Müslümana farzdır.\n• Esasları: Fecirden önce niyet etmek ve imsaktan akşam ezanına kadar yeme, içme ve cinsel ilişkiden uzak durmak.\n• Unutarak yemek-içmek orucu bozmaz.\n• Mazeretler: Hastalık, yolculuk, hamilelik/emzirme, hayız/nifas (sonradan kaza edilir) ve iyileşme umudu olmayan yaşlılık/kronik hastalık (fidye verilir).",
-      "ku": "Rojiya Remezanê li ser her misilmanê balix û saxlem ferz e.\n• Bingehên wê: Niyet berî sibê û xwegirtina ji xwarin û vexwarinê ji fecrê heta mexribê.\n• Xwarina bi jibîrkirinê rojiyê naşikîne.\n• Sedemên rewa: Nexweşî, rêwîtî, ducanî/şîrdan (qezakirina paşê) û pîrbûn (fidye)."
+      "ku": "Rojiya Remezanê li ser her misilmanê balix û saxlem ferz e.\n• Bingehên wê: Niyet berî sibê û xwegirtina ji xwarin û vexwarinê ji fecrê heta mexribê.\n• Xwarina bi jibîrkirinê rojiyê naşikîne.\n• Sedemên rewa: Nexweşî, rêwîtî, ducanî/şîrdan (qezakirina paşê) û pîrbûn (fidye).",
+      "fa": "روزه رمضان خودداری از خوردن، نوشیدن و سائر مفطرات از طلوع فجر صادق تا غروب آفتاب به نیت تقرب به الله متعال است.\n• اعذار مجاز برای افطار: بیمار، مسافر، زن حامله و شیرده در صورت ضرر (با قضا)، و کهنسال یا بیمار لاعلاج (با پرداخت فدیه).\n• در پایان ماه رمضان، پرداخت زکات فطر پیش از نماز عید بر هر فرد مسلمان واجب است.",
+      "ps": "د رمضان روژه د الله تعالی د رضا لپاره له سحر صادق څخه تر لمر لوېدو پورې له خوراک، څښاک او نورو روژه ماتوونکو شیانو څخه ځان ساتل دي.\n• شرعي عذرونه: ناروغ، مسافر، حامله او شیدې ورکوونکې مور که زیان وي (قضا راوړي)، او ډېر بوډا یا دایمي ناروغ (فدیه ورکوي).\n• د روژې په پای کې د اختر له لمانځه مخکې د صدقة الفطر (سرسایې) ورکول پر هر مسلمان واجب دي."
     }
   },
   {
@@ -364,7 +453,9 @@
       "ur": "پانچواں رکن: حج بیت اللہ",
       "so": "Tiirka 5aad: Xajka Baytka Alle",
       "tr": "5. Şart: Kâbe'yi Haccetmek",
-      "ku": "Stûna 5em: Heca Mala Xwedê"
+      "ku": "Stûna 5em: Heca Mala Xwedê",
+      "fa": "رکن پنجم: حج خانه خدا برای کسی که استطاعت دارد",
+      "ps": "پنځمه بنا: د توان لرونکي لپاره د بیت الله شریف حج"
     },
     "body": {
       "ar": "الحج واجب في العمر مرة واحدة على المسلم البالغ العاقل القادر بدنياً ومالياً مع أمن الطريق.\n• أركان الحج الأربعة: الإحرام، والوقوف بعرفة (أعظم أركانه)، وطواف الإفاضة، والسعي بين الصفا والمروة.\n• واجبات الحج: الإحرام من الميقات، الوقوف بعرفة إلى الغروب، المبيت بمزدلفة، المبيت بمنى ليالي التشريق، رمي الجمرات، الحلق أو التقصير، وطواف الوداع.\n• أما العمرة فهي سنة مؤكدة (أو واجبة عند بعض الفقهاء) وأركانها: الإحرام، والطواف، والسعي، مع الحلق أو التقصير.",
@@ -373,7 +464,9 @@
       "ur": "حج زندگی میں ایک بار ہر صاحبِ استطاعت عاقل و بالغ مسلمان پر فرض ہے۔\n• ارکانِ حج: احرام، وقوفِ عرفہ (سب سے بڑا رکن)، طوافِ افاضہ اور صفا و مروہ کی سعی۔\n• واجبات: میقات سے احرام، مزدلفہ و منیٰ میں قیام، رمی جمرات، حلق یا قصر اور طوافِ وداع۔",
       "so": "Xajku waa waajib hal mar nolosha qofkii awood dhaqaale iyo caafimaad u leh.\n• 4-ta Tiir: Ixraamka, istaagga Carafo, Dawaafka Ifaadada iyo Sacyiga Safa iyo Marwa.",
       "tr": "Hac, gücü yeten her Müslümana ömründe bir kez farzdır.\n• Farzları: İhram, Arafat vakfesi ve ziyaret tavafı (Şafiî'ye göre Safa-Merve sa'yi dâhil).\n• Vacipleri: Mîkattan ihrama girmek, Müzdelife ve Mina'da kalmak, şeytan taşlamak, tıraş olmak ve veda tavafı.",
-      "ku": "Hec di jiyanê de carekê li ser her misilmanê ku şiyana wî ya laşî û darayî heye ferz e.\n• 4 Stûnên Hecê: Îhram, rawestana li Erefeyê, tewafa îfadeyê û seya di navbera Sefa û Merweyê de."
+      "ku": "Hec di jiyanê de carekê li ser her misilmanê ku şiyana wî ya laşî û darayî heye ferz e.\n• 4 Stûnên Hecê: Îhram, rawestana li Erefeyê, tewafa îfadeyê û seya di navbera Sefa û Merweyê de.",
+      "fa": "حج زیارت بیت‌الله الحرام در مکه مکرمه در ماه ذی‌الحجه برای ادای مناسک (احرام، وقوف در عرفات، طواف افاضه و سعی صفا و مروه) است و در طول عمر یک بار بر مسلمان مستطیع از نظر مالی و جسمی واجب است.\n• حج مبرور موجب آمرزش گناهان و تجدید پیوند برادری میان مسلمانان سراسر جهان می‌شود.",
+      "ps": "حج د ذوالحجې په میاشت کې د مناسکو (احرام، په عرفات کې درېدل، طواف افاضه او د صفا او مروه ترمنځ سعی) د ادا کولو لپاره د مکې مکرمې زیارت دی، چې په عمر کې یو ځل پر مالي او بدني توان لرونکي مسلمان فرض دی.\n• قبول شوی حج د ګناهونو د بښنې او د نړۍ د مسلمانانو د یووالي لامل ګرځي."
     }
   },
   {
@@ -387,7 +480,9 @@
       "ur": "ایمان باللہ اور توحید کی اقسام",
       "so": "Rumaynta Alle (Tawxiidka)",
       "tr": "Allah'a İman ve Tevhid",
-      "ku": "Baweriya bi Xwedê (Tewhîd)"
+      "ku": "Baweriya bi Xwedê (Tewhîd)",
+      "fa": "ایمان به الله متعال و اقسام توحید",
+      "ps": "پر الله تعالی ایمان او د توحید ډولونه"
     },
     "body": {
       "ar": "الإيمان بالله هو أصل الإيمان وأساسه، ويتضمن أربعة أمور:\n1. الإيمان بوجود الله تعالى الذي دلّت عليه الفطرة والعقل والشرع والكون.\n2. توحيد الربوبية: الإيمان بأنه وحده الخالق الرازق المدبر لكل شيء.\n3. توحيد الألوهية: إفراده وحده بالعبادة من صلاة ودعاء وذبح وتوكل.\n4. توحيد الأسماء والصفات: إثبات ما أثبته الله لنفسه أو رسوله ﷺ من الأسماء الحسنى والصفات العليا من غير تحريف ولا تعطيل ولا تكييف ولا تمثيل: ﴿لَيْسَ كَمِثْلِهِ شَيْءٌ وَهُوَ السَّمِيعُ الْبَصِيرُ﴾.",
@@ -396,7 +491,9 @@
       "ur": "اللہ پر ایمان لانا دین کی اصل ہے، جس میں شامل ہیں:\n1. اللہ کے وجود پر ایمان۔\n2. توحیدِ ربوبیت: صرف اللہ ہی خالق، رازق اور مالک ہے۔\n3. توحیدِ الوہیت: صرف اللہ ہی عبادت اور دعا کے لائق ہے۔\n4. اسماء و صفات: قرآن و سنت میں بیان کردہ اللہ کے تمام صفاتی ناموں پر ایمان۔",
       "so": "Rumaynta Alle waa aasaaska iimaanka, waxayna ka kooban tahay: jiritaanka Alle, Tawxiidka Rubuubiyada (Abuuraha keliya), Tawxiidka Uluuhiyada (cibaadada oo loo gaar yeelo) iyo Magacyada iyo Sifooyinka Alle.",
       "tr": "Allah'a iman, inancın özüdür: Allah'ın varlığına, tek yaratıcı ve rızık verici olduğuna (Rububiyet), yalnızca O'na ibadet edileceğine (Uluhiyet) ve Kur'an ile Sünnette bildirilen güzel isim ve yüce sıfatlarına (Esmâ-i Hüsnâ) inanmaktır.",
-      "ku": "Baweriya bi Xwedê bingeha îmanê ye: hebûna Wî, Tewhîda Rubûbiyetê (Afirînerê tenê), Tewhîda Ulûhiyetê (tenê ji Wî re îbadet) û nav û sifetên Wî yên pîroz (Esmaul Husna)."
+      "ku": "Baweriya bi Xwedê bingeha îmanê ye: hebûna Wî, Tewhîda Rubûbiyetê (Afirînerê tenê), Tewhîda Ulûhiyetê (tenê ji Wî re îbadet) û nav û sifetên Wî yên pîroz (Esmaul Husna).",
+      "fa": "ایمان به وجود الله متعال، یگانگی او در ربوبیت (آفرینش، روزی‌دادن و تدبیر جهان)، الوهیت (سزاوار بودن تنها برای عبادت) و اسماء و صفات نیکوی او بدون تشبیه یا تعطیل.\n• توحید خالص مایه آرامش دل، رهایی از خرافات و توکل راستین بر پروردگار است.",
+      "ps": "د الله تعالی پر شتون، په ربوبیت کې پر یوازیتوب (پیدایښت، رزق او تدبیر)، په الوهیت کې پر یوازیتوب (یوازې د عبادت وړتیا) او پر هغه غوره نومونو او صفاتو بې له تشبیه ایمان لرل.\n• خالص توحید زړه ته سکون، له خرافاتو خلاصون او پر رب رښتینی توکل ورکوي."
     }
   },
   {
@@ -410,7 +507,9 @@
       "ur": "فرشتوں پر ایمان",
       "so": "Rumaynta Malaa'igta",
       "tr": "Meleklere İman",
-      "ku": "Baweriya bi Milyaketan"
+      "ku": "Baweriya bi Milyaketan",
+      "fa": "ایمان به فرشتگان گرامی",
+      "ps": "پر محترمو ملائکو ایمان"
     },
     "body": {
       "ar": "الملائكة عالم غيبي خلقهم الله من نور، لا يعصون الله ما أمرهم ويفعلون ما يؤمرون.\n• من أعظم الملائكة الذين نؤمن بهم: جبريل (الموكّل بالوحي)، ميكائيل (الموكّل بالقطر والرزق)، إسرافيل (الموكّل بالنفخ في الصور)، ملك الموت، ومالك خازن النار، ورضوان خازن الجنة، والكرام الكاتبون الذين يسجلون أعمال العباد.",
@@ -419,7 +518,9 @@
       "ur": "فرشتے نور سے پیدا کی گئی غیبی مخلوق ہیں جو ہمیشہ اللہ کے حکم کی تعمیل کرتے ہیں۔\n• مشہور فرشتوں میں حضرت جبرائیل (وحی)، میکائیل (بارش و رزق)، اسرافیل (صور پھونکنے والے)، ملک الموت اور کراماً کاتبین شامل ہیں۔",
       "so": "Malaa'igtu waa makhluuq nuur laga abuuray oo aan Alle caasin. Waxaa ka mid ah Jibriil (waxyiga), Miikaa'iil, Israafiil, Malakul-Mawt iyo malaa'igta qorta camalka.",
       "tr": "Melekler nurdan yaratılmış, günah işlemeyen ve Allah'ın emirlerini eksiksiz yerine getiren varlıklardır. Dört büyük melek: Cebrail (vahiy), Mikail (tabiat olayları/rızık), İsrafil (Sur), Azrail (ruhları kabz) ve amelleri yazan Kirâmen Kâtibîn melekleridir.",
-      "ku": "Milyaket ji ronahiyê hatine afirandin û her tim fermanên Xwedê pêk tînin. Yên sereke: Cibraîl (wehî), Mîkaîl, Îsrafîl, Milyaketê Mirinê û Kiramen Katibîn in."
+      "ku": "Milyaket ji ronahiyê hatine afirandin û her tim fermanên Xwedê pêk tînin. Yên sereke: Cibraîl (wehî), Mîkaîl, Îsrafîl, Milyaketê Mirinê û Kiramen Katibîn in.",
+      "fa": "ایمان به این‌که فرشتگان مخلوقاتی از نور هستند که هرگز نافرمانی خدا نمی‌کنند و مأموریت‌های گوناگون دارند؛ مانند جبرئیل (امین وحی)، میکائیل (باران و رزق)، اسرافیل (دمیدن در صور) و کرام الکاتبین (ثبت‌کنندگان اعمال انسان).",
+      "ps": "پر دې ایمان لرل چې ملائکې له نور څخه پیدا شوې دي، هیڅکله د الله نافرماني نه کوي او ځانګړې دندې لري؛ لکه جبرائیل (د وحې امین)، میکائیل (د باران او روزۍ)، اسرافیل (د صور پوکول) او کرام الکاتبین (د انسان د اعمالو لیکونکي)."
     }
   },
   {
@@ -433,7 +534,9 @@
       "ur": "آسمانی کتابوں پر ایمان",
       "so": "Rumaynta Kutubta Eebbe",
       "tr": "İlahi Kitaplara İman",
-      "ku": "Baweriya bi Pirtûkên Asmanî"
+      "ku": "Baweriya bi Pirtûkên Asmanî",
+      "fa": "ایمان به کتاب‌های آسمانی نازل‌شده",
+      "ps": "پر نازل شوو اسماني کتابونو ایمان"
     },
     "body": {
       "ar": "نؤمن بجميع الكتب التي أنزلها الله على رسله هدايةً للبشر، ومنها: صحف إبراهيم وموسى، والتوراة على موسى، والزبور على داود، والإنجيل على عيسى عليهم السلام، وخاتمها القرآن الكريم المنزل على محمد ﷺ.\n• القرآن الكريم هو الكتاب المحفوظ بحفظ الله من التحريف، والمهيمن على ما قبله من الكتب، والعمل به واجب على الناس كافة إلى يوم القيامة.",
@@ -442,7 +545,9 @@
       "ur": "ہم اللہ کی نازل کردہ تمام آسمانی کتابوں (تورات، زبور، انجیل، صحفِ ابراہیم و موسیٰ اور قرآنِ مجید) پر ایمان رکھتے ہیں۔\n• قرآنِ مجید اللہ کی آخری اور محفوظ کتاب ہے جو قیامت تک تمام انسانیت کے لیے ہدایت ہے۔",
       "so": "Waxaan rumaysannahay dhammaan kutubta Alle soo dejiyay: Tawraad, Sabuur, Injiil, Suxufta Ibraahiim iyo Quraanka Kariimka oo ah kitaabka ugu dambeeya ee la ilaaliyay.",
       "tr": "Allah'ın peygamberlerine indirdiği tüm ilahi kitaplara (Tevrat, Zebur, İncil, suhuflar ve Kur'an-ı Kerim) asıllarıyla inanırız. Kur'an-ı Kerim bozulmadan günümüze ulaşan son ve evrensel ilahi kitaptır.",
-      "ku": "Em baweriyê bi hemû pirtûkên ku Xwedê şandine tînin: Tewrat, Zebûr, Încîl û Qur'ana Pîroz ku pirtûka dawî û parastî ye."
+      "ku": "Em baweriyê bi hemû pirtûkên ku Xwedê şandine tînin: Tewrat, Zebûr, Încîl û Qur'ana Pîroz ku pirtûka dawî û parastî ye.",
+      "fa": "ایمان به همه کتاب‌هایی که خداوند بر پیامبرانش نازل کرده است؛ مانند تورات بر موسی، زبور بر داود، انجیل بر عیسی (علیهم السلام) و قرآن کریم بر حضرت محمد (ص) که آخرین، کامل‌ترین و محفوظ‌ترین کتاب الهی تا روز قیامت است.",
+      "ps": "پر ټولو هغو کتابونو ایمان لرل چې الله پر خپلو پیغمبرانو نازل کړي دي؛ لکه پر موسی (ع) تورات، پر داود (ع) زبور، پر عیسی (ع) انجیل او پر حضرت محمد (ص) قرآن کریم چې تر قیامته وروستی، بشپړ او خوندي الهي کتاب دی."
     }
   },
   {
@@ -456,7 +561,9 @@
       "ur": "انبیاء اور رسولوں پر ایمان",
       "so": "Rumaynta Nebiyada iyo Rasuullada",
       "tr": "Peygamberlere İman",
-      "ku": "Baweriya bi Pêxemberan"
+      "ku": "Baweriya bi Pêxemberan",
+      "fa": "ایمان به پیامبران و رسولان علیهم السلام",
+      "ps": "پر پیغمبرانو او رسولانو علیهم السلام ایمان"
     },
     "body": {
       "ar": "نؤمن بأن الله بعث في كل أمة رسلاً يبشرون وينذرون ويدعون إلى عبادة الله وحده، من أولهم آدم ونوح إلى إبراهيم وموسى وعيسى، وختمهم بنبينا محمد ﷺ.\n• نؤمن بهم جميعاً ولا نفرّق بين أحد منهم، وأفضلهم أولو العزم الخمسة: نوح وإبراهيم وموسى وعيسى ومحمد عليهم الصلاة والسلام.",
@@ -465,7 +572,9 @@
       "ur": "ہم اللہ کے تمام انبیاء و رسل (حضرت آدم، نوح، ابراہیم، موسیٰ، عیسیٰ اور خاتم النبیین حضرت محمد ﷺ) پر بلا تفریق ایمان رکھتے ہیں۔",
       "so": "Waxaan rumaysannahay dhammaan nebiyada iyo rasuullada Alle soo diray laga bilaabo Aadam, Nuux, Ibraahiim, Muuse, Ciise ilaa Nebi Muxammad (NNKH).",
       "tr": "Hz. Âdem'den başlayarak Hz. Nuh, İbrahim, Musa, İsa ve son peygamber Hz. Muhammed'e (s.a.v.) kadar gönderilen tüm peygamberlere ayrım yapmaksızın inanırız.",
-      "ku": "Em baweriyê bi hemû pêxemberan tînin ji Adem, Nûh, Îbrahîm, Mûsa, Îsa heta pêxemberê dawî Muhemmed (s.x.l) bêyî cudahî."
+      "ku": "Em baweriyê bi hemû pêxemberan tînin ji Adem, Nûh, Îbrahîm, Mûsa, Îsa heta pêxemberê dawî Muhemmed (s.x.l) bêyî cudahî.",
+      "fa": "ایمان به تمام انبیاء و رسولان الهی از حضرت آدم تا خاتم‌الانبیاء حضرت محمد (ص) بدون فرق گذاشتن میان آنان در اصل رسالت؛ همه آنان بشریت را به یکتاپرستی، عدالت و اخلاق نیکو دعوت کردند.",
+      "ps": "له حضرت آدم (ع) څخه تر وروستي نبي حضرت محمد (ص) پورې پر ټولو انبیاوو او رسولانو بې له توپیره ایمان لرل؛ هغوی ټولو بشریت د الله یوازیتوب، عدالت او غوره اخلاقو ته رابللی دی."
     }
   },
   {
@@ -479,7 +588,9 @@
       "ur": "آخرت اور یومِ حساب پر ایمان",
       "so": "Rumaynta Maalinta Aakhiro",
       "tr": "Ahiret Gününe İman",
-      "ku": "Baweriya bi Roja Dawî (Axret)"
+      "ku": "Baweriya bi Roja Dawî (Axret)",
+      "fa": "ایمان به روز آخرت، رستاخیز و حسابرسی",
+      "ps": "د آخرت پر ورځ، بیا ژوندي کېدو او حساب کتاب ایمان"
     },
     "body": {
       "ar": "الإيمان باليوم الآخر يعني التصديق الجازم بكل ما أخبر به الله ورسوله مما يكون بعد الموت: فتنة القبر ونعيمه أو عذابه، ثم البعث والنشور، والحساب والميزان والصراط، ثم الجزاء الأبدي في الجنة أو النار.\n• ثمرة هذا الإيمان: الاستقامة والعدل ومراقبة الله، والسكينة والطمأنينة عند الابتلاء لأن الدنيا دار ممر والآخرة دار قرار.",
@@ -488,7 +599,9 @@
       "ur": "آخرت پر ایمان کا مطلب موت کے بعد قبر، قیامت، حساب کتاب، میزان اور جنت و دوزخ پر پختہ یقین رکھنا ہے۔ یہ ایمان انسان کو نیک اعمال، انصاف اور صبر کی ترغیب دیتا ہے۔",
       "so": "Rumaynta Maalinta Aakhiro waa rumaynta soo bixinta, xisaabta caddaaladda ah, Jannada iyo Naarta. Waxay qofka ku dhiirrigelisaa wanaagga iyo caddaaladda.",
       "tr": "Ahiret gününe iman; ölüm sonrası kabir hayatına, dirilişe, adil hesaba, mizana, cennet ve cehenneme inanmaktır. Bu inanç insana sorumluluk bilinci ve huzur kazandırır.",
-      "ku": "Baweriya bi Roja Dawî tê wateya baweriya bi jiyana piştî mirinê, vejîn, hesabê dadperwer, Bihuşt û Dojehê."
+      "ku": "Baweriya bi Roja Dawî tê wateya baweriya bi jiyana piştî mirinê, vejîn, hesabê dadperwer, Bihuşt û Dojehê.",
+      "fa": "ایمان به زندگی پس از مرگ، برانگیخته شدن انسان‌ها در روز قیامت، میزان اعمال، حسابرسی عادلانه الهی، و پاداش بهشت برای مؤمنان نیکوکار و کیفر دوزخ برای ستمکاران و منکران حق.",
+      "ps": "له مرګ وروسته پر ژوند، د قیامت په ورځ بیا راپورته کېدو، د اعمالو پر تله، د الله پر عادلانه حساب، او د نېکانو لپاره پر جنت او د ظالمانو او منکرینو لپاره پر دوزخ ایمان لرل."
     }
   },
   {
@@ -502,7 +615,9 @@
       "ur": "تقدیر کے اچھے اور برے ہونے پر ایمان",
       "so": "Rumaynta Qadarka (Khayrkiisa iyo Sharkiisa)",
       "tr": "Kader ve Kazaya İman",
-      "ku": "Baweriya bi Qederê"
+      "ku": "Baweriya bi Qederê",
+      "fa": "ایمان به قضا و قدر (خیر و شر) و تلاش با اسباب",
+      "ps": "پر ښه او بد تقدیر ایمان او د اسبابو اختیارول"
     },
     "body": {
       "ar": "الإيمان بالقدر يقوم على أربع مراتب:\n1. العلم: أن الله علم كل شيء أزلاً.\n2. الكتابة: أنه كتب مقادير الخلائق في اللوح المحفوظ.\n3. المشيئة: أنه لا يقع في الكون شيء إلا بمشيئته.\n4. الخلق: أنه خالق كل شيء.\n• الإيمان بالقدر لا يعني التواكل؛ بل يجب على المسلم بذل الأسباب النافعة والاجتهاد، مع التوكل على الله والرضا بقضائه، فالمؤمن شاكِرٌ في السراء وصابرٌ في الضراء.",
@@ -511,7 +626,9 @@
       "ur": "تقدیر پر ایمان کے چار درجے ہیں: اللہ کا علم، لوحِ محفوظ میں کتابت، اللہ کی مشیت اور تخلیق۔\n• تقدیر پر ایمان کا مطلب بے عملی نہیں بلکہ جائز اسباب اختیار کر کے اللہ پر توکل کرنا ہے۔",
       "so": "Rumaynta Qadarka waxay leedahay 4 heer: Cilmiga Alle, Qoraalka, Doonista iyo Abuurista. Macnaheedu ma aha fadhiidnimo, balse waa dadaal iyo talo-saarashada Alle.",
       "tr": "Kadere iman; Allah'ın her şeyi ezelî ilmiyle bilmesi, Levh-i Mahfuz'da yazması, dilemesi ve yaratmasıdır. Bu inanç tembellik değil; gerekli tüm sebeplere sarılıp sonucu Allah'a tevekkül etmektir.",
-      "ku": "Baweriya bi Qederê çar pileyan digire nav xwe: Zanîna Xwedê, nivîsandin, xwestek û afirandin. Ev nayê wateya xemsariyê, lê xebat û tewekkula bi Xwedê ye."
+      "ku": "Baweriya bi Qederê çar pileyan digire nav xwe: Zanîna Xwedê, nivîsandin, xwestek û afirandin. Ev nayê wateya xemsariyê, lê xebat û tewekkula bi Xwedê ye.",
+      "fa": "ایمان به علم ازلی خداوند، ثبت مقدرات در لوح محفوظ، مشیت الهی و آفرینش همه چیز به اراده او؛ در عین حال اسلام مسلمان را به تلاش، کار، مشورت و به‌کارگیری اسباب مشروع همراه با توکل بر الله فرا می‌خواند.",
+      "ps": "د الله تعالی پر ازلي علم، په لوح محفوظ کې پر لیکل شوي تقدیر، د الله پر مشیت او خالقیت ایمان لرل؛ په ورته وخت کې اسلام مسلمان ته د هڅې، کار، مشورې او مشروع اسبابو د کارولو او پر الله د توکل امر کوي."
     }
   },
   {
@@ -525,7 +642,9 @@
       "ur": "وضو: فرائض، سنتیں اور نواقضِ وضو",
       "so": "Weesada: Faraa'idkeeda iyo Waxyaabaha Jebiya",
       "tr": "Abdest: Farzları, Sünnetleri ve Abdesti Bozan Durumlar",
-      "ku": "Destnimêj: Ferz, Sunnet û Tiştên ku Wê Dişikînin"
+      "ku": "Destnimêj: Ferz, Sunnet û Tiştên ku Wê Dişikînin",
+      "fa": "وضو: فرایض، سنت‌ها و شکننده‌ها",
+      "ps": "اودس: فرضونه، سنتونه او ماتوونکي"
     },
     "body": {
       "ar": "• فرائض الوضوء (سورة المائدة: 6): غسل الوجه (ومنه المضمضة والاستنشاق)، غسل اليدين إلى المرفقين، مسح الرأس (ومنه الأذنان)، غسل الرجلين إلى الكعبين، مع الترتيب والموالاة والنية.\n• من سنن الوضوء: التسمية، غسل الكفين ثلاثاً، السواك، التيامن، والذكر بعده: «أشهد أن لا إله إلا الله وحده لا شريك له وأشهد أن محمداً عبده ورسوله».\n• نواقض الوضوء: الخارج من السبيلين، النوم العميق المستغرق، زوال العقل (إغماء أو سكر)، وأكل لحم الإبل عند جمع من الفقهاء.",
@@ -534,7 +653,9 @@
       "ur": "• فرائضِ وضو: چہرہ دھونا، کہنیوں سمیت ہاتھ دھونا، سر کا مسح کرنا اور ٹخنوں سمیت پاؤں دھونا۔\n• سنتیں: بسم اللہ پڑھنا، تین تین بار دھونا، مسواک اور وضو کے بعد کلمہ شہادت پڑھنا۔\n• نواقض: قضائے حاجت یا ریح خارج ہونا، گہری نیند یا بے ہوشی۔",
       "so": "• Faraa'idka weesada: dhaqidda wejiga, gacmaha ilaa suxullada, masaxidda madaxa iyo dhaqidda lugaha ilaa canqawyada.\n• Waxyaabaha jebiya: wax ka baxa labada marin, hurdo qoto dheer iyo miyir-beel.",
       "tr": "• Abdestin farzları: Yüzü yıkamak, kolları dirseklerle birlikte yıkamak, başın bir kısmını meshetmek ve ayakları topuklarla birlikte yıkamak.\n• Sünnetleri: Besmele, elleri üçer kez yıkamak, sağdan başlamak ve abdest sonrası şehadet getirmek.\n• Abdesti bozanlar: İdrar/dışkı/yel çıkması, derin uyku ve bayılma.",
-      "ku": "• Ferzên destnimêjê: Şûştina rû, destan heta enîşkan, meshkirina serî û şûştina lingan heta gûzekan.\n• Tiştên ku dişikînin: Çûna destavê an ba derketin, xewa kûr û bêhişketin."
+      "ku": "• Ferzên destnimêjê: Şûştina rû, destan heta enîşkan, meshkirina serî û şûştina lingan heta gûzekan.\n• Tiştên ku dişikînin: Çûna destavê an ba derketin, xewa kûr û bêhişketin.",
+      "fa": "فرایض وضو چهار مورد است: شستن کامل صورت، شستن دست‌ها تا آرنج‌ها، مسح سر، و شستن پاها تا بجلک‌ها.\n• سنت‌ها: بسم‌الله، مسواک، شستن سه باره، مضمضه و استنشاق، و دعای پس از وضو.\n• شکننده‌ها: خارج شدن هر چیز از سبیلین، خواب عمیق، بیهوشی، و خروج نجاست (بر اساس مذهب فقهی).",
+      "ps": "د اودس څلور فرضونه دي: د ټول مخ مینځل، تر څنګلو پورې د لاسونو مینځل، د سر مسحه کول، او تر بجلکو پورې د پښو مینځل.\n• سنتونه: بسم الله ویل، مسواک وهل، درې ځله مینځل، خوله او پوزه مینځل او تر اودس وروسته دعا.\n• ماتوونکي: له شرمګاوو څخه د هر شي وتل، ژور خوب، بې هوشي او داسې نور."
     }
   },
   {
@@ -548,7 +669,9 @@
       "ur": "غسل اور تیمم کے احکام",
       "so": "Mayridda (Ghusl) iyo Tayammumka",
       "tr": "Gusül ve Teyemmüm Hükümleri",
-      "ku": "Xusl (Serşûştin) û Teyemmum"
+      "ku": "Xusl (Serşûştin) û Teyemmum",
+      "fa": "غسل شرعی و تیمم و احکام آن‌ها",
+      "ps": "شرعي غسل، تیمم او د هغوی احکام"
     },
     "body": {
       "ar": "• موجبات الغسل: الجنابة، انقطاع الحيض أو النفاس، وإسلام الكافر؛ ويُسن الغسل يوم الجمعة والعيدين والإحرام.\n• صفة الغسل المجزئ: النية وتعميم جميع البدن بالماء مع المضمضة والاستنشاق.\n• التيمم: يُشرع عند فقد الماء أو العجز عن استعماله لمرض أو برد شديد يُخشى معه الضرر؛ وكيفيته: النية وضرب الصعيد الطاهر (التراب أو الحجر) بالكفين ضربة واحدة ثم مسح الوجه والكفين.",
@@ -557,7 +680,9 @@
       "ur": "• غسل کے موجبات: جنابت، حیض و نفاس سے پاکی۔ جمعہ اور عید کے دن غسل سنت ہے۔ طریقہ: نیت کے ساتھ کلی کرنا، ناک میں پانی ڈالنا اور پورے جسم پر پانی بہانا۔\n• تیمم: پانی نہ ملنے یا بیماری کی صورت میں پاک مٹی/پتھر پر ہاتھ مار کر چہرے اور ہاتھوں کا مسح کرنا۔",
       "so": "• Ghusl waxaa waajibiya janaabada, dhammayska xaydka ama dhalmada. Waa in biyo la gaarsiiyo jirka oo dhan.\n• Tayammumka waxaa la sameeyaa marka biyo la waayo ama xanuun awgiis aan la isticmaali karin.",
       "tr": "• Gusül gerektiren durumlar: Cünüplük, hayız ve nifasın bitmesi. Cuma ve bayram günleri gusül sünnettir. Farzı: Ağız, burun ve tüm bedeni kuru yer kalmadan yıkamaktır.\n• Teyemmüm: Su bulunmadığında veya sağlık engeli olduğunda temiz toprağa elleri vurup yüzü ve kolları meshetmektir.",
-      "ku": "• Xusl piştî cenabet, heyz an nifasê ferz e û roja Înê sunnet e: şûştina dev, poz û hemû laşî.\n• Teyemmum dema av nebe an ji ber nexweşiyê ziyan hebe bi axa paqij tê kirin."
+      "ku": "• Xusl piştî cenabet, heyz an nifasê ferz e û roja Înê sunnet e: şûştina dev, poz û hemû laşî.\n• Teyemmum dema av nebe an ji ber nexweşiyê ziyan hebe bi axa paqij tê kirin.",
+      "fa": "غسل پس از جنابت، پایان حیض و نفاس واجب است؛ حداقل آن نیت و رساندن آب به تمام بدن (از جمله شستن دهان و بینی) است.\n• تیمم هنگام نبود آب یا ناتوانی و ضرر در استفاده از آب (مانند بیماری شدید یا سرمای خطرناک) با زدن کف دست‌ها بر خاک یا سنگ پاک و مسح صورت و دست‌ها جایز و مایه تیسیر است.",
+      "ps": "غسل له جنابت، حیض او نفاس څخه وروسته فرض دی؛ فرضونه یې نیت، د خولې او پوزې مینځل او ټول بدن ته اوبه رسول دي.\n• تیمم د اوبو د نشتوالي یا د اوبو د کارولو له امله د زیان (لکه سخته ناروغي یا شدیده یخني) پر مهال پر پاکه خاوره یا تیږه د لاسونو وهلو او پر مخ او لاسونو د مسح کولو له لارې روا دی."
     }
   },
   {
@@ -571,7 +696,9 @@
       "ur": "مسافر اور مریض کی نماز (قصر اور جمع)",
       "so": "Salaadda Safarka iyo Bukaanka",
       "tr": "Yolcu (Seferi) ve Hasta Namazı",
-      "ku": "Nimêja Rêwî û Nexweş"
+      "ku": "Nimêja Rêwî û Nexweş",
+      "fa": "نماز مسافر و بیمار (قصر، جمع و آسانی در دین)",
+      "ps": "د مسافر او ناروغ لمونځ (قصر، جمع او په دین کې اساني)"
     },
     "body": {
       "ar": "• صلاة المسافر: إذا سافر المسلم مسافة قصر (نحو 80 كم فأكثر) شُرع له قصر الصلاة الرباعية (الظهر والعصر والعشاء) إلى ركعتين، ويجوز له الجمع بين الظهر والعصر وبين المغرب والعشاء تقديماً أو تأخيراً عند الحاجة أو أثناء السير.\n• صلاة المريض: يصلي قائماً، فإن لم يستطع فقاعداً، فإن لم يستطع فعلى جنب أو مستلقياً يومئ برأسه، ولا تسقط الصلاة عن العاقل ما دام وعيه حاضراً، وله الجمع عند المشقة الشديدة.",
@@ -580,7 +707,9 @@
       "ur": "• مسافر (تقریباً 80 کلومیٹر یا زائد سفر پر) چار رکعت والی فرض نمازیں (ظہر، عصر، عشاء) دو رکعت قصر پڑھتا ہے اور ضرورت پر جمع بین الصلاتین بھی کر سکتا ہے۔\n• مریض کھڑے ہو کر، نہ ہو سکے تو بیٹھ کر، ورنہ لیٹ کر اشارے سے نماز ادا کرے۔",
       "so": "• Qofka safarka ah (~80 km) wuxuu gaabinayaa salaadaha afarta rakcadood ah (2 rakcadood), wuxuuna isku dari karaa Duhur+Casar iyo Maqrib+Cishaa.\n• Bukaanku wuxuu u tukanayaa sida uu awoodo (taagnaan, fadhi ama jiif).",
       "tr": "• Seferi (yaklaşık 80-90 km yolculuk): 4 rekâtlık farz namazlar (Öğle, İkindi, Yatsı) 2 rekât kılınır; yolculuk sırasında ihtiyaç hâlinde vakitler cem edilebilir.\n• Hasta kimse ayakta kılmaya gücü yetmezse oturarak, buna da gücü yetmezse ima ile namazını kılar.",
-      "ku": "• Rêwî (~80 km) nimêjên 4 rekat dike 2 rekat (qesr) û di dema pêwîst de dikare nimêjan bi hev re bike.\n• Nexweş li gorî hêza xwe (rawestî, rûniştî an bi îşaretê) nimêja xwe dike."
+      "ku": "• Rêwî (~80 km) nimêjên 4 rekat dike 2 rekat (qesr) û di dema pêwîst de dikare nimêjan bi hev re bike.\n• Nexweş li gorî hêza xwe (rawestî, rûniştî an bi îşaretê) nimêja xwe dike.",
+      "fa": "در سفر شرعی (حدود ۸۰ کیلومتر یا بیشتر) نمازهای چهاررکعتی (ظهر، عصر و عشاء) دو رکعتی خوانده می‌شود (قصر)، و در صورت نیاز جمع بین ظهر و عصر و بین مغرب و عشاء جایز است.\n• بیمار هرگونه که توان دارد (ایستاده، نشسته، یا به پهلو و با اشاره) نماز می‌خواند؛ زیرا «خداوند بر هیچ‌کس بیش از توانش تکلیف نمی‌کند».",
+      "ps": "په شرعي سفر کې (شاوخوا ۸۰ کیلومتره یا ډېر) څلور رکعتیز فرض لمونځونه (ماسپښین، مازدیګر او ماخستن) دوه رکعته ادا کېږي (قصر)، او د اړتیا پر مهال د لمونځونو یوځای کول هم روا دي.\n• ناروغ څنګه چې توان لري (ولار، ناست، یا پر اړخ او په اشاره) لمونځ ادا کوي؛ ځکه الله پر هیڅ چا له وسه پورته تکلیف نه ږدي."
     }
   },
   {
@@ -594,7 +723,9 @@
       "ur": "روزمرہ کے اذکار، دعا اور صدقہ جاریہ",
       "so": "Dikriga Maalinlaha ah, Ducada iyo Sadaqada",
       "tr": "Günlük Zikirler, Dua ve Sadaka-i Cariye",
-      "ku": "Zikirên Rojane, Dua û Sedeqeya Carîye"
+      "ku": "Zikirên Rojane, Dua û Sedeqeya Carîye",
+      "fa": "اذکار روزانه، دعا و صدقه جاریه",
+      "ps": "ورځني اذکار، دعا او صدقه جاریه"
     },
     "body": {
       "ar": "• ذكر الله حياة للقلب وحصن للمسلم: أذكار الصباح والمساء، أذكار ما بعد الصلاة (سبحان الله 33، الحمد لله 33، الله أكبر 33)، وأذكار النوم والخروج من المنزل.\n• من أعظم أبواب البر المستمر: الصدقة الجارية (مثل دعم المساجد والمدارس وتعليم القرآن وسقي الماء)، وعلم نافع، وولد صالح يدعو لوالديه.\n• يمكنك الاستفادة من مربع «الأذكار والتذكيرات» في الصفحة الرئيسية للموقع وتلاوة المصحف الشريف المدمج.",
@@ -603,7 +734,9 @@
       "ur": "• صبح و شام کے اذکار، نماز کے بعد تسبیح فاطمہ (سبحان اللہ 33، الحمد للہ 33، اللہ اکبر 33) اور سونے کی دعائیں دل کو سکون بخشتی ہیں۔\n• صدقہ جاریہ (مسجد، قرآن اسکول اور علمِ نافع میں تعاون) کا اجر وفات کے بعد بھی جاری رہتا ہے۔",
       "so": "• Dikriga subaxda iyo fiidka, tasbiixda salaadda kadib (33 jeer) iyo ducada waxay qalbiga siiyaan degganaan.\n• Sadaqada socota (taageerada masjidka iyo dugsiga Quraanka) ajarkeedu wuu socdaa.",
       "tr": "• Sabah-akşam zikirleri, namaz sonrası tesbihat (33 Sübhanallah, 33 Elhamdülillah, 33 Allahu Ekber) kalbe huzur verir.\n• Cami, Kur'an okulu ve faydalı ilim gibi sadaka-i cariye hayırları vefattan sonra da sevap kazandırır.",
-      "ku": "• Zikirên sibê û êvarê û tesbîha piştî nimêjê aramiyê didin dilî.\n• Sedeqeya carîye (piştgiriya mizgeft û dibistana Quranê) xêra wê her berdewam e."
+      "ku": "• Zikirên sibê û êvarê û tesbîha piştî nimêjê aramiyê didin dilî.\n• Sedeqeya carîye (piştgiriya mizgeft û dibistana Quranê) xêra wê her berdewam e.",
+      "fa": "مداومت بر اذکار صبح و شام، تسبیحات پس از نماز، تلاوت قرآن، صلوات بر پیامبر (ص) و دعا در اوقات اجابت موجب آرامش قلب و حفظ از بلاهاست.\n• صدقه جاریه (مانند ساخت و حمایت مسجد، تعلیم قرآن و علم نافع، و کمک مستمر به نیازمندان) ثوابش حتی پس از وفات انسان نیز ادامه می‌یابد.",
+      "ps": "د سهار او ماښام پر اذکارو، له لمانځه وروسته پر تسبیحاتو، د قرآن پر تلاوت، پر نبي (ص) درود او دعا باندې مداومت زړه ته اطمینان او له مصیبتونو څخه ساتنه ورکوي.\n• صدقه جاریه (لکه د جومات جوړول او ملاتړ، د قرآن او ګټور علم ښوونه، او له بېوزلو سره دوامداره مرسته) ثواب یې تر مرګ وروسته هم روان وي."
     }
   },
   {
@@ -617,7 +750,9 @@
       "ur": "اسلامی خاندان: والدین کی خدمت، زوجین کے حقوق اور بچوں کی تربیت",
       "so": "Qoyska Muslimka: Baarrinimada Waalidka iyo Barbaarinta Carruurta",
       "tr": "İslam'da Aile: Anne-Baba Hakkı, Eşler ve Çocuk Eğitimi",
-      "ku": "Malbata Misilman: Rêza Dê û Bavan û Perwerdeya Zarokan"
+      "ku": "Malbata Misilman: Rêza Dê û Bavan û Perwerdeya Zarokan",
+      "fa": "خانواده مسلمان: نیکی به والدین، حقوق همسران و تربیت فرزندان",
+      "ps": "مسلمانه کورنۍ: له مور او پلار سره نېکي، د مېړه او مېرمنې حقوق او د اولاد روزنه"
     },
     "body": {
       "ar": "• بر الوالدين: قرن الله طاعته بالإحسان إليهما، وبخاصة الأم، مع اللطف بهما والدعاء لهما أحياءً وأمواتاً.\n• الحياة الزوجية: تقوم على المودة والرحمة والشورى والعدل والمعاشرة بالمعروف.\n• تربية الأبناء في المهجر: الجمع بين المحبة والحوار الهادئ، وغرس الهوية الإسلامية واللغة العربية والقرآن الكريم، مع تشجيعهم على التفوق الدراسي والاندماج الإيجابي في المجتمع النرويجي.",
@@ -626,7 +761,9 @@
       "ur": "• والدین کے ساتھ حسنِ سلوک اور احترام اسلام میں عبادت کے بعد سب سے بڑا فریضہ ہے۔\n• ازدواجی زندگی محبت، رحمت اور باہمی مشورے پر مبنی ہے۔\n• ناروے میں بچوں کی تربیت میں محبت، قرآن و اسلامی اقدار اور بہترین تعلیمی کارکردگی کا توازن اہم ہے۔",
       "so": "• Baarrinimada waalidka waxay ka mid tahay waajibaadka ugu weyn.\n• Guurku wuxuu ku dhisan yahay jacayl, naxariis iyo wadatashi.\n• Barbaarinta carruurta: isku darka tarbiyada Islaamka, waxbarashada iyo ka-qaybgalka wanaagsan ee bulshada.",
       "tr": "• Anne-babaya iyilik ve saygı, Allah'a ibadetten sonra gelen en büyük sorumluluklardandır.\n• Evlilik sevgi, merhamet, adalet ve istişare üzerine kuruludur.\n• Çocuk eğitiminde sevgi, diyalog, İslami kimlik ile okul başarısı dengelenmelidir.",
-      "ku": "• Qencî û rêza dê û bavan piştî îbadeta Xwedê erkê herî mezin e.\n• Zewac li ser hezkirin, dilovanî û şêwirê ava dibe.\n• Di perwerdeya zarokan de hevsengiya nirxên Îslamî û serkeftina dibistanê girîng e."
+      "ku": "• Qencî û rêza dê û bavan piştî îbadeta Xwedê erkê herî mezin e.\n• Zewac li ser hezkirin, dilovanî û şêwirê ava dibe.\n• Di perwerdeya zarokan de hevsengiya nirxên Îslamî û serkeftina dibistanê girîng e.",
+      "fa": "اسلام بنیاد خانواده را بر مودت، رحمت، مشورت و احترام متقابل نهاده است.\n• نیکی و احسان به پدر و مادر پس از توحید بزرگ‌ترین وظیفه است.\n• تربیت فرزندان با مهربانی، الگوی نیکو، آموزش ارزش‌های اسلامی و تشویق به تحصیل و ادغام مثبت در جامعه، امانت بزرگ والدین است.",
+      "ps": "اسلام د کورنۍ بنسټ پر مینه، رحمت، مشورې او متقابل درناوي ایښی دی.\n• له توحید وروسته تر ټولو لویه دنده له مور او پلار سره احسان او نېکي ده.\n• په نرمۍ، غوره بېلګې، اسلامي ارزښتونو او په ټولنه کې مثبت ګډون سره د اولادونو روزنه د والدینو ستر امانت دی."
     }
   },
   {
@@ -640,7 +777,9 @@
       "ur": "اسلامی اخلاق، امانت داری اور حسنِ سلوک",
       "so": "Akhlaaqda Islaamka, Daacadnimada iyo Deris-wanaagga",
       "tr": "İslam Ahlakı, Dürüstlük ve İyi Komşuluk",
-      "ku": "Exlaqê Îslamî, Rastî û Cîrantiya Baş"
+      "ku": "Exlaqê Îslamî, Rastî û Cîrantiya Baş",
+      "fa": "اخلاق اسلامی، امانت‌داری، حسن همجواری و همزیستی",
+      "ps": "اسلامي اخلاق، امانتداري، ښه ګاونډیتوب او سوله‌ییز ژوند"
     },
     "body": {
       "ar": "قال ﷺ: «إنما بُعثتُ لأتمم مكارم الأخلاق». ومن أبرز القيم التي يمثلها المسلم أينما كان:\n• الصدق والأمانة وإتقان العمل والوفاء بالعقود والقوانين العادلة.\n• حسن الجوار والإحسان إلى الجيران جميعاً دون تمييز، ومساعدة الضعفاء وكبار السن.\n• اجتناب الغيبة والنميمة والغش، ونشر السلام والتطوع لخدمة المجتمع المحلي في هارستاد.",
@@ -649,7 +788,9 @@
       "ur": "نبی کریم ﷺ نے فرمایا: «مجھے عمدہ اخلاق کی تکمیل کے لیے بھیجا گیا ہے۔»\n• سچائی، امانت، کام میں دیانت داری، معاہدوں کی پاسداری اور تمام پڑوسیوں کے ساتھ حسنِ سلوک مسلمان کی پہچان ہے۔",
       "so": "Nebigu ﷺ wuxuu yiri: «Waxaa la ii soo diray inaan dhammaystiro akhlaaqda wanaagsan.» Daacadnimada, deris-wanaagga iyo ilaalinta ballamaha waa astaan Muslim.",
       "tr": "Hz. Peygamber (s.a.v.) «Ben güzel ahlakı tamamlamak için gönderildim» buyurmuştur. Doğruluk, güvenilirlik, işini güzel yapmak ve tüm komşulara iyilik etmek İslam ahlakının temelidir.",
-      "ku": "Pêxember (s.x.l) gotiye: «Ez ji bo temamkirina exlaqê baş hatime şandin.» Rastî, emanetparêzî, başkirina kar û cîrantiya baş bingeha exlaqê me ne."
+      "ku": "Pêxember (s.x.l) gotiye: «Ez ji bo temamkirina exlaqê baş hatime şandin.» Rastî, emanetparêzî, başkirina kar û cîrantiya baş bingeha exlaqê me ne.",
+      "fa": "پیامبر (ص) فرمودند: «برای تکمیل مکارم اخلاق مبعوث شده‌ام.»\n• راستگویی، وفای به عهد، امانت‌داری در کار، احترام به قوانین جامعه، نیکی به همسایگان (مسلمان و غیرمسلمان) و مشارکت داوطلبانه (Dugnad) بهترین تصویر عملی از اسلام در ناروی است.",
+      "ps": "رسول الله (ص) فرمایلي: «زه د غوره اخلاقو د بشپړولو لپاره رالېږل شوی یم.»\n• رښتینولي، پر ژمنه وفا، په کار کې امانتداري، د ټولنې قوانینو ته درناوی، له ګاونډیانو (مسلمان او غیرمسلمان) سره ښه چلند او رضاکارانه همکاري (Dugnad) په ناروې کې د اسلام غوره عملي انځور دی."
     }
   },
   {
@@ -663,7 +804,9 @@
       "ur": "حلال کمائی، تجارت اور سود سے بچاؤ",
       "so": "Shaqada Xalaasha ah, Ganacsiga iyo Ka-fogaanshaha Ribada",
       "tr": "Helal Kazanç, Adil Ticaret ve Faizden Kaçınma",
-      "ku": "Qezenca Helal, Bazirganî û Dûrketina ji Faîzê"
+      "ku": "Qezenca Helal, Bazirganî û Dûrketina ji Faîzê",
+      "fa": "کسب حلال، دادوستد و پرهیز از ربا",
+      "ps": "حلال کسب، سوداګري او له سود څخه ډډه کول"
     },
     "body": {
       "ar": "• يحثّ الإسلام على العمل الشريف والسعي لطلب الرزق الحلال، والشفافية الكاملة في البيع والشراء وبيان أي عيب في السلعة.\n• حرّم الإسلام الربا (الفائدة الربوية) والغرر الفاحش والقمار وأكل أموال الناس بالباطل.\n• عند التعامل مع العقود المالية أو البنكية في النرويج، يُنصح بتجنب القروض الاستهلاكية الربوية، وسؤال أهل العلم في المسائل التمويلية المعقدة كتمويل السكن.",
@@ -672,7 +815,9 @@
       "ur": "• اسلام حلال کمائی، کاروبار میں سچائی اور سود و جوئے سے بچنے کا حکم دیتا ہے۔\n• غیر ضروری سودی قرضوں سے اجتناب کریں اور پیچیدہ مالی معاملات (مثلاً گھر خریدنے) میں اہلِ علم سے مشورہ کریں۔",
       "so": "• Islaamku wuxuu dhiirrigeliyaa shaqada xalaasha ah iyo daacadnimada ganacsiga, wuxuuna mamnuucaa ribada iyo khamaarka.",
       "tr": "• İslam helal kazancı ve ticarette dürüstlüğü emreder; faiz (riba), kumar ve haksız kazancı yasaklar. Karmaşık finansal konularda ehil âlimlere danışılmalıdır.",
-      "ku": "• Îslam xebata helal û rastiyê di bazirganiyê de teşwîq dike û faîz û qumarê qedexe dike."
+      "ku": "• Îslam xebata helal û rastiyê di bazirganiyê de teşwîq dike û faîz û qumarê qedexe dike.",
+      "fa": "اسلام مسلمان را به کار شرافتمندانه، اتقان در حرفه، صداقت در معامله و پرداخت به‌موقع حقوق تشویق می‌کند و از غش، فریب، احتکار و ربا (سود) نهی می‌نماید.\n• رزق حلال موجب اجابت دعا و برکت در زندگی خانواده می‌شود.",
+      "ps": "اسلام مسلمان د حلال کار، په مسلک کې مهارت، په راکړه ورکړه کې رښتینولۍ او پر وخت د حق ورکولو ته هڅوي او له دوکې، احتکار او سود (ربا) څخه یې منع کوي.\n• حلال رزق د دعا د قبلېدو او په کورنۍ کې د برکت سبب کېږي."
     }
   },
   {
@@ -686,7 +831,9 @@
       "ur": "ہارسٹاڈ میں آدھی رات کے سورج (مئی–جولائی) اور قطبی راتوں (نومبر–جنوری) میں نماز و روزہ",
       "so": "Salaadda & Soonka Xilliga Qorraxda Habeenkii (May–Jul) & Mugdiga (Nov–Jan) ee Harstad",
       "tr": "Harstad'da Gece Yarısı Güneşi (Mayıs–Temmuz) ve Kutup Gecesinde (Kasım–Ocak) Namaz ve Oruç",
-      "ku": "Nimêj û Rojî di Dema Roja Nîvê Şevê (Gulan–Tîrmeh) û Şevên Qutbî de li Harstad"
+      "ku": "Nimêj û Rojî di Dema Roja Nîvê Şevê (Gulan–Tîrmeh) û Şevên Qutbî de li Harstad",
+      "fa": "نماز و روزه در آفتاب نیمه‌شب (می–جولای) و شب‌های قطبی (نوامبر–جنوری) در هارستاد",
+      "ps": "په هارسټاد کې د نیمې شپې لمر (می–جولای) او قطبي شپو (نومبر–جنوري) پر مهال لمونځ او روژه"
     },
     "body": {
       "ar": "تقع مدينة هارستاد عند خط عرض 68.8° شمالاً داخل الدائرة القطبية الشمالية، حيث لا تغرب الشمس كلياً بين منتصف مايو وأواخر يوليو، ولا تشرق كلياً بين أواخر نوفمبر ومنتصف يناير.\n• المبدأ الشرعي (حديث الدجال — صحيح مسلم): «اقدروا له قدره»؛ أي تُقدَّر أوقات الصلوات الخمس والصيام تقديراً معتدلاً عندما تغيب العلامات الفلكية.\n• المواقيت المعتمدة في الموقع: يعتمد مركز نور الثقافي هارستاد جدول Tawkit.net المخصص لهارستاد، والذي يضبط الفجر والمغرب والعشاء بانتظام طوال العام (بما في ذلك شهور شمس منتصف الليل والليالي القطبية).\n• الجمع في الصيف: في الليالي الصيفية القصيرة جداً حين يتأخر العشاء ويشق انتظاره على العاملين والطلاب، أجاز كثير من الفقهاء والمجامع الفقهية الجمع بين المغرب والعشاء جمع تقديم رفعاً للحرج.\n• الصيام في الصيف القطبي: إذا صادف رمضان شهور شمس منتصف الليل (حيث لا يوجد غروب حقيقي)، يُعمل بفتاوى المجامع الفقهية (التقدير بأقرب منطقة معتدلة أو بتوقيت مكة المكرمة وفق ما يعتمده مجلس إدارة وإمام المركز).",
@@ -695,7 +842,9 @@
       "ur": "ہارسٹاڈ قطبِ شمالی کے قریب (68.8°N) واقع ہے جہاں مئی سے جولائی تک سورج غروب نہیں ہوتا اور نومبر سے جنوری تک طلوع نہیں ہوتا۔\n• شرعی اصول (صحیح مسلم): «اقدروا له قدره» — جب فلکی علامات غائب ہوں تو معتبر اندازے سے اوقات مقرر کیے جاتے ہیں۔\n• مرکز کا جدول: نور کلچرل سینٹر ہارسٹاڈ کے لیے Tawkit کا معتدل شیڈول استعمال کرتا ہے جو پورا سال پانچوں نمازوں کے واضح اوقات فراہم کرتا ہے۔\n• گرمیوں میں عشاء بہت دیر سے ہونے پر مشقت کی صورت میں مغرب و عشاء کو جمع کرنے کی رخصت پر عمل کیا جا سکتا ہے۔",
       "so": "Harstad waxay ku taallaa 68.8°N (Waqooyiga Arctic), halkaas oo qorraxdu aysan dhicin May–July, soona bixin Nov–Jan.\n• Mabaadi'da shareecada (Saxiix Muslim): marka calaamadaha qorraxdu maqan yihiin waxaa la sameeyaa qiyaas (Taqdiir).\n• Xarunta Nor Kultursenter waxay isticmaashaa jadwalka Tawkit ee Harstad oo sanadka oo dhan hagaagsan.\n• Habeennada xagaaga ee aadka u gaaban waxaa la oggol yahay in la isku daro Maqrib iyo Cishaa marka dhib jiro.",
       "tr": "Harstad, 68.8° kuzey enleminde (Kutup Dairesi içinde) yer alır; Mayıs–Temmuz arası güneş batmaz, Kasım–Ocak arası doğmaz.\n• Fıkhî İlke (Sahih-i Müslim): «Vaktini takdir ediniz» — astronomik işaretler kaybolduğunda yetkin kurulların takdir ettiği vakitlere uyulur.\n• Merkez Takvimi: Nor Kultursenter Harstad, yıl boyu düzenli vakit sunan Tawkit Harstad takvimini esas alır.\n• Kısa yaz gecelerinde iş ve okul nedeniyle ciddi meşakkat oluştuğunda akşam ve yatsıyı cem etmeye cevaz verilmiştir.",
-      "ku": "Harstad li 68.8° bakur e ku di Gulan–Tîrmehê de roj naçe ava û di Mijdar–Çileyê de dernakeve.\n• Rêgeza Şerî (Sehîh Muslim): Dema nîşanên rojê winda bibin dem têne teqdîrkirin.\n• Navenda me tabloya Tawkit a Harstadê ya salane bikar tîne. Di şevên kurt ên havînê de dema zehmetî hebe, cemkirina Mexrib û Îşayê rêpêdayî ye."
+      "ku": "Harstad li 68.8° bakur e ku di Gulan–Tîrmehê de roj naçe ava û di Mijdar–Çileyê de dernakeve.\n• Rêgeza Şerî (Sehîh Muslim): Dema nîşanên rojê winda bibin dem têne teqdîrkirin.\n• Navenda me tabloya Tawkit a Harstadê ya salane bikar tîne. Di şevên kurt ên havînê de dema zehmetî hebe, cemkirina Mexrib û Îşayê rêpêdayî ye.",
+      "fa": "در هارستاد (عرض جغرافیایی ۶۸.۸ درجه شمال) در تابستان آفتاب غروب نمی‌کند و در زمستان طلوع نمی‌کند.\n• طبق فتاوای مجامع معتبر فقهی و شورای اسلامی ناروی (IRN) و الگوریتم Tawkit در همین سایت: در ایامی که نشانه‌های شرعی (فجر/مغرب/عشاء) ناپدید می‌شوند، اوقات نماز و روزه بر اساس «تقدیر» (نزدیک‌ترین عرض جغرافیایی معتدل یا روش محاسبه توافق‌شده مرکز) تنظیم می‌گردد.\n• مسلمانان هارستاد می‌توانند با اطمینان کامل از جدول اوقات نماز و تقویم ماهانه همین سایت استفاده کنند.",
+      "ps": "په هارسټاد (۶۸.۸ درجې شمالي عرض البلد) کې په اوړي کې لمر نه لوېږي او په ژمي کې نه راخېژي.\n• د معتبرو فقهي مجامعو، د ناروې اسلامي شورا (IRN) او د دې سایټ د Tawkit جدول پر بنسټ: کله چې شرعي نښې (سحر، ماښام یا ماخستن) ورکې شي، د لمانځه او روژې وختونه د «تقدیر» (تر ټولو نږدې معتدل عرض البلد یا د مرکز د منل شوي جدول) له مخې ټاکل کېږي.\n• د هارسټاد اوسېدونکي کولی شي په پوره ډاډ د دې سایټ ورځني او میاشتني مهالوېش تعقیب کړي."
     }
   },
   {
@@ -709,7 +858,9 @@
       "ur": "ناروے کے اسٹورز میں حلال خوراک، پنیر (Løpe)، جیلیٹن اور E-numbers",
       "so": "Cuntada Xalaasha, Løpe (Farmaajo), Gelatin & E-numbers ee Norway",
       "tr": "Norveç Marketlerinde Helal Gıda, Peynir Mayası (Løpe), Jelatin ve E-Kodları",
-      "ku": "Xwarina Helal, Løpe (Penîr), Jelatîn û E-numbers li Firoşgehên Norwêcê"
+      "ku": "Xwarina Helal, Løpe (Penîr), Jelatîn û E-numbers li Firoşgehên Norwêcê",
+      "fa": "راهنمای غذای حلال، مایه پنیر (Løpe) و ژلاتین در فروشگاه‌های ناروی",
+      "ps": "د ناروې په پلورنځیو کې د حلالو خوړو، د پنیر مایې (Løpe) او جیلاتین لارښود"
     },
     "body": {
       "ar": "تتوفّر في متاجر هارستاد (مثل Kamils AS وREMA 1000 وKIWI وCoop وJoker) خيارات واسعة من الأطعمة المباحة (الأسماك والمأكولات البحرية والخضار والألبان والمنتجات الحلال)، ومع ذلك يُنصح بقراءة الملصق النرويجي بعناية:\n• الأجبان النرويجية (Ost): انتبه لكلمة «Løpe» (المنفحة)؛ فكثير من الأجبان كـ Norvegia وJarlsberg تستخدم منفحة ميكروبية/نباتية («Mikrobiell løpe» — حلال)، بينما بعض الأجبان تستخدم «Animalsk løpe» (منفحة حيوانية يُفضل تجنبها عند الشك).\n• الجيلاتين (Gelatin / E441): في النرويج غالباً ما يكون من الخنزير (Svinegelatin) أو البقر غير المذبوح شرعاً، خاصة في الحلويات والجيلي وبعض أنواع اليوغورت؛ لذا تأكد من وجود عبارة «Vegetabilsk / Fiskegelatin / Halal».\n• استخدم جدول البحث السريع لرموز الإضافات (E-numbers) في الأسفل للتحقق الفوري أثناء التسوق.",
@@ -718,7 +869,9 @@
       "ur": "ہارسٹاڈ کے اسٹورز میں مچھلی، سبزیاں، دودھ اور حلال اشیاء آسانی سے مل جاتی ہیں، تاہم لیبل چیک کریں:\n• پنیر (Ost): «Mikrobiell løpe» (نباتاتی/حلال) دیکھیں اور «Animalsk løpe» سے احتیاط کریں۔\n• جیلیٹن (Gelatin / E441): ناروے میں مٹھائیوں اور دہی میں اکثر خنزیر کا ہوتا ہے، اس لیے نباتاتی یا حلال لیبل چیک کریں۔\n• نیچے دی گئی E-numbers فہرست سے فوری مدد لیں۔",
       "so": "Dukaamada Harstad waxaa laga helaa kalluun, khudaar iyo cunto xalaal ah, balse hubi qoraalka baakadda:\n• Farmaajada: raadi «Mikrobiell løpe» (xalaal), kana fogow «Animalsk løpe».\n• Gelatin (E441): badanaa Norway waa doofaar, hubi inuu yahay dhir ama xalaal.\n• Adeegso shaxda E-numbers ee hoose.",
       "tr": "Harstad marketlerinde balık, süt ürünleri ve helal seçenekler boldur; etiketlerde şu ifadelere dikkat edin:\n• Peynir Mayası (Løpe): Norvegia ve Jarlsberg gibi birçok peynir «Mikrobiell løpe» (mikrobiyal/helal) kullanır; «Animalsk løpe» hayvansaldır, kaçınılmalıdır.\n• Jelatin (E441): Şekerleme ve bazı yoğurtlarda sıklıkla domuz jelatini bulunur; bitkisel (E440) veya Helal etiketini arayın.\n• Aşağıdaki hızlı E-kodu tablosunu kullanabilirsiniz.",
-      "ku": "Li firoşgehên Harstadê masî, sebze û berhemên helal hene, lê li etîketan binêre:\n• Penîr (Løpe): «Mikrobiell løpe» helal e, lê ji «Animalsk løpe» xwe biparêze.\n• Jelatîn (E441): Li Norwêcê pir caran ji beraz e; li nîşana nebatî an Helal bigere."
+      "ku": "Li firoşgehên Harstadê masî, sebze û berhemên helal hene, lê li etîketan binêre:\n• Penîr (Løpe): «Mikrobiell løpe» helal e, lê ji «Animalsk løpe» xwe biparêze.\n• Jelatîn (E441): Li Norwêcê pir caran ji beraz e; li nîşana nebatî an Helal bigere.",
+      "fa": "هنگام خرید از فروشگاه‌های ناروی (REMA 1000، KIWI، Coop، Extra و فروشگاه‌های محلی مثل Kamils AS):\n• گوشت: تنها گوشت دارای ذبح حلال معتبر و همچنین تمام انواع ماهی و غذاهای دریایی حلال است.\n• پنیر: عبارت «Mikrobiell løpe» (مایه میکروبی/گیاهی مثل Norvegia و Jarlsberg) حلال است؛ از «Animalsk løpe» غیرحلال پرهیز شود.\n• شیرینی و دسر: به دنبال «Gelatin» (اغلب خوکی در ناروی) و «E120» بگردید و از آن‌ها پرهیز کنید؛ جایگزین‌های «Pektin (E440)» و «Agar (E406)» کاملاً گیاهی و حلال هستند.",
+      "ps": "په ناروې کې د سودا اخیستلو پر مهال (REMA 1000، KIWI، Coop، Extra او Kamils AS):\n• غوښه: یوازې معتبره حلاله ذبح شوې غوښه او همداراز ټول کبان او سمندري خواړه حلال دي.\n• پنیر: که پرې «Mikrobiell løpe» لیکل شوي وي (لکه Norvegia او Jarlsberg) حلال دي؛ له «Animalsk løpe» ډډه وکړئ.\n• خواږه او کیک: د «Gelatin» (په ناروې کې زیاتره له خوګ څخه وي) او «E120» څخه ځان وساتئ؛ خو «Pektin (E440)» او «Agar (E406)» بشپړ نباتي او حلال دي."
     }
   },
   {
@@ -732,7 +885,9 @@
       "ur": "ناروے میں زکوٰۃ اور مالی معاملات (BSU، فنڈز، Lånekassen اور قرض)",
       "so": "Zakada & Maaliyadda Norway (BSU, Fond/ASK, Lånekassen & Deynta)",
       "tr": "Norveç'te Zekât ve Finans (BSU, Fon/ASK, Lånekassen ve Konut Kredisi)",
-      "ku": "Zekat û Darayî li Norwêcê (BSU, Fond/ASK, Lånekassen û Deyn)"
+      "ku": "Zekat û Darayî li Norwêcê (BSU, Fond/ASK, Lånekassen û Deyn)",
+      "fa": "احکام زکات و امور مالی در ناروی (BSU، سهام ASK/Fond، قرض Lånekassen و مسکن)",
+      "ps": "په ناروې کې د زکات او مالي چارو احکام (BSU، اسهام ASK/Fond، Lånekassen او کور)"
     },
     "body": {
       "ar": "• حساب ادخار السكن للشباب (BSU): أصل المبلغ المدّخر في BSU مملوك لصاحبه وتجب فيه الزكاة (2.5%) سنوياً إذا بلغ النصاب وحال عليه الحول، أما الفوائد البنكية المضافة عليه فيُتخلص منها بصرفها في وجوه البر العامة دون احتسابها من الزكاة.\n• صناديق الأسهم (Fond / ASK): يجب التأكد أولاً من شرعية الصندوق وخلوّه من الأنشطة المحرمة (كالبنوك الربوية والخمور والقمار)، وتجب الزكاة في الأسهم المشتراة للمتاجرة بنسبة 2.5% من قيمتها السوقية يوم الحول.\n• القروض طويلة الأجل (Lånekassen وقرض السكن): عند كثير من الفقهاء المعاصرين والمجامع الفقهية لا يُخصم كامل أصل القرض طويل الأجل من وعاء الزكاة، وإنما يُخصم فقط ما حلّ أجله أو أقساط السنة الحالية عند الحاجة.\n• التأمينات الإلزامية في النرويج (مثل تأمين السيارة Ansvarsforsikring): جائزة شرعاً للضرورة والإلزام القانوني، مع الاقتصار على القدر اللازم.",
@@ -741,7 +896,9 @@
       "ur": "• BSU اکاؤنٹ: اپنی جمع کردہ اصل رقم پر (نصاب پورا ہونے پر) 2.5% زکوٰۃ فرض ہے، جبکہ بینک کا سود ذاتی استعمال میں نہ لائیں بلکہ بغیر ثواب کی نیت کے فلاحی کام میں دے دیں۔\n• شیئرز/فنڈز (ASK): حلال کمپنیوں میں سرمایہ کاری کریں۔\n• طویل مدتی قرض (Lånekassen / مکان): پورے 20-30 سال کا قرض منہا نہیں کیا جاتا بلکہ صرف موجودہ واجب الادا قسطیں منہا کی جاتی ہیں۔",
       "so": "• BSU: Lacagtaada asalka ah waxaa ku waajibta 2.5% Zako sanadkii; ribada bangigu ku daro waa in sadaqo guud loo bixiyo.\n• Deymaha fog (Lånekassen): waxaa la jaraa oo keliya qaybta hadda la bixinayo, ma aha deynta 20 sano oo dhan.",
       "tr": "• BSU (Gençlik Konut Tasarrufu): Yatırılan ana para nisaba ulaşırsa %2,5 zekâta tabidir; oluşan banka faizi zekât sayılmaksızın hayır işlerine aktarılır.\n• Uzun Vadeli Borçlar (Lånekassen / Konut): Çağdaş fıkıh kurullarına göre 20-30 yıllık borcun tamamı değil, yalnızca vadesi gelmiş taksitler düşülür.\n• Zorunlu sigortalar (araç trafik sigortası vb.) yasal zorunluluk sebebiyle caizdir.",
-      "ku": "• BSU: Pereyê te yê bingehîn ku gihîşt Nîsabê %2.5 zekat dikeve ser; faîza bankê wek zekat nayê jimartin û ji bo karên giştî tê dayîn.\n• Deynên demdirêj (Lånekassen): Tenê qistên niha hatine ser têne jêderxistin."
+      "ku": "• BSU: Pereyê te yê bingehîn ku gihîşt Nîsabê %2.5 zekat dikeve ser; faîza bankê wek zekat nayê jimartin û ji bo karên giştî tê dayîn.\n• Deynên demdirêj (Lånekassen): Tenê qistên niha hatine ser têne jêderxistin.",
+      "fa": "• حساب BSU و پس‌انداز بانکی: مجموع اصل پس‌انداز (پس از کسر سود ربوی که باید در مصارف عامه بدون نیت ثواب مصرف شود) در زکات شامل است.\n• صندوق‌ها و سهام (ASK / Fond): سرمایه‌گذاری در صندوق‌های حلال بدون ربا و حرام؛ زکات بر سهام تجاری ۲.۵٪ ارزش بازار، و بر سهام بلندمدت مطابق نسبت دارایی‌های زکات‌پذیر است.\n• قرض تحصیلی Lånekassen و قرض مسکن: اقساط واجب‌الادای همان سال می‌تواند از مال زکات‌پذیر کسر شود (نه کل قرض ۲۵ ساله).\n• در قراردادهای بانکی و مسکن در ناروی تا حد امکان از ربا پرهیز کرده و با اهل علم مشورت شود.",
+      "ps": "• د BSU او بانکي سپما حساب: اصلي سپما (پرته له سوده، چې سود باید له ثواب پرته په عامه خیریه چارو کې ولګول شي) په زکات کې حسابېږي.\n• صندوقونه او اسهام (ASK / Fond): په حلالو پانګونو کې پر سوداګریزو اسهامو ۲.۵٪ د بازار ارزښت زکات واجب دی.\n• د Lånekassen تعلیمي پور او د کور پور: یوازې د روان کال واجب قسطونه له زکاتي شتمنۍ څخه منفي کېدای شي (نه ټول ۲۵ کلن پور).\n• په مالي او بانکي قراردادونو کې تر وسه له سود څخه ډډه وکړئ او له عالمانو سره مشوره وکړئ."
     }
   },
   {
@@ -755,7 +912,9 @@
       "ur": "ناروے میں کام، اسکول اور کنڈرگارٹن میں حقوق (عید کی چھٹی § 18 اور KRLE)",
       "so": "Xuquuqda Shaqada, Dugsiga & Barnehage ee Norway (Fasaxa Ciidda § 18)",
       "tr": "Norveç'te İş, Okul ve Anaokulunda Haklar (Bayram İzni § 18 & KRLE)",
-      "ku": "Mafên li Kar, Dibistan û Barnehage li Norwêcê (Betlaneya Cejnê § 18)"
+      "ku": "Mafên li Kar, Dibistan û Barnehage li Norwêcê (Betlaneya Cejnê § 18)",
+      "fa": "حقوق مسلمانان در محل کار، مکتب و کودکستان در ناروی (رخصتی عید § 18 و درس KRLE)",
+      "ps": "په ناروې کې په کار، ښوونځي او وړکتون کې د مسلمانانو حقوق (د اختر رخصتي § 18 او KRLE)"
     },
     "body": {
       "ar": "• حق إجازة العيدين (Trossamfunnsloven § 18): يكفل القانون النرويجي لكل موظف أو طالب لا ينتمي للكنيسة النرويجية حق الحصول على يومَي إجازة سنوياً في أعياده الدينية (كعيد الفطر وعيد الأضحى)، بشرط إشعار جهة العمل أو المدرسة قبل 14 يوماً على الأقل. (في العمل قد يُطلب تعويض ساعات اليوم لاحقاً بالاتفاق).\n• الطعام الحلال في الروضة والمدرسة (Barnehage / SFO): يحق لولي الأمر إبلاغ الروضة أو المدرسة كتابياً بعدم تقديم لحم الخنزير أو الجيلاتين أو اللحوم غير الحلال للطفل، وتلتزم الروضات في هارستاد بتوفير بدائل نباتية أو سمك.\n• مادة الأديان (KRLE) والأنشطة المدرسية: المادة في النرويج تعريفية وموضوعية، ويحق لولي الأمر التقدم بطلب إعفاء جزئي (Fritak) من أي نشاط ذي طابع تعبّدي ديني (كحفلات الكنيسة) وفق قانون التعليم النرويجي (Opplæringslova).",
@@ -764,7 +923,9 @@
       "ur": "• عید کی چھٹی کا قانونی حق (Trossamfunnsloven § 18): ملازمین اور طلبہ کم از کم 14 دن پہلے اطلاع دے کر سال میں 2 دن اپنے مذہبی تہواروں (عیدین) پر چھٹی لے سکتے ہیں۔\n• اسکول/روضة (Barnehage) میں خوراک: والدین تحریری اطلاع دے کر بچے کے لیے خنزیر اور غیر حلال گوشت سے بچاؤ اور مچھلی یا سبزی کا متبادل طلب کر سکتے ہیں۔\n• تعلیمی قانون کے تحت کسی دوسرے مذہب کی عباداتی سرگرمی (مثلاً چرچ وزٹ) سے استثنیٰ (Fritak) لیا جا سکتا ہے۔",
       "so": "• Xaqa Fasaxa Ciidda (§ 18): Shaqaalaha iyo ardaydu waxay xaq u leeyihiin ilaa 2 maalmood oo fasax ah sannadkii iyagoo ogeysiinaya 14 maalmood ka hor.\n• Cuntada Barnehage/SFO: Waalidku waxay qoraal ku wargelin karaan in aan ilmaha la siin hilibka doofaarka.\n• Waalidku waxay xaq u leeyihiin inay ka reebaan ilmaha (Fritak) hawlaha cibaadada diimaha kale.",
       "tr": "• Bayram İzni Hakkı (Trossamfunnsloven § 18): Çalışanlar ve öğrenciler en az 14 gün önceden bildirerek dini bayramlarında yılda 2 güne kadar izin hakkına sahiptir.\n• Anaokulu ve SFO Beslenmesi: Veliler yazılı bildirimle domuz ürünleri ve jelatin yerine balık/vejetaryen seçenek talep edebilir.\n• Eğitim Yasası gereği başka bir dinin ibadet etkinliğinden (kilise ziyareti vb.) muafiyet (Fritak) talep edilebilir.",
-      "ku": "• Mafê Betlaneya Cejnê (§ 18): Karker û xwendekar bi agahdarkirina 14 rojan berê mafê 2 rojên betlaneyê di salê de hene.\n• Xwarina li Barnehage: Dê û bav dikarin bi nivîskî daxwaza xwarina bê goştê beraz bikin û ji çalakiyên olên din (Fritak) zarokên xwe azad bikin."
+      "ku": "• Mafê Betlaneya Cejnê (§ 18): Karker û xwendekar bi agahdarkirina 14 rojan berê mafê 2 rojên betlaneyê di salê de hene.\n• Xwarina li Barnehage: Dê û bav dikarin bi nivîskî daxwaza xwarina bê goştê beraz bikin û ji çalakiyên olên din (Fritak) zarokên xwe azad bikin.",
+      "fa": "• حق رخصتی اعیاد دینی (Trossamfunnsloven § 18): هر کارمند و شاگرد مسلمان در ناروی حق قانونی دارد تا ۲ روز در سال برای اعیاد خود (عید فطر و عید قربان) رخصتی بگیرد، به شرط اطلاع‌دهی حداقل ۱۴ روز قبل.\n• مکتب و کودکستان (Barnehage): والدین حق دارند خواستار غذای بدون گوشت خوک/حلال برای فرزند خود شوند و در مورد محتوای فعالیت‌های دینی در درس KRLE (طبق قانون آموزش) حق اطلاع‌رسانی و معافیت از انجام عبادات ادیان دیگر را دارند.",
+      "ps": "• د مذهبي اخترونو رخصتي (Trossamfunnsloven § 18): په ناروې کې هر مسلمان کارکوونکی او زده‌کوونکی قانوني حق لري چې په کال کې تر ۲ ورځو پورې د خپلو اخترونو (کوچنی او لوی اختر) لپاره رخصتي واخلي، په دې شرط چې لږ تر لږه ۱۴ ورځې مخکې خبر ورکړي.\n• ښوونځی او وړکتون (Barnehage): والدین حق لري د خپلو ماشومانو لپاره له خوګ پرته/حلال خواړه وغواړي او د KRLE مضمون کې د نورو ادیانو له عملي عبادتونو څخه د معافیت قانوني حق لري."
     }
   },
   {
@@ -778,7 +939,9 @@
       "ur": "سردیوں میں موزوں پر مسح اور کام کی جگہ پر نماز",
       "so": "Masaxidda Sharabaadada Xilliga Qabowga & Salaadda Shaqada",
       "tr": "Kutup Kışında Çorap/Mest Üzerine Mesh ve İş Yerinde Namaz",
-      "ku": "Meshkirina li ser Goreyan di Zivistanê de û Nimêja li Cihê Kar"
+      "ku": "Meshkirina li ser Goreyan di Zivistanê de û Nimêja li Cihê Kar",
+      "fa": "مسح بر جوراب‌های ضخیم و ادای نماز در زمستان قطبی و محل کار",
+      "ps": "په قطبي ژمي او د کار په ځای کې پر پنډو جرابو مسحه او د لمانځه ادا کول"
     },
     "body": {
       "ar": "• المسح على الجوربين والخفين في البرد الشديد: رخصة نبوية عظيمة ترفع المشقة في شتاء هارستاد؛ يُشترط لبس الجوربين (السميكين الساترين لمحل الفرض) على طهارة كاملة (بعد وضوء غُسل فيه القدمان)، ويمسح المقيم يوماً وليلة (24 ساعة من أول مسح بعد الحدث)، والمسافر ثلاثة أيام بلياليها (72 ساعة).\n• كيفية المسح: يُمسح ظاهر (أعلى) الجورب باليد المبللة من أطراف الأصابع باتجاه الساق مرة واحدة.\n• الصلاة في العمل أو الجامعة: يمكن التنسيق بلطف مع المدير لأداء الصلاة في استراحة الغداء أو في غرفة هادئة (Stillerom) خلال 5 دقائق؛ وتُعد النية الحسنة والالتزام بمواعيد العمل أفضل صورة للمسلم.",
@@ -787,10 +950,13 @@
       "ur": "• شدید سردی میں موٹے موزوں (یا چمڑے کے موزوں) پر مسح کرنا بڑی آسانی ہے۔ شرط یہ ہے کہ مکمل وضو کر کے پہنے ہوں؛ مقیم 24 گھنٹے اور مسافر 72 گھنٹے تک اوپر کے حصے پر مسح کر سکتا ہے۔\n• کام یا اسکول میں وقفے کے دوران 5 منٹ میں کسی خاموش کمرے (Stillerom) میں نماز ادا کی جا سکتی ہے۔",
       "so": "• Masaxidda sharabaadada qaro weyn (Masah) xilliga qabowga: waa inaad xirato adigoo weeso buuxda leh. Qofka deggan waa 24 saac, musaafirkuna 72 saac.\n• Shaqada ama dugsiga waxaad 5 daqiiqo ku tukan kartaa qolka xasilloon (Stillerom) xilliga nasashada.",
       "tr": "• Soğuk kış günlerinde kalın çorap/mest üzerine mesh: Tam abdestli iken giyilmiş olması şartıyla mukim 24 saat, yolcu 72 saat boyunca üst kısımdan bir kez mesh edebilir.\n• İş yerinde veya okulda mola saatinde sessiz bir odada (Stillerom) 5 dakikada namaz kılınabilir.",
-      "ku": "• Meshkirina li ser goreyên stûr di sarê zivistanê de: Bi şertê ku bi destnimêja temam hatibin lixwekirin; niştecih 24 saet û rêwî 72 saet dikare li ser rûyê jor mesh bike."
+      "ku": "• Meshkirina li ser goreyên stûr di sarê zivistanê de: Bi şertê ku bi destnimêja temam hatibin lixwekirin; niştecih 24 saet û rêwî 72 saet dikare li ser rûyê jor mesh bike.",
+      "fa": "• مسح بر جوراب (خفین / جوراب ضخیم و ساتر): اگر با وضوی کامل پوشیده شود، برای مقیم ۲۴ ساعت و برای مسافر ۷۲ ساعت مسح بر روی آن جایز است که در زمستان سرد هارستاد و در محل کار سهولت بزرگی است.\n• نماز در محل کار و مکتب: می‌توان با هماهنگی محترمانه با مدیر، در وقت استراحت (Pause) در اتاقی آرام نماز خواند؛ جهت قبله در هارستاد ۱۴۶ درجه (جنوب‌شرق) است.",
+      "ps": "• پر جرابو (موزو/پنډو جرابو) مسحه: که په پوره اودس واغوستل شي، د مقیم لپاره ۲۴ ساعته او د مسافر لپاره ۷۲ ساعته پرې مسحه کول روا دي، چې د هارسټاد په سړه هوا او د کار په ځای کې لویه اسانتیا ده.\n• په کار او ښوونځي کې لمونځ: د مدیر سره په درنښت همغږۍ کولی شئ د دمې (Pause) پر مهال په ارامه خونه کې لمونځ ادا کړئ؛ په هارسټاد کې د قبلې لوری ۱۴۶ درجې (سویل ختیځ) دی."
     }
   }
 ];
+
   window.NKS_ENUMBERS_DATA = [
   {
     "code": "E120 (Karmin / Kosjenill)",
@@ -802,7 +968,9 @@
       "ur": "کیڑوں سے حاصل ہونے والا سرخ رنگ (کارمین)؛ مٹھائیوں اور گلابی دہی میں پایا جاتا ہے، پرہیز کریں۔",
       "so": "Midab guduudan oo cayayaan laga sameeyo; ka fogow nacnaca iyo caanaha qaar.",
       "tr": "Böcekten elde edilen kırmızı boya (karmin); bazı şekerleme ve yoğurtlarda bulunur, kaçınılmalıdır.",
-      "ku": "Rengê sor ku ji kêzikan tê derxistin; xwe jê dûr bixe."
+      "ku": "Rengê sor ku ji kêzikan tê derxistin; xwe jê dûr bixe.",
+      "fa": "رنگ سرخ استخراج‌شده از حشره قرمزدانه؛ گاهی در شیرینی، نوشابه و ماست میوه‌ای یافت می‌شود. بهتر است از آن پرهیز شود.",
+      "ps": "سره رنګونه چې له یو ډول حشرې څخه جوړېږي؛ ځینې وخت په خوږو او شربتونو کې وي. ډډه ترې کول غوره دي."
     }
   },
   {
@@ -815,7 +983,9 @@
       "ur": "ناروے میں جیلیٹن عموماً خنزیر یا غیر حلال جانور سے بنتا ہے؛ صرف نباتاتی یا حلال لیبل والا استعمال کریں۔",
       "so": "Gelatin-ka Norway badanaa waa doofaar; ka fogow ilaa uu ku qoran yahay dhir ama Xalaal.",
       "tr": "Norveç'te jelatin genellikle domuz kaynaklıdır; bitkisel, balık jelatini veya Helal ibaresi yoksa kaçının.",
-      "ku": "Jelatîn li Norwêcê pir caran ji beraz e; tenê ya nebatî an Helal bikar bîne."
+      "ku": "Jelatîn li Norwêcê pir caran ji beraz e; tenê ya nebatî an Helal bikar bîne.",
+      "fa": "ژلاتین: در بازار ناروی اغلب از پوست و استخوان خوک (Svinegelatin) ساخته می‌شود؛ از آن پرهیز کنید مگر این‌که صراحتاً «حلال» یا «ماهی/گیاهی» ذکر شده باشد.",
+      "ps": "جیلاتین: په ناروې کې زیاتره د خوګ له پوستکي او هډوکو (Svinegelatin) جوړېږي؛ ډډه ترې وکړئ مګر دا چې «حلال» یا «نباتي/ماهي» پرې لیکل شوي وي."
     }
   },
   {
@@ -828,7 +998,9 @@
       "ur": "روٹی، کیک اور آئس کریم میں ایملسیفائر؛ ناروے میں زیادہ تر نباتاتی ہوتے ہیں لیکن Vegansk/Vegetabilsk چیک کریں۔",
       "so": "Wuxuu noqon karaa dhir ama xayawaan; hubi inuu ku qoran yahay «Vegetabilsk» ama «Vegansk».",
       "tr": "Ekmek, kek ve dondurmada emülgatör; çoğunlukla bitkiseldir ancak «Vegetabilsk / Vegansk» ibaresini kontrol edin.",
-      "ku": "Di nan û kekan de heye; dibe nebatî an heywanî be — li «Vegetabilsk» an «Vegansk» binêre."
+      "ku": "Di nan û kekan de heye; dibe nebatî an heywanî be — li «Vegetabilsk» an «Vegansk» binêre.",
+      "fa": "امولسیفایرهای چربی (در نان، کیک و آیس‌کریم): ممکن است گیاهی (بیشتر در نان‌های ناروی) یا حیوانی باشند؛ اگر محصول «Vegetar/Vegansk» باشد حلال است.",
+      "ps": "غوړین مرکبات (په ډوډۍ، کیک او ایسکریم کې): کیدای شي نباتي (په ناروې ډوډۍ کې زیاتره نباتي وي) یا حیواني وي؛ که «Vegetar/Vegansk» وي حلال دی."
     }
   },
   {
@@ -841,7 +1013,9 @@
       "ur": "گلیسرول عموماً نباتاتی ہوتا ہے، ویگن/ویجیٹیرین لیبل پر محفوظ ہے۔",
       "so": "Inta badan waa dhir; waa xalaal haddii alaabtu tahay Vegansk.",
       "tr": "Gliserol: çoğunlukla bitkiseldir; ürün vegan/vejetaryen ise uygundur.",
-      "ku": "Pir caran nebatî ye; eger berhem Vegansk be helal e."
+      "ku": "Pir caran nebatî ye; eger berhem Vegansk be helal e.",
+      "fa": "گلیسرول: ممکن است گیاهی (رایج‌تر) یا حیوانی باشد؛ در محصولات گیاهی یا با تأیید تولیدکننده حلال است.",
+      "ps": "ګلیسیرول: کیدای شي نباتي (ډېر عام) یا حیواني وي؛ په نباتي محصولاتو کې حلال دی."
     }
   },
   {
@@ -854,7 +1028,9 @@
       "ur": "«Mikrobiell løpe» حلال ہے (Norvegia/Jarlsberg میں)، جبکہ «Animalsk løpe» سے پرہیز کریں۔",
       "so": "«Mikrobiell løpe» waa xalaal (Norvegia/Jarlsberg); ka fogow «Animalsk løpe».",
       "tr": "«Mikrobiell løpe» mikrobiyal/helaldir (Norvegia ve Jarlsberg'de kullanılır); «Animalsk løpe» hayvansaldır.",
-      "ku": "«Mikrobiell løpe» helal e; ji «Animalsk løpe» xwe dûr bixe."
+      "ku": "«Mikrobiell løpe» helal e; ji «Animalsk løpe» xwe dûr bixe.",
+      "fa": "مایه پنیر: «Mikrobiell løpe» (میکروبی/گیاهی مانند Norvegia و Jarlsberg) حلال است؛ از «Animalsk løpe» غیرحلال پرهیز شود.",
+      "ps": "د پنیر مایه: «Mikrobiell løpe» (میکروبي/نباتي لکه Norvegia او Jarlsberg) حلاله ده؛ له «Animalsk løpe» ډډه وکړئ."
     }
   },
   {
@@ -867,7 +1043,9 @@
       "ur": "کچھ ٹافیوں پر چمک کے لیے استعمال ہوتا ہے؛ اختلافی ہے، احتیاطاً بچنا بہتر ہے۔",
       "so": "Waxaa lagu dhalaaliyaa nacnaca qaar; ka fogaanshuhu wuu ka wanaagsan yahay.",
       "tr": "Bazı şekerlemelerde parlatıcı olarak kullanılır; ihtilaflı olduğundan kaçınmak daha ihtiyatlıdır.",
-      "ku": "Li ser hin şîraniyan tê bikaranîn; xwe jê parastin çêtir e."
+      "ku": "Li ser hin şîraniyan tê bikaranîn; xwe jê parastin çêtir e.",
+      "fa": "ماده براق‌کننده از ترشحات حشره لاک برای برخی شکلات‌ها؛ در میان علما اختلاف دارد و احتیاط در پرهیز بهتر است.",
+      "ps": "ځلیدونکې ماده چې د ځانګړې حشرې له افرازاتو جوړېږي؛ په ځینو چاکلیټو کې وي، احتیاط او ډډه ترې غوره ده."
     }
   },
   {
@@ -880,7 +1058,9 @@
       "ur": "پنیر سے حاصل ہونے والا پاؤڈر؛ مائیکروبیل رینٹ سے بننے کی صورت میں حلال ہے۔",
       "so": "Waxaa laga sameeyaa farmaajada; waa xalaal marka la adeegsado mikrobiell løpe.",
       "tr": "Peynir altı suyu tozu; mikrobiyal maya kullanılan ürünlerde (Norveç'te TINE gibi) helaldir.",
-      "ku": "Toza ava penîr; dema bi mikrobiell løpe hatibe çêkirin helal e."
+      "ku": "Toza ava penîr; dema bi mikrobiell løpe hatibe çêkirin helal e.",
+      "fa": "پودر آب پنیر: اگر از پنیر با مایه میکروبی باشد (مانند بیشتر پنیرهای ناروی) حلال است؛ بهتر است در محصولات وارداتی بررسی شود.",
+      "ps": "د پنیر د اوبو پوډر: که له میکروبي مایې جوړ وي (لکه د ناروې زیاتره پنیرونه) حلال دی؛ په وارداتي توکو کې کتنه ښه ده."
     }
   },
   {
@@ -893,7 +1073,9 @@
       "ur": "عموماً سویا بین یا سورج مکھی سے بنتا ہے — حلال۔",
       "so": "Badanaa waxaa laga sameeyaa soy ama gabbaldaye — waa xalaal.",
       "tr": "Genellikle soya veya ayçiçeğinden elde edilir — helaldir.",
-      "ku": "Pir caran ji soya an gulberojê tê çêkirin — helal e."
+      "ku": "Pir caran ji soya an gulberojê tê çêkirin — helal e.",
+      "fa": "لسیتین (معمولاً از سویا، آفتابگردان یا تخم‌مرغ): کاملاً حلال و مباح است.",
+      "ps": "لیسیتین (زیاتره له سویا، لمرګلي یا هګۍ څخه): بشپړ حلال او روا دی."
     }
   },
   {
@@ -906,7 +1088,9 @@
       "ur": "پھلوں اور سمندری پودوں سے بنے 100% نباتاتی اجزاء — حلال۔",
       "so": "100% dhir ah (beddelka gelatin-ka) — had iyo jeer waa xalaal.",
       "tr": "Meyve ve deniz yosunundan elde edilen %100 bitkisel jelleştiriciler — helaldir.",
-      "ku": "Ji fêkî û giyayên deryayê, %100 nebatî — helal e."
+      "ku": "Ji fêkî û giyayên deryayê, %100 nebatî — helal e.",
+      "fa": "جایگزین‌های کاملاً گیاهی ژلاتین (از میوه‌ها و جلبک دریایی): ۱۰۰٪ حلال و ایمن.",
+      "ps": "د جیلاتین بشپړ نباتي بدیلونه (له مېوو او سمندري بوټو): ۱۰۰٪ حلال او پاک دي."
     }
   },
   {
@@ -919,7 +1103,9 @@
       "ur": "سٹرک ایسڈ اور وٹامن سی — مکمل حلال۔",
       "so": "Asiidhka liinta iyo Vitamin C — gebi ahaanba waa xalaal.",
       "tr": "Sitrik asit (E330) ve C vitamini (E300) — tamamen helaldir.",
-      "ku": "Asîda lîmonê û vîtamîn C — bi tevahî helal e."
+      "ku": "Asîda lîmonê û vîtamîn C — bi tevahî helal e.",
+      "fa": "اسید سیتریک و ویتامین C: ترکیبات گیاهی/معدنی کاملاً حلال و بی‌خطر.",
+      "ps": "سیټریک اسید او ویټامین C: نباتي او معدني مرکبات دي، بشپړ حلال دي."
     }
   },
   {
@@ -932,7 +1118,9 @@
       "ur": "عام سرکہ اور سیب کا سرکہ حلال ہے؛ البتہ شراب (Vin/Alkohol) والے ساس سے پرہیز کریں۔",
       "so": "Khalka caadiga ah waa xalaal; ka fogow maraqyada ay ku jirto khamri (Vin).",
       "tr": "Sirke ve elma sirkesi helaldir; ancak şarap veya alkol (Rødvin, Hvitvin) içeren soslardan kaçınılmalıdır.",
-      "ku": "Sîrke helal e; lê ji sosên ku şerab (Vin) tê de heye xwe dûr bixe."
+      "ku": "Sîrke helal e; lê ji sosên ku şerab (Vin) tê de heye xwe dûr bixe.",
+      "fa": "سرکه طبیعی و سرکه سیب (Eddik): به اجماع حلال است؛ اما از سس‌ها یا سرکه‌هایی که الکل/شراب (Alkohol/Vin) به آن اضافه شده پرهیز شود.",
+      "ps": "طبیعي سرکه او د مڼو سرکه (Eddik): په اتفاق سره حلاله ده؛ خو له هغو سرکو او ساسونو ډډه وکړئ چې الکول یا شراب (Vin) پکې ګډ وي."
     }
   },
   {
@@ -945,7 +1133,9 @@
       "ur": "بیکنگ پاؤڈر اور خمیر — مکمل حلال۔",
       "so": "Khamiirka rootiga — gebi ahaanba waa xalaal.",
       "tr": "Kabartma tozu ve ekmek mayası — tamamen helaldir.",
-      "ku": "Hevîrtirş û toza pijandinê — bi tevahî helal e."
+      "ku": "Hevîrtirş û toza pijandinê — bi tevahî helal e.",
+      "fa": "بکینگ‌پودر (Bakepulver) و خمیرمایه نان (Gjær): کاملاً حلال و مباح است.",
+      "ps": "بیکینګ پوډر (Bakepulver) او خمیرمایه (Gjær): بشپړ حلال او روا دي."
     }
   }
 ];

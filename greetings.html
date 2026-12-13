@@ -9,15 +9,15 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https: wss:;" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Hilsener &amp; kondolanser — Nor Kultursenter Harstad" />
-  <meta property="og:image" content="https://norkultursenter.no/images/logo-main.png?v=10.67" />
+  <meta property="og:image" content="https://norkultursenter.no/images/logo-main.png?v=10.68" />
   <script>
-    (function(){try{var l=localStorage.getItem("nks_lang")||"nb";if(/^(nb|en|ar|ur|so|tr|ku)$/.test(l)){document.documentElement.lang=l;document.documentElement.dir=(l==="ar"||l==="ur")?"rtl":"ltr";}}catch(e){}})();
+    (function(){try{var l=localStorage.getItem("nks_lang")||"nb";if(/^(nb|en|ar|ur|fa|ps|so|tr|ku)$/.test(l)){document.documentElement.lang=l;document.documentElement.dir=(l==="ar"||l==="ur"||l==="fa"||l==="ps")?"rtl":"ltr";}}catch(e){}})();
   </script>
-  <link rel="icon" type="image/png" href="images/logo-main.png?v=10.67" />
+  <link rel="icon" type="image/png" href="images/logo-main.png?v=10.68" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=10.67" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=10.68" />
   <style id="nks-news-typography-styles">
     .news-card-title {
       font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif !important;
@@ -53,12 +53,16 @@
     }
     html[dir="rtl"] .site-header .brand-text,
     html[lang="ar"] .site-header .brand-text,
-    html[lang="ur"] .site-header .brand-text {
+    html[lang="ur"] .site-header .brand-text,
+    html[lang="fa"] .site-header .brand-text,
+    html[lang="ps"] .site-header .brand-text {
       gap: 8px !important;
     }
     html[dir="rtl"] .site-header .brand-name,
     html[lang="ar"] .site-header .brand-name,
-    html[lang="ur"] .site-header .brand-name {
+    html[lang="ur"] .site-header .brand-name,
+    html[lang="fa"] .site-header .brand-name,
+    html[lang="ps"] .site-header .brand-name {
       line-height: 1.32 !important;
       padding-bottom: 1px !important;
     }
@@ -71,7 +75,9 @@
       }
       html[dir="rtl"] .site-header .brand-text,
       html[lang="ar"] .site-header .brand-text,
-      html[lang="ur"] .site-header .brand-text {
+      html[lang="ur"] .site-header .brand-text,
+    html[lang="fa"] .site-header .brand-text,
+    html[lang="ps"] .site-header .brand-text {
         gap: 7px !important;
       }
     }
@@ -375,7 +381,7 @@
     <div class="container header-inner">
       <a href="index.html" class="brand-link">
         <div class="header-logo-wrap">
-          <img src="images/logo-main.png?v=10.67" alt="Nor Kultursenter Harstad" />
+          <img src="images/logo-main.png?v=10.68" alt="Nor Kultursenter Harstad" />
         </div>
         <div class="brand-text">
           <span class="brand-name">Nor Kultursenter</span>
@@ -388,6 +394,8 @@
           <option value="nb">🇳🇴 Norsk</option>
           <option value="en">🇬🇧 English</option>
           <option value="ur">🇵🇰 اردو</option>
+          <option value="fa">🇦🇫 دری</option>
+          <option value="ps">🇦🇫 پښتو</option>
           <option value="so">🇸🇴 Soomaali</option>
           <option value="tr">🇹🇷 Türkçe</option>
           <option value="ku">☀️ Kurdî</option>
@@ -416,9 +424,9 @@
     </div>
   </main>
 
-  <script src="js/translations.js?v=10.67"></script>
-  <script src="js/site-data.js?v=10.67"></script>
-  <script src="js/auth-admin.js?v=10.67"></script>
+  <script src="js/translations.js?v=10.68"></script>
+  <script src="js/site-data.js?v=10.68"></script>
+  <script src="js/auth-admin.js?v=10.68"></script>
   <script>
     (function () {
       const U = window.NKS_UTILS;
@@ -432,6 +440,8 @@
           nb: { title: "Gratulerer med høytiden til familiene i Harstad", message: "Styret ved Nor Kultursenter sender de varmeste hilsener og ønsker om fred, glede og velsignelse." },
           en: { title: "Warmest Eid & Holiday Greetings to Families in Harstad", message: "The board of Nor Kultursenter extends warm wishes for peace, joy, and blessings to all families." },
           ur: { title: "ہارسٹاڈ کے خاندانوں کو عید مبارک", message: "نور کلچرل سینٹر کی انتظامیہ تمام خاندانوں کو دل کی گہرائیوں سے مبارکباد پیش کرتی ہے۔" },
+          fa: { title: "عید مبارک برای خانواده‌های گرامی در هارستاد", message: "هیئت مدیره مرکز فرهنگی نور بهترین تبریکات و آرزوهای صلح، خوشی و برکت را به همه خانواده‌ها تقدیم می‌دارد." },
+          ps: { title: "د هارسټاد درنو کورنیو ته د اختر مبارکي", message: "د نور کلتوري مرکز اداره ټولو کورنیو ته د زړه له کومې د اختر مبارکي او د سولې او برکت دعاوې وړاندې کوي." },
           so: { title: "Ciid Mubarak qoysaska reer Harstad", message: "Guddiga Nor Kultursenter wuxuu hambalyo iyo duco u dirayaa dhammaan qoysaska." },
           tr: { title: "Harstad ailelerine mübarek bayram dileklerimizle", message: "Nor Kultursenter yönetimi tüm ailelere sağlık, huzur ve bereket diler." },
           ku: { title: "Cejna we pîroz be ji bo malbatên li Harstad", message: "Desteya rêveber a Nor Kultursenter pîrozbahiyeke germ pêşkêşî hemû malbatan dike." },
@@ -441,6 +451,8 @@
           nb: { title: "Gratulerer med bryllupet til familien i fellesskapet", message: "Vi ønsker ekteparet et liv fylt med kjærlighet, harmoni og velsignelse." },
           en: { title: "Congratulations on the Blessed Marriage", message: "May Allah bless the couple and unite them in goodness and happiness." },
           ur: { title: "نکاح و شادی کی دلی مبارکباد", message: "اللہ تعالیٰ نوبیاہتا جوڑے کو برکت، محبت اور سکون عطا فرمائے۔" },
+          fa: { title: "تبریک ازدواج خجسته خانواده گرامی مرکز", message: "خداوند به زوج جوان برکت، محبت، خوشبختی و آرامش عطا فرماید." },
+          ps: { title: "د درنې کورنۍ د مبارک واده مبارکي", message: "الله تعالی دې نوي جوړې ته برکت، مینه، خوښي او سکون ورکړي." },
           so: { title: "Hambalyo aroos barakaysan", message: "Alle ha barakeeyo lamaanaha cusub, khayr iyo farxadna ha mideeyo." },
           tr: { title: "Mutlu evlilik için en içten tebriklerimizle", message: "Allah çiftimize saadet, muhabbet ve bereket versin." },
           ku: { title: "Pîrozbahiyeke ji dil ji bo zewaca pîroz", message: "Xwedê bereketa xwe bide ser zewaca wan." },
@@ -450,6 +462,8 @@
           nb: { title: "Våre varmeste kondolanser ved bortgang i fellesskapet", message: "Vi lyser fred over minnet og ber om styrke og tålmodighet for familien." },
           en: { title: "Heartfelt Condolences to the Bereaved Family", message: "To Allah we belong and to Him we return; may the departed rest in mercy and peace." },
           ur: { title: "مرحوم کے اہلِ خانہ سے دلی تعزیت", message: "انا للہ وانا الیہ راجعون؛ اللہ مرحوم کی مغفرت فرمائے اور اہلِ خانہ کو صبر دے۔" },
+          fa: { title: "تسلیت و همدردی صمیمانه به خانواده مرحوم", message: "إنا لله وإنا إليه راجعون؛ از خداوند برای مرحوم رحمت و مغفرت و برای بازماندگان صبر جمیل مسألت داریم." },
+          ps: { title: "د مرحوم درنې کورنۍ ته د زړه له کومې تسلیت", message: "إنا لله وإنا إليه راجعون؛ الله دې مرحوم ته جنت الفردوس او کورنۍ ته یې جمیل صبر ورکړي." },
           so: { title: "Tacsi tiiraanyo leh oo ku socota qoyska", message: "Innaa lillaahi wa innaa ilayhi raajicuun; Eebbe ha u naxariisto marxuumka." },
           tr: { title: "Merhumun ailesine başsağlığı ve sabır dileriz", message: "İnna lillah ve inna ileyhi raciun; merhuma rahmet, ailesine sabır dileriz." },
           ku: { title: "Sersaxiya ji dil ji bo malbata koçkirî", message: "Înna lîllah û înna îleyhî racîûn; Xwedê rehma xwe lê bike." },
@@ -462,6 +476,8 @@
         en: { title: "💐 Greetings & Condolences", sub: "All greetings and condolences for families in Harstad", back: "← Home", all: "All", gr: "🎉 Greetings", co: "🕊️ Condolences", badgeGr: "🎉 Greeting", badgeCo: "🕊️ Condolence" },
         ar: { title: "💐 مناسبات اجتماعية", sub: "جميع التهاني والمواساة لأسر الجالية في هارستاد", back: "← الرئيسية", all: "الكل", gr: "🎉 التهاني", co: "🕊️ التعازي", badgeGr: "🎉 تهنئة", badgeCo: "🕊️ تعزية ومواساة" },
         ur: { title: "💐 مبارکباد اور تعزیت", sub: "ہارسٹاڈ کے خاندانوں کے لیے تمام مبارکباد اور تعزیت", back: "← ہوم", all: "سب", gr: "🎉 مبارکباد", co: "🕊️ تعزیت", badgeGr: "🎉 مبارکباد", badgeCo: "🕊️ تعزیت" },
+        fa: { title: "💐 مناسبت‌های اجتماعی (تبریک و تسلیت)", sub: "تمام تبریکات و پیام‌های تسلیت برای خانواده‌های هارستاد", back: "← صفحه اصلی", all: "همه", gr: "🎉 تبریکات", co: "🕊️ تسلیت‌ها", badgeGr: "🎉 تبریک", badgeCo: "🕊️ تسلیت و همدردی" },
+        ps: { title: "💐 ټولنیزې مناسبتونه (مبارکي او تسلیت)", sub: "د هارسټاد کورنیو لپاره ټولې مبارکۍ او د تسلیت پیغامونه", back: "← اصلي پاڼه", all: "ټول", gr: "🎉 مبارکۍ", co: "🕊️ تسلیتونه", badgeGr: "🎉 مبارکي", badgeCo: "🕊️ تسلیت او خواخوږي" },
         so: { title: "💐 Hambalyo & Tacsi", sub: "Dhammaan hambalyada iyo tacsida qoysaska Harstad", back: "← Bogga hore", all: "Dhammaan", gr: "🎉 Hambalyo", co: "🕊️ Tacsi", badgeGr: "🎉 Hambalyo", badgeCo: "🕊️ Tacsi" },
         tr: { title: "💐 Tebrikler & Taziye", sub: "Harstad aileleri için tüm tebrik ve taziye kartları", back: "← Ana Sayfa", all: "Tümü", gr: "🎉 Tebrikler", co: "🕊️ Taziye", badgeGr: "🎉 Tebrikler", badgeCo: "🕊️ Taziye" },
         ku: { title: "💐 Pîrozbahî & Sersaxî", sub: "Hemû pîrozbahî û sersaxî ji bo malbatên li Harstad", back: "← Serûpel", all: "Hemû", gr: "🎉 Pîrozbahî", co: "🕊️ Sersaxî", badgeGr: "🎉 Pîrozbahî", badgeCo: "🕊️ Sersaxî" }
@@ -505,7 +521,7 @@
         const obj = item && item[field];
         const raw = (obj && typeof obj === "object" && obj[lang]) ? String(obj[lang]).trim() : "";
         const arVal = (obj && typeof obj === "object" && obj.ar) ? String(obj.ar).trim() : "";
-        const badArabic = lang !== "ar" && lang !== "ur" && isArabic(raw);
+        const badArabic = !["ar", "ur", "fa", "ps"].includes(lang) && isArabic(raw);
         const dupArabic = lang !== "ar" && arVal && raw === arVal;
         if (raw && !badArabic && !dupArabic) return raw;
 
@@ -525,7 +541,7 @@
         const dict = (window.NKS_I18N && window.NKS_I18N[lang]) || {};
         const ui = UI_LABELS[lang] || UI_LABELS.nb;
         document.documentElement.lang = lang;
-        document.documentElement.dir = dict.dir || (lang === "ar" || lang === "ur" ? "rtl" : "ltr");
+        document.documentElement.dir = dict.dir || (["ar", "ur", "fa", "ps"].includes(lang) ? "rtl" : "ltr");
         const bn = document.querySelector(".brand-name");
         const bs = document.querySelector(".brand-sub");
         if (bn && dict.brandName) bn.textContent = dict.brandName;
@@ -534,7 +550,7 @@
         if (sel) sel.value = lang;
 
         const customTitle = S && S.get().settings && S.get().settings.greetingsTitle && S.get().settings.greetingsTitle[lang];
-        const cleanCustom = (customTitle && !(lang !== "ar" && lang !== "ur" && isArabic(customTitle))) ? customTitle : "";
+        const cleanCustom = (customTitle && !(!["ar", "ur", "fa", "ps"].includes(lang) && isArabic(customTitle))) ? customTitle : "";
         document.getElementById("gr-page-title").textContent = cleanCustom || ui.title;
         document.getElementById("gr-page-sub").textContent = ui.sub;
         const backBtn = document.querySelector('a[href="index.html#greetings-section"]');
@@ -574,7 +590,7 @@
                 <p class="occasion-msg">${esc(msgTxt)}</p>
                 <div class="occasion-foot">
                   <span class="occasion-date">📅 ${esc(item.date || "")}</span>
-                  <a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🔗 https://norkultursenter.no/greetings.html?id=" + encodeURIComponent(item.id || "") + "\n🌐 https://norkultursenter.no/")}" target="_blank" rel="noopener noreferrer" class="btn-wa-share occasion-wa-btn" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.67" class="wa-ico-img" alt="" /></a>
+                  <a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🔗 https://norkultursenter.no/greetings.html?id=" + encodeURIComponent(item.id || "") + "\n🌐 https://norkultursenter.no/")}" target="_blank" rel="noopener noreferrer" class="btn-wa-share occasion-wa-btn" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.68" class="wa-ico-img" alt="" /></a>
                 </div>
               </div>
             </article>`;
@@ -613,6 +629,6 @@
   <!-- Real-time Firebase Cloud Firestore Sync (norkultursenter-harstad) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-sync.js?v=10.67"></script>
+  <script src="js/firebase-sync.js?v=10.68"></script>
 </body>
 </html>
