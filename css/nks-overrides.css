@@ -3598,3 +3598,108 @@ textarea:focus-visible {
   padding-top: 4px;
   border-top: 1px dashed #cbd5e1;
 }
+
+
+/* --- nks-v75-realistic-icons-and-universal-cms --- */
+.nks-ico-inline,
+.enc-cat-ico,
+.enc-item-ico,
+.hg-tab-ico {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+  vertical-align: middle;
+  filter: drop-shadow(0 1px 2px rgba(11, 34, 57, 0.2));
+}
+.enc-item-ico {
+  width: 24px;
+  height: 24px;
+}
+.section-title-with-ico {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-ico-inline {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(11, 34, 57, 0.22));
+}
+.nks-heading-ico,
+.enc-sum-title,
+.ig-card-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.filter-pill-ico,
+.admin-tab-ico {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cms-top-banner {
+  background: linear-gradient(135deg, #f8fbff 0%, #eef5fc 100%);
+  border: 1.5px solid #cbd7e6;
+  border-inline-start: 4px solid #c99738;
+  border-radius: 12px;
+  padding: 13px 15px;
+}
+.cms-card {
+  background: #ffffff;
+  border: 1.5px solid #dce4ee;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.cms-edit-box {
+  background: #f8fbff;
+  border: 1px dashed #b9cbe0;
+  border-radius: 10px;
+  padding: 12px;
+}
+.cms-text-row {
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  background: #fafcff;
+}
+.cms-text-row.is-custom {
+  border-color: #c99738;
+  background: #fffdf6;
+}
+.cms-text-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 0.82rem;
+}
+.cms-text-row-head code {
+  font-size: 0.72rem;
+  color: #64748b;
+  background: #eef2f7;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+.cms-text-row-acts {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+.cms-custom-pill {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 99px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+}

@@ -37,6 +37,7 @@
     fuelStSub: { nb: "Drivstoffstasjoner i Harstad (enkeltvis):", en: "Harstad Fuel Stations (Individual Show/Hide):", ar: "محطات الوقود في هارستاد (إظهار/إخفاء فردي):", so: "Kaalimaha Shidaalka Harstad (Mid mid):", tr: "Harstad Akaryakıt İstasyonları (Tek Tek):", ku: "Îstasyonên Şewatê li Harstad (Yek bi yek):", ur: "ہارسٹاڈ ایندھن اسٹیشنز (انفرادی):", fa: "ایستگاه‌های تیل هارستاد (فردی):", ps: "د هارسټاد د تیلو پمپونه (جلا جلا):" },
     auditTitle: { nb: "📋 Aktivitetslogg for administratorer (siste 25)", en: "📋 Admin Activity Audit Log (Last 25 Actions)", ar: "📋 سجل نشاط المشرفين (آخر 25 عملية)", so: "📋 Diiwaanka Hawlaha Maamulka (25-kii u dambeeyay)", tr: "📋 Yönetici İşlem Günlüğü (Son 25 İşlem)", ku: "📋 Tomara Çalakiyên Rêveberan (25 yên dawî)", ur: "📋 منتظم کی سرگرمیوں کا ریکارڈ (آخری 25)", fa: "📋 گزارش فعالیت مدیران (۲۵ مورد آخر)", ps: "📋 د مدیرانو د فعالیتونو ریکارډ (وروستي ۲۵)" },
     clearLog: { nb: "Tøm logg", en: "Clear Log", ar: "مسح السجل", so: "Nadiifi", tr: "Günlüğü Temizle", ku: "Tomarê Paqij bike", ur: "ریکارڈ صاف کریں", fa: "پاک کردن گزارش", ps: "ریکارډ پاکول" },
+    encFndVis: { nb: "🏛️ Vis seksjon «Om Islam, troslære & Tawhid»", en: "🏛️ About Islam, Creed & Tawhid Section", ar: "🏛️ عرض قسم التعريف بالإسلام والعقيدة والتوحيد", so: "🏛️ Qaybta Hordhaca Islaamka & Tawxiidka", tr: "🏛️ İslam'a Giriş & Tevhid Bölümü", ku: "🏛️ Beşa Derbarê Îslamê & Tewhîd", ur: "🏛️ تعارفِ اسلام، عقیدہ اور توحید سیکشن", fa: "🏛️ نمایش بخش آشنایی با اسلام و توحید", ps: "🏛️ د اسلام پېژندنې او توحید برخه" },
     gIslamVis: { nb: "🌙 Interaktiv guide: Hvordan bli muslim", en: "🌙 Interactive Guide: How to Enter Islam", ar: "🌙 الدليل التفاعلي: كيف تدخل في الإسلام", so: "🌙 Hagaha: Sida Loo Soo Galo Islaamka", tr: "🌙 Etkileşimli Rehber: İslam'a Nasıl Girilir", ku: "🌙 Rêbera Çalak: Çawa Dikevin Îslamê", ur: "🌙 انٹرایکٹو گائیڈ: اسلام میں داخل ہونا", fa: "🌙 راهنمای تعاملی: چگونه مسلمان شویم", ps: "🌙 تعاملي لارښود: اسلام ته داخلېدل" },
     gWuduVis:  { nb: "💧 Interaktiv guide: Lær Wudu (10 trinn)", en: "💧 Interactive Guide: Learn Wudu (10 Steps)", ar: "💧 الدليل التفاعلي: تعليم الوضوء (10 خطوات)", so: "💧 Hagaha Waysada (10 Tallaabo)", tr: "💧 Etkileşimli Abdest Rehberi (10 Adım)", ku: "💧 Rêbera Destnimêjê (10 Gav)", ur: "🌙 انٹرایکٹو وضو گائیڈ (10 مراحل)", fa: "💧 راهنمای تعاملی وضو (۱۰ مرحله)", ps: "💧 د اودس تعاملي لارښود (۱۰ پړاوونه)" },
     gPrayerVis:{ nb: "🕌 Interaktiv guide: Lær Bønn (12 trinn)", en: "🕌 Interactive Guide: Learn Prayer (12 Steps)", ar: "🕌 المحاكي التفاعلي: تعليم الصلاة (12 خطوة)", so: "🕌 Barashada Salaadda (12 Tallaabo)", tr: "🕌 Etkileşimli Namaz Rehberi (12 Adım)", ku: "🕌 Rêbera Nimêjê (12 Gav)", ur: "🕌 انٹرایکٹو نماز گائیڈ (12 مراحل)", fa: "🕌 شبیه‌ساز تعاملی نماز (۱۲ مرحله)", ps: "🕌 د لمانځه تعاملي لارښود (۱۲ پړاوونه)" },
@@ -267,6 +268,10 @@
       };
       admGrTabBtn.textContent = grTabMap[lang] || grTabMap.nb;
     }
+    const admCmsTabBtn = document.getElementById("adm-tab-cms-btn") || document.querySelector('[data-adm-tab="adm-cms"]');
+    if (admCmsTabBtn && window.__NKS_ADM_CMS && typeof window.__NKS_ADM_CMS.getTabLabel === "function") {
+      admCmsTabBtn.textContent = window.__NKS_ADM_CMS.getTabLabel(lang);
+    }
     const admDispTabBtn = document.getElementById("adm-tab-display-btn") || document.querySelector('[data-adm-tab="adm-display"]');
     if (admDispTabBtn) {
       const dispTabMap = {
@@ -313,7 +318,9 @@
     if (hasPermission("adm-community")) renderAdmCommunity();
     if (hasPermission("adm-settings")) renderAdmSettings();
     if (hasPermission("adm-greetings")) renderAdmGreetings();
-    if (isSuperAdmin()) { renderAdmDisplay(); renderAdmUsers(); }
+    if (hasPermission("adm-cms") && window.__NKS_ADM_CMS && typeof window.__NKS_ADM_CMS.renderAdmCms === "function") window.__NKS_ADM_CMS.renderAdmCms();
+    if (hasPermission("adm-display")) renderAdmDisplay();
+    if (hasPermission("adm-display")) renderAdmUsers();
   }
 
   let editingDhikrId = null;
@@ -496,7 +503,7 @@
         <td style="white-space:normal;min-width:200px;"><strong>${escapeHtml(d.arabic || "")}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(pickLang(d.text, lang))}</small></td>
         <td>${escapeHtml(pickLang(d.season, lang))}${d.priorityOnly ? " ⭐" : ""}</td>
         <td>${escapeHtml(d.startDate || "∞")} → ${escapeHtml(d.endDate || "∞")}</td>
-        <td style="text-align:center;">${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-dh-chk" data-id="${d.id}" ${d.active ? "checked" : ""} title="👁️" />` : (d.active ? "✅" : "⏸️")}</td>
+        <td style="text-align:center;">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-dh-chk" data-id="${d.id}" ${d.active ? "checked" : ""} title="👁️" />` : (d.active ? "✅" : "⏸️")}</td>
         <td>
           <button type="button" class="btn btn-outline btn-sm adm-edit-dh" data-id="${d.id}">${escapeHtml(tMain("btnEdit"))}</button>
           <button type="button" class="btn btn-outline btn-sm adm-tog-dh" data-id="${d.id}">${d.active ? "⏸️" : "▶️"}</button>
@@ -705,7 +712,7 @@
 
     box.querySelectorAll(".adm-edit-dh").forEach(b => b.addEventListener("click", () => { editingDhikrId = b.dataset.id; renderAdmDhikr(); }));
     box.querySelectorAll(".adm-vis-dh-chk").forEach(chk => chk.addEventListener("change", () => {
-      if (!isSuperAdmin()) return;
+      if (!hasPermission("adm-display")) return;
       const it = STORE.customWisdom.find(x => x.id === chk.dataset.id);
       if (it) { it.active = chk.checked; saveStore(); renderAdmDhikr(); renderAdmDisplay(); }
     }));
@@ -776,7 +783,7 @@
     }).join("");
 
     const sortedAdmNews = (STORE.news || []).slice().sort((a, b) => String((b && b.date) || "").localeCompare(String((a && a.date) || "")));
-    const superCanVis = isSuperAdmin();
+    const superCanVis = hasPermission("adm-display");
     const newsListHtml = sortedAdmNews.map(n => `
       <tr style="${n.visible === false ? "opacity:0.55;background:#f8fafc;" : ""}">
         ${superCanVis ? `<td style="text-align:center;"><input type="checkbox" class="adm-vis-chk adm-vis-news-chk" data-id="${n.id}" ${n.visible !== false ? "checked" : ""} title="👁️" /></td>` : ""}
@@ -952,7 +959,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.83" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.84" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -1203,7 +1210,7 @@
 
     box.querySelectorAll(".adm-vis-news-chk").forEach(chk => {
       chk.addEventListener("change", () => {
-        if (!isSuperAdmin()) return;
+        if (!hasPermission("adm-display")) return;
         const item = (STORE.news || []).find(n => n.id === chk.dataset.id);
         if (item) {
           item.visible = chk.checked;
@@ -1295,7 +1302,7 @@
           <span style="${tk.important ? "color:#c81e1e;font-weight:400;" : ""}">${escapeHtml(pickLang(tk.text, lang))}</span>
         </td>
         <td>${escapeHtml(tk.startDate || "—")} → ${escapeHtml(tk.endDate || "—")}</td>
-        <td style="text-align:center;">${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-tk-chk" data-id="${tk.id}" ${tk.active ? "checked" : ""} title="👁️" />` : (tk.active ? "✅" : "⏸️")}</td>
+        <td style="text-align:center;">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-tk-chk" data-id="${tk.id}" ${tk.active ? "checked" : ""} title="👁️" />` : (tk.active ? "✅" : "⏸️")}</td>
         <td style="white-space:nowrap;">
           <button type="button" class="btn ${tk.important ? "btn-danger" : "btn-outline"} btn-sm adm-imp-tk" data-id="${tk.id}" title="${escapeHtml(tkImp.toggleTitle)}">🚨</button>
           <button type="button" class="btn btn-outline btn-sm adm-edit-tk" data-id="${tk.id}">${escapeHtml(tMain("btnEdit"))}</button>
@@ -1467,7 +1474,7 @@
     }));
 
     box.querySelectorAll(".adm-vis-tk-chk").forEach(chk => chk.addEventListener("change", () => {
-      if (!isSuperAdmin()) return;
+      if (!hasPermission("adm-display")) return;
       const item = STORE.ticker.find(t => t.id === chk.dataset.id);
       if (item) { item.active = chk.checked; saveStore(); renderAdmTicker(); renderAdmDisplay(); }
     }));
@@ -1743,7 +1750,7 @@
         </div>
         <div class="gallery-caption" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
           <span style="display:inline-flex;align-items:center;gap:6px;">
-            ${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-ph-chk" data-id="${p.id}" ${p.visible !== false ? "checked" : ""} title="👁️" />` : ""}
+            ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-ph-chk" data-id="${p.id}" ${p.visible !== false ? "checked" : ""} title="👁️" />` : ""}
             <span>${escapeHtml(pickLang(p.caption, lang))}</span>
           </span>
           <button type="button" class="btn btn-danger btn-sm adm-del-photo" data-id="${p.id}">&times;</button>
@@ -1753,7 +1760,7 @@
 
     const videoRows = (STORE.gallery.videos || []).map(v => `
       <tr style="${v.visible === false ? "opacity:0.55;" : ""}">
-        <td style="white-space:normal;">${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-vid-chk" data-id="${v.id}" ${v.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}${escapeHtml(pickLang(v.title, lang))}</td>
+        <td style="white-space:normal;">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-vid-chk" data-id="${v.id}" ${v.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}${escapeHtml(pickLang(v.title, lang))}</td>
         <td>${escapeHtml(v.category)}</td>
         <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(v.url)}</td>
         <td><button type="button" class="btn btn-danger btn-sm adm-del-video" data-id="${v.id}">${escapeHtml(tMain("btnDelete"))}</button></td>
@@ -1854,12 +1861,12 @@
     });
 
     box.querySelectorAll(".adm-vis-ph-chk").forEach(chk => chk.addEventListener("change", () => {
-      if (!isSuperAdmin()) return;
+      if (!hasPermission("adm-display")) return;
       const it = (STORE.gallery.photos || []).find(p => p.id === chk.dataset.id);
       if (it) { it.visible = chk.checked; saveStore(); renderAdmDisplay(); }
     }));
     box.querySelectorAll(".adm-vis-vid-chk").forEach(chk => chk.addEventListener("change", () => {
-      if (!isSuperAdmin()) return;
+      if (!hasPermission("adm-display")) return;
       const it = (STORE.gallery.videos || []).find(v => v.id === chk.dataset.id);
       if (it) { it.visible = chk.checked; saveStore(); renderAdmDisplay(); }
     }));
@@ -2159,7 +2166,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.83" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.84" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -2310,7 +2317,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.83" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.84" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -2760,7 +2767,7 @@
 
     box.innerHTML = `
       <!-- 1. Section Visibility Toggles (Super-Admin "admin" ONLY) -->
-      ${isSuperAdmin() ? `<div style="border:1.5px solid #cbd7e6;border-radius:12px;padding:14px;background:#f7fbff;margin-bottom:18px;">
+      ${hasPermission("adm-display") ? `<div style="border:1.5px solid #cbd7e6;border-radius:12px;padding:14px;background:#f7fbff;margin-bottom:18px;">
         <h4 style="margin:0 0 10px;color:var(--andalus-deep);">👁️ ${escapeHtml(L.visHead)}</h4>
         <div class="form-grid-2" style="gap:8px;margin-bottom:12px;">
           <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.88rem;cursor:pointer;"><input type="checkbox" id="vis-ticker" ${vis.ticker !== false ? "checked" : ""} /><span>${escapeHtml(L.visTicker)}</span></label>
@@ -2812,7 +2819,7 @@
 
     const saveVisBtn = document.getElementById("adm-save-vis");
     if (saveVisBtn) saveVisBtn.addEventListener("click", () => {
-      if (!isSuperAdmin()) return;
+      if (!hasPermission("adm-display")) return;
       STORE.visibility = mergeVisibility(STORE.visibility, {
         ticker: document.getElementById("vis-ticker").checked,
         currency: document.getElementById("vis-currency").checked,
@@ -3388,7 +3395,7 @@
         .sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0) || String(b.date || "").localeCompare(String(a.date || "")))
         .map(d => `
           <tr style="${d.visible === false ? "opacity:0.55;background:#f8fafc;" : ""}">
-            ${isSuperAdmin() ? `<td style="text-align:center;"><input type="checkbox" class="adm-vis-chk adm-vis-aa-chk" data-id="${escapeHtml(d.id)}" ${d.visible !== false ? "checked" : ""} title="👁️" /></td>` : ""}
+            ${hasPermission("adm-display") ? `<td style="text-align:center;"><input type="checkbox" class="adm-vis-chk adm-vis-aa-chk" data-id="${escapeHtml(d.id)}" ${d.visible !== false ? "checked" : ""} title="👁️" /></td>` : ""}
             <td style="font-weight:800;">${escapeHtml(d.year || "")}</td>
             <td>${escapeHtml(catMap[d.category] || d.category || "")}</td>
             <td style="white-space:normal;min-width:180px;"><strong>${escapeHtml(pickLang(d.title, lang))}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(d.date || "")}</small></td>
@@ -3450,7 +3457,7 @@
 
         <div class="table-responsive" style="margin-top:14px;">
           <table class="data-table">
-            <thead><tr>${isSuperAdmin() ? "<th>👁️</th>" : ""}<th>${escapeHtml(L.yearLbl)}</th><th>${escapeHtml(L.catLbl)}</th><th>${escapeHtml(L.colDoc)}</th><th>${escapeHtml(L.colPdf)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+            <thead><tr>${hasPermission("adm-display") ? "<th>👁️</th>" : ""}<th>${escapeHtml(L.yearLbl)}</th><th>${escapeHtml(L.catLbl)}</th><th>${escapeHtml(L.colDoc)}</th><th>${escapeHtml(L.colPdf)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
             <tbody>${rowsHtml}</tbody>
           </table>
         </div>
@@ -3545,7 +3552,7 @@
       });
 
       wrap.querySelectorAll(".adm-vis-aa-chk").forEach(chk => chk.addEventListener("change", () => {
-        if (!isSuperAdmin()) return;
+        if (!hasPermission("adm-display")) return;
         const item = docs.find(x => x.id === chk.dataset.id);
         if (item) { item.visible = chk.checked; saveStore(); renderAnnualArchiveEditor(); }
       }));
@@ -3663,7 +3670,7 @@
     const dealRows = dealsList.map(d => `
       <tr style="${(d.visible === false || d.active === false) ? "opacity:0.55;" : ""}">
         <td style="white-space:normal;min-width:170px;">
-          ${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-dl-chk" data-id="${d.id}" ${d.visible !== false && d.active !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}
+          ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-dl-chk" data-id="${d.id}" ${d.visible !== false && d.active !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}
           <strong>${escapeHtml(d.storeName || "")}</strong>${d.badge ? ` <span style="background:#0b2239;color:#f6dc9b;border-radius:99px;padding:1px 7px;font-size:0.72rem;font-weight:800;">${escapeHtml(d.badge)}</span>` : ""}
           <br/><small style="color:var(--ink-muted);">${escapeHtml(pickLang(d.title, lang))}</small>
         </td>
@@ -3865,7 +3872,7 @@
     const lsRows = customLeisure.map(ls => `
       <tr style="${ls.visible === false ? "opacity:0.55;" : ""}">
         <td style="white-space:normal;min-width:170px;">
-          ${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-ls-chk" data-id="${ls.id}" ${ls.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}
+          ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-ls-chk" data-id="${ls.id}" ${ls.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}
           <strong>${escapeHtml(ls.name || "")}</strong>${ls.address ? `<br/><small style="color:var(--ink-muted);">${escapeHtml(ls.address)}</small>` : ""}
         </td>
         <td>${escapeHtml(ls.cat === "beach" ? CML.lsCatBeach : (ls.cat === "kids" ? CML.lsCatKids : CML.lsCatPark))}</td>
@@ -4084,7 +4091,7 @@
     const encRows = customEncList.map(e => `
       <tr style="${e.visible === false ? "opacity:0.55;" : ""}">
         <td style="white-space:normal;min-width:190px;">
-          ${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-enc-chk" data-id="${e.id}" ${e.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}
+          ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-enc-chk" data-id="${e.id}" ${e.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}
           <strong>${escapeHtml(pickLang(e.title, lang))}</strong>
         </td>
         <td>${escapeHtml(encUiCats[e.cat] || e.cat)}</td>
@@ -4111,7 +4118,7 @@
         <tr>
           <td style="white-space:normal;min-width:170px;"><strong>${escapeHtml(pickLang(c.title, lang))}</strong></td>
           <td dir="ltr" style="white-space:nowrap;">${Number(c.raisedNok || 0).toLocaleString()} / ${Number(c.targetNok || 0).toLocaleString()} NOK (${pct}%)</td>
-          <td style="text-align:center;">${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-camp-chk" data-id="${c.id}" ${c.active !== false ? "checked" : ""} title="👁️" />` : (c.active !== false ? "✅" : "⏸️")}</td>
+          <td style="text-align:center;">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-camp-chk" data-id="${c.id}" ${c.active !== false ? "checked" : ""} title="👁️" />` : (c.active !== false ? "✅" : "⏸️")}</td>
           <td style="white-space:nowrap;">
             <button type="button" class="btn btn-outline btn-sm adm-edit-camp" data-id="${c.id}">${escapeHtml(tMain("btnEdit"))}</button>
             <button type="button" class="btn btn-outline btn-sm adm-tog-camp" data-id="${c.id}">${c.active !== false ? "⏸️" : "▶️"}</button>
@@ -4122,7 +4129,7 @@
 
     const halalRows = halalList.map(h => `
       <tr style="${h.visible === false ? "opacity:0.55;" : ""}">
-        <td style="white-space:normal;min-width:160px;">${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-hl-chk" data-id="${h.id}" ${h.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}<strong>${escapeHtml(h.name)}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(h.address || "")}</small></td>
+        <td style="white-space:normal;min-width:160px;">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-hl-chk" data-id="${h.id}" ${h.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}<strong>${escapeHtml(h.name)}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(h.address || "")}</small></td>
         <td>${escapeHtml(h.type === "restaurant" ? CTA.hTypeRes : (h.type === "other" ? CTA.hTypeOth : CTA.hTypeGro))}</td>
         <td style="white-space:nowrap;">
           <button type="button" class="btn btn-outline btn-sm adm-edit-halal" data-id="${h.id}">${escapeHtml(tMain("btnEdit"))}</button>
@@ -4133,7 +4140,7 @@
 
     const boardRows = (STORE.board || []).map(b => `
       <tr style="${b.visible === false ? "opacity:0.55;" : ""}">
-        <td>${isSuperAdmin() ? `<input type="checkbox" class="adm-vis-chk adm-vis-bd-chk" data-id="${b.id}" ${b.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}<strong>${escapeHtml(pickLang(b.name, lang))}</strong></td>
+        <td>${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-bd-chk" data-id="${b.id}" ${b.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}<strong>${escapeHtml(pickLang(b.name, lang))}</strong></td>
         <td>${escapeHtml(pickLang(b.roleBadge, lang))}</td>
         <td>${escapeHtml(b.email)}</td>
         <td>
@@ -4654,17 +4661,17 @@
       editingCampaignId = b.dataset.id; renderAdmSettings();
     }));
     box.querySelectorAll(".adm-vis-camp-chk").forEach(chk => chk.addEventListener("change", () => {
-      if (!isSuperAdmin()) return;
+      if (!hasPermission("adm-display")) return;
       const c = (STORE.settings.donationCampaigns || []).find(x => x.id === chk.dataset.id);
       if (c) { c.active = chk.checked; saveStore(); renderAdmSettings(); renderAdmDisplay(); }
     }));
     box.querySelectorAll(".adm-vis-hl-chk").forEach(chk => chk.addEventListener("change", () => {
-      if (!isSuperAdmin()) return;
+      if (!hasPermission("adm-display")) return;
       const h = (STORE.settings.halalPlaces || []).find(x => x.id === chk.dataset.id);
       if (h) { h.visible = chk.checked; saveStore(); renderAdmDisplay(); }
     }));
     box.querySelectorAll(".adm-vis-bd-chk").forEach(chk => chk.addEventListener("change", () => {
-      if (!isSuperAdmin()) return;
+      if (!hasPermission("adm-display")) return;
       const b = (STORE.board || []).find(x => x.id === chk.dataset.id);
       if (b) { b.visible = chk.checked; saveStore(); renderAdmDisplay(); }
     }));
@@ -4797,7 +4804,7 @@
       editingDealId = b.dataset.id; renderAdmSettings();
     }));
     box.querySelectorAll(".adm-vis-dl-chk").forEach(chk => chk.addEventListener("change", () => {
-      if (!isSuperAdmin()) return;
+      if (!hasPermission("adm-display")) return;
       const it = (STORE.settings.deals || []).find(d => d.id === chk.dataset.id);
       if (it) { it.visible = chk.checked; it.active = chk.checked; saveStore(); renderAdmSettings(); renderAdmDisplay(); }
     }));
@@ -4901,7 +4908,7 @@
       editingEncId = b.dataset.id; renderAdmSettings();
     }));
     box.querySelectorAll(".adm-vis-enc-chk").forEach(chk => chk.addEventListener("change", () => {
-      if (!isSuperAdmin()) return;
+      if (!hasPermission("adm-display")) return;
       const it = (STORE.settings.customEncyclopedia || []).find(x => x.id === chk.dataset.id);
       if (it) { it.visible = chk.checked; saveStore(); renderAdmSettings(); renderAdmDisplay(); }
     }));
@@ -4968,7 +4975,7 @@
       editingLeisureId = b.dataset.id; renderAdmSettings();
     }));
     box.querySelectorAll(".adm-vis-ls-chk").forEach(chk => chk.addEventListener("change", () => {
-      if (!isSuperAdmin()) return;
+      if (!hasPermission("adm-display")) return;
       const it = (STORE.settings.customLeisurePlaces || []).find(x => x.id === chk.dataset.id);
       if (it) { it.visible = chk.checked; saveStore(); renderAdmSettings(); renderAdmDisplay(); }
     }));
@@ -5234,7 +5241,7 @@
       saveBtn: editG ? G.saveEdit : G.saveNew
     };
 
-    const superGrVis = isSuperAdmin();
+    const superGrVis = hasPermission("adm-display");
     const rows = STORE.greetings.slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).map(g => `
       <tr style="${g.visible === false ? "opacity:0.55;background:#f8fafc;" : ""}">
         ${superGrVis ? `<td style="text-align:center;"><input type="checkbox" class="adm-vis-chk adm-vis-gr-chk" data-id="${g.id}" ${g.visible !== false ? "checked" : ""} title="👁️" /></td>` : ""}
@@ -5401,7 +5408,7 @@
     });
 
     box.querySelectorAll(".adm-vis-gr-chk").forEach(chk => chk.addEventListener("change", () => {
-      if (!isSuperAdmin()) return;
+      if (!hasPermission("adm-display")) return;
       const it = (STORE.greetings || []).find(g => g.id === chk.dataset.id);
       if (it) {
         it.visible = chk.checked;
@@ -5439,7 +5446,7 @@
   function renderAdmDisplay() {
     const box = document.getElementById("adm-display");
     if (!box) return;
-    if (!isSuperAdmin()) {
+    if (!hasPermission("adm-display")) {
       box.innerHTML = "";
       return;
     }
@@ -5450,7 +5457,7 @@
 
     const D_I18N = {
       nb: {
-        head: "👁️ Full kontroll over visning & innhold på nettstedet (kun admin)",
+        head: "👁️ Full kontroll over visning & innhold på nettstedet",
         intro: "Kryss av for det som skal vises på nettstedet, og fjern avkryssingen for å skjule det umiddelbart. Gjelder både hele seksjoner og hvert enkelt element (nyheter, nyhetsstripe, bønnetider, helligdager, ikoner, galleri m.m.).",
         btnResetAll: "🔄 Vis alt (tilbakestill standard)",
         btnAll: "☑️ Vis alle",
@@ -5896,6 +5903,7 @@
           ${pill('data-v-sec="donationCampaigns"', vis.donationCampaigns !== false, escapeHtml(L.campGlobal))}
           ${pill('data-v-sec="donationRecurring"', vis.donationRecurring !== false, escapeHtml(({nb:"🔄 Vis fane for faste månedlige gaver",en:"🔄 Monthly Recurring Donations Tab",ar:"🔄 عرض تبويب التبرع الشهري الثابت",so:"🔄 Tabaruc billeed joogto ah",tr:"🔄 Aylık Düzenli Bağış Sekmesi",ku:"🔄 Beşa Bexşa Mehane",ur:"🔄 ماہانہ مستقل عطیات ٹیب",fa:"🔄 نمایش تب کمک ماهانه ثابت",ps:"🔄 د میاشتنیو مرستو برخه"})[lang] || "🔄 Monthly Recurring Donations Tab"))}
           ${pill('data-v-sec="encyclopediaNorthNorway"', vis.encyclopediaNorthNorway !== false, escapeHtml(({nb:"❄️ Vis seksjon «Muslim i Nord-Norge»",en:"❄️ Muslim in Northern Norway Section",ar:"❄️ عرض قسم المسلم في شمال النرويج",so:"❄️ Qaybta Muslimka Waqooyiga Norway",tr:"❄️ Kuzey Norveç'te Müslüman Bölümü",ku:"❄️ Beşa Misilman li Bakurê Norwêcê",ur:"❄️ شمالی ناروے میں مسلمان سیکشن",fa:"❄️ نمایش بخش مسلمان در شمال ناروی",ps:"❄️ په شمالي ناروې کې د مسلمان برخه"})[lang] || "❄️ Muslim in Northern Norway Section"))}
+          ${pill('data-v-sec="encyclopediaFoundations"', vis.encyclopediaFoundations !== false, escapeHtml(ext9("encFndVis", lang)))}
           ${pill('data-v-sec="guideEnterIslam"', vis.guideEnterIslam !== false, escapeHtml(ext9("gIslamVis", lang)))}
           ${pill('data-v-sec="guideWudu"', vis.guideWudu !== false, escapeHtml(ext9("gWuduVis", lang)))}
           ${pill('data-v-sec="guidePrayer"', vis.guidePrayer !== false, escapeHtml(ext9("gPrayerVis", lang)))}
@@ -6000,6 +6008,7 @@
           vis.donationCampaigns = on;
           vis.donationRecurring = on;
           vis.encyclopediaNorthNorway = on;
+          vis.encyclopediaFoundations = on;
           vis.guideEnterIslam = on;
           vis.guideWudu = on;
           vis.guidePrayer = on;

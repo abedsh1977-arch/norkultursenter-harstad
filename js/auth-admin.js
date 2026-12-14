@@ -53,6 +53,8 @@
 
   function tMain(key) {
     const l = getLang();
+    const ov = STORE && STORE.settings && STORE.settings.siteCms && STORE.settings.siteCms.textOverrides && STORE.settings.siteCms.textOverrides.i18n && STORE.settings.siteCms.textOverrides.i18n[key];
+    if (ov && typeof ov === "object" && ov[l] && String(ov[l]).trim()) return String(ov[l]);
     return (window.NKS_I18N && window.NKS_I18N[l] && window.NKS_I18N[l][key]) ||
            (window.NKS_I18N && window.NKS_I18N.nb && window.NKS_I18N.nb[key]) || key;
   }
@@ -270,6 +272,7 @@
       donationCampaigns: true,
       donationRecurring: true,
       encyclopediaNorthNorway: true,
+      encyclopediaFoundations: true,
       guideEnterIslam: true,
       guideWudu: true,
       guidePrayer: true,
@@ -1431,6 +1434,17 @@
     if (!Array.isArray(obj.settings.fuelStations) || !obj.settings.fuelStations.length) {
       obj.settings.fuelStations = JSON.parse(JSON.stringify(DEFAULT_FUEL_STATIONS));
     }
+    if (!obj.settings.siteCms || typeof obj.settings.siteCms !== "object") {
+      obj.settings.siteCms = {};
+    }
+    const sc = obj.settings.siteCms;
+    if (!sc.textOverrides || typeof sc.textOverrides !== "object") sc.textOverrides = {};
+    if (!sc.weeklyStoreOverrides || typeof sc.weeklyStoreOverrides !== "object") sc.weeklyStoreOverrides = {};
+    if (!Array.isArray(sc.customWeeklyStores)) sc.customWeeklyStores = [];
+    if (!sc.harstadOverrides || typeof sc.harstadOverrides !== "object") sc.harstadOverrides = {};
+    if (!sc.encyclopediaOverrides || typeof sc.encyclopediaOverrides !== "object") sc.encyclopediaOverrides = {};
+    if (!sc.enumOverrides || typeof sc.enumOverrides !== "object") sc.enumOverrides = {};
+    if (!Array.isArray(sc.customEnums)) sc.customEnums = [];
     if (!obj.settings.guideVideos || typeof obj.settings.guideVideos !== "object") {
       obj.settings.guideVideos = {};
     }
@@ -1730,7 +1744,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.83" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.84" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -2433,6 +2447,14 @@
       labels: { nb: "Manuell Firebase-synkronisering", en: "Manual Firebase Cloud Sync", ar: "مزامنة Firebase السحابية اليدوية", ur: "دستی Firebase ہم آہنگی", fa: "همگام‌سازی دستی Firebase", ps: "د Firebase لاسي همغږي", so: "Mideynta Firebase", tr: "Manuel Firebase Eşitleme", ku: "Hevdemkirina Firebase" }
     },
     {
+      key: "adm-cms", group: "tabs", icon: "✍️",
+      labels: { nb: "Universell innholds- & tekstredigerer", en: "Universal Site Content & Text Editor", ar: "المحرر الشامل لأقسام ونصوص الموقع", ur: "جامع مواد و متن ایڈیٹر", fa: "ویرایشگر جامع بخش‌ها و متن‌ها", ps: "د سایټ هر اړخیز ایډیټر", so: "Tafatiraha Guud ee Qoraallada", tr: "Evrensel Site İçerik & Metin Editörü", ku: "Edîtorê Giştî yê Malperê" }
+    },
+    {
+      key: "adm-display", group: "tabs", icon: "👁️",
+      labels: { nb: "Visning & innhold (skjul/vis alt)", en: "Display & Visibility Control (All Sections)", ar: "التحكم بإظهار وإخفاء جميع الأقسام والعناصر", ur: "نمائش اور کنٹرول (تمام حصے)", fa: "کنترل نمایش و مخفی‌سازی همه بخش‌ها", ps: "د ټولو برخو د ښودلو او پټولو کنټرول", so: "Xakamaynta Muuqaalka Qaybaha", tr: "Görünüm & Bölüm Kontrolü (Gizle/Göster)", ku: "Kontrola Nîşandan & Veşartinê" }
+    },
+    {
       key: "tool-export", group: "tools", icon: "💾",
       labels: { nb: "Eksporter sikkerhetskopi (site-data.js)", en: "Export Backup (site-data.js)", ar: "تصدير النسخة الاحتياطية (site-data.js)", ur: "بیک اپ ایکسپورٹ (site-data.js)", fa: "خروجی پشتیبان (site-data.js)", ps: "د بیک اپ صادرول (site-data.js)", so: "Dhoofi kaydka (site-data.js)", tr: "Yedek Dışa Aktar (site-data.js)", ku: "Kopiya Parastinê (site-data.js)" }
     }
@@ -2510,7 +2532,7 @@
         return { username: sess.username || "admin", displayName: sess.displayName || "admin", isSuperAdmin: true, firebaseAuth: !!sess.firebaseAuth, permissions: [...ALL_DELEGATABLE_KEYS, "adm-display", "adm-users"] };
       }
       if (sess.firebaseAuth) {
-        return { username: sess.username, displayName: sess.displayName || sess.username, isSuperAdmin: false, firebaseAuth: true, permissions: Array.isArray(sess.permissions) ? sess.permissions.filter(k => k !== "adm-users" && k !== "adm-display") : [] };
+        return { username: sess.username, displayName: sess.displayName || sess.username, isSuperAdmin: false, firebaseAuth: true, permissions: Array.isArray(sess.permissions) ? sess.permissions.filter(k => k !== "adm-users") : [] };
       }
       // Re-verify sub-user dynamically against STORE so revoked/edited permissions apply immediately
       const liveUser = getAdminUsers().find(u => u && String(u.username || "").toLowerCase() === String(sess.username).toLowerCase());
@@ -2522,7 +2544,7 @@
         username: liveUser.username,
         displayName: liveUser.displayName || liveUser.username,
         isSuperAdmin: false,
-        permissions: Array.isArray(liveUser.permissions) ? liveUser.permissions.filter(k => k !== "adm-users" && k !== "adm-display") : []
+        permissions: Array.isArray(liveUser.permissions) ? liveUser.permissions.filter(k => k !== "adm-users") : []
       };
     } catch {
       return null;
@@ -2542,7 +2564,7 @@
     const s = getCurrentAdminSession();
     if (!s) return false;
     if (s.isSuperAdmin) return true;
-    if (permKey === "adm-users" || permKey === "adm-display") return false;
+    if (permKey === "adm-users") return false;
     return Array.isArray(s.permissions) && s.permissions.includes(permKey);
   }
 
@@ -2636,16 +2658,24 @@
 
   let _adminPanelLoadPromise = null;
   function ensureAdminPanelLoaded() {
-    if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.renderAdminPanel === "function") {
+    if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.renderAdminPanel === "function" && window.__NKS_ADM_CMS) {
       return Promise.resolve(true);
     }
     if (_adminPanelLoadPromise) return _adminPanelLoadPromise;
-    _adminPanelLoadPromise = new Promise((resolve) => {
+    const loadScript = (src) => new Promise((res) => {
       const s = document.createElement("script");
-      s.src = "js/admin-panel.js?v=10.83";
-      s.onload = () => resolve(!!(window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel));
-      s.onerror = () => { _adminPanelLoadPromise = null; resolve(false); };
+      s.src = src;
+      s.onload = () => res(true);
+      s.onerror = () => res(false);
       document.head.appendChild(s);
+    });
+    _adminPanelLoadPromise = Promise.all([
+      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=10.84"),
+      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=10.84")
+    ]).then(([okPanel]) => {
+      const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
+      if (!ready) _adminPanelLoadPromise = null;
+      return ready;
     });
     return _adminPanelLoadPromise;
   }
@@ -2685,7 +2715,7 @@
   }
 
   window.__NKS_ADM_BRIDGE = {
-    LANGS, STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_JANAZAH_CONFIG,
+    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_JANAZAH_CONFIG,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
@@ -2794,7 +2824,7 @@
             resetFailedLoginAttempts();
             const perms = isFbSuper
               ? [...ALL_DELEGATABLE_KEYS, "adm-display", "adm-users"]
-              : (Array.isArray(claims.permissions) && claims.permissions.length ? claims.permissions.filter(k => k !== "adm-users" && k !== "adm-display") : [...ALL_DELEGATABLE_KEYS]);
+              : (Array.isArray(claims.permissions) && claims.permissions.length ? claims.permissions.filter(k => k !== "adm-users") : [...ALL_DELEGATABLE_KEYS]);
             sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
             touchAdminSessionActivity();
             sessionStorage.setItem(ADMIN_USER_SESSION_KEY, JSON.stringify({
@@ -2856,7 +2886,7 @@
             }
             return;
           }
-          const userPerms = Array.isArray(foundUser.permissions) ? foundUser.permissions.filter(k => k !== "adm-users" && k !== "adm-display") : [];
+          const userPerms = Array.isArray(foundUser.permissions) ? foundUser.permissions.filter(k => k !== "adm-users") : [];
           resetFailedLoginAttempts();
           sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
           touchAdminSessionActivity();
