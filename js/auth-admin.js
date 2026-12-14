@@ -274,6 +274,7 @@
       dealsWeekly: true,
       whatsappShare: true,
       footerLegal: true,
+      annualArchive: true,
       hiddenWeeklyStores: [],
       hiddenFuelStations: [],
       autoGalleryNews: true,
@@ -1251,6 +1252,103 @@
     }
   ];
 
+
+  const DEFAULT_ANNUAL_ARCHIVE = [
+    {
+      id: "aa_2026_report",
+      year: 2026,
+      category: "annual_report",
+      date: "2026-12-14",
+      pdfUrl: "",
+      pdfName: "",
+      visible: true,
+      title: {
+        nb: "Årsrapport 2026 – Aktiviteter, fellesskap & måloppnåelse",
+        en: "Annual Report 2026 – Activities, Community & Outcomes",
+        ar: "التقرير السنوي لعام 2026 — الأنشطة والبرامج وإنجازات المركز",
+        ur: "سالانہ رپورٹ 2026 – سرگرمیاں اور کامیابیاں",
+        fa: "گزارش سالانه ۲۰۲۶ – فعالیت‌ها و دستاوردهای مرکز",
+        ps: "د ۲۰۲۶ کلنی راپور – فعالیتونه او لاسته راوړنې",
+        so: "Warbixinta Sannadlaha 2026 – Hawlaha & Guulaha",
+        tr: "2026 Yıllık Faaliyet Raporu – Etkinlikler ve Hedefler",
+        ku: "Rapora Salane ya 2026 – Çalakî û Serkeftin"
+      },
+      summary: {
+        nb: "Samlet årsberetning for Nor Kultursenter Harstad (Org.nr. 995 361 485): barne- og ungdomsarbeid, Koranskolen, integrering og lokal samfunnsinnsats.",
+        en: "Comprehensive annual activity report for Nor Kultursenter Harstad (Org. no. 995 361 485): youth programs, Quran School, integration, and community work.",
+        ar: "التقرير السنوي الشامل لمركز نور الثقافي بهارستاد (Org.nr. 995 361 485): برامج الأطفال والشباب، مدرسة القرآن، الاندماج، والعمل التطوعي والمجتمعي.",
+        ur: "نور کلچرل سینٹر ہارسٹاڈ کی سالانہ کارکردگی، قرآن اسکول، نوجوانوں اور سماجی سرگرمیوں کا خلاصہ۔",
+        fa: "گزارش جامع سالانه مرکز فرهنگی نور هارستاد شامل مکتب قرآن، جوانان، ادغام و فعالیت‌های اجتماعی.",
+        ps: "د هارسټاد نور کلتوري مرکز کلنی راپور چې د قرآن مدرسه، ځوانان او ټولنیز فعالیتونه رانغاړي.",
+        so: "Warbixinta guud ee sannadka ee Nor Kultursenter Harstad: Dugsiga Quraanka, dhallinyarada iyo is-dhexgalka.",
+        tr: "Nor Kultursenter Harstad (Org.nr. 995 361 485) yıllık faaliyet özeti: Kur'an Okulu, gençlik, uyum ve topluluk çalışmaları.",
+        ku: "Rapora giştî ya salane ya Nor Kultursenter Harstad: Dibistana Quranê, ciwan û çalakiyên civakî."
+      }
+    },
+    {
+      id: "aa_2026_ga",
+      year: 2026,
+      category: "general_assembly",
+      date: "2026-12-06",
+      pdfUrl: "",
+      pdfName: "",
+      visible: true,
+      title: {
+        nb: "Protokoll fra generalforsamling 2026 (inkl. vedtatte vedtekter)",
+        en: "General Assembly Minutes 2026 (incl. Adopted Bylaws)",
+        ar: "محضر اجتماع الجمعية العمومية لعام 2026 (واعتماد النظام الأساسي)",
+        ur: "جنرل اسمبلی اجلاس 2026 کی کارروائی (اور منظور شدہ آئین)",
+        fa: "صورت‌جلسه مجمع عمومی ۲۰۲۶ (شامل تصویب اساسنامه)",
+        ps: "د ۲۰۲۶ عمومي غونډې راپور (د اساسنامې تصویب)",
+        so: "Hadalka Golaha Guud 2026 (iyo xeerarka la ansixiyay)",
+        tr: "2026 Genel Kurul Tutanağı (Kabul Edilen Tüzük Dahil)",
+        ku: "Protokola Civata Giştî ya 2026 (bi Rêziknameya Pejirandî)"
+      },
+      summary: {
+        nb: "Godkjent protokoll fra generalforsamlingen den 06.12.2026 med vedtak, styrevalg og oppdaterte vedtekter.",
+        en: "Signed minutes from the General Assembly held on 06.12.2026 covering resolutions, board elections, and updated bylaws.",
+        ar: "المحضر المعتمد لاجتماع الجمعية العمومية بتاريخ 06.12.2026 متضمناً القرارات وانتخاب المجلس واعتماد النظام الأساسي المحدّث.",
+        ur: "06.12.2026 کے جنرل اسمبلی اجلاس کے فیصلے، بورڈ انتخابات اور تازہ آئین کی منظوری۔",
+        fa: "صورت‌جلسه رسمی مجمع عمومی مورخ 06.12.2026 شامل مصوبات، انتخابات هیئت مدیره و اساسنامه.",
+        ps: "د 06.12.2026 عمومي غونډې رسمي راپور، پریکړې، د پلاوي ټاکنه او اساسنامه.",
+        so: "Qoraalka rasmiga ah ee Golaha Guud 06.12.2026, go'aannada iyo doorashada guddiga.",
+        tr: "06.12.2026 tarihli Genel Kurul kararları, yönetim kurulu seçimi ve güncellenen tüzük tutanağı.",
+        ku: "Protokola fermî ya Civata Giştî ya 06.12.2026 bi biryar û hilbijartina desteyê."
+      }
+    },
+    {
+      id: "aa_2025_fin",
+      year: 2025,
+      category: "financial",
+      date: "2026-02-15",
+      pdfUrl: "",
+      pdfName: "",
+      visible: true,
+      title: {
+        nb: "Årsregnskap & revisjonsberetning 2025",
+        en: "Annual Financial Statement & Audit Report 2025",
+        ar: "التقرير المالي السنوي وتقرير المراجعة لعام 2025",
+        ur: "سالانہ مالیاتی گوشوارہ اور آڈٹ رپورٹ 2025",
+        fa: "صورت‌های مالی سالانه و گزارش تفتیش ۲۰۲۵",
+        ps: "د ۲۰۲۵ کلنی مالي راپور او د پلټنې سند",
+        so: "Xisaab-xirka Sannadlaha & Hanti-dhawrka 2025",
+        tr: "2025 Yıllık Mali Tablo ve Denetim Raporu",
+        ku: "Hesabê Darayî yê Salane û Rapora Venêrînê 2025"
+      },
+      summary: {
+        nb: "Fullstendig oversikt over inntekter, drift, offentlige tilskudd, gaver og revisorgodkjent regnskap for regnskapsåret 2025.",
+        en: "Transparent overview of revenues, operating expenses, public grants, donations, and audited accounts for fiscal year 2025.",
+        ar: "عرض شفاف للإيرادات والمصروفات التشغيلية والدعم الحكومي والتبرعات والحسابات الختامية المدقَّقة للسنة المالية 2025.",
+        ur: "2025 کے مالی سال کی آمدنی، اخراجات، سرکاری گرانٹس اور عطیات کا شفاف آڈٹ شدہ ریکارڈ۔",
+        fa: "نمای شفاف عواید، مصارف، کمک‌های دولتی، اعانات و حساب‌های بررسی‌شده سال مالی ۲۰۲۵.",
+        ps: "د ۲۰۲۵ مالي کال د عوایدو، لګښتونو، دولتي مرستو او بسپنو روڼ او تفتیش شوی راپور.",
+        so: "Faahfaahin hufan oo ku saabsan dakhliga, kharashaadka, deeqaha iyo xisaab-xirka 2025.",
+        tr: "2025 mali yılı gelirler, giderler, kamu destekleri, bağışlar ve denetlenmiş hesap özeti.",
+        ku: "Dîmena zelal a dahat, lêçûn, piştgiriya giştî û hesabên venêrî yên sala 2025."
+      }
+    }
+  ];
+
   function hydrateCommunityToolsDefaults(obj) {
     if (!obj || typeof obj !== "object") return obj;
     obj.settings = obj.settings || {};
@@ -1304,6 +1402,9 @@
     }
     if (!Array.isArray(obj.settings.fuelStations) || !obj.settings.fuelStations.length) {
       obj.settings.fuelStations = JSON.parse(JSON.stringify(DEFAULT_FUEL_STATIONS));
+    }
+    if (!Array.isArray(obj.settings.annualArchive) || !obj.settings.annualArchive.length) {
+      obj.settings.annualArchive = JSON.parse(JSON.stringify(DEFAULT_ANNUAL_ARCHIVE));
     }
     return obj;
   }
@@ -1414,6 +1515,17 @@
           }
         });
       }
+    }
+    if (Array.isArray(obj.settings.annualArchive)) {
+      obj.settings.annualArchive.forEach(doc => {
+        const defDoc = DEFAULT_ANNUAL_ARCHIVE.find(d => d.id === doc.id);
+        if (doc && defDoc) {
+          doc.title = doc.title || {};
+          doc.summary = doc.summary || {};
+          fillMissingLangMap(doc.title, defDoc.title);
+          fillMissingLangMap(doc.summary, defDoc.summary);
+        }
+      });
     }
     return obj;
   }
@@ -1578,7 +1690,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.79" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.80" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -2490,7 +2602,7 @@
     if (_adminPanelLoadPromise) return _adminPanelLoadPromise;
     _adminPanelLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/admin-panel.js?v=10.79";
+      s.src = "js/admin-panel.js?v=10.80";
       s.onload = () => resolve(!!(window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel));
       s.onerror = () => { _adminPanelLoadPromise = null; resolve(false); };
       document.head.appendChild(s);

@@ -573,13 +573,13 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=10.79" class="wa-ico-img" alt="" />';
+    return '<img src="images/icon-whatsapp.png?v=10.80" class="wa-ico-img" alt="" />';
   }
   function printIconImgHtml() {
-    return '<img src="images/icon-print.png?v=10.79" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-print.png?v=10.80" class="act-ico-img" alt="" />';
   }
   function calIconImgHtml() {
-    return '<img src="images/icon-calendar.png?v=10.79" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-calendar.png?v=10.80" class="act-ico-img" alt="" />';
   }
 
   function updateWaIcsLabels() {
@@ -1122,7 +1122,7 @@
               <p style="margin:8px 0 0;font-size:0.85rem;color:var(--ink-muted);line-height:1.6;">${U.escapeHtml(desc)}</p>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px dashed var(--border);">
-              <span class="deal-meta-dates date-with-ico"><img src="images/icon-calendar.png?v=10.79" class="date-ico-inline" alt="" /><span>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span></span>
+              <span class="deal-meta-dates date-with-ico"><img src="images/icon-calendar.png?v=10.80" class="date-ico-inline" alt="" /><span>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span></span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.openWeeklyBtn)}</a>
                 <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
@@ -1481,7 +1481,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=10.79")) || (await loadImg("images/logo-main.png?v=10.79"));
+    const logoIm = (await loadImg("images/logo-main.png?v=10.80")) || (await loadImg("images/logo-main.png?v=10.80"));
     if (logoIm) {
       const logoSize = 124;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -1896,7 +1896,7 @@
       const pTitle = kSet[0] ? pickPillarLangOrDefault(pl.title, kSet[0]) : U.pickLang(pl.title, currentLang);
       const pDesc = kSet[1] ? pickPillarLangOrDefault(pl.desc, kSet[1]) : U.pickLang(pl.desc, currentLang);
       const pBtn = kSet[2] ? pickPillarLangOrDefault(pl.btnLabel, kSet[2]) : U.pickLang(pl.btnLabel, currentLang);
-      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.79" : pl.icon) || "images/icon-about.png?v=10.79";
+      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.80" : pl.icon) || "images/icon-about.png?v=10.80";
       return `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
         <div class="pillar-main-row">
@@ -1905,7 +1905,7 @@
             <p dir="auto">${U.escapeHtml(pDesc)}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${safeImg(iconRaw, "images/icon-about.png?v=10.79")}" alt="" loading="lazy" />
+            <img src="${safeImg(iconRaw, "images/icon-about.png?v=10.80")}" alt="" loading="lazy" />
           </div>
         </div>
         <div class="pillar-footer-row">
@@ -2166,7 +2166,7 @@
           <h3 class="occasion-title">${U.escapeHtml(titleStr)}</h3>
           <p class="occasion-msg">${U.escapeHtml(msgStr)}</p>
           <div class="occasion-foot">
-            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=10.79" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date || "")}</span></span>
+            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=10.80" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date || "")}</span></span>
             <button type="button" class="btn-wa-share occasion-wa-btn" data-wa-greeting="${U.escapeHtml(item.id)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
           </div>
         </div>
@@ -3474,7 +3474,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <img src="images/logo-main.png?v=10.79" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
+            <img src="images/logo-main.png?v=10.80" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
             <div>
               <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle)} (${spanLabel})</h2>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -4093,7 +4093,7 @@
         </div>
         <div class="news-body">
           <div class="news-meta">
-            <span class="date-with-ico"><img src="images/icon-calendar.png?v=10.79" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+            <span class="date-with-ico"><img src="images/icon-calendar.png?v=10.80" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
             ${pdfBadge}
           </div>
           <h3 class="news-card-title">${U.escapeHtml(titleStr)}</h3>
@@ -4219,7 +4219,7 @@
       bodyEl.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:0.85rem;color:var(--ink-muted);">
           <span class="board-role-badge">${U.escapeHtml(getCategoryLabel(item.category))}</span>
-          <span class="date-with-ico"><img src="images/icon-calendar.png?v=10.79" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+          <span class="date-with-ico"><img src="images/icon-calendar.png?v=10.80" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
         </div>
         <div class="article-inline-img-wrap" style="margin-top:0;">
           <img src="${safeImg(item.image, "images/mosque-exterior.jpg")}" class="inline-photo" alt="" />
@@ -4242,7 +4242,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:14px;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img src="images/logo-main.png?v=10.79" style="width:54px;height:54px;border-radius:8px;" />
+            <img src="images/logo-main.png?v=10.80" style="width:54px;height:54px;border-radius:8px;" />
             <div>
               <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(U.tMain("footerOrgName"))}</div>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -4321,7 +4321,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=10.79" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.80" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -5771,7 +5771,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.79" style="width:54px;height:54px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.80" style="width:54px;height:54px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:14pt;color:#0b2239;">${U.escapeHtml(U.tMain("mosqueModalTitle"))} — ${U.escapeHtml(U.tMain("brandName"))}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -5866,7 +5866,310 @@
         </p>
       </article>
     `).join("");
+    const callout = document.getElementById("board-archive-callout");
+    if (callout) {
+      const vis = (S.get().visibility) || {};
+      if (vis.annualArchive === false) {
+        callout.innerHTML = "";
+      } else {
+        const ui = ANNUAL_ARCHIVE_UI[currentLang] || ANNUAL_ARCHIVE_UI.nb;
+        callout.innerHTML = `
+          <div class="mq-callout-strip" style="margin-top:16px;">
+            <div style="flex:1 1 250px;">
+              <strong style="color:#0b2239;display:block;font-size:0.93rem;">📂 ${U.escapeHtml(ui.boardCalloutTitle)}</strong>
+              <span style="font-size:0.83rem;color:#5b503b;">${U.escapeHtml(ui.boardCalloutDesc)}</span>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" data-open-about-archive="1">📂 ${U.escapeHtml(ui.openArchiveBtn)}</button>
+          </div>`;
+      }
+    }
   }
+
+  let aboutActiveTab = "about"; // "about" | "archive"
+  let archiveYearFilter = "all";
+  let archiveCatFilter = "all";
+
+  const ANNUAL_ARCHIVE_UI = {
+    nb: {
+      footerLbl: "Årsrapporter & arkiv",
+      tabAbout: "🏛️ Om senteret & oppdrag",
+      tabArchive: "📂 Åpenhetsarkiv & rapporter",
+      bannerTitle: "Årlig arkiv for økonomisk åpenhet & generalforsamling",
+      bannerDesc: "Offentlige årsrapporter, godkjente regnskaper og protokoller fra generalforsamlingen ved Nor Kultursenter Harstad (Org.nr. 995 361 485) – tilgjengelig for medlemmer, Harstad kommune og tilskuddsordninger.",
+      allYears: "Alle år",
+      allCats: "Alle dokumenter",
+      cats: {
+        annual_report: "📊 Årsrapport",
+        general_assembly: "🏛️ Generalforsamling",
+        financial: "💼 Årsregnskap & revisjon",
+        grant_doc: "📄 Tilskudd & styring"
+      },
+      viewPdf: "👁️ Åpne PDF",
+      dlPdf: "⬇️ Last ned PDF",
+      pendingPdf: "⏳ Dokument klargjøres for opplasting",
+      empty: "Ingen dokumenter funnet for valgt år/kategori.",
+      printBtn: "🖨️ Skriv ut arkivoversikt",
+      printHead: "Årlig arkiv for åpenhet og generalforsamling",
+      colYear: "År",
+      colCat: "Kategori",
+      colTitle: "Dokument",
+      colDate: "Dato",
+      colStatus: "Status",
+      statusAvail: "Tilgjengelig (PDF)",
+      statusSoon: "Under klargjøring",
+      boardCalloutTitle: "Økonomisk åpenhet & generalforsamling",
+      boardCalloutDesc: "Se årsrapporter, godkjente regnskaper og protokoller fra generalforsamlingen i senterets åpenhetsarkiv.",
+      openArchiveBtn: "Åpne årsarkiv"
+    },
+    en: {
+      footerLbl: "Annual Reports & Archive",
+      tabAbout: "🏛️ About & Mission",
+      tabArchive: "📂 Transparency & Annual Archive",
+      bannerTitle: "Annual Financial Transparency & General Assembly Archive",
+      bannerDesc: "Official annual reports, audited financial statements, and General Assembly minutes for Nor Kultursenter Harstad (Org. no. 995 361 485) — open to members, Harstad municipality, and grant authorities.",
+      allYears: "All Years",
+      allCats: "All Documents",
+      cats: {
+        annual_report: "📊 Annual Report",
+        general_assembly: "🏛️ General Assembly",
+        financial: "💼 Financial Statement",
+        grant_doc: "📄 Grants & Governance"
+      },
+      viewPdf: "👁️ View PDF",
+      dlPdf: "⬇️ Download PDF",
+      pendingPdf: "⏳ PDF being prepared for upload",
+      empty: "No documents match the selected year/category.",
+      printBtn: "🖨️ Print Archive Index",
+      printHead: "Annual Transparency & General Assembly Archive",
+      colYear: "Year",
+      colCat: "Category",
+      colTitle: "Document",
+      colDate: "Date",
+      colStatus: "Status",
+      statusAvail: "Available (PDF)",
+      statusSoon: "In preparation",
+      boardCalloutTitle: "Financial Transparency & General Assembly",
+      boardCalloutDesc: "Browse annual reports, audited accounts, and signed General Assembly minutes in our public archive.",
+      openArchiveBtn: "Open Annual Archive"
+    },
+    ar: {
+      footerLbl: "التقارير السنوية والأرشيف",
+      tabAbout: "🏛️ عن المركز ورسالتنا",
+      tabArchive: "📂 الأرشيف السنوي والشفافية",
+      bannerTitle: "الأرشيف السنوي للشفافية المالية والجمعية العمومية",
+      bannerDesc: "يضم هذا الأرشيف التقارير السنوية (Årsrapport)، ومحاضر الجمعية العمومية (Generalforsamling)، والتقارير المالية المدقَّقة لمركز نور الثقافي بهارستاد (Org.nr. 995 361 485)؛ تعزيزاً للشفافية أمام الأعضاء وبلدية هارستاد وجهات الدعم والمنح.",
+      allYears: "جميع السنوات",
+      allCats: "جميع المستندات",
+      cats: {
+        annual_report: "📊 التقرير السنوي (Årsrapport)",
+        general_assembly: "🏛️ محضر الجمعية العمومية",
+        financial: "💼 التقرير المالي والمراجعة",
+        grant_doc: "📄 مستندات المنح والحوكمة"
+      },
+      viewPdf: "👁️ عرض PDF",
+      dlPdf: "⬇️ تنزيل PDF",
+      pendingPdf: "⏳ جاري تجهيز ملف PDF للرفع",
+      empty: "لا توجد مستندات مطابقة للسنة أو التصنيف المختار حالياً.",
+      printBtn: "🖨️ طباعة فهرس الأرشيف",
+      printHead: "فهرس الأرشيف السنوي للشفافية المالية والجمعية العمومية",
+      colYear: "السنة",
+      colCat: "التصنيف",
+      colTitle: "عنوان المستند",
+      colDate: "التاريخ",
+      colStatus: "الحالة",
+      statusAvail: "متاح (PDF)",
+      statusSoon: "قيد التجهيز",
+      boardCalloutTitle: "الشفافية المالية والجمعية العمومية",
+      boardCalloutDesc: "اطّلع على التقارير السنوية والحسابات الختامية ومحاضر الجمعية العمومية في أرشيف الشفافية المفتوح.",
+      openArchiveBtn: "فتح الأرشيف السنوي"
+    },
+    ur: {
+      footerLbl: "سالانہ رپورٹس اور آرکائیو",
+      tabAbout: "🏛️ مرکز کا تعارف",
+      tabArchive: "📂 سالانہ شفافیت آرکائیو",
+      bannerTitle: "مالی شفافیت اور جنرل اسمبلی کا سالانہ آرکائیو",
+      bannerDesc: "نور کلچرل سینٹر ہارسٹاڈ (Org.nr. 995 361 485) کی سرکاری سالانہ رپورٹس، مالیاتی گوشوارے اور جنرل اسمبلی کی کارروائیاں۔",
+      allYears: "تمام سال",
+      allCats: "تمام دستاویزات",
+      cats: {
+        annual_report: "📊 سالانہ رپورٹ",
+        general_assembly: "🏛️ جنرل اسمبلی",
+        financial: "💼 مالیاتی رپورٹ",
+        grant_doc: "📄 گرانٹس اور گورننس"
+      },
+      viewPdf: "👁️ PDF دیکھیں",
+      dlPdf: "⬇️ PDF ڈاؤن لوڈ",
+      pendingPdf: "⏳ PDF اپ لوڈ کے لیے تیار کی جا رہی ہے",
+      empty: "منتخب سال یا زمرے کے لیے کوئی دستاویز موجود نہیں۔",
+      printBtn: "🖨️ آرکائیو فہرست پرنٹ کریں",
+      printHead: "سالانہ شفافیت اور جنرل اسمبلی آرکائیو",
+      colYear: "سال",
+      colCat: "زمرہ",
+      colTitle: "دستاویز",
+      colDate: "تاریخ",
+      colStatus: "حیثیت",
+      statusAvail: "دستیاب (PDF)",
+      statusSoon: "تیاری کے مراحل میں",
+      boardCalloutTitle: "مالی شفافیت اور جنرل اسمبلی",
+      boardCalloutDesc: "مرکز کے سالانہ آرکائیو میں سالانہ رپورٹس اور جنرل اسمبلی کی کارروائیاں دیکھیں۔",
+      openArchiveBtn: "سالانہ آرکائیو کھولیں"
+    },
+    fa: {
+      footerLbl: "گزارش‌های سالانه و آرشیف",
+      tabAbout: "🏛️ درباره مرکز و رسالت",
+      tabArchive: "📂 آرشیف سالانه و شفافیت",
+      bannerTitle: "آرشیف سالانه شفافیت مالی و مجمع عمومی",
+      bannerDesc: "گزارش‌های سالانه (Årsrapport)، صورت‌جلسات مجمع عمومی و گزارش‌های مالی مرکز فرهنگی نور هارستاد (Org.nr. 995 361 485) برای اعضا، شاروالی هارستاد و نهادهای حمایتی.",
+      allYears: "همه سال‌ها",
+      allCats: "همه اسناد",
+      cats: {
+        annual_report: "📊 گزارش سالانه",
+        general_assembly: "🏛️ مجمع عمومی",
+        financial: "💼 گزارش مالی و تفتیش",
+        grant_doc: "📄 کمک‌هزینه و حاکمیت"
+      },
+      viewPdf: "👁️ مشاهده PDF",
+      dlPdf: "⬇️ دانلود PDF",
+      pendingPdf: "⏳ فایل PDF در حال آماده‌سازی است",
+      empty: "سندی برای سال یا دسته انتخاب‌شده یافت نشد.",
+      printBtn: "🖨️ چاپ فهرست آرشیف",
+      printHead: "آرشیف سالانه شفافیت مالی و مجمع عمومی",
+      colYear: "سال",
+      colCat: "دسته",
+      colTitle: "سند",
+      colDate: "تاریخ",
+      colStatus: "وضعیت",
+      statusAvail: "موجود (PDF)",
+      statusSoon: "در حال آماده‌سازی",
+      boardCalloutTitle: "شفافیت مالی و مجمع عمومی",
+      boardCalloutDesc: "گزارش‌های سالانه و صورت‌جلسات مجمع عمومی را در آرشیف شفافیت مشاهده کنید.",
+      openArchiveBtn: "باز کردن آرشیف سالانه"
+    },
+    ps: {
+      footerLbl: "کلني راپورونه او آرشیف",
+      tabAbout: "🏛️ د مرکز په اړه",
+      tabArchive: "📂 کلنی آرشیف او روڼتیا",
+      bannerTitle: "د مالي روڼتیا او عمومي غونډې کلنی آرشیف",
+      bannerDesc: "د هارسټاد نور کلتوري مرکز (Org.nr. 995 361 485) کلني راپورونه، مالي سندونه او د عمومي غونډو راپورونه.",
+      allYears: "ټول کلونه",
+      allCats: "ټول اسناد",
+      cats: {
+        annual_report: "📊 کلنی راپور",
+        general_assembly: "🏛️ عمومي غونډه",
+        financial: "💼 مالي راپور",
+        grant_doc: "📄 مرستې او مدیریت"
+      },
+      viewPdf: "👁️ PDF کتل",
+      dlPdf: "⬇️ PDF ډاونلوډ",
+      pendingPdf: "⏳ PDF فایل د پورته کولو لپاره چمتو کېږي",
+      empty: "د ټاکل شوي کال یا کټګورۍ لپاره کوم سند ونه موندل شو.",
+      printBtn: "🖨️ د آرشیف فهرست چاپ",
+      printHead: "د مالي روڼتیا او عمومي غونډې کلنی آرشیف",
+      colYear: "کال",
+      colCat: "کټګوري",
+      colTitle: "سند",
+      colDate: "نېټه",
+      colStatus: "حالت",
+      statusAvail: "شتون لري (PDF)",
+      statusSoon: "چمتو کېږي",
+      boardCalloutTitle: "مالي روڼتیا او عمومي غونډه",
+      boardCalloutDesc: "کلني راپورونه او د عمومي غونډې سندونه په آرشیف کې وګورئ.",
+      openArchiveBtn: "کلنی آرشیف پرانیزئ"
+    },
+    so: {
+      footerLbl: "Warbixinnada Sannadlaha",
+      tabAbout: "🏛️ Ku saabsan Xarunta",
+      tabArchive: "📂 Kaydka Daahfurnaanta",
+      bannerTitle: "Kaydka Sannadlaha ee Daahfurnaanta & Golaha Guud",
+      bannerDesc: "Warbixinnada sannadlaha ah, xisaab-xirka la hubiyay iyo qoraallada Golaha Guud ee Nor Kultursenter Harstad (Org.nr. 995 361 485).",
+      allYears: "Dhammaan",
+      allCats: "Dhammaan dukumeentiyada",
+      cats: {
+        annual_report: "📊 Warbixinta Sannadka",
+        general_assembly: "🏛️ Golaha Guud",
+        financial: "💼 Xisaab-xirka Maaliyadda",
+        grant_doc: "📄 Deeqaha & Maamulka"
+      },
+      viewPdf: "👁️ Fur PDF",
+      dlPdf: "⬇️ Soo degso PDF",
+      pendingPdf: "⏳ PDF waa la diyaarinayaa",
+      empty: "Dukumeenti lagama helin sannadka ama qaybta la doortay.",
+      printBtn: "🖨️ Daabac Liiska Kaydka",
+      printHead: "Kaydka Sannadlaha ee Daahfurnaanta",
+      colYear: "Sannad",
+      colCat: "Qayb",
+      colTitle: "Dukumeenti",
+      colDate: "Taariikh",
+      colStatus: "Xaalad",
+      statusAvail: "Diyaar (PDF)",
+      statusSoon: "La diyaarinayo",
+      boardCalloutTitle: "Daahfurnaanta Maaliyadeed & Golaha Guud",
+      boardCalloutDesc: "Ka eeg warbixinnada sannadlaha ah iyo qoraallada Golaha Guud kaydka xarunta.",
+      openArchiveBtn: "Fur Kaydka Sannadka"
+    },
+    tr: {
+      footerLbl: "Yıllık Raporlar & Arşiv",
+      tabAbout: "🏛️ Merkez Hakkında",
+      tabArchive: "📂 Yıllık Şeffaflık Arşivi",
+      bannerTitle: "Yıllık Mali Şeffaflık ve Genel Kurul Arşivi",
+      bannerDesc: "Nor Kultursenter Harstad (Org.nr. 995 361 485) resmî yıllık faaliyet raporları, denetlenmiş mali tablolar ve Genel Kurul tutanakları.",
+      allYears: "Tüm Yıllar",
+      allCats: "Tüm Belgeler",
+      cats: {
+        annual_report: "📊 Yıllık Faaliyet Raporu",
+        general_assembly: "🏛️ Genel Kurul Tutanağı",
+        financial: "💼 Mali Tablo & Denetim",
+        grant_doc: "📄 Hibe & Yönetim"
+      },
+      viewPdf: "👁️ PDF Görüntüle",
+      dlPdf: "⬇️ PDF İndir",
+      pendingPdf: "⏳ PDF yükleme için hazırlanıyor",
+      empty: "Seçilen yıl veya kategori için belge bulunamadı.",
+      printBtn: "🖨️ Arşiv Listesini Yazdır",
+      printHead: "Yıllık Mali Şeffaflık ve Genel Kurul Arşivi",
+      colYear: "Yıl",
+      colCat: "Kategori",
+      colTitle: "Belge",
+      colDate: "Tarih",
+      colStatus: "Durum",
+      statusAvail: "Mevcut (PDF)",
+      statusSoon: "Hazırlanıyor",
+      boardCalloutTitle: "Mali Şeffaflık ve Genel Kurul",
+      boardCalloutDesc: "Yıllık raporları, mali tabloları ve Genel Kurul tutanaklarını şeffaflık arşivinde inceleyin.",
+      openArchiveBtn: "Yıllık Arşivi Aç"
+    },
+    ku: {
+      footerLbl: "Raporên Salane & Arşîv",
+      tabAbout: "🏛️ Derbarê Navendê",
+      tabArchive: "📂 Arşîva Salane û Zelalî",
+      bannerTitle: "Arşîva Salane ya Zelaliya Darayî û Civata Giştî",
+      bannerDesc: "Raporên salane, hesabên darayî û protokolên Civata Giştî yên Nor Kultursenter Harstad (Org.nr. 995 361 485).",
+      allYears: "Hemû Sal",
+      allCats: "Hemû Belge",
+      cats: {
+        annual_report: "📊 Rapora Salane",
+        general_assembly: "🏛️ Civata Giştî",
+        financial: "💼 Rapora Darayî",
+        grant_doc: "📄 Piştgirî & Rêveberî"
+      },
+      viewPdf: "👁️ PDF Veke",
+      dlPdf: "⬇️ PDF Daxe",
+      pendingPdf: "⏳ PDF tê amadekirin",
+      empty: "Ji bo sala an beşa hilbijartî tu belge nehat dîtin.",
+      printBtn: "🖨️ Lîsteya Arşîvê Çap bike",
+      printHead: "Arşîva Salane ya Zelaliya Darayî",
+      colYear: "Sal",
+      colCat: "Beş",
+      colTitle: "Belge",
+      colDate: "Dîrok",
+      colStatus: "Rewş",
+      statusAvail: "Berdest (PDF)",
+      statusSoon: "Tê amadekirin",
+      boardCalloutTitle: "Zelaliya Darayî û Civata Giştî",
+      boardCalloutDesc: "Raporên salane û protokolên Civata Giştî di arşîva zelaliyê de bibîne.",
+      openArchiveBtn: "Arşîva Salane Veke"
+    }
+  };
 
   const _aboutRuntimeTransCache = {};
 
@@ -5926,17 +6229,166 @@
     return (U.ABOUT_CENTER_I18N && U.ABOUT_CENTER_I18N[currentLang]) || U.pickLang(sp, currentLang);
   }
 
+  function getVisibleAnnualArchiveDocs() {
+    const raw = (S.get().settings && Array.isArray(S.get().settings.annualArchive)) ? S.get().settings.annualArchive : [];
+    return raw
+      .filter(d => d && d.visible !== false)
+      .slice()
+      .sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0) || String(b.date || "").localeCompare(String(a.date || "")));
+  }
+
+  function printAnnualArchiveSummary() {
+    const pr = document.getElementById("print-root");
+    if (!pr) return;
+    const ui = ANNUAL_ARCHIVE_UI[currentLang] || ANNUAL_ARCHIVE_UI.nb;
+    const docs = getVisibleAnnualArchiveDocs();
+    const isRtl = isRtlLangCode(currentLang);
+    const rows = docs.map(d => {
+      const catLbl = (ui.cats && ui.cats[d.category]) || d.category || "";
+      const hasPdf = Boolean(d.pdfUrl && String(d.pdfUrl).trim());
+      return `
+        <tr>
+          <td style="text-align:center;font-weight:700;">${U.escapeHtml(d.year || "")}</td>
+          <td>${U.escapeHtml(catLbl)}</td>
+          <td><strong>${U.escapeHtml(U.pickLang(d.title, currentLang))}</strong><div style="font-size:8.3pt;color:#444;margin-top:2px;">${U.escapeHtml(U.pickLang(d.summary, currentLang))}</div></td>
+          <td dir="ltr" style="text-align:center;white-space:nowrap;">${U.escapeHtml(d.date || "")}</td>
+          <td style="text-align:center;">${U.escapeHtml(hasPdf ? ui.statusAvail : ui.statusSoon)}</td>
+        </tr>`;
+    }).join("");
+    pr.innerHTML = `
+      <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;color:#000;">
+        <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
+          <img src="images/logo-main.png?v=10.80" style="width:50px;height:50px;object-fit:contain;" />
+          <div>
+            <h2 style="margin:0;font-size:13.5pt;">${U.escapeHtml(ui.printHead)}</h2>
+            <div style="font-size:8.5pt;color:#333;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
+          </div>
+        </div>
+        <table class="aa-print-table" style="width:100%;border-collapse:collapse;font-size:9.2pt;">
+          <thead>
+            <tr>
+              <th style="background:#ffffff;color:#000;border:1px solid #222;padding:6px 8px;">${U.escapeHtml(ui.colYear)}</th>
+              <th style="background:#ffffff;color:#000;border:1px solid #222;padding:6px 8px;">${U.escapeHtml(ui.colCat)}</th>
+              <th style="background:#ffffff;color:#000;border:1px solid #222;padding:6px 8px;">${U.escapeHtml(ui.colTitle)}</th>
+              <th style="background:#ffffff;color:#000;border:1px solid #222;padding:6px 8px;">${U.escapeHtml(ui.colDate)}</th>
+              <th style="background:#ffffff;color:#000;border:1px solid #222;padding:6px 8px;">${U.escapeHtml(ui.colStatus)}</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+    window.print();
+  }
+
   function renderAboutModal() {
     const body = document.getElementById("about-modal-body");
     if (!body) return;
     const isRtlLang = isRtlLangCode(currentLang);
-    const contentHtml = resolveAboutPageHtml();
-    body.innerHTML = `
-      <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/logo-main.png?v=10.79" alt="Logo" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
-      </div>
-      <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(contentHtml)}</div>
-    `;
+    const vis = (S.get().visibility) || {};
+    const showArchive = vis.annualArchive !== false;
+    if (!showArchive) aboutActiveTab = "about";
+
+    const ui = ANNUAL_ARCHIVE_UI[currentLang] || ANNUAL_ARCHIVE_UI.nb;
+    const allDocs = getVisibleAnnualArchiveDocs();
+
+    const tabsHtml = showArchive ? `
+      <div class="mq-tabs-bar" role="tablist">
+        <button type="button" class="mq-tab-btn ${aboutActiveTab === "about" ? "active" : ""}" data-about-tab="about" role="tab">${U.escapeHtml(ui.tabAbout)}</button>
+        <button type="button" class="mq-tab-btn ${aboutActiveTab === "archive" ? "active" : ""}" data-about-tab="archive" role="tab">${U.escapeHtml(ui.tabArchive)} (${allDocs.length})</button>
+      </div>` : "";
+
+    let panelHtml = "";
+    if (aboutActiveTab === "archive" && showArchive) {
+      const years = [...new Set(allDocs.map(d => String(d.year || "")).filter(Boolean))].sort((a, b) => Number(b) - Number(a));
+      if (archiveYearFilter !== "all" && !years.includes(archiveYearFilter)) archiveYearFilter = "all";
+
+      const filtered = allDocs.filter(d => {
+        if (archiveYearFilter !== "all" && String(d.year || "") !== archiveYearFilter) return false;
+        if (archiveCatFilter !== "all" && d.category !== archiveCatFilter) return false;
+        return true;
+      });
+
+      const origin = getSiteOriginUrl();
+      const catKeys = ["annual_report", "general_assembly", "financial", "grant_doc"];
+      const cardsHtml = filtered.length ? filtered.map(d => {
+        const titleTxt = U.pickLang(d.title, currentLang);
+        const sumTxt = U.pickLang(d.summary, currentLang);
+        const catLbl = (ui.cats && ui.cats[d.category]) || d.category || "";
+        const rawUrl = String(d.pdfUrl || "").trim();
+        const isDataPdf = /^data:application\/pdf;base64,/i.test(rawUrl);
+        const cleanHref = rawUrl ? safeHref(rawUrl, true) : "";
+        const dlFile = d.pdfName || `NKS-${d.year || "doc"}-${d.category || "archive"}.pdf`;
+        const waShareUrl = (!isDataPdf && rawUrl)
+          ? (/^https?:\/\//i.test(rawUrl) ? rawUrl : `${origin}${rawUrl.replace(/^\/+/, "")}`)
+          : `${origin}?open=archive`;
+        const waMsg = [
+          `📂 *${titleTxt}* (${d.year || ""})`,
+          catLbl,
+          sumTxt,
+          `🔗 ${waShareUrl}`,
+          `🏛️ ${U.tMain("brandName")} – Harstad`
+        ].filter(Boolean).join("\n");
+
+        return `
+          <article class="aa-card">
+            <div class="aa-card-top">
+              <span class="aa-year-pill">${U.escapeHtml(d.year || "—")}</span>
+              <span class="aa-cat-badge cat-${U.escapeHtml(d.category || "annual_report")}">${U.escapeHtml(catLbl)}</span>
+              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=10.80" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
+            </div>
+            <h4 class="aa-title">${U.escapeHtml(titleTxt)}</h4>
+            ${sumTxt ? `<p class="aa-summary">${U.escapeHtml(sumTxt)}</p>` : ""}
+            <div class="aa-actions">
+              ${cleanHref && cleanHref !== "#" ? `
+                <a href="${cleanHref}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(ui.viewPdf)}</a>
+                <a href="${cleanHref}" download="${U.escapeHtml(dlFile)}" class="btn btn-primary btn-sm">${U.escapeHtml(ui.dlPdf)}</a>
+                ${vis.whatsappShare !== false ? `<button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waMsg)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>` : ""}
+              ` : `<span class="aa-pending-badge">${U.escapeHtml(ui.pendingPdf)}</span>`}
+            </div>
+          </article>`;
+      }).join("") : `<div class="alert-box alert-warn">${U.escapeHtml(ui.empty)}</div>`;
+
+      panelHtml = `
+        <div class="aa-banner">
+          <div style="flex:1 1 280px;">
+            <h4>📂 ${U.escapeHtml(ui.bannerTitle)}</h4>
+            <p>${U.escapeHtml(ui.bannerDesc)}</p>
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-print-annual-archive">${U.escapeHtml(ui.printBtn)}</button>
+        </div>
+
+        <div class="aa-filters-wrap">
+          <div class="filter-pills" style="margin:0;">
+            <button type="button" class="filter-pill ${archiveYearFilter === "all" ? "active" : ""}" data-aa-year="all">${U.escapeHtml(ui.allYears)} (${allDocs.length})</button>
+            ${years.map(y => `<button type="button" class="filter-pill ${archiveYearFilter === y ? "active" : ""}" data-aa-year="${U.escapeHtml(y)}">${U.escapeHtml(y)}</button>`).join("")}
+          </div>
+          <div class="filter-pills" style="margin:0;">
+            <button type="button" class="filter-pill ${archiveCatFilter === "all" ? "active" : ""}" data-aa-cat="all">${U.escapeHtml(ui.allCats)}</button>
+            ${catKeys.map(ck => `<button type="button" class="filter-pill ${archiveCatFilter === ck ? "active" : ""}" data-aa-cat="${ck}">${U.escapeHtml((ui.cats && ui.cats[ck]) || ck)}</button>`).join("")}
+          </div>
+        </div>
+
+        <div class="aa-grid">${cardsHtml}</div>
+      `;
+    } else {
+      const contentHtml = resolveAboutPageHtml();
+      panelHtml = `
+        <div style="text-align:center;margin-bottom:14px;">
+          <img src="images/logo-main.png?v=10.80" alt="Logo" width="88" height="88" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
+        </div>
+        <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(contentHtml)}</div>
+        ${showArchive ? `
+          <div class="mq-callout-strip" style="margin-top:18px;">
+            <div style="flex:1 1 250px;">
+              <strong style="color:#0b2239;display:block;font-size:0.93rem;">📂 ${U.escapeHtml(ui.boardCalloutTitle)}</strong>
+              <span style="font-size:0.83rem;color:#5b503b;">${U.escapeHtml(ui.boardCalloutDesc)}</span>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" data-about-tab="archive">📂 ${U.escapeHtml(ui.openArchiveBtn)} (${allDocs.length})</button>
+          </div>` : ""}
+      `;
+    }
+
+    body.innerHTML = `${tabsHtml}${panelHtml}`;
   }
 
 
@@ -6137,7 +6589,7 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
-          <img src="images/logo-main.png?v=10.79" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.80" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
           <div>
             <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true))}</div>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -6938,7 +7390,7 @@
     if (_encLoadPromise) return _encLoadPromise;
     _encLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/encyclopedia-data.js?v=10.79";
+      s.src = "js/encyclopedia-data.js?v=10.80";
       s.onload = () => resolve(true);
       s.onerror = () => { _encLoadPromise = null; resolve(false); };
       document.head.appendChild(s);
@@ -6967,6 +7419,8 @@
     setTxt("qi-encyclopedia-label", encUi.iconLabel);
     setTxt("ft-encyclopedia-label", stripLeadingEmoji(encUi.iconLabel));
     setTxt("encyclopedia-modal-title", stripLeadingEmoji(encUi.modalTitle));
+    const aaUi = ANNUAL_ARCHIVE_UI[currentLang] || ANNUAL_ARCHIVE_UI.nb;
+    setTxt("ft-annual-archive-label", aaUi.footerLbl);
   }
 
   function formatNokNum(val) {
@@ -7462,7 +7916,7 @@
     body.innerHTML = `
       ${topTabsHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=10.79" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=10.80" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -7740,7 +8194,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.79" style="width:52px;height:52px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.80" style="width:52px;height:52px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -8490,7 +8944,7 @@
           </div>
           <div class="hg-actions" style="margin-top:10px;padding-top:10px;border-top:1px dashed #dec07c;">
             <a href="${safeHref(dsbPdf.path)}" download="${U.escapeHtml(dsbPdf.filename)}" class="btn btn-primary btn-sm" aria-label="${U.escapeHtml(eb.cta)}">
-              <img src="images/icon-bylaws.png?v=10.79" class="btn-ico-inline" alt="" />
+              <img src="images/icon-bylaws.png?v=10.80" class="btn-ico-inline" alt="" />
               <span>${U.escapeHtml(eb.cta)}</span>
             </a>
             <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waPrepText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
@@ -8734,7 +9188,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.79" style="width:48px;height:48px;border-radius:8px;" />
+          <img src="images/logo-main.png?v=10.80" style="width:48px;height:48px;border-radius:8px;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah)}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -9053,26 +9507,26 @@
     const visSm = (S.get().visibility) || {};
     const svSm = visSm.services || {};
     const links = [
-      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=10.79", svSm.quranReader !== false],
-      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=10.79", svSm.quranSchool !== false],
-      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=10.79", svSm.mosque !== false],
-      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=10.79", svSm.gallery !== false],
-      ["modal-board", "ddBoard", "images/icon-member.png?v=10.79", svSm.board !== false],
-      ["modal-about", "ddAbout", "images/icon-about.png?v=10.79", svSm.about !== false],
-      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=10.79", svSm.bylaws !== false],
-      ["modal-membership", "navMember", "images/icon-member.png?v=10.79", svSm.membership !== false],
-      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=10.79", svSm.donate !== false],
-      ["modal-news-archive", "navNews", "images/icon-about.png?v=10.79", visSm.news !== false],
-      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=10.79", visSm.prayerMonthlyBtn !== false],
-      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=10.79", visSm.prayerHolidayBar !== false],
-      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=10.79", svSm.encyclopedia !== false],
-      ["modal-deals", "__deals__", "images/icon-deals.png?v=10.79", svSm.deals !== false],
-      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=10.79", visSm.fuelPrices !== false],
-      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=10.79", svSm.harstadGuide !== false],
-      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=10.79", svSm.janazah !== false],
-      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=10.79", svSm.zakat !== false],
-      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=10.79", svSm.privacy !== false],
-      ["modal-contact", "navContact", "images/icon-contact.png?v=10.79", svSm.contact !== false]
+      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=10.80", svSm.quranReader !== false],
+      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=10.80", svSm.quranSchool !== false],
+      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=10.80", svSm.mosque !== false],
+      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=10.80", svSm.gallery !== false],
+      ["modal-board", "ddBoard", "images/icon-member.png?v=10.80", svSm.board !== false],
+      ["modal-about", "ddAbout", "images/icon-about.png?v=10.80", svSm.about !== false],
+      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=10.80", svSm.bylaws !== false],
+      ["modal-membership", "navMember", "images/icon-member.png?v=10.80", svSm.membership !== false],
+      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=10.80", svSm.donate !== false],
+      ["modal-news-archive", "navNews", "images/icon-about.png?v=10.80", visSm.news !== false],
+      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=10.80", visSm.prayerMonthlyBtn !== false],
+      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=10.80", visSm.prayerHolidayBar !== false],
+      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=10.80", svSm.encyclopedia !== false],
+      ["modal-deals", "__deals__", "images/icon-deals.png?v=10.80", svSm.deals !== false],
+      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=10.80", visSm.fuelPrices !== false],
+      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=10.80", svSm.harstadGuide !== false],
+      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=10.80", svSm.janazah !== false],
+      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=10.80", svSm.zakat !== false],
+      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=10.80", svSm.privacy !== false],
+      ["modal-contact", "navContact", "images/icon-contact.png?v=10.80", svSm.contact !== false]
     ].filter(x => x[3]);
 
     const getSitemapLabel = (key) => {
@@ -9091,7 +9545,7 @@
       <div class="board-grid">
         ${links.map(([mid, key, ico]) => `
           <button type="button" class="btn btn-outline" style="justify-content:flex-start;gap:10px;align-items:center;" data-modal="${mid}">
-            <img src="${safeImg(ico, "images/icon-about.png?v=10.79")}" class="sm-ico" width="20" height="20" alt="" />
+            <img src="${safeImg(ico, "images/icon-about.png?v=10.80")}" class="sm-ico" width="20" height="20" alt="" />
             <span>${U.escapeHtml(getSitemapLabel(key))}</span>
           </button>
         `).join("")}
@@ -10200,6 +10654,26 @@
         return;
       }
 
+      const openAboutArch = e.target.closest("[data-open-about-archive]");
+      if (openAboutArch) {
+        aboutActiveTab = "archive";
+        openModal("modal-about");
+        return;
+      }
+      const aboutTab = e.target.closest("[data-about-tab]");
+      if (aboutTab) {
+        aboutActiveTab = aboutTab.dataset.aboutTab || "about";
+        renderAboutModal();
+        const abBody = document.getElementById("about-modal-body");
+        if (abBody) abBody.scrollTop = 0;
+        return;
+      }
+      const aaYearBtn = e.target.closest("[data-aa-year]");
+      if (aaYearBtn) { archiveYearFilter = aaYearBtn.dataset.aaYear || "all"; renderAboutModal(); return; }
+      const aaCatBtn = e.target.closest("[data-aa-cat]");
+      if (aaCatBtn) { archiveCatFilter = aaCatBtn.dataset.aaCat || "all"; renderAboutModal(); return; }
+      if (e.target.closest("#btn-print-annual-archive")) { printAnnualArchiveSummary(); return; }
+
       const lsF = e.target.closest("[data-ls-filter]");
       if (lsF) { harstadLeisureFilter = lsF.dataset.lsFilter || "all"; renderHarstadGuideModal(); return; }
 
@@ -10360,6 +10834,10 @@
         const mqParam = (sp.get("tab") || "").toLowerCase();
         if (mqParam === "current" || mqParam === "vision" || mqParam === "plan") mosqueActiveTab = mqParam;
         setTimeout(() => openModal("modal-mosque"), 200);
+      } else if (openType === "archive" || openType === "about") {
+        const abParam = (sp.get("tab") || "").toLowerCase();
+        aboutActiveTab = (openType === "archive" || abParam === "archive") ? "archive" : "about";
+        setTimeout(() => openModal("modal-about"), 200);
       } else if (openType === "fuel") {
         setTimeout(() => openModal("modal-fuel"), 200);
       } else if (openType === "encyclopedia") {

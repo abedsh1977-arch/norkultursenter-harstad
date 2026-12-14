@@ -918,7 +918,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.79" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.80" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -2125,7 +2125,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.79" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.80" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -2276,7 +2276,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.79" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.80" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -2733,6 +2733,11 @@
 
       <!-- 4. Mosque Renovation Vision, Interior/Exterior Floorplans & Phased Execution Plan -->
       <div id="adm-mosque-plan-box"></div>
+
+      <hr style="margin:22px 0;border:none;border-top:1px solid var(--border);" />
+
+      <!-- 5. Annual Financial Transparency & General Assembly Archive Manager -->
+      <div id="adm-annual-archive-box"></div>
     `;
 
     const saveVisBtn = document.getElementById("adm-save-vis");
@@ -3194,6 +3199,242 @@
         if (editingMosquePhaseId === b.dataset.id) editingMosquePhaseId = null;
         mr.phases = (mr.phases || []).filter(x => x.id !== b.dataset.id);
         saveStore(); renderMosqueRenovationEditor();
+      }));
+    })();
+
+    // Render Annual Financial Transparency & General Assembly Archive Manager
+    let editingArchiveDocId = null;
+    let draftArchivePdfUrl = "";
+    let draftArchivePdfName = "";
+
+    (function renderAnnualArchiveEditor() {
+      const wrap = document.getElementById("adm-annual-archive-box");
+      if (!wrap) return;
+      hydrateCommunityToolsDefaults(STORE);
+      STORE.settings.annualArchive = Array.isArray(STORE.settings.annualArchive) ? STORE.settings.annualArchive : [];
+      const docs = STORE.settings.annualArchive;
+      const ed = editingArchiveDocId ? docs.find(d => d.id === editingArchiveDocId) : null;
+
+      const AA_ADM = {
+        nb: {
+          head: "📂 Årlig arkiv for økonomisk åpenhet & generalforsamling (PDF)",
+          hint: "Last opp årsrapporter (Årsrapport), protokoller fra generalforsamlingen og reviderte årsregnskaper. Tips: For store PDF-filer (>1,5 MB) anbefales det å legge filen i docs/-mappen på GitHub (f.eks. docs/arsrapport-2026.pdf) og skrive banen nedenfor.",
+          yearLbl: "År", catLbl: "Kategori", dateLbl: "Dokumentdato",
+          titleLbl: "Dokumenttittel", sumLbl: "Kort beskrivelse",
+          pdfPathLbl: "PDF-sti / URL (f.eks. docs/arsrapport-2026.pdf)",
+          pdfUpLbl: "Eller last opp PDF direkte (≤ 1,5 MB)",
+          saveBtn: "💾 Lagre arkivdokument (9 språk)", newBtn: "+ Nytt dokument",
+          cRep: "📊 Årsrapport", cGa: "🏛️ Generalforsamling", cFin: "💼 Årsregnskap & revisjon", cGr: "📄 Tilskudd & styring",
+          bigWarn: "⚠️ PDF-filen er over 1,5 MB. Legg den heller i docs/-mappen på GitHub og skriv banen (f.eks. docs/arsrapport-2026.pdf) for best hastighet.",
+          colDoc: "Dokument", colPdf: "PDF"
+        },
+        en: {
+          head: "📂 Annual Financial Transparency & General Assembly Archive (PDF)",
+          hint: "Upload Annual Reports (Årsrapport), General Assembly minutes, and audited financial statements. Tip: For PDFs larger than 1.5 MB, upload to docs/ on GitHub and enter its path below (e.g. docs/arsrapport-2026.pdf).",
+          yearLbl: "Year", catLbl: "Category", dateLbl: "Document Date",
+          titleLbl: "Document Title", sumLbl: "Short Summary",
+          pdfPathLbl: "PDF Path / URL (e.g. docs/arsrapport-2026.pdf)",
+          pdfUpLbl: "Or upload PDF directly (≤ 1.5 MB)",
+          saveBtn: "💾 Save Archive Document (9 langs)", newBtn: "+ New Document",
+          cRep: "📊 Annual Report", cGa: "🏛️ General Assembly", cFin: "💼 Financial Statement", cGr: "📄 Grants & Governance",
+          bigWarn: "⚠️ PDF exceeds 1.5 MB. Please upload it to docs/ on GitHub and enter its path (e.g. docs/arsrapport-2026.pdf) for optimal performance.",
+          colDoc: "Document", colPdf: "PDF"
+        },
+        ar: {
+          head: "📂 إدارة الأرشيف السنوي للشفافية المالية والجمعية العمومية (PDF)",
+          hint: "ارفع التقارير السنوية (Årsrapport) ومحاضر الجمعية العمومية والتقارير المالية المدقَّقة لتعزيز الشفافية أمام الأعضاء وبلدية هارستاد وجهات المنح. نصيحة: للملفات الأكبر من 1.5 ميغابايت، ارفعها داخل مجلد docs/ على GitHub واكتب مسارها (مثل docs/arsrapport-2026.pdf).",
+          yearLbl: "السنة", catLbl: "التصنيف", dateLbl: "تاريخ المستند",
+          titleLbl: "عنوان المستند", sumLbl: "نبذة مختصرة",
+          pdfPathLbl: "مسار أو رابط ملف PDF (مثال: docs/arsrapport-2026.pdf)",
+          pdfUpLbl: "أو رفع ملف PDF مباشرة (حتى 1.5 MB)",
+          saveBtn: "💾 حفظ المستند بالأرشيف (9 لغات)", newBtn: "+ مستند جديد",
+          cRep: "📊 التقرير السنوي (Årsrapport)", cGa: "🏛️ محضر الجمعية العمومية", cFin: "💼 التقرير المالي والمراجعة", cGr: "📄 مستندات المنح والحوكمة",
+          bigWarn: "⚠️ حجم ملف PDF أكبر من 1.5 MB. يُفضّل رفعه إلى مجلد docs/ على GitHub وكتابة مساره (مثل docs/arsrapport-2026.pdf) للحفاظ على سرعة الموقع.",
+          colDoc: "المستند", colPdf: "ملف PDF"
+        }
+      };
+      const L = AA_ADM[lang] || AA_ADM.nb;
+      const catMap = { annual_report: L.cRep, general_assembly: L.cGa, financial: L.cFin, grant_doc: L.cGr };
+      const curPdfUrl = draftArchivePdfUrl || (ed ? (ed.pdfUrl || "") : "");
+      const curPdfName = draftArchivePdfName || (ed ? (ed.pdfName || "") : "");
+      const isBase64Pdf = /^data:application\/pdf;base64,/i.test(curPdfUrl);
+
+      const rowsHtml = docs
+        .slice()
+        .sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0) || String(b.date || "").localeCompare(String(a.date || "")))
+        .map(d => `
+          <tr style="${d.visible === false ? "opacity:0.55;background:#f8fafc;" : ""}">
+            ${isSuperAdmin() ? `<td style="text-align:center;"><input type="checkbox" class="adm-vis-chk adm-vis-aa-chk" data-id="${escapeHtml(d.id)}" ${d.visible !== false ? "checked" : ""} title="👁️" /></td>` : ""}
+            <td style="font-weight:800;">${escapeHtml(d.year || "")}</td>
+            <td>${escapeHtml(catMap[d.category] || d.category || "")}</td>
+            <td style="white-space:normal;min-width:180px;"><strong>${escapeHtml(pickLang(d.title, lang))}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(d.date || "")}</small></td>
+            <td style="text-align:center;">${d.pdfUrl ? "✅ PDF" : "⏳"}</td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="btn btn-outline btn-sm adm-edit-aa" data-id="${escapeHtml(d.id)}">${escapeHtml(tMain("btnEdit"))}</button>
+              <button type="button" class="btn btn-danger btn-sm adm-del-aa" data-id="${escapeHtml(d.id)}">${escapeHtml(tMain("btnDelete"))}</button>
+            </td>
+          </tr>`).join("");
+
+      wrap.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(L.head)}</h4>
+          ${ed ? `<button type="button" class="btn btn-outline btn-sm" id="adm-aa-reset">${escapeHtml(L.newBtn)}</button>` : ""}
+        </div>
+        <div class="alert-box alert-info" style="font-size:0.83rem;margin-bottom:12px;">ℹ️ ${escapeHtml(L.hint)}</div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>${escapeHtml(L.yearLbl)}</label>
+            <input type="number" id="adm-aa-year" class="form-control" min="2010" max="2040" value="${escapeHtml(ed ? (ed.year || 2026) : new Date().getFullYear())}" />
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(L.catLbl)}</label>
+            <select id="adm-aa-cat" class="form-control">
+              <option value="annual_report" ${(!ed || ed.category === "annual_report") ? "selected" : ""}>${escapeHtml(L.cRep)}</option>
+              <option value="general_assembly" ${(ed && ed.category === "general_assembly") ? "selected" : ""}>${escapeHtml(L.cGa)}</option>
+              <option value="financial" ${(ed && ed.category === "financial") ? "selected" : ""}>${escapeHtml(L.cFin)}</option>
+              <option value="grant_doc" ${(ed && ed.category === "grant_doc") ? "selected" : ""}>${escapeHtml(L.cGr)}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(L.dateLbl)}</label>
+            <input type="date" id="adm-aa-date" class="form-control" value="${escapeHtml(ed ? (ed.date || getHarstadTodayISO()) : getHarstadTodayISO())}" />
+          </div>
+          <div class="form-group">
+            <label>${escapeHtml(L.pdfPathLbl)}</label>
+            <input type="text" id="adm-aa-url" class="form-control" dir="ltr" placeholder="docs/arsrapport-2026.pdf" value="${escapeHtml(isBase64Pdf ? "" : curPdfUrl)}" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>${escapeHtml(L.pdfUpLbl)}</label>
+          <input type="file" id="adm-aa-file" accept="application/pdf" class="form-control" />
+          <div id="adm-aa-file-info" style="font-size:0.8rem;margin-top:4px;color:var(--success);">${curPdfName ? `📄 ${escapeHtml(curPdfName)}` : ""}</div>
+        </div>
+
+        <div class="form-group">
+          <label>${escapeHtml(L.titleLbl)} (${lang.toUpperCase()})</label>
+          <input type="text" id="adm-aa-title" class="form-control" value="${escapeHtml(ed ? pickLang(ed.title, lang) : "")}" />
+        </div>
+        <div class="form-group">
+          <label>${escapeHtml(L.sumLbl)} (${lang.toUpperCase()})</label>
+          <textarea rows="2" id="adm-aa-sum" class="form-control">${escapeHtml(ed ? pickLang(ed.summary, lang) : "")}</textarea>
+        </div>
+
+        <div id="adm-aa-status" class="alert-box alert-success" style="display:none;margin-bottom:10px;"></div>
+        <button type="button" class="btn btn-primary" id="adm-aa-save">${escapeHtml(L.saveBtn)}</button>
+
+        <div class="table-responsive" style="margin-top:14px;">
+          <table class="data-table">
+            <thead><tr>${isSuperAdmin() ? "<th>👁️</th>" : ""}<th>${escapeHtml(L.yearLbl)}</th><th>${escapeHtml(L.catLbl)}</th><th>${escapeHtml(L.colDoc)}</th><th>${escapeHtml(L.colPdf)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+
+      const resetBtn = document.getElementById("adm-aa-reset");
+      if (resetBtn) resetBtn.addEventListener("click", () => {
+        editingArchiveDocId = null; draftArchivePdfUrl = ""; draftArchivePdfName = "";
+        renderAnnualArchiveEditor();
+      });
+
+      const fileInp = document.getElementById("adm-aa-file");
+      if (fileInp) fileInp.addEventListener("change", (ev) => {
+        const f = ev.target.files[0];
+        if (!f) return;
+        const infoEl = document.getElementById("adm-aa-file-info");
+        if (f.size > 1572864) {
+          if (infoEl) { infoEl.style.color = "#b45309"; infoEl.textContent = L.bigWarn; }
+          fileInp.value = "";
+          return;
+        }
+        const r = new FileReader();
+        r.onload = (e2) => {
+          draftArchivePdfUrl = e2.target.result;
+          draftArchivePdfName = f.name;
+          if (infoEl) { infoEl.style.color = "var(--success)"; infoEl.textContent = `📄 ${f.name} (${Math.round(f.size / 1024)} KB)`; }
+        };
+        r.readAsDataURL(f);
+      });
+
+      document.getElementById("adm-aa-save").addEventListener("click", async () => {
+        const year = Math.max(2000, Math.min(2050, parseInt(document.getElementById("adm-aa-year").value, 10) || new Date().getFullYear()));
+        const category = document.getElementById("adm-aa-cat").value || "annual_report";
+        const date = document.getElementById("adm-aa-date").value || getHarstadTodayISO();
+        const urlInput = (document.getElementById("adm-aa-url").value || "").trim();
+        const titleTxt = (document.getElementById("adm-aa-title").value || "").trim();
+        const sumTxt = (document.getElementById("adm-aa-sum").value || "").trim();
+        if (!titleTxt) return;
+
+        const stEl = document.getElementById("adm-aa-status");
+        resetTranslateReport();
+        if (stEl) { stEl.className = "alert-box alert-info"; stEl.style.display = "block"; stEl.textContent = tAdm("translating"); }
+
+        const [trT, trS] = await Promise.all([
+          autoTranslateToAllLangs(titleTxt, lang),
+          sumTxt ? autoTranslateToAllLangs(sumTxt, lang) : Promise.resolve({})
+        ]);
+        const warn = formatTranslateWarning(lang);
+
+        let finalPdfUrl = "";
+        let finalPdfName = "";
+        if (urlInput) {
+          finalPdfUrl = urlInput;
+          finalPdfName = urlInput.split("/").pop().split("?")[0] || `NKS-${year}.pdf`;
+        } else if (draftArchivePdfUrl) {
+          finalPdfUrl = draftArchivePdfUrl;
+          finalPdfName = draftArchivePdfName || `NKS-${year}.pdf`;
+        } else if (ed) {
+          finalPdfUrl = ed.pdfUrl || "";
+          finalPdfName = ed.pdfName || "";
+        }
+
+        const rec = {
+          id: editingArchiveDocId || ("aa_" + Date.now()),
+          year,
+          category,
+          date,
+          pdfUrl: finalPdfUrl,
+          pdfName: finalPdfName,
+          visible: ed ? (ed.visible !== false) : true,
+          title: { ...(ed && ed.title ? ed.title : {}), ...trT, [lang]: titleTxt },
+          summary: { ...(ed && ed.summary ? ed.summary : {}), ...trS, [lang]: sumTxt }
+        };
+
+        if (editingArchiveDocId) {
+          const i = docs.findIndex(x => x.id === editingArchiveDocId);
+          if (i >= 0) docs[i] = rec;
+        } else {
+          docs.unshift(rec);
+        }
+        STORE.settings.annualArchive = docs;
+        logAdminAction("archive_save", `${year} - ${titleTxt}`);
+        editingArchiveDocId = null; draftArchivePdfUrl = ""; draftArchivePdfName = "";
+        saveStore();
+        renderAnnualArchiveEditor();
+        const st2 = document.getElementById("adm-aa-status");
+        if (st2) {
+          st2.className = warn ? "alert-box alert-warn" : "alert-box alert-success";
+          st2.style.display = "block";
+          st2.textContent = warn || ("✅ " + tAdm("savedOk"));
+        }
+      });
+
+      wrap.querySelectorAll(".adm-vis-aa-chk").forEach(chk => chk.addEventListener("change", () => {
+        if (!isSuperAdmin()) return;
+        const item = docs.find(x => x.id === chk.dataset.id);
+        if (item) { item.visible = chk.checked; saveStore(); renderAnnualArchiveEditor(); }
+      }));
+      wrap.querySelectorAll(".adm-edit-aa").forEach(b => b.addEventListener("click", () => {
+        editingArchiveDocId = b.dataset.id; draftArchivePdfUrl = ""; draftArchivePdfName = "";
+        renderAnnualArchiveEditor();
+      }));
+      wrap.querySelectorAll(".adm-del-aa").forEach(b => b.addEventListener("click", () => {
+        if (!confirm(tAdm("confirmDel"))) return;
+        if (editingArchiveDocId === b.dataset.id) { editingArchiveDocId = null; draftArchivePdfUrl = ""; draftArchivePdfName = ""; }
+        STORE.settings.annualArchive = docs.filter(x => x.id !== b.dataset.id);
+        saveStore();
+        renderAnnualArchiveEditor();
       }));
     })();
   }
@@ -5302,7 +5543,8 @@
       ["ticker", L.secTicker], ["currency", L.secCurrency], ["fuelPrices", fuelSecLbl], ["prayerCard", L.secPrayerCard],
       ["heroCarousel", L.secCarousel], ["wisdom", L.secWisdom], ["quickIcons", L.secIcons],
       ["pillars", L.secPillars], ["news", L.secNews], ["greetings", L.secGreetings],
-      ["dealsAlert", L.secDealsAlert], ["whatsappShare", waLbl], ["footerLegal", ftLegLbl]
+      ["dealsAlert", L.secDealsAlert], ["whatsappShare", waLbl], ["footerLegal", ftLegLbl],
+      ["annualArchive", lang === "ar" ? "📂 الأرشيف السنوي والشفافية" : (lang === "en" ? "📂 Annual Transparency Archive" : "📂 Årsrapporter & åpenhetsarkiv")]
     ];
     const secOn = secDefs.filter(([k]) => vis[k] !== false).length;
 
