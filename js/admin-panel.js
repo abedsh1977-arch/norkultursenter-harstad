@@ -37,6 +37,9 @@
     fuelStSub: { nb: "Drivstoffstasjoner i Harstad (enkeltvis):", en: "Harstad Fuel Stations (Individual Show/Hide):", ar: "محطات الوقود في هارستاد (إظهار/إخفاء فردي):", so: "Kaalimaha Shidaalka Harstad (Mid mid):", tr: "Harstad Akaryakıt İstasyonları (Tek Tek):", ku: "Îstasyonên Şewatê li Harstad (Yek bi yek):", ur: "ہارسٹاڈ ایندھن اسٹیشنز (انفرادی):", fa: "ایستگاه‌های تیل هارستاد (فردی):", ps: "د هارسټاد د تیلو پمپونه (جلا جلا):" },
     auditTitle: { nb: "📋 Aktivitetslogg for administratorer (siste 25)", en: "📋 Admin Activity Audit Log (Last 25 Actions)", ar: "📋 سجل نشاط المشرفين (آخر 25 عملية)", so: "📋 Diiwaanka Hawlaha Maamulka (25-kii u dambeeyay)", tr: "📋 Yönetici İşlem Günlüğü (Son 25 İşlem)", ku: "📋 Tomara Çalakiyên Rêveberan (25 yên dawî)", ur: "📋 منتظم کی سرگرمیوں کا ریکارڈ (آخری 25)", fa: "📋 گزارش فعالیت مدیران (۲۵ مورد آخر)", ps: "📋 د مدیرانو د فعالیتونو ریکارډ (وروستي ۲۵)" },
     clearLog: { nb: "Tøm logg", en: "Clear Log", ar: "مسح السجل", so: "Nadiifi", tr: "Günlüğü Temizle", ku: "Tomarê Paqij bike", ur: "ریکارڈ صاف کریں", fa: "پاک کردن گزارش", ps: "ریکارډ پاکول" },
+    encQRef:   { nb: "📖 Koranen (henvisning – valgfritt)", en: "📖 Quran Reference (optional)", ar: "📖 الدليل من القرآن الكريم (اختياري)", so: "📖 Caddeynta Qur'aanka (ikhtiyaari)", tr: "📖 Kur'an Delili (isteğe bağlı)", ku: "📖 Delîl ji Quranê (bijarte)", ur: "📖 قرآنی دلیل (اختیاری)", fa: "📖 دلیل از قرآن کریم (اختیاری)", ps: "📖 د قرآن دلیل (اختیاري)" },
+    encHRef:   { nb: "📜 Autentisk Sunnah (henvisning – valgfritt)", en: "📜 Authentic Sunnah Reference (optional)", ar: "📜 الدليل من السنة الصحيحة (اختياري)", so: "📜 Sunnada Saxiixa (ikhtiyaari)", tr: "📜 Sahih Sünnet Delili (isteğe bağlı)", ku: "📜 Delîl ji Sunnetê (bijarte)", ur: "📜 صحیح سنت کی دلیل (اختیاری)", fa: "📜 دلیل از سنت صحیح (اختیاری)", ps: "📜 د صحیح سنت دلیل (اختیاري)" },
+    encSRef:   { nb: "📚 Vitenskapelige kilder (valgfritt)", en: "📚 Scholarly Sources (optional)", ar: "📚 المصادر العلمية الموثّقة (اختياري)", so: "📚 Ilaha Cilmiyeed (ikhtiyaari)", tr: "📚 Güvenilir Kaynaklar (isteğe bağlı)", ku: "📚 Çavkaniyên Zanistî (bijarte)", ur: "📚 علمی مصادر (اختیاری)", fa: "📚 منابع علمی معتبر (اختیاری)", ps: "📚 علمي سرچینې (اختیاري)" },
     prAdhan:   { nb: "🔔 Automatisk Adhan-avspilling ved bønnetid", en: "🔔 Automatic Adhan Audio at Prayer Times", ar: "🔔 الأذان التلقائي عند دخول وقت كل صلاة", so: "🔔 Aadaanka Tooska ah Xilliga Salaadda", tr: "🔔 Namaz Vakitlerinde Otomatik Ezan", ku: "🔔 Ezanê Xweber di Dema Nimêjê de", ur: "🔔 ہر نماز کے وقت خودکار اذان", fa: "🔔 پخش خودکار اذان در وقت هر نماز", ps: "🔔 د هر لمانځه پر مهال اتومات اذان" },
     encFndVis: { nb: "🏛️ Vis seksjon «Om Islam, troslære & Tawhid»", en: "🏛️ About Islam, Creed & Tawhid Section", ar: "🏛️ عرض قسم التعريف بالإسلام والعقيدة والتوحيد", so: "🏛️ Qaybta Hordhaca Islaamka & Tawxiidka", tr: "🏛️ İslam'a Giriş & Tevhid Bölümü", ku: "🏛️ Beşa Derbarê Îslamê & Tewhîd", ur: "🏛️ تعارفِ اسلام، عقیدہ اور توحید سیکشن", fa: "🏛️ نمایش بخش آشنایی با اسلام و توحید", ps: "🏛️ د اسلام پېژندنې او توحید برخه" },
     gIslamVis: { nb: "🌙 Interaktiv guide: Hvordan bli muslim", en: "🌙 Interactive Guide: How to Enter Islam", ar: "🌙 الدليل التفاعلي: كيف تدخل في الإسلام", so: "🌙 Hagaha: Sida Loo Soo Galo Islaamka", tr: "🌙 Etkileşimli Rehber: İslam'a Nasıl Girilir", ku: "🌙 Rêbera Çalak: Çawa Dikevin Îslamê", ur: "🌙 انٹرایکٹو گائیڈ: اسلام میں داخل ہونا", fa: "🌙 راهنمای تعاملی: چگونه مسلمان شویم", ps: "🌙 تعاملي لارښود: اسلام ته داخلېدل" },
@@ -960,7 +963,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.87" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.88" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -2167,7 +2170,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.87" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.88" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -2318,7 +2321,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.87" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.88" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -4355,6 +4358,11 @@
             <div class="form-group"><label>${escapeHtml(RE.encTitle)} (${lang.toUpperCase()})</label><input type="text" id="enc-title" class="form-control" value="${editEnc ? escapeHtml(pickLang(editEnc.title, lang)) : ""}" /></div>
           </div>
           <div class="form-group"><label>${escapeHtml(RE.encBody)} (${lang.toUpperCase()})</label><textarea id="enc-body" rows="3" class="form-control">${editEnc ? escapeHtml(pickLang(editEnc.body, lang)) : ""}</textarea></div>
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(ext9("encQRef", lang))}</label><input type="text" id="enc-quran" class="form-control" dir="rtl" value="${editEnc ? escapeHtml(editEnc.quranRefs || "") : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(ext9("encHRef", lang))}</label><input type="text" id="enc-hadith" class="form-control" dir="rtl" value="${editEnc ? escapeHtml(editEnc.hadithRefs || "") : ""}" /></div>
+          </div>
+          <div class="form-group"><label>${escapeHtml(ext9("encSRef", lang))}</label><input type="text" id="enc-sources" class="form-control" value="${editEnc ? escapeHtml(editEnc.sources || "") : ""}" /></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
             <button type="button" class="btn btn-gold btn-sm" id="enc-save-item">${escapeHtml(RE.encSave)}</button>
             ${editEnc ? `<button type="button" class="btn btn-outline btn-sm" id="enc-cancel-item">${escapeHtml(RE.encNew)}</button>` : ""}
@@ -4885,6 +4893,9 @@
           list[idx] = {
             ...list[idx],
             cat,
+            quranRefs: (document.getElementById("enc-quran") ? document.getElementById("enc-quran").value.trim() : (list[idx].quranRefs || "")),
+            hadithRefs: (document.getElementById("enc-hadith") ? document.getElementById("enc-hadith").value.trim() : (list[idx].hadithRefs || "")),
+            sources: (document.getElementById("enc-sources") ? document.getElementById("enc-sources").value.trim() : (list[idx].sources || "")),
             title: { ...(list[idx].title || {}), ...trT, [lang]: tVal },
             body: { ...(list[idx].body || {}), ...trB, [lang]: bVal }
           };
@@ -4896,6 +4907,9 @@
           cat,
           icon: cat === "north_norway" ? "❄️" : "📘",
           visible: true,
+          quranRefs: (document.getElementById("enc-quran") ? document.getElementById("enc-quran").value.trim() : ""),
+          hadithRefs: (document.getElementById("enc-hadith") ? document.getElementById("enc-hadith").value.trim() : ""),
+          sources: (document.getElementById("enc-sources") ? document.getElementById("enc-sources").value.trim() : ""),
           title: trT,
           body: trB
         });

@@ -1,14 +1,14 @@
-/* Nor Kultursenter Harstad — Lightweight Offline Service Worker (v10.87) */
-const CACHE_NAME = "nks-harstad-v10-87";
+/* Nor Kultursenter Harstad — Lightweight Offline Service Worker (v10.88) */
+const CACHE_NAME = "nks-harstad-v10-88";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./greetings.html",
   "./manifest.json",
-  "./js/boot-init.js?v=10.87",
-  "./js/sw-register.js?v=10.87",
-  "./css/nks-overrides.css?v=10.87",
-  "./images/logo-main.png?v=10.87"
+  "./js/boot-init.js?v=10.88",
+  "./js/sw-register.js?v=10.88",
+  "./css/nks-overrides.css?v=10.88",
+  "./images/logo-main.png?v=10.88"
 ];
 
 self.addEventListener("install", (event) => {
@@ -29,6 +29,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
+  if (req.headers && req.headers.get("range")) return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   // Network-first with no-cache (ETag 304) for HTML/JS/CSS so newly uploaded updates appear immediately
