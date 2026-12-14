@@ -342,10 +342,12 @@
     }
 
 /* --- nks-ticker-important-styles --- */
-/* Urgent / Important Ticker Item: Regular weight red text with asymmetric indicator-style blink (longer visible, shorter pause) */
+/* Urgent / Important Ticker Item: Exact same font-weight & font-size as normal static black ticker text, with asymmetric indicator blink */
     #news-ticker-track .ticker-item-important {
       color: #d61c1c !important;
-      font-weight: 400 !important;
+      font-weight: inherit !important;
+      font-size: inherit !important;
+      letter-spacing: inherit !important;
       text-shadow: none !important;
       animation: nksTickerImportantBlink 1.65s linear infinite !important;
       will-change: opacity;

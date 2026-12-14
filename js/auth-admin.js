@@ -935,6 +935,25 @@
       }
     },
     {
+      id: "hl_heria",
+      type: "grocery",
+      visible: true,
+      name: "Heria butikk",
+      address: "Havnegata 20, 9405 Harstad",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Havnegata+20%2C+9405+Harstad",
+      note: {
+        nb: "Tradisjonell etiopisk og eritreisk dagligvarebutikk i Harstad sentrum med utvalgte halal-varer, krydder, korn og internasjonale matvarer. Tlf: +47 96 73 05 76.",
+        en: "Traditional Ethiopian & Eritrean grocery store in central Harstad offering selected halal goods, spices, grains, and international groceries. Phone: +47 96 73 05 76.",
+        ar: "متجر بقالة تقليدي (إثيوبي وإريتري) في وسط هارستاد يوفّر منتجات حلال مختارة، بهارات، حبوب ومواد غذائية دولية. الهاتف: 76 05 73 96 47+.",
+        ur: "ہارسٹاڈ سینٹر میں روایتی ایتھوپین اور اریٹیرین گروسری اسٹور جہاں منتخب حلال اشیاء، مصالحے اور بین الاقوامی غذائی سامان دستیاب ہے۔ فون: +47 96 73 05 76۔",
+        fa: "فروشگاه سنتی اتیوپیایی و اریتره‌ای در مرکز هارستاد با محصولات حلال منتخب، ادویه، غلات و مواد غذایی بین‌المللی. تیلفون: +47 96 73 05 76.",
+        ps: "د هارسټاد په مرکز کې دودیز ایتوپیايي او اریتریايي خوراکي پلورنځی چې غوره حلال توکي، مصالحې او نړیوال خوراکي توکي لري. ټیلیفون: +47 96 73 05 76.",
+        so: "Dukaan raashin dhaqameed (Itoobiyaan & Ereteriyaan) oo ku yaalla bartamaha Harstad oo laga helo alaabooyin xalaal ah, xawaash iyo raashin caalami ah. Tel: +47 96 73 05 76.",
+        tr: "Harstad merkezde seçili helal ürünler, baharat, bakliyat ve uluslararası gıdalar sunan geleneksel Etiyopya ve Eritre marketi. Tel: +47 96 73 05 76.",
+        ku: "Firoşgeha xwarinên kevneşopî yên Etiyopî û Erîtreyî li navenda Harstadê bi berhemên helal, biharat û xwarinên navneteweyî. Tel: +47 96 73 05 76."
+      }
+    },
+    {
       id: "hl_1",
       type: "grocery",
       name: "Internasjonal & Asiatisk Matbutikk – Harstad Sentrum",
@@ -1357,8 +1376,14 @@
     }
     if (!Array.isArray(obj.settings.halalPlaces) || !obj.settings.halalPlaces.length) {
       obj.settings.halalPlaces = JSON.parse(JSON.stringify(DEFAULT_HALAL_PLACES));
-    } else if (!obj.settings.halalPlaces.some(h => h && (h.id === "hl_kamils" || /kamils/i.test(h.name || "")))) {
-      obj.settings.halalPlaces.unshift(JSON.parse(JSON.stringify(DEFAULT_HALAL_PLACES[0])));
+    } else {
+      if (!obj.settings.halalPlaces.some(h => h && (h.id === "hl_kamils" || /kamils/i.test(h.name || "")))) {
+        obj.settings.halalPlaces.unshift(JSON.parse(JSON.stringify(DEFAULT_HALAL_PLACES[0])));
+      }
+      if (!obj.settings.halalPlaces.some(h => h && (h.id === "hl_heria" || /heria|havnegata\s*20/i.test((h.name || "") + " " + (h.address || ""))))) {
+        const heriaDef = DEFAULT_HALAL_PLACES.find(d => d.id === "hl_heria");
+        if (heriaDef) obj.settings.halalPlaces.splice(1, 0, JSON.parse(JSON.stringify(heriaDef)));
+      }
     }
     if (!obj.settings.janazah || typeof obj.settings.janazah !== "object") {
       obj.settings.janazah = JSON.parse(JSON.stringify(DEFAULT_JANAZAH_CONFIG));
@@ -1486,9 +1511,9 @@
     if (Array.isArray(obj.settings.halalPlaces)) {
       obj.settings.halalPlaces.forEach(h => {
         const defH = DEFAULT_HALAL_PLACES.find(d => d.id === h.id || (h.name && d.name && h.name.toLowerCase() === d.name.toLowerCase()));
-        if (h && defH) {
-          h.desc = h.desc || {};
-          fillMissingLangMap(h.desc, defH.desc);
+        if (h && defH && defH.note) {
+          h.note = h.note || {};
+          fillMissingLangMap(h.note, defH.note);
         }
       });
     }
@@ -1690,7 +1715,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.80" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.81" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -2602,7 +2627,7 @@
     if (_adminPanelLoadPromise) return _adminPanelLoadPromise;
     _adminPanelLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/admin-panel.js?v=10.80";
+      s.src = "js/admin-panel.js?v=10.81";
       s.onload = () => resolve(!!(window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel));
       s.onerror = () => { _adminPanelLoadPromise = null; resolve(false); };
       document.head.appendChild(s);
@@ -2628,7 +2653,8 @@
     const activeSec = document.querySelector(".admin-panel-section.active") || document.getElementById("adm-news");
     if (activeSec && !activeSec.innerHTML.trim()) {
       const l = getLang();
-      const loadTxt = l === "ar" ? "⏳ جارٍ تحميل لوحة التحكم..." : (l === "en" ? "⏳ Loading Admin Panel..." : "⏳ Laster kontrollpanelet...");
+      const loadMap = { nb: "⏳ Laster kontrollpanelet...", en: "⏳ Loading Admin Panel...", ar: "⏳ جارٍ تحميل لوحة التحكم...", so: "⏳ Waxaa la soo furayaa bogga maamulka...", tr: "⏳ Yönetim Paneli yükleniyor...", ku: "⏳ Panela Kontrolê tê barkirin...", ur: "⏳ ایڈمن پینل لوڈ ہو رہا ہے...", fa: "⏳ در حال بارگذاری پنل مدیریت...", ps: "⏳ د اداري پنل بارېدل..." };
+      const loadTxt = loadMap[l] || loadMap.nb;
       activeSec.innerHTML = `<div style="text-align:center;padding:34px 16px;font-weight:700;color:var(--andalus-deep);">${escapeHtml(loadTxt)}</div>`;
     }
     ensureAdminPanelLoaded().then((ok) => {
@@ -2636,7 +2662,8 @@
         window.__NKS_ADM_UI.renderAdminPanel();
       } else if (activeSec) {
         const l = getLang();
-        const errTxt = l === "ar" ? "⚠️ تعذّر تحميل وحدة لوحة التحكم. تحقّق من الاتصال وأعد المحاولة." : (l === "en" ? "⚠️ Could not load Admin Panel module. Check connection and retry." : "⚠️ Kunne ikke laste kontrollpanelet. Sjekk tilkoblingen og prøv igjen.");
+        const errMap = { nb: "⚠️ Kunne ikke laste kontrollpanelet. Sjekk tilkoblingen og prøv igjen.", en: "⚠️ Could not load Admin Panel module. Check connection and retry.", ar: "⚠️ تعذّر تحميل وحدة لوحة التحكم. تحقّق من الاتصال وأعد المحاولة.", so: "⚠️ Lama soo furi karin bogga maamulka. Hubi internetka oo isku day mar kale.", tr: "⚠️ Yönetim paneli yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.", ku: "⚠️ Panela kontrolê nehat barkirin. Girêdanê kontrol bike û dîsa biceribîne.", ur: "⚠️ ایڈمن پینل لوڈ نہیں ہو سکا۔ انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔", fa: "⚠️ بارگذاری پنل مدیریت ممکن نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.", ps: "⚠️ اداري پنل بار نه شو. انټرنیټ وګورئ او بیا هڅه وکړئ." };
+        const errTxt = errMap[l] || errMap.nb;
         activeSec.innerHTML = `<div class="alert-box alert-error">${escapeHtml(errTxt)}</div>`;
       }
     });

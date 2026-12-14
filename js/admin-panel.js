@@ -17,6 +17,30 @@
     syncNewsPhotoToGallery, tAdm, tMain, wasRegisteredBefore15, watermarkImgHtml
   } = B;
 
+  const ADM_EXT9 = {
+    langReady: {
+      nb: (n) => `Språk klare (${n}/9):`, en: (n) => `Languages Ready (${n}/9):`, ar: (n) => `اكتمال اللغات (${n}/9):`,
+      so: (n) => `Luqadaha diyaarka ah (${n}/9):`, tr: (n) => `Hazır Diller (${n}/9):`, ku: (n) => `Zimanên Amade (${n}/9):`,
+      ur: (n) => `تیار زبانیں (${n}/9):`, fa: (n) => `زبان‌های تکمیل‌شده (${n}/9):`, ps: (n) => `چمتو ژبې (${n}/9):`
+    },
+    pubStatus: { nb: "Publiseringsstatus", en: "Publish Status", ar: "حالة النشر", so: "Xaaladda Daabacaadda", tr: "Yayın Durumu", ku: "Rewşa Weşandinê", ur: "اشاعت کی حیثیت", fa: "وضعیت انتشار", ps: "د خپرولو حالت" },
+    pubLive: { nb: "Publisert", en: "Published (Live)", ar: "منشور على الموقع", so: "La daabacay (Toos)", tr: "Yayında", ku: "Weşandî (Zindî)", ur: "شائع شدہ (لائیو)", fa: "منتشرشده در سایت", ps: "خپور شوی (ژوندی)" },
+    pubDraft: { nb: "Utkast (Skjult)", en: "Draft (Hidden)", ar: "مسودة (مخفي عن الزوار)", so: "Qabyo (Qarsoon)", tr: "Taslak (Gizli)", ku: "Reşnivîs (Veşartî)", ur: "مسودہ (پوشیدہ)", fa: "پیش‌نویس (مخفی)", ps: "مسوده (پټ)" },
+    schedPub: { nb: "Planlagt publiseringsdato (valgfritt)", en: "Schedule Auto-Publish Date (Optional)", ar: "جدولة النشر التلقائي (اختياري)", so: "Taariikhda Daabacaadda Tooska ah (Ikhtiyaari)", tr: "Otomatik Yayın Tarihi (İsteğe bağlı)", ku: "Dîroka Weşandina Xweber (Bijarte)", ur: "خودکار اشاعت کی تاریخ (اختیاری)", fa: "زمان‌بندی انتشار خودکار (اختیاری)", ps: "د اتومات خپرولو نېټه (اختیاري)" },
+    previewBtn: { nb: "Forhåndsvis kort", en: "Preview Card", ar: "معاينة قبل النشر", so: "Eeg Kaarka", tr: "Kartı Önizle", ku: "Pêşdîtina Kartê", ur: "کارڈ کا پیش نظارہ", fa: "پیش‌نمایش کارت", ps: "د کارت مخکتنه" },
+    previewHead: { nb: "Forhåndsvisning av nyhetskort:", en: "Live Card Preview:", ar: "معاينة بطاقة الخبر كما ستظهر للزوار:", so: "Muuqaalka kaarka wararka:", tr: "Canlı Haber Kartı Önizlemesi:", ku: "Pêşdîtina Zindî ya Karta Nûçeyê:", ur: "خبروں کے کارڈ کا لائیو پیش نظارہ:", fa: "پیش‌نمایش زنده کارت خبر:", ps: "د خبر کارت ژوندۍ کتنه:" },
+    waShare: { nb: "💬 WhatsApp-delingsknapper (hele nettstedet)", en: "💬 WhatsApp Share Buttons (Site-wide)", ar: "💬 أزرار مشاركة واتساب (كامل الموقع)", so: "💬 Badhamada Wadaagga WhatsApp (Bogga oo dhan)", tr: "💬 WhatsApp Paylaşım Düğmeleri (Tüm Site)", ku: "💬 Bişkokên Parvekirina WhatsApp (Hemû Malper)", ur: "💬 واٹس ایپ شیئر بٹن (پوری سائٹ)", fa: "💬 دکمه‌های اشتراک واتساپ (کل سایت)", ps: "💬 د واټساپ شریکولو تڼۍ (ټول سایټ)" },
+    ftLegal: { nb: "⚖️ Bunnmeny: Juridisk & Åpenhet", en: "⚖️ Footer Legal & Transparency Column", ar: "⚖️ عمود المعلومات القانونية في التذييل", so: "⚖️ Tiirka Sharciga & Daahfurnaanta (Hoose)", tr: "⚖️ Alt Bilgi: Hukuki ve Şeffaflık Sütunu", ku: "⚖️ Stûna Yasayî û Zelaliyê (Jêrîn)", ur: "⚖️ فوٹر: قانونی اور شفافیت کالم", fa: "⚖️ ستون حقوقی و شفافیت در پاورقی", ps: "⚖️ د پاورقي حقوقي او روڼتیا برخه" },
+    annArch: { nb: "📂 Årsrapporter & åpenhetsarkiv", en: "📂 Annual Transparency Archive", ar: "📂 الأرشيف السنوي والشفافية", so: "📂 Kaydka Warbixinnada Sannadlaha", tr: "📂 Yıllık Şeffaflık Arşivi", ku: "📂 Arşîva Salane û Zelalî", ur: "📂 سالانہ شفافیت آرکائیو", fa: "📂 آرشیف سالانه و شفافیت", ps: "📂 کلنی آرشیف او روڼتیا" },
+    annArchSub: { nb: "📂 Dokumenter i årsarkivet (enkeltvis):", en: "📂 Annual Archive Documents (Individual):", ar: "📂 مستندات الأرشيف السنوي (إظهار/إخفاء فردي):", so: "📂 Dukumeentiyada Kaydka Sannadka (Mid mid):", tr: "📂 Yıllık Arşiv Belgeleri (Tek Tek):", ku: "📂 Belgeyên Arşîva Salane (Yek bi yek):", ur: "📂 سالانہ آرکائیو دستاویزات (انفرادی):", fa: "📂 اسناد آرشیف سالانه (نمایش/مخفی فردی):", ps: "📂 د کلني آرشیف اسناد (جلا جلا):" },
+    hgPrep: { nb: "🛡️ Egenberedskap (DSB)", en: "🛡️ Self-Preparedness (DSB)", ar: "🛡️ الاستعداد الذاتي للطوارئ (DSB)", so: "🛡️ U-diyaargarowga Degdegga (DSB)", tr: "🛡️ Acil Durum Hazırlığı (DSB)", ku: "🛡️ Amadekariya Lezgîn (DSB)", ur: "🛡️ ہنگامی تیاری (DSB)", fa: "🛡️ آمادگی اضطراری (DSB)", ps: "🛡️ د بیړنیو حالاتو چمتووالی (DSB)" },
+    fuelStSub: { nb: "Drivstoffstasjoner i Harstad (enkeltvis):", en: "Harstad Fuel Stations (Individual Show/Hide):", ar: "محطات الوقود في هارستاد (إظهار/إخفاء فردي):", so: "Kaalimaha Shidaalka Harstad (Mid mid):", tr: "Harstad Akaryakıt İstasyonları (Tek Tek):", ku: "Îstasyonên Şewatê li Harstad (Yek bi yek):", ur: "ہارسٹاڈ ایندھن اسٹیشنز (انفرادی):", fa: "ایستگاه‌های تیل هارستاد (فردی):", ps: "د هارسټاد د تیلو پمپونه (جلا جلا):" },
+    auditTitle: { nb: "📋 Aktivitetslogg for administratorer (siste 25)", en: "📋 Admin Activity Audit Log (Last 25 Actions)", ar: "📋 سجل نشاط المشرفين (آخر 25 عملية)", so: "📋 Diiwaanka Hawlaha Maamulka (25-kii u dambeeyay)", tr: "📋 Yönetici İşlem Günlüğü (Son 25 İşlem)", ku: "📋 Tomara Çalakiyên Rêveberan (25 yên dawî)", ur: "📋 منتظم کی سرگرمیوں کا ریکارڈ (آخری 25)", fa: "📋 گزارش فعالیت مدیران (۲۵ مورد آخر)", ps: "📋 د مدیرانو د فعالیتونو ریکارډ (وروستي ۲۵)" },
+    clearLog: { nb: "Tøm logg", en: "Clear Log", ar: "مسح السجل", so: "Nadiifi", tr: "Günlüğü Temizle", ku: "Tomarê Paqij bike", ur: "ریکارڈ صاف کریں", fa: "پاک کردن گزارش", ps: "ریکارډ پاکول" },
+    emptyLog: { nb: "Ingen registrerte hendelser ennå.", en: "No recorded actions yet.", ar: "لا توجد عمليات مسجلة بعد.", so: "Weli wax hawlo ah lama diiwaangelin.", tr: "Henüz kayıtlı işlem yok.", ku: "Hêj tu çalakî nehatiye tomarkirin.", ur: "ابھی تک کوئی سرگرمی درج نہیں ہوئی۔", fa: "هنوز فعالیتی ثبت نشده است.", ps: "تر اوسه کوم فعالیت نه دی ثبت شوی." }
+  };
+  const ext9 = (k, l) => (ADM_EXT9[k] && (ADM_EXT9[k][l] || ADM_EXT9[k].nb)) || "";
+
   function renderAdminWorkspaceChrome() {
     const lang = getLang();
     const sess = getCurrentAdminSession();
@@ -527,7 +551,7 @@
         const el = box.querySelector(`.adm-dh-txt[data-lang="${l}"]`);
         return el && el.value.trim().length > 0;
       }).length;
-      const lbl = lang === "ar" ? `اكتمال اللغات (${doneCnt}/9):` : (lang === "en" ? `Languages Ready (${doneCnt}/9):` : `Språk klare (${doneCnt}/9):`);
+      const lbl = (ADM_EXT9.langReady[lang] || ADM_EXT9.langReady.nb)(doneCnt);
       bar.innerHTML = `<span>🌐 ${escapeHtml(lbl)}</span>` + LANGS.map(l => {
         const el = box.querySelector(`.adm-dh-txt[data-lang="${l}"]`);
         const ok = el && el.value.trim().length > 0;
@@ -779,14 +803,14 @@
 
       <div class="form-grid-2">
         <div class="form-group">
-          <label>${lang === "ar" ? "حالة النشر" : (lang === "en" ? "Publish Status" : "Publiseringsstatus")}</label>
+          <label>${escapeHtml(ext9("pubStatus", lang))}</label>
           <select id="adm-news-status-sel" class="form-control">
-            <option value="published" ${newsDraft.status !== "draft" ? "selected" : ""}>✅ ${lang === "ar" ? "منشور على الموقع" : (lang === "en" ? "Published (Live)" : "Publisert")}</option>
-            <option value="draft" ${newsDraft.status === "draft" ? "selected" : ""}>📝 ${lang === "ar" ? "مسودة (مخفي عن الزوار)" : (lang === "en" ? "Draft (Hidden)" : "Utkast (Skjult)")}</option>
+            <option value="published" ${newsDraft.status !== "draft" ? "selected" : ""}>✅ ${escapeHtml(ext9("pubLive", lang))}</option>
+            <option value="draft" ${newsDraft.status === "draft" ? "selected" : ""}>📝 ${escapeHtml(ext9("pubDraft", lang))}</option>
           </select>
         </div>
         <div class="form-group">
-          <label>${lang === "ar" ? "جدولة النشر التلقائي (اختياري)" : (lang === "en" ? "Schedule Auto-Publish Date (Optional)" : "Planlagt publiseringsdato (valgfritt)")}</label>
+          <label>${escapeHtml(ext9("schedPub", lang))}</label>
           <input type="date" id="adm-news-publish-at" class="form-control" value="${escapeHtml(newsDraft.publishAt || "")}" />
         </div>
       </div>
@@ -817,7 +841,7 @@
       <div id="adm-news-status" class="alert-box alert-success" style="display:none;"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
         <button type="button" class="btn btn-primary" id="adm-news-save">${escapeHtml(tAdm("btnPublish"))}</button>
-        <button type="button" class="btn btn-outline" id="adm-news-live-preview">👁️ ${lang === "ar" ? "معاينة قبل النشر" : (lang === "en" ? "Preview Card" : "Forhåndsvis kort")}</button>
+        <button type="button" class="btn btn-outline" id="adm-news-live-preview">👁️ ${escapeHtml(ext9("previewBtn", lang))}</button>
       </div>
 
       <hr style="margin:22px 0;border:none;border-top:1px solid var(--border);" />
@@ -880,7 +904,7 @@
       const bar = document.getElementById("adm-news-lang-bar");
       if (!bar) return;
       const doneCnt = LANGS.filter(l => (newsDraft.title[l] || "").trim().length > 0).length;
-      const lbl = lang === "ar" ? `اكتمال اللغات (${doneCnt}/9):` : (lang === "en" ? `Languages Ready (${doneCnt}/9):` : `Språk klare (${doneCnt}/9):`);
+      const lbl = (ADM_EXT9.langReady[lang] || ADM_EXT9.langReady.nb)(doneCnt);
       bar.innerHTML = `<span>🌐 ${escapeHtml(lbl)}</span>` + LANGS.map(l => {
         const ok = (newsDraft.title[l] || "").trim().length > 0;
         return `<button type="button" class="lang-ready-pill ${ok ? "is-done" : ""}" data-focus-lang="${l}">${ok ? "✓" : "•"} ${l.toUpperCase()}</button>`;
@@ -910,7 +934,7 @@
         const pImg = safeMediaUrl(draftCoverImg || "images/mosque-exterior.jpg");
         wrap.style.display = "block";
         wrap.innerHTML = `
-          <div style="font-size:0.78rem;font-weight:800;color:#8a6116;margin-bottom:8px;">👁️ ${lang === "ar" ? "معاينة بطاقة الخبر كما ستظهر للزوار:" : "Live Card Preview:"}</div>
+          <div style="font-size:0.78rem;font-weight:800;color:#8a6116;margin-bottom:8px;">👁️ ${escapeHtml(ext9("previewHead", lang))}</div>
           <article class="news-card" style="max-width:360px;">
             <div class="news-thumb-wrap">
               <img src="${escapeHtml(pImg)}" class="news-thumb" alt="" />
@@ -918,7 +942,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.80" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.81" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -2125,7 +2149,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.80" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.81" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -2276,7 +2300,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.80" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.81" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -2396,17 +2420,53 @@
         ["🌙 Eid Mubarak", "Eid Mubarak! Nor Kultursenter Harstad ønsker deg og familien en velsignet og gledelig høytid."],
         ["📖 Koranskolen", "Hei foresatte! Påminnelse om Koranskolen i helgen ved Nor Kultursenter Harstad. Vel møtt!"]
       ],
+      en: [
+        ["🕌 Friday Prayer", "Salam! Reminder: Friday Prayer (Jumuah) at 12:30 at Nor Kultursenter Harstad, Strandgata 19. Welcome!"],
+        ["🏛️ General Assembly", "Invitation to the General Assembly at Nor Kultursenter Harstad (Strandgata 19). Details on norkultursenter.no."],
+        ["🌙 Eid Mubarak", "Eid Mubarak! Nor Kultursenter Harstad wishes you and your family a blessed and joyful Eid."],
+        ["📖 Quran School", "Dear parents, reminder about weekend Quran School classes at Nor Kultursenter Harstad."]
+      ],
       ar: [
         ["🕌 صلاة الجمعة", "السلام عليكم، تذكير بموعد صلاة الجمعة الساعة 12:30 في مركز نور الثقافي هارستاد (Strandgata 19)."],
-        ["🏛️ الجمعية العمومية", "دعوة كريمة لحضور اجتماع الجمعية العمومية لمركز نور الثقافي هارستاد. التفاصيل عبر norkultursenter.no"],
-        ["🌙 عيد مبارك", "تقبل الله منا ومنكم صالح الأعمال، وكل عام وأنتم بخير — مركز نور الثقافي هارستاد."],
-        ["📖 مدرسة القرآن", "السلام عليكم أولياء الأمور الكرام، تذكير بموعد مدرسة القرآن الكريم نهاية هذا الأسبوع في المركز."]
+        ["🏛️ الجمعية العمومية", "دعوة كريمة لحضور اجتماع الجمعية العمومية لمركز نور الثقافي هارستاد في Strandgata 19. التفاصيل على norkultursenter.no."],
+        ["🌙 تهنئة بالعيد", "عيدكم مبارك وكل عام وأنتم بخير! يتمنى لكم مركز نور الثقافي هارستاد عيداً سعيداً."],
+        ["📖 مدرسة القرآن", "أولياء الأمور الكرام، تذكير بموعد دروس مدرسة القرآن الكريم في عطلة نهاية الأسبوع في مقر المركز."]
       ],
-      en: [
-        ["🕌 Friday Prayer", "Salam! Reminder: Friday Prayer (Jumuah) at 12:30 at Nor Kultursenter Harstad, Strandgata 19."],
-        ["🏛️ General Assembly", "Invitation to the General Assembly at Nor Kultursenter Harstad. Details at norkultursenter.no."],
-        ["🌙 Eid Mubarak", "Eid Mubarak! Nor Kultursenter Harstad wishes you and your family peace and blessings."],
-        ["📖 Quran School", "Dear parents, friendly reminder of Quran School this weekend at Nor Kultursenter Harstad."]
+      so: [
+        ["🕌 Salaadda Jimcaha", "Salaamu calaykum! Xusuusin: Salaadda Jimcaha 12:30 ee Nor Kultursenter Harstad, Strandgata 19."],
+        ["🏛️ Golaha Guud", "Casuumaad shirka Golaha Guud ee Nor Kultursenter Harstad (Strandgata 19). Faahfaahinta: norkultursenter.no."],
+        ["🌙 Ciid Mubarak", "Ciid Mubarak! Nor Kultursenter Harstad waxay idiin rajaynaysaa ciid barakaysan."],
+        ["📖 Dugsiga Quraanka", "Waalidiinta sharafta leh, xusuusin casharrada Dugsiga Quraanka ee dhammaadka toddobaadka."]
+      ],
+      tr: [
+        ["🕌 Cuma Namazı", "Selam! Hatırlatma: Cuma Namazı saat 12:30'da Nor Kultursenter Harstad'da (Strandgata 19)."],
+        ["🏛️ Genel Kurul", "Nor Kultursenter Harstad (Strandgata 19) Genel Kurul toplantısına davetlisiniz. Detaylar: norkultursenter.no."],
+        ["🌙 Bayram Tebriği", "Bayramınız mübarek olsun! Nor Kultursenter Harstad ailenize hayırlı bayramlar diler."],
+        ["📖 Kur'an Okulu", "Değerli veliler, hafta sonu Kur'an Okulu derslerini hatırlatırız."]
+      ],
+      ku: [
+        ["🕌 Nimêja Înê", "Silav! Bîranîn: Nimêja Înê saet 12:30 li Nor Kultursenter Harstad (Strandgata 19)."],
+        ["🏛️ Civata Giştî", "Vexwendin ji bo Civata Giştî ya Nor Kultursenter Harstad (Strandgata 19). Hûrgulî: norkultursenter.no."],
+        ["🌙 Cejna we Pîroz", "Cejna we pîroz be! Nor Kultursenter Harstad cejneke xweş ji we û malbata we re dixwaze."],
+        ["📖 Dibistana Quranê", "Dê û bavên hêja, bîranîna dersên dawiya hefteyê yên Dibistana Quranê."]
+      ],
+      ur: [
+        ["🕌 نمازِ جمعہ", "السلام علیکم! یاددہانی: نمازِ جمعہ 12:30 بجے نور کلچرل سینٹر ہارسٹاڈ (Strandgata 19) میں ادا کی جائے گی۔"],
+        ["🏛️ جنرل اسمبلی", "نور کلچرل سینٹر ہارسٹاڈ کے جنرل اسمبلی اجلاس میں شرکت کی دعوت۔ تفصیلات: norkultursenter.no۔"],
+        ["🌙 عید مبارک", "عید مبارک! نور کلچرل سینٹر ہارسٹاڈ کی جانب سے آپ اور اہلِ خانہ کو دلی مبارکباد۔"],
+        ["📖 قرآن اسکول", "معزز والدین، ہفتہ وار قرآن اسکول کلاسز کی یاددہانی۔"]
+      ],
+      fa: [
+        ["🕌 نماز جمعه", "سلام علیکم! یادآوری: نماز جمعه ساعت 12:30 در مرکز فرهنگی نور هارستاد (Strandgata 19) برگزار می‌شود."],
+        ["🏛️ مجمع عمومی", "دعوت به نشست مجمع عمومی مرکز فرهنگی نور هارستاد (Strandgata 19). جزئیات: norkultursenter.no."],
+        ["🌙 عید مبارک", "عید مبارک! مرکز فرهنگی نور هارستاد عیدی پرخیر و برکت برای شما و خانواده آرزو می‌کند."],
+        ["📖 مکتب قرآن", "والدین گرامی، یادآوری صنف‌های آخر هفته مکتب قرآن کریم در مرکز."]
+      ],
+      ps: [
+        ["🕌 د جمعې لمونځ", "سلام علیکم! یادونه: د جمعې لمونځ 12:30 بجې په نور کلتوري مرکز هارسټاد (Strandgata 19) کې دی."],
+        ["🏛️ عمومي غونډه", "د هارسټاد نور کلتوري مرکز عمومي غونډې ته بلنه (Strandgata 19). تفصیل: norkultursenter.no."],
+        ["🌙 اختر مبارک", "اختر مو مبارک شه! د هارسټاد نور کلتوري مرکز تاسو او کورنۍ ته د نیکمرغه اختر مبارکي وايي."],
+        ["📖 د قرآن مدرسه", "درنو والدینو، د اونۍ پای د قرآن مدرسې درسونو یادونه."]
       ]
     };
     const activeTpls = smsTemplates[lang] || smsTemplates.nb;
@@ -2479,7 +2539,7 @@
     const COMM_I18N = {
       nb: {
         visHead: "Vis / Skjul seksjoner på forsiden", visTicker: "Nyhetsstripe", visCurrency: "Valutakurser (NOK / USD / EUR)",
-        visWisdom: "Påminnelse-, vers- & dhikr-boks", visIcons: "Hurtigikoner (7 ikoner)",
+        visWisdom: "Påminnelse-, vers- & dhikr-boks", visIcons: "Hurtigikoner på forsiden",
         visPillars: "Seksjon «Vårt fellesskap og kjerneaktiviteter»", visNews: "Seksjon «Siste nyheter & aktiviteter»",
         saveVis: "Lagre visningsvalg", commHead: "Rediger fellesskapsseksjon og de 3 kortene (med vis/skjul pr. kort)",
         secTitle: "Seksjonstittel", secSub: "Undertekst for seksjonen", cardShow: "Vis dette kortet på forsiden",
@@ -2492,7 +2552,7 @@
       },
       en: {
         visHead: "Show / Hide Homepage Sections", visTicker: "News Ticker", visCurrency: "Exchange Rates (NOK / USD / EUR)",
-        visWisdom: "Daily Reminder, Ayah & Dhikr Box", visIcons: "Quick Access Icons (7 icons)",
+        visWisdom: "Daily Reminder, Ayah & Dhikr Box", visIcons: "Homepage Quick Access Icons",
         visPillars: "Section «Our Community & Core Activities»", visNews: "Section «Latest News & Activities»",
         saveVis: "Save Visibility Settings", commHead: "Edit Community Overview & 3 Cards (show/hide per card)",
         secTitle: "Section Heading", secSub: "Section Subtitle", cardShow: "Show this card on Homepage",
@@ -3218,39 +3278,93 @@
       const AA_ADM = {
         nb: {
           head: "📂 Årlig arkiv for økonomisk åpenhet & generalforsamling (PDF)",
-          hint: "Last opp årsrapporter (Årsrapport), protokoller fra generalforsamlingen og reviderte årsregnskaper. Tips: For store PDF-filer (>1,5 MB) anbefales det å legge filen i docs/-mappen på GitHub (f.eks. docs/arsrapport-2026.pdf) og skrive banen nedenfor.",
-          yearLbl: "År", catLbl: "Kategori", dateLbl: "Dokumentdato",
-          titleLbl: "Dokumenttittel", sumLbl: "Kort beskrivelse",
-          pdfPathLbl: "PDF-sti / URL (f.eks. docs/arsrapport-2026.pdf)",
-          pdfUpLbl: "Eller last opp PDF direkte (≤ 1,5 MB)",
+          hint: "Last opp årsrapporter (Årsrapport), protokoller fra generalforsamlingen og reviderte årsregnskaper. Tips: For store PDF-filer (>1,5 MB) legg filen i docs/ på GitHub (f.eks. docs/arsrapport-2026.pdf) og skriv banen nedenfor.",
+          yearLbl: "År", catLbl: "Kategori", dateLbl: "Dokumentdato", titleLbl: "Dokumenttittel", sumLbl: "Kort beskrivelse",
+          pdfPathLbl: "PDF-sti / URL (f.eks. docs/arsrapport-2026.pdf)", pdfUpLbl: "Eller last opp PDF direkte (≤ 1,5 MB)",
           saveBtn: "💾 Lagre arkivdokument (9 språk)", newBtn: "+ Nytt dokument",
           cRep: "📊 Årsrapport", cGa: "🏛️ Generalforsamling", cFin: "💼 Årsregnskap & revisjon", cGr: "📄 Tilskudd & styring",
-          bigWarn: "⚠️ PDF-filen er over 1,5 MB. Legg den heller i docs/-mappen på GitHub og skriv banen (f.eks. docs/arsrapport-2026.pdf) for best hastighet.",
+          bigWarn: "⚠️ PDF-filen er over 1,5 MB. Legg den heller i docs/-mappen på GitHub og skriv banen for best hastighet.",
           colDoc: "Dokument", colPdf: "PDF"
         },
         en: {
           head: "📂 Annual Financial Transparency & General Assembly Archive (PDF)",
           hint: "Upload Annual Reports (Årsrapport), General Assembly minutes, and audited financial statements. Tip: For PDFs larger than 1.5 MB, upload to docs/ on GitHub and enter its path below (e.g. docs/arsrapport-2026.pdf).",
-          yearLbl: "Year", catLbl: "Category", dateLbl: "Document Date",
-          titleLbl: "Document Title", sumLbl: "Short Summary",
-          pdfPathLbl: "PDF Path / URL (e.g. docs/arsrapport-2026.pdf)",
-          pdfUpLbl: "Or upload PDF directly (≤ 1.5 MB)",
+          yearLbl: "Year", catLbl: "Category", dateLbl: "Document Date", titleLbl: "Document Title", sumLbl: "Short Summary",
+          pdfPathLbl: "PDF Path / URL (e.g. docs/arsrapport-2026.pdf)", pdfUpLbl: "Or upload PDF directly (≤ 1.5 MB)",
           saveBtn: "💾 Save Archive Document (9 langs)", newBtn: "+ New Document",
           cRep: "📊 Annual Report", cGa: "🏛️ General Assembly", cFin: "💼 Financial Statement", cGr: "📄 Grants & Governance",
-          bigWarn: "⚠️ PDF exceeds 1.5 MB. Please upload it to docs/ on GitHub and enter its path (e.g. docs/arsrapport-2026.pdf) for optimal performance.",
+          bigWarn: "⚠️ PDF exceeds 1.5 MB. Please upload it to docs/ on GitHub and enter its path for optimal performance.",
           colDoc: "Document", colPdf: "PDF"
         },
         ar: {
           head: "📂 إدارة الأرشيف السنوي للشفافية المالية والجمعية العمومية (PDF)",
           hint: "ارفع التقارير السنوية (Årsrapport) ومحاضر الجمعية العمومية والتقارير المالية المدقَّقة لتعزيز الشفافية أمام الأعضاء وبلدية هارستاد وجهات المنح. نصيحة: للملفات الأكبر من 1.5 ميغابايت، ارفعها داخل مجلد docs/ على GitHub واكتب مسارها (مثل docs/arsrapport-2026.pdf).",
-          yearLbl: "السنة", catLbl: "التصنيف", dateLbl: "تاريخ المستند",
-          titleLbl: "عنوان المستند", sumLbl: "نبذة مختصرة",
-          pdfPathLbl: "مسار أو رابط ملف PDF (مثال: docs/arsrapport-2026.pdf)",
-          pdfUpLbl: "أو رفع ملف PDF مباشرة (حتى 1.5 MB)",
+          yearLbl: "السنة", catLbl: "التصنيف", dateLbl: "تاريخ المستند", titleLbl: "عنوان المستند", sumLbl: "نبذة مختصرة",
+          pdfPathLbl: "مسار أو رابط ملف PDF (مثال: docs/arsrapport-2026.pdf)", pdfUpLbl: "أو رفع ملف PDF مباشرة (حتى 1.5 MB)",
           saveBtn: "💾 حفظ المستند بالأرشيف (9 لغات)", newBtn: "+ مستند جديد",
           cRep: "📊 التقرير السنوي (Årsrapport)", cGa: "🏛️ محضر الجمعية العمومية", cFin: "💼 التقرير المالي والمراجعة", cGr: "📄 مستندات المنح والحوكمة",
-          bigWarn: "⚠️ حجم ملف PDF أكبر من 1.5 MB. يُفضّل رفعه إلى مجلد docs/ على GitHub وكتابة مساره (مثل docs/arsrapport-2026.pdf) للحفاظ على سرعة الموقع.",
+          bigWarn: "⚠️ حجم ملف PDF أكبر من 1.5 MB. يُفضّل رفعه إلى مجلد docs/ على GitHub وكتابة مساره للحفاظ على سرعة الموقع.",
           colDoc: "المستند", colPdf: "ملف PDF"
+        },
+        so: {
+          head: "📂 Maamulka Kaydka Sannadlaha & Golaha Guud (PDF)",
+          hint: "Soo geli warbixinnada sannadlaha ah, qoraallada Golaha Guud iyo xisaab-xirka. Faylasha ka weyn 1.5 MB ku rid galka docs/ ee GitHub.",
+          yearLbl: "Sannad", catLbl: "Qaybta", dateLbl: "Taariikhda", titleLbl: "Cinwaanka", sumLbl: "Sharaxaad kooban",
+          pdfPathLbl: "Jidka PDF (tusaale docs/arsrapport-2026.pdf)", pdfUpLbl: "Ama soo geli PDF toos (≤ 1.5 MB)",
+          saveBtn: "💾 Kaydi dukumeentiga (9 luqadood)", newBtn: "+ Dukumeenti cusub",
+          cRep: "📊 Warbixinta Sannadka", cGa: "🏛️ Golaha Guud", cFin: "💼 Xisaab-xirka Maaliyadda", cGr: "📄 Deeqaha & Maamulka",
+          bigWarn: "⚠️ Faylka PDF wuxuu ka weyn yahay 1.5 MB. Ku rid galka docs/ ee GitHub.",
+          colDoc: "Dukumeenti", colPdf: "PDF"
+        },
+        tr: {
+          head: "📂 Yıllık Mali Şeffaflık & Genel Kurul Arşivi Yönetimi (PDF)",
+          hint: "Yıllık raporları (Årsrapport), Genel Kurul tutanaklarını ve mali tabloları ekleyin. 1.5 MB'tan büyük PDF'leri GitHub docs/ klasörüne yükleyip yolunu yazın.",
+          yearLbl: "Yıl", catLbl: "Kategori", dateLbl: "Belge Tarihi", titleLbl: "Belge Başlığı", sumLbl: "Kısa Özet",
+          pdfPathLbl: "PDF Yolu / URL (ör. docs/arsrapport-2026.pdf)", pdfUpLbl: "Veya doğrudan PDF yükle (≤ 1.5 MB)",
+          saveBtn: "💾 Arşiv Belgesini Kaydet (9 dil)", newBtn: "+ Yeni Belge",
+          cRep: "📊 Yıllık Rapor", cGa: "🏛️ Genel Kurul", cFin: "💼 Mali Tablo & Denetim", cGr: "📄 Hibe & Yönetim",
+          bigWarn: "⚠️ PDF 1.5 MB'tan büyük. En iyi hız için GitHub docs/ klasörüne yükleyip yolunu girin.",
+          colDoc: "Belge", colPdf: "PDF"
+        },
+        ku: {
+          head: "📂 Rêveberiya Arşîva Salane û Civata Giştî (PDF)",
+          hint: "Raporên salane, protokolên Civata Giştî û hesabên darayî bar bike. Ji bo PDF-yên ji 1.5 MB mezintir, wan di peldanka docs/ a GitHub de bar bike.",
+          yearLbl: "Sal", catLbl: "Beş", dateLbl: "Dîroka Belgeyê", titleLbl: "Sernavê Belgeyê", sumLbl: "Kurte",
+          pdfPathLbl: "Rêya PDF / URL (mînak docs/arsrapport-2026.pdf)", pdfUpLbl: "An rasterast PDF bar bike (≤ 1.5 MB)",
+          saveBtn: "💾 Belgeya Arşîvê Tomar bike (9 ziman)", newBtn: "+ Belgeya Nû",
+          cRep: "📊 Rapora Salane", cGa: "🏛️ Civata Giştî", cFin: "💼 Rapora Darayî", cGr: "📄 Piştgirî & Rêveberî",
+          bigWarn: "⚠️ PDF ji 1.5 MB mezintir e. Ji bo leza herî baş wê li peldanka docs/ a GitHub bar bike.",
+          colDoc: "Belge", colPdf: "PDF"
+        },
+        ur: {
+          head: "📂 سالانہ مالی شفافیت اور جنرل اسمبلی آرکائیو (PDF)",
+          hint: "سالانہ رپورٹس، جنرل اسمبلی کی کارروائیاں اور مالیاتی گوشوارے شامل کریں۔ 1.5 MB سے بڑی فائلز GitHub کے docs/ فولڈر میں رکھ کر پاتھ درج کریں۔",
+          yearLbl: "سال", catLbl: "زمرہ", dateLbl: "دستاویز کی تاریخ", titleLbl: "دستاویز کا عنوان", sumLbl: "مختصر خلاصہ",
+          pdfPathLbl: "PDF پاتھ / لنک (مثلاً docs/arsrapport-2026.pdf)", pdfUpLbl: "یا براہِ راست PDF اپ لوڈ کریں (≤ 1.5 MB)",
+          saveBtn: "💾 آرکائیو دستاویز محفوظ کریں (9 زبانیں)", newBtn: "+ نئی دستاویز",
+          cRep: "📊 سالانہ رپورٹ", cGa: "🏛️ جنرل اسمبلی", cFin: "💼 مالیاتی رپورٹ", cGr: "📄 گرانٹس اور گورننس",
+          bigWarn: "⚠️ PDF فائل 1.5 MB سے بڑی ہے۔ بہتر رفتار کے لیے اسے GitHub کے docs/ فولڈر میں اپ لوڈ کریں۔",
+          colDoc: "دستاویز", colPdf: "PDF"
+        },
+        fa: {
+          head: "📂 مدیریت آرشیف سالانه شفافیت مالی و مجمع عمومی (PDF)",
+          hint: "گزارش‌های سالانه، صورت‌جلسات مجمع عمومی و گزارش‌های مالی را اضافه کنید. برای فایل‌های بزرگ‌تر از 1.5 MB، فایل را در پوشه docs/ در GitHub قرار دهید.",
+          yearLbl: "سال", catLbl: "دسته", dateLbl: "تاریخ سند", titleLbl: "عنوان سند", sumLbl: "خلاصه کوتاه",
+          pdfPathLbl: "مسیر یا لینک PDF (مثلاً docs/arsrapport-2026.pdf)", pdfUpLbl: "یا آپلود مستقیم PDF (≤ 1.5 MB)",
+          saveBtn: "💾 ذخیره سند آرشیف (۹ زبان)", newBtn: "+ سند جدید",
+          cRep: "📊 گزارش سالانه", cGa: "🏛️ مجمع عمومی", cFin: "💼 گزارش مالی و تفتیش", cGr: "📄 کمک‌هزینه و حاکمیت",
+          bigWarn: "⚠️ حجم PDF بیش از 1.5 MB است. لطفاً آن را در پوشه docs/ در GitHub قرار داده و مسیرش را وارد کنید.",
+          colDoc: "سند", colPdf: "PDF"
+        },
+        ps: {
+          head: "📂 د کلني مالي روڼتیا او عمومي غونډې آرشیف اداره (PDF)",
+          hint: "کلني راپورونه، د عمومي غونډې راپورونه او مالي اسناد زیات کړئ. له 1.5 MB لوی فایلونه په GitHub کې د docs/ پوشې ته پورته کړئ.",
+          yearLbl: "کال", catLbl: "کټګوري", dateLbl: "د سند نېټه", titleLbl: "د سند سرلیک", sumLbl: "لنډیز",
+          pdfPathLbl: "د PDF لاره / لینک (لکه docs/arsrapport-2026.pdf)", pdfUpLbl: "یا مستقیم PDF پورته کړئ (≤ 1.5 MB)",
+          saveBtn: "💾 د آرشیف سند ثبتول (۹ ژبې)", newBtn: "+ نوی سند",
+          cRep: "📊 کلنی راپور", cGa: "🏛️ عمومي غونډه", cFin: "💼 مالي راپور", cGr: "📄 مرستې او مدیریت",
+          bigWarn: "⚠️ د PDF فایل له 1.5 MB لوی دی. مهرباني وکړئ د GitHub په docs/ پوشه کې یې کېږدئ.",
+          colDoc: "سند", colPdf: "PDF"
         }
       };
       const L = AA_ADM[lang] || AA_ADM.nb;
@@ -5537,14 +5651,14 @@
       tr: "⛽ Harstad Akaryakıt Fiyatları (döviz yanında)",
       ku: "⛽ Bihayên Şewatê li Harstad (li kêleka diravan)"
     }[lang] || "⛽ Drivstoffpriser i Harstad";
-    const waLbl = lang === "ar" ? "💬 أزرار مشاركة واتساب (كامل الموقع)" : (lang === "en" ? "💬 WhatsApp Share Buttons (Site-wide)" : "💬 WhatsApp-delingsknapper (hele siden)");
-    const ftLegLbl = lang === "ar" ? "⚖️ عمود المعلومات القانونية في التذييل" : (lang === "en" ? "⚖️ Footer Legal & Transparency Column" : "⚖️ Bunnmeny: Juridisk & Åpenhet");
+    const waLbl = ext9("waShare", lang);
+    const ftLegLbl = ext9("ftLegal", lang);
     const secDefs = [
       ["ticker", L.secTicker], ["currency", L.secCurrency], ["fuelPrices", fuelSecLbl], ["prayerCard", L.secPrayerCard],
       ["heroCarousel", L.secCarousel], ["wisdom", L.secWisdom], ["quickIcons", L.secIcons],
       ["pillars", L.secPillars], ["news", L.secNews], ["greetings", L.secGreetings],
       ["dealsAlert", L.secDealsAlert], ["whatsappShare", waLbl], ["footerLegal", ftLegLbl],
-      ["annualArchive", lang === "ar" ? "📂 الأرشيف السنوي والشفافية" : (lang === "en" ? "📂 Annual Transparency Archive" : "📂 Årsrapporter & åpenhetsarkiv")]
+      ["annualArchive", ext9("annArch", lang)]
     ];
     const secOn = secDefs.filter(([k]) => vis[k] !== false).length;
 
@@ -5596,17 +5710,18 @@
     const hiddenWkSet = new Set(Array.isArray(vis.hiddenWeeklyStores) ? vis.hiddenWeeklyStores : []);
     const allWkStores = (typeof window.NKS_GET_WEEKLY_DEAL_STORES === "function") ? window.NKS_GET_WEEKLY_DEAL_STORES() : [];
     const allHalal = (STORE.settings && STORE.settings.halalPlaces) || [];
-    const hgPrepLbl = lang === "ar" ? "🛡️ الاستعداد الذاتي للطوارئ (DSB)" : (lang === "en" ? "🛡️ Self-Preparedness (DSB)" : "🛡️ Egenberedskap (DSB)");
+    const hgPrepLbl = ext9("hgPrep", lang);
     const hgTabDefs = [["services", L.hgTabServ], ["kids", L.hgTabKids], ["leisure", L.hgTabLeisure], ["halal", L.hgTabHalal], ["transport", L.hgTabTrans], ["preparedness", hgPrepLbl]];
     const toolsOn = allCamp.filter(c => c.active !== false).length + allWkStores.filter(w => !hiddenWkSet.has(w.id)).length + allDeals.filter(d => d.visible !== false && d.active !== false).length + allHalal.filter(h => h.visible !== false).length + hgTabDefs.filter(([k]) => vis.harstadTabs[k] !== false).length;
     const toolsTotal = allCamp.length + allWkStores.length + allDeals.length + allHalal.length + hgTabDefs.length;
 
-    // 9. Gallery & Board
+    // 9. Gallery, Board & Annual Transparency Archive
     const allPh = (STORE.gallery && STORE.gallery.photos) || [];
     const allVd = (STORE.gallery && STORE.gallery.videos) || [];
     const allBd = STORE.board || [];
-    const gbOn = allPh.filter(p => p.visible !== false).length + allVd.filter(v => v.visible !== false).length + allBd.filter(b => b.visible !== false).length;
-    const gbTotal = allPh.length + allVd.length + allBd.length;
+    const allAa = (STORE.settings && STORE.settings.annualArchive) || [];
+    const gbOn = allPh.filter(p => p.visible !== false).length + allVd.filter(v => v.visible !== false).length + allBd.filter(b => b.visible !== false).length + allAa.filter(a => a.visible !== false).length;
+    const gbTotal = allPh.length + allVd.length + allBd.length + allAa.length;
 
     const grp = (key, title, countTxt, innerHtml) => `
       <details class="vis-group-card" data-vis-grp="${key}" ${_openDisplayGroups.has(key) ? "open" : ""}>
@@ -5643,7 +5758,7 @@
           ${svcKeys.map(k => pill(`data-v-svc="${k}"`, vis.services[k] !== false, escapeHtml((L.sv && L.sv[k]) || k))).join("")}
         </div>
         ${((STORE.settings && STORE.settings.fuelStations) || []).length ? `
-          <div style="margin-top:12px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">⛽ ${lang === "ar" ? "محطات الوقود في هارستاد (إظهار/إخفاء فردي):" : (lang === "en" ? "Harstad Fuel Stations (Individual Show/Hide):" : "Drivstoffstasjoner i Harstad (enkeltvis):")}</div>
+          <div style="margin-top:12px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">⛽ ${escapeHtml(ext9("fuelStSub", lang))}</div>
           <div class="vis-check-grid">
             ${((STORE.settings && STORE.settings.fuelStations) || []).map(st => {
               const hiddenFs = new Set(Array.isArray(vis.hiddenFuelStations) ? vis.hiddenFuelStations : []);
@@ -5757,6 +5872,7 @@
         ${allPh.length ? `<div style="margin-top:8px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.photosSub)}</div><div class="vis-check-grid">${allPh.map(p => pill(`data-v-ph="${escapeHtml(p.id)}"`, p.visible !== false, `🖼️ ${escapeHtml(pickLang(p.caption, lang))}`)).join("")}</div>` : ""}
         ${allVd.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.videosSub)}</div><div class="vis-check-grid">${allVd.map(v => pill(`data-v-vd="${escapeHtml(v.id)}"`, v.visible !== false, `🎬 ${escapeHtml(pickLang(v.title, lang))}`)).join("")}</div>` : ""}
         ${allBd.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.boardSub)}</div><div class="vis-check-grid">${allBd.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `👤 ${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+        ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
       `)}
     `;
 
@@ -5789,6 +5905,7 @@
       ((STORE.gallery && STORE.gallery.photos) || []).forEach(p => { p.visible = true; });
       ((STORE.gallery && STORE.gallery.videos) || []).forEach(v => { v.visible = true; });
       (STORE.board || []).forEach(b => { b.visible = true; });
+      ((STORE.settings && STORE.settings.annualArchive) || []).forEach(a => { a.visible = true; });
       saveStore();
       renderAdminPanel();
     });
@@ -5802,6 +5919,7 @@
           secDefs.forEach(([k]) => { vis[k] = on; });
         } else if (grpKey === "services") {
           svcKeys.forEach(k => { vis.services[k] = on; });
+          vis.hiddenFuelStations = on ? [] : ((STORE.settings && STORE.settings.fuelStations) || []).map(st => st.id);
         } else if (grpKey === "prayer") {
           prElDefs.forEach(([k]) => { vis[k] = on; });
           prRowDefs.forEach(([k]) => { vis.prayers[k] = on; });
@@ -5821,6 +5939,9 @@
           ((STORE.communitySection && STORE.communitySection.pillars) || []).forEach(p => { p.visible = on; });
         } else if (grpKey === "tools") {
           vis.donationCampaigns = on;
+          vis.donationRecurring = on;
+          vis.encyclopediaNorthNorway = on;
+          ["current", "vision", "plan"].forEach(k => { vis.mosqueTabs[k] = on; });
           ((STORE.settings && STORE.settings.donationCampaigns) || []).forEach(c => { c.active = on; });
           hgTabDefs.forEach(([k]) => { vis.harstadTabs[k] = on; });
           ((STORE.settings && STORE.settings.halalPlaces) || []).forEach(h => { h.visible = on; });
@@ -5828,9 +5949,11 @@
           vis.dealsWeekly = on;
           vis.hiddenWeeklyStores = on ? [] : allWkStores.map(w => w.id);
         } else if (grpKey === "galleryBoard") {
+          vis.autoGalleryNews = on;
           ((STORE.gallery && STORE.gallery.photos) || []).forEach(p => { p.visible = on; });
           ((STORE.gallery && STORE.gallery.videos) || []).forEach(v => { v.visible = on; });
           (STORE.board || []).forEach(b => { b.visible = on; });
+          ((STORE.settings && STORE.settings.annualArchive) || []).forEach(a => { a.visible = on; });
         }
         commitDisplay();
       });
@@ -5898,6 +6021,9 @@
           if (it) it.visible = on;
         } else if (chk.dataset.vBd) {
           const it = (STORE.board || []).find(b => b.id === chk.dataset.vBd);
+          if (it) it.visible = on;
+        } else if (chk.dataset.vAa) {
+          const it = ((STORE.settings && STORE.settings.annualArchive) || []).find(a => a.id === chk.dataset.vAa);
           if (it) it.visible = on;
         }
         commitDisplay();
@@ -6462,9 +6588,9 @@
 
     // Admin Activity Audit Log (Super-Admin Governance)
     const auditList = Array.isArray(STORE.adminActivityLog) ? STORE.adminActivityLog : [];
-    const auditTitle = lang === "ar" ? "📋 سجل نشاط المشرفين (آخر 25 عملية)" : (lang === "en" ? "📋 Admin Activity Audit Log (Last 25 Actions)" : "📋 Aktivitetslogg for administratorer (siste 25)");
-    const clearLbl = lang === "ar" ? "مسح السجل" : (lang === "en" ? "Clear Log" : "Tøm logg");
-    const emptyLog = lang === "ar" ? "لا توجد عمليات مسجلة بعد." : (lang === "en" ? "No recorded actions yet." : "Ingen registrerte hendelser ennå.");
+    const auditTitle = ext9("auditTitle", lang);
+    const clearLbl = ext9("clearLog", lang);
+    const emptyLog = ext9("emptyLog", lang);
     const auditWrap = document.createElement("div");
     auditWrap.style.marginTop = "22px";
     auditWrap.innerHTML = `
