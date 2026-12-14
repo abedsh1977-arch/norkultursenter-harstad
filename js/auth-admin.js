@@ -103,7 +103,7 @@
     const fb = fallback || "";
     const s = String(url || "").trim();
     if (!s) return fb;
-    if (/^data:image\/(png|jpeg|jpg|webp|gif|svg\+xml);base64,/i.test(s)) return s;
+    if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(s)) return s;
     if (/^https?:\/\//i.test(s)) return s;
     if (/^[a-zA-Z0-9._\-\/]+(\?[a-zA-Z0-9._\-=&%]+)?$/.test(s) && !s.includes("..")) return s;
     return fb;
@@ -1578,7 +1578,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.78" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.79" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -2490,7 +2490,7 @@
     if (_adminPanelLoadPromise) return _adminPanelLoadPromise;
     _adminPanelLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/admin-panel.js?v=10.78";
+      s.src = "js/admin-panel.js?v=10.79";
       s.onload = () => resolve(!!(window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel));
       s.onerror = () => { _adminPanelLoadPromise = null; resolve(false); };
       document.head.appendChild(s);
@@ -2513,8 +2513,20 @@
       window.__NKS_ADM_UI.renderAdminPanel();
       return;
     }
+    const activeSec = document.querySelector(".admin-panel-section.active") || document.getElementById("adm-news");
+    if (activeSec && !activeSec.innerHTML.trim()) {
+      const l = getLang();
+      const loadTxt = l === "ar" ? "⏳ جارٍ تحميل لوحة التحكم..." : (l === "en" ? "⏳ Loading Admin Panel..." : "⏳ Laster kontrollpanelet...");
+      activeSec.innerHTML = `<div style="text-align:center;padding:34px 16px;font-weight:700;color:var(--andalus-deep);">${escapeHtml(loadTxt)}</div>`;
+    }
     ensureAdminPanelLoaded().then((ok) => {
-      if (ok && window.__NKS_ADM_UI) window.__NKS_ADM_UI.renderAdminPanel();
+      if (ok && window.__NKS_ADM_UI) {
+        window.__NKS_ADM_UI.renderAdminPanel();
+      } else if (activeSec) {
+        const l = getLang();
+        const errTxt = l === "ar" ? "⚠️ تعذّر تحميل وحدة لوحة التحكم. تحقّق من الاتصال وأعد المحاولة." : (l === "en" ? "⚠️ Could not load Admin Panel module. Check connection and retry." : "⚠️ Kunne ikke laste kontrollpanelet. Sjekk tilkoblingen og prøv igjen.");
+        activeSec.innerHTML = `<div class="alert-box alert-error">${escapeHtml(errTxt)}</div>`;
+      }
     });
   }
 
