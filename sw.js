@@ -1,12 +1,12 @@
-/* Nor Kultursenter Harstad — Lightweight Offline Service Worker (v10.75) */
-const CACHE_NAME = "nks-harstad-v10-75";
+/* Nor Kultursenter Harstad — Lightweight Offline Service Worker (v10.76) */
+const CACHE_NAME = "nks-harstad-v10-76";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./greetings.html",
   "./manifest.json",
-  "./css/nks-overrides.css?v=10.75",
-  "./images/logo-main.png?v=10.75"
+  "./css/nks-overrides.css?v=10.76",
+  "./images/logo-main.png?v=10.76"
 ];
 
 self.addEventListener("install", (event) => {
@@ -29,10 +29,10 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  // Network-first with no-store for HTML/JS/CSS so newly uploaded updates appear immediately
+  // Network-first with no-cache (ETag 304) for HTML/JS/CSS so newly uploaded updates appear immediately
   const isCodeOrHtml = req.mode === "navigate" || /\.(?:html|js|css)$/i.test(url.pathname) || url.pathname === "/";
   event.respondWith(
-    fetch(req, isCodeOrHtml ? { cache: "no-store" } : undefined)
+    fetch(req, isCodeOrHtml ? { cache: "no-cache" } : undefined)
       .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
