@@ -1647,6 +1647,19 @@
       visibility: patch.visibility ? mergeVisibility(STORE.visibility, patch.visibility) : mergeVisibility(STORE.visibility),
       staticPages: patch.staticPages ? { ...(STORE.staticPages || {}), ...patch.staticPages } : STORE.staticPages
     };
+    // Preserve any newer per-station fuel updates (from nks_fuel or local/visitor edits)
+    const prevFuelList = Array.isArray(STORE.settings && STORE.settings.fuelStations) ? STORE.settings.fuelStations : [];
+    const nextFuelList = Array.isArray(_mergedCloud.settings && _mergedCloud.settings.fuelStations) ? _mergedCloud.settings.fuelStations : [];
+    if (prevFuelList.length && nextFuelList.length) {
+      const prevMap = new Map(prevFuelList.map(s => [s && s.id, s]));
+      _mergedCloud.settings.fuelStations = nextFuelList.map(ns => {
+        const ps = ns && prevMap.get(ns.id);
+        if (!ps) return ns;
+        const tPrev = Date.parse(ps.updatedAt || "") || 0;
+        const tNext = Date.parse(ns.updatedAt || "") || 0;
+        return tPrev > tNext ? ps : ns;
+      });
+    }
     Object.keys(STORE).forEach(k => delete STORE[k]);
     Object.assign(STORE, _mergedCloud);
     migrateLegacyIcons(STORE);
@@ -1745,7 +1758,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.89" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.90" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -2671,8 +2684,8 @@
       document.head.appendChild(s);
     });
     _adminPanelLoadPromise = Promise.all([
-      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=10.89"),
-      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=10.89")
+      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=10.90"),
+      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=10.90")
     ]).then(([okPanel]) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
@@ -3008,6 +3021,131 @@
   } else {
     bindAdminEvents();
   }
+  setTimeout(() => { pullFuelFromFirestore(); }, 1200);
+  setInterval(() => { pullFuelFromFirestore(); }, 5 * 60 * 1000);
+
+  // Direct Firestore REST sync for `nks_fuel` collection (works seamlessly with GitHub Actions + public visitors)
+  const NKS_FUEL_PROJECT_ID = "norkultursenter-harstad";
+
+  function parseFsNumField(fields, key) {
+    const f = fields && fields[key];
+    if (!f) return null;
+    if (typeof f.doubleValue === "number") return f.doubleValue;
+    if (typeof f.integerValue === "string") return Number(f.integerValue);
+    return null;
+  }
+
+  function parseFsStrField(fields, key) {
+    const f = fields && fields[key];
+    return (f && typeof f.stringValue === "string") ? f.stringValue : "";
+  }
+
+  function pushFuelStationToFirestore(st) {
+    if (!st || !st.id) return Promise.resolve(false);
+    const diesel = Number(st.diesel);
+    const petrol95 = Number(st.petrol95);
+    if (!Number.isFinite(diesel) || diesel < 12 || diesel > 45) return Promise.resolve(false);
+    if (!Number.isFinite(petrol95) || petrol95 < 12 || petrol95 > 45) return Promise.resolve(false);
+
+    const url = `https://firestore.googleapis.com/v1/projects/${NKS_FUEL_PROJECT_ID}/databases/(default)/documents/nks_fuel/${encodeURIComponent(st.id)}?updateMask.fieldPath=diesel&updateMask.fieldPath=petrol95&updateMask.fieldPath=updatedAt&updateMask.fieldPath=updatedBy`;
+    const body = {
+      fields: {
+        diesel: { doubleValue: Math.round(diesel * 100) / 100 },
+        petrol95: { doubleValue: Math.round(petrol95 * 100) / 100 },
+        updatedAt: { stringValue: String(st.updatedAt || new Date().toISOString()) },
+        updatedBy: { stringValue: String(st.updatedBy || "Harstad").slice(0, 40) }
+      }
+    };
+    const headers = { "Content-Type": "application/json" };
+    try {
+      if (window.firebase && typeof window.firebase.auth === "function" && window.firebase.auth().currentUser) {
+        return window.firebase.auth().currentUser.getIdToken().then(tok => {
+          if (tok) headers.Authorization = `Bearer ${tok}`;
+          return fetch(url, { method: "PATCH", headers, body: JSON.stringify(body) }).then(r => r.ok);
+        }).catch(() => false);
+      }
+    } catch {}
+    return fetch(url, { method: "PATCH", headers, body: JSON.stringify(body) })
+      .then(r => r.ok)
+      .catch(() => false);
+  }
+
+  function pullFuelFromFirestore() {
+    const url = `https://firestore.googleapis.com/v1/projects/${NKS_FUEL_PROJECT_ID}/databases/(default)/documents/nks_fuel?pageSize=20`;
+    return fetch(url, { headers: { Accept: "application/json" }, cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        const docs = (data && Array.isArray(data.documents)) ? data.documents : [];
+        if (!docs.length) {
+          return fetch("data/fuel-prices.json?t=" + Math.floor(Date.now() / 300000), { cache: "no-store" })
+            .then(r => r.ok ? r.json() : null)
+            .then(j => {
+              const arr = (j && Array.isArray(j.stations)) ? j.stations : [];
+              if (!arr.length) return false;
+              hydrateCommunityToolsDefaults(STORE);
+              const list = STORE.settings.fuelStations || [];
+              let chg = false;
+              arr.forEach(item => {
+                const st = list.find(x => x && x.id === item.id);
+                if (!st) return;
+                const dV = Number(item.diesel);
+                const pV = Number(item.petrol95);
+                if (Number.isFinite(dV) && dV >= 12 && dV <= 45 && Math.abs(dV - Number(st.diesel || 0)) > 0.001) {
+                  st.diesel = Math.round(dV * 100) / 100;
+                  chg = true;
+                }
+                if (Number.isFinite(pV) && pV >= 12 && pV <= 45 && Math.abs(pV - Number(st.petrol95 || 0)) > 0.001) {
+                  st.petrol95 = Math.round(pV * 100) / 100;
+                  chg = true;
+                }
+              });
+              if (chg) {
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STORE)); } catch {}
+                if (typeof window.NKS_REFRESH_UI === "function") window.NKS_REFRESH_UI();
+              }
+              return chg;
+            })
+            .catch(() => false);
+        }
+        hydrateCommunityToolsDefaults(STORE);
+        const list = STORE.settings.fuelStations || [];
+        let changed = false;
+        docs.forEach(doc => {
+          const docName = String(doc.name || "");
+          const stationId = docName.split("/").pop();
+          const st = list.find(x => x && x.id === stationId);
+          if (!st || !doc.fields) return;
+          const dVal = parseFsNumField(doc.fields, "diesel");
+          const pVal = parseFsNumField(doc.fields, "petrol95");
+          const uAt = parseFsStrField(doc.fields, "updatedAt");
+          const uBy = parseFsStrField(doc.fields, "updatedBy");
+          const localTs = Date.parse(st.updatedAt || "") || 0;
+          const remoteTs = Date.parse(uAt || "") || 0;
+          // Apply if remote doc is newer OR local still holds static seed timestamp
+          if (remoteTs >= localTs || !localTs) {
+            if (Number.isFinite(dVal) && dVal >= 12 && dVal <= 45 && Math.abs(dVal - Number(st.diesel || 0)) > 0.001) {
+              st.diesel = Math.round(dVal * 100) / 100;
+              changed = true;
+            }
+            if (Number.isFinite(pVal) && pVal >= 12 && pVal <= 45 && Math.abs(pVal - Number(st.petrol95 || 0)) > 0.001) {
+              st.petrol95 = Math.round(pVal * 100) / 100;
+              changed = true;
+            }
+            if (uAt && remoteTs > localTs) {
+              st.updatedAt = uAt;
+              if (uBy) st.updatedBy = uBy;
+              changed = true;
+            }
+          }
+        });
+        if (changed) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STORE)); } catch {}
+          if (typeof window.NKS_REFRESH_UI === "function") window.NKS_REFRESH_UI();
+        }
+        return changed;
+      })
+      .catch(() => false);
+  }
 
   // Expose global store, utils, and admin refresh API for app.js
   const _fuelCooldownMap = {};
@@ -3031,6 +3169,7 @@
     _fuelCooldownMap[key] = now;
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STORE)); } catch {}
     if (typeof window.NKS_REFRESH_UI === "function") window.NKS_REFRESH_UI();
+    pushFuelStationToFirestore(st);
     if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.schedulePush === "function") {
       try { window.NKS_FIREBASE.schedulePush(); } catch {}
     }
@@ -3042,6 +3181,8 @@
     save: saveStore,
     applyCloudUpdate,
     updateFuelPrice,
+    pullFuelFromFirestore,
+    pushAllFuelToFirestore: () => Promise.all(((STORE.settings && STORE.settings.fuelStations) || []).map(st => pushFuelStationToFirestore(st))),
     getPublicPayload: () => ({
       publishedAt: STORE._publishedAt || new Date().toISOString(),
       news: STORE.news || [],
