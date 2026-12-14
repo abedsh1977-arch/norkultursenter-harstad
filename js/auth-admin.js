@@ -270,6 +270,9 @@
       donationCampaigns: true,
       donationRecurring: true,
       encyclopediaNorthNorway: true,
+      guideEnterIslam: true,
+      guideWudu: true,
+      guidePrayer: true,
       dealsAlert: true,
       dealsWeekly: true,
       whatsappShare: true,
@@ -1428,6 +1431,18 @@
     if (!Array.isArray(obj.settings.fuelStations) || !obj.settings.fuelStations.length) {
       obj.settings.fuelStations = JSON.parse(JSON.stringify(DEFAULT_FUEL_STATIONS));
     }
+    if (!obj.settings.guideVideos || typeof obj.settings.guideVideos !== "object") {
+      obj.settings.guideVideos = {};
+    }
+    ["islam", "wudu", "prayer"].forEach(gk => {
+      if (!obj.settings.guideVideos[gk] || typeof obj.settings.guideVideos[gk] !== "object") {
+        obj.settings.guideVideos[gk] = {};
+      }
+      LANGS.forEach(l => {
+        if (typeof obj.settings.guideVideos[gk][l] !== "string") obj.settings.guideVideos[gk][l] = "";
+      });
+      if (typeof obj.settings.guideVideos[gk].ccFallback !== "string") obj.settings.guideVideos[gk].ccFallback = "";
+    });
     if (!Array.isArray(obj.settings.annualArchive) || !obj.settings.annualArchive.length) {
       obj.settings.annualArchive = JSON.parse(JSON.stringify(DEFAULT_ANNUAL_ARCHIVE));
     }
@@ -1715,7 +1730,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.81" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.82" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -2627,7 +2642,7 @@
     if (_adminPanelLoadPromise) return _adminPanelLoadPromise;
     _adminPanelLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/admin-panel.js?v=10.81";
+      s.src = "js/admin-panel.js?v=10.82";
       s.onload = () => resolve(!!(window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel));
       s.onerror = () => { _adminPanelLoadPromise = null; resolve(false); };
       document.head.appendChild(s);

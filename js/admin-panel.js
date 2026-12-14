@@ -37,6 +37,16 @@
     fuelStSub: { nb: "Drivstoffstasjoner i Harstad (enkeltvis):", en: "Harstad Fuel Stations (Individual Show/Hide):", ar: "محطات الوقود في هارستاد (إظهار/إخفاء فردي):", so: "Kaalimaha Shidaalka Harstad (Mid mid):", tr: "Harstad Akaryakıt İstasyonları (Tek Tek):", ku: "Îstasyonên Şewatê li Harstad (Yek bi yek):", ur: "ہارسٹاڈ ایندھن اسٹیشنز (انفرادی):", fa: "ایستگاه‌های تیل هارستاد (فردی):", ps: "د هارسټاد د تیلو پمپونه (جلا جلا):" },
     auditTitle: { nb: "📋 Aktivitetslogg for administratorer (siste 25)", en: "📋 Admin Activity Audit Log (Last 25 Actions)", ar: "📋 سجل نشاط المشرفين (آخر 25 عملية)", so: "📋 Diiwaanka Hawlaha Maamulka (25-kii u dambeeyay)", tr: "📋 Yönetici İşlem Günlüğü (Son 25 İşlem)", ku: "📋 Tomara Çalakiyên Rêveberan (25 yên dawî)", ur: "📋 منتظم کی سرگرمیوں کا ریکارڈ (آخری 25)", fa: "📋 گزارش فعالیت مدیران (۲۵ مورد آخر)", ps: "📋 د مدیرانو د فعالیتونو ریکارډ (وروستي ۲۵)" },
     clearLog: { nb: "Tøm logg", en: "Clear Log", ar: "مسح السجل", so: "Nadiifi", tr: "Günlüğü Temizle", ku: "Tomarê Paqij bike", ur: "ریکارڈ صاف کریں", fa: "پاک کردن گزارش", ps: "ریکارډ پاکول" },
+    gIslamVis: { nb: "🌙 Interaktiv guide: Hvordan bli muslim", en: "🌙 Interactive Guide: How to Enter Islam", ar: "🌙 الدليل التفاعلي: كيف تدخل في الإسلام", so: "🌙 Hagaha: Sida Loo Soo Galo Islaamka", tr: "🌙 Etkileşimli Rehber: İslam'a Nasıl Girilir", ku: "🌙 Rêbera Çalak: Çawa Dikevin Îslamê", ur: "🌙 انٹرایکٹو گائیڈ: اسلام میں داخل ہونا", fa: "🌙 راهنمای تعاملی: چگونه مسلمان شویم", ps: "🌙 تعاملي لارښود: اسلام ته داخلېدل" },
+    gWuduVis:  { nb: "💧 Interaktiv guide: Lær Wudu (10 trinn)", en: "💧 Interactive Guide: Learn Wudu (10 Steps)", ar: "💧 الدليل التفاعلي: تعليم الوضوء (10 خطوات)", so: "💧 Hagaha Waysada (10 Tallaabo)", tr: "💧 Etkileşimli Abdest Rehberi (10 Adım)", ku: "💧 Rêbera Destnimêjê (10 Gav)", ur: "🌙 انٹرایکٹو وضو گائیڈ (10 مراحل)", fa: "💧 راهنمای تعاملی وضو (۱۰ مرحله)", ps: "💧 د اودس تعاملي لارښود (۱۰ پړاوونه)" },
+    gPrayerVis:{ nb: "🕌 Interaktiv guide: Lær Bønn (12 trinn)", en: "🕌 Interactive Guide: Learn Prayer (12 Steps)", ar: "🕌 المحاكي التفاعلي: تعليم الصلاة (12 خطوة)", so: "🕌 Barashada Salaadda (12 Tallaabo)", tr: "🕌 Etkileşimli Namaz Rehberi (12 Adım)", ku: "🕌 Rêbera Nimêjê (12 Gav)", ur: "🕌 انٹرایکٹو نماز گائیڈ (12 مراحل)", fa: "🕌 شبیه‌ساز تعاملی نماز (۱۲ مرحله)", ps: "🕌 د لمانځه تعاملي لارښود (۱۲ پړاوونه)" },
+    gvHead:    { nb: "🎬 Forklaringsvideoer for interaktive guider (Islam, Wudu, Bønn – 9 språk)", en: "🎬 Tutorial Videos for Interactive Guides (Islam, Wudu, Prayer – 9 Languages)", ar: "🎬 فيديوهات الشرح للأدلة التفاعلية (الإسلام، الوضوء، الصلاة — 9 لغات)", so: "🎬 Fiidiyowyada Hagayaasha (Islaamka, Waysada, Salaadda – 9 Luqadood)", tr: "🎬 Etkileşimli Rehber Videoları (İslam, Abdest, Namaz – 9 Dil)", ku: "🎬 Vîdyoyên Rêberên Çalak (Îslam, Destnimêj, Nimêj – 9 Ziman)", ur: "🎬 انٹرایکٹو گائیڈز کی ویڈیوز (اسلام، وضو، نماز — 9 زبانیں)", fa: "🎬 ویدیوهای آموزشی راهنماهای تعاملی (اسلام، وضو، نماز — ۹ زبان)", ps: "🎬 د تعاملي لارښودونو ویډیوګانې (اسلام، اودس، لمونځ — ۹ ژبې)" },
+    gvHint:    { nb: "Lim inn en YouTube-lenke eller 11-tegns video-ID per språk. Hvis et språk står tomt, brukes standardvideoen (CC-reserve) med automatisk teksting for brukerens språk.", en: "Paste a YouTube URL or 11-character Video ID per language. If a language is left blank, the CC Fallback video plays automatically with subtitles in the visitor's language.", ar: "الصق رابط فيديو YouTube أو معرّف الفيديو (11 حرفاً) لكل لغة. إذا تُركت لغة فارغة يُعرض الفيديو الاحتياطي تلقائياً مع تفعيل الترجمة النصية (CC) بلغة الزائر.", so: "Geli linkiga YouTube luqad kasta. Haddii luqad banaan tahay waxaa shaqaynaya fiidiyowga kaydka (CC).", tr: "Her dil için YouTube bağlantısı veya 11 karakterlik video kimliği girin. Boş bırakılan dillerde CC yedek videosu otomatik altyazıyla oynatılır.", ku: "Ji bo her zimanekî lînka YouTube an nasnameya 11 tîpî binivîse. Ji bo zimanên vala vîdyoya yedek bi binnivîsa xweber (CC) tê lîstin.", ur: "ہر زبان کے لیے YouTube لنک یا 11 حروف کی ویڈیو آئی ڈی درج کریں۔ خالی رہنے پر CC متبادل ویڈیو خودکار ترجمے کے ساتھ چلے گی۔", fa: "لینک یوتیوب یا شناسه ۱۱ کاراکتری ویدیو را برای هر زبان وارد کنید. در صورت خالی بودن، ویدیوی پشتیبان با زیرنویس خودکار (CC) پخش می‌شود.", ps: "د هرې ژبې لپاره د YouTube لینک یا ۱۱ توري آی ډي ولیکئ. که کومه ژبه تشه وي، بدیله ویډیو له اتومات ژباړې (CC) سره چلېږي." },
+    gvIslam:   { nb: "🌙 Hvordan bli muslim", en: "🌙 How to Enter Islam", ar: "🌙 دليل الدخول في الإسلام", so: "🌙 Sida Loo Soo Galo Islaamka", tr: "🌙 İslam'a Nasıl Girilir", ku: "🌙 Çawa Dikevin Îslamê", ur: "🌙 اسلام میں داخل ہونا", fa: "🌙 چگونه مسلمان شویم", ps: "🌙 اسلام ته داخلېدل" },
+    gvWudu:    { nb: "💧 Lær Wudu", en: "💧 Learn Wudu", ar: "💧 تعليم الوضوء", so: "💧 Barashada Waysada", tr: "💧 Abdest Rehberi", ku: "💧 Rêbera Destnimêjê", ur: "💧 وضو کا طریقہ", fa: "💧 آموزش وضو", ps: "💧 د اودس لارښود" },
+    gvPrayer:  { nb: "🕌 Lær Bønn (Salah)", en: "🕌 Learn Prayer (Salah)", ar: "🕌 تعليم الصلاة", so: "🕌 Barashada Salaadda", tr: "🕌 Namaz Rehberi", ku: "🕌 Rêbera Nimêjê", ur: "🕌 نماز کا طریقہ", fa: "🕌 آموزش نماز", ps: "💧 د لمانځه لارښود" },
+    gvFallback:{ nb: "🌐 Standard / CC-reservevideo (brukes når et språk mangler)", en: "🌐 Default / CC Fallback Video (auto-subtitled for blank languages)", ar: "🌐 فيديو احتياطي عام بالترجمة التلقائية (للغات الفارغة)", so: "🌐 Fiidiyowga Kaydka (CC)", tr: "🌐 Varsayılan / CC Yedek Video", ku: "🌐 Vîdyoya Yedek (CC)", ur: "🌐 عمومی متبادل ویڈیو (CC)", fa: "🌐 ویدیوی پشتیبان عمومی (CC)", ps: "🌐 عمومي بدیله ویډیو (CC)" },
+    gvSave:    { nb: "💾 Lagre videolenker for guider", en: "💾 Save Guide Video Links", ar: "💾 حفظ روابط فيديوهات الأدلة", so: "💾 Kaydi Linkiyada Fiidiyowga", tr: "💾 Rehber Video Linklerini Kaydet", ku: "💾 Lînkên Vîdyoyan Tomar bike", ur: "💾 گائیڈ ویڈیو لنکس محفوظ کریں", fa: "💾 ذخیره لینک‌های ویدیو", ps: "💾 د ویډیو لینکونه ثبت کړئ" },
     emptyLog: { nb: "Ingen registrerte hendelser ennå.", en: "No recorded actions yet.", ar: "لا توجد عمليات مسجلة بعد.", so: "Weli wax hawlo ah lama diiwaangelin.", tr: "Henüz kayıtlı işlem yok.", ku: "Hêj tu çalakî nehatiye tomarkirin.", ur: "ابھی تک کوئی سرگرمی درج نہیں ہوئی۔", fa: "هنوز فعالیتی ثبت نشده است.", ps: "تر اوسه کوم فعالیت نه دی ثبت شوی." }
   };
   const ext9 = (k, l) => (ADM_EXT9[k] && (ADM_EXT9[k][l] || ADM_EXT9[k].nb)) || "";
@@ -942,7 +952,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.81" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.82" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -2149,7 +2159,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.81" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.82" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -2300,7 +2310,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.81" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.82" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -4446,6 +4456,34 @@
         </div>
       </details>
 
+      <!-- 2C. Interactive Islamic Guides YouTube Video Links Manager (9 Languages + CC Fallback) -->
+      <details class="vis-group-card" style="margin-bottom:18px;">
+        <summary><span>${escapeHtml(ext9("gvHead", lang))}</span></summary>
+        <div style="margin-top:10px;">
+          <p class="alert-box alert-info" style="font-size:0.82rem;margin-bottom:12px;">${escapeHtml(ext9("gvHint", lang))}</p>
+          ${["islam", "wudu", "prayer"].map(gk => {
+            const gvObj = (STORE.settings && STORE.settings.guideVideos && STORE.settings.guideVideos[gk]) || {};
+            const gTitle = gk === "islam" ? ext9("gvIslam", lang) : (gk === "wudu" ? ext9("gvWudu", lang) : ext9("gvPrayer", lang));
+            return `
+              <div style="border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#fafcff;">
+                <strong style="display:block;color:var(--andalus-deep);margin-bottom:8px;">${escapeHtml(gTitle)}</strong>
+                <div class="form-group" style="margin-bottom:8px;">
+                  <label style="font-size:0.8rem;">${escapeHtml(ext9("gvFallback", lang))}</label>
+                  <input type="text" class="form-control adm-gv-inp" data-gk="${gk}" data-gl="ccFallback" dir="ltr" placeholder="https://youtu.be/... or 11-char ID" value="${escapeHtml(gvObj.ccFallback || "")}" />
+                </div>
+                <div class="form-grid-2" style="gap:8px;">
+                  ${LANGS.map(lc => `
+                    <div class="form-group" style="margin-bottom:4px;">
+                      <label style="font-size:0.78rem;">${lc.toUpperCase()}</label>
+                      <input type="text" class="form-control adm-gv-inp" data-gk="${gk}" data-gl="${lc}" dir="ltr" placeholder="YouTube URL / ID (${lc})" value="${escapeHtml(gvObj[lc] || "")}" />
+                    </div>`).join("")}
+                </div>
+              </div>`;
+          }).join("")}
+          <button type="button" class="btn btn-gold btn-sm" id="adm-gv-save">${escapeHtml(ext9("gvSave", lang))}</button>
+        </div>
+      </details>
+
       <!-- 3. Board of Directors Manager (with Qualifications & Experience Bio) -->
       <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("boardMgrHead"))}</h4>
       <div class="form-grid-2">
@@ -4985,6 +5023,23 @@
         }
       });
       STORE.settings.fuelStations = stations;
+      saveStore();
+      alert(tAdm("savedOk"));
+    });
+
+    // --- Interactive Guides Video Links Save Listener ---
+    const gvSaveBtn = document.getElementById("adm-gv-save");
+    if (gvSaveBtn) gvSaveBtn.addEventListener("click", () => {
+      const nextGv = { islam: {}, wudu: {}, prayer: {} };
+      box.querySelectorAll(".adm-gv-inp").forEach(inp => {
+        const gk = inp.dataset.gk;
+        const gl = inp.dataset.gl;
+        if (nextGv[gk] && gl) {
+          nextGv[gk][gl] = (inp.value || "").trim().slice(0, 200);
+        }
+      });
+      STORE.settings.guideVideos = nextGv;
+      logAdminAction("guide_videos_save", "Updated interactive guide video links");
       saveStore();
       alert(tAdm("savedOk"));
     });
@@ -5840,6 +5895,9 @@
           ${pill('data-v-sec="donationCampaigns"', vis.donationCampaigns !== false, escapeHtml(L.campGlobal))}
           ${pill('data-v-sec="donationRecurring"', vis.donationRecurring !== false, escapeHtml(({nb:"🔄 Vis fane for faste månedlige gaver",en:"🔄 Monthly Recurring Donations Tab",ar:"🔄 عرض تبويب التبرع الشهري الثابت",so:"🔄 Tabaruc billeed joogto ah",tr:"🔄 Aylık Düzenli Bağış Sekmesi",ku:"🔄 Beşa Bexşa Mehane",ur:"🔄 ماہانہ مستقل عطیات ٹیب",fa:"🔄 نمایش تب کمک ماهانه ثابت",ps:"🔄 د میاشتنیو مرستو برخه"})[lang] || "🔄 Monthly Recurring Donations Tab"))}
           ${pill('data-v-sec="encyclopediaNorthNorway"', vis.encyclopediaNorthNorway !== false, escapeHtml(({nb:"❄️ Vis seksjon «Muslim i Nord-Norge»",en:"❄️ Muslim in Northern Norway Section",ar:"❄️ عرض قسم المسلم في شمال النرويج",so:"❄️ Qaybta Muslimka Waqooyiga Norway",tr:"❄️ Kuzey Norveç'te Müslüman Bölümü",ku:"❄️ Beşa Misilman li Bakurê Norwêcê",ur:"❄️ شمالی ناروے میں مسلمان سیکشن",fa:"❄️ نمایش بخش مسلمان در شمال ناروی",ps:"❄️ په شمالي ناروې کې د مسلمان برخه"})[lang] || "❄️ Muslim in Northern Norway Section"))}
+          ${pill('data-v-sec="guideEnterIslam"', vis.guideEnterIslam !== false, escapeHtml(ext9("gIslamVis", lang)))}
+          ${pill('data-v-sec="guideWudu"', vis.guideWudu !== false, escapeHtml(ext9("gWuduVis", lang)))}
+          ${pill('data-v-sec="guidePrayer"', vis.guidePrayer !== false, escapeHtml(ext9("gPrayerVis", lang)))}
           ${allCamp.map(c => pill(`data-v-camp="${escapeHtml(c.id)}"`, c.active !== false, `💛 ${escapeHtml(pickLang(c.title, lang))}`)).join("")}
         </div>
         <div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.hgTabsSub)}</div>
@@ -5941,6 +5999,9 @@
           vis.donationCampaigns = on;
           vis.donationRecurring = on;
           vis.encyclopediaNorthNorway = on;
+          vis.guideEnterIslam = on;
+          vis.guideWudu = on;
+          vis.guidePrayer = on;
           ["current", "vision", "plan"].forEach(k => { vis.mosqueTabs[k] = on; });
           ((STORE.settings && STORE.settings.donationCampaigns) || []).forEach(c => { c.active = on; });
           hgTabDefs.forEach(([k]) => { vis.harstadTabs[k] = on; });
