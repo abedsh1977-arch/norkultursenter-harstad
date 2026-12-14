@@ -1730,7 +1730,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.82" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.83" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -2642,7 +2642,7 @@
     if (_adminPanelLoadPromise) return _adminPanelLoadPromise;
     _adminPanelLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/admin-panel.js?v=10.82";
+      s.src = "js/admin-panel.js?v=10.83";
       s.onload = () => resolve(!!(window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel));
       s.onerror = () => { _adminPanelLoadPromise = null; resolve(false); };
       document.head.appendChild(s);

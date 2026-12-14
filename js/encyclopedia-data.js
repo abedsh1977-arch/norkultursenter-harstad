@@ -1,9 +1,15 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — COMPREHENSIVE 9-LANGUAGE ISLAMIC ENCYCLOPEDIA
-   - Full 5 Pillars of Islam, 6 Articles of Faith, Purity & Worship, Family/Ethics
-   - Dedicated Special Section: Muslim in Northern Norway (Harstad / Arctic)
-   - Interactive Norwegian Supermarket E-Numbers & Halal Ingredients Lookup
-   - Native 9-Language Content: nb, en, ar, ur, fa (Dari), ps (Pashto), so, tr, ku
+   NOR KULTURSENTER HARSTAD — COMPREHENSIVE 9-LANGUAGE ISLAMIC ENCYCLOPEDIA (v10.83)
+   - 7 Integrated Pillars:
+     * Foundations, Creed, Maqasid al-Shari'ah & Tawhid (5 detailed entries)
+     * 3 Interactive Visual Guides (Entering Islam, Wudu, Prayer -> js/interactive-guides.js)
+     * 5 Pillars of Islam (Expanded with Conditions, Pillars & Rulings)
+     * 6 Articles of Faith (Expanded with Evidence & Effects)
+     * Purity, Worship, Congregation, Sunnahs, Sahw & Janazah (8 detailed entries)
+     * Family, Ethics, Halal Economy, Solidarity & Knowledge (5 detailed entries)
+     * Muslim in Northern Norway (Harstad / Arctic + Interactive E-Numbers Lookup)
+   - Every entry verified with Quran Refs, Authentic Sunnah Refs & Scholarly Sources
+   - Native 9-Language Content: nb, en, ar, so, tr, ku, ur, fa (Dari), ps (Pashto)
    ========================================================================== */
 (function () {
   window.NKS_ENCYCLOPEDIA_UI = {
@@ -20,7 +26,8 @@
       "islam_pillars": "🕌 Islams 5 søyler",
       "iman_pillars": "✨ Troens 6 artikler",
       "worship": "💧 Renhet & tilbedelse",
-      "family_ethics": "🤝 Familie, økonomi & etikk"
+      "family_ethics": "🤝 Familie, økonomi & etikk",
+      "foundations": "🏛️ Om Islam, troslære & Tawhid"
     },
     "qafTitle": "🤖 Spør Qaf AI (Islamsk kunnskapsassistent)",
     "qafDesc": "Vil du utforske et spørsmål dypere med kilder? Skriv spørsmålet ditt over eller under og åpne Qaf AI – spørsmålet kopieres automatisk til utklippstavlen.",
@@ -41,7 +48,11 @@
     "btnShare": "WhatsApp",
     "btnPrint": "Skriv ut",
     "empty": "Ingen treff i leksikonet. Prøv et annet søkeord eller bruk Qaf AI over.",
-    "disclaimer": "⚖️ Merk: Innholdet i leksikonet er generell religiøs og praktisk veiledning. Ved personlige eller spesielle spørsmål anbefales det å rådføre seg med senterets imam eller kvalifiserte lærde."
+    "disclaimer": "⚖️ Merk: Innholdet i leksikonet er generell religiøs og praktisk veiledning. Ved personlige eller spesielle spørsmål anbefales det å rådføre seg med senterets imam eller kvalifiserte lærde.",
+    "verifiedBadge": "✓ Dokumentert med Koranen & Sunnah",
+    "quranLbl": "📖 Fra Koranen:",
+    "hadithLbl": "📜 Fra autentisk Sunnah:",
+    "sourceLbl": "📚 Kilder:"
   },
   "en": {
     "iconLabel": "Islamic Encyclopedia",
@@ -56,7 +67,8 @@
       "islam_pillars": "🕌 5 Pillars of Islam",
       "iman_pillars": "✨ 6 Articles of Faith",
       "worship": "💧 Purity & Worship",
-      "family_ethics": "🤝 Family, Finance & Ethics"
+      "family_ethics": "🤝 Family, Finance & Ethics",
+      "foundations": "🏛️ About Islam, Creed & Tawhid"
     },
     "qafTitle": "🤖 Ask Qaf AI (Islamic Research Assistant)",
     "qafDesc": "Want to explore a ruling in depth with scholarly sources? Type your question and click Ask Qaf AI — your question is copied automatically.",
@@ -77,7 +89,11 @@
     "btnShare": "WhatsApp",
     "btnPrint": "Print",
     "empty": "No matching topics found. Try another keyword or ask Qaf AI above.",
-    "disclaimer": "⚖️ Note: This encyclopedia provides general educational guidance. For personal or complex rulings, please consult the center's Imam or qualified scholars."
+    "disclaimer": "⚖️ Note: This encyclopedia provides general educational guidance. For personal or complex rulings, please consult the center's Imam or qualified scholars.",
+    "verifiedBadge": "✓ Verified by Quran & Sunnah",
+    "quranLbl": "📖 From the Quran:",
+    "hadithLbl": "📜 From Authentic Sunnah:",
+    "sourceLbl": "📚 Sources:"
   },
   "ar": {
     "iconLabel": "الموسوعة الإسلامية",
@@ -92,7 +108,8 @@
       "islam_pillars": "🕌 أركان الإسلام الخمسة",
       "iman_pillars": "✨ أركان الإيمان الستة",
       "worship": "💧 الطهارة والعبادات",
-      "family_ethics": "🤝 الأسرة والمعاملات والأخلاق"
+      "family_ethics": "🤝 الأسرة والمعاملات والأخلاق",
+      "foundations": "🏛️ التعريف بالإسلام والعقيدة والتوحيد"
     },
     "qafTitle": "🤖 البحث الذكي عبر تطبيق Qaf AI (الذكاء الاصطناعي للقضايا الإسلامية)",
     "qafDesc": "هل لديك سؤال تفصيلي أو تريد البحث بالمصادر الشرعية؟ اكتب سؤالك واضغط «اسأل Qaf AI» ليُنسخ سؤالك تلقائياً وتُفتح منصة Qaf مباشرة.",
@@ -113,7 +130,11 @@
     "btnShare": "واتساب",
     "btnPrint": "طباعة",
     "empty": "لم يتم العثور على نتائج مطابقة. جرّب كلمة بحث أخرى أو اسأل تطبيق Qaf AI أعلاه.",
-    "disclaimer": "⚖️ تنبيه علمي: هذه الموسوعة إرشادية وتعليمية عامة تهدف لتيسير الفهم الصحيح؛ ولا تُغني في المسائل الخاصة أو النوازل الفردية عن استشارة إمام المركز أو أهل العلم المختصين."
+    "disclaimer": "⚖️ تنبيه علمي: هذه الموسوعة إرشادية وتعليمية عامة تهدف لتيسير الفهم الصحيح؛ ولا تُغني في المسائل الخاصة أو النوازل الفردية عن استشارة إمام المركز أو أهل العلم المختصين.",
+    "verifiedBadge": "✓ موثّق بالقرآن والسنة الصحيحة",
+    "quranLbl": "📖 الدليل من القرآن الكريم:",
+    "hadithLbl": "📜 الدليل من السنة الصحيحة:",
+    "sourceLbl": "📚 المصادر العلمية:"
   },
   "ur": {
     "iconLabel": "اسلامی انسائیکلوپیڈیا",
@@ -128,7 +149,8 @@
       "islam_pillars": "🕌 ارکانِ اسلام (5)",
       "iman_pillars": "✨ ارکانِ ایمان (6)",
       "worship": "💧 طہارت اور عبادات",
-      "family_ethics": "🤝 خاندان، معاملات اور اخلاق"
+      "family_ethics": "🤝 خاندان، معاملات اور اخلاق",
+      "foundations": "🏛️ تعارفِ اسلام، عقیدہ اور توحید"
     },
     "qafTitle": "🤖 Qaf AI سے پوچھیں (اسلامی تحقیقی اسسٹنٹ)",
     "qafDesc": "مزید تفصیلی جواب اور حوالوں کے لیے اپنا سوال لکھیں اور Qaf AI کھولیں — سوال خودکار کاپی ہو جائے گا۔",
@@ -149,7 +171,11 @@
     "btnShare": "واٹس ایپ",
     "btnPrint": "پرنٹ",
     "empty": "کوئی نتیجہ نہیں ملا۔ دوسرا لفظ آزمائیں یا اوپر Qaf AI سے پوچھیں۔",
-    "disclaimer": "⚖️ نوٹ: یہ معلومات عمومی تعلیمی رہنمائی کے لیے ہیں۔ خاص مسائل میں مرکز کے امام یا مستند علماء سے رجوع کریں۔"
+    "disclaimer": "⚖️ نوٹ: یہ معلومات عمومی تعلیمی رہنمائی کے لیے ہیں۔ خاص مسائل میں مرکز کے امام یا مستند علماء سے رجوع کریں۔",
+    "verifiedBadge": "✓ قرآن و صحیح سنت سے مستند",
+    "quranLbl": "📖 قرآن کریم کی دلیل:",
+    "hadithLbl": "📜 صحیح سنت کی دلیل:",
+    "sourceLbl": "📚 علمی مصادر:"
   },
   "so": {
     "iconLabel": "Qaamuuska Islaamka",
@@ -164,7 +190,8 @@
       "islam_pillars": "🕌 5-ta Tiir ee Islaamka",
       "iman_pillars": "✨ 6-da Tiir ee Iimaanka",
       "worship": "💧 Daahirinta & Cibaadada",
-      "family_ethics": "🤝 Qoyska & Akhlaaqda"
+      "family_ethics": "🤝 Qoyska & Akhlaaqda",
+      "foundations": "🏛️ Hordhaca Islaamka, Caqiidada & Tawxiidka"
     },
     "qafTitle": "🤖 Weydii Qaf AI (Kaaliyaha Cilmi-baarista Islaamka)",
     "qafDesc": "Qor su'aashaada oo guji Qaf AI — su'aashaada si toos ah ayaa loo koobiyeynayaa si aad u hesho jawaab leh daliil.",
@@ -185,7 +212,11 @@
     "btnShare": "WhatsApp",
     "btnPrint": "Daabac",
     "empty": "Wax natiijo ah lama helin. Isku day eray kale ama weydii Qaf AI.",
-    "disclaimer": "⚖️ Ogeysiis: Macluumaadkani waa hanuunin guud. Xaaladaha gaarka ah la tasho Imaamka xarunta ama culimada."
+    "disclaimer": "⚖️ Ogeysiis: Macluumaadkani waa hanuunin guud. Xaaladaha gaarka ah la tasho Imaamka xarunta ama culimada.",
+    "verifiedBadge": "✓ Sugan Qur'aan & Sunnah",
+    "quranLbl": "📖 Caddeynta Qur'aanka:",
+    "hadithLbl": "📜 Caddeynta Sunnada Saxiixa ah:",
+    "sourceLbl": "📚 Ilo-xogeed:"
   },
   "tr": {
     "iconLabel": "İslam Ansiklopedisi",
@@ -200,7 +231,8 @@
       "islam_pillars": "🕌 İslam'ın 5 Şartı",
       "iman_pillars": "✨ İmanın 6 Şartı",
       "worship": "💧 Temizlik & İbadet",
-      "family_ethics": "🤝 Aile, Ticaret & Ahlak"
+      "family_ethics": "🤝 Aile, Ticaret & Ahlak",
+      "foundations": "🏛️ İslam'a Giriş, İnanç & Tevhid"
     },
     "qafTitle": "🤖 Qaf AI'ye Sor (İslami Araştırma Asistanı)",
     "qafDesc": "Kaynaklı ve ayrıntılı bir cevap için sorunuzu yazın ve Qaf AI'yi açın — sorunuz otomatik olarak kopyalanır.",
@@ -221,7 +253,11 @@
     "btnShare": "WhatsApp",
     "btnPrint": "Yazdır",
     "empty": "Eşleşen sonuç bulunamadı. Başka bir kelime deneyin veya Qaf AI'ye sorun.",
-    "disclaimer": "⚖️ Not: Bu ansiklopedi genel bilgilendirme amaçlıdır. Özel durumlar için merkez imamına veya yetkin âlimlere danışınız."
+    "disclaimer": "⚖️ Not: Bu ansiklopedi genel bilgilendirme amaçlıdır. Özel durumlar için merkez imamına veya yetkin âlimlere danışınız.",
+    "verifiedBadge": "✓ Kur'an ve Sünnet ile Belgeli",
+    "quranLbl": "📖 Kur'an'dan Delil:",
+    "hadithLbl": "📜 Sahih Sünnetten Delil:",
+    "sourceLbl": "📚 Kaynaklar:"
   },
   "ku": {
     "iconLabel": "Ansîklopediya Îslamî",
@@ -236,7 +272,8 @@
       "islam_pillars": "🕌 5 Stûnên Îslamê",
       "iman_pillars": "✨ 6 Stûnên Îmanê",
       "worship": "💧 Paqijî & Îbadet",
-      "family_ethics": "🤝 Malbat, Bazirganî & Exlaq"
+      "family_ethics": "🤝 Malbat, Bazirganî & Exlaq",
+      "foundations": "🏛️ Derbarê Îslamê, Eqîde & Tewhîd"
     },
     "qafTitle": "🤖 Ji Qaf AI Bipirse (Alîkarê Lêkolîna Îslamî)",
     "qafDesc": "Pirsa xwe binivîse û Qaf AI veke — pirsa te bi xweber tê kopîkirin da ku tu bersiva bi çavkanî bistînî.",
@@ -257,7 +294,11 @@
     "btnShare": "WhatsApp",
     "btnPrint": "Çap bike",
     "empty": "Tu encam nehat dîtin. Peyveke din biceribîne an ji Qaf AI bipirse.",
-    "disclaimer": "⚖️ Têbînî: Ev ansîklopedî rêberiyeke giştî ya perwerdeyî ye. Ji bo pirsên taybet bi îmamê navendê an zanyaran re bişêwire."
+    "disclaimer": "⚖️ Têbînî: Ev ansîklopedî rêberiyeke giştî ya perwerdeyî ye. Ji bo pirsên taybet bi îmamê navendê an zanyaran re bişêwire.",
+    "verifiedBadge": "✓ Bi Quran û Sunnetê Pişttrastkirî",
+    "quranLbl": "📖 Delîl ji Quranê:",
+    "hadithLbl": "📜 Delîl ji Sunneta Sehîh:",
+    "sourceLbl": "📚 Çavkanî:"
   },
   "fa": {
     "iconLabel": "دانشنامه اسلامی",
@@ -272,7 +313,8 @@
       "islam_pillars": "🕌 ارکان ۵ گانه اسلام",
       "iman_pillars": "✨ ارکان ۶ گانه ایمان",
       "worship": "💧 طهارت و عبادات",
-      "family_ethics": "🤝 خانواده و اخلاق"
+      "family_ethics": "🤝 خانواده و اخلاق",
+      "foundations": "🏛️ آشنایی با اسلام، عقیده و توحید"
     },
     "qafTitle": "🤖 دستیار هوش مصنوعی قاف (Qaf AI) — پژوهش اسلامی",
     "qafDesc": "سوال خود را اینجا بنویسید تا مستقیماً در پلتفرم Qaf AI با منابع معتبر جستجو شود.",
@@ -293,7 +335,11 @@
     "btnShare": "واتساپ",
     "btnPrint": "چاپ",
     "empty": "موردی مطابق جستجوی شما یافت نشد.",
-    "disclaimer": "ℹ️ یادآوری علمی: این دانشنامه مرجع آموزشی عام بر اساس منابع معتبر اهل سنت است؛ برای مسائل خاص فقهی و شخصی با امام یا علمای معتبر مشورت نمایید."
+    "disclaimer": "ℹ️ یادآوری علمی: این دانشنامه مرجع آموزشی عام بر اساس منابع معتبر اهل سنت است؛ برای مسائل خاص فقهی و شخصی با امام یا علمای معتبر مشورت نمایید.",
+    "verifiedBadge": "✓ مستند به قرآن و سنت صحیح",
+    "quranLbl": "📖 دلیل از قرآن کریم:",
+    "hadithLbl": "📜 دلیل از سنت صحیح:",
+    "sourceLbl": "📚 منابع علمی:"
   },
   "ps": {
     "iconLabel": "اسلامي پوهنغونډ",
@@ -308,7 +354,8 @@
       "islam_pillars": "🕌 د اسلام ۵ بناوې",
       "iman_pillars": "✨ د ایمان ۶ ارکان",
       "worship": "💧 طهارت او عبادات",
-      "family_ethics": "🤝 کورنۍ او اخلاق"
+      "family_ethics": "🤝 کورنۍ او اخلاق",
+      "foundations": "🏛️ د اسلام پېژندنه، عقیده او توحید"
     },
     "qafTitle": "🤖 د قاف مصنوعي ځیرکتیا (Qaf AI) — اسلامي څېړنه",
     "qafDesc": "خپله پوښتنه دلته ولیکئ تر څو په Qaf AI کې له معتبرو اسلامي سرچینو سره وپلټل شي.",
@@ -329,11 +376,165 @@
     "btnShare": "واټساپ",
     "btnPrint": "چاپ",
     "empty": "ستاسو د لټون سره سم کوم مطلب ونه موندل شو.",
-    "disclaimer": "ℹ️ علمي یادونه: دا پوهنغونډ یو عمومي ښوونیز لارښود دی؛ د ځانګړو شخصي او فقهي مسایلو لپاره له معتمد امام یا عالمانو سره مشوره وکړئ."
+    "disclaimer": "ℹ️ علمي یادونه: دا پوهنغونډ یو عمومي ښوونیز لارښود دی؛ د ځانګړو شخصي او فقهي مسایلو لپاره له معتمد امام یا عالمانو سره مشوره وکړئ.",
+    "verifiedBadge": "✓ له قرآن او صحیح سنتو مستند",
+    "quranLbl": "📖 د قرآن کریم دلیل:",
+    "hadithLbl": "📜 د صحیح سنت دلیل:",
+    "sourceLbl": "📚 علمي سرچینې:"
   }
 };
 
   window.NKS_ENCYCLOPEDIA_ENTRIES = [
+  {
+    "id": "enc_fnd_1",
+    "cat": "foundations",
+    "icon": "🌍",
+    "quranRefs": "﴿إِنَّ الدِّينَ عِندَ اللَّهِ الْإِسْلَامُ﴾ (آل عمران: 19) • ﴿وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ﴾ (الأنبياء: 107) • ﴿لَا إِكْرَاهَ فِي الدِّينِ﴾ (البقرة: 256)",
+    "hadithRefs": "«إِنَّ الدِّينَ يُسْرٌ، وَلَنْ يُشَادَّ الدِّينَ أَحَدٌ إِلَّا غَلَبَهُ» (صحيح البخاري 39)",
+    "sources": "التفسير الميسّر (مجمع الملك فهد) • دليل المسلم الجديد (newmuslimguide.com) • الدرر السنية",
+    "title": {
+      "nb": "Hva er islam? Betydning, budskap og hovedkjennetegn",
+      "en": "What Is Islam? Meaning, Message & Core Characteristics",
+      "ar": "ما هو الإسلام؟ معناه ورسالته وخصائصه الكبرى",
+      "so": "Waa Maxay Islaamku? Macnaha, Fariinta & Astaamaha",
+      "tr": "İslam Nedir? Anlamı, Mesajı ve Temel Özellikleri",
+      "ku": "Îslam Çi ye? Wate, Peyam û Taybetmendiyên Sereke",
+      "ur": "اسلام کیا ہے؟ معنی، پیغام اور نمایاں خصوصیات",
+      "fa": "اسلام چیست؟ معنا، پیام و ویژگی‌های بنیادین",
+      "ps": "اسلام څه شی دی؟ معنی، پیغام او بنسټیزې ځانګړتیاوې"
+    },
+    "body": {
+      "nb": "Islam betyr å overgi seg med fred og oppriktighet til den Ene Skaperen (Allah), og henger språklig sammen med ordet «Salam» (fred og trygghet). Islam er ikke en ny religion, men fortsettelsen og fullendelsen av budskapet til alle profeter fra Adam, Noah, Abraham, Moses og Jesus til profeten Muhammad ﷺ.\n\n• Hovedkjennetegn ved islam:\n1. Guddommelig kilde (Rabbaniyyah): Bygger på åpenbaringen i Koranen og den autentiske Sunnah.\n2. Helhet (Shumul): Veileder både tro, tilbedelse, etikk, familieliv og samfunnsansvar.\n3. Balanse og måtehold (Wasatiyyah): Avviser både ekstremisme og likegyldighet (Koranen 2:143).\n4. Letthet og barmhjertighet (Yusr): Ingen tvang i troen, og reglene tar hensyn til menneskets evne.\n5. Universell menneskeverd: Alle mennesker er likeverdige for Allah uavhengig av hudfarge eller bakgrunn (Koranen 49:13).",
+      "en": "Islam means peaceful, willing submission to the One Creator (Allah), sharing its linguistic root with 'Salam' (peace and safety). It is not a new faith, but the continuation and completion of the message brought by all prophets—Adam, Noah, Abraham, Moses, Jesus, and finally Prophet Muhammad ﷺ.\n\n• Core Characteristics of Islam:\n1. Divine Revelation: Grounded in the preserved Quran and authentic Sunnah.\n2. Comprehensiveness: Guides spirituality, worship, character, family, and civic responsibility.\n3. Moderation & Balance (Wasatiyyah): Rejects both extremism and negligence (Quran 2:143).\n4. Ease & Mercy: Free of compulsion in faith, accommodating human capacity.\n5. Universal Human Dignity: All people are equal before Allah regardless of race or background (Quran 49:13).",
+      "ar": "الإسلام لغةً هو الاستسلام والانقياد والخضوع، ويرتبط جذره اللغوي بالسلام والأمان؛ وشرعاً هو الاستسلام لله بالتوحيد، والانقياد له بالطاعة، والبراءة من الشرك. وهو ليس ديناً طارئاً بل هو دعوة جميع الأنبياء والرسل من آدم ونوح وإبراهيم وموسى وعيسى عليهم السلام، وخاتمتها رسالة النبي محمد ﷺ.\n\n• أبرز خصائص الإسلام الكبرى:\n1. الربانية: مصدره الوحي المعصوم (القرآن الكريم والسنة النبوية الصحيحة).\n2. الشمول والتكامل: ينظّم علاقة الإنسان بربه وبنفسه وبأسرته وبمجتمعه وبالبيئة.\n3. الوسطية والاعتدال: يرفض الغلو والتطرف كما يرفض التفريط (البقرة: 143).\n4. اليسر والرحمة ورفع الحرج: ﴿لَا إِكْرَاهَ فِي الدِّينِ﴾، وتشريعاته تراعي طاقة الإنسان.\n5. العالمية وكرامة الإنسان: الناس سواسية أمام الله لا فضل لعربي على أعجمي إلا بالتقوى والعمل الصالح (الحجرات: 13).",
+      "so": "Islaamku waa isu dhiibidda Eebbe keliya (Allaah) iyadoo la raacayo tawxiidka iyo nabadgelyada. Waa fariintii dhammaan nebiyada sida Nuux, Ibraahim, Muuse, Ciise iyo Nebi Muxammad ﷺ.\n\n• Astaamaha Islaamka: Rabbaaninnimo (Qur'aan & Sunnah), dhammaystirnaan nolosha oo dhan, dhexdhexaadnimo (Wasatiyyah), fudayd iyo naxariis, iyo sinnaanta aadanaha (Qur'aan 49:13).",
+      "tr": "İslam, tek Yaratıcı Allah'a barış ve samimiyetle teslim olmak demektir ve kök olarak 'selam' (barış) ile bağlantılıdır. Hz. Âdem, Nuh, İbrahim, Musa ve İsa'nın getirdiği tevhid mesajının Hz. Muhammed ﷺ ile tamamlanmış hâlidir.\n\n• Temel Özellikleri: İlahi kaynaklılık (Kur'an ve Sünnet), hayatın tüm alanlarını kapsayan bütüncüllük, aşırılıktan uzak orta yol (vasatiyet), kolaylık ve rahmet, ırk ve renk ayrımı olmaksızın insan onurunda eşitlik (Hucurât 49:13).",
+      "ku": "Îslam teslîmbûna bi aştî û dilsozî ye ji bo Afirînerê Yekta (Allah) û bi peyva 'Selam' (aştî) ve girêdayî ye. Berdewamî û temamkirina peyama hemû pêxemberan e heta Pêxember Muhemmed ﷺ.\n\n• Taybetmendiyên Sereke: Çavkaniya îlahî (Quran û Sunnet), giştîbûn, nermî û hevsengî (Wesetiyet), hêsanî û dilovanî, û wekheviya rûmeta mirovan (Hucurat 49:13).",
+      "ur": "اسلام کا معنی ایک خالق (اللہ) کے سامنے امن اور اخلاص کے ساتھ سرِ تسلیم خم کرنا ہے۔ یہ کوئی نیا دین نہیں بلکہ آدم، نوح، ابراہیم، موسیٰ اور عیسیٰ علیہم السلام کے پیغام کی تکمیل ہے جو نبی اکرم ﷺ پر مکمل ہوا۔\n\n• اسلام کی نمایاں خصوصیات: 1) ربانیت (قرآن و سنت)، 2) جامعیت (عبادت، اخلاق، خاندان اور معاشرت)، 3) اعتدال و میانہ روی (البقرہ: 143)، 4) آسانی اور رحمت، 5) انسانی وقار اور مساوات (الحجرات: 13)۔",
+      "fa": "اسلام به معنای تسلیم شدن با آرامش و اخلاص در برابر خالق یگانه (الله) است و با واژه «سلام» هم‌ریشه می‌باشد. اسلام تداوم و تکمیل پیام تمام پیامبران از آدم، نوح، ابراهیم، موسی و عیسی (ع) تا پیامبر اسلام محمد ﷺ است.\n\n• ویژگی‌های اصلی اسلام: ۱) ربانیت (قرآن و سنت صحیح)، ۲) جامعیت در عبادت و زندگی، ۳) میانه‌روی و اعتدال (بقره ۱۴۳)، ۴) آسانی و رحمت، ۵) کرامت انسانی و برابری همگان (حجرات ۱۳).",
+      "ps": "اسلام په سوله او اخلاص یوازیني خالق (الله) ته تسلیمېدل دي او ریښه یې له «سلام» (سولې) سره تړلې ده. دا د ټولو پخوانیو پیغمبرانو د پیغام بشپړتیا ده چې پر حضرت محمد ﷺ پای ته ورسېد.\n\n• د اسلام بنسټیزې ځانګړتیاوې: ۱) ربانیت (قرآن او سنت)، ۲) هر اړخیزوالی، ۳) منځلاریتوب (بقره ۱۴۳)، ۴) اسانتیا او رحمت، ۵) د انسانانو مساوات او کرامت (حجرات ۱۳)."
+    }
+  },
+  {
+    "id": "enc_fnd_2",
+    "cat": "foundations",
+    "icon": "⚖️",
+    "quranRefs": "﴿وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ﴾ (الأنبياء: 107) • ﴿مَن قَتَلَ نَفْسًا بِغَيْرِ نَفْسٍ... فَكَأَنَّمَا قَتَلَ النَّاسَ جَمِيعًا وَمَنْ أَحْيَاهَا فَكَأَنَّمَا أَحْيَا النَّاسَ جَمِيعًا﴾ (المائدة: 32)",
+    "hadithRefs": "«لَا ضَرَرَ وَلَا ضِرَارَ» (سنن ابن ماجه 2340، الموطأ – صحيح)",
+    "sources": "الموافقات للشاطبي • مقاصد الشريعة (الدرر السنية) • المجلس الأوروبي للإفتاء والبحوث",
+    "title": {
+      "nb": "Islams fem overordnede formål (Maqasid al-Shari'ah)",
+      "en": "The Five Higher Objectives of Islamic Law (Maqasid al-Shari'ah)",
+      "ar": "مقاصد الشريعة الإسلامية الخمسة (الضرورات الخمس)",
+      "so": "Shanta Ujeeddo ee Sare ee Shareecada Islaamka",
+      "tr": "İslam Hukukunun Beş Temel Amacı (Makâsıd-ı Şerîa)",
+      "ku": "Pênc Armancên Sereke yên Şerîeta Îslamê (Meqasîd)",
+      "ur": "شریعتِ اسلامی کے پانچ بنیادی مقاصد (مقاصدِ شریعت)",
+      "fa": "مقاصد پنج‌گانه شریعت اسلامی (ضروریات خمس)",
+      "ps": "د اسلامي شریعت پنځه بنسټیز مقاصد (ضروریات خمسه)"
+    },
+    "body": {
+      "nb": "Alle islamske lover og retningslinjer har som overordnet formål å fremme det gode og avverge skade (Jalb al-masalih wa dar' al-mafasid). Islamske rettslærde oppsummerer disse i fem grunnleggende verdier som beskyttes for alle mennesker:\n\n1. Vern om tro og samvittighetsfrihet (Hifz al-Din): Rett til å dyrke Gud i fred uten tvang.\n2. Vern om liv og helse (Hifz al-Nafs): Livets ukrenkelighet, helsevern, forebygging av sykdom og smittevern.\n3. Vern om fornuft og kunnskap (Hifz al-Aql): Plikt til utdanning og forbud mot rusmidler som skader sinnet.\n4. Vern om familie, barn og verdighet (Hifz al-Nasl/al-Ird): Trygt ekteskap, barns rettigheter og beskyttelse mot ærekrenkelse.\n5. Vern om eiendom og rettferdig økonomi (Hifz al-Mal): Respekt for kontrakter, ærlig arbeid og forbud mot tyveri, svindel og renteutnyttelse (Riba).",
+      "en": "Every Islamic ruling serves to secure human welfare and prevent harm. Classical scholars summarize Islamic law into five universal objectives (Maqasid) safeguarded for humanity:\n\n1. Protection of Faith (Hifz al-Din): Preserving sincere worship and freedom of belief.\n2. Protection of Life & Health (Hifz al-Nafs): Sanctity of human life, medical care, and public safety.\n3. Protection of Intellect (Hifz al-Aql): Encouraging knowledge and prohibiting intoxicants that impair the mind.\n4. Protection of Family & Dignity (Hifz al-Nasl/al-Ird): Safeguarding marriage, children's welfare, and personal honor.\n5. Protection of Wealth (Hifz al-Mal): Upholding lawful earning, contracts, charity, and prohibiting theft, fraud, and exploitative interest (Riba).",
+      "ar": "جاءت الشريعة الإسلامية كلها لتحقيق مصالح العباد في الدنيا والآخرة ودرء المفاسد عنهم، وقد استقرأ العلماء نصوص القرآن والسنة فحصروا الضرورات الكبرى التي تحميها الشريعة في خمسة مقاصد كلية:\n\n1. حفظ الدين: بإقامة التوحيد والعبادات وحماية حرية التدين والدعوة بالحكمة.\n2. حفظ النفس والصحة: بتحريم الاعتداء على الأرواح، وإيجاب التداوي، والأخذ بأسباب الوقاية والسلامة العامة.\n3. حفظ العقل: بالحثّ على العلم والتفكر، وتحريم المسكرات والمخدرات وكل ما يُذهب العقل.\n4. حفظ النسل والعِرض والأسرة: بتشريع الزواج، ورعاية حقوق الأبناء، وتحريم القذف والغيبة والاعتداء على الأعراض.\n5. حفظ المال: بتشريع الكسب الحلال والوفاء بالعقود والزكاة، وتحريم السرقة والغش والربا وأكل أموال الناس بالباطل.",
+      "so": "Shareecada Islaamku waxay u timid inay dhowrto danta aadanaha kana hortagto dhibaatada, iyadoo ilaalinaysa shan tiir: 1) Ilaalinta Diinta, 2) Ilaalinta Nafta iyo Caafimaadka, 3) Ilaalinta Caqliga iyo Aqoonta (rebbida maandooriyaha), 4) Ilaalinta Qoyska iyo Sharafta, 5) Ilaalinta Maalka (rebbida ribada iyo khayaanada).",
+      "tr": "İslam hukuku, iyiliği sağlamak ve zararı önlemek için beş temel değeri koruma altına alır: 1) Dinin korunması, 2) Canın ve sağlığın korunması, 3) Aklın korunması (ilmi teşvik, sarhoş edicilerin yasaklanması), 4) Neslin ve aile onurunun korunması, 5) Malın korunması (helal kazanç, sözleşmeye bağlılık, faiz ve hilenin yasaklanması).",
+      "ku": "Şerîeta Îslamê ji bo parastina berjewendî û dûrxistina zirarê pênc bingehan diparêze: 1) Parastina Dîn, 2) Parastina Jiyan û Tenduristiyê, 3) Parastina Aqil û Zanistê, 4) Parastina Malbat û Rûmetê, 5) Parastina Mal û Aboriya Dadperwer.",
+      "ur": "شریعتِ اسلامی کا بنیادی مقصد انسانیت کی فلاح اور نقصان سے بچاؤ ہے۔ علماء نے اس کے پانچ کلی مقاصد بیان کیے ہیں: 1) حفظِ دین، 2) حفظِ جان و صحت، 3) حفظِ عقل (علم کی ترغیب اور نشے کی حرمت)، 4) حفظِ نسل و خاندان، 5) حفظِ مال (حلال کمائی اور سود و دھوکہ کی ممانعت)۔",
+      "fa": "هدف کلان شریعت اسلامی جلب مصالح و دفع مفاسد برای انسان است که در پنج مقصد اساسی خلاصه می‌شود: ۱) حفظ دین، ۲) حفظ جان و سلامت، ۳) حفظ عقل و دانش (تحریم مسکرات)، ۴) حفظ نسل، خانواده و آبرو، ۵) حفظ مال و عدالت اقتصادی.",
+      "ps": "د اسلامي شریعت ستر هدف د انسانانو ښېګڼه او د زیان مخنیوی دی چې په پنځو بنسټیزو مقاصدو کې راټول دی: ۱) د دین ساتنه، ۲) د ژوند او روغتیا ساتنه، ۳) د عقل او علم ساتنه، ۴) د کورنۍ او عزت ساتنه، ۵) د مال او حلال اقتصاد ساتنه."
+    }
+  },
+  {
+    "id": "enc_fnd_3",
+    "cat": "foundations",
+    "icon": "☝️",
+    "quranRefs": "﴿إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ﴾ (الفاتحة: 5) • ﴿وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا﴾ (الأعراف: 180) • ﴿إِنَّ اللَّهَ لَا يَغْفِرُ أَن يُشْرَكَ بِهِ﴾ (النساء: 48)",
+    "hadithRefs": "«حَقُّ اللَّهِ عَلَى الْعِبَادِ أَنْ يَعْبُدُوهُ وَلَا يُشْرِكُوا بِهِ شَيْئًا» (صحيح البخاري 2856، صحيح مسلم 30)",
+    "sources": "الموسوعة العقدية – الدرر السنية (dorar.net) • العقيدة الواسطية",
+    "title": {
+      "nb": "Tawhid (Guds enhet) og dets tre kategorier – og vern mot Shirk",
+      "en": "Tawhid (Monotheism): Its Three Categories & Avoiding Shirk",
+      "ar": "أنواع التوحيد الثلاثة بالتفصيل والتحذير من الشرك",
+      "so": "Qaybaha Tawxiidka (3-da Nooc) & Ka-digtoonaanta Shirkiga",
+      "tr": "Tevhid'in Üç Kısmı ve Şirkten Sakınmak",
+      "ku": "Sê Beşên Tewhîdê û Xweparastina ji Şîrkê",
+      "ur": "توحید کی تین اقسام اور شرک سے بچاؤ",
+      "fa": "انواع سه‌گانه توحید و پرهیز از شرک",
+      "ps": "د توحید درې ډولونه او له شرک څخه ځان ساتل"
+    },
+    "body": {
+      "nb": "Tawhid er kjernen i islam – å anerkjenne Allah som den Ene uten like. Lærde deler Tawhid i tre sammenhengende kategorier fra Koranen:\n\n1. Tawhid al-Rububiyyah (Herredømmets enhet): Å tro at Allah alene er Skaperen, Forsørgeren og Styreren av universet (Koranen 39:62).\n2. Tawhid al-Uluhiyyah (Tilbedelsens enhet): Å rette all tilbedelse – bønn, du'a, frykt, håp, tillit og offer – utelukkende til Allah alene (Koranen 1:5). Dette var hovedbudskapet til alle profeter.\n3. Tawhid al-Asma' was-Sifat (Navnene og egenskapenes enhet): Å bekrefte Allahs vakre navn og fullkomne egenskaper slik de står i Koranen og Sunnah, uten forvrengning eller sammenligning med skapningen (Koranen 42:11).\n\n• Motsetningen er Shirk (å sette likestilte ved Allah): Stor Shirk (å tilbe eller påkalle andre enn Allah) og liten Shirk (f.eks. å handle kun for å bli sett av mennesker – Riya').",
+      "en": "Tawhid (pure monotheism) is the foundation of Islam. Based on the Quran and Sunnah, scholars explain Tawhid through three interconnected categories:\n\n1. Tawhid al-Rububiyyah (Oneness of Lordship): Believing that Allah alone is the Creator, Sustainer, and Sovereign of the entire universe (Quran 39:62).\n2. Tawhid al-Uluhiyyah (Oneness of Worship): Directing every act of worship—prayer, supplication (dua), hope, reliance, and sacrifice—exclusively to Allah alone (Quran 1:5). This was the primary call of all prophets.\n3. Tawhid al-Asma' was-Sifat (Oneness of Names & Attributes): Affirming Allah's beautiful Names and sublime Attributes as revealed in the Quran and authentic Sunnah without distortion or likening Him to creation (Quran 42:11).\n\n• Its opposite is Shirk (associating partners with Allah): Major Shirk (directing worship to other than Allah) and Minor Shirk (such as showing off in worship — Riya').",
+      "ar": "التوحيد هو أساس الإسلام وأول واجب على العباد، وقد قسّمه العلماء باستقراء نصوص القرآن والسنة إلى ثلاثة أقسام مترابطة:\n\n1. توحيد الربوبية: إفراد الله تعالى بأفعاله؛ كالخلق، والملك، والرزق، والإحياء، والإماتة، وتدبير شؤون الكون كله (الزمر: 62).\n2. توحيد الألوهية (العبادة): إفراد الله تعالى بجميع أنواع العبادة الظاهرة والباطنة؛ من صلاة ودعاء ورجاء وخوف وتوكل ونذر وذبح، فلا يُصرف شيء منها لغيره ﴿إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ﴾، وهو الغاية التي أُرسل لأجلها جميع الأنبياء.\n3. توحيد الأسماء والصفات: إثبات ما أثبته الله لنفسه أو أثبته له رسوله ﷺ من الأسماء الحسنى والصفات العلى على وجه يليق بجلاله، من غير تحريف ولا تعطيل ولا تكييف ولا تمثيل ﴿لَيْسَ كَمِثْلِهِ شَيْءٌ وَهُوَ السَّمِيعُ الْبَصِيرُ﴾.\n\n• ضد التوحيد هو الشرك، وهو نوعان: شرك أكبر يُخرج من الملة (كصرف العبادة أو الدعاء لغير الله)، وشرك أصغر يُنقص التوحيد (كالرياء اليسير والحلف بغير الله).",
+      "so": "Tawxiidku waa tiirka koowaad ee Islaamka, wuxuuna u qaybsamaa 3 nooc: 1) Tawxiidka Rubuubiyada (Abuurista iyo maamulka Alle), 2) Tawxiidka Uluuhiyada (Cibaadada oo dhan oo Alle keliya loo gaar yeelo), 3) Tawxiidka Magacyada & Sifooyinka Alle. Lidkiisu waa Shirkiga (weyn iyo yar) oo laga digtoonaado.",
+      "tr": "Tevhid İslam'ın temelidir ve üç başlıkta incelenir: 1) Rubûbiyet Tevhidi (Yaratma, rızık ve idarede Allah'ı birlemek), 2) Ulûhiyet Tevhidi (Dua, namaz ve her türlü ibadeti yalnız Allah'a has kılmak), 3) Esmâ ve Sıfat Tevhidi (Allah'ın güzel isim ve sıfatlarını Kur'an ve Sünnet'te geldiği gibi eksiksiz kabul etmek). Zıddı olan büyük ve küçük şirkten (riya vb.) sakınılır.",
+      "ku": "Tewhîd bingeha Îslamê ye û li sê beşan dabeş dibe: 1) Tewhîda Rubûbiyetê (Afirandin û rêvebirin tenê ya Allah e), 2) Tewhîda Ulûhiyetê (Hemû îbadet û dua tenê ji bo Allah in), 3) Tewhîda Nav û Sifatan. Dijberê wê Şîrk e (mezin û biçûk wek riyayê).",
+      "ur": "توحید اسلام کی اساس ہے جس کی تین اقسام ہیں: 1) توحیدِ ربوبیت (خالق، مالک اور رازق صرف اللہ ہے)، 2) توحیدِ الوہیت (نماز، دعا، توکل اور ہر عبادت صرف اللہ کے لیے خاص کرنا)، 3) توحیدِ اسماء و صفات (اللہ کے اسمائے حسنیٰ اور صفات پر بغیر تشبیہ و تحریف کے ایمان)۔ اس کی ضد شرک (اکبر اور اصغر مثلاً ریاکاری) سے بچنا لازم ہے۔",
+      "fa": "توحید بنیاد اسلام است و سه بخش دارد: ۱) توحید ربوبیت (آفرینش، روزی و تدبیر تنها از آنِ الله است)، ۲) توحید الوهیت (اختصاص تمامی عبادات و دعا به الله یگانه)، ۳) توحید اسماء و صفات (ایمان به نام‌ها و صفات الهی بدون تشبیه و تحریف). نقطه مقابل آن شرک اکبر و اصغر (مانند ریا) است.",
+      "ps": "توحید د اسلام بنسټ دی چې درې برخې لري: ۱) د ربوبیت توحید (پیدایښت، روزي او تدبیر یوازې د الله دی)، ۲) د الوهیت توحید (ټول عبادتونه او دعا یوازې الله ته ځانګړې کول)، ۳) د اسماء او صفاتو توحید. د دې ضد شرک (لوی او کوچنی لکه ریا) دی."
+    }
+  },
+  {
+    "id": "enc_fnd_4",
+    "cat": "foundations",
+    "icon": "🪜",
+    "quranRefs": "﴿إِنَّ اللَّهَ مَعَ الَّذِينَ اتَّقَوا وَّالَّذِينَ هُم مُّحْسِنُونَ﴾ (النحل: 128) • ﴿وَأَحْسِنُوا ۛ إِنَّ اللَّهَ يُحِبُّ الْمُحْسِنِينَ﴾ (البقرة: 195)",
+    "hadithRefs": "حديث جبريل الطويل: «فَأَخْبِرْنِي عَنِ الإِحْسَانِ؟ قَالَ: أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ، فَإِنْ لَمْ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ» (صحيح البخاري 50، صحيح مسلم 8)",
+    "sources": "صحيح مسلم 8 • جامع العلوم والحكم لابن رجب • الدرر السنية",
+    "title": {
+      "nb": "Religionens tre nivåer: Islam, Iman og Ihsan (Jibril-hadithen)",
+      "en": "The Three Levels of Religion: Islam, Iman & Ihsan (Hadith of Jibril)",
+      "ar": "مراتب الدين الثلاث: الإسلام والإيمان والإحسان (حديث جبريل)",
+      "so": "Saddexda Darajo ee Diinta: Islaam, Iimaan & Ixsaan",
+      "tr": "Dinin Üç Mertebesi: İslam, İman ve İhsan (Cibrîl Hadisi)",
+      "ku": "Sê Astên Dîn: Îslam, Îman û Îhsan (Hedîsa Cibrîl)",
+      "ur": "دین کے تین مراتب: اسلام، ایمان اور احسان (حدیثِ جبریل)",
+      "fa": "مراتب سه‌گانه دین: اسلام، ایمان و احسان (حدیث جبریل)",
+      "ps": "د دین درې درجې: اسلام، ایمان او احسان (د جبریل حدیث)"
+    },
+    "body": {
+      "nb": "I den kjente Jibril-hadithen (Sahih Muslim 8) kom engelen Gabriel i menneskeskikkelse for å undervise følgesvennene om religionens tre sammenhengende nivåer:\n\n1. Islam (Ytre handlinger og søyler): Trosbekjennelsen, de fem bønnene, Zakat, faste i Ramadan og Hajj.\n2. Iman (Indre overbevisning): Tro på Allah, englene, bøkene, sendebudene, Dommedag og skjebnen (Qadar).\n3. Ihsan (Åndelig kvalitet og nærvær): Det høyeste nivået – «å tilbe Allah som om du ser Ham, og selv om du ikke ser Ham, så vet du at Han ser deg». Ihsan gjennomsyrer også etikk, ærlighet i arbeid og godhet mot alle skapninger.",
+      "en": "In the famous Hadith of Jibril (Sahih Muslim 8), Angel Gabriel appeared to teach the Companions the three ascending dimensions of the faith:\n\n1. Islam (Outward Practice): The five pillars—Shahadah, Salah, Zakat, Sawm (Ramadan), and Hajj.\n2. Iman (Inner Belief): The six articles of faith—Allah, Angels, Scriptures, Messengers, the Last Day, and Qadar.\n3. Ihsan (Spiritual Excellence): The highest rank—'to worship Allah as though you see Him, and if you do not see Him, know that He sees you.' Ihsan also inspires excellence in character, work, and kindness to all creation.",
+      "ar": "في حديث جبريل الشهير (صحيح مسلم 8) جاء جبريل عليه السلام ليعلّم الصحابة معالم الدين الكلية، فبيّن النبي ﷺ أن الدين يتكوّن من ثلاث مراتب متكاملة يرتقي فيها المسلم:\n\n1. مرتبة الإسلام (الأعمال الظاهرة): وتقوم على الأركان الخمسة: الشهادتان، وإقام الصلاة، وإيتاء الزكاة، وصوم رمضان، وحج البيت.\n2. مرتبة الإيمان (العقائد الباطنة): وتقوم على الأركان الستة: الإيمان بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، والقدر خيره وشره.\n3. مرتبة الإحسان (أعلى المراتب): «أن تعبد الله كأنك تراه، فإن لم تكن تراه فإنه يراك»؛ ويشمل مراقبة الله في السر والعلن وإتقان العمل والإحسان إلى الخلق جميعاً.",
+      "so": "Xadiiskii caanka ahaa ee Jibriil (Muslim 8), diintu waxay leedahay 3 darajo: 1) Islaamka (5-ta tiir ee muuqda), 2) Iimaanka (6-da tiir ee qalbiga), 3) Ixsaanka (darajada ugu sarreysa: inaad Alle u caabuddo sidii adigoo arkaya, haddaanad arkaynna ogow inuu ku arkayo).",
+      "tr": "Meşhur Cibrîl Hadisinde (Müslim 8) dinin üç mertebesi öğretilir: 1) İslam (beş temel ibadet), 2) İman (altı iman esası), 3) İhsan (en yüce mertebe: Allah'ı görüyormuş gibi ibadet etmek; O'nu görmesen de O'nun seni gördüğünü bilmek ve her işte güzelliği gözetmek).",
+      "ku": "Di Hedîsa Cibrîl a navdar de (Muslim 8) sê astên dîn tên diyarkirin: 1) Îslam (5 stûnên eşkere), 2) Îman (6 stûnên dil), 3) Îhsan (asta herî bilind: îbadetkirin wek ku tu Allah dibînî, û zanîna ku Ew te dibîne).",
+      "ur": "مشہور حدیثِ جبریل (صحیح مسلم 8) میں دین کے تین مراتب بیان ہوئے ہیں: 1) اسلام (پانچ ظاہری ارکان)، 2) ایمان (چھ باطنی عقائد)، 3) احسان (بلند ترین درجہ: اللہ کی عبادت یوں کرنا گویا تم اسے دیکھ رہے ہو، اور اگر نہیں دیکھ رہے تو یقین رکھو کہ وہ تمہیں دیکھ رہا ہے)۔",
+      "fa": "در حدیث مشهور جبریل (صحیح مسلم ۸) سه مرتبه دین بیان شده است: ۱) اسلام (ارکان پنج‌گانه ظاهری)، ۲) ایمان (ارکان شش‌گانه قلبی)، ۳) احسان (برترین مرتبه: عبادت خداوند چنانکه گویی او را می‌بینی، و بدانی که او تو را می‌بیند).",
+      "ps": "د جبریل په مشهور حدیث (صحیح مسلم ۸) کې د دین درې درجې بیان شوې دي: ۱) اسلام (پنځه ظاهري ارکان)، ۲) ایمان (شپږ باطني ارکان)، ۳) احسان (تر ټولو لوړه درجه: د الله عبادت داسې کول لکه چې ته یې وینې، او پوهېدل چې هغه تا ویني)."
+    }
+  },
+  {
+    "id": "enc_fnd_5",
+    "cat": "foundations",
+    "icon": "📜",
+    "quranRefs": "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا أَطِيعُوا اللَّهَ وَأَطِيعُوا الرَّسُولَ وَأُولِي الْأَمْرِ مِنكُمْ ۖ فَإِن تَنَازَعْتُمْ فِي شَيْءٍ فَرُدُّوهُ إِلَى اللَّهِ وَالرَّسُولِ﴾ (النساء: 59) • ﴿وَمَا آتَاكُمُ الرَّسُولُ فَخُذُوهُ﴾ (الحشر: 7)",
+    "hadithRefs": "«تَرَكْتُ فِيكُمْ أَمْرَيْنِ لَنْ تَضِلُّوا مَا تَمَسَّكْتُمْ بِهِمَا: كِتَابَ اللَّهِ وَسُنَّةَ نَبِيِّهِ» (موطأ مالك – حسن لغيره؛ وأصله في صحيح مسلم 1218)",
+    "sources": "أصول الفقه الميسّر • الموسوعة الفقهية (الدرر السنية)",
+    "title": {
+      "nb": "Kildene til islamsk rett (Koranen, Sunnah, Ijma' & Qiyas)",
+      "en": "Sources of Islamic Legislation (Quran, Sunnah, Ijma' & Qiyas)",
+      "ar": "مصادر التشريع الإسلامي ومكانة السنة النبوية",
+      "so": "Ilaha Shareecada Islaamka (Qur'aan, Sunnah, Ijmaac & Qiyaas)",
+      "tr": "İslam Hukukunun Kaynakları (Kur'an, Sünnet, İcmâ & Kıyas)",
+      "ku": "Çavkaniyên Şerîeta Îslamê (Quran, Sunnet, Îcma' & Qiyas)",
+      "ur": "اسلامی شریعت کے مصادر اور سنتِ نبوی کا مقام",
+      "fa": "منابع تشریع اسلامی و جایگاه سنت نبوی",
+      "ps": "د اسلامي شریعت سرچینې او د نبوي سنتو مقام"
+    },
+    "body": {
+      "nb": "Islamske rettskilder bygger på en tydelig og vitenskapelig metode der fire hovedkilder er anerkjent blant flertallet av lærde:\n\n1. Den hellige Koranen: Den første og øverste kilden – Allahs bevarte ord åpenbart til profeten Muhammad ﷺ.\n2. Den autentiske Sunnah (Hadith): Profetens ﷺ ord, handlinger og bekreftelser; forklarer og konkretiserer Koranen (som hvordan vi ber og betaler Zakat). Verifisert gjennom streng kildekritikk (Isnad/Sahih al-Bukhari & Sahih Muslim).\n3. Ijma' (Konsensus): Enighet blant kvalifiserte lærde i en tidsalder om et rettslig spørsmål.\n4. Qiyas (Analogislutning): Å anvende prinsippet fra en tekstfestet sak på en ny samtidssak med samme årsak (f.eks. moderne finans eller medisin).\n\n• Retningslinje: Spør alltid kvalifiserte lærde/imamer ved nye eller komplekse spørsmål (Koranen 16:43).",
+      "en": "Islamic jurisprudence rests on a rigorous methodology anchored in four agreed-upon primary sources:\n\n1. The Noble Quran: The supreme primary source—Allah's preserved word revealed to Prophet Muhammad ﷺ.\n2. The Authentic Sunnah (Hadith): The Prophet's ﷺ sayings, actions, and approvals, which detail and explain the Quran (such as prayer postures and Zakat rules), verified through strict chain authentication (Sahih al-Bukhari & Sahih Muslim).\n3. Ijma' (Scholarly Consensus): Unanimous agreement of qualified jurists on a legal ruling.\n4. Qiyas (Analogical Reasoning): Extending a scriptural ruling to a new contemporary matter sharing the same legal cause (e.g., modern medicine or finance).\n\n• Guidance: Always verify Islamic rulings through reliable scholarship and qualified imams (Quran 16:43).",
+      "ar": "يقوم التشريع الإسلامي على منهج علمي محكم يرجع فيه المجتهدون إلى أربعة مصادر أساسية متفق عليها عند جمهور العلماء:\n\n1. القرآن الكريم: المصدر الأول والأصل الأعلى، وهو كلام الله المعجز المحفوظ من التحريف (الحجر: 9).\n2. السنة النبوية الصحيحة: ما ثبت عن النبي ﷺ من قول أو فعل أو تقرير؛ وهي المبيّنة للقرآن والمفصّلة لأحكامه (كصفة الصلاة وأنصبة الزكاة ومناسك الحج)، وتُوثَّق بعلم الإسناد والحديث (وأصحها صحيح البخاري وصحيح مسلم).\n3. الإجماع: اتفاق علماء الأمة المجتهدين في عصر من العصور على حكم شرعي.\n4. القياس: إلحاق نازلة جديدة لم يرد فيها نص بحكم مسألة منصوصة لاشتراكهما في العلة الشرعية (كالنوازل الطبية والمالية المعاصرة).\n\n• ضابط مهم: التثبّت من صحة الأدلة والرجوع إلى أهل العلم الموثوقين ﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ﴾ (النحل: 43).",
+      "so": "Shareecada Islaamku waxay ku dhisan tahay 4 ilood: 1) Qur'aanka Kariimka ah, 2) Sunnada Saxiixa ah (oo faahfaahisa salaadda iyo zakada), 3) Ijmaaca culimada, 4) Qiyaaska (arrimaha cusub ee casriga ah).",
+      "tr": "İslam hukukunun dört temel kaynağı vardır: 1) Kur'an-ı Kerim (en üst kaynak), 2) Sahih Sünnet (Kur'an'ı açıklayan ve namaz/zekât gibi hükümleri detaylandıran nebevi rehberlik), 3) İcmâ (âlimlerin görüş birliği), 4) Kıyas (yeni meselelere aynı illete dayalı hüküm çıkarma).",
+      "ku": "Çavkaniyên şerîeta Îslamê çar in: 1) Qurana Pîroz, 2) Sunneta Sehîh (ku Quranê şîrove dike), 3) Îcma' (yekdengiya zanayan), 4) Qiyas (ji bo mijarên nû yên hemdem).",
+      "ur": "اسلامی شریعت کے چار بنیادی مصادر ہیں: 1) قرآن کریم، 2) صحیح سنتِ نبوی (جو قرآن کی تشریح اور نماز و زکوٰۃ کی تفصیل بیان کرتی ہے)، 3) اجماع، 4) قیاس (نئے عصری مسائل کا حل)۔",
+      "fa": "منابع چهارگانه تشریع اسلامی عبارت‌اند از: ۱) قرآن کریم، ۲) سنت صحیح نبوی (تبیین‌کننده احکام قرآن)، ۳) اجماع علما، ۴) قیاس برای مسائل نوپدید معاصر.",
+      "ps": "د اسلامي شریعت څلور بنسټیزې سرچینې دي: ۱) قرآن کریم، ۲) صحیح نبوي سنت (چې د قرآن تشریح کوي)، ۳) اجماع، ۴) قیاس د نویو معاصرو مسائلو لپاره."
+    }
+  },
   {
     "id": "enc_isl_1",
     "cat": "islam_pillars",
@@ -350,16 +551,19 @@
       "ps": "لومړۍ بنا: کلمه طیبه (لا إله إلا الله محمد رسول الله)"
     },
     "body": {
-      "ar": "الشهادتان هما مفتاح الدخول في الإسلام وأساس جميع الأعمال:\n• شهادة أن لا إله إلا الله: تعني الإقرار القلبي واللفظي بأن الله وحده المستحق للعبادة دون سواه، وإفراده بالدعاء والتوكل والرجاء.\n• شهادة أن محمداً رسول الله: تعني الإيمان بأنه خاتم الأنبياء والمرسلين، وطاعته فيما أمر، وتصديقه فيما أخبر، وعبادة الله على سنته وهديه ﷺ.\n• من شروط الشهادة: العلم بمعناها، واليقين، والإخلاص، والصدق، والمحبة، والانقياد والقبول.",
-      "nb": "Trosbekjennelsen (Shahada) er nøkkelen til Islam og grunnlaget for all tilbedelse:\n• «Jeg bevitner at det ikke finnes noen gud unntatt Allah»: å anerkjenne at kun Allah har rett til å bli tilbedt, og å rette bønn, tillit og håp utelukkende til Ham.\n• «Og jeg bevitner at Muhammad er Allahs sendebud»: å tro på ham som den siste profeten, følge hans veiledning (Sunnah) og lære av hans forbilde.\n• Betingelser for Shahada: kunnskap om betydningen, visshet, oppriktighet, sannferdighet, kjærlighet og lydighet.",
-      "en": "The Shahada is the gateway to Islam and the foundation of every act of worship:\n• “There is no deity worthy of worship except Allah”: affirming with heart and tongue that Allah alone deserves worship, prayer, and reliance.\n• “And Muhammad is the Messenger of Allah”: believing in him as the final prophet, following his teachings (Sunnah), and worshiping Allah according to his guidance.\n• Key conditions: understanding its meaning, certainty, sincerity, truthfulness, love, and acceptance.",
-      "ur": "کلمہ شہادت اسلام کی کنجی اور تمام اعمال کی بنیاد ہے:\n• «لا إله إلا الله»: دل اور زبان سے اقرار کرنا کہ اللہ کے سوا کوئی عبادت کے لائق نہیں۔\n• «محمد رسول الله»: حضرت محمد ﷺ کو آخری نبی ماننا اور آپ کی سنت و ہدایت کی پیروی کرنا۔\n• شہادت کی شرائط میں علم، یقین، اخلاص، سچائی اور محبت شامل ہیں۔",
-      "so": "Shahaadadu waa furaha Islaamka iyo aasaaska cibaadada oo dhan:\n• «Laa ilaaha illallaah»: qirashada in Alle keliya xaq u leeyahay in la caabudo.\n• «Muxammadur Rasuulullaah»: rumaynta inuu yahay nebiga ugu dambeeyay iyo raacidda sunnadiisa.\n• Shuruudaha: aqoon, yaqiin, ikhlaas, run iyo jacayl.",
-      "tr": "Kelime-i Şehadet, İslam'a girişin anahtarı ve tüm ibadetlerin temelidir:\n• «Allah'tan başka ilah yoktur»: Yalnızca Allah'a kulluk etmeyi, dua ve tevekkülü sadece O'na yöneltmeyi kalp ve dille ikrar etmek.\n• «Muhammed O'nun kulu ve elçisidir»: Hz. Muhammed'in (s.a.v.) son peygamber olduğuna inanmak ve sünnetine uymak.\n• Şartları: İlim, yakîn, ihlas, doğruluk, sevgi ve teslimiyettir.",
-      "ku": "Şehadet mifteya Îslamê û bingeha hemû îbadetan e:\n• «Ji Xwedê pê ve tu îlah tune ye»: Pejirandina bi dil û ziman ku tenê Xwedê hêjayî perestinê ye.\n• «Muhemmed qasidê Xwedê ye»: Bawerî bi pêxembertiya wî ya dawî û şopandina sunneta wî.\n• Şertên wê: Zanîn, baweriya teqez, îxlas, rastî û hezkirin in.",
-      "fa": "شهادتین اساس اسلام و دروازه ورود به دین است: گواهی دادن به این‌که هیچ معبود برحقی جز الله یکتا نیست و حضرت محمد (ص) بنده و فرستاده اوست.\n• معنای «لا إله إلا الله»: اخلاص تمام عبادات (نماز، دعا، نذر، توکل و ذبح) تنها برای الله متعال.\n• معنای «محمد رسول الله»: اطاعت از اوامر پیامبر (ص)، تصدیق اخبار او، دوری از نواهی او و عبادت خداوند مطابق سنت نبوی.",
-      "ps": "شهادتین د اسلام بنسټ او دین ته د ننوتلو دروازه ده: دا ګواهي ورکول چې له یوه الله پرته بل هیڅ برحقه معبود نشته او حضرت محمد (ص) د الله بنده او استازی دی.\n• د «لا إله إلا الله» معنی: ټول عبادتونه (لمونځ، دعا، توکل او نذر) یوازې د الله تعالی لپاره خاص کول.\n• د «محمد رسول الله» معنی: د پیغمبر (ص) اطاعت کول، د هغه د ویناوو تصدیق او د سنتو مطابق عبادت کول."
-    }
+      "ar": "الشهادتان هما مفتاح الدخول في الإسلام وأساس جميع الأعمال:\n• شهادة أن لا إله إلا الله: تعني الإقرار القلبي واللفظي بأن الله وحده المستحق للعبادة دون سواه، وإفراده بالدعاء والتوكل والرجاء.\n• شهادة أن محمداً رسول الله: تعني الإيمان بأنه خاتم الأنبياء والمرسلين، وطاعته فيما أمر، وتصديقه فيما أخبر، وعبادة الله على سنته وهديه ﷺ.\n• من شروط الشهادة: العلم بمعناها، واليقين، والإخلاص، والصدق، والمحبة، والانقياد والقبول.\n\n• شروط «لا إله إلا الله» السبعة: العلم بمعناها، واليقين المنافي للشك، والقبول، والانقياد، والصدق، والإخلاص، والمحبة.\n• مقتضى شهادة أن محمداً رسول الله ﷺ: تصديقه فيما أخبر، وطاعته فيما أمر، واجتناب ما نهى عنه وزجر، وألّا يُعبد الله إلا بما شرع.",
+      "nb": "Trosbekjennelsen (Shahada) er nøkkelen til Islam og grunnlaget for all tilbedelse:\n• «Jeg bevitner at det ikke finnes noen gud unntatt Allah»: å anerkjenne at kun Allah har rett til å bli tilbedt, og å rette bønn, tillit og håp utelukkende til Ham.\n• «Og jeg bevitner at Muhammad er Allahs sendebud»: å tro på ham som den siste profeten, følge hans veiledning (Sunnah) og lære av hans forbilde.\n• Betingelser for Shahada: kunnskap om betydningen, visshet, oppriktighet, sannferdighet, kjærlighet og lydighet.\n\n• De syv vilkårene for Shahadah: kunnskap, visshet uten tvil, aksept, underkastelse, sannferdighet, oppriktighet og kjærlighet.\n• Betydningen av å bevitne profeten Muhammad ﷺ: å tro på hans budskap, følge hans veiledning, unngå det han forbød og kun tilbe Allah slik han lærte.",
+      "en": "The Shahada is the gateway to Islam and the foundation of every act of worship:\n• “There is no deity worthy of worship except Allah”: affirming with heart and tongue that Allah alone deserves worship, prayer, and reliance.\n• “And Muhammad is the Messenger of Allah”: believing in him as the final prophet, following his teachings (Sunnah), and worshiping Allah according to his guidance.\n• Key conditions: understanding its meaning, certainty, sincerity, truthfulness, love, and acceptance.\n\n• Seven conditions of 'La ilaha illallah': knowledge, certainty free of doubt, acceptance, submission, truthfulness, sincerity, and love.\n• Implications of testifying Muhammad ﷺ is Allah's Messenger: believing his message, obeying his commands, avoiding his prohibitions, and worshipping Allah only as prescribed.",
+      "ur": "کلمہ شہادت اسلام کی کنجی اور تمام اعمال کی بنیاد ہے:\n• «لا إله إلا الله»: دل اور زبان سے اقرار کرنا کہ اللہ کے سوا کوئی عبادت کے لائق نہیں۔\n• «محمد رسول الله»: حضرت محمد ﷺ کو آخری نبی ماننا اور آپ کی سنت و ہدایت کی پیروی کرنا۔\n• شہادت کی شرائط میں علم، یقین، اخلاص، سچائی اور محبت شامل ہیں۔\n\n• لا الہ الا اللہ کی سات شرائط: علم، یقین، قبولیت، انقیاد، صدق، اخلاص اور محبت۔ رسالت کا تقاضا اطاعتِ رسول اور سنت کی پیروی ہے۔",
+      "so": "Shahaadadu waa furaha Islaamka iyo aasaaska cibaadada oo dhan:\n• «Laa ilaaha illallaah»: qirashada in Alle keliya xaq u leeyahay in la caabudo.\n• «Muxammadur Rasuulullaah»: rumaynta inuu yahay nebiga ugu dambeeyay iyo raacidda sunnadiisa.\n• Shuruudaha: aqoon, yaqiin, ikhlaas, run iyo jacayl.\n\n• Toddobada shardi ee Shahaadada: aqoon, hubanti, aqbalid, hoggaansamid, runsheegid, daacadnimo iyo jacayl.",
+      "tr": "Kelime-i Şehadet, İslam'a girişin anahtarı ve tüm ibadetlerin temelidir:\n• «Allah'tan başka ilah yoktur»: Yalnızca Allah'a kulluk etmeyi, dua ve tevekkülü sadece O'na yöneltmeyi kalp ve dille ikrar etmek.\n• «Muhammed O'nun kulu ve elçisidir»: Hz. Muhammed'in (s.a.v.) son peygamber olduğuna inanmak ve sünnetine uymak.\n• Şartları: İlim, yakîn, ihlas, doğruluk, sevgi ve teslimiyettir.\n\n• Kelime-i Tevhid'in yedi şartı: ilim, yakîn, kabul, inkiyad, sıdk, ihlas ve muhabbet. Hz. Muhammed'e ﷺ şehadet ise onu tasdik ve sünnetine ittibayı gerektirir.",
+      "ku": "Şehadet mifteya Îslamê û bingeha hemû îbadetan e:\n• «Ji Xwedê pê ve tu îlah tune ye»: Pejirandina bi dil û ziman ku tenê Xwedê hêjayî perestinê ye.\n• «Muhemmed qasidê Xwedê ye»: Bawerî bi pêxembertiya wî ya dawî û şopandina sunneta wî.\n• Şertên wê: Zanîn, baweriya teqez, îxlas, rastî û hezkirin in.\n\n• Heft şertên Şehadetê: zanîn, yeqîn, qebûl, înqiyad, sidq, îxlas û mehebbet.",
+      "fa": "شهادتین اساس اسلام و دروازه ورود به دین است: گواهی دادن به این‌که هیچ معبود برحقی جز الله یکتا نیست و حضرت محمد (ص) بنده و فرستاده اوست.\n• معنای «لا إله إلا الله»: اخلاص تمام عبادات (نماز، دعا، نذر، توکل و ذبح) تنها برای الله متعال.\n• معنای «محمد رسول الله»: اطاعت از اوامر پیامبر (ص)، تصدیق اخبار او، دوری از نواهی او و عبادت خداوند مطابق سنت نبوی.\n\n• شرایط هفت‌گانه لا اله الا الله: علم، یقین، قبول، انقیاد، صدق، اخلاص و محبت؛ و مقتضای رسالت، پیروی از سنت پیامبر ﷺ است.",
+      "ps": "شهادتین د اسلام بنسټ او دین ته د ننوتلو دروازه ده: دا ګواهي ورکول چې له یوه الله پرته بل هیڅ برحقه معبود نشته او حضرت محمد (ص) د الله بنده او استازی دی.\n• د «لا إله إلا الله» معنی: ټول عبادتونه (لمونځ، دعا، توکل او نذر) یوازې د الله تعالی لپاره خاص کول.\n• د «محمد رسول الله» معنی: د پیغمبر (ص) اطاعت کول، د هغه د ویناوو تصدیق او د سنتو مطابق عبادت کول.\n\n• د لا إله إلا الله اووه شرطونه: علم، یقین، قبول، انقیاد، صدق، اخلاص او محبت؛ او د رسالت غوښتنه د نبي کریم ﷺ پیروي ده."
+    },
+    "quranRefs": "﴿فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ﴾ (محمد: 19) • ﴿وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ﴾ (الأنبياء: 107)",
+    "hadithRefs": "«بُنِيَ الإِسْلَامُ عَلَى خَمْسٍ: شَهَادَةِ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ...» (صحيح البخاري 8، صحيح مسلم 16)",
+    "sources": "الموسوعة العقدية – الدرر السنية (dorar.net) • التفسير الميسّر (مجمع الملك فهد)"
   },
   {
     "id": "enc_isl_2",
@@ -377,16 +581,19 @@
       "ps": "دویمه بنا: لمونځ درول (شرطونه، ارکان او خشوع)"
     },
     "body": {
-      "ar": "الصلاة عمود الدين وأول ما يُحاسب عليه العبد يوم القيامة، وهي خمس صلوات مفروضة في اليوم والليلة (الفجر، الظهر، العصر، المغرب، العشاء).\n• شروط صحة الصلاة: دخول الوقت، الطهارة من الحدث والنجاسة، ستر العورة، استقبال القبلة، والنية.\n• أركان الصلاة: القيام مع القدرة، تكبيرة الإحرام، قراءة الفاتحة، الركوع والرفع منه، السجود على الأعضاء السبعة، الجلوس بين السجدتين، التشهد الأخير، الطمأنينة، والترتيب والتسليم.\n• صلاة الجمعة واجبة على كل مسلم بالغ عاقل مقيم، وتُقام في مركز نور الثقافي بهارستاد الساعة 12:30.",
-      "nb": "Bønnen (Salah) er religionens søyle og består av fem daglige bønner: Fajr, Dhuhr, Asr, Maghrib og Isha.\n• Betingelser før bønn: riktig bønnetid, rituell renhet (Wudu), rene klær og sted, anstendig bekledning, retning mot Qibla (146° SØ i Harstad) og intensjon (Niyyah).\n• Hovedelementer (Arkan): stående bønn hvis man klarer, åpningstakbir, resitasjon av Al-Fatihah, bukking (Ruku), knefall (Sujud), ro (Tuma'ninah), siste Tashahhud og avslutning med Salam.\n• Fredagsbønn (Jumuah) holdes hver fredag kl. 12:30 i Nor Kultursenter Harstad.",
-      "en": "Prayer (Salah) is the pillar of Islam, consisting of five daily obligatory prayers: Fajr, Dhuhr, Asr, Maghrib, and Isha.\n• Conditions: entry of prayer time, ritual purity (Wudu), clean clothing/place, covering Awrah, facing Qibla (146° SE in Harstad), and intention.\n• Pillars (Arkan): standing if able, opening Takbir, reciting Al-Fatihah, bowing (Ruku), prostration (Sujud), tranquility in every posture, final Tashahhud, and Taslim.\n• Friday Prayer (Jumuah) is held every Friday at 12:30 at Nor Kultursenter Harstad.",
-      "ur": "نماز دین کا ستون ہے اور دن رات میں پانچ نمازیں فرض ہیں: فجر، ظہر، عصر، مغرب اور عشاء۔\n• شرائط: وقت کا داخل ہونا، طہارت (وضو)، ستر پوشی، استقبالِ قبلہ (ہارسٹاڈ میں 146° جنوب مشرق) اور نیت۔\n• ارکان: قیام، تکبیر تحریمہ، سورۃ الفاتحہ، رکوع، سجود، اطمینان، قعدہ اخیرہ اور سلام۔\n• نمازِ جمعہ ہر جمعہ 12:30 بجے نور کلچرل سینٹر ہارسٹاڈ میں ادا کی جاتی ہے۔",
-      "so": "Salaaddu waa tiirka diinta, waxayna ka kooban tahay shanta salaadood ee maalinlaha ah (Fajr, Dhuhr, Asr, Maghrib, Isha).\n• Shuruudaha: gelitaanka waqtiga, weesada, asturidda cawrada, u jeedsashada Qiblada (146° Harstad) iyo niyadda.\n• Tiirarka: istaagga, takbiirta, akhrinta Faatixada, rukuucda, sujuudda, deggenaanshaha iyo salaamidda.",
-      "tr": "Namaz dinin direğidir; günde beş vakit (Sabah, Öğle, İkindi, Akşam, Yatsı) farzdır.\n• Şartları: Vaktin girmesi, abdest ve temizlik, setr-i avret, kıbleye yönelme (Harstad'da 146° GD) ve niyet.\n• Rükünleri: İftitah tekbiri, kıyam, kıraat (Fatiha), rükû, secde, tadil-i erkân, son oturuş ve selam.\n• Cuma namazı her Cuma 12:30'da Nor Kultursenter Harstad'da kılınmaktadır.",
-      "ku": "Nimêj stûna olê ye û rojê pênc caran ferz e (Sibê, Nîvro, Esir, Mexrib û Îşa).\n• Şertên wê: Hatina demê, destnimêj û paqijî, nixumandina ewretê, rûkirina Qibleyê (146° li Harstadê) û niyet.\n• Stûnên wê: Rawestan, tekbîra destpêkê, xwendina Fatîheyê, rukû, secde, aramî û silavdayîn in.",
-      "fa": "نماز ستون دین و نخستین عملی است که روز قیامت از بنده پرسیده می‌شود؛ خداوند پنج نماز شبانه‌روزی (فجر، ظهر، عصر، مغرب و عشاء) را بر هر مسلمان بالغ و عاقل فرض کرده است.\n• شروط صحت نماز: طهارت (وضو/غسل)، پاکی بدن و لباس و مکان، ستر عورت، دخول وقت، رو به قبله (در هارستاد ۱۴۶ درجه جنوب‌شرق) و نیت.\n• ارکان اصلی: تکبیرةالاحرام، قیام با قرائت فاتحه، رکوع، اعتدال، دو سجده، تشهد آخر و سلام همراه با آرامش و خشوع.",
-      "ps": "لمونځ د دین ستن ده او د قیامت په ورځ به لومړی د لمانځه پوښتنه کېږي؛ الله تعالی په هر بالغ او عاقل مسلمان باندې په شپه او ورځ کې پنځه وخته لمونځونه (سحر، ماسپښین، مازدیګر، ماښام او ماخستن) فرض کړي دي.\n• د لمانځه شرطونه: طهارت (اودس/غسل)، د بدن، جامو او ځای پاکوالی، د عورت پټول، د وخت داخلېدل، قبلې ته مخ کول (په هارسټاد کې ۱۴۶ درجې سویل ختیځ) او نیت.\n• مهم ارکان: تکبیر تحریمه، قیام او قرائت، رکوع، قومه، دوه سجدې، وروستۍ ناسته او سلام په خشوع او اطمینان سره."
-    }
+      "ar": "الصلاة عمود الدين وأول ما يُحاسب عليه العبد يوم القيامة، وهي خمس صلوات مفروضة في اليوم والليلة (الفجر، الظهر، العصر، المغرب، العشاء).\n• شروط صحة الصلاة: دخول الوقت، الطهارة من الحدث والنجاسة، ستر العورة، استقبال القبلة، والنية.\n• أركان الصلاة: القيام مع القدرة، تكبيرة الإحرام، قراءة الفاتحة، الركوع والرفع منه، السجود على الأعضاء السبعة، الجلوس بين السجدتين، التشهد الأخير، الطمأنينة، والترتيب والتسليم.\n• صلاة الجمعة واجبة على كل مسلم بالغ عاقل مقيم، وتُقام في مركز نور الثقافي بهارستاد الساعة 12:30.\n\n• شروط صحة الصلاة (9): الإسلام، العقل، التمييز، رفع الحدث (الطهارة)، إزالة النجاسة، ستر العورة، دخول الوقت، استقبال القبلة، والنية.\n• أركانها الأساسية: القيام مع القدرة، تكبيرة الإحرام، قراءة الفاتحة، الركوع، الرفع منه، السجود على الأعضاء السبعة، الجلوس بين السجدتين، الطمأنينة، التشهد الأخير والجلوس له، الصلاة على النبي ﷺ، الترتيب، والتسليم.",
+      "nb": "Bønnen (Salah) er religionens søyle og består av fem daglige bønner: Fajr, Dhuhr, Asr, Maghrib og Isha.\n• Betingelser før bønn: riktig bønnetid, rituell renhet (Wudu), rene klær og sted, anstendig bekledning, retning mot Qibla (146° SØ i Harstad) og intensjon (Niyyah).\n• Hovedelementer (Arkan): stående bønn hvis man klarer, åpningstakbir, resitasjon av Al-Fatihah, bukking (Ruku), knefall (Sujud), ro (Tuma'ninah), siste Tashahhud og avslutning med Salam.\n• Fredagsbønn (Jumuah) holdes hver fredag kl. 12:30 i Nor Kultursenter Harstad.\n\n• Bønnens vilkår: islam, fornuft, rituell renhet (Wudu), ren plass/klær, tildekking, riktig bønnetid, Qibla-retning (146° SØ i Harstad) og intensjon.\n• Hovedsøyler: å stå, åpningstakbir, Al-Fatihah, Ruku', oppreisning, Sujud på 7 punkter, sitting mellom sujud, ro (Tuma'ninah), siste Tashahhud og Taslim.",
+      "en": "Prayer (Salah) is the pillar of Islam, consisting of five daily obligatory prayers: Fajr, Dhuhr, Asr, Maghrib, and Isha.\n• Conditions: entry of prayer time, ritual purity (Wudu), clean clothing/place, covering Awrah, facing Qibla (146° SE in Harstad), and intention.\n• Pillars (Arkan): standing if able, opening Takbir, reciting Al-Fatihah, bowing (Ruku), prostration (Sujud), tranquility in every posture, final Tashahhud, and Taslim.\n• Friday Prayer (Jumuah) is held every Friday at 12:30 at Nor Kultursenter Harstad.\n\n• Conditions of prayer: Islam, sanity, ritual purity (Wudu), clean attire/place, covering Awrah, entering prayer time, facing Qibla (146° SE in Harstad), and intention.\n• Essential pillars: standing (if able), opening Takbir, Al-Fatihah, Ruku', rising upright, Sujud on 7 limbs, sitting between prostrations, tranquility, final Tashahhud, and Taslim.",
+      "ur": "نماز دین کا ستون ہے اور دن رات میں پانچ نمازیں فرض ہیں: فجر، ظہر، عصر، مغرب اور عشاء۔\n• شرائط: وقت کا داخل ہونا، طہارت (وضو)، ستر پوشی، استقبالِ قبلہ (ہارسٹاڈ میں 146° جنوب مشرق) اور نیت۔\n• ارکان: قیام، تکبیر تحریمہ، سورۃ الفاتحہ، رکوع، سجود، اطمینان، قعدہ اخیرہ اور سلام۔\n• نمازِ جمعہ ہر جمعہ 12:30 بجے نور کلچرل سینٹر ہارسٹاڈ میں ادا کی جاتی ہے۔\n\n• نماز کی شرائط: طہارت، سترِ عورت، وقت کا داخل ہونا، استقبالِ قبلہ (ہارسٹاڈ 146°) اور نیت۔ بنیادی ارکان: قیام، تکبیرِ تحریمہ، الفاتحہ، رکوع، سجود، اطمینان، قعدہ اخیرہ اور سلام۔",
+      "so": "Salaaddu waa tiirka diinta, waxayna ka kooban tahay shanta salaadood ee maalinlaha ah (Fajr, Dhuhr, Asr, Maghrib, Isha).\n• Shuruudaha: gelitaanka waqtiga, weesada, asturidda cawrada, u jeedsashada Qiblada (146° Harstad) iyo niyadda.\n• Tiirarka: istaagga, takbiirta, akhrinta Faatixada, rukuucda, sujuudda, deggenaanshaha iyo salaamidda.\n\n• Shuruudaha salaadda: daahirnimo, asturidda cawrada, soo gelidda waqtiga, u jeedidda Qiblada (146° Harstad) iyo niyadda.",
+      "tr": "Namaz dinin direğidir; günde beş vakit (Sabah, Öğle, İkindi, Akşam, Yatsı) farzdır.\n• Şartları: Vaktin girmesi, abdest ve temizlik, setr-i avret, kıbleye yönelme (Harstad'da 146° GD) ve niyet.\n• Rükünleri: İftitah tekbiri, kıyam, kıraat (Fatiha), rükû, secde, tadil-i erkân, son oturuş ve selam.\n• Cuma namazı her Cuma 12:30'da Nor Kultursenter Harstad'da kılınmaktadır.\n\n• Namazın şartları: hadesten ve necasetten taharet, setr-i avret, vakit, istikbal-i kıble (Harstad 146° GD) ve niyet. Rükünleri: iftitah tekbiri, kıyam, kıraat, rükû, secde ve son oturuştur.",
+      "ku": "Nimêj stûna olê ye û rojê pênc caran ferz e (Sibê, Nîvro, Esir, Mexrib û Îşa).\n• Şertên wê: Hatina demê, destnimêj û paqijî, nixumandina ewretê, rûkirina Qibleyê (146° li Harstadê) û niyet.\n• Stûnên wê: Rawestan, tekbîra destpêkê, xwendina Fatîheyê, rukû, secde, aramî û silavdayîn in.\n\n• Şertên nimêjê: destnimêj, paqijî, stirkirina ewretê, ketina wextê, Qible (Harstad 146°) û niyet.",
+      "fa": "نماز ستون دین و نخستین عملی است که روز قیامت از بنده پرسیده می‌شود؛ خداوند پنج نماز شبانه‌روزی (فجر، ظهر، عصر، مغرب و عشاء) را بر هر مسلمان بالغ و عاقل فرض کرده است.\n• شروط صحت نماز: طهارت (وضو/غسل)، پاکی بدن و لباس و مکان، ستر عورت، دخول وقت، رو به قبله (در هارستاد ۱۴۶ درجه جنوب‌شرق) و نیت.\n• ارکان اصلی: تکبیرةالاحرام، قیام با قرائت فاتحه، رکوع، اعتدال، دو سجده، تشهد آخر و سلام همراه با آرامش و خشوع.\n\n• شرایط نماز: طهارت، ستر عورت، دخول وقت، رو به قبله (هارستاد ۱۴۶°) و نیت. ارکان اصلی: قیام، تکبیرةالاحرام، فاتحه، رکوع، سجده، طمأنینه، تشهد آخر و سلام.",
+      "ps": "لمونځ د دین ستن ده او د قیامت په ورځ به لومړی د لمانځه پوښتنه کېږي؛ الله تعالی په هر بالغ او عاقل مسلمان باندې په شپه او ورځ کې پنځه وخته لمونځونه (سحر، ماسپښین، مازدیګر، ماښام او ماخستن) فرض کړي دي.\n• د لمانځه شرطونه: طهارت (اودس/غسل)، د بدن، جامو او ځای پاکوالی، د عورت پټول، د وخت داخلېدل، قبلې ته مخ کول (په هارسټاد کې ۱۴۶ درجې سویل ختیځ) او نیت.\n• مهم ارکان: تکبیر تحریمه، قیام او قرائت، رکوع، قومه، دوه سجدې، وروستۍ ناسته او سلام په خشوع او اطمینان سره.\n\n• د لمانځه شرطونه: طهارت، ستر عورت، د وخت داخلېدل، استقبال قبله (هارسټاد ۱۴۶°) او نیت. بنسټیز ارکان: قیام، تکبیر تحریمه، فاتحه، رکوع، سجده، ارامي، وروستی تشهد او سلام."
+    },
+    "quranRefs": "﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا﴾ (النساء: 103) • ﴿وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ﴾ (البقرة: 43)",
+    "hadithRefs": "«صَلُّوا كَمَا رَأَيْتُمُونِي أُصَلِّي» (صحيح البخاري 631) • «أَوَّلُ مَا يُحَاسَبُ بِهِ الْعَبْدُ يَوْمَ الْقِيَامَةِ الصَّلَاةُ» (سنن الترمذي 413 – صحيح)",
+    "sources": "الفقه الميسّر في ضوء الكتاب والسنة • صفة صلاة النبي ﷺ"
   },
   {
     "id": "enc_isl_3",
@@ -404,16 +611,19 @@
       "ps": "دریمه بنا: زکات ورکول (شرطونه او اته مصارف)"
     },
     "body": {
-      "ar": "الزكاة حق مالي واجب في مال مخصوص لطائفة مخصوصة، تطهّر المال والنفس وتحقق التكافل الاجتماعي.\n• شروط وجوب الزكاة: الإسلام، الملك التام، بلوغ النصاب (ما يعادل 85 غرام ذهب عيار 24 أو 595 غرام فضة)، ومرور حول هجري كامل (لغير الزروع والثمار).\n• المقدار الواجب في النقود والذهب وعروض التجارة: ربع العشر (2.5%).\n• مصارف الزكاة الثمانية (سورة التوبة: 60): الفقراء، المساكين، العاملون عليها، المؤلفة قلوبهم، في الرقاب، الغارمون، في سبيل الله، وابن السبيل.\n• يمكنك استخدام «حاسبة الزكاة وزكاة الفطر» المدمجة في الموقع لحساب مقدار زكاتك بالكرونة النرويجية (NOK).",
-      "nb": "Zakat er en årlig obligatorisk avgift på overskuddsformue som renser både rikdom og sjel og støtter trengende.\n• Betingelser: fullt eierskap, formue over Nisab (verdien av 85 g gull eller 595 g sølv), og at formuen har vært eid i ett måneår (Hawl).\n• Sats: 2,5 % av kontanter, bankinnskudd, gull/sølv og handelsvarer etter fradrag av forfalt kortsiktig gjeld.\n• De 8 mottakergruppene (Koranen 9:60): fattige, trengende, innsamlere, hjerter som skal vinnes, frigjøring, gjeldstyngede, i Allahs vei og veifarende i nød.\n• Bruk senterets innebygde Zakat-kalkulator i NOK for nøyaktig beregning.",
-      "en": "Zakat is an obligatory annual charity on surplus wealth that purifies wealth and uplifts those in need.\n• Conditions: full ownership, reaching the Nisab threshold (value of 85g gold or 595g silver), and passing of one lunar year (Hawl).\n• Rate: 2.5% on net cash, savings, gold/silver, and trade assets after deducting due immediate debts.\n• The 8 eligible categories (Quran 9:60): the poor, the needy, Zakat administrators, reconciliation of hearts, freeing captives, those in debt, in the cause of Allah, and stranded travelers.\n• Use our built-in NOK Zakat & Fitr Calculator directly on this website.",
-      "ur": "زکوٰۃ مال کی پاکیزگی اور معاشرے کی کفالت کے لیے ایک فرض مالی عبادت ہے۔\n• شرائط: صاحبِ نصاب ہونا (85 گرام سونا یا 595 گرام چاندی کی مالیت) اور ایک قمری سال گزرنا۔\n• شرح: نقدی، بینک بیلنس، سونے چاندی اور تجارتی مال پر 2.5 فیصد۔\n• مصارف (سورۃ التوبہ: 60): فقراء، مساکین، عاملین، تالیفِ قلب، غلام آزاد کرانا، مقروض، فی سبیل اللہ اور مسافر۔",
-      "so": "Zakadu waa waajib maaliyadeed oo sanadle ah oo nadiifiya hantida isla markaana caawiya masaakiinta.\n• Shuruudaha: gaarista Nisaabka (85g dahab ama 595g qalin) iyo in hal sano oo Hijri ah uu ka soo wareego.\n• Qaddarka: 2.5% lacagta iyo hantida ganacsiga.",
-      "tr": "Zekât, malı ve kalbi arındıran, toplumsal dayanışmayı güçlendiren farz bir mali ibadettir.\n• Şartları: Nisap miktarına (85 gr altın veya 595 gr gümüş değeri) ulaşmak ve üzerinden bir kamerî yıl geçmesi.\n• Oran: Nakit, altın/gümüş ve ticaret mallarında %2,5.\n• Zekât verilecek 8 sınıf Tevbe Suresi 60. ayette belirlenmiştir. Sitemizdeki NOK Zekât Hesaplayıcıyı kullanabilirsiniz.",
-      "ku": "Zekat îbadeteke darayî ya ferz e ku mal û dil paqij dike û alîkariya hejaran dike.\n• Şertên wê: Gihîştina Nîsabê (bihayê 85g zêr an 595g zîv) û derbasbûna saleke hicrî.\n• Rêje: Ji sedî 2.5 (2.5%) li ser pere, zêr û malê bazirganiyê. Hûn dikarin hesabkerê me yê NOK bikar bînin.",
-      "fa": "زکات حق مالی واجب برای فقرا و نیازمندان است که موجب پاکی و برکت مال می‌گردد؛ با رسیدن مال به حد نصاب (معادل ۸۵ گرام طلا) و گذشتن یک سال قمری، ۲.۵٪ آن پرداخت می‌شود.\n• مصارف هشت‌گانه (توبه: ۶۰): فقرا، مساکین، عاملین زکات، مؤلفةالقلوب، آزادسازی بردگان، بدهکاران نیازمند، در راه خدا، و در راه‌ماندگان.\n• برای محاسبه دقیق به کرون ناروی، می‌توانید از «ماشین‌حساب زکات و فطر» در همین سایت استفاده کنید.",
-      "ps": "زکات د بېوزلو او اړمنو واجب مالي حق دی چې شتمني پاکوي او برکت پکې اچوي؛ کله چې مال نصاب (د ۸۵ ګرامه سرو زرو ارزښت) ته ورسېږي او یو قمري کال پرې تېر شي، ۲.۵٪ زکات پرې فرضېږي.\n• اته مصارف (سوره توبه ۶۰): فقیران، مسکینان، د زکات راټولوونکي، مؤلفةالقلوب، د غلامانو ازادول، پوروړي، د الله په لاره کې او مسافران.\n• په ناروې کرون کې د دقیق حساب لپاره زموږ د سایټ «د زکات او سرسایې محاسبه کوونکی» وکاروئ."
-    }
+      "ar": "الزكاة حق مالي واجب في مال مخصوص لطائفة مخصوصة، تطهّر المال والنفس وتحقق التكافل الاجتماعي.\n• شروط وجوب الزكاة: الإسلام، الملك التام، بلوغ النصاب (ما يعادل 85 غرام ذهب عيار 24 أو 595 غرام فضة)، ومرور حول هجري كامل (لغير الزروع والثمار).\n• المقدار الواجب في النقود والذهب وعروض التجارة: ربع العشر (2.5%).\n• مصارف الزكاة الثمانية (سورة التوبة: 60): الفقراء، المساكين، العاملون عليها، المؤلفة قلوبهم، في الرقاب، الغارمون، في سبيل الله، وابن السبيل.\n• يمكنك استخدام «حاسبة الزكاة وزكاة الفطر» المدمجة في الموقع لحساب مقدار زكاتك بالكرونة النرويجية (NOK).\n\n• الأموال الزكوية: النقدان (الذهب والفضة والأموال النقدية والادخار)، عروض التجارة، الزروع والثمار، بهيمة الأنعام.\n• مقدارها وشروطها: 2.5% عند بلوغ النصاب (85 غرام ذهب عيار 24 أو 595 غرام فضة) ومرور حول هجري كامل مع الملك التام.",
+      "nb": "Zakat er en årlig obligatorisk avgift på overskuddsformue som renser både rikdom og sjel og støtter trengende.\n• Betingelser: fullt eierskap, formue over Nisab (verdien av 85 g gull eller 595 g sølv), og at formuen har vært eid i ett måneår (Hawl).\n• Sats: 2,5 % av kontanter, bankinnskudd, gull/sølv og handelsvarer etter fradrag av forfalt kortsiktig gjeld.\n• De 8 mottakergruppene (Koranen 9:60): fattige, trengende, innsamlere, hjerter som skal vinnes, frigjøring, gjeldstyngede, i Allahs vei og veifarende i nød.\n• Bruk senterets innebygde Zakat-kalkulator i NOK for nøyaktig beregning.\n\n• Zakat-pliktige midler: kontanter, bankinnskudd, gull/sølv, handelsvarer og investeringsaksjer.\n• Sats og vilkår: 2,5 % når netto formue når Nisab (85 g gull / 595 g sølv) og har vært i eie i ett fullt måneår (Hawl).",
+      "en": "Zakat is an obligatory annual charity on surplus wealth that purifies wealth and uplifts those in need.\n• Conditions: full ownership, reaching the Nisab threshold (value of 85g gold or 595g silver), and passing of one lunar year (Hawl).\n• Rate: 2.5% on net cash, savings, gold/silver, and trade assets after deducting due immediate debts.\n• The 8 eligible categories (Quran 9:60): the poor, the needy, Zakat administrators, reconciliation of hearts, freeing captives, those in debt, in the cause of Allah, and stranded travelers.\n• Use our built-in NOK Zakat & Fitr Calculator directly on this website.\n\n• Zakatable assets: cash, bank savings, gold/silver, trade inventory, and investment shares.\n• Rate & conditions: 2.5% once net wealth reaches Nisab (85g pure gold or 595g silver) and remains above Nisab for one full lunar year (Hawl).",
+      "ur": "زکوٰۃ مال کی پاکیزگی اور معاشرے کی کفالت کے لیے ایک فرض مالی عبادت ہے۔\n• شرائط: صاحبِ نصاب ہونا (85 گرام سونا یا 595 گرام چاندی کی مالیت) اور ایک قمری سال گزرنا۔\n• شرح: نقدی، بینک بیلنس، سونے چاندی اور تجارتی مال پر 2.5 فیصد۔\n• مصارف (سورۃ التوبہ: 60): فقراء، مساکین، عاملین، تالیفِ قلب، غلام آزاد کرانا، مقروض، فی سبیل اللہ اور مسافر۔\n\n• زکوٰۃ کی شرح: نصاب (85 گرام سونا یا 595 گرام چاندی) پر ایک قمری سال گزرنے پر نقدی، سونے اور تجارتی مال کا 2.5 فیصد۔",
+      "so": "Zakadu waa waajib maaliyadeed oo sanadle ah oo nadiifiya hantida isla markaana caawiya masaakiinta.\n• Shuruudaha: gaarista Nisaabka (85g dahab ama 595g qalin) iyo in hal sano oo Hijri ah uu ka soo wareego.\n• Qaddarka: 2.5% lacagta iyo hantida ganacsiga.\n\n• Xaddiga Zakada: 2.5% marka maalku gaaro Nisaabka (85g dahab) uuna sanad hijri ah wareego.",
+      "tr": "Zekât, malı ve kalbi arındıran, toplumsal dayanışmayı güçlendiren farz bir mali ibadettir.\n• Şartları: Nisap miktarına (85 gr altın veya 595 gr gümüş değeri) ulaşmak ve üzerinden bir kamerî yıl geçmesi.\n• Oran: Nakit, altın/gümüş ve ticaret mallarında %2,5.\n• Zekât verilecek 8 sınıf Tevbe Suresi 60. ayette belirlenmiştir. Sitemizdeki NOK Zekât Hesaplayıcıyı kullanabilirsiniz.\n\n• Zekât oranı: Nisap miktarına (85 gr altın) ulaşan ve üzerinden bir kamerî yıl geçen nakit, altın, ticaret malı ve birikimlerin %2,5'idir.",
+      "ku": "Zekat îbadeteke darayî ya ferz e ku mal û dil paqij dike û alîkariya hejaran dike.\n• Şertên wê: Gihîştina Nîsabê (bihayê 85g zêr an 595g zîv) û derbasbûna saleke hicrî.\n• Rêje: Ji sedî 2.5 (2.5%) li ser pere, zêr û malê bazirganiyê. Hûn dikarin hesabkerê me yê NOK bikar bînin.\n\n• Rêjeya Zekatê: 2.5% e li ser malê ku digihîje Nîsabê (85 gr zêr) û saleke hîcrî li ser derbas dibe.",
+      "fa": "زکات حق مالی واجب برای فقرا و نیازمندان است که موجب پاکی و برکت مال می‌گردد؛ با رسیدن مال به حد نصاب (معادل ۸۵ گرام طلا) و گذشتن یک سال قمری، ۲.۵٪ آن پرداخت می‌شود.\n• مصارف هشت‌گانه (توبه: ۶۰): فقرا، مساکین، عاملین زکات، مؤلفةالقلوب، آزادسازی بردگان، بدهکاران نیازمند، در راه خدا، و در راه‌ماندگان.\n• برای محاسبه دقیق به کرون ناروی، می‌توانید از «ماشین‌حساب زکات و فطر» در همین سایت استفاده کنید.\n\n• نرخ زکات: ۲٫۵ درصد از نقدینگی، طلا، پس‌انداز و مال‌التجاره پس از رسیدن به نصاب (۸۵ گرم طلا) و گذشت یک سال قمری.",
+      "ps": "زکات د بېوزلو او اړمنو واجب مالي حق دی چې شتمني پاکوي او برکت پکې اچوي؛ کله چې مال نصاب (د ۸۵ ګرامه سرو زرو ارزښت) ته ورسېږي او یو قمري کال پرې تېر شي، ۲.۵٪ زکات پرې فرضېږي.\n• اته مصارف (سوره توبه ۶۰): فقیران، مسکینان، د زکات راټولوونکي، مؤلفةالقلوب، د غلامانو ازادول، پوروړي، د الله په لاره کې او مسافران.\n• په ناروې کرون کې د دقیق حساب لپاره زموږ د سایټ «د زکات او سرسایې محاسبه کوونکی» وکاروئ.\n\n• د زکات کچه: کله چې شتمني نصاب (۸۵ ګرامه سره زر) ته ورسېږي او یو قمري کال پرې تېر شي، ۲.۵٪ ورکول کېږي."
+    },
+    "quranRefs": "﴿إِنَّمَا الصَّدَقَاتُ لِلْفُقَرَاءِ وَالْمَسَاكِينِ وَالْعَامِلِينَ عَلَيْهَا وَالْمُؤَلَّفَةِ قُلُوبُهُمْ وَفِي الرِّقَابِ وَالْغَارِمِينَ وَفِي سَبِيلِ اللَّهِ وَابْنِ السَّبِيلِ﴾ (التوبة: 60)",
+    "hadithRefs": "«تُؤْخَذُ مِنْ أَغْنِيَائِهِمْ فَتُرَدُّ عَلَى فُقَرَائِهِمْ» (صحيح البخاري 1395، صحيح مسلم 19)",
+    "sources": "الفقه الميسّر • المجلس الأوروبي للإفتاء والبحوث (ECFR)"
   },
   {
     "id": "enc_isl_4",
@@ -431,16 +641,19 @@
       "ps": "څلورمه بنا: د رمضان میاشتې روژه (ارکان، ماتوونکي او عذرونه)"
     },
     "body": {
-      "ar": "صيام شهر رمضان فرض على كل مسلم بالغ عاقل قادر مقيم، وهو مدرسة للتقوى والصبر والشعور بالمحتاجين.\n• أركان الصيام: النية قبل الفجر في صوم الفرض، والإمساك عن المفطرات من طلوع الفجر الصادق حتى غروب الشمس.\n• أبرز المفطرات: الأكل والشرب عمداً (أما الناسي فيتم صومه ولا قضاء عليه)، والجماع، والقيء عمداً، والحجامة وما في معنى الأكل والشرب كالإبر المغذية.\n• الأعذار المبيحة للفطر: المرض الذي يشق معه الصوم، السفر، الحمل والرضاعة عند الخوف، وكبر السن أو المرض المزمن (يُطعم عن كل يوم مسكيناً/الفدية)، والحيض والنفاس (يجب القضاء).",
-      "nb": "Fasten i Ramadan er obligatorisk for voksne, friske muslimer og trener gudsfrykt, selvkontroll og empati.\n• Hovedregler: intensjon (Niyyah) før daggry (Fajr) og avholdenhet fra mat, drikke og samliv fra Fajr til solnedgang (Maghrib).\n• Glemsel: Den som spiser eller drikker av ren glemsel fortsetter fasten og trenger ikke å ta dagen igjen.\n• Gyldige fritak: sykdom, reise, graviditet/amming ved fare eller stor belastning, menstruasjon/barsel (tas igjen senere), samt kronisk sykdom/høy alder (betaler Fidyah – et måltid per dag).",
-      "en": "Fasting in Ramadan is obligatory on every able adult Muslim to nurture God-consciousness (Taqwa), patience, and compassion.\n• Pillars: making intention (Niyyah) before Fajr and abstaining from food, drink, and marital relations from Fajr until sunset (Maghrib).\n• Forgetfulness: eating or drinking purely out of forgetfulness does not break the fast.\n• Valid exemptions: illness, travel, pregnancy/nursing if harmful, menstruation/postnatal bleeding (made up later), and chronic illness or frailty (giving Fidyah — feeding a needy person per day).",
-      "ur": "رمضان کے روزے ہر عاقل، بالغ اور تندرست مسلمان پر فرض ہیں۔\n• ارکان: فجر سے پہلے نیت اور طلوعِ فجر سے غروبِ آفتاب تک کھانے پینے سے رکنا۔\n• بھول کر کھانے پینے سے روزہ نہیں ٹوٹتا۔\n• شرعی عذر: بیماری، سفر، حمل و رضاعت میں مشقت، حیض و نفاس (بعد میں قضا)، اور دائمی بیماری یا بڑھاپا (فدیہ)۔",
-      "so": "Soonka Ramadaan wuxuu ku waajibay Muslim kasta oo qaangaar ah oo caafimaad qaba.\n• Tiirarka: niyadda ka hor fajarka iyo ka fogaanshaha cuntada iyo cabitaanka ilaa qorrax dhaca.\n• Qofkii hilmaam ku cuna soonkiisu waa sax.\n• Cudur-daarrada: xanuun, safar, uur/nuujin dhib leh iyo da' weyni (Fidyo).",
-      "tr": "Ramazan orucu akıllı, ergen ve gücü yeten her Müslümana farzdır.\n• Esasları: Fecirden önce niyet etmek ve imsaktan akşam ezanına kadar yeme, içme ve cinsel ilişkiden uzak durmak.\n• Unutarak yemek-içmek orucu bozmaz.\n• Mazeretler: Hastalık, yolculuk, hamilelik/emzirme, hayız/nifas (sonradan kaza edilir) ve iyileşme umudu olmayan yaşlılık/kronik hastalık (fidye verilir).",
-      "ku": "Rojiya Remezanê li ser her misilmanê balix û saxlem ferz e.\n• Bingehên wê: Niyet berî sibê û xwegirtina ji xwarin û vexwarinê ji fecrê heta mexribê.\n• Xwarina bi jibîrkirinê rojiyê naşikîne.\n• Sedemên rewa: Nexweşî, rêwîtî, ducanî/şîrdan (qezakirina paşê) û pîrbûn (fidye).",
-      "fa": "روزه رمضان خودداری از خوردن، نوشیدن و سائر مفطرات از طلوع فجر صادق تا غروب آفتاب به نیت تقرب به الله متعال است.\n• اعذار مجاز برای افطار: بیمار، مسافر، زن حامله و شیرده در صورت ضرر (با قضا)، و کهنسال یا بیمار لاعلاج (با پرداخت فدیه).\n• در پایان ماه رمضان، پرداخت زکات فطر پیش از نماز عید بر هر فرد مسلمان واجب است.",
-      "ps": "د رمضان روژه د الله تعالی د رضا لپاره له سحر صادق څخه تر لمر لوېدو پورې له خوراک، څښاک او نورو روژه ماتوونکو شیانو څخه ځان ساتل دي.\n• شرعي عذرونه: ناروغ، مسافر، حامله او شیدې ورکوونکې مور که زیان وي (قضا راوړي)، او ډېر بوډا یا دایمي ناروغ (فدیه ورکوي).\n• د روژې په پای کې د اختر له لمانځه مخکې د صدقة الفطر (سرسایې) ورکول پر هر مسلمان واجب دي."
-    }
+      "ar": "صيام شهر رمضان فرض على كل مسلم بالغ عاقل قادر مقيم، وهو مدرسة للتقوى والصبر والشعور بالمحتاجين.\n• أركان الصيام: النية قبل الفجر في صوم الفرض، والإمساك عن المفطرات من طلوع الفجر الصادق حتى غروب الشمس.\n• أبرز المفطرات: الأكل والشرب عمداً (أما الناسي فيتم صومه ولا قضاء عليه)، والجماع، والقيء عمداً، والحجامة وما في معنى الأكل والشرب كالإبر المغذية.\n• الأعذار المبيحة للفطر: المرض الذي يشق معه الصوم، السفر، الحمل والرضاعة عند الخوف، وكبر السن أو المرض المزمن (يُطعم عن كل يوم مسكيناً/الفدية)، والحيض والنفاس (يجب القضاء).\n\n• أركان الصوم: النية المبيّتة من الليل لصوم الفرض، والإمساك عن المفطرات من طلوع الفجر الصادق إلى غروب الشمس.\n• الأعذار المبيحة للفطر: المرض، السفر، الحمل والرضاع عند المشقة (مع القضاء)، والعجز الدائم لكبر سن أو مرض مزمن (إطعام مسكين عن كل يوم).",
+      "nb": "Fasten i Ramadan er obligatorisk for voksne, friske muslimer og trener gudsfrykt, selvkontroll og empati.\n• Hovedregler: intensjon (Niyyah) før daggry (Fajr) og avholdenhet fra mat, drikke og samliv fra Fajr til solnedgang (Maghrib).\n• Glemsel: Den som spiser eller drikker av ren glemsel fortsetter fasten og trenger ikke å ta dagen igjen.\n• Gyldige fritak: sykdom, reise, graviditet/amming ved fare eller stor belastning, menstruasjon/barsel (tas igjen senere), samt kronisk sykdom/høy alder (betaler Fidyah – et måltid per dag).\n\n• Fastens søyler: intensjon før Fajr og avholdenhet fra mat, drikke og samleie fra daggry til solnedgang.\n• Gyldig fritak: sykdom, reise, graviditet/amming (tas igjen senere), samt kronisk sykdom/høy alder (Fidyah: mat til én trengende per dag).",
+      "en": "Fasting in Ramadan is obligatory on every able adult Muslim to nurture God-consciousness (Taqwa), patience, and compassion.\n• Pillars: making intention (Niyyah) before Fajr and abstaining from food, drink, and marital relations from Fajr until sunset (Maghrib).\n• Forgetfulness: eating or drinking purely out of forgetfulness does not break the fast.\n• Valid exemptions: illness, travel, pregnancy/nursing if harmful, menstruation/postnatal bleeding (made up later), and chronic illness or frailty (giving Fidyah — feeding a needy person per day).\n\n• Pillars of fasting: intention before Fajr and abstaining from food, drink, and marital relations from true dawn until sunset.\n• Valid exemptions: illness, travel, pregnancy/nursing (made up later), and chronic inability/old age (Fidyah: feeding one needy person per day).",
+      "ur": "رمضان کے روزے ہر عاقل، بالغ اور تندرست مسلمان پر فرض ہیں۔\n• ارکان: فجر سے پہلے نیت اور طلوعِ فجر سے غروبِ آفتاب تک کھانے پینے سے رکنا۔\n• بھول کر کھانے پینے سے روزہ نہیں ٹوٹتا۔\n• شرعی عذر: بیماری، سفر، حمل و رضاعت میں مشقت، حیض و نفاس (بعد میں قضا)، اور دائمی بیماری یا بڑھاپا (فدیہ)۔\n\n• روزے کے ارکان: نیت اور صبح صادق سے غروبِ آفتاب تک کھانے پینے سے رکے رہنا۔ بیماری و سفر میں قضا، اور دائمی عذر میں فدیہ مشروع ہے۔",
+      "so": "Soonka Ramadaan wuxuu ku waajibay Muslim kasta oo qaangaar ah oo caafimaad qaba.\n• Tiirarka: niyadda ka hor fajarka iyo ka fogaanshaha cuntada iyo cabitaanka ilaa qorrax dhaca.\n• Qofkii hilmaam ku cuna soonkiisu waa sax.\n• Cudur-daarrada: xanuun, safar, uur/nuujin dhib leh iyo da' weyni (Fidyo).\n\n• Tiirarka soonka: niyadda habeenkii iyo ka-joogsiga cuntada iyo cabitaanka laga bilaabo Fajr ilaa Maqrib. Bukaan iyo musaafir way afuri karaan oo qalleynayaan.",
+      "tr": "Ramazan orucu akıllı, ergen ve gücü yeten her Müslümana farzdır.\n• Esasları: Fecirden önce niyet etmek ve imsaktan akşam ezanına kadar yeme, içme ve cinsel ilişkiden uzak durmak.\n• Unutarak yemek-içmek orucu bozmaz.\n• Mazeretler: Hastalık, yolculuk, hamilelik/emzirme, hayız/nifas (sonradan kaza edilir) ve iyileşme umudu olmayan yaşlılık/kronik hastalık (fidye verilir).\n\n• Orucun rükünleri: niyet ve imsaktan iftara kadar yeme-içmeden uzak durmaktır. Hastalık ve yolculuk hâlinde kaza, kalıcı özürde fidye verilir.",
+      "ku": "Rojiya Remezanê li ser her misilmanê balix û saxlem ferz e.\n• Bingehên wê: Niyet berî sibê û xwegirtina ji xwarin û vexwarinê ji fecrê heta mexribê.\n• Xwarina bi jibîrkirinê rojiyê naşikîne.\n• Sedemên rewa: Nexweşî, rêwîtî, ducanî/şîrdan (qezakirina paşê) û pîrbûn (fidye).\n\n• Rukunên rojiyê: niyet û xwegirtina ji xwarin û vexwarinê ji Fecrê heta Mexrîbê. Nexweş û rêwî dikarin paşê qeza bikin.",
+      "fa": "روزه رمضان خودداری از خوردن، نوشیدن و سائر مفطرات از طلوع فجر صادق تا غروب آفتاب به نیت تقرب به الله متعال است.\n• اعذار مجاز برای افطار: بیمار، مسافر، زن حامله و شیرده در صورت ضرر (با قضا)، و کهنسال یا بیمار لاعلاج (با پرداخت فدیه).\n• در پایان ماه رمضان، پرداخت زکات فطر پیش از نماز عید بر هر فرد مسلمان واجب است.\n\n• ارکان روزه: نیت و خودداری از مفطرات از اذان صبح تا غروب آفتاب. بیمار و مسافر پس از عذر قضا می‌کنند و سالخورده ناتوان فدیه می‌دهد.",
+      "ps": "د رمضان روژه د الله تعالی د رضا لپاره له سحر صادق څخه تر لمر لوېدو پورې له خوراک، څښاک او نورو روژه ماتوونکو شیانو څخه ځان ساتل دي.\n• شرعي عذرونه: ناروغ، مسافر، حامله او شیدې ورکوونکې مور که زیان وي (قضا راوړي)، او ډېر بوډا یا دایمي ناروغ (فدیه ورکوي).\n• د روژې په پای کې د اختر له لمانځه مخکې د صدقة الفطر (سرسایې) ورکول پر هر مسلمان واجب دي.\n\n• د روژې ارکان: نیت او له سهار تر ماښامه له خوړو او څښاک ډډه کول. ناروغ او مسافر قضا راوړي او دایمي عاجز فدیه ورکوي."
+    },
+    "quranRefs": "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ﴾ (البقرة: 183–185)",
+    "hadithRefs": "«مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ» (صحيح البخاري 38، صحيح مسلم 760)",
+    "sources": "الفقه الميسّر • الموسوعة الفقهية (الدرر السنية)"
   },
   {
     "id": "enc_isl_5",
@@ -458,16 +671,19 @@
       "ps": "پنځمه بنا: د توان لرونکي لپاره د بیت الله شریف حج"
     },
     "body": {
-      "ar": "الحج واجب في العمر مرة واحدة على المسلم البالغ العاقل القادر بدنياً ومالياً مع أمن الطريق.\n• أركان الحج الأربعة: الإحرام، والوقوف بعرفة (أعظم أركانه)، وطواف الإفاضة، والسعي بين الصفا والمروة.\n• واجبات الحج: الإحرام من الميقات، الوقوف بعرفة إلى الغروب، المبيت بمزدلفة، المبيت بمنى ليالي التشريق، رمي الجمرات، الحلق أو التقصير، وطواف الوداع.\n• أما العمرة فهي سنة مؤكدة (أو واجبة عند بعض الفقهاء) وأركانها: الإحرام، والطواف، والسعي، مع الحلق أو التقصير.",
-      "nb": "Hajj er obligatorisk én gang i livet for den muslimen som har fysisk, økonomisk og praktisk mulighet.\n• De 4 hovedsøylene (Arkan): Ihram (innvielse/intensjon), oppholdet på Arafat-sletten (9. Dhul-Hijjah), Tawaf al-Ifadah rundt Kaba og Sa'i mellom Safa og Marwa.\n• Plikthandlinger (Wajibat): Ihram ved Miqat, overnatting i Muzdalifah og Mina, steinkasting ved Jamarat, klipping/barbering av hår og avskjedstawaf.",
-      "en": "Hajj is obligatory once in a lifetime for every adult Muslim who is physically and financially able.\n• The 4 Pillars: Ihram (sacred state/intention), standing at Arafah (9th Dhul-Hijjah), Tawaf al-Ifadah around the Ka'bah, and Sa'i between Safa and Marwa.\n• Obligatory Acts: entering Ihram at the Miqat, staying at Muzdalifah and Mina, stoning the Jamarat, shaving/trimming hair, and Farewell Tawaf.",
-      "ur": "حج زندگی میں ایک بار ہر صاحبِ استطاعت عاقل و بالغ مسلمان پر فرض ہے۔\n• ارکانِ حج: احرام، وقوفِ عرفہ (سب سے بڑا رکن)، طوافِ افاضہ اور صفا و مروہ کی سعی۔\n• واجبات: میقات سے احرام، مزدلفہ و منیٰ میں قیام، رمی جمرات، حلق یا قصر اور طوافِ وداع۔",
-      "so": "Xajku waa waajib hal mar nolosha qofkii awood dhaqaale iyo caafimaad u leh.\n• 4-ta Tiir: Ixraamka, istaagga Carafo, Dawaafka Ifaadada iyo Sacyiga Safa iyo Marwa.",
-      "tr": "Hac, gücü yeten her Müslümana ömründe bir kez farzdır.\n• Farzları: İhram, Arafat vakfesi ve ziyaret tavafı (Şafiî'ye göre Safa-Merve sa'yi dâhil).\n• Vacipleri: Mîkattan ihrama girmek, Müzdelife ve Mina'da kalmak, şeytan taşlamak, tıraş olmak ve veda tavafı.",
-      "ku": "Hec di jiyanê de carekê li ser her misilmanê ku şiyana wî ya laşî û darayî heye ferz e.\n• 4 Stûnên Hecê: Îhram, rawestana li Erefeyê, tewafa îfadeyê û seya di navbera Sefa û Merweyê de.",
-      "fa": "حج زیارت بیت‌الله الحرام در مکه مکرمه در ماه ذی‌الحجه برای ادای مناسک (احرام، وقوف در عرفات، طواف افاضه و سعی صفا و مروه) است و در طول عمر یک بار بر مسلمان مستطیع از نظر مالی و جسمی واجب است.\n• حج مبرور موجب آمرزش گناهان و تجدید پیوند برادری میان مسلمانان سراسر جهان می‌شود.",
-      "ps": "حج د ذوالحجې په میاشت کې د مناسکو (احرام، په عرفات کې درېدل، طواف افاضه او د صفا او مروه ترمنځ سعی) د ادا کولو لپاره د مکې مکرمې زیارت دی، چې په عمر کې یو ځل پر مالي او بدني توان لرونکي مسلمان فرض دی.\n• قبول شوی حج د ګناهونو د بښنې او د نړۍ د مسلمانانو د یووالي لامل ګرځي."
-    }
+      "ar": "الحج واجب في العمر مرة واحدة على المسلم البالغ العاقل القادر بدنياً ومالياً مع أمن الطريق.\n• أركان الحج الأربعة: الإحرام، والوقوف بعرفة (أعظم أركانه)، وطواف الإفاضة، والسعي بين الصفا والمروة.\n• واجبات الحج: الإحرام من الميقات، الوقوف بعرفة إلى الغروب، المبيت بمزدلفة، المبيت بمنى ليالي التشريق، رمي الجمرات، الحلق أو التقصير، وطواف الوداع.\n• أما العمرة فهي سنة مؤكدة (أو واجبة عند بعض الفقهاء) وأركانها: الإحرام، والطواف، والسعي، مع الحلق أو التقصير.\n\n• أركان الحج الأربعة: الإحرام (النية)، الوقوف بعرفة، طواف الإفاضة، والسعي بين الصفا والمروة.\n• الفرق بين الحج والعمرة: العمرة تُؤدى طوال العام وأركانها (الإحرام والطواف والسعي)، أما الحج فله أيام معلومات في ذي الحجة ويتضمن عرفة ومزدلفة ومنى ورمي الجمرات.",
+      "nb": "Hajj er obligatorisk én gang i livet for den muslimen som har fysisk, økonomisk og praktisk mulighet.\n• De 4 hovedsøylene (Arkan): Ihram (innvielse/intensjon), oppholdet på Arafat-sletten (9. Dhul-Hijjah), Tawaf al-Ifadah rundt Kaba og Sa'i mellom Safa og Marwa.\n• Plikthandlinger (Wajibat): Ihram ved Miqat, overnatting i Muzdalifah og Mina, steinkasting ved Jamarat, klipping/barbering av hår og avskjedstawaf.\n\n• De fire søylene i Hajj: Ihram (intensjon), stående ved Arafah, Tawaf al-Ifadah og Sa'i mellom Safa og Marwah.\n• Forskjell på Hajj og Umrah: Umrah kan utføres hele året, mens Hajj finner sted på faste dager i Dhul-Hijjah.",
+      "en": "Hajj is obligatory once in a lifetime for every adult Muslim who is physically and financially able.\n• The 4 Pillars: Ihram (sacred state/intention), standing at Arafah (9th Dhul-Hijjah), Tawaf al-Ifadah around the Ka'bah, and Sa'i between Safa and Marwa.\n• Obligatory Acts: entering Ihram at the Miqat, staying at Muzdalifah and Mina, stoning the Jamarat, shaving/trimming hair, and Farewell Tawaf.\n\n• Four pillars of Hajj: Ihram (intention), standing at Arafah, Tawaf al-Ifadah, and Sa'i between Safa and Marwah.\n• Hajj vs. Umrah: Umrah may be performed year-round (Ihram, Tawaf, Sa'i), whereas Hajj has specific days in Dhul-Hijjah including Arafah, Muzdalifah, and Mina.",
+      "ur": "حج زندگی میں ایک بار ہر صاحبِ استطاعت عاقل و بالغ مسلمان پر فرض ہے۔\n• ارکانِ حج: احرام، وقوفِ عرفہ (سب سے بڑا رکن)، طوافِ افاضہ اور صفا و مروہ کی سعی۔\n• واجبات: میقات سے احرام، مزدلفہ و منیٰ میں قیام، رمی جمرات، حلق یا قصر اور طوافِ وداع۔\n\n• حج کے چار ارکان: احرام، وقوفِ عرفہ، طوافِ افاضہ اور صفا و مروہ کی سعی۔ عمرہ سال بھر ہو سکتا ہے جبکہ حج ذوالحجہ کے مقررہ دنوں میں ہے۔",
+      "so": "Xajku waa waajib hal mar nolosha qofkii awood dhaqaale iyo caafimaad u leh.\n• 4-ta Tiir: Ixraamka, istaagga Carafo, Dawaafka Ifaadada iyo Sacyiga Safa iyo Marwa.\n\n• Afarta tiir ee Xajka: Ixraamka, istaagga Carafa, Dawaafka Ifaada iyo Sacyiga Safa iyo Marwa.",
+      "tr": "Hac, gücü yeten her Müslümana ömründe bir kez farzdır.\n• Farzları: İhram, Arafat vakfesi ve ziyaret tavafı (Şafiî'ye göre Safa-Merve sa'yi dâhil).\n• Vacipleri: Mîkattan ihrama girmek, Müzdelife ve Mina'da kalmak, şeytan taşlamak, tıraş olmak ve veda tavafı.\n\n• Haccın rükünleri: ihram, Arafat vakfesi ve ziyaret tavafıdır (sa'y ile birlikte). Umre yıl boyu yapılabilirken Hac Zilhicce ayının belirli günlerindedir.",
+      "ku": "Hec di jiyanê de carekê li ser her misilmanê ku şiyana wî ya laşî û darayî heye ferz e.\n• 4 Stûnên Hecê: Îhram, rawestana li Erefeyê, tewafa îfadeyê û seya di navbera Sefa û Merweyê de.\n\n• Çar rukunên Hecê: Îhram, rawestana li Erefatê, Tewafa Îfade û Se'ya navbera Sefa û Merweyê.",
+      "fa": "حج زیارت بیت‌الله الحرام در مکه مکرمه در ماه ذی‌الحجه برای ادای مناسک (احرام، وقوف در عرفات، طواف افاضه و سعی صفا و مروه) است و در طول عمر یک بار بر مسلمان مستطیع از نظر مالی و جسمی واجب است.\n• حج مبرور موجب آمرزش گناهان و تجدید پیوند برادری میان مسلمانان سراسر جهان می‌شود.\n\n• ارکان چهارگانه حج: احرام، وقوف در عرفات، طواف افاضه و سعی میان صفا و مروه. عمره در تمام سال انجام می‌شود اما حج در ایام مشخص ذی‌الحجه است.",
+      "ps": "حج د ذوالحجې په میاشت کې د مناسکو (احرام، په عرفات کې درېدل، طواف افاضه او د صفا او مروه ترمنځ سعی) د ادا کولو لپاره د مکې مکرمې زیارت دی، چې په عمر کې یو ځل پر مالي او بدني توان لرونکي مسلمان فرض دی.\n• قبول شوی حج د ګناهونو د بښنې او د نړۍ د مسلمانانو د یووالي لامل ګرځي.\n\n• د حج څلور ارکان: احرام، په عرفات کې درېدل، طواف افاضه او د صفا او مروه ترمنځ سعی. عمره ټول کال کېږي خو حج د ذوالحجې په ټاکلو ورځو کې دی."
+    },
+    "quranRefs": "﴿وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلًا﴾ (آل عمران: 97)",
+    "hadithRefs": "«الْعُمْرَةُ إِلَى الْعُمْرَةِ كَفَّارَةٌ لِمَا بَيْنَهُمَا، وَالْحَجُّ الْمَبْرُورُ لَيْسَ لَهُ جَزَاءٌ إِلَّا الْجَنَّةُ» (صحيح البخاري 1773، صحيح مسلم 1349)",
+    "sources": "الفقه الميسّر • مناسك الحج والعمرة"
   },
   {
     "id": "enc_imn_1",
@@ -494,7 +710,10 @@
       "ku": "Baweriya bi Xwedê bingeha îmanê ye: hebûna Wî, Tewhîda Rubûbiyetê (Afirînerê tenê), Tewhîda Ulûhiyetê (tenê ji Wî re îbadet) û nav û sifetên Wî yên pîroz (Esmaul Husna).",
       "fa": "ایمان به وجود الله متعال، یگانگی او در ربوبیت (آفرینش، روزی‌دادن و تدبیر جهان)، الوهیت (سزاوار بودن تنها برای عبادت) و اسماء و صفات نیکوی او بدون تشبیه یا تعطیل.\n• توحید خالص مایه آرامش دل، رهایی از خرافات و توکل راستین بر پروردگار است.",
       "ps": "د الله تعالی پر شتون، په ربوبیت کې پر یوازیتوب (پیدایښت، رزق او تدبیر)، په الوهیت کې پر یوازیتوب (یوازې د عبادت وړتیا) او پر هغه غوره نومونو او صفاتو بې له تشبیه ایمان لرل.\n• خالص توحید زړه ته سکون، له خرافاتو خلاصون او پر رب رښتینی توکل ورکوي."
-    }
+    },
+    "quranRefs": "﴿قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ﴾ (الإخلاص: 1–4) • ﴿لَيْسَ كَمِثْلِهِ شَيْءٌ وَهُوَ السَّمِيعُ الْبَصِيرُ﴾ (الشورى: 11)",
+    "hadithRefs": "«أَنْ تُؤْمِنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الآخِرِ، وَتُؤْمِنَ بِالْقَدَرِ خَيْرِهِ وَشَرِّهِ» (صحيح مسلم 8)",
+    "sources": "الموسوعة العقدية – الدرر السنية (dorar.net) • التفسير الميسّر"
   },
   {
     "id": "enc_imn_2",
@@ -521,7 +740,10 @@
       "ku": "Milyaket ji ronahiyê hatine afirandin û her tim fermanên Xwedê pêk tînin. Yên sereke: Cibraîl (wehî), Mîkaîl, Îsrafîl, Milyaketê Mirinê û Kiramen Katibîn in.",
       "fa": "ایمان به این‌که فرشتگان مخلوقاتی از نور هستند که هرگز نافرمانی خدا نمی‌کنند و مأموریت‌های گوناگون دارند؛ مانند جبرئیل (امین وحی)، میکائیل (باران و رزق)، اسرافیل (دمیدن در صور) و کرام الکاتبین (ثبت‌کنندگان اعمال انسان).",
       "ps": "پر دې ایمان لرل چې ملائکې له نور څخه پیدا شوې دي، هیڅکله د الله نافرماني نه کوي او ځانګړې دندې لري؛ لکه جبرائیل (د وحې امین)، میکائیل (د باران او روزۍ)، اسرافیل (د صور پوکول) او کرام الکاتبین (د انسان د اعمالو لیکونکي)."
-    }
+    },
+    "quranRefs": "﴿آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ﴾ (البقرة: 285)",
+    "hadithRefs": "«خُلِقَتِ الْمَلَائِكَةُ مِنْ نُورٍ» (صحيح مسلم 2996)",
+    "sources": "الموسوعة العقدية – الدرر السنية • صحيح مسلم 2996"
   },
   {
     "id": "enc_imn_3",
@@ -548,7 +770,10 @@
       "ku": "Em baweriyê bi hemû pirtûkên ku Xwedê şandine tînin: Tewrat, Zebûr, Încîl û Qur'ana Pîroz ku pirtûka dawî û parastî ye.",
       "fa": "ایمان به همه کتاب‌هایی که خداوند بر پیامبرانش نازل کرده است؛ مانند تورات بر موسی، زبور بر داود، انجیل بر عیسی (علیهم السلام) و قرآن کریم بر حضرت محمد (ص) که آخرین، کامل‌ترین و محفوظ‌ترین کتاب الهی تا روز قیامت است.",
       "ps": "پر ټولو هغو کتابونو ایمان لرل چې الله پر خپلو پیغمبرانو نازل کړي دي؛ لکه پر موسی (ع) تورات، پر داود (ع) زبور، پر عیسی (ع) انجیل او پر حضرت محمد (ص) قرآن کریم چې تر قیامته وروستی، بشپړ او خوندي الهي کتاب دی."
-    }
+    },
+    "quranRefs": "﴿وَأَنزَلْنَا إِلَيْكَ الْكِتَابَ بِالْحَقِّ مُصَدِّقًا لِّمَا بَيْنَ يَدَيْهِ مِنَ الْكِتَابِ وَمُهَيْمِنًا عَلَيْهِ﴾ (المائدة: 48) • ﴿إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ﴾ (الحجر: 9)",
+    "hadithRefs": "«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ» (صحيح البخاري 5027)",
+    "sources": "التفسير الميسّر • الموسوعة العقدية (الدرر السنية)"
   },
   {
     "id": "enc_imn_4",
@@ -575,7 +800,10 @@
       "ku": "Em baweriyê bi hemû pêxemberan tînin ji Adem, Nûh, Îbrahîm, Mûsa, Îsa heta pêxemberê dawî Muhemmed (s.x.l) bêyî cudahî.",
       "fa": "ایمان به تمام انبیاء و رسولان الهی از حضرت آدم تا خاتم‌الانبیاء حضرت محمد (ص) بدون فرق گذاشتن میان آنان در اصل رسالت؛ همه آنان بشریت را به یکتاپرستی، عدالت و اخلاق نیکو دعوت کردند.",
       "ps": "له حضرت آدم (ع) څخه تر وروستي نبي حضرت محمد (ص) پورې پر ټولو انبیاوو او رسولانو بې له توپیره ایمان لرل؛ هغوی ټولو بشریت د الله یوازیتوب، عدالت او غوره اخلاقو ته رابللی دی."
-    }
+    },
+    "quranRefs": "﴿وَلَقَدْ بَعَثْنَا فِي كُلِّ أُمَّةٍ رَّسُولًا أَنِ اعْبُدُوا اللَّهَ وَاجْتَنِبُوا الطَّاغُوتَ﴾ (النحل: 36) • ﴿لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ﴾ (البقرة: 285)",
+    "hadithRefs": "«الأَنْبِيَاءُ إِخْوَةٌ لِعَلَّاتٍ، أُمَّهَاتُهُمْ شَتَّى وَدِينُهُمْ وَاحِدٌ» (صحيح البخاري 3443، صحيح مسلم 2365)",
+    "sources": "القرآن الكريم • صحيح البخاري 3443 • الدرر السنية"
   },
   {
     "id": "enc_imn_5",
@@ -602,7 +830,10 @@
       "ku": "Baweriya bi Roja Dawî tê wateya baweriya bi jiyana piştî mirinê, vejîn, hesabê dadperwer, Bihuşt û Dojehê.",
       "fa": "ایمان به زندگی پس از مرگ، برانگیخته شدن انسان‌ها در روز قیامت، میزان اعمال، حسابرسی عادلانه الهی، و پاداش بهشت برای مؤمنان نیکوکار و کیفر دوزخ برای ستمکاران و منکران حق.",
       "ps": "له مرګ وروسته پر ژوند، د قیامت په ورځ بیا راپورته کېدو، د اعمالو پر تله، د الله پر عادلانه حساب، او د نېکانو لپاره پر جنت او د ظالمانو او منکرینو لپاره پر دوزخ ایمان لرل."
-    }
+    },
+    "quranRefs": "﴿وَاتَّقُوا يَوْمًا تُرْجَعُونَ فِيهِ إِلَى اللَّهِ ۖ ثُمَّ تُوَفَّىٰ كُلُّ نَفْسٍ مَّا كَسَبَتْ وَهُمْ لَا يُظْلَمُونَ﴾ (البقرة: 281)",
+    "hadithRefs": "«مَنْ أَحَبَّ لِقَاءَ اللَّهِ أَحَبَّ اللَّهُ لِقَاءَهُ» (صحيح البخاري 6507، صحيح مسلم 2683)",
+    "sources": "الموسوعة العقدية – الدرر السنية • التفسير الميسّر"
   },
   {
     "id": "enc_imn_6",
@@ -629,7 +860,10 @@
       "ku": "Baweriya bi Qederê çar pileyan digire nav xwe: Zanîna Xwedê, nivîsandin, xwestek û afirandin. Ev nayê wateya xemsariyê, lê xebat û tewekkula bi Xwedê ye.",
       "fa": "ایمان به علم ازلی خداوند، ثبت مقدرات در لوح محفوظ، مشیت الهی و آفرینش همه چیز به اراده او؛ در عین حال اسلام مسلمان را به تلاش، کار، مشورت و به‌کارگیری اسباب مشروع همراه با توکل بر الله فرا می‌خواند.",
       "ps": "د الله تعالی پر ازلي علم، په لوح محفوظ کې پر لیکل شوي تقدیر، د الله پر مشیت او خالقیت ایمان لرل؛ په ورته وخت کې اسلام مسلمان ته د هڅې، کار، مشورې او مشروع اسبابو د کارولو او پر الله د توکل امر کوي."
-    }
+    },
+    "quranRefs": "﴿إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ﴾ (القمر: 49) • ﴿قُل لَّن يُصِيبَنَا إِلَّا مَا كَتَبَ اللَّهُ لَنَا هُوَ مَوْلَانَا﴾ (التوبة: 51)",
+    "hadithRefs": "«احْرِصْ عَلَى مَا يَنْفَعُكَ، وَاسْتَعِنْ بِاللَّهِ وَلَا تَعْجَزْ» (صحيح مسلم 2664)",
+    "sources": "صحيح مسلم 2664 • الموسوعة العقدية (الدرر السنية)"
   },
   {
     "id": "enc_wor_1",
@@ -656,7 +890,10 @@
       "ku": "• Ferzên destnimêjê: Şûştina rû, destan heta enîşkan, meshkirina serî û şûştina lingan heta gûzekan.\n• Tiştên ku dişikînin: Çûna destavê an ba derketin, xewa kûr û bêhişketin.",
       "fa": "فرایض وضو چهار مورد است: شستن کامل صورت، شستن دست‌ها تا آرنج‌ها، مسح سر، و شستن پاها تا بجلک‌ها.\n• سنت‌ها: بسم‌الله، مسواک، شستن سه باره، مضمضه و استنشاق، و دعای پس از وضو.\n• شکننده‌ها: خارج شدن هر چیز از سبیلین، خواب عمیق، بیهوشی، و خروج نجاست (بر اساس مذهب فقهی).",
       "ps": "د اودس څلور فرضونه دي: د ټول مخ مینځل، تر څنګلو پورې د لاسونو مینځل، د سر مسحه کول، او تر بجلکو پورې د پښو مینځل.\n• سنتونه: بسم الله ویل، مسواک وهل، درې ځله مینځل، خوله او پوزه مینځل او تر اودس وروسته دعا.\n• ماتوونکي: له شرمګاوو څخه د هر شي وتل، ژور خوب، بې هوشي او داسې نور."
-    }
+    },
+    "quranRefs": "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ وَامْسَحُوا بِرُءُوسِكُمْ وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ﴾ (المائدة: 6)",
+    "hadithRefs": "«لَا تُقْبَلُ صَلَاةُ مَنْ أَحْدَثَ حَتَّى يَتَوَضَّأَ» (صحيح البخاري 135) • «إِذَا تَوَضَّأَ الْعَبْدُ الْمُسْلِمُ... خَرَجَتْ خَطَايَاهُ مَعَ آخِرِ قَطْرِ الْمَاءِ» (صحيح مسلم 244)",
+    "sources": "الفقه الميسّر • دليل الوضوء التفاعلي في الموسوعة"
   },
   {
     "id": "enc_wor_2",
@@ -683,7 +920,10 @@
       "ku": "• Xusl piştî cenabet, heyz an nifasê ferz e û roja Înê sunnet e: şûştina dev, poz û hemû laşî.\n• Teyemmum dema av nebe an ji ber nexweşiyê ziyan hebe bi axa paqij tê kirin.",
       "fa": "غسل پس از جنابت، پایان حیض و نفاس واجب است؛ حداقل آن نیت و رساندن آب به تمام بدن (از جمله شستن دهان و بینی) است.\n• تیمم هنگام نبود آب یا ناتوانی و ضرر در استفاده از آب (مانند بیماری شدید یا سرمای خطرناک) با زدن کف دست‌ها بر خاک یا سنگ پاک و مسح صورت و دست‌ها جایز و مایه تیسیر است.",
       "ps": "غسل له جنابت، حیض او نفاس څخه وروسته فرض دی؛ فرضونه یې نیت، د خولې او پوزې مینځل او ټول بدن ته اوبه رسول دي.\n• تیمم د اوبو د نشتوالي یا د اوبو د کارولو له امله د زیان (لکه سخته ناروغي یا شدیده یخني) پر مهال پر پاکه خاوره یا تیږه د لاسونو وهلو او پر مخ او لاسونو د مسح کولو له لارې روا دی."
-    }
+    },
+    "quranRefs": "﴿وَإِن كُنتُمْ جُنُبًا فَاطَّهَّرُوا ۚ وَإِن كُنتُم مَّرْضَىٰ أَوْ عَلَىٰ سَفَرٍ... فَتَيَمَّمُوا صَعِيدًا طَيِّبًا﴾ (المائدة: 6)",
+    "hadithRefs": "صفة غسل النبي ﷺ في حديث عائشة وميمونة رضي الله عنهما (صحيح البخاري 248، 259؛ صحيح مسلم 316)",
+    "sources": "الفقه الميسّر في ضوء الكتاب والسنة (مجمع الملك فهد)"
   },
   {
     "id": "enc_wor_3",
@@ -710,7 +950,10 @@
       "ku": "• Rêwî (~80 km) nimêjên 4 rekat dike 2 rekat (qesr) û di dema pêwîst de dikare nimêjan bi hev re bike.\n• Nexweş li gorî hêza xwe (rawestî, rûniştî an bi îşaretê) nimêja xwe dike.",
       "fa": "در سفر شرعی (حدود ۸۰ کیلومتر یا بیشتر) نمازهای چهاررکعتی (ظهر، عصر و عشاء) دو رکعتی خوانده می‌شود (قصر)، و در صورت نیاز جمع بین ظهر و عصر و بین مغرب و عشاء جایز است.\n• بیمار هرگونه که توان دارد (ایستاده، نشسته، یا به پهلو و با اشاره) نماز می‌خواند؛ زیرا «خداوند بر هیچ‌کس بیش از توانش تکلیف نمی‌کند».",
       "ps": "په شرعي سفر کې (شاوخوا ۸۰ کیلومتره یا ډېر) څلور رکعتیز فرض لمونځونه (ماسپښین، مازدیګر او ماخستن) دوه رکعته ادا کېږي (قصر)، او د اړتیا پر مهال د لمونځونو یوځای کول هم روا دي.\n• ناروغ څنګه چې توان لري (ولار، ناست، یا پر اړخ او په اشاره) لمونځ ادا کوي؛ ځکه الله پر هیڅ چا له وسه پورته تکلیف نه ږدي."
-    }
+    },
+    "quranRefs": "﴿وَإِذَا ضَرَبْتُمْ فِي الْأَرْضِ فَلَيْسَ عَلَيْكُمْ جُنَاحٌ أَن تَقْصُرُوا مِنَ الصَّلَاةِ﴾ (النساء: 101) • ﴿يُرِيدُ اللَّهُ بِكُمُ الْيُسْرَ وَلَا يُرِيدُ بِكُمُ الْعُسْرَ﴾ (البقرة: 185)",
+    "hadithRefs": "«صَلِّ قَائِمًا، فَإِنْ لَمْ تَسْتَطِعْ فَقَاعِدًا، فَإِنْ لَمْ تَسْتَطِعْ فَعَلَى جَنْبٍ» (صحيح البخاري 1117)",
+    "sources": "صحيح البخاري 1117 • الفقه الميسّر"
   },
   {
     "id": "enc_wor_4",
@@ -737,6 +980,129 @@
       "ku": "• Zikirên sibê û êvarê û tesbîha piştî nimêjê aramiyê didin dilî.\n• Sedeqeya carîye (piştgiriya mizgeft û dibistana Quranê) xêra wê her berdewam e.",
       "fa": "مداومت بر اذکار صبح و شام، تسبیحات پس از نماز، تلاوت قرآن، صلوات بر پیامبر (ص) و دعا در اوقات اجابت موجب آرامش قلب و حفظ از بلاهاست.\n• صدقه جاریه (مانند ساخت و حمایت مسجد، تعلیم قرآن و علم نافع، و کمک مستمر به نیازمندان) ثوابش حتی پس از وفات انسان نیز ادامه می‌یابد.",
       "ps": "د سهار او ماښام پر اذکارو، له لمانځه وروسته پر تسبیحاتو، د قرآن پر تلاوت، پر نبي (ص) درود او دعا باندې مداومت زړه ته اطمینان او له مصیبتونو څخه ساتنه ورکوي.\n• صدقه جاریه (لکه د جومات جوړول او ملاتړ، د قرآن او ګټور علم ښوونه، او له بېوزلو سره دوامداره مرسته) ثواب یې تر مرګ وروسته هم روان وي."
+    },
+    "quranRefs": "﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾ (الرعد: 28) • ﴿وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ﴾ (غافر: 60)",
+    "hadithRefs": "«إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ» (صحيح مسلم 1631)",
+    "sources": "صحيح مسلم 1631 • حصن المسلم • الدرر السنية"
+  },
+  {
+    "id": "enc_wor_5",
+    "cat": "worship",
+    "icon": "🕌",
+    "quranRefs": "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا نُودِيَ لِلصَّلَاةِ مِن يَوْمِ الْجُمُعَةِ فَاسْعَوْا إِلَىٰ ذِكْرِ اللَّهِ وَذَرُوا الْبَيْعَ﴾ (الجمعة: 9)",
+    "hadithRefs": "«صَلَاةُ الْجَمَاعَةِ تَفْضُلُ صَلَاةَ الْفَذِّ بِسَبْعٍ وَعِشْرِينَ دَرَجَةً» (صحيح البخاري 645، صحيح مسلم 650)",
+    "sources": "صحيح البخاري 645 • الفقه الميسّر (مجمع الملك فهد)",
+    "title": {
+      "nb": "Fellesbønn, fredagsbønn (Jumuah) og Eid-bønn",
+      "en": "Congregational, Friday (Jumuah) & Eid Prayers",
+      "ar": "صلاة الجماعة والجمعة والعيدين (فضلها وأحكامها وآدابها)",
+      "so": "Salaadda Jamaacada, Jimcaha & Labada Ciid",
+      "tr": "Cemaatle Namaz, Cuma ve Bayram Namazları",
+      "ku": "Nimêja Cemaetê, Înê (Cuma) û Cejnan",
+      "ur": "باجماعت نماز، جمعہ اور عیدین کے احکام",
+      "fa": "نماز جماعت، نماز جمعه و نماز عیدین",
+      "ps": "د جماعت، جمعې او اخترونو د لمانځه احکام"
+    },
+    "body": {
+      "nb": "• Fellesbønn (Jama'ah): Har 27 ganger høyere belønning enn å be alene, styrker samholdet og likestillingen i moskeen.\n• Fredagsbønn (Jumuah): Pålagt for myndige, friske og fastboende menn; består av to korte prekener (Khutbah) etterfulgt av 2 høye rak'ah. Sunnah på fredag: dusj (Ghusl), rene klær, parfyme, lese Surah Al-Kahf, rikelig Salawat og ankomme tidlig. Ved smittsom sykdom (influensa/covid) er man unnskyldt og ber Dhuhr hjemme.\n• Eid-bønn (Eid al-Fitr & Eid al-Adha): 2 rak'ah med ekstra Takbirat (7 i 1. rak'ah, 5 i 2.) etterfulgt av Eid-tale. På Eid al-Fitr spiser man dadler før bønnen og gir Zakat al-Fitr i tide.",
+      "en": "• Congregational Prayer (Jama'ah): Carries 27 times the reward of praying alone and fosters community unity.\n• Friday Prayer (Jumuah): Obligatory on adult, healthy, resident men; consists of two concise sermons (Khutbah) followed by 2 audible rak'ahs. Friday Sunnahs: Ghusl, clean attire, fragrance, reciting Surah Al-Kahf, abundant Salawat, and arriving early. Those with contagious illness are excused and pray Dhuhr at home.\n• Eid Prayer (Fitr & Adha): 2 rak'ahs with extra Takbirs (7 in 1st, 5 in 2nd) followed by the Khutbah. Before Eid al-Fitr prayer, eat odd dates and ensure Zakat al-Fitr is paid.",
+      "ar": "• صلاة الجماعة: تفضل صلاة الفذّ بـ 27 درجة، وتقوّي أواصر الأخوة وتراصّ الصفوف والمساواة في المسجد.\n• صلاة الجمعة: فرض عين على كل مسلم بالغ عاقل ذكر مقيم صحيح؛ تتألف من خطبتين يعقبهما ركعتان جهريتان. من سننها: الاغتسال، التطيب، لبس أحسن الثياب، التبكير، قراءة سورة الكهف، والإكثار من الصلاة على النبي ﷺ. ويُعذر المريض بمرض مُعدٍ (كالإنفلونزا) فيصليها ظهراً في منزله دفعاً للضرر وله الأجر كاملاً.\n• صلاة العيدين (الفطر والأضحى): ركعتان بلا أذان ولا إقامة مع تكبيرات زوائد (سبعاً في الأولى وخمساً في الثانية) تليهما الخطبة، ويُسنّ أكل تمرات قبل الفطر وإخراج زكاة الفطر قبل الصلاة.",
+      "so": "Salaadda jamaacadu waxay 27 darajo ka fadli badan tahay kelinimada. Jimcuhu waa 2 khudbo iyo 2 rakcadood (waxaa sunno ah qubays, Suuradda Al-Kahf iyo Saliga). Salaadda Ciiddu waa 2 rakcadood oo takbiiro dheeri ah leh.",
+      "tr": "Cemaatle namaz tek başına kılınandan 27 derece daha faziletlidir. Cuma namazı iki hutbe ve iki rekât farzdan oluşur (gusül, Kehf Suresi, salavat ve erken gitmek sünnettir; bulaşıcı hastalığı olan evde öğle kılar). Bayram namazı iki rekât ve ilave tekbirlerle kılınır.",
+      "ku": "Nimêja bi cemaet 27 caran ji ya bi tenê xêrtir e. Nimêja Înê du xutbe û du rekeat in (xusil, Sûreya Kehf û selewat sunnet in). Nimêja Cejnê du rekeat e bi tekbîrên zêde.",
+      "ur": "باجماعت نماز اکیلے نماز سے 27 گنا زیادہ فضیلت رکھتی ہے۔ جمعہ دو خطبوں اور دو رکعتوں پر مشتمل ہے (غسل، سورۃ الکہف، درود شریف اور جلدی جانا سنت ہے؛ متعدی مرض میں گھر پر ظہر پڑھیں)۔ عید کی نماز دو رکعت زائد تکبیروں کے ساتھ ادا کی جاتی ہے۔",
+      "fa": "نماز جماعت ۲۷ درجه برتر از نماز فرادی است. نماز جمعه شامل دو خطبه و دو رکعت جهری است (غسل، سوره کهف، صلوات و زود رفتن سنت است؛ فرد دارای بیماری واگیردار در خانه ظهر بخواند). نماز عیدین دو رکعت با تکبیرات اضافه است.",
+      "ps": "د جماعت لمونځ ۲۷ درجې له یوازې لمانځه غوره دی. د جمعې لمونځ دوه خطبې او دوه رکعتونه دي (غسل، سورت کهف، درود او وختي تګ سنت دي). د اختر لمونځ دوه رکعتونه له زیاتو تکبیرونو سره ادا کېږي."
+    }
+  },
+  {
+    "id": "enc_wor_6",
+    "cat": "worship",
+    "icon": "🌙",
+    "quranRefs": "﴿تَتَجَافَىٰ جُنُوبُهُمْ عَنِ الْمَضَاجِعِ يَدْعُونَ رَبَّهُمْ خَوْفًا وَطَمَعًا﴾ (السجدة: 16)",
+    "hadithRefs": "«مَا مِنْ عَبْدٍ مُسْلِمٍ يُصَلِّي لِلَّهِ كُلَّ يَوْمٍ ثِنْتَيْ عَشْرَةَ رَكْعَةً تَطَوُّعًا غَيْرَ فَرِيضَةٍ إِلَّا بَنَى اللَّهُ لَهُ بَيْتًا فِي الْجَنَّةِ» (صحيح مسلم 728)",
+    "sources": "صحيح مسلم 728 • صحيح البخاري 990، 1178 • الفقه الميسّر",
+    "title": {
+      "nb": "Frivillige bønner (Sunnah Rawatib, Witr, Duha & Qiyam al-Layl)",
+      "en": "Voluntary Prayers (Sunnah Rawatib, Witr, Duha & Night Prayer)",
+      "ar": "السنن الرواتب وصلاة الوتر والضحى وقيام الليل",
+      "so": "Salaadaha Sunnada (Rawaatib, Witr, Duxaa & Qiyaamul-Layl)",
+      "tr": "Revâtib Sünnetler, Vitir, Kuşluk (Duha) ve Teheccüd Namazı",
+      "ku": "Sunnetên Rawatib, Witr, Duha û Şevnimêj (Tehecud)",
+      "ur": "سننِ مؤکدہ (رواتب)، وتر، چاشت (ضحیٰ) اور تہجد",
+      "fa": "سنن رواتب، نماز وتر، نماز ضحی و شب‌زنده‌داری (تهجد)",
+      "ps": "سنن رواتب، وتر، څاښت (ضحی) او تهجد لمونځونه"
+    },
+    "body": {
+      "nb": "Frivillige bønner utfyller eventuelle mangler i de pålagte bønnene og bringer hjertet nærmere Allah:\n• De 12 Sunnah Rawatib: 2 før Fajr, 4 før og 2 etter Dhuhr, 2 etter Maghrib og 2 etter Isha (Sahih Muslim 728).\n• Witr-bønnen: Sterkt anbefalt etter Isha frem til Fajr; minste antall er 1 eller 3 rak'ah (oddetall).\n• Duha-bønnen: Bes fra ca. 15 min etter soloppgang til kort før Dhuhr (2 til 8 rak'ah).\n• Qiyam al-Layl (Tahajjud): Nattbønn i siste tredjedel av natten (spesielt i Ramadan/Tarawih), bedt 2 og 2 rak'ah.",
+      "en": "Voluntary prayers compensate for shortcomings in obligatory prayers and draw the believer closer to Allah:\n• The 12 Sunnah Rawatib: 2 before Fajr, 4 before & 2 after Dhuhr, 2 after Maghrib, and 2 after Isha (Sahih Muslim 728).\n• Witr Prayer: Strongly emphasized after Isha until Fajr; prayed in odd numbers (1, 3, or more rak'ahs).\n• Duha Prayer: Prayed from ~15 minutes after sunrise until shortly before Dhuhr (2 to 8 rak'ahs).\n• Qiyam al-Layl (Tahajjud): Night prayer in the last third of the night (and Tarawih in Ramadan), prayed in pairs of 2 rak'ahs.",
+      "ar": "تُجبر النوافل ما قد يقع من نقص في الفرائض وتزيد قرب العبد من ربه:\n• السنن الرواتب (12 ركعة يومياً): ركعتان قبل الفجر، وأربع قبل الظهر وركعتان بعدها، وركعتان بعد المغرب، وركعتان بعد العشاء (صحيح مسلم 728).\n• صلاة الوتر: سنة مؤكدة بعد صلاة العشاء إلى طلوع الفجر، وأقلها ركعة واحدة أو ثلاث ركعات.\n• صلاة الضحى: وقتها من بعد شروق الشمس بربع ساعة إلى قبيل أذان الظهر، أقلها ركعتان وأكثرها ثمانٍ أو ما شاء الله.\n• قيام الليل (التهجد والتراويح): أفضلها في الثلث الأخير من الليل، وتُصلى مثنى مثنى وتُختم بالوتر.",
+      "so": "Sunnada Rawaatibka (12 rakcadood): 2 ka hor Fajr, 4 ka hor & 2 ka dib Duhur, 2 ka dib Maqrib, 2 ka dib Cisha. Witr-ku waa Cisha ka dib (1 ama 3 rakcadood). Duxaa waa qorrax-soo-baxa ka dib. Qiyaamul-layl waa habeenkii.",
+      "tr": "12 Rekât Revâtib Sünnet: Sabah öncesi 2, öğle öncesi 4 ve sonrası 2, akşam sonrası 2, yatsı sonrası 2 rekât (Müslim 728). Vitir namazı yatsıdan sonra tek sayılı kılınır. Duha (kuşluk) güneş doğduktan ~15 dk sonra, Teheccüd ise gecenin son üçte birinde kılınır.",
+      "ku": "12 Rekeat Sunnetên Rawatib: 2 berî Fecrê, 4 berî û 2 piştî Nîvro, 2 piştî Mexrîb, 2 piştî Îşayê. Witr piştî Îşayê (1 an 3 rekeat), Duha piştî rojhilatinê, û Tehecud di dawiya şevê de.",
+      "ur": "بارہ سنتِ رواتب: فجر سے پہلے 2، ظہر سے پہلے 4 اور بعد میں 2، مغرب کے بعد 2، عشاء کے بعد 2 (صحیح مسلم 728)۔ وتر عشاء کے بعد طاق رکعت (1 یا 3)، چاشت اشراق کے بعد، اور تہجد رات کے آخری پہر میں ادا کی جاتی ہے۔",
+      "fa": "۱۲ رکعت سنن رواتب: ۲ پیش از فجر، ۴ پیش و ۲ پس از ظهر، ۲ پس از مغرب و ۲ پس از عشاء (مسلم ۷۲۸). نماز وتر پس از عشاء (۱ یا ۳ رکعت)، ضحی پس از طلوع آفتاب و تهجد در یک‌سوم پایانی شب خوانده می‌شود.",
+      "ps": "۱۲ رکعته سنن رواتب: ۲ له فجر مخکې، ۴ له ظهر مخکې او ۲ وروسته، ۲ له مغرب وروسته، ۲ له عشاء وروسته (مسلم ۷۲۸). وتر له عشاء وروسته، ضحی له لمر ختو وروسته او تهجد د شپې په وروستۍ برخه کې ادا کېږي."
+    }
+  },
+  {
+    "id": "enc_wor_7",
+    "cat": "worship",
+    "icon": "🔄",
+    "quranRefs": "﴿رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا﴾ (البقرة: 286)",
+    "hadithRefs": "«إِنَّمَا أَنَا بَشَرٌ مِثْلُكُمْ أَنْسَى كَمَا تَنْسَوْنَ، فَإِذَا نَسِيتُ فَذَكِّرُونِي» (صحيح البخاري 401، صحيح مسلم 572)",
+    "sources": "صحيح البخاري 401، 1224 • الفقه الميسّر (باب سجود السهو)",
+    "title": {
+      "nb": "Sujud al-Sahw (glemsel i bønn) & hva som ugyldiggjør bønnen",
+      "en": "Prostration of Forgetfulness (Sujud al-Sahw) & Nullifiers of Prayer",
+      "ar": "سجود السهو ومبطلات الصلاة وأبرز الأخطاء الشائعة",
+      "so": "Sujuudda Hilmaanka (Sujuudu-Sahwi) & Waxyaabaha Buriya Salaadda",
+      "tr": "Sehiv Secdesi ve Namazı Bozan Durumlar",
+      "ku": "Secdeya Sehwê (Jibîrkirinê) û Tiştên ku Nimêjê Betal Dikin",
+      "ur": "سجدۂ سہو اور مبطلاتِ نماز",
+      "fa": "سجده سهو و مبطلات نماز",
+      "ps": "د سهوې سجده او د لمانځه ماتوونکي"
+    },
+    "body": {
+      "nb": "• Sujud al-Sahw (to ekstra sujud for glemsel): Utføres ved tre årsaker:\n1. Tillegg (f.eks. en ekstra Ruku' eller rak'ah ved forglemmelse): To sujud etter Taslim.\n2. Utelatelse av en pliktig del (Wajib, f.eks. første Tashahhud): To sujud før Taslim.\n3. Tvil om antall rak'ah: Bygg på det sikre (laveste tall) og gjør to sujud før Taslim.\n• Hva som ugyldiggjør bønnen: Tap av Wudu, bevisst tale/latter, spising/drikking, store unødvendige bevegelser eller bevisst utelatelse av en søyle (Rukn) uten å rette det opp.\n• Vanlige feil å unngå: Hastverk uten ro (Tuma'ninah), å forbigå imamen i fellesbønn, eller ikke å legge pannen/nesen skikkelig ned i Sujud.",
+      "en": "• Sujud al-Sahw (two prostrations of forgetfulness) has three causes:\n1. Addition (e.g., accidentally adding an extra Ruku' or rak'ah): Two prostrations after Taslim.\n2. Omission of a Wajib (e.g., forgetting the first Tashahhud): Two prostrations before Taslim.\n3. Doubt in rak'ah count: Build upon certainty (the lower number) and perform two prostrations before Taslim.\n• Nullifiers of Prayer: Breaking Wudu, deliberate speech or audible laughter, eating/drinking, excessive unrelated movement, or intentionally omitting a pillar.\n• Common mistakes to avoid: Rushing without tranquility (Tuma'ninah), preceding the Imam in congregation, or not keeping elbows raised in Sujud.",
+      "ar": "• سجود السهو (سجدتان تجبران الخلل) وأسبابه ثلاثة:\n1. الزيادة سهواً (كزيادة ركوع أو ركعة): يسجد سجدتين بعد السلام.\n2. النقصان سهواً لـ «واجب» (كترك التشهد الأوسط): يسجد سجدتين قبل السلام (أما «الركن» كالفاتحة أو السجود فلا يسقط بالسهو بل يُؤتى به).\n3. الشك في عدد الركعات: يبني على اليقين وهو الأقل ويسجد قبل السلام.\n• مبطلات الصلاة: انتقاض الوضوء، الكلام العمد أو الضحك بصوت، الأكل والشرب، الحركة الكثيرة المتوالية لغير حاجة، وترك ركن أو شرط عمداً.\n• أخطاء شائعة ينبغي تجنبها: عدم الطمأنينة والسرعة في الركوع والسجود، مسابقة الإمام، وافتراش الذراعين على الأرض في السجود.",
+      "so": "Sujuudda hilmaanku waa 2 sujuudood haddii salaadda wax lagu daro (salaama-naqsiga ka dib), wax wajib ah laga tago (ka hor), ama shaki galo (ku dhis tirada yar). Waxaa salaadda buriya: jabinta waysada, hadal kas ah, qosol cod leh, iyo cunid.",
+      "tr": "Sehiv secdesi; namazda unutarak ekleme, vacip terki veya rekât sayısında şüphe hâlinde yapılan iki secdedir. Abdestin bozulması, kasten konuşmak, sesli gülmek, yiyip içmek ve bir rüknü kasten terk etmek namazı bozar. Tadil-i erkâna (sakinliğe) dikkat edilmelidir.",
+      "ku": "Secdeya Sehwê ji bo zêdekirin, kêmkirina wacibekî an gumanê di hejmara rekeatan de tê kirin (du secde). Şikandina destnimêjê, axaftina bi qestî, kenê bi deng û xwarin nimêjê betal dikin.",
+      "ur": "سجدۂ سہو بھول کر کسی زیادتی، واجب کے ترک یا رکعتوں میں شک کی صورت میں دو سجدے کر کے نماز کی تلافی ہے۔ وضو ٹوٹنا، جان بوجھ کر بولنا، قہقہہ لگانا یا کھانا پینا نماز کو توڑ دیتا ہے۔",
+      "fa": "سجده سهو برای جبران کم‌وزیاد شدن سهوی یا شک در رکعات (دو سجده) انجام می‌شود. شکستن وضو، سخن عمدی، خنده با صدا، خوردن و آشامیدن و ترک عمدی رکن نماز را باطل می‌کند.",
+      "ps": "د سهوې سجده په هېره د زیاتوالي، د واجب پرېښودو یا د رکعتونو په شک کې د تلافۍ لپاره دوه سجدې دي. د اودس ماتېدل، قصدي خبرې، په لوړ غږ خندا او خوراک لمونځ ماتوي."
+    }
+  },
+  {
+    "id": "enc_wor_8",
+    "cat": "worship",
+    "icon": "🕊️",
+    "quranRefs": "﴿كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ﴾ (آل عمران: 185) • ﴿الَّذِينَ إِذَا أَصَابَتْهُم مُّصِيبَةٌ قَالُوا إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ﴾ (البقرة: 156)",
+    "hadithRefs": "«مَنْ شَهِدَ الْجَنَازَةَ حَتَّى يُصَلَّى عَلَيْهَا فَلَهُ قِيرَاطٌ، وَمَنْ شَهِدَهَا حَتَّى تُدْفَنَ فَلَهُ قِيرَاطَانِ» (صحيح البخاري 1325، صحيح مسلم 945)",
+    "sources": "صحيح البخاري 1325 • أحكام الجنائز • دليل الجنائز بهارستاد",
+    "title": {
+      "nb": "Gravferdsbønn (Janazah), kondolanse og gravbesøk",
+      "en": "Funeral Prayer (Janazah), Condolences & Visiting Graves",
+      "ar": "صلاة الجنازة وأحكام التعزية وزيارة القبور",
+      "so": "Salaadda Janaasada, Tacsida & Booqashada Qabuuraha",
+      "tr": "Cenaze Namazı, Taziye ve Kabir Ziyareti Adabı",
+      "ku": "Nimêja Cenazeyê, Sersaxî û Serdana Goristanê",
+      "ur": "نمازِ جنازہ، تعزیت اور زیارتِ قبور کے احکام",
+      "fa": "نماز جنازه، تعزیت و آداب زیارت قبور",
+      "ps": "د جنازې لمونځ، تعزیت او د قبرونو زیارت"
+    },
+    "body": {
+      "nb": "• Hvordan be Janazah-bønn (stående, uten Ruku' eller Sujud, med 4 Takbir):\n1. Takbir 1: Les Surah Al-Fatihah.\n2. Takbir 2: Les Salawat Ibrahimiyyah.\n3. Takbir 3: Be oppriktig du'a om tilgivelse og nåde for den avdøde.\n4. Takbir 4: Kort pause/du'a for alle muslimer, deretter Taslim.\n• Kondolanse & gravbesøk: Det er Sunnah å trøste de etterlatte, lage mat til familien og besøke graver for påminnelse og bønn for de avdøde (se vår lokale Janazah-veileder for Harstad).",
+      "en": "• How to Perform Janazah Prayer (standing, no Ruku' or Sujud, 4 Takbirs):\n1. 1st Takbir: Recite Surah Al-Fatihah.\n2. 2nd Takbir: Recite Salawat Ibrahimiyyah.\n3. 3rd Takbir: Make sincere dua for forgiveness and mercy for the deceased.\n4. 4th Takbir: Brief pause/general dua, then Taslim.\n• Condolences & Visiting Graves: Consoling the grieving family, preparing food for them, and visiting graves to reflect and pray for the deceased are beloved Sunnahs (see our local Harstad Janazah guide).",
+      "ar": "• صفة صلاة الجنازة (تُصلى قائماً بلا ركوع ولا سجود بأربع تكبيرات):\n1. التكبيرة الأولى: قراءة سورة الفاتحة.\n2. التكبيرة الثانية: الصلاة الإبراهيمية على النبي ﷺ.\n3. التكبيرة الثالثة: الدعاء للميت بالمغفرة والرحمة (اللهم اغفر له وارحمه وعافه واعف عنه...).\n4. التكبيرة الرابعة: سكتة يسيرة أو دعاء عام للمسلمين ثم التسليم.\n• التعزية وزيارة القبور: يُسنّ مواساة أهل الميت وصنع الطعام لهم والدعاء للموتى، كما تُسنّ زيارة القبور للعظة والدعاء بقول: «السلام عليكم أهل الديار من المؤمنين والمسلمين...» (وراجع دليل الجنائز المحلي بهارستاد في الموقع).",
+      "so": "Salaadda Janaasadu waa 4 takbiir (istaag, rukuuc iyo sujuud la'aan): 1) Al-Faatixa, 2) Salliga Nebiga ﷺ, 3) Ducada maytida, 4) Salaama-naqsi. Waa sunno in la tacsiyadeeyo ehelka laguna duceeyo qabuuraha.",
+      "tr": "Cenaze namazı ayakta, rükû ve secdesiz dört tekbirle kılınır: 1. Tekbirde Fatiha/Sübhaneke, 2. Tekbirde Salli-Bârik, 3. Tekbirde cenaze duası okunur, 4. Tekbirde selam verilir. Taziye vermek ve kabir ziyaretinde dua etmek sünnettir.",
+      "ku": "Nimêja cenazeyê li ser piyan bê rukû û secde bi 4 tekbîran tê kirin: 1) Fatîhe, 2) Selewat, 3) Dua ji bo mirî, 4) Silavdan. Sersaxî û dua li goristanê sunnet e.",
+      "ur": "نمازِ جنازہ کھڑے ہو کر بغیر رکوع و سجود کے چار تکبیروں سے ادا کی جاتی ہے: 1) سورۃ الفاتحہ، 2) درودِ ابراہیمی، 3) میت کے لیے دعا، 4) سلام۔ اہلِ میت سے تعزیت اور قبروں پر دعا سنت ہے۔",
+      "fa": "نماز جنازه ایستاده و بدون رکوع و سجده با چهار تکبیر خوانده می‌شود: ۱) سوره فاتحه، ۲) درود ابراهیمی، ۳) دعا برای میت، ۴) سلام. تسلیت به بازماندگان و دعا در زیارت قبور سنت است.",
+      "ps": "د جنازې لمونځ په ولاړه بې له رکوع او سجدې په څلورو تکبیرونو ادا کېږي: ۱) سورت فاتحه، ۲) درود ابراهیمي، ۳) مړي ته دعا، ۴) سلام ګرځول. تعزیت او مړو ته دعا سنت دي."
     }
   },
   {
@@ -764,7 +1130,10 @@
       "ku": "• Qencî û rêza dê û bavan piştî îbadeta Xwedê erkê herî mezin e.\n• Zewac li ser hezkirin, dilovanî û şêwirê ava dibe.\n• Di perwerdeya zarokan de hevsengiya nirxên Îslamî û serkeftina dibistanê girîng e.",
       "fa": "اسلام بنیاد خانواده را بر مودت، رحمت، مشورت و احترام متقابل نهاده است.\n• نیکی و احسان به پدر و مادر پس از توحید بزرگ‌ترین وظیفه است.\n• تربیت فرزندان با مهربانی، الگوی نیکو، آموزش ارزش‌های اسلامی و تشویق به تحصیل و ادغام مثبت در جامعه، امانت بزرگ والدین است.",
       "ps": "اسلام د کورنۍ بنسټ پر مینه، رحمت، مشورې او متقابل درناوي ایښی دی.\n• له توحید وروسته تر ټولو لویه دنده له مور او پلار سره احسان او نېکي ده.\n• په نرمۍ، غوره بېلګې، اسلامي ارزښتونو او په ټولنه کې مثبت ګډون سره د اولادونو روزنه د والدینو ستر امانت دی."
-    }
+    },
+    "quranRefs": "﴿وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا﴾ (الإسراء: 23) • ﴿وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾ (الروم: 21)",
+    "hadithRefs": "«خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ، وَأَنَا خَيْرُكُمْ لِأَهْلِي» (سنن الترمذي 3895 – صحيح) • «كُلُّكُمْ رَاعٍ وَكُلُّكُمْ مَسْئُولٌ عَنْ رَعِيَّتِهِ» (صحيح البخاري 893)",
+    "sources": "القرآن الكريم • صحيح البخاري 893 • الدرر السنية"
   },
   {
     "id": "enc_fam_2",
@@ -791,7 +1160,10 @@
       "ku": "Pêxember (s.x.l) gotiye: «Ez ji bo temamkirina exlaqê baş hatime şandin.» Rastî, emanetparêzî, başkirina kar û cîrantiya baş bingeha exlaqê me ne.",
       "fa": "پیامبر (ص) فرمودند: «برای تکمیل مکارم اخلاق مبعوث شده‌ام.»\n• راستگویی، وفای به عهد، امانت‌داری در کار، احترام به قوانین جامعه، نیکی به همسایگان (مسلمان و غیرمسلمان) و مشارکت داوطلبانه (Dugnad) بهترین تصویر عملی از اسلام در ناروی است.",
       "ps": "رسول الله (ص) فرمایلي: «زه د غوره اخلاقو د بشپړولو لپاره رالېږل شوی یم.»\n• رښتینولي، پر ژمنه وفا، په کار کې امانتداري، د ټولنې قوانینو ته درناوی، له ګاونډیانو (مسلمان او غیرمسلمان) سره ښه چلند او رضاکارانه همکاري (Dugnad) په ناروې کې د اسلام غوره عملي انځور دی."
-    }
+    },
+    "quranRefs": "﴿لَّا يَنْهَاكُمُ اللَّهُ عَنِ الَّذِينَ لَمْ يُقَاتِلُوكُمْ فِي الدِّينِ وَلَمْ يُخْرِجُوكُم مِّن دِيَارِكُمْ أَن تَبَرُّوهُمْ وَتُقْسِطُوا إِلَيْهِمْ﴾ (الممتحنة: 8)",
+    "hadithRefs": "«مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلَا يُؤْذِ جَارَهُ» (صحيح البخاري 6018) • «إِنَّمَا بُعِثْتُ لِأُتَمِّمَ صَالِحَ الأَخْلَاقِ» (مسند أحمد 8952 – صحيح)",
+    "sources": "صحيح البخاري 6018 • الموسوعة الأخلاقية (الدرر السنية)"
   },
   {
     "id": "enc_fam_3",
@@ -818,6 +1190,69 @@
       "ku": "• Îslam xebata helal û rastiyê di bazirganiyê de teşwîq dike û faîz û qumarê qedexe dike.",
       "fa": "اسلام مسلمان را به کار شرافتمندانه، اتقان در حرفه، صداقت در معامله و پرداخت به‌موقع حقوق تشویق می‌کند و از غش، فریب، احتکار و ربا (سود) نهی می‌نماید.\n• رزق حلال موجب اجابت دعا و برکت در زندگی خانواده می‌شود.",
       "ps": "اسلام مسلمان د حلال کار، په مسلک کې مهارت، په راکړه ورکړه کې رښتینولۍ او پر وخت د حق ورکولو ته هڅوي او له دوکې، احتکار او سود (ربا) څخه یې منع کوي.\n• حلال رزق د دعا د قبلېدو او په کورنۍ کې د برکت سبب کېږي."
+    },
+    "quranRefs": "﴿وَأَحَلَّ اللَّهُ الْبَيْعَ وَحَرَّمَ الرِّبَا﴾ (البقرة: 275) • ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا أَوْفُوا بِالْعُقُودِ﴾ (المائدة: 1)",
+    "hadithRefs": "«مَنْ غَشَّنَا فَلَيْسَ مِنَّا» (صحيح مسلم 101) • «رَحِمَ اللَّهُ رَجُلًا سَمْحًا إِذَا بَاعَ، وَإِذَا اشْتَرَى، وَإِذَا اقْتَضَى» (صحيح البخاري 2076)",
+    "sources": "صحيح البخاري 2076 • صحيح مسلم 101 • الفقه الميسّر"
+  },
+  {
+    "id": "enc_fam_4",
+    "cat": "family_ethics",
+    "icon": "🤲",
+    "quranRefs": "﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ﴾ (المائدة: 2) • ﴿وَيُطْعِمُونَ الطَّعَامَ عَلَىٰ حُبِّهِ مِسْكِينًا وَيَتِيمًا وَأَسِيرًا﴾ (الإنسان: 8)",
+    "hadithRefs": "«وَاللَّهُ فِي عَوْنِ الْعَبْدِ مَا كَانَ الْعَبْدُ فِي عَوْنِ أَخِيهِ» (صحيح مسلم 2699) • «مَنْ أَحَبَّ أَنْ يُبْسَطَ لَهُ فِي رِزْقِهِ وَيُنْسَأَ لَهُ فِي أَثَرِهِ فَلْيَصِلْ رَحِمَهُ» (صحيح البخاري 5986)",
+    "sources": "صحيح البخاري 5986 • صحيح مسلم 2699 • الدرر السنية",
+    "title": {
+      "nb": "Sosial solidaritet (Takafol), familiebånd og omtanke for trengende",
+      "en": "Social Solidarity (Takafol), Kinship Ties & Helping the Needy",
+      "ar": "التكافل الاجتماعي وصلة الرحم وإغاثة الملهوف وإطعام الطعام",
+      "so": "Is-kaashiga Bulshada (Takaaful), Xiriirinta Qaraabada & Caawinta",
+      "tr": "Sosyal Dayanışma (Tekâfül), Sıla-i Rahim ve İhtiyaç Sahiplerine Yardım",
+      "ku": "Hevkariya Civakî (Tekaful), Têkiliya Xizman û Alîkariya Hewcedaran",
+      "ur": "سماجی تکافل، صلہ رحمی اور حاجت مندوں کی مدد",
+      "fa": "همبستگی اجتماعی (تکافل)، صله رحم و یاری نیازمندان",
+      "ps": "ټولنیز تکافل، صله رحمي او له اړمنو سره مرسته"
+    },
+    "body": {
+      "nb": "Islam bygger et varmt fellesskap der ingen står alene. Å opprettholde familiebånd (Silat al-Rahim), besøke syke, dele mat med naboer og støtte vanskeligstilte med diskresjon og verdighet er blant de mest elskede handlingene hos Allah. I Harstad kan lokalt frivillig arbeid og støtte gjennom senterets sosiale hjelpefond styrke familier i vanskelige livssituasjoner.",
+      "en": "Islam cultivates a compassionate community where no one is left behind. Upholding ties of kinship (Silat al-Rahim), visiting the sick, sharing meals, and supporting struggling families with discretion and dignity are among the deeds most beloved to Allah. Community volunteering and solidarity funds translate this mercy into practical care.",
+      "ar": "يبني الإسلام مجتمعاً متراحماً كالجسد الواحد لا يُترك فيه محتاج ولا غريب. ومن أعظم القربات: صلة الأرحام، وعيادة المرضى، وإطعام الطعام، وتفريج كرب المكروبين بكرامة وسرّية دون منّ ولا أذى (البقرة: 264). وتتجلى هذه القيمة عملياً في التطوع المجتمعي ودعم صندوق التكافل لمساعدة الأسر المعسرة.",
+      "so": "Islaamku wuxuu dhisaa bulsho isku naxariisata: xiriirinta qaraabada, booqashada bukaanka, quudinta masaakiinta iyo garab-istaagga qoysaska dhibaataysan iyadoo la ilaalinayo sharaftooda.",
+      "tr": "İslam kimsenin yalnız bırakılmadığı merhametli bir toplum inşa eder. Sıla-i rahim, hasta ziyareti, yemek ikramı ve ihtiyaç sahiplerine onurlarını koruyarak gizlice yardım etmek Allah katında en sevimli amellerdendir.",
+      "ku": "Îslam civakeke dilovan ava dike ku kes bi tenê namîne: serdana xizm û nexweşan, dayîna xwarinê û alîkariya malbatên hewcedar bi rêz û veşartî.",
+      "ur": "اسلام ایک ہمدرد معاشرے کی تشکیل کرتا ہے جہاں صلہ رحمی، عیادتِ مریض، کھانا کھلانا اور سفید پوش ضرورت مند خاندانوں کی عزتِ نفس کا خیال رکھتے ہوئے مدد کرنا اللہ کے نزدیک محبوب ترین اعمال ہیں۔",
+      "fa": "اسلام جامعه‌ای همدل می‌سازد که در آن صله رحم، عیادت بیماران، اطعام و دستگیری محرمانه و باکرامت از خانواده‌های نیازمند از محبوب‌ترین اعمال نزد خداوند است.",
+      "ps": "اسلام داسې مهربانه ټولنه جوړوي چې پکې صله رحمي، د ناروغانو پوښتنه، ډوډۍ ورکول او په عزت سره د اړمنو کورنیو لاسنیوی د الله په وړاندې غوره اعمال دي."
+    }
+  },
+  {
+    "id": "enc_fam_5",
+    "cat": "family_ethics",
+    "icon": "🎓",
+    "quranRefs": "﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾ (العلق: 1) • ﴿قُلْ هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ﴾ (الزمر: 9)",
+    "hadithRefs": "«مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ» (صحيح مسلم 2699) • «نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالْفَرَاغُ» (صحيح البخاري 6412)",
+    "sources": "صحيح البخاري 6412 • صحيح مسلم 2699 • الدرر السنية",
+    "title": {
+      "nb": "Kunnskapssøken, tidsforvaltning og mental balanse i islam",
+      "en": "Seeking Knowledge, Time Management & Mental Well-Being in Islam",
+      "ar": "طلب العلم النافع وحفظ الوقت والتوازن النفسي في الإسلام",
+      "so": "Raadinta Aqoonta, Maareynta Waqtiga & Dheellitirka Nafsiga",
+      "tr": "İlim Talebi, Zaman Yönetimi ve Ruhsal Denge",
+      "ku": "Lêgerîna Zanistê, Parastina Demê û Hevsengiya Derûnî",
+      "ur": "علم کی طلب، وقت کی قدر اور ذہنی توازن",
+      "fa": "طلب علم، مدیریت زمان و آرامش روانی در اسلام",
+      "ps": "د علم طلب، د وخت ارزښت او رواني توازن"
+    },
+    "body": {
+      "nb": "Det aller første ordet som ble åpenbart i Koranen var «Les!» (Iqra'). Islam oppmuntrer både til religiøs kunnskap og nyttig verdslig utdanning som gavner samfunnet. Troen fremmer også god tidsforvaltning, fysisk og psykisk helse, hvile, optimisme og å søke både åndelig støtte (du'a/dhikr) og profesjonell hjelp ved behov – særlig verdifullt i mørketiden i Nord-Norge.",
+      "en": "The very first word revealed in the Quran was 'Read!' (Iqra'). Islam champions both sacred knowledge and beneficial worldly learning that uplifts society. It also teaches responsible stewardship of time, physical and mental well-being, optimism, and combining spiritual grounding (dua/dhikr) with professional care whenever needed.",
+      "ar": "أول كلمة نزلت من القرآن الكريم هي ﴿اقْرَأْ﴾؛ فالإسلام يحثّ على الجمع بين العلم الشرعي والعلم الدنيوي النافع الذي يعمر الأرض وينفع المجتمع. كما يربي المسلم على اغتنام الوقت والصحة، والتفاؤل، والتوازن بين الروح والجسد، والجمع بين الطمأنينة الإيمانية (الذكر والدعاء) والأخذ بالأسباب الطبية والنفسية عند الحاجة — لا سيما خلال أشهر الشتاء والليل القطبي في شمال النرويج.",
+      "so": "Eraygii ugu horreeyay ee Qur'aanka ku soo dega wuxuu ahaa «Akhri!». Islaamku wuxuu dhiirrigeliyaa aqoonta diinta iyo midda adduunka, ilaalinta waqtiga, caafimaadka maskaxda iyo rajada wanaagsan.",
+      "tr": "Kur'an'ın ilk emri «Oku!»dur. İslam hem dinî hem topluma faydalı ilmî gelişimi teşvik eder; zaman ve sağlığın kıymetini bilmeyi, iyimserliği ve ruh-beden dengesini korumayı öğretir.",
+      "ku": "Peyva yekem a Quranê «Bixwîne!» ye. Îslam hem zanista dînî hem jî ya dinyayî teşwîq dike, û nirxa demê, tenduristiya derûnî û hevsengiya jiyanê diparêze.",
+      "ur": "قرآن کی سب سے پہلی وحی «اقرأ» (پڑھو) ہے۔ اسلام دینی اور نفع بخش دنیاوی علم، وقت اور صحت کی قدر، اور ذہنی و روحانی توازن کی تعلیم دیتا ہے، اور ضرورت پر طبی مشورہ لینے کی ترغیب دیتا ہے۔",
+      "fa": "نخستین فرمان قرآن «بخوان» است. اسلام به آموختن علم دینی و دانش سودمند دنیوی، قدر دانستن وقت و سلامت و حفظ تعادل روحی و جسمی تأکید دارد.",
+      "ps": "د قرآن لومړنی امر «ولوله» دی. اسلام د دیني او ګټور دنیوي علم زده‌کړه، د وخت او روغتیا قدر، او روحي او جسمي توازن هڅوي."
     }
   },
   {
@@ -845,7 +1280,10 @@
       "ku": "Harstad li 68.8° bakur e ku di Gulan–Tîrmehê de roj naçe ava û di Mijdar–Çileyê de dernakeve.\n• Rêgeza Şerî (Sehîh Muslim): Dema nîşanên rojê winda bibin dem têne teqdîrkirin.\n• Navenda me tabloya Tawkit a Harstadê ya salane bikar tîne. Di şevên kurt ên havînê de dema zehmetî hebe, cemkirina Mexrib û Îşayê rêpêdayî ye.",
       "fa": "در هارستاد (عرض جغرافیایی ۶۸.۸ درجه شمال) در تابستان آفتاب غروب نمی‌کند و در زمستان طلوع نمی‌کند.\n• طبق فتاوای مجامع معتبر فقهی و شورای اسلامی ناروی (IRN) و الگوریتم Tawkit در همین سایت: در ایامی که نشانه‌های شرعی (فجر/مغرب/عشاء) ناپدید می‌شوند، اوقات نماز و روزه بر اساس «تقدیر» (نزدیک‌ترین عرض جغرافیایی معتدل یا روش محاسبه توافق‌شده مرکز) تنظیم می‌گردد.\n• مسلمانان هارستاد می‌توانند با اطمینان کامل از جدول اوقات نماز و تقویم ماهانه همین سایت استفاده کنند.",
       "ps": "په هارسټاد (۶۸.۸ درجې شمالي عرض البلد) کې په اوړي کې لمر نه لوېږي او په ژمي کې نه راخېژي.\n• د معتبرو فقهي مجامعو، د ناروې اسلامي شورا (IRN) او د دې سایټ د Tawkit جدول پر بنسټ: کله چې شرعي نښې (سحر، ماښام یا ماخستن) ورکې شي، د لمانځه او روژې وختونه د «تقدیر» (تر ټولو نږدې معتدل عرض البلد یا د مرکز د منل شوي جدول) له مخې ټاکل کېږي.\n• د هارسټاد اوسېدونکي کولی شي په پوره ډاډ د دې سایټ ورځني او میاشتني مهالوېش تعقیب کړي."
-    }
+    },
+    "quranRefs": "﴿يُرِيدُ اللَّهُ بِكُمُ الْيُسْرَ وَلَا يُرِيدُ بِكُمُ الْعُسْرَ﴾ (البقرة: 185) • ﴿لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا﴾ (البقرة: 286)",
+    "hadithRefs": "«اقْدُرُوا لَهُ قَدْرَهُ» — حديث الدجال في تقدير أوقات الصلاة في الأيام الطويلة (صحيح مسلم 2937)",
+    "sources": "المجلس الأوروبي للإفتاء والبحوث (ECFR) • رابطة المساجد في النرويج (IRN) • صحيح مسلم 2937"
   },
   {
     "id": "enc_nn_2",
@@ -872,7 +1310,10 @@
       "ku": "Li firoşgehên Harstadê masî, sebze û berhemên helal hene, lê li etîketan binêre:\n• Penîr (Løpe): «Mikrobiell løpe» helal e, lê ji «Animalsk løpe» xwe biparêze.\n• Jelatîn (E441): Li Norwêcê pir caran ji beraz e; li nîşana nebatî an Helal bigere.",
       "fa": "هنگام خرید از فروشگاه‌های ناروی (REMA 1000، KIWI، Coop، Extra و فروشگاه‌های محلی مثل Kamils AS):\n• گوشت: تنها گوشت دارای ذبح حلال معتبر و همچنین تمام انواع ماهی و غذاهای دریایی حلال است.\n• پنیر: عبارت «Mikrobiell løpe» (مایه میکروبی/گیاهی مثل Norvegia و Jarlsberg) حلال است؛ از «Animalsk løpe» غیرحلال پرهیز شود.\n• شیرینی و دسر: به دنبال «Gelatin» (اغلب خوکی در ناروی) و «E120» بگردید و از آن‌ها پرهیز کنید؛ جایگزین‌های «Pektin (E440)» و «Agar (E406)» کاملاً گیاهی و حلال هستند.",
       "ps": "په ناروې کې د سودا اخیستلو پر مهال (REMA 1000، KIWI، Coop، Extra او Kamils AS):\n• غوښه: یوازې معتبره حلاله ذبح شوې غوښه او همداراز ټول کبان او سمندري خواړه حلال دي.\n• پنیر: که پرې «Mikrobiell løpe» لیکل شوي وي (لکه Norvegia او Jarlsberg) حلال دي؛ له «Animalsk løpe» ډډه وکړئ.\n• خواږه او کیک: د «Gelatin» (په ناروې کې زیاتره له خوګ څخه وي) او «E120» څخه ځان وساتئ؛ خو «Pektin (E440)» او «Agar (E406)» بشپړ نباتي او حلال دي."
-    }
+    },
+    "quranRefs": "﴿كُلُوا مِمَّا فِي الْأَرْضِ حَلَالًا طَيِّبًا﴾ (البقرة: 168) • ﴿حُرِّمَتْ عَلَيْكُمُ الْمَيْتَةُ وَالدَّمُ وَلَحْمُ الْخِنزِيرِ﴾ (المائدة: 3)",
+    "hadithRefs": "«إِنَّ الْحَلَالَ بَيِّنٌ وَإِنَّ الْحَرَامَ بَيِّنٌ، وَبَيْنَهُمَا مُشْتَبِهَاتٌ...» (صحيح البخاري 52، صحيح مسلم 1599)",
+    "sources": "المجلس الأوروبي للإفتاء والبحوث (ECFR) • IRN Halal-veileder • صحيح البخاري 52"
   },
   {
     "id": "enc_nn_3",
@@ -899,7 +1340,10 @@
       "ku": "• BSU: Pereyê te yê bingehîn ku gihîşt Nîsabê %2.5 zekat dikeve ser; faîza bankê wek zekat nayê jimartin û ji bo karên giştî tê dayîn.\n• Deynên demdirêj (Lånekassen): Tenê qistên niha hatine ser têne jêderxistin.",
       "fa": "• حساب BSU و پس‌انداز بانکی: مجموع اصل پس‌انداز (پس از کسر سود ربوی که باید در مصارف عامه بدون نیت ثواب مصرف شود) در زکات شامل است.\n• صندوق‌ها و سهام (ASK / Fond): سرمایه‌گذاری در صندوق‌های حلال بدون ربا و حرام؛ زکات بر سهام تجاری ۲.۵٪ ارزش بازار، و بر سهام بلندمدت مطابق نسبت دارایی‌های زکات‌پذیر است.\n• قرض تحصیلی Lånekassen و قرض مسکن: اقساط واجب‌الادای همان سال می‌تواند از مال زکات‌پذیر کسر شود (نه کل قرض ۲۵ ساله).\n• در قراردادهای بانکی و مسکن در ناروی تا حد امکان از ربا پرهیز کرده و با اهل علم مشورت شود.",
       "ps": "• د BSU او بانکي سپما حساب: اصلي سپما (پرته له سوده، چې سود باید له ثواب پرته په عامه خیریه چارو کې ولګول شي) په زکات کې حسابېږي.\n• صندوقونه او اسهام (ASK / Fond): په حلالو پانګونو کې پر سوداګریزو اسهامو ۲.۵٪ د بازار ارزښت زکات واجب دی.\n• د Lånekassen تعلیمي پور او د کور پور: یوازې د روان کال واجب قسطونه له زکاتي شتمنۍ څخه منفي کېدای شي (نه ټول ۲۵ کلن پور).\n• په مالي او بانکي قراردادونو کې تر وسه له سود څخه ډډه وکړئ او له عالمانو سره مشوره وکړئ."
-    }
+    },
+    "quranRefs": "﴿خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا﴾ (التوبة: 103)",
+    "hadithRefs": "«تُؤْخَذُ مِنْ أَغْنِيَائِهِمْ فَتُرَدُّ عَلَى فُقَرَائِهِمْ» (صحيح البخاري 1395)",
+    "sources": "المجلس الأوروبي للإفتاء والبحوث (ECFR) • مجمع الفقه الإسلامي الدولي"
   },
   {
     "id": "enc_nn_4",
@@ -926,7 +1370,10 @@
       "ku": "• Mafê Betlaneya Cejnê (§ 18): Karker û xwendekar bi agahdarkirina 14 rojan berê mafê 2 rojên betlaneyê di salê de hene.\n• Xwarina li Barnehage: Dê û bav dikarin bi nivîskî daxwaza xwarina bê goştê beraz bikin û ji çalakiyên olên din (Fritak) zarokên xwe azad bikin.",
       "fa": "• حق رخصتی اعیاد دینی (Trossamfunnsloven § 18): هر کارمند و شاگرد مسلمان در ناروی حق قانونی دارد تا ۲ روز در سال برای اعیاد خود (عید فطر و عید قربان) رخصتی بگیرد، به شرط اطلاع‌دهی حداقل ۱۴ روز قبل.\n• مکتب و کودکستان (Barnehage): والدین حق دارند خواستار غذای بدون گوشت خوک/حلال برای فرزند خود شوند و در مورد محتوای فعالیت‌های دینی در درس KRLE (طبق قانون آموزش) حق اطلاع‌رسانی و معافیت از انجام عبادات ادیان دیگر را دارند.",
       "ps": "• د مذهبي اخترونو رخصتي (Trossamfunnsloven § 18): په ناروې کې هر مسلمان کارکوونکی او زده‌کوونکی قانوني حق لري چې په کال کې تر ۲ ورځو پورې د خپلو اخترونو (کوچنی او لوی اختر) لپاره رخصتي واخلي، په دې شرط چې لږ تر لږه ۱۴ ورځې مخکې خبر ورکړي.\n• ښوونځی او وړکتون (Barnehage): والدین حق لري د خپلو ماشومانو لپاره له خوګ پرته/حلال خواړه وغواړي او د KRLE مضمون کې د نورو ادیانو له عملي عبادتونو څخه د معافیت قانوني حق لري."
-    }
+    },
+    "quranRefs": "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا أَوْفُوا بِالْعُقُودِ﴾ (المائدة: 1) • ﴿وَقُولُوا لِلنَّاسِ حُسْنًا﴾ (البقرة: 83)",
+    "hadithRefs": "«الْمُسْلِمُونَ عَلَى شُرُوطِهِمْ» (سنن أبي داود 3594 – صحيح)",
+    "sources": "Trossamfunnsloven § 18 • Opplæringslova (KRLE fritaksrett) • IRN"
   },
   {
     "id": "enc_nn_5",
@@ -953,7 +1400,10 @@
       "ku": "• Meshkirina li ser goreyên stûr di sarê zivistanê de: Bi şertê ku bi destnimêja temam hatibin lixwekirin; niştecih 24 saet û rêwî 72 saet dikare li ser rûyê jor mesh bike.",
       "fa": "• مسح بر جوراب (خفین / جوراب ضخیم و ساتر): اگر با وضوی کامل پوشیده شود، برای مقیم ۲۴ ساعت و برای مسافر ۷۲ ساعت مسح بر روی آن جایز است که در زمستان سرد هارستاد و در محل کار سهولت بزرگی است.\n• نماز در محل کار و مکتب: می‌توان با هماهنگی محترمانه با مدیر، در وقت استراحت (Pause) در اتاقی آرام نماز خواند؛ جهت قبله در هارستاد ۱۴۶ درجه (جنوب‌شرق) است.",
       "ps": "• پر جرابو (موزو/پنډو جرابو) مسحه: که په پوره اودس واغوستل شي، د مقیم لپاره ۲۴ ساعته او د مسافر لپاره ۷۲ ساعته پرې مسحه کول روا دي، چې د هارسټاد په سړه هوا او د کار په ځای کې لویه اسانتیا ده.\n• په کار او ښوونځي کې لمونځ: د مدیر سره په درنښت همغږۍ کولی شئ د دمې (Pause) پر مهال په ارامه خونه کې لمونځ ادا کړئ؛ په هارسټاد کې د قبلې لوری ۱۴۶ درجې (سویل ختیځ) دی."
-    }
+    },
+    "quranRefs": "﴿مَا يُرِيدُ اللَّهُ لِيَجْعَلَ عَلَيْكُم مِّنْ حَرَجٍ﴾ (المائدة: 6)",
+    "hadithRefs": "«جَعَلَ رَسُولُ اللَّهِ ﷺ ثَلَاثَةَ أَيَّامٍ وَلَيَالِيَهُنَّ لِلْمُسَافِرِ، وَيَوْمًا وَلَيْلَةً لِلْمُقِيمِ» (صحيح مسلم 276) • «جُعِلَتْ لِيَ الأَرْضُ مَسْجِدًا وَطَهُورًا» (صحيح البخاري 335)",
+    "sources": "صحيح البخاري 335 • صحيح مسلم 276 • الفقه الميسّر"
   }
 ];
 
