@@ -1578,7 +1578,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.77" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.78" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -2311,6 +2311,9 @@
       sessionStorage.removeItem(ADMIN_SESSION_KEY);
       sessionStorage.removeItem(ADMIN_USER_SESSION_KEY);
       sessionStorage.removeItem(ADMIN_LAST_ACTIVE_KEY);
+      if (window.firebase && typeof window.firebase.auth === "function" && window.firebase.auth().currentUser) {
+        window.firebase.auth().signOut().catch(() => {});
+      }
     } catch {}
   }
 
@@ -2352,7 +2355,10 @@
       const sess = JSON.parse(raw);
       if (!sess || !sess.username) return null;
       if (sess.isSuperAdmin || String(sess.username).toLowerCase() === "admin") {
-        return { username: "admin", displayName: "admin", isSuperAdmin: true, permissions: [...ALL_DELEGATABLE_KEYS, "adm-display", "adm-users"] };
+        return { username: sess.username || "admin", displayName: sess.displayName || "admin", isSuperAdmin: true, firebaseAuth: !!sess.firebaseAuth, permissions: [...ALL_DELEGATABLE_KEYS, "adm-display", "adm-users"] };
+      }
+      if (sess.firebaseAuth) {
+        return { username: sess.username, displayName: sess.displayName || sess.username, isSuperAdmin: false, firebaseAuth: true, permissions: Array.isArray(sess.permissions) ? sess.permissions.filter(k => k !== "adm-users" && k !== "adm-display") : [] };
       }
       // Re-verify sub-user dynamically against STORE so revoked/edited permissions apply immediately
       const liveUser = getAdminUsers().find(u => u && String(u.username || "").toLowerCase() === String(sess.username).toLowerCase());
@@ -2484,7 +2490,7 @@
     if (_adminPanelLoadPromise) return _adminPanelLoadPromise;
     _adminPanelLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/admin-panel.js?v=10.77";
+      s.src = "js/admin-panel.js?v=10.78";
       s.onload = () => resolve(!!(window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel));
       s.onerror = () => { _adminPanelLoadPromise = null; resolve(false); };
       document.head.appendChild(s);
@@ -2577,7 +2583,7 @@
     // Login Form (Primary Super-Admin "admin" + Delegated Sub-Users with Granular Permissions)
     const loginForm = document.getElementById("admin-login-form");
     if (loginForm) {
-      loginForm.addEventListener("submit", (e) => {
+      loginForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const u = (document.getElementById("admin-user").value || "").trim();
         const p = (document.getElementById("admin-pass").value || "").trim();
@@ -2603,6 +2609,45 @@
           };
           if (err) { err.style.display = "block"; err.textContent = lockMsg[getLang()] || lockMsg.nb; }
           return;
+        }
+
+        // 0. Server-Verified Firebase Auth (Email/Password + Custom Claims) when an email address is entered
+        if (u.includes("@") && window.firebase && typeof window.firebase.auth === "function") {
+          try {
+            const cred = await window.firebase.auth().signInWithEmailAndPassword(u, p);
+            const tok = cred && cred.user ? await cred.user.getIdTokenResult(true) : null;
+            const claims = (tok && tok.claims) || {};
+            const isFbSuper = claims.superAdmin === true;
+            const isFbAdmin = isFbSuper || claims.admin === true;
+            if (!isFbAdmin) {
+              try { await window.firebase.auth().signOut(); } catch {}
+              recordFailedLoginAttempt();
+              if (err) { err.style.display = "block"; err.textContent = tAdm("wrongCreds"); }
+              return;
+            }
+            resetFailedLoginAttempts();
+            const perms = isFbSuper
+              ? [...ALL_DELEGATABLE_KEYS, "adm-display", "adm-users"]
+              : (Array.isArray(claims.permissions) && claims.permissions.length ? claims.permissions.filter(k => k !== "adm-users" && k !== "adm-display") : [...ALL_DELEGATABLE_KEYS]);
+            sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+            touchAdminSessionActivity();
+            sessionStorage.setItem(ADMIN_USER_SESSION_KEY, JSON.stringify({
+              username: cred.user.email || u,
+              displayName: cred.user.displayName || cred.user.email || u,
+              isSuperAdmin: isFbSuper,
+              firebaseAuth: true,
+              permissions: perms
+            }));
+            clearAdminDomPanels();
+            closeModalById("modal-admin-login");
+            renderAdminPanel();
+            openModalById("modal-admin-panel");
+            return;
+          } catch (fbErr) {
+            recordFailedLoginAttempt();
+            if (err) { err.style.display = "block"; err.textContent = tAdm("wrongCreds"); }
+            return;
+          }
         }
 
         // 1. Primary Super-Admin "admin" — always has full permissions

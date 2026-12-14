@@ -19,10 +19,12 @@
  */
 export default {
   async fetch(request, env) {
-    const allowedOrigin = env.ALLOWED_ORIGIN || "https://norkultursenter.no";
-    const reqOrigin = request.headers.get("Origin") || "";
+    const allowedList = (env.ALLOWED_ORIGINS || env.ALLOWED_ORIGIN || "https://norkultursenter.no,https://abedsh1977-arch.github.io")
+      .split(",").map((s) => s.trim()).filter(Boolean);
+    const reqOrigin = (request.headers.get("Origin") || "").trim();
+    const isAllowed = Boolean(reqOrigin && allowedList.includes(reqOrigin));
     const corsHeaders = {
-      "Access-Control-Allow-Origin": allowedOrigin,
+      "Access-Control-Allow-Origin": isAllowed ? reqOrigin : allowedList[0],
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
       "Vary": "Origin",
@@ -30,7 +32,7 @@ export default {
       "Cache-Control": "no-store"
     };
 
-    if (reqOrigin && reqOrigin !== allowedOrigin) {
+    if (!isAllowed) {
       return new Response(JSON.stringify({ error: "Forbidden origin" }), {
         status: 403,
         headers: { ...corsHeaders, "Content-Type": "application/json" }

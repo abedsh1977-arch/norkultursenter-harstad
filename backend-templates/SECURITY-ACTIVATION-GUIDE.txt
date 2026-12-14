@@ -1,0 +1,37 @@
+===========================================================================
+NOR KULTURSENTER HARSTAD — PHASE 3 SECURITY & GDPR ACTIVATION GUIDE (0 NOK)
+دليل تفعيل الأمان المؤسسي وحماية البيانات (GDPR) — مجاناً بالكامل
+===========================================================================
+
+1) Firestore Security Rules (قواعد حماية قاعدة البيانات)
+   - Open Firebase Console -> Firestore Database -> Rules
+   - Copy the full content of `backend-templates/firestore.rules` and click Publish.
+   - Effect:
+     * Public visitors can ONLY update fuel prices on the 6 official Harstad stations
+       (cannot create spam stations or modify station names/links).
+     * Public site content (`nks_public`) can ONLY be written by Firebase-authenticated admins.
+     * Private GDPR data (`nks_private`) is readable/writable ONLY by `superAdmin`.
+
+2) Firebase Authentication for Admins (تفعيل الدخول الحقيقي للإدارة)
+   - Open Firebase Console -> Authentication -> Sign-in method -> Enable "Email/Password".
+   - Create an account for the Super-Admin (e.g. admin@norkultursenter.no).
+   - Assign Custom Claim `{"superAdmin": true, "admin": true}` via Firebase Admin SDK / CLI:
+       admin.auth().setCustomUserClaims(uid, { superAdmin: true, admin: true });
+   - Once created, sign into the site's Admin Login modal using that email & password!
+     (The existing local RBAC login remains active during transition.)
+
+3) Firebase App Check (حماية مجانية ضد البوتات — reCAPTCHA v3)
+   - Open Firebase Console -> App Check -> Register your web app with reCAPTCHA v3.
+   - Enforce App Check on Cloud Firestore to prevent automated fuel-price spam.
+
+4) Strict CSP (Content Security Policy) — Already Active in Phase 3!
+   - `'unsafe-inline'` has been completely removed from `script-src` in both `index.html`
+     and `greetings.html`.
+   - All inline scripts were moved to `js/boot-init.js`, `js/sw-register.js`, and
+     `js/greetings-page.js`.
+   - `connect-src` is restricted strictly to the official APIs used by the portal.
+
+5) Vipps Recurring Cloudflare Worker (`backend-templates/vipps-recurring-worker.js`)
+   - Now rejects requests with missing or unauthorized `Origin` headers (HTTP 403).
+   - Set environment variable `ALLOWED_ORIGINS` to:
+       https://norkultursenter.no,https://abedsh1977-arch.github.io

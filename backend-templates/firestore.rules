@@ -1,27 +1,45 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Public read-only site content; writes restricted to authenticated admins
+    // 1. Public read-only site content; writes strictly restricted to Firebase-authenticated admins
     match /nks_public/{docId} {
       allow read: if true;
-      allow write: if request.auth != null && request.auth.token.admin == true;
+      allow write: if request.auth != null && (request.auth.token.admin == true || request.auth.token.superAdmin == true);
     }
 
-    // Community fuel prices with strict schema, timestamp & realistic range validation (Harstad)
+    // 2. Harstad Community Fuel Prices:
+    //    - Public visitors may ONLY update prices on the 6 official Harstad stations (cannot create spam docs or alter station metadata)
+    //    - Creating/deleting stations is restricted to authenticated admins
     match /nks_fuel/{stationId} {
       allow read: if true;
-      allow write: if request.resource.data.diesel is number
-                   && request.resource.data.diesel >= 12 && request.resource.data.diesel <= 45
-                   && request.resource.data.petrol95 is number
-                   && request.resource.data.petrol95 >= 12 && request.resource.data.petrol95 <= 45
-                   && request.resource.data.updatedAt is string
-                   && request.resource.data.updatedAt.size() >= 10
-                   && request.resource.data.keys().hasOnly(['id', 'brand', 'name', 'address', 'mapsUrl', 'diesel', 'petrol95', 'updatedAt', 'updatedBy']);
+      allow create, delete: if request.auth != null && (request.auth.token.admin == true || request.auth.token.superAdmin == true);
+      allow update: if stationId in [
+                      'fs_unox_seljestad',
+                      'fs_circlek_harstad',
+                      'fs_yx_harstad',
+                      'fs_st1_bergseng',
+                      'fs_st1_asby',
+                      'fs_circlek_kanebogen'
+                    ]
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['diesel', 'petrol95', 'updatedAt', 'updatedBy'])
+                    && request.resource.data.diesel is number
+                    && request.resource.data.diesel >= 12 && request.resource.data.diesel <= 45
+                    && request.resource.data.petrol95 is number
+                    && request.resource.data.petrol95 >= 12 && request.resource.data.petrol95 <= 45
+                    && request.resource.data.updatedAt is string
+                    && request.resource.data.updatedAt.size() >= 10 && request.resource.data.updatedAt.size() <= 40
+                    && request.resource.data.updatedBy is string
+                    && request.resource.data.updatedBy.size() <= 40;
     }
 
-    // Strictly private GDPR members registry & recurring donor pledges (Super-Admin only)
+    // 3. Strictly private GDPR members registry & recurring donor pledges (Super-Admin only)
     match /nks_private/{docId} {
       allow read, write: if request.auth != null && request.auth.token.superAdmin == true;
+    }
+
+    // 4. Default deny everything else
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }
