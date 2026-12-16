@@ -2,7 +2,7 @@
 (function () {
   if ("serviceWorker" in navigator && /^https?:$/i.test(location.protocol)) {
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js?v=10.93").catch(function () {});
+      navigator.serviceWorker.register("sw.js?v=10.94").catch(function () {});
     });
   }
 })();

@@ -11,7 +11,7 @@
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
-    hydrateCommunityToolsDefaults, importMembersSpreadsheet, DEFAULT_BOARD_COMMITTEES, getBoardCommitteeByKey, isDeputyBoardMember, isLoggedIn, isRtlCode, isSafeHttpsUrl,
+    hydrateCommunityToolsDefaults, importMembersSpreadsheet, DEFAULT_BOARD_COMMITTEES, getBoardCommitteeByKey, isDeputyBoardMember, isGenericBoardPlaceholderName, isLoggedIn, isRtlCode, isSafeHttpsUrl,
     isSuperAdmin, logAdminAction, mergeVisibility, normalizeNorwayPhone, openModalById, parseNorwegianFnr,
     pickLang, resetTranslateReport, safeMediaUrl, sanitizeCsvCell, saveStore, setAdminUsers,
     syncNewsPhotoToGallery, tAdm, tMain, wasRegisteredBefore15, watermarkImgHtml
@@ -38,18 +38,18 @@
     auditTitle: { nb: "📋 Aktivitetslogg for administratorer (siste 25)", en: "📋 Admin Activity Audit Log (Last 25 Actions)", ar: "📋 سجل نشاط المشرفين (آخر 25 عملية)", so: "📋 Diiwaanka Hawlaha Maamulka (25-kii u dambeeyay)", tr: "📋 Yönetici İşlem Günlüğü (Son 25 İşlem)", ku: "📋 Tomara Çalakiyên Rêveberan (25 yên dawî)", ur: "📋 منتظم کی سرگرمیوں کا ریکارڈ (آخری 25)", fa: "📋 گزارش فعالیت مدیران (۲۵ مورد آخر)", ps: "📋 د مدیرانو د فعالیتونو ریکارډ (وروستي ۲۵)" },
     clearLog: { nb: "Tøm logg", en: "Clear Log", ar: "مسح السجل", so: "Nadiifi", tr: "Günlüğü Temizle", ku: "Tomarê Paqij bike", ur: "ریکارڈ صاف کریں", fa: "پاک کردن گزارش", ps: "ریکارډ پاکول" },
     bmTypeLbl:  { nb: "Medlemstype", en: "Member Category", ar: "نوع العضوية في المجلس", so: "Nooca Xubinnimada", tr: "Üyelik Türü", ku: "Cureyê Endamtiyê", ur: "رکنیت کی قسم", fa: "نوع عضویت در هیئت مدیره", ps: "د غړیتوب ډول" },
-    bmRegOpt:   { nb: "🏛️ Fast styremedlem (1–7, inkl. nestleder)", en: "🏛️ Regular Board Member (1–7, incl. Vice Chair)", ar: "🏛️ عضو أساسي (1–7، بمن فيهم نائب الرئيس)", so: "🏛️ Xubin Rasmi ah (1–7, oo uu ku jiro Ku-xigeenka)", tr: "🏛️ Asıl Üye (1–7, Bşk. Yrd. dahil)", ku: "🏛️ Endamê Sereke (1–7, Cîgirê Serok jî)", ur: "🏛️ بنیادی رکن (1–7، بشمول نائب صدر)", fa: "🏛️ عضو اصلی (۱–۷، شامل نایب رئیس)", ps: "🏛️ اصلي غړی (۱–۷، د مرستیال په ګډون)" },
-    bmDepOpt:   { nb: "🛡️ Varamedlem / Reserve (1–3)", en: "🛡️ Reserve / Alternate Member (1–3)", ar: "🛡️ عضو احتياط إضافي (1–3)", so: "🛡️ Xubin Kayd ah (1–3)", tr: "🛡️ Yedek Üye (1–3)", ku: "🛡️ Endamê Yedek (1–3)", ur: "🛡️ احتیاطی / متبادل رکن (1–3)", fa: "🛡️ عضو علی‌البدل / احتیاطی (۱–۳)", ps: "🛡️ اضافي احتیاطي غړی (۱–۳)" },
+    bmRegOpt:   { nb: "Fast styremedlem (1–7, inkl. nestleder)", en: "Regular Board Member (1–7, incl. Vice Chair)", ar: "عضو أساسي (1–7، بمن فيهم نائب الرئيس)", so: "Xubin Rasmi ah (1–7, oo uu ku jiro Ku-xigeenka)", tr: "Asıl Üye (1–7, Bşk. Yrd. dahil)", ku: "Endamê Sereke (1–7, Cîgirê Serok jî)", ur: "بنیادی رکن (1–7، بشمول نائب صدر)", fa: "عضو اصلی (۱–۷، شامل نایب رئیس)", ps: "اصلي غړی (۱–۷، د مرستیال په ګډون)" },
+    bmDepOpt:   { nb: "Varamedlem / Reserve (1–3)", en: "Reserve / Alternate Member (1–3)", ar: "عضو احتياط إضافي (1–3)", so: "Xubin Kayd ah (1–3)", tr: "Yedek Üye (1–3)", ku: "Endamê Yedek (1–3)", ur: "احتیاطی / متبادل رکن (1–3)", fa: "عضو علی‌البدل / احتیاطی (۱–۳)", ps: "اضافي احتیاطي غړی (۱–۳)" },
     bmOrderLbl: { nb: "Rekkefølge (nr.)", en: "Display Order (#)", ar: "ترتيب العرض (رقم)", so: "Nambarka Kala-horreynta", tr: "Görüntüleme Sırası", ku: "Rêza Nîşandanê", ur: "ترتیب نمبر", fa: "ترتیب نمایش (شماره)", ps: "د ښودلو ترتیب (شمېره)" },
-    bmRegHead:  { nb: "🏛️ Faste styremedlemmer", en: "🏛️ Regular Board Members", ar: "🏛️ الأعضاء الأساسيون في مجلس الإدارة", so: "🏛️ Xubnaha Rasmiga ah", tr: "🏛️ Asıl Yönetim Kurulu Üyeleri", ku: "🏛️ Endamên Sereke", ur: "🏛️ بنیادی ارکان", fa: "🏛️ اعضای اصلی هیئت مدیره", ps: "🏛️ اصلي غړي" },
-    bmDepHead:  { nb: "🛡️ Varamedlemmer (Reserve)", en: "🛡️ Deputy / Reserve Members", ar: "🛡️ الأعضاء الاحتياطيون لمجلس الإدارة", so: "🛡️ Xubnaha Kaydka", tr: "🛡️ Yedek Yönetim Kurulu Üyeleri", ku: "🏛️ Endamên Cîgir (Yedek)", ur: "🏛️ متبادل / احتیاطی ارکان", fa: "🏛️ اعضای علی‌البدل (احتیاطی)", ps: "🏛️ احتیاطي غړي" },
-    bmRegTag:   { nb: "🏛️ Fast", en: "🏛️ Regular", ar: "🏛️ أساسي", so: "🏛️ Rasmi", tr: "🏛️ Asıl", ku: "🏛️ Sereke", ur: "🏛️ بنیادی", fa: "🏛️ اصلی", ps: "🏛️ اصلي" },
-    bmDepTag:   { nb: "🛡️ Vara", en: "🛡️ Reserve", ar: "🛡️ احتياط", so: "🛡️ Kayd", tr: "🛡️ Yedek", ku: "🛡️ Cîgir", ur: "🛡️ متبادل", fa: "🏛️ علی‌البدل", ps: "🏛️ احتیاطي" },
+    bmRegHead:  { nb: "Faste styremedlemmer", en: "Regular Board Members", ar: "الأعضاء الأساسيون في مجلس الإدارة", so: "Xubnaha Rasmiga ah", tr: "Asıl Yönetim Kurulu Üyeleri", ku: "Endamên Sereke", ur: "بنیادی ارکان", fa: "اعضای اصلی هیئت مدیره", ps: "اصلي غړي" },
+    bmDepHead:  { nb: "Varamedlemmer (Reserve)", en: "Reserve Board Members", ar: "الأعضاء الاحتياطيون لمجلس الإدارة", so: "Xubnaha Kaydka", tr: "Yedek Yönetim Kurulu Üyeleri", ku: "Endamên Yedek", ur: "احتیاطی / متبادل ارکان", fa: "اعضای علی‌البدل (احتیاطی)", ps: "احتیاطي غړي" },
+    bmRegTag:   { nb: "Fast", en: "Regular", ar: "أساسي", so: "Rasmi", tr: "Asıl", ku: "Sereke", ur: "بنیادی", fa: "اصلی", ps: "اصلي" },
+    bmDepTag:   { nb: "Vara", en: "Reserve", ar: "احتياط", so: "Kayd", tr: "Yedek", ku: "Yedek", ur: "احتیاطی", fa: "علی‌البدل", ps: "احتیاطي" },
     bmSaveEdit: { nb: "💾 Lagre endring", en: "💾 Save Changes", ar: "💾 حفظ التعديل", so: "💾 Kaydi isbeddelka", tr: "💾 Değişiklikleri Kaydet", ku: "💾 Guhertinê Tomar bike", ur: "💾 ترمیم محفوظ کریں", fa: "💾 ذخیره تغییرات", ps: "💾 بدلون ثبت کړئ" },
     bmCancel:   { nb: "Avbryt", en: "Cancel", ar: "إلغاء", so: "Jooji", tr: "İptal", ku: "Betal bike", ur: "منسوخ", fa: "انصراف", ps: "لغوه" },
     bmCommLbl:  { nb: "Fagkomité (Arbeidsplan 2026–2028)", en: "Specialized Committee (2026–2028 Plan)", ar: "اللجنة التخصصية المُشرف عليها (خطة 2026–2028)", so: "Guddiga Hoosaadka (Qorshaha 2026–2028)", tr: "Sorumlu Olduğu Uzmanlık Komitesi (2026–2028)", ku: "Komîteya Pisporî ya Berpirs (Plana 2026–2028)", ur: "نگرانی کی خصوصی کمیٹی (منصوبہ 2026–2028)", fa: "کمیته تخصصی تحت سرپرستی (برنامه ۲۰۲۶–۲۰۲۸)", ps: "تخصصي کمېټه چې څارنه یې کوي (پلان ۲۰۲۶–۲۰۲۸)" },
     bmCommNone: { nb: "— Ingen fast komité (Leder / Nestleder / Vara)", en: "— No specific committee (Chair / Vice Chair / Reserve)", ar: "— بدون لجنة محددة (الرئيس / نائب الرئيس / احتياط)", so: "— Guddi gaar ah ma laha (Guddoomiye / Kayd)", tr: "— Belirli komite yok (Başkan / Yedek)", ku: "— Bê komîteya taybet (Serok / Yedek)", ur: "— کوئی مخصوص کمیٹی نہیں (صدر / نائب صدر / احتیاطی)", fa: "— بدون کمیته مشخص (رئیس / نایب رئیس / علی‌البدل)", ps: "— بې له ځانګړې کمېټې (رئیس / مرستیال / احتیاطي)" },
-    bmFillComm: { nb: "📋 Fyll inn offisiell rolle og oppgaver for valgt komité", en: "📋 Auto-fill Official Role & Tasks for Selected Committee", ar: "📋 تعبئة الدور والمهام الرسمية للجنة المختارة", so: "📋 Buuxi doorka iyo hawlaha rasmiga ah ee guddiga", tr: "📋 Seçili Komitenin Resmi Rol ve Görevlerini Doldur", ku: "📋 Rol û erkên fermî yên komîteyê bixweber dagire", ur: "📋 منتخب کمیٹی کا سرکاری کردار اور ذمہ داریاں بھریں", fa: "📋 تکمیل خودکار نقش و وظایف رسمی کمیته انتخاب‌شده", ps: "📋 د ټاکل شوې کمېټې رسمي رول او دندې ډکول" },
+    bmFillComm: { nb: "Fyll inn offisiell rolle og oppgaver for valgt komité", en: "Auto-fill Official Role & Tasks for Selected Committee", ar: "تعبئة الدور والمهام الرسمية للجنة المختارة", so: "Buuxi doorka iyo hawlaha rasmiga ah ee guddiga", tr: "Seçili Komitenin Resmi Rol ve Görevlerini Doldur", ku: "Rol û erkên fermî yên komîteyê bixweber dagire", ur: "منتخب کمیٹی کا سرکاری کردار اور ذمہ داریاں بھریں", fa: "تکمیل خودکار نقش و وظایف رسمی کمیته انتخاب‌شده", ps: "د ټاکل شوې کمېټې رسمي رول او دندې ډکول" },
     bdCommDisp: { nb: "📋 De 5 fagkomiteene i styrevinduet", en: "📋 5 Specialized Committees in Board Modal", ar: "📋 قسم اللجان الخمس التخصصية في نافذة مجلس الإدارة", so: "📋 5-ta Guddi Hoosaad ee daaqadda guddiga", tr: "📋 Yönetim Penceresinde 5 Uzmanlık Komitesi", ku: "📋 Beşa 5 Komîteyên Pisporî di pencereya desteyê de", ur: "📋 بورڈ ونڈو میں 5 خصوصی کمیٹیوں کا سیکشن", fa: "📋 بخش ۵ کمیته تخصصی در پنجره هیئت مدیره", ps: "📋 د مدیره پلاوي په کړکۍ کې د ۵ تخصصي کمېټو برخه" },
     encQRef:   { nb: "📖 Koranen (henvisning – valgfritt)", en: "📖 Quran Reference (optional)", ar: "📖 الدليل من القرآن الكريم (اختياري)", so: "📖 Caddeynta Qur'aanka (ikhtiyaari)", tr: "📖 Kur'an Delili (isteğe bağlı)", ku: "📖 Delîl ji Quranê (bijarte)", ur: "📖 قرآنی دلیل (اختیاری)", fa: "📖 دلیل از قرآن کریم (اختیاری)", ps: "📖 د قرآن دلیل (اختیاري)" },
     encHRef:   { nb: "📜 Autentisk Sunnah (henvisning – valgfritt)", en: "📜 Authentic Sunnah Reference (optional)", ar: "📜 الدليل من السنة الصحيحة (اختياري)", so: "📜 Sunnada Saxiixa (ikhtiyaari)", tr: "📜 Sahih Sünnet Delili (isteğe bağlı)", ku: "📜 Delîl ji Sunnetê (bijarte)", ur: "📜 صحیح سنت کی دلیل (اختیاری)", fa: "📜 دلیل از سنت صحیح (اختیاری)", ps: "📜 د صحیح سنت دلیل (اختیاري)" },
@@ -977,7 +977,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.93" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.94" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -2184,7 +2184,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.93" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.94" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -2335,7 +2335,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.93" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.94" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -4159,11 +4159,12 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=10.94" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
         <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
-        <td>${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-bd-chk" data-id="${b.id}" ${b.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}<strong>${escapeHtml(pickLang(b.name, lang))}</strong> <span class="board-type-pill ${isDep ? "is-deputy" : "is-regular"}" style="font-size:0.7rem;padding:1px 7px;margin-inline-start:4px;">${escapeHtml(ext9(isDep ? "bmDepTag" : "bmRegTag", lang))}</span></td>
-        <td>${escapeHtml(pickLang(b.roleBadge, lang))}${(() => { const cm = b.committeeKey ? getBoardCommitteeByKey(b.committeeKey) : null; return cm ? `<div style="margin-top:3px;"><span style="display:inline-flex;align-items:center;gap:4px;font-size:0.72rem;font-weight:700;padding:1px 7px;border-radius:99px;background:#fef8e7;color:#78350f;border:1px solid #e5c166;">${cm.icon} ${cm.num}. ${escapeHtml(pickLang(cm.name, lang))}</span></div>` : ""; })()}</td>
+        <td>${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-bd-chk" data-id="${b.id}" ${b.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}<strong>${escapeHtml(pickLang(b.name, lang))}</strong> <span class="board-type-pill ${isDep ? "is-deputy" : "is-regular"}" style="font-size:0.7rem;padding:1px 7px;margin-inline-start:4px;">${_admIco3d(isDep ? "dsb-shield" : "member")}<span>${escapeHtml(ext9(isDep ? "bmDepTag" : "bmRegTag", lang))}</span></span></td>
+        <td>${escapeHtml(pickLang(b.roleBadge, lang))}${(() => { const cm = b.committeeKey ? getBoardCommitteeByKey(b.committeeKey) : null; return cm ? `<div style="margin-top:3px;"><span style="display:inline-flex;align-items:center;gap:4px;font-size:0.72rem;font-weight:700;padding:2px 8px;border-radius:99px;background:#fef8e7;color:#78350f;border:1px solid #e5c166;">${_admIco3d(cm.iconKey || "bylaws")}<span>${cm.num}. ${escapeHtml(pickLang(cm.name, lang))}</span></span></div>` : ""; })()}</td>
         <td dir="ltr">${escapeHtml(b.email)}</td>
         <td style="white-space:nowrap;">
           <button type="button" class="btn btn-outline btn-sm adm-edit-board" data-id="${b.id}">${escapeHtml(tMain("btnEdit"))}</button>
@@ -4171,9 +4172,9 @@
         </td>
       </tr>`;
     const boardRows = `
-      <tr class="adm-board-grp-row is-regular"><td colspan="5"><strong>${escapeHtml(ext9("bmRegHead", lang))} (${admRegBoard.length})</strong></td></tr>
+      <tr class="adm-board-grp-row is-regular"><td colspan="5"><strong class="nks-heading-ico">${_admIco3d("member")}<span>${escapeHtml(ext9("bmRegHead", lang))} (${admRegBoard.length})</span></strong></td></tr>
       ${admRegBoard.map((b, i) => _buildAdmBoardRow(b, i, false)).join("")}
-      <tr class="adm-board-grp-row is-deputy"><td colspan="5"><strong>${escapeHtml(ext9("bmDepHead", lang))} (${admDepBoard.length})</strong></td></tr>
+      <tr class="adm-board-grp-row is-deputy"><td colspan="5"><strong class="nks-heading-ico">${_admIco3d("dsb-shield")}<span>${escapeHtml(ext9("bmDepHead", lang))} (${admDepBoard.length})</span></strong></td></tr>
       ${admDepBoard.map((b, i) => _buildAdmBoardRow(b, i, true)).join("")}
     `;
 
@@ -4544,9 +4545,9 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <select id="bm-committee" class="form-control" style="flex:1 1 260px;">
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
-            ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.icon} ${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
+            ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm" id="bm-fill-comm">${escapeHtml(ext9("bmFillComm", lang))}</button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=10.94" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -4643,16 +4644,17 @@
       const ordRaw = Number(document.getElementById("bm-order") ? document.getElementById("bm-order").value : 0);
       const existingRec = editingBoardId ? (STORE.board || []).find(b => b.id === editingBoardId) : null;
       // Use exact verified 9-language official committee translations when text matches the selected committee preset
+      const finalName = (commDef && nm === pickLang(commDef.leadTitle, lang)) ? JSON.parse(JSON.stringify(commDef.leadTitle)) : trName;
       const finalRole = (commDef && rl === pickLang(commDef.roleBadge, lang)) ? JSON.parse(JSON.stringify(commDef.roleBadge)) : trRole;
       const finalBio = (commDef && bi === pickLang(commDef.tasks, lang)) ? JSON.parse(JSON.stringify(commDef.tasks)) : trBio;
       const rec = {
         id: editingBoardId || ("b_" + Date.now()),
         memberType: mType,
         committeeKey: commKey,
-        _boardSchemaVer: 3,
+        _boardSchemaVer: 4,
         sortOrder: (Number.isFinite(ordRaw) && ordRaw > 0) ? Math.round(ordRaw) : ((STORE.board || []).filter(x => (mType === "deputy" ? isDeputyBoardMember(x) : !isDeputyBoardMember(x))).length + 1),
         visible: existingRec ? (existingRec.visible !== false) : true,
-        name: trName,
+        name: finalName,
         roleBadge: finalRole,
         email: document.getElementById("bm-email").value.trim() || "post@norkultursenter.no",
         phone: document.getElementById("bm-phone").value.trim(),
@@ -4686,10 +4688,14 @@
       const sel = document.getElementById("bm-committee");
       const cm = sel ? getBoardCommitteeByKey(sel.value) : null;
       if (!cm) return;
+      const nmInp = document.getElementById("bm-name");
       const rlInp = document.getElementById("bm-role");
       const biInp = document.getElementById("bm-bio");
       const tpSel = document.getElementById("bm-type");
       if (tpSel) tpSel.value = "regular";
+      if (nmInp && (!nmInp.value.trim() || isGenericBoardPlaceholderName({ name: nmInp.value }))) {
+        nmInp.value = pickLang(cm.leadTitle, lang);
+      }
       if (rlInp) rlInp.value = pickLang(cm.roleBadge, lang);
       if (biInp) biInp.value = pickLang(cm.tasks, lang);
     });
@@ -6050,8 +6056,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);">${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `🏛️ ${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;">${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `🛡️ ${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=10.94" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=10.94" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
