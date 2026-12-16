@@ -11,7 +11,7 @@
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
-    hydrateCommunityToolsDefaults, importMembersSpreadsheet, isLoggedIn, isRtlCode, isSafeHttpsUrl,
+    hydrateCommunityToolsDefaults, importMembersSpreadsheet, isDeputyBoardMember, isLoggedIn, isRtlCode, isSafeHttpsUrl,
     isSuperAdmin, logAdminAction, mergeVisibility, normalizeNorwayPhone, openModalById, parseNorwegianFnr,
     pickLang, resetTranslateReport, safeMediaUrl, sanitizeCsvCell, saveStore, setAdminUsers,
     syncNewsPhotoToGallery, tAdm, tMain, wasRegisteredBefore15, watermarkImgHtml
@@ -37,6 +37,16 @@
     fuelStSub: { nb: "Drivstoffstasjoner i Harstad (enkeltvis):", en: "Harstad Fuel Stations (Individual Show/Hide):", ar: "محطات الوقود في هارستاد (إظهار/إخفاء فردي):", so: "Kaalimaha Shidaalka Harstad (Mid mid):", tr: "Harstad Akaryakıt İstasyonları (Tek Tek):", ku: "Îstasyonên Şewatê li Harstad (Yek bi yek):", ur: "ہارسٹاڈ ایندھن اسٹیشنز (انفرادی):", fa: "ایستگاه‌های تیل هارستاد (فردی):", ps: "د هارسټاد د تیلو پمپونه (جلا جلا):" },
     auditTitle: { nb: "📋 Aktivitetslogg for administratorer (siste 25)", en: "📋 Admin Activity Audit Log (Last 25 Actions)", ar: "📋 سجل نشاط المشرفين (آخر 25 عملية)", so: "📋 Diiwaanka Hawlaha Maamulka (25-kii u dambeeyay)", tr: "📋 Yönetici İşlem Günlüğü (Son 25 İşlem)", ku: "📋 Tomara Çalakiyên Rêveberan (25 yên dawî)", ur: "📋 منتظم کی سرگرمیوں کا ریکارڈ (آخری 25)", fa: "📋 گزارش فعالیت مدیران (۲۵ مورد آخر)", ps: "📋 د مدیرانو د فعالیتونو ریکارډ (وروستي ۲۵)" },
     clearLog: { nb: "Tøm logg", en: "Clear Log", ar: "مسح السجل", so: "Nadiifi", tr: "Günlüğü Temizle", ku: "Tomarê Paqij bike", ur: "ریکارڈ صاف کریں", fa: "پاک کردن گزارش", ps: "ریکارډ پاکول" },
+    bmTypeLbl:  { nb: "Medlemstype", en: "Member Category", ar: "نوع العضوية في المجلس", so: "Nooca Xubinnimada", tr: "Üyelik Türü", ku: "Cureyê Endamtiyê", ur: "رکنیت کی قسم", fa: "نوع عضویت در هیئت مدیره", ps: "د غړیتوب ډول" },
+    bmRegOpt:   { nb: "🏛️ Fast styremedlem (1–7)", en: "🏛️ Regular Board Member (1–7)", ar: "🏛️ عضو أساسي (1–7)", so: "🏛️ Xubin Rasmi ah (1–7)", tr: "🏛️ Asıl Üye (1–7)", ku: "🏛️ Endamê Sereke (1–7)", ur: "🏛️ بنیادی رکن (1–7)", fa: "🏛️ عضو اصلی (۱–۷)", ps: "🏛️ اصلي غړی (۱–۷)" },
+    bmDepOpt:   { nb: "🛡️ Varamedlem / Reserve (1–3)", en: "🛡️ Deputy / Reserve Member (1–3)", ar: "🛡️ عضو احتياط (1–3)", so: "🛡️ Xubin Kayd ah (1–3)", tr: "🛡️ Yedek Üye (1–3)", ku: "🛡️ Endamê Cîgir (1–3)", ur: "🛡️ متبادل / احتیاطی رکن (1–3)", fa: "🛡️ عضو علی‌البدل / احتیاطی (۱–۳)", ps: "🛡️ احتیاطي غړی (۱–۳)" },
+    bmOrderLbl: { nb: "Rekkefølge (nr.)", en: "Display Order (#)", ar: "ترتيب العرض (رقم)", so: "Nambarka Kala-horreynta", tr: "Görüntüleme Sırası", ku: "Rêza Nîşandanê", ur: "ترتیب نمبر", fa: "ترتیب نمایش (شماره)", ps: "د ښودلو ترتیب (شمېره)" },
+    bmRegHead:  { nb: "🏛️ Faste styremedlemmer", en: "🏛️ Regular Board Members", ar: "🏛️ الأعضاء الأساسيون في مجلس الإدارة", so: "🏛️ Xubnaha Rasmiga ah", tr: "🏛️ Asıl Yönetim Kurulu Üyeleri", ku: "🏛️ Endamên Sereke", ur: "🏛️ بنیادی ارکان", fa: "🏛️ اعضای اصلی هیئت مدیره", ps: "🏛️ اصلي غړي" },
+    bmDepHead:  { nb: "🛡️ Varamedlemmer (Reserve)", en: "🛡️ Deputy / Reserve Members", ar: "🛡️ الأعضاء الاحتياطيون لمجلس الإدارة", so: "🛡️ Xubnaha Kaydka", tr: "🛡️ Yedek Yönetim Kurulu Üyeleri", ku: "🏛️ Endamên Cîgir (Yedek)", ur: "🏛️ متبادل / احتیاطی ارکان", fa: "🏛️ اعضای علی‌البدل (احتیاطی)", ps: "🏛️ احتیاطي غړي" },
+    bmRegTag:   { nb: "🏛️ Fast", en: "🏛️ Regular", ar: "🏛️ أساسي", so: "🏛️ Rasmi", tr: "🏛️ Asıl", ku: "🏛️ Sereke", ur: "🏛️ بنیادی", fa: "🏛️ اصلی", ps: "🏛️ اصلي" },
+    bmDepTag:   { nb: "🛡️ Vara", en: "🛡️ Reserve", ar: "🛡️ احتياط", so: "🛡️ Kayd", tr: "🛡️ Yedek", ku: "🛡️ Cîgir", ur: "🛡️ متبادل", fa: "🏛️ علی‌البدل", ps: "🏛️ احتیاطي" },
+    bmSaveEdit: { nb: "💾 Lagre endring", en: "💾 Save Changes", ar: "💾 حفظ التعديل", so: "💾 Kaydi isbeddelka", tr: "💾 Değişiklikleri Kaydet", ku: "💾 Guhertinê Tomar bike", ur: "💾 ترمیم محفوظ کریں", fa: "💾 ذخیره تغییرات", ps: "💾 بدلون ثبت کړئ" },
+    bmCancel:   { nb: "Avbryt", en: "Cancel", ar: "إلغاء", so: "Jooji", tr: "İptal", ku: "Betal bike", ur: "منسوخ", fa: "انصراف", ps: "لغوه" },
     encQRef:   { nb: "📖 Koranen (henvisning – valgfritt)", en: "📖 Quran Reference (optional)", ar: "📖 الدليل من القرآن الكريم (اختياري)", so: "📖 Caddeynta Qur'aanka (ikhtiyaari)", tr: "📖 Kur'an Delili (isteğe bağlı)", ku: "📖 Delîl ji Quranê (bijarte)", ur: "📖 قرآنی دلیل (اختیاری)", fa: "📖 دلیل از قرآن کریم (اختیاری)", ps: "📖 د قرآن دلیل (اختیاري)" },
     encHRef:   { nb: "📜 Autentisk Sunnah (henvisning – valgfritt)", en: "📜 Authentic Sunnah Reference (optional)", ar: "📜 الدليل من السنة الصحيحة (اختياري)", so: "📜 Sunnada Saxiixa (ikhtiyaari)", tr: "📜 Sahih Sünnet Delili (isteğe bağlı)", ku: "📜 Delîl ji Sunnetê (bijarte)", ur: "📜 صحیح سنت کی دلیل (اختیاری)", fa: "📜 دلیل از سنت صحیح (اختیاری)", ps: "📜 د صحیح سنت دلیل (اختیاري)" },
     encSRef:   { nb: "📚 Vitenskapelige kilder (valgfritt)", en: "📚 Scholarly Sources (optional)", ar: "📚 المصادر العلمية الموثّقة (اختياري)", so: "📚 Ilaha Cilmiyeed (ikhtiyaari)", tr: "📚 Güvenilir Kaynaklar (isteğe bağlı)", ku: "📚 Çavkaniyên Zanistî (bijarte)", ur: "📚 علمی مصادر (اختیاری)", fa: "📚 منابع علمی معتبر (اختیاری)", ps: "📚 علمي سرچینې (اختیاري)" },
@@ -963,7 +973,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.90" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.91" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -2170,7 +2180,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.90" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.91" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -2321,7 +2331,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.90" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.91" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -4142,17 +4152,26 @@
       </tr>
     `).join("");
 
-    const boardRows = (STORE.board || []).map(b => `
-      <tr style="${b.visible === false ? "opacity:0.55;" : ""}">
-        <td>${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-bd-chk" data-id="${b.id}" ${b.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}<strong>${escapeHtml(pickLang(b.name, lang))}</strong></td>
+    const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
+    const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
+    const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
+    const _buildAdmBoardRow = (b, idx, isDep) => `
+      <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
+        <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
+        <td>${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-bd-chk" data-id="${b.id}" ${b.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}<strong>${escapeHtml(pickLang(b.name, lang))}</strong> <span class="board-type-pill ${isDep ? "is-deputy" : "is-regular"}" style="font-size:0.7rem;padding:1px 7px;margin-inline-start:4px;">${escapeHtml(ext9(isDep ? "bmDepTag" : "bmRegTag", lang))}</span></td>
         <td>${escapeHtml(pickLang(b.roleBadge, lang))}</td>
-        <td>${escapeHtml(b.email)}</td>
-        <td>
+        <td dir="ltr">${escapeHtml(b.email)}</td>
+        <td style="white-space:nowrap;">
           <button type="button" class="btn btn-outline btn-sm adm-edit-board" data-id="${b.id}">${escapeHtml(tMain("btnEdit"))}</button>
           <button type="button" class="btn btn-danger btn-sm adm-del-board" data-id="${b.id}">${escapeHtml(tMain("btnDelete"))}</button>
         </td>
-      </tr>
-    `).join("");
+      </tr>`;
+    const boardRows = `
+      <tr class="adm-board-grp-row is-regular"><td colspan="5"><strong>${escapeHtml(ext9("bmRegHead", lang))} (${admRegBoard.length})</strong></td></tr>
+      ${admRegBoard.map((b, i) => _buildAdmBoardRow(b, i, false)).join("")}
+      <tr class="adm-board-grp-row is-deputy"><td colspan="5"><strong>${escapeHtml(ext9("bmDepHead", lang))} (${admDepBoard.length})</strong></td></tr>
+      ${admDepBoard.map((b, i) => _buildAdmBoardRow(b, i, true)).join("")}
+    `;
 
     const catPills = (s.newsCategories || []).map(c => `
       <span class="filter-pill" style="display:inline-flex;align-items:center;gap:6px;">
@@ -4504,20 +4523,30 @@
       <!-- 3. Board of Directors Manager (with Qualifications & Experience Bio) -->
       <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("boardMgrHead"))}</h4>
       <div class="form-grid-2">
+        <div class="form-group"><label>${escapeHtml(ext9("bmTypeLbl", lang))}</label>
+          <select id="bm-type" class="form-control">
+            <option value="regular" ${!editB || !isDeputyBoardMember(editB) ? "selected" : ""}>${escapeHtml(ext9("bmRegOpt", lang))}</option>
+            <option value="deputy" ${editB && isDeputyBoardMember(editB) ? "selected" : ""}>${escapeHtml(ext9("bmDepOpt", lang))}</option>
+          </select>
+        </div>
+        <div class="form-group"><label>${escapeHtml(ext9("bmOrderLbl", lang))}</label><input type="number" id="bm-order" class="form-control" min="1" max="30" value="${editB ? escapeHtml(String(editB.sortOrder || 1)) : escapeHtml(String(admRegBoard.length + 1))}" /></div>
         <div class="form-group"><label>${escapeHtml(tAdm("colName"))} (${lang.toUpperCase()})</label><input type="text" id="bm-name" class="form-control" value="${editB ? escapeHtml(pickLang(editB.name, lang)) : ""}" /></div>
         <div class="form-group"><label>${escapeHtml(tAdm("lblRole"))} (${lang.toUpperCase()})</label><input type="text" id="bm-role" class="form-control" value="${editB ? escapeHtml(pickLang(editB.roleBadge, lang)) : ""}" /></div>
-        <div class="form-group"><label>${escapeHtml(tMain("lblEmail"))}</label><input type="email" id="bm-email" class="form-control" value="${editB ? escapeHtml(editB.email) : "post@norkultursenter.no"}" /></div>
-        <div class="form-group"><label>${escapeHtml(tMain("lblPhone"))}</label><input type="text" id="bm-phone" class="form-control" value="${editB ? escapeHtml(editB.phone || "") : ""}" /></div>
+        <div class="form-group"><label>${escapeHtml(tMain("lblEmail"))}</label><input type="email" id="bm-email" class="form-control" dir="ltr" value="${editB ? escapeHtml(editB.email) : "post@norkultursenter.no"}" /></div>
+        <div class="form-group"><label>${escapeHtml(tMain("lblPhone"))}</label><input type="text" id="bm-phone" class="form-control" dir="ltr" value="${editB ? escapeHtml(editB.phone || "") : ""}" /></div>
       </div>
       <div class="form-group">
         <label>${escapeHtml(tAdm("lblBio"))} (${lang.toUpperCase()})</label>
         <textarea id="bm-bio" rows="3" class="form-control">${editB ? escapeHtml(pickLang(editB.bio, lang)) : ""}</textarea>
       </div>
-      <button type="button" class="btn btn-gold btn-sm" id="bm-save">${escapeHtml(tAdm("btnAddBoard"))}</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn btn-gold btn-sm" id="bm-save">${editB ? escapeHtml(ext9("bmSaveEdit", lang)) : escapeHtml(tAdm("btnAddBoard"))}</button>
+        ${editB ? `<button type="button" class="btn btn-outline btn-sm" id="bm-cancel">${escapeHtml(ext9("bmCancel", lang))}</button>` : ""}
+      </div>
 
       <div class="table-responsive" style="margin-top:12px;">
         <table class="data-table">
-          <thead><tr><th>${escapeHtml(tAdm("colName"))}</th><th>${escapeHtml(tAdm("lblRole"))}</th><th>${escapeHtml(tMain("lblEmail"))}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+          <thead><tr><th>#</th><th>${escapeHtml(tAdm("colName"))}</th><th>${escapeHtml(tAdm("lblRole"))}</th><th>${escapeHtml(tMain("lblEmail"))}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
           <tbody>${boardRows}</tbody>
         </table>
       </div>
@@ -4594,14 +4623,22 @@
         autoTranslateToAllLangs(bi, lang)
       ]);
       const bmWarn = formatTranslateWarning(lang);
+      const mType = (document.getElementById("bm-type") && document.getElementById("bm-type").value === "deputy") ? "deputy" : "regular";
+      const ordRaw = Number(document.getElementById("bm-order") ? document.getElementById("bm-order").value : 0);
+      const existingRec = editingBoardId ? (STORE.board || []).find(b => b.id === editingBoardId) : null;
       const rec = {
         id: editingBoardId || ("b_" + Date.now()),
+        memberType: mType,
+        sortOrder: (Number.isFinite(ordRaw) && ordRaw > 0) ? Math.round(ordRaw) : ((STORE.board || []).filter(x => (mType === "deputy" ? isDeputyBoardMember(x) : !isDeputyBoardMember(x))).length + 1),
+        visible: existingRec ? (existingRec.visible !== false) : true,
         name: trName,
         roleBadge: trRole,
         email: document.getElementById("bm-email").value.trim() || "post@norkultursenter.no",
         phone: document.getElementById("bm-phone").value.trim(),
         bio: trBio
       };
+      STORE.settings = STORE.settings || {};
+      STORE.settings._deputyBoardManaged = true;
       if (editingBoardId) {
         const i = STORE.board.findIndex(b => b.id === editingBoardId);
         if (i >= 0) STORE.board[i] = rec;
@@ -4610,7 +4647,13 @@
       }
       editingBoardId = null;
       saveStore(); renderAdmSettings();
+      if (hasPermission("adm-display")) renderAdmDisplay();
       if (bmWarn) alert(bmWarn);
+    });
+
+    const bmCancelBtn = document.getElementById("bm-cancel");
+    if (bmCancelBtn) bmCancelBtn.addEventListener("click", () => {
+      editingBoardId = null; renderAdmSettings();
     });
 
     box.querySelectorAll(".adm-edit-board").forEach(b => b.addEventListener("click", () => {
@@ -4618,8 +4661,12 @@
     }));
     box.querySelectorAll(".adm-del-board").forEach(b => b.addEventListener("click", () => {
       if (!confirm(tAdm("confirmDel"))) return;
+      STORE.settings = STORE.settings || {};
+      STORE.settings._deputyBoardManaged = true;
       STORE.board = STORE.board.filter(x => x.id !== b.dataset.id);
+      if (editingBoardId === b.dataset.id) editingBoardId = null;
       saveStore(); renderAdmSettings();
+      if (hasPermission("adm-display")) renderAdmDisplay();
     }));
 
     // --- Donation Campaigns Listeners ---
@@ -5956,7 +6003,14 @@
         </div>
         ${allPh.length ? `<div style="margin-top:8px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.photosSub)}</div><div class="vis-check-grid">${allPh.map(p => pill(`data-v-ph="${escapeHtml(p.id)}"`, p.visible !== false, `🖼️ ${escapeHtml(pickLang(p.caption, lang))}`)).join("")}</div>` : ""}
         ${allVd.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.videosSub)}</div><div class="vis-check-grid">${allVd.map(v => pill(`data-v-vd="${escapeHtml(v.id)}"`, v.visible !== false, `🎬 ${escapeHtml(pickLang(v.title, lang))}`)).join("")}</div>` : ""}
-        ${allBd.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.boardSub)}</div><div class="vis-check-grid">${allBd.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `👤 ${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+        ${allBd.length ? (() => {
+          const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
+          const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
+          return `
+            ${dispReg.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);">${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `🏛️ ${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;">${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `🛡️ ${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+          `;
+        })() : ""}
         ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
       `)}
     `;
