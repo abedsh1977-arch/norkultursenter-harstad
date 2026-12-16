@@ -7,7 +7,7 @@
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
-    LANGS, STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_JANAZAH_CONFIG,
+    LANGS, STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, restoreDefaultGalleryPhotos,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
@@ -16,6 +16,14 @@
     pickLang, resetTranslateReport, safeMediaUrl, sanitizeCsvCell, saveStore, setAdminUsers,
     syncNewsPhotoToGallery, tAdm, tMain, wasRegisteredBefore15, watermarkImgHtml
   } = B;
+
+  function renderPermIconHtml(def) {
+    if (!def) return "";
+    if (def.iconImg) {
+      return `<img src="${escapeHtml(def.iconImg)}?v=10.95" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+    }
+    return escapeHtml(def.icon || "");
+  }
 
   const ADM_EXT9 = {
     langReady: {
@@ -106,9 +114,9 @@
       if (sess && !sess.isSuperAdmin) {
         const granted = ADMIN_PERMISSION_DEFS
           .filter(d => d.group === "tabs" && hasPermission(d.key))
-          .map(d => `${d.icon} ${pickLang(d.labels, lang)}`);
+          .map(d => `<span class="adm-perm-chip-inline">${renderPermIconHtml(d)} ${escapeHtml(pickLang(d.labels, lang))}</span>`);
         subBanner.style.display = "block";
-        subBanner.innerHTML = `<strong>👋 ${escapeHtml(G.subTitle)}, ${escapeHtml(sess.displayName || sess.username)}</strong> — ${escapeHtml(G.subDesc)} <span style="font-weight:700;color:#1d4e89;">${escapeHtml(granted.join(" • "))}</span>`;
+        subBanner.innerHTML = `<strong>${escapeHtml(G.subTitle)}, ${escapeHtml(sess.displayName || sess.username)}</strong> — ${escapeHtml(G.subDesc)} <span style="font-weight:700;color:#1d4e89;">${granted.join(" • ")}</span>`;
       } else {
         subBanner.style.display = "none";
       }
@@ -977,7 +985,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.94" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.95" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -1750,45 +1758,109 @@
   }
 
   // ---- TAB 4: PHOTO (6 CATEGORIES + WATERMARK) & VIDEO GALLERY ----
+  const ADM_GAL_UI = {
+    nb: {
+      toggleVis: "Vis eller skjul i offentlig galleri",
+      restoreBtn: "Gjenopprett standardbilder og synk nyhetsbilder",
+      restoredOk: "Bildealbumet er oppdatert og synkronisert ({n} bilder).",
+      delLabel: "Slett bilde"
+    },
+    en: {
+      toggleVis: "Show or hide in public gallery",
+      restoreBtn: "Restore default photos & sync news photos",
+      restoredOk: "Photo album restored and synced ({n} photos).",
+      delLabel: "Delete photo"
+    },
+    ar: {
+      toggleVis: "إظهار أو إخفاء في الألبوم العام",
+      restoreBtn: "استعادة الصور الافتراضية ومزامنة صور الأخبار",
+      restoredOk: "تم تحديث ومزامنة ألبوم الصور بنجاح ({n} صورة).",
+      delLabel: "حذف الصورة"
+    },
+    so: {
+      toggleVis: "Muuji ama qari gudaha sawirrada dadweynaha",
+      restoreBtn: "Soo celi sawirrada caadiga ah & isku xir wararka",
+      restoredOk: "Albuumka sawirrada waa la cusboonaysiiyay ({n} sawir).",
+      delLabel: "Tirtir sawirka"
+    },
+    tr: {
+      toggleVis: "Genel galeride göster veya gizle",
+      restoreBtn: "Varsayılan fotoğrafları geri yükle ve haberleri eşitle",
+      restoredOk: "Fotoğraf albümü güncellendi ve eşitlendi ({n} fotoğraf).",
+      delLabel: "Fotoğrafı sil"
+    },
+    ku: {
+      toggleVis: "Di galeriya giştî de nîşan bide an veşêre",
+      restoreBtn: "Wêneyên bingehîn vegerîne û wêneyên nûçeyan hevrêz bike",
+      restoredOk: "Albûma wêneyan hate nûkirin û hevrêzkirin ({n} wêne).",
+      delLabel: "Wêneyê jê bibe"
+    },
+    ur: {
+      toggleVis: "عوامی گیلری میں دکھائیں یا چھپائیں",
+      restoreBtn: "بنیادی تصاویر بحال کریں اور خبروں کی تصاویر ہم آہنگ کریں",
+      restoredOk: "فوٹو البم کامیابی سے اپ ڈیٹ اور ہم آہنگ ہو گیا ({n} تصاویر)۔",
+      delLabel: "تصویر حذف کریں"
+    },
+    fa: {
+      toggleVis: "نمایش یا پنهان‌کردن در گالری عمومی",
+      restoreBtn: "بازیابی تصاویر پیش‌فرض و همگام‌سازی تصاویر اخبار",
+      restoredOk: "آلبوم تصاویر با موفقیت به‌روزرسانی و همگام‌سازی شد ({n} تصویر).",
+      delLabel: "حذف تصویر"
+    },
+    ps: {
+      toggleVis: "په عامه ګالري کې ښکاره یا پټ کړئ",
+      restoreBtn: "بنسټیز انځورونه بېرته راوړئ او د خبرونو انځورونه همغږي کړئ",
+      restoredOk: "د انځورونو البوم تازه او همغږی شو ({n} انځورونه).",
+      delLabel: "انځور ړنګ کړئ"
+    }
+  };
+
   function renderAdmGallery() {
     const box = document.getElementById("adm-gallery");
     if (!box) return;
     const lang = getLang();
+    const gL = ADM_GAL_UI[lang] || ADM_GAL_UI.nb;
+    STORE.gallery = STORE.gallery || { photos: [], videos: [] };
+    STORE.gallery.photos = Array.isArray(STORE.gallery.photos) ? STORE.gallery.photos : [];
+    STORE.gallery.videos = Array.isArray(STORE.gallery.videos) ? STORE.gallery.videos : [];
+
     const galCats = [
       ["eid", tMain("galEid")], ["ramadan", tMain("galRamadan")], ["quran", tMain("galQuran")],
       ["women", tMain("galWomen")], ["general", tMain("galGeneral")], ["social", tMain("galSocial")]
     ];
     const catOpts = galCats.map(([k, lbl]) => `<option value="${k}">${escapeHtml(lbl)}</option>`).join("");
 
-    const photoCards = (STORE.gallery.photos || []).map(p => `
+    const photoCards = (STORE.gallery.photos || []).map(p => {
+      const cap = pickLang(p.caption, lang) || "Nor Kultursenter Harstad";
+      return `
       <div class="gallery-card">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/mosque-exterior.jpg"))}" alt="" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=10.95"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
           <span style="display:inline-flex;align-items:center;gap:6px;">
-            ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-ph-chk" data-id="${p.id}" ${p.visible !== false ? "checked" : ""} title="👁️" />` : ""}
-            <span>${escapeHtml(pickLang(p.caption, lang))}</span>
+            ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-ph-chk" data-id="${escapeHtml(p.id)}" ${p.visible !== false ? "checked" : ""} title="${escapeHtml(gL.toggleVis)}" aria-label="${escapeHtml(gL.toggleVis)}" />` : ""}
+            <span>${escapeHtml(cap)}</span>
           </span>
-          <button type="button" class="btn btn-danger btn-sm adm-del-photo" data-id="${p.id}">&times;</button>
+          <button type="button" class="btn btn-danger btn-sm adm-del-photo" data-id="${escapeHtml(p.id)}" aria-label="${escapeHtml(gL.delLabel)}">&times;</button>
         </div>
-      </div>
-    `).join("");
+      </div>`;
+    }).join("");
 
     const videoRows = (STORE.gallery.videos || []).map(v => `
       <tr style="${v.visible === false ? "opacity:0.55;" : ""}">
-        <td style="white-space:normal;">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-vid-chk" data-id="${v.id}" ${v.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}${escapeHtml(pickLang(v.title, lang))}</td>
+        <td style="white-space:normal;">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-vid-chk" data-id="${escapeHtml(v.id)}" ${v.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="${escapeHtml(gL.toggleVis)}" aria-label="${escapeHtml(gL.toggleVis)}" />` : ""}${escapeHtml(pickLang(v.title, lang))}</td>
         <td>${escapeHtml(v.category)}</td>
-        <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(v.url)}</td>
-        <td><button type="button" class="btn btn-danger btn-sm adm-del-video" data-id="${v.id}">${escapeHtml(tMain("btnDelete"))}</button></td>
+        <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" dir="ltr">${escapeHtml(v.url)}</td>
+        <td><button type="button" class="btn btn-danger btn-sm adm-del-video" data-id="${escapeHtml(v.id)}">${escapeHtml(tMain("btnDelete"))}</button></td>
       </tr>
     `).join("");
 
     box.innerHTML = `
       <div class="form-grid-2">
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fbff;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("galleryPhotoHead"))}</h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=10.95" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -1805,7 +1877,7 @@
         </div>
 
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#fdfaf3;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("galleryVideoHead"))}</h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=10.95" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -1816,13 +1888,20 @@
           </div>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblVideoUrl"))}</label>
-            <input type="url" id="adm-vid-url" class="form-control" placeholder="https://www.youtube.com/watch?v=..." />
+            <input type="url" id="adm-vid-url" class="form-control" placeholder="https://www.youtube.com/watch?v=..." dir="ltr" />
           </div>
           <button type="button" class="btn btn-gold btn-sm" id="adm-gal-add-video">${escapeHtml(tAdm("btnAddVideo"))}</button>
         </div>
       </div>
 
-      <h4 style="margin:18px 0 10px;">${escapeHtml(tMain("tabPhotos"))} (${(STORE.gallery.photos || []).length})</h4>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 10px;">
+        <h4 style="margin:0;">${escapeHtml(tMain("tabPhotos"))} (${(STORE.gallery.photos || []).length})</h4>
+        <button type="button" class="btn btn-outline btn-sm" id="adm-gal-restore-btn" style="display:inline-flex;align-items:center;gap:6px;">
+          <img src="images/icon-gallery.png?v=10.95" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+          <span>${escapeHtml(gL.restoreBtn)}</span>
+        </button>
+      </div>
+      <div id="adm-gal-status" style="font-size:0.84rem;color:var(--andalus-royal);font-weight:700;margin-bottom:8px;"></div>
       <div class="gallery-grid">${photoCards}</div>
 
       <h4 style="margin:18px 0 10px;">${escapeHtml(tMain("tabVideos"))} (${(STORE.gallery.videos || []).length})</h4>
@@ -1845,17 +1924,31 @@
       resetTranslateReport();
       const trCap = await autoTranslateToAllLangs(cap, lang);
       const galWarn = formatTranslateWarning(lang);
+      delete STORE.gallery._userClearedPhotos;
       STORE.gallery.photos.unshift({
         id: "g_" + Date.now(),
-        category: document.getElementById("adm-gal-cat").value,
+        category: normalizeGalleryCategory(document.getElementById("adm-gal-cat").value),
         src: pendingGalImg,
         cleanWatermark: true,
+        visible: true,
         caption: trCap
       });
       saveStore();
       renderAdmGallery();
+      if (hasPermission("adm-display")) renderAdmDisplay();
       if (galWarn) alert(galWarn);
     });
+
+    const restoreBtn = document.getElementById("adm-gal-restore-btn");
+    if (restoreBtn) {
+      restoreBtn.addEventListener("click", () => {
+        const total = restoreDefaultGalleryPhotos();
+        renderAdmGallery();
+        if (hasPermission("adm-display")) renderAdmDisplay();
+        const stEl = document.getElementById("adm-gal-status");
+        if (stEl) stEl.textContent = gL.restoredOk.replace("{n}", String(total));
+      });
+    }
 
     document.getElementById("adm-gal-add-video").addEventListener("click", async () => {
       let url = document.getElementById("adm-vid-url").value.trim();
@@ -1867,14 +1960,17 @@
       resetTranslateReport();
       const trTitle = await autoTranslateToAllLangs(title, lang);
       const vidWarn = formatTranslateWarning(lang);
+      delete STORE.gallery._userClearedVideos;
       STORE.gallery.videos.unshift({
         id: "v_" + Date.now(),
-        category: document.getElementById("adm-vid-cat").value,
+        category: normalizeGalleryCategory(document.getElementById("adm-vid-cat").value),
         url,
+        visible: true,
         title: trTitle
       });
       saveStore();
       renderAdmGallery();
+      if (hasPermission("adm-display")) renderAdmDisplay();
       if (vidWarn) alert(vidWarn);
     });
 
@@ -1891,11 +1987,15 @@
 
     box.querySelectorAll(".adm-del-photo").forEach(b => b.addEventListener("click", () => {
       STORE.gallery.photos = STORE.gallery.photos.filter(p => p.id !== b.dataset.id);
+      if (!STORE.gallery.photos.length) STORE.gallery._userClearedPhotos = true;
       saveStore(); renderAdmGallery();
+      if (hasPermission("adm-display")) renderAdmDisplay();
     }));
     box.querySelectorAll(".adm-del-video").forEach(b => b.addEventListener("click", () => {
       STORE.gallery.videos = STORE.gallery.videos.filter(v => v.id !== b.dataset.id);
+      if (!STORE.gallery.videos.length) STORE.gallery._userClearedVideos = true;
       saveStore(); renderAdmGallery();
+      if (hasPermission("adm-display")) renderAdmDisplay();
     }));
   }
 
@@ -2184,7 +2284,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.94" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.95" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -2335,7 +2435,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.94" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.95" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -4159,7 +4259,7 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=10.94" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=10.95" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
         <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
@@ -4547,7 +4647,7 @@
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=10.94" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=10.95" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -6056,8 +6156,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=10.94" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=10.94" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=10.95" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=10.95" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
@@ -6544,7 +6644,7 @@
       return `
         <label style="display:flex;align-items:center;gap:8px;padding:9px 11px;border:1.5px solid ${checked ? "var(--andalus-royal)" : "var(--border)"};border-radius:10px;background:${checked ? "#eff6ff" : "#fff"};cursor:pointer;font-size:0.86rem;font-weight:700;color:var(--andalus-deep);transition:all 0.15s;">
           <input type="checkbox" class="adm-usr-perm" value="${p.key}" ${checked} style="width:17px;height:17px;accent-color:var(--andalus-royal);flex-shrink:0;" />
-          <span>${p.icon} ${escapeHtml(pickLang(p.labels, lang))}</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;">${renderPermIconHtml(p)} ${escapeHtml(pickLang(p.labels, lang))}</span>
         </label>`;
     }
 
@@ -6558,7 +6658,7 @@
       const badges = (u.permissions || []).map(k => {
         const def = permLookup[k];
         if (!def) return "";
-        return `<span style="display:inline-block;background:#eef4fb;color:#0b2239;border:1px solid #cbd7e6;border-radius:99px;padding:2px 8px;font-size:0.74rem;font-weight:700;margin:2px;">${def.icon} ${escapeHtml(pickLang(def.labels, lang))}</span>`;
+        return `<span style="display:inline-block;background:#eef4fb;color:#0b2239;border:1px solid #cbd7e6;border-radius:99px;padding:2px 8px;font-size:0.74rem;font-weight:700;margin:2px;">${renderPermIconHtml(def)} ${escapeHtml(pickLang(def.labels, lang))}</span>`;
       }).join("");
       return `
         <tr style="${editingAdminUserId === u.id ? "background:#fef9c3;" : ""}">

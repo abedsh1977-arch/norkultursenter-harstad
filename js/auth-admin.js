@@ -336,6 +336,282 @@
   }
 
   // Merge default data + published multi-device site-data.js + local browser edits cleanly
+
+  // =========================================================================
+  // GALLERY INTEGRITY & AUTO-HEAL (9-Language Built-in Defaults + News Sync)
+  // Prevents empty cloud/localStorage overrides from wiping the Photo Album
+  // =========================================================================
+  const GALLERY_VALID_CATS = ["eid", "ramadan", "quran", "women", "general", "social"];
+
+  const DEFAULT_GALLERY_PHOTOS = [
+    {
+      id: "gal_def_1",
+      category: "general",
+      src: "images/mosque-exterior.jpg",
+      cleanWatermark: true,
+      visible: true,
+      caption: {
+        nb: "Nor Kultursenter i Harstad – Strandgata 19",
+        en: "Nor Kultursenter in Harstad – Strandgata 19",
+        ar: "مركز نور الثقافي في هارستاد – Strandgata 19",
+        so: "Xarunta Dhaqanka ee Nor Kultursenter, Harstad – Strandgata 19",
+        tr: "Harstad Nor Kultursenter – Strandgata 19",
+        ku: "Navenda Çandî ya Nor Kultursenter li Harstad – Strandgata 19",
+        ur: "نور کلچرل سینٹر ہارسٹاڈ – Strandgata 19",
+        fa: "مرکز فرهنگی نور در هارستاد – Strandgata 19",
+        ps: "په هارسټاد کې د نور کلتوري مرکز – Strandgata 19"
+      }
+    },
+    {
+      id: "gal_def_2",
+      category: "eid",
+      src: "images/greeting-eid.jpg",
+      cleanWatermark: true,
+      visible: true,
+      caption: {
+        nb: "Eid-feiring og høytidsfellesskap i Harstad",
+        en: "Eid celebration and festive community gathering in Harstad",
+        ar: "احتفالات العيد ولقاء الأسر في هارستاد",
+        so: "Dabaaldegga Ciidda iyo kulanka qoysaska ee Harstad",
+        tr: "Harstad'da Bayram kutlaması ve aile buluşması",
+        ku: "Pîrozbahiya Cejnê û civîna malbatan li Harstad",
+        ur: "ہارسٹاڈ میں عید کی تقریب اور خاندانی اجتماع",
+        fa: "جشن عید و گردهمایی خانواده‌ها در هارستاد",
+        ps: "په هارسټاد کې د اختر نمانځنه او د کورنیو غونډه"
+      }
+    },
+    {
+      id: "gal_def_3",
+      category: "ramadan",
+      src: "images/activity-family.jpg",
+      cleanWatermark: true,
+      visible: true,
+      caption: {
+        nb: "Ramadan-samlinger, felles iftar og familieaktiviteter",
+        en: "Ramadan gatherings, community iftar, and family activities",
+        ar: "لقاءات رمضان والإفطار الجماعي والأنشطة الأسرية",
+        so: "Kulammada Ramadaanka, afur-wadareedka iyo hawlaha qoyska",
+        tr: "Ramazan buluşmaları, toplu iftar ve aile etkinlikleri",
+        ku: "Civînên Remezanê, fitara komî û çalakiyên malbatê",
+        ur: "رمضان کے اجتماعات، اجتماعی افطار اور خاندانی سرگرمیاں",
+        fa: "گردهمایی‌های رمضان، افطار جمعی و فعالیت‌های خانوادگی",
+        ps: "د روژې غونډې، ګډ روژه ماتی او کورني فعالیتونه"
+      }
+    },
+    {
+      id: "gal_def_4",
+      category: "quran",
+      src: "images/activity-school.jpg",
+      cleanWatermark: true,
+      visible: true,
+      caption: {
+        nb: "Koranskolen og helgeskole for barn og unge",
+        en: "Quran school and weekend classes for children and youth",
+        ar: "مدرسة القرآن الكريم والمدرسة الأسبوعية للأطفال والناشئة",
+        so: "Dugsiga Quraanka iyo fasallada dhammaadka usbuuca ee carruurta",
+        tr: "Çocuklar ve gençler için Kur'an okulu ve hafta sonu dersleri",
+        ku: "Dibistana Quranê û dersên dawiya hefteyê ji bo zarok û ciwanan",
+        ur: "بچوں اور نوجوانوں کے لیے قرآن اسکول اور ویک اینڈ کلاسز",
+        fa: "مکتب قرآن و کلاس‌های آخر هفته برای کودکان و نوجوانان",
+        ps: "د ماشومانو او ځوانانو لپاره د قرآن مدرسه او د اونۍ پای ټولګي"
+      }
+    },
+    {
+      id: "gal_def_5",
+      category: "women",
+      src: "images/activity-women.jpg",
+      cleanWatermark: true,
+      visible: true,
+      caption: {
+        nb: "Kvinneaktiviteter, kurs og sosialt fellesskap",
+        en: "Women's activities, workshops, and community fellowship",
+        ar: "الأنشطة النسائية واللقاءات التربوية والاجتماعية",
+        so: "Hawlaha haweenka, koorsooyinka iyo kulammada bulshada",
+        tr: "Kadın etkinlikleri, seminerler ve sosyal dayanışma",
+        ku: "Çalakiyên jinan, kurs û civînên civakî",
+        ur: "خواتین کی سرگرمیاں، ورکشاپس اور سماجی میل جول",
+        fa: "فعالیت‌های بانوان، کارگاه‌ها و همبستگی اجتماعی",
+        ps: "د مېرمنو فعالیتونه، کورسونه او ټولنیزې ناستې"
+      }
+    },
+    {
+      id: "gal_def_6",
+      category: "social",
+      src: "images/activity-youth.jpg",
+      cleanWatermark: true,
+      visible: true,
+      caption: {
+        nb: "Ungdoms- og sosiale aktiviteter i Harstad",
+        en: "Youth and social community activities in Harstad",
+        ar: "الأنشطة الشبابية والاجتماعية في هارستاد",
+        so: "Hawlaha dhallinyarada iyo bulshada ee Harstad",
+        tr: "Harstad'da gençlik ve sosyal topluluk etkinlikleri",
+        ku: "Çalakiyên ciwanan û civakî li Harstad",
+        ur: "ہارسٹاڈ میں نوجوانوں اور سماجی کمیونٹی کی سرگرمیاں",
+        fa: "فعالیت‌های جوانان و برنامه‌های اجتماعی در هارستاد",
+        ps: "په هارسټاد کې د ځوانانو او ټولنیز فعالیتونه"
+      }
+    }
+  ];
+
+  function normalizeGalleryCategory(catKey) {
+    const k = String(catKey || "").trim().toLowerCase();
+    if (GALLERY_VALID_CATS.includes(k)) return k;
+    if (/eid|feast|bayram|عيد|عييد|اختر/.test(k)) return "eid";
+    if (/ramadan|fast|iftar|رمضان|روژ/.test(k)) return "ramadan";
+    if (/quran|koran|school|قرآن|مدرس/.test(k)) return "quran";
+    if (/women|kvinne|sister|نساء|بانوان|خواتين|مېرمن/.test(k)) return "women";
+    if (/social|sosial|family|youth|aktiv|اجتماع|شباب|أسر/.test(k)) return "social";
+    return "general";
+  }
+
+  function normalizeGalleryPhotoItem(p, idx) {
+    if (!p || typeof p !== "object") return null;
+    const rawSrc = String(p.src || p.image || p.url || "").trim();
+    if (!rawSrc) return null;
+    const capObj = (p.caption && typeof p.caption === "object")
+      ? { ...p.caption }
+      : { nb: String(p.caption || "Nor Kultursenter Harstad") };
+    const fallbackCap = capObj.nb || capObj.en || capObj.ar || "Nor Kultursenter Harstad";
+    LANGS.forEach(l => {
+      if (!capObj[l] || !String(capObj[l]).trim()) capObj[l] = fallbackCap;
+    });
+    return {
+      ...p,
+      id: p.id || ("g_auto_" + idx),
+      category: normalizeGalleryCategory(p.category),
+      src: rawSrc,
+      visible: p.visible !== false,
+      caption: capObj
+    };
+  }
+
+  function normalizeGalleryVideoItem(v, idx) {
+    if (!v || typeof v !== "object") return null;
+    const titleObj = (v.title && typeof v.title === "object")
+      ? { ...v.title }
+      : { nb: String(v.title || "Video") };
+    const fallbackTitle = titleObj.nb || titleObj.en || titleObj.ar || "Video";
+    LANGS.forEach(l => {
+      if (!titleObj[l] || !String(titleObj[l]).trim()) titleObj[l] = fallbackTitle;
+    });
+    return {
+      ...v,
+      id: v.id || ("v_auto_" + idx),
+      category: normalizeGalleryCategory(v.category),
+      url: String(v.url || "").trim(),
+      visible: v.visible !== false,
+      title: titleObj
+    };
+  }
+
+  function buildNewsFallbackPhotos(newsList) {
+    if (!Array.isArray(newsList)) return [];
+    const out = [];
+    newsList.forEach((n, idx) => {
+      if (!n || !n.image) return;
+      const capObj = {};
+      const baseTitle = pickLang(n.title, "nb") || "Nor Kultursenter Harstad";
+      LANGS.forEach(l => {
+        const t = (n.title && n.title[l]) ? String(n.title[l]).trim() : baseTitle;
+        capObj[l] = n.date ? `${t} (${n.date})` : t;
+      });
+      out.push({
+        id: "gn_" + (n.id || idx),
+        sourceNewsId: n.id || ("news_" + idx),
+        date: n.date || "",
+        category: normalizeGalleryCategory(n.category),
+        src: String(n.image).trim(),
+        cleanWatermark: n.cleanWatermark !== false,
+        visible: n.visible !== false,
+        caption: capObj
+      });
+    });
+    return out;
+  }
+
+  function mergeGallerySafe(baseGal, overrideGal, newsList, visObj) {
+    const b = (baseGal && typeof baseGal === "object") ? baseGal : {};
+    const o = (overrideGal && typeof overrideGal === "object") ? overrideGal : {};
+    const userClearedPhotos = Boolean(o._userClearedPhotos);
+    const userClearedVideos = Boolean(o._userClearedVideos);
+
+    const oPhotos = Array.isArray(o.photos) ? o.photos.map(normalizeGalleryPhotoItem).filter(Boolean) : [];
+    const bPhotos = Array.isArray(b.photos) ? b.photos.map(normalizeGalleryPhotoItem).filter(Boolean) : [];
+    const defPhotos = DEFAULT_GALLERY_PHOTOS.map(p => JSON.parse(JSON.stringify(p)));
+
+    let photos;
+    if (oPhotos.length) {
+      photos = oPhotos;
+    } else if (userClearedPhotos) {
+      photos = [];
+    } else if (bPhotos.length) {
+      photos = bPhotos;
+    } else {
+      photos = defPhotos;
+    }
+
+    const allowAutoNews = !visObj || visObj.autoGalleryNews !== false;
+    if (!userClearedPhotos && allowAutoNews && Array.isArray(newsList) && newsList.length) {
+      const existingNewsIds = new Set(photos.map(p => p && p.sourceNewsId).filter(Boolean));
+      const existingSrcs = new Set(photos.map(p => p && p.src).filter(Boolean));
+      const newsPhotos = buildNewsFallbackPhotos(newsList).filter(np =>
+        !existingNewsIds.has(np.sourceNewsId) && !existingSrcs.has(np.src)
+      );
+      if (newsPhotos.length) {
+        photos = [...newsPhotos, ...photos];
+      }
+    }
+
+    const oVideos = Array.isArray(o.videos) ? o.videos.map(normalizeGalleryVideoItem).filter(Boolean) : [];
+    const bVideos = Array.isArray(b.videos) ? b.videos.map(normalizeGalleryVideoItem).filter(Boolean) : [];
+    const videos = oVideos.length ? oVideos : (userClearedVideos ? [] : bVideos);
+
+    const merged = {
+      ...b,
+      ...o,
+      photos,
+      videos
+    };
+    if (!userClearedPhotos) delete merged._userClearedPhotos;
+    if (!userClearedVideos) delete merged._userClearedVideos;
+    return merged;
+  }
+
+  function restoreDefaultGalleryPhotos() {
+    STORE.gallery = STORE.gallery || { photos: [], videos: [] };
+    delete STORE.gallery._userClearedPhotos;
+    const current = Array.isArray(STORE.gallery.photos)
+      ? STORE.gallery.photos.map(normalizeGalleryPhotoItem).filter(Boolean)
+      : [];
+    const seenIds = new Set(current.map(p => p.id));
+    const seenSrcs = new Set(current.map(p => p.src));
+    const seenNewsIds = new Set(current.map(p => p.sourceNewsId).filter(Boolean));
+
+    const vis = mergeVisibility(STORE.visibility);
+    const additions = [];
+    if (vis.autoGalleryNews !== false && Array.isArray(STORE.news)) {
+      buildNewsFallbackPhotos(STORE.news).forEach(np => {
+        if (!seenNewsIds.has(np.sourceNewsId) && !seenSrcs.has(np.src)) {
+          seenNewsIds.add(np.sourceNewsId);
+          seenSrcs.add(np.src);
+          additions.push(np);
+        }
+      });
+    }
+    DEFAULT_GALLERY_PHOTOS.forEach(dp => {
+      if (!seenIds.has(dp.id) && !seenSrcs.has(dp.src)) {
+        seenIds.add(dp.id);
+        seenSrcs.add(dp.src);
+        additions.push(JSON.parse(JSON.stringify(dp)));
+      }
+    });
+    STORE.gallery.photos = [...additions, ...current];
+    logAdminAction("gallery-restore", `Restored/synced gallery photos (${STORE.gallery.photos.length})`);
+    saveStore();
+    return STORE.gallery.photos.length;
+  }
+
   function buildBaseStore() {
     const def = JSON.parse(JSON.stringify(window.NKS_DEFAULT_DATA || {}));
     def.communitySection = def.communitySection || buildDefaultCommunitySection();
@@ -343,6 +619,7 @@
     const pub = window.NKS_PUBLISHED_DATA ? JSON.parse(JSON.stringify(window.NKS_PUBLISHED_DATA)) : null;
     if (!pub) {
       def.customWisdom = def.customWisdom || [];
+      def.gallery = mergeGallerySafe(def.gallery, null, def.news, def.visibility);
       return def;
     }
     const base = {
@@ -351,7 +628,7 @@
       ...(pub.ticker ? { ticker: pub.ticker } : {}),
       ...(pub.news ? { news: pub.news } : {}),
       ...(pub.quranSchool ? { quranSchool: { ...(def.quranSchool || {}), ...pub.quranSchool } } : {}),
-      ...(pub.gallery ? { gallery: { ...(def.gallery || {}), ...pub.gallery } } : {}),
+      gallery: mergeGallerySafe(def.gallery, pub.gallery, pub.news || def.news, mergeVisibility(def.visibility, pub.visibility)),
       ...(pub.staticPages ? { staticPages: { ...(def.staticPages || {}), ...pub.staticPages } } : {}),
       ...(pub.communitySection ? { communitySection: pub.communitySection } : {}),
       visibility: mergeVisibility(def.visibility, pub.visibility),
@@ -390,7 +667,7 @@
         visibility: mergeVisibility(base.visibility, saved.visibility),
         staticPages: { ...(base.staticPages || {}), ...(saved.staticPages || {}) },
         quranSchool: { ...(base.quranSchool || {}), ...(saved.quranSchool || {}) },
-        gallery: { ...(base.gallery || {}), ...(saved.gallery || {}) },
+        gallery: mergeGallerySafe(base.gallery, saved.gallery, saved.news || base.news, mergeVisibility(base.visibility, saved.visibility)),
         settings: { ...(base.settings || {}), ...(saved.settings || {}) }
       };
       // Ensure newly published extraNews items (e.g. Rajab post) appear even on existing browsers
@@ -1794,6 +2071,7 @@
         }
       });
     }
+    obj.gallery = mergeGallerySafe(obj.gallery, obj.gallery, obj.news, obj.visibility);
     return obj;
   }
 
@@ -1853,7 +2131,7 @@
       members: localMembers,
       recurringPledges: localPledges,
       quranSchool: patch.quranSchool ? { ...(STORE.quranSchool || {}), ...patch.quranSchool } : STORE.quranSchool,
-      gallery: patch.gallery ? { ...(STORE.gallery || {}), ...patch.gallery } : STORE.gallery,
+      gallery: mergeGallerySafe(STORE.gallery, patch.gallery, patch.news || STORE.news, patch.visibility ? mergeVisibility(STORE.visibility, patch.visibility) : mergeVisibility(STORE.visibility)),
       greetings: hydrateGreetingsLangs(Array.isArray(patch.greetings) ? patch.greetings : (STORE.greetings || DEFAULT_GREETINGS)),
       settings: patch.settings ? { ...(STORE.settings || {}), ...patch.settings } : STORE.settings,
       visibility: patch.visibility ? mergeVisibility(STORE.visibility, patch.visibility) : mergeVisibility(STORE.visibility),
@@ -1970,7 +2248,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.94" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.95" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -2645,7 +2923,7 @@
       labels: { nb: "Koranskolen & Månedens Ridder", en: "Quran School & Knight of the Month", ar: "مدرسة القرآن الكريم وفارس الشهر", ur: "قرآن اسکول اور مہینے کا ستارہ", fa: "مکتب قرآن و شاگرد ممتاز ماه", ps: "د قرآن مدرسه او د میاشتې غوره زده‌کوونکی", so: "Dugsiga Quraanka", tr: "Kur'an Okulu & Ayın Öğrencisi", ku: "Dibistana Quranê" }
     },
     {
-      key: "adm-gallery", group: "tabs", icon: "🖼️",
+      key: "adm-gallery", group: "tabs", icon: "", iconImg: "images/icon-gallery.png",
       labels: { nb: "Bilde- & Videogalleri", en: "Photo & Video Gallery", ar: "معرض الصور والفيديو", ur: "تصاویر اور ویڈیو گیلری", fa: "گالری تصاویر و ویدیو", ps: "د انځورونو او ویډیو ګالري", so: "Sawirrada & Muuqaallada", tr: "Fotoğraf & Video Galerisi", ku: "Galeriya Wêne & Vîdyo" }
     },
     {
@@ -2896,8 +3174,8 @@
       document.head.appendChild(s);
     });
     _adminPanelLoadPromise = Promise.all([
-      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=10.94"),
-      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=10.94")
+      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=10.95"),
+      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=10.95")
     ]).then(([okPanel]) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
@@ -2941,7 +3219,7 @@
   }
 
   window.__NKS_ADM_BRIDGE = {
-    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_JANAZAH_CONFIG,
+    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
@@ -3392,6 +3670,7 @@
     get: () => STORE,
     save: saveStore,
     applyCloudUpdate,
+    restoreDefaultGalleryPhotos,
     updateFuelPrice,
     pullFuelFromFirestore,
     pushAllFuelToFirestore: () => Promise.all(((STORE.settings && STORE.settings.fuelStations) || []).map(st => pushFuelStationToFirestore(st))),
@@ -3459,7 +3738,7 @@
   };
 
   window.NKS_UTILS = {
-    LANGS, DEFAULT_BOARD_COMMITTEES, getBoardCommitteeByKey, isDeputyBoardMember, isRtlCode, getLang, tMain, tAdm, pickLang, escapeHtml, getHarstadTodayISO, safeMediaUrl, sanitizeUrl, sanitizeHtml, sanitizeVideoEmbedUrl, sanitizePublicSettings, sanitizeCsvCell, isSafeHttpsUrl,
+    LANGS, DEFAULT_BOARD_COMMITTEES, getBoardCommitteeByKey, isDeputyBoardMember, isRtlCode, getLang, tMain, tAdm, pickLang, escapeHtml, getHarstadTodayISO, safeMediaUrl, normalizeGalleryCategory, sanitizeUrl, sanitizeHtml, sanitizeVideoEmbedUrl, sanitizePublicSettings, sanitizeCsvCell, isSafeHttpsUrl,
     parseNorwegianFnr, isAtLeast18, wasRegisteredBefore15,
     normalizeNorwayPhone, applyLogoWatermark, needsOverlayWatermark, watermarkImgHtml, autoTranslateToAllLangs, translateOneLang, translateBatchOneLang, getLastTranslateReport, resetTranslateReport, formatTranslateWarning,
     ABOUT_CENTER_I18N, looksLikeNorwegianAbout,
