@@ -38,8 +38,8 @@
     auditTitle: { nb: "📋 Aktivitetslogg for administratorer (siste 25)", en: "📋 Admin Activity Audit Log (Last 25 Actions)", ar: "📋 سجل نشاط المشرفين (آخر 25 عملية)", so: "📋 Diiwaanka Hawlaha Maamulka (25-kii u dambeeyay)", tr: "📋 Yönetici İşlem Günlüğü (Son 25 İşlem)", ku: "📋 Tomara Çalakiyên Rêveberan (25 yên dawî)", ur: "📋 منتظم کی سرگرمیوں کا ریکارڈ (آخری 25)", fa: "📋 گزارش فعالیت مدیران (۲۵ مورد آخر)", ps: "📋 د مدیرانو د فعالیتونو ریکارډ (وروستي ۲۵)" },
     clearLog: { nb: "Tøm logg", en: "Clear Log", ar: "مسح السجل", so: "Nadiifi", tr: "Günlüğü Temizle", ku: "Tomarê Paqij bike", ur: "ریکارڈ صاف کریں", fa: "پاک کردن گزارش", ps: "ریکارډ پاکول" },
     bmTypeLbl:  { nb: "Medlemstype", en: "Member Category", ar: "نوع العضوية في المجلس", so: "Nooca Xubinnimada", tr: "Üyelik Türü", ku: "Cureyê Endamtiyê", ur: "رکنیت کی قسم", fa: "نوع عضویت در هیئت مدیره", ps: "د غړیتوب ډول" },
-    bmRegOpt:   { nb: "🏛️ Fast styremedlem (1–7)", en: "🏛️ Regular Board Member (1–7)", ar: "🏛️ عضو أساسي (1–7)", so: "🏛️ Xubin Rasmi ah (1–7)", tr: "🏛️ Asıl Üye (1–7)", ku: "🏛️ Endamê Sereke (1–7)", ur: "🏛️ بنیادی رکن (1–7)", fa: "🏛️ عضو اصلی (۱–۷)", ps: "🏛️ اصلي غړی (۱–۷)" },
-    bmDepOpt:   { nb: "🛡️ Varamedlem / Reserve (1–3)", en: "🛡️ Deputy / Reserve Member (1–3)", ar: "🛡️ عضو احتياط (1–3)", so: "🛡️ Xubin Kayd ah (1–3)", tr: "🛡️ Yedek Üye (1–3)", ku: "🛡️ Endamê Cîgir (1–3)", ur: "🛡️ متبادل / احتیاطی رکن (1–3)", fa: "🛡️ عضو علی‌البدل / احتیاطی (۱–۳)", ps: "🛡️ احتیاطي غړی (۱–۳)" },
+    bmRegOpt:   { nb: "🏛️ Fast styremedlem (1–7, inkl. nestleder)", en: "🏛️ Regular Board Member (1–7, incl. Vice Chair)", ar: "🏛️ عضو أساسي (1–7، بمن فيهم نائب الرئيس)", so: "🏛️ Xubin Rasmi ah (1–7, oo uu ku jiro Ku-xigeenka)", tr: "🏛️ Asıl Üye (1–7, Bşk. Yrd. dahil)", ku: "🏛️ Endamê Sereke (1–7, Cîgirê Serok jî)", ur: "🏛️ بنیادی رکن (1–7، بشمول نائب صدر)", fa: "🏛️ عضو اصلی (۱–۷، شامل نایب رئیس)", ps: "🏛️ اصلي غړی (۱–۷، د مرستیال په ګډون)" },
+    bmDepOpt:   { nb: "🛡️ Varamedlem / Reserve (1–3)", en: "🛡️ Reserve / Alternate Member (1–3)", ar: "🛡️ عضو احتياط إضافي (1–3)", so: "🛡️ Xubin Kayd ah (1–3)", tr: "🛡️ Yedek Üye (1–3)", ku: "🛡️ Endamê Yedek (1–3)", ur: "🛡️ احتیاطی / متبادل رکن (1–3)", fa: "🛡️ عضو علی‌البدل / احتیاطی (۱–۳)", ps: "🛡️ اضافي احتیاطي غړی (۱–۳)" },
     bmOrderLbl: { nb: "Rekkefølge (nr.)", en: "Display Order (#)", ar: "ترتيب العرض (رقم)", so: "Nambarka Kala-horreynta", tr: "Görüntüleme Sırası", ku: "Rêza Nîşandanê", ur: "ترتیب نمبر", fa: "ترتیب نمایش (شماره)", ps: "د ښودلو ترتیب (شمېره)" },
     bmRegHead:  { nb: "🏛️ Faste styremedlemmer", en: "🏛️ Regular Board Members", ar: "🏛️ الأعضاء الأساسيون في مجلس الإدارة", so: "🏛️ Xubnaha Rasmiga ah", tr: "🏛️ Asıl Yönetim Kurulu Üyeleri", ku: "🏛️ Endamên Sereke", ur: "🏛️ بنیادی ارکان", fa: "🏛️ اعضای اصلی هیئت مدیره", ps: "🏛️ اصلي غړي" },
     bmDepHead:  { nb: "🛡️ Varamedlemmer (Reserve)", en: "🛡️ Deputy / Reserve Members", ar: "🛡️ الأعضاء الاحتياطيون لمجلس الإدارة", so: "🛡️ Xubnaha Kaydka", tr: "🛡️ Yedek Yönetim Kurulu Üyeleri", ku: "🏛️ Endamên Cîgir (Yedek)", ur: "🏛️ متبادل / احتیاطی ارکان", fa: "🏛️ اعضای علی‌البدل (احتیاطی)", ps: "🏛️ احتیاطي غړي" },
@@ -973,7 +973,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.91" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.92" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -2180,7 +2180,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.91" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.92" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -2331,7 +2331,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.91" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.92" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -4629,6 +4629,7 @@
       const rec = {
         id: editingBoardId || ("b_" + Date.now()),
         memberType: mType,
+        _boardSchemaVer: 2,
         sortOrder: (Number.isFinite(ordRaw) && ordRaw > 0) ? Math.round(ordRaw) : ((STORE.board || []).filter(x => (mType === "deputy" ? isDeputyBoardMember(x) : !isDeputyBoardMember(x))).length + 1),
         visible: existingRec ? (existingRec.visible !== false) : true,
         name: trName,
@@ -4639,6 +4640,7 @@
       };
       STORE.settings = STORE.settings || {};
       STORE.settings._deputyBoardManaged = true;
+      STORE.settings._deputyBoardManagedV2 = true;
       if (editingBoardId) {
         const i = STORE.board.findIndex(b => b.id === editingBoardId);
         if (i >= 0) STORE.board[i] = rec;
@@ -4651,6 +4653,14 @@
       if (bmWarn) alert(bmWarn);
     });
 
+    const bmTypeSel = document.getElementById("bm-type");
+    const bmOrderInp = document.getElementById("bm-order");
+    if (bmTypeSel && bmOrderInp && !editingBoardId) {
+      bmTypeSel.addEventListener("change", () => {
+        const isDepSel = bmTypeSel.value === "deputy";
+        bmOrderInp.value = String((isDepSel ? admDepBoard.length : admRegBoard.length) + 1);
+      });
+    }
     const bmCancelBtn = document.getElementById("bm-cancel");
     if (bmCancelBtn) bmCancelBtn.addEventListener("click", () => {
       editingBoardId = null; renderAdmSettings();
@@ -4663,6 +4673,7 @@
       if (!confirm(tAdm("confirmDel"))) return;
       STORE.settings = STORE.settings || {};
       STORE.settings._deputyBoardManaged = true;
+      STORE.settings._deputyBoardManagedV2 = true;
       STORE.board = STORE.board.filter(x => x.id !== b.dataset.id);
       if (editingBoardId === b.dataset.id) editingBoardId = null;
       saveStore(); renderAdmSettings();

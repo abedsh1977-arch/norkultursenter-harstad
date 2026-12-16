@@ -1376,37 +1376,100 @@
   ];
 
 
-  const DEFAULT_DEPUTY_BOARD_MEMBERS = [{"id": "b_deputy_1", "memberType": "deputy", "sortOrder": 1, "visible": true, "email": "post@norkultursenter.no", "phone": "", "name": {"nb": "1. varamedlem (oppdateres i kontrollpanelet)", "en": "1st Deputy Member (Edit in Admin Panel)", "ar": "عضو الاحتياط الأول (يُحدَّث الاسم من لوحة التحكم)", "so": "Xubinta 1aad ee Kaydka (Ka beddel maamulka)", "tr": "1. Yedek Üye (Kontrol Panelinden Düzenleyin)", "ku": "Endamê Cîgir ê 1em (Ji panelê biguherîne)", "ur": "پہلا متبادل رکن (کنٹرول پینل سے نام درج کریں)", "fa": "عضو علی‌البدل اول (از پنل مدیریت ویرایش شود)", "ps": "لومړی احتیاطي غړی (له اداري پنل څخه نوم ولیکئ)"}, "roleBadge": {"nb": "1. varamedlem", "en": "1st Deputy Board Member", "ar": "عضو احتياط أول", "so": "Xubinta 1aad ee Kaydka", "tr": "1. Yedek Yönetim Kurulu Üyesi", "ku": "1em Endamê Cîgir", "ur": "پہلا متبادل رکن", "fa": "عضو علی‌البدل اول", "ps": "لومړی احتیاطي غړی"}, "bio": {"nb": "Valgt av generalforsamlingen som 1. varamedlem. Trer først inn i styret med full stemmerett ved forfall blant de 7 faste styremedlemmene, og bidrar i senterets komiteer og fellesskapsarbeid.", "en": "Elected by the General Assembly as 1st Deputy Member. First in line to step in with full voting rights whenever a regular board member is absent, and actively supports center committees.", "ar": "منتخب من الجمعية العمومية بصفة عضو احتياط أول؛ يتولى الإنابة الكاملة وحق التصويت عند غياب أي من الأعضاء السبعة الأساسيين وفق النظام الأساسي، ويساهم في لجان العمل والأنشطة.", "so": "Waxaa doortay Golaha Guud isagoo ah xubinta 1aad ee kaydka; wuxuu buuxiyaa booska marka xubin rasmi ah maqnaato wuxuuna ka qaybqaataa hawlaha xarunta.", "tr": "Genel Kurul tarafından 1. yedek üye olarak seçilmiştir. Asıl üyelerden birinin yokluğunda tam oy hakkıyla göreve katılır ve komisyon çalışmalarına destek verir.", "ku": "Ji aliyê Civata Giştî ve wekî 1em endamê cîgir hatiye hilbijartin; dema endamekî sereke ne amade be bi mafê dengdanê beşdar dibe.", "ur": "جنرل اسمبلی کی جانب سے پہلا متبادل رکن منتخب؛ کسی بنیادی رکن کی عدم موجودگی میں مکمل حقِ رائے دہی کے ساتھ شریک ہوتا ہے اور کمیٹیوں میں تعاون کرتا ہے۔", "fa": "منتخب مجمع عمومی به‌عنوان عضو علی‌البدل اول؛ در غیاب هر یک از ۷ عضو اصلی با حق رأی کامل جایگزین می‌شود و در کمیته‌های مرکز همکاری می‌کند.", "ps": "د عمومي غونډې لخوا د لومړي احتیاطي غړي په توګه ټاکل شوی؛ د اصلي غړي په نشتون کې د رایې بشپړ حق لري او د مرکز په کمېټو کې مرسته کوي."}}, {"id": "b_deputy_2", "memberType": "deputy", "sortOrder": 2, "visible": true, "email": "post@norkultursenter.no", "phone": "", "name": {"nb": "2. varamedlem (oppdateres i kontrollpanelet)", "en": "2nd Deputy Member (Edit in Admin Panel)", "ar": "عضو الاحتياط الثاني (يُحدَّث الاسم من لوحة التحكم)", "so": "Xubinta 2aad ee Kaydka (Ka beddel maamulka)", "tr": "2. Yedek Üye (Kontrol Panelinden Düzenleyin)", "ku": "Endamê Cîgir ê 2em (Ji panelê biguherîne)", "ur": "دوسرا متبادل رکن (کنٹرول پینل سے نام درج کریں)", "fa": "عضو علی‌البدل دوم (از پنل مدیریت ویرایش شود)", "ps": "دویم احتیاطي غړی (له اداري پنل څخه نوم ولیکئ)"}, "roleBadge": {"nb": "2. varamedlem", "en": "2nd Deputy Board Member", "ar": "عضو احتياط ثانٍ", "so": "Xubinta 2aad ee Kaydka", "tr": "2. Yedek Yönetim Kurulu Üyesi", "ku": "2em Endamê Cîgir", "ur": "دوسرا متبادل رکن", "fa": "عضو علی‌البدل دوم", "ps": "دویم احتیاطي غړی"}, "bio": {"nb": "Valgt av generalforsamlingen som 2. varamedlem. Støtter styrets kontinuitet, deltar ved innkalling og bidrar til organisering av aktiviteter og samarbeid i Harstad.", "en": "Elected by the General Assembly as 2nd Deputy Member. Ensures continuity of board operations, steps in when called upon, and assists in community programs in Harstad.", "ar": "منتخب من الجمعية العمومية بصفة عضو احتياط ثانٍ؛ يدعم استمرارية عمل مجلس الإدارة ويشارك عند الاستدعاء أو الغياب وفق النظام الأساسي ويساند البرامج المجتمعية في هارستاد.", "so": "Waxaa doortay Golaha Guud isagoo ah xubinta 2aad ee kaydka; wuxuu taageeraa joogtaynta shaqada guddiga iyo barnaamijyada bulshada ee Harstad.", "tr": "Genel Kurul tarafından 2. yedek üye olarak seçilmiştir. Yönetim sürekliliğini destekler, çağrıldığında toplantılara katılır ve Harstad toplum faaliyetlerine katkı sunar.", "ku": "Ji aliyê Civata Giştî ve wekî 2em endamê cîgir hatiye hilbijartin; piştgiriya domdariya karê rêveberiyê û çalakiyên li Harstadê dike.", "ur": "جنرل اسمبلی کی جانب سے دوسرا متبادل رکن منتخب؛ بورڈ کے کام کے تسلسل میں مدد کرتا ہے اور ضرورت کے وقت اجلاسوں میں شریک ہوتا ہے۔", "fa": "منتخب مجمع عمومی به‌عنوان عضو علی‌البدل دوم؛ از تداوم کار هیئت مدیره حمایت کرده و در صورت نیاز در نشست‌ها و برنامه‌های هارستاد مشارکت می‌کند.", "ps": "د عمومي غونډې لخوا د دویم احتیاطي غړي په توګه ټاکل شوی؛ د بورډ د کارونو د دوام ملاتړ کوي او د اړتیا پر مهال په غونډو کې ګډون کوي."}}, {"id": "b_deputy_3", "memberType": "deputy", "sortOrder": 3, "visible": true, "email": "post@norkultursenter.no", "phone": "", "name": {"nb": "3. varamedlem (oppdateres i kontrollpanelet)", "en": "3rd Deputy Member (Edit in Admin Panel)", "ar": "عضو الاحتياط الثالث (يُحدَّث الاسم من لوحة التحكم)", "so": "Xubinta 3aad ee Kaydka (Ka beddel maamulka)", "tr": "3. Yedek Üye (Kontrol Panelinden Düzenleyin)", "ku": "Endamê Cîgir ê 3em (Ji panelê biguherîne)", "ur": "تیسرا متبادل رکن (کنٹرول پینل سے نام درج کریں)", "fa": "عضو علی‌البدل سوم (از پنل مدیریت ویرایش شود)", "ps": "دریم احتیاطي غړی (له اداري پنل څخه نوم ولیکئ)"}, "roleBadge": {"nb": "3. varamedlem", "en": "3rd Deputy Board Member", "ar": "عضو احتياط ثالث", "so": "Xubinta 3aad ee Kaydka", "tr": "3. Yedek Yönetim Kurulu Üyesi", "ku": "3em Endamê Cîgir", "ur": "تیسرا متبادل رکن", "fa": "عضو علی‌البدل سوم", "ps": "دریم احتیاطي غړی"}, "bio": {"nb": "Valgt av generalforsamlingen som 3. varamedlem. Sikrer bred representasjon i styret, deltar ved forfall etter vedtektene og styrker frivillighetsarbeidet ved senteret.", "en": "Elected by the General Assembly as 3rd Deputy Member. Strengthens community representation, steps in when regular members are unavailable, and supports volunteer initiatives.", "ar": "منتخب من الجمعية العمومية بصفة عضو احتياط ثالث؛ يعزّز التمثيل المجتمعي في المجلس، وينوب عند الحاجة وفق النظام الأساسي، ويدعم المبادرات التطوعية في المركز.", "so": "Waxaa doortay Golaha Guud isagoo ah xubinta 3aad ee kaydka; wuxuu xoojiyaa matalaadda bulshada iyo hawlaha mutadawacnimada ee xarunta.", "tr": "Genel Kurul tarafından 3. yedek üye olarak seçilmiştir. Kurulda geniş temsili güçlendirir, gerektiğinde göreve katılır ve gönüllü çalışmalara destek verir.", "ku": "Ji aliyê Civata Giştî ve wekî 3em endamê cîgir hatiye hilbijartin; nûneratiya civakî û xebatên dilxwazî yên navendê xurt dike.", "ur": "جنرل اسمبلی کی جانب سے تیسرا متبادل رکن منتخب؛ کمیونٹی کی نمائندگی کو مضبوط بناتا ہے اور مرکز کی رضاکارانہ سرگرمیوں میں تعاون کرتا ہے۔", "fa": "منتخب مجمع عمومی به‌عنوان عضو علی‌البدل سوم؛ نمایندگی گسترده جامعه را تقویت می‌کند و در کارهای داوطلبانه مرکز همکاری دارد.", "ps": "د عمومي غونډې لخوا د دریم احتیاطي غړي په توګه ټاکل شوی؛ د ټولنې استازیتوب پیاوړی کوي او د مرکز په رضاکارانه هڅو کې برخه اخلي."}}];
+  const DEFAULT_DEPUTY_BOARD_MEMBERS = [{"id": "b_deputy_1", "memberType": "deputy", "_boardSchemaVer": 2, "sortOrder": 1, "visible": true, "email": "post@norkultursenter.no", "phone": "", "name": {"nb": "1. varamedlem (oppdateres i kontrollpanelet)", "en": "1st Reserve Member (Edit in Admin Panel)", "ar": "عضو الاحتياط الأول (يُحدَّث الاسم من لوحة التحكم)", "so": "Xubinta 1aad ee Kaydka (Ka beddel maamulka)", "tr": "1. Yedek Üye (Kontrol Panelinden Düzenleyin)", "ku": "1em Endamê Cîgir / Yedek (Ji panelê biguherîne)", "ur": "پہلا احتیاطی / متبادل رکن (کنٹرول پینل سے نام درج کریں)", "fa": "عضو علی‌البدل اول (از پنل مدیریت ویرایش شود)", "ps": "لومړی احتیاطي غړی (له اداري پنل څخه نوم ولیکئ)"}, "roleBadge": {"nb": "1. varamedlem", "en": "1st Reserve Board Member", "ar": "عضو احتياط أول", "so": "Xubinta 1aad ee Kaydka", "tr": "1. Yedek Yönetim Kurulu Üyesi", "ku": "1em Endamê Cîgir (Yedek)", "ur": "پہلا احتیاطی رکن", "fa": "عضو علی‌البدل اول", "ps": "لومړی احتیاطي غړی"}, "bio": {"nb": "Valgt av generalforsamlingen som 1. varamedlem. Trer først inn i styret med full stemmerett ved forfall blant de 7 faste styremedlemmene, og bidrar i senterets komiteer og fellesskapsarbeid.", "en": "Elected by the General Assembly as 1st Reserve Board Member. First in line to step in with full voting rights whenever any of the 7 regular board members is absent, and actively supports center committees.", "ar": "منتخب من الجمعية العمومية بصفة عضو احتياط أول؛ يتولى الإنابة الكاملة وحق التصويت عند غياب أي من الأعضاء السبعة الأساسيين وفق النظام الأساسي، ويساهم في لجان العمل والأنشطة.", "so": "Waxaa doortay Golaha Guud isagoo ah xubinta 1aad ee kaydka; wuxuu buuxiyaa booska marka mid ka mid ah 7-da xubnood ee rasmiga ah maqnaato wuxuuna ka qaybqaataa hawlaha xarunta.", "tr": "Genel Kurul tarafından 1. yedek üye olarak seçilmiştir. 7 asıl üyeden birinin yokluğunda tam oy hakkıyla göreve katılır ve komisyon çalışmalarına destek verir.", "ku": "Ji aliyê Civata Giştî ve wekî 1em endamê yedek hatiye hilbijartin; dema yek ji 7 endamên sereke ne amade be bi mafê dengdanê beşdar dibe.", "ur": "جنرل اسمبلی کی جانب سے پہلا احتیاطی رکن منتخب؛ 7 بنیادی ارکان میں سے کسی کی عدم موجودگی میں مکمل حقِ رائے دہی کے ساتھ شریک ہوتا ہے اور کمیٹیوں میں تعاون کرتا ہے۔", "fa": "منتخب مجمع عمومی به‌عنوان عضو علی‌البدل اول؛ در غیاب هر یک از ۷ عضو اصلی با حق رأی کامل جایگزین می‌شود و در کمیته‌های مرکز همکاری می‌کند.", "ps": "د عمومي غونډې لخوا د لومړي احتیاطي غړي په توګه ټاکل شوی؛ د ۷ اصلي غړو څخه د یو په نشتون کې د رایې بشپړ حق لري او د مرکز په کمېټو کې مرسته کوي."}}, {"id": "b_deputy_2", "memberType": "deputy", "_boardSchemaVer": 2, "sortOrder": 2, "visible": true, "email": "post@norkultursenter.no", "phone": "", "name": {"nb": "2. varamedlem (oppdateres i kontrollpanelet)", "en": "2nd Reserve Member (Edit in Admin Panel)", "ar": "عضو الاحتياط الثاني (يُحدَّث الاسم من لوحة التحكم)", "so": "Xubinta 2aad ee Kaydka (Ka beddel maamulka)", "tr": "2. Yedek Üye (Kontrol Panelinden Düzenleyin)", "ku": "2em Endamê Cîgir / Yedek (Ji panelê biguherîne)", "ur": "دوسرا احتیاطی / متبادل رکن (کنٹرول پینل سے نام درج کریں)", "fa": "عضو علی‌البدل دوم (از پنل مدیریت ویرایش شود)", "ps": "دویم احتیاطي غړی (له اداري پنل څخه نوم ولیکئ)"}, "roleBadge": {"nb": "2. varamedlem", "en": "2nd Reserve Board Member", "ar": "عضو احتياط ثانٍ", "so": "Xubinta 2aad ee Kaydka", "tr": "2. Yedek Yönetim Kurulu Üyesi", "ku": "2em Endamê Cîgir (Yedek)", "ur": "دوسرا احتیاطی رکن", "fa": "عضو علی‌البدل دوم", "ps": "دویم احتیاطي غړی"}, "bio": {"nb": "Valgt av generalforsamlingen som 2. varamedlem. Støtter styrets kontinuitet, deltar ved innkalling og bidrar til organisering av aktiviteter og samarbeid i Harstad.", "en": "Elected by the General Assembly as 2nd Reserve Board Member. Ensures continuity of board operations, steps in when called upon, and assists in community programs in Harstad.", "ar": "منتخب من الجمعية العمومية بصفة عضو احتياط ثانٍ؛ يدعم استمرارية عمل مجلس الإدارة ويشارك عند الاستدعاء أو الغياب وفق النظام الأساسي ويساند البرامج المجتمعية في هارستاد.", "so": "Waxaa doortay Golaha Guud isagoo ah xubinta 2aad ee kaydka; wuxuu taageeraa joogtaynta shaqada guddiga iyo barnaamijyada bulshada ee Harstad.", "tr": "Genel Kurul tarafından 2. yedek üye olarak seçilmiştir. Yönetim sürekliliğini destekler, çağrıldığında toplantılara katılır ve Harstad toplum faaliyetlerine katkı sunar.", "ku": "Ji aliyê Civata Giştî ve wekî 2em endamê yedek hatiye hilbijartin; piştgiriya domdariya karê rêveberiyê û çalakiyên li Harstadê dike.", "ur": "جنرل اسمبلی کی جانب سے دوسرا احتیاطی رکن منتخب؛ بورڈ کے کام کے تسلسل میں مدد کرتا ہے اور ضرورت کے وقت اجلاسوں میں شریک ہوتا ہے۔", "fa": "منتخب مجمع عمومی به‌عنوان عضو علی‌البدل دوم؛ از تداوم کار هیئت مدیره حمایت کرده و در صورت نیاز در نشست‌ها و برنامه‌های هارستاد مشارکت می‌کند.", "ps": "د عمومي غونډې لخوا د دویم احتیاطي غړي په توګه ټاکل شوی؛ د بورډ د کارونو د دوام ملاتړ کوي او د اړتیا پر مهال په غونډو کې ګډون کوي."}}, {"id": "b_deputy_3", "memberType": "deputy", "_boardSchemaVer": 2, "sortOrder": 3, "visible": true, "email": "post@norkultursenter.no", "phone": "", "name": {"nb": "3. varamedlem (oppdateres i kontrollpanelet)", "en": "3rd Reserve Member (Edit in Admin Panel)", "ar": "عضو الاحتياط الثالث (يُحدَّث الاسم من لوحة التحكم)", "so": "Xubinta 3aad ee Kaydka (Ka beddel maamulka)", "tr": "3. Yedek Üye (Kontrol Panelinden Düzenleyin)", "ku": "3em Endamê Cîgir / Yedek (Ji panelê biguherîne)", "ur": "تیسرا احتیاطی / متبادل رکن (کنٹرول پینل سے نام درج کریں)", "fa": "عضو علی‌البدل سوم (از پنل مدیریت ویرایش شود)", "ps": "دریم احتیاطي غړی (له اداري پنل څخه نوم ولیکئ)"}, "roleBadge": {"nb": "3. varamedlem", "en": "3rd Reserve Board Member", "ar": "عضو احتياط ثالث", "so": "Xubinta 3aad ee Kaydka", "tr": "3. Yedek Yönetim Kurulu Üyesi", "ku": "3em Endamê Cîgir (Yedek)", "ur": "تیسرا احتیاطی رکن", "fa": "عضو علی‌البدل سوم", "ps": "دریم احتیاطي غړی"}, "bio": {"nb": "Valgt av generalforsamlingen som 3. varamedlem. Sikrer bred representasjon i styret, deltar ved forfall etter vedtektene og styrker frivillighetsarbeidet ved senteret.", "en": "Elected by the General Assembly as 3rd Reserve Board Member. Strengthens community representation, steps in when regular members are unavailable, and supports volunteer initiatives.", "ar": "منتخب من الجمعية العمومية بصفة عضو احتياط ثالث؛ يعزّز التمثيل المجتمعي في المجلس، وينوب عند الحاجة وفق النظام الأساسي، ويدعم المبادرات التطوعية في المركز.", "so": "Waxaa doortay Golaha Guud isagoo ah xubinta 3aad ee kaydka; wuxuu xoojiyaa matalaadda bulshada iyo hawlaha mutadawacnimada ee xarunta.", "tr": "Genel Kurul tarafından 3. yedek üye olarak seçilmiştir. Kurulda geniş temsili güçlendirir, gerektiğinde göreve katılır ve gönüllü çalışmalara destek verir.", "ku": "Ji aliyê Civata Giştî ve wekî 3em endamê yedek hatiye hilbijartin; nûneratiya civakî û xebatên dilxwazî yên navendê xurt dike.", "ur": "جنرل اسمبلی کی جانب سے تیسرا احتیاطی رکن منتخب؛ کمیونٹی کی نمائندگی کو مضبوط بناتا ہے اور مرکز کی رضاکارانہ سرگرمیوں میں تعاون کرتا ہے۔", "fa": "منتخب مجمع عمومی به‌عنوان عضو علی‌البدل سوم؛ نمایندگی گسترده جامعه را تقویت می‌کند و در کارهای داوطلبانه مرکز همکاری دارد.", "ps": "د عمومي غونډې لخوا د دریم احتیاطي غړي په توګه ټاکل شوی؛ د ټولنې استازیتوب پیاوړی کوي او د مرکز په رضاکارانه هڅو کې برخه اخلي."}}];
+
+  function getRoleBadgeCombinedText(m) {
+    if (!m || typeof m !== "object") return "";
+    const rb = m.roleBadge;
+    return typeof rb === "string"
+      ? rb
+      : (rb && typeof rb === "object" ? Object.values(rb).join(" ") : "");
+  }
+
+  // Executive board officer roles (Chair, Vice-Chair / Deputy Chairman / Nestleder, Secretary, Treasurer)
+  // are ALWAYS among the 7 regular voting board members — NEVER reserve/alternate members!
+  function isExecutiveOfficerRole(m) {
+    if (!m || typeof m !== "object") return false;
+    if (/^b_deputy_\d+$/i.test(String(m.id || ""))) return false;
+    const combined = getRoleBadgeCombinedText(m);
+    if (!combined) return false;
+    return /\b(?:nestleder|styreleder|vice[\s-]?chair(?:man|person)?|vice[\s-]?president|deputy[\s-]?(?:chair(?:man|person)?|leader|president|head)|sekret[æa]r|secretary|kasserer|treasurer|c[îi]gir[êe]\s+serok|ba[şs]kan\s+yard[ıi]mc[ıi]s[ıi]|guddoomiye\s+ku[\s-]?xigeen)\b|نائب\s*(?:ال)?رئ[يیى]س|نا[يیى]ب\s*رئ[يیى]س|نائب\s*صدر|رئ[يیى]س\s*مجلس|مرست[يیى]ال|أم[يیى]ن\s*(?:السر|الصندوق)/i.test(combined);
+  }
+
+  // Strict match ONLY for genuine reserve/alternate board member titles (never bare "deputy" or "cîgir")
+  function matchesReserveRoleText(m) {
+    if (!m || typeof m !== "object") return false;
+    if (/^b_deputy_\d+$/i.test(String(m.id || ""))) return true;
+    if (isExecutiveOfficerRole(m)) return false;
+    const combined = getRoleBadgeCombinedText(m);
+    if (!combined) return false;
+    return /\b(?:varamedlem(?:mer)?|vara\s*medlem|reserve(?:\s+board)?(?:\s+member)?|alternate(?:\s+board)?(?:\s+member)?|yedek|xubinta\s+\d*(?:aad)?\s+ee\s+kaydka|xubin\s+kayd)\b|عضو\s*احت[يیى]اط|احت[يیى]اط[يیى]|متبادل\s*رکن|عل[يیى]‌البدل/i.test(combined);
+  }
 
   function isDeputyBoardMember(m) {
     if (!m || typeof m !== "object") return false;
-    if (m.memberType === "deputy" || m.memberType === "reserve") return true;
     if (m.memberType === "regular") return false;
-    const rb = m.roleBadge;
-    const combined = typeof rb === "string"
-      ? rb
-      : (rb && typeof rb === "object" ? Object.values(rb).join(" ") : "");
-    return /\b(?:varamedlem|vara|deputy|reserve|yedek|c[îi]gir)\b|احتياط|احتیاط|متبادل|علی‌البدل|علي‌البدل|البديل|kaydka/i.test(combined);
+    if (m.memberType === "deputy" || m.memberType === "reserve") {
+      // Self-heal any Vice-Chair / Deputy Chairman previously misclassified by v83
+      if (Number(m._boardSchemaVer) < 2 || !m._boardSchemaVer) {
+        if (isExecutiveOfficerRole(m)) return false;
+      }
+      return true;
+    }
+    return matchesReserveRoleText(m);
   }
 
   function hydrateBoardStructure(obj) {
     if (!obj || typeof obj !== "object") return;
     if (!Array.isArray(obj.board)) obj.board = [];
-    let regIdx = 1;
-    let depIdx = 1;
+    obj.settings = obj.settings || {};
+
+    let needsV2Migration = false;
     obj.board.forEach(m => {
       if (!m || typeof m !== "object") return;
-      const isDep = isDeputyBoardMember(m);
-      m.memberType = isDep ? "deputy" : "regular";
-      if (!Number.isFinite(Number(m.sortOrder)) || Number(m.sortOrder) <= 0) {
-        m.sortOrder = isDep ? depIdx : regIdx;
-      } else {
-        m.sortOrder = Math.round(Number(m.sortOrder));
-      }
-      if (isDep) depIdx++; else regIdx++;
+      if (Number(m._boardSchemaVer) !== 2) needsV2Migration = true;
     });
-    const hasDeputies = obj.board.some(m => m && m.memberType === "deputy");
-    if (!hasDeputies && !(obj.settings && obj.settings._deputyBoardManaged)) {
+
+    if (needsV2Migration) {
+      // Cleanly re-classify & restore natural order (1..7 regulars incl. Vice Chair, 1..3 reserves)
+      let regIdx = 1;
+      let depIdx = 1;
+      obj.board.forEach(m => {
+        if (!m || typeof m !== "object") return;
+        let isDep = false;
+        if (/^b_deputy_\d+$/i.test(String(m.id || ""))) {
+          isDep = true;
+        } else if (isExecutiveOfficerRole(m)) {
+          isDep = false;
+        } else if (Number(m._boardSchemaVer) === 2) {
+          isDep = (m.memberType === "deputy" || m.memberType === "reserve");
+        } else {
+          isDep = matchesReserveRoleText(m);
+        }
+        m.memberType = isDep ? "deputy" : "regular";
+        m.sortOrder = isDep ? depIdx : regIdx;
+        m._boardSchemaVer = 2;
+        if (isDep) depIdx++; else regIdx++;
+      });
+    } else {
+      let regIdx = 1;
+      let depIdx = 1;
+      obj.board.forEach(m => {
+        if (!m || typeof m !== "object") return;
+        const isDep = isDeputyBoardMember(m);
+        m.memberType = isDep ? "deputy" : "regular";
+        if (!Number.isFinite(Number(m.sortOrder)) || Number(m.sortOrder) <= 0) {
+          m.sortOrder = isDep ? depIdx : regIdx;
+        } else {
+          m.sortOrder = Math.round(Number(m.sortOrder));
+        }
+        if (isDep) depIdx++; else regIdx++;
+      });
+    }
+
+    // Ensure the 3 additional reserve members exist unless explicitly managed under v2
+    const existingDeputies = obj.board.filter(m => m && m.memberType === "deputy");
+    if (existingDeputies.length === 0 && !obj.settings._deputyBoardManagedV2) {
       DEFAULT_DEPUTY_BOARD_MEMBERS.forEach(defDep => {
         obj.board.push(JSON.parse(JSON.stringify(defDep)));
       });
@@ -1797,7 +1860,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.91" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.92" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -2723,8 +2786,8 @@
       document.head.appendChild(s);
     });
     _adminPanelLoadPromise = Promise.all([
-      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=10.91"),
-      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=10.91")
+      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=10.92"),
+      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=10.92")
     ]).then(([okPanel]) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;

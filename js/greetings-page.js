@@ -160,8 +160,8 @@
                 <h3 class="occasion-title">${esc(titleTxt)}</h3>
                 <p class="occasion-msg">${esc(msgTxt)}</p>
                 <div class="occasion-foot">
-                  <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=10.91" class="date-ico-inline" alt=""  width="44" height="44" /><span>${esc(item.date || "")}</span></span>
-                  ${(S && S.get().visibility && S.get().visibility.whatsappShare === false) ? "" : `<a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🔗 " + (location.origin + location.pathname) + "?id=" + encodeURIComponent(item.id || "") + "\n🌐 " + (location.origin + location.pathname.replace(/[^/]*$/, "")) + "")}" target="_blank" rel="noopener noreferrer" class="btn-wa-share occasion-wa-btn" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.91" class="wa-ico-img" alt=""  width="20" height="20" /></a>`}
+                  <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=10.92" class="date-ico-inline" alt=""  width="44" height="44" /><span>${esc(item.date || "")}</span></span>
+                  ${(S && S.get().visibility && S.get().visibility.whatsappShare === false) ? "" : `<a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🔗 " + (location.origin + location.pathname) + "?id=" + encodeURIComponent(item.id || "") + "\n🌐 " + (location.origin + location.pathname.replace(/[^/]*$/, "")) + "")}" target="_blank" rel="noopener noreferrer" class="btn-wa-share occasion-wa-btn" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=10.92" class="wa-ico-img" alt=""  width="20" height="20" /></a>`}
                 </div>
               </div>
             </article>`;
