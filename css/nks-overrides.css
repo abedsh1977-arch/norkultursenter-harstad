@@ -3980,3 +3980,100 @@ textarea:focus-visible {
     padding: 10px 12px;
   }
 }
+
+
+/* --- nks-v85-board-5-committees --- */
+.board-comm-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 0 8px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.77rem;
+  line-height: 1.4;
+  background: #fef8e7;
+  color: #6b440a;
+  border: 1px solid #e6c670;
+}
+.board-section-head.is-committees {
+  background: linear-gradient(135deg, #fdf6e3 0%, #f5e6bc 100%);
+  color: #0b2239;
+  border: 1.5px solid #d4a843;
+  border-inline-start: 5px solid #0b2239;
+}
+.board-sec-count.is-committees {
+  background: #0b2239;
+  color: #f6dc9b;
+}
+.board-committees-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 12px;
+}
+.board-comm-card {
+  background: #ffffff;
+  border: 1px solid #d7e2ee;
+  border-inline-start: 4px solid #c99738;
+  border-radius: 12px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(11, 34, 57, 0.05);
+}
+.board-comm-card-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.board-comm-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 99px;
+  background: #0b2239;
+  color: #f6dc9b;
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.board-comm-card-head h5 {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #0b2239;
+  line-height: 1.35;
+}
+.board-comm-tasks {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.65;
+  color: #334155;
+  flex: 1;
+}
+.board-comm-lead {
+  padding-top: 8px;
+  border-top: 1px dashed #d7e2ee;
+  font-size: 0.8rem;
+  color: #0b2239;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.board-comm-lead-lbl {
+  color: #64748b;
+  font-weight: 700;
+}
+.board-comm-lead a {
+  color: #0f4c5c;
+  font-weight: 700;
+  text-decoration: none;
+}
+.board-comm-lead a:hover {
+  text-decoration: underline;
+}

@@ -282,6 +282,7 @@
       whatsappShare: true,
       footerLegal: true,
       annualArchive: true,
+      boardCommittees: true,
       hiddenWeeklyStores: [],
       hiddenFuelStations: [],
       autoGalleryNews: true,
@@ -1376,7 +1377,13 @@
   ];
 
 
-  const DEFAULT_DEPUTY_BOARD_MEMBERS = [{"id": "b_deputy_1", "memberType": "deputy", "_boardSchemaVer": 2, "sortOrder": 1, "visible": true, "email": "post@norkultursenter.no", "phone": "", "name": {"nb": "1. varamedlem (oppdateres i kontrollpanelet)", "en": "1st Reserve Member (Edit in Admin Panel)", "ar": "عضو الاحتياط الأول (يُحدَّث الاسم من لوحة التحكم)", "so": "Xubinta 1aad ee Kaydka (Ka beddel maamulka)", "tr": "1. Yedek Üye (Kontrol Panelinden Düzenleyin)", "ku": "1em Endamê Cîgir / Yedek (Ji panelê biguherîne)", "ur": "پہلا احتیاطی / متبادل رکن (کنٹرول پینل سے نام درج کریں)", "fa": "عضو علی‌البدل اول (از پنل مدیریت ویرایش شود)", "ps": "لومړی احتیاطي غړی (له اداري پنل څخه نوم ولیکئ)"}, "roleBadge": {"nb": "1. varamedlem", "en": "1st Reserve Board Member", "ar": "عضو احتياط أول", "so": "Xubinta 1aad ee Kaydka", "tr": "1. Yedek Yönetim Kurulu Üyesi", "ku": "1em Endamê Cîgir (Yedek)", "ur": "پہلا احتیاطی رکن", "fa": "عضو علی‌البدل اول", "ps": "لومړی احتیاطي غړی"}, "bio": {"nb": "Valgt av generalforsamlingen som 1. varamedlem. Trer først inn i styret med full stemmerett ved forfall blant de 7 faste styremedlemmene, og bidrar i senterets komiteer og fellesskapsarbeid.", "en": "Elected by the General Assembly as 1st Reserve Board Member. First in line to step in with full voting rights whenever any of the 7 regular board members is absent, and actively supports center committees.", "ar": "منتخب من الجمعية العمومية بصفة عضو احتياط أول؛ يتولى الإنابة الكاملة وحق التصويت عند غياب أي من الأعضاء السبعة الأساسيين وفق النظام الأساسي، ويساهم في لجان العمل والأنشطة.", "so": "Waxaa doortay Golaha Guud isagoo ah xubinta 1aad ee kaydka; wuxuu buuxiyaa booska marka mid ka mid ah 7-da xubnood ee rasmiga ah maqnaato wuxuuna ka qaybqaataa hawlaha xarunta.", "tr": "Genel Kurul tarafından 1. yedek üye olarak seçilmiştir. 7 asıl üyeden birinin yokluğunda tam oy hakkıyla göreve katılır ve komisyon çalışmalarına destek verir.", "ku": "Ji aliyê Civata Giştî ve wekî 1em endamê yedek hatiye hilbijartin; dema yek ji 7 endamên sereke ne amade be bi mafê dengdanê beşdar dibe.", "ur": "جنرل اسمبلی کی جانب سے پہلا احتیاطی رکن منتخب؛ 7 بنیادی ارکان میں سے کسی کی عدم موجودگی میں مکمل حقِ رائے دہی کے ساتھ شریک ہوتا ہے اور کمیٹیوں میں تعاون کرتا ہے۔", "fa": "منتخب مجمع عمومی به‌عنوان عضو علی‌البدل اول؛ در غیاب هر یک از ۷ عضو اصلی با حق رأی کامل جایگزین می‌شود و در کمیته‌های مرکز همکاری می‌کند.", "ps": "د عمومي غونډې لخوا د لومړي احتیاطي غړي په توګه ټاکل شوی؛ د ۷ اصلي غړو څخه د یو په نشتون کې د رایې بشپړ حق لري او د مرکز په کمېټو کې مرسته کوي."}}, {"id": "b_deputy_2", "memberType": "deputy", "_boardSchemaVer": 2, "sortOrder": 2, "visible": true, "email": "post@norkultursenter.no", "phone": "", "name": {"nb": "2. varamedlem (oppdateres i kontrollpanelet)", "en": "2nd Reserve Member (Edit in Admin Panel)", "ar": "عضو الاحتياط الثاني (يُحدَّث الاسم من لوحة التحكم)", "so": "Xubinta 2aad ee Kaydka (Ka beddel maamulka)", "tr": "2. Yedek Üye (Kontrol Panelinden Düzenleyin)", "ku": "2em Endamê Cîgir / Yedek (Ji panelê biguherîne)", "ur": "دوسرا احتیاطی / متبادل رکن (کنٹرول پینل سے نام درج کریں)", "fa": "عضو علی‌البدل دوم (از پنل مدیریت ویرایش شود)", "ps": "دویم احتیاطي غړی (له اداري پنل څخه نوم ولیکئ)"}, "roleBadge": {"nb": "2. varamedlem", "en": "2nd Reserve Board Member", "ar": "عضو احتياط ثانٍ", "so": "Xubinta 2aad ee Kaydka", "tr": "2. Yedek Yönetim Kurulu Üyesi", "ku": "2em Endamê Cîgir (Yedek)", "ur": "دوسرا احتیاطی رکن", "fa": "عضو علی‌البدل دوم", "ps": "دویم احتیاطي غړی"}, "bio": {"nb": "Valgt av generalforsamlingen som 2. varamedlem. Støtter styrets kontinuitet, deltar ved innkalling og bidrar til organisering av aktiviteter og samarbeid i Harstad.", "en": "Elected by the General Assembly as 2nd Reserve Board Member. Ensures continuity of board operations, steps in when called upon, and assists in community programs in Harstad.", "ar": "منتخب من الجمعية العمومية بصفة عضو احتياط ثانٍ؛ يدعم استمرارية عمل مجلس الإدارة ويشارك عند الاستدعاء أو الغياب وفق النظام الأساسي ويساند البرامج المجتمعية في هارستاد.", "so": "Waxaa doortay Golaha Guud isagoo ah xubinta 2aad ee kaydka; wuxuu taageeraa joogtaynta shaqada guddiga iyo barnaamijyada bulshada ee Harstad.", "tr": "Genel Kurul tarafından 2. yedek üye olarak seçilmiştir. Yönetim sürekliliğini destekler, çağrıldığında toplantılara katılır ve Harstad toplum faaliyetlerine katkı sunar.", "ku": "Ji aliyê Civata Giştî ve wekî 2em endamê yedek hatiye hilbijartin; piştgiriya domdariya karê rêveberiyê û çalakiyên li Harstadê dike.", "ur": "جنرل اسمبلی کی جانب سے دوسرا احتیاطی رکن منتخب؛ بورڈ کے کام کے تسلسل میں مدد کرتا ہے اور ضرورت کے وقت اجلاسوں میں شریک ہوتا ہے۔", "fa": "منتخب مجمع عمومی به‌عنوان عضو علی‌البدل دوم؛ از تداوم کار هیئت مدیره حمایت کرده و در صورت نیاز در نشست‌ها و برنامه‌های هارستاد مشارکت می‌کند.", "ps": "د عمومي غونډې لخوا د دویم احتیاطي غړي په توګه ټاکل شوی؛ د بورډ د کارونو د دوام ملاتړ کوي او د اړتیا پر مهال په غونډو کې ګډون کوي."}}, {"id": "b_deputy_3", "memberType": "deputy", "_boardSchemaVer": 2, "sortOrder": 3, "visible": true, "email": "post@norkultursenter.no", "phone": "", "name": {"nb": "3. varamedlem (oppdateres i kontrollpanelet)", "en": "3rd Reserve Member (Edit in Admin Panel)", "ar": "عضو الاحتياط الثالث (يُحدَّث الاسم من لوحة التحكم)", "so": "Xubinta 3aad ee Kaydka (Ka beddel maamulka)", "tr": "3. Yedek Üye (Kontrol Panelinden Düzenleyin)", "ku": "3em Endamê Cîgir / Yedek (Ji panelê biguherîne)", "ur": "تیسرا احتیاطی / متبادل رکن (کنٹرول پینل سے نام درج کریں)", "fa": "عضو علی‌البدل سوم (از پنل مدیریت ویرایش شود)", "ps": "دریم احتیاطي غړی (له اداري پنل څخه نوم ولیکئ)"}, "roleBadge": {"nb": "3. varamedlem", "en": "3rd Reserve Board Member", "ar": "عضو احتياط ثالث", "so": "Xubinta 3aad ee Kaydka", "tr": "3. Yedek Yönetim Kurulu Üyesi", "ku": "3em Endamê Cîgir (Yedek)", "ur": "تیسرا احتیاطی رکن", "fa": "عضو علی‌البدل سوم", "ps": "دریم احتیاطي غړی"}, "bio": {"nb": "Valgt av generalforsamlingen som 3. varamedlem. Sikrer bred representasjon i styret, deltar ved forfall etter vedtektene og styrker frivillighetsarbeidet ved senteret.", "en": "Elected by the General Assembly as 3rd Reserve Board Member. Strengthens community representation, steps in when regular members are unavailable, and supports volunteer initiatives.", "ar": "منتخب من الجمعية العمومية بصفة عضو احتياط ثالث؛ يعزّز التمثيل المجتمعي في المجلس، وينوب عند الحاجة وفق النظام الأساسي، ويدعم المبادرات التطوعية في المركز.", "so": "Waxaa doortay Golaha Guud isagoo ah xubinta 3aad ee kaydka; wuxuu xoojiyaa matalaadda bulshada iyo hawlaha mutadawacnimada ee xarunta.", "tr": "Genel Kurul tarafından 3. yedek üye olarak seçilmiştir. Kurulda geniş temsili güçlendirir, gerektiğinde göreve katılır ve gönüllü çalışmalara destek verir.", "ku": "Ji aliyê Civata Giştî ve wekî 3em endamê yedek hatiye hilbijartin; nûneratiya civakî û xebatên dilxwazî yên navendê xurt dike.", "ur": "جنرل اسمبلی کی جانب سے تیسرا احتیاطی رکن منتخب؛ کمیونٹی کی نمائندگی کو مضبوط بناتا ہے اور مرکز کی رضاکارانہ سرگرمیوں میں تعاون کرتا ہے۔", "fa": "منتخب مجمع عمومی به‌عنوان عضو علی‌البدل سوم؛ نمایندگی گسترده جامعه را تقویت می‌کند و در کارهای داوطلبانه مرکز همکاری دارد.", "ps": "د عمومي غونډې لخوا د دریم احتیاطي غړي په توګه ټاکل شوی؛ د ټولنې استازیتوب پیاوړی کوي او د مرکز په رضاکارانه هڅو کې برخه اخلي."}}];
+  const DEFAULT_BOARD_COMMITTEES = [{"key": "tech", "num": 1, "icon": "🔧", "name": {"nb": "Teknisk- og vedlikeholdskomité", "en": "Technical & Maintenance Committee", "ar": "اللجنة الفنية والصيانة", "so": "Guddiga Farsamada iyo Dayactirka", "tr": "Teknik ve Bakım Komitesi", "ku": "Komîteya Teknîkî û Çêkirinê", "ur": "تکنیکی اور مرمت کمیٹی", "fa": "کمیته فنی و نگهداری", "ps": "تخنیکي او د ساتنې کمېټه"}, "roleBadge": {"nb": "Styremedlem — Teknisk- og vedlikeholdskomité", "en": "Board Member — Technical & Maintenance Committee", "ar": "عضو مجلس الإدارة — مشرف اللجنة الفنية والصيانة", "so": "Xubin Guddi — Guddiga Farsamada iyo Dayactirka", "tr": "Yönetim Kurulu Üyesi — Teknik ve Bakım Komitesi", "ku": "Endamê Desteyê — Komîteya Teknîkî û Çêkirinê", "ur": "رکنِ بورڈ — نگرانِ تکنیکی و مرمت کمیٹی", "fa": "عضو هیئت مدیره — مسئول کمیته فنی و نگهداری", "ps": "د پلاوي غړی — د تخنیکي او ساتنې کمېټې مسؤل"}, "tasks": {"nb": "Følge opp takreparasjon og bygningsforsikring, utbedre det som kan gjøres i 1. etasje etter moskeens planløsning, følge opp Harstad kommune (brukstillatelse) og anbud, samt organisere faglært dugnad blant medlemmer (tømrere, elektrikere, malere m.m.) for å spare kostnader.", "en": "Oversee roof leak repairs and building insurance, complete feasible upgrades on the ground floor per the mosque plan, follow up with Harstad municipality (occupancy permit) and contractor bids, and organize skilled volunteer work (dugnad) among members (carpenters, electricians, painters, etc.) to reduce costs.", "ar": "متابعة إصلاح تسريب السقف وإبرام اتفاقية التأمين، واستكمال إصلاح ما يمكن إنجازه في الدور الأرضي وفق تخطيط المسجد، ومتابعة التراخيص (بلدية هارستاد وNorconsult) وعروض المقاولين، وتنظيم التطوع الحرفي (Dugnad) من أصحاب المهن (نجارة، كهرباء، دهان، بناء) لتقليل التكاليف.", "so": "La socoshada dayactirka saqafka iyo caymiska dhismaha, dhammaystirka waxa laga qaban karo dabaqa hoose ee masjidka, la xiriirka degmada Harstad (ruqsadda isticmaalka) iyo qandaraasyada, iyo abaabulka shaqada iskaa-wax-u-qabso (dugnad) ee xirfadlayaasha xubnaha ah.", "tr": "Çatı sızıntısı onarımı ve bina sigortasını takip etmek, cami planına göre zemin katta yapılabilecek iyileştirmeleri tamamlamak, Harstad belediyesi (kullanım izni) ve müteahhit tekliflerini izlemek, maliyetleri azaltmak için üyeler arasında mesleki gönüllü çalışma (dugnad) organize etmek.", "ku": "Şopandina çêkirina banê û bîmeya avahiyê, temamkirina karên qata yekem li gorî plana mizgeftê, şopandina destûrnameyê bi şaredariya Harstadê re û rêxistinkirina xebata dilxwazî ya pîşeyî (dugnad) di nav endaman de.", "ur": "چھت کے رساؤ کی مرمت اور عمارت کی انشورنس کی نگرانی، مسجد کے منصوبے کے مطابق گراؤنڈ فلور کی ممکنہ اصلاحات، ہارسٹاڈ میونسپلٹی سے اجازت نامے اور ٹھیکیداروں کے معاہدوں کی پیروی، اور اخراجات کم کرنے کے لیے ماہر ارکان کے ساتھ رضاکارانہ کام (Dugnad) کا اہتمام۔", "fa": "پیگیری تعمیر نشتی سقف و بیمه ساختمان، تکمیل اصلاحات ممکن در طبقه همکف مطابق نقشه مسجد، پیگیری مجوز استفاده از شهرداری هارستاد و پیشنهاد پیمانکاران، و سازماندهی کار داوطلبانه تخصصی (Dugnad) میان اعضا برای کاهش هزینه‌ها.", "ps": "د چت د څڅېدو ترمیم او د ودانۍ بیمه تعقیبول، د جومات د پلان له مخې په لومړي پوړ کې ممکنه اصلاحات بشپړول، له هارسټاد ښاروالۍ سره د جواز او قراردادونو تعقیب، او د لګښتونو کمولو لپاره د مسلکي غړو رضاکارانه کار (Dugnad) تنظیمول."}}, {"key": "projects", "num": 2, "icon": "💼", "name": {"nb": "Prosjekt- og finansieringskomité", "en": "Projects & Funding Committee", "ar": "لجنة المشاريع وتنمية الموارد", "so": "Guddiga Mashaariicda iyo Maalgelinta", "tr": "Projeler ve Kaynak Geliştirme Komitesi", "ku": "Komîteya Projeyan û Fînansekirinê", "ur": "منصوبہ جات اور وسائل کی ترقی کمیٹی", "fa": "کمیته پروژه‌ها و تأمین منابع", "ps": "د پروژو او سرچینو پراختیا کمېټه"}, "roleBadge": {"nb": "Styremedlem — Prosjekt- og finansieringskomité", "en": "Board Member — Projects & Funding Committee", "ar": "عضو مجلس الإدارة — مشرف لجنة المشاريع وتنمية الموارد", "so": "Xubin Guddi — Guddiga Mashaariicda iyo Maalgelinta", "tr": "Yönetim Kurulu Üyesi — Projeler ve Kaynak Geliştirme Komitesi", "ku": "Endamê Desteyê — Komîteya Projeyan û Fînansekirinê", "ur": "رکنِ بورڈ — نگرانِ منصوبہ جات و وسائل کمیٹی", "fa": "عضو هیئت مدیره — مسئول کمیته پروژه‌ها و تأمین منابع", "ps": "د پلاوي غړی — د پروژو او سرچینو کمېټې مسؤل"}, "tasks": {"nb": "Søke tilskudd fra Kulturminnefondet, Troms fylkeskommune, Samfunnsløftet, IMDi, BUFDIR og kommunen; kontakte godkjente støtteorganisasjoner i tråd med trossamfunnsloven og følge opp regnskapskontoen for solidaritetsfondet.", "en": "Apply for public grants from Kulturminnefondet, Troms County Council, Samfunnsløftet, IMDi, BUFDIR, and Harstad municipality; liaise with legally approved support organizations and oversee the separate accounting for the Solidarity Fund.", "ar": "تقديم طلبات المنح لصندوق التراث (Kulturminnefondet)، ومقاطعة ترومس، وSamfunnsløftet، وIMDi، وBUFDIR، والبلدية، والتواصل مع المنظمات المعتمدة قانونياً، والإشراف المالي على حساب صندوق التكافل.", "so": "Codsashada deeqaha Kulturminnefondet, gobolka Troms, Samfunnsløftet, IMDi, BUFDIR iyo degmada; la xiriirka hay'adaha taageerada ee sharciga ah iyo la socoshada xisaabta sanduuqa iskaashiga.", "tr": "Kulturminnefondet, Troms İl Belediyesi, Samfunnsløftet, IMDi, BUFDIR ve belediyeden hibe başvuruları yapmak; yasal onaylı destek kuruluşlarıyla iletişim kurmak ve dayanışma fonu hesabının mali takibini yürütmek.", "ku": "Serlêdana alîkariyan ji Kulturminnefondet, parêzgeha Tromsê, Samfunnsløftet, IMDi, BUFDIR û şaredariyê; têkilî bi saziyên piştgiriyê yên qanûnî re û çavdêriya darayî ya hesabê fona hevkariyê.", "ur": "Kulturminnefondet، ٹرومس کاؤنٹی، Samfunnsløftet، IMDi، BUFDIR اور میونسپلٹی سے گرانٹس کے لیے درخواستیں دینا، قانونی طور پر منظور شدہ معاون اداروں سے رابطہ رکھنا، اور تکافل فنڈ کے الگ اکاؤنٹ کی مالی نگرانی۔", "fa": "ارسال درخواست کمک‌هزینه به صندوق میراث فرهنگی (Kulturminnefondet)، استانداری ترومس، Samfunnsløftet، IMDi، BUFDIR و شهرداری؛ ارتباط با سازمان‌های حمایتی مجاز و نظارت مالی بر حساب صندوق همبستگی.", "ps": "له Kulturminnefondet، ټرومس ولایت، Samfunnsløftet، IMDi، BUFDIR او ښاروالۍ څخه د مرستو غوښتنه کول؛ له قانوني تایید شویو ملاتړو بنسټونو سره اړیکه او د تکافل صندوق مالي حساب څارل."}}, {"key": "education", "num": 3, "icon": "📚", "name": {"nb": "Utdannings-, oppvekst- og kvinnekomité", "en": "Education, Upbringing & Women's Committee", "ar": "اللجنة العلمية والتربوية والنسائية", "so": "Guddiga Waxbarashada, Barbaarinta iyo Haweenka", "tr": "Eğitim, Yetiştirme ve Kadın Komitesi", "ku": "Komîteya Perwerdehî, Mezinbûn û Jinan", "ur": "علمی، تربیتی اور خواتین کمیٹی", "fa": "کمیته علمی، تربیتی و بانوان", "ps": "علمي، روزنیزه او د ښځو کمېټه"}, "roleBadge": {"nb": "Styremedlem — Utdannings-, oppvekst- og kvinnekomité", "en": "Board Member — Education, Upbringing & Women's Committee", "ar": "عضو مجلس الإدارة — مشرف اللجنة العلمية والتربوية والنسائية", "so": "Xubin Guddi — Guddiga Waxbarashada iyo Haweenka", "tr": "Yönetim Kurulu Üyesi — Eğitim, Yetiştirme ve Kadın Komitesi", "ku": "Endamê Desteyê — Komîteya Perwerdehî û Jinan", "ur": "رکنِ بورڈ — نگرانِ علمی، تربیتی و خواتین کمیٹی", "fa": "عضو هیئت مدیره — مسئول کمیته علمی، تربیتی و بانوان", "ps": "د پلاوي غړی — د علمي، روزنیزې او ښځو کمېټې مسؤل"}, "tasks": {"nb": "Drive koranskole og arabiskundervisning i helgene, faste undervisningsdager for kvinner og jenter, Ramadan-konkurranser samt forebyggende seminarer for ungdom mot rus og kriminalitet.", "en": "Run weekend Quran and Arabic school, dedicated weekly classes for women and girls, Ramadan competitions, and preventive awareness seminars for youth against substance abuse and crime.", "ar": "تنظيم مدرسة القرآن واللغة العربية في عطلة نهاية الأسبوع، وتخصيص دروس أسبوعية للنساء والفتيات، ومسابقات رمضان، وعقد ندوات لتوعية الشباب ووقايتهم من الانحراف والمخدرات والجريمة.", "so": "Maamulidda dugsiga Quraanka iyo Carabiga ee dhammaadka usbuuca, casharro toddobaadle ah oo loogu talagalay haweenka iyo gabdhaha, tartamada Ramadaanka, iyo siminaarro wacyigelin ah oo dhalinyarada looga hortago daroogada iyo dambiyada.", "tr": "Hafta sonları Kur'an ve Arapça okulunu yürütmek, kadınlar ve kız çocukları için haftalık düzenli dersler, Ramazan yarışmaları ve gençleri madde bağımlılığı ile suçtan korumaya yönelik bilinçlendirme seminerleri düzenlemek.", "ku": "Birêvebirina dibistana Quran û Erebî di dawiya hefteyê de, dersên heftane yên ji bo jin û keçan, pêşbirkên Remezanê û semînerên hişyarkirinê ji bo ciwanan li dijî madeyên hişber û tawanan.", "ur": "ویک اینڈ پر قرآن اور عربی اسکول کا انتظام، خواتین اور بچیوں کے لیے ہفتہ وار دروس، رمضان مقابلے، اور نوجوانوں کو منشیات اور جرائم سے بچانے کے لیے آگاہی سیمینارز کا انعقاد۔", "fa": "اداره مدرسه قرآن و زبان عربی در آخر هفته‌ها، برگزاری کلاس‌های هفتگی ویژه بانوان و دختران، مسابقات رمضان و سمینارهای آگاهی‌بخش برای پیشگیری جوانان از اعتیاد و جرم.", "ps": "په اوونۍ پای کې د قرآن او عربي ښوونځي تنظیمول، د ښځو او نجونو لپاره اوونیز درسونه، د روژې سیالۍ، او د نشه‌يي توکو او جرمونو څخه د ځوانانو د وقایې لپاره روزنیز سمینارونه جوړول."}}, {"key": "social", "num": 4, "icon": "🤝", "name": {"nb": "Sosial-, samholds- og dawahkomité", "en": "Social, Cohesion & Dawah Committee", "ar": "اللجنة الاجتماعية والتكافلية والدعوية", "so": "Guddiga Bulshada, Iskaashiga iyo Dacwada", "tr": "Sosyal, Dayanışma ve Davet Komitesi", "ku": "Komîteya Civakî, Hevgirtin û Dawetê", "ur": "سماجی، تکافل اور دعوت کمیٹی", "fa": "کمیته اجتماعی، همبستگی و دعوت", "ps": "ټولنیزه، تکافلي او دعوتي کمېټه"}, "roleBadge": {"nb": "Styremedlem — Sosial-, samholds- og dawahkomité", "en": "Board Member — Social, Cohesion & Dawah Committee", "ar": "عضو مجلس الإدارة — مشرف اللجنة الاجتماعية والتكافلية والدعوية", "so": "Xubin Guddi — Guddiga Bulshada, Iskaashiga iyo Dacwada", "tr": "Yönetim Kurulu Üyesi — Sosyal, Dayanışma ve Davet Komitesi", "ku": "Endamê Desteyê — Komîteya Civakî, Hevgirtin û Dawetê", "ur": "رکنِ بورڈ — نگرانِ سماجی، تکافل و دعوت کمیٹی", "fa": "عضو هیئت مدیره — مسئول کمیته اجتماعی، همبستگی و دعوت", "ps": "د پلاوي غړی — د ټولنیزې، تکافلي او دعوتي کمېټې مسؤل"}, "tasks": {"nb": "Ta imot nye muslimske familier i Harstad, besøke syke, eldre og medlemmer som sjelden deltar, oppmuntre vennlig til fellesbønner og behandle søknader til solidaritetsfondet konfidensielt.", "en": "Welcome and assist newly arrived Muslim families in Harstad, visit the sick, elderly, and less active members, warmly encourage attendance at congregational prayers, and review Solidarity Fund requests confidentially.", "ar": "الترحيب بالعائلات المسلمة الجديدة في هارستاد ومساعدتها، وزيارة المرضى وكبار السن ومن انقطع عن الحضور، وحثّ الأعضاء بلطف على حضور صلوات الجماعة، ودراسة طلبات صندوق التكافل بسرية تامة.", "so": "Soo dhaweynta iyo caawinta qoysaska Muslimiinta ah ee ku cusub Harstad, booqashada bukaanka, waayeelka iyo kuwa maqnaaday, ku dhiirrigelinta salaadda jamaacada si naxariis leh, iyo qiimeynta codsiyada sanduuqa iskaashiga si qarsoodi ah.", "tr": "Harstad'a yeni taşınan Müslüman aileleri karşılayıp destek olmak, hastaları, yaşlıları ve uzun süredir gelemeyen üyeleri ziyaret etmek, cemaatle namaza nazikçe teşvik etmek ve dayanışma fonu başvurularını gizlilikle incelemek.", "ku": "Pêşwazîkirin û alîkariya malbatên misilman ên nû li Harstadê, serdana nexweşan, kal û pîran û endamên ku kêm tên, teşwîqkirina bi nermî ji bo nimêjên bi cemaet û lêkolîna daxwazên fona hevkariyê bi nepenî.", "ur": "ہارسٹاڈ میں نئے آنے والے مسلمان خاندانوں کا خیرمقدم اور مدد، بیماروں، بزرگوں اور غیر حاضر ارکان کی عیادت و ملاقات، نرمی سے باجماعت نماز کی ترغیب، اور تکافل فنڈ کی درخواستوں کا رازداری سے جائزہ۔", "fa": "استقبال و یاری به خانواده‌های مسلمان تازه‌وارد در هارستاد، عیادت بیماران، سالمندان و اعضای کم‌حضور، تشویق محترمانه به نمازهای جماعت و بررسی محرمانه درخواست‌های صندوق همبستگی.", "ps": "په هارسټاد کې نوو راغلو مسلمانو کورنیو ته ښه راغلاست او مرسته، د ناروغانو، مشرانو او غایبو غړو پوښتنه، په نرمۍ سره د جمعې او جماعت لمونځونو ته هڅونه، او په پټه د تکافل صندوق غوښتنلیکونه ارزول."}}, {"key": "youth", "num": 5, "icon": "⚽", "name": {"nb": "Ungdoms-, idretts- og fritidskomité", "en": "Youth, Sports & Recreation Committee", "ar": "لجنة الأنشطة الترفيهية ونادي الشباب", "so": "Guddiga Dhalinyarada, Ciyaaraha iyo Madadaalada", "tr": "Gençlik, Spor ve Sosyal Etkinlikler Komitesi", "ku": "Komîteya Ciwanan, Werzîş û Çalakiyên Demxweşiyê", "ur": "نوجوانوں، کھیل اور تفریحی سرگرمیوں کی کمیٹی", "fa": "کمیته جوانان، ورزش و تفریحات", "ps": "د ځوانانو، سپورت او تفریحي فعالیتونو کمېټه"}, "roleBadge": {"nb": "Styremedlem — Ungdoms-, idretts- og fritidskomité", "en": "Board Member — Youth, Sports & Recreation Committee", "ar": "عضو مجلس الإدارة — مشرف لجنة الأنشطة الترفيهية ونادي الشباب", "so": "Xubin Guddi — Guddiga Dhalinyarada iyo Ciyaaraha", "tr": "Yönetim Kurulu Üyesi — Gençlik, Spor ve Etkinlik Komitesi", "ku": "Endamê Desteyê — Komîteya Ciwanan û Werzîşê", "ur": "رکنِ بورڈ — نگرانِ نوجوانوں و تفریحی کلب کمیٹی", "fa": "عضو هیئت مدیره — مسئول کمیته جوانان و ورزش", "ps": "د پلاوي غړی — د ځوانانو کلب او تفریح کمېټې مسؤل"}, "tasks": {"nb": "Etablere og drifte fremtidig ungdomsklubb (bordtennis, enkelt treningsutstyr og sosial sittegruppe som knytter ungdom til moskeen), arrangere turer og sportsaktiviteter, samt bestille gode lokaler til Eid i god tid.", "en": "Establish and run the future youth club (table tennis, light fitness equipment, and a social lounge connecting youth to the mosque), organize trips and sports activities, and book suitable halls for Eid prayers and celebrations well in advance.", "ar": "تجهيز وإدارة نادي الشباب المستقبلي (طاولة تنس طاولة، أجهزة رياضية بسيطة، وركن للجلوس والحوار الهادئ لربط الشباب بالمسجد والصلوات)، وتنظيم الرحلات والأنشطة الرياضية، وحجز صالات مناسبة لصلوات واحتفالات العيدين مبكراً.", "so": "Aasaasidda iyo maamulidda naadiga dhalinyarada mustaqbalka (miiska tennis-ka, qalabka jimicsiga fudud, iyo fadhi bulsho oo dhalinyarada ku xira masjidka), abaabulka dalxiisyo iyo ciyaaro, iyo qabsashada hoolal ku habboon Ciidda waqti hore.", "tr": "Gelecekteki gençlik kulübünü kurup işletmek (masa tenisi, temel spor aletleri ve gençleri camiye bağlayan sohbet köşesi), geziler ve spor etkinlikleri düzenlemek, bayram namazları ve kutlamaları için uygun salonları erkenden ayırtmak.", "ku": "Avakirin û birêvebirina klûba ciwanan a pêşerojê (tenîsa maseyê, amûrên werzîşê yên sade û quncikekî civakî ku ciwanan bi mizgeftê ve girêdide), rêxistinkirina geşt û werzîşê, û veqetandina salonên guncaw ji bo cejnan di wextê xwe de.", "ur": "مستقبل کے یوتھ کلب کا قیام اور انتظام (ٹیبل ٹینس، سادہ ورزش کے آلات اور پرسکون نشست گاہ جو نوجوانوں کو مسجد سے جوڑے)، تفریحی و ورزشی سرگرمیوں کا انعقاد، اور عیدین کی نمازوں و تقاریب کے لیے بروقت ہال بُک کرنا۔", "fa": "راه‌اندازی و اداره باشگاه آینده جوانان (پینگ‌پنگ، تجهیزات ورزشی ساده و فضای گفتگوی آرام برای پیوند جوانان با مسجد)، برگزاری اردو و فعالیت‌های ورزشی، و رزرو به‌موقع سالن‌های مناسب برای نماز و جشن‌های عید.", "ps": "د راتلونکي ځوانانو کلب جوړول او چلول (د مېز ټېنس، ساده سپورتي وسایل او د ناستې او خبرو آرامه برخه چې ځوانان له جومات سره وتړي)، د تفریحي او سپورتي فعالیتونو تنظیمول، او د اخترونو د لمونځونو او جشنونو لپاره وختي مناسب تالارونه ریزرف کول."}}];
+  const DEFAULT_DEPUTY_BOARD_MEMBERS = [{"id": "b_deputy_1", "memberType": "deputy", "_boardSchemaVer": 3, "sortOrder": 1, "visible": true, "email": "post@norkultursenter.no", "phone": "", "name": {"nb": "1. varamedlem (oppdateres i kontrollpanelet)", "en": "1st Reserve Member (Edit in Admin Panel)", "ar": "عضو الاحتياط الأول (يُحدَّث الاسم من لوحة التحكم)", "so": "Xubinta 1aad ee Kaydka (Ka beddel maamulka)", "tr": "1. Yedek Üye (Kontrol Panelinden Düzenleyin)", "ku": "1em Endamê Cîgir / Yedek (Ji panelê biguherîne)", "ur": "پہلا احتیاطی / متبادل رکن (کنٹرول پینل سے نام درج کریں)", "fa": "عضو علی‌البدل اول (از پنل مدیریت ویرایش شود)", "ps": "لومړی احتیاطي غړی (له اداري پنل څخه نوم ولیکئ)"}, "roleBadge": {"nb": "1. varamedlem", "en": "1st Reserve Board Member", "ar": "عضو احتياط أول", "so": "Xubinta 1aad ee Kaydka", "tr": "1. Yedek Yönetim Kurulu Üyesi", "ku": "1em Endamê Cîgir (Yedek)", "ur": "پہلا احتیاطی رکن", "fa": "عضو علی‌البدل اول", "ps": "لومړی احتیاطي غړی"}, "bio": {"nb": "Valgt av generalforsamlingen som 1. varamedlem. Trer først inn i styret med full stemmerett ved forfall blant de 7 faste styremedlemmene, og bidrar i senterets komiteer og fellesskapsarbeid.", "en": "Elected by the General Assembly as 1st Reserve Board Member. First in line to step in with full voting rights whenever any of the 7 regular board members is absent, and actively supports center committees.", "ar": "منتخب من الجمعية العمومية بصفة عضو احتياط أول؛ يتولى الإنابة الكاملة وحق التصويت عند غياب أي من الأعضاء السبعة الأساسيين وفق النظام الأساسي، ويساهم في لجان العمل والأنشطة.", "so": "Waxaa doortay Golaha Guud isagoo ah xubinta 1aad ee kaydka; wuxuu buuxiyaa booska marka mid ka mid ah 7-da xubnood ee rasmiga ah maqnaato wuxuuna ka qaybqaataa hawlaha xarunta.", "tr": "Genel Kurul tarafından 1. yedek üye olarak seçilmiştir. 7 asıl üyeden birinin yokluğunda tam oy hakkıyla göreve katılır ve komisyon çalışmalarına destek verir.", "ku": "Ji aliyê Civata Giştî ve wekî 1em endamê yedek hatiye hilbijartin; dema yek ji 7 endamên sereke ne amade be bi mafê dengdanê beşdar dibe.", "ur": "جنرل اسمبلی کی جانب سے پہلا احتیاطی رکن منتخب؛ 7 بنیادی ارکان میں سے کسی کی عدم موجودگی میں مکمل حقِ رائے دہی کے ساتھ شریک ہوتا ہے اور کمیٹیوں میں تعاون کرتا ہے۔", "fa": "منتخب مجمع عمومی به‌عنوان عضو علی‌البدل اول؛ در غیاب هر یک از ۷ عضو اصلی با حق رأی کامل جایگزین می‌شود و در کمیته‌های مرکز همکاری می‌کند.", "ps": "د عمومي غونډې لخوا د لومړي احتیاطي غړي په توګه ټاکل شوی؛ د ۷ اصلي غړو څخه د یو په نشتون کې د رایې بشپړ حق لري او د مرکز په کمېټو کې مرسته کوي."}, "committeeKey": ""}, {"id": "b_deputy_2", "memberType": "deputy", "_boardSchemaVer": 3, "sortOrder": 2, "visible": true, "email": "post@norkultursenter.no", "phone": "", "name": {"nb": "2. varamedlem (oppdateres i kontrollpanelet)", "en": "2nd Reserve Member (Edit in Admin Panel)", "ar": "عضو الاحتياط الثاني (يُحدَّث الاسم من لوحة التحكم)", "so": "Xubinta 2aad ee Kaydka (Ka beddel maamulka)", "tr": "2. Yedek Üye (Kontrol Panelinden Düzenleyin)", "ku": "2em Endamê Cîgir / Yedek (Ji panelê biguherîne)", "ur": "دوسرا احتیاطی / متبادل رکن (کنٹرول پینل سے نام درج کریں)", "fa": "عضو علی‌البدل دوم (از پنل مدیریت ویرایش شود)", "ps": "دویم احتیاطي غړی (له اداري پنل څخه نوم ولیکئ)"}, "roleBadge": {"nb": "2. varamedlem", "en": "2nd Reserve Board Member", "ar": "عضو احتياط ثانٍ", "so": "Xubinta 2aad ee Kaydka", "tr": "2. Yedek Yönetim Kurulu Üyesi", "ku": "2em Endamê Cîgir (Yedek)", "ur": "دوسرا احتیاطی رکن", "fa": "عضو علی‌البدل دوم", "ps": "دویم احتیاطي غړی"}, "bio": {"nb": "Valgt av generalforsamlingen som 2. varamedlem. Støtter styrets kontinuitet, deltar ved innkalling og bidrar til organisering av aktiviteter og samarbeid i Harstad.", "en": "Elected by the General Assembly as 2nd Reserve Board Member. Ensures continuity of board operations, steps in when called upon, and assists in community programs in Harstad.", "ar": "منتخب من الجمعية العمومية بصفة عضو احتياط ثانٍ؛ يدعم استمرارية عمل مجلس الإدارة ويشارك عند الاستدعاء أو الغياب وفق النظام الأساسي ويساند البرامج المجتمعية في هارستاد.", "so": "Waxaa doortay Golaha Guud isagoo ah xubinta 2aad ee kaydka; wuxuu taageeraa joogtaynta shaqada guddiga iyo barnaamijyada bulshada ee Harstad.", "tr": "Genel Kurul tarafından 2. yedek üye olarak seçilmiştir. Yönetim sürekliliğini destekler, çağrıldığında toplantılara katılır ve Harstad toplum faaliyetlerine katkı sunar.", "ku": "Ji aliyê Civata Giştî ve wekî 2em endamê yedek hatiye hilbijartin; piştgiriya domdariya karê rêveberiyê û çalakiyên li Harstadê dike.", "ur": "جنرل اسمبلی کی جانب سے دوسرا احتیاطی رکن منتخب؛ بورڈ کے کام کے تسلسل میں مدد کرتا ہے اور ضرورت کے وقت اجلاسوں میں شریک ہوتا ہے۔", "fa": "منتخب مجمع عمومی به‌عنوان عضو علی‌البدل دوم؛ از تداوم کار هیئت مدیره حمایت کرده و در صورت نیاز در نشست‌ها و برنامه‌های هارستاد مشارکت می‌کند.", "ps": "د عمومي غونډې لخوا د دویم احتیاطي غړي په توګه ټاکل شوی؛ د بورډ د کارونو د دوام ملاتړ کوي او د اړتیا پر مهال په غونډو کې ګډون کوي."}, "committeeKey": ""}, {"id": "b_deputy_3", "memberType": "deputy", "_boardSchemaVer": 3, "sortOrder": 3, "visible": true, "email": "post@norkultursenter.no", "phone": "", "name": {"nb": "3. varamedlem (oppdateres i kontrollpanelet)", "en": "3rd Reserve Member (Edit in Admin Panel)", "ar": "عضو الاحتياط الثالث (يُحدَّث الاسم من لوحة التحكم)", "so": "Xubinta 3aad ee Kaydka (Ka beddel maamulka)", "tr": "3. Yedek Üye (Kontrol Panelinden Düzenleyin)", "ku": "3em Endamê Cîgir / Yedek (Ji panelê biguherîne)", "ur": "تیسرا احتیاطی / متبادل رکن (کنٹرول پینل سے نام درج کریں)", "fa": "عضو علی‌البدل سوم (از پنل مدیریت ویرایش شود)", "ps": "دریم احتیاطي غړی (له اداري پنل څخه نوم ولیکئ)"}, "roleBadge": {"nb": "3. varamedlem", "en": "3rd Reserve Board Member", "ar": "عضو احتياط ثالث", "so": "Xubinta 3aad ee Kaydka", "tr": "3. Yedek Yönetim Kurulu Üyesi", "ku": "3em Endamê Cîgir (Yedek)", "ur": "تیسرا احتیاطی رکن", "fa": "عضو علی‌البدل سوم", "ps": "دریم احتیاطي غړی"}, "bio": {"nb": "Valgt av generalforsamlingen som 3. varamedlem. Sikrer bred representasjon i styret, deltar ved forfall etter vedtektene og styrker frivillighetsarbeidet ved senteret.", "en": "Elected by the General Assembly as 3rd Reserve Board Member. Strengthens community representation, steps in when regular members are unavailable, and supports volunteer initiatives.", "ar": "منتخب من الجمعية العمومية بصفة عضو احتياط ثالث؛ يعزّز التمثيل المجتمعي في المجلس، وينوب عند الحاجة وفق النظام الأساسي، ويدعم المبادرات التطوعية في المركز.", "so": "Waxaa doortay Golaha Guud isagoo ah xubinta 3aad ee kaydka; wuxuu xoojiyaa matalaadda bulshada iyo hawlaha mutadawacnimada ee xarunta.", "tr": "Genel Kurul tarafından 3. yedek üye olarak seçilmiştir. Kurulda geniş temsili güçlendirir, gerektiğinde göreve katılır ve gönüllü çalışmalara destek verir.", "ku": "Ji aliyê Civata Giştî ve wekî 3em endamê yedek hatiye hilbijartin; nûneratiya civakî û xebatên dilxwazî yên navendê xurt dike.", "ur": "جنرل اسمبلی کی جانب سے تیسرا احتیاطی رکن منتخب؛ کمیونٹی کی نمائندگی کو مضبوط بناتا ہے اور مرکز کی رضاکارانہ سرگرمیوں میں تعاون کرتا ہے۔", "fa": "منتخب مجمع عمومی به‌عنوان عضو علی‌البدل سوم؛ نمایندگی گسترده جامعه را تقویت می‌کند و در کارهای داوطلبانه مرکز همکاری دارد.", "ps": "د عمومي غونډې لخوا د دریم احتیاطي غړي په توګه ټاکل شوی؛ د ټولنې استازیتوب پیاوړی کوي او د مرکز په رضاکارانه هڅو کې برخه اخلي."}, "committeeKey": ""}];
+
+  function getBoardCommitteeByKey(key) {
+    if (!key) return null;
+    return DEFAULT_BOARD_COMMITTEES.find(c => c.key === key) || null;
+  }
 
   function getRoleBadgeCombinedText(m) {
     if (!m || typeof m !== "object") return "";
@@ -1384,6 +1391,23 @@
     return typeof rb === "string"
       ? rb
       : (rb && typeof rb === "object" ? Object.values(rb).join(" ") : "");
+  }
+
+  function getBoardMemberCombinedText(m) {
+    if (!m || typeof m !== "object") return "";
+    const bio = m.bio;
+    const bioTxt = typeof bio === "string"
+      ? bio
+      : (bio && typeof bio === "object" ? Object.values(bio).join(" ") : "");
+    return getRoleBadgeCombinedText(m) + " " + bioTxt;
+  }
+
+  function isChairOrViceRole(m) {
+    if (!m || typeof m !== "object") return false;
+    if (/^b_deputy_\d+$/i.test(String(m.id || ""))) return false;
+    const combined = getRoleBadgeCombinedText(m);
+    if (!combined) return false;
+    return /\b(?:styreleder|nestleder|chair(?:man|person)?|vice[\s-]?chair(?:man|person)?|vice[\s-]?president|deputy[\s-]?(?:chair(?:man|person)?|leader|president|head)|president|c[îi]gir[êe]\s+serok|ba[şs]kan(?:\s+yard[ıi]mc[ıi]s[ıi])?|guddoomiye(?:\s+ku[\s-]?xigeen)?)\b|نائب\s*(?:ال)?رئ[يیى]س|نا[يیى]ب\s*رئ[يیى]س|نائب\s*صدر|رئ[يیى]س\s*(?:مجلس|المركز|هيئت)|صدر\s*مجلس/i.test(combined);
   }
 
   // Executive board officer roles (Chair, Vice-Chair / Deputy Chairman / Nestleder, Secretary, Treasurer)
@@ -1410,7 +1434,6 @@
     if (!m || typeof m !== "object") return false;
     if (m.memberType === "regular") return false;
     if (m.memberType === "deputy" || m.memberType === "reserve") {
-      // Self-heal any Vice-Chair / Deputy Chairman previously misclassified by v83
       if (Number(m._boardSchemaVer) < 2 || !m._boardSchemaVer) {
         if (isExecutiveOfficerRole(m)) return false;
       }
@@ -1419,21 +1442,33 @@
     return matchesReserveRoleText(m);
   }
 
+  function guessCommitteeKeyFromOldText(m) {
+    const txt = getBoardMemberCombinedText(m);
+    if (!txt) return "";
+    if (/\b(?:teknisk|vedlikehold|bygg|tak|dugnad|eiendom|facility|maintenance)\b|فني|صيان|مبنى|سقف|هندس/i.test(txt)) return "tech";
+    if (/\b(?:prosjekt|finans|økonomi|kasserer|treasurer|tilskudd|fundrais|budget|regnskap)\b|مشاريع|موارد|مالي|تمويل|منح|أمين\s*الصندوق/i.test(txt)) return "projects";
+    if (/\b(?:utdanning|oppvekst|koranskole|kvinne|education|women|school|undervisning)\b|علمي|تربو|نسائ|تعليم|قرآن|مدرسة/i.test(txt)) return "education";
+    if (/\b(?:sosial|samhold|dawah|omsorg|velkomst|solidaritet|social|welfare)\b|اجتماع|تكافل|دعو|أسر|عائلات|جنائز/i.test(txt)) return "social";
+    if (/\b(?:ungdom|idrett|fritid|sport|youth|recreation|club|eid)\b|شباب|ترفيه|رياض|نادي|رحلات/i.test(txt)) return "youth";
+    return "";
+  }
+
   function hydrateBoardStructure(obj) {
     if (!obj || typeof obj !== "object") return;
     if (!Array.isArray(obj.board)) obj.board = [];
     obj.settings = obj.settings || {};
 
-    let needsV2Migration = false;
+    let needsV3Migration = false;
     obj.board.forEach(m => {
       if (!m || typeof m !== "object") return;
-      if (Number(m._boardSchemaVer) !== 2) needsV2Migration = true;
+      if (Number(m._boardSchemaVer) < 3 || !m._boardSchemaVer) needsV3Migration = true;
     });
 
-    if (needsV2Migration) {
-      // Cleanly re-classify & restore natural order (1..7 regulars incl. Vice Chair, 1..3 reserves)
+    if (needsV3Migration) {
+      // Step 1: Classify regular (1..7) vs reserve (1..3) cleanly
       let regIdx = 1;
       let depIdx = 1;
+      const regulars = [];
       obj.board.forEach(m => {
         if (!m || typeof m !== "object") return;
         let isDep = false;
@@ -1441,15 +1476,80 @@
           isDep = true;
         } else if (isExecutiveOfficerRole(m)) {
           isDep = false;
-        } else if (Number(m._boardSchemaVer) === 2) {
+        } else if (Number(m._boardSchemaVer) >= 2) {
           isDep = (m.memberType === "deputy" || m.memberType === "reserve");
         } else {
           isDep = matchesReserveRoleText(m);
         }
         m.memberType = isDep ? "deputy" : "regular";
-        m.sortOrder = isDep ? depIdx : regIdx;
-        m._boardSchemaVer = 2;
-        if (isDep) depIdx++; else regIdx++;
+        if (!Number.isFinite(Number(m.sortOrder)) || Number(m.sortOrder) <= 0 || Number(m._boardSchemaVer) < 2) {
+          m.sortOrder = isDep ? depIdx : regIdx;
+        } else {
+          m.sortOrder = Math.round(Number(m.sortOrder));
+        }
+        if (isDep) {
+          m.committeeKey = "";
+          depIdx++;
+        } else {
+          regulars.push(m);
+          regIdx++;
+        }
+      });
+
+      // Step 2: Align the 5 non-Chair/non-Vice-Chair regular board members with the EXACT 5 official committees (2026-2028 Action Plan)
+      const sortedRegs = regulars.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
+      const execLeads = [];
+      const commCandidates = [];
+      sortedRegs.forEach((m, idx) => {
+        if (execLeads.length < 2 && (isChairOrViceRole(m) || idx < 2)) {
+          execLeads.push(m);
+          if (typeof m.committeeKey !== "string") m.committeeKey = "";
+        } else {
+          commCandidates.push(m);
+        }
+      });
+
+      const allKeys = DEFAULT_BOARD_COMMITTEES.map(c => c.key);
+      const usedKeys = new Set();
+      // Pass A: Match members whose existing role aligns semantically with one of the 5 official committees
+      commCandidates.forEach(m => {
+        const curKey = (typeof m.committeeKey === "string" && getBoardCommitteeByKey(m.committeeKey)) ? m.committeeKey : guessCommitteeKeyFromOldText(m);
+        if (curKey && !usedKeys.has(curKey)) {
+          m.committeeKey = curKey;
+          usedKeys.add(curKey);
+        } else {
+          m.committeeKey = "";
+        }
+      });
+      // Pass B: Assign remaining committees in official proposal order (1..5) to remaining regular members
+      const remainingKeys = allKeys.filter(k => !usedKeys.has(k));
+      commCandidates.forEach(m => {
+        if (!m.committeeKey && remainingKeys.length) {
+          const nextK = remainingKeys.shift();
+          m.committeeKey = nextK;
+          usedKeys.add(nextK);
+        }
+      });
+
+      // Apply exact 9-language committee roleBadge & official tasks to each assigned committee lead
+      // (while preserving every member's real name, email, phone, and visibility!)
+      commCandidates.forEach(m => {
+        const comm = getBoardCommitteeByKey(m.committeeKey);
+        if (comm) {
+          m.roleBadge = JSON.parse(JSON.stringify(comm.roleBadge));
+          m.bio = JSON.parse(JSON.stringify(comm.tasks));
+        }
+      });
+
+      // Re-index clean sortOrder 1..7 for regulars (Chair #1, Vice-Chair #2, Committees 1..5 -> #3..#7)
+      const orderRank = { tech: 3, projects: 4, education: 5, social: 6, youth: 7 };
+      execLeads.forEach((m, i) => { m.sortOrder = i + 1; });
+      commCandidates.forEach((m, i) => {
+        m.sortOrder = orderRank[m.committeeKey] || (execLeads.length + i + 1);
+      });
+
+      obj.board.forEach(m => {
+        if (m && typeof m === "object") m._boardSchemaVer = 3;
       });
     } else {
       let regIdx = 1;
@@ -1458,6 +1558,7 @@
         if (!m || typeof m !== "object") return;
         const isDep = isDeputyBoardMember(m);
         m.memberType = isDep ? "deputy" : "regular";
+        if (typeof m.committeeKey !== "string") m.committeeKey = "";
         if (!Number.isFinite(Number(m.sortOrder)) || Number(m.sortOrder) <= 0) {
           m.sortOrder = isDep ? depIdx : regIdx;
         } else {
@@ -1467,7 +1568,7 @@
       });
     }
 
-    // Ensure the 3 additional reserve members exist unless explicitly managed under v2
+    // Ensure the 3 additional reserve members exist unless explicitly managed under v2/v3
     const existingDeputies = obj.board.filter(m => m && m.memberType === "deputy");
     if (existingDeputies.length === 0 && !obj.settings._deputyBoardManagedV2) {
       DEFAULT_DEPUTY_BOARD_MEMBERS.forEach(defDep => {
@@ -1860,7 +1961,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.92" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.93" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -2786,8 +2887,8 @@
       document.head.appendChild(s);
     });
     _adminPanelLoadPromise = Promise.all([
-      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=10.92"),
-      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=10.92")
+      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=10.93"),
+      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=10.93")
     ]).then(([okPanel]) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
@@ -2835,7 +2936,7 @@
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
-    hydrateCommunityToolsDefaults, importMembersSpreadsheet, isLoggedIn, isDeputyBoardMember, isRtlCode, isSafeHttpsUrl,
+    hydrateCommunityToolsDefaults, importMembersSpreadsheet, isLoggedIn, DEFAULT_BOARD_COMMITTEES, getBoardCommitteeByKey, isDeputyBoardMember, isRtlCode, isSafeHttpsUrl,
     isSuperAdmin, logAdminAction, mergeVisibility, normalizeNorwayPhone, openModalById, parseNorwegianFnr,
     pickLang, resetTranslateReport, safeMediaUrl, sanitizeCsvCell, saveStore, setAdminUsers,
     syncNewsPhotoToGallery, tAdm, tMain, wasRegisteredBefore15, watermarkImgHtml
@@ -3349,7 +3450,7 @@
   };
 
   window.NKS_UTILS = {
-    LANGS, isDeputyBoardMember, isRtlCode, getLang, tMain, tAdm, pickLang, escapeHtml, getHarstadTodayISO, safeMediaUrl, sanitizeUrl, sanitizeHtml, sanitizeVideoEmbedUrl, sanitizePublicSettings, sanitizeCsvCell, isSafeHttpsUrl,
+    LANGS, DEFAULT_BOARD_COMMITTEES, getBoardCommitteeByKey, isDeputyBoardMember, isRtlCode, getLang, tMain, tAdm, pickLang, escapeHtml, getHarstadTodayISO, safeMediaUrl, sanitizeUrl, sanitizeHtml, sanitizeVideoEmbedUrl, sanitizePublicSettings, sanitizeCsvCell, isSafeHttpsUrl,
     parseNorwegianFnr, isAtLeast18, wasRegisteredBefore15,
     normalizeNorwayPhone, applyLogoWatermark, needsOverlayWatermark, watermarkImgHtml, autoTranslateToAllLangs, translateOneLang, translateBatchOneLang, getLastTranslateReport, resetTranslateReport, formatTranslateWarning,
     ABOUT_CENTER_I18N, looksLikeNorwegianAbout,
