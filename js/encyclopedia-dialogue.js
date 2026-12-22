@@ -1,7 +1,11 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — HORIZONS OF CERTAINTY & DIALOGUE MODULE (v11.03)
-   Direct-to-reader, deeply reasoned answers with scholars & primary sources
+   NOR KULTURSENTER HARSTAD — HORIZONS OF CERTAINTY & DIALOGUE MODULE (v11.05)
+   Direct-to-reader, flowing prose essays with scholars & primary sources
    cited cleanly at the bottom of every topic.
+   - 7 Scholars: Ahmed Deedat, Yusuf Estes, Dr. Zakir Naik, Prof. Jaafar Sheikh Idris,
+     Dr. Sami Ameri, Dr. Iyad Qunaibi, Dr. Mustafa Mahmoud
+   - 28 Articles across 4 Interactive Paths (including all 14 core questions from
+     "Dialogue with an Atheist") & 13 Sub-Topic Tags
    - Native 9-Language Parity: nb, en, ar, so, tr, ku, ur, fa, ps
    ========================================================================== */
 (function () {
@@ -26,7 +30,7 @@
     "scholarsLbl": "Filtrer etter referert lærd:",
     "allPaths": "Alle løyper",
     "allTopics": "Alle emner",
-    "allScholars": "Alle lærde (6)",
+    "allScholars": "Alle lærde (7)",
     "favFilter": "⭐ Min leseliste",
     "favAdd": "☆ Lagre",
     "favSaved": "⭐ Lagret",
@@ -34,7 +38,8 @@
     "paths": {
       "christian_dialogue": "✝️🌙 Kristen-muslimsk dialog & skriftstudier",
       "western_misconceptions": "🌍 Samtidsspørsmål i Vesten & Norge",
-      "rational_faith": "🧠 Fornuftsbevis, profetskap & livssyn"
+      "rational_faith": "🧠 Fornuftsbevis, profetskap & livssyn",
+      "mustafa_mahmoud": "💭 Dialog med min ateistiske venn (14)"
     },
     "topics": {
       "tawhid": "Tawhid & Treenighet",
@@ -45,7 +50,11 @@
       "jihad_peace": "Jihad & Sameksistens",
       "shariah_freedom": "Sharia & Trosfrihet",
       "god_prophethood": "Guds eksistens & Profetskap",
-      "science_evil": "Vitenskap & Lidelse"
+      "science_evil": "Vitenskap & Lidelse",
+      "destiny_freewill": "Skjebne & Fri vilje",
+      "worship_wisdom": "Tilbedelse & Hajj",
+      "afterlife_soul": "Sjel & Evighet",
+      "quran_society": "Koran, Kunst & Samfunn"
     },
     "claimLbl": "❓ Spørsmålet du kanskje stiller:",
     "answerLbl": "📖 Detaljert og direkte forklaring:",
@@ -56,7 +65,8 @@
     "watchVideoBtn": "▶️ Åpne dokumentert foredrag (video)",
     "askNewTitle": "Har du et spørsmål eller tema du ønsker utdypet?",
     "askNewDesc": "Send spørsmålet ditt konfidensielt til senteret (med referansenummer), så kan kunnskapsgruppen besvare det eller legge det til i leksikonet.",
-    "askNewBtn": "✉️ Still et nytt spørsmål"
+    "askNewBtn": "✉️ Still et nytt spørsmål",
+    "readMin": "min lesing"
   },
   "en": {
     "catLabel": "✨ Horizons of Certainty & Thoughtful Dialogue",
@@ -78,7 +88,7 @@
     "scholarsLbl": "Filter by Referenced Scholar:",
     "allPaths": "All Tracks",
     "allTopics": "All Topics",
-    "allScholars": "All Scholars (6)",
+    "allScholars": "All Scholars (7)",
     "favFilter": "⭐ My Reading List",
     "favAdd": "☆ Save",
     "favSaved": "⭐ Saved",
@@ -86,7 +96,8 @@
     "paths": {
       "christian_dialogue": "✝️🌙 Christian-Muslim Dialogue & Scripture",
       "western_misconceptions": "🌍 Contemporary Questions in the West",
-      "rational_faith": "🧠 Rational Proofs, Prophethood & Worldview"
+      "rational_faith": "🧠 Rational Proofs, Prophethood & Worldview",
+      "mustafa_mahmoud": "💭 Dialogue with an Atheist (14)"
     },
     "topics": {
       "tawhid": "Monotheism & Trinity",
@@ -97,7 +108,11 @@
       "jihad_peace": "Jihad & Coexistence",
       "shariah_freedom": "Shariah & Religious Freedom",
       "god_prophethood": "Existence of God & Prophethood",
-      "science_evil": "Science & Suffering"
+      "science_evil": "Science & Suffering",
+      "destiny_freewill": "Destiny & Free Will",
+      "worship_wisdom": "Worship & Hajj",
+      "afterlife_soul": "Soul & Hereafter",
+      "quran_society": "Quran, Art & Society"
     },
     "claimLbl": "❓ The Question You May Be Asking:",
     "answerLbl": "📖 Direct & Detailed Explanation:",
@@ -108,7 +123,8 @@
     "watchVideoBtn": "▶️ Load Verified Video Lecture",
     "askNewTitle": "Have a question or topic you want explored in depth?",
     "askNewDesc": "Submit your question confidentially to the center (with an automatic Reference ID) so our scholars can answer it or add it to the encyclopedia.",
-    "askNewBtn": "✉️ Ask a New Question"
+    "askNewBtn": "✉️ Ask a New Question",
+    "readMin": "min read"
   },
   "ar": {
     "catLabel": "✨ آفاق اليقين والحوار المعرفي",
@@ -130,7 +146,7 @@
     "scholarsLbl": "تصفية حسب العالِم المرجعي:",
     "allPaths": "جميع المسارات",
     "allTopics": "كل المواضيع",
-    "allScholars": "جميع العلماء (6)",
+    "allScholars": "جميع العلماء (7)",
     "favFilter": "⭐ قائمة القراءة المفضلة",
     "favAdd": "☆ حفظ للمفضلة",
     "favSaved": "⭐ محفوظ",
@@ -138,7 +154,8 @@
     "paths": {
       "christian_dialogue": "✝️🌙 حوار مقارنة الأديان مع النصارى",
       "western_misconceptions": "🌍 الأسئلة المعاصرة في الغرب والنرويج",
-      "rational_faith": "🧠 البراهين العقلية ودلائل النبوة"
+      "rational_faith": "🧠 البراهين العقلية ودلائل النبوة",
+      "mustafa_mahmoud": "💭 حوار مع صديقي الملحد (14 سؤالاً)"
     },
     "topics": {
       "tawhid": "التوحيد والتثليث",
@@ -149,7 +166,11 @@
       "jihad_peace": "الجهاد والتعايش",
       "shariah_freedom": "الشريعة وحرية الاعتقاد",
       "god_prophethood": "وجود الله والنبوة",
-      "science_evil": "العلم وحكمة الابتلاء"
+      "science_evil": "العلم وحكمة الابتلاء",
+      "destiny_freewill": "القدر وحرية الإرادة",
+      "worship_wisdom": "حكمة العبادة والحج",
+      "afterlife_soul": "الروح والآخرة",
+      "quran_society": "القرآن والفن والمجتمع"
     },
     "claimLbl": "❓ السؤال المطروح:",
     "answerLbl": "📖 الإجابة التفصيلية والبيان العقلي والنصّي:",
@@ -160,7 +181,8 @@
     "watchVideoBtn": "▶️ تشغيل محاضرة مرئية موثّقة",
     "askNewTitle": "هل لديك سؤال معرفي أو حواري تودّ إضافته ومناقشته؟",
     "askNewDesc": "أرسل السؤال بسرّية إلى المركز (وستحصل على رقم مرجعي للمتابعة) ليعمل الفريق العلمي على الإجابة عنه وإضافته للموسوعة.",
-    "askNewBtn": "✉️ اطرح سؤالاً جديداً"
+    "askNewBtn": "✉️ اطرح سؤالاً جديداً",
+    "readMin": "دقيقة قراءة"
   },
   "so": {
     "catLabel": "✨ Aragtida Yaqiinta & Wada-hadalka Aqoonta",
@@ -182,7 +204,7 @@
     "scholarsLbl": "Sifee Culumada Tixraaca:",
     "allPaths": "Dhammaan Waddooyinka",
     "allTopics": "Dhammaan Mawduucyada",
-    "allScholars": "Dhammaan Culumada (6)",
+    "allScholars": "Dhammaan Culumada (7)",
     "favFilter": "⭐ Liiskayga Akhriska",
     "favAdd": "☆ Kaydi",
     "favSaved": "⭐ Kaydsan",
@@ -190,7 +212,8 @@
     "paths": {
       "christian_dialogue": "✝️🌙 Wada-hadalka Masiixiyiinta & Kutubta",
       "western_misconceptions": "🌍 Su'aalaha Casriga ah ee Galbeedka",
-      "rational_faith": "🧠 Caddaymaha Caqliga & Nabinnimada"
+      "rational_faith": "🧠 Caddaymaha Caqliga & Nabinnimada",
+      "mustafa_mahmoud": "💭 Wada-hadal: Su'aalaha Waaweyn (14)"
     },
     "topics": {
       "tawhid": "Tawxiid & Saddex-midnimo",
@@ -201,7 +224,11 @@
       "jihad_peace": "Jihaad & Nabadda",
       "shariah_freedom": "Shariicada & Xorriyadda",
       "god_prophethood": "Jiritaanka Alle & Nabinnimada",
-      "science_evil": "Cilmiga & Imtixaanka"
+      "science_evil": "Cilmiga & Imtixaanka",
+      "destiny_freewill": "Qaddarka & Ikhtiyaarka",
+      "worship_wisdom": "Cibaadada & Xajka",
+      "afterlife_soul": "Ruuxda & Aakhirada",
+      "quran_society": "Quraanka, Fanka & Bulshada"
     },
     "claimLbl": "❓ Su'aasha:",
     "answerLbl": "📖 Jawaab Toos ah oo Faahfaahsan:",
@@ -212,7 +239,8 @@
     "watchVideoBtn": "▶️ Fur Muxaadaro Fiidiyow ah",
     "askNewTitle": "Ma qabtaa su'aal cusub?",
     "askNewDesc": "U dir su'aashaada xarunta si qarsoodi ah oo leh lambar tixraac.",
-    "askNewBtn": "✉️ Weydii Su'aal Cusub"
+    "askNewBtn": "✉️ Weydii Su'aal Cusub",
+    "readMin": "daqiiqo akhris"
   },
   "tr": {
     "catLabel": "✨ Yakin Ufukları ve Bilgi Diyaloğu",
@@ -234,7 +262,7 @@
     "scholarsLbl": "Kaynak Âlime Göre Filtrele:",
     "allPaths": "Tüm Parkurlar",
     "allTopics": "Tüm Konular",
-    "allScholars": "Tüm Âlimler (6)",
+    "allScholars": "Tüm Âlimler (7)",
     "favFilter": "⭐ Okuma Listem",
     "favAdd": "☆ Kaydet",
     "favSaved": "⭐ Kayıtlı",
@@ -242,7 +270,8 @@
     "paths": {
       "christian_dialogue": "✝️🌙 Hristiyanlarla Diyalog & Mukayeseli Dinler",
       "western_misconceptions": "🌍 Batı ve Norveç'te Çağdaş Sorular",
-      "rational_faith": "🧠 Aklî Deliller, Nübüvvet & Dünya Görüşü"
+      "rational_faith": "🧠 Aklî Deliller, Nübüvvet & Dünya Görüşü",
+      "mustafa_mahmoud": "💭 Ateist Arkadaşımla Diyaloglar (14)"
     },
     "topics": {
       "tawhid": "Tevhid & Teslis",
@@ -253,7 +282,11 @@
       "jihad_peace": "Cihat & Barış",
       "shariah_freedom": "Şeriat & İnanç Özgürlüğü",
       "god_prophethood": "Allah'ın Varlığı & Nübüvvet",
-      "science_evil": "Bilim & İmtihan"
+      "science_evil": "Bilim & İmtihan",
+      "destiny_freewill": "Kader & Özgür İrade",
+      "worship_wisdom": "İbadet & Hac Hikmeti",
+      "afterlife_soul": "Ruh & Ahiret",
+      "quran_society": "Kur'an, Sanat & Toplum"
     },
     "claimLbl": "❓ Sorulan Soru:",
     "answerLbl": "📖 Doğrudan ve Ayrıntılı Açıklama:",
@@ -264,7 +297,8 @@
     "watchVideoBtn": "▶️ Doğrulanmış Video Dersi Aç",
     "askNewTitle": "Açıklanmasını istediğiniz yeni bir soru mu var?",
     "askNewDesc": "Sorunuzu takip numarasıyla gizli olarak merkezimize gönderin.",
-    "askNewBtn": "✉️ Yeni Soru Sor"
+    "askNewBtn": "✉️ Yeni Soru Sor",
+    "readMin": "dk okuma"
   },
   "ku": {
     "catLabel": "✨ Asoyên Yaqînê & Diyaloga Zanistî",
@@ -286,7 +320,7 @@
     "scholarsLbl": "Li gorî Zanayê Çavkanî:",
     "allPaths": "Hemû Rêç",
     "allTopics": "Hemû Mijar",
-    "allScholars": "Hemû Zana (6)",
+    "allScholars": "Hemû Zana (7)",
     "favFilter": "⭐ Lîsteya Min a Xwendinê",
     "favAdd": "☆ Tomar bike",
     "favSaved": "⭐ Tomarkirî",
@@ -294,7 +328,8 @@
     "paths": {
       "christian_dialogue": "✝️🌙 Diyaloga Xirîstiyan-Misilman & Pirtûk",
       "western_misconceptions": "🌍 Pirsên Hemdem li Rojava",
-      "rational_faith": "🧠 Delîlên Aqilî & Pêxembertî"
+      "rational_faith": "🧠 Delîlên Aqilî & Pêxembertî",
+      "mustafa_mahmoud": "💭 Diyalog bi Hevalê Ateîst re (14)"
     },
     "topics": {
       "tawhid": "Tewhîd & Sêyîtî",
@@ -305,7 +340,11 @@
       "jihad_peace": "Cîhad & Aştî",
       "shariah_freedom": "Şerîet & Azadî",
       "god_prophethood": "Hebûna Xwedê & Pêxembertî",
-      "science_evil": "Zanist & Ezmûn"
+      "science_evil": "Zanist & Ezmûn",
+      "destiny_freewill": "Qeder & Vîna Azad",
+      "worship_wisdom": "Îbadet & Hec",
+      "afterlife_soul": "Ruh & Axîret",
+      "quran_society": "Quran, Huner & Civak"
     },
     "claimLbl": "❓ Pirs:",
     "answerLbl": "📖 Şîroveya Rasterast û Berfireh:",
@@ -316,7 +355,8 @@
     "watchVideoBtn": "▶️ Vîdyoya Dersê Veke",
     "askNewTitle": "Pirsek an mijareke nû heye?",
     "askNewDesc": "Pirsa xwe bi jimareya şopandinê bi nehênî ji navendê re bişîne.",
-    "askNewBtn": "✉️ Pirsa Nû Bişîne"
+    "askNewBtn": "✉️ Pirsa Nû Bişîne",
+    "readMin": "xulek xwendin"
   },
   "ur": {
     "catLabel": "✨ آفاقِ یقین اور علمی مکالمہ",
@@ -338,7 +378,7 @@
     "scholarsLbl": "حوالہ عالم کے مطابق فلٹر:",
     "allPaths": "تمام راستے",
     "allTopics": "تمام موضوعات",
-    "allScholars": "تمام علما (6)",
+    "allScholars": "تمام علما (7)",
     "favFilter": "⭐ میری مطالعہ فہرست",
     "favAdd": "☆ محفوظ کریں",
     "favSaved": "⭐ محفوظ شدہ",
@@ -346,7 +386,8 @@
     "paths": {
       "christian_dialogue": "✝️🌙 مسیحیت کے ساتھ مکالمہ اور تقابلِ ادیان",
       "western_misconceptions": "🌍 مغرب اور ناروے میں عصری سوالات",
-      "rational_faith": "🧠 عقلی دلائل اور دلائلِ نبوت"
+      "rational_faith": "🧠 عقلی دلائل اور دلائلِ نبوت",
+      "mustafa_mahmoud": "💭 ملحد دوست سے مکالمہ (14 سوالات)"
     },
     "topics": {
       "tawhid": "توحید اور تثلیث",
@@ -357,7 +398,11 @@
       "jihad_peace": "جہاد اور پرامن بقائے باہمی",
       "shariah_freedom": "شریعت اور مذہبی آزادی",
       "god_prophethood": "وجودِ باری اور نبوت",
-      "science_evil": "سائنس اور حکمتِ ابتلا"
+      "science_evil": "سائنس اور حکمتِ ابتلا",
+      "destiny_freewill": "تقدیر اور اختیار",
+      "worship_wisdom": "عبادت اور حج کی حکمت",
+      "afterlife_soul": "روح اور آخرت",
+      "quran_society": "قرآن، فن اور معاشرہ"
     },
     "claimLbl": "❓ سوال:",
     "answerLbl": "📖 براہِ راست تفصیلی علمی و عقلی جواب:",
@@ -368,7 +413,8 @@
     "watchVideoBtn": "▶️ مستند ویڈیو لیکچر دیکھیں",
     "askNewTitle": "کیا آپ کے ذہن میں کوئی نیا سوال ہے؟",
     "askNewDesc": "اپنا سوال رازداری کے ساتھ (ریفرنس نمبر کے ساتھ) مرکز کو بھیجیں۔",
-    "askNewBtn": "✉️ نیا سوال پوچھیں"
+    "askNewBtn": "✉️ نیا سوال پوچھیں",
+    "readMin": "منٹ مطالعہ"
   },
   "fa": {
     "catLabel": "✨ افق‌های یقین و گفتگوی معرفتی",
@@ -390,7 +436,7 @@
     "scholarsLbl": "فیلتر بر اساس عالم مرجع:",
     "allPaths": "همه مسیرها",
     "allTopics": "همه موضوعات",
-    "allScholars": "همه علما (۶)",
+    "allScholars": "همه علما (۷)",
     "favFilter": "⭐ فهرست مطالعه من",
     "favAdd": "☆ ذخیره",
     "favSaved": "⭐ ذخیره‌شده",
@@ -398,7 +444,8 @@
     "paths": {
       "christian_dialogue": "✝️🌙 گفتگوی علمی با مسیحیان و ادیان تطبیقی",
       "western_misconceptions": "🌍 پرسش‌های معاصر در غرب و ناروی",
-      "rational_faith": "🧠 براهین عقلی و دلایل نبوت"
+      "rational_faith": "🧠 براهین عقلی و دلایل نبوت",
+      "mustafa_mahmoud": "💭 گفتگو با دوست ملحد من (۱۴ پرسش)"
     },
     "topics": {
       "tawhid": "توحید و تثلیث",
@@ -409,7 +456,11 @@
       "jihad_peace": "جهاد و همزیستی مسالمت‌آمیز",
       "shariah_freedom": "شریعت و آزادی عقیده",
       "god_prophethood": "وجود خدا و نبوت",
-      "science_evil": "علم و حکمت ابتلا"
+      "science_evil": "علم و حکمت ابتلا",
+      "destiny_freewill": "تقدیر و اختیار",
+      "worship_wisdom": "حکمت عبادت و حج",
+      "afterlife_soul": "روح و آخرت",
+      "quran_society": "قرآن، هنر و جامعه"
     },
     "claimLbl": "❓ پرسش:",
     "answerLbl": "📖 پاسخ مستقیم و تفصیلی علمی و عقلی:",
@@ -420,7 +471,8 @@
     "watchVideoBtn": "▶️ نمایش سخنرانی ویدیویی مستند",
     "askNewTitle": "پرسش یا موضوع جدیدی برای بررسی دارید؟",
     "askNewDesc": "سوال خود را به‌صورت محرمانه (با شماره پیگیری) برای مرکز ارسال کنید.",
-    "askNewBtn": "✉️ طرح پرسش جدید"
+    "askNewBtn": "✉️ طرح پرسش جدید",
+    "readMin": "دقیقه مطالعه"
   },
   "ps": {
     "catLabel": "✨ د یقین افقونه او علمي مکالمه",
@@ -442,7 +494,7 @@
     "scholarsLbl": "د مرجع عالم له مخې فلټر:",
     "allPaths": "ټولې لارې",
     "allTopics": "ټول موضوعات",
-    "allScholars": "ټول علما (۶)",
+    "allScholars": "ټول علما (۷)",
     "favFilter": "⭐ زما د لوستلو لېست",
     "favAdd": "☆ خوندي کول",
     "favSaved": "⭐ خوندي شو",
@@ -450,7 +502,8 @@
     "paths": {
       "christian_dialogue": "✝️🌙 له عیسویانو سره مکالمه او د ادیانو پرتله",
       "western_misconceptions": "🌍 په لوېدیځ او ناروې کې معاصرې پوښتنې",
-      "rational_faith": "🧠 عقلي دلایل او د نبوت نښې"
+      "rational_faith": "🧠 عقلي دلایل او د نبوت نښې",
+      "mustafa_mahmoud": "💭 له ملحد ملګري سره مکالمه (۱۴ پوښتنې)"
     },
     "topics": {
       "tawhid": "توحید او تثلیث",
@@ -461,7 +514,11 @@
       "jihad_peace": "جهاد او سوله‌ییز ګډ ژوند",
       "shariah_freedom": "شریعت او د عقیدې آزادي",
       "god_prophethood": "د خدای شتون او نبوت",
-      "science_evil": "ساینس او د ازموینو حکمت"
+      "science_evil": "ساینس او د ازموینو حکمت",
+      "destiny_freewill": "تقدیر او اختیار",
+      "worship_wisdom": "د عبادت او حج حکمت",
+      "afterlife_soul": "روح او آخرت",
+      "quran_society": "قرآن، هنر او ټولنه"
     },
     "claimLbl": "❓ پوښتنه:",
     "answerLbl": "📖 مستقیم او مفصل علمي او عقلي ځواب:",
@@ -472,7 +529,8 @@
     "watchVideoBtn": "▶️ مستند ویډیو لکچر خلاص کړئ",
     "askNewTitle": "آیا کومه نوې پوښتنه لرئ؟",
     "askNewDesc": "خپله پوښتنه په محرم ډول (د تعقیب شمېرې سره) مرکز ته ولېږئ.",
-    "askNewBtn": "✉️ نوې پوښتنه ولېږئ"
+    "askNewBtn": "✉️ نوې پوښتنه ولېږئ",
+    "readMin": "دقیقې لوستل"
   }
 };
 
@@ -625,6 +683,31 @@
       "ur": "فارماکالوجی کے پروفیسر اور 'رحلۃ الیقین' کے مصنف۔ ان کا منہج بالخصوص مغرب میں مقیم مسلم نوجوانوں کو جدید الحادی شبہات کا سائنسی و عقلی تجزیہ کرنے اور اسلامی اقدار کی حکمت سمجھنے میں مدد دیتا ہے۔",
       "fa": "استاد دانشگاه در رشته داروسازی و ارائه‌دهنده مجموعه «سفر یقین». روش او به جوانان مسلمان در غرب کمک می‌کند شبهات الحاد معاصر را با نگاه علمی تحلیل کنند و حکمت عمیق ارزش‌های اسلامی را دریابند.",
       "ps": "د درمل جوړونې پروفیسور او د «د یقین سفر» لړۍ چمتو کوونکی. هغه په ځانګړي ډول په لوېدیځ کې مسلمانو ځوانانو ته د معاصر الحاد د شبهاتو علمي تحلیل او د اسلامي ارزښتونو حکمت تشریح کوي."
+    }
+  },
+  {
+    "id": "mahmoud",
+    "name": {
+      "nb": "Dr. Mustafa Mahmoud (1921–2009)",
+      "en": "Dr. Mustafa Mahmoud (1921–2009)",
+      "ar": "د. مصطفى محمود (1921–2009)",
+      "so": "Dr. Mustafa Maxmuud (1921–2009)",
+      "tr": "Dr. Mustafa Mahmud (1921–2009)",
+      "ku": "Dr. Mistefa Mehmûd (1921–2009)",
+      "ur": "ڈاکٹر مصطفیٰ محمود (1921–2009)",
+      "fa": "داکتر مصطفی محمود (۱۹۲۱–۲۰۰۹)",
+      "ps": "ډاکټر مصطفی محمود (۱۹۲۱–۲۰۰۹)"
+    },
+    "focus": {
+      "nb": "Egyptisk lege, filosof og forfatter av klassikeren «Dialog med min ateistiske venn». Kjent for sin varme, litterære og dype fornuftsreise fra tvil til urokkelig visshet, der vitenskap, filosofi og koransk ettertanke smelter sammen.",
+      "en": "Egyptian physician, thinker, and author of the classic 'Dialogue with an Atheist.' Celebrated for his warm, flowing philosophical prose bridging empirical science, existential questions, and Quranic contemplation from doubt to deep certainty.",
+      "ar": "طبيب ومفكر ومؤلف كتاب «حوار مع صديقي الملحد» و«رحلتي من الشك إلى الإيمان»؛ يتميز بأسلوبه الأدبي والفلسفي العذب الذي يجمع بين التأمل العلمي والمنطق الهادئ والإجابة المقنعة عن أعمق أسئلة الوجود والقدر والروح.",
+      "so": "Dhakhtar iyo mufakir Masri ah oo qoray buugga caanka ah «Wada-hadal aan la yeeshay saaxiibkayga diin-laawaha ah», laguna yaqaan qaab suugaaneed iyo caqli qoto dheer.",
+      "tr": "«Ateist Arkadaşımla Diyaloglar» ve «Şüpheden İmana Yolculuğum» eserlerinin Mısırlı hekim ve düşünür yazarı; bilimi, felsefeyi ve Kur'an tefekkürünü akıcı ve ikna edici bir üslupla buluşturur.",
+      "ku": "Bijîşk û ramangerekî Misrî ye ku pirtûka navdar «Diyalog bi Hevalê Min ê Ateîst re» nivîsandiye; bi şêwaza xwe ya edebî, felsefî û zanistî ya kûr tê naskirin.",
+      "ur": "معروف مصری طبیب، مفکر اور شہرۂ آفاق کتاب «حوار مع صديقي الملحد» (ملحد دوست سے مکالمہ) کے مصنف، جو سائنس، فلسفے اور قرآنی تدبر کو نہایت شگفتہ اور مؤثر انداز میں یکجا کرتے ہیں۔",
+      "fa": "پزشک، اندیشمند مصری و نویسنده کتاب مشهور «گفتگو با دوست ملحد من»؛ شناخته‌شده به قلم ادبی، فلسفی و علمی عمیق در پاسخ به پرسش‌های بنیادین هستی، تقدیر و روح.",
+      "ps": "مشهور مصري ډاکټر، مفکر او د «له خپل ملحد ملګري سره خبرې» کتاب لیکوال چې ساینس، فلسفه او قرآني تدبر په خوږ او قانع کوونکي اسلوب سره تړي."
     }
   }
 ];
@@ -1276,7 +1359,7 @@
       "qunaibi",
       "ameri"
     ],
-    "nextId": "dlg_tawhid_trinity",
+    "nextId": "mm_01_who_created_god",
     "icon": "🕯️",
     "title": {
       "nb": "Hvorfor finnes lidelse og prøvelser i verden? Islams dype og sammenhengende svar på det ondes problem",
@@ -1315,6 +1398,682 @@
     "hadithRefs": "صحيح مسلم (2807): «يُؤتى بأشد الناس بؤساً في الدنيا من أهل الجنة فيُصبغ صبغةً في الجنة... فيقول: لا والله يا رب ما مر بي بؤس قط» • صحيح البخاري (5641)",
     "sources": "Prof. Jaafar Sheikh Idris • Dr. Iyad Qunaibi (مشكلة الشر) • Dr. Sami Ameri (مشكلة الشر ووجود الله)",
     "topicTag": "science_evil"
+  },
+  {
+    "id": "mm_01_who_created_god",
+    "cat": "dialogue_apologetics",
+    "path": "mustafa_mahmoud",
+    "topicTag": "god_prophethood",
+    "scholars": [
+      "mahmoud",
+      "idris"
+    ],
+    "nextId": "mm_02_destiny_freewill",
+    "icon": "🌌",
+    "title": {
+      "nb": "Hvis alt har en skaper – hvem skapte da Gud?",
+      "en": "If Everything Has a Creator, Then Who Created God?",
+      "ar": "إذا كان لكل موجود خالق، فمن خلق الله؟",
+      "so": "Haddii Wax Walba Abuuraha Leeyihiin, Yaa Abuuray Alle?",
+      "tr": "Her Şeyin Bir Yaratıcısı Varsa Allah'ı Kim Yarattı?",
+      "ku": "Eger Her Tişt Afirînerekî Xwe Heye, Kê Xwedê Afirand?",
+      "ur": "اگر ہر چیز کا کوئی خالق ہے، تو اللہ کو کس نے پیدا کیا؟",
+      "fa": "اگر هر چیزی آفریدگاری دارد، پس چه کسی خداوند را آفرید؟",
+      "ps": "که هر شی خالق لري، نو الله چا پیدا کړ؟"
+    },
+    "claim": {
+      "nb": "Du sier at universet ikke kan ha oppstått uten en Skaper. Men følger ikke samme logikk at noen også må ha skapt Gud?",
+      "en": "You say the universe cannot exist without a Creator. By the same logic, shouldn't someone have created God too?",
+      "ar": "تقول إن هذا الكون لا بد له من خالق أوجده؛ أفلا يلزم بالمنطق نفسه أن نسأل: ومن خلق الله؟",
+      "so": "Waxaad leedahay koonku la'aan Abuuraha ma jiri karo; haddaba isla caqligaas miyaan la isweydiin karin: yaa abuuray Alle?",
+      "tr": "Evrenin bir Yaratıcı olmadan var olamayacağını söylüyorsun; peki aynı mantıkla Allah'ı da birinin yaratmış olması gerekmez mi?",
+      "ku": "Tu dibêjî gerdûn bêyî Afirîner nikare hebe; gelo bi heman mantiqê nabe em bipirsin kê Xwedê afirand?",
+      "ur": "آپ کہتے ہیں کہ کائنات بغیر خالق کے وجود میں نہیں آ سکتی، تو اسی منطق سے یہ سوال کیوں نہ کیا جائے کہ اللہ کو کس نے پیدا کیا؟",
+      "fa": "شما می‌گویید جهان بدون آفریدگار پدید نمی‌آید؛ آیا به همین منطق نباید پرسید چه کسی خدا را آفریده است؟",
+      "ps": "تاسو وایئ چې کائنات بې خالقه نه شي پیدا کېدای؛ نو په همدې منطق ولې ونه پوښتو چې الله چا پیدا کړ؟"
+    },
+    "body": {
+      "nb": "Spørsmålet ditt virker skarpt ved første øyekast, men hvis du stanser opp et øyeblikk og gransker selve ordene i det, vil du oppdage at spørsmålet faller sammen av seg selv. Årsaksloven du viser til sier ikke at «alt som eksisterer må ha en skaper», men at «alt som har en begynnelse, er begrenset og avhengig av noe annet, må ha en årsak». En stol, en stjerne eller hele universet hadde en gang en start, eksisterer i tid og rom og forandrer seg hele tiden – derfor må noe utenfor dem ha brakt dem i stand.\n\nGud derimot er per definisjon Den Evige og Uskapte som står over tid, rom og materie. Å spørre «hvem skapte Den Uskapte?» er like selvmotsigende som å spørre «hvem er ungkarens kone?» eller «hvor mange hjørner har en sirkel?». Spørsmålet inneholder sin egen logiske umulighet fordi du anvender en egenskap for skapninger på selve Skaperen.\n\nTenk også over hva som skjer dersom hver skaper krevde en ny skaper før seg i det uendelige: da ville du aldri kommet til starten på kjeden, og ingenting – verken stjerner, jorden eller du selv – ville noen gang blitt til. Akkurat som tallet 10 forutsetter 9, som forutsetter 8 helt ned til en begynnelse, og akkurat som en lyspære trenger strøm fra en kilde, krever selve eksistensen av dette universet en Første, Selveksisterende Kilde som ikke trenger noen annen for å være til. Derfor svarer Koranen med krystallklar enkelhet: «Han er Den Første og Den Siste» og «Han har ikke født, og er ikke blitt født.»",
+      "en": "At first glance your question sounds clever, yet if you pause and examine the logic tucked inside it, you will notice that the question dismantles itself. The law of causality never claims that “everything that exists has a creator”; rather, it states that “everything that begins to exist, is finite, and depends on external conditions requires a cause.” A chair, a galaxy, and the entire physical universe had a beginning in time, occupy space, and constantly change—which is why something beyond them had to bring them into being.\n\nGod, by very definition, is the Eternal, Uncaused First Cause who transcends time, space, and matter. Asking “Who created the Uncreated?” is therefore a contradiction in terms—just like asking “Who is the bachelor's wife?” or “How heavy is the color blue?” You are applying a limitation unique to created things onto the Creator Himself.\n\nNotice also what happens if every creator needed another creator before it in an endless chain: the chain would never have a starting point, and nothing—no stars, no earth, and not even you asking this question—could ever come into existence. Just as a series of falling dominoes requires a first hand to push it, the existence of our contingent universe logically demands an Independent, Necessary Being who exists by His own essence and depends on nothing else. That is why the Quran settles the matter with breathtaking clarity: “He is the First and the Last,” and “He neither begets nor is born.”",
+      "ar": "يبدو سؤالك للوهلة الأولى ذكياً ومحاصِراً، لكنك إذا تأملتَ بنيته المنطقية بهدوء ستكتشف أنه سؤال متناقض في ذاته يسقط قبل أن يحتاج إلى إجابة خارجية. فقاعدة السببية العقلية لا تقول «إن كل موجود لا بد له من خالق»، وإنما تقول بدقة: «إن كل حادثٍ مخلوقٍ مسبوقٍ بالعدم لا بد له من مُوجِد». الكرسي والمجرة والكون كله أشياء حادثة لها بداية زمانية، خاضعة للزمان والمكان والتغيّر والاحتياج؛ ولذلك لا يُعقل أن توجد بنفسها دون سبب خارجي أوجدها.\n\nأما الله سبحانه فليس شيئاً حادثاً داخل الزمن حتى يُسأل عمن أحدثه، بل هو «الأول» الأزلي الذي خلق الزمن نفسه والمكان والمادة، والذي يستحيل عقلاً أن يكون مخلوقاً وإلا لما كان إلهاً. فسؤالك «من خلق الخالق غير المخلوق؟» يشبه تماماً أن تسأل: «ما طول المثلث الدائري؟» أو «من زوجة الأعزب؟»؛ الخطأ هنا ليس في الحقيقة، بل في صياغة سؤال يجمع بين نقيضين ويسقط قوانين المخلوق الضعيف على الخالق المطلق.\n\nتأمّل معي أيضاً النتيجة الحتمية لو افترضنا أن كل خالق يحتاج إلى خالق قبله إلى ما لا نهاية: عندئذ سنقع في تسلسل لا نهائي بلا نقطة بداية، مما يعني استحالة وجود أي شيء في الواقع؛ فلا سماء ولا أرض ولا أنت ولا هذا السؤال! تماماً مثل سلسلة من قطع الدومينو الممتدة بلا أول، لن تسقط قطعة واحدة ما لم توجد يد أولى مستقلة تبدأ الحركة. وبمجرد أن تدرك أن الكون موجود فعلاً أمام عينيك، يُلزمك عقلك بالاعتراف بواجب الوجود الغنيّ عن كل سبب، القيّوم بذاته: ﴿هُوَ الْأَوَّلُ وَالْآخِرُ﴾، و﴿لَمْ يَلِدْ وَلَمْ يُولَدْ﴾.",
+      "so": "Su'aashaadu marka hore waxay u muuqataa mid xeelad leh, laakiin haddii aad si deggan u eegto mantiqa ku jira, waxaad ogaanaysaa inay iyadu is burinayso. Qaanuunka sababta ma dhaho «wax kasta oo jira abuuraha ayuu u baahan yahay», ee wuxuu yiraahdaa «wax kasta oo bilow leh oo isbeddela ayaa u baahan cid bilowda». Koonkan waxaa u jiray bilow, waana wax ku xiran waqti iyo meel.\n\nAlle se waa Abuuraha weligiis jiray ee waqtiga iyo goobta abuuray. In la weydiiyo «yaa abuuray kii aan la abuurin?» waa is-khilaaf caqli ah. Haddii abuuraha kasta u baahan lahaa abuuraha ka horreeya iyadoon dhammaad lahayn, waxba ma jireen maanta. Jiritaanka koonkan ayaa caqliga ku qasbaya inuu qiro jiritaanka Midka Koowaad ee aan cidna u baahnayn: «Waa kan ugu horreeya uguna dambeeya».",
+      "tr": "Bu soru ilk bakışta zekice görünse de kelimelerin mantığını dikkatle incelediğinizde sorunun kendi içinde çelişkili olduğunu hemen fark edersiniz. Nedensellik ilkesi «var olan her şeyin bir yaratıcısı vardır» demez; «sonradan var olan, başlangıcı ve sınırı bulunan her şeyin bir sebebi vardır» der. Evrenin bir başlangıcı vardır ve zamana tabidir; bu yüzden kendi kendine var olamaz.\n\nAllah ise tanımı gereği zamanı ve mekânı yaratan, başlangıcı olmayan ezelî ilk sebeptir. «Yaratılmamış olanı kim yarattı?» diye sormak, «bekâr bir adamın eşi kimdir?» demek gibi mantıksızdır. Ayrıca her yaratıcının kendisinden önce başka bir yaratıcıya muhtaç olduğunu varsaysaydınız sonsuz bir zincirde hiçbir şey başlayamaz ve bugün ne evren ne de siz var olurdunuz. Varlığımız, kendisi hiçbir sebebe muhtaç olmayan İlk ve Ezelî Yaratıcının kesin delilidir.",
+      "ku": "Pirsa te di nêrîna yekem de jîr xuya dike, lê gava tu bi baldarî li mantiqa wê binerî, tu yê bibînî ku pirs di xwe de nakok e. Rêgeza sedemê nabêje «her tiştê heyî afirînerekî wî heye», belkî dibêje «her tiştê ku destpêkek wî heye û bi demê ve girêdayî ye hewceyî sedemekê ye». Gerdûn destpêkek wê hebû.\n\nLê Xwedê bi xwe Afirînerê ezelî yê dem û cîhê ye. Pirsa «kê yê neafirandî afirand?» mîna pirsa «jina kesê ezeb kî ye?» ye. Herwiha eger her afirîner hewceyî yekî berî xwe bûya heta bêdawiyê, tu tişt qet dest pê nedikir. Hebûna me îsbat dike ku Afirînerekî Yekem ê bê destpêk û bê hewcedarî heye.",
+      "ur": "بظاہر آپ کا سوال بڑا گہرا لگتا ہے، مگر ذرا ٹھہر کر اس کی منطقی ساخت پر غور کیجیے تو واضح ہو جائے گا کہ یہ سوال خود اپنے اندر تضاد رکھتا ہے۔ عقل کا قانونِ علت یہ نہیں کہتا کہ «ہر موجود کا کوئی خالق ہوتا ہے»، بلکہ یہ کہتا ہے کہ «ہر حادث اور مخلوق چیز — جس کی کوئی ابتدا ہو اور جو تغیر و احتیاج کی پابند ہو — اس کا کوئی خالق ہونا ضروری ہے»۔ کائنات زمان و مکان کی پابند ہے اور اس کی ایک ابتدا تھی، اس لیے وہ خودبخود وجود میں نہیں آ سکتی۔\n\nاس کے برعکس اللہ تعالیٰ ازلی اور غیر مخلوق ہے جس نے خود وقت اور مادے کو پیدا کیا۔ اب یہ پوچھنا کہ «غیر مخلوق خالق کو کس نے پیدا کیا؟» بالکل ایسا ہی ہے جیسے کوئی پوچھے کہ «گول چوکور کے کتنے کونے ہوتے ہیں؟»۔ مزید یہ کہ اگر ہر خالق کے پیچھے ایک اور خالق فرض کیا جائے تو یہ لامتناہی سلسلہ کبھی شروع ہی نہ ہو پائے گا اور آج نہ یہ کائنات ہوتی نہ ہم۔ کائنات کا موجود ہونا ہی اس ازلی و واجب الوجود ہستی کا ناقابلِ تردید ثبوت ہے۔",
+      "fa": "پرسش شما در نگاه نخست بسیار زیرکانه به نظر می‌رسد، اما اگر لحظه‌ای در منطق درونی آن درنگ کنید، درمی‌یابید که این پرسش در ذات خود متناقض است. قانون علیت نمی‌گوید «هر موجودی آفریدگار دارد»، بلکه می‌گوید «هر پدیده حادث، محدود و نیازمندی که آغازی در زمان دارد، نیازمند علت است». جهان مادی آغازی داشته و پیوسته در حال تغییر است، پس نمی‌تواند خودبه‌خود پدید آمده باشد.\n\nاما خداوند به معنای دقیق کلمه، ازلی، نامخلوق و آفریدگار خودِ زمان است. پرسیدن اینکه «چه کسی نامخلوق را آفرید؟» مانند پرسیدن «همسرِ مردِ مجرد کیست؟» خطایی منطقی است. افزون بر این، اگر هر آفریدگاری نیازمند آفریدگار پیش از خود بود، این زنجیره بی‌انتها هرگز آغاز نمی‌شد و امروز نه جهانی بود و نه ما. همین وجود جهان دلیل قطعی بر وجود مبدأ ازلی و بی‌نیاز است: ﴿هُوَ الْأَوَّلُ وَالْآخِرُ﴾.",
+      "ps": "ستاسو پوښتنه په لومړي نظر کې هوښیاره ښکاري، خو که لږ په ارامۍ یې منطق ته وګورئ، وبه وینئ چې دا پوښتنه په خپله دننه کې متناقضه ده. د علت قانون دا نه وایي چې «هر شته شی خالق لري»، بلکې وایي «هر هغه شی چې پیل لري، محدود دی او بدلېږي، یو پیدا کوونکي ته اړتیا لري». دا کائنات پیل لري او د وخت تابع دی.\n\nخو الله تعالی ازلي او ناپنځول شوی دی او وخت او فضا یې خپله پنځولي دي. دا پوښتل چې «ناپنځول شوی خالق چا پیدا کړ؟» د «مجرد سړي مېرمن څوک ده؟» په شان منطقي تېروتنه ده. همدارنګه که هر خالق بل خالق ته اړتیا لرلای، دا لړۍ به هېڅکله نه وای پیل شوې او نن به هېڅ شی نه وای. زموږ شتون د هغه ازلي او بې‌نیازه لومړي خالق روښانه دلیل دی."
+    },
+    "quranRefs": "سورة الحديد (57:3) • سورة الإخلاص (112:1–4) • سورة الطور (52:35–36)",
+    "hadithRefs": "صحيح البخاري (3276) وصحيح مسلم (134): التحذير من وسوسة «من خلق ربك» والأمر بالاستعاذة واليقين بوحدانية الله الأول",
+    "sources": "د. مصطفى محمود (حوار مع صديقي الملحد) • أ.د. جعفر شيخ إدريس (الفيزياء ووجود الخالق)"
+  },
+  {
+    "id": "mm_02_destiny_freewill",
+    "cat": "dialogue_apologetics",
+    "path": "mustafa_mahmoud",
+    "topicTag": "destiny_freewill",
+    "scholars": [
+      "mahmoud",
+      "idris"
+    ],
+    "nextId": "mm_03_why_evil_exists",
+    "icon": "⚖️",
+    "title": {
+      "nb": "Hvis Gud kjenner og bestemmer alt (skjebnen) – hvordan kan jeg da ha fri vilje og bli stilt til ansvar?",
+      "en": "If God Knows Everything in Advance (Destiny), How Can I Have Free Will and Be Held Accountable?",
+      "ar": "إذا كان الله يعلم أفعالي مسبقاً وقدّر كل شيء، فلماذا يُحاسبني؟ (حقيقة التسيير والتخيير)",
+      "so": "Haddii Alle Ogyahay Wax Walba (Qaddarka), Sideen u Leeyahay Ikhtiyaar oo Laygu Xisaabinayaa?",
+      "tr": "Allah Her Şeyi Önceden Biliyor ve Takdir Ediyorsa Neden Sorumlu Tutuluyorum? (Kader ve Özgür İrade)",
+      "ku": "Eger Xwedê Her Tiştî Pêşwext Dizane (Qeder), Çawa Ez Xwedî Vîna Azad im û Têm Hesabpirsîn?",
+      "ur": "اگر اللہ پہلے سے سب کچھ جانتا ہے (تقدیر)، تو پھر انسان کو اختیار اور حساب کتاب کا کیا معنی؟",
+      "fa": "اگر خداوند از پیش همه کارهای مرا می‌داند (تقدیر)، چرا مرا مؤاخذه می‌کند؟ (جبر و اختیار)",
+      "ps": "که الله زما ټول کارونه مخکې له مخکې پوهېږي (تقدیر)، نو ولې راسره حساب کوي؟ (جبر او اختیار)"
+    },
+    "claim": {
+      "nb": "Hvis Gud allerede har skrevet alt som skal skje i skjebnen min, betyr ikke det at jeg er tvunget til mine handlinger – og da er det vel urettferdig å dømme meg?",
+      "en": "If God already knows and wrote down everything I will do, aren't my choices forced—making judgment unfair?",
+      "ar": "إذا كان الله قد علم أفعالي قبل أن أُخلق وكتبها في اللوح المحفوظ، أفلا يعني ذلك أنني مُجبَر ومسيّر كالريشة في مهب الريح، فكيف أُحاسَب على ما كُتب عليّ؟",
+      "so": "Haddii Alle hore u qoray wax kasta oo aan samayn doono, miyaanan qasbanayn oo xisaabtu cadaalad darro ahayn?",
+      "tr": "Allah yapacağım her şeyi önceden bilip yazdıysa benim davranışlarım zorunlu değil midir; o hâlde neden hesaba çekiliyorum?",
+      "ku": "Eger Xwedê berî ku ez bêm afirandin her tişt nivîsandiye, gelo ez ne neçar im; çawa ez têm darizandin?",
+      "ur": "اگر اللہ نے میری پیدائش سے پہلے ہی میرے سارے اعمال لکھ دیے ہیں، تو کیا میں مجبور نہیں ہوں؟ پھر مجھ سے حساب کیوں لیا جائے گا؟",
+      "fa": "اگر خداوند پیش از آفرینش من همه کارهایم را دانسته و نوشته است، آیا من مجبور نیستم و محاسبه من ناعادلانه نیست؟",
+      "ps": "که الله زما تر پیدایښت مخکې زما ټول کارونه لیکلي وي، آیا زه مجبور نه یم او حساب به ظلم نه وي؟"
+    },
+    "body": {
+      "nb": "Forvirringen din forsvinner i samme øyeblikk du skiller mellom to helt ulike begreper: «å vite» og «å tvinge». Tenk deg en erfaren lærer som har undervist to elever hele året; én studerer flittig hver dag, mens den andre nekter å åpne boken. Dagen før eksamen skriver læreren ned på en lapp i lommen: «Elev A vil bestå, og elev B vil stryke.» Når eksamensresultatet bekrefter akkurat det læreren skrev, var det da lærerens kunnskap som tvang elev B til å stryke? Selvsagt ikke! Lærerens kunnskap bare avspeilet det eleven selv fritt valgte å gjøre.\n\nPå et uendelig høyere plan er Allahs kunnskap hevet over tid – Han ser fortid, nåtid og fremtid samtidig. Det som står skrevet i den bevarte tavlen er Guds fullkomne beskrivelse av hva DU selv kommer til å velge av egen fri vilje, ikke en tvang som lenker hendene dine. Du merker forskjellen inni deg hver eneste dag: hjertet ditt slår uten at du styrer det, og du valgte ikke selv din hudfarge, dine foreldre eller hvilket år du ble født – dette er den styrte sfæren, og Allah stiller deg aldri til ansvar for den.\n\nMen i det øyeblikket du vurderer om du skal snakke sant eller lyve, hjelpe et menneske eller skade det, føler du en ekte indre frihet til å velge. Det er nettopp i denne valgfrihetens sirkel ansvaret og prøvelsen ligger. Selv når en ytre hendelse rammer deg ufrivillig – som sykdom eller tap – forblir din indre holdning (tålmodighet eller bitterhet, ærlighet eller svik) ditt eget valg. Derfor møtes Guds altomfattende kunnskap og menneskets reelle ansvar i fullkommen rettferdighet.",
+      "en": "The entire puzzle unlocks the moment you separate two completely different realities: “foreknowledge” and “coercion.” Imagine a seasoned professor who has taught two students all year: one studies diligently every evening while the other refuses to open a textbook. The night before the final exam, the professor seals a note in an envelope predicting that the first student will pass and the second will fail. When the results come out exactly as predicted, did the professor's knowledge force the second student to fail? Of course not! Foreknowledge merely reflects a free choice; it never causes it.\n\nOn an infinitely higher plane, God stands outside time, seeing past, present, and future simultaneously. What is recorded in Divine knowledge is the exact truth of what you yourself will freely choose—not chains forcing your hands. Even your own daily experience proves this distinction. You did not choose your heartbeat, your height, your parents, or the century of your birth; that is the realm of destiny outside your will, and God will never hold you accountable for a single atom of it.\n\nYet the moment you decide whether to speak honestly or lie, to return a lost wallet or pocket it, to be kind or cruel, you vividly experience genuine inner freedom. You know the difference between an involuntary tremor of your hand and deliberately raising your hand to write or strike. Moral accountability applies strictly within that space of conscious choice—where your intention and will are truly yours.",
+      "ar": "ينحلّ هذا الإشكال تماماً في اللحظة التي تفرّق فيها بين معنيين مختلفين كل الاختلاف: «العِلم المسبق» و«الإجبار». تخيّل أستاذاً خبيراً درّس طالبين طوال العام؛ الأول يجتهد يومياً والثاني يهمل دروسه تماماً. في ليلة الامتحان يكتب الأستاذ في ورقة مغلقة: «الطالب الأول سينجح والثاني سيرسب». حين تظهر النتيجة مطابقة لما كتب، هل كان علمُ الأستاذ هو الذي أجبر الطالب المهمل على الرسوب؟ بالطبع لا! العلم المسبق كاشفٌ لما سيختاره الإنسان بحريته، وليس قوةً قاهرة تدفعه إليه.\n\nولله المثل الأعلى؛ فالله سبحانه محيط بالزمان لا يجري عليه ماضٍ ولا مستقبل، وما كُتب في اللوح المحفوظ هو علم الله الأزلي المحيط بما ستختاره أنت بمحض إرادتك حين تأتي لحظة الاختيار، لا قيداً يغلّ يديك. وأنت تشعر بهذا الفرق بوضوح داخل نفسك كل يوم: فأنت لم تختر لون عينيك ولا والديك ولا طولك ولا نبض قلبك ولا توقيت ميلادك؛ هذه دائرة «التسيير» التي لا سلطان لك عليها، ولن يحاسبك الله على ذرة واحدة منها.\n\nلكن حين تقف أمام مالٍ حرام فتقرر أن تمدّ يدك إليه أو تعفّ عنه، أو تقرر أن تصدق أو تكذب، أو تُعين مظلوماً أو تخذله؛ فأنت تدرك ببديهة وجدانك الفرق الشاسع بين ارتعاش يدك رغماً عنك بسبب البرد، وبين رفعك إياها عمداً لتكتب أو تؤذي. في هذه المساحة الحرة من الإرادة والنية وحدها يدور التكليف والعدل الإلهي: ﴿فَمَن شَاءَ فَلْيُؤْمِن وَمَن شَاءَ فَلْيَكْفُرْ﴾، وهكذا تجتمع إحاطة علم الله مع عدله المطلق وحريتك الحقيقية بلا أدنى تناقض.",
+      "so": "Jahawareerku wuxuu meesha ka baxayaa markaad kala saarto «ogaansho hore» iyo «qasab». Macallin yaqaanna arday dadaala iyo mid aan waxba baran haddii uu sii qoro in mid gudbi doono midna dhici doono, ogaanshihiisu ma qasbin ardayga inuu dhaco! Sidoo kale cilmiga Alle wuxuu muujinayaa waxa aad adigu si xor ah u dooran doonto.\n\nNoloshaadu waxay leedahay laba qaybood: wax aanad dooran (dhalashadaada, garaaca wadnahaaga) oo aan lagugu xisaabinayn, iyo wax aad xor u tahay (run iyo been, wanaag iyo xumaan) — halkaas ayaana mas'uuliyadda iyo caddaaladda Alle ku salaysan tahay.",
+      "tr": "Bu düğüm «bilmek» ile «zorlamak» arasındaki farkı gördüğünüz anda çözülür. Yıl boyu çalışan öğrenci ile hiç çalışmayan öğrenciyi tanıyan bir öğretmen, sınavdan önce kimin geçip kimin kalacağını bilip bir kâğıda yazsa, öğretmenin bilgisi öğrenciyi başarısızlığa zorlamış olmaz; sadece onun özgür seçiminin sonucunu bilmiş olur.\n\nAllah'ın ezeli ilmi de zamanın üstündedir ve sizin özgür iradenizle neyi seçeceğinizi bilir. Kalp atışınız, doğum yeriniz veya boyunuz seçiminiz dışındadır ve bunlardan sorumlu değilsiniz; ancak dürüst olmakla yalan söylemek, iyilik yapmakla zarar vermek arasındaki bilinçli tercihleriniz tamamen size aittir ve ilahi adalet yalnızca bu özgür irade alanında tecelli eder.",
+      "ku": "Ev alozî di cih de çareser dibe gava tu ferqa navbera «zanînê» û «zorê» bibînî. Mamosteyek ku xwendekarên xwe nas dike û pêşwext dinivîse kî dê derbas bibe û kî dê bimîne, zanîna wî xwendekar neçar nekir ku bimîne.\n\nZanîna Xwedê jî li ser demê ye û dizane ku tu bi vîna xwe ya azad çi hildibijêrî. Lêdana dilê te an cihê jidayikbûna te ne di destê te de ye û tu jê nayê pirsîn; lê rastî û derew, qencî û xerabî hilbijartina te ya azad e û berpirsiyarî tenê di vê qada azad de ye.",
+      "ur": "یہ الجھن اسی لمحے دور ہو جاتی ہے جب آپ «پیشگی علم» اور «جبر» کے درمیان فرق سمجھ لیں۔ ایک تجربہ کار استاد اپنے محنتی اور غیر سنجیدہ شاگرد کو دیکھ کر امتحان سے پہلے لکھ دے کہ پہلا کامیاب اور دوسرا ناکام ہوگا، تو کیا استاد کے علم نے دوسرے طالب علم کو ناکام ہونے پر مجبور کیا؟ ہرگز نہیں! علم محض حقیقت کو جانتا ہے، کسی کو مجبور نہیں کرتا۔\n\nاسی طرح اللہ کا علم وقت کی قید سے آزاد ہے اور وہ جانتا ہے کہ آپ اپنے آزاد ارادے سے کیا منتخب کریں گے۔ آپ کے دل کی دھڑکن، قد یا پیدائش آپ کے اختیار میں نہیں اور ان پر کوئی حساب نہیں؛ لیکن سچ یا جھوٹ بولنا اور نیکی یا بدی چننا آپ کے اپنے اختیار میں ہے، اور عدلِ الٰہی صرف اسی اختیاری دائرے میں حساب لیتا ہے۔",
+      "fa": "این گره درست همان لحظه‌ای باز می‌شود که میان «دانستن از پیش» و «اجبار کردن» تفاوت بگذارید. استادی که شاگرد کوشا و شاگرد بی‌توجه خود را می‌شناسد، اگر پیش از امتحان بنویسد اولی قبول و دومی مردود می‌شود، آیا آگاهی استاد آن شاگرد را مجبور به مردودی کرده است؟ هرگز! علم، کاشف انتخاب آزاد است نه عامل اجبار.\n\nعلم ازلی خداوند نیز فراتر از زمان است و از آنچه شما با اختیار خود برمی‌گزینید آگاه است. تپش قلب، زمان تولد و قد شما خارج از اختیار شماست و هیچ محاسبه‌ای بر آن نیست؛ اما راستگویی یا دروغ، نیکی یا ظلم در دایره انتخاب آزاد شماست و عدالت الهی دقیقاً در همین محدوده اختیار جریان دارد.",
+      "ps": "دا ستونزه هغه مهال حل کېږي چې تاسو د «مخکېني علم» او «جبر» ترمنځ توپیر وپېژنئ. که یو استاد د خپلو شاګردانو د هڅې له مخې تر ازموینې مخکې ولیکي چې تکړه به بریالی او لټ به ناکام شي، آیا د استاد علم هغه ناکامۍ ته مجبور کړ؟ هېڅکله نه!\n\nد الله ازلي علم هم ستاسو د آزادې خوښې پایله مخکې له مخکې پېژني، نه دا چې تاسو مجبوروي. ستاسو د زړه ضربان یا د زېږون ځای ستاسو په واک کې نه دی او حساب پرې نشته؛ خو رښتیا یا دروغ ویل او نېکي یا بدي کول ستاسو آزاد انتخاب دی او الهي عدل یوازې په همدې اختیاري ساحه کې حساب اخلي."
+    },
+    "quranRefs": "سورة الكهف (18:29) • سورة الإنسان (76:3) • سورة البقرة (2:286) • سورة الزلزلة (99:7–8)",
+    "hadithRefs": "صحيح البخاري (4949): «اعملوا فكل ميسر لما خلق له»",
+    "sources": "د. مصطفى محمود (حوار مع صديقي الملحد — فصل: إذا كان الله قدّر عليّ أفعالي فلماذا يحاسبني؟) • أ.د. جعفر شيخ إدريس"
+  },
+  {
+    "id": "mm_03_why_evil_exists",
+    "cat": "dialogue_apologetics",
+    "path": "mustafa_mahmoud",
+    "topicTag": "science_evil",
+    "scholars": [
+      "mahmoud",
+      "idris",
+      "qunaibi"
+    ],
+    "nextId": "mm_04_unreached_people",
+    "icon": "🕯️",
+    "title": {
+      "nb": "Hvorfor tillater Den Barmhjertige at smerte, sykdom og ondskap finnes i verden?",
+      "en": "Why Does an All-Merciful God Allow Pain, Illness, and Evil to Exist?",
+      "ar": "إذا كان الله رحيماً وخيّراً محضاً، فلماذا خلق الشر والألم والمصائب في العالم؟",
+      "so": "Haddii Alle Naxariis Badan Yahay, Maxaa Keenay Xanuunka, Xumaanta iyo Imtixaanka?",
+      "tr": "Allah Sonsuz Merhamet Sahibi İse Dünyada Acı, Hastalık ve Kötülük Neden Var?",
+      "ku": "Eger Xwedê Pir Dilovan e, Çima Êş, Nexweşî û Xerabî li Cîhanê Hene?",
+      "ur": "اگر اللہ سراپا خیر اور رحیم ہے، تو دنیا میں شر، درد اور مصائب کیوں پیدا کیے؟",
+      "fa": "اگر خداوند خیر محض و مهربان است، چرا شر، درد و رنج در جهان وجود دارد؟",
+      "ps": "که الله خالص خیر او مهربان دی، نو په نړۍ کې شر، درد او مصیبتونه ولې شته؟"
+    },
+    "claim": {
+      "nb": "Hvordan kan vi tro at Skaperen er uendelig god og barmhjertig når vi ser sykdom, jordskjelv, urettferdighet og menneskelig lidelse rundt oss?",
+      "en": "How can we believe the Creator is infinitely good and merciful when we witness illness, disasters, injustice, and suffering?",
+      "ar": "كيف يتّسق الإيمان بأن الله رحيمٌ وخيرٌ مطلق مع وجود المرض والزلازل والظلم والألم الذي يعانيه البشر؟",
+      "so": "Sidee loo rumaysan karaa in Alle naxariis badan yahay iyadoo la arko cudurro, dulmi iyo dhibaatooyin?",
+      "tr": "Hastalıklar, afetler, adaletsizlik ve acılar sürerken Yaratıcının sonsuz merhamet sahibi olduğuna nasıl inanabiliriz?",
+      "ku": "Çawa em dikarin bawer bikin ku Afirîner pir dilovan e dema em nexweşî, karesat û neheqiyê dibînin?",
+      "ur": "جب دنیا میں بیماریاں، آفات، ظلم اور انسانی تکالیف نظر آتی ہیں تو ہم خدا کے رحیم ہونے پر کیسے یقین رکھیں؟",
+      "fa": "با وجود بیماری‌ها، بلایا، ظلم و رنج انسان‌ها چگونه می‌توان به رحمت و خیر مطلق خداوند باور داشت؟",
+      "ps": "په داسې حال کې چې ناروغۍ، آفتونه، ظلم او دردونه شته، څنګه د خدای پر مطلق رحمت باور ولرو؟"
+    },
+    "body": {
+      "nb": "Når du ser et stykke av et stort veggteppe helt på nært hold, kan et mørkt felt se stygt og meningsløst ut – men når du trer noen skritt tilbake og ser hele kunstverket, oppdager du at de mørke trådene er selve grunnen til at lyset og mønsteret trer frem. Slik er det også med livet når vi ser det i sin helhet og ikke bare gjennom et lite nøkkelhull. Tenk deg en verden helt uten fysisk smerte: hvis du la hånden på en glohet kokeplate uten å kjenne smerte, ville hånden brent opp før du merket faren! Smerten er i bunn og grunn et barmhjertig alarmsystem som varsler deg om skade, og sykdom har drevet menneskeheten til å utvikle medisin, forskning, omsorg og medfølelse.\n\nLike viktig er det å forstå at menneskelig ondskap – krig, urett og grådighet – ikke er skapt for ondskapens skyld, men er en nødvendig konsekvens av at Gud hedret oss med ekte fri vilje. Hvis Gud hindret enhver hånd fra å gjøre galt og programmerte oss til kun å gjøre godt, ville verken mot, ærlighet, tilgivelse eller kjærlighet hatt noen verdi; vi ville vært som tannhjul i en klokke. Det er nettopp i møte med motgang at menneskets dypeste edelhet kommer til syne: tålmodighet i prøvelse, hjelpsomhet mot den trengende og styrke i rettferdighet.\n\nTil slutt må du aldri glemme at dette jordiske livet bare er første akt av en langt større historie – en midlertidig prøvearena, ikke paradiset. Ingen urett blir stående uoppgjort og ingen oppriktig tåre går tapt; på dommens dag rettes hver urettferdighet med fullkommen rettferdighet, og den som bar tunge byrder i tålmodighet, belønnes med en evig fred som visker bort minnet om all smerte.",
+      "en": "If you stand inches away from a grand tapestry, a dark thread can look harsh and meaningless; yet when you step back to take in the whole canvas, you realize those darker strokes give depth, contrast, and beauty to the light. Life makes sense only when viewed as a complete picture rather than through a tiny keyhole. Consider even physical pain: imagine a world where touching a burning stove caused zero pain—your hand would be destroyed before you realized you were in danger. Pain is often a merciful alarm system preserving life, and hardship has sparked medicine, resilience, empathy, and human solidarity.\n\nJust as importantly, moral evil—injustice, cruelty, and greed—is not a flaw in creation, but the inevitable price of real human freedom. If God wired us so we could never choose wrong, then courage, honesty, generosity, and forgiveness would lose all meaning; we would be mechanical puppets rather than moral beings. True nobility only emerges when you have the freedom to be selfish yet choose compassion instead.\n\nAbove all, remember that this brief earthly life is only Chapter One—a temporary testing ground, never meant to be Paradise. In a purely godless worldview, suffering remains just as real yet utterly hopeless, leaving oppressor and victim in the same empty void. In Islam, not a single tear or hidden struggle is wasted: every wrong will be redressed with flawless justice in the Hereafter, and a single moment of eternal mercy erases every memory of earthly hardship.",
+      "ar": "إذا اقتربتَ بعينك سنتيمتراً واحداً من لوحة فنية عظيمة، فقد ترى بقعة داكنة تبدو لك قبيحة بلا معنى؛ لكنك ما إن تتراجع خطوات لترى اللوحة كاملةً حتى تكتشف أن تلك الظلال الداكنة هي التي أبرزت النور وأتمّت الجمال. هكذا تماماً تُفهم مسألة الألم والشر حين تنظر إلى الحياة في صورتها الشاملة لا من ثقب ضيق. تأمّل الألم الجسدي نفسه: تخيّل لو أنك لمستَ ناراً محرقة ولم تشعر بأي ألم؛ لاحترقت يدك قبل أن تنتبه! فالألم في حقيقته جرس إنذار رحيم يحمي حياتك، والمرض والمصائب هي التي فجّرت في البشرية علوم الطب والرحمة والتكافل.\n\nأما الشر الأخلاقي — كالظلم والعدوان والجشع — فهو الثمن الطبيعي لتكريم الله للإنسان بحرية الإرادة. فلو برمجنا الله قسراً على فعل الخير وحده ومنع كل يد من الخطأ، لتحولنا إلى آلات صمّاء لا قيمة لصدقها ولا معنى لشجاعتها ولا أثر لعفوها ورحمتها؛ إذ كيف يظهر الكرم دون وجود محتاج، وكيف يُعرف الصبر دون بلاء، وكيف تتجلّى الشجاعة دون خطر؟ فالمصائب هي المحكّ الذي يكشف معادن النفوس ويُخرج أنبل ما في الإنسان.\n\nوفوق ذلك كله، تذكّر أن هذه الدنيا ليست نهاية الرواية ولا هي الجنة، بل هي فصل الامتحان القصير الذي يسبق دار العدل المطلق. الإلحاد لا يرفع عن المظلوم ذرة ألم، بل يسرق منه العزاء والعدل معاً ويساوي بين الجلاد والضحية في العدم؛ بينما يطمئنك الإسلام أن كل دمعة وصبرٍ وألم محسوبٌ بميزان الرحمة، وأن أشد الناس بؤساً في الدنيا ينسى كل ألم رآه عند أول لحظة في نعيم الآخرة، حيث يستوفي كل مظلوم حقه كاملاً غير منقوص.",
+      "so": "Haddii aad u dhowaato sawir weyn, midab madow ayaa kuu muuqan kara wax aan qurux lahayn, laakiin marka aad dib u istaagto ayaad aragtaa quruxda guud. Xanuunka jirku laftiisu waa digniin naxariis leh oo naftaada ka badbaadisa khatar ka weyn.\n\nXumaanta dadku sameeyaan waa natiijada xorriyadda ikhtiyaarka ee Alle nagu sharfay; haddii la ina qasbi lahaa wanaag keliya, geesinimo, sabar iyo naxariis macno ma lahaadeen. Adduunyaduna waa imtixaan gaaban, Aakhirana caddaalad dhammaystiran iyo abaalmarin waarta ayaa qof walba sugeysa.",
+      "tr": "Büyük bir tabloya santimetrelerce yakından bakarsanız koyu bir fırça darbesi size çirkin görünebilir; oysa birkaç adım geri çekildiğinizde o gölgelerin ışığı ve anlamı ortaya çıkardığını görürsünüz. Fiziksel acı bile aslında bedeni daha büyük tehlikelerden koruyan merhametli bir uyarı sistemidir.\n\nAhlaki kötülükler ise Allah'ın insana verdiği gerçek özgür iradenin doğal bedelidir. İyiliğe programlanmış robotlar olsaydık ne sabrın ne cesaretin ne de merhametin bir değeri kalırdı. Üstelik bu dünya cennet değil kısa bir imtihan yurdudur; ahirette her gözyaşı ve her haksızlık kusursuz bir adaletle telafi edilecektir.",
+      "ku": "Eger tu pir nêzîkî tabloyeke mezin bibî, rengên tarî dibe ku bêwate xuya bikin; lê gava tu gavên xwe paşve dibî, tu dibînî ku ew tarî ronahiyê zelal dike. Êşa laşî jî bi rastî pergaleke hişyariyê ya dilovan e ku jiyana te diparêze.\n\nXerabiya mirovan encama vîna azad e ku Xwedê daye me; bêyî hilbijartina azad, wêrekî, sebir û dilovanî tu nirxê xwe nedibû. Ev cîhan ne bihuşt e, tenê qada ezmûneke kurt e û di axîretê de her neheqî bi dadweriya tam tê çareserkirin.",
+      "ur": "اگر آپ کسی عظیم شاہکار تصویر کے بالکل قریب کھڑے ہو کر اس کا ایک سیاہ دھبہ دیکھیں تو وہ بے معنی لگے گا، مگر چند قدم پیچھے ہٹ کر پوری تصویر دیکھیں تو وہی سائے روشنی اور حسن کو نمایاں کرتے نظر آتے ہیں۔ خود جسمانی درد ایک رحیمانہ انتباہی نظام ہے جو ہمیں بڑے نقصان سے بچاتا ہے۔\n\nجہاں تک انسانی ظلم اور شر کا تعلق ہے، وہ آزاد ارادے کی ناگزیر قیمت ہے؛ اگر ہمیں محض نیکی پر مجبور روبوٹ بنا دیا جاتا تو صبر، شجاعت، ایثار اور ہمدردی کا کوئی مفہوم باقی نہ رہتا۔ پھر یہ دنیا جنت نہیں بلکہ مختصر امتحان گاہ ہے؛ آخرت میں ہر آنسو اور ہر مظلومیت کا مکمل عدل اور ابدی راحت سے ازالہ کیا جائے گا۔",
+      "fa": "اگر از فاصله چند سانتی‌متری به تابلوی نقاشی بزرگی نگاه کنید، لکه‌ای تیره ممکن است ناخوشایند به نظر برسد؛ اما وقتی چند قدم عقب می‌روید، می‌بینید همان سایه‌ها به نور و زیبایی معنا داده‌اند. حتی درد جسمانی در اصل زنگ هشداری مهربانانه برای حفظ جان انسان است.\n\nشرور اخلاقی نیز بهای طبیعی آزادی اراده انسان است؛ اگر ما مانند ربات مجبور به نیکی بودیم، صبر، شجاعت و همدردی هیچ ارزشی نداشت. از همه مهم‌تر، این دنیا فصل کوتاه آزمایش است نه بهشت ابدی؛ در آخرت هیچ اشکی بی‌پاسخ نمی‌ماند و عدالت کامل برقرار می‌شود.",
+      "ps": "که تاسو یوې لویې نقاشۍ ته ډېر نږدې ودرېږئ، تورې کرښې به بې‌مانا ښکاره شي؛ خو چې څو ګامه شاته شئ نو وینئ چې هماغه سیوري رڼا ته ښکلا ورکوي. ان جسمي درد د ژوند د ساتنې یو مهربان خبرداری دی.\n\nبشري ظلم او شر د آزادې ارادې طبیعي بیه ده؛ که موږ د روباټونو په شان نېکۍ ته مجبور وای، نو صبر، زړورتیا او رحم به هېڅ ارزښت نه درلود. دا دنیا لنډه ازموینه ده نه جنت، او په آخرت کې هر ظلم په بشپړ عدل سره جبرانېږي."
+    },
+    "quranRefs": "سورة الأنبياء (21:35) • سورة الملك (67:2) • سورة البقرة (2:155–157)",
+    "hadithRefs": "صحيح مسلم (2807): «يؤتى بأشد الناس بؤساً في الدنيا من أهل الجنة فيُصبغ صبغة في الجنة... فيقول: لا والله يا رب ما مرّ بي بؤس قط»",
+    "sources": "د. مصطفى محمود (حوار مع صديقي الملحد — فصل: لماذا خلق الله الشر؟) • أ.د. جعفر شيخ إدريس • د. إياد قنيبي"
+  },
+  {
+    "id": "mm_04_unreached_people",
+    "cat": "dialogue_apologetics",
+    "path": "mustafa_mahmoud",
+    "topicTag": "shariah_freedom",
+    "scholars": [
+      "mahmoud",
+      "ameri"
+    ],
+    "nextId": "mm_05_why_worship",
+    "icon": "🌍",
+    "title": {
+      "nb": "Hva med mennesker som aldri hørte om Islam eller ble født i et annet miljø?",
+      "en": "What About People Who Never Heard of Islam or Were Born Into Another Faith?",
+      "ar": "ما ذنب من لم يصله الإسلام أو وُلد في بيئة غير مسلمة؟ (عدالة الله مع أهل الفترة)",
+      "so": "Maxaa Lagu Xisaabinayaa Qofka Aan Maqlin Islaamka Ama Deegaan Kale Ku Dhashay?",
+      "tr": "İslam'ı Hiç Duymayan veya Başka Bir Ortamda Doğan İnsanların Durumu Nedir?",
+      "ku": "Rewşa Kesên ku Qet Îslam Nebihîstine an li Hawîrdoreke Din Hatine Dinyayê Çi ye?",
+      "ur": "جن لوگوں تک اسلام کا پیغام نہیں پہنچا یا جو غیر مسلم ماحول میں پیدا ہوئے ان کا کیا قصور ہے؟",
+      "fa": "تکلیف کسانی که پیام اسلام به آنان نرسیده یا در محیطی غیرمسلمان زاده شده‌اند چیست؟",
+      "ps": "د هغو کسانو ګناه څه ده چې د اسلام پیغام ورته نه دی رسېدلی یا په بل چاپیریال کې زېږېدلي؟"
+    },
+    "claim": {
+      "nb": "Hva har et menneske i en fjern jungel eller en person født i et helt annet land og miljø gjort galt hvis vedkommende aldri fikk høre om Islam i sin sanne form?",
+      "en": "What fault is it of someone born in a remote region or a different culture who never heard the true message of Islam?",
+      "ar": "ما ذنب إنسان عاش في أدغال نائية أو وُلد ونشأ في بيئة لم تسمع بالإسلام الصحيح قط؟ هل يُعقل أن يُعاقبه الله على شيء لم يصله؟",
+      "so": "Maxaa dembi ah ee uu galay qof ku noolaa meel fog oo aan weligiis maqlin fariinta saxda ah ee Islaamka?",
+      "tr": "Uzak bir coğrafyada yaşayan veya İslam'ın gerçek mesajını hiç duymamış bir insanın suçu nedir ki cezalandırılsın?",
+      "ku": "Gunehê mirovekî ku li herêmeke dûr jiyaye û qet peyama rast a Îslamê nebihîstiye çi ye?",
+      "ur": "کسی دور دراز علاقے یا غیر مسلم ماحول میں پیدا ہونے والے اس شخص کا کیا قصور ہے جس تک اسلام کی صحیح دعوت پہنچی ہی نہیں؟",
+      "fa": "گناه انسانی که در منطقه‌ای دورافتاده زیسته و هرگز پیام درست اسلام به گوشش نرسیده چیست؟",
+      "ps": "د هغه انسان ګناه څه ده چې په لرې سیمه کې اوسېدلی او د اسلام ریښتینی پیغام ورته هېڅ نه دی رسېدلی؟"
+    },
+    "body": {
+      "nb": "Du kan puste lettet ut: Islam avviser kategorisk tanken om at Gud skulle straffe et eneste menneske for et budskap det aldri fikk høre eller bare fikk servert i forvrengt form. Koranen slår dette fast som en absolutt lov av guddommelig rettferdighet: «Og Vi straffer aldri før Vi har sendt et sendebud» (17:15). Ingen dømmes altså for uvitenhet de ikke selv er skyld i.\n\nHver person vil på dommens dag kun bli stilt til ansvar ut fra det lyset, den kunnskapen og den fornuften vedkommende faktisk fikk. De som aldri nådde frem til det sanne budskapet (kjent i islamsk tradisjon som «Ahl al-Fatrah»), vil bli behandlet med Allahs uendelige rettferdighet og få en egen rettferdig prøve på dommens dag, slik profeten ﷺ har lært oss. Samtidig etterlot ikke Skaperen noe menneskehjerte helt i mørke: i hvert eneste menneske finnes et medfødt moralsk kompass (Fitrah) som kjenner forskjellen på ærlighet og svik, barmhjertighet og grusomhet, og som aner at dette storslåtte universet har en Skaper.\n\nAnsvaret begynner først i det øyeblikket sannheten når et menneske klart og utvetydig – og vedkommende likevel velger å avvise den av stolthet eller stahet. For alle andre gjelder det vakre koranske løftet: «Din Herre gjør ikke urett mot noen som helst.»",
+      "en": "You can set that worry aside completely: Islam explicitly rejects the idea that God would ever punish a single soul for a message it never received—or only encountered in distorted caricature. The Quran announces this as an unbreakable law of divine justice: “We never punish until We have sent a messenger” (17:15). Nobody is ever condemned for an ignorance beyond their control.\n\nEvery human being will be judged solely according to the truth, opportunity, and reason actually placed within their reach. Those who never received the authentic message of Islam (known in Islamic theology as Ahl al-Fatrah) are entrusted to Allah's perfect justice and will undergo a fair test on the Day of Judgment, as taught in authentic Prophetic tradition. Even before scripture arrives, God placed an inner moral compass (Fitrah) within every conscience—an innate sense of honesty, mercy, justice, and awe before a Higher Creator.\n\nAccountability arises only when clear truth reaches a person's heart and mind and they deliberately reject it out of arrogance or stubbornness. Until then, God's promise stands absolute: “Your Lord does not wrong anyone by even the weight of an atom.”",
+      "ar": "اطمئن تماماً؛ فالإسلام يرفض رفضاً قاطعاً أن يُعذّب الله نفساً واحدة على رسالة لم تبلغها، أو بلغتها بصورة مشوّهة تنفّر منها الفطرة. وقد وضع القرآن في ذلك قانوناً عدلياً لا استثناء فيه: ﴿وَمَا كُنَّا مُعَذِّبِينَ حَتَّىٰ نَبْعَثَ رَسُولًا﴾ (الإسراء: 15)، فلا حساب ولا عقاب على جهلٍ لم يقصّر فيه الإنسان.\n\nكل إنسان يوم القيامة يُحاسَب على قدر ما بلغه من البيان والحجة والقدرة على البحث. ومن لم تبلغه دعوة الإسلام الصحيحة — وهم من يُعرفون في التراث الإسلامي بـ«أهل الفترة» — لا يدخلون النار بغير حجة، بل أخبر النبي ﷺ أن لهم امتحاناً عادلاً خاصاً يوم القيامة يتكفّل به العدل الإلهي المطلق. ومع ذلك، لم يترك الله الإنسان في ظلام دامس؛ بل أودع في قلبه بوصلة «الفطرة» التي تهديه إلى الصدق والرحمة والعدل وتدله على أن لهذا الكون خالقاً واحداً عظيماً.\n\nإنما تبدأ المسؤولية الحقيقية حين تصل الحقيقة واضحةً ناصعة إلى عقل الإنسان وقلبه، ثم يُعرض عنها كبراً وعناداً لا جهلاً. أما ما دون ذلك، فقاعدة الله الثابتة تُريح كل ضمير: ﴿وَلَا يَظْلِمُ رَبُّكَ أَحَدًا﴾، وهو أرحم بعباده من الأم بولدها.",
+      "so": "Qalbigaaga deji: Islaamku si cad ayuu u diidaa in Alle qof ciqaabo fariin aan gaarin ama si qaldan u gaartay. Quraanka (17:15) wuxuu leeyahay: «Ma ciqaabno ilaa aan Rasuul dirno». Dadka aan fariinta saxda ahi gaarin (Ahl al-Fatrah) waxaa loo samayn doonaa imtixaan caddaalad ah maalinta Qiyaamaha.\n\nQof kasta waxaa lagu xisaabinayaa inta xaqiiqo iyo fursad ah ee soo gaartay; Rabbigaana cidna ma dulmiyo.",
+      "tr": "İçiniz rahat olsun: İslam, kendisine hiç ulaşmamış veya tamamen çarpıtılarak aktarılmış bir mesaj yüzünden Allah'ın kimseyi cezalandıracağı fikrini kesinlikle reddeder. Kur'an bu evrensel adaleti açıkça ilan eder: «Biz bir peygamber göndermedikçe azap edecek değiliz» (İsra 17:15).\n\nHakiki davet kendisine ulaşmamış kimseler (Fetret ehli) Allah'ın kusursuz adaletine bırakılır ve ahirette adil bir imtihana tabi tutulur. Sorumluluk, ancak hakikat açıkça ulaştığı hâlde kibir ve inatla reddedildiğinde doğar; Rabbin hiç kimseye zerre kadar zulmetmez.",
+      "ku": "Dilê xwe rihet bike: Îslam bi tevahî red dike ku Xwedê kesekî ji ber peyameke ku negihîştiye wî ceza bike. Quran (17:15) bi zelalî dibêje: «Heta em pêxemberekî neşînin em ceza nakin.»\n\nKesên ku peyama rast a Îslamê negihîştiye wan, di roja qiyametê de bi dadweriya tam a Xwedê têne ezmûnkirin. Berpirsiyarî tenê dema ku rastî bi zelalî digihîje mirov û bi quretî tê redkirin dest pê dike.",
+      "ur": "بالکل مطمئن رہیے؛ اسلام اس تصور کو قطعی طور پر رد کرتا ہے کہ اللہ کسی شخص کو ایسے پیغام پر سزا دے گا جو اس تک صحیح صورت میں پہنچا ہی نہیں۔ قرآن کا اٹل اصول ہے: ﴿ہم اس وقت تک عذاب نہیں دیتے جب تک کوئی رسول نہ بھیج دیں﴾ (بنی اسرائیل 17:15)۔\n\nجن لوگوں تک اسلام کی صحیح دعوت نہیں پہنچی (اہلِ فترت)، حدیث کے مطابق قیامت کے دن ان کا عادلانہ امتحان ہوگا۔ مواخذہ صرف اس وقت ہوتا ہے جب حق پوری وضاحت سے پہنچ جائے اور انسان محض تکبر یا ہٹ دھرمی سے انکار کرے؛ آپ کا رب کسی پر ذرہ برابر ظلم نہیں کرتا۔",
+      "fa": "کاملاً آسوده‌خاطر باشید؛ اسلام قاطعانه رد می‌کند که خداوند کسی را به خاطر پیامی که هرگز به او نرسیده یا تحریف‌شده به او رسیده، مجازات کند. قرآن این قانون عدل را صریحاً اعلام می‌کند: ﴿ما هرگز عذاب نمی‌کنیم تا آنکه پیامبری بفرستیم﴾ (اسراء ۱۷:۱۵).\n\nکسانی که دعوت درست اسلام به آنان نرسیده (اهل فترت)، مشمول عدالت مطلق خداوند بوده و در قیامت آزمایشی عادلانه خواهند داشت. مسئولیت تنها زمانی آغاز می‌شود که حقیقت روشن به دل و عقل انسان برسد و از روی لجاجت آن را رد کند؛ پروردگار تو به هیچ کس ستم نمی‌کند.",
+      "ps": "بشپړ ډاډه اوسئ؛ اسلام دا خبره په کلکه ردوي چې الله به څوک د داسې پیغام له امله مجازات کړي چې هغه ته نه وي رسېدلی. قرآن (اسراء ۱۷:۱۵) واضح قانون بیانوي: ﴿موږ تر هغه عذاب نه ورکوو څو پیغمبر ونه لېږو﴾.\n\nهغه کسان چې د اسلام ریښتینی پیغام ورته نه وي رسېدلی (اهل فترت)، د قیامت په ورځ به په بشپړ عدل سره وازمویل شي. مسوولیت یوازې هغه وخت پیلېږي چې حق روښانه شي او انسان یې له کبر او ضد څخه رد کړي."
+    },
+    "quranRefs": "سورة الإسراء (17:15) • سورة الكهف (18:49) • سورة النساء (4:40)",
+    "hadithRefs": "مسند أحمد (16301) وصححه الألباني: حديث امتحان أهل الفترة ومن لم تبلغه الدعوة يوم القيامة",
+    "sources": "د. مصطفى محمود (حوار مع صديقي الملحد — فصل: ما ذنب من لم يصله الإسلام؟) • د. سامي عامري"
+  },
+  {
+    "id": "mm_05_why_worship",
+    "cat": "dialogue_apologetics",
+    "path": "mustafa_mahmoud",
+    "topicTag": "worship_wisdom",
+    "scholars": [
+      "mahmoud",
+      "qunaibi"
+    ],
+    "nextId": "mm_06_heaven_hell",
+    "icon": "🤲",
+    "title": {
+      "nb": "Hvis Gud er helt uavhengig og ikke trenger oss – hvorfor ber Han oss da om å tilbe Ham?",
+      "en": "If God Is Completely Self-Sufficient and Does Not Need Us, Why Does He Ask Us to Worship Him?",
+      "ar": "إذا كان الله غنياً عن العالمين ولا تزيده طاعتنا شيئاً، فلماذا يأمرنا بالعبادة والصلاة؟",
+      "so": "Haddii Alle Naga Kaaftoon Yahay, Maxaa Uu Noogu Amray Cibaadada iyo Salaadda?",
+      "tr": "Allah İbadetlerimize Muhtaç Değilse Neden Bizden İbadet ve Namaz İstiyor?",
+      "ku": "Eger Xwedê Hewcedarî Îbadeta Me Nîne, Çima Ferman Dide ku Em Wî Biparêzin û Nimêj Bikin?",
+      "ur": "اگر اللہ ہماری عبادت سے بے نیاز ہے، تو پھر وہ ہمیں نماز اور عبادت کا حکم کیوں دیتا ہے؟",
+      "fa": "اگر خداوند از عبادت ما بی‌نیاز است، پس چرا به ما فرمان نماز و عبادت می‌دهد؟",
+      "ps": "که الله زموږ له عبادته بې‌نیازه دی، نو ولې موږ ته د لمانځه او عبادت امر کوي؟"
+    },
+    "claim": {
+      "nb": "Hvis Gud virkelig er fullkommen og ikke har noe behov for vår lovprisning eller bønn, virker det ikke merkelig at Han befaler oss å tilbe Ham fem ganger om dagen?",
+      "en": "If God is truly self-sufficient and gains nothing from our prayers or praise, why would He command us to worship Him five times a day?",
+      "ar": "إذا كان الله غنياً تماماً لا تنفعه طاعة الطائعين ولا تضره معصية العاصين، فلماذا يطلب منا أن نعبده ونصلّي له خمس مرات في اليوم؟",
+      "so": "Haddii Alle aanu u baahnayn cibaadadeenna, maxaa keenaya in la ina faro inaan shan jeer maalintii tukanno?",
+      "tr": "Allah gerçekten bizim övgümüze ve ibadetimize muhtaç değilse neden günde beş vakit namaz kılmamızı emrediyor?",
+      "ku": "Eger Xwedê bi rastî hewcedarî nimêj û pesna me nîne, çima ferman dide ku em rojê pênc caran nimêj bikin?",
+      "ur": "اگر اللہ تعالیٰ واقعی ہماری نمازوں اور تعریف سے بے نیاز ہے تو وہ ہمیں دن میں پانچ مرتبہ عبادت کا حکم کیوں دیتا ہے؟",
+      "fa": "اگر خداوند واقعاً هیچ نیازی به ستایش و نماز ما ندارد، چرا دستور داده روزی پنج بار عبادتش کنیم؟",
+      "ps": "که الله زموږ عبادت او ستاینې ته هېڅ اړتیا نه لري، نو ولې یې راته د ورځې پنځه وخته لمانځه امر کړی؟"
+    },
+    "body": {
+      "nb": "Når en lege foreskriver sunn mat, frisk luft og daglig mosjon til en pasient, gjør da legen det fordi legen selv trenger det – eller fordi pasientens liv og helse avhenger av det? Akkurat slik er det med tilbedelse i Islam. Allah har selv gjort det krystallklart at Han ikke har det minste behov for oss: «Mennesker! Det er dere som er trengende overfor Allah, mens Allah er Den Rike, Den Prisverdige» (35:15). Hvis hele menneskeheten var fromme som én mann, ville det ikke øke Guds storhet med et støvkorn – og hvis alle vendte seg bort, ville det ikke minke den.\n\nDet er DU som trenger bønnen og tilbedelsen for å holde sjelen levende, fri og balansert. Tenk på hvordan det moderne livet hele tiden trekker hjertet i hundre retninger – penger, status, bekymringer, menneskers meninger og frykt for fremtiden. Når du legger pannen mot jorden for Skaperen alene, frigjør du deg samtidig fra slaveri under alt annet: du bøyer ikke lenger nakken for menneskelig frykt, penger eller begjær. Bønnen fem ganger daglig er som å koble et utladet batteri tilbake til sin energikilde, fasten trener selvkontroll og empati, og Zakat renser hjertet fra grådighet og løfter de svake.\n\nTilbedelse er derfor ingen skatt du betaler til en trengende konge, men en daglig åndelig næring, et kompass for samvittigheten og den høyeste form for menneskelig frigjøring.",
+      "en": "When a caring physician prescribes clean water, nourishing food, and daily exercise, does the doctor do so because the doctor needs it—or because the patient's own vitality depends on it? Worship in Islam works on that exact principle. God Himself states with unmistakable clarity that He gains nothing from us: “O mankind, you are the ones in need of Allah, while Allah is the Free of need, the Praiseworthy” (35:15). If every soul on earth worshipped perfectly, it would not add an atom to His majesty; if all turned away, it would not diminish Him in the least.\n\nIt is you who needs worship to keep your heart grounded, dignified, and truly free. Look at how modern life pulls the human spirit in a hundred anxious directions—chasing approval, wealth, status, and control. When you bow your forehead before the One Creator alone, you liberate yourself from bowing to every lesser master: you refuse to be enslaved by ego, greed, or fear of people. Five daily prayers act like plugging a draining battery back into its source of light; fasting trains inner discipline and empathy for the hungry; charity purifies the soul from selfishness and heals society.\n\nWorship is therefore never a tribute paid to a needy ruler—it is spiritual oxygen, inner peace, and the highest form of human dignity.",
+      "ar": "حين يصف الطبيب الحريص لمريضه غذاءً صحياً ورياضةً يومية وهواءً نقياً، هل يفعل ذلك لأن الطبيب محتاج إليها، أم لأن حياة المريض وصحته لا تستقيمان إلا بها؟ هكذا تماماً حقيقة العبادة في الإسلام. فقد حسم القرآن هذا المعنى بوضوح قاطع: ﴿يَا أَيُّهَا النَّاسُ أَنتُمُ الْفُقَرَاءُ إِلَى اللَّهِ ۖ وَاللَّهُ هُوَ الْغَنِيُّ الْحَمِيدُ﴾ (فاطر: 15)، وفي الحديث القدسي: «لو أن أولكم وآخركم وإنسكم وجنكم كانوا على أتقى قلب رجل واحد منكم ما زاد ذلك في ملكي شيئاً».\n\nأنت وحدك المستفيد الأول من الصلاة والعبادة؛ لأن الروح — تماماً كالجسد — تجوع وتذبل إن انقطعت عن مصدرها. انظر حولك كيف تُمزّق الحياة المادية المعاصرة نفس الإنسان بين قلق الرزق وشهوة المال والخوف من الناس والانكسار أمام الأهواء؛ فإذا وقفتَ بين يدي الله وسجدتَ له وحده، تحرّرتَ في اللحظة نفسها من العبودية لكل ما سواه، فلم تعد أسيراً لمخلوق ولا ذليلاً لشهوة ولا خائفاً من مستقبل. فالصلوات الخمس أشبه بشحن الروح بالسكينة والنور وسط ضجيج اليوم، والصيام مدرسة لضبط النفس والشعور بالفقراء، والزكاة تطهير للقلب من الشحّ وإحياء للتكافل.\n\nالعبادة إذن ليست ضريبة تُؤدّى لملك محتاج، بل هي غذاء القلب، وبوصلة الأخلاق، وأرفع درجات الحرية والكرامة الإنسانية.",
+      "so": "Marka dhakhtarku bukaan u qoro cunto caafimaad leh iyo jimicsi, dhakhtarku uma baahna ee bukaanka ayaa u baahan! Sidaas oo kale Alle nagama baahna cibaadadeenna (35:15); innaga ayaa u baahan salaadda si qalbigeennu xasillooni, xorriyad iyo nuur u helo.\n\nMarkaad Alle keliya u sujuuddo waxaad ka xoroobaysaa addoonsiga lacagta, cabsidii dadka iyo hawada nafta. Salaaddu waa quudka ruuxda iyo nabadgelyada qalbiga.",
+      "tr": "Bir doktor hastasına sağlıklı beslenme ve günlük egzersiz tavsiye ettiğinde bundan fayda gören doktor değil hastadır. İbadet de tam böyledir: Allah bizim ibadetimize asla muhtaç değildir (Fatır 35:15); ruhunu diri, dengeli ve özgür tutmak için ibadete muhtaç olan biziz.\n\nYalnızca Yaratıcıya secde ettiğinizde paranın, statünün, korkuların ve nefsin köleliğinden özgürleşirsiniz. Günde beş vakit namaz, yorulan ruhu yeniden nur ve huzur kaynağına bağlamaktır.",
+      "ku": "Dema bijîşkek xwarina tendurist û werzîşê ji bo nexweşekî dinivîse, ne bijîşk lê nexweş pêwîstî pê heye! Xwedê jî qet hewcedarî îbadeta me nîne (35:15); em bi xwe hewcedarî nimêjê ne da ku dilê me aram û azad bimîne.\n\nGava tu tenê ji Afirîner re secde dikî, tu ji koletiya pere, tirs û nefsê azad dibî. Nimêj xwarina ruh û aramiya dil e.",
+      "ur": "جب کوئی ہمدرد معالج مریض کو متوازن غذا اور روزانہ ورزش کا مشورہ دیتا ہے تو اس کا فائدہ معالج کو نہیں بلکہ خود مریض کو ہوتا ہے۔ عبادت کا معاملہ بھی یہی ہے؛ اللہ ہماری بندگی سے قطعاً بے نیاز ہے (فاطر 35:15)، دراصل یہ ہماری اپنی روح کی بقا اور سکون کی ضرورت ہے۔\n\nجب آپ صرف ایک خالق کے آگے سجدہ ریز ہوتے ہیں تو دولت، خوف اور نفس کی غلامی سے آزاد ہو جاتے ہیں۔ پانچ وقت کی نماز تھکی ہوئی روح کو دوبارہ سکون اور نور کے سرچشمے سے جوڑنے کا ذریعہ ہے۔",
+      "fa": "وقتی پزشک دلسوزی برای بیمار تغذیه سالم و ورزش روزانه تجویز می‌کند، این کار به سود پزشک نیست بلکه برای سلامت خود بیمار است. عبادت در اسلام دقیقاً چنین است؛ خداوند از عبادت همه جهانیان بی‌نیاز است (فاطر ۳۵:۱۵)، و این روح انسان است که برای آرامش و آزادی به نماز نیاز دارد.\n\nوقتی پیشانی تنها در برابر خالق یکتا بر زمین می‌گذاری، از بندگی پول، ترس از مردم و هوس‌ها آزاد می‌شوی. نماز پنج‌گانه پیوند دوباره جان خسته با سرچشمه نور و آرامش است.",
+      "ps": "کله چې مهربان ډاکټر ناروغ ته سالم خواړه او ورزش وښيي، ګټه یې ډاکټر ته نه بلکې پخپله ناروغ ته وي. عبادت هم همداسې دی؛ الله زموږ له عبادته بشپړ بې‌نیازه دی (فاطر ۳۵:۱۵)، بلکې زموږ خپل روح د آرامۍ او آزادۍ لپاره لمانځه ته اړتیا لري.\n\nکله چې یوازې یوه خالق ته سجده کوې، د پیسو، وېرې او نفس له غلامۍ آزادېږې. لمونځ د روح خواړه او د زړه سکون دی."
+    },
+    "quranRefs": "سورة فاطر (35:15) • سورة الذاريات (51:56–58) • سورة الرعد (13:28)",
+    "hadithRefs": "صحيح مسلم (2577): «يا عبادي إنكم لن تبلغوا ضري فتضروني ولن تبلغوا نفعي فتنفعوني... إنما هي أعمالكم أحصيها لكم ثم أوفيكم إياها»",
+    "sources": "د. مصطفى محمود (حوار مع صديقي الملحد — فصل: لماذا يأمرنا الله بالعبادة وهو غني عنها؟) • د. إياد قنيبي"
+  },
+  {
+    "id": "mm_06_heaven_hell",
+    "cat": "dialogue_apologetics",
+    "path": "mustafa_mahmoud",
+    "topicTag": "afterlife_soul",
+    "scholars": [
+      "mahmoud",
+      "idris"
+    ],
+    "nextId": "mm_07_hajj_black_stone",
+    "icon": "⚖️",
+    "title": {
+      "nb": "Hvorfor finnes paradis, helvete og evig straff for synder begått i et kort liv?",
+      "en": "Why Do Paradise, Hell, and Eternal Consequence Exist for Choices Made in a Short Life?",
+      "ar": "لماذا خلق الله الجنة والنار؟ وكيف يكون العذاب أبدياً على خطايا وقعت في عمر قصير؟",
+      "so": "Maxay Janno iyo Cadaab u Jiraan, Sidee Ciqaab Joogto ah Loogu Mutaystaa Cimri Gaaban?",
+      "tr": "Cennet ve Cehennem Neden Var? Kısa Bir Ömürdeki İnkârın Karşılığı Neden Ebedîdir?",
+      "ku": "Çima Bihuşt û Dojeh Hene û Çawa di Jiyaneke Kurt de Encama Bêdawî Çêdibe?",
+      "ur": "جنت اور جہنم کیوں بنائے گئے؟ اور مختصر زندگی کے کفر پر ابدی سزا کا کیا توجیہہ ہے؟",
+      "fa": "چرا بهشت و جهنم آفریده شده‌اند و چگونه برای عمری کوتاه، مجازات ابدی معنا دارد؟",
+      "ps": "جنت او دوزخ ولې پیدا شوي او د لنډ عمر پر کفر ابدي سزا څنګه توجیه کېږي؟"
+    },
+    "claim": {
+      "nb": "Hvorfor skulle en barmhjertig Gud skape helvete og dømme noen til evig straff for feil de gjorde i løpet av noen få tiår på jorden?",
+      "en": "Why would a merciful God create Hell and assign eternal consequence for choices made during a few decades on earth?",
+      "ar": "كيف يتوافق العدل الإلهي والرحمة مع وجود النار والخلود فيها، مع أن عمر الإنسان محدود ببضع عشرات من السنين؟",
+      "so": "Sidee caddaaladda Alle ula jaanqaadaysaa cadaab joogto ah iyadoo cimriga qofku yahay tobannaan sano keliya?",
+      "tr": "İnsanın ömrü yalnızca birkaç on yıl sürerken cehennemin ve ebedî azabın ilahi adalet ve merhametle nasıl bir ilgisi vardır?",
+      "ku": "Çawa dadwerî û dilovaniya Xwedê bi hebûna dojehê û cezayê bêdawî re li hev dike dema jiyana mirov kurt e?",
+      "ur": "انسان کی عمر تو محض چند عشروں کی ہوتی ہے، پھر جہنم اور اس کے ابدی عذاب کا عدل اور رحمت سے کیا تعلق ہے؟",
+      "fa": "چگونه عدالت و رحمت الهی با وجود جهنم و عذاب جاودانه برای عمری چند ده ساله سازگار است؟",
+      "ps": "د انسان عمر خو یوازې څو لسیزې دی، نو دوزخ او ابدي عذاب له الهي عدل او رحمت سره څنګه سمون خوري؟"
+    },
+    "body": {
+      "nb": "Først må du se hva som ville skje med rettferdigheten dersom det ikke fantes noe hinsidig oppgjør: tyranner som drepte millioner og døde fredelig i sine senger ville gått helt fri, mens ofre som kjempet for sannhet og godhet hele livet aldri ville fått oppreisning. Selve rettferdighetssansen i deg skriker etter at godt og ondt ikke kan ende likt – derfor krever både rettferdighet og barmhjertighet en dag for belønning og oppgjør.\n\nDernest blander mange sammen «lengden på en handling» med «alvorlighetsgraden og selve naturen til hjertet». Selv i menneskelige domstoler varer et drap kanskje bare tre sekunder, likevel idømmes gjerningsmannen livsvarig fengsel – fordi dommen måles etter forbrytelsens dybde, ikke sekundene på klokken! Enda dypere forklarer Koranen (6:28) at evig fortapelse i Islam aldri rammer en vanlig syndig troende som snubler og angrer; den gjelder utelukkende en sjel som etter klar sannhet gjør ondskap, arroganse og avvisning av Skaperen til sin permanente natur – slik at selv om den ble sendt tilbake til jorden i evigheter, ville den valgt det samme igjen.\n\nSamtidig må du vite at Guds barmhjertighet er langt bredere enn hans straff: én god gjerning belønnes ti til sjuhundre ganger, én synd telles bare som én og strykes i samme sekund man angrer oppriktig, og døren til tilgivelse står vidåpen helt til siste åndedrag. Helvete er derfor ikke en felle Gud vil presse mennesker inn i, men det uunngåelige resultatet for den som selv hårdnakket lukker alle dører til lyset.",
+      "en": "Start by asking what would happen to justice if there were no final reckoning: tyrants who slaughtered millions and died comfortably in luxury would escape completely, while honest souls who sacrificed for truth and mercy would never be vindicated. The moral compass inside you cries out that Hitler and an innocent child cannot share the exact same final destiny; true justice and mercy therefore require both Paradise and Accountability.\n\nNext, notice a common confusion between the “duration of an act” and the “depth or permanent nature of a choice.” Even in human courts, a murder takes three seconds yet earns a life sentence—because justice measures the gravity of the crime, not the seconds on a stopwatch. Even deeper, the Quran (6:28) clarifies that eternal Hell never befalls an ordinary flawed believer who slips and repents; it belongs solely to a soul that, after receiving unmistakable truth, hardens itself into permanent hostility toward God and goodness—so deeply that even if sent back to earth for eternity, it would repeat the exact same rebellion.\n\nMeanwhile, Allah's mercy vastly outweighs His punishment: every good deed is multiplied ten to seven hundred times, a single sin is recorded as only one and erased the instant you repent sincerely, and the door of forgiveness stays wide open until your final breath. Hell is never a trap God desires for anyone; it is the self-chosen outcome of refusing every outstretched hand of light.",
+      "ar": "ابدأ بأن تسأل نفسك سؤالاً عادلاً: ماذا يبقى من معنى العدالة لو لم تكن هناك جنة ونار؟ حينها سيموت الطاغية الذي سفك دماء الملايين على فراشه ناعماً ثم يتحول إلى تراب دون حساب، ويموت المظلوم البريء والطبيب الصادق والمصلح المجاهد ثم يتحولون جميعاً إلى العدم نفسه! إن ضميرك الفطري يرفض أن يستوي الظالم والمظلوم في المصير؛ ولذلك كان وجود الجنة والنار مقتضى العدل والرحمة معاً.\n\nأما تساؤلك عن الخلود في النار مقابل عمر قصير، فيقوم على خلطٍ شائع بين «مدة الجريمة» و«طبيعة النفس وعمق الجرم». حتى في محاكم البشر، قد يستغرق القتل ثلاث ثوانٍ فقط، ومع ذلك يُحكم على القاتل بالسجن المؤبد؛ لأن العدل يقيس فداحة الجرم لا عدد ثوانيه! والأعمق من ذلك أن القرآن الكريم (الأنعام: 28) يكشف لك حقيقة النفوس التي تستحق الخلود في النار: إنها ليست نفوس المؤمنين المخطئين الذين يذنبون ويتوبون، بل هي نفوس استمرأت الكبر والإنكار بعد وضوح الحق حتى صار الجحود طبعاً أبدياً فيها، بحيث ﴿وَلَوْ رُدُّوا لَعَادُوا لِمَا نُهُوا عَنْهُ﴾ مهما مُدّ لهم في الأعمار!\n\nفي المقابل، تأمّل كيف تسبق رحمة الله غضبه بأضعاف مضاعفة: فالحسنة بعشر أمثالها إلى سبعمائة ضعف، والسيئة بمثلها فقط وتمحوها لحظة توبة صادقة، وباب المغفرة مفتوح حتى آخر نَفَس. فالنار ليست مصيدةً أعدّها الله لإهلاك الناس، بل هي المآل الذي يختاره بإصرار من يغلق على نفسه كل أبواب النور والرحمة.",
+      "so": "Haddii aanay jirin Janno iyo Cadaab, daalimiinta malaayiinta dishay iyo dadka wanaagsan isku meel bay ku dhammaan lahaayeen, caddaaladduna macno ma yeelan lahayd.\n\nCadaabka joogtada ahina ma qabto qofka mu'minka ah ee khaldama ee toobad keena, wuxuuse ku kooban yahay ruuxda ka dooratay kibirka iyo diidmada xaqqa dabeecad joogto ah (6:28) — sida qof xukun xabsi daa'in ah ku mutaysta dembi ilbiriqsiyo qaatay. Naxariista Alle se way ka ballaaran tahay caradiisa, albaabka toobadduna wuu furan yahay ilaa neefta ugu dambaysa.",
+      "tr": "Ahiret hesabı olmasaydı milyonlarca masuma zulmedip rahat yatağında ölen zalimler ile iyilik için ömrünü adayanlar aynı yoklukta eşitlenirdi; vicdanımız bunu asla adalet saymaz.\n\nKısa ömürdeki inkâra ebedî ceza verilmesi de suçun saniyelerine değil mahiyetine bağlıdır: dünyada bile birkaç saniyelik cinayete müebbet verilir. Kur'an (En'am 6:28), ebedî cehennemin tövbe eden günahkâr müminler için değil, hakikat apaçık ulaştığı hâlde inkârı kalıcı karakter hâline getirenler için olduğunu bildirir; oysa Allah'ın rahmeti gazabını aşar ve tövbe kapısı son nefese kadar açıktır.",
+      "ku": "Eger Bihuşt û Dojeh tunebûna, zalimên ku mîlyonan kes kuştine û kesên qenc di heman tunebûnê de wek hev dibûn û dadwerî bêwate dima.\n\nCezayê bêdawî ne li gorî çirkeyên sûcê ye, belkî li gorî kûrahiya wê û xwezaya ruhê ye (En'am 6:28) — mîna ku di dadgehên dinyayê de jî kuştineke sê çirkeyan cezayê heta hetayê tîne. Lê dilovaniya Xwedê pir firehtir e û deriyê tobeyê heta nefesa dawî vekirî ye.",
+      "ur": "اگر جنت اور جہنم نہ ہوتے تو لاکھوں بے گناہوں کا خون بہانے والے ظالم اور نیکی و سچائی پر قربان ہونے والے مظلوم سب مٹی میں مل کر برابر ہو جاتے، جسے انسانی ضمیر کبھی عدل تسلیم نہیں کر سکتا۔\n\nاور ابدی سزا کا تعلق جرم کے وقت کی لمبائی سے نہیں بلکہ اس کی سنگینی اور نفس کی مستقل خباثت سے ہے؛ دنیا کی عدالتوں میں بھی چند سیکنڈ کے قتل پر عمر قید دی جاتی ہے۔ قرآن (الانعام 6:28) بتاتا ہے کہ ابدی عذاب ان سرکش نفوس کے لیے ہے جو حق واضح ہونے کے باوجود کفر و عناد کو اپنی مستقل فطرت بنا لیں، ورنہ اللہ کی رحمت غضب پر غالب ہے اور توبہ کا دروازہ آخری سانس تک کھلا ہے۔",
+      "fa": "اگر بهشت و جهنمی نبود، ستمگرانی که خون میلیون‌ها بی‌گناه را ریخته و در آسایش مرده‌اند با مظلومان و نیکوکاران در نیستی یکسان می‌شدند، و وجدان انسانی هرگز این را عدالت نمی‌داند.\n\nعذاب ابدی نیز به مدت‌زمان گناه نیست، بلکه به عمق جرم و سرشت پایدار نفس است؛ در دادگاه‌های دنیا نیز قتلی که سه ثانیه طول می‌کشد حکم حبس ابد دارد. قرآن (انعام ۶:۲۸) توضیح می‌دهد که خلود در دوزخ برای کسانی است که پس از روشنی حق، عناد را طبیعت همیشگی خود کرده‌اند؛ وگرنه رحمت الهی بسیار گسترده‌تر است و درِ توبه تا آخرین نفس باز است.",
+      "ps": "که جنت او دوزخ نه وای، نو هغه ظالمان چې د میلیونونو انسانانو وینه یې توی کړې او مظلومان به ټول په خاورو کې برابر شوي وای، او عدل به بې‌مانا و.\n\nابدي سزا د ګناه د وخت له اوږدوالي سره نه، بلکې د جرم له ژوروالي او د نفس له تلپاتې سرکشۍ سره تړاو لري (انعام ۶:۲۸) — لکه د دنیا په محکمو کې هم د څو ثانیو قتل ته عمري بند ورکول کېږي. خو د الله رحمت تر غضب ډېر پراخ دی او د توبې دروازه تر وروستۍ ساه پرانیستې ده."
+    },
+    "quranRefs": "سورة الأنعام (6:28، 6:160) • سورة الأعراف (7:156) • سورة ص (38:28) • سورة الزمر (39:53)",
+    "hadithRefs": "صحيح البخاري (3194): «إن رحمتي غلبت غضبي»",
+    "sources": "د. مصطفى محمود (حوار مع صديقي الملحد — فصل: لماذا العذاب الأبدي؟) • أ.د. جعفر شيخ إدريس"
+  },
+  {
+    "id": "mm_07_hajj_black_stone",
+    "cat": "dialogue_apologetics",
+    "path": "mustafa_mahmoud",
+    "topicTag": "worship_wisdom",
+    "scholars": [
+      "mahmoud",
+      "naik"
+    ],
+    "nextId": "mm_08_religion_opium",
+    "icon": "🕋",
+    "title": {
+      "nb": "Hvorfor går muslimer rundt Kaba og kysser Den svarte steinen under Hajj – er ikke det avgudsdyrkelse?",
+      "en": "Why Do Muslims Circle the Kaaba and Honor the Black Stone During Hajj — Isn't That Idolatry?",
+      "ar": "ما الحكمة من الطواف حول الكعبة وتقبيل الحجر الأسود في الحج؟ وهل في ذلك أي شبهة وثنية؟",
+      "so": "Maxay Xikmadda Dawaafka Kacbada & Dhunkashada Dhagaxa Madow Tahay — Ma Sanam-caabudid Baa?",
+      "tr": "Hacda Kâbe'yi Tavaf Etmek ve Hacerü'l-Esved'i Selamlamak Putperestlik midir?",
+      "ku": "Hîkmeta Tewafa Kebê û Maçkirina Kevirê Reş di Hecê de Çi ye — Gelo Pûtperestî ye?",
+      "ur": "حج میں کعبہ کا طواف اور حجرِ اسود کو بوسہ دینے کی حکمت کیا ہے؟ کیا یہ بت پرستی ہے؟",
+      "fa": "حکمت طواف کعبه و بوسیدن حجرالاسود در حج چیست؟ آیا این کار نوعی بت‌پرستی نیست؟",
+      "ps": "په حج کې د کعبې طواف او د حجر اسود ښکلولو حکمت څه دی؟ آیا دا بت‌پرستي ده؟"
+    },
+    "claim": {
+      "nb": "Islam fordømmer tilbedelse av steiner og statuer, så hvorfor vender dere mot en steinbygning i Mekka, går rundt den og hilser Den svarte steinen?",
+      "en": "Islam strictly forbids worshipping stones or idols, so why do Muslims face a stone cube in Makkah, walk around it, and kiss the Black Stone?",
+      "ar": "إذا كان الإسلام يحارب الوثنية وعبادة الأحجار، فلماذا تتجهون نحو بناء حجري في مكة وتطوفون حوله وتقبّلون الحجر الأسود؟",
+      "so": "Haddii Islaamku la dagaallamo caabudidda dhagaxyada, maxaad ugu jeedsataan Kacbada oo aad u dhunkataan Dhagaxa Madow?",
+      "tr": "İslam taşlara ve putlara tapmayı yasaklıyorsa Müslümanlar neden Mekke'deki bir taş yapıya yönelip etrafında dönüyor ve Hacerü'l-Esved'i öpüyor?",
+      "ku": "Eger Îslam perestina keviran qedexe dike, çima hûn berê xwe didin Kebê, li dora wê digerin û Kevirê Reş maç dikin?",
+      "ur": "اگر اسلام پتھروں کی پوجا کے خلاف ہے تو مسلمان مکہ میں پتھر کی عمارت کی طرف رخ کیوں کرتے ہیں، طواف کیوں کرتے ہیں اور حجرِ اسود کو بوسہ کیوں دیتے ہیں؟",
+      "fa": "اگر اسلام با سنگ‌پرستی مخالف است، چرا به سوی بنای سنگی کعبه نماز می‌خوانید، دور آن می‌چرخید و حجرالاسود را می‌بوسید؟",
+      "ps": "که اسلام د تیږو له عبادت سره مخالف دی، نو مسلمانان ولې کعبې ته مخ اړوي، طواف کوي او حجر اسود ښکلوي؟"
+    },
+    "body": {
+      "nb": "Når en nasjon reiser seg i respekt for sitt flagg eller en soldat kysser et brev fra sin elskede mor, er det da tøyet eller papiret de tilber? Selvsagt ikke – de hedrer symbolet og kjærligheten bak det. Kaba i Mekka er ikke et gudebilde som tilbes, men det samlende åndelige sentrum (Qibla) som forener over to milliarder muslimer over hele verden i én retning og én tilbedelse av den Ene usynlige Skaperen. Faktisk klatret profetens følgesvenn Bilal helt opp på taket av Kaba for å kalle til bønn – ingen avgudsdyrker ville noen gang stått med føttene oppå sin egen gud!\n\nDet samme gjelder Den svarte steinen. Kalif Umar ibn al-Khattab sa det med krystallklar ærlighet foran tusenvis av pilegrimer da han hilste den: «Jeg vet sannelig at du bare er en stein som verken kan skade eller gagne; hadde jeg ikke sett Allahs sendebud ﷺ kysse deg, ville jeg aldri kysset deg.» Steinen markerer ganske enkelt start- og sluttpunktet for hver runde i Tawaf – et historisk bindeledd helt tilbake til profeten Abraham.\n\nOg se på den dype universelle skjønnheten i selve bevegelsen under Hajj: i hele skaperverket roterer elektronene rundt atomkjernen, månen rundt jorden, planetene rundt solen og galaksene rundt sitt sentrum – i nøyaktig samme mot-klokken-retning! Når millioner av mennesker i enkle hvite kleder – konger side om side med arbeidere, uten forskjell på hudfarge eller språk – går rundt Kaba mens de roper «Labbayk Allahumma Labbayk» («Her er jeg, o Allah»), trer mennesket inn i universets egen harmoni av enhet, likhet og fredelig overgivelse til den Ene Gud.",
+      "en": "When a citizen salutes their national flag or a traveler kisses a handwritten letter from a beloved mother, are they worshipping cloth or paper? Of course not—they are honoring the meaning and love it represents. The Kaaba in Makkah is never an object of worship; it is the unifying focal point (Qibla) uniting two billion Muslims across every continent in one direction toward the One unseen Creator. In fact, during the Prophet's own lifetime, Bilal climbed right onto the roof of the Kaaba to call the Adhan—no idol-worshipper in history would ever stand on top of their deity!\n\nThe Black Stone carries the exact same clarity. In front of thousands of pilgrims, Caliph Umar ibn al-Khattab addressed it openly: “I know with certainty that you are only a stone that can neither harm nor benefit; had I not seen the Messenger of Allah ﷺ kiss you, I would never have kissed you.” It simply marks the starting line of each circuit (Tawaf), linking pilgrims back to Prophet Abraham's legacy of pure monotheism.\n\nNow step back and behold the cosmic symbolism of Tawaf itself: throughout the universe, electrons orbit the nucleus, moons orbit planets, planets orbit the sun, and galaxies spin around their centers—in that very counter-clockwise harmony. When millions dressed in identical simple white garments—rich and poor, every race and tongue—circle the Kaaba proclaiming “Here I am, O Allah,” humanity steps directly into the cosmos's grand symphony of unity, equality, and peaceful submission to God alone.",
+      "ar": "حين يُقبّل المسافر رسالةً بخط أمه الحبيبة، أو يقف المواطن احتراماً لعلم بلاده، هل يعبد الورق أو القماش؟ بالطبع لا؛ وإنما يُعظّم المعنى والرمز الذي يشير إليه. وهكذا الكعبة المشرفة: المسلم لا يعبد حجارتها قط، بل هي «القبلة» والرمز الموحِّد الذي يجمع ملياري مسلم في قارات الأرض كلها على اتجاه واحد ليعبدوا «ربّ هذا البيت» الواحد الذي لا تدركه الأبصار. ويكفي دليلاً قاطعاً أن بلالاً رضي الله عنه صعد بقدميه فوق سطح الكعبة ليؤذن للصلاة يوم فتح مكة — ولم يُعرف في تاريخ البشرية وثنيّ يقف بقدميه فوق معبوده!\n\nوالأمر نفسه في تقبيل الحجر الأسود؛ فقد حسم الفاروق عمر بن الخطاب رضي الله عنه هذه الشبهة أمام آلاف الحجاج بكلمة خالدة: «إني لأعلم أنك حجر لا تضر ولا تنفع، ولولا أني رأيت رسول الله ﷺ يقبّلك ما قبّلتك». فهو مجرد نقطة بدء وانتهاء لأشواط الطواف ورمز تاريخي يربط المؤمن بمسيرة التوحيد منذ إبراهيم عليه السلام.\n\nثم تأمّل المعنى الكوني البديع للطواف نفسه: في الكون كله تدور الإلكترونات حول النواة، والقمر حول الأرض، والكواكب حول الشمس، والمجرات حول مراكزها في اتجاهٍ واحد عكس عقارب الساعة! وحين يطوف ملايين البشر بثياب بيضاء بسيطة متساوية — لا فرق فيها بين غني وفقير ولا أبيض وأسود — وهم يهتفون «لبيك اللهم لبيك»، فإن الإنسان ينتظم في هذا الإيقاع الكوني المهيب للوحدة والمساواة والخضوع للخالق الواحد وحده.",
+      "so": "Qofka dhunkada warqad hooyadiis u soo qortay ma caabudo warqadda! Kacbada lagama caabudo ee waa jihada (Qiblada) midaysa laba bilyan oo Muslimiin ah si ay u caabudaan Rabbiga Kacbada. Bilaal (RC) wuxuu dusha sare ee Kacbada ka addimay maalintii furashada Makka — sanam-caabudna ma fuulo ilaahiisa.\n\nCumar bin Khadaab (RC) wuxuu si cad u yiri: «Waan ogahay inaad tahay dhagax aan waxba tarin waxbana dhibin». Dawaafka Xajkuna wuxuu mideeyaa bini'aadanka oo dhan iyagoo xiran dhar cad oo isku mid ah, kuna biiraya wareegga nidaamsan ee koonka Alle.",
+      "tr": "Annesinin mektubunu öpen bir insan kâğıda tapmış olmaz; Kâbe de asla tapınılan bir taş değil, iki milyar Müslümanı tek yönde birleştiren manevi merkezdir (Kıble). Hz. Bilal'in Mekke'nin fethinde Kâbe'nin üzerine çıkıp ezan okuması bunun en açık kanıtıdır.\n\nHz. Ömer de Hacerü'l-Esved'e «Senin zarar ya da fayda vermeyen bir taş olduğunu biliyorum» diyerek tevhidi ilan etmiştir. Tavaf ise atomdan galaksilere kadar evrendeki tüm dönüşlerle uyum içinde, ırk ve statü farkı olmadan insanlığın tek Allah'a yönelişinin muhteşem sembolüdür.",
+      "ku": "Kesê ku nameya dayika xwe maç dike kaxezê naparêze! Kebe jî qet nayê perestin, ew tenê navenda yekgirtinê (Qible) ye ku du mîlyar Misilmanan ber bi yek Afirînerî ve digihîne. Bîlal li ser banê Kebê ezan xwend!\n\nUmer (r.a.) jî bi eşkere got: «Ez dizanim tu tenê kevirek î ku ne zirar û ne jî sûd didî.» Tewaf sembola yekîtî, wekhevî û hevrêziya bi gerîna gerdûnê re ye ji bo Xwedayê Yekta.",
+      "ur": "اپنی ماں کے خط کو چومنے والا کاغذ کی پوجا نہیں کرتا! اسی طرح مسلمان کعبہ کے پتھروں کی نہیں بلکہ «ربِّ کعبہ» کی عبادت کرتے ہیں؛ کعبہ دو ارب مسلمانوں کی وحدت کا مرکز (قبلہ) ہے۔ فتحِ مکہ کے دن حضرت بلالؓ نے کعبہ کی چھت پر چڑھ کر اذان دی — کوئی بت پرست اپنے معبود کی چھت پر کھڑا نہیں ہوتا!\n\nحضرت عمرؓ نے بھی حجرِ اسود سے صاف فرمایا: «میں جانتا ہوں کہ تو محض ایک پتھر ہے جو نہ نفع دے سکتا ہے نہ نقصان»۔ طواف تو ایٹم سے کہکشاؤں تک کائنات کی ہم آہنگی میں رنگ و نسل کے فرق کے بغیر ایک اللہ کی بندگی کا عظیم مظہر ہے۔",
+      "fa": "کسی که نامه مادرش را می‌بوسد، کاغذپرست نیست! کعبه نیز هرگز معبود نیست، بلکه قبله و محور وحدت دو میلیارد مسلمان برای پرستش «پروردگار کعبه» است؛ چنان‌که بلال در فتح مکه بر بام کعبه ایستاد و اذان گفت.\n\nعمر بن خطاب (رض) نیز آشکارا به حجرالاسود فرمود: «می‌دانم سنگی بیش نیستی که نه سود می‌رسانی و نه زیان.» طواف در لباس ساده و یکسان، پیوستن انسان به آهنگ وحدت و برابری کیهان در برابر خدای یکتاست.",
+      "ps": "څوک چې د خپلې مور لیک ښکلوي، د کاغذ عبادت نه کوي! کعبه هم هېڅکله معبود نه ده، بلکې د دوه میلیارده مسلمانانو د وحدت قبله ده ترڅو د «کعبې رب» ولمانځي؛ لکه بلال (رض) چې د کعبې پر بام اذان وکړ.\n\nحضرت عمر (رض) هم حجر اسود ته په ډاګه وویل: «پوهېږم چې یوازې یوه تیږه یې، نه ګټه رسولی شې او نه زیان.» طواف په سپینو جامو کې د برابرۍ او د یوه الله د بندګۍ ستر سمبول دی."
+    },
+    "quranRefs": "سورة قريش (106:3) • سورة البقرة (2:144) • سورة الحج (22:26–29)",
+    "hadithRefs": "صحيح البخاري (1597): قول عمر رضي الله عنه للحجر الأسود: «إني لأعلم أنك حجر لا تضر ولا تنفع، ولولا أني رأيت النبي ﷺ يقبلك ما قبلتك»",
+    "sources": "د. مصطفى محمود (حوار مع صديقي الملحد — فصل: الحج وتقبيل الحجر الأسود) • د. ذاكر نايك"
+  },
+  {
+    "id": "mm_08_religion_opium",
+    "cat": "dialogue_apologetics",
+    "path": "mustafa_mahmoud",
+    "topicTag": "quran_society",
+    "scholars": [
+      "mahmoud",
+      "idris"
+    ],
+    "nextId": "mm_09_modern_inventions",
+    "icon": "🔥",
+    "title": {
+      "nb": "Er religion «opium for folket» for å passivisere de svake – eller den sterkeste kraften for rettferdighet og frigjøring?",
+      "en": "Is Religion 'the Opium of the People' Used to Pacify the Weak — or a Force for Justice and Liberation?",
+      "ar": "هل الدين «أفيون الشعوب» وصناعة بشرية للتخدير، أم أعظم قوة للتحرر والعدل والنهضة؟",
+      "so": "Diintu Ma Tahay «Daroogo Dadka Lagu Seexiyo» Mise Waa Awoodda Xoraynta iyo Caddaaladda?",
+      "tr": "Din Halkları Uyutan Bir «Afyon» mudur, Yoksa Adalet ve Özgürleşmenin En Büyük Gücü müdür?",
+      "ku": "Gelo Ol «Afyona Gelan» e ji bo Xewkirinê, an Hêza Herî Mezin a Dadwerî û Azadiyê ye?",
+      "ur": "کیا مذہب «عوام کے لیے افیون» ہے یا ظلم کے خلاف بیداری، عدل اور آزادی کی سب سے بڑی قوت؟",
+      "fa": "آیا دین «افیون توده‌ها» برای تخدیر است یا بزرگ‌ترین نیروی عدالت، آگاهی و رهایی؟",
+      "ps": "آیا دین «د خلکو افیون» دی که د عدل، ویښتیا او آزادۍ تر ټولو ستره قوه ده؟"
+    },
+    "claim": {
+      "nb": "Det påstås ofte at religion ble oppfunnet av mektige herskere som et bedøvelsesmiddel for å holde de fattige lydige med løfter om himmelen etter døden.",
+      "en": "It is often argued that religion was invented by rulers as a sedative to keep the poor submissive with promises of a reward after death.",
+      "ar": "يتردد كثيراً أن الدين ليس سوى «أفيون للشعوب» اخترعه الأقوياء لتخدير الفقراء وإسكات المظلومين بوعود الجنة في الآخرة.",
+      "so": "Waxaa mararka qaar la yiraahdaa diinta waxaa sameeyay madaxda si dadka saboolka ah loogu seexiyo.",
+      "tr": "Dinin, yoksulları ve ezilenleri öteki dünya vaatleriyle uyuşturup itaat altında tutmak için icat edildiği iddia ediliyor.",
+      "ku": "Tê gotin ku ol ji aliyê desthilatdaran ve hatiye çêkirin da ku hejaran bêdeng bike.",
+      "ur": "اکثر یہ دعویٰ کیا جاتا ہے کہ مذہب کو طاقتور طبقوں نے غریبوں کو آخرت کے وعدوں سے سلائے رکھنے کے لیے ایجاد کیا۔",
+      "fa": "بارها ادعا شده است که دین افیون توده‌هاست و برای ساکت نگه داشتن فقرا با وعده‌های آخرت ساخته شده است.",
+      "ps": "اکثر ادعا کېږي چې دین د بېوزلو د آرامولو او چوپ ساتلو لپاره یو افیون دی."
+    },
+    "body": {
+      "nb": "Påstanden om «opium» kan kanskje beskrive misbruk av korrupte prester som en gang solgte avlatsbrev på vegne av tyranner – men det øyeblikket du leser selve kildene til Islam og profetenes historie, ser du nøyaktig det motsatte! Tenk etter: hvilken «mektig hersker» ville oppfunnet en bok som kaller de fattige og undertrykte til opprør mot tyranni, som gjorde Moses til Faraos fremste motstander, og som lot de fattige og slavene i Mekka – som Bilal og Yasir – bli de aller første som utfordret de rike høvdingene?\n\nSann islamsk tro bedøver aldri samvittigheten; tvert imot vekker den mennesket til fullt ansvar. Koranen pålegger de rike en lovfestet rettighet for de fattige (Zakat), forbyr utbytting og renteslaveri (Riba), og fastslår at den høyeste form for mot er å tale et rettferdig ord overfor en urettferdig makthaver. Det er tvert imot et rent materialistisk livssyn som ofte fungerer som bedøvelse – når mennesket lokkes til å drukne livets mening i endeløst forbruk, rus, statusjag og overfladisk underholdning.\n\nNår du kjenner at du står direkte ansvarlig foran Skaperen av himmel og jord, blir du ikke passiv – du blir modig, rettferdig, arbeidssom og fri fra å knele for noen jordisk makt.",
+      "en": "The “opium” accusation may describe moments in history when corrupt clergy allied with tyrants to sell indulgences, yet the moment you look at the actual texts of Islam and the history of the prophets, you discover the exact opposite! Ask yourself honestly: what wealthy tyrant would ever invent a scripture that confronted Pharaoh through Moses, challenged the rich oligarchs of Makkah through enslaved and poor believers like Bilal and Yasir, and stripped away every claim of racial or aristocratic supremacy?\n\nAuthentic Islamic faith never numbs the human conscience—it awakens it to fearless responsibility. The Quran establishes charity (Zakat) not as optional pity but as a binding legal right of the poor in the wealth of the rich, abolishes predatory interest (Riba), commands standing firmly for justice even against oneself (4:135), and honors speaking truth to an unjust ruler as a noble act of courage. Ironically, it is soulless materialism that so often functions as modern opium—numbing deeper questions with endless consumerism, distraction, and status chasing.\n\nWhen you know you answer directly to the Creator of the universe, you do not become passive; you become principled, industrious, compassionate, and too dignified to bow before any earthly tyranny.",
+      "ar": "ربما يصدق وصف «الأفيون» على عصورٍ تحالف فيها كهنوت فاسد مع مستبدين يبيعون صكوك الغفران باسم الدين؛ لكنك في اللحظة التي تقرأ فيها القرآن وتاريخ الأنبياء ستجد الحقيقة على النقيض تماماً! اسأل نفسك بإنصاف: أي طاغية أو طبقة مترفة يمكن أن تخترع ديناً يقف فيه موسى في وجه فرعون، ويقف فيه الضعفاء والعبيد كبلال وعمار في وجه سادة قريش وأثريائها، ويُعلن في صراحة مدوّية أن الناس سواسية كأسنان المشط لا فضل لغني على فقير ولا لأبيض على أسود إلا بالتقوى والعمل الصالح؟\n\nالدين الحق لا يُخدّر الضمير بل يُوقظه ويشحذ همته؛ فهو الذي فرض الزكاة حقاً معلوماً للفقير في مال الغني لا منّةً ولا تفضّلاً، وحرّم الربا والاحتكار وأكل أموال الناس بالباطل، وأمر بالوقوف للشهادة بالقسط ولو على النفس والوالدين (النساء: 135)، وجعل كلمة حقٍّ عند سلطان جائر من أعظم الجهاد. بل إنك إذا تأملتَ الواقع اليوم، وجدتَ أن المادية الإلحادية هي الأفيون الحقيقي حين تغرق الإنسان في الاستهلاك والملذات والسطحية لتُنسيه أسئلة الوجود والعدل والمصير.\n\nحين تؤمن أنك مسؤول مباشرةً أمام الله وحده، لا تصبح خانعاً ولا مستسلماً للظلم، بل تصبح إنساناً حراً عاملاً شجاعاً يأبى أن يركع لأي جبروت أرضي.",
+      "so": "Eedeynta «daroogada» waxay khusayn kartaa ciddii diinta u adeegsatay dulmi, laakiin Islaamka dhabta ah waa lidkeeda: Quraanku wuxuu la dagaallamay Fircoon iyo dulmiga, wuxuuna xoreeyay dadkii la addoonsanayay sida Bilaal.\n\nIslaamku wuxuu farayaa zakada oo ah xaq faqiirku ku leeyahay maalqabeenka, wuxuuna reebaa ribada iyo dulmiga. Iimaanka dhabta ahi wuxuu qofka ka dhigaa geesi caddaalad u taagan oo aan madax u foorarin dulmi.",
+      "tr": "«Afyon» eleştirisi tarih boyunca din kisvesiyle zalimlerle iş birliği yapan yozlaşmış yapılar için söylenmiş olabilir; ancak İslam'ın özü bunun tam zıddıdır. Hangi zalim yönetici, Firavun'a meydan okuyan, zenginin malında yoksulun hakkını (zekât) zorunlu kılan ve faiz ile sömürüyü yasaklayan bir kitap uydurur?\n\nGerçek iman insanı uyuşturmaz; aksine haksızlığa karşı cesur, çalışkan ve yalnızca Allah'ın huzurunda eğilen onurlu bir şahsiyet inşa eder.",
+      "ku": "Rexneya «afyonê» ji bo wan kesên ku ol ji bo zordestiyê bikar anîne rast e, lê Îslama rastîn tam berevajî wê ye: Quran li dijî Fîrewn û neheqiyê derket, zekat wek mafê hejaran danî û faîz qedexe kir.\n\nÎmana rastîn wijdanê hişyar dike û mirov dike kesekî wêrek û azad ku li ber tu zordestiyê serî natewîne.",
+      "ur": "«افیون» کا الزام ان ادوار پر صادق آ سکتا ہے جہاں بدعنوان مذہبی پیشواؤں نے ظالموں کا ساتھ دیا، مگر اسلام کی اصل تعلیمات اس کے بالکل برعکس ہیں۔ کون سا ظالم حکمران ایسا دین گھڑے گا جو فرعون کے سامنے حق کی آواز بلند کرے، امیر کے مال میں غریب کا لازمی حق (زکوٰۃ) مقرر کرے اور سود و استحصال کو حرام قرار دے؟\n\nسچا ایمان انسان کو سلاتا نہیں بلکہ بیدار کرتا ہے، اسے محنتی، عادل اور ہر زمینی ظلم کے سامنے بے خوف بنا دیتا ہے۔",
+      "fa": "اتهام «افیون» شاید درباره تحریف دین توسط ظالمان در تاریخ صدق کند، اما اسلام اصیل دقیقاً نقطه مقابل آن است: کدام حاکم ستمگر کتابی می‌سازد که موسی را در برابر فرعون قرار دهد، زکات را حق قانونی فقیر در مال ثروتمند بداند و ربا و استثمار را حرام کند؟\n\nایمان راستین انسان را تخدیر نمی‌کند، بلکه وجدان را بیدار ساخته و انسانی شجاع، عدالت‌خواه و آزاده می‌پرورد.",
+      "ps": "د «افیون» تور شاید پر هغو کسانو صدق وکړي چې دین یې د ظلم لپاره وکاراوه، خو ریښتینی اسلام یې بالکل مخالف دی: کوم ظالم واکمن به داسې دین جوړ کړي چې د فرعون پر وړاندې ودرېږي، زکات د بېوزله حق وټاکي او سود حرام کړي؟\n\nریښتینی ایمان انسان نه ویده کوي، بلکې وجدان ویښوي او زړور، عادل او آزاد انسان روزي."
+    },
+    "quranRefs": "سورة النساء (4:135) • سورة الذاريات (51:19) • سورة الحديد (57:25) • سورة التوبة (9:105)",
+    "hadithRefs": "سنن أبي داود (4344): «أفضل الجهاد كلمة عدل عند سلطان جائر»",
+    "sources": "د. مصطفى محمود (حوار مع صديقي الملحد — فصل: هل الدين أفيون الشعوب؟) • أ.د. جعفر شيخ إدريس"
+  },
+  {
+    "id": "mm_09_modern_inventions",
+    "cat": "dialogue_apologetics",
+    "path": "mustafa_mahmoud",
+    "topicTag": "science_evil",
+    "scholars": [
+      "mahmoud",
+      "idris",
+      "qunaibi"
+    ],
+    "nextId": "mm_10_soul_and_consciousness",
+    "icon": "🛰️",
+    "title": {
+      "nb": "Hvis Koranen er for alle tider – hvorfor nevner den ikke fly, datamaskiner eller moderne oppfinnelser ved navn?",
+      "en": "If the Quran Is for All Ages, Why Doesn't It Name Airplanes, Computers, or Modern Inventions Explicitly?",
+      "ar": "إذا كان القرآن كتاباً لكل العصور، فلماذا لم يذكر الطائرات والإنترنت والمخترعات الحديثة بالاسم؟",
+      "so": "Haddii Quraanku Yahay Kitaab Waqti Walba, Maxuu Ugu Xusin Diyaaradaha & Teknolojiyada Casriga?",
+      "tr": "Kur'an Her Çağa Hitap Ediyorsa Uçak, Bilgisayar veya Modern İcatları Neden İsmen Anmıyor?",
+      "ku": "Eger Quran ji bo Hemû Serdeman e, Çima Balafir û Teknolojiya Nûjen bi Nav Neaniye?",
+      "ur": "اگر قرآن ہر زمانے کے لیے ہے تو اس میں ہوائی جہاز، کمپیوٹر یا جدید ایجادات کے نام کیوں نہیں؟",
+      "fa": "اگر قرآن کتاب همه اعصار است، چرا نام هواپیما، کمپیوتر و اختراعات مدرن در آن نیامده است؟",
+      "ps": "که قرآن د هر عصر کتاب دی، نو ولې پکې د الوتکې، کمپیوټر او عصري اختراعاتو نومونه نشته؟"
+    },
+    "claim": {
+      "nb": "Hvis Koranen virkelig kommer fra Den Allvitende som kjenner fremtiden, hvorfor fortalte den oss ikke direkte om elektrisitet, raketter, smarttelefoner og moderne medisiner?",
+      "en": "If the Quran truly comes from the All-Knowing Creator, why didn't it explicitly mention electricity, rockets, or computers?",
+      "ar": "إذا كان القرآن منزَّلاً من عند العليم بكل شيء، فلماذا لم يذكر لنا أسماء المخترعات الحديثة كالطائرات والكهرباء والأقمار الصناعية والإنترنت؟",
+      "so": "Haddii Quraanku ka yimid Alle wax walba og, maxuu si toos ah ugu sheegi waayay korontada, dayax-gacmeedka iyo kombiyuutarka?",
+      "tr": "Kur'an her şeyi bilen Allah'tan geliyorsa neden elektrikten, uçaklardan, internetten veya modern teknolojiden ismen söz etmedi?",
+      "ku": "Eger Quran ji Xwedayê her tiştî zane hatiye, çima rasterast qala elektrîk, balafir û înternetê nekiriye?",
+      "ur": "اگر قرآن علیم و خبیر اللہ کا کلام ہے تو اس نے بجلی، جہاز، انٹرنیٹ اور جدید ٹیکنالوجی کے نام صراحت سے کیوں نہیں بتائے؟",
+      "fa": "اگر قرآن از سوی خداوند دانای مطلق است، چرا نام برق، هواپیما، ماهواره و اینترنت را صریحاً ذکر نکرده است؟",
+      "ps": "که قرآن د عليم الله کلام دی، نو ولې پکې د برېښنا، الوتکې او انټرنېټ نومونه په څرګنده نه دي یاد شوي؟"
+    },
+    "body": {
+      "nb": "Tenk deg et øyeblikk hva som ville skjedd dersom Koranen hadde brukt tekniske begreper fra år 2026: for det første ville de første leserne i det sjuende århundret ikke forstått et ord og kalt teksten meningsløse gåter; og for det andre ville selv dagens teknologi – som smarttelefoner og bensinmotorer – virke foreldet for mennesker som lever om tre hundre år! Tekniske apparater kommer og går hvert tiår, mens Koranen er åpenbart for å tale klart og tidløst til menneskehjertet i absolutt hvert århundre.\n\nEnda viktigere er selve hensikten med åpenbaringen: Koranen er en bok for veiledning, mening, etikk og livsvisdom – ikke en håndbok i elektroteknikk som tar fra mennesket gleden ved å forske, oppdage og bruke sitt eget intellekt. Gud ga deg en genial hjerne og befalte deg «Les!», «Reis på jorden og se!», og ga deg de tidløse universelle nøklene uten å binde dem til ett enkelt århundres teknologi. Derfor formulerer Koranen (16:8) seg med enestående visdom etter å ha nevnt datidens transportmidler (hester og muldyr): «Og Han skaper det dere ennå ikke vet om!»\n\nSe på den setningen: den var helt forståelig for en beduin i ørkenen, helt presis for vår tids fly og romskip, og vil forbli like sann for ethvert transportmiddel menneskeheten oppfinner om tusen år. Det er selve kjennetegnet på et evig ord som taler til alle generasjoner.",
+      "en": "Pause and picture what would happen if the Quran had named 21st-century gadgets directly: first, seventh-century listeners would have found the text completely incomprehensible; second, even today's cutting-edge devices—smartphones, jet engines, fiber optics—will look like museum relics three centuries from now! Technology changes every decade, whereas a timeless revelation must speak with clarity and dignity to every generation from the desert caravan to the space age.\n\nEven more fundamentally, the Quran is a Book of Guidance, purpose, and moral wisdom—not an engineering manual meant to rob human beings of the joy of curiosity, discovery, and scientific effort. God equipped you with a brilliant intellect, commanded you to “Read!” and “Travel through the earth and observe,” and left technical invention as the arena for human creativity. Look at how masterfully the Quran phrases this in Surah An-Nahl (16:8): after mentioning the mounts familiar to its first audience, it immediately opens the horizon of every future century: “And He creates that which you do not yet know.”\n\nThat single open phrase made complete sense fourteen centuries ago, encompasses airplanes, trains, and spacecraft today, and will remain just as true for whatever humanity invents a thousand years from now. That is the unmistakable hallmark of eternal wisdom.",
+      "ar": "تخيّل معي لحظةً ماذا كان سيحدث لو ذكر القرآن الكريم مصطلحات تقنية من القرن الحادي والعشرين كـ«الإنترنت» أو «الليزر» أو «الميكروشيب»! أولاً، لما فهم الجيل الأول ولا عشرون جيلاً بعده شيئاً من تلك الألفاظ ولعدّوها ألغازاً غامضة لا صلة لها بحياتهم؛ وثانياً، إن مخترعات اليوم نفسها ستصبح بعد مائة أو ثلاثمائة عام مجرد قطع متحفية قديمة تتجاوزها تقنيات أحدث، فيفقد النص عالميته وخلوده!\n\nوالأعمق من ذلك أن تفهم وظيفة القرآن الكريم: فالقرآن كتاب هدايةٍ وتزكيةٍ وقيمٍ ومعنى للوجود، لا كتيّب هندسةٍ يُعطل عقل الإنسان ويسلب منه متعة البحث والتجربة والاكتشاف. لقد وهبك الله عقلاً مبدعاً، ثم أطلق طاقته بأول كلمة في الوحي ﴿اقْرَأْ﴾ وبمئات الآيات التي تأمر بالسير في الأرض والنظر والتدبّر، وترك لك شرف الاكتشاف العلمي وسخّر لك قوانين الكون. وانظر إلى الإعجاز البلاغي البديع حين ذكر القرآن وسائل الركوب المعروفة آنذاك (الخيل والبغال والحمير) ثم فتح الأفق لكل العصور القادمة بكلمة واحدة معجزة: ﴿وَيَخْلُقُ مَا لَا تَعْلَمُونَ﴾ (النحل: 8)!\n\nهذه العبارة كانت مفهومة ومشرقة في القرن السابع الميلادي، وتستوعب اليوم الطائرات والقطارات ومركبات الفضاء، وستبقى صادقةً متجددةً لكل ما لم يخطر بعد على بال البشر بعد ألف عام. وهذه بالضبط سمة الخطاب الإلهي الخالد الذي يُخاطب كل العصور بلسان واحد.",
+      "so": "Haddii Quraanku magacaabi lahaa qalabka qarnigan, jiilalkii hore ma fahmeen, qarniyada soo socdana qalabka maanta wuxuu noqon lahaa mid duugoobay! Quraanku waa kitaab hanuun iyo xigmad ah, ma aha buug injineernimo.\n\nAlle wuxuu ina siiyay caqli aan wax ku baarno, wuxuuna ku furay aragti waqti walba ku habboon (16:8): «Wuxuuna abuuraa wax aydaan weli aqoon» — taas oo daboolaysa diyaaradaha maanta iyo wax kasta oo mustaqbalka la ikhtiraaco.",
+      "tr": "Kur'an bugünün teknik cihazlarını ismen ansaydı ilk muhataplar hiçbir şey anlamayacak, üstelik bugünün teknolojisi de birkaç yüzyıl sonra eskiyecekti. Kur'an bir mühendislik kataloğu değil, her çağa hitap eden hidayet kitabıdır; insan aklını keşfe ve araştırmaya teşvik eder.\n\nNahl 16:8'de dönemin bineklerini andıktan hemen sonra «Ve sizin henüz bilmediğiniz nice şeyler yaratır» buyurması, hem bugünün uçaklarını hem gelecek bin yılların tüm keşiflerini kapsayan eşsiz bir hikmettir.",
+      "ku": "Eger Quranê navên alavên îro binivîsanda, nifşên berê fêm nedikirin û teknolojiya îro jî piştî sedsalan kevn dibû. Quran pirtûka rênîşandan û hîkmetê ye ku aqilê mirov ber bi lêkolînê ve vedike.\n\nDi Sûreya Nehl (16:8) de piştî wesayîtên wê demê dibêje: «Û tiştên ku hûn hê nizanin diafirîne» — ev gotin hem balafirên îro û hem jî her îcada pêşerojê vedihewîne.",
+      "ur": "اگر قرآن اکیسویں صدی کے آلات کے نام لیتا تو پہلی صدیوں کے لوگ کچھ نہ سمجھ پاتے، اور آنے والی صدیوں میں آج کی ٹیکنالوجی بھی پرانی ہو جاتی! قرآن انجینئرنگ کی نصابی کتاب نہیں بلکہ ہر زمانے کے لیے کتابِ ہدایت ہے جو انسان کو خود غور و فکر اور تحقیق کا حکم دیتی ہے۔\n\nسورۃ النحل (16:8) میں قدیم سواریوں کے ذکر کے فوراً بعد فرمایا: ﴿اور وہ ایسی چیزیں پیدا کرے گا جنہیں تم ابھی نہیں جانتے﴾ — یہ مختصر جملہ آج کے جہازوں اور آنے والی صدیوں کی تمام ایجادات کو بیک وقت سمیٹ لیتا ہے۔",
+      "fa": "اگر قرآن نام ابزارهای امروزی را می‌آورد، نسل‌های گذشته آن را نمی‌فهمیدند و قرن‌های آینده نیز فناوری امروز کهنه می‌شد! قرآن کتاب هدایت و معناست نه دفترچه فنی، و عقل انسان را به پژوهش و کشف فرا می‌خواند.\n\nدر سوره نحل (۱۶:۸) پس از اشاره به مرکب‌های آن روزگار می‌فرماید: ﴿و چیزهایی می‌آفریند که شما هنوز نمی‌دانید﴾؛ جمله‌ای جاودانه که هواپیماها و فضاپیماهای امروز و همه اختراعات آینده را در بر می‌گیرد.",
+      "ps": "که قرآن د نننیو وسایلو نومونه اخیستي وای، پخوانیو نسلونو به نه پوهېدل او د نن ورځې ټکنالوژي به هم پېړۍ وروسته زړه شي! قرآن د هدایت کتاب دی او د انسان عقل څېړنې ته هڅوي.\n\nپه سوره النحل (۱۶:۸) کې فرمایي: ﴿او داسې شیان به پیدا کړي چې تاسو لا پرې نه پوهېږئ﴾ — دا تلپاتې جمله د نن الوتکې او د راتلونکو پېړیو ټول اختراعات رانغاړي."
+    },
+    "quranRefs": "سورة النحل (16:8) • سورة العلق (96:1–5) • سورة الجاثية (45:13)",
+    "hadithRefs": "صحيح مسلم (2363): «أنتم أعلم بأمر دنياكم» — تشجيع الاجتهاد والبحث العلمي في شؤون الدنيا",
+    "sources": "د. مصطفى محمود (حوار مع صديقي الملحد — فصل: لماذا لم يذكر القرآن المخترعات الحديثة؟) • أ.د. جعفر شيخ إدريس"
+  },
+  {
+    "id": "mm_10_soul_and_consciousness",
+    "cat": "dialogue_apologetics",
+    "path": "mustafa_mahmoud",
+    "topicTag": "afterlife_soul",
+    "scholars": [
+      "mahmoud",
+      "idris",
+      "qunaibi"
+    ],
+    "nextId": "mm_11_quran_repetition",
+    "icon": "🧠",
+    "title": {
+      "nb": "Hva er egentlig sjelen og bevisstheten – og hvorfor klarer ikke blind materie alene å forklare «jeg»-et i deg?",
+      "en": "What Are the Soul and Consciousness — and Why Blind Matter Alone Cannot Explain the 'I' Inside You",
+      "ar": "ما حقيقة الروح والوعي والإرادة؟ ولماذا تعجز المادة الصماء عن تفسير «الأنا» في داخلك؟",
+      "so": "Waa Maxay Ruuxda iyo Miyirku — Maxay Maaddadu u Sharrixi Kari Weyday «Aniga» Gudahaaga Ku Jira?",
+      "tr": "Ruh ve Bilinç Nedir? Kör Madde İçinizdeki «Ben»i ve Özgür İradeyi Neden Açıklayamaz?",
+      "ku": "Ruh û Hişmendî Çi ne — Çima Maddeya Kor Nikare «Ez»a di Hundirê Te de Şîrove Bike?",
+      "ur": "روح، شعور اور ارادے کی حقیقت کیا ہے؟ اور بے جان مادہ آپ کے اندر کی «میں» کی وضاحت کیوں نہیں کر سکتا؟",
+      "fa": "حقیقت روح، آگاهی و اراده چیست و چرا ماده بی‌جان از توضیح «منِ» درون شما ناتوان است؟",
+      "ps": "د روح، شعور او ارادې حقیقت څه دی او بې‌جانه ماده ولې ستاسو د دننه «زه» تشریح نه شي کولی؟"
+    },
+    "claim": {
+      "nb": "Hvorfor trenger vi begrepet «sjel» når vi ser at hjernen bare består av nevroner, kjemiske signaler og materie?",
+      "en": "Why do we need the concept of a 'soul' if the brain is simply made of neurons, atoms, and chemical signals?",
+      "ar": "إذا كان الدماغ مجرد خلايا عصبية وإشارات كهربائية وكيميائية ومادة بحتة، فما الدليل على وجود «الروح» وهل الإنسان أكثر من جسد مادي؟",
+      "so": "Haddii maskaxdu tahay unugyo iyo kiimiko keliya, maxaa caddeynaya jiritaanka «ruuxda»?",
+      "tr": "Beyin yalnızca sinir hücrelerinden ve kimyasal sinyallerden oluşuyorsa «ruh» kavramına neden ihtiyaç duyalım?",
+      "ku": "Eger mêjî tenê ji şaneyên demarî û kîmyayê pêk tê, çi delîla hebûna «ruhê» heye?",
+      "ur": "اگر دماغ محض عصبی خلیوں اور کیمیائی اشاروں کا مجموعہ ہے تو «روح» کے وجود کی کیا دلیل ہے؟",
+      "fa": "اگر مغز تنها از سلول‌های عصبی و سیگنال‌های شیمیایی تشکیل شده، چه دلیلی بر وجود «روح» هست؟",
+      "ps": "که ماغزه یوازې عصبي حجرې او کیمیاوي سګنالونه دي، نو د «روح» د شتون دلیل څه دی؟"
+    },
+    "body": {
+      "nb": "Se nøye på deg selv i speilet og tenk over et fantastisk faktum fra moderne biologi: nesten alle cellene og atomene i kroppen din skiftes ut i løpet av noen få år. Kroppen du har i dag består ikke av de samme fysiske partiklene som kroppen du hadde som åtteåring! Likevel føler du med urokkelig sikkerhet at DU er nøyaktig den samme personen – det samme «jeg»-et som husker barndommen, bærer ansvaret for gårsdagens løfter, elsker, skammer seg, velger og drømmer. Hvis du bare var en midlertidig samling karbon- og vannatomer, hvordan kunne din personlige identitet forbli én og uforandret mens hele det fysiske materialet strømmer ut og inn som vann i en elv?\n\nDet samme ser du når et menneske dør i samme sekund hjertet stopper: alle atomene, hjernen, nervene og organene ligger fortsatt der på bordet med nøyaktig samme vekt og kjemi – likevel er bevisstheten, varmen, blikket og «eieren» av huset plutselig borte! Hjernen er ikke selve pianisten; hjernen er pianoet – det praktfulle instrumentet sjelen og bevisstheten spiller på. Hvis en streng i pianoet ryker, høres musikken skjev ut, men det beviser ikke at pianisten er laget av tre og ståltråd.\n\nSelv moderne nevrovitenskap erkjenner i dag det som kalles «bevissthetens harde problem»: ingen fysisk formel kan forklare hvordan blinde, ubevisste atomer plutselig skal kunne oppleve kjærlighet, rettferdighet, musikk, skjønnhet eller fri moralsk vilje. Derfor peker både vitenskapens grense og menneskets dypeste selverfaring mot den koranske sannheten: at mennesket bærer en guddommelig åndelig gnist (Ruh) som hever oss over blind materie.",
+      "en": "Pause and reflect on an astonishing biological fact about your own body: over the course of several years, the vast majority of the atoms and cells making up your physical body are continuously replaced. Physically speaking, you are not made of the same material particles you had as a ten-year-old child! Yet you know with unshakable certainty that YOU are the exact same continuous person—the same conscious “I” who remembers childhood, honors promises made twenty years ago, feels awe, loves, and chooses. If you were nothing more than shifting carbon and water molecules, how could your unified identity endure unchanged while the entire physical material flows in and out like water in a river?\n\nYou witness the same mystery at the moment of death: one second after a person passes away, the brain, neurons, heart, and every single chemical element remain right there with the exact same weight—yet the awareness, willpower, and “resident” of the house have vanished! Your brain is not the musician; your brain is the finely tuned piano through which your conscious soul plays. When a piano key breaks, the melody falters—not because the musician is made of wood and wire, but because the instrument is damaged.\n\nEven leading neuroscientists today openly call this “the hard problem of consciousness”: blind, unconscious atoms moving according to chemistry cannot explain the felt experience of beauty, moral conscience, love, or free will. Both your innermost self-awareness and the limits of materialism point straight toward the Quranic reality: within you lives a transcendent spiritual reality (Ruh) breathed by God, making you infinitely more than dust.",
+      "ar": "توقّف لحظةً وتأمّل حقيقة علمية مذهلة في جسدك أنت: تُثبت البيولوجيا الحديثة أن معظم خلايا جسدك وذراته تتبدّل وتتحلّل وتُستبدل بغيرها كل بضع سنوات! أي أنك مادياً لا تحمل اليوم الذرات نفسها التي كنتَ تحملها حين كان عمرك عشر سنوات؛ ومع ذلك تتيقّن ببديهة لا تقبل الشك أنك «أنت» الشخص نفسه، «الأنا» الواحدة الثابتة التي تتذكر طفولتها وتتحمل مسؤولية وعودها وتحلم وتحب وتختار! فلو كنتَ مجرد حفنة من ذرات الكربون والماء، فكيف بقيت هويتك واحدةً ثابتة بينما تتبدل مادتك كلها كالماء الجاري في النهر؟\n\nوترى الحقيقة نفسها في لحظة الموت: بعد ثانية واحدة من مفارقة الحياة، يبقى الدماغ كما هو، والأعصاب والقلب وكل العناصر الكيميائية بالوزن نفسه والتركيب نفسه، لكن «الساكن» قد غادر البيت، واختفى الوعي والإرادة والإحساس! ذلك لأن الدماغ ليس هو العازف، بل هو آلة البيانو الدقيقة التي تعزف عليها الروح؛ وإذا انكسر وتر في الآلة اختلّ اللحن، لا لأن العازف مصنوع من الخشب والأسلاك، بل لأن الأداة أصابها عطب.\n\nبل إن كبار علماء الأعصاب اليوم يعترفون بما يسمونه «المعضلة الصعبة للوعي» (The Hard Problem of Consciousness): إذ تعجز كل قوانين الفيزياء والكيمياء عن تفسير كيف تستطيع ذرات صمّاء عمياء لا تشعر أن تلد فيك الإحساس بالجمال والرحمة والعدل والألم الأخلاقي وحرية الإرادة. وهنا يلتقي أعمق وجدانك مع الحقيقة القرآنية: أنك لستَ مجرد طين ومادة، بل فيك نفخة روحية سامية من أمر الله: ﴿قُلِ الرُّوحُ مِنْ أَمْرِ رَبِّي وَمَا أُوتِيتُم مِّنَ الْعِلْمِ إِلَّا قَلِيلًا﴾.",
+      "so": "Jirkaaga unugyadiisu way is beddelaan sannado kasta, laakiin «Adiga» xusuusta carruurnimada leh ee go'aanka qaata weligii waa isku mid! Markuu qofku dhintana maskaxda iyo xubnuhu weli way yaallaan, laakiin qofkii gudaha ku jiray ayaa baxay.\n\nMaskaxdu waa qalabka, ruuxduna waa cidda adeegsata. Maaddo indho la' ma sharrixi karto dareenka jacaylka, damiirka iyo xornimada doorashada; taas ayaana kuu xaqiijinaysa inuu gudahaaga ku jiro ruux ka sarraysa maaddada (17:85).",
+      "tr": "Bedeninizdeki hücrelerin ve atomların büyük kısmı birkaç yılda bir tamamen yenilenir; ancak çocukluğunu hatırlayan, seven ve karar veren «Ben» hiç değişmeden aynı kalır. Ölüm anında da beyin ve tüm kimyasal maddeler aynen durduğu hâlde bilinç ve irade bir anda çekilir.\n\nBeyin müzisyen değil, ruhun çaldığı piyanodur. Bugün sinirbilimin bile «bilincin zor problemi» dediği bu sır, kör atomların sevgi, vicdan ve özgür irade üretemeyeceğini, insanın maddeden üstün ilahi bir ruh taşıdığını gösterir (İsra 17:85).",
+      "ku": "Şaneyên laşê te her çend salan carekê tên guhertin, lê «Ez»a te ya ku zarokatiya xwe tîne bîra xwe û hildibijêre her tim yek e! Di kêliya mirinê de jî mêjî li cihê xwe ye, lê xwediyê malê derketiye.\n\nMêjî enstruman e û ruh jenyar e. Maddeya bêhiş nikare hezkirin, wijdan û vîna azad şîrove bike; ev îsbat dike ku di hundirê te de ruhekî bilind ê ji fermana Xwedê heye (17:85).",
+      "ur": "جدید حیاتیات بتاتی ہے کہ چند برسوں میں آپ کے جسم کے بیشتر خلیے اور ذرات بدل جاتے ہیں، مگر بچپن کی یادیں رکھنے والی اور فیصلے کرنے والی آپ کی «میں» وہی ایک رہتی ہے۔ موت کے لمحے بھی دماغ اور تمام کیمیائی اجزا وہیں موجود ہوتے ہیں، مگر شعور اور ارادہ یکدم رخصت ہو جاتا ہے۔\n\nدماغ محض ساز ہے اور روح سازندہ! بے جان مادہ محبت، ضمیر، حسن اور آزاد ارادے کی توجیہہ نہیں کر سکتا؛ یہی حقیقت قرآن کی صداقت (بنی اسرائیل 17:85) کو عیاں کرتی ہے۔",
+      "fa": "زیست‌شناسی نشان می‌دهد که طی چند سال بخش عمده سلول‌ها و اتم‌های بدن شما جایگزین می‌شوند، اما «منِ» آگاه شما که کودکی را به یاد می‌آورد و تصمیم می‌گیرد، همان یک هویت ثابت است! در لحظه مرگ نیز مغز با همان وزن بر جای می‌ماند، اما آگاهی و اراده ناگهان می‌رود.\n\nمغز نوازنده نیست، بلکه سازی است که روح با آن می‌نوازد. ماده بی‌شعور هرگز توان توضیح وجدان، عشق و اراده آزاد را ندارد و این گواه روشنی بر حقیقت روح الهی در انسان است (اسراء ۱۷:۸۵).",
+      "ps": "عصري بیولوژي ثابتوي چې په څو کلونو کې ستاسو د بدن ډېرې حجرې بدلېږي، خو هغه «زه» چې ماشومتوب یې په یاد دی او پرېکړې کوي هماغه یو ثابت شخصیت پاتې کېږي! د مرګ په شېبه کې هم ماغزه په خپل ځای وي خو شعور او اراده ځي.\n\nماغزه یوازې وسیله ده او روح یې چلوونکی دی. بې‌شعوره ماده د وجدان، مینې او آزادې ارادې وضاحت نه شي کولی؛ دا په انسان کې د الهي روح روښانه نښه ده (اسراء ۱۷:۸۵)."
+    },
+    "quranRefs": "سورة الإسراء (17:85) • سورة ص (38:71–72) • سورة المؤمنون (23:12–14)",
+    "hadithRefs": "صحيح البخاري (3208) وصحيح مسلم (2643): حديث نفخ الروح في الجنين",
+    "sources": "د. مصطفى محمود (حوار مع صديقي الملحد — فصل: الروح والمادة) • أ.د. جعفر شيخ إدريس • د. إياد قنيبي"
+  },
+  {
+    "id": "mm_11_quran_repetition",
+    "cat": "dialogue_apologetics",
+    "path": "mustafa_mahmoud",
+    "topicTag": "quran_society",
+    "scholars": [
+      "mahmoud",
+      "ameri"
+    ],
+    "nextId": "mm_12_art_beauty_islam",
+    "icon": "📖",
+    "title": {
+      "nb": "Hvorfor gjentas historiene om profeter som Moses og Abraham flere steder i Koranen?",
+      "en": "Why Are Stories of Prophets Like Moses and Abraham Repeated Across Different Chapters of the Quran?",
+      "ar": "لماذا تتكرر قصص الأنبياء — كقصة موسى وإبراهيم عليهما السلام — في عدة سور من القرآن الكريم؟",
+      "so": "Maxay Sheekooyinka Nabiyada Sida Muuse iyo Ibraahim Ugu Soo Noqnoqdaan Suurado Kala Duwan?",
+      "tr": "Hz. Musa ve Hz. İbrahim Gibi Peygamber Kıssaları Kur'an'da Neden Farklı Surelerde Tekrarlanır?",
+      "ku": "Çima Çîrokên Pêxemberan (mîna Mûsa û Îbrahîm) di Çend Sûreyên Quranê de Dubare Dibin?",
+      "ur": "قرآنِ کریم کی مختلف سورتوں میں حضرت موسیٰؑ اور ابراہیمؑ جیسے انبیا کے قصے بار بار کیوں آتے ہیں؟",
+      "fa": "چرا داستان پیامبرانی چون موسی و ابراهیم (ع) در سوره‌های مختلف قرآن تکرار شده است؟",
+      "ps": "په قرآن کریم کې د حضرت موسی او ابراهیم (ع) په څېر د پیغمبرانو کیسې ولې په بېلابېلو سورتونو کې راغلي؟"
+    },
+    "claim": {
+      "nb": "Hvis Koranen er et litterært mesterverk, hvorfor gjentar den de samme historiene om Moses, Noah og Abraham i ulike kapitler i stedet for å fortelle hver historie én gang?",
+      "en": "If the Quran is a literary masterpiece, why does it repeat stories of Moses, Noah, and Abraham in multiple chapters instead of telling each story once?",
+      "ar": "لماذا نجد قصة موسى أو نوح أو إبراهيم تتكرر في عدة سور من القرآن بدلاً من أن تُسرد كل قصة مرة واحدة في مكان واحد ككتب التاريخ؟",
+      "so": "Maxaa keenay in sheekada Muuse ama Nuux lagu soo celceliyo suurado kala duwan halkii hal mar la sheegi lahaa?",
+      "tr": "Kur'an edebî bir mucizeyse neden Hz. Musa veya Hz. Nuh'un kıssalarını tek bir yerde anlatmak yerine farklı surelerde tekrar ediyor?",
+      "ku": "Çima çîrokên Mûsa an Nûh di çend sûreyan de dubare dibin li şûna ku carekê li yek cihî werin gotin?",
+      "ur": "اگر قرآن فصاحت و بلاغت کا شاہکار ہے تو حضرت موسیٰؑ یا نوحؑ کے قصے ایک ہی جگہ بیان کرنے کے بجائے مختلف سورتوں میں کیوں دہرائے گئے ہیں؟",
+      "fa": "چرا داستان موسی یا نوح به جای آنکه یک بار در یک جا بیان شود، در سوره‌های مختلف تکرار شده است؟",
+      "ps": "د حضرت موسی یا نوح کیسې ولې په یوه ځای کې د یو ځل بیانولو پر ځای په بېلابېلو سورتونو کې راغلي دي؟"
+    },
+    "body": {
+      "nb": "Hvis du leser nøye, vil du oppdage noe forbløffende: ikke én eneste historie i hele Koranen er noensinne gjentatt på samme måte eller med samme vinkel! Koranen er nemlig ikke en kronologisk historiebok som skal plassere hvert kapittel i en arkivskuff, men en levende bok for veiledning som oppdrar hjertet og fornuften gjennom hvert eneste kapittel.\n\nTenk på en stor diamant: når du snur den i lyset, avslører hver ny vinkel et helt annet fargespill og en ny side ved skjønnheten. Slik fremstiller Koranen historien om Moses (fred være med ham): i ett kapittel (Surah Taha) fokuserer den på hans indre kall, hans menneskelige engstelse og Guds ømme omsorg for ham helt fra barndommen; i Surah Al-Qasas løfter den frem rettferdigheten, kampen mot undertrykkelse og Guds skjulte plan for en mor som frykter for spedbarnet sitt; i Surah Al-Kahf møter du en helt ny side – Moses som ydmyk elev på reise for å søke dypere visdom! Hvert kapittel henter akkurat den scenen, den ordlyden og den rytmen som tjener kapittelets eget hovedtema.\n\nI tillegg skal du huske at hver surah i Koranen er som en selvstendig helhet som leses i bønn og lyttes til over hele verden. Når en troende leser én enkelt surah, gir den et komplett måltid av tro, trøst, advarsel og håp – uten én eneste overflødig gjentakelse.",
+      "en": "Read closely and you will notice something remarkable: not a single story in the entire Quran is ever repeated identically! The Quran is not a chronological history textbook filing biographies into separate folders; it is a living Book of Guidance nurturing the heart and intellect in every single chapter.\n\nThink of a masterfully cut diamond: each time you turn it toward the light, a fresh facet gleams with a completely different angle of brilliance. That is exactly how the Quran presents the life of Prophet Moses (peace be upon him). In Surah Taha, the lens focuses on his personal calling, his human vulnerability, and God's tender care from infancy; in Surah Al-Qasas, the spotlight shifts to political tyranny, a mother's agonizing trust in God, and divine vindication of the oppressed; in Surah Al-Kahf, you encounter a totally different side—Moses as a humble seeker traveling in pursuit of deeper wisdom! Each chapter selects the exact episode, vocabulary, and rhythm that serve its central theme.\n\nMoreover, remember that every chapter (Surah) is a self-contained spiritual symphony recited independently in prayer. Wherever you open the Quran, that single chapter nourishes you with faith, perspective, solace, and courage—with purposeful artistic variation rather than redundant repetition.",
+      "ar": "إذا قرأتَ القرآن بتدبّر ستكتشف حقيقةً مدهشة: لا توجد قصة واحدة في القرآن كله تكررت بالصيغة نفسها أو الزاوية نفسها قط! لأن القرآن ليس كتاب تاريخٍ يرتّب السير في فصول أرشيفية منفصلة، بل هو كتاب هداية وتربية حية يبني النفس والعقل في كل سورة.\n\nتخيّل قطعةَ ألماسٍ نادرة؛ كلما أدرتَها نحو الضوء من زاوية جديدة أشرقت لك بلون وبريق لم تره من قبل. هكذا بالضبط يعرض القرآن قصة موسى عليه السلام: ففي سورة «طه» يركّز المشهد على لحظة المناجاة الدافئة ولطف الله بموسى منذ طفولته ومواساة قلبه أمام الخوف؛ وفي سورة «القصص» ينتقل التركيز إلى الصراع مع الطغيان والتمكين للمستضعفين ولحظة ثقة أم موسى بربها؛ وفي سورة «الشعراء» يبرز الحوار العقلي الجريء مع فرعون؛ بينما تطلّ في سورة «الكهف» على زاوية مختلفة تماماً لموسى وهو طالب علم متواضع يرحل بحثاً عن الحكمة! كل سورة تستدعي المشهد الدقيق والمفردة الدقيقة التي تخدم مقصدها الأساسي وتنسجم مع إيقاعها.\n\nوفوق ذلك، فكل سورة في القرآن وحدةٌ إيمانية متكاملة تُتلى وحدها في الصلاة؛ فحيثما فتحتَ المصحف وجدتَ وجبةً روحية متكاملة من البرهان والعبرة والموعظة، بتنوّع بياني معجز لا تكرارَ فيه ولا حشو.",
+      "so": "Haddii aad si fiican u akhrido, hal sheeko oo Quraanka ku jirta isku qaab looma soo celin! Sida dheemanka oo dhinac walba iftiin cusub ka bixiyo, suurad kasta waxay sheekada Muuse ka soo qaaddaa dhinac gaar ah oo ku habboon ujeeddada suuraddaas (Taha: naxariista Alle; Al-Qasas: dulmiga Fircoon; Al-Kahf: barashada cilmiga).\n\nSuurad kastana waa cashar dhammaystiran oo salaadda lagu akhriyo, iyadoo aan waxba lagu darin oo dheeraad ah.",
+      "tr": "Dikkatle okuduğunuzda Kur'an'da hiçbir kıssanın aynı biçimde tekrarlanmadığını görürsünüz. Kur'an kronolojik bir tarih kitabı değil, her surede kalbi ve aklı eğiten canlı bir hidayet kitabıdır. Bir elmasın farklı açılardan ışığı yansıtması gibi, Hz. Musa kıssası Tâhâ suresinde ilahi şefkati, Kasas suresinde zulme karşı adaleti, Kehf suresinde ise ilim arayışındaki tevazuyu öne çıkarır.\n\nHer sure namazda tek başına okunan bütüncül bir manevi şölen olduğundan, her kıssa surenin ana temasına uygun eşsiz bir üslupla sunulur.",
+      "ku": "Gava tu bi baldarî bixwînî, tu yê bibînî ku tu çîrokek di Quranê de bi heman şêweyî nehatiye dubarekirin! Wek almasekê ku ji her alî ve ronahiyeke nû dide, her sûre aliyekî taybet ê çîroka Mûsa derdixe pêş (Taha: dilovaniya Xwedê; Qeses: têkoşîna li dijî zilmê; Kehf: lêgerîna zanînê).\n\nHer sûre bi serê xwe yekîtiyeke tam e ku di nimêjê de tê xwendin.",
+      "ur": "غور سے مطالعہ کریں تو حیران کن حقیقت کھلتی ہے کہ قرآن میں کوئی ایک قصہ بھی بعینہ ایک ہی انداز میں نہیں دہرایا گیا! قرآن تاریخ کی کتاب نہیں بلکہ کتابِ ہدایت ہے؛ جیسے ہیرے کو ہر زاویے سے دیکھنے پر نیا رنگ جھلکتا ہے، ویسے ہی سورۃ طہٰ میں موسیٰؑ کے ساتھ اللہ کی شفقت، القصص میں ظلم کے خلاف فتح اور الکہف میں حصولِ علم کی تواضع نمایاں کی گئی ہے۔\n\nنیز ہر سورت نماز میں پڑھی جانے والی ایک مکمل دعوتی اکائی ہے، اس لیے ہر مقام پر وہی پہلو اور الفاظ آتے ہیں جو اس سورت کے موضوع سے ہم آہنگ ہوں۔",
+      "fa": "اگر با دقت بخوانید، درمی‌یابید که هیچ داستانی در قرآن عیناً به یک شکل تکرار نشده است! قرآن کتاب تاریخ نیست بلکه کتاب هدایت است؛ همچون الماسی که از هر زاویه درخششی تازه دارد، در سوره طه لطف الهی به موسی، در قصص ایستادگی برابر ستم فرعون و در کهف تواضع در طلب علم برجسته می‌شود.\n\nهر سوره واحدی کامل است که به‌تنهایی در نماز خوانده می‌شود و هر بار زاویه‌ای تازه و هماهنگ با پیام همان سوره را آشکار می‌سازد.",
+      "ps": "که په غور ولولئ نو وبه وینئ چې په قرآن کې هېڅ کیسه په یو شان بڼه نه ده تکرار شوې! قرآن د هدایت کتاب دی؛ د الماس په شان له هرې زاویې نوې رڼا ښيي: په سوره طه کې د الله مهرباني، په قصص کې د ظلم پر وړاندې بریا او په کهف کې د علم لټون روښانه شوی دی.\n\nهر سورت په لمانځه کې یو بشپړ پیغام دی او هر ځل هماغه برخه راوړي چې د سورت له موخې سره سمون لري."
+    },
+    "quranRefs": "سورة الزمر (39:23) • سورة يوسف (12:111) • سورة هود (11:120)",
+    "hadithRefs": "سنن الترمذي (2906): وصف القرآن بأنه «لا يخلق على كثرة الرد ولا تنقضي عجائبه»",
+    "sources": "د. مصطفى محمود (حوار مع صديقي الملحد — فصل: لماذا تتكرر القصص في القرآن؟) • د. سامي عامري"
+  },
+  {
+    "id": "mm_12_art_beauty_islam",
+    "cat": "dialogue_apologetics",
+    "path": "mustafa_mahmoud",
+    "topicTag": "quran_society",
+    "scholars": [
+      "mahmoud",
+      "qunaibi"
+    ],
+    "nextId": "mm_13_polygamy_balance",
+    "icon": "🎨",
+    "title": {
+      "nb": "Er Islam fiendtlig mot kunst, skjønnhet, humor og livsglede?",
+      "en": "Is Islam Against Art, Beauty, Creativity, and Joy in Life?",
+      "ar": "هل يتعارض الإسلام مع الفنون والجمال وحرية الإبداع والبهجة في الحياة؟",
+      "so": "Islaamku Ma Ka Soo Horjeedaa Fanka, Quruxda iyo Farxadda Nolosha?",
+      "tr": "İslam Sanata, Güzelliğe, Estetiğe ve Yaşama Sevincine Karşı mıdır?",
+      "ku": "Gelo Îslam li Dijî Huner, Bedewî û Kêfxweşiya Jiyanê ye?",
+      "ur": "کیا اسلام فنونِ لطیفہ، جمال، تخلیقی صلاحیت اور زندگی کی خوشیوں کے خلاف ہے؟",
+      "fa": "آیا اسلام با هنر، زیبایی، خلاقیت و شادابی زندگی مخالف است؟",
+      "ps": "آیا اسلام له هنر، ښکلا، نوښت او د ژوند له خوښیو سره مخالف دی؟"
+    },
+    "claim": {
+      "nb": "Mange tror at religiøsitet i Islam betyr et trist, fargeløst liv som forbyr skjønnhet, kunst, poesi og livsglede.",
+      "en": "Many assume Islamic devotion means a grim, joyless life that rejects beauty, art, creativity, and celebration.",
+      "ar": "يتصوّر البعض أن التدين في الإسلام يعني العبوس وحرمان النفس من تذوّق الجمال والفنون والإبداع وبهجة الحياة.",
+      "so": "Qaar baa u haysta in diinta Islaamku tahay nolol murugo leh oo diidda quruxda, gabayga iyo farxadda.",
+      "tr": "Bazıları İslam'da dindarlığın sanatı, estetiği, edebiyatı ve yaşama sevincini dışlayan katı bir hayat olduğunu sanır.",
+      "ku": "Hin kes difikirin ku oldarî di Îslamê de tê wateya jiyaneke bê reng û dûrî bedewî û hunerê.",
+      "ur": "بعض لوگ سمجھتے ہیں کہ اسلام میں دین داری کا مطلب خشک مزاجی اور حسن و فن اور زندگی کی خوشیوں سے محرومی ہے۔",
+      "fa": "برخی گمان می‌کنند دینداری در اسلام به معنای زندگی بی‌روح و دوری از هنر، زیبایی و نشاط است.",
+      "ps": "ځینې فکر کوي چې په اسلام کې دینداري د ښکلا، هنر او د ژوند له خوښیو څخه بې‌برخې کېدل دي."
+    },
+    "body": {
+      "nb": "Bare se på selve ordene til profeten Muhammed ﷺ for å la denne misforståelsen smelte bort: «Sannelig, Allah er Vakker og elsker skjønnhet!» (Sahih Muslim). Og se på den islamske sivilisasjonens kulturarv fra Alhambra i Granada til Córdoba, Samarkand og Istanbul – en sivilisasjon som elsket skjønnhet så dypt at den forvandlet arkitektur, hagekunst, kalligrafi, geometri, poesi, medisin og litteratur til udødelige mesterverk som verden fortsatt beundrer i dag.\n\nKoranen selv oppfordrer deg til å glede deg over det vakre og gode: «Si: Hvem har forbudt Allahs pryd som Han har frembrakt for Sine tjenere, og de gode ting til livsopphold?» (7:32). Profeten ﷺ smilte oftere enn noen annen, spøkte hjertelig med familie og venner, lyttet til vakker poesi, tillot sang og rammetromme (Duff) i brylluper og på Eid, og løp om kapp med sin hustru Aisha for gøy!\n\nDet eneste Islam setter en vennlig og fornuftig grense mot, er ikke skjønnhet eller kunst, men forfall som bryter ned menneskeverdet – som rus, utnyttelse, vulgaritet og fornedrelse. Ekte kunst i Islam er det som løfter sjelen, vekker omtanke, feirer Guds vakre skaperverk og gjør mennesket edlere – ikke fattigere i ånden.",
+      "en": "One single sentence from Prophet Muhammad ﷺ dissolves that stereotype completely: “Indeed, Allah is Beautiful and loves beauty” (Sahih Muslim). Look too at the historical flowering of Islamic civilization—from the courtyards of Alhambra in Granada and Córdoba to Samarkand and Istanbul—a culture so deeply in love with harmony and beauty that it gave humanity timeless architecture, calligraphy, sacred geometry, luminous gardens, and soaring poetry.\n\nThe Quran itself challenges gloominess directly: “Say, ‘Who has forbidden the adornment of Allah which He has produced for His servants and the good things of provision?’” (7:32). Prophet Muhammad ﷺ was described by his companions as having the warmest smile of anyone they ever met; he shared gentle humor with his family, appreciated uplifting poetry, encouraged festive singing and drumming at weddings and Eid celebrations, and even raced his wife Aisha playfully!\n\nWhat Islam wisely filters out is never beauty or creativity, but degradation—art or entertainment that exploits human dignity, promotes vulgarity, or numbs the mind. True art in Islam elevates the soul, celebrates the wonder of creation, and leaves the human heart richer, kinder, and more alive.",
+      "ar": "تكفي جملة نبوية واحدة لتُبدّد هذا التصور الخاطئ من جذوره: «إن الله جميل يحب الجمال» (صحيح مسلم)! وانظر بعينك إلى شواهد الحضارة الإسلامية نفسها — من قصر الحمراء في غرناطة ومسجد قرطبة إلى سمرقند وإسطنبول — كيف أنجبت أمةً عاشقةً للجمال والتناسق، أبدعت في العمارة والخط العربي والزخرفة الهندسية والحدائق والشعر والأدب ما لا يزال العالم يقف أمامه مبهوراً حتى اليوم.\n\nبل إن القرآن الكريم يستنكر صراحةً تحريم الزينة والطيبات: ﴿قُلْ مَنْ حَرَّمَ زِينَةَ اللَّهِ الَّتِي أَخْرَجَ لِعِبَادِهِ وَالطَّيِّبَاتِ مِنَ الرِّزْقِ﴾ (الأعراف: 32). وكان النبي ﷺ أكثر الناس تبسّماً وأطيبهم معشراً، يمازح أهله وأصحابه ولا يقول إلا حقاً، ويستمع للشعر الرفيع، ويأذن بالدفّ والغناء المباح في الأعياد والأعراس، ويسابق زوجته عائشة رضي الله عنها في جوٍّ أسري مبهج.\n\nفالإسلام لا يخاصم الفن ولا الجمال ولا البهجة قط، وإنما يصون الإنسان من الإسفاف والابتذال وكل ما يُهين الكرامة الإنسانية أو يُفسد القيم. فالفن الراقي في ميزان الإسلام هو الذي يرتقي بالذوق والروح، ويُذكّر ببديع صنع الخالق، ويملأ الحياة سكينةً وأملاً ونُبلاً.",
+      "so": "Hal xadiis oo Nabi Muxammad ﷺ ah ayaa tirtiraya fikraddaas: «Alle waa Qurux badan yahay wuxuuna jecel yahay quruxda» (Muslim). Quraankuna (7:32) wuxuu diidaa in la xaaraantinimeeyo quruxda iyo nimcooyinka wanaagsan.\n\nIlbaxnimada Islaamku waxay soo saartay farshaxanka, dhismaha iyo gabayada ugu quruxda badan adduunka; Islaamkuna ma diido farxadda iyo fanka suubban ee wuxuu diidaa wax kasta oo hoos u dhiga sharafta aadanaha.",
+      "tr": "Peygamberimizin ﷺ «Allah güzeldir, güzelliği sever» (Müslim) sözü bu yanılgıyı kökten siler. Kur'an da Allah'ın yarattığı güzellik ve nimetlerin haram kılınmasını açıkça reddeder (A'raf 7:32).\n\nElhamra'dan İstanbul'a uzanan mimari, hat sanatı ve edebiyat mirası İslam'ın estetiğe verdiği değeri gösterir; İslam sanata ve sevince değil, insan onurunu zedeleyen bayağılığa ve yozlaşmaya karşıdır.",
+      "ku": "Gotina Pêxember ﷺ «Xwedê bedew e û ji bedewiyê hez dike» (Muslîm) vê şaşfêmkirinê radike. Quran (7:32) qedexekirina bedewî û tiştên pak red dike.\n\nŞaristaniya Îslamî mîmarî, xweşnivîsî û helbestên herî xweş afirandine; Îslam ne li dijî huner û kêfxweşiyê ye, tenê li dijî tiştên ku rûmeta mirov kêm dikin e.",
+      "ur": "نبی کریم ﷺ کا ایک فرمان اس غلط فہمی کو جڑ سے مٹا دیتا ہے: «بے شک اللہ جمیل ہے اور جمال کو پسند فرماتا ہے» (صحیح مسلم)۔ قرآن (الاعراف 7:32) بھی اللہ کی پیدا کردہ زینت اور پاکیزہ نعمتوں کو حرام قرار دینے کی تردید کرتا ہے۔\n\nالحمرا سے سمرقند اور استنبول تک اسلامی فنِ تعمیر، خطاطی اور ادب جمال کے ذوق کا زندہ ثبوت ہیں۔ اسلام فن اور خوشی کا مخالف نہیں بلکہ صرف اس فحاشی و ابتذال کا مخالف ہے جو انسانی وقار کو مجروح کرے۔",
+      "fa": "یک کلام پیامبر ﷺ این تصور نادرست را کاملاً برطرف می‌کند: «همانا خداوند زیباست و زیبایی را دوست دارد» (صحیح مسلم). قرآن نیز در سوره اعراف (۷:۳۲) حرام دانستن زینت‌ها و پاکیزگی‌های الهی را نکوهش می‌کند.\n\nمیراث شکوهمند معماری، خوشنویسی و ادبیات اسلامی گواه عشق به زیبایی است؛ اسلام با هنر و شادابی مخالف نیست، بلکه تنها با ابتذالی مخالفت می‌کند که کرامت انسان را خدشه‌دار سازد.",
+      "ps": "د پیغمبر ﷺ دا حدیث دا غلط فهمي بشپړه له منځه وړي: «بېشکه الله ښکلی دی او ښکلا خوښوي» (مسلم). قرآن (اعراف ۷:۳۲) هم د الله د ښکلاوو حرامول ردوي.\n\nاسلامي تمدن د نړۍ تر ټولو ښکلې ودانۍ، خطاطي او ادب پنځولي؛ اسلام له هنر او خوښۍ سره مخالف نه دی، بلکې یوازې له هغه ابتذال سره مخالف دی چې د انسان عزت زیانمن کړي."
+    },
+    "quranRefs": "سورة الأعراف (7:32) • سورة ق (50:6) • سورة النحل (16:6)",
+    "hadithRefs": "صحيح مسلم (91): «إن الله جميل يحب الجمال» • صحيح البخاري (949): إقرار الدف والفرح المباح يوم العيد",
+    "sources": "د. مصطفى محمود (حوار مع صديقي الملحد — فصل: الإسلام والفن والجمال) • د. إياد قنيبي"
+  },
+  {
+    "id": "mm_13_polygamy_balance",
+    "cat": "dialogue_apologetics",
+    "path": "mustafa_mahmoud",
+    "topicTag": "women_family",
+    "scholars": [
+      "mahmoud",
+      "naik",
+      "qunaibi"
+    ],
+    "nextId": "mm_14_delay_punishment",
+    "icon": "🏡",
+    "title": {
+      "nb": "Hvorfor tillot Islam begrenset polygyni som et strengt betinget unntak – og hvordan beskytter regelen egentlig kvinner?",
+      "en": "Why Did Islam Permit Limited Polygyny as a Strictly Regulated Exception — and How Does It Protect Women?",
+      "ar": "ما الحكمة الواقعية من إباحة التعدد بشروط العدل الصارمة؟ ولماذا شُرع كعلاج اجتماعي لا كإلزام؟",
+      "so": "Xikmadda Guurka Xaddidan & Shuruudaha Caddaaladda — Sidee Ugu Yahay Xal Bulsho ee Aan U Ahayn Qasab?",
+      "tr": "İslam'da Çok Eşliliğe Sıkı Adalet Şartıyla Neden İstisnai İzin Verilmiştir?",
+      "ku": "Hîkmeta Civakî ya Pirzewaciyê bi Şertên Dadweriya Dijwar Çi ye?",
+      "ur": "اسلام میں کڑے عدل کی شرط کے ساتھ تعددِ ازدواج کی رخصت کی سماجی حکمت کیا ہے؟",
+      "fa": "حکمت اجتماعی رخصت مشروط به عدالت در تعدد زوجات چیست و چرا هرگز اجباری نیست؟",
+      "ps": "په اسلام کې د سخت عدل په شرط د څو ودونو د رخصت ټولنیز حکمت څه دی؟"
+    },
+    "claim": {
+      "nb": "Mange i Vesten ser på tillatelsen til inntil fire hustruer som urettferdig mot kvinner. Hvorfor forbød ikke Islam dette helt?",
+      "en": "Many in the West view the permission of up to four wives as unfair to women. Why didn't Islam prohibit it outright?",
+      "ar": "ينظر كثيرون إلى إباحة التعدد في الإسلام بوصفه ظلماً للمرأة؛ فلماذا لم يُحرّمه الإسلام تحريماً مطلقاً؟",
+      "so": "Dad badan ayaa u arka guurka in ka badan hal xaas dulmi; maxaa Islaamku uusan si buuxda u mamnuucin?",
+      "tr": "Batı'da pek çok kişi birden fazla evlilik iznini kadına haksızlık olarak görüyor; İslam bunu neden tamamen yasaklamadı?",
+      "ku": "Gelek kes li Rojava pirzewaciyê wek neheqî li jinan dibînin; çima Îslamê ew bi tevahî qedexe nekir?",
+      "ur": "مغرب میں بہت سے لوگ تعددِ ازدواج کی اجازت کو عورت کے ساتھ ناانصافی سمجھتے ہیں؛ اسلام نے اسے مکمل حرام کیوں نہیں کیا؟",
+      "fa": "بسیاری در غرب اجازه تعدد زوجات را ناعادلانه می‌دانند؛ چرا اسلام آن را به‌کلی ممنوع نکرد؟",
+      "ps": "په لوېدیځ کې ډېری خلک د څو ودونو اجازه بې‌عدالتي بولي؛ اسلام دا ولې په بشپړه توګه منع نه کړ؟"
+    },
+    "body": {
+      "nb": "Først bør du kjenne en historisk kjensgjerning som sjelden nevnes: Islam oppfant IKKE flerkoneri! Før Islam – og i tidligere skrifter der konger og profeter som Salomo og David hadde titalls hustruer – var antall hustruer helt ubegrenset og uten rettslige plikter. Det Islam gjorde i Surah An-Nisa (4:3) var nettopp å BEGRENSE og regulere praksisen strengt til maks fire, gjøre monogami til hovedregelen («men hvis dere frykter ikke å kunne være rettferdige, da BARE ÉN»), og kreve full økonomisk, juridisk og menneskelig rettferdighet – samt kvinnens fulle rett til å sette en betingelse i ekteskapskontrakten mot et andre ekteskap.\n\nTenk også realistisk og ærlig over samfunnet i krigstid eller kriser – slik Europa selv opplevde etter andre verdenskrig da millioner av unge menn falt, og kvinner var i stort flertall. Hvilke praktiske løsninger har et samfunn for enker, skilte eller kvinner som ønsker et lovlig familieliv, eller når en hustru lider av kronisk sykdom uten at ektemannen vil svikte og skille seg fra henne? Enten etterlates millioner av kvinner alene uten forsørgelse, eller så glir samfunnet ut i skjulte, ansvarsløse utenomekteskapelige forhold der kvinnen mangler både rettigheter, trygghet og anerkjennelse.\n\nIslams løsning er modig og realistisk: monogami er normalen for over 98 % av muslimske hjem, mens et offentlig, juridisk forpliktende ekteskap med fulle rettigheter, arv og ansvar står åpent som en strengt regulert nødventil – der både kvinnen og barna er fullt beskyttet.",
+      "en": "First, notice a historical fact rarely mentioned in public debate: Islam did NOT invent polygyny! Before Islam—and across ancient civilizations and biblical narratives where figures had dozens of wives—men married without limit and without binding rights. What the Quran did in Surah An-Nisa (4:3) was actually RESTRICT and strictly regulate it: capping it at four, establishing monogamy as the explicit default (“but if you fear you will not be just, then ONLY ONE”), demanding strict fairness in housing, maintenance, and dignity, and granting every woman the legal right to stipulate monogamy in her marriage contract.\n\nNow look honestly at real human history and society—such as Europe immediately after World War II, when millions of young men perished and women vastly outnumbered men, or families where a wife faces chronic illness and neither spouse wants divorce. In such realities, a society has only two honest paths: either leave millions of widows and single women without lawful family protection—often fueling secret, irresponsible extramarital affairs where the woman has zero legal rights—or keep a transparent, legally accountable, strictly regulated option open.\n\nIn practice, monogamy remains the lived norm in over 98% of Muslim households worldwide, while Islam refuses to pretend real social crises do not exist—choosing open dignity, legal rights, and protected children over hypocrisy and hidden relationships.",
+      "ar": "أول حقيقة تاريخية ينبغي أن تستحضرها بإنصاف هي أن الإسلام لم يخترع التعدد! فقد كان التعدد قبل الإسلام — وفي الأمم القديمة بل وفي نصوص العهد القديم نفسه — مفتوحاً بلا سقف وبلا حقوق للمرأة؛ فجاء القرآن الكريم في سورة النساء (4:3) ليُقيّد الفوضى ويضع سقفاً صارماً (أربعاً على الأكثر)، ويقرّر الأصل والقاعدة في قوله تعالى: ﴿فَإِنْ خِفْتُمْ أَلَّا تَعْدِلُوا فَوَاحِدَةً﴾، ويُعطي المرأة حق اشتراط عدم التعدد في عقد زواجها، مع التحذير النبوي الشديد لمن يميل عن العدل.\n\nوالآن انظر بواقعية وصدق إلى المجتمعات البشرية في أوقات الحروب والأزمات — كما حدث في أوروبا نفسها بعد الحرب العالمية الثانية حين فُقد ملايين الشباب وفاض عدد النساء والأرامل — أو حين تُصاب الزوجة بمرض مزمن لا يريد الزوج بسببه تطليقها والتخلي عنها! أمام هذا الواقع الإنساني لا يوجد إلا خياران: إما ترك ملايين النساء بلا أسرة ولا رعاية فيدفع ذلك المجتمعات إلى علاقات سرية غير مسؤولة بلا حقوق ولا كرامة ولا نسب للأبناء، وإما إبقاء بابٍ شرعي علني منضبط بقانون العدل والنفقة والكرامة.\n\nوهكذا تجد في الواقع أن الزواج بواحدة هو القاعدة الغالبة في أكثر من 98% من بيوت المسلمين، بينما يبقى التعدد رخصةً استثنائية محاطة بالضوابط لحل مشكلات واقعية بشرفٍ ووضوح وحفظٍ لحقوق المرأة والطفل بعيداً عن النفاق الاجتماعي.",
+      "so": "Islaamku ma keenin guurka badan; kahor Islaamka xad ma lahayn! Quraanka (4:3) wuxuu ku xaddiday afar, wuxuuna saldhig ka dhigay hal xaas («haddii aad ka baqdaan inaadan caddaalad samayn karin, markaas HAL KELIYA»), wuxuuna haweeneyda siiyay xaqa shuruudda heshiiska guurka.\n\nWaa xal bulsho oo xaddidan xilliyada dagaallada ama xaaladaha gaarka ah si loo ilaaliyo sharafta iyo xuquuqda haweenka halkii bulshadu ku dhici lahayd xiriirro qarsoon oo aan mas'uuliyad lahayn.",
+      "tr": "Öncelikle İslam çok eşliliği icat etmedi; aksine tarihteki sınırsız ve hukuksuz evlilikleri dörtle sınırlandırıp ağır adalet şartına bağladı ve tek eşliliği esas kıldı: «Adaletli davranamayacağınızdan korkarsanız YALNIZCA BİR» (Nisa 4:3). Ayrıca kadın nikâh akdinde tek eşlilik şartı koyabilir.\n\nBu sınırlı ruhsat, savaş sonrası dul ve sahipsiz kalan kadınlar gibi ağır toplumsal krizlerde gizli ve sorumsuz ilişkiler yerine kadına tam hukuki hak, miras ve onur sağlayan gerçekçi bir çözümdür.",
+      "ku": "Îslamê pirzewacî neanî; berevajî vê, zewacên bêsînor ên berê bi çar kesan sînordar kir û yekzewacî kir bingeh: «Eger hûn ditirsin ku dadwer nebin, wê demê TENÊ YEK» (4:3).\n\nEv ruxseta bi şertên giran çareseriyeke civakî ya rastîn e ji bo krîzên şer û rewşên taybet da ku jin xwedî mafên qanûnî û rûmet bin, li şûna têkiliyên veşartî yên bê berpirsiyarî.",
+      "ur": "سب سے پہلے یہ تاریخی حقیقت یاد رکھیں کہ اسلام نے تعددِ ازدواج ایجاد نہیں کیا بلکہ زمانۂ قدیم کے لا محدود رواج کو سخت عدل کی شرط کے ساتھ چار تک محدود کیا اور ایک شادی کو اصل قرار دیا: ﴿اگر تمہیں عدل نہ کر سکنے کا ڈر ہو تو صرف ایک﴾ (النساء 4:3)۔\n\nیہ مشروط رخصت جنگوں کے بعد بیواؤں کی کفالت یا سنگین سماجی حالات میں خفیہ اور غیر ذمہ دارانہ تعلقات کے بجائے عورت اور بچوں کو مکمل قانونی حقوق اور عزت دینے کا حقیقت پسندانہ حل ہے۔",
+      "fa": "نخست باید دانست که اسلام تعدد زوجات را ابداع نکرد، بلکه رسم بی‌حدومرز گذشته را با شرط سخت عدالت محدود کرد و اصل را بر یک همسر گذاشت: ﴿اگر بیم دارید که عدالت نکنید، پس تنها یکی﴾ (نساء ۴:۳).\n\nاین رخصت مشروط در شرایطی چون بحران‌های پس از جنگ و فزونی بیوگان، به‌جای روابط پنهانی و بی‌مسئولیت، راهکاری شفاف با حقوق قانونی و کرامت کامل برای زن و فرزندان است.",
+      "ps": "لومړی دا تاریخي حقیقت وپېژنئ چې اسلام څو ودونه نه دي رامنځته کړي، بلکې پخوانی بې‌حده دود یې د سخت عدل په شرط تر څلورو محدود کړ او یوه مېرمن یې اصل وګرځوله (نساء ۴:۳).\n\nدا مشروطه رخصت د جګړو وروسته د کونډو د ساتنې او ځانګړو ټولنیزو ستونزو کې د پټو بې‌مسوولیته اړیکو پر ځای ښځې او ماشومانو ته بشپړ قانوني حقوق او عزت ورکوي."
+    },
+    "quranRefs": "سورة النساء (4:3، 4:19، 4:129)",
+    "hadithRefs": "سنن أبي داود (2133): «من كانت له امرأتان فمال إلى إحداهما جاء يوم القيامة وشقه مائل»",
+    "sources": "د. مصطفى محمود (حوار مع صديقي الملحد — فصل: التعدد والمرأة) • د. ذاكر نايك • د. إياد قنيبي"
+  },
+  {
+    "id": "mm_14_delay_punishment",
+    "cat": "dialogue_apologetics",
+    "path": "mustafa_mahmoud",
+    "topicTag": "destiny_freewill",
+    "scholars": [
+      "mahmoud",
+      "qunaibi"
+    ],
+    "nextId": "dlg_tawhid_trinity",
+    "icon": "⏳",
+    "title": {
+      "nb": "Hvorfor lar Gud undertrykkere og hyklere få fortsette i år etter år uten umiddelbar straff?",
+      "en": "Why Does God Give Tyrants and Wrongdoers Time Instead of Punishing Them Instantly?",
+      "ar": "لماذا يُملي الله للظالمين والمفسدين سنواتٍ طويلة ولا يعاجلهم بالعقوبة الفورية؟",
+      "so": "Maxaa Alle Ugu Sugaa Daalimiinta Sannado Badan Oo Uusan Isla Markiiba U Ciqaabin?",
+      "tr": "Allah Zalimlere ve Kötülere Neden Hemen Ceza Vermeyip Süre Tanıyor?",
+      "ku": "Çima Xwedê Dem Dide Zaliman û Yekser Wan Ceza Nake?",
+      "ur": "اللہ ظالموں اور مفسدوں کو برسوں مہلت کیوں دیتا ہے اور فوری سزا کیوں نہیں دیتا؟",
+      "fa": "چرا خداوند به ستمگران سال‌ها مهلت می‌دهد و فوراً آنان را مجازات نمی‌کند؟",
+      "ps": "الله ولې ظالمانو ته کلونه مهلت ورکوي او سمدستي سزا نه ورکوي؟"
+    },
+    "claim": {
+      "nb": "Hvis Gud ser all urettferdighet som skjer på jorden, hvorfor slår ikke lynet ned over tyranner med en gang – hvorfor lar Han dem leve videre i makt?",
+      "en": "If God sees every injustice on earth, why doesn't He strike tyrants down immediately instead of letting them prosper for years?",
+      "ar": "إذا كان الله يرى ظلم الطغاة وإفساد المفسدين في الأرض، فلماذا لا يأخذهم فوراً في لحظة جريمتهم بدلاً من أن يُمهلهم سنواتٍ طويلة؟",
+      "so": "Haddii Alle arko dulmiga ka socda dhulka, maxuu isla markiiba u ciqaabi waayay daalimiinta?",
+      "tr": "Allah yeryüzündeki tüm zulmü görüyorsa zalimleri suç işledikleri anda neden derhal cezalandırmayıp yıllarca mühlet veriyor?",
+      "ku": "Eger Xwedê hemû zilmê dibîne, çima zaliman di kêliya sûcê wan de ceza nake?",
+      "ur": "اگر اللہ زمین پر ہونے والا ہر ظلم دیکھ رہا ہے تو وہ ظالموں کو اسی لمحے سزا کیوں نہیں دیتا؟",
+      "fa": "اگر خداوند تمام ظلم‌های روی زمین را می‌بیند، چرا ستمگران را همان لحظه مجازات نمی‌کند؟",
+      "ps": "که الله پر ځمکه هر ظلم ویني، نو ولې ظالمانو ته په هماغه شېبه کې سزا نه ورکوي؟"
+    },
+    "body": {
+      "nb": "Stans et øyeblikk og tenk gjennom hva som ville skjedd med hele menneskeheten dersom straffen falt i samme sekund som en synd ble begått! Koranen gir deg det mest jordnære og treffende svaret i 35:45: «Hadde Allah grepet menneskene for det de fortjener, ville Han ikke etterlatt én eneste levende skapning på jordens overflate – men Han gir dem utsettelse til en fastsatt tid.» Ingen av oss er feilfrie; nettopp fordi Gud er Den Tålmodige (Al-Halim), får synderen sjansen til å våkne, angre og forandre livet sitt – mange av historiens beste mennesker hadde mørke kapitler før de vendte om.\n\nSamtidig ville øyeblikkelig straff ødelagt selve prøven på ekte moral: hvis lynet slo ned hver gang noen løy eller stjal, ville alle handlet rett av ren frykt, ikke av ekte kjærlighet til sannhet og rettferdighet. Utsettelsen avslører altså hvem som gjør godt av fritt hjerte, og gir samtidig undertrykkeren nok snor til at hans ansvar blir fullstendig ubestridelig.\n\nMen forveksle aldri Guds tålmodighet med glemsel eller likegyldighet! Koranen forsikrer hvert såret hjerte i 14:42: «Og tro aldri at Allah er uoppmerksom på det de urettferdige gjør; Han gir dem bare utsettelse til en dag da blikkene stivner.» Historien har sett hvert eneste tyrannisk rike falle til slutt – og i det hinsidige står en rettferdighet som aldri glipper ett eneste sekund.",
+      "en": "Pause for a second and imagine what would happen to humanity if punishment struck the very instant anyone committed a wrong! The Quran offers a disarmingly honest answer in 35:45: “If Allah were to hold people immediately accountable for what they earn, He would not leave a single living creature upon the earth; rather, He defers them until an appointed term.” None of us are spotless; because God is the Forbearing (Al-Halim), people are given space to awaken, feel remorse, and transform—countless noble lives began after dark chapters of mistake.\n\nMoreover, instant lightning-bolt punishment would abolish the entire test of genuine character: if a spark hit your hand every time you lied, everyone would behave out of mechanical terror rather than sincere love of truth. Respite allows authentic goodness to shine freely, while leaving persistent oppressors with zero excuse when their record stands complete.\n\nYet never mistake divine patience for neglect or weakness! The Quran comforts every aching heart in 14:42: “Never think that Allah is unaware of what the wrongdoers do; He only delays them for a Day when eyes will stare in horror.” History itself shows every tyranny eventually crumbling, and beyond history awaits a justice that never misses a single heartbeat.",
+      "ar": "توقّف لحظةً وتخيّل ماذا كان سيحدث للبشرية كلها لو أن العقوبة الإلهية تنزل في الثانية نفسها التي يُذنب فيها الإنسان! يُجيبك القرآن الكريم بواقعية مذهلة في سورة فاطر (35:45): ﴿وَلَوْ يُؤَاخِذُ اللَّهُ النَّاسَ بِمَا كَسَبُوا مَا تَرَكَ عَلَىٰ ظَهْرِهَا مِن دَابَّةٍ وَلَٰكِن يُؤَخِّرُهُمْ إِلَىٰ أَجَلٍ مُّسَمًّى﴾. فمن منا بلا خطأ أو تقصير؟ لحكمة الله وحِلمه (الحليم) أنه يفسح المجال للإنسان ليراجع نفسه ويتوب ويُصلح مساره؛ وكم من عظيم في التاريخ بدأ حياته بصفحات مظلمة ثم أناب إلى الحق.\n\nوفوق ذلك، فإن العقوبة الفورية تُبطل حكمة الامتحان والاختيار الأخلاقي الحر؛ فلو أن كل من كذب أو ظلم أُصيب بصاعقة في لحظته، لاستقام الناس جميعاً بدافع الرعب الآلي لا حباً للخير والعدل. فالإمهال هو الذي يُميّز الصادقين الذين يختارون الخير برضاهم، وهو في الوقت نفسه استدراجٌ يقيم الحجة الكاملة على الطغاة المصرّين على الإفساد.\n\nلكن إيّاك أن تخلط بين «حِلم الله وإمهاله» وبين «الغفلة والإهمال»! اقرأ هذه الطمأنينة الحازمة في سورة إبراهيم (14:42): ﴿وَلَا تَحْسَبَنَّ اللَّهَ غَافِلًا عَمَّا يَعْمَلُ الظَّالِمُونَ ۚ إِنَّمَا يُؤَخِّرُهُمْ لِيَوْمٍ تَشْخَصُ فِيهِ الْأَبْصَارُ﴾. فما من طاغيةٍ في التاريخ إلا طواه الزوال، وأمام كل ظالمٍ عدلٌ إلهي لا يضل ولا ينسى: يُمهل ولا يُهمل.",
+      "so": "Haddii Alle qof walba isla markiiba u ciqaabo dembigiisa, dhulka qofna kuma hareen (35:45)! Dulqaadka Alle wuxuu fursad toobad u siiyaa dadka, wuxuuna kala soocaa kuwa wanaagga u doorta si xor ah iyo kuwa ku madax adkaada dulmiga.\n\nLaakiin weligaa ha u malayn in Alle hilmaamay dulmiga (14:42): Alle wuu u kaadiyaa daalimiinta ee kama hilmaamo, maalinta Qiyaamahana caddaalad buuxda ayaa sugaysa.",
+      "tr": "Allah her günahın cezasını anında verseydi yeryüzünde tek bir canlı kalmazdı (Fatır 35:45). İlahi mühlet, pişman olup döneceklere fırsat verir ve iyiliği korkudan değil samimiyetle seçenleri ortaya çıkarır.\n\nAncak Allah'ın mühlet vermesi asla gaflet değildir: «Sakın Allah'ı zalimlerin yaptıklarından habersiz sanma!» (İbrahim 14:42). Allah mühlet verir ama asla ihmal etmez.",
+      "ku": "Eger Xwedê yekser her kesî ji ber gunehê wî ceza bikira, tu kes li ser rûyê erdê nedima (35:45). Ev dem derfeteke tobeyê dide mirovan û qenciya rastîn ji tirsa otomatîk cuda dike.\n\nLê qet nefikire ku Xwedê ji kiryarên zaliman bêhay e (14:42): Xwedê dem dide lê qet ji bîr nake.",
+      "ur": "اگر اللہ ہر گناہ پر فوری پکڑ فرماتا تو زمین پر کوئی جاندار نہ بچتا (فاطر 35:45)۔ مہلت کی حکمت یہ ہے کہ خطاکار کو توبہ اور اصلاح کا موقع ملے، اور خوف کے بجائے آزاد مرضی سے نیکی کرنے والوں کی پہچان ہو سکے۔\n\nمگر اللہ کی مہلت کو کبھی غفلت نہ سمجھیں (ابراہیم 14:42): اللہ ظالم کو ڈھیل دیتا ہے لیکن کبھی نظرانداز نہیں کرتا، اور عدلِ الٰہی کا دن ضرور آ کر رہتا ہے۔",
+      "fa": "اگر خداوند همان لحظه به سزای هر خطا مجازات می‌کرد، هیچ جنبنده‌ای بر زمین باقی نمی‌ماند (فاطر ۳۵:۴۵). مهلت الهی فرصت توبه و بازگشت می‌دهد و نیکی آزادانه را از ترس اجباری جدا می‌سازد.\n\nاما هرگز این مهلت را غفلت نپندارید (ابراهیم ۱۴:۴۲): خداوند به ستمگر مهلت می‌دهد ولی هرگز او را رها نمی‌کند و روز عدالت قطعی فرا می‌رسد.",
+      "ps": "که الله پر هره ګناه سمدستي سزا ورکولای، نو پر ځمکه به هېڅ ژوندی پاتې نه وای (فاطر ۳۵:۴۵). مهلت انسان ته د توبې چانس ورکوي او د آزادې نېکۍ ازموینه ساتي.\n\nخو هېڅکله مه ګومان کوئ چې الله د ظالمانو له کارونو ناخبره دی (ابراهیم ۱۴:۴۲): الله مهلت ورکوي خو هېڅکله یې نه هېروي."
+    },
+    "quranRefs": "سورة فاطر (35:45) • سورة إبراهيم (14:42) • سورة آل عمران (3:178)",
+    "hadithRefs": "صحيح البخاري (4686) وصحيح مسلم (2583): «إن الله ليملي للظالم حتى إذا أخذه لم يفلته»",
+    "sources": "د. مصطفى محمود (حوار مع صديقي الملحد — فصل: لماذا يملي الله للظالمين؟) • د. إياد قنيبي"
   }
 ];
 })();

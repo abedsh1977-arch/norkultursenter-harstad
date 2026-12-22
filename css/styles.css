@@ -110,7 +110,7 @@ button, input, select, textarea {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=11.04");
+  background-image: url("../images/pattern-rajab.svg?v=11.05");
   background-repeat: repeat;
   background-position: center;
   background-size: 205px auto;
@@ -1437,7 +1437,7 @@ img.img-watermark,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=11.04");
+  background-image: url("../images/pattern-rajab.svg?v=11.05");
   background-repeat: repeat;
   background-position: top center;
   background-size: 240px auto;

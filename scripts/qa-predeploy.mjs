@@ -66,6 +66,28 @@ for (const file of files) {
     }
   }
 
+
+  // 0B. Compile-test EVERY `new RegExp("...", flags)` literal to catch single-backslash crashes
+  if (ext === '.js') {
+    const jsUnescape = (s) => s.replace(/\\(.)/g, (_, ch) => {
+      const mp = { n: '\n', r: '\r', t: '\t', b: '\b', f: '\f', v: '\v', '0': '\0', '\\': '\\', '"': '"', "'": "'" };
+      return Object.prototype.hasOwnProperty.call(mp, ch) ? mp[ch] : ch;
+    });
+    for (const m of txt.matchAll(/new\s+RegExp\s*\(([^;\n]+)\)/g)) {
+      const expr = m[1].trim();
+      if (!expr.startsWith('"')) continue;
+      const parts = [...expr.matchAll(/"((?:\\.|[^"\\])*)"/g)].map(x => x[1]);
+      if (!parts.length) continue;
+      const flags = (parts.length >= 2 && /^[gimsuy]+$/.test(parts[parts.length - 1])) ? parts.pop() : '';
+      const pat = parts.map(jsUnescape).join('');
+      try {
+        new RegExp(pat, flags);
+      } catch (e) {
+        errors.push(`Runtime RegExp SyntaxError in ${rel}: new RegExp(${pat}) -> ${e.message}`);
+      }
+    }
+  }
+
   // 1. Forbidden legacy building name
   if (/apoteker|أبوتيكر|ابوتيكر/i.test(txt)) {
     errors.push(`Forbidden legacy term "Apotekergården" found in ${rel}`);

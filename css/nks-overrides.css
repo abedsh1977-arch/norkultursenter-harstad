@@ -5258,3 +5258,19 @@ textarea:focus-visible {
     color: #0b2239 !important;
   }
 }
+
+
+/* --- nks-v11.05-mustafa-mahmoud-reading-time --- */
+.dlg-read-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
