@@ -1,18 +1,99 @@
 {
+  "id": "/",
   "name": "Nor Kultursenter Harstad",
   "short_name": "NKS Harstad",
-  "description": "Bønnetider for Harstad, Koranskolen, nyheter, islamsk leksikon og aktiviteter ved Nor Kultursenter Harstad (Strandgata 19).",
-  "start_url": "./index.html",
+  "description": "Bønnetider for Harstad, Koranskolen, nyheter, islamsk leksikon, Harstad-guide og aktiviteter ved Nor Kultursenter Harstad (Strandgata 19).",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
   "background_color": "#0b2239",
   "theme_color": "#0b2239",
   "lang": "nb",
+  "dir": "auto",
+  "categories": [
+    "lifestyle",
+    "education",
+    "utilities"
+  ],
   "icons": [
     {
-      "src": "images/logo-main.png",
-      "sizes": "384x384",
+      "src": "images/icon-192.png?v=10.98",
+      "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-512.png?v=10.98",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-maskable-192.png?v=10.98",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "images/icon-maskable-512.png?v=10.98",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Bønnetider – Harstad",
+      "short_name": "Bønnetider",
+      "url": "./index.html?open=prayers",
+      "icons": [
+        {
+          "src": "images/icon-192.png?v=10.98",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Månedsplan (PDF)",
+      "short_name": "Månedsplan",
+      "url": "./index.html?open=monthly-plan",
+      "icons": [
+        {
+          "src": "images/icon-192.png?v=10.98",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Guide til Harstad & Halal",
+      "short_name": "Harstad",
+      "url": "./index.html?open=harstad-guide",
+      "icons": [
+        {
+          "src": "images/icon-192.png?v=10.98",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Islamsk leksikon",
+      "short_name": "Leksikon",
+      "url": "./index.html?open=encyclopedia",
+      "icons": [
+        {
+          "src": "images/icon-192.png?v=10.98",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

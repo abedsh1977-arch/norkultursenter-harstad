@@ -1,0 +1,30 @@
+===========================================================================
+NOR KULTURSENTER HARSTAD — ANDROID APK / GOOGLE PLAY (TWA) PACKAGING GUIDE
+دليل تحويل الموقع إلى تطبيق أندرويد قابل للتنزيل (APK / AAB) يتحدث تلقائياً
+===========================================================================
+
+Your website (https://norkultursenter.no) is now 100% ready for instant PWA
+installation AND zero-maintenance Android APK/AAB packaging via Trusted Web
+Activity (TWA). Any news, prayer time, or content update on norkultursenter.no
+appears automatically inside the Android app without rebuilding the APK.
+
+Option A — Free 5-Minute Packaging via PWABuilder (Recommended)
+1. Open https://www.pwabuilder.com/ and enter: https://norkultursenter.no
+2. Click "Package for Stores" -> Choose "Android" -> "Generate Package".
+   - Package ID: no.norkultursenter.harstad
+   - App Name: Nor Kultursenter Harstad
+   - Short Name: NKS Harstad
+   - Host: norkultursenter.no
+   - Start URL: /index.html?source=pwa
+   - Display mode: standalone
+   - Theme / Background / Status Bar Color: #0b2239
+3. Download the generated ZIP (contains signed APK for direct download + AAB
+   for Google Play + your `assetlinks.json` SHA-256 fingerprint).
+
+Option B — Remove the Browser URL Bar Inside the Android App (Digital Asset Links)
+1. Copy the `sha256_cert_fingerprints` value from PWABuilder (or Google Play
+   Console -> Setup -> App integrity -> SHA-256 certificate fingerprint).
+2. Paste it into `backend-templates/assetlinks.json` and upload that file to:
+   `.well-known/assetlinks.json` in the root of your GitHub repository.
+3. Verify it loads publicly at:
+   https://norkultursenter.no/.well-known/assetlinks.json

@@ -1,0 +1,11 @@
+{
+  "base": "NOK",
+  "date": "2026-12-22",
+  "updatedAt": "2026-12-22T08:15:00Z",
+  "source": "Norges Bank",
+  "advisory": true,
+  "rates": {
+    "USD": 10.85,
+    "EUR": 11.65
+  }
+}

@@ -1,21 +1,34 @@
-/* Nor Kultursenter Harstad — Auto-Updating Offline Service Worker (v10.96) */
-const CACHE_NAME = "nks-harstad-v10-96";
+/* Nor Kultursenter Harstad — Offline-Resilient PWA Service Worker (v10.98) */
+const CACHE_NAME = "nks-harstad-v10-98";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./greetings.html",
-  "./manifest.json?v=10.96",
-  "./js/boot-init.js?v=10.96",
-  "./js/sw-register.js?v=10.96",
-  "./css/styles.css?v=10.96",
-  "./css/nks-overrides.css?v=10.96",
-  "./images/logo-main.png?v=10.96"
+  "./manifest.json?v=10.98",
+  "./css/styles.css?v=10.98",
+  "./css/nks-overrides.css?v=10.98",
+  "./js/boot-init.js?v=10.98",
+  "./js/translations.js?v=10.98",
+  "./js/tawkit-engine.js?v=10.98",
+  "./js/bylaws.js?v=10.98",
+  "./js/site-data.js?v=10.98",
+  "./js/auth-admin.js?v=10.98",
+  "./js/app.js?v=10.98",
+  "./js/pwa-install.js?v=10.98",
+  "./js/firebase-sync.js?v=10.98",
+  "./js/sw-register.js?v=10.98",
+  "./images/logo-main.png?v=10.98",
+  "./images/icon-192.png?v=10.98",
+  "./images/icon-512.png?v=10.98",
+  "./images/apple-touch-icon-180.png?v=10.98"
 ];
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(CORE_ASSETS.map((u) => cache.add(u)))
+    )
   );
 });
 
@@ -48,7 +61,7 @@ self.addEventListener("fetch", (event) => {
   if (/\.(?:mp3|wav|ogg|m4a)$/i.test(url.pathname)) return;
   if (url.origin !== self.location.origin) return;
   // Never cache version.json or live fuel JSON so updates are detected immediately
-  if (/(?:^|\/)version\.json$/i.test(url.pathname) || /data\/fuel-prices\.json$/i.test(url.pathname)) {
+  if (/(?:^|\/)version\.json$/i.test(url.pathname) || /data\/(?:fuel-prices|fx-rates)\.json$/i.test(url.pathname)) {
     event.respondWith(fetch(req, { cache: "no-store" }));
     return;
   }
@@ -62,6 +75,8 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req))
+      .catch(() =>
+        caches.match(req).then((hit) => hit || (req.mode === "navigate" ? caches.match("./index.html") : undefined))
+      )
   );
 });

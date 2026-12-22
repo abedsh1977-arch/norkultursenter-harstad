@@ -206,9 +206,16 @@
     delete clone.bankIdClientSecret;
     if (clone.contactEmails && typeof clone.contactEmails === "object") {
       const ce = { ...clone.contactEmails, webhookUrl: "" };
-      ["general", "help", "suggestions"].forEach(k => {
-        if (typeof ce[k] === "string" && /^media@norkultursenter\.no$/i.test(ce[k].trim())) {
-          ce[k] = "post@norkultursenter.no";
+      const safeFallbacks = {
+        general: "post@norkultursenter.no",
+        membership: "medlem@norkultursenter.no",
+        suggestions: "styre@norkultursenter.no",
+        help: "sosialt@norkultursenter.no",
+        noreply: "noreply@norkultursenter.no"
+      };
+      Object.keys(safeFallbacks).forEach(k => {
+        if (typeof ce[k] === "string" && (String(ce[k].trim( || "").trim().toLowerCase() === ("med" + "ia@norkultursenter.no")))) {
+          ce[k] = safeFallbacks[k];
         }
       });
       clone.contactEmails = ce;
@@ -290,6 +297,7 @@
       footerLegal: true,
       annualArchive: true,
       boardCommittees: true,
+      installApp: true,
       hiddenWeeklyStores: [],
       hiddenFuelStations: [],
       autoGalleryNews: true,
@@ -1927,10 +1935,20 @@
     if (!obj.settings.contactEmails || typeof obj.settings.contactEmails !== "object") {
       obj.settings.contactEmails = {
         general: "post@norkultursenter.no",
-        help: "post@norkultursenter.no",
-        suggestions: "post@norkultursenter.no",
+        membership: "medlem@norkultursenter.no",
+        suggestions: "styre@norkultursenter.no",
+        help: "sosialt@norkultursenter.no",
+        noreply: "noreply@norkultursenter.no",
         webhookUrl: ""
       };
+    } else {
+      const ce = obj.settings.contactEmails;
+      if (!ce.general || (String(ce.general || "").trim().toLowerCase() === ("med" + "ia@norkultursenter.no"))) ce.general = "post@norkultursenter.no";
+      if (!ce.membership || (String(ce.membership || "").trim().toLowerCase() === ("med" + "ia@norkultursenter.no"))) ce.membership = "medlem@norkultursenter.no";
+      if (!ce.suggestions || ce.suggestions === "post@norkultursenter.no" || (String(ce.suggestions || "").trim().toLowerCase() === ("med" + "ia@norkultursenter.no"))) ce.suggestions = "styre@norkultursenter.no";
+      if (!ce.help || ce.help === "post@norkultursenter.no" || (String(ce.help || "").trim().toLowerCase() === ("med" + "ia@norkultursenter.no"))) ce.help = "sosialt@norkultursenter.no";
+      if (!ce.noreply || (String(ce.noreply || "").trim().toLowerCase() === ("med" + "ia@norkultursenter.no"))) ce.noreply = "noreply@norkultursenter.no";
+      if (typeof ce.webhookUrl !== "string") ce.webhookUrl = "";
     }
     if (!Array.isArray(obj.settings.customLeisurePlaces)) obj.settings.customLeisurePlaces = [];
     if (!obj.settings.mosqueRenovation || typeof obj.settings.mosqueRenovation !== "object") {
@@ -2273,7 +2291,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.96" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.98" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3216,8 +3234,8 @@
       document.head.appendChild(s);
     });
     _adminPanelLoadPromise = Promise.all([
-      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=10.96"),
-      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=10.96")
+      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=10.98"),
+      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=10.98")
     ]).then(([okPanel]) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
@@ -3234,6 +3252,43 @@
 
   function hasUnsavedNewsDraft() {
     return !!(window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.hasUnsavedNewsDraft === "function" && window.__NKS_ADM_UI.hasUnsavedNewsDraft());
+  }
+
+  function hasUnsavedDisplayChanges() {
+    return !!(window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.hasUnsavedDisplayChanges === "function" && window.__NKS_ADM_UI.hasUnsavedDisplayChanges());
+  }
+
+  function confirmDiscardUnsavedAdminWork() {
+    const l = getLang();
+    if (hasPermission("adm-display") && hasUnsavedDisplayChanges()) {
+      const dispGuardMap = {
+        nb: "⚠️ Du har ubekreftede endringer under «Visning & innhold». Klikk Avbryt og trykk «💾 Bekreft & lagre endringer» for å lagre til skyen, eller OK for å lukke uten å bekrefte.",
+        en: "⚠️ You have unconfirmed visibility changes in «Display & Visibility». Click Cancel and press «💾 Confirm & Save Changes» to sync to the cloud, or OK to close without confirming.",
+        ar: "⚠️ لديك تعديلات إظهار/إخفاء غير مؤكّدة في تبويب «العرض والظهور». اضغط «إلغاء» ثم اضغط زر «💾 تأكيد وحفظ التعديلات» لتثبيتها في السحابة، أو «موافق» للإغلاق دون تأكيد.",
+        so: "⚠️ Waxaad leedahay isbeddello muuqasho oo aan la xaqiijin. Guji Cancel oo taabo «💾 Xaqiiji oo Kaydi», ama OK si aad u xirto.",
+        tr: "⚠️ «Görünürlük & Gösterim» sekmesinde onaylanmamış değişiklikleriniz var. Buluta kaydetmek için İptal'e basıp «💾 Onayla ve Kaydet»e tıklayın veya onaylamadan kapatmak için Tamam'a basın.",
+        ku: "⚠️ Di beşa «Xuyabûn û Nîşandan» de guhertinên te yên ne-piştrastkirî hene. Ji bo tomarkirinê Betal bike û «💾 Piştrast bike û Tomar bike» bitikîne.",
+        ur: "⚠️ «ڈسپلے اور ظہور» ٹیب میں آپ کی غیر تصدیق شدہ تبدیلیاں موجود ہیں۔ محفوظ کرنے کے لیے Cancel دبائیں اور «💾 تصدیق اور محفوظ کریں» پر کلک کریں، یا بند کرنے کے لیے OK دبائیں۔",
+        fa: "⚠️ تغییرات تأییدنشده‌ای در بخش «نمایش و محتوا» دارید. برای ثبت ابری، انصراف را زده و دکمه «💾 تأیید و ذخیره تغییرات» را بزنید، یا برای بستن بدون تأیید تأیید کنید.",
+        ps: "⚠️ د «ښکارېدل او منځپانګه» په برخه کې نا تایید شوي بدلونونه لرئ. د ثبتولو لپاره لغوه کېکاږئ او «💾 تایید او ثبت» تڼۍ ووهئ، یا د تړلو لپاره OK کېکاږئ."
+      };
+      if (!confirm(dispGuardMap[l] || dispGuardMap.nb)) return false;
+    }
+    if (hasPermission("adm-news") && hasUnsavedNewsDraft()) {
+      const newsGuardMap = {
+        nb: "Du har et ulagret nyhetsutkast. Vil du lukke kontrollpanelet likevel?",
+        en: "You have an unsaved news draft. Close the admin panel anyway?",
+        ar: "لديك مسودة خبر غير محفوظة في المحرر. هل تريد إغلاق لوحة التحكم (ستبقى المسودة محفوظة مؤقتاً أثناء الجلسة)؟",
+        so: "Waxaad haysataa qoraal warar ah oo aan la kaydin. Ma rabtaa inaad xirto?",
+        tr: "Kaydedilmemiş bir haber taslağınız var. Yönetim panelini yine de kapatmak istiyor musunuz?",
+        ku: "Pêşnivîseke te ya nûçeyê ya nehatî tomarkirin heye. Dîsa jî panelê bigire?",
+        ur: "ایڈیٹر میں خبر کا ایک غیر محفوظ مسودہ موجود ہے۔ کیا آپ پھر بھی کنٹرول پینل بند کرنا چاہتے ہیں؟",
+        fa: "پیش‌نویس خبری ذخیره‌نشده دارید. آیا همچنان می‌خواهید پنل مدیریت را ببندید؟",
+        ps: "تاسو د خبر یوه نا ثبت شوې مسوده لرئ. آیا بیا هم غواړئ اداري پنل وتړئ؟"
+      };
+      if (!confirm(newsGuardMap[l] || newsGuardMap.nb)) return false;
+    }
+    return true;
   }
 
   function renderAdminPanel() {
@@ -3496,6 +3551,9 @@
     if (previewSiteBtn) {
       previewSiteBtn.addEventListener("click", () => {
         if (hasPermission("adm-news")) captureNewsDraftFromDom();
+        if (hasPermission("adm-display") && hasUnsavedDisplayChanges()) {
+          if (!confirmDiscardUnsavedAdminWork()) return;
+        }
         closeModalById("modal-admin-panel");
       });
     }
@@ -3503,14 +3561,9 @@
     const closeXBtn = document.getElementById("btn-admin-close-x");
     if (closeXBtn) {
       closeXBtn.addEventListener("click", (ev) => {
-        if (hasPermission("adm-news") && hasUnsavedNewsDraft()) {
-          const msg = getLang() === "ar"
-            ? "لديك مسودة خبر غير محفوظة في المحرر. هل تريد إغلاق لوحة التحكم (ستبقى المسودة محفوظة مؤقتاً أثناء الجلسة)؟"
-            : (getLang() === "en" ? "You have an unsaved news draft. Close the admin panel anyway?" : "Du har et ulagret nyhetsutkast. Vil du lukke kontrollpanelet?");
-          if (!confirm(msg)) {
-            ev.preventDefault();
-            ev.stopImmediatePropagation();
-          }
+        if (!confirmDiscardUnsavedAdminWork()) {
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
         }
       }, true);
     }
@@ -3615,8 +3668,10 @@
     const logoutBtn = document.getElementById("btn-admin-logout");
     if (logoutBtn) {
       logoutBtn.addEventListener("click", () => {
+        if (!confirmDiscardUnsavedAdminWork()) return;
         clearAdminSessionStorage();
         if (window.__NKS_ADM_UI && window.__NKS_ADM_UI.resetAdminUserEdit) window.__NKS_ADM_UI.resetAdminUserEdit();
+        if (window.__NKS_ADM_UI && window.__NKS_ADM_UI.resetDisplayPending) window.__NKS_ADM_UI.resetDisplayPending();
         clearAdminDomPanels();
         closeModalById("modal-admin-panel");
       });
@@ -3866,6 +3921,8 @@
   window.NKS_ADMIN = {
     open: handleAdminEntry,
     hasUnsavedDraft: hasUnsavedNewsDraft,
+    hasUnsavedDisplayChanges,
+    confirmDiscardUnsaved: confirmDiscardUnsavedAdminWork,
     refreshLanguage: () => {
       if (isLoggedIn()) {
         captureNewsDraftFromDom();

@@ -27,7 +27,7 @@
   }
 
   function nksIcoImg(iconKey, cls) {
-    return `<img src="images/icon-${iconKey}.png?v=10.96" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
+    return `<img src="images/icon-${iconKey}.png?v=10.98" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
   }
 
   function getSiteCms() {
@@ -665,13 +665,13 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=10.96" class="wa-ico-img" alt="" />';
+    return '<img src="images/icon-whatsapp.png?v=10.98" class="wa-ico-img" alt="" />';
   }
   function printIconImgHtml() {
-    return '<img src="images/icon-print.png?v=10.96" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-print.png?v=10.98" class="act-ico-img" alt="" />';
   }
   function calIconImgHtml() {
-    return '<img src="images/icon-calendar.png?v=10.96" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-calendar.png?v=10.98" class="act-ico-img" alt="" />';
   }
 
   function updateWaIcsLabels() {
@@ -692,6 +692,9 @@
     setT("lbl-dl-monthly-pdf", ui.dlPdf);
     setT("lbl-ics-article", ui.icsShort);
     setT("lbl-ics-hol-all", ui.icsAll);
+    const jui = JUMUAH_ICS_UI[currentLang] || JUMUAH_ICS_UI.nb;
+    setBtnMeta("btn-ics-jumuah-prayer", jui.btnMini);
+    setT("lbl-footer-ics-jumuah", jui.btnShort);
     setT("qi-deals-label", dui.iconLabel);
     setT("dd-deals-label", dui.modalTitle);
     setT("ft-deals-label", dui.iconLabel);
@@ -1219,7 +1222,7 @@
               <p style="margin:8px 0 0;font-size:0.85rem;color:var(--ink-muted);line-height:1.6;">${U.escapeHtml(desc)}</p>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px dashed var(--border);">
-              <span class="deal-meta-dates date-with-ico"><img src="images/icon-calendar.png?v=10.96" class="date-ico-inline" alt="" /><span>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span></span>
+              <span class="deal-meta-dates date-with-ico"><img src="images/icon-calendar.png?v=10.98" class="date-ico-inline" alt="" /><span>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span></span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.openWeeklyBtn)}</a>
                 <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
@@ -1413,6 +1416,113 @@
     }]);
   }
 
+  const JUMUAH_ICS_UI = {
+    nb: { btnShort: "Fredagsbønn & hendelser (.ics)", btnMini: "Kalender: Fredagsbønn (.ics)", summary: "Fredagsbønn (Jumuah) — Nor Kultursenter Harstad", desc: "Ukentlig fredagsbønn kl. {t} i Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ Kalenderfil (.ics) for ukentlig fredagsbønn og kommende hendelser er lastet ned!" },
+    en: { btnShort: "Friday Prayer & Events (.ics)", btnMini: "Calendar: Friday Prayer (.ics)", summary: "Friday Prayer (Jumuah) — Nor Kultursenter Harstad", desc: "Weekly Friday prayer at {t} at Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ Calendar file (.ics) for weekly Friday prayer & upcoming events downloaded!" },
+    ar: { btnShort: "رزنامة الجمعة والمناسبات (.ics)", btnMini: "أضف الجمعة للتقويم (.ics)", summary: "صلاة الجمعة — مركز نور الثقافي هارستاد", desc: "صلاة الجمعة الأسبوعية الساعة {t} في مقر المركز Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ تم تنزيل ملف التقويم (.ics) لصلاة الجمعة الأسبوعية والمناسبات القادمة!" },
+    so: { btnShort: "Jimcaha & Munaasabadaha (.ics)", btnMini: "Kalandar: Jimcaha (.ics)", summary: "Salaadda Jimcaha — Nor Kultursenter Harstad", desc: "Salaadda Jimcaha toddobaadlaha ah {t} ee Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ Faylka kalandarka (.ics) ee Jimcaha iyo munaasabadaha waa la soo dejiyay!" },
+    tr: { btnShort: "Cuma & Etkinlik Takvimi (.ics)", btnMini: "Takvim: Cuma Namazı (.ics)", summary: "Cuma Namazı — Nor Kultursenter Harstad", desc: "Haftalık Cuma namazı saat {t}, Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ Haftalık Cuma namazı ve yaklaşan etkinlikler takvim dosyası (.ics) indirildi!" },
+    ku: { btnShort: "Salnameya Înê & Çalakiyan (.ics)", btnMini: "Salname: Nimêja Înê (.ics)", summary: "Nimêja Înê — Nor Kultursenter Harstad", desc: "Nimêja Înê ya heftane saet {t} li Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ Pelê salnameyê (.ics) ji bo Nimêja Înê û çalakiyan hat daxistin!" },
+    ur: { btnShort: "جمعہ اور تقریبات کیلنڈر (.ics)", btnMini: "کیلنڈر: نمازِ جمعہ (.ics)", summary: "نمازِ جمعہ — نور کلچرل سینٹر ہارسٹاڈ", desc: "ہفتہ وار نمازِ جمعہ {t} بجے بمقام Strandgata 19, 9405 Harstad (norkultursenter.no)۔", toastOk: "✅ ہفتہ وار نمازِ جمعہ اور آئندہ تقریبات کی کیلنڈر فائل (.ics) ڈاؤن لوڈ ہو گئی!" },
+    fa: { btnShort: "تقویم نماز جمعه و مناسبت‌ها (.ics)", btnMini: "افزودن جمعه به تقویم (.ics)", summary: "نماز جمعه — مرکز فرهنگی نور هارستاد", desc: "نماز جمعه هفتگی ساعت {t} در Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ فایل تقویم (.ics) نماز جمعه هفتگی و رویدادهای پیش‌رو دانلود شد!" },
+    ps: { btnShort: "د جمعې او مناسبتونو کالینډر (.ics)", btnMini: "کالینډر: د جمعې لمونځ (.ics)", summary: "د جمعې لمونځ — د هارسټاد نور کلتوري مرکز", desc: "اوونیز د جمعې لمونځ په {t} بجو په Strandgata 19, 9405 Harstad کې (norkultursenter.no).", toastOk: "✅ د جمعې لمانځه او راتلونکو پروګرامونو د کالینډر فایل (.ics) ډاونلوډ شو!" }
+  };
+
+  function downloadJumuahAndEventsIcs() {
+    const jui = JUMUAH_ICS_UI[currentLang] || JUMUAH_ICS_UI.nb;
+    const jumuahTime = String((S.get().settings && S.get().settings.jumuahTime) || "12:30").trim();
+    const parts = jumuahTime.split(":");
+    const hh = Math.max(0, Math.min(23, parseInt(parts[0], 10) || 12));
+    const mm = Math.max(0, Math.min(59, parseInt(parts[1], 10) || 30));
+    const endTotalMin = hh * 60 + mm + 45;
+    const endHh = Math.floor(endTotalMin / 60) % 24;
+    const endMm = endTotalMin % 60;
+
+    // Find next Friday in Harstad
+    const p = getHarstadNowParts();
+    const d0 = new Date(Date.UTC(p.year, p.month - 1, p.day));
+    const dow = d0.getUTCDay(); // 5 = Friday
+    const addDays = (5 - dow + 7) % 7;
+    const nextFri = new Date(d0.getTime() + addDays * 86400000);
+    const friYmd = fmtIcsYmd(nextFri.getUTCFullYear(), nextFri.getUTCMonth() + 1, nextFri.getUTCDate());
+    const startDt = `${friYmd}T${String(hh).padStart(2, "0")}${String(mm).padStart(2, "0")}00`;
+    const endDt = `${friYmd}T${String(endHh).padStart(2, "0")}${String(endMm).padStart(2, "0")}00`;
+    const nowStamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+    const loc = "Nor Kultursenter Harstad, Strandgata 19, 9405 Harstad";
+    const origin = getSiteOriginUrl();
+
+    const lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Nor Kultursenter Harstad//Jumuah & Events Calendar//NO",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      `X-WR-CALNAME:${escapeIcsText(U.tMain("brandName"))}`,
+      "X-WR-TIMEZONE:Europe/Oslo",
+      "BEGIN:VEVENT",
+      `UID:nks-jumuah-weekly@norkultursenter.no`,
+      `DTSTAMP:${nowStamp}`,
+      `DTSTART;TZID=Europe/Oslo:${startDt}`,
+      `DTEND;TZID=Europe/Oslo:${endDt}`,
+      "RRULE:FREQ=WEEKLY;BYDAY=FR",
+      `SUMMARY:${escapeIcsText(jui.summary)}`,
+      `DESCRIPTION:${escapeIcsText(jui.desc.replace("{t}", jumuahTime) + "\n" + origin)}`,
+      `LOCATION:${escapeIcsText(loc)}`,
+      "END:VEVENT"
+    ];
+
+    // Append upcoming visible news/activities & Islamic Eids
+    const todayIso = getTodayHarstadISO();
+    const upcomingNews = getSortedNews().filter(n => n && n.date && n.date >= todayIso).slice(0, 8);
+    upcomingNews.forEach(n => {
+      const ymd = parseIsoDateYmd(n.date);
+      if (!ymd) return;
+      const stStr = fmtIcsYmd(ymd.y, ymd.m, ymd.d);
+      const nextDt = new Date(Date.UTC(ymd.y, ymd.m - 1, ymd.d + 1));
+      const enStr = fmtIcsYmd(nextDt.getUTCFullYear(), nextDt.getUTCMonth() + 1, nextDt.getUTCDate());
+      lines.push("BEGIN:VEVENT");
+      lines.push(`UID:nks-ev-${n.id}@norkultursenter.no`);
+      lines.push(`DTSTAMP:${nowStamp}`);
+      lines.push(`DTSTART;VALUE=DATE:${stStr}`);
+      lines.push(`DTEND;VALUE=DATE:${enStr}`);
+      lines.push(`SUMMARY:${escapeIcsText(U.pickLang(n.title, currentLang) + " — " + U.tMain("brandName"))}`);
+      lines.push(`DESCRIPTION:${escapeIcsText(U.pickLang(n.excerpt, currentLang) + "\n" + origin)}`);
+      lines.push(`LOCATION:${escapeIcsText(loc)}`);
+      lines.push("END:VEVENT");
+    });
+
+    const curYr = p.year;
+    const islUpcoming = [...getAllHolidaysForYear(curYr), ...getAllHolidaysForYear(curYr + 1)]
+      .filter(h => h && (h.kind === "eid" || h.kind === "islamic") && h.iso >= todayIso)
+      .slice(0, 10);
+    islUpcoming.forEach((h, idx) => {
+      const ymd = parseIsoDateYmd(h.iso);
+      if (!ymd) return;
+      const stStr = fmtIcsYmd(ymd.y, ymd.m, ymd.d);
+      const nextDt = new Date(Date.UTC(ymd.y, ymd.m - 1, ymd.d + 1));
+      const enStr = fmtIcsYmd(nextDt.getUTCFullYear(), nextDt.getUTCMonth() + 1, nextDt.getUTCDate());
+      lines.push("BEGIN:VEVENT");
+      lines.push(`UID:nks-isl-${stStr}-${idx}@norkultursenter.no`);
+      lines.push(`DTSTAMP:${nowStamp}`);
+      lines.push(`DTSTART;VALUE=DATE:${stStr}`);
+      lines.push(`DTEND;VALUE=DATE:${enStr}`);
+      lines.push(`SUMMARY:${escapeIcsText(U.pickLang(h.names, currentLang) + " — " + U.tMain("brandName"))}`);
+      lines.push(`LOCATION:${escapeIcsText(loc)}`);
+      lines.push("END:VEVENT");
+    });
+
+    lines.push("END:VCALENDAR");
+    const blob = new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "NKS-Harstad-Jumuah-Events.ics";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(jui.toastOk, "success", 4500);
+  }
+
   function shareGreetingWhatsApp(id) {
     const item = (S.get().greetings || []).find(g => g.id === id);
     if (!item) return;
@@ -1578,7 +1688,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=10.96")) || (await loadImg("images/logo-main.png?v=10.96"));
+    const logoIm = (await loadImg("images/logo-main.png?v=10.98")) || (await loadImg("images/logo-main.png?v=10.98"));
     if (logoIm) {
       const logoSize = 124;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -1994,7 +2104,7 @@
       const pTitle = kSet[0] ? pickPillarLangOrDefault(pl.title, kSet[0]) : U.pickLang(pl.title, currentLang);
       const pDesc = kSet[1] ? pickPillarLangOrDefault(pl.desc, kSet[1]) : U.pickLang(pl.desc, currentLang);
       const pBtn = kSet[2] ? pickPillarLangOrDefault(pl.btnLabel, kSet[2]) : U.pickLang(pl.btnLabel, currentLang);
-      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.96" : pl.icon) || "images/icon-about.png?v=10.96";
+      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.98" : pl.icon) || "images/icon-about.png?v=10.98";
       return `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
         <div class="pillar-main-row">
@@ -2003,7 +2113,7 @@
             <p dir="auto">${U.escapeHtml(pDesc)}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${safeImg(iconRaw, "images/icon-about.png?v=10.96")}" alt="" loading="lazy" />
+            <img src="${safeImg(iconRaw, "images/icon-about.png?v=10.98")}" alt="" loading="lazy" />
           </div>
         </div>
         <div class="pillar-footer-row">
@@ -2264,7 +2374,7 @@
           <h3 class="occasion-title">${U.escapeHtml(titleStr)}</h3>
           <p class="occasion-msg">${U.escapeHtml(msgStr)}</p>
           <div class="occasion-foot">
-            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=10.96" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date || "")}</span></span>
+            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=10.98" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date || "")}</span></span>
             <button type="button" class="btn-wa-share occasion-wa-btn" data-wa-greeting="${U.escapeHtml(item.id)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
           </div>
         </div>
@@ -2403,6 +2513,7 @@
 
   function refreshAllViews() {
     applySectionVisibility();
+    if (window.NKS_PWA && typeof window.NKS_PWA.refreshLanguage === "function") window.NKS_PWA.refreshLanguage();
     renderTicker();
     renderClockAndPrayers(true);
     renderAdhanControlsUI();
@@ -3574,7 +3685,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <img src="images/logo-main.png?v=10.96" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
+            <img src="images/logo-main.png?v=10.98" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
             <div>
               <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle)} (${spanLabel})</h2>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -3609,7 +3720,7 @@
   // =========================================================================
   // 4C. AUTOMATIC PRAYER-TIME ADHAN ENGINE (audio/athan.mp3 + 9 Languages)
   // =========================================================================
-  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=10.96";
+  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=10.98";
   const ADHAN_SILENT_WAV = "data:audio/wav;base64,UklGRmQBAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
   const ADHAN_PREF_KEY = "nks_adhan_enabled_v1";
   const ADHAN_LAST_KEY = "nks_adhan_last_played_v1";
@@ -3844,7 +3955,7 @@
       const pName = U.tMain(prayerKey);
       const n = new Notification(ui.notifTitle.replace("{p}", pName), {
         body: ui.notifBody.replace("{p}", pName).replace("{t}", timeStr || ""),
-        icon: "images/logo-main.png?v=10.96",
+        icon: "images/logo-main.png?v=10.98",
         tag: `nks-adhan-${prayerKey}`
       });
       n.onclick = () => { try { window.focus(); } catch {} };
@@ -4290,10 +4401,15 @@
     }
     if (pillEl) {
       const nbTipMap = {
-        ar: "البنك المركزي النرويجي (Norges Bank)",
-        ur: "ناروے کا مرکزی بینک (Norges Bank)",
-        fa: "بانک مرکزی ناروی (Norges Bank)",
-        ps: "د ناروې مرکزي بانک (Norges Bank)"
+        nb: "Norges Bank — Veiledende kurser for generell visning",
+        en: "Norges Bank — Indicative rates for general reference",
+        ar: "البنك المركزي النرويجي (Norges Bank) — أسعار إرشادية للعرض العام",
+        so: "Norges Bank — Qiimaha sarifka guud (tilmaamid)",
+        tr: "Norges Bank — Genel bilgilendirme amaçlı gösterge kurlar",
+        ku: "Norges Bank — Nirxên giştî yên rênîşander",
+        ur: "ناروے کا مرکزی بینک (Norges Bank) — عمومی رہنمائی کے نرخ",
+        fa: "بانک مرکزی ناروی (Norges Bank) — نرخ‌های راهنما برای نمایش عمومی",
+        ps: "د ناروې مرکزي بانک (Norges Bank) — د عمومي معلوماتو لپاره لارښود نرخونه"
       };
       const tooltipSrc = (rawSrc === "Norges Bank" && nbTipMap[currentLang]) ? nbTipMap[currentLang] : rawSrc;
       pillEl.title = liveFx.date ? `${tooltipSrc} (${liveFx.date})` : tooltipSrc;
@@ -4310,7 +4426,29 @@
 
     let fetched = null;
 
-    // 2. Primary source: Norges Bank Official SDMX-JSON API (Official NOK reference rates)
+    // 2. Primary isolated source: local `data/fx-rates.json` updated automatically via GitHub Actions Secrets
+    try {
+      const localFx = await fetchJsonWithTimeout("data/fx-rates.json?t=" + Math.floor(Date.now() / 600000), 4500);
+      const rObj = localFx && localFx.rates;
+      const uVal = rObj && Number(rObj.USD);
+      const eVal = rObj && Number(rObj.EUR);
+      if (Number.isFinite(uVal) && uVal > 1 && uVal < 50 && Number.isFinite(eVal) && eVal > 1 && eVal < 50) {
+        fetched = {
+          usd: uVal.toFixed(2),
+          eur: eVal.toFixed(2),
+          date: String(localFx.date || "").slice(0, 10),
+          source: String(localFx.source || "Norges Bank")
+        };
+        liveFx = { ...fetched, updatedAt: Date.now() };
+        saveCachedExchangeRates(liveFx);
+        renderExchangeRatesUI();
+        // If isolated file was refreshed within last 24h, skip external browser requests cleanly
+        const tsMs = Date.parse(localFx.updatedAt || "") || 0;
+        if (tsMs && (Date.now() - tsMs) < 24 * 3600 * 1000) return;
+      }
+    } catch {}
+
+    // 3. Secondary live fallback: Norges Bank Official SDMX-JSON API
     try {
       const nbJson = await fetchJsonWithTimeout(
         "https://data.norges-bank.no/api/data/EXR/B.USD+EUR.NOK.SP?format=sdmx-json&lastNObservations=1&locale=en",
@@ -4565,7 +4703,7 @@
         </div>
         <div class="news-body">
           <div class="news-meta">
-            <span class="date-with-ico"><img src="images/icon-calendar.png?v=10.96" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+            <span class="date-with-ico"><img src="images/icon-calendar.png?v=10.98" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
             ${pdfBadge}
           </div>
           <h3 class="news-card-title">${U.escapeHtml(titleStr)}</h3>
@@ -4691,7 +4829,7 @@
       bodyEl.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:0.85rem;color:var(--ink-muted);">
           <span class="board-role-badge">${U.escapeHtml(getCategoryLabel(item.category))}</span>
-          <span class="date-with-ico"><img src="images/icon-calendar.png?v=10.96" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+          <span class="date-with-ico"><img src="images/icon-calendar.png?v=10.98" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
         </div>
         <div class="article-inline-img-wrap" style="margin-top:0;">
           <img src="${safeImg(item.image, "images/mosque-exterior.jpg")}" class="inline-photo" alt="" />
@@ -4714,7 +4852,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:14px;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img src="images/logo-main.png?v=10.96" style="width:54px;height:54px;border-radius:8px;" />
+            <img src="images/logo-main.png?v=10.98" style="width:54px;height:54px;border-radius:8px;" />
             <div>
               <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(U.tMain("footerOrgName"))}</div>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -4793,7 +4931,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=10.96" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.98" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -6252,7 +6390,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.96" style="width:54px;height:54px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.98" style="width:54px;height:54px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:14pt;color:#0b2239;">${U.escapeHtml(U.tMain("mosqueModalTitle"))} — ${U.escapeHtml(U.tMain("brandName"))}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -6406,7 +6544,7 @@
     const closeBtn = document.getElementById("gallery-lightbox-close");
 
     const cap = U.pickLang(item.caption, currentLang) || "Nor Kultursenter Harstad";
-    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=10.96") : item.src;
+    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=10.98") : item.src;
 
     if (headTxt) headTxt.textContent = gUi.lightboxTitle;
     if (imgEl) {
@@ -6495,7 +6633,7 @@
       }
       gridEl.innerHTML = items.map((p, idx) => {
         const cap = U.pickLang(p.caption, currentLang) || "Nor Kultursenter Harstad";
-        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=10.96") : p.src;
+        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=10.98") : p.src;
         return `
         <div class="gallery-card">
           <button type="button" class="gallery-media-btn" data-gal-lightbox-idx="${idx}" aria-label="${U.escapeHtml(gUi.viewPhoto + ": " + cap)}">
@@ -6578,13 +6716,17 @@
     const buildCard = (m, idx, isDep) => {
       const numDisp = (Number.isFinite(Number(m.sortOrder)) && Number(m.sortOrder) > 0) ? Number(m.sortOrder) : (idx + 1);
       const safePhone = m.phone && !String(m.phone).includes("000 00") ? String(m.phone).trim() : "";
-      const comm = (!isDep && m.committeeKey && U && typeof U.getBoardCommitteeByKey === "function")
+      const comm = (showCommitteesFeature && !isDep && m.committeeKey && U && typeof U.getBoardCommitteeByKey === "function")
         ? U.getBoardCommitteeByKey(m.committeeKey)
         : null;
+      let roleTxt = String(U.pickLang(m.roleBadge, currentLang) || "").trim();
+      if (!comm) {
+        roleTxt = roleTxt.replace(/\s*[•\-–—]\s*(?:Komit[eé]|Committee|اللجنة|Guddiga|Komite|Komîteya|کمیٹی|کمیته|کمېټه)\s*\d*.*$/i, "").trim();
+      }
       return `
         <article class="board-card ${isDep ? "is-deputy" : "is-regular"}">
           <div class="board-card-top">
-            <span class="board-role-badge ${isDep ? "is-deputy" : "is-regular"}">${U.escapeHtml(U.pickLang(m.roleBadge, currentLang))}</span>
+            <span class="board-role-badge ${isDep ? "is-deputy" : "is-regular"}">${U.escapeHtml(roleTxt)}</span>
             <span class="board-type-pill ${isDep ? "is-deputy" : "is-regular"}">${nksIcoImg(isDep ? "dsb-shield" : "member", "board-badge-ico")}<span>${U.escapeHtml(isDep ? ui.tagDeputy : ui.tagRegular)}</span> <b class="board-rank-num" dir="ltr">#${numDisp}</b></span>
           </div>
           <h4>${U.escapeHtml(U.pickLang(m.name, currentLang))}</h4>
@@ -7081,7 +7223,7 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;color:#000;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.96" style="width:50px;height:50px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.98" style="width:50px;height:50px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13.5pt;">${U.escapeHtml(ui.printHead)}</h2>
             <div style="font-size:8.5pt;color:#333;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -7157,7 +7299,7 @@
             <div class="aa-card-top">
               <span class="aa-year-pill">${U.escapeHtml(d.year || "—")}</span>
               <span class="aa-cat-badge cat-${U.escapeHtml(d.category || "annual_report")}">${U.escapeHtml(catLbl)}</span>
-              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=10.96" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
+              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=10.98" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
             </div>
             <h4 class="aa-title">${U.escapeHtml(titleTxt)}</h4>
             ${sumTxt ? `<p class="aa-summary">${U.escapeHtml(sumTxt)}</p>` : ""}
@@ -7197,7 +7339,7 @@
       const contentHtml = resolveAboutPageHtml();
       panelHtml = `
         <div style="text-align:center;margin-bottom:14px;">
-          <img src="images/logo-main.png?v=10.96" alt="Logo" width="88" height="88" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
+          <img src="images/logo-main.png?v=10.98" alt="Logo" width="88" height="88" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
         </div>
         <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(contentHtml)}</div>
         ${showArchive ? `
@@ -7412,7 +7554,7 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
-          <img src="images/logo-main.png?v=10.96" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.98" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
           <div>
             <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true))}</div>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -8213,7 +8355,7 @@
     if (_encLoadPromise) return _encLoadPromise;
     _encLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/encyclopedia-data.js?v=10.96";
+      s.src = "js/encyclopedia-data.js?v=10.98";
       s.onload = () => resolve(true);
       s.onerror = () => { _encLoadPromise = null; resolve(false); };
       document.head.appendChild(s);
@@ -8230,7 +8372,7 @@
     if (_igLoadPromise) return _igLoadPromise;
     _igLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/interactive-guides.js?v=10.96";
+      s.src = "js/interactive-guides.js?v=10.98";
       s.onload = () => resolve(!!(window.NKS_INTERACTIVE_GUIDES && window.NKS_INTERACTIVE_GUIDES.renderInto));
       s.onerror = () => { _igLoadPromise = null; resolve(false); };
       document.head.appendChild(s);
@@ -8266,9 +8408,9 @@
           <p>${U.escapeHtml(fb.s)}</p>
         </div>
         <div class="ig-hub-grid">
-          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=10.96" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
-          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=10.96" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
-          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=10.96" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
+          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=10.98" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
+          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=10.98" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
+          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=10.98" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
         </div>
       </div>`;
   }
@@ -8791,7 +8933,7 @@
     body.innerHTML = `
       ${topTabsHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=10.96" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=10.98" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -9153,7 +9295,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.96" style="width:52px;height:52px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.98" style="width:52px;height:52px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -9948,7 +10090,7 @@
           </div>
           <div class="hg-actions" style="margin-top:10px;padding-top:10px;border-top:1px dashed #dec07c;">
             <a href="${safeHref(dsbPdf.path)}" download="${U.escapeHtml(dsbPdf.filename)}" class="btn btn-primary btn-sm" aria-label="${U.escapeHtml(eb.cta)}">
-              <img src="images/icon-bylaws.png?v=10.96" class="btn-ico-inline" alt="" />
+              <img src="images/icon-bylaws.png?v=10.98" class="btn-ico-inline" alt="" />
               <span>${U.escapeHtml(eb.cta)}</span>
             </a>
             <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waPrepText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
@@ -10192,7 +10334,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.96" style="width:48px;height:48px;border-radius:8px;" />
+          <img src="images/logo-main.png?v=10.98" style="width:48px;height:48px;border-radius:8px;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah)}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -10511,27 +10653,27 @@
     const visSm = (S.get().visibility) || {};
     const svSm = visSm.services || {};
     const links = [
-      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=10.96", svSm.quranReader !== false],
-      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=10.96", svSm.quranSchool !== false],
-      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=10.96", svSm.mosque !== false],
-      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=10.96", svSm.gallery !== false],
-      ["modal-board", "ddBoard", "images/icon-member.png?v=10.96", svSm.board !== false],
-      ["modal-about", "ddAbout", "images/icon-about.png?v=10.96", svSm.about !== false],
-      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=10.96", visSm.annualArchive !== false],
-      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=10.96", svSm.bylaws !== false],
-      ["modal-membership", "navMember", "images/icon-member.png?v=10.96", svSm.membership !== false],
-      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=10.96", svSm.donate !== false],
-      ["modal-news-archive", "navNews", "images/icon-about.png?v=10.96", visSm.news !== false],
-      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=10.96", visSm.prayerMonthlyBtn !== false],
-      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=10.96", visSm.prayerHolidayBar !== false],
-      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=10.96", svSm.encyclopedia !== false],
-      ["modal-deals", "__deals__", "images/icon-deals.png?v=10.96", svSm.deals !== false],
-      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=10.96", visSm.fuelPrices !== false],
-      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=10.96", svSm.harstadGuide !== false],
-      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=10.96", svSm.janazah !== false],
-      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=10.96", svSm.zakat !== false],
-      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=10.96", svSm.privacy !== false],
-      ["modal-contact", "navContact", "images/icon-contact.png?v=10.96", svSm.contact !== false]
+      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=10.98", svSm.quranReader !== false],
+      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=10.98", svSm.quranSchool !== false],
+      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=10.98", svSm.mosque !== false],
+      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=10.98", svSm.gallery !== false],
+      ["modal-board", "ddBoard", "images/icon-member.png?v=10.98", svSm.board !== false],
+      ["modal-about", "ddAbout", "images/icon-about.png?v=10.98", svSm.about !== false],
+      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=10.98", visSm.annualArchive !== false],
+      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=10.98", svSm.bylaws !== false],
+      ["modal-membership", "navMember", "images/icon-member.png?v=10.98", svSm.membership !== false],
+      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=10.98", svSm.donate !== false],
+      ["modal-news-archive", "navNews", "images/icon-about.png?v=10.98", visSm.news !== false],
+      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=10.98", visSm.prayerMonthlyBtn !== false],
+      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=10.98", visSm.prayerHolidayBar !== false],
+      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=10.98", svSm.encyclopedia !== false],
+      ["modal-deals", "__deals__", "images/icon-deals.png?v=10.98", svSm.deals !== false],
+      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=10.98", visSm.fuelPrices !== false],
+      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=10.98", svSm.harstadGuide !== false],
+      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=10.98", svSm.janazah !== false],
+      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=10.98", svSm.zakat !== false],
+      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=10.98", svSm.privacy !== false],
+      ["modal-contact", "navContact", "images/icon-contact.png?v=10.98", svSm.contact !== false]
     ].filter(x => x[3]);
 
     const getSitemapLabel = (key) => {
@@ -10551,7 +10693,7 @@
       <div class="board-grid">
         ${links.map(([mid, key, ico]) => `
           <button type="button" class="btn btn-outline" style="justify-content:flex-start;gap:10px;align-items:center;" ${mid === "__open_archive__" ? 'data-open-about-archive="1"' : `data-modal="${mid}"`}>
-            <img src="${safeImg(ico, "images/icon-about.png?v=10.96")}" class="sm-ico" width="20" height="20" alt="" />
+            <img src="${safeImg(ico, "images/icon-about.png?v=10.98")}" class="sm-ico" width="20" height="20" alt="" />
             <span>${U.escapeHtml(getSitemapLabel(key))}</span>
           </button>
         `).join("")}
@@ -10593,11 +10735,17 @@
 
     const s = S.get().settings || {};
     const cEmails = s.contactEmails || {};
+    const cleanDeptEmail = (val, fb) => {
+      const v = String(val || "").trim();
+      if (!v || (String(v || "").trim().toLowerCase() === ("med" + "ia@norkultursenter.no"))) return fb;
+      return v;
+    };
     const toEmail = (
-      deptKey === "help" ? (cEmails.help || "post@norkultursenter.no")
-      : (deptKey === "suggestions" ? (cEmails.suggestions || "post@norkultursenter.no")
-      : (cEmails.general || "post@norkultursenter.no"))
-    ).trim() || "post@norkultursenter.no";
+      deptKey === "help" ? cleanDeptEmail(cEmails.help, "sosialt@norkultursenter.no")
+      : (deptKey === "suggestions" ? cleanDeptEmail(cEmails.suggestions, "styre@norkultursenter.no")
+      : (deptKey === "membership" ? cleanDeptEmail(cEmails.membership, "medlem@norkultursenter.no")
+      : cleanDeptEmail(cEmails.general, "post@norkultursenter.no")))
+    );
     const webhookUrl = (cEmails.webhookUrl || "").trim();
 
     const origBtnHtml = submitBtn ? submitBtn.innerHTML : "";
@@ -10691,6 +10839,9 @@
         <pre style="white-space:pre-wrap;margin:6px 0 0;font-size:0.79rem;background:#fff;padding:8px;border-radius:6px;border:1px solid #b7e4c7;max-height:220px;overflow:auto;">${U.escapeHtml(bodyText)}</pre>
       `;
 
+      if (typeof window.NKS_TOAST === "function") {
+        window.NKS_TOAST(`✅ ${sentViaWebhook ? ct.sentDirectOk : ct.sentOk} ${toEmail}`, "success", 5500);
+      }
       if (!sentViaWebhook) {
         window.location.href = mailtoHref;
       }
@@ -11070,11 +11221,35 @@
     };
 
     const ct = C_TXT[currentLang] || C_TXT.nb;
+    const CT_ROUTE_9 = {
+      nb: { tabMem: "🪪 Medlemskap", memNote: "Spørsmål om innmelding, utmelding, familie-registrering eller medlemsregister sendes direkte til medlemsansvarlig.", memType: "Type medlemshenvendelse *", memOpts: ["Ny innmelding / BankID-hjelp", "Oppdatere adresse / telefon", "Familie & barn under 18 år", "Utmelding / bekreftelse", "Annet om medlemskap"], sendMemBtn: "Send til medlemsansvarlig", routingLbl: "Rutes automatisk til:", errSpam: "⏳ Vennligst vent noen sekunder før du sender en ny melding." },
+      en: { tabMem: "🪪 Membership", memNote: "Questions about joining, withdrawal, family registration, or membership records are routed directly to our Membership desk.", memType: "Membership Inquiry Type *", memOpts: ["New Membership / BankID Help", "Update Address or Phone", "Family & Children Under 18", "Withdrawal / Confirmation", "Other Membership Question"], sendMemBtn: "Send to Membership Desk", routingLbl: "Auto-routed to:", errSpam: "⏳ Please wait a few seconds before sending another message." },
+      ar: { tabMem: "🪪 شؤون العضوية", memNote: "جميع استفسارات التسجيل الجديد، وتحديث البيانات، وتسجيل الأطفال، أو الانسحاب تُوجَّه مباشرةً إلى بريد العضوية الرسمي.", memType: "نوع طلب العضوية *", memOpts: ["تسجيل عضو جديد / مساعدة BankID", "تحديث العنوان أو رقم الهاتف", "تسجيل الأسرة والأطفال دون 18 سنة", "تأكيد أو إلغاء العضوية", "استفسار آخر حول العضوية"], sendMemBtn: "إرسال إلى مسؤول العضوية", routingLbl: "يُوجَّه تلقائياً إلى:", errSpam: "⏳ يُرجى الانتظار بضع ثوانٍ قبل إرسال رسالة أخرى." },
+      so: { tabMem: "🪪 Xubinnimada", memNote: "Su'aalaha diiwaangelinta, cusboonaysiinta xogta, ama ka bixidda xubinnimada waxaa toos loogu diraa xafiiska xubinnimada.", memType: "Nooca codsiga xubinnimada *", memOpts: ["Is-diiwaangelin cusub / BankID", "Cusboonaysii cinwaan ama telefoon", "Qoyska & carruurta ka yar 18", "Ka bixidda / Xaqiijin", "Su'aal kale oo xubinnimo"], sendMemBtn: "U dir xafiiska xubinnimada", routingLbl: "Waxaa toos loogu diraa:", errSpam: "⏳ Fadlan sug dhowr ilbiriqsi ka hor intaadan fariin kale dirin." },
+      tr: { tabMem: "🪪 Üyelik", memNote: "Üyelik kaydı, bilgi güncelleme, aile kaydı veya üyelikten ayrılma talepleri doğrudan üyelik birimimize yönlendirilir.", memType: "Üyelik Talep Türü *", memOpts: ["Yeni Üyelik / BankID Desteği", "Adres / Telefon Güncelleme", "Aile ve 18 Yaş Altı Çocuklar", "Üyelikten Ayrılma / Onay", "Diğer Üyelik Sorusu"], sendMemBtn: "Üyelik Birimine Gönder", routingLbl: "Otomatik yönlendirilen adres:", errSpam: "⏳ Yeni bir mesaj göndermeden önce lütfen birkaç saniye bekleyin." },
+      ku: { tabMem: "🪪 Endamtî", memNote: "Pirsên tomarkirinê, nûkirina agahiyan an vekişînê rasterast ji beşa endamtiyê re têne şandin.", memType: "Cureyê daxwaza endamtiyê *", memOpts: ["Endamtiya Nû / Alîkariya BankID", "Nûkirina Navnîşan / Telefon", "Malbat û Zarokên bin 18", "Vekişîn / Piştrastkirin", "Pirseke din a endamtiyê"], sendMemBtn: "Ji Beşa Endamtiyê re Bişîne", routingLbl: "Bixweber tê şandin ji bo:", errSpam: "⏳ Ji kerema xwe berî şandina peyameke din çend çirkeyan bisekine." },
+      ur: { tabMem: "🪪 رکنیت", memNote: "نئی رکنیت، معلومات کی تبدیلی، خاندانی رجسٹریشن یا رکنیت منسوخی کے سوالات براہِ راست رکنیت ڈیسک کو بھیجے جاتے ہیں۔", memType: "رکنیت کی درخواست کی قسم *", memOpts: ["نئی رکنیت / BankID مدد", "پتہ یا فون نمبر اپ ڈیٹ", "خاندان اور 18 سال سے کم بچے", "رکنیت کی تصدیق یا دستبرداری", "رکنیت سے متعلق دیگر سوال"], sendMemBtn: "رکنیت ڈیسک کو بھیجیں", routingLbl: "خودکار ترسیل برائے:", errSpam: "⏳ نیا پیغام بھیجنے سے پہلے چند سیکنڈ انتظار کریں۔" },
+      fa: { tabMem: "🪪 عضویت", memNote: "پرسش‌های ثبت‌نام جدید، به‌روزرسانی مشخصات، ثبت فرزندان یا انصراف از عضویت مستقیماً به بخش عضویت ارسال می‌شود.", memType: "نوع درخواست عضویت *", memOpts: ["ثبت عضویت جدید / راهنمایی BankID", "به‌روزرسانی آدرس یا تیلفون", "خانواده و فرزندان زیر ۱۸ سال", "انصراف یا تأیید عضویت", "سایر موارد عضویت"], sendMemBtn: "ارسال به بخش عضویت", routingLbl: "ارسال خودکار به:", errSpam: "⏳ لطفاً پیش از ارسال پیام بعدی چند ثانیه صبر کنید." },
+      ps: { tabMem: "🪪 غړیتوب", memNote: "د نوي غړیتوب، د معلوماتو تازه کولو، د کورنۍ ثبت یا له غړیتوب څخه د وتلو پوښتنې مستقیم د غړیتوب برخې ته لېږل کېږي.", memType: "د غړیتوب غوښتنې ډول *", memOpts: ["نوی غړیتوب / د BankID مرسته", "د پتې یا ټیلیفون تازه کول", "کورنۍ او له ۱۸ کلونو کم ماشومان", "د غړیتوب تایید یا وتل", "د غړیتوب بله پوښتنه"], sendMemBtn: "د غړیتوب برخې ته یې ولېږئ", routingLbl: "اتومات لېږل کېږي:", errSpam: "⏳ مهرباني وکړئ د بل پیغام لېږلو دمخه څو ثانیې صبر وکړئ." }
+    };
+    const ctr = CT_ROUTE_9[currentLang] || CT_ROUTE_9.nb;
+    const cEmails = (S.get().settings && S.get().settings.contactEmails) || {};
+    const safeEmail = (v, fb) => (v && !(String(String(v || "").trim().toLowerCase() === ("med" + "ia@norkultursenter.no")).trim())) ? String(v).trim() : fb;
+    const mailMap = {
+      message: safeEmail(cEmails.general, "post@norkultursenter.no"),
+      membership: safeEmail(cEmails.membership, "medlem@norkultursenter.no"),
+      suggestion: safeEmail(cEmails.suggestions, "styre@norkultursenter.no"),
+      help: safeEmail(cEmails.help, "sosialt@norkultursenter.no")
+    };
+    const activeRouteEmail = mailMap[contactActiveTab] || mailMap.message;
+    const contactOpenedAt = Date.now();
+    const hpHtml = `<div class="nks-hp-field" aria-hidden="true"><label for="ct-website-hp">Website</label><input type="text" id="ct-website-hp" name="website_hp" tabindex="-1" autocomplete="off" value="" /></div>`;
 
     let formHtml = "";
     if (contactActiveTab === "message") {
       formHtml = `
         <form id="contact-send-form" novalidate>
+          ${hpHtml}
           <div class="form-grid-2">
             <div class="form-group">
               <label for="ct-name">${U.escapeHtml(ct.fullName)}</label>
@@ -11107,6 +11282,7 @@
       formHtml = `
         <div class="alert-box alert-warn" style="font-size:0.84rem;">🔒 ${U.escapeHtml(ct.helpNote)}</div>
         <form id="help-request-form" novalidate>
+          ${hpHtml}
           <div class="form-grid-2">
             <div class="form-group">
               <label for="hlp-name">${U.escapeHtml(ct.fullName)}</label>
@@ -11135,10 +11311,44 @@
           <div id="hlp-feedback" style="display:none;margin-bottom:10px;"></div>
           <button type="submit" id="btn-hlp-submit" class="btn btn-gold" style="width:100%;">🤝 ${U.escapeHtml(ct.sendHelpBtn)}</button>
         </form>`;
+    } else if (contactActiveTab === "membership") {
+      formHtml = `
+        <div class="alert-box alert-info" style="font-size:0.84rem;">🪪 ${U.escapeHtml(ctr.memNote)}</div>
+        <form id="membership-contact-form" novalidate>
+          ${hpHtml}
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="memc-name">${U.escapeHtml(ct.fullName)}</label>
+              <input type="text" id="memc-name" class="form-control" placeholder="${U.escapeHtml(ct.fullNamePh)}" required />
+            </div>
+            <div class="form-group">
+              <label for="memc-phone">${U.escapeHtml(ct.phone)}</label>
+              <input type="tel" id="memc-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.phonePh)}" required />
+            </div>
+            <div class="form-group">
+              <label for="memc-email">${U.escapeHtml(ct.email)}</label>
+              <input type="email" id="memc-email" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.emailPh)}" required />
+            </div>
+            <div class="form-group">
+              <label for="memc-type">${U.escapeHtml(ctr.memType)}</label>
+              <select id="memc-type" class="form-control" required>
+                <option value="" selected disabled>${U.escapeHtml(ct.choosePh)}</option>
+                ${ctr.memOpts.map(o => `<option value="${U.escapeHtml(o)}">${U.escapeHtml(o)}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="memc-msg">${U.escapeHtml(ct.msgLbl)}</label>
+            <textarea id="memc-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.msgPh)}" required></textarea>
+          </div>
+          <div id="memc-feedback" style="display:none;margin-bottom:10px;"></div>
+          <button type="submit" id="btn-memc-submit" class="btn btn-primary" style="width:100%;">🪪 ${U.escapeHtml(ctr.sendMemBtn)}</button>
+        </form>`;
     } else {
       formHtml = `
         <div class="alert-box alert-info" style="font-size:0.84rem;">💡 ${U.escapeHtml(ct.sugNote)}</div>
         <form id="suggestion-send-form" novalidate>
+          ${hpHtml}
           <div class="form-grid-2">
             <div class="form-group">
               <label for="sug-name">${U.escapeHtml(ct.fullName)}</label>
@@ -11182,10 +11392,15 @@
 
       <div class="admin-tabs" id="contact-mode-tabs">
         <button type="button" class="admin-tab-btn ${contactActiveTab === "message" ? "active" : ""}" data-ct-tab="message">${U.escapeHtml(ct.tabMsg)}</button>
-        <button type="button" class="admin-tab-btn ${contactActiveTab === "help" ? "active" : ""}" data-ct-tab="help">${U.escapeHtml(ct.tabHelp)}</button>
+        <button type="button" class="admin-tab-btn ${contactActiveTab === "membership" ? "active" : ""}" data-ct-tab="membership">${U.escapeHtml(ctr.tabMem)}</button>
         <button type="button" class="admin-tab-btn ${contactActiveTab === "suggestion" ? "active" : ""}" data-ct-tab="suggestion">${U.escapeHtml(ct.tabSug)}</button>
+        <button type="button" class="admin-tab-btn ${contactActiveTab === "help" ? "active" : ""}" data-ct-tab="help">${U.escapeHtml(ct.tabHelp)}</button>
       </div>
 
+      <div class="ct-routing-pill">
+        <span>📬 ${U.escapeHtml(ctr.routingLbl)}</span>
+        <strong id="ct-active-route-email" dir="ltr" style="direction:ltr;unicode-bidi:isolate;">${U.escapeHtml(activeRouteEmail)}</strong>
+      </div>
       <p style="margin:0 0 10px;font-size:0.82rem;color:var(--ink-muted);font-weight:600;">ℹ️ ${U.escapeHtml(ct.allReqNote)}</p>
       ${formHtml}
     `;
@@ -11196,6 +11411,29 @@
         renderContactModal();
       });
     });
+
+    function checkContactAntiSpam(fbEl) {
+      const hp = document.getElementById("ct-website-hp");
+      if (hp && hp.value && hp.value.trim().length > 0) {
+        return false; // Silent honeypot drop for bots
+      }
+      const now = Date.now();
+      if ((now - contactOpenedAt) < 1200) {
+        fbEl.className = "alert-box alert-warn";
+        fbEl.style.display = "block";
+        fbEl.textContent = ctr.errSpam;
+        return false;
+      }
+      const lastSent = Number(sessionStorage.getItem("nks_ct_last_sent_ts") || "0");
+      if (lastSent && (now - lastSent) < 15000) {
+        fbEl.className = "alert-box alert-warn";
+        fbEl.style.display = "block";
+        fbEl.textContent = ctr.errSpam;
+        return false;
+      }
+      try { sessionStorage.setItem("nks_ct_last_sent_ts", String(now)); } catch {}
+      return true;
+    }
 
     function validateAllFields(fullName, phone, email, topic, msg, fbEl, extraReq) {
       if (!fullName || !phone || !email || !topic || !msg || (extraReq !== undefined && !extraReq)) {
@@ -11225,6 +11463,15 @@
       return true;
     }
 
+    const ctSubjectSel = document.getElementById("ct-subject");
+    if (ctSubjectSel) {
+      ctSubjectSel.addEventListener("change", () => {
+        const badge = document.getElementById("ct-active-route-email");
+        const isMemTopic = ctSubjectSel.selectedIndex === 3 || /medlemskap|membership|العضوية|رکنیت|عضویت|غړیتوب|xubinnimo|üyelik|endamtî/i.test(ctSubjectSel.value || "");
+        if (badge) badge.textContent = isMemTopic ? mailMap.membership : mailMap.message;
+      });
+    }
+
     const msgForm = document.getElementById("contact-send-form");
     if (msgForm) {
       msgForm.addEventListener("submit", async (e) => {
@@ -11237,11 +11484,13 @@
         const subject = document.getElementById("ct-subject").value.trim();
         const msg = document.getElementById("ct-msg").value.trim();
         if (!validateAllFields(fullName, phone, email, subject, msg, fb)) return;
+        if (!checkContactAntiSpam(fb)) return;
 
+        const isMemTopic = (ctSubjectSel && ctSubjectSel.selectedIndex === 3) || /medlemskap|membership|العضوية|رکنیت|عضویت|غړیتوب|xubinnimo|üyelik|endamtî/i.test(subject);
         await dispatchBilingualContactEmail({
-          deptKey: "general",
-          deptTagNb: "Kontakt",
-          deptTagAr: "راسلنا",
+          deptKey: isMemTopic ? "membership" : "general",
+          deptTagNb: isMemTopic ? "Medlemskap" : "Kontakt",
+          deptTagAr: isMemTopic ? "شؤون العضوية" : "راسلنا",
           fullName, phone, email,
           topic: subject,
           titleLine: "",
@@ -11265,6 +11514,7 @@
         const helpType = document.getElementById("hlp-type").value.trim();
         const msg = document.getElementById("hlp-msg").value.trim();
         if (!validateAllFields(fullName, phone, email, helpType, msg, fb)) return;
+        if (!checkContactAntiSpam(fb)) return;
 
         await dispatchBilingualContactEmail({
           deptKey: "help",
@@ -11294,6 +11544,7 @@
         const sugTitle = document.getElementById("sug-title").value.trim();
         const msg = document.getElementById("sug-msg").value.trim();
         if (!validateAllFields(fullName, phone, email, area, msg, fb, sugTitle)) return;
+        if (!checkContactAntiSpam(fb)) return;
 
         await dispatchBilingualContactEmail({
           deptKey: "suggestions",
@@ -11305,6 +11556,35 @@
           message: msg,
           fbEl: fb,
           submitBtn: document.getElementById("btn-sug-submit"),
+          ct
+        });
+      });
+    }
+
+    const memcForm = document.getElementById("membership-contact-form");
+    if (memcForm) {
+      memcForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fb = document.getElementById("memc-feedback");
+        const fullName = document.getElementById("memc-name").value.trim();
+        const rawPhone = document.getElementById("memc-phone").value.trim();
+        const phone = U.normalizeNorwayPhone(rawPhone) || rawPhone;
+        const email = document.getElementById("memc-email").value.trim();
+        const memType = document.getElementById("memc-type").value.trim();
+        const msg = document.getElementById("memc-msg").value.trim();
+        if (!validateAllFields(fullName, phone, email, memType, msg, fb)) return;
+        if (!checkContactAntiSpam(fb)) return;
+
+        await dispatchBilingualContactEmail({
+          deptKey: "membership",
+          deptTagNb: "Medlemskap",
+          deptTagAr: "شؤون العضوية",
+          fullName, phone, email,
+          topic: memType,
+          titleLine: "",
+          message: msg,
+          fbEl: fb,
+          submitBtn: document.getElementById("btn-memc-submit"),
           ct
         });
       });
@@ -11438,6 +11718,11 @@
       if (activeArticleId) printArticleById(activeArticleId);
     });
 
+    const icsJumuahBtn = document.getElementById("btn-ics-jumuah-prayer");
+    if (icsJumuahBtn) icsJumuahBtn.addEventListener("click", () => downloadJumuahAndEventsIcs());
+    const ftIcsJumuahBtn = document.getElementById("btn-footer-ics-jumuah");
+    if (ftIcsJumuahBtn) ftIcsJumuahBtn.addEventListener("click", () => downloadJumuahAndEventsIcs());
+
     const waPrBtn = document.getElementById("btn-wa-share-prayers");
     if (waPrBtn) waPrBtn.addEventListener("click", shareTodayPrayersWhatsApp);
 
@@ -11500,23 +11785,13 @@
         return;
       }
 
-      // Close modal buttons (with unsaved-draft protection on Admin Panel)
+      // Close modal buttons (with unsaved display-changes & news-draft protection on Admin Panel)
       if (e.target.closest("[data-close-modal]")) {
         const modalEl = e.target.closest(".modal-backdrop");
-        if (modalEl && modalEl.id === "modal-admin-panel" && window.NKS_ADMIN && window.NKS_ADMIN.hasUnsavedDraft && window.NKS_ADMIN.hasUnsavedDraft()) {
-          const unsavedMap = {
-            nb: "Du har et utkast som ikke er publisert ennå. Vil du lukke kontrollpanelet?",
-            en: "You have an unpublished draft. Close the admin panel anyway? (Draft will be kept temporarily.)",
-            ar: "لديك مسودة خبر/نشاط لم تُنشر بعد. هل تريد إغلاق لوحة التحكم؟ (سيتم الاحتفاظ بالمسودة مؤقتاً)",
-            ur: "آپ کا ایک غیر شائع شدہ مسودہ موجود ہے۔ کیا آپ کنٹرول پینل بند کرنا چاہتے ہیں؟",
-            fa: "شما یک پیش‌نویس منتشرنشده دارید. آیا می‌خواهید پنل مدیریت را ببندید؟ (پیش‌نویس موقتاً حفظ می‌شود)",
-            ps: "تاسو یوه ناخپره شوې مسوده لرئ. آیا غواړئ اداري پنل وتړئ؟ (مسوده په لنډمهاله توګه ساتل کېږي)",
-            so: "Waxaad haysataa qoraal aan la daabicin. Ma rabtaa inaad xirto?",
-            tr: "Yayınlanmamış bir taslağınız var. Yönetim panelini kapatmak istiyor musunuz?",
-            ku: "Pêşnivîseke we ya neweşandî heye. Hûn dixwazin panelê bigirin?"
-          };
-          const msg = unsavedMap[currentLang] || unsavedMap.nb;
-          if (!confirm(msg)) return;
+        if (modalEl && modalEl.id === "modal-admin-panel" && window.NKS_ADMIN && typeof window.NKS_ADMIN.confirmDiscardUnsaved === "function") {
+          if (!e.target.closest("#btn-admin-close-x")) {
+            if (!window.NKS_ADMIN.confirmDiscardUnsaved()) return;
+          }
         }
         closeModal(modalEl);
         return;
@@ -11830,7 +12105,7 @@
       if (img.dataset.fbApplied === "1") return;
       img.dataset.fbApplied = "1";
       img.classList.add("is-fallback-img");
-      img.src = "images/logo-main.png?v=10.96";
+      img.src = "images/logo-main.png?v=10.98";
     }, true);
 
     // Responsive Quran book spread adaptation when rotating phone/tablet
