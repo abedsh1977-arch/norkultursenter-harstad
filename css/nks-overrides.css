@@ -5434,3 +5434,221 @@ html[dir="rtl"] button#btn-open-monthly-plan {
   font-weight: 800;
   white-space: nowrap;
 }
+
+
+/* --- nks-v11.08-yr-weather-visuals-and-harstad-deals-polish --- */
+.weather-condition-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px !important;
+  min-height: 44px;
+}
+.yr-wx-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.yr-wx-svg {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28));
+}
+.yr-wx-text-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.yr-wx-desc {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+.yr-wx-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.wx-metric-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 99px;
+  padding: 1px 7px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+/* Harstad Deals Enhanced Layout & Uniform Card Polish */
+.deals-agg-box {
+  background: linear-gradient(135deg, #f8fbff 0%, #fffbf0 100%);
+  border: 1px solid #d7e2ee;
+  border-inline-start: 4px solid #c99738;
+  border-radius: 12px;
+  padding: 11px 13px;
+  margin-bottom: 12px;
+}
+.deals-subhead {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #0b2239;
+  margin-bottom: 8px;
+}
+.deals-agg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+.deals-agg-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #dbe4ee;
+  border-radius: 10px;
+  padding: 9px 11px;
+}
+.deals-agg-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.deals-agg-info strong {
+  font-size: 0.88rem;
+  color: #0b2239;
+}
+.deals-agg-info span {
+  font-size: 0.77rem;
+  color: #475569;
+  line-height: 1.4;
+}
+.deals-brand-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 32px;
+  padding: 0 7px;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+  box-shadow: 0 2px 5px rgba(11, 34, 57, 0.14);
+}
+.deals-brand-chip.is-sm {
+  min-width: 38px;
+  height: 26px;
+  font-size: 0.66rem;
+  border-radius: 7px;
+}
+.deals-toolbar {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.deals-search-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.deals-search-row input {
+  flex: 1;
+  min-width: 180px;
+}
+.deals-uniform-grid .deal-card,
+.hg-grid .hg-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+.deal-card-body {
+  flex: 1;
+}
+.deal-title-with-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.deal-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 9px;
+  margin-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+.deal-card-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.deal-fav-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, background 0.15s, color 0.15s;
+}
+.deal-fav-btn:hover {
+  transform: scale(1.1);
+  border-color: #c99738;
+  color: #b45309;
+}
+.deal-fav-btn.active {
+  background: #fef3c7;
+  border-color: #c99738;
+  color: #b45309;
+}
+.deal-card.is-deal-fav {
+  background: #fffdf7;
+  box-shadow: 0 3px 12px rgba(201, 151, 56, 0.14);
+}
+.deal-urgent-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.deal-meta-dates.is-urgent-date {
+  color: #b91c1c !important;
+  font-weight: 800;
+}

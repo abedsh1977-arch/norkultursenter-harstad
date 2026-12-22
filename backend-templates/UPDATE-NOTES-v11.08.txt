@@ -1,0 +1,25 @@
+NOR KULTURSENTER HARSTAD — YR.NO WEATHER & HARSTAD DEALS POLISH (v11.08)
+========================================================================
+Total files in package: 16 (ZERO repeated images — strictly < 100 GitHub limit!)
+
+What is new in v11.08:
+ 1. YR.NO-STYLE WEATHER ILLUSTRATIONS: Replaced single emoji with crisp multicolor inline SVG illustrations (clear day/night, partly cloudy day/night, cloudy, rain, sleet, snow, fog, thunder + wind gust overlay) powered by MET Norway (Yr.no model) with live wind speed (m/s), feels-like temp, and precipitation (mm) across all 9 languages.
+ 2. ENHANCED HARSTAD DEALS (#modal-deals): Featured top bar for comparison platforms (eTilbudsavis & Mattilbud), category filters (All / Groceries / Home & Family / Electronics), live search bar, Norwegian chain brand-color badges, urgent countdown pills (<= 3 days), and GDPR-safe local favorite store pinning.
+ 3. UNIFORM CARD ALIGNMENT: Clean bottom action bar alignment across Harstad Deals and Harstad Guide card grids in RTL & LTR.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

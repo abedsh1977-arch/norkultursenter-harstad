@@ -35,7 +35,7 @@
   }
 
   function nksIcoImg(iconKey, cls) {
-    return `<img src="images/icon-${iconKey}.png?v=11.07" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
+    return `<img src="images/icon-${iconKey}.png?v=11.08" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
   }
 
   function getSiteCms() {
@@ -108,7 +108,7 @@
   let familyChildrenDraft = [];
 
   // Cached live weather & FX state
-  let liveWeather = { temp: null, code: null, sunrise: null, sunset: null, loaded: false };
+  let liveWeather = { temp: null, apparentTemp: null, windSpeed: null, precip: null, isDay: 1, code: null, sunrise: null, sunset: null, isMet: false, loaded: false };
   const FX_CACHE_KEY = "nks_fx_rates_cache_v1";
   let liveFx = { usd: null, eur: null, date: "", source: "", updatedAt: 0 };
 
@@ -613,6 +613,46 @@
   };
 
   let dealsActiveTab = "weekly"; // "weekly" | "local"
+  let dealsActiveCat = "all"; // "all" | "gro" | "home" | "tech"
+  let dealsSearchQuery = "";
+  let dealsFavOnly = false;
+
+  const DEAL_BRAND_META = {
+    wk_etilbudsavis: { code: "eT", bg: "#0b2239", fg: "#f6dc9b", border: "#c99738" },
+    wk_mattilbud: { code: "MT", bg: "#0f766e", fg: "#ffffff", border: "#5eead4" },
+    wk_rema: { code: "R1000", bg: "#00509e", fg: "#ffffff", border: "#60a5fa" },
+    wk_kiwi: { code: "KIWI", bg: "#2e8b22", fg: "#ffffff", border: "#86efac" },
+    wk_extra: { code: "EXTRA", bg: "#c8102e", fg: "#ffffff", border: "#fca5a5" },
+    wk_coop: { code: "COOP", bg: "#b91c1c", fg: "#fef08a", border: "#f87171" },
+    wk_joker: { code: "JOKER", bg: "#15803d", fg: "#fef08a", border: "#4ade80" },
+    wk_europris: { code: "EP", bg: "#ea580c", fg: "#ffffff", border: "#fdba74" },
+    wk_elkjop: { code: "ELK", bg: "#1e3a8a", fg: "#ffffff", border: "#93c5fd" }
+  };
+
+  const DEALS_EXTRA_I18N = {
+    nb: { searchPh: "🔎 Søk etter butikk eller tilbud...", aggHead: "⭐ Samleplattformer for alle kundeaviser", storesHead: "🏪 Butikkjeder i Harstad", favFilter: "⭐ Favoritter", pinStore: "Fest som favoritt", unpinStore: "Fjern favoritt", noMatch: "Ingen butikker eller tilbud matcher søket ditt.", urgentTag: "🔥 Haster" },
+    en: { searchPh: "🔎 Search stores or deals...", aggHead: "⭐ All-in-One Weekly Flyer Platforms", storesHead: "🏪 Harstad Store Chains", favFilter: "⭐ Favorites", pinStore: "Pin favorite store", unpinStore: "Remove favorite", noMatch: "No stores or deals match your filter.", urgentTag: "🔥 Ending soon" },
+    ar: { searchPh: "🔎 ابحث عن متجر أو عرض في هارستاد...", aggHead: "⭐ منصّات مقارنة جميع نشرات العروض الأسبوعية", storesHead: "🏪 سلاسل المتاجر في هارستاد", favFilter: "⭐ المفضّلة", pinStore: "تثبيت في المفضلة", unpinStore: "إزالة من المفضلة", noMatch: "لا توجد متاجر أو عروض مطابقة لبحثك.", urgentTag: "🔥 ينتهي قريباً" },
+    so: { searchPh: "🔎 Raadi dukaan ama qiimo-dhimis...", aggHead: "⭐ Goobaha Isku-darka Qiimo-dhimiska", storesHead: "🏪 Dukaamada Harstad", favFilter: "⭐ La jecel yahay", pinStore: "Ku dar kuwa la jecel yahay", unpinStore: "Ka saar", noMatch: "Wax u dhigma lama helin.", urgentTag: "🔥 Dhammaanaya" },
+    tr: { searchPh: "🔎 Mağaza veya indirim ara...", aggHead: "⭐ Tüm Broşürleri Karşılaştıran Platformlar", storesHead: "🏪 Harstad Mağaza Zincirleri", favFilter: "⭐ Favoriler", pinStore: "Favorilere ekle", unpinStore: "Favorilerden çıkar", noMatch: "Aramanızla eşleşen mağaza veya fırsat yok.", urgentTag: "🔥 Bitmek üzere" },
+    ku: { searchPh: "🔎 Li firoşgeh an daxistinê bigere...", aggHead: "⭐ Platformên Berawirdkirina Hemû Katalogan", storesHead: "🏪 Zincîreyên Firoşgehan li Harstad", favFilter: "⭐ Bijarte", pinStore: "Li bijartiyan zêde bike", unpinStore: "Ji bijartiyan rake", noMatch: "Tu encam nehat dîtin.", urgentTag: "🔥 Zû diqede" },
+    ur: { searchPh: "🔎 اسٹور یا رعایت تلاش کریں...", aggHead: "⭐ تمام ہفتہ وار اشتہارات کے جامع پلیٹ فارمز", storesHead: "🏪 ہارسٹاڈ کے بڑے اسٹورز", favFilter: "⭐ پسندیدہ", pinStore: "پسندیدہ میں شامل کریں", unpinStore: "پسندیدہ سے ہٹائیں", noMatch: "کوئی مماثل اسٹور یا آفر نہیں ملی۔", urgentTag: "🔥 جلد ختم" },
+    fa: { searchPh: "🔎 جستجوی فروشگاه یا تخفیف...", aggHead: "⭐ پلتفرم‌های جامع مقایسه همه تخفیف‌ها", storesHead: "🏪 فروشگاه‌های زنجیره‌ای هارستاد", favFilter: "⭐ برگزیده‌ها", pinStore: "افزودن به برگزیده‌ها", unpinStore: "حذف از برگزیده‌ها", noMatch: "موردی مطابق جستجوی شما یافت نشد.", urgentTag: "🔥 رو به پایان" },
+    ps: { searchPh: "🔎 پلورنځی یا تخفیف ولټوئ...", aggHead: "⭐ د ټولو اوونیزو تخفیفونو جامع پلیټفارمونه", storesHead: "🏪 د هارسټاد لوی پلورنځي", favFilter: "⭐ خوښ شوي", pinStore: "په خوښ شویو کې ثبت کړئ", unpinStore: "لرې کړئ", noMatch: "ستاسو له لټون سره سم څه ونه موندل شول.", urgentTag: "🔥 ژر پای ته رسېږي" }
+  };
+
+  function getDealsExtraUi() {
+    return DEALS_EXTRA_I18N[currentLang] || DEALS_EXTRA_I18N.nb;
+  }
+  function loadDealFavs() {
+    try {
+      const a = JSON.parse(localStorage.getItem("nks_fav_deal_stores_v1") || "[]");
+      return new Set(Array.isArray(a) ? a : []);
+    } catch { return new Set(); }
+  }
+  function saveDealFavs(setObj) {
+    try { localStorage.setItem("nks_fav_deal_stores_v1", JSON.stringify(Array.from(setObj).slice(0, 50))); } catch {}
+  }
   let highlightedDealId = "";
 
   function getHarstadIsoWeekInfo() {
@@ -673,13 +713,13 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=11.07" class="wa-ico-img" alt="" />';
+    return '<img src="images/icon-whatsapp.png?v=11.08" class="wa-ico-img" alt="" />';
   }
   function printIconImgHtml() {
-    return '<img src="images/icon-print.png?v=11.07" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-print.png?v=11.08" class="act-ico-img" alt="" />';
   }
   function calIconImgHtml() {
-    return '<img src="images/icon-calendar.png?v=11.07" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-calendar.png?v=11.08" class="act-ico-img" alt="" />';
   }
 
   function updateWaIcsLabels() {
@@ -1180,9 +1220,11 @@
     const body = document.getElementById("deals-modal-body");
     if (!body) return;
     const ui = getDealsUi();
+    const xui = getDealsExtraUi();
     const wk = getHarstadIsoWeekInfo();
     const wkStores = getVisibleWeeklyDealStores();
     const deals = getActiveDeals();
+    const favSet = loadDealFavs();
 
     const fp = getCombinedDealsAlertFingerprint();
     if (fp) {
@@ -1198,6 +1240,7 @@
 
     const origin = getSiteOriginUrl();
     const today = getTodayHarstadISO();
+    const q = dealsSearchQuery.trim().toLowerCase();
     const catLbl = (c) => c === "gro" ? ui.catGro : (c === "home" ? ui.catHome : (c === "tech" ? ui.catTech : ui.catAll));
 
     const tabsHtml = `
@@ -1208,8 +1251,61 @@
 
     let contentHtml = "";
     if (dealsActiveTab === "weekly" && wkStores.length) {
-      const weeklyCards = wkStores.map(st => {
+      const aggStores = wkStores.filter(st => st.cat === "all");
+      const chainStoresAll = wkStores.filter(st => st.cat !== "all");
+      const catKeys = ["all", "gro", "home", "tech"];
+      const catCounts = {
+        all: chainStoresAll.length,
+        gro: chainStoresAll.filter(s => s.cat === "gro").length,
+        home: chainStoresAll.filter(s => s.cat === "home").length,
+        tech: chainStoresAll.filter(s => s.cat === "tech").length
+      };
+
+      const filteredChains = chainStoresAll.filter(st => {
+        if (dealsActiveCat !== "all" && st.cat !== dealsActiveCat) return false;
+        if (dealsFavOnly && !favSet.has(st.id)) return false;
+        if (q) {
+          const hay = (st.name + " " + U.pickLang(st.desc, currentLang) + " " + catLbl(st.cat)).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => (favSet.has(b.id) ? 1 : 0) - (favSet.has(a.id) ? 1 : 0));
+
+      const aggBannerHtml = aggStores.length ? `
+        <div class="deals-agg-box">
+          <div class="deals-subhead">${U.escapeHtml(xui.aggHead)}</div>
+          <div class="deals-agg-grid">
+            ${aggStores.map(st => {
+              const desc = U.pickLang(st.desc, currentLang);
+              const bm = DEAL_BRAND_META[st.id] || { code: "★", bg: "#0b2239", fg: "#f6dc9b", border: "#c99738" };
+              return `
+                <div class="deals-agg-card">
+                  <div class="deals-brand-chip" style="background:${bm.bg};color:${bm.fg};border-color:${bm.border};" aria-hidden="true">${U.escapeHtml(bm.code)}</div>
+                  <div class="deals-agg-info">
+                    <strong>${U.escapeHtml(st.name)}</strong>
+                    <span>${U.escapeHtml(desc)}</span>
+                  </div>
+                  <a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm" style="white-space:nowrap;">${U.escapeHtml(ui.openWeeklyBtn)}</a>
+                </div>`;
+            }).join("")}
+          </div>
+        </div>` : "";
+
+      const filterBarHtml = `
+        <div class="deals-toolbar">
+          <div class="deals-search-row">
+            <input type="search" id="deals-search-input" class="form-control" value="${U.escapeHtml(dealsSearchQuery)}" placeholder="${U.escapeHtml(xui.searchPh)}" />
+            <button type="button" class="btn ${dealsFavOnly ? "btn-primary" : "btn-outline"} btn-sm" id="btn-deals-fav-filter" style="white-space:nowrap;">${U.escapeHtml(xui.favFilter)} (${favSet.size})</button>
+          </div>
+          <div class="filter-pills" style="margin:0;">
+            ${catKeys.map(ck => `<button type="button" class="filter-pill ${dealsActiveCat === ck ? "active" : ""}" data-deals-cat="${ck}">${U.escapeHtml(catLbl(ck))} (${catCounts[ck] || 0})</button>`).join("")}
+          </div>
+        </div>`;
+
+      const weeklyCards = filteredChains.length ? filteredChains.map(st => {
         const desc = U.pickLang(st.desc, currentLang);
+        const isFav = favSet.has(st.id);
+        const bm = DEAL_BRAND_META[st.id] || { code: st.name.slice(0, 2).toUpperCase(), bg: "#102e4a", fg: "#ffffff", border: "#c99738" };
         const directUrl = `${origin}?open=deals&tab=weekly`;
         const waText = [
           `🏷️ *${st.name}* (${ui.weekPrefix} ${wk.weekNum} • ${wk.rangeDisp})`,
@@ -1219,34 +1315,60 @@
           `🌐 ${directUrl}`
         ].filter(Boolean).join("\n");
         return `
-          <article class="deal-card">
-            <div>
+          <article class="deal-card ${isFav ? "is-deal-fav" : ""}" style="border-top:3px solid ${bm.bg};">
+            <div class="deal-card-body">
               <div class="deal-card-top">
-                <div>
-                  <h4 style="margin:0;color:var(--andalus-deep);">${st.icon} ${U.escapeHtml(st.name)}</h4>
+                <div class="deal-title-with-brand">
+                  <span class="deals-brand-chip is-sm" style="background:${bm.bg};color:${bm.fg};border-color:${bm.border};" aria-hidden="true">${U.escapeHtml(bm.code)}</span>
+                  <h4 style="margin:0;color:var(--andalus-deep);">${U.escapeHtml(st.name)}</h4>
                 </div>
-                <span class="deal-badge">${U.escapeHtml(catLbl(st.cat))}</span>
+                <div style="display:flex;align-items:center;gap:5px;">
+                  <span class="deal-badge">${U.escapeHtml(catLbl(st.cat))}</span>
+                  <button type="button" class="deal-fav-btn ${isFav ? "active" : ""}" data-deal-fav-id="${U.escapeHtml(st.id)}" title="${U.escapeHtml(isFav ? xui.unpinStore : xui.pinStore)}" aria-label="${U.escapeHtml(isFav ? xui.unpinStore : xui.pinStore)}">${isFav ? "★" : "☆"}</button>
+                </div>
               </div>
               <p style="margin:8px 0 0;font-size:0.85rem;color:var(--ink-muted);line-height:1.6;">${U.escapeHtml(desc)}</p>
             </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px dashed var(--border);">
-              <span class="deal-meta-dates date-with-ico"><img src="images/icon-calendar.png?v=11.07" class="date-ico-inline" alt="" /><span>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span></span>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <div class="deal-card-foot">
+              <span class="deal-meta-dates date-with-ico"><img src="images/icon-calendar.png?v=11.08" class="date-ico-inline" alt="" width="16" height="16" /><span>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (<span dir="ltr">${U.escapeHtml(wk.rangeDisp)}</span>)</span></span>
+              <div class="deal-card-actions">
                 <a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.openWeeklyBtn)}</a>
                 <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
               </div>
             </div>
           </article>`;
-      }).join("");
+      }).join("") : `<div class="alert-box alert-info">${U.escapeHtml(xui.noMatch)}</div>`;
 
       contentHtml = `
-        <p class="alert-box alert-info" style="font-size:0.85rem;">📅 <strong>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</strong> — ${U.escapeHtml(ui.weeklyIntro)}</p>
-        <div class="hg-grid">${weeklyCards}</div>`;
+        <p class="alert-box alert-info" style="font-size:0.85rem;margin-bottom:10px;">📅 <strong>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (<span dir="ltr">${U.escapeHtml(wk.rangeDisp)}</span>)</strong> — ${U.escapeHtml(ui.weeklyIntro)}</p>
+        ${aggBannerHtml}
+        ${filterBarHtml}
+        <div class="deals-subhead" style="margin:10px 0 8px;">${U.escapeHtml(xui.storesHead)}</div>
+        <div class="hg-grid deals-uniform-grid">${weeklyCards}</div>`;
     } else {
-      const cards = deals.map(d => {
+      const filteredLocal = deals.filter(d => {
+        if (dealsFavOnly && !favSet.has(d.id)) return false;
+        if (q) {
+          const hay = (U.pickLang(d.title, currentLang) + " " + (d.storeName || "") + " " + U.pickLang(d.desc, currentLang)).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => (favSet.has(b.id) ? 1 : 0) - (favSet.has(a.id) ? 1 : 0));
+
+      const localSearchHtml = deals.length ? `
+        <div class="deals-toolbar" style="margin-bottom:10px;">
+          <div class="deals-search-row">
+            <input type="search" id="deals-search-input" class="form-control" value="${U.escapeHtml(dealsSearchQuery)}" placeholder="${U.escapeHtml(xui.searchPh)}" />
+            <button type="button" class="btn ${dealsFavOnly ? "btn-primary" : "btn-outline"} btn-sm" id="btn-deals-fav-filter" style="white-space:nowrap;">${U.escapeHtml(xui.favFilter)} (${favSet.size})</button>
+          </div>
+        </div>` : "";
+
+      const cards = filteredLocal.map(d => {
         const title = U.pickLang(d.title, currentLang);
         const desc = U.pickLang(d.desc, currentLang);
         const daysLeft = d.endDate ? diffIsoDays(today, d.endDate) : 99;
+        const isUrgent = Boolean(d.endDate && daysLeft <= 3);
+        const isFav = favSet.has(d.id);
         const mapHref = d.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((d.storeName || "") + " " + (d.address || "Harstad"))}`;
         const directUrl = `${origin}?open=deals&id=${encodeURIComponent(d.id)}`;
         const waText = [
@@ -1260,20 +1382,24 @@
         ].filter(Boolean).join("\n");
         const isHl = highlightedDealId && highlightedDealId === d.id;
         return `
-          <article class="deal-card ${isHl ? "is-highlighted" : ""}" data-deal-card-id="${U.escapeHtml(d.id)}">
-            <div>
+          <article class="deal-card ${isHl ? "is-highlighted" : ""} ${isFav ? "is-deal-fav" : ""}" data-deal-card-id="${U.escapeHtml(d.id)}">
+            <div class="deal-card-body">
               <div class="deal-card-top">
                 <div>
                   <h4 style="margin:0;color:var(--andalus-deep);">${U.escapeHtml(title)}</h4>
                   <div style="font-size:0.82rem;font-weight:700;color:var(--andalus-royal);margin-top:3px;">🏪 ${U.escapeHtml(d.storeName || "")}${d.address ? ` • ${U.escapeHtml(d.address)}` : ""}</div>
                 </div>
-                ${d.badge ? `<span class="deal-badge">${U.escapeHtml(d.badge)}</span>` : ""}
+                <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;">
+                  ${isUrgent ? `<span class="deal-urgent-badge">${U.escapeHtml(xui.urgentTag)}</span>` : ""}
+                  ${d.badge ? `<span class="deal-badge">${U.escapeHtml(d.badge)}</span>` : ""}
+                  <button type="button" class="deal-fav-btn ${isFav ? "active" : ""}" data-deal-fav-id="${U.escapeHtml(d.id)}" title="${U.escapeHtml(isFav ? xui.unpinStore : xui.pinStore)}" aria-label="${U.escapeHtml(isFav ? xui.unpinStore : xui.pinStore)}">${isFav ? "★" : "☆"}</button>
+                </div>
               </div>
               <p style="margin:8px 0 0;font-size:0.86rem;color:var(--ink-muted);line-height:1.6;">${U.escapeHtml(desc)}</p>
             </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px dashed var(--border);">
-              <span class="deal-meta-dates">${d.endDate ? U.escapeHtml(ui.endsIn(daysLeft)) : ""}</span>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <div class="deal-card-foot">
+              <span class="deal-meta-dates ${isUrgent ? "is-urgent-date" : ""}">${d.endDate ? U.escapeHtml(ui.endsIn(daysLeft)) : ""}</span>
+              <div class="deal-card-actions">
                 <a href="${safeHref(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(ui.mapBtn)}</a>
                 ${d.url ? `<a href="${safeHref(d.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.linkBtn)}</a>` : ""}
                 <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
@@ -1283,22 +1409,51 @@
       }).join("");
 
       contentHtml = `
-        <p class="alert-box alert-info" style="font-size:0.85rem;">${U.escapeHtml(ui.localIntro)}</p>
-        ${deals.length ? `<div class="hg-grid">${cards}</div>` : `<div class="alert-box alert-warn">${U.escapeHtml(ui.empty)}</div>`}`;
+        <p class="alert-box alert-info" style="font-size:0.85rem;margin-bottom:10px;">${U.escapeHtml(ui.localIntro)}</p>
+        ${localSearchHtml}
+        ${filteredLocal.length ? `<div class="hg-grid deals-uniform-grid">${cards}</div>` : `<div class="alert-box alert-warn">${U.escapeHtml(deals.length ? xui.noMatch : ui.empty)}</div>`}`;
     }
 
     body.innerHTML = tabsHtml + contentHtml;
+
+    const searchInp = document.getElementById("deals-search-input");
+    if (searchInp) {
+      searchInp.addEventListener("input", () => {
+        dealsSearchQuery = searchInp.value;
+        renderDealsModal();
+        const fresh = document.getElementById("deals-search-input");
+        if (fresh) { fresh.focus(); fresh.setSelectionRange(fresh.value.length, fresh.value.length); }
+      });
+    }
+    const favFilterBtn = document.getElementById("btn-deals-fav-filter");
+    if (favFilterBtn) {
+      favFilterBtn.addEventListener("click", () => {
+        dealsFavOnly = !dealsFavOnly;
+        renderDealsModal();
+      });
+    }
+    body.querySelectorAll("[data-deals-cat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        dealsActiveCat = btn.dataset.dealsCat || "all";
+        renderDealsModal();
+      });
+    });
+    body.querySelectorAll("[data-deal-fav-id]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const fid = btn.dataset.dealFavId;
+        if (!fid) return;
+        const fset = loadDealFavs();
+        if (fset.has(fid)) fset.delete(fid); else fset.add(fid);
+        saveDealFavs(fset);
+        renderDealsModal();
+      });
+    });
 
     if (highlightedDealId) {
       const targetEl = body.querySelector(`[data-deal-card-id="${highlightedDealId.replace(/"/g, "")}"]`);
       if (targetEl) setTimeout(() => targetEl.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
       highlightedDealId = "";
     }
-  }
-
-  function openWhatsAppShare(text) {
-    const url = `https://wa.me/?text=${encodeURIComponent(String(text || "").trim())}`;
-    window.open(url, "_blank", "noopener,noreferrer");
   }
 
   function escapeIcsText(str) {
@@ -1699,7 +1854,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = await loadImg("images/logo-main.png?v=11.07");
+    const logoIm = await loadImg("images/logo-main.png?v=11.08");
     if (logoIm) {
       const logoSize = 122;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -2115,7 +2270,7 @@
       const pTitle = kSet[0] ? pickPillarLangOrDefault(pl.title, kSet[0]) : U.pickLang(pl.title, currentLang);
       const pDesc = kSet[1] ? pickPillarLangOrDefault(pl.desc, kSet[1]) : U.pickLang(pl.desc, currentLang);
       const pBtn = kSet[2] ? pickPillarLangOrDefault(pl.btnLabel, kSet[2]) : U.pickLang(pl.btnLabel, currentLang);
-      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=11.07" : pl.icon) || "images/icon-about.png?v=11.07";
+      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=11.08" : pl.icon) || "images/icon-about.png?v=11.08";
       return `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
         <div class="pillar-main-row">
@@ -2124,7 +2279,7 @@
             <p dir="auto">${U.escapeHtml(pDesc)}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${safeImg(iconRaw, "images/icon-about.png?v=11.07")}" alt="" loading="lazy" />
+            <img src="${safeImg(iconRaw, "images/icon-about.png?v=11.08")}" alt="" loading="lazy" />
           </div>
         </div>
         <div class="pillar-footer-row">
@@ -2385,7 +2540,7 @@
           <h3 class="occasion-title">${U.escapeHtml(titleStr)}</h3>
           <p class="occasion-msg">${U.escapeHtml(msgStr)}</p>
           <div class="occasion-foot">
-            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.07" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date || "")}</span></span>
+            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.08" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date || "")}</span></span>
             <button type="button" class="btn-wa-share occasion-wa-btn" data-wa-greeting="${U.escapeHtml(item.id)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
           </div>
         </div>
@@ -3696,7 +3851,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <img src="images/logo-main.png?v=11.07" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
+            <img src="images/logo-main.png?v=11.08" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
             <div>
               <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle)} (${spanLabel})</h2>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -3731,7 +3886,7 @@
   // =========================================================================
   // 4C. AUTOMATIC PRAYER-TIME ADHAN ENGINE (audio/athan.mp3 + 9 Languages)
   // =========================================================================
-  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=11.07";
+  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=11.08";
   const ADHAN_SILENT_WAV = "data:audio/wav;base64,UklGRmQBAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
   const ADHAN_PREF_KEY = "nks_adhan_enabled_v1";
   const ADHAN_LAST_KEY = "nks_adhan_last_played_v1";
@@ -3966,7 +4121,7 @@
       const pName = U.tMain(prayerKey);
       const n = new Notification(ui.notifTitle.replace("{p}", pName), {
         body: ui.notifBody.replace("{p}", pName).replace("{t}", timeStr || ""),
-        icon: "images/logo-main.png?v=11.07",
+        icon: "images/logo-main.png?v=11.08",
         tag: `nks-adhan-${prayerKey}`
       });
       n.onclick = () => { try { window.focus(); } catch {} };
@@ -4205,61 +4360,155 @@
   }
 
   // =========================================================================
-  // 5. LIVE WEATHER FOR HARSTAD (MET Norway / Yr.no + Open-Meteo Fallback)
+  // 5. LIVE WEATHER FOR HARSTAD (Yr.no Visual Illustrations + MET Norway API)
   // =========================================================================
-  function mapWeatherSymbol(code, isMetSymbol) {
+  const WX_META_I18N = {
+    nb: { wind: "Vind", feels: "Føles", windy: "Vindfullt" },
+    en: { wind: "Wind", feels: "Feels", windy: "Windy" },
+    ar: { wind: "رياح", feels: "المحسوسة", windy: "عاصف" },
+    so: { wind: "Dabayl", feels: "Dareen", windy: "Dabaylo" },
+    tr: { wind: "Rüzgâr", feels: "Hissedilen", windy: "Rüzgârlı" },
+    ku: { wind: "Ba", feels: "Hestkirî", windy: "Bi ba" },
+    ur: { wind: "ہوا", feels: "محسوس", windy: "تیز ہوا" },
+    fa: { wind: "باد", feels: "احساس‌شده", windy: "بادخیز" },
+    ps: { wind: "باد", feels: "محسوس", windy: "باد لرونکی" }
+  };
+
+  function mapWeatherSymbol(code, isMetSymbol, isDayFlag) {
+    const night = isDayFlag === 0;
     if (isMetSymbol) {
       const s = String(code || "").toLowerCase();
-      if (s.includes("thunder")) return { icon: "⛈️", key: "wxThunder" };
-      if (s.includes("sleet")) return { icon: "🌨️", key: "wxSleet" };
-      if (s.includes("snow")) return { icon: "❄️", key: "wxSnow" };
-      if (s.includes("rain") || s.includes("drizzle")) return { icon: "🌧️", key: "wxRain" };
-      if (s.includes("fog")) return { icon: "🌫️", key: "wxFog" };
-      if (s.includes("partlycloudy") || s.includes("fair")) return { icon: "⛅", key: "wxPartly" };
-      if (s.includes("cloudy")) return { icon: "☁️", key: "wxCloudy" };
-      return { icon: "☀️", key: "wxClear" };
+      const metNight = s.includes("night") || s.includes("polartwilight") || night;
+      if (s.includes("thunder")) return { kind: "thunder", night: metNight, key: "wxThunder" };
+      if (s.includes("sleet")) return { kind: "sleet", night: metNight, key: "wxSleet" };
+      if (s.includes("snow")) return { kind: "snow", night: metNight, key: "wxSnow" };
+      if (s.includes("rain") || s.includes("drizzle")) return { kind: "rain", night: metNight, key: "wxRain" };
+      if (s.includes("fog")) return { kind: "fog", night: metNight, key: "wxFog" };
+      if (s.includes("partlycloudy") || s.includes("fair")) return { kind: "partly", night: metNight, key: "wxPartly" };
+      if (s.includes("cloudy")) return { kind: "cloudy", night: metNight, key: "wxCloudy" };
+      return { kind: "clear", night: metNight, key: "wxClear" };
     }
-    // WMO Weather interpretation codes (Open-Meteo MET Norway model)
     const c = Number(code);
-    if (c === 0) return { icon: "☀️", key: "wxClear" };
-    if (c === 1 || c === 2) return { icon: "⛅", key: "wxPartly" };
-    if (c === 3) return { icon: "☁️", key: "wxCloudy" };
-    if (c === 45 || c === 48) return { icon: "🌫️", key: "wxFog" };
-    if ((c >= 51 && c <= 65) || (c >= 80 && c <= 82)) return { icon: "🌧️", key: "wxRain" };
-    if (c === 66 || c === 67) return { icon: "🌨️", key: "wxSleet" };
-    if ((c >= 71 && c <= 77) || c === 85 || c === 86) return { icon: "❄️", key: "wxSnow" };
-    if (c >= 95) return { icon: "⛈️", key: "wxThunder" };
-    return { icon: "⛅", key: "wxPartly" };
+    if (c === 0) return { kind: "clear", night, key: "wxClear" };
+    if (c === 1 || c === 2) return { kind: "partly", night, key: "wxPartly" };
+    if (c === 3) return { kind: "cloudy", night, key: "wxCloudy" };
+    if (c === 45 || c === 48) return { kind: "fog", night, key: "wxFog" };
+    if ((c >= 51 && c <= 65) || (c >= 80 && c <= 82)) return { kind: "rain", night, key: "wxRain" };
+    if (c === 66 || c === 67) return { kind: "sleet", night, key: "wxSleet" };
+    if ((c >= 71 && c <= 77) || c === 85 || c === 86) return { kind: "snow", night, key: "wxSnow" };
+    if (c >= 95) return { kind: "thunder", night, key: "wxThunder" };
+    return { kind: "partly", night, key: "wxPartly" };
+  }
+
+  function buildYrWeatherSvg(kind, isNight, isWindy) {
+    const sunG = `<g>
+      <circle cx="18" cy="18" r="7.5" fill="#fbbf24" stroke="#f59e0b" stroke-width="1"/>
+      <g stroke="#fcd34d" stroke-width="2" stroke-linecap="round">
+        <line x1="18" y1="5.5" x2="18" y2="8.2"/><line x1="18" y1="27.8" x2="18" y2="30.5"/>
+        <line x1="5.5" y1="18" x2="8.2" y2="18"/><line x1="27.8" y1="18" x2="30.5" y2="18"/>
+        <line x1="9.2" y1="9.2" x2="11.2" y2="11.2"/><line x1="24.8" y1="24.8" x2="26.8" y2="26.8"/>
+        <line x1="26.8" y1="9.2" x2="24.8" y2="11.2"/><line x1="11.2" y1="24.8" x2="9.2" y2="26.8"/>
+      </g>
+    </g>`;
+    const moonG = `<g>
+      <path d="M22.5 10.2a8.2 8.2 0 1 0 3.3 13.9 6.6 6.6 0 0 1-8.5-8.5 8.1 8.1 0 0 1 5.2-5.4z" fill="#fde68a" stroke="#f59e0b" stroke-width="0.9"/>
+      <circle cx="26.5" cy="11" r="1.1" fill="#fef3c7"/><circle cx="29" cy="15.5" r="0.85" fill="#fef3c7"/>
+    </g>`;
+    const cloudMain = (fill, stroke, dy) => `<path d="M10.5 ${24.5 + dy}h15.2a4.6 4.6 0 0 0 .6-9.1 6.4 6.4 0 0 0-12.3-1.4 4.8 4.8 0 0 0-3.5 10.5z" fill="${fill}" stroke="${stroke}" stroke-width="0.9" stroke-linejoin="round"/>`;
+    const windOverlay = isWindy ? `<g stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.95"><path d="M4 29.5h15a2.2 2.2 0 1 0-2.2-2.2"/><path d="M7 33h19a2 2 0 1 1-2 2"/></g>` : "";
+
+    let body = "";
+    if (kind === "clear") {
+      body = isNight ? moonG : sunG;
+      if (isWindy) body = `<g transform="translate(0,-3) scale(0.92)">${body}</g>` + windOverlay;
+    } else if (kind === "partly") {
+      const orb = isNight
+        ? `<g transform="translate(4,-3) scale(0.75)">${moonG}</g>`
+        : `<g transform="translate(4,-3) scale(0.75)">${sunG}</g>`;
+      body = orb + cloudMain("#f8fafc", "#cbd5e1", 2) + windOverlay;
+    } else if (kind === "cloudy") {
+      body = `<g transform="translate(5,-4) scale(0.78)" opacity="0.85">${cloudMain("#cbd5e1", "#94a3b8", 0)}</g>` + cloudMain("#f1f5f9", "#94a3b8", 2) + windOverlay;
+    } else if (kind === "rain") {
+      body = cloudMain("#cbd5e1", "#64748b", -2.5)
+        + `<g stroke="#38bdf8" stroke-width="2" stroke-linecap="round"><line x1="12" y1="25" x2="10.2" y2="30.5"/><line x1="18" y1="25" x2="16.2" y2="31.5"/><line x1="24" y1="25" x2="22.2" y2="30.5"/></g>`
+        + windOverlay;
+    } else if (kind === "sleet") {
+      body = cloudMain("#cbd5e1", "#64748b", -2.5)
+        + `<line x1="12.5" y1="25" x2="10.8" y2="30.5" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>`
+        + `<circle cx="18.2" cy="28.2" r="1.9" fill="#e0f2fe" stroke="#bae6fd" stroke-width="0.6"/>`
+        + `<line x1="24" y1="25" x2="22.3" y2="30.5" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>`
+        + windOverlay;
+    } else if (kind === "snow") {
+      body = cloudMain("#e2e8f0", "#94a3b8", -2.5)
+        + `<g fill="#ffffff" stroke="#bae6fd" stroke-width="0.7"><circle cx="12" cy="27.2" r="1.9"/><circle cx="18" cy="30" r="2.1"/><circle cx="24.2" cy="27.2" r="1.9"/></g>`
+        + windOverlay;
+    } else if (kind === "thunder") {
+      body = cloudMain("#94a3b8", "#475569", -3)
+        + `<polygon points="18.5,21.5 13.5,28.2 17.4,28.2 15.6,34 22.8,26.2 18.8,26.2" fill="#facc15" stroke="#f59e0b" stroke-width="0.6" stroke-linejoin="round"/>`;
+    } else if (kind === "fog") {
+      body = cloudMain("#e2e8f0", "#94a3b8", -4)
+        + `<g stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" opacity="0.92"><line x1="7" y1="25.5" x2="29" y2="25.5"/><line x1="9.5" y1="29.5" x2="26.5" y2="29.5"/><line x1="12" y1="33" x2="24" y2="33"/></g>`;
+    } else {
+      body = cloudMain("#f1f5f9", "#94a3b8", 1);
+    }
+    return `<svg class="yr-wx-svg" viewBox="0 0 36 36" width="30" height="30" aria-hidden="true" focusable="false">${body}</svg>`;
   }
 
   function renderWeatherUI() {
     const tempEl = document.getElementById("weather-temp");
     const statusEl = document.getElementById("weather-status-display");
     if (tempEl) {
-      tempEl.textContent = liveWeather.temp !== null ? `${Math.round(liveWeather.temp)}°C` : "-1°C";
+      tempEl.textContent = liveWeather.temp !== null ? `${Math.round(liveWeather.temp)}°C` : "—°C";
     }
     if (statusEl) {
-      const info = mapWeatherSymbol(liveWeather.code, liveWeather.isMet);
-      statusEl.innerHTML = `${info.icon} <span id="weather-desc-text">${U.escapeHtml(U.tMain(info.key))}</span>`;
+      const info = mapWeatherSymbol(liveWeather.code, liveWeather.isMet, liveWeather.isDay);
+      const wxMeta = WX_META_I18N[currentLang] || WX_META_I18N.nb;
+      const windVal = Number.isFinite(liveWeather.windSpeed) ? Math.round(liveWeather.windSpeed) : null;
+      const isWindy = windVal !== null && windVal >= 8;
+      const svgHtml = buildYrWeatherSvg(info.kind, info.night, isWindy);
+      const descText = U.tMain(info.key) + (isWindy ? ` • ${wxMeta.windy}` : "");
+
+      const pills = [];
+      if (windVal !== null) {
+        pills.push(`<span class="wx-metric-chip" title="${U.escapeHtml(wxMeta.wind)}">💨 <span dir="ltr">${windVal} m/s</span></span>`);
+      }
+      if (Number.isFinite(liveWeather.apparentTemp) && Number.isFinite(liveWeather.temp) && Math.abs(Math.round(liveWeather.apparentTemp) - Math.round(liveWeather.temp)) >= 2) {
+        pills.push(`<span class="wx-metric-chip">${U.escapeHtml(wxMeta.feels)} <span dir="ltr">${Math.round(liveWeather.apparentTemp)}°C</span></span>`);
+      }
+      if (Number.isFinite(liveWeather.precip) && liveWeather.precip >= 0.1) {
+        pills.push(`<span class="wx-metric-chip">💧 <span dir="ltr">${liveWeather.precip.toFixed(1)} mm</span></span>`);
+      }
+
+      statusEl.innerHTML = `
+        <span class="yr-wx-main">
+          ${svgHtml}
+          <span class="yr-wx-text-wrap">
+            <span id="weather-desc-text" class="yr-wx-desc">${U.escapeHtml(descText)}</span>
+            ${pills.length ? `<span class="yr-wx-metrics">${pills.join("")}</span>` : ""}
+          </span>
+        </span>`;
     }
   }
 
   async function fetchLiveWeather() {
-    // Primary: Open-Meteo using MET Norway Nordic model (identical source to Yr.no, CORS-friendly)
+    // Primary: Open-Meteo using MET Norway Nordic model (identical backend model to Yr.no, CORS-friendly)
     try {
-      const omUrl = "https://api.open-meteo.com/v1/forecast?latitude=68.7983&longitude=16.5416&current=temperature_2m,weather_code&daily=sunrise,sunset&timezone=Europe%2FOslo&models=metno_seamless";
+      const omUrl = "https://api.open-meteo.com/v1/forecast?latitude=68.7983&longitude=16.5416&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,is_day&daily=sunrise,sunset&wind_speed_unit=ms&timezone=Europe%2FOslo&models=metno_seamless";
       const r = await fetch(omUrl);
       if (r.ok) {
         const d = await r.json();
         if (d && d.current) {
           liveWeather.temp = d.current.temperature_2m;
+          liveWeather.apparentTemp = Number.isFinite(d.current.apparent_temperature) ? d.current.apparent_temperature : null;
+          liveWeather.windSpeed = Number.isFinite(d.current.wind_speed_10m) ? d.current.wind_speed_10m : null;
+          liveWeather.precip = Number.isFinite(d.current.precipitation) ? d.current.precipitation : null;
+          liveWeather.isDay = typeof d.current.is_day === "number" ? d.current.is_day : 1;
           liveWeather.code = d.current.weather_code;
           liveWeather.isMet = false;
           liveWeather.loaded = true;
           if (d.daily && d.daily.sunrise && d.daily.sunrise[0] && d.daily.sunrise[0].includes("T")) {
             const sr = d.daily.sunrise[0].split("T")[1].slice(0, 5);
             const ss = d.daily.sunset[0].split("T")[1].slice(0, 5);
-            // During Polar Night Open-Meteo may return identical/empty times; only override if distinct valid daylight
             if (sr && ss && sr !== ss) {
               liveWeather.sunrise = sr;
               liveWeather.sunset = ss;
@@ -4279,8 +4528,13 @@
       if (r2.ok) {
         const j = await r2.json();
         const ts = j.properties.timeseries[0];
-        liveWeather.temp = ts.data.instant.details.air_temperature;
-        liveWeather.code = (ts.data.next_1_hours && ts.data.next_1_hours.summary.symbol_code) || "partlycloudy_day";
+        const det = (ts && ts.data && ts.data.instant && ts.data.instant.details) || {};
+        const n1 = (ts && ts.data && ts.data.next_1_hours) || {};
+        liveWeather.temp = Number.isFinite(det.air_temperature) ? det.air_temperature : null;
+        liveWeather.windSpeed = Number.isFinite(det.wind_speed) ? det.wind_speed : null;
+        liveWeather.precip = (n1.details && Number.isFinite(n1.details.precipitation_amount)) ? n1.details.precipitation_amount : null;
+        liveWeather.code = (n1.summary && n1.summary.symbol_code) || "partlycloudy_day";
+        liveWeather.isDay = String(liveWeather.code).includes("night") ? 0 : 1;
         liveWeather.isMet = true;
         liveWeather.loaded = true;
         renderWeatherUI();
@@ -4714,7 +4968,7 @@
         </div>
         <div class="news-body">
           <div class="news-meta">
-            <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.07" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+            <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.08" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
             ${pdfBadge}
           </div>
           <h3 class="news-card-title">${U.escapeHtml(titleStr)}</h3>
@@ -4840,7 +5094,7 @@
       bodyEl.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:0.85rem;color:var(--ink-muted);">
           <span class="board-role-badge">${U.escapeHtml(getCategoryLabel(item.category))}</span>
-          <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.07" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+          <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.08" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
         </div>
         <div class="article-inline-img-wrap" style="margin-top:0;">
           <img src="${safeImg(item.image, "images/mosque-exterior.jpg")}" class="inline-photo" alt="" />
@@ -4863,7 +5117,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:14px;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img src="images/logo-main.png?v=11.07" style="width:54px;height:54px;border-radius:8px;" />
+            <img src="images/logo-main.png?v=11.08" style="width:54px;height:54px;border-radius:8px;" />
             <div>
               <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(U.tMain("footerOrgName"))}</div>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -4942,7 +5196,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=11.07" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=11.08" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -6606,7 +6860,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.07" style="width:54px;height:54px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=11.08" style="width:54px;height:54px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:14pt;color:#0b2239;">${U.escapeHtml(U.tMain("mosqueModalTitle"))} — ${U.escapeHtml(U.tMain("brandName"))}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -6760,7 +7014,7 @@
     const closeBtn = document.getElementById("gallery-lightbox-close");
 
     const cap = U.pickLang(item.caption, currentLang) || "Nor Kultursenter Harstad";
-    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=11.07") : item.src;
+    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=11.08") : item.src;
 
     if (headTxt) headTxt.textContent = gUi.lightboxTitle;
     if (imgEl) {
@@ -6858,12 +7112,12 @@
       }
       gridEl.innerHTML = items.map((p, idx) => {
         const cap = U.pickLang(p.caption, currentLang) || "Nor Kultursenter Harstad";
-        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=11.07") : p.src;
+        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=11.08") : p.src;
         return `
         <div class="gallery-card">
           <button type="button" class="gallery-media-btn" data-gal-lightbox-idx="${idx}" aria-label="${U.escapeHtml(gUi.viewPhoto + ": " + cap)}">
             <div class="gallery-media-wrap">
-              <img ${respImgAttrs(safeSrc, "images/logo-main.png?v=11.07", "(max-width: 640px) 90vw, 360px", { width: 400, height: 260 })} alt="${U.escapeHtml(cap)}" />
+              <img ${respImgAttrs(safeSrc, "images/logo-main.png?v=11.08", "(max-width: 640px) 90vw, 360px", { width: 400, height: 260 })} alt="${U.escapeHtml(cap)}" />
               ${U.watermarkImgHtml(p.src, p.cleanWatermark)}
             </div>
           </button>
@@ -7448,7 +7702,7 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;color:#000;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.07" style="width:50px;height:50px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=11.08" style="width:50px;height:50px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13.5pt;">${U.escapeHtml(ui.printHead)}</h2>
             <div style="font-size:8.5pt;color:#333;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -7524,7 +7778,7 @@
             <div class="aa-card-top">
               <span class="aa-year-pill">${U.escapeHtml(d.year || "—")}</span>
               <span class="aa-cat-badge cat-${U.escapeHtml(d.category || "annual_report")}">${U.escapeHtml(catLbl)}</span>
-              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=11.07" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
+              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=11.08" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
             </div>
             <h4 class="aa-title">${U.escapeHtml(titleTxt)}</h4>
             ${sumTxt ? `<p class="aa-summary">${U.escapeHtml(sumTxt)}</p>` : ""}
@@ -7564,7 +7818,7 @@
       const contentHtml = resolveAboutPageHtml();
       panelHtml = `
         <div style="text-align:center;margin-bottom:14px;">
-          <img src="images/logo-main.png?v=11.07" alt="Logo" width="88" height="88" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
+          <img src="images/logo-main.png?v=11.08" alt="Logo" width="88" height="88" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
         </div>
         <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(contentHtml)}</div>
         ${showArchive ? `
@@ -7779,7 +8033,7 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
-          <img src="images/logo-main.png?v=11.07" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=11.08" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
           <div>
             <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true))}</div>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -8591,13 +8845,13 @@
     if (_encLoadPromise) return _encLoadPromise;
     const jobs = [];
     if (!window.NKS_ENCYCLOPEDIA_ENTRIES || !window.NKS_ENCYCLOPEDIA_UI) {
-      jobs.push(loadScriptOnce("js/encyclopedia-data.js?v=11.07"));
+      jobs.push(loadScriptOnce("js/encyclopedia-data.js?v=11.08"));
     }
     if (!window.NKS_DIALOGUE_ENTRIES || !window.NKS_DIALOGUE_UI) {
-      jobs.push(loadScriptOnce("js/encyclopedia-dialogue.js?v=11.07"));
+      jobs.push(loadScriptOnce("js/encyclopedia-dialogue.js?v=11.08"));
     }
     if (!window.NKS_SCI_MIRACLES_ENTRIES || !window.NKS_SCI_MIRACLES_UI) {
-      jobs.push(loadScriptOnce("js/encyclopedia-miracles-science.js?v=11.07"));
+      jobs.push(loadScriptOnce("js/encyclopedia-miracles-science.js?v=11.08"));
     }
     _encLoadPromise = Promise.all(jobs).then((results) => {
       const ok = !!(window.NKS_ENCYCLOPEDIA_ENTRIES && window.NKS_ENCYCLOPEDIA_UI);
@@ -8616,7 +8870,7 @@
     if (_igLoadPromise) return _igLoadPromise;
     _igLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/interactive-guides.js?v=11.07";
+      s.src = "js/interactive-guides.js?v=11.08";
       s.onload = () => resolve(!!(window.NKS_INTERACTIVE_GUIDES && window.NKS_INTERACTIVE_GUIDES.renderInto));
       s.onerror = () => { _igLoadPromise = null; resolve(false); };
       document.head.appendChild(s);
@@ -8652,9 +8906,9 @@
           <p>${U.escapeHtml(fb.s)}</p>
         </div>
         <div class="ig-hub-grid">
-          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=11.07" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
-          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=11.07" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
-          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=11.07" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
+          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=11.08" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
+          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=11.08" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
+          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=11.08" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
         </div>
       </div>`;
   }
@@ -9177,7 +9431,7 @@
     body.innerHTML = `
       ${topTabsHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=11.07" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=11.08" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -9784,7 +10038,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.07" style="width:52px;height:52px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=11.08" style="width:52px;height:52px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -9931,7 +10185,7 @@
     const buildDialoguePrintHtml = (itemsList, headingStr) => `
       <div class="mp-a4-sheet" dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;background:#fff;">
         <div class="mp-a4-header" style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.07" class="print-keep-color" style="width:54px;height:54px;object-fit:contain;" alt="Logo" />
+          <img src="images/logo-main.png?v=11.08" class="print-keep-color" style="width:54px;height:54px;object-fit:contain;" alt="Logo" />
           <div>
             <h2 style="margin:0;font-size:13pt;color:#0b2239;">${U.escapeHtml(headingStr)}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))} • norkultursenter.no</div>
@@ -10835,7 +11089,7 @@
           </div>
           <div class="hg-actions" style="margin-top:10px;padding-top:10px;border-top:1px dashed #dec07c;">
             <a href="${safeHref(dsbPdf.path)}" download="${U.escapeHtml(dsbPdf.filename)}" class="btn btn-primary btn-sm" aria-label="${U.escapeHtml(eb.cta)}">
-              <img src="images/icon-bylaws.png?v=11.07" class="btn-ico-inline" alt="" />
+              <img src="images/icon-bylaws.png?v=11.08" class="btn-ico-inline" alt="" />
               <span>${U.escapeHtml(eb.cta)}</span>
             </a>
             <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waPrepText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
@@ -11114,7 +11368,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.07" style="width:48px;height:48px;border-radius:8px;" />
+          <img src="images/logo-main.png?v=11.08" style="width:48px;height:48px;border-radius:8px;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah)}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -11433,27 +11687,27 @@
     const visSm = (S.get().visibility) || {};
     const svSm = visSm.services || {};
     const links = [
-      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=11.07", svSm.quranReader !== false],
-      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=11.07", svSm.quranSchool !== false],
-      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=11.07", svSm.mosque !== false],
-      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=11.07", svSm.gallery !== false],
-      ["modal-board", "ddBoard", "images/icon-member.png?v=11.07", svSm.board !== false],
-      ["modal-about", "ddAbout", "images/icon-about.png?v=11.07", svSm.about !== false],
-      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=11.07", visSm.annualArchive !== false],
-      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=11.07", svSm.bylaws !== false],
-      ["modal-membership", "navMember", "images/icon-member.png?v=11.07", svSm.membership !== false],
-      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=11.07", svSm.donate !== false],
-      ["modal-news-archive", "navNews", "images/icon-about.png?v=11.07", visSm.news !== false],
-      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=11.07", visSm.prayerMonthlyBtn !== false],
-      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=11.07", visSm.prayerHolidayBar !== false],
-      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=11.07", svSm.encyclopedia !== false],
-      ["modal-deals", "__deals__", "images/icon-deals.png?v=11.07", svSm.deals !== false],
-      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=11.07", visSm.fuelPrices !== false],
-      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=11.07", svSm.harstadGuide !== false],
-      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=11.07", svSm.janazah !== false],
-      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=11.07", svSm.zakat !== false],
-      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=11.07", svSm.privacy !== false],
-      ["modal-contact", "navContact", "images/icon-contact.png?v=11.07", svSm.contact !== false]
+      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=11.08", svSm.quranReader !== false],
+      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=11.08", svSm.quranSchool !== false],
+      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=11.08", svSm.mosque !== false],
+      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=11.08", svSm.gallery !== false],
+      ["modal-board", "ddBoard", "images/icon-member.png?v=11.08", svSm.board !== false],
+      ["modal-about", "ddAbout", "images/icon-about.png?v=11.08", svSm.about !== false],
+      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=11.08", visSm.annualArchive !== false],
+      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=11.08", svSm.bylaws !== false],
+      ["modal-membership", "navMember", "images/icon-member.png?v=11.08", svSm.membership !== false],
+      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=11.08", svSm.donate !== false],
+      ["modal-news-archive", "navNews", "images/icon-about.png?v=11.08", visSm.news !== false],
+      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=11.08", visSm.prayerMonthlyBtn !== false],
+      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=11.08", visSm.prayerHolidayBar !== false],
+      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=11.08", svSm.encyclopedia !== false],
+      ["modal-deals", "__deals__", "images/icon-deals.png?v=11.08", svSm.deals !== false],
+      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=11.08", visSm.fuelPrices !== false],
+      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=11.08", svSm.harstadGuide !== false],
+      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=11.08", svSm.janazah !== false],
+      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=11.08", svSm.zakat !== false],
+      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=11.08", svSm.privacy !== false],
+      ["modal-contact", "navContact", "images/icon-contact.png?v=11.08", svSm.contact !== false]
     ].filter(x => x[3]);
 
     const getSitemapLabel = (key) => {
@@ -11473,7 +11727,7 @@
       <div class="board-grid">
         ${links.map(([mid, key, ico]) => `
           <button type="button" class="btn btn-outline" style="justify-content:flex-start;gap:10px;align-items:center;" ${mid === "__open_archive__" ? 'data-open-about-archive="1"' : `data-modal="${mid}"`}>
-            <img src="${safeImg(ico, "images/icon-about.png?v=11.07")}" class="sm-ico" width="20" height="20" alt="" />
+            <img src="${safeImg(ico, "images/icon-about.png?v=11.08")}" class="sm-ico" width="20" height="20" alt="" />
             <span>${U.escapeHtml(getSitemapLabel(key))}</span>
           </button>
         `).join("")}
@@ -12881,7 +13135,7 @@
       if (img.dataset.fbApplied === "1") return;
       img.dataset.fbApplied = "1";
       img.classList.add("is-fallback-img");
-      img.src = "images/logo-main.png?v=11.07";
+      img.src = "images/logo-main.png?v=11.08";
     }, true);
 
     // Responsive Quran book spread adaptation when rotating phone/tablet
