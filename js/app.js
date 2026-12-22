@@ -35,7 +35,7 @@
   }
 
   function nksIcoImg(iconKey, cls) {
-    return `<img src="images/icon-${iconKey}.png?v=11.02" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
+    return `<img src="images/icon-${iconKey}.png?v=11.03" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
   }
 
   function getSiteCms() {
@@ -673,13 +673,13 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=11.02" class="wa-ico-img" alt="" />';
+    return '<img src="images/icon-whatsapp.png?v=11.03" class="wa-ico-img" alt="" />';
   }
   function printIconImgHtml() {
-    return '<img src="images/icon-print.png?v=11.02" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-print.png?v=11.03" class="act-ico-img" alt="" />';
   }
   function calIconImgHtml() {
-    return '<img src="images/icon-calendar.png?v=11.02" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-calendar.png?v=11.03" class="act-ico-img" alt="" />';
   }
 
   function updateWaIcsLabels() {
@@ -1230,7 +1230,7 @@
               <p style="margin:8px 0 0;font-size:0.85rem;color:var(--ink-muted);line-height:1.6;">${U.escapeHtml(desc)}</p>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px dashed var(--border);">
-              <span class="deal-meta-dates date-with-ico"><img src="images/icon-calendar.png?v=11.02" class="date-ico-inline" alt="" /><span>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span></span>
+              <span class="deal-meta-dates date-with-ico"><img src="images/icon-calendar.png?v=11.03" class="date-ico-inline" alt="" /><span>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span></span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.openWeeklyBtn)}</a>
                 <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
@@ -1677,18 +1677,21 @@
     ctx.lineWidth = 1;
     ctx.strokeRect(36, 36, W - 72, H - 72);
 
-    // Header banner (Royal Andalusian Navy)
+    // Light ink-saving print header with refined Andalusian borders & full-color center logo
     const hdrX = 44, hdrY = 44, hdrW = W - 88, hdrH = 152;
     const hdrGrad = ctx.createLinearGradient(hdrX, hdrY, hdrX + hdrW, hdrY + hdrH);
-    hdrGrad.addColorStop(0, "#091d31");
-    hdrGrad.addColorStop(0.55, "#0e2b48");
-    hdrGrad.addColorStop(1, "#091d31");
+    hdrGrad.addColorStop(0, "#ffffff");
+    hdrGrad.addColorStop(1, "#f7f9fc");
     ctx.fillStyle = hdrGrad;
     ctx.fillRect(hdrX, hdrY, hdrW, hdrH);
+    ctx.strokeStyle = "#cbd7e6";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(hdrX, hdrY, hdrW, hdrH);
+    ctx.fillStyle = "#0b2239";
+    ctx.fillRect(hdrX, hdrY, hdrW, 4);
     ctx.fillStyle = "#c99738";
-    ctx.fillRect(hdrX, hdrY + hdrH - 5, hdrW, 5);
+    ctx.fillRect(hdrX, hdrY + hdrH - 4, hdrW, 4);
 
-    // Load high-resolution 640x640 transparent emblem seamlessly (no white box)
     const loadImg = (src) => new Promise((resolve) => {
       const im = new Image();
       im.crossOrigin = "anonymous";
@@ -1696,17 +1699,14 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=11.02")) || (await loadImg("images/logo-main.png?v=11.02"));
+    const logoIm = await loadImg("images/logo-main.png?v=11.03");
     if (logoIm) {
-      const logoSize = 124;
+      const logoSize = 122;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
-      const ly = hdrY + Math.round((hdrH - 5 - logoSize) / 2);
+      const ly = hdrY + Math.round((hdrH - logoSize) / 2);
       ctx.save();
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
-      ctx.shadowColor = "rgba(0, 0, 0, 0.48)";
-      ctx.shadowBlur = 12;
-      ctx.shadowOffsetY = 2;
       ctx.drawImage(logoIm, lx, ly, logoSize, logoSize);
       ctx.restore();
     }
@@ -1722,15 +1722,15 @@
     const textAnchorX = isRtl ? hdrX + hdrW - 160 : hdrX + 160;
     const maxHdrTextW = hdrW - 190;
 
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = "#0b2239";
     ctx.font = `800 33px ${fontFamily}`;
     ctx.fillText(`${U.tMain("prayerTitle")} — ${monthTitle}`, textAnchorX, hdrY + 56, maxHdrTextW);
 
-    ctx.fillStyle = "#f6dc9b";
+    ctx.fillStyle = "#8a6116";
     ctx.font = `700 22px ${fontFamily}`;
     ctx.fillText(`${hijriRange}   •   ${U.tMain("jumuah")}: ${jumuahTime}`, textAnchorX, hdrY + 96, maxHdrTextW);
 
-    ctx.fillStyle = "rgba(255,255,255,0.88)";
+    ctx.fillStyle = "#475569";
     ctx.font = `600 18px ${fontFamily}`;
     ctx.fillText(`${U.tMain("footerAddress")}   •   norkultursenter.no`, textAnchorX, hdrY + 130, maxHdrTextW);
 
@@ -1764,13 +1764,16 @@
       cx += colWidths[ci];
     });
 
-    // Header row
-    ctx.fillStyle = "#133457";
+    // Light ink-saving table header row
+    ctx.fillStyle = "#eef3f8";
     ctx.fillRect(tableX, startY, tableW, headerH);
+    ctx.strokeStyle = "#cbd7e6";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(tableX, startY, tableW, headerH);
     ctx.fillStyle = "#c99738";
     ctx.fillRect(tableX, startY + headerH - 3, tableW, 3);
 
-    ctx.fillStyle = "#f6dc9b";
+    ctx.fillStyle = "#0b2239";
     ctx.font = `800 21px ${fontFamily}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -2112,7 +2115,7 @@
       const pTitle = kSet[0] ? pickPillarLangOrDefault(pl.title, kSet[0]) : U.pickLang(pl.title, currentLang);
       const pDesc = kSet[1] ? pickPillarLangOrDefault(pl.desc, kSet[1]) : U.pickLang(pl.desc, currentLang);
       const pBtn = kSet[2] ? pickPillarLangOrDefault(pl.btnLabel, kSet[2]) : U.pickLang(pl.btnLabel, currentLang);
-      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=11.02" : pl.icon) || "images/icon-about.png?v=11.02";
+      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=11.03" : pl.icon) || "images/icon-about.png?v=11.03";
       return `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
         <div class="pillar-main-row">
@@ -2121,7 +2124,7 @@
             <p dir="auto">${U.escapeHtml(pDesc)}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${safeImg(iconRaw, "images/icon-about.png?v=11.02")}" alt="" loading="lazy" />
+            <img src="${safeImg(iconRaw, "images/icon-about.png?v=11.03")}" alt="" loading="lazy" />
           </div>
         </div>
         <div class="pillar-footer-row">
@@ -2382,7 +2385,7 @@
           <h3 class="occasion-title">${U.escapeHtml(titleStr)}</h3>
           <p class="occasion-msg">${U.escapeHtml(msgStr)}</p>
           <div class="occasion-foot">
-            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.02" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date || "")}</span></span>
+            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.03" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date || "")}</span></span>
             <button type="button" class="btn-wa-share occasion-wa-btn" data-wa-greeting="${U.escapeHtml(item.id)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
           </div>
         </div>
@@ -3693,7 +3696,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <img src="images/logo-main.png?v=11.02" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
+            <img src="images/logo-main.png?v=11.03" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
             <div>
               <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle)} (${spanLabel})</h2>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -3728,7 +3731,7 @@
   // =========================================================================
   // 4C. AUTOMATIC PRAYER-TIME ADHAN ENGINE (audio/athan.mp3 + 9 Languages)
   // =========================================================================
-  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=11.02";
+  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=11.03";
   const ADHAN_SILENT_WAV = "data:audio/wav;base64,UklGRmQBAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
   const ADHAN_PREF_KEY = "nks_adhan_enabled_v1";
   const ADHAN_LAST_KEY = "nks_adhan_last_played_v1";
@@ -3963,7 +3966,7 @@
       const pName = U.tMain(prayerKey);
       const n = new Notification(ui.notifTitle.replace("{p}", pName), {
         body: ui.notifBody.replace("{p}", pName).replace("{t}", timeStr || ""),
-        icon: "images/logo-main.png?v=11.02",
+        icon: "images/logo-main.png?v=11.03",
         tag: `nks-adhan-${prayerKey}`
       });
       n.onclick = () => { try { window.focus(); } catch {} };
@@ -4711,7 +4714,7 @@
         </div>
         <div class="news-body">
           <div class="news-meta">
-            <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.02" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+            <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.03" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
             ${pdfBadge}
           </div>
           <h3 class="news-card-title">${U.escapeHtml(titleStr)}</h3>
@@ -4837,7 +4840,7 @@
       bodyEl.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:0.85rem;color:var(--ink-muted);">
           <span class="board-role-badge">${U.escapeHtml(getCategoryLabel(item.category))}</span>
-          <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.02" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+          <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.03" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
         </div>
         <div class="article-inline-img-wrap" style="margin-top:0;">
           <img src="${safeImg(item.image, "images/mosque-exterior.jpg")}" class="inline-photo" alt="" />
@@ -4860,7 +4863,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:14px;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img src="images/logo-main.png?v=11.02" style="width:54px;height:54px;border-radius:8px;" />
+            <img src="images/logo-main.png?v=11.03" style="width:54px;height:54px;border-radius:8px;" />
             <div>
               <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(U.tMain("footerOrgName"))}</div>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -4939,7 +4942,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=11.02" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=11.03" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -5334,6 +5337,39 @@
     document.head.appendChild(lnk);
   }
 
+  const QURAN_JUZ_PAGES = [1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
+  const QURAN_RECITERS = [
+    { id: "ar.alafasy", name: "مشاري العفاسي — Mishary Alafasy" },
+    { id: "ar.husary", name: "محمود خليل الحصري — Al-Husary" },
+    { id: "ar.minshawi", name: "محمد صديق المنشاوي — Al-Minshawi" },
+    { id: "ar.abdurrahmaansudais", name: "عبد الرحمن السديس — Al-Sudais" }
+  ];
+  const QURAN_PLUS_I18N = {"nb": {"juzLbl": "Juz", "reciterLbl": "Resitatør", "repeatOn": "🔁 Gjenta: PÅ", "repeatOff": "🔁 Gjenta", "speedLbl": "Hastighet", "themeCream": "📜 Krem", "themeSepia": "🌅 Sepia", "themeNight": "🌙 Natt", "searchPh": "🔎 Søk surah (f.eks. Kahf, Yasin, Mulk)...", "quickLbl": "Hurtigvalg:", "qKahf": "Al-Kahf", "qMulk": "Al-Mulk", "qYasin": "Ya-Sin", "qKursi": "Ayat al-Kursi", "qAmma": "Juz Amma", "bmSave": "🔖 Lagre bokmerke", "bmTitle": "Bokmerker", "bmSavedToast": "✅ Bokmerke lagret!", "khTitle": "Khatmah-fremdrift", "khRem": "sider igjen til fullført Khatmah (ca. {d} sider/dag i 30 dager)", "syHead": "📖 Ukens pensum i Koranskolen", "syOpenBtn": "🔊 Åpne ukens surah i Koranen med lyd"}, "en": {"juzLbl": "Juz", "reciterLbl": "Reciter", "repeatOn": "🔁 Repeat: ON", "repeatOff": "🔁 Repeat", "speedLbl": "Speed", "themeCream": "📜 Cream", "themeSepia": "🌅 Sepia", "themeNight": "🌙 Night", "searchPh": "🔎 Filter surah (e.g. Kahf, Yasin, Mulk)...", "quickLbl": "Quick Picks:", "qKahf": "Al-Kahf", "qMulk": "Al-Mulk", "qYasin": "Ya-Sin", "qKursi": "Ayat al-Kursi", "qAmma": "Juz Amma", "bmSave": "🔖 Save Bookmark", "bmTitle": "Bookmarks", "bmSavedToast": "✅ Bookmark saved!", "khTitle": "Khatmah Progress", "khRem": "pages remaining for Khatmah (~{d} pages/day for 30 days)", "syHead": "📖 This Week's Quran School Assignment", "syOpenBtn": "🔊 Open Weekly Surah in Mushaf with Audio"}, "ar": {"juzLbl": "الجزء", "reciterLbl": "القارئ", "repeatOn": "🔁 تكرار: مفعّل", "repeatOff": "🔁 تكرار للحفظ", "speedLbl": "السرعة", "themeCream": "📜 كريمي", "themeSepia": "🌅 دافئ", "themeNight": "🌙 ليلي", "searchPh": "🔎 ابحث عن سورة (مثال: الكهف، الملك، يس)...", "quickLbl": "أوراد وسور سريعة:", "qKahf": "الكهف", "qMulk": "الملك", "qYasin": "يس", "qKursi": "آية الكرسي", "qAmma": "جزء عمّ", "bmSave": "🔖 حفظ علامة هنا", "bmTitle": "العلامات المحفوظة", "bmSavedToast": "✅ تم حفظ العلامة المرجعية!", "khTitle": "متابع الختمة", "khRem": "صفحة متبقية لإتمام الختمة (بمعدل ~{d} صفحة يومياً لشهر)", "syHead": "📖 مقرر الأسبوع لطلاب مدرسة القرآن", "syOpenBtn": "🔊 افتح سورة المقرر في المصحف مع التلاوة"}, "so": {"juzLbl": "Juz", "reciterLbl": "Qari", "repeatOn": "🔁 Ku-celin: SHIDAN", "repeatOff": "🔁 Ku-celin", "speedLbl": "Xawaare", "themeCream": "📜 Caadi", "themeSepia": "🌅 Diirran", "themeNight": "🌙 Habeen", "searchPh": "🔎 Raadi suurad (Kahf, Mulk, Yasin)...", "quickLbl": "Xulasho degdeg:", "qKahf": "Al-Kahf", "qMulk": "Al-Mulk", "qYasin": "Ya-Sin", "qKursi": "Aayatul Kursi", "qAmma": "Juz Camma", "bmSave": "🔖 Calaamadee", "bmTitle": "Calaamadaha", "bmSavedToast": "✅ Waa la calaamadeeyay!", "khTitle": "Horumarka Khatmada", "khRem": "bog ayaa ka haray Khatmada (~{d} bog/maalin)", "syHead": "📖 Casharka Usbuuca ee Dugsiga Quraanka", "syOpenBtn": "🔊 Fur Suuradda Casharka Cod leh"}, "tr": {"juzLbl": "Cüz", "reciterLbl": "Kâri", "repeatOn": "🔁 Tekrar: AÇIK", "repeatOff": "🔁 Tekrar", "speedLbl": "Hız", "themeCream": "📜 Krem", "themeSepia": "🌅 Sepya", "themeNight": "🌙 Gece", "searchPh": "🔎 Sure ara (Kehf, Mülk, Yasin)...", "quickLbl": "Hızlı Seçim:", "qKahf": "Kehf", "qMulk": "Mülk", "qYasin": "Yasin", "qKursi": "Âyetel Kürsî", "qAmma": "Amme Cüzü", "bmSave": "🔖 Yer İmi Ekle", "bmTitle": "Yer İmleri", "bmSavedToast": "✅ Yer imi kaydedildi!", "khTitle": "Hatim İlerlemesi", "khRem": "sayfa kaldı (~günde {d} sayfa / 30 gün)", "syHead": "📖 Kur'an Okulu Haftalık Ödevi", "syOpenBtn": "🔊 Haftalık Sureyi Sesli Aç"}, "ku": {"juzLbl": "Cuz", "reciterLbl": "Xwendevan", "repeatOn": "🔁 Dubare: VEKIRÎ", "repeatOff": "🔁 Dubare", "speedLbl": "Lez", "themeCream": "📜 Krem", "themeSepia": "🌅 Germ", "themeNight": "🌙 Şev", "searchPh": "🔎 Li sûreyê bigere (Kehf, Mulk, Yasîn)...", "quickLbl": "Hilbijartina Bilez:", "qKahf": "Kehf", "qMulk": "Mulk", "qYasin": "Yasîn", "qKursi": "Ayeta Kursî", "qAmma": "Cuzê Emme", "bmSave": "🔖 Nîşan Tomar bike", "bmTitle": "Nîşanên Tomarkirî", "bmSavedToast": "✅ Nîşan hat tomarkirin!", "khTitle": "Pêşveçûna Xetmê", "khRem": "rûpel mane (~{d} rûpel/roj)", "syHead": "📖 Dersa Hefteyê ya Dibistana Quranê", "syOpenBtn": "🔊 Sûreya Dersê bi Deng Veke"}, "ur": {"juzLbl": "پارہ", "reciterLbl": "قاری", "repeatOn": "🔁 تکرار: جاری", "repeatOff": "🔁 تکرار برائے حفظ", "speedLbl": "رفتار", "themeCream": "📜 کریم", "themeSepia": "🌅 سیپیا", "themeNight": "🌙 نائٹ", "searchPh": "🔎 سورت تلاش کریں (کہف، ملک، یٰس)...", "quickLbl": "فوری سورتیں:", "qKahf": "الکہف", "qMulk": "الملک", "qYasin": "یٰس", "qKursi": "آیت الکرسی", "qAmma": "پارہ عمّ", "bmSave": "🔖 بک مارک محفوظ کریں", "bmTitle": "محفوظ بک مارکس", "bmSavedToast": "✅ بک مارک محفوظ ہو گیا!", "khTitle": "ختمِ قرآن پیشرفت", "khRem": "صفحات باقی ہیں (30 دن کے لیے ~{d} صفحات روزانہ)", "syHead": "📖 قرآن اسکول کا ہفتہ وار سبق", "syOpenBtn": "🔊 ہفتہ وار سورت تلاوت کے ساتھ کھولیں"}, "fa": {"juzLbl": "جزء", "reciterLbl": "قاری", "repeatOn": "🔁 تکرار: فعال", "repeatOff": "🔁 تکرار برای حفظ", "speedLbl": "سرعت", "themeCream": "📜 کرم", "themeSepia": "🌅 گرم", "themeNight": "🌙 شب", "searchPh": "🔎 جستجوی سوره (کهف، ملک، یس)...", "quickLbl": "دسترسی سریع:", "qKahf": "کهف", "qMulk": "ملک", "qYasin": "یس", "qKursi": "آیت‌الکرسی", "qAmma": "جزء عمّ", "bmSave": "🔖 ذخیره نشانک", "bmTitle": "نشانک‌های من", "bmSavedToast": "✅ نشانک ذخیره شد!", "khTitle": "پیشرفت ختم قرآن", "khRem": "صفحه باقی‌مانده (حدود {d} صفحه در روز)", "syHead": "📖 درس هفته مکتب قرآن", "syOpenBtn": "🔊 باز کردن سوره هفته با تلاوت"}, "ps": {"juzLbl": "سپاره", "reciterLbl": "قاري", "repeatOn": "🔁 تکرار: فعال", "repeatOff": "🔁 تکرار د حفظ لپاره", "speedLbl": "چټکتیا", "themeCream": "📜 کریم", "themeSepia": "🌅 تود", "themeNight": "🌙 شپه", "searchPh": "🔎 سورت ولټوئ (کهف، ملک، یس)...", "quickLbl": "چټک سورتونه:", "qKahf": "کهف", "qMulk": "ملک", "qYasin": "یس", "qKursi": "آیت الکرسي", "qAmma": "دېرشمه سپاره", "bmSave": "🔖 نښه خوندي کړئ", "bmTitle": "خوندي شوې نښې", "bmSavedToast": "✅ نښه خوندي شوه!", "khTitle": "د ختم پرمختګ", "khRem": "مخونه پاتې دي (په ۳۰ ورځو کې ~{d} مخه/ورځ)", "syHead": "📖 د قرآن مدرسې د اونۍ درس", "syOpenBtn": "🔊 د اونۍ سورت له تلاوت سره خلاص کړئ"}};
+
+  let quranReciter = localStorage.getItem("nks_qr_reciter") || "ar.alafasy";
+  let quranAudioLoop = false;
+  let quranAudioSpeed = Number(localStorage.getItem("nks_qr_speed") || "1") || 1;
+  let quranTheme = localStorage.getItem("nks_qr_theme") || "cream"; // cream | sepia | night
+  let quranSurahQuery = "";
+
+  function loadQuranBookmarks() {
+    try {
+      const arr = JSON.parse(localStorage.getItem("nks_qr_bookmarks_v1") || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch { return []; }
+  }
+  function saveQuranBookmarks(arr) {
+    try { localStorage.setItem("nks_qr_bookmarks_v1", JSON.stringify(arr.slice(0, 12))); } catch {}
+  }
+
+  function openQuranAtPage(pageNum, enableAudio) {
+    quranPage = Math.max(1, Math.min(604, parseInt(pageNum, 10) || 1));
+    localStorage.setItem("nks_quran_last_page", String(quranPage));
+    if (enableAudio) quranShowAudio = true;
+    openModal("modal-quran-reader");
+  }
+  window.NKS_OPEN_QURAN_AT = openQuranAtPage;
+
   async function renderQuranReaderModal() {
     ensureAmiriQuranFont();
     updateQuranReaderLabels();
@@ -5341,28 +5377,49 @@
     if (!body) return;
 
     const ui = getQuranUi();
+    const qp = QURAN_PLUS_I18N[currentLang] || QURAN_PLUS_I18N.nb;
     const effectiveMode = quranViewMode || (currentLang === "ar" ? "book" : "trans");
     const activeTLang = quranTransLang || currentLang;
     const tCfg = QURAN_LANG_EDITIONS[activeTLang] || QURAN_LANG_EDITIONS.en;
     const curSurah = getSurahForPage(quranPage);
     const isSpread = effectiveMode === "book" && window.innerWidth > 860;
+    let curJuz = 1;
+    for (let ji = 0; ji < QURAN_JUZ_PAGES.length; ji++) {
+      if (quranPage >= QURAN_JUZ_PAGES[ji]) curJuz = ji + 1;
+    }
 
-    // Update header external Quran.com link
     const extBtn = document.getElementById("btn-open-quran-external");
     if (extBtn) {
       extBtn.href = tCfg.qcom(quranPage);
       extBtn.textContent = ui.openQcom;
     }
 
-    const surahOptions = QURAN_SURAHS.map(s =>
+    const qSq = quranSurahQuery.trim().toLowerCase();
+    const matchingSurahs = qSq
+      ? QURAN_SURAHS.filter(s => `${s[0]} ${s[1]} ${s[2]}`.toLowerCase().includes(qSq))
+      : QURAN_SURAHS;
+
+    const surahOptions = (matchingSurahs.length ? matchingSurahs : QURAN_SURAHS).map(s =>
       `<option value="${s[3]}" ${s[0] === curSurah[0] ? "selected" : ""}>${s[0]}. ${U.escapeHtml(isRtlLangCode(currentLang) ? s[1] : `${s[2]} – ${s[1]}`)}</option>`
+    ).join("");
+
+    const juzOptions = QURAN_JUZ_PAGES.map((pg, idx) =>
+      `<option value="${pg}" ${idx + 1 === curJuz ? "selected" : ""}>${U.escapeHtml(qp.juzLbl)} ${idx + 1}</option>`
+    ).join("");
+
+    const reciterOptions = QURAN_RECITERS.map(rc =>
+      `<option value="${rc.id}" ${rc.id === quranReciter ? "selected" : ""}>${U.escapeHtml(rc.name)}</option>`
     ).join("");
 
     const langOptions = Object.keys(QURAN_LANG_EDITIONS).map(k =>
       `<option value="${k}" ${k === activeTLang ? "selected" : ""}>${U.escapeHtml(QURAN_LANG_EDITIONS[k].label)}</option>`
     ).join("");
 
-    const audioSrc = `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${curSurah[0]}.mp3`;
+    const bookmarks = loadQuranBookmarks();
+    const khPct = Math.max(1, Math.min(100, Math.round((quranPage / 604) * 100)));
+    const khRemPages = Math.max(0, 604 - quranPage);
+    const khDaily = Math.max(1, Math.ceil(khRemPages / 30));
+    const audioSrc = `https://cdn.islamic.network/quran/audio-surah/128/${encodeURIComponent(quranReciter)}/${curSurah[0]}.mp3`;
 
     body.innerHTML = `
       <div class="qr-toolbar">
@@ -5371,29 +5428,72 @@
           <button type="button" class="btn ${effectiveMode === "trans" ? "btn-primary" : "btn-outline"} btn-sm" id="qr-mode-trans">${U.escapeHtml(ui.modeTrans)}</button>
         </div>
         <div class="qr-toolbar-group">
+          <input type="search" id="qr-surah-search" class="form-control" value="${U.escapeHtml(quranSurahQuery)}" placeholder="${U.escapeHtml(qp.searchPh)}" style="width:160px;padding:4px 8px;font-size:0.78rem;" />
           <select id="qr-surah-select" aria-label="${U.escapeHtml(ui.surahLbl)}">${surahOptions}</select>
+          <select id="qr-juz-select" aria-label="${U.escapeHtml(qp.juzLbl)}">${juzOptions}</select>
           <label style="font-size:0.82rem;font-weight:700;display:inline-flex;align-items:center;gap:4px;">
             ${U.escapeHtml(ui.pageLbl)}:
-            <input type="number" id="qr-page-input" min="1" max="604" value="${quranPage}" style="width:68px;" />
+            <input type="number" id="qr-page-input" min="1" max="604" value="${quranPage}" style="width:62px;" />
             <span style="opacity:0.7;">/ 604</span>
           </label>
         </div>
         ${effectiveMode === "trans" ? `<select id="qr-trans-lang-select">${langOptions}</select>` : ""}
         <div class="qr-spacer"></div>
         <div class="qr-toolbar-group">
+          <button type="button" class="btn ${quranTheme === "cream" ? "btn-primary" : "btn-outline"} btn-sm qr-theme-btn" data-qr-theme="cream" title="${U.escapeHtml(qp.themeCream)}">📜</button>
+          <button type="button" class="btn ${quranTheme === "sepia" ? "btn-primary" : "btn-outline"} btn-sm qr-theme-btn" data-qr-theme="sepia" title="${U.escapeHtml(qp.themeSepia)}">🌅</button>
+          <button type="button" class="btn ${quranTheme === "night" ? "btn-primary" : "btn-outline"} btn-sm qr-theme-btn" data-qr-theme="night" title="${U.escapeHtml(qp.themeNight)}">🌙</button>
           <button type="button" class="btn btn-outline btn-sm" id="qr-font-dec" title="A-">A-</button>
           <button type="button" class="btn btn-outline btn-sm" id="qr-font-inc" title="A+">A+</button>
+          <button type="button" class="btn btn-outline btn-sm" id="qr-add-bookmark" title="${U.escapeHtml(qp.bmSave)}">🔖</button>
           <button type="button" class="btn ${quranShowAudio ? "btn-gold" : "btn-outline"} btn-sm" id="qr-toggle-audio">🔊</button>
         </div>
       </div>
 
+      <div class="qr-quick-bar">
+        <span class="qr-quick-lbl">${U.escapeHtml(qp.quickLbl)}</span>
+        <button type="button" class="qr-quick-chip" data-qr-jump="293">${U.escapeHtml(qp.qKahf)}</button>
+        <button type="button" class="qr-quick-chip" data-qr-jump="562">${U.escapeHtml(qp.qMulk)}</button>
+        <button type="button" class="qr-quick-chip" data-qr-jump="440">${U.escapeHtml(qp.qYasin)}</button>
+        <button type="button" class="qr-quick-chip" data-qr-jump="42">${U.escapeHtml(qp.qKursi)}</button>
+        <button type="button" class="qr-quick-chip" data-qr-jump="582">${U.escapeHtml(qp.qAmma)}</button>
+      </div>
+
+      <div class="qr-khatmah-bar">
+        <div class="qr-khatmah-meta">
+          <strong>📖 ${U.escapeHtml(qp.khTitle)}: <span dir="ltr">${khPct}%</span> (${quranPage}/604)</strong>
+          <span>${U.escapeHtml(String(khRemPages) + " " + qp.khRem.replace("{d}", String(khDaily)))}</span>
+        </div>
+        <div class="qr-khatmah-track"><div class="qr-khatmah-fill" style="width:${khPct}%;"></div></div>
+        ${bookmarks.length ? `
+          <div class="qr-bm-row">
+            <span class="qr-quick-lbl">🔖 ${U.escapeHtml(qp.bmTitle)}:</span>
+            ${bookmarks.map((bm, bi) => `
+              <span class="qr-bm-pill">
+                <button type="button" class="qr-bm-go" data-qr-jump="${bm.page}">${U.escapeHtml(bm.label)} (${bm.page})</button>
+                <button type="button" class="qr-bm-del" data-bm-idx="${bi}" aria-label="Remove">&times;</button>
+              </span>`).join("")}
+          </div>` : ""}
+      </div>
+
       ${quranShowAudio ? `
         <div class="qr-audio-bar">
-          <span style="font-size:0.84rem;font-weight:700;color:var(--andalus-deep);">${U.escapeHtml(ui.audioLbl)} — ${U.escapeHtml(curSurah[1])}</span>
-          <audio id="qr-surah-audio" controls preload="none" src="${safeHref(audioSrc)}"></audio>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;justify-content:space-between;">
+            <span style="font-size:0.84rem;font-weight:700;color:var(--andalus-deep);">${U.escapeHtml(ui.audioLbl)} — ${U.escapeHtml(curSurah[1])}</span>
+            <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <select id="qr-reciter-select" aria-label="${U.escapeHtml(qp.reciterLbl)}" style="font-size:0.78rem;padding:3px 7px;border-radius:7px;border:1px solid #cbd7e6;">${reciterOptions}</select>
+              <button type="button" class="btn ${quranAudioLoop ? "btn-gold" : "btn-outline"} btn-sm" id="qr-audio-loop" style="padding:3px 8px;font-size:0.76rem;">${U.escapeHtml(quranAudioLoop ? qp.repeatOn : qp.repeatOff)}</button>
+              <select id="qr-audio-speed" aria-label="${U.escapeHtml(qp.speedLbl)}" style="font-size:0.78rem;padding:3px 6px;border-radius:7px;border:1px solid #cbd7e6;">
+                <option value="0.75" ${quranAudioSpeed === 0.75 ? "selected" : ""}>0.75x</option>
+                <option value="1" ${quranAudioSpeed === 1 ? "selected" : ""}>1.0x</option>
+                <option value="1.25" ${quranAudioSpeed === 1.25 ? "selected" : ""}>1.25x</option>
+              </select>
+            </div>
+          </div>
+          <audio id="qr-surah-audio" controls preload="none" ${quranAudioLoop ? "loop" : ""} src="${safeHref(audioSrc)}" style="width:100%;"></audio>
         </div>` : ""}
 
-      <div class="qr-book-stage" id="qr-book-stage">
+      <div class="qr-book-stage qr-theme-${U.escapeHtml(quranTheme)}" id="qr-book-stage">
         <div style="text-align:center;padding:48px 16px;font-weight:700;color:var(--andalus-deep);">
           📖 ${U.escapeHtml(ui.loading)}
         </div>
@@ -5406,9 +5506,10 @@
       </div>
     `;
 
-    // Bind toolbar & navigation controls
+    // Bind toolbar, reciter, speed, repeat, theme, bookmarks & navigation controls
     const qrAudioEl = document.getElementById("qr-surah-audio");
     if (qrAudioEl) {
+      try { qrAudioEl.playbackRate = quranAudioSpeed; } catch {}
       qrAudioEl.addEventListener("play", () => {
         stopAdhanAudio();
         if (window.NKS_INTERACTIVE_GUIDES && typeof window.NKS_INTERACTIVE_GUIDES.stopAudio === "function") {
@@ -5416,9 +5517,69 @@
         }
       });
     }
+    const recSel = document.getElementById("qr-reciter-select");
+    if (recSel) recSel.addEventListener("change", (e) => {
+      quranReciter = e.target.value || "ar.alafasy";
+      try { localStorage.setItem("nks_qr_reciter", quranReciter); } catch {}
+      renderQuranReaderModal();
+    });
+    const loopBtn = document.getElementById("qr-audio-loop");
+    if (loopBtn) loopBtn.addEventListener("click", () => {
+      quranAudioLoop = !quranAudioLoop;
+      renderQuranReaderModal();
+    });
+    const spdSel = document.getElementById("qr-audio-speed");
+    if (spdSel) spdSel.addEventListener("change", (e) => {
+      quranAudioSpeed = Number(e.target.value) || 1;
+      try { localStorage.setItem("nks_qr_speed", String(quranAudioSpeed)); } catch {}
+      const aud = document.getElementById("qr-surah-audio");
+      if (aud) { try { aud.playbackRate = quranAudioSpeed; } catch {} }
+    });
+    const sSearch = document.getElementById("qr-surah-search");
+    if (sSearch) sSearch.addEventListener("input", () => {
+      quranSurahQuery = sSearch.value;
+      renderQuranReaderModal();
+      const fresh = document.getElementById("qr-surah-search");
+      if (fresh) { fresh.focus(); fresh.setSelectionRange(fresh.value.length, fresh.value.length); }
+    });
+    body.querySelectorAll(".qr-theme-btn").forEach(btn => btn.addEventListener("click", () => {
+      quranTheme = btn.dataset.qrTheme || "cream";
+      try { localStorage.setItem("nks_qr_theme", quranTheme); } catch {}
+      renderQuranReaderModal();
+    }));
+    body.querySelectorAll("[data-qr-jump]").forEach(btn => btn.addEventListener("click", () => {
+      quranPage = Math.max(1, Math.min(604, parseInt(btn.dataset.qrJump, 10) || 1));
+      localStorage.setItem("nks_quran_last_page", String(quranPage));
+      renderQuranReaderModal();
+    }));
+    const addBmBtn = document.getElementById("qr-add-bookmark");
+    if (addBmBtn) addBmBtn.addEventListener("click", () => {
+      const list = loadQuranBookmarks().filter(x => x.page !== quranPage);
+      list.unshift({ page: quranPage, label: isRtlLangCode(currentLang) ? curSurah[1] : curSurah[2] });
+      saveQuranBookmarks(list);
+      if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(qp.bmSavedToast, "success", 2800);
+      renderQuranReaderModal();
+    });
+    body.querySelectorAll(".qr-bm-del").forEach(btn => btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.bmIdx);
+      const list = loadQuranBookmarks();
+      if (idx >= 0 && idx < list.length) {
+        list.splice(idx, 1);
+        saveQuranBookmarks(list);
+        renderQuranReaderModal();
+      }
+    }));
+
     document.getElementById("qr-mode-book").addEventListener("click", () => { quranViewMode = "book"; renderQuranReaderModal(); });
     document.getElementById("qr-mode-trans").addEventListener("click", () => { quranViewMode = "trans"; renderQuranReaderModal(); });
     document.getElementById("qr-surah-select").addEventListener("change", (e) => {
+      quranPage = Math.max(1, Math.min(604, parseInt(e.target.value, 10) || 1));
+      quranLastFlipDir = "next";
+      localStorage.setItem("nks_quran_last_page", String(quranPage));
+      renderQuranReaderModal();
+    });
+    const jSel = document.getElementById("qr-juz-select");
+    if (jSel) jSel.addEventListener("change", (e) => {
       quranPage = Math.max(1, Math.min(604, parseInt(e.target.value, 10) || 1));
       quranLastFlipDir = "next";
       localStorage.setItem("nks_quran_last_page", String(quranPage));
@@ -5507,10 +5668,44 @@
     const body = document.getElementById("quran-school-body");
     if (!body) return;
     const qs = S.get().quranSchool || {};
+    const vis = S.get().visibility || {};
+    const qp = QURAN_PLUS_I18N[currentLang] || QURAN_PLUS_I18N.nb;
+    const showKnight = vis.quranKnight !== false;
+    const showArchive = vis.quranKnightArchive !== false;
+    const showSchedule = vis.quranSchedule !== false;
+    const showSyllabus = vis.quranSyllabus !== false;
     const kn = qs.knight || {};
+    const syl = qs.weeklySyllabus || null;
     const qNews = getSortedNews().filter(n => n.category === "quran");
 
-    const archiveHtml = (qs.knightArchive || []).length ? `
+    const knightHtml = showKnight ? `
+      <div class="knight-banner">
+        <img src="${safeImg(kn.photo, "images/activity-school.jpg")}" class="knight-photo" alt="${U.escapeHtml(getVerbatimKnightName(kn.name))}" width="92" height="92" />
+        <div class="knight-info">
+          <span class="knight-badge">🏆 ${U.escapeHtml(U.tMain("knightTitle"))} — ${U.escapeHtml(U.pickLang(kn.month, currentLang))}</span>
+          <h4 dir="auto">🌟 ${U.escapeHtml(getVerbatimKnightName(kn.name))}</h4>
+          <p style="margin:0 0 6px;font-size:0.9rem;color:var(--ink);">${U.escapeHtml(U.pickLang(kn.message, currentLang))}</p>
+          <small style="color:var(--ink-muted);">${U.escapeHtml(U.tMain("knightSubtitle"))}</small>
+        </div>
+      </div>` : "";
+
+    const scheduleHtml = showSchedule ? `
+      <div class="alert-box alert-info">🕒 <strong>${U.escapeHtml(U.pickLang(qs.schedule, currentLang))}</strong></div>` : "";
+
+    const sylSurah = (syl && syl.surahNum) ? QURAN_SURAHS.find(s => s[0] === Number(syl.surahNum)) : null;
+    const sylPage = (syl && Number(syl.page) >= 1 && Number(syl.page) <= 604) ? Number(syl.page) : (sylSurah ? sylSurah[3] : 582);
+    const sylTitleTxt = syl && syl.title ? U.pickLang(syl.title, currentLang) : (sylSurah ? `${sylSurah[1]} — ${sylSurah[2]}` : "");
+    const syllabusHtml = (showSyllabus && syl && syl.enabled !== false && (sylTitleTxt || sylSurah)) ? `
+      <div class="qs-syllabus-card">
+        <div>
+          <strong style="color:var(--andalus-deep);display:block;font-size:0.94rem;">${U.escapeHtml(qp.syHead)}</strong>
+          <div style="font-size:0.88rem;font-weight:700;color:#704c0c;margin-top:3px;">${U.escapeHtml(sylTitleTxt)}</div>
+          ${syl.note ? `<p style="margin:4px 0 0;font-size:0.84rem;color:#334155;">${U.escapeHtml(U.pickLang(syl.note, currentLang))}</p>` : ""}
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" id="btn-qs-open-syllabus" data-syl-page="${sylPage}">${U.escapeHtml(qp.syOpenBtn)}</button>
+      </div>` : "";
+
+    const archiveHtml = (showArchive && (qs.knightArchive || []).length) ? `
       <h4 style="margin:16px 0 8px;color:var(--andalus-deep);">🏅 ${U.escapeHtml(U.tMain("knightArchive"))}</h4>
       <div class="board-grid">
         ${qs.knightArchive.map(a => `
@@ -5523,23 +5718,24 @@
       </div>` : "";
 
     body.innerHTML = `
-      <div class="knight-banner">
-        <img src="${safeImg(kn.photo, "images/activity-school.jpg")}" class="knight-photo" alt="${U.escapeHtml(kn.name || "")}" />
-        <div class="knight-info">
-          <span class="knight-badge">🏆 ${U.escapeHtml(U.tMain("knightTitle"))} — ${U.escapeHtml(U.pickLang(kn.month, currentLang))}</span>
-          <h4 dir="auto">🌟 ${U.escapeHtml(getVerbatimKnightName(kn.name))}</h4>
-          <p style="margin:0 0 6px;font-size:0.9rem;color:var(--ink);">${U.escapeHtml(U.pickLang(kn.message, currentLang))}</p>
-          <small style="color:var(--ink-muted);">${U.escapeHtml(U.tMain("knightSubtitle"))}</small>
-        </div>
-      </div>
-
-      <div class="alert-box alert-info">🕒 <strong>${U.escapeHtml(U.pickLang(qs.schedule, currentLang))}</strong></div>
+      ${knightHtml}
+      ${scheduleHtml}
+      ${syllabusHtml}
       <p style="font-size:0.95rem;line-height:1.75;">${U.escapeHtml(U.pickLang(qs.description, currentLang))}</p>
 
       ${archiveHtml}
 
       ${qNews.length ? `<h4 style="margin:20px 0 10px;color:var(--andalus-deep);">📖 ${U.escapeHtml(U.tMain("catQuran"))}</h4><div class="news-grid">${qNews.map(buildNewsCardHtml).join("")}</div>` : ""}
     `;
+
+    const openSylBtn = document.getElementById("btn-qs-open-syllabus");
+    if (openSylBtn) {
+      openSylBtn.addEventListener("click", () => {
+        const pg = parseInt(openSylBtn.dataset.sylPage, 10) || 582;
+        closeModal(document.getElementById("modal-quran-school"));
+        openQuranAtPage(pg, true);
+      });
+    }
   }
 
   const _mosqueRuntimeTransCache = {};
@@ -6296,55 +6492,67 @@
             </div>
           </div>` : ""}`;
     } else if (mosqueActiveTab === "vision") {
+      const lay = (mr && mr.layout && typeof mr.layout === "object") ? mr.layout : {};
+      const showVisBanner = lay.showVisionBanner !== false;
+      const showInt = lay.showInterior !== false;
+      const showIntZones = lay.showInteriorZones !== false;
+      const showExt = lay.showExterior !== false;
+      const showExtZones = lay.showExteriorZones !== false;
+      const showSvg = lay.showSvgFallback !== false;
+      const showSupport = lay.showSupportCta !== false;
+      const orderExtFirst = lay.order === "exterior_first";
+      const isSideBySide = lay.gridMode === "side_by_side";
+
       const intImg = mr.interiorPlanImage ? U.safeMediaUrl(mr.interiorPlanImage) : "";
       const extImg = mr.exteriorPlanImage ? U.safeMediaUrl(mr.exteriorPlanImage) : "";
       const intVisual = intImg
-        ? `<a href="${safeHref(intImg)}" target="_blank" rel="noopener noreferrer" title="${U.escapeHtml(ui.zoomHint)}"><img src="${U.escapeHtml(intImg)}" alt="${U.escapeHtml(ui.interiorTitle)}" /></a><div class="mq-blueprint-note">${U.escapeHtml(ui.zoomHint)}</div>`
-        : buildInteriorFloorplanSvg(ui);
+        ? `<div class="mq-blueprint-frame"><a href="${safeHref(intImg)}" target="_blank" rel="noopener noreferrer" title="${U.escapeHtml(ui.zoomHint)}"><img src="${U.escapeHtml(intImg)}" alt="${U.escapeHtml(ui.interiorTitle)}" /></a><div class="mq-blueprint-note">${U.escapeHtml(ui.zoomHint)}</div></div>`
+        : (showSvg ? `<div class="mq-blueprint-frame">${buildInteriorFloorplanSvg(ui)}</div>` : "");
       const extVisual = extImg
-        ? `<a href="${safeHref(extImg)}" target="_blank" rel="noopener noreferrer" title="${U.escapeHtml(ui.zoomHint)}"><img src="${U.escapeHtml(extImg)}" alt="${U.escapeHtml(ui.exteriorTitle)}" /></a><div class="mq-blueprint-note">${U.escapeHtml(ui.zoomHint)}</div>`
-        : buildExteriorElevationSvg(ui);
+        ? `<div class="mq-blueprint-frame"><a href="${safeHref(extImg)}" target="_blank" rel="noopener noreferrer" title="${U.escapeHtml(ui.zoomHint)}"><img src="${U.escapeHtml(extImg)}" alt="${U.escapeHtml(ui.exteriorTitle)}" /></a><div class="mq-blueprint-note">${U.escapeHtml(ui.zoomHint)}</div></div>`
+        : (showSvg ? `<div class="mq-blueprint-frame">${buildExteriorElevationSvg(ui)}</div>` : "");
 
-      panelHtml = `
-        <div class="mq-vision-banner">
-          <h4>✨ ${U.escapeHtml(ui.visionBannerTitle)}</h4>
-          <p>${U.escapeHtml(U.pickLang(mr.visionIntro, currentLang))}</p>
-        </div>
-
-        <!-- Interior Floorplan Section -->
+      const interiorSecHtml = showInt ? `
         <section class="mq-plan-section">
           <div class="mq-plan-head">
             <h4>${U.escapeHtml(ui.interiorTitle)}</h4>
           </div>
-          <div class="mq-blueprint-frame">${intVisual}</div>
+          ${intVisual}
           <p style="margin:0 0 10px;font-size:0.9rem;line-height:1.75;color:#1e293b;">${U.escapeHtml(U.pickLang(mr.interiorDesc, currentLang))}</p>
-          <div class="mq-zones-grid">
-            ${(ui.interiorZones || []).map(z => `
+          ${showIntZones ? `<div class="mq-zones-grid">${(ui.interiorZones || []).map(z => `
               <div class="mq-zone-card">
                 <h5>${z.icon} ${U.escapeHtml(z.t)}</h5>
                 <p>${U.escapeHtml(z.d)}</p>
-              </div>`).join("")}
-          </div>
-        </section>
+              </div>`).join("")}</div>` : ""}
+        </section>` : "";
 
-        <!-- Exterior Plan & Facade Section -->
+      const exteriorSecHtml = showExt ? `
         <section class="mq-plan-section is-exterior">
           <div class="mq-plan-head">
             <h4>${U.escapeHtml(ui.exteriorTitle)}</h4>
           </div>
-          <div class="mq-blueprint-frame">${extVisual}</div>
+          ${extVisual}
           <p style="margin:0 0 10px;font-size:0.9rem;line-height:1.75;color:#1e293b;">${U.escapeHtml(U.pickLang(mr.exteriorDesc, currentLang))}</p>
-          <div class="mq-zones-grid">
-            ${(ui.exteriorZones || []).map(z => `
+          ${showExtZones ? `<div class="mq-zones-grid">${(ui.exteriorZones || []).map(z => `
               <div class="mq-zone-card">
                 <h5>${z.icon} ${U.escapeHtml(z.t)}</h5>
                 <p>${U.escapeHtml(z.d)}</p>
-              </div>`).join("")}
-          </div>
-        </section>
+              </div>`).join("")}</div>` : ""}
+        </section>` : "";
+
+      panelHtml = `
+        ${showVisBanner ? `
+        <div class="mq-vision-banner">
+          <h4>✨ ${U.escapeHtml(ui.visionBannerTitle)}</h4>
+          <p>${U.escapeHtml(U.pickLang(mr.visionIntro, currentLang))}</p>
+        </div>` : ""}
+
+        <div class="${isSideBySide ? "mq-vision-grid-2" : ""}">
+          ${orderExtFirst ? (exteriorSecHtml + interiorSecHtml) : (interiorSecHtml + exteriorSecHtml)}
+        </div>
 
         ${pdfBlockHtml}
-        ${supportCtaHtml}`;
+        ${showSupport ? supportCtaHtml : ""}`;
     } else {
       const stLabel = (st) => st === "done" ? ui.stDone : (st === "in_progress" ? ui.stProg : ui.stPlan);
       const phasesHtml = phases.map((ph, idx) => {
@@ -6398,7 +6606,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.02" style="width:54px;height:54px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=11.03" style="width:54px;height:54px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:14pt;color:#0b2239;">${U.escapeHtml(U.tMain("mosqueModalTitle"))} — ${U.escapeHtml(U.tMain("brandName"))}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -6552,7 +6760,7 @@
     const closeBtn = document.getElementById("gallery-lightbox-close");
 
     const cap = U.pickLang(item.caption, currentLang) || "Nor Kultursenter Harstad";
-    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=11.02") : item.src;
+    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=11.03") : item.src;
 
     if (headTxt) headTxt.textContent = gUi.lightboxTitle;
     if (imgEl) {
@@ -6613,7 +6821,16 @@
 
     const gal = S.get().gallery || { photos: [], videos: [] };
     const allowAutoNewsPhotos = !S.get().visibility || S.get().visibility.autoGalleryNews !== false;
-    const visiblePhotos = (gal.photos || []).filter(p => p && p.src && p.visible !== false && (allowAutoNewsPhotos || !p.sourceNewsId));
+    const newsById = new Map((S.get().news || []).filter(Boolean).map(n => [n.id, n]));
+    const visiblePhotos = (gal.photos || []).filter(p => {
+      if (!p || !p.src || p.visible === false) return false;
+      if (p.sourceNewsId) {
+        if (!allowAutoNewsPhotos) return false;
+        const linked = newsById.get(p.sourceNewsId);
+        if (!linked || linked.visible === false || linked.status === "draft") return false;
+      }
+      return true;
+    });
     const visibleVideos = (gal.videos || []).filter(v => v && v.visible !== false);
 
     const activePool = galleryMode === "photos" ? visiblePhotos : visibleVideos;
@@ -6641,12 +6858,12 @@
       }
       gridEl.innerHTML = items.map((p, idx) => {
         const cap = U.pickLang(p.caption, currentLang) || "Nor Kultursenter Harstad";
-        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=11.02") : p.src;
+        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=11.03") : p.src;
         return `
         <div class="gallery-card">
           <button type="button" class="gallery-media-btn" data-gal-lightbox-idx="${idx}" aria-label="${U.escapeHtml(gUi.viewPhoto + ": " + cap)}">
             <div class="gallery-media-wrap">
-              <img ${respImgAttrs(safeSrc, "images/logo-main.png?v=11.02", "(max-width: 640px) 90vw, 360px", { width: 400, height: 260 })} alt="${U.escapeHtml(cap)}" />
+              <img ${respImgAttrs(safeSrc, "images/logo-main.png?v=11.03", "(max-width: 640px) 90vw, 360px", { width: 400, height: 260 })} alt="${U.escapeHtml(cap)}" />
               ${U.watermarkImgHtml(p.src, p.cleanWatermark)}
             </div>
           </button>
@@ -7231,7 +7448,7 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;color:#000;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.02" style="width:50px;height:50px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=11.03" style="width:50px;height:50px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13.5pt;">${U.escapeHtml(ui.printHead)}</h2>
             <div style="font-size:8.5pt;color:#333;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -7307,7 +7524,7 @@
             <div class="aa-card-top">
               <span class="aa-year-pill">${U.escapeHtml(d.year || "—")}</span>
               <span class="aa-cat-badge cat-${U.escapeHtml(d.category || "annual_report")}">${U.escapeHtml(catLbl)}</span>
-              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=11.02" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
+              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=11.03" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
             </div>
             <h4 class="aa-title">${U.escapeHtml(titleTxt)}</h4>
             ${sumTxt ? `<p class="aa-summary">${U.escapeHtml(sumTxt)}</p>` : ""}
@@ -7347,7 +7564,7 @@
       const contentHtml = resolveAboutPageHtml();
       panelHtml = `
         <div style="text-align:center;margin-bottom:14px;">
-          <img src="images/logo-main.png?v=11.02" alt="Logo" width="88" height="88" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
+          <img src="images/logo-main.png?v=11.03" alt="Logo" width="88" height="88" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
         </div>
         <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(contentHtml)}</div>
         ${showArchive ? `
@@ -7562,7 +7779,7 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
-          <img src="images/logo-main.png?v=11.02" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=11.03" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
           <div>
             <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true))}</div>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -8374,10 +8591,10 @@
     if (_encLoadPromise) return _encLoadPromise;
     const jobs = [];
     if (!window.NKS_ENCYCLOPEDIA_ENTRIES || !window.NKS_ENCYCLOPEDIA_UI) {
-      jobs.push(loadScriptOnce("js/encyclopedia-data.js?v=11.02"));
+      jobs.push(loadScriptOnce("js/encyclopedia-data.js?v=11.03"));
     }
     if (!window.NKS_DIALOGUE_ENTRIES || !window.NKS_DIALOGUE_UI) {
-      jobs.push(loadScriptOnce("js/encyclopedia-dialogue.js?v=11.02"));
+      jobs.push(loadScriptOnce("js/encyclopedia-dialogue.js?v=11.03"));
     }
     _encLoadPromise = Promise.all(jobs).then((results) => {
       const ok = !!(window.NKS_ENCYCLOPEDIA_ENTRIES && window.NKS_ENCYCLOPEDIA_UI);
@@ -8396,7 +8613,7 @@
     if (_igLoadPromise) return _igLoadPromise;
     _igLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/interactive-guides.js?v=11.02";
+      s.src = "js/interactive-guides.js?v=11.03";
       s.onload = () => resolve(!!(window.NKS_INTERACTIVE_GUIDES && window.NKS_INTERACTIVE_GUIDES.renderInto));
       s.onerror = () => { _igLoadPromise = null; resolve(false); };
       document.head.appendChild(s);
@@ -8432,9 +8649,9 @@
           <p>${U.escapeHtml(fb.s)}</p>
         </div>
         <div class="ig-hub-grid">
-          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=11.02" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
-          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=11.02" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
-          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=11.02" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
+          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=11.03" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
+          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=11.03" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
+          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=11.03" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
         </div>
       </div>`;
   }
@@ -8957,7 +9174,7 @@
     body.innerHTML = `
       ${topTabsHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=11.02" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=11.03" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -9044,8 +9261,20 @@
   }
 
   let encDialoguePath = "all";
+  let encDialogueTopic = "all";
   let encDialogueScholar = "all";
+  let encFavOnly = false;
   let encOpenEntryId = "";
+
+  function loadEncFavorites() {
+    try {
+      const a = JSON.parse(localStorage.getItem("nks_enc_favorites_v1") || "[]");
+      return new Set(Array.isArray(a) ? a : []);
+    } catch { return new Set(); }
+  }
+  function saveEncFavorites(setObj) {
+    try { localStorage.setItem("nks_enc_favorites_v1", JSON.stringify(Array.from(setObj).slice(0, 80))); } catch {}
+  }
 
   const ENC_CAT_ICON_MAP = {
     all: "encyclopedia",
@@ -9175,13 +9404,15 @@
     if (!showDialogue && encActiveCat === "dialogue_apologetics") encActiveCat = "all";
 
     const isDialogueMode = encActiveCat === "dialogue_apologetics";
+    const encFavSet = loadEncFavorites();
     const allEntries = getAllEncyclopediaEntries();
     const q = encSearchQuery.trim().toLowerCase();
     const filtered = allEntries.filter(item => {
       if (encActiveCat !== "all" && item.cat !== encActiveCat) return false;
+      if (encFavOnly && !encFavSet.has(item.id)) return false;
       if (isDialogueMode) {
-        if (encDialoguePath !== "all" && item.path && item.path !== encDialoguePath) return false;
-        if (encDialoguePath !== "all" && !item.path) return false;
+        if (encDialoguePath !== "all" && item.path !== encDialoguePath) return false;
+        if (encDialogueTopic !== "all" && item.topicTag !== encDialogueTopic) return false;
         if (encDialogueScholar !== "all") {
           const sList = Array.isArray(item.scholars) ? item.scholars : (item.scholar ? [item.scholar] : []);
           if (!sList.includes(encDialogueScholar)) return false;
@@ -9257,6 +9488,19 @@
           <span class="dlg-scholars-lbl">${U.escapeHtml(dlgUi.scholarsTag || "🎓 Scholars:")}</span>
           ${itemScholars.map(sc => `<button type="button" class="dlg-scholar-chip" data-dlg-scholar="${U.escapeHtml(sc.id)}">${U.escapeHtml(U.pickLang(sc.name, currentLang))}</button>`).join("")}
         </div>` : "";
+      const isFav = encFavSet.has(item.id);
+      const favBtnHtml = `<button type="button" class="btn ${isFav ? "btn-gold" : "btn-outline"} btn-sm enc-fav-toggle" data-enc-fav="${U.escapeHtml(item.id)}">${U.escapeHtml(isFav ? (dlgUi.favSaved || "⭐") : (dlgUi.favAdd || "☆"))}</button>`;
+      const cleanVidUrl = (item.videoUrl && U && typeof U.sanitizeVideoEmbedUrl === "function") ? U.sanitizeVideoEmbedUrl(item.videoUrl) : "";
+      const videoSlotHtml = cleanVidUrl ? `
+        <div class="dlg-video-slot" data-dlg-vid-box="${U.escapeHtml(item.id)}">
+          <button type="button" class="btn btn-outline btn-sm dlg-load-video-btn" data-dlg-load-video="${U.escapeHtml(cleanVidUrl)}" data-dlg-vid-target="${U.escapeHtml(item.id)}">
+            ${U.escapeHtml(dlgUi.watchVideoBtn || "▶️ Watch Video")}
+          </button>
+        </div>` : "";
+      const printOneBtnHtml = isDlgItem ? `
+        <button type="button" class="btn btn-outline btn-sm dlg-print-one-btn" data-dlg-print-one="${U.escapeHtml(item.id)}">
+          ${U.escapeHtml(dlgUi.printOneBtn || "🖨️ Print A4")}
+        </button>` : "";
       const nextPathHtml = nextEntry ? `
         <button type="button" class="btn btn-gold btn-sm dlg-next-btn" data-dlg-jump="${U.escapeHtml(nextEntry.id)}">
           ${U.escapeHtml(dlgUi.nextStepBtn || "Next →")}
@@ -9286,11 +9530,14 @@
             ${claimHtml}
             ${isDlgItem && dlgUi.answerLbl ? `<div class="dlg-answer-head">${U.escapeHtml(dlgUi.answerLbl)}</div>` : ""}
             <div class="enc-item-text">${U.escapeHtml(bStr)}</div>
+            ${videoSlotHtml}
             ${scholarsChipsHtml}
             ${docHtml}
             <div class="enc-item-foot">
               <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waMsg)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
+              ${favBtnHtml}
               <button type="button" class="btn btn-outline btn-sm enc-ask-qaf-topic" data-qaf-q="${U.escapeHtml(tStr)}" data-qaf-north="${isNorthItem ? "1" : "0"}">${nksIcoImg("qaf-ai", "nks-ico-inline")} ${U.escapeHtml(stripLeadingEmoji(ui.qafBtn || "Qaf AI ↗"))}</button>
+              ${printOneBtnHtml}
               ${nextPathHtml}
             </div>
           </div>
@@ -9313,6 +9560,12 @@
         </details>` : ""}
 
       <div class="dlg-filter-panel">
+        <div class="dlg-search-row">
+          <input type="search" id="dlg-inline-search" class="form-control" value="${U.escapeHtml(encSearchQuery)}" placeholder="${U.escapeHtml(dlgUi.searchPh || ui.searchPh || "")}" />
+          <button type="button" class="btn btn-gold btn-sm" id="btn-dlg-daily-pick" style="white-space:nowrap;">${U.escapeHtml(dlgUi.dailyPickBtn || "✨ Today's Pick")}</button>
+          <button type="button" class="btn ${encFavOnly ? "btn-primary" : "btn-outline"} btn-sm" id="btn-enc-fav-filter" style="white-space:nowrap;">${U.escapeHtml(dlgUi.favFilter || "⭐ Reading List")} (${encFavSet.size})</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-dlg-print-track" style="white-space:nowrap;">${U.escapeHtml(dlgUi.printTrackBtn || "🖨️ Print A4")}</button>
+        </div>
         <div class="dlg-filter-group">
           <div class="dlg-filter-lbl">${U.escapeHtml(dlgUi.pathsLbl || "")}</div>
           <div class="filter-pills" style="margin:0;">
@@ -9320,6 +9573,16 @@
             ${["christian_dialogue", "western_misconceptions", "rational_faith"].map(pk => {
               const pCnt = dlgEntriesAll.filter(e => e.path === pk).length;
               return `<button type="button" class="filter-pill ${encDialoguePath === pk ? "active" : ""}" data-dlg-path="${pk}">${U.escapeHtml((dlgUi.paths && dlgUi.paths[pk]) || pk)} (${pCnt})</button>`;
+            }).join("")}
+          </div>
+        </div>
+        <div class="dlg-filter-group">
+          <div class="dlg-filter-lbl">${U.escapeHtml(dlgUi.topicsLbl || "")}</div>
+          <div class="filter-pills" style="margin:0;">
+            <button type="button" class="filter-pill ${encDialogueTopic === "all" ? "active" : ""}" data-dlg-topic="all">${U.escapeHtml(dlgUi.allTopics || "All Topics")}</button>
+            ${Object.keys(dlgUi.topics || {}).map(tk => {
+              const tCnt = dlgEntriesAll.filter(e => e.topicTag === tk).length;
+              return tCnt ? `<button type="button" class="filter-pill ${encDialogueTopic === tk ? "active" : ""}" data-dlg-topic="${tk}">#${U.escapeHtml(dlgUi.topics[tk])} (${tCnt})</button>` : "";
             }).join("")}
           </div>
         </div>
@@ -9430,7 +9693,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.02" style="width:52px;height:52px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=11.03" style="width:52px;height:52px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -9489,9 +9752,107 @@
         launchQafAiSearch(btn.dataset.qafQ || "", btn.dataset.qafNorth === "1");
       });
     });
+    const dlgSearchInp = document.getElementById("dlg-inline-search");
+    if (dlgSearchInp) {
+      dlgSearchInp.addEventListener("input", () => {
+        encSearchQuery = dlgSearchInp.value;
+        renderEncyclopediaModal();
+        const fresh = document.getElementById("dlg-inline-search");
+        if (fresh) { fresh.focus(); fresh.setSelectionRange(fresh.value.length, fresh.value.length); }
+      });
+    }
+    const favFilterBtn = document.getElementById("btn-enc-fav-filter");
+    if (favFilterBtn) favFilterBtn.addEventListener("click", () => { encFavOnly = !encFavOnly; renderEncyclopediaModal(); });
+    const dailyPickBtn = document.getElementById("btn-dlg-daily-pick");
+    if (dailyPickBtn && dlgEntriesAll.length) {
+      dailyPickBtn.addEventListener("click", () => {
+        const dayIdx = Math.floor(Date.now() / 86400000) % dlgEntriesAll.length;
+        const pick = dlgEntriesAll[dayIdx];
+        if (!pick) return;
+        encDialoguePath = "all";
+        encDialogueTopic = "all";
+        encDialogueScholar = "all";
+        encFavOnly = false;
+        encOpenEntryId = pick.id;
+        renderEncyclopediaModal();
+        setTimeout(() => {
+          const el = document.getElementById("enc-card-" + pick.id);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 60);
+      });
+    }
+    body.querySelectorAll(".enc-fav-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const fid = btn.dataset.encFav;
+        if (!fid) return;
+        const set = loadEncFavorites();
+        if (set.has(fid)) set.delete(fid);
+        else set.add(fid);
+        saveEncFavorites(set);
+        renderEncyclopediaModal();
+      });
+    });
+    const buildDialoguePrintHtml = (itemsList, headingStr) => `
+      <div class="mp-a4-sheet" dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;background:#fff;">
+        <div class="mp-a4-header" style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
+          <img src="images/logo-main.png?v=11.03" class="print-keep-color" style="width:54px;height:54px;object-fit:contain;" alt="Logo" />
+          <div>
+            <h2 style="margin:0;font-size:13pt;color:#0b2239;">${U.escapeHtml(headingStr)}</h2>
+            <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))} • norkultursenter.no</div>
+          </div>
+        </div>
+        ${itemsList.map(it => {
+          const scNames = (Array.isArray(it.scholars) ? it.scholars : []).map(sid => scholarById[sid] ? U.pickLang(scholarById[sid].name, currentLang) : "").filter(Boolean).join(" • ");
+          return `
+            <div style="margin-bottom:12px;page-break-inside:avoid;border-bottom:1px solid #cbd7e6;padding-bottom:9px;color:#000;">
+              <h3 style="margin:0 0 4px;font-size:11pt;color:#0b2239;">${U.escapeHtml(U.pickLang(it.title, currentLang))}</h3>
+              ${it.claim ? `<div style="font-size:9.3pt;font-weight:700;margin-bottom:5px;padding:4px 8px;border-inline-start:2.5pt solid #000;">${U.escapeHtml(U.pickLang(it.claim, currentLang))}</div>` : ""}
+              <div style="font-size:9.2pt;line-height:1.68;white-space:pre-line;color:#111;">${U.escapeHtml(U.pickLang(it.body, currentLang))}</div>
+              ${scNames ? `<div style="font-size:8.2pt;margin-top:5px;"><strong>${U.escapeHtml(dlgUi.scholarsTag || "Scholars:")}</strong> ${U.escapeHtml(scNames)}</div>` : ""}
+              ${it.quranRefs ? `<div style="font-size:8.1pt;margin-top:3px;"><strong>${U.escapeHtml(ui.quranLbl || "Quran:")}</strong> ${U.escapeHtml(it.quranRefs)}</div>` : ""}
+              ${it.hadithRefs ? `<div style="font-size:8.1pt;margin-top:2px;"><strong>${U.escapeHtml(ui.hadithLbl || "Sunnah:")}</strong> ${U.escapeHtml(it.hadithRefs)}</div>` : ""}
+              ${it.sources ? `<div style="font-size:7.8pt;margin-top:2px;"><strong>${U.escapeHtml(ui.sourceLbl || "Sources:")}</strong> ${U.escapeHtml(it.sources)}</div>` : ""}
+            </div>`;
+        }).join("")}
+      </div>`;
+    const printTrackBtn = document.getElementById("btn-dlg-print-track");
+    if (printTrackBtn) {
+      printTrackBtn.addEventListener("click", () => {
+        const pr = document.getElementById("print-root");
+        if (!pr || !filtered.length) return;
+        pr.innerHTML = buildDialoguePrintHtml(filtered, dlgUi.catLabel || ui.modalTitle || "");
+        window.print();
+      });
+    }
+    body.querySelectorAll("[data-dlg-print-one]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const it = entryById[btn.dataset.dlgPrintOne];
+        const pr = document.getElementById("print-root");
+        if (!it || !pr) return;
+        pr.innerHTML = buildDialoguePrintHtml([it], U.pickLang(it.title, currentLang));
+        window.print();
+      });
+    });
+    body.querySelectorAll("[data-dlg-load-video]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const url = btn.dataset.dlgLoadVideo || "";
+        const tid = btn.dataset.dlgVidTarget || "";
+        const slot = body.querySelector(`[data-dlg-vid-box="${tid}"]`);
+        if (!url || !slot) return;
+        slot.innerHTML = `<div class="dlg-video-embed"><iframe src="${U.escapeHtml(url)}" title="Video Lecture" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+      });
+    });
     body.querySelectorAll("[data-dlg-path]").forEach(btn => {
       btn.addEventListener("click", () => {
         encDialoguePath = btn.dataset.dlgPath || "all";
+        encDialogueTopic = "all";
+        encOpenEntryId = "";
+        renderEncyclopediaModal();
+      });
+    });
+    body.querySelectorAll("[data-dlg-topic]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        encDialogueTopic = btn.dataset.dlgTopic || "all";
         encOpenEntryId = "";
         renderEncyclopediaModal();
       });
@@ -10082,6 +10443,8 @@
       }
     };
 
+  const HG_PLUS_I18N = {"nb": {"tNewcomer": "🧳 Ny i Harstad (30 dager)", "tRights": "⚖️ Rettigheter (Skole & Jobb)", "tArctic": "❄️ Arktisk vinter & sol", "emQuickHead": "📞 Hurtignumre i Harstad (trykk for å ringe)", "emKommune": "Harstad kommune", "emJanazah": "Janazah-komité (NKS)", "ncTitle": "🧳 Sjekkliste for nyinnflyttede i Harstad (første 30 dager)", "ncSub": "Huk av det du har fullført – fremdriften lagres lokalt på enheten din.", "ncSteps": [{"id": "skatt", "t": "1. Folkeregister, adresse & D-/fødselsnummer (Skatteetaten)", "d": "Meld flytting og bestill time for ID-kontroll hos Skatteetaten i Harstad for å få skattekort og registrert adresse.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. Velg fastlege & logg inn på Helsenorge", "d": "Velg fastlege for hele familien og sjekk resepter, vaksiner og timer via Helsenorge.no.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. Norsk bankkonto & BankID", "d": "Åpne konto i lokal bank (f.eks. SpareBank 1 Nord-Norge / DNB) og bestill BankID for offentlige tjenester.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. Barnehage, SFO & skole (Harstad kommune)", "d": "Søk barnehageplass eller skoleinnmelding, og informer tidlig om behov for halal-mat og morsmålsopplæring.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV, barnetrygd & introduksjonsprogram", "d": "Søk om barnetrygd og få oversikt over rettigheter, norskkurs og arbeidsveiledning via NAV.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ Muslimers rettigheter i norsk skole, barnehage og arbeidsliv", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 2 helligdager med rett til fri (Eid al-Fitr & Eid al-Adha)", "d": "Etter norsk lov (§ 18) har arbeidstakere som ikke tilhører Den norske kirke rett til fri fra arbeid inntil 2 dager hvert kalenderår ved religiøse høytider. Gi beskjed til arbeidsgiver minst 14 dager i forveien."}, {"badge": "Opplæringsloven", "t": "🏫 Fri fra skole på Eid & tilrettelegging for halal-mat", "d": "Foreldre kan søke om permisjon for barna på Eid. Barnehager og SFO i Harstad legger som hovedregel til rette for halal- eller vegetar-/fiskealternativ når foreldre gir tydelig skriftlig beskjed."}, {"badge": "Dialog & respekt", "t": "🌙 Faste i Ramadan, bønn & kroppsøving", "d": "En vennlig og tidlig dialog med kontaktlærer eller leder gjør det enkelt å finne gode ordninger under Ramadan eller korte bønnepauser."}], "rtLettersHead": "📄 Klare maler på norsk – kopier og send direkte", "rtCopyBtn": "📋 Kopier malen (Norsk)", "rtL1Title": "Mal 1: Søknad til arbeidsgiver om fri på Eid (Trossamfunnsloven § 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "Mal 2: Melding til barnehage / skole om halal-mat og Eid-fri", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ Praktisk guide til vinter og midnattssol i Harstad (68,8° N)", "arcCards": [{"badge": "16. okt – 1. mai", "t": "🚗 Vinterdekk & kjøring i Troms", "d": "I Troms er piggdekk tillatt fra 16. oktober til og med 1. mai (minst 3 mm mønsterdybde). Bruk alltid refleks i mørketiden og hold god avstand på glatt føre."}, {"badge": "Helse i mørketiden", "t": "☀️ D-vitamin, tran & trivsel i polarnatten", "d": "Fra slutten av november til midten av januar står solen under horisonten i Harstad. Velg daglig D-vitamin uten svinegelatin (flytende tran eller vegetabilske D-dråper)."}, {"badge": "Bønn & faste 68,8° N", "t": "🕌 Bønnetider og Ramadan i midnattssol", "d": "Følg alltid senterets lokalt tilpassede bønnetabell (Tawkit Harstad) og les detaljert veiledning i «Muslim i Nord-Norge» i leksikonet."}], "arcEncBtn": "❄️ Åpne «Muslim i Nord-Norge» i leksikonet"}, "en": {"tNewcomer": "🧳 New in Harstad (30 Days)", "tRights": "⚖️ School & Work Rights", "tArctic": "❄️ Arctic Winter & Sun", "emQuickHead": "📞 Quick Call Numbers in Harstad (tap to call)", "emKommune": "Harstad Municipality", "emJanazah": "Janazah Committee (NKS)", "ncTitle": "🧳 Newcomer Checklist in Harstad (First 30 Days)", "ncSub": "Check off completed steps—your progress is saved locally on your device.", "ncSteps": [{"id": "skatt", "t": "1. Tax Office, Address & National ID (Skatteetaten)", "d": "Report your address and book an ID check at Skatteetaten Harstad for your tax card and registration.", "url": "https://www.skatteetaten.no/en/"}, {"id": "fastlege", "t": "2. Choose a Family Doctor (Fastlege) & Helsenorge", "d": "Select your family GP and manage prescriptions and appointments on Helsenorge.no.", "url": "https://www.helsenorge.no/en/"}, {"id": "bankid", "t": "3. Norwegian Bank Account & BankID", "d": "Open a local bank account (SpareBank 1 Nord-Norge / DNB) and activate BankID.", "url": "https://www.bankid.no/en/"}, {"id": "skole", "t": "4. Kindergarten (Barnehage), SFO & School", "d": "Apply via Harstad Kommune and notify staff early about halal meals and mother-tongue support.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV, Child Benefit & Integration Support", "d": "Apply for child benefit (Barnetrygd) and explore Norwegian classes via NAV.", "url": "https://www.nav.no/en/"}], "rtTitle": "⚖️ Muslim Rights in Norwegian Schools, Kindergartens & Workplaces", "rtCards": [{"badge": "Religious Communities Act § 18", "t": "🎉 Right to 2 Days Off for Eid (§ 18)", "d": "Under Norwegian law (§ 18), Muslim employees are entitled to up to 2 days off per calendar year for Eid holidays (notify employer at least 14 days in advance)."}, {"badge": "Education Act", "t": "🏫 School Leave for Eid & Halal Meals", "d": "Parents may request excused leave on Eid. Kindergartens and schools in Harstad accommodate halal, fish, or vegetarian options upon clear written notice."}, {"badge": "Respectful Dialogue", "t": "🌙 Fasting in Ramadan & Quiet Prayer Breaks", "d": "Early, friendly communication with your teacher or manager makes Ramadan and brief prayer breaks easy to arrange."}], "rtLettersHead": "📄 Ready-to-Use Formal Norwegian Letter Templates (Copy & Send)", "rtCopyBtn": "📋 Copy Norwegian Template", "rtL1Title": "Template 1: Eid Leave Request to Employer (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "Template 2: Notice to Kindergarten / School (Halal Food & Eid Leave)", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ Living Through Arctic Winter & Midnight Sun in Harstad (68.8° N)", "arcCards": [{"badge": "Oct 16 – May 1", "t": "🚗 Winter Tires & Ice Driving in Troms", "d": "Studded winter tires are permitted Oct 16 – May 1 (min 3 mm tread). Wear reflectors in the Polar Night and keep safe braking distance."}, {"badge": "Polar Night Health", "t": "☀️ Vitamin D & Well-Being in Winter", "d": "Take daily halal Vitamin D (liquid fish oil or gelatin-free vegan drops) during the dark winter months."}, {"badge": "Prayers at 68.8° N", "t": "🕌 Prayer & Fasting Under the Midnight Sun", "d": "Follow Tawkit Harstad and read the detailed guidance inside 'Muslim in Northern Norway' in our Encyclopedia."}], "arcEncBtn": "❄️ Open 'Muslim in Northern Norway' in Encyclopedia"}, "ar": {"tNewcomer": "🧳 القادم الجديد (أول 30 يوماً)", "tRights": "⚖️ الحقوق (المدرسة والعمل)", "tArctic": "❄️ الشتاء القطبي والشمس", "emQuickHead": "📞 أرقام الطوارئ والخدمات السريعة في هارستاد (اضغط للاتصال)", "emKommune": "بلدية هارستاد", "emJanazah": "منسّق الجنائز (المركز)", "ncTitle": "🧳 دليل القادم الجديد إلى هارستاد (قائمة أول 30 يوماً)", "ncSub": "أشّر على كل خطوة تُنجزها — يُحفظ تقدمك تلقائياً على جهازك.", "ncSteps": [{"id": "skatt", "t": "1. تسجيل العنوان والرقم الوطني / المؤقت (Skatteetaten)", "d": "احجز موعد التحقق من الهوية في مكتب الضرائب بهارستاد لتسجيل العنوان والحصول على بطاقة الضريبة.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. اختيار طبيب العائلة (Fastlege) وفتح Helsenorge", "d": "اختر طبيب العائلة لجميع أفراد الأسرة وتابع المواعيد والوصفات الطبية عبر موقع Helsenorge.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. فتح حساب بنكي نرويجي وتفعيل BankID", "d": "افتح حساباً في أحد البنوك المحلية (مثل SpareBank 1 Nord-Norge أو DNB) لتفعيل BankID الضروري للمعاملات.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. تسجيل الروضة والمدرسة (Barnehage / SFO)", "d": "قدّم عبر موقع بلدية هارستاد وأبلغ الروضة أو المدرسة مبكراً بشأن الطعام الحلال وتعليم اللغة الأم.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. مخصصات الأطفال (Barnetrygd) وبرامج NAV", "d": "قدّم على مخصصات الأطفال وتعرّف على برامج اللغة النرويجية والتوجيه المهني عبر NAV.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ حقوق المسلم في المدرسة والروضة والعمل بالنرويج", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 حق يومَي إجازة دينية في العيدين (الفطر والأضحى)", "d": "يكفل القانون النرويجي (المادة 18 من قانون الطوائف الدينية) للموظف المسلم حق الحصول على إجازة تصل إلى يومين سنوياً للأعياد الدينية بشرط إبلاغ جهة العمل قبل 14 يوماً على الأقل."}, {"badge": "قانون التعليم النرويجي", "t": "🏫 إجازة العيد للطلاب والطعام الحلال في الروضة والمدرسة", "d": "يحق لأولياء الأمور طلب إذن غياب لأبنائهم في يومي العيدين، كما تتعاون رياض الأطفال والمدارس في هارستاد في توفير بدائل السمك أو النباتي أو الحلال عند تقديم إشعار خطي واضح."}, {"badge": "حوار هادئ ومبكر", "t": "🌙 مراعاة الصيام في رمضان والصلاة في الاستراحة", "d": "التواصل اللطيف والمبكر مع المعلم أو المدير يسهّل إيجاد ترتيبات مريحة للصيام أو لاستراحة صلاة هادئة دون أي إشكال."}], "rtLettersHead": "📄 نماذج رسائل رسمية جاهزة باللغة النرويجية (انسخها وأرسلها مباشرة)", "rtCopyBtn": "📋 نسخ النموذج بالنرويجية", "rtL1Title": "نموذج 1: طلب إجازة العيد لجهة العمل (وفق المادة 18 من القانون النرويجي)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "نموذج 2: رسالة للروضة / المدرسة حول الطعام الحلال وإجازة العيد", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ دليل الحياة في الشتاء القطبي وشمس منتصف الليل بهارستاد (68.8° شمالاً)", "arcCards": [{"badge": "16 أكتوبر – 1 مايو", "t": "🚗 إطارات الشتاء والقيادة الآمنة في شمال النرويج (Troms)", "d": "يُسمح بالإطارات المسنّنة (Piggdekk) في ترومس من 16 أكتوبر حتى 1 مايو (عمق نقشة لا يقل عن 3 ملم). احرص على ارتداء العاكس الضوئي (Refleks) في فترة الليل القطبي."}, {"badge": "الصحة في الشتاء القطبي", "t": "☀️ فيتامين D وزيت السمك (Tran) في شهور الظلام", "d": "تغيب الشمس تحت الأفق في هارستاد من أواخر نوفمبر حتى منتصف يناير؛ يُنصح بتناول فيتامين D يومياً (قطرات نباتية أو زيت سمك سائل خالٍ من جيلاتين الخنزير)."}, {"badge": "الصلاة والصيام 68.8° شمالاً", "t": "🕌 التكيف مع مواقيت الصلاة والصيام في الصيف القطبي", "d": "اعتمد دائماً جدول المركز المعايَر لهارستاد (Tawkit Harstad)، وراجع الأحكام الفقهية المفصّلة في قسم «المسلم في شمال النرويج» داخل الموسوعة الإسلامية."}], "arcEncBtn": "❄️ فتح قسم «المسلم في شمال النرويج» في الموسوعة"}, "so": {"tNewcomer": "🧳 Cusub Harstad (30 Maalmood)", "tRights": "⚖️ Xuquuqda (Dugsi & Shaqo)", "tArctic": "❄️ Jiilaalka & Qorraxda", "emQuickHead": "📞 Lambarrada Degdegga ah ee Harstad", "emKommune": "Degmada Harstad", "emJanazah": "Guddiga Janaasada (NKS)", "ncTitle": "🧳 Liiska Qofka Ku Cusub Harstad (30 Maalmood)", "ncSub": "Calaamadee wixii aad dhammayso – qalabkaaga ayuu ku kaydsamaa.", "ncSteps": [{"id": "skatt", "t": "1. Skatteetaten & Cinwaanka", "d": "Ballan ka qabso Skatteetaten si aad u hesho aqoonsiga iyo kaarka canshuurta.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. Dhakhtarka Qoyska (Fastlege) & Helsenorge", "d": "Ka dooro dhakhtarka qoyska bogga Helsenorge.no.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. Akoon Bangi & BankID", "d": "Furo akoon bangi maxalli ah oo hel BankID.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. Xanaanada & Dugsiga", "d": "Ka codso degmada Harstad una sheeg cuntada xalaasha ah.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV & Barnetrygd", "d": "Ka codso lacagta carruurta iyo hagidda shaqada NAV.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ Xuquuqda Muslimiinta ee Dugsiga iyo Shaqada Norway", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 2 Maalmood oo Fasax Ciid ah", "d": "Sharciga Norway (§ 18) wuxuu shaqaalaha Muslimiinta siinayaa xaq 2 maalmood oo fasax ciid ah sanadkii (ogeysiin 14 maalmood ka hor)."}, {"badge": "Sharciga Waxbarashada", "t": "🏫 Fasaxa Ciidda & Cuntada Xalaasha", "d": "Waalidiintu waxay codsan karaan fasax ciid iyo cunto xalaal/kalluun ah xanaanada iyo dugsiga."}], "rtLettersHead": "📄 Foomam Warqado Norwiiji ah oo Diyaar ah", "rtCopyBtn": "📋 Koobiyee (Norwiiji)", "rtL1Title": "Foomka 1: Codsiga Fasaxa Ciidda (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "Foomka 2: Ogeysiiska Cuntada Xalaasha & Ciidda", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ Nolosha Jiilaalka & Qorraxda Habeenka ee Harstad", "arcCards": [{"badge": "16 Okt – 1 May", "t": "🚗 Taayirrada Jiilaalka ee Troms", "d": "Taayirrada barafka waxaa la ogol yahay 16 Okt ilaa 1 May. Xiro iftiimiye (Refleks) xilliga mugdiga."}, {"badge": "Caafimaadka", "t": "☀️ Fitamiin D xilliga jiilaalka", "d": "Qaado Fitamiin D xalaal ah (saliidda kalluunka ama dhibco dhir ah oo aan lahayn jelatiin doofaar)."}], "arcEncBtn": "❄️ Fur «Muslimka Waqooyiga Norway»"}, "tr": {"tNewcomer": "🧳 Harstad'a Yeni Gelenler", "tRights": "⚖️ Okul & İş Hakları", "tArctic": "❄️ Kutup Kışı & Güneş", "emQuickHead": "📞 Harstad Hızlı Arama Numaraları", "emKommune": "Harstad Belediyesi", "emJanazah": "Cenaze Komitesi (NKS)", "ncTitle": "🧳 Harstad'a Yeni Taşınanlar İçin İlk 30 Gün", "ncSub": "Tamamladıklarınızı işaretleyin — cihazınızda otomatik kaydedilir.", "ncSteps": [{"id": "skatt", "t": "1. Adres Kaydı & Kimlik Kontrolü (Skatteetaten)", "d": "Vergi kartı ve nüfus kaydı için Skatteetaten Harstad'dan randevu alın.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. Aile Hekimi (Fastlege) & Helsenorge", "d": "Helsenorge.no üzerinden aile hekiminizi seçin.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. Norveç Banka Hesabı & BankID", "d": "Yerel bankada hesap açıp BankID etkinleştirin.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. Kreş (Barnehage), SFO & Okul", "d": "Harstad Belediyesi üzerinden başvurun; helal yemek hassasiyetinizi yazılı bildirin.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV & Çocuk Yardımı (Barnetrygd)", "d": "Barnetrygd başvurusu ve dil/iş rehberliği için NAV'a başvurun.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ Norveç'te Okul ve İş Hayatında Müslüman Hakları", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 Bayramlarda Yılda 2 Gün İzin Hakkı", "d": "Norveç yasasına (§ 18) göre Müslüman çalışanlar 14 gün önceden bildirerek yılda 2 gün bayram izni hakkına sahiptir."}, {"badge": "Eğitim Kanunu", "t": "🏫 Okulda Bayram İzni & Helal Yemek", "d": "Veliler bayram izni talep edebilir; kreş ve okullara yazılı bildirimle helal/balık/vejetaryen menü sağlanır."}], "rtLettersHead": "📄 Hazır Norveççe Resmi Dilekçe Şablonları", "rtCopyBtn": "📋 Norveççe Kopyala", "rtL1Title": "Şablon 1: İşverene Bayram İzni Dilekçesi (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "Şablon 2: Kreş / Okul Helal Gıda & Bayram Bildirimi", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ Harstad'da Kutup Kışı ve Geceyarısı Güneşi", "arcCards": [{"badge": "16 Eki – 1 May", "t": "🚗 Troms Kış Lastiği & Güvenli Sürüş", "d": "Troms bölgesinde çivili lastikler 16 Ekim – 1 Mayıs arası serbesttir. Karanlık dönemde reflektör takın."}, {"badge": "Kış Sağlığı", "t": "☀️ D Vitamini (Helal Seçenekler)", "d": "Kutup gecesinde domuz jelatini içermeyen sıvı balık yağı (tran) veya bitkisel D vitamini damlaları tercih edin."}], "arcEncBtn": "❄️ «Kuzey Norveç'te Müslüman» Bölümünü Aç"}, "ku": {"tNewcomer": "🧳 Nû li Harstad (30 Roj)", "tRights": "⚖️ Maf (Dibistan & Kar)", "tArctic": "❄️ Zivistana Bakur & Roj", "emQuickHead": "📞 Hejmarên Lezgîn li Harstad", "emKommune": "Şaredariya Harstad", "emJanazah": "Komîteya Cenaze (NKS)", "ncTitle": "🧳 Lîsteya 30 Rojên Yekem li Harstad", "ncSub": "Gavên ku te qedandin nîşan bike.", "ncSteps": [{"id": "skatt", "t": "1. Tomarkirina Navnîşan & Skatteetaten", "d": "Ji bo karta bacê li Skatteetaten randevû bigire.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. Bijîşkê Malbatê (Fastlege)", "d": "Li Helsenorge.no bijîşkê malbatê hilbijêre.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. Hesabê Bankê & BankID", "d": "Hesabê bankê veke û BankID çalak bike.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. Baxçeyê Zarokan & Dibistan", "d": "Li Harstad Kommune serlêdan bike û xwarina helal ragihîne.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV & Barnetrygd", "d": "Ji bo Barnetrygd û kursên ziman serî li NAV bide.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ Mafên Misilmanan li Dibistan û Kar li Norwêcê", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 Mafê 2 Rojên Betlaneya Cejnê", "d": "Li gorî qanûna Norwêcê (§ 18) karkerên Misilman dikarin salê 2 rojan ji bo Cejnan betlane bistînin."}, {"badge": "Qanûna Perwerdeyê", "t": "🏫 Betlaneya Cejnê & Xwarina Helal", "d": "Dê û bav dikarin ji bo Cejnê destûrê û xwarina helal/masî daxwaz bikin."}], "rtLettersHead": "📄 Nimûneyên Nameyên Fermî bi Norwêcî", "rtCopyBtn": "📋 Kopî bike (Norwêcî)", "rtL1Title": "Nimûne 1: Daxwaza Betlaneya Cejnê (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "Nimûne 2: Agahdarkirina Xwarina Helal & Cejnê", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ Rêbera Zivistana Bakur li Harstad", "arcCards": [{"badge": "16 Cot – 1 Gul", "t": "🚗 Tekerên Zivistanê li Troms", "d": "Tekerên zivistanê ji 16 Cotmehê heta 1 Gulanê destûrdar in."}, {"badge": "Tenduristî", "t": "☀️ Vîtamîna D di Zivistanê de", "d": "Vîtamîna D ya helal (bê jelatîna beraz) bikar bîne."}], "arcEncBtn": "❄️ Beşa «Misilman li Bakurê Norwêcê» Veke"}, "ur": {"tNewcomer": "🧳 ہارسٹاڈ میں نئے افراد (30 دن)", "tRights": "⚖️ حقوق (اسکول و ملازمت)", "tArctic": "❄️ قطبی سردی اور سورج", "emQuickHead": "📞 ہارسٹاڈ کے فوری رابطہ نمبرز", "emKommune": "ہارسٹاڈ بلدیہ", "emJanazah": "جنازہ کمیٹی (مرکز)", "ncTitle": "🧳 ہارسٹاڈ میں نئے خاندانوں کے لیے پہلے 30 دن کی چیک لسٹ", "ncSub": "مکمل مراحل پر نشان لگائیں — ریکارڈ آپ کے آلے پر محفوظ رہتا ہے۔", "ncSteps": [{"id": "skatt", "t": "1. پتہ رجسٹریشن اور شناختی نمبر (Skatteetaten)", "d": "ٹیکس کارڈ اور پتے کی رجسٹریشن کے لیے Skatteetaten میں وقت لیں۔", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. فیملی ڈاکٹر (Fastlege) اور Helsenorge", "d": "خاندان کے لیے ڈاکٹر منتخب کریں۔", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. بینک اکاؤنٹ اور BankID", "d": "مقامی بینک میں اکاؤنٹ کھول کر BankID فعال کروائیں۔", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. کنڈرگارٹن (Barnehage) اور اسکول", "d": "بلدیہ کے ذریعے درخواست دیں اور حلال خوراک کی تحریری اطلاع دیں۔", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV اور چائلڈ بینیفٹ (Barnetrygd)", "d": "بچوں کے الاؤنس اور زبان کی رہنمائی کے لیے NAV سے رابطہ کریں۔", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ ناروے کے اسکول اور ملازمت میں مسلمانوں کے حقوق", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 عیدین پر سالانہ 2 دن چھٹی کا حق", "d": "ناروے کے قانون (§ 18) کے تحت مسلم ملازمین 14 دن قبل اطلاع دے کر سال میں 2 دن عید کی چھٹی کے حقدار ہیں۔"}, {"badge": "قانونِ تعلیم", "t": "🏫 اسکول میں عید کی چھٹی اور حلال خوراک", "d": "والدین عید کی رخصت اور کنڈرگارٹن میں حلال/مچھلی/سبزی خوراک کی تحریری درخواست دے سکتے ہیں۔"}], "rtLettersHead": "📄 نارویجن زبان میں تیار رسمی درخواستیں", "rtCopyBtn": "📋 نارویجن نمونہ کاپی کریں", "rtL1Title": "نمونہ 1: آجر کے نام عید کی چھٹی کی درخواست (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "نمونہ 2: اسکول / کنڈرگارٹن کو حلال خوراک اور عید کی اطلاع", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ ہارسٹاڈ میں قطبی سردی اور آدھی رات کا سورج", "arcCards": [{"badge": "16 اکتوبر – 1 مئی", "t": "🚗 ٹرومس میں سردیوں کے ٹائر", "d": "16 اکتوبر سے 1 مئی تک سردیوں کے ٹائر استعمال کریں اور اندھیرے میں ریفلیکٹر پہنیں۔"}, {"badge": "سردیوں کی صحت", "t": "☀️ وٹامن D (حلال انتخاب)", "d": "خنزیر کے جیلاٹن سے پاک حلال وٹامن D (مائع مچھلی کا تیل یا نباتاتی قطرے) لیں۔"}], "arcEncBtn": "❄️ انسائیکلوپیڈیا میں «شمالی ناروے میں مسلمان» کھولیں"}, "fa": {"tNewcomer": "🧳 تازه‌وارد در هارستاد (۳۰ روز)", "tRights": "⚖️ حقوق (مکتب و کار)", "tArctic": "❄️ زمستان قطبی و آفتاب", "emQuickHead": "📞 شماره‌های فوری هارستاد", "emKommune": "شاروالی هارستاد", "emJanazah": "کمیته جنازه (مرکز)", "ncTitle": "🧳 فهرست کارهای ۳۰ روز نخست در هارستاد", "ncSub": "مراحل تکمیل‌شده را تیک بزنید — در دستگاهتان ذخیره می‌شود.", "ncSteps": [{"id": "skatt", "t": "1. ثبت آدرس و شماره شناسایی (Skatteetaten)", "d": "برای کارت مالیاتی و ثبت آدرس در Skatteetaten وقت بگیرید.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. داکتر خانواده (Fastlege) و Helsenorge", "d": "داکتر خانواده را در Helsenorge.no انتخاب کنید.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. حساب بانکی و BankID", "d": "حساب بانکی باز کرده و BankID را فعال کنید.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. کودکستان و مکتب", "d": "از طریق شاروالی ثبت‌نام کنید و موضوع غذای حلال را کتباً اطلاع دهید.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV و کمک‌هزینه اطفال", "d": "برای Barnetrygd و راهنمایی زبان به NAV مراجعه کنید.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ حقوق مسلمانان در مکتب و محیط کار در ناروی", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 حق ۲ روز رخصتی در عیدین", "d": "طبق ماده ۱۸ قانون ناروی، کارمندان مسلمان با اطلاع ۱۴ روز قبل سالانه حق ۲ روز رخصتی عید دارند."}, {"badge": "قانون آموزش", "t": "🏫 رخصتی عید و غذای حلال", "d": "والدین می‌توانند برای روزهای عید مرخصی و گزینه حلال/ماهی/گیاهی درخواست کنند."}], "rtLettersHead": "📄 نمونه‌نامه‌های رسمی آماده به زبان نارویژی", "rtCopyBtn": "📋 کپی نمونه نارویژی", "rtL1Title": "نمونه ۱: درخواست رخصتی عید (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "نمونه ۲: اطلاعیه غذای حلال و عید برای مکتب", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ راهنمای زمستان قطبی و آفتاب نیمه‌شب در هارستاد", "arcCards": [{"badge": "۱۶ اکتبر – ۱ می", "t": "🚗 تایر زمستانی در ترومس", "d": "از ۱۶ اکتبر تا ۱ می استفاده از تایر زمستانی مجاز است. در ماه‌های تاریک Refleks همراه داشته باشید."}, {"badge": "سلامت زمستانی", "t": "☀️ ویتامین D حلال", "d": "از ویتامین D حلال (روغن ماهی مایع یا قطره‌های گیاهی بدون ژلاتین خوک) استفاده کنید."}], "arcEncBtn": "❄️ باز کردن بخش «مسلمان در شمال ناروی»"}, "ps": {"tNewcomer": "🧳 هارسټاد کې نوي کسان (۳۰ ورځې)", "tRights": "⚖️ حقوق (ښوونځی او کار)", "tArctic": "❄️ قطبي ژمی او لمر", "emQuickHead": "📞 په هارسټاد کې بېړنۍ شمېرې", "emKommune": "د هارسټاد ښاروالي", "emJanazah": "د جنازې کمېټه (مرکز)", "ncTitle": "🧳 په هارسټاد کې د لومړیو ۳۰ ورځو لېست", "ncSub": "بشپړ شوي پړاوونه نښاني کړئ.", "ncSteps": [{"id": "skatt", "t": "1. د پتې ثبت او پېژندپاڼه (Skatteetaten)", "d": "د مالیې کارت او پتې ثبتولو لپاره په Skatteetaten کې وخت واخلئ.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. د کورنۍ ډاکټر (Fastlege)", "d": "په Helsenorge.no کې د کورنۍ ډاکټر وټاکئ.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. بانکي حساب او BankID", "d": "بانکي حساب خلاص او BankID فعال کړئ.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. وړکتون او ښوونځی", "d": "د ښاروالۍ له لارې غوښتنه وکړئ او د حلال خوړو خبر ورکړئ.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV او Barnetrygd", "d": "د ماشومانو مرستې او ژبې لارښوونې لپاره NAV ته مراجعه وکړئ.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ په ناروې کې د ښوونځي او کار په برخه کې حقوق", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 په اخترونو کې د ۲ ورځو رخصتۍ حق", "d": "د ناروې د قانون (۱۸ ماده) له مخې مسلمان کارکوونکي د ۱۴ ورځو مخکې خبرتیا سره په کال کې ۲ ورځې د اختر رخصتۍ حق لري."}, {"badge": "د پوهنې قانون", "t": "🏫 د اختر رخصتي او حلال خواړه", "d": "والدین کولی شي د اختر رخصتي او حلال یا کب/سبزیو خوړو غوښتنه وکړي."}], "rtLettersHead": "📄 په نارویژي ژبه چمتو رسمي لیکونه", "rtCopyBtn": "📋 نارویژي نمونه کاپي کړئ", "rtL1Title": "نمونه ۱: د اختر رخصتۍ غوښتنلیک (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "نمونه ۲: ښوونځي ته د حلال خوړو او اختر خبرتیا", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ په هارسټاد کې د قطبي ژمي او نیمې شپې لمر", "arcCards": [{"badge": "۱۶ اکتوبر – ۱ می", "t": "🚗 په ټرومس کې د ژمي ټایرونه", "d": "له ۱۶ اکتوبر تر ۱ می د ژمي ټایرونه اجازه لري او په تیاره میاشتو کې Refleks وکاروئ."}, {"badge": "د ژمي روغتیا", "t": "☀️ حلال ویټامین D", "d": "د خوګ له جلاتین پرته حلال ویټامین D (د کب مایع تیل یا نباتي څاڅکي) وکاروئ."}], "arcEncBtn": "❄️ په موسوعه کې «په شمالي ناروې کې مسلمان» خلاص کړئ"}};
+
   function renderHarstadGuideModal() {
     const body = document.getElementById("harstad-guide-body");
     if (!body) return;
@@ -10124,7 +10487,8 @@
     g.kids = applyHgSectionOverrides(gBase.kids, "kidsOverrides", "customKids");
     g.transport = applyHgSectionOverrides(gBase.transport, "transportOverrides", "customTransport");
     const hgVis = (S.get().visibility && S.get().visibility.harstadTabs) || {};
-    const hgVisibleTabs = ["services", "kids", "leisure", "halal", "transport", "preparedness"].filter(t => hgVis[t] !== false);
+    const hgPlus = HG_PLUS_I18N[currentLang] || HG_PLUS_I18N.nb;
+    const hgVisibleTabs = ["services", "newcomer", "rights", "kids", "leisure", "halal", "arctic", "transport", "preparedness"].filter(t => hgVis[t] !== false);
     if (hgVisibleTabs.length && !hgVisibleTabs.includes(harstadGuideTab)) harstadGuideTab = hgVisibleTabs[0];
     const halalPlaces = ((S.get().settings && S.get().settings.halalPlaces) || []).filter(h => h && h.visible !== false);
 
@@ -10237,6 +10601,76 @@
           }).join("")}
         </div>
         <div class="alert-box alert-info" style="margin-top:12px;font-size:0.84rem;">${U.escapeHtml(g.halalTip)}</div>`;
+    } else if (harstadGuideTab === "newcomer") {
+      let ncSaved = {};
+      try { ncSaved = JSON.parse(localStorage.getItem("nks_hg_newcomer_v1") || "{}"); } catch {}
+      const doneCnt = (hgPlus.ncSteps || []).filter(st => ncSaved[st.id]).length;
+      tabContentHtml = `
+        <div class="alert-box alert-info" style="font-size:0.86rem;margin-bottom:12px;">
+          <strong>${U.escapeHtml(hgPlus.ncTitle)}</strong> (${doneCnt}/${(hgPlus.ncSteps || []).length})<br/>
+          <span>${U.escapeHtml(hgPlus.ncSub)}</span>
+        </div>
+        <div class="hg-newcomer-list">
+          ${(hgPlus.ncSteps || []).map(st => `
+            <div class="hg-card hg-nc-card ${ncSaved[st.id] ? "is-done" : ""}">
+              <label class="hg-nc-check">
+                <input type="checkbox" class="hg-nc-chk" data-nc-id="${U.escapeHtml(st.id)}" ${ncSaved[st.id] ? "checked" : ""} />
+                <div>
+                  <h4 style="margin:0 0 4px;">${U.escapeHtml(st.t)}</h4>
+                  <p style="margin:0;font-size:0.86rem;">${U.escapeHtml(st.d)}</p>
+                </div>
+              </label>
+              ${st.url ? `<a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.openBtn)}</a>` : ""}
+            </div>`).join("")}
+        </div>`;
+    } else if (harstadGuideTab === "rights") {
+      tabContentHtml = `
+        <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${U.escapeHtml(hgPlus.rtTitle)}</h4>
+        <div class="hg-grid" style="margin-bottom:16px;">
+          ${(hgPlus.rtCards || []).map(c => `
+            <div class="hg-card">
+              <div>
+                <div class="hg-card-head">
+                  <h4>${U.escapeHtml(c.t)}</h4>
+                  <span class="hg-badge is-gold">${U.escapeHtml(c.badge)}</span>
+                </div>
+                <p style="margin-top:6px;">${U.escapeHtml(c.d)}</p>
+              </div>
+            </div>`).join("")}
+        </div>
+        <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${U.escapeHtml(hgPlus.rtLettersHead)}</h4>
+        <div class="hg-letters-grid">
+          <div class="hg-letter-card">
+            <div class="hg-letter-head">
+              <strong>${U.escapeHtml(hgPlus.rtL1Title)}</strong>
+              <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(hgPlus.rtL1Text)}">${U.escapeHtml(hgPlus.rtCopyBtn)}</button>
+            </div>
+            <pre class="hg-letter-pre" dir="ltr">${U.escapeHtml(hgPlus.rtL1Text)}</pre>
+          </div>
+          <div class="hg-letter-card">
+            <div class="hg-letter-head">
+              <strong>${U.escapeHtml(hgPlus.rtL2Title)}</strong>
+              <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(hgPlus.rtL2Text)}">${U.escapeHtml(hgPlus.rtCopyBtn)}</button>
+            </div>
+            <pre class="hg-letter-pre" dir="ltr">${U.escapeHtml(hgPlus.rtL2Text)}</pre>
+          </div>
+        </div>`;
+    } else if (harstadGuideTab === "arctic") {
+      tabContentHtml = `
+        <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${U.escapeHtml(hgPlus.arcTitle)}</h4>
+        <div class="hg-grid" style="margin-bottom:14px;">
+          ${(hgPlus.arcCards || []).map(c => `
+            <div class="hg-card">
+              <div>
+                <div class="hg-card-head">
+                  <h4>${U.escapeHtml(c.t)}</h4>
+                  <span class="hg-badge is-green">${U.escapeHtml(c.badge)}</span>
+                </div>
+                <p style="margin-top:6px;">${U.escapeHtml(c.d)}</p>
+              </div>
+            </div>`).join("")}
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-hg-open-north-enc">${U.escapeHtml(hgPlus.arcEncBtn)}</button>`;
     } else if (harstadGuideTab === "preparedness") {
       const origin = getSiteOriginUrl();
       const dsbPdf = DSB_LOCAL_PDFS[currentLang] || DSB_LOCAL_PDFS.nb;
@@ -10265,7 +10699,7 @@
           </div>
           <div class="hg-actions" style="margin-top:10px;padding-top:10px;border-top:1px dashed #dec07c;">
             <a href="${safeHref(dsbPdf.path)}" download="${U.escapeHtml(dsbPdf.filename)}" class="btn btn-primary btn-sm" aria-label="${U.escapeHtml(eb.cta)}">
-              <img src="images/icon-bylaws.png?v=11.02" class="btn-ico-inline" alt="" />
+              <img src="images/icon-bylaws.png?v=11.03" class="btn-ico-inline" alt="" />
               <span>${U.escapeHtml(eb.cta)}</span>
             </a>
             <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waPrepText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
@@ -10303,18 +10737,53 @@
         </div>`;
     }
 
+    const jzPhoneRaw = String((S.get().settings && S.get().settings.janazah && S.get().settings.janazah.phone) || "").trim();
+    const jzPhoneSafe = jzPhoneRaw && !jzPhoneRaw.includes("000 00") ? jzPhoneRaw : "";
+
     body.innerHTML = `
       <p class="alert-box alert-info" style="font-size:0.87rem;">${U.escapeHtml(g.intro)}</p>
       <div class="admin-tabs">
         ${hgVis.services !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "services" ? "active" : ""}" data-hg-tab="services">${nksIcoImg("about", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(g.tServ))}</span></button>` : ""}
+        ${hgVis.newcomer !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "newcomer" ? "active" : ""}" data-hg-tab="newcomer">${nksIcoImg("harstad-guide", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(hgPlus.tNewcomer))}</span></button>` : ""}
+        ${hgVis.rights !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "rights" ? "active" : ""}" data-hg-tab="rights">${nksIcoImg("bylaws", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(hgPlus.tRights))}</span></button>` : ""}
         ${hgVis.kids !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "kids" ? "active" : ""}" data-hg-tab="kids">${nksIcoImg("kids-edu", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(g.tKids))}</span></button>` : ""}
-        ${hgVis.leisure !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "leisure" ? "active" : ""}" data-hg-tab="leisure">${nksIcoImg("harstad-guide", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(g.tLeisure))}</span></button>` : ""}
+        ${hgVis.leisure !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "leisure" ? "active" : ""}" data-hg-tab="leisure">${nksIcoImg("family", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(g.tLeisure))}</span></button>` : ""}
         ${hgVis.halal !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "halal" ? "active" : ""}" data-hg-tab="halal">${nksIcoImg("halal", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(g.tHalal))}</span></button>` : ""}
-        ${hgVis.transport !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "transport" ? "active" : ""}" data-hg-tab="transport">${nksIcoImg("north-norway", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(g.tTrans))}</span></button>` : ""}
+        ${hgVis.arctic !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "arctic" ? "active" : ""}" data-hg-tab="arctic">${nksIcoImg("north-norway", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(hgPlus.tArctic))}</span></button>` : ""}
+        ${hgVis.transport !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "transport" ? "active" : ""}" data-hg-tab="transport">${nksIcoImg("fuel", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(g.tTrans))}</span></button>` : ""}
         ${hgVis.preparedness !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "preparedness" ? "active" : ""}" data-hg-tab="preparedness">${nksIcoImg("dsb-shield", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(eb.tabLbl))}</span></button>` : ""}
       </div>
       ${tabContentHtml}
+      <div class="hg-quick-dial-bar">
+        <div class="hg-quick-dial-head">${U.escapeHtml(hgPlus.emQuickHead)}</div>
+        <div class="hg-quick-dial-grid">
+          <a href="tel:110" class="hg-dial-pill is-em"><span dir="ltr">110</span><small>${U.escapeHtml(g.emFire)}</small></a>
+          <a href="tel:112" class="hg-dial-pill is-em"><span dir="ltr">112</span><small>${U.escapeHtml(g.emPol)}</small></a>
+          <a href="tel:113" class="hg-dial-pill is-em"><span dir="ltr">113</span><small>${U.escapeHtml(g.emAmb)}</small></a>
+          <a href="tel:116117" class="hg-dial-pill is-med"><span dir="ltr">116 117</span><small>${U.escapeHtml(g.emLeg)}</small></a>
+          <a href="tel:+4777026000" class="hg-dial-pill"><span dir="ltr">77 02 60 00</span><small>${U.escapeHtml(hgPlus.emKommune)}</small></a>
+          ${jzPhoneSafe ? `<a href="tel:${U.escapeHtml(jzPhoneSafe.replace(/\s+/g, ""))}" class="hg-dial-pill is-gold"><span dir="ltr">${U.escapeHtml(jzPhoneSafe)}</span><small>${U.escapeHtml(hgPlus.emJanazah)}</small></a>` : ""}
+        </div>
+      </div>
     `;
+
+    body.querySelectorAll(".hg-nc-chk").forEach(chk => {
+      chk.addEventListener("change", () => {
+        let cur = {};
+        try { cur = JSON.parse(localStorage.getItem("nks_hg_newcomer_v1") || "{}"); } catch {}
+        cur[chk.dataset.ncId] = chk.checked;
+        try { localStorage.setItem("nks_hg_newcomer_v1", JSON.stringify(cur)); } catch {}
+        renderHarstadGuideModal();
+      });
+    });
+    const openNorthBtn = document.getElementById("btn-hg-open-north-enc");
+    if (openNorthBtn) {
+      openNorthBtn.addEventListener("click", () => {
+        closeModal(document.getElementById("modal-harstad-guide"));
+        encActiveCat = "north_norway";
+        openModal("modal-encyclopedia");
+      });
+    }
   }
 
   // =========================================================================
@@ -10509,7 +10978,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.02" style="width:48px;height:48px;border-radius:8px;" />
+          <img src="images/logo-main.png?v=11.03" style="width:48px;height:48px;border-radius:8px;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah)}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -10828,27 +11297,27 @@
     const visSm = (S.get().visibility) || {};
     const svSm = visSm.services || {};
     const links = [
-      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=11.02", svSm.quranReader !== false],
-      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=11.02", svSm.quranSchool !== false],
-      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=11.02", svSm.mosque !== false],
-      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=11.02", svSm.gallery !== false],
-      ["modal-board", "ddBoard", "images/icon-member.png?v=11.02", svSm.board !== false],
-      ["modal-about", "ddAbout", "images/icon-about.png?v=11.02", svSm.about !== false],
-      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=11.02", visSm.annualArchive !== false],
-      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=11.02", svSm.bylaws !== false],
-      ["modal-membership", "navMember", "images/icon-member.png?v=11.02", svSm.membership !== false],
-      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=11.02", svSm.donate !== false],
-      ["modal-news-archive", "navNews", "images/icon-about.png?v=11.02", visSm.news !== false],
-      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=11.02", visSm.prayerMonthlyBtn !== false],
-      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=11.02", visSm.prayerHolidayBar !== false],
-      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=11.02", svSm.encyclopedia !== false],
-      ["modal-deals", "__deals__", "images/icon-deals.png?v=11.02", svSm.deals !== false],
-      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=11.02", visSm.fuelPrices !== false],
-      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=11.02", svSm.harstadGuide !== false],
-      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=11.02", svSm.janazah !== false],
-      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=11.02", svSm.zakat !== false],
-      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=11.02", svSm.privacy !== false],
-      ["modal-contact", "navContact", "images/icon-contact.png?v=11.02", svSm.contact !== false]
+      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=11.03", svSm.quranReader !== false],
+      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=11.03", svSm.quranSchool !== false],
+      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=11.03", svSm.mosque !== false],
+      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=11.03", svSm.gallery !== false],
+      ["modal-board", "ddBoard", "images/icon-member.png?v=11.03", svSm.board !== false],
+      ["modal-about", "ddAbout", "images/icon-about.png?v=11.03", svSm.about !== false],
+      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=11.03", visSm.annualArchive !== false],
+      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=11.03", svSm.bylaws !== false],
+      ["modal-membership", "navMember", "images/icon-member.png?v=11.03", svSm.membership !== false],
+      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=11.03", svSm.donate !== false],
+      ["modal-news-archive", "navNews", "images/icon-about.png?v=11.03", visSm.news !== false],
+      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=11.03", visSm.prayerMonthlyBtn !== false],
+      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=11.03", visSm.prayerHolidayBar !== false],
+      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=11.03", svSm.encyclopedia !== false],
+      ["modal-deals", "__deals__", "images/icon-deals.png?v=11.03", svSm.deals !== false],
+      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=11.03", visSm.fuelPrices !== false],
+      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=11.03", svSm.harstadGuide !== false],
+      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=11.03", svSm.janazah !== false],
+      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=11.03", svSm.zakat !== false],
+      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=11.03", svSm.privacy !== false],
+      ["modal-contact", "navContact", "images/icon-contact.png?v=11.03", svSm.contact !== false]
     ].filter(x => x[3]);
 
     const getSitemapLabel = (key) => {
@@ -10868,7 +11337,7 @@
       <div class="board-grid">
         ${links.map(([mid, key, ico]) => `
           <button type="button" class="btn btn-outline" style="justify-content:flex-start;gap:10px;align-items:center;" ${mid === "__open_archive__" ? 'data-open-about-archive="1"' : `data-modal="${mid}"`}>
-            <img src="${safeImg(ico, "images/icon-about.png?v=11.02")}" class="sm-ico" width="20" height="20" alt="" />
+            <img src="${safeImg(ico, "images/icon-about.png?v=11.03")}" class="sm-ico" width="20" height="20" alt="" />
             <span>${U.escapeHtml(getSitemapLabel(key))}</span>
           </button>
         `).join("")}
@@ -12276,7 +12745,7 @@
       if (img.dataset.fbApplied === "1") return;
       img.dataset.fbApplied = "1";
       img.classList.add("is-fallback-img");
-      img.src = "images/logo-main.png?v=11.02";
+      img.src = "images/logo-main.png?v=11.03";
     }, true);
 
     // Responsive Quran book spread adaptation when rotating phone/tablet

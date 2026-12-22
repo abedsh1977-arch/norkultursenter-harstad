@@ -1,0 +1,31 @@
+NOR KULTURSENTER HARSTAD — STAGE 1 UPDATE PACKAGE (v11.03)
+==========================================================
+Total files in this update: 17 (ZERO repeated images — uploads to GitHub in 1 batch!)
+Upload directly on top of your repository (if you have not uploaded the 47 new images from v11.02 yet, upload images/ from v11.02 once).
+
+Included Upgrades in Stage 1 (v11.03):
+ 1. Light ink-saving Monthly Prayer Timetable header (PDF & Browser Print) with full-color center logo
+ 2. Full Photo Gallery Admin Control (auto-hide hidden/draft/deleted news photos, exact news image sync, edit/reorder, 1-click Smart Cleanup of duplicates & old blue placeholders + cloud legacy text cleanup)
+ 3. Quran School 4 visibility toggles (Knight, Archive, Schedule, Weekly Syllabus) + Weekly Syllabus card opening Mushaf with audio
+ 4. Quran Reader 5 Major Upgrades: 4 Reciters + Repeat/Loop + Speed (0.75x/1x/1.25x), Quick Surah Shortcuts & Juz 1-30 jump, 30-Day Khatmah Tracker & Multiple Local Bookmarks, Cream/Sepia/Night themes & Surah search
+ 5. Mosque Section ('Our Mosque'): Flexible Post-Renovation layout controls (toggle/reorder/2-col/hide SVG fallback), inline Phase Status/Progress %/Reorder editor, and sticky tabs overlap fix
+ 6. Harstad Guide 4 New Features (9 languages, NO volunteering card): Newcomer 30-day checklist, School & Work Rights (§ 18) + 2 formal Norwegian letter templates, Arctic Winter guide, Quick Emergency Call Strip
+ 7. Renamed Dialogue section to 'Horizons of Certainty & Thoughtful Dialogue' (آفاق اليقين والحوار المعرفي) with direct-to-reader prose, 9 sub-topic filters, inline search, My Reading List (☆), Today's Pick, A4 single/track print with color logo, and click-to-load video support
+
+Files included:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/encyclopedia-dialogue.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

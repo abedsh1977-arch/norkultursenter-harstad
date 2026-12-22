@@ -289,6 +289,10 @@
       encyclopediaNorthNorway: true,
       encyclopediaFoundations: true,
       encyclopediaDialogue: true,
+      quranKnight: true,
+      quranKnightArchive: true,
+      quranSchedule: true,
+      quranSyllabus: true,
       guideEnterIslam: true,
       guideWudu: true,
       guidePrayer: true,
@@ -314,7 +318,7 @@
         encyclopedia: true, deals: true, harstadGuide: true, janazah: true, zakat: true, contact: true, privacy: true, sitemap: true
       },
       harstadTabs: {
-        services: true, kids: true, leisure: true, halal: true, transport: true, preparedness: true
+        services: true, newcomer: true, rights: true, kids: true, leisure: true, halal: true, arctic: true, transport: true, preparedness: true
       },
       mosqueTabs: {
         current: true, vision: true, plan: true
@@ -541,7 +545,7 @@
     if (!Array.isArray(newsList)) return [];
     const out = [];
     newsList.forEach((n, idx) => {
-      if (!n || !n.image) return;
+      if (!n || !n.image || n.visible === false || n.status === "draft") return;
       const capObj = {};
       const baseTitle = pickLang(n.title, "nb") || "Nor Kultursenter Harstad";
       LANGS.forEach(l => {
@@ -599,6 +603,23 @@
     const bVideos = Array.isArray(b.videos) ? b.videos.map(normalizeGalleryVideoItem).filter(Boolean) : [];
     const videos = oVideos.length ? oVideos : (userClearedVideos ? [] : bVideos);
 
+    if (Array.isArray(newsList) && newsList.length) {
+      const newsById = new Map(newsList.filter(Boolean).map(n => [n.id, n]));
+      const seenNewsPhoto = new Set();
+      photos = photos.filter(p => {
+        if (!p || !p.src) return false;
+        if (p.sourceNewsId) {
+          if (seenNewsPhoto.has(p.sourceNewsId)) return false;
+          seenNewsPhoto.add(p.sourceNewsId);
+          const linked = newsById.get(p.sourceNewsId);
+          if (linked && (linked.visible === false || linked.status === "draft")) {
+            p.visible = false;
+          }
+        }
+        return true;
+      });
+    }
+
     const merged = {
       ...b,
       ...o,
@@ -642,6 +663,110 @@
     logAdminAction("gallery-restore", `Restored/synced gallery photos (${STORE.gallery.photos.length})`);
     saveStore();
     return STORE.gallery.photos.length;
+  }
+
+  function cleanLegacyBuildingText(val) {
+    if (typeof val !== "string" || !val) return val;
+    const reArFull = new RegExp("مبنى\s*«?أبوتي" + "كرغوردن»?", "gi");
+    const reArBare = new RegExp("\(?\s*«?أبوتي" + "كرغوردن»?(?:\s*[–—-]\s*)?\)?", "gi");
+    const reLatParen = new RegExp("\s*\(«?apote" + "kerg[åa]rden»?(?:,\s*)?\)", "gi");
+    const reLatBare = new RegExp("«?apote" + "kerg[åa]rden»?", "gi");
+    return val
+      .replace(reArFull, "مقر المركز")
+      .replace(reArBare, "")
+      .replace(reLatParen, "")
+      .replace(reLatBare, "Strandgata 19")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+
+  function stripLegacyBuildingNameInStore(obj) {
+    if (!obj || typeof obj !== "object") return obj;
+    const cleanLangMap = (m) => {
+      if (!m || typeof m !== "object") return;
+      Object.keys(m).forEach(k => {
+        if (typeof m[k] === "string") m[k] = cleanLegacyBuildingText(m[k]);
+      });
+    };
+    if (obj.quranSchool && obj.quranSchool.schedule) cleanLangMap(obj.quranSchool.schedule);
+    if (obj.quranSchool && obj.quranSchool.description) cleanLangMap(obj.quranSchool.description);
+    if (obj.gallery && Array.isArray(obj.gallery.photos)) {
+      obj.gallery.photos.forEach(p => { if (p && p.caption) cleanLangMap(p.caption); });
+    }
+    if (Array.isArray(obj.news)) {
+      obj.news.forEach(n => {
+        if (!n) return;
+        cleanLangMap(n.title);
+        cleanLangMap(n.excerpt);
+        cleanLangMap(n.body);
+      });
+    }
+    if (Array.isArray(obj.board)) {
+      obj.board.forEach(b => { if (b && b.bio) cleanLangMap(b.bio); });
+    }
+    if (obj.staticPages) {
+      cleanLangMap(obj.staticPages.about);
+      cleanLangMap(obj.staticPages.mosque);
+    }
+    return obj;
+  }
+
+  function cleanupGallerySmart() {
+    STORE.gallery = STORE.gallery || { photos: [], videos: [] };
+    const newsList = Array.isArray(STORE.news) ? STORE.news : [];
+    const newsById = new Map(newsList.filter(Boolean).map(n => [n.id, n]));
+    const legacyBannerMap = {
+      "images/activity-family.png": "images/activity-family.jpg",
+      "images/activity-women.png": "images/activity-women.jpg",
+      "images/activity-youth.png": "images/activity-youth.jpg",
+      "images/activity-quran.png": "images/activity-school.jpg"
+    };
+    let fixedCount = 0;
+    const seenSrc = new Set();
+    const seenNews = new Set();
+    const seenBaseCap = new Set();
+    const cleaned = [];
+
+    (STORE.gallery.photos || []).forEach(p => {
+      if (!p || !p.src) return;
+      const item = { ...p };
+      if (item.caption) {
+        Object.keys(item.caption).forEach(l => {
+          if (typeof item.caption[l] === "string") {
+            const nextC = cleanLegacyBuildingText(item.caption[l]);
+            if (nextC !== item.caption[l]) { item.caption[l] = nextC; fixedCount++; }
+          }
+        });
+      }
+      const cleanSrcKey = String(item.src).split("?")[0].trim();
+      if (legacyBannerMap[cleanSrcKey]) {
+        item.src = legacyBannerMap[cleanSrcKey];
+        fixedCount++;
+      }
+      if (item.sourceNewsId) {
+        if (seenNews.has(item.sourceNewsId)) { fixedCount++; return; }
+        seenNews.add(item.sourceNewsId);
+        const linked = newsById.get(item.sourceNewsId);
+        if (!linked) { fixedCount++; return; }
+        if (linked.image && String(linked.image).trim()) item.src = String(linked.image).trim();
+        item.visible = (linked.visible !== false && linked.status !== "draft");
+      }
+      const normSrc = String(item.src).split("?")[0].trim();
+      const baseTitle = String((item.caption && (item.caption.ar || item.caption.nb)) || "").replace(/\(\d{4}-\d{2}-\d{2}\)/g, "").trim().toLowerCase();
+      if (seenSrc.has(normSrc) || (baseTitle.length > 8 && seenBaseCap.has(baseTitle))) {
+        fixedCount++;
+        return;
+      }
+      seenSrc.add(normSrc);
+      if (baseTitle.length > 8) seenBaseCap.add(baseTitle);
+      cleaned.push(item);
+    });
+
+    STORE.gallery.photos = cleaned;
+    stripLegacyBuildingNameInStore(STORE);
+    logAdminAction("gallery_cleanup", `Cleaned gallery (${cleaned.length} photos, ${fixedCount} fixes)`);
+    saveStore(false, ["all"]);
+    return { total: cleaned.length, fixed: fixedCount };
   }
 
   function buildBaseStore() {
@@ -1962,6 +2087,33 @@
       if (!mr.planIntro) mr.planIntro = JSON.parse(JSON.stringify(DEFAULT_MOSQUE_RENOVATION.planIntro));
       if (!Array.isArray(mr.phases) || !mr.phases.length) mr.phases = JSON.parse(JSON.stringify(DEFAULT_MOSQUE_RENOVATION.phases));
     }
+    const defMqLayout = {
+      showVisionBanner: true,
+      showInterior: true,
+      showInteriorZones: true,
+      showExterior: true,
+      showExteriorZones: true,
+      showSvgFallback: true,
+      showSupportCta: true,
+      order: "interior_first",
+      gridMode: "stacked"
+    };
+    const curMqL = (obj.settings.mosqueRenovation && obj.settings.mosqueRenovation.layout && typeof obj.settings.mosqueRenovation.layout === "object")
+      ? obj.settings.mosqueRenovation.layout
+      : {};
+    obj.settings.mosqueRenovation.layout = {
+      showVisionBanner: typeof curMqL.showVisionBanner === "boolean" ? curMqL.showVisionBanner : defMqLayout.showVisionBanner,
+      showInterior: typeof curMqL.showInterior === "boolean" ? curMqL.showInterior : defMqLayout.showInterior,
+      showInteriorZones: typeof curMqL.showInteriorZones === "boolean" ? curMqL.showInteriorZones : defMqLayout.showInteriorZones,
+      showExterior: typeof curMqL.showExterior === "boolean" ? curMqL.showExterior : defMqLayout.showExterior,
+      showExteriorZones: typeof curMqL.showExteriorZones === "boolean" ? curMqL.showExteriorZones : defMqLayout.showExteriorZones,
+      showSvgFallback: typeof curMqL.showSvgFallback === "boolean" ? curMqL.showSvgFallback : defMqLayout.showSvgFallback,
+      showSupportCta: typeof curMqL.showSupportCta === "boolean" ? curMqL.showSupportCta : defMqLayout.showSupportCta,
+      order: curMqL.order === "exterior_first" ? "exterior_first" : "interior_first",
+      gridMode: curMqL.gridMode === "side_by_side" ? "side_by_side" : "stacked"
+    };
+    if (!Array.isArray(obj.settings.mosqueRenovation.customInteriorZones)) obj.settings.mosqueRenovation.customInteriorZones = [];
+    if (!Array.isArray(obj.settings.mosqueRenovation.customExteriorZones)) obj.settings.mosqueRenovation.customExteriorZones = [];
     if (!Array.isArray(obj.settings.fuelStations) || !obj.settings.fuelStations.length) {
       obj.settings.fuelStations = JSON.parse(JSON.stringify(DEFAULT_FUEL_STATIONS));
     }
@@ -2117,7 +2269,7 @@
     return obj;
   }
 
-  let STORE = hydrateAllMultilingualStore(hydrateCommunityToolsDefaults(hydrateStaticPagesLangs(migrateLegacyIcons(loadStore()))));
+  let STORE = stripLegacyBuildingNameInStore(hydrateAllMultilingualStore(hydrateCommunityToolsDefaults(hydrateStaticPagesLangs(migrateLegacyIcons(loadStore())))));
   STORE.greetings = hydrateGreetingsLangs(STORE.greetings || DEFAULT_GREETINGS);
 
 
@@ -2214,6 +2366,7 @@
     hydrateStaticPagesLangs(STORE);
     hydrateCommunityToolsDefaults(STORE);
     hydrateAllMultilingualStore(STORE);
+    stripLegacyBuildingNameInStore(STORE);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(STORE));
     } catch {}
@@ -2306,7 +2459,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.02" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.03" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -2455,13 +2608,6 @@
     STORE.gallery.photos = Array.isArray(STORE.gallery.photos) ? STORE.gallery.photos : [];
 
     const displayTitle = pickLang(record.title, primaryLang || getLang());
-    const captionedSrc = await buildNewsGalleryCardDataUrl(
-      record.image,
-      displayTitle,
-      record.date || "",
-      primaryLang || getLang()
-    );
-
     const captionObj = {};
     LANGS.forEach(l => {
       const t = (record.title && record.title[l]) ? String(record.title[l]).trim() : displayTitle;
@@ -2470,14 +2616,15 @@
 
     const galCat = mapNewsCatToGalleryCat(record.category);
     const existingIdx = STORE.gallery.photos.findIndex(p => p && p.sourceNewsId === record.id);
+    const isNewsLive = (record.visible !== false && record.status !== "draft");
     const photoRec = {
       id: existingIdx >= 0 ? STORE.gallery.photos[existingIdx].id : ("gn_" + record.id),
       sourceNewsId: record.id,
       date: record.date || "",
       category: galCat,
-      src: captionedSrc || record.image,
-      cleanWatermark: true,
-      visible: existingIdx >= 0 ? (STORE.gallery.photos[existingIdx].visible !== false) : (record.visible !== false),
+      src: String(record.image).trim(),
+      cleanWatermark: record.cleanWatermark !== false,
+      visible: isNewsLive,
       caption: captionObj
     };
 
@@ -3254,8 +3401,8 @@
       document.head.appendChild(s);
     });
     _adminPanelLoadPromise = Promise.all([
-      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=11.02"),
-      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=11.02")
+      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=11.03"),
+      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=11.03")
     ]).then(([okPanel]) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
@@ -3336,7 +3483,7 @@
   }
 
   window.__NKS_ADM_BRIDGE = {
-    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos,
+    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,

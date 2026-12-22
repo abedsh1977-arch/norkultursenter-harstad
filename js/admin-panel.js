@@ -7,7 +7,7 @@
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
-    LANGS, STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, restoreDefaultGalleryPhotos,
+    LANGS, STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, restoreDefaultGalleryPhotos, cleanupGallerySmart,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
@@ -20,7 +20,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=11.02" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=11.03" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -75,15 +75,15 @@
     encSRef:   { nb: "📚 Vitenskapelige kilder (valgfritt)", en: "📚 Scholarly Sources (optional)", ar: "📚 المصادر العلمية الموثّقة (اختياري)", so: "📚 Ilaha Cilmiyeed (ikhtiyaari)", tr: "📚 Güvenilir Kaynaklar (isteğe bağlı)", ku: "📚 Çavkaniyên Zanistî (bijarte)", ur: "📚 علمی مصادر (اختیاری)", fa: "📚 منابع علمی معتبر (اختیاری)", ps: "📚 علمي سرچینې (اختیاري)" },
     prAdhan:   { nb: "🔔 Automatisk Adhan-avspilling ved bønnetid", en: "🔔 Automatic Adhan Audio at Prayer Times", ar: "🔔 الأذان التلقائي عند دخول وقت كل صلاة", so: "🔔 Aadaanka Tooska ah Xilliga Salaadda", tr: "🔔 Namaz Vakitlerinde Otomatik Ezan", ku: "🔔 Ezanê Xweber di Dema Nimêjê de", ur: "🔔 ہر نماز کے وقت خودکار اذان", fa: "🔔 پخش خودکار اذان در وقت هر نماز", ps: "🔔 د هر لمانځه پر مهال اتومات اذان" },
     encDlgVis: {
-      nb: "💬 Vis seksjon «Dialog & svar på spørsmål» i leksikonet",
-      en: "💬 Show «Interfaith Dialogue & Clarifying Misconceptions» Section",
-      ar: "💬 عرض قسم «حوار الأديان ورفع الشبهات» في الموسوعة",
-      so: "💬 Muuji qaybta «Wada-hadalka Diimaha & Jawaabaha»",
-      tr: "💬 Ansiklopedide «Dinler Arası Diyalog & Cevaplar» Bölümünü Göster",
-      ku: "💬 Beşa «Diyalogên Olî & Bersiva Gumanan» nîşan bide",
-      ur: "💬 انسائیکلوپیڈیا میں «بین المذاہب مکالمہ و ازالۂ شبہات» دکھائیں",
-      fa: "💬 نمایش بخش «گفتگوی ادیان و پاسخ به شبهات» در دایره‌المعارف",
-      ps: "💬 په موسوعه کې د «د ادیانو مکالمه او د شبهاتو ځواب» برخه وښایاست"
+      nb: "✨ Vis seksjon «Visshetens horisonter & kunnskapsdialog» i leksikonet",
+      en: "✨ Show «Horizons of Certainty & Thoughtful Dialogue» Section",
+      ar: "✨ عرض قسم «آفاق اليقين والحوار المعرفي» في الموسوعة",
+      so: "✨ Muuji qaybta «Aragtida Yaqiinta & Wada-hadalka»",
+      tr: "✨ Ansiklopedide «Yakin Ufukları ve Bilgi Diyaloğu» Bölümünü Göster",
+      ku: "✨ Beşa «Asoyên Yaqînê & Diyaloga Zanistî» nîşan bide",
+      ur: "✨ انسائیکلوپیڈیا میں «آفاقِ یقین اور علمی مکالمہ» دکھائیں",
+      fa: "✨ نمایش بخش «افق‌های یقین و گفتگوی معرفتی» در دایره‌المعارف",
+      ps: "✨ په موسوعه کې د «د یقین افقونه او علمي مکالمه» برخه وښایاست"
     },
     encFndVis: { nb: "🏛️ Vis seksjon «Om Islam, troslære & Tawhid»", en: "🏛️ About Islam, Creed & Tawhid Section", ar: "🏛️ عرض قسم التعريف بالإسلام والعقيدة والتوحيد", so: "🏛️ Qaybta Hordhaca Islaamka & Tawxiidka", tr: "🏛️ İslam'a Giriş & Tevhid Bölümü", ku: "🏛️ Beşa Derbarê Îslamê & Tewhîd", ur: "🏛️ تعارفِ اسلام، عقیدہ اور توحید سیکشن", fa: "🏛️ نمایش بخش آشنایی با اسلام و توحید", ps: "🏛️ د اسلام پېژندنې او توحید برخه" },
     gIslamVis: { nb: "🌙 Interaktiv guide: Hvordan bli muslim", en: "🌙 Interactive Guide: How to Enter Islam", ar: "🌙 الدليل التفاعلي: كيف تدخل في الإسلام", so: "🌙 Hagaha: Sida Loo Soo Galo Islaamka", tr: "🌙 Etkileşimli Rehber: İslam'a Nasıl Girilir", ku: "🌙 Rêbera Çalak: Çawa Dikevin Îslamê", ur: "🌙 انٹرایکٹو گائیڈ: اسلام میں داخل ہونا", fa: "🌙 راهنمای تعاملی: چگونه مسلمان شویم", ps: "🌙 تعاملي لارښود: اسلام ته داخلېدل" },
@@ -1029,7 +1029,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.02" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.03" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -1635,7 +1635,31 @@
       </div>
     ` : "";
 
+    const visQs = STORE.visibility = mergeVisibility(STORE.visibility);
+    const syl = (qs && qs.weeklySyllabus) || { enabled: true, surahNum: 78, page: 582, title: {}, note: {} };
+    const QS_VIS_9 = {
+      nb: { head: "👁️ Visning i Koranskole-vinduet", kn: "🏆 Månedens helt", ar: "🏅 Helt-arkiv", sc: "🕒 Timeplan-bånd", sy: "📖 Ukens pensum", syHead: "📖 Ukens pensum i Koranskolen (åpner Koranen med lyd)", sySurah: "Surah-nr (1–114)", syPage: "Side i Mushaf (1–604)", syTitle: "Tittel på ukens lekse", syNote: "Kort melding til foreldre/elever", sySave: "💾 Lagre ukens pensum (9 språk)" },
+      en: { head: "👁️ Quran School Display Controls", kn: "🏆 Knight of the Month", ar: "🏅 Knights Archive", sc: "🕒 Schedule Banner", sy: "📖 Weekly Syllabus", syHead: "📖 Weekly Quran School Assignment (Opens Mushaf with Audio)", sySurah: "Surah # (1–114)", syPage: "Mushaf Page (1–604)", syTitle: "Assignment Title", syNote: "Short note for students/parents", sySave: "💾 Save Weekly Syllabus (9 langs)" },
+      ar: { head: "👁️ التحكم في ظهور عناصر مدرسة القرآن", kn: "🏆 بطاقة «فارس الشهر»", ar: "🏅 أرشيف الفرسان", sc: "🕒 شريط المواعيد", sy: "📖 مقرر الأسبوع", syHead: "📖 مقرر الأسبوع لطلاب مدرسة القرآن (يفتح المصحف مباشرةً بالصوت)", sySurah: "رقم السورة (1–114)", syPage: "رقم الصفحة في المصحف (1–604)", syTitle: "عنوان المقرر / الواجب الأسبوعي", syNote: "ملاحظة قصيرة للطلاب وأولياء الأمور", sySave: "💾 حفظ مقرر الأسبوع (9 لغات)" },
+      so: { head: "👁️ Muuqashada Dugsiga Quraanka", kn: "🏆 Geesiga Bisha", ar: "🏅 Kaydka Geesiyaasha", sc: "🕒 Jadwalka Waqtiga", sy: "📖 Casharka Usbuuca", syHead: "📖 Casharka Usbuuca (Wuxuu furaa Quraanka cod leh)", sySurah: "Lambarka Suuradda (1–114)", syPage: "Bogga (1–604)", syTitle: "Cinwaanka Casharka", syNote: "Fariin gaaban", sySave: "💾 Kaydi Casharka (9 luqadood)" },
+      tr: { head: "👁️ Kur'an Okulu Görünüm Kontrolü", kn: "🏆 Ayın Kahramanı", ar: "🏅 Kahramanlar Arşivi", sc: "🕒 Ders Saatleri", sy: "📖 Haftalık Ödev", syHead: "📖 Haftalık Kur'an Okulu Ödevi (Mushafı sesli açar)", sySurah: "Sure No (1–114)", syPage: "Sayfa No (1–604)", syTitle: "Ödev Başlığı", syNote: "Öğrenci/veli notu", sySave: "💾 Haftalık Ödevi Kaydet (9 dil)" },
+      ku: { head: "👁️ Kontrola Xuyabûna Dibistana Quranê", kn: "🏆 Xwendekarê Mehê", ar: "🏅 Arşîv", sc: "🕒 Bername", sy: "📖 Dersa Hefteyê", syHead: "📖 Dersa Hefteyê ya Dibistana Quranê", sySurah: "Hej. Sûreyê (1–114)", syPage: "Rûpel (1–604)", syTitle: "Sernavê Dersê", syNote: "Têbînî", sySave: "💾 Dersa Hefteyê Tomar bike" },
+      ur: { head: "👁️ قرآن اسکول ڈسپلے کنٹرول", kn: "🏆 ماہ کا ستارہ", ar: "🏅 سابقہ آرکائیو", sc: "🕒 اوقات کی پٹی", sy: "📖 ہفتہ وار سبق", syHead: "📖 قرآن اسکول کا ہفتہ وار سبق (مصحف تلاوت کے ساتھ کھولتا ہے)", sySurah: "سورت نمبر (1–114)", syPage: "مصحف صفحہ (1–604)", syTitle: "سبق کا عنوان", syNote: "طلبہ/والدین کے لیے مختصر نوٹ", sySave: "💾 ہفتہ وار سبق محفوظ کریں" },
+      fa: { head: "👁️ کنترل نمایش مکتب قرآن", kn: "🏆 قهرمان ماه", ar: "🏅 آرشیو قهرمانان", sc: "🕒 نوار زمان‌بندی", sy: "📖 درس هفته", syHead: "📖 درس هفته مکتب قرآن (مصحف را با تلاوت باز می‌کند)", sySurah: "شماره سوره (۱–۱۱۴)", syPage: "صفحه مصحف (۱–۶۰۴)", syTitle: "عنوان درس هفته", syNote: "یادداشت کوتاه", sySave: "💾 ذخیره درس هفته (۹ زبان)" },
+      ps: { head: "👁️ د قرآن مدرسې د ښکارېدو کنټرول", kn: "🏆 د میاشتې اتل", ar: "🏅 د اتلانو آرشیف", sc: "🕒 د مهالوېش پټۍ", sy: "📖 د اونۍ درس", syHead: "📖 د قرآن مدرسې د اونۍ درس (مصحف له تلاوت سره خلاصوي)", sySurah: "د سورت شمېره (۱–۱۱۴)", syPage: "د مصحف مخ (۱–۶۰۴)", syTitle: "د درس سرلیک", syNote: "لنډ یادښت", sySave: "💾 د اونۍ درس ثبت کړئ" }
+    };
+    const QV = QS_VIS_9[lang] || QS_VIS_9.nb;
+    const qsVisBarHtml = hasPermission("adm-display") ? `
+      <div class="adm-inline-vis-bar">
+        <strong>${escapeHtml(QV.head)}:</strong>
+        <label><input type="checkbox" id="adm-qs-vis-knight" ${visQs.quranKnight !== false ? "checked" : ""} /> <span>${escapeHtml(QV.kn)}</span></label>
+        <label><input type="checkbox" id="adm-qs-vis-arch" ${visQs.quranKnightArchive !== false ? "checked" : ""} /> <span>${escapeHtml(QV.ar)}</span></label>
+        <label><input type="checkbox" id="adm-qs-vis-sched" ${visQs.quranSchedule !== false ? "checked" : ""} /> <span>${escapeHtml(QV.sc)}</span></label>
+        <label><input type="checkbox" id="adm-qs-vis-syl" ${visQs.quranSyllabus !== false ? "checked" : ""} /> <span>${escapeHtml(QV.sy)}</span></label>
+      </div>` : "";
+
     box.innerHTML = `
+      ${qsVisBarHtml}
       <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("knightHead"))}</h4>
       <div class="form-grid-2">
         <div class="form-group">
@@ -1688,7 +1712,53 @@
         <textarea rows="3" id="adm-qs-desc" class="form-control">${escapeHtml(pickLang(qs.description, lang))}</textarea>
       </div>
       <button type="button" class="btn btn-primary" id="adm-qs-save">${escapeHtml(tMain("btnSave"))}</button>
+
+      <hr style="margin:20px 0;border:none;border-top:1px solid var(--border);" />
+      <div style="border:1.5px solid #c99738;border-radius:12px;padding:12px;background:#fffdf5;">
+        <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(QV.syHead)}</h4>
+        <div class="form-grid-2">
+          <div class="form-group"><label>${escapeHtml(QV.syTitle)} (${lang.toUpperCase()})</label><input type="text" id="adm-qs-syl-title" class="form-control" value="${escapeHtml(pickLang(syl.title, lang))}" placeholder="سورة النبأ (آيات 1–20)" /></div>
+          <div class="form-group"><label>${escapeHtml(QV.syNote)} (${lang.toUpperCase()})</label><input type="text" id="adm-qs-syl-note" class="form-control" value="${escapeHtml(pickLang(syl.note, lang))}" /></div>
+          <div class="form-group"><label>${escapeHtml(QV.sySurah)}</label><input type="number" id="adm-qs-syl-surah" class="form-control" min="1" max="114" value="${Number(syl.surahNum || 78)}" dir="ltr" /></div>
+          <div class="form-group"><label>${escapeHtml(QV.syPage)}</label><input type="number" id="adm-qs-syl-page" class="form-control" min="1" max="604" value="${Number(syl.page || 582)}" dir="ltr" /></div>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" id="adm-qs-syl-save">${escapeHtml(QV.sySave)}</button>
+      </div>
     `;
+
+    const bindQsVis = (id, key) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("change", () => {
+        STORE.visibility = mergeVisibility(STORE.visibility);
+        STORE.visibility[key] = el.checked;
+        logAdminAction("quran_vis", `${key}=${el.checked}`);
+        saveStore(false, ["visibility"]);
+        notifyQuickSaved();
+        if (hasPermission("adm-display")) renderAdmDisplay();
+      });
+    };
+    bindQsVis("adm-qs-vis-knight", "quranKnight");
+    bindQsVis("adm-qs-vis-arch", "quranKnightArchive");
+    bindQsVis("adm-qs-vis-sched", "quranSchedule");
+    bindQsVis("adm-qs-vis-syl", "quranSyllabus");
+
+    const sylSaveBtn = document.getElementById("adm-qs-syl-save");
+    if (sylSaveBtn) sylSaveBtn.addEventListener("click", async () => {
+      const sTitle = (document.getElementById("adm-qs-syl-title").value || "").trim();
+      const sNote = (document.getElementById("adm-qs-syl-note").value || "").trim();
+      const sNum = Math.max(1, Math.min(114, parseInt(document.getElementById("adm-qs-syl-surah").value, 10) || 78));
+      const sPage = Math.max(1, Math.min(604, parseInt(document.getElementById("adm-qs-syl-page").value, 10) || 582));
+      resetTranslateReport();
+      const [trT, trN] = await Promise.all([
+        sTitle ? autoTranslateToAllLangs(sTitle, lang) : Promise.resolve({}),
+        sNote ? autoTranslateToAllLangs(sNote, lang) : Promise.resolve({})
+      ]);
+      qs.weeklySyllabus = { enabled: true, surahNum: sNum, page: sPage, title: trT, note: trN };
+      logAdminAction("quran_syllabus_save", `Surah ${sNum} p.${sPage}`);
+      saveStore(false, ["quranSchool"]);
+      notifyQuickSaved();
+      renderAdmQuran();
+    });
 
     let pendingKnightPhoto = kn.photo || "images/activity-school.jpg";
     const phInput = document.getElementById("adm-kn-photo");
@@ -1863,6 +1933,8 @@
     }
   };
 
+  let editingGalleryPhotoId = null;
+
   function renderAdmGallery() {
     const box = document.getElementById("adm-gallery");
     if (!box) return;
@@ -1878,20 +1950,52 @@
     ];
     const catOpts = galCats.map(([k, lbl]) => `<option value="${k}">${escapeHtml(lbl)}</option>`).join("");
 
-    const photoCards = (STORE.gallery.photos || []).map(p => {
+    const GAL_PLUS_9 = {
+      nb: { cleanBtn: "🧹 Rydd duplikater & gamle plassholdere", cleanDone: (f, t) => `✅ Galleriet ble ryddet (${f} rettelser, ${t} bilder igjen) og synkronisert!`, autoNews: "📰 Inkluder synlige nyhetsbilder automatisk", linkedHidden: "Skjult nyhet", linkedNews: "Fra nyhet", editHead: "✏️ Rediger bilde i galleriet", btnSaveEd: "💾 Lagre bildeendring", btnCancel: "Avbryt" },
+      en: { cleanBtn: "🧹 Clean Duplicates & Old Placeholders", cleanDone: (f, t) => `✅ Gallery cleaned (${f} fixes, ${t} photos kept) & synced!`, autoNews: "📰 Auto-include visible news photos", linkedHidden: "Hidden news", linkedNews: "From news", editHead: "✏️ Edit Gallery Photo", btnSaveEd: "💾 Save Photo Changes", btnCancel: "Cancel" },
+      ar: { cleanBtn: "🧹 تنظيف المكرر والصور القديمة ومزامنة الأخبار", cleanDone: (f, t) => `✅ تم تنظيف المعرض بنجاح (${f} إصلاحات، وبقي ${t} صورة منظّمة) ومزامنته سحابياً!`, autoNews: "📰 تضمين صور الأخبار الظاهرة تلقائياً في المعرض", linkedHidden: "خبر مخفي", linkedNews: "من الأخبار", editHead: "✏️ تعديل الصورة والتعليق والتصنيف", btnSaveEd: "💾 حفظ تعديل الصورة", btnCancel: "إلغاء" },
+      so: { cleanBtn: "🧹 Nadiifi Nuqullada & Sawirradii Hore", cleanDone: (f, t) => `✅ Waa la nadiifiyay (${f} hagaajin, ${t} sawir)!`, autoNews: "📰 Ku dar sawirrada wararka muuqda", linkedHidden: "War qarsoon", linkedNews: "Ka timid war", editHead: "✏️ Wax ka beddel sawirka", btnSaveEd: "💾 Kaydi sawirka", btnCancel: "Jooji" },
+      tr: { cleanBtn: "🧹 Yinelenenleri & Eski Görselleri Temizle", cleanDone: (f, t) => `✅ Galeri temizlendi (${f} düzeltme, ${t} fotoğraf) ve eşitlendi!`, autoNews: "📰 Görünür haber fotoğraflarını otomatik dahil et", linkedHidden: "Gizli haber", linkedNews: "Haberden", editHead: "✏️ Galeri Fotoğrafını Düzenle", btnSaveEd: "💾 Fotoğrafı Kaydet", btnCancel: "İptal" },
+      ku: { cleanBtn: "🧹 Dubarekirin û Wêneyên Kevn Paqij bike", cleanDone: (f, t) => `✅ Galerî hat paqijkirin (${f} sererastkirin, ${t} wêne)!`, autoNews: "📰 Wêneyên nûçeyên xuya bixweber tevlî bike", linkedHidden: "Nûçeya veşartî", linkedNews: "Ji nûçeyê", editHead: "✏️ Wêneyê Galeriyê Biguherîne", btnSaveEd: "💾 Guhertinê Tomar bike", btnCancel: "Betal" },
+      ur: { cleanBtn: "🧹 ڈپلیکیٹ اور پرانی تصاویر صاف کریں", cleanDone: (f, t) => `✅ گیلری صاف کر دی گئی (${f} اصلاحات، ${t} تصاویر) اور کلاؤڈ پر محفوظ!`, autoNews: "📰 ظاہر خبروں کی تصاویر خودکار شامل کریں", linkedHidden: "مخفی خبر", linkedNews: "خبر سے", editHead: "✏️ تصویر اور کیپشن میں ترمیم کریں", btnSaveEd: "💾 تبدیلی محفوظ کریں", btnCancel: "منسوخ" },
+      fa: { cleanBtn: "🧹 پاک‌سازی موارد تکراری و تصاویر قدیمی", cleanDone: (f, t) => `✅ گالری پاک‌سازی شد (${f} اصلاح، ${t} تصویر) و همگام گردید!`, autoNews: "📰 افزودن خودکار تصاویر اخبار فعال", linkedHidden: "خبر مخفی", linkedNews: "از اخبار", editHead: "✏️ ویرایش تصویر گالری", btnSaveEd: "💾 ذخیره تغییر تصویر", btnCancel: "انصراف" },
+      ps: { cleanBtn: "🧹 تکراري او زاړه انځورونه پاک کړئ", cleanDone: (f, t) => `✅ ګالري پاکه شوه (${f} سمونې، ${t} انځورونه)!`, autoNews: "📰 د فعالو خبرونو انځورونه اتومات شامل کړئ", linkedHidden: "پټ خبر", linkedNews: "له خبر څخه", editHead: "✏️ د ګالري انځور سمول", btnSaveEd: "💾 بدلون ثبت کړئ", btnCancel: "لغوه" }
+    };
+    const GP = GAL_PLUS_9[lang] || GAL_PLUS_9.nb;
+    const galVis = STORE.visibility = mergeVisibility(STORE.visibility);
+    const newsMapGal = new Map((STORE.news || []).filter(Boolean).map(n => [n.id, n]));
+    const editP = editingGalleryPhotoId ? (STORE.gallery.photos || []).find(p => p && p.id === editingGalleryPhotoId) : null;
+    const photosArr = STORE.gallery.photos || [];
+
+    const photoCards = photosArr.map((p, pIdx) => {
       const cap = pickLang(p.caption, lang) || "Nor Kultursenter Harstad";
+      const linkedN = p.sourceNewsId ? newsMapGal.get(p.sourceNewsId) : null;
+      const isHiddenByNews = Boolean(p.sourceNewsId && (!linkedN || linkedN.visible === false || linkedN.status === "draft"));
+      const srcBadge = p.sourceNewsId
+        ? `<span style="font-size:0.7rem;padding:1px 6px;border-radius:99px;font-weight:800;background:${isHiddenByNews ? "#fee2e2" : "#e0f2fe"};color:${isHiddenByNews ? "#991b1b" : "#075985"};">${escapeHtml(isHiddenByNews ? GP.linkedHidden : GP.linkedNews)}</span>`
+        : "";
       return `
-      <div class="gallery-card">
+      <div class="gallery-card" style="${(p.visible === false || isHiddenByNews) ? "opacity:0.58;" : ""}${editingGalleryPhotoId === p.id ? "outline:2px solid var(--gold);" : ""}">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.02"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.03"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
-        <div class="gallery-caption" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-          <span style="display:inline-flex;align-items:center;gap:6px;">
-            ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-ph-chk" data-id="${escapeHtml(p.id)}" ${p.visible !== false ? "checked" : ""} title="${escapeHtml(gL.toggleVis)}" aria-label="${escapeHtml(gL.toggleVis)}" />` : ""}
-            <span>${escapeHtml(cap)}</span>
-          </span>
-          <button type="button" class="btn btn-danger btn-sm adm-del-photo" data-id="${escapeHtml(p.id)}" aria-label="${escapeHtml(gL.delLabel)}">&times;</button>
+        <div class="gallery-caption" style="display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-ph-chk" data-id="${escapeHtml(p.id)}" ${p.visible !== false ? "checked" : ""} title="${escapeHtml(gL.toggleVis)}" aria-label="${escapeHtml(gL.toggleVis)}" />` : ""}
+              <span>${escapeHtml(cap)}</span>
+              ${srcBadge}
+            </span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;">
+            <div style="display:inline-flex;gap:4px;">
+              <button type="button" class="btn btn-outline btn-sm adm-mv-ph" data-idx="${pIdx}" data-dir="-1" ${pIdx === 0 ? "disabled" : ""} style="padding:1px 6px;">▲</button>
+              <button type="button" class="btn btn-outline btn-sm adm-mv-ph" data-idx="${pIdx}" data-dir="1" ${pIdx === photosArr.length - 1 ? "disabled" : ""} style="padding:1px 6px;">▼</button>
+              <button type="button" class="btn btn-outline btn-sm adm-edit-ph" data-id="${escapeHtml(p.id)}" style="padding:1px 7px;">✏️</button>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm adm-del-photo" data-id="${escapeHtml(p.id)}" aria-label="${escapeHtml(gL.delLabel)}" style="padding:1px 8px;">&times;</button>
+          </div>
         </div>
       </div>`;
     }).join("");
@@ -1908,7 +2012,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fbff;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.02" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.03" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -1925,7 +2029,7 @@
         </div>
 
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#fdfaf3;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.02" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.03" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -1942,12 +2046,38 @@
         </div>
       </div>
 
+      ${editP ? `
+        <div style="border:2px solid var(--gold);border-radius:12px;padding:12px;margin:14px 0;background:#fffdf5;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="color:var(--andalus-deep);">${escapeHtml(GP.editHead)}</strong>
+            <button type="button" class="btn btn-outline btn-sm" id="adm-gal-ed-cancel">${escapeHtml(GP.btnCancel)}</button>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(tAdm("lblCat"))}</label>
+              <select id="adm-gal-ed-cat" class="form-control">${galCats.map(([k, lbl]) => `<option value="${k}" ${editP.category === k ? "selected" : ""}>${escapeHtml(lbl)}</option>`).join("")}</select>
+            </div>
+            <div class="form-group"><label>${escapeHtml(tAdm("lblCaption"))} (${lang.toUpperCase()})</label>
+              <input type="text" id="adm-gal-ed-cap" class="form-control" value="${escapeHtml(pickLang(editP.caption, lang))}" />
+            </div>
+          </div>
+          <div class="form-group"><label>${escapeHtml(tAdm("lblPhoto"))}</label>
+            <input type="file" id="adm-gal-ed-file" accept="image/*" class="form-control" />
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="adm-gal-ed-save">${escapeHtml(GP.btnSaveEd)}</button>
+        </div>` : ""}
+
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 10px;">
-        <h4 style="margin:0;">${escapeHtml(tMain("tabPhotos"))} (${(STORE.gallery.photos || []).length})</h4>
-        <button type="button" class="btn btn-outline btn-sm" id="adm-gal-restore-btn" style="display:inline-flex;align-items:center;gap:6px;">
-          <img src="images/icon-gallery.png?v=11.02" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
-          <span>${escapeHtml(gL.restoreBtn)}</span>
-        </button>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <h4 style="margin:0;">${escapeHtml(tMain("tabPhotos"))} (${(STORE.gallery.photos || []).length})</h4>
+          ${hasPermission("adm-display") ? `<label style="display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;font-weight:700;cursor:pointer;"><input type="checkbox" id="adm-gal-auto-news-chk" ${galVis.autoGalleryNews !== false ? "checked" : ""} /> <span>${escapeHtml(GP.autoNews)}</span></label>` : ""}
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold btn-sm" id="adm-gal-cleanup-btn">${escapeHtml(GP.cleanBtn)}</button>
+          <button type="button" class="btn btn-outline btn-sm" id="adm-gal-restore-btn" style="display:inline-flex;align-items:center;gap:6px;">
+            <img src="images/icon-gallery.png?v=11.03" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+            <span>${escapeHtml(gL.restoreBtn)}</span>
+          </button>
+        </div>
       </div>
       <div id="adm-gal-status" style="font-size:0.84rem;color:var(--andalus-royal);font-weight:700;margin-bottom:8px;"></div>
       <div class="gallery-grid">${photoCards}</div>
@@ -2033,10 +2163,73 @@
       if (it) { it.visible = chk.checked; logAdminAction("gallery_vis", it.id); saveStore(false, ["gallery"]); notifyQuickSaved(); renderAdmDisplay(); }
     }));
 
+    const autoNewsChk = document.getElementById("adm-gal-auto-news-chk");
+    if (autoNewsChk) autoNewsChk.addEventListener("change", () => {
+      STORE.visibility = mergeVisibility(STORE.visibility);
+      STORE.visibility.autoGalleryNews = autoNewsChk.checked;
+      logAdminAction("gallery_auto_news", String(autoNewsChk.checked));
+      saveStore(false, ["visibility"]);
+      notifyQuickSaved();
+      if (hasPermission("adm-display")) renderAdmDisplay();
+    });
+    const cleanGalBtn = document.getElementById("adm-gal-cleanup-btn");
+    if (cleanGalBtn) cleanGalBtn.addEventListener("click", () => {
+      const r = typeof cleanupGallerySmart === "function" ? cleanupGallerySmart() : { fixed: 0, total: (STORE.gallery.photos || []).length };
+      renderAdmGallery();
+      if (hasPermission("adm-display")) renderAdmDisplay();
+      const stEl = document.getElementById("adm-gal-status");
+      const msg = GP.cleanDone(r.fixed, r.total);
+      if (stEl) stEl.textContent = msg;
+      if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(msg, "success", 5000);
+    });
+    let pendingEditGalImg = "";
+    const edFileInp = document.getElementById("adm-gal-ed-file");
+    if (edFileInp) edFileInp.addEventListener("change", (e) => {
+      if (e.target.files[0]) applyLogoWatermark(e.target.files[0], (d) => { pendingEditGalImg = d; });
+    });
+    const edCancel = document.getElementById("adm-gal-ed-cancel");
+    if (edCancel) edCancel.addEventListener("click", () => { editingGalleryPhotoId = null; renderAdmGallery(); });
+    const edSave = document.getElementById("adm-gal-ed-save");
+    if (edSave && editP) edSave.addEventListener("click", async () => {
+      const newCap = (document.getElementById("adm-gal-ed-cap").value || "").trim();
+      const newCat = normalizeGalleryCategory(document.getElementById("adm-gal-ed-cat").value);
+      let trCap = editP.caption || {};
+      if (newCap && newCap !== pickLang(editP.caption, lang)) {
+        resetTranslateReport();
+        trCap = { ...trCap, ...(await autoTranslateToAllLangs(newCap, lang)), [lang]: newCap };
+      }
+      const idx = (STORE.gallery.photos || []).findIndex(p => p && p.id === editP.id);
+      if (idx >= 0) {
+        STORE.gallery.photos[idx] = { ...STORE.gallery.photos[idx], category: newCat, caption: trCap, src: pendingEditGalImg || STORE.gallery.photos[idx].src };
+      }
+      editingGalleryPhotoId = null;
+      logAdminAction("gallery_edit", editP.id);
+      saveStore(false, ["gallery"]);
+      notifyQuickSaved();
+      renderAdmGallery();
+      if (hasPermission("adm-display")) renderAdmDisplay();
+    });
+    box.querySelectorAll(".adm-edit-ph").forEach(b => b.addEventListener("click", () => { editingGalleryPhotoId = b.dataset.id; renderAdmGallery(); }));
+    box.querySelectorAll(".adm-mv-ph").forEach(b => b.addEventListener("click", () => {
+      const idx = Number(b.dataset.idx);
+      const dir = Number(b.dataset.dir);
+      const arr = STORE.gallery.photos || [];
+      const to = idx + dir;
+      if (to < 0 || to >= arr.length) return;
+      const tmp = arr[idx]; arr[idx] = arr[to]; arr[to] = tmp;
+      logAdminAction("gallery_reorder", `${idx}->${to}`);
+      saveStore(false, ["gallery"]);
+      notifyQuickSaved();
+      renderAdmGallery();
+    }));
     box.querySelectorAll(".adm-del-photo").forEach(b => b.addEventListener("click", () => {
+      if (editingGalleryPhotoId === b.dataset.id) editingGalleryPhotoId = null;
       STORE.gallery.photos = STORE.gallery.photos.filter(p => p.id !== b.dataset.id);
       if (!STORE.gallery.photos.length) STORE.gallery._userClearedPhotos = true;
-      saveStore(); renderAdmGallery();
+      logAdminAction("gallery_delete", b.dataset.id);
+      saveStore(false, ["gallery"]);
+      notifyQuickSaved();
+      renderAdmGallery();
       if (hasPermission("adm-display")) renderAdmDisplay();
     }));
     box.querySelectorAll(".adm-del-video").forEach(b => b.addEventListener("click", () => {
@@ -2332,7 +2525,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.02" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.03" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -2483,7 +2676,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.02" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=11.03" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -3208,9 +3401,25 @@
 
       const phaseRows = phases.map((ph, idx) => `
         <tr>
-          <td><strong>#${idx + 1}</strong> ${escapeHtml(ph.timeframe || "")}</td>
-          <td style="white-space:normal;min-width:170px;"><strong>${escapeHtml(pickLang(ph.title, lang))}</strong></td>
-          <td style="white-space:nowrap;">${escapeHtml(stBadge(ph.status))} (${Number(ph.progress || 0)}%)</td>
+          <td style="white-space:nowrap;">
+            <strong>#${idx + 1}</strong> ${escapeHtml(ph.timeframe || "")}
+            <div style="display:inline-flex;gap:3px;margin-inline-start:4px;">
+              <button type="button" class="btn btn-outline btn-sm adm-mv-mqph" data-idx="${idx}" data-dir="-1" ${idx === 0 ? "disabled" : ""} style="padding:1px 5px;">▲</button>
+              <button type="button" class="btn btn-outline btn-sm adm-mv-mqph" data-idx="${idx}" data-dir="1" ${idx === phases.length - 1 ? "disabled" : ""} style="padding:1px 5px;">▼</button>
+            </div>
+          </td>
+          <td style="white-space:normal;min-width:160px;"><strong>${escapeHtml(pickLang(ph.title, lang))}</strong></td>
+          <td style="white-space:nowrap;">
+            <div style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;">
+              <select class="form-control adm-mqph-qst" data-id="${ph.id}" style="width:auto;padding:3px 6px;font-size:0.78rem;">
+                <option value="planned" ${ph.status === "planned" ? "selected" : ""}>${escapeHtml(M.stPlan)}</option>
+                <option value="in_progress" ${ph.status === "in_progress" ? "selected" : ""}>${escapeHtml(M.stProg)}</option>
+                <option value="done" ${ph.status === "done" ? "selected" : ""}>${escapeHtml(M.stDone)}</option>
+              </select>
+              <input type="number" class="form-control adm-mqph-qpct" data-id="${ph.id}" min="0" max="100" step="5" value="${Number(ph.progress || 0)}" style="width:68px;padding:3px 6px;font-size:0.8rem;" dir="ltr" />%
+              <button type="button" class="btn btn-gold btn-sm adm-mqph-qsave" data-id="${ph.id}" title="💾" style="padding:3px 8px;">💾</button>
+            </div>
+          </td>
           <td style="white-space:nowrap;">
             <button type="button" class="btn btn-outline btn-sm adm-edit-mqph" data-id="${ph.id}">${escapeHtml(tMain("btnEdit"))}</button>
             <button type="button" class="btn btn-danger btn-sm adm-del-mqph" data-id="${ph.id}">${escapeHtml(tMain("btnDelete"))}</button>
@@ -3218,10 +3427,52 @@
         </tr>
       `).join("");
 
+      const mqLay = mr.layout || {};
+      const MQ_LAY_9 = {
+        nb: { head: "🎛️ Oppsett, rekkefølge & synlighet for «Moskeen etter vedlikehold»", visBan: "Vis visjonsboks", shInt: "Vis innvendig seksjon", shIntZ: "Vis innvendige kort", shExt: "Vis utvendig seksjon", shExtZ: "Vis utvendige kort", shSvg: "Vis standard skisse (SVG) hvis bilde mangler", shCta: "Vis støtteknapp (Doner)", ordLbl: "Rekkefølge", ordInt: "Innvendig først", ordExt: "Utvendig først", gridLbl: "Visningsformat", grStk: "Full bredde (over hverandre)", grTwo: "Side ved side (2 kolonner)", saveLay: "💾 Lagre oppsett" },
+        en: { head: "🎛️ Layout, Order & Visibility for «Post-Renovation & Blueprints»", visBan: "Show Vision Banner", shInt: "Show Interior Plan", shIntZ: "Show Interior Facility Cards", shExt: "Show Exterior Plan", shExtZ: "Show Exterior Cards", shSvg: "Show Default SVG Schematic if No Photo", shCta: "Show Support / Donate CTA", ordLbl: "Section Order", ordInt: "Interior First", ordExt: "Exterior First", gridLbl: "Layout Style", grStk: "Stacked (Full Width)", grTwo: "Side by Side (2 Columns)", saveLay: "💾 Save Layout" },
+        ar: { head: "🎛️ التحكم في هيكلة وترتيب وعرض قسم «المسجد بعد الصيانة والمخططات»", visBan: "إظهار صندوق الرؤية", shInt: "إظهار المخطط الداخلي", shIntZ: "إظهار بطاقات المرافق الداخلية", shExt: "إظهار المخطط الخارجي", shExtZ: "إظهار بطاقات الواجهة الخارجية", shSvg: "إظهار الرسم التخطيطي (SVG) عند عدم رفع صورة", shCta: "إظهار شريط الدعم والتبرع", ordLbl: "ترتيب العرض", ordInt: "المخطط الداخلي أولاً", ordExt: "المخطط الخارجي أولاً", gridLbl: "نمط التخطيط", grStk: "عرض كامل (عمودي)", grTwo: "عمودان متجاوران", saveLay: "💾 حفظ إعدادات التخطيط" },
+        so: { head: "🎛️ Habaynta & Muuqashada Qorshaha Masjidka", visBan: "Muuji Aragtida", shInt: "Muuji Qorshaha Gudaha", shIntZ: "Muuji Kaararka Gudaha", shExt: "Muuji Qorshaha Dibadda", shExtZ: "Muuji Kaararka Dibadda", shSvg: "Muuji Sawirka SVG", shCta: "Muuji Badhanka Taageerada", ordLbl: "Kala-horreynta", ordInt: "Gudaha marka hore", ordExt: "Dibadda marka hore", gridLbl: "Qaabka", grStk: "Isku xiga", grTwo: "Is barbar yaal (2)", saveLay: "💾 Kaydi Habaynta" },
+        tr: { head: "🎛️ «Yenileme & Planlar» Yerleşim, Sıralama ve Görünürlük Ayarları", visBan: "Vizyon Kutusunu Göster", shInt: "İç Planı Göster", shIntZ: "İç Alan Kartlarını Göster", shExt: "Dış Planı Göster", shExtZ: "Dış Alan Kartlarını Göster", shSvg: "Fotoğraf Yoksa Varsayılan SVG Şemayı Göster", shCta: "Destek/Bağış Çağrısını Göster", ordLbl: "Bölüm Sırası", ordInt: "Önce İç Plan", ordExt: "Önce Dış Plan", gridLbl: "Görünüm Düzeni", grStk: "Tam Genişlik (Alt Alta)", grTwo: "Yan Yana (2 Sütun)", saveLay: "💾 Yerleşimi Kaydet" },
+        ku: { head: "🎛️ Sazkirina Rêz û Xuyabûna «Mizgeft piştî Nûjenkirinê»", visBan: "Qutiya Dîtinê Nîşan bide", shInt: "Plana Hundir Nîşan bide", shIntZ: "Kartên Hundir", shExt: "Plana Derve Nîşan bide", shExtZ: "Kartên Derve", shSvg: "Nexşeya SVG Nîşan bide", shCta: "Bişkoka Piştgiriyê", ordLbl: "Rêzkirin", ordInt: "Hundir pêşî", ordExt: "Derve pêşî", gridLbl: "Şêwaz", grStk: "Yek li ser yekî", grTwo: "Li kêleka hev (2)", saveLay: "💾 Sazkirinê Tomar bike" },
+        ur: { head: "🎛️ «مرمت کے بعد مسجد اور نقشے» کی ترتیب اور ڈسپلے کنٹرول", visBan: "وژن باکس دکھائیں", shInt: "اندرونی نقشہ دکھائیں", shIntZ: "اندرونی سہولیات کارڈز", shExt: "بیرونی نقشہ دکھائیں", shExtZ: "بیرونی کارڈز", shSvg: "تصویر نہ ہونے پر SVG خاکہ دکھائیں", shCta: "عطیہ بٹن دکھائیں", ordLbl: "ترتیب", ordInt: "پہلے اندرونی نقشہ", ordExt: "پہلے بیرونی نقشہ", gridLbl: "لے آؤٹ", grStk: "مکمل چوڑائی", grTwo: "دو کالم ساتھ ساتھ", saveLay: "💾 ترتیب محفوظ کریں" },
+        fa: { head: "🎛️ تنظیمات چیدمان، ترتیب و نمایش «مسجد پس از بازسازی و نقشه‌ها»", visBan: "نمایش کادر چشم‌انداز", shInt: "نمایش نقشه داخلی", shIntZ: "نمایش کارت‌های داخلی", shExt: "نمایش نقشه بیرونی", shExtZ: "نمایش کارت‌های بیرونی", shSvg: "نمایش طرح پیش‌فرض SVG بدون عکس", shCta: "نمایش نوار حمایت مالی", ordLbl: "ترتیب نمایش", ordInt: "ابتدا نقشه داخلی", ordExt: "ابتدا نقشه بیرونی", gridLbl: "چیدمان", grStk: "تمام‌عرض (عمودی)", grTwo: "دو ستون کنار هم", saveLay: "💾 ذخیره چیدمان" },
+        ps: { head: "🎛️ د «جومات تر بیارغونې وروسته او نقشې» د ترتیب او ښکارېدو کنټرول", visBan: "د لید بکس وښایاست", shInt: "داخلي نقشه وښایاست", shIntZ: "د داخلي برخو کارتونه", shExt: "بهرنۍ نقشه وښایاست", shExtZ: "د بهرنۍ برخې کارتونه", shSvg: "له انځور پرته SVG خاکه وښایاست", shCta: "د مرستې تڼۍ وښایاست", ordLbl: "ترتیب", ordInt: "لومړی داخلي", ordExt: "لومړی بهرنۍ", gridLbl: "بڼه", grStk: "بشپړ عرض", grTwo: "دوه کالمونه ترڅنګ", saveLay: "💾 ترتیب ثبت کړئ" }
+      };
+      const ML = MQ_LAY_9[lang] || MQ_LAY_9.nb;
+
       wrap.innerHTML = `
-        <details ${editPh ? "open" : ""} style="border:1.5px solid #c99738;border-radius:14px;padding:14px;background:#fffdf6;">
+        <details open style="border:1.5px solid #c99738;border-radius:14px;padding:14px;background:#fffdf6;">
           <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.96rem;">${escapeHtml(M.head)}</summary>
           <p class="alert-box alert-info" style="font-size:0.83rem;margin:10px 0 12px;">${escapeHtml(M.intro)}</p>
+
+          <div style="border:1px solid #d4be8a;border-radius:11px;padding:11px;background:#ffffff;margin-bottom:14px;">
+            <strong style="display:block;font-size:0.86rem;color:var(--andalus-deep);margin-bottom:8px;">${escapeHtml(ML.head)}</strong>
+            <div class="vis-check-grid" style="margin-bottom:10px;">
+              <label class="vis-pill"><input type="checkbox" id="mql-visban" ${mqLay.showVisionBanner !== false ? "checked" : ""} /><span>${escapeHtml(ML.visBan)}</span></label>
+              <label class="vis-pill"><input type="checkbox" id="mql-int" ${mqLay.showInterior !== false ? "checked" : ""} /><span>${escapeHtml(ML.shInt)}</span></label>
+              <label class="vis-pill"><input type="checkbox" id="mql-intz" ${mqLay.showInteriorZones !== false ? "checked" : ""} /><span>${escapeHtml(ML.shIntZ)}</span></label>
+              <label class="vis-pill"><input type="checkbox" id="mql-ext" ${mqLay.showExterior !== false ? "checked" : ""} /><span>${escapeHtml(ML.shExt)}</span></label>
+              <label class="vis-pill"><input type="checkbox" id="mql-extz" ${mqLay.showExteriorZones !== false ? "checked" : ""} /><span>${escapeHtml(ML.shExtZ)}</span></label>
+              <label class="vis-pill"><input type="checkbox" id="mql-svg" ${mqLay.showSvgFallback !== false ? "checked" : ""} /><span>${escapeHtml(ML.shSvg)}</span></label>
+              <label class="vis-pill"><input type="checkbox" id="mql-cta" ${mqLay.showSupportCta !== false ? "checked" : ""} /><span>${escapeHtml(ML.shCta)}</span></label>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group" style="margin-bottom:6px;"><label>${escapeHtml(ML.ordLbl)}</label>
+                <select id="mql-order" class="form-control">
+                  <option value="interior_first" ${mqLay.order !== "exterior_first" ? "selected" : ""}>${escapeHtml(ML.ordInt)}</option>
+                  <option value="exterior_first" ${mqLay.order === "exterior_first" ? "selected" : ""}>${escapeHtml(ML.ordExt)}</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:6px;"><label>${escapeHtml(ML.gridLbl)}</label>
+                <select id="mql-grid" class="form-control">
+                  <option value="stacked" ${mqLay.gridMode !== "side_by_side" ? "selected" : ""}>${escapeHtml(ML.grStk)}</option>
+                  <option value="side_by_side" ${mqLay.gridMode === "side_by_side" ? "selected" : ""}>${escapeHtml(ML.grTwo)}</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="adm-mq-save-layout">${escapeHtml(ML.saveLay)}</button>
+          </div>
 
           <div class="form-group">
             <label>${escapeHtml(M.visLbl)} (${lang.toUpperCase()})</label>
@@ -3434,6 +3685,51 @@
         }
       });
 
+      const saveLayBtn = document.getElementById("adm-mq-save-layout");
+      if (saveLayBtn) saveLayBtn.addEventListener("click", () => {
+        mr.layout = {
+          showVisionBanner: !!document.getElementById("mql-visban").checked,
+          showInterior: !!document.getElementById("mql-int").checked,
+          showInteriorZones: !!document.getElementById("mql-intz").checked,
+          showExterior: !!document.getElementById("mql-ext").checked,
+          showExteriorZones: !!document.getElementById("mql-extz").checked,
+          showSvgFallback: !!document.getElementById("mql-svg").checked,
+          showSupportCta: !!document.getElementById("mql-cta").checked,
+          order: document.getElementById("mql-order").value === "exterior_first" ? "exterior_first" : "interior_first",
+          gridMode: document.getElementById("mql-grid").value === "side_by_side" ? "side_by_side" : "stacked"
+        };
+        logAdminAction("mosque_layout_save", `${mr.layout.order}/${mr.layout.gridMode}`);
+        saveStore(false, ["settings"]);
+        notifyQuickSaved();
+      });
+      wrap.querySelectorAll(".adm-mqph-qsave").forEach(b => b.addEventListener("click", () => {
+        const pid = b.dataset.id;
+        const stSel = wrap.querySelector(`.adm-mqph-qst[data-id="${pid}"]`);
+        const pctInp = wrap.querySelector(`.adm-mqph-qpct[data-id="${pid}"]`);
+        const target = (mr.phases || []).find(x => x && x.id === pid);
+        if (!target) return;
+        const nextSt = (stSel && stSel.value) || target.status || "planned";
+        let nextPct = Math.max(0, Math.min(100, Math.round(Number(pctInp ? pctInp.value : target.progress) || 0)));
+        if (nextSt === "done" && nextPct < 100) nextPct = 100;
+        target.status = nextSt;
+        target.progress = nextPct;
+        logAdminAction("mosque_phase_quick", `${pid}: ${nextSt} ${nextPct}%`);
+        saveStore(false, ["settings"]);
+        notifyQuickSaved();
+        renderMosqueRenovationEditor();
+      }));
+      wrap.querySelectorAll(".adm-mv-mqph").forEach(b => b.addEventListener("click", () => {
+        const idx = Number(b.dataset.idx);
+        const dir = Number(b.dataset.dir);
+        const arr = mr.phases || [];
+        const to = idx + dir;
+        if (to < 0 || to >= arr.length) return;
+        const tmp = arr[idx]; arr[idx] = arr[to]; arr[to] = tmp;
+        logAdminAction("mosque_phase_reorder", `${idx}->${to}`);
+        saveStore(false, ["settings"]);
+        notifyQuickSaved();
+        renderMosqueRenovationEditor();
+      }));
       wrap.querySelectorAll(".adm-edit-mqph").forEach(b => b.addEventListener("click", () => {
         editingMosquePhaseId = b.dataset.id; renderMosqueRenovationEditor();
       }));
@@ -4307,7 +4603,7 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.02" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.03" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
         <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
@@ -4519,7 +4815,7 @@
           <div class="form-grid-2">
             <div class="form-group"><label>${escapeHtml(RE.encCat)}</label>
               <select id="enc-cat" class="form-control">
-                <option value="dialogue_apologetics" ${editEnc && editEnc.cat === "dialogue_apologetics" ? "selected" : ""}>${escapeHtml(({nb:"💬 Dialog & svar på spørsmål",en:"💬 Interfaith Dialogue & Answers",ar:"💬 حوار الأديان ورفع الشبهات",so:"💬 Wada-hadalka Diimaha",tr:"💬 Dinler Arası Diyalog",ku:"💬 Diyalogên Olî",ur:"💬 بین المذاہب مکالمہ و ازالۂ شبہات",fa:"💬 گفتگوی ادیان و پاسخ به شبهات",ps:"💬 د ادیانو مکالمه او شبهات"})[lang] || "💬 Interfaith Dialogue & Answers")}</option>
+                <option value="dialogue_apologetics" ${editEnc && editEnc.cat === "dialogue_apologetics" ? "selected" : ""}>${escapeHtml(({nb:"✨ Visshetens horisonter & kunnskapsdialog",en:"✨ Horizons of Certainty & Dialogue",ar:"✨ آفاق اليقين والحوار المعرفي",so:"✨ Aragtida Yaqiinta & Wada-hadalka",tr:"✨ Yakin Ufukları ve Bilgi Diyaloğu",ku:"✨ Asoyên Yaqînê & Diyaloga Zanistî",ur:"✨ آفاقِ یقین اور علمی مکالمہ",fa:"✨ افق‌های یقین و گفتگوی معرفتی",ps:"✨ د یقین افقونه او علمي مکالمه"})[lang] || "💬 Interfaith Dialogue & Answers")}</option>
                 <option value="foundations" ${editEnc && editEnc.cat === "foundations" ? "selected" : ""}>${escapeHtml(encUiCats.foundations || "About Islam & Tawhid")}</option>
                 <option value="north_norway" ${!editEnc || editEnc.cat === "north_norway" ? "selected" : ""}>${escapeHtml(encUiCats.north_norway || "Northern Norway")}</option>
                 <option value="islam_pillars" ${editEnc && editEnc.cat === "islam_pillars" ? "selected" : ""}>${escapeHtml(encUiCats.islam_pillars || "5 Pillars of Islam")}</option>
@@ -4547,6 +4843,22 @@
                 <option value="ameri" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("ameri") ? "selected" : ""}>Dr. Sami Ameri / د. سامي عامري</option>
                 <option value="qunaibi" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("qunaibi") ? "selected" : ""}>Dr. Iyad Qunaibi / د. إياد قنيبي</option>
               </select>
+            </div>
+            <div class="form-group"><label>${escapeHtml(({nb:"🏷️ Undertema (valgfritt)",en:"🏷️ Sub-Topic (optional)",ar:"🏷️ الوسم الموضوعي (اختياري)",so:"🏷️ Mawduuca Hoose (ikhtiyaari)",tr:"🏷️ Alt Konu (isteğe bağlı)",ku:"🏷️ Mijara Binî (bijarte)",ur:"🏷️ ذیلی موضوع (اختیاری)",fa:"🏷️ زیرموضوع (اختیاری)",ps:"🏷️ فرعي موضوع (اختیاري)"})[lang] || "Sub-Topic")}</label>
+              <select id="enc-topic" class="form-control">
+                <option value="tawhid" ${editEnc && editEnc.topicTag === "tawhid" ? "selected" : ""}>Tawhid &amp; Trinity / التوحيد والتثليث</option>
+                <option value="jesus_bible" ${editEnc && editEnc.topicTag === "jesus_bible" ? "selected" : ""}>Jesus &amp; Bible / عيسى والإنجيل</option>
+                <option value="crucifixion" ${editEnc && editEnc.topicTag === "crucifixion" ? "selected" : ""}>Crucifixion &amp; Forgiveness / الصلب والتوبة</option>
+                <option value="quran_prophecies" ${editEnc && editEnc.topicTag === "quran_prophecies" ? "selected" : ""}>Quran &amp; Prophecies / حفظ القرآن والبشارات</option>
+                <option value="women_family" ${editEnc && editEnc.topicTag === "women_family" ? "selected" : ""}>Women &amp; Family / المرأة والأسرة</option>
+                <option value="jihad_peace" ${editEnc && editEnc.topicTag === "jihad_peace" ? "selected" : ""}>Jihad &amp; Coexistence / الجهاد والتعايش</option>
+                <option value="shariah_freedom" ${editEnc && editEnc.topicTag === "shariah_freedom" ? "selected" : ""}>Shariah &amp; Freedom / الشريعة والحرية</option>
+                <option value="god_prophethood" ${editEnc && editEnc.topicTag === "god_prophethood" ? "selected" : ""}>God &amp; Prophethood / وجود الله والنبوة</option>
+                <option value="science_evil" ${editEnc && editEnc.topicTag === "science_evil" ? "selected" : ""}>Science &amp; Suffering / العلم والابتلاء</option>
+              </select>
+            </div>
+            <div class="form-group"><label>${escapeHtml(({nb:"▶️ Video-foredrag URL (YouTube – valgfritt)",en:"▶️ Video Lecture URL (YouTube – optional)",ar:"▶️ رابط محاضرة مرئية موثّقة (YouTube – اختياري)",so:"▶️ Linkiga Fiidiyowga (YouTube – ikhtiyaari)",tr:"▶️ Video Ders URL (YouTube – isteğe bağlı)",ku:"▶️ Girêdana Vîdyoyê (YouTube – bijarte)",ur:"▶️ ویڈیو لیکچر لنک (YouTube – اختیاری)",fa:"▶️ لینک ویدیوی سخنرانی (YouTube – اختیاری)",ps:"▶️ د ویډیو لکچر لینک (YouTube – اختیاري)"})[lang] || "Video URL (optional)")}</label>
+              <input type="url" id="enc-video" class="form-control" dir="ltr" value="${editEnc ? escapeHtml(editEnc.videoUrl || "") : ""}" placeholder="https://www.youtube.com/watch?v=..." />
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
@@ -4710,7 +5022,7 @@
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.02" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.03" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -5167,6 +5479,8 @@
             sources: (document.getElementById("enc-sources") ? document.getElementById("enc-sources").value.trim() : (list[idx].sources || "")),
             scholars: (document.getElementById("enc-scholar") && document.getElementById("enc-scholar").value) ? [document.getElementById("enc-scholar").value] : (list[idx].scholars || []),
             path: cat === "dialogue_apologetics" ? (list[idx].path || "christian_dialogue") : "",
+            topicTag: document.getElementById("enc-topic") ? document.getElementById("enc-topic").value : (list[idx].topicTag || "tawhid"),
+            videoUrl: document.getElementById("enc-video") ? document.getElementById("enc-video").value.trim() : (list[idx].videoUrl || ""),
             title: { ...(list[idx].title || {}), ...trT, [lang]: tVal },
             body: { ...(list[idx].body || {}), ...trB, [lang]: bVal }
           };
@@ -5179,6 +5493,8 @@
           icon: cat === "north_norway" ? "❄️" : (cat === "dialogue_apologetics" ? "💬" : "📘"),
           visible: true,
           path: cat === "dialogue_apologetics" ? "christian_dialogue" : "",
+          topicTag: document.getElementById("enc-topic") ? document.getElementById("enc-topic").value : "tawhid",
+          videoUrl: document.getElementById("enc-video") ? document.getElementById("enc-video").value.trim() : "",
           scholars: (document.getElementById("enc-scholar") && document.getElementById("enc-scholar").value) ? [document.getElementById("enc-scholar").value] : [],
           quranRefs: (document.getElementById("enc-quran") ? document.getElementById("enc-quran").value.trim() : ""),
           hadithRefs: (document.getElementById("enc-hadith") ? document.getElementById("enc-hadith").value.trim() : ""),
@@ -6081,7 +6397,14 @@
     const allWkStores = (typeof window.NKS_GET_WEEKLY_DEAL_STORES === "function") ? window.NKS_GET_WEEKLY_DEAL_STORES() : [];
     const allHalal = (STORE.settings && STORE.settings.halalPlaces) || [];
     const hgPrepLbl = ext9("hgPrep", lang);
-    const hgTabDefs = [["services", L.hgTabServ], ["kids", L.hgTabKids], ["leisure", L.hgTabLeisure], ["halal", L.hgTabHalal], ["transport", L.hgTabTrans], ["preparedness", hgPrepLbl]];
+    const hgTabDefs = [
+      ["services", L.hgTabServ],
+      ["newcomer", ({nb:"🧳 Ny i Harstad (30 dager)",en:"🧳 New in Harstad (30 Days)",ar:"🧳 القادم الجديد (30 يوماً)",so:"🧳 Cusub Harstad",tr:"🧳 Harstad'a Yeni Gelenler",ku:"🧳 Nû li Harstad",ur:"🧳 ہارسٹاڈ میں نئے افراد",fa:"🧳 تازه‌وارد در هارستاد",ps:"🧳 هارسټاد کې نوي کسان"})[lang] || "🧳 New in Harstad"],
+      ["rights", ({nb:"⚖️ Rettigheter (Skole & Jobb)",en:"⚖️ School & Work Rights",ar:"⚖️ الحقوق (المدرسة والعمل)",so:"⚖️ Xuquuqda (Dugsi & Shaqo)",tr:"⚖️ Okul & İş Hakları",ku:"⚖️ Maf (Dibistan & Kar)",ur:"⚖️ حقوق (اسکول و ملازمت)",fa:"⚖️ حقوق (مکتب و کار)",ps:"⚖️ حقوق (ښوونځی او کار)"})[lang] || "⚖️ School & Work Rights"],
+      ["kids", L.hgTabKids], ["leisure", L.hgTabLeisure], ["halal", L.hgTabHalal],
+      ["arctic", ({nb:"❄️ Arktisk vinter & sol",en:"❄️ Arctic Winter & Sun",ar:"❄️ الشتاء القطبي والشمس",so:"❄️ Jiilaalka Waqooyi",tr:"❄️ Kutup Kışı & Güneş",ku:"❄️ Zivistana Bakur",ur:"❄️ قطبی سردی اور سورج",fa:"❄️ زمستان قطبی و آفتاب",ps:"❄️ قطبي ژمی او لمر"})[lang] || "❄️ Arctic Winter"],
+      ["transport", L.hgTabTrans], ["preparedness", hgPrepLbl]
+    ];
     const toolsOn = allCamp.filter(c => c.active !== false).length + allWkStores.filter(w => !hiddenWkSet.has(w.id)).length + allDeals.filter(d => d.visible !== false && d.active !== false).length + allHalal.filter(h => h.visible !== false).length + hgTabDefs.filter(([k]) => vis.harstadTabs[k] !== false).length;
     const toolsTotal = allCamp.length + allWkStores.length + allDeals.length + allHalal.length + hgTabDefs.length;
 
@@ -6319,6 +6642,10 @@
           ${pill('data-v-sec="encyclopediaNorthNorway"', vis.encyclopediaNorthNorway !== false, escapeHtml(({nb:"❄️ Vis seksjon «Muslim i Nord-Norge»",en:"❄️ Muslim in Northern Norway Section",ar:"❄️ عرض قسم المسلم في شمال النرويج",so:"❄️ Qaybta Muslimka Waqooyiga Norway",tr:"❄️ Kuzey Norveç'te Müslüman Bölümü",ku:"❄️ Beşa Misilman li Bakurê Norwêcê",ur:"❄️ شمالی ناروے میں مسلمان سیکشن",fa:"❄️ نمایش بخش مسلمان در شمال ناروی",ps:"❄️ په شمالي ناروې کې د مسلمان برخه"})[lang] || "❄️ Muslim in Northern Norway Section"))}
           ${pill('data-v-sec="encyclopediaFoundations"', vis.encyclopediaFoundations !== false, escapeHtml(ext9("encFndVis", lang)))}
           ${pill('data-v-sec="encyclopediaDialogue"', vis.encyclopediaDialogue !== false, escapeHtml(ext9("encDlgVis", lang)))}
+          ${pill('data-v-sec="quranKnight"', vis.quranKnight !== false, escapeHtml(({nb:"🏆 Koranskole: Månedens helt",en:"🏆 Quran School: Knight of the Month",ar:"🏆 مدرسة القرآن: بطاقة فارس الشهر",so:"🏆 Dugsiga Quraanka: Geesiga Bisha",tr:"🏆 Kur'an Okulu: Ayın Kahramanı",ku:"🏆 Dibistana Quranê: Xwendekarê Mehê",ur:"🏆 قرآن اسکول: ماہ کا ستارہ",fa:"🏆 مکتب قرآن: کارت قهرمان ماه",ps:"🏆 قرآن مدرسه: د میاشتې اتل"})[lang] || "🏆 Quran Knight"))}
+          ${pill('data-v-sec="quranKnightArchive"', vis.quranKnightArchive !== false, escapeHtml(({nb:"🏅 Koranskole: Helt-arkiv",en:"🏅 Quran School: Knights Archive",ar:"🏅 مدرسة القرآن: أرشيف فرسان الشهر",so:"🏅 Dugsiga Quraanka: Kaydka",tr:"🏅 Kur'an Okulu: Kahramanlar Arşivi",ku:"🏅 Dibistana Quranê: Arşîv",ur:"🏅 قرآن اسکول: سابقہ ستاروں کا آرکائیو",fa:"🏅 مکتب قرآن: آرشیو قهرمانان",ps:"🏅 قرآن مدرسه: د اتلانو آرشیف"})[lang] || "🏅 Quran Archive"))}
+          ${pill('data-v-sec="quranSchedule"', vis.quranSchedule !== false, escapeHtml(({nb:"🕒 Koranskole: Timeplan-bånd",en:"🕒 Quran School: Schedule Banner",ar:"🕒 مدرسة القرآن: شريط المواعيد",so:"🕒 Dugsiga Quraanka: Jadwalka",tr:"🕒 Kur'an Okulu: Ders Saatleri Şeridi",ku:"🕒 Dibistana Quranê: Bername",ur:"🕒 قرآن اسکول: اوقات کی پٹی",fa:"🕒 مکتب قرآن: نوار زمان‌بندی",ps:"🕒 قرآن مدرسه: د مهالوېش پټۍ"})[lang] || "🕒 Quran Schedule"))}
+          ${pill('data-v-sec="quranSyllabus"', vis.quranSyllabus !== false, escapeHtml(({nb:"📖 Koranskole: Ukens pensum",en:"📖 Quran School: Weekly Syllabus",ar:"📖 مدرسة القرآن: مقرر الأسبوع",so:"📖 Dugsiga Quraanka: Casharka Usbuuca",tr:"📖 Kur'an Okulu: Haftalık Ödev",ku:"📖 Dibistana Quranê: Dersa Hefteyê",ur:"📖 قرآن اسکول: ہفتہ وار سبق",fa:"📖 مکتب قرآن: درس هفته",ps:"📖 قرآن مدرسه: د اونۍ درس"})[lang] || "📖 Weekly Syllabus"))}
           ${pill('data-v-sec="guideEnterIslam"', vis.guideEnterIslam !== false, escapeHtml(ext9("gIslamVis", lang)))}
           ${pill('data-v-sec="guideWudu"', vis.guideWudu !== false, escapeHtml(ext9("gWuduVis", lang)))}
           ${pill('data-v-sec="guidePrayer"', vis.guidePrayer !== false, escapeHtml(ext9("gPrayerVis", lang)))}
@@ -6357,8 +6684,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.02" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.02" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.03" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.03" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
@@ -6491,6 +6818,10 @@
           vis.encyclopediaNorthNorway = on;
           vis.encyclopediaFoundations = on;
           vis.encyclopediaDialogue = on;
+          vis.quranKnight = on;
+          vis.quranKnightArchive = on;
+          vis.quranSchedule = on;
+          vis.quranSyllabus = on;
           vis.guideEnterIslam = on;
           vis.guideWudu = on;
           vis.guidePrayer = on;
