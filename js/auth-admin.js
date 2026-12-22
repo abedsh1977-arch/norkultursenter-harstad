@@ -667,17 +667,21 @@
 
   function cleanLegacyBuildingText(val) {
     if (typeof val !== "string" || !val) return val;
-    const reArFull = new RegExp("مبنى\s*«?أبوتي" + "كرغوردن»?", "gi");
-    const reArBare = new RegExp("\(?\s*«?أبوتي" + "كرغوردن»?(?:\s*[–—-]\s*)?\)?", "gi");
-    const reLatParen = new RegExp("\s*\(«?apote" + "kerg[åa]rden»?(?:,\s*)?\)", "gi");
-    const reLatBare = new RegExp("«?apote" + "kerg[åa]rden»?", "gi");
-    return val
-      .replace(reArFull, "مقر المركز")
-      .replace(reArBare, "")
-      .replace(reLatParen, "")
-      .replace(reLatBare, "Strandgata 19")
-      .replace(/\s{2,}/g, " ")
-      .trim();
+    try {
+      const reArFull = new RegExp("مبنى\\s*«?أبوتي" + "كرغوردن»?", "gi");
+      const reArBare = new RegExp("\\(?\\s*«?أبوتي" + "كرغوردن»?(?:\\s*[–—-]\\s*)?\\)?", "gi");
+      const reLatParen = new RegExp("\\s*\\(«?apote" + "kerg[åa]rden»?(?:,\\s*)?\\)", "gi");
+      const reLatBare = new RegExp("«?apote" + "kerg[åa]rden»?", "gi");
+      return val
+        .replace(reArFull, "مقر المركز")
+        .replace(reArBare, "")
+        .replace(reLatParen, "")
+        .replace(reLatBare, "Strandgata 19")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    } catch {
+      return val;
+    }
   }
 
   function stripLegacyBuildingNameInStore(obj) {
@@ -2459,7 +2463,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.03" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.04" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3401,8 +3405,8 @@
       document.head.appendChild(s);
     });
     _adminPanelLoadPromise = Promise.all([
-      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=11.03"),
-      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=11.03")
+      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=11.04"),
+      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=11.04")
     ]).then(([okPanel]) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;

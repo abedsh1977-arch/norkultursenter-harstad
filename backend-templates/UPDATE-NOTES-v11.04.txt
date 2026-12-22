@@ -1,0 +1,28 @@
+NOR KULTURSENTER HARSTAD — VERIFIED HOTFIX & STAGE 1 RELEASE (v11.04)
+=====================================================================
+Total files in package: 18 (strictly < 100 GitHub limit!)
+
+What is fixed & included in v11.04:
+ 1. CRITICAL FIX: Fixed single-backslash new RegExp() crash in js/auth-admin.js (cleanLegacyBuildingText) that halted boot in v11.03.
+ 2. Redesigned Donate icon (images/icon-vipps.png, 256x256 RGBA) featuring the iconic coral-orange Vipps emblem & wordmark inside an antique gold 3D frame.
+ 3. Removed both Friday Prayer (.ics) calendar buttons (prayer card & footer) to reduce button clutter.
+ 4. Includes ALL Stage 1 (v11.03) upgrades cleanly verified under Step 9 Pre-ZIP File Review & Runtime-Safety Audit.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] images/icon-vipps.png
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/encyclopedia-dialogue.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
