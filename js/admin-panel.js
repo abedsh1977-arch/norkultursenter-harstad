@@ -20,7 +20,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=10.98" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=10.99" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -1018,7 +1018,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.98" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.99" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -1693,7 +1693,7 @@
             c.width = Math.round(im.width * sc);
             c.height = Math.round(im.height * sc);
             c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-            pendingKnightPhoto = c.toDataURL("image/jpeg", 0.78);
+            const wp = c.toDataURL("image/webp", 0.80); pendingKnightPhoto = (wp && wp.startsWith("data:image/webp")) ? wp : c.toDataURL("image/jpeg", 0.78);
           };
           im.src = ev.target.result;
         };
@@ -1872,7 +1872,7 @@
       return `
       <div class="gallery-card">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=10.98"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=10.99"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
@@ -1897,7 +1897,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fbff;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=10.98" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=10.99" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -1914,7 +1914,7 @@
         </div>
 
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#fdfaf3;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=10.98" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=10.99" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -1934,7 +1934,7 @@
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 10px;">
         <h4 style="margin:0;">${escapeHtml(tMain("tabPhotos"))} (${(STORE.gallery.photos || []).length})</h4>
         <button type="button" class="btn btn-outline btn-sm" id="adm-gal-restore-btn" style="display:inline-flex;align-items:center;gap:6px;">
-          <img src="images/icon-gallery.png?v=10.98" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+          <img src="images/icon-gallery.png?v=10.99" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
           <span>${escapeHtml(gL.restoreBtn)}</span>
         </button>
       </div>
@@ -2321,7 +2321,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.98" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.99" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -2472,7 +2472,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.98" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.99" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -3298,7 +3298,7 @@
             c.width = Math.round(im.width * sc);
             c.height = Math.round(im.height * sc);
             c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-            try { onDone(c.toDataURL("image/jpeg", 0.85)); } catch { onDone(ev.target.result); }
+            try { const wp = c.toDataURL("image/webp", 0.84); onDone((wp && wp.startsWith("data:image/webp")) ? wp : c.toDataURL("image/jpeg", 0.85)); } catch { onDone(ev.target.result); }
           };
           im.src = ev.target.result;
         };
@@ -4296,7 +4296,7 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=10.98" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=10.99" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
         <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
@@ -4685,7 +4685,7 @@
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=10.98" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=10.99" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -6326,8 +6326,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=10.98" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=10.98" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=10.99" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=10.99" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
@@ -6554,6 +6554,21 @@
 
   // ---- TAB: ADMIN USERS & PERMISSIONS (Super-Admin "admin" Exclusive) ----
   let editingAdminUserId = null;
+  let resettingAdminUserId = null;
+
+  function generateStrongAdminPassword() {
+    const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+    const lower = "abcdefghjkmnpqrstuvwxyz";
+    const nums = "23456789";
+    const sym = "@#!$%";
+    const pick = (str) => str[Math.floor(Math.random() * str.length)];
+    let chars = [pick(upper), pick(upper), pick(lower), pick(lower), pick(lower), pick(nums), pick(nums), pick(nums), pick(sym), pick(lower)];
+    for (let i = chars.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [chars[i], chars[j]] = [chars[j], chars[i]];
+    }
+    return chars.join("");
+  }
 
   function renderAdmUsers() {
     const box = document.getElementById("adm-users");
@@ -6883,20 +6898,213 @@
     const permLookup = {};
     ADMIN_PERMISSION_DEFS.forEach(p => { permLookup[p.key] = p; });
 
+    const PW_UI_9 = {
+      nb: {
+        colPass: "🔑 Passord / Tilbakestill",
+        notStored: "Ikke lagret (trykk Tilbakestill)",
+        btnReset: "🔑 Tilbakestill",
+        btnSendMail: "📧 Send tilbakestilling",
+        btnGen: "🎲 Generer",
+        btnCopy: "📋",
+        copied: "✅ Passord kopiert!",
+        resetHead: "🔑 Tilbakestill passord for bruker:",
+        lblOldPw: "Nåværende passord (valgfritt – kreves kun hvis ikke lagret i skyhvelvet)",
+        lblNewPw: "Nytt sterkt passord (minst 8 tegn, bokstaver + tall) *",
+        btnApplyReset: "💾 Lagre nytt passord",
+        resetOkFb: "✅ Passordet ble oppdatert i både Firebase og kontrollpanelet!",
+        resetOkLocal: "✅ Passordet ble oppdatert i kontrollpanelet. Merk: For eldre Firebase-konto uten lagret gammelt passord, bruk «Send tilbakestilling» eller Firebase Console.",
+        resetEmailSent: (e) => `✅ Tilbakestillingslenke sendt til ${e}!`,
+        resetEmailFail: "⚠️ Kunne ikke sende e-postlenke (kontoen må ha ekte e-postadresse).",
+        superProtectedPw: "Firebase-passord (abedsh1977@gmail.com)",
+        vaultNote: "🔒 Passordhvelvet lagres kun i privat nks_private (kun tilgjengelig for hovedadmin via e-postinnlogging) og eksporteres aldri offentlig."
+      },
+      en: {
+        colPass: "🔑 Password / Reset",
+        notStored: "Not stored (click Reset)",
+        btnReset: "🔑 Reset",
+        btnSendMail: "📧 Send Reset Link",
+        btnGen: "🎲 Generate",
+        btnCopy: "📋",
+        copied: "✅ Password copied!",
+        resetHead: "🔑 Reset Password for User:",
+        lblOldPw: "Current Password (optional — auto-filled if stored in private vault)",
+        lblNewPw: "New Strong Password (min 8 chars, letters + numbers) *",
+        btnApplyReset: "💾 Save New Password",
+        resetOkFb: "✅ Password updated in both Firebase Auth and Control Panel!",
+        resetOkLocal: "✅ Password updated in Control Panel. Note: For an older Firebase account without a vaulted old password, use «Send Reset Link» or Firebase Console.",
+        resetEmailSent: (e) => `✅ Firebase password reset link sent to ${e}!`,
+        resetEmailFail: "⚠️ Could not send reset email (requires a real email address).",
+        superProtectedPw: "Firebase Password (abedsh1977@gmail.com)",
+        vaultNote: "🔒 Saved passwords are stored strictly inside private Firestore (nks_private, Super-Admin email auth only) and never exported publicly or to localStorage."
+      },
+      ar: {
+        colPass: "🔑 كلمة المرور / إعادة الضبط",
+        notStored: "غير مخزّنة — اضغط إعادة ضبط",
+        btnReset: "🔑 إعادة ضبط",
+        btnSendMail: "📧 إرسال رابط التعيين",
+        btnGen: "🎲 توليد",
+        btnCopy: "📋",
+        copied: "✅ تم نسخ كلمة المرور!",
+        resetHead: "🔑 إعادة ضبط كلمة المرور للمستخدم:",
+        lblOldPw: "كلمة المرور الحالية (اختياري — تُعبّأ تلقائياً إن كانت محفوظة في الخزنة الخاصة)",
+        lblNewPw: "كلمة المرور الجديدة القوية (8 خانات على الأقل: حروف + أرقام) *",
+        btnApplyReset: "💾 اعتماد وحفظ كلمة المرور الجديدة",
+        resetOkFb: "✅ تم تحديث كلمة المرور في كلٍّ من Firebase Authentication ولوحة التحكم بنجاح!",
+        resetOkLocal: "✅ تم تحديث كلمة المرور في لوحة التحكم. ملاحظة: للحسابات القديمة التي لم تُحفظ كلمتها السابقة في الخزنة الخاصة، استخدم «إرسال رابط التعيين» أو Firebase Console لتحديث كلمة مرور Firebase.",
+        resetEmailSent: (e) => `✅ تم إرسال رابط إعادة تعيين كلمة المرور من Firebase إلى ${e}!`,
+        resetEmailFail: "⚠️ تعذّر إرسال الرابط (يتطلب حساباً ببريد إلكتروني حقيقي).",
+        superProtectedPw: "كلمة مرور Firebase (abedsh1977@gmail.com)",
+        vaultNote: "🔒 خزنة كلمات المرور تُحفظ حصرياً داخل المسار الخاص nks_private (مقفول على بريد المدير العام فقط) ولا تُصدَّر نهائياً للعموم أو في site-data.js أو localStorage."
+      },
+      so: {
+        colPass: "🔑 Furaha Sirta / Dib-u-dejin",
+        notStored: "Ma kaydsana (guji Dib-u-dejin)",
+        btnReset: "🔑 Dib-u-deji",
+        btnSendMail: "📧 Dir Linkiga",
+        btnGen: "🎲 Samee",
+        btnCopy: "📋",
+        copied: "✅ Furaha waa la koobiyeeyay!",
+        resetHead: "🔑 Dib-u-dejinta furaha sirta:",
+        lblOldPw: "Furihii hore (ikhtiyaari)",
+        lblNewPw: "Fure cusub oo adag (ugu yaraan 8 xaraf + lambar) *",
+        btnApplyReset: "💾 Kaydi furaha cusub",
+        resetOkFb: "✅ Furaha sirta waxaa laga cusboonaysiiyay Firebase iyo guddi-maamulka!",
+        resetOkLocal: "✅ Furaha waa la cusboonaysiiyay. Akoonnada hore ee Firebase isticmaal linkiga iimaylka.",
+        resetEmailSent: (e) => `✅ Linkiga dib-u-dejinta waxaa loo diray ${e}!`,
+        resetEmailFail: "⚠️ Lama diri karin iimaylka dib-u-dejinta.",
+        superProtectedPw: "Furaha Firebase (abedsh1977@gmail.com)",
+        vaultNote: "🔒 Furayaasha waxaa lagu kaydiyaa keliya nks_private (Maamulaha Guud keliya)."
+      },
+      tr: {
+        colPass: "🔑 Şifre / Sıfırlama",
+        notStored: "Kayıtlı değil (Sıfırla'ya tıklayın)",
+        btnReset: "🔑 Sıfırla",
+        btnSendMail: "📧 Sıfırlama Bağlantısı",
+        btnGen: "🎲 Oluştur",
+        btnCopy: "📋",
+        copied: "✅ Şifre kopyalandı!",
+        resetHead: "🔑 Kullanıcı Şifresini Sıfırla:",
+        lblOldPw: "Mevcut Şifre (isteğe bağlı — özel kasada kayıtlıysa otomatik dolar)",
+        lblNewPw: "Yeni Güçlü Şifre (en az 8 karakter, harf + rakam) *",
+        btnApplyReset: "💾 Yeni Şifreyi Kaydet",
+        resetOkFb: "✅ Şifre hem Firebase Auth hem de Yönetim Panelinde güncellendi!",
+        resetOkLocal: "✅ Şifre panelde güncellendi. Eski Firebase hesapları için e-posta sıfırlama bağlantısını kullanın.",
+        resetEmailSent: (e) => `✅ Şifre sıfırlama bağlantısı ${e} adresine gönderildi!`,
+        resetEmailFail: "⚠️ Sıfırlama bağlantısı gönderilemedi (gerçek e-posta gerekir).",
+        superProtectedPw: "Firebase Şifresi (abedsh1977@gmail.com)",
+        vaultNote: "🔒 Şifre kasası yalnızca özel nks_private alanında (Ana Yönetici) saklanır, herkese açık dışa aktarılmaz."
+      },
+      ku: {
+        colPass: "🔑 Şîfre / Nûkirin",
+        notStored: "Nehatiye tomarkirin (Nûkirin bitikîne)",
+        btnReset: "🔑 Nû bike",
+        btnSendMail: "📧 Girêdan Bişîne",
+        btnGen: "🎲 Çêke",
+        btnCopy: "📋",
+        copied: "✅ Şîfre hat kopîkirin!",
+        resetHead: "🔑 Şîfreya Bikarhêner Nû bike:",
+        lblOldPw: "Şîfreya niha (bijarte)",
+        lblNewPw: "Şîfreya nû ya bihêz (herî kêm 8 tîp + hejmar) *",
+        btnApplyReset: "💾 Şîfreya Nû Tomar bike",
+        resetOkFb: "✅ Şîfre di Firebase Auth û Panela Kontrolê de hat nûkirin!",
+        resetOkLocal: "✅ Şîfre di panelê de hat nûkirin. Ji bo hesabên kevn ên Firebase girêdana e-nameyê bikar bîne.",
+        resetEmailSent: (e) => `✅ Girêdana nûkirina şîfreyê ji ${e} re hat şandin!`,
+        resetEmailFail: "⚠️ E-nameya nûkirinê nehat şandin.",
+        superProtectedPw: "Şîfreya Firebase (abedsh1977@gmail.com)",
+        vaultNote: "🔒 Xezîneya şîfreyan tenê di nks_private de (Rêveberê Sereke) tê parastin."
+      },
+      ur: {
+        colPass: "🔑 پاس ورڈ / ری سیٹ",
+        notStored: "محفوظ نہیں (ری سیٹ دبائیں)",
+        btnReset: "🔑 ری سیٹ",
+        btnSendMail: "📧 ری سیٹ لنک بھیجیں",
+        btnGen: "🎲 تیار کریں",
+        btnCopy: "📋",
+        copied: "✅ پاس ورڈ کاپی ہو گیا!",
+        resetHead: "🔑 صارف کا پاس ورڈ ری سیٹ کریں:",
+        lblOldPw: "موجودہ پاس ورڈ (اختیاری — نجی والٹ میں ہونے پر خودکار)",
+        lblNewPw: "نیا مضبوط پاس ورڈ (کم از کم 8 حروف + اعداد) *",
+        btnApplyReset: "💾 نیا پاس ورڈ محفوظ کریں",
+        resetOkFb: "✅ پاس ورڈ Firebase اور کنٹرول پینل دونوں میں اپ ڈیٹ ہو گیا!",
+        resetOkLocal: "✅ پاس ورڈ پینل میں اپ ڈیٹ ہو گیا۔ پرانے Firebase اکاؤنٹ کے لیے ری سیٹ لنک استعمال کریں۔",
+        resetEmailSent: (e) => `✅ پاس ورڈ ری سیٹ لنک ${e} پر بھیج دیا گیا!`,
+        resetEmailFail: "⚠️ ری سیٹ ای میل نہیں بھیجی جا سکی (حقیقی ای میل درکار ہے)۔",
+        superProtectedPw: "Firebase پاس ورڈ (abedsh1977@gmail.com)",
+        vaultNote: "🔒 پاس ورڈ والٹ صرف نجی nks_private (مرکزی منتظم) میں محفوظ رہتا ہے اور کبھی عوامی نہیں ہوتا۔"
+      },
+      fa: {
+        colPass: "🔑 رمز عبور / بازنشانی",
+        notStored: "ذخیره نشده (بازنشانی را بزنید)",
+        btnReset: "🔑 بازنشانی",
+        btnSendMail: "📧 ارسال لینک بازنشانی",
+        btnGen: "🎲 تولید رمز",
+        btnCopy: "📋",
+        copied: "✅ رمز عبور کپی شد!",
+        resetHead: "🔑 بازنشانی رمز عبور برای کاربر:",
+        lblOldPw: "رمز فعلی (اختیاری — در صورت وجود در خزانه خصوصی خودکار پر می‌شود)",
+        lblNewPw: "رمز عبور قوی جدید (حداقل ۸ کاراکتر شامل حروف و اعداد) *",
+        btnApplyReset: "💾 ذخیره رمز عبور جدید",
+        resetOkFb: "✅ رمز عبور در Firebase و پنل مدیریت با موفقیت به‌روزرسانی شد!",
+        resetOkLocal: "✅ رمز عبور در پنل به‌روز شد. برای حساب‌های قدیمی Firebase از لینک ایمیل استفاده کنید.",
+        resetEmailSent: (e) => `✅ لینک بازنشانی رمز عبور به ${e} ارسال شد!`,
+        resetEmailFail: "⚠️ ارسال لینک بازنشانی ممکن نشد (نیاز به ایمیل واقعی).",
+        superProtectedPw: "رمز عبور Firebase (abedsh1977@gmail.com)",
+        vaultNote: "🔒 خزانه رمزها فقط در مسیر خصوصی nks_private (مدیر ارشد) ذخیره می‌شود و هرگز عمومی نمی‌شود."
+      },
+      ps: {
+        colPass: "🔑 پټنوم / بیا تنظیمول",
+        notStored: "ثبت نه دی (بیا تنظیمول کېکاږئ)",
+        btnReset: "🔑 بیا تنظیمول",
+        btnSendMail: "📧 لینک ولېږئ",
+        btnGen: "🎲 جوړول",
+        btnCopy: "📋",
+        copied: "✅ پټنوم کاپي شو!",
+        resetHead: "🔑 د کاروونکي پټنوم بیا تنظیمول:",
+        lblOldPw: "اوسنی پټنوم (اختیاري — که په خصوصي خزانه کې وي اتومات ډکېږي)",
+        lblNewPw: "نوی پیاوړی پټنوم (لږ تر لږه ۸ توري او عددونه) *",
+        btnApplyReset: "💾 نوی پټنوم ثبت کړئ",
+        resetOkFb: "✅ پټنوم په Firebase او اداري پنل دواړو کې تازه شو!",
+        resetOkLocal: "✅ پټنوم په پنل کې تازه شو. د زړو Firebase حسابونو لپاره د برېښنالیک لینک وکاروئ.",
+        resetEmailSent: (e) => `✅ د پټنوم بیا تنظیمولو لینک ${e} ته ولېږل شو!`,
+        resetEmailFail: "⚠️ لینک ونه لېږل شو (اصلي برېښنالیک اړین دی).",
+        superProtectedPw: "د Firebase پټنوم (abedsh1977@gmail.com)",
+        vaultNote: "🔒 د پټنوم خزانه یوازې په خصوصي nks_private (اصلي مدیر) کې ساتل کېږي."
+      }
+    };
+    const PW = PW_UI_9[lang] || PW_UI_9.nb;
+    const isFbSuperLogged = !!(window.NKS_FIREBASE && window.NKS_FIREBASE.isSuperAdminAuth && window.NKS_FIREBASE.isSuperAdminAuth());
+    const resetU = resettingAdminUserId ? users.find(u => u.id === resettingAdminUserId) : null;
+    const isRealEmail = (em) => !!(em && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) && !/@admins\.norkultursenter\.no$/i.test(em));
+
     const userRows = users.map(u => {
       const badges = (u.permissions || []).map(k => {
         const def = permLookup[k];
         if (!def) return "";
         return `<span style="display:inline-block;background:#eef4fb;color:#0b2239;border:1px solid #cbd7e6;border-radius:99px;padding:2px 8px;font-size:0.74rem;font-weight:700;margin:2px;">${renderPermIconHtml(def)} ${escapeHtml(pickLang(def.labels, lang))}</span>`;
       }).join("");
+      const hasVaultPw = Boolean(isFbSuperLogged && u.vaultPw);
+      const userRealMail = isRealEmail(u.authEmail) ? u.authEmail : (isRealEmail(u.username) ? u.username : "");
       return `
-        <tr style="${editingAdminUserId === u.id ? "background:#fef9c3;" : ""}">
+        <tr style="${editingAdminUserId === u.id || resettingAdminUserId === u.id ? "background:#fef9c3;" : ""}">
           <td>
             <strong dir="ltr" style="display:inline-block;">${escapeHtml(u.username)}</strong>
             ${u.firebaseUid ? `<span style="display:inline-block;margin-inline-start:5px;padding:1px 6px;border-radius:99px;background:#dcfce7;color:#065f46;font-size:0.68rem;font-weight:800;">☁️ Firebase</span>` : ""}
             ${u.displayName && u.displayName !== u.username ? `<br/><small style="color:var(--ink-muted);">${escapeHtml(u.displayName)}</small>` : ""}
           </td>
-          <td style="white-space:normal;min-width:240px;">${badges || "—"}</td>
+          <td style="white-space:nowrap;">
+            ${hasVaultPw ? `
+              <div class="adm-pw-cell">
+                <code class="adm-pw-val" data-pw-id="${escapeHtml(u.id)}" data-pw-shown="0" dir="ltr">••••••••</code>
+                <button type="button" class="btn btn-outline btn-sm adm-pw-toggle" data-id="${escapeHtml(u.id)}" title="👁️" style="padding:2px 6px;">👁️</button>
+                <button type="button" class="btn btn-outline btn-sm adm-pw-copy" data-id="${escapeHtml(u.id)}" title="${escapeHtml(PW.btnCopy)}" style="padding:2px 6px;">${escapeHtml(PW.btnCopy)}</button>
+              </div>
+            ` : `<small style="color:var(--ink-muted);display:block;margin-bottom:4px;">${escapeHtml(PW.notStored)}</small>`}
+            <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">
+              <button type="button" class="btn btn-gold btn-sm adm-reset-pw-open" data-id="${escapeHtml(u.id)}" style="padding:2px 8px;font-size:0.74rem;">${escapeHtml(PW.btnReset)}</button>
+              ${userRealMail ? `<button type="button" class="btn btn-outline btn-sm adm-send-pw-mail" data-email="${escapeHtml(userRealMail)}" style="padding:2px 7px;font-size:0.74rem;">${escapeHtml(PW.btnSendMail)}</button>` : ""}
+            </div>
+          </td>
+          <td style="white-space:normal;min-width:210px;">${badges || "—"}</td>
           <td>${u.active !== false ? "✅" : "⏸️"}</td>
           <td style="white-space:nowrap;">
             <button type="button" class="btn btn-outline btn-sm adm-edit-usr" data-id="${u.id}">${escapeHtml(tMain("btnEdit"))}</button>
@@ -6932,6 +7140,7 @@
             <label for="adm-usr-pass">${escapeHtml(editU ? L.lblPassEdit : L.lblPass)}</label>
             <div style="display:flex;gap:6px;">
               <input type="password" id="adm-usr-pass" class="form-control" dir="ltr" style="direction:ltr;text-align:left;" placeholder="${escapeHtml(L.phPass)}" autocomplete="new-password" />
+              <button type="button" class="btn btn-outline btn-sm" id="adm-usr-pass-gen" title="${escapeHtml(PW.btnGen)}">🎲</button>
               <button type="button" class="btn btn-outline btn-sm" id="adm-usr-pass-vis" title="👁️">👁️</button>
             </div>
           </div>
@@ -6968,12 +7177,42 @@
         <button type="button" class="btn btn-primary" id="adm-usr-save">${escapeHtml(editU ? L.btnSaveEdit : L.btnSaveNew)}</button>
       </div>
 
+      ${resetU ? `
+        <div id="adm-usr-reset-card" class="adm-pw-reset-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <strong style="color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(PW.resetHead)} <span dir="ltr">${escapeHtml(resetU.username)}</span></strong>
+            <button type="button" class="btn btn-outline btn-sm" id="adm-rst-cancel">${escapeHtml(L.btnCancel)}</button>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="adm-rst-new-pw">${escapeHtml(PW.lblNewPw)}</label>
+              <div style="display:flex;gap:6px;">
+                <input type="text" id="adm-rst-new-pw" class="form-control" dir="ltr" style="direction:ltr;text-align:left;" autocomplete="new-password" placeholder="Min 8 chars (A-z + 0-9)" />
+                <button type="button" class="btn btn-outline btn-sm" id="adm-rst-gen">${escapeHtml(PW.btnGen)}</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="adm-rst-old-pw">${escapeHtml(PW.lblOldPw)}</label>
+              <input type="password" id="adm-rst-old-pw" class="form-control" dir="ltr" style="direction:ltr;text-align:left;" value="${isFbSuperLogged && resetU.vaultPw ? escapeHtml(resetU.vaultPw) : ""}" autocomplete="off" />
+            </div>
+          </div>
+          <div id="adm-rst-msg" class="alert-box" style="display:none;margin-bottom:10px;"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="adm-rst-apply">${escapeHtml(PW.btnApplyReset)}</button>
+            ${(isRealEmail(resetU.authEmail) || isRealEmail(resetU.username)) ? `<button type="button" class="btn btn-gold btn-sm adm-send-pw-mail" data-email="${escapeHtml(isRealEmail(resetU.authEmail) ? resetU.authEmail : resetU.username)}">${escapeHtml(PW.btnSendMail)}</button>` : ""}
+          </div>
+        </div>
+      ` : ""}
+
+      <div id="adm-usr-pw-feedback" class="alert-box" style="display:none;margin-bottom:10px;"></div>
+      <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:8px;">${escapeHtml(PW.vaultNote)}</div>
       <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(L.listHead)} (${users.length + 1})</h4>
       <div class="table-responsive">
         <table class="data-table">
           <thead>
             <tr>
               <th>${escapeHtml(L.colUser)}</th>
+              <th>${escapeHtml(PW.colPass)}</th>
               <th>${escapeHtml(L.colPerms)}</th>
               <th>${escapeHtml(L.colStatus)}</th>
               <th>${escapeHtml(tAdm("colActions"))}</th>
@@ -6981,7 +7220,14 @@
           </thead>
           <tbody>
             <tr style="background:#fdf8ec;">
-              <td><strong dir="ltr">admin</strong></td>
+              <td>
+                <strong dir="ltr">admin</strong>
+                <br/><small dir="ltr" style="color:var(--ink-muted);">abedsh1977@gmail.com</small>
+              </td>
+              <td style="white-space:nowrap;">
+                <code dir="ltr" style="font-weight:800;margin-inline-end:6px;">••••••••</code>
+                <button type="button" class="btn btn-outline btn-sm adm-send-pw-mail" data-email="abedsh1977@gmail.com" style="padding:2px 8px;font-size:0.74rem;">${escapeHtml(PW.btnSendMail)}</button>
+              </td>
               <td style="white-space:normal;"><span style="display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:99px;padding:3px 10px;font-size:0.78rem;font-weight:800;">${escapeHtml(L.superBadge)}</span></td>
               <td>✅</td>
               <td><small style="color:var(--ink-muted);font-weight:700;">🔒 ${escapeHtml(L.protectedTxt)}</small></td>
@@ -7008,6 +7254,131 @@
       const inp = document.getElementById("adm-usr-pass");
       if (inp) inp.type = inp.type === "password" ? "text" : "password";
     });
+    const genBtn = document.getElementById("adm-usr-pass-gen");
+    if (genBtn) genBtn.addEventListener("click", () => {
+      const inp = document.getElementById("adm-usr-pass");
+      if (inp) {
+        inp.value = generateStrongAdminPassword();
+        inp.type = "text";
+      }
+    });
+
+    // Per-row masked password toggle & copy (Super-Admin private vault only)
+    box.querySelectorAll(".adm-pw-toggle").forEach(btn => btn.addEventListener("click", () => {
+      const uid = btn.dataset.id;
+      const uObj = getAdminUsers().find(x => x && x.id === uid);
+      const codeEl = box.querySelector(`.adm-pw-val[data-pw-id="${uid}"]`);
+      if (!uObj || !uObj.vaultPw || !codeEl) return;
+      const shown = codeEl.dataset.pwShown === "1";
+      codeEl.textContent = shown ? "••••••••" : uObj.vaultPw;
+      codeEl.dataset.pwShown = shown ? "0" : "1";
+      btn.textContent = shown ? "👁️" : "🙈";
+    }));
+
+    box.querySelectorAll(".adm-pw-copy").forEach(btn => btn.addEventListener("click", () => {
+      const uObj = getAdminUsers().find(x => x && x.id === btn.dataset.id);
+      if (!uObj || !uObj.vaultPw) return;
+      try { navigator.clipboard.writeText(uObj.vaultPw); } catch {}
+      if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(PW.copied, "success", 2800);
+    }));
+
+    box.querySelectorAll(".adm-reset-pw-open").forEach(btn => btn.addEventListener("click", () => {
+      resettingAdminUserId = btn.dataset.id;
+      renderAdmUsers();
+      const card = document.getElementById("adm-usr-reset-card");
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }));
+
+    box.querySelectorAll(".adm-send-pw-mail").forEach(btn => btn.addEventListener("click", async () => {
+      const targetEmail = btn.dataset.email || "";
+      const fbEl = document.getElementById("adm-usr-pw-feedback");
+      btn.disabled = true;
+      try {
+        const res = window.NKS_FIREBASE && typeof window.NKS_FIREBASE.sendPasswordReset === "function"
+          ? await window.NKS_FIREBASE.sendPasswordReset(targetEmail)
+          : { ok: false };
+        if (res && res.ok) {
+          const msg = PW.resetEmailSent(res.email || targetEmail);
+          if (fbEl) { fbEl.className = "alert-box alert-success"; fbEl.style.display = "block"; fbEl.textContent = msg; }
+          if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(msg, "success", 5000);
+          logAdminAction("user_pw_reset_email", targetEmail);
+        } else {
+          if (fbEl) { fbEl.className = "alert-box alert-warn"; fbEl.style.display = "block"; fbEl.textContent = PW.resetEmailFail; }
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }));
+
+    const rstCancel = document.getElementById("adm-rst-cancel");
+    if (rstCancel) rstCancel.addEventListener("click", () => { resettingAdminUserId = null; renderAdmUsers(); });
+    const rstGen = document.getElementById("adm-rst-gen");
+    if (rstGen) rstGen.addEventListener("click", () => {
+      const inp = document.getElementById("adm-rst-new-pw");
+      if (inp) inp.value = generateStrongAdminPassword();
+    });
+    const rstApply = document.getElementById("adm-rst-apply");
+    if (rstApply && resetU) {
+      rstApply.addEventListener("click", async () => {
+        const newPw = (document.getElementById("adm-rst-new-pw").value || "").trim();
+        const oldPw = (document.getElementById("adm-rst-old-pw").value || "").trim();
+        const msgEl = document.getElementById("adm-rst-msg");
+        const isStrongPw = (pw) => pw.length >= 8 && /[A-Za-z]/.test(pw) && /\d/.test(pw);
+        if (!isStrongPw(newPw)) {
+          if (msgEl) { msgEl.className = "alert-box alert-error"; msgEl.style.display = "block"; msgEl.textContent = "❌ " + L.errPassReq; }
+          return;
+        }
+        rstApply.disabled = true;
+        try {
+          let fbUpdated = false;
+          let nextUid = resetU.firebaseUid || "";
+          let nextAuthEmail = resetU.authEmail || "";
+          if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.resetSubAdminPassword === "function" && isFbSuperLogged) {
+            const rRes = await window.NKS_FIREBASE.resetSubAdminPassword({
+              username: resetU.username,
+              displayName: resetU.displayName,
+              authEmail: resetU.authEmail,
+              existingUid: resetU.firebaseUid,
+              oldPassword: oldPw,
+              newPassword: newPw,
+              permissions: resetU.permissions,
+              active: resetU.active !== false
+            });
+            if (rRes && rRes.ok) {
+              fbUpdated = true;
+              if (rRes.uid) nextUid = rRes.uid;
+              if (rRes.authEmail) nextAuthEmail = rRes.authEmail;
+            }
+          }
+          const nextList = getAdminUsers().slice();
+          const idx = nextList.findIndex(x => x && x.id === resetU.id);
+          if (idx >= 0) {
+            nextList[idx] = {
+              ...nextList[idx],
+              firebaseUid: nextUid,
+              authEmail: nextAuthEmail,
+              passwordHash: hashUserPassword(newPw),
+              vaultPw: newPw,
+              updatedAt: getHarstadTodayISO()
+            };
+          }
+          setAdminUsers(nextList);
+          logAdminAction("user_pw_reset", `${resetU.username} (${fbUpdated ? "Firebase+Local" : "Local"})`);
+          saveStore(true);
+          if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.saveAdminRegistryPrivate === "function") {
+            await window.NKS_FIREBASE.saveAdminRegistryPrivate(nextList);
+          }
+          resettingAdminUserId = null;
+          renderAdmUsers();
+          const fbEl = document.getElementById("adm-usr-pw-feedback");
+          const okText = fbUpdated ? PW.resetOkFb : PW.resetOkLocal;
+          if (fbEl) { fbEl.className = fbUpdated ? "alert-box alert-success" : "alert-box alert-warn"; fbEl.style.display = "block"; fbEl.textContent = okText; }
+          if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(okText, fbUpdated ? "success" : "warn", 6000);
+        } finally {
+          rstApply.disabled = false;
+        }
+      });
+    }
 
     document.getElementById("adm-usr-sel-all").addEventListener("click", () => {
       box.querySelectorAll(".adm-usr-perm").forEach(chk => { chk.checked = true; chk.dispatchEvent(new Event("change")); });
@@ -7056,6 +7427,18 @@
       let provNote = "";
       try {
         if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.provisionSubAdmin === "function" && window.NKS_FIREBASE.isSuperAdminAuth && window.NKS_FIREBASE.isSuperAdminAuth()) {
+          if (editU && password && fbUid && typeof window.NKS_FIREBASE.resetSubAdminPassword === "function") {
+            await window.NKS_FIREBASE.resetSubAdminPassword({
+              username: rawUsername,
+              displayName,
+              authEmail: fbEmail,
+              existingUid: fbUid,
+              oldPassword: editU.vaultPw || "",
+              newPassword: password,
+              permissions: perms,
+              active
+            });
+          }
           const pRes = await window.NKS_FIREBASE.provisionSubAdmin({
             username: rawUsername,
             displayName,
@@ -7083,6 +7466,7 @@
               firebaseUid: fbUid,
               authEmail: fbEmail,
               passwordHash: password ? hashUserPassword(password) : nextList[idx].passwordHash,
+              vaultPw: password ? password : (nextList[idx].vaultPw || ""),
               active,
               permissions: perms,
               updatedAt: getHarstadTodayISO()
@@ -7097,6 +7481,7 @@
             firebaseUid: fbUid,
             authEmail: fbEmail,
             passwordHash: hashUserPassword(password),
+            vaultPw: password,
             active,
             permissions: perms,
             createdAt: getHarstadTodayISO()
@@ -7200,6 +7585,7 @@
     hasUnsavedNewsDraft,
     hasUnsavedDisplayChanges: () => _displayPendingChanges > 0,
     resetDisplayPending: () => { _displayPendingChanges = 0; _displayLastSavedMsg = ""; },
-    resetAdminUserEdit: () => { editingAdminUserId = null; }
+    refreshUsersTab: () => { if (isSuperAdmin() && document.getElementById("adm-users")) renderAdmUsers(); },
+    resetAdminUserEdit: () => { editingAdminUserId = null; resettingAdminUserId = null; }
   };
 })();

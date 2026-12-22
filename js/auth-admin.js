@@ -2140,7 +2140,21 @@
 
   function saveStore(skipCloudPush, patchScope) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(STORE));
+      const storeForLocal = (STORE.settings && Array.isArray(STORE.settings.adminUsers) && STORE.settings.adminUsers.some(u => u && u.vaultPw))
+        ? {
+            ...STORE,
+            settings: {
+              ...STORE.settings,
+              adminUsers: STORE.settings.adminUsers.map(u => {
+                if (!u || typeof u !== "object") return u;
+                const copy = { ...u };
+                delete copy.vaultPw;
+                return copy;
+              })
+            }
+          }
+        : STORE;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(storeForLocal));
     } catch (e) {
       const stFullMap = {
         nb: "Lagringsplassen i nettleseren er nesten full (store bilder/PDF). Bruk mindre bildefiler.",
@@ -2291,7 +2305,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.98" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.99" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -2311,9 +2325,14 @@
         const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, w, h);
         try {
-          callback(canvas.toDataURL("image/jpeg", 0.82));
+          const webpUrl = canvas.toDataURL("image/webp", 0.80);
+          if (webpUrl && webpUrl.startsWith("data:image/webp")) {
+            callback(webpUrl);
+          } else {
+            callback(canvas.toDataURL("image/jpeg", 0.82));
+          }
         } catch {
-          callback(ev.target.result);
+          try { callback(canvas.toDataURL("image/jpeg", 0.82)); } catch { callback(ev.target.result); }
         }
       };
       img.src = ev.target.result;
@@ -3234,8 +3253,8 @@
       document.head.appendChild(s);
     });
     _adminPanelLoadPromise = Promise.all([
-      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=10.98"),
-      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=10.98")
+      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=10.99"),
+      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=10.99")
     ]).then(([okPanel]) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;

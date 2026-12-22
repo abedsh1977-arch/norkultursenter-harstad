@@ -35,6 +35,10 @@ const foundVersions = new Set();
 for (const file of files) {
   const ext = path.extname(file).toLowerCase();
   const rel = path.relative(ROOT, file);
+  if (fs.statSync(file).size === 0) {
+    errors.push(`Zero-byte empty file detected: ${rel}`);
+    continue;
+  }
   if (!TEXT_EXTS.has(ext)) continue;
   const txt = fs.readFileSync(file, 'utf8');
 

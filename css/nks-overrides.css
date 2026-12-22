@@ -4640,3 +4640,132 @@ textarea:focus-visible {
   object-fit: contain;
   display: block;
 }
+
+
+/* --- nks-v10.99-phase4-visual-polish-wcag22-view-transitions-ecoprint --- */
+/* 1. Native CSS View Transitions API (progressive enhancement, zero extra JS) */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 2. Strict direct-child cover image scoping & CLS aspect-ratio protection (protects inline 3D icons) */
+.news-thumb-wrap {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.news-thumb-wrap > img.news-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.occasion-thumb-wrap {
+  aspect-ratio: 16 / 10;
+}
+.occasion-thumb-wrap > img.occasion-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.gallery-media-wrap {
+  aspect-ratio: 16 / 10;
+}
+.gallery-media-wrap > img:not(.img-watermark) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 3. WCAG 2.2 AA Contrast Polish for Antique Gold Accents on Light Backgrounds */
+.qr-page-meta,
+.qr-page-foot,
+.occasion-card.is-greeting .occasion-date,
+.btn-occasions-all {
+  color: #704c0c !important;
+}
+.site-header .brand-name,
+.site-header .brand-sub {
+  color: #ffffff;
+}
+
+/* 4. Super-Admin Password Vault Cell & Inline Reset Card */
+.adm-pw-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f8fafc;
+  border: 1px solid #cbd7e6;
+  border-radius: 8px;
+  padding: 2px 6px;
+}
+.adm-pw-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0b2239;
+  user-select: all;
+}
+.adm-pw-reset-card {
+  border: 2px solid #c99738;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+  background: #fffdf5;
+  box-shadow: 0 4px 14px rgba(11, 34, 57, 0.08);
+}
+
+/* 5. Unified Ink-Saving Monochrome Eco-Print (@media print) across ALL printable sheets */
+@media print {
+  #print-root,
+  #print-root * {
+    color: #000000 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  #print-root table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+  #print-root th,
+  #print-root td {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 0.6pt solid #333333 !important;
+  }
+  #print-root th {
+    font-weight: 800 !important;
+    border-bottom: 1.5pt solid #000000 !important;
+  }
+  #print-root tr.mp-row-fri td,
+  #print-root tr.mp-row-isl td {
+    background: #ffffff !important;
+    font-weight: 800 !important;
+    border-top: 1pt solid #000000 !important;
+    border-bottom: 1pt solid #000000 !important;
+  }
+  #print-root .mp-a4-sheet {
+    border: 1pt solid #000000 !important;
+  }
+  #print-root .mp-a4-header {
+    border-bottom: 1.5pt solid #000000 !important;
+  }
+  #print-root .mp-a4-footer {
+    border-top: 1pt solid #000000 !important;
+  }
+  #print-root .mp-hol-tag {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 0.6pt solid #000000 !important;
+  }
+}

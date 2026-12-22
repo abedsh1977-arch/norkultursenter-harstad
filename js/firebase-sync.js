@@ -829,6 +829,101 @@
     } catch { return false; }
   }
 
+  // Super-Admin password reset for delegated sub-admins via isolated secondary Firebase app
+  // Never signs out the active Super-Admin session.
+  async function resetSubAdminPassword(opts) {
+    if (!db || !isCurrentFbSuperAdmin()) {
+      return { ok: false, reason: "not_super_firebase" };
+    }
+    const username = String((opts && opts.username) || "").trim();
+    const authEmail = String((opts && opts.authEmail) || resolveAuthEmail(username)).trim().toLowerCase();
+    const oldPassword = String((opts && opts.oldPassword) || "").trim();
+    const newPassword = String((opts && opts.newPassword) || "").trim();
+    const existingUid = String((opts && opts.existingUid) || "").trim();
+    if (!authEmail || !newPassword) return { ok: false, reason: "missing_params" };
+
+    if (!window.firebase || typeof window.firebase.initializeApp !== "function") {
+      return { ok: false, reason: "offline" };
+    }
+
+    const secName = "nks_rst_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+    let secApp = null;
+    try {
+      secApp = window.firebase.initializeApp(FIREBASE_CONFIG, secName);
+      const secAuth = secApp.auth();
+      let uid = existingUid;
+
+      if (oldPassword) {
+        try {
+          const cred = await secAuth.signInWithEmailAndPassword(authEmail, oldPassword);
+          if (cred && cred.user) {
+            uid = cred.user.uid || uid;
+            await cred.user.updatePassword(newPassword);
+            try { await secAuth.signOut(); } catch {}
+            try { await secApp.delete(); } catch {}
+            return { ok: true, mode: "firebase_updated", uid, authEmail };
+          }
+        } catch (signErr) {
+          const code = (signErr && signErr.code) || "";
+          // If account did not yet exist in Firebase Auth, provision it directly!
+          if (code === "auth/user-not-found" || code === "auth/invalid-credential") {
+            try {
+              const created = await secAuth.createUserWithEmailAndPassword(authEmail, newPassword);
+              uid = (created && created.user && created.user.uid) || uid;
+              if (uid) {
+                await db.collection(COL_ADMINS).doc(uid).set({
+                  uid,
+                  username,
+                  authEmail,
+                  displayName: (opts && opts.displayName) || username,
+                  permissions: Array.isArray(opts && opts.permissions) ? opts.permissions.filter(k => k !== "adm-users") : [],
+                  active: (opts && opts.active) !== false,
+                  updatedAt: new Date().toISOString()
+                }, { merge: true });
+              }
+              try { await secAuth.signOut(); } catch {}
+              try { await secApp.delete(); } catch {}
+              return { ok: true, mode: "firebase_created", uid, authEmail };
+            } catch (createErr) {
+              try { await secApp.delete(); } catch {}
+              return { ok: false, reason: (createErr && createErr.code) || code || "auth_error", uid, authEmail };
+            }
+          }
+          try { await secApp.delete(); } catch {}
+          return { ok: false, reason: code || "auth_error", uid, authEmail };
+        }
+      } else if (!existingUid) {
+        try {
+          const created = await secAuth.createUserWithEmailAndPassword(authEmail, newPassword);
+          uid = (created && created.user && created.user.uid) || "";
+          if (uid) {
+            await db.collection(COL_ADMINS).doc(uid).set({
+              uid,
+              username,
+              authEmail,
+              displayName: (opts && opts.displayName) || username,
+              permissions: Array.isArray(opts && opts.permissions) ? opts.permissions.filter(k => k !== "adm-users") : [],
+              active: (opts && opts.active) !== false,
+              updatedAt: new Date().toISOString()
+            }, { merge: true });
+          }
+          try { await secAuth.signOut(); } catch {}
+          try { await secApp.delete(); } catch {}
+          return { ok: true, mode: "firebase_created", uid, authEmail };
+        } catch (ce) {
+          try { await secApp.delete(); } catch {}
+          return { ok: false, reason: (ce && ce.code) || "needs_old_password", uid, authEmail };
+        }
+      }
+
+      try { await secApp.delete(); } catch {}
+      return { ok: false, reason: "needs_old_password", uid, authEmail };
+    } catch (err) {
+      if (secApp) { try { await secApp.delete(); } catch {} }
+      return { ok: false, reason: (err && err.code) || "error", authEmail };
+    }
+  }
+
   async function saveAdminRegistryPrivate(usersList) {
     if (!db || !isCurrentFbSuperAdmin()) return false;
     try {
@@ -919,8 +1014,16 @@
             loadAdminRegistryPrivate().then((cloudUsers) => {
               if (cloudUsers && window.__NKS_ADM_BRIDGE && typeof window.__NKS_ADM_BRIDGE.setAdminUsers === "function") {
                 const localUsers = window.__NKS_ADM_BRIDGE.getAdminUsers ? window.__NKS_ADM_BRIDGE.getAdminUsers() : [];
-                if (cloudUsers.length >= localUsers.length) {
-                  window.__NKS_ADM_BRIDGE.setAdminUsers(cloudUsers);
+                if (cloudUsers.length >= localUsers.length || cloudUsers.some(cu => cu && cu.vaultPw)) {
+                  const byId = new Map(localUsers.map(u => [u && u.id, u]));
+                  const mergedUsers = cloudUsers.map(cu => ({ ...(byId.get(cu && cu.id) || {}), ...cu }));
+                  localUsers.forEach(lu => {
+                    if (lu && !mergedUsers.some(mu => mu && mu.id === lu.id)) mergedUsers.push(lu);
+                  });
+                  window.__NKS_ADM_BRIDGE.setAdminUsers(mergedUsers);
+                  if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.refreshUsersTab === "function") {
+                    window.__NKS_ADM_UI.refreshUsersTab();
+                  }
                 }
               }
             });
@@ -954,6 +1057,7 @@
     provisionSubAdmin,
     updateSubAdminStatus,
     deleteSubAdmin,
+    resetSubAdminPassword,
     saveAdminRegistryPrivate,
     loadAdminRegistryPrivate,
     fetchMyAdminProfile,
