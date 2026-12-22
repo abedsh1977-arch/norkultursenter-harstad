@@ -1,0 +1,27 @@
+NOR KULTURSENTER HARSTAD — STAGE 3A UPDATE PACKAGE (v11.07)
+===========================================================
+Total files in package: 17 (ZERO repeated images — strictly < 100 GitHub limit!)
+
+What is new in v11.07 (Stage 3A):
+ 1. NEW LAZY-LOADED MODULE: js/encyclopedia-miracles-science.js (0 KB initial homepage load) featuring 14 cohesive direct-to-reader essays in ALL 9 languages across 5 Scientific Fields (Astronomy & Cosmos, Embryology & Medicine, Oceans & Earth, Biology & Nature, Verified Scientists & Space Testimonies).
+ 2. VERIFIED SCIENTISTS & SPACE STORIES: Authentic documented journeys of Prof. Tagatat Tejasen (4:56), Prof. Arthur Alison (39:42), Prof. Gary Miller (4:82), Prof. Jeffrey Lang, Dr. Laurence Brown, Dr. Maurice Bucaille's study, plus verified spaceflight/astronaut testimonies (Prince Sultan bin Salman, Dr. Sheikh Muszaphar Shukor, Overview Effect, Surah Ya-Sin 36:37) with honest scholarly clarification separating verified science from debunked internet myths.
+ 3. ADMIN CONTROL: Independent visibility toggle encyclopediaSciMiracles in adm-display (hasPermission) + scientific_miracles category in adm-settings.
+ 4. STRICT UNIFORM 38px MONTHLY PRAYER BUTTON: Enforced identical single-line compact button height across Arabic, Persian, Pashto, Urdu, Norwegian, English, Somali, Turkish, and Kurdish.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [NEW] js/encyclopedia-miracles-science.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

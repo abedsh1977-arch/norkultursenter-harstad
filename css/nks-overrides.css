@@ -5348,3 +5348,89 @@ html[dir="rtl"] .prayer-share-row .btn-monthly-plan {
   font-weight: 800;
   white-space: nowrap;
 }
+
+
+/* --- nks-v11.07-uniform-38px-monthly-btn-and-scientific-miracles --- */
+.prayer-share-row .btn-monthly-plan,
+button#btn-open-monthly-plan {
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  padding: 0 10px !important;
+  font-size: 0.76rem !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  flex-wrap: nowrap !important;
+  gap: 5px !important;
+  box-sizing: border-box !important;
+}
+html[dir="rtl"] .prayer-share-row .btn-monthly-plan,
+html[dir="rtl"] button#btn-open-monthly-plan {
+  font-size: 0.73rem !important;
+  padding: 0 9px !important;
+}
+.prayer-share-row .btn-monthly-plan span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.enc-mode-btn.is-science {
+  border-color: #0e7490;
+  color: #155e75;
+}
+.enc-mode-btn.is-science.active {
+  background: linear-gradient(135deg, #0b2239 0%, #0e4a66 100%) !important;
+  color: #ffffff !important;
+  border-color: #c99738 !important;
+}
+.sci-banner {
+  background: linear-gradient(135deg, #0b2239 0%, #103b54 100%);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 15px 17px;
+  margin-bottom: 12px;
+  border-inline-start: 4px solid #c99738;
+}
+.sci-banner h4 {
+  margin: 0 0 6px;
+  color: #f6dc9b;
+  font-size: 1rem;
+}
+.sci-banner p {
+  margin: 6px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
+}
+.sci-fact-box {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-inline-start: 3.5px solid #0284c7;
+  border-radius: 10px;
+  padding: 10px 13px;
+  margin-bottom: 12px;
+}
+.sci-fact-box strong {
+  display: block;
+  font-size: 0.82rem;
+  color: #0369a1;
+  margin-bottom: 3px;
+}
+.sci-fact-box p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: #0f172a;
+}
+.sci-domain-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #e0f2fe;
+  border: 1px solid #7dd3fc;
+  color: #075985;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
