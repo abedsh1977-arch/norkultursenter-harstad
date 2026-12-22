@@ -3360,13 +3360,13 @@ window.NKS_DEFAULT_DATA = {
       "email": "post@norkultursenter.no",
       "phone": "+47 000 00 000",
       "bio": {
-        "nb": "Oppfølging av vedlikehold, brannsikkerhet og oppgradering av «Apotekergården» (Strandgata 19) samt koordinering av frivillig dugnad.",
-        "en": "Oversees maintenance, safety compliance, and upgrades at Apotekergården (Strandgata 19) along with coordinating volunteer workdays (dugnad).",
-        "ar": "يتابع أعمال الصيانة الدورية والسلامة وتطوير مرافق مبنى «أبوتيكرغوردن» (Strandgata 19)، وتنسيق أيام العمل التطوعي الجماعي.",
-        "ur": "Apotekergården عمارت کی دیکھ بھال، حفاظتی انتظامات، تزئین و آرائش اور رضاکارانہ کاموں کی نگرانی کرتے ہیں۔",
-        "so": "Wuxuu dabagalaa dayactirka, badbaadada iyo horumarinta dhismaha Apotekergården (Strandgata 19) iyo hawlaha iskaa-wax-u-qabsiga.",
-        "tr": "Apotekergården binasının (Strandgata 19) bakım, güvenlik ve yenileme çalışmaları ile gönüllü imece faaliyetlerini takip eder.",
-        "ku": "Çavdêriya lênêrîn, ewlehî û nûjenkirina avahiya Apotekergården (Strandgata 19) û karên dilxwazî dike."
+        "nb": "Oppfølging av vedlikehold, brannsikkerhet og oppgradering av senterbygget (Strandgata 19) samt koordinering av frivillig dugnad.",
+        "en": "Oversees maintenance, safety compliance, and upgrades at the center building (Strandgata 19) along with coordinating volunteer workdays (dugnad).",
+        "ar": "يتابع أعمال الصيانة الدورية والسلامة وتطوير مرافق مقر المركز (Strandgata 19)، وتنسيق أيام العمل التطوعي الجماعي.",
+        "ur": "مرکز کی عمارت (Strandgata 19) کی دیکھ بھال، حفاظتی انتظامات، تزئین و آرائش اور رضاکارانہ کاموں کی نگرانی کرتے ہیں۔",
+        "so": "Wuxuu dabagalaa dayactirka, badbaadada iyo horumarinta dhismaha xarunta (Strandgata 19) iyo hawlaha iskaa-wax-u-qabsiga.",
+        "tr": "Merkez binasının (Strandgata 19) bakım, güvenlik ve yenileme çalışmaları ile gönüllü imece faaliyetlerini takip eder.",
+        "ku": "Çavdêriya lênêrîn, ewlehî û nûjenkirina avahiya navendê (Strandgata 19) û karên dilxwazî dike."
       }
     },
     {
@@ -3413,13 +3413,13 @@ window.NKS_DEFAULT_DATA = {
       "ku": "Dibistana Quranê ya Nor Kultursenter Harstad ji bo belavkirina zanîn, hezkirin û aştiyê kar dike. Pol li gorî temen û astê (4–18 sal) hatine dabeşkirin: Erebî, xwendina Quranê, exlaq û alîkariya dersan."
     },
     "schedule": {
-      "nb": "Lørdag og søndag kl. 11:00 – 14:00 • Apotekergården (Strandgata 19, Harstad)",
-      "en": "Saturday & Sunday 11:00 – 14:00 • Apotekergården (Strandgata 19, Harstad)",
-      "ar": "السبت والأحد من الساعة 11:00 حتى 14:00 • مبنى أبوتيكرغوردن (Strandgata 19، هارستاد)",
+      "nb": "Lørdag og søndag kl. 11:00 – 14:00 • Nor Kultursenter (Strandgata 19, Harstad)",
+      "en": "Saturday & Sunday 11:00 – 14:00 • Nor Kultursenter (Strandgata 19, Harstad)",
+      "ar": "السبت والأحد من الساعة 11:00 حتى 14:00 • مقر المركز (Strandgata 19، هارستاد)",
       "ur": "ہفتہ اور اتوار صبح 11:00 تا دوپہر 14:00 • Strandgata 19، ہارسٹاڈ",
-      "so": "Sabti iyo Axad 11:00 – 14:00 • Apotekergården (Strandgata 19, Harstad)",
-      "tr": "Cumartesi ve Pazar 11:00 – 14:00 • Apotekergården (Strandgata 19, Harstad)",
-      "ku": "Şemî û Yekşem 11:00 – 14:00 • Apotekergården (Strandgata 19, Harstad)"
+      "so": "Sabti iyo Axad 11:00 – 14:00 • Nor Kultursenter (Strandgata 19, Harstad)",
+      "tr": "Cumartesi ve Pazar 11:00 – 14:00 • Nor Kultursenter (Strandgata 19, Harstad)",
+      "ku": "Şemî û Yekşem 11:00 – 14:00 • Nor Kultursenter (Strandgata 19, Harstad)"
     },
     "knight": {
       "name": "Yusuf A.",
@@ -3474,13 +3474,13 @@ window.NKS_DEFAULT_DATA = {
       "startDate": "2026-01-01",
       "endDate": "2027-12-31",
       "text": {
-        "nb": "Fredagsbønn (Jumuah) holdes hver fredag kl. 12:30 i Apotekergården, Strandgata 19.",
-        "en": "Friday Prayer (Jumuah) is held every Friday at 12:30 at Apotekergården, Strandgata 19.",
-        "ar": "تُقام صلاة الجمعة أسبوعياً الساعة 12:30 في مبنى أبوتيكرغوردن – Strandgata 19، هارستاد.",
+        "nb": "Fredagsbønn (Jumuah) holdes hver fredag kl. 12:30 i Strandgata 19, Harstad.",
+        "en": "Friday Prayer (Jumuah) is held every Friday at 12:30 at Strandgata 19, Harstad.",
+        "ar": "تُقام صلاة الجمعة أسبوعياً الساعة 12:30 في مقر المركز – Strandgata 19، هارستاد.",
         "ur": "نمازِ جمعہ ہر جمعہ دوپہر 12:30 بجے Strandgata 19 ہارسٹاڈ میں ادا کی جاتی ہے۔",
-        "so": "Salaadda Jimcaha waxaa la tukadaa Jimce kasta 12:30 Apotekergården, Strandgata 19.",
-        "tr": "Cuma Namazı her Cuma saat 12:30'da Apotekergården, Strandgata 19'da kılınmaktadır.",
-        "ku": "Nimêja Înê her Înî saet 12:30 li Apotekergården, Strandgata 19 tê kirin."
+        "so": "Salaadda Jimcaha waxaa la tukadaa Jimce kasta 12:30 Strandgata 19, Harstad.",
+        "tr": "Cuma Namazı her Cuma saat 12:30'da Strandgata 19, Harstad'da kılınmaktadır.",
+        "ku": "Nimêja Înê her Înî saet 12:30 li Strandgata 19, Harstad tê kirin."
       }
     },
     {
@@ -3544,13 +3544,13 @@ window.NKS_DEFAULT_DATA = {
         "ku": "Zarok û ciwan di dawiya hefteyê de beşdarî dersên Erebî, Quran û exlaqê dibin."
       },
       "body": {
-        "nb": "Koranskolen ved Nor Kultursenter Harstad ønsker alle familier velkommen til nytt semester i Apotekergården. Undervisningen kombinerer trygge læringsrammer, glede ved å lese Koranen og praktisk leksehjelp.\n\n[IMG1]\n\nHver måned løfter vi frem «Månedens Ridder» for å motivere barna til godt kameratskap, innsats og respekt. Ta kontakt med utdanningskomiteen for innmelding.",
-        "en": "The Quran School at Nor Kultursenter Harstad welcomes all families to the new semester at Apotekergården. Lessons combine warm pedagogy, joy in reciting the Quran, and practical homework support.\n\n[IMG1]\n\nEach month we celebrate our 'Knight of the Month' to encourage kindness, diligence, and teamwork among students. Reach out to the Education Committee to enroll.",
-        "ar": "ترحّب مدرسة القرآن الكريم في مركز نور الثقافي بهارستاد بجميع العائلات مع انطلاقة الفصل الدراسي الجديد في مبنى أبوتيكرغوردن. تجمع الدراسة بين الأسلوب التربوي المحبّب، وتصحيح التلاوة والتجويد، والمساعدة في الواجبات المدرسية.\n\n[IMG1]\n\nوشهد هذا الشهر إطلاق ركن «فارس الشهر» لتشجيع الأطفال على التنافس الإيجابي والأخلاق الحسنة والانتظام في الحضور. للتسجيل يرجى التواصل مع لجنة التعليم عبر نموذج التواصل.",
+        "nb": "Koranskolen ved Nor Kultursenter Harstad ønsker alle familier velkommen til nytt semester i Strandgata 19. Undervisningen kombinerer trygge læringsrammer, glede ved å lese Koranen og praktisk leksehjelp.\n\n[IMG1]\n\nHver måned løfter vi frem «Månedens Ridder» for å motivere barna til godt kameratskap, innsats og respekt. Ta kontakt med utdanningskomiteen for innmelding.",
+        "en": "The Quran School at Nor Kultursenter Harstad welcomes all families to the new semester at Strandgata 19. Lessons combine warm pedagogy, joy in reciting the Quran, and practical homework support.\n\n[IMG1]\n\nEach month we celebrate our 'Knight of the Month' to encourage kindness, diligence, and teamwork among students. Reach out to the Education Committee to enroll.",
+        "ar": "ترحّب مدرسة القرآن الكريم في مركز نور الثقافي بهارستاد بجميع العائلات مع انطلاقة الفصل الدراسي الجديد في مقر المركز (Strandgata 19). تجمع الدراسة بين الأسلوب التربوي المحبّب، وتصحيح التلاوة والتجويد، والمساعدة في الواجبات المدرسية.\n\n[IMG1]\n\nوشهد هذا الشهر إطلاق ركن «فارس الشهر» لتشجيع الأطفال على التنافس الإيجابي والأخلاق الحسنة والانتظام في الحضور. للتسجيل يرجى التواصل مع لجنة التعليم عبر نموذج التواصل.",
         "ur": "قرآن اسکول ہارسٹاڈ نئے سمسٹر میں تمام خاندانوں کو خوش آمدید کہتا ہے۔ تعلیم میں عربی، تلاوت قرآن اور ہوم ورک کی مدد شامل ہے۔\n\n[IMG1]\n\nہر ماہ بچوں کی حوصلہ افزائی کے لیے نمایاں طالب علم کو اعزاز دیا جاتا ہے۔",
-        "so": "Dugsiga Quraanka ee Harstad wuxuu qoysaska ku soo dhaweynayaa xilli-dugsiyeedka cusub ee Apotekergården.\n\n[IMG1]\n\nBil kasta waxaan abaalmarinnaa Geesiga Bisha si aan u dhiirrigelinno carruurta.",
+        "so": "Dugsiga Quraanka ee Harstad wuxuu qoysaska ku soo dhaweynayaa xilli-dugsiyeedka cusub ee Strandgata 19.\n\n[IMG1]\n\nBil kasta waxaan abaalmarinnaa Geesiga Bisha si aan u dhiirrigelinno carruurta.",
         "tr": "Harstad Kur'an Okulu yeni dönemde tüm ailelerimize hoş geldiniz diyor. Derslerimiz Kur'an tilaveti, Arapça ve ödev desteğini bir araya getiriyor.\n\n[IMG1]\n\nHer ay çocuklarımızı teşvik etmek için Ayın Örnek Öğrencisini seçiyoruz.",
-        "ku": "Dibistana Quranê ya Harstad bixêrhatina hemû malbatan dike ji bo serdema nû li Apotekergården.\n\n[IMG1]\n\nHer meh em Xwendekarê Mehê hildibijêrin da ku zarokan teşwîq bikin."
+        "ku": "Dibistana Quranê ya Harstad bixêrhatina hemû malbatan dike ji bo serdema nû li Strandgata 19.\n\n[IMG1]\n\nHer meh em Xwendekarê Mehê hildibijêrin da ku zarokan teşwîq bikin."
       }
     },
     {
@@ -3598,8 +3598,8 @@ window.NKS_DEFAULT_DATA = {
       "pdfName": "",
       "pdfUrl": "",
       "title": {
-        "nb": "Leksehjelp og ungdomskveld i Apotekergården",
-        "en": "Free Homework Help & Youth Evening at Apotekergården",
+        "nb": "Leksehjelp og ungdomskveld i Nor Kultursenter",
+        "en": "Free Homework Help & Youth Evening at Nor Kultursenter",
         "ar": "دروس التقوية المجانية وأمسية الشباب الأسبوعية",
         "ur": "نوجوانوں کے لیے مفت ہوم ورک مدد اور یوتھ ایوننگ",
         "so": "Caawinta Casharrada Bilaashka ah & Fiidka Dhallinyarada",
@@ -3672,13 +3672,13 @@ window.NKS_DEFAULT_DATA = {
       "pdfName": "",
       "pdfUrl": "",
       "title": {
-        "nb": "Oppgradering av bønnesalen og fasilitetene i Apotekergården",
-        "en": "Upgrading the Prayer Hall & Facilities at Apotekergården",
-        "ar": "أعمال تحسين وتجهيز قاعة الصلاة ومرافق مبنى «أبوتيكرغوردن»",
+        "nb": "Oppgradering av bønnesalen og fasilitetene i Strandgata 19",
+        "en": "Upgrading the Prayer Hall & Facilities at Strandgata 19",
+        "ar": "أعمال تحسين وتجهيز قاعة الصلاة ومرافق مقر المركز",
         "ur": "مسجد ہال اور عمارت کی سہولیات کی تزئین و آرائش",
-        "so": "Casriyeynta Qolka Salaadda & Dhismaha Apotekergården",
-        "tr": "Apotekergården Namaz Salonu ve Tesislerinin Yenilenmesi",
-        "ku": "Nûjenkirina Hola Nimêjê û Avahiya Apotekergården"
+        "so": "Casriyeynta Qolka Salaadda & Dhismaha Xarunta",
+        "tr": "Cami Namaz Salonu ve Tesislerinin Yenilenmesi",
+        "ku": "Nûjenkirina Hola Nimêjê û Avahiya Navendê"
       },
       "excerpt": {
         "nb": "Nye tepper, forbedret belysning og varme i hovedsalen er ferdigstilt med hjelp fra frivillige.",
@@ -3692,7 +3692,7 @@ window.NKS_DEFAULT_DATA = {
       "body": {
         "nb": "Bygg- og dugnadskomiteen har gjennomført en omfattende oppgradering av bønnesalen i Strandgata 19 for å gi menigheten et verdig, varmt og tilgjengelig sted for bønn gjennom hele nordnorsk vinter.\n\n[IMG1]\n\nVi takker alle som har støttet via Vipps og frivillig innsats.",
         "en": "The Building & Volunteer Committee has completed a comprehensive upgrade of the prayer hall at Strandgata 19, providing a warm and welcoming sanctuary throughout the Arctic winter.\n\n[IMG1]\n\nWe sincerely thank everyone who supported via Vipps and volunteer work.",
-        "ar": "أنجزت لجنة الصيانة والتطوع مرحلة مهمة من تحسين قاعة الصلاة في مبنى أبوتيكرغوردن (Strandgata 19) لتوفير بيئة دافئة ومريحة للمصلين خلال فصل الشتاء في شمال النرويج.\n\n[IMG1]\n\nنشكر كل من ساهم بالتبرع عبر Vipps أو بالمشاركة التطوعية المباركة.",
+        "ar": "أنجزت لجنة الصيانة والتطوع مرحلة مهمة من تحسين قاعة الصلاة في مقر المركز (Strandgata 19) لتوفير بيئة دافئة ومريحة للمصلين خلال فصل الشتاء في شمال النرويج.\n\n[IMG1]\n\nنشكر كل من ساهم بالتبرع عبر Vipps أو بالمشاركة التطوعية المباركة.",
         "ur": "عمارت اور رضاکار کمیٹی نے سردیوں کے پیش نظر مسجد ہال کی تزئین و آرائش مکمل کر لی ہے۔\n\n[IMG1]\n\nVipps اور رضاکارانہ تعاون کرنے والے تمام احباب کا شکریہ۔",
         "so": "Guddiga Dhismuhu wuxuu dhammaystiray horumarinta qolka salaadda ee Strandgata 19.\n\n[IMG1]\n\nWaxaan u mahadcelinaynaa dhammaan dadkii gacan ka geystay.",
         "tr": "Bina ve gönüllü komitemiz kuzey kışına uygun sıcak ve ferah bir ibadet alanı için yenileme çalışmalarını tamamladı.\n\n[IMG1]\n\nVipps ve emeğiyle destek olan herkese teşekkür ederiz.",
@@ -3799,9 +3799,9 @@ window.NKS_DEFAULT_DATA = {
         "category": "general",
         "src": "images/mosque-exterior.jpg",
         "caption": {
-          "nb": "Apotekergården – Strandgata 19, Harstad",
-          "en": "Apotekergården – Strandgata 19, Harstad",
-          "ar": "مبنى أبوتيكرغوردن – مقر المركز في هارستاد",
+          "nb": "Nor Kultursenter – Strandgata 19, Harstad",
+          "en": "Nor Kultursenter – Strandgata 19, Harstad",
+          "ar": "مقر مركز نور الثقافي – Strandgata 19، هارستاد",
           "ur": "مرکز کی عمارت – Strandgata 19، ہارسٹاڈ",
           "so": "Dhismaha xarunta – Strandgata 19, Harstad",
           "tr": "Merkez binamız – Strandgata 19, Harstad",
@@ -4046,22 +4046,22 @@ window.NKS_DEFAULT_DATA = {
   },
   "staticPages": {
     "about": {
-      "nb": "<p><strong>Nor Kultursenter Harstad</strong> (Org.nr. 995 361 485) er et ideelt, religiøst og kulturelt trossamfunn med besøksadresse i historiske «Apotekergården», Strandgata 19, 9405 Harstad.</p><p>Senteret har egne bønnesaler for kvinner og menn, undervisningsrom for Koranskolen, og sosiale fellesrom for familier, ungdom og dialog med lokalsamfunnet i Harstad. All virksomhet bygger på åpenhet, frivillighet, demokratisk styring og respekt for både islamske verdier og norsk lovgivning.</p>",
-      "en": "<p><strong>Nor Kultursenter Harstad</strong> (Org. no. 995 361 485) is a non-profit religious and cultural faith community located in the historic «Apotekergården» at Strandgata 19, 9405 Harstad.</p><p>The center provides dedicated prayer halls for women and men, classrooms for the Quran School, and welcoming spaces for families, youth, and civic dialogue across Harstad. All activities are grounded in transparency, volunteering, democratic governance, and respect for Islamic values and Norwegian law.</p>",
-      "ar": "<p><strong>مركز نور الثقافي – هارستاد</strong> (الرقم التنظيمي: 995 361 485) مؤسسة دينية وثقافية واجتماعية غير ربحية يقع مقرها في مبنى «أبوتيكرغوردن» التاريخي بقلب هارستاد (Strandgata 19, 9405 Harstad).</p><p>يضم المركز مصلى للرجال ومصلى مستقلاً للنساء، وقاعات مجهزة لمدرسة القرآن الكريم واللغة العربية، ومساحات للقاءات العائلية والشبابية والحوار البنّاء مع المجتمع النرويجي، وتقوم إدارته على الشفافية والتطوع والشورى واحترام القيم الإسلامية والقوانين النرويجية.</p>",
+      "nb": "<p><strong>Nor Kultursenter Harstad</strong> (Org.nr. 995 361 485) er et ideelt, religiøst og kulturelt trossamfunn med besøksadresse i Strandgata 19, 9405 Harstad.</p><p>Senteret har egne bønnesaler for kvinner og menn, undervisningsrom for Koranskolen, og sosiale fellesrom for familier, ungdom og dialog med lokalsamfunnet i Harstad. All virksomhet bygger på åpenhet, frivillighet, demokratisk styring og respekt for både islamske verdier og norsk lovgivning.</p>",
+      "en": "<p><strong>Nor Kultursenter Harstad</strong> (Org. no. 995 361 485) is a non-profit religious and cultural faith community located at Strandgata 19, 9405 Harstad.</p><p>The center provides dedicated prayer halls for women and men, classrooms for the Quran School, and welcoming spaces for families, youth, and civic dialogue across Harstad. All activities are grounded in transparency, volunteering, democratic governance, and respect for Islamic values and Norwegian law.</p>",
+      "ar": "<p><strong>مركز نور الثقافي – هارستاد</strong> (الرقم التنظيمي: 995 361 485) مؤسسة دينية وثقافية واجتماعية غير ربحية يقع مقرها في قلب هارستاد (Strandgata 19, 9405 Harstad).</p><p>يضم المركز مصلى للرجال ومصلى مستقلاً للنساء، وقاعات مجهزة لمدرسة القرآن الكريم واللغة العربية، ومساحات للقاءات العائلية والشبابية والحوار البنّاء مع المجتمع النرويجي، وتقوم إدارته على الشفافية والتطوع والشورى واحترام القيم الإسلامية والقوانين النرويجية.</p>",
       "ur": "<p><strong>نور کلچرل سینٹر ہارسٹاڈ</strong> (Org.nr. 995 361 485) Strandgata 19 ہارسٹاڈ میں قائم ایک غیر منافع بخش دینی و ثقافتی مرکز ہے۔ یہاں مردوں اور خواتین کے لیے علیحدہ نماز ہال، قرآن اسکول کے کمرے اور کمیونٹی کے لیے سماجی سہولیات موجود ہیں۔</p>",
       "so": "<p><strong>Nor Kultursenter Harstad</strong> (Org.nr. 995 361 485) waa xarun diini iyo dhaqan oo aan faa'iido doon ahayn oo ku taal Strandgata 19, Harstad. Waxay leedahay qolal salaadeed oo rag iyo dumar, fasallada Dugsiga Quraanka iyo meelo kulan oo qoysaska.</p>",
-      "tr": "<p><strong>Nor Kultursenter Harstad</strong> (Kurum No: 995 361 485), Strandgata 19 Harstad adresindeki tarihi Apotekergården binasında hizmet veren kâr amacı gütmeyen bir dini ve kültürel merkezdir. Kadın ve erkek namaz salonları, Kur'an Okulu derslikleri ve aile buluşma alanları sunar.</p>",
+      "tr": "<p><strong>Nor Kultursenter Harstad</strong> (Kurum No: 995 361 485), Strandgata 19, 9405 Harstad adresinde hizmet veren kâr amacı gütmeyen bir dini ve kültürel merkezdir. Kadın ve erkek namaz salonları, Kur'an Okulu derslikleri ve aile buluşma alanları sunar.</p>",
       "ku": "<p><strong>Nor Kultursenter Harstad</strong> (Hej. 995 361 485) navendeke olî û çandî ya ne-qezenc e li Strandgata 19, Harstad. Holên nimêjê yên jin û mêran, polên Dibistana Quranê û cihên civîna malbatan pêşkêş dike.</p>"
     },
     "mosque": {
-      "nb": "<p>Vår moské ligger sentralt i Harstad i <strong>Strandgata 19 («Apotekergården»)</strong>. Moskeen er åpen for de fem daglige bønnene, fredagsbønn (Jumuah kl. 12:30), tarawih i Ramadan og høytidsbønner.</p><ul><li>Separate bønnesaler og vaskerom (wudu) for menn og kvinner.</li><li>Parkering tilgjengelig i umiddelbar nærhet langs Strandgata og sentrum.</li><li>Besøk fra skoleklasser, naboer og foreninger er hjertelig velkommen etter avtale.</li></ul>",
-      "en": "<p>Our mosque is centrally located in Harstad at <strong>Strandgata 19 («Apotekergården»)</strong>. The mosque is open for the five daily prayers, Friday Prayer (Jumuah at 12:30), Ramadan Tarawih, and Eid prayers.</p><ul><li>Dedicated prayer halls and ablution (wudu) facilities for men and women.</li><li>Public parking available nearby along Strandgata and Harstad city center.</li><li>Visits from school classes, neighbors, and local organizations are warmly welcomed by appointment.</li></ul>",
-      "ar": "<p>يقع مسجدنا في قلب مدينة هارستاد في مبنى <strong>«أبوتيكرغوردن» – Strandgata 19</strong>، وهو مفتوح للصلوات الخمس، وصلاة الجمعة (الساعة 12:30)، والتراويح في رمضان وصلوات العيدين.</p><ul><li>مصليان منفصلان ومرافق وضوء مجهزة للرجال والنساء.</li><li>مواقف سيارات متاحة في الشوارع المجاورة وفي وسط المدينة.</li><li>نرحب بزيارات المدارس والجيران والمؤسسات المحلية بالتنسيق المسبق عبر البريد الإلكتروني.</li></ul>",
-      "ur": "<p>ہماری مسجد ہارسٹاڈ کے وسط میں <strong>Strandgata 19 («Apotekergården»)</strong> میں واقع ہے جہاں پنجگانہ نماز، نمازِ جمعہ (12:30)، تراویح اور عیدین کی نمازیں ادا کی جاتی ہیں۔ خواتین اور مردوں کے لیے علیحدہ نماز اور وضو کا انتظام موجود ہے۔</p>",
-      "so": "<p>Masjidkeennu wuxuu ku yaallaa bartamaha Harstad, <strong>Strandgata 19 («Apotekergården»)</strong>. Wuxuu u furan yahay shanta salaadood, Jimcaha (12:30), Taraawiixda iyo Ciidaha, iyadoo leh qolal iyo meelo weeso oo rag iyo dumar.</p>",
-      "tr": "<p>Camimiz Harstad merkezde <strong>Strandgata 19 («Apotekergården»)</strong> adresindedir. Beş vakit namaz, Cuma Namazı (12:30), Teravih ve Bayram namazları için açıktır. Kadın ve erkekler için ayrı namaz salonları ve abdest alanları mevcuttur.</p>",
-      "ku": "<p>Mizgefta me li navenda Harstad, <strong>Strandgata 19 («Apotekergården»)</strong> ye. Ji bo pênc nimêjên rojane, Nimêja Înê (12:30), Terawîh û Cejnan vekirî ye, bi hol û cihên destnimêjê yên cuda ji bo jin û mêran.</p>"
+      "nb": "<p>Vår moské ligger sentralt i Harstad i <strong>Strandgata 19, Harstad</strong>. Moskeen er åpen for de fem daglige bønnene, fredagsbønn (Jumuah kl. 12:30), tarawih i Ramadan og høytidsbønner.</p><ul><li>Separate bønnesaler og vaskerom (wudu) for menn og kvinner.</li><li>Parkering tilgjengelig i umiddelbar nærhet langs Strandgata og sentrum.</li><li>Besøk fra skoleklasser, naboer og foreninger er hjertelig velkommen etter avtale.</li></ul>",
+      "en": "<p>Our mosque is centrally located in Harstad at <strong>Strandgata 19, Harstad</strong>. The mosque is open for the five daily prayers, Friday Prayer (Jumuah at 12:30), Ramadan Tarawih, and Eid prayers.</p><ul><li>Dedicated prayer halls and ablution (wudu) facilities for men and women.</li><li>Public parking available nearby along Strandgata and Harstad city center.</li><li>Visits from school classes, neighbors, and local organizations are warmly welcomed by appointment.</li></ul>",
+      "ar": "<p>يقع مسجدنا في قلب مدينة هارستاد في <strong>Strandgata 19، هارستاد</strong>، وهو مفتوح للصلوات الخمس، وصلاة الجمعة (الساعة 12:30)، والتراويح في رمضان وصلوات العيدين.</p><ul><li>مصليان منفصلان ومرافق وضوء مجهزة للرجال والنساء.</li><li>مواقف سيارات متاحة في الشوارع المجاورة وفي وسط المدينة.</li><li>نرحب بزيارات المدارس والجيران والمؤسسات المحلية بالتنسيق المسبق عبر البريد الإلكتروني.</li></ul>",
+      "ur": "<p>ہماری مسجد ہارسٹاڈ کے وسط میں <strong>Strandgata 19, Harstad</strong> میں واقع ہے جہاں پنجگانہ نماز، نمازِ جمعہ (12:30)، تراویح اور عیدین کی نمازیں ادا کی جاتی ہیں۔ خواتین اور مردوں کے لیے علیحدہ نماز اور وضو کا انتظام موجود ہے۔</p>",
+      "so": "<p>Masjidkeennu wuxuu ku yaallaa bartamaha Harstad, <strong>Strandgata 19, Harstad</strong>. Wuxuu u furan yahay shanta salaadood, Jimcaha (12:30), Taraawiixda iyo Ciidaha, iyadoo leh qolal iyo meelo weeso oo rag iyo dumar.</p>",
+      "tr": "<p>Camimiz Harstad merkezde <strong>Strandgata 19, Harstad</strong> adresindedir. Beş vakit namaz, Cuma Namazı (12:30), Teravih ve Bayram namazları için açıktır. Kadın ve erkekler için ayrı namaz salonları ve abdest alanları mevcuttur.</p>",
+      "ku": "<p>Mizgefta me li navenda Harstad, <strong>Strandgata 19, Harstad</strong> ye. Ji bo pênc nimêjên rojane, Nimêja Înê (12:30), Terawîh û Cejnan vekirî ye, bi hol û cihên destnimêjê yên cuda ji bo jin û mêran.</p>"
     }
   }
 };

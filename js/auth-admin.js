@@ -16,8 +16,8 @@
   function isRtlCode(l) { return RTL_LANGS.has(l); }
   (function augmentAfghanCoreI18n() {
     window.NKS_I18N = window.NKS_I18N || {};
-    window.NKS_I18N.fa = { ...(window.NKS_I18N.ar || {}), ...{"dir": "rtl", "langName": "دری", "brandName": "مرکز فرهنگی نور", "brandSub": "Strandgata 19 • هارستاد", "navHome": "صفحه اصلی", "navNews": "اخبار و فعالیت‌ها", "navPages": "صفحات و خدمات", "navMember": "عضویت (BankID)", "navContact": "تماس و کمک", "btnDonate": "حمایت از ما", "ddQuranSchool": "مکتب قرآن کریم", "ddMosque": "مسجد ما و قبله", "ddGallery": "گالری عکس و ویدیو", "ddBoard": "هیئت مدیره", "ddAbout": "درباره مرکز", "ddBylaws": "اساسنامه", "fxLabel": "ارز (NOK)", "prayerTitle": "اوقات نماز – هارستاد", "clockTz": "هارستاد", "tempLabel": "درجه حرارت", "sunriseLabel": "طلوع آفتاب", "sunsetLabel": "غروب آفتاب", "weatherLink": "آب‌وهوا (Yr.no)", "fajr": "فجر", "dhuhr": "ظهر", "asr": "عصر", "maghrib": "مغرب", "isha": "عشاء", "jumuah": "نماز جمعه", "nextLabel": "نماز بعدی", "monthlyPlanBtn": "جدول ماهانه (چاپ در یک صفحه)", "sourceTawkit": "منبع: Tawkit.net (هارستاد)", "tawkitLive": "توقیت زنده ↗", "wisdomTitle": "تذکر روز، آیه و اذکار", "wisdomNext": "تذکر بعدی ↻", "qiMember": "عضویت", "qiVipps": "حمایت (Vipps)", "qiBylaws": "اساسنامه", "qiMosque": "مسجد ما", "qiGallery": "گالری", "qiContact": "تماس و کمک", "pillarsTitle": "جامعه ما و برنامه‌های اساسی", "pillarsSub": "معرفی مرکز فرهنگی نور هارستاد، مدیریت شفاف و برنامه‌های تعلیمی و اجتماعی ما.", "pillar1Title": "درباره مرکز و مسجد ما", "pillar1Desc": "مکان امن عبادت، گفتگو و همبستگی اجتماعی در قلب هارستاد (Strandgata 19).", "pillar1Btn": "بیشتر بدانید", "pillar2Title": "هیئت مدیره و شفافیت", "pillar2Desc": "آشنایی با اعضای هیئت مدیره، وظایف، تجربیات و راه‌های ارتباط مستقیم.", "pillar2Btn": "مشاهده هیئت مدیره", "pillar3Title": "مکتب قرآن کریم", "pillar3Desc": "آموزش قرآن، زبان و ارزش‌های نیکو برای کودکان و نوجوانان همراه با بخش «قهرمان ماه».", "pillar3Btn": "ورود به مکتب قرآن", "newsTitle": "آخرین اخبار و فعالیت‌ها", "newsSub": "تازه‌ترین اطلاعیه‌ها، فعالیت‌ها و برنامه‌های مرکز در هارستاد.", "btnAllNews": "مشاهده تمام اخبار و آرشیف", "catAll": "همه", "catQuran": "مکتب قرآن", "readMore": "ادامه مطلب", "printArticle": "چاپ مطلب", "downloadPdf": "مشاهده / دانلود PDF", "footerOrgName": "مرکز فرهنگی نور هارستاد", "footerAddress": "Strandgata 19, 9405 Harstad («Apotekergården»)", "footerOrgNr": "شماره ثبت: 995 361 485", "footerEmail": "ایمیل: post@norkultursenter.no", "footerLegalHead": "امور حقوقی و شفافیت", "footerPrivacy": "سیاست حفظ حریم خصوصی (GDPR)", "footerSitemap": "نقشه سایت (Sitemap)", "footerBylaws": "اساسنامه رسمی", "footerBoard": "هیئت مدیره و تماس", "footerPrayerHead": "اوقات نماز و دسترسی", "footerJumuahInfo": "نماز جمعه: ساعت 12:30 • Strandgata 19، هارستاد", "footerCopy": "© 2026 مرکز فرهنگی نور هارستاد. تمامی حقوق محفوظ است.", "footerAdminHint": "پنل مدیریت", "quranModalTitle": "مکتب قرآن کریم", "knightTitle": "قهرمان ماه", "knightSubtitle": "تقدیر از تلاش، ادب و پیشرفت شاگردان عزیز مکتب قرآن.", "knightArchive": "آرشیف قهرمانان ماه‌های گذشته", "mosqueModalTitle": "مسجد ما", "qiblaTitle": "جهت قبله در هارستاد", "qiblaDesc": "جهت قبله در هارستاد ۱۴۶ درجه (جنوب‌شرق) از شمال جغرافیایی است.", "galleryModalTitle": "گالری عکس و ویدیو", "tabPhotos": "آلبوم عکس", "tabVideos": "گالری ویدیو", "galAll": "همه", "galEid": "عیدها", "galRamadan": "رمضان", "galQuran": "مکتب قرآن", "galWomen": "بخش خواهران", "galGeneral": "عمومی", "galSocial": "اجتماعی", "boardModalTitle": "هیئت مدیره", "boardIntro": "هیئت مدیره منتخب توسط مجمع عمومی مرکز فرهنگی نور هارستاد.", "boardContactLbl": "تماس:", "boardBioLbl": "تجربه و تحصیلات:", "bylawsModalTitle": "اساسنامه رسمی مرکز", "bylawsCatAll": "تمام فصول", "bylawsCatIdentity": "هویت و نام", "bylawsCatPurpose": "اهداف", "bylawsCatMembership": "عضویت", "bylawsCatRules": "مقررات", "bylawsCatAssembly": "مجمع عمومی", "bylawsCatBoard": "هیئت مدیره", "bylawsCatFinance": "امور مالی", "bylawsCatAmendments": "تعدیل و انحلال", "memberModalTitle": "عضویت (BankID)", "bankIdStepTitle": "ورود امن با BankID ناروی", "bankIdStepDesc": "برای ثبت عضویت جدید یا انصراف از عضویت، ابتدا هویت خود را با BankID تأیید نمایید.", "bankIdFnrLabel": "شماره ملی ناروی (۱۱ رقم Fødselsnummer)", "bankIdNameLabel": "نام و تخلص کامل", "btnBankIdLogin": "ورود با BankID", "btnBankIdLogout": "خروج از BankID", "bankIdProtocolNote": "احراز هویت امن مطابق معیار BankID Norge OIDC.", "memberActionChoose": "نوع درخواست خود را انتخاب کنید:", "tabRegisterMember": "ثبت عضویت جدید", "tabWithdrawMember": "درخواست انصراف از عضویت", "lblFirstName": "نام", "lblLastName": "تخلص / نام خانوادگی", "lblFnr": "شماره ملی (Fødselsnummer)", "lblPhone": "شماره تیلفون", "lblEmail": "ایمیل", "lblAddress": "آدرس مسکونی", "lblFamilySection": "افزودن فرزندان زیر ۱۸ سال (اعضای خانواده)", "lblAge18Rule": "مطابق قانون ناروی، افراد ۱۸ سال و بالاتر باید شخصاً با BankID خود ثبت‌نام کنند.", "btnAddChild": "+ افزودن فرزند زیر ۱۸ سال", "btnSubmitMember": "ثبت درخواست عضویت", "withdrawReasonLbl": "علت انصراف از عضویت", "btnSubmitWithdraw": "ثبت درخواست انصراف", "errFnrInvalid": "شماره ملی نامعتبر است (باید ۱۱ رقم معتبر باشد).", "errAge18": "این فرد ۱۸ سال یا بیشتر است و باید جداگانه با BankID خود ثبت‌نام کند.", "msgMemberSaved": "درخواست عضویت با موفقیت ثبت شد!", "msgWithdrawSaved": "درخواست انصراف با موفقیت ثبت شد.", "donateModalTitle": "حمایت از مرکز", "donateNote": "هر کمک شما از فعالیت‌های مسجد، مکتب قرآن و برنامه‌های اجتماعی هارستاد پشتیبانی می‌کند.", "donateVippsLbl": "شماره Vipps", "donateBankLbl": "شماره حساب بانکی", "btnCopy": "کاپی", "privacyModalTitle": "سیاست حفظ حریم خصوصی (GDPR)", "sitemapModalTitle": "نقشه سایت", "contactModalTitle": "تماس، کمک و پیشنهادها", "adminLoginTitle": "ورود به پنل مدیریت", "adminPanelTitle": "پنل مدیریت مرکز", "lblUsername": "نام کاربری", "lblPassword": "رمز عبور", "btnLogin": "ورود", "btnLogout": "خروج", "btnSave": "ذخیره", "btnEdit": "ویرایش", "btnDelete": "حذف", "btnPrint": "چاپ", "btnExport": "خروجی CSV", "btnImportExcel": "ورود از Excel", "searchMembersPh": "جستجو با نام، شماره ملی، تیلفون یا آدرس...", "allMembersBtn": "همه اعضا", "under15ReportBtn": "گزارش ثبت‌شده‌های زیر ۱۵ سال", "admTabNews": "اخبار", "admTabTicker": "نوار اخبار", "admTabDhikr": "اذکار", "admTabQuran": "مکتب قرآن", "admTabGallery": "گالری", "admTabMembers": "اعضا", "admTabSms": "پیامک گروهی", "admTabCommunity": "جامعه و بخش‌ها", "admTabSettings": "ثوابت", "wxClear": "آفتابی / صاف", "wxPartly": "نیمه‌ابری", "wxCloudy": "ابری", "wxFog": "مه‌آلود", "wxRain": "بارانی", "wxSleet": "برف و باران", "wxSnow": "برفی", "wxThunder": "رعدوبرق"} };
-    window.NKS_I18N.ps = { ...(window.NKS_I18N.ar || {}), ...{"dir": "rtl", "langName": "پښتو", "brandName": "د نور کلتوري مرکز", "brandSub": "Strandgata 19 • هارسټاد", "navHome": "اصلي پاڼه", "navNews": "خبرونه او فعالیتونه", "navPages": "پاڼې او خدمات", "navMember": "غړیتوب (BankID)", "navContact": "اړیکه او مرسته", "btnDonate": "زموږ ملاتړ", "ddQuranSchool": "د قرآن کریم مدرسه", "ddMosque": "زموږ جومات او قبله", "ddGallery": "د عکسونو او ویډیو ګالري", "ddBoard": "اداري پلاوی", "ddAbout": "د مرکز په اړه", "ddBylaws": "اساسنامه", "fxLabel": "اسعار (NOK)", "prayerTitle": "د لمانځه وختونه – هارسټاد", "clockTz": "هارسټاد", "tempLabel": "تودوخه", "sunriseLabel": "لمر ختل", "sunsetLabel": "لمر لوېدل", "weatherLink": "هوا (Yr.no)", "fajr": "سحر", "dhuhr": "ماسپښین", "asr": "مازدیګر", "maghrib": "ماښام", "isha": "ماخستن", "jumuah": "د جمعې لمونځ", "nextLabel": "راتلونکی لمونځ", "monthlyPlanBtn": "میاشتنی مهالوېش (په یوه پاڼه کې چاپ)", "sourceTawkit": "سرچینه: Tawkit.net (هارسټاد)", "tawkitLive": "ژوندی توقیت ↗", "wisdomTitle": "ورځنی یادښت، آیت او اذکار", "wisdomNext": "بل یادښت ↻", "qiMember": "غړیتوب", "qiVipps": "ملاتړ (Vipps)", "qiBylaws": "اساسنامه", "qiMosque": "زموږ جومات", "qiGallery": "ګالري", "qiContact": "اړیکه او مرسته", "pillarsTitle": "زموږ ټولنه او بنسټیز فعالیتونه", "pillarsSub": "د هارسټاد د نور کلتوري مرکز، روڼ مدیریت او تعلیمي پروګرامونو پېژندنه.", "pillar1Title": "د مرکز او جومات په اړه", "pillar1Desc": "د هارسټاد په زړه (Strandgata 19) کې د عبادت، خبرو اترو او ټولنیز یووالي خوندي ځای.", "pillar1Btn": "نور ولولئ", "pillar2Title": "اداري پلاوی او روڼتیا", "pillar2Desc": "د اداري پلاوي له غړو، تجربو، دندو او مستقیمو اړیکو سره بلد شئ.", "pillar2Btn": "اداري پلاوی وګورئ", "pillar3Title": "د قرآن کریم مدرسه", "pillar3Desc": "د ماشومانو او ځوانانو لپاره د قرآن او اخلاقو زده‌کړه د «میاشتې اتل» برخې سره.", "pillar3Btn": "د قرآن مدرسې ته ورشئ", "newsTitle": "وروستي خبرونه او فعالیتونه", "newsSub": "په هارسټاد کې د مرکز تازه خبرتیاوې، غونډې او فعالیتونه.", "btnAllNews": "ټول خبرونه او آرشیف وګورئ", "catAll": "ټول", "catQuran": "د قرآن مدرسه", "readMore": "نور ولولئ", "printArticle": "مطلب چاپ کړئ", "downloadPdf": "PDF پرانیزئ / ډاونلوډ", "footerOrgName": "د هارسټاد نور کلتوري مرکز", "footerAddress": "Strandgata 19, 9405 Harstad («Apotekergården»)", "footerOrgNr": "د ثبت شمېره: 995 361 485", "footerEmail": "برېښنالیک: post@norkultursenter.no", "footerLegalHead": "قانوني چارې او روڼتیا", "footerPrivacy": "د محرمیت تګلاره (GDPR)", "footerSitemap": "د سایټ نقشه (Sitemap)", "footerBylaws": "رسمي اساسنامه", "footerBoard": "اداري پلاوی او اړیکه", "footerPrayerHead": "د لمانځه وختونه او لاسرسی", "footerJumuahInfo": "د جمعې لمونځ: 12:30 • Strandgata 19، هارسټاد", "footerCopy": "© 2026 د هارسټاد نور کلتوري مرکز. ټول حقونه خوندي دي.", "footerAdminHint": "اداري پنل", "quranModalTitle": "د قرآن کریم مدرسه", "knightTitle": "د میاشتې اتل", "knightSubtitle": "د قرآن مدرسې د ممتازو زده‌کوونکو د هڅې او ادب ستاینه.", "knightArchive": "د تېرو میاشتو د اتلانو آرشیف", "mosqueModalTitle": "زموږ جومات", "qiblaTitle": "په هارسټاد کې د قبلې لوری", "qiblaDesc": "په هارسټاد کې د قبلې لوری له جغرافیایي شمال څخه ۱۴۶ درجې (سویل ختیځ) دی.", "galleryModalTitle": "د عکسونو او ویډیو ګالري", "tabPhotos": "د عکسونو البوم", "tabVideos": "د ویډیو ګالري", "galAll": "ټول", "galEid": "اخترونه", "galRamadan": "رمضان", "galQuran": "د قرآن مدرسه", "galWomen": "د خویندو برخه", "galGeneral": "عمومي", "galSocial": "ټولنیز", "boardModalTitle": "اداري پلاوی", "boardIntro": "د هارسټاد نور کلتوري مرکز د عمومي غونډې لخوا ټاکل شوی اداري پلاوی.", "boardContactLbl": "اړیکه:", "boardBioLbl": "زده‌کړې او تجربه:", "bylawsModalTitle": "د مرکز رسمي اساسنامه", "bylawsCatAll": "ټول فصلونه", "bylawsCatIdentity": "نوم او هویت", "bylawsCatPurpose": "موخې", "bylawsCatMembership": "غړیتوب", "bylawsCatRules": "اصول", "bylawsCatAssembly": "عمومي غونډه", "bylawsCatBoard": "اداري پلاوی", "bylawsCatFinance": "مالي چارې", "bylawsCatAmendments": "تعدیل او انحلال", "memberModalTitle": "غړیتوب (BankID)", "bankIdStepTitle": "د ناروې BankID سره خوندي ننوتل", "bankIdStepDesc": "د نوي غړیتوب ثبتولو یا له غړیتوب څخه د وتلو لپاره لومړی خپل هویت د BankID له لارې تایید کړئ.", "bankIdFnrLabel": "د ناروې ملي شمېره (۱۱ عدده Fødselsnummer)", "bankIdNameLabel": "بشپړ نوم او تخلص", "btnBankIdLogin": "د BankID سره ننوځئ", "btnBankIdLogout": "له BankID ووځئ", "bankIdProtocolNote": "د BankID Norge OIDC معیار سره سم خوندي تصدیق.", "memberActionChoose": "خپله غوښتنه وټاکئ:", "tabRegisterMember": "نوی غړیتوب ثبتول", "tabWithdrawMember": "له غړیتوب څخه وتل", "lblFirstName": "نوم", "lblLastName": "تخلص / کورنی نوم", "lblFnr": "ملي شمېره (Fødselsnummer)", "lblPhone": "ټیلیفون شمېره", "lblEmail": "برېښنالیک", "lblAddress": "استوګنځی پته", "lblFamilySection": "د ۱۸ کلونو کم ماشومان ورزیات کړئ (د کورنۍ غړي)", "lblAge18Rule": "د ناروې قانون له مخې، ۱۸ کلن او تر هغه مشران باید په خپل BankID جلا نوم‌لیکنه وکړي.", "btnAddChild": "+ له ۱۸ کلونو کم ماشوم ورزیات کړئ", "btnSubmitMember": "د غړیتوب غوښتنه ثبت کړئ", "withdrawReasonLbl": "له غړیتوب څخه د وتلو لامل", "btnSubmitWithdraw": "د وتلو غوښتنه ثبت کړئ", "errFnrInvalid": "ملي شمېره سمه نه ده (باید ۱۱ کره عددونه وي).", "errAge18": "دا کس ۱۸ کلن یا مشر دی او باید په خپل BankID جلا نوم‌لیکنه وکړي.", "msgMemberSaved": "د غړیتوب غوښتنه په بریالیتوب سره ثبت شوه!", "msgWithdrawSaved": "د وتلو غوښتنه ثبت شوه.", "donateModalTitle": "د مرکز ملاتړ", "donateNote": "ستاسو هره مرسته په هارسټاد کې د جومات، قرآن مدرسې او ټولنیزو فعالیتونو ملاتړ کوي.", "donateVippsLbl": "د Vipps شمېره", "donateBankLbl": "بانکي حساب شمېره", "btnCopy": "کاپي", "privacyModalTitle": "د محرمیت تګلاره (GDPR)", "sitemapModalTitle": "د سایټ نقشه", "contactModalTitle": "اړیکه، مرسته او وړاندیزونه", "adminLoginTitle": "اداري پنل ته ننوتل", "adminPanelTitle": "د کنټرول پنل", "lblUsername": "کارن نوم", "lblPassword": "پټنوم", "btnLogin": "ننوځئ", "btnLogout": "ووځئ", "btnSave": "ثبت کړئ", "btnEdit": "سمون", "btnDelete": "حذف", "btnPrint": "چاپ", "btnExport": "CSV صادرول", "btnImportExcel": "له Excel واردول", "searchMembersPh": "د نوم، ملي شمېرې، ټیلیفون یا پتې له مخې لټون...", "allMembersBtn": "ټول غړي", "under15ReportBtn": "له ۱۵ کلنۍ مخکې ثبت شوو راپور", "admTabNews": "خبرونه", "admTabTicker": "خبري پټۍ", "admTabDhikr": "اذکار", "admTabQuran": "د قرآن مدرسه", "admTabGallery": "ګالري", "admTabMembers": "غړي", "admTabSms": "ډله‌ییز SMS", "admTabCommunity": "ټولنه او برخې", "admTabSettings": "ثوابت", "wxClear": "لمریز / صاف", "wxPartly": "نیمه ورېځ", "wxCloudy": "ورېځ", "wxFog": "لړه / غبار", "wxRain": "باراني", "wxSleet": "واوره او باران", "wxSnow": "واورین", "wxThunder": "تندر او برېښنا"} };
+    window.NKS_I18N.fa = { ...(window.NKS_I18N.ar || {}), ...{"dir": "rtl", "langName": "دری", "brandName": "مرکز فرهنگی نور", "brandSub": "Strandgata 19 • هارستاد", "navHome": "صفحه اصلی", "navNews": "اخبار و فعالیت‌ها", "navPages": "صفحات و خدمات", "navMember": "عضویت (BankID)", "navContact": "تماس و کمک", "btnDonate": "حمایت از ما", "ddQuranSchool": "مکتب قرآن کریم", "ddMosque": "مسجد ما و قبله", "ddGallery": "گالری عکس و ویدیو", "ddBoard": "هیئت مدیره", "ddAbout": "درباره مرکز", "ddBylaws": "اساسنامه", "fxLabel": "ارز (NOK)", "prayerTitle": "اوقات نماز – هارستاد", "clockTz": "هارستاد", "tempLabel": "درجه حرارت", "sunriseLabel": "طلوع آفتاب", "sunsetLabel": "غروب آفتاب", "weatherLink": "آب‌وهوا (Yr.no)", "fajr": "فجر", "dhuhr": "ظهر", "asr": "عصر", "maghrib": "مغرب", "isha": "عشاء", "jumuah": "نماز جمعه", "nextLabel": "نماز بعدی", "monthlyPlanBtn": "جدول ماهانه (چاپ در یک صفحه)", "sourceTawkit": "منبع: Tawkit.net (هارستاد)", "tawkitLive": "توقیت زنده ↗", "wisdomTitle": "تذکر روز، آیه و اذکار", "wisdomNext": "تذکر بعدی ↻", "qiMember": "عضویت", "qiVipps": "حمایت (Vipps)", "qiBylaws": "اساسنامه", "qiMosque": "مسجد ما", "qiGallery": "گالری", "qiContact": "تماس و کمک", "pillarsTitle": "جامعه ما و برنامه‌های اساسی", "pillarsSub": "معرفی مرکز فرهنگی نور هارستاد، مدیریت شفاف و برنامه‌های تعلیمی و اجتماعی ما.", "pillar1Title": "درباره مرکز و مسجد ما", "pillar1Desc": "مکان امن عبادت، گفتگو و همبستگی اجتماعی در قلب هارستاد (Strandgata 19).", "pillar1Btn": "بیشتر بدانید", "pillar2Title": "هیئت مدیره و شفافیت", "pillar2Desc": "آشنایی با اعضای هیئت مدیره، وظایف، تجربیات و راه‌های ارتباط مستقیم.", "pillar2Btn": "مشاهده هیئت مدیره", "pillar3Title": "مکتب قرآن کریم", "pillar3Desc": "آموزش قرآن، زبان و ارزش‌های نیکو برای کودکان و نوجوانان همراه با بخش «قهرمان ماه».", "pillar3Btn": "ورود به مکتب قرآن", "newsTitle": "آخرین اخبار و فعالیت‌ها", "newsSub": "تازه‌ترین اطلاعیه‌ها، فعالیت‌ها و برنامه‌های مرکز در هارستاد.", "btnAllNews": "مشاهده تمام اخبار و آرشیف", "catAll": "همه", "catQuran": "مکتب قرآن", "readMore": "ادامه مطلب", "printArticle": "چاپ مطلب", "downloadPdf": "مشاهده / دانلود PDF", "footerOrgName": "مرکز فرهنگی نور هارستاد", "footerAddress": "Strandgata 19, 9405 Harstad", "footerOrgNr": "شماره ثبت: 995 361 485", "footerEmail": "ایمیل: post@norkultursenter.no", "footerLegalHead": "امور حقوقی و شفافیت", "footerPrivacy": "سیاست حفظ حریم خصوصی (GDPR)", "footerSitemap": "نقشه سایت (Sitemap)", "footerBylaws": "اساسنامه رسمی", "footerBoard": "هیئت مدیره و تماس", "footerPrayerHead": "اوقات نماز و دسترسی", "footerJumuahInfo": "نماز جمعه: ساعت 12:30 • Strandgata 19، هارستاد", "footerCopy": "© 2026 مرکز فرهنگی نور هارستاد. تمامی حقوق محفوظ است.", "footerAdminHint": "پنل مدیریت", "quranModalTitle": "مکتب قرآن کریم", "knightTitle": "قهرمان ماه", "knightSubtitle": "تقدیر از تلاش، ادب و پیشرفت شاگردان عزیز مکتب قرآن.", "knightArchive": "آرشیف قهرمانان ماه‌های گذشته", "mosqueModalTitle": "مسجد ما", "qiblaTitle": "جهت قبله در هارستاد", "qiblaDesc": "جهت قبله در هارستاد ۱۴۶ درجه (جنوب‌شرق) از شمال جغرافیایی است.", "galleryModalTitle": "گالری عکس و ویدیو", "tabPhotos": "آلبوم عکس", "tabVideos": "گالری ویدیو", "galAll": "همه", "galEid": "عیدها", "galRamadan": "رمضان", "galQuran": "مکتب قرآن", "galWomen": "بخش خواهران", "galGeneral": "عمومی", "galSocial": "اجتماعی", "boardModalTitle": "هیئت مدیره", "boardIntro": "هیئت مدیره منتخب توسط مجمع عمومی مرکز فرهنگی نور هارستاد.", "boardContactLbl": "تماس:", "boardBioLbl": "تجربه و تحصیلات:", "bylawsModalTitle": "اساسنامه رسمی مرکز", "bylawsCatAll": "تمام فصول", "bylawsCatIdentity": "هویت و نام", "bylawsCatPurpose": "اهداف", "bylawsCatMembership": "عضویت", "bylawsCatRules": "مقررات", "bylawsCatAssembly": "مجمع عمومی", "bylawsCatBoard": "هیئت مدیره", "bylawsCatFinance": "امور مالی", "bylawsCatAmendments": "تعدیل و انحلال", "memberModalTitle": "عضویت (BankID)", "bankIdStepTitle": "ورود امن با BankID ناروی", "bankIdStepDesc": "برای ثبت عضویت جدید یا انصراف از عضویت، ابتدا هویت خود را با BankID تأیید نمایید.", "bankIdFnrLabel": "شماره ملی ناروی (۱۱ رقم Fødselsnummer)", "bankIdNameLabel": "نام و تخلص کامل", "btnBankIdLogin": "ورود با BankID", "btnBankIdLogout": "خروج از BankID", "bankIdProtocolNote": "احراز هویت امن مطابق معیار BankID Norge OIDC.", "memberActionChoose": "نوع درخواست خود را انتخاب کنید:", "tabRegisterMember": "ثبت عضویت جدید", "tabWithdrawMember": "درخواست انصراف از عضویت", "lblFirstName": "نام", "lblLastName": "تخلص / نام خانوادگی", "lblFnr": "شماره ملی (Fødselsnummer)", "lblPhone": "شماره تیلفون", "lblEmail": "ایمیل", "lblAddress": "آدرس مسکونی", "lblFamilySection": "افزودن فرزندان زیر ۱۸ سال (اعضای خانواده)", "lblAge18Rule": "مطابق قانون ناروی، افراد ۱۸ سال و بالاتر باید شخصاً با BankID خود ثبت‌نام کنند.", "btnAddChild": "+ افزودن فرزند زیر ۱۸ سال", "btnSubmitMember": "ثبت درخواست عضویت", "withdrawReasonLbl": "علت انصراف از عضویت", "btnSubmitWithdraw": "ثبت درخواست انصراف", "errFnrInvalid": "شماره ملی نامعتبر است (باید ۱۱ رقم معتبر باشد).", "errAge18": "این فرد ۱۸ سال یا بیشتر است و باید جداگانه با BankID خود ثبت‌نام کند.", "msgMemberSaved": "درخواست عضویت با موفقیت ثبت شد!", "msgWithdrawSaved": "درخواست انصراف با موفقیت ثبت شد.", "donateModalTitle": "حمایت از مرکز", "donateNote": "هر کمک شما از فعالیت‌های مسجد، مکتب قرآن و برنامه‌های اجتماعی هارستاد پشتیبانی می‌کند.", "donateVippsLbl": "شماره Vipps", "donateBankLbl": "شماره حساب بانکی", "btnCopy": "کاپی", "privacyModalTitle": "سیاست حفظ حریم خصوصی (GDPR)", "sitemapModalTitle": "نقشه سایت", "contactModalTitle": "تماس، کمک و پیشنهادها", "adminLoginTitle": "ورود به پنل مدیریت", "adminPanelTitle": "پنل مدیریت مرکز", "lblUsername": "نام کاربری", "lblPassword": "رمز عبور", "btnLogin": "ورود", "btnLogout": "خروج", "btnSave": "ذخیره", "btnEdit": "ویرایش", "btnDelete": "حذف", "btnPrint": "چاپ", "btnExport": "خروجی CSV", "btnImportExcel": "ورود از Excel", "searchMembersPh": "جستجو با نام، شماره ملی، تیلفون یا آدرس...", "allMembersBtn": "همه اعضا", "under15ReportBtn": "گزارش ثبت‌شده‌های زیر ۱۵ سال", "admTabNews": "اخبار", "admTabTicker": "نوار اخبار", "admTabDhikr": "اذکار", "admTabQuran": "مکتب قرآن", "admTabGallery": "گالری", "admTabMembers": "اعضا", "admTabSms": "پیامک گروهی", "admTabCommunity": "جامعه و بخش‌ها", "admTabSettings": "ثوابت", "wxClear": "آفتابی / صاف", "wxPartly": "نیمه‌ابری", "wxCloudy": "ابری", "wxFog": "مه‌آلود", "wxRain": "بارانی", "wxSleet": "برف و باران", "wxSnow": "برفی", "wxThunder": "رعدوبرق"} };
+    window.NKS_I18N.ps = { ...(window.NKS_I18N.ar || {}), ...{"dir": "rtl", "langName": "پښتو", "brandName": "د نور کلتوري مرکز", "brandSub": "Strandgata 19 • هارسټاد", "navHome": "اصلي پاڼه", "navNews": "خبرونه او فعالیتونه", "navPages": "پاڼې او خدمات", "navMember": "غړیتوب (BankID)", "navContact": "اړیکه او مرسته", "btnDonate": "زموږ ملاتړ", "ddQuranSchool": "د قرآن کریم مدرسه", "ddMosque": "زموږ جومات او قبله", "ddGallery": "د عکسونو او ویډیو ګالري", "ddBoard": "اداري پلاوی", "ddAbout": "د مرکز په اړه", "ddBylaws": "اساسنامه", "fxLabel": "اسعار (NOK)", "prayerTitle": "د لمانځه وختونه – هارسټاد", "clockTz": "هارسټاد", "tempLabel": "تودوخه", "sunriseLabel": "لمر ختل", "sunsetLabel": "لمر لوېدل", "weatherLink": "هوا (Yr.no)", "fajr": "سحر", "dhuhr": "ماسپښین", "asr": "مازدیګر", "maghrib": "ماښام", "isha": "ماخستن", "jumuah": "د جمعې لمونځ", "nextLabel": "راتلونکی لمونځ", "monthlyPlanBtn": "میاشتنی مهالوېش (په یوه پاڼه کې چاپ)", "sourceTawkit": "سرچینه: Tawkit.net (هارسټاد)", "tawkitLive": "ژوندی توقیت ↗", "wisdomTitle": "ورځنی یادښت، آیت او اذکار", "wisdomNext": "بل یادښت ↻", "qiMember": "غړیتوب", "qiVipps": "ملاتړ (Vipps)", "qiBylaws": "اساسنامه", "qiMosque": "زموږ جومات", "qiGallery": "ګالري", "qiContact": "اړیکه او مرسته", "pillarsTitle": "زموږ ټولنه او بنسټیز فعالیتونه", "pillarsSub": "د هارسټاد د نور کلتوري مرکز، روڼ مدیریت او تعلیمي پروګرامونو پېژندنه.", "pillar1Title": "د مرکز او جومات په اړه", "pillar1Desc": "د هارسټاد په زړه (Strandgata 19) کې د عبادت، خبرو اترو او ټولنیز یووالي خوندي ځای.", "pillar1Btn": "نور ولولئ", "pillar2Title": "اداري پلاوی او روڼتیا", "pillar2Desc": "د اداري پلاوي له غړو، تجربو، دندو او مستقیمو اړیکو سره بلد شئ.", "pillar2Btn": "اداري پلاوی وګورئ", "pillar3Title": "د قرآن کریم مدرسه", "pillar3Desc": "د ماشومانو او ځوانانو لپاره د قرآن او اخلاقو زده‌کړه د «میاشتې اتل» برخې سره.", "pillar3Btn": "د قرآن مدرسې ته ورشئ", "newsTitle": "وروستي خبرونه او فعالیتونه", "newsSub": "په هارسټاد کې د مرکز تازه خبرتیاوې، غونډې او فعالیتونه.", "btnAllNews": "ټول خبرونه او آرشیف وګورئ", "catAll": "ټول", "catQuran": "د قرآن مدرسه", "readMore": "نور ولولئ", "printArticle": "مطلب چاپ کړئ", "downloadPdf": "PDF پرانیزئ / ډاونلوډ", "footerOrgName": "د هارسټاد نور کلتوري مرکز", "footerAddress": "Strandgata 19, 9405 Harstad", "footerOrgNr": "د ثبت شمېره: 995 361 485", "footerEmail": "برېښنالیک: post@norkultursenter.no", "footerLegalHead": "قانوني چارې او روڼتیا", "footerPrivacy": "د محرمیت تګلاره (GDPR)", "footerSitemap": "د سایټ نقشه (Sitemap)", "footerBylaws": "رسمي اساسنامه", "footerBoard": "اداري پلاوی او اړیکه", "footerPrayerHead": "د لمانځه وختونه او لاسرسی", "footerJumuahInfo": "د جمعې لمونځ: 12:30 • Strandgata 19، هارسټاد", "footerCopy": "© 2026 د هارسټاد نور کلتوري مرکز. ټول حقونه خوندي دي.", "footerAdminHint": "اداري پنل", "quranModalTitle": "د قرآن کریم مدرسه", "knightTitle": "د میاشتې اتل", "knightSubtitle": "د قرآن مدرسې د ممتازو زده‌کوونکو د هڅې او ادب ستاینه.", "knightArchive": "د تېرو میاشتو د اتلانو آرشیف", "mosqueModalTitle": "زموږ جومات", "qiblaTitle": "په هارسټاد کې د قبلې لوری", "qiblaDesc": "په هارسټاد کې د قبلې لوری له جغرافیایي شمال څخه ۱۴۶ درجې (سویل ختیځ) دی.", "galleryModalTitle": "د عکسونو او ویډیو ګالري", "tabPhotos": "د عکسونو البوم", "tabVideos": "د ویډیو ګالري", "galAll": "ټول", "galEid": "اخترونه", "galRamadan": "رمضان", "galQuran": "د قرآن مدرسه", "galWomen": "د خویندو برخه", "galGeneral": "عمومي", "galSocial": "ټولنیز", "boardModalTitle": "اداري پلاوی", "boardIntro": "د هارسټاد نور کلتوري مرکز د عمومي غونډې لخوا ټاکل شوی اداري پلاوی.", "boardContactLbl": "اړیکه:", "boardBioLbl": "زده‌کړې او تجربه:", "bylawsModalTitle": "د مرکز رسمي اساسنامه", "bylawsCatAll": "ټول فصلونه", "bylawsCatIdentity": "نوم او هویت", "bylawsCatPurpose": "موخې", "bylawsCatMembership": "غړیتوب", "bylawsCatRules": "اصول", "bylawsCatAssembly": "عمومي غونډه", "bylawsCatBoard": "اداري پلاوی", "bylawsCatFinance": "مالي چارې", "bylawsCatAmendments": "تعدیل او انحلال", "memberModalTitle": "غړیتوب (BankID)", "bankIdStepTitle": "د ناروې BankID سره خوندي ننوتل", "bankIdStepDesc": "د نوي غړیتوب ثبتولو یا له غړیتوب څخه د وتلو لپاره لومړی خپل هویت د BankID له لارې تایید کړئ.", "bankIdFnrLabel": "د ناروې ملي شمېره (۱۱ عدده Fødselsnummer)", "bankIdNameLabel": "بشپړ نوم او تخلص", "btnBankIdLogin": "د BankID سره ننوځئ", "btnBankIdLogout": "له BankID ووځئ", "bankIdProtocolNote": "د BankID Norge OIDC معیار سره سم خوندي تصدیق.", "memberActionChoose": "خپله غوښتنه وټاکئ:", "tabRegisterMember": "نوی غړیتوب ثبتول", "tabWithdrawMember": "له غړیتوب څخه وتل", "lblFirstName": "نوم", "lblLastName": "تخلص / کورنی نوم", "lblFnr": "ملي شمېره (Fødselsnummer)", "lblPhone": "ټیلیفون شمېره", "lblEmail": "برېښنالیک", "lblAddress": "استوګنځی پته", "lblFamilySection": "د ۱۸ کلونو کم ماشومان ورزیات کړئ (د کورنۍ غړي)", "lblAge18Rule": "د ناروې قانون له مخې، ۱۸ کلن او تر هغه مشران باید په خپل BankID جلا نوم‌لیکنه وکړي.", "btnAddChild": "+ له ۱۸ کلونو کم ماشوم ورزیات کړئ", "btnSubmitMember": "د غړیتوب غوښتنه ثبت کړئ", "withdrawReasonLbl": "له غړیتوب څخه د وتلو لامل", "btnSubmitWithdraw": "د وتلو غوښتنه ثبت کړئ", "errFnrInvalid": "ملي شمېره سمه نه ده (باید ۱۱ کره عددونه وي).", "errAge18": "دا کس ۱۸ کلن یا مشر دی او باید په خپل BankID جلا نوم‌لیکنه وکړي.", "msgMemberSaved": "د غړیتوب غوښتنه په بریالیتوب سره ثبت شوه!", "msgWithdrawSaved": "د وتلو غوښتنه ثبت شوه.", "donateModalTitle": "د مرکز ملاتړ", "donateNote": "ستاسو هره مرسته په هارسټاد کې د جومات، قرآن مدرسې او ټولنیزو فعالیتونو ملاتړ کوي.", "donateVippsLbl": "د Vipps شمېره", "donateBankLbl": "بانکي حساب شمېره", "btnCopy": "کاپي", "privacyModalTitle": "د محرمیت تګلاره (GDPR)", "sitemapModalTitle": "د سایټ نقشه", "contactModalTitle": "اړیکه، مرسته او وړاندیزونه", "adminLoginTitle": "اداري پنل ته ننوتل", "adminPanelTitle": "د کنټرول پنل", "lblUsername": "کارن نوم", "lblPassword": "پټنوم", "btnLogin": "ننوځئ", "btnLogout": "ووځئ", "btnSave": "ثبت کړئ", "btnEdit": "سمون", "btnDelete": "حذف", "btnPrint": "چاپ", "btnExport": "CSV صادرول", "btnImportExcel": "له Excel واردول", "searchMembersPh": "د نوم، ملي شمېرې، ټیلیفون یا پتې له مخې لټون...", "allMembersBtn": "ټول غړي", "under15ReportBtn": "له ۱۵ کلنۍ مخکې ثبت شوو راپور", "admTabNews": "خبرونه", "admTabTicker": "خبري پټۍ", "admTabDhikr": "اذکار", "admTabQuran": "د قرآن مدرسه", "admTabGallery": "ګالري", "admTabMembers": "غړي", "admTabSms": "ډله‌ییز SMS", "admTabCommunity": "ټولنه او برخې", "admTabSettings": "ثوابت", "wxClear": "لمریز / صاف", "wxPartly": "نیمه ورېځ", "wxCloudy": "ورېځ", "wxFog": "لړه / غبار", "wxRain": "باراني", "wxSleet": "واوره او باران", "wxSnow": "واورین", "wxThunder": "تندر او برېښنا"} };
     window.NKS_PRIVACY_HTML = window.NKS_PRIVACY_HTML || {};
     window.NKS_PRIVACY_HTML.fa = "<div dir=\"rtl\" style=\"line-height:1.85;font-size:0.93rem;\">\n<p><strong>مرکز فرهنگی نور هارستاد</strong> (شماره ثبت: 995 361 485) به حفظ حریم خصوصی اعضا و بازدیدکنندگان مطابق قانون حمایت از داده‌های شخصی ناروی و مقررات <strong>GDPR</strong> متعهد است.</p>\n<ul style=\"padding-inline-start:20px;\">\n  <li><strong>داده‌های عضویت:</strong> نام، شماره ملی (Fødselsnummer)، آدرس و شماره تماس صرفاً برای ثبت رسمی عضویت جامعه دینی نزد مقامات ناروی (Statsforvalteren) و ارتباط با اعضا استفاده می‌شود و هرگز با اشخاص ثالث غیرمجاز شریک نمی‌گردد.</li>\n  <li><strong>حقوق شما:</strong> هر عضو در هر زمان حق دسترسی، اصلاح یا حذف اطلاعات و انصراف از عضویت را دارد.</li>\n  <li><strong>تماس در امور حریم خصوصی:</strong> <code>post@norkultursenter.no</code></li>\n</ul></div>";
     window.NKS_PRIVACY_HTML.ps = "<div dir=\"rtl\" style=\"line-height:1.85;font-size:0.93rem;\">\n<p><strong>د هارسټاد نور کلتوري مرکز</strong> (د ثبت شمېره: 995 361 485) د ناروې د شخصي معلوماتو د ساتنې قانون او <strong>GDPR</strong> سره سم د غړو او لیدونکو د محرمیت ساتنې ته ژمن دی.</p>\n<ul style=\"padding-inline-start:20px;\">\n  <li><strong>د غړیتوب معلومات:</strong> نوم، ملي شمېره (Fødselsnummer)، پته او ټیلیفون یوازې د مذهبي ټولنې د رسمي ثبت (Statsforvalteren) او له غړو سره د اړیکې لپاره کارول کېږي او هیڅکله له غیرمجاز درېیم لوري سره نه شریکېږي.</li>\n  <li><strong>ستاسو حقوق:</strong> هر غړی په هر وخت کې خپلو معلوماتو ته د لاسرسي، سمون، حذف او له غړیتوب څخه د وتلو حق لري.</li>\n  <li><strong>د محرمیت اړیکه:</strong> <code>post@norkultursenter.no</code></li>\n</ul></div>";
@@ -194,8 +194,9 @@
 
   function sanitizePublicSettings(settingsObj) {
     const clone = JSON.parse(JSON.stringify(settingsObj || {}));
-    // Strictly remove admin credentials, API secrets, and private webhooks before public export
+    // Strictly remove admin credentials, API secrets, private webhooks, and internal admin emails before public export
     delete clone.adminUsers;
+    delete clone.adminActivityLog;
     delete clone.smsApiKey;
     delete clone.smsApiSecret;
     delete clone.smsToken;
@@ -204,7 +205,13 @@
     delete clone.vippsSubscriptionKey;
     delete clone.bankIdClientSecret;
     if (clone.contactEmails && typeof clone.contactEmails === "object") {
-      clone.contactEmails = { ...clone.contactEmails, webhookUrl: "" };
+      const ce = { ...clone.contactEmails, webhookUrl: "" };
+      ["general", "help", "suggestions"].forEach(k => {
+        if (typeof ce[k] === "string" && /^media@norkultursenter\.no$/i.test(ce[k].trim())) {
+          ce[k] = "post@norkultursenter.no";
+        }
+      });
+      clone.contactEmails = ce;
     }
     return clone;
   }
@@ -306,19 +313,35 @@
     };
   }
 
+  function mergeBoolMap(defObj, baseObj, ovObj) {
+    const out = {};
+    const b = baseObj && typeof baseObj === "object" ? baseObj : {};
+    const o = ovObj && typeof ovObj === "object" ? ovObj : {};
+    const keys = new Set([...Object.keys(defObj || {}), ...Object.keys(b), ...Object.keys(o)]);
+    keys.forEach((k) => {
+      if (typeof o[k] === "boolean") out[k] = o[k];
+      else if (typeof b[k] === "boolean") out[k] = b[k];
+      else if (typeof defObj[k] === "boolean") out[k] = defObj[k];
+    });
+    return out;
+  }
+
   function mergeVisibility(baseVis, overrideVis) {
     const def = buildDefaultVisibility();
     const b = baseVis && typeof baseVis === "object" ? baseVis : {};
     const o = overrideVis && typeof overrideVis === "object" ? overrideVis : {};
+    const topBools = {};
+    Object.keys(def).forEach((k) => {
+      if (typeof def[k] === "boolean") {
+        topBools[k] = typeof o[k] === "boolean" ? o[k] : (typeof b[k] === "boolean" ? b[k] : def[k]);
+      }
+    });
     return {
       ...def,
-      ...b,
-      ...o,
-      prayers: { ...def.prayers, ...(b.prayers || {}), ...(o.prayers || {}) },
+      ...topBools,
+      prayers: mergeBoolMap(def.prayers, b.prayers, o.prayers),
       holidays: {
-        ...def.holidays,
-        ...(b.holidays || {}),
-        ...(o.holidays || {}),
+        ...mergeBoolMap(def.holidays, b.holidays, o.holidays),
         hiddenKeys: Array.isArray(o.holidays && o.holidays.hiddenKeys)
           ? [...o.holidays.hiddenKeys]
           : (Array.isArray(b.holidays && b.holidays.hiddenKeys) ? [...b.holidays.hiddenKeys] : [])
@@ -329,9 +352,9 @@
       hiddenFuelStations: Array.isArray(o.hiddenFuelStations)
         ? [...o.hiddenFuelStations]
         : (Array.isArray(b.hiddenFuelStations) ? [...b.hiddenFuelStations] : []),
-      services: { ...def.services, ...(b.services || {}), ...(o.services || {}) },
-      harstadTabs: { ...def.harstadTabs, ...(b.harstadTabs || {}), ...(o.harstadTabs || {}) },
-      mosqueTabs: { ...def.mosqueTabs, ...(b.mosqueTabs || {}), ...(o.mosqueTabs || {}) }
+      services: mergeBoolMap(def.services, b.services, o.services),
+      harstadTabs: mergeBoolMap(def.harstadTabs, b.harstadTabs, o.harstadTabs),
+      mosqueTabs: mergeBoolMap(def.mosqueTabs, b.mosqueTabs, o.mosqueTabs)
     };
   }
 
@@ -841,7 +864,7 @@
 
 
   const ABOUT_CENTER_I18N = {
-    nb: `<p>Nor Kultursenter Harstad (Org.nr. 995 361 485) er et ideelt, religiøst og kulturelt trossamfunn med besøksadresse i historiske «Apotekergården», Strandgata 19, 9405 Harstad.</p>
+    nb: `<p>Nor Kultursenter Harstad (Org.nr. 995 361 485) er et ideelt, religiøst og kulturelt trossamfunn med besøksadresse i Strandgata 19, 9405 Harstad.</p>
 <p>Senteret har egne bønnesaler for kvinner og menn, undervisningsrom for Koranskolen, og sosiale fellesrom for familier, ungdom og dialog med lokalsamfunnet i Harstad. All virksomhet bygger på åpenhet, frivillighet, demokratisk styring og respekt for både islamske verdier og norsk lovgivning.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Vårt samfunnsoppdrag</h4>
 <p><strong>NOR Kultursenter Harstad ønsker å være mer enn et religiøst samlingssted – integrering, inkludering og fellesskap.</strong></p>
@@ -857,7 +880,7 @@
   <li>Bidra til et inkluderende, mangfoldig og bærekraftig lokalsamfunn.</li>
 </ul>
 <p>Gjennom samarbeid med offentlige myndigheter, næringslivet, frivillige organisasjoner og andre lokale aktører ønsker NOR Kultursenter å bidra til en positiv samfunnsutvikling og skape muligheter for alle, uavhengig av bakgrunn, kultur og religion.</p>`,
-    ar: `<p>مركز نور الثقافي في هارستاد (رقم التسجيل: 995 361 485) هو جمعية دينية وثقافية غير ربحية، يقع مقرّها في المبنى التاريخي «Apotekergården» في العنوان: Strandgata 19, 9405 Harstad.</p>
+    ar: `<p>مركز نور الثقافي في هارستاد (رقم التسجيل: 995 361 485) هو جمعية دينية وثقافية غير ربحية، يقع مقرّها في العنوان: Strandgata 19, 9405 Harstad.</p>
 <p>يضمّ المركز قاعات صلاة مستقلة للرجال والنساء، وقاعات دراسية لمدرسة القرآن الكريم، ومساحات اجتماعية مشتركة للأسر والشباب والحوار مع المجتمع المحلي في هارستاد. وتقوم جميع أنشطة المركز على الشفافية والعمل التطوعي والإدارة الديمقراطية، واحترام القيم الإسلامية والقوانين النرويجية معاً.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">رسالتنا المجتمعية</h4>
 <p><strong>يسعى مركز نور الثقافي في هارستاد إلى أن يكون أكثر من مجرد مكانٍ للقاء الديني — بل منصةً للاندماج والشمول والتعايش المجتمعي.</strong></p>
@@ -873,7 +896,7 @@
   <li>المساهمة في بناء مجتمع محلي شامل ومتنوع ومستدام.</li>
 </ul>
 <p>ومن خلال التعاون مع السلطات الرسمية، وقطاع الأعمال، والمنظمات التطوعية، وسائر الجهات المحلية الفاعلة، يطمح مركز نور الثقافي إلى الإسهام في تنمية مجتمعية إيجابية وفتح آفاق وفرص للجميع، بغضّ النظر عن الخلفية أو الثقافة أو الدين.</p>`,
-    en: `<p>Nor Kultursenter Harstad (Org. no. 995 361 485) is a non-profit religious and cultural community located in the historic «Apotekergården» building at Strandgata 19, 9405 Harstad.</p>
+    en: `<p>Nor Kultursenter Harstad (Org. no. 995 361 485) is a non-profit religious and cultural community located at Strandgata 19, 9405 Harstad.</p>
 <p>The center features separate prayer halls for women and men, classrooms for the Quran School, and welcoming social spaces for families, youth, and dialogue with the local community in Harstad. All activities are built on transparency, volunteerism, democratic governance, and respect for both Islamic values and Norwegian law.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Our Community Mission</h4>
 <p><strong>NOR Kultursenter Harstad aims to be more than a religious gathering place – a hub for integration, inclusion, and community.</strong></p>
@@ -889,7 +912,7 @@
   <li>Contribute to an inclusive, diverse, and sustainable local community.</li>
 </ul>
 <p>Through collaboration with public authorities, local businesses, voluntary organizations, and other local partners, NOR Kultursenter seeks to contribute to positive societal development and create opportunities for everyone, regardless of background, culture, or religion.</p>`,
-    fa: `<p>مرکز فرهنگی نور هارستاد (شماره ثبت: 995 361 485) یک جامعه دینی و فرهنگی غیرانتفاعی است که در ساختمان تاریخی «Apotekergården» به آدرس Strandgata 19, 9405 Harstad موقعیت دارد.</p>
+    fa: `<p>مرکز فرهنگی نور هارستاد (شماره ثبت: 995 361 485) یک جامعه دینی و فرهنگی غیرانتفاعی است که به آدرس Strandgata 19, 9405 Harstad موقعیت دارد.</p>
 <p>این مرکز دارای تالارهای نماز جداگانه برای مردان و زنان، صنف‌های درسی برای مکتب قرآن کریم، و فضاهای اجتماعی برای خانواده‌ها، جوانان و گفتگو با جامعه محلی هارستاد است. تمامی فعالیت‌ها بر پایه شفافیت، کار داوطلبانه، مدیریت دموکراتیک و احترام به ارزش‌های اسلامی و قوانین ناروی استوار است.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">رسالت اجتماعی ما</h4>
 <p><strong>مرکز فرهنگی نور هارستاد می‌خواهد فراتر از یک مکان عبادی باشد — پل ادغام، شمولیت و همبستگی اجتماعی.</strong></p>
@@ -900,7 +923,7 @@
   <li>ارتقای سلامت روان، آموزش و رشد فردی.</li>
   <li>ایجاد پل دوستی و احترام متقابل میان فرهنگ‌ها و ادیان مختلف.</li>
 </ul>`,
-    ps: `<p>د هارسټاد نور کلتوري مرکز (د ثبت شمېره: 995 361 485) یوه غیرانتفاعي دیني او کلتوري ټولنه ده چې په تاریخي ودانۍ «Apotekergården»، Strandgata 19, 9405 Harstad کې موقعیت لري.</p>
+    ps: `<p>د هارسټاد نور کلتوري مرکز (د ثبت شمېره: 995 361 485) یوه غیرانتفاعي دیني او کلتوري ټولنه ده چې په Strandgata 19, 9405 Harstad کې موقعیت لري.</p>
 <p>په دې مرکز کې د نارینه وو او ښځینه وو لپاره جلا د لمانځه سالونونه، د قرآن مدرسې درسي خونې او د کورنیو او ځوانانو لپاره ټولنیزې فضاوې شته. ټول فعالیتونه پر روڼتیا، رضاکارانه کار، دموکراتیک مدیریت او اسلامي ارزښتونو او د ناروې قوانینو ته پر درناوي ولاړ دي.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">زموږ ټولنیز ماموریت</h4>
 <p><strong>د هارسټاد نور کلتوري مرکز غواړي یوازې له عبادتځای څخه پورته د ادغام، ګډون او یووالي مرکز وي.</strong></p>
@@ -910,7 +933,7 @@
   <li>د ماشومانو، ځوانانو، ښځو او کورنیو لپاره د خوندي ناستو ځایونو برابرول.</li>
   <li>د زده‌کړې، رواني روغتیا او متقابل درناوي وده.</li>
 </ul>`,
-    ur: `<p>نور کلچرل سینٹر ہارسٹاڈ (Org.nr. 995 361 485) ایک غیر منافع بخش دینی و ثقافتی کمیونٹی مرکز ہے جو تاریخی عمارت «Apotekergården»، Strandgata 19, 9405 Harstad میں واقع ہے۔</p>
+    ur: `<p>نور کلچرل سینٹر ہارسٹاڈ (Org.nr. 995 361 485) ایک غیر منافع بخش دینی و ثقافتی کمیونٹی مرکز ہے جو Strandgata 19, 9405 Harstad میں واقع ہے۔</p>
 <p>اس مرکز میں خواتین اور مردوں کے لیے علیحدہ نماز ہال، قرآن اسکول کے لیے تدریسی کمرے، اور خاندانوں، نوجوانوں اور ہارسٹاڈ کی مقامی کمیونٹی کے ساتھ مکالمے کے لیے سماجی مشترکہ کمرے موجود ہیں۔ تمام سرگرمیاں شفافیت، رضاکارانہ خدمت، جمہوری انتظام اور اسلامی اقدار و نارویجن قوانین کے احترام پر مبنی ہیں۔</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">ہمارا سماجی مشن</h4>
 <p><strong>نور کلچرل سینٹر ہارسٹاڈ محض ایک دینی اجتماع گاہ سے بڑھ کر انضمام، شمولیت اور باہمی ربط کا مرکز بننا چاہتا ہے۔</strong></p>
@@ -926,7 +949,7 @@
   <li>ایک جامع، متنوع اور پائیدار مقامی معاشرے کی تعمیر میں حصہ ڈالنا۔</li>
 </ul>
 <p>سرکاری اداروں، کاروباری طبقے، رضاکارانہ تنظیموں اور دیگر مقامی شراکت داروں کے تعاون سے نور کلچرل سینٹر پس منظر، ثقافت یا مذہب سے بالاتر ہو کر مثبت سماجی ترقی اور سب کے لیے یکساں مواقع پیدا کرنے کا خواہاں ہے۔</p>`,
-    so: `<p>Nor Kultursenter Harstad (Org.nr. 995 361 485) waa urur diimeed iyo dhaqameed aan faa'iido doon ahayn oo xaruntiisu tahay dhismaha taariikhiga ah ee «Apotekergården», Strandgata 19, 9405 Harstad.</p>
+    so: `<p>Nor Kultursenter Harstad (Org.nr. 995 361 485) waa urur diimeed iyo dhaqameed aan faa'iido doon ahayn oo xaruntiisu tahay Strandgata 19, 9405 Harstad.</p>
 <p>Xaruntu waxay leedahay hoolal salaadeed oo u gaar ah dumarka iyo ragga, fasallo waxbarasho oo loogu talagalay Dugsiga Quraanka, iyo goobo bulsho oo ay ku kulmaan qoysaska, dhallinyarada iyo wada-hadalka bulshada deegaanka Harstad. Dhammaan hawlaha waxaa lagu dhisaa daahfurnaan, mutadawacnimo, maamul dimoqraadi ah iyo ixtiraamka qiyamka Islaamka iyo sharciga Norway.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Hadafkeenna Bulsho</h4>
 <p><strong>NOR Kultursenter Harstad waxay doonaysaa inay noqoto wax ka badan goob kulan diimeed – is-dhexgal, ka-qaybgal iyo wada-jir.</strong></p>
@@ -942,7 +965,7 @@
   <li>Ka qayb qaadashada bulsho loo dhan yahay, kala duwan oo waarta.</li>
 </ul>
 <p>Anagoo la kaashanayna hay'adaha dowladda, ganacsiga, ururrada mutadawaciinta iyo jilayaasha kale ee deegaanka, NOR Kultursenter waxay doonaysaa inay gacan ka geysato horumar bulsho oo togan isla markaana u abuurto fursado qof kasta, iyadoon loo eegin asalkiisa, dhaqankiisa ama diintiisa.</p>`,
-    tr: `<p>Nor Kultursenter Harstad (Org.nr. 995 361 485), tarihi «Apotekergården» binasında (Strandgata 19, 9405 Harstad) faaliyet gösteren kâr amacı gütmeyen dinî ve kültürel bir topluluktur.</p>
+    tr: `<p>Nor Kultursenter Harstad (Org.nr. 995 361 485), Strandgata 19, 9405 Harstad adresinde faaliyet gösteren kâr amacı gütmeyen dinî ve kültürel bir topluluktur.</p>
 <p>Merkezde kadınlar ve erkekler için ayrı ibadet salonları, Kur'an Okulu için derslikler ile aileler, gençler ve Harstad yerel toplumuyla diyalog için sosyal ortak alanlar bulunmaktadır. Tüm faaliyetler şeffaflık, gönüllülük, demokratik yönetim ve hem İslami değerlere hem de Norveç yasalarına saygı ilkelerine dayanmaktadır.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Toplumsal Misyonumuz</h4>
 <p><strong>NOR Kultursenter Harstad, yalnızca dinî bir buluşma yeri olmanın ötesinde; uyum, kapsayıcılık ve birliktelik merkezi olmayı hedeflemektedir.</strong></p>
@@ -958,7 +981,7 @@
   <li>Kapsayıcı, çeşitliliğe açık ve sürdürülebilir bir yerel topluma katkıda bulunmak.</li>
 </ul>
 <p>Kamu kurumları, iş dünyası, gönüllü kuruluşlar ve diğer yerel paydaşlarla iş birliği içinde NOR Kultursenter, kökeni, kültürü ve dini ne olursa olsun herkes için olumlu bir toplumsal gelişime katkı sunmayı ve fırsatlar oluşturmayı hedeflemektedir.</p>`,
-    ku: `<p>Nor Kultursenter Harstad (Org.nr. 995 361 485) civakeke olî û çandî ya ne-qezenc e ku navnîşana wê li avahiya dîrokî ya «Apotekergården», Strandgata 19, 9405 Harstad e.</p>
+    ku: `<p>Nor Kultursenter Harstad (Org.nr. 995 361 485) civakeke olî û çandî ya ne-qezenc e ku navnîşana wê li Strandgata 19, 9405 Harstad e.</p>
 <p>Navend xwedî salonên nimêjê yên cuda ji bo jin û mêran, polên xwendinê ji bo Dibistana Quranê, û cihên civakî yên hevpar ji bo malbat, ciwan û diyaloga bi civaka herêmî ya Harstadê re ye. Hemû çalakî li ser zelalî, dilxwazî, rêveberiya demokratîk û rêzgirtina hem li nirxên Îslamî û hem jî li qanûnên Norwêcê hatine avakirin.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Erka Me ya Civakî</h4>
 <p><strong>NOR Kultursenter Harstad dixwaze ji cihê civîna olî wêdetir bibe – navendeke tevlîbûn, hevgirtin û hevbeşiyê.</strong></p>
@@ -982,55 +1005,55 @@
   }
 
   const MOSQUE_PAGE_I18N = {
-    nb: `<p>Vår moské ligger sentralt i Harstad i Strandgata 19 («Apotekergården»). Moskeen er åpen for de fem daglige bønnene, fredagsbønn (Jumuah kl. 12:30), tarawih i Ramadan og høytidsbønner.</p>
+    nb: `<p>Vår moské ligger sentralt i Harstad i Strandgata 19. Moskeen er åpen for de fem daglige bønnene, fredagsbønn (Jumuah kl. 12:30), tarawih i Ramadan og høytidsbønner.</p>
 <ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.85;">
   <li>Separate bønnesaler og vaskerom (wudu) for menn og kvinner.</li>
   <li>Parkering tilgjengelig i umiddelbar nærhet langs Strandgata og sentrum.</li>
   <li>Besøk fra skoleklasser, naboer og foreninger er hjertelig velkommen etter avtale.</li>
 </ul>`,
-    ar: `<p>يقع مسجدنا في قلب مدينة هارستاد في العنوان: Strandgata 19 («أبوتيكرغوردن»). المسجد مفتوح للصلوات الخمس اليومية، وصلاة الجمعة (الساعة 12:30)، وصلاة التراويح في شهر رمضان، وصلوات العيدين.</p>
+    ar: `<p>يقع مسجدنا في قلب مدينة هارستاد في العنوان: Strandgata 19. المسجد مفتوح للصلوات الخمس اليومية، وصلاة الجمعة (الساعة 12:30)، وصلاة التراويح في شهر رمضان، وصلوات العيدين.</p>
 <ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.9;">
   <li>قاعات صلاة ومرافق وضوء مستقلة للرجال والنساء.</li>
   <li>مواقف سيارات متاحة على بُعد خطوات على امتداد شارع Strandgata وفي وسط المدينة.</li>
   <li>نرحّب ترحيباً حاراً بزيارات الصفوف المدرسية والجيران والجمعيات بالتنسيق المسبق.</li>
 </ul>`,
-    en: `<p>Our mosque is centrally located in Harstad at Strandgata 19 («Apotekergården»). The mosque is open for the five daily prayers, Friday prayer (Jumuah at 12:30), Tarawih prayers during Ramadan, and Eid prayers.</p>
+    en: `<p>Our mosque is centrally located in Harstad at Strandgata 19. The mosque is open for the five daily prayers, Friday prayer (Jumuah at 12:30), Tarawih prayers during Ramadan, and Eid prayers.</p>
 <ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.85;">
   <li>Separate prayer halls and ablution (wudu) facilities for men and women.</li>
   <li>Parking available in the immediate vicinity along Strandgata and in the city center.</li>
   <li>Visits from school classes, neighbors, and organizations are warmly welcomed by appointment.</li>
 </ul>`,
-    fa: `<p>مسجد ما در قلب شهر هارستاد در آدرس Strandgata 19 («Apotekergården») واقع است. مسجد برای نمازهای پنج‌گانه روزانه، نماز جمعه (ساعت 12:30)، تراویح در ماه رمضان و نمازهای عیدین باز است.</p>
+    fa: `<p>مسجد ما در قلب شهر هارستاد در آدرس Strandgata 19 واقع است. مسجد برای نمازهای پنج‌گانه روزانه، نماز جمعه (ساعت 12:30)، تراویح در ماه رمضان و نمازهای عیدین باز است.</p>
 <ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.9;">
   <li>تالارهای نماز و وضوخانه‌های جداگانه برای مردان و زنان.</li>
   <li>پارکینگ موتر در نزدیکی مسجد در امتداد سرک Strandgata و مرکز شهر.</li>
   <li>از بازدید صنف‌های مکتب، همسایگان و انجمن‌ها با هماهنگی قبلی صمیمانه استقبال می‌کنیم.</li>
 </ul>`,
-    ps: `<p>زموږ جومات د هارسټاد په مرکز Strandgata 19 («Apotekergården») کې موقعیت لري. جومات د پنځه وخته لمونځونو، د جمعې لمانځه (12:30)، د رمضان تراویح او د اخترونو لمونځونو لپاره پرانیستی دی.</p>
+    ps: `<p>زموږ جومات د هارسټاد په مرکز Strandgata 19 کې موقعیت لري. جومات د پنځه وخته لمونځونو، د جمعې لمانځه (12:30)، د رمضان تراویح او د اخترونو لمونځونو لپاره پرانیستی دی.</p>
 <ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.9;">
   <li>د نارینه وو او ښځینه وو لپاره جلا د لمانځه سالونونه او اودس ځایونه.</li>
   <li>د Strandgata په اوږدو او د ښار په مرکز کې نږدې پارکینګ شتون لري.</li>
   <li>د ښوونځیو، ګاونډیانو او ټولنو لیدنو ته له مخکینۍ همغږۍ وروسته تود هرکلی وایو.</li>
 </ul>`,
-    ur: `<p>ہماری مسجد ہارسٹاڈ کے وسط میں Strandgata 19 («Apotekergården») پر واقع ہے۔ مسجد پنج وقتہ نماز، نمازِ جمعہ (12:30 بجے)، رمضان المبارک میں نمازِ تراویح اور عیدین کی نمازوں کے لیے کھلی رہتی ہے۔</p>
+    ur: `<p>ہماری مسجد ہارسٹاڈ کے وسط میں Strandgata 19 پر واقع ہے۔ مسجد پنج وقتہ نماز، نمازِ جمعہ (12:30 بجے)، رمضان المبارک میں نمازِ تراویح اور عیدین کی نمازوں کے لیے کھلی رہتی ہے۔</p>
 <ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.9;">
   <li>مردوں اور خواتین کے لیے علیحدہ نماز ہال اور وضو خانے موجود ہیں۔</li>
   <li>Strandgata اور شہر کے مرکز کے قریب ہی پارکنگ کی سہولت دستیاب ہے۔</li>
   <li>اسکول کے طلبہ، پڑوسیوں اور تنظیموں کے دوروں کا پیشگی وقت طے کر کے خیرمقدم کیا جاتا ہے۔</li>
 </ul>`,
-    so: `<p>Masjidkeennu wuxuu ku yaallaa bartamaha magaalada Harstad, Strandgata 19 («Apotekergården»). Masjidku wuxuu u furan yahay shanta salaadood ee maalinlaha ah, salaadda Jimcaha (12:30), taraawiixda bisha Ramadaan iyo salaadaha Ciidda.</p>
+    so: `<p>Masjidkeennu wuxuu ku yaallaa bartamaha magaalada Harstad, Strandgata 19. Masjidku wuxuu u furan yahay shanta salaadood ee maalinlaha ah, salaadda Jimcaha (12:30), taraawiixda bisha Ramadaan iyo salaadaha Ciidda.</p>
 <ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.85;">
   <li>Hoolal salaadeed iyo meelo weeso (wudu) oo u kala gaar ah ragga iyo dumarka.</li>
   <li>Baarkin baabuur ayaa laga helaa meel u dhow dhinaca Strandgata iyo bartamaha magaalada.</li>
   <li>Booqashada ardayda dugsiyada, deriska iyo ururrada si diirran ayaa loo soo dhoweynayaa kaddib ballan-qaad.</li>
 </ul>`,
-    tr: `<p>Camimiz Harstad'ın merkezinde, Strandgata 19 («Apotekergården») adresinde yer almaktadır. Camimiz beş vakit namaz, Cuma namazı (12:30), Ramazan ayında teravih ve bayram namazları için açıktır.</p>
+    tr: `<p>Camimiz Harstad'ın merkezinde, Strandgata 19 adresinde yer almaktadır. Camimiz beş vakit namaz, Cuma namazı (12:30), Ramazan ayında teravih ve bayram namazları için açıktır.</p>
 <ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.85;">
   <li>Erkekler ve kadınlar için ayrı ibadet salonları ve abdesthaneler bulunmaktadır.</li>
   <li>Strandgata boyunca ve şehir merkezinde hemen yakın çevrede otopark imkânı mevcuttur.</li>
   <li>Okul sınıflarının, komşuların ve derneklerin randevu ile gerçekleştireceği ziyaretler memnuniyetle karşılanır.</li>
 </ul>`,
-    ku: `<p>Mizgefta me li navenda Harstadê li Strandgata 19 («Apotekergården») cih digire. Mizgeft ji bo pênc nimêjên rojane, nimêja Înê (saet 12:30), terawîhê di meha Remezanê de û nimêjên cejnan vekirî ye.</p>
+    ku: `<p>Mizgefta me li navenda Harstadê li Strandgata 19 cih digire. Mizgeft ji bo pênc nimêjên rojane, nimêja Înê (saet 12:30), terawîhê di meha Remezanê de û nimêjên cejnan vekirî ye.</p>
 <ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.85;">
   <li>Salonên nimêjê û cihên destnimêjê yên cuda ji bo mêr û jinan hene.</li>
   <li>Parka otomobîlan li nêzîkî Strandgata û navenda bajêr berdest e.</li>
@@ -1118,11 +1141,11 @@
       raisedNok: 62500,
       vippsCode: "",
       title: {
-        nb: "Vedlikehold & utvikling av Apotekergården",
-        en: "Center Maintenance & Apotekergården Upgrades",
-        ar: "صيانة وتطوير مقر المركز (أبوتيكرغوردن)",
+        nb: "Vedlikehold & utvikling av senterbygget",
+        en: "Center Maintenance & Building Upgrades",
+        ar: "صيانة وتطوير مقر المركز (Strandgata 19)",
         ur: "مرکز کی مرمت اور ترقیاتی منصوبہ",
-        fa: "نگهداری و بازسازی مقر مرکز (Apotekergården)",
+        fa: "نگهداری و بازسازی مقر مرکز (Strandgata 19)",
         ps: "د مرکز د ودانۍ ترمیم او پراختیا پروژه",
         so: "Dayactirka & horumarinta xarunta",
         tr: "Merkez Bakım ve Geliştirme Projesi",
@@ -1296,14 +1319,14 @@
 
   const DEFAULT_MOSQUE_RENOVATION = {
     visionIntro: {
-      nb: "Målet med helhetsoppgraderingen av Nor Kultursenter Harstad (Strandgata 19 – «Apotekergården») er å forvandle bygget til en moderne, energieffektiv, trygg og fullstendig tilrettelagt moské og kultursenter for alle generasjoner – med respekt for byggets historiske arkitektur i Harstad sentrum.",
-      en: "The goal of the comprehensive renovation of Nor Kultursenter Harstad (Strandgata 19 – «Apotekergården») is to transform the building into a modern, energy-efficient, safe, and fully accessible mosque and community center for all generations, while honoring its historic character in central Harstad.",
-      ar: "تهدف خطة الصيانة والتطوير الشاملة لمقر مركز نور الثقافي ومسجده في هارستاد (Strandgata 19 – مبنى «أبوتيكرغوردن») إلى تحويل المبنى بالكامل إلى مسجد ومركز ثقافي عصري، دافئ، موفّر للطاقة، وآمن ومُهيّأ لجميع الأجيال وذوي الاحتياجات الخاصة، مع الحفاظ على الطابع التاريخي العريق للمبنى في قلب المدينة.",
+      nb: "Målet med helhetsoppgraderingen av Nor Kultursenter Harstad (Strandgata 19) er å forvandle bygget til en moderne, energieffektiv, trygg og fullstendig tilrettelagt moské og kultursenter for alle generasjoner – med respekt for byggets historiske arkitektur i Harstad sentrum.",
+      en: "The goal of the comprehensive renovation of Nor Kultursenter Harstad (Strandgata 19) is to transform the building into a modern, energy-efficient, safe, and fully accessible mosque and community center for all generations, while honoring its historic character in central Harstad.",
+      ar: "تهدف خطة الصيانة والتطوير الشاملة لمقر مركز نور الثقافي ومسجده في هارستاد (Strandgata 19) إلى تحويل المبنى بالكامل إلى مسجد ومركز ثقافي عصري، دافئ، موفّر للطاقة، وآمن ومُهيّأ لجميع الأجيال وذوي الاحتياجات الخاصة، مع الحفاظ على الطابع التاريخي العريق للمبنى في قلب المدينة.",
       ur: "نور کلچرل سینٹر ہارسٹاڈ (Strandgata 19) کی جامع مرمت و تزئین کا مقصد اس عمارت کو تمام نسلوں کے لیے ایک جدید، محفوظ، گرم اور توانائی بچانے والی مسجد اور کمیونٹی سینٹر میں تبدیل کرنا ہے۔",
       fa: "هدف از بازسازی کامل مرکز فرهنگی نور هارستاد (Strandgata 19) تبدیل این ساختمان تاریخی به مسجدی مدرن، گرم، ایمن، کم‌مصرف و مجهز برای همه نسل‌هاست.",
       ps: "د هارسټاد نور کلتوري مرکز (Strandgata 19) د بشپړې بیارغونې موخه دا ده چې دا تاریخي ودانۍ د ټولو نسلونو لپاره پر عصري، ګرم، خوندي او معیاري جومات او مرکز بدله شي.",
       so: "Ujeeddada dayactirka guud ee Nor Kultursenter Harstad (Strandgata 19) waa in dhismaha loo beddelo masjid casri ah, diirran, ammaan ah oo u adeega dhammaan jiilasha bulshada Harstad.",
-      tr: "Nor Kultursenter Harstad'ın (Strandgata 19 – «Apotekergården») kapsamlı bakım ve yenileme projesinin amacı, tarihî dokuyu koruyarak binayı tüm nesiller için modern, enerji verimli, güvenli ve engelsiz bir cami ve kültür merkezine dönüştürmektir.",
+      tr: "Nor Kultursenter Harstad'ın (Strandgata 19) kapsamlı bakım ve yenileme projesinin amacı, tarihî dokuyu koruyarak binayı tüm nesiller için modern, enerji verimli, güvenli ve engelsiz bir cami ve kültür merkezine dönüştürmektir.",
       ku: "Armanca nûjenkirin û parastina giştî ya Nor Kultursenter Harstad (Strandgata 19) ew e ku avahî bibe mizgeft û navendeke çandî ya nûjen, germ, ewle û guncav ji bo hemû nifşan."
     },
     interiorPlanImage: "",
@@ -1320,14 +1343,14 @@
     },
     exteriorPlanImage: "",
     exteriorDesc: {
-      nb: "Den utvendige planen ivaretar Apotekergårdens verneverdige nordnorske uttrykk samtidig som klimaskallet oppgraderes for arktisk klima: rehabilitert fasade og taktekking, etterisolering og energieffektive vinduer, varmepumper, tydelig og verdig NKS-skilting med varm inngangsbelysning, universelt utformet inngangsparti (rampe), samt ryddig parkering og sykkel-/barnevognsone.",
-      en: "The exterior plan preserves Apotekergården's historic Northern Norwegian character while upgrading the building envelope for the Arctic climate: restored facade and roof, thermal insulation and energy-efficient windows, heat pumps, dignified NKS signage with warm entrance lighting, step-free accessible ramp, and organized parking plus stroller/bike bay.",
-      ar: "يحافظ المخطط الخارجي على الطابع المعماري التاريخي الأصيل لمبنى «أبوتيكرغوردن» في هارستاد مع تطويره بالكامل لمواجهة مناخ شمال النرويج: ترميم الواجهة الخارجية والأسقف وتصريف الثلوج والأمطار، العزل الحراري وتحديث النوافذ ومضخات التدفئة الموفّرة للطاقة، تركيب لوحة تعريفية رسمية أنيقة للمركز مع إضاءة دافئة للمداخل، وتوفير منحدر ميسّر لذوي الاحتياجات الخاصة وعربات الأطفال مع تنظيم المواقف ومدخل الدراجات.",
+      nb: "Den utvendige planen ivaretar byggets verneverdige nordnorske uttrykk samtidig som klimaskallet oppgraderes for arktisk klima: rehabilitert fasade og taktekking, etterisolering og energieffektive vinduer, varmepumper, tydelig og verdig NKS-skilting med varm inngangsbelysning, universelt utformet inngangsparti (rampe), samt ryddig parkering og sykkel-/barnevognsone.",
+      en: "The exterior plan preserves the building's historic Northern Norwegian character while upgrading the building envelope for the Arctic climate: restored facade and roof, thermal insulation and energy-efficient windows, heat pumps, dignified NKS signage with warm entrance lighting, step-free accessible ramp, and organized parking plus stroller/bike bay.",
+      ar: "يحافظ المخطط الخارجي على الطابع المعماري التاريخي الأصيل لمبنى المركز في هارستاد مع تطويره بالكامل لمواجهة مناخ شمال النرويج: ترميم الواجهة الخارجية والأسقف وتصريف الثلوج والأمطار، العزل الحراري وتحديث النوافذ ومضخات التدفئة الموفّرة للطاقة، تركيب لوحة تعريفية رسمية أنيقة للمركز مع إضاءة دافئة للمداخل، وتوفير منحدر ميسّر لذوي الاحتياجات الخاصة وعربات الأطفال مع تنظيم المواقف ومدخل الدراجات.",
       ur: "بیرونی منصوبے کے تحت عمارت کی تاریخی شکل برقرار رکھتے ہوئے چھت اور دیواروں کی تھرمل انسولیشن، جدید ہیٹ پمپ، خوبصورت سائن بورڈ، معذور افراد کے لیے ریمپ اور منظم پارکنگ تیار کی جائے گی۔",
       fa: "طرح بیرونی ضمن حفظ نمای تاریخی ساختمان، شامل ترمیم سقف و نما، عایق حرارتی و پمپ‌های گرمایش کم‌مصرف، تابلوی رسمی زیبا، رمپ دسترس‌پذیر برای ویلچر و پارکینگ منظم است.",
       ps: "بهرنی پلان د ودانۍ د تاریخي بڼې په ساتلو سره د بام او بهرنۍ برخې ترمیم، د تودوخې عایق او نوي هیټ پمپونه، ښکلې لوحه، د ویلچر لپاره لاره او منظم پارکینګ رانغاړي.",
       so: "Qorshaha dibadda wuxuu ilaalinayaa bilicda taariikhiga ah ee dhismaha iyadoo la cusboonaysiinayo saqafka, kulayl-xajinta (isolering), calaamadda xarunta, jidka curyaamiinta iyo baarkinka.",
-      tr: "Dış mekân planı, Apotekergården'in tarihî Kuzey Norveç dokusunu korurken binayı Arktik iklime hazırlar: çatı ve cephe restorasyonu, ısı yalıtımı, enerji verimli pencereler ve ısı pompaları, şık NKS tabelası, engelsiz giriş rampası ve düzenli otopark alanı.",
+      tr: "Dış mekân planı, binanın tarihî Kuzey Norveç dokusunu korurken binayı Arktik iklime hazırlar: çatı ve cephe restorasyonu, ısı yalıtımı, enerji verimli pencereler ve ısı pompaları, şık NKS tabelası, engelsiz giriş rampası ve düzenli otopark alanı.",
       ku: "Plana derve rûyê dîrokî yê avahiyê diparêze û li hemberî hewaya sar a Bakurê Norwêcê nûjen dike: ban û rûkarê derve, îzolasyona germahiyê, tabela fermî ya NKS, rêya astengdaran û parka rêkûpêk."
     },
     planIntro: {
@@ -2090,11 +2113,14 @@
         action: String(actionKey || "save"),
         detail: String(detail || "").slice(0, 120)
       });
-      if (STORE.adminActivityLog.length > 25) STORE.adminActivityLog.length = 25;
+      if (STORE.adminActivityLog.length > 50) STORE.adminActivityLog.length = 50;
+      if (isSuperAdmin() && window.NKS_FIREBASE && typeof window.NKS_FIREBASE.syncAuditLogPrivate === "function") {
+        window.NKS_FIREBASE.syncAuditLogPrivate(STORE.adminActivityLog);
+      }
     } catch {}
   }
 
-  function saveStore(skipCloudPush) {
+  function saveStore(skipCloudPush, patchScope) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(STORE));
     } catch (e) {
@@ -2114,9 +2140,8 @@
     if (typeof window.NKS_REFRESH_UI === "function") {
       window.NKS_REFRESH_UI();
     }
-    // Auto-sync public changes to Firebase Firestore whenever admin saves!
     if (!skipCloudPush && isLoggedIn() && window.NKS_FIREBASE && typeof window.NKS_FIREBASE.schedulePush === "function") {
-      window.NKS_FIREBASE.schedulePush();
+      window.NKS_FIREBASE.schedulePush(patchScope || "all");
     }
   }
 
@@ -2133,7 +2158,7 @@
       quranSchool: patch.quranSchool ? { ...(STORE.quranSchool || {}), ...patch.quranSchool } : STORE.quranSchool,
       gallery: mergeGallerySafe(STORE.gallery, patch.gallery, patch.news || STORE.news, patch.visibility ? mergeVisibility(STORE.visibility, patch.visibility) : mergeVisibility(STORE.visibility)),
       greetings: hydrateGreetingsLangs(Array.isArray(patch.greetings) ? patch.greetings : (STORE.greetings || DEFAULT_GREETINGS)),
-      settings: patch.settings ? { ...(STORE.settings || {}), ...patch.settings } : STORE.settings,
+      settings: patch.settings ? { ...(STORE.settings || {}), ...patch.settings, adminUsers: (STORE.settings && Array.isArray(STORE.settings.adminUsers)) ? STORE.settings.adminUsers : [] } : STORE.settings,
       visibility: patch.visibility ? mergeVisibility(STORE.visibility, patch.visibility) : mergeVisibility(STORE.visibility),
       staticPages: patch.staticPages ? { ...(STORE.staticPages || {}), ...patch.staticPages } : STORE.staticPages
     };
@@ -2248,7 +2273,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=10.95" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=10.96" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3150,12 +3175,29 @@
     } else {
       const err = document.getElementById("admin-login-error");
       if (err) err.style.display = "none";
+      const inf = document.getElementById("admin-login-info");
+      if (inf) inf.style.display = "none";
       const u = document.getElementById("admin-user");
       const p = document.getElementById("admin-pass");
       if (u) u.value = "";
       if (p) p.value = "";
       ensureAdminPanelLoaded();
       openModalById("modal-admin-login");
+      const fpBtn = document.getElementById("btn-admin-forgot-pass");
+      if (fpBtn) {
+        const fpLbl = {
+          nb: "🔑 Glemt passord? Send tilbakestilling til e-post",
+          en: "🔑 Forgot password? Send reset link to email",
+          ar: "🔑 نسيت كلمة المرور؟ إرسال رابط الاستعادة للبريد",
+          so: "🔑 Ma ilowday furaha sirta? Dir linkiga dib-u-dejinta",
+          tr: "🔑 Şifremi unuttum — Sıfırlama bağlantısı gönder",
+          ku: "🔑 Şîfre ji bîr kir? Girêdana nûkirinê bişîne",
+          ur: "🔑 پاس ورڈ بھول گئے؟ ای میل پر ری سیٹ لنک بھیجیں",
+          fa: "🔑 رمز عبور را فراموش کرده‌اید؟ ارسال لینک بازیابی",
+          ps: "🔑 پټنوم مو هېر شوی؟ برېښنالیک ته لینک ولېږئ"
+        };
+        fpBtn.textContent = fpLbl[getLang()] || fpLbl.nb;
+      }
       if (u) setTimeout(() => u.focus(), 60);
     }
   }
@@ -3174,8 +3216,8 @@
       document.head.appendChild(s);
     });
     _adminPanelLoadPromise = Promise.all([
-      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=10.95"),
-      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=10.95")
+      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=10.96"),
+      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=10.96")
     ]).then(([okPanel]) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
@@ -3311,46 +3353,89 @@
           return;
         }
 
-        // 0. Server-Verified Firebase Auth (Email/Password + Custom Claims) when an email address is entered
-        if (u.includes("@") && window.firebase && typeof window.firebase.auth === "function") {
-          try {
-            const cred = await window.firebase.auth().signInWithEmailAndPassword(u, p);
-            const tok = cred && cred.user ? await cred.user.getIdTokenResult(true) : null;
-            const claims = (tok && tok.claims) || {};
-            const isFbSuper = claims.superAdmin === true;
-            const isFbAdmin = isFbSuper || claims.admin === true;
-            if (!isFbAdmin) {
-              try { await window.firebase.auth().signOut(); } catch {}
-              recordFailedLoginAttempt();
-              if (err) { err.style.display = "block"; err.textContent = tAdm("wrongCreds"); }
+        const infoBox = document.getElementById("admin-login-info");
+        if (infoBox) infoBox.style.display = "none";
+        const disMap = {
+          nb: "Denne kontoen er midlertidig deaktivert av hovedadministrator.",
+          en: "This account is temporarily disabled by the primary administrator.",
+          ar: "هذا الحساب موقوف مؤقتاً من قِبل المسؤول الرئيسي.",
+          ur: "یہ اکاؤنٹ مرکزی منتظم کی جانب سے عارضی طور پر معطل ہے۔",
+          fa: "این حساب به‌طور موقت توسط مدیر اصلی غیرفعال شده است.",
+          ps: "دا حساب د اصلي مدیر لخوا په لنډمهاله توګه غیرفعال شوی دی.",
+          so: "Akoonkan waxaa si ku-meel-gaar ah u joojiyay maamulaha guud.",
+          tr: "Bu hesap ana yönetici tarafından geçici olarak devre dışı bırakıldı.",
+          ku: "Ev hesab bi demkî ji aliyê rêveberê sereke ve hatiye sekinandin."
+        };
+        const SUPER_EMAIL = (window.NKS_FIREBASE && window.NKS_FIREBASE.SUPER_ADMIN_EMAIL) || "abedsh1977@gmail.com";
+
+        // 0. Unified Server-Verified Firebase Auth (admin / registered email / sub-admin email or username)
+        if (window.firebase && typeof window.firebase.auth === "function") {
+          const authEmail = (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.resolveAuthEmail === "function")
+            ? window.NKS_FIREBASE.resolveAuthEmail(u)
+            : (lowerU === "admin" ? SUPER_EMAIL : (u.includes("@") ? lowerU : `${lowerU.replace(/[^a-z0-9._-]/g, "")}@admins.norkultursenter.no`));
+          if (authEmail) {
+            try {
+              const cred = await window.firebase.auth().signInWithEmailAndPassword(authEmail, p);
+              const fbUser = cred && cred.user;
+              const tok = fbUser ? await fbUser.getIdTokenResult(true) : null;
+              const claims = (tok && tok.claims) || {};
+              const signedEmail = String((fbUser && fbUser.email) || authEmail).toLowerCase();
+              const isFbSuper = claims.superAdmin === true || signedEmail === SUPER_EMAIL;
+
+              let profile = null;
+              if (!isFbSuper && fbUser && window.NKS_FIREBASE && typeof window.NKS_FIREBASE.fetchMyAdminProfile === "function") {
+                profile = await window.NKS_FIREBASE.fetchMyAdminProfile(fbUser.uid);
+              }
+              if (profile && profile.active === false) {
+                try { await window.firebase.auth().signOut(); } catch {}
+                if (err) { err.style.display = "block"; err.textContent = disMap[getLang()] || disMap.nb; }
+                return;
+              }
+              const isFbAdmin = isFbSuper || claims.admin === true || (profile && profile.active !== false);
+              if (!isFbAdmin) {
+                try { await window.firebase.auth().signOut(); } catch {}
+                recordFailedLoginAttempt();
+                if (err) { err.style.display = "block"; err.textContent = tAdm("wrongCreds"); }
+                return;
+              }
+              resetFailedLoginAttempts();
+              const perms = isFbSuper
+                ? [...ALL_DELEGATABLE_KEYS, "adm-display", "adm-users"]
+                : (profile && Array.isArray(profile.permissions) && profile.permissions.length
+                    ? profile.permissions.filter(k => k !== "adm-users")
+                    : (Array.isArray(claims.permissions) && claims.permissions.length
+                        ? claims.permissions.filter(k => k !== "adm-users")
+                        : [...ALL_DELEGATABLE_KEYS]));
+              const dispName = isFbSuper
+                ? "admin"
+                : ((profile && (profile.displayName || profile.username)) || (fbUser && fbUser.displayName) || u);
+              sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+              touchAdminSessionActivity();
+              sessionStorage.setItem(ADMIN_USER_SESSION_KEY, JSON.stringify({
+                uid: fbUser ? fbUser.uid : "",
+                username: isFbSuper ? "admin" : ((profile && profile.username) || u),
+                email: signedEmail,
+                displayName: dispName,
+                isSuperAdmin: isFbSuper,
+                firebaseAuth: true,
+                permissions: perms
+              }));
+              clearAdminDomPanels();
+              closeModalById("modal-admin-login");
+              renderAdminPanel();
+              openModalById("modal-admin-panel");
               return;
+            } catch (fbErr) {
+              if (u.includes("@")) {
+                recordFailedLoginAttempt();
+                if (err) { err.style.display = "block"; err.textContent = tAdm("wrongCreds"); }
+                return;
+              }
             }
-            resetFailedLoginAttempts();
-            const perms = isFbSuper
-              ? [...ALL_DELEGATABLE_KEYS, "adm-display", "adm-users"]
-              : (Array.isArray(claims.permissions) && claims.permissions.length ? claims.permissions.filter(k => k !== "adm-users") : [...ALL_DELEGATABLE_KEYS]);
-            sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
-            touchAdminSessionActivity();
-            sessionStorage.setItem(ADMIN_USER_SESSION_KEY, JSON.stringify({
-              username: cred.user.email || u,
-              displayName: cred.user.displayName || cred.user.email || u,
-              isSuperAdmin: isFbSuper,
-              firebaseAuth: true,
-              permissions: perms
-            }));
-            clearAdminDomPanels();
-            closeModalById("modal-admin-login");
-            renderAdminPanel();
-            openModalById("modal-admin-panel");
-            return;
-          } catch (fbErr) {
-            recordFailedLoginAttempt();
-            if (err) { err.style.display = "block"; err.textContent = tAdm("wrongCreds"); }
-            return;
           }
         }
 
-        // 1. Primary Super-Admin "admin" — always has full permissions
+        // 1. Legacy Fallback: Local Super-Admin "admin"
         const pHash = hashUserPassword(p);
         if (lowerU === "admin" && (pHash === "f39b0f586a4c137bbed97003a64089735c6ecd0c71a14e907a55bd07094227d1" || pHash === "82448ec041c93d165cd4f01933d3ff9af96863bcf9370537f2d80df55c0e7cfc")) {
           resetFailedLoginAttempts();
@@ -3360,6 +3445,7 @@
             username: "admin",
             displayName: "admin",
             isSuperAdmin: true,
+            firebaseAuth: false,
             permissions: [...ALL_DELEGATABLE_KEYS, "adm-display", "adm-users"]
           }));
           clearAdminDomPanels();
@@ -3369,22 +3455,11 @@
           return;
         }
 
-        // 2. Delegated Sub-Users managed by "admin"
+        // 2. Legacy Fallback: Local Delegated Sub-Users
         const foundUser = getAdminUsers().find(usr => usr && String(usr.username || "").toLowerCase() === lowerU);
         if (foundUser && foundUser.passwordHash && foundUser.passwordHash === hashUserPassword(p)) {
           if (foundUser.active === false) {
             if (err) {
-              const disMap = {
-                nb: "Denne kontoen er midlertidig deaktivert av hovedadministrator.",
-                en: "This account is temporarily disabled by the primary administrator.",
-                ar: "هذا الحساب موقوف مؤقتاً من قِبل المسؤول الرئيسي.",
-                ur: "یہ اکاؤنٹ مرکزی منتظم کی جانب سے عارضی طور پر معطل ہے۔",
-                fa: "این حساب به‌طور موقت توسط مدیر اصلی غیرفعال شده است.",
-                ps: "دا حساب د اصلي مدیر لخوا په لنډمهاله توګه غیرفعال شوی دی.",
-                so: "Akoonkan waxaa si ku-meel-gaar ah u joojiyay maamulaha guud.",
-                tr: "Bu hesap ana yönetici tarafından geçici olarak devre dışı bırakıldı.",
-                ku: "Ev hesab bi demkî ji aliyê rêveberê sereke ve hatiye sekinandin."
-              };
               err.style.display = "block";
               err.textContent = disMap[getLang()] || disMap.nb;
             }
@@ -3398,6 +3473,7 @@
             username: foundUser.username,
             displayName: foundUser.displayName || foundUser.username,
             isSuperAdmin: false,
+            firebaseAuth: false,
             permissions: userPerms
           }));
           clearAdminDomPanels();
@@ -3494,11 +3570,52 @@
       });
     }
 
+    const forgotBtn = document.getElementById("btn-admin-forgot-pass");
+    if (forgotBtn) {
+      forgotBtn.addEventListener("click", async () => {
+        const uEl = document.getElementById("admin-user");
+        const errEl = document.getElementById("admin-login-error");
+        const infoEl = document.getElementById("admin-login-info");
+        if (errEl) errEl.style.display = "none";
+        if (infoEl) infoEl.style.display = "none";
+        const raw = (uEl && uEl.value || "").trim();
+        const l = getLang();
+        const FP_MSG = {
+          nb: { enter: "Skriv inn e-postadressen din (eller «admin») i feltet over først.", sent: (e) => `✅ Tilbakestillingslenke for passord er sendt til ${e}. Sjekk innboksen eller søppelpost.`, fail: "⚠️ Kunne ikke sende tilbakestillingslenke. Kontroller e-postadressen." },
+          en: { enter: "Please enter your email address (or «admin») in the field above first.", sent: (e) => `✅ Password reset link sent to ${e}. Check your inbox or spam folder.`, fail: "⚠️ Could not send password reset email. Please check the email address." },
+          ar: { enter: "أدخل بريدك الإلكتروني المسجّل (أو «admin») في الحقل أعلاه أولاً.", sent: (e) => `✅ تم إرسال رابط استعادة كلمة المرور إلى ${e}. تحقّق من البريد الوارد أو الرسائل غير المرغوب فيها.`, fail: "⚠️ تعذّر إرسال رابط الاستعادة. تأكّد من صحة البريد الإلكتروني." },
+          so: { enter: "Fadlan geli iimaylkaaga (ama «admin») sanduuqa kore marka hore.", sent: (e) => `✅ Xiriirka dib-u-dejinta furaha sirta waxaa loo diray ${e}.`, fail: "⚠️ Lama diri karin iimaylka dib-u-dejinta. Hubi iimaylka." },
+          tr: { enter: "Lütfen önce yukarıdaki alana e-posta adresinizi (veya «admin») yazın.", sent: (e) => `✅ Şifre sıfırlama bağlantısı ${e} adresine gönderildi.`, fail: "⚠️ Şifre sıfırlama e-postası gönderilemedi. E-posta adresini kontrol edin." },
+          ku: { enter: "Ji kerema xwe pêşî e-nameya xwe (an «admin») di qada jorîn de binivîse.", sent: (e) => `✅ Girêdana nûkirina şîfreyê ji ${e} re hat şandin.`, fail: "⚠️ E-nameya nûkirina şîfreyê nehat şandin." },
+          ur: { enter: "براہِ کرم پہلے اوپر والے خانے میں اپنا ای میل (یا «admin») درج کریں۔", sent: (e) => `✅ پاس ورڈ ری سیٹ لنک ${e} پر بھیج دیا گیا ہے۔`, fail: "⚠️ پاس ورڈ ری سیٹ لنک نہیں بھیجا جا سکا۔ ای میل چیک کریں۔" },
+          fa: { enter: "لطفاً ابتدا ایمیل ثبت‌شده خود (یا «admin») را در کادر بالا وارد کنید.", sent: (e) => `✅ لینک بازیابی رمز عبور به ${e} ارسال شد. صندوق ورودی را بررسی کنید.`, fail: "⚠️ ارسال لینک بازیابی ممکن نشد. آدرس ایمیل را بررسی کنید." },
+          ps: { enter: "مهرباني وکړئ لومړی پورته خپل برېښنالیک (یا «admin») ولیکئ.", sent: (e) => `✅ د پټنوم بېرته راګرځولو لینک ${e} ته ولېږل شو.`, fail: "⚠️ د پټنوم لینک ونه لېږل شو. برېښنالیک وګورئ." }
+        };
+        const M = FP_MSG[l] || FP_MSG.nb;
+        if (!raw) {
+          if (errEl) { errEl.style.display = "block"; errEl.textContent = M.enter; }
+          return;
+        }
+        forgotBtn.disabled = true;
+        try {
+          const res = window.NKS_FIREBASE && typeof window.NKS_FIREBASE.sendPasswordReset === "function"
+            ? await window.NKS_FIREBASE.sendPasswordReset(raw)
+            : { ok: false, reason: "offline" };
+          if (res.ok) {
+            if (infoEl) { infoEl.style.display = "block"; infoEl.textContent = M.sent(res.email); }
+          } else {
+            if (errEl) { errEl.style.display = "block"; errEl.textContent = res.reason === "invalid_email" ? M.enter : M.fail; }
+          }
+        } finally {
+          forgotBtn.disabled = false;
+        }
+      });
+    }
+
     const logoutBtn = document.getElementById("btn-admin-logout");
     if (logoutBtn) {
       logoutBtn.addEventListener("click", () => {
-        sessionStorage.removeItem(ADMIN_SESSION_KEY);
-        sessionStorage.removeItem(ADMIN_USER_SESSION_KEY);
+        clearAdminSessionStorage();
         if (window.__NKS_ADM_UI && window.__NKS_ADM_UI.resetAdminUserEdit) window.__NKS_ADM_UI.resetAdminUserEdit();
         clearAdminDomPanels();
         closeModalById("modal-admin-panel");

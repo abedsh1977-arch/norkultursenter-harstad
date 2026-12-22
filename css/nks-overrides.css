@@ -4359,3 +4359,89 @@ textarea:focus-visible {
     display: none !important;
   }
 }
+
+
+/* --- nks-v10.96-phase1-persistence-and-cache-controls --- */
+.admin-cloud-warn-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.admin-cloud-warn-banner.is-warn {
+  background: #fffbeb;
+  border: 1.5px solid #f59e0b;
+  color: #78350f;
+}
+.admin-cloud-warn-banner.is-error {
+  background: #fef2f2;
+  border: 1.5px solid #ef4444;
+  color: #991b1b;
+}
+.adm-display-confirm-bar {
+  position: sticky;
+  top: -1px;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd7e6;
+  background: #f0fdf4;
+  color: #065f46;
+  box-shadow: 0 4px 12px rgba(11, 34, 57, 0.08);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.adm-display-confirm-bar.is-dirty {
+  background: #fffbeb;
+  border-color: #d97706;
+  color: #92400e;
+  box-shadow: 0 6px 16px rgba(217, 119, 6, 0.18);
+}
+.adm-display-confirm-info {
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.btn-forgot-pass {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 7px 10px;
+  border: 1px dashed #cbd7e6;
+  border-radius: 9px;
+  background: #f8fbff;
+  color: #1d4e89;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn-forgot-pass:hover {
+  background: #eff6ff;
+  border-color: #1d4e89;
+}
+.footer-bottom-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.btn-cache-refresh {
+  opacity: 0.85;
+  font-size: 0.8rem !important;
+  cursor: pointer;
+}
+.btn-cache-refresh:hover {
+  opacity: 1;
+}

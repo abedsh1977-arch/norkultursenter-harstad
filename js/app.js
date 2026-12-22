@@ -27,7 +27,7 @@
   }
 
   function nksIcoImg(iconKey, cls) {
-    return `<img src="images/icon-${iconKey}.png?v=10.95" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
+    return `<img src="images/icon-${iconKey}.png?v=10.96" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
   }
 
   function getSiteCms() {
@@ -248,6 +248,19 @@
     const closeMap = { nb: "Lukk", en: "Close", ar: "إغلاق", so: "Xir", tr: "Kapat", ku: "Bigire", ur: "بند کریں", fa: "بستن", ps: "تړل" };
     const skipEl = document.querySelector(".skip-to-content");
     if (skipEl) skipEl.textContent = skipMap[lang] || skipMap.nb;
+    const cacheRefreshMap = {
+      nb: "↻ Oppdater versjon (tøm hurtiglager)",
+      en: "↻ Refresh Version (Clear Cache)",
+      ar: "↻ تحديث النسخة وتنظيف الكاش",
+      so: "↻ Cusboonaysii nooca (nadiifi kaydka)",
+      tr: "↻ Sürümü Yenile (Önbelleği Temizle)",
+      ku: "↻ Guhertoyê Nû bike (Kaşê Paqij bike)",
+      ur: "↻ ورژن اپ ڈیٹ کریں (کیش صاف کریں)",
+      fa: "↻ به‌روزرسانی نسخه (پاک‌سازی کش)",
+      ps: "↻ نسخه تازه کړئ (کیش پاکول)"
+    };
+    const cacheBtn = document.getElementById("btn-force-cache-refresh");
+    if (cacheBtn) cacheBtn.textContent = cacheRefreshMap[lang] || cacheRefreshMap.nb;
     const closeLbl = closeMap[lang] || closeMap.nb;
     document.querySelectorAll(".modal-close").forEach(b => b.setAttribute("aria-label", closeLbl));
     const archSearch = document.getElementById("archive-search-input");
@@ -652,13 +665,13 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=10.95" class="wa-ico-img" alt="" />';
+    return '<img src="images/icon-whatsapp.png?v=10.96" class="wa-ico-img" alt="" />';
   }
   function printIconImgHtml() {
-    return '<img src="images/icon-print.png?v=10.95" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-print.png?v=10.96" class="act-ico-img" alt="" />';
   }
   function calIconImgHtml() {
-    return '<img src="images/icon-calendar.png?v=10.95" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-calendar.png?v=10.96" class="act-ico-img" alt="" />';
   }
 
   function updateWaIcsLabels() {
@@ -1206,7 +1219,7 @@
               <p style="margin:8px 0 0;font-size:0.85rem;color:var(--ink-muted);line-height:1.6;">${U.escapeHtml(desc)}</p>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px dashed var(--border);">
-              <span class="deal-meta-dates date-with-ico"><img src="images/icon-calendar.png?v=10.95" class="date-ico-inline" alt="" /><span>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span></span>
+              <span class="deal-meta-dates date-with-ico"><img src="images/icon-calendar.png?v=10.96" class="date-ico-inline" alt="" /><span>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span></span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.openWeeklyBtn)}</a>
                 <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
@@ -1565,7 +1578,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=10.95")) || (await loadImg("images/logo-main.png?v=10.95"));
+    const logoIm = (await loadImg("images/logo-main.png?v=10.96")) || (await loadImg("images/logo-main.png?v=10.96"));
     if (logoIm) {
       const logoSize = 124;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -1981,7 +1994,7 @@
       const pTitle = kSet[0] ? pickPillarLangOrDefault(pl.title, kSet[0]) : U.pickLang(pl.title, currentLang);
       const pDesc = kSet[1] ? pickPillarLangOrDefault(pl.desc, kSet[1]) : U.pickLang(pl.desc, currentLang);
       const pBtn = kSet[2] ? pickPillarLangOrDefault(pl.btnLabel, kSet[2]) : U.pickLang(pl.btnLabel, currentLang);
-      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.95" : pl.icon) || "images/icon-about.png?v=10.95";
+      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=10.96" : pl.icon) || "images/icon-about.png?v=10.96";
       return `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
         <div class="pillar-main-row">
@@ -1990,7 +2003,7 @@
             <p dir="auto">${U.escapeHtml(pDesc)}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${safeImg(iconRaw, "images/icon-about.png?v=10.95")}" alt="" loading="lazy" />
+            <img src="${safeImg(iconRaw, "images/icon-about.png?v=10.96")}" alt="" loading="lazy" />
           </div>
         </div>
         <div class="pillar-footer-row">
@@ -2251,7 +2264,7 @@
           <h3 class="occasion-title">${U.escapeHtml(titleStr)}</h3>
           <p class="occasion-msg">${U.escapeHtml(msgStr)}</p>
           <div class="occasion-foot">
-            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=10.95" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date || "")}</span></span>
+            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=10.96" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date || "")}</span></span>
             <button type="button" class="btn-wa-share occasion-wa-btn" data-wa-greeting="${U.escapeHtml(item.id)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
           </div>
         </div>
@@ -3561,7 +3574,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <img src="images/logo-main.png?v=10.95" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
+            <img src="images/logo-main.png?v=10.96" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
             <div>
               <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle)} (${spanLabel})</h2>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -3596,7 +3609,7 @@
   // =========================================================================
   // 4C. AUTOMATIC PRAYER-TIME ADHAN ENGINE (audio/athan.mp3 + 9 Languages)
   // =========================================================================
-  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=10.95";
+  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=10.96";
   const ADHAN_SILENT_WAV = "data:audio/wav;base64,UklGRmQBAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
   const ADHAN_PREF_KEY = "nks_adhan_enabled_v1";
   const ADHAN_LAST_KEY = "nks_adhan_last_played_v1";
@@ -3831,7 +3844,7 @@
       const pName = U.tMain(prayerKey);
       const n = new Notification(ui.notifTitle.replace("{p}", pName), {
         body: ui.notifBody.replace("{p}", pName).replace("{t}", timeStr || ""),
-        icon: "images/logo-main.png?v=10.95",
+        icon: "images/logo-main.png?v=10.96",
         tag: `nks-adhan-${prayerKey}`
       });
       n.onclick = () => { try { window.focus(); } catch {} };
@@ -4552,7 +4565,7 @@
         </div>
         <div class="news-body">
           <div class="news-meta">
-            <span class="date-with-ico"><img src="images/icon-calendar.png?v=10.95" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+            <span class="date-with-ico"><img src="images/icon-calendar.png?v=10.96" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
             ${pdfBadge}
           </div>
           <h3 class="news-card-title">${U.escapeHtml(titleStr)}</h3>
@@ -4678,7 +4691,7 @@
       bodyEl.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:0.85rem;color:var(--ink-muted);">
           <span class="board-role-badge">${U.escapeHtml(getCategoryLabel(item.category))}</span>
-          <span class="date-with-ico"><img src="images/icon-calendar.png?v=10.95" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+          <span class="date-with-ico"><img src="images/icon-calendar.png?v=10.96" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
         </div>
         <div class="article-inline-img-wrap" style="margin-top:0;">
           <img src="${safeImg(item.image, "images/mosque-exterior.jpg")}" class="inline-photo" alt="" />
@@ -4701,7 +4714,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:14px;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img src="images/logo-main.png?v=10.95" style="width:54px;height:54px;border-radius:8px;" />
+            <img src="images/logo-main.png?v=10.96" style="width:54px;height:54px;border-radius:8px;" />
             <div>
               <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(U.tMain("footerOrgName"))}</div>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -4780,7 +4793,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=10.95" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.96" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -5455,7 +5468,7 @@
       interiorTitle: "📐 Innvendig plantegning & romfordeling (etter oppgradering)",
       exteriorTitle: "🏛️ Utvendig plan, fasade & tilgjengelighet",
       schematicInteriorNote: "Illustrativ planoversikt – styret kan laste opp endelige arkitekttegninger/3D-bilder direkte fra kontrollpanelet.",
-      schematicExteriorNote: "Illustrativ fasadeskisse av «Apotekergården» – kan erstattes med arkitekttegning eller 3D-modell fra kontrollpanelet.",
+      schematicExteriorNote: "Illustrativ fasadeskisse av senterbygget i Strandgata 19 – kan erstattes med arkitekttegning eller 3D-modell fra kontrollpanelet.",
       zoomHint: "🔍 Klikk på tegningen for å åpne i full størrelse",
       svgMenHall: "Hovedbønnesal (Menn)",
       svgQibla: "Qibla 146° SØ",
@@ -5464,7 +5477,7 @@
       svgSchool: "Koranskolen (Klasserom)",
       svgFamily: "Familierom & Kjøkken",
       svgOffice: "Bibliotek & Kontor",
-      svgFacadeTitle: "Apotekergården – Strandgata 19",
+      svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
       svgRoof: "Tak, snøsikring & isolasjon",
       svgSign: "NOR KULTURSENTER HARSTAD",
       svgRamp: "Rampe / HC-inngang",
@@ -5479,7 +5492,7 @@
         { icon: "📚", t: "Bibliotek & administrasjon", d: "Stille lesehjørne med flerspråklig litteratur samt ryddig kontor for styret og rådgivning." }
       ],
       exteriorZones: [
-        { icon: "🏛️", t: "Bevaringsverdig fasade & tak", d: "Skånsom rehabilitering av Apotekergårdens historiske fasade, taktekking og sikker snø-/vanndrenering." },
+        { icon: "🏛️", t: "Bevaringsverdig fasade & tak", d: "Skånsom rehabilitering av byggets historiske fasade, taktekking og sikker snø-/vanndrenering." },
         { icon: "❄️", t: "Arktisk isolasjon & oppvarming", d: "Etterisolering, nye energieffektive vinduer og varmepumper som gir lun varme og lavere strømregning." },
         { icon: "♿", t: "Universell utforming (Rampe)", d: "Trinnfri adkomst for rullestol, eldre og barnevogner med varm, innbydende utebelysning." },
         { icon: "🪧", t: "Verdig skilting & uteområde", d: "Tydelig NKS-skilt mot Strandgata, ryddig inngangsparti samt sone for sykler og parkering." }
@@ -5507,7 +5520,7 @@
       interiorTitle: "📐 Interior Floorplan & Space Allocation (Post-Renovation)",
       exteriorTitle: "🏛️ Exterior Plan, Facade & Accessibility",
       schematicInteriorNote: "Illustrative schematic layout — the board can upload final architectural blueprints or 3D renders directly from the Admin Panel.",
-      schematicExteriorNote: "Illustrative exterior schematic of «Apotekergården» — replaceable with official architectural drawings from the Admin Panel.",
+      schematicExteriorNote: "Illustrative exterior schematic of the center building at Strandgata 19 — replaceable with official architectural drawings from the Admin Panel.",
       zoomHint: "🔍 Click blueprint image to view full size",
       svgMenHall: "Men's Main Prayer Hall",
       svgQibla: "Qibla 146° SE",
@@ -5516,7 +5529,7 @@
       svgSchool: "Quran School Classrooms",
       svgFamily: "Family Hall & Kitchen",
       svgOffice: "Library & Office",
-      svgFacadeTitle: "Apotekergården – Strandgata 19",
+      svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
       svgRoof: "Roof, Snow Drainage & Insulation",
       svgSign: "NOR KULTURSENTER HARSTAD",
       svgRamp: "Step-Free Ramp Entry",
@@ -5531,7 +5544,7 @@
         { icon: "📚", t: "Library & Center Office", d: "Quiet multilingual reading nook and organized administrative office for board services and counseling." }
       ],
       exteriorZones: [
-        { icon: "🏛️", t: "Historic Facade & Roof", d: "Careful restoration of Apotekergården's facade, roof weatherproofing, and Arctic snow/rain drainage." },
+        { icon: "🏛️", t: "Historic Facade & Roof", d: "Careful restoration of the building's historic facade, roof weatherproofing, and Arctic snow/rain drainage." },
         { icon: "❄️", t: "Arctic Insulation & Heating", d: "Upgraded thermal insulation, energy-efficient windows, and modern heat pumps for warm winters and lower energy costs." },
         { icon: "♿", t: "Accessible Entrance (Ramp)", d: "Step-free ramp for wheelchairs, elders, and strollers complemented by warm welcoming entrance lighting." },
         { icon: "🪧", t: "Dignified Signage & Grounds", d: "Clear NKS exterior sign facing Strandgata, tidy courtyard, and organized parking/bike bay." }
@@ -5559,7 +5572,7 @@
       interiorTitle: "📐 المخطط الداخلي وتوزيع القاعات والمرافق",
       exteriorTitle: "🏛️ المخطط الخارجي والواجهة وسهولة الوصول",
       schematicInteriorNote: "مخطط توضيحي افتراضي — يمكن لإدارة المركز رفع المخططات الهندسية أو التصاميم ثلاثية الأبعاد مباشرة من لوحة التحكم.",
-      schematicExteriorNote: "تصوّر تخطيطي خارجي لمبنى «أبوتيكرغوردن» — يمكن استبداله بصورة الواجهة أو المخطط الخارجي من لوحة التحكم.",
+      schematicExteriorNote: "تصوّر تخطيطي خارجي لمبنى المركز في Strandgata 19 — يمكن استبداله بصورة الواجهة أو المخطط الخارجي من لوحة التحكم.",
       zoomHint: "🔍 اضغط على المخطط لفتحه بالحجم الكامل",
       svgMenHall: "قاعة الصلاة الرئيسية (للرجال)",
       svgQibla: "اتجاه القبلة 146° جنوب شرق",
@@ -5568,7 +5581,7 @@
       svgSchool: "فصول مدرسة القرآن الكريم",
       svgFamily: "القاعة الأسرية والمطبخ",
       svgOffice: "المكتبة ومكتب الإدارة",
-      svgFacadeTitle: "مبنى أبوتيكرغوردن – Strandgata 19",
+      svgFacadeTitle: "مقر مركز نور الثقافي – Strandgata 19",
       svgRoof: "صيانة السقف والعزل الحراري",
       svgSign: "مركز نور الثقافي هارستاد",
       svgRamp: "منحدر ميسّر لذوي الهمم",
@@ -5583,7 +5596,7 @@
         { icon: "📚", t: "المكتبة ومكتب الإدارة", d: "ركن قراءة هادئ بكتب متعددة اللغات ومكتب إداري منظّم لخدمة الأعضاء واستقبال الزوار." }
       ],
       exteriorZones: [
-        { icon: "🏛️", t: "ترميم الواجهة التاريخية والسقف", d: "صيانة الواجهة الأصيلة لمبنى «أبوتيكرغوردن» وتجديد السقف ونظام تصريف الأمطار والثلوج." },
+        { icon: "🏛️", t: "ترميم الواجهة التاريخية والسقف", d: "صيانة الواجهة الأصيلة لمبنى المركز وتجديد السقف ونظام تصريف الأمطار والثلوج." },
         { icon: "❄️", t: "العزل الحراري والتدفئة الموفّرة للطاقة", d: "تقوية العزل الحراري واستبدال النوافذ وتركيب مضخات تدفئة حديثة لمواجهة شتاء شمال النرويج بكفاءة." },
         { icon: "♿", t: "مدخل ميسّر ومنحدر للجميع", d: "تسهيل الدخول لكبار السن وذوي الاحتياجات الخاصة وعربات الأطفال مع إضاءة خارجية دافئة وآمنة." },
         { icon: "🪧", t: "لوحة تعريفية رسمية وتنظيم المحيط", d: "لوحة أنيقة باسم المركز على شارع Strandgata مع تنظيم المدخل ومواقف السيارات والدراجات." }
@@ -5620,7 +5633,7 @@
       svgSchool: "قرآن اسکول کلاس رومز",
       svgFamily: "فیملی ہال اور کچن",
       svgOffice: "لائبریری اور دفتر",
-      svgFacadeTitle: "Apotekergården – Strandgata 19",
+      svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
       svgRoof: "چھت اور تھرمل انسولیشن",
       svgSign: "نور کلچرل سینٹر ہارسٹاڈ",
       svgRamp: "ریمپ / آسان داخلہ",
@@ -5663,7 +5676,7 @@
       interiorTitle: "📐 نقشه داخلی و تقسیم تالارها (پس از بازسازی)",
       exteriorTitle: "🏛️ طرح بیرونی، نما و دسترسی آسان",
       schematicInteriorNote: "طرح نمایشی — هیئت مدیره می‌تواند نقشه‌های مهندسی یا تصاویر سه‌بعدی را از پنل مدیریت آپلود کند.",
-      schematicExteriorNote: "نمای نمایشی ساختمان «Apotekergården» — قابل تعویض با طرح رسمی از پنل مدیریت.",
+      schematicExteriorNote: "نمای نمایشی ساختمان مرکز در Strandgata 19 — قابل تعویض با طرح رسمی از پنل مدیریت.",
       zoomHint: "🔍 برای مشاهده اندازه کامل روی نقشه کلیک کنید",
       svgMenHall: "تالار نماز اصلی (مردان)",
       svgQibla: "قبله ۱۴۶° جنوب‌شرق",
@@ -5672,7 +5685,7 @@
       svgSchool: "صنف‌های مکتب قرآن",
       svgFamily: "سالن خانواده و آشپزخانه",
       svgOffice: "کتابخانه و دفتر",
-      svgFacadeTitle: "Apotekergården – Strandgata 19",
+      svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
       svgRoof: "سقف، برف‌گیر و عایق",
       svgSign: "مرکز فرهنگی نور هارستاد",
       svgRamp: "رمپ / ورودی آسان",
@@ -5715,7 +5728,7 @@
       interiorTitle: "📐 داخلي نقشه او د خونو وېش (له بیارغونې وروسته)",
       exteriorTitle: "🏛️ بهرنی پلان، نما او اسانه لاسرسی",
       schematicInteriorNote: "توضیحي خاکه — اداره کولی شي اصلي انجنیري نقشې د کنټرول پنل له لارې پورته کړي.",
-      schematicExteriorNote: "د «Apotekergården» بهرنۍ خاکه — له اداري پنل څخه بدلیدای شي.",
+      schematicExteriorNote: "د مرکز د ودانۍ (Strandgata 19) بهرنۍ خاکه — له اداري پنل څخه بدلیدای شي.",
       zoomHint: "🔍 په بشپړه اندازه د لیدلو لپاره پر نقشه کلیک وکړئ",
       svgMenHall: "د نارینه وو اصلي سالون",
       svgQibla: "قبله ۱۴۶° سویل ختیځ",
@@ -5724,7 +5737,7 @@
       svgSchool: "د قرآن مدرسې خونې",
       svgFamily: "کورنی هال او پخلنځی",
       svgOffice: "کتابتون او دفتر",
-      svgFacadeTitle: "Apotekergården – Strandgata 19",
+      svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
       svgRoof: "بام او د تودوخې عایق",
       svgSign: "د هارسټاد نور کلتوري مرکز",
       svgRamp: "د ویلچر اسانه لاره",
@@ -5767,7 +5780,7 @@
       interiorTitle: "📐 Naqshadda Gudaha & Qaybinta Hoolalka",
       exteriorTitle: "🏛️ Qorshaha Dibadda, Wajiga Dhismaha & Helitaanka",
       schematicInteriorNote: "Sawir tusaale ah – guddiga ayaa ka soo gelin kara naqshadaha rasmiga ah bogga maamulka.",
-      schematicExteriorNote: "Tusaalaha wajiga dibadda ee «Apotekergården» – waxaa lagu beddeli karaa sawirka rasmiga ah.",
+      schematicExteriorNote: "Tusaalaha wajiga dibadda ee dhismaha xarunta (Strandgata 19) – waxaa lagu beddeli karaa sawirka rasmiga ah.",
       zoomHint: "🔍 Guji sawirka si aad u aragto cabbir buuxa",
       svgMenHall: "Hoolka Salaadda (Ragga)",
       svgQibla: "Qibla 146° SE",
@@ -5776,7 +5789,7 @@
       svgSchool: "Fasallada Dugsiga Quraanka",
       svgFamily: "Hoolka Qoyska & Jikada",
       svgOffice: "Maktabadda & Xafiiska",
-      svgFacadeTitle: "Apotekergården – Strandgata 19",
+      svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
       svgRoof: "Saqafka & Kulayl-xajinta",
       svgSign: "NOR KULTURSENTER HARSTAD",
       svgRamp: "Jidka Curyaamiinta",
@@ -5819,7 +5832,7 @@
       interiorTitle: "📐 İç Mekân Planı ve Bölüm Dağılımı",
       exteriorTitle: "🏛️ Dış Mekân Planı, Cephe ve Erişilebilirlik",
       schematicInteriorNote: "Örnek yerleşim şeması — yönetim, kesin mimari çizimleri veya 3B görselleri kontrol panelinden yükleyebilir.",
-      schematicExteriorNote: "«Apotekergården» örnek cephe şeması — kontrol panelinden resmî çizimle değiştirilebilir.",
+      schematicExteriorNote: "Strandgata 19 merkez binası örnek cephe şeması — kontrol panelinden resmî çizimle değiştirilebilir.",
       zoomHint: "🔍 Tam boyutta görmek için çizime tıklayın",
       svgMenHall: "Ana İbadet Salonu (Erkekler)",
       svgQibla: "Kıble 146° GD",
@@ -5828,7 +5841,7 @@
       svgSchool: "Kur'an Okulu Sınıfları",
       svgFamily: "Aile Salonu & Mutfak",
       svgOffice: "Kütüphane & Ofis",
-      svgFacadeTitle: "Apotekergården – Strandgata 19",
+      svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
       svgRoof: "Çatı, Kar Tahliyesi & Yalıtım",
       svgSign: "NOR KULTURSENTER HARSTAD",
       svgRamp: "Engelsiz Giriş Rampası",
@@ -5843,7 +5856,7 @@
         { icon: "📚", t: "Kütüphane & Yönetim Ofisi", d: "Çok dilli kitap köşesi ve üye hizmetleri için düzenli yönetim ofisi." }
       ],
       exteriorZones: [
-        { icon: "🏛️", t: "Tarihî Cephe & Çatı Restorasyonu", d: "Apotekergården'in tarihî dokusuna saygılı cephe yenileme ve kar/yağmur tahliyesi." },
+        { icon: "🏛️", t: "Tarihî Cephe & Çatı Restorasyonu", d: "Binanın tarihî dokusuna saygılı cephe yenileme ve kar/yağmur tahliyesi." },
         { icon: "❄️", t: "Arktik Isı Yalıtımı & Isıtma", d: "Güçlendirilmiş yalıtım, verimli pencereler ve düşük tüketimli modern ısı pompaları." },
         { icon: "♿", t: "Engelsiz Giriş Rampası", d: "Tekerlekli sandalye, yaşlılar ve bebek arabaları için basamaksız sıcak aydınlatmalı giriş." },
         { icon: "🪧", t: "Şık Tabela & Çevre Düzeni", d: "Strandgata cephesinde belirgin NKS tabelası, düzenli giriş ve park/bisiklet alanı." }
@@ -5871,7 +5884,7 @@
       interiorTitle: "📐 Plana Hundirîn & Dabeşkirina Salonan",
       exteriorTitle: "🏛️ Plana Derve, Rûkar û Gihîştin",
       schematicInteriorNote: "Nexşeya mînakî – rêveberî dikare planên mîmarî yên dawî ji panela kontrolê bar bike.",
-      schematicExteriorNote: "Nexşeya mînakî ya derve ya «Apotekergården» – dikare bi wêneya fermî were guhertin.",
+      schematicExteriorNote: "Nexşeya mînakî ya derve ya avahiya navendê (Strandgata 19) – dikare bi wêneya fermî were guhertin.",
       zoomHint: "🔍 Ji bo mezinbûna temam li ser wêneyê bitikîne",
       svgMenHall: "Salona Nimêjê (Mêr)",
       svgQibla: "Qible 146° BR",
@@ -5880,7 +5893,7 @@
       svgSchool: "Polên Dibistana Quranê",
       svgFamily: "Salona Malbatê & Metbex",
       svgOffice: "Pirtûkxane & Ofîs",
-      svgFacadeTitle: "Apotekergården – Strandgata 19",
+      svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
       svgRoof: "Ban & Îzolasyona Germahiyê",
       svgSign: "NOR KULTURSENTER HARSTAD",
       svgRamp: "Rêya Astengdaran",
@@ -5895,7 +5908,7 @@
         { icon: "📚", t: "Pirtûkxane & Ofîsa Rêveberiyê", d: "Goşeya xwendinê ya pirzimanî û ofîsa rêveberiya navendê." }
       ],
       exteriorZones: [
-        { icon: "🏛️", t: "Rûkarê Dîrokî & Ban", d: "Parastina rûkarê dîrokî yê Apotekergården û nûjenkirina ban û avdestan." },
+        { icon: "🏛️", t: "Rûkarê Dîrokî & Ban", d: "Parastina rûkarê dîrokî yê avahiyê û nûjenkirina ban û avdestan." },
         { icon: "❄️", t: "Îzolasyon & Germkirin", d: "Îzolasyona zivistanê, paceyên nû û pompeyên germahiyê yên aborî." },
         { icon: "♿", t: "Deriyê Hêsan (Rampe)", d: "Rêya bê-pêpelûk ji bo astengdar, kal û erebokên zarokan." },
         { icon: "🪧", t: "Tabela Fermî & Park", d: "Tabelaya xuya ya NKS li ser Strandgata û qada parkê ya rêkûpêk." }
@@ -6239,7 +6252,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.95" style="width:54px;height:54px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.96" style="width:54px;height:54px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:14pt;color:#0b2239;">${U.escapeHtml(U.tMain("mosqueModalTitle"))} — ${U.escapeHtml(U.tMain("brandName"))}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -6393,7 +6406,7 @@
     const closeBtn = document.getElementById("gallery-lightbox-close");
 
     const cap = U.pickLang(item.caption, currentLang) || "Nor Kultursenter Harstad";
-    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=10.95") : item.src;
+    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=10.96") : item.src;
 
     if (headTxt) headTxt.textContent = gUi.lightboxTitle;
     if (imgEl) {
@@ -6482,7 +6495,7 @@
       }
       gridEl.innerHTML = items.map((p, idx) => {
         const cap = U.pickLang(p.caption, currentLang) || "Nor Kultursenter Harstad";
-        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=10.95") : p.src;
+        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=10.96") : p.src;
         return `
         <div class="gallery-card">
           <button type="button" class="gallery-media-btn" data-gal-lightbox-idx="${idx}" aria-label="${U.escapeHtml(gUi.viewPhoto + ": " + cap)}">
@@ -7068,7 +7081,7 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;color:#000;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.95" style="width:50px;height:50px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.96" style="width:50px;height:50px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13.5pt;">${U.escapeHtml(ui.printHead)}</h2>
             <div style="font-size:8.5pt;color:#333;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -7144,7 +7157,7 @@
             <div class="aa-card-top">
               <span class="aa-year-pill">${U.escapeHtml(d.year || "—")}</span>
               <span class="aa-cat-badge cat-${U.escapeHtml(d.category || "annual_report")}">${U.escapeHtml(catLbl)}</span>
-              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=10.95" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
+              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=10.96" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
             </div>
             <h4 class="aa-title">${U.escapeHtml(titleTxt)}</h4>
             ${sumTxt ? `<p class="aa-summary">${U.escapeHtml(sumTxt)}</p>` : ""}
@@ -7184,7 +7197,7 @@
       const contentHtml = resolveAboutPageHtml();
       panelHtml = `
         <div style="text-align:center;margin-bottom:14px;">
-          <img src="images/logo-main.png?v=10.95" alt="Logo" width="88" height="88" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
+          <img src="images/logo-main.png?v=10.96" alt="Logo" width="88" height="88" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
         </div>
         <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(contentHtml)}</div>
         ${showArchive ? `
@@ -7399,7 +7412,7 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
-          <img src="images/logo-main.png?v=10.95" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.96" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
           <div>
             <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true))}</div>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -8200,7 +8213,7 @@
     if (_encLoadPromise) return _encLoadPromise;
     _encLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/encyclopedia-data.js?v=10.95";
+      s.src = "js/encyclopedia-data.js?v=10.96";
       s.onload = () => resolve(true);
       s.onerror = () => { _encLoadPromise = null; resolve(false); };
       document.head.appendChild(s);
@@ -8217,7 +8230,7 @@
     if (_igLoadPromise) return _igLoadPromise;
     _igLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/interactive-guides.js?v=10.95";
+      s.src = "js/interactive-guides.js?v=10.96";
       s.onload = () => resolve(!!(window.NKS_INTERACTIVE_GUIDES && window.NKS_INTERACTIVE_GUIDES.renderInto));
       s.onerror = () => { _igLoadPromise = null; resolve(false); };
       document.head.appendChild(s);
@@ -8253,9 +8266,9 @@
           <p>${U.escapeHtml(fb.s)}</p>
         </div>
         <div class="ig-hub-grid">
-          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=10.95" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
-          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=10.95" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
-          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=10.95" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
+          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=10.96" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
+          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=10.96" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
+          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=10.96" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
         </div>
       </div>`;
   }
@@ -8778,7 +8791,7 @@
     body.innerHTML = `
       ${topTabsHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=10.95" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=10.96" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -9140,7 +9153,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.95" style="width:52px;height:52px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=10.96" style="width:52px;height:52px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -9935,7 +9948,7 @@
           </div>
           <div class="hg-actions" style="margin-top:10px;padding-top:10px;border-top:1px dashed #dec07c;">
             <a href="${safeHref(dsbPdf.path)}" download="${U.escapeHtml(dsbPdf.filename)}" class="btn btn-primary btn-sm" aria-label="${U.escapeHtml(eb.cta)}">
-              <img src="images/icon-bylaws.png?v=10.95" class="btn-ico-inline" alt="" />
+              <img src="images/icon-bylaws.png?v=10.96" class="btn-ico-inline" alt="" />
               <span>${U.escapeHtml(eb.cta)}</span>
             </a>
             <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waPrepText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
@@ -10179,7 +10192,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.95" style="width:48px;height:48px;border-radius:8px;" />
+          <img src="images/logo-main.png?v=10.96" style="width:48px;height:48px;border-radius:8px;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah)}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -10498,27 +10511,27 @@
     const visSm = (S.get().visibility) || {};
     const svSm = visSm.services || {};
     const links = [
-      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=10.95", svSm.quranReader !== false],
-      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=10.95", svSm.quranSchool !== false],
-      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=10.95", svSm.mosque !== false],
-      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=10.95", svSm.gallery !== false],
-      ["modal-board", "ddBoard", "images/icon-member.png?v=10.95", svSm.board !== false],
-      ["modal-about", "ddAbout", "images/icon-about.png?v=10.95", svSm.about !== false],
-      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=10.95", visSm.annualArchive !== false],
-      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=10.95", svSm.bylaws !== false],
-      ["modal-membership", "navMember", "images/icon-member.png?v=10.95", svSm.membership !== false],
-      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=10.95", svSm.donate !== false],
-      ["modal-news-archive", "navNews", "images/icon-about.png?v=10.95", visSm.news !== false],
-      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=10.95", visSm.prayerMonthlyBtn !== false],
-      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=10.95", visSm.prayerHolidayBar !== false],
-      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=10.95", svSm.encyclopedia !== false],
-      ["modal-deals", "__deals__", "images/icon-deals.png?v=10.95", svSm.deals !== false],
-      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=10.95", visSm.fuelPrices !== false],
-      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=10.95", svSm.harstadGuide !== false],
-      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=10.95", svSm.janazah !== false],
-      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=10.95", svSm.zakat !== false],
-      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=10.95", svSm.privacy !== false],
-      ["modal-contact", "navContact", "images/icon-contact.png?v=10.95", svSm.contact !== false]
+      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=10.96", svSm.quranReader !== false],
+      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=10.96", svSm.quranSchool !== false],
+      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=10.96", svSm.mosque !== false],
+      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=10.96", svSm.gallery !== false],
+      ["modal-board", "ddBoard", "images/icon-member.png?v=10.96", svSm.board !== false],
+      ["modal-about", "ddAbout", "images/icon-about.png?v=10.96", svSm.about !== false],
+      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=10.96", visSm.annualArchive !== false],
+      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=10.96", svSm.bylaws !== false],
+      ["modal-membership", "navMember", "images/icon-member.png?v=10.96", svSm.membership !== false],
+      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=10.96", svSm.donate !== false],
+      ["modal-news-archive", "navNews", "images/icon-about.png?v=10.96", visSm.news !== false],
+      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=10.96", visSm.prayerMonthlyBtn !== false],
+      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=10.96", visSm.prayerHolidayBar !== false],
+      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=10.96", svSm.encyclopedia !== false],
+      ["modal-deals", "__deals__", "images/icon-deals.png?v=10.96", svSm.deals !== false],
+      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=10.96", visSm.fuelPrices !== false],
+      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=10.96", svSm.harstadGuide !== false],
+      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=10.96", svSm.janazah !== false],
+      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=10.96", svSm.zakat !== false],
+      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=10.96", svSm.privacy !== false],
+      ["modal-contact", "navContact", "images/icon-contact.png?v=10.96", svSm.contact !== false]
     ].filter(x => x[3]);
 
     const getSitemapLabel = (key) => {
@@ -10538,7 +10551,7 @@
       <div class="board-grid">
         ${links.map(([mid, key, ico]) => `
           <button type="button" class="btn btn-outline" style="justify-content:flex-start;gap:10px;align-items:center;" ${mid === "__open_archive__" ? 'data-open-about-archive="1"' : `data-modal="${mid}"`}>
-            <img src="${safeImg(ico, "images/icon-about.png?v=10.95")}" class="sm-ico" width="20" height="20" alt="" />
+            <img src="${safeImg(ico, "images/icon-about.png?v=10.96")}" class="sm-ico" width="20" height="20" alt="" />
             <span>${U.escapeHtml(getSitemapLabel(key))}</span>
           </button>
         `).join("")}
@@ -11613,6 +11626,18 @@
       }
 
       // Bylaws PDF download (checks uploaded PDF in docs/, or falls back cleanly to formatted A4 Print-to-PDF)
+      const cacheRefBtn = e.target.closest("#btn-force-cache-refresh");
+      if (cacheRefBtn) {
+        e.preventDefault();
+        cacheRefBtn.disabled = true;
+        if (typeof window.NKS_FORCE_REFRESH_CACHE === "function") {
+          window.NKS_FORCE_REFRESH_CACHE();
+        } else {
+          window.location.reload();
+        }
+        return;
+      }
+
       const pdfLink = e.target.closest("#btn-download-bylaws-pdf");
       if (pdfLink) {
         e.preventDefault();
@@ -11805,7 +11830,7 @@
       if (img.dataset.fbApplied === "1") return;
       img.dataset.fbApplied = "1";
       img.classList.add("is-fallback-img");
-      img.src = "images/logo-main.png?v=10.95";
+      img.src = "images/logo-main.png?v=10.96";
     }, true);
 
     // Responsive Quran book spread adaptation when rotating phone/tablet

@@ -20,7 +20,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=10.95" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=10.96" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -77,6 +77,28 @@
     emptyLog: { nb: "Ingen registrerte hendelser ennå.", en: "No recorded actions yet.", ar: "لا توجد عمليات مسجلة بعد.", so: "Weli wax hawlo ah lama diiwaangelin.", tr: "Henüz kayıtlı işlem yok.", ku: "Hêj tu çalakî nehatiye tomarkirin.", ur: "ابھی تک کوئی سرگرمی درج نہیں ہوئی۔", fa: "هنوز فعالیتی ثبت نشده است.", ps: "تر اوسه کوم فعالیت نه دی ثبت شوی." }
   };
   const ext9 = (k, l) => (ADM_EXT9[k] && (ADM_EXT9[k][l] || ADM_EXT9[k].nb)) || "";
+
+  const QUICK_CONFIRM_9 = {
+    nb: "✅ Endringen er utført og lagret!",
+    en: "✅ Change applied and saved!",
+    ar: "✅ تم تنفيذ التعديل وحفظه بنجاح!",
+    so: "✅ Isbeddelka waa la fuliyay waana la kaydiyay!",
+    tr: "✅ Değişiklik uygulandı ve kaydedildi!",
+    ku: "✅ Guhertin hat pêkanîn û tomarkirin!",
+    ur: "✅ تبدیلی نافذ اور محفوظ ہو گئی!",
+    fa: "✅ تغییر اعمال و ذخیره شد!",
+    ps: "✅ بدلون پلي او ثبت شو!"
+  };
+  function notifyQuickSaved() {
+    if (typeof window.NKS_TOAST === "function") {
+      const msg = QUICK_CONFIRM_9[getLang()] || QUICK_CONFIRM_9.nb;
+      if (!window.NKS_FIREBASE || !window.NKS_FIREBASE.isAuthenticated || !window.NKS_FIREBASE.isAuthenticated()) {
+        window.NKS_TOAST(msg, "success", 3200);
+      } else {
+        window.NKS_TOAST(msg, "success", 2800);
+      }
+    }
+  }
 
   function renderAdminWorkspaceChrome() {
     const lang = getLang();
@@ -346,7 +368,7 @@
     if (hasPermission("adm-greetings")) renderAdmGreetings();
     if (hasPermission("adm-cms") && window.__NKS_ADM_CMS && typeof window.__NKS_ADM_CMS.renderAdmCms === "function") window.__NKS_ADM_CMS.renderAdmCms();
     if (hasPermission("adm-display")) renderAdmDisplay();
-    if (hasPermission("adm-display")) renderAdmUsers();
+    if (isSuperAdmin()) renderAdmUsers();
   }
 
   let editingDhikrId = null;
@@ -740,12 +762,12 @@
     box.querySelectorAll(".adm-vis-dh-chk").forEach(chk => chk.addEventListener("change", () => {
       if (!hasPermission("adm-display")) return;
       const it = STORE.customWisdom.find(x => x.id === chk.dataset.id);
-      if (it) { it.active = chk.checked; saveStore(); renderAdmDhikr(); renderAdmDisplay(); }
+      if (it) { it.active = chk.checked; logAdminAction("dhikr_vis", it.id); saveStore(false, ["customWisdom"]); notifyQuickSaved(); renderAdmDhikr(); renderAdmDisplay(); }
     }));
 
     box.querySelectorAll(".adm-tog-dh").forEach(b => b.addEventListener("click", () => {
       const it = STORE.customWisdom.find(x => x.id === b.dataset.id);
-      if (it) { it.active = !it.active; saveStore(); renderAdmDhikr(); }
+      if (it) { it.active = !it.active; logAdminAction("dhikr_toggle", it.id); saveStore(false, ["customWisdom"]); notifyQuickSaved(); renderAdmDhikr(); }
     }));
     box.querySelectorAll(".adm-del-dh").forEach(b => b.addEventListener("click", () => {
       if (!confirm(tAdm("confirmDel"))) return;
@@ -985,7 +1007,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.95" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=10.96" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -1240,7 +1262,9 @@
         const item = (STORE.news || []).find(n => n.id === chk.dataset.id);
         if (item) {
           item.visible = chk.checked;
-          saveStore();
+          logAdminAction("news_vis", item.id);
+          saveStore(false, ["news"]);
+          notifyQuickSaved();
           const tr = chk.closest("tr");
           if (tr) { tr.style.opacity = chk.checked ? "" : "0.55"; tr.style.background = chk.checked ? "" : "#f8fafc"; }
           renderAdmDisplay();
@@ -1490,7 +1514,7 @@
 
     box.querySelectorAll(".adm-imp-tk").forEach(b => b.addEventListener("click", () => {
       const item = STORE.ticker.find(t => t.id === b.dataset.id);
-      if (item) { item.important = !item.important; saveStore(); renderAdmTicker(); }
+      if (item) { item.important = !item.important; logAdminAction("ticker_important", item.id); saveStore(false, ["ticker"]); notifyQuickSaved(); renderAdmTicker(); }
     }));
 
     box.querySelectorAll(".adm-edit-tk").forEach(b => b.addEventListener("click", () => {
@@ -1502,19 +1526,21 @@
     box.querySelectorAll(".adm-vis-tk-chk").forEach(chk => chk.addEventListener("change", () => {
       if (!hasPermission("adm-display")) return;
       const item = STORE.ticker.find(t => t.id === chk.dataset.id);
-      if (item) { item.active = chk.checked; saveStore(); renderAdmTicker(); renderAdmDisplay(); }
+      if (item) { item.active = chk.checked; logAdminAction("ticker_vis", item.id); saveStore(false, ["ticker"]); notifyQuickSaved(); renderAdmTicker(); renderAdmDisplay(); }
     }));
 
     box.querySelectorAll(".adm-toggle-tk").forEach(b => b.addEventListener("click", () => {
       const item = STORE.ticker.find(t => t.id === b.dataset.id);
-      if (item) { item.active = !item.active; saveStore(); renderAdmTicker(); }
+      if (item) { item.active = !item.active; logAdminAction("ticker_toggle", item.id); saveStore(false, ["ticker"]); notifyQuickSaved(); renderAdmTicker(); }
     }));
 
     box.querySelectorAll(".adm-del-tk").forEach(b => b.addEventListener("click", () => {
       if (!confirm(tAdm("confirmDel"))) return;
       if (editingTickerId === b.dataset.id) editingTickerId = null;
       STORE.ticker = STORE.ticker.filter(t => t.id !== b.dataset.id);
-      saveStore();
+      logAdminAction("ticker_delete", b.dataset.id);
+      saveStore(false, ["ticker"]);
+      notifyQuickSaved();
       renderAdmTicker();
     }));
   }
@@ -1835,7 +1861,7 @@
       return `
       <div class="gallery-card">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=10.95"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=10.96"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
@@ -1860,7 +1886,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fbff;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=10.95" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=10.96" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -1877,7 +1903,7 @@
         </div>
 
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#fdfaf3;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=10.95" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=10.96" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -1897,7 +1923,7 @@
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 10px;">
         <h4 style="margin:0;">${escapeHtml(tMain("tabPhotos"))} (${(STORE.gallery.photos || []).length})</h4>
         <button type="button" class="btn btn-outline btn-sm" id="adm-gal-restore-btn" style="display:inline-flex;align-items:center;gap:6px;">
-          <img src="images/icon-gallery.png?v=10.95" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+          <img src="images/icon-gallery.png?v=10.96" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
           <span>${escapeHtml(gL.restoreBtn)}</span>
         </button>
       </div>
@@ -1977,12 +2003,12 @@
     box.querySelectorAll(".adm-vis-ph-chk").forEach(chk => chk.addEventListener("change", () => {
       if (!hasPermission("adm-display")) return;
       const it = (STORE.gallery.photos || []).find(p => p.id === chk.dataset.id);
-      if (it) { it.visible = chk.checked; saveStore(); renderAdmDisplay(); }
+      if (it) { it.visible = chk.checked; logAdminAction("gallery_vis", it.id); saveStore(false, ["gallery"]); notifyQuickSaved(); renderAdmDisplay(); }
     }));
     box.querySelectorAll(".adm-vis-vid-chk").forEach(chk => chk.addEventListener("change", () => {
       if (!hasPermission("adm-display")) return;
       const it = (STORE.gallery.videos || []).find(v => v.id === chk.dataset.id);
-      if (it) { it.visible = chk.checked; saveStore(); renderAdmDisplay(); }
+      if (it) { it.visible = chk.checked; logAdminAction("gallery_vis", it.id); saveStore(false, ["gallery"]); notifyQuickSaved(); renderAdmDisplay(); }
     }));
 
     box.querySelectorAll(".adm-del-photo").forEach(b => b.addEventListener("click", () => {
@@ -2284,7 +2310,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.95" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=10.96" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -2435,7 +2461,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=10.95" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=10.96" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -4259,7 +4285,7 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=10.95" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=10.96" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
         <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
@@ -4647,7 +4673,7 @@
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=10.95" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=10.96" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -5626,7 +5652,9 @@
       const it = (STORE.greetings || []).find(g => g.id === chk.dataset.id);
       if (it) {
         it.visible = chk.checked;
-        saveStore();
+        logAdminAction("greeting_vis", it.id);
+        saveStore(false, ["greetings"]);
+        notifyQuickSaved();
         const tr = chk.closest("tr");
         if (tr) { tr.style.opacity = chk.checked ? "" : "0.55"; tr.style.background = chk.checked ? "" : "#f8fafc"; }
         renderAdmDisplay();
@@ -5654,8 +5682,11 @@
     }));
   }
 
-  // ---- TAB: SUPER-ADMIN GLOBAL & GRANULAR DISPLAY CONTROL CENTER ("admin" ONLY) ----
+  // ---- TAB: GLOBAL & GRANULAR DISPLAY CONTROL CENTER (with explicit Confirm & Save + Snapshot Restore) ----
   let _openDisplayGroups = new Set(["sections", "services"]);
+  let _displayPendingChanges = 0;
+  let _displayLastSavedMsg = "";
+  let _displayLastSavedType = "success";
 
   function renderAdmDisplay() {
     const box = document.getElementById("adm-display");
@@ -6009,11 +6040,118 @@
         ${innerHtml}
       </details>`;
 
+    const DISP_CONFIRM_9 = {
+      nb: {
+        btnSave: "💾 Bekreft & lagre endringer",
+        saving: "⏳ Lagrer og synkroniserer...",
+        dirty: (n) => `⚠️ ${n} ulagrede endringer — klikk «Bekreft & lagre» for å lagre til skyen`,
+        clean: "✅ Alle visningsinnstillinger er lagret",
+        savedOk: "✅ Alle visningsendringer ble bekreftet, lagret og synkronisert!",
+        savedLocal: "⚠️ Lagret lokalt i denne nettleseren (logg inn med Firebase-passord for skysynk).",
+        btnRestore: "↺ Gjenopprett siste sky-kopi",
+        confirmRestore: "Vil du gjenopprette siste stabile sikkerhetskopi fra skyen?"
+      },
+      en: {
+        btnSave: "💾 Confirm & Save Changes",
+        saving: "⏳ Saving & syncing...",
+        dirty: (n) => `⚠️ ${n} unconfirmed change(s) — click «Confirm & Save Changes» to commit`,
+        clean: "✅ All display settings are confirmed & saved",
+        savedOk: "✅ All display changes confirmed, saved, and synced to the cloud!",
+        savedLocal: "⚠️ Saved locally only (sign in with Firebase password to sync across devices).",
+        btnRestore: "↺ Restore Last Stable Snapshot",
+        confirmRestore: "Restore the last stable cloud snapshot now?"
+      },
+      ar: {
+        btnSave: "💾 تأكيد وحفظ التعديلات",
+        saving: "⏳ جارٍ التأكيد والحفظ...",
+        dirty: (n) => `⚠️ لديك (${n}) تعديلات بانتظار التأكيد — اضغط «تأكيد وحفظ التعديلات» لتثبيتها`,
+        clean: "✅ جميع إعدادات الإظهار والإخفاء محفوظة ومؤكّدة",
+        savedOk: "✅ تم تأكيد وحفظ جميع تعديلات الإظهار والإخفاء ومزامنتها بنجاح!",
+        savedLocal: "⚠️ تم التأكيد والحفظ محلياً فقط (سجّل الدخول بكلمة مرور Firebase للمزامنة السحابية).",
+        btnRestore: "↺ استعادة آخر نسخة سحابية مستقرة",
+        confirmRestore: "هل تريد استعادة آخر نسخة إعدادات سحابية مستقرة الآن؟"
+      },
+      so: {
+        btnSave: "💾 Xaqiiji oo Kaydi Isbeddellada",
+        saving: "⏳ Waa la kaydinayaa...",
+        dirty: (n) => `⚠️ ${n} isbeddel oo aan la xaqiijin — guji «Xaqiiji oo Kaydi»`,
+        clean: "✅ Dhammaan mîhengaha muuqashada waa la kaydiyay",
+        savedOk: "✅ Isbeddellada muuqashada waa la xaqiijiyay waana la kaydiyay!",
+        savedLocal: "⚠️ Waxaa lagu kaydiyay biraawsarkan keliya (ku gal Firebase).",
+        btnRestore: "↺ Soo celi nuqulkii u dambeeyay",
+        confirmRestore: "Ma rabtaa inaad soo celiso nuqulkii ugu dambeeyay ee xasilloon?"
+      },
+      tr: {
+        btnSave: "💾 Değişiklikleri Onayla ve Kaydet",
+        saving: "⏳ Kaydediliyor...",
+        dirty: (n) => `⚠️ ${n} onaylanmamış değişiklik — kaydetmek için «Onayla ve Kaydet»e tıklayın`,
+        clean: "✅ Tüm görünürlük ayarları onaylandı ve kaydedildi",
+        savedOk: "✅ Tüm görünürlük değişiklikleri onaylandı ve buluta kaydedildi!",
+        savedLocal: "⚠️ Yalnızca yerel olarak kaydedildi (bulut için Firebase şifresiyle giriş yapın).",
+        btnRestore: "↺ Son Kararlı Yedeği Geri Yükle",
+        confirmRestore: "Son kararlı bulut yedeği geri yüklensin mi?"
+      },
+      ku: {
+        btnSave: "💾 Guhertinan Piştrast bike û Tomar bike",
+        saving: "⏳ Tê tomarkirin...",
+        dirty: (n) => `⚠️ ${n} guhertinên ne-piştrastkirî — ji bo tomarkirinê bitikîne`,
+        clean: "✅ Hemû mîhengên xuyabûnê hatine tomarkirin",
+        savedOk: "✅ Hemû guhertinên xuyabûnê hatin piştrastkirin û tomarkirin!",
+        savedLocal: "⚠️ Tenê herêmî hat tomarkirin (ji bo ewrê bi Firebase têkeve).",
+        btnRestore: "↺ Kopiya Dawî ya Aram Vegerîne",
+        confirmRestore: "Tu dixwazî kopiya dawî ya aram a ewrê vegerînî?"
+      },
+      ur: {
+        btnSave: "💾 تبدیلیوں کی تصدیق اور محفوظ کریں",
+        saving: "⏳ محفوظ اور ہم آہنگ ہو رہا ہے...",
+        dirty: (n) => `⚠️ (${n}) تبدیلیاں تصدیق کی منتظر ہیں — محفوظ کرنے کے لیے بٹن دبائیں`,
+        clean: "✅ ڈسپلے کی تمام ترتیبات محفوظ اور تصدیق شدہ ہیں",
+        savedOk: "✅ ڈسپلے کی تمام تبدیلیاں تصدیق اور محفوظ کر دی گئیں!",
+        savedLocal: "⚠️ صرف مقامی طور پر محفوظ ہوئیں (کلاؤڈ کے لیے Firebase پاس ورڈ سے لاگ ان کریں)۔",
+        btnRestore: "↺ آخری مستحکم بیک اپ بحال کریں",
+        confirmRestore: "کیا آپ آخری مستحکم کلاؤڈ بیک اپ بحال کرنا چاہتے ہیں؟"
+      },
+      fa: {
+        btnSave: "💾 تأیید و ذخیره تغییرات",
+        saving: "⏳ در حال تأیید و ذخیره...",
+        dirty: (n) => `⚠️ (${n}) تغییر در انتظار تأیید — برای ثبت نهایی روی دکمه تأیید کلیک کنید`,
+        clean: "✅ همه تنظیمات نمایش ذخیره و تأیید شده‌اند",
+        savedOk: "✅ همه تغییرات نمایش با موفقیت تأیید، ذخیره و همگام شدند!",
+        savedLocal: "⚠️ فقط به‌صورت محلی ذخیره شد (برای همگام‌سازی ابری با رمز Firebase وارد شوید).",
+        btnRestore: "↺ بازیابی آخرین نسخه پایدار ابری",
+        confirmRestore: "آیا می‌خواهید آخرین نسخه پایدار ابری بازیابی شود؟"
+      },
+      ps: {
+        btnSave: "💾 بدلونونه تایید او ثبت کړئ",
+        saving: "⏳ تایید او ثبت کېږي...",
+        dirty: (n) => `⚠️ (${n}) بدلونونه د تایید په تمه دي — د ثبت لپاره تڼۍ کېکاږئ`,
+        clean: "✅ د ښکارېدو ټول تنظیمات ثبت او تایید شوي دي",
+        savedOk: "✅ د ښکارېدو ټول بدلونونه تایید، ثبت او همغږي شول!",
+        savedLocal: "⚠️ یوازې سیمه‌ییز ثبت شول (د کلاوډ لپاره د Firebase پټنوم سره ننوځئ).",
+        btnRestore: "↺ وروستۍ باثباته کلاوډ نسخه بېرته راولئ",
+        confirmRestore: "آیا غواړئ وروستۍ باثباته کلاوډ نسخه بېرته راولئ؟"
+      }
+    };
+    const DC = DISP_CONFIRM_9[lang] || DISP_CONFIRM_9.nb;
+    const isDirtyNow = _displayPendingChanges > 0;
+
     box.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
         <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(L.head)}</h4>
-        <button type="button" class="btn btn-gold btn-sm" id="adm-disp-reset-all">${escapeHtml(L.btnResetAll)}</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${isSuperAdmin() ? `<button type="button" class="btn btn-outline btn-sm" id="adm-disp-restore-snap">${escapeHtml(DC.btnRestore)}</button>` : ""}
+          <button type="button" class="btn btn-gold btn-sm" id="adm-disp-reset-all">${escapeHtml(L.btnResetAll)}</button>
+        </div>
       </div>
+
+      <div class="adm-display-confirm-bar ${isDirtyNow ? "is-dirty" : "is-clean"}" id="adm-disp-confirm-bar">
+        <div class="adm-display-confirm-info" id="adm-disp-dirty-badge">
+          ${escapeHtml(isDirtyNow ? DC.dirty(_displayPendingChanges) : DC.clean)}
+        </div>
+        <button type="button" class="btn ${isDirtyNow ? "btn-primary" : "btn-outline"} btn-sm" id="adm-disp-confirm-save">${escapeHtml(DC.btnSave)}</button>
+      </div>
+      <div id="adm-disp-status" class="alert-box alert-${escapeHtml(_displayLastSavedType)}" style="display:${_displayLastSavedMsg ? "block" : "none"};margin-bottom:10px;font-weight:700;">${escapeHtml(_displayLastSavedMsg)}</div>
+
       <div class="alert-box alert-info" style="font-size:0.84rem;margin-bottom:12px;">${escapeHtml(L.intro)}</div>
 
       ${grp("sections", L.gSections, `${secOn} / ${secDefs.length}`, `
@@ -6156,8 +6294,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=10.95" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=10.95" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=10.96" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=10.96" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
@@ -6173,13 +6311,71 @@
       });
     });
 
+    // Stage display changes immediately on screen & mark pending until explicit Confirm & Save click
     const commitDisplay = () => {
-      saveStore();
+      _displayPendingChanges += 1;
+      _displayLastSavedMsg = "";
+      // Save locally & live-preview on site immediately without spamming cloud until confirmed
+      saveStore(true);
       renderAdmDisplay();
     };
 
+    async function confirmAndSaveDisplayNow() {
+      const saveBtn = document.getElementById("adm-disp-confirm-save");
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = DC.saving;
+      }
+      logAdminAction("display_confirm_save", `Confirmed ${_displayPendingChanges || 1} visibility change(s)`);
+      saveStore(true);
+      let res = { ok: false, reason: "local_only" };
+      if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.pushNow === "function") {
+        // Push full meta + news/gallery visibility states cleanly
+        res = await window.NKS_FIREBASE.pushNow(["all"]);
+      }
+      _displayPendingChanges = 0;
+      if (res && res.ok) {
+        _displayLastSavedType = "success";
+        _displayLastSavedMsg = DC.savedOk;
+        if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(DC.savedOk, "success", 5000);
+      } else if (res && res.reason === "local_only") {
+        _displayLastSavedType = "warn";
+        _displayLastSavedMsg = DC.savedLocal;
+      } else {
+        _displayLastSavedType = "error";
+        _displayLastSavedMsg = `⚠️ ${(res && res.reason) || "Sync error"}`;
+      }
+      renderAdmDisplay();
+    }
+
+    const confirmSaveBtn = document.getElementById("adm-disp-confirm-save");
+    if (confirmSaveBtn) {
+      confirmSaveBtn.addEventListener("click", () => { confirmAndSaveDisplayNow(); });
+    }
+
+    const restoreSnapBtn = document.getElementById("adm-disp-restore-snap");
+    if (restoreSnapBtn) {
+      restoreSnapBtn.addEventListener("click", async () => {
+        if (!confirm(DC.confirmRestore)) return;
+        restoreSnapBtn.disabled = true;
+        try {
+          if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.restoreLastSnapshot === "function") {
+            const r = await window.NKS_FIREBASE.restoreLastSnapshot();
+            if (r && r.ok) {
+              _displayPendingChanges = 0;
+              _displayLastSavedType = "success";
+              _displayLastSavedMsg = "✅ " + tAdm("savedOk");
+              renderAdminPanel();
+            }
+          }
+        } finally {
+          restoreSnapBtn.disabled = false;
+        }
+      });
+    }
+
     // Reset all visibility back to ON
-    document.getElementById("adm-disp-reset-all").addEventListener("click", () => {
+    document.getElementById("adm-disp-reset-all").addEventListener("click", async () => {
       if (!confirm(L.resetConfirm)) return;
       STORE.visibility = buildDefaultVisibility();
       (STORE.news || []).forEach(n => { n.visible = true; });
@@ -6194,7 +6390,8 @@
       ((STORE.gallery && STORE.gallery.videos) || []).forEach(v => { v.visible = true; });
       (STORE.board || []).forEach(b => { b.visible = true; });
       ((STORE.settings && STORE.settings.annualArchive) || []).forEach(a => { a.visible = true; });
-      saveStore();
+      _displayPendingChanges = 1;
+      await confirmAndSaveDisplayNow();
       renderAdminPanel();
     });
 
@@ -6664,6 +6861,7 @@
         <tr style="${editingAdminUserId === u.id ? "background:#fef9c3;" : ""}">
           <td>
             <strong dir="ltr" style="display:inline-block;">${escapeHtml(u.username)}</strong>
+            ${u.firebaseUid ? `<span style="display:inline-block;margin-inline-start:5px;padding:1px 6px;border-radius:99px;background:#dcfce7;color:#065f46;font-size:0.68rem;font-weight:800;">☁️ Firebase</span>` : ""}
             ${u.displayName && u.displayName !== u.username ? `<br/><small style="color:var(--ink-muted);">${escapeHtml(u.displayName)}</small>` : ""}
           </td>
           <td style="white-space:normal;min-width:240px;">${badges || "—"}</td>
@@ -6792,7 +6990,8 @@
       renderAdmUsers();
     });
 
-    document.getElementById("adm-usr-save").addEventListener("click", () => {
+    document.getElementById("adm-usr-save").addEventListener("click", async () => {
+      const saveUsrBtn = document.getElementById("adm-usr-save");
       const errEl = document.getElementById("adm-usr-err");
       const okEl = document.getElementById("adm-usr-status");
       if (errEl) errEl.style.display = "none";
@@ -6807,7 +7006,8 @@
       const displayName = (document.getElementById("adm-usr-display").value || "").trim() || rawUsername;
       const password = (document.getElementById("adm-usr-pass").value || "").trim();
       const active = document.getElementById("adm-usr-active").checked;
-      const perms = Array.from(box.querySelectorAll(".adm-usr-perm:checked")).map(c => c.value).filter(k => k !== "adm-users" && k !== "adm-display");
+      // Super-Admin may delegate any tab/tool including adm-display, while adm-users stays strictly Super-Admin-only
+      const perms = Array.from(box.querySelectorAll(".adm-usr-perm:checked")).map(c => c.value).filter(k => k !== "adm-users");
 
       if (rawUsername.length < 3 || /\s/.test(rawUsername)) { showErr(L.errUserReq); return; }
       if (lowerU === "admin") { showErr(L.errReserved); return; }
@@ -6818,38 +7018,72 @@
       if (editU && password && !isStrongPw(password)) { showErr(L.errPassReq); return; }
       if (!perms.some(k => ALL_TAB_KEYS.includes(k))) { showErr(L.errPermReq); return; }
 
-      const nextList = users.slice();
-      if (editU) {
-        const idx = nextList.findIndex(u => u.id === editU.id);
-        if (idx >= 0) {
-          nextList[idx] = {
-            ...nextList[idx],
+      if (saveUsrBtn) saveUsrBtn.disabled = true;
+      let fbUid = (editU && editU.firebaseUid) || "";
+      let fbEmail = (editU && editU.authEmail) || "";
+      let provNote = "";
+      try {
+        if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.provisionSubAdmin === "function" && window.NKS_FIREBASE.isSuperAdminAuth && window.NKS_FIREBASE.isSuperAdminAuth()) {
+          const pRes = await window.NKS_FIREBASE.provisionSubAdmin({
             username: rawUsername,
             displayName,
-            passwordHash: password ? hashUserPassword(password) : nextList[idx].passwordHash,
+            password,
             active,
             permissions: perms,
-            updatedAt: getHarstadTodayISO()
-          };
+            existingUid: fbUid
+          });
+          if (pRes && pRes.uid) {
+            fbUid = pRes.uid;
+            fbEmail = pRes.authEmail || fbEmail;
+          } else if (pRes && pRes.reason && pRes.reason !== "not_super_firebase") {
+            provNote = ` (${pRes.reason})`;
+          }
         }
-        editingAdminUserId = null;
-      } else {
-        nextList.push({
-          id: "au_" + Date.now(),
-          username: rawUsername,
-          displayName,
-          passwordHash: hashUserPassword(password),
-          active,
-          permissions: perms,
-          createdAt: getHarstadTodayISO()
-        });
-      }
 
-      setAdminUsers(nextList);
-      saveStore();
-      renderAdmUsers();
-      const st = document.getElementById("adm-usr-status");
-      if (st) { st.style.display = "block"; st.textContent = "✅ " + tAdm("savedOk"); }
+        const nextList = users.slice();
+        if (editU) {
+          const idx = nextList.findIndex(u => u.id === editU.id);
+          if (idx >= 0) {
+            nextList[idx] = {
+              ...nextList[idx],
+              username: rawUsername,
+              displayName,
+              firebaseUid: fbUid,
+              authEmail: fbEmail,
+              passwordHash: password ? hashUserPassword(password) : nextList[idx].passwordHash,
+              active,
+              permissions: perms,
+              updatedAt: getHarstadTodayISO()
+            };
+          }
+          editingAdminUserId = null;
+        } else {
+          nextList.push({
+            id: "au_" + Date.now(),
+            username: rawUsername,
+            displayName,
+            firebaseUid: fbUid,
+            authEmail: fbEmail,
+            passwordHash: hashUserPassword(password),
+            active,
+            permissions: perms,
+            createdAt: getHarstadTodayISO()
+          });
+        }
+
+        setAdminUsers(nextList);
+        logAdminAction("user_save", `${rawUsername} (${active ? "active" : "disabled"})`);
+        saveStore(true);
+        if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.saveAdminRegistryPrivate === "function") {
+          await window.NKS_FIREBASE.saveAdminRegistryPrivate(nextList);
+        }
+        renderAdmUsers();
+        const st = document.getElementById("adm-usr-status");
+        if (st) { st.style.display = "block"; st.textContent = "✅ " + tAdm("savedOk") + (fbUid ? " (☁️ Firebase)" : provNote); }
+        notifyQuickSaved();
+      } finally {
+        if (saveUsrBtn) saveUsrBtn.disabled = false;
+      }
     });
 
     box.querySelectorAll(".adm-edit-usr").forEach(b => b.addEventListener("click", () => {
@@ -6858,23 +7092,40 @@
       box.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }));
 
-    box.querySelectorAll(".adm-tog-usr").forEach(b => b.addEventListener("click", () => {
+    box.querySelectorAll(".adm-tog-usr").forEach(b => b.addEventListener("click", async () => {
       const nextList = getAdminUsers().slice();
       const it = nextList.find(u => u.id === b.dataset.id);
       if (it) {
         it.active = it.active === false ? true : false;
         setAdminUsers(nextList);
-        saveStore();
+        logAdminAction("user_toggle", `${it.username}: ${it.active ? "active" : "revoked"}`);
+        saveStore(true);
+        if (it.firebaseUid && window.NKS_FIREBASE && typeof window.NKS_FIREBASE.updateSubAdminStatus === "function") {
+          await window.NKS_FIREBASE.updateSubAdminStatus(it.firebaseUid, it.active, it.permissions, it.displayName);
+        }
+        if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.saveAdminRegistryPrivate === "function") {
+          await window.NKS_FIREBASE.saveAdminRegistryPrivate(nextList);
+        }
+        notifyQuickSaved();
         renderAdmUsers();
       }
     }));
 
-    box.querySelectorAll(".adm-del-usr").forEach(b => b.addEventListener("click", () => {
+    box.querySelectorAll(".adm-del-usr").forEach(b => b.addEventListener("click", async () => {
       if (!confirm(tAdm("confirmDel"))) return;
+      const targetU = getAdminUsers().find(u => u.id === b.dataset.id);
       if (editingAdminUserId === b.dataset.id) editingAdminUserId = null;
-      setAdminUsers(getAdminUsers().filter(u => u.id !== b.dataset.id));
-      logAdminAction("user_delete", b.dataset.id);
-      saveStore();
+      const nextList = getAdminUsers().filter(u => u.id !== b.dataset.id);
+      setAdminUsers(nextList);
+      logAdminAction("user_delete", (targetU && targetU.username) || b.dataset.id);
+      saveStore(true);
+      if (targetU && targetU.firebaseUid && window.NKS_FIREBASE && typeof window.NKS_FIREBASE.deleteSubAdmin === "function") {
+        await window.NKS_FIREBASE.deleteSubAdmin(targetU.firebaseUid);
+      }
+      if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.saveAdminRegistryPrivate === "function") {
+        await window.NKS_FIREBASE.saveAdminRegistryPrivate(nextList);
+      }
+      notifyQuickSaved();
       renderAdmUsers();
     }));
 

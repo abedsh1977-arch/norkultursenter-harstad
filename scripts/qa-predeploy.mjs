@@ -1,0 +1,98 @@
+#!/usr/bin/env node
+/**
+ * Nor Kultursenter Harstad — Automated Pre-Deploy Quality & Security Gate
+ * Blocks deployment if any forbidden string, mixed-content URL, inline handler,
+ * mismatched ?v= asset version, or syntax/JSON error is detected.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = process.cwd();
+const IGNORE_DIRS = new Set(['.git', 'node_modules', '.github', 'backend-templates', 'scripts']);
+const TEXT_EXTS = new Set(['.html', '.js', '.css', '.json']);
+const errors = [];
+
+function walk(dir) {
+  const out = [];
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (IGNORE_DIRS.has(ent.name)) continue;
+    const full = path.join(dir, ent.name);
+    if (ent.isDirectory()) out.push(...walk(full));
+    else out.push(full);
+  }
+  return out;
+}
+
+const versionFile = path.join(ROOT, 'version.json');
+if (!fs.existsSync(versionFile)) {
+  errors.push('Missing version.json in repository root');
+}
+const expectedVer = fs.existsSync(versionFile) ? JSON.parse(fs.readFileSync(versionFile, 'utf8')).version : '';
+
+const files = walk(ROOT);
+const foundVersions = new Set();
+
+for (const file of files) {
+  const ext = path.extname(file).toLowerCase();
+  const rel = path.relative(ROOT, file);
+  if (!TEXT_EXTS.has(ext)) continue;
+  const txt = fs.readFileSync(file, 'utf8');
+
+  // 1. Forbidden legacy building name
+  if (/apoteker|أبوتيكر|ابوتيكر/i.test(txt)) {
+    errors.push(`Forbidden legacy term "Apotekergården" found in ${rel}`);
+  }
+
+  // 2. Internal media@ admin email must never appear publicly
+  if (/media@norkultursenter\.no/i.test(txt)) {
+    errors.push(`Internal email media@norkultursenter.no leaked in ${rel}`);
+  }
+
+  // 3. No mixed-content http:// links (allow standard w3.org XML/SVG namespace)
+  const httpMatches = txt.match(/http:\/\/[^\s"'<>)]+/g) || [];
+  for (const url of httpMatches) {
+    if (!url.startsWith('http://www.w3.org/')) {
+      errors.push(`Insecure mixed-content URL (${url}) in ${rel}`);
+    }
+  }
+
+  // 4. Version tag parity
+  const vTags = txt.match(/\?v=[0-9]+\.[0-9]+/g) || [];
+  for (const vt of vTags) {
+    foundVersions.add(vt);
+    if (expectedVer && vt !== `?v=${expectedVer}`) {
+      errors.push(`Stale asset version tag ${vt} (expected ?v=${expectedVer}) in ${rel}`);
+    }
+  }
+
+  // 5. Strict HTML CSP & zero inline script/event handlers & duplicate IDs
+  if (ext === '.html') {
+    if (!/Content-Security-Policy/i.test(txt)) {
+      errors.push(`Missing Content-Security-Policy meta tag in ${rel}`);
+    }
+    if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(txt)) {
+      errors.push(`Forbidden inline <script> tag detected in ${rel}`);
+    }
+    if (/\son[a-z]+\s*=/i.test(txt)) {
+      errors.push(`Forbidden inline on* event handler detected in ${rel}`);
+    }
+    const idCounts = {};
+    for (const m of txt.matchAll(/\bid="([^"]+)"/g)) {
+      idCounts[m[1]] = (idCounts[m[1]] || 0) + 1;
+    }
+    for (const [id, cnt] of Object.entries(idCounts)) {
+      if (cnt > 1) errors.push(`Duplicate DOM id="${id}" (${cnt}x) in ${rel}`);
+    }
+  }
+
+  // 6. Valid JSON files
+  if (ext === '.json') {
+    try { JSON.parse(txt); } catch (e) { errors.push(`Invalid JSON in ${rel}: ${e.message}`); }
+  }
+}
+
+if (errors.length) {
+  console.error('❌ Pre-deploy QA FAILED:\n - ' + errors.join('\n - '));
+  process.exit(1);
+}
+console.log(`✅ Pre-deploy QA PASSED (${files.length} files scanned, version ?v=${expectedVer}).`);

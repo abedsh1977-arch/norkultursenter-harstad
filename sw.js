@@ -1,14 +1,15 @@
-/* Nor Kultursenter Harstad — Lightweight Offline Service Worker (v10.95) */
-const CACHE_NAME = "nks-harstad-v10-95";
+/* Nor Kultursenter Harstad — Auto-Updating Offline Service Worker (v10.96) */
+const CACHE_NAME = "nks-harstad-v10-96";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./greetings.html",
-  "./manifest.json",
-  "./js/boot-init.js?v=10.95",
-  "./js/sw-register.js?v=10.95",
-  "./css/nks-overrides.css?v=10.95",
-  "./images/logo-main.png?v=10.95"
+  "./manifest.json?v=10.96",
+  "./js/boot-init.js?v=10.96",
+  "./js/sw-register.js?v=10.96",
+  "./css/styles.css?v=10.96",
+  "./css/nks-overrides.css?v=10.96",
+  "./images/logo-main.png?v=10.96"
 ];
 
 self.addEventListener("install", (event) => {
@@ -26,15 +27,32 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+self.addEventListener("message", (event) => {
+  const msg = event && event.data;
+  if (!msg) return;
+  if (msg === "SKIP_WAITING" || msg.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  } else if (msg === "PURGE_ALL_CACHES" || msg.type === "PURGE_ALL_CACHES") {
+    event.waitUntil(
+      caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+    );
+  }
+});
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
+  // Strictly bypass HTTP Range requests and audio files so Safari/iOS Adhan & Quran playback never stalls
   if (req.headers && req.headers.get("range")) return;
   const url = new URL(req.url);
   if (/\.(?:mp3|wav|ogg|m4a)$/i.test(url.pathname)) return;
   if (url.origin !== self.location.origin) return;
-  // Network-first with no-cache (ETag 304) for HTML/JS/CSS so newly uploaded updates appear immediately
-  const isCodeOrHtml = req.mode === "navigate" || /\.(?:html|js|css)$/i.test(url.pathname) || url.pathname === "/";
+  // Never cache version.json or live fuel JSON so updates are detected immediately
+  if (/(?:^|\/)version\.json$/i.test(url.pathname) || /data\/fuel-prices\.json$/i.test(url.pathname)) {
+    event.respondWith(fetch(req, { cache: "no-store" }));
+    return;
+  }
+  const isCodeOrHtml = req.mode === "navigate" || /\.(?:html|js|css|json)$/i.test(url.pathname) || url.pathname === "/";
   event.respondWith(
     fetch(req, isCodeOrHtml ? { cache: "no-cache" } : undefined)
       .then((res) => {
