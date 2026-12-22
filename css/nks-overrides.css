@@ -4751,3 +4751,200 @@ textarea:focus-visible {
     border: 0.6pt solid #000000 !important;
   }
 }
+
+
+/* --- nks-v11.02-dialogue-apologetics-and-contact-ref --- */
+.enc-mode-btn.is-dialogue {
+  border-color: #c99738;
+  background: #fdf9ef;
+  color: #0b2239;
+}
+.enc-mode-btn.is-dialogue.active {
+  background: linear-gradient(135deg, #0b2239 0%, #173b63 100%);
+  color: #f6dc9b;
+  border-color: #c99738;
+}
+.dlg-charter-box {
+  background: linear-gradient(135deg, #0b2239 0%, #15385c 100%);
+  color: #ffffff;
+  border: 1.5px solid #c99738;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.dlg-charter-box h4 {
+  margin: 0 0 6px;
+  color: #f6dc9b;
+  font-size: 0.96rem;
+}
+.dlg-charter-verse {
+  margin: 6px 0 8px;
+  padding: 8px 12px;
+  border-inline-start: 3px solid #c99738;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #fde68a;
+}
+.dlg-charter-box p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
+}
+.dlg-rules-card {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+.dlg-rules-card summary {
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: #065f46;
+}
+.dlg-rules-list {
+  margin: 8px 0 0;
+  padding-inline-start: 18px;
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: #14532d;
+}
+.dlg-filter-panel {
+  background: #f8fbff;
+  border: 1.5px solid #cbd7e6;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dlg-filter-lbl {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #0b2239;
+  margin-bottom: 6px;
+}
+.dlg-scholar-spotlight {
+  background: #fffdf5;
+  border: 1.5px solid #c99738;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: #1e293b;
+}
+.dlg-scholar-spotlight strong {
+  display: block;
+  color: #0b2239;
+  margin-bottom: 4px;
+}
+.dlg-scholar-spotlight p {
+  margin: 0;
+}
+.enc-item.is-dialogue {
+  border-color: #d6c396;
+}
+.hg-badge.is-gold {
+  background: #fef3c7;
+  color: #704c0c;
+  border: 1px solid #e5b95b;
+}
+.dlg-claim-box {
+  background: #fdf9ef;
+  border-inline-start: 4px solid #c99738;
+  border-radius: 8px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+}
+.dlg-claim-box strong {
+  display: block;
+  font-size: 0.82rem;
+  color: #704c0c;
+  margin-bottom: 3px;
+}
+.dlg-claim-box p {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0b2239;
+  line-height: 1.55;
+}
+.dlg-answer-head {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #1d4e89;
+  margin-bottom: 6px;
+}
+.dlg-scholars-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #cbd7e6;
+}
+.dlg-scholars-lbl {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #475569;
+}
+.dlg-scholar-chip {
+  border: 1px solid #cbd7e6;
+  background: #eef4fb;
+  color: #0b2239;
+  border-radius: 99px;
+  padding: 3px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.dlg-scholar-chip:hover {
+  background: #dbeafe;
+  border-color: #1d4e89;
+}
+.dlg-next-btn {
+  margin-inline-start: auto;
+}
+.dlg-ask-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: #f0f9ff;
+  border: 1.5px solid #7dd3fc;
+}
+.dlg-ask-box strong {
+  display: block;
+  color: #0b2239;
+  font-size: 0.9rem;
+  margin-bottom: 3px;
+}
+.dlg-ask-box p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #334155;
+}
+.ct-ref-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #ffffff;
+  border: 1px solid #86efac;
+  color: #065f46;
+  font-size: 0.81rem;
+  font-weight: 700;
+}

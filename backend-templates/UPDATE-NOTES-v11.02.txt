@@ -1,0 +1,98 @@
+NOR KULTURSENTER HARSTAD — UPDATE-ONLY PACKAGE (v11.02)
+=======================================================
+Total files in package: 84 (strictly under GitHub's 100-file web upload limit!)
+Images included: ONLY the 47 new images (if you already uploaded images/ from v11.01, you can skip images/).
+
+New in v11.02:
+ - js/encyclopedia-dialogue.js: Detailed 9-language Interfaith Dialogue & Apologetics module
+   * 6 Scholars: Ahmed Deedat, Yusuf Estes, Dr. Zakir Naik, Prof. Jaafar Sheikh Idris, Dr. Sami Ameri, Dr. Iyad Qunaibi
+   * 14 Detailed Reasoned Articles across 3 Interactive Dialogue Paths
+   * Charter of Respectful Dialogue + 5 Friendly Dialogue Rules + Dual Path/Scholar Filter
+ - Contact Form Reference ID (e.g. NKS-2026-XXXX) while keeping recipient email 100% hidden
+ - Expanded scripts/qa-predeploy.mjs with automatic broken local asset/link (404) verification
+ - Admin Panel visibility toggle (encyclopediaDialogue) + Custom Dialogue Editor & Scholar tag
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [NEW] version.json
+ [NEW] .github/workflows/https-watchdog.yml
+ [NEW] .github/workflows/predeploy-qa.yml
+ [NEW] .github/workflows/sync-fuel-prices.yml
+ [NEW] .github/workflows/sync-fx-rates.yml
+ [NEW] .well-known/assetlinks.json
+ [NEW] backend-templates/CONTACT-WORKER-GUIDE.txt
+ [MOD] backend-templates/SECURITY-ACTIVATION-GUIDE.txt
+ [NEW] backend-templates/STAGING-PR-GUIDE.txt
+ [NEW] backend-templates/TWA-APK-GUIDE.txt
+ [NEW] backend-templates/assetlinks.json
+ [NEW] backend-templates/contact-email-worker.js
+ [MOD] backend-templates/firestore.rules
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [NEW] data/fx-rates.json
+ [NEW] docs/NKS_vedtekter_06.12.2026.pdf
+ [NEW] images/apple-touch-icon-180.png
+ [NEW] images/icon-192.png
+ [NEW] images/icon-512.png
+ [NEW] images/icon-maskable-192.png
+ [NEW] images/icon-maskable-512.png
+ [NEW] images/responsive/activity-family-1200w.webp
+ [NEW] images/responsive/activity-family-1280w.webp
+ [NEW] images/responsive/activity-family-480w.webp
+ [NEW] images/responsive/activity-family-960w.webp
+ [NEW] images/responsive/activity-quran-1200w.webp
+ [NEW] images/responsive/activity-quran-480w.webp
+ [NEW] images/responsive/activity-quran-960w.webp
+ [NEW] images/responsive/activity-school-1280w.webp
+ [NEW] images/responsive/activity-school-480w.webp
+ [NEW] images/responsive/activity-school-960w.webp
+ [NEW] images/responsive/activity-women-1200w.webp
+ [NEW] images/responsive/activity-women-1280w.webp
+ [NEW] images/responsive/activity-women-480w.webp
+ [NEW] images/responsive/activity-women-960w.webp
+ [NEW] images/responsive/activity-youth-1200w.webp
+ [NEW] images/responsive/activity-youth-1280w.webp
+ [NEW] images/responsive/activity-youth-480w.webp
+ [NEW] images/responsive/activity-youth-960w.webp
+ [NEW] images/responsive/building-exterior-1600w.webp
+ [NEW] images/responsive/building-exterior-480w.webp
+ [NEW] images/responsive/building-exterior-960w.webp
+ [NEW] images/responsive/greeting-condolence-480w.webp
+ [NEW] images/responsive/greeting-condolence-800w.webp
+ [NEW] images/responsive/greeting-eid-480w.webp
+ [NEW] images/responsive/greeting-eid-800w.webp
+ [NEW] images/responsive/greeting-marriage-480w.webp
+ [NEW] images/responsive/greeting-marriage-800w.webp
+ [NEW] images/responsive/mosque-community-480w.webp
+ [NEW] images/responsive/mosque-community-576w.webp
+ [NEW] images/responsive/mosque-exterior-480w.webp
+ [NEW] images/responsive/mosque-hall-1-480w.webp
+ [NEW] images/responsive/mosque-hall-1-704w.webp
+ [NEW] images/responsive/mosque-hall-2-480w.webp
+ [NEW] images/responsive/mosque-hall-2-960w.webp
+ [NEW] images/responsive/mosque-hall-3-480w.webp
+ [NEW] images/responsive/mosque-hall-3-576w.webp
+ [NEW] images/responsive/news-banner-1500w.webp
+ [NEW] images/responsive/news-banner-480w.webp
+ [NEW] images/responsive/news-banner-960w.webp
+ [NEW] images/responsive/rajab-1400w.webp
+ [NEW] images/responsive/rajab-480w.webp
+ [NEW] images/responsive/rajab-960w.webp
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/bylaws.js
+ [NEW] js/encyclopedia-dialogue.js
+ [MOD] js/firebase-sync.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [NEW] js/pwa-install.js
+ [NEW] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] js/translations.js
+ [NEW] scripts/FX-SYNC-README.md
+ [NEW] scripts/qa-predeploy.mjs
+ [NEW] scripts/sync-fx-rates.mjs

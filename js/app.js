@@ -35,7 +35,7 @@
   }
 
   function nksIcoImg(iconKey, cls) {
-    return `<img src="images/icon-${iconKey}.png?v=11.01" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
+    return `<img src="images/icon-${iconKey}.png?v=11.02" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
   }
 
   function getSiteCms() {
@@ -673,13 +673,13 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=11.01" class="wa-ico-img" alt="" />';
+    return '<img src="images/icon-whatsapp.png?v=11.02" class="wa-ico-img" alt="" />';
   }
   function printIconImgHtml() {
-    return '<img src="images/icon-print.png?v=11.01" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-print.png?v=11.02" class="act-ico-img" alt="" />';
   }
   function calIconImgHtml() {
-    return '<img src="images/icon-calendar.png?v=11.01" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-calendar.png?v=11.02" class="act-ico-img" alt="" />';
   }
 
   function updateWaIcsLabels() {
@@ -1230,7 +1230,7 @@
               <p style="margin:8px 0 0;font-size:0.85rem;color:var(--ink-muted);line-height:1.6;">${U.escapeHtml(desc)}</p>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px dashed var(--border);">
-              <span class="deal-meta-dates date-with-ico"><img src="images/icon-calendar.png?v=11.01" class="date-ico-inline" alt="" /><span>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span></span>
+              <span class="deal-meta-dates date-with-ico"><img src="images/icon-calendar.png?v=11.02" class="date-ico-inline" alt="" /><span>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span></span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.openWeeklyBtn)}</a>
                 <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
@@ -1696,7 +1696,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=11.01")) || (await loadImg("images/logo-main.png?v=11.01"));
+    const logoIm = (await loadImg("images/logo-main.png?v=11.02")) || (await loadImg("images/logo-main.png?v=11.02"));
     if (logoIm) {
       const logoSize = 124;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -2112,7 +2112,7 @@
       const pTitle = kSet[0] ? pickPillarLangOrDefault(pl.title, kSet[0]) : U.pickLang(pl.title, currentLang);
       const pDesc = kSet[1] ? pickPillarLangOrDefault(pl.desc, kSet[1]) : U.pickLang(pl.desc, currentLang);
       const pBtn = kSet[2] ? pickPillarLangOrDefault(pl.btnLabel, kSet[2]) : U.pickLang(pl.btnLabel, currentLang);
-      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=11.01" : pl.icon) || "images/icon-about.png?v=11.01";
+      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=11.02" : pl.icon) || "images/icon-about.png?v=11.02";
       return `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
         <div class="pillar-main-row">
@@ -2121,7 +2121,7 @@
             <p dir="auto">${U.escapeHtml(pDesc)}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${safeImg(iconRaw, "images/icon-about.png?v=11.01")}" alt="" loading="lazy" />
+            <img src="${safeImg(iconRaw, "images/icon-about.png?v=11.02")}" alt="" loading="lazy" />
           </div>
         </div>
         <div class="pillar-footer-row">
@@ -2382,7 +2382,7 @@
           <h3 class="occasion-title">${U.escapeHtml(titleStr)}</h3>
           <p class="occasion-msg">${U.escapeHtml(msgStr)}</p>
           <div class="occasion-foot">
-            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.01" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date || "")}</span></span>
+            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.02" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date || "")}</span></span>
             <button type="button" class="btn-wa-share occasion-wa-btn" data-wa-greeting="${U.escapeHtml(item.id)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
           </div>
         </div>
@@ -3693,7 +3693,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <img src="images/logo-main.png?v=11.01" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
+            <img src="images/logo-main.png?v=11.02" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
             <div>
               <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle)} (${spanLabel})</h2>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -3728,7 +3728,7 @@
   // =========================================================================
   // 4C. AUTOMATIC PRAYER-TIME ADHAN ENGINE (audio/athan.mp3 + 9 Languages)
   // =========================================================================
-  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=11.01";
+  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=11.02";
   const ADHAN_SILENT_WAV = "data:audio/wav;base64,UklGRmQBAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
   const ADHAN_PREF_KEY = "nks_adhan_enabled_v1";
   const ADHAN_LAST_KEY = "nks_adhan_last_played_v1";
@@ -3963,7 +3963,7 @@
       const pName = U.tMain(prayerKey);
       const n = new Notification(ui.notifTitle.replace("{p}", pName), {
         body: ui.notifBody.replace("{p}", pName).replace("{t}", timeStr || ""),
-        icon: "images/logo-main.png?v=11.01",
+        icon: "images/logo-main.png?v=11.02",
         tag: `nks-adhan-${prayerKey}`
       });
       n.onclick = () => { try { window.focus(); } catch {} };
@@ -4711,7 +4711,7 @@
         </div>
         <div class="news-body">
           <div class="news-meta">
-            <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.01" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+            <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.02" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
             ${pdfBadge}
           </div>
           <h3 class="news-card-title">${U.escapeHtml(titleStr)}</h3>
@@ -4837,7 +4837,7 @@
       bodyEl.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:0.85rem;color:var(--ink-muted);">
           <span class="board-role-badge">${U.escapeHtml(getCategoryLabel(item.category))}</span>
-          <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.01" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+          <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.02" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
         </div>
         <div class="article-inline-img-wrap" style="margin-top:0;">
           <img src="${safeImg(item.image, "images/mosque-exterior.jpg")}" class="inline-photo" alt="" />
@@ -4860,7 +4860,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:14px;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img src="images/logo-main.png?v=11.01" style="width:54px;height:54px;border-radius:8px;" />
+            <img src="images/logo-main.png?v=11.02" style="width:54px;height:54px;border-radius:8px;" />
             <div>
               <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(U.tMain("footerOrgName"))}</div>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -4939,7 +4939,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=11.01" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=11.02" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -6398,7 +6398,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.01" style="width:54px;height:54px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=11.02" style="width:54px;height:54px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:14pt;color:#0b2239;">${U.escapeHtml(U.tMain("mosqueModalTitle"))} — ${U.escapeHtml(U.tMain("brandName"))}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -6552,7 +6552,7 @@
     const closeBtn = document.getElementById("gallery-lightbox-close");
 
     const cap = U.pickLang(item.caption, currentLang) || "Nor Kultursenter Harstad";
-    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=11.01") : item.src;
+    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=11.02") : item.src;
 
     if (headTxt) headTxt.textContent = gUi.lightboxTitle;
     if (imgEl) {
@@ -6641,12 +6641,12 @@
       }
       gridEl.innerHTML = items.map((p, idx) => {
         const cap = U.pickLang(p.caption, currentLang) || "Nor Kultursenter Harstad";
-        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=11.01") : p.src;
+        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=11.02") : p.src;
         return `
         <div class="gallery-card">
           <button type="button" class="gallery-media-btn" data-gal-lightbox-idx="${idx}" aria-label="${U.escapeHtml(gUi.viewPhoto + ": " + cap)}">
             <div class="gallery-media-wrap">
-              <img ${respImgAttrs(safeSrc, "images/logo-main.png?v=11.01", "(max-width: 640px) 90vw, 360px", { width: 400, height: 260 })} alt="${U.escapeHtml(cap)}" />
+              <img ${respImgAttrs(safeSrc, "images/logo-main.png?v=11.02", "(max-width: 640px) 90vw, 360px", { width: 400, height: 260 })} alt="${U.escapeHtml(cap)}" />
               ${U.watermarkImgHtml(p.src, p.cleanWatermark)}
             </div>
           </button>
@@ -7231,7 +7231,7 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;color:#000;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.01" style="width:50px;height:50px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=11.02" style="width:50px;height:50px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13.5pt;">${U.escapeHtml(ui.printHead)}</h2>
             <div style="font-size:8.5pt;color:#333;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -7307,7 +7307,7 @@
             <div class="aa-card-top">
               <span class="aa-year-pill">${U.escapeHtml(d.year || "—")}</span>
               <span class="aa-cat-badge cat-${U.escapeHtml(d.category || "annual_report")}">${U.escapeHtml(catLbl)}</span>
-              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=11.01" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
+              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=11.02" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
             </div>
             <h4 class="aa-title">${U.escapeHtml(titleTxt)}</h4>
             ${sumTxt ? `<p class="aa-summary">${U.escapeHtml(sumTxt)}</p>` : ""}
@@ -7347,7 +7347,7 @@
       const contentHtml = resolveAboutPageHtml();
       panelHtml = `
         <div style="text-align:center;margin-bottom:14px;">
-          <img src="images/logo-main.png?v=11.01" alt="Logo" width="88" height="88" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
+          <img src="images/logo-main.png?v=11.02" alt="Logo" width="88" height="88" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
         </div>
         <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(contentHtml)}</div>
         ${showArchive ? `
@@ -7562,7 +7562,7 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
-          <img src="images/logo-main.png?v=11.01" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=11.02" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
           <div>
             <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true))}</div>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -8358,15 +8358,31 @@
     ku: { iconLabel: "Ansîklopediya Îslamî", modalTitle: "📚 Ansîklopediya Îslamî & Bakurê Norwêcê" }
   };
   let _encLoadPromise = null;
-  function ensureEncyclopediaLoaded() {
-    if (window.NKS_ENCYCLOPEDIA_ENTRIES && window.NKS_ENCYCLOPEDIA_UI) return Promise.resolve(true);
-    if (_encLoadPromise) return _encLoadPromise;
-    _encLoadPromise = new Promise((resolve) => {
+  function loadScriptOnce(src) {
+    return new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/encyclopedia-data.js?v=11.01";
+      s.src = src;
       s.onload = () => resolve(true);
-      s.onerror = () => { _encLoadPromise = null; resolve(false); };
+      s.onerror = () => resolve(false);
       document.head.appendChild(s);
+    });
+  }
+  function ensureEncyclopediaLoaded() {
+    if (window.NKS_ENCYCLOPEDIA_ENTRIES && window.NKS_ENCYCLOPEDIA_UI && window.NKS_DIALOGUE_ENTRIES) {
+      return Promise.resolve(true);
+    }
+    if (_encLoadPromise) return _encLoadPromise;
+    const jobs = [];
+    if (!window.NKS_ENCYCLOPEDIA_ENTRIES || !window.NKS_ENCYCLOPEDIA_UI) {
+      jobs.push(loadScriptOnce("js/encyclopedia-data.js?v=11.02"));
+    }
+    if (!window.NKS_DIALOGUE_ENTRIES || !window.NKS_DIALOGUE_UI) {
+      jobs.push(loadScriptOnce("js/encyclopedia-dialogue.js?v=11.02"));
+    }
+    _encLoadPromise = Promise.all(jobs).then((results) => {
+      const ok = !!(window.NKS_ENCYCLOPEDIA_ENTRIES && window.NKS_ENCYCLOPEDIA_UI);
+      if (!ok) _encLoadPromise = null;
+      return ok;
     });
     return _encLoadPromise;
   }
@@ -8380,7 +8396,7 @@
     if (_igLoadPromise) return _igLoadPromise;
     _igLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/interactive-guides.js?v=11.01";
+      s.src = "js/interactive-guides.js?v=11.02";
       s.onload = () => resolve(!!(window.NKS_INTERACTIVE_GUIDES && window.NKS_INTERACTIVE_GUIDES.renderInto));
       s.onerror = () => { _igLoadPromise = null; resolve(false); };
       document.head.appendChild(s);
@@ -8416,9 +8432,9 @@
           <p>${U.escapeHtml(fb.s)}</p>
         </div>
         <div class="ig-hub-grid">
-          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=11.01" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
-          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=11.01" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
-          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=11.01" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
+          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=11.02" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
+          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=11.02" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
+          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=11.02" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
         </div>
       </div>`;
   }
@@ -8941,7 +8957,7 @@
     body.innerHTML = `
       ${topTabsHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=11.01" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=11.02" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -8998,7 +9014,11 @@
   function getAllEncyclopediaEntries() {
     const cms = getSiteCms();
     const ovMap = cms.encyclopediaOverrides || {};
-    const builtin = (Array.isArray(window.NKS_ENCYCLOPEDIA_ENTRIES) ? window.NKS_ENCYCLOPEDIA_ENTRIES : [])
+    const rawBuiltin = [
+      ...(Array.isArray(window.NKS_ENCYCLOPEDIA_ENTRIES) ? window.NKS_ENCYCLOPEDIA_ENTRIES : []),
+      ...(Array.isArray(window.NKS_DIALOGUE_ENTRIES) ? window.NKS_DIALOGUE_ENTRIES : [])
+    ];
+    const builtin = rawBuiltin
       .filter(e => e && !(ovMap[e.id] && ovMap[e.id].hidden))
       .map(e => {
         const ov = ovMap[e.id];
@@ -9018,13 +9038,19 @@
     return combined.filter(e => {
       if (e.cat === "north_norway" && vis.encyclopediaNorthNorway === false) return false;
       if (e.cat === "foundations" && vis.encyclopediaFoundations === false) return false;
+      if (e.cat === "dialogue_apologetics" && vis.encyclopediaDialogue === false) return false;
       return true;
     });
   }
 
+  let encDialoguePath = "all";
+  let encDialogueScholar = "all";
+  let encOpenEntryId = "";
+
   const ENC_CAT_ICON_MAP = {
     all: "encyclopedia",
     foundations: "faith",
+    dialogue_apologetics: "contact",
     north_norway: "north-norway",
     islam_pillars: "kaaba",
     iman_pillars: "faith",
@@ -9133,20 +9159,38 @@
       return;
     }
     const rawEncUi = (window.NKS_ENCYCLOPEDIA_UI && (window.NKS_ENCYCLOPEDIA_UI[currentLang] || window.NKS_ENCYCLOPEDIA_UI.nb)) || {};
+    const dlgUi = (window.NKS_DIALOGUE_UI && (window.NKS_DIALOGUE_UI[currentLang] || window.NKS_DIALOGUE_UI.nb)) || {};
+    const dlgScholars = Array.isArray(window.NKS_DIALOGUE_SCHOLARS) ? window.NKS_DIALOGUE_SCHOLARS : [];
+    const scholarById = {};
+    dlgScholars.forEach(sc => { if (sc && sc.id) scholarById[sc.id] = sc; });
+
     const ui = mergeUiWithCms("encyclopedia", rawEncUi);
-    const cats = ui.cats || {};
+    const cats = { ...(ui.cats || {}), dialogue_apologetics: dlgUi.catLabel || "💬 Interfaith Dialogue & Answers" };
     const vis = (S.get().visibility) || {};
     const showNorth = vis.encyclopediaNorthNorway !== false;
     const showFound = vis.encyclopediaFoundations !== false;
+    const showDialogue = vis.encyclopediaDialogue !== false;
     if (!showNorth && encActiveCat === "north_norway") encActiveCat = "all";
     if (!showFound && encActiveCat === "foundations") encActiveCat = "all";
+    if (!showDialogue && encActiveCat === "dialogue_apologetics") encActiveCat = "all";
 
+    const isDialogueMode = encActiveCat === "dialogue_apologetics";
     const allEntries = getAllEncyclopediaEntries();
     const q = encSearchQuery.trim().toLowerCase();
     const filtered = allEntries.filter(item => {
       if (encActiveCat !== "all" && item.cat !== encActiveCat) return false;
+      if (isDialogueMode) {
+        if (encDialoguePath !== "all" && item.path && item.path !== encDialoguePath) return false;
+        if (encDialoguePath !== "all" && !item.path) return false;
+        if (encDialogueScholar !== "all") {
+          const sList = Array.isArray(item.scholars) ? item.scholars : (item.scholar ? [item.scholar] : []);
+          if (!sList.includes(encDialogueScholar)) return false;
+        }
+      }
       if (!q) return true;
-      const hay = `${U.pickLang(item.title, currentLang)} ${U.pickLang(item.body, currentLang)} ${U.pickLang(item.title, "ar")} ${U.pickLang(item.title, "nb")}`.toLowerCase();
+      const claimHay = item.claim ? `${U.pickLang(item.claim, currentLang)} ${U.pickLang(item.claim, "ar")} ${U.pickLang(item.claim, "nb")}` : "";
+      const schHay = (Array.isArray(item.scholars) ? item.scholars : []).map(id => scholarById[id] ? `${U.pickLang(scholarById[id].name, currentLang)} ${U.pickLang(scholarById[id].name, "ar")}` : id).join(" ");
+      const hay = `${U.pickLang(item.title, currentLang)} ${claimHay} ${U.pickLang(item.body, currentLang)} ${schHay} ${U.pickLang(item.title, "ar")} ${U.pickLang(item.title, "nb")}`.toLowerCase();
       return hay.includes(q);
     });
 
@@ -9167,7 +9211,7 @@
     });
     const showEnumsTable = showNorth && (encActiveCat === "north_norway" || (q && filteredEnums.length > 0));
 
-    const catOrder = ["all", ...(showFound ? ["foundations"] : []), ...(showNorth ? ["north_norway"] : []), "islam_pillars", "iman_pillars", "worship", "family_ethics"];
+    const catOrder = ["all", ...(showDialogue ? ["dialogue_apologetics"] : []), ...(showFound ? ["foundations"] : []), ...(showNorth ? ["north_norway"] : []), "islam_pillars", "iman_pillars", "worship", "family_ethics"];
     const catCounts = {};
     catOrder.forEach(c => {
       catCounts[c] = c === "all" ? allEntries.length : allEntries.filter(e => e.cat === c).length;
@@ -9176,11 +9220,22 @@
     const isNorthMode = encActiveCat === "north_norway";
     const origin = getSiteOriginUrl();
 
+    const entryById = {};
+    allEntries.forEach(e => { if (e && e.id) entryById[e.id] = e; });
+
     const cardsHtml = filtered.length ? filtered.map((item, idx) => {
       const tStr = U.pickLang(item.title, currentLang);
+      const claimStr = item.claim ? U.pickLang(item.claim, currentLang) : "";
       const bStr = U.pickLang(item.body, currentLang);
       const catLabel = cats[item.cat] || item.cat;
       const isNorthItem = item.cat === "north_norway";
+      const isDlgItem = item.cat === "dialogue_apologetics";
+      const itemScholars = (Array.isArray(item.scholars) ? item.scholars : (item.scholar ? [item.scholar] : []))
+        .map(sid => scholarById[sid])
+        .filter(Boolean);
+      const nextEntry = (isDlgItem && item.nextId && entryById[item.nextId]) ? entryById[item.nextId] : null;
+      const isOpen = (encOpenEntryId && encOpenEntryId === item.id) || (!encOpenEntryId && idx === 0 && (q || encActiveCat !== "all"));
+
       const qRef = String(item.quranRefs || "").trim();
       const hRef = String(item.hadithRefs || "").trim();
       const sRef = String(item.sources || "").trim();
@@ -9192,35 +9247,104 @@
           ${hRef ? `<div class="enc-doc-row"><strong>${U.escapeHtml(ui.hadithLbl || "📜 Sunnah:")}</strong> <span dir="rtl" lang="ar">${U.escapeHtml(hRef)}</span></div>` : ""}
           ${sRef ? `<div class="enc-doc-row enc-doc-sources"><strong>${U.escapeHtml(ui.sourceLbl || "📚 Sources:")}</strong> <span>${U.escapeHtml(sRef)}</span></div>` : ""}
         </div>` : "";
+      const claimHtml = claimStr ? `
+        <div class="dlg-claim-box">
+          <strong>${U.escapeHtml(dlgUi.claimLbl || "❓ Question:")}</strong>
+          <p>${U.escapeHtml(claimStr)}</p>
+        </div>` : "";
+      const scholarsChipsHtml = itemScholars.length ? `
+        <div class="dlg-scholars-row">
+          <span class="dlg-scholars-lbl">${U.escapeHtml(dlgUi.scholarsTag || "🎓 Scholars:")}</span>
+          ${itemScholars.map(sc => `<button type="button" class="dlg-scholar-chip" data-dlg-scholar="${U.escapeHtml(sc.id)}">${U.escapeHtml(U.pickLang(sc.name, currentLang))}</button>`).join("")}
+        </div>` : "";
+      const nextPathHtml = nextEntry ? `
+        <button type="button" class="btn btn-gold btn-sm dlg-next-btn" data-dlg-jump="${U.escapeHtml(nextEntry.id)}">
+          ${U.escapeHtml(dlgUi.nextStepBtn || "Next →")}
+        </button>` : "";
+
       const waMsg = [
         `📚 *${tStr}*`,
+        claimStr ? `❓ ${claimStr}` : "",
         bStr,
         qRef ? `📖 ${qRef}` : "",
         hRef ? `📜 ${hRef}` : "",
         sRef ? `📚 ${sRef}` : "",
         "",
         `🏛️ ${U.tMain("brandName")} – Harstad`,
-        `🔗 ${origin}?open=encyclopedia${isNorthItem ? "&mode=north" : ""}`
+        `🔗 ${origin}?open=encyclopedia${isNorthItem ? "&mode=north" : (isDlgItem ? "&mode=dialogue" : "")}`
       ].filter(Boolean).join("\n");
       return `
-        <details class="enc-item ${isNorthItem ? "is-north" : ""}" ${idx === 0 && (q || encActiveCat !== "all") ? "open" : ""}>
+        <details class="enc-item ${isNorthItem ? "is-north" : ""} ${isDlgItem ? "is-dialogue" : ""}" id="enc-card-${U.escapeHtml(item.id)}" ${isOpen ? "open" : ""}>
           <summary>
             <span class="enc-sum-title">${nksIcoImg(ENC_CAT_ICON_MAP[item.cat] || "encyclopedia", "enc-item-ico")}<span>${U.escapeHtml(tStr)}</span></span>
             <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
               ${hasDoc ? `<span class="enc-verified-pill">✓</span>` : ""}
-              <span class="hg-badge ${isNorthItem ? "is-green" : ""}">${U.escapeHtml(catLabel)}</span>
+              <span class="hg-badge ${isNorthItem ? "is-green" : (isDlgItem ? "is-gold" : "")}">${U.escapeHtml(catLabel)}</span>
             </span>
           </summary>
           <div class="enc-item-body">
+            ${claimHtml}
+            ${isDlgItem && dlgUi.answerLbl ? `<div class="dlg-answer-head">${U.escapeHtml(dlgUi.answerLbl)}</div>` : ""}
             <div class="enc-item-text">${U.escapeHtml(bStr)}</div>
+            ${scholarsChipsHtml}
             ${docHtml}
             <div class="enc-item-foot">
               <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waMsg)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
               <button type="button" class="btn btn-outline btn-sm enc-ask-qaf-topic" data-qaf-q="${U.escapeHtml(tStr)}" data-qaf-north="${isNorthItem ? "1" : "0"}">${nksIcoImg("qaf-ai", "nks-ico-inline")} ${U.escapeHtml(stripLeadingEmoji(ui.qafBtn || "Qaf AI ↗"))}</button>
+              ${nextPathHtml}
             </div>
           </div>
         </details>`;
     }).join("") : `<div class="alert-box alert-warn">${U.escapeHtml(ui.empty || "")}</div>`;
+
+    const activeScholarObj = (encDialogueScholar !== "all" && scholarById[encDialogueScholar]) ? scholarById[encDialogueScholar] : null;
+    const dlgEntriesAll = allEntries.filter(e => e.cat === "dialogue_apologetics");
+    const dialogueControlsHtml = (isDialogueMode && showDialogue) ? `
+      <div class="dlg-charter-box">
+        <h4>${U.escapeHtml(dlgUi.charterTitle || "")}</h4>
+        <blockquote class="dlg-charter-verse">${U.escapeHtml(dlgUi.charterVerse || "")}</blockquote>
+        <p>${U.escapeHtml(dlgUi.charterBody || "")}</p>
+      </div>
+
+      ${Array.isArray(dlgUi.rules) && dlgUi.rules.length ? `
+        <details class="dlg-rules-card">
+          <summary>${U.escapeHtml(dlgUi.rulesTitle || "")}</summary>
+          <ul class="dlg-rules-list">${dlgUi.rules.map(r => `<li>${U.escapeHtml(r)}</li>`).join("")}</ul>
+        </details>` : ""}
+
+      <div class="dlg-filter-panel">
+        <div class="dlg-filter-group">
+          <div class="dlg-filter-lbl">${U.escapeHtml(dlgUi.pathsLbl || "")}</div>
+          <div class="filter-pills" style="margin:0;">
+            <button type="button" class="filter-pill ${encDialoguePath === "all" ? "active" : ""}" data-dlg-path="all">${U.escapeHtml(dlgUi.allPaths || "All")} (${dlgEntriesAll.length})</button>
+            ${["christian_dialogue", "western_misconceptions", "rational_faith"].map(pk => {
+              const pCnt = dlgEntriesAll.filter(e => e.path === pk).length;
+              return `<button type="button" class="filter-pill ${encDialoguePath === pk ? "active" : ""}" data-dlg-path="${pk}">${U.escapeHtml((dlgUi.paths && dlgUi.paths[pk]) || pk)} (${pCnt})</button>`;
+            }).join("")}
+          </div>
+        </div>
+        <div class="dlg-filter-group">
+          <div class="dlg-filter-lbl">${U.escapeHtml(dlgUi.scholarsLbl || "")}</div>
+          <div class="filter-pills" style="margin:0;">
+            <button type="button" class="filter-pill ${encDialogueScholar === "all" ? "active" : ""}" data-dlg-scholar="all">${U.escapeHtml(dlgUi.allScholars || "All Scholars")}</button>
+            ${dlgScholars.map(sc => `<button type="button" class="filter-pill ${encDialogueScholar === sc.id ? "active" : ""}" data-dlg-scholar="${U.escapeHtml(sc.id)}">🎓 ${U.escapeHtml(U.pickLang(sc.name, currentLang))}</button>`).join("")}
+          </div>
+        </div>
+        ${activeScholarObj ? `
+          <div class="dlg-scholar-spotlight">
+            <strong>🎓 ${U.escapeHtml(U.pickLang(activeScholarObj.name, currentLang))}</strong>
+            <p>${U.escapeHtml(U.pickLang(activeScholarObj.focus, currentLang))}</p>
+          </div>` : ""}
+      </div>` : "";
+
+    const dialogueAskBoxHtml = (isDialogueMode && showDialogue) ? `
+      <div class="dlg-ask-box">
+        <div>
+          <strong>${U.escapeHtml(dlgUi.askNewTitle || "")}</strong>
+          <p>${U.escapeHtml(dlgUi.askNewDesc || "")}</p>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" id="btn-enc-ask-dialogue-q">${U.escapeHtml(dlgUi.askNewBtn || "Ask Question")}</button>
+      </div>` : "";
 
     const enumsHtml = showEnumsTable ? `
       <div class="enc-enum-box">
@@ -9257,10 +9381,11 @@
       ${buildInteractiveGuidesHubHtml(vis)}
       <p class="alert-box alert-info" style="font-size:0.86rem;margin-bottom:12px;">${U.escapeHtml(ui.subtitle || "")}</p>
 
-      ${showNorth ? `
+      ${(showNorth || showDialogue) ? `
         <div class="enc-mode-bar">
-          <button type="button" class="enc-mode-btn ${!isNorthMode ? "active" : ""}" data-enc-cat="all">${nksIcoImg("encyclopedia", "enc-cat-ico")}<span>${U.escapeHtml(stripLeadingEmoji(ui.modeAll || "Full Encyclopedia"))}</span></button>
-          <button type="button" class="enc-mode-btn is-north ${isNorthMode ? "active" : ""}" data-enc-cat="north_norway">${nksIcoImg("north-norway", "enc-cat-ico")}<span>${U.escapeHtml(stripLeadingEmoji(ui.modeNorth || "Muslim in Northern Norway"))}</span></button>
+          <button type="button" class="enc-mode-btn ${(!isNorthMode && !isDialogueMode) ? "active" : ""}" data-enc-cat="all">${nksIcoImg("encyclopedia", "enc-cat-ico")}<span>${U.escapeHtml(stripLeadingEmoji(ui.modeAll || "Full Encyclopedia"))}</span></button>
+          ${showDialogue ? `<button type="button" class="enc-mode-btn is-dialogue ${isDialogueMode ? "active" : ""}" data-enc-cat="dialogue_apologetics">${nksIcoImg("contact", "enc-cat-ico")}<span>${U.escapeHtml(stripLeadingEmoji(dlgUi.modeDialogue || "Dialogue & Answers"))}</span></button>` : ""}
+          ${showNorth ? `<button type="button" class="enc-mode-btn is-north ${isNorthMode ? "active" : ""}" data-enc-cat="north_norway">${nksIcoImg("north-norway", "enc-cat-ico")}<span>${U.escapeHtml(stripLeadingEmoji(ui.modeNorth || "Muslim in Northern Norway"))}</span></button>` : ""}
         </div>` : ""}
 
       <div style="margin-bottom:10px;">
@@ -9290,7 +9415,9 @@
         <div id="enc-qaf-reply-box" class="enc-qaf-reply" style="display:none;"></div>
       </div>
 
+      ${dialogueControlsHtml}
       <div class="enc-list">${cardsHtml}</div>
+      ${dialogueAskBoxHtml}
       ${enumsHtml}
 
       <div class="alert-box alert-warn" style="margin-top:16px;font-size:0.82rem;line-height:1.65;">
@@ -9303,7 +9430,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.01" style="width:52px;height:52px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=11.02" style="width:52px;height:52px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -9312,6 +9439,7 @@
         ${filtered.map(item => `
           <div style="margin-bottom:10px;page-break-inside:avoid;border-bottom:1px solid #bbb;padding-bottom:8px;color:#000;">
             <h4 style="margin:0 0 4px;font-size:10.5pt;color:#000;">${U.escapeHtml(item.icon || "")} ${U.escapeHtml(U.pickLang(item.title, currentLang))}</h4>
+            ${item.claim ? `<div style="font-size:9pt;font-weight:700;margin-bottom:4px;color:#000;">${U.escapeHtml(U.pickLang(item.claim, currentLang))}</div>` : ""}
             <div style="font-size:9.2pt;line-height:1.62;white-space:pre-line;color:#111;">${U.escapeHtml(U.pickLang(item.body, currentLang))}</div>
             ${item.quranRefs ? `<div style="font-size:8.2pt;color:#222;margin-top:4px;"><strong>${U.escapeHtml(ui.quranLbl || "Quran:")}</strong> ${U.escapeHtml(item.quranRefs)}</div>` : ""}
             ${item.hadithRefs ? `<div style="font-size:8.2pt;color:#222;margin-top:2px;"><strong>${U.escapeHtml(ui.hadithLbl || "Sunnah:")}</strong> ${U.escapeHtml(item.hadithRefs)}</div>` : ""}
@@ -9361,6 +9489,45 @@
         launchQafAiSearch(btn.dataset.qafQ || "", btn.dataset.qafNorth === "1");
       });
     });
+    body.querySelectorAll("[data-dlg-path]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        encDialoguePath = btn.dataset.dlgPath || "all";
+        encOpenEntryId = "";
+        renderEncyclopediaModal();
+      });
+    });
+    body.querySelectorAll("[data-dlg-scholar]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        encActiveCat = "dialogue_apologetics";
+        encDialogueScholar = btn.dataset.dlgScholar || "all";
+        encOpenEntryId = "";
+        renderEncyclopediaModal();
+      });
+    });
+    body.querySelectorAll("[data-dlg-jump]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.dlgJump || "";
+        const targetObj = entryById[targetId];
+        if (!targetObj) return;
+        encActiveCat = "dialogue_apologetics";
+        encDialoguePath = targetObj.path || "all";
+        encDialogueScholar = "all";
+        encOpenEntryId = targetId;
+        renderEncyclopediaModal();
+        setTimeout(() => {
+          const el = document.getElementById("enc-card-" + targetId);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 60);
+      });
+    });
+    const askDlgBtn = document.getElementById("btn-enc-ask-dialogue-q");
+    if (askDlgBtn) {
+      askDlgBtn.addEventListener("click", () => {
+        closeModal(document.getElementById("modal-encyclopedia"));
+        contactActiveTab = "message";
+        openModal("modal-contact");
+      });
+    }
   }
 
   // =========================================================================
@@ -10098,7 +10265,7 @@
           </div>
           <div class="hg-actions" style="margin-top:10px;padding-top:10px;border-top:1px dashed #dec07c;">
             <a href="${safeHref(dsbPdf.path)}" download="${U.escapeHtml(dsbPdf.filename)}" class="btn btn-primary btn-sm" aria-label="${U.escapeHtml(eb.cta)}">
-              <img src="images/icon-bylaws.png?v=11.01" class="btn-ico-inline" alt="" />
+              <img src="images/icon-bylaws.png?v=11.02" class="btn-ico-inline" alt="" />
               <span>${U.escapeHtml(eb.cta)}</span>
             </a>
             <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waPrepText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
@@ -10342,7 +10509,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.01" style="width:48px;height:48px;border-radius:8px;" />
+          <img src="images/logo-main.png?v=11.02" style="width:48px;height:48px;border-radius:8px;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah)}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -10661,27 +10828,27 @@
     const visSm = (S.get().visibility) || {};
     const svSm = visSm.services || {};
     const links = [
-      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=11.01", svSm.quranReader !== false],
-      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=11.01", svSm.quranSchool !== false],
-      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=11.01", svSm.mosque !== false],
-      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=11.01", svSm.gallery !== false],
-      ["modal-board", "ddBoard", "images/icon-member.png?v=11.01", svSm.board !== false],
-      ["modal-about", "ddAbout", "images/icon-about.png?v=11.01", svSm.about !== false],
-      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=11.01", visSm.annualArchive !== false],
-      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=11.01", svSm.bylaws !== false],
-      ["modal-membership", "navMember", "images/icon-member.png?v=11.01", svSm.membership !== false],
-      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=11.01", svSm.donate !== false],
-      ["modal-news-archive", "navNews", "images/icon-about.png?v=11.01", visSm.news !== false],
-      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=11.01", visSm.prayerMonthlyBtn !== false],
-      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=11.01", visSm.prayerHolidayBar !== false],
-      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=11.01", svSm.encyclopedia !== false],
-      ["modal-deals", "__deals__", "images/icon-deals.png?v=11.01", svSm.deals !== false],
-      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=11.01", visSm.fuelPrices !== false],
-      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=11.01", svSm.harstadGuide !== false],
-      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=11.01", svSm.janazah !== false],
-      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=11.01", svSm.zakat !== false],
-      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=11.01", svSm.privacy !== false],
-      ["modal-contact", "navContact", "images/icon-contact.png?v=11.01", svSm.contact !== false]
+      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=11.02", svSm.quranReader !== false],
+      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=11.02", svSm.quranSchool !== false],
+      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=11.02", svSm.mosque !== false],
+      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=11.02", svSm.gallery !== false],
+      ["modal-board", "ddBoard", "images/icon-member.png?v=11.02", svSm.board !== false],
+      ["modal-about", "ddAbout", "images/icon-about.png?v=11.02", svSm.about !== false],
+      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=11.02", visSm.annualArchive !== false],
+      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=11.02", svSm.bylaws !== false],
+      ["modal-membership", "navMember", "images/icon-member.png?v=11.02", svSm.membership !== false],
+      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=11.02", svSm.donate !== false],
+      ["modal-news-archive", "navNews", "images/icon-about.png?v=11.02", visSm.news !== false],
+      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=11.02", visSm.prayerMonthlyBtn !== false],
+      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=11.02", visSm.prayerHolidayBar !== false],
+      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=11.02", svSm.encyclopedia !== false],
+      ["modal-deals", "__deals__", "images/icon-deals.png?v=11.02", svSm.deals !== false],
+      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=11.02", visSm.fuelPrices !== false],
+      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=11.02", svSm.harstadGuide !== false],
+      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=11.02", svSm.janazah !== false],
+      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=11.02", svSm.zakat !== false],
+      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=11.02", svSm.privacy !== false],
+      ["modal-contact", "navContact", "images/icon-contact.png?v=11.02", svSm.contact !== false]
     ].filter(x => x[3]);
 
     const getSitemapLabel = (key) => {
@@ -10701,7 +10868,7 @@
       <div class="board-grid">
         ${links.map(([mid, key, ico]) => `
           <button type="button" class="btn btn-outline" style="justify-content:flex-start;gap:10px;align-items:center;" ${mid === "__open_archive__" ? 'data-open-about-archive="1"' : `data-modal="${mid}"`}>
-            <img src="${safeImg(ico, "images/icon-about.png?v=11.01")}" class="sm-ico" width="20" height="20" alt="" />
+            <img src="${safeImg(ico, "images/icon-about.png?v=11.02")}" class="sm-ico" width="20" height="20" alt="" />
             <span>${U.escapeHtml(getSitemapLabel(key))}</span>
           </button>
         `).join("")}
@@ -10780,8 +10947,22 @@
       ]);
 
       const todayIso = getTodayHarstadISO();
+      const refId = `NKS-${todayIso.slice(0, 4)}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+      const refLblMap = {
+        nb: "Referansenummer:",
+        en: "Reference ID:",
+        ar: "الرقم المرجعي للمتابعة:",
+        so: "Lambarka Tixraaca:",
+        tr: "Takip Numarası:",
+        ku: "Jimareya Şopandinê:",
+        ur: "ریفرنس نمبر:",
+        fa: "شماره پیگیری:",
+        ps: "د تعقیب شمېره:"
+      };
+      const refLbl = refLblMap[currentLang] || refLblMap.nb;
       const lines = [
-        `[${deptTagNb} / ${deptTagAr}]`,
+        `[${deptTagNb} / ${deptTagAr}] (${refId})`,
+        `Referanse / الرقم المرجعي: ${refId}`,
         `Dato / التاريخ: ${todayIso}`,
         `Navn / الاسم الكامل: ${fullName}`,
         `Telefon / رقم الهاتف: ${phone}`,
@@ -10811,7 +10992,7 @@
       }
 
       const bodyText = lines.join("\n");
-      const mailSubject = `[${deptTagNb} / ${deptTagAr}] ${titleNb || topicNb} — ${fullName}`;
+      const mailSubject = `[${refId}] [${deptTagNb} / ${deptTagAr}] ${titleNb || topicNb} — ${fullName}`;
       const mailtoHref = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(bodyText)}`;
 
       let sentViaWebhook = false;
@@ -10821,6 +11002,7 @@
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
+              refId,
               department: deptKey,
               website_hp: "",
               subject: mailSubject,
@@ -10840,6 +11022,7 @@
       const confirmMsg = sentViaWebhook ? ct.sentDirectOk : ct.sentOk;
       fbEl.innerHTML = `
         <div>✅ ${U.escapeHtml(confirmMsg)}</div>
+        <div class="ct-ref-badge"><span>${U.escapeHtml(refLbl)}</span> <strong dir="ltr">${U.escapeHtml(refId)}</strong></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;">
           ${sentViaWebhook ? "" : `<a href="${U.escapeHtml(mailtoHref)}" class="btn btn-primary btn-sm">✉️ ${U.escapeHtml(ct.openMailBtn)}</a>`}
           <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(bodyText)}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
@@ -10848,7 +11031,7 @@
       `;
 
       if (typeof window.NKS_TOAST === "function") {
-        window.NKS_TOAST(`✅ ${confirmMsg}`, "success", 5500);
+        window.NKS_TOAST(`✅ ${confirmMsg} (${refId})`, "success", 5500);
       }
       if (!sentViaWebhook) {
         window.location.href = mailtoHref;
@@ -11995,7 +12178,7 @@
       }
 
       const encCatBtn = e.target.closest("[data-enc-cat]");
-      if (encCatBtn) { encActiveGuide = ""; encActiveCat = encCatBtn.dataset.encCat || "all"; renderEncyclopediaModal(); return; }
+      if (encCatBtn) { encActiveGuide = ""; encOpenEntryId = ""; encActiveCat = encCatBtn.dataset.encCat || "all"; renderEncyclopediaModal(); return; }
 
       const donTabBtn = e.target.closest("[data-donate-tab]");
       if (donTabBtn) { donateActiveTab = donTabBtn.dataset.donateTab || "recurring"; renderDonateModal(); return; }
@@ -12093,7 +12276,7 @@
       if (img.dataset.fbApplied === "1") return;
       img.dataset.fbApplied = "1";
       img.classList.add("is-fallback-img");
-      img.src = "images/logo-main.png?v=11.01";
+      img.src = "images/logo-main.png?v=11.02";
     }, true);
 
     // Responsive Quran book spread adaptation when rotating phone/tablet
@@ -12185,6 +12368,7 @@
         if (guideParam === "islam" || guideParam === "wudu" || guideParam === "prayer") encActiveGuide = guideParam;
         else if (modeParam === "north" || modeParam === "north_norway") encActiveCat = "north_norway";
         else if (modeParam === "foundations") encActiveCat = "foundations";
+        else if (modeParam === "dialogue" || modeParam === "dialogue_apologetics") encActiveCat = "dialogue_apologetics";
         setTimeout(() => openModal("modal-encyclopedia"), 200);
       } else if (openType === "donate") {
         const tParam = (sp.get("tab") || "").toLowerCase();

@@ -20,7 +20,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=11.01" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=11.02" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -74,6 +74,17 @@
     encHRef:   { nb: "📜 Autentisk Sunnah (henvisning – valgfritt)", en: "📜 Authentic Sunnah Reference (optional)", ar: "📜 الدليل من السنة الصحيحة (اختياري)", so: "📜 Sunnada Saxiixa (ikhtiyaari)", tr: "📜 Sahih Sünnet Delili (isteğe bağlı)", ku: "📜 Delîl ji Sunnetê (bijarte)", ur: "📜 صحیح سنت کی دلیل (اختیاری)", fa: "📜 دلیل از سنت صحیح (اختیاری)", ps: "📜 د صحیح سنت دلیل (اختیاري)" },
     encSRef:   { nb: "📚 Vitenskapelige kilder (valgfritt)", en: "📚 Scholarly Sources (optional)", ar: "📚 المصادر العلمية الموثّقة (اختياري)", so: "📚 Ilaha Cilmiyeed (ikhtiyaari)", tr: "📚 Güvenilir Kaynaklar (isteğe bağlı)", ku: "📚 Çavkaniyên Zanistî (bijarte)", ur: "📚 علمی مصادر (اختیاری)", fa: "📚 منابع علمی معتبر (اختیاری)", ps: "📚 علمي سرچینې (اختیاري)" },
     prAdhan:   { nb: "🔔 Automatisk Adhan-avspilling ved bønnetid", en: "🔔 Automatic Adhan Audio at Prayer Times", ar: "🔔 الأذان التلقائي عند دخول وقت كل صلاة", so: "🔔 Aadaanka Tooska ah Xilliga Salaadda", tr: "🔔 Namaz Vakitlerinde Otomatik Ezan", ku: "🔔 Ezanê Xweber di Dema Nimêjê de", ur: "🔔 ہر نماز کے وقت خودکار اذان", fa: "🔔 پخش خودکار اذان در وقت هر نماز", ps: "🔔 د هر لمانځه پر مهال اتومات اذان" },
+    encDlgVis: {
+      nb: "💬 Vis seksjon «Dialog & svar på spørsmål» i leksikonet",
+      en: "💬 Show «Interfaith Dialogue & Clarifying Misconceptions» Section",
+      ar: "💬 عرض قسم «حوار الأديان ورفع الشبهات» في الموسوعة",
+      so: "💬 Muuji qaybta «Wada-hadalka Diimaha & Jawaabaha»",
+      tr: "💬 Ansiklopedide «Dinler Arası Diyalog & Cevaplar» Bölümünü Göster",
+      ku: "💬 Beşa «Diyalogên Olî & Bersiva Gumanan» nîşan bide",
+      ur: "💬 انسائیکلوپیڈیا میں «بین المذاہب مکالمہ و ازالۂ شبہات» دکھائیں",
+      fa: "💬 نمایش بخش «گفتگوی ادیان و پاسخ به شبهات» در دایره‌المعارف",
+      ps: "💬 په موسوعه کې د «د ادیانو مکالمه او د شبهاتو ځواب» برخه وښایاست"
+    },
     encFndVis: { nb: "🏛️ Vis seksjon «Om Islam, troslære & Tawhid»", en: "🏛️ About Islam, Creed & Tawhid Section", ar: "🏛️ عرض قسم التعريف بالإسلام والعقيدة والتوحيد", so: "🏛️ Qaybta Hordhaca Islaamka & Tawxiidka", tr: "🏛️ İslam'a Giriş & Tevhid Bölümü", ku: "🏛️ Beşa Derbarê Îslamê & Tewhîd", ur: "🏛️ تعارفِ اسلام، عقیدہ اور توحید سیکشن", fa: "🏛️ نمایش بخش آشنایی با اسلام و توحید", ps: "🏛️ د اسلام پېژندنې او توحید برخه" },
     gIslamVis: { nb: "🌙 Interaktiv guide: Hvordan bli muslim", en: "🌙 Interactive Guide: How to Enter Islam", ar: "🌙 الدليل التفاعلي: كيف تدخل في الإسلام", so: "🌙 Hagaha: Sida Loo Soo Galo Islaamka", tr: "🌙 Etkileşimli Rehber: İslam'a Nasıl Girilir", ku: "🌙 Rêbera Çalak: Çawa Dikevin Îslamê", ur: "🌙 انٹرایکٹو گائیڈ: اسلام میں داخل ہونا", fa: "🌙 راهنمای تعاملی: چگونه مسلمان شویم", ps: "🌙 تعاملي لارښود: اسلام ته داخلېدل" },
     gWuduVis:  { nb: "💧 Interaktiv guide: Lær Wudu (10 trinn)", en: "💧 Interactive Guide: Learn Wudu (10 Steps)", ar: "💧 الدليل التفاعلي: تعليم الوضوء (10 خطوات)", so: "💧 Hagaha Waysada (10 Tallaabo)", tr: "💧 Etkileşimli Abdest Rehberi (10 Adım)", ku: "💧 Rêbera Destnimêjê (10 Gav)", ur: "🌙 انٹرایکٹو وضو گائیڈ (10 مراحل)", fa: "💧 راهنمای تعاملی وضو (۱۰ مرحله)", ps: "💧 د اودس تعاملي لارښود (۱۰ پړاوونه)" },
@@ -1018,7 +1029,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.01" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.02" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -1872,7 +1883,7 @@
       return `
       <div class="gallery-card">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.01"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.02"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
@@ -1897,7 +1908,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fbff;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.01" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.02" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -1914,7 +1925,7 @@
         </div>
 
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#fdfaf3;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.01" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.02" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -1934,7 +1945,7 @@
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 10px;">
         <h4 style="margin:0;">${escapeHtml(tMain("tabPhotos"))} (${(STORE.gallery.photos || []).length})</h4>
         <button type="button" class="btn btn-outline btn-sm" id="adm-gal-restore-btn" style="display:inline-flex;align-items:center;gap:6px;">
-          <img src="images/icon-gallery.png?v=11.01" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+          <img src="images/icon-gallery.png?v=11.02" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
           <span>${escapeHtml(gL.restoreBtn)}</span>
         </button>
       </div>
@@ -2321,7 +2332,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.01" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.02" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -2472,7 +2483,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.01" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=11.02" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -4296,7 +4307,7 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.01" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.02" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
         <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
@@ -4508,6 +4519,7 @@
           <div class="form-grid-2">
             <div class="form-group"><label>${escapeHtml(RE.encCat)}</label>
               <select id="enc-cat" class="form-control">
+                <option value="dialogue_apologetics" ${editEnc && editEnc.cat === "dialogue_apologetics" ? "selected" : ""}>${escapeHtml(({nb:"💬 Dialog & svar på spørsmål",en:"💬 Interfaith Dialogue & Answers",ar:"💬 حوار الأديان ورفع الشبهات",so:"💬 Wada-hadalka Diimaha",tr:"💬 Dinler Arası Diyalog",ku:"💬 Diyalogên Olî",ur:"💬 بین المذاہب مکالمہ و ازالۂ شبہات",fa:"💬 گفتگوی ادیان و پاسخ به شبهات",ps:"💬 د ادیانو مکالمه او شبهات"})[lang] || "💬 Interfaith Dialogue & Answers")}</option>
                 <option value="foundations" ${editEnc && editEnc.cat === "foundations" ? "selected" : ""}>${escapeHtml(encUiCats.foundations || "About Islam & Tawhid")}</option>
                 <option value="north_norway" ${!editEnc || editEnc.cat === "north_norway" ? "selected" : ""}>${escapeHtml(encUiCats.north_norway || "Northern Norway")}</option>
                 <option value="islam_pillars" ${editEnc && editEnc.cat === "islam_pillars" ? "selected" : ""}>${escapeHtml(encUiCats.islam_pillars || "5 Pillars of Islam")}</option>
@@ -4523,7 +4535,20 @@
             <div class="form-group"><label>${escapeHtml(ext9("encQRef", lang))}</label><input type="text" id="enc-quran" class="form-control" dir="rtl" value="${editEnc ? escapeHtml(editEnc.quranRefs || "") : ""}" /></div>
             <div class="form-group"><label>${escapeHtml(ext9("encHRef", lang))}</label><input type="text" id="enc-hadith" class="form-control" dir="rtl" value="${editEnc ? escapeHtml(editEnc.hadithRefs || "") : ""}" /></div>
           </div>
-          <div class="form-group"><label>${escapeHtml(ext9("encSRef", lang))}</label><input type="text" id="enc-sources" class="form-control" value="${editEnc ? escapeHtml(editEnc.sources || "") : ""}" /></div>
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(ext9("encSRef", lang))}</label><input type="text" id="enc-sources" class="form-control" value="${editEnc ? escapeHtml(editEnc.sources || "") : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(({nb:"🎓 Lærd / Metode (valgfritt for dialog)",en:"🎓 Referenced Scholar (optional for dialogue)",ar:"🎓 العالِم المرجعي (اختياري لقسم الحوار)",so:"🎓 Caalimka (ikhtiyaari)",tr:"🎓 İlgili Âlim (diyalog için isteğe bağlı)",ku:"🎓 Zana (bijarte)",ur:"🎓 متعلقہ عالم (اختیاری)",fa:"🎓 عالم مرجع (اختیاری)",ps:"🎓 اړوند عالم (اختیاری)"})[lang] || "Scholar (optional)")}</label>
+              <select id="enc-scholar" class="form-control">
+                <option value="">—</option>
+                <option value="deedat" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("deedat") ? "selected" : ""}>Ahmed Deedat / أحمد ديدات</option>
+                <option value="estes" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("estes") ? "selected" : ""}>Yusuf Estes / يوسف إستس</option>
+                <option value="naik" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("naik") ? "selected" : ""}>Dr. Zakir Naik / د. ذاكر نايك</option>
+                <option value="idris" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("idris") ? "selected" : ""}>Prof. Jaafar Sheikh Idris / أ.د. جعفر شيخ إدريس</option>
+                <option value="ameri" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("ameri") ? "selected" : ""}>Dr. Sami Ameri / د. سامي عامري</option>
+                <option value="qunaibi" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("qunaibi") ? "selected" : ""}>Dr. Iyad Qunaibi / د. إياد قنيبي</option>
+              </select>
+            </div>
+          </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
             <button type="button" class="btn btn-gold btn-sm" id="enc-save-item">${escapeHtml(RE.encSave)}</button>
             ${editEnc ? `<button type="button" class="btn btn-outline btn-sm" id="enc-cancel-item">${escapeHtml(RE.encNew)}</button>` : ""}
@@ -4685,7 +4710,7 @@
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.01" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.02" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -5140,6 +5165,8 @@
             quranRefs: (document.getElementById("enc-quran") ? document.getElementById("enc-quran").value.trim() : (list[idx].quranRefs || "")),
             hadithRefs: (document.getElementById("enc-hadith") ? document.getElementById("enc-hadith").value.trim() : (list[idx].hadithRefs || "")),
             sources: (document.getElementById("enc-sources") ? document.getElementById("enc-sources").value.trim() : (list[idx].sources || "")),
+            scholars: (document.getElementById("enc-scholar") && document.getElementById("enc-scholar").value) ? [document.getElementById("enc-scholar").value] : (list[idx].scholars || []),
+            path: cat === "dialogue_apologetics" ? (list[idx].path || "christian_dialogue") : "",
             title: { ...(list[idx].title || {}), ...trT, [lang]: tVal },
             body: { ...(list[idx].body || {}), ...trB, [lang]: bVal }
           };
@@ -5149,8 +5176,10 @@
         list.unshift({
           id: "cenc_" + Date.now(),
           cat,
-          icon: cat === "north_norway" ? "❄️" : "📘",
+          icon: cat === "north_norway" ? "❄️" : (cat === "dialogue_apologetics" ? "💬" : "📘"),
           visible: true,
+          path: cat === "dialogue_apologetics" ? "christian_dialogue" : "",
+          scholars: (document.getElementById("enc-scholar") && document.getElementById("enc-scholar").value) ? [document.getElementById("enc-scholar").value] : [],
           quranRefs: (document.getElementById("enc-quran") ? document.getElementById("enc-quran").value.trim() : ""),
           hadithRefs: (document.getElementById("enc-hadith") ? document.getElementById("enc-hadith").value.trim() : ""),
           sources: (document.getElementById("enc-sources") ? document.getElementById("enc-sources").value.trim() : ""),
@@ -5159,7 +5188,8 @@
         });
       }
       STORE.settings.customEncyclopedia = list;
-      saveStore(); renderAdmSettings(); renderAdmDisplay();
+      logAdminAction("enc_save", tVal);
+      saveStore(false, ["settings"]); notifyQuickSaved(); renderAdmSettings(); renderAdmDisplay();
       if (warn) alert(warn);
     });
 
@@ -6288,6 +6318,7 @@
           ${pill('data-v-sec="donationRecurring"', vis.donationRecurring !== false, escapeHtml(({nb:"🔄 Vis fane for faste månedlige gaver",en:"🔄 Monthly Recurring Donations Tab",ar:"🔄 عرض تبويب التبرع الشهري الثابت",so:"🔄 Tabaruc billeed joogto ah",tr:"🔄 Aylık Düzenli Bağış Sekmesi",ku:"🔄 Beşa Bexşa Mehane",ur:"🔄 ماہانہ مستقل عطیات ٹیب",fa:"🔄 نمایش تب کمک ماهانه ثابت",ps:"🔄 د میاشتنیو مرستو برخه"})[lang] || "🔄 Monthly Recurring Donations Tab"))}
           ${pill('data-v-sec="encyclopediaNorthNorway"', vis.encyclopediaNorthNorway !== false, escapeHtml(({nb:"❄️ Vis seksjon «Muslim i Nord-Norge»",en:"❄️ Muslim in Northern Norway Section",ar:"❄️ عرض قسم المسلم في شمال النرويج",so:"❄️ Qaybta Muslimka Waqooyiga Norway",tr:"❄️ Kuzey Norveç'te Müslüman Bölümü",ku:"❄️ Beşa Misilman li Bakurê Norwêcê",ur:"❄️ شمالی ناروے میں مسلمان سیکشن",fa:"❄️ نمایش بخش مسلمان در شمال ناروی",ps:"❄️ په شمالي ناروې کې د مسلمان برخه"})[lang] || "❄️ Muslim in Northern Norway Section"))}
           ${pill('data-v-sec="encyclopediaFoundations"', vis.encyclopediaFoundations !== false, escapeHtml(ext9("encFndVis", lang)))}
+          ${pill('data-v-sec="encyclopediaDialogue"', vis.encyclopediaDialogue !== false, escapeHtml(ext9("encDlgVis", lang)))}
           ${pill('data-v-sec="guideEnterIslam"', vis.guideEnterIslam !== false, escapeHtml(ext9("gIslamVis", lang)))}
           ${pill('data-v-sec="guideWudu"', vis.guideWudu !== false, escapeHtml(ext9("gWuduVis", lang)))}
           ${pill('data-v-sec="guidePrayer"', vis.guidePrayer !== false, escapeHtml(ext9("gPrayerVis", lang)))}
@@ -6326,8 +6357,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.01" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.01" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.02" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.02" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
@@ -6459,6 +6490,7 @@
           vis.donationRecurring = on;
           vis.encyclopediaNorthNorway = on;
           vis.encyclopediaFoundations = on;
+          vis.encyclopediaDialogue = on;
           vis.guideEnterIslam = on;
           vis.guideWudu = on;
           vis.guidePrayer = on;

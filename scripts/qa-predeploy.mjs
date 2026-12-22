@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Nor Kultursenter Harstad — Automated Pre-Deploy Quality, Syntax & Security Gate
- * Blocks deployment if ANY JS syntax error, zero-byte file, forbidden string,
- * mixed-content URL, inline handler, mismatched ?v= asset version, or JSON error exists.
+ * Nor Kultursenter Harstad — Automated Pre-Deploy Quality, Syntax, Asset & Security Gate
+ * Blocks deployment if ANY JS syntax error, zero-byte file, missing local asset/link (404),
+ * forbidden string, mixed-content URL, inline handler, mismatched ?v= tag, or JSON error exists.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,6 +24,17 @@ function walk(dir) {
   return out;
 }
 
+function checkLocalAsset(ref, sourceRel) {
+  if (!ref || ref === './' || ref === '/') return;
+  if (/^(?:https?:|mailto:|tel:|data:|blob:|#)/i.test(ref)) return;
+  const clean = ref.split('?')[0].split('#')[0].replace(/^\.\//, '');
+  if (!clean) return;
+  const target = path.join(ROOT, clean);
+  if (!fs.existsSync(target)) {
+    errors.push(`Broken local asset/link "${ref}" referenced in ${sourceRel}`);
+  }
+}
+
 const versionFile = path.join(ROOT, 'version.json');
 if (!fs.existsSync(versionFile)) {
   errors.push('Missing version.json in repository root');
@@ -32,6 +43,7 @@ const expectedVer = fs.existsSync(versionFile) ? JSON.parse(fs.readFileSync(vers
 
 const files = walk(ROOT);
 let jsChecked = 0;
+let assetsChecked = 0;
 
 for (const file of files) {
   const ext = path.extname(file).toLowerCase();
@@ -43,7 +55,7 @@ for (const file of files) {
   if (!TEXT_EXTS.has(ext)) continue;
   const txt = fs.readFileSync(file, 'utf8');
 
-  // 0. Real Node.js syntax check on EVERY JavaScript file!
+  // 0. Real Node.js syntax check on EVERY JavaScript file
   if (ext === '.js') {
     try {
       execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' });
@@ -80,7 +92,7 @@ for (const file of files) {
     }
   }
 
-  // 5. Strict HTML CSP & zero inline script/event handlers & duplicate IDs
+  // 5. Strict HTML CSP, zero inline script/handlers, duplicate IDs, and local asset existence
   if (ext === '.html') {
     if (!/Content-Security-Policy/i.test(txt)) {
       errors.push(`Missing Content-Security-Policy meta tag in ${rel}`);
@@ -98,11 +110,35 @@ for (const file of files) {
     for (const [id, cnt] of Object.entries(idCounts)) {
       if (cnt > 1) errors.push(`Duplicate DOM id="${id}" (${cnt}x) in ${rel}`);
     }
+    for (const m of txt.matchAll(/(?:src|href)="([^"]+)"/g)) {
+      assetsChecked += 1;
+      checkLocalAsset(m[1], rel);
+    }
   }
 
-  // 6. Valid JSON files
+  // 6. Valid JSON files + manifest.json icon verification
   if (ext === '.json') {
-    try { JSON.parse(txt); } catch (e) { errors.push(`Invalid JSON in ${rel}: ${e.message}`); }
+    try {
+      const parsed = JSON.parse(txt);
+      if (rel === 'manifest.json' && Array.isArray(parsed.icons)) {
+        for (const ic of parsed.icons) {
+          if (ic && ic.src) {
+            assetsChecked += 1;
+            checkLocalAsset(ic.src, rel);
+          }
+        }
+      }
+    } catch (e) {
+      errors.push(`Invalid JSON in ${rel}: ${e.message}`);
+    }
+  }
+
+  // 7. Verify sw.js CORE_ASSETS exist
+  if (rel === 'sw.js') {
+    for (const m of txt.matchAll(/"(\.\/[^"]+)"/g)) {
+      assetsChecked += 1;
+      checkLocalAsset(m[1], rel);
+    }
   }
 }
 
@@ -110,4 +146,4 @@ if (errors.length) {
   console.error('❌ Pre-deploy QA FAILED:\n - ' + errors.join('\n - '));
   process.exit(1);
 }
-console.log(`✅ Pre-deploy QA PASSED (${files.length} files scanned, ${jsChecked} JS files syntax-checked, version ?v=${expectedVer}).`);
+console.log(`✅ Pre-deploy QA PASSED (${files.length} files, ${jsChecked} JS syntax-checked, ${assetsChecked} local assets verified, version ?v=${expectedVer}).`);
