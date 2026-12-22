@@ -113,7 +113,7 @@ export default {
       });
     }
 
-    return new Response(JSON.stringify({ ok: true, deliveredTo: targetEmail }), {
+    return new Response(JSON.stringify({ ok: true }), {
       status: 200,
       headers: { ...headers, "Content-Type": "application/json" }
     });

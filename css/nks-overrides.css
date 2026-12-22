@@ -4596,24 +4596,6 @@ textarea:focus-visible {
   opacity: 0 !important;
   pointer-events: none !important;
 }
-.ct-routing-pill {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 5px 11px;
-  margin-bottom: 10px;
-  border-radius: 99px;
-  background: #f0f9ff;
-  border: 1px solid #bae6fd;
-  color: #0b2239;
-  font-size: 0.79rem;
-  font-weight: 700;
-}
-.ct-routing-pill strong {
-  color: #075985;
-  font-weight: 800;
-}
 .btn-ics-prayer {
   display: inline-flex !important;
   align-items: center !important;

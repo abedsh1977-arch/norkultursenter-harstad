@@ -1,0 +1,21 @@
+===========================================================================
+NOR KULTURSENTER HARSTAD — STAGING BRANCH & PULL REQUEST QA GUIDE
+دليل استخدام فرع التجربة (staging) وطلبات الدمج (Pull Request) قبل النشر الحي
+===========================================================================
+
+Why use a staging branch or Pull Request?
+Every push or Pull Request to `staging` or `main` automatically runs
+`Pre-Deploy QA & Security Gate` (real `node --check` on every JS file,
+zero-byte file detection, CSP check, version parity, and legacy-term check).
+
+Quick 3-Step Safe Release Flow on GitHub:
+1) Create a `staging` branch once from `main` (in GitHub branch dropdown).
+2) Upload new update files to `staging` first, then open a Pull Request
+   from `staging` -> `main`.
+3) Wait ~20 seconds for the green check (✅ Pre-Deploy QA & Security Gate)
+   on the Pull Request, then click "Merge pull request" to publish live to
+   https://norkultursenter.no safely.
+
+Optional Branch Protection (Recommended):
+GitHub -> Settings -> Branches -> Add branch protection rule for `main` ->
+Enable "Require status checks to pass before merging" -> select `qa-gate`.

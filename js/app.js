@@ -35,7 +35,7 @@
   }
 
   function nksIcoImg(iconKey, cls) {
-    return `<img src="images/icon-${iconKey}.png?v=11.00" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
+    return `<img src="images/icon-${iconKey}.png?v=11.01" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
   }
 
   function getSiteCms() {
@@ -673,13 +673,13 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=11.00" class="wa-ico-img" alt="" />';
+    return '<img src="images/icon-whatsapp.png?v=11.01" class="wa-ico-img" alt="" />';
   }
   function printIconImgHtml() {
-    return '<img src="images/icon-print.png?v=11.00" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-print.png?v=11.01" class="act-ico-img" alt="" />';
   }
   function calIconImgHtml() {
-    return '<img src="images/icon-calendar.png?v=11.00" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-calendar.png?v=11.01" class="act-ico-img" alt="" />';
   }
 
   function updateWaIcsLabels() {
@@ -1230,7 +1230,7 @@
               <p style="margin:8px 0 0;font-size:0.85rem;color:var(--ink-muted);line-height:1.6;">${U.escapeHtml(desc)}</p>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px dashed var(--border);">
-              <span class="deal-meta-dates date-with-ico"><img src="images/icon-calendar.png?v=11.00" class="date-ico-inline" alt="" /><span>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span></span>
+              <span class="deal-meta-dates date-with-ico"><img src="images/icon-calendar.png?v=11.01" class="date-ico-inline" alt="" /><span>${U.escapeHtml(ui.weekPrefix)} ${wk.weekNum} (${U.escapeHtml(wk.rangeDisp)})</span></span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(ui.openWeeklyBtn)}</a>
                 <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
@@ -1696,7 +1696,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = (await loadImg("images/logo-main.png?v=11.00")) || (await loadImg("images/logo-main.png?v=11.00"));
+    const logoIm = (await loadImg("images/logo-main.png?v=11.01")) || (await loadImg("images/logo-main.png?v=11.01"));
     if (logoIm) {
       const logoSize = 124;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -2112,7 +2112,7 @@
       const pTitle = kSet[0] ? pickPillarLangOrDefault(pl.title, kSet[0]) : U.pickLang(pl.title, currentLang);
       const pDesc = kSet[1] ? pickPillarLangOrDefault(pl.desc, kSet[1]) : U.pickLang(pl.desc, currentLang);
       const pBtn = kSet[2] ? pickPillarLangOrDefault(pl.btnLabel, kSet[2]) : U.pickLang(pl.btnLabel, currentLang);
-      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=11.00" : pl.icon) || "images/icon-about.png?v=11.00";
+      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=11.01" : pl.icon) || "images/icon-about.png?v=11.01";
       return `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
         <div class="pillar-main-row">
@@ -2121,7 +2121,7 @@
             <p dir="auto">${U.escapeHtml(pDesc)}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${safeImg(iconRaw, "images/icon-about.png?v=11.00")}" alt="" loading="lazy" />
+            <img src="${safeImg(iconRaw, "images/icon-about.png?v=11.01")}" alt="" loading="lazy" />
           </div>
         </div>
         <div class="pillar-footer-row">
@@ -2382,7 +2382,7 @@
           <h3 class="occasion-title">${U.escapeHtml(titleStr)}</h3>
           <p class="occasion-msg">${U.escapeHtml(msgStr)}</p>
           <div class="occasion-foot">
-            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.00" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date || "")}</span></span>
+            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.01" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date || "")}</span></span>
             <button type="button" class="btn-wa-share occasion-wa-btn" data-wa-greeting="${U.escapeHtml(item.id)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
           </div>
         </div>
@@ -3693,7 +3693,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <img src="images/logo-main.png?v=11.00" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
+            <img src="images/logo-main.png?v=11.01" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" />
             <div>
               <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle)} (${spanLabel})</h2>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -3728,7 +3728,7 @@
   // =========================================================================
   // 4C. AUTOMATIC PRAYER-TIME ADHAN ENGINE (audio/athan.mp3 + 9 Languages)
   // =========================================================================
-  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=11.00";
+  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=11.01";
   const ADHAN_SILENT_WAV = "data:audio/wav;base64,UklGRmQBAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
   const ADHAN_PREF_KEY = "nks_adhan_enabled_v1";
   const ADHAN_LAST_KEY = "nks_adhan_last_played_v1";
@@ -3963,7 +3963,7 @@
       const pName = U.tMain(prayerKey);
       const n = new Notification(ui.notifTitle.replace("{p}", pName), {
         body: ui.notifBody.replace("{p}", pName).replace("{t}", timeStr || ""),
-        icon: "images/logo-main.png?v=11.00",
+        icon: "images/logo-main.png?v=11.01",
         tag: `nks-adhan-${prayerKey}`
       });
       n.onclick = () => { try { window.focus(); } catch {} };
@@ -4711,7 +4711,7 @@
         </div>
         <div class="news-body">
           <div class="news-meta">
-            <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.00" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+            <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.01" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
             ${pdfBadge}
           </div>
           <h3 class="news-card-title">${U.escapeHtml(titleStr)}</h3>
@@ -4837,7 +4837,7 @@
       bodyEl.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:0.85rem;color:var(--ink-muted);">
           <span class="board-role-badge">${U.escapeHtml(getCategoryLabel(item.category))}</span>
-          <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.00" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+          <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.01" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
         </div>
         <div class="article-inline-img-wrap" style="margin-top:0;">
           <img src="${safeImg(item.image, "images/mosque-exterior.jpg")}" class="inline-photo" alt="" />
@@ -4860,7 +4860,7 @@
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:14px;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <img src="images/logo-main.png?v=11.00" style="width:54px;height:54px;border-radius:8px;" />
+            <img src="images/logo-main.png?v=11.01" style="width:54px;height:54px;border-radius:8px;" />
             <div>
               <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(U.tMain("footerOrgName"))}</div>
               <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -4939,7 +4939,7 @@
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=11.00" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=11.01" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -6398,7 +6398,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.00" style="width:54px;height:54px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=11.01" style="width:54px;height:54px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:14pt;color:#0b2239;">${U.escapeHtml(U.tMain("mosqueModalTitle"))} — ${U.escapeHtml(U.tMain("brandName"))}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -6552,7 +6552,7 @@
     const closeBtn = document.getElementById("gallery-lightbox-close");
 
     const cap = U.pickLang(item.caption, currentLang) || "Nor Kultursenter Harstad";
-    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=11.00") : item.src;
+    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=11.01") : item.src;
 
     if (headTxt) headTxt.textContent = gUi.lightboxTitle;
     if (imgEl) {
@@ -6641,12 +6641,12 @@
       }
       gridEl.innerHTML = items.map((p, idx) => {
         const cap = U.pickLang(p.caption, currentLang) || "Nor Kultursenter Harstad";
-        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=11.00") : p.src;
+        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=11.01") : p.src;
         return `
         <div class="gallery-card">
           <button type="button" class="gallery-media-btn" data-gal-lightbox-idx="${idx}" aria-label="${U.escapeHtml(gUi.viewPhoto + ": " + cap)}">
             <div class="gallery-media-wrap">
-              <img ${respImgAttrs(safeSrc, "images/logo-main.png?v=11.00", "(max-width: 640px) 90vw, 360px", { width: 400, height: 260 })} alt="${U.escapeHtml(cap)}" />
+              <img ${respImgAttrs(safeSrc, "images/logo-main.png?v=11.01", "(max-width: 640px) 90vw, 360px", { width: 400, height: 260 })} alt="${U.escapeHtml(cap)}" />
               ${U.watermarkImgHtml(p.src, p.cleanWatermark)}
             </div>
           </button>
@@ -7231,7 +7231,7 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;color:#000;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.00" style="width:50px;height:50px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=11.01" style="width:50px;height:50px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13.5pt;">${U.escapeHtml(ui.printHead)}</h2>
             <div style="font-size:8.5pt;color:#333;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -7307,7 +7307,7 @@
             <div class="aa-card-top">
               <span class="aa-year-pill">${U.escapeHtml(d.year || "—")}</span>
               <span class="aa-cat-badge cat-${U.escapeHtml(d.category || "annual_report")}">${U.escapeHtml(catLbl)}</span>
-              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=11.00" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
+              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=11.01" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
             </div>
             <h4 class="aa-title">${U.escapeHtml(titleTxt)}</h4>
             ${sumTxt ? `<p class="aa-summary">${U.escapeHtml(sumTxt)}</p>` : ""}
@@ -7347,7 +7347,7 @@
       const contentHtml = resolveAboutPageHtml();
       panelHtml = `
         <div style="text-align:center;margin-bottom:14px;">
-          <img src="images/logo-main.png?v=11.00" alt="Logo" width="88" height="88" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
+          <img src="images/logo-main.png?v=11.01" alt="Logo" width="88" height="88" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
         </div>
         <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(contentHtml)}</div>
         ${showArchive ? `
@@ -7562,7 +7562,7 @@
     pr.innerHTML = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:4mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
-          <img src="images/logo-main.png?v=11.00" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=11.01" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" />
           <div>
             <div style="font-size:13pt;font-weight:800;">${U.escapeHtml(replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true))}</div>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerAddress"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}</div>
@@ -8363,7 +8363,7 @@
     if (_encLoadPromise) return _encLoadPromise;
     _encLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/encyclopedia-data.js?v=11.00";
+      s.src = "js/encyclopedia-data.js?v=11.01";
       s.onload = () => resolve(true);
       s.onerror = () => { _encLoadPromise = null; resolve(false); };
       document.head.appendChild(s);
@@ -8380,7 +8380,7 @@
     if (_igLoadPromise) return _igLoadPromise;
     _igLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/interactive-guides.js?v=11.00";
+      s.src = "js/interactive-guides.js?v=11.01";
       s.onload = () => resolve(!!(window.NKS_INTERACTIVE_GUIDES && window.NKS_INTERACTIVE_GUIDES.renderInto));
       s.onerror = () => { _igLoadPromise = null; resolve(false); };
       document.head.appendChild(s);
@@ -8416,9 +8416,9 @@
           <p>${U.escapeHtml(fb.s)}</p>
         </div>
         <div class="ig-hub-grid">
-          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=11.00" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
-          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=11.00" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
-          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=11.00" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
+          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=11.01" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
+          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=11.01" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
+          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=11.01" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
         </div>
       </div>`;
   }
@@ -8941,7 +8941,7 @@
     body.innerHTML = `
       ${topTabsHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=11.00" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=11.01" alt="Vipps" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -9303,7 +9303,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.00" style="width:52px;height:52px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=11.01" style="width:52px;height:52px;object-fit:contain;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml(ui.modalTitle || "")}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -10098,7 +10098,7 @@
           </div>
           <div class="hg-actions" style="margin-top:10px;padding-top:10px;border-top:1px dashed #dec07c;">
             <a href="${safeHref(dsbPdf.path)}" download="${U.escapeHtml(dsbPdf.filename)}" class="btn btn-primary btn-sm" aria-label="${U.escapeHtml(eb.cta)}">
-              <img src="images/icon-bylaws.png?v=11.00" class="btn-ico-inline" alt="" />
+              <img src="images/icon-bylaws.png?v=11.01" class="btn-ico-inline" alt="" />
               <span>${U.escapeHtml(eb.cta)}</span>
             </a>
             <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waPrepText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
@@ -10342,7 +10342,7 @@
     body.dataset.printHtml = `
       <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;">
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.00" style="width:48px;height:48px;border-radius:8px;" />
+          <img src="images/logo-main.png?v=11.01" style="width:48px;height:48px;border-radius:8px;" />
           <div>
             <h2 style="margin:0;font-size:13pt;">${U.escapeHtml((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah)}</h2>
             <div style="font-size:8.5pt;color:#444;">${U.escapeHtml(U.tMain("footerOrgName"))} • ${U.escapeHtml(U.tMain("footerAddress"))}</div>
@@ -10661,27 +10661,27 @@
     const visSm = (S.get().visibility) || {};
     const svSm = visSm.services || {};
     const links = [
-      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=11.00", svSm.quranReader !== false],
-      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=11.00", svSm.quranSchool !== false],
-      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=11.00", svSm.mosque !== false],
-      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=11.00", svSm.gallery !== false],
-      ["modal-board", "ddBoard", "images/icon-member.png?v=11.00", svSm.board !== false],
-      ["modal-about", "ddAbout", "images/icon-about.png?v=11.00", svSm.about !== false],
-      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=11.00", visSm.annualArchive !== false],
-      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=11.00", svSm.bylaws !== false],
-      ["modal-membership", "navMember", "images/icon-member.png?v=11.00", svSm.membership !== false],
-      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=11.00", svSm.donate !== false],
-      ["modal-news-archive", "navNews", "images/icon-about.png?v=11.00", visSm.news !== false],
-      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=11.00", visSm.prayerMonthlyBtn !== false],
-      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=11.00", visSm.prayerHolidayBar !== false],
-      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=11.00", svSm.encyclopedia !== false],
-      ["modal-deals", "__deals__", "images/icon-deals.png?v=11.00", svSm.deals !== false],
-      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=11.00", visSm.fuelPrices !== false],
-      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=11.00", svSm.harstadGuide !== false],
-      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=11.00", svSm.janazah !== false],
-      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=11.00", svSm.zakat !== false],
-      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=11.00", svSm.privacy !== false],
-      ["modal-contact", "navContact", "images/icon-contact.png?v=11.00", svSm.contact !== false]
+      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=11.01", svSm.quranReader !== false],
+      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=11.01", svSm.quranSchool !== false],
+      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=11.01", svSm.mosque !== false],
+      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=11.01", svSm.gallery !== false],
+      ["modal-board", "ddBoard", "images/icon-member.png?v=11.01", svSm.board !== false],
+      ["modal-about", "ddAbout", "images/icon-about.png?v=11.01", svSm.about !== false],
+      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=11.01", visSm.annualArchive !== false],
+      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=11.01", svSm.bylaws !== false],
+      ["modal-membership", "navMember", "images/icon-member.png?v=11.01", svSm.membership !== false],
+      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=11.01", svSm.donate !== false],
+      ["modal-news-archive", "navNews", "images/icon-about.png?v=11.01", visSm.news !== false],
+      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=11.01", visSm.prayerMonthlyBtn !== false],
+      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=11.01", visSm.prayerHolidayBar !== false],
+      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=11.01", svSm.encyclopedia !== false],
+      ["modal-deals", "__deals__", "images/icon-deals.png?v=11.01", svSm.deals !== false],
+      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=11.01", visSm.fuelPrices !== false],
+      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=11.01", svSm.harstadGuide !== false],
+      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=11.01", svSm.janazah !== false],
+      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=11.01", svSm.zakat !== false],
+      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=11.01", svSm.privacy !== false],
+      ["modal-contact", "navContact", "images/icon-contact.png?v=11.01", svSm.contact !== false]
     ].filter(x => x[3]);
 
     const getSitemapLabel = (key) => {
@@ -10701,7 +10701,7 @@
       <div class="board-grid">
         ${links.map(([mid, key, ico]) => `
           <button type="button" class="btn btn-outline" style="justify-content:flex-start;gap:10px;align-items:center;" ${mid === "__open_archive__" ? 'data-open-about-archive="1"' : `data-modal="${mid}"`}>
-            <img src="${safeImg(ico, "images/icon-about.png?v=11.00")}" class="sm-ico" width="20" height="20" alt="" />
+            <img src="${safeImg(ico, "images/icon-about.png?v=11.01")}" class="sm-ico" width="20" height="20" alt="" />
             <span>${U.escapeHtml(getSitemapLabel(key))}</span>
           </button>
         `).join("")}
@@ -10783,7 +10783,6 @@
       const lines = [
         `[${deptTagNb} / ${deptTagAr}]`,
         `Dato / التاريخ: ${todayIso}`,
-        `Mottaker-e-post / البريد المستلم: ${toEmail}`,
         `Navn / الاسم الكامل: ${fullName}`,
         `Telefon / رقم الهاتف: ${phone}`,
         `E-post / البريد الإلكتروني: ${email}`,
@@ -10822,8 +10821,8 @@
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              to: toEmail,
               department: deptKey,
+              website_hp: "",
               subject: mailSubject,
               body: bodyText,
               sender: { fullName, phone, email },
@@ -10838,17 +10837,18 @@
 
       fbEl.className = "alert-box alert-success";
       fbEl.style.display = "block";
+      const confirmMsg = sentViaWebhook ? ct.sentDirectOk : ct.sentOk;
       fbEl.innerHTML = `
-        <div>✅ ${U.escapeHtml(sentViaWebhook ? ct.sentDirectOk : ct.sentOk)} (<strong dir="ltr">${U.escapeHtml(toEmail)}</strong>)</div>
+        <div>✅ ${U.escapeHtml(confirmMsg)}</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;">
-          <a href="${U.escapeHtml(mailtoHref)}" class="btn btn-primary btn-sm">✉️ ${U.escapeHtml(ct.openMailBtn)}</a>
+          ${sentViaWebhook ? "" : `<a href="${U.escapeHtml(mailtoHref)}" class="btn btn-primary btn-sm">✉️ ${U.escapeHtml(ct.openMailBtn)}</a>`}
           <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(bodyText)}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
         </div>
         <pre style="white-space:pre-wrap;margin:6px 0 0;font-size:0.79rem;background:#fff;padding:8px;border-radius:6px;border:1px solid #b7e4c7;max-height:220px;overflow:auto;">${U.escapeHtml(bodyText)}</pre>
       `;
 
       if (typeof window.NKS_TOAST === "function") {
-        window.NKS_TOAST(`✅ ${sentViaWebhook ? ct.sentDirectOk : ct.sentOk} ${toEmail}`, "success", 5500);
+        window.NKS_TOAST(`✅ ${confirmMsg}`, "success", 5500);
       }
       if (!sentViaWebhook) {
         window.location.href = mailtoHref;
@@ -10903,8 +10903,8 @@
         errFullName: "Vennligst skriv inn både fornavn og etternavn (fullt navn).",
         errPhone: "Vennligst oppgi et gyldig telefonnummer (minst 8 siffer).",
         errEmail: "Vennligst oppgi en gyldig e-postadresse.",
-        sentOk: "Forespørselen er klargjort på både norsk og arabisk for utsending til:",
-        sentDirectOk: "Forespørselen er sendt på både norsk og arabisk til:"
+        sentOk: "Forespørselen er klargjort på både norsk og arabisk for utsending til riktig avdeling.",
+        sentDirectOk: "Forespørselen er sendt på både norsk og arabisk til riktig avdeling."
       },
       en: {
         tabMsg: "✉️ Contact Us",
@@ -10943,8 +10943,8 @@
         errFullName: "Please enter your full name (both first and last name).",
         errPhone: "Please enter a valid phone number (at least 8 digits).",
         errEmail: "Please enter a valid email address.",
-        sentOk: "Your message has been prepared in BOTH Norwegian & Arabic for:",
-        sentDirectOk: "Your message has been delivered in BOTH Norwegian & Arabic to:"
+        sentOk: "Your message has been prepared in BOTH Norwegian & Arabic for the relevant department.",
+        sentDirectOk: "Your message has been delivered in BOTH Norwegian & Arabic to the relevant department."
       },
       ar: {
         tabMsg: "✉️ راسلنا",
@@ -10983,8 +10983,8 @@
         errFullName: "يرجى كتابة الاسم كاملاً (الاسم الأول واسم العائلة على الأقل).",
         errPhone: "يرجى إدخال رقم هاتف صحيح (8 أرقام على الأقل).",
         errEmail: "يرجى إدخال عنوان بريد إلكتروني صحيح.",
-        sentOk: "تم تجهيز رسالتك باللغتين النرويجية والعربية معاً وفتح تطبيق البريد لإرسالها إلى:",
-        sentDirectOk: "تم إرسال رسالتك باللغتين النرويجية والعربية بنجاح إلى:"
+        sentOk: "تم تجهيز رسالتك باللغتين النرويجية والعربية معاً وفتح تطبيق البريد لإرسالها إلى القسم المختص.",
+        sentDirectOk: "تم إرسال رسالتك باللغتين النرويجية والعربية بنجاح إلى القسم المختص."
       },
       ur: {
         tabMsg: "✉️ رابطہ کریں",
@@ -11023,8 +11023,8 @@
         errFullName: "براہِ کرم اپنا مکمل نام (پہلا اور آخری نام) لکھیں۔",
         errPhone: "براہِ کرم درست فون نمبر درج کریں۔",
         errEmail: "براہِ کرم درست ای میل پتہ درج کریں۔",
-        sentOk: "آپ کا پیغام نارویجن اور عربی دونوں میں تیار ہو گیا ہے:",
-        sentDirectOk: "آپ کا پیغام نارویجن اور عربی میں کامیابی سے بھیج دیا گیا:"
+        sentOk: "آپ کا پیغام نارویجن اور عربی دونوں میں متعلقہ شعبے کے لیے تیار ہو گیا ہے۔",
+        sentDirectOk: "آپ کا پیغام نارویجن اور عربی میں متعلقہ شعبے کو کامیابی سے بھیج دیا گیا۔"
       },
       fa: {
         tabMsg: "✉️ تماس با ما",
@@ -11063,8 +11063,8 @@
         errFullName: "لطفاً نام و تخلص کامل خود را بنویسید.",
         errPhone: "لطفاً شماره تیلفون معتبر وارد کنید (حداقل ۸ رقم).",
         errEmail: "لطفاً آدرس ایمیل معتبر وارد کنید.",
-        sentOk: "درخواست شما به دو زبان نارویژی و عربی آماده ارسال است به:",
-        sentDirectOk: "درخواست شما به دو زبان نارویژی و عربی با موفقیت ارسال شد به:"
+        sentOk: "درخواست شما به دو زبان نارویژی و عربی برای بخش مربوطه آماده ارسال است.",
+        sentDirectOk: "درخواست شما به دو زبان نارویژی و عربی با موفقیت به بخش مربوطه ارسال شد."
       },
       ps: {
         tabMsg: "✉️ له موږ سره اړیکه",
@@ -11103,8 +11103,8 @@
         errFullName: "مهرباني وکړئ خپل بشپړ نوم او تخلص ولیکئ.",
         errPhone: "مهرباني وکړئ سمه ټیلیفون شمېره ولیکئ (لږ تر لږه ۸ عددونه).",
         errEmail: "مهرباني وکړئ سم برېښنالیک ولیکئ.",
-        sentOk: "ستاسو غوښتنه په نارویژي او عربي دواړو کې چمتو شوه:",
-        sentDirectOk: "ستاسو غوښتنه په بریالیتوب سره نارویژي او عربي کې ولېږل شوه:"
+        sentOk: "ستاسو غوښتنه په نارویژي او عربي دواړو کې اړوندې برخې ته چمتو شوه.",
+        sentDirectOk: "ستاسو غوښتنه په بریالیتوب سره په نارویژي او عربي کې اړوندې برخې ته ولېږل شوه."
       },
       so: {
         tabMsg: "✉️ Nala Soo Xiriir",
@@ -11143,8 +11143,8 @@
         errFullName: "Fadlan geli magacaaga oo buuxa (magaca hore iyo kan dambe).",
         errPhone: "Fadlan geli lambar telefoon oo sax ah.",
         errEmail: "Fadlan geli cinwaan iimayl oo sax ah.",
-        sentOk: "Fariintaada waxaa loogu diyaariyay Norwiiji iyo Carabi labadaba:",
-        sentDirectOk: "Fariintaada waxaa loogu diray Norwiiji iyo Carabi:"
+        sentOk: "Fariintaada waxaa loogu diyaariyay Norwiiji iyo Carabi labadaba qaybta ku habboon.",
+        sentDirectOk: "Fariintaada waxaa si guul leh loogu diray qaybta ku habboon."
       },
       tr: {
         tabMsg: "✉️ Bize Yazın",
@@ -11183,8 +11183,8 @@
         errFullName: "Lütfen adınızı ve soyadınızı eksiksiz yazınız.",
         errPhone: "Lütfen geçerli bir telefon numarası giriniz.",
         errEmail: "Lütfen geçerli bir e-posta adresi giriniz.",
-        sentOk: "Mesajınız hem Norveççe hem Arapça olarak hazırlandı:",
-        sentDirectOk: "Mesajınız hem Norveççe hem Arapça olarak iletildi:"
+        sentOk: "Mesajınız hem Norveççe hem Arapça olarak ilgili birim için hazırlandı.",
+        sentDirectOk: "Mesajınız hem Norveççe hem Arapça olarak ilgili birime iletildi."
       },
       ku: {
         tabMsg: "✉️ Ji Me Re Binivîse",
@@ -11223,33 +11223,24 @@
         errFullName: "Ji kerema xwe nav û paşnavê xwe bi temamî binivîse.",
         errPhone: "Ji kerema xwe hejmara telefonê ya rast binivîse.",
         errEmail: "Ji kerema xwe navnîşana e-nameya rast binivîse.",
-        sentOk: "Peyama te bi Norwêcî û Erebî amade bû ji bo:",
-        sentDirectOk: "Peyama te bi Norwêcî û Erebî hat şandin ji bo:"
+        sentOk: "Peyama te bi Norwêcî û Erebî ji bo beşa pêwendîdar amade bû.",
+        sentDirectOk: "Peyama te bi Norwêcî û Erebî ji bo beşa pêwendîdar hat şandin."
       }
     };
 
     const ct = C_TXT[currentLang] || C_TXT.nb;
     const CT_ROUTE_9 = {
-      nb: { tabMem: "🪪 Medlemskap", memNote: "Spørsmål om innmelding, utmelding, familie-registrering eller medlemsregister sendes direkte til medlemsansvarlig.", memType: "Type medlemshenvendelse *", memOpts: ["Ny innmelding / BankID-hjelp", "Oppdatere adresse / telefon", "Familie & barn under 18 år", "Utmelding / bekreftelse", "Annet om medlemskap"], sendMemBtn: "Send til medlemsansvarlig", routingLbl: "Rutes automatisk til:", errSpam: "⏳ Vennligst vent noen sekunder før du sender en ny melding." },
-      en: { tabMem: "🪪 Membership", memNote: "Questions about joining, withdrawal, family registration, or membership records are routed directly to our Membership desk.", memType: "Membership Inquiry Type *", memOpts: ["New Membership / BankID Help", "Update Address or Phone", "Family & Children Under 18", "Withdrawal / Confirmation", "Other Membership Question"], sendMemBtn: "Send to Membership Desk", routingLbl: "Auto-routed to:", errSpam: "⏳ Please wait a few seconds before sending another message." },
-      ar: { tabMem: "🪪 شؤون العضوية", memNote: "جميع استفسارات التسجيل الجديد، وتحديث البيانات، وتسجيل الأطفال، أو الانسحاب تُوجَّه مباشرةً إلى بريد العضوية الرسمي.", memType: "نوع طلب العضوية *", memOpts: ["تسجيل عضو جديد / مساعدة BankID", "تحديث العنوان أو رقم الهاتف", "تسجيل الأسرة والأطفال دون 18 سنة", "تأكيد أو إلغاء العضوية", "استفسار آخر حول العضوية"], sendMemBtn: "إرسال إلى مسؤول العضوية", routingLbl: "يُوجَّه تلقائياً إلى:", errSpam: "⏳ يُرجى الانتظار بضع ثوانٍ قبل إرسال رسالة أخرى." },
-      so: { tabMem: "🪪 Xubinnimada", memNote: "Su'aalaha diiwaangelinta, cusboonaysiinta xogta, ama ka bixidda xubinnimada waxaa toos loogu diraa xafiiska xubinnimada.", memType: "Nooca codsiga xubinnimada *", memOpts: ["Is-diiwaangelin cusub / BankID", "Cusboonaysii cinwaan ama telefoon", "Qoyska & carruurta ka yar 18", "Ka bixidda / Xaqiijin", "Su'aal kale oo xubinnimo"], sendMemBtn: "U dir xafiiska xubinnimada", routingLbl: "Waxaa toos loogu diraa:", errSpam: "⏳ Fadlan sug dhowr ilbiriqsi ka hor intaadan fariin kale dirin." },
-      tr: { tabMem: "🪪 Üyelik", memNote: "Üyelik kaydı, bilgi güncelleme, aile kaydı veya üyelikten ayrılma talepleri doğrudan üyelik birimimize yönlendirilir.", memType: "Üyelik Talep Türü *", memOpts: ["Yeni Üyelik / BankID Desteği", "Adres / Telefon Güncelleme", "Aile ve 18 Yaş Altı Çocuklar", "Üyelikten Ayrılma / Onay", "Diğer Üyelik Sorusu"], sendMemBtn: "Üyelik Birimine Gönder", routingLbl: "Otomatik yönlendirilen adres:", errSpam: "⏳ Yeni bir mesaj göndermeden önce lütfen birkaç saniye bekleyin." },
-      ku: { tabMem: "🪪 Endamtî", memNote: "Pirsên tomarkirinê, nûkirina agahiyan an vekişînê rasterast ji beşa endamtiyê re têne şandin.", memType: "Cureyê daxwaza endamtiyê *", memOpts: ["Endamtiya Nû / Alîkariya BankID", "Nûkirina Navnîşan / Telefon", "Malbat û Zarokên bin 18", "Vekişîn / Piştrastkirin", "Pirseke din a endamtiyê"], sendMemBtn: "Ji Beşa Endamtiyê re Bişîne", routingLbl: "Bixweber tê şandin ji bo:", errSpam: "⏳ Ji kerema xwe berî şandina peyameke din çend çirkeyan bisekine." },
-      ur: { tabMem: "🪪 رکنیت", memNote: "نئی رکنیت، معلومات کی تبدیلی، خاندانی رجسٹریشن یا رکنیت منسوخی کے سوالات براہِ راست رکنیت ڈیسک کو بھیجے جاتے ہیں۔", memType: "رکنیت کی درخواست کی قسم *", memOpts: ["نئی رکنیت / BankID مدد", "پتہ یا فون نمبر اپ ڈیٹ", "خاندان اور 18 سال سے کم بچے", "رکنیت کی تصدیق یا دستبرداری", "رکنیت سے متعلق دیگر سوال"], sendMemBtn: "رکنیت ڈیسک کو بھیجیں", routingLbl: "خودکار ترسیل برائے:", errSpam: "⏳ نیا پیغام بھیجنے سے پہلے چند سیکنڈ انتظار کریں۔" },
-      fa: { tabMem: "🪪 عضویت", memNote: "پرسش‌های ثبت‌نام جدید، به‌روزرسانی مشخصات، ثبت فرزندان یا انصراف از عضویت مستقیماً به بخش عضویت ارسال می‌شود.", memType: "نوع درخواست عضویت *", memOpts: ["ثبت عضویت جدید / راهنمایی BankID", "به‌روزرسانی آدرس یا تیلفون", "خانواده و فرزندان زیر ۱۸ سال", "انصراف یا تأیید عضویت", "سایر موارد عضویت"], sendMemBtn: "ارسال به بخش عضویت", routingLbl: "ارسال خودکار به:", errSpam: "⏳ لطفاً پیش از ارسال پیام بعدی چند ثانیه صبر کنید." },
-      ps: { tabMem: "🪪 غړیتوب", memNote: "د نوي غړیتوب، د معلوماتو تازه کولو، د کورنۍ ثبت یا له غړیتوب څخه د وتلو پوښتنې مستقیم د غړیتوب برخې ته لېږل کېږي.", memType: "د غړیتوب غوښتنې ډول *", memOpts: ["نوی غړیتوب / د BankID مرسته", "د پتې یا ټیلیفون تازه کول", "کورنۍ او له ۱۸ کلونو کم ماشومان", "د غړیتوب تایید یا وتل", "د غړیتوب بله پوښتنه"], sendMemBtn: "د غړیتوب برخې ته یې ولېږئ", routingLbl: "اتومات لېږل کېږي:", errSpam: "⏳ مهرباني وکړئ د بل پیغام لېږلو دمخه څو ثانیې صبر وکړئ." }
+      nb: { tabMem: "🪪 Medlemskap", memNote: "Spørsmål om innmelding, utmelding, familie-registrering eller medlemsregister sendes direkte til medlemsansvarlig.", memType: "Type medlemshenvendelse *", memOpts: ["Ny innmelding / BankID-hjelp", "Oppdatere adresse / telefon", "Familie & barn under 18 år", "Utmelding / bekreftelse", "Annet om medlemskap"], sendMemBtn: "Send til medlemsansvarlig", errSpam: "⏳ Vennligst vent noen sekunder før du sender en ny melding." },
+      en: { tabMem: "🪪 Membership", memNote: "Questions about joining, withdrawal, family registration, or membership records are routed directly to our Membership desk.", memType: "Membership Inquiry Type *", memOpts: ["New Membership / BankID Help", "Update Address or Phone", "Family & Children Under 18", "Withdrawal / Confirmation", "Other Membership Question"], sendMemBtn: "Send to Membership Desk", errSpam: "⏳ Please wait a few seconds before sending another message." },
+      ar: { tabMem: "🪪 شؤون العضوية", memNote: "جميع استفسارات التسجيل الجديد، وتحديث البيانات، وتسجيل الأطفال، أو الانسحاب تُوجَّه مباشرةً إلى بريد العضوية الرسمي.", memType: "نوع طلب العضوية *", memOpts: ["تسجيل عضو جديد / مساعدة BankID", "تحديث العنوان أو رقم الهاتف", "تسجيل الأسرة والأطفال دون 18 سنة", "تأكيد أو إلغاء العضوية", "استفسار آخر حول العضوية"], sendMemBtn: "إرسال إلى مسؤول العضوية", errSpam: "⏳ يُرجى الانتظار بضع ثوانٍ قبل إرسال رسالة أخرى." },
+      so: { tabMem: "🪪 Xubinnimada", memNote: "Su'aalaha diiwaangelinta, cusboonaysiinta xogta, ama ka bixidda xubinnimada waxaa toos loogu diraa xafiiska xubinnimada.", memType: "Nooca codsiga xubinnimada *", memOpts: ["Is-diiwaangelin cusub / BankID", "Cusboonaysii cinwaan ama telefoon", "Qoyska & carruurta ka yar 18", "Ka bixidda / Xaqiijin", "Su'aal kale oo xubinnimo"], sendMemBtn: "U dir xafiiska xubinnimada", errSpam: "⏳ Fadlan sug dhowr ilbiriqsi ka hor intaadan fariin kale dirin." },
+      tr: { tabMem: "🪪 Üyelik", memNote: "Üyelik kaydı, bilgi güncelleme, aile kaydı veya üyelikten ayrılma talepleri doğrudan üyelik birimimize yönlendirilir.", memType: "Üyelik Talep Türü *", memOpts: ["Yeni Üyelik / BankID Desteği", "Adres / Telefon Güncelleme", "Aile ve 18 Yaş Altı Çocuklar", "Üyelikten Ayrılma / Onay", "Diğer Üyelik Sorusu"], sendMemBtn: "Üyelik Birimine Gönder", errSpam: "⏳ Yeni bir mesaj göndermeden önce lütfen birkaç saniye bekleyin." },
+      ku: { tabMem: "🪪 Endamtî", memNote: "Pirsên tomarkirinê, nûkirina agahiyan an vekişînê rasterast ji beşa endamtiyê re têne şandin.", memType: "Cureyê daxwaza endamtiyê *", memOpts: ["Endamtiya Nû / Alîkariya BankID", "Nûkirina Navnîşan / Telefon", "Malbat û Zarokên bin 18", "Vekişîn / Piştrastkirin", "Pirseke din a endamtiyê"], sendMemBtn: "Ji Beşa Endamtiyê re Bişîne", errSpam: "⏳ Ji kerema xwe berî şandina peyameke din çend çirkeyan bisekine." },
+      ur: { tabMem: "🪪 رکنیت", memNote: "نئی رکنیت، معلومات کی تبدیلی، خاندانی رجسٹریشن یا رکنیت منسوخی کے سوالات براہِ راست رکنیت ڈیسک کو بھیجے جاتے ہیں۔", memType: "رکنیت کی درخواست کی قسم *", memOpts: ["نئی رکنیت / BankID مدد", "پتہ یا فون نمبر اپ ڈیٹ", "خاندان اور 18 سال سے کم بچے", "رکنیت کی تصدیق یا دستبرداری", "رکنیت سے متعلق دیگر سوال"], sendMemBtn: "رکنیت ڈیسک کو بھیجیں", errSpam: "⏳ نیا پیغام بھیجنے سے پہلے چند سیکنڈ انتظار کریں۔" },
+      fa: { tabMem: "🪪 عضویت", memNote: "پرسش‌های ثبت‌نام جدید، به‌روزرسانی مشخصات، ثبت فرزندان یا انصراف از عضویت مستقیماً به بخش عضویت ارسال می‌شود.", memType: "نوع درخواست عضویت *", memOpts: ["ثبت عضویت جدید / راهنمایی BankID", "به‌روزرسانی آدرس یا تیلفون", "خانواده و فرزندان زیر ۱۸ سال", "انصراف یا تأیید عضویت", "سایر موارد عضویت"], sendMemBtn: "ارسال به بخش عضویت", errSpam: "⏳ لطفاً پیش از ارسال پیام بعدی چند ثانیه صبر کنید." },
+      ps: { tabMem: "🪪 غړیتوب", memNote: "د نوي غړیتوب، د معلوماتو تازه کولو، د کورنۍ ثبت یا له غړیتوب څخه د وتلو پوښتنې مستقیم د غړیتوب برخې ته لېږل کېږي.", memType: "د غړیتوب غوښتنې ډول *", memOpts: ["نوی غړیتوب / د BankID مرسته", "د پتې یا ټیلیفون تازه کول", "کورنۍ او له ۱۸ کلونو کم ماشومان", "د غړیتوب تایید یا وتل", "د غړیتوب بله پوښتنه"], sendMemBtn: "د غړیتوب برخې ته یې ولېږئ", errSpam: "⏳ مهرباني وکړئ د بل پیغام لېږلو دمخه څو ثانیې صبر وکړئ." }
     };
     const ctr = CT_ROUTE_9[currentLang] || CT_ROUTE_9.nb;
-    const cEmails = (S.get().settings && S.get().settings.contactEmails) || {};
-    const safeEmail = (v, fb) => { const s = String(v || "").trim(); return (s && s.toLowerCase() !== ("med" + "ia@norkultursenter.no")) ? s : fb; };
-    const mailMap = {
-      message: safeEmail(cEmails.general, "post@norkultursenter.no"),
-      membership: safeEmail(cEmails.membership, "medlem@norkultursenter.no"),
-      suggestion: safeEmail(cEmails.suggestions, "styre@norkultursenter.no"),
-      help: safeEmail(cEmails.help, "sosialt@norkultursenter.no")
-    };
-    const activeRouteEmail = mailMap[contactActiveTab] || mailMap.message;
     const contactOpenedAt = Date.now();
     const hpHtml = `<div class="nks-hp-field" aria-hidden="true"><label for="ct-website-hp">Website</label><input type="text" id="ct-website-hp" name="website_hp" tabindex="-1" autocomplete="off" value="" /></div>`;
 
@@ -11405,10 +11396,6 @@
         <button type="button" class="admin-tab-btn ${contactActiveTab === "help" ? "active" : ""}" data-ct-tab="help">${U.escapeHtml(ct.tabHelp)}</button>
       </div>
 
-      <div class="ct-routing-pill">
-        <span>📬 ${U.escapeHtml(ctr.routingLbl)}</span>
-        <strong id="ct-active-route-email" dir="ltr" style="direction:ltr;unicode-bidi:isolate;">${U.escapeHtml(activeRouteEmail)}</strong>
-      </div>
       <p style="margin:0 0 10px;font-size:0.82rem;color:var(--ink-muted);font-weight:600;">ℹ️ ${U.escapeHtml(ct.allReqNote)}</p>
       ${formHtml}
     `;
@@ -11472,13 +11459,6 @@
     }
 
     const ctSubjectSel = document.getElementById("ct-subject");
-    if (ctSubjectSel) {
-      ctSubjectSel.addEventListener("change", () => {
-        const badge = document.getElementById("ct-active-route-email");
-        const isMemTopic = ctSubjectSel.selectedIndex === 3 || /medlemskap|membership|العضوية|رکنیت|عضویت|غړیتوب|xubinnimo|üyelik|endamtî/i.test(ctSubjectSel.value || "");
-        if (badge) badge.textContent = isMemTopic ? mailMap.membership : mailMap.message;
-      });
-    }
 
     const msgForm = document.getElementById("contact-send-form");
     if (msgForm) {
@@ -12113,7 +12093,7 @@
       if (img.dataset.fbApplied === "1") return;
       img.dataset.fbApplied = "1";
       img.classList.add("is-fallback-img");
-      img.src = "images/logo-main.png?v=11.00";
+      img.src = "images/logo-main.png?v=11.01";
     }, true);
 
     // Responsive Quran book spread adaptation when rotating phone/tablet
