@@ -1,0 +1,37 @@
+NOR KULTURSENTER HARSTAD — STAGE 2B UPDATE PACKAGE (v11.06)
+===========================================================
+Total files in package: 27 (strictly < 100 GitHub limit!)
+
+What is fixed & added in v11.06 (Stage 2B):
+ 1. GALLERY THUMBNAIL ROOT-CAUSE FIX: Regenerated the 9 overwritten WebP thumbnails (activity-family, activity-women, activity-youth at 480w/960w/1200w) directly from the real .jpg activity photos so gallery cards now match the lightbox preview 100%.
+ 2. MONTHLY PRAYER BUTTON UNIFORMITY: Refined font size & single-line compact proportions for Arabic & all 9 languages to match the sleek Norwegian button height.
+ 3. STAGE 2B COMPLETE (42 COHESIVE ESSAYS x 9 LANGUAGES): Added 14 new essays + smoothed all earlier entries into flowing direct-to-reader prose (14 Mustafa Mahmoud + 12 Christian-Muslim + 8 Western Contemporary + 8 Rational Proofs = 42 total).
+ 4. APPROVED PROPOSALS IMPLEMENTED: 'Open Verse in Mushaf' direct button on Quran citations + GDPR-safe local Path Reading Progress Tracker (auto-marks read + manual toggle).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] images/responsive/activity-family-1200w.webp
+ [MOD] images/responsive/activity-family-480w.webp
+ [MOD] images/responsive/activity-family-960w.webp
+ [MOD] images/responsive/activity-women-1200w.webp
+ [MOD] images/responsive/activity-women-480w.webp
+ [MOD] images/responsive/activity-women-960w.webp
+ [MOD] images/responsive/activity-youth-1200w.webp
+ [MOD] images/responsive/activity-youth-480w.webp
+ [MOD] images/responsive/activity-youth-960w.webp
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/encyclopedia-dialogue.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] js/translations.js

@@ -5274,3 +5274,77 @@ textarea:focus-visible {
   font-weight: 700;
   white-space: nowrap;
 }
+
+
+/* --- nks-v11.06-monthly-btn-uniform-size-and-certainty-progress --- */
+.prayer-share-row .btn-monthly-plan {
+  font-size: 0.78rem !important;
+  line-height: 1.2 !important;
+  padding: 8px 10px !important;
+  min-height: 38px !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html[dir="rtl"] .prayer-share-row .btn-monthly-plan {
+  font-size: 0.76rem !important;
+  letter-spacing: 0 !important;
+}
+.prayer-share-row .btn-monthly-plan .btn-ico-inline {
+  width: 16px !important;
+  height: 16px !important;
+  flex-shrink: 0;
+}
+#btn-footer-monthly-plan {
+  font-size: 0.78rem !important;
+  padding: 7px 11px !important;
+  line-height: 1.25 !important;
+}
+@media (max-width: 390px) {
+  .prayer-share-row .btn-monthly-plan {
+    font-size: 0.72rem !important;
+    padding: 7px 8px !important;
+  }
+}
+.dlg-progress-bar {
+  background: #f8fbff;
+  border: 1px solid #cbd7e6;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+.dlg-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #0b2239;
+  margin-bottom: 5px;
+}
+.dlg-progress-track {
+  height: 7px;
+  border-radius: 99px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+.dlg-progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #0b2239, #c99738);
+  transition: width 0.25s ease;
+}
+.dlg-read-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #166534;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}

@@ -408,7 +408,7 @@ window.NKS_I18N = {
     "isha": "العشاء",
     "jumuah": "صلاة الجمعة",
     "nextLabel": "القادمة",
-    "monthlyPlanBtn": "جدول الشهر كاملاً (طباعة في صفحة واحدة)",
+    "monthlyPlanBtn": "جدول الشهر (طباعة / صفحة واحدة)",
     "sourceTawkit": "المصدر: Tawkit.net (هارستاد)",
     "tawkitLive": "توقيت مباشر ↗",
     "wisdomTitle": "نصيحة وآية وذكر وتذكير بمواسم الطاعات",
