@@ -5927,3 +5927,45 @@ html[dir="rtl"] button#btn-open-monthly-plan {
   line-height: 1.7;
   margin-top: auto;
 }
+
+
+/* --- nks-v11.10-scandinavian-deals-logo-grid-and-enc-icons --- */
+.deals-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+@media (max-width: 560px) {
+  .deals-logo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+}
+.deal-ad-card.is-logo-tile {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+}
+.deal-ad-card.is-logo-tile .deal-ad-banner-wrap {
+  background: #ffffff;
+  border-bottom: 1px solid #eef2f6;
+}
+.deal-ad-card.is-logo-tile .deal-ad-content.is-tile-foot {
+  padding: 9px 11px 10px;
+}
+.deals-agg-caption.is-compact {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+}
+.deal-week-mini {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #0b2239;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 99px;
+  padding: 1px 8px;
+}

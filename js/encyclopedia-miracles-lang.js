@@ -32,7 +32,8 @@
     "printOneBtn": "🖨️ Skriv ut emne (A4)",
     "printAllBtn": "🖨️ Skriv ut filtrerte emner (A4)",
     "openQuranBtn": "📖 Åpne verset i Koranen",
-    "dailyTouchBtn": "✨ Dagens språklige perle"
+    "dailyTouchBtn": "✨ Dagens språklige perle",
+    "shareCardBtn": "🖼️ Del som bildekort (WhatsApp)"
   },
   "en": {
     "catLabel": "✒️ Linguistic Miracles, Rhetoric & Asbab al-Nuzul",
@@ -55,7 +56,8 @@
     "printOneBtn": "🖨️ Print Study (A4)",
     "printAllBtn": "🖨️ Print Filtered Booklet (A4)",
     "openQuranBtn": "📖 Open Verse in Mushaf",
-    "dailyTouchBtn": "✨ Today's Rhetorical Gem"
+    "dailyTouchBtn": "✨ Today's Rhetorical Gem",
+    "shareCardBtn": "🖼️ Share as Image Card (WhatsApp)"
   },
   "ar": {
     "catLabel": "✒️ الإعجاز اللغوي والبياني وأسباب النزول",
@@ -78,7 +80,8 @@
     "printOneBtn": "🖨️ طباعة هذه الدراسة (A4)",
     "printAllBtn": "🖨️ طباعة البوابة ككتيّب A4",
     "openQuranBtn": "📖 افتح الآية في المصحف",
-    "dailyTouchBtn": "✨ لمسة بيانية مقترحة اليوم"
+    "dailyTouchBtn": "✨ لمسة بيانية مقترحة اليوم",
+    "shareCardBtn": "🖼️ مشاركة كبطاقة صورة (واتساب)"
   },
   "so": {
     "catLabel": "✒️ Mucjisada Luqadda Quraanka & Sababaha Soo-degidda",
@@ -101,7 +104,8 @@
     "printOneBtn": "🖨️ Daabac (A4)",
     "printAllBtn": "🖨️ Daabac Buug-yar (A4)",
     "openQuranBtn": "📖 Fur Aayadda Quraanka",
-    "dailyTouchBtn": "✨ Xikmadda Luqadda ee Maanta"
+    "dailyTouchBtn": "✨ Xikmadda Luqadda ee Maanta",
+    "shareCardBtn": "🖼️ La wadaag Kaadh Sawir ah"
   },
   "tr": {
     "catLabel": "✒️ Kur'an'ın Dil Mucizesi, Belâgat & Nüzul Sebepleri",
@@ -124,7 +128,8 @@
     "printOneBtn": "🖨️ Yazdır (A4)",
     "printAllBtn": "🖨️ Kitapçık Yazdır (A4)",
     "openQuranBtn": "📖 Ayeti Mushaf'ta Aç",
-    "dailyTouchBtn": "✨ Günün Belâgat İncisi"
+    "dailyTouchBtn": "✨ Günün Belâgat İncisi",
+    "shareCardBtn": "🖼️ Görsel Kart Olarak Paylaş"
   },
   "ku": {
     "catLabel": "✒️ Mucîzeya Zimanî ya Quranê & Sedemên Daketinê",
@@ -147,7 +152,8 @@
     "printOneBtn": "🖨️ Çap bike (A4)",
     "printAllBtn": "🖨️ Pirtûkok Çap bike (A4)",
     "openQuranBtn": "📖 Ayetê di Quranê de Veke",
-    "dailyTouchBtn": "✨ Gevhera Belaxetê ya Îro"
+    "dailyTouchBtn": "✨ Gevhera Belaxetê ya Îro",
+    "shareCardBtn": "🖼️ Wek Karta Wêneyî Parve bike"
   },
   "ur": {
     "catLabel": "✒️ قرآن کا لسانی و بیانی اعجاز اور اسبابِ نزول",
@@ -170,7 +176,8 @@
     "printOneBtn": "🖨️ پرنٹ کریں (A4)",
     "printAllBtn": "🖨️ کتابچہ پرنٹ کریں (A4)",
     "openQuranBtn": "📖 مصحف میں آیت کھولیں",
-    "dailyTouchBtn": "✨ آج کا بیانی نکتہ"
+    "dailyTouchBtn": "✨ آج کا بیانی نکتہ",
+    "shareCardBtn": "🖼️ بطور تصویری کارڈ شیئر کریں"
   },
   "fa": {
     "catLabel": "✒️ اعجاز زبانی و بیانی قرآن و اسباب نزول",
@@ -193,7 +200,8 @@
     "printOneBtn": "🖨️ چاپ پژوهش (A4)",
     "printAllBtn": "🖨️ چاپ جزوه (A4)",
     "openQuranBtn": "📖 گشودن آیه در مصحف",
-    "dailyTouchBtn": "✨ نکته بیانی پیشنهادی امروز"
+    "dailyTouchBtn": "✨ نکته بیانی پیشنهادی امروز",
+    "shareCardBtn": "🖼️ اشتراک به‌صورت کارت تصویری"
   },
   "ps": {
     "catLabel": "✒️ د قرآن ژبني او بیاني اعجاز او د نزول اسباب",
@@ -216,7 +224,8 @@
     "printOneBtn": "🖨️ چاپ (A4)",
     "printAllBtn": "🖨️ کتابچه چاپ (A4)",
     "openQuranBtn": "📖 آیت په مصحف کې خلاص کړئ",
-    "dailyTouchBtn": "✨ د نن ورځې بیاني لطیفه"
+    "dailyTouchBtn": "✨ د نن ورځې بیاني لطیفه",
+    "shareCardBtn": "🖼️ د انځور کارت په توګه شریک کړئ"
   }
 };
 

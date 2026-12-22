@@ -1,0 +1,43 @@
+NOR KULTURSENTER HARSTAD — VISUAL BRAND LOGOS, MATCHING 3D ICONS & SHARE CARDS (v11.10)
+========================================================================================
+Total files in package: 30 (strictly < 100 GitHub limit!)
+
+What is fixed & added in v11.10:
+ 1. MATCHING 3D ENCYCLOPEDIA ICONS: Created 3 custom Royal Navy & Antique Gold 3D icons (256x256 RGBA) matching the site identity:
+    - images/icon-miracles-dialogue.png (Horizons of Certainty)
+    - images/icon-miracles-science.png (Scientific Signs & Cosmic Verses)
+    - images/icon-miracles-lang.png (Linguistic Miracles & Asbab al-Nuzul — fixes missing icon-quran.png!)
+ 2. AUTHENTIC NORWEGIAN STORE LOGO AD CARDS (Harstad Deals): Replaced generic banners with clean Scandinavian white-stage retail logo cards matching real brand marks (Mattilbud, eTilbudsavis, Coop Obs & Prix, Europris, Extra, Joker, KIWI, REMA 1000, Elkjøp) and removed verbose text paragraphs so #modal-deals displays as a sleek visual ad/flyer grid.
+ 3. PROPOSAL 1 IMPLEMENTED: Direct mobile photo upload with automatic client-side WebP compression (<85 KB) & live preview inside adm-settings Local Deals editor.
+ 4. PROPOSAL 2 IMPLEMENTED: One-click 'Share as Image Card (WhatsApp)' button generating a 1080x1080 Andalusian Navy & Gold PNG card for every Linguistic Miracle / Lexical Pair.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [NEW] images/icon-miracles-dialogue.png
+ [NEW] images/icon-miracles-lang.png
+ [NEW] images/icon-miracles-science.png
+ [MOD] images/deals/deal-coop.webp
+ [MOD] images/deals/deal-elkjop.webp
+ [MOD] images/deals/deal-etilbudsavis.webp
+ [MOD] images/deals/deal-europris.webp
+ [MOD] images/deals/deal-extra.webp
+ [MOD] images/deals/deal-joker.webp
+ [MOD] images/deals/deal-kiwi.webp
+ [MOD] images/deals/deal-local-default.webp
+ [MOD] images/deals/deal-mattilbud.webp
+ [MOD] images/deals/deal-rema.webp
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/encyclopedia-miracles-lang.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
