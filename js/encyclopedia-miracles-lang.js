@@ -1,0 +1,2865 @@
+/* ==========================================================================
+   NOR KULTURSENTER HARSTAD — LINGUISTIC & RHETORICAL MIRACLES + ASBAB AL-NUZUL (v11.09)
+   On-Demand Lazy-Loaded Module (0 KB initial homepage impact)
+   - 52 Deep Studies across 4 Interactive Gates:
+     1) Precision Lexical Pairs Dictionary (24 Side-by-Side Quranic Word Pairs)
+     2) Rhetorical & Grammatical Touches (12 Balaghah Studies)
+     3) Authentic Occasions of Revelation / Asbab al-Nuzul (10 Studies)
+     4) Spiritual & Rhetorical Beauty of Short Surahs / Raqaiq (6 Studies)
+   - Grounded in Dr. Fadel Saleh al-Samarrai, Bint al-Shati & Authentic Asbab al-Nuzul
+   - Native 9-Language Parity: nb, en, ar, so, tr, ku, ur, fa, ps
+   ========================================================================== */
+(function () {
+  window.NKS_LANG_MIRACLES_UI = {
+  "nb": {
+    "catLabel": "✒️ Språklig mirakel, retorikk & åpenbaringsårsaker",
+    "modeLang": "✒️ Språklig mirakel & retorikk",
+    "bannerTitle": "✒️ Koranens språklige presisjon, retorikk (Balaghah) & åpenbaringsårsaker",
+    "bannerVerse": "«Hadde den vært fra noen annen enn Allah, ville de sannelig funnet mange motsigelser i den.» (Koranen 4:82)",
+    "bannerBody": "Utforsk Koranens enestående ordvalg og språklige nyanser (basert på klassisk og moderne koranretorikk som Dr. Fadel al-Samarrai, Bint al-Shati og autentiske åpenbaringsårsaker): se side ved side hvorfor Koranen velger ett bestemt arabisk ord fremfor et tilsynelatende synonym, og åpne verset direkte i Koranen.",
+    "gatesLbl": "Velg kategori:",
+    "allGates": "Alle emner (52)",
+    "gates": {
+      "lexical_pairs": "⚖️ Presise ordpar (24)",
+      "rhetoric_touches": "✨ Retoriske & grammatiske nyanser (12)",
+      "asbab_nuzul": "📜 Åpenbaringsårsaker (10)",
+      "raqaiq_surahs": "💎 Åndelig skjønnhet i korte suraher (6)"
+    },
+    "searchPh": "🔎 Søk etter ordpar, retorikk eller surah (f.eks. regn/ghayth, vind, år, Duha)...",
+    "compareHead": "⚖️ Side-ved-side ordsammenligning i Koranen:",
+    "verseLbl": "Koranvers:",
+    "insightLbl": "💡 Hvorfor valgte Koranen nettopp dette ordet?",
+    "printOneBtn": "🖨️ Skriv ut emne (A4)",
+    "printAllBtn": "🖨️ Skriv ut filtrerte emner (A4)",
+    "openQuranBtn": "📖 Åpne verset i Koranen",
+    "dailyTouchBtn": "✨ Dagens språklige perle"
+  },
+  "en": {
+    "catLabel": "✒️ Linguistic Miracles, Rhetoric & Asbab al-Nuzul",
+    "modeLang": "✒️ Linguistic & Rhetorical",
+    "bannerTitle": "✒️ Quranic Linguistic Precision, Rhetoric (Balaghah) & Occasions of Revelation",
+    "bannerVerse": "“If it had been from any other than Allah, they would have found within it much contradiction.” (Quran 4:82)",
+    "bannerBody": "Discover the breathtaking lexical precision of the Quran—grounded in the works of Dr. Fadel Saleh al-Samarrai (Al-Ta'bir al-Qur'ani, Balaghat al-Kalimah, Lamasat Bayaniyyah), Bint al-Shati's rhetorical exegesis, and authentic Asbab al-Nuzul. Compare near-synonyms side by side and jump straight into the Mushaf.",
+    "gatesLbl": "Choose Study Gate:",
+    "allGates": "All Studies (52)",
+    "gates": {
+      "lexical_pairs": "⚖️ Precision Word-Pairs (24)",
+      "rhetoric_touches": "✨ Rhetorical & Grammatical Touches (12)",
+      "asbab_nuzul": "📜 Occasions of Revelation (10)",
+      "raqaiq_surahs": "💎 Spiritual Beauty of Short Surahs (6)"
+    },
+    "searchPh": "🔎 Search word pairs, rhetoric, or surahs (e.g. rain/ghayth, wind, year, Duha)...",
+    "compareHead": "⚖️ Side-by-Side Quranic Lexical Comparison:",
+    "verseLbl": "Quranic Evidence:",
+    "insightLbl": "💡 Why the Quran Chose This Exact Word:",
+    "printOneBtn": "🖨️ Print Study (A4)",
+    "printAllBtn": "🖨️ Print Filtered Booklet (A4)",
+    "openQuranBtn": "📖 Open Verse in Mushaf",
+    "dailyTouchBtn": "✨ Today's Rhetorical Gem"
+  },
+  "ar": {
+    "catLabel": "✒️ الإعجاز اللغوي والبياني وأسباب النزول",
+    "modeLang": "✒️ الإعجاز اللغوي والبياني",
+    "bannerTitle": "✒️ موسوعة الإعجاز اللغوي والبياني ودقة المفردة القرآنية وأسباب النزول",
+    "bannerVerse": "﴿قُل لَّئِنِ اجْتَمَعَتِ الْإِنسُ وَالْجِنُّ عَلَىٰ أَن يَأْتُوا بِمِثْلِ هَٰذَا الْقُرْآنِ لَا يَأْتُونَ بِمِثْلِهِ﴾ (سورة الإسراء: 88)",
+    "bannerBody": "تذوّق أسرار البيان القرآني ودقة اختيار المفردات والتراكيب النحوية — اعتماداً على كتب أ.د. فاضل صالح السامرائي (التعبير القرآني، بلاغة الكلمة في التعبير القرآني، لمسات بيانية، على طريق التفسير البياني) وكتاب التفسير البياني وكتب أسباب النزول الصحيحة — مع بطاقات مقارنة ثنائية للمفردات وفتح الآية مباشرةً في المصحف.",
+    "gatesLbl": "اختر البوابة البيانية:",
+    "allGates": "جميع الدراسات (52)",
+    "gates": {
+      "lexical_pairs": "⚖️ معجم الفروق اللغوية الدقيقة (24)",
+      "rhetoric_touches": "✨ اللمسات البيانية والأسرار النحوية (12)",
+      "asbab_nuzul": "📜 أسباب النزول ولطائفها (10)",
+      "raqaiq_surahs": "💎 الرقائق وتذوّق قصار السور (6)"
+    },
+    "searchPh": "🔎 ابحث في الفروق اللغوية واللمسات وأسباب النزول (مثال: المطر، الغيث، الريح، الضحى، التقديم)...",
+    "compareHead": "⚖️ مقارنة بيانية متقابلة بين المفردتين في القرآن الكريم:",
+    "verseLbl": "الشاهد القرآني:",
+    "insightLbl": "💡 سرّ الدقة القرآنية في اختيار المفردة:",
+    "printOneBtn": "🖨️ طباعة هذه الدراسة (A4)",
+    "printAllBtn": "🖨️ طباعة البوابة ككتيّب A4",
+    "openQuranBtn": "📖 افتح الآية في المصحف",
+    "dailyTouchBtn": "✨ لمسة بيانية مقترحة اليوم"
+  },
+  "so": {
+    "catLabel": "✒️ Mucjisada Luqadda Quraanka & Sababaha Soo-degidda",
+    "modeLang": "✒️ Mucjisada Luqadda",
+    "bannerTitle": "✒️ Saxnaanta Ereyada Quraanka, Balaaqada & Asbaab al-Nuzuul",
+    "bannerVerse": "«Haddii uu ka yimid cid aan Alle ahayn waxay ka heli lahaayeen khilaaf badan.» (4:82)",
+    "bannerBody": "Baro xikmadda xulashada ereyada Quraanka, farqiga u dhexeeya ereyada isku dhow, iyo sababaha soo-degidda aayadaha iyadoo lagu saleeyay kutubta Dr. Faadil al-Saamaraa'i iyo tafsiirka bayaanka.",
+    "gatesLbl": "Dooro Qaybta:",
+    "allGates": "Dhammaan (52)",
+    "gates": {
+      "lexical_pairs": "⚖️ Farqiga Ereyada (24)",
+      "rhetoric_touches": "✨ Balaaqada & Naxwaha (12)",
+      "asbab_nuzul": "📜 Sababaha Soo-degidda (10)",
+      "raqaiq_surahs": "💎 Quruxda Suuradaha Gaagaaban (6)"
+    },
+    "searchPh": "🔎 Ka raadi ereyo ama suurado...",
+    "compareHead": "⚖️ Isbarbardhigga Labada Erey ee Quraanka:",
+    "verseLbl": "Aayadda Caddeynta:",
+    "insightLbl": "💡 Xikmadda Xulashada Ereyga:",
+    "printOneBtn": "🖨️ Daabac (A4)",
+    "printAllBtn": "🖨️ Daabac Buug-yar (A4)",
+    "openQuranBtn": "📖 Fur Aayadda Quraanka",
+    "dailyTouchBtn": "✨ Xikmadda Luqadda ee Maanta"
+  },
+  "tr": {
+    "catLabel": "✒️ Kur'an'ın Dil Mucizesi, Belâgat & Nüzul Sebepleri",
+    "modeLang": "✒️ Dil Mucizesi & Belâgat",
+    "bannerTitle": "✒️ Kur'an'da Kelime Hassasiyeti, Belâgat İncelikleri ve Nüzul Sebepleri",
+    "bannerVerse": "«Eğer o Allah'tan başkasından olsaydı içinde pek çok çelişki bulurlardı.» (Nisâ 4:82)",
+    "bannerBody": "Prof. Dr. Fâdıl es-Sâmerrâî'nin eserleri, Beyânî Tefsir ve sahih Nüzul Sebepleri ışığında Kur'an'ın eşsiz kelime seçimi, eşanlamlı sanılan kelimeler arasındaki ince farklar ve belâgat sırlarını keşfedin.",
+    "gatesLbl": "Bölüm Seçin:",
+    "allGates": "Tüm İncelemeler (52)",
+    "gates": {
+      "lexical_pairs": "⚖️ İnce Kelime Farkları (24)",
+      "rhetoric_touches": "✨ Belâgat & Nahiv İncelikleri (12)",
+      "asbab_nuzul": "📜 Nüzul Sebepleri (10)",
+      "raqaiq_surahs": "💎 Kısa Surelerde İncelikler (6)"
+    },
+    "searchPh": "🔎 Kelime çifti, belâgat veya sure ara...",
+    "compareHead": "⚖️ Kur'an'da İki Kelimenin Karşılaştırması:",
+    "verseLbl": "Kur'an Delili:",
+    "insightLbl": "💡 Kur'an Neden Tam Bu Kelimeyi Seçti?",
+    "printOneBtn": "🖨️ Yazdır (A4)",
+    "printAllBtn": "🖨️ Kitapçık Yazdır (A4)",
+    "openQuranBtn": "📖 Ayeti Mushaf'ta Aç",
+    "dailyTouchBtn": "✨ Günün Belâgat İncisi"
+  },
+  "ku": {
+    "catLabel": "✒️ Mucîzeya Zimanî ya Quranê & Sedemên Daketinê",
+    "modeLang": "✒️ Mucîzeya Zimanî",
+    "bannerTitle": "✒️ Hûrgiliya Peyvên Quranê, Belaxet û Sedemên Daketinê",
+    "bannerVerse": "«Eger ji bilî Xwedê bûya dê gelek nakokî tê de bidîtana.» (4:82)",
+    "bannerBody": "Li ser bingeha pirtûkên Dr. Fadil Sameraî û Tefsîra Beyanî, cudahiyên nazik ên navbera peyvên Quranê, sirên belaxetê û sedemên daketina ayetan keşf bike.",
+    "gatesLbl": "Beşê Hilbijêre:",
+    "allGates": "Hemû Lêkolîn (52)",
+    "gates": {
+      "lexical_pairs": "⚖️ Cudahiyên Peyvan (24)",
+      "rhetoric_touches": "✨ Hûrgiliyên Belaxetê (12)",
+      "asbab_nuzul": "📜 Sedemên Daketinê (10)",
+      "raqaiq_surahs": "💎 Bedewiya Sûreyên Kurt (6)"
+    },
+    "searchPh": "🔎 Li peyvan an sûreyan bigere...",
+    "compareHead": "⚖️ Berawirdkirina Du Peyvan di Quranê de:",
+    "verseLbl": "Ayeta Delîl:",
+    "insightLbl": "💡 Çima Quranê Ev Peyv Hilbijart?",
+    "printOneBtn": "🖨️ Çap bike (A4)",
+    "printAllBtn": "🖨️ Pirtûkok Çap bike (A4)",
+    "openQuranBtn": "📖 Ayetê di Quranê de Veke",
+    "dailyTouchBtn": "✨ Gevhera Belaxetê ya Îro"
+  },
+  "ur": {
+    "catLabel": "✒️ قرآن کا لسانی و بیانی اعجاز اور اسبابِ نزول",
+    "modeLang": "✒️ لسانی و بیانی اعجاز",
+    "bannerTitle": "✒️ قرآنی الفاظ کی باریک بینی، بلاغت اور اسبابِ نزول کا جامع موسوعہ",
+    "bannerVerse": "﴿اگر یہ اللہ کے سوا کسی اور کی طرف سے ہوتا تو اس میں بہت اختلاف پاتے﴾ (النساء 4:82)",
+    "bannerBody": "ڈاکٹر فاضل صالح السامرائی کی کتب (التعبیر القرآنی، بلاغۃ الکلمہ، لمسات بیانیہ)، التفسیر البیانی اور مستند اسبابِ نزول کی روشنی میں قرآنی مترادفات کے لطیف فرق اور بلاغت کے اسرار ملاحظہ کریں۔",
+    "gatesLbl": "علمی باب منتخب کریں:",
+    "allGates": "تمام مطالعے (52)",
+    "gates": {
+      "lexical_pairs": "⚖️ باریک لفظی فروق (24)",
+      "rhetoric_touches": "✨ لمساتِ بیانیہ اور نحوی اسرار (12)",
+      "asbab_nuzul": "📜 اسبابِ نزول اور لطائف (10)",
+      "raqaiq_surahs": "💎 مختصر سورتوں کا جمالِ بلاغت (6)"
+    },
+    "searchPh": "🔎 الفاظ، بلاغت یا سورت تلاش کریں...",
+    "compareHead": "⚖️ قرآن میں دو الفاظ کا تقابلی جائزہ:",
+    "verseLbl": "قرآنی شاہد:",
+    "insightLbl": "💡 قرآن نے یہی لفظ کیوں منتخب فرمایا؟",
+    "printOneBtn": "🖨️ پرنٹ کریں (A4)",
+    "printAllBtn": "🖨️ کتابچہ پرنٹ کریں (A4)",
+    "openQuranBtn": "📖 مصحف میں آیت کھولیں",
+    "dailyTouchBtn": "✨ آج کا بیانی نکتہ"
+  },
+  "fa": {
+    "catLabel": "✒️ اعجاز زبانی و بیانی قرآن و اسباب نزول",
+    "modeLang": "✒️ اعجاز زبانی و بیانی",
+    "bannerTitle": "✒️ دانشنامه اعجاز زبانی، بلاغت واژگان قرآن و اسباب نزول",
+    "bannerVerse": "﴿اگر از سوی غیر خدا بود، اختلافات فراوانی در آن می‌یافتند﴾ (نساء ۴:۸۲)",
+    "bannerBody": "بر پایه آثار دکتر فاضل صالح سامرایی (التعبیر القرآنی، بلاغة الکلمة، لمسات بیانیه)، التفسیر البیانی و اسباب نزول معتبر، ظرافت انتخاب واژگان قرآن و اسرار بلاغت آن را کشف کنید.",
+    "gatesLbl": "بخش را انتخاب کنید:",
+    "allGates": "همه پژوهش‌ها (۵۲)",
+    "gates": {
+      "lexical_pairs": "⚖️ فرهنگ تفاوت‌های دقیق واژگان (۲۴)",
+      "rhetoric_touches": "✨ لمسات بیانی و اسرار نحوی (۱۲)",
+      "asbab_nuzul": "📜 اسباب نزول و لطایف آن (۱۰)",
+      "raqaiq_surahs": "💎 زیبایی بلاغی سوره‌های کوتاه (۶)"
+    },
+    "searchPh": "🔎 جستجو در واژگان، بلاغت یا سوره‌ها...",
+    "compareHead": "⚖️ مقایسه دو واژه در کاربرد قرآنی:",
+    "verseLbl": "شاهد قرآنی:",
+    "insightLbl": "💡 راز دقت قرآن در انتخاب این واژه:",
+    "printOneBtn": "🖨️ چاپ پژوهش (A4)",
+    "printAllBtn": "🖨️ چاپ جزوه (A4)",
+    "openQuranBtn": "📖 گشودن آیه در مصحف",
+    "dailyTouchBtn": "✨ نکته بیانی پیشنهادی امروز"
+  },
+  "ps": {
+    "catLabel": "✒️ د قرآن ژبني او بیاني اعجاز او د نزول اسباب",
+    "modeLang": "✒️ ژبنی او بیاني اعجاز",
+    "bannerTitle": "✒️ د قرآني الفاظو دقت، بلاغت او د نزول اسبابو جامع موسوعه",
+    "bannerVerse": "﴿که دا له الله پرته د بل چا له لوري وای نو ډېر اختلافونه به یې پکې موندلي وای﴾ (نساء ۴:۸۲)",
+    "bannerBody": "د ډاکټر فاضل صالح السامرائي د کتابونو، التفسیر البیاني او مستندو اسباب النزول پر بنسټ د قرآني مفرداتو دقیق توپیرونه او د بلاغت رازونه ولولئ.",
+    "gatesLbl": "برخه وټاکئ:",
+    "allGates": "ټولې مطالعې (۵۲)",
+    "gates": {
+      "lexical_pairs": "⚖️ دقیق لفظي توپیرونه (۲۴)",
+      "rhetoric_touches": "✨ بیاني لمسات او نحوي رازونه (۱۲)",
+      "asbab_nuzul": "📜 د نزول اسباب او لطیفې (۱۰)",
+      "raqaiq_surahs": "💎 د لنډو سورتونو بلاغي ښکلا (۶)"
+    },
+    "searchPh": "🔎 په الفاظو، بلاغت یا سورتونو کې لټون...",
+    "compareHead": "⚖️ په قرآن کې د دوو کلمو پرتله:",
+    "verseLbl": "قرآني شاهد:",
+    "insightLbl": "💡 قرآن ولې دقیقاً همدا کلمه غوره کړه؟",
+    "printOneBtn": "🖨️ چاپ (A4)",
+    "printAllBtn": "🖨️ کتابچه چاپ (A4)",
+    "openQuranBtn": "📖 آیت په مصحف کې خلاص کړئ",
+    "dailyTouchBtn": "✨ د نن ورځې بیاني لطیفه"
+  }
+};
+
+  window.NKS_LANG_MIRACLES_ENTRIES = [
+  {
+    "id": "lex_01_matar_ghayth",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "المَطَر (Al-Matar) ⇄ الغَيْث (Al-Ghayth)",
+      "en": "المَطَر (Al-Matar) ⇄ الغَيْث (Al-Ghayth)",
+      "ar": "المَطَر (Al-Matar) ⇄ الغَيْث (Al-Ghayth)",
+      "so": "المَطَر (Al-Matar) ⇄ الغَيْث (Al-Ghayth)",
+      "tr": "المَطَر (Al-Matar) ⇄ الغَيْث (Al-Ghayth)",
+      "ku": "المَطَر (Al-Matar) ⇄ الغَيْث (Al-Ghayth)",
+      "ur": "المَطَر (Al-Matar) ⇄ الغَيْث (Al-Ghayth)",
+      "fa": "المَطَر (Al-Matar) ⇄ الغَيْث (Al-Ghayth)",
+      "ps": "المَطَر (Al-Matar) ⇄ الغَيْث (Al-Ghayth)"
+    },
+    "wordA": {
+      "ar": "المَطَر (Al-Matar)",
+      "meaning": {
+        "nb": "Matar: Brukes i Koranen utelukkende om straffende regn eller regn som medfører ulempe.",
+        "en": "Matar: Used consistently in the Quran for rain of punishment or hardship.",
+        "ar": "المطر: يرد في القرآن دائماً في سياق العذاب أو الأذى أو الهلاك (كمطر الحجارة على قوم لوط وأذى المطر في السفر).",
+        "so": "Matar: Roobka ciqaabta ama dhibka.",
+        "tr": "Matar: Kur'an'da daima azap veya sıkıntı bağlamındaki yağmur.",
+        "ku": "Meter: Barana ceza an zehmetiyê.",
+        "ur": "مَطَر: قرآن میں ہمیشہ عذاب یا تکلیف کے سیاق میں بارش۔",
+        "fa": "مَطَر: در قرآن همواره در سیاق عذاب یا رنج و دشواری.",
+        "ps": "مَطَر: په قرآن کې تل د عذاب یا تکلیف په سیاق کې باران."
+      },
+      "verse": "﴿وَأَمْطَرْنَا عَلَيْهِم مَّطَرًا﴾ (7:84)"
+    },
+    "wordB": {
+      "ar": "الغَيْث (Al-Ghayth)",
+      "meaning": {
+        "nb": "Ghayth: Brukes utelukkende om barmhjertig, livgivende regn som redder jorden etter tørke.",
+        "en": "Ghayth: Used exclusively for merciful, life-giving rain that relieves drought and despair.",
+        "ar": "الغيث: يرد دائماً في سياق الرحمة والإغاثة والإنقاذ وإحياء الأرض بعد القنوط والجدب.",
+        "so": "Ghayth: Roobka naxariista iyo badbaadada ee dhulka nooleeya.",
+        "tr": "Gays (Ghayth): Kuraklık ve ümitsizlik sonrası rahmet ve kurtuluş yağmuru.",
+        "ku": "Xeys: Barana dilovanî û rizgariyê piştî hişkesaliyê.",
+        "ur": "غَیث: خشک سالی اور مایوسی کے بعد رحمت و نجات کی بارش۔",
+        "fa": "غَیث: باران رحمت و فریادرسی پس از ناامیدی و خشکسالی.",
+        "ps": "غَیث: تر وچکالۍ وروسته د رحمت او ژغورنې باران."
+      },
+      "verse": "﴿وَهُوَ الَّذِي يُنَزِّلُ الْغَيْثَ مِن بَعْدِ مَا قَنَطُوا﴾ (42:28)"
+    },
+    "body": {
+      "nb": "I daglig arabisk brukes begge ordene for regn, men Koranen skiller konsekvent gjennom alle 114 kapitler: «Matar» brukes bare i sammenhenger med straff eller besvær (7:84; 4:102), mens «Ghayth» (fra roten for redning og hjelp) alltid brukes om etterlengtet barmhjertighetsregn som vekker jorden til live etter fortvilelse (42:28).",
+      "en": "Although everyday Arabic treats both words as near-synonyms for rain, the Quran maintains an unbroken distinction across all 114 chapters: 'Matar' appears exclusively in contexts of punishment or discomfort (7:84; 4:102), whereas 'Ghayth'—derived from the root for rescue and relief—always describes blessed rain reviving the earth after despair (42:28).",
+      "ar": "في لسان العرب العادي قد يتبادل اللفظان، لكن القرآن الكريم يلتزم تمييزاً مذهلاً لا يتخلّف في موضع واحد: فلم يرد لفظ «المطر» ومشتقاته إلا في مقام العقوبة والأذى (مثل ﴿فَانظُرْ كَيْفَ كَانَ عَاقِبَةُ الْمُجْرِمِينَ﴾ بعد ﴿وَأَمْطَرْنَا عَلَيْهِم مَّطَرًا﴾، وحتى في حالة المرض أو السفر ﴿إِن كَانَ بِكُمْ أَذًى مِّن مَّطَرٍ﴾). أما حين يتحدث عن رحمة السماء وإحياء الأرض بعد الجفاف فإنه يختار لفظ «الغيث» المشتق من الإغاثة والإنقاذ! دقةٌ ثابتة عبر 604 صفحات تكشف أن كل كلمة وُضعت بميزان إلهي محكم.",
+      "so": "Quraanku si joogto ah ayuu u kala saaraa labadan erey: Matar wuxuu u adeegsadaa ciqaab ama dhib, halka Ghayth uu had iyo jeer u adeegsado naxariis iyo badbaado.",
+      "tr": "Günlük Arapçada eşanlamlı sayılabilen bu iki kelimeyi Kur'an 114 sure boyunca kusursuz bir tutarlılıkla ayırır: Matar sıkıntı/azap (7:84), Gays ise daima rahmet ve imdat (42:28) bağlamındadır.",
+      "ku": "Quran di hemû 114 sûreyan de bi hûrgilî di navbera Meter (ceza/zehmetî) û Xeys (dilovanî û jîndarkirin) de cudahî datîne.",
+      "ur": "قرآنِ کریم میں لفظ 'مطر' ہمیشہ عذاب یا مشقت کے مقام پر آیا ہے (7:84)، جبکہ رحمت اور زمین کی شادابی کے لیے ہمیشہ 'غیث' (فریاد رسی) کا لفظ منتخب فرمایا گیا (42:28)۔",
+      "fa": "قرآن در سراسر سوره‌ها میان این دو واژه تفکیک دقیق دارد: مطر برای عذاب یا مشقت (۷:۸۴) و غیث همواره برای رحمت و زنده کردن زمین (۴۲:۲۸) به کار رفته است.",
+      "ps": "قرآن په ټولو سورتونو کې دا دقیق توپیر ساتلی: مطر د عذاب یا تکلیف لپاره (۷:۸۴) او غیث تل د رحمت او ژوندي کولو لپاره (۴۲:۲۸) کارول شوی دی."
+    },
+    "quranRefs": "سورة الأعراف (7:84) • سورة الشورى (42:28)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_02_rih_riyah"
+  },
+  {
+    "id": "lex_02_rih_riyah",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "الرِّيح (Al-Rih — مفرد) ⇄ الرِّيَاح (Al-Riyah — جمع)",
+      "en": "الرِّيح (Al-Rih — مفرد) ⇄ الرِّيَاح (Al-Riyah — جمع)",
+      "ar": "الرِّيح (Al-Rih — مفرد) ⇄ الرِّيَاح (Al-Riyah — جمع)",
+      "so": "الرِّيح (Al-Rih — مفرد) ⇄ الرِّيَاح (Al-Riyah — جمع)",
+      "tr": "الرِّيح (Al-Rih — مفرد) ⇄ الرِّيَاح (Al-Riyah — جمع)",
+      "ku": "الرِّيح (Al-Rih — مفرد) ⇄ الرِّيَاح (Al-Riyah — جمع)",
+      "ur": "الرِّيح (Al-Rih — مفرد) ⇄ الرِّيَاح (Al-Riyah — جمع)",
+      "fa": "الرِّيح (Al-Rih — مفرد) ⇄ الرِّيَاح (Al-Riyah — جمع)",
+      "ps": "الرِّيح (Al-Rih — مفرد) ⇄ الرِّيَاح (Al-Riyah — جمع)"
+    },
+    "wordA": {
+      "ar": "الرِّيح (Al-Rih — مفرد)",
+      "meaning": {
+        "nb": "Al-Rih (entall): Brukes nesten alltid om ødeleggende, straffende storm fra én retning.",
+        "en": "Al-Rih (singular): Almost universally denotes destructive, punishing wind blowing relentlessly from one direction.",
+        "ar": "الريح (بالمفرد): ترد في القرآن غالباً للشر والعذاب والهلاك لأنها تهبّ من جهة واحدة مدمّرة لا تلين (إلا موضع يونس حيث وُصفت بـ«طيبة»).",
+        "so": "Rih (keli): Dabayl burbur iyo ciqaab wadata.",
+        "tr": "Rîh (tekil): Çoğunlukla yıkıcı ve azap rüzgârı.",
+        "ku": "Rîh (yekjimar): Bayê wêranker û cezayê.",
+        "ur": "رِیح (واحد): عموماً تباہ کن اور عذاب کی آندھی۔",
+        "fa": "رِیح (مفرد): غالباً باد ویرانگر و عذاب.",
+        "ps": "رِیح (مفرد): اکثراً د عذاب او تباهۍ باد."
+      },
+      "verse": "﴿إِذْ أَرْسَلْنَا عَلَيْهِمُ الرِّيحَ الْعَقِيمَ﴾ (51:41)"
+    },
+    "wordB": {
+      "ar": "الرِّيَاح (Al-Riyah — جمع)",
+      "meaning": {
+        "nb": "Al-Riyah (flertall): Brukes alltid om milde, fruktbare og velsignede vinder som bringer regn og liv.",
+        "en": "Al-Riyah (plural): Always denotes gentle, beneficial winds carrying rain clouds and pollination.",
+        "ar": "الرياح (بالجمع): ترد دائماً للرحمة والبشارة وتلقيح السحاب والنبات لأن تعدد اتجاهاتها يُلطّف أثرها ويُعمّم خيرها.",
+        "so": "Riyah (wadar): Dabaylo naxariis iyo roob wada.",
+        "tr": "Riyâh (çoğul): Daima rahmet, müjde ve bereket rüzgârları.",
+        "ku": "Riyah (pirjimar): Bayên dilovanî û mizgîniya baranê.",
+        "ur": "رِیاح (جمع): ہمیشہ رحمت، بشارت اور بارش لانے والی ہوائیں۔",
+        "fa": "رِیاح (جمع): همواره بادهای رحمت، بشارت و باران‌زا.",
+        "ps": "رِیاح (جمع): تل د رحمت، زېري او باران بادونه."
+      },
+      "verse": "﴿وَمِنْ آيَاتِهِ أَن يُرْسِلَ الرِّيَاحَ مُبَشِّرَاتٍ﴾ (30:46)"
+    },
+    "body": {
+      "nb": "Bare skiftet mellom entall og flertall bærer presis mening: entall «Rih» skildrer destruktiv vind (51:41), mens flertall «Riyah» alltid betegner livgivende, pollinerende vinder (30:46). Den ene gangen entall brukes positivt (10:22), kvalifiseres den straks som «en god vind».",
+      "en": "Even singular versus plural carries intentional precision: singular 'Rih' conveys barren, destructive blasts (51:41), whereas plural 'Riyah' always describes merciful, rain-bearing winds (30:46). The sole positive singular occurrence (10:22) is immediately qualified as 'a favorable wind'.",
+      "ar": "من أبدع لطائف التعبير القرآني أن الإفراد والجمع وحده يحمل دلالةً كونية ونفسية عميقة: فـ«الريح» المفردة تأتي صرصراً عاتيةً عقيماً تدمّر قوم عاد، بينما «الرياح» المجموعة تأتي مبشّرات ولواقح تحمل السحب والغيث؛ وحين ذُكرت الريح للخير مرة واحدة في سورة يونس (22) قُيّدت فوراً بوصف «بريحٍ طيبة» لتُزال عنها دلالة الشر ثم عُقّبت فوراً بـ«جاءتها ريح عاصف»!",
+      "so": "Quraanku wuxuu Rih (keli) u adeegsadaa ciqaab, Riyah (wadar)-na wuxuu had iyo jeer u adeegsadaa naxariis iyo bishaaro roob.",
+      "tr": "Kur'an'da tekil «rîh» azap ve felaket fırtınalarını (51:41), çoğul «riyâh» ise her zaman müjdeci ve aşılayıcı rahmet rüzgârlarını (30:46) ifade eder.",
+      "ku": "Di Quranê de yekjimar «Rîh» ji bo azabê û pirjimar «Riyah» her tim ji bo dilovanî û baranê tê bikaranîn.",
+      "ur": "قرآن میں واحد 'ریح' عذاب و ہلاکت کے لیے (51:41) اور جمع 'ریاح' ہمیشہ رحمت و بارش کی خوشخبری کے لیے (30:46) استعمال ہوا ہے۔",
+      "fa": "در قرآن مفرد «ریح» در سیاق عذاب (۵۱:۴۱) و جمع «ریاح» همواره در سیاق رحمت و باروری ابرها (۳۰:۴۶) به کار رفته است.",
+      "ps": "په قرآن کې مفرد «ریح» د عذاب لپاره (۵۱:۴۱) او جمع «ریاح» تل د رحمت او باران د زېري لپاره (۳۰:۴۶) راځي."
+    },
+    "quranRefs": "سورة الذاريات (51:41) • سورة الروم (30:46)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_03_zawj_imraah"
+  },
+  {
+    "id": "lex_03_zawj_imraah",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "الزَّوْج (Al-Zawj) ⇄ الامْرَأَة (Al-Imra'ah)",
+      "en": "الزَّوْج (Al-Zawj) ⇄ الامْرَأَة (Al-Imra'ah)",
+      "ar": "الزَّوْج (Al-Zawj) ⇄ الامْرَأَة (Al-Imra'ah)",
+      "so": "الزَّوْج (Al-Zawj) ⇄ الامْرَأَة (Al-Imra'ah)",
+      "tr": "الزَّوْج (Al-Zawj) ⇄ الامْرَأَة (Al-Imra'ah)",
+      "ku": "الزَّوْج (Al-Zawj) ⇄ الامْرَأَة (Al-Imra'ah)",
+      "ur": "الزَّوْج (Al-Zawj) ⇄ الامْرَأَة (Al-Imra'ah)",
+      "fa": "الزَّوْج (Al-Zawj) ⇄ الامْرَأَة (Al-Imra'ah)",
+      "ps": "الزَّوْج (Al-Zawj) ⇄ الامْرَأَة (Al-Imra'ah)"
+    },
+    "wordA": {
+      "ar": "الزَّوْج (Al-Zawj)",
+      "meaning": {
+        "nb": "Zawj: Brukes når full harmoni i tro, fellesskap og ekteskapets helhet er til stede.",
+        "en": "Zawj: Used when full spiritual, emotional, and marital harmony is complete.",
+        "ar": "الزوج: تُستعمل حين تتحقق الزوجية الكاملة بالتوافق الإيماني والعاطفي والقدرة على الإنجاب والتكامل.",
+        "so": "Zawj: Marka isfahanka iimaanka iyo guurku dhammaystiran yahay.",
+        "tr": "Zevc: İman, gönül ve aile bütünlüğünün tam olduğu eş.",
+        "ku": "Zewc: Hevjîniya tam di bawerî û jiyanê de.",
+        "ur": "زوج: جب ایمان اور ازدواجی رشتے میں کامل ہم آہنگی ہو۔",
+        "fa": "زوج: هنگام کمال پیوند ایمانی و زناشویی.",
+        "ps": "زوج: کله چې ایماني او د نکاح همغږي بشپړه وي."
+      },
+      "verse": "﴿اسْكُنْ أَنتَ وَزَوْجُكَ الْجَنَّةَ﴾ (2:35) • ﴿وَأَصْلَحْنَا لَهُ زَوْجَهُ﴾ (21:90)"
+    },
+    "wordB": {
+      "ar": "الامْرَأَة (Al-Imra'ah)",
+      "meaning": {
+        "nb": "Imra'ah: Brukes når det finnes et brudd i troen (Noahs, Lots og Faraos hustru) eller midlertidig barnløshet.",
+        "en": "Imra'ah: Used when a rift in faith divides the couple (wives of Noah, Lot, Pharaoh) or during temporary infertility.",
+        "ar": "الامرأة: تُستعمل عند وجود خللٍ في الزوجية — إما باختلاف الدين (كامرأة نوح ولوط وفرعون) أو عند العقم قبل زواله.",
+        "so": "Imra'ah: Marka khilaaf diineed ama dhibaato jirto (sida xaasaskii Nuux & Luud).",
+        "tr": "İmree: İman ayrılığı (Nuh, Lut, Firavun'un eşleri) veya çocuksuzluk hâlindeki kullanım.",
+        "ku": "Îmree: Dema cudahiya baweriyê (jina Nûh û Lût) an rewşeke kêmasiyê hebe.",
+        "ur": "امرأۃ: جب عقیدے کا اختلاف (نوح، لوط، فرعون کی بیویاں) یا بانجھ پن کا ذکر ہو۔",
+        "fa": "امرأة: هنگام گسست ایمانی (همسران نوح، لوط و فرعون) یا ناباروری.",
+        "ps": "امرأة: کله چې ایماني توپیر (د نوح، لوط او فرعون مېرمنې) یا لنډمهاله عقم وي."
+      },
+      "verse": "﴿امْرَأَتَ نُوحٍ وَامْرَأَتَ لُوطٍ﴾ (66:10) • ﴿وَكَانَتِ امْرَأَتِي عَاقِرًا﴾ (19:5)"
+    },
+    "body": {
+      "nb": "Når troen skiller ektefeller, sier Koranen alltid «Imra'ah» (66:10–11), aldri «Zawj». Og i historien om Sakarja kalles hans kone «Imra'ati» mens hun var ufruktbar (19:5) – men i samme sekund Allah helbredet henne (21:90), endres ordet umiddelbart til «Zawjahu»!",
+      "en": "Whenever faith separates spouses, the Quran strictly uses 'Imra'ah' (66:10–11), never 'Zawj.' Even more remarkably, Prophet Zechariah says 'my woman (imra'ati) is barren' (19:5), yet the instant Allah heals her fertility in 21:90, the Quran switches to 'his full spouse (zawjahu)'!",
+      "ar": "تأمّل هذه اللمسة البيانية المذهلة عند د. فاضل السامرائي: لم يقل القرآن «زوجة نوح» ولا «زوجة لوط» بل قال ﴿امْرَأَتَ نُوحٍ وَامْرَأَتَ لُوطٍ﴾ لانقطاع رابطة الإيمان بينهما، وكذلك «امرأة فرعون» لإيمانها وكفره! والأعجب قصة زكريا عليه السلام: قبل الإنجاب قال ﴿وَكَانَتِ امْرَأَتِي عَاقِرًا﴾، فلما استجاب الله دعاءه وأصلحها للإنجاب تحوّل اللفظ القرآني فوراً إلى ﴿وَأَصْلَحْنَا لَهُ زَوْجَهُ﴾ لاكتمال الزوجية!",
+      "so": "Markii Nabi Sakariye xaaskiisu madhalays ahayd wuxuu yiri «Imra'atii» (19:5), markii Alle bogsiiyayna Quraanku wuxuu yiri «Zawjahu» (21:90)!",
+      "tr": "Hz. Zekeriya kısırlık anında «imreetî» (19:5) derken, Allah onu iyileştirdiğinde Kur'an derhal «zevcehu» (21:90) kelimesine geçer!",
+      "ku": "Zekeriya berî şîfayê got «îmreetî» (19:5), lê piştî ku Xwedê şîfa da Quranê yekser got «zewcehu» (21:90).",
+      "ur": "حضرت زکریاؑ نے بانجھ پن کے وقت «امْرَأَتِی» کہا (19:5)، اور جب اللہ نے انہیں صحت عطا فرمائی تو فوراً «زَوْجَہُ» فرمایا (21:90)!",
+      "fa": "زکریا پیش از شفا گفت «امْرَأَتِی» (۱۹:۵) اما به محض شفا یافتن، قرآن فوراً تعبیر را به «زَوْجَهُ» (۲۱:۹۰) تغییر داد!",
+      "ps": "زکریا (ع) تر شفا مخکې «امْرَأَتِی» وویل (۱۹:۵) خو د شفا له ورکولو سره سمدستي قرآن «زَوْجَهُ» (۲۱:۹۰) وفرمایل!"
+    },
+    "quranRefs": "سورة البقرة (2:35) • سورة التحريم (66:10–11) • سورة الأنبياء (21:90)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_04_sanah_am"
+  },
+  {
+    "id": "lex_04_sanah_am",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "السَّنَة (Al-Sanah) ⇄ العَام (Al-Am)",
+      "en": "السَّنَة (Al-Sanah) ⇄ العَام (Al-Am)",
+      "ar": "السَّنَة (Al-Sanah) ⇄ العَام (Al-Am)",
+      "so": "السَّنَة (Al-Sanah) ⇄ العَام (Al-Am)",
+      "tr": "السَّنَة (Al-Sanah) ⇄ العَام (Al-Am)",
+      "ku": "السَّنَة (Al-Sanah) ⇄ العَام (Al-Am)",
+      "ur": "السَّنَة (Al-Sanah) ⇄ العَام (Al-Am)",
+      "fa": "السَّنَة (Al-Sanah) ⇄ العَام (Al-Am)",
+      "ps": "السَّنَة (Al-Sanah) ⇄ العَام (Al-Am)"
+    },
+    "wordA": {
+      "ar": "السَّنَة (Al-Sanah)",
+      "meaning": {
+        "nb": "Sanah: Brukes om år preget av tørke, motgang og tungt strev.",
+        "en": "Sanah: Consistently denotes years of drought, toil, and hardship.",
+        "ar": "السنة: تُستعمل لسنوات الشدة والجدب والمشقة والتعب (كالسنوات السبع العجاف ومشقة دعوة نوح).",
+        "so": "Sanah: Sannadaha dhibka iyo abaaraha.",
+        "tr": "Sene: Kıtlık, zorluk ve meşakkat yılları.",
+        "ku": "Sene: Salên zehmetî û hişkesaliyê.",
+        "ur": "سَنَۃ: قحط، مشقت اور تکلیف کے سال۔",
+        "fa": "سَنَه: سال‌های سختی، خشکسالی و رنج.",
+        "ps": "سَنَه: د سختۍ او وچکالۍ کلونه."
+      },
+      "verse": "﴿فَلَبِثَ فِيهِمْ أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا﴾ (29:14)"
+    },
+    "wordB": {
+      "ar": "العَام (Al-Am)",
+      "meaning": {
+        "nb": "Am: Brukes om år preget av fruktbarhet, lettelse og velstand.",
+        "en": "Am: Denotes years of prosperity, relief, rain, and ease.",
+        "ar": "العام: يُستعمل لسنوات الرخاء والخصب والخير والفرج (كالعام الذي يُغاث فيه الناس).",
+        "so": "Caam: Sannadaha barwaaqada iyo naxariista.",
+        "tr": "Âm: Bolluk, rahmet ve ferahlık yılları.",
+        "ku": "Am: Salên xêr, baran û rihetiyê.",
+        "ur": "عَام: خوشحالی، بارش اور راحت کا سال۔",
+        "fa": "عام: سال‌های فراوانی، رحمت و آسایش.",
+        "ps": "عام: د هوساینې، باران او خیر کال."
+      },
+      "verse": "﴿ثُمَّ يَأْتِي مِن بَعْدِ ذَٰلِكَ عَامٌ فِيهِ يُغَاثُ النَّاسُ﴾ (12:49)"
+    },
+    "body": {
+      "nb": "I Surah Al-Ankabut (29:14) kalles Noahs 950 strevsomme år «Sanah», minus 50 fredelige år kalt «Am». Og i Surah Yusuf brukes «Sinin» om hungersårene (12:47), men straks velstanden vender tilbake i 12:49 skifter ordet til «Am»!",
+      "en": "Notice Surah Al-Ankabut (29:14): Noah's 950 years of painful struggle are called 'Sanah,' minus fifty peaceful post-flood years called 'Am.' Likewise in Surah Yusuf, the seven famine years are 'Sinin' (12:47), yet the moment abundance returns in 12:49 the Quran switches to 'Am' (a year of relief)!",
+      "ar": "تأمّل روعة آية نوح عليه السلام ﴿فَلَبِثَ فِيهِمْ أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا﴾! لماذا لم يقل «تسعمائة وخمسين سنة»؟ لأن السنوات الـ 950 التي قضاها في دعوة قومه كانت كلها شقاءً ومكابدةً فعبّر عنها بـ«السنة»، واستثنى منها خمسين «عاماً» عاشها بعد الطوفان في رخاء وطمأنينة! وفي سورة يوسف استعمل «سنين» لسنوات القحط السبع، ثم لما جاء الرخاء قال ﴿عَامٌ فِيهِ يُغَاثُ النَّاسُ﴾!",
+      "so": "Suuradda Yuusuf (12:47–49) abaarta waxaa loo adeegsaday Siniin, sannadka roobka iyo barwaaqadana waxaa loo adeegsaday Caam!",
+      "tr": "Yusuf suresinde kıtlık yılları «sinîn» (12:47), bolluk ve yağmur yılı ise «âm» (12:49) ile; Nuh kıssasında ise 950 çileli yıl «sene», 50 huzurlu yıl «âm» (29:14) ile ifade edilmiştir.",
+      "ku": "Di Sûreya Yûsif de salên xelayê «sinîn» (12:47) û sala baran û bereketê «am» (12:49) hatiye gotin.",
+      "ur": "سورۃ یوسف میں قحط کے سالوں کو 'سنِین' اور خوشحالی کے سال کو 'عام' کہا گیا (12:47–49)، اور نوحؑ کے 950 مشقت بھرے برسوں کے لیے 'سنة' اور 50 راحت کے سالوں کے لیے 'عاماً' آیا (29:14)۔",
+      "fa": "در سوره یوسف سال‌های قحطی «سنین» و سال فراوانی «عام» نامیده شده (۱۲:۴۷–۴۹) و در آیه نوح نیز همین دقت شگفت‌انگیز دیده می‌شود (۲۹:۱۴).",
+      "ps": "په سوره یوسف کې د قحطۍ کلونه «سنین» او د خوشحالۍ کال «عام» بلل شوی (۱۲:۴۷–۴۹) او د نوح (ع) په آیت (۲۹:۱۴) کې هم همدا دقیق توپیر شته."
+    },
+    "quranRefs": "سورة العنكبوت (29:14) • سورة يوسف (12:47–49)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_05_jasad_badan"
+  },
+  {
+    "id": "lex_05_jasad_badan",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "الجَسَد (Al-Jasad) ⇄ البَدَن (Al-Badan)",
+      "en": "الجَسَد (Al-Jasad) ⇄ البَدَن (Al-Badan)",
+      "ar": "الجَسَد (Al-Jasad) ⇄ البَدَن (Al-Badan)",
+      "so": "الجَسَد (Al-Jasad) ⇄ البَدَن (Al-Badan)",
+      "tr": "الجَسَد (Al-Jasad) ⇄ البَدَن (Al-Badan)",
+      "ku": "الجَسَد (Al-Jasad) ⇄ البَدَن (Al-Badan)",
+      "ur": "الجَسَد (Al-Jasad) ⇄ البَدَن (Al-Badan)",
+      "fa": "الجَسَد (Al-Jasad) ⇄ البَدَن (Al-Badan)",
+      "ps": "الجَسَد (Al-Jasad) ⇄ البَدَن (Al-Badan)"
+    },
+    "wordA": {
+      "ar": "الجَسَد (Al-Jasad)",
+      "meaning": {
+        "nb": "Jasad: Brukes om en fysisk form uten ånd/liv (som gullkalven).",
+        "en": "Jasad: Refers to a lifeless physical form without a soul (such as the golden calf).",
+        "ar": "الجسد: يُطلق في القرآن على الهيكل المادي الكامل بلا روح حقيقية (كعجل السامري أو الجسد الهامد) أو جسم بلا طعام كالملائكة.",
+        "so": "Jasad: Qaab jireed aan naf lahayn (sida dibigii dahabka).",
+        "tr": "Cesed: Ruhsuz maddi suret (altın buzağı gibi).",
+        "ku": "Cesed: Şiklê maddî yê bê ruh.",
+        "ur": "جَسَد: بے جان مادی ڈھانچہ (جیسے سونے کا بچھڑا)۔",
+        "fa": "جَسَد: پیکر مادی بی‌روح (مانند گوساله سامری).",
+        "ps": "جَسَد: بې‌روحه مادي شکل (لکه د سامري خوسی)."
+      },
+      "verse": "﴿عِجْلًا جَسَدًا لَّهُ خُوَارٌ﴾ (7:148)"
+    },
+    "wordB": {
+      "ar": "البَدَن (Al-Badan)",
+      "meaning": {
+        "nb": "Badan: Brukes spesifikt om den bevarte fysiske kroppen/liket – nevnt kun én gang om Faraos kropp (10:92).",
+        "en": "Badan: Refers to an intact preserved corpse/trunk—appearing once for Pharaoh's preserved body (10:92).",
+        "ar": "البدن: يُطلق على الجثة أو الهيكل المحفوظ من التمزق والضياع — وقد ورد مفرداً مرةً واحدةً فقط في القرآن كله عن جثة فرعون!",
+        "so": "Badan: Meydka la ilaaliyay ee Fircoon (10:92).",
+        "tr": "Beden: Dağılmadan korunan cansız vücut — yalnızca Firavun'un korunan cesedi için (Yunus 10:92).",
+        "ku": "Beden: Laşê parastî yê bê parçekirin — tenê ji bo laşê Fîrewn (10:92).",
+        "ur": "بَدَن: محفوظ لاش/جسم — پورے قرآن میں صرف فرعون کی محفوظ لاش کے لیے (یونس 10:92)۔",
+        "fa": "بَدَن: پیکر سالم و محفوظ از تباهی — تنها یک بار درباره جسد فرعون (یونس ۱۰:۹۲).",
+        "ps": "بَدَن: خوندي پاتې شوی جسد — یوازې یو ځل د فرعون د جسد لپاره (یونس ۱۰:۹۲)."
+      },
+      "verse": "﴿فَالْيَوْمَ نُنَجِّيكَ بِبَدَنِكَ لِتَكُونَ لِمَنْ خَلْفَكَ آيَةً﴾ (10:92)"
+    },
+    "body": {
+      "nb": "Ordet «Badan» forekommer bare én gang om et menneske i hele Koranen – nettopp om Faraos bevarte kropp etter drukningen (10:92), mens «Jasad» brukes om livløse skikkelser som gullkalven (7:148).",
+      "en": "Strikingly, 'Badan' appears only once in the entire Quran regarding a human—specifically Pharaoh's intact preserved body rescued from the sea as a sign (10:92)—while 'Jasad' describes soulless forms like the golden calf (7:148).",
+      "ar": "تأمّل أن كلمة «البدن» لم ترد في القرآن كله عن إنسان إلا في آية واحدة فريدة عن فرعون: ﴿فَالْيَوْمَ نُنَجِّيكَ بِبَدَنِكَ﴾ (يونس: 92)، لأن المقصود إخراج بدنه المادي محفوظاً من البحر بعد غرقه ليكون عبرةً للأجيال اللاحقة؛ بينما «الجسد» استُعمل لعجل السامري المجوّف بلا حياة ولجسد سليمان الهامد على كرسيه!",
+      "so": "Ereyga Badan hal mar keliya ayuu Quraanka ku soo arooray isagoo ka hadlaya meydka Fircoon ee la badbaadiyay.",
+      "tr": "«Beden» kelimesi insan için Kur'an'da tek bir kez, Firavun'un ibret olarak korunan cesedi hakkında geçer.",
+      "ku": "Peyva «Beden» di Quranê de tenê carekê ji bo laşê parastî yê Fîrewn hatiye bikaranîn.",
+      "ur": "لفظ 'بدن' پورے قرآن میں انسان کے لیے صرف ایک مرتبہ فرعون کے محفوظ جسم کے بیان میں آیا ہے۔",
+      "fa": "واژه «بدن» در سراسر قرآن درباره انسان تنها یک بار برای پیکر محفوظ‌مانده فرعون آمده است.",
+      "ps": "په ټول قرآن کې د «بدن» کلمه د انسان لپاره یوازې یو ځل د فرعون د خوندي پاتې جسد په اړه راغلې ده."
+    },
+    "quranRefs": "سورة الأعراف (7:148) • سورة يونس (10:92)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_06_ruya_hulm"
+  },
+  {
+    "id": "lex_06_ruya_hulm",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "الرُّؤْيَا (Al-Ru'ya) ⇄ الحُلُم / الأَحْلَام (Al-Hulm / Ahlam)",
+      "en": "الرُّؤْيَا (Al-Ru'ya) ⇄ الحُلُم / الأَحْلَام (Al-Hulm / Ahlam)",
+      "ar": "الرُّؤْيَا (Al-Ru'ya) ⇄ الحُلُم / الأَحْلَام (Al-Hulm / Ahlam)",
+      "so": "الرُّؤْيَا (Al-Ru'ya) ⇄ الحُلُم / الأَحْلَام (Al-Hulm / Ahlam)",
+      "tr": "الرُّؤْيَا (Al-Ru'ya) ⇄ الحُلُم / الأَحْلَام (Al-Hulm / Ahlam)",
+      "ku": "الرُّؤْيَا (Al-Ru'ya) ⇄ الحُلُم / الأَحْلَام (Al-Hulm / Ahlam)",
+      "ur": "الرُّؤْيَا (Al-Ru'ya) ⇄ الحُلُم / الأَحْلَام (Al-Hulm / Ahlam)",
+      "fa": "الرُّؤْيَا (Al-Ru'ya) ⇄ الحُلُم / الأَحْلَام (Al-Hulm / Ahlam)",
+      "ps": "الرُّؤْيَا (Al-Ru'ya) ⇄ الحُلُم / الأَحْلَام (Al-Hulm / Ahlam)"
+    },
+    "wordA": {
+      "ar": "الرُّؤْيَا (Al-Ru'ya)",
+      "meaning": {
+        "nb": "Ru'ya (entall): Klar, sann og meningsfull drøm fra Gud.",
+        "en": "Ru'ya (singular): Clear, truthful, meaningful dream from God.",
+        "ar": "الرؤيا: المنام الصادق المبشّر الواضح من الله (كرؤيا يوسف وإبراهيم ورؤيا فتح مكة).",
+        "so": "Ru'ya: Riyada runta ah ee cad ee Alle ka timaadda.",
+        "tr": "Rü'yâ (tekil): Allah'tan gelen açık ve sadık rüya.",
+        "ku": "Ru'ya: Xewna rast û zelal a ji Xwedê.",
+        "ur": "رُؤیا: اللہ کی طرف سے سچا اور واضح خواب۔",
+        "fa": "رُؤیا: خواب صادق و روشن از سوی خدا.",
+        "ps": "رُؤیا: د خدای له لوري ریښتینی او روښانه خوب."
+      },
+      "verse": "﴿لَا تَقْصُصْ رُؤْيَاكَ عَلَىٰ إِخْوَتِكَ﴾ (12:5)"
+    },
+    "wordB": {
+      "ar": "الحُلُم / الأَحْلَام (Al-Hulm / Ahlam)",
+      "meaning": {
+        "nb": "Ahlam (flertall): Forvirrede, sammenblandede drømmer uten sammenheng.",
+        "en": "Ahlam (plural): Jumbled, confused nightmares or meaningless mental fragments.",
+        "ar": "الحلم / الأحلام: أضغاث النوم المختلطة المشوّشة أو وساوس الشيطان التي لا حقيقة لها.",
+        "so": "Axlaam: Riyooyinka qasan ee aan macnaha lahayn.",
+        "tr": "Ahlâm (çoğul): Karışık, anlamsız düşler.",
+        "ku": "Ehlam: Xewnên tevlihev û bêwate.",
+        "ur": "اَحلام: پریشان اور بے ربط خیالات والے خواب۔",
+        "fa": "احلام: خواب‌های آشفته و پریشان.",
+        "ps": "احلام: ګډوډ او بې‌مانا خوبونه."
+      },
+      "verse": "﴿قَالُوا أَضْغَاثُ أَحْلَامٍ﴾ (12:44)"
+    },
+    "body": {
+      "nb": "Koranen skiller skarpt: sanne profetiske drømmer kalles alltid «Ru'ya» i entall (12:5; 37:105), mens forvirrede drømmer kalles «Adghath Ahlam» i flertall (12:44).",
+      "en": "The Quran maintains complete consistency: truthful visions of Joseph, Abraham, and the Prophet ﷺ are always called singular 'Ru'ya' (12:5; 37:105), while tangled meaningless dreams are plural 'Adghath Ahlam' (12:44).",
+      "ar": "يفرّق القرآن الكريم والنبوة بينهما بدقة تامة: فما كان من الله حقاً وبشارةً سُمّي «رؤيا» بصيغة الإفراد لوضوحها وتماسكها، وما كان من تخاليط النفس والشيطان سُمّي «أضغاث أحلام» بصيغة الجمع لاختلاطها وتبعثرها؛ ولهذا لما عجز ملأ الملك عن تأويل رؤيا البقرات السبع هربوا من عجزهم بقولهم ﴿أَضْغَاثُ أَحْلَامٍ﴾!",
+      "so": "Quraanku wuxuu had iyo jeer riyada saxda ah ugu yeeraa Ru'ya, kuwa qasanna Axlaam.",
+      "tr": "Peygamberlerin sadık rüyaları daima tekil «rü'yâ» (12:5), karışık rüyalar ise çoğul «edgâsü ahlâm» (12:44) olarak adlandırılır.",
+      "ku": "Quran xewnên rast wek «Ru'ya» (12:5) û yên tevlihev wek «Ehlam» (12:44) bi nav dike.",
+      "ur": "قرآن میں سچے خواب کو ہمیشہ 'رؤیا' (12:5) اور پریشان خوابوں کو 'أضغاث أحلام' (12:44) فرمایا گیا ہے۔",
+      "fa": "قرآن خواب‌های صادق پیامبران را همواره «رؤیا» (۱۲:۵) و خواب‌های پریشان را «اضغاث احلام» (۱۲:۴۴) می‌نامد.",
+      "ps": "قرآن ریښتیني خوبونه تل «رؤیا» (۱۲:۵) او ګډوډ خوبونه «اضغاث احلام» (۱۲:۴۴) بللي دي."
+    },
+    "quranRefs": "سورة يوسف (12:5، 12:43–44) • سورة الصافات (37:105)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_07_khawf_khashyah"
+  },
+  {
+    "id": "lex_07_khawf_khashyah",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "الخَوْف (Al-Khawf) ⇄ الخَشْيَة (Al-Khashyah)",
+      "en": "الخَوْف (Al-Khawf) ⇄ الخَشْيَة (Al-Khashyah)",
+      "ar": "الخَوْف (Al-Khawf) ⇄ الخَشْيَة (Al-Khashyah)",
+      "so": "الخَوْف (Al-Khawf) ⇄ الخَشْيَة (Al-Khashyah)",
+      "tr": "الخَوْف (Al-Khawf) ⇄ الخَشْيَة (Al-Khashyah)",
+      "ku": "الخَوْف (Al-Khawf) ⇄ الخَشْيَة (Al-Khashyah)",
+      "ur": "الخَوْف (Al-Khawf) ⇄ الخَشْيَة (Al-Khashyah)",
+      "fa": "الخَوْف (Al-Khawf) ⇄ الخَشْيَة (Al-Khashyah)",
+      "ps": "الخَوْف (Al-Khawf) ⇄ الخَشْيَة (Al-Khashyah)"
+    },
+    "wordA": {
+      "ar": "الخَوْف (Al-Khawf)",
+      "meaning": {
+        "nb": "Khawf: Frykt som springer ut av den enkeltes egen svakhet eller fare.",
+        "en": "Khawf: Fear arising from one's own vulnerability or perceived danger.",
+        "ar": "الخوف: فزع وقلق ينبع من ضعف الخائف وشعوره بالخطر، وقد يكون من غير علم بحقيقة المخوف.",
+        "so": "Khawf: Cabsi ka timaadda daciifnimada qofka.",
+        "tr": "Havf: Kişinin kendi zayıflığından doğan korku.",
+        "ku": "Xewf: Tirsa ji qelsiya mirov.",
+        "ur": "خَوف: اپنی کمزوری یا خطرے سے پیدا ہونے والا ڈر۔",
+        "fa": "خَوف: ترس ناشی از ضعف خود انسان.",
+        "ps": "خَوف: د خپلې کمزورۍ له امله وېره."
+      },
+      "verse": "﴿وَلَا أَخَافُ مَا تُشْرِكُونَ بِهِ﴾ (6:80)"
+    },
+    "wordB": {
+      "ar": "الخَشْيَة (Al-Khashyah)",
+      "meaning": {
+        "nb": "Khashyah: Dyp ærefrykt som springer ut av kunnskap om Guds storhet.",
+        "en": "Khashyah: Profound awe and reverence rooted in deep knowledge of God's majesty.",
+        "ar": "الخشية: هيبة وتعظيم وإجلال ينبع من عِظم المَخشيّ ومن كمال العلم بجلاله وقدرته.",
+        "so": "Khashyah: Haybad iyo weynayn ka timaadda aqoonta weynaanta Alle (35:28).",
+        "tr": "Haşyet: Allah'ın azametini bilmekten doğan derin saygı ve ürperti.",
+        "ku": "Xeşyet: Rêz û heybeta kûr a ji zanîna mezinahiya Xwedê (35:28).",
+        "ur": "خَشیت: اللہ کی عظمت کے علم سے پیدا ہونے والی ہیبت و تعظیم۔",
+        "fa": "خَشیت: هیبت و تعظیم برخاسته از آگاهی به عظمت خدا.",
+        "ps": "خَشیت: د الله د عظمت له پېژندنې راولاړه شوې هیبت او درناوی."
+      },
+      "verse": "﴿إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ﴾ (35:28)"
+    },
+    "body": {
+      "nb": "Derfor sier 35:28 at «de lærde har Khashyah for Allah» – ikke bare «Khawf» – fordi ærefrykten vokser jo dypere man forstår Skaperens storhet i universet.",
+      "en": "That is why 35:28 states 'Only those of His servants who have knowledge truly have Khashyah (reverent awe) of Allah'—because awe deepens as knowledge of the Creator's grandeur grows!",
+      "ar": "ولهذا قال الله تعالى ﴿إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ﴾ ولم يقل «إنما يخاف الله»؛ لأن الخوف قد يقع من الجاهل لضعفه، أما الخشية فتزداد كلما ازداد العلم بعظمة الله وإتقان خلقه في الكون! كما قال ﴿وَلَا تَقْتُلُوا أَوْلَادَكُمْ خَشْيَةَ إِمْلَاقٍ﴾ للأغنياء العالمين بمآل الفقر، بينما قال للفقراء ﴿مِنْ إِمْلَاقٍ﴾.",
+      "so": "Culimadu waxay leeyihiin Khashyah sababtoo ah aqoontooda ayaa u kordhisa haybadda Alle.",
+      "tr": "Fâtır 35:28'de «Allah'tan ancak âlimler haşyet duyar» buyrulmasının sırrı, haşyetin ilimle artmasıdır.",
+      "ku": "Zana bi zanîna xwe ya li ser mezinahiya Xwedê xwedî «xeşyet» in.",
+      "ur": "اسی لیے فاطر (35:28) میں فرمایا گیا کہ اللہ سے «خشیت» اہلِ علم ہی رکھتے ہیں کیونکہ علم بڑھنے سے عظمت کا احساس بڑھتا ہے۔",
+      "fa": "به همین دلیل در فاطر (۳۵:۲۸) آمده تنها دانشمندان از خدا «خشیت» دارند زیرا خشیت با علم به عظمت آفریدگار افزایش می‌یابد.",
+      "ps": "ځکه په فاطر (۳۵:۲۸) کې فرمایلي چې یوازې علما له الله څخه «خشیت» لري."
+    },
+    "quranRefs": "سورة فاطر (35:28) • سورة الأنعام (6:81)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_08_bukhl_shuhh"
+  },
+  {
+    "id": "lex_08_bukhl_shuhh",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "البُخْل (Al-Bukhl) ⇄ الشُّحّ (Al-Shuhh)",
+      "en": "البُخْل (Al-Bukhl) ⇄ الشُّحّ (Al-Shuhh)",
+      "ar": "البُخْل (Al-Bukhl) ⇄ الشُّحّ (Al-Shuhh)",
+      "so": "البُخْل (Al-Bukhl) ⇄ الشُّحّ (Al-Shuhh)",
+      "tr": "البُخْل (Al-Bukhl) ⇄ الشُّحّ (Al-Shuhh)",
+      "ku": "البُخْل (Al-Bukhl) ⇄ الشُّحّ (Al-Shuhh)",
+      "ur": "البُخْل (Al-Bukhl) ⇄ الشُّحّ (Al-Shuhh)",
+      "fa": "البُخْل (Al-Bukhl) ⇄ الشُّحّ (Al-Shuhh)",
+      "ps": "البُخْل (Al-Bukhl) ⇄ الشُّحّ (Al-Shuhh)"
+    },
+    "wordA": {
+      "ar": "البُخْل (Al-Bukhl)",
+      "meaning": {
+        "nb": "Bukhl: Gjerrighet – å holde tilbake egne penger.",
+        "en": "Bukhl: Stinginess—withholding what you already own.",
+        "ar": "البخل: إمساك المال الذي في يدك ومنع إنفاقه في وجوه الخير.",
+        "so": "Bukhl: Bakhaylnimo hantidaada ah.",
+        "tr": "Buhl: Kendi malını vermeme cimriliği.",
+        "ku": "Buxl: Çikûsiya li ser malê xwe.",
+        "ur": "بُخل: اپنا مال خرچ کرنے سے روکنا۔",
+        "fa": "بُخل: خودداری از انفاق مال خویش.",
+        "ps": "بُخل: د خپل مال له ورکولو ډډه کول."
+      },
+      "verse": "﴿وَلَا يَحْسَبَنَّ الَّذِينَ يَبْخَلُونَ بِمَا آتَاهُمُ اللَّهُ﴾ (3:180)"
+    },
+    "wordB": {
+      "ar": "الشُّحّ (Al-Shuhh)",
+      "meaning": {
+        "nb": "Shuhh: Dyp grådighet som både holder tilbake eget og begjærer andres.",
+        "en": "Shuhh: Deep-seated greed that withholds one's own wealth while coveting what others possess.",
+        "ar": "الشحّ: أشدّ وأعمق؛ فهو بخلٌ مقترن بحرصٍ وطمعٍ في ما بأيدي الآخرين، وكراهيةٍ لوصول الخير إلى الناس.",
+        "so": "Shux: Bakhaylnimo iyo hunguri weyni laga qabo hantida dadka kale.",
+        "tr": "Şuhh: Hem vermeme hem de başkalarının elindekine göz dikme açgözlülüğü.",
+        "ku": "Şuh: Çikûsî û çavbirçîtiya li ser malê kesên din.",
+        "ur": "شُحّ: اپنے مال پر کنجوسی کے ساتھ دوسروں کے مال کی حرص و طمع۔",
+        "fa": "شُحّ: بخلی شدید همراه با حرص و طمع به دارایی دیگران.",
+        "ps": "شُحّ: له بخیلۍ سره د نورو د مال حرص او طمع."
+      },
+      "verse": "﴿وَمَن يُوقَ شُحَّ نَفْسِهِ فَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ﴾ (59:9)"
+    },
+    "body": {
+      "nb": "Koranen knytter «Shuhh» til selve sjelen (59:9): den som vernes mot sin egen sjels grådighet, er blant de fremgangsrike.",
+      "en": "While 'Bukhl' concerns withholding your own money, 'Shuhh' is an inner ailment of the soul—which is why 59:9 pairs it with 'the soul' (shuhh nafsihi) as the hurdle overcome by true generosity.",
+      "ar": "فالبخل يتعلّق بمالك وحدك، أما الشحّ فمرض نفسي يجمع بين الإمساك عن العطاء وبين الحرص على ما عند غيرك؛ ولذلك جعله القرآن لصيقاً بالنفس ﴿شُحَّ نَفْسِهِ﴾ وجعل الوقاية منه مفتاح الفلاح الأعظم في سورة الحشر (59:9) في معرض مدح الأنصار الذين آثروا المهاجرين على أنفسهم!",
+      "so": "Quraanku wuxuu sheegay in cidda laga ilaaliyo shuxda nafteeda ay guulaysatay (59:9).",
+      "tr": "Haşr 59:9'da «nefsinin şuhhundan (açgözlülüğünden) korunanların» kurtuluşa ereceği bildirilir.",
+      "ku": "Di Heşr (59:9) de rizgarbûna ji «şuha nefsê» mifteya serkeftinê ye.",
+      "ur": "الحشر (59:9) میں «شُحَّ نَفْسِہِ» سے بچنے والوں کو کامیاب قرار دیا گیا ہے۔",
+      "fa": "در سوره حشر (۵۹:۹) رهایی از «شحّ نفس» رمز رستگاری دانسته شده است.",
+      "ps": "په حشر (۵۹:۹) کې د «نفس له شُح» څخه ژغورل د بریالیتوب کیلي بلل شوې ده."
+    },
+    "quranRefs": "سورة آل عمران (3:180) • سورة الحشر (59:9)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_09_anzala_nazzala"
+  },
+  {
+    "id": "lex_09_anzala_nazzala",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "أَنْزَلَ (Anzala) ⇄ نَزَّلَ (Nazzala)",
+      "en": "أَنْزَلَ (Anzala) ⇄ نَزَّلَ (Nazzala)",
+      "ar": "أَنْزَلَ (Anzala) ⇄ نَزَّلَ (Nazzala)",
+      "so": "أَنْزَلَ (Anzala) ⇄ نَزَّلَ (Nazzala)",
+      "tr": "أَنْزَلَ (Anzala) ⇄ نَزَّلَ (Nazzala)",
+      "ku": "أَنْزَلَ (Anzala) ⇄ نَزَّلَ (Nazzala)",
+      "ur": "أَنْزَلَ (Anzala) ⇄ نَزَّلَ (Nazzala)",
+      "fa": "أَنْزَلَ (Anzala) ⇄ نَزَّلَ (Nazzala)",
+      "ps": "أَنْزَلَ (Anzala) ⇄ نَزَّلَ (Nazzala)"
+    },
+    "wordA": {
+      "ar": "أَنْزَلَ (Anzala)",
+      "meaning": {
+        "nb": "Anzala: Å sende ned alt på én gang (som Toraen, Evangeliet, og hele Koranen i Laylat al-Qadr).",
+        "en": "Anzala: Sending down all at once (the Torah, the Gospel, and the Quran's descent to the lowest heaven on Laylat al-Qadr).",
+        "ar": "أنزل: يدل على الإنزال جملةً واحدة (كإنزال التوراة والإنجيل وإنزال القرآن جملةً إلى السماء الدنيا في ليلة القدر).",
+        "so": "Anzala: Hal mar soo dejin.",
+        "tr": "Enzele: Bir defada toptan indirmek (Tevrat, İncil ve Kadir Gecesi).",
+        "ku": "Enzele: Bi carekê daxistin.",
+        "ur": "أَنْزَلَ: ایک ہی مرتبہ یکجا نازل کرنا (تورات، انجیل اور شبِ قدر میں لوحِ محفوظ سے آسمانِ دنیا پر)۔",
+        "fa": "أَنزَلَ: فرو فرستادن یکجا (تورات، انجیل و نزول دفعی قرآن در شب قدر).",
+        "ps": "أَنْزَلَ: په یو ځل نازلول (تورات، انجیل او په شب قدر کې)."
+      },
+      "verse": "﴿إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ﴾ (97:1)"
+    },
+    "wordB": {
+      "ar": "نَزَّلَ (Nazzala)",
+      "meaning": {
+        "nb": "Nazzala: Å åpenbare gradvis over tid (slik Koranen ble åpenbart over 23 år).",
+        "en": "Nazzala (intensive form): Sending down gradually in stages over 23 years.",
+        "ar": "نزّل (بالتشديد): يدل على التنزيل المفرّق المتدرّج شيئاً فشيئاً عبر 23 عاماً حسب الوقائع والأحداث.",
+        "so": "Nazzala: Tartiib-tartiib iyo qayb-qayb u soo dejin (23 sano).",
+        "tr": "Nezzele: 23 yıl boyunca parça parça, olaylara göre tedricen indirmek.",
+        "ku": "Nezzele: Hêdî hêdî di nav 23 salan de daxistin.",
+        "ur": "نَزَّلَ: 23 برسوں میں بتدریج تھوڑا تھوڑا نازل کرنا۔",
+        "fa": "نَزَّلَ: نازل کردن تدریجی طی ۲۳ سال.",
+        "ps": "نَزَّلَ: په ۲۳ کلونو کې په تدریجي ډول نازلول."
+      },
+      "verse": "﴿نَزَّلَ عَلَيْكَ الْكِتَابَ بِالْحَقِّ... وَأَنزَلَ التَّوْرَاةَ وَالْإِنجِيلَ﴾ (3:3)"
+    },
+    "body": {
+      "nb": "I ett eneste vers (3:3) bruker Koranen «Nazzala» om Koranen som ble åpenbart trinnvis over 23 år, og «Anzala» om Toraen og Evangeliet!",
+      "en": "Remarkably, a single verse (3:3) places both verbs side by side: 'He sent down gradually (Nazzala) upon you the Book… and He sent down at once (Anzala) the Torah and the Gospel!'",
+      "ar": "انظر إلى الإعجاز الصرفي في آية واحدة هي آل عمران (3:3): ﴿نَزَّلَ عَلَيْكَ الْكِتَابَ بِالْحَقِّ مُصَدِّقًا لِّمَا بَيْنَ يَدَيْهِ وَأَنزَلَ التَّوْرَاةَ وَالْإِنجِيلَ﴾! استخدم «نزّل» بتشديد الزاي للقرآن لأنه نزل منجّماً مفرّقاً على قلب النبي ﷺ، واستخدم «أنزل» للتوراة والإنجيل ولإنزال القرآن جملةً في ليلة القدر!",
+      "so": "Hal aayad gudaheed (3:3) Quraanka waxaa loo adeegsaday Nazzala (qayb-qayb), Tawraat iyo Injiilna Anzala!",
+      "tr": "Âl-i İmrân 3:3'te Kur'an için «nezzele», Tevrat ve İncil için «enzele» fiilinin yan yana kullanılması eşsiz bir sarf mucizesidir.",
+      "ku": "Di yek ayetê de (3:3) ji bo Quranê «Nezzele» û ji bo Tewrat û Încîlê «Enzele» hatiye bikaranîn.",
+      "ur": "آل عمران (3:3) کی ایک ہی آیت میں قرآن کے لیے 'نَزَّلَ' اور تورات و انجیل کے لیے 'أَنْزَلَ' کا استعمال بے مثال صرفی اعجاز ہے۔",
+      "fa": "در یک آیه (آل‌عمران ۳:۳) برای قرآن فعل «نَزَّلَ» (تدریجی) و برای تورات و انجیل «أَنزَلَ» (یکجا) کنار هم آمده است!",
+      "ps": "په آل عمران (۳:۳) کې قرآن ته «نَزَّلَ» او تورات و انجیل ته «أَنْزَلَ» کارول شوي دي."
+    },
+    "quranRefs": "سورة آل عمران (3:3) • سورة القدر (97:1)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_10_qalb_fuad_sadr"
+  },
+  {
+    "id": "lex_10_qalb_fuad_sadr",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "القَلْب (Al-Qalb) ⇄ الفُؤَاد وَالصَّدْر (Al-Fu'ad & Al-Sadr)",
+      "en": "القَلْب (Al-Qalb) ⇄ الفُؤَاد وَالصَّدْر (Al-Fu'ad & Al-Sadr)",
+      "ar": "القَلْب (Al-Qalb) ⇄ الفُؤَاد وَالصَّدْر (Al-Fu'ad & Al-Sadr)",
+      "so": "القَلْب (Al-Qalb) ⇄ الفُؤَاد وَالصَّدْر (Al-Fu'ad & Al-Sadr)",
+      "tr": "القَلْب (Al-Qalb) ⇄ الفُؤَاد وَالصَّدْر (Al-Fu'ad & Al-Sadr)",
+      "ku": "القَلْب (Al-Qalb) ⇄ الفُؤَاد وَالصَّدْر (Al-Fu'ad & Al-Sadr)",
+      "ur": "القَلْب (Al-Qalb) ⇄ الفُؤَاد وَالصَّدْر (Al-Fu'ad & Al-Sadr)",
+      "fa": "القَلْب (Al-Qalb) ⇄ الفُؤَاد وَالصَّدْر (Al-Fu'ad & Al-Sadr)",
+      "ps": "القَلْب (Al-Qalb) ⇄ الفُؤَاد وَالصَّدْر (Al-Fu'ad & Al-Sadr)"
+    },
+    "wordA": {
+      "ar": "القَلْب (Al-Qalb)",
+      "meaning": {
+        "nb": "Qalb: Setet for tro, forståelse og dyp ettertanke.",
+        "en": "Qalb: The seat of faith, intellect, reflection, and spiritual stability.",
+        "ar": "القلب: مركز الإيمان والعقل والتدبّر والتقلّب بين الهدى والزيغ.",
+        "so": "Qalb: Xarunta iimaanka iyo garaadka.",
+        "tr": "Kalb: İman, tefekkür ve sükûnet merkezi.",
+        "ku": "Qelb: Navenda îman û têgihiştinê.",
+        "ur": "قَلب: ایمان، فہم اور سکون کا مرکز۔",
+        "fa": "قَلب: کانون ایمان، اندیشه و آرامش.",
+        "ps": "قَلب: د ایمان او تدبر مرکز."
+      },
+      "verse": "﴿فَإِنَّهَا لَا تَعْمَى الْأَبْصَارُ وَلَٰكِن تَعْمَى الْقُلُوبُ الَّتِي فِي الصُّدُورِ﴾ (22:46)"
+    },
+    "wordB": {
+      "ar": "الفُؤَاد وَالصَّدْر (Al-Fu'ad & Al-Sadr)",
+      "meaning": {
+        "nb": "Fu'ad & Sadr: Fu'ad er det brennende, sterkt følende hjertet (som Moses' mor i 28:10), mens Sadr er brystet der ro eller hvisking først merkes.",
+        "en": "Fu'ad & Sadr: Fu'ad is the heart ablaze with intense emotion (Moses's mother in 28:10), while Sadr is the chest where serenity or passing whispers first enter.",
+        "ar": "الفؤاد والصدر: الفؤاد هو القلب حين يلتهب بالعاطفة والشوق والحرقة (من تفأّد أي توقّد)، والصدر هو الوعاء الأوسع الذي تدخل إليه الوساوس أولاً ويُشرح بالسكينة.",
+        "so": "Fu'aad & Sadr: Fu'aad waa qalbiga dareenka kulul leh (28:10), Sadr-na waa laabta.",
+        "tr": "Fuâd & Sadr: Fuâd duyguyla tutuşan kalp (Hz. Musa'nın annesi, 28:10), Sadr ise vesvesenin veya ferahlığın ilk ulaştığı göğüstür.",
+        "ku": "Fu'ad û Sedr: Fu'ad dilê bi hesta germ (dayika Mûsa, 28:10) û Sedr sîng e.",
+        "ur": "فُؤاد اور صَدر: فؤاد شدتِ جذبات سے تڑپتا دل (امِ موسیٰ 28:10) اور صدر وسوسے یا شرحِ صدر کا مقام۔",
+        "fa": "فُؤاد و صَدر: فؤاد دل شعله‌ور از احساس (مادر موسی ۲۸:۱۰) و صدر جایگاه گشایش یا وسوسه.",
+        "ps": "فُؤاد او صَدر: فؤاد له شدید احساسه سوځېدونکی زړه (د موسی مور ۲۸:۱۰) او صدر سینه ده."
+      },
+      "verse": "﴿وَأَصْبَحَ فُؤَادُ أُمِّ مُوسَىٰ فَارِغًا﴾ (28:10)"
+    },
+    "body": {
+      "nb": "I ett enkelt vers (28:10) brukes «Fu'ad» om Moses' mors brennende uro, og straks Gud gir henne fred skifter ordet til «Qalb»!",
+      "en": "Look at 28:10: Moses's mother's anguished heart is called 'Fu'ad' (burning emotion), yet the moment God steadies her with peace in the very same verse, the word changes to 'Qalb'!",
+      "ar": "تأمّل دقة سورة القصص (28:10): لم يقل «قلب أم موسى» بل قال ﴿وَأَصْبَحَ فُؤَادُ أُمِّ مُوسَىٰ فَارِغًا﴾ لأن «الفؤاد» يصف اشتعال حرقة الأم وخفقانها لحظة إلقاء وليدها في اليمّ! وحين جاءت الطمأنينة والربط قال ﴿لَوْلَا أَن رَّبَطْنَا عَلَىٰ قَلْبِهَا﴾! أما «الصدر» فموضع الانشراح والضيق والوسوسة ﴿الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ﴾.",
+      "so": "Hal aayad gudaheed (28:10) murugada hooyada Muuse waxaa loo yiri Fu'aad, xasilloonidana Qalb!",
+      "tr": "Kasas 28:10'da annenin yakıcı telaşı «fuâd», Allah'ın ona sükûnet bağlaması ise aynı ayette «kalb» ile ifade edilir!",
+      "ku": "Di yek ayetê de (28:10) xemgîniya germ «fu'ad» û aramî «qelb» hatiye gotin.",
+      "ur": "القصص (28:10) کی ایک ہی آیت میں ماں کی تڑپ کے لیے 'فؤاد' اور تسکین کے لیے 'قلب' آیا ہے!",
+      "fa": "در یک آیه (قصص ۲۸:۱۰) التهاب مادر با «فؤاد» و آرامش الهی با «قلب» بیان شده است!",
+      "ps": "په قصص (۲۸:۱۰) کې د مور اضطراب «فؤاد» او الهي تسکین «قلب» بلل شوی دی."
+    },
+    "quranRefs": "سورة القصص (28:10) • سورة الشرح (94:1) • سورة الحج (22:46)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_11_ata_jaa"
+  },
+  {
+    "id": "lex_11_ata_jaa",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "أَتَى (Ata) ⇄ جَاءَ (Ja'a)",
+      "en": "أَتَى (Ata) ⇄ جَاءَ (Ja'a)",
+      "ar": "أَتَى (Ata) ⇄ جَاءَ (Ja'a)",
+      "so": "أَتَى (Ata) ⇄ جَاءَ (Ja'a)",
+      "tr": "أَتَى (Ata) ⇄ جَاءَ (Ja'a)",
+      "ku": "أَتَى (Ata) ⇄ جَاءَ (Ja'a)",
+      "ur": "أَتَى (Ata) ⇄ جَاءَ (Ja'a)",
+      "fa": "أَتَى (Ata) ⇄ جَاءَ (Ja'a)",
+      "ps": "أَتَى (Ata) ⇄ جَاءَ (Ja'a)"
+    },
+    "wordA": {
+      "ar": "أَتَى (Ata)",
+      "meaning": {
+        "nb": "Ata: Brukes om lett, uanstrengt ankomst eller abstrakte hendelser.",
+        "en": "Ata: Conveys smooth, effortless arrival or abstract decrees.",
+        "ar": "أتى: يُستعمل في القرآن للمجيء السهل اليسير أو الأمر المعنوي (كأتى أمر الله وأتت الساعة).",
+        "so": "Ataa: Imaansho fudud.",
+        "tr": "Etâ: Kolay ve sade geliş.",
+        "ku": "Eta: Hatina hêsan.",
+        "ur": "أَتَیٰ: سہولت کے ساتھ آنا۔",
+        "fa": "أَتی: آمدن آسان و بی‌دشواری.",
+        "ps": "أَتی: اسانه راتلل."
+      },
+      "verse": "﴿أَتَىٰ أَمْرُ اللَّهِ فَلَا تَسْتَعْجِلُوهُ﴾ (16:1)"
+    },
+    "wordB": {
+      "ar": "جَاءَ (Ja'a)",
+      "meaning": {
+        "nb": "Ja'a: Brukes om tunge, mektige eller krevende hendelser (som fødselssmerter i 19:23 og dommens dag).",
+        "en": "Ja'a: Conveys heavy, momentous, or arduous arrival (such as labor pains in 19:23 and the awe of Judgment Day).",
+        "ar": "جاء: يُستعمل للمجيء الثقيل أو العظيم أو ذي المشقة والرهبة (كمجيء المخاض لمريم ﴿فَأَجَاءَهَا الْمَخَاضُ﴾، ومجيء أهوال القيامة).",
+        "so": "Jaa'a: Imaansho culus oo weyn (sida Qiyaamaha 89:22).",
+        "tr": "Câe: Ağır, sarsıcı veya azametli geliş (doğum sancısı 19:23; kıyamet 89:22).",
+        "ku": "Cae: Hatina giran û mezin (wek qiyametê 89:22).",
+        "ur": "جَاءَ: عظمت، شدت یا مشقت کے ساتھ آنا (جیسے دردِ زہ 19:23 اور قیامت 89:22)۔",
+        "fa": "جاءَ: آمدن سنگین، عظیم یا دشوار (مانند درد زایمان ۱۹:۲۳ و قیامت ۸۹:۲۲).",
+        "ps": "جاءَ: دروند، ستر یا سخت راتلل (لکه قیامت ۸۹:۲۲)."
+      },
+      "verse": "﴿وَجَاءَ رَبُّكَ وَالْمَلَكُ صَفًّا صَفًّا﴾ (89:22)"
+    },
+    "body": {
+      "nb": "Forskjellen fanger selve tyngden i øyeblikket: «Ata» for letthet (16:1), «Ja'a» for overveldende tyngde og ærefrykt (89:22; 19:23).",
+      "en": "Even two verbs meaning 'came' reflect weight and intensity: 'Ata' for ease (16:1), and 'Ja'a' for gravity and awe (19:23; 89:22).",
+      "ar": "انظر كيف اختار القرآن ﴿فَأَجَاءَهَا الْمَخَاضُ إِلَىٰ جِذْعِ النَّخْلَةِ﴾ (مريم: 23) من «جاء» لشدة آلام الولادة، و﴿فَإِذَا جَاءَتِ الطَّامَّةُ الْكُبْرَىٰ﴾ لعظم الهول؛ بينما قال في الأمر الميسّر ﴿أَتَىٰ أَمْرُ اللَّهِ﴾.",
+      "so": "Quraanku wuxuu Jaa'a u adeegsadaa arrimaha culus, Ataa-na kuwa fudud.",
+      "tr": "İki fiil arasındaki bu incelik olayın ağırlığını doğrudan hissettirir.",
+      "ku": "Quran bi van du lêkeran giraniya bûyerê nîşan dide.",
+      "ur": "دو بظاہر مترادف افعال میں بھی قرآن موقع کی نزاکت اور شدت کا دقیق لحاظ رکھتا ہے۔",
+      "fa": "این تمایز لطیف، شکوه و سنگینی هر صحنه را به مخاطب منتقل می‌کند.",
+      "ps": "قرآن د دوو ورته فعلونو ترمنځ د پېښې دروندوالی په دقیق ډول ښيي."
+    },
+    "quranRefs": "سورة النحل (16:1) • سورة الفجر (89:22–23)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_12_quud_julus"
+  },
+  {
+    "id": "lex_12_quud_julus",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "القُعُود (Al-Qu'ud) ⇄ الجُلُوس (Al-Julus)",
+      "en": "القُعُود (Al-Qu'ud) ⇄ الجُلُوس (Al-Julus)",
+      "ar": "القُعُود (Al-Qu'ud) ⇄ الجُلُوس (Al-Julus)",
+      "so": "القُعُود (Al-Qu'ud) ⇄ الجُلُوس (Al-Julus)",
+      "tr": "القُعُود (Al-Qu'ud) ⇄ الجُلُوس (Al-Julus)",
+      "ku": "القُعُود (Al-Qu'ud) ⇄ الجُلُوس (Al-Julus)",
+      "ur": "القُعُود (Al-Qu'ud) ⇄ الجُلُوس (Al-Julus)",
+      "fa": "القُعُود (Al-Qu'ud) ⇄ الجُلُوس (Al-Julus)",
+      "ps": "القُعُود (Al-Qu'ud) ⇄ الجُلُوس (Al-Julus)"
+    },
+    "wordA": {
+      "ar": "القُعُود (Al-Qu'ud)",
+      "meaning": {
+        "nb": "Qu'ud: Å sette seg ned fra stående – ofte med preg av passivitet eller langt opphold.",
+        "en": "Qu'ud: Sitting down from standing—often carrying duration, lingering, or reluctance.",
+        "ar": "القعود: انتقال من أعلى إلى أسفل (من قيام إلى قعود) ويدل على المكث الطويل والتقاعس.",
+        "so": "Qucuud: Fariisasho dheer ama caajis.",
+        "tr": "Kuûd: Ayaktan oturmaya geçiş, uzun bekleyiş veya geri durma.",
+        "ku": "Quûd: Rûniştina dirêj an xemsarî.",
+        "ur": "قُعود: کھڑے ہو کر بیٹھنا اور طویل ٹھہراؤ یا پیچھے رہنا۔",
+        "fa": "قُعود: نشستن طولانی یا کناره‌گیری و سستی.",
+        "ps": "قُعود: اوږده ناسته یا شاته پاتې کېدل."
+      },
+      "verse": "﴿إِنَّا هَاهُنَا قَاعِدُونَ﴾ (5:24)"
+    },
+    "wordB": {
+      "ar": "الجُلُوس (Al-Julus)",
+      "meaning": {
+        "nb": "Julus / Majalis: Å reise seg opp til sittende – brukt om verdige samlinger og lærdom (58:11).",
+        "en": "Julus / Majalis: Rising from reclining to sitting upright—used for dignified gatherings of knowledge (58:11).",
+        "ar": "الجلوس / المجالس: انتقال من أسفل إلى أعلى (من اضطجاع إلى جلوس) ويُستعمل للقاءات الأدب والعلم والوقار.",
+        "so": "Juluus / Majaalis: Fadhiga sharafta leh ee cilmiga (58:11).",
+        "tr": "Cülûs / Mecâlis: İlim, edep ve vakar meclisleri (Mücâdele 58:11).",
+        "ku": "Culûs / Mecalîs: Civînên zanîn û rûmetê (58:11).",
+        "ur": "جُلوس / مجالس: ادب، علم اور وقار کی نشستیں (المجادلہ 58:11)۔",
+        "fa": "جُلوس / مجالس: نشست‌های آبرومندانه علم و ادب (مجادله ۵۸:۱۱).",
+        "ps": "جُلوس / مجالس: د علم او درناوي غونډې (مجادله ۵۸:۱۱)."
+      },
+      "verse": "﴿إِذَا قِيلَ لَكُمْ تَفَسَّحُوا فِي الْمَجَالِسِ﴾ (58:11)"
+    },
+    "body": {
+      "nb": "Koranen bruker «Qa'idun» om passiv vegring (5:24), men «Majalis» om ærefulle forsamlinger av kunnskap og respekt (58:11).",
+      "en": "Thus reluctant refusal uses 'Qa'idun' (5:24), while honorable gatherings of learning use 'Majalis' (58:11).",
+      "ar": "لذلك قال بنو إسرائيل المتخاذلون عن نصرة موسى ﴿إِنَّا هَاهُنَا قَاعِدُونَ﴾ تعبيراً عن التثاقل والمكث الطويل، وقال الله لخيرة المجالس العلمية والأدبية ﴿تَفَسَّحُوا فِي الْمَجَالِسِ﴾ ولم يقل «المقاعد»!",
+      "so": "Quraanku wuxuu kala saaraa fadhiga caajiska (5:24) iyo fadhiga sharafta (58:11).",
+      "tr": "Geri duranlar için «kâidûn» (5:24), ilim ve edep meclisleri için «mecâlis» (58:11) seçilmiştir.",
+      "ku": "Quran ferqa navbera rûniştina xemsar (5:24) û civînên bi rûmet (58:11) nîşan dide.",
+      "ur": "جہاد سے پیچھے رہنے والوں کے لیے 'قاعدون' (5:24) اور علمی و باوقار نشستوں کے لیے 'مجالس' (58:11) آیا ہے۔",
+      "fa": "برای سستی‌کنندگان «قاعدون» (۵:۲۴) و برای محافل علم و ادب «مجالس» (۵۸:۱۱) به کار رفته است.",
+      "ps": "د شاته پاتې کېدونکو لپاره «قاعدون» (۵:۲۴) او د علمي غونډو لپاره «مجالس» (۵۸:۱۱) کارول شوي."
+    },
+    "quranRefs": "سورة المائدة (5:24) • سورة المجادلة (58:11)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_13_zann_rayb"
+  },
+  {
+    "id": "lex_13_zann_rayb",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "الشَّكّ وَالظَّنّ (Al-Shakk & Al-Zann) ⇄ الرَّيْب (Al-Rayb)",
+      "en": "الشَّكّ وَالظَّنّ (Al-Shakk & Al-Zann) ⇄ الرَّيْب (Al-Rayb)",
+      "ar": "الشَّكّ وَالظَّنّ (Al-Shakk & Al-Zann) ⇄ الرَّيْب (Al-Rayb)",
+      "so": "الشَّكّ وَالظَّنّ (Al-Shakk & Al-Zann) ⇄ الرَّيْب (Al-Rayb)",
+      "tr": "الشَّكّ وَالظَّنّ (Al-Shakk & Al-Zann) ⇄ الرَّيْب (Al-Rayb)",
+      "ku": "الشَّكّ وَالظَّنّ (Al-Shakk & Al-Zann) ⇄ الرَّيْب (Al-Rayb)",
+      "ur": "الشَّكّ وَالظَّنّ (Al-Shakk & Al-Zann) ⇄ الرَّيْب (Al-Rayb)",
+      "fa": "الشَّكّ وَالظَّنّ (Al-Shakk & Al-Zann) ⇄ الرَّيْب (Al-Rayb)",
+      "ps": "الشَّكّ وَالظَّنّ (Al-Shakk & Al-Zann) ⇄ الرَّيْب (Al-Rayb)"
+    },
+    "wordA": {
+      "ar": "الشَّكّ وَالظَّنّ (Al-Shakk & Al-Zann)",
+      "meaning": {
+        "nb": "Shakk / Zann: Nøytral tvil eller antagelse.",
+        "en": "Shakk / Zann: Neutral uncertainty or assumption.",
+        "ar": "الشك والظن: الشك استواء الطرفين، والظن ترجيح أحد الطرفين (وقد يرد بمعنى اليقين في الآخرة).",
+        "so": "Shakk: Shaki caadi ah.",
+        "tr": "Şek / Zan: Tarafsız tereddüt veya tahmin.",
+        "ku": "Şek: Gumana asayî.",
+        "ur": "شک / ظن: محض تردد یا گمان۔",
+        "fa": "شک / ظن: تردید ساده یا گمان.",
+        "ps": "شک / ظن: عادي شک یا ګومان."
+      },
+      "verse": "﴿ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ﴾ (2:2)"
+    },
+    "wordB": {
+      "ar": "الرَّيْب (Al-Rayb)",
+      "meaning": {
+        "nb": "Rayb: Tvil blandet med uro, mistanke og indre ubehag.",
+        "en": "Rayb: Doubt accompanied by anxiety, suspicion, and inner turmoil.",
+        "ar": "الريب: شكٌّ مصحوبٌ بقلق واضطراب وتهمة للنفس!",
+        "so": "Rayb: Shaki walwal iyo tuhun wata.",
+        "tr": "Reyb: Huzursuzluk, kuşku ve töhmet barındıran şüphe.",
+        "ku": "Reyb: Gumana bi fikar û bêaramiyê.",
+        "ur": "رَیب: اضطراب، بے چینی اور تہمت آمیز شک۔",
+        "fa": "رَیب: شک همراه با اضطراب، بدگمانی و ناآرامی دل.",
+        "ps": "رَیب: له اضطراب او بدګومانۍ سره مل شک."
+      },
+      "verse": "﴿اجْتَنِبُوا كَثِيرًا مِّنَ الظَّنِّ﴾ (49:12)"
+    },
+    "body": {
+      "nb": "Derfor åpner Surah Al-Baqarah (2:2) med «La Rayba fih» – ingen urolig tvil eller mistanke – for å fremheve Koranens indre ro og klarhet.",
+      "en": "Surah Al-Baqarah (2:2) opens with 'La Rayba fih'—free of any uneasy doubt or suspicion—highlighting the deep serenity and certainty the Quran brings.",
+      "ar": "تأمّل مطلع سورة البقرة ﴿ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ﴾: لم يقل «لا شك فيه» فقط، بل نفى «الريب» الذي هو الشك المقترن بالاضطراب والتهمة؛ ليؤكد أن القرآن يمنح القلب طمأنينةً ويقيناً لا يعتريه اضطراب!",
+      "so": "Suuradda Al-Baqara (2:2) waxay beenisay «Rayb» si ay u muujiso xasilloonida buuxda ee Quraanka.",
+      "tr": "Bakara 2:2'nin «Lâ reybe fîh» diye başlaması, Kur'an'da kalbi tedirgin edecek hiçbir kuşku bulunmadığını vurgular.",
+      "ku": "Beqere (2:2) bi «La reybe fîh» dest pê dike da ku aramiya tam a Quranê nîşan bide.",
+      "ur": "سورۃ البقرہ (2:2) کے آغاز میں «لا ریب فیہ» فرما کر واضح کیا کہ قرآن میں کسی بے چین کرنے والے شک کی گنجائش نہیں۔",
+      "fa": "آغاز بقره (۲:۲) با «لَا رَیْبَ فِیهِ» بر آرامش و یقین کامل قرآن تأکید می‌کند.",
+      "ps": "بقره (۲:۲) په «لا ریب فیه» پیل کېږي چې د قرآن بشپړ یقین او اطمینان ښيي."
+    },
+    "quranRefs": "سورة البقرة (2:2) • سورة الحجرات (49:12)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_14_israf_tabdhir"
+  },
+  {
+    "id": "lex_14_israf_tabdhir",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "الإِسْرَاف (Al-Israf) ⇄ التَّبْذِير (Al-Tabdhir)",
+      "en": "الإِسْرَاف (Al-Israf) ⇄ التَّبْذِير (Al-Tabdhir)",
+      "ar": "الإِسْرَاف (Al-Israf) ⇄ التَّبْذِير (Al-Tabdhir)",
+      "so": "الإِسْرَاف (Al-Israf) ⇄ التَّبْذِير (Al-Tabdhir)",
+      "tr": "الإِسْرَاف (Al-Israf) ⇄ التَّبْذِير (Al-Tabdhir)",
+      "ku": "الإِسْرَاف (Al-Israf) ⇄ التَّبْذِير (Al-Tabdhir)",
+      "ur": "الإِسْرَاف (Al-Israf) ⇄ التَّبْذِير (Al-Tabdhir)",
+      "fa": "الإِسْرَاف (Al-Israf) ⇄ التَّبْذِير (Al-Tabdhir)",
+      "ps": "الإِسْرَاف (Al-Israf) ⇄ التَّبْذِير (Al-Tabdhir)"
+    },
+    "wordA": {
+      "ar": "الإِسْرَاف (Al-Israf)",
+      "meaning": {
+        "nb": "Israf: Overdrivelse i tillatte ting (som mat og drikke utover behovet).",
+        "en": "Israf: Excess beyond need in lawful things (food, drink, clothing).",
+        "ar": "الإسراف: مجاوزة الحدّ في الإنفاق المباح (كالأكل والشرب واللباس فوق الحاجة).",
+        "so": "Israaf: Xad-dhaafinta waxa bannaan (cunto/cabitaan).",
+        "tr": "İsraf: Helal şeylerde (yeme-içme) ölçüyü aşmak.",
+        "ku": "Îsraf: Zêdegavî di tiştên helal de.",
+        "ur": "اِسراف: جائز اور حلال چیزوں (کھانے پینے) میں حد سے بڑھنا۔",
+        "fa": "اِسراف: زیاده‌روی در امور مباح (خوردن و آشامیدن).",
+        "ps": "اِسراف: په حلالو شیانو (خوړو او څښاک) کې له حده اوښتل."
+      },
+      "verse": "﴿وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا﴾ (7:31)"
+    },
+    "wordB": {
+      "ar": "التَّبْذِير (Al-Tabdhir)",
+      "meaning": {
+        "nb": "Tabdhir: Å kaste bort ressurser på skadelige eller meningsløse formål.",
+        "en": "Tabdhir: Squandering wealth on harmful, sinful, or completely pointless things.",
+        "ar": "التبذير: إلقاء المال وتبديده في غير موضعه أو في المحرّمات (مأخوذ من بذر الحبوب وتفريقها بلا حساب).",
+        "so": "Tabdiir: Ku bixinta hantida wax xaaraan ah ama aan faa'iido lahayn.",
+        "tr": "Tebzîr: Malı harama veya tamamen boş yere saçıp tüketmek.",
+        "ku": "Tebzîr: Belavkirina malê li ser tiştên heram an bêfêde.",
+        "ur": "تَبذیر: مال کو ناجائز، حرام یا بالکل بے فائدہ کاموں میں اڑانا۔",
+        "fa": "تَبذیر: تلف کردن مال در کارهای حرام یا کاملاً بیهوده.",
+        "ps": "تَبذیر: په حرامو یا بې‌ګټې کارونو کې د مال ضایع کول."
+      },
+      "verse": "﴿وَلَا تُبَذِّرْ تَبْذِيرًا ۝ إِنَّ الْمُبَذِّرِينَ كَانُوا إِخْوَانَ الشَّيَاطِينِ﴾ (17:26–27)"
+    },
+    "body": {
+      "nb": "Koranen advarer mot Israf ved mat og drikke (7:31), men bruker det strengere ordet Tabdhir om å ødsle verdier i fordervelse (17:27).",
+      "en": "Notice how 7:31 warns against 'Israf' in lawful eating and drinking, whereas 17:26–27 reserves the harsher condemnation of 'Tabdhir' for scattering resources into corruption or sheer waste.",
+      "ar": "ولهذا قرن القرآن الإسراف بالطعام والشراب المباح ﴿كُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا﴾؛ أما حين نهى عن التبذير وصف أهله بـ﴿إِخْوَانَ الشَّيَاطِينِ﴾ لأن التبذير صرفٌ للمال في الفساد أو إتلافٌ له بلا نفع أصلاً!",
+      "so": "Quraanku wuxuu kala saaray xad-dhaafka cuntada (7:31) iyo khasaarinta hantida (17:27).",
+      "tr": "A'râf 7:31'de helal nimetlerde «israf»tan, İsrâ 17:27'de ise malı batıl yola saçan «tebzîr»den sakındırılır.",
+      "ku": "Quran di xwarinê de ji «îsrafê» (7:31) û di heramê de ji «tebzîrê» (17:27) hişyar dike.",
+      "ur": "الاعراف (7:31) میں کھانے پینے میں 'اسراف' سے اور الاسراء (17:27) میں فضول و ناجائز 'تبذیر' سے سختی سے منع کیا گیا ہے۔",
+      "fa": "در اعراف (۷:۳۱) از «اسراف» در خوراک و در اسراء (۱۷:۲۷) از «تبذیر» و هدر دادن ثروت نهی شده است.",
+      "ps": "په اعراف (۷:۳۱) کې له اسراف او په اسراء (۱۷:۲۷) کې له تبذیر څخه سخت منع شوې ده."
+    },
+    "quranRefs": "سورة الأعراف (7:31) • سورة الإسراء (17:26–27)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_15_hamd_shukr"
+  },
+  {
+    "id": "lex_15_hamd_shukr",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "الحَمْد (Al-Hamd) ⇄ المَدْح وَالشُّكْر (Al-Madh & Al-Shukr)",
+      "en": "الحَمْد (Al-Hamd) ⇄ المَدْح وَالشُّكْر (Al-Madh & Al-Shukr)",
+      "ar": "الحَمْد (Al-Hamd) ⇄ المَدْح وَالشُّكْر (Al-Madh & Al-Shukr)",
+      "so": "الحَمْد (Al-Hamd) ⇄ المَدْح وَالشُّكْر (Al-Madh & Al-Shukr)",
+      "tr": "الحَمْد (Al-Hamd) ⇄ المَدْح وَالشُّكْر (Al-Madh & Al-Shukr)",
+      "ku": "الحَمْد (Al-Hamd) ⇄ المَدْح وَالشُّكْر (Al-Madh & Al-Shukr)",
+      "ur": "الحَمْد (Al-Hamd) ⇄ المَدْح وَالشُّكْر (Al-Madh & Al-Shukr)",
+      "fa": "الحَمْد (Al-Hamd) ⇄ المَدْح وَالشُّكْر (Al-Madh & Al-Shukr)",
+      "ps": "الحَمْد (Al-Hamd) ⇄ المَدْح وَالشُّكْر (Al-Madh & Al-Shukr)"
+    },
+    "wordA": {
+      "ar": "الحَمْد (Al-Hamd)",
+      "meaning": {
+        "nb": "Hamd: Kjærlig lovprisning for Guds egen fullkommenhet og godhet i både medgang og motgang.",
+        "en": "Hamd: Loving praise for God's intrinsic perfection AND His generosity—in ease and hardship alike.",
+        "ar": "الحمد: ثناءٌ بمحبة وتعظيم على الكمال الذاتي والإحسان معاً — ولا يكون إلا للحيّ المختار، ويُقال في السراء والضراء.",
+        "so": "Xamdi: Amaan jacayl leh oo dhammaystiran xaalad kasta.",
+        "tr": "Hamd: Allah'ı hem zâtındaki kemali hem nimetleri için sevgiyle övmek.",
+        "ku": "Hemd: Pesindayîna bi hezkirin ji bo kamilbûna Xwedê di her rewşê de.",
+        "ur": "حَمد: اللہ کی ذاتی کمال اور انعامات پر محبت و تعظیم کے ساتھ ثنا۔",
+        "fa": "حَمد: ستایش عاشقانه کمال ذاتی و بخشش خداوند در هر حال.",
+        "ps": "حَمد: په هر حالت کې د الله د ذاتي کمال او نعمتونو ستاینه."
+      },
+      "verse": "﴿الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾ (1:2)"
+    },
+    "wordB": {
+      "ar": "المَدْح وَالشُّكْر (Al-Madh & Al-Shukr)",
+      "meaning": {
+        "nb": "Shukr: Takknemlighet i hjerte, ord og handling for mottatte velsignelser.",
+        "en": "Shukr: Gratitude expressed through heart, speech, and deeds specifically in response to blessings.",
+        "ar": "الشكر: مقابلةُ النعمة بالقلب واللسان والجوارح، فهو خاص بالنعم التي تصل إليك.",
+        "so": "Shukri: Mahadnaqa nimcooyinka la helay (14:7).",
+        "tr": "Şükür: Ulaşan nimetlere kalp, dil ve amel ile karşılık vermek.",
+        "ku": "Şukr: Spasdariya ji bo nîmetên hatine dayîn (14:7).",
+        "ur": "شُکر: ملی ہوئی نعمتوں پر دل، زبان اور عمل سے قدردانی۔",
+        "fa": "شُکر: سپاسگزاری در برابر نعمت‌های رسیده با دل و زبان و عمل.",
+        "ps": "شُکر: د ورکړل شویو نعمتونو مننه په زړه، ژبه او عمل."
+      },
+      "verse": "﴿لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ﴾ (14:7)"
+    },
+    "body": {
+      "nb": "Derfor åpner Koranen med «Al-Hamdu lillah» (1:2) – som omfatter både Guds evige fullkommenhet og takk for enhver gave – mens «Shukr» knyttes til økning av velsignelser (14:7).",
+      "en": "That is why the Quran opens with 'Al-Hamdu lillah' (1:2) rather than mere praise or thanks: 'Hamd' unites awe of Allah's own perfection with loving gratitude in every circumstance!",
+      "ar": "لذلك افتُتح القرآن بـ﴿الْحَمْدُ لِلَّهِ﴾ لا «الشكر لله» ولا «المدح لله»؛ لأن «المدح» قد يُقال للجماد وبغير محبة، و«الشكر» يكون على النعمة الخاصة فقط؛ أما «الحمد» فيجمع بين الثناء على صفات الله الكاملة في ذاته، وبين شكره على نعمه بمحبة وإجلال في كل حال!",
+      "so": "Quraanku wuxuu ku bilowday Alxamdulillaah (1:2) oo kulmisa amaanta iyo mahadnaqa.",
+      "tr": "Kur'an'ın «Elhamdülillah» (1:2) ile başlaması hem mutlak kemali hem şükrü kuşatmasındandır.",
+      "ku": "Quran bi «Elhemdulîllah» dest pê dike ku hem pesin û hem spasiyê digire nav xwe.",
+      "ur": "قرآن کا آغاز 'الحمد للہ' (1:2) سے ہوا کیونکہ حمد میں ذاتی کمال کی تعریف اور نعمتوں کا شکر دونوں شامل ہیں۔",
+      "fa": "آغاز قرآن با «الحمد لله» (۱:۲) هم ستایش کمال مطلق و هم سپاسگزاری را در بر می‌گیرد.",
+      "ps": "قرآن په «الحمد لله» (۱:۲) پیل شوی ځکه حمد هم ستاینه او هم شکر رانغاړي."
+    },
+    "quranRefs": "سورة الفاتحة (1:2) • سورة إبراهيم (14:7)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_16_dhanb_ithm"
+  },
+  {
+    "id": "lex_16_dhanb_ithm",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "الذَّنْب (Al-Dhanb) ⇄ الإِثْم وَالخَطِيئَة (Al-Ithm & Al-Khati'ah)",
+      "en": "الذَّنْب (Al-Dhanb) ⇄ الإِثْم وَالخَطِيئَة (Al-Ithm & Al-Khati'ah)",
+      "ar": "الذَّنْب (Al-Dhanb) ⇄ الإِثْم وَالخَطِيئَة (Al-Ithm & Al-Khati'ah)",
+      "so": "الذَّنْب (Al-Dhanb) ⇄ الإِثْم وَالخَطِيئَة (Al-Ithm & Al-Khati'ah)",
+      "tr": "الذَّنْب (Al-Dhanb) ⇄ الإِثْم وَالخَطِيئَة (Al-Ithm & Al-Khati'ah)",
+      "ku": "الذَّنْب (Al-Dhanb) ⇄ الإِثْم وَالخَطِيئَة (Al-Ithm & Al-Khati'ah)",
+      "ur": "الذَّنْب (Al-Dhanb) ⇄ الإِثْم وَالخَطِيئَة (Al-Ithm & Al-Khati'ah)",
+      "fa": "الذَّنْب (Al-Dhanb) ⇄ الإِثْم وَالخَطِيئَة (Al-Ithm & Al-Khati'ah)",
+      "ps": "الذَّنْب (Al-Dhanb) ⇄ الإِثْم وَالخَطِيئَة (Al-Ithm & Al-Khati'ah)"
+    },
+    "wordA": {
+      "ar": "الذَّنْب (Al-Dhanb)",
+      "meaning": {
+        "nb": "Dhanb: En overtredelse med konsekvenser – som Allah fullstendig tilgir ved anger (39:53).",
+        "en": "Dhanb: A wrongdoing that trails consequences behind it—all of which God forgives upon repentance (39:53).",
+        "ar": "الذنب: المخالفة التي لها تَبِعة وعاقبة تلحق بصاحبها (كالذَّنَب الذي يتبع الشيء)، ويغفرها الله جميعاً بالتوبة.",
+        "so": "Danbi: Gef cawaaqib leh oo toobaddu tirtirto (39:53).",
+        "tr": "Zenb: Ardından sonuç getiren, tövbeyle bağışlanan günah (39:53).",
+        "ku": "Zenb: Gunehê bi encam ku bi tobeyê tê efûkirin (39:53).",
+        "ur": "ذَنب: وہ گناہ جس کا انجام پیچھا کرے مگر توبہ سے سب معاف ہو جاتے ہیں (39:53)۔",
+        "fa": "ذَنب: گناهی با پیامد که با توبه کاملاً آمرزیده می‌شود (۳۹:۵۳).",
+        "ps": "ذَنب: هغه ګناه چې پایله لري خو په توبې سره ټول بښل کېږي (۳۹:۵۳)."
+      },
+      "verse": "﴿إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا﴾ (39:53)"
+    },
+    "wordB": {
+      "ar": "الإِثْم وَالخَطِيئَة (Al-Ithm & Al-Khati'ah)",
+      "meaning": {
+        "nb": "Ithm & Khati'ah: Ithm er synd som tynger og bremser sjelen fra det gode; Khati'ah er bevisst feil som kan omringe hjertet (2:81).",
+        "en": "Ithm & Khati'ah: Ithm is a sin that weighs down and slows the soul from good; Khati'ah is a deliberate transgression that can encircle the heart (2:81).",
+        "ar": "الإثم والخطيئة: الإثم هو الجرم الذي يُثقل النفس ويُبطئها عن الخير، والخطيئة هي المعصية المقصودة التي قد تُحيط بصاحبها.",
+        "so": "Ithmi: Dembi culus oo qalbiga ka gaabiya wanaagga.",
+        "tr": "İsm & Hatîe: İsm ruhu ağırlaştırıp hayırdan alıkoyan suç; Hatîe ise insanı kuşatan kasıtlı günahtır.",
+        "ku": "Îsm: Gunehê ku dil giran dike û ji qenciyê dûr dixe.",
+        "ur": "اِثم و خطیئہ: اثم وہ جرم جو نفس کو بھاری کر کے نیکی سے روکے۔",
+        "fa": "اِثم: گناهی که جان را سنگین کرده و از خیر باز می‌دارد.",
+        "ps": "اِثم: هغه جرم چې نفس دروندوي او له خیره یې شاته ساتي."
+      },
+      "verse": "﴿بَلَىٰ مَن كَسَبَ سَيِّئَةً وَأَحَاطَتْ بِهِ خَطِيئَتُهُ﴾ (2:81)"
+    },
+    "body": {
+      "nb": "Koranens håpsvers (39:53) bruker «Dhunub» for å forsikre at enhver synd og dens følge viskes ut ved oppriktig anger.",
+      "en": "In the grand verse of hope (39:53), Allah promises to forgive all 'Dhunub,' wiping away every trailing consequence upon sincere repentance.",
+      "ar": "ولذلك في آية الرجاء العظمى قال سبحانه ﴿إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا﴾ ليُطمئنك أن كل ذنبٍ وتبعاته تُمحى بالتوبة، بينما حذّر من «الإثم» المثقِّل للقلب في الخمر والميسر والعدوان ﴿فِيهِمَا إِثْمٌ كَبِيرٌ﴾.",
+      "so": "Alle wuxuu ballanqaaday inuu dhaafo dhammaan danbiyada (39:53).",
+      "tr": "Zümer 39:53'te «Allah bütün zünûbu bağışlar» müjdesi tüm sonuçların silineceğini bildirir.",
+      "ku": "Di Zumer (39:53) de mizgîniya efûkirina hemû gunehan heye.",
+      "ur": "الزمر (39:53) میں تمام ذنوب کی مغفرت کی بشارت دی گئی ہے۔",
+      "fa": "در زمر (۳۹:۵۳) مژده آمرزش همه ذنوب و پیامدهای آن با توبه داده شده است.",
+      "ps": "په زمر (۳۹:۵۳) کې د ټولو ګناهونو د بښنې زېری ورکړل شوی دی."
+    },
+    "quranRefs": "سورة الزمر (39:53) • سورة البقرة (2:81)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_17_rafah_rahmah"
+  },
+  {
+    "id": "lex_17_rafah_rahmah",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "الرَّأْفَة (Al-Ra'fah) ⇄ الرَّحْمَة (Al-Rahmah)",
+      "en": "الرَّأْفَة (Al-Ra'fah) ⇄ الرَّحْمَة (Al-Rahmah)",
+      "ar": "الرَّأْفَة (Al-Ra'fah) ⇄ الرَّحْمَة (Al-Rahmah)",
+      "so": "الرَّأْفَة (Al-Ra'fah) ⇄ الرَّحْمَة (Al-Rahmah)",
+      "tr": "الرَّأْفَة (Al-Ra'fah) ⇄ الرَّحْمَة (Al-Rahmah)",
+      "ku": "الرَّأْفَة (Al-Ra'fah) ⇄ الرَّحْمَة (Al-Rahmah)",
+      "ur": "الرَّأْفَة (Al-Ra'fah) ⇄ الرَّحْمَة (Al-Rahmah)",
+      "fa": "الرَّأْفَة (Al-Ra'fah) ⇄ الرَّحْمَة (Al-Rahmah)",
+      "ps": "الرَّأْفَة (Al-Ra'fah) ⇄ الرَّحْمَة (Al-Rahmah)"
+    },
+    "wordA": {
+      "ar": "الرَّأْفَة (Al-Ra'fah)",
+      "meaning": {
+        "nb": "Ra'fah: Den ømmeste medlidenhet som vil avverge umiddelbar smerte.",
+        "en": "Ra'fah: Tenderest pity focused on shielding someone from immediate pain.",
+        "ar": "الرأفة: أرقّ درجات الحنوّ لدفع الضرر والألم عن الإنسان.",
+        "so": "Ra'fah: Naxariis jilicsan oo diidda xanuunka degdegga ah.",
+        "tr": "Re'fet: Acıyı hemen gidermeye yönelen en ince şefkat.",
+        "ku": "Re'fet: Dilnermiya zêde ya ji bo dûrxistina êşê.",
+        "ur": "رَأفت: فوری تکلیف سے بچانے والی نہایت نرم دلی۔",
+        "fa": "رَأفت: لطیف‌ترین مهر برای دفع درد فوری.",
+        "ps": "رَأفت: د فوري درد د لرې کولو نرم‌زړي."
+      },
+      "verse": "﴿بِالْمُؤْمِنِينَ رَءُوفٌ رَّحِيمٌ﴾ (9:128)"
+    },
+    "wordB": {
+      "ar": "الرَّحْمَة (Al-Rahmah)",
+      "meaning": {
+        "nb": "Rahmah: Omfattende barmhjertighet som både verner mot skade og skaper langsiktig godt.",
+        "en": "Rahmah: Comprehensive mercy encompassing both preventing harm and bringing lasting good.",
+        "ar": "الرحمة: أعمّ وأشمل؛ فهي تشمل دفع الضرر وجلب الخير والإنعام في الدنيا والآخرة.",
+        "so": "Raxmah: Naxariis ballaaran oo dan guud leh.",
+        "tr": "Rahmet: Hem zararı gideren hem kalıcı hayır getiren geniş merhamet.",
+        "ku": "Rehmet: Dilovaniya berfireh ji bo qenciya giştî.",
+        "ur": "رَحمت: جامع مہربانی جو نقصان سے بچائے اور دائمی بھلائی لائے۔",
+        "fa": "رَحمت: مهربانی فراگیر شامل دفع ضرر و رساندن خیر پایدار.",
+        "ps": "رَحمت: پراخه مهرباني چې هم تاوان لرې کوي او هم تلپاتې خیر راولي."
+      },
+      "verse": "﴿وَلَا تَأْخُذْكُم بِهِمَا رَأْفَةٌ فِي دِينِ اللَّهِ﴾ (24:2)"
+    },
+    "body": {
+      "nb": "Derfor sier 24:2 ved rettshåndhevelse «la ikke Ra'fah (følelsesmessig bløthet) hindre rettferdighet» – ikke «Rahmah», fordi rettferdighet i seg selv er sann barmhjertighet for hele samfunnet!",
+      "en": "That is why 24:2 states regarding justice 'do not let Ra'fah (soft pity) deter you'—never negating 'Rahmah,' because true justice is itself mercy for society!",
+      "ar": "لذلك عند إقامة العدل والحدود قال تعالى ﴿وَلَا تَأْخُذْكُم بِهِمَا رَأْفَةٌ﴾ ولم يقل «رحمة»؛ لأن الرأفة عاطفةُ رقّة تمنعك من إيلام الجاني، بينما إقامة العدل فيها «رحمة» حقيقية بالمجتمع بل وبالجاني نفسه لتطهيره!",
+      "so": "Quraanku (24:2) caddaaladda kama reebin Raxmah ee wuxuu ka reebay Ra'fah jilicsan.",
+      "tr": "Nûr 24:2'de adaleti uygularken «rahmet» değil «re'fet» (duygusal acıma) engellenmiştir; çünkü adalet toplum için gerçek rahmettir.",
+      "ku": "Di Nûr (24:2) de dadwerî bi xwe rehmet e ji bo civakê.",
+      "ur": "النور (24:2) میں عدل کے قیام پر «رأفت» (جذباتی نرمی) سے روکا گیا، «رحمت» سے نہیں کیونکہ عدل خود معاشرے کے لیے رحمت ہے۔",
+      "fa": "در نور (۲۴:۲) هنگام اجرای عدالت از «رأفت» احساسی نهی شده نه از «رحمت»، زیرا عدالت خود عین رحمت برای جامعه است.",
+      "ps": "په نور (۲۴:۲) کې د عدل پر مهال له احساساتي «رأفت» منع شوې نه له رحمت څخه، ځکه عدل پخپله رحمت دی."
+    },
+    "quranRefs": "سورة التوبة (9:128) • سورة النور (24:2)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_18_sabil_sirat"
+  },
+  {
+    "id": "lex_18_sabil_sirat",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "السَّبِيل وَالطَّرِيق (Al-Sabil) ⇄ الصِّرَاط (Al-Sirat)",
+      "en": "السَّبِيل وَالطَّرِيق (Al-Sabil) ⇄ الصِّرَاط (Al-Sirat)",
+      "ar": "السَّبِيل وَالطَّرِيق (Al-Sabil) ⇄ الصِّرَاط (Al-Sirat)",
+      "so": "السَّبِيل وَالطَّرِيق (Al-Sabil) ⇄ الصِّرَاط (Al-Sirat)",
+      "tr": "السَّبِيل وَالطَّرِيق (Al-Sabil) ⇄ الصِّرَاط (Al-Sirat)",
+      "ku": "السَّبِيل وَالطَّرِيق (Al-Sabil) ⇄ الصِّرَاط (Al-Sirat)",
+      "ur": "السَّبِيل وَالطَّرِيق (Al-Sabil) ⇄ الصِّرَاط (Al-Sirat)",
+      "fa": "السَّبِيل وَالطَّرِيق (Al-Sabil) ⇄ الصِّرَاط (Al-Sirat)",
+      "ps": "السَّبِيل وَالطَّرِيق (Al-Sabil) ⇄ الصِّرَاط (Al-Sirat)"
+    },
+    "wordA": {
+      "ar": "السَّبِيل وَالطَّرِيق (Al-Sabil)",
+      "meaning": {
+        "nb": "Sirat: Den brede, rette hovedveien – forekommer ALLTID kun i entall i Koranen fordi sannheten er én.",
+        "en": "Sirat: The wide, clear, straight highway—ALWAYS singular in the Quran because ultimate truth is one.",
+        "ar": "الصراط: الطريق الواسع الواضح المستقيم الذي لا عوج فيه — ولم يرد في القرآن كله إلا مفرداً لأن الحق واحد!",
+        "so": "Siraad: Waddada weyn ee toosan — mar walba waa keli Quraanka.",
+        "tr": "Sırât: Geniş, dosdoğru ana yol — Kur'an'da daima tekildir çünkü hak birdir.",
+        "ku": "Sîrat: Rêya sereke ya rast — di Quranê de her tim yekjimar e.",
+        "ur": "صِراط: کشادہ اور سیدھی شاہراہ — قرآن میں ہمیشہ واحد آیا کیونکہ حق ایک ہے۔",
+        "fa": "صِراط: شاهراه گسترده و مستقیم — در سراسر قرآن تنها به‌صورت مفرد آمده زیرا حق یکی است.",
+        "ps": "صِراط: پراخه او سمه لویه لار — په ټول قرآن کې تل مفرد راغلی ځکه حق یو دی."
+      },
+      "verse": "﴿اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ﴾ (1:6)"
+    },
+    "wordB": {
+      "ar": "الصِّرَاط (Al-Sirat)",
+      "meaning": {
+        "nb": "Sabil / Subul: Stier som kan føre til godt eller galt – forekommer i flertall om de mange avveiene (6:153).",
+        "en": "Sabil / Subul: Smaller paths that may lead to good or error—pluralized for divergent ways (6:153).",
+        "ar": "السبيل / السبل: الطريق الفرعي الذي قد يكون خيراً أو شراً — ولذلك يُجمع في القرآن على «السُّبل» لتعدّد طرق الضلال أو تعدد مسالك الخير.",
+        "so": "Sabiil / Subul: Waddooyinka kala duwan (6:153).",
+        "tr": "Sebîl / Sübül: Çeşitli yollar (En'âm 6:153).",
+        "ku": "Sebîl / Subul: Rêyên cuda û belavbûyî (6:153).",
+        "ur": "سَبیل / سُبل: ذیلی راستے جو متعدد ہو سکتے ہیں (الانعام 6:153)۔",
+        "fa": "سَبیل / سُبل: راه‌های فرعی و متعدد (انعام ۶:۱۵۳).",
+        "ps": "سَبیل / سُبل: فرعي او بېلابېلې لارې (انعام ۶:۱۵۳)."
+      },
+      "verse": "﴿وَأَنَّ هَٰذَا صِرَاطِي مُسْتَقِيمًا فَاتَّبِعُوهُ ۖ وَلَا تَتَّبِعُوا السُّبُلَ﴾ (6:153)"
+    },
+    "body": {
+      "nb": "I 6:153 står «Min rette vei (Sirati)» i entall mens «stiene (as-Subul)» står i flertall: Guds vei er én, mens avveiene er mange.",
+      "en": "In 6:153, 'My straight path (Sirati)' is strictly singular while 'the scattered paths (as-Subul)' are plural—capturing the unity of divine guidance versus fragmented distractions.",
+      "ar": "تأمّل سورة الأنعام (6:153): جاء «صراطي» مفرداً وجاءت «السُّبل» جمعاً ﴿وَلَا تَتَّبِعُوا السُّبُلَ فَتَفَرَّقَ بِكُمْ عَن سَبِيلِهِ﴾؛ لأن طريق الله واحد مستقيم واضح، بينما طرق الأهواء والضلال متشعبة متفرقة!",
+      "so": "Waddada xaqqa ahi waa hal (Siraad), waddooyinka baadilkuna waa badan yihiin (Subul).",
+      "tr": "En'âm 6:153'te «dosdoğru yolum» (sırâtî) tekil, sapkın yollar (sübül) çoğuldur.",
+      "ku": "Rêya Xwedê yek e (Sîrat) lê rêyên şaş pir in (Subul).",
+      "ur": "الانعام (6:153) میں 'صراطی' واحد اور 'السبل' جمع آیا کیونکہ حق کا راستہ ایک اور گمراہی کی راہیں بے شمار ہیں۔",
+      "fa": "در انعام (۶:۱۵۳) راه الهی مفرد (صراطی) و راه‌های انحرافی جمع (السبل) آمده است.",
+      "ps": "په انعام (۶:۱۵۳) کې «صراطي» مفرد او «السبل» جمع راغلي دي."
+    },
+    "quranRefs": "سورة الفاتحة (1:6) • سورة الأنعام (6:153)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_19_ibad_abid"
+  },
+  {
+    "id": "lex_19_ibad_abid",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "العِبَاد (Al-Ibad) ⇄ العَبِيد (Al-Abid)",
+      "en": "العِبَاد (Al-Ibad) ⇄ العَبِيد (Al-Abid)",
+      "ar": "العِبَاد (Al-Ibad) ⇄ العَبِيد (Al-Abid)",
+      "so": "العِبَاد (Al-Ibad) ⇄ العَبِيد (Al-Abid)",
+      "tr": "العِبَاد (Al-Ibad) ⇄ العَبِيد (Al-Abid)",
+      "ku": "العِبَاد (Al-Ibad) ⇄ العَبِيد (Al-Abid)",
+      "ur": "العِبَاد (Al-Ibad) ⇄ العَبِيد (Al-Abid)",
+      "fa": "العِبَاد (Al-Ibad) ⇄ العَبِيد (Al-Abid)",
+      "ps": "العِبَاد (Al-Ibad) ⇄ العَبِيد (Al-Abid)"
+    },
+    "wordA": {
+      "ar": "العِبَاد (Al-Ibad)",
+      "meaning": {
+        "nb": "Ibad: Æresbetegnelse i flertall brukt om nærhet, nåde og Guds hengivne tjenere (25:63).",
+        "en": "Ibad: An honored plural conveying closeness, mercy, and devotion (e.g. 'Servants of the Most Merciful', 25:63).",
+        "ar": "العباد: جمع تشريف وتكريم ورحمة يُستعمل غالباً للمؤمنين الطائعين أو في مقام القرب والمغفرة (عباد الرحمن، عبادي).",
+        "so": "Cibaad: Magac sharaf leh oo addoommada Alle loogu yeero (25:63).",
+        "tr": "İbâd: Yakınlık, rahmet ve şeref ifade eden kullar (Rahmân'ın kulları, 25:63).",
+        "ku": "Îbad: Navê rûmet û nêzîkbûnê ji bo bendeyên Xwedê (25:63).",
+        "ur": "عِباد: عزت، قربت اور رحمت کے مقام پر اللہ کے بندے (عباد الرحمن 25:63)۔",
+        "fa": "عِباد: جمع تکریم و رحمت برای بندگان مقرب خدا (عبادالرحمن ۲۵:۶۳).",
+        "ps": "عِباد: د درناوي، قرب او رحمت په مقام کې د الله بندګان (۲۵:۶۳)."
+      },
+      "verse": "﴿وَعِبَادُ الرَّحْمَٰنِ الَّذِينَ يَمْشُونَ عَلَى الْأَرْضِ هَوْنًا﴾ (25:63)"
+    },
+    "wordB": {
+      "ar": "العَبِيد (Al-Abid)",
+      "meaning": {
+        "nb": "Abid: Brukes i kontekster av absolutt rettferdighet for hele skaperverket (41:46).",
+        "en": "Abid: Used in statements of absolute justice affirming that God never wrongs any creature (41:46).",
+        "ar": "العبيد: جمع يُستعمل في سياق العدل العام ونفي الظلم عن جميع الخلق طائعهم وعاصيهم، ولم تُضَف «العبيد» لله في القرآن قط!",
+        "so": "Cabiid: Waxaa loo adeegsadaa diidmada dulmiga dadka oo dhan (41:46).",
+        "tr": "Abîd: Herkese karşı mutlak adaleti ve zulmün yokluğunu vurgulayan kullanım (41:46).",
+        "ku": "Ebîd: Ji bo dadweriya giştî û nekirina zilmê (41:46).",
+        "ur": "عَبید: عام عدل اور ہر مخلوق سے ظلم کی نفی کے سیاق میں (فصلت 41:46)۔",
+        "fa": "عَبید: در سیاق عدالت فراگیر و نفی هرگونه ستم از تمام آفریدگان (فصلت ۴۱:۴۶).",
+        "ps": "عَبید: د بشپړ عدل او د ظلم د نفي په سیاق کې (۴۱:۴۶)."
+      },
+      "verse": "﴿وَمَا رَبُّكَ بِظَلَّامٍ لِّلْعَبِيدِ﴾ (41:46)"
+    },
+    "body": {
+      "nb": "Koranen kaller de troende «Ibad al-Rahman» i varme og nærhet, og bruker «Abid» for å forsikre at ingen skapning noen gang lider urett (41:46).",
+      "en": "Notice how the Quran never says 'Abidi' (My slaves); in tenderness it always says 'Ibadi' (My honored servants), reserving 'Al-Abid' strictly for universal justice.",
+      "ar": "تأمّل هذه اللطيفة العذبة: يقول الله ﴿قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ﴾ و﴿وَعِبَادُ الرَّحْمَٰنِ﴾ بلفظ «عباد» تشريفاً وتقريباً، بينما عند الحديث عن نفي الظلم العام يوم القيامة يقول ﴿وَمَا رَبُّكَ بِظَلَّامٍ لِّلْعَبِيدِ﴾ ليشمل كل مخلوق دون استثناء!",
+      "so": "Quraanku wuxuu Cibaad u adeegsadaa naxariista iyo sharafta.",
+      "tr": "Kur'an'da sevgi ve rahmet makamında daima «ibâdî» (kullarım) kullanılır.",
+      "ku": "Di Quranê de ji bo dilovanî û rûmetê her tim «îbad» tê bikaranîn.",
+      "ur": "قرآن میں رحمت و شفقت کے مقام پر ہمیشہ 'عباد' کا شرف بخش لفظ آیا ہے۔",
+      "fa": "در قرآن در مقام مهر و قرب همواره «عباد» به کار رفته است.",
+      "ps": "په قرآن کې د رحمت او عزت لپاره تل «عباد» کارول شوی دی."
+    },
+    "quranRefs": "سورة الفرقان (25:63) • سورة فصلت (41:46)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_20_wafah_mawt"
+  },
+  {
+    "id": "lex_20_wafah_mawt",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "الوَفَاة (Al-Wafah) ⇄ المَوْت (Al-Mawt)",
+      "en": "الوَفَاة (Al-Wafah) ⇄ المَوْت (Al-Mawt)",
+      "ar": "الوَفَاة (Al-Wafah) ⇄ المَوْت (Al-Mawt)",
+      "so": "الوَفَاة (Al-Wafah) ⇄ المَوْت (Al-Mawt)",
+      "tr": "الوَفَاة (Al-Wafah) ⇄ المَوْت (Al-Mawt)",
+      "ku": "الوَفَاة (Al-Wafah) ⇄ المَوْت (Al-Mawt)",
+      "ur": "الوَفَاة (Al-Wafah) ⇄ المَوْت (Al-Mawt)",
+      "fa": "الوَفَاة (Al-Wafah) ⇄ المَوْت (Al-Mawt)",
+      "ps": "الوَفَاة (Al-Wafah) ⇄ المَوْت (Al-Mawt)"
+    },
+    "wordA": {
+      "ar": "الوَفَاة (Al-Wafah)",
+      "meaning": {
+        "nb": "Wafah: Betyr å «ta fullstendig til seg» – brukes om både søvn (39:42), død og Jesu oppløftelse (3:55).",
+        "en": "Wafah: Literally 'taking in full'—encompassing sleep (39:42), death, and God taking Jesus up safely (3:55).",
+        "ar": "الوفاة: أصلها الاستيفاء والأخذ الكامل — وتكون للنوم (الوفاة الصغرى) وتكون للموت وتكون لرفع عيسى عليه السلام كاملاً ببدنه وروحه!",
+        "so": "Wafaah: Qaadasho dhammaystiran (hurdada iyo geeridaba 39:42).",
+        "tr": "Vefât: Tamamen kabzetmek/almak — uykuyu (39:42), ölümü ve Hz. İsa'nın yükseltilmesini (3:55) kapsar.",
+        "ku": "Wefat: Bi tevahî girtin — hem xew (39:42) û hem mirinê digire nav xwe.",
+        "ur": "وَفات: پورا لے لینا — جس میں نیند (39:42)، موت اور حضرت عیسیٰؑ کا اٹھایا جانا (3:55) شامل ہیں۔",
+        "fa": "وَفات: به‌طور کامل برگرفتن — که شامل خواب (۳۹:۴۲)، مرگ و عروج حضرت عیسی (۳:۵۵) می‌شود.",
+        "ps": "وَفات: بشپړ اخیستل — چې خوب (۳۹:۴۲)، مرګ او د عیسی (ع) پورته کول (۳:۵۵) رانغاړي."
+      },
+      "verse": "﴿اللَّهُ يَتَوَفَّى الْأَنفُسَ حِينَ مَوْتِهَا وَالَّتِي لَمْ تَمُتْ فِي مَنَامِهَا﴾ (39:42)"
+    },
+    "wordB": {
+      "ar": "المَوْت (Al-Mawt)",
+      "meaning": {
+        "nb": "Mawt: Betyr konkret fysisk død.",
+        "en": "Mawt: Specifically physical biological death.",
+        "ar": "الموت: مفارقة الروح للجسد وفناء الحياة الدنيوية، وهو أخصّ من الوفاة.",
+        "so": "Mawt: Geerida jireed ee dhabta ah.",
+        "tr": "Mevt: Ruhun bedenden ayrılması olan fiziksel ölüm.",
+        "ku": "Mewt: Mirina laşî ya rastîn.",
+        "ur": "مَوت: روح کا جسم سے نکل کر دنیاوی زندگی ختم ہونا۔",
+        "fa": "مَوت: مرگ جسمانی و جدایی روح از تن.",
+        "ps": "مَوت: جسمي مرګ."
+      },
+      "verse": "﴿كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ﴾ (3:185)"
+    },
+    "body": {
+      "nb": "I 39:42 skiller Koranen selv mellom dem: Gud tar sjelene («yatawaffa») både i døden og under søvn når de ikke har dødd!",
+      "en": "Surah Az-Zumar (39:42) explicitly distinguishes them: Allah takes souls ('yatawaffa') at death AND during sleep when they have not died ('lam tamut')!",
+      "ar": "هذه الدقة اللغوية تحلّ إشكالاً عظيماً: ففي سورة الزمر (39:42) جمع الله بينهما فبيّن أن الوفاة أعمّ من الموت وتشمل النوم؛ وفي سورة آل عمران (3:55) ﴿إِنِّي مُتَوَفِّيكَ وَرَافِعُكَ إِلَيَّ﴾ أي قابضك ومستوفيك من الأرض بروحك وجسدك دون أن ينالوك بسوء!",
+      "so": "Suuradda 39:42 ayaa si cad u kala saartay Wafaah iyo Mawt.",
+      "tr": "Zümer 39:42'de vefatın uykuyu da kapsadığı açıkça görülür.",
+      "ku": "Di Zumer (39:42) de cudahiya navbera wefat û mewtê bi zelalî hatiye nîşandan.",
+      "ur": "الزمر (39:42) خود واضح کرتی ہے کہ وفات موت سے عام ہے اور نیند کو بھی شامل ہے۔",
+      "fa": "آیه ۴۲ سوره زمر به‌روشنی میان «وفات» (عام) و «موت» (خاص) تفاوت می‌گذارد.",
+      "ps": "زمر (۳۹:۴۲) پخپله د وفات او مرګ ترمنځ دقیق توپیر روښانه کوي."
+    },
+    "quranRefs": "سورة الزمر (39:42) • سورة آل عمران (3:55)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_21_nazar_ruyah_ibsar"
+  },
+  {
+    "id": "lex_21_nazar_ruyah_ibsar",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "النَّظَر (Al-Nazar) ⇄ الرُّؤْيَة وَالإِبْصَار (Al-Ru'yah & Al-Ibsar)",
+      "en": "النَّظَر (Al-Nazar) ⇄ الرُّؤْيَة وَالإِبْصَار (Al-Ru'yah & Al-Ibsar)",
+      "ar": "النَّظَر (Al-Nazar) ⇄ الرُّؤْيَة وَالإِبْصَار (Al-Ru'yah & Al-Ibsar)",
+      "so": "النَّظَر (Al-Nazar) ⇄ الرُّؤْيَة وَالإِبْصَار (Al-Ru'yah & Al-Ibsar)",
+      "tr": "النَّظَر (Al-Nazar) ⇄ الرُّؤْيَة وَالإِبْصَار (Al-Ru'yah & Al-Ibsar)",
+      "ku": "النَّظَر (Al-Nazar) ⇄ الرُّؤْيَة وَالإِبْصَار (Al-Ru'yah & Al-Ibsar)",
+      "ur": "النَّظَر (Al-Nazar) ⇄ الرُّؤْيَة وَالإِبْصَار (Al-Ru'yah & Al-Ibsar)",
+      "fa": "النَّظَر (Al-Nazar) ⇄ الرُّؤْيَة وَالإِبْصَار (Al-Ru'yah & Al-Ibsar)",
+      "ps": "النَّظَر (Al-Nazar) ⇄ الرُّؤْيَة وَالإِبْصَار (Al-Ru'yah & Al-Ibsar)"
+    },
+    "wordA": {
+      "ar": "النَّظَر (Al-Nazar)",
+      "meaning": {
+        "nb": "Nazar: Å rette blikket mot noe.",
+        "en": "Nazar: Directing one's gaze toward something.",
+        "ar": "النظر: توجيه العين وتقليب البصر طلباً للتأمل والإدراك، وقد لا يصحبه فهم.",
+        "so": "Nazar: Eegidda isha.",
+        "tr": "Nazar: Gözü bir şeye çevirip bakmak.",
+        "ku": "Nezer: Nêrîna bi çavan.",
+        "ur": "نَظَر: کسی چیز کی طرف آنکھ اٹھا کر دیکھنا۔",
+        "fa": "نَظَر: چشم دوختن و نگریستن ظاهری.",
+        "ps": "نَظَر: یو شي ته ظاهري کتل."
+      },
+      "verse": "﴿وَتَرَاهُمْ يَنظُرُونَ إِلَيْكَ وَهُمْ لَا يُبْصِرُونَ﴾ (7:198)"
+    },
+    "wordB": {
+      "ar": "الرُّؤْيَة وَالإِبْصَار (Al-Ru'yah & Al-Ibsar)",
+      "meaning": {
+        "nb": "Ibsar / Ru'yah: Klar, innsiktsfull oppfattelse med både øye og forstand.",
+        "en": "Ibsar / Ru'yah: Clear, perceptive seeing with comprehension and insight.",
+        "ar": "الإبصار والرؤية: الإدراك الواعي النافذ الذي يرى الحقيقة بالعين أو البصيرة.",
+        "so": "Ibsaar: Aragga fahamka iyo garashada leh (7:198).",
+        "tr": "İbsâr: İdrak ve basiretle gerçekten görmek.",
+        "ku": "Îbsar: Dîtina bi têgihiştin û hişmendiyê (7:198).",
+        "ur": "اِبصار: بصیرت اور شعور کے ساتھ حقیقت کو دیکھ لینا۔",
+        "fa": "اِبصار: دیدن آگاهانه همراه با ادراک و بصیرت.",
+        "ps": "اِبصار: په شعور او بصیرت سره ریښتینی لیدل."
+      },
+      "verse": "﴿أَفَلَا يَنظُرُونَ إِلَى الْإِبِلِ كَيْفَ خُلِقَتْ﴾ (88:17)"
+    },
+    "body": {
+      "nb": "I 7:198 sier Koranen «du ser dem se på deg (yanzurun), men de ser/oppfatter ikke (la yubsirun)» – beviset på at de to verbene har helt ulike nyanser!",
+      "en": "Look at 7:198: 'You see them looking at you (yanzurun), yet they do not truly perceive (la yubsirun)'—if they were mere synonyms the verse would contradict itself, yet the distinction is razor-sharp!",
+      "ar": "تأمّل دقة سورة الأعراف (7:198): ﴿وَتَرَاهُمْ يَنظُرُونَ إِلَيْكَ وَهُمْ لَا يُبْصِرُونَ﴾! فأثبت لهم «النظر» (تحديق العين الظاهر) ونفى عنهم «الإبصار» (الإدراك والوعي)! ولو كانا مترادفين لتناقضت الجملة، لكن الدقة القرآنية تكشف الفرق بين من يحدّق بعينه ومن يُبصر الحقيقة بقلبه!",
+      "so": "Aayadda 7:198 waxay kala saartay eegidda indhaha iyo aragga garashada.",
+      "tr": "A'râf 7:198'deki «Sana baktıklarını (yenzurûn) görürsün, hâlbuki görmezler (lâ yübsırûn)» ifadesi iki fiil arasındaki kesin farkı gösterir.",
+      "ku": "Ayeta 7:198 ferqa navbera nêrîna rûkî û dîtina rastîn nîşan dide.",
+      "ur": "الاعراف (7:198) میں «وہ تمہاری طرف تکتے ہیں مگر دیکھتے (بصیرت نہیں رکھتے) نہیں» دونوں لفظوں کا باریک فرق واضح کرتا ہے۔",
+      "fa": "در اعراف (۷:۱۹۸) «به تو می‌نگرند اما نمی‌بینند» دقیقاً تفاوت نگاه ظاهری و ادراک عمیق را آشکار می‌کند.",
+      "ps": "اعراف (۷:۱۹۸) د ظاهري کتلو او ریښتیني لیدلو ترمنځ دقیق توپیر ښيي."
+    },
+    "quranRefs": "سورة الأعراف (7:198) • سورة الغاشية (88:17)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_22_nimah_ala"
+  },
+  {
+    "id": "lex_22_nimah_ala",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "النِّعْمَة (Al-Ni'mah) ⇄ الآلَاء (Al-Ala')",
+      "en": "النِّعْمَة (Al-Ni'mah) ⇄ الآلَاء (Al-Ala')",
+      "ar": "النِّعْمَة (Al-Ni'mah) ⇄ الآلَاء (Al-Ala')",
+      "so": "النِّعْمَة (Al-Ni'mah) ⇄ الآلَاء (Al-Ala')",
+      "tr": "النِّعْمَة (Al-Ni'mah) ⇄ الآلَاء (Al-Ala')",
+      "ku": "النِّعْمَة (Al-Ni'mah) ⇄ الآلَاء (Al-Ala')",
+      "ur": "النِّعْمَة (Al-Ni'mah) ⇄ الآلَاء (Al-Ala')",
+      "fa": "النِّعْمَة (Al-Ni'mah) ⇄ الآلَاء (Al-Ala')",
+      "ps": "النِّعْمَة (Al-Ni'mah) ⇄ الآلَاء (Al-Ala')"
+    },
+    "wordA": {
+      "ar": "النِّعْمَة (Al-Ni'mah)",
+      "meaning": {
+        "nb": "Ni'mah: Konkrete, merkbare gaver og velsignelser.",
+        "en": "Ni'mah: Tangible blessings and favors enjoyed directly.",
+        "ar": "النعمة: العطاء المحسوس الذي يتنعم به الإنسان (كالصحة والرزق والماء).",
+        "so": "Nicmah: Nimcooyinka muuqda ee la dareemo.",
+        "tr": "Nimet: Hissedilen somut lütuf ve ikramlar.",
+        "ku": "Nîmet: Diyariyên xuya û berbiçav.",
+        "ur": "نِعمت: ظاہری اور محسوس عطائیں۔",
+        "fa": "نِعمت: بخشش‌های ملموس و آشکار.",
+        "ps": "نِعمت: ښکاره او محسوسې ورکړې."
+      },
+      "verse": "﴿وَإِن تَعُدُّوا نِعْمَةَ اللَّهِ لَا تُحْصُوهَا﴾ (16:18)"
+    },
+    "wordB": {
+      "ar": "الآلَاء (Al-Ala')",
+      "meaning": {
+        "nb": "Ala': Omfattende tegn på Guds makt, rettferdighet, skjulte nåde og velgjerninger (55:13).",
+        "en": "Ala': Vast wonders encompassing outward blessings, hidden graces, cosmic power, and justice (55:13).",
+        "ar": "الآلاء: أوسع وأعظم؛ تشمل النعم الظاهرة والباطنة والقدرات الكونية وحتى الابتلاءات التي في باطنها خير!",
+        "so": "Aalaa': Calaamadaha waaweyn ee awoodda, caddaaladda iyo naxariista Alle (55:13).",
+        "tr": "Âlâ: Hem nimetleri hem de ilahi kudret, adalet ve kâinat ayetlerini kapsayan geniş kavram (55:13).",
+        "ku": "Ala: Hem nîmet û hem jî nîşanên mezin ên hêz û dadweriya Xwedê (55:13).",
+        "ur": "آلاء: ظاہری و باطنی نعمتیں اور قدرت و عدل کی تمام نشانیاں (الرحمن 55:13)۔",
+        "fa": "آلاء: همه نعمت‌های آشکار و پنهان و جلوه‌های قدرت و عدالت الهی (الرحمن ۵۵:۱۳).",
+        "ps": "آلاء: ښکاره او پټ نعمتونه او د الله د قدرت او عدل نښې (الرحمن ۵۵:۱۳)."
+      },
+      "verse": "﴿فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ﴾ (55:13)"
+    },
+    "body": {
+      "nb": "I Surah Ar-Rahman brukes «Ala'» selv etter vers om rettferdighet og skaperkraft fordi ordet favner både gaver og kosmiske tegn.",
+      "en": "That is why Surah Ar-Rahman repeats 'Which of your Lord's Ala' will you deny?' even after verses of majesty and justice—because 'Ala'' spans all signs of divine power and favor!",
+      "ar": "ولهذا في سورة الرحمن بعد ذكر «النار والنحاس» و«عظمة الجبار» كرر الله ﴿فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ﴾ ولم يقل «نعم»؛ لأن «الآلاء» تشمل مظاهر القدرة والعدل والرحمة والإنعام جميعاً!",
+      "so": "Suuradda Ar-Raxmaan waxay adeegsatay Aalaa' sababtoo ah way ka ballaaran tahay Nicmah.",
+      "tr": "Rahmân suresinde azamet ayetlerinden sonra dahi «âlâ» kullanılmasının sırrı bu genişliktir.",
+      "ku": "Sûreya Rehman peyva «Ala» bikar tîne ji ber ku ew pir berfirehtir e.",
+      "ur": "سورۃ الرحمن میں قدرت و عدل کے بیان کے بعد بھی 'آلاء' کا آنا اسی وسعتِ معنی کی دلیل ہے۔",
+      "fa": "در سوره الرحمن به کار رفتن «آلاء» پس از آیات عظمت و عدالت نشانه وسعت این واژه است.",
+      "ps": "په سوره الرحمن کې «آلاء» تر «نعمت» ډېره پراخه مانا لري."
+    },
+    "quranRefs": "سورة النحل (16:18) • سورة الرحمن (55:13)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_23_qaswah_ghilzah"
+  },
+  {
+    "id": "lex_23_qaswah_ghilzah",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "القَسْوَة (Al-Qaswah) ⇄ الغِلْظَة (Al-Ghilzah)",
+      "en": "القَسْوَة (Al-Qaswah) ⇄ الغِلْظَة (Al-Ghilzah)",
+      "ar": "القَسْوَة (Al-Qaswah) ⇄ الغِلْظَة (Al-Ghilzah)",
+      "so": "القَسْوَة (Al-Qaswah) ⇄ الغِلْظَة (Al-Ghilzah)",
+      "tr": "القَسْوَة (Al-Qaswah) ⇄ الغِلْظَة (Al-Ghilzah)",
+      "ku": "القَسْوَة (Al-Qaswah) ⇄ الغِلْظَة (Al-Ghilzah)",
+      "ur": "القَسْوَة (Al-Qaswah) ⇄ الغِلْظَة (Al-Ghilzah)",
+      "fa": "القَسْوَة (Al-Qaswah) ⇄ الغِلْظَة (Al-Ghilzah)",
+      "ps": "القَسْوَة (Al-Qaswah) ⇄ الغِلْظَة (Al-Ghilzah)"
+    },
+    "wordA": {
+      "ar": "القَسْوَة (Al-Qaswah)",
+      "meaning": {
+        "nb": "Qaswah: Stenhjertet følelsesløshet – alltid fordømt i Koranen (2:74).",
+        "en": "Qaswah: Stone-hearted callousness devoid of mercy—always condemned in the Quran (2:74).",
+        "ar": "القسوة: صلابة القلب وجفافه بحيث لا يتأثر بموعظة ولا رحمة (كالحجر)، وهي مذمومة مطلقاً في القلب.",
+        "so": "Qaswah: Qalbi-adayg aan naxariis lahayn (mar walba la diiday 2:74).",
+        "tr": "Kasvet: Merhametten yoksun taşlaşmış kalp katılığı (daima yerilir, 2:74).",
+        "ku": "Qeswet: Dilhişkiya bê dilovanî (her tim nayê pejirandin, 2:74).",
+        "ur": "قَسوَت: پتھر کی طرح رحم سے خالی دل کی سختی (ہمیشہ مذموم 2:74)۔",
+        "fa": "قَسوَت: سختی سنگی و بی‌رحمی دل (همواره نکوهیده ۲:۷۴).",
+        "ps": "قَسوَت: د تیږې په شان بې‌رحمه زړه (تل غندل شوی ۲:۷۴)."
+      },
+      "verse": "﴿ثُمَّ قَسَتْ قُلُوبُكُم مِّن بَعْدِ ذَٰلِكَ فَهِيَ كَالْحِجَارَةِ﴾ (2:74)"
+    },
+    "wordB": {
+      "ar": "الغِلْظَة (Al-Ghilzah)",
+      "meaning": {
+        "nb": "Ghilzah: Fasthet eller strenghet – frarådet i omsorg og dialog (3:159), men rosverdig som fasthet mot overgripere.",
+        "en": "Ghilzah: Firmness or sternness—discouraged in gentle leadership (3:159), yet appropriate as resolve against aggressors.",
+        "ar": "الغلظة: خشونة وشدة قد تكون مذمومةً في الدعوة ﴿غَلِيظَ الْقَلْبِ﴾، وقد تكون محمودةً في الحزم والثبات أمام المعتدين ﴿وَلْيَجِدُوا فِيكُمْ غِلْظَةً﴾!",
+        "so": "Ghilzah: Adkaan ku xiran xaaladda (3:159).",
+        "tr": "Gılzet: Sertlik ve kararlılık — tebliğde yasak (3:159), zalime karşı duruşta övülür.",
+        "ku": "Xilzet: Hişkî ku di vexwendinê de qedexe ye (3:159) lê li hember êrîşkaran biryardarî ye.",
+        "ur": "غِلظَت: سختی و مضبوطی — دعوت میں ناپسند (3:159) مگر جارح کے سامنے ثابت قدمی۔",
+        "fa": "غِلظَت: خشونت یا قاطعیت — در دعوت نکوهیده (۳:۱۵۹) اما در برابر متجاوزان نشانه صلابت.",
+        "ps": "غِلظَت: سختي — په بلنه کې ناخوښ (۳:۱۵۹) خو د ظالم پر وړاندې کلک دریځ."
+      },
+      "verse": "﴿وَلَوْ كُنتَ فَظًّا غَلِيظَ الْقَلْبِ لَانفَضُّوا مِنْ حَوْلِكَ﴾ (3:159)"
+    },
+    "body": {
+      "nb": "Koranen oppfordrer aldri til «Qaswah» (hardhjertethet), mens «Ghilzah» avhenger av situasjonen: mildhet mot mennesker, fasthet mot urett.",
+      "en": "The Quran never praises 'Qaswah' (hard-heartedness) anywhere, noting even rocks can soften more than hardened hearts (2:74), while distinguishing stern resolve ('Ghilzah') by context.",
+      "ar": "تأمّل الفارق الدقيق: لم يأمر الله بالـ«قسوة» أبداً في موضع واحد لأنها موتُ رحمة، بل أثبت في سورة البقرة أن الحجارة قد تكون ألين من القلوب القاسية! أما «الغلظة» فحذّر منها في معاملة الناس، لكنه طلب الحزم والصلابة الدفاعية في وجه المعتدين.",
+      "so": "Quraanku weligiis ma ammaanin Qaswah, wuxuuse faray dabacsanaan dadka loola dhaqmo.",
+      "tr": "Kur'an hiçbir yerde «kasveti» övmez; oysa «gılzet» bağlamına göre anlam kazanır.",
+      "ku": "Quran qet pesna «qeswetê» nade.",
+      "ur": "قرآن نے کہیں بھی 'قسوت' کی تعریف نہیں کی کیونکہ یہ رحمت کے خاتمے کی علامت ہے۔",
+      "fa": "قرآن هرگز «قسوت» را نپسندیده اما «غلظت» را بسته به جایگاه تفکیک کرده است.",
+      "ps": "قرآن هېڅکله «قسوت» نه دی ستایلی."
+    },
+    "quranRefs": "سورة البقرة (2:74) • سورة آل عمران (3:159)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "lex_24_khulud_baqa"
+  },
+  {
+    "id": "lex_24_khulud_baqa",
+    "cat": "linguistic_miracles",
+    "gate": "lexical_pairs",
+    "icon": "⚖️",
+    "title": {
+      "nb": "الخُلُود (Al-Khulud) ⇄ البَقَاء وَالمُكْث (Al-Baqa' & Al-Makth)",
+      "en": "الخُلُود (Al-Khulud) ⇄ البَقَاء وَالمُكْث (Al-Baqa' & Al-Makth)",
+      "ar": "الخُلُود (Al-Khulud) ⇄ البَقَاء وَالمُكْث (Al-Baqa' & Al-Makth)",
+      "so": "الخُلُود (Al-Khulud) ⇄ البَقَاء وَالمُكْث (Al-Baqa' & Al-Makth)",
+      "tr": "الخُلُود (Al-Khulud) ⇄ البَقَاء وَالمُكْث (Al-Baqa' & Al-Makth)",
+      "ku": "الخُلُود (Al-Khulud) ⇄ البَقَاء وَالمُكْث (Al-Baqa' & Al-Makth)",
+      "ur": "الخُلُود (Al-Khulud) ⇄ البَقَاء وَالمُكْث (Al-Baqa' & Al-Makth)",
+      "fa": "الخُلُود (Al-Khulud) ⇄ البَقَاء وَالمُكْث (Al-Baqa' & Al-Makth)",
+      "ps": "الخُلُود (Al-Khulud) ⇄ البَقَاء وَالمُكْث (Al-Baqa' & Al-Makth)"
+    },
+    "wordA": {
+      "ar": "الخُلُود (Al-Khulud)",
+      "meaning": {
+        "nb": "Khulud: Evig, uforanderlig opphold i det hinsidige (ved Guds vilje).",
+        "en": "Khulud: Eternal, uninterrupted abiding in the Hereafter by God's decree.",
+        "ar": "الخلود: الدوام المستقرّ بلا تغيّر ولا انقطاع لأهل الدار الآخرة (بإبقاء الله لهم).",
+        "so": "Khuluud: Waaritaanka joogtada ah ee Aakhirada (2:25).",
+        "tr": "Hulûd: Ahirette kesintisiz ebedî kalış (2:25).",
+        "ku": "Xulûd: Mana bêdawî di axîretê de (2:25).",
+        "ur": "خُلود: آخرت میں اللہ کی عطا سے دائمی قیام (2:25)۔",
+        "fa": "خُلود: ماندگاری جاودانه در آخرت به اذن خدا (۲:۲۵).",
+        "ps": "خُلود: په آخرت کې تلپاتې اوسېدل (۲:۲۵)."
+      },
+      "verse": "﴿وَهُمْ فِيهَا خَالِدُونَ﴾ (2:25)"
+    },
+    "wordB": {
+      "ar": "البَقَاء وَالمُكْث (Al-Baqa' & Al-Makth)",
+      "meaning": {
+        "nb": "Baqa' & Makth: Absolutt evig eksistens («Baqa'») tilhører Allah alene (55:27), mens «Makth» beskriver nyttig, midlertidig varighet på jorden (13:17).",
+        "en": "Baqa' & Makth: Absolute self-subsisting eternity ('Baqa') belongs to Allah alone (55:27), while 'Makth' describes beneficial temporal staying on earth (13:17).",
+        "ar": "البقاء والمكث: «البقاء» المطلق الذاتي يُنسب لله وحده ﴿وَيَبْقَىٰ وَجْهُ رَبِّكَ﴾، أما «المكث» فيُستعمل للبقاء المؤقت في الدنيا مع الانتظار والنفع ﴿وَأَمَّا مَا يَنفَعُ النَّاسَ فَيَمْكُثُ فِي الْأَرْضِ﴾!",
+        "so": "Baqaa' & Makth: Waaritaanka dhabta ah Alle keliya ayaa leh (55:27), Makth-na waa joogitaanka waxtarka leh ee dhulka (13:17).",
+        "tr": "Bekâ & Meks: Mutlak ebedîlik («bekâ») yalnız Allah'a aittir (55:27); «meks» ise yeryüzünde faydalı olanın kalıcılığıdır (13:17).",
+        "ku": "Beqa û Meks: Mana mutleq tenê ya Xwedê ye (55:27), «meks» jî mana bikêr a li ser erdê ye (13:17).",
+        "ur": "بَقاء اور مَکث: مطلق ذاتی بقاء صرف اللہ کے لیے (55:27) اور 'مکث' دنیا میں نفع بخش ٹھہراؤ (13:17)۔",
+        "fa": "بَقاء و مَکث: بقای مطلق ویژه ذات الهی است (۵۵:۲۷) و مکث ماندگاری سودمند در زمین (۱۳:۱۷).",
+        "ps": "بَقاء او مَکث: مطلقه بقا یوازې د الله لپاره ده (۵۵:۲۷) او مکث پر ځمکه ګټوره پاتې کېدنه ده (۱۳:۱۷)."
+      },
+      "verse": "﴿وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو الْجَلَالِ وَالْإِكْرَامِ﴾ (55:27) • ﴿فَيَمْكُثُ فِي الْأَرْضِ﴾ (13:17)"
+    },
+    "body": {
+      "nb": "Tre presise ord for varighet: midlertidig nytte på jorden (Makth), evig liv i det hinsidige (Khulud), og Guds absolutte evighet (Baqa').",
+      "en": "Three distinct words for endurance: temporary earthly benefit ('Makth'), eternal afterlife ('Khulud'), and God's absolute timeless permanence ('Baqa').",
+      "ar": "تأمّل هذا التدرّج البلاغي المهيب: الخلود المستمر لأهل الآخرة، والمكث النافع المؤقت على الأرض في الدنيا، والبقاء الأزلي الأبدي المطلق لوجه الله ذي الجلال والإكرام وحده!",
+      "so": "Saddex erey oo mid walba booskiisa saxda ah ku jiro.",
+      "tr": "Üç farklı kalıcılık kavramı kusursuz bir dengeyle ayrılmıştır.",
+      "ku": "Sê peyvên cuda ji bo sê astên manê.",
+      "ur": "قرآن نے ٹھہرنے کے تین درجات کے لیے تین الگ اور دقیق الفاظ منتخب فرمائے۔",
+      "fa": "سه واژه دقیق برای سه مرتبه متفاوت از ماندگاری.",
+      "ps": "درې دقیقې کلمې د پاتې کېدو د درېیو درجو لپاره."
+    },
+    "quranRefs": "سورة البقرة (2:25) • سورة الرحمن (55:27) • سورة الرعد (13:17)",
+    "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "rh_01_taqdim_takhir"
+  },
+  {
+    "id": "rh_01_taqdim_takhir",
+    "cat": "linguistic_miracles",
+    "gate": "rhetoric_touches",
+    "icon": "✨",
+    "title": {
+      "nb": "Ordstillingens mirakel (Taqdim & Ta'khir): «Deg alene tilber vi» og hørsel før syn",
+      "en": "The Miracle of Word Order (Taqdim & Ta'khir): 'You Alone We Worship' & Hearing Before Sight",
+      "ar": "أسرار التقديم والتأخير: ﴿إِيَّاكَ نَعْبُدُ﴾ وتقديم «السمع» على «البصر» و«المال» على «البنين»",
+      "so": "Xikmadda Kala-horreynta Ereyada: «Adiga Keliya Ayaan Ku Caabudnaa» & Maqalka Kahor Aragga",
+      "tr": "Takdim ve Tehir Mucizesi: «Yalnız Sana İbadet Ederiz» ve İşitmenin Görmeden Önce Anılması",
+      "ku": "Sirên Pêşdebirinê: «Tenê ji Te re Îbadet Dikin» û Bihîstin berî Dîtinê",
+      "ur": "تقدیم و تاخیر کے اسرار: ﴿إِيَّاكَ نَعْبُدُ﴾ اور سمع کا بصر پر مقدم ہونا",
+      "fa": "اسرار تقدیم و تأخیر: ﴿إِيَّاكَ نَعْبُدُ﴾ و مقدم بودن شنوایی بر بینایی",
+      "ps": "د تقدیم او تأخیر رازونه: ﴿إِيَّاكَ نَعْبُدُ﴾ او پر لیدلو د اورېدلو مقدموالی"
+    },
+    "claim": {
+      "nb": "Hvorfor plasserer Koranen objektet først i «Iyyaka na'budu» og nevner alltid hørselen før synet?",
+      "en": "Why does the Quran place the object first in 'Iyyaka na'budu' and consistently mention hearing before sight?",
+      "ar": "ما السر البلاغي في تقديم المفعول به في ﴿إِيَّاكَ نَعْبُدُ﴾، وتقديم السمع على البصر في كل موضع قرآني؟",
+      "so": "Maxaa maqalka mar walba looga hor mariyaa aragga?",
+      "tr": "Kur'an neden daima işitmeyi (sem') görmeden (basar) önce zikreder?",
+      "ku": "Çima Quran her tim bihîstinê berî dîtinê tîne?",
+      "ur": "قرآن میں ہمیشہ سماعت (سمع) کا ذکر بصارت (بصر) سے پہلے کیوں آیا؟",
+      "fa": "راز مقدم آمدن سمع بر بصر در سراسر قرآن چیست؟",
+      "ps": "قرآن ولې تل اورېدل (سمع) تر لیدلو (بصر) مخکې یاد کړي؟"
+    },
+    "body": {
+      "nb": "I arabisk grammatikk skaper fremflytting av objektet («Deg alene tilber vi», 1:5) eksklusivitet (Hasr): ingen annen enn Allah har krav på tilbedelse! Like slående er at Koranen alltid setter «hørsel» (al-sam') før «syn» (al-absar) i 17:36 og 16:78 – både fordi hørselen utvikles tidligere hos fosteret og forblir aktiv selv i mørke og under søvn, og fordi kunnskap om åpenbaringen først nådde hjertet gjennom hørselen. I 18:46 nevnes «rikdom og barn» i rekkefølge etter menneskets jordiske begjær, mens 2:254 og 63:9 advarer mot begge.",
+      "en": "In Arabic rhetoric, fronting the object in 'You alone we worship' (1:5) creates exclusivity (Hasr)—denying worship to anyone besides Allah! Equally remarkable is how the Quran consistently places hearing (al-sam') before sight (al-absar) in 17:36 and 16:78: hearing develops earlier in the womb, works in total darkness and from all directions, and was the primary gateway through which revelation first reached the human heart.",
+      "ar": "في البلاغة العربية، تقديمُ ما حقّه التأخير يُفيد الحصر والقصر؛ فقولك ﴿إِيَّاكَ نَعْبُدُ﴾ (الفاتحة: 5) يعني: لا نعبد أحداً سواك! وتأمّل ظاهرة تقديم «السمع» على «البصر» دائماً في القرآن (الإسراء: 36، النحل: 78): لأن حاسة السمع تنشأ في الجنين قبل البصر، وتعمل في الظلام والضوء ومن كل الجهات، ولا تنام كما تنام العين، وهي البوابة الأولى لتلقي الوحي! وهكذا لم يأتِ تقديم كلمة على أختها في القرآن عبثاً قط.",
+      "so": "Hor-marinta «Adiga keliya» (1:5) waxay muujisaa tawxiid dhammaystiran, maqalkuna wuxuu ka horreeyaa aragga abuurista iyo habeenkaba (17:36).",
+      "tr": "Fâtiha 1:5'te mefulün başa alınması ibadeti yalnız Allah'a hasreder; işitmenin görmeden önce gelmesi ise (17:36) hem anne karnında önce gelişmesi hem karanlıkta dahi çalışmasıyla tam uyumludur.",
+      "ku": "Pêşdebirina «Iyyake» (1:5) îbadetê tenê ji bo Xwedê taybet dike, û bihîstin di zikê dayikê de berî dîtinê çêdibe û di tarîtiyê de jî dixebite (17:36).",
+      "ur": "الفاتحہ (1:5) میں مفعول کی تقدیم عبادت کو صرف اللہ کے لیے خاص کرتی ہے، اور سماعت رحمِ مادر میں پہلے بنتی اور اندھیرے میں بھی کام کرتی ہے (17:36)۔",
+      "fa": "تقدیم مفعول در «إیاک نعبد» (۱:۵) انحصار عبادت به خدا را می‌رساند و شنوایی هم در جنین زودتر شکل می‌گیرد و هم در تاریکی و از هر سو فعال است (۱۷:۳۶).",
+      "ps": "په «ایاک نعبد» (۱:۵) کې تقدیم عبادت یوازې الله ته خاص کوي، او اورېدل په جنین کې مخکې پیدا کېږي او په تیاره کې هم کار کوي (۱۷:۳۶)."
+    },
+    "quranRefs": "سورة الفاتحة (1:5) • سورة الكهف (18:46) • سورة الإسراء (17:36)",
+    "sources": "أ.د. فاضل السامرائي (التعبير القرآني • لمسات بيانية)",
+    "nextId": "rh_02_nominal_verbal"
+  },
+  {
+    "id": "rh_02_nominal_verbal",
+    "cat": "linguistic_miracles",
+    "gate": "rhetoric_touches",
+    "icon": "✨",
+    "title": {
+      "nb": "Skiftet mellom nominal- og verbalsetning: varighet versus fornyelse",
+      "en": "Nominal vs. Verbal Sentences: Permanence vs. Renewal (Abraham's Greeting in 11:69)",
+      "ar": "العدول بين الجملة الاسمية والفعلية: الثبات والدوام مقابل التجدّد (تحية إبراهيم 11:69)",
+      "so": "Farqiga Jumladda Magaca & Falka (11:69)",
+      "tr": "İsim ve Fiil Cümlesi İnceliği: Hz. İbrahim'in Selamı (Hûd 11:69)",
+      "ku": "Cudahîya Hevoka Navî û Lêkerî (11:69)",
+      "ur": "جملہ اسمیہ اور فعلیہ کی لطافت: حضرت ابراہیمؑ کا جوابِ سلام (ہود 11:69)",
+      "fa": "تفاوت جمله اسمیه و فعلیه: پاسخ سلام ابراهیم (هود ۱۱:۶۹)",
+      "ps": "د اسمیه او فعلیه جملې لطافت: د ابراهیم (ع) د سلام ځواب (هود ۱۱:۶۹)"
+    },
+    "claim": {
+      "nb": "Hvorfor svarte Abraham englene med en nominalsetning «Salam» (fred!) da de hilste ham med en verbalsetning?",
+      "en": "Why did Abraham reply to the angels with a nominal 'Salamun' when they greeted him with a verbal 'Salaman'?",
+      "ar": "لماذا حيّت الملائكة إبراهيم عليه السلام بالنصب ﴿سَلَامًا﴾ فردّ عليهم بالرفع ﴿سَلَامٌ﴾؟",
+      "so": "Maxay malaa'igtu u yiraahdeen Salaman, Ibraahimna ugu jawaabay Salamun?",
+      "tr": "Melekler «Selâmen» derken Hz. İbrahim neden «Selâmün» diye karşılık verdi?",
+      "ku": "Çima firîşteyan got «Selamen» û Îbrahîm bersiv da «Selamun»?",
+      "ur": "فرشتوں کے «سَلَامًا» کے جواب میں حضرت ابراہیمؑ نے «سَلَامٌ» کیوں فرمایا؟",
+      "fa": "چرا فرشتگان «سَلَامًا» گفتند و ابراهیم با «سَلَامٌ» پاسخ داد؟",
+      "ps": "ملایکو «سَلَامًا» وویل خو ابراهیم (ع) ولې «سَلَامٌ» وفرمایل؟"
+    },
+    "body": {
+      "nb": "I arabisk retorikk uttrykker en verbalsetning (f.eks. «Salaman») en forbigående handling, mens en nominalsetning («Salamun») uttrykker varig, uforanderlig tilstand! Da englene i 11:69 hilste Abraham med «Salaman» (verbal), svarte han med det enda bedre «Salamun» (nominal) – permanent fred! – i tråd med regelen i 4:86 om å gjengjelde en hilsen med en enda vakrere hilsen.",
+      "en": "In Arabic grammar, a verbal sentence denotes renewal and temporary action, whereas a nominal sentence denotes permanence and stability! When the angels greeted Abraham in 11:69 with 'Salaman' (an implied verb: we send peace), Abraham replied with the superior nominal 'Salamun' (lasting, permanent peace be upon you)—fulfilling the Quranic courtesy of returning a greeting with an even better one (4:86)!",
+      "ar": "من أرقّ أسرار النحو القرآني أن الجملة الفعلية تدل على الحدوث والتجدد، بينما الجملة الاسمية تدل على الثبات والدوام! ففي سورة هود (11:69) قالت الملائكة لإبراهيم ﴿سَلَامًا﴾ (أي نُسلّم عليك سلاماً — جملة فعلية)، فردّ عليهم بأحسن منها: ﴿سَلَامٌ﴾ (أي سلامٌ ثابتٌ دائم عليكم — جملة اسمية!) تطبيقاً لقوله تعالى ﴿فَحَيُّوا بِأَحْسَنَ مِنْهَا﴾! ومثله في سورة الأنفال (8:33) التفرقة الدقيقة بين ﴿وَمَا كَانَ اللَّهُ لِيُعَذِّبَهُمْ وَأَنتَ فِيهِمْ﴾ (وجود ثابت) و﴿وَهُمْ يَسْتَغْفِرُونَ﴾ (استغفار متجدد متواصل)!",
+      "so": "Jumladda magacu (Salamun) waxay muujisaa nabad joogto ah oo ka wanaagsan salaantii hore (11:69).",
+      "tr": "Arapçada fiil cümlesi yenilenmeyi, isim cümlesi ise kalıcılık ve sürekliliği bildirir; Hz. İbrahim daimi selam dileyerek selamı daha güzeliyle almıştır.",
+      "ku": "Hevoka navî (Selamun) aştiya domdar û mayînde nîşan dide (11:69).",
+      "ur": "جملہ اسمیہ (سلامٌ) دوام و ثبات کی دلیل ہے؛ حضرت ابراہیمؑ نے سلام کا جواب اس سے بہتر اور دائمی سلامتی کی دعا سے دیا!",
+      "fa": "جمله اسمیه (سلامٌ) بر ثبات و دوام دلالت دارد و ابراهیم (ع) سلام آنان را به شکلی زیباتر و پایدارتر پاسخ داد!",
+      "ps": "اسمیه جمله (سلامٌ) د تلپاتې ثبات مانا ورکوي او ابراهیم (ع) له هغوی غوره ځواب ورکړ!"
+    },
+    "quranRefs": "سورة هود (11:69) • سورة فاطر (35:3) • سورة الأنفال (8:33)",
+    "sources": "أ.د. فاضل السامرائي (معاني النحو • التعبير القرآني)",
+    "nextId": "rh_03_definite_indefinite"
+  },
+  {
+    "id": "rh_03_definite_indefinite",
+    "cat": "linguistic_miracles",
+    "gate": "rhetoric_touches",
+    "icon": "✨",
+    "title": {
+      "nb": "Bestemt og ubestemt form: Hvorfor kan «én vanskelighet aldri overvinne to lettelser»?",
+      "en": "Definiteness & Indefiniteness: Why 'One Hardship Never Defeats Two Eases' (94:5–6)",
+      "ar": "أسرار التعريف والتنكير: لماذا «لن يغلب عسرٌ يُسرين» في سورة الشرح (94:5–6)؟",
+      "so": "Sirta Xaddidnaanta & Xaddid-la'aanta (94:5–6)",
+      "tr": "Belirlilik ve Belirsizlik Sırrı: Bir Zorluk İki Kolaylığa Galip Gelemez (İnşirah 94:5–6)",
+      "ku": "Sirên Diyarkirin û Nediyarkirinê (94:5–6)",
+      "ur": "معرفہ اور نکرہ کا اعجاز: ایک تنگی دو آسانیوں پر غالب نہیں آ سکتی (الشرح 94:5–6)",
+      "fa": "راز تعریف و تنکیر: یک سختی هرگز بر دو آسانی چیره نمی‌شود (شرح ۹۴:۵–۶)",
+      "ps": "د معرفه او نکره راز: یوه سختي پر دوو آسانیو نه شي غالبېدای (شرح ۹۴:۵–۶)"
+    },
+    "claim": {
+      "nb": "Hvorfor står «vanskeligheten» i bestemt form (al-'usr) og «lettelse» i ubestemt form (yusran) i 94:5–6?",
+      "en": "Why is 'the hardship' (al-'usr) definite while 'ease' (yusran) is indefinite in Surah Ash-Sharh?",
+      "ar": "ما السر البلاغي في مجيء ﴿الْعُسْرِ﴾ معرّفاً بـ«ال» ومجيء ﴿يُسْرًا﴾ نكرةً في آيتي الشرح؟",
+      "so": "Maxay «al-cusr» u tahay hal dhib, «yusran»-na laba fudayd?",
+      "tr": "«el-usr» neden belirli, «yüsran» neden belirsiz gelmiştir?",
+      "ku": "Çima «el-usr» yek zehmetî ye û «yusran» du hêsanî ne?",
+      "ur": "«العُسر» معرفہ اور «یُسراً» نکرہ کیوں آیا؟",
+      "fa": "چرا «العُسر» معرفه و «یُسراً» نکره تکرار شده است؟",
+      "ps": "«العُسر» ولې معرفه او «یُسراً» ولې نکره راغلی؟"
+    },
+    "body": {
+      "nb": "I Surah Ash-Sharh (94:5–6) gjentas «Sannelig, med vanskeligheten (al-'usr) følger lettelse (yusran)» to ganger. Etter arabisk grammatikk peker et gjentatt bestemt substantiv tilbake på den SAMME ene vanskeligheten, mens et gjentatt ubestemt substantiv betegner TO ulike, rike lettelser! Derfor sa profeten ﷺ at én vanskelighet aldri kan overvinne to lettelser – en dypt trøstende grammatisk skatt.",
+      "en": "In Surah Ash-Sharh (94:5–6), 'Indeed, with the hardship (al-'usr) comes ease (yusran)' appears twice. In Arabic syntax, repeating a definite noun refers back to the EXACT SAME single hardship, whereas repeating an indefinite noun denotes TWO distinct, abundant eases! Thus the very grammar itself promises that one hardship can never overcome two eases.",
+      "ar": "اقرأ بقلبك: ﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾ (الشرح: 5–6). في قواعد اللغة العربية: إذا تكررت المعرفة فهي عين الأولى (أي عسرٌ واحدٌ فقط!)، وإذا تكررت النكرة فهي غير الأولى (أي يُسران عظيمان مختلفان، والتنكير أيضاً للتعظيم!)، كما قال ﴿مَعَ﴾ ولم يقل «بعد» لأن الفرج يرافق الشدة ويحيط بها من كل جانب!",
+      "so": "Naxwaha Carabiga hal dhib oo la soo celiyo waa isla midkii, laba fudayd oo aan xaddidnaynna waa laba kala duwan: hal dhib laba fudayd kama adkaado!",
+      "tr": "Arapçada tekrarlanan belirli isim aynı tek zorluğa, belirsiz isim ise iki ayrı büyük kolaylığa işaret eder; bir zorluk iki kolaylığı asla yenemez!",
+      "ku": "Li gorî rêzimanê Erebî zehmetî yek e lê hêsanî du ne — yek zehmetî qet nikare du hêsaniyan têk bibe!",
+      "ur": "عربی قواعد کے مطابق معرفہ دہرایا جائے تو وہی ایک تنگی مراد ہوتی ہے، اور نکرہ دہرایا جائے تو دو مختلف بڑی آسانیاں مراد ہوتی ہیں!",
+      "fa": "در دستور عربی، تکرار اسم معرفه همان یک سختی است ولی تکرار نکره دو آسانی گوناگون و گسترده را می‌رساند!",
+      "ps": "په عربي قواعدو کې معرفه هماغه یوه سختي ده خو نکره دوه بېلې لویې آسانۍ دي!"
+    },
+    "quranRefs": "سورة الشرح (94:5–6) • سورة البقرة (2:179)",
+    "sources": "أ.د. فاضل السامرائي (بلاغة الكلمة) • التفسير البياني",
+    "nextId": "rh_04_singular_plural"
+  },
+  {
+    "id": "rh_04_singular_plural",
+    "cat": "linguistic_miracles",
+    "gate": "rhetoric_touches",
+    "icon": "✨",
+    "title": {
+      "nb": "Entall og flertall med presisjon: «mørkene» (flertall) mot «lyset» (entall)",
+      "en": "Precision of Singular & Plural: 'Darknesses' (Plural) vs. 'The Light' (Singular)",
+      "ar": "دقة الإفراد والجمع: لماذا «الظُّلمات» بالجمع دائماً و«النُّور» بالمفرد دائماً؟",
+      "so": "Keli & Wadar: «Mugdiyada» (wadar) vs «Iftiinka» (keli) (2:257)",
+      "tr": "Tekillik ve Çoğulluk İnceliği: «Karanlıklar» (çoğul) ve «Nur» (tekil) (Bakara 2:257)",
+      "ku": "Yekjimar û Pirjimar: «Tarî» (pirjimar) û «Ronahî» (yekjimar) (2:257)",
+      "ur": "واحد و جمع کی لطافت: «ظلمات» ہمیشہ جمع اور «نور» ہمیشہ واحد (البقرہ 2:257)",
+      "fa": "ظرافت مفرد و جمع: «ظلمات» (جمع) در برابر «نور» (مفرد) (بقره ۲:۲۵۷)",
+      "ps": "د مفرد او جمع دقت: «ظلمات» (جمع) او «نور» (مفرد) (بقره ۲:۲۵۷)"
+    },
+    "claim": {
+      "nb": "Hvorfor står «mørke» (al-zulumat) alltid i flertall mens «lyset» (al-nur) alltid står i entall i Koranen?",
+      "en": "Why is 'darkness' (al-zulumat) always plural while 'light' (al-nur) is always singular across the entire Quran?",
+      "ar": "لماذا لم ترد «الأنوار» بالجمع في القرآن قط، بينما وردت «الظلمات» جمعاً دائماً في كل آية؟",
+      "so": "Maxay mugdiyadu wadar u yihiin, iftiinkuna keli?",
+      "tr": "Kur'an'da karanlıklar neden hep çoğul, nur hep tekildir?",
+      "ku": "Çima tarî her tim pirjimar e û ronahî yekjimar e?",
+      "ur": "قرآن میں اندھیرے جمع اور نور واحد کیوں آیا؟",
+      "fa": "چرا تاریکی‌ها همواره جمع و نور همواره مفرد آمده است؟",
+      "ps": "ولې تیارې تل جمع او نور تل مفرد راغلی؟"
+    },
+    "body": {
+      "nb": "I hele Koranen står «al-Zulumat» (mørkene) i flertall mens «al-Nur» (lyset) alltid står i entall (2:257)! Grunnen er både filosofisk og språklig: sannhetens lys har én klar kilde og én retning, mens villfarelsens mørke har utallige former – overtro, arroganse, grådighet og fordommer. Det samme mønsteret gjelder «al-Sam'» (hørsel i entall) mot «al-Absar» (blikkene i flertall).",
+      "en": "Across the entire Quran, 'darknesses' (al-zulumat) is always plural while 'light' (al-nur) is always singular (2:257)! Truth and guidance are unified from one Divine source, whereas falsehood fragments into countless shades of darkness—ignorance, ego, superstition, and injustice. Likewise, 'hearing' (al-sam') appears singular while 'sights' (al-absar) appears plural.",
+      "ar": "تأمّل سورة البقرة (2:257): ﴿يُخْرِجُهُم مِّنَ الظُّلُمَاتِ إِلَى النُّورِ﴾؛ فـ«الظلمات» تأتي في القرآن كله بصيغة الجمع لأن سبل الضلال والجهل والهوى متشعبة متفرقة لا حصر لها، أما «النور» فيأتي مفرداً دائماً لأن الحق واحدٌ مصدره واحدٌ وصراطه واحد! ومثله إفراد «السمع» وجمع «الأبصار» في كل القرآن.",
+      "so": "Baadilku wuxuu leeyahay waddooyin badan (Zulumat), xaqquna waa hal iftiin (Nuur).",
+      "tr": "Çünkü batıl ve karanlık yolları çoktur (zulumât), hakikat ve hidayet nuru ise tektir (nûr).",
+      "ku": "Rêyên şaşiyê pir in (zulumat) lê ronahiya rastiyê yek e (nûr).",
+      "ur": "کیونکہ گمراہی کے اندھیرے بے شمار ہیں اور ہدایت و حق کا نور ایک ہے!",
+      "fa": "زیرا راه‌های گمراهی بی‌شمارند اما نور حقیقت یگانه است!",
+      "ps": "ځکه د ګمراهۍ تیارې بې‌شمېره دي او د حق نور یو دی!"
+    },
+    "quranRefs": "سورة البقرة (2:257) • سورة النحل (16:78)",
+    "sources": "أ.د. فاضل السامرائي (لمسات بيانية)",
+    "nextId": "rh_05_iltifat_shift"
+  },
+  {
+    "id": "rh_05_iltifat_shift",
+    "cat": "linguistic_miracles",
+    "gate": "rhetoric_touches",
+    "icon": "✨",
+    "title": {
+      "nb": "Pronomenskifte (Iltifat): Fra omtale i tredje person til direkte samtale i Surah Al-Fatihah",
+      "en": "Rhetorical Shift (Iltifat): Moving From Third-Person Praise to Direct Presence in Al-Fatihah",
+      "ar": "الالتفات الضميري وبلاغة تحريك الوجدان في سورة الفاتحة (1:1–5)",
+      "so": "Beddelka Magac-u-yaalka (Iltifaat) ee Suuradda Al-Faatixa (1:1–5)",
+      "tr": "İltifat Sanatı: Fâtiha'da Gâibden Doğrudan Huzura Geçiş (1:1–5)",
+      "ku": "Guherîna Cînavan (Îltîfat) di Fatîhayê de (1:1–5)",
+      "ur": "التفاتِ ضمائر کی بلاغت: سورۃ الفاتحہ میں غائب سے مخاطب کی طرف منتقلی (1:1–5)",
+      "fa": "هنر التفات در سوره فاتحه: گذر از غایب به حضور مستقیم (۱:۱–۵)",
+      "ps": "په سوره فاتحه کې د التفات بلاغت (۱:۱–۵)"
+    },
+    "claim": {
+      "nb": "Hvorfor skifter Surah Al-Fatihah brått fra «Lovet være Allah» (3. person) til «Deg alene tilber vi» (2. person)?",
+      "en": "Why does Surah Al-Fatihah suddenly shift from 'Praise be to Allah' (3rd person) to 'You alone we worship' (2nd person)?",
+      "ar": "لماذا تنتقل سورة الفاتحة فجأة من صيغة الغائب ﴿الْحَمْدُ لِلَّهِ﴾ إلى المخاطَب المباشر ﴿إِيَّاكَ نَعْبُدُ﴾؟",
+      "so": "Maxay Al-Faatixa uga guurtaa qofka saddexaad ilaa la-hadalka tooska ah?",
+      "tr": "Fâtiha neden «Allah'a hamd olsun»dan «Yalnız sana ibadet ederiz»e geçer?",
+      "ku": "Çima Fatîha ji kesê sêyem derbasî axaftina rasterast dibe?",
+      "ur": "الفاتحہ «الحمد للہ» سے یکدم «ایاک نعبد» کی طرف کیوں منتقل ہوتی ہے؟",
+      "fa": "چرا فاتحه از «الحمد لله» ناگهان به «إیاک نعبد» تغییر خطاب می‌دهد؟",
+      "ps": "فاتحه ولې له «الحمد لله» څخه ناڅاپه «ایاک نعبد» ته اوړي؟"
+    },
+    "body": {
+      "nb": "I de første versene av Surah Al-Fatihah priser du Allah i tredje person («Lovet være Allah, verdens Herre, Den Barmhjertige, Herskeren på dommens dag»). Når hjertet ditt fylles av ærefrykt og kjærlighet gjennom disse beskrivelsene, forsvinner avstanden – og du henvender deg plutselig direkte til Ham i andre person: «Deg alene tilber vi, og Deg alene ber vi om hjelp!» Dette kalles Iltifat i klassisk retorikk og vekker levende nærvær i bønnen.",
+      "en": "In the opening verses of Al-Fatihah, you praise Allah in the third person—Lord of all worlds, Most Merciful, Master of the Day of Judgment. As your heart fills with awe and love through those attributes, distance dissolves and the verse shifts directly into intimate second-person presence: 'You alone we worship, and You alone we ask for help!' Known as Iltifat in Arabic rhetoric, this shift awakens vivid closeness in every prayer.",
+      "ar": "تأمّل جمال «الالتفات» في أعظم سورة في القرآن: تبدأ الفاتحة بالثناء على الله بصيغة الغائب (الحمد لله رب العالمين، الرحمن الرحيم، مالك يوم الدين)؛ فما إن تمتلئ روح المصلي بجلال هذه الصفات ورحمتها حتى يستشعر الحضور الإلهي القريب، فينتقل فجأة إلى المناجاة المباشرة بضمير الخطاب: ﴿إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ﴾! انتقالٌ وجداني حيّ ينقل العبد من الحديث «عن الله» إلى الوقوف «بين يدي الله».",
+      "so": "Marka qalbigu ku buuxsamo ammaanta Alle, wuxuu si toos ah ula hadlaa Rabbigiis: «Adiga keliya ayaan ku caabudnaa»!",
+      "tr": "İlahi sıfatlarla kalp dolunca mesafe kalkar ve kul doğrudan Rabbinin huzurunda «Yalnız sana!» diye yakarır.",
+      "ku": "Gava dil bi pesna Xwedê tijî dibe, mirov rasterast bi Xwedê re diaxive: «Tenê ji te re îbadet dikin».",
+      "ur": "صفاتِ الٰہی کی ثنا سے جب بندے کے دل میں حضوری کی کیفیت پیدا ہوتی ہے تو وہ براہِ راست اپنے رب سے مخاطب ہو اٹھتا ہے!",
+      "fa": "با یاد اوصاف الهی، دل به حس حضور می‌رسد و بنده بی‌واسطه با پروردگارش نجوا می‌کند!",
+      "ps": "د الهي صفاتو په ستاینه کې زړه د حضور احساس کوي او نېغ په نېغه له خپل رب سره مناجات کوي!"
+    },
+    "quranRefs": "سورة الفاتحة (1:1–5) • سورة الكوثر (108:1–3)",
+    "sources": "أ.د. فاضل السامرائي (بلاغة الكلمة في التعبير القرآني)",
+    "nextId": "rh_06_mutashabih_imlaq"
+  },
+  {
+    "id": "rh_06_mutashabih_imlaq",
+    "cat": "linguistic_miracles",
+    "gate": "rhetoric_touches",
+    "icon": "✨",
+    "title": {
+      "nb": "Presise variasjoner i lignende vers: «på grunn av fattigdom» vs. «av frykt for fattigdom»",
+      "en": "Mirror-Verse Precision: 'Because of Poverty' (6:151) vs. 'Out of Fear of Poverty' (17:31)",
+      "ar": "أسرار المتشابه اللفظي: ﴿مِّنْ إِمْلَاقٍ نَّحْنُ نَرْزُقُكُمْ وَإِيَّاهُمْ﴾ مقابل ﴿خَشْيَةَ إِمْلَاقٍ نَّحْنُ نَرْزُقُهُمْ وَإِيَّاكُمْ﴾",
+      "so": "Sirta Labada Aayadood ee Risiqa (6:151 & 17:31)",
+      "tr": "Müteşâbih Ayetlerdeki İncelik: Rızık Sıralaması (En'âm 6:151 & İsrâ 17:31)",
+      "ku": "Sirên Ayetên Hevşib di Riziq de (6:151 & 17:31)",
+      "ur": "متشابہ آیات کا اعجاز: رزق کی تقدیم و تاخیر (الانعام 6:151 اور الاسراء 17:31)",
+      "fa": "راز آیات متشابه در روزی (انعام ۶:۱۵۱ و اسراء ۱۷:۳۱)",
+      "ps": "د متشابه آیتونو راز: د رزق ترتیب (انعام ۶:۱۵۱ او اسراء ۱۷:۳۱)"
+    },
+    "claim": {
+      "nb": "Hvorfor sier 6:151 «Vi forsørger DERE og dem», mens 17:31 sier «Vi forsørger DEM og dere»?",
+      "en": "Why does 6:151 say 'We provide for YOU and for them,' whereas 17:31 reverses it to 'We provide for THEM and for you'?",
+      "ar": "لماذا قُدّم رزق الآباء ﴿نَرْزُقُكُمْ وَإِيَّاهُمْ﴾ في سورة الأنعام، وقُدّم رزق الأبناء ﴿نَرْزُقُهُمْ وَإِيَّاكُمْ﴾ في سورة الإسراء؟",
+      "so": "Maxaa mar loogu hor mariyay waalidka, marna carruurta?",
+      "tr": "Birinde «sizi ve onları», diğerinde neden «onları ve sizi» buyrulur?",
+      "ku": "Çima carekê «we û wan» û carekê «wan û we» tê gotin?",
+      "ur": "ایک جگہ «تمہیں اور انہیں» اور دوسری جگہ «انہیں اور تمہیں» کیوں فرمایا؟",
+      "fa": "چرا در انعام «شما و آنان» و در اسراء «آنان و شما» آمده است؟",
+      "ps": "ولې یو ځای «تاسو او هغوی» او بل ځای «هغوی او تاسو» راغلی؟"
+    },
+    "body": {
+      "nb": "Se denne utsøkte psykologiske presisjonen! I 6:151 taler verset til mennesker som ALLEREDE er fattige («av fattigdom — min imlaq»), så Allah beroliger foreldrene først: «Vi forsørger DERE og dem!» I 17:31 derimot taler verset til velstående som frykter fremtidig fattigdom på grunn av barna («av frykt for fattigdom — khashyata imlaq»), så Allah beroliger dem først om barnas egen forsørgelse: «Vi forsørger DEM og dere!» Ikke én eneste rekkefølge er tilfeldig!",
+      "en": "Marvel at the psychological exactness! Surah Al-An'am (6:151) addresses parents ALREADY living in poverty ('min imlaq'), so Allah reassures the struggling parents first: 'We provide for YOU and for them.' Surah Al-Isra (17:31) addresses people who are NOT poor yet fear future poverty because of children ('khashyata imlaq'), so Allah immediately reassures them about the children's provision first: 'We provide for THEM and for you!'",
+      "ar": "تأمّل هذا الإعجاز النفسي والبياني البديع! في سورة الأنعام (6:151) الخطاب لفقراء يخشون ألا يجدوا قوت أنفسهم بسبب فقرٍ واقع فعلاً ﴿مِّنْ إِمْلَاقٍ﴾، فطمأنهم الله أولاً برزقهم هم: ﴿نَّحْنُ نَرْزُقُكُمْ وَإِيَّاهُمْ﴾! أما في سورة الإسراء (17:31) فالخطاب لأغنياء غير فقراء لكنهم يخشون مستقبلاً أن يُفقرهم الأولاد ﴿خَشْيَةَ إِمْلَاقٍ﴾، فبدأ الله بطمأنتهم على رزق الأولاد أولاً: ﴿نَّحْنُ نَرْزُقُهُمْ وَإِيَّاكُمْ﴾! فهل يمكن لبشرٍ أن يضبط هذا التناسب الدقيق عبر سور متباعدة؟",
+      "so": "Saboolka hore ayuu Alle ugu hor mariyay risiqiisa (6:151), taajirka ka baqaya mustaqbalkana carruurta risiqooda (17:31)!",
+      "tr": "Mevcut yoksullukta önce anne-baba (6:151), gelecek fakirlik korkusunda ise önce çocukların rızkı (17:31) güvenceye alınır!",
+      "ku": "Ji bo hejarên niha pêşî riziqê dê û bavan (6:151), ji bo tirsa pêşerojê pêşî riziqê zarokan (17:31) tê piştrastkirin!",
+      "ur": "موجودہ تنگدستی میں پہلے والدین کے رزق کی تسلی (6:151) اور آئندہ فقر کے اندیشے پر پہلے بچوں کے رزق کی ضمانت (17:31) دی گئی!",
+      "fa": "برای تنگدست فعلی نخست وعده روزی والدین (۶:۱۵۱) و برای ترس از فقر آینده نخست تضمین روزی فرزندان (۱۷:۳۱) داده شده است!",
+      "ps": "د اوسني فقر په حالت کې لومړی د والدینو (۶:۱۵۱) او د راتلونکي فقر له وېرې لومړی د اولادونو د رزق ډاډ (۱۷:۳۱) ورکړل شوی!"
+    },
+    "quranRefs": "سورة الأنعام (6:151) • سورة الإسراء (17:31)",
+    "sources": "أ.د. فاضل السامرائي (أسرار المتشابه اللفظي)",
+    "nextId": "rh_07_kasabat_iktasabat"
+  },
+  {
+    "id": "rh_07_kasabat_iktasabat",
+    "cat": "linguistic_miracles",
+    "gate": "rhetoric_touches",
+    "icon": "✨",
+    "title": {
+      "nb": "Én ekstra bokstav – en hel verden av nåde: «kasabat» vs. «iktasabat» (2:286)",
+      "en": "One Extra Letter, an Ocean of Mercy: 'Kasabat' vs. 'Iktasabat' (2:286)",
+      "ar": "بلاغة الحرف الزائد: ﴿لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ﴾ (سورة البقرة: 286)",
+      "so": "Hal Xaraf oo Naxariis Weyn Xambaarsan: Kasabat vs Iktasabat (2:286)",
+      "tr": "Tek Harfte Merhamet Okyanusu: «Kesebet» ve «İktesebet» (Bakara 2:286)",
+      "ku": "Yek Tîp û Deryayek Dilovanî: Kesebet û Îktesebet (2:286)",
+      "ur": "ایک زائد حرف اور رحمت کا سمندر: «کَسَبَتْ» اور «اِکْتَسَبَتْ» (البقرہ 2:286)",
+      "fa": "یک حرف اضافه و اقیانوسی از رحمت: «کَسَبَت» و «اکْتَسَبَت» (بقره ۲:۲۸۶)",
+      "ps": "یو توری او د رحمت سمندر: «کَسَبَت» او «اکْتَسَبَت» (بقره ۲:۲۸۶)"
+    },
+    "claim": {
+      "nb": "Hvorfor bruker 2:286 den enkle formen «kasabat» for gode gjerninger, men den tyngre formen «iktasabat» for synder?",
+      "en": "Why does 2:286 use the lighter verb 'kasabat' for good deeds yet the heavier 'iktasabat' for bad deeds?",
+      "ar": "لماذا استعمل القرآن الفعل الخفيف «كَسَبَت» مع الحسنات والفعل الأثقل «اكْتَسَبَت» مع السيئات؟",
+      "so": "Maxay wanaagga ugu timid Kasabat, xumaantana Iktasabat?",
+      "tr": "İyilik için neden yalın «kesebet», kötülük için ekli «iktesebet» kullanıldı?",
+      "ku": "Çima ji bo qenciyê «kesebet» û ji bo xerabiyê «îktesebet» hatiye?",
+      "ur": "نیکی کے لیے «کسبت» اور برائی کے لیے «اکتسبت» کیوں آیا؟",
+      "fa": "چرا برای نیکی فعل سبک «کسبت» و برای بدی فعل سنگین‌تر «اکتسبت» آمده؟",
+      "ps": "نېکۍ ته ولې «کسبت» او بدۍ ته «اکتسبت» کارول شوی؟"
+    },
+    "body": {
+      "nb": "I siste vers av Surah Al-Baqarah (2:286) står det: «Den (sjelen) får det gode den har oppnådd (kasabat), og bærer ansvaret for det onde den har pådratt seg (iktasabat).» Det enkle «kasabat» viser at en god gjerning belønnes lett – selv ved en oppriktig intensjon! Mens det tyngre «iktasabat» (med ekstra -ta-) viser at synd først regnes mot deg når du faktisk anstrenger deg og utfører den bevisst. Én eneste bokstav åpenbarer Guds uendelige nåde!",
+      "en": "Read the closing verse of Surah Al-Baqarah (2:286): 'It will have [the reward of] what it earned (kasabat), and it will bear [the burden of] what it actively acquired (iktasabat).' The light verb 'kasabat' signals how effortlessly good is credited—even for a sincere intention—while the heavier 'iktasabat' signals that evil is held against a soul only after deliberate effort and execution. A single letter radiates divine mercy!",
+      "ar": "في ختام سورة البقرة (2:286) تتجلّى رحمة الله في حرفٍ واحد! فمع الخير قال ﴿لَهَا مَا كَسَبَتْ﴾ بالفعل الثلاثي الخفيف لأن الحسنة تُكتب للمؤمن بأيسر سعيٍ بل وبمجرد النية الصادقة؛ أما مع الشر فقال ﴿وَعَلَيْهَا مَا اكْتَسَبَتْ﴾ بزيادة التاء الدالة على الجهد والتعمّل، لأن السيئة لا تُكتب عليك إلا إذا تعمّدتَها وباشرتَها فعلاً! وتأمّل أيضاً «لها» (ملكية ومنفعة) مقابل «عليها» (عبء وثِقَل)!",
+      "so": "Wanaagga si fudud baa loo qoraa (Kasabat), xumaantase laguma qoro ilaa si ula kac ah loo sameeyo (Iktasabat)!",
+      "tr": "İyilik en küçük niyetle kolayca yazılır (kesebet), kötülük ise ancak kasıtlı çabayla işlenince yüklenir (iktesebet)!",
+      "ku": "Qencî bi hêsanî tê nivîsandin, lê xerabî tenê bi hewldana qestî li ser mirov tê nivîsandin!",
+      "ur": "نیکی محض سچی نیت سے آسانی سے لکھ دی جاتی ہے (کسبت)، جبکہ برائی اس وقت تک نہیں لکھی جاتی جب تک عملاً کوشش سے سرزد نہ ہو (اکتسبت)!",
+      "fa": "نیکی به آسانی و حتی با نیت صادقانه ثبت می‌شود اما بدی تنها با اقدام عمدی و تلاش بر عهده انسان قرار می‌گیرد!",
+      "ps": "نېکي په اسانۍ او نیت سره لیکل کېږي خو بدي یوازې په قصدي عمل سره لیکل کېږي!"
+    },
+    "quranRefs": "سورة البقرة (2:286)",
+    "sources": "أ.د. فاضل السامرائي (بلاغة الكلمة) • الزمخشري",
+    "nextId": "rh_08_fawasil_rhythm"
+  },
+  {
+    "id": "rh_08_fawasil_rhythm",
+    "cat": "linguistic_miracles",
+    "gate": "rhetoric_touches",
+    "icon": "✨",
+    "title": {
+      "nb": "Koranens lydlige harmoni og versavslutninger (Fawasil)",
+      "en": "Acoustic Harmony & Rhythmic Endings (Fawasil): When Sound Mirrors Meaning",
+      "ar": "التناسب الصوتي وبلاغة الفواصل القرآنية: حين يُصوّر الصوتُ المعنى",
+      "so": "Isku-dhafka Codka & Macnaha ee Quraanka",
+      "tr": "Kur'an Fâsılalarında Ses ve Anlam Uyumu",
+      "ku": "Hevrêziya Deng û Wateyê di Dawîyên Ayetan de",
+      "ur": "قرآنی فواصل کا صوتی آہنگ: جب آواز خود مفہوم کی ترجمان بن جائے",
+      "fa": "هماهنگی صوتی و بلاغت فواصل قرآنی: پیوند آهنگ و معنا",
+      "ps": "د قرآني فواصلو صوتي همغږي: کله چې غږ پخپله مانا انځوروي"
+    },
+    "claim": {
+      "nb": "Hvordan speiler lyden og rytmen i versavslutningene selve stemningen og budskapet i hver surah?",
+      "en": "How do the sound textures and verse endings in Arabic mirror each Surah's emotional atmosphere?",
+      "ar": "كيف ينسجم الجرس الصوتي وفواصل الآيات في القرآن مع الجو النفسي وموضوع كل سورة؟",
+      "so": "Sidee codka aayaduhu ula jaanqaadaa macnaha suuradda?",
+      "tr": "Ayet sonlarındaki ses ritmi surenin temasını nasıl yansıtır?",
+      "ku": "Dengê ayetan çawa hesta sûreyê nîşan dide?",
+      "ur": "آیات کے اختتامی حروف سورت کے موضوع سے کیسے ہم آہنگ ہوتے ہیں؟",
+      "fa": "چگونه آهنگ پایان آیات با فضای هر سوره همسو می‌شود؟",
+      "ps": "د آیتونو غږیز تال څنګه د سورت له فضا سره سمون خوري؟"
+    },
+    "body": {
+      "nb": "I Koranen skaper lyden og meningen én udelelig helhet: i Surah Ad-Duha gir myke, varme vokallyder (-ha, -ja, -la) trøst til et såret hjerte; i Surah Al-Qamar skaper konsonanten -r korte, rungende slag som ekkoet av historiens dom; og i Surah Al-Qari'ah slår de skarpe stavelsene mot øret som et dundrende varsel. Ingen oversettelse kan fullt gjenskape den arabiske musikaliteten – som fortsatt beveger selv lyttere som ikke kan et ord arabisk.",
+      "en": "In the Quran, sound and meaning weave into one seamless experience: Surah Ad-Duha bathes a weary heart in soft, soothing vowels (-ha, -ja, -la); Surah Al-Qamar resonates with rhythmic echoes of warning; and Surah Al-Qari'ah strikes with percussive beats mimicking the shock of the Final Hour. That acoustic-semantic fusion moves listeners across cultures even before they translate a single word.",
+      "ar": "تأمّل الإعجاز الصوتي في الفواصل القرآنية: ففي سورة «الضحى» تأتي الفواصل ناعمةً ممدودةً حانية (سجى، قلى، فأغنى) لتمسح الحزن عن قلب النبي ﷺ؛ وفي سورة «القارعة» و«الزلزلة» تأتي الكلمات بإيقاع قرعيّ مهيب يهزّ الوجدان ويحاكي هول الساعة؛ وفي سورة «الرحمن» تنساب النغمة العذبة الممدودة متناغمةً مع تتابع آلاء الله ونعمه. موسيقى لغوية معجزة تخدم المعنى وتخاطب الفطرة.",
+      "so": "Suuradda Al-Duxaa waxay leedahay cod naxariis iyo dejin leh, halka Al-Qaaricah ay leedahay cod digniin iyo haybad leh.",
+      "tr": "Duhâ suresindeki yumuşak sesler kalbi teselli ederken Kâria suresindeki çarpıcı ritim kıyamet sarsıntısını hissettirir.",
+      "ku": "Di Duha de dengên nerm dil aram dikin, di Qari'e de rîtma bihêz hejandina qiyametê dide hîskirin.",
+      "ur": "سورۃ الضحیٰ کا نرم صوتی آہنگ دل کو تسلی دیتا ہے اور القارعہ کی گونج قیامت کی ہیبت محسوس کراتی ہے۔",
+      "fa": "آوای نرم سوره ضحی قلب را تسکین می‌دهد و کوبش آوایی سوره قارعه شکوه روز قیامت را مجسم می‌سازد.",
+      "ps": "د ضحی نرم غږ زړه ته تسلي ورکوي او د قارعې تال د قیامت هیبت انځوروي."
+    },
+    "quranRefs": "سورة الضحى (93) • سورة القمر (54) • سورة الرحمن (55)",
+    "sources": "أ.د. فاضل السامرائي • د. عائشة عبد الرحمن (التفسير البياني)",
+    "nextId": "rh_09_intensive_forms"
+  },
+  {
+    "id": "rh_09_intensive_forms",
+    "cat": "linguistic_miracles",
+    "gate": "rhetoric_touches",
+    "icon": "✨",
+    "title": {
+      "nb": "Presise ordmønstre (Siyagh al-Mubalaghah): «Alim» vs. «Alim/Allam» og «Ghafur» vs. «Ghaffar»",
+      "en": "Precision of Arabic Patterns: 'Ghafur' vs. 'Ghaffar' & 'Khaliq' vs. 'Khallaq'",
+      "ar": "دقة صيغ المبالغة والأبنية الصرفية: «غفور ⇄ غفّار» و«خالق ⇄ خلّاق»",
+      "so": "Farqiga «Ghafuur» & «Ghaffaar» iyo «Khaaliq» & «Khallaaq»",
+      "tr": "Mübalağa Sîgalarındaki İncelik: «Gafûr ⇄ Gaffâr» ve «Hâlık ⇄ Hallâk»",
+      "ku": "Hûrgiliya Formên Pêşkeftî: Xefûr û Xefar (71:10)",
+      "ur": "صیغۂ مبالغہ کی باریکیاں: «غفور ⇄ غفّار» اور «خالق ⇄ خلّاق»",
+      "fa": "ظرافت صیغه‌های مبالغه: «غفور ⇄ غفّار» و «خالق ⇄ خلّاق»",
+      "ps": "د صیغو دقیق توپیر: «غفور ⇄ غفّار» او «خالق ⇄ خلّاق»"
+    },
+    "claim": {
+      "nb": "Hvorfor bruker Koranen «Ghafur» noen steder og «Ghaffar» andre steder, eller «Khaliq» mot «Khallaq»?",
+      "en": "Why does the Quran alternate deliberately between 'Ghafur' and 'Ghaffar', or 'Khaliq' and 'Khallaq'?",
+      "ar": "ما الفرق البياني الدقيق بين ﴿غَفُورٌ﴾ و﴿غَفَّارًا﴾ وبين ﴿خَالِقٌ﴾ و﴿الْخَلَّاقُ﴾؟",
+      "so": "Maxaa ku kala duwan labadan qaab?",
+      "tr": "Kur'an neden bir yerde Gafûr, diğer yerde Gaffâr kullanır?",
+      "ku": "Ferqa navbera Xefûr û Xefar çi ye?",
+      "ur": "غفور اور غفّار میں کیا لطیف فرق ہے؟",
+      "fa": "تفاوت دقیق غفور و غفار چیست؟",
+      "ps": "د غفور او غفّار ترمنځ څه توپیر دی؟"
+    },
+    "body": {
+      "nb": "I arabisk orddannelse bærer selve ordmønsteret presis betydning: «Ghafur» (fa'ul) fremhever dybden og kvaliteten i tilgivelsen (selv for de største synder), mens «Ghaffar» (fa'al) fremhever den gjentatte, ustanselige tilgivelsen hver gang du vender tilbake i anger (71:10)! Og «Al-Khallaq» (36:81) fremhever Skaperens uendelige, kontinuerlige skaperkraft i møte med den som tviler på oppstandelsen.",
+      "en": "In Arabic morphology, the vowel pattern itself conveys nuance: 'Ghafur' highlights the depth and vastness of forgiveness—capable of forgiving even massive sins—whereas 'Ghaffar' (71:10) emphasizes repeated, ceaseless forgiveness every time a servant turns back in repentance! Similarly, 'Al-Khallaq' (36:81) magnifies continuous, boundless creation when answering skepticism about resurrection.",
+      "ar": "المبنى الصرفي في القرآن يحمل معنىً مقصوداً بدقة متناهية: فـ«الغفور» (على وزن فعول) يدل على عِظم المغفرة وشمولها للذنوب الكبار ولو بلغت عنان السماء؛ أما «الغفّار» (على وزن فعّال) فيدل على «كثرة وتكرار» المغفرة كلما أذنب العبد وتاب! ولذلك حين خاطب نوح قومه الذين تكرر ذنبهم قروناً قال ﴿اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا﴾ (71:10)؛ وفي مقام إثبات البعث وإعادة الخلق جاء ﴿بَلَىٰ وَهُوَ الْخَلَّاقُ الْعَلِيمُ﴾ (يس: 81) للدلالة على سعة الخلق وتجدّده الدائم!",
+      "so": "Ghafuur waa weynaanta dembi-dhaafka, Ghaffaar-na waa ku-celcelinta dembi-dhaafka mar kasta oo la toobad keeno (71:10).",
+      "tr": "Gafûr bağışlamanın derinliğini ve büyüklüğünü, Gaffâr (71:10) ise kul tövbe ettikçe tekrar tekrar bağışlamayı vurgular.",
+      "ku": "Xefûr mezinahiya bexşandinê, Xefar jî dubarekirina bêdawî ya bexşandinê nîşan dide.",
+      "ur": "غفور بڑے سے بڑے گناہ کی مغفرت پر اور غفّار (71:10) بار بار توبہ قبول کرنے کی کثرت پر دلالت کرتا ہے۔",
+      "fa": "غفور عظمت آمرزش و غفار (۷۱:۱۰) تکرار پیوسته آمرزش هنگام بازگشت بنده را می‌رساند.",
+      "ps": "غفور د بښنې لویوالی او غفّار (۷۱:۱۰) د توبې پر مهال پرله‌پسې بښنه ښيي."
+    },
+    "quranRefs": "سورة نوح (71:10) • سورة يس (36:81)",
+    "sources": "أ.د. فاضل السامرائي (معاني الأبنية في العربية)",
+    "nextId": "rh_10_ijaz_qisas"
+  },
+  {
+    "id": "rh_10_ijaz_qisas",
+    "cat": "linguistic_miracles",
+    "gate": "rhetoric_touches",
+    "icon": "✨",
+    "title": {
+      "nb": "Uovertruffen korthet (Ijaz): «Og i rettferdig gjengjeldelse er det liv for dere» (2:179)",
+      "en": "Breathtaking Brevity (Ijaz): 'In Legal Retribution There Is Life for You' (2:179)",
+      "ar": "الإيجاز المعجز في القرآن: ﴿وَلَكُمْ فِي الْقِصَاصِ حَيَاةٌ﴾ (2:179) وآية انتهاء الطوفان (هود: 44)",
+      "so": "Soo-koobidda Mucjisada ah (Iijaaz): 2:179 & 11:44",
+      "tr": "Eşsiz Îcâz (Az Sözle Çok Mana): Bakara 2:179 ve Hûd 11:44",
+      "ku": "Kurteya Mucîzewî (Îcaz): 2:179 û 11:44",
+      "ur": "اعجازِ ایجاز: ﴿وَلَكُمْ فِي الْقِصَاصِ حَيَاةٌ﴾ (2:179) اور طوفانِ نوح کے اختتام کی آیت (ہود 44)",
+      "fa": "ایجاز اعجازآمیز قرآن: ﴿وَلَكُمْ فِي الْقِصَاصِ حَيَاةٌ﴾ (۲:۱۷۹) و آیه پایان طوفان (هود ۴۴)",
+      "ps": "د قرآن معجز ایجاز: ﴿وَلَكُمْ فِي الْقِصَاصِ حَيَاةٌ﴾ (۲:۱۷۹) او هود ۴۴"
+    },
+    "claim": {
+      "nb": "Hvorfor har arabiske retorikere i 1400 år beundret fire korte ord i 2:179 og ett vers i 11:44?",
+      "en": "Why have linguists for 1,400 years marveled at just four words in 2:179 and one verse in 11:44?",
+      "ar": "لماذا أجمع علماء البلاغة منذ أربعة عشر قرناً على عجز البشر عن مجاراة إيجاز هاتين الآيتين؟",
+      "so": "Maxaa 2:179 loogu tiriyaa mucjisada ugu sarreysa luqadda?",
+      "tr": "«Kısasta sizin için hayat vardır» ayeti neden belâgat zirvesi sayılır?",
+      "ku": "Çima «Di qîsasê de ji bo we jiyan heye» wek lûtkeya belaxetê tê dîtin?",
+      "ur": "اہلِ بلاغت ان آیات کے اختصار پر کیوں حیران ہیں؟",
+      "fa": "چرا ادیبان ۱۴ قرن است شیفته ایجاز این دو آیه هستند؟",
+      "ps": "د بلاغت پوهان ولې د دغو آیتونو پر لنډیز حیران دي؟"
+    },
+    "body": {
+      "nb": "Før Islam var arabernes mest berømte ordspråk «Å drepe stanser drap» (al-qatl anfa lil-qatl). Koranen uttrykte samme rettsprinsipp kortere, dypere og vakrere i bare fire ord: «Wa lakum fil-qisasi hayat» («Og i rettferdig lovmessig gjengjeldelse er det liv for dere», 2:179) – det unngår ordet «drap», betoner «rettferdighet» (Qisas) og setter «liv» i ubestemt form for å fremheve et trygt, verdig samfunnsliv! Og i 11:44 avsluttes hele syndfloden i 17 ord med en kraft som fikk datidens fremste poeter til å tie.",
+      "en": "Pre-Islamic Arabia boasted its sharpest proverb: 'Killing stops killing.' The Quran elevated that principle in fewer words and far richer meaning: 'Wa lakum fil-qisasi hayat' ('And in just retribution there is life for you,' 2:179)—replacing raw 'killing' with 'just equality' (Qisas) and contrasting it vividly with 'life'! Likewise, Surah Hud (11:44) brings the entire cosmic Flood to a majestic halt in just seventeen words.",
+      "ar": "كانت العرب تفخر بأوجز مقولة لها: «القتل أنفى للقتل»؛ فجاء القرآن بأقصر منها وأبلغ في أربع كلمات: ﴿وَلَكُمْ فِي الْقِصَاصِ حَيَاةٌ﴾ (البقرة: 179)، فتجنّب تكرار لفظ «القتل»، وجاء بـ«القصاص» الدال على العدل والمساواة، وقابله بـ«حياة» نكرةً للتعظيم لتدل على حياةٍ آمنة للجميع! وانظر سورة هود (11:44) ﴿وَقِيلَ يَا أَرْضُ ابْلَعِي مَاءَكِ وَيَا سَمَاءُ أَقْلِعِي...﴾ التي حوت أكثر من عشرين لوناً من البلاغة في سبع عشرة كلمة فقط!",
+      "so": "Afar erey oo keliya («Qisaasta waxaa idiinku jira nolol») ayaa ka kooban caddaalad iyo badbaado bulsho oo aan la gaari karin.",
+      "tr": "Yalnızca birkaç kelimeyle hem adalet (kısas) hem toplumsal güvenlik (hayat) eşsiz bir zıtlıkla özetlenmiştir.",
+      "ku": "Bi tenê çar peyvan dadwerî û ewlehiya civakê bi awayekî bêhempa hatiye vegotin.",
+      "ur": "محض چار الفاظ میں عدل (قصاص) اور انسانی تحفظ (حیات) کو یکجا کر کے عرب کی تمام قدیم کہاوتوں کو پیچھے چھوڑ دیا!",
+      "fa": "تنها در چند واژه، عدالت (قصاص) و امنیت حیات جامعه را با زیبایی بی‌مانندی جمع کرده است!",
+      "ps": "یوازې په څو کلمو کې یې عدل (قصاص) او د ټولنې ژوند په بې‌سارې ښکلا رانغاړلی دی!"
+    },
+    "quranRefs": "سورة البقرة (2:179) • سورة هود (11:44)",
+    "sources": "أ.د. فاضل السامرائي (التعبير القرآني)",
+    "nextId": "rh_11_hadhf_ellipsis"
+  },
+  {
+    "id": "rh_11_hadhf_ellipsis",
+    "cat": "linguistic_miracles",
+    "gate": "rhetoric_touches",
+    "icon": "✨",
+    "title": {
+      "nb": "Den talende utelatelsen (Hadhf) og «og»-et ved paradisets porter (39:71–73)",
+      "en": "Eloquent Ellipsis & One Single 'Wa' at the Gates of Paradise (39:71–73)",
+      "ar": "أسرار الحذف والزيادة: سرّ حرف «الواو» الفريد في ﴿وَفُتِحَتْ أَبْوَابُهَا﴾ لأهل الجنة (الزمر: 71–73)",
+      "so": "Sirta Xarafka «Wa» ee Albaabbada Jannada (39:71–73)",
+      "tr": "Cennet Kapılarındaki Tek «Vav» Harfinin Sırrı (Zümer 39:71–73)",
+      "ku": "Sirra Tîpa «W» li Deriyên Bihuştê (39:71–73)",
+      "ur": "جنت کے دروازوں پر ایک «واو» کا اعجاز (الزمر 39:71–73)",
+      "fa": "راز حرف «واو» بر دروازه‌های بهشت (زمر ۳۹:۷۱–۷۳)",
+      "ps": "د جنت پر دروازو د یوه «واو» راز (زمر ۳۹:۷۱–۷۳)"
+    },
+    "claim": {
+      "nb": "Hvorfor står det «futihat» (ble åpnet) for helvetes porter i 39:71, men «wa-futihat» (OG portene var allerede åpnet!) for paradiset i 39:73?",
+      "en": "Why does 39:71 say 'futihat' (opened) for Hell's gates, while 39:73 adds 'WA-futihat' (AND its gates were already open) for Paradise?",
+      "ar": "لماذا قيل عند أبواب النار ﴿فُتِحَتْ أَبْوَابُهَا﴾ بلا واو، وعند أبواب الجنة ﴿وَفُتِحَتْ أَبْوَابُهَا﴾ بزيادة الواو؟",
+      "so": "Maxaa albaabbada Jannada loogu daray xarafka «wa»?",
+      "tr": "Cehennem kapıları için «fütihat», Cennet kapıları için neden «ve fütihat» denmiştir?",
+      "ku": "Çima ji bo Bihuştê «we futîhet» hatiye gotin?",
+      "ur": "دوزخ کے لیے «فُتِحَتْ» اور جنت کے لیے «وَفُتِحَتْ» کیوں فرمایا؟",
+      "fa": "چرا برای دوزخ «فُتِحَت» و برای بهشت «وَفُتِحَت» آمده است؟",
+      "ps": "دوزخ ته «فُتِحَت» او جنت ته ولې «وَفُتِحَت» راغلی؟"
+    },
+    "body": {
+      "nb": "Legg merke til én eneste bokstav – «wa» (og) – i Surah Az-Zumar! Når de urettferdige kommer til helvete (39:71), åpnes portene først når de ankommer (som et fengsel som låses opp for fangene). Men når de troende nærmer seg paradiset (39:73), sier Koranen «wa-futihat abwabuha» – portene stod ALLEREDE vidåpne på forhånd i ærefull velkomst, lenge før de kom frem! Én bokstav maler hele forskjellen mellom fengsel og kongelig mottakelse.",
+      "en": "Look at one single letter—'wa'—in Surah Az-Zumar! When wrongdoers arrive at Hell (39:71), the gates are unlocked only upon arrival, like a prison cell. Yet when the righteous approach Paradise (39:73), the Quran inserts 'wa-futihat abwabuha'—signaling that the gates stood ALREADY flung wide open in royal welcome before they even arrived! One letter transforms the entire scene.",
+      "ar": "تأمّل سورة الزمر (71–73) لتقف مبهوراً أمام دقة الحرف الواحد! عند أهل النار قال ﴿حَتَّىٰ إِذَا جَاؤُوهَا فُتِحَتْ أَبْوَابُهَا﴾ دون واو، لأن أبواب السجن تكون مغلقةً ولا تُفتح إلا لحظة وصول المسجونين! أما عند أهل الجنة فقال ﴿حَتَّىٰ إِذَا جَاؤُوهَا وَفُتِحَتْ أَبْوَابُهَا﴾ بواو الحال، لأن أبواب الجنة تكون مفتوحةً مسبقاً على مصاريعها إكراماً وترحيباً بهم قبل وصولهم، وحُذف الجواب بعد ذلك تعظيماً لنعيمٍ لا تصفه الكلمات!",
+      "so": "Albaabbada Jannadu hore ayay u furnaayeen soo-dhaweyn iyo sharaf awgeed kahor intaanay gaarin!",
+      "tr": "Cehennem kapıları mahkûmlar gelince açılır; Cennet kapıları ise (hâl vavı ile) müminler varmadan çok önce ikram ve karşılama için ardına kadar açılmıştır!",
+      "ku": "Deriyên Bihuştê ji bo pêşwazî û rûmetê berî gihîştina bawermendan jî vekirî ne!",
+      "ur": "جیل کے دروازے قیدی کے پہنچنے پر کھولے جاتے ہیں، جبکہ جنت کے دروازے مہمانوں کے اکرام میں ان کے پہنچنے سے پہلے ہی کھلے ہوتے ہیں!",
+      "fa": "درِ زندان هنگام رسیدن مجرم باز می‌شود، اما درهای بهشت از پیش به نشانه تکریم و خوش‌آمدگویی گشوده است!",
+      "ps": "د جنت دروازې د مېلمنو د درناوي لپاره تر رسېدو مخکې لا پرانیستې وي!"
+    },
+    "quranRefs": "سورة الزمر (39:71–73) • سورة الأنعام (6:27)",
+    "sources": "أ.د. فاضل السامرائي (لمسات بيانية)",
+    "nextId": "rh_12_surah_unity"
+  },
+  {
+    "id": "rh_12_surah_unity",
+    "cat": "linguistic_miracles",
+    "gate": "rhetoric_touches",
+    "icon": "✨",
+    "title": {
+      "nb": "Arkitektonisk enhet i hver surah (Ringkomposisjon og indre symmetri)",
+      "en": "Architectural Symmetry Inside Each Surah (Ring Composition in Al-Baqarah)",
+      "ar": "الوحدة البنائية والتناظر الهندسي في السورة القرآنية (مثال سورة البقرة 286 آية)",
+      "so": "Isku-xirnaanta Dhismaha Suuradaha (Al-Baqara 286 aayadood)",
+      "tr": "Surelerin Mimari Bütünlüğü ve Simetrisi (Bakara Suresi)",
+      "ku": "Yekîtiya Mîmarî ya Sûreyan (Sûreya Beqere 286 ayet)",
+      "ur": "سورتوں کی معمارانہ ہم آہنگی اور توازن (سورۃ البقرہ 286 آیات)",
+      "fa": "انسجام معماری و تقارن شگفت‌انگیز سوره‌ها (سوره بقره ۲۸۶ آیه)",
+      "ps": "د سورتونو معماري یووالی او توازن (سوره بقره ۲۸۶ آیتونه)"
+    },
+    "claim": {
+      "nb": "Hvordan henger begynnelsen, midten og slutten av en lang surah som Al-Baqarah sammen som én symmetrisk bygning?",
+      "en": "How do the opening, center, and closing of a 286-verse Surah revealed over years form one mirror-like structure?",
+      "ar": "كيف تترابط بداية السورة القرآنية ووسطها وخاتمتها في هندسة متناظرة رغم نزولها مفرّقةً عبر سنوات؟",
+      "so": "Sidee bilowga, bartamaha iyo dhammaadka Al-Baqara isugu xiran yihiin?",
+      "tr": "Yıllara yayılarak inen 286 ayetlik Bakara suresi nasıl tek bir simetrik yapı oluşturur?",
+      "ku": "Destpêk, navend û dawiya Beqere çawa li hev tên?",
+      "ur": "برسوں میں نازل ہونے والی سورت کا آغاز، وسط اور اختتام اتنے مربوط کیسے ہیں؟",
+      "fa": "چگونه آغاز، میانه و پایان سوره بقره همچون یک بنای متقارن است؟",
+      "ps": "د بقره سورت پیل، منځ او پای څنګه یو منظم جوړښت لري؟"
+    },
+    "body": {
+      "nb": "Vestlige og islamske forskere i koranstruktur har oppdaget en forbløffende «ringkomposisjon» (symmetrisk arkitektur) i lange suraher som Al-Baqarah (286 vers, åpenbart gradvis over flere år!): åpningen om tro og veiledning speiler direkte avslutningen (2:285–286); midtpunktet i surahen (vers 143 av 286!) faller bokstavelig talt på verset «Og slik gjorde Vi dere til et midtveis/balansert fellesskap (Ummatan Wasatan)»! Slik enhet midt i 23 års muntlig åpenbaring er et tydelig kjennetegn på guddommelig arkitektur.",
+      "en": "Scholars of Quranic coherence have uncovered breathtaking ring-composition symmetry inside long surahs like Al-Baqarah—even though it was revealed orally in pieces over years! Its opening theme of faith and unseen belief mirrors its closing verses (2:285–286), and its literal mathematical midpoint—verse 143 out of 286!—announces: 'And thus We have made you a balanced, middle nation (Ummatan Wasatan)!' Such precision across decades of oral revelation defies human coincidence.",
+      "ar": "كشف الدارسون لنظْم القرآن وبنيته تناظراً هندسياً مدهشاً في السور الطوال كسورة البقرة التي نزلت مفرّقةً على مدى سنوات! فمطلعها في الإيمان بالغيب والكتب السابقة يتعانق مع خاتمتها (2:285–286)، والأعجب أن منتصفها الحسابي الدقيق — الآية 143 من أصل 286 آية بالضبط! — هي قوله تعالى: ﴿وَكَذَٰلِكَ جَعَلْنَاكُمْ أُمَّةً وَسَطًا﴾! تناظرٌ معماري محكم في وحيٍ نزل شفهياً عبر سنوات طويلة يشهد بكمال إحكامه.",
+      "so": "Aayadda 143aad (bartamaha saxda ah ee 286!) waa «Waxaan idinka dhignay ummad dhexdhexaad ah»!",
+      "tr": "Surenin tam matematiksel ortası olan 143. ayette «Sizi dengeli/orta (vasat) bir ümmet kıldık» buyrulması bu eşsiz mimarinin en çarpıcı örneğidir!",
+      "ku": "Ayeta 143yem (tam navenda 286 ayetan!) dibêje: «Me hûn kirin ummeteke navîn/hevseng»!",
+      "ur": "286 آیات والی سورۃ البقرہ کا عین وسط (آیت 143) «اور اسی طرح ہم نے تمہیں امتِ وسط (متوازن امت) بنایا» ہے!",
+      "fa": "دقیقاً در آیه ۱۴۳ (نقطه میانی ۲۸۶ آیه!) می‌فرماید: «و بدین‌سان شما را امتی میانه و متعادل قرار دادیم»!",
+      "ps": "د ۲۸۶ آیتونو دقیق منځ (۱۴۳ آیت) فرمایي: «او موږ تاسو منځلاری (متوازن) امت وګرځولئ»!"
+    },
+    "quranRefs": "سورة البقرة (2) • سورة الكهف (18) • سورة يوسف (12)",
+    "sources": "أ.د. فاضل السامرائي (على طريق التفسير البياني)",
+    "nextId": "sb_01_duha"
+  },
+  {
+    "id": "sb_01_duha",
+    "cat": "linguistic_miracles",
+    "gate": "asbab_nuzul",
+    "icon": "📜",
+    "title": {
+      "nb": "Surah Ad-Duha (93): Trøst da åpenbaringen tok en pause – og hvorfor det står «ma qala» uten «deg»",
+      "en": "Surah Ad-Duha (93): Solace During the Pause in Revelation & Delicate Linguistic Tenderness",
+      "ar": "سبب نزول سورة الضحى (93): مواساة النبي ﷺ وبلاغة حذف الكاف في ﴿وَمَا قَلَىٰ﴾",
+      "so": "Sababta Soo-degidda Suuradda Al-Duxaa (93)",
+      "tr": "Duhâ Suresinin Nüzul Sebebi (93) ve «Ve Mâ Kalâ»daki İnce Zarafet",
+      "ku": "Sedema Daketina Sûreya Duha (93)",
+      "ur": "شانِ نزول سورۃ الضحیٰ (93) اور ﴿وَمَا قَلَىٰ﴾ کی حیرت انگیز لطافت",
+      "fa": "شأن نزول سوره ضحی (۹۳) و ظرافت شگفت‌انگیز حذف «ک» در ﴿وَمَا قَلَىٰ﴾",
+      "ps": "د سوره الضحی (۹۳) د نزول سبب او په ﴿وَمَا قَلَىٰ﴾ کې لطیفه"
+    },
+    "claim": {
+      "nb": "Hvilken hendelse utløste Surah Ad-Duha, og hvilken skjult ømhet ligger i ordvalget?",
+      "en": "What occasion prompted Surah Ad-Duha, and why was the pronoun 'you' lovingly omitted in 'ma qala'?",
+      "ar": "ما القصة التي نزلت فيها سورة الضحى، وما اللطيفة البلاغية المذهلة في قوله تعالى ﴿مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ﴾؟",
+      "so": "Maxay aayadda «ma qalaa» looga reebay magac-u-yaalka «k»?",
+      "tr": "Vahiy bir süre kesilince inen bu suredeki dil inceliği nedir?",
+      "ku": "Kîjan nazikiya zimanî di «we ma qela» de heye?",
+      "ur": "وحی کے عارضی وقفے پر نازل ہونے والی اس سورت میں کافِ خطاب کیوں حذف ہوا؟",
+      "fa": "چرا در «و ما قلی» ضمیر «تو» حذف شده است؟",
+      "ps": "ولې په «وما قلی» کې د مخاطب ضمیر لرې شوی؟"
+    },
+    "body": {
+      "nb": "Da åpenbaringen en periode opphørte, hånet motstandere i Mekka profeten ﷺ og sa: «Herren din har forlatt deg og avskyr deg!» Da kom Surah Ad-Duha som varm trøst: «Din Herre har ikke forlatt deg (wadda'aka), og Han avskyr ikke (ma qala)!» Legg merke til den utrolige finfølelsen: Koranen sa ikke «avskyr DEG» – den utelot pronomenet «deg» av ren ærbødighet for ikke engang språklig å koble ordet «avsky» til profetens navn!",
+      "en": "When revelation paused briefly, mockers in Makkah taunted Prophet Muhammad ﷺ: 'Your Lord has forsaken you and detests you!' Surah Ad-Duha descended like warm sunlight: 'Your Lord has neither forsaken you (wadda'aka) nor detested (ma qala)!' Notice the exquisite tenderness noted by scholars of rhetoric: the verse deliberately omitted 'you' after 'detested' so that the harsh word 'detest' would never even grammatically touch the Prophet ﷺ!",
+      "ar": "انقطع الوحي عن النبي ﷺ أياماً فحزن واشتد شوقه، فشمت به بعض المشركين وقالوا: «ودّع محمداً ربّه وقلاه (أبغضه)»؛ فنزلت سورة الضحى بلسماً إلهياً دافئاً: ﴿مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ﴾! وتأمّل الرقة البلاغية المدهشة: قال ﴿وَدَّعَكَ﴾ بالكاف، ثم حذف الكاف من ﴿وَمَا قَلَىٰ﴾ فلم يقل «وما قلاك» — إجلالاً للنبي ﷺ ولطفاً به حتى لا يقترن لفظ القِلى والبغض بضميره الشريف ولو في سياق النفي!",
+      "so": "Si ixtiraam iyo naxariis leh loogu qalbi-qaboojiyo Nabi Muxammad ﷺ markii waxyigu hakaday.",
+      "tr": "Müşriklerin alayına karşı inen surede «darılıp bırakmadı» (mâ kalâ) ifadesinde nezaket ve tazim gereği «sana» zamiri bilerek hazfedilmiştir.",
+      "ku": "Ji bo rêzgirtina Pêxember ﷺ cînava «te» bi peyva «qela» ve nehatiye girêdan.",
+      "ur": "مشرکین کے طعنوں کے جواب میں دلجوئی فرماتے ہوئے کمالِ محبت سے «قلیٰ» کے ساتھ «ک» (تجھے) نہیں جوڑا تاکہ ناپسندیدگی کا لفظ نسبتاً بھی آپ ﷺ سے نہ جڑے!",
+      "fa": "در دلجویی از پیامبر ﷺ، از سر نهایت مهر و ادب حتی در مقام نفی نیز واژه ناخوشایند «قلی» به ضمیر خطاب او پیوند نخورد!",
+      "ps": "د پیغمبر ﷺ د درناوي او تسلي لپاره ان د نفي په حالت کې هم ناخوښ لفظ د هغه له ضمیر سره ونه تړل شو!"
+    },
+    "quranRefs": "سورة الضحى (93:1–11)",
+    "sources": "صحيح البخاري (4950) • أسباب النزول للواحدي • د. عائشة عبد الرحمن",
+    "nextId": "sb_02_mujadilah"
+  },
+  {
+    "id": "sb_02_mujadilah",
+    "cat": "linguistic_miracles",
+    "gate": "asbab_nuzul",
+    "icon": "📜",
+    "title": {
+      "nb": "Surah Al-Mujadilah (58:1): Kvinnen hvis klage ble hørt over de syv himler",
+      "en": "Surah Al-Mujadilah (58:1): The Woman Whose Whispered Plea Was Heard Above Seven Heavens",
+      "ar": "سبب نزول سورة المجادلة (58:1): سمع الله لخولة بنت ثعلبة من فوق سبع سماوات",
+      "so": "Sababta Soo-degidda Al-Mujaadilah (58:1): Codkii Khawlah",
+      "tr": "Mücâdele Suresinin Nüzul Sebebi (58:1): Yedi Kat Semadan İşitilen Kadın Sesi",
+      "ku": "Sedema Daketina Mucadîle (58:1): Dengê Xewle",
+      "ur": "شانِ نزول سورۃ المجادلہ (58:1): سات آسمانوں کے اوپر سے سنی گئی فریاد",
+      "fa": "شأن نزول سوره مجادله (۵۸:۱): صدای زنی که از فراز هفت آسمان شنیده شد",
+      "ps": "د سوره المجادله (۵۸:۱) د نزول سبب: د خولې (رض) فریاد"
+    },
+    "claim": {
+      "nb": "Hvem var Khawlah bint Tha'labah, og hvorfor innleder Koranen med «Allah har visselig hørt»?",
+      "en": "Who was Khawlah bint Tha'labah, and why does an entire Surah open by honoring her voice?",
+      "ar": "من هي خولة بنت ثعلبة؟ وكيف خلّدت سورة المجادلة صوت المرأة وكرامتها في التشريع الإسلامي؟",
+      "so": "Sidee Quraanku u sharfay codka haweeneyda dulman?",
+      "tr": "Havle bint Sa'lebe olayı bize ne öğretir?",
+      "ku": "Çima sûreyeke tevahî bi dengê jinekê dest pê dike?",
+      "ur": "حضرت خولہ بنت ثعلبہؓ کا واقعہ کیا پیغام دیتا ہے؟",
+      "fa": "ماجرای خوله بنت ثعلبه چه پیامی دارد؟",
+      "ps": "دا پېښه د ښځې د مقام په اړه څه ښيي؟"
+    },
+    "body": {
+      "nb": "Khawlah bint Tha'labah kom dypt fortvilet til profeten ﷺ for å klage over uretten ektemannen hadde begått ved den før-islamske Zihar-eden som etterlot henne og barna i klemme. Aisha (måtte Allah være fornøyd med henne) fortalte senere: «Lovet være Han hvis hørsel favner alt! Jeg satt i samme rom og hørte ikke engang alt hun hvisket – likevel åpenbarte Allah over de syv himler: 'Allah har sannelig hørt (qad sami'a) ordene til kvinnen som samtalte med deg om sin ektemann og klaget til Allah!'» Et monument over kvinnens stemme og verdighet i Islam.",
+      "en": "Khawlah bint Tha'labah came heartbroken to Prophet Muhammad ﷺ seeking justice after her husband invoked a harsh pre-Islamic oath (Zihar) leaving her and her children stranded. Aisha later marveled: 'Praise be to the One whose hearing encompasses all things! I was right there in the corner of the room and missed parts of her whisper—yet Allah revealed from above the seven heavens: Allah has certainly heard (qad sami'a) the statement of the woman who pleads with you concerning her husband!' A timeless tribute to women's dignity and legal voice.",
+      "ar": "جاءت الصحابية خولة بنت ثعلبة تشكو إلى النبي ﷺ ظلمَ الظهار الجاهلي الذي وقع عليها وخشيتها على أولادها، وكانت تتحدث بصوت خافت؛ فتقول السيدة عائشة رضي الله عنها: «الحمد لله الذي وسع سمعُه الأصوات، لقد جاءت المجادِلة تشكو وأنا في ناحية البيت ما أسمع بعض كلامها، فأنزل الله عز وجل من فوق سبع سماوات: ﴿قَدْ سَمِعَ اللَّهُ قَوْلَ الَّتِي تُجَادِلُكَ فِي زَوْجِهَا وَتَشْتَكِي إِلَى اللَّهِ﴾»! فتأمّل «قَدْ سَمِعَ» (توكيد قاطع) و«يَسْمَعُ تَحَاوُرَكُمَا» (استحضار حيّ للحوار) تكريماً لصوت المرأة المظلومة ورفعاً للظلم عنها وعن الأمة كلها!",
+      "so": "Alle wuxuu toddobada samo korkooda ka maqlay cabashadii hoose ee Khawlah bint Thaclabah wuxuuna u soo dejiyay suurad dhan.",
+      "tr": "Hz. Âişe'nin aynı odada zor duyduğu fısıltıyı Allah yedi kat semadan işitip ayet indirerek kadının hukukunu ve onurunu korumuştur.",
+      "ku": "Xwedê ji ser heft asîmanan gaziya Xewle bihîst û mafê wê parast.",
+      "ur": "حضرت عائشہؓ فرماتی ہیں کہ میں کمرے میں ان کی سرگوشی نہ سن سکی مگر اللہ نے سات آسمانوں کے اوپر سے سن کر پوری سورت نازل فرمائی!",
+      "fa": "خداوند نجوای آرام او را از فراز هفت آسمان شنید و با نزول سوره مجادله، حقوق و کرامت زن را تثبیت فرمود.",
+      "ps": "الله د هغې کرار فریاد له اوو آسمانونو پورته واورېد او د هغې د حق ساتنې لپاره یې سورت نازل کړ."
+    },
+    "quranRefs": "سورة المجادلة (58:1)",
+    "sources": "صحيح البخاري (كتاب التوحيد) • مسند أحمد • أسباب النزول",
+    "nextId": "sb_03_abasa"
+  },
+  {
+    "id": "sb_03_abasa",
+    "cat": "linguistic_miracles",
+    "gate": "asbab_nuzul",
+    "icon": "📜",
+    "title": {
+      "nb": "Surah Abasa (80): Et mildt irettesettelsens mesterverk – og et bevis på profetens ﷺ oppriktighet",
+      "en": "Surah Abasa (80): Gentle Divine Correction & Unmistakable Proof of Prophetic Sincerity",
+      "ar": "سبب نزول سورة عبس (80): العتاب اللطيف بأسلوب الغيبة وتكريم الصادقين",
+      "so": "Sababta Soo-degidda Cabasa (80): Caananta Naxariista leh & Caddaynta Daacadnimada",
+      "tr": "Abese Suresinin Nüzul Sebebi (80): Zarif İlahi İkaz ve Nübüvvet Delili",
+      "ku": "Sedema Daketina Ebese (80): Gazinda Nerm û Delîla Rastgoyiya Pêxember",
+      "ur": "شانِ نزول سورۃ عبس (80): نہایت لطیف عتاب اور صداقتِ نبوت کی روشن دلیل",
+      "fa": "شأن نزول سوره عبس (۸۰): عتابی سرشار از ادب و گواه صدق نبوت",
+      "ps": "د سوره عبس (۸۰) د نزول سبب: نرم عتاب او د نبوت د رښتینولۍ دلیل"
+    },
+    "claim": {
+      "nb": "Hvorfor innledes Surah Abasa i tredje person («Han rynket pannen») før den skifter mildt til andre person?",
+      "en": "Why does Surah Abasa begin politely in the third person ('He frowned') before turning to direct address?",
+      "ar": "لماذا بدأت سورة عبس بصيغة الغائب ﴿عَبَسَ وَتَوَلَّىٰ﴾ ثم التفتت إلى الخطاب ﴿وَمَا يُدْرِيكَ﴾؟",
+      "so": "Maxay aayaddu ugu bilaabatay qofka saddexaad?",
+      "tr": "Sure neden «Yüzünü ekşitti» diye üçüncü şahısla başlar?",
+      "ku": "Çima bi kesê sêyem dest pê dike?",
+      "ur": "سورت غائب کے صیغے «عَبَسَ وَتَوَلَّىٰ» سے کیوں شروع ہوئی؟",
+      "fa": "چرا سوره با صیغه غایب «عبس و تولّی» آغاز شد؟",
+      "ps": "سورت ولې د غائب په صیغه پیل شوی؟"
+    },
+    "body": {
+      "nb": "Mens profeten ﷺ ivrig samtalte med Mekkas mektige høvdinger i håp om at de skulle åpne seg for Islam, kom den blinde troende Abdullah ibn Umm Maktum og ba om veiledning. Profeten ﷺ rynket pannen et øyeblikk i konsentrasjon – og straks ble Surah Abasa åpenbart som en kjærlig, mild påminnelse om at menneskets sanne verdi måles i oppriktighet, aldri i makt eller rikdom! Legg merke til skjønnheten: verset startet høflig i tredje person («Han rynket pannen») av respekt for profeten ﷺ – og at profeten selv leste denne irettesettelsen høyt i bønn for alle, er et av de sterkeste bevisene på at Koranen er Guds ord!",
+      "en": "While Prophet Muhammad ﷺ was intently speaking with Makkan chiefs hoping to win them over, the blind believer Abdullah ibn Umm Maktum walked up asking to learn. In distraction, the Prophet ﷺ briefly frowned—and Surah Abasa was revealed immediately, affirming that true worth lies in a sincere heart, never status or wealth! Notice the exquisite courtesy: Allah opened in the third person ('He frowned') rather than harshly confronting him face-to-face—and the fact that the Prophet ﷺ recited this rebuke publicly forever is unmistakable proof of his truthfulness.",
+      "ar": "بينما كان النبي ﷺ مشغولاً بدعوة كبراء قريش رجاء إسلامهم، جاءه الصحابي الأعمى عبد الله بن أم مكتوم يسأل عن الدين، فعبس النبي ﷺ لحظةً لانشغاله، فنزل العتاب الرباني الخالد يُقرّر ميزان الكرامة الحقيقي: أن الصادق الأعمى أغلى عند الله من زعماء قريش المستكبرين! وتأمّل روعة الأدب الإلهي: بدأ العتاب بصيغة الغائب ﴿عَبَسَ وَتَوَلَّىٰ﴾ تلطّفاً بالنبي ﷺ وإجلالاً له، ثم تحوّل للخطاب اللطيف ﴿وَمَا يُدْرِيكَ لَعَلَّهُ يَزَّكَّىٰ﴾؛ وبقاء هذا العتاب يُتلى في المحاريب أعظم شاهد على صدق النبوة وأمانة التبليغ!",
+      "so": "Ixtiraamka Nabiga ﷺ awgiis, wuxuuna u caddeeyay in qofka daacadda ahi ka qiimo badan yahay madaxda qabka leh.",
+      "tr": "Peygamberimize nezaket gereği üçüncü şahısla başlayan bu ikaz, gerçek değerin makamda değil samimi kalpte olduğunu ilan eder ve Peygamberimizin vahyi eksiksiz tebliğ ettiğinin en güçlü kanıtıdır.",
+      "ku": "Ji bo rêzgirtina Pêxember ﷺ û nîşandana ku nirxa rastîn di dilpakiya mirov de ye.",
+      "ur": "نبی کریم ﷺ کی عزت و تکریم کی خاطر غائب سے آغاز ہوا اور یہ ثابت ہوا کہ اللہ کے نزدیک اصل عزت منصب نہیں بلکہ اخلاص ہے!",
+      "fa": "از سر تکریم پیامبر ﷺ با غایب آغاز شد و نشان داد که ملاک ارزش نزد خدا صدق دل است نه ثروت و جایگاه.",
+      "ps": "د پیغمبر ﷺ د درناوي لپاره؛ او دا ثابتوي چې د الله په نزد اصلي عزت اخلاص دی نه شتمني!"
+    },
+    "quranRefs": "سورة عبس (80:1–10)",
+    "sources": "سنن الترمذي (3331) • أسباب النزول • د. فاضل السامرائي",
+    "nextId": "sb_04_tawbah_three"
+  },
+  {
+    "id": "sb_04_tawbah_three",
+    "cat": "linguistic_miracles",
+    "gate": "asbab_nuzul",
+    "icon": "📜",
+    "title": {
+      "nb": "Tilgivelsen av de tre som ble tilbake (9:118): Sannferdighetens redning og språklig dybde",
+      "en": "Repentance of the Three Companions (9:118): How Truthfulness Rescues the Heart",
+      "ar": "آية توبة الثلاثة الذين خُلّفوا (التوبة: 118): تصوير ضيق الأرض والنفس ونجاة الصادقين",
+      "so": "Toobadda Saddexdii Saxaabi (9:118): Runta Badbaadisa Qalbiga",
+      "tr": "Tebük'ten Geri Kalan Üç Sahabînin Tövbesi (Tevbe 9:118)",
+      "ku": "Tobeya Sê Sahabiyan (9:118): Rastiya ku Mirov Rizgar Dike",
+      "ur": "تین صحابہؓ کی توبہ (التوبہ 9:118): سچائی کی نجات اور نفسیاتی تصویر کشی",
+      "fa": "توبه سه صحابی در تبوک (توبه ۹:۱۱۸): نجات‌بخشی صداقت و اوج تصویرسازی روانی",
+      "ps": "د درېیو صحابه کرامو توبه (توبه ۹:۱۱۸): د رښتینولۍ ژغورنه"
+    },
+    "claim": {
+      "nb": "Hvordan skildrer 9:118 indre anger når selv den vide jorden føles trang?",
+      "en": "How does 9:118 portray the psychology of remorse when the vast earth feels suffocatingly tight?",
+      "ar": "كيف صوّرت سورة التوبة الحالة النفسية لندم كعب بن مالك وصاحبيه بعد صدقهم مع النبي ﷺ؟",
+      "so": "Sidee Quraanku u sawiray murugada toobadda dhabta ah?",
+      "tr": "Geniş yeryüzünün daralması neyi anlatır?",
+      "ku": "Ev ayet çawa rewşa derûnî ya poşmaniyê nîşan dide?",
+      "ur": "آیت میں وسیع زمین کے تنگ ہونے کی تصویر کشی کیا دکھاتی ہے؟",
+      "fa": "تنگ شدن زمین فراخ بر انسان چه معنایی دارد؟",
+      "ps": "په آیت کې د پراخې ځمکې تنګېدل څه ښيي؟"
+    },
+    "body": {
+      "nb": "Da Ka'b ibn Malik og to følgesvenner ble tilbake fra Tabuk uten gyldig grunn, nektet Ka'b å lyve slik hyklerne gjorde og fortalte den nakne sannheten. Etter femti dagers smertefull prøvelse kom åpenbaringen i 9:118: «Inntil jorden, så vid den enn er, ble trang for dem, og deres egne sjeler ble trange for dem, og de forstod at det ikke finnes noen tilflukt fra Allah uten hos Ham selv!» Et psykologisk mesterverk som lærer at sannferdighet alltid redder til slutt.",
+      "en": "When Ka'b ibn Malik and two companions stayed behind from Tabuk without excuse, Ka'b refused to invent fake apologies like the hypocrites and spoke the raw truth. After fifty agonizing days of soul-searching, Allah revealed 9:118: 'Until the earth, despite its vastness, grew tight around them, and their own souls grew tight within them, and they became certain there is no refuge from Allah except in Him!' An unmatched portrait of inner repentance and the saving power of honesty.",
+      "ar": "تخلّف كعب بن مالك وصاحباه عن غزوة تبوك بغير عذر، فأبى كعب أن يختلق أعذاراً كاذبة كالمنافقين وصدَق النبي ﷺ القول، فمضت خمسون ليلةً من الابتلاء والندم الصادق حتى نزل الفرج في أبلغ تصوير نفسي عرفه الأدب: ﴿حَتَّىٰ إِذَا ضَاقَتْ عَلَيْهِمُ الْأَرْضُ بِمَا رَحُبَتْ وَضَاقَتْ عَلَيْهِمْ أَنفُسُهُمْ وَظَنُّوا أَن لَّا مَلْجَأَ مِنَ اللَّهِ إِلَّا إِلَيْهِ ثُمَّ تَابَ عَلَيْهِمْ لِيَتُوبُوا﴾! وتأمّل ﴿تَابَ عَلَيْهِمْ لِيَتُوبُوا﴾: فالتوفيق للتوبة نفسه رحمة سابقة من الله!",
+      "so": "Ka'b bin Maalik run ayuu sheegay 50 maalmood ka dibna Alle ayaa u soo dejiyay aayadda 9:118 ee naxariista.",
+      "tr": "Kâ'b bin Mâlik yalan mazeret uydurmayıp doğruyu söyledi; 50 günlük iç muhasebenin ardından doğruluk onu kurtardı ve eşsiz bir psikolojik tasvirle tövbesi kabul edildi.",
+      "ku": "Ke'b bin Malîk rastî got û piştî 50 rojan Xwedê tobeya wî bi ayeta 9:118 qebûl kir.",
+      "ur": "حضرت کعب بن مالکؓ نے جھوٹا بہانہ بنانے کے بجائے سچ بولا اور پچاس دن کے بعد سچائی کی برکت سے قرآن میں ہمیشہ کے لیے توبہ کی بشارت نازل ہوئی!",
+      "fa": "کعب بن مالک به جای بهانه دروغین، حقیقت را گفت و پس از پنجاه روز، آیه ۱۱۸ توبه با لطیف‌ترین بیان روانی مژده پذیرش توبه را آورد.",
+      "ps": "کعب بن مالک دروغ ونه ویل او تر پنځوس ورځو وروسته د رښتینولۍ په برکت د هغوی توبه قبوله شوه."
+    },
+    "quranRefs": "سورة التوبة (9:118)",
+    "sources": "صحيح البخاري (4418) • أسباب النزول",
+    "nextId": "sb_05_la_ikrah"
+  },
+  {
+    "id": "sb_05_la_ikrah",
+    "cat": "linguistic_miracles",
+    "gate": "asbab_nuzul",
+    "icon": "📜",
+    "title": {
+      "nb": "Åpenbaringsårsaken til «Ingen tvang i religionen» (2:256)",
+      "en": "The Occasion Behind 'There Shall Be No Compulsion in Religion' (2:256)",
+      "ar": "سبب نزول آية ﴿لَا إِكْرَاهَ فِي الدِّينِ﴾ (البقرة: 256): ميثاق حرية الضمير حتى مع الأبناء",
+      "so": "Sababta Soo-degidda «Qasab Kuma Jiro Diinta» (2:256)",
+      "tr": "«Dinde Zorlama Yoktur» Ayetinin Nüzul Sebebi (Bakara 2:256)",
+      "ku": "Sedema Daketina «Di Dîn de Zor Nîne» (2:256)",
+      "ur": "شانِ نزول ﴿لَا إِكْرَاهَ فِي الدِّينِ﴾ (البقرہ 2:256)",
+      "fa": "شأن نزول آیه ﴿لَا إِكْرَاهَ فِي الدِّينِ﴾ (بقره ۲:۲۵۶)",
+      "ps": "د ﴿لَا إِكْرَاهَ فِي الدِّينِ﴾ (بقره ۲:۲۵۶) د نزول سبب"
+    },
+    "claim": {
+      "nb": "Hvilken konkret familiehendelse i Medina lå bak dette berømte frihetsprinsippet?",
+      "en": "What real family situation in Madinah revealed Islam's landmark charter of freedom of conscience?",
+      "ar": "ما القصة الواقعية في المدينة التي نزلت فيها هذه القاعدة القرآنية العظيمة؟",
+      "so": "Maxaa dhacay markii aayaddan soo degtay?",
+      "tr": "Bu evrensel inanç özgürlüğü ilkesi hangi olay üzerine indi?",
+      "ku": "Ev ayet di kîjan bûyerê de daket?",
+      "ur": "یہ عظیم آفاقی اصول کس واقعے پر نازل ہوا؟",
+      "fa": "این اصل بنیادین آزادی عقیده در چه واقعه‌ای نازل شد؟",
+      "ps": "دا آیت په کومه پېښه کې نازل شو؟"
+    },
+    "body": {
+      "nb": "Før Islam hadde enkelte foreldre blant Ansar i Medina gitt sine barn til oppvekst hos jødiske nabostammer. Da Islam kom, ønsket noen fedre å tvinge sine voksne barn til å skifte tro. Øyeblikkelig åpenbarte Allah det tidløse prinsippet: «Det skal ikke være noen tvang i religionen; den rette vei er blitt klart skilt fra villfarelsen!» (2:256). Selv overfor egne barn forbød Islam enhver trostvang – fordi sann tro kun vokser i frihet og overbevisning.",
+      "en": "Before Islam, some Ansar parents in Madinah had placed children to be raised among neighboring Jewish tribes. When Islam arrived, certain fathers wanted to force their grown children to convert. Immediately, Allah revealed 2:256: 'There shall be no compulsion in religion; the right course has become distinct from error!' Even a parent was forbidden from coercing their own child's conscience—proving genuine faith lives only through free conviction.",
+      "ar": "قبل الإسلام كانت بعض أسر الأنصار بالمدينة تُنشّئ بعض أبنائها بين قبائل بني النضير؛ فلما جاء الإسلام أراد بعض الآباء إجبار أبنائهم على الدخول في الإسلام كرهاً، فأنزل الله القاعدة التشريعية الخالدة: ﴿لَا إِكْرَاهَ فِي الدِّينِ ۖ قَد تَّبَيَّنَ الرُّشْدُ مِنَ الْغَيِّ﴾ (البقرة: 256)! فمنع الإسلام الإكراه في العقيدة حتى من الأب تجاه ابنه، لأن الإيمان نورٌ يُستضاء به اختياراً واقتناعاً لا قسراً.",
+      "so": "Waalidiin reer Madiina ah ayaa rabay inay carruurtooda ku qasbaan Islaamka, markaasaa Alle u diiday qasabka caqiidada.",
+      "tr": "Medine'de bazı babalar yetişkin çocuklarını İslam'a girmeye zorlamak isteyince Allah, ebeveynin çocuğuna karşı bile inanç zorlamasını kesinlikle yasakladı.",
+      "ku": "Dema hin bavan li Medîneyê xwestin zarokên xwe bi zorê bikin Misilman, Xwedê her cure zordarî di baweriyê de qedexe kir.",
+      "ur": "مدینہ کے بعض انصاری والدین نے اپنے جوان بیٹوں کو اسلام لانے پر مجبور کرنا چاہا تو اللہ نے باپ کو بھی بیٹے پر عقیدے کے جبر سے منع فرما دیا!",
+      "fa": "هنگامی که برخی پدران انصار خواستند فرزندانشان را به پذیرش اسلام وادار کنند، خداوند حتی اجبار پدر نسبت به فرزند را ممنوع فرمود!",
+      "ps": "کله چې د مدینې ځینو پلرونو غوښتل خپل زامن اسلام ته اړ کړي، الله په دین کې هر ډول جبر منع کړ!"
+    },
+    "quranRefs": "سورة البقرة (2:256)",
+    "sources": "سنن أبي داود (2682) • تفسير الطبري وابن كثير",
+    "nextId": "sb_06_qareeb_dua"
+  },
+  {
+    "id": "sb_06_qareeb_dua",
+    "cat": "linguistic_miracles",
+    "gate": "asbab_nuzul",
+    "icon": "📜",
+    "title": {
+      "nb": "Nærhetsverset (2:186): Hvorfor utelates ordet «Si!» (Qul) akkurat ved bønn?",
+      "en": "The Verse of Closeness (2:186): Why the Word 'Say!' (Qul) Disappears in Prayer",
+      "ar": "سبب نزول آية القرب ﴿وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ﴾ (البقرة: 186) وسرّ حذف «قُل»",
+      "so": "Sababta Soo-degidda Aayadda Dhowaanshaha (2:186)",
+      "tr": "Yakınlık Ayetinin Nüzul Sebebi (Bakara 2:186) ve «De ki» Kelimesinin Düşürülmesi",
+      "ku": "Sedema Daketina Ayeta Nêzîkbûnê (2:186)",
+      "ur": "آیتِ قرب کا شانِ نزول (البقرہ 2:186) اور لفظ «قُل» کے حذف کا راز",
+      "fa": "شأن نزول آیه قرب (بقره ۲:۱۸۶) و راز حذف واژه «قُل»",
+      "ps": "د قرب آیت د نزول سبب (بقره ۲:۱۸۶) او د «قُل» د لرې کولو راز"
+    },
+    "claim": {
+      "nb": "En ørkenboer spurte om Gud er nær eller fjern – og svaret utelot ethvert mellomledd!",
+      "en": "A bedouin asked whether God is near or far—and Allah's reply removed even a single word of intermediation!",
+      "ar": "لماذا سقطت كلمة «قل» من هذه الآية دون سائر آيات السؤال في القرآن كله؟",
+      "so": "Maxaa looga tagay ereyga «Qul» (Dheh)?",
+      "tr": "Kur'an'daki diğer tüm sorularda «De ki» varken burada neden yoktur?",
+      "ku": "Çima peyva «Bibêje» di vê ayetê de hatiye rakirin?",
+      "ur": "دعا کے سوال میں «قل» (کہہ دیجیے) کیوں حذف کر دیا گیا؟",
+      "fa": "چرا برخلاف سایر پرسش‌های قرآن، اینجا کلمه «بگو» نیامده است؟",
+      "ps": "ولې په دې آیت کې د «ووایه» کلمه نشته؟"
+    },
+    "body": {
+      "nb": "En beduin kom til profeten ﷺ og spurte: «Er vår Herre nær, så vi kan hviske til Ham, eller fjern, så vi må rope til Ham?» Over hele Koranen, hver gang folk stiller et spørsmål («De spør deg om…»), svarer Allah med «Si (Qul): …». Bare ÉN eneste gang i hele Koranen faller «Si!» bort – akkurat her i 2:186: «Og når Mine tjenere spør deg om Meg, så er Jeg sannelig nær (fa-inni qarib)!» Fordi mellom deg og Skaperen i bønn trengs det ikke engang ett ord som mellomledd!",
+      "en": "A bedouin asked Prophet Muhammad ﷺ: 'Is our Lord near so we may whisper to Him, or far so we must call out loudly?' Everywhere else in the Quran, when people ask a question ('They ask you about…'), Allah instructs 'Say (Qul): …'. Here alone in 2:186, 'Say!' vanishes completely: 'When My servants ask you concerning Me—indeed I am near (fa-inni qarib)!' Because in Du'a, not even a single intermediary word stands between your heart and God!",
+      "ar": "جاء أعرابيٌ إلى النبي ﷺ يسأل: «أقريبٌ ربّنا فنُناجيه أم بعيدٌ فنُناديه؟»؛ فأنزل الله ﴿وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ﴾! وتأمّل الإعجاز البياني المبهر: في كل القرآن حين يرد «يسألونك عن...» يأتي الجواب «قُل...» (كالأهلة والخمر واليتامى والروح)، إلا في آية الدعاء والقرب؛ فقد حُذفت «قل» وتولّى الله الجواب بنفسه مباشرةً ﴿فَإِنِّي قَرِيبٌ﴾ إشعاراً بأنه لا واسطةَ بينك وبين ربك حين تدعوه وتُناجيه!",
+      "so": "Si loo muujiyo inaan wax dhex-dhexaad ah u dhexayn adiga iyo Alle marka aad ducaysanayso: «Anigu waan dhowahay»!",
+      "tr": "Kul dua ederken Rabbi ile arasında hiçbir aracı olmadığını hissettirmek için Allah doğrudan «Ben çok yakınım» buyurmuştur!",
+      "ku": "Ji ber ku di duayê de di navbera te û Xwedê de tu navbeynkar nîne: «Ez pir nêzîk im»!",
+      "ur": "ایک اعرابی کے سوال پر اللہ نے براہِ راست «فَإِنِّی قَرِیبٌ» فرمایا تاکہ واضح ہو کہ دعا میں بندے اور رب کے درمیان کوئی واسطہ نہیں!",
+      "fa": "برای نشان دادن اینکه هنگام دعا هیچ واسطه‌ای میان دل انسان و خداوند نیست: «همانا من نزدیکم»!",
+      "ps": "دا ښيي چې په دعا کې ستا او د الله ترمنځ هېڅ واسطه نشته: «بېشکه زه نږدې یم»!"
+    },
+    "quranRefs": "سورة البقرة (2:186)",
+    "sources": "تفسير الطبري وابن كثير • أ.د. فاضل السامرائي",
+    "nextId": "sb_07_kawthar"
+  },
+  {
+    "id": "sb_07_kawthar",
+    "cat": "linguistic_miracles",
+    "gate": "asbab_nuzul",
+    "icon": "📜",
+    "title": {
+      "nb": "Surah Al-Kawthar (108): Historiens tydeligste oppfyllelse av et språklig løfte",
+      "en": "Surah Al-Kawthar (108): History's Most Striking Fulfillment of Three Short Verses",
+      "ar": "سبب نزول سورة الكوثر (108): الرد الرباني البليغ وصدق النبوءة التاريخية",
+      "so": "Sababta Soo-degidda Al-Kawthar (108)",
+      "tr": "Kevser Suresinin Nüzul Sebebi (108): Tarihin Doğruladığı Üç Ayetlik Mucize",
+      "ku": "Sedema Daketina Kewser (108)",
+      "ur": "شانِ نزول سورۃ الکوثر (108): تاریخ کا روشن ترین اعجاز",
+      "fa": "شأن نزول سوره کوثر (۱۰۸): اعجاز آشکار تاریخ در سه آیه",
+      "ps": "د سوره الکوثر (۱۰۸) د نزول سبب: د تاریخ روښانه شهادت"
+    },
+    "claim": {
+      "nb": "Hvem hånet profeten ﷺ som «avskåret uten etterkommere» (Abtar) – og hva skjedde i historien?",
+      "en": "Who taunted the Prophet ﷺ as 'cut off without legacy' (Abtar)—and whose name actually vanished?",
+      "ar": "كيف ردّت أقصر سورة في القرآن على الشامتين في موت أبناء النبي ﷺ، وكيف صدّقها التاريخ؟",
+      "so": "Yaa ku jeesjeesay Nabiga ﷺ, taariikhduse maxay caddeysay?",
+      "tr": "Peygamberimize «soyu kesik» (ebter) diyenlere tarih nasıl cevap verdi?",
+      "ku": "Dîrokê çawa ev sê ayet piştrast kirin?",
+      "ur": "نبی کریم ﷺ کو «ابتر» کا طعنہ دینے والوں کا کیا انجام ہوا؟",
+      "fa": "سرانجام کسانی که به پیامبر ﷺ طعنه «ابتر» زدند چه شد؟",
+      "ps": "هغو کسانو ته تاریخ څه ځواب ورکړ چې پیغمبر ﷺ ته یې «ابتر» ویل؟"
+    },
+    "body": {
+      "nb": "Da profetens ﷺ små sønner døde, hånet hans motstander al-As ibn Wa'il ham og sa: «La ham være, han er avskåret (Abtar); når han dør vil minnet om ham forsvinne!» Øyeblikkelig kom Surah Al-Kawthar – Koranens korteste surah – med et dristig løfte: «Vi har gitt deg Al-Kawthar (overflod av alt godt)... sannelig, den som hater deg – DET ER HAN som er avskåret!» I dag nevnes Muhammed ﷺ med fred og kjærlighet i bønneropet hvert sekund over hele kloden, mens hånens mann er glemt i historien!",
+      "en": "When the Prophet's ﷺ infant sons passed away, his adversary al-As ibn Wa'il mocked him: 'Leave him alone—he is cut off (Abtar); once he dies, his memory will die with him!' Immediately the shortest chapter of the Quran descended: 'Indeed, We have granted you Al-Kawthar (abundant goodness)... Indeed, your enemy is the one cut off!' Fourteen centuries later, Muhammad's ﷺ name echoes with love in every time zone every second, while his mocker is remembered only as a footnote of defeat.",
+      "ar": "لما توفي أبناء النبي ﷺ الصغار، شمت العاص بن وائل وقال: «دعوه فإنه رجلٌ أبتر لا عقب له، إذا مات انقطع ذكره»؛ فنزلت أقصر سورة في القرآن بثلاث آيات معجزة: ﴿إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ﴾! وتأمّل دقة «هُوَ الْأَبْتَرُ» بضمير الفصل للحصر؛ وها هو التاريخ يشهد بعد أربعة عشر قرناً أن اسم محمد ﷺ يُرفع في المآذن في كل ثانية حول الأرض، بينما انقطع ذكر الشامتين وتلاشى!",
+      "so": "Cadowgii yiri magaciisu wuu go'ayaa ayaa la hilmaamay, magaca Muxammad ﷺ-na ilbiriqsi kasta adduunka waa laga xusaa!",
+      "tr": "Ona dil uzatanlar tarihten silinirken Hz. Muhammed'in ﷺ adı her saniye yeryüzünün dört bir yanında sevgiyle anılmaktadır.",
+      "ku": "Dijminê ku digot navê wî dê winda bibe hat jibîrkirin, lê navê Muhemmed ﷺ her çirkeyekê li seranserê cîhanê tê bilindkirin!",
+      "ur": "طعنہ دینے والے تاریخ کے اوراق سے مٹ گئے اور آج ہر لمحہ پوری دنیا کے میناروں سے محمد ﷺ کا نام گونج رہا ہے!",
+      "fa": "طعنه‌زنندگان از یادها رفتند و نام محمد ﷺ هر ثانیه در سراسر زمین با عشق و درود یاد می‌شود!",
+      "ps": "طعنه ورکوونکي هېر شول او د حضرت محمد ﷺ نوم هره ثانیه په ټوله نړۍ کې په درناوي یادېږي!"
+    },
+    "quranRefs": "سورة الكوثر (108:1–3)",
+    "sources": "تفسير الطبري • د. فاضل السامرائي (لمسات بيانية)",
+    "nextId": "sb_08_luqman_parents"
+  },
+  {
+    "id": "sb_08_luqman_parents",
+    "cat": "linguistic_miracles",
+    "gate": "asbab_nuzul",
+    "icon": "📜",
+    "title": {
+      "nb": "Godhet mot ikke-muslimske foreldre (31:15): Sa'd ibn Abi Waqqas og hans mor",
+      "en": "Kindness Toward Non-Muslim Parents (31:15): The Story of Sa'd ibn Abi Waqqas",
+      "ar": "سبب نزول آية برّ الوالدين غير المسلمين (لقمان: 15): قصة سعد بن أبي وقاص مع أمه",
+      "so": "Sababta Soo-degidda Luqmaan (31:15): U-samafalka Waalidka Aan Muslimka Ahayn",
+      "tr": "Müslüman Olmayan Anne-Babaya İyilik Ayetinin Nüzul Sebebi (Lokman 31:15)",
+      "ku": "Sedema Daketina Luqman (31:15): Qenciya bi Dê û Bavên Ne-Misilman re",
+      "ur": "شانِ نزول لقمان (31:15): غیر مسلم والدین کے ساتھ حسنِ سلوک",
+      "fa": "شأن نزول آیه ۱۵ سوره لقمان: نیکی به والدین غیرمسلمان",
+      "ps": "د لقمان (۳۱:۱۵) د نزول سبب: له غیرمسلم مور و پلار سره ښه چلند"
+    },
+    "claim": {
+      "nb": "Hva gjorde Sa'd da hans mor sultestreiket for å få ham til å forlate Islam?",
+      "en": "How did the Quran respond when Sa'd's mother went on hunger strike demanding he leave Islam?",
+      "ar": "كيف وازن القرآن في قصة سعد بن أبي وقاص بين الثبات على التوحيد وبين الإحسان الكامل للوالدين؟",
+      "so": "Maxaa Quraanku faray Sacad markii hooyadiis cuntada ka soontay?",
+      "tr": "Sa'd bin Ebî Vakkas'ın annesi açlık grevine girince hangi ilke indi?",
+      "ku": "Quranê çi rêgez ji bo Se'd û dayika wî danî?",
+      "ur": "حضرت سعد بن ابی وقاصؓ کی والدہ کی بھوک ہڑتال پر کیا حکم نازل ہوا؟",
+      "fa": "در ماجرای سعد بن ابی وقاص و مادرش چه تعادل زیبایی نازل شد؟",
+      "ps": "د سعد بن ابي وقاص (رض) په کیسه کې قرآن کوم اصل بیان کړ؟"
+    },
+    "body": {
+      "nb": "Da den unge følgesvennen Sa'd ibn Abi Waqqas (kjent for sin dype kjærlighet til moren) omfavnet Islam, sverget moren at hun ikke ville spise eller drikke før han forlot troen. Da kom Surah Luqman (31:15) med en balanse av skjønnhet og fasthet: «Hvis de strever for å få deg til å sette noe ved Min side... så adlyd dem ikke – men vær likevel en god og vennlig ledsager for dem i denne verden (wa-sahibhuma fid-dunya ma'rufa)!» Sann tro splitter aldri kjærligheten til foreldre, selv ved ulik tro.",
+      "en": "When young Sa'd ibn Abi Waqqas—famous for his deep devotion to his mother—embraced Islam, she vowed neither to eat nor drink until he abandoned his faith. Surah Luqman (31:15) descended with extraordinary balance: 'If they strive to make you associate partners with Me, do not obey them—yet accompany them in this world with kindness and honor (ma'rufa)!' True faith never cancels filial love, even across differences of belief.",
+      "ar": "كان سعد بن أبي وقاص رضي الله عنه من أبرّ الناس بأمه؛ فلما أسلم حلفت أمه ألا تأكل ولا تشرب حتى يرجع عن دينه! فأنزل الله هذا الميزان الأخلاقي الراقي في سورة لقمان (31:15): ﴿وَإِن جَاهَدَاكَ عَلَىٰ أَن تُشْرِكَ بِي مَا لَيْسَ لَكَ بِهِ عِلْمٌ فَلَا تُطِعْهُمَا وَصَاحِبْهُمَا فِي الدُّنْيَا مَعْرُوفًا﴾! فلم يُسقط الإسلام حق الأمومة والصحبة بالمعروف حتى في لحظة الشدة واختلاف العقيدة.",
+      "so": "Inaanu ku adeecin shirkiga, balse adduunka si wanaagsan oo naxariis leh ula dhaqmo!",
+      "tr": "Şirk konusunda itaat edilmemesi, ancak dünya hayatında onlara en güzel şekilde («ma'ruf» ile) iyi davranılması emredildi.",
+      "ku": "Di şîrkê de guhdarî neke, lê di jiyana dinyayê de bi başî û rêz bi wan re bijî!",
+      "ur": "شرک میں ان کی اطاعت نہ کرو مگر دنیا میں ان کے ساتھ نہایت عمدہ اور شائستہ سلوک («معروفاً») جاری رکھو!",
+      "fa": "در شرک از آنان اطاعت نکن، اما در دنیا با نیکی و احترام کامل با آنان همراهی کن!",
+      "ps": "په شرک کې یې مه منئ، خو په دنیا کې ورسره په غوره او مهربانه توګه چلند وکړئ!"
+    },
+    "quranRefs": "سورة لقمان (31:15)",
+    "sources": "صحيح مسلم (1748) • أسباب النزول",
+    "nextId": "sb_09_asa_an_takrahu"
+  },
+  {
+    "id": "sb_09_asa_an_takrahu",
+    "cat": "linguistic_miracles",
+    "gate": "asbab_nuzul",
+    "icon": "📜",
+    "title": {
+      "nb": "Trøsten i 2:216: «Kanskje dere misliker noe som er godt for dere»",
+      "en": "The Comfort of 2:216: 'Perhaps You Dislike Something That Is Good for You'",
+      "ar": "آية الطمأنينة والرضا ﴿وَعَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ﴾ (البقرة: 216)",
+      "so": "Xasilloonida Aayadda 2:216: «Waxaa Dhici Karta Inaad Necbaataan Wax Idiin Khayr Badan»",
+      "tr": "Huzur ve Teslimiyet Ayeti: Bakara 2:216",
+      "ku": "Ayeta Aramiyê (Beqere 2:216)",
+      "ur": "سکون و رضا کی آیت (البقرہ 2:216): «ہو سکتا ہے تم کسی چیز کو ناپسند کرو اور وہ تمہارے لیے بہتر ہو»",
+      "fa": "آیه آرامش و رضا (بقره ۲:۲۱۶): «چه بسا چیزی را ناخوش دارید و آن برای شما خیر است»",
+      "ps": "د اطمینان آیت (بقره ۲:۲۱۶): «کیدای شي تاسو یو شی بد وګڼئ خو هغه ستاسو لپاره خیر وي»"
+    },
+    "claim": {
+      "nb": "Hvilken universell livsvisdom rommer kontrasten mellom «dere vet ikke» og «Allah vet»?",
+      "en": "How does the closing contrast 'Allah knows, while you do not know' transform how we view closed doors?",
+      "ar": "كيف تحوّل هذه الآية نظرة الإنسان إلى الأبواب المغلقة والمواقف الصعبة إلى سكينة ويقين؟",
+      "so": "Maxay aayaddani u baraysaa qalbiga?",
+      "tr": "«Allah bilir, siz bilmezsiniz» vurgusu kalbe nasıl dinginlik verir?",
+      "ku": "Ev ayet çawa dilê mirov aram dike?",
+      "ur": "یہ آیت مشکل حالات میں کیا اطمینان دیتی ہے؟",
+      "fa": "این آیه چگونه نگاه ما را به سختی‌ها تغییر می‌دهد؟",
+      "ps": "دا آیت زړه ته څنګه سکون ورکوي؟"
+    },
+    "body": {
+      "nb": "Midt i tunge prøvelser da menneskets natur naturlig kvier seg for krevende ansvar, åpenbarte Allah en av de mest befriende psykologiske reglene i livet (2:216): «Kanskje dere misliker noe som er godt for dere, og kanskje dere elsker noe som er skadelig for dere – og Allah vet, mens dere ikke vet!» Det enkle skiftet minner hjertet ditt om at det vi i dag kaller en lukket dør ofte er selve beskyttelsen som leder til morgendagens største velsignelse.",
+      "en": "Revealed when human nature naturally recoiled from difficult duties, Surah Al-Baqarah (2:216) gifts humanity a timeless anchor of peace: 'Perhaps you dislike a thing and it is good for you; and perhaps you love a thing and it is bad for you. And Allah knows, while you do not know.' Every closed door and unexpected detour rests inside the wisdom of One who sees the full horizon beyond our narrow view.",
+      "ar": "نزلت هذه الآية حين ثَقُلت التكاليف على النفوس البشرية، فجاءت لتبني أعظم قاعدة نفسية للسكينة والرضا في الحياة كلها: ﴿وَعَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ ۖ وَعَسَىٰ أَن تُحِبُّوا شَيْئًا وَهُوَ شَرٌّ لَّكُمْ ۗ وَاللَّهُ يَعْلَمُ وَأَنتُمْ لَا تَعْلَمُونَ﴾! فالإنسان يرى اللحظة الحاضرة فقط، والله يرى العاقبة كلها؛ فكم من باب أُغلق أمامك كان هو النجاة نفسها!",
+      "so": "Aadanuhu wuxuu arkaa daqiiqaddan keliya, Allena wuxuu ogyahay mustaqbalka oo dhan!",
+      "tr": "İnsan sadece anı görür, Allah ise tüm sonu bilir; bazen hoşlanmadığımız kapalı bir kapı en büyük hayrın başlangıcıdır.",
+      "ku": "Mirov tenê vê kêliyê dibîne, lê Xwedê encama her tiştî dizane!",
+      "ur": "انسان صرف حال دیکھتا ہے اور اللہ انجام جانتا ہے؛ بسا اوقات بند دروازے ہی بڑی خیر کا سبب بنتے ہیں۔",
+      "fa": "انسان تنها لحظه اکنون را می‌بیند، اما خداوند فرجام کار را می‌داند!",
+      "ps": "انسان یوازې اوس ویني او الله بشپړ انجام پېژني!"
+    },
+    "quranRefs": "سورة البقرة (2:216)",
+    "sources": "تفسير الطبري وابن كثير",
+    "nextId": "sb_10_nasr"
+  },
+  {
+    "id": "sb_10_nasr",
+    "cat": "linguistic_miracles",
+    "gate": "asbab_nuzul",
+    "icon": "📜",
+    "title": {
+      "nb": "Surah An-Nasr (110): Ydmykhet i seierens øyeblikk – og Ibn Abbas' dype innsikt",
+      "en": "Surah An-Nasr (110): Humility in Victory & Young Ibn Abbas's Insight",
+      "ar": "سبب نزول سورة النصر (110): التواضع عند النصر وفطنة ابن عباس في إشارة التوديع",
+      "so": "Sababta Soo-degidda Al-Nasr (110): Is-dhul-dhigga Guusha",
+      "tr": "Nasr Suresinin Nüzul Sebebi (110): Zafer Anında Tevazu ve İbn Abbas'ın Feraseti",
+      "ku": "Sedema Daketina Nesr (110): Dilnizmî di Serkeftinê de",
+      "ur": "شانِ نزول سورۃ النصر (110): فتح کے وقت تواضع اور حضرت ابنِ عباسؓ کی فراست",
+      "fa": "شأن نزول سوره نصر (۱۱۰): تواضع در اوج پیروزی و هوشمندی ابن‌عباس",
+      "ps": "د سوره النصر (۱۱۰) د نزول سبب: په بریا کې عاجزي او د ابن عباس (رض) پوهه"
+    },
+    "claim": {
+      "nb": "Hvorfor befalte Gud «be om tilgivelse» akkurat etter den største seieren (åpningen av Mekka)?",
+      "en": "Why did Allah command 'seek forgiveness' precisely at the moment of Islam's greatest triumph?",
+      "ar": "لماذا أُمر النبي ﷺ بالتسبيح والاستغفار تحديداً عند أعظم نصرٍ وهو فتح مكة؟",
+      "so": "Maxaa dembi-dhaaf la faray xilliga guusha weyn?",
+      "tr": "En büyük zaferde neden istiğfar emredildi?",
+      "ku": "Çima di kêliya serkeftina mezin de daxwaza bexşandinê hat ferman kirin?",
+      "ur": "فتح مکہ جیسی عظیم کامیابی پر استغفار کا حکم کیوں دیا گیا؟",
+      "fa": "چرا در لحظه بزرگ‌ترین پیروزی فرمان استغفار داده شد؟",
+      "ps": "د سترې بریا پر مهال ولې د استغفار امر وشو؟"
+    },
+    "body": {
+      "nb": "Da kalif Umar spurte de eldre følgesvennene om betydningen av Surah An-Nasr, svarte alle at den handlet om takknemlighet ved seier. Da spurte han unge Ibn Abbas, som svarte med dyp språklig innsikt: «Det er et varsel om at profetens ﷺ misjon er fullført og hans bortgang nærmer seg!» Og legg merke til visdommen: i seierens øyeblikk, når mennesket lett blir stolt, befaler Koranen lovprisning og bønn om tilgivelse (110:3) – selve toppen av profetisk ydmykhet.",
+      "en": "When Caliph Umar asked senior companions about Surah An-Nasr, they explained it as gratitude for victory. He then asked young Ibn Abbas, who answered perceptively: 'It announces that the Prophet's ﷺ mission is complete and his departure is near!' Notice too the spiritual brilliance: in the hour of triumph—when human egos swell with pride—the Quran commands praise and seeking forgiveness (110:3), teaching eternal humility.",
+      "ar": "سأل عمر بن الخطاب رضي الله عنه كبار الصحابة عن سورة النصر فقالوا: أمرٌ بحمد الله عند النصر؛ ثم سأل الفتى ابن عباس فقال بفهمٍ عميق: «هو أجلُ رسول الله ﷺ أعلمه الله له!» فصدّقه عمر. وتأمّل الدرس التربوي البديع: في اللحظة التي يزهو فيها الفاتحون بالكبرياء والغرور، يُوجّه القرآن قلب المنتصر إلى التواضع والتسبيح والاستغفار ﴿فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ﴾!",
+      "so": "Si guushu aanay kibir u keenin, waxayna ahayd calaamad in fariintii Nabigu ﷺ dhammaystirantay (Bukhari 4970).",
+      "tr": "Zafer sarhoşluğu yerine tevazu ve şükür öğretilirken, İbn Abbas bu surenin Peygamberimizin risaletinin tamamlandığına işaret ettiğini kavradı.",
+      "ku": "Ji bo ku serkeftin nebe quretî, û wek nîşana temambûna peyama Pêxember ﷺ.",
+      "ur": "تاکہ فتح پر غرور کے بجائے عاجزی پیدا ہو، اور ابنِ عباسؓ نے اسے نبی کریم ﷺ کے وصال کی لطیف خبر سمجھا!",
+      "fa": "تا پیروزی به غرور نینجامد و نیز اشاره‌ای لطیف به پایان رسالت و نزدیک شدن رحلت پیامبر ﷺ بود!",
+      "ps": "ترڅو بریا کبر ته نه بلکې تواضع ته لار هواره کړي، او دا د رسالت د بشپړېدو لطیفه نښه وه!"
+    },
+    "quranRefs": "سورة النصر (110:1–3)",
+    "sources": "صحيح البخاري (4970) • أسباب النزول",
+    "nextId": "rq_01_fatihah"
+  },
+  {
+    "id": "rq_01_fatihah",
+    "cat": "linguistic_miracles",
+    "gate": "raqaiq_surahs",
+    "icon": "💎",
+    "title": {
+      "nb": "Surah Al-Fatihah: Den fullkomne arkitekturen for samtale med Gud",
+      "en": "Surah Al-Fatihah: The Perfect Architecture of Intimate Dialogue With God",
+      "ar": "سورة الفاتحة: هندسة المناجاة وبلاغة الانتقال من الثناء إلى الدعاء بصيغة الجمع",
+      "so": "Suuradda Al-Faatixa: Quruxda Wada-hadalka Alle (1:1–7)",
+      "tr": "Fâtiha Suresi: Allah ile Kusursuz Münâcât Mimarisi (1:1–7)",
+      "ku": "Sûreya Fatîha: Mîmariya Bêkêmasî ya Axaftina bi Xwedê re (1:1–7)",
+      "ur": "سورۃ الفاتحہ: مناجات کا شاہکار اور جمع کے صیغے کا راز (1:1–7)",
+      "fa": "سوره فاتحه: معماری شکوهمند مناجات و راز صیغه جمع (۱:۱–۷)",
+      "ps": "سوره الفاتحه: د مناجات بشپړه هندسه او د جمع صیغې راز (۱:۱–۷)"
+    },
+    "claim": {
+      "nb": "Hvordan er Al-Fatihah delt i to nøyaktige halvdeler mellom Gud og mennesket?",
+      "en": "How does Al-Fatihah divide into two living halves between Creator and servant—and why is it always in the plural?",
+      "ar": "كيف قُسّمت الفاتحة إلى نصفين بين الله وعبده؟ وما سرّ مجيئها بصيغة «نحن» ولو كنتَ تصلي وحدك؟",
+      "so": "Maxay Al-Faatixa u adeegsataa «annagu» xitaa markaad keligaa tukato?",
+      "tr": "Yalnız namaz kılarken bile neden «biz» (na'büdü / ihdinâ) deriz?",
+      "ku": "Çima dema tu bi tenê nimêj dikî jî dibêjî «em»?",
+      "ur": "اکیلے نماز پڑھتے ہوئے بھی «نَعْبُدُ» اور «اھدِنَا» (ہم) کیوں کہتے ہیں؟",
+      "fa": "چرا حتی در نماز تنهایی می‌گوییم «ما می‌پرستیم» و «ما را هدایت کن»؟",
+      "ps": "ان کله چې یوازې لمونځ کوو ولې «موږ» وایو؟"
+    },
+    "body": {
+      "nb": "I en berømt hellig Hadith (Sahih Muslim 395) sier Allah: «Jeg har delt bønnen (Al-Fatihah) i to halvdeler mellom Meg og Min tjener!» De tre første versene er ren lovprisning og tillit; det midterste verset («Deg alene tilber vi, og Deg alene ber vi om hjelp») er broen mellom Skaper og tjener; og de tre siste versene er menneskets største bønn – ikke om penger eller makt, men om «den rette vei» (veiledning). Og hele bønnen står i flertall («vi tilber», «led oss») slik at selv når du ber alene i Harstad, ber du i fellesskap med hele menneskeheten!",
+      "en": "In a celebrated Hadith Qudsi (Sahih Muslim 395), Allah declares: 'I have divided the prayer (Al-Fatihah) into two halves between Me and My servant!' The first three verses rise in pure praise; the pivotal middle verse ('You alone we worship, and You alone we ask for help') bridges heaven and earth; and the closing verses express humanity's deepest need—not wealth or fame, but 'the straight path.' Even when praying alone, you say 'we' and 'us,' standing in spiritual solidarity with believers worldwide!",
+      "ar": "في الحديث القدسي الجليل (صحيح مسلم: 395): «قسمتُ الصلاة بيني وبين عبدي نصفين»؛ فالنصف الأول ثناء وتمجيد يملأ القلب نوراً، والآية الوسطى ﴿إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ﴾ جسرٌ بين الله وعبده، والنصف الأخير أعظم طلبٍ في الوجود: ليس مالاً ولا جاهاً بل «الهداية للصراط المستقيم»! وتأمّل روعة صيغة الجمع ﴿نَعْبُدُ... اهْدِنَا﴾؛ لتستشعر وأنت تصلي وحدك في غرفتك أنك تقف في صفٍّ واحدٍ مع عباد الله الصالحين في مشارق الأرض ومغاربها!",
+      "so": "Qaybta hore waa ammaan, bartamuhu waa xiriirka, dhammaadkuna waa ducada hanuunka — iyadoo wadajirka ummadda xoojinaysa.",
+      "tr": "İlk yarısı hamd, ortası köprü, son yarısı hidayet duasıdır; çoğul sîga kulun bütün müminlerle omuz omuza durduğunu hissettirir.",
+      "ku": "Nîvê yekem pesin e, navend pir e û nîvê dawî duaya rêya rast e bi hestê yekîtiya hemû bawermendan.",
+      "ur": "پہلا نصف حمد و ثنا، وسط عبودیت و استعانت کا پل اور آخری نصف ہدایت کی دعا ہے؛ اور جمع کا صیغہ پوری امت کے ساتھ روحانی یگانگت کا احساس دلاتا ہے۔",
+      "fa": "نیمی ستایش، میانه پل پیوند و نیمی درخواست هدایت است؛ و صیغه جمع حس همبستگی با همه بندگان خدا را زنده می‌کند.",
+      "ps": "لومړۍ نیمایي ستاینه، منځ یې پل او وروستۍ نیمایي د هدایت دعا ده چې د ټول امت د وحدت احساس ورکوي."
+    },
+    "quranRefs": "سورة الفاتحة (1:1–7)",
+    "sources": "د. فاضل السامرائي (لمسات بيانية) • ابن القيم (مدارج السالكين)",
+    "nextId": "rq_02_ikhlas"
+  },
+  {
+    "id": "rq_02_ikhlas",
+    "cat": "linguistic_miracles",
+    "gate": "raqaiq_surahs",
+    "icon": "💎",
+    "title": {
+      "nb": "Surah Al-Ikhlas (112): Hvorfor heter den «Ahad» (Én, udelelig) og ikke bare «Wahid» (tallet én)?",
+      "en": "Surah Al-Ikhlas (112): Why 'Ahad' (Unique, Indivisible One) Rather Than Mere 'Wahid'?",
+      "ar": "سورة الإخلاص (112): سرّ اختيار «أَحَد» بدل «واحد» وعظمة «الصَّمَد»",
+      "so": "Suuradda Al-Ikhlaas (112): Sirta «Axad» & «Samad»",
+      "tr": "İhlâs Suresi (112): «Vâhid» Yerine «Ehad» Seçiminin Sırrı",
+      "ku": "Sûreya Îxlas (112): Sirra «Ehed» û «Semed»",
+      "ur": "سورۃ الاخلاص (112): «واحد» کے بجائے «أَحَد» اور «الصَّمَد» کی عظمت",
+      "fa": "سوره اخلاص (۱۱۲): راز انتخاب «أَحَد» به جای «واحد» و شکوه «الصَّمَد»",
+      "ps": "سوره الاخلاص (۱۱۲): د «أَحَد» او «الصَّمَد» بلاغي راز"
+    },
+    "claim": {
+      "nb": "Hvorfor regnes disse fire korte versene som en tredjedel av hele Koranen?",
+      "en": "Why do four short verses equal one-third of the Quran's message?",
+      "ar": "لماذا تعدل هذه السورة القصيرة ثلث القرآن، وما الفرق الدقيق بين «أحد» و«واحد»؟",
+      "so": "Maxay uga dhigantahay saddex-meelood meel Quraanka?",
+      "tr": "Dört kısa ayet neden Kur'an'ın üçte birine denk sayılır?",
+      "ku": "Çima ev çar ayet wek sêyeka Quranê ne?",
+      "ur": "یہ چار مختصر آیات ایک تہائی قرآن کے برابر کیوں ہیں؟",
+      "fa": "چرا این چهار آیه کوتاه هم‌سنگ یک‌سوم قرآن است؟",
+      "ps": "دا څلور لنډ آیتونه ولې د قرآن درېیمې برخې ته برابر دي؟"
+    },
+    "body": {
+      "nb": "I Surah Al-Ikhlas (112:1) brukes det unike ordet «Ahad» – som ikke bare betyr tallet én, men absolutt, udelelig enhet uten sidestykke! Så følger «As-Samad» – Den Evige som alt i universet vender seg til i sin trang, mens Han ikke trenger noen. Så lukkes enhver myte om avstamning («Han har ikke født og er ikke født») og enhver sammenligning («Ingen er Hans like»). Fire korte vers som rommer hele teologiens reneste krystall.",
+      "en": "Surah Al-Ikhlas opens with 'Ahad'—signifying not merely the number one, but absolute, indivisible uniqueness! It follows with 'As-Samad'—the Eternal Refuge upon whom all creation depends while He depends on none—then cleanly clears away all myths of parentage ('neither begets nor is born') and comparison ('none is comparable to Him'). Four crystalline verses containing the purest essence of monotheism.",
+      "ar": "اختار الله ﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾ ولم يقل «واحد» لأن «واحد» قد يفتح باب التعدد (واحد، اثنان...) وقد يتجزأ؛ أما «أحد» فينفي التعدد والانقسام والشبيه معاً! ثم ﴿اللَّهُ الصَّمَدُ﴾ الذي تصمد إليه الخلائق كلها في حوائجها وهو غنيٌّ عن كل شيء؛ ثم ﴿لَمْ يَلِدْ وَلَمْ يُولَدْ﴾ لنفي الأصل والفرع؛ ثم ﴿وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ﴾ لنفي النظير — أربع آيات جمعت عقيدة التوحيد الخالص بأصفى بيان!",
+      "so": "«Axad» wuxuu diidaa shariik iyo qaybsanaan, «Samad»-na waa kan wax walba u baahan yihiin ee aan cidna u baahnayn.",
+      "tr": "«Ehad» hem bölünmeyi hem benzerliği mutlak biçimde reddeder; «Samed» ise her şeyin kendisine muhtaç olduğu mutlak dayanaktır.",
+      "ku": "«Ehed» yekîtiya bêparçe û bêheval nîşan dide û tewhîda herî paqij di çar ayetan de dicivîne.",
+      "ur": "«احد» تعدد اور تجزیہ دونوں کی نفی کرتا ہے اور «صمد» ہر مخلوق کی بے نیاز پناہ گاہ ہے — چار آیات میں خالص توحید کا خلاصہ!",
+      "fa": "«احد» یگانگی بی‌شریک و تجزیه‌ناپذیر را می‌رساند و چهار آیه چکیده ناب‌ترین توحید است.",
+      "ps": "«احد» بې‌شریکه او نه وېشل کېدونکی یووالی بیانوي او په څلورو آیتونو کې خالص توحید رانغاړي."
+    },
+    "quranRefs": "سورة الإخلاص (112:1–4)",
+    "sources": "أ.د. فاضل السامرائي (لمسات بيانية)",
+    "nextId": "rq_03_sharh"
+  },
+  {
+    "id": "rq_03_sharh",
+    "cat": "linguistic_miracles",
+    "gate": "raqaiq_surahs",
+    "icon": "💎",
+    "title": {
+      "nb": "Surah Ash-Sharh (94): Hjertets balsam og hvilen i aktiv hengivenhet",
+      "en": "Surah Ash-Sharh (94): Balm for Heavy Hearts & Finding Rest in Purpose",
+      "ar": "سورة الشرح (94): بلسم القلوب المثقلة وفنّ الاستراحة في الطاعة",
+      "so": "Suuradda Al-Sharx (94): Daawada Qalbiga Culus",
+      "tr": "İnşirah Suresi (94): Yorgun Kalplerin Merhemi",
+      "ku": "Sûreya Şerh (94): Dermana Dilên Westiyayî",
+      "ur": "سورۃ الشرح (94): بوجھل دلوں کا مرہم اور اطمینان کا نسخہ",
+      "fa": "سوره شرح (۹۴): مرهم دل‌های خسته و رمز آرامش در بندگی",
+      "ps": "سوره الشرح (۹۴): د ستړو زړونو ملهم"
+    },
+    "claim": {
+      "nb": "Hvorfor avsluttes Surah Ash-Sharh med «Når du er ferdig (med én oppgave), anstreng deg (i den neste)»?",
+      "en": "Why does Surah Ash-Sharh close with 'When you finish, strive again—and turn your longing to your Lord'?",
+      "ar": "كيف تُعالج سورة الشرح ضيق الصدر والإنهاك النفسي في ثماني آياتٍ حانية؟",
+      "so": "Maxay aayaduhu u baraan qofka daallan?",
+      "tr": "Sekiz kısa ayet gönül darlığını nasıl tedavi eder?",
+      "ku": "Ev heşt ayet çawa aramiyê didin dil?",
+      "ur": "یہ آٹھ آیات دل کی تنگی کا علاج کیسے کرتی ہیں؟",
+      "fa": "این هشت آیه چگونه دل‌تنگی را درمان می‌کند؟",
+      "ps": "دا اته آیتونه د زړه تنګوالی څنګه آراموي؟"
+    },
+    "body": {
+      "nb": "Surah Ash-Sharh minner et tungt hjerte om tre gaver Gud allerede har gitt: et utvidet, fredfylt bryst (94:1), lettelse fra tunge byrder (94:2) og opphøyd ære (94:4). Så kommer det dobbelte løftet om to lettelser for hver vanskelighet (94:5–6), og til slutt hemmeligheten bak varig livsglede: «Når du avslutter én god oppgave, gå videre til tilbedelse og vend hjertet ditt lengselsfullt mot din Herre!» – sann hvile finnes ikke i tomhet, men i meningsfull kontakt med Skaperen.",
+      "en": "Surah Ash-Sharh gently reminds an exhausted heart of three gifts already granted: an expanded chest (94:1), lifted burdens (94:2), and elevated honor (94:4). After its twin promise that ease accompanies every hardship (94:5–6), it offers the timeless prescription against burnout: 'When you complete one task, turn with energy to worship and direct your longing to your Lord'—revealing that true peace lies not in empty idleness, but in purposeful connection with God.",
+      "ar": "تبدأ سورة الشرح بتذكير القلب المجهَد بنعم الله السابقة: ﴿أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ ۝ وَوَضَعْنَا عَنكَ وِزْرَكَ... وَرَفَعْنَا لَكَ ذِكْرَكَ﴾، ثم تُغدق الطمأنينة ببشارة اليُسرين المصاحبين لكل عسر، وتختم بأعظم وصفة نفسية ضد الفراغ والملل: ﴿فَإِذَا فَرَغْتَ فَانصَبْ ۝ وَإِلَىٰ رَبِّكَ فَارْغَب﴾؛ فالراحة الحقيقية ليست في الفراغ القاتل، بل في الانتقال من عمل نافع إلى مناجاةٍ دافئة مع الله!",
+      "so": "Waxay xasuusisaa nimcooyinkii hore, labada fudayd ee dhib kasta la socda, iyo in nasashada dhabta ahi ku jirto u jeedsashada Alle.",
+      "tr": "Geçmiş nimetleri hatırlatır, her zorlukla iki kolaylık müjdeler ve gerçek huzurun boşlukta değil Rabb'e yönelişte olduğunu öğretir.",
+      "ku": "Nîmetên berê tînin bîra mirov, mizgîniya du hêsaniyan didin û dil ber bi Xwedê ve vedikin.",
+      "ur": "پچھلی نعمتیں یاد دلا کر ہر تنگی کے ساتھ دو آسانیوں کی بشارت دیتی ہیں اور حقیقی سکون کو رب کی طرف رغبت میں بتاتی ہیں۔",
+      "fa": "نعمت‌های پیشین را یادآوری کرده، مژده دو آسانی می‌دهد و آرامش واقعی را در اشتیاق به پروردگار نشان می‌دهد.",
+      "ps": "تېر نعمتونه یادوي، د دوو آسانیو زېری ورکوي او ریښتینی سکون الله ته په مخ اړولو کې ښيي."
+    },
+    "quranRefs": "سورة الشرح (94:1–8)",
+    "sources": "أ.د. فاضل السامرائي • د. عائشة عبد الرحمن",
+    "nextId": "rq_04_asr"
+  },
+  {
+    "id": "rq_04_asr",
+    "cat": "linguistic_miracles",
+    "gate": "raqaiq_surahs",
+    "icon": "💎",
+    "title": {
+      "nb": "Surah Al-Asr (103): Hele menneskehetens redningsplan i tre korte vers",
+      "en": "Surah Al-Asr (103): Humanity's Complete Blueprint for Success in Three Verses",
+      "ar": "سورة العصر (103): دستور النجاة الإنسانية الكامل في ثلاث آيات",
+      "so": "Suuradda Al-Casr (103): Dastuurka Badbaadada ee Saddexda Aayadood",
+      "tr": "Asr Suresi (103): Üç Ayette İnsanlığın Kurtuluş Anayasası",
+      "ku": "Sûreya Esr (103): Destûra Rizgariyê di Sê Ayetan de",
+      "ur": "سورۃ العصر (103): تین آیات میں انسانی نجات کا مکمل منشور",
+      "fa": "سوره عصر (۱۰۳): منشور کامل رستگاری انسان در سه آیه",
+      "ps": "سوره العصر (۱۰۳): په درېیو آیتونو کې د انساني نجات بشپړ دستور"
+    },
+    "claim": {
+      "nb": "Hvorfor sa Imam al-Shafi'i at om menneskene bare tenkte dypt over Surah Al-Asr, ville den vært nok for dem?",
+      "en": "Why did Imam al-Shafi'i remark that if people contemplated Surah Al-Asr alone, it would suffice them?",
+      "ar": "لماذا قال الإمام الشافعي: «لو ما أنزل الله حجةً على خلقه إلا هذه السورة لكفتهم»؟",
+      "so": "Maxay afar tiir u muhiim yihiin?",
+      "tr": "İmam Şâfiî neden bu surenin tek başına insana yeteceğini söyledi?",
+      "ku": "Çar stûnên serkeftinê çi ne?",
+      "ur": "امام شافعیؒ نے کیوں فرمایا کہ تدبر کے لیے یہی ایک سورت کافی ہے؟",
+      "fa": "چرا امام شافعی فرمود اندیشیدن در همین یک سوره برای مردم کافی است؟",
+      "ps": "څلور بنسټونه کوم دي؟"
+    },
+    "body": {
+      "nb": "Gud sverger ved tiden (al-Asr) – din dyrebareste kapital som renner bort sekund for sekund – og fastslår at hele menneskeheten står i tap, unntatt de som forener fire bærebjelker: oppriktig tro (indrekraft), gode handlinger (praksis), gjensidig råd om sannhet (fellesskap) og gjensidig råd om tålmodighet (utholdenhet)! Legg merke til at frelse i Islam aldri er egoistisk isolasjon, men å løfte hverandre i sannhet og tålmodighet.",
+      "en": "God swears by Time itself (Al-Asr)—your most precious capital slipping away second by second—and declares humanity in loss except those who unite four pillars: sincere faith (inner truth), righteous deeds (action), mutually counseling truth (community), and mutually counseling patience (perseverance). Salvation in Islam is never selfish isolation—it is lifting one another with truth and steadiness!",
+      "ar": "أقسم الله بـ«العصر» — أي الزمن الذي هو رأس مال الإنسان الذي يتناقص كل ثانية — ليُعلن أن الخسارة محيطة بالبشر جميعاً إلا من جمع أربعة أركان متكاملة: إصلاح النفس بـ«الإيمان» و«العمل الصالح»، وإصلاح المجتمع بـ«التواصي بالحق» و«التواصي بالصبر»! وتأمّل صيغة «التواصي» (التفاعل المتبادل)؛ فلا نجاة فردية أنانية، بل تكافلٌ وتناصحٌ وصبرٌ مشترك على طريق الحق!",
+      "so": "Iimaan, camal suubban, isku dardaaridda xaqqa iyo isku dardaaridda sabarka — waqtiguna waa raasumaalkaaga.",
+      "tr": "Akan zamana yemin ederek dört temel sütunu birleştirir: iman, salih amel, hakkı tavsiye ve sabrı tavsiye!",
+      "ku": "Îman, karê qenc, şîretkirina li hev a rastiyê û sebirê!",
+      "ur": "گزرتے وقت کی قسم کھا کر چار ستون بیان کیے: ایمان، عملِ صالح، حق کی تلقین اور صبر کی تلقین!",
+      "fa": "با سوگند به زمانِ گذرا، چهار رکن نجات را بیان می‌کند: ایمان، عمل صالح، توصیه به حق و توصیه به صبر!",
+      "ps": "ایمان، نېک عمل، یو بل ته د حق وصیت او د صبر وصیت!"
+    },
+    "quranRefs": "سورة العصر (103:1–3)",
+    "sources": "تفسير ابن كثير • د. فاضل السامرائي",
+    "nextId": "rq_05_tin"
+  },
+  {
+    "id": "rq_05_tin",
+    "cat": "linguistic_miracles",
+    "gate": "raqaiq_surahs",
+    "icon": "💎",
+    "title": {
+      "nb": "Surah At-Tin (95): Menneskets to ytterpunkter – «den vakreste form» og «den dypeste avgrunn»",
+      "en": "Surah At-Tin (95): Humanity's Peak Dignity ('Best Stature') & Sacred Geography of Revelation",
+      "ar": "سورة التين (95): تكريم الإنسان في ﴿أَحْسَنِ تَقْوِيمٍ﴾ وجغرافية الرسالات السماوية",
+      "so": "Suuradda Al-Tiin (95): Sharafta Aadanaha & Goobaha Waxyiga",
+      "tr": "Tîn Suresi (95): İnsanın «Ahsen-i Takvîm» Onuru ve Vahiy Coğrafyası",
+      "ku": "Sûreya Tîn (95): Rûmeta Mirov di «Ehsenî Teqwîm» de",
+      "ur": "سورۃ التین (95): انسان کی «احسنِ تقویم» میں تخلیق اور وحی کے مقدس مقامات",
+      "fa": "سوره تین (۹۵): کرامت انسان در «احسن تقویم» و جغرافیای وحی",
+      "ps": "سوره التین (۹۵): په «احسن تقویم» کې د انسان تکریم"
+    },
+    "claim": {
+      "nb": "Hvorfor sverger Gud ved fikenen, oliventreet, Sinai-fjellet og Mekka før Han omtaler menneskets skapelse?",
+      "en": "Why does Surah At-Tin swear by the fig, the olive, Mount Sinai, and the secure city of Makkah?",
+      "ar": "ما العلاقة البديعة بين الأقسام الأربعة في مطلع السورة وبين تكريم الإنسان؟",
+      "so": "Maxaa loogu dhaartay tiinka, saytuunka, Siinaay iyo Makka?",
+      "tr": "İncir, zeytin, Sina ve Mekke üzerine yeminin sırrı nedir?",
+      "ku": "Sonda li ser hêjîr, zeytûn, Sîna û Mekkeyê çi nîşan dide?",
+      "ur": "انجیر، زیتون، طورِ سینا اور مکہ کی قسم کا کیا ربط ہے؟",
+      "fa": "پیوند سوگند به انجیر، زیتون، طور سینا و مکه چیست؟",
+      "ps": "د انځر، زیتون، سینا او مکې د قسمونو راز څه دی؟"
+    },
+    "body": {
+      "nb": "De fire edene i åpningen av Surah At-Tin peker symbolsk mot de hellige stedene for de store åpenbaringene: landet til fiken og oliven (Palestina/Jerusalem — Jesu og profetenes land), Sinai-fjellet (Moses) og den trygge byen Mekka (Muhammed ﷺ) – alle vitner om at Gud har skapt mennesket i «den skjønneste skikkelse» (ahsan taqwim), både fysisk, åndelig og moralsk! Men uten tro og gode gjerninger faller mennesket under sin egen verdighet. Hvor mye håp og ansvar i åtte korte vers!",
+      "en": "The four opening oaths evoke the sacred homelands of divine revelation—the land of fig and olive (Jerusalem/Palestine), Mount Sinai (Moses), and the secure city of Makkah (Muhammad ﷺ)—all testifying that God formed the human being in 'the finest stature' (ahsan taqwim), physically, intellectually, and spiritually! Yet when detached from faith and goodness, human beings fall beneath their own noble design. Eight luminous verses uniting all prophetic history.",
+      "ar": "جاءت الأقسام الأربعة في مطلع سورة التين لتستحضر مهابط الوحي الكبرى: أرض التين والزيتون (بيت المقدس وفلسطين مهبط عيسى والأنبياء)، وطور سينين (موسى عليه السلام)، وهذا البلد الأمين (مكة المكرمة مهبط خاتم الأنبياء ﷺ)؛ ثم جاء جواب القسم بتكريم الإنسان: ﴿لَقَدْ خَلَقْنَا الْإِنسَانَ فِي أَحْسَنِ تَقْوِيمٍ﴾ جسداً وعقلاً وروحاً، وأنه لا يحفظ هذه القمة السامقة إلا بـ«الإيمان والعمل الصالح»!",
+      "so": "Waxay tilmaamayaan goobaha nabiyada iyo in Alle aadanaha ku abuuray qaabka ugu quruxda badan (95:4).",
+      "tr": "Üç büyük vahiy merkezine işaret edilerek insanın «en güzel biçimde» yaratıldığı ve bu zirveyi ancak imanla koruyabileceği bildirilir.",
+      "ku": "Cihên pîroz ên wehyê tîne bîrê û dibêje mirov di şiklê herî bedew de hatiye afirandin.",
+      "ur": "تینوں بڑے انبیا کے مقامات کی قسم کھا کر بتایا گیا کہ انسان کو بہترین ساخت میں پیدا کیا گیا ہے جس کی حفاظت ایمان اور عملِ صالح سے ہوتی ہے۔",
+      "fa": "اشاره به خاستگاه‌های بزرگ وحی الهی است تا گواهی دهد انسان در زیباترین ساختار آفریده شده است.",
+      "ps": "د وحي لویو مرکزونو ته اشاره کوي او ښيي چې انسان په تر ټولو غوره بڼه پیدا شوی دی."
+    },
+    "quranRefs": "سورة التين (95:1–8)",
+    "sources": "أ.د. فاضل السامرائي • التفسير البياني",
+    "nextId": "rq_06_qariah_zalzalah"
+  },
+  {
+    "id": "rq_06_qariah_zalzalah",
+    "cat": "linguistic_miracles",
+    "gate": "raqaiq_surahs",
+    "icon": "💎",
+    "title": {
+      "nb": "Surah Az-Zalzalah (99) & Al-Qari'ah (101): Levende billedspråk og atomvekten av hver god gjerning",
+      "en": "Surah Az-Zalzalah (99) & Al-Qari'ah (101): Vivid Imagery & the Atom's Weight of Every Good Deed",
+      "ar": "سورتا الزلزلة (99) والقارعة (101): التصوير المشهدي الحيّ وميزان «مثقال الذرة»",
+      "so": "Suuradaha Al-Zalzalah (99) & Al-Qaaricah (101): Miisaanka Xabbad Yar oo Khayr ah",
+      "tr": "Zilzâl (99) ve Kâria (101) Sureleri: Zerre Ağırlığınca İyiliğin Değeri",
+      "ku": "Sûreyên Zelzele (99) û Qari'e (101): Pîvana Zerreyek Qencî",
+      "ur": "سورۃ الزلزال (99) اور القارعہ (101): «مثقالِ ذرہ» کا میزان",
+      "fa": "سوره‌های زلزله (۹۹) و قارعه (۱۰۱): ترازوی «مثقال ذره»",
+      "ps": "سوره الزلزله (۹۹) او القارعه (۱۰۱): د «مثقال ذره» تله"
+    },
+    "claim": {
+      "nb": "Hvordan avslutter Surah Az-Zalzalah med den mest håpefulle rettferdighetsregelen i menneskets historie?",
+      "en": "How do the final two verses of Az-Zalzalah assure us that no small kindness is ever lost?",
+      "ar": "كيف تجمع سورة الزلزلة بين رهبة المشهد الكوني وبين أعظم حافز للأمل في أصغر عمل صالح؟",
+      "so": "Maxay noo baraysaa «mithqaala dharrah»?",
+      "tr": "«Zerre kadar hayır işleyen onu görür» müjdesi ne öğretir?",
+      "ku": "Dawîya Zelzeleyê çi hêvî dide?",
+      "ur": "ذرہ برابر نیکی دیکھ لینے کی بشارت کیا سبق دیتی ہے؟",
+      "fa": "آیات پایانی زلزله چه امیدی به انسان می‌بخشد؟",
+      "ps": "دا وروستي آیتونه څه امید راکوي؟"
+    },
+    "body": {
+      "nb": "I Surah Az-Zalzalah skjelver jorden, kaster frem sine byrder og «forteller sine nyheter» – selve jorden blir et levende vitne på alt som skjedde på den! Så avrundes hele surahen med to uforglemmelige vers: «Den som gjør godt på størrelse med et støvkorn (mithqala dharratin), skal få se det – og den som gjør ondt på størrelse med et støvkorn, skal få se det!» Ikke ett eneste vennlig smil, ikke ett oppriktig ord, ikke én skjult hjelpende hånd blir noen gang glemt eller bortkastet.",
+      "en": "In Surah Az-Zalzalah, the earth shakes, casts out its burdens, and 'recounts its news'—becoming a living witness to every step taken upon it! Then the Surah closes with two unforgettable lines: 'So whoever does an atom's weight of good will see it, and whoever does an atom's weight of evil will see it!' Not a single quiet smile, gentle word, or hidden act of kindness is ever forgotten before God.",
+      "ar": "تصوّر سورة الزلزلة الأرضَ كائناً حياً ينتفض ويُلقي أثقاله ثم ﴿تُحَدِّثُ أَخْبَارَهَا﴾ شاهدةً على كل خطوةٍ عليها؛ ثم تأتي الخاتمة المعجزة بأدق ميزان عدلٍ ورحمة في الوجود: ﴿فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ ۝ وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ﴾! فلا تستهِن أبداً بابتسامةٍ صادقة أو كلمةٍ طيبة أو إماطةِ أذى؛ فكل ذرة خير محفوظة لك وستراها بعينك مشرقةً يوم اللقاء!",
+      "so": "Xitaa dhoolla-caddayn ama wanaag aad u yar ma lumo, qof walbana wuu arki doonaa!",
+      "tr": "Hiçbir tebessüm, tatlı söz veya gizli iyilik asla kaybolmaz; hepsi tam adaletle karşınıza çıkacaktır.",
+      "ku": "Tu qenciyeke herî biçûk jî wenda nabe û her kes dê berhema wê bibîne!",
+      "ur": "کوئی سچی مسکراہٹ، اچھی بات یا چھوٹی سی نیکی کبھی ضائع نہیں ہوتی بلکہ قیامت کے دن روشن صورت میں سامنے آئے گی!",
+      "fa": "هیچ لبخند صادقانه، سخن نیک یا کار خیر کوچکی هرگز گم نمی‌شود و پاداش آن را به چشم خواهی دید!",
+      "ps": "هېڅ کوچنۍ نېکي یا مهربانه خبره نه ضایع کېږي او خامخا به یې ووینې!"
+    },
+    "quranRefs": "سورة الزلزلة (99) • سورة القارعة (101)",
+    "sources": "د. عائشة عبد الرحمن (التفسير البياني) • أ.د. فاضل السامرائي",
+    "nextId": "lex_01_matar_ghayth"
+  }
+];
+})();

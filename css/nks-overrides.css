@@ -5652,3 +5652,278 @@ html[dir="rtl"] button#btn-open-monthly-plan {
   color: #b91c1c !important;
   font-weight: 800;
 }
+
+
+/* --- nks-v11.09-visual-deal-ad-cards-and-linguistic-miracles --- */
+.deals-agg-visual-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: #ffffff;
+  border: 1.5px solid #d7e2ee;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.deals-agg-visual-card:hover {
+  transform: translateY(-2px);
+  border-color: #c99738;
+  box-shadow: 0 8px 20px rgba(11, 34, 57, 0.14);
+}
+.deal-agg-thumb-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0b2239;
+}
+.deal-agg-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.deal-ad-cta-pill {
+  position: absolute;
+  inset-inline-end: 10px;
+  bottom: 10px;
+  background: linear-gradient(135deg, #c99738, #e6b85c);
+  color: #0b2239;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 99px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+}
+.deals-agg-caption {
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.deals-agg-caption strong {
+  font-size: 0.9rem;
+  color: #0b2239;
+}
+.deals-agg-caption span {
+  font-size: 0.77rem;
+  color: #475569;
+  line-height: 1.4;
+}
+.deal-ad-card {
+  padding: 0 !important;
+  overflow: hidden;
+  border: 1.5px solid #d7e2ee;
+  border-radius: 13px;
+  background: #ffffff;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.deal-ad-card:hover {
+  transform: translateY(-2px);
+  border-color: #c99738;
+  box-shadow: 0 10px 24px rgba(11, 34, 57, 0.13);
+}
+.deal-ad-banner-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0b2239;
+}
+.deal-ad-img-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.deal-ad-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.28s ease;
+}
+.deal-ad-card:hover .deal-ad-img {
+  transform: scale(1.035);
+}
+.deal-ad-cat-pill {
+  position: absolute;
+  top: 9px;
+  inset-inline-start: 9px;
+  background: rgba(11, 34, 57, 0.86);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 99px;
+  padding: 2px 9px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  backdrop-filter: blur(4px);
+}
+.deal-ad-cat-pill.is-gold-pill {
+  background: linear-gradient(135deg, #c99738, #e6b85c);
+  color: #0b2239;
+  border-color: #ffffff;
+}
+.deal-ad-fav-overlay {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+.deal-ad-urgent-overlay {
+  position: absolute;
+  bottom: 9px;
+  inset-inline-start: 9px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.deal-ad-content {
+  padding: 11px 13px 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.deal-ad-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.deal-ad-teaser {
+  margin: 5px 0 0;
+  font-size: 0.8rem;
+  color: #475569;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+/* Linguistic & Rhetorical Miracles + Side-by-Side Lexical Comparison Cards */
+.enc-mode-btn.is-lang {
+  border-color: #9a6b1d;
+  color: #7c5112;
+}
+.enc-mode-btn.is-lang.active {
+  background: linear-gradient(135deg, #0b2239 0%, #2c2254 100%) !important;
+  color: #ffffff !important;
+  border-color: #c99738 !important;
+}
+.lang-banner {
+  background: linear-gradient(135deg, #0b2239 0%, #241c4a 100%);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 15px 17px;
+  margin-bottom: 12px;
+  border-inline-start: 4px solid #c99738;
+}
+.lang-banner h4 {
+  margin: 0 0 6px;
+  color: #f6dc9b;
+  font-size: 1rem;
+}
+.lang-banner p {
+  margin: 6px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
+}
+.lang-gate-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.lang-claim-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-inline-start: 3.5px solid #c99738;
+  border-radius: 10px;
+  padding: 10px 13px;
+  margin-bottom: 12px;
+}
+.lang-claim-box strong {
+  display: block;
+  font-size: 0.82rem;
+  color: #92400e;
+  margin-bottom: 3px;
+}
+.lang-claim-box p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: #0f172a;
+}
+.lex-compare-wrap {
+  background: #f8fafc;
+  border: 1px solid #cbd7e6;
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin-bottom: 12px;
+}
+.lex-compare-head {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0b2239;
+  margin-bottom: 9px;
+}
+.lex-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 640px) {
+  .lex-compare-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.lex-col {
+  background: #ffffff;
+  border: 1px solid #dbe4ee;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lex-col.is-a {
+  border-top: 3px solid #0b2239;
+}
+.lex-col.is-b {
+  border-top: 3px solid #c99738;
+}
+.lex-word-badge {
+  display: inline-block;
+  align-self: flex-start;
+  background: #0b2239;
+  color: #f6dc9b;
+  font-size: 0.92rem;
+  font-weight: 800;
+  padding: 3px 11px;
+  border-radius: 8px;
+}
+.lex-col.is-b .lex-word-badge {
+  background: #c99738;
+  color: #0b2239;
+}
+.lex-meaning {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #1e293b;
+}
+.lex-verse {
+  background: #f8fbff;
+  border-inline-start: 3px solid #c99738;
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0b2239;
+  line-height: 1.7;
+  margin-top: auto;
+}

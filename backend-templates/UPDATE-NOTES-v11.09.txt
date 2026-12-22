@@ -1,0 +1,40 @@
+NOR KULTURSENTER HARSTAD — FINAL STAGE 3B + VISUAL HARSTAD DEALS ADS (v11.09)
+==============================================================================
+Total files in package: 27 (strictly < 100 GitHub limit!)
+
+What is new in v11.09 (Final Stage):
+ 1. VISUAL PROMOTIONAL STORE AD BANNERS FOR HARSTAD DEALS: Generated 10 crisp 480x270 WebP store ad banners (images/deals/*.webp, ~10 KB each) and transformed #modal-deals cards into a visual Scandinavian flyer showcase with overlay category pills, favorite stars, and optional admin banner URL for local deals.
+ 2. COMPREHENSIVE LINGUISTIC & RHETORICAL MIRACLES + ASBAB AL-NUZUL MODULE: New lazy-loaded js/encyclopedia-miracles-lang.js (0 KB homepage overhead) featuring 52 deep studies across 4 gates in ALL 9 languages:
+    - 24 Precision Quranic Lexical Pairs with Side-by-Side Comparison Cards (Dr. Fadel al-Samarrai & Bint al-Shati)
+    - 12 Rhetorical & Grammatical Touches (Taqdim/Ta'khir, Nominal/Verbal, Iltifat, Ijaz, Hadhf, Surah Symmetry)
+    - 10 Authentic Occasions of Revelation (Asbab al-Nuzul) with linguistic & spiritual insights
+    - 6 Raqaiq Meditations on Short Surahs + Today's Rhetorical Gem button + Open Verse in Mushaf + A4 Print
+ 3. ADMIN CONTROL: Added encyclopediaLangMiracles toggle in adm-display (RBAC-protected) + linguistic_miracles category & optional deal banner URL in adm-settings.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [NEW] images/deals/deal-coop.webp
+ [NEW] images/deals/deal-elkjop.webp
+ [NEW] images/deals/deal-etilbudsavis.webp
+ [NEW] images/deals/deal-europris.webp
+ [NEW] images/deals/deal-extra.webp
+ [NEW] images/deals/deal-joker.webp
+ [NEW] images/deals/deal-kiwi.webp
+ [NEW] images/deals/deal-local-default.webp
+ [NEW] images/deals/deal-mattilbud.webp
+ [NEW] images/deals/deal-rema.webp
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [NEW] js/encyclopedia-miracles-lang.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
