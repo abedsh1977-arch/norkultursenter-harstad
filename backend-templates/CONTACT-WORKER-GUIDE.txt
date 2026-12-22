@@ -1,0 +1,21 @@
+===========================================================================
+NOR KULTURSENTER HARSTAD — SERVERLESS CONTACT EMAIL WORKER SETUP (FREE)
+دليل تفعيل إرسال رسائل التواصل مباشرةً عبر Cloudflare Worker (مجاناً)
+===========================================================================
+
+1) Create a free Resend account (https://resend.com) and verify `norkultursenter.no`
+   (adds SPF/DKIM DNS records so `noreply@norkultursenter.no` lands in Inbox).
+2) Create an API Key in Resend (copy the `re_...` secret).
+3) Create a free Cloudflare Worker (https://dash.cloudflare.com -> Workers & Pages):
+   - Paste the full code from `backend-templates/contact-email-worker.js` and Deploy.
+   - Go to Worker Settings -> Variables & Secrets -> Add Secret:
+       * RESEND_API_KEY = <your Resend API key>
+       * FROM_EMAIL     = Nor Kultursenter Harstad <noreply@norkultursenter.no>
+4) Copy your Worker HTTPS URL (e.g. https://nks-contact.<account>.workers.dev).
+5) Paste that URL into Admin Panel -> Settings -> Department Contact Emails -> Webhook URL.
+   Also add your Worker domain to `connect-src` in `index.html` CSP meta tag if desired.
+   All messages now deliver automatically in Norwegian + Arabic to:
+     - post@norkultursenter.no     (General)
+     - medlem@norkultursenter.no   (Membership)
+     - styre@norkultursenter.no    (Suggestions)
+     - sosialt@norkultursenter.no  (Confidential Help)

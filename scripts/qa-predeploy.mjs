@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
- * Nor Kultursenter Harstad — Automated Pre-Deploy Quality & Security Gate
- * Blocks deployment if any forbidden string, mixed-content URL, inline handler,
- * mismatched ?v= asset version, or syntax/JSON error is detected.
+ * Nor Kultursenter Harstad — Automated Pre-Deploy Quality, Syntax & Security Gate
+ * Blocks deployment if ANY JS syntax error, zero-byte file, forbidden string,
+ * mixed-content URL, inline handler, mismatched ?v= asset version, or JSON error exists.
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const ROOT = process.cwd();
 const IGNORE_DIRS = new Set(['.git', 'node_modules', '.github', 'backend-templates', 'scripts']);
@@ -30,7 +31,7 @@ if (!fs.existsSync(versionFile)) {
 const expectedVer = fs.existsSync(versionFile) ? JSON.parse(fs.readFileSync(versionFile, 'utf8')).version : '';
 
 const files = walk(ROOT);
-const foundVersions = new Set();
+let jsChecked = 0;
 
 for (const file of files) {
   const ext = path.extname(file).toLowerCase();
@@ -42,6 +43,17 @@ for (const file of files) {
   if (!TEXT_EXTS.has(ext)) continue;
   const txt = fs.readFileSync(file, 'utf8');
 
+  // 0. Real Node.js syntax check on EVERY JavaScript file!
+  if (ext === '.js') {
+    try {
+      execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' });
+      jsChecked += 1;
+    } catch (e) {
+      const stderr = (e && e.stderr ? e.stderr.toString('utf8') : String(e)).trim();
+      errors.push(`JS SyntaxError in ${rel}: ${stderr.split('\n').slice(0, 4).join(' | ')}`);
+    }
+  }
+
   // 1. Forbidden legacy building name
   if (/apoteker|أبوتيكر|ابوتيكر/i.test(txt)) {
     errors.push(`Forbidden legacy term "Apotekergården" found in ${rel}`);
@@ -49,7 +61,7 @@ for (const file of files) {
 
   // 2. Internal media@ admin email must never appear publicly
   if (/media@norkultursenter\.no/i.test(txt)) {
-    errors.push(`Internal email media@norkultursenter.no leaked in ${rel}`);
+    errors.push(`Internal email leaked in ${rel}`);
   }
 
   // 3. No mixed-content http:// links (allow standard w3.org XML/SVG namespace)
@@ -63,7 +75,6 @@ for (const file of files) {
   // 4. Version tag parity
   const vTags = txt.match(/\?v=[0-9]+\.[0-9]+/g) || [];
   for (const vt of vTags) {
-    foundVersions.add(vt);
     if (expectedVer && vt !== `?v=${expectedVer}`) {
       errors.push(`Stale asset version tag ${vt} (expected ?v=${expectedVer}) in ${rel}`);
     }
@@ -99,4 +110,4 @@ if (errors.length) {
   console.error('❌ Pre-deploy QA FAILED:\n - ' + errors.join('\n - '));
   process.exit(1);
 }
-console.log(`✅ Pre-deploy QA PASSED (${files.length} files scanned, version ?v=${expectedVer}).`);
+console.log(`✅ Pre-deploy QA PASSED (${files.length} files scanned, ${jsChecked} JS files syntax-checked, version ?v=${expectedVer}).`);
