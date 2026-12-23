@@ -1,0 +1,33 @@
+NOR KULTURSENTER HARSTAD — STAGE 12: CRITICAL BOOT SYNTAX FIX + FULL 142-CARD ADMIN CMS EDITABILITY (v11.49)
+============================================================================================================
+Total files: 20 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is fixed & upgraded in v11.49 (Stage 12):
+ 1. CRITICAL BOOT CRASH FIX IN js/app.js (L11592):
+    - Fixed unescaped double quotes inside ENC_BOOKLET_9.en.verse ('""Say:...""') that caused an Uncaught SyntaxError preventing js/app.js from booting (empty hero, 00:00:00 clock, missing prayer/fuel/fx).
+ 2. CRITICAL ADMIN CMS FIX + FULL 142-ENTRY ENCYCLOPEDIA EDITABILITY IN js/admin-cms.js & js/app.js:
+    - Fixed pre-existing unescaped quote bug in CMS_I18N.en.errLoadEnc (js/admin-cms.js L12).
+    - Upgraded renderEncCms() to load, filter by category, search, edit, hide/show, and reset ALL 142 Encyclopedia entries (Core 34 + Horizons of Certainty 42 + Scientific Signs 14 + Linguistic Miracles 52), including title, claim/question, full body, scholarQuote, quranRefs, hadithRefs, and sources with 9-language auto-translation.
+ 3. STRICT PRE-ZIP SYNTAX AUDIT:
+    - Upgraded JS tokenizer to reject adjacent STR+ID / STR+STR / ID+STR tokens across all 31 JS/MJS files so unescaped quote syntax errors can never slip into a release again.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
