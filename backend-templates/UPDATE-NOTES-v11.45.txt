@@ -1,0 +1,30 @@
+NOR KULTURSENTER HARSTAD — STAGE 8A: CORE ENCYCLOPEDIA EXPANSION PART 1 (10/34 x 9 LANGS) (v11.45)
+===================================================================================================
+Total files: 20 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new in v11.45 (Stage 8A):
+ 1. EXPANDED & ENRICHED 10 CORE ENCYCLOPEDIA CARDS IN js/encyclopedia-data.js (ALL 9 LANGUAGES):
+    - Foundations (5/5): What is Islam, 5 Objectives of Shariah (Maqasid), 3 Categories of Tawhid, 3 Levels of Religion (Hadith of Jibril), Sources of Islamic Law & Sunnah.
+    - Five Pillars of Islam (5/5): Shahadah, Salah, Zakah, Ramadan Fasting, Hajj — with methodological explanations for beginners, verbatim Qur'anic verses, authentic Hadiths, and 3-Point Quick Takeaways.
+    - Confirmed js/encyclopedia-data.js is already lazy-loaded (0 KB homepage load impact).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/encyclopedia-data.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
