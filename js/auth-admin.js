@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "11.21";
+  window.__NKS_VER_AUTH = "11.22";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -2753,7 +2753,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.21" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.22" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3713,7 +3713,21 @@
       s.onerror = () => res(false);
       document.head.appendChild(s);
     });
-    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.21").then((okPanel) => {
+    const loadCloudExt = () => {
+      const needStg = !(window.firebase && typeof window.firebase.storage === "function");
+      const pStg = needStg
+        ? loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js")
+        : Promise.resolve(true);
+      return pStg.then(() =>
+        (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
+          ? Promise.resolve(true)
+          : loadScript("js/firebase-cloud-ext.js?v=11.22")
+      );
+    };
+    _adminPanelLoadPromise = Promise.all([
+      loadScript("js/admin-panel.js?v=11.22"),
+      loadCloudExt()
+    ]).then(([okPanel]) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;

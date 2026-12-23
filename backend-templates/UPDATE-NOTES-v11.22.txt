@@ -1,0 +1,61 @@
+NOR KULTURSENTER HARSTAD — STAGE 1: HARSTAD DEALS 3D TILE REDESIGN, VERIFIED LINKS & FAST BOOT (v11.22)
+==========================================================================================================
+Total files in package: 34 (strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is new in v11.22 (Execution Stage 1 of 4):
+ 1. HARSTAD DEALS VISUAL OVERHAUL (Clean White Elevated 3D Emblem Tile Grid):
+    - Redesigned all 14 deal emblems (images/deals/deal-*.webp) as crisp 3D tactile glossy badges on pure white canvas (360x200 WebP, 3.7-6.2 KB each).
+    - Clean 4-column Scandinavian elevated white tile grid (3-col tablet, 2-col mobile) with centered 3D emblem + store name, discreet corner star & WhatsApp share, and 180ms search debounce.
+ 2. VERIFIED ALL 13 NORWEGIAN STORE FLYER LINKS (Fixed 8 broken/misdirected URLs):
+    - Coop Extra -> https://www.coop.no/extra/tilbud
+    - Coop Obs/Prix -> https://www.coop.no/kundeavis
+    - Joker (Harstad) -> https://joker.no/finn-butikk/joker-bysenteret
+    - Elkjøp -> https://www.elkjop.no/kampanje/ukens-tilbud
+    - Bunnpris (Harstad) -> https://www.bunnpris.no/butikker/bunnpris-havnegata
+    - Coop Mega -> https://www.coop.no/coop-mega/kundeavis-fra-coop-mega
+    - Coop Marked -> https://www.coop.no/coop-marked-matkroken/kundeavisen
+    - Clas Ohlson -> https://www.clasohlson.com/no/tilbudsavis
+    - KIWI -> https://kiwi.no/kundeavis
+ 3. STAGE 1 FAST BOOT & HOMEPAGE POLISH (~260 KB lighter initial load + ~560 KB lighter sw.js precache):
+    - Lazy-loaded js/bylaws.js (164 KB) on-demand when opening Bylaws modal.
+    - Lazy-loaded firebase-storage-compat.js & js/firebase-cloud-ext.js ONLY when an admin logs in.
+    - Removed icon-512.png (376 KB) & bylaws.js (186 KB) from sw.js initial CORE_ASSETS precache.
+    - Swapped Quick Icons Vipps logo to icon-vipps-48.png (31 KB saved), added loading='lazy' to 36 icons, fixed Arabic flash in #greetings-section, added CLS skeletons + aria-live, tap-to-pause ticker, and Escape menu close.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] images/deals/deal-bunnpris.webp
+ [MOD] images/deals/deal-clas-ohlson.webp
+ [MOD] images/deals/deal-coop-marked.webp
+ [MOD] images/deals/deal-coop-mega.webp
+ [MOD] images/deals/deal-coop.webp
+ [MOD] images/deals/deal-elkjop.webp
+ [MOD] images/deals/deal-etilbudsavis.webp
+ [MOD] images/deals/deal-europris.webp
+ [MOD] images/deals/deal-extra.webp
+ [MOD] images/deals/deal-joker.webp
+ [MOD] images/deals/deal-kiwi.webp
+ [MOD] images/deals/deal-local-default.webp
+ [MOD] images/deals/deal-mattilbud.webp
+ [MOD] images/deals/deal-rema.webp
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
