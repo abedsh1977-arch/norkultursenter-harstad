@@ -569,3 +569,34 @@ table:not(.nks-print-layout) th {
   border-radius: 3px !important;
   color: #0b2239 !important;
 }
+
+/* --- nks-v11.41-scholar-quote-print --- */
+.enc-scholar-quote {
+  margin: 8px 0 9px !important;
+  padding: 6px 10px !important;
+  border: 0.6pt solid #d9c38c !important;
+  border-inline-start: 2.5pt solid #c99738 !important;
+  border-radius: 5px !important;
+  background: #ffffff !important;
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}
+.enc-quote-lbl {
+  font-size: 7.8pt !important;
+  font-weight: 800 !important;
+  color: #704c0c !important;
+  margin-bottom: 3px !important;
+}
+.enc-quote-text {
+  font-family: "Amiri", "IBM Plex Sans Arabic", Georgia, serif !important;
+  font-size: 9.8pt !important;
+  font-weight: 700 !important;
+  line-height: 1.62 !important;
+  color: #0b2239 !important;
+}
+.enc-quote-author {
+  margin-top: 4px !important;
+  font-size: 8pt !important;
+  font-weight: 700 !important;
+  color: #475569 !important;
+}

@@ -7153,3 +7153,35 @@ summary:focus-visible,
   border: 1px solid #d5e1ee;
   color: #0b2239;
 }
+
+/* --- nks-v11.41-encyclopedia-scholar-quote-and-card-tools --- */
+.enc-scholar-quote {
+  margin: 14px 0 12px;
+  padding: 12px 15px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #fdfaf0 0%, #f6f9fc 100%);
+  border: 1px solid #e2cfa2;
+  border-inline-start: 4px solid #c99738;
+}
+.enc-quote-lbl {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #704c0c;
+  margin-bottom: 5px;
+}
+.enc-quote-text {
+  font-family: var(--font-heritage, "Amiri", Georgia, serif);
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.72;
+  color: #0b2239;
+}
+.enc-quote-author {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #475569;
+}
+.btn-enc-card-top {
+  margin-inline-start: auto;
+}

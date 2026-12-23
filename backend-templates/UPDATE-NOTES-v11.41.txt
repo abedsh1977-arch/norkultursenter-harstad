@@ -1,0 +1,39 @@
+NOR KULTURSENTER HARSTAD — STAGE 5: DEEP SCIENTIFIC SIGNS (14/14 x 9 LANGS) + SCHOLAR QUOTES + CARD TOOLS (v11.41)
+======================================================================================================================
+Total files in package: 22 (ZERO repeated images; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is new in v11.41 (Stage 5):
+ 1. SECOND DEEP EXPANSION OF ALL 14 SCIENTIFIC SIGNS CARDS (js/encyclopedia-miracles-science.js — ALL 9 LANGUAGES):
+    - Deepened every card to 2,818–3,776 chars in Arabic (1,600–2,655 in nb/en; 528–1,148 in so/tr/ku/ur/fa/ps), answering counter-objections with the full persuasive depth of Dr. Mustafa Mahmoud, Dr. Zaghloul El-Naggar, Prof. Jaafar Sheikh Idris, Dr. Zakir Naik, and Dr. Iyad Qunaibi, plus verbatim Qur'anic verses & authentic Hadiths.
+ 2. DOCUMENTED SCHOLAR QUOTE BOX (.enc-scholar-quote — SCREEN, A4 PRINT & PDF):
+    - Added a dedicated, gold-accented Scholar Quote Box (in Amiri heritage typography) across all 14 Scientific Signs cards in all 9 languages (Prof. Jaafar Sheikh Idris, Dr. Zaghloul El-Naggar, Dr. Mustafa Mahmoud, Prof. Yoshihide Kozai, Prof. Keith Moore, Prof. Tagatat Tejasen, Prof. Frank Press, Dr. Zakir Naik, Dr. Maurice Bucaille, Dr. Iyad Qunaibi, Dr. Gary Miller, Dr. Sheikh Muszaphar Shukor), rendered cleanly on screen, Desktop A4 Print, and Canvas PDF.
+ 3. NEW ENCYCLOPEDIA CARD UX TOOLS ACROSS ALL SECTIONS (ALL 9 LANGUAGES):
+    - Added '🔗 Copy Link' button on EVERY encyclopedia card (Core, Horizons of Certainty, Scientific Signs, Linguistic Miracles) copying its exact deep link (?open=encyclopedia&mode=<...>&entry=<id>) with localized toast feedback.
+    - Added '↑ Top' button on long cards (>900 chars) to smoothly jump back to the card header on mobile/desktop.
+    - Expanded boot URL deep-link router to support all Core Encyclopedia categories (foundations, islam_pillars, iman_pillars, worship, family_ethics, north_norway).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/encyclopedia-miracles-science.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
