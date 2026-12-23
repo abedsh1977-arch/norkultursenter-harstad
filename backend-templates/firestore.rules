@@ -73,6 +73,15 @@ service cloud.firestore {
       allow read, write: if isSuperAdmin();
     }
 
+    // 4B. Publications Audit Archive (Add / Edit / Delete / Restore — read & clear strictly Super-Admin ONLY)
+    match /nks_pub_audit/{docId} {
+      allow create: if isActiveAdmin()
+        && request.resource.data.keys().hasAll(['id', 'ts', 'createdAtMs', 'user', 'action', 'section', 'title'])
+        && request.resource.data.action in ['add', 'edit', 'delete', 'restore'];
+      allow read, delete: if isSuperAdmin();
+      allow update: if false;
+    }
+
     // 5. Default deny everything else
     match /{document=**} {
       allow read, write: if false;

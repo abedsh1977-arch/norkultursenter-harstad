@@ -80,7 +80,7 @@
     return hit ? hit[1] : "bin";
   }
 
-  async function uploadStorageFile(fileOrBlob, folderName, customBucket, fileNameHint) {
+  async function uploadStorageFile(fileOrBlob, folderName, customBucket, fileNameHint, onProgress) {
     try {
       if (!fileOrBlob || !isFirebaseUserSignedIn()) return null;
       const stg = getStorageInstance(customBucket);
@@ -91,26 +91,57 @@
       const fname = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
       const path = `nks_uploads/${safeFolder}/${fname}`;
       const ref = stg.ref(path);
-      const snap = await ref.put(fileOrBlob, {
-        contentType: mime,
-        cacheControl: "public, max-age=31536000"
-      });
-      const url = await snap.ref.getDownloadURL();
+      const meta = { contentType: mime, cacheControl: "public, max-age=31536000" };
+      const task = ref.put(fileOrBlob, meta);
+      if (typeof onProgress === "function" && task && typeof task.on === "function") {
+        await new Promise((resolve, reject) => {
+          task.on(
+            "state_changed",
+            (snap) => {
+              const tot = snap && snap.totalBytes ? snap.totalBytes : 0;
+              const pct = tot > 0 ? Math.min(100, Math.round((snap.bytesTransferred / tot) * 100)) : 0;
+              try { onProgress(pct); } catch {}
+            },
+            (err) => reject(err),
+            () => { try { onProgress(100); } catch {} resolve(); }
+          );
+        });
+      } else {
+        await task;
+      }
+      const url = await ref.getDownloadURL();
       return (typeof url === "string" && /^https:\/\//i.test(url)) ? url : null;
     } catch {
       return null;
     }
   }
 
-  async function uploadDataUrl(dataUrl, folderName, customBucket, fileNameHint) {
+  async function uploadDataUrl(dataUrl, folderName, customBucket, fileNameHint, onProgress) {
     try {
       if (typeof dataUrl !== "string" || !dataUrl.startsWith("data:")) return null;
       if (!isFirebaseUserSignedIn()) return null;
       const parsed = dataUrlToBlob(dataUrl);
       if (!parsed || !parsed.blob) return null;
-      return await uploadStorageFile(parsed.blob, folderName, customBucket, fileNameHint);
+      return await uploadStorageFile(parsed.blob, folderName, customBucket, fileNameHint, onProgress);
     } catch {
       return null;
+    }
+  }
+
+  async function deleteStorageUrl(httpsUrl, customBucket) {
+    try {
+      const s = String(httpsUrl || "").trim();
+      if (!s || !/^https:\/\/firebasestorage\.googleapis\.com\//i.test(s) || !s.includes("nks_uploads")) {
+        return false;
+      }
+      if (!isFirebaseUserSignedIn()) return false;
+      const stg = getStorageInstance(customBucket);
+      if (!stg || typeof stg.refFromURL !== "function") return false;
+      const ref = stg.refFromURL(s);
+      await ref.delete();
+      return true;
+    } catch {
+      return false;
     }
   }
 
@@ -219,12 +250,13 @@
     window.NKS_FIREBASE.getResolvedStorageBucket = getResolvedStorageBucket;
     window.NKS_FIREBASE.uploadStorageFile = uploadStorageFile;
     window.NKS_FIREBASE.uploadDataUrl = uploadDataUrl;
+    window.NKS_FIREBASE.deleteStorageUrl = deleteStorageUrl;
     window.NKS_FIREBASE.testStorageConnection = testStorageConnection;
     window.NKS_FIREBASE.pushPubAuditEntry = pushPubAuditEntry;
     window.NKS_FIREBASE.fetchPubAuditCloud = fetchPubAuditCloud;
     window.NKS_FIREBASE.clearPubAuditCloud = clearPubAuditCloud;
     window.NKS_FIREBASE.isFirebaseSignedIn = isFirebaseUserSignedIn;
-    window.NKS_FIREBASE.cloudExtVersion = "11.17";
+    window.NKS_FIREBASE.cloudExtVersion = "11.19";
   }
 
   attachExtensions();

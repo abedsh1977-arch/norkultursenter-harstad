@@ -7,13 +7,14 @@
      - js/admin-cms.js            (Universal Site Text Editor)
    ========================================================================== */
 (function () {
+  window.__NKS_VER_ADMIN = "11.19";
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
     LANGS, STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG,
     normalizeGalleryCategory, restoreDefaultGalleryPhotos, cleanupGallerySmart,
     markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice,
-    logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive,
+    logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive, cleanupOrphanCloudUrls,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
@@ -28,7 +29,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=11.18" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=11.19" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -249,9 +250,70 @@
       });
     });
 
-    // 4. Discreet Admin-Only Performance Telemetry Chip + Quick Jump Search Bar
+    // 4. Discreet Admin-Only Performance Telemetry Chip + Quick Jump Search Bar + Version Mismatch Guard
     updateAdminPerfChip(lang);
     renderAdminQuickJumpBar(lang);
+    checkAdminVersionMismatch(lang);
+  }
+
+  let _verCheckRan = false;
+  const VER_MISMATCH_9 = {
+    nb: { msg: (det) => `⚠️ Versjonsavvik oppdaget (${det}) — noen filer i js/ er fra en eldre versjon eller bufrede. Trykk for å tømme hurtigbufferen.`, btn: "↻ Oppdater & tøm hurtigbuffer" },
+    en: { msg: (det) => `⚠️ Version mismatch detected (${det}) — some js/ files are from an older version or cached. Click to refresh cache.`, btn: "↻ Refresh & Clear Cache" },
+    ar: { msg: (det) => `⚠️ تنبيه: تم اكتشاف عدم تطابق في إصدار الملفات (${det}) — بعض ملفات مجلد js/ من نسخة قديمة أو مخبّأة في الكاش. اضغط للتحديث وتنظيف الكاش.`, btn: "↻ تحديث وتنظيف الكاش الآن" },
+    ur: { msg: (det) => `⚠️ فائل ورژن میں فرق پایا گیا (${det}) — کیش صاف کر کے ریفریش کریں۔`, btn: "↻ کیش صاف کریں" },
+    fa: { msg: (det) => `⚠️ عدم تطابق نسخه فایل‌ها شناسایی شد (${det}) — برای بروزرسانی و پاک‌سازی کش کلیک کنید.`, btn: "↻ بروزرسانی و پاک‌سازی کش" },
+    ps: { msg: (det) => `⚠️ د فایلونو د نسخې توپیر وموندل شو (${det}) — د تازه کولو لپاره کلیک وکړئ.`, btn: "↻ تازه کول او کش پاکول" },
+    so: { msg: (det) => `⚠️ Kala duwanaansho nooca faylasha (${det}) — guji si aad u cusboonaysiiso.`, btn: "↻ Cusboonaysii" },
+    tr: { msg: (det) => `⚠️ Dosya sürüm uyumsuzluğu tespit edildi (${det}) — önbelleği temizleyip yenileyin.`, btn: "↻ Önbelleği Temizle & Yenile" },
+    ku: { msg: (det) => `⚠️ Cudahiya guhertoya pelan hat dîtin (${det}) — ji bo nûkirinê bitikîne.`, btn: "↻ Nû bike û Keşê Paqij bike" }
+  };
+
+  function checkAdminVersionMismatch(langCode) {
+    if (_verCheckRan) return;
+    _verCheckRan = true;
+    const l = langCode || getLang();
+    const VM = VER_MISMATCH_9[l] || VER_MISMATCH_9.nb;
+    const htmlScript = document.querySelector('script[src*="js/app.js?v="]');
+    const mHtml = htmlScript ? String(htmlScript.getAttribute("src") || "").match(/\?v=([0-9]+\.[0-9]+)/) : null;
+    const htmlVer = mHtml ? mHtml[1] : "";
+    const inspectVersions = (liveVer) => {
+      const expected = liveVer || htmlVer || window.__NKS_VER_ADMIN || "";
+      if (!expected) return;
+      const issues = [];
+      if (htmlVer && htmlVer !== expected) issues.push(`index.html=${htmlVer}`);
+      if (window.__NKS_VER_APP !== expected) issues.push(`js/app.js=${window.__NKS_VER_APP || "old"}`);
+      if (window.__NKS_VER_AUTH !== expected) issues.push(`js/auth-admin.js=${window.__NKS_VER_AUTH || "old"}`);
+      if (window.__NKS_VER_ADMIN !== expected) issues.push(`js/admin-panel.js=${window.__NKS_VER_ADMIN || "old"}`);
+      if (!issues.length) return;
+      const b = document.getElementById("admin-cloud-sync-banner");
+      if (!b || b.dataset.conflictBanner === "1") return;
+      b.style.display = "flex";
+      b.style.alignItems = "center";
+      b.style.justifyContent = "space-between";
+      b.style.flexWrap = "wrap";
+      b.style.gap = "8px";
+      b.innerHTML = `
+        <span style="flex:1;">${escapeHtml(VM.msg(`${expected} ≠ ${issues.join(", ")}`))}</span>
+        <button type="button" class="btn btn-gold btn-sm" id="adm-ver-mismatch-reload">${escapeHtml(VM.btn)}</button>
+      `;
+      document.getElementById("adm-ver-mismatch-reload")?.addEventListener("click", async () => {
+        try {
+          if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+            navigator.serviceWorker.controller.postMessage({ type: "PURGE_ALL_CACHES" });
+          }
+          if (window.caches && caches.keys) {
+            const ks = await caches.keys();
+            await Promise.all(ks.map(k => caches.delete(k)));
+          }
+        } catch {}
+        window.location.reload();
+      });
+    };
+    fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(j => inspectVersions(j && j.version ? String(j.version) : htmlVer))
+      .catch(() => inspectVersions(htmlVer));
   }
 
   const ADM_QJ_UI = {
@@ -527,17 +589,23 @@
   let _admUndoInterval = null;
   let _admUndoPayload = null;
 
-  function dismissAdminUndoToast() {
+  function dismissAdminUndoToast(commitExpire) {
     if (_admUndoTimer) { clearTimeout(_admUndoTimer); _admUndoTimer = null; }
     if (_admUndoInterval) { clearInterval(_admUndoInterval); _admUndoInterval = null; }
+    const expireFn = (commitExpire && _admUndoPayload && typeof _admUndoPayload.onExpireCommitFn === "function")
+      ? _admUndoPayload.onExpireCommitFn
+      : null;
     _admUndoPayload = null;
     const el = document.getElementById("nks-admin-undo-toast");
     if (el) el.remove();
+    if (expireFn) {
+      try { expireFn(); } catch {}
+    }
   }
 
-  function registerAdminUndo(labelStr, restoreFn) {
-    dismissAdminUndoToast();
-    _admUndoPayload = { label: String(labelStr || "").slice(0, 64), restoreFn };
+  function registerAdminUndo(labelStr, restoreFn, onExpireCommitFn) {
+    dismissAdminUndoToast(true);
+    _admUndoPayload = { label: String(labelStr || "").slice(0, 64), restoreFn, onExpireCommitFn: typeof onExpireCommitFn === "function" ? onExpireCommitFn : null };
     let secs = 30;
     const l = getLang();
     const U9 = ADM_UNDO_UI[l] || ADM_UNDO_UI.nb;
@@ -567,14 +635,14 @@
         toast(U9.restored, "success");
       }
     });
-    document.getElementById("adm-undo-close")?.addEventListener("click", dismissAdminUndoToast);
+    document.getElementById("adm-undo-close")?.addEventListener("click", () => dismissAdminUndoToast(true));
 
     _admUndoInterval = setInterval(() => {
       secs -= 1;
       const secEl = document.getElementById("adm-undo-sec");
       if (secEl && secs > 0) secEl.textContent = `(${secs}s)`;
     }, 1000);
-    _admUndoTimer = setTimeout(dismissAdminUndoToast, 30000);
+    _admUndoTimer = setTimeout(() => dismissAdminUndoToast(true), 30000);
   }
 
 
@@ -773,10 +841,10 @@
     if (isAdminModLoaded(modKey)) return Promise.resolve(true);
     if (_admModPromises[modKey]) return _admModPromises[modKey];
     const fileMap = {
-      content: "js/admin-mod-content.js?v=11.18",
-      community: "js/admin-mod-community.js?v=11.18",
-      governance: "js/admin-mod-governance.js?v=11.18",
-      cms: "js/admin-cms.js?v=11.18"
+      content: "js/admin-mod-content.js?v=11.19",
+      community: "js/admin-mod-community.js?v=11.19",
+      governance: "js/admin-mod-governance.js?v=11.19",
+      cms: "js/admin-cms.js?v=11.19"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(false);

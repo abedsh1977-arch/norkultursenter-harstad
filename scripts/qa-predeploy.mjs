@@ -164,6 +164,36 @@ for (const file of files) {
   }
 }
 
+
+// 8. Anti-Misplaced-Files Guard: reject stray JS/CSS/WebP/Rules files uploaded to repo root or images/
+const ALLOWED_ROOT_FILES = new Set([
+  'CNAME', 'README.md', 'index.html', 'greetings.html', 'manifest.json', 'robots.txt', 'sw.js', 'version.json'
+]);
+for (const ent of fs.readdirSync(ROOT, { withFileTypes: true })) {
+  if (!ent.isFile()) continue;
+  const n = ent.name;
+  if (n.startsWith('.')) continue;
+  if (!ALLOWED_ROOT_FILES.has(n) && (/\.(?:js|css|webp|rules)$/i.test(n) || /^UPDATE-NOTES-/i.test(n))) {
+    errors.push(`Misplaced file in repository root "${n}" — move it into js/, css/, images/deals/, or backend-templates/`);
+  }
+}
+const imgDir = path.join(ROOT, 'images');
+if (fs.existsSync(imgDir)) {
+  for (const ent of fs.readdirSync(imgDir, { withFileTypes: true })) {
+    if (ent.isFile() && /^deal-.+\.webp$/i.test(ent.name)) {
+      errors.push(`Misplaced deal image "images/${ent.name}" — must be placed inside images/deals/${ent.name}`);
+    }
+  }
+}
+const appJsPath = path.join(ROOT, 'js', 'app.js');
+if (fs.existsSync(appJsPath)) {
+  const appTxt = fs.readFileSync(appJsPath, 'utf8');
+  for (const m of appTxt.matchAll(/images\/deals\/[a-z0-9_-]+\.webp/gi)) {
+    assetsChecked += 1;
+    checkLocalAsset(m[0], 'js/app.js');
+  }
+}
+
 if (errors.length) {
   console.error('❌ Pre-deploy QA FAILED:\n - ' + errors.join('\n - '));
   process.exit(1);

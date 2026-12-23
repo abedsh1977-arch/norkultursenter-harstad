@@ -377,8 +377,7 @@
     currentMonthTimetable.forEach((r) => {
       lines.push([r.date, r.fajr, r.sunrise, r.dhuhr, r.asr, r.maghrib, r.isha].join(","));
     });
-    const blob = new Blob(["﻿" + lines.join("
-")], { type: "text/csv;charset=utf-8;" });
+    const blob = new Blob(["﻿" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -412,8 +411,7 @@
             }
           });
         } else {
-          const lines = content.split(/?
-/);
+          const lines = content.split(/\r?\n/);
           lines.slice(1).forEach((line) => {
             const cols = line.split(/[,;]/).map((c) => c.trim());
             if (cols.length >= 7 && cols[0]) {

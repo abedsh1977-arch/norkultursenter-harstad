@@ -6437,3 +6437,28 @@ html[dir="rtl"] button#btn-open-monthly-plan {
 .pub-act-pill.is-edit { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
 .pub-act-pill.is-del { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 .pub-act-pill.is-rest { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+
+/* --- nks-v11.19-upload-progress-bar --- */
+.adm-up-prog-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.adm-up-prog-bar {
+  width: 100%;
+  height: 7px;
+  border-radius: 99px;
+  background: #dbe4ee;
+  overflow: hidden;
+}
+.adm-up-prog-bar > div {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #0b2239, #c99738);
+  transition: width 0.16s ease;
+}
