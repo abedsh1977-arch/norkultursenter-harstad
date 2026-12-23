@@ -1,0 +1,42 @@
+NOR KULTURSENTER HARSTAD — STAGE 4/4 FINAL: 100% 9-LANG PARITY, CSP SYNC, ADMIN TRANSLATE SAFEGUARD & QA GUARDS (v11.29)
+========================================================================================================================
+Total files in package: 22 (ZERO repeated images; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is new in v11.29 (Stage 4 of 4 — Final):
+ 1. 100% 9-LANGUAGE TRANSLATION PARITY (181/181 keys across all 9 languages):
+    - Completed the last 10 missing keys in NKS_I18N.fa (Dari/Persian) and NKS_I18N.ps (Pashto) in js/auth-admin.js.
+ 2. ADMIN AUTO-TRANSLATE SAFEGUARD ('Empty fields only' default-ON in 9 languages):
+    - Added 'Empty fields only' checkbox next to Auto-Translate buttons in News, Ticker, and Dhikr editors (js/admin-mod-content.js) so manually polished translations are protected by default.
+ 3. CSP PARITY & SITE-WIDE VISUAL / WCAG 2.2 ACCESSIBILITY POLISH:
+    - Synced greetings.html CSP connect-src 100% with index.html (added fallback translate & Firebase Storage hosts).
+    - Unified crisp metallic-gold :focus-visible keyboard rings across all interactive elements & refined mobile/landscape modal heights (dvh).
+ 4. PERMANENT PRE-DEPLOY QA GUARDS (scripts/qa-predeploy.mjs):
+    - Added Guard 9 (critical runtime helpers: openWhatsAppShare, copyTextResilient, printOrMobilePdf, toast) and Guard 10 (9-language parity on ADMIN_I18N & NKS_I18N.fa/ps).
+ 5. OPTIONAL SAFE REPO CLEANUP (4 unused legacy files, 1.24 MB — verified 0 active references):
+    - You may safely delete on GitHub: css/style.css, js/prayer-times.js, js/image-fallbacks.js, images/logo.png.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/admin-panel.css
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs

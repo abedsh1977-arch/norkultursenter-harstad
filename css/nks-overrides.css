@@ -6933,3 +6933,36 @@ html[lang="ur"] .section-title {
   border-color: #dec07c;
   color: #6b4708;
 }
+
+
+/* --- nks-v11.29-wcag-gold-focus-rings-and-mobile-modal-dvh-polish --- */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2.5px solid #d49f2a !important;
+  outline-offset: 2px !important;
+}
+@media (max-width: 640px) {
+  .modal-dialog {
+    max-height: 94dvh !important;
+    width: min(96vw, 100%) !important;
+  }
+  .modal-head {
+    padding: 10px 14px !important;
+  }
+  .modal-body {
+    padding: 12px 14px 16px !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .modal-dialog {
+    max-height: 95dvh !important;
+  }
+  .modal-head {
+    padding: 7px 14px !important;
+  }
+}

@@ -194,6 +194,58 @@ if (fs.existsSync(appJsPath)) {
   }
 }
 
+// 9. Critical Runtime Helper Guard (prevents undefined button handlers like openWhatsAppShare or toast)
+const helperChecks = [
+  ['js/app.js', /function\s+openWhatsAppShare\s*\(/, 'openWhatsAppShare()'],
+  ['js/app.js', /function\s+copyTextResilient\s*\(/, 'copyTextResilient()'],
+  ['js/app.js', /function\s+printOrMobilePdf\s*\(/, 'printOrMobilePdf()'],
+  ['js/admin-panel.js', /function\s+toast\s*\(/, 'toast()'],
+  ['js/admin-mod-governance.js', /function\s+toast\s*\(/, 'toast()']
+];
+for (const [relFile, rx, label] of helperChecks) {
+  const fp = path.join(ROOT, relFile);
+  if (fs.existsSync(fp)) {
+    const content = fs.readFileSync(fp, 'utf8');
+    if (!rx.test(content)) {
+      errors.push(`Missing required helper ${label} in ${relFile}`);
+    }
+  }
+}
+
+// 10. 9-Language Parity Guard on NKS_I18N (fa/ps) and ADMIN_I18N
+const authPath = path.join(ROOT, 'js', 'auth-admin.js');
+if (fs.existsSync(authPath)) {
+  const authTxt = fs.readFileSync(authPath, 'utf8');
+  const mAdm = authTxt.match(/const\s+ADMIN_I18N\s*=\s*(\{[\s\S]*?\});/);
+  if (mAdm) {
+    try {
+      const admObj = JSON.parse(mAdm[1]);
+      const nbCnt = Object.keys(admObj.nb || {}).length;
+      for (const lc of ['nb', 'en', 'ar', 'so', 'tr', 'ku', 'ur', 'fa', 'ps']) {
+        const cnt = Object.keys(admObj[lc] || {}).length;
+        if (cnt !== nbCnt) errors.push(`ADMIN_I18N.${lc} has ${cnt} keys (expected ${nbCnt})`);
+      }
+    } catch (e) {
+      errors.push(`Failed parsing ADMIN_I18N in js/auth-admin.js: ${e.message}`);
+    }
+  }
+  for (const lc of ['fa', 'ps']) {
+    const ml = authTxt.match(new RegExp(`window\\.NKS_I18N\\.${lc}\\s*=\\s*\\{[^\n]*?\\.\\.\\.(\\{.*?\\})\\s*\\};`));
+    if (!ml) {
+      errors.push(`Missing window.NKS_I18N.${lc} definition in js/auth-admin.js`);
+    } else {
+      try {
+        const lObj = JSON.parse(ml[1]);
+        if (Object.keys(lObj).length < 181) {
+          errors.push(`NKS_I18N.${lc} has only ${Object.keys(lObj).length} keys (expected >= 181)`);
+        }
+      } catch (e) {
+        errors.push(`Invalid JSON in NKS_I18N.${lc}: ${e.message}`);
+      }
+    }
+  }
+}
+
 if (errors.length) {
   console.error('❌ Pre-deploy QA FAILED:\n - ' + errors.join('\n - '));
   process.exit(1);

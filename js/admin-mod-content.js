@@ -132,7 +132,13 @@
     const builtinCount = (window.NKS_WISDOM_ITEMS || []).length;
     const curSec = (STORE.settings && Number(STORE.settings.wisdomIntervalSec)) || 30;
 
-    const DH_I18N = {
+    const TRANS_EMPTY_ONLY_9 = {
+    nb: "Kun tomme felt", en: "Empty fields only", ar: "الفارغ فقط",
+    ur: "صرف خالی خانے", fa: "فقط فیلدهای خالی", ps: "یوازې تشې برخې",
+    so: "Meelaha bannaan keliya", tr: "Sadece boş alanlar", ku: "Tenê qadên vala"
+  };
+
+  const DH_I18N = {
       nb: {
         head: "Administrer egne & sesongbaserte dhikr/påminnelser (f.eks. Ramadan)",
         info: `Nettstedet har ${builtinCount} innebygde påminnelser som bytter rolig hvert ${curSec}. sekund. Legg til egne sesongpåminnelser (f.eks. Ramadan) med start- og sluttdato.`,
@@ -312,7 +318,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
         <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(L.head)}</h4>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-gold btn-sm" id="adm-dh-autotrans">${escapeHtml(tAdm("autoTransBtn"))}</button>
+          <label class="adm-empty-only-lbl"><input type="checkbox" id="adm-dh-empty-only" checked /> <span>${escapeHtml(TRANS_EMPTY_ONLY_9[lang] || TRANS_EMPTY_ONLY_9.nb)}</span></label><button type="button" class="btn btn-gold btn-sm" id="adm-dh-autotrans">${escapeHtml(tAdm("autoTransBtn"))}</button>
           ${editItem ? `<button type="button" class="btn btn-outline btn-sm" id="adm-dh-reset">${escapeHtml(L.newItem)}</button>` : ""}
         </div>
       </div>
@@ -408,14 +414,15 @@
         autoTranslateToAllLangs(srcRef, lang),
         autoTranslateToAllLangs(srcTxt, lang)
       ]);
+      const onlyEmptyDh = !!(document.getElementById("adm-dh-empty-only") && document.getElementById("adm-dh-empty-only").checked);
       LANGS.forEach(l => {
         if (l === lang) return;
         const si = box.querySelector(`.adm-dh-sea[data-lang="${l}"]`);
         const ri = box.querySelector(`.adm-dh-ref[data-lang="${l}"]`);
         const ti = box.querySelector(`.adm-dh-txt[data-lang="${l}"]`);
-        if (si && srcSea) si.value = trS[l];
-        if (ri && srcRef) ri.value = trR[l];
-        if (ti && srcTxt) ti.value = trT[l];
+        if (si && srcSea && (!onlyEmptyDh || !si.value.trim())) si.value = trS[l];
+        if (ri && srcRef && (!onlyEmptyDh || !ri.value.trim())) ri.value = trR[l];
+        if (ti && srcTxt && (!onlyEmptyDh || !ti.value.trim())) ti.value = trT[l];
       });
       const warn = formatTranslateWarning(lang);
       if (st) {
@@ -611,7 +618,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
         <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(tAdm("addNewsHead"))} ${editingItem ? `(#${editingItem.id})` : ""}</h4>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-gold btn-sm" id="adm-news-autotrans">${escapeHtml(tAdm("autoTransBtn"))}</button>
+          <label class="adm-empty-only-lbl"><input type="checkbox" id="adm-news-empty-only" checked /> <span>${escapeHtml(TRANS_EMPTY_ONLY_9[lang] || TRANS_EMPTY_ONLY_9.nb)}</span></label><button type="button" class="btn btn-gold btn-sm" id="adm-news-autotrans">${escapeHtml(tAdm("autoTransBtn"))}</button>
           <button type="button" class="btn btn-outline btn-sm" id="adm-news-reset">${escapeHtml(tAdm("btnNewItem"))}</button>
         </div>
       </div>
@@ -782,7 +789,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.28" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.29" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -869,14 +876,15 @@
         srcE ? autoTranslateToAllLangs(srcE, lang) : null,
         srcB ? autoTranslateToAllLangs(srcB, lang) : null
       ]);
+      const onlyEmptyNw = !!(document.getElementById("adm-news-empty-only") && document.getElementById("adm-news-empty-only").checked);
       LANGS.forEach(l => {
         if (l === lang) return;
         const ti = box.querySelector(`.adm-news-title[data-lang="${l}"]`);
         const ei = box.querySelector(`.adm-news-excerpt[data-lang="${l}"]`);
         const bi = box.querySelector(`.adm-news-body[data-lang="${l}"]`);
-        if (ti && trT) { ti.value = trT[l]; newsDraft.title[l] = trT[l]; }
-        if (ei && trE) { ei.value = trE[l]; newsDraft.excerpt[l] = trE[l]; }
-        if (bi && trB) { bi.value = trB[l]; newsDraft.body[l] = trB[l]; }
+        if (ti && trT && (!onlyEmptyNw || !ti.value.trim())) { ti.value = trT[l]; newsDraft.title[l] = trT[l]; }
+        if (ei && trE && (!onlyEmptyNw || !ei.value.trim())) { ei.value = trE[l]; newsDraft.excerpt[l] = trE[l]; }
+        if (bi && trB && (!onlyEmptyNw || !bi.value.trim())) { bi.value = trB[l]; newsDraft.body[l] = trB[l]; }
       });
       const warn = formatTranslateWarning(lang);
       if (st) {
@@ -1199,7 +1207,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
         <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(tAdm("tickerHead"))}${editTk ? ` — ✏️ ${escapeHtml(pickLang(editTk.text, lang))}` : ""}</h4>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-gold btn-sm" id="adm-tk-autotrans">${escapeHtml(tAdm("autoTransBtn"))}</button>
+          <label class="adm-empty-only-lbl"><input type="checkbox" id="adm-tk-empty-only" checked /> <span>${escapeHtml(TRANS_EMPTY_ONLY_9[lang] || TRANS_EMPTY_ONLY_9.nb)}</span></label><button type="button" class="btn btn-gold btn-sm" id="adm-tk-autotrans">${escapeHtml(tAdm("autoTransBtn"))}</button>
           ${editTk ? `<button type="button" class="btn btn-outline btn-sm" id="adm-tk-cancel">${escapeHtml(cancelLbl)}</button>` : ""}
         </div>
       </div>
@@ -1248,10 +1256,11 @@
       resetTranslateReport();
       if (st) { st.className = "alert-box alert-info"; st.style.display = "block"; st.textContent = tAdm("translating"); }
       const tr = await autoTranslateToAllLangs(src, lang);
+      const onlyEmptyTk = !!(document.getElementById("adm-tk-empty-only") && document.getElementById("adm-tk-empty-only").checked);
       LANGS.forEach(l => {
         if (l === lang) return;
         const inp = box.querySelector(`.adm-tk-txt[data-lang="${l}"]`);
-        if (inp) inp.value = tr[l];
+        if (inp && (!onlyEmptyTk || !inp.value.trim())) inp.value = tr[l];
       });
       const warn = formatTranslateWarning(lang);
       if (st) {
@@ -1471,7 +1480,7 @@
       return `
       <div class="gallery-card" style="${(p.visible === false || isHiddenByNews) ? "opacity:0.58;" : ""}${editingGalleryPhotoId === p.id ? "outline:2px solid var(--gold);" : ""}">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.28"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.29"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption" style="display:flex;flex-direction:column;gap:6px;">
@@ -1506,7 +1515,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fbff;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.28" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.29" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -1523,7 +1532,7 @@
         </div>
 
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#fdfaf3;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.28" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.29" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -1568,7 +1577,7 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" class="btn btn-gold btn-sm" id="adm-gal-cleanup-btn">${escapeHtml(GP.cleanBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm" id="adm-gal-restore-btn" style="display:inline-flex;align-items:center;gap:6px;">
-            <img src="images/icon-gallery.png?v=11.28" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+            <img src="images/icon-gallery.png?v=11.29" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
             <span>${escapeHtml(gL.restoreBtn)}</span>
           </button>
         </div>
