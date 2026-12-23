@@ -1,0 +1,59 @@
+NOR KULTURSENTER HARSTAD — CRITICAL FIX + AUTHENTIC 3D LOGOS + METALLIC GOLD + STAGE 3 (v11.24)
+================================================================================================
+Total files in package: 35 (strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is fixed & added in v11.24 (Execution Stage 3 of 4):
+ 1. CRITICAL BUGFIXES:
+    - Removed duplicate `const qrModal` in keydown handler in js/app.js (resolved SyntaxError from v11.23).
+    - Fixed `_bylawsDatePatched` so lazy-loaded js/bylaws.js always gets adoption-date patching on load.
+    - Passed new full nested block-scope duplicate-declaration auditor across all 30 JS/MJS files (0 errors).
+ 2. HARSTAD DEALS — 15 AUTHENTIC 3D EMBOSSED BRAND LOGOS DIRECTLY ON PURE WHITE #FFFFFF:
+    - Preserved every chain's authentic logo identity (REMA 1000, KIWI minipris, joker, EUROSPAR/SPAR, Obs/Prix, EXTRA, coop MEGA, coop MARKED, Bunnpris, Europris, ELKJØP, clas ohlson, eTilbudsavis, Mattilbud, Harstad) with 3D extruded bevel, realistic drop shadow, and top gloss directly on the white elevated button (no fake button wrapper).
+ 3. TRUE METALLIC GOLD ON SCREEN + INK-SAVING FLAT GOLD ON PRINT:
+    - Brushed metallic gold gradient with specular inner bevel under @media screen; automatically reverts to crisp ink-saving flat gold (#c99738) under @media print.
+ 4. STAGE 3 SECURITY, GDPR & SERVICES UPGRADES:
+    - Vipps Recurring Security: Strictly restricts auto-redirect to verified https://*.vipps.no domains + 10s AbortController + no-referrer.
+    - GDPR Fødselsnummer Masking: Visually masks last 5 digits (DDMMYY •••••) in BankID session banner, readonly fields & confirmation summaries + inputmode='numeric' autocomplete='off'.
+    - Zakat -> Donate Pre-fill: Clicking Pay via Vipps carries calculated Zakat al-Mal / Zakat al-Fitr amount directly into Donate modal with a 9-language confirmation banner & 1-click copy, plus full Zakat summary copy.
+    - Gallery Lightbox Touch Swipe (RTL-aware) for mobile/tablet browsing.
+    - Mosque Qibla Optional Live Mobile Compass (DeviceOrientationEvent with clean listener teardown) + U.safeMediaUrl on blueprint print images.
+    - Bylaws Instant Clause Search (180ms debounce, 9 langs) + crisp inline SVG Norwegian flag.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] images/deals/deal-bunnpris.webp
+ [MOD] images/deals/deal-clas-ohlson.webp
+ [MOD] images/deals/deal-coop-marked.webp
+ [MOD] images/deals/deal-coop-mega.webp
+ [MOD] images/deals/deal-coop.webp
+ [MOD] images/deals/deal-elkjop.webp
+ [MOD] images/deals/deal-etilbudsavis.webp
+ [MOD] images/deals/deal-europris.webp
+ [MOD] images/deals/deal-extra.webp
+ [MOD] images/deals/deal-joker.webp
+ [MOD] images/deals/deal-kiwi.webp
+ [MOD] images/deals/deal-local-default.webp
+ [MOD] images/deals/deal-mattilbud.webp
+ [MOD] images/deals/deal-rema.webp
+ [MOD] images/deals/deal-spar.webp
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

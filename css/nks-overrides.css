@@ -6841,3 +6841,83 @@ html[dir="rtl"] button#btn-open-monthly-plan {
 .ig-step-photo img {
   height: auto;
 }
+
+
+/* --- nks-v11.24-true-metallic-gold-screen-and-flat-ink-saving-print --- */
+@media screen {
+  :root {
+    --gold-metallic: linear-gradient(135deg, #a67414 0%, #d9a93c 24%, #fae49a 48%, #d49f2a 72%, #94630d 100%);
+    --gold-metallic-hover: linear-gradient(135deg, #b8841c 0%, #e5b94c 26%, #fff0b8 50%, #e0ab36 74%, #a67414 100%);
+    --gold-metallic-border: #d9aa42;
+    --gold-metallic-shadow: 0 3px 10px rgba(154, 108, 18, 0.32), inset 0 1px 0 rgba(255, 250, 224, 0.78), inset 0 -1px 0 rgba(122, 80, 10, 0.35);
+  }
+  .btn-gold,
+  .prayer-share-row .btn-monthly-plan,
+  .btn-donate-top,
+  .prayer-next-badge,
+  .knight-badge,
+  .carousel-cat-pill,
+  .deal-week-mini {
+    background: var(--gold-metallic) !important;
+    color: #0b2239 !important;
+    border: 1px solid var(--gold-metallic-border) !important;
+    box-shadow: var(--gold-metallic-shadow) !important;
+    text-shadow: 0 1px 0 rgba(255, 248, 220, 0.45);
+  }
+  .btn-gold:hover,
+  .btn-gold:focus-visible,
+  .prayer-share-row .btn-monthly-plan:hover,
+  .prayer-share-row .btn-monthly-plan:focus-visible,
+  .btn-donate-top:hover,
+  .btn-donate-top:focus-visible {
+    background: var(--gold-metallic-hover) !important;
+    box-shadow: 0 5px 15px rgba(154, 108, 18, 0.44), inset 0 1px 0 rgba(255, 252, 232, 0.9) !important;
+  }
+  .prayer-row.is-next {
+    border-color: #e6bf5c !important;
+    box-shadow: 0 0 0 1px rgba(250, 228, 154, 0.4), 0 4px 14px rgba(154, 108, 18, 0.28) !important;
+  }
+  .wisdom-card {
+    border-inline-start: 5px solid #d49f2a !important;
+    box-shadow: 0 4px 14px rgba(11, 34, 57, 0.08), inset 3px 0 0 rgba(250, 228, 154, 0.55) !important;
+  }
+  .fx-conv-result-box,
+  .prayer-card {
+    border-color: rgba(232, 198, 107, 0.62) !important;
+  }
+  .btn-install-top {
+    border-color: #e6bf5c !important;
+    box-shadow: inset 0 1px 0 rgba(255, 248, 215, 0.35);
+  }
+  .ticker-ribbon {
+    background-image: repeating-linear-gradient(
+      135deg,
+      #0b2239 0px,
+      #0b2239 14px,
+      #d49f2a 14px,
+      #fae49a 18px,
+      #a67414 22px,
+      #0b2239 22px
+    ) !important;
+  }
+}
+
+@media print {
+  .btn-gold,
+  .prayer-share-row .btn-monthly-plan,
+  .btn-donate-top,
+  .prayer-next-badge,
+  .knight-badge,
+  .carousel-cat-pill,
+  .deal-week-mini {
+    background: #c99738 !important;
+    color: #0b2239 !important;
+    border-color: #c99738 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  .wisdom-card {
+    border-inline-start-color: #c99738 !important;
+    box-shadow: none !important;
+  }
+}
