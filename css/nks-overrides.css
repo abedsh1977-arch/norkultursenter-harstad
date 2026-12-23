@@ -6829,3 +6829,15 @@ html[dir="rtl"] button#btn-open-monthly-plan {
   height: 14px;
   object-fit: contain;
 }
+
+
+/* --- nks-v11.23-stage2-encyclopedia-backtop-and-guide-cls --- */
+.enc-back-top-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+.ig-poster-viewer img,
+.ig-step-photo img {
+  height: auto;
+}

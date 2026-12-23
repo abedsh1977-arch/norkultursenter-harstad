@@ -1,0 +1,44 @@
+NOR KULTURSENTER HARSTAD — STAGE 2: QURAN READER, ENCYCLOPEDIA, GUIDES, QURAN SCHOOL & EUROSPAR (v11.23)
+=========================================================================================================
+Total files in package: 21 (strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is new in v11.23 (Execution Stage 2 of 4):
+ 1. HARSTAD DEALS COMPLETE 4x3 GRID (12 CHAINS): Added EUROSPAR / SPAR (Harstad Seljestad) with 3D glossy emblem (images/deals/deal-spar.webp) & official weekly flyer URL (https://spar.no/kundeavis).
+ 2. QURAN READER (ZERO AUDIO INTERRUPTION & PERFORMANCE):
+    - Surah search, Font size (+/-), Loop toggle, and Reading theme now update DOM directly without destroying <audio>!
+    - Persists font size (nks_qr_font), caches last 15 Mushaf pages in sessionStorage, adds 8s AbortController + no-referrer on alquran.cloud fetches, RTL-aware ArrowLeft/ArrowRight page navigation, and exposes window.NKS_STOP_QURAN_AUDIO.
+ 3. ISLAMIC ENCYCLOPEDIA & QAF AI:
+    - Added 200ms Debounce across all 5 Encyclopedia search inputs for buttery-smooth mobile typing.
+    - Added 9s AbortController + no-referrer on Qaf AI API fetch with graceful fallback to qaf.ai.
+    - Added '↑ Back to Top' button in all 9 languages inside #modal-encyclopedia.
+ 4. INTERACTIVE GUIDES (js/interactive-guides.js):
+    - Mutual audio stop with Quran Reader (#qr-surah-audio) + Safari/iOS speechSynthesis.resume() safeguard.
+    - Explicit width/height on poster (1191x1588) & step (960x540) images (zero CLS) + sanitizeVideoEmbedUrl & referrerpolicy on YouTube iframe.
+    - One-click ink-saving '🖨️ Print Poster (A4)' button in all 9 languages.
+ 5. QURAN SCHOOL (modal-quran-school):
+    - Added Weekly Syllabus WhatsApp share button, '📝 Register Student / Contact Quran School' CTA (pre-fills Contact subject automatically), lazy-loading on Knight photo, and 6-card Knight Archive collapse with Show All toggle.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [NEW] images/deals/deal-spar.webp
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
