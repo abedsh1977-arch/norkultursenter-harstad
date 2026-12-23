@@ -7185,3 +7185,184 @@ summary:focus-visible,
 .btn-enc-card-top {
   margin-inline-start: auto;
 }
+
+/* ==========================================================================
+   NKS v11.47 — STAGE 10: MOBILE TOP-BUTTON RE-ENGINEERING (7 CROWDED ZONES)
+   - Unified '⋯' Action Popover on crowded modal headers (<= 680px)
+   - Collapsible Quran Reader tools drawer ('⚙️') on mobile
+   - Single-row horizontal scroll categories + collapsible '🎛️' filters in Encyclopedia
+   - Compact <select> tab switcher in Admin Panel on mobile
+   - Clean narrow-phone <header> (<= 480px) & balanced Prayer Card actions
+   ========================================================================== */
+.nks-mob-act-trigger,
+.btn-qr-mob-tools,
+.btn-enc-mob-filters,
+.adm-mob-tab-bar {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  /* 1 & 2. Crowded Modal Headers -> Single Row (Title + '⋯' + '×') + Action Popover */
+  .modal-backdrop.has-mob-actions .modal-head {
+    position: relative !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    padding: 8px 10px !important;
+  }
+  .modal-backdrop.has-mob-actions .modal-head > h3 {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    font-size: 0.94rem !important;
+  }
+  .modal-backdrop.has-mob-actions .modal-head > h3 > span {
+    display: block !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .modal-backdrop.has-mob-actions .modal-head > div {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    flex-wrap: nowrap !important;
+  }
+  .modal-backdrop.has-mob-actions .nks-mob-act-trigger {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 34px !important;
+    height: 32px !important;
+    padding: 0 9px !important;
+    border-radius: 9px !important;
+    border: 1px solid #cbd7e6 !important;
+    background: #f8fbff !important;
+    color: #0b2239 !important;
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+    cursor: pointer !important;
+  }
+  .modal-backdrop.has-mob-actions .nks-mob-act-trigger[aria-expanded="true"] {
+    background: #0b2239 !important;
+    color: #f6dc9b !important;
+    border-color: #c99738 !important;
+  }
+  .modal-backdrop.has-mob-actions .nks-mob-act-menu {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 4px) !important;
+    inset-inline-end: 10px !important;
+    z-index: 60 !important;
+    min-width: 210px !important;
+    max-width: 88vw !important;
+    padding: 8px !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    border: 1.5px solid #c99738 !important;
+    box-shadow: 0 12px 30px rgba(11, 34, 57, 0.22) !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+  }
+  .modal-backdrop.has-mob-actions.is-mob-menu-open .nks-mob-act-menu {
+    display: flex !important;
+  }
+  .modal-backdrop.has-mob-actions .nks-mob-act-menu > button,
+  .modal-backdrop.has-mob-actions .nks-mob-act-menu > a,
+  .modal-backdrop.has-mob-actions .nks-mob-act-menu > div {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* 3. Quran Reader Collapsible Tools Drawer (collapsed by default on mobile!) */
+  #modal-quran-reader .btn-qr-mob-tools {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 4px 8px !important;
+    font-size: 0.78rem !important;
+    border-radius: 8px !important;
+  }
+  #modal-quran-reader:not(.is-qr-tools-open) .qr-toolbar,
+  #modal-quran-reader:not(.is-qr-tools-open) .qr-quick-bar,
+  #modal-quran-reader:not(.is-qr-tools-open) .qr-khatmah-bar {
+    display: none !important;
+  }
+
+  /* 4. Encyclopedia Mobile Declutter: Horizontal-Scroll Categories + Collapsible Filters */
+  #modal-encyclopedia .filter-pills {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    padding-bottom: 3px !important;
+  }
+  #modal-encyclopedia .filter-pills::-webkit-scrollbar {
+    display: none !important;
+  }
+  #modal-encyclopedia .filter-pills > .filter-pill {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+  #modal-encyclopedia .btn-enc-mob-filters {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    white-space: nowrap !important;
+  }
+  #modal-encyclopedia:not(.is-enc-filters-open) .dlg-filter-group {
+    display: none !important;
+  }
+
+  /* 5. Admin Panel Mobile Quick Tab Switcher */
+  #modal-admin-panel .adm-mob-tab-bar {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 0 10px !important;
+    padding: 6px 8px !important;
+    background: #f4f8fc !important;
+    border: 1px solid #cbd7e6 !important;
+    border-radius: 10px !important;
+  }
+  #modal-admin-panel .adm-mob-tab-bar select {
+    flex: 1 1 auto !important;
+    font-weight: 700 !important;
+    color: #0b2239 !important;
+    padding: 7px 10px !important;
+    border-radius: 8px !important;
+    border: 1px solid #c99738 !important;
+    background: #ffffff !important;
+  }
+  #modal-admin-panel .admin-tabs {
+    display: none !important;
+  }
+
+  /* 7. Prayer Card Balanced Action Row */
+  .prayer-share-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .prayer-share-row > button,
+  .prayer-share-row > a {
+    width: 100% !important;
+    justify-content: center !important;
+    padding-inline: 6px !important;
+    font-size: 0.78rem !important;
+  }
+}
+
+/* 6. Narrow Phone <header> Cleanup (<= 480px) */
+@media (max-width: 480px) {
+  #btn-install-app-top {
+    display: none !important;
+  }
+  .header-actions {
+    gap: 5px !important;
+  }
+  .btn-donate-top {
+    padding: 6px 9px !important;
+    font-size: 0.76rem !important;
+  }
+}

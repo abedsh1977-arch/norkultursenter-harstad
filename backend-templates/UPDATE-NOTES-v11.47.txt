@@ -1,0 +1,35 @@
+NOR KULTURSENTER HARSTAD — STAGE 10: MOBILE TOP-BUTTON RE-ENGINEERING (7 CROWDED ZONES) (v11.47)
+================================================================================================
+Total files: 20 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new in v11.47 (Stage 10):
+ 1. UNIFIED '⋯' ACTION POPOVER ON MOBILE (<= 680px) FOR 6 CROWDED MODALS:
+    - #modal-holidays, #modal-monthly-plan, #modal-article, #modal-mosque, #modal-encyclopedia, and #modal-admin-panel stay on a single clean row (Title + '⋯' + '×') on phones while preserving all individual buttons on desktop.
+ 2. QURAN READER COLLAPSIBLE '⚙️' TOOLS DRAWER ON MOBILE:
+    - Starts collapsed on phones so only the slim top nav bar sits above the Mushaf; tap '⚙️' to toggle toolbar, quick jumps & khatmah progress.
+ 3. ENCYCLOPEDIA MOBILE DECLUTTER:
+    - Horizontal-scroll single-row category pills + collapsible '🎛️' filters toggle so Card #1 appears immediately.
+ 4. ADMIN PANEL MOBILE QUICK TAB SWITCHER (<select>):
+    - Replaces the 4-row 14-tab wall on phones with a clean synced dropdown.
+ 5. NARROW-PHONE <header> & BALANCED PRAYER CARD ACTIONS (9 LANGUAGES, 100% CSP COMPLIANT).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
