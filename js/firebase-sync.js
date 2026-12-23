@@ -451,14 +451,112 @@
     window.NKS_STORE.applyCloudUpdate(patch);
   }
 
+  let _realtimeStarted = false;
+  let _galleryLoadedOnce = false;
+  let _galleryLoadPromise = null;
+  const PUB_CACHE_KEY = "nks_fb_pub_cache_v1";
+  const PUB_CACHE_TTL_MS = 10 * 60 * 1000;
+
+  function readPublicSessionCache() {
+    try {
+      const raw = sessionStorage.getItem(PUB_CACHE_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      if (!obj || typeof obj.ts !== "number" || (Date.now() - obj.ts) > PUB_CACHE_TTL_MS) return null;
+      return obj;
+    } catch { return null; }
+  }
+
+  function writePublicSessionCache() {
+    try {
+      if (!hasCloudMeta || !lastCloudMeta) return;
+      sessionStorage.setItem(PUB_CACHE_KEY, JSON.stringify({
+        ts: Date.now(),
+        meta: lastCloudMeta,
+        news: cloudNewsMap
+      }));
+    } catch {}
+  }
+
+  function loadPublicOnceSparkOptimized() {
+    if (!db) return Promise.resolve();
+    const cached = readPublicSessionCache();
+    if (cached && cached.meta) {
+      hasCloudMeta = true;
+      lastCloudMeta = cached.meta;
+      cloudNewsMap = cached.news || {};
+      if (!pushing) {
+        applyCloudStateToStore(false);
+        if (!isDirty()) updateStatusBadge("synced");
+      }
+      return Promise.resolve();
+    }
+    return Promise.all([
+      db.collection(COL_META).doc(DOC_META).get(),
+      db.collection(COL_NEWS).get()
+    ]).then(([metaDoc, newsSnap]) => {
+      if (metaDoc && metaDoc.exists) {
+        hasCloudMeta = true;
+        lastCloudMeta = metaDoc.data();
+      } else {
+        hasCloudMeta = false;
+      }
+      const nextMap = {};
+      if (newsSnap) {
+        newsSnap.forEach((doc) => {
+          const d = doc.data();
+          if (d && d.id) nextMap[d.id] = d;
+        });
+      }
+      cloudNewsMap = nextMap;
+      if (hasCloudMeta) {
+        writePublicSessionCache();
+        if (!pushing) {
+          applyCloudStateToStore(false);
+          if (!isDirty()) updateStatusBadge("synced");
+        }
+      } else if (!isDirty()) {
+        updateStatusBadge("empty");
+      }
+    }).catch((err) => {
+      console.warn("Firebase public load error:", err);
+      updateStatusBadge("error", err && err.code ? err.code : "Firestore");
+    });
+  }
+
+  function ensureGalleryLoaded() {
+    if (!db || _galleryLoadedOnce || _realtimeStarted) return Promise.resolve(false);
+    if (_galleryLoadPromise) return _galleryLoadPromise;
+    _galleryLoadPromise = db.collection(COL_GALLERY).get().then((snap) => {
+      const nextMap = {};
+      snap.forEach((doc) => {
+        nextMap[doc.id] = doc.data();
+      });
+      cloudGalleryMap = nextMap;
+      _galleryLoadedOnce = true;
+      if (!pushing && hasCloudMeta) {
+        applyCloudStateToStore(false);
+      }
+      return true;
+    }).catch((err) => {
+      console.warn("Firebase lazy gallery error:", err);
+      _galleryLoadPromise = null;
+      return false;
+    });
+    return _galleryLoadPromise;
+  }
+
   function startListeners() {
-    if (!db) return;
+    if (!db || _realtimeStarted) return;
+    _realtimeStarted = true;
+    _galleryLoadedOnce = true;
 
     db.collection(COL_META).doc(DOC_META).onSnapshot(
       (doc) => {
         if (doc.exists) {
           hasCloudMeta = true;
           lastCloudMeta = doc.data();
+          writePublicSessionCache();
           if (!pushing) {
             applyCloudStateToStore(false);
             if (!isDirty()) updateStatusBadge("synced");
@@ -482,6 +580,7 @@
           if (d && d.id) nextMap[d.id] = d;
         });
         cloudNewsMap = nextMap;
+        writePublicSessionCache();
         if (!pushing && hasCloudMeta) {
           applyCloudStateToStore(false);
         }
@@ -1005,10 +1104,11 @@
       db = window.firebase.firestore(mainApp);
       ready = true;
       updateStatusBadge("connecting");
-      startListeners();
+      loadPublicOnceSparkOptimized();
 
       if (typeof window.firebase.auth === "function") {
         window.firebase.auth().onAuthStateChanged((user) => {
+          if (user) startListeners();
           renderAdminSyncBanner();
           if (user && String(user.email || "").toLowerCase() === SUPER_ADMIN_EMAIL) {
             loadAdminRegistryPrivate().then((cloudUsers) => {
@@ -1064,6 +1164,7 @@
     syncAuditLogPrivate,
     loadAuditLogPrivate,
     sendPasswordReset,
+    ensureGalleryLoaded,
     refreshBadge: () => updateStatusBadge(lastStatus, lastErrorMsg)
   };
 

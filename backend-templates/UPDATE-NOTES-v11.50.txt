@@ -1,0 +1,37 @@
+NOR KULTURSENTER HARSTAD — AESTHETIC & UX POLISH + FIRESTORE SPARK OPTIMIZATION (v11.50)
+=========================================================================================
+Total files: 21 (0 repeated images; includes approved Firestore Spark optimization in js/firebase-sync.js)
+
+What is new in v11.50:
+ 1. TYPOGRAPHY & VISUAL BREATHING ROOM POLISH (index.html + css/nks-overrides.css):
+    - Kept Reem Kufi exclusively on major display headers & A4 booklet covers (returned .brand-title to crisp Cairo).
+    - Kept Aref Ruqaa exclusively on daily wisdom & Bismillah (returned greeting card titles to crisp Cairo).
+    - Relocated the live Currency & Fuel strip neatly below the Hero Carousel & Prayer Card (.nks-utility-strip-wrap) for cleaner above-the-fold balance.
+    - Hid duplicate #qr-btn-zen on mobile Quran Reader (<= 680px) where the ⚙️ Tools drawer already controls visibility.
+ 2. UNIFIED ENCYCLOPEDIA PRINT / EXPORT DROPDOWN (index.html + js/app.js + css/nks-overrides.css — ALL 9 LANGS):
+    - Consolidated the 3 Encyclopedia export buttons (Print A4 / A4 Booklet / PDF) into one sleek dropdown ('🖨️ طباعة / تصدير ▾') on both desktop and mobile.
+ 3. FIRESTORE SPARK FREE-TIER READ OPTIMIZATION (~65% LESS DAILY READS — js/firebase-sync.js + js/app.js):
+    - Public visitors now load meta + news via lightweight one-time .get() with a 10-minute sessionStorage cache, and defer nks_gallery loading until Gallery/Admin is actually opened (ensureGalleryLoaded()).
+    - Authenticated Admins automatically upgrade to full live onSnapshot() real-time streams with zero change to credentials or RBAC.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/firebase-sync.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

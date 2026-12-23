@@ -7385,7 +7385,6 @@ summary:focus-visible,
 }
 
 /* Arabic Heritage Display Typography */
-html[lang="ar"] .brand-title,
 html[lang="ar"] .hero-title,
 html[lang="ar"] .section-title,
 html[lang="ar"] .carousel-caption h2 {
@@ -7394,8 +7393,7 @@ html[lang="ar"] .carousel-caption h2 {
 }
 html[lang="ar"] .wisdom-arabic,
 html[lang="ar"] .bismillah-banner,
-html[lang="ar"] .qr-bismillah,
-html[lang="ar"] .occasion-card.is-greeting .occasion-title {
+html[lang="ar"] .qr-bismillah {
   font-family: var(--font-ruqaa) !important;
   line-height: 1.75 !important;
 }
@@ -7429,4 +7427,51 @@ html[lang="fa"] .enc-quote-text {
 .section-kicker,
 .doc-a4-sec-pill {
   color: var(--nks-bronze-head) !important;
+}
+
+/* ==========================================================================
+   NKS v11.50 — INDEPENDENT AESTHETIC & UX POLISH
+   - Cleaner above-the-fold breathing room (Fuel/FX strip below Hero)
+   - Unified Encyclopedia Print / Export dropdown (Desktop & Mobile)
+   - Hide duplicate Zen toggle on mobile Quran Reader (⚙️ Tools already handles it)
+   ========================================================================== */
+.nks-utility-strip-wrap {
+  padding: 6px 0 4px;
+  background: transparent;
+}
+.nks-utility-strip-wrap .currency-strip-row {
+  margin: 0 auto !important;
+  padding: 6px 0 !important;
+}
+.enc-export-drop {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.enc-export-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-end: 0;
+  z-index: 65;
+  min-width: 195px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1.5px solid #c99738;
+  box-shadow: 0 12px 28px rgba(11, 34, 57, 0.22);
+  flex-direction: column;
+  gap: 6px;
+}
+.enc-export-drop.is-open .enc-export-menu {
+  display: flex;
+}
+.enc-export-menu > button {
+  width: 100%;
+  justify-content: flex-start;
+}
+@media (max-width: 680px) {
+  #modal-quran-reader #qr-btn-zen {
+    display: none !important;
+  }
 }
