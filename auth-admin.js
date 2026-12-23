@@ -11,6 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
+  window.__NKS_VER_AUTH = "11.19";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -2334,8 +2335,9 @@
         detail: cleanDetail
       };
       STORE.publicationsAuditLog.unshift(_pubEntry);
+      let _cloudPushP = Promise.resolve(false);
       if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.pushPubAuditEntry === "function") {
-        window.NKS_FIREBASE.pushPubAuditEntry(_pubEntry);
+        _cloudPushP = window.NKS_FIREBASE.pushPubAuditEntry(_pubEntry);
       }
       if (STORE.publicationsAuditLog.length > 500) {
         STORE.publicationsAuditLog.length = 500;
@@ -2354,7 +2356,10 @@
         }
         localStorage.setItem(STORAGE_KEY, JSON.stringify(snap));
       } catch {}
-    } catch {}
+      return _cloudPushP;
+    } catch {
+      return Promise.resolve(false);
+    }
   }
 
   function mergeCloudPubAuditItems(cloudItems) {
@@ -2399,15 +2404,33 @@
     return hasBucket && !!(window.NKS_FIREBASE && typeof window.NKS_FIREBASE.uploadDataUrl === "function");
   }
 
-  async function uploadMediaToCloudOrKeep(dataUrl, folderName, fileNameHint) {
+  async function uploadMediaToCloudOrKeep(dataUrl, folderName, fileNameHint, onProgress) {
     if (typeof dataUrl !== "string" || !dataUrl.startsWith("data:")) return dataUrl;
     if (!isCloudStorageUploadActive()) return dataUrl;
     try {
       const bucket = String((STORE.settings && STORE.settings.firebaseStorageBucket) || "").trim();
-      const cloudUrl = await window.NKS_FIREBASE.uploadDataUrl(dataUrl, folderName || "uploads", bucket, fileNameHint);
+      const cloudUrl = await window.NKS_FIREBASE.uploadDataUrl(dataUrl, folderName || "uploads", bucket, fileNameHint, onProgress);
       if (cloudUrl && /^https:\/\//i.test(cloudUrl)) return cloudUrl;
     } catch {}
     return dataUrl;
+  }
+
+  async function cleanupOrphanCloudUrls(urls) {
+    try {
+      if (!Array.isArray(urls) || !urls.length) return 0;
+      if (!window.NKS_FIREBASE || typeof window.NKS_FIREBASE.deleteStorageUrl !== "function") return 0;
+      const bucket = String((STORE.settings && STORE.settings.firebaseStorageBucket) || "").trim();
+      let deleted = 0;
+      for (const u of urls) {
+        if (typeof u === "string" && /^https:\/\/firebasestorage\.googleapis\.com\//i.test(u)) {
+          const ok = await window.NKS_FIREBASE.deleteStorageUrl(u, bucket);
+          if (ok) deleted++;
+        }
+      }
+      return deleted;
+    } catch {
+      return 0;
+    }
   }
 
   // Firebase Cloud Storage Upload Adapter (automatically uses configured bucket or Firebase project default)
@@ -2730,7 +2753,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.18" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.19" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3690,7 +3713,7 @@
       s.onerror = () => res(false);
       document.head.appendChild(s);
     });
-    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.18").then((okPanel) => {
+    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.19").then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;
@@ -3785,7 +3808,7 @@
   }
 
   window.__NKS_ADM_BRIDGE = {
-    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice, logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive,
+    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice, logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive, cleanupOrphanCloudUrls,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,

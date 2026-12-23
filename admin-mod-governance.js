@@ -9,7 +9,7 @@
     LANGS, STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG,
     normalizeGalleryCategory, restoreDefaultGalleryPhotos, cleanupGallerySmart,
     markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice,
-    logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive,
+    logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive, cleanupOrphanCloudUrls,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
@@ -600,7 +600,7 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.18" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.19" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
         <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
@@ -1069,7 +1069,7 @@
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.18" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.19" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -1558,6 +1558,8 @@
           STORE.settings.deals.splice(Math.min(origIdx, STORE.settings.deals.length), 0, removed);
           logPublicationEvent("restore", "deals", pickLang(removed.title, lang) || removed.storeName || removed.id, removed.id, "undo");
           saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplaySafe(); renderAdminWorkspaceChrome();
+        }, () => {
+          if (removed && removed.image) cleanupOrphanCloudUrls([removed.image]);
         });
       }
     }));
@@ -1627,7 +1629,7 @@
 
       const rowsHtml = allRows.map(st => {
         const isVis = st.isCustom ? (st.visible !== false && !hiddenSet.has(st.id)) : (!hiddenSet.has(st.id) && !(cms.weeklyStoreOverrides[st.id] && cms.weeklyStoreOverrides[st.id].hidden));
-        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=11.18";
+        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=11.19";
         return `
           <tr data-wkm-row="${escapeHtml(st.id)}">
             <td style="white-space:nowrap;">
@@ -2701,8 +2703,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.18" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.18" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.19" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.19" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
@@ -4845,6 +4847,7 @@
                   : (({nb:"💾 Lokal",en:"💾 Local",ar:"💾 محلي",ur:"💾 مقامی",fa:"💾 محلی",ps:"💾 محلي",so:"💾 Maxalli",tr:"💾 Yerel",ku:"💾 Herêmî"})[lang] || "💾 Local"))
           )}</span>
           <button type="button" class="btn btn-primary btn-sm" id="pub-arch-sync-cloud">☁️ ${escapeHtml(({nb:"Hent fra skyen",en:"Sync from Cloud",ar:"تحديث من السحابة",ur:"کلاؤڈ سے لائیں",fa:"دریافت از ابر",ps:"له ورېځې تازه کړئ",so:"Ka keen Cloud",tr:"Buluttan Eşitle",ku:"Ji Ewr Bîne"})[lang] || "Sync Cloud")}</button>
+          <button type="button" class="btn btn-outline btn-sm" id="pub-arch-test-event">🧪 ${escapeHtml(({nb:"Test logghendelse",en:"Test Log Event",ar:"اختبار تسجيل حدث تجريبي",ur:"تجرباتی اندراج ٹیسٹ",fa:"تست ثبت رویداد آزمایشی",ps:"د ازمایښتي ریکارډ چک",so:"Tijaabi Diiwaangelinta",tr:"Test Kaydı Oluştur",ku:"Tomara Ceribandinê"})[lang] || "Test Event")}</button>
           <button type="button" class="btn btn-gold btn-sm" id="pub-arch-export-csv" ${filtered.length ? "" : "disabled"}>${escapeHtml(P.csvBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm" id="pub-arch-print" ${filtered.length ? "" : "disabled"}>${escapeHtml(P.printBtn)}</button>
           <button type="button" class="btn btn-danger btn-sm" id="pub-arch-clear" ${allLogs.length ? "" : "disabled"}>${escapeHtml(P.clearBtn)}</button>
@@ -4929,7 +4932,7 @@
       pr.innerHTML = `
         <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:6mm;color:#000;">
           <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-            <img src="images/logo-main.png?v=11.18" class="print-keep-color" style="width:48px;height:48px;object-fit:contain;" alt="Logo" />
+            <img src="images/logo-main.png?v=11.19" class="print-keep-color" style="width:48px;height:48px;object-fit:contain;" alt="Logo" />
             <div>
               <h2 style="margin:0;font-size:13pt;color:#0b2239;">${escapeHtml(P.head)}</h2>
               <div style="font-size:8.5pt;color:#444;">Nor Kultursenter Harstad • ${escapeHtml(getHarstadTodayISO())} (${filtered.length})</div>
@@ -4982,6 +4985,29 @@
     };
 
     document.getElementById("pub-arch-sync-cloud")?.addEventListener("click", () => pullCloudAudit(true));
+
+    document.getElementById("pub-arch-test-event")?.addEventListener("click", async () => {
+      const testId = "test_" + Date.now().toString(36);
+      const testTitleMap = {
+        nb: "[TEST] Verifisering av lokal & sky-logg",
+        en: "[TEST] Local & Cloud Audit Verification",
+        ar: "[تجريبي] اختبار سلامة الأرشفة المحلية والسحابية",
+        ur: "[ٹیسٹ] مقامی اور کلاؤڈ آرکائیو جانچ",
+        fa: "[آزمایشی] بررسی سلامت بایگانی محلی و ابری",
+        ps: "[ازمایښتي] د محلي او سحابي آرشیف چک",
+        so: "[TIJAABO] Xaqiijinta Diiwaanka",
+        tr: "[TEST] Yerel & Bulut Arşiv Doğrulaması",
+        ku: "[CERIBANDIN] Piştrastkirina Arşîvê"
+      };
+      const pushed = await logPublicationEvent("add", "news", testTitleMap[lang] || testTitleMap.nb, testId, "Diagnostic Test");
+      if (pushed) {
+        _pubArchCloudStatus = "synced";
+        toast(lang === "ar" ? "✅ تم التسجيل بنجاح محلياً وفي سحابة Firestore (nks_pub_audit)!" : "✅ Logged locally AND synced to Firestore (nks_pub_audit)!", "success");
+      } else {
+        toast(lang === "ar" ? "💾 تم التسجيل محلياً — تأكد من نشر قاعدة nks_pub_audit في Firestore للمزامنة السحابية." : "💾 Logged locally — publish nks_pub_audit rule in Firestore for cloud sync.", "warn");
+      }
+      renderAdmPubArchive();
+    });
 
     if (!_pubArchCloudSynced && window.NKS_FIREBASE && typeof window.NKS_FIREBASE.fetchPubAuditCloud === "function") {
       _pubArchCloudSynced = true;

@@ -9,7 +9,7 @@
     LANGS, STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG,
     normalizeGalleryCategory, restoreDefaultGalleryPhotos, cleanupGallerySmart,
     markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice,
-    logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive,
+    logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive, cleanupOrphanCloudUrls,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
@@ -624,7 +624,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.18" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.19" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -775,7 +775,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.18" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=11.19" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -1754,7 +1754,14 @@
         if (!f) return;
         const r = new FileReader();
         r.onload = async (ev) => {
-          mr.planPdfUrl = await uploadMediaToCloudOrKeep(ev.target.result, "mosque_pdf", f.name);
+          const stP = document.getElementById("adm-mq-status");
+          mr.planPdfUrl = await uploadMediaToCloudOrKeep(ev.target.result, "mosque_pdf", f.name, (pct) => {
+            if (stP) {
+              stP.className = "alert-box alert-info";
+              stP.style.display = "block";
+              stP.innerHTML = `<div class="adm-up-prog-wrap"><span>☁️ ${escapeHtml(f.name)}</span><strong dir="ltr">${pct}%</strong><div class="adm-up-prog-bar"><div style="width:${pct}%;"></div></div></div>`;
+            }
+          });
           mr.planPdfName = f.name;
           saveStore(false, ["settings"]);
           renderMosqueRenovationEditor();
@@ -2125,7 +2132,12 @@
         }
         const r = new FileReader();
         r.onload = async (e2) => {
-          draftArchivePdfUrl = await uploadMediaToCloudOrKeep(e2.target.result, "archive_pdf", f.name);
+          draftArchivePdfUrl = await uploadMediaToCloudOrKeep(e2.target.result, "archive_pdf", f.name, (pct) => {
+            if (infoEl) {
+              infoEl.style.color = "var(--andalus-deep)";
+              infoEl.innerHTML = `<div class="adm-up-prog-wrap"><span>☁️ ${escapeHtml(f.name)}</span><strong dir="ltr">${pct}%</strong><div class="adm-up-prog-bar"><div style="width:${pct}%;"></div></div></div>`;
+            }
+          });
           draftArchivePdfName = f.name;
           const isCloud = /^https:\/\//i.test(String(draftArchivePdfUrl || ""));
           if (infoEl) { infoEl.style.color = "var(--success)"; infoEl.textContent = `${isCloud ? "☁️ " : "📄 "}${f.name} (${Math.round(f.size / 1024)} KB)`; }

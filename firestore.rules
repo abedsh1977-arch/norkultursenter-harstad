@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Super-Admin helper: authorized via registered Super-Admin email or Custom Claim
+    function isSuperAdmin() {
+      return request.auth != null && (
+        request.auth.token.superAdmin == true ||
+        (request.auth.token.email != null && request.auth.token.email.lower() == 'abedsh1977@gmail.com')
+      );
+    }
+
+    // Active Admin helper: Super-Admin, Custom Claim admin, or active delegated admin in nks_admins/{uid}
+    // Live lookup guarantees instant revocation the moment Super-Admin disables or removes a sub-user.
+    function isActiveAdmin() {
+      return isSuperAdmin() || (
+        request.auth != null && (
+          request.auth.token.admin == true ||
+          (exists(/databases/$(database)/documents/nks_admins/$(request.auth.uid))
+            && get(/databases/$(database)/documents/nks_admins/$(request.auth.uid)).data.active == true)
+        )
+      );
+    }
+
+    // 1. Public site metadata, sharded news, and sharded gallery
+    match /nks_public/{docId} {
+      allow read: if true;
+      allow write: if isActiveAdmin();
+    }
+
+    match /nks_news/{docId} {
+      allow read: if true;
+      allow write: if isActiveAdmin();
+    }
+
+    match /nks_gallery/{docId} {
+      allow read: if true;
+      allow write: if isActiveAdmin();
+    }
+
+    // 2. Delegated admin profiles & instant revocation registry
+    match /nks_admins/{uid} {
+      allow read: if isSuperAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow write: if isSuperAdmin();
+    }
+
+    // 3. Harstad Community Fuel Prices (6 official stations validated)
+    match /nks_fuel/{stationId} {
+      allow read: if true;
+      allow create, delete: if isActiveAdmin();
+      allow update: if isActiveAdmin() || (
+        stationId in [
+          'fs_unox_seljestad',
+          'fs_circlek_harstad',
+          'fs_yx_harstad',
+          'fs_st1_bergseng',
+          'fs_st1_asby',
+          'fs_circlek_kanebogen'
+        ]
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['diesel', 'petrol95', 'updatedAt', 'updatedBy'])
+        && request.resource.data.diesel is number
+        && request.resource.data.diesel >= 12 && request.resource.data.diesel <= 45
+        && request.resource.data.petrol95 is number
+        && request.resource.data.petrol95 >= 12 && request.resource.data.petrol95 <= 45
+        && request.resource.data.updatedAt is string
+        && request.resource.data.updatedAt.size() >= 10 && request.resource.data.updatedAt.size() <= 40
+        && request.resource.data.updatedBy is string
+        && request.resource.data.updatedBy.size() <= 40
+      );
+    }
+
+    // 4. Strictly private GDPR members, pledges, audit logs & last stable snapshots (Super-Admin only)
+    match /nks_private/{docId} {
+      allow read, write: if isSuperAdmin();
+    }
+
+    // 4B. Publications Audit Archive (Add / Edit / Delete / Restore — read & clear strictly Super-Admin ONLY)
+    match /nks_pub_audit/{docId} {
+      allow create: if isActiveAdmin()
+        && request.resource.data.keys().hasAll(['id', 'ts', 'createdAtMs', 'user', 'action', 'section', 'title'])
+        && request.resource.data.action in ['add', 'edit', 'delete', 'restore'];
+      allow read, delete: if isSuperAdmin();
+      allow update: if false;
+    }
+
+    // 5. Default deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
