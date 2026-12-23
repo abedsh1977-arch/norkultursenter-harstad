@@ -1,0 +1,43 @@
+NOR KULTURSENTER HARSTAD — QURAN EXACT VIEWPORT FIT, ZERO-CHROME PAGINATED A4 PRINT & AUDIT MAINTENANCE (v11.35)
+=================================================================================================================
+Total files in package: 22 (ZERO repeated images; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is fixed & enhanced in v11.35:
+ 1. QURAN READER EXACT VIEWPORT FIT (Mobile & Desktop — fixes scrolling past top buttons):
+    - Locked #modal-quran-reader to exact screen height (96dvh on mobile) with a compact single-row header (reclaiming ~80px), pinned top navigation bar (Forrige / Side / Neste / Fokus NEVER scroll out of view), and inner-scroll #qr-book-stage with automatic scroll-to-top on every page turn.
+    - Added fitQuranStageToViewport(): in Book (Mushaf) mode, auto-scales font & line-height cleanly so the FULL Mushaf page fits inside the available viewport with zero scrolling (while A+/A- manual zoom still overrides & now also resizes Arabic text in Translation mode).
+ 2. ZERO BROWSER HEADER/URL CHROME + GUARANTEED PINNED FOOTER & PAGE NUMBERS ('1 / 2', '2 / 2') ON EVERY PAGE:
+    - Upgraded css/print.css to @page { size: A4 portrait; margin: 0 !important; } — 100% eliminates Chrome/Edge/Safari's automatic date ('12/23/26'), tab title ('Nor Kultursenter Harstad — Strandgata 19'), and bottom '?_refresh=' URL.
+    - Replaced unreliable browser @bottom margin boxes with true physical 210mm x 296.4mm flex A4 pages (paginatePrintDocToA4Sheets() in js/app.js & greetings-page.js): official Header repeats at the top of every page, and the 3-column Footer (Direct URL | '1 / N' | Org Name) is mathematically pinned at the exact physical bottom of EVERY page (including short last pages and single Encyclopedia cards!).
+ 3. ALL 5 SITE AUDIT MAINTENANCE FIXES:
+    - Instant print sandbox launch (bound iframe 'load' listener BEFORE idoc.open(), removing ~1.8s delay).
+    - Full print & mobile A4 PDF parity on standalone greetings.html (exportStandaloneGreetingA4Pdf + fitWmm + A4 sandbox).
+    - Added '⬇️ PDF' track button (#btn-dlg-pdf-track) across all 3 Encyclopedia tracks + auto-hid redundant extra PDF buttons on small touch screens where Print already generates PDF.
+    - Defined & exported stopQuranAudio() / window.NKS_STOP_QURAN_AUDIO for complete bidirectional audio mutual exclusion (Adhan <-> Quran <-> Interactive Guides).
+    - Cleaned superseded legacy CSS watermark/article photo blocks & fixed scripts/qa-predeploy.mjs regex newline escape.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs

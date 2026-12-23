@@ -202,6 +202,9 @@ const helperChecks = [
   ['js/app.js', /function\s+buildPrintLayoutHtml\s*\(/, 'buildPrintLayoutHtml()'],
   ['js/app.js', /function\s+waitForPrintRootImages\s*\(/, 'waitForPrintRootImages()'],
   ['js/app.js', /function\s+escapeCssPrintStr\s*\(/, 'escapeCssPrintStr()'],
+  ['js/app.js', /function\s+paginatePrintDocToA4Sheets\s*\(/, 'paginatePrintDocToA4Sheets()'],
+  ['js/app.js', /function\s+fitQuranStageToViewport\s*\(/, 'fitQuranStageToViewport()'],
+  ['js/app.js', /function\s+stopQuranAudio\s*\(/, 'stopQuranAudio()'],
   ['js/admin-panel.js', /function\s+toast\s*\(/, 'toast()'],
   ['js/admin-mod-governance.js', /function\s+toast\s*\(/, 'toast()']
 ];
@@ -233,7 +236,7 @@ if (fs.existsSync(authPath)) {
     }
   }
   for (const lc of ['fa', 'ps']) {
-    const ml = authTxt.match(new RegExp(`window\\.NKS_I18N\\.${lc}\\s*=\\s*\\{[^\n]*?\\.\\.\\.(\\{.*?\\})\\s*\\};`));
+    const ml = authTxt.match(new RegExp(`window\\.NKS_I18N\\.${lc}\\s*=\\s*\\{[^\\n]*?\\.\\.\\.(\\{.*?\\})\\s*\\};`));
     if (!ml) {
       errors.push(`Missing window.NKS_I18N.${lc} definition in js/auth-admin.js`);
     } else {

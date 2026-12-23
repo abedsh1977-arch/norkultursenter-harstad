@@ -1224,14 +1224,7 @@
     .article-inline-img-wrap {
       position: relative !important;
     }
-    /* Legacy .img-watermark moved to unified v11.32 block below */
-    #hero-carousel .img-watermark { --wm-size: 74px; --wm-offset: 10px; }
-    .article-inline-img-wrap .img-watermark { --wm-size: 72px; --wm-offset: 10px; }
-    .occasion-thumb-wrap .img-watermark { --wm-size: 34px; --wm-offset: 5px; opacity: 0.92 !important; }
-    @media (max-width: 768px) {
-      #hero-carousel .img-watermark,
-      .article-inline-img-wrap .img-watermark { --wm-size: 58px; --wm-offset: 8px; }
-    }
+    /* Legacy watermark sizes cleaned up in v11.35 — controlled by unified block below */
     .date-with-ico {
       display: inline-flex !important;
       align-items: center !important;
@@ -6719,20 +6712,7 @@ summary:focus-visible,
 }
 
 /* 2. Responsive Full-Width Images with Strict Natural Aspect-Ratio Preservation (Zero Distortion / Zero Unwanted Cropping) */
-/* A) Article cover & inline photos: span full page/modal width while preserving exact natural aspect ratio */
-.article-inline-img-wrap {
-  width: 100%;
-  background: #f8fafc;
-  text-align: center;
-}
-.article-inline-img-wrap > img.inline-photo {
-  width: 100% !important;
-  max-width: 100% !important;
-  height: auto !important;
-  max-height: none !important;
-  object-fit: contain !important;
-  display: block !important;
-}
+/* A) Article photo rules consolidated in unified block below (v11.35 cleanup) */
 .article-content-block img:not(.img-watermark):not(.nks-ico-inline):not(.btn-ico-inline):not(.wa-ico-img):not(.act-ico-img):not(.date-ico-inline) {
   max-width: 100%;
   height: auto;
@@ -6961,3 +6941,173 @@ summary:focus-visible,
   color: #6b4708;
 }
 /* Print styles extracted to dedicated css/print.css (media="print") in v11.34 */
+
+/* ==========================================================================
+   NKS v11.35 — QURAN READER EXACT VIEWPORT FIT (PINNED TOP NAV + ZERO LOST
+   BUTTONS) & MOBILE MODAL DECLUTTER
+   ========================================================================== */
+#modal-quran-reader .modal-dialog {
+  display: flex !important;
+  flex-direction: column !important;
+  height: min(94dvh, 920px) !important;
+  max-height: 94dvh !important;
+  overflow: hidden !important;
+}
+#modal-quran-reader .modal-head {
+  flex: 0 0 auto !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  padding: 8px 14px !important;
+}
+#modal-quran-reader .modal-head > h3 {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+}
+#modal-quran-reader #quran-reader-modal-title {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: block !important;
+}
+#modal-quran-reader .modal-head > div {
+  flex: 0 0 auto !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
+}
+#modal-quran-reader #btn-open-quran-external {
+  white-space: nowrap !important;
+  padding: 4px 10px !important;
+  font-size: 0.76rem !important;
+}
+#modal-quran-reader #quran-reader-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  padding: 8px 12px 10px !important;
+}
+#modal-quran-reader .qr-toolbar,
+#modal-quran-reader .qr-quick-bar,
+#modal-quran-reader .qr-khatmah-bar,
+#modal-quran-reader .qr-audio-bar,
+#modal-quran-reader .qr-top-nav-bar,
+#modal-quran-reader .qr-nav-bar {
+  flex: 0 0 auto !important;
+}
+#modal-quran-reader .qr-top-nav-bar {
+  margin: 0 0 6px !important;
+}
+#modal-quran-reader #qr-book-stage {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 8px !important;
+}
+#modal-quran-reader .qr-book-spread {
+  flex: 1 0 auto !important;
+  min-height: 0 !important;
+}
+#modal-quran-reader .qr-mushaf-page {
+  min-height: 0 !important;
+  height: 100% !important;
+  padding: 10px 12px !important;
+}
+#modal-quran-reader .qr-page-frame {
+  padding: 10px 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+#modal-quran-reader .qr-page-meta {
+  padding-bottom: 5px !important;
+  margin-bottom: 8px !important;
+}
+#modal-quran-reader .qr-page-foot {
+  margin-top: 6px !important;
+  font-size: 0.76rem !important;
+}
+
+@media (max-width: 680px) {
+  #modal-quran-reader {
+    padding: 4px !important;
+  }
+  #modal-quran-reader .modal-dialog {
+    width: 98vw !important;
+    max-width: 98vw !important;
+    height: 96dvh !important;
+    max-height: 96dvh !important;
+    border-radius: 14px !important;
+  }
+  #modal-quran-reader .modal-head {
+    padding: 6px 10px !important;
+  }
+  #modal-quran-reader .modal-head h3 {
+    font-size: 0.9rem !important;
+  }
+  #modal-quran-reader #btn-open-quran-external {
+    padding: 3px 8px !important;
+    font-size: 0.7rem !important;
+  }
+  #modal-quran-reader #quran-reader-body {
+    padding: 6px 8px 8px !important;
+  }
+  #modal-quran-reader .qr-toolbar {
+    max-height: 28dvh;
+    overflow-y: auto;
+    margin-bottom: 5px !important;
+  }
+  #modal-quran-reader .qr-quick-bar,
+  #modal-quran-reader .qr-khatmah-bar {
+    margin-bottom: 5px !important;
+  }
+  #modal-quran-reader #qr-book-stage {
+    padding: 6px !important;
+    border-radius: 12px !important;
+  }
+  #modal-quran-reader .qr-mushaf-page {
+    padding: 7px 8px !important;
+  }
+  #modal-quran-reader .qr-page-frame {
+    padding: 8px 9px !important;
+  }
+  #modal-quran-reader .qr-trans-list {
+    gap: 7px !important;
+  }
+  #modal-quran-reader .qr-trans-row {
+    padding: 8px 10px !important;
+  }
+  #modal-quran-reader .qr-trans-ar {
+    line-height: 1.95 !important;
+    margin-bottom: 4px !important;
+  }
+  #modal-quran-reader .qr-trans-txt {
+    font-size: 0.86rem !important;
+    line-height: 1.5 !important;
+    padding-top: 5px !important;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  #modal-quran-reader .modal-dialog {
+    height: 96dvh !important;
+    max-height: 96dvh !important;
+  }
+  #modal-quran-reader .qr-toolbar {
+    max-height: 22dvh;
+    overflow-y: auto;
+  }
+}
+
+/* On mobile/tablet touch screens, Print buttons already produce A4 PDF directly; hide duplicate extra PDF buttons (keep Monthly Plan PDF!) */
+@media (pointer: coarse) and (max-width: 768px) {
+  .btn-pdf-save:not(#btn-download-monthly-pdf) {
+    display: none !important;
+  }
+}

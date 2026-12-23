@@ -120,9 +120,164 @@
         ku: { more: "Zêdetir bixwîne", less: "Kêmtir", pngBtn: "🖼️ Kart", pngTitle: "Karta Wêne (PNG)", printBtn: "🖨️", printTitle: "Çap bike (A4)", condLine: "İnna lîllahî we înna îleyhî racîûn" }
       };
 
+      function isMobileOrTabletGp() {
+        try {
+          if (typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || "")) return true;
+          if (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(pointer: coarse)").matches && window.innerWidth <= 1024) return true;
+        } catch {}
+        return false;
+      }
+
+      function loadImgGp(src) {
+        return new Promise((res) => {
+          if (!src) { res(null); return; }
+          const raw = String(src).trim();
+          const isLocal = raw.startsWith("data:") || raw.startsWith("blob:") || !/^https?:\/\//i.test(raw) || raw.startsWith(location.origin);
+          const im = new Image();
+          if (!isLocal) im.crossOrigin = "anonymous";
+          im.onload = () => res(im.naturalWidth > 0 ? im : null);
+          im.onerror = () => {
+            if (!isLocal && typeof fetch === "function") {
+              fetch(raw, { mode: "cors" }).then(r => r.ok ? r.blob() : null).then(bl => {
+                if (!bl) { res(null); return; }
+                const bu = URL.createObjectURL(bl);
+                const im2 = new Image();
+                im2.onload = () => { URL.revokeObjectURL(bu); res(im2.naturalWidth > 0 ? im2 : null); };
+                im2.onerror = () => { URL.revokeObjectURL(bu); res(null); };
+                im2.src = bu;
+              }).catch(() => res(null));
+            } else { res(null); }
+          };
+          im.src = raw;
+        });
+      }
+
+      function wrapJpegAsA4PdfGp(jpegUint8, imgWidth, imgHeight) {
+        const enc = new TextEncoder();
+        const chunks = []; const offsets = [0]; let pos = 0;
+        const pStr = (s) => { const b = enc.encode(s); chunks.push(b); pos += b.length; };
+        const pByt = (u) => { chunks.push(u); pos += u.length; };
+        pStr("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+        offsets.push(pos); pStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+        offsets.push(pos); pStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+        offsets.push(pos); pStr("3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n");
+        offsets.push(pos); pStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgWidth} /Height ${imgHeight} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegUint8.length} >>\nstream\n`);
+        pByt(jpegUint8); pStr("\nendstream\nendobj\n");
+        const cnt = "q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n";
+        offsets.push(pos); pStr(`5 0 obj\n<< /Length ${cnt.length} >>\nstream\n${cnt}endstream\nendobj\n`);
+        const xp = pos; pStr(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+        for (let i = 1; i < offsets.length; i++) pStr(String(offsets[i]).padStart(10, "0") + " 00000 n \n");
+        pStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xp}\n%%EOF`);
+        return new Blob(chunks, { type: "application/pdf" });
+      }
+
+      async function exportStandaloneGreetingA4Pdf(item) {
+        const ui = UI_LABELS[lang] || UI_LABELS.nb;
+        const gx = GP_EXTRA_9[lang] || GP_EXTRA_9.nb;
+        const isCond = item.type === "condolence";
+        const isRtl = ["ar", "ur", "fa", "ps"].includes(lang);
+        const safeUrl = (U && U.safeMediaUrl) ? U.safeMediaUrl : (u => String(u || ""));
+        const titleTxt = pickField(item, "title");
+        const msgTxt = pickField(item, "message");
+        const imgUrl = safeUrl(item.image, "images/greeting-eid.jpg");
+        const directUrl = `${location.origin}${location.pathname}?id=${encodeURIComponent(item.id || "")}`;
+        try {
+          if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch {} }
+          const W = 1240, H = 1754, SCALE = 1.5, M = 68, CW = W - M * 2;
+          const cv = document.createElement("canvas");
+          cv.width = Math.round(W * SCALE); cv.height = Math.round(H * SCALE);
+          const ctx = cv.getContext("2d");
+          ctx.scale(SCALE, SCALE);
+          ctx.direction = isRtl ? "rtl" : "ltr";
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+          ctx.strokeStyle = "#cbd7e6"; ctx.lineWidth = 1.5; ctx.strokeRect(32, 32, W - 64, H - 64);
+          ctx.fillStyle = "#0b2239"; ctx.fillRect(M, 48, CW, 3);
+          const [logoIm, photoIm, wmIm] = await Promise.all([
+            loadImgGp("images/logo-main.png?v=11.35"),
+            loadImgGp(imgUrl),
+            loadImgGp("images/watermark-shield.png?v=11.35")
+          ]);
+          const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
+          const bodyFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
+          let y = 60;
+          if (logoIm) ctx.drawImage(logoIm, isRtl ? (W - M - 74) : M, y, 74, 74);
+          const tx = isRtl ? (W - M - 92) : (M + 92);
+          ctx.textAlign = isRtl ? "right" : "left"; ctx.textBaseline = "top";
+          ctx.fillStyle = "#0b2239"; ctx.font = `800 27px ${dispFam}`;
+          const headTitle = String(ui.title || "").replace(/^[\s\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+/u, "").trim();
+          ctx.fillText(headTitle.slice(0, 60), tx, y + 4);
+          ctx.fillStyle = "#475569"; ctx.font = `600 17px ${bodyFam}`;
+          ctx.fillText(`Nor Kultursenter Harstad • Strandgata 19, 9405 Harstad${item.date ? " • " + item.date : ""}`, tx, y + 42);
+          y += 86;
+          ctx.fillStyle = "#c99738"; ctx.fillRect(M, y, CW, 3.5);
+          y += 26;
+          if (isCond) {
+            ctx.fillStyle = "#0b2239"; ctx.font = `700 24px ${dispFam}`; ctx.textAlign = "center";
+            ctx.fillText(gx.condLine, W / 2, y); y += 44;
+          }
+          ctx.textAlign = isRtl ? "right" : "left";
+          ctx.fillStyle = "#0b2239"; ctx.font = `800 32px ${dispFam}`;
+          wrapLinesGp(ctx, titleTxt, CW, 3).forEach(l => { ctx.fillText(l, isRtl ? (W - M) : M, y); y += 44; });
+          y += 12;
+          if (photoIm) {
+            const maxH = 560;
+            const r = Math.min(CW / photoIm.naturalWidth, maxH / photoIm.naturalHeight);
+            const dw = Math.round(photoIm.naturalWidth * r), dh = Math.round(photoIm.naturalHeight * r);
+            const dx = Math.round((W - dw) / 2);
+            ctx.drawImage(photoIm, dx, y, dw, dh);
+            ctx.strokeStyle = "#dbe4ef"; ctx.lineWidth = 1; ctx.strokeRect(dx, y, dw, dh);
+            if (wmIm) {
+              const s = 38;
+              ctx.save(); ctx.globalAlpha = 0.88;
+              ctx.drawImage(wmIm, isRtl ? (dx + 10) : (dx + dw - s - 10), y + dh - s - 10, s, s);
+              ctx.restore();
+            }
+            y += dh + 26;
+          }
+          ctx.fillStyle = "#1e293b"; ctx.font = `500 23px ${bodyFam}`;
+          ctx.textAlign = isRtl ? "right" : "left";
+          String(msgTxt || "").split(/\n+/).forEach(para => {
+            wrapLinesGp(ctx, para, CW, 14).forEach(l => {
+              if (y < H - 105) { ctx.fillText(l, isRtl ? (W - M) : M, y); y += 35; }
+            });
+            y += 10;
+          });
+          const fy = H - 78;
+          ctx.direction = "ltr";
+          ctx.fillStyle = "#c99738"; ctx.fillRect(M, fy, CW, 2);
+          ctx.fillStyle = "#0b2239"; ctx.font = `700 14px ${bodyFam}`; ctx.textAlign = "left";
+          ctx.fillText(directUrl.slice(0, 48), M, fy + 11);
+          ctx.font = `800 16px ${dispFam}`; ctx.textAlign = "center";
+          ctx.fillText("1 / 1", W / 2, fy + 10);
+          ctx.fillStyle = "#475569"; ctx.font = `600 14px ${bodyFam}`; ctx.textAlign = "right";
+          ctx.fillText("Nor Kultursenter Harstad • Strandgata 19", W - M, fy + 11);
+          const dataUrl = cv.toDataURL("image/jpeg", 0.9);
+          const bin = atob((dataUrl.split(",")[1]) || "");
+          const u8 = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+          const pdfBlob = wrapJpegAsA4PdfGp(u8, cv.width, cv.height);
+          const fname = `NKS-Occasion-${item.date || "card"}.pdf`;
+          const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+          if (typeof File !== "undefined" && navigator.share && navigator.canShare) {
+            try {
+              const pf = new File([pdfBlob], fname, { type: "application/pdf" });
+              if (navigator.canShare({ files: [pf] })) { await navigator.share({ files: [pf], title: titleTxt }); return true; }
+            } catch (e) { if (e && e.name === "AbortError") return true; }
+          }
+          const bu = URL.createObjectURL(pdfBlob);
+          if (isIOS) window.open(bu, "_blank");
+          else { const a = document.createElement("a"); a.href = bu; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); }
+          setTimeout(() => URL.revokeObjectURL(bu), 6000);
+          return true;
+        } catch { return false; }
+      }
+
       async function printStandaloneGreeting(item) {
-        const pr = document.getElementById("print-root");
-        if (!item || !pr) return;
+        if (!item) return;
+        if (isMobileOrTabletGp()) {
+          const ok = await exportStandaloneGreetingA4Pdf(item);
+          if (ok) return;
+        }
         const ui = UI_LABELS[lang] || UI_LABELS.nb;
         const gx = GP_EXTRA_9[lang] || GP_EXTRA_9.nb;
         const isCond = item.type === "condolence";
@@ -135,22 +290,22 @@
         const imgUrl = safeUrl(item.image, "images/greeting-eid.jpg");
         const directUrl = `${location.origin}${location.pathname}?id=${encodeURIComponent(item.id || "")}`;
         const fontFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
-        pr.innerHTML = `
-          <table class="nks-print-layout" dir="${isRtl ? "rtl" : "ltr"}" style="font-family:${fontFam};">
-            <thead><tr><td>
-              <div class="nks-print-header">
-                <div class="nks-print-header-main">
-                  <img src="images/logo-main.png?v=11.34" class="print-brand-logo print-keep-color" alt="Nor Kultursenter Harstad" width="44" height="44" loading="eager" decoding="sync" />
-                  <div style="min-width:0;flex:1;">
-                    <h2 class="nks-print-head-title">${esc(String(ui.title || "").replace(/^[\s\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+/u, "").trim())}</h2>
-                    <div class="nks-print-head-sub">Nor Kultursenter Harstad • Strandgata 19, 9405 Harstad • Org.nr. 995 361 485</div>
+        const sheetHtml = `
+          <div class="nks-a4-pages">
+            <section class="nks-a4-page" dir="${isRtl ? "rtl" : "ltr"}" style="font-family:${fontFam};">
+              <div class="nks-a4-page-head">
+                <div class="nks-print-header">
+                  <div class="nks-print-header-main">
+                    <img src="images/logo-main.png?v=11.35" class="print-brand-logo print-keep-color" alt="Nor Kultursenter Harstad" width="44" height="44" loading="eager" decoding="sync" />
+                    <div style="min-width:0;flex:1;">
+                      <h2 class="nks-print-head-title">${esc(String(ui.title || "").replace(/^[\s\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+/u, "").trim())}</h2>
+                      <div class="nks-print-head-sub">Nor Kultursenter Harstad • Strandgata 19, 9405 Harstad • Org.nr. 995 361 485</div>
+                    </div>
                   </div>
+                  <div class="nks-print-head-meta"><div><strong>${esc(badge)}</strong></div><div dir="ltr">${esc(item.date || "")}</div></div>
                 </div>
-                <div class="nks-print-head-meta"><div><strong>${esc(badge)}</strong></div><div dir="ltr">${esc(item.date || "")}</div></div>
               </div>
-            </td></tr></thead>
-            <tbody><tr><td>
-              <div class="nks-print-body">
+              <div class="nks-a4-page-body">
                 ${isCond ? `<div class="doc-a4-claim" style="text-align:center;font-size:12pt;font-weight:700;margin:0 0 10px;">${esc(gx.condLine)}</div>` : ""}
                 <h1 style="font-size:15.5pt;margin:0 0 10px;color:#0b2239;">${esc(titleTxt)}</h1>
                 <div class="print-media-wrap">
@@ -159,15 +314,15 @@
                 </div>
                 <div style="font-size:11pt;line-height:1.78;white-space:pre-line;color:#111;">${esc(msgTxt)}</div>
               </div>
-            </td></tr></tbody>
-            <tfoot><tr><td>
-              <div class="nks-print-footer">
-                <span>Nor Kultursenter Harstad • Strandgata 19, 9405 Harstad</span>
-                <span class="nks-print-footer-url" dir="ltr">${esc(directUrl)}</span>
+              <div class="nks-a4-page-foot">
+                <div class="nks-print-footer">
+                  <span class="nks-print-footer-url" dir="ltr">${esc(directUrl)}</span>
+                  <span class="nks-print-footer-page" dir="ltr">1 / 1</span>
+                  <span class="nks-print-footer-org">Nor Kultursenter Harstad • Strandgata 19, 9405 Harstad</span>
+                </div>
               </div>
-            </td></tr></tfoot>
-          </table>`;
-        const escCss = (v) => String(v || "").replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/[\r\n]+/g, " ").trim();
+            </section>
+          </div>`;
         try {
           const oldF = document.getElementById("nks-print-sandbox-frame");
           if (oldF) oldF.remove();
@@ -178,19 +333,25 @@
           document.body.appendChild(iframe);
           const idoc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
           if (!idoc) throw new Error("no iframe doc");
-          const pageCss = `@page { size: A4 portrait; margin: 9mm 10mm 16mm 10mm; @top-left { content: ""; } @top-center { content: ""; } @top-right { content: ""; } @bottom-left { content: "${escCss(directUrl)}"; font-family: "Plus Jakarta Sans", sans-serif; font-size: 7.4pt; font-weight: 700; color: #0b2239; border-top: 1pt solid #c99738; padding-top: 4px; vertical-align: top; margin-bottom: 5mm; text-align: left; direction: ltr; } @bottom-center { content: counter(page) " / " counter(pages); font-family: "Plus Jakarta Sans", sans-serif; font-size: 8.2pt; font-weight: 800; color: #0b2239; border-top: 1pt solid #c99738; padding-top: 4px; vertical-align: top; margin-bottom: 5mm; text-align: center; direction: ltr; } @bottom-right { content: "Nor Kultursenter Harstad • Strandgata 19, 9405 Harstad"; font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif; font-size: 7.4pt; color: #475569; border-top: 1pt solid #c99738; padding-top: 4px; vertical-align: top; margin-bottom: 5mm; text-align: right; } }`;
+          const iframeReady = new Promise(res => { let d = false; const f = () => { if (!d) { d = true; res(); } }; iframe.addEventListener("load", f, { once: true }); setTimeout(f, 1400); });
           idoc.open();
-          idoc.write(`<!DOCTYPE html><html lang="${esc(lang)}" dir="${isRtl ? "rtl" : "ltr"}"><head><meta charset="UTF-8" /><base href="${esc(location.href.split("#")[0])}" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" /><link rel="stylesheet" href="css/print.css?v=11.34" /><style id="nks-page-margin-style">${pageCss}</style></head><body class="nks-print-sandbox">${pr.innerHTML}</body></html>`);
+          idoc.write(`<!DOCTYPE html><html lang="${esc(lang)}" dir="${isRtl ? "rtl" : "ltr"}"><head><meta charset="UTF-8" /><base href="${esc(location.href.split("#")[0])}" /><title></title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" /><link rel="stylesheet" href="css/print.css?v=11.35" /></head><body class="nks-print-sandbox">${sheetHtml}</body></html>`);
           idoc.close();
-          await new Promise(res => { let d = false; const f = () => { if (!d) { d = true; res(); } }; iframe.addEventListener("load", f, { once: true }); setTimeout(f, 1600); });
+          await iframeReady;
           const imgs = Array.from(idoc.querySelectorAll("img"));
           await Promise.race([
             Promise.all(imgs.map(im => (im.complete && im.naturalWidth > 0) ? Promise.resolve() : new Promise(res => { im.onload = res; im.onerror = res; }))),
             new Promise(res => setTimeout(res, 2200))
           ]);
-          let hasMb = false;
-          try { const st = idoc.getElementById("nks-page-margin-style"); hasMb = !!(st && st.sheet && st.sheet.cssRules && st.sheet.cssRules[0] && st.sheet.cssRules[0].cssRules && st.sheet.cssRules[0].cssRules.length > 0); } catch {}
-          idoc.documentElement.classList.add(hasMb ? "nks-has-margin-boxes" : "nks-no-margin-boxes");
+          idoc.querySelectorAll(".print-media-wrap").forEach((wrap) => {
+            const im = wrap.querySelector("img:not(.img-watermark):not(.print-brand-logo)");
+            if (!im || !im.naturalWidth || !im.naturalHeight) return;
+            const ratio = im.naturalWidth / im.naturalHeight;
+            const maxHmm = ratio < 0.92 ? 102 : 114;
+            const fitWmm = Math.min(188, Math.max(48, maxHmm * ratio));
+            wrap.style.width = fitWmm.toFixed(1) + "mm";
+            wrap.style.maxWidth = "100%";
+          });
           await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
           const iwin = iframe.contentWindow;
           let rm = false;
@@ -200,12 +361,16 @@
           setTimeout(bye, 45000);
           return;
         } catch {}
-        document.body.classList.add("nks-printing");
-        let done = false;
-        const off = () => { if (done) return; done = true; document.body.classList.remove("nks-printing"); window.removeEventListener("afterprint", off); };
-        window.addEventListener("afterprint", off, { once: true });
-        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-        try { window.print(); } finally { setTimeout(off, 1200); }
+        const pr = document.getElementById("print-root");
+        if (pr) {
+          pr.innerHTML = sheetHtml;
+          document.body.classList.add("nks-printing");
+          let done = false;
+          const off = () => { if (done) return; done = true; document.body.classList.remove("nks-printing"); window.removeEventListener("afterprint", off); };
+          window.addEventListener("afterprint", off, { once: true });
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+          try { window.print(); } finally { setTimeout(off, 1200); }
+        }
       }
 
       function wrapLinesGp(ctx, text, maxW, maxLines) {
@@ -251,7 +416,7 @@
           ctx.strokeStyle = isCond ? "#94a3b8" : "#d49f2a";
           ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72);
           ctx.lineWidth = 2; ctx.strokeRect(52, 52, W - 104, H - 104);
-          const logo = await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = "images/logo-main.png?v=11.34"; });
+          const logo = await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = "images/logo-main.png?v=11.35"; });
           if (logo) ctx.drawImage(logo, W / 2 - 58, 86, 116, 116);
           const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
           const heriFam = '"Amiri", "IBM Plex Sans Arabic", Georgia, serif';
@@ -354,11 +519,11 @@
                 <p class="occasion-msg ${msgTxt.length > 118 ? "is-clamped" : ""}">${esc(msgTxt)}</p>
                 ${msgTxt.length > 118 ? `<button type="button" class="occasion-read-toggle" data-more="${esc(gx.more)}" data-less="${esc(gx.less)}" aria-expanded="false">${esc(gx.more)}</button>` : ""}
                 <div class="occasion-foot">
-                  <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.34" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" /><span>${esc(item.date || "")}</span></span>
+                  <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.35" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" /><span>${esc(item.date || "")}</span></span>
                   <div class="occasion-card-actions">
                     <button type="button" class="btn-occasion-print" data-gp-print="${esc(item.id || "")}" title="${esc(gx.printTitle)}" aria-label="${esc(gx.printTitle)}">${esc(gx.printBtn)}</button>
                     <button type="button" class="btn-occasion-png" data-gp-png="${esc(item.id || "")}" title="${esc(gx.pngTitle)}" aria-label="${esc(gx.pngTitle)}">${esc(gx.pngBtn)}</button>
-                    ${(S && S.get().visibility && S.get().visibility.whatsappShare === false) ? "" : `<a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🔗 " + (location.origin + location.pathname) + "?id=" + encodeURIComponent(item.id || "") + "\n🌐 " + (location.origin + location.pathname.replace(/[^/]*$/, "")) + "")}" target="_blank" rel="noopener noreferrer" class="btn-wa-share occasion-wa-btn" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=11.34" class="wa-ico-img" alt="" width="20" height="20" /></a>`}
+                    ${(S && S.get().visibility && S.get().visibility.whatsappShare === false) ? "" : `<a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🔗 " + (location.origin + location.pathname) + "?id=" + encodeURIComponent(item.id || "") + "\n🌐 " + (location.origin + location.pathname.replace(/[^/]*$/, "")) + "")}" target="_blank" rel="noopener noreferrer" class="btn-wa-share occasion-wa-btn" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=11.35" class="wa-ico-img" alt="" width="20" height="20" /></a>`}
                   </div>
                 </div>
               </div>
