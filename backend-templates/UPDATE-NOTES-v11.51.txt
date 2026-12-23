@@ -1,0 +1,31 @@
+NOR KULTURSENTER HARSTAD — COMPLETE LINGUISTIC MIRACLES (52/52 x 9 LANGS) + MUSHAF DIRECT LINKS (v11.51)
+=========================================================================================================
+Total files: 20 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new in v11.51:
+ 1. COMPLETED ALL 52/52 LINGUISTIC MIRACLES IN js/encyclopedia-miracles-lang.js (ALL 9 LANGUAGES):
+    - Expanded & enriched all 10 Asbab al-Nuzul (أسباب النزول) cards (sb_01..sb_10) + all 6 Raqaiq al-Surahs (رقائق السور) cards (rq_01..rq_06) with authentic Bukhari/Muslim narrations, verbatim Qur'anic verses & Scholar Quotes.
+ 2. DIRECT MUSHAF PAGE LINK ON EVERY CARD (js/app.js):
+    - Upgraded resolveQuranPageFromRef() to resolve both (surah:ayah) and (surah) references directly to the Mushaf page.
+ 3. PASSED STRICT JS SYNTAX AUDIT ACROSS ALL 31 JS/MJS FILES (0 syntax/quote errors).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/encyclopedia-miracles-lang.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
