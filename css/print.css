@@ -549,3 +549,23 @@ table:not(.nks-print-layout) th {
   font-size: 1.07em !important;
   unicode-bidi: isolate;
 }
+
+/* --- nks-v11.40-multi-card-print-separator-and-formula --- */
+.doc-a4-card-sep {
+  height: 0 !important;
+  border: none !important;
+  border-bottom: 1pt solid #cbd7e6 !important;
+  margin: 9px 0 12px !important;
+  width: 100% !important;
+}
+.enc-formula-inline {
+  display: inline-block !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  font-family: "Plus Jakarta Sans", monospace !important;
+  font-weight: 700 !important;
+  padding: 0 4px !important;
+  border: 0.5pt solid #cbd7e6 !important;
+  border-radius: 3px !important;
+  color: #0b2239 !important;
+}

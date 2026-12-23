@@ -1,0 +1,38 @@
+NOR KULTURSENTER HARSTAD — STAGE 4: COMPLETE 'HORIZONS OF CERTAINTY' (42/42 x 9 LANGS) + A4 TRACK PRINT FIX (v11.40)
+======================================================================================================================
+Total files in package: 22 (ZERO repeated images; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is fixed & completed in v11.40 (Stage 4):
+ 1. FIXED A4 MULTI-CARD TRACK PRINT BLANK PAGE 1 & BOTTOM CLIPPING (js/app.js + css/print.css):
+    - Root cause: paginatePrintDocToA4Sheets() previously unwrapped .doc-a4-item ONLY for single-card prints; when printing a full section/track (e.g., 12–42 cards), Card #1 (>1 A4 page) was pushed off Page 1 leaving Page 1 blank except for the section pill, and then clipped at the bottom of Page 2.
+    - Fixed paginatePrintDocToA4Sheets() to unwrap EVERY long .doc-a4-item & .enc-print-prose into individual flowable paragraphs with orphan-heading prevention and clean dividers (.doc-a4-card-sep) — zero blank first pages and zero clipped lines across 1–100+ page tracks!
+ 2. FIXED RAW MARKDOWN SYMBOLS (**bold**, *italic*, `formula`) ON SCREEN, PRINT, PDF & WHATSAPP (js/app.js + css):
+    - Upgraded formatEncEssayHtml() (strictly AFTER U.escapeHtml() for 100% XSS safety) to render **...** as <strong>, *...* as <em>, and `...` as <span class='enc-formula-inline' dir='ltr'>, and added stripEncMarkdown() for Canvas PDF and WhatsApp shares.
+ 3. COMPLETED 100% (42/42 CARDS x 9 LANGS) OF 'HORIZONS OF CERTAINTY' (js/encyclopedia-dialogue.js):
+    - Doubled & enriched all 16 remaining cards: Western Misconceptions (8/8) + Rational Faith & Prophethood (8/8) across all 9 languages (nb, en, ar, so, tr, ku, ur, fa, ps) with embedded verbatim Qur'anic verses, authentic Hadiths, and full arguments from Prof. Jaafar Sheikh Idris, Dr. Sami Ameri, Dr. Iyad Qunaibi, Dr. Zakir Naik, Dr. Mustafa Mahmoud, and Sheikh Yusuf Estes.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/encyclopedia-dialogue.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
