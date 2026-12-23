@@ -1,0 +1,41 @@
+NOR KULTURSENTER HARSTAD — STAGE 1/4: PURE OFFICIAL LETTERHEAD, DEEP-LINKS & FULL SCIENTIFIC SIGNS OVERHAUL (v11.37)
+=====================================================================================================================
+Total files in package: 22 (ZERO repeated images; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is new & fixed in v11.37 (Stage 1 of 4):
+ 1. PURE OFFICIAL CENTER LETTERHEAD IN ALL ENCYCLOPEDIA PRINT & PDF EXPORTS:
+    - Removed section titles ('آفاق اليقين والحوار المعرفي', 'الإعجاز العلمي', 'الموسوعة') completely from the top Print/PDF header (metaRightHtml cleared).
+    - The top letterhead now displays ONLY the official Center identity (Logo + Center Name + Address & Org.nr), while the section label appears as a subtle pill (.doc-a4-sec-pill) inside the body right above the card title.
+ 2. RICH ESSAY TYPOGRAPHY, VERSE HIGHLIGHTING & PER-CARD DEEP-LINKS:
+    - Added formatEncEssayHtml() highlighting inline Qur'anic verses ﴿...﴾ in Amiri heritage typography and clean bullet accents across both screen and A4 print.
+    - Added direct per-card URLs (?open=encyclopedia&mode=<dialogue|science|lang>&entry=<id>) in print/PDF footers and wired auto-open & scroll in the URL boot router.
+    - Upgraded paginatePrintDocToA4Sheets() to split long multi-paragraph cards cleanly across A4 pages with repeating Center letterhead and pinned '1 / N' page numbers.
+ 3. COMPLETE SCHOLARLY OVERHAUL OF ALL 14 SCIENTIFIC SIGNS CARDS (js/encyclopedia-miracles-science.js — ALL 9 LANGUAGES):
+    - Rewrote all 14 cards (sci_01 .. sci_14) into rich, persuasive, narrative scholarly essays following the methodology of Dr. Mustafa Mahmoud, Dr. Zaghloul El-Naggar, Prof. Jaafar Sheikh Idris, Dr. Zakir Naik, and Dr. Iyad Qunaibi.
+    - Embedded verbatim Qur'anic verses and authentic Prophetic Hadiths directly inside the persuasive text (not merely as footnotes), with full parity across all 9 languages (nb, en, ar, so, tr, ku, ur, fa, ps).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/encyclopedia-miracles-science.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

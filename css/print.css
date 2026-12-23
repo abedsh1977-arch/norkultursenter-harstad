@@ -520,3 +520,32 @@ table:not(.nks-print-layout) th {
   font-weight: 700 !important;
   color: #334155 !important;
 }
+
+/* --- nks-v11.37-encyclopedia-body-section-pill-and-ayah-print --- */
+.doc-a4-sec-pill {
+  display: inline-block !important;
+  font-size: 8.2pt !important;
+  font-weight: 800 !important;
+  color: #704c0c !important;
+  border: 0.7pt solid #c99738 !important;
+  border-radius: 99px !important;
+  padding: 2px 10px !important;
+  margin: 0 0 7px !important;
+  background: #ffffff !important;
+}
+.enc-print-prose p {
+  margin: 0 0 7px !important;
+  line-height: 1.74 !important;
+}
+.enc-print-prose .enc-essay-point {
+  padding-inline-start: 8px !important;
+  border-inline-start: 1.8pt solid #c99738 !important;
+  margin: 0 0 6px !important;
+}
+.enc-ayah-inline {
+  font-family: "Amiri", "IBM Plex Sans Arabic", Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #0b2239 !important;
+  font-size: 1.07em !important;
+  unicode-bidi: isolate;
+}

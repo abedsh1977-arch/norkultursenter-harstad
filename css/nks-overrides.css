@@ -7111,3 +7111,26 @@ summary:focus-visible,
     display: none !important;
   }
 }
+
+/* --- nks-v11.37-encyclopedia-persuasive-essay-typography --- */
+.enc-item-text .enc-essay-p {
+  margin: 0 0 11px;
+  line-height: 1.82;
+}
+.enc-item-text .enc-essay-p:last-child,
+.enc-item-text .enc-essay-point:last-child {
+  margin-bottom: 0;
+}
+.enc-item-text .enc-essay-point {
+  margin: 0 0 9px;
+  padding-inline-start: 10px;
+  border-inline-start: 2.5px solid #d4a644;
+  line-height: 1.78;
+}
+.enc-ayah-inline {
+  font-family: var(--font-heritage, "Amiri", Georgia, serif) !important;
+  font-weight: 700;
+  color: #0b2239;
+  font-size: 1.08em;
+  unicode-bidi: isolate;
+}
