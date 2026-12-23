@@ -1,0 +1,27 @@
+NOR KULTURSENTER HARSTAD — SMART SCOPED SYNC, UNDO & REVISION GUARD: STAGE 3 (v11.13)
+======================================================================================
+Total files in package: 16 (ZERO repeated images — strictly < 100 GitHub limit!)
+
+What is new in v11.13 (Stage 3 of 6):
+ 1. 100% SCOPED CLOUD SAVES: Converted all 60 cloud-pushing saveStore() calls in js/admin-panel.js to exact patch scopes (news, gallery, settings, quranSchool, ticker, customWisdom, board, greetings, staticPages) — zero unscoped full pushes remaining!
+ 2. LIVE SYNC STATUS INDICATOR (9 Languages): Real-time pill inside Admin Panel showing Cloud Synced (with timestamp) / Saving to Cloud... / Offline (saved locally), listening to online/offline events.
+ 3. 30-SECOND SOFT-DELETE UNDO TOAST (9 Languages): Floating dark-navy & gold undo bar with live 30s countdown across 12 critical delete actions (News + linked gallery photo, Gallery Photos & Videos, Harstad Deals, Mosque Phases, Campaigns, Halal Places, Dhikr, Ticker, Greetings, Annual Archive, Board).
+ 4. CONCURRENT EDIT REVISION GUARD (sectionRevs): Stamps per-section revision timestamps & per-tab clientId on every cloud save; alerts admin immediately with 'Reload Latest' / 'Dismiss' if another admin saves newer edits simultaneously.
+ 5. BONUS BUGFIX: Fixed Deals KPI counter property name (STORE.settings.deals).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

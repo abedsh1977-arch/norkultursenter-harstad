@@ -6190,3 +6190,56 @@ html[dir="rtl"] button#btn-open-monthly-plan {
   border-color: #fca5a5;
   color: #991b1b;
 }
+
+
+/* --- nks-v11.13-admin-undo-toast-and-conflict-banner --- */
+.adm-undo-toast {
+  position: sticky;
+  bottom: 12px;
+  margin: 10px 14px 12px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0b2239 0%, #15365a 100%);
+  color: #ffffff;
+  border: 1.5px solid #c99738;
+  box-shadow: 0 12px 28px rgba(11, 34, 57, 0.34);
+  font-size: 0.85rem;
+}
+.adm-undo-msg {
+  flex: 1;
+  min-width: 180px;
+}
+.adm-undo-msg small {
+  color: #f6dc9b;
+  font-weight: 800;
+  margin-inline-start: 4px;
+}
+.adm-undo-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.adm-undo-close {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+.adm-undo-close:hover {
+  color: #ffffff;
+}
+#admin-cloud-sync-banner[data-conflict-banner="1"] {
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}

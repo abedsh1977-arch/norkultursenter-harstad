@@ -7,7 +7,7 @@
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
-    LANGS, STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty,
+    LANGS, STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
@@ -20,7 +20,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=11.12" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=11.13" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -215,7 +215,7 @@
     if (hasPermission("adm-settings")) {
       const todayIso = getHarstadTodayISO();
       const todayMs = Date.parse(todayIso + "T00:00:00Z");
-      const activeDeals = ((STORE.settings && STORE.settings.harstadDeals) || []).filter(d => d && d.active !== false && d.visible !== false && (!d.endDate || d.endDate >= todayIso));
+      const activeDeals = ((STORE.settings && STORE.settings.deals) || []).filter(d => d && d.active !== false && d.visible !== false && (!d.endDate || d.endDate >= todayIso));
       const urgentDeals = activeDeals.filter(d => {
         if (!d.endDate) return false;
         const diffD = Math.round((Date.parse(d.endDate + "T00:00:00Z") - todayMs) / 86400000);
@@ -398,15 +398,15 @@
   }
 
   const ADM_PERF_UI = {
-    nb: { panel: "Panel", enc: "Leksikon", lazy: "Hurtigmodus aktiv", pending: "Ventende oppdatering på forsiden", dirty: "Ulagrede endringer" },
-    en: { panel: "Admin Panel", enc: "Encyclopedia", lazy: "Lazy Mode Active", pending: "Homepage refresh queued", dirty: "Unsaved edits" },
-    ar: { panel: "لوحة التحكم", enc: "الموسوعة", lazy: "التحميل الكسول مفعّل", pending: "تحديث الواجهة مؤجّل حتى الإغلاق", dirty: "تعديلات غير محفوظة" },
-    ur: { panel: "ایڈمن پینل", enc: "انسائیکلوپیڈیا", lazy: "تیز رفتار موڈ فعال", pending: "ہوم پیج اپڈیٹ بند کرنے پر ہوگی", dirty: "غیر محفوظ تبدیلیاں" },
-    fa: { panel: "پنل مدیریت", enc: "دایره‌المعارف", lazy: "حالت سریع فعال", pending: "بروزرسانی صفحه اصلی هنگام بستن", dirty: "تغییرات ذخیره‌نشده" },
-    ps: { panel: "د ادارې پینل", enc: "موسوعه", lazy: "چټک حالت فعال", pending: "د اصلي پاڼې تازه کول په تمه", dirty: "نا ثبت شوي بدلونونه" },
-    so: { panel: "Maamulka", enc: "Mawsuucadda", lazy: "Habka Degdegga", pending: "Cusboonaysiinta bogga waa la sugayaa", dirty: "Isbeddello aan la kaydin" },
-    tr: { panel: "Yönetim Paneli", enc: "Ansiklopedi", lazy: "Hızlı Mod Aktif", pending: "Ana sayfa kapatınca yenilenecek", dirty: "Kaydedilmemiş değişiklik" },
-    ku: { panel: "Panela Rêveberiyê", enc: "Ansîklopedî", lazy: "Moda Bilez Çalak", pending: "Nûkirina rûpela sereke li bendê ye", dirty: "Guhertinên nehatî tomarkirin" }
+    nb: { panel: "Panel", enc: "Leksikon", lazy: "Hurtigmodus", pending: "Ventende oppdatering på forsiden", dirty: "Ulagrede endringer", syncOk: "Synkronisert i skyen", syncSaving: "Lagrer til skyen...", syncOff: "Frakoblet — lagret lokalt", syncLoc: "Lagret lokalt" },
+    en: { panel: "Admin Panel", enc: "Encyclopedia", lazy: "Lazy Mode", pending: "Homepage refresh queued", dirty: "Unsaved edits", syncOk: "Cloud Synced", syncSaving: "Saving to cloud...", syncOff: "Offline — saved locally", syncLoc: "Saved locally" },
+    ar: { panel: "لوحة التحكم", enc: "الموسوعة", lazy: "التحميل الكسول", pending: "تحديث الواجهة مؤجّل حتى الإغلاق", dirty: "تعديلات غير محفوظة", syncOk: "متزامن سحابياً", syncSaving: "جارٍ الحفظ للسحابة...", syncOff: "غير متصل — محفوظ محلياً", syncLoc: "محفوظ محلياً" },
+    ur: { panel: "ایڈمن پینل", enc: "انسائیکلوپیڈیا", lazy: "تیز رفتار موڈ", pending: "ہوم پیج اپڈیٹ بند کرنے پر ہوگی", dirty: "غیر محفوظ تبدیلیاں", syncOk: "کلاؤڈ سے ہم آہنگ", syncSaving: "کلاؤڈ میں محفوظ ہو رہا ہے...", syncOff: "آف لائن — مقامی محفوظ", syncLoc: "مقامی محفوظ" },
+    fa: { panel: "پنل مدیریت", enc: "دایره‌المعارف", lazy: "حالت سریع", pending: "بروزرسانی صفحه اصلی هنگام بستن", dirty: "تغییرات ذخیره‌نشده", syncOk: "همگام با ابر", syncSaving: "در حال ذخیره ابری...", syncOff: "آفلاین — ذخیره محلی", syncLoc: "ذخیره محلی" },
+    ps: { panel: "د ادارې پینل", enc: "موسوعه", lazy: "چټک حالت", pending: "د اصلي پاڼې تازه کول په تمه", dirty: "نا ثبت شوي بدلونونه", syncOk: "له ورېځې سره همغږی", syncSaving: "په ورېځه کې ثبتېږي...", syncOff: "آفلاین — محلي ثبت", syncLoc: "محلي ثبت" },
+    so: { panel: "Maamulka", enc: "Mawsuucadda", lazy: "Habka Degdegga", pending: "Cusboonaysiinta bogga waa la sugayaa", dirty: "Isbeddello aan la kaydin", syncOk: "La waafajiyay Cloud", syncSaving: "Waa la kaydinayaa...", syncOff: "Offline — maxalli ah", syncLoc: "Maxalli ahaan u kaydsan" },
+    tr: { panel: "Yönetim Paneli", enc: "Ansiklopedi", lazy: "Hızlı Mod", pending: "Ana sayfa kapatınca yenilenecek", dirty: "Kaydedilmemiş değişiklik", syncOk: "Bulutla Eşitlendi", syncSaving: "Buluta kaydediliyor...", syncOff: "Çevrimdışı — yerel kayıt", syncLoc: "Yerel olarak kaydedildi" },
+    ku: { panel: "Panela Rêveberiyê", enc: "Ansîklopedî", lazy: "Moda Bilez", pending: "Nûkirina rûpela sereke li bendê ye", dirty: "Guhertinên nehatî tomarkirin", syncOk: "Bi Ewr re Hevdeng", syncSaving: "Tê tomarkirin...", syncOff: "Bê înternet — herêmî tomar bû", syncLoc: "Herêmî tomar bû" }
   };
 
   function updateAdminPerfChip(langCode) {
@@ -431,13 +431,129 @@
     const pendHtml = window.__NKS_PENDING_UI_REFRESH
       ? `<span class="adm-perf-pill is-warn">⏳ ${escapeHtml(P.pending)}</span>`
       : "";
+    const sState = (typeof getAdminSyncState === "function") ? getAdminSyncState() : { status: "synced", lastSavedAt: 0 };
+    const stTime = sState.lastSavedAt ? new Date(sState.lastSavedAt).toTimeString().slice(0, 8) : "";
+    let syncCls = "is-ok", syncIco = "🟢", syncLbl = P.syncOk;
+    if (sState.status === "saving") { syncCls = "is-warn"; syncIco = "🟡"; syncLbl = P.syncSaving; }
+    else if (sState.status === "offline") { syncCls = "is-dirty"; syncIco = "🔴"; syncLbl = P.syncOff; }
+    else if (sState.status === "local") { syncCls = ""; syncIco = "💾"; syncLbl = P.syncLoc; }
+    const syncPillHtml = `<span class="adm-perf-pill ${syncCls}">${syncIco} ${escapeHtml(syncLbl)}${stTime ? ` <small dir="ltr">(${escapeHtml(stTime)})</small>` : ""}</span>`;
     bar.innerHTML = `
+      ${syncPillHtml}
       <span class="adm-perf-pill">⚡ ${escapeHtml(P.panel)}: <strong dir="ltr">${escapeHtml(admMs)}</strong></span>
       <span class="adm-perf-pill">📚 ${escapeHtml(P.enc)}: <strong dir="ltr">${escapeHtml(encMs)}</strong></span>
       <span class="adm-perf-pill is-ok">🚀 ${escapeHtml(P.lazy)}</span>
       ${dirtyHtml}
       ${pendHtml}
     `;
+  }
+
+  // ---- CONCURRENT EDIT REVISION GUARD BANNER (9 LANGUAGES) ----
+  const ADM_CONFLICT_UI = {
+    nb: { msg: (by, sc) => `⚠️ En annen administrator (${by}) lagret nettopp endringer i «${sc}». Vil du laste inn siste versjon?`, reload: "🔄 Last inn siste", dismiss: "Ignorer" },
+    en: { msg: (by, sc) => `⚠️ Another admin (${by}) just saved changes in «${sc}». Reload the latest version?`, reload: "🔄 Reload Latest", dismiss: "Dismiss" },
+    ar: { msg: (by, sc) => `⚠️ قام مشرف آخر (${by}) بحفظ تعديلات جديدة في قسم «${sc}» قبل لحظات. هل تريد تحديث العرض الآن؟`, reload: "🔄 تحديث العرض الآن", dismiss: "تجاهل" },
+    ur: { msg: (by, sc) => `⚠️ ایک اور منتظم (${by}) نے ابھی «${sc}» میں تبدیلیاں محفوظ کی ہیں۔ کیا تازہ ترین ورژن لوڈ کریں؟`, reload: "🔄 تازہ ورژن لوڈ کریں", dismiss: "نظرانداز کریں" },
+    fa: { msg: (by, sc) => `⚠️ مدیر دیگری (${by}) همین الان تغییراتی در بخش «${sc}» ذخیره کرد. بارگذاری نسخه جدید؟`, reload: "🔄 بارگذاری نسخه جدید", dismiss: "نادیده گرفتن" },
+    ps: { msg: (by, sc) => `⚠️ بل مدیر (${by}) همدا اوس په «${sc}» کې بدلونونه ثبت کړل. آیا وروستۍ نسخه تازه کړئ؟`, reload: "🔄 تازه کول", dismiss: "پرېښودل" },
+    so: { msg: (by, sc) => `⚠️ Maamule kale (${by}) ayaa hadda wax ka beddelay «${sc}». Ma rabtaa inaad cusboonaysiiso?`, reload: "🔄 Cusboonaysii", dismiss: "Iska dhaaf" },
+    tr: { msg: (by, sc) => `⚠️ Başka bir yönetici (${by}) az önce «${sc}» bölümünde değişiklik kaydetti. Son sürümü yüklemek ister misiniz?`, reload: "🔄 Son Sürümü Yükle", dismiss: "Kapat" },
+    ku: { msg: (by, sc) => `⚠️ Rêvebirekî din (${by}) niha di «${sc}» de guhertin tomar kir. Guhertoya nû bar bike?`, reload: "🔄 Nû bar bike", dismiss: "Paşguh bike" }
+  };
+
+  function showAdminConflictBanner(info) {
+    if (!info) return;
+    const b = document.getElementById("admin-cloud-sync-banner");
+    if (!b) return;
+    const l = getLang();
+    const C = ADM_CONFLICT_UI[l] || ADM_CONFLICT_UI.nb;
+    b.dataset.conflictBanner = "1";
+    b.style.display = "flex";
+    b.innerHTML = `
+      <span style="flex:1;">${escapeHtml(C.msg(info.by || "admin", info.scope || "settings"))}</span>
+      <span style="display:inline-flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-gold btn-sm" id="adm-conflict-reload">${escapeHtml(C.reload)}</button>
+        <button type="button" class="btn btn-outline btn-sm" id="adm-conflict-dismiss">${escapeHtml(C.dismiss)}</button>
+      </span>
+    `;
+    const rBtn = document.getElementById("adm-conflict-reload");
+    if (rBtn) rBtn.addEventListener("click", () => {
+      if (typeof clearAdminConflictNotice === "function") clearAdminConflictNotice();
+      clearAdminDirty();
+      renderAdminPanel();
+      toast("✅ " + tAdm("savedOk"), "success");
+    });
+    const dBtn = document.getElementById("adm-conflict-dismiss");
+    if (dBtn) dBtn.addEventListener("click", () => {
+      if (typeof clearAdminConflictNotice === "function") clearAdminConflictNotice();
+    });
+  }
+
+  // ---- 30-SECOND SOFT-DELETE UNDO TOAST (9 LANGUAGES) ----
+  const ADM_UNDO_UI = {
+    nb: { deleted: "Slettet:", undo: "↩️ Angre sletting", restored: "✅ Gjenopprettet!" },
+    en: { deleted: "Deleted:", undo: "↩️ Undo Delete", restored: "✅ Restored!" },
+    ar: { deleted: "تم حذف:", undo: "↩️ تراجع عن الحذف", restored: "✅ تمّت استعادة العنصر بنجاح!" },
+    ur: { deleted: "حذف کر دیا گیا:", undo: "↩️ واپس لائیں", restored: "✅ کامیابی سے بحال ہو گیا!" },
+    fa: { deleted: "حذف شد:", undo: "↩️ بازگردانی", restored: "✅ با موفقیت بازیابی شد!" },
+    ps: { deleted: "حذف شو:", undo: "↩️ بېرته راوستل", restored: "✅ په بریالیتوب بېرته راوستل شو!" },
+    so: { deleted: "La tirtiray:", undo: "↩️ Soo celi", restored: "✅ Waa la soo celiyay!" },
+    tr: { deleted: "Silindi:", undo: "↩️ Geri Al", restored: "✅ Başarıyla geri yüklendi!" },
+    ku: { deleted: "Hat jêbirin:", undo: "↩️ Paşve vegere", restored: "✅ Bi serkeftî hat vegerandin!" }
+  };
+
+  let _admUndoTimer = null;
+  let _admUndoInterval = null;
+  let _admUndoPayload = null;
+
+  function dismissAdminUndoToast() {
+    if (_admUndoTimer) { clearTimeout(_admUndoTimer); _admUndoTimer = null; }
+    if (_admUndoInterval) { clearInterval(_admUndoInterval); _admUndoInterval = null; }
+    _admUndoPayload = null;
+    const el = document.getElementById("nks-admin-undo-toast");
+    if (el) el.remove();
+  }
+
+  function registerAdminUndo(labelStr, restoreFn) {
+    dismissAdminUndoToast();
+    _admUndoPayload = { label: String(labelStr || "").slice(0, 64), restoreFn };
+    let secs = 30;
+    const l = getLang();
+    const U9 = ADM_UNDO_UI[l] || ADM_UNDO_UI.nb;
+
+    const host = document.querySelector("#modal-admin-panel .modal-dialog") || document.body;
+    const bar = document.createElement("div");
+    bar.id = "nks-admin-undo-toast";
+    bar.className = "adm-undo-toast";
+    bar.setAttribute("role", "status");
+    bar.setAttribute("aria-live", "polite");
+    bar.innerHTML = `
+      <span class="adm-undo-msg">🗑️ <strong>${escapeHtml(U9.deleted)}</strong> ${escapeHtml(_admUndoPayload.label)} <small id="adm-undo-sec" dir="ltr">(${secs}s)</small></span>
+      <span class="adm-undo-actions">
+        <button type="button" class="btn btn-gold btn-sm" id="adm-undo-btn">${escapeHtml(U9.undo)}</button>
+        <button type="button" class="adm-undo-close" id="adm-undo-close" aria-label="Close">&times;</button>
+      </span>
+    `;
+    host.appendChild(bar);
+
+    document.getElementById("adm-undo-btn")?.addEventListener("click", () => {
+      const fn = _admUndoPayload && _admUndoPayload.restoreFn;
+      const lbl = _admUndoPayload && _admUndoPayload.label;
+      dismissAdminUndoToast();
+      if (typeof fn === "function") {
+        fn();
+        logAdminAction("undo_restore", lbl || "item");
+        toast(U9.restored, "success");
+      }
+    });
+    document.getElementById("adm-undo-close")?.addEventListener("click", dismissAdminUndoToast);
+
+    _admUndoInterval = setInterval(() => {
+      secs -= 1;
+      const secEl = document.getElementById("adm-undo-sec");
+      if (secEl && secs > 0) secEl.textContent = `(${secs}s)`;
+    }, 1000);
+    _admUndoTimer = setTimeout(dismissAdminUndoToast, 30000);
   }
 
 
@@ -932,7 +1048,7 @@
 
     document.getElementById("adm-dh-save-speed").addEventListener("click", () => {
       STORE.settings.wisdomIntervalSec = Math.max(8, Number(document.getElementById("adm-dh-speed").value) || 30);
-      saveStore();
+      saveStore(false, ["settings"]);
       const st = document.getElementById("adm-dh-status");
       if (st) { st.style.display = "block"; st.textContent = tAdm("savedOk"); }
     });
@@ -1048,7 +1164,7 @@
         STORE.customWisdom.unshift(rec);
       }
       editingDhikrId = null;
-      saveStore();
+      saveStore(false, ["customWisdom"]);
       renderAdmDhikr();
       const st = document.getElementById("adm-dh-status");
       if (st) {
@@ -1071,8 +1187,17 @@
     }));
     box.querySelectorAll(".adm-del-dh").forEach(b => b.addEventListener("click", () => {
       if (!confirm(tAdm("confirmDel"))) return;
-      STORE.customWisdom = STORE.customWisdom.filter(x => x.id !== b.dataset.id);
-      saveStore(); renderAdmDhikr();
+      const origIdx = (STORE.customWisdom || []).findIndex(x => x && x.id === b.dataset.id);
+      const removed = origIdx >= 0 ? STORE.customWisdom[origIdx] : null;
+      STORE.customWisdom = (STORE.customWisdom || []).filter(x => x.id !== b.dataset.id);
+      saveStore(false, ["customWisdom"]); renderAdmDhikr();
+      if (removed) {
+        registerAdminUndo(pickLang(removed.text, lang) || removed.id, () => {
+          STORE.customWisdom = STORE.customWisdom || [];
+          STORE.customWisdom.splice(Math.min(origIdx, STORE.customWisdom.length), 0, removed);
+          saveStore(false, ["customWisdom"]); renderAdmDhikr();
+        });
+      }
     }));
   }
 
@@ -1307,7 +1432,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.12" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.13" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -1523,7 +1648,7 @@
       draftPdfUrl = "";
       draftPdfName = "";
       logAdminAction("news_save", pickLang(record.title, "nb") || record.id);
-      saveStore();
+      saveStore(false, ["news", "gallery"]);
       renderAdminWorkspaceChrome();
       renderAdmNews();
       const st = document.getElementById("adm-news-status");
@@ -1575,12 +1700,29 @@
     box.querySelectorAll(".adm-del-news").forEach(btn => {
       btn.addEventListener("click", () => {
         if (!confirm(tAdm("confirmDel"))) return;
-        STORE.news = STORE.news.filter(n => n.id !== btn.dataset.id);
+        const origIdx = (STORE.news || []).findIndex(n => n && n.id === btn.dataset.id);
+        const removedNews = origIdx >= 0 ? STORE.news[origIdx] : null;
+        const removedPhotos = (STORE.gallery && Array.isArray(STORE.gallery.photos))
+          ? STORE.gallery.photos.filter(p => p && p.sourceNewsId === btn.dataset.id)
+          : [];
+        STORE.news = (STORE.news || []).filter(n => n.id !== btn.dataset.id);
         if (STORE.gallery && Array.isArray(STORE.gallery.photos)) {
           STORE.gallery.photos = STORE.gallery.photos.filter(p => !p || p.sourceNewsId !== btn.dataset.id);
         }
-        saveStore();
+        saveStore(false, ["news", "gallery"]);
         renderAdmNews();
+        if (removedNews) {
+          registerAdminUndo(pickLang(removedNews.title, lang) || removedNews.id, () => {
+            STORE.news = STORE.news || [];
+            STORE.news.splice(Math.min(origIdx, STORE.news.length), 0, removedNews);
+            if (removedPhotos.length) {
+              STORE.gallery = STORE.gallery || { photos: [], videos: [] };
+              STORE.gallery.photos = [...removedPhotos, ...(STORE.gallery.photos || [])];
+            }
+            saveStore(false, ["news", "gallery"]);
+            renderAdmNews();
+          });
+        }
       });
     });
   }
@@ -1802,7 +1944,7 @@
           text: textObj
         });
       }
-      saveStore();
+      saveStore(false, ["ticker"]);
       renderAdmTicker();
       const st = document.getElementById("adm-tk-status");
       if (st) {
@@ -1836,12 +1978,21 @@
 
     box.querySelectorAll(".adm-del-tk").forEach(b => b.addEventListener("click", () => {
       if (!confirm(tAdm("confirmDel"))) return;
+      const origIdx = (STORE.ticker || []).findIndex(t => t && t.id === b.dataset.id);
+      const removed = origIdx >= 0 ? STORE.ticker[origIdx] : null;
       if (editingTickerId === b.dataset.id) editingTickerId = null;
-      STORE.ticker = STORE.ticker.filter(t => t.id !== b.dataset.id);
+      STORE.ticker = (STORE.ticker || []).filter(t => t.id !== b.dataset.id);
       logAdminAction("ticker_delete", b.dataset.id);
       saveStore(false, ["ticker"]);
       notifyQuickSaved();
       renderAdmTicker();
+      if (removed) {
+        registerAdminUndo(pickLang(removed.text, lang) || removed.id, () => {
+          STORE.ticker = STORE.ticker || [];
+          STORE.ticker.splice(Math.min(origIdx, STORE.ticker.length), 0, removed);
+          saveStore(false, ["ticker"]); renderAdmTicker();
+        });
+      }
     }));
   }
 
@@ -2079,7 +2230,7 @@
       const knWarn = formatTranslateWarning(lang);
       // Keep child's name verbatim as typed (no translation)
       qs.knight = { name: newName, month: trMonth, message: trMsg, photo: pendingKnightPhoto };
-      saveStore();
+      saveStore(false, ["quranSchool"]);
       renderAdmQuran();
       const st = document.getElementById("adm-kn-status");
       if (st) {
@@ -2102,7 +2253,7 @@
         const idx = Number(btn.dataset.idx);
         qs.knightArchive.splice(idx, 1);
         if (editingKnightArchiveIdx === idx) editingKnightArchiveIdx = null;
-        saveStore();
+        saveStore(false, ["quranSchool"]);
         renderAdmQuran();
       });
     });
@@ -2134,7 +2285,7 @@
           message: { ...(typeof prev.message === "object" ? prev.message : {}), ...trMsg, [lang]: aMsg }
         };
         editingKnightArchiveIdx = null;
-        saveStore();
+        saveStore(false, ["quranSchool"]);
         renderAdmQuran();
         const st = document.getElementById("adm-kn-status");
         if (st) { st.style.display = "block"; st.textContent = "✅ " + tAdm("savedOk"); }
@@ -2148,7 +2299,7 @@
       qs.schedule = await autoTranslateToAllLangs(sc, lang);
       qs.description = await autoTranslateToAllLangs(dc, lang);
       const qsWarn = formatTranslateWarning(lang);
-      saveStore();
+      saveStore(false, ["quranSchool"]);
       alert(qsWarn || tAdm("savedOk"));
     });
   }
@@ -2255,7 +2406,7 @@
       return `
       <div class="gallery-card" style="${(p.visible === false || isHiddenByNews) ? "opacity:0.58;" : ""}${editingGalleryPhotoId === p.id ? "outline:2px solid var(--gold);" : ""}">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.12"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.13"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption" style="display:flex;flex-direction:column;gap:6px;">
@@ -2290,7 +2441,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fbff;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.12" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.13" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -2307,7 +2458,7 @@
         </div>
 
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#fdfaf3;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.12" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.13" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -2352,7 +2503,7 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" class="btn btn-gold btn-sm" id="adm-gal-cleanup-btn">${escapeHtml(GP.cleanBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm" id="adm-gal-restore-btn" style="display:inline-flex;align-items:center;gap:6px;">
-            <img src="images/icon-gallery.png?v=11.12" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+            <img src="images/icon-gallery.png?v=11.13" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
             <span>${escapeHtml(gL.restoreBtn)}</span>
           </button>
         </div>
@@ -2389,7 +2540,7 @@
         visible: true,
         caption: trCap
       });
-      saveStore();
+      saveStore(false, ["gallery"]);
       renderAdmGallery();
       if (hasPermission("adm-display")) renderAdmDisplay();
       if (galWarn) alert(galWarn);
@@ -2424,7 +2575,7 @@
         visible: true,
         title: trTitle
       });
-      saveStore();
+      saveStore(false, ["gallery"]);
       renderAdmGallery();
       if (hasPermission("adm-display")) renderAdmDisplay();
       if (vidWarn) alert(vidWarn);
@@ -2501,20 +2652,42 @@
       renderAdmGallery();
     }));
     box.querySelectorAll(".adm-del-photo").forEach(b => b.addEventListener("click", () => {
+      const origIdx = (STORE.gallery.photos || []).findIndex(p => p && p.id === b.dataset.id);
+      const removed = origIdx >= 0 ? STORE.gallery.photos[origIdx] : null;
       if (editingGalleryPhotoId === b.dataset.id) editingGalleryPhotoId = null;
-      STORE.gallery.photos = STORE.gallery.photos.filter(p => p.id !== b.dataset.id);
+      STORE.gallery.photos = (STORE.gallery.photos || []).filter(p => p.id !== b.dataset.id);
       if (!STORE.gallery.photos.length) STORE.gallery._userClearedPhotos = true;
       logAdminAction("gallery_delete", b.dataset.id);
       saveStore(false, ["gallery"]);
       notifyQuickSaved();
       renderAdmGallery();
       if (hasPermission("adm-display")) renderAdmDisplay();
+      if (removed) {
+        registerAdminUndo(pickLang(removed.caption, lang) || removed.id, () => {
+          STORE.gallery.photos = STORE.gallery.photos || [];
+          delete STORE.gallery._userClearedPhotos;
+          STORE.gallery.photos.splice(Math.min(origIdx, STORE.gallery.photos.length), 0, removed);
+          saveStore(false, ["gallery"]); renderAdmGallery();
+          if (hasPermission("adm-display")) renderAdmDisplay();
+        });
+      }
     }));
     box.querySelectorAll(".adm-del-video").forEach(b => b.addEventListener("click", () => {
-      STORE.gallery.videos = STORE.gallery.videos.filter(v => v.id !== b.dataset.id);
+      const origIdx = (STORE.gallery.videos || []).findIndex(v => v && v.id === b.dataset.id);
+      const removed = origIdx >= 0 ? STORE.gallery.videos[origIdx] : null;
+      STORE.gallery.videos = (STORE.gallery.videos || []).filter(v => v.id !== b.dataset.id);
       if (!STORE.gallery.videos.length) STORE.gallery._userClearedVideos = true;
-      saveStore(); renderAdmGallery();
+      saveStore(false, ["gallery"]); renderAdmGallery();
       if (hasPermission("adm-display")) renderAdmDisplay();
+      if (removed) {
+        registerAdminUndo(pickLang(removed.title, lang) || removed.id, () => {
+          STORE.gallery.videos = STORE.gallery.videos || [];
+          delete STORE.gallery._userClearedVideos;
+          STORE.gallery.videos.splice(Math.min(origIdx, STORE.gallery.videos.length), 0, removed);
+          saveStore(false, ["gallery"]); renderAdmGallery();
+          if (hasPermission("adm-display")) renderAdmDisplay();
+        });
+      }
     }));
   }
 
@@ -2803,7 +2976,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.12" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.13" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -2954,7 +3127,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.12" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=11.13" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -3481,7 +3654,7 @@
       }
 
       const cWarn = formatTranslateWarning(lang);
-      saveStore();
+      saveStore(false, ["settings"]);
       renderAdmCommunity();
       const st2 = document.getElementById("adm-comm-status");
       if (st2) {
@@ -3512,7 +3685,7 @@
         STORE.staticPages.mosque = moObj;
       }
       const pWarn = formatTranslateWarning(lang);
-      saveStore();
+      saveStore(false, ["staticPages"]);
       if (st) {
         st.className = pWarn ? "alert-box alert-warn" : "alert-box alert-success";
         st.style.display = "block";
@@ -3827,18 +4000,18 @@
 
       document.getElementById("adm-mq-int-file").addEventListener("change", (e) => {
         if (e.target.files[0]) readBlueprintImage(e.target.files[0], (d) => {
-          mr.interiorPlanImage = d; saveStore(); renderMosqueRenovationEditor();
+          mr.interiorPlanImage = d; saveStore(false, ["settings"]); renderMosqueRenovationEditor();
         });
       });
       document.getElementById("adm-mq-ext-file").addEventListener("change", (e) => {
         if (e.target.files[0]) readBlueprintImage(e.target.files[0], (d) => {
-          mr.exteriorPlanImage = d; saveStore(); renderMosqueRenovationEditor();
+          mr.exteriorPlanImage = d; saveStore(false, ["settings"]); renderMosqueRenovationEditor();
         });
       });
       const clrInt = document.getElementById("adm-mq-int-clear");
-      if (clrInt) clrInt.addEventListener("click", () => { mr.interiorPlanImage = ""; saveStore(); renderMosqueRenovationEditor(); });
+      if (clrInt) clrInt.addEventListener("click", () => { mr.interiorPlanImage = ""; saveStore(false, ["settings"]); renderMosqueRenovationEditor(); });
       const clrExt = document.getElementById("adm-mq-ext-clear");
-      if (clrExt) clrExt.addEventListener("click", () => { mr.exteriorPlanImage = ""; saveStore(); renderMosqueRenovationEditor(); });
+      if (clrExt) clrExt.addEventListener("click", () => { mr.exteriorPlanImage = ""; saveStore(false, ["settings"]); renderMosqueRenovationEditor(); });
 
       document.getElementById("adm-mq-pdf-file").addEventListener("change", (e) => {
         const f = e.target.files[0];
@@ -3847,13 +4020,13 @@
         r.onload = (ev) => {
           mr.planPdfUrl = ev.target.result;
           mr.planPdfName = f.name;
-          saveStore();
+          saveStore(false, ["settings"]);
           renderMosqueRenovationEditor();
         };
         r.readAsDataURL(f);
       });
       const clrPdf = document.getElementById("adm-mq-pdf-clear");
-      if (clrPdf) clrPdf.addEventListener("click", () => { mr.planPdfUrl = ""; mr.planPdfName = ""; saveStore(); renderMosqueRenovationEditor(); });
+      if (clrPdf) clrPdf.addEventListener("click", () => { mr.planPdfUrl = ""; mr.planPdfName = ""; saveStore(false, ["settings"]); renderMosqueRenovationEditor(); });
 
       const origVis = pickLang(mr.visionIntro, lang);
       const origInt = pickLang(mr.interiorDesc, lang);
@@ -3882,7 +4055,7 @@
         if (trP) mr.planIntro = { ...(mr.planIntro || {}), ...trP, [lang]: np };
 
         const w = formatTranslateWarning(lang);
-        saveStore();
+        saveStore(false, ["settings"]);
         if (stEl) {
           stEl.className = w ? "alert-box alert-warn" : "alert-box alert-success";
           stEl.style.display = "block";
@@ -3933,7 +4106,7 @@
           });
         }
         mr.phases = list;
-        saveStore();
+        saveStore(false, ["settings"]);
         renderMosqueRenovationEditor();
         const stEl2 = document.getElementById("adm-mq-status");
         if (stEl2) {
@@ -3993,9 +4166,18 @@
       }));
       wrap.querySelectorAll(".adm-del-mqph").forEach(b => b.addEventListener("click", () => {
         if (!confirm(tAdm("confirmDel"))) return;
+        const origIdx = (mr.phases || []).findIndex(x => x && x.id === b.dataset.id);
+        const removed = origIdx >= 0 ? mr.phases[origIdx] : null;
         if (editingMosquePhaseId === b.dataset.id) editingMosquePhaseId = null;
         mr.phases = (mr.phases || []).filter(x => x.id !== b.dataset.id);
-        saveStore(); renderMosqueRenovationEditor();
+        saveStore(false, ["settings"]); renderMosqueRenovationEditor(); renderAdminWorkspaceChrome();
+        if (removed) {
+          registerAdminUndo(pickLang(removed.title, lang) || removed.id, () => {
+            mr.phases = mr.phases || [];
+            mr.phases.splice(Math.min(origIdx, mr.phases.length), 0, removed);
+            saveStore(false, ["settings"]); renderMosqueRenovationEditor(); renderAdminWorkspaceChrome();
+          });
+        }
       }));
     })();
 
@@ -4261,7 +4443,7 @@
         STORE.settings.annualArchive = docs;
         logAdminAction("archive_save", `${year} - ${titleTxt}`);
         editingArchiveDocId = null; draftArchivePdfUrl = ""; draftArchivePdfName = "";
-        saveStore();
+        saveStore(false, ["settings"]);
         renderAnnualArchiveEditor();
         const st2 = document.getElementById("adm-aa-status");
         if (st2) {
@@ -4274,7 +4456,7 @@
       wrap.querySelectorAll(".adm-vis-aa-chk").forEach(chk => chk.addEventListener("change", () => {
         if (!hasPermission("adm-display")) return;
         const item = docs.find(x => x.id === chk.dataset.id);
-        if (item) { item.visible = chk.checked; saveStore(); renderAnnualArchiveEditor(); }
+        if (item) { item.visible = chk.checked; saveStore(false, ["settings"]); renderAnnualArchiveEditor(); }
       }));
       wrap.querySelectorAll(".adm-edit-aa").forEach(b => b.addEventListener("click", () => {
         editingArchiveDocId = b.dataset.id; draftArchivePdfUrl = ""; draftArchivePdfName = "";
@@ -4282,10 +4464,19 @@
       }));
       wrap.querySelectorAll(".adm-del-aa").forEach(b => b.addEventListener("click", () => {
         if (!confirm(tAdm("confirmDel"))) return;
+        const origIdx = docs.findIndex(x => x && x.id === b.dataset.id);
+        const removed = origIdx >= 0 ? docs[origIdx] : null;
         if (editingArchiveDocId === b.dataset.id) { editingArchiveDocId = null; draftArchivePdfUrl = ""; draftArchivePdfName = ""; }
         STORE.settings.annualArchive = docs.filter(x => x.id !== b.dataset.id);
-        saveStore();
+        saveStore(false, ["settings"]);
         renderAnnualArchiveEditor();
+        if (removed) {
+          registerAdminUndo(pickLang(removed.title, lang) || removed.id, () => {
+            STORE.settings.annualArchive = STORE.settings.annualArchive || [];
+            STORE.settings.annualArchive.splice(Math.min(origIdx, STORE.settings.annualArchive.length), 0, removed);
+            saveStore(false, ["settings"]); renderAnnualArchiveEditor();
+          });
+        }
       }));
     })();
   }
@@ -4861,7 +5052,7 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.12" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.13" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
         <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
@@ -5296,7 +5487,7 @@
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.12" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.13" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -5319,7 +5510,7 @@
     document.getElementById("set-vipps-qr").addEventListener("change", (e) => {
       if (!e.target.files[0]) return;
       const r = new FileReader();
-      r.onload = (ev) => { STORE.settings.vippsQrImage = ev.target.result; saveStore(); renderAdmSettings(); };
+      r.onload = (ev) => { STORE.settings.vippsQrImage = ev.target.result; saveStore(false, ["settings"]); renderAdmSettings(); };
       r.readAsDataURL(e.target.files[0]);
     });
 
@@ -5347,17 +5538,17 @@
       const labels = await autoTranslateToAllLangs(name, lang);
       const catWarn = formatTranslateWarning(lang);
       STORE.settings.newsCategories.push({ key, labels });
-      saveStore(); renderAdmSettings();
+      saveStore(false, ["settings"]); renderAdmSettings();
       if (catWarn) alert(catWarn);
     });
 
     box.querySelectorAll(".adm-del-cat").forEach(b => b.addEventListener("click", () => {
       STORE.settings.newsCategories = STORE.settings.newsCategories.filter(c => c.key !== b.dataset.key);
-      saveStore(); renderAdmSettings();
+      saveStore(false, ["settings"]); renderAdmSettings();
     }));
 
     const clrQr = document.getElementById("set-clear-vipps-qr");
-    if (clrQr) clrQr.addEventListener("click", () => { STORE.settings.vippsQrImage = ""; saveStore(); renderAdmSettings(); });
+    if (clrQr) clrQr.addEventListener("click", () => { STORE.settings.vippsQrImage = ""; saveStore(false, ["settings"]); renderAdmSettings(); });
 
     document.getElementById("set-save-all").addEventListener("click", () => {
       STORE.settings.vippsNumber = document.getElementById("set-vipps").value.trim();
@@ -5371,7 +5562,7 @@
       STORE.settings.bankIdClientId = document.getElementById("set-bankid-client").value.trim();
       STORE.settings.bankIdRedirectUri = document.getElementById("set-bankid-redirect").value.trim();
       STORE.settings.smsGatewayUrl = document.getElementById("set-sms-api").value.trim();
-      saveStore();
+      saveStore(false, ["settings"]);
       alert(tAdm("savedOk"));
     });
 
@@ -5468,13 +5659,23 @@
     }));
     box.querySelectorAll(".adm-del-board").forEach(b => b.addEventListener("click", () => {
       if (!confirm(tAdm("confirmDel"))) return;
+      const origIdx = (STORE.board || []).findIndex(x => x && x.id === b.dataset.id);
+      const removed = origIdx >= 0 ? STORE.board[origIdx] : null;
       STORE.settings = STORE.settings || {};
       STORE.settings._deputyBoardManaged = true;
       STORE.settings._deputyBoardManagedV2 = true;
-      STORE.board = STORE.board.filter(x => x.id !== b.dataset.id);
+      STORE.board = (STORE.board || []).filter(x => x.id !== b.dataset.id);
       if (editingBoardId === b.dataset.id) editingBoardId = null;
-      saveStore(); renderAdmSettings();
+      saveStore(false, ["board", "settings"]); renderAdmSettings();
       if (hasPermission("adm-display")) renderAdmDisplay();
+      if (removed) {
+        registerAdminUndo(removed.name || removed.id, () => {
+          STORE.board = STORE.board || [];
+          STORE.board.splice(Math.min(origIdx, STORE.board.length), 0, removed);
+          saveStore(false, ["board", "settings"]); renderAdmSettings();
+          if (hasPermission("adm-display")) renderAdmDisplay();
+        });
+      }
     }));
 
     // --- Donation Campaigns Listeners ---
@@ -5517,7 +5718,7 @@
         });
       }
       STORE.settings.donationCampaigns = list;
-      saveStore(); renderAdmSettings();
+      saveStore(false, ["settings"]); renderAdmSettings();
       if (warn) alert(warn);
     });
 
@@ -5527,28 +5728,37 @@
     box.querySelectorAll(".adm-vis-camp-chk").forEach(chk => chk.addEventListener("change", () => {
       if (!hasPermission("adm-display")) return;
       const c = (STORE.settings.donationCampaigns || []).find(x => x.id === chk.dataset.id);
-      if (c) { c.active = chk.checked; saveStore(); renderAdmSettings(); renderAdmDisplay(); }
+      if (c) { c.active = chk.checked; saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplay(); }
     }));
     box.querySelectorAll(".adm-vis-hl-chk").forEach(chk => chk.addEventListener("change", () => {
       if (!hasPermission("adm-display")) return;
       const h = (STORE.settings.halalPlaces || []).find(x => x.id === chk.dataset.id);
-      if (h) { h.visible = chk.checked; saveStore(); renderAdmDisplay(); }
+      if (h) { h.visible = chk.checked; saveStore(false, ["settings"]); renderAdmDisplay(); }
     }));
     box.querySelectorAll(".adm-vis-bd-chk").forEach(chk => chk.addEventListener("change", () => {
       if (!hasPermission("adm-display")) return;
       const b = (STORE.board || []).find(x => x.id === chk.dataset.id);
-      if (b) { b.visible = chk.checked; saveStore(); renderAdmDisplay(); }
+      if (b) { b.visible = chk.checked; saveStore(false, ["board"]); renderAdmDisplay(); }
     }));
 
     box.querySelectorAll(".adm-tog-camp").forEach(b => b.addEventListener("click", () => {
       const c = (STORE.settings.donationCampaigns || []).find(x => x.id === b.dataset.id);
-      if (c) { c.active = c.active === false ? true : false; saveStore(); renderAdmSettings(); }
+      if (c) { c.active = c.active === false ? true : false; saveStore(false, ["settings"]); renderAdmSettings(); }
     }));
     box.querySelectorAll(".adm-del-camp").forEach(b => b.addEventListener("click", () => {
       if (!confirm(tAdm("confirmDel"))) return;
+      const origIdx = (STORE.settings.donationCampaigns || []).findIndex(x => x && x.id === b.dataset.id);
+      const removed = origIdx >= 0 ? STORE.settings.donationCampaigns[origIdx] : null;
       if (editingCampaignId === b.dataset.id) editingCampaignId = null;
       STORE.settings.donationCampaigns = (STORE.settings.donationCampaigns || []).filter(x => x.id !== b.dataset.id);
-      saveStore(); renderAdmSettings();
+      saveStore(false, ["settings"]); renderAdmSettings(); renderAdminWorkspaceChrome();
+      if (removed) {
+        registerAdminUndo(pickLang(removed.title, lang) || removed.id, () => {
+          STORE.settings.donationCampaigns = STORE.settings.donationCampaigns || [];
+          STORE.settings.donationCampaigns.splice(Math.min(origIdx, STORE.settings.donationCampaigns.length), 0, removed);
+          saveStore(false, ["settings"]); renderAdmSettings(); renderAdminWorkspaceChrome();
+        });
+      }
     }));
 
     // --- Zakat Rates Listener ---
@@ -5557,7 +5767,7 @@
       STORE.settings.zakatGoldNok = Math.max(1, Number(document.getElementById("set-zakat-gold").value) || 950);
       STORE.settings.zakatSilverNok = Math.max(1, Number(document.getElementById("set-zakat-silver").value) || 12);
       STORE.settings.zakatFitrNok = Math.max(10, Number(document.getElementById("set-zakat-fitr").value) || 120);
-      saveStore();
+      saveStore(false, ["settings"]);
       alert(tAdm("savedOk"));
     });
 
@@ -5595,7 +5805,7 @@
         });
       }
       STORE.settings.halalPlaces = list;
-      saveStore(); renderAdmSettings();
+      saveStore(false, ["settings"]); renderAdmSettings();
       if (warn) alert(warn);
     });
 
@@ -5604,9 +5814,18 @@
     }));
     box.querySelectorAll(".adm-del-halal").forEach(b => b.addEventListener("click", () => {
       if (!confirm(tAdm("confirmDel"))) return;
+      const origIdx = (STORE.settings.halalPlaces || []).findIndex(x => x && x.id === b.dataset.id);
+      const removed = origIdx >= 0 ? STORE.settings.halalPlaces[origIdx] : null;
       if (editingHalalId === b.dataset.id) editingHalalId = null;
       STORE.settings.halalPlaces = (STORE.settings.halalPlaces || []).filter(x => x.id !== b.dataset.id);
-      saveStore(); renderAdmSettings();
+      saveStore(false, ["settings"]); renderAdmSettings();
+      if (removed) {
+        registerAdminUndo(removed.name || removed.id, () => {
+          STORE.settings.halalPlaces = STORE.settings.halalPlaces || [];
+          STORE.settings.halalPlaces.splice(Math.min(origIdx, STORE.settings.halalPlaces.length), 0, removed);
+          saveStore(false, ["settings"]); renderAdmSettings();
+        });
+      }
     }));
 
     // --- Harstad Store Deals & Discounts Listeners ---
@@ -5695,7 +5914,7 @@
         });
       }
       STORE.settings.deals = list;
-      saveStore(); renderAdmSettings(); renderAdmDisplay();
+      saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplay();
       if (warn) alert(warn);
     });
 
@@ -5705,17 +5924,26 @@
     box.querySelectorAll(".adm-vis-dl-chk").forEach(chk => chk.addEventListener("change", () => {
       if (!hasPermission("adm-display")) return;
       const it = (STORE.settings.deals || []).find(d => d.id === chk.dataset.id);
-      if (it) { it.visible = chk.checked; it.active = chk.checked; saveStore(); renderAdmSettings(); renderAdmDisplay(); }
+      if (it) { it.visible = chk.checked; it.active = chk.checked; saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplay(); }
     }));
     box.querySelectorAll(".adm-tog-dl").forEach(b => b.addEventListener("click", () => {
       const it = (STORE.settings.deals || []).find(d => d.id === b.dataset.id);
-      if (it) { it.active = it.active === false ? true : false; saveStore(); renderAdmSettings(); renderAdmDisplay(); }
+      if (it) { it.active = it.active === false ? true : false; saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplay(); }
     }));
     box.querySelectorAll(".adm-del-dl").forEach(b => b.addEventListener("click", () => {
       if (!confirm(tAdm("confirmDel"))) return;
+      const origIdx = (STORE.settings.deals || []).findIndex(d => d && d.id === b.dataset.id);
+      const removed = origIdx >= 0 ? STORE.settings.deals[origIdx] : null;
       if (editingDealId === b.dataset.id) editingDealId = null;
       STORE.settings.deals = (STORE.settings.deals || []).filter(d => d.id !== b.dataset.id);
-      saveStore(); renderAdmSettings(); renderAdmDisplay();
+      saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplay(); renderAdminWorkspaceChrome();
+      if (removed) {
+        registerAdminUndo(pickLang(removed.title, lang) || removed.storeName || removed.id, () => {
+          STORE.settings.deals = STORE.settings.deals || [];
+          STORE.settings.deals.splice(Math.min(origIdx, STORE.settings.deals.length), 0, removed);
+          saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplay(); renderAdminWorkspaceChrome();
+        });
+      }
     }));
 
     // --- Recurring Monthly Donations Listeners ---
@@ -5730,7 +5958,7 @@
         avtaleGiroKid: document.getElementById("rec-kid").value.trim(),
         taxDeductibleEnabled: document.getElementById("rec-tax").checked
       };
-      saveStore();
+      saveStore(false, ["settings"]);
       alert(tAdm("savedOk"));
     });
 
@@ -5757,7 +5985,7 @@
     if (qafSaveBtn) qafSaveBtn.addEventListener("click", () => {
       STORE.settings.qafUrl = document.getElementById("enc-qaf-url").value.trim() || "https://qaf.ai/";
       STORE.settings.qafApiEndpoint = document.getElementById("enc-qaf-api").value.trim();
-      saveStore();
+      saveStore(false, ["settings"]);
       alert(tAdm("savedOk"));
     });
 
@@ -5824,13 +6052,13 @@
     box.querySelectorAll(".adm-vis-enc-chk").forEach(chk => chk.addEventListener("change", () => {
       if (!hasPermission("adm-display")) return;
       const it = (STORE.settings.customEncyclopedia || []).find(x => x.id === chk.dataset.id);
-      if (it) { it.visible = chk.checked; saveStore(); renderAdmSettings(); renderAdmDisplay(); }
+      if (it) { it.visible = chk.checked; saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplay(); }
     }));
     box.querySelectorAll(".adm-del-enc").forEach(b => b.addEventListener("click", () => {
       if (!confirm(tAdm("confirmDel"))) return;
       if (editingEncId === b.dataset.id) editingEncId = null;
       STORE.settings.customEncyclopedia = (STORE.settings.customEncyclopedia || []).filter(x => x.id !== b.dataset.id);
-      saveStore(); renderAdmSettings(); renderAdmDisplay();
+      saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplay();
     }));
 
     // --- Department Contact Emails Listener ---
@@ -5890,7 +6118,7 @@
         });
       }
       STORE.settings.customLeisurePlaces = list;
-      saveStore(); renderAdmSettings(); renderAdmDisplay();
+      saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplay();
       if (warn) alert(warn);
     });
 
@@ -5900,13 +6128,13 @@
     box.querySelectorAll(".adm-vis-ls-chk").forEach(chk => chk.addEventListener("change", () => {
       if (!hasPermission("adm-display")) return;
       const it = (STORE.settings.customLeisurePlaces || []).find(x => x.id === chk.dataset.id);
-      if (it) { it.visible = chk.checked; saveStore(); renderAdmSettings(); renderAdmDisplay(); }
+      if (it) { it.visible = chk.checked; saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplay(); }
     }));
     box.querySelectorAll(".adm-del-ls").forEach(b => b.addEventListener("click", () => {
       if (!confirm(tAdm("confirmDel"))) return;
       if (editingLeisureId === b.dataset.id) editingLeisureId = null;
       STORE.settings.customLeisurePlaces = (STORE.settings.customLeisurePlaces || []).filter(x => x.id !== b.dataset.id);
-      saveStore(); renderAdmSettings(); renderAdmDisplay();
+      saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplay();
     }));
 
     // --- Janazah Committee Contacts Listener ---
@@ -5925,7 +6153,7 @@
         email: email || "post@norkultursenter.no",
         cemeteryNote: cemTxt ? { ...(jz.cemeteryNote || {}), ...trCem, [lang]: cemTxt } : trCem
       };
-      saveStore();
+      saveStore(false, ["settings"]);
       alert(warn || tAdm("savedOk"));
     });
 
@@ -5957,7 +6185,7 @@
       if (window.NKS_STORE && typeof window.NKS_STORE.pushAllFuelToFirestore === "function") {
         window.NKS_STORE.pushAllFuelToFirestore();
       }
-      saveStore();
+      saveStore(false, ["settings"]);
       alert(tAdm("savedOk"));
     });
 
@@ -5974,7 +6202,7 @@
       });
       STORE.settings.guideVideos = nextGv;
       logAdminAction("guide_videos_save", "Updated interactive guide video links");
-      saveStore();
+      saveStore(false, ["settings"]);
       alert(tAdm("savedOk"));
     });
   }
@@ -6259,7 +6487,7 @@
       STORE.settings = STORE.settings || {};
       const tr = await autoTranslateToAllLangs(val, lang);
       STORE.settings.greetingsTitle = { ...(STORE.settings.greetingsTitle || {}), ...tr, [lang]: val };
-      saveStore();
+      saveStore(false, ["settings"]);
       const st = document.getElementById("adm-gr-status");
       if (st) { st.style.display = "block"; st.textContent = "✅ " + tAdm("savedOk"); }
     });
@@ -6323,7 +6551,7 @@
       editingGreetingId = null;
       draftGreetingImg = "";
       draftGreetingImgTouched = false;
-      saveStore();
+      saveStore(false, ["greetings"]);
       renderAdmGreetings();
       const st = document.getElementById("adm-gr-status");
       if (st) {
@@ -6357,14 +6585,23 @@
 
     box.querySelectorAll(".adm-del-gr").forEach(b => b.addEventListener("click", () => {
       if (!confirm(tAdm("confirmDel"))) return;
+      const origIdx = (STORE.greetings || []).findIndex(g => g && g.id === b.dataset.id);
+      const removed = origIdx >= 0 ? STORE.greetings[origIdx] : null;
       if (editingGreetingId === b.dataset.id) {
         editingGreetingId = null;
         draftGreetingImg = "";
         draftGreetingImgTouched = false;
       }
       STORE.greetings = (STORE.greetings || []).filter(g => g.id !== b.dataset.id);
-      saveStore();
+      saveStore(false, ["greetings"]);
       renderAdmGreetings();
+      if (removed) {
+        registerAdminUndo(pickLang(removed.title, lang) || removed.id, () => {
+          STORE.greetings = STORE.greetings || [];
+          STORE.greetings.splice(Math.min(origIdx, STORE.greetings.length), 0, removed);
+          saveStore(false, ["greetings"]); renderAdmGreetings();
+        });
+      }
     }));
   }
 
@@ -6995,8 +7232,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.12" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.12" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.13" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.13" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
@@ -8276,6 +8513,7 @@
     renderAdminTab: renderSingleAdminTab,
     updatePerfChip: updateAdminPerfChip,
     jumpToTarget: jumpToAdminTarget,
+    showConflictBanner: showAdminConflictBanner,
     renderAdminWorkspaceChrome,
     captureNewsDraftFromDom,
     hasUnsavedNewsDraft,

@@ -2297,7 +2297,53 @@
     } catch {}
   }
 
+  const _ADMIN_CLIENT_ID = "adm_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
   let _admFormDirty = false;
+  let _admSyncTimer = null;
+  let _admSyncState = {
+    status: (typeof navigator !== "undefined" && navigator.onLine === false) ? "offline" : "synced",
+    lastSavedAt: 0,
+    lastScope: ""
+  };
+  let _admConflictNotice = null; // { scope, by, at }
+
+  function getAdminSyncState() {
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      return { ..._admSyncState, status: "offline" };
+    }
+    return { ..._admSyncState };
+  }
+  function setAdminSyncStatus(status, scopeLbl) {
+    _admSyncState.status = status;
+    if (status === "synced") _admSyncState.lastSavedAt = Date.now();
+    if (scopeLbl) _admSyncState.lastScope = scopeLbl;
+    window.__NKS_SYNC_STATE = getAdminSyncState();
+    if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.updatePerfChip === "function") {
+      try { window.__NKS_ADM_UI.updatePerfChip(getLang()); } catch {}
+    }
+  }
+  function getAdminConflictNotice() {
+    return _admConflictNotice;
+  }
+  function clearAdminConflictNotice() {
+    _admConflictNotice = null;
+    const b = document.getElementById("admin-cloud-sync-banner");
+    if (b && b.dataset.conflictBanner === "1") {
+      b.style.display = "none";
+      b.innerHTML = "";
+      delete b.dataset.conflictBanner;
+    }
+  }
+  if (typeof window !== "undefined") {
+    window.addEventListener("offline", () => setAdminSyncStatus("offline"));
+    window.addEventListener("online", () => {
+      setAdminSyncStatus("synced");
+      if (isLoggedIn() && window.NKS_FIREBASE && typeof window.NKS_FIREBASE.schedulePush === "function") {
+        try { window.NKS_FIREBASE.schedulePush(["settings"]); } catch {}
+      }
+    });
+  }
+
   function markAdminDirty() {
     _admFormDirty = true;
     if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.updatePerfChip === "function") {
@@ -2314,8 +2360,28 @@
     return _admFormDirty;
   }
 
+  function stampSectionRevisions(patchScope) {
+    if (!STORE || typeof STORE !== "object") return;
+    STORE.settings = STORE.settings || {};
+    STORE.settings.sectionRevs = (STORE.settings.sectionRevs && typeof STORE.settings.sectionRevs === "object")
+      ? STORE.settings.sectionRevs
+      : {};
+    const sess = getCurrentAdminSession();
+    const by = (sess && (sess.displayName || sess.username)) || "admin";
+    const now = Date.now();
+    const scopes = Array.isArray(patchScope) && patchScope.length
+      ? patchScope
+      : (typeof patchScope === "string" && patchScope ? [patchScope] : ["all"]);
+    scopes.forEach(sc => {
+      STORE.settings.sectionRevs[String(sc)] = { at: now, by, clientId: _ADMIN_CLIENT_ID };
+    });
+  }
+
   function saveStore(skipCloudPush, patchScope) {
     _admFormDirty = false;
+    if (!skipCloudPush && isLoggedIn()) {
+      stampSectionRevisions(patchScope);
+    }
     try {
       const storeForLocal = (STORE.settings && Array.isArray(STORE.settings.adminUsers) && STORE.settings.adminUsers.some(u => u && u.vaultPw))
         ? {
@@ -2357,13 +2423,57 @@
       window.__NKS_PENDING_UI_REFRESH = false;
       window.NKS_REFRESH_UI();
     }
-    if (!skipCloudPush && isLoggedIn() && window.NKS_FIREBASE && typeof window.NKS_FIREBASE.schedulePush === "function") {
-      window.NKS_FIREBASE.schedulePush(patchScope || "all");
+    if (!skipCloudPush && isLoggedIn()) {
+      const scopeList = Array.isArray(patchScope) ? patchScope.slice() : (patchScope ? [patchScope] : ["all"]);
+      const scopeTag = scopeList.join(",");
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        setAdminSyncStatus("offline", scopeTag);
+      } else if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.schedulePush === "function") {
+        setAdminSyncStatus("saving", scopeTag);
+        // Ensure sectionRevs inside settings rides along whenever scoped save runs
+        const pushArg = (Array.isArray(patchScope) && patchScope.length)
+          ? (patchScope.includes("settings") ? patchScope : [...patchScope, "settings"])
+          : (patchScope || "all");
+        window.NKS_FIREBASE.schedulePush(pushArg);
+        if (_admSyncTimer) clearTimeout(_admSyncTimer);
+        _admSyncTimer = setTimeout(() => {
+          if (_admSyncState.status === "saving") setAdminSyncStatus("synced", scopeTag);
+        }, 1600);
+      } else {
+        setAdminSyncStatus("local", scopeTag);
+      }
     }
   }
 
   function applyCloudUpdate(patch) {
     if (!patch || typeof patch !== "object") return;
+    // Concurrent Edit Revision Guard: detect if another admin session saved newer edits while this admin panel is open
+    try {
+      const admOpen = document.getElementById("modal-admin-panel");
+      const incRevs = patch.settings && patch.settings.sectionRevs;
+      const curRevs = (STORE.settings && STORE.settings.sectionRevs) || {};
+      if (admOpen && admOpen.classList.contains("open") && isLoggedIn() && incRevs && typeof incRevs === "object") {
+        let newestConflict = null;
+        Object.keys(incRevs).forEach(sc => {
+          const r = incRevs[sc];
+          const localR = curRevs[sc];
+          if (!r || !r.at || r.clientId === _ADMIN_CLIENT_ID) return;
+          const localAt = (localR && localR.at) ? Number(localR.at) : 0;
+          if (Number(r.at) > localAt) {
+            if (!newestConflict || Number(r.at) > newestConflict.at) {
+              newestConflict = { scope: sc, by: String(r.by || "admin"), at: Number(r.at) };
+            }
+          }
+        });
+        if (newestConflict) {
+          _admConflictNotice = newestConflict;
+          if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.showConflictBanner === "function") {
+            setTimeout(() => window.__NKS_ADM_UI.showConflictBanner(newestConflict), 60);
+          }
+        }
+      }
+    } catch {}
+    setAdminSyncStatus("synced");
     // Preserve strictly private local members list (GDPR)
     const localMembers = STORE.members || [];
     const localPledges = STORE.recurringPledges || [];
@@ -2491,7 +2601,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.12" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.13" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3443,8 +3553,8 @@
       document.head.appendChild(s);
     });
     _adminPanelLoadPromise = Promise.all([
-      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=11.12"),
-      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=11.12")
+      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=11.13"),
+      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=11.13")
     ]).then(([okPanel]) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
@@ -3540,7 +3650,7 @@
   }
 
   window.__NKS_ADM_BRIDGE = {
-    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty,
+    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
