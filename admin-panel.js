@@ -13,7 +13,7 @@
     LANGS, STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG,
     normalizeGalleryCategory, restoreDefaultGalleryPhotos, cleanupGallerySmart,
     markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice,
-    logPublicationEvent, isPrimaryAdminOnly,
+    logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
@@ -28,7 +28,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=11.16" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=11.17" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -758,10 +758,10 @@
     if (isAdminModLoaded(modKey)) return Promise.resolve(true);
     if (_admModPromises[modKey]) return _admModPromises[modKey];
     const fileMap = {
-      content: "js/admin-mod-content.js?v=11.16",
-      community: "js/admin-mod-community.js?v=11.16",
-      governance: "js/admin-mod-governance.js?v=11.16",
-      cms: "js/admin-cms.js?v=11.16"
+      content: "js/admin-mod-content.js?v=11.17",
+      community: "js/admin-mod-community.js?v=11.17",
+      governance: "js/admin-mod-governance.js?v=11.17",
+      cms: "js/admin-cms.js?v=11.17"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(false);

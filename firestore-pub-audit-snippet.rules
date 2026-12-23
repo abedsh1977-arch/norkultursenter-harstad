@@ -1,0 +1,18 @@
+// =========================================================================
+// NOR KULTURSENTER HARSTAD — FIRESTORE RULE SNIPPET FOR PUBLICATIONS AUDIT
+// Paste this block inside your existing `match /databases/{database}/documents { ... }`
+// in Firebase Console -> Firestore Database -> Rules -> Publish
+// =========================================================================
+match /nks_pub_audit/{docId} {
+  // Any signed-in admin or delegated sub-admin can append an immutable audit event
+  allow create: if request.auth != null
+    && request.resource.data.keys().hasAll(['id', 'ts', 'createdAtMs', 'user', 'action', 'section', 'title'])
+    && request.resource.data.action in ['add', 'edit', 'delete', 'restore'];
+
+  // STRICTLY primary Super-Admin (`admin`) ONLY can read or clear the archive
+  allow read, delete: if request.auth != null
+    && request.auth.token.email == 'abedsh1977@gmail.com';
+
+  // Append-only tamper-proof log: nobody can alter existing audit records
+  allow update: if false;
+}

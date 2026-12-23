@@ -9,7 +9,7 @@
     LANGS, STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG,
     normalizeGalleryCategory, restoreDefaultGalleryPhotos, cleanupGallerySmart,
     markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice,
-    logPublicationEvent, isPrimaryAdminOnly,
+    logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
@@ -237,7 +237,7 @@
             c.width = Math.round(im.width * sc);
             c.height = Math.round(im.height * sc);
             c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-            const wp = c.toDataURL("image/webp", 0.80); pendingKnightPhoto = (wp && wp.startsWith("data:image/webp")) ? wp : c.toDataURL("image/jpeg", 0.78);
+            const wp = c.toDataURL("image/webp", 0.80); const rawKn = (wp && wp.startsWith("data:image/webp")) ? wp : c.toDataURL("image/jpeg", 0.78); pendingKnightPhoto = rawKn; uploadMediaToCloudOrKeep(rawKn, "quran", "knight.webp").then(u => { if (u) pendingKnightPhoto = u; });
           };
           im.src = ev.target.result;
         };
@@ -624,7 +624,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.16" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.17" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -775,7 +775,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.16" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=11.17" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -1733,13 +1733,15 @@
       }
 
       document.getElementById("adm-mq-int-file").addEventListener("change", (e) => {
-        if (e.target.files[0]) readBlueprintImage(e.target.files[0], (d) => {
-          mr.interiorPlanImage = d; saveStore(false, ["settings"]); renderMosqueRenovationEditor();
+        if (e.target.files[0]) readBlueprintImage(e.target.files[0], async (d) => {
+          mr.interiorPlanImage = await uploadMediaToCloudOrKeep(d, "mosque", "interior.webp");
+          saveStore(false, ["settings"]); renderMosqueRenovationEditor();
         });
       });
       document.getElementById("adm-mq-ext-file").addEventListener("change", (e) => {
-        if (e.target.files[0]) readBlueprintImage(e.target.files[0], (d) => {
-          mr.exteriorPlanImage = d; saveStore(false, ["settings"]); renderMosqueRenovationEditor();
+        if (e.target.files[0]) readBlueprintImage(e.target.files[0], async (d) => {
+          mr.exteriorPlanImage = await uploadMediaToCloudOrKeep(d, "mosque", "exterior.webp");
+          saveStore(false, ["settings"]); renderMosqueRenovationEditor();
         });
       });
       const clrInt = document.getElementById("adm-mq-int-clear");
@@ -1751,8 +1753,8 @@
         const f = e.target.files[0];
         if (!f) return;
         const r = new FileReader();
-        r.onload = (ev) => {
-          mr.planPdfUrl = ev.target.result;
+        r.onload = async (ev) => {
+          mr.planPdfUrl = await uploadMediaToCloudOrKeep(ev.target.result, "mosque_pdf", f.name);
           mr.planPdfName = f.name;
           saveStore(false, ["settings"]);
           renderMosqueRenovationEditor();
@@ -2122,10 +2124,11 @@
           return;
         }
         const r = new FileReader();
-        r.onload = (e2) => {
-          draftArchivePdfUrl = e2.target.result;
+        r.onload = async (e2) => {
+          draftArchivePdfUrl = await uploadMediaToCloudOrKeep(e2.target.result, "archive_pdf", f.name);
           draftArchivePdfName = f.name;
-          if (infoEl) { infoEl.style.color = "var(--success)"; infoEl.textContent = `📄 ${f.name} (${Math.round(f.size / 1024)} KB)`; }
+          const isCloud = /^https:\/\//i.test(String(draftArchivePdfUrl || ""));
+          if (infoEl) { infoEl.style.color = "var(--success)"; infoEl.textContent = `${isCloud ? "☁️ " : "📄 "}${f.name} (${Math.round(f.size / 1024)} KB)`; }
         };
         r.readAsDataURL(f);
       });

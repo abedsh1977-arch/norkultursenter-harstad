@@ -9,7 +9,7 @@
     LANGS, STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG,
     normalizeGalleryCategory, restoreDefaultGalleryPhotos, cleanupGallerySmart,
     markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice,
-    logPublicationEvent, isPrimaryAdminOnly,
+    logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
@@ -600,7 +600,7 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.16" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.17" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
         <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
@@ -1069,7 +1069,7 @@
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.16" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.17" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -1468,7 +1468,12 @@
           const pv = document.getElementById("dl-img-preview");
           if (inp) inp.value = out;
           if (pv) pv.innerHTML = `<img src="${escapeHtml(out)}" alt="" style="max-height:76px;border-radius:8px;border:1px solid #cbd5e1;" />`;
-          toast("✓ WebP (" + Math.round(out.length / 1024) + " KB)", "success");
+          uploadMediaToCloudOrKeep(out, "deals", "deal.webp").then((finalUrl) => {
+            if (inp) inp.value = finalUrl;
+            if (pv) pv.innerHTML = `<img src="${escapeHtml(finalUrl)}" alt="" style="max-height:76px;border-radius:8px;border:1px solid #cbd5e1;" />`;
+            const isC = /^https:\/\//i.test(String(finalUrl || ""));
+            toast(isC ? "☁️ Firebase Storage OK!" : ("✓ WebP (" + Math.round(out.length / 1024) + " KB)"), "success");
+          });
         };
         imgObj.src = String(reader.result || "");
       };
@@ -1613,7 +1618,7 @@
             cv.getContext("2d").drawImage(im, 0, 0, cw, ch);
             let out = cv.toDataURL("image/webp", 0.82);
             if (!out || !out.startsWith("data:image/webp")) out = cv.toDataURL("image/jpeg", 0.84);
-            cb(out);
+            uploadMediaToCloudOrKeep(out, "deals", "logo.webp").then((finalUrl) => cb(finalUrl || out));
           };
           im.src = String(rd.result || "");
         };
@@ -1622,7 +1627,7 @@
 
       const rowsHtml = allRows.map(st => {
         const isVis = st.isCustom ? (st.visible !== false && !hiddenSet.has(st.id)) : (!hiddenSet.has(st.id) && !(cms.weeklyStoreOverrides[st.id] && cms.weeklyStoreOverrides[st.id].hidden));
-        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=11.16";
+        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=11.17";
         return `
           <tr data-wkm-row="${escapeHtml(st.id)}">
             <td style="white-space:nowrap;">
@@ -2696,8 +2701,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.16" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.16" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.17" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.17" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
@@ -4423,7 +4428,21 @@
         visitB64(STORE.settings.mosqueRenovation.interiorPlanImage);
         visitB64(STORE.settings.mosqueRenovation.exteriorPlanImage);
       }
-      const curBucket = String((STORE.settings && STORE.settings.firebaseStorageBucket) || "").trim();
+      const STG_CLOUD_9 = {
+        nb: { enCloud: "☁️ Last opp nye bilder & PDF automatisk til Firebase Cloud Storage (anbefalt for maks hastighet)", testBtn: "🧪 Test Cloud Storage", migBtn: "☁️ Flytt eksisterende Base64-filer til skyen nå", testing: "⏳ Tester tilkobling til Firebase Storage...", testOk: (b) => `✅ Tilkoblet og klar! (${b})`, testFail: (r) => `⚠️ Firebase Storage ikke aktiv ennå (${r}). Aktiver Storage i Firebase Console og lim inn storage.rules.`, migRun: "⏳ Laster opp eksisterende bilder & PDF til Firebase Storage...", migNone: "✅ Ingen gjenværende Base64-bilder eller PDF å flytte!", migDone: (n, kb) => `☁️ Flyttet ${n} fil(er) til Firebase Storage og frigjorde ${kb} KB!`, migErr: "⚠️ Kunne ikke laste opp til Firebase Storage — sjekk Storage-aktivering og storage.rules." },
+        en: { enCloud: "☁️ Auto-upload new images & PDFs to Firebase Cloud Storage (recommended for max site speed)", testBtn: "🧪 Test Cloud Storage", migBtn: "☁️ Migrate Existing Base64 Media to Cloud", testing: "⏳ Testing Firebase Storage connection...", testOk: (b) => `✅ Connected & writable! (${b})`, testFail: (r) => `⚠️ Firebase Storage not active yet (${r}). Enable Storage in Firebase Console & paste storage.rules.`, migRun: "⏳ Migrating existing images & PDFs to Firebase Storage...", migNone: "✅ Zero remaining inline Base64 images or PDFs to migrate!", migDone: (n, kb) => `☁️ Migrated ${n} file(s) to Firebase Storage and freed ${kb} KB!`, migErr: "⚠️ Could not upload to Firebase Storage — check Storage activation & storage.rules." },
+        ar: { enCloud: "☁️ رفع الصور وملفات PDF الجديدة تلقائياً إلى Firebase Cloud Storage (لتسريع الموقع وتخفيف Firestore)", testBtn: "🧪 اختبار اتصال Firebase Storage", migBtn: "☁️ ترحيل الصور وملفات PDF الموجودة للسحابة الآن", testing: "⏳ جارٍ اختبار الاتصال بـ Firebase Storage...", testOk: (b) => `✅ متصل وجاهز للرفع السحابي! (${b})`, testFail: (r) => `⚠️ التخزين السحابي غير مفعّل بعد (${r}). فعّل Storage في Firebase Console والصق قواعد storage.rules.`, migRun: "⏳ جارٍ ترحيل الصور وملفات PDF الحالية إلى Firebase Storage...", migNone: "✅ لا توجد صور أو ملفات PDF مضمّنة (Base64) بحاجة للترحيل!", migDone: (n, kb) => `☁️ تم ترحيل ${n} ملف إلى Firebase Storage وتوفير ${kb} KB من حجم الموقع!`, migErr: "⚠️ تعذّر الرفع إلى Firebase Storage — تأكد من تفعيل Storage ولصق قواعد storage.rules." },
+        ur: { enCloud: "☁️ نئی تصاویر اور PDF خودکار Firebase Cloud Storage پر اپ لوڈ کریں", testBtn: "🧪 کنکشن ٹیسٹ کریں", migBtn: "☁️ موجودہ Base64 فائلیں کلاؤڈ پر منتقل کریں", testing: "⏳ ٹیسٹ ہو رہا ہے...", testOk: (b) => `✅ منسلک اور تیار! (${b})`, testFail: (r) => `⚠️ Firebase Storage فعال نہیں (${r})۔`, migRun: "⏳ منتقلی جاری ہے...", migNone: "✅ منتقل کرنے کے لیے کوئی Base64 فائل باقی نہیں!", migDone: (n, kb) => `☁️ ${n} فائلیں کلاؤڈ پر منتقل ہوئیں (${kb} KB آزاد)!`, migErr: "⚠️ کلاؤڈ اپ لوڈ ناکام — Storage اور rules چیک کریں۔" },
+        fa: { enCloud: "☁️ آپلود خودکار تصاویر و PDFهای جدید به Firebase Cloud Storage (برای حداکثر سرعت)", testBtn: "🧪 تست اتصال Storage", migBtn: "☁️ انتقال فایل‌های Base64 موجود به ابر", testing: "⏳ در حال تست اتصال...", testOk: (b) => `✅ متصل و آماده! (${b})`, testFail: (r) => `⚠️ Firebase Storage هنوز فعال نیست (${r}).`, migRun: "⏳ در حال انتقال فایل‌ها به ابر...", migNone: "✅ هیچ فایل Base64 برای انتقال باقی نمانده!", migDone: (n, kb) => `☁️ ${n} فایل به ابر منتقل شد و ${kb} KB آزاد شد!`, migErr: "⚠️ آپلود به Storage ناموفق بود — فعال‌سازی و rules را بررسی کنید." },
+        ps: { enCloud: "☁️ نوي انځورونه او PDF په اتومات ډول Firebase Cloud Storage ته پورته کړئ", testBtn: "🧪 د Storage ازموینه", migBtn: "☁️ موجود Base64 فایلونه ورېځې ته ولېږدوئ", testing: "⏳ ازموینه روانه ده...", testOk: (b) => `✅ وصل او چمتو دی! (${b})`, testFail: (r) => `⚠️ Firebase Storage لا فعال نه دی (${r}).`, migRun: "⏳ لېږد روان دی...", migNone: "✅ د لېږد لپاره هېڅ Base64 فایل نشته!", migDone: (n, kb) => `☁️ ${n} فایلونه ورېځې ته ولېږدول شول (${kb} KB سپما)!`, migErr: "⚠️ پورته کول ناکام شول — Storage او rules وګورئ." },
+        so: { enCloud: "☁️ Si toos ah ugu dir sawirrada & PDF-ka cusub Firebase Cloud Storage", testBtn: "🧪 Tijaabi Storage", migBtn: "☁️ U rari Base64 hadda jira Cloud", testing: "⏳ Waa la tijaabinayaa...", testOk: (b) => `✅ Wuu xiran yahay! (${b})`, testFail: (r) => `⚠️ Firebase Storage lama hawlgelin (${r}).`, migRun: "⏳ Waa la rarayo...", migNone: "✅ Ma jiraan faylal Base64 ah oo la raro!", migDone: (n, kb) => `☁️ Waxaa la raray ${n} fayl (${kb} KB la badbaadiyay)!`, migErr: "⚠️ Dirista Cloud way fashilantay — hubi Storage & rules." },
+        tr: { enCloud: "☁️ Yeni görselleri & PDF'leri otomatik Firebase Cloud Storage'a yükle (maksimum hız)", testBtn: "🧪 Storage Bağlantısını Test Et", migBtn: "☁️ Mevcut Base64 Dosyalarını Buluta Taşı", testing: "⏳ Test ediliyor...", testOk: (b) => `✅ Bağlandı ve hazır! (${b})`, testFail: (r) => `⚠️ Firebase Storage henüz etkin değil (${r}).`, migRun: "⏳ Mevcut dosyalar buluta taşınıyor...", migNone: "✅ Taşınacak gömülü Base64 dosya kalmadı!", migDone: (n, kb) => `☁️ ${n} dosya buluta taşındı, ${kb} KB yer açıldı!`, migErr: "⚠️ Buluta yüklenemedi — Storage ve kuralları kontrol edin." },
+        ku: { enCloud: "☁️ Wêne û PDFên nû bixweber bar bike Firebase Cloud Storage", testBtn: "🧪 Têkiliya Storage Test bike", migBtn: "☁️ Pelên Base64 yên heyî veguhezîne Ewr", testing: "⏳ Tê testkirin...", testOk: (b) => `✅ Girêdayî û amade ye! (${b})`, testFail: (r) => `⚠️ Firebase Storage hîn ne çalak e (${r}).`, migRun: "⏳ Veguhestin berdewam e...", migNone: "✅ Tu pelê Base64 nemaye!", migDone: (n, kb) => `☁️ ${n} pel hatin veguhestin (${kb} KB hat parastin)!`, migErr: "⚠️ Barkirina Ewr bi ser neket — Storage û qaîdeyan kontrol bike." }
+      };
+      const STC = STG_CLOUD_9[lang] || STG_CLOUD_9.nb;
+      const autoBucket = (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.getResolvedStorageBucket === "function") ? window.NKS_FIREBASE.getResolvedStorageBucket() : "";
+      const curBucket = String((STORE.settings && STORE.settings.firebaseStorageBucket) || autoBucket || "").trim();
+      const cloudEnabled = !(STORE.settings && STORE.settings.firebaseStorageEnabled === false);
 
       const stgWrap = document.createElement("div");
       stgWrap.id = "adm-sec-storage";
@@ -4445,15 +4464,21 @@
           <span>⚙️ ${escapeHtml(STG.kSet)}: <strong dir="ltr">${escapeHtml(kbStr(szSet))}</strong></span>
           <span>🔒 ${escapeHtml(STG.kPrv)}: <strong dir="ltr">${escapeHtml(kbStr(szPrv))}</strong></span>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;">
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.83rem;font-weight:800;margin:10px 0 8px;cursor:pointer;color:#0b2239;">
+          <input type="checkbox" id="adm-storage-enable-chk" ${cloudEnabled ? "checked" : ""} />
+          <span>${escapeHtml(STC.enCloud)}</span>
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px;">
+          <button type="button" class="btn btn-primary btn-sm" id="adm-storage-migrate-btn">${escapeHtml(STC.migBtn)}</button>
           <button type="button" class="btn btn-gold btn-sm" id="adm-storage-optimize-btn">${escapeHtml(STG.optBtn)}</button>
-          <span class="adm-perf-pill ${curBucket ? "is-ok" : ""}">${curBucket ? "☁️ " + escapeHtml(STG.fbModeCloud) + " " + escapeHtml(curBucket) : "⚡ " + escapeHtml(STG.fbModeLoc)}</span>
+          <button type="button" class="btn btn-outline btn-sm" id="adm-storage-test-btn">${escapeHtml(STC.testBtn)}</button>
+          <span class="adm-perf-pill ${curBucket && cloudEnabled ? "is-ok" : ""}">${curBucket && cloudEnabled ? "☁️ " + escapeHtml(STG.fbModeCloud) + " " + escapeHtml(curBucket) : "⚡ " + escapeHtml(STG.fbModeLoc)}</span>
         </div>
         <div id="adm-storage-opt-status" style="display:none;margin-bottom:10px;"></div>
         <div class="form-group" style="margin-bottom:0;">
           <label style="font-size:0.8rem;font-weight:700;">${escapeHtml(STG.fbLbl)}</label>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input type="text" id="adm-storage-bucket-inp" class="form-control" dir="ltr" style="flex:1;min-width:220px;" value="${escapeHtml(curBucket)}" placeholder="norkultursenter.firebasestorage.app" />
+            <input type="text" id="adm-storage-bucket-inp" class="form-control" dir="ltr" style="flex:1;min-width:220px;" value="${escapeHtml(curBucket)}" placeholder="norkultursenter-harstad.firebasestorage.app" />
             <button type="button" class="btn btn-outline btn-sm" id="adm-storage-bucket-save">${escapeHtml(STG.fbSave)}</button>
           </div>
         </div>
@@ -4525,14 +4550,100 @@
         }
       });
 
+      document.getElementById("adm-storage-enable-chk")?.addEventListener("change", (ev) => {
+        STORE.settings = STORE.settings || {};
+        STORE.settings.firebaseStorageEnabled = !!ev.target.checked;
+        saveStore(false, ["settings"]);
+        renderAdmUsers();
+      });
+
       document.getElementById("adm-storage-bucket-save")?.addEventListener("click", () => {
         const val = (document.getElementById("adm-storage-bucket-inp").value || "").trim().replace(/^gs:\/\//i, "");
         STORE.settings = STORE.settings || {};
         STORE.settings.firebaseStorageBucket = val;
-        logAdminAction("storage_bucket_save", val || "local_webp");
+        STORE.settings.firebaseStorageEnabled = !!(document.getElementById("adm-storage-enable-chk") ? document.getElementById("adm-storage-enable-chk").checked : true);
+        logAdminAction("storage_bucket_save", val || "auto");
         saveStore(false, ["settings"]);
         toast("✅ " + tAdm("savedOk"), "success");
         renderAdmUsers();
+      });
+
+      document.getElementById("adm-storage-test-btn")?.addEventListener("click", async () => {
+        const stEl = document.getElementById("adm-storage-opt-status");
+        const val = (document.getElementById("adm-storage-bucket-inp").value || "").trim().replace(/^gs:\/\//i, "");
+        if (stEl) { stEl.className = "alert-box alert-info"; stEl.style.display = "block"; stEl.textContent = STC.testing; }
+        if (!window.NKS_FIREBASE || typeof window.NKS_FIREBASE.testStorageConnection !== "function") {
+          if (stEl) { stEl.className = "alert-box alert-warn"; stEl.textContent = STC.testFail("ext_missing"); }
+          return;
+        }
+        const res = await window.NKS_FIREBASE.testStorageConnection(val);
+        if (stEl) {
+          stEl.className = res.ok ? "alert-box alert-success" : "alert-box alert-warn";
+          stEl.textContent = res.ok ? STC.testOk(res.bucket) : STC.testFail(res.reason || "denied");
+        }
+      });
+
+      document.getElementById("adm-storage-migrate-btn")?.addEventListener("click", async () => {
+        const btn = document.getElementById("adm-storage-migrate-btn");
+        const stEl = document.getElementById("adm-storage-opt-status");
+        const val = (document.getElementById("adm-storage-bucket-inp").value || "").trim().replace(/^gs:\/\//i, "");
+        if (!window.NKS_FIREBASE || typeof window.NKS_FIREBASE.uploadDataUrl !== "function") {
+          if (stEl) { stEl.className = "alert-box alert-warn"; stEl.style.display = "block"; stEl.textContent = STC.migErr; }
+          return;
+        }
+        if (btn) btn.disabled = true;
+        if (stEl) { stEl.className = "alert-box alert-info"; stEl.style.display = "block"; stEl.textContent = STC.migRun; }
+
+        let migCnt = 0, failCnt = 0, freedBytes = 0;
+        const touched = new Set();
+        const tryMig = async (obj, key, folder, scopeName, nameHint) => {
+          if (!obj || typeof obj[key] !== "string" || !obj[key].startsWith("data:")) return;
+          const origLen = obj[key].length;
+          const url = await window.NKS_FIREBASE.uploadDataUrl(obj[key], folder, val, nameHint);
+          if (url && /^https:\/\//i.test(url)) {
+            obj[key] = url;
+            migCnt++;
+            freedBytes += Math.max(0, origLen - url.length);
+            touched.add(scopeName);
+          } else {
+            failCnt++;
+          }
+        };
+
+        for (const ph of ((STORE.gallery && STORE.gallery.photos) || [])) await tryMig(ph, "src", "gallery", "gallery", "photo.webp");
+        for (const nw of (STORE.news || [])) {
+          await tryMig(nw, "coverImage", "news", "news", "cover.webp");
+          await tryMig(nw, "pdfUrl", "news_pdf", "news", (nw && nw.pdfName) || "doc.pdf");
+          if (nw && Array.isArray(nw.inlineImages)) {
+            for (let k = 0; k < nw.inlineImages.length; k++) await tryMig(nw.inlineImages, k, "news", "news", "inline.webp");
+          }
+        }
+        for (const gr of (STORE.greetings || [])) await tryMig(gr, "image", "greetings", "greetings", "greeting.webp");
+        for (const dl of ((STORE.settings && STORE.settings.deals) || [])) await tryMig(dl, "image", "deals", "settings", "deal.webp");
+        if (STORE.settings && STORE.settings.mosqueRenovation) {
+          await tryMig(STORE.settings.mosqueRenovation, "interiorPlanImage", "mosque", "settings", "interior.webp");
+          await tryMig(STORE.settings.mosqueRenovation, "exteriorPlanImage", "mosque", "settings", "exterior.webp");
+          await tryMig(STORE.settings.mosqueRenovation, "planPdfUrl", "mosque_pdf", "settings", STORE.settings.mosqueRenovation.planPdfName || "plan.pdf");
+        }
+        for (const ad of ((STORE.settings && STORE.settings.annualArchive) || [])) {
+          await tryMig(ad, "pdfUrl", "archive_pdf", "settings", (ad && ad.pdfName) || "archive.pdf");
+        }
+        if (STORE.quranSchool && STORE.quranSchool.knight) {
+          await tryMig(STORE.quranSchool.knight, "photo", "quran", "quranSchool", "knight.webp");
+        }
+
+        if (btn) btn.disabled = false;
+        if (migCnt > 0) {
+          const kb = Math.max(1, Math.round(freedBytes / 1024));
+          logAdminAction("storage_cloud_migrate", `${migCnt} files (-${kb} KB)`);
+          saveStore(false, Array.from(touched));
+          toast(STC.migDone(migCnt, kb), "success");
+          renderAdmUsers();
+        } else if (failCnt > 0) {
+          if (stEl) { stEl.className = "alert-box alert-warn"; stEl.textContent = STC.migErr; }
+        } else {
+          if (stEl) { stEl.className = "alert-box alert-success"; stEl.textContent = STC.migNone; }
+        }
       });
     }
   }
@@ -4549,6 +4660,8 @@
   let pubArchSectionFilter = "all";
   let pubArchUserFilter = "all";
   let pubArchSearch = "";
+  let _pubArchCloudSynced = false;
+  let _pubArchCloudStatus = "local"; // "local" | "syncing" | "synced" | "rules_needed"
 
   function renderAdmPubArchive() {
     const box = document.getElementById("adm-pub-archive");
@@ -4723,7 +4836,15 @@
           <h4 style="margin:0 0 4px;color:var(--andalus-deep);">${escapeHtml(P.head)} <span dir="ltr">(${allLogs.length})</span></h4>
           <span class="pub-arch-lock-badge">${escapeHtml(P.badge)}</span>
         </div>
-        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+          <span class="adm-perf-pill ${_pubArchCloudStatus === "synced" ? "is-ok" : (_pubArchCloudStatus === "syncing" ? "is-warn" : "")}">${escapeHtml(
+            _pubArchCloudStatus === "synced"
+              ? (({nb:"☁️ Skysynkronisert",en:"☁️ Cloud Synced",ar:"☁️ متزامن سحابياً",ur:"☁️ کلاؤڈ ہم آہنگ",fa:"☁️ همگام با ابر",ps:"☁️ له ورېځې سره همغږی",so:"☁️ Cloud Synced",tr:"☁️ Bulutla Eşitlendi",ku:"☁️ Bi Ewr re Hevdeng"})[lang] || "☁️ Cloud Synced")
+              : (_pubArchCloudStatus === "syncing"
+                  ? "⏳ ..."
+                  : (({nb:"💾 Lokal",en:"💾 Local",ar:"💾 محلي",ur:"💾 مقامی",fa:"💾 محلی",ps:"💾 محلي",so:"💾 Maxalli",tr:"💾 Yerel",ku:"💾 Herêmî"})[lang] || "💾 Local"))
+          )}</span>
+          <button type="button" class="btn btn-primary btn-sm" id="pub-arch-sync-cloud">☁️ ${escapeHtml(({nb:"Hent fra skyen",en:"Sync from Cloud",ar:"تحديث من السحابة",ur:"کلاؤڈ سے لائیں",fa:"دریافت از ابر",ps:"له ورېځې تازه کړئ",so:"Ka keen Cloud",tr:"Buluttan Eşitle",ku:"Ji Ewr Bîne"})[lang] || "Sync Cloud")}</button>
           <button type="button" class="btn btn-gold btn-sm" id="pub-arch-export-csv" ${filtered.length ? "" : "disabled"}>${escapeHtml(P.csvBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm" id="pub-arch-print" ${filtered.length ? "" : "disabled"}>${escapeHtml(P.printBtn)}</button>
           <button type="button" class="btn btn-danger btn-sm" id="pub-arch-clear" ${allLogs.length ? "" : "disabled"}>${escapeHtml(P.clearBtn)}</button>
@@ -4808,7 +4929,7 @@
       pr.innerHTML = `
         <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:6mm;color:#000;">
           <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-            <img src="images/logo-main.png?v=11.16" class="print-keep-color" style="width:48px;height:48px;object-fit:contain;" alt="Logo" />
+            <img src="images/logo-main.png?v=11.17" class="print-keep-color" style="width:48px;height:48px;object-fit:contain;" alt="Logo" />
             <div>
               <h2 style="margin:0;font-size:13pt;color:#0b2239;">${escapeHtml(P.head)}</h2>
               <div style="font-size:8.5pt;color:#444;">Nor Kultursenter Harstad • ${escapeHtml(getHarstadTodayISO())} (${filtered.length})</div>
@@ -4841,10 +4962,39 @@
       window.print();
     });
 
-    document.getElementById("pub-arch-clear")?.addEventListener("click", () => {
+    const pullCloudAudit = async (manualTrigger) => {
+      if (!window.NKS_FIREBASE || typeof window.NKS_FIREBASE.fetchPubAuditCloud !== "function") return;
+      _pubArchCloudStatus = "syncing";
+      if (manualTrigger) renderAdmPubArchive();
+      const res = await window.NKS_FIREBASE.fetchPubAuditCloud(500);
+      if (res && res.ok) {
+        _pubArchCloudStatus = "synced";
+        _pubArchCloudSynced = true;
+        mergeCloudPubAuditItems(res.items || []);
+        renderAdmPubArchive();
+      } else {
+        _pubArchCloudStatus = "local";
+        if (manualTrigger) {
+          toast("⚠️ Firestore rule needed for nks_pub_audit (backend-templates/firestore-pub-audit-snippet.rules)", "warn");
+          renderAdmPubArchive();
+        }
+      }
+    };
+
+    document.getElementById("pub-arch-sync-cloud")?.addEventListener("click", () => pullCloudAudit(true));
+
+    if (!_pubArchCloudSynced && window.NKS_FIREBASE && typeof window.NKS_FIREBASE.fetchPubAuditCloud === "function") {
+      _pubArchCloudSynced = true;
+      pullCloudAudit(false);
+    }
+
+    document.getElementById("pub-arch-clear")?.addEventListener("click", async () => {
       if (!confirm(P.clearConfirm)) return;
       STORE.publicationsAuditLog = [];
       saveStore(true);
+      if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.clearPubAuditCloud === "function") {
+        await window.NKS_FIREBASE.clearPubAuditCloud();
+      }
       renderAdmPubArchive();
     });
   }

@@ -9,7 +9,7 @@
     LANGS, STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG,
     normalizeGalleryCategory, restoreDefaultGalleryPhotos, cleanupGallerySmart,
     markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice,
-    logPublicationEvent, isPrimaryAdminOnly,
+    logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
@@ -764,7 +764,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.16" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.17" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -793,8 +793,8 @@
     // Cover image upload + automatic top-left watermark (updates preview ONLY, keeps all text!)
     const covInput = document.getElementById("adm-news-cover-file");
     if (covInput) covInput.addEventListener("change", (e) => {
-      if (e.target.files[0]) applyLogoWatermark(e.target.files[0], (dataUrl) => {
-        draftCoverImg = dataUrl;
+      if (e.target.files[0]) applyLogoWatermark(e.target.files[0], async (dataUrl) => {
+        draftCoverImg = await uploadMediaToCloudOrKeep(dataUrl, "news", "cover.webp");
         draftCoverClean = true;
         renderCoverPreview();
       });
@@ -803,8 +803,9 @@
     // Inline image upload + auto watermark + auto-insert [IMGx] marker (keeps all typed text!)
     const inlInput = document.getElementById("adm-news-inline-file");
     if (inlInput) inlInput.addEventListener("change", (e) => {
-      if (e.target.files[0]) applyLogoWatermark(e.target.files[0], (dataUrl) => {
-        draftInlineImgs.push(dataUrl);
+      if (e.target.files[0]) applyLogoWatermark(e.target.files[0], async (dataUrl) => {
+        const storedUrl = await uploadMediaToCloudOrKeep(dataUrl, "news", "inline.webp");
+        draftInlineImgs.push(storedUrl);
         draftInlineCleanFlags.push(true);
         const marker = `[IMG${draftInlineImgs.length}]`;
         const curBody = box.querySelector(`.adm-news-body[data-lang="${lang}"]`);
@@ -823,8 +824,8 @@
       const f = e.target.files[0];
       if (!f) return;
       const r = new FileReader();
-      r.onload = (ev) => {
-        draftPdfUrl = ev.target.result;
+      r.onload = async (ev) => {
+        draftPdfUrl = await uploadMediaToCloudOrKeep(ev.target.result, "news_pdf", f.name);
         draftPdfName = f.name;
         renderPdfPreview();
       };
@@ -1440,7 +1441,7 @@
       return `
       <div class="gallery-card" style="${(p.visible === false || isHiddenByNews) ? "opacity:0.58;" : ""}${editingGalleryPhotoId === p.id ? "outline:2px solid var(--gold);" : ""}">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.16"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.17"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption" style="display:flex;flex-direction:column;gap:6px;">
@@ -1475,7 +1476,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fbff;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.16" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.17" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -1492,7 +1493,7 @@
         </div>
 
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#fdfaf3;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.16" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.17" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -1537,7 +1538,7 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" class="btn btn-gold btn-sm" id="adm-gal-cleanup-btn">${escapeHtml(GP.cleanBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm" id="adm-gal-restore-btn" style="display:inline-flex;align-items:center;gap:6px;">
-            <img src="images/icon-gallery.png?v=11.16" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+            <img src="images/icon-gallery.png?v=11.17" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
             <span>${escapeHtml(gL.restoreBtn)}</span>
           </button>
         </div>
@@ -1556,7 +1557,7 @@
 
     let pendingGalImg = "";
     document.getElementById("adm-gal-file").addEventListener("change", (e) => {
-      if (e.target.files[0]) applyLogoWatermark(e.target.files[0], (d) => { pendingGalImg = d; });
+      if (e.target.files[0]) applyLogoWatermark(e.target.files[0], async (d) => { pendingGalImg = await uploadMediaToCloudOrKeep(d, "gallery", "photo.webp"); });
     });
 
     document.getElementById("adm-gal-add-photo").addEventListener("click", async () => {
@@ -1650,7 +1651,7 @@
     let pendingEditGalImg = "";
     const edFileInp = document.getElementById("adm-gal-ed-file");
     if (edFileInp) edFileInp.addEventListener("change", (e) => {
-      if (e.target.files[0]) applyLogoWatermark(e.target.files[0], (d) => { pendingEditGalImg = d; });
+      if (e.target.files[0]) applyLogoWatermark(e.target.files[0], async (d) => { pendingEditGalImg = await uploadMediaToCloudOrKeep(d, "gallery", "photo.webp"); });
     });
     const edCancel = document.getElementById("adm-gal-ed-cancel");
     if (edCancel) edCancel.addEventListener("click", () => { editingGalleryPhotoId = null; renderAdmGallery(); });
@@ -2025,8 +2026,8 @@
     });
 
     document.getElementById("adm-gr-file").addEventListener("change", (e) => {
-      if (e.target.files[0]) applyLogoWatermark(e.target.files[0], (d) => {
-        draftGreetingImg = d;
+      if (e.target.files[0]) applyLogoWatermark(e.target.files[0], async (d) => {
+        draftGreetingImg = await uploadMediaToCloudOrKeep(d, "greetings", "greeting.webp");
         draftGreetingImgTouched = true;
         renderGrPreview();
       });

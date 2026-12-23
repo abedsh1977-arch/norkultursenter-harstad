@@ -2321,9 +2321,10 @@
       STORE.publicationsAuditLog = Array.isArray(STORE.publicationsAuditLog) ? STORE.publicationsAuditLog : [];
       const cleanTitle = String(title || itemId || "—").replace(/\s+/g, " ").trim().slice(0, 140);
       const cleanDetail = String(detail || "").replace(/\s+/g, " ").trim().slice(0, 180);
-      STORE.publicationsAuditLog.unshift({
+      const _pubEntry = {
         id: "pa_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
         ts: formatHarstadNowStamp(),
+        createdAtMs: Date.now(),
         user: actorName,
         username: actorUser,
         action: String(action || "edit"), // add | edit | delete | restore
@@ -2331,7 +2332,11 @@
         title: cleanTitle,
         itemId: String(itemId || "").slice(0, 80),
         detail: cleanDetail
-      });
+      };
+      STORE.publicationsAuditLog.unshift(_pubEntry);
+      if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.pushPubAuditEntry === "function") {
+        window.NKS_FIREBASE.pushPubAuditEntry(_pubEntry);
+      }
       if (STORE.publicationsAuditLog.length > 500) {
         STORE.publicationsAuditLog.length = 500;
       }
@@ -2352,11 +2357,64 @@
     } catch {}
   }
 
-  // Optional Firebase Storage Ready Upload Adapter (falls back gracefully to client-side WebP when bucket is not configured)
-  window.NKS_STORAGE_UPLOAD = async function (fileOrBlob, folderName) {
+  function mergeCloudPubAuditItems(cloudItems) {
+    if (!Array.isArray(cloudItems) || !cloudItems.length) return 0;
+    const cur = Array.isArray(STORE.publicationsAuditLog) ? STORE.publicationsAuditLog : [];
+    const byId = new Map();
+    cur.forEach(it => { if (it && it.id) byId.set(it.id, it); });
+    let added = 0;
+    cloudItems.forEach(it => {
+      if (it && it.id && !byId.has(it.id)) {
+        byId.set(it.id, it);
+        added++;
+      }
+    });
+    const merged = Array.from(byId.values()).sort((a, b) => {
+      const ta = Number(a.createdAtMs) || Date.parse(String(a.ts || "").replace(" ", "T")) || 0;
+      const tb = Number(b.createdAtMs) || Date.parse(String(b.ts || "").replace(" ", "T")) || 0;
+      return tb - ta;
+    }).slice(0, 500);
+    STORE.publicationsAuditLog = merged;
+    try {
+      const snap = { ...STORE };
+      if (snap.settings && Array.isArray(snap.settings.adminUsers)) {
+        snap.settings = {
+          ...snap.settings,
+          adminUsers: snap.settings.adminUsers.map(u => {
+            if (!u || typeof u !== "object") return u;
+            const c = { ...u }; delete c.vaultPw; return c;
+          })
+        };
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(snap));
+    } catch {}
+    return added;
+  }
+
+  function isCloudStorageUploadActive() {
+    if (!STORE || !STORE.settings) return false;
+    if (STORE.settings.firebaseStorageEnabled === false) return false;
+    const hasBucket = !!(String(STORE.settings.firebaseStorageBucket || "").trim()
+      || (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.getResolvedStorageBucket === "function" && window.NKS_FIREBASE.getResolvedStorageBucket()));
+    return hasBucket && !!(window.NKS_FIREBASE && typeof window.NKS_FIREBASE.uploadDataUrl === "function");
+  }
+
+  async function uploadMediaToCloudOrKeep(dataUrl, folderName, fileNameHint) {
+    if (typeof dataUrl !== "string" || !dataUrl.startsWith("data:")) return dataUrl;
+    if (!isCloudStorageUploadActive()) return dataUrl;
     try {
       const bucket = String((STORE.settings && STORE.settings.firebaseStorageBucket) || "").trim();
-      if (!bucket) return null;
+      const cloudUrl = await window.NKS_FIREBASE.uploadDataUrl(dataUrl, folderName || "uploads", bucket, fileNameHint);
+      if (cloudUrl && /^https:\/\//i.test(cloudUrl)) return cloudUrl;
+    } catch {}
+    return dataUrl;
+  }
+
+  // Firebase Cloud Storage Upload Adapter (automatically uses configured bucket or Firebase project default)
+  window.NKS_STORAGE_UPLOAD = async function (fileOrBlob, folderName) {
+    try {
+      if (STORE.settings && STORE.settings.firebaseStorageEnabled === false) return null;
+      const bucket = String((STORE.settings && STORE.settings.firebaseStorageBucket) || "").trim();
       if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.uploadStorageFile === "function") {
         return await window.NKS_FIREBASE.uploadStorageFile(fileOrBlob, folderName || "uploads", bucket);
       }
@@ -2672,7 +2730,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.16" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.17" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3629,7 +3687,7 @@
       s.onerror = () => res(false);
       document.head.appendChild(s);
     });
-    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.16").then((okPanel) => {
+    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.17").then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;
@@ -3724,7 +3782,7 @@
   }
 
   window.__NKS_ADM_BRIDGE = {
-    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice, logPublicationEvent, isPrimaryAdminOnly,
+    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice, logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
