@@ -277,19 +277,43 @@
       "verse": "﴿وَهُوَ الَّذِي يُنَزِّلُ الْغَيْثَ مِن بَعْدِ مَا قَنَطُوا﴾ (42:28)"
     },
     "body": {
-      "nb": "I daglig arabisk brukes begge ordene for regn, men Koranen skiller konsekvent gjennom alle 114 kapitler: «Matar» brukes bare i sammenhenger med straff eller besvær (7:84; 4:102), mens «Ghayth» (fra roten for redning og hjelp) alltid brukes om etterlengtet barmhjertighetsregn som vekker jorden til live etter fortvilelse (42:28).",
-      "en": "Although everyday Arabic treats both words as near-synonyms for rain, the Quran maintains an unbroken distinction across all 114 chapters: 'Matar' appears exclusively in contexts of punishment or discomfort (7:84; 4:102), whereas 'Ghayth'—derived from the root for rescue and relief—always describes blessed rain reviving the earth after despair (42:28).",
-      "ar": "في لسان العرب العادي قد يتبادل اللفظان، لكن القرآن الكريم يلتزم تمييزاً مذهلاً لا يتخلّف في موضع واحد: فلم يرد لفظ «المطر» ومشتقاته إلا في مقام العقوبة والأذى (مثل ﴿فَانظُرْ كَيْفَ كَانَ عَاقِبَةُ الْمُجْرِمِينَ﴾ بعد ﴿وَأَمْطَرْنَا عَلَيْهِم مَّطَرًا﴾، وحتى في حالة المرض أو السفر ﴿إِن كَانَ بِكُمْ أَذًى مِّن مَّطَرٍ﴾). أما حين يتحدث عن رحمة السماء وإحياء الأرض بعد الجفاف فإنه يختار لفظ «الغيث» المشتق من الإغاثة والإنقاذ! دقةٌ ثابتة عبر 604 صفحات تكشف أن كل كلمة وُضعت بميزان إلهي محكم.",
-      "so": "Quraanku si joogto ah ayuu u kala saaraa labadan erey: Matar wuxuu u adeegsadaa ciqaab ama dhib, halka Ghayth uu had iyo jeer u adeegsado naxariis iyo badbaado.",
-      "tr": "Günlük Arapçada eşanlamlı sayılabilen bu iki kelimeyi Kur'an 114 sure boyunca kusursuz bir tutarlılıkla ayırır: Matar sıkıntı/azap (7:84), Gays ise daima rahmet ve imdat (42:28) bağlamındadır.",
-      "ku": "Quran di hemû 114 sûreyan de bi hûrgilî di navbera Meter (ceza/zehmetî) û Xeys (dilovanî û jîndarkirin) de cudahî datîne.",
-      "ur": "قرآنِ کریم میں لفظ 'مطر' ہمیشہ عذاب یا مشقت کے مقام پر آیا ہے (7:84)، جبکہ رحمت اور زمین کی شادابی کے لیے ہمیشہ 'غیث' (فریاد رسی) کا لفظ منتخب فرمایا گیا (42:28)۔",
-      "fa": "قرآن در سراسر سوره‌ها میان این دو واژه تفکیک دقیق دارد: مطر برای عذاب یا مشقت (۷:۸۴) و غیث همواره برای رحمت و زنده کردن زمین (۴۲:۲۸) به کار رفته است.",
-      "ps": "قرآن په ټولو سورتونو کې دا دقیق توپیر ساتلی: مطر د عذاب یا تکلیف لپاره (۷:۸۴) او غیث تل د رحمت او ژوندي کولو لپاره (۴۲:۲۸) کارول شوی دی."
+      "nb": "I dagligtale brukes *matar* og *ghayth* om «regn» som synonymer, men i Koranen gjelder en ufattelig konsekvent regel uten ett eneste unntak: **«Al-Matar» (المطر)** brukes utelukkende om straff eller ubehag (7:84: ﴿وَأَمْطَرْنَا عَلَيْهِم مَّطَرًا﴾; 26:173; og selv ved vanlig regnvann i 4:102 sammen med ordet «plage»: ﴿أَذًى مِّن مَّطَرٍ﴾). **«Al-Ghayth» (الغيث)** – fra roten for redning – brukes derimot utelukkende om barmhjertig, livgivende regn etter tørke og fortvilelse (42:28: ﴿وَهُوَ الَّذِي يُنَزِّلُ الْغَيْثَ مِن بَعْدِ مَا قَنَطُوا وَيَنشُرُ رَحْمَتَهُ﴾; 12:49; Sahih al-Bukhari 1014)!",
+      "en": "In everyday Arabic, *matar* and *ghayth* are treated as synonyms for \"rain,\" yet across all 6,236 verses of the Quran a remarkable semantic law never slips once: **\"Al-Matar\" (المطر)** exclusively signals punishment or hardship (7:84: ﴿وَأَمْطَرْنَا عَلَيْهِم مَّطَرًا﴾; 26:173; and even for regular rain in 4:102 paired explicitly with \"harm\": ﴿أَذًى مِّن مَّطَرٍ﴾). **\"Al-Ghayth\" (الغيث)**—rooted in rescue—exclusively signals merciful, life-giving relief after despair (42:28: ﴿وَهُوَ الَّذِي يُنَزِّلُ الْغَيْثَ مِن بَعْدِ مَا قَنَطُوا وَيَنشُرُ رَحْمَتَهُ﴾; 12:49; Sahih al-Bukhari 1014)!",
+      "ar": "يظنّ كثيرٌ من القرّاء في العربية المعاصرة أن كلمتَي **«المَطَر»** و**«الغَيْث»** مترادفتان تماماً تؤديان المعنى نفسه؛ لكنك حين تفتح المصحف الشريف وتتبع كل موضعٍ ورد فيه اللفظان — كما فعل أ.د. فاضل صالح السامرائي ود. عائشة عبد الرحمن (بنت الشاطئ) والإمام ابن عاشور — تكتشف نظاماً بيانياً مُحكماً لا يختلّ في موضعٍ واحدٍ عبر 6,236 آية!\n\n• **أولاً — دلالة «المَطَر» في الاستعمال القرآني (العذاب والأذى حصراً):**\nلم يرد لفظ «المطر» ومشتقاته (`أمطرنا، مُمطِرنا، مَطَر`) في القرآن كله ولو مرةً واحدةً في مقام الرحمة الصرفة! بل جاء دائماً في سياق **العذاب والهلاك** — مثل عذاب قوم لوط: ﴿وَأَمْطَرْنَا عَلَيْهِم مَّطَرًا فَانظُرْ كَيْفَ كَانَ عَاقِبَةُ الْمُجْرِمِينَ﴾ [الأعراف: 84]، و﴿فَسَاءَ مَطَرُ الْمُنذَرِينَ﴾ [الشعراء: 173]، وقول قوم عاد حين رأوا سحاب العذاب: ﴿قَالُوا هَٰذَا عَارِضٌ مُّمْطِرُنَا بَلْ هُوَ مَا اسْتَعْجَلْتُم بِهِ رِيحٌ فِيهَا عَذَابٌ أَلِيمٌ﴾ [الأحقاف: 24]! وحتى في الموضع الوحيد الذي ذُكر فيه مطر الماء في صلاة الخوف (النساء: 102)، قُيّد بالأذى صراحةً: ﴿إِن كَانَ بِكُمْ أَذًى مِّن مَّطَرٍ﴾!\n\n• **ثانياً — دلالة «الغَيْث» في مقام الرحمة والإغاثة والإحياء:**\nحين يريد القرآن الحديث عن المطر النافع الذي يُحيي الأرض ويسقي العباد، يعدل تماماً عن «المطر» إلى **«الغَيْث»** (المشتق من الإغاثة والإنقاذ عند الشدة والقنوط!): ﴿وَهُوَ الَّذِي يُنَزِّلُ الْغَيْثَ مِن بَعْدِ مَا قَنَطُوا وَيَنشُرُ رَحْمَتَهُ﴾ [الشورى: 28]، و﴿ثُمَّ يَأْتِي مِن بَعْدِ ذَٰلِكَ عَامٌ فِيهِ يُغَاثُ النَّاسُ﴾ [يوسف: 49]، وكذلك في دعاء الاستسقاء النبوي بصحيح البخاري (1014): «اللَّهُمَّ أَغِثْنَا، اللَّهُمَّ اسْقِنَا غَيْثًا مُغِيثًا». انضباطٌ دلاليٌّ مطلق عبر 23 سنةً من الوحي لا يمكن أن يصدر عن سهو بشر!",
+      "so": "Quraanka gudihiisa «Madar» (المطر) wuxuu ku yimaadaa oo keliya ciqaab ama dhib (7:84: ﴿وَأَمْطَرْنَا عَلَيْهِم مَّطَرًا﴾; 4:102: ﴿أَذًى مِّن مَّطَرٍ﴾), halka roobka naxariista iyo badbaadadu yahay «Qayth» (الغيث): ﴿وَهُوَ الَّذِي يُنَزِّلُ الْغَيْثَ مِن بَعْدِ مَا قَنَطُوا وَيَنشُرُ رَحْمَتَهُ﴾ (42:28; 12:49; Bukhaari 1014)!",
+      "tr": "Kur'an'da «matar» daima azap veya sıkıntı bağlamında geçer (7:84: ﴿وَأَمْطَرْنَا عَلَيْهِم مَّطَرًا﴾; 4:102: ﴿أَذًى مِّن مَّطَرٍ﴾), rahmet ve kurtuluş yağmuru içinse daima «gays» seçilir: ﴿وَهُوَ الَّذِي يُنَزِّلُ الْغَيْثَ مِن بَعْدِ مَا قَنَطُوا وَيَنشُرُ رَحْمَتَهُ﴾ (42:28; 12:49; Buhari 1014)!",
+      "ku": "Di Quranê de «meter» her tim di rewşa ezab an zirarê de tê (7:84: ﴿وَأَمْطَرْنَا عَلَيْهِم مَّطَرًا﴾; 4:102: ﴿أَذًى مِّن مَّطَرٍ﴾), lê barana dilovanî û xilasiyê her tim «xeys» e: ﴿وَهُوَ الَّذِي يُنَزِّلُ الْغَيْثَ مِن بَعْدِ مَا قَنَطُوا وَيَنشُرُ رَحْمَتَهُ﴾ (42:28; 12:49; Buxarî 1014)!",
+      "ur": "قرآن میں «مطر» ہمیشہ عذاب یا تکلیف کے موقع پر آتا ہے (7:84: ﴿وَأَمْطَرْنَا عَلَيْهِم مَّطَرًا﴾، 4:102: ﴿أَذًى مِّن مَّطَرٍ﴾)، جبکہ رحمت و نجات کی بارش کے لیے ہمیشہ «غیث» آتا ہے: ﴿وَهُوَ الَّذِي يُنَزِّلُ الْغَيْثَ مِن بَعْدِ مَا قَنَطُوا وَيَنشُرُ رَحْمَتَهُ﴾ (42:28، 12:49، بخاری 1014)!",
+      "fa": "در قرآن «مطر» همواره در سیاق عذاب یا آزار می‌آید (۷:۸۴: ﴿وَأَمْطَرْنَا عَلَيْهِم مَّطَرًا﴾، ۴:۱۰۲: ﴿أَذًى مِّن مَّطَرٍ﴾)، اما باران رحمت و نجات همواره «غیث» نامیده می‌شود: ﴿وَهُوَ الَّذِي يُنَزِّلُ الْغَيْثَ مِن بَعْدِ مَا قَنَطُوا وَيَنشُرُ رَحْمَتَهُ﴾ (۴۲:۲۸، ۱۲:۴۹، بخاری ۱۰۱۴)!",
+      "ps": "په قرآن کې «مطر» تل د عذاب یا اذیت لپاره راځي (۷:۸۴: ﴿وَأَمْطَرْنَا عَلَيْهِم مَّطَرًا﴾، ۴:۱۰۲: ﴿أَذًى مِّن مَّطَرٍ﴾)، خو د رحمت او ژغورنې باران تل «غیث» بلل کېږي: ﴿وَهُوَ الَّذِي يُنَزِّلُ الْغَيْثَ مِن بَعْدِ مَا قَنَطُوا وَيَنشُرُ رَحْمَتَهُ﴾ (۴۲:۲۸، ۱۲:۴۹، بخاري ۱۰۱۴)!"
     },
     "quranRefs": "سورة الأعراف (7:84) • سورة الشورى (42:28)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
-    "nextId": "lex_02_rih_riyah"
+    "nextId": "lex_02_rih_riyah",
+    "scholarQuote": {
+      "author": {
+        "nb": "Prof. Dr. Fadel Saleh Al-Samarrai — Koranens språklige uttrykk",
+        "en": "Prof. Dr. Fadel Saleh Al-Samarrai — Quranic Eloquence",
+        "ar": "أ.د. فاضل صالح السامرائي — بلاغة الكلمة في التعبير القرآني",
+        "so": "Prof. Dr. Fadel Saleh Al-Samarrai — Fasaaxadda Erayga Quraanka",
+        "tr": "Prof. Dr. Fâdıl Salih es-Sâmerrâî — Kur'an İfadesinin Belagati",
+        "ku": "Prof. Dr. Fadil Salih es-Samerraî — Belaxeta Peyva Quranê",
+        "ur": "پروفیسر ڈاکٹر فاضل صالح السامرائی — بلاغۃ الکلمۃ فی التعبیر القرآنی",
+        "fa": "استاد دکتر فاضل صالح السامرائی — بلاغت واژه در تعبیر قرآنی",
+        "ps": "پروفیسور ډاکټر فاضل صالح السامرایي — د قرآني تعبیر بلاغت"
+      },
+      "text": {
+        "nb": "«I Koranen brukes ikke ett eneste ord tilfeldig i stedet for et annet: 'matar' bærer alltid advarsel eller skade, mens 'ghayth' alltid bærer barmhjertighet og liv.»",
+        "en": "\"In the Quran, no word is ever placed carelessly for another: 'matar' consistently signals harm or punishment, whereas 'ghayth' exclusively breathes mercy, rescue, and renewed life.\"",
+        "ar": "«لا توضع كلمةٌ في القرآن الكريم مكانَ أخرى عبثاً أبداً؛ فالمطر ومشتقاته في القرآن كله للأذى والعذاب، والغيث كله للرحمة والإغاثة والحياة.»",
+        "so": "«Quraanka hal eray si nasiib ah looguma beddelo mid kale: 'Matar' mar walba waa dhib ama ciqaab, halka 'Ghayth' mar walba yahay naxariis iyo badbaado.»",
+        "tr": "«Kur'an'da tek bir kelime bile bir başkasının yerine rastgele konmaz: 'Matar' daima azap veya sıkıntı bağlamında, 'Gays' ise daima rahmet ve kurtuluş bağlamında gelir.»",
+        "ku": "«Di Quranê de tu peyvek bê sedem li şûna peyveke din nayê danîn: 'Meter' her tim ji bo zirar û ezabê ye, lê 'Xeys' her tim ji bo dilovanî û jiyanê ye.»",
+        "ur": "«قرآن میں کبھی کوئی لفظ بے مقصد دوسرے کی جگہ نہیں آتا: 'مطر' ہمیشہ اذیت یا عذاب کے سیاق میں اور 'غیث' ہمیشہ رحمت و نجات کے سیاق میں آتا ہے۔»",
+        "fa": "«در قرآن هیچ واژه‌ای بی‌حکمت به جای واژه‌ای دیگر نمی‌نشیند: 'مطر' همواره در سیاق آزار یا عذاب و 'غیث' همواره برای رحمت و فریادرسی می‌آید.»",
+        "ps": "«په قرآن کې هېڅ کلمه بې حکمته د بلې پر ځای نه راځي: 'مطر' تل د عذاب یا اذیت لپاره او 'غیث' تل د رحمت او ژغورنې لپاره راځي.»"
+      }
+    }
   },
   {
     "id": "lex_02_rih_riyah",
@@ -338,15 +362,15 @@
       "verse": "﴿وَمِنْ آيَاتِهِ أَن يُرْسِلَ الرِّيَاحَ مُبَشِّرَاتٍ﴾ (30:46)"
     },
     "body": {
-      "nb": "Bare skiftet mellom entall og flertall bærer presis mening: entall «Rih» skildrer destruktiv vind (51:41), mens flertall «Riyah» alltid betegner livgivende, pollinerende vinder (30:46). Den ene gangen entall brukes positivt (10:22), kvalifiseres den straks som «en god vind».",
-      "en": "Even singular versus plural carries intentional precision: singular 'Rih' conveys barren, destructive blasts (51:41), whereas plural 'Riyah' always describes merciful, rain-bearing winds (30:46). The sole positive singular occurrence (10:22) is immediately qualified as 'a favorable wind'.",
-      "ar": "من أبدع لطائف التعبير القرآني أن الإفراد والجمع وحده يحمل دلالةً كونية ونفسية عميقة: فـ«الريح» المفردة تأتي صرصراً عاتيةً عقيماً تدمّر قوم عاد، بينما «الرياح» المجموعة تأتي مبشّرات ولواقح تحمل السحب والغيث؛ وحين ذُكرت الريح للخير مرة واحدة في سورة يونس (22) قُيّدت فوراً بوصف «بريحٍ طيبة» لتُزال عنها دلالة الشر ثم عُقّبت فوراً بـ«جاءتها ريح عاصف»!",
-      "so": "Quraanku wuxuu Rih (keli) u adeegsadaa ciqaab, Riyah (wadar)-na wuxuu had iyo jeer u adeegsadaa naxariis iyo bishaaro roob.",
-      "tr": "Kur'an'da tekil «rîh» azap ve felaket fırtınalarını (51:41), çoğul «riyâh» ise her zaman müjdeci ve aşılayıcı rahmet rüzgârlarını (30:46) ifade eder.",
-      "ku": "Di Quranê de yekjimar «Rîh» ji bo azabê û pirjimar «Riyah» her tim ji bo dilovanî û baranê tê bikaranîn.",
-      "ur": "قرآن میں واحد 'ریح' عذاب و ہلاکت کے لیے (51:41) اور جمع 'ریاح' ہمیشہ رحمت و بارش کی خوشخبری کے لیے (30:46) استعمال ہوا ہے۔",
-      "fa": "در قرآن مفرد «ریح» در سیاق عذاب (۵۱:۴۱) و جمع «ریاح» همواره در سیاق رحمت و باروری ابرها (۳۰:۴۶) به کار رفته است.",
-      "ps": "په قرآن کې مفرد «ریح» د عذاب لپاره (۵۱:۴۱) او جمع «ریاح» تل د رحمت او باران د زېري لپاره (۳۰:۴۶) راځي."
+      "nb": "I Koranen bærer entall **«rih» (الريح)** ødeleggende storm og straff (51:41: ﴿الرِّيحَ الْعَقِيمَ﴾; 69:6) fordi en ensrettet vind blir en orkan – selv unntaket for seilskipet i 10:22 (﴿بِرِيحٍ طَيِّبَةٍ﴾) krever én vindretning og kvalifiseres eksplisitt som «god». Flertall **«riyah» (الرياح)** brukes derimot alltid om barmhjertighet, godt budskap og regnbærende vinder (30:46; 15:22) – som i Profetens ﷺ bønn: «O Allah, gjør den til *riyah* og ikke til *rih*!»",
+      "en": "In the Quran, singular **\"rih\" (الريح)** carries destructive gales and punishment (51:41: ﴿الرِّيحَ الْعَقِيمَ﴾; 69:6) because an unchecked unilateral blast tears everything apart—even the sailing ship exception in 10:22 (﴿بِرِيحٍ طَيِّبَةٍ﴾) needs one steady wind direction and is explicitly qualified as \"favorable.\" Plural **\"riyah\" (الرياح)** exclusively signals mercy, glad tidings, and rain-seeding air currents (30:46; 15:22)—echoing the Prophet's ﷺ prayer: \"O Allah, make them *riyah* and not a *rih*!\"",
+      "ar": "من أبدع لطائف النظم القرآني التي كشفها أ.د. فاضل السامرائي أن مجرد الفرق بين **المفرد («الرِّيح»)** و**الجمع («الرِّيَاح»)** يحمل دلالةً كونيةً ونفسيةً دقيقة!\n\n• **1. «الرِّيح» (بالمفرد) للعذاب والهلاك والشدة:** مثل عذاب عاد: ﴿إِذْ أَرْسَلْنَا عَلَيْهِمُ الرِّيحَ الْعَقِيمَ﴾ [الذاريات: 41]، و﴿بِرِيحٍ صَرْصَرٍ عَاتِيَةٍ﴾ [الحاقة: 6]. لأن الريح حين تهبّ من جهةٍ واحدةٍ متسلّطةٍ دون رياحٍ تقابلها وتوازنها تتحول إلى إعصارٍ مدمّر! وفي الموضع الوحيد الذي وردت فيه طيبةً ﴿بِرِيحٍ طَيِّبَةٍ﴾ [يونس: 22] كان ذلك لسفينةٍ شراعيةٍ لا تجري إلا بريحٍ واحدةٍ من جهة واحدة، وقُيّدت بـ«طيبة» تمهيداً لمقابلتها بـ﴿رِيحٌ عَاصِفٌ﴾ في نفس الآية!\n• **2. «الرِّيَاح» (بالجمع) للرحمة والبشارة وتلقيح السحاب:** ﴿وَمِنْ آيَاتِهِ أَن يُرْسِلَ الرِّيَاحَ مُبَشِّرَاتٍ﴾ [الروم: 46]، و﴿وَأَرْسَلْنَا الرِّيَاحَ لَوَاقِحَ﴾ [الحجر: 22]! لأن تكوّن السحب الممطرة يحتاج إلى تياراتٍ هوائيةٍ متعددةٍ متلاقيةٍ تُلطّف بعضها بعضاً! ولذلك دعا النبي ﷺ: «اللَّهُمَّ اجْعَلْهَا رِيَاحًا وَلَا تَجْعَلْهَا رِيحًا»!",
+      "so": "Quraanka «Riix» (keli) waa dabaysha ciqaabta iyo duufaanta (51:41: ﴿الرِّيحَ الْعَقِيمَ﴾; 69:6), halka «Riyaax» (wadar) mar walba tahay naxariis, bishaaro iyo roob (30:46; 15:22) — sidii ducadii Nabiga ﷺ: «Allow ka dhig Riyaax, hana ka dhigin Riix!»",
+      "tr": "Kur'an'da tekil «rîh» yıkıcı fırtına ve azap için (51:41: ﴿الرِّيحَ الْعَقِيمَ﴾; 69:6), çoğul «riyâh» ise daima rahmet, müjde ve bulutları aşılayan rüzgârlar için kullanılır (30:46; 15:22) — tıpkı Hz. Peygamber'in ﷺ «Allah'ım onu riyâh kıl, rîh kılma!» duasındaki gibi!",
+      "ku": "Di Quranê de yekjimar «Rîh» ji bo bager û ezabê (51:41; 69:6) û pirjimar «Riyah» her tim ji bo dilovanî, mizgînî û baranê ye (30:46; 15:22) — wek duaya Pêxember ﷺ: «Xwedayo bike Riyah û neke Rîh!»",
+      "ur": "قرآن میں واحد «ریح» تباہ کن آندھی اور عذاب (51:41: ﴿الرِّيحَ الْعَقِيمَ﴾، 69:6) جبکہ جمع «ریاح» ہمیشہ رحمت، بشارت اور بارش لانے والی ہواؤں کے لیے آتا ہے (30:46، 15:22)، اور نبی ﷺ کی دعا ہے: «اے اللہ اسے ریاح بنا، ریح نہ بنا!»",
+      "fa": "در قرآن مفرد «ریح» برای توفان و عذاب (۵۱:۴۱، ۶۹:۶) و جمع «ریاح» همواره برای رحمت، بشارت و بارش به کار می‌رود (۳۰:۴۶، ۱۵:۲۲)؛ چنان‌که پیامبر ﷺ دعا می‌کردند: «خدایا آن را ریاح قرار ده نه ریح!»",
+      "ps": "په قرآن کې مفرد «ریح» د تباه‌کوونکي توپان او عذاب (۵۱:۴۱، ۶۹:۶) او جمع «ریاح» تل د رحمت، زېري او باران لپاره راځي (۳۰:۴۶، ۱۵:۲۲)، لکه د رسول الله ﷺ دعا: «ای الله دا ریاح وګرځوه نه ریح!»"
     },
     "quranRefs": "سورة الذاريات (51:41) • سورة الروم (30:46)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
@@ -399,19 +423,43 @@
       "verse": "﴿امْرَأَتَ نُوحٍ وَامْرَأَتَ لُوطٍ﴾ (66:10) • ﴿وَكَانَتِ امْرَأَتِي عَاقِرًا﴾ (19:5)"
     },
     "body": {
-      "nb": "Når troen skiller ektefeller, sier Koranen alltid «Imra'ah» (66:10–11), aldri «Zawj». Og i historien om Sakarja kalles hans kone «Imra'ati» mens hun var ufruktbar (19:5) – men i samme sekund Allah helbredet henne (21:90), endres ordet umiddelbart til «Zawjahu»!",
-      "en": "Whenever faith separates spouses, the Quran strictly uses 'Imra'ah' (66:10–11), never 'Zawj.' Even more remarkably, Prophet Zechariah says 'my woman (imra'ati) is barren' (19:5), yet the instant Allah heals her fertility in 21:90, the Quran switches to 'his full spouse (zawjahu)'!",
-      "ar": "تأمّل هذه اللمسة البيانية المذهلة عند د. فاضل السامرائي: لم يقل القرآن «زوجة نوح» ولا «زوجة لوط» بل قال ﴿امْرَأَتَ نُوحٍ وَامْرَأَتَ لُوطٍ﴾ لانقطاع رابطة الإيمان بينهما، وكذلك «امرأة فرعون» لإيمانها وكفره! والأعجب قصة زكريا عليه السلام: قبل الإنجاب قال ﴿وَكَانَتِ امْرَأَتِي عَاقِرًا﴾، فلما استجاب الله دعاءه وأصلحها للإنجاب تحوّل اللفظ القرآني فوراً إلى ﴿وَأَصْلَحْنَا لَهُ زَوْجَهُ﴾ لاكتمال الزوجية!",
-      "so": "Markii Nabi Sakariye xaaskiisu madhalays ahayd wuxuu yiri «Imra'atii» (19:5), markii Alle bogsiiyayna Quraanku wuxuu yiri «Zawjahu» (21:90)!",
-      "tr": "Hz. Zekeriya kısırlık anında «imreetî» (19:5) derken, Allah onu iyileştirdiğinde Kur'an derhal «zevcehu» (21:90) kelimesine geçer!",
-      "ku": "Zekeriya berî şîfayê got «îmreetî» (19:5), lê piştî ku Xwedê şîfa da Quranê yekser got «zewcehu» (21:90).",
-      "ur": "حضرت زکریاؑ نے بانجھ پن کے وقت «امْرَأَتِی» کہا (19:5)، اور جب اللہ نے انہیں صحت عطا فرمائی تو فوراً «زَوْجَہُ» فرمایا (21:90)!",
-      "fa": "زکریا پیش از شفا گفت «امْرَأَتِی» (۱۹:۵) اما به محض شفا یافتن، قرآن فوراً تعبیر را به «زَوْجَهُ» (۲۱:۹۰) تغییر داد!",
-      "ps": "زکریا (ع) تر شفا مخکې «امْرَأَتِی» وویل (۱۹:۵) خو د شفا له ورکولو سره سمدستي قرآن «زَوْجَهُ» (۲۱:۹۰) وفرمایل!"
+      "nb": "Koranen bruker **«zawj» (الزوج)** når full harmoni i tro og samliv råder (2:35; 30:21), og **«imra'ah» (المرأة)** ved brudd i tro, troskap eller fullbyrdet samliv (66:10–11: Noahs, Lots og Faraos hustruer). Mest slående er profeten Sakarja: mens hustruen var ufruktbar het hun ﴿وَكَانَتِ امْرَأَتِي عَاقِرًا﴾ (19:5), men i det øyeblikket Allah helbredet henne skiftet ordet til ﴿وَأَصْلَحْنَا لَهُ زَوْجَهُ﴾ (21:90)!",
+      "en": "The Quran uses **\"zawj\" (الزوج)** when full harmony of faith and marriage exists (2:35; 30:21), and **\"imra'ah\" (المرأة)** whenever a rift exists in faith, fidelity, or marital fulfillment (66:10–11: Noah's, Lot's, and Pharaoh's wives). Most striking is Zechariah: while his wife was barren she was called ﴿وَكَانَتِ امْرَأَتِي عَاقِرًا﴾ (19:5), yet the instant Allah healed her, the Quran switched to ﴿وَأَصْلَحْنَا لَهُ زَوْجَهُ﴾ (21:90)!",
+      "ar": "يُقيم القرآن الكريم قاعدةً بيانيةً مذهلةً بين **«الزَّوْج»** و**«الامْرَأَة»** لا تتخلّف أبداً:\n• **1. «الزَّوْج»** عند تمام الزوجية والانسجام الإيماني والنفسي والأسري: ﴿اسْكُنْ أَنتَ وَزَوْجُكَ الْجَنَّةَ﴾ [البقرة: 35]، و﴿لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾ [الروم: 21].\n• **2. «الامْرَأَة»** عند أي خللٍ أو انقطاعٍ في الزوجية — عقدياً أو في الإنجاب أو الخيانة:\n  - لانقطاع الإيمان: ﴿امْرَأَتَ نُوحٍ وَامْرَأَتَ لُوطٍ﴾ و﴿امْرَأَتَ فِرْعَوْنَ﴾ [التحريم: 10–11] و﴿وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ﴾ [المسد: 4].\n  - وفي قصة زكريا عليه السلام: قبل الإنجاب قال ﴿وَكَانَتِ امْرَأَتِي عَاقِرًا﴾ [مريم: 5]، فلما أزال الله المانع ووهبه يحيى **تحوّل اللفظ فوراً إلى «زوجه»**: ﴿وَأَصْلَحْنَا لَهُ زَوْجَهُ﴾ [الأنبياء: 90]!",
+      "so": "Quraanku «Zawj» wuxuu u adeegsadaa marka guurku dhammaystiran yahay iimaan iyo jacayl (2:35, 30:21), «Imra'ah» marka khalad iimaan ama dhalmo jiro (66:10–11). Zakariye markay xaaskiisu madhalays ahayd wuxuu yiri ﴿وَكَانَتِ امْرَأَتِي عَاقِرًا﴾ (19:5), markii Alle bogsiiyayna waxay noqotay ﴿وَأَصْلَحْنَا لَهُ زَوْجَهُ﴾ (21:90)!",
+      "tr": "Kur'an iman ve aile bütünlüğü tam olduğunda «zevc» (2:35; 30:21), iman ayrılığı veya eksiklik bulunduğunda «imraeh» (66:10–11) kullanır. Hz. Zekeriya'nın eşi kısır iken ﴿وَكَانَتِ امْرَأَتِي عَاقِرًا﴾ (19:5) iken, şifa bulduğunda anında ﴿وَأَصْلَحْنَا لَهُ زَوْجَهُ﴾ (21:90) olur!",
+      "ku": "Quran gava hevahengiya baweriyê temam be «Zewc» (2:35; 30:21) û gava qutbûn an kêmasî hebe «Îmra'eh» (66:10–11) bikar tîne — jina Zekeriya beriya zarokbûnê ﴿امْرَأَتِي﴾ (19:5) bû, lê piştî şîfayê bû ﴿زَوْجَهُ﴾ (21:90)!",
+      "ur": "قرآن کامل ایمانی و ازدواجی ہم آہنگی پر «زوج» (2:35، 30:21) اور عقیدے کے اختلاف یا بانجھ پن پر «امراۃ» (66:10–11) استعمال کرتا ہے؛ حضرت زکریاؑ کی بیوی کے لیے پہلے ﴿امْرَأَتِي﴾ (19:5) اور شفا کے بعد فوراً ﴿زَوْجَهُ﴾ (21:90) آیا!",
+      "fa": "قرآن هنگام هماهنگی کامل ایمانی و خانوادگی «زوج» (۲:۳۵، ۳۰:۲۱) و هنگام گسست ایمانی یا نقص «امرأة» (۶۶:۱۰–۱۱) به کار می‌برد؛ همسر زکریا پیش از شفا ﴿امْرَأَتِي﴾ (۱۹:۵) و پس از شفا بی‌درنگ ﴿زَوْجَهُ﴾ (۲۱:۹۰) نامیده شد!",
+      "ps": "قرآن د بشپړ ایمان او همغږۍ پر مهال «زوج» (۲:۳۵) او د عقیدې د اختلاف یا نیمګړتیا پر مهال «امرأة» (۶۶:۱۰–۱۱) کاروي؛ د زکریاؑ مېرمن تر شفا مخکې ﴿امْرَأَتِي﴾ (۱۹:۵) او تر شفا وروسته سمدستي ﴿زَوْجَهُ﴾ (۲۱:۹۰) شوه!"
     },
     "quranRefs": "سورة البقرة (2:35) • سورة التحريم (66:10–11) • سورة الأنبياء (21:90)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
-    "nextId": "lex_04_sanah_am"
+    "nextId": "lex_04_sanah_am",
+    "scholarQuote": {
+      "author": {
+        "nb": "Prof. Dr. Fadel Saleh Al-Samarrai — Språklige perler i Koranen",
+        "en": "Prof. Dr. Fadel Saleh Al-Samarrai — Rhetorical Touches in the Quran",
+        "ar": "أ.د. فاضل صالح السامرائي — لمسات بيانية في نصوص من التنزيل",
+        "so": "Prof. Dr. Fadel Saleh Al-Samarrai — Farshaxanka Quraanka",
+        "tr": "Prof. Dr. Fâdıl Salih es-Sâmerrâî — Kur'an'da Beyânî Dokunuşlar",
+        "ku": "Prof. Dr. Fadil Salih es-Samerraî — Destpêlên Beyanî",
+        "ur": "پروفیسر ڈاکٹر فاضل صالح السامرائی — لمساتِ بیانیہ",
+        "fa": "استاد دکتر فاضل صالح السامرائی — لطایف بیانی قرآن",
+        "ps": "پروفیسور ډاکټر فاضل صالح السامرایي — بیاني لطافتونه"
+      },
+      "text": {
+        "nb": "«Da Sakarja ba før helbredelsen sa Koranen 'imra'ati'; da Allah helbredet henne og ga dem et barn, skiftet ordet umiddelbart til 'zawjahu'!»",
+        "en": "\"When Zechariah prayed before healing, the Quran used 'imra'ati'; the instant Allah healed her barrenness, the word shifted immediately to 'zawjahu'!\"",
+        "ar": "«قبل الإنجاب قال زكريا ﴿وَكَانَتِ امْرَأَتِي عَاقِرًا﴾، فلما أصلحها الله وأنجبت يحيى تحوّل اللفظ فوراً في سورة الأنبياء إلى ﴿وَأَصْلَحْنَا لَهُ زَوْجَهُ﴾!»",
+        "so": "«Inta uusan dhalin Zakariye wuxuu yiri 'imra'ati', markuu Alle bogsiiyayna isla markiiba wuxuu noqday 'zawjahu'!»",
+        "tr": "«Hz. Zekeriya dua ederken 'imraetî' dendi; Allah şifa verip çocuk lütuf edince kelime anında 'zevcehû' oldu!»",
+        "ku": "«Beriya zarokbûnê Zekeriya got 'imraetî', gava Xwedê qenc kir peyv yekser bû 'zewcehû'!»",
+        "ur": "«اولاد سے پہلے حضرت زکریاؑ نے 'امراتی' کہا، لیکن جب اللہ نے شفا دی تو فوراً لفظ بدل کر 'زوجہ' ہو گیا!»",
+        "fa": "«پیش از شفا واژه 'امراتی' آمد، اما همین که خداوند او را شفا بخشید واژه بی‌درنگ به 'زوجه' تغییر یافت!»",
+        "ps": "«تر شفا مخکې 'امراتی' راغلی، خو کله چې الله شفا ورکړه سمدستي لفظ 'زوجه' ته بدل شو!»"
+      }
+    }
   },
   {
     "id": "lex_04_sanah_am",
@@ -460,15 +508,15 @@
       "verse": "﴿ثُمَّ يَأْتِي مِن بَعْدِ ذَٰلِكَ عَامٌ فِيهِ يُغَاثُ النَّاسُ﴾ (12:49)"
     },
     "body": {
-      "nb": "I Surah Al-Ankabut (29:14) kalles Noahs 950 strevsomme år «Sanah», minus 50 fredelige år kalt «Am». Og i Surah Yusuf brukes «Sinin» om hungersårene (12:47), men straks velstanden vender tilbake i 12:49 skifter ordet til «Am»!",
-      "en": "Notice Surah Al-Ankabut (29:14): Noah's 950 years of painful struggle are called 'Sanah,' minus fifty peaceful post-flood years called 'Am.' Likewise in Surah Yusuf, the seven famine years are 'Sinin' (12:47), yet the moment abundance returns in 12:49 the Quran switches to 'Am' (a year of relief)!",
-      "ar": "تأمّل روعة آية نوح عليه السلام ﴿فَلَبِثَ فِيهِمْ أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا﴾! لماذا لم يقل «تسعمائة وخمسين سنة»؟ لأن السنوات الـ 950 التي قضاها في دعوة قومه كانت كلها شقاءً ومكابدةً فعبّر عنها بـ«السنة»، واستثنى منها خمسين «عاماً» عاشها بعد الطوفان في رخاء وطمأنينة! وفي سورة يوسف استعمل «سنين» لسنوات القحط السبع، ثم لما جاء الرخاء قال ﴿عَامٌ فِيهِ يُغَاثُ النَّاسُ﴾!",
-      "so": "Suuradda Yuusuf (12:47–49) abaarta waxaa loo adeegsaday Siniin, sannadka roobka iyo barwaaqadana waxaa loo adeegsaday Caam!",
-      "tr": "Yusuf suresinde kıtlık yılları «sinîn» (12:47), bolluk ve yağmur yılı ise «âm» (12:49) ile; Nuh kıssasında ise 950 çileli yıl «sene», 50 huzurlu yıl «âm» (29:14) ile ifade edilmiştir.",
-      "ku": "Di Sûreya Yûsif de salên xelayê «sinîn» (12:47) û sala baran û bereketê «am» (12:49) hatiye gotin.",
-      "ur": "سورۃ یوسف میں قحط کے سالوں کو 'سنِین' اور خوشحالی کے سال کو 'عام' کہا گیا (12:47–49)، اور نوحؑ کے 950 مشقت بھرے برسوں کے لیے 'سنة' اور 50 راحت کے سالوں کے لیے 'عاماً' آیا (29:14)۔",
-      "fa": "در سوره یوسف سال‌های قحطی «سنین» و سال فراوانی «عام» نامیده شده (۱۲:۴۷–۴۹) و در آیه نوح نیز همین دقت شگفت‌انگیز دیده می‌شود (۲۹:۱۴).",
-      "ps": "په سوره یوسف کې د قحطۍ کلونه «سنین» او د خوشحالۍ کال «عام» بلل شوی (۱۲:۴۷–۴۹) او د نوح (ع) په آیت (۲۹:۱۴) کې هم همدا دقیق توپیر شته."
+      "nb": "I Koranen betegner **«sanah» (سنة)** år av tørke, motgang og slit (7:130), mens **«am» (عام)** betegner år av regn, lettelse og velstand! I Surah Yusuf (12:47–49) er såårene *sinin* mens overflodsåret er *am* (﴿عَامٌ فِيهِ يُغَاثُ النَّاسُ﴾), og i Noahs vers (29:14) er de 950 krevende misjonsårene *sanah* mens de femti fredelige årene er *am*!",
+      "en": "In the Quran, **\"sanah\" (سنة)** signifies years of drought, toil, and hardship (7:130), whereas **\"am\" (عام)** signifies years of rain, relief, and prosperity! In Surah Yusuf (12:47–49) the arduous years are *sinin* while the year of abundance is *am* (﴿عَامٌ فِيهِ يُغَاثُ النَّاسُ﴾), and in Noah's verse (29:14) the 950 grueling years are *sanah* while the fifty peaceful years are *am*!",
+      "ar": "في القرآن الكريم يختصّ لفظ **«السَّنَة / السِّنُون»** بسنوات الشدّة والجدب والمشقة (7:130: ﴿بِالسِّنِينَ﴾)، بينما يختصّ **«العَام»** بسنوات الرخاء والخصب والغيث! تأمّل معجزتين:\n1. في **سورة يوسف (12:47–49)**: سنوات الزراعة الشاقة ﴿سَبْعَ سِنِينَ دَأَبًا﴾، ثم لما جاءت سنة الغيث والفرج تحوّل اللفظ إلى «عام»: ﴿عَامٌ فِيهِ يُغَاثُ النَّاسُ﴾!\n2. في **آية نوح (29:14)**: ﴿فَلَبِثَ فِيهِمْ أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا﴾ — 950 «سنة» من مشقة الدعوة والصبر، ومستثنىً منها 50 «عاماً» من الرخاء والأمان بعد الطوفان!",
+      "so": "Quraanka «Sanah» waa sanadaha dhibka iyo abaarta (7:130), «Caam» waa sanadaha barwaaqada iyo roobka: Suuradda Yuusuf (12:47–49: ﴿عَامٌ فِيهِ يُغَاثُ النَّاسُ﴾) iyo qisada Nuux (29:14: ﴿أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا﴾)!",
+      "tr": "Kur'an'da «sene» kuraklık ve meşakkat yıllarını (7:130), «âm» ise bolluk ve yağmur yıllarını anlatır: Yusuf Suresi (12:47–49: ﴿عَامٌ فِيهِ يُغَاثُ النَّاسُ﴾) ve Hz. Nuh ayeti (29:14: ﴿أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا﴾)!",
+      "ku": "Di Quranê de «sene» salên zehmetî û hişkesaliyê (7:130) û «am» salên baran û xweşiyê ye: Sûreya Yûsif (12:47–49: ﴿عَامٌ فِيهِ يُغَاثُ النَّاسُ﴾) û ayeta Nûh (29:14: ﴿أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا﴾)!",
+      "ur": "قرآن میں «سنہ» مشقت و قحط کے سال (7:130) اور «عام» خوشحالی و بارش کے سال کے لیے آتا ہے: سورۃ یوسف (12:47–49: ﴿عَامٌ فِيهِ يُغَاثُ النَّاسُ﴾) اور حضرت نوحؑ (29:14: ﴿أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا﴾)!",
+      "fa": "در قرآن «سنة» برای سال‌های سختی و خشکسالی (۷:۱۳۰) و «عام» برای سال‌های باران و گشایش می‌آید: سوره یوسف (۱۲:۴۷–۴۹: ﴿عَامٌ فِيهِ يُغَاثُ النَّاسُ﴾) و آیه نوح (۲۹:۱۴: ﴿أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا﴾)!",
+      "ps": "په قرآن کې «سنة» د سختۍ او وچکالۍ کلونه (۷:۱۳۰) او «عام» د سوکالۍ او باران کلونه ښيي: سورت یوسف (۱۲:۴۷–۴۹: ﴿عَامٌ فِيهِ يُغَاثُ النَّاسُ﴾) او د نوحؑ آیت (۲۹:۱۴: ﴿أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا﴾)!"
     },
     "quranRefs": "سورة العنكبوت (29:14) • سورة يوسف (12:47–49)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
@@ -521,15 +569,15 @@
       "verse": "﴿فَالْيَوْمَ نُنَجِّيكَ بِبَدَنِكَ لِتَكُونَ لِمَنْ خَلْفَكَ آيَةً﴾ (10:92)"
     },
     "body": {
-      "nb": "Ordet «Badan» forekommer bare én gang om et menneske i hele Koranen – nettopp om Faraos bevarte kropp etter drukningen (10:92), mens «Jasad» brukes om livløse skikkelser som gullkalven (7:148).",
-      "en": "Strikingly, 'Badan' appears only once in the entire Quran regarding a human—specifically Pharaoh's intact preserved body rescued from the sea as a sign (10:92)—while 'Jasad' describes soulless forms like the golden calf (7:148).",
-      "ar": "تأمّل أن كلمة «البدن» لم ترد في القرآن كله عن إنسان إلا في آية واحدة فريدة عن فرعون: ﴿فَالْيَوْمَ نُنَجِّيكَ بِبَدَنِكَ﴾ (يونس: 92)، لأن المقصود إخراج بدنه المادي محفوظاً من البحر بعد غرقه ليكون عبرةً للأجيال اللاحقة؛ بينما «الجسد» استُعمل لعجل السامري المجوّف بلا حياة ولجسد سليمان الهامد على كرسيه!",
-      "so": "Ereyga Badan hal mar keliya ayuu Quraanka ku soo arooray isagoo ka hadlaya meydka Fircoon ee la badbaadiyay.",
-      "tr": "«Beden» kelimesi insan için Kur'an'da tek bir kez, Firavun'un ibret olarak korunan cesedi hakkında geçer.",
-      "ku": "Peyva «Beden» di Quranê de tenê carekê ji bo laşê parastî yê Fîrewn hatiye bikaranîn.",
-      "ur": "لفظ 'بدن' پورے قرآن میں انسان کے لیے صرف ایک مرتبہ فرعون کے محفوظ جسم کے بیان میں آیا ہے۔",
-      "fa": "واژه «بدن» در سراسر قرآن درباره انسان تنها یک بار برای پیکر محفوظ‌مانده فرعون آمده است.",
-      "ps": "په ټول قرآن کې د «بدن» کلمه د انسان لپاره یوازې یو ځل د فرعون د خوندي پاتې جسد په اړه راغلې ده."
+      "nb": "I Koranen betegner **«jasad» (جسد)** en livløs skikkelse uten menneskelig ånd (gullkalven 7:148; 38:34; 21:8), mens **«badan» (بدن)** om et menneske kun brukes én eneste gang – om Faraos intakte, bevarte kropp i 10:92: ﴿فَالْيَوْمَ نُنَجِّيكَ بِبَدَنِكَ لِتَكُونَ لِمَنْ خَلْفَكَ آيَةً﴾!",
+      "en": "In the Quran, **\"jasad\" (جسد)** denotes a lifeless form devoid of human spirit (the golden calf 7:148; 38:34; 21:8), whereas **\"badan\" (بدن)** appears for a human only once—for Pharaoh's intact, preserved body in 10:92: ﴿فَالْيَوْمَ نُنَجِّيكَ بِبَدَنِكَ لِتَكُونَ لِمَنْ خَلْفَكَ آيَةً﴾!",
+      "ar": "يُفرّق القرآن بدقةٍ تاريخيةٍ ولغويةٍ بين **«الجَسَد»** و**«البَدَن»**:\n• **1. «الجَسَد»:** يُطلق في القرآن على الهيكل المادي الذي لا روح فيه ولا حياة بشرية طبيعية — كالعجل الذهبي ﴿عِجْلًا جَسَدًا لَّهُ خُوَارٌ﴾ [الأعراف: 148]، والجسد على كرسي سليمان [ص: 34]، و﴿وَمَا جَعَلْنَاهُمْ جَسَدًا لَّا يَأْكُلُونَ الطَّعَامَ﴾ [الأنبياء: 8].\n• **2. «البَدَن»:** لم يرد عن إنسانٍ في القرآن كله إلا مرةً واحدةً فريدةً عن فرعون: ﴿فَالْيَوْمَ نُنَجِّيكَ بِبَدَنِكَ لِتَكُونَ لِمَنْ خَلْفَكَ آيَةً﴾ [يونس: 92] — أي هيكلك المادي المحفوظ المتماسك دون تمزق لتراك الأجيال اللاحقة آيةً وعبرة!",
+      "so": "Quraanka «Jasad» waa qaab aan ruux lahayn (7:148, 38:34, 21:8), halka «Badan» mar keliya qof loogu isticmaalay — meydkii Fircoon ee la badbaadiyay: ﴿فَالْيَوْمَ نُنَجِّيكَ بِبَدَنِكَ لِتَكُونَ لِمَنْ خَلْفَكَ آيَةً﴾ (10:92)!",
+      "tr": "Kur'an'da «cesed» ruhsuz maddi kalıbı (7:148; 38:34; 21:8), «beden» ise insan hakkında yalnızca tek ayette Firavun'un parçalanmadan korunan naaşını ifade eder (Yunus 10:92: ﴿فَالْيَوْمَ نُنَجِّيكَ بِبَدَنِكَ﴾)!",
+      "ku": "Di Quranê de «Cesed» şiklê bêruh e (7:148; 38:34; 21:8), lê «Beden» li ser mirovan tenê carekê ji bo termê parastî yê Fir'ewn hatiye (10:92: ﴿فَالْيَوْمَ نُنَجِّيكَ بِبَدَنِكَ﴾)!",
+      "ur": "قرآن میں «جسد» بے جان ڈھانچے (7:148، 38:34، 21:8) جبکہ انسان کے لیے «بدن» صرف ایک بار فرعون کی محفوظ لاش کے لیے آیا (یونس 10:92: ﴿فَالْيَوْمَ نُنَجِّيكَ بِبَدَنِكَ﴾)!",
+      "fa": "در قرآن «جسد» برای کالبد بی‌روح (۷:۱۴۸، ۳۸:۳۴، ۲۱:۸) و «بدن» درباره انسان تنها یک بار برای پیکر سالم و محفوظ فرعون آمده است (یونس ۱۰:۹۲: ﴿فَالْيَوْمَ نُنَجِّيكَ بِبَدَنِكَ﴾)!",
+      "ps": "په قرآن کې «جسد» بې‌روحه جوړښت (۷:۱۴۸، ۳۸:۳۴) او «بدن» د انسان لپاره یوازې یو ځل د فرعون د خوندي جسد لپاره راغلی (یونس ۱۰:۹۲: ﴿فَالْيَوْمَ نُنَجِّيكَ بِبَدَنِكَ﴾)!"
     },
     "quranRefs": "سورة الأعراف (7:148) • سورة يونس (10:92)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
@@ -582,15 +630,15 @@
       "verse": "﴿قَالُوا أَضْغَاثُ أَحْلَامٍ﴾ (12:44)"
     },
     "body": {
-      "nb": "Koranen skiller skarpt: sanne profetiske drømmer kalles alltid «Ru'ya» i entall (12:5; 37:105), mens forvirrede drømmer kalles «Adghath Ahlam» i flertall (12:44).",
-      "en": "The Quran maintains complete consistency: truthful visions of Joseph, Abraham, and the Prophet ﷺ are always called singular 'Ru'ya' (12:5; 37:105), while tangled meaningless dreams are plural 'Adghath Ahlam' (12:44).",
-      "ar": "يفرّق القرآن الكريم والنبوة بينهما بدقة تامة: فما كان من الله حقاً وبشارةً سُمّي «رؤيا» بصيغة الإفراد لوضوحها وتماسكها، وما كان من تخاليط النفس والشيطان سُمّي «أضغاث أحلام» بصيغة الجمع لاختلاطها وتبعثرها؛ ولهذا لما عجز ملأ الملك عن تأويل رؤيا البقرات السبع هربوا من عجزهم بقولهم ﴿أَضْغَاثُ أَحْلَامٍ﴾!",
-      "so": "Quraanku wuxuu had iyo jeer riyada saxda ah ugu yeeraa Ru'ya, kuwa qasanna Axlaam.",
-      "tr": "Peygamberlerin sadık rüyaları daima tekil «rü'yâ» (12:5), karışık rüyalar ise çoğul «edgâsü ahlâm» (12:44) olarak adlandırılır.",
-      "ku": "Quran xewnên rast wek «Ru'ya» (12:5) û yên tevlihev wek «Ehlam» (12:44) bi nav dike.",
-      "ur": "قرآن میں سچے خواب کو ہمیشہ 'رؤیا' (12:5) اور پریشان خوابوں کو 'أضغاث أحلام' (12:44) فرمایا گیا ہے۔",
-      "fa": "قرآن خواب‌های صادق پیامبران را همواره «رؤیا» (۱۲:۵) و خواب‌های پریشان را «اضغاث احلام» (۱۲:۴۴) می‌نامد.",
-      "ps": "قرآن ریښتیني خوبونه تل «رؤیا» (۱۲:۵) او ګډوډ خوبونه «اضغاث احلام» (۱۲:۴۴) بللي دي."
+      "nb": "Koranen skiller skarpt mellom **«al-ru'ya»** (alltid entall – klart, sant syn fra Gud: 12:5; 37:105; 48:27) og **«al-ahlam»** (alltid flertall – forvirrede drømmer, 12:43–44 der rådgiverne nedvurderte kongens *ru'ya* som ﴿أَضْغَاثُ أَحْلَامٍ﴾), i full harmoni med Sahih al-Bukhari (6984)!",
+      "en": "The Quran sharply separates **\"al-ru'ya\"** (always singular—clear, true vision from God: 12:5; 37:105; 48:27) from **\"al-ahlam\"** (always plural—tangled, confused dreams, as in 12:43–44 where baffled courtiers downgraded the King's *ru'ya* to ﴿أَضْغَاثُ أَحْلَامٍ﴾), echoing Sahih al-Bukhari (6984)!",
+      "ar": "يُفرّق القرآن والسنة بدقةٍ تامةٍ بين **«الرُّؤْيَا»** و**«الأَحْلَام»**:\n• **1. «الرُّؤْيَا» (دائماً بالمفرد):** المنام الصادق الواضح المتماسك من الله — كرؤيا يوسف ﴿لَا تَقْصُصْ رُؤْيَاكَ﴾ [يوسف: 5]، وإبراهيم [الصافات: 105]، والنبي ﷺ [الفتح: 27].\n• **2. «الأَحْلَام» (دائماً بالجمع مع «أضغاث»):** التخاليط المشوّشة أو التهوين! ففي سورة يوسف (12:43–44) سمّاها الملك «رؤياي»، فلما عجز الملأ عن تعبيرها غيّروا اللفظ فوراً فقالوا ﴿أَضْغَاثُ أَحْلَامٍ﴾! ويُرسّخه الحديث في صحيح البخاري (6984): «الرُّؤْيَا الصَّالِحَةُ مِنَ اللَّهِ، وَالْحُلُمُ مِنَ الشَّيْطَانِ».",
+      "so": "Quraanka «Ru'yaa» (mar walba keli) waa riyada runta ah ee Alle (12:5, 37:105, 48:27), «Axlaam» (mar walba wadar) waa riyooyinka qasan (12:43–44: ﴿أَضْغَاثُ أَحْلَامٍ﴾), sidii Bukhaari (6984)!",
+      "tr": "Kur'an'da tekil «rüya» Allah'tan gelen açık ve sadık müjde (12:5; 37:105; 48:27), çoğul «ahlam» ise karışık düşlerdir (12:43–44: ﴿أَضْغَاثُ أَحْلَامٍ﴾; Buhari 6984)!",
+      "ku": "Di Quranê de «Ru'ya» xewna rast û zelal a ji Xwedê ye (12:5; 37:105; 48:27), «Ehlam» xewnên tevlihev in (12:43–44: ﴿أَضْغَاثُ أَحْلَامٍ﴾; Buxarî 6984)!",
+      "ur": "قرآن میں واحد «رؤیا» اللہ کی طرف سے سچا اور واضح خواب (12:5، 37:105، 48:27) جبکہ جمع «احلام» پریشان اور الجھے ہوئے خواب ہیں (12:43–44: ﴿أَضْغَاثُ أَحْلَامٍ﴾، بخاری 6984)!",
+      "fa": "در قرآن مفرد «رؤیا» خواب صادق و روشن الهی (۱۲:۵، ۳۷:۱۰۵، ۴۸:۲۷) و جمع «احلام» خواب‌های آشفته و پریشان است (۱۲:۴۳–۴۴: ﴿أَضْغَاثُ أَحْلَامٍ﴾، بخاری ۶۹۸۴)!",
+      "ps": "په قرآن کې مفرد «رؤیا» د الله له لوري ریښتینی خوب (۱۲:۵، ۳۷:۱۰۵، ۴۸:۲۷) او جمع «احلام» ګډوډ خوبونه دي (۱۲:۴۳–۴۴: ﴿أَضْغَاثُ أَحْلَامٍ﴾، بخاري ۶۹۸۴)!"
     },
     "quranRefs": "سورة يوسف (12:5، 12:43–44) • سورة الصافات (37:105)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
@@ -1375,19 +1423,43 @@
       "verse": "﴿وَمَا رَبُّكَ بِظَلَّامٍ لِّلْعَبِيدِ﴾ (41:46)"
     },
     "body": {
-      "nb": "Koranen kaller de troende «Ibad al-Rahman» i varme og nærhet, og bruker «Abid» for å forsikre at ingen skapning noen gang lider urett (41:46).",
-      "en": "Notice how the Quran never says 'Abidi' (My slaves); in tenderness it always says 'Ibadi' (My honored servants), reserving 'Al-Abid' strictly for universal justice.",
-      "ar": "تأمّل هذه اللطيفة العذبة: يقول الله ﴿قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ﴾ و﴿وَعِبَادُ الرَّحْمَٰنِ﴾ بلفظ «عباد» تشريفاً وتقريباً، بينما عند الحديث عن نفي الظلم العام يوم القيامة يقول ﴿وَمَا رَبُّكَ بِظَلَّامٍ لِّلْعَبِيدِ﴾ ليشمل كل مخلوق دون استثناء!",
-      "so": "Quraanku wuxuu Cibaad u adeegsadaa naxariista iyo sharafta.",
-      "tr": "Kur'an'da sevgi ve rahmet makamında daima «ibâdî» (kullarım) kullanılır.",
-      "ku": "Di Quranê de ji bo dilovanî û rûmetê her tim «îbad» tê bikaranîn.",
-      "ur": "قرآن میں رحمت و شفقت کے مقام پر ہمیشہ 'عباد' کا شرف بخش لفظ آیا ہے۔",
-      "fa": "در قرآن در مقام مهر و قرب همواره «عباد» به کار رفته است.",
-      "ps": "په قرآن کې د رحمت او عزت لپاره تل «عباد» کارول شوی دی."
+      "nb": "På arabisk har «tjener» (*abd*) to flertallsformer: **«Ibad» (العباد)** og **«Abid» (العبيد)** – og Koranen bruker dem med rørende presisjon:\n• **1. «Ibad»** er æres-, nærhets- og barmhjertighetsformen: ﴿وَعِبَادُ الرَّحْمَٰنِ﴾ (25:63), ﴿وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ﴾ (2:186), og selv når Allah kaller syndere tilbake til tilgivelse sier Han ømt ﴿يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا﴾ (39:53)!\n• **2. «Abid»** forekommer kun fem ganger i hele Koranen – og **hver eneste gang** for å avvise urettferdighet overfor hele skaperverket: ﴿وَمَا رَبُّكَ بِظَلَّامٍ لِّلْعَبِيدِ﴾ – «Og din Herre er aldri urettferdig mot tjenerne» (41:46; 3:182; 8:51; 22:10; 50:29)!",
+      "en": "Arabic has two plurals for \"servant\" (*abd*): **\"Ibad\" (العباد)** and **\"Abid\" (العبيد)**—and the Quran deploys them with breathtaking tenderness and precision:\n• **1. \"Ibad\"** is the plural of honor, intimacy, and mercy: ﴿وَعِبَادُ الرَّحْمَٰنِ﴾ (25:63), ﴿وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ﴾ (2:186), and even when calling sinners back to hope, Allah addresses them affectionately as *ibadi*: ﴿قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ﴾ (39:53)!\n• **2. \"Abid\"** appears only five times in the entire Quran—and **every single time without exception** in declaring absolute justice and zero oppression toward all humanity: ﴿وَمَا رَبُّكَ بِظَلَّامٍ لِّلْعَبِيدِ﴾ (41:46; 3:182; 8:51; 22:10; 50:29)!",
+      "ar": "في العربية يجمع لفظ «عَبْد» على جمعَين مشهورَين: **«عِبَاد»** و**«عَبِيد»**! وقد يظنّ القارئ أنهما سواء، لكنك حين تتأمل مواضعهما في القرآن الكريم — كما أبدع أ.د. فاضل السامرائي — تكتشف لمسةً رحيمةً آسرةً للقلوب:\n\n• **1. «العِبَاد» (جمع التشريف والتكريم والقرب والرحمة):**\nيأتي لفظ «العباد» حين يُنسبون إلى الله تشريفاً وتقريباً أو في مقام الدعوة الحانية للتوبة والمغفرة:\n- ﴿وَعِبَادُ الرَّحْمَٰنِ الَّذِينَ يَمْشُونَ عَلَى الْأَرْضِ هَوْنًا﴾ [الفرقان: 63].\n- ﴿وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ﴾ [البقرة: 186].\n- بل وحتى حين نادى الله المُسرفين في الذنوب ليدعوهم إلى رحمته لم يقل «يا عبيدي»، بل ناداهم بأرقّ لفظ تشريف: ﴿قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ﴾ [الزمر: 53]!\n• **2. «العَبِيد» (جمع العدل العام ونفي الظلم عن جميع الخلق مؤمنهم وكافرهم):**\nلم يرد لفظ «العبيد» في القرآن الكريم كله إلا في **خمسة مواضع فقط**، وجاء في **جميعها بلا استثناء** في سياق نفي الظلم وإثبات العدل المطلق يوم القيامة: ﴿وَمَا رَبُّكَ بِظَلَّامٍ لِّلْعَبِيدِ﴾ [فصلت: 46، آل عمران: 182، الأنفال: 51، الحج: 10، ق: 29]! لأن «العبيد» يشمل جميع المملوكين لله من مؤمن وعاصٍ وكافر — فالله لا يظلم أحداً منهم مثقال ذرة، بينما يخصّ أهل القرب والإنابة بشرف ﴿عِبَادُ الرَّحْمَٰنِ﴾!",
+      "so": "Afka Carabiga «Cabd» wuxuu leeyahay laba wadar: **«Cibaad»** iyo **«Cabiid»**. «Cibaad» (العباد) waa wadar sharaf, dhowaansho iyo naxariis ah (25:63: ﴿وَعِبَادُ الرَّحْمَٰنِ﴾, 2:186, 39:53). Halka «Cabiid» (العبيد) ay Quraanka oo dhan ku timid shan jeer oo keliya, dhammaantoodna ay ku saabsan yihiin diidmada dulmiga iyo caddaaladda guud: ﴿وَمَا رَبُّكَ بِظَلَّامٍ لِّلْعَبِيدِ﴾ (41:46, 3:182, 8:51, 22:10, 50:29)!",
+      "tr": "Arapçada «kul» kelimesinin iki çoğulu vardır: **«İbâd»** ve **«Abîd»**. «İbâd» daima şeref, yakınlık ve rahmet makamında gelir (25:63: ﴿وَعِبَادُ الرَّحْمَٰنِ﴾; 2:186; 39:53). «Abîd» ise Kur'an'ın tamamında yalnızca beş kez ve **istisnasız hepsinde** Allah'ın kullara asla zulmetmeyeceğini vurgulamak için gelir: ﴿وَمَا رَبُّكَ بِظَلَّامٍ لِّلْعَبِيدِ﴾ (41:46; 3:182; 8:51; 22:10; 50:29)!",
+      "ku": "Di erebî de du pirjimarên «bende» hene: **«Îbad»** ji bo rûmet, nêzîkbûn û dilovaniyê ye (25:63: ﴿وَعِبَادُ الرَّحْمَٰنِ﴾; 2:186; 39:53). Lê **«Ebîd»** di tevahiya Quranê de tenê pênc caran û **hemûyan** di redkirina zilmê de hatiye: ﴿وَمَا رَبُّكَ بِظَلَّامٍ لِّلْعَبِيدِ﴾ (41:46; 3:182; 50:29)!",
+      "ur": "عربی میں «عبد» کی دو جمعیں ہیں: **«عباد»** شرف، قربت اور رحمت کے مقام پر آتا ہے (25:63: ﴿وَعِبَادُ الرَّحْمَٰنِ﴾، 2:186، 39:53)؛ جبکہ **«عبید»** پورے قرآن میں صرف پانچ مرتبہ اور **بلا استثنا ہر بار** اللہ کے مطلق عدل اور نفیِ ظلم کے بیان میں آیا ہے: ﴿وَمَا رَبُّكَ بِظَلَّامٍ لِّلْعَبِيدِ﴾ (41:46، 3:182، 8:51، 22:10، 50:29)!",
+      "fa": "در عربی «عبد» دو جمع دارد: **«عباد»** برای تکریم، قرب و رحمت به کار می‌رود (۲۵:۶۳: ﴿وَعِبَادُ الرَّحْمَٰنِ﴾، ۲:۱۸۶، ۳۹:۵۳)؛ اما **«عبید»** در سراسر قرآن تنها پنج بار و **بی‌استثنا در همه آن‌ها** برای نفی ظلم و بیان عدل مطلق الهی آمده است: ﴿وَمَا رَبُّكَ بِظَلَّامٍ لِّلْعَبِيدِ﴾ (۴۱:۴۶، ۳:۱۸۲، ۵۰:۲۹)!",
+      "ps": "په عربي کې د «عبد» دوه جمعې دي: **«عباد»** د عزت، قربت او رحمت لپاره راځي (۲۵:۶۳: ﴿وَعِبَادُ الرَّحْمَٰنِ﴾، ۲:۱۸۶، ۳۹:۵۳)؛ خو **«عبید»** په ټول قرآن کې یوازې پنځه ځله او **ټول** د ظلم د نفي او مطلق عدل لپاره راغلي: ﴿وَمَا رَبُّكَ بِظَلَّامٍ لِّلْعَبِيدِ﴾ (۴۱:۴۶، ۳:۱۸۲، ۵۰:۲۹)!"
     },
     "quranRefs": "سورة الفرقان (25:63) • سورة فصلت (41:46)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
-    "nextId": "lex_20_wafah_mawt"
+    "nextId": "lex_20_wafah_mawt",
+    "scholarQuote": {
+      "author": {
+        "nb": "Prof. Dr. Fadel Saleh Al-Samarrai — Koranens språklige uttrykk",
+        "en": "Prof. Dr. Fadel Saleh Al-Samarrai — Quranic Eloquence",
+        "ar": "أ.د. فاضل صالح السامرائي — بلاغة الكلمة في التعبير القرآني",
+        "so": "Prof. Dr. Fadel Saleh Al-Samarrai — Fasaaxadda Quraanka",
+        "tr": "Prof. Dr. Fâdıl Salih es-Sâmerrâî — Kur'an İfadesinin Belagati",
+        "ku": "Prof. Dr. Fadil Salih es-Samerraî — Belaxeta Quranê",
+        "ur": "پروفیسر ڈاکٹر فاضل صالح السامرائی — بلاغۃ الکلمۃ",
+        "fa": "استاد دکتر فاضل صالح السامرائی — بلاغت واژه در قرآن",
+        "ps": "پروفیسور ډاکټر فاضل صالح السامرایي — د قرآني تعبیر بلاغت"
+      },
+      "text": {
+        "nb": "«'Ibad' er flertallsformen for ære, nærhet og barmhjertighet, mens 'Abid' brukes når absolutt rettferdighet og fravær av urett overfor hele menneskeheten understrekes.»",
+        "en": "\"'Ibad' is the plural of honor, closeness, and mercy, whereas 'Abid' is chosen when affirming absolute justice and zero oppression toward all of humanity.\"",
+        "ar": "«(العباد) جمعُ تشريفٍ وتقريبٍ ورحمةٍ وتكريم، أما (العبيد) فجمعُ عدلٍ عامٍّ ونفيٍ للظلم عن الخلق أجمعين.»",
+        "so": "«'Cibaad' waa wadar sharaf iyo naxariis leh, halka 'Cabiid' loo adeegsado caddaaladda guud iyo diidmada dulmiga.»",
+        "tr": "«'İbâd' şeref, yakınlık ve rahmet çoğuludur; 'abîd' ise tüm insanlığa karşı mutlak adaleti ve zulmün reddini vurgular.»",
+        "ku": "«'Îbad' pirjimara rûmet û dilovaniyê ye, lê 'Ebîd' ji bo dadperweriya giştî û redkirina zilmê tê bikaranîn.»",
+        "ur": "«'عباد' شرف، قربت اور رحمت کی جمع ہے، جبکہ 'عبید' تمام مخلوق کے ساتھ مطلق عدل اور نفیِ ظلم کے مقام پر آتا ہے۔»",
+        "fa": "«'عباد' جمع تکریم، قرب و رحمت است، اما 'عبید' در مقام عدل فراگیر و نفی ستم از همه بندگان به کار می‌رود.»",
+        "ps": "«'عباد' د عزت، قربت او رحمت جمع ده، خو 'عبید' د ټول مخلوق په اړه د مطلق عدل او د ظلم د نفي لپاره راځي.»"
+      }
+    }
   },
   {
     "id": "lex_20_wafah_mawt",
@@ -1436,15 +1508,15 @@
       "verse": "﴿كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ﴾ (3:185)"
     },
     "body": {
-      "nb": "I 39:42 skiller Koranen selv mellom dem: Gud tar sjelene («yatawaffa») både i døden og under søvn når de ikke har dødd!",
-      "en": "Surah Az-Zumar (39:42) explicitly distinguishes them: Allah takes souls ('yatawaffa') at death AND during sleep when they have not died ('lam tamut')!",
-      "ar": "هذه الدقة اللغوية تحلّ إشكالاً عظيماً: ففي سورة الزمر (39:42) جمع الله بينهما فبيّن أن الوفاة أعمّ من الموت وتشمل النوم؛ وفي سورة آل عمران (3:55) ﴿إِنِّي مُتَوَفِّيكَ وَرَافِعُكَ إِلَيَّ﴾ أي قابضك ومستوفيك من الأرض بروحك وجسدك دون أن ينالوك بسوء!",
-      "so": "Suuradda 39:42 ayaa si cad u kala saartay Wafaah iyo Mawt.",
-      "tr": "Zümer 39:42'de vefatın uykuyu da kapsadığı açıkça görülür.",
-      "ku": "Di Zumer (39:42) de cudahiya navbera wefat û mewtê bi zelalî hatiye nîşandan.",
-      "ur": "الزمر (39:42) خود واضح کرتی ہے کہ وفات موت سے عام ہے اور نیند کو بھی شامل ہے۔",
-      "fa": "آیه ۴۲ سوره زمر به‌روشنی میان «وفات» (عام) و «موت» (خاص) تفاوت می‌گذارد.",
-      "ps": "زمر (۳۹:۴۲) پخپله د وفات او مرګ ترمنځ دقیق توپیر روښانه کوي."
+      "nb": "I moderne dagligtale betyr *wafah* og *mawt* begge «død» – men Surah Az-Zumar (39:42) skiller skarpt mellom dem i én og samme setning: ﴿اللَّهُ يَتَوَفَّى الْأَنفُسَ حِينَ مَوْتِهَا وَالَّتِي لَمْ تَمُتْ فِي مَنَامِهَا﴾ – «Allah tar til Seg (*yatawaffa*) sjelene ved deres død (*mawt*), og også den som *ikke* dør, under dens søvn!»\n\n• **«Wafah» (الوفاة)** betyr opprinnelig **«å ta fullstendig til seg»** og er bredere enn død: det omfatter søvn (6:60), død, og fullstendig opptakelse – som i verset om Jesus (3:55: ﴿إِنِّي مُتَوَفِّيكَ وَرَافِعُكَ إِلَيَّ﴾), som betyr at Allah tok ham helt til Seg og løftet ham opp i trygghet (jf. 4:157–158)!\n• **«Mawt» (الموت)** er derimot spesifikt **fysisk død** der sjelen skiller seg fra kroppen for godt (3:185).",
+      "en": "In everyday Arabic, *wafah* and *mawt* both mean \"death\"—yet Surah Az-Zumar (39:42) separates them explicitly within a single sentence: ﴿اللَّهُ يَتَوَفَّى الْأَنفُسَ حِينَ مَوْتِهَا وَالَّتِي لَمْ تَمُتْ فِي مَنَامِهَا﴾ — \"Allah takes (*yatawaffa*) the souls at the time of their death (*mawt*), and those that do *not* die during their sleep!\"\n\n• **\"Wafah\" (الوفاة)** originally means **\"to take completely in full\"**—a broader term covering sleep (6:60), death, and complete taking up. This exact linguistic key resolves Surah Al-Imran (3:55) regarding Jesus: ﴿إِنِّي مُتَوَفِّيكَ وَرَافِعُكَ إِلَيَّ﴾ — meaning Allah took him up completely, body and soul, rescuing him from his enemies (harmonizing seamlessly with 4:157–158)!\n• **\"Mawt\" (الموت)** specifically means **biological death** (3:185) and is never used for sleep.",
+      "ar": "يظنّ كثيرون في العربية اليوم أن **«الوَفَاة»** هي نفسها **«المَوْت»** تماماً! لكنك حين تقرأ سورة الزمر (39:42) تتفاجأ بأن القرآن الكريم يجمع بين الكلمتين في آيةٍ واحدةٍ ليُثبت أن **«الوفاة» أعمّ من «الموت»**!\n\nاقرأ الآية بتدبّر: ﴿اللَّهُ **يَتَوَفَّى** الْأَنفُسَ حِينَ **مَوْتِهَا** وَالَّتِي لَمْ **تَمُتْ** فِي مَنَامِهَا فَيُمْسِكُ الَّتِي قَضَىٰ عَلَيْهَا **الْمَوْتَ** وَيُرْسِلُ الْأُخْرَىٰ إِلَىٰ أَجَلٍ مُّسَمًّى﴾ [الزمر: 42]!\n\n• **1. أصل «الوَفَاة» في العربية (الاستيفاء والأخذ الكامل الوافي):**\n«توفّى الشيءَ» أي أخذه كاملاً وافياً (تقول: توفّيتُ حقي أي استوفيته!). ولذلك تتنوع الوفاة في القرآن إلى ثلاثة أنواع:\n  - **الوفاة الصغرى (النوم):** يأخذ الله النفس في النوم مؤقتاً ثم يردّها عند الاستيقاظ ﴿وَهُوَ الَّذِي يَتَوَفَّاكُم بِاللَّيْلِ﴾ [الأنعام: 60]!\n  - **الوفاة الكبرى (الموت):** مفارقة الروح للجسد نهائياً عند انتهاء الأجل ﴿كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ﴾ [آل عمران: 185].\n  - **استيفاءُ القبض والرفع الكامل:** وهذا يحلّ إشكالاً يثيره البعض حول آية عيسى عليه السلام في سورة آل عمران: ﴿إِذْ قَالَ اللَّهُ يَا عِيسَىٰ إِنِّي **مُتَوَفِّيكَ** وَرَافِعُكَ إِلَيَّ﴾ [آل عمران: 55] — أي قابضُك ومستوفيك من الأرض بروحك وجسدك ورافعك إليّ محفوظاً من كيد أعدائك دون قتلٍ ولا صليب، مصداقاً لقوله تعالى ﴿وَمَا قَتَلُوهُ وَمَا صَلَبُوهُ ... بَل رَّفَعَهُ اللَّهُ إِلَيْهِ﴾ [النساء: 157–158]!\n• **2. «المَوْت» (مفارقة الروح للجسد وفناء الحياة الدنيوية):** وهو أخصّ من الوفاة، فلا يُطلق على النوم أبداً.\n\nبهذا الفارق اللغوي الدقيق الذي أبرزه أ.د. فاضل السامرائي والإمام ابن كثير والطبري، تتكامل آيات القرآن الكريم في أروع انسجامٍ بلا أي تعارض!",
+      "so": "Afka caadiga ah «Wafaah» iyo «Mawt» labaduba waa dhimasho, laakiin Suuradda Az-Zumar (39:42) waxay caddaysay in «Wafaah» ka ballaaran tahay «Mawt»: ﴿اللَّهُ يَتَوَفَّى الْأَنفُسَ حِينَ مَوْتِهَا وَالَّتِي لَمْ تَمُتْ فِي مَنَامِهَا﴾! «Wafaah» waa **qaadasho buuxda** oo ay ku jiraan hurdada (6:60), dhimashada, iyo kor u qaadistii Nabi Ciise (3:55: ﴿إِنِّي مُتَوَفِّيكَ وَرَافِعُكَ إِلَيَّ﴾) oo la jaanqaadaysa (4:157–158); halka «Mawt» (3:185) ay gaar u tahay dhimashada dhabta ah!",
+      "tr": "Günlük dilde «vefat» ve «mevt» aynı sanılsa da Zümer Suresi (39:42) ikisini aynı ayette ayırır: ﴿اللَّهُ يَتَوَفَّى الْأَنفُسَ حِينَ مَوْتِهَا وَالَّتِي لَمْ تَمُتْ فِي مَنَامِهَا﴾ — «Allah ölümleri (mevt) anında canları tam olarak alır (teveffî), ölmeyenleri de uykularında!» «Vefat» köken olarak **tamamen almak** demektir; uykuyu (6:60), ölümü ve Hz. İsa'nın göğe alınışını (3:55: ﴿إِنِّي مُتَوَفِّيكَ وَرَافِعُكَ إِلَيَّ﴾; 4:157–158) kapsar. «Mevt» ise yalnızca ruhun bedenden ayrılması olan ölümdür (3:185).",
+      "ku": "Di Sûreya Zumer (39:42) de Quran «Wefat» û «Mewt» di heman ayetê de ji hev vediqetîne: ﴿اللَّهُ يَتَوَفَّى الْأَنفُسَ حِينَ مَوْتِهَا وَالَّتِي لَمْ تَمُتْ فِي مَنَامِهَا﴾! «Wefat» bi wateya **bi temamî wergirtin** e û xewê (6:60), mirinê û bilindkirina Îsa (3:55: ﴿إِنِّي مُتَوَفِّيكَ وَرَافِعُكَ إِلَيَّ﴾) digire nav xwe; lê «Mewt» tenê mirina rastîn e (3:185).",
+      "ur": "سورۃ الزمر (39:42) میں قرآن نے **«وفات»** اور **«موت»** کا فرق ایک ہی آیت میں واضح فرما دیا: ﴿اللَّهُ يَتَوَفَّى الْأَنفُسَ حِينَ مَوْتِهَا وَالَّتِي لَمْ تَمُتْ فِي مَنَامِهَا﴾! «وفات» کا اصل معنی **پورا پورا قبض کر لینا** ہے جو نیند (6:60)، موت اور حضرت عیسیٰؑ کے زندہ اٹھائے جانے (3:55: ﴿إِنِّي مُتَوَفِّيكَ وَرَافِعُكَ إِلَيَّ﴾، 4:157–158) سب کو شامل ہے؛ جبکہ «موت» صرف روح کے جسم سے جدا ہونے کو کہتے ہیں (3:185)!",
+      "fa": "در سوره زمر (۳۹:۴۲) قرآن تفاوت **«وفات»** و **«موت»** را در یک آیه روشن می‌سازد: ﴿اللَّهُ يَتَوَفَّى الْأَنفُسَ حِينَ مَوْتِهَا وَالَّتِي لَمْ تَمُتْ فِي مَنَامِهَا﴾! «وفات» به معنای **تحویل گرفتن کامل** است که هم خواب (۶:۶۰)، هم مرگ و هم برگرفتن کامل حضرت عیسی (۳:۵۵: ﴿إِنِّي مُتَوَفِّيكَ وَرَافِعُكَ إِلَيَّ﴾) را در بر می‌گیرد؛ اما «موت» تنها جدایی روح از بدن است (۳:۱۸۵)!",
+      "ps": "په سورت الزمر (۳۹:۴۲) کې قرآن د **«وفات»** او **«موت»** توپیر په یوه آیت کې روښانه کړی: ﴿اللَّهُ يَتَوَفَّى الْأَنفُسَ حِينَ مَوْتِهَا وَالَّتِي لَمْ تَمُتْ فِي مَنَامِهَا﴾! «وفات» د **بشپړ اخیستلو** په مانا دی چې خوب (۶:۶۰)، مرګ او د عیسیٰؑ پورته کول (۳:۵۵: ﴿إِنِّي مُتَوَفِّيكَ وَرَافِعُكَ إِلَيَّ﴾) ټول پکې راځي؛ خو «موت» یوازې حقیقي مرګ دی (۳:۱۸۵)!"
     },
     "quranRefs": "سورة الزمر (39:42) • سورة آل عمران (3:55)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
@@ -1497,15 +1569,15 @@
       "verse": "﴿أَفَلَا يَنظُرُونَ إِلَى الْإِبِلِ كَيْفَ خُلِقَتْ﴾ (88:17)"
     },
     "body": {
-      "nb": "I 7:198 sier Koranen «du ser dem se på deg (yanzurun), men de ser/oppfatter ikke (la yubsirun)» – beviset på at de to verbene har helt ulike nyanser!",
-      "en": "Look at 7:198: 'You see them looking at you (yanzurun), yet they do not truly perceive (la yubsirun)'—if they were mere synonyms the verse would contradict itself, yet the distinction is razor-sharp!",
-      "ar": "تأمّل دقة سورة الأعراف (7:198): ﴿وَتَرَاهُمْ يَنظُرُونَ إِلَيْكَ وَهُمْ لَا يُبْصِرُونَ﴾! فأثبت لهم «النظر» (تحديق العين الظاهر) ونفى عنهم «الإبصار» (الإدراك والوعي)! ولو كانا مترادفين لتناقضت الجملة، لكن الدقة القرآنية تكشف الفرق بين من يحدّق بعينه ومن يُبصر الحقيقة بقلبه!",
-      "so": "Aayadda 7:198 waxay kala saartay eegidda indhaha iyo aragga garashada.",
-      "tr": "A'râf 7:198'deki «Sana baktıklarını (yenzurûn) görürsün, hâlbuki görmezler (lâ yübsırûn)» ifadesi iki fiil arasındaki kesin farkı gösterir.",
-      "ku": "Ayeta 7:198 ferqa navbera nêrîna rûkî û dîtina rastîn nîşan dide.",
-      "ur": "الاعراف (7:198) میں «وہ تمہاری طرف تکتے ہیں مگر دیکھتے (بصیرت نہیں رکھتے) نہیں» دونوں لفظوں کا باریک فرق واضح کرتا ہے۔",
-      "fa": "در اعراف (۷:۱۹۸) «به تو می‌نگرند اما نمی‌بینند» دقیقاً تفاوت نگاه ظاهری و ادراک عمیق را آشکار می‌کند.",
-      "ps": "اعراف (۷:۱۹۸) د ظاهري کتلو او ریښتیني لیدلو ترمنځ دقیق توپیر ښيي."
+      "nb": "Les Surah Al-A'raf (7:198): ﴿وَتَرَاهُمْ يَنظُرُونَ إِلَيْكَ وَهُمْ لَا يُبْصِرُونَ﴾ – «Du ser dem *se* (*yanzurun*) på deg, men de *ser* ikke (*la yubsirun*)!» Hadde ordene vært synonyme, ville setningen vært selvmotsigende!\n• **1. «Nazar» (النظر):** Å rette øynene mot noe for å betrakte eller lete (88:17; 10:101) – men man kan stirre uten å forstå!\n• **2. «Ibsar / Ru'yah» (الإبصار والرؤية):** Klar, bevisst innsikt og dyp forståelse (*basirah*)! Vers 7:198 slår fast at blikket kan være rettet rett mot sannheten mens hjertet mangler innsikt – slik 22:46 oppsummerer: «Det er ikke øynene som er blinde, men hjertene i brystene!»",
+      "en": "Read Surah Al-A'raf (7:198): ﴿وَتَرَاهُمْ يَنظُرُونَ إِلَيْكَ وَهُمْ لَا يُبْصِرُونَ﴾ — \"And you see them *looking* (*yanzurun*) at you, yet they do not *see* (*la yubsirun*)!\" Were the two verbs synonyms, the verse would contradict itself!\n• **1. \"Nazar\" (النظر):** Directing the physical gaze to examine or search (88:17; 10:101)—one can stare intently without grasping the truth!\n• **2. \"Ibsar / Ru'yah\" (الإبصار والرؤية):** Penetrating, conscious perception and insight (*basirah*)! Thus 7:198 affirms their outward staring while negating true perception, echoing 22:46: \"For indeed, it is not eyes that are blinded, but blinded are the hearts within the breasts!\"",
+      "ar": "اقرأ هذه الآية العجيبة في سورة الأعراف (7:198) التي تُثبت وتنفي في نفس اللحظة: ﴿وَتَرَاهُمْ **يَنظُرُونَ** إِلَيْكَ وَهُمْ لَا **يُبْصِرُونَ**﴾! لو كان «النظر» و«الإبصار» مترادفَين في القرآن لكانت الجملة تناقضاً صارخاً! لكن دقة التعبير القرآني تفصل بينهما بوضوحٍ باهر:\n\n• **1. «النَّظَر» (توجيه العين والتأمّل والبحث — وقد يقع بلا إدراك!):**\nالنظر هو حركة العين نحو الشيء طلباً للمعرفة والتفكّر: ﴿أَفَلَا **يَنظُرُونَ** إِلَى الْإِبِلِ كَيْفَ خُلِقَتْ﴾ [الغاشية: 17]، ﴿قُلِ **انظُرُوا** مَاذَا فِي السَّمَاوَاتِ وَالْأَرْضِ﴾ [يونس: 101]. ولذلك قد «تنظر» بعينيك إلى الشيء وتحدّق فيه، لكنك لا تُدرك حقيقته ولا تستبصر به!\n• **2. «الإِبْصَار وَالرُّؤْيَة» (الإدراك الواعي النافذ بالعين أو بالبصيرة):**\nالإبصار هو تحقق الإدراك ونفاذ الفهم، ولذلك اشتُقّ منه «البصيرة»! وفي سورة الأعراف (7:198) أثبت الله للمكذبين «النظر» الظاهري بالعين، ونفى عنهم «الإبصار» والوعي الحقيقي! وفي سورة الحج (22:46) أعلن الحقيقة الكبرى: ﴿فَإِنَّهَا لَا تَعْمَى الْأَبْصَارُ وَلَٰكِن تَعْمَى الْقُلُوبُ الَّتِي فِي الصُّدُورِ﴾! فالعين قد ترى الأشكال، لكن **البصيرة** هي التي ترى آيات الله خلفها!",
+      "so": "Akhri Suuradda Al-Acraaf (7:198): ﴿وَتَرَاهُمْ يَنظُرُونَ إِلَيْكَ وَهُمْ لَا يُبْصِرُونَ﴾ — «Waxaad arkaysaa iyagoo ku soo eegaya (yanduruun), haddana waxba ma arkaan (laa yubsiruun)!» 1) «Nadar» (النظر) waa u jeedinta indhaha si loo eego (88:17) iyadoo laga yaabo inaan la fahmin; 2) «Ibsaar» (الإبصار) waa aragtida miyirka leh iyo garashada qalbiga (Basiirah), sida (22:46): «Indhuhu ma indho-beelaan ee quluubta laabta ku jirta ayaa indho-beesha!»",
+      "tr": "Araf Suresi (7:198): ﴿وَتَرَاهُمْ يَنظُرُونَ إِلَيْكَ وَهُمْ لَا يُبْصِرُونَ﴾ — «Onları sana bakar (*yenzurûn*) görürsün, oysa görmezler (*lâ yubsirûn*)!» İki fiil eşanlamlı olsaydı cümle çelişirdi! 1) **Nazar**, gözü bir yöne çevirip bakmaktır (88:17) — anlamadan da bakılabilir; 2) **İbsâr** ise bilinçli idrak ve basiretle hakikati görmektir (Hac 22:46: «Gerçekte gözler değil, göğüslerdeki kalpler kör olur!»).",
+      "ku": "Sûreya E'raf (7:198) dibêje: ﴿وَتَرَاهُمْ يَنظُرُونَ إِلَيْكَ وَهُمْ لَا يُبْصِرُونَ﴾ — «Tu wan dibînî li te dinêrin, lê nabînin!» 1) **Nezer** zivirandina çavan e (88:17) bê ku têbigihîjin; 2) **Îbsar** dîtina bi hişmendî û besîretê ye (22:46: «Çav kor nabin, lê dilên di sîngan de kor dibin!»).",
+      "ur": "سورۃ الاعراف (7:198) کا اعجاز دیکھیے: ﴿وَتَرَاهُمْ يَنظُرُونَ إِلَيْكَ وَهُمْ لَا يُبْصِرُونَ﴾ — «آپ انہیں دیکھتے ہیں کہ وہ آپ کی طرف تک رہے ہیں (نظر)، مگر وہ دیکھتے نہیں (ابصار)!» «نظر» صرف آنکھ اٹھا کر دیکھنے کو کہتے ہیں (88:17)، جبکہ «ابصار» شعوری ادراک اور بصیرت سے حقیقت پانے کو کہتے ہیں (22:46: «آنکھیں اندھی نہیں ہوتیں بلکہ سینوں کے دل اندھے ہو جاتے ہیں!»)۔",
+      "fa": "در سوره اعراف (۷:۱۹۸) آمده است: ﴿وَتَرَاهُمْ يَنظُرُونَ إِلَيْكَ وَهُمْ لَا يُبْصِرُونَ﴾ — «آنان را می‌بینی که به تو می‌نگرند (نظر)، اما نمی‌بینند (ابصار)!» «نظر» تنها گرداندن چشم است (۸۸:۱۷)، اما «ابصار» ادراک آگاهانه و بصیرت ژرف است (حج ۲۲:۴۶: «چشم‌ها کور نمی‌شوند، بلکه دل‌های در سینه‌ها کور می‌شوند!»).",
+      "ps": "په سورت الاعراف (۷:۱۹۸) کې راغلي: ﴿وَتَرَاهُمْ يَنظُرُونَ إِلَيْكَ وَهُمْ لَا يُبْصِرُونَ﴾ — «تاسو هغوی وینئ چې درته ګوري (نظر)، خو حقیقت نه ویني (ابصار)!» «نظر» یوازې د سترګو اړول دي (۸۸:۱۷)، خو «ابصار» شعوري پوهه او بصیرت دی (۲۲:۴۶: «سترګې نه ړندېږي بلکې په سینو کې زړونه ړندېږي!»)."
     },
     "quranRefs": "سورة الأعراف (7:198) • سورة الغاشية (88:17)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
@@ -1558,15 +1630,15 @@
       "verse": "﴿فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ﴾ (55:13)"
     },
     "body": {
-      "nb": "I Surah Ar-Rahman brukes «Ala'» selv etter vers om rettferdighet og skaperkraft fordi ordet favner både gaver og kosmiske tegn.",
-      "en": "That is why Surah Ar-Rahman repeats 'Which of your Lord's Ala' will you deny?' even after verses of majesty and justice—because 'Ala'' spans all signs of divine power and favor!",
-      "ar": "ولهذا في سورة الرحمن بعد ذكر «النار والنحاس» و«عظمة الجبار» كرر الله ﴿فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ﴾ ولم يقل «نعم»؛ لأن «الآلاء» تشمل مظاهر القدرة والعدل والرحمة والإنعام جميعاً!",
-      "so": "Suuradda Ar-Raxmaan waxay adeegsatay Aalaa' sababtoo ah way ka ballaaran tahay Nicmah.",
-      "tr": "Rahmân suresinde azamet ayetlerinden sonra dahi «âlâ» kullanılmasının sırrı bu genişliktir.",
-      "ku": "Sûreya Rehman peyva «Ala» bikar tîne ji ber ku ew pir berfirehtir e.",
-      "ur": "سورۃ الرحمن میں قدرت و عدل کے بیان کے بعد بھی 'آلاء' کا آنا اسی وسعتِ معنی کی دلیل ہے۔",
-      "fa": "در سوره الرحمن به کار رفتن «آلاء» پس از آیات عظمت و عدالت نشانه وسعت این واژه است.",
-      "ps": "په سوره الرحمن کې «آلاء» تر «نعمت» ډېره پراخه مانا لري."
+      "nb": "Mange spør når de leser Surah Ar-Rahman: Hvorfor gjentas verset ﴿فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ﴾ («Hvilke av deres Herres *ala'* vil dere fornekte?», 55:13) 31 ganger – selv rett etter vers om ild og dom – og ikke ordet *ni'am* (velsignelser)?\n\n• **1. «Ni'mah» (النعمة):** Konkrete, behagelige gaver man nyter – helse, mat og trygghet (16:18: ﴿وَإِن تَعُدُّوا نِعْمَةَ اللَّهِ لَا تُحْصُوهَا﴾).\n• **2. «Ala'» (الآلاء):** Langt videre – omfatter både velsignelser, kosmiske under, allmakt og **rettferdig advarsel**! Å advare mennesket mot ødeleggelse før det er for sent, er i seg selv et av Guds store tegn på rettferdighet og barmhjertighet!",
+      "en": "Readers of Surah Ar-Rahman often ask: Why does ﴿فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ﴾ (\"Which of the *ala'* of your Lord will you deny?\", 55:13) repeat 31 times—even right after warnings of fire and judgment—rather than using *ni'am* (\"blessings\")?\n\n• **1. \"Ni'mah\" (النعمة):** Tangible, enjoyable favors like health, sustenance, and safety (16:18: ﴿وَإِن تَعُدُّوا نِعْمَةَ اللَّهِ لَا تُحْصُوهَا﴾).\n• **2. \"Ala'\" (الآلاء):** Far broader—encompassing visible and hidden favors, cosmic wonders, divine power, and **merciful warnings of justice**! Warning humanity of danger before it strikes so people may be saved is itself one of God's majestic *ala'*!",
+      "ar": "يتساءل كثيرون عند قراءة **سورة الرحمن**: «لماذا تكرر قول الله تعالى ﴿فَبِأَيِّ **آلَاءِ** رَبِّكُمَا تُكَذِّبَانِ﴾ إحدى وثلاثين مرة — حتى بعد ذكر مشاهد النار والشواظ والنحاس والقيامة — ولم يقل (فبأي نِعَم ربكما)؟!»\n\nيُجيب أ.د. فاضل السامرائي والإمام ابن عاشور بكشف الفارق الشاسع بين **«النِّعْمَة»** و**«الآلَاء»**:\n• **1. «النِّعْمَة» (العطاء المحسوس الذي يتلذّذ به الإنسان ويتنعم به):**\nكالصحة والرزق والولد والأمن: ﴿وَإِن تَعُدُّوا **نِعْمَةَ** اللَّهِ لَا تُحْصُوهَا﴾ [النحل: 18] — فهي خاصةٌ بالإنعام اللذيذ المبهج.\n• **2. «الآلَاء» (أوسع وأعظم: تشمل النعم + مظاهر القدرة الإلهية + العدل والإنذار الحكيم!):**\n«الآلاء» في لسان العرب تعني **العجائب والقدرات الإلهية والنعم الظاهرة والباطنة وتدبير الكون بعدلٍ ورحمة**!\nولذلك حين ذكرت سورة الرحمن الشمس والقمر والميزان والبحرين ثم ذكرت **العذاب والإنذار للظالمين** ﴿يُرْسَلُ عَلَيْكُمَا شُوَاظٌ مِّن نَّارٍ وَنُحَاسٌ﴾ [الرحمن: 35] ثم عقّبت بـ﴿فَبِأَيِّ **آلَاءِ** رَبِّكُمَا تُكَذِّبَانِ﴾، كان ذلك قمة الإعجاز: لأن **إنذار الظالمين وبيان العدل الإلهي قبل وقوعه** هو نفسه من أعظم «آلاء» الله (مظاهر قدرته وعدله ورحمته التي تردع الناس عن الشرّ لينجوا)!",
+      "so": "Maxaa Suuradda Ar-Raxmaan loogu soo celceliyay 31 jeer ﴿فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ﴾ (55:13) xitaa aayadaha Naarta ka dib, ee aan loo oran «Nicam»? 1) «Nicmah» (النعمة) waa deeqda la dareemo sida caafimaadka iyo risiqa (16:18); 2) «Aalaa'» (الآلاء) way ka ballaaran tahay — waxay kulmisaa nimcooyinka, awoodda koonka, iyo **digniinta caddaaladda leh** ee dadka ka celisa xumaanta si ay u badbaadaan!",
+      "tr": "Rahman Suresi'nde 31 kez tekrarlanan ﴿فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ﴾ (55:13) ayetinde neden «ni'am» (nimetler) değil **«âlâ»** seçildi? «Nimet» insanın haz duyduğu somut ihsanlardır (16:18); «âlâ» ise çok daha geniştir: hem nimetleri hem kozmik kudret göstergelerini hem de zalimleri uyaran **ilahi adaleti** kapsar — ateşten önceden uyarmak bile insanı kurtaran büyük bir «âlâ»dır!",
+      "ku": "Di Sûreya Rehman de çima 31 caran ﴿فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ﴾ (55:13) hatiye dubarekirin ne «Nî'em»? «Nî'met» dayînên xweş ên berbiçav in (16:18); lê «Ala'» pir firehtir e û nîmetan, hêza gerdûnî û **hişyariya dadperwer** a ku mirovan ji xirabiyê diparêze hemûyan dihewîne!",
+      "ur": "سورۃ الرحمن میں 31 بار — حتیٰ کہ دوزخ کے تذکرے کے بعد بھی — «نعم» کے بجائے **«آلاء»** کیوں فرمایا: ﴿فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ﴾ (55:13)؟ «نعمت» صرف راحت بخش عطا کو کہتے ہیں (16:18)؛ جبکہ «آلاء» کہیں زیادہ وسیع ہے جس میں نعمتیں، کائناتی قدرت کے عجائبات اور ظالموں کو بچانے والی **عادلانہ تنبیہ** سب شامل ہیں!",
+      "fa": "چرا در سوره رحمن ۳۱ بار — حتی پس از یادکرد عذاب — واژه **«آلاء»** به جای «نِعَم» تکرار شده است: ﴿فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ﴾ (۵۵:۱۳)؟ «نعمت» تنها بخشش‌های خوشایند محسوس است (۱۶:۱۸)؛ اما «آلاء» بسیار فراگیرتر است و نعمت‌ها، جلوه‌های قدرت کیهانی و **هشدار عادلانه و رحیمانه** برای نجات انسان را نیز در بر می‌گیرد!",
+      "ps": "په سورت الرحمن کې ولې ۳۱ ځله — حتی د عذاب له یادولو وروسته — د «نعم» پر ځای **«آلاء»** راغلی: ﴿فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ﴾ (۵۵:۱۳)؟ «نعمت» یوازې محسوسې خوښوونکې ورکړې دي (۱۶:۱۸)؛ خو «آلاء» ډېر پراخ دی چې نعمتونه، د قدرت نښې او د انسان د ژغورنې لپاره **عادلانه خبرداری** ټول پکې شامل دي!"
     },
     "quranRefs": "سورة النحل (16:18) • سورة الرحمن (55:13)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
@@ -1619,15 +1691,15 @@
       "verse": "﴿وَلَوْ كُنتَ فَظًّا غَلِيظَ الْقَلْبِ لَانفَضُّوا مِنْ حَوْلِكَ﴾ (3:159)"
     },
     "body": {
-      "nb": "Koranen oppfordrer aldri til «Qaswah» (hardhjertethet), mens «Ghilzah» avhenger av situasjonen: mildhet mot mennesker, fasthet mot urett.",
-      "en": "The Quran never praises 'Qaswah' (hard-heartedness) anywhere, noting even rocks can soften more than hardened hearts (2:74), while distinguishing stern resolve ('Ghilzah') by context.",
-      "ar": "تأمّل الفارق الدقيق: لم يأمر الله بالـ«قسوة» أبداً في موضع واحد لأنها موتُ رحمة، بل أثبت في سورة البقرة أن الحجارة قد تكون ألين من القلوب القاسية! أما «الغلظة» فحذّر منها في معاملة الناس، لكنه طلب الحزم والصلابة الدفاعية في وجه المعتدين.",
-      "so": "Quraanku weligiis ma ammaanin Qaswah, wuxuuse faray dabacsanaan dadka loola dhaqmo.",
-      "tr": "Kur'an hiçbir yerde «kasveti» övmez; oysa «gılzet» bağlamına göre anlam kazanır.",
-      "ku": "Quran qet pesna «qeswetê» nade.",
-      "ur": "قرآن نے کہیں بھی 'قسوت' کی تعریف نہیں کی کیونکہ یہ رحمت کے خاتمے کی علامت ہے۔",
-      "fa": "قرآن هرگز «قسوت» را نپسندیده اما «غلظت» را بسته به جایگاه تفکیک کرده است.",
-      "ps": "قرآن هېڅکله «قسوت» نه دی ستایلی."
+      "nb": "Koranen skiller presist mellom **«qaswah» (hardhjertethet)** og **«ghilzah» (fasthet/strenghet)**:\n• **1. «Qaswah» (القسوة)** betyr et dødt, steinhardt hjerte uten barmhjertighet – alltid fordømt uten unntak i Koranen (2:74: ﴿ثُمَّ قَسَتْ قُلُوبُكُم ... فَهِيَ كَالْحِجَارَةِ﴾; 39:22)!\n• **2. «Ghilzah» (الغلظة)** betyr styrke og urokklighet: i veiledning og menneskelige relasjoner avvises den klart (3:159: ﴿وَلَوْ كُنتَ فَظًّا غَلِيظَ الْقَلْبِ لَانفَضُّوا مِنْ حَوْلِكَ﴾), mens den i selvforsvar mot angripere (9:123) betyr urokkelig fasthet – uten å miste hjertets barmhjertighet!",
+      "en": "The Quran draws a crisp ethical line between **\"qaswah\" (hard-heartedness)** and **\"ghilzah\" (firmness/sternness)**:\n• **1. \"Qaswah\" (القسوة)** is the death of mercy—a petrified, dry heart immune to compassion—and is **always** condemned without a single exception (2:74: ﴿ثُمَّ قَسَتْ قُلُوبُكُم ... فَهِيَ كَالْحِجَارَةِ﴾; 39:22)!\n• **2. \"Ghilzah\" (الغلظة)** is structural firmness: strictly condemned in preaching, family, and social gentleness (3:159: ﴿وَلَوْ كُنتَ فَظًّا غَلِيظَ الْقَلْبِ لَانفَضُّوا مِنْ حَوْلِكَ﴾), yet commended strictly as unyielding defensive resolve against active aggressors (9:123)—firmness without cruelty!",
+      "ar": "يُفرّق القرآن الكريم بدقةٍ أخلاقيةٍ رفيعةٍ بين **«القَسْوَة»** و**«الغِلْظَة»**؛ وهذه التفرقة تمنحك فهماً عميقاً لجمال الأخلاق الإسلامية:\n\n• **1. «القَسْوَة» (موتُ الرحمة وجفافُ القلب — مذمومةٌ دائماً في القرآن بلا استثناء!):**\nلم يأمر الله بالـ«قسوة» في موضعٍ واحدٍ من القرآن أبداً؛ لأن القسوة تعني تحجّر القلب وجفافه حتى لا تلين فيه رحمة ولا تؤثر فيه موعظة: ﴿ثُمَّ **قَسَتْ** قُلُوبُكُم مِّن بَعْدِ ذَٰلِكَ فَهِيَ كَالْحِجَارَةِ أَوْ أَشَدُّ **قَسْوَةً**﴾ [البقرة: 74]، و﴿فَوَيْلٌ لِّلْقَاسِيَةِ قُلُوبُهُم مِّن ذِكْرِ اللَّهِ﴾ [الزمر: 22]!\n• **2. «الغِلْظَة» (الخشونة والصلابة — مذمومةٌ في الدعوة والعلاقات، ومحمودةٌ في الثبات أمام المعتدين!):**\n  - في الدعوة والرحمة بالناس، حرّم الله الغلظة والفظاظة على نبيه ﷺ: ﴿فَبِمَا رَحْمَةٍ مِّنَ اللَّهِ لِنتَ لَهُمْ وَلَوْ كُنتَ فَظًّا **غَلِيظَ** الْقَلْبِ لَانفَضُّوا مِنْ حَوْلِكَ﴾ [آل عمران: 159].\n  - أما في ساحة الدفاع أمام المحاربين المعتدين، فأمر الله بالثبات والقوة والصلابة («الغلظة» لا «القسوة»!): ﴿وَلْيَجِدُوا فِيكُمْ **غِلْظَةً**﴾ [التوبة: 123]! لأن «الغلظة» هنا هي **الصلابة والمنعة وعدم الضعف** مع بقاء قلب المؤمن رحيماً لا قاسياً! ما أروع هذا الميزان الأخلاقي الدقيق!",
+      "so": "Quraanku wuxuu kala saaraa **«Qaswah» (القسوة)** iyo **«Qildah» (الغلظة)**: 1) «Qaswah» waa qallafsanaanta qalbiga ee naxariistu ka dhimato — mar walba waa la cambaareeyay (2:74: ﴿ثُمَّ قَسَتْ قُلُوبُكُم ... فَهِيَ كَالْحِجَارَةِ﴾, 39:22); 2) «Qildah» waa adkaysi iyo qallafsanaan — dacwada iyo la dhaqanka dadka waa laga reebay (3:159: ﴿وَلَوْ كُنتَ فَظًّا غَلِيظَ الْقَلْبِ لَانفَضُّوا مِنْ حَوْلِكَ﴾), waxaana loo oggolaaday oo keliya adkaysiga difaaca cadawga (9:123) iyadoon naxariista la lumin!",
+      "tr": "Kur'an **«kasvet»** ile **«gılzet»** arasında ince bir ahlak ayrımı yapar: 1) «Kasvet» merhametin ölmesi ve kalbin taşlaşmasıdır; Kur'an'da istisnasız daima yerilir (Bakara 2:74: ﴿ثُمَّ قَسَتْ قُلُوبُكُم﴾; 39:22). 2) «Gılzet» ise sertlik ve metanettir; tebliğ ve insan ilişkilerinde kesinlikle reddedilir (Al-i İmran 3:159: ﴿وَلَوْ كُنتَ فَظًّا غَلِيظَ الْقَلْبِ﴾), yalnızca saldırganlara karşı savunmada sarsılmaz kararlılık anlamında kullanılır (9:123)!",
+      "ku": "Quran **«Qeswet»** û **«Xilzet»** ji hev vediqetîne: 1) «Qeswet» hişkbûna dil û mirina dilovaniyê ye û her tim hatiye şermezarkirin (2:74: ﴿ثُمَّ قَسَتْ قُلُوبُكُم﴾; 39:22). 2) «Xilzet» hişkî û xurtî ye — di dawetê de qedexe ye (3:159: ﴿وَلَوْ كُنتَ فَظًّا غَلِيظَ الْقَلْبِ﴾), tenê di parastina li hember êrîşkaran de wek xurtî tê bikaranîn (9:123)!",
+      "ur": "قرآنِ کریم میں **«قسوۃ»** اور **«غلظت»** کا لطیف اخلاقی فرق ہے: (1) «قسوۃ» دل کے پتھر ہو جانے اور رحمت مر جانے کو کہتے ہیں، جو پورے قرآن میں بلا استثنا مذموم ہے (2:74: ﴿ثُمَّ قَسَتْ قُلُوبُكُم﴾، 39:22)۔ (2) «غلظت» سختی اور مضبوطی کو کہتے ہیں: دعوت اور سماجی معاملات میں سخت ناپسندیدہ ہے (3:159: ﴿وَلَوْ كُنتَ فَظًّا غَلِيظَ الْقَلْبِ﴾)، جبکہ محارب حملہ آوروں کے مقابلے میں دفاعی استقامت کے طور پر آئی ہے (9:123)!",
+      "fa": "قرآن میان **«قسوت»** و **«غلظت»** مرز اخلاقی دقیقی می‌کشد: ۱) «قسوت» سنگ‌دلی و مرگ رحمت است و در سراسر قرآن بی‌استثنا نکوهیده است (۲:۷۴: ﴿ثُمَّ قَسَتْ قُلُوبُكُم﴾، ۳۹:۲۲). ۲) «غلظت» صلابت و سرسختی است که در دعوت و معاشرت به شدت نهی شده (۳:۱۵۹: ﴿وَلَوْ كُنتَ فَظًّا غَلِيظَ الْقَلْبِ﴾) و تنها در ایستادگی دفاعی برابر متجاوزان به معنای استواری آمده است (۹:۱۲۳)!",
+      "ps": "قرآن د **«قسوت»** او **«غلظت»** ترمنځ دقیق اخلاقي توپیر کوي: ۱) «قسوت» د زړه سختوالی او د رحمت مړینه ده چې په ټول قرآن کې تل غندل شوې (۲:۷۴: ﴿ثُمَّ قَسَتْ قُلُوبُكُم﴾، ۳۹:۲۲). ۲) «غلظت» کلکوالی دی چې په دعوت او معاشرت کې منع دی (۳:۱۵۹: ﴿وَلَوْ كُنتَ فَظًّا غَلِيظَ الْقَلْبِ﴾) او یوازې د تېري کوونکو پر وړاندې د دفاعي ټینګښت په مانا راغلی (۹:۱۲۳)!"
     },
     "quranRefs": "سورة البقرة (2:74) • سورة آل عمران (3:159)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
@@ -1680,15 +1752,15 @@
       "verse": "﴿وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو الْجَلَالِ وَالْإِكْرَامِ﴾ (55:27) • ﴿فَيَمْكُثُ فِي الْأَرْضِ﴾ (13:17)"
     },
     "body": {
-      "nb": "Tre presise ord for varighet: midlertidig nytte på jorden (Makth), evig liv i det hinsidige (Khulud), og Guds absolutte evighet (Baqa').",
-      "en": "Three distinct words for endurance: temporary earthly benefit ('Makth'), eternal afterlife ('Khulud'), and God's absolute timeless permanence ('Baqa').",
-      "ar": "تأمّل هذا التدرّج البلاغي المهيب: الخلود المستمر لأهل الآخرة، والمكث النافع المؤقت على الأرض في الدنيا، والبقاء الأزلي الأبدي المطلق لوجه الله ذي الجلال والإكرام وحده!",
-      "so": "Saddex erey oo mid walba booskiisa saxda ah ku jiro.",
-      "tr": "Üç farklı kalıcılık kavramı kusursuz bir dengeyle ayrılmıştır.",
-      "ku": "Sê peyvên cuda ji bo sê astên manê.",
-      "ur": "قرآن نے ٹھہرنے کے تین درجات کے لیے تین الگ اور دقیق الفاظ منتخب فرمائے۔",
-      "fa": "سه واژه دقیق برای سه مرتبه متفاوت از ماندگاری.",
-      "ps": "درې دقیقې کلمې د پاتې کېدو د درېیو درجو لپاره."
+      "nb": "Vi avslutter de språklige nyansene med tre ord for varighet som stiger fra det timelige til Guds absolutte evighet:\n• **1. «Al-Makth» (المكث):** Midlertidig, nyttig forbliven på jorden: ﴿وَأَمَّا مَا يَنفَعُ النَّاسَ فَيَمْكُثُ فِي الْأَرْضِ﴾ (13:17).\n• **2. «Al-Khulud» (الخلود):** Den evige tilværelsen som skjenkes menneskene i det hinsidige ved Allahs vilje: ﴿وَهُمْ فِيهَا خَالِدُونَ﴾ (2:25).\n• **3. «Al-Baqa'» (البقاء):** Absolutt, selvstendig evighet uten begynnelse eller slutt – tilhørende Allah alene: ﴿كُلُّ مَنْ عَلَيْهَا فَانٍ ۝ وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو الْجَلَالِ وَالْإِكْرَامِ﴾ (55:26–27; 20:73)!",
+      "en": "We conclude the lexical pairs with three words of duration ascending from earthly usefulness to God's absolute eternity:\n• **1. \"Al-Makth\" (المكث):** Temporary, beneficial endurance on earth: ﴿وَأَمَّا مَا يَنفَعُ النَّاسَ فَيَمْكُثُ فِي الْأَرْضِ﴾ (13:17).\n• **2. \"Al-Khulud\" (الخلود):** Unending existence granted to the inhabitants of the Hereafter by Allah's will: ﴿وَهُمْ فِيهَا خَالِدُونَ﴾ (2:25).\n• **3. \"Al-Baqa'\" (البقاء):** Absolute, self-subsistent permanence with neither beginning nor end—belonging exclusively to Allah alone: ﴿كُلُّ مَنْ عَلَيْهَا فَانٍ ۝ وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو الْجَلَالِ وَالْإِكْرَامِ﴾ (55:26–27; 20:73)!",
+      "ar": "نختم باب الفروق اللغوية بلوحةٍ جليلةٍ عن الزمن والأبدية في القرآن الكريم، يجمع فيها أ.د. فاضل السامرائي بين ثلاث كلماتٍ تتدرّج من الفناء الدنيوي إلى الأبدية المطلقة:\n\n• **1. «المُكْث» (البقاء المؤقت النافع في الدنيا):**\nيُستعمل للشيء الذي يثبت وينتفع به الناس مدةً في هذه الأرض ثم ينقضي، كالمثل القرآني البديع في سورة الرعد: ﴿فَأَمَّا الزَّبَدُ فَيَذْهَبُ جُفَاءً وَأَمَّا مَا يَنفَعُ النَّاسَ فَيَمْكُثُ فِي الْأَرْضِ﴾ [الرعد: 17].\n• **2. «الخُلُود» (الدوام المستقرّ الممنوح لأهل الدار الآخرة بإبقاء الله لهم):**\n«الخلود» في الجنة أو النار دوامٌ لا ينقطع ولا يتغير، لكنه خلودٌ **ممنوحٌ مخلوقٌ** بإرادة الله وإبقائه: ﴿وَبَشِّرِ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ ... وَهُمْ فِيهَا **خَالِدُونَ**﴾ [البقرة: 25].\n• **3. «البَقَاء» المطلق الذاتي (لا يُنسب بتمامه الأزلي الأبدي إلا لله وحده!):**\nانظر إلى الجلال المهيب في سورة الرحمن: ﴿كُلُّ مَنْ عَلَيْهَا فَانٍ ۝ وَ**يَبْقَىٰ** وَجْهُ رَبِّكَ ذُو الْجَلَالِ وَالْإِكْرَامِ﴾ [الرحمن: 26–27]، وفي سورة طه: ﴿وَاللَّهُ خَيْرٌ وَ**أَبْقَىٰ**﴾ [طه: 73]! فالمخلوق «يمكث» في الدنيا، و«يُخلّد» في الآخرة بإذن الله، أما **البقاء الذاتي الذي لم يسبقه عدم ولا يلحقه فناء** فهو لله الواحد الأحد ذي الجلال والإكرام وحده!",
+      "so": "Saddex eray oo waqtiga iyo waaritaanka muujinaya: 1) **«Mukth»** (المكث) waa joogitaan ku meel gaar ah oo waxtar leh adduunka (13:17: ﴿فَيَمْكُثُ فِي الْأَرْضِ﴾); 2) **«Khuluud»** (الخلود) waa waaritaanka aakhiro ee Alle siiyo ehelka Jannada ama Naarta (2:25: ﴿وَهُمْ فِيهَا خَالِدُونَ﴾); 3) **«Baqaa'»** (البقاء) waa waaritaanka buuxa ee aan bilow iyo dhammaad lahayn oo gaar u ah Alle keliya: ﴿وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو الْجَلَالِ وَالْإِكْرَامِ﴾ (55:26–27; 20:73)!",
+      "tr": "Sürekliliği anlatan üç kelimedeki muhteşem derecelenme: 1) **Müks**, dünyada faydalı olanın geçici kalıcılığıdır (13:17: ﴿فَيَمْكُثُ فِي الْأَرْضِ﴾); 2) **Hulûd**, ahiret ehline Allah'ın izniyle verilen ebedi kalıştır (2:25: ﴿وَهُمْ فِيهَا خَالِدُونَ﴾); 3) **Bekâ** ise başlangıcı ve sonu olmayan mutlak zati kalıcılıktır ve yalnızca Allah'a aittir: ﴿وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو الْجَلَالِ وَالْإِكْرَامِ﴾ (55:26–27; 20:73)!",
+      "ku": "Sê peyvên mayîndebûnê di Quranê de: 1) **Muks** mayîna demkî ya bikêr li dinyayê ye (13:17); 2) **Xulûd** mayîna herdemî ya li axretê bi îzna Xwedê ye (2:25: ﴿وَهُمْ فِيهَا خَالِدُونَ﴾); 3) **Beqa'** mayîna mutleq a bêdestpêk û bêdawî ye ku tenê ya Xwedê ye: ﴿وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو الْجَلَالِ وَالْإِكْرَامِ﴾ (55:26–27; 20:73)!",
+      "ur": "دوام و بقا کے تین الفاظ کا شاندار تدریجی اعجاز: (1) **مکث** دنیا میں نفع بخش چیزوں کا عارضی ٹھہراؤ (13:17: ﴿فَيَمْكُثُ فِي الْأَرْضِ﴾)؛ (2) **خلود** اہلِ آخرت کو اللہ کی عطا کردہ ابدی زندگی (2:25: ﴿وَهُمْ فِيهَا خَالِدُونَ﴾)؛ (3) **بقا** وہ مطلق ذاتی دوام ہے جو صرف اللہ وحدہ لا شریک کی شان ہے: ﴿وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو الْجَلَالِ وَالْإِكْرَامِ﴾ (55:26–27، 20:73)!",
+      "fa": "سه واژه ماندگاری در قرآن درجه‌بندی شکوهمندی دارند: ۱) **مکث** ماندگاری موقت و سودمند در زمین (۱۳:۱۷: ﴿فَيَمْكُثُ فِي الْأَرْضِ﴾)؛ ۲) **خلود** جاودانگی عطاشده به اهل آخرت به اذن خدا (۲:۲۵: ﴿وَهُمْ فِيهَا خَالِدُونَ﴾)؛ ۳) **بقاء** ماندگاری مطلق و ذاتی است که تنها از آنِ خداوند است: ﴿وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو الْجَلَالِ وَالْإِكْرَامِ﴾ (۵۵:۲۶–۲۷، ۲۰:۷۳)!",
+      "ps": "په قرآن کې د پاتې کېدو درې لفظونه: ۱) **مکث** په دنیا کې ګټوره لنډمهاله پاتې کېدنه (۱۳:۱۷)؛ ۲) **خلود** په آخرت کې د الله له لوري ورکړل شوی تلپاتې ژوند (۲:۲۵: ﴿وَهُمْ فِيهَا خَالِدُونَ﴾)؛ ۳) **بقاء** هغه مطلق ذاتي دوام دی چې یوازې د الله ځانګړنه ده: ﴿وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو الْجَلَالِ وَالْإِكْرَامِ﴾ (۵۵:۲۶–۲۷، ۲۰:۷۳)!"
     },
     "quranRefs": "سورة البقرة (2:25) • سورة الرحمن (55:27) • سورة الرعد (13:17)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",

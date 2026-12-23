@@ -42,9 +42,13 @@
     "2026-12-31": { date: "2026-12-31", fajr: "05:12", sunrise: "06:29", dhuhr: "12:01", asr: "14:39", maghrib: "17:27", isha: "18:41" }
   };
 
-  const DEFAULT_IQAMAH = { fajr: 20, dhuhr: 15, asr: 15, maghrib: 10, isha: 15 };
+  const DEFAULT_IQAMAH = { fajr: 20, dhuhr: 10, asr: 10, maghrib: 10, isha: 10 };
   let customTable = JSON.parse(localStorage.getItem("nks_tawkit_custom") || "null");
   let iqamahOffsets = JSON.parse(localStorage.getItem("nks_iqamah_offsets") || "null") || { ...DEFAULT_IQAMAH };
+  if (iqamahOffsets && iqamahOffsets.fajr === 20 && iqamahOffsets.dhuhr === 15 && iqamahOffsets.asr === 15 && iqamahOffsets.maghrib === 10 && iqamahOffsets.isha === 15) {
+    iqamahOffsets = { ...DEFAULT_IQAMAH };
+    try { localStorage.setItem("nks_iqamah_offsets", JSON.stringify(iqamahOffsets)); } catch (_) {}
+  }
 
   function isOsloDST(year, month, day) {
     function lastSunday(y, m) {

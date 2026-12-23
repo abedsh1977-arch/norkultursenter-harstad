@@ -1,0 +1,30 @@
+NOR KULTURSENTER HARSTAD — STAGE 6A: IQAMAH 20/10 MIN + LEXICAL PAIRS PART 1 (12/24 x 9 LANGS) (v11.42)
+=======================================================================================================
+Total files: 21 (0 repeated images; preserves js/firebase-sync.js!)
+
+1. IQAMAH WAIT TIMES UPDATED (js/tawkit-engine.js + js/admin-mod-community.js):
+   - Fajr = 20 minutes; Dhuhr, Asr, Maghrib, Isha = 10 minutes (with automatic migration of previous default).
+2. LEXICAL PAIRS PART 1 (js/encyclopedia-miracles-lang.js — 12/24 cards x 9 languages):
+   - Doubled & enriched lex_01..lex_06 and lex_19..lex_24 with Scholar Quotes & verbatim Qur'anic verses.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/encyclopedia-miracles-lang.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] js/tawkit-engine.js
