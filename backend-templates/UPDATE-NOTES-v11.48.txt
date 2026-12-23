@@ -1,0 +1,37 @@
+NOR KULTURSENTER HARSTAD — STAGE 11: ARABIC HERITAGE TYPOGRAPHY & WCAG 2.2 HEADING PALETTE (v11.48)
+====================================================================================================
+Total files: 21 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new in v11.48 (Stage 11):
+ 1. ARABIC HERITAGE TYPOGRAPHY SYSTEM (index.html, greetings.html, css/nks-overrides.css, css/print.css, js/app.js):
+    - Reem Kufi (wght@700): Architectural display titles, brand, section headers & A4 booklet covers in Arabic.
+    - Aref Ruqaa (wght@700): Daily wisdom/dhikr, Bismillah & greeting card headlines in Arabic.
+    - Amiri / Amiri Quran: Inline Qur'anic verses, scholar quotes & Mushaf.
+    - IBM Plex Sans Arabic + Plus Jakarta Sans: Crisp long-form reading & UI.
+    - Lazy Gulzar loader: Loaded on-demand ONLY when user selects Urdu (ur) or Farsi (fa) (0 KB impact otherwise).
+ 2. APPROVED WCAG 2.2 AA+ HEADING COLOR PALETTE:
+    - Andalusian Navy (#0b2239, 15.6:1): Main headers & official letterheads.
+    - Andalusian Emerald (#0F513D, 9.1:1): Encyclopedia, Scientific & Linguistic headings on screen & A4 print.
+    - Deep Bronze Gold (#7A520B, 6.8:1): Social Occasions titles, sub-labels & quote headers.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

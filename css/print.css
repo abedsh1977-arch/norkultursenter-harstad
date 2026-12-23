@@ -753,3 +753,18 @@ table:not(.nks-print-layout) th {
   color: #0b2239 !important;
   margin: 4px 0 2px !important;
 }
+
+/* --- nks-v11.48-heritage-print-typography-and-emerald-bronze-accents --- */
+html[lang="ar"] .nks-booklet-cover-title,
+html[lang="ar"] .nks-booklet-cover-org,
+html[lang="ar"] .nks-print-head-title {
+  font-family: "Reem Kufi", "Cairo", "IBM Plex Sans Arabic", sans-serif !important;
+}
+.nks-a4-page-body h3,
+.nks-a4-page-body h4 {
+  color: #0F513D !important;
+}
+.doc-a4-sec-pill,
+.enc-quote-lbl {
+  color: #7A520B !important;
+}

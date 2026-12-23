@@ -7366,3 +7366,67 @@ summary:focus-visible,
     font-size: 0.76rem !important;
   }
 }
+
+/* ==========================================================================
+   NKS v11.48 — STAGE 11: ARABIC HERITAGE TYPOGRAPHY & WCAG 2.2 HEADING PALETTE
+   - Reem Kufi (700): Architectural display titles, brand & hero banners (AR)
+   - Aref Ruqaa (700): Daily wisdom/dhikr, Bismillah & greeting callouts (AR)
+   - Amiri: Inline Qur'anic verses, scholar quotes & heritage prose
+   - Gulzar (lazy): Urdu & Farsi poetic headings
+   - Palette: Navy #0b2239 (15.6:1) | Emerald #0F513D (9.1:1) | Bronze #7A520B (6.8:1)
+   ========================================================================== */
+:root {
+  --font-kufi: "Reem Kufi", "Cairo", "IBM Plex Sans Arabic", sans-serif;
+  --font-ruqaa: "Aref Ruqaa", "Amiri", "IBM Plex Sans Arabic", serif;
+  --font-heritage: "Amiri", "IBM Plex Sans Arabic", Georgia, serif;
+  --nks-navy-head: #0b2239;
+  --nks-emerald-head: #0F513D;
+  --nks-bronze-head: #7A520B;
+}
+
+/* Arabic Heritage Display Typography */
+html[lang="ar"] .brand-title,
+html[lang="ar"] .hero-title,
+html[lang="ar"] .section-title,
+html[lang="ar"] .carousel-caption h2 {
+  font-family: var(--font-kufi) !important;
+  letter-spacing: 0 !important;
+}
+html[lang="ar"] .wisdom-arabic,
+html[lang="ar"] .bismillah-banner,
+html[lang="ar"] .qr-bismillah,
+html[lang="ar"] .occasion-card.is-greeting .occasion-title {
+  font-family: var(--font-ruqaa) !important;
+  line-height: 1.75 !important;
+}
+
+/* Urdu & Farsi lazy Gulzar poetic accents */
+html[lang="ur"] .wisdom-arabic,
+html[lang="fa"] .wisdom-arabic,
+html[lang="ur"] .enc-quote-text,
+html[lang="fa"] .enc-quote-text {
+  font-family: "Gulzar", "Amiri", serif !important;
+  line-height: 1.95 !important;
+}
+
+/* Approved WCAG 2.2 AA+ Heading Color Hierarchy */
+/* 1. Andalusian Emerald (#0F513D — 9.1:1 contrast): Encyclopedia, Scientific & Linguistic headings */
+#modal-encyclopedia .enc-sum-title > span,
+#modal-encyclopedia .enc-item-body h3,
+#modal-encyclopedia .enc-item-body h4,
+#modal-encyclopedia .dlg-answer-head,
+#modal-encyclopedia .lex-compare-head {
+  color: var(--nks-emerald-head) !important;
+}
+#modal-encyclopedia .enc-item[open] > summary {
+  border-inline-start: 3.5px solid var(--nks-emerald-head) !important;
+}
+
+/* 2. Deep Bronze Gold (#7A520B — 6.8:1 contrast): Occasions, sub-section labels & quote headers */
+.occasion-card.is-greeting .occasion-title,
+.enc-quote-lbl,
+.dlg-filter-lbl,
+.section-kicker,
+.doc-a4-sec-pill {
+  color: var(--nks-bronze-head) !important;
+}
