@@ -1,0 +1,42 @@
+NOR KULTURSENTER HARSTAD — STAGE 4 FINAL: QURAN FIXED VIEWPORT, ENCYCLOPEDIA MOBILE COMPACT & ADMIN ISOLATION (v11.25)
+======================================================================================================================
+Total files in package: 22 (ZERO repeated images; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is new in v11.25 (Execution Stage 4 — Final):
+ 1. QURAN READER FIXED-POSITION SMOOTH PAGE TRANSITIONS (NO SCROLL JUMP):
+    - Turning pages (Next/Prev/Arrows/Swipe/Surah/Juz/Quick Jump) now updates #qr-book-stage in-place while preserving min-height and scroll position — the Mushaf page stays locked in place without jumping!
+    - Added sticky bottom page-navigation bar (.qr-nav-bar) on mobile for effortless thumb page turning.
+ 2. ENCYCLOPEDIA MOBILE COMPACT HEADER (70%+ MORE READING SPACE ON PHONES):
+    - On mobile (<=680px), Interactive Guides Hub and Qaf AI box fold cleanly into 1-line expandable <details> bars, mode & category filters scroll smoothly in single horizontal rows, and verbose subtitle hides so topics start immediately.
+ 3. STAGE 4 ADMIN ISOLATION, DEBOUNCE & GOVERNANCE:
+    - Extracted 9.2 KB of admin-only CSS into css/admin-panel.css (lazy-loaded ONLY when an admin opens the Admin Panel).
+    - Added 180ms search debouncing to Members, Publication Archive, and Universal CMS (2 search fields).
+    - Added Super-Admin calm 30-day Monthly JSON Backup Reminder (9 langs) with 1-click jump to Backup Center.
+    - Persisted Link Health Check results in Admin Perf Bar (🔗 ok/total pill in 9 langs).
+    - Upgraded sha256Hex in js/auth-admin.js to standard TextEncoder & added referrerPolicy:'no-referrer' to translate fetches.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [NEW] css/admin-panel.css
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

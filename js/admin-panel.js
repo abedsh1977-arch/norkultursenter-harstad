@@ -7,7 +7,7 @@
      - js/admin-cms.js            (Universal Site Text Editor)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_ADMIN = "11.24";
+  window.__NKS_VER_ADMIN = "11.25";
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
@@ -29,7 +29,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=11.24" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=11.25" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -254,6 +254,40 @@
     updateAdminPerfChip(lang);
     renderAdminQuickJumpBar(lang);
     checkAdminVersionMismatch(lang);
+    checkMonthlyBackupReminder(lang);
+  }
+
+  const BACKUP_REM_9 = {
+    nb: { msg: (d) => `💾 Påminnelse: Det er ${d} dager siden siste JSON-sikkerhetskopi. Anbefalt én gang i måneden.`, never: "💾 Tips: Last ned en månedlig JSON-sikkerhetskopi for ekstra trygghet.", btn: "📥 Gå til sikkerhetskopi" },
+    en: { msg: (d) => `💾 Reminder: It has been ${d} days since your last JSON backup. Monthly backup is recommended.`, never: "💾 Tip: Download a monthly JSON backup for extra peace of mind.", btn: "📥 Go to Backup" },
+    ar: { msg: (d) => `💾 تذكير هادئ: مضى ${d} يوماً منذ آخر نسخة احتياطية JSON — يُنصح بالتنزيل مرة شهرياً.`, never: "💾 نصيحة: نزّل نسخة احتياطية شهرية بصيغة JSON لبيانات المركز لمزيد من الأمان.", btn: "📥 فتح النسخ الاحتياطي" },
+    ur: { msg: (d) => `💾 یاد دہانی: آخری JSON بیک اپ کو ${d} دن گزر چکے ہیں۔`, never: "💾 مشورہ: ماہانہ JSON بیک اپ ڈاؤن لوڈ کریں۔", btn: "📥 بیک اپ کھولیں" },
+    fa: { msg: (d) => `💾 یادآوری: ${d} روز از آخرین نسخه پشتیبان JSON گذشته است.`, never: "💾 پیشنهاد: ماهانه یک نسخه پشتیبان JSON دانلود کنید.", btn: "📥 بخش پشتیبان" },
+    ps: { msg: (d) => `💾 یادونه: له وروستي JSON بیک اپ څخه ${d} ورځې تېرې شوې.`, never: "💾 مشوره: میاشتنی JSON بیک اپ ډاونلوډ کړئ.", btn: "📥 بیک اپ ته لاړ شئ" },
+    so: { msg: (d) => `💾 Xasuusin: ${d} maalmood ayaa ka soo wareegtay keydkii JSON.`, never: "💾 Talo: Soo dejiso keydka JSON bishiiba mar.", btn: "📥 Fur Keydka" },
+    tr: { msg: (d) => `💾 Hatırlatma: Son JSON yedeğinden bu yana ${d} gün geçti.`, never: "💾 İpucu: Aylık JSON yedeği indirmeniz önerilir.", btn: "📥 Yedeklemeye Git" },
+    ku: { msg: (d) => `💾 Bîranîn: Ji yedeka dawî ya JSON ve ${d} roj derbas bûn.`, never: "💾 Pêşniyar: Mehê carekê yedeka JSON dakêşe.", btn: "📥 Biçe Yedekê" }
+  };
+
+  function checkMonthlyBackupReminder(langCode) {
+    const existing = document.getElementById("adm-monthly-backup-rem");
+    if (!isSuperAdmin()) { if (existing) existing.remove(); return; }
+    let lastIso = "";
+    try { lastIso = localStorage.getItem("nks_last_json_backup_at") || ""; } catch {}
+    const daysSince = lastIso ? Math.floor((Date.now() - Date.parse(lastIso)) / 86400000) : 999;
+    if (daysSince < 30) { if (existing) existing.remove(); return; }
+    const anchor = document.getElementById("admin-perf-telemetry-bar") || document.getElementById("admin-kpi-strip");
+    if (!anchor || !anchor.parentNode) return;
+    const B9 = BACKUP_REM_9[langCode] || BACKUP_REM_9.nb;
+    const box = existing || document.createElement("div");
+    box.id = "adm-monthly-backup-rem";
+    box.className = "alert-box alert-info";
+    box.style.cssText = "display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:6px 0 10px;font-size:0.8rem;padding:8px 12px;";
+    box.innerHTML = `<span>${escapeHtml(lastIso ? B9.msg(daysSince) : B9.never)}</span><button type="button" class="btn btn-outline btn-sm" id="btn-adm-rem-go-bk">${escapeHtml(B9.btn)}</button>`;
+    if (!existing) anchor.insertAdjacentElement("afterend", box);
+    document.getElementById("btn-adm-rem-go-bk")?.addEventListener("click", () => {
+      jumpToAdminTarget("adm-users", "#adm-sec-backup", false);
+    });
   }
 
   let _verCheckRan = false;
@@ -527,6 +561,17 @@
       <span class="adm-perf-pill">⚡ ${escapeHtml(P.panel)}: <strong dir="ltr">${escapeHtml(admMs)}</strong></span>
       <span class="adm-perf-pill">📚 ${escapeHtml(P.enc)}: <strong dir="ltr">${escapeHtml(encMs)}</strong></span>
       <span class="adm-perf-pill is-ok">🚀 ${escapeHtml(P.lazy)} <small dir="ltr">(${Object.keys(window.__NKS_ADM_MODS || {}).length}/4)</small></span>
+      ${(() => {
+        try {
+          const raw = localStorage.getItem("nks_last_lhc_result");
+          if (!raw) return "";
+          const lr = JSON.parse(raw);
+          if (!lr || !lr.total) return "";
+          const allOk = lr.ok === lr.total;
+          const lblMap = { nb: "Lenker", en: "Links", ar: "الروابط", ur: "لنکس", fa: "لینک‌ها", ps: "لینکونه", so: "Xiriiriyeyaal", tr: "Bağlantılar", ku: "Lînk" };
+          return `<span class="adm-perf-pill ${allOk ? "is-ok" : "is-warn"}">${allOk ? "🔗" : "⚠️"} ${escapeHtml(lblMap[l] || "Links")}: <strong dir="ltr">${lr.ok}/${lr.total}</strong></span>`;
+        } catch { return ""; }
+      })()}
       ${dirtyHtml}
       ${pendHtml}
     `;
@@ -842,10 +887,10 @@
     if (isAdminModLoaded(modKey)) return Promise.resolve(true);
     if (_admModPromises[modKey]) return _admModPromises[modKey];
     const fileMap = {
-      content: "js/admin-mod-content.js?v=11.24",
-      community: "js/admin-mod-community.js?v=11.24",
-      governance: "js/admin-mod-governance.js?v=11.24",
-      cms: "js/admin-cms.js?v=11.24"
+      content: "js/admin-mod-content.js?v=11.25",
+      community: "js/admin-mod-community.js?v=11.25",
+      governance: "js/admin-mod-governance.js?v=11.25",
+      cms: "js/admin-cms.js?v=11.25"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(false);

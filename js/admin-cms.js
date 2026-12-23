@@ -640,9 +640,12 @@
     const esInp = document.getElementById("cms-enc-search");
     if (esInp) esInp.addEventListener("input", () => {
       encQuery = esInp.value;
-      renderAdmCms();
-      const fresh = document.getElementById("cms-enc-search");
-      if (fresh) { fresh.focus(); fresh.setSelectionRange(fresh.value.length, fresh.value.length); }
+      if (window._nksCmsSearchTimer) clearTimeout(window._nksCmsSearchTimer);
+      window._nksCmsSearchTimer = setTimeout(() => {
+        renderAdmCms();
+        const fresh = document.getElementById("cms-enc-search");
+        if (fresh) { fresh.focus(); fresh.setSelectionRange(fresh.value.length, fresh.value.length); }
+      }, 180);
     });
 
     const eSave = document.getElementById("cms-e-save");
@@ -778,9 +781,12 @@
     const gInp = document.getElementById("cms-gl-search");
     if (gInp) gInp.addEventListener("input", () => {
       globalQuery = gInp.value;
-      renderAdmCms();
-      const fresh = document.getElementById("cms-gl-search");
-      if (fresh) { fresh.focus(); fresh.setSelectionRange(fresh.value.length, fresh.value.length); }
+      if (window._nksCmsGlTimer) clearTimeout(window._nksCmsGlTimer);
+      window._nksCmsGlTimer = setTimeout(() => {
+        renderAdmCms();
+        const fresh = document.getElementById("cms-gl-search");
+        if (fresh) { fresh.focus(); fresh.setSelectionRange(fresh.value.length, fresh.value.length); }
+      }, 180);
     });
     box.querySelectorAll("[data-cms-glgrp]").forEach(b => b.addEventListener("click", () => {
       globalSecFilter = b.dataset.cmsGlgrp || "all";

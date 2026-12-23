@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "11.24";
+  window.__NKS_VER_AUTH = "11.25";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -2753,7 +2753,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.24" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.25" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3014,14 +3014,14 @@
   async function fetchTransJson(url, timeoutMs) {
     const ms = timeoutMs || 7000;
     if (typeof AbortController === "undefined") {
-      const r = await fetch(url);
+      const r = await fetch(url, { referrerPolicy: "no-referrer" });
       if (!r.ok) throw new Error("HTTP " + r.status);
       return await r.json();
     }
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), ms);
     try {
-      const r = await fetch(url, { signal: ctrl.signal });
+      const r = await fetch(url, { signal: ctrl.signal, referrerPolicy: "no-referrer" });
       if (!r.ok) throw new Error("HTTP " + r.status);
       return await r.json();
     } finally {
@@ -3366,12 +3366,20 @@
 
   // Synchronous pure-JS SHA-256 for safe client-side password hashing (works on HTTPS, HTTP & file://)
   function sha256Hex(input) {
-    const str = unescape(encodeURIComponent(String(input || "")));
-    const words = [];
-    for (let i = 0; i < str.length; i++) {
-      words[i >> 2] |= (str.charCodeAt(i) & 0xff) << (24 - (i % 4) * 8);
+    const rawStr = String(input || "");
+    let bytes;
+    if (typeof TextEncoder !== "undefined") {
+      bytes = new TextEncoder().encode(rawStr);
+    } else {
+      const utf8 = unescape(encodeURIComponent(rawStr));
+      bytes = new Array(utf8.length);
+      for (let bi = 0; bi < utf8.length; bi++) bytes[bi] = utf8.charCodeAt(bi) & 0xff;
     }
-    const bitLen = str.length * 8;
+    const words = [];
+    for (let i = 0; i < bytes.length; i++) {
+      words[i >> 2] |= (bytes[i] & 0xff) << (24 - (i % 4) * 8);
+    }
+    const bitLen = bytes.length * 8;
     words[bitLen >> 5] |= 0x80 << (24 - (bitLen % 32));
     words[((bitLen + 64 >> 9) << 4) + 15] = bitLen;
 
@@ -3713,6 +3721,13 @@
       s.onerror = () => res(false);
       document.head.appendChild(s);
     });
+    if (!document.getElementById("nks-admin-panel-css")) {
+      const lnk = document.createElement("link");
+      lnk.id = "nks-admin-panel-css";
+      lnk.rel = "stylesheet";
+      lnk.href = "css/admin-panel.css?v=11.25";
+      document.head.appendChild(lnk);
+    }
     const loadCloudExt = () => {
       const needStg = !(window.firebase && typeof window.firebase.storage === "function");
       const pStg = needStg
@@ -3721,11 +3736,11 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=11.24")
+          : loadScript("js/firebase-cloud-ext.js?v=11.25")
       );
     };
     _adminPanelLoadPromise = Promise.all([
-      loadScript("js/admin-panel.js?v=11.24"),
+      loadScript("js/admin-panel.js?v=11.25"),
       loadCloudExt()
     ]).then(([okPanel]) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
