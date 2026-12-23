@@ -1,0 +1,91 @@
+/* Nor Kultursenter Harstad — Auto-Update SW Registration & Cache Guard (v11.11, CSP-safe) */
+(function () {
+  const APP_VERSION = "11.11";
+  const RELOAD_GUARD_KEY = "nks_sw_reloaded_v";
+  let reloading = false;
+
+  function triggerSingleCleanReload(targetVer) {
+    if (reloading) return;
+    try {
+      const guardVal = String(targetVer || APP_VERSION);
+      if (sessionStorage.getItem(RELOAD_GUARD_KEY) === guardVal) return;
+      sessionStorage.setItem(RELOAD_GUARD_KEY, guardVal);
+    } catch (e) {}
+    reloading = true;
+    window.location.reload();
+  }
+
+  async function forceRefreshCache() {
+    try {
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.unregister()));
+      }
+      try { sessionStorage.removeItem(RELOAD_GUARD_KEY); } catch (e) {}
+    } catch (e) {}
+    const u = new URL(window.location.href);
+    u.searchParams.set("_refresh", String(Date.now()));
+    window.location.replace(u.toString());
+  }
+
+  window.NKS_FORCE_REFRESH_CACHE = forceRefreshCache;
+
+  function checkRemoteVersion() {
+    if (!/^https?:$/i.test(location.protocol)) return;
+    fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const remoteVer = data && data.version ? String(data.version).trim() : "";
+        if (remoteVer && remoteVer !== APP_VERSION) {
+          try {
+            if (sessionStorage.getItem(RELOAD_GUARD_KEY) === remoteVer) return;
+          } catch (e) {}
+          if ("caches" in window) {
+            caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k)))).finally(() => {
+              triggerSingleCleanReload(remoteVer);
+            });
+          } else {
+            triggerSingleCleanReload(remoteVer);
+          }
+        }
+      })
+      .catch(() => {});
+  }
+
+  if ("serviceWorker" in navigator && /^https?:$/i.test(location.protocol)) {
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      triggerSingleCleanReload(APP_VERSION);
+    });
+
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js?v=11.11", { updateViaCache: "none" })
+        .then(function (reg) {
+          if (reg && reg.waiting) {
+            try { reg.waiting.postMessage({ type: "SKIP_WAITING" }); } catch (e) {}
+          }
+          if (reg) {
+            reg.addEventListener("updatefound", function () {
+              const nw = reg.installing;
+              if (!nw) return;
+              nw.addEventListener("statechange", function () {
+                if (nw.state === "installed" && navigator.serviceWorker.controller) {
+                  try { nw.postMessage({ type: "SKIP_WAITING" }); } catch (e) {}
+                }
+              });
+            });
+            try { reg.update(); } catch (e) {}
+          }
+        })
+        .catch(function () {});
+
+      setTimeout(checkRemoteVersion, 1600);
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") checkRemoteVersion();
+      });
+    });
+  }
+})();
