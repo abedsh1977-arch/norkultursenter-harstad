@@ -193,9 +193,9 @@
           ctx.strokeStyle = "#cbd7e6"; ctx.lineWidth = 1.5; ctx.strokeRect(32, 32, W - 64, H - 64);
           ctx.fillStyle = "#0b2239"; ctx.fillRect(M, 48, CW, 3);
           const [logoIm, photoIm, wmIm] = await Promise.all([
-            loadImgGp("images/logo-main.png?v=11.35"),
+            loadImgGp("images/logo-main.png?v=11.36"),
             loadImgGp(imgUrl),
-            loadImgGp("images/watermark-shield.png?v=11.35")
+            loadImgGp("images/watermark-shield.png?v=11.36")
           ]);
           const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
           const bodyFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
@@ -296,7 +296,7 @@
               <div class="nks-a4-page-head">
                 <div class="nks-print-header">
                   <div class="nks-print-header-main">
-                    <img src="images/logo-main.png?v=11.35" class="print-brand-logo print-keep-color" alt="Nor Kultursenter Harstad" width="44" height="44" loading="eager" decoding="sync" />
+                    <img src="images/logo-main.png?v=11.36" class="print-brand-logo print-keep-color" alt="Nor Kultursenter Harstad" width="44" height="44" loading="eager" decoding="sync" />
                     <div style="min-width:0;flex:1;">
                       <h2 class="nks-print-head-title">${esc(String(ui.title || "").replace(/^[\s\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+/u, "").trim())}</h2>
                       <div class="nks-print-head-sub">Nor Kultursenter Harstad • Strandgata 19, 9405 Harstad • Org.nr. 995 361 485</div>
@@ -335,7 +335,7 @@
           if (!idoc) throw new Error("no iframe doc");
           const iframeReady = new Promise(res => { let d = false; const f = () => { if (!d) { d = true; res(); } }; iframe.addEventListener("load", f, { once: true }); setTimeout(f, 1400); });
           idoc.open();
-          idoc.write(`<!DOCTYPE html><html lang="${esc(lang)}" dir="${isRtl ? "rtl" : "ltr"}"><head><meta charset="UTF-8" /><base href="${esc(location.href.split("#")[0])}" /><title></title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" /><link rel="stylesheet" href="css/print.css?v=11.35" /></head><body class="nks-print-sandbox">${sheetHtml}</body></html>`);
+          idoc.write(`<!DOCTYPE html><html lang="${esc(lang)}" dir="${isRtl ? "rtl" : "ltr"}"><head><meta charset="UTF-8" /><base href="${esc(location.href.split("#")[0])}" /><title></title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" /><link rel="stylesheet" href="css/print.css?v=11.36" /></head><body class="nks-print-sandbox">${sheetHtml}</body></html>`);
           idoc.close();
           await iframeReady;
           const imgs = Array.from(idoc.querySelectorAll("img"));
@@ -416,7 +416,7 @@
           ctx.strokeStyle = isCond ? "#94a3b8" : "#d49f2a";
           ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72);
           ctx.lineWidth = 2; ctx.strokeRect(52, 52, W - 104, H - 104);
-          const logo = await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = "images/logo-main.png?v=11.35"; });
+          const logo = await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = "images/logo-main.png?v=11.36"; });
           if (logo) ctx.drawImage(logo, W / 2 - 58, 86, 116, 116);
           const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
           const heriFam = '"Amiri", "IBM Plex Sans Arabic", Georgia, serif';
@@ -519,11 +519,11 @@
                 <p class="occasion-msg ${msgTxt.length > 118 ? "is-clamped" : ""}">${esc(msgTxt)}</p>
                 ${msgTxt.length > 118 ? `<button type="button" class="occasion-read-toggle" data-more="${esc(gx.more)}" data-less="${esc(gx.less)}" aria-expanded="false">${esc(gx.more)}</button>` : ""}
                 <div class="occasion-foot">
-                  <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.35" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" /><span>${esc(item.date || "")}</span></span>
+                  <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.36" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" /><span>${esc(item.date || "")}</span></span>
                   <div class="occasion-card-actions">
                     <button type="button" class="btn-occasion-print" data-gp-print="${esc(item.id || "")}" title="${esc(gx.printTitle)}" aria-label="${esc(gx.printTitle)}">${esc(gx.printBtn)}</button>
                     <button type="button" class="btn-occasion-png" data-gp-png="${esc(item.id || "")}" title="${esc(gx.pngTitle)}" aria-label="${esc(gx.pngTitle)}">${esc(gx.pngBtn)}</button>
-                    ${(S && S.get().visibility && S.get().visibility.whatsappShare === false) ? "" : `<a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🔗 " + (location.origin + location.pathname) + "?id=" + encodeURIComponent(item.id || "") + "\n🌐 " + (location.origin + location.pathname.replace(/[^/]*$/, "")) + "")}" target="_blank" rel="noopener noreferrer" class="btn-wa-share occasion-wa-btn" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=11.35" class="wa-ico-img" alt="" width="20" height="20" /></a>`}
+                    ${(S && S.get().visibility && S.get().visibility.whatsappShare === false) ? "" : `<a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🔗 " + (location.origin + location.pathname) + "?id=" + encodeURIComponent(item.id || "") + "\n🌐 " + (location.origin + location.pathname.replace(/[^/]*$/, "")) + "")}" target="_blank" rel="noopener noreferrer" class="btn-wa-share occasion-wa-btn" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=11.36" class="wa-ico-img" alt="" width="20" height="20" /></a>`}
                   </div>
                 </div>
               </div>

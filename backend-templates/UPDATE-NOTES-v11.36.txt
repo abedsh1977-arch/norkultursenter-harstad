@@ -1,0 +1,35 @@
+NOR KULTURSENTER HARSTAD — ENCYCLOPEDIA CARD HEADER FIX (PRINT & MOBILE/DESKTOP PDF) & MULTI-PAGE CARD FLOW (v11.36)
+======================================================================================================================
+Total files in package: 19 (ZERO repeated images; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is fixed in v11.36:
+ 1. FIXED ENCYCLOPEDIA CARD QUESTION APPEARING IN THE HEADER (PDF & Mobile/Desktop Print):
+    - Root cause found: [data-dlg-print-one] & [data-dlg-pdf-one] passed cardTitle (the Question) as docTitle, and exportPrintRootAsA4Pdf() prioritized docTitle BEFORE .nks-print-head-title — forcing the Question into the top official PDF header next to the logo and stripping it from the body.
+    - Fixed exportPrintRootAsA4Pdf() to ALWAYS read .nks-print-head-title, .nks-print-head-sub, and .nks-print-head-meta FIRST so the PDF letterhead mirrors Desktop Print 100% (with opts.shareTitle used only for OS share sheets).
+    - Unified ALL Encyclopedia Print & PDF headers (single card, track, and full modal) with the official News letterhead: Center Name ('Nor Kultursenter Harstad') in main header, Section Name (e.g. 'Horizons of Certainty') in the side badge, and the Card's Question strictly inside the body below the gold line.
+    - Prevented duplicate org name in buildPrintLayoutHtml() subtitle when title equals footerOrgName.
+ 2. MULTI-PAGE FLOW FOR LONG SINGLE ENCYCLOPEDIA CARDS (Zero Bottom Clipping):
+    - Updated paginatePrintDocToA4Sheets() so a single long Encyclopedia card (> 1 A4 page) cleanly splits its paragraphs across Page 1 -> Page 2 with repeating letterhead and pinned footer + '1 / 2', '2 / 2'.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
