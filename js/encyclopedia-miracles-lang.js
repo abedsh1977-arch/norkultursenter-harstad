@@ -691,19 +691,43 @@
       "verse": "﴿إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ﴾ (35:28)"
     },
     "body": {
-      "nb": "Derfor sier 35:28 at «de lærde har Khashyah for Allah» – ikke bare «Khawf» – fordi ærefrykten vokser jo dypere man forstår Skaperens storhet i universet.",
-      "en": "That is why 35:28 states 'Only those of His servants who have knowledge truly have Khashyah (reverent awe) of Allah'—because awe deepens as knowledge of the Creator's grandeur grows!",
-      "ar": "ولهذا قال الله تعالى ﴿إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ﴾ ولم يقل «إنما يخاف الله»؛ لأن الخوف قد يقع من الجاهل لضعفه، أما الخشية فتزداد كلما ازداد العلم بعظمة الله وإتقان خلقه في الكون! كما قال ﴿وَلَا تَقْتُلُوا أَوْلَادَكُمْ خَشْيَةَ إِمْلَاقٍ﴾ للأغنياء العالمين بمآل الفقر، بينما قال للفقراء ﴿مِنْ إِمْلَاقٍ﴾.",
-      "so": "Culimadu waxay leeyihiin Khashyah sababtoo ah aqoontooda ayaa u kordhisa haybadda Alle.",
-      "tr": "Fâtır 35:28'de «Allah'tan ancak âlimler haşyet duyar» buyrulmasının sırrı, haşyetin ilimle artmasıdır.",
-      "ku": "Zana bi zanîna xwe ya li ser mezinahiya Xwedê xwedî «xeşyet» in.",
-      "ur": "اسی لیے فاطر (35:28) میں فرمایا گیا کہ اللہ سے «خشیت» اہلِ علم ہی رکھتے ہیں کیونکہ علم بڑھنے سے عظمت کا احساس بڑھتا ہے۔",
-      "fa": "به همین دلیل در فاطر (۳۵:۲۸) آمده تنها دانشمندان از خدا «خشیت» دارند زیرا خشیت با علم به عظمت آفریدگار افزایش می‌یابد.",
-      "ps": "ځکه په فاطر (۳۵:۲۸) کې فرمایلي چې یوازې علما له الله څخه «خشیت» لري."
+      "nb": "Koranen skiller presist mellom **«khawf» (frykt)** og **«khashyah» (ærefrykt)**, som Prof. Al-Samarrai forklarer: **Khawf** springer ut av egen svakhet overfor en trussel (28:21; 2:38). **Khashyah** derimot er dyp ærefrykt og respekt født av *kunnskap* om Den Allmektiges storhet – derfor sier Surah Fatir (35:28): ﴿إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ﴾ – «Det er de lærde blant Hans tjenere som virkelig nærer ærefrykt (*yakhsha*) for Allah!»",
+      "en": "The Quran distinguishes with psychological precision between **\"khawf\" (fear)** and **\"khashyah\" (reverent awe)**: **Khawf** arises from the fearer's own vulnerability before a threat (28:21; 2:38). **Khashyah**, however, is awe infused with reverence born of *knowledge* of the Almighty's greatness—which is why Surah Fatir (35:28) says: ﴿إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ﴾ — \"Only those fear Allah in reverent awe (*yakhsha*), from among His servants, who have knowledge!\"",
+      "ar": "يُفرّق القرآن الكريم بدقةٍ نفسيةٍ ومعرفيةٍ باهرةٍ بين **«الخَوْف»** و**«الخَشْيَة»**، وهو فرقٌ أبدع في شرحه أ.د. فاضل السامرائي والإمام ابن القيم:\n\n• **1. «الخَوْف» (شعورٌ بالقلق من مكروهٍ متوقع — سببه ضَعفُ الخائف نفسه):**\nقد يخاف الإنسان من شيءٍ تافهٍ أو صغيرٍ (كالظلام أو الفقر أو العدو) لأن الخائف نفسه ضعيفٌ أو يجهل العاقبة؛ ولذلك جاء في القرآن عن خوف الفقر: ﴿وَلَا تَقْتُلُوا أَوْلَادَكُمْ خَشْيَةَ إِمْلَاقٍ﴾ (مع من يخشى فقراً عظيماً متوقعاً) وجاء الخوف المطلق في: ﴿فَخَرَجَ مِنْهَا خَائِفًا يَتَرَقَّبُ﴾ [القصص: 21]، و﴿وَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ﴾ [البقرة: 38].\n• **2. «الخَشْيَة» (رهبةٌ ممزوجةٌ بالتعظيم والإجلال — سببها العلم بعظمة المَخشِيّ):**\nلا تكون الخشية إلا عن **علمٍ ومعرفةٍ وقدرٍ عظيمٍ** لمن تخشاه، حتى ولو كنتَ أنت قوياً! ولذلك لم يقل الله «إنما يخاف الله من عباده العلماء»، بل قال في سورة فاطر: ﴿إِنَّمَا **يَخْشَى** اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ﴾ [فاطر: 28]! لأن كلما ازداد علم الإنسان بالله وبآياته في الكون، ازدادت خشيته وإجلاله وتعظيمه لربه، وليس مجرد خوفٍ غريزيٍّ!",
+      "so": "Quraanku wuxuu kala saaraa «Khawf» (cabsi ka timaadda daciifnimada qofka: 28:21, 2:38) iyo «Khashyah» (cabsi weynayn iyo aqoon ku dhisan); sidaa darteed Suuradda Faadir (35:28) waxay tiri: ﴿إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ﴾!",
+      "tr": "Kur'an «havf» (korkanın zayıflığından doğan korku: 28:21; 2:38) ile «haşyet» (bilgi ve tazimden doğan derin saygı korkusu) arasında ince bir ayrım yapar; bu yüzden Fatır (35:28) ﴿إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ﴾ buyurur!",
+      "ku": "Quran «Xewf» (tirsa ji lawaziyê: 28:21; 2:38) û «Xeşyet» (tirsa bi zanîn û rûmetê) ji hev vediqetîne; ji ber vê yekê Sûreya Fatir (35:28) dibêje: ﴿إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ﴾!",
+      "ur": "قرآن «خوف» (کمزوری سے پیدا ہونے والا ڈر: 28:21، 2:38) اور «خشیت» (معرفت و تعظیم سے پیدا ہونے والی ہیبت) میں باریک فرق کرتا ہے؛ اسی لیے فاطر (35:28) میں فرمایا: ﴿إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ﴾!",
+      "fa": "قرآن میان «خوف» (ترس ناشی از ضعف: ۲۸:۲۱، ۲:۳۸) و «خشیت» (هیبت آمیخته با شناخت و تعظیم) تفاوت دقیق می‌گذارد؛ از این رو در فاطر (۳۵:۲۸) فرمود: ﴿إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ﴾!",
+      "ps": "قرآن د «خوف» (له کمزورۍ وېره: ۲۸:۲۱) او «خشیت» (له علم او تعظیمه هیبت) ترمنځ دقیق توپیر کوي؛ ځکه په فاطر (۳۵:۲۸) کې فرمایي: ﴿إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ﴾!"
     },
     "quranRefs": "سورة فاطر (35:28) • سورة الأنعام (6:81)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
-    "nextId": "lex_08_bukhl_shuhh"
+    "nextId": "lex_08_bukhl_shuhh",
+    "scholarQuote": {
+      "author": {
+        "nb": "Prof. Dr. Fadel Saleh Al-Samarrai — Koranens språklige uttrykk",
+        "en": "Prof. Dr. Fadel Saleh Al-Samarrai — Quranic Eloquence",
+        "ar": "أ.د. فاضل صالح السامرائي — التعبير القرآني",
+        "so": "Prof. Dr. Fadel Saleh Al-Samarrai — Fasaaxadda Quraanka",
+        "tr": "Prof. Dr. Fâdıl Salih es-Sâmerrâî — Kur'an İfadesi",
+        "ku": "Prof. Dr. Fadil Salih es-Samerraî — Belaxeta Quranê",
+        "ur": "پروفیسر ڈاکٹر فاضل صالح السامرائی — التعبیر القرآنی",
+        "fa": "استاد دکتر فاضل صالح السامرائی — تعبیر قرآنی",
+        "ps": "پروفیسور ډاکټر فاضل صالح السامرایي — قرآني تعبیر"
+      },
+      "text": {
+        "nb": "«Frykt (khawf) kommer fra egen svakhet, mens ærefrykt (khashyah) kommer fra dyp kunnskap om den Opphøydes storhet – derfor knyttet Koranen khashyah til de lærde!»",
+        "en": "\"Fear (khawf) stems from one's own weakness, whereas reverent awe (khashyah) stems from deep knowledge of the Almighty's majesty—which is why the Quran paired khashyah with scholars!\"",
+        "ar": "«الخوفُ يكون من ضَعف الخائف، أما الخشيةُ فتكون من عَظَمة المَخشِيِّ والعلمِ به؛ ولذلك خصّ الله بها العلماء: ﴿إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ﴾.»",
+        "so": "«Cabsidu (khawf) waxay ka timaaddaa tabardarrada qofka, halka khashyadu ka timaaddo aqoonta qoto dheer ee weynida Alle!»",
+        "tr": "«Korku (havf) korkanın zayıflığından doğar; haşyet ise yüce olanı derin bilgiyle tanımaktan doğar — bu yüzden Kur'an haşyeti âlimlere tahsis etti!»",
+        "ku": "«Tirs (xewf) ji lawaziya mirov tê, lê xeşyet ji zanîna kûr a mezinahiya Xwedê tê — ji ber vê yekê Quranê ew bi zanyaran ve girê da!»",
+        "ur": "«خوف ڈرنے والے کی کمزوری سے پیدا ہوتا ہے، جبکہ خشیت عظمتِ الٰہی کے گہرے علم سے پیدا ہوتی ہے — اسی لیے قرآن نے خشیت کو علما کے ساتھ خاص کیا!»",
+        "fa": "«خوف از ناتوانی ترسنده است، اما خشیت از شناخت ژرف عظمت خداوند برمی‌خیزد — از این رو قرآن خشیت را ویژه عالمان دانست!»",
+        "ps": "«وېره (خوف) د وېرېدونکي له کمزورۍ وي، خو خشیت د الله د عظمت له ژور علم څخه پیدا کېږي — ځکه قرآن خشیت له علماوو سره وتاړه!»"
+      }
+    }
   },
   {
     "id": "lex_08_bukhl_shuhh",
@@ -752,15 +776,15 @@
       "verse": "﴿وَمَن يُوقَ شُحَّ نَفْسِهِ فَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ﴾ (59:9)"
     },
     "body": {
-      "nb": "Koranen knytter «Shuhh» til selve sjelen (59:9): den som vernes mot sin egen sjels grådighet, er blant de fremgangsrike.",
-      "en": "While 'Bukhl' concerns withholding your own money, 'Shuhh' is an inner ailment of the soul—which is why 59:9 pairs it with 'the soul' (shuhh nafsihi) as the hurdle overcome by true generosity.",
-      "ar": "فالبخل يتعلّق بمالك وحدك، أما الشحّ فمرض نفسي يجمع بين الإمساك عن العطاء وبين الحرص على ما عند غيرك؛ ولذلك جعله القرآن لصيقاً بالنفس ﴿شُحَّ نَفْسِهِ﴾ وجعل الوقاية منه مفتاح الفلاح الأعظم في سورة الحشر (59:9) في معرض مدح الأنصار الذين آثروا المهاجرين على أنفسهم!",
-      "so": "Quraanku wuxuu sheegay in cidda laga ilaaliyo shuxda nafteeda ay guulaysatay (59:9).",
-      "tr": "Haşr 59:9'da «nefsinin şuhhundan (açgözlülüğünden) korunanların» kurtuluşa ereceği bildirilir.",
-      "ku": "Di Heşr (59:9) de rizgarbûna ji «şuha nefsê» mifteya serkeftinê ye.",
-      "ur": "الحشر (59:9) میں «شُحَّ نَفْسِہِ» سے بچنے والوں کو کامیاب قرار دیا گیا ہے۔",
-      "fa": "در سوره حشر (۵۹:۹) رهایی از «شحّ نفس» رمز رستگاری دانسته شده است.",
-      "ps": "په حشر (۵۹:۹) کې د «نفس له شُح» څخه ژغورل د بریالیتوب کیلي بلل شوې ده."
+      "nb": "**«Al-Bukhl» (البخل)** er gjerrighet med egen eiendom (3:180). **«Al-Shuhh» (الشح)** er langt dypere og mer ødeleggende: gjerrighet kombinert med grådig begjær etter andres eiendom og motvilje mot å unne andre noe godt! Derfor sier Koranen: ﴿وَمَن يُوقَ شُحَّ نَفْسِهِ فَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ﴾ – «Den som blir vernet mot sin egen sjels grådighet (*shuhh*), de er de fremgangsrike» (59:9; Sahih Muslim 2578)!",
+      "en": "**\"Al-Bukhl\" (البخل)** is stinginess with one's own wealth (3:180). **\"Al-Shuhh\" (الشح)** is far deeper and darker: stinginess coupled with covetous greed for what belongs to others and resentment at seeing others give! Hence the Quran declares: ﴿وَمَن يُوقَ شُحَّ نَفْسِهِ فَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ﴾ — \"And whoever is protected from the stinginess/greed (*shuhh*) of his soul—it is those who will be successful\" (59:9; Sahih Muslim 2578)!",
+      "ar": "ما الفرق بين **«البُخْل»** و**«الشُّحّ»** في القرآن والسنة؟\n• **1. «البُخْل» (إمساكُ ما في يدك ومنعُ الإنفاق من مالك):** يتعلق بالمال الذي تملكه أنت فتمنعه عن الفقراء: ﴿وَلَا يَحْسَبَنَّ الَّذِينَ يَبْخَلُونَ بِمَا آتَاهُمُ اللَّهُ مِن فَضْلِهِ هُوَ خَيْرًا لَّهُم﴾ [آل عمران: 180].\n• **2. «الشُّحّ» (أشدّ وأعمق: بخلٌ مع حرصٍ وطمعٍ فيما في أيدي الناس أيضاً!):**\nالشحيح لا يكتفي بإمساك ماله، بل يتضايق إذا أنفق غيرُه، ويطمع فيما في أيدي الناس، ويشحّ حتى بالكلمة الطيبة والابتسامة! ولذلك جعل الله النجاة والفلاح العظيم في التخلص من «شحّ النفس»: ﴿وَمَن يُوقَ **شُحَّ** نَفْسِهِ فَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ﴾ [الحشر: 9، والتغابن: 16]، وحذّر النبي ﷺ في صحيح مسلم (2578): «وَاتَّقُوا الشُّحَّ، فَإِنَّ الشُّحَّ أَهْلَكَ مَنْ كَانَ قَبْلَكُمْ»!",
+      "so": "«Bukhl» waa bakhaylnimada maalkaaga (3:180), halka «Shux» uu ka sii daran yahay: bakhaylnimo ay weheliso hunguri xumo lagu damco waxa dadka kale haystaan! Sidaa darteed Quraanku wuxuu yiri: ﴿وَمَن يُوقَ شُحَّ نَفْسِهِ فَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ﴾ (59:9; Muslim 2578)!",
+      "tr": "«Buhl» kendi malını vermemekten ibaret cimriliktir (3:180). «Şuhh» ise çok daha derindir: hem kendi malını kıskanmak hem de başkasının elindekine açgözlülükle göz dikmektir! Bu yüzden Kur'an ﴿وَمَن يُوقَ شُحَّ نَفْسِهِ فَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ﴾ (Haşr 59:9; Müslim 2578) buyurur!",
+      "ku": "«Buxl» çikûsiya li ser malê xwe ye (3:180), lê «Şuh» kûrtir e: çikûsî tevî çavbirçîtiya li malê xelkê! Ji ber vê yekê Quran dibêje: ﴿وَمَن يُوقَ شُحَّ نَفْسِهِ فَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ﴾ (59:9; Muslim 2578)!",
+      "ur": "«بخل» اپنے مال کو روک رکھنے کو کہتے ہیں (3:180)، جبکہ «شُحّ» اس سے کہیں شدید ہے: اپنا مال روکنا اور دوسروں کے مال کی حرص و طمع بھی رکھنا! اسی لیے فرمایا: ﴿وَمَن يُوقَ شُحَّ نَفْسِهِ فَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ﴾ (59:9، مسلم 2578)!",
+      "fa": "«بخل» خودداری از بخشش مال خویش است (۳:۱۸۰)، اما «شُحّ» عمیق‌تر است: بخل همراه با حرص و طمع به دارایی دیگران! از این رو قرآن فرمود: ﴿وَمَن يُوقَ شُحَّ نَفْسِهِ فَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ﴾ (۵۹:۹، مسلم ۲۵۷۸)!",
+      "ps": "«بخل» د خپل مال ساتل دي (۳:۱۸۰)، خو «شُحّ» تر دې ژور دی: بخل له دې سره چې د نورو مال ته هم حرص ولري! ځکه قرآن فرمایي: ﴿وَمَن يُوقَ شُحَّ نَفْسِهِ فَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ﴾ (۵۹:۹، مسلم ۲۵۷۸)!"
     },
     "quranRefs": "سورة آل عمران (3:180) • سورة الحشر (59:9)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
@@ -813,15 +837,15 @@
       "verse": "﴿نَزَّلَ عَلَيْكَ الْكِتَابَ بِالْحَقِّ... وَأَنزَلَ التَّوْرَاةَ وَالْإِنجِيلَ﴾ (3:3)"
     },
     "body": {
-      "nb": "I ett eneste vers (3:3) bruker Koranen «Nazzala» om Koranen som ble åpenbart trinnvis over 23 år, og «Anzala» om Toraen og Evangeliet!",
-      "en": "Remarkably, a single verse (3:3) places both verbs side by side: 'He sent down gradually (Nazzala) upon you the Book… and He sent down at once (Anzala) the Torah and the Gospel!'",
-      "ar": "انظر إلى الإعجاز الصرفي في آية واحدة هي آل عمران (3:3): ﴿نَزَّلَ عَلَيْكَ الْكِتَابَ بِالْحَقِّ مُصَدِّقًا لِّمَا بَيْنَ يَدَيْهِ وَأَنزَلَ التَّوْرَاةَ وَالْإِنجِيلَ﴾! استخدم «نزّل» بتشديد الزاي للقرآن لأنه نزل منجّماً مفرّقاً على قلب النبي ﷺ، واستخدم «أنزل» للتوراة والإنجيل ولإنزال القرآن جملةً في ليلة القدر!",
-      "so": "Hal aayad gudaheed (3:3) Quraanka waxaa loo adeegsaday Nazzala (qayb-qayb), Tawraat iyo Injiilna Anzala!",
-      "tr": "Âl-i İmrân 3:3'te Kur'an için «nezzele», Tevrat ve İncil için «enzele» fiilinin yan yana kullanılması eşsiz bir sarf mucizesidir.",
-      "ku": "Di yek ayetê de (3:3) ji bo Quranê «Nezzele» û ji bo Tewrat û Încîlê «Enzele» hatiye bikaranîn.",
-      "ur": "آل عمران (3:3) کی ایک ہی آیت میں قرآن کے لیے 'نَزَّلَ' اور تورات و انجیل کے لیے 'أَنْزَلَ' کا استعمال بے مثال صرفی اعجاز ہے۔",
-      "fa": "در یک آیه (آل‌عمران ۳:۳) برای قرآن فعل «نَزَّلَ» (تدریجی) و برای تورات و انجیل «أَنزَلَ» (یکجا) کنار هم آمده است!",
-      "ps": "په آل عمران (۳:۳) کې قرآن ته «نَزَّلَ» او تورات و انجیل ته «أَنْزَلَ» کارول شوي دي."
+      "nb": "Se Surah Al-Imran (3:3): ﴿نَزَّلَ عَلَيْكَ الْكِتَابَ بِالْحَقِّ ... وَأَنزَلَ التَّوْرَاةَ وَالْإِنجِيلَ﴾ – to ulike former av samme verb i én setning! **«Nazzala»** uttrykker gradvis åpenbaring over tid – slik Koranen ble åpenbart steg for steg over **23 år** (25:32). **«Anzala»** uttrykker helhetlig nedsendelse på én gang – slik Toraen og Evangeliet ble gitt, og slik Koranen som helhet ble sendt ned til den laveste himmel på Skjebnenatten (97:1: ﴿إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ﴾)!",
+      "en": "Look at Surah Al-Imran (3:3): ﴿نَزَّلَ عَلَيْكَ الْكِتَابَ بِالْحَقِّ ... وَأَنزَلَ التَّوْرَاةَ وَالْإِنجِيلَ﴾ — two morphological forms of the exact same root in one verse! **\"Nazzala\"** denotes gradual, piecemeal revelation over time—because the Quran descended across **23 years** (25:32). **\"Anzala\"** denotes sending down all at once—as the Torah and Gospel were revealed, and as the Quran descended as a whole to the lowest heaven on the Night of Decree (97:1: ﴿إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ﴾)!",
+      "ar": "اقرأ مطلع سورة آل عمران وتأمّل في كلمة واحدةٍ تتكرر بصيغتين مختلفتين في نفس الآية: ﴿**نَزَّلَ** عَلَيْكَ الْكِتَابَ بِالْحَقِّ مُصَدِّقًا لِّمَا بَيْنَ يَدَيْهِ وَ**أَنزَلَ** التَّوْرَاةَ وَالْإِنجِيلَ﴾ [آل عمران: 3]!\nلماذا قال عن القرآن ﴿نَزَّلَ﴾ بالتشديد، وقال عن التوراة والإنجيل ﴿أَنزَلَ﴾؟\n• **1. «نَزَّلَ» (صيغة التفعيل بالتشديد):** تدلّ في العربية على **التدرّج والتكثير والتنجيم عبر الزمن**؛ لأن القرآن الكريم نزل منجّماً مفرّقاً على مدى **23 سنة** حسب الوقائع ليثبّت الله به فؤاد النبي ﷺ (الفرقان: 32)!\n• **2. «أَنزَلَ» (صيغة الإفعال):** تدلّ على **الإنزال جملةً واحدةً** أو مطلق الإنزال؛ لأن التوراة والإنجيل أُنزلا جملةً واحدةً، وكذلك إنزال القرآن جملةً من اللوح المحفوظ إلى بيت العزة في السماء الدنيا في ليلة القدر جاء بـ«أنزلنا»: ﴿إِنَّا **أَنزَلْنَاهُ** فِي لَيْلَةِ الْقَدْرِ﴾ [القدر: 1]! دقةٌ صرفيةٌ معجزةٌ تتسق في المصحف كله!",
+      "so": "Suuradda Aali Cimraan (3:3): ﴿نَزَّلَ عَلَيْكَ الْكِتَابَ ... وَأَنزَلَ التَّوْرَاةَ وَالْإِنجِيلَ﴾! «Nazzala» waxay tilmaamaysaa soo dejin tartiib-tartiib ah (Quraanka oo 23 sano ku soo degay, 25:32), halka «Anzala» tilmaamayso soo dejin hal mar ah (Tawreed, Injiil, iyo Quraanka habeenka Laylatul Qadri 97:1)!",
+      "tr": "Al-i İmran (3:3): ﴿نَزَّلَ عَلَيْكَ الْكِتَابَ ... وَأَنزَلَ التَّوْرَاةَ وَالْإِنجِيلَ﴾! «Nezzele» (şeddeli kip) 23 yılda parça parça indirmeyi (Furkan 25:32), «enzele» ise bir defada toptan indirmeyi (Tevrat, İncil ve Kadir Gecesi 97:1) ifade eder!",
+      "ku": "Alî Îmran (3:3): ﴿نَزَّلَ عَلَيْكَ الْكِتَابَ ... وَأَنزَلَ التَّوْرَاةَ وَالْإِنجِيلَ﴾! «Nezzele» daxistina hêdî-hêdî ya di 23 salan de (25:32), «Enzele» jî daxistina bi yek carê (Tewrat, Încîl û Şeva Qedrê 97:1) nîşan dide!",
+      "ur": "آل عمران (3:3): ﴿نَزَّلَ عَلَيْكَ الْكِتَابَ ... وَأَنزَلَ التَّوْرَاةَ وَالْإِنجِيلَ﴾! «نزّل» تشدید کے ساتھ 23 سال میں تدریجی نزول (25:32) اور «انزل» یکبارگی نزول (تورات، انجیل اور شبِ قدر میں نزول 97:1) پر دلالت کرتا ہے!",
+      "fa": "آل عمران (۳:۳): ﴿نَزَّلَ عَلَيْكَ الْكِتَابَ ... وَأَنزَلَ التَّوْرَاةَ وَالْإِنجِيلَ﴾! «نزّل» بر نزول تدریجی قرآن در ۲۳ سال (۲۵:۳۲) و «انزل» بر نزول یکجا (تورات، انجیل و نزول شب قدر ۹۷:۱) دلالت دارد!",
+      "ps": "آل عمران (۳:۳): ﴿نَزَّلَ عَلَيْكَ الْكِتَابَ ... وَأَنزَلَ التَّوْرَاةَ وَالْإِنجِيلَ﴾! «نزّل» په ۲۳ کلونو کې تدریجي نزول (۲۵:۳۲) او «انزل» یوځای نزول (تورات، انجیل او د قدر شپه ۹۷:۱) بیانوي!"
     },
     "quranRefs": "سورة آل عمران (3:3) • سورة القدر (97:1)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
@@ -874,15 +898,15 @@
       "verse": "﴿وَأَصْبَحَ فُؤَادُ أُمِّ مُوسَىٰ فَارِغًا﴾ (28:10)"
     },
     "body": {
-      "nb": "I ett enkelt vers (28:10) brukes «Fu'ad» om Moses' mors brennende uro, og straks Gud gir henne fred skifter ordet til «Qalb»!",
-      "en": "Look at 28:10: Moses's mother's anguished heart is called 'Fu'ad' (burning emotion), yet the moment God steadies her with peace in the very same verse, the word changes to 'Qalb'!",
-      "ar": "تأمّل دقة سورة القصص (28:10): لم يقل «قلب أم موسى» بل قال ﴿وَأَصْبَحَ فُؤَادُ أُمِّ مُوسَىٰ فَارِغًا﴾ لأن «الفؤاد» يصف اشتعال حرقة الأم وخفقانها لحظة إلقاء وليدها في اليمّ! وحين جاءت الطمأنينة والربط قال ﴿لَوْلَا أَن رَّبَطْنَا عَلَىٰ قَلْبِهَا﴾! أما «الصدر» فموضع الانشراح والضيق والوسوسة ﴿الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ﴾.",
-      "so": "Hal aayad gudaheed (28:10) murugada hooyada Muuse waxaa loo yiri Fu'aad, xasilloonidana Qalb!",
-      "tr": "Kasas 28:10'da annenin yakıcı telaşı «fuâd», Allah'ın ona sükûnet bağlaması ise aynı ayette «kalb» ile ifade edilir!",
-      "ku": "Di yek ayetê de (28:10) xemgîniya germ «fu'ad» û aramî «qelb» hatiye gotin.",
-      "ur": "القصص (28:10) کی ایک ہی آیت میں ماں کی تڑپ کے لیے 'فؤاد' اور تسکین کے لیے 'قلب' آیا ہے!",
-      "fa": "در یک آیه (قصص ۲۸:۱۰) التهاب مادر با «فؤاد» و آرامش الهی با «قلب» بیان شده است!",
-      "ps": "په قصص (۲۸:۱۰) کې د مور اضطراب «فؤاد» او الهي تسکین «قلب» بلل شوی دی."
+      "nb": "Koranen skildrer menneskets indre i tre presise lag: **«Al-Sadr» (الصدر)** er brystet – det ytre rommet for åpenhet, tranghet og hvisking (94:1; 114:5). **«Al-Qalb» (القلب)** er hjertet – setet for tro, ro og forstand (13:28; 26:89). **«Al-Fu'ad» (الفؤاد)** er den brennende indre kjernen av følelser og lengsel – som i 28:10 om Moses' mors skjelvende hjerte (﴿وَأَصْبَحَ فُؤَادُ أُمِّ مُوسَىٰ فَارِغًا﴾) og 53:11!",
+      "en": "The Quran maps the human interior across three concentric layers: **\"Al-Sadr\" (الصدر)** is the chest—the outer chamber of expansion, constriction, and passing whispers (94:1; 114:5). **\"Al-Qalb\" (القلب)** is the heart—the deep seat of faith, serenity, and discernment (13:28; 26:89). **\"Al-Fu'ad\" (الفؤاد)** is the incandescent core of intense emotion and longing—chosen for Moses' mother's aching heart in 28:10 (﴿وَأَصْبَحَ فُؤَادُ أُمِّ مُوسَىٰ فَارِغًا﴾) and 53:11!",
+      "ar": "يُرتّب القرآن الكريم عالم النفس الإنسانية في ثلاث دوائر متداخلة بدقةٍ مذهلة:\n• **1. «الصَّدْر» (الوعاء الخارجي الأوسع):** موضع الانشراح والضيق والوساوس التي تطرقه من الخارج: ﴿أَلَمْ نَشْرَحْ لَكَ **صَدْرَكَ**﴾ [الشرح: 1]، و﴿يُوَسْوِسُ فِي **صُدُورِ** النَّاسِ﴾ [الناس: 5].\n• **2. «القَلْب» (المستقرّ الداخلي للإيمان والعقل والخشوع):** موضع اليقين والسكينة والتقوى: ﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ **الْقُلُوبُ**﴾ [الرعد: 28]، و﴿يَوْمَ لَا يَنفَعُ مَالٌ وَلَا بَنُونَ ۝ إِلَّا مَنْ أَتَى اللَّهَ بِ**قَلْبٍ** سَلِيمٍ﴾ [الشعراء: 88–89].\n• **3. «الفُؤَاد» (أدقّ نقطةٍ متّقدةٍ بالمشاعر والحنين والإدراك العاطفي):** مشتقّ من «الفَأْد» أي التوقّد والحرارة! ولذلك حين وصفت سورة القصص لحظة لهفة أم موسى حين ألقت رضيعها في اليمّ لم تقل «قلب»، بل قالت: ﴿وَأَصْبَحَ **فُؤَادُ** أُمِّ مُوسَىٰ فَارِغًا﴾ [القصص: 10]، وفي المعراج ﴿مَا كَذَبَ **الْفُؤَادُ** مَا رَأَىٰ﴾ [النجم: 11]!",
+      "so": "Quraanku gudaha aadanaha wuxuu u qaybiyaa saddex lakab: **Sadr** (laabta — meesha waswaaska iyo furfurnaanta: 94:1, 114:5), **Qalb** (qalbiga — xarunta iimaanka iyo xasilloonida: 13:28, 26:89), iyo **Fu'aad** (xudunta dareenka kulul iyo murugada, sida hooyadii Muuse 28:10: ﴿وَأَصْبَحَ فُؤَادُ أُمِّ مُوسَىٰ فَارِغًا﴾)!",
+      "tr": "Kur'an insanın iç dünyasını üç katmanda çizer: **Sadr** (göğüs — ferahlama ve vesvesenin dış alanı: 94:1; 114:5), **Kalb** (iman, huzur ve idrak merkezi: 13:28; 26:89) ve **Fuâd** (duyguların ve özlemin alevlendiği en iç merkez: Hz. Musa'nın annesi 28:10: ﴿وَأَصْبَحَ فُؤَادُ أُمِّ مُوسَىٰ فَارِغًا﴾)!",
+      "ku": "Quran hundirê mirov di sê qatan de dibîne: **Sedr** (sîng — cihê firehbûn û wesweseyê: 94:1; 114:5), **Qelb** (dil — navenda bawerî û aramiyê: 13:28; 26:89) û **Fu'ad** (navenda hestên germ û hesretê, wek dayika Mûsa 28:10)!",
+      "ur": "قرآن انسانی باطن کے تین درجے بیان کرتا ہے: **صدر** (سینہ — کشادگی و وسوسے کا بیرونی مقام: 94:1، 114:5)، **قلب** (ایمان و سکون کا مرکز: 13:28، 26:89) اور **فؤاد** (جذبات کی تپش کا اندرونی مرکز، جیسے موسیٰؑ کی والدہ کے لیے 28:10: ﴿وَأَصْبَحَ فُؤَادُ أُمِّ مُوسَىٰ فَارِغًا﴾)!",
+      "fa": "قرآن درون انسان را در سه لایه دقیق می‌نگرد: **صدر** (سینه — جایگاه گشایش و وسوسه: ۹۴:۱، ۱۱۴:۵)، **قلب** (مرکز ایمان و آرامش: ۱۳:۲۸، ۲۶:۸۹) و **فؤاد** (کانون پرحرارت عاطفه و دلتنگی، مانند مادر موسی ۲۸:۱۰)!",
+      "ps": "قرآن د انسان باطن په درې دقیقو پوړونو کې بیانوي: **صدر** (سینه — د پراخوالي او وسوسې ځای: ۹۴:۱، ۱۱۴:۵)، **قلب** (د ایمان او سکون مرکز: ۱۳:۲۸) او **فؤاد** (د تودو احساساتو ژور مرکز، لکه د موسیٰؑ مور ۲۸:۱۰)!"
     },
     "quranRefs": "سورة القصص (28:10) • سورة الشرح (94:1) • سورة الحج (22:46)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
@@ -935,15 +959,15 @@
       "verse": "﴿وَجَاءَ رَبُّكَ وَالْمَلَكُ صَفًّا صَفًّا﴾ (89:22)"
     },
     "body": {
-      "nb": "Forskjellen fanger selve tyngden i øyeblikket: «Ata» for letthet (16:1), «Ja'a» for overveldende tyngde og ærefrykt (89:22; 19:23).",
-      "en": "Even two verbs meaning 'came' reflect weight and intensity: 'Ata' for ease (16:1), and 'Ja'a' for gravity and awe (19:23; 89:22).",
-      "ar": "انظر كيف اختار القرآن ﴿فَأَجَاءَهَا الْمَخَاضُ إِلَىٰ جِذْعِ النَّخْلَةِ﴾ (مريم: 23) من «جاء» لشدة آلام الولادة، و﴿فَإِذَا جَاءَتِ الطَّامَّةُ الْكُبْرَىٰ﴾ لعظم الهول؛ بينما قال في الأمر الميسّر ﴿أَتَىٰ أَمْرُ اللَّهِ﴾.",
-      "so": "Quraanku wuxuu Jaa'a u adeegsadaa arrimaha culus, Ataa-na kuwa fudud.",
-      "tr": "İki fiil arasındaki bu incelik olayın ağırlığını doğrudan hissettirir.",
-      "ku": "Quran bi van du lêkeran giraniya bûyerê nîşan dide.",
-      "ur": "دو بظاہر مترادف افعال میں بھی قرآن موقع کی نزاکت اور شدت کا دقیق لحاظ رکھتا ہے۔",
-      "fa": "این تمایز لطیف، شکوه و سنگینی هر صحنه را به مخاطب منتقل می‌کند.",
-      "ps": "قرآن د دوو ورته فعلونو ترمنځ د پېښې دروندوالی په دقیق ډول ښيي."
+      "nb": "I Koranen uttrykker **«ata» (أتى)** lett, naturlig eller ubesværet ankomst (16:1; 26:89), mens **«ja'a» (جاء)** brukes om tunge, mektige eller krevende hendelser – som Dommens dag (79:34: ﴿فَإِذَا جَاءَتِ الطَّامَّةُ الْكُبْرَىٰ﴾), dødens stund (50:19) og seieren etter lang strid (110:1)!",
+      "en": "In the Quran, **\"ata\" (أتى)** conveys easy, effortless, or subtle arrival (16:1; 26:89), whereas **\"ja'a\" (جاء)** carries gravity, weight, or arduous effort—consistently chosen for the Day of Judgment (79:34: ﴿فَإِذَا جَاءَتِ الطَّامَّةُ الْكُبْرَىٰ﴾), the stupor of death (50:19), and hard-won victory (110:1)!",
+      "ar": "يُميّز القرآن الكريم بدقةٍ مذهلةٍ بين **«أَتَى»** و**«جَاءَ»** كما يشرح أ.د. فاضل السامرائي:\n• **1. «أَتَى» (المجيء اليسير السهل القريب — أو الأمر المعنوي):** ﴿**أَتَىٰ** أَمْرُ اللَّهِ فَلَا تَسْتَعْجِلُوهُ﴾ [النحل: 1]، و﴿إِلَّا مَنْ **أَتَى** اللَّهَ بِقَلْبٍ سَلِيمٍ﴾ [الشعراء: 89].\n• **2. «جَاءَ» (المجيء ذو الثقل والمشقة والأمر العظيم المهيب!):** ولذلك جاء في أهوال القيامة والموت والشدائد بلفظ «جاء» دائماً: ﴿فَإِذَا **جَاءَتِ** الطَّامَّةُ الْكُبْرَىٰ﴾ [النازعات: 34]، و﴿فَإِذَا **جَاءَتِ** الصَّاخَّةُ﴾ [عبس: 33]، و﴿وَ**جَاءَتْ** سَكْرَةُ الْمَوْتِ بِالْحَقِّ﴾ [ق: 19]، و﴿إِذَا **جَاءَ** نَصْرُ اللَّهِ وَالْفَتْحُ﴾ [النصر: 1] لأن الفتح العظيم سبقه جهادٌ وصبرٌ ثقيل!",
+      "so": "Quraanka «Ataa» (أتى) waa imaansho fudud (16:1, 26:89), halka «Jaa'a» (جاء) loo adeegsado arrimaha culus iyo dhibka weyn leh sida Qiyaamaha (79:34: ﴿فَإِذَا جَاءَتِ الطَّامَّةُ الْكُبْرَىٰ﴾), geerida (50:19) iyo guusha weyn (110:1)!",
+      "tr": "Kur'an'da «etâ» kolay ve yumuşak gelişi (16:1; 26:89), «câe» ise ağır, sarsıcı ve büyük olayları ifade eder: Kıyamet (79:34: ﴿فَإِذَا جَاءَتِ الطَّامَّةُ الْكُبْرَىٰ﴾), ölüm anı (50:19) ve büyük zafer (110:1)!",
+      "ku": "Di Quranê de «Eta» hatina hêsan (16:1; 26:89) û «Ca'e» hatina giran û mezin nîşan dide: Qiyamet (79:34), mirin (50:19) û serkeftina mezin (110:1)!",
+      "ur": "قرآن میں «اتیٰ» آسان و سہل آمد (16:1، 26:89) اور «جاء» بھاری، عظیم اور کٹھن معاملات کی آمد کے لیے آتا ہے: قیامت (79:34)، سکراتِ موت (50:19) اور عظیم فتح (110:1)!",
+      "fa": "در قرآن «أتى» برای آمدن آسان (۱۶:۱، ۲۶:۸۹) و «جاء» برای رویدادهای سنگین، سترگ و دشوار می‌آید: قیامت (۷۹:۳۴)، سکرات مرگ (۵۰:۱۹) و فتح بزرگ (۱۱۰:۱)!",
+      "ps": "په قرآن کې «أتى» د اسانه راتګ (۱۶:۱) او «جاء» د درندو او لویو پېښو لپاره راځي: قیامت (۷۹:۳۴)، د مرګ سکرات (۵۰:۱۹) او لویه بریا (۱۱۰:۱)!"
     },
     "quranRefs": "سورة النحل (16:1) • سورة الفجر (89:22–23)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
@@ -996,15 +1020,15 @@
       "verse": "﴿إِذَا قِيلَ لَكُمْ تَفَسَّحُوا فِي الْمَجَالِسِ﴾ (58:11)"
     },
     "body": {
-      "nb": "Koranen bruker «Qa'idun» om passiv vegring (5:24), men «Majalis» om ærefulle forsamlinger av kunnskap og respekt (58:11).",
-      "en": "Thus reluctant refusal uses 'Qa'idun' (5:24), while honorable gatherings of learning use 'Majalis' (58:11).",
-      "ar": "لذلك قال بنو إسرائيل المتخاذلون عن نصرة موسى ﴿إِنَّا هَاهُنَا قَاعِدُونَ﴾ تعبيراً عن التثاقل والمكث الطويل، وقال الله لخيرة المجالس العلمية والأدبية ﴿تَفَسَّحُوا فِي الْمَجَالِسِ﴾ ولم يقل «المقاعد»!",
-      "so": "Quraanku wuxuu kala saaraa fadhiga caajiska (5:24) iyo fadhiga sharafta (58:11).",
-      "tr": "Geri duranlar için «kâidûn» (5:24), ilim ve edep meclisleri için «mecâlis» (58:11) seçilmiştir.",
-      "ku": "Quran ferqa navbera rûniştina xemsar (5:24) û civînên bi rûmet (58:11) nîşan dide.",
-      "ur": "جہاد سے پیچھے رہنے والوں کے لیے 'قاعدون' (5:24) اور علمی و باوقار نشستوں کے لیے 'مجالس' (58:11) آیا ہے۔",
-      "fa": "برای سستی‌کنندگان «قاعدون» (۵:۲۴) و برای محافل علم و ادب «مجالس» (۵۸:۱۱) به کار رفته است.",
-      "ps": "د شاته پاتې کېدونکو لپاره «قاعدون» (۵:۲۴) او د علمي غونډو لپاره «مجالس» (۵۸:۱۱) کارول شوي."
+      "nb": "På klassisk arabisk betegner **«qu'ud» (القعود)** å sette seg ned fra stående eller bli sittende lenge (3:191; 5:24), mens **«julus» (الجلوس)** betegner å reise seg opp til sittende stilling eller ta plass i en ærverdig forsamling (*majlis*, 58:11: ﴿تَفَسَّحُوا فِي الْمَجَالِسِ﴾)!",
+      "en": "In classical Arabic, **\"qu'ud\" (القعود)** means moving downward from standing to prolonged sitting or staying behind (3:191; 5:24), whereas **\"julus\" (الجلوس)** means rising upward into a seated posture or attending an honored gathering (*majlis*, 58:11: ﴿تَفَسَّحُوا فِي الْمَجَالِسِ﴾)!",
+      "ar": "في العربية الفصيحة والقرآن فرقٌ هندسيٌّ وحركيٌّ بديعٌ بين **«القُعُود»** و**«الجُلُوس»**:\n• **1. «القُعُود» (الانتقال من الأعلى إلى الأسفل — أي من القيام إلى الاستقرار الطويل، أو التثاقل):** ولذلك يأتي لمن كان واقفاً ثم قعد طويلاً أو تخلّف عن العمل: ﴿فَاذْهَبْ أَنتَ وَرَبُّكَ فَقَاتِلَا إِنَّا هَاهُنَا **قَاعِدُونَ**﴾ [المائدة: 24]، و﴿يَذْكُرُونَ اللَّهَ قِيَامًا وَ**قُعُودًا**﴾ [آل عمران: 191].\n• **2. «الجُلُوس» (الانتقال من الأسفل إلى الأعلى — كالجلوس من الاضطجاع أو السجود، أو حضور المجالس العلمية!):** ولذلك سُمّي مكان العلم «مَجْلِساً» لا «مقعداً» لأن فيه ارتفاعاً ومكانة: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قِيلَ لَكُمْ تَفَسَّحُوا فِي **الْمَجَالِسِ** فَافْسَحُوا يَفْسَحِ اللَّهُ لَكُمْ﴾ [المجادلة: 11]!",
+      "so": "«Qucuud» waa fadhiisasho dheer oo taagni ka timaadda (3:191, 5:24), halka «Juluus» tahay fadhiga kor u kicid ama golaha cilmiga (Majlis, 58:11: ﴿تَفَسَّحُوا فِي الْمَجَالِسِ﴾)!",
+      "tr": "«Kuûd» ayaktan oturmaya geçip uzun süre kalmayı (3:191; 5:24), «cülûs» ise yatarken doğrulup oturmayı ve ilim meclisinde bulunmayı (Meclis, 58:11: ﴿تَفَسَّحُوا فِي الْمَجَالِسِ﴾) ifade eder!",
+      "ku": "«Qu'ûd» rûniştina ji rawestanê ya demdirêj e (3:191; 5:24), lê «Culûs» rûniştina bi rûmet a di civatên zanistê de ye (Meclîs, 58:11)!",
+      "ur": "«قعود» کھڑے ہونے سے بیٹھنے اور طویل ٹھہرنے (3:191، 5:24)، جبکہ «جلوس» لیٹنے یا سجدے سے اٹھ کر بیٹھنے اور علمی مجلس میں شرکت کو کہتے ہیں (58:11: ﴿تَفَسَّحُوا فِي الْمَجَالِسِ﴾)!",
+      "fa": "«قعود» نشستن از حالت ایستاده و ماندگاری طولانی (۳:۱۹۱، ۵:۲۴) و «جلوس» برخاستن به حالت نشسته و حضور در محفل علمی (مجلس، ۵۸:۱۱) است!",
+      "ps": "«قعود» له ولاړې څخه اوږده ناسته (۳:۱۹۱) او «جلوس» له پروتوالي څخه راپورته کېدل او په علمي مجلس کې ګډون دی (۵۸:۱۱)!"
     },
     "quranRefs": "سورة المائدة (5:24) • سورة المجادلة (58:11)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
@@ -1057,15 +1081,15 @@
       "verse": "﴿اجْتَنِبُوا كَثِيرًا مِّنَ الظَّنِّ﴾ (49:12)"
     },
     "body": {
-      "nb": "Derfor åpner Surah Al-Baqarah (2:2) med «La Rayba fih» – ingen urolig tvil eller mistanke – for å fremheve Koranens indre ro og klarhet.",
-      "en": "Surah Al-Baqarah (2:2) opens with 'La Rayba fih'—free of any uneasy doubt or suspicion—highlighting the deep serenity and certainty the Quran brings.",
-      "ar": "تأمّل مطلع سورة البقرة ﴿ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ﴾: لم يقل «لا شك فيه» فقط، بل نفى «الريب» الذي هو الشك المقترن بالاضطراب والتهمة؛ ليؤكد أن القرآن يمنح القلب طمأنينةً ويقيناً لا يعتريه اضطراب!",
-      "so": "Suuradda Al-Baqara (2:2) waxay beenisay «Rayb» si ay u muujiso xasilloonida buuxda ee Quraanka.",
-      "tr": "Bakara 2:2'nin «Lâ reybe fîh» diye başlaması, Kur'an'da kalbi tedirgin edecek hiçbir kuşku bulunmadığını vurgular.",
-      "ku": "Beqere (2:2) bi «La reybe fîh» dest pê dike da ku aramiya tam a Quranê nîşan bide.",
-      "ur": "سورۃ البقرہ (2:2) کے آغاز میں «لا ریب فیہ» فرما کر واضح کیا کہ قرآن میں کسی بے چین کرنے والے شک کی گنجائش نہیں۔",
-      "fa": "آغاز بقره (۲:۲) با «لَا رَیْبَ فِیهِ» بر آرامش و یقین کامل قرآن تأکید می‌کند.",
-      "ps": "بقره (۲:۲) په «لا ریب فیه» پیل کېږي چې د قرآن بشپړ یقین او اطمینان ښيي."
+      "nb": "Hvorfor åpner Surah Al-Baqarah (2:2) med ﴿ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ﴾ («det er ingen *rayb* i den») og ikke bare *shakk* (nøytral tvil)? **«Rayb» (الريب)** er tvil blandet med indre uro, mistanke og anklage! Koranen avviser ikke bare feil, men skjenker sjelefred og visshet (jf. Sunan at-Tirmidhi 2518). **«Zann»** betyr derimot enten sterk overbevisning (2:46) eller ubegrunnet gjetning (49:12).",
+      "en": "Why does Surah Al-Baqarah (2:2) open with ﴿ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ﴾ (\"in which there is no *rayb*\") rather than merely *shakk* (neutral doubt)? **\"Rayb\" (الريب)** is doubt tinged with anxiety, suspicion, and inner turmoil! The Quran eliminates all unease and suspicion, offering deep certainty (cf. Sunan at-Tirmidhi 2518), whereas **\"zann\"** shifts by context between firm conviction (2:46) and baseless conjecture (49:12).",
+      "ar": "اقرأ مطلع سورة البقرة وتأمّل لماذا قال الله تعالى ﴿ذَٰلِكَ الْكِتَابُ لَا **رَيْبَ** فِيهِ﴾ [البقرة: 2] ولم يقل «لا شكّ فيه»!\n• **1. «الشَّكّ»:** تردّدٌ ذهنيٌّ محايدٌ بين أمرين بلا قلقٍ ولا تهمة.\n• **2. «الظَّنّ»:** قد يكون غالباً راجحاً يقارب اليقين ﴿الَّذِينَ يَظُنُّونَ أَنَّهُم مُّلَاقُو رَبِّهِمْ﴾ [البقرة: 46]، وقد يكون وهماً وتخرّصاً ﴿إِنَّ بَعْضَ الظَّنِّ إِثْمٌ﴾ [الحجرات: 12].\n• **3. «الرَّيْب» (أشدّ وأخطر: شكٌّ ممزوجٌ بالقلق والتهمة واضطراب النفس!):** فنفى الله عن القرآن «الريب» تماماً؛ لأنه كتابٌ يورث الطمأنينة واليقين ويدفع كل تهمةٍ وقلق! وفي الحديث الصحيح: «دَعْ مَا يَرِيبُكَ إِلَى مَا لَا يَرِيبُكَ» (الترمذي 2518)!",
+      "so": "Suuradda Al-Baqarah (2:2): ﴿ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ﴾! «Shakk» waa shaki caadi ah, laakiin **«Rayb»** waa shaki ay weheliso welwel, tuhun iyo qasnaan qalbi — Quraankuna wuu ka madax bannaan yahay tuhun iyo welwel kasta (Tirmidhi 2518)!",
+      "tr": "Bakara (2:2) neden «lâ şekke» değil ﴿لَا رَيْبَ فِيهِ﴾ buyurur? «Şek» yalın tereddüttür; **«reyb»** ise huzursuzluk, kuşku ve töhmet barındıran derin şüphedir — Kur'an her türlü kuşku ve tedirginlikten uzaktır (Tirmizi 2518)!",
+      "ku": "Çima Beqere (2:2) dibêje ﴿لَا رَيْبَ فِيهِ﴾? «Şek» gumana sade ye, lê **«Reyb»** gumana tevî tirs, tomet û bêaramiya dil e — Quran ji her tomet û gumanê paqij e (Tirmizî 2518)!",
+      "ur": "سورۃ البقرہ (2:2) میں «لا شک» کے بجائے ﴿لَا رَيْبَ فِيهِ﴾ کیوں فرمایا؟ «شک» محض ذہنی تردد ہے، جبکہ **«ریب»** بے چینی، تہمت اور قلبی اضطراب والا شک ہے — قرآن ہر تہمت اور اضطراب سے پاک ہے (ترمذی 2518)!",
+      "fa": "چرا بقره (۲:۲) فرمود ﴿لَا رَيْبَ فِيهِ﴾ و نگفت «لا شک»؟ «شک» تردید ساده است، اما **«ریب»** تردید آمیخته با اضطراب و بدگمانی است — قرآن سرچشمه یقین و آرامش است (ترمذی ۲۵۱۸)!",
+      "ps": "ولې البقره (۲:۲) وفرمایل ﴿لَا رَيْبَ فِيهِ﴾؟ «شک» ساده تردد دی، خو **«ریب»** له اضطراب او تهمت سره ګډ شک دی — قرآن له هر تهمت او اضطرابه پاک دی (ترمذي ۲۵۱۸)!"
     },
     "quranRefs": "سورة البقرة (2:2) • سورة الحجرات (49:12)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
@@ -1118,15 +1142,15 @@
       "verse": "﴿وَلَا تُبَذِّرْ تَبْذِيرًا ۝ إِنَّ الْمُبَذِّرِينَ كَانُوا إِخْوَانَ الشَّيَاطِينِ﴾ (17:26–27)"
     },
     "body": {
-      "nb": "Koranen advarer mot Israf ved mat og drikke (7:31), men bruker det strengere ordet Tabdhir om å ødsle verdier i fordervelse (17:27).",
-      "en": "Notice how 7:31 warns against 'Israf' in lawful eating and drinking, whereas 17:26–27 reserves the harsher condemnation of 'Tabdhir' for scattering resources into corruption or sheer waste.",
-      "ar": "ولهذا قرن القرآن الإسراف بالطعام والشراب المباح ﴿كُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا﴾؛ أما حين نهى عن التبذير وصف أهله بـ﴿إِخْوَانَ الشَّيَاطِينِ﴾ لأن التبذير صرفٌ للمال في الفساد أو إتلافٌ له بلا نفع أصلاً!",
-      "so": "Quraanku wuxuu kala saaray xad-dhaafka cuntada (7:31) iyo khasaarinta hantida (17:27).",
-      "tr": "A'râf 7:31'de helal nimetlerde «israf»tan, İsrâ 17:27'de ise malı batıl yola saçan «tebzîr»den sakındırılır.",
-      "ku": "Quran di xwarinê de ji «îsrafê» (7:31) û di heramê de ji «tebzîrê» (17:27) hişyar dike.",
-      "ur": "الاعراف (7:31) میں کھانے پینے میں 'اسراف' سے اور الاسراء (17:27) میں فضول و ناجائز 'تبذیر' سے سختی سے منع کیا گیا ہے۔",
-      "fa": "در اعراف (۷:۳۱) از «اسراف» در خوراک و در اسراء (۱۷:۲۷) از «تبذیر» و هدر دادن ثروت نهی شده است.",
-      "ps": "په اعراف (۷:۳۱) کې له اسراف او په اسراء (۱۷:۲۷) کې له تبذیر څخه سخت منع شوې ده."
+      "nb": "Koranen skiller skarpt mellom **«israf» (sløsing/overdrivelse)** – å overskride måtehold i tillatte ting som mat og drikke (7:31: ﴿وَلَا تُسْرِفُوا﴾) – og **«tabdhir» (ødsling)** – å strø penger bort på det som er forbudt, meningsløst eller skadelig, selv i små beløp (17:26–27: ﴿إِنَّ الْمُبَذِّرِينَ كَانُوا إِخْوَانَ الشَّيَاطِينِ﴾)!",
+      "en": "The Quran distinguishes precisely between **\"israf\" (extravagance)**—exceeding moderation in lawful things like food and drink (7:31: ﴿وَلَا تُسْرِفُوا﴾)—and **\"tabdhir\" (squandering)**—spending wealth in unlawful, wasteful, or harmful avenues, even in small amounts (17:26–27: ﴿إِنَّ الْمُبَذِّرِينَ كَانُوا إِخْوَانَ الشَّيَاطِينِ﴾)!",
+      "ar": "يُفرّق القرآن بدقةٍ تشريعيةٍ واقتصاديةٍ بين **«الإِسْرَاف»** و**«التَّبْذِير»**:\n• **1. «الإِسْرَاف» (مجاوزةُ الحدّ في الإنفاق المباح!):** كالأكل والشرب واللباس الزائد عن الحاجة: ﴿وَكُلُوا وَاشْرَبُوا وَلَا **تُسْرِفُوا** إِنَّهُ لَا يُحِبُّ الْمُسْرِفِينَ﴾ [الأعراف: 31] — فالمسرف يُنفق في حلالٍ لكنه يتجاوز الاعتدال!\n• **2. «التَّبْذِير» (أشدّ وأخطر: بذرُ المال وتفريقه في غير حقه أو في الحرام والعبث!):** مأخوذٌ من «بَذْر الحب» وتفريقه في الأرض، حتى لو كان المبلغ قليلاً في معصيةٍ فهو تبذير! ولذلك شدّد الله العقوبة المعنوية على المبذرين: ﴿وَلَا **تُبَذِّرْ** تَبْذِيرًا ۝ إِنَّ **الْمُبَذِّرِينَ** كَانُوا إِخْوَانَ الشَّيَاطِينِ﴾ [الإسراء: 26–27]!",
+      "so": "«Israaf» waa xad-dhaafka waxa xalaasha ah sida cuntada (7:31: ﴿وَلَا تُسْرِفُوا﴾), halka «Tabdiir» tahay ku bixinta maalka meel xaraan ah ama macno darro ah xitaa hadday yar tahay (17:26–27: ﴿إِنَّ الْمُبَذِّرِينَ كَانُوا إِخْوَانَ الشَّيَاطِينِ﴾)!",
+      "tr": "«İsraf» helal nimetlerde (yeme-içmede) ölçüyü aşmaktır (7:31: ﴿وَلَا تُسْرِفُوا﴾); «tebzîr» ise malı az bile olsa haram ve anlamsız yerlere saçıp savurmaktır (17:26–27: ﴿إِنَّ الْمُبَذِّرِينَ كَانُوا إِخْوَانَ الشَّيَاطِينِ﴾)!",
+      "ku": "«Îsraf» derbaskirina sînor e di tiştên helal de (7:31), lê «Tebzîr» xerckirina mal di rêya heram û bêwate de ye (17:26–27: ﴿إِنَّ الْمُبَذِّرِينَ كَانُوا إِخْوَانَ الشَّيَاطِينِ﴾)!",
+      "ur": "«اسراف» جائز اور حلال چیزوں میں حد سے بڑھنا ہے (7:31: ﴿وَلَا تُسْرِفُوا﴾)، جبکہ «تبذیر» ناجائز یا بے فائدہ کاموں میں مال اڑانا ہے خواہ تھوڑا ہی ہو (17:26–27: ﴿إِنَّ الْمُبَذِّرِينَ كَانُوا إِخْوَانَ الشَّيَاطِينِ﴾)!",
+      "fa": "«اسراف» زیاده‌روی در امور حلال است (۷:۳۱: ﴿وَلَا تُسْرِفُوا﴾)، اما «تبذیر» پاشیدن مال در راه حرام یا بیهوده است هرچند اندک باشد (۱۷:۲۶–۲۷: ﴿إِنَّ الْمُبَذِّرِينَ كَانُوا إِخْوَانَ الشَّيَاطِينِ﴾)!",
+      "ps": "«اسراف» په حلالو شیانو کې له حده تېرېدل دي (۷:۳۱)، خو «تبذیر» په حرام یا بې‌ځایه کار کې مال لګول دي (۱۷:۲۶–۲۷: ﴿إِنَّ الْمُبَذِّرِينَ كَانُوا إِخْوَانَ الشَّيَاطِينِ﴾)!"
     },
     "quranRefs": "سورة الأعراف (7:31) • سورة الإسراء (17:26–27)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
@@ -1179,19 +1203,43 @@
       "verse": "﴿لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ﴾ (14:7)"
     },
     "body": {
-      "nb": "Derfor åpner Koranen med «Al-Hamdu lillah» (1:2) – som omfatter både Guds evige fullkommenhet og takk for enhver gave – mens «Shukr» knyttes til økning av velsignelser (14:7).",
-      "en": "That is why the Quran opens with 'Al-Hamdu lillah' (1:2) rather than mere praise or thanks: 'Hamd' unites awe of Allah's own perfection with loving gratitude in every circumstance!",
-      "ar": "لذلك افتُتح القرآن بـ﴿الْحَمْدُ لِلَّهِ﴾ لا «الشكر لله» ولا «المدح لله»؛ لأن «المدح» قد يُقال للجماد وبغير محبة، و«الشكر» يكون على النعمة الخاصة فقط؛ أما «الحمد» فيجمع بين الثناء على صفات الله الكاملة في ذاته، وبين شكره على نعمه بمحبة وإجلال في كل حال!",
-      "so": "Quraanku wuxuu ku bilowday Alxamdulillaah (1:2) oo kulmisa amaanta iyo mahadnaqa.",
-      "tr": "Kur'an'ın «Elhamdülillah» (1:2) ile başlaması hem mutlak kemali hem şükrü kuşatmasındandır.",
-      "ku": "Quran bi «Elhemdulîllah» dest pê dike ku hem pesin û hem spasiyê digire nav xwe.",
-      "ur": "قرآن کا آغاز 'الحمد للہ' (1:2) سے ہوا کیونکہ حمد میں ذاتی کمال کی تعریف اور نعمتوں کا شکر دونوں شامل ہیں۔",
-      "fa": "آغاز قرآن با «الحمد لله» (۱:۲) هم ستایش کمال مطلق و هم سپاسگزاری را در بر می‌گیرد.",
-      "ps": "قرآن په «الحمد لله» (۱:۲) پیل شوی ځکه حمد هم ستاینه او هم شکر رانغاړي."
+      "nb": "Hvorfor åpner Koranen med ﴿الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾ (1:2) og ikke *shukr* eller *madh*? **Madh** kan gis til døde ting eller av smiger; **Shukr** (34:13) er takknemlighet spesifikt for mottatte gaver; **Hamd** derimot er kjærlighetsfull lovprisning av Allah både for Hans fullkomne vesen og for Hans gaver – i medgang som i motgang!",
+      "en": "Why does the Quran open with ﴿الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾ (1:2) rather than *shukr* or *madh*? **Madh** can be spoken of lifeless objects or out of flattery; **Shukr** (34:13) responds specifically to blessings received; **Hamd** uniquely unites loving adoration of God's own perfection with praise for His favors—in ease and hardship alike!",
+      "ar": "لماذا افتتح الله القرآن الكريم وسورة الفاتحة بـ﴿**الْحَمْدُ** لِلَّهِ رَبِّ الْعَالَمِينَ﴾ [الفاتحة: 2] ولم يفتتحه بـ«الشكر لله» أو «المدح لله»؟\n• **1. «المَدْح»:** قد يكون للحيّ وللجماد (تمدح لؤلؤةً أو جبلاً)، وقد يكون بلسانٍ بلا محبةٍ حقيقية (كتملّق الشعراء للملوك)!\n• **2. «الشُّكْر»:** يكون بالقلب واللسان والجوارح ﴿اعْمَلُوا آلَ دَاوُودَ شُكْرًا﴾ [سبأ: 13]، لكنه **لا يكون إلا في مقابلة نعمةٍ وصلتك**!\n• **3. «الحَمْد» (أشرف وأكمل):** هو الثناء على الله **بمحبةٍ وتعظيمٍ** على صفات كماله الذاتية (سواء أعطاك أم منعك!) وعلى نعمه الظاهرة والباطنة؛ فالمؤمن يقول «الحمد لله» في السراء والضراء!",
+      "so": "«Madx» waxaa lagu ammaani karaa xitaa wax aan noolayn, «Shukri» waa mahadnaqa nimcada la helay (34:13), halka «Xamdi» (1:2: ﴿الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾) yahay ammaan jacayl iyo weynayn leh oo sifooyinka Alle iyo nimcadiisa labadaba kulmisa!",
+      "tr": "«Medih» cansız varlıklara veya menfaat için de yapılabilir; «şükür» yalnızca verilen nimete karşılıktır (34:13); «hamd» ise sevgi ve tazimle hem Allah'ın zati kemaline hem nimetlerine övgüdür (Fatiha 1:2)!",
+      "ku": "«Medh» ji bo tiştên bêcan jî dibe, «Şukir» tenê li hember nîmetê ye (34:13), lê «Hemd» pesindana bi hezkirin û rûmetê ya kemala Xwedê ye di xweşî û nexweşiyê de (1:2)!",
+      "ur": "«مدح» بے جان چیزوں کی بھی ہو سکتی ہے، «شکر» صرف نعمت کے بدلے ہوتا ہے (34:13)، جبکہ «حمد» محبت و تعظیم کے ساتھ اللہ کی صفاتِ کمال اور نعمتوں دونوں کی ثنا ہے (الفاتحہ 1:2)!",
+      "fa": "«مدح» ممکن است بدون محبت باشد، «شکر» تنها در برابر نعمت است (۳۴:۱۳)، اما «حمد» ستایش عاشقانه کمال ذاتی و نعمت‌های الهی در خوشی و سختی است (فاتحه ۱:۲)!",
+      "ps": "«مدح» د بې‌جانه شیانو هم کېدای شي، «شکر» یوازې د نعمت په مقابل کې دی (۳۴:۱۳)، خو «حمد» له مینې او تعظیم سره د الله د کمال او نعمتونو ستاینه ده (۱:۲)!"
     },
     "quranRefs": "سورة الفاتحة (1:2) • سورة إبراهيم (14:7)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
-    "nextId": "lex_16_dhanb_ithm"
+    "nextId": "lex_16_dhanb_ithm",
+    "scholarQuote": {
+      "author": {
+        "nb": "Imam Ibn al-Qayyim & Prof. Al-Samarrai — Lovprisning og takknemlighet",
+        "en": "Imam Ibn al-Qayyim & Prof. Al-Samarrai — Praise and Gratitude",
+        "ar": "الإمام ابن القيم وأ.د. فاضل السامرائي — الفرق بين الحمد والشكر",
+        "so": "Imaam Ibnu Qayyim & Prof. Al-Samarrai — Xamdiga iyo Shukriga",
+        "tr": "İmam İbn Kayyım & Prof. es-Sâmerrâî — Hamd ve Şükür",
+        "ku": "Îmam Îbn Qeyîm & Prof. es-Samerraî — Hemd û Şukir",
+        "ur": "امام ابن القیمؒ و ڈاکٹر فاضل السامرائی — حمد اور شکر کا فرق",
+        "fa": "امام ابن قیم و دکتر فاضل السامرائی — تفاوت حمد و شکر",
+        "ps": "امام ابن القیم او ډاکټر فاضل السامرایي — د حمد او شکر توپیر"
+      },
+      "text": {
+        "nb": "«Shukr (takknemlighet) gis som svar på en mottatt gave, mens Hamd (lovprisning) omfatter både takk for gaver og kjærlighetsfull beundring av Guds fullkomne egenskaper i seg selv!»",
+        "en": "\"Shukr (gratitude) responds to a received favor, whereas Hamd (praise) encompasses both gratitude for blessings and loving adoration of God's own perfection!\"",
+        "ar": "«الشكرُ لا يكون إلا في مقابلة نعمة، أما الحمدُ فيكون على النعمة وعلى صفات الكمال الذاتية مع المحبة والتعظيم؛ ولذلك افتُتِح القرآن بـ﴿الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾!»",
+        "so": "«Shukrigu waa abaal-gudka nimcada, halka Xamdigu yahay ammaanta sifooyinka kaamilka ah ee Alle oo jacayl iyo weynayn leh!»",
+        "tr": "«Şükür yalnızca bir nimete karşılık yapılır; hamd ise hem nimetlere hem de Allah'ın zati kemal sıfatlarına sevgi ve tazimle övgüdür!»",
+        "ku": "«Şukir tenê li hember nîmetê ye, lê Hemd pesindana sifatên kemal ên Xwedê ye bi hezkirin û rûmetê!»",
+        "ur": "«شکر صرف نعمت کے بدلے ہوتا ہے، جبکہ حمد نعمت اور اللہ کی ذاتی صفاتِ کمال دونوں پر محبت و تعظیم کے ساتھ ثنا کو کہتے ہیں!»",
+        "fa": "«شکر تنها در برابر نعمت است، اما حمد ستایش عاشقانه صفات کمال الهی و نعمت‌های او هر دو را در بر می‌گیرد!»",
+        "ps": "«شکر یوازې د نعمت په مقابل کې وي، خو حمد د نعمت او د الله د کمال صفتونو دواړو ستاینه ده له مینې او تعظیم سره!»"
+      }
+    }
   },
   {
     "id": "lex_16_dhanb_ithm",
@@ -1240,15 +1288,15 @@
       "verse": "﴿بَلَىٰ مَن كَسَبَ سَيِّئَةً وَأَحَاطَتْ بِهِ خَطِيئَتُهُ﴾ (2:81)"
     },
     "body": {
-      "nb": "Koranens håpsvers (39:53) bruker «Dhunub» for å forsikre at enhver synd og dens følge viskes ut ved oppriktig anger.",
-      "en": "In the grand verse of hope (39:53), Allah promises to forgive all 'Dhunub,' wiping away every trailing consequence upon sincere repentance.",
-      "ar": "ولذلك في آية الرجاء العظمى قال سبحانه ﴿إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا﴾ ليُطمئنك أن كل ذنبٍ وتبعاته تُمحى بالتوبة، بينما حذّر من «الإثم» المثقِّل للقلب في الخمر والميسر والعدوان ﴿فِيهِمَا إِثْمٌ كَبِيرٌ﴾.",
-      "so": "Alle wuxuu ballanqaaday inuu dhaafo dhammaan danbiyada (39:53).",
-      "tr": "Zümer 39:53'te «Allah bütün zünûbu bağışlar» müjdesi tüm sonuçların silineceğini bildirir.",
-      "ku": "Di Zumer (39:53) de mizgîniya efûkirina hemû gunehan heye.",
-      "ur": "الزمر (39:53) میں تمام ذنوب کی مغفرت کی بشارت دی گئی ہے۔",
-      "fa": "در زمر (۳۹:۵۳) مژده آمرزش همه ذنوب و پیامدهای آن با توبه داده شده است.",
-      "ps": "په زمر (۳۹:۵۳) کې د ټولو ګناهونو د بښنې زېری ورکړل شوی دی."
+      "nb": "Koranen skiller presist mellom tre ord for synd: **«Dhanb» (الذنب)** er en synd som etterlater en følge – ofte nevnt sammen med tilgivelse (39:53). **«Ithm» (الإثم)** er en overtredelse som tynger sjelen og bremser den fra det gode (6:120). **«Khati'ah» (الخطيئة)** er en bevisst, vedvarende synd som omringer hjertet (2:81) – i motsetning til utilsiktet feil (*khata'*, 33:5)!",
+      "en": "The Quran distinguishes three terms for sin: **\"Dhanb\" (الذنب)** is a sin carrying a trailing consequence—frequently paired with Allah's forgiveness (39:53). **\"Ithm\" (الإثم)** is a transgression that weighs down and slows the soul from goodness (6:120). **\"Khati'ah\" (الخطيئة)** is a deliberate, persistent sin that surrounds the heart (2:81)—distinct from an unintended mistake (*khata'*, 33:5)!",
+      "ar": "يُفرّق القرآن الكريم بين ثلاثة ألفاظٍ للمخالفة بدقةٍ تربويةٍ مدهشة:\n• **1. «الذَّنْب» (ما يترك أثراً وعاقبةً تُلاحق صاحبه):** مأخوذٌ من «ذَنَب الشيء» (أثره وتبعته)، ويأتي غالباً مع المغفرة والتوبة: ﴿إِنَّ اللَّهَ يَغْفِرُ **الذُّنُوبَ** جَمِيعًا﴾ [الزمر: 53].\n• **2. «الإِثْم» (المعصية التي تُبطّئ صاحبها وتُثقله عن الخير):** مأخوذٌ من «الإبطاء والتقصير»، كالكبائر التي تُقعد العبد عن الطاعات: ﴿وَذَرُوا ظَاهِرَ **الْإِثْمِ** وَبَاطِنَهُ﴾ [الأنعام: 120].\n• **3. «الخَطِيئَة» (الذنب المتعمّد المستمرّ الذي يُحيط بقلب صاحبه):** بخلاف «الخطأ» غير المقصود (الذي لا إثم فيه 33:5): ﴿بَلَىٰ مَن كَسَبَ سَيِّئَةً وَأَحَاطَتْ بِهِ **خَطِيئَتُهُ**﴾ [البقرة: 81]!",
+      "so": "«Danbi» waa gaf raad reeba oo toobad lagu tirtiro (39:53), «Ithm» waa dembi culeys ku rida qalbiga oo khayrka ka dib dhiga (6:120), «Khadī'ah» waa dembi ula kac ah oo joogto ah (2:81) oo ka duwan khaladka aan ula kaca ahayn (33:5)!",
+      "tr": "«Zenb» iz ve sonuç bırakan günah (39:53); «ism» insanı hayırdan alıkoyup ağırlaştıran günah (6:120); «hatîe» ise kasıtsız hatadan (33:5) farklı olarak kalbi kuşatan bilinçli ve ısrarlı günahtır (2:81)!",
+      "ku": "«Zenb» gunehê ku şop dihêle (39:53); «Îsm» gunehê ku mirov ji qenciyê giran dike (6:120); «Xetî'e» gunehê bi zanebûn û berdewam e (2:81) ne şaşiya bêhemd (33:5)!",
+      "ur": "«ذنب» وہ گناہ جس کا انجام پیچھا کرے (39:53)، «اثم» وہ گناہ جو نیکی سے سست کر دے (6:120)، اور «خطیئہ» عمداً و مسلسل کیا جانے والا گناہ ہے (2:81) جو غیر ارادی خطا (33:5) سے مختلف ہے!",
+      "fa": "«ذنب» گناهی است که پیآمد آن دنباله‌رو است (۳۹:۵۳)، «اثم» گناهی که انسان را از خیر بازمی‌دارد (۶:۱۲۰)، و «خطیئه» گناه آگاهانه و مداوم است (۲:۸۱) نه خطای سهوی (۳۳:۵)!",
+      "ps": "«ذنب» هغه ګناه ده چې پایله یې تعقیبوي (۳۹:۵۳)، «اثم» هغه ګناه ده چې انسان له خیره شاته کوي (۶:۱۲۰)، او «خطیئه» قصدي او دوامداره ګناه ده (۲:۸۱) نه سهوي تېروتنه (۳۳:۵)!"
     },
     "quranRefs": "سورة الزمر (39:53) • سورة البقرة (2:81)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
@@ -1301,15 +1349,15 @@
       "verse": "﴿وَلَا تَأْخُذْكُم بِهِمَا رَأْفَةٌ فِي دِينِ اللَّهِ﴾ (24:2)"
     },
     "body": {
-      "nb": "Derfor sier 24:2 ved rettshåndhevelse «la ikke Ra'fah (følelsesmessig bløthet) hindre rettferdighet» – ikke «Rahmah», fordi rettferdighet i seg selv er sann barmhjertighet for hele samfunnet!",
-      "en": "That is why 24:2 states regarding justice 'do not let Ra'fah (soft pity) deter you'—never negating 'Rahmah,' because true justice is itself mercy for society!",
-      "ar": "لذلك عند إقامة العدل والحدود قال تعالى ﴿وَلَا تَأْخُذْكُم بِهِمَا رَأْفَةٌ﴾ ولم يقل «رحمة»؛ لأن الرأفة عاطفةُ رقّة تمنعك من إيلام الجاني، بينما إقامة العدل فيها «رحمة» حقيقية بالمجتمع بل وبالجاني نفسه لتطهيره!",
-      "so": "Quraanku (24:2) caddaaladda kama reebin Raxmah ee wuxuu ka reebay Ra'fah jilicsan.",
-      "tr": "Nûr 24:2'de adaleti uygularken «rahmet» değil «re'fet» (duygusal acıma) engellenmiştir; çünkü adalet toplum için gerçek rahmettir.",
-      "ku": "Di Nûr (24:2) de dadwerî bi xwe rehmet e ji bo civakê.",
-      "ur": "النور (24:2) میں عدل کے قیام پر «رأفت» (جذباتی نرمی) سے روکا گیا، «رحمت» سے نہیں کیونکہ عدل خود معاشرے کے لیے رحمت ہے۔",
-      "fa": "در نور (۲۴:۲) هنگام اجرای عدالت از «رأفت» احساسی نهی شده نه از «رحمت»، زیرا عدالت خود عین رحمت برای جامعه است.",
-      "ps": "په نور (۲۴:۲) کې د عدل پر مهال له احساساتي «رأفت» منع شوې نه له رحمت څخه، ځکه عدل پخپله رحمت دی."
+      "nb": "Koranen forener **«ra'fah»** og **«rahmah»** i ﴿بِالْمُؤْمِنِينَ رَءُوفٌ رَّحِيمٌ﴾ (9:128). **«Ra'fah» (الرأفة)** er den ømmeste, umiddelbare medfølelsen som fjerner smerte og skade; **«Rahmah» (الرحمة)** er langt videre (7:156: ﴿وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ﴾) – den omfatter alt som bringer varig godt, selv når visdom krever fasthet eller en bitter medisin!",
+      "en": "The Quran pairs **\"ra'fah\"** and **\"rahmah\"** in ﴿بِالْمُؤْمِنِينَ رَءُوفٌ رَّحِيمٌ﴾ (9:128). **\"Ra'fah\" (الرأفة)** is the tenderest, immediate compassion that wards off pain and harm; **\"Rahmah\" (الرحمة)** is broader and more comprehensive (7:156: ﴿وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ﴾)—encompassing everything that brings lasting good, even when wisdom requires firm discipline or bitter medicine!",
+      "ar": "جمع الله بين **«الرَّأْفَة»** و**«الرَّحْمَة»** في وصف نفسه ووصف نبيه ﷺ: ﴿بِالْمُؤْمِنِينَ **رَءُوفٌ رَّحِيمٌ**﴾ [التوبة: 128]! فما الفرق اللطيف بينهما؟\n• **1. «الرَّأْفَة» (أرقّ درجات الرحمة في دفع الضرر والألم فوراً):** وهي خاصةٌ بدفع المكروه والشفقة الفائقة؛ ولذلك قدّمها الله على الرحمة في ﴿رَءُوفٌ رَّحِيمٌ﴾، ولم ترد «الرأفة» في القرآن إلا للمؤمنين أو في إزالة الأذى، بل وجاءت في آية الحدّ (النور: 2) للنهي عن العاطفة المفرطة التي تُعطّل العدل: ﴿وَلَا تَأْخُذْكُم بِهِمَا **رَأْفَةٌ** فِي دِينِ اللَّهِ﴾!\n• **2. «الرَّحْمَة» (أوسع وأشمل — تجلب الخير والمصلحة وتدفع الضرر معاً!):** فهي تشمل الخلق كلهم ﴿وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ﴾ [الأعراف: 156]، وقد تكون الرحمة الحقيقية أحياناً في الدواء المرّ أو التأديب الحكيم الذي يحفظ المصلحة، بينما الرأفة هي الحنان الرقيق الفوري!",
+      "so": "«Ra'fah» waa naxariista ugu jilicsan ee degdegga ah ee xanuunka ka celisa, halka «Raxmah» (7:156: ﴿وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ﴾) ay ka ballaaran tahay oo ay kulmiso wax kasta oo dan iyo khayr waara keena (9:128)!",
+      "tr": "«Re'fet» acıyı ve zararı anında gideren en ince şefkattir (9:128); «rahmet» ise çok daha geniştir (7:156: ﴿وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ﴾) ve bazen acı bir ilaç gibi kalıcı fayda sağlayan hikmetli tedbirleri de kapsar!",
+      "ku": "«Re'fet» dilovaniya herî nazik e ji bo dûrxistina êşê (9:128); «Rehmet» firehtir e (7:156) û her tiştê ku qenciya mayînde tîne dihewîne!",
+      "ur": "«رافت» تکلیف دور کرنے والی نہایت رقیق شفقت ہے (9:128)، جبکہ «رحمت» زیادہ وسیع ہے (7:156: ﴿وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ﴾) جو دائمی بھلائی کے لیے بعض اوقات کڑوی دوا کی طرح حکمت آمیز تدبیر کو بھی شامل ہوتی ہے!",
+      "fa": "«رأفت» لطیف‌ترین مهربانی برای دفع فوری رنج است (۹:۱۲۸)، اما «رحمت» فراگیرتر است (۷:۱۵۶) و هر آنچه خیر پایدار می‌آورد — حتی داروی تلخ حکیمانه — را در بر می‌گیرد!",
+      "ps": "«رأفت» د درد د ژر لرې کولو تر ټولو نرمه مهرباني ده (۹:۱۲۸)، خو «رحمت» پراخ دی (۷:۱۵۶) او هر هغه څه رانغاړي چې تلپاتې خیر راولي!"
     },
     "quranRefs": "سورة التوبة (9:128) • سورة النور (24:2)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",
@@ -1362,15 +1410,15 @@
       "verse": "﴿وَأَنَّ هَٰذَا صِرَاطِي مُسْتَقِيمًا فَاتَّبِعُوهُ ۖ وَلَا تَتَّبِعُوا السُّبُلَ﴾ (6:153)"
     },
     "body": {
-      "nb": "I 6:153 står «Min rette vei (Sirati)» i entall mens «stiene (as-Subul)» står i flertall: Guds vei er én, mens avveiene er mange.",
-      "en": "In 6:153, 'My straight path (Sirati)' is strictly singular while 'the scattered paths (as-Subul)' are plural—capturing the unity of divine guidance versus fragmented distractions.",
-      "ar": "تأمّل سورة الأنعام (6:153): جاء «صراطي» مفرداً وجاءت «السُّبل» جمعاً ﴿وَلَا تَتَّبِعُوا السُّبُلَ فَتَفَرَّقَ بِكُمْ عَن سَبِيلِهِ﴾؛ لأن طريق الله واحد مستقيم واضح، بينما طرق الأهواء والضلال متشعبة متفرقة!",
-      "so": "Waddada xaqqa ahi waa hal (Siraad), waddooyinka baadilkuna waa badan yihiin (Subul).",
-      "tr": "En'âm 6:153'te «dosdoğru yolum» (sırâtî) tekil, sapkın yollar (sübül) çoğuldur.",
-      "ku": "Rêya Xwedê yek e (Sîrat) lê rêyên şaş pir in (Subul).",
-      "ur": "الانعام (6:153) میں 'صراطی' واحد اور 'السبل' جمع آیا کیونکہ حق کا راستہ ایک اور گمراہی کی راہیں بے شمار ہیں۔",
-      "fa": "در انعام (۶:۱۵۳) راه الهی مفرد (صراطی) و راه‌های انحرافی جمع (السبل) آمده است.",
-      "ps": "په انعام (۶:۱۵۳) کې «صراطي» مفرد او «السبل» جمع راغلي دي."
+      "nb": "Et slående språklig mønster i Koranen: **«Al-Sirat» (الصراط)** – den rette hovedveien til Gud – forekommer **alltid kun i entall** i hele Koranen, fordi sannhetens vei er én (1:6; 6:153: ﴿وَأَنَّ هَٰذَا صِرَاطِي مُسْتَقِيمًا فَاتَّبِعُوهُ﴾)! **«Al-Sabil» (السبيل)** derimot forekommer både i entall og flertall (**subul**), både om de mange stiene til godhet (29:69) og de splittede avveiene (6:153: ﴿وَلَا تَتَّبِعُوا السُّبُلَ﴾)!",
+      "en": "A remarkable structural pattern in the Quran: **\"Al-Sirat\" (الصراط)**—the straight highway of truth to God—appears **exclusively in the singular** throughout the entire Quran because truth is one (1:6; 6:153: ﴿وَأَنَّ هَٰذَا صِرَاطِي مُسْتَقِيمًا فَاتَّبِعُوهُ﴾)! **\"Al-Sabil\" (السبيل)**, by contrast, appears in both singular and plural (**subul**), representing either the diverse avenues of goodness (29:69) or the fragmented paths of deviation (6:153: ﴿وَلَا تَتَّبِعُوا السُّبُلَ﴾)!",
+      "ar": "انظر إلى هذا الإعجاز العددي واللغوي المذهل الذي يقف عنده أ.د. فاضل السامرائي:\n• **1. «الصِّرَاط» (دائماً بالمفرد في القرآن كله — لم يُجمع قط!):**\nلأن «الصراط المستقيم» — طريق الحق والتوحيد إلى الله — **واحدٌ لا يتعدّد**، واسعٌ واضحٌ مستقيمٌ لا عوج فيه: ﴿اهْدِنَا **الصِّرَاطَ** الْمُسْتَقِيمَ﴾ [الفاتحة: 6]، و﴿وَأَنَّ هَٰذَا **صِرَاطِي** مُسْتَقِيمًا فَاتَّبِعُوهُ﴾ [الأنعام: 153]!\n• **2. «السَّبِيل» (يأتي مفرداً ويأتي جمعاً «سُبُل»!):**\nلأنه يشمل الطرق الفرعية الكثيرة — إما سبل الخير المتنوعة (الصلاة، البر، العلم، الصدقة) التي تصبّ كلها في الصراط الواحد: ﴿لَنَهْدِيَنَّهُمْ **سُبُلَنَا**﴾ [العنكبوت: 69]، وإما سبل الضلال المتفرقة التي حذّر منها القرآن في نفس الآية: ﴿وَلَا تَتَّبِعُوا **السُّبُلَ** فَتَفَرَّقَ بِكُمْ عَن سَبِيلِهِ﴾ [الأنعام: 153]!",
+      "so": "«Siraad» (الصراط — jidka toosan ee xaqa) mar walba wuxuu Quraanka ku yimaadaa **keli** maxaa yeelay xaqa waa mid keliya (1:6, 6:153); halka «Sabiil» uu ku yimaado keli iyo wadar (**Subul**) sida waddooyinka kala duwan ee khayrka (29:69) ama kuwa baadida (6:153: ﴿وَلَا تَتَّبِعُوا السُّبُلَ﴾)!",
+      "tr": "«Sırât» (dosdoğru hak yolu) Kur'an'da **daima tekil** gelir çünkü hakikat tektir (1:6; 6:153); «sebîl» ise hem tekil hem çoğul (**sübül**) gelir — hayrın çeşitli kollarını (29:69) veya ayrılık yollarını (6:153: ﴿وَلَا تَتَّبِعُوا السُّبُلَ﴾) anlatır!",
+      "ku": "«Sîrat» (rêya rast a heqiyê) di Quranê de **her tim yekjimar** e ji ber ku rastî yek e (1:6; 6:153); lê «Sebîl» hem yekjimar hem pirjimar (**Subul**) tê ji bo rêyên cuda yên qenciyê (29:69) yan rêyên şaş (6:153)!",
+      "ur": "«صراط» (راہِ حق) پورے قرآن میں **ہمیشہ واحد** آیا ہے کیونکہ حق کا راستہ ایک ہی ہے (1:6، 6:153)؛ جبکہ «سبیل» واحد اور جمع (**سبل**) دونوں آتا ہے — نیکی کی مختلف راہیں (29:69) یا گمراہی کی متفرق راہیں (6:153: ﴿وَلَا تَتَّبِعُوا السُّبُلَ﴾)!",
+      "fa": "«صراط» (شاهراه مستقیم حق) در سراسر قرآن **همواره مفرد** آمده زیرا راه حقیقت یکی است (۱:۶، ۶:۱۵۳)؛ اما «سبیل» هم مفرد و هم جمع (**سبل**) می‌آید — راه‌های گوناگون خیر (۲۹:۶۹) یا کج‌راهه‌های پراکنده (۶:۱۵۳)!",
+      "ps": "«صراط» (د حق سمه لاره) په ټول قرآن کې **تل مفرد** راغلی ځکه حق یو دی (۱:۶، ۶:۱۵۳)؛ خو «سبیل» مفرد او جمع (**سبل**) دواړه راځي — د خیر بېلابېلې لارې (۲۹:۶۹) یا د ګمراهۍ لارې (۶:۱۵۳)!"
     },
     "quranRefs": "سورة الفاتحة (1:6) • سورة الأنعام (6:153)",
     "sources": "أ.د. فاضل صالح السامرائي (بلاغة الكلمة في التعبير القرآني • التعبير القرآني • لمسات بيانية) • د. عائشة عبد الرحمن (التفسير البياني)",

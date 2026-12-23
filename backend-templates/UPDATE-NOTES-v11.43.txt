@@ -1,0 +1,28 @@
+NOR KULTURSENTER HARSTAD — STAGE 6B: COMPLETE LEXICAL PAIRS (24/24 x 9 LANGS) (v11.43)
+======================================================================================
+Total files: 20 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new in v11.43 (Stage 6B):
+ 1. COMPLETED ALL 24/24 LEXICAL PAIRS IN js/encyclopedia-miracles-lang.js (ALL 9 LANGUAGES):
+    - Deepened lex_07..lex_18 (Khawf/Khashyah, Bukhl/Shuhh, Anzala/Nazzala, Qalb/Fu'ad/Sadr, Ata/Ja'a, Qu'ud/Julus, Zann/Rayb, Israf/Tabdhir, Hamd/Shukr, Dhanb/Ithm, Ra'fah/Rahmah, Sabil/Sirat) with verbatim Qur'anic verses & Scholar Quotes (Prof. Al-Samarrai, Ibn al-Qayyim).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/encyclopedia-miracles-lang.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
