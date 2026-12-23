@@ -6527,15 +6527,7 @@ html[dir="rtl"] button#btn-open-monthly-plan {
 }
 @media (max-width: 680px) {
   #modal-quran-reader .qr-nav-bar {
-    position: sticky;
-    bottom: -1px;
-    z-index: 6;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(6px);
-    padding: 8px 10px;
-    margin: 10px -10px -10px;
-    border-top: 1px solid #d5e2ef;
-    box-shadow: 0 -4px 14px rgba(11, 34, 57, 0.08);
+    display: none !important;
   }
   #modal-quran-reader .qr-toolbar {
     gap: 5px;
@@ -6620,4 +6612,166 @@ html[dir="rtl"] button#btn-open-monthly-plan {
 }
 .enc-mobile-fold-body {
   padding: 0 8px 8px;
+}
+
+
+/* --- nks-v11.27-quran-top-nav-zen-landscape-and-clean-doc-a4-print --- */
+.qr-top-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 10px;
+  margin: 0 0 8px;
+  background: #f4f8fc;
+  border: 1px solid #d5e2ef;
+  border-radius: 12px;
+  flex-wrap: nowrap;
+}
+.qr-top-nav-btn {
+  padding: 5px 10px !important;
+  font-size: 0.78rem !important;
+  white-space: nowrap;
+}
+.qr-top-page-pill {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #0b2239;
+  background: #ffffff;
+  border: 1px solid #cbd7e6;
+  border-radius: 99px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.qr-zen-btn {
+  padding: 4px 9px !important;
+  font-size: 0.76rem !important;
+  white-space: nowrap;
+}
+/* Zen Focus Mode: collapses toolbar, quick jumps & khatmah bar for maximum Mushaf space */
+#modal-quran-reader.is-qr-zen .qr-toolbar,
+#modal-quran-reader.is-qr-zen .qr-quick-bar,
+#modal-quran-reader.is-qr-zen .qr-khatmah-bar,
+#modal-quran-reader.is-qr-zen .qr-nav-bar {
+  display: none !important;
+}
+#modal-quran-reader.is-qr-zen .modal-head {
+  padding: 6px 12px !important;
+}
+#modal-quran-reader.is-qr-zen .modal-body {
+  padding: 6px 10px 10px !important;
+}
+@media (max-width: 680px) {
+  #modal-quran-reader .modal-dialog {
+    width: 98vw !important;
+    max-width: 98vw !important;
+    max-height: 95dvh !important;
+  }
+  #modal-quran-reader .modal-head {
+    padding: 8px 12px !important;
+  }
+  #modal-quran-reader .modal-body {
+    padding: 8px 10px 12px !important;
+  }
+  .qr-top-nav-bar {
+    padding: 5px 6px;
+    gap: 4px;
+  }
+  .qr-top-nav-btn {
+    padding: 5px 8px !important;
+    font-size: 0.74rem !important;
+  }
+  .qr-top-page-pill {
+    font-size: 0.74rem;
+    padding: 2px 7px;
+  }
+  .qr-zen-btn {
+    padding: 4px 7px !important;
+    font-size: 0.72rem !important;
+  }
+}
+/* Landscape Reading Mode on Mobile / Small Tablets (Two-Page Mushaf Spread!) */
+@media (orientation: landscape) and (max-height: 540px) {
+  #modal-quran-reader .modal-dialog {
+    width: 98vw !important;
+    max-width: 98vw !important;
+    max-height: 96dvh !important;
+    margin: 2dvh auto !important;
+  }
+  #modal-quran-reader .modal-head {
+    padding: 5px 12px !important;
+    min-height: 0 !important;
+  }
+  #modal-quran-reader .modal-head h3 {
+    font-size: 0.92rem !important;
+  }
+  #modal-quran-reader .modal-body {
+    padding: 6px 10px 10px !important;
+  }
+  #modal-quran-reader .qr-khatmah-bar,
+  #modal-quran-reader .qr-quick-bar,
+  #modal-quran-reader .qr-nav-bar {
+    display: none !important;
+  }
+  #modal-quran-reader .qr-book-spread:not(.single-page) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  #modal-quran-reader .qr-mushaf-page {
+    padding: 10px 12px !important;
+  }
+}
+
+/* Unified Clean A4 Document Print (.doc-a4-sheet — top-aligned, multi-page, zero modal bleed) */
+@media print {
+  body > *:not(#print-root),
+  .modal-backdrop,
+  .gallery-lightbox-backdrop,
+  .nks-toast-container {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  #print-root {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+  #print-root .doc-a4-sheet {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 2mm 4mm !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+  #print-root .doc-a4-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 0 0 8px !important;
+    margin: 0 0 12px !important;
+    border-top: none !important;
+    border-bottom: 2pt solid #c99738 !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+  #print-root .doc-a4-item {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  #print-root .doc-a4-claim {
+    border-inline-start: 2.5pt solid #c99738 !important;
+  }
 }

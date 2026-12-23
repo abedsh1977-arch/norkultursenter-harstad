@@ -1,0 +1,39 @@
+NOR KULTURSENTER HARSTAD — STAGE 2/4: CLEAN A4 PRINT, MOBILE MULTI-PAGE PDF & QURAN TOP-NAV/LANDSCAPE (v11.27)
+===============================================================================================================
+Total files in package: 20 (ZERO repeated images; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is new in v11.27 (Stage 2 of 4):
+ 1. FIXED ENCYCLOPEDIA & DOCUMENT A4 PRINT LAYOUT (Zero top whitespace, zero modal bleed, zero duplicate title):
+    - Separated .doc-a4-sheet from the single-page timetable .mp-a4-sheet so all printed documents flow naturally from the very top under the header, leaving any unused space strictly at the bottom.
+    - Eliminated duplicate title on single Encyclopedia card prints (header shows section name, body shows card title once) and unified @media print hiding all background modals cleanly.
+ 2. CLIENT-SIDE MULTI-PAGE A4 PDF GENERATOR ON MOBILE/TABLET (All 11 print buttons):
+    - Upgraded internal zero-dependency PDF engine to multi-page A4 (wrapJpegPagesAsA4PdfBlob + exportPrintRootAsA4Pdf + window.NKS_PRINT_OR_PDF).
+    - On Mobile/Tablet, tapping Print on Articles, Encyclopedia, Janazah, Holidays, Mosque Plan, Bylaws, Annual Archive, Wudu/Prayer Posters, and Admin reports automatically generates and shares/downloads a real A4 PDF file (while Desktop keeps instant window.print()).
+ 3. QURAN READER MOBILE TOP NAVIGATION, ZEN FOCUS MODE & LANDSCAPE 2-PAGE SPREAD:
+    - Moved page navigation buttons to a sleek single-row bar (.qr-top-nav-bar) right above the Mushaf, removing the bottom sticky bar that covered ayahs on mobile.
+    - Added 1-tap Zen Focus Mode (#qr-btn-zen, 9 languages) collapsing toolbars/khatmah bar for distraction-free reading.
+    - Enabled automatic 2-page Mushaf book spread when rotating phone horizontally (Landscape mode + orientationchange listener).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
