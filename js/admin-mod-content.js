@@ -50,6 +50,7 @@
       date: getHarstadTodayISO(),
       status: "published",
       publishAt: "",
+      hideHeroTitle: false,
       title,
       excerpt,
       body,
@@ -64,6 +65,7 @@
     d.date = item.date || d.date;
     d.status = item.status === "draft" ? "draft" : "published";
     d.publishAt = item.publishAt || "";
+    d.hideHeroTitle = Boolean(item.hideHeroTitle);
     LANGS.forEach(l => {
       const tv = (item.title && item.title[l]) || "";
       const ev = (item.excerpt && item.excerpt[l]) || "";
@@ -91,6 +93,8 @@
     const pubAtEl = document.getElementById("adm-news-publish-at");
     if (stEl) newsDraft.status = stEl.value;
     if (pubAtEl) newsDraft.publishAt = pubAtEl.value;
+    const hhtEl = document.getElementById("adm-news-hide-hero-title");
+    if (hhtEl) newsDraft.hideHeroTitle = !!hhtEl.checked;
     LANGS.forEach(l => {
       const ti = box.querySelector(`.adm-news-title[data-lang="${l}"]`);
       const ei = box.querySelector(`.adm-news-excerpt[data-lang="${l}"]`);
@@ -641,6 +645,20 @@
         <div class="form-group">
           <label>${escapeHtml(tAdm("lblCoverImg"))}</label>
           <input type="file" id="adm-news-cover-file" accept="image/*" class="form-control" />
+          <label style="display:flex;align-items:center;gap:7px;margin-top:6px;font-size:0.79rem;font-weight:700;cursor:pointer;color:#0b2239;">
+            <input type="checkbox" id="adm-news-hide-hero-title" ${newsDraft.hideHeroTitle ? "checked" : ""} />
+            <span>${escapeHtml(({
+              nb: "🎨 Ferdigdesignet banner (skjul duplisert tittel over bildet i bildekarusellen)",
+              en: "🎨 Pre-designed banner (hide duplicate title overlay in hero slider)",
+              ar: "🎨 صورة بنر مصمّمة مسبقاً (إخفاء تكرار العنوان فوق الصورة في السلايدر)",
+              ur: "🎨 پہلے سے ڈیزائن کردہ بینر (سلائیڈر میں دہرا عنوان چھپائیں)",
+              fa: "🎨 بنر از پیش طراحی‌شده (مخفی کردن عنوان تکراری روی تصویر اسلایدر)",
+              ps: "🎨 مخکې ډیزاین شوی بنر (په سلایډر کې تکرار سرلیک پټ کړئ)",
+              so: "🎨 Sawir qoraal leh (qari cinwaanka ku celceliska ah)",
+              tr: "🎨 Hazır yazılı afiş (slayt üzerinde yinelenen başlığı gizle)",
+              ku: "🎨 Afîşa amade (sernavê dubare li ser wêneyê veşêre)"
+            })[lang] || "Pre-designed banner (hide duplicate title)")}</span>
+          </label>
           <div id="adm-news-cover-preview"></div>
         </div>
         <div class="form-group">
@@ -764,7 +782,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.20" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.21" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -957,6 +975,7 @@
         date: newsDraft.date || getHarstadTodayISO(),
         image: draftCoverImg || "images/mosque-exterior.jpg",
         cleanWatermark: draftCoverImg ? draftCoverClean : true,
+        hideHeroTitle: Boolean(newsDraft.hideHeroTitle),
         inlineImages: [...draftInlineImgs],
         inlineCleanFlags: [...draftInlineCleanFlags],
         pdfUrl: draftPdfUrl,
@@ -1452,7 +1471,7 @@
       return `
       <div class="gallery-card" style="${(p.visible === false || isHiddenByNews) ? "opacity:0.58;" : ""}${editingGalleryPhotoId === p.id ? "outline:2px solid var(--gold);" : ""}">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.20"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.21"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption" style="display:flex;flex-direction:column;gap:6px;">
@@ -1487,7 +1506,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fbff;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.20" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.21" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -1504,7 +1523,7 @@
         </div>
 
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#fdfaf3;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.20" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.21" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -1549,7 +1568,7 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" class="btn btn-gold btn-sm" id="adm-gal-cleanup-btn">${escapeHtml(GP.cleanBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm" id="adm-gal-restore-btn" style="display:inline-flex;align-items:center;gap:6px;">
-            <img src="images/icon-gallery.png?v=11.20" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+            <img src="images/icon-gallery.png?v=11.21" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
             <span>${escapeHtml(gL.restoreBtn)}</span>
           </button>
         </div>

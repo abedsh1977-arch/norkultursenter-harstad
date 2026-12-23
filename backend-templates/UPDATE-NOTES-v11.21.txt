@@ -1,0 +1,39 @@
+NOR KULTURSENTER HARSTAD — HERO LCP, CONVERTER, WISDOM SHARE & WCAG 2.2 UPGRADE (v11.21)
+========================================================================================
+Total files in package: 20 (ZERO repeated images; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is new in v11.21:
+ 1. PERFORMANCE & LCP: Added responsive WebP <link rel='preload' fetchpriority='high'> for hero banner, fixed-height CLS skeleton in #hero-carousel, fetchpriority='high' on all eager hero images, and Page Visibility API timer pause/resume.
+ 2. SECURITY & PRIVACY: Added strict numeric bounds clamping (-45..+45C weather, 1..50 NOK FX) on external API responses and referrerpolicy='no-referrer' on external links and API fetches.
+ 3. UTILITY & UX:
+    - Instant Bidirectional Currency Converter Modal (#modal-currency, NOK <-> USD / EUR) on clicking the Norges Bank currency pill (zero extra API calls, 9 languages).
+    - Quick Copy (📋) & WhatsApp Share buttons inside #wisdom-card footer (9 languages).
+    - RTL-aware horizontal Touch Swipe navigation on #hero-carousel for phones & tablets.
+ 4. VISUAL POLISH & WCAG 2.2:
+    - Admin 'Pre-designed Banner (hideHeroTitle)' option in News editor + automatic clean bottom bar on Rajab banner so title never duplicates over artwork.
+    - Crisp inline SVG Norwegian flag in #prayer-holiday-bar (fixes Windows raw 'NO' letters).
+    - Accessible Carousel Pause/Play button (#carousel-pause-btn) & full prefers-reduced-motion support.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

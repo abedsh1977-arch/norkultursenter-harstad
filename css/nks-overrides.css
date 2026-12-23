@@ -6479,3 +6479,197 @@ html[dir="rtl"] button#btn-open-monthly-plan {
   flex-wrap: wrap;
   gap: 10px;
 }
+
+
+/* --- nks-v11.21-hero-lcp-ux-converter-and-accessibility --- */
+.hero-skel-placeholder {
+  width: 100%;
+  min-height: 360px;
+  background: linear-gradient(110deg, #0b2239 10%, #15395e 45%, #0b2239 80%);
+  background-size: 200% 100%;
+  animation: nksSkelPulse 1.4s ease-in-out infinite;
+}
+.no-flag-svg {
+  display: inline-block;
+  vertical-align: -2px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28);
+  margin-inline: 2px;
+  flex-shrink: 0;
+}
+/* Clean Pre-Designed Banner Overlay (no duplicate title over artwork!) */
+#hero-carousel .carousel-overlay.is-clean-banner {
+  background: linear-gradient(180deg, rgba(11, 34, 57, 0) 0%, rgba(11, 34, 57, 0.72) 100%) !important;
+  padding: 12px 18px 14px !important;
+  max-height: 22% !important;
+}
+.carousel-bottom-controls {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 14px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.carousel-bottom-controls .carousel-dots {
+  position: static !important;
+  inset: auto !important;
+  margin: 0 !important;
+}
+.carousel-pause-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: rgba(11, 34, 57, 0.68);
+  color: #f6dc9b;
+  font-size: 0.72rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.16s, border-color 0.16s, transform 0.16s;
+}
+.carousel-pause-btn:hover,
+.carousel-pause-btn:focus-visible {
+  background: rgba(11, 34, 57, 0.92);
+  border-color: #f6dc9b;
+  transform: scale(1.06);
+}
+/* Wisdom Card Quick Copy & WhatsApp Actions */
+.wisdom-actions-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.btn-wisdom-action {
+  width: 31px;
+  height: 31px;
+  border-radius: 99px;
+  border: 1px solid #cbd7e6;
+  background: #ffffff;
+  color: #0b2239;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.16s, border-color 0.16s, transform 0.16s;
+}
+.btn-wisdom-action:hover,
+.btn-wisdom-action:focus-visible {
+  background: #f0f6fc;
+  border-color: #c99738;
+  transform: translateY(-1px);
+}
+.btn-wisdom-action.btn-wisdom-wa {
+  background: #ecfdf5;
+  border-color: #86efac;
+}
+.btn-wisdom-action.btn-wisdom-wa:hover {
+  background: #dcfce7;
+  border-color: #22c55e;
+}
+/* Clickable Currency Pill & Live Converter Modal */
+.currency-pill.is-clickable {
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+}
+.currency-pill.is-clickable:hover,
+.currency-pill.is-clickable:focus-visible {
+  transform: translateY(-1px);
+  border-color: #c99738;
+  box-shadow: 0 5px 14px rgba(11, 34, 57, 0.13);
+}
+.fx-conv-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 99px;
+  background: #0b2239;
+  color: #f6dc9b;
+  font-size: 0.72rem;
+  font-weight: 800;
+  margin-inline-start: 2px;
+}
+.fx-conv-rates-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.fx-conv-rate-chip {
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: #f0f6fc;
+  border: 1px solid #cbd7e6;
+  font-size: 0.82rem;
+  color: #0b2239;
+}
+.fx-conv-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+@media (max-width: 560px) {
+  .fx-conv-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.fx-conv-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.fx-conv-result-box {
+  padding: 14px 16px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #0b2239 0%, #15365a 100%);
+  color: #ffffff;
+  border: 1.5px solid #c99738;
+  text-align: center;
+}
+.fx-conv-result-lbl {
+  display: block;
+  font-size: 0.78rem;
+  color: #f6dc9b;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.fx-conv-result-val {
+  display: block;
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.fx-conv-result-meta {
+  margin-top: 4px;
+  font-size: 0.77rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+/* WCAG 2.2.2 Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #news-ticker-track,
+  .ticker-track {
+    animation: none !important;
+    transform: none !important;
+  }
+  .ticker-track-wrap {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .hero-skel-placeholder,
+  .enc-skel-card,
+  .enc-skel-pills span {
+    animation: none !important;
+  }
+}
