@@ -20,7 +20,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=11.14" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=11.15" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -262,6 +262,7 @@
     { tab: "adm-community", anchor: "#adm-sec-mosque-phases", ico: "🏗️", kw: "صيانة مراحل انجاز إنجاز نسبة مسجد بناء مخطط داخلي خارجي renovation mosque phases progress vedlikehold faser fremdrift plan blueprint", labels: { nb: "Moské-vedlikehold & gjennomføringsfaser (%)", en: "Mosque Renovation & Execution Phases (%)", ar: "مراحل صيانة المسجد ونسب الإنجاز (%)", ur: "مسجد مرمت اور مراحل کی پیشرفت (%)", fa: "مراحل بازسازی مسجد و درصد پیشرفت (%)", ps: "د جومات د بیارغونې مرحلې او پرمختګ (%)", so: "Dayactirka Masjidka & Marxaladaha (%)", tr: "Cami Yenileme & Uygulama Aşamaları (%)", ku: "Nûjenkirina Mizgeftê & Qonax (%)" } },
     { tab: "adm-community", anchor: "#adm-mosque-plan-box", ico: "📐", kw: "مخطط رؤية مسجدنا تصميم pdf layout vision interior exterior tegning planløsning", labels: { nb: "Moskeens visjon, tegninger & oppsett", en: "Mosque Vision, Floorplans & Layout", ar: "رؤية المسجد والمخطط الداخلي والخارجي", ur: "مسجد کا وژن اور نقشے", fa: "چشم‌انداز و نقشه‌های داخلی و بیرونی مسجد", ps: "د جومات لید او نقشې", so: "Aragtida & Naqshadaha Masjidka", tr: "Cami Vizyonu & Mimari Planlar", ku: "Dîtin û Planên Mizgeftê" } },
     { tab: "adm-settings", anchor: "#adm-sec-fuel", ico: "⛽", kw: "وقود بنزين ديزل محطات اسعار أسعار drivstoff bensin diesel fuel prices stasjoner", labels: { nb: "Drivstoffpriser & stasjoner i Harstad", en: "Harstad Fuel Prices & Stations", ar: "أسعار الوقود ومحطات هارستاد", ur: "ہارسٹاڈ ایندھن کی قیمتیں", fa: "قیمت سوخت و جایگاه‌های هارستاد", ps: "د هارسټاد د تېلو بیې", so: "Qiimaha Shidaalka Harstad", tr: "Harstad Akaryakıt Fiyatları", ku: "Nirxên Sotemeniyê li Harstad" } },
+    { tab: "adm-settings", anchor: "#adm-sec-weekly-stores", ico: "🏪", kw: "متاجر نشرات اسبوعية أسبوعية شعارات بونبريس ميجا كلاص bunnpris coop mega marked clas ohlson rema kiwi extra weekly stores", labels: { nb: "Ukens kundeaviser: Harstad-kjeder & logoer", en: "Weekly Flyers: Harstad Store Chains & Logos", ar: "إدارة متاجر هارستاد الأسبوعية وشعاراتها", ur: "ہارسٹاڈ کے ہفتہ وار اسٹورز اور لوگوز", fa: "مدیریت فروشگاه‌های هفتگی هارستاد و لوگوها", ps: "د هارسټاد اوونیز پلورنځي او لوګوګانې", so: "Dukaamada Harstad & Astaamahooda", tr: "Harstad Haftalık Mağazaları & Logoları", ku: "Firoşgehên Heftane yên Harstad & Logo" } },
     { tab: "adm-settings", anchor: "#adm-sec-deals", ico: "🏷️", kw: "عروض تخفيضات متاجر هارستاد اعلانات إعلانات tilbud rabatter deals stores flyer kampanje", labels: { nb: "Tilbud & rabatter i Harstad (lokale annonser)", en: "Harstad Deals & Local Store Ads", ar: "عروض وتخفيضات متاجر هارستاد", ur: "ہارسٹاڈ اسٹور آفرز اور رعایتیں", fa: "تخفیف‌ها و آگهی‌های فروشگاه‌های هارستاد", ps: "د هارسټاد پلورنځیو تخفیفونه", so: "Qiimo-dhimiska Dukaamada Harstad", tr: "Harstad Mağaza Fırsatları", ku: "Daxistinên Firoşgehên Harstad" } },
     { tab: "adm-settings", anchor: "#adm-sec-campaigns", ico: "💛", kw: "حملات تبرع تبرعات جمعية فيبس vipps kampanjer donasjon campaigns donate", labels: { nb: "Innsamlingskampanjer & fremdrift", en: "Donation Campaigns & Progress", ar: "حملات التبرع ونسب التقدم", ur: "عطیات کی مہمات", fa: "کمپین‌های جمع‌آوری کمک", ps: "د مرستو کمپاینونه", so: "Ololayaasha Taageerada", tr: "Bağış Kampanyaları", ku: "Kampanyayên Alîkariyê" } },
     { tab: "adm-settings", anchor: "#adm-sec-donations", ico: "💳", kw: "فيبس حساب بنكي تبرع تبرعات vipps konto bank donate", labels: { nb: "Vipps-nummer, bankkonto & donasjon", en: "Vipps Number, Bank Account & Donations", ar: "رقم Vipps والحساب البنكي للتبرع", ur: "Vipps اور بینک اکاؤنٹ", fa: "شماره Vipps و حساب بانکی", ps: "Vipps او بانکي حساب", so: "Vipps & Akoonka Bangiga", tr: "Vipps ve Banka Hesabı", ku: "Vipps û Hesabê Bankê" } },
@@ -1440,7 +1441,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.14" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.15" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -2414,7 +2415,7 @@
       return `
       <div class="gallery-card" style="${(p.visible === false || isHiddenByNews) ? "opacity:0.58;" : ""}${editingGalleryPhotoId === p.id ? "outline:2px solid var(--gold);" : ""}">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.14"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.15"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption" style="display:flex;flex-direction:column;gap:6px;">
@@ -2449,7 +2450,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fbff;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.14" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.15" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -2466,7 +2467,7 @@
         </div>
 
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#fdfaf3;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.14" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.15" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -2511,7 +2512,7 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" class="btn btn-gold btn-sm" id="adm-gal-cleanup-btn">${escapeHtml(GP.cleanBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm" id="adm-gal-restore-btn" style="display:inline-flex;align-items:center;gap:6px;">
-            <img src="images/icon-gallery.png?v=11.14" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+            <img src="images/icon-gallery.png?v=11.15" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
             <span>${escapeHtml(gL.restoreBtn)}</span>
           </button>
         </div>
@@ -2984,7 +2985,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.14" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.15" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -3135,7 +3136,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.14" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=11.15" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -5146,7 +5147,7 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.14" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.15" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
         <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
@@ -5346,6 +5347,8 @@
               <tbody>${dealRows}</tbody>
             </table>
           </div>
+          <hr style="margin:18px 0;border:none;border-top:1px dashed #d4be8a;" />
+          <div id="adm-weekly-stores-mgr-box"></div>
         </div>
       </details>
 
@@ -5613,7 +5616,7 @@
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.14" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.15" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -6097,6 +6100,247 @@
         });
       }
     }));
+
+    // --- Weekly Harstad Store Flyers Manager (Built-in 13 Harstad chains + Custom Stores + Mobile WebP Logo Upload) ---
+    (function renderWeeklyStoresManager() {
+      const wBox = document.getElementById("adm-weekly-stores-mgr-box");
+      if (!wBox) return;
+      const WKM_9 = {
+        nb: { head: "🏪 Administrer ukens kundeaviser i Harstad (butikkjeder & logoer)", desc: "Vis/skjul, oppdater lenker eller last opp logo for hver kjede i Harstad, eller legg til en ny lokal kjede.", addHead: "+ Legg til ny Harstad-butikk i ukens kundeaviser", name: "Butikknavn", cat: "Kategori", cGro: "Dagligvare", cHome: "Hjem & fritid", cTech: "Elektronikk", cAll: "Samleplattform", url: "Kundeavis-URL", logo: "Logo / bilde (valgfritt)", upBtn: "📷 Last opp", saveNew: "💾 Legg til butikk", saveRow: "💾", showLbl: "Vis", delLbl: "Slett", resetLbl: "↺ Tilbakestill", saved: "✅ Butikk oppdatert!", added: "✅ Ny Harstad-butikk lagt til!" },
+        en: { head: "🏪 Manage Weekly Harstad Store Flyers (Chains & Logos)", desc: "Show/hide, edit flyer URLs, upload custom WebP logos, or add new Harstad store chains.", addHead: "+ Add New Harstad Store Chain", name: "Store Name", cat: "Category", cGro: "Groceries", cHome: "Home & Family", cTech: "Electronics", cAll: "Aggregator", url: "Flyer URL", logo: "Logo / Image (optional)", upBtn: "📷 Upload", saveNew: "💾 Add Store", saveRow: "💾", showLbl: "Show", delLbl: "Delete", resetLbl: "↺ Reset", saved: "✅ Store updated!", added: "✅ New Harstad store added!" },
+        ar: { head: "🏪 إدارة متاجر النشرات الأسبوعية في هارستاد (السلاسل والشعارات)", desc: "أظهر أو أخفِ أي متجر في هارستاد، أو عدّل رابط نشرته الأسبوعية وشعاره، أو أضف متجراً جديداً من هارستاد دون تعديل كود.", addHead: "+ إضافة متجر جديد في هارستاد للنشرات الأسبوعية", name: "اسم المتجر", cat: "الفئة", cGro: "مواد غذائية", cHome: "المنزل والأسرة", cTech: "إلكترونيات", cAll: "منصة مقارنة", url: "رابط النشرة الأسبوعية", logo: "شعار المتجر (اختياري)", upBtn: "📷 ارفع شعاراً", saveNew: "💾 إضافة المتجر", saveRow: "💾", showLbl: "إظهار", delLbl: "حذف", resetLbl: "↺ استعادة", saved: "✅ تم تحديث المتجر بنجاح!", added: "✅ تمّت إضافة المتجر بنجاح!" },
+        ur: { head: "🏪 ہارسٹاڈ کے ہفتہ وار اسٹورز اور لوگوز کا انتظام", desc: "کسی بھی اسٹور کو دکھائیں/چھپائیں، لنک یا لوگو تبدیل کریں یا نیا ہارسٹاڈ اسٹور شامل کریں۔", addHead: "+ نیا ہارسٹاڈ اسٹور شامل کریں", name: "اسٹور کا نام", cat: "زمرہ", cGro: "گروسری", cHome: "گھر اور خاندان", cTech: "الیکٹرانکس", cAll: "جامع پلیٹ فارم", url: "آفر لنک", logo: "لوگو (اختیاری)", upBtn: "📷 اپ لوڈ", saveNew: "💾 شامل کریں", saveRow: "💾", showLbl: "دکھائیں", delLbl: "حذف", resetLbl: "↺ بحال", saved: "✅ اسٹور اپ ڈیٹ ہو گیا!", added: "✅ نیا اسٹور شامل ہو گیا!" },
+        fa: { head: "🏪 مدیریت فروشگاه‌های تخفیف هفتگی هارستاد (برندها و لوگوها)", desc: "هر فروشگاه هارستاد را نمایش/مخفی کنید، لینک یا لوگوی آن را تغییر دهید یا فروشگاه جدید بیفزایید.", addHead: "+ افزودن فروشگاه جدید هارستاد", name: "نام فروشگاه", cat: "دسته‌بندی", cGro: "مواد غذایی", cHome: "خانه و خانواده", cTech: "الکترونیک", cAll: "پلتفرم مقایسه", url: "لینک مجله تخفیف", logo: "لوگو (اختیاری)", upBtn: "📷 آپلود", saveNew: "💾 افزودن فروشگاه", saveRow: "💾", showLbl: "نمایش", delLbl: "حذف", resetLbl: "↺ بازنشانی", saved: "✅ فروشگاه بروزرسانی شد!", added: "✅ فروشگاه جدید اضافه شد!" },
+        ps: { head: "🏪 د هارسټاد اوونیزو پلورنځیو او لوګوګانو اداره", desc: "هر پلورنځی وښایئ یا پټ کړئ، لینک او لوګو یې بدله کړئ یا نوی پلورنځی ورزیات کړئ.", addHead: "+ د هارسټاد نوی پلورنځی اضافه کړئ", name: "د پلورنځي نوم", cat: "برخه", cGro: "خوراکي", cHome: "کور او کورنۍ", cTech: "برېښنایي", cAll: "جامع پلیټفارم", url: "د تخفیف لینک", logo: "لوګو (اختیاري)", upBtn: "📷 پورته کول", saveNew: "💾 اضافه کړئ", saveRow: "💾", showLbl: "ښکاره", delLbl: "حذف", resetLbl: "↺ اصلي", saved: "✅ پلورنځی تازه شو!", added: "✅ نوی پلورنځی اضافه شو!" },
+        so: { head: "🏪 Maamulka Dukaamada Qiimo-dhimiska Harstad (Astaamaha & Xiriiriyeyaasha)", desc: "Muuji ama qari dukaan kasta, beddel xiriiriyaha ama ku dar dukaan cusub oo Harstad ah.", addHead: "+ Ku dar Dukaaan Cusub oo Harstad ah", name: "Magaca Dukaanka", cat: "Qaybta", cGro: "Raashin", cHome: "Guri & Qoys", cTech: "Elektiroonig", cAll: "Isku-darka", url: "Xiriiriyaha Qiimo-dhimiska", logo: "Astaanta (ikhtiyaari)", upBtn: "📷 Soo geli", saveNew: "💾 Ku dar", saveRow: "💾", showLbl: "Muuji", delLbl: "Tirtir", resetLbl: "↺ Dib u celi", saved: "✅ Waa la cusboonaysiiyay!", added: "✅ Dukaaan cusub ayaa lagu daray!" },
+        tr: { head: "🏪 Harstad Haftalık Mağaza Broşürleri & Logo Yönetimi", desc: "Harstad mağazalarını gösterin/gizleyin, broşür bağlantılarını veya logolarını güncelleyin ya da yeni mağaza ekleyin.", addHead: "+ Yeni Harstad Mağazası Ekle", name: "Mağaza Adı", cat: "Kategori", cGro: "Market", cHome: "Ev & Aile", cTech: "Elektronik", cAll: "Karşılaştırma", url: "Broşür URL", logo: "Logo (isteğe bağlı)", upBtn: "📷 Yükle", saveNew: "💾 Mağaza Ekle", saveRow: "💾", showLbl: "Göster", delLbl: "Sil", resetLbl: "↺ Sıfırla", saved: "✅ Mağaza güncellendi!", added: "✅ Yeni mağaza eklendi!" },
+        ku: { head: "🏪 Rêveberiya Firoşgehên Kataloga Heftane li Harstad", desc: "Firoşgehan nîşan bide/veşêre, lînk û logoyan biguherîne an firoşgeheke nû ya Harstad zêde bike.", addHead: "+ Firoşgeha Nû ya Harstad Zêde bike", name: "Navê Firoşgehê", cat: "Kategorî", cGro: "Xwarin", cHome: "Mal & Malbat", cTech: "Elektronîk", cAll: "Berawirdkirin", url: "Lînka Katalogê", logo: "Logo (vebijarkî)", upBtn: "📷 Bar bike", saveNew: "💾 Zêde bike", saveRow: "💾", showLbl: "Nîşan bide", delLbl: "Jê bibe", resetLbl: "↺ Vegere", saved: "✅ Firoşgeh hat nûkirin!", added: "✅ Firoşgeha nû hat zêdekirin!" }
+      };
+      const W = WKM_9[lang] || WKM_9.nb;
+      STORE.settings = STORE.settings || {};
+      STORE.settings.siteCms = STORE.settings.siteCms || {};
+      const cms = STORE.settings.siteCms;
+      cms.weeklyStoreOverrides = cms.weeklyStoreOverrides || {};
+      cms.customWeeklyStores = Array.isArray(cms.customWeeklyStores) ? cms.customWeeklyStores : [];
+      const vis = STORE.visibility || {};
+      const hiddenSet = new Set(Array.isArray(vis.hiddenWeeklyStores) ? vis.hiddenWeeklyStores : []);
+
+      const builtins = (typeof window.NKS_GET_WEEKLY_DEAL_STORES === "function") ? window.NKS_GET_WEEKLY_DEAL_STORES() : [];
+      const allRows = [
+        ...cms.customWeeklyStores.map(c => ({ ...c, isCustom: true })),
+        ...builtins.map(b => {
+          const ov = cms.weeklyStoreOverrides[b.id] || {};
+          return {
+            id: b.id,
+            name: ov.name || b.name,
+            cat: ov.cat || b.cat || "gro",
+            url: ov.url || b.url || "",
+            image: ov.image || "",
+            defaultImage: b.defaultImage || "",
+            hasOverride: Object.keys(ov).length > 0,
+            isCustom: false
+          };
+        })
+      ];
+
+      const compressLogoFile = (file, cb) => {
+        const rd = new FileReader();
+        rd.onload = () => {
+          const im = new Image();
+          im.onload = () => {
+            const maxW = 480;
+            const sc = Math.min(1, maxW / Math.max(1, im.width));
+            const cw = Math.max(1, Math.round(im.width * sc));
+            const ch = Math.max(1, Math.round(im.height * sc));
+            const cv = document.createElement("canvas");
+            cv.width = cw; cv.height = ch;
+            cv.getContext("2d").drawImage(im, 0, 0, cw, ch);
+            let out = cv.toDataURL("image/webp", 0.82);
+            if (!out || !out.startsWith("data:image/webp")) out = cv.toDataURL("image/jpeg", 0.84);
+            cb(out);
+          };
+          im.src = String(rd.result || "");
+        };
+        rd.readAsDataURL(file);
+      };
+
+      const rowsHtml = allRows.map(st => {
+        const isVis = st.isCustom ? (st.visible !== false && !hiddenSet.has(st.id)) : (!hiddenSet.has(st.id) && !(cms.weeklyStoreOverrides[st.id] && cms.weeklyStoreOverrides[st.id].hidden));
+        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=11.15";
+        return `
+          <tr data-wkm-row="${escapeHtml(st.id)}">
+            <td style="white-space:nowrap;">
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" class="wkm-vis-chk" data-id="${escapeHtml(st.id)}" data-custom="${st.isCustom ? "1" : "0"}" ${isVis ? "checked" : ""} />
+                <img src="${escapeHtml(thumbSrc)}" alt="" width="56" height="32" style="width:56px;height:32px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1;background:#fff;" />
+              </label>
+            </td>
+            <td style="min-width:130px;">
+              <strong>${escapeHtml(st.name)}</strong>
+              ${st.isCustom ? `<span class="badge-pill" style="font-size:0.68rem;margin-inline-start:4px;">★</span>` : ""}
+            </td>
+            <td style="min-width:210px;">
+              <input type="url" class="form-control wkm-url-inp" data-id="${escapeHtml(st.id)}" dir="ltr" value="${escapeHtml(st.url || "")}" style="padding:4px 7px;font-size:0.78rem;" />
+            </td>
+            <td style="white-space:nowrap;">
+              <div style="display:inline-flex;gap:4px;align-items:center;">
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0;padding:3px 7px;" title="${escapeHtml(W.logo)}">📷<input type="file" class="wkm-logo-file" data-id="${escapeHtml(st.id)}" data-custom="${st.isCustom ? "1" : "0"}" accept="image/*" style="display:none;" /></label>
+                <button type="button" class="btn btn-gold btn-sm wkm-save-row" data-id="${escapeHtml(st.id)}" data-custom="${st.isCustom ? "1" : "0"}" style="padding:3px 8px;" title="${escapeHtml(W.saveRow)}">${escapeHtml(W.saveRow)}</button>
+                ${st.isCustom
+                  ? `<button type="button" class="btn btn-danger btn-sm wkm-del-custom" data-id="${escapeHtml(st.id)}" style="padding:3px 7px;">${escapeHtml(W.delLbl)}</button>`
+                  : (st.hasOverride ? `<button type="button" class="btn btn-outline btn-sm wkm-reset-ov" data-id="${escapeHtml(st.id)}" style="padding:3px 7px;" title="${escapeHtml(W.resetLbl)}">↺</button>` : "")
+                }
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+
+      wBox.innerHTML = `
+        <h4 id="adm-sec-weekly-stores" style="margin:0 0 6px;color:var(--andalus-deep);font-size:0.93rem;">${escapeHtml(W.head)} (${allRows.length})</h4>
+        <p style="font-size:0.81rem;color:#475569;margin:0 0 10px;">${escapeHtml(W.desc)}</p>
+        <div class="table-responsive" style="margin-bottom:12px;">
+          <table class="data-table">
+            <thead><tr><th>${escapeHtml(W.showLbl)}</th><th>${escapeHtml(W.name)}</th><th>${escapeHtml(W.url)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+        <div class="adm-wkm-add-box">
+          <strong style="display:block;font-size:0.84rem;color:var(--andalus-deep);margin-bottom:8px;">${escapeHtml(W.addHead)}</strong>
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(W.name)}</label><input type="text" id="wkm-new-name" class="form-control" placeholder="Power Harstad / Obs Bygg..." /></div>
+            <div class="form-group"><label>${escapeHtml(W.cat)}</label>
+              <select id="wkm-new-cat" class="form-control">
+                <option value="gro">${escapeHtml(W.cGro)}</option>
+                <option value="home">${escapeHtml(W.cHome)}</option>
+                <option value="tech">${escapeHtml(W.cTech)}</option>
+                <option value="all">${escapeHtml(W.cAll)}</option>
+              </select>
+            </div>
+            <div class="form-group"><label>${escapeHtml(W.url)}</label><input type="url" id="wkm-new-url" class="form-control" dir="ltr" placeholder="https://..." /></div>
+            <div class="form-group">
+              <label>${escapeHtml(W.logo)}</label>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <input type="text" id="wkm-new-img" class="form-control" dir="ltr" style="flex:1;" placeholder="https://... / WebP" />
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0;white-space:nowrap;">${escapeHtml(W.upBtn)}<input type="file" id="wkm-new-img-file" accept="image/*" style="display:none;" /></label>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="wkm-add-save">${escapeHtml(W.saveNew)}</button>
+        </div>
+      `;
+
+      wBox.querySelectorAll(".wkm-vis-chk").forEach(chk => chk.addEventListener("change", () => {
+        const sid = chk.dataset.id;
+        const isCust = chk.dataset.custom === "1";
+        STORE.visibility = STORE.visibility || {};
+        const hSet = new Set(Array.isArray(STORE.visibility.hiddenWeeklyStores) ? STORE.visibility.hiddenWeeklyStores : []);
+        if (chk.checked) {
+          hSet.delete(sid);
+          if (cms.weeklyStoreOverrides[sid]) delete cms.weeklyStoreOverrides[sid].hidden;
+        } else {
+          hSet.add(sid);
+        }
+        STORE.visibility.hiddenWeeklyStores = Array.from(hSet);
+        if (isCust) {
+          const cObj = cms.customWeeklyStores.find(x => x && x.id === sid);
+          if (cObj) cObj.visible = chk.checked;
+        }
+        logAdminAction("weekly_store_vis", `${sid}: ${chk.checked ? "show" : "hide"}`);
+        saveStore(false, ["settings", "visibility"]);
+        if (hasPermission("adm-display")) renderAdmDisplay();
+        notifyQuickSaved();
+      }));
+
+      wBox.querySelectorAll(".wkm-save-row").forEach(btn => btn.addEventListener("click", () => {
+        const sid = btn.dataset.id;
+        const isCust = btn.dataset.custom === "1";
+        const uInp = wBox.querySelector(`.wkm-url-inp[data-id="${sid}"]`);
+        const newUrl = (uInp && uInp.value || "").trim();
+        if (isCust) {
+          const cObj = cms.customWeeklyStores.find(x => x && x.id === sid);
+          if (cObj && newUrl) cObj.url = newUrl;
+        } else {
+          cms.weeklyStoreOverrides[sid] = { ...(cms.weeklyStoreOverrides[sid] || {}), ...(newUrl ? { url: newUrl } : {}) };
+        }
+        logAdminAction("weekly_store_url", sid);
+        saveStore(false, ["settings"]);
+        toast(W.saved, "success");
+        renderWeeklyStoresManager();
+      }));
+
+      wBox.querySelectorAll(".wkm-logo-file").forEach(inp => inp.addEventListener("change", () => {
+        const f = inp.files && inp.files[0];
+        if (!f) return;
+        const sid = inp.dataset.id;
+        const isCust = inp.dataset.custom === "1";
+        compressLogoFile(f, (dataUrl) => {
+          if (isCust) {
+            const cObj = cms.customWeeklyStores.find(x => x && x.id === sid);
+            if (cObj) cObj.image = dataUrl;
+          } else {
+            cms.weeklyStoreOverrides[sid] = { ...(cms.weeklyStoreOverrides[sid] || {}), image: dataUrl };
+          }
+          logAdminAction("weekly_store_logo", sid);
+          saveStore(false, ["settings"]);
+          toast(W.saved, "success");
+          renderWeeklyStoresManager();
+        });
+      }));
+
+      wBox.querySelectorAll(".wkm-reset-ov").forEach(btn => btn.addEventListener("click", () => {
+        const sid = btn.dataset.id;
+        delete cms.weeklyStoreOverrides[sid];
+        saveStore(false, ["settings"]);
+        toast(W.saved, "success");
+        renderWeeklyStoresManager();
+      }));
+
+      wBox.querySelectorAll(".wkm-del-custom").forEach(btn => btn.addEventListener("click", () => {
+        if (!confirm(tAdm("confirmDel"))) return;
+        const sid = btn.dataset.id;
+        const origIdx = cms.customWeeklyStores.findIndex(x => x && x.id === sid);
+        const removed = origIdx >= 0 ? cms.customWeeklyStores[origIdx] : null;
+        cms.customWeeklyStores = cms.customWeeklyStores.filter(x => x && x.id !== sid);
+        saveStore(false, ["settings"]);
+        renderWeeklyStoresManager();
+        if (removed) {
+          registerAdminUndo(removed.name || sid, () => {
+            cms.customWeeklyStores.splice(Math.min(origIdx, cms.customWeeklyStores.length), 0, removed);
+            saveStore(false, ["settings"]);
+            renderWeeklyStoresManager();
+          });
+        }
+      }));
+
+      document.getElementById("wkm-new-img-file")?.addEventListener("change", (ev) => {
+        const f = ev.target && ev.target.files && ev.target.files[0];
+        if (!f) return;
+        compressLogoFile(f, (dataUrl) => {
+          const inp = document.getElementById("wkm-new-img");
+          if (inp) inp.value = dataUrl;
+          toast("✓ WebP (" + Math.round(dataUrl.length / 1024) + " KB)", "success");
+        });
+      });
+
+      document.getElementById("wkm-add-save")?.addEventListener("click", () => {
+        const name = (document.getElementById("wkm-new-name").value || "").trim();
+        const cat = document.getElementById("wkm-new-cat").value || "gro";
+        const url = (document.getElementById("wkm-new-url").value || "").trim();
+        const img = (document.getElementById("wkm-new-img").value || "").trim();
+        if (!name || !url) return;
+        const id = "wk_cust_" + Date.now().toString(36);
+        const descObj = {};
+        ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"].forEach(l => {
+          descObj[l] = `${name} — Harstad`;
+        });
+        cms.customWeeklyStores.unshift({ id, name, cat, url, image: img, icon: "🏪", visible: true, desc: descObj });
+        logAdminAction("weekly_store_add", name);
+        saveStore(false, ["settings"]);
+        toast(W.added, "success");
+        renderWeeklyStoresManager();
+        if (hasPermission("adm-display")) renderAdmDisplay();
+      });
+    })();
 
     // --- Recurring Monthly Donations Listeners ---
     const recSaveBtn = document.getElementById("rec-save-cfg");
@@ -7384,8 +7628,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.14" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.14" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.15" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.15" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}

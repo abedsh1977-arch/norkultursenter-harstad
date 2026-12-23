@@ -6316,3 +6316,12 @@ html[dir="rtl"] button#btn-open-monthly-plan {
   font-size: 0.81rem;
   color: #334155;
 }
+
+
+/* --- nks-v11.15-weekly-stores-admin-box --- */
+.adm-wkm-add-box {
+  background: #ffffff;
+  border: 1px dashed #c99738;
+  border-radius: 10px;
+  padding: 10px 12px;
+}

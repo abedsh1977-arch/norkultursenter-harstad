@@ -1,0 +1,33 @@
+NOR KULTURSENTER HARSTAD — HARSTAD STORES MANAGER & UNIVERSAL SHARE CARDS: STAGE 5 (v11.15)
+============================================================================================
+Total files in package: 20 (strictly < 100 GitHub limit!)
+
+What is new in v11.15 (Stage 5 of 6):
+ 1. 4 NEW HARSTAD-VERIFIED STORE CHAINS WITH CRISP BRAND LOGO CARDS (images/deals/*.webp, 480x270):
+    - Bunnpris (Harstad), Coop Mega (Harstad sentrum), Coop Marked (Harstad kommune), and Clas Ohlson (AMFI Kanebogen, Harstad).
+    - Excluded non-Harstad chains (such as Holdbart) per user requirement.
+ 2. WEEKLY HARSTAD STORE FLYERS ADMIN MANAGER (inside adm-settings -> #adm-sec-deals):
+    - Toggle visibility per chain (synced with adm-display), edit flyer URLs, upload custom WebP logos directly from mobile, add new Harstad chains, or delete custom stores with 30-second Undo Toast.
+ 3. UNIVERSAL 'SHARE AS IMAGE CARD (WHATSAPP)' (1080x1080 PNG) ACROSS ALL 3 RICH ENCYCLOPEDIA TRACKS:
+    - Extended shareable image card generation to Scientific Signs & Cosmic Verses (deep cosmic teal & gold with Scientific Fact box) and Horizons of Certainty & Dialogue (Royal Navy & gold with Question box), alongside Linguistic Miracles.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [NEW] images/deals/deal-bunnpris.webp
+ [NEW] images/deals/deal-clas-ohlson.webp
+ [NEW] images/deals/deal-coop-marked.webp
+ [NEW] images/deals/deal-coop-mega.webp
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
