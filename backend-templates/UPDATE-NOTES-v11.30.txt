@@ -1,0 +1,36 @@
+NOR KULTURSENTER HARSTAD — FUEL TRANSPARENCY BANNER & ASPECT-SAFE FULL-WIDTH IMAGES (v11.30)
+============================================================================================
+Total files in package: 20 (ZERO repeated images; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is new in v11.30:
+ 1. HONEST COMMUNITY FUEL BANNER & INSTANT DRIVSTOFFAPPEN ACCESS (All 9 Languages):
+    - Added a prominent top transparency banner (.fuel-community-banner) in the Fuel modal explaining clearly that prices are community-updated by Harstad residents, with an immediate 1-tap DrivstoffAppen button (rel='noopener noreferrer' referrerpolicy='no-referrer').
+ 2. RESPONSIVE FULL-WIDTH IMAGE SIZING WITH STRICT NATURAL ASPECT-RATIO PRESERVATION:
+    - Article cover & inline photos (.article-inline-img-wrap > img.inline-photo) & printed article covers now scale cleanly to 100% page/modal width with height: auto and object-fit: contain (zero stretching, zero cropping of portrait/square photos or flyers).
+    - Hero Carousel (#hero-carousel) adapts cleanly to 16:9 on mobile/tablet (<=960px) to match 1400x784 & 1280x720 artwork without edge clipping.
+    - Social Occasions (.occasion-thumb-wrap) and Gallery (.gallery-media-wrap) fixed conflicting legacy heights (138px / 210px) so 16:10 artwork spans full card width proportionally.
+    - Interactive Guide step illustrations (.ig-step-photo > img) and Mosque blueprints (.mq-blueprint-frame img) render full width at natural aspect ratio with zero clipping, while all fixed-size 3D icons and watermarks remain strictly protected.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

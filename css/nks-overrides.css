@@ -6966,3 +6966,143 @@ summary:focus-visible,
     padding: 7px 14px !important;
   }
 }
+
+
+/* --- nks-v11.30-fuel-community-banner-and-aspect-safe-fullwidth-images --- */
+/* 1. Transparent Community Fuel Banner */
+.fuel-community-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 11px 14px;
+  margin: 0 0 12px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #f4f8fc 0%, #fdf8eb 100%);
+  border: 1.5px solid #dec486;
+}
+.fuel-community-copy {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.fuel-community-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #0b2239;
+  background: #fef3c7;
+  border: 1px solid #d9aa42;
+  border-radius: 99px;
+  padding: 2px 9px;
+  margin-bottom: 5px;
+}
+.fuel-community-copy p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #334155;
+}
+
+/* 2. Responsive Full-Width Images with Strict Natural Aspect-Ratio Preservation (Zero Distortion / Zero Unwanted Cropping) */
+/* A) Article cover & inline photos: span full page/modal width while preserving exact natural aspect ratio */
+.article-inline-img-wrap {
+  width: 100%;
+  background: #f8fafc;
+  text-align: center;
+}
+.article-inline-img-wrap > img.inline-photo {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+.article-content-block img:not(.img-watermark):not(.nks-ico-inline):not(.btn-ico-inline):not(.wa-ico-img):not(.act-ico-img):not(.date-ico-inline) {
+  max-width: 100%;
+  height: auto;
+}
+
+/* B) Hero Carousel: balanced 16:9 page-width scaling on mobile/tablet (matches 1400x784 & 1280x720 banners with zero clipping!) */
+@media (max-width: 960px) {
+  #hero-carousel.hero-carousel {
+    min-height: 0 !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+}
+#hero-carousel .carousel-slide > img:not(.img-watermark) {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* C) Social Occasions thumbnails: remove conflicting fixed height:138px so 800x500 (16:10) images fill card width proportionally */
+.occasion-thumb-wrap {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 10 !important;
+}
+.occasion-thumb-wrap > img.occasion-thumb {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center;
+  display: block !important;
+}
+
+/* D) News cards & Gallery cards: remove conflicting fixed heights so aspect-ratio scales smoothly with container width */
+.news-thumb-wrap {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+}
+.news-thumb-wrap > img.news-thumb {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center;
+  display: block !important;
+}
+.gallery-media-wrap {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 10 !important;
+}
+.gallery-media-wrap > img:not(.img-watermark) {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center;
+  display: block !important;
+}
+
+/* E) Interactive Guide Step Illustrations (960x540 = 16:9) & Mosque Blueprints: full width, zero cropping */
+.ig-step-photo > img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+.mq-blueprint-frame img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 520px;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* F) Print safety: ensure all printed content images fit page width proportionally */
+@media print {
+  #print-root img:not(.print-keep-color):not([style*="width:5"]):not([style*="width:4"]):not([style*="width:6"]) {
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+}
