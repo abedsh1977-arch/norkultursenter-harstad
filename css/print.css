@@ -754,11 +754,19 @@ table:not(.nks-print-layout) th {
   margin: 4px 0 2px !important;
 }
 
-/* --- nks-v11.48-heritage-print-typography-and-emerald-bronze-accents --- */
+/* --- nks-v11.52-refined-print-typography (Cairo headings + Amiri Quran for verses ONLY) --- */
 html[lang="ar"] .nks-booklet-cover-title,
 html[lang="ar"] .nks-booklet-cover-org,
 html[lang="ar"] .nks-print-head-title {
-  font-family: "Reem Kufi", "Cairo", "IBM Plex Sans Arabic", sans-serif !important;
+  font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif !important;
+  font-weight: 800 !important;
+}
+.enc-ayah-inline,
+.lex-print-verse,
+.nks-booklet-cover-verse {
+  font-family: "Amiri Quran", "Amiri", Georgia, serif !important;
+  font-weight: 400 !important;
+  line-height: 2.05 !important;
 }
 .nks-a4-page-body h3,
 .nks-a4-page-body h4 {

@@ -1,0 +1,33 @@
+NOR KULTURSENTER HARSTAD — TYPOGRAPHY FIX: CAIRO HEADINGS + AMIRI QURAN EXCLUSIVELY FOR QUR'ANIC VERSES (v11.52)
+==================================================================================================================
+Total files: 21 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is fixed in v11.52:
+ 1. REPLACED REEM KUFI ON ALL HEADINGS WITH CRISP CAIRO (css/nks-overrides.css + css/print.css):
+    - Removed Reem Kufi completely from .section-title, .hero-title, .carousel-caption h2, .brand-title, and print/booklet headers -> all Arabic headings now use refined, clear Cairo (700/800) with the approved WCAG 2.2 color palette (Navy #0b2239 / Emerald #0F513D / Bronze #7A520B).
+ 2. AMIRI QURAN EXCLUSIVELY FOR QUR'ANIC VERSES (index.html, greetings.html, css/nks-overrides.css, css/print.css, js/app.js):
+    - Removed Aref Ruqaa completely from verses & wisdom cards.
+    - Loaded Amiri Quran cleanly (weight 400, line-height 2.15 — zero faux-bold smearing) and scoped it EXCLUSIVELY to Qur'anic verses (.enc-ayah-inline, .qr-arabic-flow, .qr-trans-ar, .qr-bismillah, .dlg-charter-verse, .lex-verse, .bismillah-banner, .nks-booklet-cover-verse, and #wisdom-arabic.is-quran-ayah).
+    - Upgraded applyWisdomDom() in js/app.js to detect actual Qur'anic verses vs Hadith/Dhikr so non-verse dhikr renders in clean Amiri while Qur'anic verses render in authentic Amiri Quran.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

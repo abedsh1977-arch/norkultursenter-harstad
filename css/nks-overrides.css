@@ -7368,34 +7368,59 @@ summary:focus-visible,
 }
 
 /* ==========================================================================
-   NKS v11.48 — STAGE 11: ARABIC HERITAGE TYPOGRAPHY & WCAG 2.2 HEADING PALETTE
-   - Reem Kufi (700): Architectural display titles, brand & hero banners (AR)
-   - Aref Ruqaa (700): Daily wisdom/dhikr, Bismillah & greeting callouts (AR)
-   - Amiri: Inline Qur'anic verses, scholar quotes & heritage prose
-   - Gulzar (lazy): Urdu & Farsi poetic headings
+   NKS v11.52 — REFINED TYPOGRAPHY: CAIRO HEADINGS + AMIRI QURAN FOR VERSES ONLY
+   - Cairo (700/800): Crisp, authoritative Arabic headings (zero Reem Kufi!)
+   - Amiri Quran (400): EXCLUSIVELY for Qur'anic verses & Mushaf (zero faux-bold!)
+   - Amiri (400/700): Non-verse dhikr, hadith & scholar quotes (zero Aref Ruqaa!)
+   - IBM Plex Sans Arabic: Long-form reading & UI
+   - Gulzar (lazy): Urdu & Farsi poetic accents
    - Palette: Navy #0b2239 (15.6:1) | Emerald #0F513D (9.1:1) | Bronze #7A520B (6.8:1)
    ========================================================================== */
 :root {
-  --font-kufi: "Reem Kufi", "Cairo", "IBM Plex Sans Arabic", sans-serif;
-  --font-ruqaa: "Aref Ruqaa", "Amiri", "IBM Plex Sans Arabic", serif;
+  --font-heading-ar: "Cairo", "IBM Plex Sans Arabic", sans-serif;
+  --font-quran: "Amiri Quran", "Amiri", Georgia, serif;
   --font-heritage: "Amiri", "IBM Plex Sans Arabic", Georgia, serif;
   --nks-navy-head: #0b2239;
   --nks-emerald-head: #0F513D;
   --nks-bronze-head: #7A520B;
 }
 
-/* Arabic Heritage Display Typography */
+/* 1. Crisp, balanced Cairo for ALL Arabic UI headings (replaces Reem Kufi) */
+html[lang="ar"] .brand-title,
 html[lang="ar"] .hero-title,
 html[lang="ar"] .section-title,
-html[lang="ar"] .carousel-caption h2 {
-  font-family: var(--font-kufi) !important;
+html[lang="ar"] .carousel-caption h2,
+html[lang="ar"] .modal-head h3,
+html[lang="ar"] .news-card-title,
+html[lang="ar"] .occasion-title {
+  font-family: var(--font-heading-ar) !important;
   letter-spacing: 0 !important;
 }
-html[lang="ar"] .wisdom-arabic,
-html[lang="ar"] .bismillah-banner,
-html[lang="ar"] .qr-bismillah {
-  font-family: var(--font-ruqaa) !important;
-  line-height: 1.75 !important;
+
+/* 2. Amiri Quran EXCLUSIVELY for Qur'anic verses (weight 400 avoids tashkeel smearing!) */
+.enc-ayah-inline,
+.dlg-charter-verse,
+.lex-verse,
+.bismillah-banner,
+.qr-bismillah,
+.qr-arabic-flow,
+.qr-trans-ar,
+#wisdom-arabic.is-quran-ayah {
+  font-family: var(--font-quran) !important;
+  font-weight: 400 !important;
+  line-height: 2.15 !important;
+}
+.enc-ayah-inline {
+  font-size: 1.12em !important;
+  color: #0b2239 !important;
+}
+
+/* 3. Non-verse Arabic dhikr & hadith in crisp Amiri (replaces Aref Ruqaa) */
+#wisdom-arabic:not(.is-quran-ayah),
+.ig-dhikr-ar {
+  font-family: var(--font-heritage) !important;
+  font-weight: 700 !important;
+  line-height: 1.85 !important;
 }
 
 /* Urdu & Farsi lazy Gulzar poetic accents */
