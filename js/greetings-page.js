@@ -109,16 +109,76 @@
       }
 
       const GP_EXTRA_9 = {
-        nb: { more: "Les mer", less: "Vis mindre", pngBtn: "🖼️ Kort", pngTitle: "Lagre / del bildekort (PNG)", condLine: "Innaa lillaahi wa innaa ilayhi raaji'uun" },
-        en: { more: "Read more", less: "Show less", pngBtn: "🖼️ Card", pngTitle: "Save / Share Greeting Card (PNG)", condLine: "Inna lillahi wa inna ilayhi raji'un" },
-        ar: { more: "اقرأ المزيد", less: "عرض أقل", pngBtn: "🖼️ بطاقة", pngTitle: "حفظ / مشاركة كبطاقة معايدة (PNG)", condLine: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ" },
-        ur: { more: "مزید پڑھیں", less: "کم دکھائیں", pngBtn: "🖼️ کارڈ", pngTitle: "کارڈ تصویر (PNG)", condLine: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ" },
-        fa: { more: "بیشتر بخوانید", less: "نمایش کمتر", pngBtn: "🖼️ کارت", pngTitle: "ذخیره / اشتراک کارت تصویری (PNG)", condLine: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ" },
-        ps: { more: "نور ولولئ", less: "لږ وښایاست", pngBtn: "🖼️ کارت", pngTitle: "د انځور کارت (PNG)", condLine: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ" },
-        so: { more: "Akhri wax badan", less: "Muuji in yar", pngBtn: "🖼️ Kaar", pngTitle: "Kaarka Sawirka (PNG)", condLine: "Innaa lillaahi wa innaa ilayhi raajicuun" },
-        tr: { more: "Devamını oku", less: "Daha az", pngBtn: "🖼️ Kart", pngTitle: "Tebrik Kartı (PNG)", condLine: "İnnâ lillâhi ve innâ ileyhi râciûn" },
-        ku: { more: "Zêdetir bixwîne", less: "Kêmtir", pngBtn: "🖼️ Kart", pngTitle: "Karta Wêne (PNG)", condLine: "İnna lîllahî we înna îleyhî racîûn" }
+        nb: { more: "Les mer", less: "Vis mindre", pngBtn: "🖼️ Kort", pngTitle: "Lagre / del bildekort (PNG)", printBtn: "🖨️", printTitle: "Skriv ut (A4)", condLine: "Innaa lillaahi wa innaa ilayhi raaji'uun" },
+        en: { more: "Read more", less: "Show less", pngBtn: "🖼️ Card", pngTitle: "Save / Share Greeting Card (PNG)", printBtn: "🖨️", printTitle: "Print (A4)", condLine: "Inna lillahi wa inna ilayhi raji'un" },
+        ar: { more: "اقرأ المزيد", less: "عرض أقل", pngBtn: "🖼️ بطاقة", pngTitle: "حفظ / مشاركة كبطاقة معايدة (PNG)", printBtn: "🖨️", printTitle: "طباعة (A4)", condLine: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ" },
+        ur: { more: "مزید پڑھیں", less: "کم دکھائیں", pngBtn: "🖼️ کارڈ", pngTitle: "کارڈ تصویر (PNG)", printBtn: "🖨️", printTitle: "پرنٹ (A4)", condLine: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ" },
+        fa: { more: "بیشتر بخوانید", less: "نمایش کمتر", pngBtn: "🖼️ کارت", pngTitle: "ذخیره / اشتراک کارت تصویری (PNG)", printBtn: "🖨️", printTitle: "چاپ (A4)", condLine: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ" },
+        ps: { more: "نور ولولئ", less: "لږ وښایاست", pngBtn: "🖼️ کارت", pngTitle: "د انځور کارت (PNG)", printBtn: "🖨️", printTitle: "چاپ (A4)", condLine: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ" },
+        so: { more: "Akhri wax badan", less: "Muuji in yar", pngBtn: "🖼️ Kaar", pngTitle: "Kaarka Sawirka (PNG)", printBtn: "🖨️", printTitle: "Daabac (A4)", condLine: "Innaa lillaahi wa innaa ilayhi raajicuun" },
+        tr: { more: "Devamını oku", less: "Daha az", pngBtn: "🖼️ Kart", pngTitle: "Tebrik Kartı (PNG)", printBtn: "🖨️", printTitle: "Yazdır (A4)", condLine: "İnnâ lillâhi ve innâ ileyhi râciûn" },
+        ku: { more: "Zêdetir bixwîne", less: "Kêmtir", pngBtn: "🖼️ Kart", pngTitle: "Karta Wêne (PNG)", printBtn: "🖨️", printTitle: "Çap bike (A4)", condLine: "İnna lîllahî we înna îleyhî racîûn" }
       };
+
+      async function printStandaloneGreeting(item) {
+        const pr = document.getElementById("print-root");
+        if (!item || !pr) return;
+        const ui = UI_LABELS[lang] || UI_LABELS.nb;
+        const gx = GP_EXTRA_9[lang] || GP_EXTRA_9.nb;
+        const isCond = item.type === "condolence";
+        const isRtl = ["ar", "ur", "fa", "ps"].includes(lang);
+        const esc = (U && U.escapeHtml) ? U.escapeHtml : (s => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"));
+        const safeUrl = (U && U.safeMediaUrl) ? U.safeMediaUrl : (u => String(u || ""));
+        const badge = isCond ? ui.badgeCo : ui.badgeGr;
+        const titleTxt = pickField(item, "title");
+        const msgTxt = pickField(item, "message");
+        const imgUrl = safeUrl(item.image, "images/greeting-eid.jpg");
+        const directUrl = `${location.origin}${location.pathname}?id=${encodeURIComponent(item.id || "")}`;
+        const fontFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
+        pr.innerHTML = `
+          <table class="nks-print-layout" dir="${isRtl ? "rtl" : "ltr"}" style="font-family:${fontFam};">
+            <thead><tr><td>
+              <div class="nks-print-header">
+                <div class="nks-print-header-main">
+                  <img src="images/logo-main.png?v=11.31" class="print-brand-logo print-keep-color" alt="Nor Kultursenter Harstad" width="44" height="44" loading="eager" decoding="sync" />
+                  <div style="min-width:0;flex:1;">
+                    <h2 class="nks-print-head-title">${esc(String(ui.title || "").replace(/^[\s\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+/u, "").trim())}</h2>
+                    <div class="nks-print-head-sub">Nor Kultursenter Harstad • Strandgata 19, 9405 Harstad • Org.nr. 995 361 485</div>
+                  </div>
+                </div>
+                <div class="nks-print-head-meta"><div><strong>${esc(badge)}</strong></div><div dir="ltr">${esc(item.date || "")}</div></div>
+              </div>
+            </td></tr></thead>
+            <tbody><tr><td>
+              <div class="nks-print-body">
+                ${isCond ? `<div class="doc-a4-claim" style="text-align:center;font-size:12pt;font-weight:700;margin:0 0 10px;">${esc(gx.condLine)}</div>` : ""}
+                <h1 style="font-size:15.5pt;margin:0 0 10px;color:#0b2239;">${esc(titleTxt)}</h1>
+                <div class="print-media-wrap">
+                  <img src="${esc(imgUrl)}" class="print-content-img" alt="${esc(titleTxt)}" loading="eager" decoding="sync" />
+                  ${U && U.watermarkImgHtml ? U.watermarkImgHtml(imgUrl, item.cleanWatermark) : ""}
+                </div>
+                <div style="font-size:11pt;line-height:1.78;white-space:pre-line;color:#111;">${esc(msgTxt)}</div>
+              </div>
+            </td></tr></tbody>
+            <tfoot><tr><td>
+              <div class="nks-print-footer">
+                <span>Nor Kultursenter Harstad • Strandgata 19, 9405 Harstad</span>
+                <span class="nks-print-footer-url" dir="ltr">${esc(directUrl)}</span>
+              </div>
+            </td></tr></tfoot>
+          </table>`;
+        const imgs = Array.from(pr.querySelectorAll("img"));
+        await Promise.race([
+          Promise.all(imgs.map(im => (im.complete && im.naturalWidth > 0) ? Promise.resolve() : new Promise(res => { im.onload = res; im.onerror = res; }))),
+          new Promise(res => setTimeout(res, 2400))
+        ]);
+        document.body.classList.add("nks-printing");
+        let done = false;
+        const off = () => { if (done) return; done = true; document.body.classList.remove("nks-printing"); window.removeEventListener("afterprint", off); };
+        window.addEventListener("afterprint", off, { once: true });
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        try { window.print(); } finally { setTimeout(off, 1200); }
+      }
 
       function wrapLinesGp(ctx, text, maxW, maxLines) {
         const words = String(text || "").replace(/\s+/g, " ").trim().split(" ");
@@ -163,7 +223,7 @@
           ctx.strokeStyle = isCond ? "#94a3b8" : "#d49f2a";
           ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72);
           ctx.lineWidth = 2; ctx.strokeRect(52, 52, W - 104, H - 104);
-          const logo = await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = "images/logo-main.png?v=11.30"; });
+          const logo = await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = "images/logo-main.png?v=11.31"; });
           if (logo) ctx.drawImage(logo, W / 2 - 58, 86, 116, 116);
           const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
           const heriFam = '"Amiri", "IBM Plex Sans Arabic", Georgia, serif';
@@ -266,10 +326,11 @@
                 <p class="occasion-msg ${msgTxt.length > 118 ? "is-clamped" : ""}">${esc(msgTxt)}</p>
                 ${msgTxt.length > 118 ? `<button type="button" class="occasion-read-toggle" data-more="${esc(gx.more)}" data-less="${esc(gx.less)}" aria-expanded="false">${esc(gx.more)}</button>` : ""}
                 <div class="occasion-foot">
-                  <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.30" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" /><span>${esc(item.date || "")}</span></span>
+                  <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.31" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" /><span>${esc(item.date || "")}</span></span>
                   <div class="occasion-card-actions">
+                    <button type="button" class="btn-occasion-print" data-gp-print="${esc(item.id || "")}" title="${esc(gx.printTitle)}" aria-label="${esc(gx.printTitle)}">${esc(gx.printBtn)}</button>
                     <button type="button" class="btn-occasion-png" data-gp-png="${esc(item.id || "")}" title="${esc(gx.pngTitle)}" aria-label="${esc(gx.pngTitle)}">${esc(gx.pngBtn)}</button>
-                    ${(S && S.get().visibility && S.get().visibility.whatsappShare === false) ? "" : `<a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🔗 " + (location.origin + location.pathname) + "?id=" + encodeURIComponent(item.id || "") + "\n🌐 " + (location.origin + location.pathname.replace(/[^/]*$/, "")) + "")}" target="_blank" rel="noopener noreferrer" class="btn-wa-share occasion-wa-btn" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=11.30" class="wa-ico-img" alt="" width="20" height="20" /></a>`}
+                    ${(S && S.get().visibility && S.get().visibility.whatsappShare === false) ? "" : `<a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🔗 " + (location.origin + location.pathname) + "?id=" + encodeURIComponent(item.id || "") + "\n🌐 " + (location.origin + location.pathname.replace(/[^/]*$/, "")) + "")}" target="_blank" rel="noopener noreferrer" class="btn-wa-share occasion-wa-btn" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=11.31" class="wa-ico-img" alt="" width="20" height="20" /></a>`}
                   </div>
                 </div>
               </div>
@@ -290,6 +351,13 @@
         render();
       });
       document.getElementById("gr-page-grid").addEventListener("click", (e) => {
+        const prBtn = e.target.closest("[data-gp-print]");
+        if (prBtn) {
+          const allG = (S && S.get().greetings) || [];
+          const found = allG.find(x => x && x.id === prBtn.dataset.gpPrint);
+          if (found) printStandaloneGreeting(found);
+          return;
+        }
         const pngBtn = e.target.closest("[data-gp-png]");
         if (pngBtn) {
           const allG = (S && S.get().greetings) || [];

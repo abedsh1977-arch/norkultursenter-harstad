@@ -113,7 +113,7 @@ button, input, select, textarea {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=11.30");
+  background-image: url("../images/pattern-rajab.svg?v=11.31");
   background-repeat: repeat;
   background-position: center;
   background-size: 205px auto;
@@ -1440,7 +1440,7 @@ img.img-watermark,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=11.30");
+  background-image: url("../images/pattern-rajab.svg?v=11.31");
   background-repeat: repeat;
   background-position: top center;
   background-size: 240px auto;
@@ -1992,44 +1992,12 @@ img.img-watermark,
 }
 
 /* ==========================================================================
-   11. PRINT STYLES — SINGLE-PAGE A4 MONTHLY PRAYER TIMES & CLEAN ARTICLES
+   11. PRINT CONTAINER (Hidden on screen; unified @media print lives in css/nks-overrides.css)
    ========================================================================== */
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 9mm 10mm;
-  }
-  body * {
-    visibility: hidden;
-  }
-  #print-root, #print-root * {
-    visibility: visible;
-  }
-  #print-root {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    background: #ffffff !important;
-    color: #000000 !important;
-  }
-  .print-prayer-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 8.4pt;
-    line-height: 1.15;
-  }
-  .print-prayer-table th, .print-prayer-table td {
-    border: 1px solid #999;
-    padding: 2.5px 4px;
-    text-align: center;
-  }
-  .print-prayer-table th {
-    background: #ffffff !important;
-    color: #000000 !important;
-    font-weight: 800;
-  }
+#print-root {
+  display: none;
 }
+
 /* ==========================================================================
    12. FLOATING SYNC & PUBLISH TOAST NOTIFICATIONS (Always visible over modals)
    ========================================================================== */

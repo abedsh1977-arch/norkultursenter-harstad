@@ -624,7 +624,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.30" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.31" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -776,19 +776,19 @@
       const pr = document.getElementById("print-root");
       if (!pr) return;
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
-      const memHtml = `
-        <div class="doc-a4-sheet">
-        <div class="doc-a4-header" style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=11.30" style="width:52px;height:52px;object-fit:cover;" />
-          <div>
-            <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
-            <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
-          </div>
-        </div>
+      const memTable = `
         <table class="print-prayer-table">
           <thead><tr><th>#</th><th>${escapeHtml(tAdm("colName"))}</th><th>${escapeHtml(tAdm("colFnr"))}</th><th>${escapeHtml(L.lblNat)}</th><th>${escapeHtml(tAdm("colPhone"))}</th><th>${escapeHtml(tAdm("colAddress"))}</th><th>${escapeHtml(tAdm("colStatus"))}</th></tr></thead>
           <tbody>${list.map((m, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(m.firstName)} ${escapeHtml(m.lastName)}</td><td>${escapeHtml(m.fnr)}</td><td>${escapeHtml(m.nationality || "—")}</td><td dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;white-space:nowrap;">${escapeHtml(m.phone)}</td><td>${escapeHtml(m.address)}</td><td>${escapeHtml(m.status)}</td></tr>`).join("")}</tbody>
-        </table></div>`;
+        </table>`;
+      const memHtml = (typeof window.NKS_BUILD_PRINT_LAYOUT === "function")
+        ? window.NKS_BUILD_PRINT_LAYOUT({
+            title: `Nor Kultursenter Harstad — ${reportTitle}`,
+            subtitle: `Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}`,
+            bodyHtml: memTable,
+            directUrl: "https://norkultursenter.no/"
+          })
+        : memTable;
       if (typeof window.NKS_PRINT_OR_PDF === "function") {
         window.NKS_PRINT_OR_PDF(memHtml, "NKS-Harstad-Members.pdf", reportTitle);
       } else {

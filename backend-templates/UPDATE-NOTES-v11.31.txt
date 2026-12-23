@@ -1,0 +1,44 @@
+NOR KULTURSENTER HARSTAD — UNIFIED MULTI-PAGE PRINT ARCHITECTURE, IMAGE/LOGO RECOVERY & WATERMARK POLISH (v11.31)
+==================================================================================================================
+Total files in package: 21 (ZERO repeated images; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is fixed & enhanced in v11.31:
+ 1. RESTORED ALL IMAGES & COLORED LOGO IN PRINT & MOBILE PDF:
+    - Eliminated all 10 conflicting legacy @media print blocks across css/styles.css & css/nks-overrides.css and replaced them with ONE single, clean @media print architecture.
+    - Removed the legacy `#print-root * { background: #ffffff !important }` rule that painted white over transparent logos and watermarks.
+    - Added async waitForPrintRootImages() (converts loading='lazy' -> 'eager', awaits img.decode() before window.print()) so logos and article/card images ALWAYS appear in print preview.
+    - Scoped #print-root isolation strictly to body.nks-printing (cleaned automatically on afterprint) so direct Ctrl+P never outputs a blank page.
+ 2. REPEATING OFFICIAL HEADER & FOOTER ON EVERY PAGE (Multi-Page A4 Support):
+    - Built unified buildPrintLayoutHtml() (.nks-print-layout with thead/tbody/tfoot) applied across ALL 12 print paths (News/Articles, Social Occasions, Encyclopedia cards/tracks/full, Holidays, Janazah, Mosque Plan, Bylaws, Annual Archive, Wudu/Prayer Posters, Admin Members & Publication Archive, and greetings.html).
+    - Repeating footer includes the direct link (directUrl) to the printed article, card, or section in LTR isolation.
+    - Mobile multi-page A4 PDF engine (exportPrintRootAsA4Pdf) now repeats the official logo+title header on every page, uses CORS-resilient image loading, draws full-width aspect-safe images, and stamps the small golden watermark neatly in the bottom-end corner.
+ 3. REFINED SMALL GOLDEN WATERMARK (.img-watermark — bottom-end corner):
+    - Repositioned watermark-shield.png to the bottom-end corner (bottom: 8px; inset-inline-end: 8px) so it never covers faces or headlines.
+    - Refined size: 32px on cards, 42px on hero/article photos, and 28px (opacity 0.85) in print/PDF.
+ 4. NEW PRINT BUTTON ON SOCIAL OCCASIONS CARDS (All 9 Languages):
+    - Added 🖨️ Print button on every greeting & condolence card (Homepage, Occasions Modal, and standalone greetings.html) with repeating header, full-width aspect-safe photo, 28px watermark, and direct URL footer.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs

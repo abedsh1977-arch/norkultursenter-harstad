@@ -543,14 +543,7 @@
       background: #e0f2fe;
       color: #075985;
     }
-    @media print {
-      .mp-hol-tag {
-        font-size: 7.5pt !important;
-        padding: 1px 5px !important;
-        white-space: nowrap !important;
-        border: 0.5pt solid #86efac !important;
-      }
-    }
+    
 
 /* --- nks-community-tools-styles --- */
 /* Harstad Life Guide, Janazah Guide, Zakat Calculator & Donation Campaign Progress Bars */
@@ -1312,128 +1305,7 @@
       size: A4 portrait;
       margin: 7mm;
     }
-    @media print {
-      html, body {
-        width: 100% !important;
-        height: auto !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #ffffff !important;
-        overflow: visible !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      body > *:not(#print-root) {
-        display: none !important;
-      }
-      #print-root {
-        display: block !important;
-        position: static !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #ffffff !important;
-      }
-      .mp-a4-sheet {
-        width: 100% !important;
-        height: 279mm !important;
-        min-height: 279mm !important;
-        max-height: 281mm !important;
-        box-sizing: border-box !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: space-between !important;
-        padding: 2mm 1mm !important;
-        border: 1pt solid #c99738 !important;
-        border-radius: 6px !important;
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
-        overflow: hidden !important;
-        background: #ffffff !important;
-      }
-      .mp-a4-header {
-        flex: 0 0 auto !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 12px !important;
-        padding: 6px 10px 8px !important;
-        border-bottom: 2pt solid #0b2239 !important;
-        margin-bottom: 6px !important;
-      }
-      .mp-a4-header img {
-        width: 64px !important;
-        height: 64px !important;
-        object-fit: contain !important;
-        flex-shrink: 0 !important;
-      }
-      .mp-a4-table-wrap {
-        flex: 1 1 auto !important;
-        display: flex !important;
-        flex-direction: column !important;
-        padding: 0 6px !important;
-        min-height: 0 !important;
-      }
-      .mp-a4-sheet .print-prayer-table {
-        width: 100% !important;
-        height: 100% !important;
-        border-collapse: collapse !important;
-        table-layout: fixed !important;
-      }
-      .mp-a4-sheet .print-prayer-table th {
-        padding: 6px 5px !important;
-        font-size: 10.2pt !important;
-        font-weight: 800 !important;
-        background: #edf3f9 !important;
-        color: #0b2239 !important;
-        border: 0.7pt solid #0b2239 !important;
-        border-bottom: 1.6pt solid #0b2239 !important;
-        text-align: center !important;
-      }
-      .mp-a4-sheet .print-prayer-table td {
-        padding: 3px 6px !important;
-        font-size: 10pt !important;
-        line-height: 1.24 !important;
-        border: 0.5pt solid #b8c6d4 !important;
-        color: #0b2239 !important;
-        text-align: center !important;
-        vertical-align: middle !important;
-      }
-      .mp-a4-sheet .print-prayer-table th:nth-child(1),
-      .mp-a4-sheet .print-prayer-table td:nth-child(1) {
-        width: 24% !important;
-        text-align: start !important;
-        padding-inline: 7px !important;
-      }
-      .mp-a4-sheet .print-prayer-table th:nth-child(2),
-      .mp-a4-sheet .print-prayer-table td:nth-child(2) {
-        width: 13% !important;
-        text-align: center !important;
-        white-space: nowrap !important;
-        padding-inline: 4px !important;
-      }
-      .mp-a4-sheet .print-prayer-table tr.mp-row-fri td {
-        background: #fdf6e7 !important;
-        font-weight: 800 !important;
-      }
-      .mp-a4-sheet .print-prayer-table tr.mp-row-isl td {
-        background: #ecfdf5 !important;
-        font-weight: 800 !important;
-      }
-      .mp-a4-footer {
-        flex: 0 0 auto !important;
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        gap: 8px !important;
-        padding: 6px 10px 4px !important;
-        margin-top: 5px !important;
-        border-top: 1pt solid #c99738 !important;
-        font-size: 8.4pt !important;
-        font-weight: 700 !important;
-        color: #334155 !important;
-      }
-    }
+    
 
 /* --- nks-encyclopedia-recurring-styles --- */
 /* Comprehensive Islamic Encyclopedia + Northern Norway Section + Qaf AI */
@@ -4358,11 +4230,7 @@ textarea:focus-visible {
   }
 }
 
-@media print {
-  .gallery-lightbox-backdrop {
-    display: none !important;
-  }
-}
+
 
 
 /* --- nks-v10.96-phase1-persistence-and-cache-controls --- */
@@ -4711,50 +4579,7 @@ textarea:focus-visible {
 }
 
 /* 5. Unified Ink-Saving Monochrome Eco-Print (@media print) across ALL printable sheets */
-@media print {
-  #print-root,
-  #print-root * {
-    color: #000000 !important;
-    background: #ffffff !important;
-    box-shadow: none !important;
-    text-shadow: none !important;
-  }
-  #print-root table {
-    width: 100% !important;
-    border-collapse: collapse !important;
-  }
-  #print-root th,
-  #print-root td {
-    background: #ffffff !important;
-    color: #000000 !important;
-    border: 0.6pt solid #333333 !important;
-  }
-  #print-root th {
-    font-weight: 800 !important;
-    border-bottom: 1.5pt solid #000000 !important;
-  }
-  #print-root tr.mp-row-fri td,
-  #print-root tr.mp-row-isl td {
-    background: #ffffff !important;
-    font-weight: 800 !important;
-    border-top: 1pt solid #000000 !important;
-    border-bottom: 1pt solid #000000 !important;
-  }
-  #print-root .mp-a4-sheet {
-    border: 1pt solid #000000 !important;
-  }
-  #print-root .mp-a4-header {
-    border-bottom: 1.5pt solid #000000 !important;
-  }
-  #print-root .mp-a4-footer {
-    border-top: 1pt solid #000000 !important;
-  }
-  #print-root .mp-hol-tag {
-    background: #ffffff !important;
-    color: #000000 !important;
-    border: 0.6pt solid #000000 !important;
-  }
-}
+
 
 
 /* --- nks-v11.02-dialogue-apologetics-and-contact-ref --- */
@@ -5240,24 +5065,7 @@ textarea:focus-visible {
   background: #fffdf5;
   color: #704c0c;
 }
-@media print {
-  #print-root .mp-a4-header {
-    background: #ffffff !important;
-    border-top: 2pt solid #0b2239 !important;
-    border-bottom: 2pt solid #c99738 !important;
-    padding: 6px 8px !important;
-  }
-  #print-root img,
-  #print-root .print-keep-color {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-    filter: none !important;
-  }
-  #print-root th {
-    background: #f1f5f9 !important;
-    color: #0b2239 !important;
-  }
-}
+
 
 
 /* --- nks-v11.05-mustafa-mahmoud-reading-time --- */
@@ -6497,25 +6305,7 @@ html[dir="rtl"] button#btn-open-monthly-plan {
   }
 }
 
-@media print {
-  .btn-gold,
-  .prayer-share-row .btn-monthly-plan,
-  .btn-donate-top,
-  .prayer-next-badge,
-  .knight-badge,
-  .carousel-cat-pill,
-  .deal-week-mini {
-    background: #c99738 !important;
-    color: #0b2239 !important;
-    border-color: #c99738 !important;
-    box-shadow: none !important;
-    text-shadow: none !important;
-  }
-  .wisdom-card {
-    border-inline-start-color: #c99738 !important;
-    box-shadow: none !important;
-  }
-}
+
 
 /* --- nks-v11.25-quran-fixed-position-and-encyclopedia-mobile-compact --- */
 #qr-book-stage {
@@ -6724,57 +6514,7 @@ html[dir="rtl"] button#btn-open-monthly-plan {
 }
 
 /* Unified Clean A4 Document Print (.doc-a4-sheet — top-aligned, multi-page, zero modal bleed) */
-@media print {
-  body > *:not(#print-root),
-  .modal-backdrop,
-  .gallery-lightbox-backdrop,
-  .nks-toast-container {
-    display: none !important;
-    visibility: hidden !important;
-  }
-  #print-root {
-    display: block !important;
-    visibility: visible !important;
-    position: static !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    box-shadow: none !important;
-  }
-  #print-root .doc-a4-sheet {
-    display: block !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: visible !important;
-    margin: 0 !important;
-    padding: 2mm 4mm !important;
-    border: none !important;
-    border-radius: 0 !important;
-    background: #ffffff !important;
-    box-shadow: none !important;
-  }
-  #print-root .doc-a4-header {
-    display: flex !important;
-    align-items: center !important;
-    gap: 12px !important;
-    padding: 0 0 8px !important;
-    margin: 0 0 12px !important;
-    border-top: none !important;
-    border-bottom: 2pt solid #c99738 !important;
-    page-break-after: avoid !important;
-    break-after: avoid !important;
-  }
-  #print-root .doc-a4-item {
-    page-break-inside: avoid;
-    break-inside: avoid;
-  }
-  #print-root .doc-a4-claim {
-    border-inline-start: 2.5pt solid #c99738 !important;
-  }
-}
+
 
 
 /* --- nks-v11.28-4role-typography-tabular-nums-and-occasions-royal-overhaul --- */
@@ -6874,14 +6614,7 @@ html[lang="ur"] .section-title {
     border: 1px solid rgba(255, 255, 255, 0.22) !important;
   }
 }
-@media print {
-  .occasion-card.is-greeting::after,
-  .occasion-card-actions,
-  .occasion-read-toggle,
-  .occasions-home-filters {
-    display: none !important;
-  }
-}
+
 .occasion-msg.is-clamped {
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -7099,10 +6832,474 @@ summary:focus-visible,
 }
 
 /* F) Print safety: ensure all printed content images fit page width proportionally */
+
+
+
+/* ==========================================================================
+   NKS v11.31 — ELEGANT SMALL GOLDEN WATERMARK (BOTTOM-END CORNER) &
+   UNIFIED CONFLICT-FREE @media print ARCHITECTURE (REPEATING HEADER/FOOTER)
+   ========================================================================== */
+#print-root {
+  display: none;
+}
+
+/* 1. Refined Small Golden Watermark on Screen (bottom-end corner — never blocks faces or titles!) */
+.img-watermark,
+.carousel-slide img.img-watermark,
+.gallery-media-wrap img.img-watermark,
+.news-thumb-wrap img.img-watermark,
+.article-inline-img-wrap img.img-watermark,
+.occasion-thumb-wrap img.img-watermark,
+.print-media-wrap img.img-watermark {
+  --wm-size: 32px;
+  --wm-offset: 8px;
+  position: absolute !important;
+  top: auto !important;
+  left: auto !important;
+  bottom: var(--wm-offset) !important;
+  inset-inline-end: var(--wm-offset) !important;
+  z-index: 4 !important;
+  width: var(--wm-size) !important;
+  height: var(--wm-size) !important;
+  max-width: var(--wm-size) !important;
+  max-height: var(--wm-size) !important;
+  object-fit: contain !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  opacity: 0.9 !important;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.52)) !important;
+  pointer-events: none !important;
+}
+#hero-carousel .img-watermark,
+.article-inline-img-wrap .img-watermark {
+  --wm-size: 42px;
+  --wm-offset: 10px;
+}
+.occasion-thumb-wrap .img-watermark {
+  --wm-size: 28px;
+  --wm-offset: 6px;
+}
+@media (max-width: 640px) {
+  #hero-carousel .img-watermark,
+  .article-inline-img-wrap .img-watermark {
+    --wm-size: 34px;
+    --wm-offset: 8px;
+  }
+}
+
+/* Print button on Social Occasions cards */
+.btn-occasion-print {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  border: 1px solid #cbd7e6;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0b2239;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.btn-occasion-print:hover,
+.btn-occasion-print:focus-visible {
+  background: #ffffff;
+  border-color: #c99738;
+  transform: translateY(-1px);
+}
+.occasion-card.is-greeting .btn-occasion-print {
+  border-color: #dec07c;
+  color: #6b4708;
+}
+
+/* 2. SINGLE AUTHORITATIVE @media print BLOCK (Zero conflicts, full image & logo visibility!) */
 @media print {
-  #print-root img:not(.print-keep-color):not([style*="width:5"]):not([style*="width:4"]):not([style*="width:6"]) {
+  @page {
+    size: A4 portrait;
+    margin: 9mm 10mm;
+  }
+
+  html, body {
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide interactive chrome on direct Ctrl+P too */
+  .gallery-lightbox-backdrop,
+  .nks-toast-container,
+  .modal-backdrop,
+  .occasion-card.is-greeting::after,
+  .occasion-card-actions,
+  .occasion-read-toggle,
+  .occasions-home-filters,
+  #gr-page-filters,
+  .header-actions {
+    display: none !important;
+  }
+
+  /* Scoped Print-Root Isolation ONLY when structured print is active (Ctrl+P never produces a blank page!) */
+  body.nks-printing > *:not(#print-root) {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  body.nks-printing #print-root {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+  }
+
+  /* Ink-saving flat gold on direct screen print */
+  .btn-gold,
+  .prayer-share-row .btn-monthly-plan,
+  .btn-donate-top,
+  .prayer-next-badge,
+  .knight-badge,
+  .carousel-cat-pill,
+  .deal-week-mini {
+    background: #c99738 !important;
+    color: #0b2239 !important;
+    border-color: #c99738 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  .wisdom-card {
+    border-inline-start-color: #c99738 !important;
+    box-shadow: none !important;
+  }
+
+  /* Preserve ALL image colors & transparency inside #print-root (NEVER paint solid white over logos/watermarks!) */
+  #print-root img {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background: transparent !important;
+    filter: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  /* Multi-Page Repeating Header & Footer Layout (.nks-print-layout) */
+  table.nks-print-layout {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    table-layout: fixed !important;
+  }
+  table.nks-print-layout > thead {
+    display: table-header-group !important;
+  }
+  table.nks-print-layout > tbody {
+    display: table-row-group !important;
+  }
+  table.nks-print-layout > tfoot {
+    display: table-footer-group !important;
+  }
+  table.nks-print-layout > thead > tr > td,
+  table.nks-print-layout > tbody > tr > td,
+  table.nks-print-layout > tfoot > tr > td {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    text-align: start !important;
+    vertical-align: top !important;
+  }
+
+  /* Official Repeating Document Header */
+  #print-root .nks-print-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 0 0 7px !important;
+    margin: 0 0 10px !important;
+    border-top: 2pt solid #0b2239 !important;
+    border-bottom: 2pt solid #c99738 !important;
+    padding-top: 6px !important;
+    background: #ffffff !important;
+  }
+  #print-root .nks-print-header-main {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+  #print-root img.print-brand-logo {
+    width: 44px !important;
+    height: 44px !important;
+    max-width: 44px !important;
+    max-height: 44px !important;
+    object-fit: contain !important;
+    flex-shrink: 0 !important;
+    display: block !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+  }
+  #print-root .nks-print-head-title {
+    margin: 0 !important;
+    font-size: 12.5pt !important;
+    font-weight: 800 !important;
+    color: #0b2239 !important;
+    line-height: 1.3 !important;
+  }
+  #print-root .nks-print-head-sub {
+    margin: 2px 0 0 !important;
+    font-size: 8pt !important;
+    color: #475569 !important;
+    line-height: 1.35 !important;
+  }
+  #print-root .nks-print-head-meta {
+    font-size: 8.5pt !important;
+    color: #1e293b !important;
+    text-align: end !important;
+    flex-shrink: 0 !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Repeating Document Footer (with Direct URL) */
+  #print-root .nks-print-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+    padding: 6px 0 0 !important;
+    margin: 12px 0 0 !important;
+    border-top: 1pt solid #c99738 !important;
+    font-size: 7.6pt !important;
+    color: #475569 !important;
+  }
+  #print-root .nks-print-footer-url {
+    direction: ltr !important;
+    unicode-bidi: isolate !important;
+    color: #0b2239 !important;
+    font-weight: 700 !important;
+    word-break: break-all !important;
+  }
+
+  /* Print Body & Content Blocks (Top-aligned flow; any unused whitespace stays strictly at the bottom) */
+  #print-root .nks-print-body {
+    display: block !important;
+    width: 100% !important;
+    padding: 2px 0 6px !important;
+    color: #111111 !important;
+  }
+  #print-root .doc-a4-item {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  #print-root .doc-a4-claim {
+    border-inline-start: 2.5pt solid #c99738 !important;
+    padding: 5px 10px !important;
+    background: #ffffff !important;
+  }
+
+  /* Full-Width Aspect-Safe Content Images + Small Golden Watermark (28px, bottom-end corner) */
+  #print-root .print-media-wrap,
+  #print-root .article-inline-img-wrap {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 11px !important;
+    padding: 0 !important;
+    border: 0.6pt solid #dbe4ef !important;
+    border-radius: 6px !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  #print-root img.print-content-img,
+  #print-root .article-inline-img-wrap > img.inline-photo {
+    display: block !important;
+    width: 100% !important;
     max-width: 100% !important;
     height: auto !important;
+    max-height: 118mm !important;
     object-fit: contain !important;
+    margin: 0 auto !important;
+    background: transparent !important;
+  }
+  #print-root .article-inline-img-wrap > img.inline-photo {
+    max-height: 105mm !important;
+  }
+  #print-root img.print-poster-img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 235mm !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
+    background: transparent !important;
+  }
+  #print-root img.img-watermark {
+    position: absolute !important;
+    top: auto !important;
+    left: auto !important;
+    bottom: 8px !important;
+    inset-inline-end: 8px !important;
+    width: 28px !important;
+    height: 28px !important;
+    max-width: 28px !important;
+    max-height: 28px !important;
+    object-fit: contain !important;
+    opacity: 0.85 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+    z-index: 5 !important;
+  }
+
+  /* Ink-Saving Inner Data Tables (Holidays, Members, Archive, Pub Audit) */
+  #print-root table:not(.nks-print-layout) {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin: 6px 0 !important;
+  }
+  #print-root table:not(.nks-print-layout) thead {
+    display: table-header-group !important;
+  }
+  #print-root table:not(.nks-print-layout) tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  #print-root table:not(.nks-print-layout) th,
+  #print-root table:not(.nks-print-layout) td {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 0.6pt solid #475569 !important;
+    padding: 4px 6px !important;
+    font-size: 8.6pt !important;
+  }
+  #print-root table:not(.nks-print-layout) th {
+    background: #f1f5f9 !important;
+    color: #0b2239 !important;
+    font-weight: 800 !important;
+    border-bottom: 1.5pt solid #0b2239 !important;
+  }
+
+  /* Dedicated Single-Page A4 Monthly Prayer Timetable (.mp-a4-sheet ONLY) */
+  #print-root .mp-a4-sheet {
+    width: 100% !important;
+    height: 274mm !important;
+    min-height: 274mm !important;
+    max-height: 277mm !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    padding: 2mm 1.5mm !important;
+    border: 1pt solid #c99738 !important;
+    border-radius: 6px !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+  }
+  #print-root .mp-a4-header {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 6px 10px 8px !important;
+    border-top: 2pt solid #0b2239 !important;
+    border-bottom: 2pt solid #c99738 !important;
+    margin-bottom: 6px !important;
+    background: #ffffff !important;
+  }
+  #print-root .mp-a4-header img {
+    width: 56px !important;
+    height: 56px !important;
+    max-width: 56px !important;
+    max-height: 56px !important;
+    object-fit: contain !important;
+    flex-shrink: 0 !important;
+    background: transparent !important;
+  }
+  #print-root .mp-a4-table-wrap {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0 5px !important;
+    min-height: 0 !important;
+  }
+  #print-root .mp-a4-sheet .print-prayer-table {
+    width: 100% !important;
+    height: 100% !important;
+    table-layout: fixed !important;
+  }
+  #print-root .mp-a4-sheet .print-prayer-table th {
+    padding: 5px 4px !important;
+    font-size: 9.8pt !important;
+    text-align: center !important;
+  }
+  #print-root .mp-a4-sheet .print-prayer-table td {
+    padding: 2.5px 5px !important;
+    font-size: 9.6pt !important;
+    line-height: 1.22 !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+  }
+  #print-root .mp-a4-sheet .print-prayer-table th:nth-child(1),
+  #print-root .mp-a4-sheet .print-prayer-table td:nth-child(1) {
+    width: 24% !important;
+    text-align: start !important;
+    padding-inline: 7px !important;
+  }
+  #print-root .mp-a4-sheet .print-prayer-table th:nth-child(2),
+  #print-root .mp-a4-sheet .print-prayer-table td:nth-child(2) {
+    width: 13% !important;
+    white-space: nowrap !important;
+  }
+  #print-root .mp-a4-sheet .print-prayer-table tr.mp-row-fri td,
+  #print-root .mp-a4-sheet .print-prayer-table tr.mp-row-isl td {
+    font-weight: 800 !important;
+    border-top: 1pt solid #0b2239 !important;
+    border-bottom: 1pt solid #0b2239 !important;
+  }
+  #print-root .mp-hol-tag {
+    font-size: 7.4pt !important;
+    padding: 1px 4px !important;
+    white-space: nowrap !important;
+    background: #ffffff !important;
+    color: #0b2239 !important;
+    border: 0.6pt solid #0b2239 !important;
+  }
+  #print-root .mp-a4-footer {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 6px 10px 4px !important;
+    margin-top: 5px !important;
+    border-top: 1pt solid #c99738 !important;
+    font-size: 8.2pt !important;
+    font-weight: 700 !important;
+    color: #334155 !important;
   }
 }

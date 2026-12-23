@@ -199,6 +199,8 @@ const helperChecks = [
   ['js/app.js', /function\s+openWhatsAppShare\s*\(/, 'openWhatsAppShare()'],
   ['js/app.js', /function\s+copyTextResilient\s*\(/, 'copyTextResilient()'],
   ['js/app.js', /function\s+printOrMobilePdf\s*\(/, 'printOrMobilePdf()'],
+  ['js/app.js', /function\s+buildPrintLayoutHtml\s*\(/, 'buildPrintLayoutHtml()'],
+  ['js/app.js', /function\s+waitForPrintRootImages\s*\(/, 'waitForPrintRootImages()'],
   ['js/admin-panel.js', /function\s+toast\s*\(/, 'toast()'],
   ['js/admin-mod-governance.js', /function\s+toast\s*\(/, 'toast()']
 ];
