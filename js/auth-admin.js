@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "11.52";
+  window.__NKS_VER_AUTH = "11.53";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -2753,7 +2753,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.52" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.53" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3725,7 +3725,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=11.52";
+      lnk.href = "css/admin-panel.css?v=11.53";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3736,11 +3736,11 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=11.52")
+          : loadScript("js/firebase-cloud-ext.js?v=11.53")
       );
     };
     _adminPanelLoadPromise = Promise.all([
-      loadScript("js/admin-panel.js?v=11.52"),
+      loadScript("js/admin-panel.js?v=11.53"),
       loadCloudExt()
     ]).then(([okPanel]) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);

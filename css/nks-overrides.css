@@ -7500,3 +7500,18 @@ html[lang="fa"] .enc-quote-text {
     display: none !important;
   }
 }
+
+/* --- nks-v11.53-enc-ayah-font-size-toggle (100% / 115%) --- */
+#modal-encyclopedia.is-ayah-lg .enc-ayah-inline {
+  font-size: 1.29em !important;
+  line-height: 2.3 !important;
+}
+#modal-encyclopedia.is-ayah-lg .lex-verse,
+#modal-encyclopedia.is-ayah-lg .dlg-charter-verse {
+  font-size: 1.22em !important;
+  line-height: 2.25 !important;
+}
+#btn-enc-ayah-size {
+  font-weight: 700;
+  white-space: nowrap;
+}

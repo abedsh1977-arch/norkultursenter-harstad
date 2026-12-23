@@ -1,0 +1,37 @@
+NOR KULTURSENTER HARSTAD — FINAL COMPLETION: 142/142 ENCYCLOPEDIA CARDS (9 LANGS) + WUDU SHORTCUT + AYAH SIZE TOGGLE (v11.53)
+===============================================================================================================================
+Total files: 21 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new in v11.53 (Completing Both Final Stages in One Single Package):
+ 1. COMPLETED ALL 24 REMAINING CORE ENCYCLOPEDIA CARDS IN js/encyclopedia-data.js (34/34 CORE — 142/142 TOTAL x 9 LANGS!):
+    - Six Pillars of Iman (enc_imn_1..6): Allah, Angels, Scriptures, Prophets, Last Day, Al-Qadar.
+    - Fiqh of Worship (enc_wor_1..8): Wudu, Ghusl & Tayammum, Traveler & Sick Prayer, Daily Adhkar/Du'a/Sadaqah Jariyah, Jama'ah/Jumu'ah/Eid, Sunnah Rawatib/Witr/Duha/Qiyam, Sujud al-Sahw & Mistakes, Janazah/Condolence/Graves.
+    - Family & Ethics (enc_fam_1..5): Muslim Family, Islamic Ethics & Coexistence, Halal Livelihood & Avoiding Riba, Social Solidarity & Kinship, Knowledge/Time/Mental Well-Being.
+    - Muslim Life in North Norway / Harstad (enc_nn_1..5): Midnight Sun & Polar Night (68.8°N), Norwegian Supermarket Halal/Løpe/Gelatin Guide, BSU/ASK/Lånekassen Zakah, Workplace & School Rights (§ 18 & KRLE), Arctic Winter Socks Wiping (Masah) & Workplace Prayer.
+    - Every card structured methodically for beginners with verbatim Qur'anic verses, authentic Bukhari/Muslim Hadiths, and 3-Point Quick Takeaways.
+ 2. DIRECT INTERACTIVE TOOL SHORTCUTS (js/app.js — 9 LANGS):
+    - Added direct '💧 Open Interactive Wudu Guide' button on Wudu card (enc_wor_1) and '🧮 Open Zakah Calculator' button on Norway Zakah card (enc_nn_3).
+ 3. QUR'ANIC VERSE FONT-SIZE TOGGLE (100% / 115%) IN ENCYCLOPEDIA (index.html + css/nks-overrides.css + js/app.js — 9 LANGS):
+    - Added '#btn-enc-ayah-size' ('آ+ 100%' / 'آ+ 115%') scaling Amiri Quran verses smoothly with localStorage persistence.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/encyclopedia-data.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
