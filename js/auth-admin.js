@@ -197,6 +197,7 @@
     // Strictly remove admin credentials, API secrets, private webhooks, and internal admin emails before public export
     delete clone.adminUsers;
     delete clone.adminActivityLog;
+    delete clone.publicationsAuditLog;
     delete clone.smsApiKey;
     delete clone.smsApiSecret;
     delete clone.smsToken;
@@ -2297,7 +2298,215 @@
     } catch {}
   }
 
+  function formatHarstadNowStamp() {
+    try {
+      const d = new Date();
+      const parts = new Intl.DateTimeFormat("sv-SE", {
+        timeZone: "Europe/Oslo",
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit",
+        hour12: false
+      }).format(d);
+      return String(parts).replace("T", " ").slice(0, 19);
+    } catch {
+      return new Date().toISOString().replace("T", " ").slice(0, 19);
+    }
+  }
+
+  function logPublicationEvent(action, section, title, itemId, detail) {
+    try {
+      const sess = getCurrentAdminSession();
+      const actorName = (sess && (sess.displayName || sess.username)) || "admin";
+      const actorUser = (sess && sess.username) || "admin";
+      STORE.publicationsAuditLog = Array.isArray(STORE.publicationsAuditLog) ? STORE.publicationsAuditLog : [];
+      const cleanTitle = String(title || itemId || "—").replace(/\s+/g, " ").trim().slice(0, 140);
+      const cleanDetail = String(detail || "").replace(/\s+/g, " ").trim().slice(0, 180);
+      const _pubEntry = {
+        id: "pa_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+        ts: formatHarstadNowStamp(),
+        createdAtMs: Date.now(),
+        user: actorName,
+        username: actorUser,
+        action: String(action || "edit"), // add | edit | delete | restore
+        section: String(section || "news"), // news | ticker | dhikr | greetings | gallery | deals | encyclopedia | mosque
+        title: cleanTitle,
+        itemId: String(itemId || "").slice(0, 80),
+        detail: cleanDetail
+      };
+      STORE.publicationsAuditLog.unshift(_pubEntry);
+      if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.pushPubAuditEntry === "function") {
+        window.NKS_FIREBASE.pushPubAuditEntry(_pubEntry);
+      }
+      if (STORE.publicationsAuditLog.length > 500) {
+        STORE.publicationsAuditLog.length = 500;
+      }
+      // Persist privately in localStorage (never exported to public site-data.js)
+      try {
+        const snap = { ...STORE };
+        if (snap.settings && Array.isArray(snap.settings.adminUsers)) {
+          snap.settings = {
+            ...snap.settings,
+            adminUsers: snap.settings.adminUsers.map(u => {
+              if (!u || typeof u !== "object") return u;
+              const c = { ...u }; delete c.vaultPw; return c;
+            })
+          };
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(snap));
+      } catch {}
+    } catch {}
+  }
+
+  function mergeCloudPubAuditItems(cloudItems) {
+    if (!Array.isArray(cloudItems) || !cloudItems.length) return 0;
+    const cur = Array.isArray(STORE.publicationsAuditLog) ? STORE.publicationsAuditLog : [];
+    const byId = new Map();
+    cur.forEach(it => { if (it && it.id) byId.set(it.id, it); });
+    let added = 0;
+    cloudItems.forEach(it => {
+      if (it && it.id && !byId.has(it.id)) {
+        byId.set(it.id, it);
+        added++;
+      }
+    });
+    const merged = Array.from(byId.values()).sort((a, b) => {
+      const ta = Number(a.createdAtMs) || Date.parse(String(a.ts || "").replace(" ", "T")) || 0;
+      const tb = Number(b.createdAtMs) || Date.parse(String(b.ts || "").replace(" ", "T")) || 0;
+      return tb - ta;
+    }).slice(0, 500);
+    STORE.publicationsAuditLog = merged;
+    try {
+      const snap = { ...STORE };
+      if (snap.settings && Array.isArray(snap.settings.adminUsers)) {
+        snap.settings = {
+          ...snap.settings,
+          adminUsers: snap.settings.adminUsers.map(u => {
+            if (!u || typeof u !== "object") return u;
+            const c = { ...u }; delete c.vaultPw; return c;
+          })
+        };
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(snap));
+    } catch {}
+    return added;
+  }
+
+  function isCloudStorageUploadActive() {
+    if (!STORE || !STORE.settings) return false;
+    if (STORE.settings.firebaseStorageEnabled === false) return false;
+    const hasBucket = !!(String(STORE.settings.firebaseStorageBucket || "").trim()
+      || (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.getResolvedStorageBucket === "function" && window.NKS_FIREBASE.getResolvedStorageBucket()));
+    return hasBucket && !!(window.NKS_FIREBASE && typeof window.NKS_FIREBASE.uploadDataUrl === "function");
+  }
+
+  async function uploadMediaToCloudOrKeep(dataUrl, folderName, fileNameHint) {
+    if (typeof dataUrl !== "string" || !dataUrl.startsWith("data:")) return dataUrl;
+    if (!isCloudStorageUploadActive()) return dataUrl;
+    try {
+      const bucket = String((STORE.settings && STORE.settings.firebaseStorageBucket) || "").trim();
+      const cloudUrl = await window.NKS_FIREBASE.uploadDataUrl(dataUrl, folderName || "uploads", bucket, fileNameHint);
+      if (cloudUrl && /^https:\/\//i.test(cloudUrl)) return cloudUrl;
+    } catch {}
+    return dataUrl;
+  }
+
+  // Firebase Cloud Storage Upload Adapter (automatically uses configured bucket or Firebase project default)
+  window.NKS_STORAGE_UPLOAD = async function (fileOrBlob, folderName) {
+    try {
+      if (STORE.settings && STORE.settings.firebaseStorageEnabled === false) return null;
+      const bucket = String((STORE.settings && STORE.settings.firebaseStorageBucket) || "").trim();
+      if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.uploadStorageFile === "function") {
+        return await window.NKS_FIREBASE.uploadStorageFile(fileOrBlob, folderName || "uploads", bucket);
+      }
+    } catch {}
+    return null;
+  };
+
+  const _ADMIN_CLIENT_ID = "adm_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+  let _admFormDirty = false;
+  let _admSyncTimer = null;
+  let _admSyncState = {
+    status: (typeof navigator !== "undefined" && navigator.onLine === false) ? "offline" : "synced",
+    lastSavedAt: 0,
+    lastScope: ""
+  };
+  let _admConflictNotice = null; // { scope, by, at }
+
+  function getAdminSyncState() {
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      return { ..._admSyncState, status: "offline" };
+    }
+    return { ..._admSyncState };
+  }
+  function setAdminSyncStatus(status, scopeLbl) {
+    _admSyncState.status = status;
+    if (status === "synced") _admSyncState.lastSavedAt = Date.now();
+    if (scopeLbl) _admSyncState.lastScope = scopeLbl;
+    window.__NKS_SYNC_STATE = getAdminSyncState();
+    if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.updatePerfChip === "function") {
+      try { window.__NKS_ADM_UI.updatePerfChip(getLang()); } catch {}
+    }
+  }
+  function getAdminConflictNotice() {
+    return _admConflictNotice;
+  }
+  function clearAdminConflictNotice() {
+    _admConflictNotice = null;
+    const b = document.getElementById("admin-cloud-sync-banner");
+    if (b && b.dataset.conflictBanner === "1") {
+      b.style.display = "none";
+      b.innerHTML = "";
+      delete b.dataset.conflictBanner;
+    }
+  }
+  if (typeof window !== "undefined") {
+    window.addEventListener("offline", () => setAdminSyncStatus("offline"));
+    window.addEventListener("online", () => {
+      setAdminSyncStatus("synced");
+      if (isLoggedIn() && window.NKS_FIREBASE && typeof window.NKS_FIREBASE.schedulePush === "function") {
+        try { window.NKS_FIREBASE.schedulePush(["settings"]); } catch {}
+      }
+    });
+  }
+
+  function markAdminDirty() {
+    _admFormDirty = true;
+    if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.updatePerfChip === "function") {
+      try { window.__NKS_ADM_UI.updatePerfChip(getLang()); } catch {}
+    }
+  }
+  function clearAdminDirty() {
+    _admFormDirty = false;
+    if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.updatePerfChip === "function") {
+      try { window.__NKS_ADM_UI.updatePerfChip(getLang()); } catch {}
+    }
+  }
+  function isAdminFormDirty() {
+    return _admFormDirty;
+  }
+
+  function stampSectionRevisions(patchScope) {
+    if (!STORE || typeof STORE !== "object") return;
+    STORE.settings = STORE.settings || {};
+    STORE.settings.sectionRevs = (STORE.settings.sectionRevs && typeof STORE.settings.sectionRevs === "object")
+      ? STORE.settings.sectionRevs
+      : {};
+    const sess = getCurrentAdminSession();
+    const by = (sess && (sess.displayName || sess.username)) || "admin";
+    const now = Date.now();
+    const scopes = Array.isArray(patchScope) && patchScope.length
+      ? patchScope
+      : (typeof patchScope === "string" && patchScope ? [patchScope] : ["all"]);
+    scopes.forEach(sc => {
+      STORE.settings.sectionRevs[String(sc)] = { at: now, by, clientId: _ADMIN_CLIENT_ID };
+    });
+  }
+
   function saveStore(skipCloudPush, patchScope) {
+    _admFormDirty = false;
+    if (!skipCloudPush && isLoggedIn()) {
+      stampSectionRevisions(patchScope);
+    }
     try {
       const storeForLocal = (STORE.settings && Array.isArray(STORE.settings.adminUsers) && STORE.settings.adminUsers.some(u => u && u.vaultPw))
         ? {
@@ -2328,24 +2537,80 @@
       };
       alert(stFullMap[getLang()] || stFullMap.nb);
     }
-    if (typeof window.NKS_REFRESH_UI === "function") {
+    const _admOpenEl = document.getElementById("modal-admin-panel");
+    const _admIsOpen = Boolean(_admOpenEl && _admOpenEl.classList.contains("open"));
+    if (_admIsOpen) {
+      window.__NKS_PENDING_UI_REFRESH = true;
+      if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.updatePerfChip === "function") {
+        try { window.__NKS_ADM_UI.updatePerfChip(getLang()); } catch {}
+      }
+    } else if (typeof window.NKS_REFRESH_UI === "function") {
+      window.__NKS_PENDING_UI_REFRESH = false;
       window.NKS_REFRESH_UI();
     }
-    if (!skipCloudPush && isLoggedIn() && window.NKS_FIREBASE && typeof window.NKS_FIREBASE.schedulePush === "function") {
-      window.NKS_FIREBASE.schedulePush(patchScope || "all");
+    if (!skipCloudPush && isLoggedIn()) {
+      const scopeList = Array.isArray(patchScope) ? patchScope.slice() : (patchScope ? [patchScope] : ["all"]);
+      const scopeTag = scopeList.join(",");
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        setAdminSyncStatus("offline", scopeTag);
+      } else if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.schedulePush === "function") {
+        setAdminSyncStatus("saving", scopeTag);
+        // Ensure sectionRevs inside settings rides along whenever scoped save runs
+        const pushArg = (Array.isArray(patchScope) && patchScope.length)
+          ? (patchScope.includes("settings") ? patchScope : [...patchScope, "settings"])
+          : (patchScope || "all");
+        window.NKS_FIREBASE.schedulePush(pushArg);
+        if (_admSyncTimer) clearTimeout(_admSyncTimer);
+        _admSyncTimer = setTimeout(() => {
+          if (_admSyncState.status === "saving") setAdminSyncStatus("synced", scopeTag);
+        }, 1600);
+      } else {
+        setAdminSyncStatus("local", scopeTag);
+      }
     }
   }
 
   function applyCloudUpdate(patch) {
     if (!patch || typeof patch !== "object") return;
+    // Concurrent Edit Revision Guard: detect if another admin session saved newer edits while this admin panel is open
+    try {
+      const admOpen = document.getElementById("modal-admin-panel");
+      const incRevs = patch.settings && patch.settings.sectionRevs;
+      const curRevs = (STORE.settings && STORE.settings.sectionRevs) || {};
+      if (admOpen && admOpen.classList.contains("open") && isLoggedIn() && incRevs && typeof incRevs === "object") {
+        let newestConflict = null;
+        Object.keys(incRevs).forEach(sc => {
+          const r = incRevs[sc];
+          const localR = curRevs[sc];
+          if (!r || !r.at || r.clientId === _ADMIN_CLIENT_ID) return;
+          const localAt = (localR && localR.at) ? Number(localR.at) : 0;
+          if (Number(r.at) > localAt) {
+            if (!newestConflict || Number(r.at) > newestConflict.at) {
+              newestConflict = { scope: sc, by: String(r.by || "admin"), at: Number(r.at) };
+            }
+          }
+        });
+        if (newestConflict) {
+          _admConflictNotice = newestConflict;
+          if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.showConflictBanner === "function") {
+            setTimeout(() => window.__NKS_ADM_UI.showConflictBanner(newestConflict), 60);
+          }
+        }
+      }
+    } catch {}
+    setAdminSyncStatus("synced");
     // Preserve strictly private local members list (GDPR)
     const localMembers = STORE.members || [];
     const localPledges = STORE.recurringPledges || [];
+    const localPubLog = Array.isArray(STORE.publicationsAuditLog) ? STORE.publicationsAuditLog : [];
+    const localActLog = Array.isArray(STORE.adminActivityLog) ? STORE.adminActivityLog : [];
     const _mergedCloud = {
       ...STORE,
       ...patch,
       members: localMembers,
       recurringPledges: localPledges,
+      publicationsAuditLog: localPubLog,
+      adminActivityLog: localActLog,
       quranSchool: patch.quranSchool ? { ...(STORE.quranSchool || {}), ...patch.quranSchool } : STORE.quranSchool,
       gallery: mergeGallerySafe(STORE.gallery, patch.gallery, patch.news || STORE.news, patch.visibility ? mergeVisibility(STORE.visibility, patch.visibility) : mergeVisibility(STORE.visibility)),
       greetings: hydrateGreetingsLangs(Array.isArray(patch.greetings) ? patch.greetings : (STORE.greetings || DEFAULT_GREETINGS)),
@@ -2465,7 +2730,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.10" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.18" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3061,9 +3326,19 @@
     if (el) el.classList.add("open");
   }
 
+  function flushPendingPublicUiRefresh() {
+    if (window.__NKS_PENDING_UI_REFRESH && typeof window.NKS_REFRESH_UI === "function") {
+      window.__NKS_PENDING_UI_REFRESH = false;
+      try { window.NKS_REFRESH_UI(); } catch {}
+    }
+  }
+
   function closeModalById(id) {
     const el = document.getElementById(id);
     if (el) el.classList.remove("open");
+    if (id === "modal-admin-panel") {
+      flushPendingPublicUiRefresh();
+    }
   }
 
   // Synchronous pure-JS SHA-256 for safe client-side password hashing (works on HTTPS, HTTP & file://)
@@ -3280,9 +3555,18 @@
     return !!(s && s.isSuperAdmin);
   }
 
+  function isPrimaryAdminOnly() {
+    const s = getCurrentAdminSession();
+    if (!s || !s.isSuperAdmin) return false;
+    const u = String(s.username || "admin").trim().toLowerCase();
+    const superEm = String((window.NKS_FIREBASE && window.NKS_FIREBASE.SUPER_ADMIN_EMAIL) || "abedsh1977@gmail.com").toLowerCase();
+    return !u || u === "admin" || u === superEm;
+  }
+
   function hasPermission(permKey) {
     const s = getCurrentAdminSession();
     if (!s) return false;
+    if (permKey === "adm-pub-archive") return isPrimaryAdminOnly();
     if (s.isSuperAdmin) return true;
     if (permKey === "adm-users") return false;
     return Array.isArray(s.permissions) && s.permissions.includes(permKey);
@@ -3395,7 +3679,7 @@
 
   let _adminPanelLoadPromise = null;
   function ensureAdminPanelLoaded() {
-    if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.renderAdminPanel === "function" && window.__NKS_ADM_CMS) {
+    if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.renderAdminPanel === "function") {
       return Promise.resolve(true);
     }
     if (_adminPanelLoadPromise) return _adminPanelLoadPromise;
@@ -3406,10 +3690,7 @@
       s.onerror = () => res(false);
       document.head.appendChild(s);
     });
-    _adminPanelLoadPromise = Promise.all([
-      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=11.10"),
-      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=11.10")
-    ]).then(([okPanel]) => {
+    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.18").then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;
@@ -3461,6 +3742,21 @@
       };
       if (!confirm(newsGuardMap[l] || newsGuardMap.nb)) return false;
     }
+    if (_admFormDirty) {
+      const formDirtyMap = {
+        nb: "⚠️ Du har ulagrede endringer i et skjema i kontrollpanelet. Vil du lukke uten å lagre?",
+        en: "⚠️ You have unsaved edits in an admin form. Close without saving?",
+        ar: "⚠️ لديك تعديلات غير محفوظة في أحد نماذج لوحة التحكم. هل تريد الإغلاق دون حفظ؟",
+        so: "⚠️ Waxaad leedahay isbeddello aan la kaydin. Ma rabtaa inaad xirto adigoon kaydin?",
+        tr: "⚠️ Yönetim panelinde kaydedilmemiş değişiklikleriniz var. Kaydetmeden kapatmak istiyor musunuz?",
+        ku: "⚠️ Di panela rêveberiyê de guhertinên te yên nehatî tomarkirin hene. Bê tomarkirin bigire?",
+        ur: "⚠️ کنٹرول پینل کے فارم میں آپ کی غیر محفوظ تبدیلیاں موجود ہیں۔ کیا آپ محفوظ کیے بغیر بند کرنا چاہتے ہیں؟",
+        fa: "⚠️ تغییرات ذخیره‌نشده‌ای در فرم‌های پنل مدیریت دارید. آیا بدون ذخیره می‌بندید؟",
+        ps: "⚠️ په اداري پنل کې نا ثبت شوي بدلونونه لرئ. آیا له ثبت پرته یې تړئ؟"
+      };
+      if (!confirm(formDirtyMap[l] || formDirtyMap.nb)) return false;
+      _admFormDirty = false;
+    }
     return true;
   }
 
@@ -3489,7 +3785,7 @@
   }
 
   window.__NKS_ADM_BRIDGE = {
-    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart,
+    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice, logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
@@ -3534,16 +3830,43 @@
         if (hasPermission("adm-news")) captureNewsDraftFromDom();
         document.querySelectorAll("#admin-tabs .admin-tab-btn").forEach(b => b.classList.toggle("active", b === tabBtn));
         document.querySelectorAll(".admin-panel-section").forEach(sec => sec.classList.toggle("active", sec.id === target));
-        // Only render the newly opened tab if empty (preserves all typed drafts across every tab!)
-        const secEl = document.getElementById(target);
-        if (secEl && !secEl.innerHTML.trim()) {
-          renderAdminPanel();
+        // Lazy-render ONLY the newly opened tab if empty or dirty (preserves typed drafts & keeps mobile instant!)
+        if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.renderAdminTab === "function") {
+          window.__NKS_ADM_UI.renderAdminTab(target);
+        } else {
+          const secEl = document.getElementById(target);
+          if (secEl && !secEl.innerHTML.trim()) {
+            renderAdminPanel();
+          }
         }
       }
     });
 
-    // Keyboard shortcut Ctrl + Shift + A
+    // Universal browser beforeunload protection if admin panel is open with unsaved edits
+    window.addEventListener("beforeunload", (e) => {
+      const m = document.getElementById("modal-admin-panel");
+      if (!m || !m.classList.contains("open") || !isLoggedIn()) return;
+      const dirty = _admFormDirty
+        || (hasPermission("adm-display") && hasUnsavedDisplayChanges())
+        || (hasPermission("adm-news") && hasUnsavedNewsDraft());
+      if (dirty) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    // Keyboard shortcut Ctrl + Shift + A (and Ctrl+K inside open admin panel for Quick Jump)
     document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === "k" || e.key === "K")) {
+        const m = document.getElementById("modal-admin-panel");
+        const qj = document.getElementById("admin-quick-jump-input");
+        if (m && m.classList.contains("open") && qj) {
+          e.preventDefault();
+          qj.focus();
+          qj.select();
+          return;
+        }
+      }
       if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
         e.preventDefault();
         handleAdminEntry();
@@ -4096,6 +4419,7 @@
     hasUnsavedDraft: hasUnsavedNewsDraft,
     hasUnsavedDisplayChanges,
     confirmDiscardUnsaved: confirmDiscardUnsavedAdminWork,
+    flushPendingUi: flushPendingPublicUiRefresh,
     refreshLanguage: () => {
       if (isLoggedIn()) {
         captureNewsDraftFromDom();

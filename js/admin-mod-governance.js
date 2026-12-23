@@ -1,0 +1,5013 @@
+/* ==========================================================================
+   NOR KULTURSENTER HARSTAD — LAZY ADMIN MODULE: GOVERNANCE & ARCHIVE (v11.16)
+   Tabs: adm-settings, adm-display, adm-users (+Storage Meter/WebP), adm-pub-archive (admin ONLY)
+   ========================================================================== */
+(function () {
+  const B = window.__NKS_ADM_BRIDGE;
+  if (!B) return;
+  const {
+    LANGS, STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG,
+    normalizeGalleryCategory, restoreDefaultGalleryPhotos, cleanupGallerySmart,
+    markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice,
+    logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive,
+    applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
+    clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
+    getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
+    hydrateCommunityToolsDefaults, importMembersSpreadsheet, DEFAULT_BOARD_COMMITTEES, getBoardCommitteeByKey,
+    isDeputyBoardMember, isGenericBoardPlaceholderName, isLoggedIn, isRtlCode, isSafeHttpsUrl,
+    isSuperAdmin, logAdminAction, mergeVisibility, normalizeNorwayPhone, openModalById, parseNorwegianFnr,
+    pickLang, resetTranslateReport, safeMediaUrl, sanitizeCsvCell, saveStore, setAdminUsers,
+    syncNewsPhotoToGallery, tAdm, tMain, wasRegisteredBefore15, watermarkImgHtml
+  } = B;
+  const C = window.__NKS_ADM_CORE;
+  if (!C) return;
+  const {
+    renderPermIconHtml, ext9, notifyQuickSaved, renderAdminWorkspaceChrome,
+    jumpToAdminTarget, registerAdminUndo, updateAdminPerfChip, renderAdminPanel,
+    renderSingleAdminTab, markAdminTabDirty, renderAdmDisplaySafe,
+    getAdmSettingsGroup, setAdmSettingsGroup, getMemberFilterMode, setMemberFilterMode
+  } = C;
+
+  let editingBoardId = null;
+
+  let editingCampaignId = null;
+  let editingHalalId = null;
+  let editingDealId = null;
+  let editingEncId = null;
+  let editingLeisureId = null;
+  function renderAdmSettings() {
+    const box = document.getElementById("adm-settings");
+    if (!box) return;
+    const lang = getLang();
+    const s = STORE.settings;
+    const editB = editingBoardId ? STORE.board.find(b => b.id === editingBoardId) : null;
+    const SET_I18N = {
+      nb: { vippsCode: "Vipps-kode / betalingslenke (QR / URL)", tickerSec: "Nyhetsstripe-varighet (sekunder – høyere = saktere)", hijriOff: "Hijri-justering (dager: -2 til +2)", bidMode: "BankID-modus", bidDemo: "Demo / Lokal (Fødselsnummer)", bidLive: "Produksjon (Ekte BankID OIDC Redirect)", bidRedir: "BankID Redirect / Callback URL" },
+      en: { vippsCode: "Vipps Code / Payment Link (QR / URL)", tickerSec: "News Ticker Duration (seconds – higher = slower)", hijriOff: "Hijri Date Offset (days: -2 to +2)", bidMode: "BankID Login Mode", bidDemo: "Demo / Local (National ID verification)", bidLive: "Production (Live BankID OIDC Redirect)", bidRedir: "BankID Redirect / Callback URL" },
+      ar: { vippsCode: "كود / رابط Vipps (QR أو رابط الدفع المباشر)", tickerSec: "مدة دورة شريط الأخبار بالثواني (كلما زاد الرقم أصبح أبطأ)", hijriOff: "إزاحة التاريخ الهجري (أيام: -2 إلى +2)", bidMode: "وضع تسجيل الدخول BankID", bidDemo: "تجريبي / محلي (التحقق من الرقم الوطني)", bidLive: "حقيقي (BankID Norge OIDC Redirect)", bidRedir: "رابط العودة BankID Redirect / Callback URL" },
+      ur: { vippsCode: "Vipps کوڈ / ادائیگی لنک", tickerSec: "نیوز ٹکر کی مدت (سیکنڈ)", hijriOff: "ہجری تاریخ کی ترتیب (-2 سے +2 دن)", bidMode: "BankID لاگ ان موڈ", bidDemo: "ڈیمو / مقامی", bidLive: "لائیو BankID OIDC", bidRedir: "BankID Redirect URL" },
+      fa: { vippsCode: "کد / لینک Vipps", tickerSec: "مدت نوار اخبار (ثانیه)", hijriOff: "تنظیم تاریخ هجری (-۲ تا +۲ روز)", bidMode: "حالت ورود BankID", bidDemo: "آزمایشی / محلی", bidLive: "زنده BankID OIDC", bidRedir: "آدرس بازگشت BankID Redirect URL" },
+      ps: { vippsCode: "د Vipps کوډ / لینک", tickerSec: "د خبرونو پټۍ وخت (ثانیې)", hijriOff: "د هجري نېټې سمون (-۲ تر +۲ ورځې)", bidMode: "د BankID ننوتلو حالت", bidDemo: "آزمایښتي / سیمه‌ییز", bidLive: "ژوندی BankID OIDC", bidRedir: "د BankID Redirect URL" },
+      so: { vippsCode: "Koodhka / Linkiga Vipps", tickerSec: "Muddada xariijinta wararka (ilbiriqsi)", hijriOff: "Hagaajinta taariikhda Hijriga (-2 ilaa +2)", bidMode: "Habka BankID", bidDemo: "Tijaabo / Gudaha", bidLive: "Toos (Live BankID OIDC)", bidRedir: "BankID Redirect URL" },
+      tr: { vippsCode: "Vipps Kodu / Ödeme Bağlantısı", tickerSec: "Haber Bandı Süresi (saniye – yüksek = yavaş)", hijriOff: "Hicri Tarih Ayarı (-2 ile +2 gün)", bidMode: "BankID Modu", bidDemo: "Demo / Yerel", bidLive: "Canlı (BankID OIDC)", bidRedir: "BankID Redirect URL" },
+      ku: { vippsCode: "Koda / Girêdana Vipps", tickerSec: "Dema şerîta nûçeyan (çirke)", hijriOff: "Rastkirina dîroka Hicrî (-2 heta +2 roj)", bidMode: "Moda BankID", bidDemo: "Demo / Herêmî", bidLive: "Zindî (BankID OIDC)", bidRedir: "BankID Redirect URL" }
+    };
+    const SL = SET_I18N[lang] || SET_I18N.nb;
+    const CT_ADM = {
+      nb: {
+        campHead: "💛 Donasjonskampanjer med fremdriftslinje (vises i Støtt oss)",
+        campTitle: "Kampanjetittel", campDesc: "Kort beskrivelse", campTarget: "Målbeløp (NOK)", campRaised: "Innsamlet så langt (NOK)", campVipps: "Eget Vipps-nr./lenke (valgfritt)", campSave: "Lagre kampanje", campNew: "+ Ny kampanje",
+        zakatHead: "⚖️ Zakat- & Zakat al-Fitr-satser (NOK)", zGold: "Gullpris pr. gram (NOK – for Nisab 85g)", zSilver: "Sølvpris pr. gram (NOK – for Nisab 595g)", zFitr: "Zakat al-Fitr pr. person (NOK)", zSave: "Lagre Zakat-satser",
+        halalHead: "🥩 Halal- & matbutikkguide i Harstad", hName: "Butikk / Restaurantnavn", hType: "Type", hTypeGro: "Dagligvare / Matbutikk", hTypeRes: "Restaurant / Kafé", hTypeOth: "Annet", hAddr: "Adresse", hMap: "Google Maps-lenke (valgfritt)", hNote: "Beskrivelse / Åpningstid", hSave: "Lagre sted", hNew: "+ Nytt sted",
+        janHead: "🕊️ Gravferd & Janazah-komité (kontaktinfo)", jCoord: "Komité / Kontaktperson", jPhone: "Nødtelefon (+47)", jEmail: "E-post", jCem: "Info om muslimsk gravfelt i Harstad", jSave: "Lagre Janazah-info", dlHead: "🏷️ Tilbud & rabatter i Harstad-butikker (varsel på forsiden)", dlStore: "Butikknavn", dlBadge: "Rabattmerke (f.eks. -20%)", dlAddr: "Adresse (valgfritt)", dlMap: "Google Maps-lenke (valgfritt)", dlStart: "Vis fra dato", dlEnd: "Vis til dato", dlTitle: "Tilbudstittel", dlUrl: "Tilbudslenke (valgfritt)", dlDesc: "Beskrivelse av tilbudet", dlSave: "Lagre & publiser tilbud (9 språk)", dlNew: "+ Nytt tilbud"
+      },
+      en: {
+        campHead: "💛 Donation Campaigns with Progress Bars (shown in Donate modal)",
+        campTitle: "Campaign Title", campDesc: "Short Description", campTarget: "Target Goal (NOK)", campRaised: "Amount Raised (NOK)", campVipps: "Dedicated Vipps #/link (optional)", campSave: "Save Campaign", campNew: "+ New Campaign",
+        zakatHead: "⚖️ Zakat & Zakat al-Fitr Rates (NOK)", zGold: "Gold Price per gram (NOK – 85g Nisab)", zSilver: "Silver Price per gram (NOK – 595g Nisab)", zFitr: "Zakat al-Fitr per person (NOK)", zSave: "Save Zakat Rates",
+        halalHead: "🥩 Harstad Halal Shops & Food Directory", hName: "Shop / Restaurant Name", hType: "Type", hTypeGro: "Grocery / Market", hTypeRes: "Restaurant / Café", hTypeOth: "Other", hAddr: "Address", hMap: "Google Maps URL (optional)", hNote: "Description / Opening Hours", hSave: "Save Place", hNew: "+ New Place",
+        janHead: "🕊️ Janazah & Burial Committee Contacts", jCoord: "Committee / Coordinator Name", jPhone: "Emergency Phone (+47)", jEmail: "Email", jCem: "Local Muslim Cemetery Info (Harstad)", jSave: "Save Janazah Info", dlHead: "🏷️ Harstad Store Deals & Discounts (Homepage Alert)", dlStore: "Store Name", dlBadge: "Discount Badge (e.g. -20%)", dlAddr: "Address (optional)", dlMap: "Google Maps URL (optional)", dlStart: "Display From", dlEnd: "Display Until", dlTitle: "Deal Title", dlUrl: "Deal URL (optional)", dlDesc: "Deal Description", dlSave: "Save & Publish Deal (9 langs)", dlNew: "+ New Deal"
+      },
+      ar: {
+        campHead: "💛 حملات التبرع بشريط التقدّم الحي (تظهر في نافذة التبرع)",
+        campTitle: "عنوان الحملة", campDesc: "وصف مختصر للحملة", campTarget: "المبلغ المستهدف (NOK)", campRaised: "المبلغ المجموع حتى الآن (NOK)", campVipps: "رقم أو رابط Vipps خاص بالحملة (اختياري)", campSave: "حفظ الحملة", campNew: "+ حملة جديدة",
+        zakatHead: "⚖️ إعدادات حاسبة الزكاة وزكاة الفطر (بالكرونة NOK)", zGold: "سعر غرام الذهب 24 (NOK – لحساب نصاب 85غ)", zSilver: "سعر غرام الفضة (NOK – لنصاب 595غ)", zFitr: "قيمة زكاة الفطر للفرد (NOK)", zSave: "حفظ أسعار الزكاة والفطر",
+        halalHead: "🥩 إدارة دليل المحلات والمطاعم الحلال في هارستاد", hName: "اسم المحل أو المطعم", hType: "النوع", hTypeGro: "بقالة / سوبرماركت", hTypeRes: "مطعم / مقهى", hTypeOth: "أخرى", hAddr: "العنوان", hMap: "رابط خرائط غوغل (اختياري)", hNote: "ملاحظات / المنتجات / أوقات العمل", hSave: "حفظ المكان", hNew: "+ مكان جديد",
+        janHead: "🕊️ بيانات لجنة الجنائز والدفن في هارستاد", jCoord: "اسم اللجنة أو المنسّق", jPhone: "رقم التواصل السريع (+47)", jEmail: "البريد الإلكتروني", jCem: "معلومات القسم الإسلامي في المقبرة", jSave: "حفظ بيانات لجنة الجنائز", dlHead: "🏷️ إدارة عروض وتخفيضات متاجر هارستاد (تنبيه الصفحة الرئيسية)", dlStore: "اسم المتجر", dlBadge: "شارة الخصم (مثال: -20% أو عرض خاص)", dlAddr: "عنوان المتجر (اختياري)", dlMap: "رابط خرائط غوغل (اختياري)", dlStart: "بداية العرض", dlEnd: "نهاية العرض", dlTitle: "عنوان العرض", dlUrl: "رابط العرض (اختياري)", dlDesc: "تفاصيل العرض", dlSave: "حفظ ونشر العرض (9 لغات)", dlNew: "+ عرض جديد"
+      },
+      ur: {
+        campHead: "💛 عطیات مہمات (پروگریس بار کے ساتھ)",
+        campTitle: "مہم کا عنوان", campDesc: "مختصر تفصیل", campTarget: "ہدف (NOK)", campRaised: "جمع شدہ رقم (NOK)", campVipps: "مخصوص Vipps نمبر/لنک (اختیاری)", campSave: "مہم محفوظ کریں", campNew: "+ نئی مہم",
+        zakatHead: "⚖️ زکوٰۃ اور فطرانہ کی شرحیں (NOK)", zGold: "سونے کی قیمت فی گرام (NOK)", zSilver: "چاندی کی قیمت فی گرام (NOK)", zFitr: "فطرانہ فی فرد (NOK)", zSave: "شرحیں محفوظ کریں",
+        halalHead: "🥩 ہارسٹاڈ حلال دکانیں اور ریستوران", hName: "دکان / ریستوران کا نام", hType: "قسم", hTypeGro: "گروسری اسٹور", hTypeRes: "ریستوران", hTypeOth: "دیگر", hAddr: "پتہ", hMap: "گوگل میپس لنک (اختیاری)", hNote: "تفصیل / اوقات", hSave: "محفوظ کریں", hNew: "+ نیا مقام",
+        janHead: "🕊️ جنازہ کمیٹی کے رابطہ نمبر", jCoord: "کمیٹی / رابطہ کار", jPhone: "ہنگامی فون (+47)", jEmail: "ای میل", jCem: "مقامی مسلم قبرستان کی معلومات", jSave: "جنازہ معلومات محفوظ کریں", dlHead: "🏷️ ہارسٹاڈ دکانوں کی آفرز اور رعایت (ہوم پیج الرٹ)", dlStore: "دکان کا نام", dlBadge: "رعایت بیج (مثلاً -20%)", dlAddr: "پتہ (اختیاری)", dlMap: "گوگل میپس لنک (اختیاری)", dlStart: "شروع کی تاریخ", dlEnd: "اختتام کی تاریخ", dlTitle: "آفر کا عنوان", dlUrl: "آفر لنک (اختیاری)", dlDesc: "آفر کی تفصیل", dlSave: "آفر محفوظ کریں (9 زبانیں)", dlNew: "+ نئی آفر"
+      },
+      fa: {
+        campHead: "💛 کمپاین‌های جمع‌آوری کمک (با نوار پیشرفت)",
+        campTitle: "عنوان کمپاین", campDesc: "توضیح کوتاه", campTarget: "هدف (NOK)", campRaised: "جمع‌آوری‌شده (NOK)", campVipps: "شماره/لینک Vipps اختصاصی (اختیاری)", campSave: "ذخیره کمپاین", campNew: "+ کمپاین جدید",
+        zakatHead: "⚖️ نرخ‌های زکات و زکات فطر (NOK)", zGold: "قیمت طلا فی گرام (NOK)", zSilver: "قیمت نقره فی گرام (NOK)", zFitr: "زکات فطر فی نفر (NOK)", zSave: "ذخیره نرخ‌ها",
+        halalHead: "🥩 فروشگاه‌ها و رستورانت‌های حلال هارستاد", hName: "نام فروشگاه / رستورانت", hType: "نوع", hTypeGro: "فروشگاه مواد غذایی", hTypeRes: "رستورانت", hTypeOth: "سایر", hAddr: "آدرس", hMap: "لینک گوگل مپس (اختیاری)", hNote: "توضیح / ساعات کاری", hSave: "ذخیره", hNew: "+ مکان جدید",
+        janHead: "🕊️ تماس‌های کمیته جنازه", jCoord: "کمیته / هماهنگ‌کننده", jPhone: "تیلفون عاجل (+47)", jEmail: "ایمیل", jCem: "معلومات قبرستان مسلمانان", jSave: "ذخیره معلومات جنازه", dlHead: "🏷️ تخفیف‌های فروشگاه‌های هارستاد (هشدار صفحه اصلی)", dlStore: "نام فروشگاه", dlBadge: "نشان تخفیف (مثلاً -20%)", dlAddr: "آدرس (اختیاری)", dlMap: "لینک گوگل مپس (اختیاری)", dlStart: "تاریخ شروع", dlEnd: "تاریخ پایان", dlTitle: "عنوان تخفیف", dlUrl: "لینک تخفیف (اختیاری)", dlDesc: "توضیح تخفیف", dlSave: "ذخیره تخفیف (۹ زبان)", dlNew: "+ تخفیف جدید"
+      },
+      ps: {
+        campHead: "💛 د مرستو کمپاینونه (د پرمختګ پټې سره)",
+        campTitle: "د کمپاین سرلیک", campDesc: "لنډه تشریح", campTarget: "موخه (NOK)", campRaised: "راټول شوي (NOK)", campVipps: "ځانګړې Vipps شمېره/لینک (اختیاري)", campSave: "کمپاین ثبتول", campNew: "+ نوی کمپاین",
+        zakatHead: "⚖️ د زکات او سرسایې نرخونه (NOK)", zGold: "د یو ګرام سرو زرو بیه (NOK)", zSilver: "د یو ګرام سپینو زرو بیه (NOK)", zFitr: "سرسایه فی کس (NOK)", zSave: "نرخونه ثبتول",
+        halalHead: "🥩 د هارسټاد حلال پلورنځي او رستورانتونه", hName: "د پلورنځي / رستورانت نوم", hType: "ډول", hTypeGro: "خوراکي پلورنځی", hTypeRes: "رستورانت", hTypeOth: "نور", hAddr: "پته", hMap: "د ګوګل نقشې لینک (اختیاري)", hNote: "تشریح / ساعتونه", hSave: "ثبتول", hNew: "+ نوی ځای",
+        janHead: "🕊️ د جنازې کمیټې اړیکې", jCoord: "کمیټه / همغږی کوونکی", jPhone: "بېړنی ټیلیفون (+47)", jEmail: "برېښنالیک", jCem: "د مسلمانانو هدیرې معلومات", jSave: "د جنازې معلومات ثبتول", dlHead: "🏷️ د هارسټاد پلورنځیو تخفیفونه", dlStore: "د پلورنځي نوم", dlBadge: "د تخفیف نښه (لکه -20%)", dlAddr: "پته (اختیاري)", dlMap: "د ګوګل نقشې لینک (اختیاري)", dlStart: "د پیل نېټه", dlEnd: "د پای نېټه", dlTitle: "د تخفیف سرلیک", dlUrl: "د تخفیف لینک (اختیاري)", dlDesc: "د تخفیف تشریح", dlSave: "تخفیف ثبتول (۹ ژبې)", dlNew: "+ نوی تخفیف"
+      },
+      so: {
+        campHead: "💛 Ololaha Tabaruca (oo leh cabbirka horumarka)",
+        campTitle: "Cinwaanka ololaha", campDesc: "Sharaxaad kooban", campTarget: "Hadafka (NOK)", campRaised: "Inta la ururiyay (NOK)", campVipps: "Vipps gaar ah (ikhtiyaari)", campSave: "Kaydi ololaha", campNew: "+ Olole cusub",
+        zakatHead: "⚖️ Qiimaha Zakada & Zakaatul Fidriga (NOK)", zGold: "Qiimaha dahabka / garaam (NOK)", zSilver: "Qiimaha qalinka / garaam (NOK)", zFitr: "Zakaatul Fidriga qofkiiba (NOK)", zSave: "Kaydi qiimaha",
+        halalHead: "🥩 Dukaamada & Maqaayadaha Xalaasha (Harstad)", hName: "Magaca dukaanka / maqaayadda", hType: "Nooca", hTypeGro: "Dukaan raashin", hTypeRes: "Maqaayad", hTypeOth: "Kale", hAddr: "Ciwaanka", hMap: "Linkiga Google Maps", hNote: "Faahfaahin / Saacadaha", hSave: "Kaydi", hNew: "+ Goob cusub",
+        janHead: "🕊️ Guddiga Janaasada & Aaska (Harstad)", jCoord: "Guddiga / Xiriiriyaha", jPhone: "Telefoonka degdegga ah (+47)", jEmail: "Iimaylka", jCem: "Macluumaadka qabuuraha Muslimiinta", jSave: "Kaydi xogta Janaasada", dlHead: "🏷️ Qiimo-dhimista Dukaamada Harstad (Ogeysiiska Bogga Hore)", dlStore: "Magaca dukaanka", dlBadge: "Calaamadda (-20%)", dlAddr: "Ciwaanka (ikhtiyaari)", dlMap: "Google Maps (ikhtiyaari)", dlStart: "Laga bilaabo", dlEnd: "Ilaa taariikhda", dlTitle: "Cinwaanka qiimo-dhimista", dlUrl: "Linkiga (ikhtiyaari)", dlDesc: "Faahfaahinta", dlSave: "Kaydi qiimo-dhimista (9 luqadood)", dlNew: "+ Cusub"
+      },
+      tr: {
+        campHead: "💛 İlerleme Çubuklu Bağış Kampanyaları",
+        campTitle: "Kampanya Başlığı", campDesc: "Kısa Açıklama", campTarget: "Hedef Tutar (NOK)", campRaised: "Toplanan Tutar (NOK)", campVipps: "Özel Vipps No/Bağlantı (isteğe bağlı)", campSave: "Kampanyayı Kaydet", campNew: "+ Yeni Kampanya",
+        zakatHead: "⚖️ Zekât ve Fitre Birim Fiyatları (NOK)", zGold: "Gram Altın Fiyatı (NOK – 85g Nisap)", zSilver: "Gram Gümüş Fiyatı (NOK – 595g Nisap)", zFitr: "Kişi Başı Fitre (NOK)", zSave: "Zekât Oranlarını Kaydet",
+        halalHead: "🥩 Harstad Helal Market & Restoran Rehberi", hName: "İşletme Adı", hType: "Tür", hTypeGro: "Market", hTypeRes: "Restoran / Kafe", hTypeOth: "Diğer", hAddr: "Adres", hMap: "Google Maps Bağlantısı", hNote: "Açıklama / Saatler", hSave: "Yeri Kaydet", hNew: "+ Yeni Yer",
+        janHead: "🕊️ Cenaze (Janazah) Komitesi İletişim", jCoord: "Komite / Sorumlu Adı", jPhone: "Acil Telefon (+47)", jEmail: "E-posta", jCem: "Harstad Müslüman Mezarlığı Bilgisi", jSave: "Cenaze Bilgilerini Kaydet", dlHead: "🏷️ Harstad Mağaza İndirimleri & Fırsatlar (Ana Sayfa Uyarısı)", dlStore: "Mağaza Adı", dlBadge: "İndirim Etiketi (ör. -20%)", dlAddr: "Adres (isteğe bağlı)", dlMap: "Google Maps (isteğe bağlı)", dlStart: "Başlangıç", dlEnd: "Bitiş", dlTitle: "Kampanya Başlığı", dlUrl: "Kampanya Linki (isteğe bağlı)", dlDesc: "Açıklama", dlSave: "Kaydet & Yayınla (9 dil)", dlNew: "+ Yeni Fırsat"
+      },
+      ku: {
+        campHead: "💛 Kampanyayên Bexşê (bi xeta pêşketinê)",
+        campTitle: "Sernavê Kampanyayê", campDesc: "Kurteşîrove", campTarget: "Armanc (NOK)", campRaised: "Komkirî (NOK)", campVipps: "Vipps a taybet (bijarte)", campSave: "Kampanyayê tomar bike", campNew: "+ Kampanyaya nû",
+        zakatHead: "⚖️ Nirxên Zekat û Fitrê (NOK)", zGold: "Bihayê zêrê / gram (NOK)", zSilver: "Bihayê zîvê / gram (NOK)", zFitr: "Fitrê ji bo her kesî (NOK)", zSave: "Nirxan tomar bike",
+        halalHead: "🥩 Rêbera Firoşgehên Helal li Harstad", hName: "Navê firoşgeh / xwaringehê", hType: "Cure", hTypeGro: "Market", hTypeRes: "Xwaringeh", hTypeOth: "Din", hAddr: "Navnîşan", hMap: "Girêdana Google Maps", hNote: "Şîrove / Demjimêr", hSave: "Cihê tomar bike", hNew: "+ Cihê nû",
+        janHead: "🕊️ Komîteya Cenaze û Veşartinê (Harstad)", jCoord: "Navê komîteyê / berpirsî", jPhone: "Telefona bilez (+47)", jEmail: "E-name", jCem: "Agahiya goristana misilmanan", jSave: "Agahiyan tomar bike", dlHead: "🏷️ Daxistinên Firoşgehên Harstad (Hişyariya Serûpelê)", dlStore: "Navê firoşgehê", dlBadge: "Nîşan (-20%)", dlAddr: "Navnîşan (bijarte)", dlMap: "Google Maps (bijarte)", dlStart: "Destpêk", dlEnd: "Dawî", dlTitle: "Sernavê daxistinê", dlUrl: "Girêdan (bijarte)", dlDesc: "Şîrove", dlSave: "Tomar bike (9 ziman)", dlNew: "+ Pêşniyara nû"
+      }
+    };
+    const CTA = CT_ADM[lang] || CT_ADM.nb;
+    hydrateCommunityToolsDefaults(STORE);
+    const campaigns = s.donationCampaigns || [];
+    const editC = editingCampaignId ? campaigns.find(c => c.id === editingCampaignId) : null;
+    const halalList = s.halalPlaces || [];
+    const editH = editingHalalId ? halalList.find(h => h.id === editingHalalId) : null;
+    const dealsList = s.deals || [];
+    const editD = editingDealId ? dealsList.find(d => d.id === editingDealId) : null;
+    const dealRows = dealsList.map(d => `
+      <tr style="${(d.visible === false || d.active === false) ? "opacity:0.55;" : ""}">
+        <td style="white-space:normal;min-width:170px;">
+          ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-dl-chk" data-id="${d.id}" ${d.visible !== false && d.active !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}
+          <strong>${escapeHtml(d.storeName || "")}</strong>${d.badge ? ` <span style="background:#0b2239;color:#f6dc9b;border-radius:99px;padding:1px 7px;font-size:0.72rem;font-weight:800;">${escapeHtml(d.badge)}</span>` : ""}
+          <br/><small style="color:var(--ink-muted);">${escapeHtml(pickLang(d.title, lang))}</small>
+        </td>
+        <td style="white-space:nowrap;">${escapeHtml(d.startDate || "—")} → ${escapeHtml(d.endDate || "—")}</td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="btn btn-outline btn-sm adm-edit-dl" data-id="${d.id}">${escapeHtml(tMain("btnEdit"))}</button>
+          <button type="button" class="btn btn-outline btn-sm adm-tog-dl" data-id="${d.id}">${d.active !== false ? "⏸️" : "▶️"}</button>
+          <button type="button" class="btn btn-danger btn-sm adm-del-dl" data-id="${d.id}">${escapeHtml(tMain("btnDelete"))}</button>
+        </td>
+      </tr>
+    `).join("");
+    const jz = s.janazah || DEFAULT_JANAZAH_CONFIG;
+    const ctEmails = s.contactEmails || { general: "post@norkultursenter.no", membership: "medlem@norkultursenter.no", suggestions: "styre@norkultursenter.no", help: "sosialt@norkultursenter.no", noreply: "noreply@norkultursenter.no", webhookUrl: "" };
+    const customLeisure = s.customLeisurePlaces || [];
+    const editLs = editingLeisureId ? customLeisure.find(x => x.id === editingLeisureId) : null;
+    const CT_MAIL_LS_ADM = {
+      nb: {
+        emHead: "📧 E-postmottakere for «Kontakt, Hjelp & Forslag» (auto-oversettes til norsk & arabisk)",
+        emNote: "Alle meldinger fra nettstedet (uansett hvilke av de 9 språkene som brukes) sendes automatisk med både norsk og arabisk versjon til e-postadressen for hver avdeling.",
+        emGen: "E-post for generelle henvendelser (Kontakt oss)",
+        emHelp: "E-post for hjelpeforespørsler (Be om hjelp)",
+        emSug: "E-post for medlemsforslag (Send ditt forslag)",
+        emHook: "Valgfri server / Webhook API URL (for direkte innsending uten e-postklient)",
+        emSave: "Lagre avdelings-e-poster",
+        lsHead: "🏖️ Egne familie- & fritidssteder i Harstad (parker, lekeplasser, strender)",
+        lsName: "Stedsnavn",
+        lsCat: "Kategori",
+        lsCatPark: "🌳 Park & natur",
+        lsCatBeach: "🏖️ Strand & fjord",
+        lsCatKids: "🎠 Lekeplass & inneaktivitet",
+        lsAddr: "Område / Adresse",
+        lsMap: "Google Maps-lenke (valgfritt)",
+        lsNote: "Beskrivelse for muslimske familier (auto-oversettes til alle 9 språk)",
+        lsSave: "Lagre fritidssted (9 språk)",
+        lsNew: "+ Nytt sted"
+      },
+      en: {
+        emHead: "📧 Department Emails for «Contact, Help & Suggestions» (Auto-translated to Norwegian & Arabic)",
+        emNote: "Every message submitted in any of the 9 languages is automatically formatted in BOTH Norwegian and Arabic and routed to its department email below.",
+        emGen: "General Contact Email (Contact Us)",
+        emHelp: "Confidential Help Requests Email (Request Help)",
+        emSug: "Member Suggestions Email (Send Your Suggestion)",
+        emHook: "Optional Direct Email Webhook / API URL (for direct server dispatch)",
+        emSave: "Save Department Emails",
+        lsHead: "🏖️ Custom Family Leisure Places in Harstad (Parks, Playgrounds, Beaches)",
+        lsName: "Place Name",
+        lsCat: "Category",
+        lsCatPark: "🌳 Parks & Nature",
+        lsCatBeach: "🏖️ Beaches & Fjords",
+        lsCatKids: "🎠 Kids & Indoor Play",
+        lsAddr: "Area / Address",
+        lsMap: "Google Maps URL (optional)",
+        lsNote: "Family-friendly description (auto-translated to all 9 languages)",
+        lsSave: "Save Leisure Place (9 langs)",
+        lsNew: "+ New Place"
+      },
+      ar: {
+        emHead: "📧 عناوين البريد الإلكتروني لأقسام «راسلنا، طلب المساعدة، وأرسل مقترحك»",
+        emNote: "كل رسالة ترد من الموقع بأي لغة من اللغات التسع تُترجم تلقائياً وتُرسل بالنرويجية والعربية معاً إلى البريد المخصص لكل قسم أدناه (يمكنك تحديثها فور حجز الدومين وإنشاء الإيميلات الرسمية).",
+        emGen: "بريد قسم الاستفسارات العامة (راسلنا)",
+        emHelp: "بريد قسم طلب المساعدة السري (طلب المساعدة)",
+        emSug: "بريد قسم مقترحات الأعضاء (أرسل مقترحك)",
+        emHook: "رابط خادم إرسال مباشر Webhook / API (اختياري للإرسال الصامت المباشر مستقبلاً)",
+        emSave: "حفظ عناوين البريد للأقسام",
+        lsHead: "🏖️ إدارة أماكن الترفيه والحدائق والشواطئ الأسرية في هارستاد",
+        lsName: "اسم المكان",
+        lsCat: "التصنيف",
+        lsCatPark: "🌳 حدائق ومتنزهات وطبيعة",
+        lsCatBeach: "🏖️ شواطئ ومضائق بحرية",
+        lsCatKids: "🎠 ألعاب أطفال وأماكن مغلقة",
+        lsAddr: "المنطقة / العنوان",
+        lsMap: "رابط خرائط غوغل (اختياري)",
+        lsNote: "وصف المكان وملاءمته للأسرة المسلمة (يُترجم تلقائياً لجميع اللغات التسع)",
+        lsSave: "حفظ المكان الترفيهي (9 لغات)",
+        lsNew: "+ مكان جديد"
+      },
+      ur: {
+        emHead: "📧 رابطہ، مدد اور تجاویز کے لیے شعبہ وار ای میلز (نارویجن + عربی ترجمہ)",
+        emNote: "ویب سائٹ سے کسی بھی زبان میں بھیجا گیا پیغام خودکار طور پر نارویجن اور عربی دونوں میں متعلقہ ای میل پر بھیجا جائے گا۔",
+        emGen: "عمومی رابطہ ای میل",
+        emHelp: "مدد کی درخواست ای میل",
+        emSug: "ارکان کی تجاویز ای میل",
+        emHook: "اختیاری Webhook / API URL",
+        emSave: "ای میلز محفوظ کریں",
+        lsHead: "🏖️ ہارسٹاڈ کے خاندانی تفریحی مقامات (پارکس، ساحل، کھیل)",
+        lsName: "مقام کا نام",
+        lsCat: "زمرہ",
+        lsCatPark: "🌳 پارکس اور فطرت",
+        lsCatBeach: "🏖️ ساحل",
+        lsCatKids: "🎠 بچوں کے کھیل",
+        lsAddr: "پتہ / علاقہ",
+        lsMap: "گوگل میپس لنک (اختیاری)",
+        lsNote: "خاندانی تفصیل (9 زبانوں میں خودکار ترجمہ)",
+        lsSave: "مقام محفوظ کریں (9 زبانیں)",
+        lsNew: "+ نیا مقام"
+      },
+      fa: {
+        emHead: "📧 ایمیل‌های بخش‌های تماس، کمک و پیشنهادها (ترجمه نارویژی + عربی)",
+        emNote: "هر پیام ارسالی به هر زبان به‌طور خودکار به هر دو زبان نارویژی و عربی ترجمه و به ایمیل بخش مربوطه ارسال می‌شود.",
+        emGen: "ایمیل تماس عمومی",
+        emHelp: "ایمیل درخواست کمک",
+        emSug: "ایمیل پیشنهادهای اعضا",
+        emHook: "لینک اختیاری Webhook / API",
+        emSave: "ذخیره ایمیل‌ها",
+        lsHead: "🏖️ مکان‌های تفریح خانوادگی هارستاد (پارک، ساحل، بازی)",
+        lsName: "نام مکان",
+        lsCat: "دسته",
+        lsCatPark: "🌳 پارک و طبیعت",
+        lsCatBeach: "🏖️ ساحل",
+        lsCatKids: "🎠 بازی کودکان",
+        lsAddr: "آدرس / منطقه",
+        lsMap: "لینک گوگل مپس (اختیاری)",
+        lsNote: "توضیح خانوادگی (ترجمه خودکار به ۹ زبان)",
+        lsSave: "ذخیره مکان (۹ زبان)",
+        lsNew: "+ مکان جدید"
+      },
+      ps: {
+        emHead: "📧 د اړیکې، مرستې او وړاندیزونو برېښنالیکونه (نارویژي + عربي)",
+        emNote: "هر پیغام چې په هره ژبه واستول شي په اتومات ډول نارویژي او عربي ته ژباړل کېږي.",
+        emGen: "د عمومي اړیکې برېښنالیک",
+        emHelp: "د مرستې غوښتنې برېښنالیک",
+        emSug: "د وړاندیزونو برېښنالیک",
+        emHook: "اختیاري Webhook / API لینک",
+        emSave: "برېښنالیکونه ثبتول",
+        lsHead: "🏖️ د هارسټاد کورني تفریحي ځایونه (پارکونه، ساحل، لوبې)",
+        lsName: "د ځای نوم",
+        lsCat: "کټګوري",
+        lsCatPark: "🌳 پارک او طبیعت",
+        lsCatBeach: "🏖️ ساحل",
+        lsCatKids: "🎠 د ماشومانو لوبې",
+        lsAddr: "پته / سیمه",
+        lsMap: "ګوګل نقشه (اختیاري)",
+        lsNote: "کورنۍ تشریح (۹ ژبو ته اتومات ژباړه)",
+        lsSave: "ځای ثبتول (۹ ژبې)",
+        lsNew: "+ نوی ځای"
+      },
+      so: {
+        emHead: "📧 Iimayllada Qaybaha «Xiriirka, Caawimaadda & Soo-jeedinta» (Norsk + Carabi)",
+        emNote: "Fariin kasta oo laga soo diro bogga si toos ah ayaa loogu turjumaa Norwiiji iyo Carabi labadaba waxaana loo diraa iimaylka qaybteeda.",
+        emGen: "Iimaylka Xiriirka Guud",
+        emHelp: "Iimaylka Codsiyada Caawimaadda",
+        emSug: "Iimaylka Soo-jeedinta Xubnaha",
+        emHook: "Webhook / API URL (ikhtiyaari)",
+        emSave: "Kaydi Iimayllada",
+        lsHead: "🏖️ Goobaha Madadaalada Qoyska ee Harstad",
+        lsName: "Magaca Goobta",
+        lsCat: "Nooca",
+        lsCatPark: "🌳 Beero & Dabeecad",
+        lsCatBeach: "🏖️ Xeebaha",
+        lsCatKids: "🎠 Ciyaaraha Carruurta",
+        lsAddr: "Ciwaanka",
+        lsMap: "Google Maps (ikhtiyaari)",
+        lsNote: "Faahfaahinta qoyska (9 luqadood)",
+        lsSave: "Kaydi Goobta (9 luqadood)",
+        lsNew: "+ Goob cusub"
+      },
+      tr: {
+        emHead: "📧 «İletişim, Yardım & Öneri» Bölüm E-postaları (Norveççe + Arapça Otomatik Çeviri)",
+        emNote: "Siteden 9 dilden herhangi biriyle gönderilen her mesaj otomatik olarak hem Norveççe hem Arapça hazırlanıp ilgili bölüm e-postasına yönlendirilir.",
+        emGen: "Genel İletişim E-postası",
+        emHelp: "Gizli Yardım Talepleri E-postası",
+        emSug: "Üye Önerileri E-postası",
+        emHook: "İsteğe Bağlı Webhook / API URL",
+        emSave: "Bölüm E-postalarını Kaydet",
+        lsHead: "🏖️ Harstad Aile & Dinlenme Yerleri (Parklar, Oyun Alanları, Plajlar)",
+        lsName: "Yer Adı",
+        lsCat: "Kategori",
+        lsCatPark: "🌳 Park & Doğa",
+        lsCatBeach: "🏖️ Plaj & Fiyort",
+        lsCatKids: "🎠 Çocuk & Kapalı Oyun",
+        lsAddr: "Adres / Bölge",
+        lsMap: "Google Maps Bağlantısı (isteğe bağlı)",
+        lsNote: "Aile dostu açıklama (9 dile otomatik çeviri)",
+        lsSave: "Yeri Kaydet (9 dil)",
+        lsNew: "+ Yeni Yer"
+      },
+      ku: {
+        emHead: "📧 E-nameyên Beşên «Têkilî, Alîkarî & Pêşniyar» (Norwêcî + Erebî)",
+        emNote: "Her peyama ku bi her yek ji 9 zimanan tê şandin bi xweber hem bi Norwêcî hem bi Erebî ji e-nameya beşa xwe re tê şandin.",
+        emGen: "E-nameya Têkiliya Giştî",
+        emHelp: "E-nameya Daxwazên Alîkariyê",
+        emSug: "E-nameya Pêşniyarên Endaman",
+        emHook: "Webhook / API URL (bijarte)",
+        emSave: "E-nameyan Tomar bike",
+        lsHead: "🏖️ Cihên Şahî û Bêhnvedanê yên Malbatê li Harstad",
+        lsName: "Navê Cihî",
+        lsCat: "Beş",
+        lsCatPark: "🌳 Park & Xweza",
+        lsCatBeach: "🏖️ Perav",
+        lsCatKids: "🎠 Lîstika Zarokan",
+        lsAddr: "Navnîşan",
+        lsMap: "Google Maps (bijarte)",
+        lsNote: "Şîrove ji bo malbatan (9 ziman)",
+        lsSave: "Cihî Tomar bike (9 ziman)",
+        lsNew: "+ Cihê nû"
+      }
+    };
+    const CML = CT_MAIL_LS_ADM[lang] || CT_MAIL_LS_ADM.nb;
+    const lsRows = customLeisure.map(ls => `
+      <tr style="${ls.visible === false ? "opacity:0.55;" : ""}">
+        <td style="white-space:normal;min-width:170px;">
+          ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-ls-chk" data-id="${ls.id}" ${ls.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}
+          <strong>${escapeHtml(ls.name || "")}</strong>${ls.address ? `<br/><small style="color:var(--ink-muted);">${escapeHtml(ls.address)}</small>` : ""}
+        </td>
+        <td>${escapeHtml(ls.cat === "beach" ? CML.lsCatBeach : (ls.cat === "kids" ? CML.lsCatKids : CML.lsCatPark))}</td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="btn btn-outline btn-sm adm-edit-ls" data-id="${ls.id}">${escapeHtml(tMain("btnEdit"))}</button>
+          <button type="button" class="btn btn-danger btn-sm adm-del-ls" data-id="${ls.id}">${escapeHtml(tMain("btnDelete"))}</button>
+        </td>
+      </tr>
+    `).join("");
+    const recCfg = s.recurringDonation || { enabled: true, amounts: [100, 200, 300, 500], vippsRecurringUrl: "", vippsRecurringApiUrl: "", avtaleGiroKid: "", taxDeductibleEnabled: false };
+    const pledgesList = STORE.recurringPledges || [];
+    const customEncList = s.customEncyclopedia || [];
+    const editEnc = editingEncId ? customEncList.find(x => x.id === editingEncId) : null;
+    const REC_ENC_ADM = {
+      nb: {
+        recHead: "🔄 Fast månedlig giver (Faste gaver – Bank & Vipps Recurring)",
+        recEnable: "Aktiver fanen «Fast månedlig giver» i Støtt oss",
+        recAmounts: "Foreslåtte beløp pr. måned (NOK, adskilt med komma)",
+        recVippsUrl: "Direkte lenke til Vipps Faste Betalinger / giverportal (valgfritt)",
+        recVippsApi: "Vipps Recurring API Endpoint (Cloudflare Worker / Firebase Function)",
+        recKid: "AvtaleGiro / KID-nummer (valgfritt)",
+        recTax: "Vis merknad om skattefradrag (kun hvis godkjent av Skatteetaten)",
+        recSave: "Lagre innstillinger for faste gaver",
+        pledgeHead: "Registrerte faste givere (lokalt på enheten – GDPR)",
+        pledgeExport: "📤 Eksporter CSV",
+        encHead: "📚 Islamsk leksikon & Qaf AI-integrasjon",
+        qafUrl: "Qaf AI nettadresse / app-lenke",
+        qafApi: "Qaf AI API Endpoint (valgfritt – for direkte svar i vinduet senere)",
+        qafSave: "Lagre Qaf AI-innstillinger",
+        encAddHead: "Legg til / rediger eget spørsmål i leksikonet (auto-oversettes til alle 9 språk)",
+        encCat: "Kategori",
+        encTitle: "Spørsmål / Tittel",
+        encBody: "Svar / Forklaring",
+        encSave: "Lagre i leksikonet (9 språk)",
+        encNew: "+ Nytt spørsmål"
+      },
+      en: {
+        recHead: "🔄 Monthly Recurring Donations (Faste gaver – Bank & Vipps Recurring)",
+        recEnable: "Enable «Monthly Recurring Donor» tab inside Donate modal",
+        recAmounts: "Suggested monthly amounts (NOK, comma-separated)",
+        recVippsUrl: "Direct Vipps Recurring / Donor Portal URL (optional)",
+        recVippsApi: "Vipps Recurring API Endpoint (Cloudflare Worker / Firebase Function)",
+        recKid: "AvtaleGiro / KID Reference (optional)",
+        recTax: "Show tax deduction notice (enable only if Skatteetaten approved)",
+        recSave: "Save Recurring Donation Settings",
+        pledgeHead: "Recorded Monthly Donor Pledges (Local GDPR-private)",
+        pledgeExport: "📤 Export CSV",
+        encHead: "📚 Islamic Encyclopedia & Qaf AI Integration",
+        qafUrl: "Qaf AI Website / App URL",
+        qafApi: "Qaf AI API Endpoint (optional – for future in-modal live replies)",
+        qafSave: "Save Qaf AI Settings",
+        encAddHead: "Add / Edit Custom Encyclopedia Entry (auto-translated to all 9 languages)",
+        encCat: "Category",
+        encTitle: "Question / Topic Title",
+        encBody: "Answer / Explanation",
+        encSave: "Save to Encyclopedia (9 langs)",
+        encNew: "+ New Entry"
+      },
+      ar: {
+        recHead: "🔄 إعدادات التبرع الشهري الثابت (Faste gaver – التحويل البنكي وVipps Recurring)",
+        recEnable: "تفعيل تبويب «التبرع الشهري الثابت» داخل نافذة التبرع",
+        recAmounts: "المبالغ الشهرية المقترحة (NOK مفصولة بفاصلة)",
+        recVippsUrl: "رابط الاشتراك الشهري المباشر في Vipps (اختياري)",
+        recVippsApi: "رابط واجهة Vipps Recurring API الخلفية (Cloudflare Worker / Firebase)",
+        recKid: "رقم KID / AvtaleGiro (اختياري)",
+        recTax: "إظهار ملاحظة الإعفاء الضريبي Skattefradrag (يُفعّل فقط بعد اعتماد Skatteetaten)",
+        recSave: "حفظ إعدادات التبرع الشهري",
+        pledgeHead: "سجل تعهدات المتبرعين الشهريين (محلي على الجهاز لحماية الخصوصية GDPR)",
+        pledgeExport: "📤 تصدير CSV",
+        encHead: "📚 إدارة الموسوعة الإسلامية والربط مع تطبيق Qaf AI",
+        qafUrl: "رابط تطبيق / موقع Qaf AI",
+        qafApi: "رابط واجهة Qaf AI API (اختياري — للتكامل المباشر داخل النافذة مستقبلاً)",
+        qafSave: "حفظ إعدادات Qaf AI",
+        encAddHead: "إضافة / تعديل موضوع أو سؤال في الموسوعة (يُترجم تلقائياً لجميع اللغات التسع)",
+        encCat: "القسم",
+        encTitle: "عنوان الموضوع أو السؤال",
+        encBody: "الإجابة والشرح",
+        encSave: "حفظ ونشر في الموسوعة (9 لغات)",
+        encNew: "+ موضوع جديد"
+      },
+      ur: {
+        recHead: "🔄 ماہانہ مستقل عطیات (Faste gaver – بینک اور Vipps Recurring)",
+        recEnable: "عطیات ونڈو میں ماہانہ مستقل عطیات ٹیب فعال کریں",
+        recAmounts: "تجویز کردہ ماہانہ رقوم (NOK)",
+        recVippsUrl: "Vipps Recurring براہِ راست لنک (اختیاری)",
+        recVippsApi: "Vipps Recurring API Endpoint (اختیاری)",
+        recKid: "AvtaleGiro / KID نمبر (اختیاری)",
+        recTax: "ٹیکس چھوٹ (Skattefradrag) نوٹ دکھائیں",
+        recSave: "ماہانہ عطیات کی ترتیبات محفوظ کریں",
+        pledgeHead: "ماہانہ عطیہ دہندگان کے وعدے (مقامی GDPR)",
+        pledgeExport: "📤 CSV ایکسپورٹ",
+        encHead: "📚 اسلامی انسائیکلوپیڈیا اور Qaf AI",
+        qafUrl: "Qaf AI ویب/ایپ لنک",
+        qafApi: "Qaf AI API Endpoint (اختیاری)",
+        qafSave: "Qaf AI ترتیبات محفوظ کریں",
+        encAddHead: "انسائیکلوپیڈیا میں نیا سوال شامل / ترمیم کریں (9 زبانیں)",
+        encCat: "زمرہ",
+        encTitle: "عنوان / سوال",
+        encBody: "جواب / وضاحت",
+        encSave: "محفوظ کریں (9 زبانیں)",
+        encNew: "+ نیا سوال"
+      },
+      fa: {
+        recHead: "🔄 کمک‌های ماهانه ثابت (Faste gaver – بانک و Vipps Recurring)",
+        recEnable: "فعال‌سازی تب کمک ماهانه ثابت در پنجره کمک‌ها",
+        recAmounts: "مبالغ پیشنهادی ماهانه (NOK)",
+        recVippsUrl: "لینک مستقیم Vipps Recurring (اختیاری)",
+        recVippsApi: "آدرس Vipps Recurring API (اختیاری)",
+        recKid: "شماره AvtaleGiro / KID (اختیاری)",
+        recTax: "نمایش نکته تخفیف مالیاتی (Skattefradrag)",
+        recSave: "ذخیره تنظیمات کمک ماهانه",
+        pledgeHead: "تعهدهای حامیان ماهانه (ذخیره محلی GDPR)",
+        pledgeExport: "📤 خروجی CSV",
+        encHead: "📚 دانشنامه اسلامی و Qaf AI",
+        qafUrl: "لینک وب/اپ Qaf AI",
+        qafApi: "آدرس Qaf AI API (اختیاری)",
+        qafSave: "ذخیره تنظیمات Qaf AI",
+        encAddHead: "افزودن / ویرایش پرسش در دانشنامه (۹ زبان)",
+        encCat: "دسته",
+        encTitle: "عنوان / پرسش",
+        encBody: "پاسخ / توضیح",
+        encSave: "ذخیره (۹ زبان)",
+        encNew: "+ پرسش جدید"
+      },
+      ps: {
+        recHead: "🔄 میاشتنۍ دوامداره مرستې (Faste gaver – بانک او Vipps)",
+        recEnable: "د مرستو په کړکۍ کې میاشتنۍ برخه فعاله کړئ",
+        recAmounts: "وړاندیز شوې میاشتنۍ اندازې (NOK)",
+        recVippsUrl: "د Vipps Recurring مستقیم لینک (اختیاري)",
+        recVippsApi: "د Vipps Recurring API پته (اختیاري)",
+        recKid: "AvtaleGiro / KID شمېره (اختیاري)",
+        recTax: "د مالیې تخفیف (Skattefradrag) یادونه وښایاست",
+        recSave: "د میاشتنۍ مرستې ترتیبات ثبتول",
+        pledgeHead: "د میاشتنیو ملاتړو ژمنې (محرم GDPR)",
+        pledgeExport: "📤 CSV صادرول",
+        encHead: "📚 اسلامي پوهنغونډ او Qaf AI",
+        qafUrl: "د Qaf AI ویب/اپ لینک",
+        qafApi: "د Qaf AI API پته (اختیاري)",
+        qafSave: "د Qaf AI ترتیبات ثبتول",
+        encAddHead: "په پوهنغونډ کې نوې پوښتنه زیاتول / سمول (۹ ژبې)",
+        encCat: "کټګوري",
+        encTitle: "سرلیک / پوښتنه",
+        encBody: "ځواب / تشریح",
+        encSave: "ثبتول (۹ ژبې)",
+        encNew: "+ نوې پوښتنه"
+      },
+      so: {
+        recHead: "🔄 Tabaruca Billeedka Joogtada ah (Faste gaver – Bank & Vipps)",
+        recEnable: "Shid qaybta tabaruca billeedka",
+        recAmounts: "Qaddarrada bisha (NOK)",
+        recVippsUrl: "Linkiga Vipps Faste Betalinger (ikhtiyaari)",
+        recVippsApi: "Vipps Recurring API Endpoint (ikhtiyaari)",
+        recKid: "AvtaleGiro / KID (ikhtiyaari)",
+        recTax: "Muuji ogeysiiska Skattefradrag",
+        recSave: "Kaydi mîhengaha",
+        pledgeHead: "Diiwaanka ballanqaadyada billeedka (GDPR)",
+        pledgeExport: "📤 Dhoofi CSV",
+        encHead: "📚 Qaamuuska Islaamka & Qaf AI",
+        qafUrl: "Linkiga Qaf AI",
+        qafApi: "Qaf AI API Endpoint (ikhtiyaari)",
+        qafSave: "Kaydi Qaf AI",
+        encAddHead: "Ku dar / wax ka beddel mawduuc (9 luqadood)",
+        encCat: "Qaybta",
+        encTitle: "Su'aal / Cinwaan",
+        encBody: "Jawaab / Faahfaahin",
+        encSave: "Kaydi (9 luqadood)",
+        encNew: "+ Cusub"
+      },
+      tr: {
+        recHead: "🔄 Aylık Düzenli Bağış (Faste gaver – Banka & Vipps Recurring)",
+        recEnable: "Bağış penceresinde «Aylık Düzenli Bağış» sekmesini etkinleştir",
+        recAmounts: "Önerilen aylık tutarlar (NOK, virgülle)",
+        recVippsUrl: "Doğrudan Vipps Düzenli Ödeme Bağlantısı (isteğe bağlı)",
+        recVippsApi: "Vipps Recurring API Endpoint (Cloudflare Worker)",
+        recKid: "AvtaleGiro / KID Numarası (isteğe bağlı)",
+        recTax: "Vergi indirimi (Skattefradrag) notunu göster",
+        recSave: "Düzenli Bağış Ayarlarını Kaydet",
+        pledgeHead: "Kayıtlı Aylık Bağış Taahhütleri (Yerel GDPR)",
+        pledgeExport: "📤 CSV Dışa Aktar",
+        encHead: "📚 İslam Ansiklopedisi & Qaf AI Entegrasyonu",
+        qafUrl: "Qaf AI Web / Uygulama Bağlantısı",
+        qafApi: "Qaf AI API Endpoint (isteğe bağlı)",
+        qafSave: "Qaf AI Ayarlarını Kaydet",
+        encAddHead: "Ansiklopediye Özel Konu Ekle / Düzenle (9 dilde otomatik çeviri)",
+        encCat: "Kategori",
+        encTitle: "Soru / Konu Başlığı",
+        encBody: "Cevap / Açıklama",
+        encSave: "Ansiklopediye Kaydet (9 dil)",
+        encNew: "+ Yeni Konu"
+      },
+      ku: {
+        recHead: "🔄 Bexşa Mehane ya Sabît (Faste gaver – Bank & Vipps Recurring)",
+        recEnable: "Beşa bexşa mehane çalak bike",
+        recAmounts: "Mîqdarên mehane (NOK)",
+        recVippsUrl: "Girêdana Vipps Recurring (bijarte)",
+        recVippsApi: "Vipps Recurring API Endpoint (bijarte)",
+        recKid: "AvtaleGiro / KID (bijarte)",
+        recTax: "Têbîniya kêmkirina bacê (Skattefradrag) nîşan bide",
+        recSave: "Mîhengan tomar bike",
+        pledgeHead: "Sozên Bexşkarên Mehane (Herêmî GDPR)",
+        pledgeExport: "📤 CSV Derxe",
+        encHead: "📚 Ansîklopediya Îslamî & Qaf AI",
+        qafUrl: "Girêdana Qaf AI",
+        qafApi: "Qaf AI API Endpoint (bijarte)",
+        qafSave: "Mîhengên Qaf AI tomar bike",
+        encAddHead: "Mijareke taybet li ansîklopediyê zêde bike (9 ziman)",
+        encCat: "Beş",
+        encTitle: "Pirs / Sernav",
+        encBody: "Bersiv / Şîrove",
+        encSave: "Tomar bike (9 ziman)",
+        encNew: "+ Mijara nû"
+      }
+    };
+    const RE = REC_ENC_ADM[lang] || REC_ENC_ADM.nb;
+    const encUiCats = (window.NKS_ENCYCLOPEDIA_UI && window.NKS_ENCYCLOPEDIA_UI[lang] && window.NKS_ENCYCLOPEDIA_UI[lang].cats) || { foundations: "Foundations & Tawhid", north_norway: "Nord-Norge", islam_pillars: "Islam", iman_pillars: "Iman", worship: "Worship", family_ethics: "Family" };
+    const encRows = customEncList.map(e => `
+      <tr style="${e.visible === false ? "opacity:0.55;" : ""}">
+        <td style="white-space:normal;min-width:190px;">
+          ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-enc-chk" data-id="${e.id}" ${e.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}
+          <strong>${escapeHtml(pickLang(e.title, lang))}</strong>
+        </td>
+        <td>${escapeHtml(encUiCats[e.cat] || e.cat)}</td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="btn btn-outline btn-sm adm-edit-enc" data-id="${e.id}">${escapeHtml(tMain("btnEdit"))}</button>
+          <button type="button" class="btn btn-danger btn-sm adm-del-enc" data-id="${e.id}">${escapeHtml(tMain("btnDelete"))}</button>
+        </td>
+      </tr>
+    `).join("");
+    const pledgeRows = pledgesList.map(pl => `
+      <tr>
+        <td><strong>${escapeHtml(pl.name || "—")}</strong></td>
+        <td dir="ltr">${escapeHtml(String(pl.amountNok || 0))} NOK/mnd</td>
+        <td>${escapeHtml(pl.purpose || "")}</td>
+        <td dir="ltr">${escapeHtml(pl.phone || pl.email || "—")}</td>
+        <td>${escapeHtml(pl.date || "")}</td>
+        <td><button type="button" class="btn btn-danger btn-sm adm-del-pledge" data-id="${pl.id}">&times;</button></td>
+      </tr>
+    `).join("");
+
+    const campRows = campaigns.map(c => {
+      const pct = c.targetNok > 0 ? Math.min(100, Math.round(((Number(c.raisedNok) || 0) / Number(c.targetNok)) * 100)) : 0;
+      return `
+        <tr>
+          <td style="white-space:normal;min-width:170px;"><strong>${escapeHtml(pickLang(c.title, lang))}</strong></td>
+          <td dir="ltr" style="white-space:nowrap;">${Number(c.raisedNok || 0).toLocaleString()} / ${Number(c.targetNok || 0).toLocaleString()} NOK (${pct}%)</td>
+          <td style="text-align:center;">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-camp-chk" data-id="${c.id}" ${c.active !== false ? "checked" : ""} title="👁️" />` : (c.active !== false ? "✅" : "⏸️")}</td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn btn-outline btn-sm adm-edit-camp" data-id="${c.id}">${escapeHtml(tMain("btnEdit"))}</button>
+            <button type="button" class="btn btn-outline btn-sm adm-tog-camp" data-id="${c.id}">${c.active !== false ? "⏸️" : "▶️"}</button>
+            <button type="button" class="btn btn-danger btn-sm adm-del-camp" data-id="${c.id}">${escapeHtml(tMain("btnDelete"))}</button>
+          </td>
+        </tr>`;
+    }).join("");
+
+    const halalRows = halalList.map(h => `
+      <tr style="${h.visible === false ? "opacity:0.55;" : ""}">
+        <td style="white-space:normal;min-width:160px;">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-hl-chk" data-id="${h.id}" ${h.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}<strong>${escapeHtml(h.name)}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(h.address || "")}</small></td>
+        <td>${escapeHtml(h.type === "restaurant" ? CTA.hTypeRes : (h.type === "other" ? CTA.hTypeOth : CTA.hTypeGro))}</td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="btn btn-outline btn-sm adm-edit-halal" data-id="${h.id}">${escapeHtml(tMain("btnEdit"))}</button>
+          <button type="button" class="btn btn-danger btn-sm adm-del-halal" data-id="${h.id}">${escapeHtml(tMain("btnDelete"))}</button>
+        </td>
+      </tr>
+    `).join("");
+
+    const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
+    const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
+    const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.18" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _buildAdmBoardRow = (b, idx, isDep) => `
+      <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
+        <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
+        <td>${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-bd-chk" data-id="${b.id}" ${b.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}<strong>${escapeHtml(pickLang(b.name, lang))}</strong> <span class="board-type-pill ${isDep ? "is-deputy" : "is-regular"}" style="font-size:0.7rem;padding:1px 7px;margin-inline-start:4px;">${_admIco3d(isDep ? "dsb-shield" : "member")}<span>${escapeHtml(ext9(isDep ? "bmDepTag" : "bmRegTag", lang))}</span></span></td>
+        <td>${escapeHtml(pickLang(b.roleBadge, lang))}${(() => { const cm = b.committeeKey ? getBoardCommitteeByKey(b.committeeKey) : null; return cm ? `<div style="margin-top:3px;"><span style="display:inline-flex;align-items:center;gap:4px;font-size:0.72rem;font-weight:700;padding:2px 8px;border-radius:99px;background:#fef8e7;color:#78350f;border:1px solid #e5c166;">${_admIco3d(cm.iconKey || "bylaws")}<span>${cm.num}. ${escapeHtml(pickLang(cm.name, lang))}</span></span></div>` : ""; })()}</td>
+        <td dir="ltr">${escapeHtml(b.email)}</td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="btn btn-outline btn-sm adm-edit-board" data-id="${b.id}">${escapeHtml(tMain("btnEdit"))}</button>
+          <button type="button" class="btn btn-danger btn-sm adm-del-board" data-id="${b.id}">${escapeHtml(tMain("btnDelete"))}</button>
+        </td>
+      </tr>`;
+    const boardRows = `
+      <tr class="adm-board-grp-row is-regular"><td colspan="5"><strong class="nks-heading-ico">${_admIco3d("member")}<span>${escapeHtml(ext9("bmRegHead", lang))} (${admRegBoard.length})</span></strong></td></tr>
+      ${admRegBoard.map((b, i) => _buildAdmBoardRow(b, i, false)).join("")}
+      <tr class="adm-board-grp-row is-deputy"><td colspan="5"><strong class="nks-heading-ico">${_admIco3d("dsb-shield")}<span>${escapeHtml(ext9("bmDepHead", lang))} (${admDepBoard.length})</span></strong></td></tr>
+      ${admDepBoard.map((b, i) => _buildAdmBoardRow(b, i, true)).join("")}
+    `;
+
+    const catPills = (s.newsCategories || []).map(c => `
+      <span class="filter-pill" style="display:inline-flex;align-items:center;gap:6px;">
+        ${escapeHtml(pickLang(c.labels, lang))} (${c.key})
+        <button type="button" class="adm-del-cat" data-key="${c.key}" style="border:none;background:none;color:var(--danger);cursor:pointer;font-weight:900;">&times;</button>
+      </span>
+    `).join("");
+
+    const SET_NAV_9 = {
+      nb: { all: "📋 Alle (13)", fin: "💰 Økonomi, donasjoner & zakat", svc: "🏪 Harstad-tjenester, tilbud & drivstoff", core: "⚙️ Konstanter, e-post & styre", expAll: "📂 Åpne alle", colAll: "📁 Lukk alle" },
+      en: { all: "📋 All (13)", fin: "💰 Finance, Donations & Zakat", svc: "🏪 Harstad Services, Deals & Fuel", core: "⚙️ Core Constants, Emails & Board", expAll: "📂 Expand All", colAll: "📁 Collapse All" },
+      ar: { all: "📋 الكل (13)", fin: "💰 المالية والتبرعات والزكاة", svc: "🏪 خدمات هارستاد والوقود والعروض", core: "⚙️ الثوابت التقنية والبريد والمجلس", expAll: "📂 فتح الكل", colAll: "📁 طيّ الكل" },
+      ur: { all: "📋 سب (13)", fin: "💰 مالیات، عطیات اور زکوٰۃ", svc: "🏪 ہارسٹاڈ سروسز، آفرز اور ایندھن", core: "⚙️ بنیادی ترتیبات، ای میل اور بورڈ", expAll: "📂 سب کھولیں", colAll: "📁 سب بند کریں" },
+      fa: { all: "📋 همه (۱۳)", fin: "💰 مالی، کمک‌ها و زکات", svc: "🏪 خدمات هارستاد، تخفیف‌ها و سوخت", core: "⚙️ تنظیمات پایه، ایمیل و هیئت‌مدیره", expAll: "📂 باز کردن همه", colAll: "📁 بستن همه" },
+      ps: { all: "📋 ټول (۱۳)", fin: "💰 مالي، مرستې او زکات", svc: "🏪 د هارسټاد خدمتونه، تخفیفونه او تېل", core: "⚙️ اساسي تنظیمات، برېښنالیک او پلاوی", expAll: "📂 ټول خلاص کړئ", colAll: "📁 ټول وتړئ" },
+      so: { all: "📋 Dhammaan (13)", fin: "💰 Maaliyadda, Deeqaha & Sakada", svc: "🏪 Adeegyada Harstad, Shidaalka & Qiimo-dhimiska", core: "⚙️ Dejinta Guud, Iimayl & Guddi", expAll: "📂 Fur Dhammaan", colAll: "📁 Xir Dhammaan" },
+      tr: { all: "📋 Tümü (13)", fin: "💰 Mali, Bağış & Zekât", svc: "🏪 Harstad Hizmetleri, Fırsatlar & Yakıt", core: "⚙️ Sabitler, E-posta & Yönetim Kurulu", expAll: "📂 Tümünü Aç", colAll: "📁 Tümünü Kapat" },
+      ku: { all: "📋 Hemû (13)", fin: "💰 Darayî, Alîkarî & Zekat", svc: "🏪 Xizmetên Harstad, Daxistin & Sotemenî", core: "⚙️ Mîhengên Bingehîn, E-peyam & Lijne", expAll: "📂 Hemûyan Veke", colAll: "📁 Hemûyan Bigire" }
+    };
+    const SN = SET_NAV_9[lang] || SET_NAV_9.nb;
+    const _sgShow = (g) => (getAdmSettingsGroup() === "all" || getAdmSettingsGroup() === g) ? "" : ' style="display:none;"';
+
+    box.innerHTML = `
+      <div class="adm-set-nav-bar" role="navigation" aria-label="Settings Sections">
+        <div class="adm-set-nav-pills">
+          <button type="button" class="filter-pill ${getAdmSettingsGroup() === "all" ? "active" : ""}" data-set-filter="all">${escapeHtml(SN.all)}</button>
+          <button type="button" class="filter-pill ${getAdmSettingsGroup() === "finance" ? "active" : ""}" data-set-filter="finance">${escapeHtml(SN.fin)}</button>
+          <button type="button" class="filter-pill ${getAdmSettingsGroup() === "services" ? "active" : ""}" data-set-filter="services">${escapeHtml(SN.svc)}</button>
+          <button type="button" class="filter-pill ${getAdmSettingsGroup() === "core" ? "active" : ""}" data-set-filter="core">${escapeHtml(SN.core)}</button>
+        </div>
+        <div class="adm-set-nav-tools">
+          <button type="button" class="btn btn-outline btn-sm" id="adm-set-expand-all">${escapeHtml(SN.expAll)}</button>
+          <button type="button" class="btn btn-outline btn-sm" id="adm-set-collapse-all">${escapeHtml(SN.colAll)}</button>
+        </div>
+      </div>
+
+      <!-- 1. Donations (Group: finance) -->
+      <div class="adm-set-block" data-set-grp="finance"${_sgShow("finance")}>
+      <h4 id="adm-sec-donations" style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("donateMgrHead"))}</h4>
+      <div class="form-grid-2">
+        <div class="form-group"><label>${escapeHtml(tAdm("lblVippsNum"))}</label><input type="text" id="set-vipps" class="form-control" value="${escapeHtml(s.vippsNumber || "")}" placeholder="123456" /></div>
+        <div class="form-group"><label>${escapeHtml(SL.vippsCode)}</label><input type="text" id="set-vipps-code" class="form-control" value="${escapeHtml(s.vippsCode || "")}" placeholder="https://qr.vipps.no/... / #123456" /></div>
+        <div class="form-group"><label>${escapeHtml(tAdm("lblBankAcc"))}</label><input type="text" id="set-bank" class="form-control" value="${escapeHtml(s.bankAccount || "")}" /></div>
+        <div class="form-group">
+          <label>${escapeHtml(tAdm("lblVippsQr"))}</label>
+          <input type="file" id="set-vipps-qr" accept="image/*" class="form-control" />
+          ${s.vippsQrImage ? `<div style="display:flex;align-items:center;gap:8px;margin-top:6px;"><img src="${escapeHtml(safeMediaUrl(s.vippsQrImage))}" style="width:76px;height:76px;object-fit:contain;border:1px solid var(--border);border-radius:8px;" /><button type="button" id="set-clear-vipps-qr" class="btn btn-danger btn-sm">&times;</button></div>` : ""}
+        </div>
+      </div>
+
+      <hr style="margin:18px 0;border:none;border-top:1px solid var(--border);" />
+      </div>
+
+      <!-- 2. Site Constants, News Categories, Tawkit & BankID (Group: core) -->
+      <div class="adm-set-block" data-set-grp="core"${_sgShow("core")}>
+      <h4 id="adm-sec-constants" style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("constantsHead"))}</h4>
+      <div class="filter-pills">${catPills}</div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <input type="text" id="set-new-cat" class="form-control" placeholder="${escapeHtml(tAdm("lblNewCat"))}" />
+        <button type="button" class="btn btn-outline btn-sm" id="set-add-cat">${escapeHtml(tAdm("btnAddCat"))}</button>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group"><label>${escapeHtml(tAdm("lblCarouselSec"))}</label><input type="number" id="set-carousel-sec" class="form-control" min="5" max="180" value="${s.carouselIntervalSec || 40}" /></div>
+        <div class="form-group"><label>${escapeHtml(SL.tickerSec)}</label><input type="number" id="set-ticker-sec" class="form-control" min="25" max="180" value="${s.tickerSpeedSec || 72}" /></div>
+        <div class="form-group"><label>${escapeHtml(SL.hijriOff)}</label><select id="set-hijri-offset" class="form-control">${[-2,-1,0,1,2].map(d => `<option value="${d}" ${Number(s.hijriOffsetDays || 0) === d ? "selected" : ""}>${d > 0 ? "+" + d : d}</option>`).join("")}</select></div>
+        <div class="form-group"><label>${escapeHtml(tAdm("lblTawkitImport"))}</label><input type="file" id="set-tawkit-file" accept=".csv,.json" class="form-control" /></div>
+        <div class="form-group"><label>${escapeHtml(SL.bidMode)}</label>
+          <select id="set-bankid-mode" class="form-control">
+            <option value="demo" ${s.bankIdLiveMode !== "live" ? "selected" : ""}>${escapeHtml(SL.bidDemo)}</option>
+            <option value="live" ${s.bankIdLiveMode === "live" ? "selected" : ""}>${escapeHtml(SL.bidLive)}</option>
+          </select>
+        </div>
+        <div class="form-group"><label>${escapeHtml(tAdm("lblBankIdIssuer"))}</label><input type="text" id="set-bankid-issuer" class="form-control" value="${escapeHtml(s.bankIdIssuerUrl || "")}" placeholder="https://id.signicat.com/auth/open" /></div>
+        <div class="form-group"><label>${escapeHtml(tAdm("lblBankIdClient"))}</label><input type="text" id="set-bankid-client" class="form-control" value="${escapeHtml(s.bankIdClientId || "")}" /></div>
+        <div class="form-group"><label>${escapeHtml(SL.bidRedir)}</label><input type="url" id="set-bankid-redirect" class="form-control" value="${escapeHtml(s.bankIdRedirectUri || "")}" placeholder="https://norkultursenter.no/api/bankid-callback" /></div>
+        <div class="form-group"><label>${escapeHtml(tAdm("lblSmsApi"))}</label><input type="url" id="set-sms-api" class="form-control" value="${escapeHtml(s.smsGatewayUrl || "")}" /></div>
+      </div>
+      <button type="button" class="btn btn-primary" id="set-save-all">${escapeHtml(tAdm("btnSaveSettings"))}</button>
+
+      <hr style="margin:22px 0;border:none;border-top:1px solid var(--border);" />
+      </div>
+
+      <!-- 2B. Donation Campaigns with Progress Bars -->
+      <details id="adm-sec-campaigns" data-set-grp="finance" ${editC ? "open" : ""} style="border:1.5px solid #e3cf9d;border-radius:12px;padding:12px;margin-bottom:14px;background:#fdfaf3;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.campHead)} (${campaigns.length})</summary>
+        <div style="margin-top:12px;">
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(CTA.campTitle)} (${lang.toUpperCase()})</label><input type="text" id="dc-title" class="form-control" value="${editC ? escapeHtml(pickLang(editC.title, lang)) : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.campVipps)}</label><input type="text" id="dc-vipps" class="form-control" dir="ltr" value="${editC ? escapeHtml(editC.vippsCode || "") : ""}" placeholder="123456 / https://qr.vipps.no/..." /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.campTarget)}</label><input type="number" id="dc-target" class="form-control" min="100" step="100" value="${editC ? Number(editC.targetNok || 50000) : 50000}" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.campRaised)}</label><input type="number" id="dc-raised" class="form-control" min="0" step="100" value="${editC ? Number(editC.raisedNok || 0) : 0}" /></div>
+          </div>
+          <div class="form-group"><label>${escapeHtml(CTA.campDesc)} (${lang.toUpperCase()})</label><textarea id="dc-desc" rows="2" class="form-control">${editC ? escapeHtml(pickLang(editC.desc, lang)) : ""}</textarea></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="btn btn-gold btn-sm" id="dc-save">${escapeHtml(CTA.campSave)}</button>
+            ${editC ? `<button type="button" class="btn btn-outline btn-sm" id="dc-cancel">${escapeHtml(CTA.campNew)}</button>` : ""}
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>${escapeHtml(CTA.campTitle)}</th><th>NOK</th><th>${escapeHtml(tAdm("lblActive"))}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+              <tbody>${campRows}</tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- 2C. Zakat & Zakat al-Fitr Calculator Rates -->
+      <details id="adm-sec-zakat" data-set-grp="finance" style="border:1.5px solid #cbd7e6;border-radius:12px;padding:12px;margin-bottom:14px;background:#f8fbff;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.zakatHead)}</summary>
+        <div class="form-grid-2" style="margin-top:12px;">
+          <div class="form-group"><label>${escapeHtml(CTA.zGold)}</label><input type="number" id="set-zakat-gold" class="form-control" min="1" step="1" value="${Number(s.zakatGoldNok || 950)}" /></div>
+          <div class="form-group"><label>${escapeHtml(CTA.zSilver)}</label><input type="number" id="set-zakat-silver" class="form-control" min="1" step="0.5" value="${Number(s.zakatSilverNok || 12)}" /></div>
+          <div class="form-group"><label>${escapeHtml(CTA.zFitr)}</label><input type="number" id="set-zakat-fitr" class="form-control" min="10" step="5" value="${Number(s.zakatFitrNok || 120)}" /></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="set-save-zakat">${escapeHtml(CTA.zSave)}</button>
+      </details>
+
+      <!-- 2D. Harstad Halal Directory Manager -->
+      <details id="adm-sec-halal" data-set-grp="services" ${editH ? "open" : ""} style="border:1.5px solid #a7f3d0;border-radius:12px;padding:12px;margin-bottom:14px;background:#f0fdf4;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.halalHead)} (${halalList.length})</summary>
+        <div style="margin-top:12px;">
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(CTA.hName)}</label><input type="text" id="hl-name" class="form-control" value="${editH ? escapeHtml(editH.name || "") : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.hType)}</label>
+              <select id="hl-type" class="form-control">
+                <option value="grocery" ${!editH || editH.type === "grocery" ? "selected" : ""}>${escapeHtml(CTA.hTypeGro)}</option>
+                <option value="restaurant" ${editH && editH.type === "restaurant" ? "selected" : ""}>${escapeHtml(CTA.hTypeRes)}</option>
+                <option value="other" ${editH && editH.type === "other" ? "selected" : ""}>${escapeHtml(CTA.hTypeOth)}</option>
+              </select>
+            </div>
+            <div class="form-group"><label>${escapeHtml(CTA.hAddr)}</label><input type="text" id="hl-addr" class="form-control" value="${editH ? escapeHtml(editH.address || "") : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.hMap)}</label><input type="url" id="hl-map" class="form-control" dir="ltr" value="${editH ? escapeHtml(editH.mapsUrl || "") : ""}" placeholder="https://maps.google.com/..." /></div>
+          </div>
+          <div class="form-group"><label>${escapeHtml(CTA.hNote)} (${lang.toUpperCase()})</label><textarea id="hl-note" rows="2" class="form-control">${editH ? escapeHtml(pickLang(editH.note, lang)) : ""}</textarea></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="btn btn-primary btn-sm" id="hl-save">${escapeHtml(CTA.hSave)}</button>
+            ${editH ? `<button type="button" class="btn btn-outline btn-sm" id="hl-cancel">${escapeHtml(CTA.hNew)}</button>` : ""}
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>${escapeHtml(CTA.hName)}</th><th>${escapeHtml(CTA.hType)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+              <tbody>${halalRows}</tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- 2D-2. Harstad Store Deals & Discounts Manager (7-Lang Auto-Translate + Super-Admin Visibility) -->
+      <details id="adm-sec-deals" data-set-grp="services" ${editD ? "open" : ""} style="border:1.5px solid #f59e0b;border-radius:12px;padding:12px;margin-bottom:14px;background:#fffbeb;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.dlHead)} (${dealsList.length})</summary>
+        <div style="margin-top:12px;">
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(CTA.dlStore)}</label><input type="text" id="dl-store" class="form-control" value="${editD ? escapeHtml(editD.storeName || "") : ""}" placeholder="Kamils AS / REMA 1000..." /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.dlBadge)}</label><input type="text" id="dl-badge" class="form-control" value="${editD ? escapeHtml(editD.badge || "") : ""}" placeholder="-20%" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.dlAddr)}</label><input type="text" id="dl-addr" class="form-control" value="${editD ? escapeHtml(editD.address || "") : ""}" placeholder="Rikard Kaarbøs gate 14-16, Harstad" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.dlMap)}</label><input type="url" id="dl-map" class="form-control" dir="ltr" value="${editD ? escapeHtml(editD.mapsUrl || "") : ""}" placeholder="https://maps.google.com/..." /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.dlStart)}</label><input type="date" id="dl-start" class="form-control" value="${editD ? escapeHtml(editD.startDate || getHarstadTodayISO()) : getHarstadTodayISO()}" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.dlEnd)}</label><input type="date" id="dl-end" class="form-control" value="${editD ? escapeHtml(editD.endDate || "") : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.dlTitle)} (${lang.toUpperCase()})</label><input type="text" id="dl-title" class="form-control" value="${editD ? escapeHtml(pickLang(editD.title, lang)) : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.dlUrl)}</label><input type="url" id="dl-url" class="form-control" dir="ltr" value="${editD ? escapeHtml(editD.url || "") : ""}" placeholder="https://..." /></div>
+            <div class="form-group">
+              <label>${escapeHtml(({nb:"🖼️ Annonsebilde (last opp fra mobil eller lim inn URL)",en:"🖼️ Ad Banner Image (upload from phone or paste URL)",ar:"🖼️ صورة الإعلان (ارفع من الجوّال أو الصق رابطاً)",so:"🖼️ Sawirka Xayeysiiska (ka soo geli mobilka ama URL)",tr:"🖼️ İlan Görseli (telefondan yükle veya URL yapıştır)",ku:"🖼️ Wêneyê Reklamê (ji mobîlê bar bike an URL)",ur:"🖼️ اشتہار کی تصویر (موبائل سے اپ لوڈ یا لنک)",fa:"🖼️ تصویر آگهی (آپلود از موبایل یا لینک)",ps:"🖼️ د اعلان انځور (له موبایله پورته کړئ یا لینک)"})[lang] || "🖼️ Ad Banner Image")}</label>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                <input type="text" id="dl-img" class="form-control" dir="ltr" style="flex:1;min-width:160px;" value="${editD ? escapeHtml(editD.image || "") : ""}" placeholder="https://... / data:image/webp..." />
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0;white-space:nowrap;">📷 ${escapeHtml(({nb:"Velg bilde",en:"Upload photo",ar:"اختر صورة",so:"Dooro sawir",tr:"Fotoğraf seç",ku:"Wêne hilbijêre",ur:"تصویر منتخب کریں",fa:"انتخاب عکس",ps:"انځور وټاکئ"})[lang] || "Upload")}<input type="file" id="dl-img-file" accept="image/*" style="display:none;" /></label>
+                <button type="button" class="btn btn-outline btn-sm" id="dl-img-clear" title="Clear">✕</button>
+              </div>
+              <div id="dl-img-preview" style="margin-top:6px;">${editD && editD.image ? `<img src="${escapeHtml(editD.image)}" alt="" style="max-height:76px;border-radius:8px;border:1px solid #cbd5e1;" />` : ""}</div>
+            </div>
+          </div>
+          <div class="form-group"><label>${escapeHtml(CTA.dlDesc)} (${lang.toUpperCase()})</label><textarea id="dl-desc" rows="2" class="form-control">${editD ? escapeHtml(pickLang(editD.desc, lang)) : ""}</textarea></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="btn btn-gold btn-sm" id="dl-save">${escapeHtml(CTA.dlSave)}</button>
+            ${editD ? `<button type="button" class="btn btn-outline btn-sm" id="dl-cancel">${escapeHtml(CTA.dlNew)}</button>` : ""}
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>${escapeHtml(CTA.dlStore)} / ${escapeHtml(CTA.dlTitle)}</th><th>${escapeHtml(CTA.dlStart)} / ${escapeHtml(CTA.dlEnd)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+              <tbody>${dealRows}</tbody>
+            </table>
+          </div>
+          <hr style="margin:18px 0;border:none;border-top:1px dashed #d4be8a;" />
+          <div id="adm-weekly-stores-mgr-box"></div>
+        </div>
+      </details>
+
+      <!-- 2B-2. Recurring Monthly Donations (Faste gaver / Vipps Recurring & AvtaleGiro) -->
+      <details id="adm-sec-recurring" data-set-grp="finance" style="border:1.5px solid #c99738;border-radius:12px;padding:12px;margin-bottom:14px;background:#fffdf5;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(RE.recHead)} (${pledgesList.length})</summary>
+        <div style="margin-top:12px;">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:0.86rem;margin-bottom:10px;cursor:pointer;">
+            <input type="checkbox" id="rec-enabled" ${recCfg.enabled !== false ? "checked" : ""} />
+            <span>${escapeHtml(RE.recEnable)}</span>
+          </label>
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(RE.recAmounts)}</label><input type="text" id="rec-amounts" class="form-control" dir="ltr" value="${escapeHtml((Array.isArray(recCfg.amounts) ? recCfg.amounts : [100, 200, 300, 500]).join(", "))}" /></div>
+            <div class="form-group"><label>${escapeHtml(RE.recKid)}</label><input type="text" id="rec-kid" class="form-control" dir="ltr" value="${escapeHtml(recCfg.avtaleGiroKid || "")}" placeholder="Optional KID" /></div>
+            <div class="form-group"><label>${escapeHtml(RE.recVippsUrl)}</label><input type="url" id="rec-vipps-url" class="form-control" dir="ltr" value="${escapeHtml(recCfg.vippsRecurringUrl || "")}" placeholder="https://..." /></div>
+            <div class="form-group"><label>${escapeHtml(RE.recVippsApi)}</label><input type="url" id="rec-vipps-api" class="form-control" dir="ltr" value="${escapeHtml(recCfg.vippsRecurringApiUrl || "")}" placeholder="https://nks-vipps.workers.dev" /></div>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.84rem;margin-bottom:12px;cursor:pointer;">
+            <input type="checkbox" id="rec-tax" ${recCfg.taxDeductibleEnabled ? "checked" : ""} />
+            <span>${escapeHtml(RE.recTax)}</span>
+          </label>
+          <button type="button" class="btn btn-gold btn-sm" id="rec-save-cfg">${escapeHtml(RE.recSave)}</button>
+
+          ${pledgesList.length ? `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;flex-wrap:wrap;gap:6px;">
+              <strong style="font-size:0.86rem;color:var(--andalus-deep);">${escapeHtml(RE.pledgeHead)} (${pledgesList.length})</strong>
+              <button type="button" class="btn btn-outline btn-sm" id="rec-export-pledges">${escapeHtml(RE.pledgeExport)}</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>${escapeHtml(tAdm("colName"))}</th><th>NOK/mnd</th><th>#</th><th>${escapeHtml(tAdm("colPhone"))}</th><th>${escapeHtml(tAdm("lblDate"))}</th><th></th></tr></thead>
+                <tbody>${pledgeRows}</tbody>
+              </table>
+            </div>` : ""}
+        </div>
+      </details>
+
+      <!-- 2D-3. Islamic Encyclopedia & Qaf AI Manager -->
+      <details id="adm-sec-encyclopedia" data-set-grp="services" ${editEnc ? "open" : ""} style="border:1.5px solid #1d4e89;border-radius:12px;padding:12px;margin-bottom:14px;background:#f5f9ff;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(RE.encHead)} (${customEncList.length})</summary>
+        <div style="margin-top:12px;">
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(RE.qafUrl)}</label><input type="url" id="enc-qaf-url" class="form-control" dir="ltr" value="${escapeHtml(s.qafUrl || "https://qaf.ai/")}" /></div>
+            <div class="form-group"><label>${escapeHtml(RE.qafApi)}</label><input type="url" id="enc-qaf-api" class="form-control" dir="ltr" value="${escapeHtml(s.qafApiEndpoint || "")}" placeholder="https://..." /></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="enc-save-qaf" style="margin-bottom:14px;">${escapeHtml(RE.qafSave)}</button>
+
+          <hr style="margin:10px 0 12px;border:none;border-top:1px dashed #cbd7e6;" />
+          <strong style="display:block;margin-bottom:8px;color:var(--andalus-deep);font-size:0.88rem;">${escapeHtml(RE.encAddHead)}</strong>
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(RE.encCat)}</label>
+              <select id="enc-cat" class="form-control">
+                <option value="dialogue_apologetics" ${editEnc && editEnc.cat === "dialogue_apologetics" ? "selected" : ""}>${escapeHtml(({nb:"✨ Visshetens horisonter & kunnskapsdialog",en:"✨ Horizons of Certainty & Dialogue",ar:"✨ آفاق اليقين والحوار المعرفي",so:"✨ Aragtida Yaqiinta & Wada-hadalka",tr:"✨ Yakin Ufukları ve Bilgi Diyaloğu",ku:"✨ Asoyên Yaqînê & Diyaloga Zanistî",ur:"✨ آفاقِ یقین اور علمی مکالمہ",fa:"✨ افق‌های یقین و گفتگوی معرفتی",ps:"✨ د یقین افقونه او علمي مکالمه"})[lang] || "💬 Interfaith Dialogue & Answers")}</option>
+                <option value="scientific_miracles" ${editEnc && editEnc.cat === "scientific_miracles" ? "selected" : ""}>${escapeHtml(({nb:"🔭 Koranen & vitenskapelige tegn",en:"🔭 Scientific Signs & Cosmic Verses",ar:"🔭 الإعجاز العلمي والآيات الكونية",so:"🔭 Mucjisooyinka Cilmiga",tr:"🔭 Kur'an'da Bilimsel İşaretler",ku:"🔭 Nîşanên Zanistî",ur:"🔭 قرآن کے سائنسی اعجاز",fa:"🔭 اعجاز علمی و کیهانی قرآن",ps:"🔭 د قرآن علمي اعجاز"})[lang] || "Scientific Signs")}</option>
+                <option value="linguistic_miracles" ${editEnc && editEnc.cat === "linguistic_miracles" ? "selected" : ""}>${escapeHtml(({nb:"✒️ Språklig mirakel & retorikk",en:"✒️ Linguistic & Rhetorical Miracles",ar:"✒️ الإعجاز اللغوي والبياني وأسباب النزول",so:"✒️ Mucjisada Luqadda",tr:"✒️ Dil Mucizesi & Belâgat",ku:"✒️ Mucîzeya Zimanî",ur:"✒️ لسانی و بیانی اعجاز",fa:"✒️ اعجاز زبانی و بیانی",ps:"✒️ ژبنی او بیاني اعجاز"})[lang] || "Linguistic Miracles")}</option>
+                <option value="foundations" ${editEnc && editEnc.cat === "foundations" ? "selected" : ""}>${escapeHtml(encUiCats.foundations || "About Islam & Tawhid")}</option>
+                <option value="north_norway" ${!editEnc || editEnc.cat === "north_norway" ? "selected" : ""}>${escapeHtml(encUiCats.north_norway || "Northern Norway")}</option>
+                <option value="islam_pillars" ${editEnc && editEnc.cat === "islam_pillars" ? "selected" : ""}>${escapeHtml(encUiCats.islam_pillars || "5 Pillars of Islam")}</option>
+                <option value="iman_pillars" ${editEnc && editEnc.cat === "iman_pillars" ? "selected" : ""}>${escapeHtml(encUiCats.iman_pillars || "6 Articles of Faith")}</option>
+                <option value="worship" ${editEnc && editEnc.cat === "worship" ? "selected" : ""}>${escapeHtml(encUiCats.worship || "Purity & Worship")}</option>
+                <option value="family_ethics" ${editEnc && editEnc.cat === "family_ethics" ? "selected" : ""}>${escapeHtml(encUiCats.family_ethics || "Family & Ethics")}</option>
+              </select>
+            </div>
+            <div class="form-group"><label>${escapeHtml(RE.encTitle)} (${lang.toUpperCase()})</label><input type="text" id="enc-title" class="form-control" value="${editEnc ? escapeHtml(pickLang(editEnc.title, lang)) : ""}" /></div>
+          </div>
+          <div class="form-group"><label>${escapeHtml(RE.encBody)} (${lang.toUpperCase()})</label><textarea id="enc-body" rows="3" class="form-control">${editEnc ? escapeHtml(pickLang(editEnc.body, lang)) : ""}</textarea></div>
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(ext9("encQRef", lang))}</label><input type="text" id="enc-quran" class="form-control" dir="rtl" value="${editEnc ? escapeHtml(editEnc.quranRefs || "") : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(ext9("encHRef", lang))}</label><input type="text" id="enc-hadith" class="form-control" dir="rtl" value="${editEnc ? escapeHtml(editEnc.hadithRefs || "") : ""}" /></div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(ext9("encSRef", lang))}</label><input type="text" id="enc-sources" class="form-control" value="${editEnc ? escapeHtml(editEnc.sources || "") : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(({nb:"🎓 Lærd / Metode (valgfritt for dialog)",en:"🎓 Referenced Scholar (optional for dialogue)",ar:"🎓 العالِم المرجعي (اختياري لقسم الحوار)",so:"🎓 Caalimka (ikhtiyaari)",tr:"🎓 İlgili Âlim (diyalog için isteğe bağlı)",ku:"🎓 Zana (bijarte)",ur:"🎓 متعلقہ عالم (اختیاری)",fa:"🎓 عالم مرجع (اختیاری)",ps:"🎓 اړوند عالم (اختیاری)"})[lang] || "Scholar (optional)")}</label>
+              <select id="enc-scholar" class="form-control">
+                <option value="">—</option>
+                <option value="deedat" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("deedat") ? "selected" : ""}>Ahmed Deedat / أحمد ديدات</option>
+                <option value="estes" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("estes") ? "selected" : ""}>Yusuf Estes / يوسف إستس</option>
+                <option value="naik" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("naik") ? "selected" : ""}>Dr. Zakir Naik / د. ذاكر نايك</option>
+                <option value="idris" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("idris") ? "selected" : ""}>Prof. Jaafar Sheikh Idris / أ.د. جعفر شيخ إدريس</option>
+                <option value="ameri" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("ameri") ? "selected" : ""}>Dr. Sami Ameri / د. سامي عامري</option>
+                <option value="qunaibi" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("qunaibi") ? "selected" : ""}>Dr. Iyad Qunaibi / د. إياد قنيبي</option>
+                <option value="mahmoud" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("mahmoud") ? "selected" : ""}>Dr. Mustafa Mahmoud / د. مصطفى محمود</option>
+              </select>
+            </div>
+            <div class="form-group"><label>${escapeHtml(({nb:"🏷️ Undertema (valgfritt)",en:"🏷️ Sub-Topic (optional)",ar:"🏷️ الوسم الموضوعي (اختياري)",so:"🏷️ Mawduuca Hoose (ikhtiyaari)",tr:"🏷️ Alt Konu (isteğe bağlı)",ku:"🏷️ Mijara Binî (bijarte)",ur:"🏷️ ذیلی موضوع (اختیاری)",fa:"🏷️ زیرموضوع (اختیاری)",ps:"🏷️ فرعي موضوع (اختیاري)"})[lang] || "Sub-Topic")}</label>
+              <select id="enc-topic" class="form-control">
+                <option value="tawhid" ${editEnc && editEnc.topicTag === "tawhid" ? "selected" : ""}>Tawhid &amp; Trinity / التوحيد والتثليث</option>
+                <option value="jesus_bible" ${editEnc && editEnc.topicTag === "jesus_bible" ? "selected" : ""}>Jesus &amp; Bible / عيسى والإنجيل</option>
+                <option value="crucifixion" ${editEnc && editEnc.topicTag === "crucifixion" ? "selected" : ""}>Crucifixion &amp; Forgiveness / الصلب والتوبة</option>
+                <option value="quran_prophecies" ${editEnc && editEnc.topicTag === "quran_prophecies" ? "selected" : ""}>Quran &amp; Prophecies / حفظ القرآن والبشارات</option>
+                <option value="women_family" ${editEnc && editEnc.topicTag === "women_family" ? "selected" : ""}>Women &amp; Family / المرأة والأسرة</option>
+                <option value="jihad_peace" ${editEnc && editEnc.topicTag === "jihad_peace" ? "selected" : ""}>Jihad &amp; Coexistence / الجهاد والتعايش</option>
+                <option value="shariah_freedom" ${editEnc && editEnc.topicTag === "shariah_freedom" ? "selected" : ""}>Shariah &amp; Freedom / الشريعة والحرية</option>
+                <option value="god_prophethood" ${editEnc && editEnc.topicTag === "god_prophethood" ? "selected" : ""}>God &amp; Prophethood / وجود الله والنبوة</option>
+                <option value="science_evil" ${editEnc && editEnc.topicTag === "science_evil" ? "selected" : ""}>Science &amp; Suffering / العلم والابتلاء</option>
+                <option value="destiny_freewill" ${editEnc && editEnc.topicTag === "destiny_freewill" ? "selected" : ""}>Destiny &amp; Free Will / القدر وحرية الإرادة</option>
+                <option value="worship_wisdom" ${editEnc && editEnc.topicTag === "worship_wisdom" ? "selected" : ""}>Worship &amp; Hajj / حكمة العبادة والحج</option>
+                <option value="afterlife_soul" ${editEnc && editEnc.topicTag === "afterlife_soul" ? "selected" : ""}>Soul &amp; Hereafter / الروح والآخرة</option>
+                <option value="quran_society" ${editEnc && editEnc.topicTag === "quran_society" ? "selected" : ""}>Quran, Art &amp; Society / القرآن والفن والمجتمع</option>
+              </select>
+            </div>
+            <div class="form-group"><label>${escapeHtml(({nb:"▶️ Video-foredrag URL (YouTube – valgfritt)",en:"▶️ Video Lecture URL (YouTube – optional)",ar:"▶️ رابط محاضرة مرئية موثّقة (YouTube – اختياري)",so:"▶️ Linkiga Fiidiyowga (YouTube – ikhtiyaari)",tr:"▶️ Video Ders URL (YouTube – isteğe bağlı)",ku:"▶️ Girêdana Vîdyoyê (YouTube – bijarte)",ur:"▶️ ویڈیو لیکچر لنک (YouTube – اختیاری)",fa:"▶️ لینک ویدیوی سخنرانی (YouTube – اختیاری)",ps:"▶️ د ویډیو لکچر لینک (YouTube – اختیاري)"})[lang] || "Video URL (optional)")}</label>
+              <input type="url" id="enc-video" class="form-control" dir="ltr" value="${editEnc ? escapeHtml(editEnc.videoUrl || "") : ""}" placeholder="https://www.youtube.com/watch?v=..." />
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="btn btn-gold btn-sm" id="enc-save-item">${escapeHtml(RE.encSave)}</button>
+            ${editEnc ? `<button type="button" class="btn btn-outline btn-sm" id="enc-cancel-item">${escapeHtml(RE.encNew)}</button>` : ""}
+          </div>
+          ${customEncList.length ? `
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>${escapeHtml(RE.encTitle)}</th><th>${escapeHtml(RE.encCat)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+                <tbody>${encRows}</tbody>
+              </table>
+            </div>` : ""}
+        </div>
+      </details>
+
+      <!-- 2D-4. Department Contact Emails (General, Help, Suggestions + Bilingual Auto-Translation) -->
+      <details id="adm-sec-emails" data-set-grp="core" style="border:1.5px solid #0284c7;border-radius:12px;padding:12px;margin-bottom:14px;background:#f0f9ff;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CML.emHead)}</summary>
+        <div style="margin-top:12px;">
+          <p class="alert-box alert-info" style="font-size:0.82rem;margin-bottom:10px;">${escapeHtml(CML.emNote)}</p>
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(CML.emGen)}</label><input type="email" id="ctm-general" class="form-control" dir="ltr" value="${escapeHtml(ctEmails.general || "post@norkultursenter.no")}" /></div>
+            <div class="form-group"><label>${escapeHtml(({nb:"E-post for medlemskap (medlem@)",en:"Membership Inquiries Email (medlem@)",ar:"بريد قسم العضوية (medlem@)",so:"Iimaylka Xubinnimada (medlem@)",tr:"Üyelik Birimi E-postası (medlem@)",ku:"E-nameya Endamtiyê (medlem@)",ur:"رکنیت ڈیسک ای میل (medlem@)",fa:"ایمیل بخش عضویت (medlem@)",ps:"د غړیتوب برخې برېښنالیک (medlem@)"})[lang] || "Membership Email (medlem@)")}</label><input type="email" id="ctm-membership" class="form-control" dir="ltr" value="${escapeHtml(ctEmails.membership || "medlem@norkultursenter.no")}" /></div>
+            <div class="form-group"><label>${escapeHtml(CML.emSug)}</label><input type="email" id="ctm-suggestions" class="form-control" dir="ltr" value="${escapeHtml(ctEmails.suggestions || "styre@norkultursenter.no")}" /></div>
+            <div class="form-group"><label>${escapeHtml(CML.emHelp)}</label><input type="email" id="ctm-help" class="form-control" dir="ltr" value="${escapeHtml(ctEmails.help || "sosialt@norkultursenter.no")}" /></div>
+            <div class="form-group" style="grid-column:1/-1;"><label>${escapeHtml(CML.emHook)}</label><input type="url" id="ctm-webhook" class="form-control" dir="ltr" value="${escapeHtml(ctEmails.webhookUrl || "")}" placeholder="https://..." /></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="ctm-save">${escapeHtml(CML.emSave)}</button>
+        </div>
+      </details>
+
+      <!-- 2D-5. Custom Family Leisure Places in Harstad -->
+      <details id="adm-sec-leisure" data-set-grp="services" ${editLs ? "open" : ""} style="border:1.5px solid #10b981;border-radius:12px;padding:12px;margin-bottom:14px;background:#ecfdf5;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CML.lsHead)} (${customLeisure.length})</summary>
+        <div style="margin-top:12px;">
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(CML.lsName)}</label><input type="text" id="ls-name" class="form-control" value="${editLs ? escapeHtml(editLs.name || "") : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(CML.lsCat)}</label>
+              <select id="ls-cat" class="form-control">
+                <option value="park" ${!editLs || editLs.cat === "park" ? "selected" : ""}>${escapeHtml(CML.lsCatPark)}</option>
+                <option value="beach" ${editLs && editLs.cat === "beach" ? "selected" : ""}>${escapeHtml(CML.lsCatBeach)}</option>
+                <option value="kids" ${editLs && editLs.cat === "kids" ? "selected" : ""}>${escapeHtml(CML.lsCatKids)}</option>
+              </select>
+            </div>
+            <div class="form-group"><label>${escapeHtml(CML.lsAddr)}</label><input type="text" id="ls-addr" class="form-control" value="${editLs ? escapeHtml(editLs.address || "") : ""}" /></div>
+            <div class="form-group"><label>${escapeHtml(CML.lsMap)}</label><input type="url" id="ls-map" class="form-control" dir="ltr" value="${editLs ? escapeHtml(editLs.mapsUrl || "") : ""}" placeholder="https://maps.google.com/..." /></div>
+          </div>
+          <div class="form-group"><label>${escapeHtml(CML.lsNote)} (${lang.toUpperCase()})</label><textarea id="ls-note" rows="2" class="form-control">${editLs ? escapeHtml(pickLang(editLs.note, lang)) : ""}</textarea></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="btn btn-gold btn-sm" id="ls-save">${escapeHtml(CML.lsSave)}</button>
+            ${editLs ? `<button type="button" class="btn btn-outline btn-sm" id="ls-cancel">${escapeHtml(CML.lsNew)}</button>` : ""}
+          </div>
+          ${customLeisure.length ? `
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead><tr><th>${escapeHtml(CML.lsName)}</th><th>${escapeHtml(CML.lsCat)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+                <tbody>${lsRows}</tbody>
+              </table>
+            </div>` : ""}
+        </div>
+      </details>
+
+      <!-- 2E. Janazah Committee Contacts -->
+      <details id="adm-sec-janazah" data-set-grp="services" style="border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;margin-bottom:16px;background:#f8fafc;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.janHead)}</summary>
+        <div style="margin-top:12px;">
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(CTA.jCoord)}</label><input type="text" id="jz-coord" class="form-control" value="${escapeHtml(jz.coordinator || "")}" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.jPhone)}</label><input type="tel" id="jz-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" value="${escapeHtml(jz.phone || "")}" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.jEmail)}</label><input type="email" id="jz-email" class="form-control" dir="ltr" value="${escapeHtml(jz.email || "")}" /></div>
+          </div>
+          <div class="form-group"><label>${escapeHtml(CTA.jCem)} (${lang.toUpperCase()})</label><textarea id="jz-cem" rows="2" class="form-control">${escapeHtml(pickLang(jz.cemeteryNote, lang))}</textarea></div>
+          <button type="button" class="btn btn-primary btn-sm" id="jz-save">${escapeHtml(CTA.jSave)}</button>
+        </div>
+      </details>
+
+      <!-- 2F. Harstad Fuel Prices Stations Manager (Free Community/Admin Sync via Firebase) -->
+      ${(() => {
+        const FUEL_ADM_I18N = {
+          nb: { head: "Drivstoffpriser & stasjoner i Harstad (Gratis Firebase-synk)", note: "Oppdater diesel- og bensinpriser her eller direkte fra drivstoffvinduet på forsiden (gratis synk via Firebase).", st: "Stasjon" },
+          en: { head: "Harstad Fuel Prices & Stations (Free Firebase Sync)", note: "Update Harstad Diesel & Petrol 95 prices here or directly from the Fuel modal (free live sync via Firebase).", st: "Station" },
+          ar: { head: "إدارة محطات وأسعار الوقود في هارستاد (مجاني عبر Firebase)", note: "يمكن تحديث أسعار الديزل والبنزين 95 من هنا أو مباشرة من نافذة الوقود في الموقع (مزامنة مجانية فورية عبر Firebase).", st: "المحطة" },
+          so: { head: "Qiimaha Shidaalka & Kaalimaha Harstad (Firebase bilaash)", note: "Halkan ka cusboonaysii qiimaha Diesel & Bensin 95 ama toos uga beddel bogga hore.", st: "Kaalinta" },
+          tr: { head: "Harstad Akaryakıt İstasyonları & Fiyatları (Ücretsiz Firebase)", note: "Dizel ve Benzin 95 fiyatlarını buradan veya ana sayfadaki yakıt penceresinden güncelleyin.", st: "İstasyon" },
+          ku: { head: "Îstasyon û Bihayên Şewatê li Harstad (Firebase belaş)", note: "Bihayên Dîzel û Benzîn 95 li vir an rasterast ji pencereya şewatê nû bike.", st: "Îstasyon" },
+          ur: { head: "ہارسٹاڈ ایندھن اسٹیشنز اور قیمتیں (مفت Firebase ہم آہنگی)", note: "ڈیزل اور پیٹرول 95 کی قیمتیں یہاں سے یا ہوم پیج کی ایندھن ونڈو سے اپ ڈیٹ کریں۔", st: "اسٹیشن" },
+          fa: { head: "مدیریت ایستگاه‌ها و قیمت تیل در هارستاد (همگام‌سازی رایگان Firebase)", note: "قیمت‌های دیزل و پطرول 95 را اینجا یا مستقیماً از پنجره تیل صفحه اصلی به‌روزرسانی کنید.", st: "ایستگاه" },
+          ps: { head: "د هارسټاد د تیلو پمپونه او بیې (وړیا Firebase همغږي)", note: "د ډیزل او پټرول 95 بیې دلته یا مستقیم د اصلي پاڼې له کړکۍ تازه کړئ.", st: "پمپ / سټیشن" }
+        };
+        const FA = FUEL_ADM_I18N[lang] || FUEL_ADM_I18N.nb;
+        return `<details id="adm-sec-fuel" data-set-grp="services" style="border:1.5px solid #c99738;border-radius:12px;padding:12px;margin-bottom:16px;background:#fffdf6;">
+        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">⛽ ${escapeHtml(FA.head)} (${(s.fuelStations || []).length})</summary>
+        <div style="margin-top:10px;">
+          <p class="alert-box alert-info" style="font-size:0.82rem;margin-bottom:10px;">${escapeHtml(FA.note)}</p>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>${escapeHtml(FA.st)}</th><th>Diesel (NOK)</th><th>Bensin 95 (NOK)</th></tr></thead>`;
+      })()}
+              <tbody>
+                ${(s.fuelStations || []).map(fs => `
+                  <tr>
+                    <td><strong>${escapeHtml(fs.name)}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(fs.address || "")}</small></td>
+                    <td><input type="number" step="0.01" min="12" max="45" class="form-control adm-fs-diesel" data-id="${escapeHtml(fs.id)}" value="${Number(fs.diesel || 0).toFixed(2)}" style="min-width:92px;" dir="ltr" /></td>
+                    <td><input type="number" step="0.01" min="12" max="45" class="form-control adm-fs-petrol" data-id="${escapeHtml(fs.id)}" value="${Number(fs.petrol95 || 0).toFixed(2)}" style="min-width:92px;" dir="ltr" /></td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" id="adm-fuel-save" style="margin-top:10px;">💾 ${escapeHtml(({nb:"Lagre drivstoffpriser",en:"Save Fuel Prices",ar:"حفظ أسعار الوقود",so:"Kaydi qiimaha shidaalka",tr:"Yakıt Fiyatlarını Kaydet",ku:"Bihayên Şewatê Tomar bike",ur:"ایندھن کی قیمتیں محفوظ کریں",fa:"ذخیره قیمت‌های تیل",ps:"د تیلو بیې ثبت کړئ"})[lang] || "Lagre drivstoffpriser")}</button>
+        </div>
+      </details>
+
+      <!-- 2C. Interactive Islamic Guides YouTube Video Links Manager (9 Languages + CC Fallback) -->
+      <details class="vis-group-card" style="margin-bottom:18px;" id="adm-sec-guide-videos" data-set-grp="services"${_sgShow("services")}>
+        <summary><span>${escapeHtml(ext9("gvHead", lang))}</span></summary>
+        <div style="margin-top:10px;">
+          <p class="alert-box alert-info" style="font-size:0.82rem;margin-bottom:12px;">${escapeHtml(ext9("gvHint", lang))}</p>
+          ${["islam", "wudu", "prayer"].map(gk => {
+            const gvObj = (STORE.settings && STORE.settings.guideVideos && STORE.settings.guideVideos[gk]) || {};
+            const gTitle = gk === "islam" ? ext9("gvIslam", lang) : (gk === "wudu" ? ext9("gvWudu", lang) : ext9("gvPrayer", lang));
+            return `
+              <div style="border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#fafcff;">
+                <strong style="display:block;color:var(--andalus-deep);margin-bottom:8px;">${escapeHtml(gTitle)}</strong>
+                <div class="form-group" style="margin-bottom:8px;">
+                  <label style="font-size:0.8rem;">${escapeHtml(ext9("gvFallback", lang))}</label>
+                  <input type="text" class="form-control adm-gv-inp" data-gk="${gk}" data-gl="ccFallback" dir="ltr" placeholder="https://youtu.be/... or 11-char ID" value="${escapeHtml(gvObj.ccFallback || "")}" />
+                </div>
+                <div class="form-grid-2" style="gap:8px;">
+                  ${LANGS.map(lc => `
+                    <div class="form-group" style="margin-bottom:4px;">
+                      <label style="font-size:0.78rem;">${lc.toUpperCase()}</label>
+                      <input type="text" class="form-control adm-gv-inp" data-gk="${gk}" data-gl="${lc}" dir="ltr" placeholder="YouTube URL / ID (${lc})" value="${escapeHtml(gvObj[lc] || "")}" />
+                    </div>`).join("")}
+                </div>
+              </div>`;
+          }).join("")}
+          <button type="button" class="btn btn-gold btn-sm" id="adm-gv-save">${escapeHtml(ext9("gvSave", lang))}</button>
+        </div>
+      </details>
+
+      <!-- 3. Board of Directors Manager (Group: core) -->
+      <div class="adm-set-block" data-set-grp="core"${_sgShow("core")}>
+      <h4 id="adm-sec-board" style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("boardMgrHead"))}</h4>
+      <div class="form-grid-2">
+        <div class="form-group"><label>${escapeHtml(ext9("bmTypeLbl", lang))}</label>
+          <select id="bm-type" class="form-control">
+            <option value="regular" ${!editB || !isDeputyBoardMember(editB) ? "selected" : ""}>${escapeHtml(ext9("bmRegOpt", lang))}</option>
+            <option value="deputy" ${editB && isDeputyBoardMember(editB) ? "selected" : ""}>${escapeHtml(ext9("bmDepOpt", lang))}</option>
+          </select>
+        </div>
+        <div class="form-group"><label>${escapeHtml(ext9("bmOrderLbl", lang))}</label><input type="number" id="bm-order" class="form-control" min="1" max="30" value="${editB ? escapeHtml(String(editB.sortOrder || 1)) : escapeHtml(String(admRegBoard.length + 1))}" /></div>
+        <div class="form-group"><label>${escapeHtml(tAdm("colName"))} (${lang.toUpperCase()})</label><input type="text" id="bm-name" class="form-control" value="${editB ? escapeHtml(pickLang(editB.name, lang)) : ""}" /></div>
+        <div class="form-group"><label>${escapeHtml(tAdm("lblRole"))} (${lang.toUpperCase()})</label><input type="text" id="bm-role" class="form-control" value="${editB ? escapeHtml(pickLang(editB.roleBadge, lang)) : ""}" /></div>
+        <div class="form-group"><label>${escapeHtml(tMain("lblEmail"))}</label><input type="email" id="bm-email" class="form-control" dir="ltr" value="${editB ? escapeHtml(editB.email) : "styre@norkultursenter.no"}" /></div>
+        <div class="form-group"><label>${escapeHtml(tMain("lblPhone"))}</label><input type="text" id="bm-phone" class="form-control" dir="ltr" value="${editB ? escapeHtml(editB.phone || "") : ""}" /></div>
+      </div>
+      <div class="form-group">
+        <label>${escapeHtml(ext9("bmCommLbl", lang))}</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="bm-committee" class="form-control" style="flex:1 1 260px;">
+            <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
+            ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
+          </select>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.18" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>${escapeHtml(tAdm("lblBio"))} (${lang.toUpperCase()})</label>
+        <textarea id="bm-bio" rows="3" class="form-control">${editB ? escapeHtml(pickLang(editB.bio, lang)) : ""}</textarea>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn btn-gold btn-sm" id="bm-save">${editB ? escapeHtml(ext9("bmSaveEdit", lang)) : escapeHtml(tAdm("btnAddBoard"))}</button>
+        ${editB ? `<button type="button" class="btn btn-outline btn-sm" id="bm-cancel">${escapeHtml(ext9("bmCancel", lang))}</button>` : ""}
+      </div>
+
+      <div class="table-responsive" style="margin-top:12px;">
+        <table class="data-table">
+          <thead><tr><th>#</th><th>${escapeHtml(tAdm("colName"))}</th><th>${escapeHtml(tAdm("lblRole"))}</th><th>${escapeHtml(tMain("lblEmail"))}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+          <tbody>${boardRows}</tbody>
+        </table>
+      </div>
+      </div>
+    `;
+
+    const applySettingsGroupVisibility = () => {
+      box.querySelectorAll("[data-set-grp]").forEach(el => {
+        const g = el.dataset.setGrp;
+        el.style.display = (getAdmSettingsGroup() === "all" || getAdmSettingsGroup() === g) ? "" : "none";
+      });
+      box.querySelectorAll("[data-set-filter]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.setFilter === getAdmSettingsGroup());
+      });
+    };
+    applySettingsGroupVisibility();
+    box.querySelectorAll("[data-set-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setAdmSettingsGroup(btn.dataset.setFilter || "all");
+        applySettingsGroupVisibility();
+      });
+    });
+    const expAllBtn = document.getElementById("adm-set-expand-all");
+    if (expAllBtn) expAllBtn.addEventListener("click", () => {
+      box.querySelectorAll("details").forEach(d => { if (d.style.display !== "none") d.open = true; });
+    });
+    const colAllBtn = document.getElementById("adm-set-collapse-all");
+    if (colAllBtn) colAllBtn.addEventListener("click", () => {
+      box.querySelectorAll("details").forEach(d => { d.open = false; });
+    });
+
+    document.getElementById("set-vipps-qr").addEventListener("change", (e) => {
+      if (!e.target.files[0]) return;
+      const r = new FileReader();
+      r.onload = (ev) => { STORE.settings.vippsQrImage = ev.target.result; saveStore(false, ["settings"]); renderAdmSettings(); };
+      r.readAsDataURL(e.target.files[0]);
+    });
+
+    document.getElementById("set-tawkit-file").addEventListener("change", (e) => {
+      if (e.target.files[0] && window.TawkitEngine) {
+        window.TawkitEngine.importFile(e.target.files[0], (cnt) => {
+          const twOk = {
+          nb: `Tawkit oppdatert (${cnt} dager).`, en: `Tawkit updated (${cnt} days).`,
+          ar: `تم تحديث جدول مواقيت الصلاة (${cnt} يوماً).`, so: `Tawkit waa la cusboonaysiiyay (${cnt} maalmood).`,
+          tr: `Tawkit güncellendi (${cnt} gün).`, ku: `Tawkit hat nûkirin (${cnt} roj).`,
+          ur: `توقیت جدول اپ ڈیٹ ہو گیا (${cnt} دن)۔`, fa: `جدول اوقات نماز به‌روزرسانی شد (${cnt} روز).`,
+          ps: `د لمانځه مهالوېش تازه شو (${cnt} ورځې).`
+        };
+        alert(twOk[getLang()] || twOk.nb);
+          if (typeof window.NKS_REFRESH_UI === "function") window.NKS_REFRESH_UI();
+        });
+      }
+    });
+
+    document.getElementById("set-add-cat").addEventListener("click", async () => {
+      const name = document.getElementById("set-new-cat").value.trim();
+      if (!name) return;
+      const key = name.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || ("cat_" + Date.now());
+      resetTranslateReport();
+      const labels = await autoTranslateToAllLangs(name, lang);
+      const catWarn = formatTranslateWarning(lang);
+      STORE.settings.newsCategories.push({ key, labels });
+      saveStore(false, ["settings"]); renderAdmSettings();
+      if (catWarn) alert(catWarn);
+    });
+
+    box.querySelectorAll(".adm-del-cat").forEach(b => b.addEventListener("click", () => {
+      STORE.settings.newsCategories = STORE.settings.newsCategories.filter(c => c.key !== b.dataset.key);
+      saveStore(false, ["settings"]); renderAdmSettings();
+    }));
+
+    const clrQr = document.getElementById("set-clear-vipps-qr");
+    if (clrQr) clrQr.addEventListener("click", () => { STORE.settings.vippsQrImage = ""; saveStore(false, ["settings"]); renderAdmSettings(); });
+
+    document.getElementById("set-save-all").addEventListener("click", () => {
+      STORE.settings.vippsNumber = document.getElementById("set-vipps").value.trim();
+      STORE.settings.vippsCode = document.getElementById("set-vipps-code").value.trim();
+      STORE.settings.bankAccount = document.getElementById("set-bank").value.trim();
+      STORE.settings.carouselIntervalSec = Math.max(5, Number(document.getElementById("set-carousel-sec").value) || 40);
+      STORE.settings.tickerSpeedSec = Math.max(25, Number(document.getElementById("set-ticker-sec").value) || 72);
+      STORE.settings.hijriOffsetDays = Number(document.getElementById("set-hijri-offset").value) || 0;
+      STORE.settings.bankIdLiveMode = document.getElementById("set-bankid-mode").value;
+      STORE.settings.bankIdIssuerUrl = document.getElementById("set-bankid-issuer").value.trim();
+      STORE.settings.bankIdClientId = document.getElementById("set-bankid-client").value.trim();
+      STORE.settings.bankIdRedirectUri = document.getElementById("set-bankid-redirect").value.trim();
+      STORE.settings.smsGatewayUrl = document.getElementById("set-sms-api").value.trim();
+      saveStore(false, ["settings"]);
+      alert(tAdm("savedOk"));
+    });
+
+    document.getElementById("bm-save").addEventListener("click", async () => {
+      const nm = document.getElementById("bm-name").value.trim();
+      const rl = document.getElementById("bm-role").value.trim();
+      const bi = document.getElementById("bm-bio").value.trim();
+      if (!nm) return;
+      resetTranslateReport();
+      const [trName, trRole, trBio] = await Promise.all([
+        autoTranslateToAllLangs(nm, lang),
+        autoTranslateToAllLangs(rl || nm, lang),
+        autoTranslateToAllLangs(bi, lang)
+      ]);
+      const bmWarn = formatTranslateWarning(lang);
+      const mType = (document.getElementById("bm-type") && document.getElementById("bm-type").value === "deputy") ? "deputy" : "regular";
+      const commKey = (mType === "regular" && document.getElementById("bm-committee")) ? String(document.getElementById("bm-committee").value || "").trim() : "";
+      const commDef = commKey ? getBoardCommitteeByKey(commKey) : null;
+      const ordRaw = Number(document.getElementById("bm-order") ? document.getElementById("bm-order").value : 0);
+      const existingRec = editingBoardId ? (STORE.board || []).find(b => b.id === editingBoardId) : null;
+      // Use exact verified 9-language official committee translations when text matches the selected committee preset
+      const finalName = (commDef && nm === pickLang(commDef.leadTitle, lang)) ? JSON.parse(JSON.stringify(commDef.leadTitle)) : trName;
+      let finalRole = (commDef && rl === pickLang(commDef.roleBadge, lang)) ? JSON.parse(JSON.stringify(commDef.roleBadge)) : trRole;
+      if (!commKey && finalRole && typeof finalRole === "object") {
+        LANGS.forEach(lc => {
+          if (typeof finalRole[lc] === "string") {
+            finalRole[lc] = finalRole[lc].replace(/\s*[•\-–—]\s*(?:Komit[eé]|Committee|اللجنة|Guddiga|Komite|Komîteya|کمیٹی|کمیته|کمېټه)\s*\d*.*$/i, "").trim();
+          }
+        });
+      }
+      const finalBio = (commDef && bi === pickLang(commDef.tasks, lang)) ? JSON.parse(JSON.stringify(commDef.tasks)) : trBio;
+      const rawBmEmail = document.getElementById("bm-email").value.trim();
+      const safeBmEmail = (!rawBmEmail || (String(rawBmEmail || "").trim().toLowerCase() === ("med" + "ia@norkultursenter.no"))) ? "styre@norkultursenter.no" : rawBmEmail;
+      const rec = {
+        id: editingBoardId || ("b_" + Date.now()),
+        memberType: mType,
+        committeeKey: commKey,
+        _boardSchemaVer: 4,
+        sortOrder: (Number.isFinite(ordRaw) && ordRaw > 0) ? Math.round(ordRaw) : ((STORE.board || []).filter(x => (mType === "deputy" ? isDeputyBoardMember(x) : !isDeputyBoardMember(x))).length + 1),
+        visible: existingRec ? (existingRec.visible !== false) : true,
+        name: finalName,
+        roleBadge: finalRole,
+        email: safeBmEmail,
+        phone: document.getElementById("bm-phone").value.trim(),
+        bio: finalBio
+      };
+      STORE.settings = STORE.settings || {};
+      STORE.settings._deputyBoardManaged = true;
+      STORE.settings._deputyBoardManagedV2 = true;
+      if (editingBoardId) {
+        const i = STORE.board.findIndex(b => b.id === editingBoardId);
+        if (i >= 0) STORE.board[i] = rec;
+      } else {
+        STORE.board.push(rec);
+      }
+      editingBoardId = null;
+      logAdminAction("board_save", nm);
+      saveStore(false, ["board"]); notifyQuickSaved(); renderAdmSettings();
+      renderAdmDisplaySafe();
+      if (bmWarn) alert(bmWarn);
+    });
+
+    const bmTypeSel = document.getElementById("bm-type");
+    const bmOrderInp = document.getElementById("bm-order");
+    if (bmTypeSel && bmOrderInp && !editingBoardId) {
+      bmTypeSel.addEventListener("change", () => {
+        const isDepSel = bmTypeSel.value === "deputy";
+        bmOrderInp.value = String((isDepSel ? admDepBoard.length : admRegBoard.length) + 1);
+      });
+    }
+    const bmFillCommBtn = document.getElementById("bm-fill-comm");
+    if (bmFillCommBtn) bmFillCommBtn.addEventListener("click", () => {
+      const sel = document.getElementById("bm-committee");
+      const cm = sel ? getBoardCommitteeByKey(sel.value) : null;
+      if (!cm) return;
+      const nmInp = document.getElementById("bm-name");
+      const rlInp = document.getElementById("bm-role");
+      const biInp = document.getElementById("bm-bio");
+      const tpSel = document.getElementById("bm-type");
+      if (tpSel) tpSel.value = "regular";
+      if (nmInp && (!nmInp.value.trim() || isGenericBoardPlaceholderName({ name: nmInp.value }))) {
+        nmInp.value = pickLang(cm.leadTitle, lang);
+      }
+      if (rlInp) rlInp.value = pickLang(cm.roleBadge, lang);
+      if (biInp) biInp.value = pickLang(cm.tasks, lang);
+    });
+    const bmCancelBtn = document.getElementById("bm-cancel");
+    if (bmCancelBtn) bmCancelBtn.addEventListener("click", () => {
+      editingBoardId = null; renderAdmSettings();
+    });
+
+    box.querySelectorAll(".adm-edit-board").forEach(b => b.addEventListener("click", () => {
+      editingBoardId = b.dataset.id; renderAdmSettings();
+    }));
+    box.querySelectorAll(".adm-del-board").forEach(b => b.addEventListener("click", () => {
+      if (!confirm(tAdm("confirmDel"))) return;
+      const origIdx = (STORE.board || []).findIndex(x => x && x.id === b.dataset.id);
+      const removed = origIdx >= 0 ? STORE.board[origIdx] : null;
+      STORE.settings = STORE.settings || {};
+      STORE.settings._deputyBoardManaged = true;
+      STORE.settings._deputyBoardManagedV2 = true;
+      STORE.board = (STORE.board || []).filter(x => x.id !== b.dataset.id);
+      if (editingBoardId === b.dataset.id) editingBoardId = null;
+      saveStore(false, ["board", "settings"]); renderAdmSettings();
+      renderAdmDisplaySafe();
+      if (removed) {
+        registerAdminUndo(removed.name || removed.id, () => {
+          STORE.board = STORE.board || [];
+          STORE.board.splice(Math.min(origIdx, STORE.board.length), 0, removed);
+          saveStore(false, ["board", "settings"]); renderAdmSettings();
+          renderAdmDisplaySafe();
+        });
+      }
+    }));
+
+    // --- Donation Campaigns Listeners ---
+    const dcCancel = document.getElementById("dc-cancel");
+    if (dcCancel) dcCancel.addEventListener("click", () => { editingCampaignId = null; renderAdmSettings(); });
+
+    const dcSave = document.getElementById("dc-save");
+    if (dcSave) dcSave.addEventListener("click", async () => {
+      const tVal = document.getElementById("dc-title").value.trim();
+      const dVal = document.getElementById("dc-desc").value.trim();
+      const targetNok = Math.max(100, Number(document.getElementById("dc-target").value) || 50000);
+      const raisedNok = Math.max(0, Number(document.getElementById("dc-raised").value) || 0);
+      const vippsCode = document.getElementById("dc-vipps").value.trim();
+      if (!tVal) return;
+      resetTranslateReport();
+      const [trTitle, trDesc] = await Promise.all([
+        autoTranslateToAllLangs(tVal, lang),
+        autoTranslateToAllLangs(dVal || tVal, lang)
+      ]);
+      const warn = formatTranslateWarning(lang);
+      const list = STORE.settings.donationCampaigns || [];
+      if (editingCampaignId) {
+        const idx = list.findIndex(c => c.id === editingCampaignId);
+        if (idx >= 0) {
+          list[idx] = {
+            ...list[idx],
+            targetNok, raisedNok, vippsCode,
+            title: { ...(list[idx].title || {}), ...trTitle, [lang]: tVal },
+            desc: { ...(list[idx].desc || {}), ...trDesc, [lang]: dVal || tVal }
+          };
+        }
+        editingCampaignId = null;
+      } else {
+        list.unshift({
+          id: "dc_" + Date.now(),
+          active: true,
+          targetNok, raisedNok, vippsCode,
+          title: trTitle,
+          desc: trDesc
+        });
+      }
+      STORE.settings.donationCampaigns = list;
+      saveStore(false, ["settings"]); renderAdmSettings();
+      if (warn) alert(warn);
+    });
+
+    box.querySelectorAll(".adm-edit-camp").forEach(b => b.addEventListener("click", () => {
+      editingCampaignId = b.dataset.id; renderAdmSettings();
+    }));
+    box.querySelectorAll(".adm-vis-camp-chk").forEach(chk => chk.addEventListener("change", () => {
+      if (!hasPermission("adm-display")) return;
+      const c = (STORE.settings.donationCampaigns || []).find(x => x.id === chk.dataset.id);
+      if (c) { c.active = chk.checked; saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplaySafe(); }
+    }));
+    box.querySelectorAll(".adm-vis-hl-chk").forEach(chk => chk.addEventListener("change", () => {
+      if (!hasPermission("adm-display")) return;
+      const h = (STORE.settings.halalPlaces || []).find(x => x.id === chk.dataset.id);
+      if (h) { h.visible = chk.checked; saveStore(false, ["settings"]); renderAdmDisplaySafe(); }
+    }));
+    box.querySelectorAll(".adm-vis-bd-chk").forEach(chk => chk.addEventListener("change", () => {
+      if (!hasPermission("adm-display")) return;
+      const b = (STORE.board || []).find(x => x.id === chk.dataset.id);
+      if (b) { b.visible = chk.checked; saveStore(false, ["board"]); renderAdmDisplaySafe(); }
+    }));
+
+    box.querySelectorAll(".adm-tog-camp").forEach(b => b.addEventListener("click", () => {
+      const c = (STORE.settings.donationCampaigns || []).find(x => x.id === b.dataset.id);
+      if (c) { c.active = c.active === false ? true : false; saveStore(false, ["settings"]); renderAdmSettings(); }
+    }));
+    box.querySelectorAll(".adm-del-camp").forEach(b => b.addEventListener("click", () => {
+      if (!confirm(tAdm("confirmDel"))) return;
+      const origIdx = (STORE.settings.donationCampaigns || []).findIndex(x => x && x.id === b.dataset.id);
+      const removed = origIdx >= 0 ? STORE.settings.donationCampaigns[origIdx] : null;
+      if (editingCampaignId === b.dataset.id) editingCampaignId = null;
+      STORE.settings.donationCampaigns = (STORE.settings.donationCampaigns || []).filter(x => x.id !== b.dataset.id);
+      saveStore(false, ["settings"]); renderAdmSettings(); renderAdminWorkspaceChrome();
+      if (removed) {
+        registerAdminUndo(pickLang(removed.title, lang) || removed.id, () => {
+          STORE.settings.donationCampaigns = STORE.settings.donationCampaigns || [];
+          STORE.settings.donationCampaigns.splice(Math.min(origIdx, STORE.settings.donationCampaigns.length), 0, removed);
+          saveStore(false, ["settings"]); renderAdmSettings(); renderAdminWorkspaceChrome();
+        });
+      }
+    }));
+
+    // --- Zakat Rates Listener ---
+    const zSave = document.getElementById("set-save-zakat");
+    if (zSave) zSave.addEventListener("click", () => {
+      STORE.settings.zakatGoldNok = Math.max(1, Number(document.getElementById("set-zakat-gold").value) || 950);
+      STORE.settings.zakatSilverNok = Math.max(1, Number(document.getElementById("set-zakat-silver").value) || 12);
+      STORE.settings.zakatFitrNok = Math.max(10, Number(document.getElementById("set-zakat-fitr").value) || 120);
+      saveStore(false, ["settings"]);
+      alert(tAdm("savedOk"));
+    });
+
+    // --- Halal Directory Listeners ---
+    const hlCancel = document.getElementById("hl-cancel");
+    if (hlCancel) hlCancel.addEventListener("click", () => { editingHalalId = null; renderAdmSettings(); });
+
+    const hlSave = document.getElementById("hl-save");
+    if (hlSave) hlSave.addEventListener("click", async () => {
+      const name = document.getElementById("hl-name").value.trim();
+      const type = document.getElementById("hl-type").value;
+      const address = document.getElementById("hl-addr").value.trim();
+      const mapsUrl = document.getElementById("hl-map").value.trim();
+      const noteTxt = document.getElementById("hl-note").value.trim();
+      if (!name) return;
+      resetTranslateReport();
+      const trNote = await autoTranslateToAllLangs(noteTxt || name, lang);
+      const warn = formatTranslateWarning(lang);
+      const list = STORE.settings.halalPlaces || [];
+      if (editingHalalId) {
+        const idx = list.findIndex(x => x.id === editingHalalId);
+        if (idx >= 0) {
+          list[idx] = {
+            ...list[idx],
+            name, type, address, mapsUrl,
+            note: { ...(list[idx].note || {}), ...trNote, [lang]: noteTxt || name }
+          };
+        }
+        editingHalalId = null;
+      } else {
+        list.unshift({
+          id: "hl_" + Date.now(),
+          name, type, address, mapsUrl,
+          note: trNote
+        });
+      }
+      STORE.settings.halalPlaces = list;
+      saveStore(false, ["settings"]); renderAdmSettings();
+      if (warn) alert(warn);
+    });
+
+    box.querySelectorAll(".adm-edit-halal").forEach(b => b.addEventListener("click", () => {
+      editingHalalId = b.dataset.id; renderAdmSettings();
+    }));
+    box.querySelectorAll(".adm-del-halal").forEach(b => b.addEventListener("click", () => {
+      if (!confirm(tAdm("confirmDel"))) return;
+      const origIdx = (STORE.settings.halalPlaces || []).findIndex(x => x && x.id === b.dataset.id);
+      const removed = origIdx >= 0 ? STORE.settings.halalPlaces[origIdx] : null;
+      if (editingHalalId === b.dataset.id) editingHalalId = null;
+      STORE.settings.halalPlaces = (STORE.settings.halalPlaces || []).filter(x => x.id !== b.dataset.id);
+      saveStore(false, ["settings"]); renderAdmSettings();
+      if (removed) {
+        registerAdminUndo(removed.name || removed.id, () => {
+          STORE.settings.halalPlaces = STORE.settings.halalPlaces || [];
+          STORE.settings.halalPlaces.splice(Math.min(origIdx, STORE.settings.halalPlaces.length), 0, removed);
+          saveStore(false, ["settings"]); renderAdmSettings();
+        });
+      }
+    }));
+
+    // --- Harstad Store Deals & Discounts Listeners ---
+    const dlCancel = document.getElementById("dl-cancel");
+    if (dlCancel) dlCancel.addEventListener("click", () => { editingDealId = null; renderAdmSettings(); });
+
+    const dlImgClearBtn = document.getElementById("dl-img-clear");
+    if (dlImgClearBtn) dlImgClearBtn.addEventListener("click", () => {
+      const inp = document.getElementById("dl-img");
+      const pv = document.getElementById("dl-img-preview");
+      if (inp) inp.value = "";
+      if (pv) pv.innerHTML = "";
+    });
+    const dlImgFileInp = document.getElementById("dl-img-file");
+    if (dlImgFileInp) dlImgFileInp.addEventListener("change", (ev) => {
+      const f = ev.target && ev.target.files && ev.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const imgObj = new Image();
+        imgObj.onload = () => {
+          const maxW = 800;
+          const sc = Math.min(1, maxW / Math.max(1, imgObj.width));
+          const cw = Math.max(1, Math.round(imgObj.width * sc));
+          const ch = Math.max(1, Math.round(imgObj.height * sc));
+          const cv = document.createElement("canvas");
+          cv.width = cw; cv.height = ch;
+          cv.getContext("2d").drawImage(imgObj, 0, 0, cw, ch);
+          let out = cv.toDataURL("image/webp", 0.78);
+          if (!out || !out.startsWith("data:image/webp")) out = cv.toDataURL("image/jpeg", 0.8);
+          const inp = document.getElementById("dl-img");
+          const pv = document.getElementById("dl-img-preview");
+          if (inp) inp.value = out;
+          if (pv) pv.innerHTML = `<img src="${escapeHtml(out)}" alt="" style="max-height:76px;border-radius:8px;border:1px solid #cbd5e1;" />`;
+          uploadMediaToCloudOrKeep(out, "deals", "deal.webp").then((finalUrl) => {
+            if (inp) inp.value = finalUrl;
+            if (pv) pv.innerHTML = `<img src="${escapeHtml(finalUrl)}" alt="" style="max-height:76px;border-radius:8px;border:1px solid #cbd5e1;" />`;
+            const isC = /^https:\/\//i.test(String(finalUrl || ""));
+            toast(isC ? "☁️ Firebase Storage OK!" : ("✓ WebP (" + Math.round(out.length / 1024) + " KB)"), "success");
+          });
+        };
+        imgObj.src = String(reader.result || "");
+      };
+      reader.readAsDataURL(f);
+    });
+    const dlSave = document.getElementById("dl-save");
+    if (dlSave) dlSave.addEventListener("click", async () => {
+      const storeName = document.getElementById("dl-store").value.trim();
+      const badge = document.getElementById("dl-badge").value.trim();
+      const address = document.getElementById("dl-addr").value.trim();
+      const mapsUrl = document.getElementById("dl-map").value.trim();
+      const startDate = document.getElementById("dl-start").value || getHarstadTodayISO();
+      const endDate = document.getElementById("dl-end").value || "";
+      const titleTxt = document.getElementById("dl-title").value.trim();
+      const url = document.getElementById("dl-url").value.trim();
+      const image = (document.getElementById("dl-img") ? document.getElementById("dl-img").value.trim() : "");
+      const descTxt = document.getElementById("dl-desc").value.trim();
+      if (!storeName && !titleTxt) return;
+
+      resetTranslateReport();
+      const [trTitle, trDesc] = await Promise.all([
+        autoTranslateToAllLangs(titleTxt || storeName, lang),
+        autoTranslateToAllLangs(descTxt || titleTxt || storeName, lang)
+      ]);
+      const warn = formatTranslateWarning(lang);
+      const list = STORE.settings.deals || [];
+      const nowStamp = String(Date.now());
+      if (editingDealId) {
+        const idx = list.findIndex(x => x.id === editingDealId);
+        if (idx >= 0) {
+          list[idx] = {
+            ...list[idx],
+            storeName: storeName || list[idx].storeName || "Harstad",
+            badge, address, mapsUrl, startDate, endDate, url, image,
+            updatedAt: nowStamp,
+            title: { ...(list[idx].title || {}), ...trTitle, [lang]: titleTxt || storeName },
+            desc: { ...(list[idx].desc || {}), ...trDesc, [lang]: descTxt || titleTxt || storeName }
+          };
+        }
+        editingDealId = null;
+      } else {
+        list.unshift({
+          id: "dl_" + nowStamp,
+          active: true,
+          visible: true,
+          updatedAt: nowStamp,
+          storeName: storeName || "Harstad",
+          badge, address, mapsUrl, startDate, endDate, url, image,
+          title: trTitle,
+          desc: trDesc
+        });
+      }
+      STORE.settings.deals = list;
+      logPublicationEvent(list[0] && list[0].id === ("dl_" + nowStamp) ? "add" : "edit", "deals", titleTxt || storeName || "deal", list[0] ? list[0].id : "", storeName || "");
+      saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplaySafe();
+      if (warn) alert(warn);
+    });
+
+    box.querySelectorAll(".adm-edit-dl").forEach(b => b.addEventListener("click", () => {
+      editingDealId = b.dataset.id; renderAdmSettings();
+    }));
+    box.querySelectorAll(".adm-vis-dl-chk").forEach(chk => chk.addEventListener("change", () => {
+      if (!hasPermission("adm-display")) return;
+      const it = (STORE.settings.deals || []).find(d => d.id === chk.dataset.id);
+      if (it) { it.visible = chk.checked; it.active = chk.checked; saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplaySafe(); }
+    }));
+    box.querySelectorAll(".adm-tog-dl").forEach(b => b.addEventListener("click", () => {
+      const it = (STORE.settings.deals || []).find(d => d.id === b.dataset.id);
+      if (it) { it.active = it.active === false ? true : false; saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplaySafe(); }
+    }));
+    box.querySelectorAll(".adm-del-dl").forEach(b => b.addEventListener("click", () => {
+      if (!confirm(tAdm("confirmDel"))) return;
+      const origIdx = (STORE.settings.deals || []).findIndex(d => d && d.id === b.dataset.id);
+      const removed = origIdx >= 0 ? STORE.settings.deals[origIdx] : null;
+      if (editingDealId === b.dataset.id) editingDealId = null;
+      STORE.settings.deals = (STORE.settings.deals || []).filter(d => d.id !== b.dataset.id);
+      if (removed) logPublicationEvent("delete", "deals", pickLang(removed.title, lang) || removed.storeName || removed.id, removed.id, removed.storeName || "");
+      saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplaySafe(); renderAdminWorkspaceChrome();
+      if (removed) {
+        registerAdminUndo(pickLang(removed.title, lang) || removed.storeName || removed.id, () => {
+          STORE.settings.deals = STORE.settings.deals || [];
+          STORE.settings.deals.splice(Math.min(origIdx, STORE.settings.deals.length), 0, removed);
+          logPublicationEvent("restore", "deals", pickLang(removed.title, lang) || removed.storeName || removed.id, removed.id, "undo");
+          saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplaySafe(); renderAdminWorkspaceChrome();
+        });
+      }
+    }));
+
+    // --- Weekly Harstad Store Flyers Manager (Built-in 13 Harstad chains + Custom Stores + Mobile WebP Logo Upload) ---
+    (function renderWeeklyStoresManager() {
+      const wBox = document.getElementById("adm-weekly-stores-mgr-box");
+      if (!wBox) return;
+      const WKM_9 = {
+        nb: { head: "🏪 Administrer ukens kundeaviser i Harstad (butikkjeder & logoer)", desc: "Vis/skjul, oppdater lenker eller last opp logo for hver kjede i Harstad, eller legg til en ny lokal kjede.", addHead: "+ Legg til ny Harstad-butikk i ukens kundeaviser", name: "Butikknavn", cat: "Kategori", cGro: "Dagligvare", cHome: "Hjem & fritid", cTech: "Elektronikk", cAll: "Samleplattform", url: "Kundeavis-URL", logo: "Logo / bilde (valgfritt)", upBtn: "📷 Last opp", saveNew: "💾 Legg til butikk", saveRow: "💾", showLbl: "Vis", delLbl: "Slett", resetLbl: "↺ Tilbakestill", saved: "✅ Butikk oppdatert!", added: "✅ Ny Harstad-butikk lagt til!" },
+        en: { head: "🏪 Manage Weekly Harstad Store Flyers (Chains & Logos)", desc: "Show/hide, edit flyer URLs, upload custom WebP logos, or add new Harstad store chains.", addHead: "+ Add New Harstad Store Chain", name: "Store Name", cat: "Category", cGro: "Groceries", cHome: "Home & Family", cTech: "Electronics", cAll: "Aggregator", url: "Flyer URL", logo: "Logo / Image (optional)", upBtn: "📷 Upload", saveNew: "💾 Add Store", saveRow: "💾", showLbl: "Show", delLbl: "Delete", resetLbl: "↺ Reset", saved: "✅ Store updated!", added: "✅ New Harstad store added!" },
+        ar: { head: "🏪 إدارة متاجر النشرات الأسبوعية في هارستاد (السلاسل والشعارات)", desc: "أظهر أو أخفِ أي متجر في هارستاد، أو عدّل رابط نشرته الأسبوعية وشعاره، أو أضف متجراً جديداً من هارستاد دون تعديل كود.", addHead: "+ إضافة متجر جديد في هارستاد للنشرات الأسبوعية", name: "اسم المتجر", cat: "الفئة", cGro: "مواد غذائية", cHome: "المنزل والأسرة", cTech: "إلكترونيات", cAll: "منصة مقارنة", url: "رابط النشرة الأسبوعية", logo: "شعار المتجر (اختياري)", upBtn: "📷 ارفع شعاراً", saveNew: "💾 إضافة المتجر", saveRow: "💾", showLbl: "إظهار", delLbl: "حذف", resetLbl: "↺ استعادة", saved: "✅ تم تحديث المتجر بنجاح!", added: "✅ تمّت إضافة المتجر بنجاح!" },
+        ur: { head: "🏪 ہارسٹاڈ کے ہفتہ وار اسٹورز اور لوگوز کا انتظام", desc: "کسی بھی اسٹور کو دکھائیں/چھپائیں، لنک یا لوگو تبدیل کریں یا نیا ہارسٹاڈ اسٹور شامل کریں۔", addHead: "+ نیا ہارسٹاڈ اسٹور شامل کریں", name: "اسٹور کا نام", cat: "زمرہ", cGro: "گروسری", cHome: "گھر اور خاندان", cTech: "الیکٹرانکس", cAll: "جامع پلیٹ فارم", url: "آفر لنک", logo: "لوگو (اختیاری)", upBtn: "📷 اپ لوڈ", saveNew: "💾 شامل کریں", saveRow: "💾", showLbl: "دکھائیں", delLbl: "حذف", resetLbl: "↺ بحال", saved: "✅ اسٹور اپ ڈیٹ ہو گیا!", added: "✅ نیا اسٹور شامل ہو گیا!" },
+        fa: { head: "🏪 مدیریت فروشگاه‌های تخفیف هفتگی هارستاد (برندها و لوگوها)", desc: "هر فروشگاه هارستاد را نمایش/مخفی کنید، لینک یا لوگوی آن را تغییر دهید یا فروشگاه جدید بیفزایید.", addHead: "+ افزودن فروشگاه جدید هارستاد", name: "نام فروشگاه", cat: "دسته‌بندی", cGro: "مواد غذایی", cHome: "خانه و خانواده", cTech: "الکترونیک", cAll: "پلتفرم مقایسه", url: "لینک مجله تخفیف", logo: "لوگو (اختیاری)", upBtn: "📷 آپلود", saveNew: "💾 افزودن فروشگاه", saveRow: "💾", showLbl: "نمایش", delLbl: "حذف", resetLbl: "↺ بازنشانی", saved: "✅ فروشگاه بروزرسانی شد!", added: "✅ فروشگاه جدید اضافه شد!" },
+        ps: { head: "🏪 د هارسټاد اوونیزو پلورنځیو او لوګوګانو اداره", desc: "هر پلورنځی وښایئ یا پټ کړئ، لینک او لوګو یې بدله کړئ یا نوی پلورنځی ورزیات کړئ.", addHead: "+ د هارسټاد نوی پلورنځی اضافه کړئ", name: "د پلورنځي نوم", cat: "برخه", cGro: "خوراکي", cHome: "کور او کورنۍ", cTech: "برېښنایي", cAll: "جامع پلیټفارم", url: "د تخفیف لینک", logo: "لوګو (اختیاري)", upBtn: "📷 پورته کول", saveNew: "💾 اضافه کړئ", saveRow: "💾", showLbl: "ښکاره", delLbl: "حذف", resetLbl: "↺ اصلي", saved: "✅ پلورنځی تازه شو!", added: "✅ نوی پلورنځی اضافه شو!" },
+        so: { head: "🏪 Maamulka Dukaamada Qiimo-dhimiska Harstad (Astaamaha & Xiriiriyeyaasha)", desc: "Muuji ama qari dukaan kasta, beddel xiriiriyaha ama ku dar dukaan cusub oo Harstad ah.", addHead: "+ Ku dar Dukaaan Cusub oo Harstad ah", name: "Magaca Dukaanka", cat: "Qaybta", cGro: "Raashin", cHome: "Guri & Qoys", cTech: "Elektiroonig", cAll: "Isku-darka", url: "Xiriiriyaha Qiimo-dhimiska", logo: "Astaanta (ikhtiyaari)", upBtn: "📷 Soo geli", saveNew: "💾 Ku dar", saveRow: "💾", showLbl: "Muuji", delLbl: "Tirtir", resetLbl: "↺ Dib u celi", saved: "✅ Waa la cusboonaysiiyay!", added: "✅ Dukaaan cusub ayaa lagu daray!" },
+        tr: { head: "🏪 Harstad Haftalık Mağaza Broşürleri & Logo Yönetimi", desc: "Harstad mağazalarını gösterin/gizleyin, broşür bağlantılarını veya logolarını güncelleyin ya da yeni mağaza ekleyin.", addHead: "+ Yeni Harstad Mağazası Ekle", name: "Mağaza Adı", cat: "Kategori", cGro: "Market", cHome: "Ev & Aile", cTech: "Elektronik", cAll: "Karşılaştırma", url: "Broşür URL", logo: "Logo (isteğe bağlı)", upBtn: "📷 Yükle", saveNew: "💾 Mağaza Ekle", saveRow: "💾", showLbl: "Göster", delLbl: "Sil", resetLbl: "↺ Sıfırla", saved: "✅ Mağaza güncellendi!", added: "✅ Yeni mağaza eklendi!" },
+        ku: { head: "🏪 Rêveberiya Firoşgehên Kataloga Heftane li Harstad", desc: "Firoşgehan nîşan bide/veşêre, lînk û logoyan biguherîne an firoşgeheke nû ya Harstad zêde bike.", addHead: "+ Firoşgeha Nû ya Harstad Zêde bike", name: "Navê Firoşgehê", cat: "Kategorî", cGro: "Xwarin", cHome: "Mal & Malbat", cTech: "Elektronîk", cAll: "Berawirdkirin", url: "Lînka Katalogê", logo: "Logo (vebijarkî)", upBtn: "📷 Bar bike", saveNew: "💾 Zêde bike", saveRow: "💾", showLbl: "Nîşan bide", delLbl: "Jê bibe", resetLbl: "↺ Vegere", saved: "✅ Firoşgeh hat nûkirin!", added: "✅ Firoşgeha nû hat zêdekirin!" }
+      };
+      const W = WKM_9[lang] || WKM_9.nb;
+      STORE.settings = STORE.settings || {};
+      STORE.settings.siteCms = STORE.settings.siteCms || {};
+      const cms = STORE.settings.siteCms;
+      cms.weeklyStoreOverrides = cms.weeklyStoreOverrides || {};
+      cms.customWeeklyStores = Array.isArray(cms.customWeeklyStores) ? cms.customWeeklyStores : [];
+      const vis = STORE.visibility || {};
+      const hiddenSet = new Set(Array.isArray(vis.hiddenWeeklyStores) ? vis.hiddenWeeklyStores : []);
+
+      const builtins = (typeof window.NKS_GET_WEEKLY_DEAL_STORES === "function") ? window.NKS_GET_WEEKLY_DEAL_STORES() : [];
+      const allRows = [
+        ...cms.customWeeklyStores.map(c => ({ ...c, isCustom: true })),
+        ...builtins.map(b => {
+          const ov = cms.weeklyStoreOverrides[b.id] || {};
+          return {
+            id: b.id,
+            name: ov.name || b.name,
+            cat: ov.cat || b.cat || "gro",
+            url: ov.url || b.url || "",
+            image: ov.image || "",
+            defaultImage: b.defaultImage || "",
+            hasOverride: Object.keys(ov).length > 0,
+            isCustom: false
+          };
+        })
+      ];
+
+      const compressLogoFile = (file, cb) => {
+        const rd = new FileReader();
+        rd.onload = () => {
+          const im = new Image();
+          im.onload = () => {
+            const maxW = 480;
+            const sc = Math.min(1, maxW / Math.max(1, im.width));
+            const cw = Math.max(1, Math.round(im.width * sc));
+            const ch = Math.max(1, Math.round(im.height * sc));
+            const cv = document.createElement("canvas");
+            cv.width = cw; cv.height = ch;
+            cv.getContext("2d").drawImage(im, 0, 0, cw, ch);
+            let out = cv.toDataURL("image/webp", 0.82);
+            if (!out || !out.startsWith("data:image/webp")) out = cv.toDataURL("image/jpeg", 0.84);
+            uploadMediaToCloudOrKeep(out, "deals", "logo.webp").then((finalUrl) => cb(finalUrl || out));
+          };
+          im.src = String(rd.result || "");
+        };
+        rd.readAsDataURL(file);
+      };
+
+      const rowsHtml = allRows.map(st => {
+        const isVis = st.isCustom ? (st.visible !== false && !hiddenSet.has(st.id)) : (!hiddenSet.has(st.id) && !(cms.weeklyStoreOverrides[st.id] && cms.weeklyStoreOverrides[st.id].hidden));
+        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=11.18";
+        return `
+          <tr data-wkm-row="${escapeHtml(st.id)}">
+            <td style="white-space:nowrap;">
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" class="wkm-vis-chk" data-id="${escapeHtml(st.id)}" data-custom="${st.isCustom ? "1" : "0"}" ${isVis ? "checked" : ""} />
+                <img src="${escapeHtml(thumbSrc)}" alt="" width="56" height="32" style="width:56px;height:32px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1;background:#fff;" />
+              </label>
+            </td>
+            <td style="min-width:130px;">
+              <strong>${escapeHtml(st.name)}</strong>
+              ${st.isCustom ? `<span class="badge-pill" style="font-size:0.68rem;margin-inline-start:4px;">★</span>` : ""}
+            </td>
+            <td style="min-width:210px;">
+              <input type="url" class="form-control wkm-url-inp" data-id="${escapeHtml(st.id)}" dir="ltr" value="${escapeHtml(st.url || "")}" style="padding:4px 7px;font-size:0.78rem;" />
+            </td>
+            <td style="white-space:nowrap;">
+              <div style="display:inline-flex;gap:4px;align-items:center;">
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0;padding:3px 7px;" title="${escapeHtml(W.logo)}">📷<input type="file" class="wkm-logo-file" data-id="${escapeHtml(st.id)}" data-custom="${st.isCustom ? "1" : "0"}" accept="image/*" style="display:none;" /></label>
+                <button type="button" class="btn btn-gold btn-sm wkm-save-row" data-id="${escapeHtml(st.id)}" data-custom="${st.isCustom ? "1" : "0"}" style="padding:3px 8px;" title="${escapeHtml(W.saveRow)}">${escapeHtml(W.saveRow)}</button>
+                ${st.isCustom
+                  ? `<button type="button" class="btn btn-danger btn-sm wkm-del-custom" data-id="${escapeHtml(st.id)}" style="padding:3px 7px;">${escapeHtml(W.delLbl)}</button>`
+                  : (st.hasOverride ? `<button type="button" class="btn btn-outline btn-sm wkm-reset-ov" data-id="${escapeHtml(st.id)}" style="padding:3px 7px;" title="${escapeHtml(W.resetLbl)}">↺</button>` : "")
+                }
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+
+      wBox.innerHTML = `
+        <h4 id="adm-sec-weekly-stores" style="margin:0 0 6px;color:var(--andalus-deep);font-size:0.93rem;">${escapeHtml(W.head)} (${allRows.length})</h4>
+        <p style="font-size:0.81rem;color:#475569;margin:0 0 10px;">${escapeHtml(W.desc)}</p>
+        <div class="table-responsive" style="margin-bottom:12px;">
+          <table class="data-table">
+            <thead><tr><th>${escapeHtml(W.showLbl)}</th><th>${escapeHtml(W.name)}</th><th>${escapeHtml(W.url)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+        <div class="adm-wkm-add-box">
+          <strong style="display:block;font-size:0.84rem;color:var(--andalus-deep);margin-bottom:8px;">${escapeHtml(W.addHead)}</strong>
+          <div class="form-grid-2">
+            <div class="form-group"><label>${escapeHtml(W.name)}</label><input type="text" id="wkm-new-name" class="form-control" placeholder="Power Harstad / Obs Bygg..." /></div>
+            <div class="form-group"><label>${escapeHtml(W.cat)}</label>
+              <select id="wkm-new-cat" class="form-control">
+                <option value="gro">${escapeHtml(W.cGro)}</option>
+                <option value="home">${escapeHtml(W.cHome)}</option>
+                <option value="tech">${escapeHtml(W.cTech)}</option>
+                <option value="all">${escapeHtml(W.cAll)}</option>
+              </select>
+            </div>
+            <div class="form-group"><label>${escapeHtml(W.url)}</label><input type="url" id="wkm-new-url" class="form-control" dir="ltr" placeholder="https://..." /></div>
+            <div class="form-group">
+              <label>${escapeHtml(W.logo)}</label>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <input type="text" id="wkm-new-img" class="form-control" dir="ltr" style="flex:1;" placeholder="https://... / WebP" />
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0;white-space:nowrap;">${escapeHtml(W.upBtn)}<input type="file" id="wkm-new-img-file" accept="image/*" style="display:none;" /></label>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="wkm-add-save">${escapeHtml(W.saveNew)}</button>
+        </div>
+      `;
+
+      wBox.querySelectorAll(".wkm-vis-chk").forEach(chk => chk.addEventListener("change", () => {
+        const sid = chk.dataset.id;
+        const isCust = chk.dataset.custom === "1";
+        STORE.visibility = STORE.visibility || {};
+        const hSet = new Set(Array.isArray(STORE.visibility.hiddenWeeklyStores) ? STORE.visibility.hiddenWeeklyStores : []);
+        if (chk.checked) {
+          hSet.delete(sid);
+          if (cms.weeklyStoreOverrides[sid]) delete cms.weeklyStoreOverrides[sid].hidden;
+        } else {
+          hSet.add(sid);
+        }
+        STORE.visibility.hiddenWeeklyStores = Array.from(hSet);
+        if (isCust) {
+          const cObj = cms.customWeeklyStores.find(x => x && x.id === sid);
+          if (cObj) cObj.visible = chk.checked;
+        }
+        logAdminAction("weekly_store_vis", `${sid}: ${chk.checked ? "show" : "hide"}`);
+        saveStore(false, ["settings", "visibility"]);
+        renderAdmDisplaySafe();
+        notifyQuickSaved();
+      }));
+
+      wBox.querySelectorAll(".wkm-save-row").forEach(btn => btn.addEventListener("click", () => {
+        const sid = btn.dataset.id;
+        const isCust = btn.dataset.custom === "1";
+        const uInp = wBox.querySelector(`.wkm-url-inp[data-id="${sid}"]`);
+        const newUrl = (uInp && uInp.value || "").trim();
+        if (isCust) {
+          const cObj = cms.customWeeklyStores.find(x => x && x.id === sid);
+          if (cObj && newUrl) cObj.url = newUrl;
+        } else {
+          cms.weeklyStoreOverrides[sid] = { ...(cms.weeklyStoreOverrides[sid] || {}), ...(newUrl ? { url: newUrl } : {}) };
+        }
+        logAdminAction("weekly_store_url", sid);
+        saveStore(false, ["settings"]);
+        toast(W.saved, "success");
+        renderWeeklyStoresManager();
+      }));
+
+      wBox.querySelectorAll(".wkm-logo-file").forEach(inp => inp.addEventListener("change", () => {
+        const f = inp.files && inp.files[0];
+        if (!f) return;
+        const sid = inp.dataset.id;
+        const isCust = inp.dataset.custom === "1";
+        compressLogoFile(f, (dataUrl) => {
+          if (isCust) {
+            const cObj = cms.customWeeklyStores.find(x => x && x.id === sid);
+            if (cObj) cObj.image = dataUrl;
+          } else {
+            cms.weeklyStoreOverrides[sid] = { ...(cms.weeklyStoreOverrides[sid] || {}), image: dataUrl };
+          }
+          logAdminAction("weekly_store_logo", sid);
+          saveStore(false, ["settings"]);
+          toast(W.saved, "success");
+          renderWeeklyStoresManager();
+        });
+      }));
+
+      wBox.querySelectorAll(".wkm-reset-ov").forEach(btn => btn.addEventListener("click", () => {
+        const sid = btn.dataset.id;
+        delete cms.weeklyStoreOverrides[sid];
+        saveStore(false, ["settings"]);
+        toast(W.saved, "success");
+        renderWeeklyStoresManager();
+      }));
+
+      wBox.querySelectorAll(".wkm-del-custom").forEach(btn => btn.addEventListener("click", () => {
+        if (!confirm(tAdm("confirmDel"))) return;
+        const sid = btn.dataset.id;
+        const origIdx = cms.customWeeklyStores.findIndex(x => x && x.id === sid);
+        const removed = origIdx >= 0 ? cms.customWeeklyStores[origIdx] : null;
+        cms.customWeeklyStores = cms.customWeeklyStores.filter(x => x && x.id !== sid);
+        if (removed) logPublicationEvent("delete", "deals", removed.name || sid, sid, "weekly-store");
+        saveStore(false, ["settings"]);
+        renderWeeklyStoresManager();
+        if (removed) {
+          registerAdminUndo(removed.name || sid, () => {
+            cms.customWeeklyStores.splice(Math.min(origIdx, cms.customWeeklyStores.length), 0, removed);
+            logPublicationEvent("restore", "deals", removed.name || sid, sid, "weekly-store-undo");
+            saveStore(false, ["settings"]);
+            renderWeeklyStoresManager();
+          });
+        }
+      }));
+
+      document.getElementById("wkm-new-img-file")?.addEventListener("change", (ev) => {
+        const f = ev.target && ev.target.files && ev.target.files[0];
+        if (!f) return;
+        compressLogoFile(f, (dataUrl) => {
+          const inp = document.getElementById("wkm-new-img");
+          if (inp) inp.value = dataUrl;
+          toast("✓ WebP (" + Math.round(dataUrl.length / 1024) + " KB)", "success");
+        });
+      });
+
+      document.getElementById("wkm-add-save")?.addEventListener("click", () => {
+        const name = (document.getElementById("wkm-new-name").value || "").trim();
+        const cat = document.getElementById("wkm-new-cat").value || "gro";
+        const url = (document.getElementById("wkm-new-url").value || "").trim();
+        const img = (document.getElementById("wkm-new-img").value || "").trim();
+        if (!name || !url) return;
+        const id = "wk_cust_" + Date.now().toString(36);
+        const descObj = {};
+        ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"].forEach(l => {
+          descObj[l] = `${name} — Harstad`;
+        });
+        cms.customWeeklyStores.unshift({ id, name, cat, url, image: img, icon: "🏪", visible: true, desc: descObj });
+        logAdminAction("weekly_store_add", name);
+        logPublicationEvent("add", "deals", name, id, "weekly-store");
+        saveStore(false, ["settings"]);
+        toast(W.added, "success");
+        renderWeeklyStoresManager();
+        renderAdmDisplaySafe();
+      });
+    })();
+
+    // --- Recurring Monthly Donations Listeners ---
+    const recSaveBtn = document.getElementById("rec-save-cfg");
+    if (recSaveBtn) recSaveBtn.addEventListener("click", () => {
+      const rawAmts = (document.getElementById("rec-amounts").value || "").split(/[,;\s]+/).map(x => Math.round(Number(x))).filter(n => Number.isFinite(n) && n >= 20);
+      STORE.settings.recurringDonation = {
+        enabled: document.getElementById("rec-enabled").checked,
+        amounts: rawAmts.length ? rawAmts.slice(0, 6) : [100, 200, 300, 500],
+        vippsRecurringUrl: document.getElementById("rec-vipps-url").value.trim(),
+        vippsRecurringApiUrl: document.getElementById("rec-vipps-api").value.trim(),
+        avtaleGiroKid: document.getElementById("rec-kid").value.trim(),
+        taxDeductibleEnabled: document.getElementById("rec-tax").checked
+      };
+      saveStore(false, ["settings"]);
+      alert(tAdm("savedOk"));
+    });
+
+    const expPledgeBtn = document.getElementById("rec-export-pledges");
+    if (expPledgeBtn) expPledgeBtn.addEventListener("click", () => {
+      const lines = ["Name;AmountNOK;Purpose;Method;Phone;Email;Date"].concat((STORE.recurringPledges || []).map(pl =>
+        [pl.name, pl.amountNok, pl.purpose, pl.method || "", pl.phone || "", pl.email || "", pl.date || ""].map(sanitizeCsvCell).join(";")
+      ));
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "NKS-Monthly-Donors-Pledges.csv";
+      a.click();
+    });
+
+    box.querySelectorAll(".adm-del-pledge").forEach(b => b.addEventListener("click", () => {
+      if (!confirm(tAdm("confirmDel"))) return;
+      STORE.recurringPledges = (STORE.recurringPledges || []).filter(p => p.id !== b.dataset.id);
+      saveStore(true); renderAdmSettings();
+    }));
+
+    // --- Islamic Encyclopedia & Qaf AI Listeners ---
+    const qafSaveBtn = document.getElementById("enc-save-qaf");
+    if (qafSaveBtn) qafSaveBtn.addEventListener("click", () => {
+      STORE.settings.qafUrl = document.getElementById("enc-qaf-url").value.trim() || "https://qaf.ai/";
+      STORE.settings.qafApiEndpoint = document.getElementById("enc-qaf-api").value.trim();
+      saveStore(false, ["settings"]);
+      alert(tAdm("savedOk"));
+    });
+
+    const encCancelBtn = document.getElementById("enc-cancel-item");
+    if (encCancelBtn) encCancelBtn.addEventListener("click", () => { editingEncId = null; renderAdmSettings(); });
+
+    const encSaveBtn = document.getElementById("enc-save-item");
+    if (encSaveBtn) encSaveBtn.addEventListener("click", async () => {
+      const cat = document.getElementById("enc-cat").value || "north_norway";
+      const tVal = document.getElementById("enc-title").value.trim();
+      const bVal = document.getElementById("enc-body").value.trim();
+      if (!tVal || !bVal) return;
+      resetTranslateReport();
+      const [trT, trB] = await Promise.all([
+        autoTranslateToAllLangs(tVal, lang),
+        autoTranslateToAllLangs(bVal, lang)
+      ]);
+      const warn = formatTranslateWarning(lang);
+      const list = STORE.settings.customEncyclopedia || [];
+      if (editingEncId) {
+        const idx = list.findIndex(x => x.id === editingEncId);
+        if (idx >= 0) {
+          list[idx] = {
+            ...list[idx],
+            cat,
+            quranRefs: (document.getElementById("enc-quran") ? document.getElementById("enc-quran").value.trim() : (list[idx].quranRefs || "")),
+            hadithRefs: (document.getElementById("enc-hadith") ? document.getElementById("enc-hadith").value.trim() : (list[idx].hadithRefs || "")),
+            sources: (document.getElementById("enc-sources") ? document.getElementById("enc-sources").value.trim() : (list[idx].sources || "")),
+            scholars: (document.getElementById("enc-scholar") && document.getElementById("enc-scholar").value) ? [document.getElementById("enc-scholar").value] : (list[idx].scholars || []),
+            path: cat === "dialogue_apologetics" ? (list[idx].path || "christian_dialogue") : "",
+            topicTag: document.getElementById("enc-topic") ? document.getElementById("enc-topic").value : (list[idx].topicTag || "tawhid"),
+            videoUrl: document.getElementById("enc-video") ? document.getElementById("enc-video").value.trim() : (list[idx].videoUrl || ""),
+            title: { ...(list[idx].title || {}), ...trT, [lang]: tVal },
+            body: { ...(list[idx].body || {}), ...trB, [lang]: bVal }
+          };
+        }
+        logPublicationEvent("edit", "encyclopedia", tVal || editingEncId, editingEncId, cat);
+        editingEncId = null;
+      } else {
+        const newEncId = "cenc_" + Date.now();
+        logPublicationEvent("add", "encyclopedia", tVal || newEncId, newEncId, cat);
+        list.unshift({
+          id: newEncId,
+          cat,
+          icon: cat === "north_norway" ? "❄️" : (cat === "dialogue_apologetics" ? "💬" : "📘"),
+          visible: true,
+          path: cat === "dialogue_apologetics" ? "christian_dialogue" : "",
+          topicTag: document.getElementById("enc-topic") ? document.getElementById("enc-topic").value : "tawhid",
+          videoUrl: document.getElementById("enc-video") ? document.getElementById("enc-video").value.trim() : "",
+          scholars: (document.getElementById("enc-scholar") && document.getElementById("enc-scholar").value) ? [document.getElementById("enc-scholar").value] : [],
+          quranRefs: (document.getElementById("enc-quran") ? document.getElementById("enc-quran").value.trim() : ""),
+          hadithRefs: (document.getElementById("enc-hadith") ? document.getElementById("enc-hadith").value.trim() : ""),
+          sources: (document.getElementById("enc-sources") ? document.getElementById("enc-sources").value.trim() : ""),
+          title: trT,
+          body: trB
+        });
+      }
+      STORE.settings.customEncyclopedia = list;
+      logAdminAction("enc_save", tVal);
+      saveStore(false, ["settings"]); notifyQuickSaved(); renderAdmSettings(); renderAdmDisplaySafe();
+      if (warn) alert(warn);
+    });
+
+    box.querySelectorAll(".adm-edit-enc").forEach(b => b.addEventListener("click", () => {
+      editingEncId = b.dataset.id; renderAdmSettings();
+    }));
+    box.querySelectorAll(".adm-vis-enc-chk").forEach(chk => chk.addEventListener("change", () => {
+      if (!hasPermission("adm-display")) return;
+      const it = (STORE.settings.customEncyclopedia || []).find(x => x.id === chk.dataset.id);
+      if (it) { it.visible = chk.checked; saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplaySafe(); }
+    }));
+    box.querySelectorAll(".adm-del-enc").forEach(b => b.addEventListener("click", () => {
+      if (!confirm(tAdm("confirmDel"))) return;
+      if (editingEncId === b.dataset.id) editingEncId = null;
+      const _delEncObj = (STORE.settings.customEncyclopedia || []).find(x => x && x.id === b.dataset.id);
+      STORE.settings.customEncyclopedia = (STORE.settings.customEncyclopedia || []).filter(x => x.id !== b.dataset.id);
+      if (_delEncObj) logPublicationEvent("delete", "encyclopedia", pickLang(_delEncObj.title, lang) || _delEncObj.id, _delEncObj.id, _delEncObj.cat || "");
+      saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplaySafe();
+    }));
+
+    // --- Department Contact Emails Listener ---
+    const ctmSave = document.getElementById("ctm-save");
+    if (ctmSave) ctmSave.addEventListener("click", () => {
+      const guardPublicMail = (v, fb) => {
+        const sVal = String(v || "").trim();
+        if (!sVal || (String(sVal || "").trim().toLowerCase() === ("med" + "ia@norkultursenter.no"))) return fb;
+        return sVal;
+      };
+      STORE.settings.contactEmails = {
+        general: guardPublicMail(document.getElementById("ctm-general").value, "post@norkultursenter.no"),
+        membership: guardPublicMail(document.getElementById("ctm-membership") ? document.getElementById("ctm-membership").value : "", "medlem@norkultursenter.no"),
+        suggestions: guardPublicMail(document.getElementById("ctm-suggestions").value, "styre@norkultursenter.no"),
+        help: guardPublicMail(document.getElementById("ctm-help").value, "sosialt@norkultursenter.no"),
+        noreply: "noreply@norkultursenter.no",
+        webhookUrl: document.getElementById("ctm-webhook").value.trim()
+      };
+      logAdminAction("contact_emails_save", "Updated 4 official routing mailboxes");
+      saveStore(false, ["settings"]);
+      notifyQuickSaved();
+      renderAdmSettings();
+    });
+
+    // --- Custom Harstad Family Leisure Places Listeners ---
+    const lsCancel = document.getElementById("ls-cancel");
+    if (lsCancel) lsCancel.addEventListener("click", () => { editingLeisureId = null; renderAdmSettings(); });
+
+    const lsSave = document.getElementById("ls-save");
+    if (lsSave) lsSave.addEventListener("click", async () => {
+      const name = document.getElementById("ls-name").value.trim();
+      const cat = document.getElementById("ls-cat").value || "park";
+      const address = document.getElementById("ls-addr").value.trim();
+      const mapsUrl = document.getElementById("ls-map").value.trim();
+      const noteTxt = document.getElementById("ls-note").value.trim();
+      if (!name) return;
+      resetTranslateReport();
+      const trNote = await autoTranslateToAllLangs(noteTxt || name, lang);
+      const warn = formatTranslateWarning(lang);
+      const list = STORE.settings.customLeisurePlaces || [];
+      if (editingLeisureId) {
+        const idx = list.findIndex(x => x.id === editingLeisureId);
+        if (idx >= 0) {
+          list[idx] = {
+            ...list[idx],
+            name, cat, address, mapsUrl,
+            note: { ...(list[idx].note || {}), ...trNote, [lang]: noteTxt || name }
+          };
+        }
+        editingLeisureId = null;
+      } else {
+        list.unshift({
+          id: "ls_" + Date.now(),
+          visible: true,
+          name, cat, address, mapsUrl,
+          note: trNote
+        });
+      }
+      STORE.settings.customLeisurePlaces = list;
+      saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplaySafe();
+      if (warn) alert(warn);
+    });
+
+    box.querySelectorAll(".adm-edit-ls").forEach(b => b.addEventListener("click", () => {
+      editingLeisureId = b.dataset.id; renderAdmSettings();
+    }));
+    box.querySelectorAll(".adm-vis-ls-chk").forEach(chk => chk.addEventListener("change", () => {
+      if (!hasPermission("adm-display")) return;
+      const it = (STORE.settings.customLeisurePlaces || []).find(x => x.id === chk.dataset.id);
+      if (it) { it.visible = chk.checked; saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplaySafe(); }
+    }));
+    box.querySelectorAll(".adm-del-ls").forEach(b => b.addEventListener("click", () => {
+      if (!confirm(tAdm("confirmDel"))) return;
+      if (editingLeisureId === b.dataset.id) editingLeisureId = null;
+      STORE.settings.customLeisurePlaces = (STORE.settings.customLeisurePlaces || []).filter(x => x.id !== b.dataset.id);
+      saveStore(false, ["settings"]); renderAdmSettings(); renderAdmDisplaySafe();
+    }));
+
+    // --- Janazah Committee Contacts Listener ---
+    const jzSave = document.getElementById("jz-save");
+    if (jzSave) jzSave.addEventListener("click", async () => {
+      const coordinator = document.getElementById("jz-coord").value.trim();
+      const phone = normalizeNorwayPhone(document.getElementById("jz-phone").value.trim()) || document.getElementById("jz-phone").value.trim();
+      const email = document.getElementById("jz-email").value.trim();
+      const cemTxt = document.getElementById("jz-cem").value.trim();
+      resetTranslateReport();
+      const trCem = cemTxt ? await autoTranslateToAllLangs(cemTxt, lang) : (jz.cemeteryNote || DEFAULT_JANAZAH_CONFIG.cemeteryNote);
+      const warn = formatTranslateWarning(lang);
+      STORE.settings.janazah = {
+        coordinator: coordinator || DEFAULT_JANAZAH_CONFIG.coordinator,
+        phone,
+        email: email || "post@norkultursenter.no",
+        cemeteryNote: cemTxt ? { ...(jz.cemeteryNote || {}), ...trCem, [lang]: cemTxt } : trCem
+      };
+      saveStore(false, ["settings"]);
+      alert(warn || tAdm("savedOk"));
+    });
+
+    // --- Harstad Fuel Stations Save Listener ---
+    const fuelSaveBtn = document.getElementById("adm-fuel-save");
+    if (fuelSaveBtn) fuelSaveBtn.addEventListener("click", () => {
+      const nowIso = new Date().toISOString();
+      const stations = STORE.settings.fuelStations || [];
+      stations.forEach(fs => {
+        const dInp = box.querySelector(`.adm-fs-diesel[data-id="${fs.id}"]`);
+        const pInp = box.querySelector(`.adm-fs-petrol[data-id="${fs.id}"]`);
+        const dVal = dInp ? Number(dInp.value) : NaN;
+        const pVal = pInp ? Number(pInp.value) : NaN;
+        let changed = false;
+        if (Number.isFinite(dVal) && dVal >= 12 && dVal <= 45 && Math.abs(dVal - Number(fs.diesel || 0)) > 0.001) {
+          fs.diesel = Math.round(dVal * 100) / 100;
+          changed = true;
+        }
+        if (Number.isFinite(pVal) && pVal >= 12 && pVal <= 45 && Math.abs(pVal - Number(fs.petrol95 || 0)) > 0.001) {
+          fs.petrol95 = Math.round(pVal * 100) / 100;
+          changed = true;
+        }
+        if (changed) {
+          fs.updatedAt = nowIso;
+          fs.updatedBy = "Admin";
+        }
+      });
+      STORE.settings.fuelStations = stations;
+      if (window.NKS_STORE && typeof window.NKS_STORE.pushAllFuelToFirestore === "function") {
+        window.NKS_STORE.pushAllFuelToFirestore();
+      }
+      saveStore(false, ["settings"]);
+      alert(tAdm("savedOk"));
+    });
+
+    // --- Interactive Guides Video Links Save Listener ---
+    const gvSaveBtn = document.getElementById("adm-gv-save");
+    if (gvSaveBtn) gvSaveBtn.addEventListener("click", () => {
+      const nextGv = { islam: {}, wudu: {}, prayer: {} };
+      box.querySelectorAll(".adm-gv-inp").forEach(inp => {
+        const gk = inp.dataset.gk;
+        const gl = inp.dataset.gl;
+        if (nextGv[gk] && gl) {
+          nextGv[gk][gl] = (inp.value || "").trim().slice(0, 200);
+        }
+      });
+      STORE.settings.guideVideos = nextGv;
+      logAdminAction("guide_videos_save", "Updated interactive guide video links");
+      saveStore(false, ["settings"]);
+      alert(tAdm("savedOk"));
+    });
+  }
+
+
+  // ---- TAB: GREETINGS & CONDOLENCES (Create + Edit + Replace Image + Delete) ----
+
+  let _openDisplayGroups = new Set(["sections", "services"]);
+  let _displayPendingChanges = 0;
+  let _displayLastSavedMsg = "";
+  let _displayLastSavedType = "success";
+
+  function renderAdmDisplay() {
+    const box = document.getElementById("adm-display");
+    if (!box) return;
+    if (!hasPermission("adm-display")) {
+      box.innerHTML = "";
+      return;
+    }
+
+    const lang = getLang();
+    STORE.visibility = mergeVisibility(STORE.visibility);
+    const vis = STORE.visibility;
+
+    const D_I18N = {
+      nb: {
+        head: "👁️ Full kontroll over visning & innhold på nettstedet",
+        intro: "Kryss av for det som skal vises på nettstedet, og fjern avkryssingen for å skjule det umiddelbart. Gjelder både hele seksjoner og hvert enkelt element (nyheter, nyhetsstripe, bønnetider, helligdager, ikoner, galleri m.m.).",
+        btnResetAll: "🔄 Vis alt (tilbakestill standard)",
+        btnAll: "☑️ Vis alle",
+        btnNone: "☐ Skjul alle",
+        gSections: "1. Hovedseksjoner på nettstedet (samlet)",
+        gServices: "2. Hurtigikoner & tjenester (forside, meny & bunntekst)",
+        gPrayer: "3. Bønnetider – kort, elementer & hver enkelt bønn",
+        gHolidays: "4. Helligdager, skoleruta & islamske høytider (samlet & detaljert)",
+        gNews: "5. Nyheter & aktiviteter (hvert enkelt innlegg)",
+        gTickerDhikr: "6. Nyhetsstripe & dhikr/påminnelser (detaljert)",
+        gGreetingsPillars: "7. Hilsener/kondolanser & fellesskapskort (detaljert)",
+        gTools: "8. Donasjonskampanjer, Harstad-guide & halal-steder",
+        gGalleryBoard: "9. Bilde-/videogalleri & styremedlemmer",
+        secTicker: "📢 Nyhetsstripe", secCurrency: "💱 Valutakurser (NOK/USD/EUR)",
+        secPrayerCard: "🕌 Bønnetidskort (hele kortet)", secCarousel: "🖼️ Hovedkarusell (bilder)",
+        secWisdom: "✨ Påminnelse- & dhikr-boks", secIcons: "⚡ Hurtigikoner (hele raden)",
+        secPillars: "🏛️ Fellesskap & kjerneaktiviteter", secNews: "📰 Siste nyheter & aktiviteter (hele seksjonen)",
+        secGreetings: "💐 Hilsener & kondolanser (hele seksjonen)", secDealsAlert: "🏷️ Tilbudsvarsel på forsiden (forsvinner etter visning)", autoGalNews: "🖼️ Lagre nyhetsbilder automatisk i galleriet (med tittel & dato)", dealsSub: "Lokale tilbud i Harstad:", wkDealsGlobal: "📰 Vis ukens kundeaviser (automatisk mandagsvarsel)", wkStoresSub: "Butikker i «Ukens kundeaviser»:",
+        prClock: "🕒 Digital klokke (Harstad)", prHolBar: "🗓️ Helligdagsstripe i bønnekortet",
+        prWeather: "⛅ Vær, soloppgang & solnedgang", prMonthly: "📅 Knapp for Månedsplan (utskrift)",
+        prIqamah: "⏱️ Iqamah-tider (+min)",
+        holCatNo: "🇳🇴 Alle offentlige helligdager (Norge)", holCatSch: "🏫 Hele skoleruta & skoleferier", holCatIsl: "🌙 Alle islamske høytider & merkedager",
+        holItemsSub: "Enkeltdager (fjern hake for å skjule en spesifikk dag):",
+        builtinDhikr: "✨ Vis de 30 innebygde påminnelsene",
+        campGlobal: "🎯 Vis donasjonskampanjer i «Støtt oss»",
+        hgTabsSub: "Faner i Harstad-guiden:",
+        hgTabServ: "🏛️ Offentlige tjenester", hgTabKids: "🎿 Barn & BUA", hgTabLeisure: "🏖️ Familie, parker & strender", hgTabHalal: "🥩 Halal & matbutikker", hgTabTrans: "🚌 Transport & vinter",
+        photosSub: "Bildealbum:", videosSub: "Videogalleri:", boardSub: "Styremedlemmer:",
+        sv: { membership: "Medlemskap (BankID)", donate: "Støtt oss (Vipps)", bylaws: "Vedtekter", mosque: "Vår moské", gallery: "Galleri", quranReader: "Den hellige Koranen", quranSchool: "Koranskolen", board: "Styret", about: "Om senteret", encyclopedia: "Islamsk leksikon", deals: "Tilbud i Harstad", harstadGuide: "Guide til Harstad & Halal", janazah: "Gravferd & Janazah", zakat: "Zakat- & Fitr-kalkulator", contact: "Kontakt & Hjelp" },
+        resetConfirm: "Vil du vise alle seksjoner, elementer, bønnetider og helligdager igjen?"
+      },
+      en: {
+        head: "👁️ Full Website Display & Visibility Control (Super Admin Only)",
+        intro: "Check any section or individual item to display it on the website, or uncheck to hide it immediately. Works globally and granularly across News, Ticker, Prayer Times, Holidays, Quick Icons, Gallery, and more.",
+        btnResetAll: "🔄 Show Everything (Reset Defaults)",
+        btnAll: "☑️ Show All",
+        btnNone: "☐ Hide All",
+        gSections: "1. Main Website Sections (Global)",
+        gServices: "2. Quick Icons & Services (Homepage, Menu & Footer)",
+        gPrayer: "3. Prayer Times Card – Elements & Individual Prayers",
+        gHolidays: "4. Public Holidays, School Calendar & Eids (Global & Granular)",
+        gNews: "5. News & Activities (Individual Posts)",
+        gTickerDhikr: "6. News Ticker & Dhikr / Reminders (Granular)",
+        gGreetingsPillars: "7. Social Occasions & Community Cards (Granular)",
+        gTools: "8. Donation Campaigns, Harstad Guide Tabs & Halal Places",
+        gGalleryBoard: "9. Photo/Video Gallery & Board Members",
+        secTicker: "📢 News Ticker", secCurrency: "💱 Currency Exchange Strip",
+        secPrayerCard: "🕌 Prayer Times Card (Entire Card)", secCarousel: "🖼️ Main Hero Carousel",
+        secWisdom: "✨ Daily Reminder & Dhikr Box", secIcons: "⚡ Quick Icons Bar (Entire Row)",
+        secPillars: "🏛️ Community Overview Section", secNews: "📰 Latest News & Activities (Entire Section)",
+        secGreetings: "💐 Greetings & Condolences (Entire Section)", secDealsAlert: "🏷️ Homepage Deals Alert Strip (hides after viewed)", autoGalNews: "🖼️ Auto-save news images to Gallery (with title & date)", dealsSub: "Local Harstad Deals:", wkDealsGlobal: "📰 Show Weekly Store Flyers (auto Monday alert)", wkStoresSub: "Weekly Flyer Stores:",
+        prClock: "🕒 Live Digital Clock", prHolBar: "🗓️ Holiday Indicator inside Prayer Card",
+        prWeather: "⛅ Weather, Sunrise & Sunset", prMonthly: "📅 Monthly Plan Print Button",
+        prIqamah: "⏱️ Iqamah Offset Times (+min)",
+        holCatNo: "🇳🇴 All Norwegian Public Holidays", holCatSch: "🏫 All School Calendar Dates", holCatIsl: "🌙 All Islamic Eids & Occasions",
+        holItemsSub: "Individual Dates (uncheck to hide a specific date):",
+        builtinDhikr: "✨ Show 30 Built-in Reminders",
+        campGlobal: "🎯 Show Fundraising Campaigns in Donate Modal",
+        hgTabsSub: "Harstad Guide Tabs:",
+        hgTabServ: "🏛️ Public Services", hgTabKids: "🎿 Kids & BUA", hgTabLeisure: "🏖️ Family Parks & Beaches", hgTabHalal: "🥩 Halal & Groceries", hgTabTrans: "🚌 Transport & Winter",
+        photosSub: "Photo Album:", videosSub: "Video Gallery:", boardSub: "Board Members:",
+        sv: { membership: "Membership (BankID)", donate: "Donate (Vipps)", bylaws: "Bylaws", mosque: "Our Mosque", gallery: "Gallery", quranReader: "The Holy Quran", quranSchool: "Quran School", board: "Board", about: "About Center", encyclopedia: "Islamic Encyclopedia", deals: "Harstad Deals", harstadGuide: "Harstad & Halal Guide", janazah: "Janazah & Burial", zakat: "Zakat & Fitr Calculator", contact: "Contact & Help" },
+        resetConfirm: "Restore visibility for all sections, posts, prayers, and holidays?"
+      },
+      ar: {
+        head: "👁️ التحكم الشامل بما يظهر على الموقع إجمالاً وتفصيلاً (حصرياً لـ admin)",
+        intro: "حدّد المربع بجانب أي قسم أو عنصر ليظهر فوراً في الموقع، أو أزل التحديد لإخفائه دون حذفه. يشمل التحكم الكامل بالأقسام العامة وكل خبر ونشاط، وشريط الأخبار، ومواقيت الصلاة، والعطلات الرسمية والمدرسية والأعياد، والأيقونات السريعة، والمعرض، ومجلس الإدارة.",
+        btnResetAll: "🔄 إظهار الكل (إعادة الضبط الافتراضي)",
+        btnAll: "☑️ إظهار الكل",
+        btnNone: "☐ إخفاء الكل",
+        gSections: "1. الأقسام الرئيسية للموقع (بشكل إجمالي)",
+        gServices: "2. الأيقونات السريعة والخدمات (الرئيسية والقائمة المنسدلة والتذييل)",
+        gPrayer: "3. مواقيت الصلاة (البطاقة وعناصرها وكل صلاة بالتفصيل)",
+        gHolidays: "4. جدول العطلات والإجازات (إجمالي بالتصنيف وتفصيلي لكل عطلة)",
+        gNews: "5. الأخبار والأنشطة بالتفصيل (تحديد كل خبر أو نشاط)",
+        gTickerDhikr: "6. شريط الأخبار المتحرك والأذكار بالتفصيل",
+        gGreetingsPillars: "7. المناسبات الاجتماعية (التهاني والتعازي) وبطاقات المجتمع",
+        gTools: "8. حملات التبرع وتبويبات دليل هارستاد والمحلات الحلال",
+        gGalleryBoard: "9. معرض الصور والفيديو وأعضاء مجلس الإدارة",
+        secTicker: "📢 شريط الأخبار المتحرك", secCurrency: "💱 شريط أسعار الصرف (NOK/USD/EUR)",
+        secPrayerCard: "🕌 بطاقة مواقيت الصلاة بالكامل", secCarousel: "🖼️ المعرض الرئيسي المتحرك للصور",
+        secWisdom: "✨ مربع الأذكار والتذكيرات العشوائية", secIcons: "⚡ شريط الأيقونات السريعة بالكامل",
+        secPillars: "🏛️ قسم «نبذة عن المجتمع وبرامجنا»", secNews: "📰 قسم «الأخبار والأنشطة» بالكامل",
+        secGreetings: "💐 قسم «مناسبات اجتماعية» بالكامل", secDealsAlert: "🏷️ تنبيه العروض بالصفحة الرئيسية (يختفي بعد الاطلاع)", autoGalNews: "🖼️ حفظ صور الأخبار والأنشطة تلقائياً في المعرض (مع العنوان والتاريخ)", dealsSub: "العروض المحلية المضافة يدوياً:", wkDealsGlobal: "📰 عرض نشرات هذا الأسبوع لمتاجر هارستاد (تنبيه تلقائي كل إثنين)", wkStoresSub: "متاجر نشرات الأسبوع:",
+        prClock: "🕒 الساعة الرقمية الحية", prHolBar: "🗓️ شريط العطلات داخل بطاقة الصلاة",
+        prWeather: "⛅ الطقس والشروق والغروب", prMonthly: "📅 زر «الخطة الشهرية للطباعة»",
+        prIqamah: "⏱️ أوقات الإقامة (+دقيقة)",
+        holCatNo: "🇳🇴 جميع العطلات الرسمية في النرويج", holCatSch: "🏫 جميع تواريخ الدراسة والعطل المدرسية", holCatIsl: "🌙 جميع الأعياد والمناسبات الإسلامية",
+        holItemsSub: "التحكم التفصيلي بكل عطلة ومناسبة (أزل التحديد لإخفائها):",
+        builtinDhikr: "✨ عرض الأذكار والتذكيرات الـ 30 الجاهزة",
+        campGlobal: "🎯 عرض حملات التبرع بشريط التقدّم في نافذة التبرع",
+        hgTabsSub: "تبويبات دليل هارستاد:",
+        hgTabServ: "🏛️ الخدمات الأساسية", hgTabKids: "🎿 الأطفال و BUA", hgTabLeisure: "🏖️ ترفيه الأسرة والحدائق والشواطئ", hgTabHalal: "🥩 المحلات الحلال", hgTabTrans: "🚌 المواصلات والشتاء",
+        photosSub: "ألبوم الصور:", videosSub: "معرض الفيديو:", boardSub: "أعضاء مجلس الإدارة:",
+        sv: { membership: "العضوية (BankID)", donate: "ادعمنا (Vipps)", bylaws: "النظام الأساسي", mosque: "مسجدنا والقبلة", gallery: "المعرض", quranReader: "القرآن الكريم", quranSchool: "مدرسة القرآن", board: "مجلس الإدارة", about: "عن المركز", encyclopedia: "الموسوعة الإسلامية", deals: "عروض وتخفيضات هارستاد", harstadGuide: "دليل هارستاد والحلال", janazah: "دليل الجنائز والدفن", zakat: "حاسبة الزكاة والفطر", contact: "اتصل بنا وطلب المساعدة" },
+        resetConfirm: "هل تريد إعادة إظهار جميع الأقسام والعناصر ومواقيت الصلاة والعطل على الموقع؟"
+      },
+      ur: {
+        head: "👁️ ویب سائٹ کے ڈسپلے اور ظہور کا مکمل کنٹرول (صرف admin)",
+        intro: "ویب سائٹ پر دکھانے کے لیے کسی بھی سیکشن یا آئٹم پر نشان لگائیں، یا فوراً چھپانے کے لیے نشان ہٹائیں۔",
+        btnResetAll: "🔄 سب دکھائیں (ڈیفالٹ بحال کریں)",
+        btnAll: "☑️ سب دکھائیں", btnNone: "☐ سب چھپائیں",
+        gSections: "1. ویب سائٹ کے مرکزی سیکشنز", gServices: "2. فوری آئیکونز اور خدمات",
+        gPrayer: "3. نماز کے اوقات (کارڈ اور ہر نماز)", gHolidays: "4. تعطیلات، اسکول کیلنڈر اور عیدیں",
+        gNews: "5. خبریں اور سرگرمیاں (انفرادی)", gTickerDhikr: "6. نیوز ٹکر اور اذکار",
+        gGreetingsPillars: "7. مبارکباد/تعزیت اور کمیونٹی کارڈز", gTools: "8. عطیات مہمات، ہارسٹاڈ گائیڈ اور حلال",
+        gGalleryBoard: "9. گیلری اور بورڈ ارکان",
+        secTicker: "📢 نیوز ٹکر", secCurrency: "💱 کرنسی ریٹس", secPrayerCard: "🕌 نماز کارڈ",
+        secCarousel: "🖼️ مین سلائیڈر", secWisdom: "✨ روزانہ اذکار", secIcons: "⚡ فوری آئیکونز",
+        secPillars: "🏛️ کمیونٹی سیکشن", secNews: "📰 خبریں اور سرگرمیاں", secGreetings: "💐 مبارکباد اور تعزیت", secDealsAlert: "🏷️ ہوم پیج پر آفرز الرٹ", autoGalNews: "🖼️ خبروں کی تصاویر خودکار گیلری میں محفوظ کریں", dealsSub: "مقامی آفرز:", wkDealsGlobal: "📰 ہفتہ وار دکانوں کے اشتہارات دکھائیں", wkStoresSub: "ہفتہ وار دکانیں:",
+        prClock: "🕒 ڈیجیٹل گھڑی", prHolBar: "🗓️ تعطیلات بار", prWeather: "⛅ موسم اور طلوع/غروب",
+        prMonthly: "📅 ماہانہ شیڈول بٹن", prIqamah: "⏱️ اقامت کے اوقات",
+        holCatNo: "🇳🇴 تمام سرکاری تعطیلات", holCatSch: "🏫 تمام اسکول تعطیلات", holCatIsl: "🌙 تمام اسلامی عیدیں",
+        holItemsSub: "انفرادی تعطیلات:", builtinDhikr: "✨ 30 پہلے سے موجود اذکار دکھائیں",
+        campGlobal: "🎯 عطیات مہمات دکھائیں", hgTabsSub: "ہارسٹاڈ گائیڈ ٹیبز:",
+        hgTabServ: "🏛️ خدمات", hgTabKids: "🎿 بچے اور BUA", hgTabLeisure: "🏖️ خاندانی تفریح اور پارکس", hgTabHalal: "🥩 حلال", hgTabTrans: "🚌 ٹرانسپورٹ",
+        photosSub: "تصاویر:", videosSub: "ویڈیوز:", boardSub: "بورڈ ارکان:",
+        sv: { membership: "رکنیت", donate: "عطیات", bylaws: "آئین", mosque: "مسجد", gallery: "گیلری", quranReader: "قرآنِ کریم", quranSchool: "قرآن اسکول", board: "بورڈ", about: "مرکز", encyclopedia: "اسلامی انسائیکلوپیڈیا", deals: "ہارسٹاڈ آفرز", harstadGuide: "ہارسٹاڈ گائیڈ", janazah: "جنازہ گائیڈ", zakat: "زکوٰۃ کیلکولیٹر", contact: "رابطہ" },
+        resetConfirm: "کیا آپ تمام سیکشنز اور آئٹمز کو دوبارہ ظاہر کرنا چاہتے ہیں؟"
+      },
+      fa: {
+        head: "👁️ کنترل کامل نمایش و پنهان‌سازی وب‌سایت (فقط admin)",
+        intro: "هر بخش یا مورد را برای نمایش تیک بزنید یا برای پنهان‌کردن فوری تیک آن را بردارید.",
+        btnResetAll: "🔄 نمایش همه (بازگشت به پیش‌فرض)",
+        btnAll: "☑️ نمایش همه", btnNone: "☐ پنهان‌کردن همه",
+        gSections: "۱. بخش‌های اصلی وب‌سایت", gServices: "۲. آیکون‌های سریع و خدمات",
+        gPrayer: "۳. اوقات نماز (کارت و هر نماز)", gHolidays: "۴. رخصتی‌ها، تقویم مکتب و اعیاد",
+        gNews: "۵. اخبار و فعالیت‌ها (تک‌تک)", gTickerDhikr: "۶. نوار اخبار و اذکار",
+        gGreetingsPillars: "۷. مناسبت‌های اجتماعی و کارت‌های جامعه", gTools: "۸. کمپاین‌ها، راهنمای هارستاد و حلال",
+        gGalleryBoard: "۹. گالری و اعضای هیئت مدیره",
+        secTicker: "📢 نوار اخبار", secCurrency: "💱 نرخ اسعار", secPrayerCard: "🕌 کارت اوقات نماز",
+        secCarousel: "🖼️ سلایدر اصلی", secWisdom: "✨ اذکار روزانه", secIcons: "⚡ آیکون‌های سریع",
+        secPillars: "🏛️ بخش جامعه", secNews: "📰 اخبار و فعالیت‌ها", secGreetings: "💐 مناسبت‌های اجتماعی", secDealsAlert: "🏷️ اعلان تخفیف در صفحه اصلی", autoGalNews: "🖼️ ذخیره خودکار تصاویر اخبار در گالری", dealsSub: "تخفیف‌های محلی:", wkDealsGlobal: "📰 نمایش مجله‌های تخفیف هفتگی", wkStoresSub: "فروشگاه‌های هفتگی:",
+        prClock: "🕒 ساعت دیجیتال", prHolBar: "🗓️ نوار رخصتی‌ها", prWeather: "⛅ آب‌وهوا و طلوع/غروب",
+        prMonthly: "📅 دکمه جدول ماهانه", prIqamah: "⏱️ اوقات اقامت",
+        holCatNo: "🇳🇴 همه رخصتی‌های رسمی ناروی", holCatSch: "🏫 همه رخصتی‌های مکاتب", holCatIsl: "🌙 همه اعیاد اسلامی",
+        holItemsSub: "مناسبت‌های فردی:", builtinDhikr: "✨ نمایش ۳۰ ذکر آماده",
+        campGlobal: "🎯 نمایش کمپاین‌های کمک مالی", hgTabsSub: "تب‌های راهنمای هارستاد:",
+        hgTabServ: "🏛️ خدمات", hgTabKids: "🎿 کودکان و BUA", hgTabLeisure: "🏖️ تفریح خانواده و پارک", hgTabHalal: "🥩 حلال", hgTabTrans: "🚌 ترانسپورت",
+        photosSub: "تصاویر:", videosSub: "ویدیوها:", boardSub: "اعضای هیئت مدیره:",
+        sv: { membership: "عضویت", donate: "کمک مالی", bylaws: "اساسنامه", mosque: "مسجد", gallery: "گالری", quranReader: "قرآن کریم", quranSchool: "مکتب قرآن", board: "هیئت مدیره", about: "مرکز", encyclopedia: "دانشنامه اسلامی", deals: "تخفیف‌های هارستاد", harstadGuide: "راهنمای هارستاد", janazah: "راهنمای جنازه", zakat: "ماشین‌حساب زکات", contact: "تماس" },
+        resetConfirm: "آیا می‌خواهید تمام بخش‌ها و موارد را دوباره نمایان کنید؟"
+      },
+      ps: {
+        head: "👁️ د ویب‌سایټ د ښودنې او پټولو بشپړ کنټرول (یوازې admin)",
+        intro: "د ښودلو لپاره هره برخه یا توکی نښه کړئ او د پټولو لپاره یې نښه لرې کړئ.",
+        btnResetAll: "🔄 ټول وښایاست (اصلي حالت)",
+        btnAll: "☑️ ټول وښایاست", btnNone: "☐ ټول پټ کړئ",
+        gSections: "۱. د ویب‌سایټ اصلي برخې", gServices: "۲. چټک آیکونونه او خدمات",
+        gPrayer: "۳. د لمانځه وختونه", gHolidays: "۴. رخصتۍ، ښوونځی او اخترونه",
+        gNews: "۵. خبرونه او فعالیتونه", gTickerDhikr: "۶. د خبرونو پټۍ او اذکار",
+        gGreetingsPillars: "۷. ټولنیز مناسبتونه او د ټولنې کارډونه", gTools: "۸. کمپاینونه، د هارسټاد لارښود او حلال",
+        gGalleryBoard: "۹. ګالري او اداري پلاوی",
+        secTicker: "📢 د خبرونو پټۍ", secCurrency: "💱 د اسعارو بیې", secPrayerCard: "🕌 د لمانځه کارډ",
+        secCarousel: "🖼️ اصلي سلایډر", secWisdom: "✨ ورځني اذکار", secIcons: "⚡ چټک آیکونونه",
+        secPillars: "🏛️ د ټولنې برخه", secNews: "📰 خبرونه او فعالیتونه", secGreetings: "💐 ټولنیز مناسبتونه", secDealsAlert: "🏷️ د تخفیف خبرتیا", autoGalNews: "🖼️ د خبرونو انځورونه اتومات ګالري کې خوندي کول", dealsSub: "سیمه‌ییز تخفیفونه:", wkDealsGlobal: "📰 اوونیز تخفیفونه ښودل", wkStoresSub: "اوونیز پلورنځي:",
+        prClock: "🕒 ډیجیټل ساعت", prHolBar: "🗓️ د رخصتیو پټۍ", prWeather: "⛅ هوا او لمر ختل/لوېدل",
+        prMonthly: "📅 میاشتنی مهالوېش", prIqamah: "⏱️ د اقامت وختونه",
+        holCatNo: "🇳🇴 ټولې رسمي رخصتۍ", holCatSch: "🏫 د ښوونځیو رخصتۍ", holCatIsl: "🌙 ټول اسلامي اخترونه",
+        holItemsSub: "جلا رخصتۍ:", builtinDhikr: "✨ ۳۰ چمتو اذکار ښودل",
+        campGlobal: "🎯 د مرستو کمپاینونه ښودل", hgTabsSub: "د هارسټاد لارښود برخې:",
+        hgTabServ: "🏛️ خدمات", hgTabKids: "🎿 ماشومان او BUA", hgTabLeisure: "🏖️ کورنۍ تفریح او پارکونه", hgTabHalal: "🥩 حلال", hgTabTrans: "🚌 ترانسپورت",
+        photosSub: "انځورونه:", videosSub: "ویډیوګانې:", boardSub: "اداري پلاوی:",
+        sv: { membership: "غړیتوب", donate: "مرستې", bylaws: "اساسنامه", mosque: "جومات", gallery: "ګالري", quranReader: "قرآن کریم", quranSchool: "د قرآن مدرسه", board: "پلاوی", about: "مرکز", encyclopedia: "اسلامي پوهنغونډ", deals: "تخفیفونه", harstadGuide: "د هارسټاد لارښود", janazah: "د جنازې لارښود", zakat: "د زکات محاسبه", contact: "اړیکه" },
+        resetConfirm: "آیا غواړئ ټولې برخې او توکي بېرته ښکاره کړئ؟"
+      },
+      so: {
+        head: "👁️ Maamulka Muuqashada Bogga oo Dhan (admin keliya)",
+        intro: "Calaamadee qaybta ama shayga aad rabto inuu ka muuqdo bogga, ama ka saar calaamadda si aad u qariso isla markiiba.",
+        btnResetAll: "🔄 Muuji Dhammaan",
+        btnAll: "☑️ Muuji dhammaan", btnNone: "☐ Qari dhammaan",
+        gSections: "1. Qaybaha Guud ee Bogga", gServices: "2. Astaamaha & Adeegyada",
+        gPrayer: "3. Waqtiyada Salaadda", gHolidays: "4. Fasaxyada, Dugsiga & Ciidaha",
+        gNews: "5. Wararka & Hawlaha (mid mid)", gTickerDhikr: "6. Xariijinta Wararka & Dikriga",
+        gGreetingsPillars: "7. Hambalyo/Tacsi & Kaararka Bulshada", gTools: "8. Ololaha Tabaruca & Hagaha Harstad",
+        gGalleryBoard: "9. Sawirrada, Muuqaallada & Guddiga",
+        secTicker: "📢 Xariijinta Wararka", secCurrency: "💱 Sarifka Lacagaha", secPrayerCard: "🕌 Kaarka Salaadda",
+        secCarousel: "🖼️ Bandhigga Sawirrada", secWisdom: "✨ Sanduuqa Dikriga", secIcons: "⚡ Astaamaha Degdegga",
+        secPillars: "🏛️ Qaybta Bulshada", secNews: "📰 Wararka & Hawlaha", secGreetings: "💐 Hambalyo & Tacsi", secDealsAlert: "🏷️ Ogeysiiska Qiimo-dhimista", autoGalNews: "🖼️ Ku kaydi sawirrada wararka si toos ah", dealsSub: "Qiimo-dhimista Maxalliga ah:", wkDealsGlobal: "📰 Muuji wargeysyada toddobaadkan", wkStoresSub: "Dukaamada Toddobaadkan:",
+        prClock: "🕒 Saacadda", prHolBar: "🗓️ Xariijinta Fasaxyada", prWeather: "⛅ Cimilada & Qorraxda",
+        prMonthly: "📅 Qorshaha Bisha", prIqamah: "⏱️ Iqaamada",
+        holCatNo: "🇳🇴 Fasaxyada Norway", holCatSch: "🏫 Jadwalka Dugsiga", holCatIsl: "🌙 Ciidaha Islaamka",
+        holItemsSub: "Maalmaha gaarka ah:", builtinDhikr: "✨ Muuji 30-ka xusuusin",
+        campGlobal: "🎯 Muuji Ololayaasha Tabaruca", hgTabsSub: "Qaybaha Hagaha Harstad:",
+        hgTabServ: "🏛️ Adeegyada", hgTabKids: "🎿 Carruurta & BUA", hgTabLeisure: "🏖️ Madadaalada Qoyska", hgTabHalal: "🥩 Xalaal", hgTabTrans: "🚌 Gaadiidka",
+        photosSub: "Sawirro:", videosSub: "Muuqaallo:", boardSub: "Guddiga:",
+        sv: { membership: "Xubinnimo", donate: "Tabaruc", bylaws: "Xeerar", mosque: "Masjidka", gallery: "Sawirro", quranReader: "Quraanka", quranSchool: "Dugsiga Quraanka", board: "Guddiga", about: "Xarunta", encyclopedia: "Qaamuuska Islaamka", deals: "Qiimo-dhimis", harstadGuide: "Hagaha Harstad", janazah: "Janaasada", zakat: "Zakada", contact: "Xiriir" },
+        resetConfirm: "Ma rabtaa inaad dib u muujiso dhammaan qaybaha bogga?"
+      },
+      tr: {
+        head: "👁️ Site Görünürlük ve İçerik Kontrol Merkezi (Yalnızca admin)",
+        intro: "Sitede görünmesini istediğiniz bölüm veya tekil öğeleri işaretleyin; işareti kaldırdığınızda anında gizlenir.",
+        btnResetAll: "🔄 Tümünü Göster (Varsayılan)",
+        btnAll: "☑️ Tümünü Göster", btnNone: "☐ Tümünü Gizle",
+        gSections: "1. Ana Sayfa Bölümleri (Genel)", gServices: "2. Hızlı Simgeler & Hizmetler",
+        gPrayer: "3. Namaz Vakitleri Kartı & Tekil Vakitler", gHolidays: "4. Resmi Tatiller, Okul Takvimi & Bayramlar",
+        gNews: "5. Haberler & Etkinlikler (Tekil Kontrol)", gTickerDhikr: "6. Haber Bandı & Zikir/Hatırlatmalar",
+        gGreetingsPillars: "7. Tebrik/Taziye & Topluluk Kartları", gTools: "8. Bağış Kampanyaları, Harstad Rehberi & Helal",
+        gGalleryBoard: "9. Fotoğraf/Video Galerisi & Yönetim Kurulu",
+        secTicker: "📢 Haber Bandı", secCurrency: "💱 Döviz Kurları", secPrayerCard: "🕌 Namaz Vakitleri Kartı",
+        secCarousel: "🖼️ Ana Slayt", secWisdom: "✨ Günlük Zikir Kutusu", secIcons: "⚡ Hızlı Erişim Simgeleri",
+        secPillars: "🏛️ Topluluk Bölümü", secNews: "📰 Haberler & Etkinlikler", secGreetings: "💐 Tebrikler & Taziye", secDealsAlert: "🏷️ Ana Sayfa İndirim Uyarısı", autoGalNews: "🖼️ Haber görsellerini galeriye otomatik kaydet", dealsSub: "Yerel Fırsatlar:", wkDealsGlobal: "📰 Haftalık Mağaza Kataloglarını Göster", wkStoresSub: "Haftalık Katalog Mağazaları:",
+        prClock: "🕒 Dijital Saat", prHolBar: "🗓️ Tatil Bildirim Şeridi", prWeather: "⛅ Hava Durumu & Güneş",
+        prMonthly: "📅 Aylık İmsakiye Düğmesi", prIqamah: "⏱️ Kamet Süreleri",
+        holCatNo: "🇳🇴 Norveç Resmi Tatilleri", holCatSch: "🏫 Okul Takvimi", holCatIsl: "🌙 Dini Bayramlar",
+        holItemsSub: "Tekil Tatil ve Özel Günler:", builtinDhikr: "✨ 30 Hazır Hatırlatmayı Göster",
+        campGlobal: "🎯 Bağış Kampanyalarını Göster", hgTabsSub: "Harstad Rehberi Sekmeleri:",
+        hgTabServ: "🏛️ Kamu Hizmetleri", hgTabKids: "🎿 Çocuklar & BUA", hgTabLeisure: "🏖️ Aile Parkları & Plajlar", hgTabHalal: "🥩 Helal", hgTabTrans: "🚌 Ulaşım & Kış",
+        photosSub: "Fotoğraflar:", videosSub: "Videolar:", boardSub: "Yönetim Kurulu:",
+        sv: { membership: "Üyelik", donate: "Bağış", bylaws: "Tüzük", mosque: "Camimiz", gallery: "Galeri", quranReader: "Kur'an-ı Kerim", quranSchool: "Kur'an Okulu", board: "Yönetim", about: "Hakkımızda", encyclopedia: "İslam Ansiklopedisi", deals: "Harstad Fırsatları", harstadGuide: "Harstad & Helal", janazah: "Cenaze Rehberi", zakat: "Zekât & Fitre", contact: "İletişim" },
+        resetConfirm: "Tüm bölüm, haber, namaz vakti ve tatilleri tekrar görünür yapmak istiyor musunuz?"
+      },
+      ku: {
+        head: "👁️ Kontrola Tevahî ya Xuyabûna Malperê (Tenê admin)",
+        intro: "Her beş an hêmanê ku tu dixwazî li ser malperê xuya bibe nîşan bike, an nîşanê rake da ku yekser were veşartin.",
+        btnResetAll: "🔄 Hemûyan Nîşan Bide",
+        btnAll: "☑️ Hemûyan Nîşan Bide", btnNone: "☐ Hemûyan Veşêre",
+        gSections: "1. Beşên Sereke yên Malperê", gServices: "2. Îkonên Bilez & Xizmet",
+        gPrayer: "3. Demên Nimêjê (Kart & Her Nimêj)", gHolidays: "4. Betlane, Dibistan & Cejn",
+        gNews: "5. Nûçe & Çalakî (Yek bi Yek)", gTickerDhikr: "6. Şerîta Nûçeyan & Zikir",
+        gGreetingsPillars: "7. Pîrozbahî/Sersaxî & Kartên Civakê", gTools: "8. Kampanyayên Bexşê & Rêbera Harstad",
+        gGalleryBoard: "9. Galerî & Desteya Rêveber",
+        secTicker: "📢 Şerîta Nûçeyan", secCurrency: "💱 Nirxên Diravan", secPrayerCard: "🕌 Karta Nimêjê",
+        secCarousel: "🖼️ Wêneyên Sereke", secWisdom: "✨ Qutiya Zikirê", secIcons: "⚡ Îkonên Bilez",
+        secPillars: "🏛️ Beşa Civakê", secNews: "📰 Nûçe & Çalakî", secGreetings: "💐 Pîrozbahî & Sersaxî", secDealsAlert: "🏷️ Hişyariya Daxistinan li Serûpelê", autoGalNews: "🖼️ Wêneyên nûçeyan bixweber li galeriyê tomar bike", dealsSub: "Daxistinên Herêmî:", wkDealsGlobal: "📰 Katalogên Heftane Nîşan Bide", wkStoresSub: "Firoşgehên Kataloga Heftane:",
+        prClock: "🕒 Saeta Dîjîtal", prHolBar: "🗓️ Şerîta Betlaneyan", prWeather: "⛅ Hewa & Roj",
+        prMonthly: "📅 Plana Mehane", prIqamah: "⏱️ Îqame",
+        holCatNo: "🇳🇴 Betlaneyên Norwêcê", holCatSch: "🏫 Salnameya Dibistanê", holCatIsl: "🌙 Cejnên Îslamî",
+        holItemsSub: "Rojên Taybet:", builtinDhikr: "✨ 30 Bîranînên Amade Nîşan Bide",
+        campGlobal: "🎯 Kampanyayên Bexşê Nîşan Bide", hgTabsSub: "Beşên Rêbera Harstad:",
+        hgTabServ: "🏛️ Xizmet", hgTabKids: "🎿 Zarok & BUA", hgTabLeisure: "🏖️ Şahiyên Malbatê & Park", hgTabHalal: "🥩 Helal", hgTabTrans: "🚌 Veguhastin",
+        photosSub: "Wêne:", videosSub: "Vîdyo:", boardSub: "Desteya Rêveber:",
+        sv: { membership: "Endamtî", donate: "Bexş", bylaws: "Rêzikname", mosque: "Mizgeft", gallery: "Galerî", quranReader: "Qur'an", quranSchool: "Dibistana Quranê", board: "Deste", about: "Navend", encyclopedia: "Ansîklopediya Îslamî", deals: "Daxistinên Harstad", harstadGuide: "Rêbera Harstad", janazah: "Cenaze", zakat: "Zekat & Fitr", contact: "Têkilî" },
+        resetConfirm: "Tu dixwazî hemû beş û hêmanên malperê dîsa nîşan bidî?"
+      }
+    };
+    const L = D_I18N[lang] || D_I18N.nb;
+
+    const pill = (attrs, checked, labelHtml) => `
+      <label class="vis-check-pill ${checked ? "is-on" : "is-off"}">
+        <input type="checkbox" ${attrs} ${checked ? "checked" : ""} />
+        <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;">${labelHtml}</span>
+      </label>`;
+
+    // 1. Global Sections
+    const fuelSecLbl = {
+      nb: "⛽ Drivstoffpriser i Harstad (ved siden av valuta)",
+      en: "⛽ Harstad Fuel Prices (next to Currency)",
+      ar: "⛽ أسعار الوقود في هارستاد (بجانب أسعار الصرف)",
+      ur: "⛽ ہارسٹاڈ ایندھن کی قیمتیں (کرنسی کے ساتھ)",
+      fa: "⛽ قیمت تیل در هارستاد (کنار نرخ ارز)",
+      ps: "⛽ په هارسټاد کې د تیلو بیې (د اسعارو ترڅنګ)",
+      so: "⛽ Qiimaha Shidaalka Harstad (dhinaca sarifka)",
+      tr: "⛽ Harstad Akaryakıt Fiyatları (döviz yanında)",
+      ku: "⛽ Bihayên Şewatê li Harstad (li kêleka diravan)"
+    }[lang] || "⛽ Drivstoffpriser i Harstad";
+    const waLbl = ext9("waShare", lang);
+    const ftLegLbl = ext9("ftLegal", lang);
+    const secDefs = [
+      ["ticker", L.secTicker], ["currency", L.secCurrency], ["fuelPrices", fuelSecLbl], ["prayerCard", L.secPrayerCard],
+      ["heroCarousel", L.secCarousel], ["wisdom", L.secWisdom], ["quickIcons", L.secIcons],
+      ["pillars", L.secPillars], ["news", L.secNews], ["greetings", L.secGreetings],
+      ["dealsAlert", L.secDealsAlert], ["whatsappShare", waLbl], ["footerLegal", ftLegLbl],
+      ["annualArchive", ext9("annArch", lang)], ["boardCommittees", ext9("bdCommDisp", lang)],
+      ["installApp", ext9("installAppDisp", lang)]
+    ];
+    const secOn = secDefs.filter(([k]) => vis[k] !== false).length;
+
+    // 2. Quick Icons & Services
+    const svcKeys = ["membership", "donate", "bylaws", "mosque", "gallery", "quranReader", "encyclopedia", "quranSchool", "board", "about", "deals", "harstadGuide", "janazah", "zakat", "contact", "privacy", "sitemap"];
+    if (L.sv) {
+      L.sv.privacy = L.sv.privacy || tMain("footerPrivacy");
+      L.sv.sitemap = L.sv.sitemap || tMain("footerSitemap");
+    }
+    const svcOn = svcKeys.filter(k => vis.services[k] !== false).length;
+
+    // 3. Prayer Elements & Individual Prayers
+    const prElDefs = [
+      ["prayerClock", L.prClock], ["prayerHolidayBar", L.prHolBar],
+      ["prayerWeather", L.prWeather], ["prayerAdhan", ext9("prAdhan", lang)], ["prayerMonthlyBtn", L.prMonthly]
+    ];
+    const prRowDefs = [
+      ["fajr", tMain("fajr")], ["dhuhr", tMain("dhuhr")], ["asr", tMain("asr")],
+      ["maghrib", tMain("maghrib")], ["isha", tMain("isha")], ["jumuah", tMain("jumuah")],
+      ["iqamah", L.prIqamah]
+    ];
+    const prOn = prElDefs.filter(([k]) => vis[k] !== false).length + prRowDefs.filter(([k]) => vis.prayers[k] !== false).length;
+    const prTotal = prElDefs.length + prRowDefs.length;
+
+    // 4. Holidays (Categories + Granular Individual Holiday Catalog)
+    const hiddenHolSet = new Set(Array.isArray(vis.holidays.hiddenKeys) ? vis.holidays.hiddenKeys : []);
+    const holCatalog = (typeof window.NKS_GET_HOLIDAY_CATALOG === "function") ? window.NKS_GET_HOLIDAY_CATALOG(lang) : [];
+    const holOnCount = holCatalog.filter(h => !hiddenHolSet.has(h.holKey)).length;
+
+    // 5. News & Activities
+    const allNews = (STORE.news || []).slice().sort((a, b) => String((b && b.date) || "").localeCompare(String((a && a.date) || "")));
+    const newsOn = allNews.filter(n => n.visible !== false).length;
+
+    // 6. Ticker & Dhikr
+    const allTk = STORE.ticker || [];
+    const allDh = STORE.customWisdom || [];
+    const tkDhOn = allTk.filter(t => t.active !== false).length + allDh.filter(d => d.active !== false).length + (vis.showBuiltinWisdom !== false ? 1 : 0);
+    const tkDhTotal = allTk.length + allDh.length + 1;
+
+    // 7. Greetings & Pillars
+    const allGr = (STORE.greetings || []).slice().sort((a, b) => String((b && b.date) || "").localeCompare(String((a && a.date) || "")));
+    const allPl = (STORE.communitySection && STORE.communitySection.pillars) || [];
+    const grPlOn = allGr.filter(g => g.visible !== false).length + allPl.filter(p => p.visible !== false).length;
+    const grPlTotal = allGr.length + allPl.length;
+
+    // 8. Campaigns, Weekly & Local Deals, Harstad Tabs, Halal Places
+    const allCamp = (STORE.settings && STORE.settings.donationCampaigns) || [];
+    const allDeals = (STORE.settings && STORE.settings.deals) || [];
+    const hiddenWkSet = new Set(Array.isArray(vis.hiddenWeeklyStores) ? vis.hiddenWeeklyStores : []);
+    const allWkStores = (typeof window.NKS_GET_WEEKLY_DEAL_STORES === "function") ? window.NKS_GET_WEEKLY_DEAL_STORES() : [];
+    const allHalal = (STORE.settings && STORE.settings.halalPlaces) || [];
+    const hgPrepLbl = ext9("hgPrep", lang);
+    const hgTabDefs = [
+      ["services", L.hgTabServ],
+      ["newcomer", ({nb:"🧳 Ny i Harstad (30 dager)",en:"🧳 New in Harstad (30 Days)",ar:"🧳 القادم الجديد (30 يوماً)",so:"🧳 Cusub Harstad",tr:"🧳 Harstad'a Yeni Gelenler",ku:"🧳 Nû li Harstad",ur:"🧳 ہارسٹاڈ میں نئے افراد",fa:"🧳 تازه‌وارد در هارستاد",ps:"🧳 هارسټاد کې نوي کسان"})[lang] || "🧳 New in Harstad"],
+      ["rights", ({nb:"⚖️ Rettigheter (Skole & Jobb)",en:"⚖️ School & Work Rights",ar:"⚖️ الحقوق (المدرسة والعمل)",so:"⚖️ Xuquuqda (Dugsi & Shaqo)",tr:"⚖️ Okul & İş Hakları",ku:"⚖️ Maf (Dibistan & Kar)",ur:"⚖️ حقوق (اسکول و ملازمت)",fa:"⚖️ حقوق (مکتب و کار)",ps:"⚖️ حقوق (ښوونځی او کار)"})[lang] || "⚖️ School & Work Rights"],
+      ["kids", L.hgTabKids], ["leisure", L.hgTabLeisure], ["halal", L.hgTabHalal],
+      ["arctic", ({nb:"❄️ Arktisk vinter & sol",en:"❄️ Arctic Winter & Sun",ar:"❄️ الشتاء القطبي والشمس",so:"❄️ Jiilaalka Waqooyi",tr:"❄️ Kutup Kışı & Güneş",ku:"❄️ Zivistana Bakur",ur:"❄️ قطبی سردی اور سورج",fa:"❄️ زمستان قطبی و آفتاب",ps:"❄️ قطبي ژمی او لمر"})[lang] || "❄️ Arctic Winter"],
+      ["transport", L.hgTabTrans], ["preparedness", hgPrepLbl]
+    ];
+    const toolsOn = allCamp.filter(c => c.active !== false).length + allWkStores.filter(w => !hiddenWkSet.has(w.id)).length + allDeals.filter(d => d.visible !== false && d.active !== false).length + allHalal.filter(h => h.visible !== false).length + hgTabDefs.filter(([k]) => vis.harstadTabs[k] !== false).length;
+    const toolsTotal = allCamp.length + allWkStores.length + allDeals.length + allHalal.length + hgTabDefs.length;
+
+    // 9. Gallery, Board & Annual Transparency Archive
+    const allPh = (STORE.gallery && STORE.gallery.photos) || [];
+    const allVd = (STORE.gallery && STORE.gallery.videos) || [];
+    const allBd = STORE.board || [];
+    const allAa = (STORE.settings && STORE.settings.annualArchive) || [];
+    const gbOn = allPh.filter(p => p.visible !== false).length + allVd.filter(v => v.visible !== false).length + allBd.filter(b => b.visible !== false).length + allAa.filter(a => a.visible !== false).length;
+    const gbTotal = allPh.length + allVd.length + allBd.length + allAa.length;
+
+    const grp = (key, title, countTxt, innerHtml) => `
+      <details class="vis-group-card" data-vis-grp="${key}" ${_openDisplayGroups.has(key) ? "open" : ""}>
+        <summary>
+          <span>${escapeHtml(title)}</span>
+          <span class="vis-count-pill">${escapeHtml(countTxt)}</span>
+        </summary>
+        ${innerHtml}
+      </details>`;
+
+    const DISP_CONFIRM_9 = {
+      nb: {
+        btnSave: "💾 Bekreft & lagre endringer",
+        saving: "⏳ Lagrer og synkroniserer...",
+        dirty: (n) => `⚠️ ${n} ulagrede endringer — klikk «Bekreft & lagre» for å lagre til skyen`,
+        clean: "✅ Alle visningsinnstillinger er lagret",
+        savedOk: "✅ Alle visningsendringer ble bekreftet, lagret og synkronisert!",
+        savedLocal: "⚠️ Lagret lokalt i denne nettleseren (logg inn med Firebase-passord for skysynk).",
+        btnRestore: "↺ Gjenopprett siste sky-kopi",
+        confirmRestore: "Vil du gjenopprette siste stabile sikkerhetskopi fra skyen?"
+      },
+      en: {
+        btnSave: "💾 Confirm & Save Changes",
+        saving: "⏳ Saving & syncing...",
+        dirty: (n) => `⚠️ ${n} unconfirmed change(s) — click «Confirm & Save Changes» to commit`,
+        clean: "✅ All display settings are confirmed & saved",
+        savedOk: "✅ All display changes confirmed, saved, and synced to the cloud!",
+        savedLocal: "⚠️ Saved locally only (sign in with Firebase password to sync across devices).",
+        btnRestore: "↺ Restore Last Stable Snapshot",
+        confirmRestore: "Restore the last stable cloud snapshot now?"
+      },
+      ar: {
+        btnSave: "💾 تأكيد وحفظ التعديلات",
+        saving: "⏳ جارٍ التأكيد والحفظ...",
+        dirty: (n) => `⚠️ لديك (${n}) تعديلات بانتظار التأكيد — اضغط «تأكيد وحفظ التعديلات» لتثبيتها`,
+        clean: "✅ جميع إعدادات الإظهار والإخفاء محفوظة ومؤكّدة",
+        savedOk: "✅ تم تأكيد وحفظ جميع تعديلات الإظهار والإخفاء ومزامنتها بنجاح!",
+        savedLocal: "⚠️ تم التأكيد والحفظ محلياً فقط (سجّل الدخول بكلمة مرور Firebase للمزامنة السحابية).",
+        btnRestore: "↺ استعادة آخر نسخة سحابية مستقرة",
+        confirmRestore: "هل تريد استعادة آخر نسخة إعدادات سحابية مستقرة الآن؟"
+      },
+      so: {
+        btnSave: "💾 Xaqiiji oo Kaydi Isbeddellada",
+        saving: "⏳ Waa la kaydinayaa...",
+        dirty: (n) => `⚠️ ${n} isbeddel oo aan la xaqiijin — guji «Xaqiiji oo Kaydi»`,
+        clean: "✅ Dhammaan mîhengaha muuqashada waa la kaydiyay",
+        savedOk: "✅ Isbeddellada muuqashada waa la xaqiijiyay waana la kaydiyay!",
+        savedLocal: "⚠️ Waxaa lagu kaydiyay biraawsarkan keliya (ku gal Firebase).",
+        btnRestore: "↺ Soo celi nuqulkii u dambeeyay",
+        confirmRestore: "Ma rabtaa inaad soo celiso nuqulkii ugu dambeeyay ee xasilloon?"
+      },
+      tr: {
+        btnSave: "💾 Değişiklikleri Onayla ve Kaydet",
+        saving: "⏳ Kaydediliyor...",
+        dirty: (n) => `⚠️ ${n} onaylanmamış değişiklik — kaydetmek için «Onayla ve Kaydet»e tıklayın`,
+        clean: "✅ Tüm görünürlük ayarları onaylandı ve kaydedildi",
+        savedOk: "✅ Tüm görünürlük değişiklikleri onaylandı ve buluta kaydedildi!",
+        savedLocal: "⚠️ Yalnızca yerel olarak kaydedildi (bulut için Firebase şifresiyle giriş yapın).",
+        btnRestore: "↺ Son Kararlı Yedeği Geri Yükle",
+        confirmRestore: "Son kararlı bulut yedeği geri yüklensin mi?"
+      },
+      ku: {
+        btnSave: "💾 Guhertinan Piştrast bike û Tomar bike",
+        saving: "⏳ Tê tomarkirin...",
+        dirty: (n) => `⚠️ ${n} guhertinên ne-piştrastkirî — ji bo tomarkirinê bitikîne`,
+        clean: "✅ Hemû mîhengên xuyabûnê hatine tomarkirin",
+        savedOk: "✅ Hemû guhertinên xuyabûnê hatin piştrastkirin û tomarkirin!",
+        savedLocal: "⚠️ Tenê herêmî hat tomarkirin (ji bo ewrê bi Firebase têkeve).",
+        btnRestore: "↺ Kopiya Dawî ya Aram Vegerîne",
+        confirmRestore: "Tu dixwazî kopiya dawî ya aram a ewrê vegerînî?"
+      },
+      ur: {
+        btnSave: "💾 تبدیلیوں کی تصدیق اور محفوظ کریں",
+        saving: "⏳ محفوظ اور ہم آہنگ ہو رہا ہے...",
+        dirty: (n) => `⚠️ (${n}) تبدیلیاں تصدیق کی منتظر ہیں — محفوظ کرنے کے لیے بٹن دبائیں`,
+        clean: "✅ ڈسپلے کی تمام ترتیبات محفوظ اور تصدیق شدہ ہیں",
+        savedOk: "✅ ڈسپلے کی تمام تبدیلیاں تصدیق اور محفوظ کر دی گئیں!",
+        savedLocal: "⚠️ صرف مقامی طور پر محفوظ ہوئیں (کلاؤڈ کے لیے Firebase پاس ورڈ سے لاگ ان کریں)۔",
+        btnRestore: "↺ آخری مستحکم بیک اپ بحال کریں",
+        confirmRestore: "کیا آپ آخری مستحکم کلاؤڈ بیک اپ بحال کرنا چاہتے ہیں؟"
+      },
+      fa: {
+        btnSave: "💾 تأیید و ذخیره تغییرات",
+        saving: "⏳ در حال تأیید و ذخیره...",
+        dirty: (n) => `⚠️ (${n}) تغییر در انتظار تأیید — برای ثبت نهایی روی دکمه تأیید کلیک کنید`,
+        clean: "✅ همه تنظیمات نمایش ذخیره و تأیید شده‌اند",
+        savedOk: "✅ همه تغییرات نمایش با موفقیت تأیید، ذخیره و همگام شدند!",
+        savedLocal: "⚠️ فقط به‌صورت محلی ذخیره شد (برای همگام‌سازی ابری با رمز Firebase وارد شوید).",
+        btnRestore: "↺ بازیابی آخرین نسخه پایدار ابری",
+        confirmRestore: "آیا می‌خواهید آخرین نسخه پایدار ابری بازیابی شود؟"
+      },
+      ps: {
+        btnSave: "💾 بدلونونه تایید او ثبت کړئ",
+        saving: "⏳ تایید او ثبت کېږي...",
+        dirty: (n) => `⚠️ (${n}) بدلونونه د تایید په تمه دي — د ثبت لپاره تڼۍ کېکاږئ`,
+        clean: "✅ د ښکارېدو ټول تنظیمات ثبت او تایید شوي دي",
+        savedOk: "✅ د ښکارېدو ټول بدلونونه تایید، ثبت او همغږي شول!",
+        savedLocal: "⚠️ یوازې سیمه‌ییز ثبت شول (د کلاوډ لپاره د Firebase پټنوم سره ننوځئ).",
+        btnRestore: "↺ وروستۍ باثباته کلاوډ نسخه بېرته راولئ",
+        confirmRestore: "آیا غواړئ وروستۍ باثباته کلاوډ نسخه بېرته راولئ؟"
+      }
+    };
+    const DC = DISP_CONFIRM_9[lang] || DISP_CONFIRM_9.nb;
+    const isDirtyNow = _displayPendingChanges > 0;
+
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(L.head)}</h4>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${isSuperAdmin() ? `<button type="button" class="btn btn-outline btn-sm" id="adm-disp-restore-snap">${escapeHtml(DC.btnRestore)}</button>` : ""}
+          <button type="button" class="btn btn-gold btn-sm" id="adm-disp-reset-all">${escapeHtml(L.btnResetAll)}</button>
+        </div>
+      </div>
+
+      <div class="adm-display-confirm-bar ${isDirtyNow ? "is-dirty" : "is-clean"}" id="adm-disp-confirm-bar">
+        <div class="adm-display-confirm-info" id="adm-disp-dirty-badge">
+          ${escapeHtml(isDirtyNow ? DC.dirty(_displayPendingChanges) : DC.clean)}
+        </div>
+        <button type="button" class="btn ${isDirtyNow ? "btn-primary" : "btn-outline"} btn-sm" id="adm-disp-confirm-save">${escapeHtml(DC.btnSave)}</button>
+      </div>
+      <div id="adm-disp-status" class="alert-box alert-${escapeHtml(_displayLastSavedType)}" style="display:${_displayLastSavedMsg ? "block" : "none"};margin-bottom:10px;font-weight:700;">${escapeHtml(_displayLastSavedMsg)}</div>
+
+      <div class="alert-box alert-info" style="font-size:0.84rem;margin-bottom:12px;">${escapeHtml(L.intro)}</div>
+
+      ${grp("sections", L.gSections, `${secOn} / ${secDefs.length}`, `
+        <div class="vis-group-actions">
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="sections" data-val="1">${escapeHtml(L.btnAll)}</button>
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="sections" data-val="0">${escapeHtml(L.btnNone)}</button>
+        </div>
+        <div class="vis-check-grid">
+          ${secDefs.map(([k, lbl]) => pill(`data-v-sec="${k}"`, vis[k] !== false, escapeHtml(lbl))).join("")}
+        </div>
+      `)}
+
+      ${grp("services", L.gServices, `${svcOn} / ${svcKeys.length}`, `
+        <div class="vis-group-actions">
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="services" data-val="1">${escapeHtml(L.btnAll)}</button>
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="services" data-val="0">${escapeHtml(L.btnNone)}</button>
+        </div>
+        <div class="vis-check-grid">
+          ${svcKeys.map(k => pill(`data-v-svc="${k}"`, vis.services[k] !== false, escapeHtml((L.sv && L.sv[k]) || k))).join("")}
+        </div>
+        ${((STORE.settings && STORE.settings.fuelStations) || []).length ? `
+          <div style="margin-top:12px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">⛽ ${escapeHtml(ext9("fuelStSub", lang))}</div>
+          <div class="vis-check-grid">
+            ${((STORE.settings && STORE.settings.fuelStations) || []).map(st => {
+              const hiddenFs = new Set(Array.isArray(vis.hiddenFuelStations) ? vis.hiddenFuelStations : []);
+              return pill(`data-v-fuelst="${escapeHtml(st.id)}"`, !hiddenFs.has(st.id), `⛽ ${escapeHtml(st.name)}`);
+            }).join("")}
+          </div>` : ""}
+      `)}
+
+      ${grp("prayer", L.gPrayer, `${prOn} / ${prTotal}`, `
+        <div class="vis-group-actions">
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="prayer" data-val="1">${escapeHtml(L.btnAll)}</button>
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="prayer" data-val="0">${escapeHtml(L.btnNone)}</button>
+        </div>
+        <div class="vis-check-grid">
+          ${prElDefs.map(([k, lbl]) => pill(`data-v-sec="${k}"`, vis[k] !== false, escapeHtml(lbl))).join("")}
+          ${prRowDefs.map(([k, lbl]) => pill(`data-v-pr="${k}"`, vis.prayers[k] !== false, escapeHtml(lbl))).join("")}
+        </div>
+      `)}
+
+      ${grp("holidays", L.gHolidays, `${holOnCount} / ${holCatalog.length}`, `
+        <div class="vis-group-actions">
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="holidays" data-val="1">${escapeHtml(L.btnAll)}</button>
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="holidays" data-val="0">${escapeHtml(L.btnNone)}</button>
+        </div>
+        <div class="vis-check-grid">
+          ${pill('data-v-holcat="norway"', vis.holidays.norway !== false, escapeHtml(L.holCatNo))}
+          ${pill('data-v-holcat="school"', vis.holidays.school !== false, escapeHtml(L.holCatSch))}
+          ${pill('data-v-holcat="islamic"', vis.holidays.islamic !== false, escapeHtml(L.holCatIsl))}
+        </div>
+        ${holCatalog.length ? `
+          <div style="margin-top:12px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.holItemsSub)}</div>
+          <div class="vis-check-grid">
+            ${holCatalog.map(h => {
+              const icon = h.kind === "norway" ? "🇳🇴" : (h.kind === "school" ? "🏫" : (h.kind === "eid" ? "🕌" : "🌙"));
+              return pill(`data-v-holkey="${escapeHtml(h.holKey)}"`, !hiddenHolSet.has(h.holKey), `${icon} ${escapeHtml(h.label)}`);
+            }).join("")}
+          </div>` : ""}
+      `)}
+
+      ${grp("news", L.gNews, `${newsOn} / ${allNews.length}`, `
+        <div class="vis-group-actions">
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="news" data-val="1">${escapeHtml(L.btnAll)}</button>
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="news" data-val="0">${escapeHtml(L.btnNone)}</button>
+        </div>
+        <div class="vis-check-grid">
+          ${allNews.map(n => pill(`data-v-news="${escapeHtml(n.id)}"`, n.visible !== false, `📰 ${escapeHtml(pickLang(n.title, lang))} <small style="opacity:0.7;">(${escapeHtml(n.date || "")})</small>`)).join("")}
+        </div>
+      `)}
+
+      ${grp("tickerDhikr", L.gTickerDhikr, `${tkDhOn} / ${tkDhTotal}`, `
+        <div class="vis-group-actions">
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="tickerDhikr" data-val="1">${escapeHtml(L.btnAll)}</button>
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="tickerDhikr" data-val="0">${escapeHtml(L.btnNone)}</button>
+        </div>
+        <div class="vis-check-grid">
+          ${allTk.map(t => pill(`data-v-tk="${escapeHtml(t.id)}"`, t.active !== false, `📢 ${escapeHtml(pickLang(t.text, lang))}`)).join("")}
+          ${pill('data-v-sec="showBuiltinWisdom"', vis.showBuiltinWisdom !== false, escapeHtml(L.builtinDhikr))}
+          ${allDh.map(d => pill(`data-v-dh="${escapeHtml(d.id)}"`, d.active !== false, `✨ ${escapeHtml(d.arabic || pickLang(d.text, lang))}`)).join("")}
+        </div>
+      `)}
+
+      ${grp("greetingsPillars", L.gGreetingsPillars, `${grPlOn} / ${grPlTotal}`, `
+        <div class="vis-group-actions">
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="greetingsPillars" data-val="1">${escapeHtml(L.btnAll)}</button>
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="greetingsPillars" data-val="0">${escapeHtml(L.btnNone)}</button>
+        </div>
+        <div class="vis-check-grid">
+          ${allGr.map(g => pill(`data-v-gr="${escapeHtml(g.id)}"`, g.visible !== false, `${g.type === "condolence" ? "🕊️" : "🎉"} ${escapeHtml(pickLang(g.title, lang))}`)).join("")}
+          ${allPl.map((p, idx) => pill(`data-v-pl="${idx}"`, p.visible !== false, `🏛️ ${escapeHtml(pickLang(p.title, lang))}`)).join("")}
+        </div>
+      `)}
+
+      ${grp("tools", L.gTools, `${toolsOn} / ${toolsTotal}`, `
+        <div class="vis-group-actions">
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="tools" data-val="1">${escapeHtml(L.btnAll)}</button>
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="tools" data-val="0">${escapeHtml(L.btnNone)}</button>
+        </div>
+        <div class="vis-check-grid">
+          ${pill('data-v-sec="donationCampaigns"', vis.donationCampaigns !== false, escapeHtml(L.campGlobal))}
+          ${pill('data-v-sec="donationRecurring"', vis.donationRecurring !== false, escapeHtml(({nb:"🔄 Vis fane for faste månedlige gaver",en:"🔄 Monthly Recurring Donations Tab",ar:"🔄 عرض تبويب التبرع الشهري الثابت",so:"🔄 Tabaruc billeed joogto ah",tr:"🔄 Aylık Düzenli Bağış Sekmesi",ku:"🔄 Beşa Bexşa Mehane",ur:"🔄 ماہانہ مستقل عطیات ٹیب",fa:"🔄 نمایش تب کمک ماهانه ثابت",ps:"🔄 د میاشتنیو مرستو برخه"})[lang] || "🔄 Monthly Recurring Donations Tab"))}
+          ${pill('data-v-sec="encyclopediaNorthNorway"', vis.encyclopediaNorthNorway !== false, escapeHtml(({nb:"❄️ Vis seksjon «Muslim i Nord-Norge»",en:"❄️ Muslim in Northern Norway Section",ar:"❄️ عرض قسم المسلم في شمال النرويج",so:"❄️ Qaybta Muslimka Waqooyiga Norway",tr:"❄️ Kuzey Norveç'te Müslüman Bölümü",ku:"❄️ Beşa Misilman li Bakurê Norwêcê",ur:"❄️ شمالی ناروے میں مسلمان سیکشن",fa:"❄️ نمایش بخش مسلمان در شمال ناروی",ps:"❄️ په شمالي ناروې کې د مسلمان برخه"})[lang] || "❄️ Muslim in Northern Norway Section"))}
+          ${pill('data-v-sec="encyclopediaFoundations"', vis.encyclopediaFoundations !== false, escapeHtml(ext9("encFndVis", lang)))}
+          ${pill('data-v-sec="encyclopediaDialogue"', vis.encyclopediaDialogue !== false, escapeHtml(ext9("encDlgVis", lang)))}
+          ${pill('data-v-sec="encyclopediaSciMiracles"', vis.encyclopediaSciMiracles !== false, escapeHtml(ext9("encSciVis", lang)))}
+          ${pill('data-v-sec="encyclopediaLangMiracles"', vis.encyclopediaLangMiracles !== false, escapeHtml(ext9("encLangVis", lang)))}
+          ${pill('data-v-sec="quranKnight"', vis.quranKnight !== false, escapeHtml(({nb:"🏆 Koranskole: Månedens helt",en:"🏆 Quran School: Knight of the Month",ar:"🏆 مدرسة القرآن: بطاقة فارس الشهر",so:"🏆 Dugsiga Quraanka: Geesiga Bisha",tr:"🏆 Kur'an Okulu: Ayın Kahramanı",ku:"🏆 Dibistana Quranê: Xwendekarê Mehê",ur:"🏆 قرآن اسکول: ماہ کا ستارہ",fa:"🏆 مکتب قرآن: کارت قهرمان ماه",ps:"🏆 قرآن مدرسه: د میاشتې اتل"})[lang] || "🏆 Quran Knight"))}
+          ${pill('data-v-sec="quranKnightArchive"', vis.quranKnightArchive !== false, escapeHtml(({nb:"🏅 Koranskole: Helt-arkiv",en:"🏅 Quran School: Knights Archive",ar:"🏅 مدرسة القرآن: أرشيف فرسان الشهر",so:"🏅 Dugsiga Quraanka: Kaydka",tr:"🏅 Kur'an Okulu: Kahramanlar Arşivi",ku:"🏅 Dibistana Quranê: Arşîv",ur:"🏅 قرآن اسکول: سابقہ ستاروں کا آرکائیو",fa:"🏅 مکتب قرآن: آرشیو قهرمانان",ps:"🏅 قرآن مدرسه: د اتلانو آرشیف"})[lang] || "🏅 Quran Archive"))}
+          ${pill('data-v-sec="quranSchedule"', vis.quranSchedule !== false, escapeHtml(({nb:"🕒 Koranskole: Timeplan-bånd",en:"🕒 Quran School: Schedule Banner",ar:"🕒 مدرسة القرآن: شريط المواعيد",so:"🕒 Dugsiga Quraanka: Jadwalka",tr:"🕒 Kur'an Okulu: Ders Saatleri Şeridi",ku:"🕒 Dibistana Quranê: Bername",ur:"🕒 قرآن اسکول: اوقات کی پٹی",fa:"🕒 مکتب قرآن: نوار زمان‌بندی",ps:"🕒 قرآن مدرسه: د مهالوېش پټۍ"})[lang] || "🕒 Quran Schedule"))}
+          ${pill('data-v-sec="quranSyllabus"', vis.quranSyllabus !== false, escapeHtml(({nb:"📖 Koranskole: Ukens pensum",en:"📖 Quran School: Weekly Syllabus",ar:"📖 مدرسة القرآن: مقرر الأسبوع",so:"📖 Dugsiga Quraanka: Casharka Usbuuca",tr:"📖 Kur'an Okulu: Haftalık Ödev",ku:"📖 Dibistana Quranê: Dersa Hefteyê",ur:"📖 قرآن اسکول: ہفتہ وار سبق",fa:"📖 مکتب قرآن: درس هفته",ps:"📖 قرآن مدرسه: د اونۍ درس"})[lang] || "📖 Weekly Syllabus"))}
+          ${pill('data-v-sec="guideEnterIslam"', vis.guideEnterIslam !== false, escapeHtml(ext9("gIslamVis", lang)))}
+          ${pill('data-v-sec="guideWudu"', vis.guideWudu !== false, escapeHtml(ext9("gWuduVis", lang)))}
+          ${pill('data-v-sec="guidePrayer"', vis.guidePrayer !== false, escapeHtml(ext9("gPrayerVis", lang)))}
+          ${allCamp.map(c => pill(`data-v-camp="${escapeHtml(c.id)}"`, c.active !== false, `💛 ${escapeHtml(pickLang(c.title, lang))}`)).join("")}
+        </div>
+        <div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.hgTabsSub)}</div>
+        <div class="vis-check-grid">
+          ${hgTabDefs.map(([k, lbl]) => pill(`data-v-hgtab="${k}"`, vis.harstadTabs[k] !== false, escapeHtml(lbl))).join("")}
+          ${allHalal.map(h => pill(`data-v-hl="${escapeHtml(h.id)}"`, h.visible !== false, `🥩 ${escapeHtml(h.name)}`)).join("")}
+        </div>
+        <div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">🕌 ${escapeHtml(tMain("ddMosque"))}:</div>
+        <div class="vis-check-grid">
+          ${pill('data-v-mqtab="current"', vis.mosqueTabs.current !== false, "🕌 " + escapeHtml(({nb:"Dagens moské & Qibla",en:"Current Mosque & Qibla",ar:"الوضع الحالي والقبلة",so:"Masjidka Hadda & Qibla",tr:"Mevcut Cami & Kıble",ku:"Mizgefta Niha & Qible",ur:"موجودہ مسجد اور قبلہ",fa:"وضعیت فعلی و قبله",ps:"اوسنی جومات او قبله"})[lang] || "Current Mosque & Qibla"))}
+          ${pill('data-v-mqtab="vision"', vis.mosqueTabs.vision !== false, "🏗️ " + escapeHtml(({nb:"Fremtidsvisjon & plantegninger",en:"Renovation Vision & Plans",ar:"رؤية التطوير والمخططات",so:"Aragtida & Naqshadaha",tr:"Yenileme Vizyonu & Planlar",ku:"Dîtina Paşerojê & Plan",ur:"مرمت کا وژن اور نقشے",fa:"چشم‌انداز و نقشه‌ها",ps:"راتلونکی لید او نقشې"})[lang] || "Renovation Vision & Plans"))}
+          ${pill('data-v-mqtab="plan"', vis.mosqueTabs.plan !== false, "📋 " + escapeHtml(({nb:"Gjennomføringsplan & faser",en:"Execution Plan & Phases",ar:"خطة التنفيذ والمراحل",so:"Qorshaha Fulinta & Marxaladaha",tr:"Uygulama Planı & Aşamalar",ku:"Plana Pêkanînê & Qonax",ur:"عملدرآمد کا منصوبہ اور مراحل",fa:"پلان اجرایی و مراحل",ps:"د پلي کولو پلان او مرحلې"})[lang] || "Execution Plan & Phases"))}
+        </div>
+        <div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.wkStoresSub)}</div>
+        <div class="vis-check-grid">
+          ${pill('data-v-sec="dealsWeekly"', vis.dealsWeekly !== false, escapeHtml(L.wkDealsGlobal))}
+          ${allWkStores.map(w => pill(`data-v-wkstore="${escapeHtml(w.id)}"`, !hiddenWkSet.has(w.id), `${w.icon} ${escapeHtml(w.name)}`)).join("")}
+        </div>
+                ${allDeals.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.dealsSub)}</div><div class="vis-check-grid">${allDeals.map(d => pill(`data-v-deal="${escapeHtml(d.id)}"`, d.visible !== false && d.active !== false, `🏷️ ${escapeHtml(d.storeName || "")} — ${escapeHtml(pickLang(d.title, lang))}`)).join("")}</div>` : ""}
+      `)}
+
+      ${grp("galleryBoard", L.gGalleryBoard, `${gbOn} / ${gbTotal}`, `
+        <div class="vis-group-actions">
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="galleryBoard" data-val="1">${escapeHtml(L.btnAll)}</button>
+          <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="galleryBoard" data-val="0">${escapeHtml(L.btnNone)}</button>
+        </div>
+        <div class="vis-check-grid" style="margin-bottom:6px;">
+          ${pill('data-v-sec="autoGalleryNews"', vis.autoGalleryNews !== false, escapeHtml(L.autoGalNews))}
+        </div>
+        ${allPh.length ? `<div style="margin-top:8px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.photosSub)}</div><div class="vis-check-grid">${allPh.map(p => pill(`data-v-ph="${escapeHtml(p.id)}"`, p.visible !== false, `🖼️ ${escapeHtml(pickLang(p.caption, lang))}`)).join("")}</div>` : ""}
+        ${allVd.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.videosSub)}</div><div class="vis-check-grid">${allVd.map(v => pill(`data-v-vd="${escapeHtml(v.id)}"`, v.visible !== false, `🎬 ${escapeHtml(pickLang(v.title, lang))}`)).join("")}</div>` : ""}
+        ${allBd.length ? (() => {
+          const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
+          const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
+          return `
+            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.18" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.18" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+          `;
+        })() : ""}
+        ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
+      `)}
+    `;
+
+    // Remember which <details> groups are open across instant live refreshes
+    box.querySelectorAll("details[data-vis-grp]").forEach(det => {
+      det.addEventListener("toggle", () => {
+        const k = det.dataset.visGrp;
+        if (det.open) _openDisplayGroups.add(k);
+        else _openDisplayGroups.delete(k);
+      });
+    });
+
+    // Stage display changes immediately on screen & mark pending until explicit Confirm & Save click
+    const commitDisplay = () => {
+      _displayPendingChanges += 1;
+      _displayLastSavedMsg = "";
+      // Save locally & live-preview on site immediately without spamming cloud until confirmed
+      saveStore(true);
+      renderAdmDisplaySafe();
+    };
+
+    async function confirmAndSaveDisplayNow() {
+      const saveBtn = document.getElementById("adm-disp-confirm-save");
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = DC.saving;
+      }
+      logAdminAction("display_confirm_save", `Confirmed ${_displayPendingChanges || 1} visibility change(s)`);
+      saveStore(true);
+      let res = { ok: false, reason: "local_only" };
+      if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.pushNow === "function") {
+        // Push full meta + news/gallery visibility states cleanly
+        res = await window.NKS_FIREBASE.pushNow(["all"]);
+      }
+      _displayPendingChanges = 0;
+      if (res && res.ok) {
+        _displayLastSavedType = "success";
+        _displayLastSavedMsg = DC.savedOk;
+        if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(DC.savedOk, "success", 5000);
+      } else if (res && res.reason === "local_only") {
+        _displayLastSavedType = "warn";
+        _displayLastSavedMsg = DC.savedLocal;
+      } else {
+        _displayLastSavedType = "error";
+        _displayLastSavedMsg = `⚠️ ${(res && res.reason) || "Sync error"}`;
+      }
+      renderAdmDisplaySafe();
+    }
+
+    const confirmSaveBtn = document.getElementById("adm-disp-confirm-save");
+    if (confirmSaveBtn) {
+      confirmSaveBtn.addEventListener("click", () => { confirmAndSaveDisplayNow(); });
+    }
+
+    const restoreSnapBtn = document.getElementById("adm-disp-restore-snap");
+    if (restoreSnapBtn) {
+      restoreSnapBtn.addEventListener("click", async () => {
+        if (!confirm(DC.confirmRestore)) return;
+        restoreSnapBtn.disabled = true;
+        try {
+          if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.restoreLastSnapshot === "function") {
+            const r = await window.NKS_FIREBASE.restoreLastSnapshot();
+            if (r && r.ok) {
+              _displayPendingChanges = 0;
+              _displayLastSavedType = "success";
+              _displayLastSavedMsg = "✅ " + tAdm("savedOk");
+              renderAdminPanel();
+            }
+          }
+        } finally {
+          restoreSnapBtn.disabled = false;
+        }
+      });
+    }
+
+    // Reset all visibility back to ON
+    document.getElementById("adm-disp-reset-all").addEventListener("click", async () => {
+      if (!confirm(L.resetConfirm)) return;
+      STORE.visibility = buildDefaultVisibility();
+      (STORE.news || []).forEach(n => { n.visible = true; });
+      (STORE.ticker || []).forEach(t => { t.active = true; });
+      (STORE.customWisdom || []).forEach(d => { d.active = true; });
+      (STORE.greetings || []).forEach(g => { g.visible = true; });
+      ((STORE.communitySection && STORE.communitySection.pillars) || []).forEach(p => { p.visible = true; });
+      ((STORE.settings && STORE.settings.donationCampaigns) || []).forEach(c => { c.active = true; });
+      ((STORE.settings && STORE.settings.halalPlaces) || []).forEach(h => { h.visible = true; });
+      ((STORE.settings && STORE.settings.deals) || []).forEach(d => { d.visible = true; d.active = true; });
+      ((STORE.gallery && STORE.gallery.photos) || []).forEach(p => { p.visible = true; });
+      ((STORE.gallery && STORE.gallery.videos) || []).forEach(v => { v.visible = true; });
+      (STORE.board || []).forEach(b => { b.visible = true; });
+      ((STORE.settings && STORE.settings.annualArchive) || []).forEach(a => { a.visible = true; });
+      _displayPendingChanges = 1;
+      await confirmAndSaveDisplayNow();
+      renderAdminPanel();
+    });
+
+    // Bulk group show/hide buttons
+    box.querySelectorAll(".vis-bulk-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const grpKey = btn.dataset.bulk;
+        const on = btn.dataset.val === "1";
+        if (grpKey === "sections") {
+          secDefs.forEach(([k]) => { vis[k] = on; });
+        } else if (grpKey === "services") {
+          svcKeys.forEach(k => { vis.services[k] = on; });
+          vis.hiddenFuelStations = on ? [] : ((STORE.settings && STORE.settings.fuelStations) || []).map(st => st.id);
+        } else if (grpKey === "prayer") {
+          prElDefs.forEach(([k]) => { vis[k] = on; });
+          prRowDefs.forEach(([k]) => { vis.prayers[k] = on; });
+        } else if (grpKey === "holidays") {
+          vis.holidays.norway = on;
+          vis.holidays.school = on;
+          vis.holidays.islamic = on;
+          vis.holidays.hiddenKeys = on ? [] : holCatalog.map(h => h.holKey);
+        } else if (grpKey === "news") {
+          (STORE.news || []).forEach(n => { n.visible = on; });
+        } else if (grpKey === "tickerDhikr") {
+          (STORE.ticker || []).forEach(t => { t.active = on; });
+          vis.showBuiltinWisdom = on;
+          (STORE.customWisdom || []).forEach(d => { d.active = on; });
+        } else if (grpKey === "greetingsPillars") {
+          (STORE.greetings || []).forEach(g => { g.visible = on; });
+          ((STORE.communitySection && STORE.communitySection.pillars) || []).forEach(p => { p.visible = on; });
+        } else if (grpKey === "tools") {
+          vis.donationCampaigns = on;
+          vis.donationRecurring = on;
+          vis.encyclopediaNorthNorway = on;
+          vis.encyclopediaFoundations = on;
+          vis.encyclopediaDialogue = on;
+          vis.encyclopediaSciMiracles = on;
+          vis.encyclopediaLangMiracles = on;
+          vis.quranKnight = on;
+          vis.quranKnightArchive = on;
+          vis.quranSchedule = on;
+          vis.quranSyllabus = on;
+          vis.guideEnterIslam = on;
+          vis.guideWudu = on;
+          vis.guidePrayer = on;
+          ["current", "vision", "plan"].forEach(k => { vis.mosqueTabs[k] = on; });
+          ((STORE.settings && STORE.settings.donationCampaigns) || []).forEach(c => { c.active = on; });
+          hgTabDefs.forEach(([k]) => { vis.harstadTabs[k] = on; });
+          ((STORE.settings && STORE.settings.halalPlaces) || []).forEach(h => { h.visible = on; });
+          ((STORE.settings && STORE.settings.deals) || []).forEach(d => { d.visible = on; d.active = on; });
+          vis.dealsWeekly = on;
+          vis.hiddenWeeklyStores = on ? [] : allWkStores.map(w => w.id);
+        } else if (grpKey === "galleryBoard") {
+          vis.autoGalleryNews = on;
+          ((STORE.gallery && STORE.gallery.photos) || []).forEach(p => { p.visible = on; });
+          ((STORE.gallery && STORE.gallery.videos) || []).forEach(v => { v.visible = on; });
+          (STORE.board || []).forEach(b => { b.visible = on; });
+          ((STORE.settings && STORE.settings.annualArchive) || []).forEach(a => { a.visible = on; });
+        }
+        commitDisplay();
+      });
+    });
+
+    // Individual checkboxes
+    box.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+      chk.addEventListener("change", () => {
+        const on = chk.checked;
+        if (chk.dataset.vSec) vis[chk.dataset.vSec] = on;
+        else if (chk.dataset.vSvc) vis.services[chk.dataset.vSvc] = on;
+        else if (chk.dataset.vPr) vis.prayers[chk.dataset.vPr] = on;
+        else if (chk.dataset.vHolcat) vis.holidays[chk.dataset.vHolcat] = on;
+        else if (chk.dataset.vHolkey) {
+          const hk = chk.dataset.vHolkey;
+          const set = new Set(Array.isArray(vis.holidays.hiddenKeys) ? vis.holidays.hiddenKeys : []);
+          if (on) set.delete(hk);
+          else set.add(hk);
+          vis.holidays.hiddenKeys = Array.from(set);
+        } else if (chk.dataset.vNews) {
+          const it = (STORE.news || []).find(n => n.id === chk.dataset.vNews);
+          if (it) it.visible = on;
+        } else if (chk.dataset.vTk) {
+          const it = (STORE.ticker || []).find(t => t.id === chk.dataset.vTk);
+          if (it) it.active = on;
+        } else if (chk.dataset.vDh) {
+          const it = (STORE.customWisdom || []).find(d => d.id === chk.dataset.vDh);
+          if (it) it.active = on;
+        } else if (chk.dataset.vGr) {
+          const it = (STORE.greetings || []).find(g => g.id === chk.dataset.vGr);
+          if (it) it.visible = on;
+        } else if (chk.dataset.vPl !== undefined) {
+          const pl = ((STORE.communitySection && STORE.communitySection.pillars) || [])[Number(chk.dataset.vPl)];
+          if (pl) pl.visible = on;
+        } else if (chk.dataset.vCamp) {
+          const it = ((STORE.settings && STORE.settings.donationCampaigns) || []).find(c => c.id === chk.dataset.vCamp);
+          if (it) it.active = on;
+        } else if (chk.dataset.vHgtab) {
+          vis.harstadTabs[chk.dataset.vHgtab] = on;
+        } else if (chk.dataset.vMqtab) {
+          vis.mosqueTabs[chk.dataset.vMqtab] = on;
+        } else if (chk.dataset.vDeal) {
+          const it = ((STORE.settings && STORE.settings.deals) || []).find(d => d.id === chk.dataset.vDeal);
+          if (it) { it.visible = on; it.active = on; }
+        } else if (chk.dataset.vFuelst) {
+          const fid = chk.dataset.vFuelst;
+          const set = new Set(Array.isArray(vis.hiddenFuelStations) ? vis.hiddenFuelStations : []);
+          if (on) set.delete(fid);
+          else set.add(fid);
+          vis.hiddenFuelStations = Array.from(set);
+        } else if (chk.dataset.vWkstore) {
+          const sid = chk.dataset.vWkstore;
+          const set = new Set(Array.isArray(vis.hiddenWeeklyStores) ? vis.hiddenWeeklyStores : []);
+          if (on) set.delete(sid);
+          else set.add(sid);
+          vis.hiddenWeeklyStores = Array.from(set);
+        } else if (chk.dataset.vHl) {
+          const it = ((STORE.settings && STORE.settings.halalPlaces) || []).find(h => h.id === chk.dataset.vHl);
+          if (it) it.visible = on;
+        } else if (chk.dataset.vPh) {
+          const it = ((STORE.gallery && STORE.gallery.photos) || []).find(p => p.id === chk.dataset.vPh);
+          if (it) it.visible = on;
+        } else if (chk.dataset.vVd) {
+          const it = ((STORE.gallery && STORE.gallery.videos) || []).find(v => v.id === chk.dataset.vVd);
+          if (it) it.visible = on;
+        } else if (chk.dataset.vBd) {
+          const it = (STORE.board || []).find(b => b.id === chk.dataset.vBd);
+          if (it) it.visible = on;
+        } else if (chk.dataset.vAa) {
+          const it = ((STORE.settings && STORE.settings.annualArchive) || []).find(a => a.id === chk.dataset.vAa);
+          if (it) it.visible = on;
+        }
+        commitDisplay();
+      });
+    });
+  }
+
+  // ---- TAB: ADMIN USERS & PERMISSIONS (Super-Admin "admin" Exclusive) ----
+  let editingAdminUserId = null;
+  let resettingAdminUserId = null;
+
+  function generateStrongAdminPassword() {
+    const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+    const lower = "abcdefghjkmnpqrstuvwxyz";
+    const nums = "23456789";
+    const sym = "@#!$%";
+    const pick = (str) => str[Math.floor(Math.random() * str.length)];
+    let chars = [pick(upper), pick(upper), pick(lower), pick(lower), pick(lower), pick(nums), pick(nums), pick(nums), pick(sym), pick(lower)];
+    for (let i = chars.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [chars[i], chars[j]] = [chars[j], chars[i]];
+    }
+    return chars.join("");
+  }
+
+  function renderAdmUsers() {
+    const box = document.getElementById("adm-users");
+    if (!box) return;
+    if (!isSuperAdmin()) {
+      box.innerHTML = "";
+      return;
+    }
+    const lang = getLang();
+    const users = getAdminUsers();
+    const editU = editingAdminUserId ? users.find(u => u.id === editingAdminUserId) : null;
+
+    const U_I18N = {
+      nb: {
+        head: "Administrer brukere og tilgangsrettigheter",
+        superNote: "Brukeren «admin» er hovedadministrator med full tilgang til alle verktøy og kan ikke slettes eller begrenses.",
+        formNew: "➕ Legg til ny bruker med valgte tillatelser",
+        formEdit: "✏️ Rediger bruker og tillatelser",
+        lblUser: "Brukernavn *",
+        phUser: "f.eks. quran_laerer eller media",
+        lblDisplay: "Navn / Rolle (valgfritt)",
+        phDisplay: "f.eks. Koranskoleansvarlig",
+        lblPass: "Passord *",
+        lblPassEdit: "Nytt passord (la stå tomt for å beholde nåværende)",
+        phPass: "Minst 4 tegn",
+        lblActive: "Kontoen er aktiv (kan logge inn)",
+        permHead: "Velg verktøy og faner denne brukeren har tilgang til:",
+        permTabsSub: "Faner i kontrollpanelet",
+        permToolsSub: "Ekstra verktøy",
+        btnAll: "☑️ Velg alle",
+        btnNone: "☐ Fjern alle",
+        btnSaveNew: "➕ Opprett bruker",
+        btnSaveEdit: "💾 Lagre endringer",
+        btnCancel: "Avbryt / Ny bruker",
+        listHead: "Registrerte brukere i kontrollpanelet",
+        colUser: "Bruker",
+        colPerms: "Tillatelser / Tilgang",
+        colStatus: "Status",
+        superBadge: "🛡️ Hovedadministrator — Full tilgang til alt",
+        protectedTxt: "Beskyttet hovedkonto",
+        errUserReq: "Brukernavn må ha minst 3 tegn og ikke inneholde mellomrom.",
+        errReserved: "Brukernavnet «admin» er reservert for hovedadministrator.",
+        errDup: "Dette brukernavnet er allerede i bruk.",
+        errPassReq: "Passord må ha minst 8 tegn med både bokstaver og tall.",
+        errPermReq: "Velg minst én fane som brukeren skal ha tilgang til."
+      },
+      en: {
+        head: "Manage Admin Users & Tool Permissions",
+        superNote: "The user «admin» is the primary Super Administrator with full access to all tools and cannot be deleted or restricted.",
+        formNew: "➕ Add New User with Custom Permissions",
+        formEdit: "✏️ Edit User & Permissions",
+        lblUser: "Username *",
+        phUser: "e.g. quran_teacher or media_team",
+        lblDisplay: "Full Name / Role (optional)",
+        phDisplay: "e.g. Quran School Coordinator",
+        lblPass: "Password *",
+        lblPassEdit: "New Password (leave blank to keep current)",
+        phPass: "At least 4 characters",
+        lblActive: "Account active (can sign in)",
+        permHead: "Select which tools and tabs this user can access:",
+        permTabsSub: "Control Panel Tabs",
+        permToolsSub: "Additional Tools",
+        btnAll: "☑️ Select All",
+        btnNone: "☐ Clear All",
+        btnSaveNew: "➕ Create User",
+        btnSaveEdit: "💾 Save Changes",
+        btnCancel: "Cancel / New User",
+        listHead: "Registered Control Panel Users",
+        colUser: "User",
+        colPerms: "Granted Tools / Permissions",
+        colStatus: "Status",
+        superBadge: "🛡️ Primary Super Admin — Full Access to All Tools",
+        protectedTxt: "Protected main account",
+        errUserReq: "Username must be at least 3 characters with no spaces.",
+        errReserved: "The username «admin» is reserved for the Primary Super Administrator.",
+        errDup: "This username is already taken.",
+        errPassReq: "Password must be at least 8 characters with letters and numbers.",
+        errPermReq: "Please select at least one tab permission for this user."
+      },
+      ar: {
+        head: "إدارة مستخدمي لوحة التحكم وتحديد الصلاحيات",
+        superNote: "المستخدم «admin» هو المسؤول الرئيسي بكامل الصلاحيات على جميع أدوات الموقع ولا يمكن حذفه أو تقييد صلاحياته.",
+        formNew: "➕ إضافة مستخدم جديد وتحديد صلاحياته",
+        formEdit: "✏️ تعديل بيانات وصلاحيات المستخدم",
+        lblUser: "اسم المستخدم *",
+        phUser: "مثال: quran_admin أو media",
+        lblDisplay: "الاسم الكامل / الصفة (اختياري)",
+        phDisplay: "مثال: مسؤول مدرسة القرآن / اللجنة الإعلامية",
+        lblPass: "كلمة المرور *",
+        lblPassEdit: "كلمة مرور جديدة (اتركه فارغاً للإبقاء على الحالية)",
+        phPass: "4 أحرف أو أرقام على الأقل",
+        lblActive: "الحساب مفعّل (يُسمح له بتسجيل الدخول)",
+        permHead: "حدّد الأدوات والأقسام التي يمكن لهذا المستخدم الوصول إليها:",
+        permTabsSub: "أقسام لوحة التحكم",
+        permToolsSub: "أدوات إضافية",
+        btnAll: "☑️ تحديد الكل",
+        btnNone: "☐ إلغاء التحديد",
+        btnSaveNew: "➕ إضافة المستخدم وحفظ الصلاحيات",
+        btnSaveEdit: "💾 حفظ تعديلات المستخدم",
+        btnCancel: "إلغاء التعديل / مستخدم جديد",
+        listHead: "قائمة مستخدمي لوحة التحكم وصلاحياتهم",
+        colUser: "المستخدم",
+        colPerms: "الصلاحيات والأدوات المتاحة",
+        colStatus: "الحالة",
+        superBadge: "🛡️ المسؤول الرئيسي — كامل الصلاحيات",
+        protectedTxt: "الحساب الرئيسي المحمي",
+        errUserReq: "يجب أن يتكوّن اسم المستخدم من 3 أحرف على الأقل بدون مسافات.",
+        errReserved: "اسم المستخدم «admin» محجوز حصرياً للمسؤول الرئيسي.",
+        errDup: "اسم المستخدم هذا مسجّل مسبقاً، يرجى اختيار اسم آخر.",
+        errPassReq: "يجب أن تتكوّن كلمة المرور من 8 خانات على الأقل وتجمع بين حروف وأرقام.",
+        errPermReq: "يرجى تحديد مربع صلاحية واحد على الأقل من أقسام لوحة التحكم."
+      },
+      ur: {
+        head: "کنٹرول پینل صارفین اور اختیارات کا انتظام",
+        superNote: "صارف «admin» مرکزی منتظم ہے جس کے پاس مکمل اختیارات ہیں اور اسے حذف یا محدود نہیں کیا جا سکتا۔",
+        formNew: "➕ نیا صارف شامل کریں اور اختیارات متعین کریں",
+        formEdit: "✏️ صارف اور اختیارات میں ترمیم کریں",
+        lblUser: "صارف نام *",
+        phUser: "مثال: quran_admin",
+        lblDisplay: "نام / عہدہ (اختیاری)",
+        phDisplay: "مثال: قرآن اسکول منتظم",
+        lblPass: "پاس ورڈ *",
+        lblPassEdit: "نیا پاس ورڈ (موجودہ برقرار رکھنے کے لیے خالی چھوڑ دیں)",
+        phPass: "کم از کم 4 حروف",
+        lblActive: "اکاؤنٹ فعال ہے",
+        permHead: "وہ ٹولز اور حصے منتخب کریں جن تک یہ صارف رسائی حاصل کر سکتا ہے:",
+        permTabsSub: "کنٹرول پینل کے حصے",
+        permToolsSub: "اضافی ٹولز",
+        btnAll: "☑️ سب منتخب کریں",
+        btnNone: "☐ انتخاب ختم کریں",
+        btnSaveNew: "➕ صارف شامل کریں",
+        btnSaveEdit: "💾 تبدیلیاں محفوظ کریں",
+        btnCancel: "منسوخ / نیا صارف",
+        listHead: "رجسٹرڈ صارفین اور ان کے اختیارات",
+        colUser: "صارف",
+        colPerms: "دستیاب اختیارات",
+        colStatus: "حیثیت",
+        superBadge: "🛡️ مرکزی منتظم — مکمل اختیارات",
+        protectedTxt: "محفوظ مرکزی اکاؤنٹ",
+        errUserReq: "صارف نام کم از کم 3 حروف کا ہو اور خالی جگہ نہ ہو۔",
+        errReserved: "صارف نام «admin» مرکزی منتظم کے لیے مخصوص ہے۔",
+        errDup: "یہ صارف نام پہلے سے موجود ہے۔",
+        errPassReq: "پاس ورڈ کم از کم 8 حروف اور اعداد پر مشتمل ہونا چاہیے۔",
+        errPermReq: "کم از کم ایک حصہ منتخب کریں۔"
+      },
+      fa: {
+        head: "مدیریت کاربران پنل کنترل و صلاحیت‌ها",
+        superNote: "کاربر «admin» مدیر اصلی با تمام اختیارات است و قابل حذف یا محدودسازی نیست.",
+        formNew: "➕ افزودن کاربر جدید و تعیین صلاحیت‌ها",
+        formEdit: "✏️ ویرایش کاربر و صلاحیت‌ها",
+        lblUser: "نام کاربری *",
+        phUser: "مثال: quran_admin",
+        lblDisplay: "نام / سمت (اختیاری)",
+        phDisplay: "مثال: مسئول مکتب قرآن",
+        lblPass: "رمز عبور *",
+        lblPassEdit: "رمز عبور جدید (برای حفظ رمز فعلی خالی بگذارید)",
+        phPass: "حداقل ۸ کاراکتر (حروف و اعداد)",
+        lblActive: "حساب فعال است",
+        permHead: "بخش‌ها و ابزارهای مجاز برای این کاربر را انتخاب کنید:",
+        permTabsSub: "بخش‌های پنل کنترل",
+        permToolsSub: "ابزارهای اضافی",
+        btnAll: "☑️ انتخاب همه",
+        btnNone: "☐ لغو همه",
+        btnSaveNew: "➕ افزودن کاربر",
+        btnSaveEdit: "💾 ذخیره تغییرات",
+        btnCancel: "انصراف / کاربر جدید",
+        listHead: "کاربران ثبت‌شده و صلاحیت‌های آنان",
+        colUser: "کاربر",
+        colPerms: "صلاحیت‌ها",
+        colStatus: "وضعیت",
+        superBadge: "🛡️ مدیر اصلی — صلاحیت کامل",
+        protectedTxt: "حساب اصلی محافظت‌شده",
+        errUserReq: "نام کاربری باید حداقل ۳ کاراکتر بدون فاصله باشد.",
+        errReserved: "نام کاربری «admin» مخصوص مدیر اصلی است.",
+        errDup: "این نام کاربری قبلاً ثبت شده است.",
+        errPassReq: "رمز عبور باید حداقل ۸ کاراکتر و شامل حروف و اعداد باشد.",
+        errPermReq: "لطفاً حداقل یک بخش را انتخاب کنید."
+      },
+      ps: {
+        head: "د کنټرول پنل کاروونکو او صلاحیتونو مدیریت",
+        superNote: "کاروونکی «admin» اصلي مدیر دی چې بشپړ صلاحیت لري او نه شي حذف کېدای.",
+        formNew: "➕ نوی کاروونکی اضافه کول او صلاحیتونه ټاکل",
+        formEdit: "✏️ کاروونکی او صلاحیتونه سمول",
+        lblUser: "کارن نوم *",
+        phUser: "بېلګه: quran_admin",
+        lblDisplay: "نوم / دنده (اختیاري)",
+        phDisplay: "بېلګه: د قرآن مدرسې مسوول",
+        lblPass: "پټنوم *",
+        lblPassEdit: "نوی پټنوم (د اوسني ساتلو لپاره خالي پرېږدئ)",
+        phPass: "لږ تر لږه ۸ توري او عددونه",
+        lblActive: "حساب فعال دی",
+        permHead: "هغه برخې وټاکئ چې دا کاروونکی ورته لاسرسی ولري:",
+        permTabsSub: "د کنټرول پنل برخې",
+        permToolsSub: "اضافي وسایل",
+        btnAll: "☑️ ټول وټاکئ",
+        btnNone: "☐ انتخاب لرې کړئ",
+        btnSaveNew: "➕ کاروونکی اضافه کړئ",
+        btnSaveEdit: "💾 بدلونونه ثبت کړئ",
+        btnCancel: "لغوه / نوی کاروونکی",
+        listHead: "ثبت شوي کاروونکي او صلاحیتونه",
+        colUser: "کاروونکی",
+        colPerms: "صلاحیتونه",
+        colStatus: "حالت",
+        superBadge: "🛡️ اصلي مدیر — بشپړ صلاحیت",
+        protectedTxt: "خوندي اصلي حساب",
+        errUserReq: "کارن نوم باید لږ تر لږه ۳ توري او بې له تشې وي.",
+        errReserved: "کارن نوم «admin» د اصلي مدیر لپاره ځانګړی دی.",
+        errDup: "دا کارن نوم مخکې ثبت شوی دی.",
+        errPassReq: "پټنوم باید لږ تر لږه ۸ توري او عددونه ولري.",
+        errPermReq: "مهرباني وکړئ لږ تر لږه یوه برخه وټاکئ."
+      },
+      so: {
+        head: "Maamulka Isticmaalayaasha & Ogolaanshaha",
+        superNote: "Isticmaalaha «admin» waa Maamulaha Guud ee leh dhammaan awoodaha, lamana tirtiri karo.",
+        formNew: "➕ Ku dar isticmaale cusub oo xulo ogolaanshaha",
+        formEdit: "✏️ Wax ka beddel isticmaalaha & ogolaanshaha",
+        lblUser: "Magaca isticmaalaha *",
+        phUser: "tusaale: media_team",
+        lblDisplay: "Magaca / Doorka (ikhtiyaari)",
+        phDisplay: "tusaale: Maamulka Dugsiga Quraanka",
+        lblPass: "Furaha sirta *",
+        lblPassEdit: "Fure cusub (bannaan u daa si aad u hayso kii hore)",
+        phPass: "Ugu yaraan 4 xaraf",
+        lblActive: "Akoonku wuu shaqaynayaa",
+        permHead: "Dooro qalabka iyo qaybaha uu isticmaalahan geli karo:",
+        permTabsSub: "Qaybaha Guddi-maamulka",
+        permToolsSub: "Qalab dheeraad ah",
+        btnAll: "☑️ Dooro dhammaan",
+        btnNone: "☐ Ka saar dhammaan",
+        btnSaveNew: "➕ Samee isticmaale",
+        btnSaveEdit: "💾 Kaydi isbeddelka",
+        btnCancel: "Jooji / Cusub",
+        listHead: "Isticmaalayaasha diiwaangashan",
+        colUser: "Isticmaale",
+        colPerms: "Ogolaanshaha la siiyay",
+        colStatus: "Xaaladda",
+        superBadge: "🛡️ Maamulaha Guud — Awood buuxda",
+        protectedTxt: "Akoonka guud ee la ilaaliyo",
+        errUserReq: "Magaca isticmaaluhu waa inuu ahaadaa ugu yaraan 3 xaraf bilaa bannaan.",
+        errReserved: "Magaca «admin» waxaa u gaar ah Maamulaha Guud.",
+        errDup: "Magacan hore ayaa loo isticmaalay.",
+        errPassReq: "Furaha sirta ahi waa inuu ahaadaa ugu yaraan 8 xaraf (xarfo iyo lambaro).",
+        errPermReq: "Fadlan dooro ugu yaraan hal qayb."
+      },
+      tr: {
+        head: "Kontrol Paneli Kullanıcıları ve Yetki Yönetimi",
+        superNote: "«admin» kullanıcısı tüm araçlara tam yetkili Ana Yöneticidir; silinemez ve yetkileri kısıtlanamaz.",
+        formNew: "➕ Yeni Kullanıcı Ekle ve Yetkileri Belirle",
+        formEdit: "✏️ Kullanıcıyı ve Yetkileri Düzenle",
+        lblUser: "Kullanıcı Adı *",
+        phUser: "ör. kuran_okulu veya medya",
+        lblDisplay: "Ad Soyad / Görev (isteğe bağlı)",
+        phDisplay: "ör. Kur'an Okulu Sorumlusu",
+        lblPass: "Şifre *",
+        lblPassEdit: "Yeni Şifre (mevcut şifreyi korumak için boş bırakın)",
+        phPass: "En az 4 karakter",
+        lblActive: "Hesap aktif (giriş yapabilir)",
+        permHead: "Bu kullanıcının erişebileceği araçları ve sekmeleri seçin:",
+        permTabsSub: "Kontrol Paneli Sekmeleri",
+        permToolsSub: "Ek Araçlar",
+        btnAll: "☑️ Tümünü Seç",
+        btnNone: "☐ Seçimi Temizle",
+        btnSaveNew: "➕ Kullanıcı Oluştur",
+        btnSaveEdit: "💾 Değişiklikleri Kaydet",
+        btnCancel: "İptal / Yeni Kullanıcı",
+        listHead: "Kayıtlı Kullanıcılar ve Yetkileri",
+        colUser: "Kullanıcı",
+        colPerms: "Yetkili Olduğu Araçlar",
+        colStatus: "Durum",
+        superBadge: "🛡️ Ana Yönetici — Tüm Yetkilere Sahip",
+        protectedTxt: "Korumalı ana hesap",
+        errUserReq: "Kullanıcı adı boşluksuz en az 3 karakter olmalıdır.",
+        errReserved: "«admin» kullanıcı adı Ana Yönetici için ayrılmıştır.",
+        errDup: "Bu kullanıcı adı zaten kayıtlı.",
+        errPassReq: "Şifre harf ve rakam içeren en az 8 karakter olmalıdır.",
+        errPermReq: "Lütfen en az bir sekme yetkisi seçin."
+      },
+      ku: {
+        head: "Rêveberiya Bikarhêneran û Desthilatiyan",
+        superNote: "Bikarhênerê «admin» Rêveberê Sereke ye bi hemû desthilatiyan û nayê jêbirin an sînorkirin.",
+        formNew: "➕ Bikarhênerê Nû Zêde bike û Desthilatiyan Hilbijêre",
+        formEdit: "✏️ Bikarhêner û Desthilatiyan Biguherîne",
+        lblUser: "Navê Bikarhêner *",
+        phUser: "mînak: medya an quran",
+        lblDisplay: "Nav / Erk (bijarte)",
+        phDisplay: "mînak: Berpirsê Dibistana Quranê",
+        lblPass: "Şîfre *",
+        lblPassEdit: "Şîfreya nû (vala bihêle ji bo parastina ya kevin)",
+        phPass: "Herî kêm 4 tîp",
+        lblActive: "Hesab çalak e",
+        permHead: "Amûr û beşên ku ev bikarhêner dikare bigihîje wan hilbijêre:",
+        permTabsSub: "Beşên Panela Kontrolê",
+        permToolsSub: "Amûrên Zêde",
+        btnAll: "☑️ Hemûyan Hilbijêre",
+        btnNone: "☐ Hemûyan Rake",
+        btnSaveNew: "➕ Bikarhêner Biafirîne",
+        btnSaveEdit: "💾 Guhertinan Tomar bike",
+        btnCancel: "Betal bike / Nû",
+        listHead: "Bikarhênerên Tomarkirî û Desthilatiyên Wan",
+        colUser: "Bikarhêner",
+        colPerms: "Desthilatî",
+        colStatus: "Rewş",
+        superBadge: "🛡️ Rêveberê Sereke — Hemû Desthilatî",
+        protectedTxt: "Hesabê sereke yê parastî",
+        errUserReq: "Navê bikarhêner divê herî kêm 3 tîp bê valahî be.",
+        errReserved: "Navê «admin» ji bo Rêveberê Sereke hatiye veqetandin.",
+        errDup: "Ev navê bikarhêner berê hatiye bikaranîn.",
+        errPassReq: "Şîfre divê herî kêm 8 tîp û hejmar be.",
+        errPermReq: "Ji kerema xwe herî kêm beşek hilbijêre."
+      }
+    };
+    const L = U_I18N[lang] || U_I18N.nb;
+    const selectedPerms = new Set(editU && Array.isArray(editU.permissions) ? editU.permissions : []);
+
+    function renderPermBox(p) {
+      const checked = selectedPerms.has(p.key) ? "checked" : "";
+      return `
+        <label style="display:flex;align-items:center;gap:8px;padding:9px 11px;border:1.5px solid ${checked ? "var(--andalus-royal)" : "var(--border)"};border-radius:10px;background:${checked ? "#eff6ff" : "#fff"};cursor:pointer;font-size:0.86rem;font-weight:700;color:var(--andalus-deep);transition:all 0.15s;">
+          <input type="checkbox" class="adm-usr-perm" value="${p.key}" ${checked} style="width:17px;height:17px;accent-color:var(--andalus-royal);flex-shrink:0;" />
+          <span style="display:inline-flex;align-items:center;gap:6px;">${renderPermIconHtml(p)} ${escapeHtml(pickLang(p.labels, lang))}</span>
+        </label>`;
+    }
+
+    const tabPermsHtml = ADMIN_PERMISSION_DEFS.filter(p => p.group === "tabs").map(renderPermBox).join("");
+    const toolPermsHtml = ADMIN_PERMISSION_DEFS.filter(p => p.group === "tools").map(renderPermBox).join("");
+
+    const permLookup = {};
+    ADMIN_PERMISSION_DEFS.forEach(p => { permLookup[p.key] = p; });
+
+    const PW_UI_9 = {
+      nb: {
+        colPass: "🔑 Passord / Tilbakestill",
+        notStored: "Ikke lagret (trykk Tilbakestill)",
+        btnReset: "🔑 Tilbakestill",
+        btnSendMail: "📧 Send tilbakestilling",
+        btnGen: "🎲 Generer",
+        btnCopy: "📋",
+        copied: "✅ Passord kopiert!",
+        resetHead: "🔑 Tilbakestill passord for bruker:",
+        lblOldPw: "Nåværende passord (valgfritt – kreves kun hvis ikke lagret i skyhvelvet)",
+        lblNewPw: "Nytt sterkt passord (minst 8 tegn, bokstaver + tall) *",
+        btnApplyReset: "💾 Lagre nytt passord",
+        resetOkFb: "✅ Passordet ble oppdatert i både Firebase og kontrollpanelet!",
+        resetOkLocal: "✅ Passordet ble oppdatert i kontrollpanelet. Merk: For eldre Firebase-konto uten lagret gammelt passord, bruk «Send tilbakestilling» eller Firebase Console.",
+        resetEmailSent: (e) => `✅ Tilbakestillingslenke sendt til ${e}!`,
+        resetEmailFail: "⚠️ Kunne ikke sende e-postlenke (kontoen må ha ekte e-postadresse).",
+        superProtectedPw: "Firebase-passord (abedsh1977@gmail.com)",
+        vaultNote: "🔒 Passordhvelvet lagres kun i privat nks_private (kun tilgjengelig for hovedadmin via e-postinnlogging) og eksporteres aldri offentlig."
+      },
+      en: {
+        colPass: "🔑 Password / Reset",
+        notStored: "Not stored (click Reset)",
+        btnReset: "🔑 Reset",
+        btnSendMail: "📧 Send Reset Link",
+        btnGen: "🎲 Generate",
+        btnCopy: "📋",
+        copied: "✅ Password copied!",
+        resetHead: "🔑 Reset Password for User:",
+        lblOldPw: "Current Password (optional — auto-filled if stored in private vault)",
+        lblNewPw: "New Strong Password (min 8 chars, letters + numbers) *",
+        btnApplyReset: "💾 Save New Password",
+        resetOkFb: "✅ Password updated in both Firebase Auth and Control Panel!",
+        resetOkLocal: "✅ Password updated in Control Panel. Note: For an older Firebase account without a vaulted old password, use «Send Reset Link» or Firebase Console.",
+        resetEmailSent: (e) => `✅ Firebase password reset link sent to ${e}!`,
+        resetEmailFail: "⚠️ Could not send reset email (requires a real email address).",
+        superProtectedPw: "Firebase Password (abedsh1977@gmail.com)",
+        vaultNote: "🔒 Saved passwords are stored strictly inside private Firestore (nks_private, Super-Admin email auth only) and never exported publicly or to localStorage."
+      },
+      ar: {
+        colPass: "🔑 كلمة المرور / إعادة الضبط",
+        notStored: "غير مخزّنة — اضغط إعادة ضبط",
+        btnReset: "🔑 إعادة ضبط",
+        btnSendMail: "📧 إرسال رابط التعيين",
+        btnGen: "🎲 توليد",
+        btnCopy: "📋",
+        copied: "✅ تم نسخ كلمة المرور!",
+        resetHead: "🔑 إعادة ضبط كلمة المرور للمستخدم:",
+        lblOldPw: "كلمة المرور الحالية (اختياري — تُعبّأ تلقائياً إن كانت محفوظة في الخزنة الخاصة)",
+        lblNewPw: "كلمة المرور الجديدة القوية (8 خانات على الأقل: حروف + أرقام) *",
+        btnApplyReset: "💾 اعتماد وحفظ كلمة المرور الجديدة",
+        resetOkFb: "✅ تم تحديث كلمة المرور في كلٍّ من Firebase Authentication ولوحة التحكم بنجاح!",
+        resetOkLocal: "✅ تم تحديث كلمة المرور في لوحة التحكم. ملاحظة: للحسابات القديمة التي لم تُحفظ كلمتها السابقة في الخزنة الخاصة، استخدم «إرسال رابط التعيين» أو Firebase Console لتحديث كلمة مرور Firebase.",
+        resetEmailSent: (e) => `✅ تم إرسال رابط إعادة تعيين كلمة المرور من Firebase إلى ${e}!`,
+        resetEmailFail: "⚠️ تعذّر إرسال الرابط (يتطلب حساباً ببريد إلكتروني حقيقي).",
+        superProtectedPw: "كلمة مرور Firebase (abedsh1977@gmail.com)",
+        vaultNote: "🔒 خزنة كلمات المرور تُحفظ حصرياً داخل المسار الخاص nks_private (مقفول على بريد المدير العام فقط) ولا تُصدَّر نهائياً للعموم أو في site-data.js أو localStorage."
+      },
+      so: {
+        colPass: "🔑 Furaha Sirta / Dib-u-dejin",
+        notStored: "Ma kaydsana (guji Dib-u-dejin)",
+        btnReset: "🔑 Dib-u-deji",
+        btnSendMail: "📧 Dir Linkiga",
+        btnGen: "🎲 Samee",
+        btnCopy: "📋",
+        copied: "✅ Furaha waa la koobiyeeyay!",
+        resetHead: "🔑 Dib-u-dejinta furaha sirta:",
+        lblOldPw: "Furihii hore (ikhtiyaari)",
+        lblNewPw: "Fure cusub oo adag (ugu yaraan 8 xaraf + lambar) *",
+        btnApplyReset: "💾 Kaydi furaha cusub",
+        resetOkFb: "✅ Furaha sirta waxaa laga cusboonaysiiyay Firebase iyo guddi-maamulka!",
+        resetOkLocal: "✅ Furaha waa la cusboonaysiiyay. Akoonnada hore ee Firebase isticmaal linkiga iimaylka.",
+        resetEmailSent: (e) => `✅ Linkiga dib-u-dejinta waxaa loo diray ${e}!`,
+        resetEmailFail: "⚠️ Lama diri karin iimaylka dib-u-dejinta.",
+        superProtectedPw: "Furaha Firebase (abedsh1977@gmail.com)",
+        vaultNote: "🔒 Furayaasha waxaa lagu kaydiyaa keliya nks_private (Maamulaha Guud keliya)."
+      },
+      tr: {
+        colPass: "🔑 Şifre / Sıfırlama",
+        notStored: "Kayıtlı değil (Sıfırla'ya tıklayın)",
+        btnReset: "🔑 Sıfırla",
+        btnSendMail: "📧 Sıfırlama Bağlantısı",
+        btnGen: "🎲 Oluştur",
+        btnCopy: "📋",
+        copied: "✅ Şifre kopyalandı!",
+        resetHead: "🔑 Kullanıcı Şifresini Sıfırla:",
+        lblOldPw: "Mevcut Şifre (isteğe bağlı — özel kasada kayıtlıysa otomatik dolar)",
+        lblNewPw: "Yeni Güçlü Şifre (en az 8 karakter, harf + rakam) *",
+        btnApplyReset: "💾 Yeni Şifreyi Kaydet",
+        resetOkFb: "✅ Şifre hem Firebase Auth hem de Yönetim Panelinde güncellendi!",
+        resetOkLocal: "✅ Şifre panelde güncellendi. Eski Firebase hesapları için e-posta sıfırlama bağlantısını kullanın.",
+        resetEmailSent: (e) => `✅ Şifre sıfırlama bağlantısı ${e} adresine gönderildi!`,
+        resetEmailFail: "⚠️ Sıfırlama bağlantısı gönderilemedi (gerçek e-posta gerekir).",
+        superProtectedPw: "Firebase Şifresi (abedsh1977@gmail.com)",
+        vaultNote: "🔒 Şifre kasası yalnızca özel nks_private alanında (Ana Yönetici) saklanır, herkese açık dışa aktarılmaz."
+      },
+      ku: {
+        colPass: "🔑 Şîfre / Nûkirin",
+        notStored: "Nehatiye tomarkirin (Nûkirin bitikîne)",
+        btnReset: "🔑 Nû bike",
+        btnSendMail: "📧 Girêdan Bişîne",
+        btnGen: "🎲 Çêke",
+        btnCopy: "📋",
+        copied: "✅ Şîfre hat kopîkirin!",
+        resetHead: "🔑 Şîfreya Bikarhêner Nû bike:",
+        lblOldPw: "Şîfreya niha (bijarte)",
+        lblNewPw: "Şîfreya nû ya bihêz (herî kêm 8 tîp + hejmar) *",
+        btnApplyReset: "💾 Şîfreya Nû Tomar bike",
+        resetOkFb: "✅ Şîfre di Firebase Auth û Panela Kontrolê de hat nûkirin!",
+        resetOkLocal: "✅ Şîfre di panelê de hat nûkirin. Ji bo hesabên kevn ên Firebase girêdana e-nameyê bikar bîne.",
+        resetEmailSent: (e) => `✅ Girêdana nûkirina şîfreyê ji ${e} re hat şandin!`,
+        resetEmailFail: "⚠️ E-nameya nûkirinê nehat şandin.",
+        superProtectedPw: "Şîfreya Firebase (abedsh1977@gmail.com)",
+        vaultNote: "🔒 Xezîneya şîfreyan tenê di nks_private de (Rêveberê Sereke) tê parastin."
+      },
+      ur: {
+        colPass: "🔑 پاس ورڈ / ری سیٹ",
+        notStored: "محفوظ نہیں (ری سیٹ دبائیں)",
+        btnReset: "🔑 ری سیٹ",
+        btnSendMail: "📧 ری سیٹ لنک بھیجیں",
+        btnGen: "🎲 تیار کریں",
+        btnCopy: "📋",
+        copied: "✅ پاس ورڈ کاپی ہو گیا!",
+        resetHead: "🔑 صارف کا پاس ورڈ ری سیٹ کریں:",
+        lblOldPw: "موجودہ پاس ورڈ (اختیاری — نجی والٹ میں ہونے پر خودکار)",
+        lblNewPw: "نیا مضبوط پاس ورڈ (کم از کم 8 حروف + اعداد) *",
+        btnApplyReset: "💾 نیا پاس ورڈ محفوظ کریں",
+        resetOkFb: "✅ پاس ورڈ Firebase اور کنٹرول پینل دونوں میں اپ ڈیٹ ہو گیا!",
+        resetOkLocal: "✅ پاس ورڈ پینل میں اپ ڈیٹ ہو گیا۔ پرانے Firebase اکاؤنٹ کے لیے ری سیٹ لنک استعمال کریں۔",
+        resetEmailSent: (e) => `✅ پاس ورڈ ری سیٹ لنک ${e} پر بھیج دیا گیا!`,
+        resetEmailFail: "⚠️ ری سیٹ ای میل نہیں بھیجی جا سکی (حقیقی ای میل درکار ہے)۔",
+        superProtectedPw: "Firebase پاس ورڈ (abedsh1977@gmail.com)",
+        vaultNote: "🔒 پاس ورڈ والٹ صرف نجی nks_private (مرکزی منتظم) میں محفوظ رہتا ہے اور کبھی عوامی نہیں ہوتا۔"
+      },
+      fa: {
+        colPass: "🔑 رمز عبور / بازنشانی",
+        notStored: "ذخیره نشده (بازنشانی را بزنید)",
+        btnReset: "🔑 بازنشانی",
+        btnSendMail: "📧 ارسال لینک بازنشانی",
+        btnGen: "🎲 تولید رمز",
+        btnCopy: "📋",
+        copied: "✅ رمز عبور کپی شد!",
+        resetHead: "🔑 بازنشانی رمز عبور برای کاربر:",
+        lblOldPw: "رمز فعلی (اختیاری — در صورت وجود در خزانه خصوصی خودکار پر می‌شود)",
+        lblNewPw: "رمز عبور قوی جدید (حداقل ۸ کاراکتر شامل حروف و اعداد) *",
+        btnApplyReset: "💾 ذخیره رمز عبور جدید",
+        resetOkFb: "✅ رمز عبور در Firebase و پنل مدیریت با موفقیت به‌روزرسانی شد!",
+        resetOkLocal: "✅ رمز عبور در پنل به‌روز شد. برای حساب‌های قدیمی Firebase از لینک ایمیل استفاده کنید.",
+        resetEmailSent: (e) => `✅ لینک بازنشانی رمز عبور به ${e} ارسال شد!`,
+        resetEmailFail: "⚠️ ارسال لینک بازنشانی ممکن نشد (نیاز به ایمیل واقعی).",
+        superProtectedPw: "رمز عبور Firebase (abedsh1977@gmail.com)",
+        vaultNote: "🔒 خزانه رمزها فقط در مسیر خصوصی nks_private (مدیر ارشد) ذخیره می‌شود و هرگز عمومی نمی‌شود."
+      },
+      ps: {
+        colPass: "🔑 پټنوم / بیا تنظیمول",
+        notStored: "ثبت نه دی (بیا تنظیمول کېکاږئ)",
+        btnReset: "🔑 بیا تنظیمول",
+        btnSendMail: "📧 لینک ولېږئ",
+        btnGen: "🎲 جوړول",
+        btnCopy: "📋",
+        copied: "✅ پټنوم کاپي شو!",
+        resetHead: "🔑 د کاروونکي پټنوم بیا تنظیمول:",
+        lblOldPw: "اوسنی پټنوم (اختیاري — که په خصوصي خزانه کې وي اتومات ډکېږي)",
+        lblNewPw: "نوی پیاوړی پټنوم (لږ تر لږه ۸ توري او عددونه) *",
+        btnApplyReset: "💾 نوی پټنوم ثبت کړئ",
+        resetOkFb: "✅ پټنوم په Firebase او اداري پنل دواړو کې تازه شو!",
+        resetOkLocal: "✅ پټنوم په پنل کې تازه شو. د زړو Firebase حسابونو لپاره د برېښنالیک لینک وکاروئ.",
+        resetEmailSent: (e) => `✅ د پټنوم بیا تنظیمولو لینک ${e} ته ولېږل شو!`,
+        resetEmailFail: "⚠️ لینک ونه لېږل شو (اصلي برېښنالیک اړین دی).",
+        superProtectedPw: "د Firebase پټنوم (abedsh1977@gmail.com)",
+        vaultNote: "🔒 د پټنوم خزانه یوازې په خصوصي nks_private (اصلي مدیر) کې ساتل کېږي."
+      }
+    };
+    const PW = PW_UI_9[lang] || PW_UI_9.nb;
+    const isFbSuperLogged = !!(window.NKS_FIREBASE && window.NKS_FIREBASE.isSuperAdminAuth && window.NKS_FIREBASE.isSuperAdminAuth());
+    const resetU = resettingAdminUserId ? users.find(u => u.id === resettingAdminUserId) : null;
+    const isRealEmail = (em) => !!(em && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) && !/@admins\.norkultursenter\.no$/i.test(em));
+
+    const userRows = users.map(u => {
+      const badges = (u.permissions || []).map(k => {
+        const def = permLookup[k];
+        if (!def) return "";
+        return `<span style="display:inline-block;background:#eef4fb;color:#0b2239;border:1px solid #cbd7e6;border-radius:99px;padding:2px 8px;font-size:0.74rem;font-weight:700;margin:2px;">${renderPermIconHtml(def)} ${escapeHtml(pickLang(def.labels, lang))}</span>`;
+      }).join("");
+      const hasVaultPw = Boolean(isFbSuperLogged && u.vaultPw);
+      const userRealMail = isRealEmail(u.authEmail) ? u.authEmail : (isRealEmail(u.username) ? u.username : "");
+      return `
+        <tr style="${editingAdminUserId === u.id || resettingAdminUserId === u.id ? "background:#fef9c3;" : ""}">
+          <td>
+            <strong dir="ltr" style="display:inline-block;">${escapeHtml(u.username)}</strong>
+            ${u.firebaseUid ? `<span style="display:inline-block;margin-inline-start:5px;padding:1px 6px;border-radius:99px;background:#dcfce7;color:#065f46;font-size:0.68rem;font-weight:800;">☁️ Firebase</span>` : ""}
+            ${u.displayName && u.displayName !== u.username ? `<br/><small style="color:var(--ink-muted);">${escapeHtml(u.displayName)}</small>` : ""}
+          </td>
+          <td style="white-space:nowrap;">
+            ${hasVaultPw ? `
+              <div class="adm-pw-cell">
+                <code class="adm-pw-val" data-pw-id="${escapeHtml(u.id)}" data-pw-shown="0" dir="ltr">••••••••</code>
+                <button type="button" class="btn btn-outline btn-sm adm-pw-toggle" data-id="${escapeHtml(u.id)}" title="👁️" style="padding:2px 6px;">👁️</button>
+                <button type="button" class="btn btn-outline btn-sm adm-pw-copy" data-id="${escapeHtml(u.id)}" title="${escapeHtml(PW.btnCopy)}" style="padding:2px 6px;">${escapeHtml(PW.btnCopy)}</button>
+              </div>
+            ` : `<small style="color:var(--ink-muted);display:block;margin-bottom:4px;">${escapeHtml(PW.notStored)}</small>`}
+            <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">
+              <button type="button" class="btn btn-gold btn-sm adm-reset-pw-open" data-id="${escapeHtml(u.id)}" style="padding:2px 8px;font-size:0.74rem;">${escapeHtml(PW.btnReset)}</button>
+              ${userRealMail ? `<button type="button" class="btn btn-outline btn-sm adm-send-pw-mail" data-email="${escapeHtml(userRealMail)}" style="padding:2px 7px;font-size:0.74rem;">${escapeHtml(PW.btnSendMail)}</button>` : ""}
+            </div>
+          </td>
+          <td style="white-space:normal;min-width:210px;">${badges || "—"}</td>
+          <td>${u.active !== false ? "✅" : "⏸️"}</td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn btn-outline btn-sm adm-edit-usr" data-id="${u.id}">${escapeHtml(tMain("btnEdit"))}</button>
+            <button type="button" class="btn btn-outline btn-sm adm-tog-usr" data-id="${u.id}">${u.active !== false ? "⏸️" : "▶️"}</button>
+            <button type="button" class="btn btn-danger btn-sm adm-del-usr" data-id="${u.id}">${escapeHtml(tMain("btnDelete"))}</button>
+          </td>
+        </tr>`;
+    }).join("");
+
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h4 style="margin:0;color:var(--andalus-deep);">👤 ${escapeHtml(L.head)}</h4>
+        ${editU ? `<button type="button" class="btn btn-outline btn-sm" id="adm-usr-cancel">${escapeHtml(L.btnCancel)}</button>` : ""}
+      </div>
+
+      <div class="alert-box alert-info" style="font-size:0.85rem;margin-bottom:14px;">
+        🛡️ ${escapeHtml(L.superNote)}
+      </div>
+
+      <div style="border:1.5px solid ${editU ? "var(--gold)" : "#cbd7e6"};border-radius:12px;padding:14px;background:${editU ? "#fdfaf3" : "#f8fbff"};margin-bottom:18px;">
+        <h5 style="margin:0 0 12px;color:var(--andalus-deep);font-size:0.96rem;">${escapeHtml(editU ? L.formEdit : L.formNew)}</h5>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="adm-usr-name">${escapeHtml(L.lblUser)}</label>
+            <input type="text" id="adm-usr-name" class="form-control" dir="ltr" style="direction:ltr;text-align:left;" placeholder="${escapeHtml(L.phUser)}" value="${editU ? escapeHtml(editU.username) : ""}" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label for="adm-usr-display">${escapeHtml(L.lblDisplay)}</label>
+            <input type="text" id="adm-usr-display" class="form-control" placeholder="${escapeHtml(L.phDisplay)}" value="${editU ? escapeHtml(editU.displayName || "") : ""}" />
+          </div>
+          <div class="form-group">
+            <label for="adm-usr-pass">${escapeHtml(editU ? L.lblPassEdit : L.lblPass)}</label>
+            <div style="display:flex;gap:6px;">
+              <input type="password" id="adm-usr-pass" class="form-control" dir="ltr" style="direction:ltr;text-align:left;" placeholder="${escapeHtml(L.phPass)}" autocomplete="new-password" />
+              <button type="button" class="btn btn-outline btn-sm" id="adm-usr-pass-gen" title="${escapeHtml(PW.btnGen)}">🎲</button>
+              <button type="button" class="btn btn-outline btn-sm" id="adm-usr-pass-vis" title="👁️">👁️</button>
+            </div>
+          </div>
+          <div class="form-group" style="display:flex;align-items:center;padding-top:18px;">
+            <label style="display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:0.88rem;cursor:pointer;color:var(--andalus-deep);">
+              <input type="checkbox" id="adm-usr-active" ${(!editU || editU.active !== false) ? "checked" : ""} style="width:17px;height:17px;" />
+              <span>${escapeHtml(L.lblActive)}</span>
+            </label>
+          </div>
+        </div>
+
+        <div style="margin-top:8px;padding-top:12px;border-top:1px dashed var(--border);">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <strong style="font-size:0.9rem;color:var(--andalus-deep);">🔐 ${escapeHtml(L.permHead)}</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" id="adm-usr-sel-all">${escapeHtml(L.btnAll)}</button>
+              <button type="button" class="btn btn-outline btn-sm" id="adm-usr-sel-none">${escapeHtml(L.btnNone)}</button>
+            </div>
+          </div>
+
+          <div style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);margin-bottom:6px;">${escapeHtml(L.permTabsSub)}</div>
+          <div class="form-grid-2" style="gap:8px;margin-bottom:12px;">
+            ${tabPermsHtml}
+          </div>
+
+          <div style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);margin-bottom:6px;">${escapeHtml(L.permToolsSub)}</div>
+          <div class="form-grid-2" style="gap:8px;margin-bottom:12px;">
+            ${toolPermsHtml}
+          </div>
+        </div>
+
+        <div id="adm-usr-err" class="alert-box alert-error" style="display:none;margin-bottom:10px;"></div>
+        <div id="adm-usr-status" class="alert-box alert-success" style="display:none;margin-bottom:10px;"></div>
+        <button type="button" class="btn btn-primary" id="adm-usr-save">${escapeHtml(editU ? L.btnSaveEdit : L.btnSaveNew)}</button>
+      </div>
+
+      ${resetU ? `
+        <div id="adm-usr-reset-card" class="adm-pw-reset-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <strong style="color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(PW.resetHead)} <span dir="ltr">${escapeHtml(resetU.username)}</span></strong>
+            <button type="button" class="btn btn-outline btn-sm" id="adm-rst-cancel">${escapeHtml(L.btnCancel)}</button>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="adm-rst-new-pw">${escapeHtml(PW.lblNewPw)}</label>
+              <div style="display:flex;gap:6px;">
+                <input type="text" id="adm-rst-new-pw" class="form-control" dir="ltr" style="direction:ltr;text-align:left;" autocomplete="new-password" placeholder="Min 8 chars (A-z + 0-9)" />
+                <button type="button" class="btn btn-outline btn-sm" id="adm-rst-gen">${escapeHtml(PW.btnGen)}</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="adm-rst-old-pw">${escapeHtml(PW.lblOldPw)}</label>
+              <input type="password" id="adm-rst-old-pw" class="form-control" dir="ltr" style="direction:ltr;text-align:left;" value="${isFbSuperLogged && resetU.vaultPw ? escapeHtml(resetU.vaultPw) : ""}" autocomplete="off" />
+            </div>
+          </div>
+          <div id="adm-rst-msg" class="alert-box" style="display:none;margin-bottom:10px;"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="adm-rst-apply">${escapeHtml(PW.btnApplyReset)}</button>
+            ${(isRealEmail(resetU.authEmail) || isRealEmail(resetU.username)) ? `<button type="button" class="btn btn-gold btn-sm adm-send-pw-mail" data-email="${escapeHtml(isRealEmail(resetU.authEmail) ? resetU.authEmail : resetU.username)}">${escapeHtml(PW.btnSendMail)}</button>` : ""}
+          </div>
+        </div>
+      ` : ""}
+
+      <div id="adm-usr-pw-feedback" class="alert-box" style="display:none;margin-bottom:10px;"></div>
+      <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:8px;">${escapeHtml(PW.vaultNote)}</div>
+      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(L.listHead)} (${users.length + 1})</h4>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>${escapeHtml(L.colUser)}</th>
+              <th>${escapeHtml(PW.colPass)}</th>
+              <th>${escapeHtml(L.colPerms)}</th>
+              <th>${escapeHtml(L.colStatus)}</th>
+              <th>${escapeHtml(tAdm("colActions"))}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:#fdf8ec;">
+              <td>
+                <strong dir="ltr">admin</strong>
+                <br/><small dir="ltr" style="color:var(--ink-muted);">abedsh1977@gmail.com</small>
+              </td>
+              <td style="white-space:nowrap;">
+                <code dir="ltr" style="font-weight:800;margin-inline-end:6px;">••••••••</code>
+                <button type="button" class="btn btn-outline btn-sm adm-send-pw-mail" data-email="abedsh1977@gmail.com" style="padding:2px 8px;font-size:0.74rem;">${escapeHtml(PW.btnSendMail)}</button>
+              </td>
+              <td style="white-space:normal;"><span style="display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:99px;padding:3px 10px;font-size:0.78rem;font-weight:800;">${escapeHtml(L.superBadge)}</span></td>
+              <td>✅</td>
+              <td><small style="color:var(--ink-muted);font-weight:700;">🔒 ${escapeHtml(L.protectedTxt)}</small></td>
+            </tr>
+            ${userRows}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    // Visual highlight sync when toggling checkboxes
+    box.querySelectorAll(".adm-usr-perm").forEach(chk => {
+      chk.addEventListener("change", () => {
+        const lbl = chk.closest("label");
+        if (lbl) {
+          lbl.style.borderColor = chk.checked ? "var(--andalus-royal)" : "var(--border)";
+          lbl.style.background = chk.checked ? "#eff6ff" : "#fff";
+        }
+      });
+    });
+
+    const visBtn = document.getElementById("adm-usr-pass-vis");
+    if (visBtn) visBtn.addEventListener("click", () => {
+      const inp = document.getElementById("adm-usr-pass");
+      if (inp) inp.type = inp.type === "password" ? "text" : "password";
+    });
+    const genBtn = document.getElementById("adm-usr-pass-gen");
+    if (genBtn) genBtn.addEventListener("click", () => {
+      const inp = document.getElementById("adm-usr-pass");
+      if (inp) {
+        inp.value = generateStrongAdminPassword();
+        inp.type = "text";
+      }
+    });
+
+    // Per-row masked password toggle & copy (Super-Admin private vault only)
+    box.querySelectorAll(".adm-pw-toggle").forEach(btn => btn.addEventListener("click", () => {
+      const uid = btn.dataset.id;
+      const uObj = getAdminUsers().find(x => x && x.id === uid);
+      const codeEl = box.querySelector(`.adm-pw-val[data-pw-id="${uid}"]`);
+      if (!uObj || !uObj.vaultPw || !codeEl) return;
+      const shown = codeEl.dataset.pwShown === "1";
+      codeEl.textContent = shown ? "••••••••" : uObj.vaultPw;
+      codeEl.dataset.pwShown = shown ? "0" : "1";
+      btn.textContent = shown ? "👁️" : "🙈";
+    }));
+
+    box.querySelectorAll(".adm-pw-copy").forEach(btn => btn.addEventListener("click", () => {
+      const uObj = getAdminUsers().find(x => x && x.id === btn.dataset.id);
+      if (!uObj || !uObj.vaultPw) return;
+      try { navigator.clipboard.writeText(uObj.vaultPw); } catch {}
+      if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(PW.copied, "success", 2800);
+    }));
+
+    box.querySelectorAll(".adm-reset-pw-open").forEach(btn => btn.addEventListener("click", () => {
+      resettingAdminUserId = btn.dataset.id;
+      renderAdmUsers();
+      const card = document.getElementById("adm-usr-reset-card");
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }));
+
+    box.querySelectorAll(".adm-send-pw-mail").forEach(btn => btn.addEventListener("click", async () => {
+      const targetEmail = btn.dataset.email || "";
+      const fbEl = document.getElementById("adm-usr-pw-feedback");
+      btn.disabled = true;
+      try {
+        const res = window.NKS_FIREBASE && typeof window.NKS_FIREBASE.sendPasswordReset === "function"
+          ? await window.NKS_FIREBASE.sendPasswordReset(targetEmail)
+          : { ok: false };
+        if (res && res.ok) {
+          const msg = PW.resetEmailSent(res.email || targetEmail);
+          if (fbEl) { fbEl.className = "alert-box alert-success"; fbEl.style.display = "block"; fbEl.textContent = msg; }
+          if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(msg, "success", 5000);
+          logAdminAction("user_pw_reset_email", targetEmail);
+        } else {
+          if (fbEl) { fbEl.className = "alert-box alert-warn"; fbEl.style.display = "block"; fbEl.textContent = PW.resetEmailFail; }
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }));
+
+    const rstCancel = document.getElementById("adm-rst-cancel");
+    if (rstCancel) rstCancel.addEventListener("click", () => { resettingAdminUserId = null; renderAdmUsers(); });
+    const rstGen = document.getElementById("adm-rst-gen");
+    if (rstGen) rstGen.addEventListener("click", () => {
+      const inp = document.getElementById("adm-rst-new-pw");
+      if (inp) inp.value = generateStrongAdminPassword();
+    });
+    const rstApply = document.getElementById("adm-rst-apply");
+    if (rstApply && resetU) {
+      rstApply.addEventListener("click", async () => {
+        const newPw = (document.getElementById("adm-rst-new-pw").value || "").trim();
+        const oldPw = (document.getElementById("adm-rst-old-pw").value || "").trim();
+        const msgEl = document.getElementById("adm-rst-msg");
+        const isStrongPw = (pw) => pw.length >= 8 && /[A-Za-z]/.test(pw) && /\d/.test(pw);
+        if (!isStrongPw(newPw)) {
+          if (msgEl) { msgEl.className = "alert-box alert-error"; msgEl.style.display = "block"; msgEl.textContent = "❌ " + L.errPassReq; }
+          return;
+        }
+        rstApply.disabled = true;
+        try {
+          let fbUpdated = false;
+          let nextUid = resetU.firebaseUid || "";
+          let nextAuthEmail = resetU.authEmail || "";
+          if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.resetSubAdminPassword === "function" && isFbSuperLogged) {
+            const rRes = await window.NKS_FIREBASE.resetSubAdminPassword({
+              username: resetU.username,
+              displayName: resetU.displayName,
+              authEmail: resetU.authEmail,
+              existingUid: resetU.firebaseUid,
+              oldPassword: oldPw,
+              newPassword: newPw,
+              permissions: resetU.permissions,
+              active: resetU.active !== false
+            });
+            if (rRes && rRes.ok) {
+              fbUpdated = true;
+              if (rRes.uid) nextUid = rRes.uid;
+              if (rRes.authEmail) nextAuthEmail = rRes.authEmail;
+            }
+          }
+          const nextList = getAdminUsers().slice();
+          const idx = nextList.findIndex(x => x && x.id === resetU.id);
+          if (idx >= 0) {
+            nextList[idx] = {
+              ...nextList[idx],
+              firebaseUid: nextUid,
+              authEmail: nextAuthEmail,
+              passwordHash: hashUserPassword(newPw),
+              vaultPw: newPw,
+              updatedAt: getHarstadTodayISO()
+            };
+          }
+          setAdminUsers(nextList);
+          logAdminAction("user_pw_reset", `${resetU.username} (${fbUpdated ? "Firebase+Local" : "Local"})`);
+          saveStore(true);
+          if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.saveAdminRegistryPrivate === "function") {
+            await window.NKS_FIREBASE.saveAdminRegistryPrivate(nextList);
+          }
+          resettingAdminUserId = null;
+          renderAdmUsers();
+          const fbEl = document.getElementById("adm-usr-pw-feedback");
+          const okText = fbUpdated ? PW.resetOkFb : PW.resetOkLocal;
+          if (fbEl) { fbEl.className = fbUpdated ? "alert-box alert-success" : "alert-box alert-warn"; fbEl.style.display = "block"; fbEl.textContent = okText; }
+          if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(okText, fbUpdated ? "success" : "warn", 6000);
+        } finally {
+          rstApply.disabled = false;
+        }
+      });
+    }
+
+    document.getElementById("adm-usr-sel-all").addEventListener("click", () => {
+      box.querySelectorAll(".adm-usr-perm").forEach(chk => { chk.checked = true; chk.dispatchEvent(new Event("change")); });
+    });
+    document.getElementById("adm-usr-sel-none").addEventListener("click", () => {
+      box.querySelectorAll(".adm-usr-perm").forEach(chk => { chk.checked = false; chk.dispatchEvent(new Event("change")); });
+    });
+
+    const cancelBtn = document.getElementById("adm-usr-cancel");
+    if (cancelBtn) cancelBtn.addEventListener("click", () => {
+      editingAdminUserId = null;
+      renderAdmUsers();
+    });
+
+    document.getElementById("adm-usr-save").addEventListener("click", async () => {
+      const saveUsrBtn = document.getElementById("adm-usr-save");
+      const errEl = document.getElementById("adm-usr-err");
+      const okEl = document.getElementById("adm-usr-status");
+      if (errEl) errEl.style.display = "none";
+      if (okEl) okEl.style.display = "none";
+
+      const showErr = (msg) => {
+        if (errEl) { errEl.style.display = "block"; errEl.textContent = "❌ " + msg; }
+      };
+
+      const rawUsername = (document.getElementById("adm-usr-name").value || "").trim();
+      const lowerU = rawUsername.toLowerCase();
+      const displayName = (document.getElementById("adm-usr-display").value || "").trim() || rawUsername;
+      const password = (document.getElementById("adm-usr-pass").value || "").trim();
+      const active = document.getElementById("adm-usr-active").checked;
+      // Super-Admin may delegate any tab/tool including adm-display, while adm-users stays strictly Super-Admin-only
+      const perms = Array.from(box.querySelectorAll(".adm-usr-perm:checked")).map(c => c.value).filter(k => k !== "adm-users");
+
+      if (rawUsername.length < 3 || /\s/.test(rawUsername)) { showErr(L.errUserReq); return; }
+      if (lowerU === "admin") { showErr(L.errReserved); return; }
+      const dup = users.find(u => String(u.username || "").toLowerCase() === lowerU && u.id !== editingAdminUserId);
+      if (dup) { showErr(L.errDup); return; }
+      const isStrongPw = (pw) => pw.length >= 8 && /[A-Za-z]/.test(pw) && /\d/.test(pw);
+      if (!editU && !isStrongPw(password)) { showErr(L.errPassReq); return; }
+      if (editU && password && !isStrongPw(password)) { showErr(L.errPassReq); return; }
+      if (!perms.some(k => ALL_TAB_KEYS.includes(k))) { showErr(L.errPermReq); return; }
+
+      if (saveUsrBtn) saveUsrBtn.disabled = true;
+      let fbUid = (editU && editU.firebaseUid) || "";
+      let fbEmail = (editU && editU.authEmail) || "";
+      let provNote = "";
+      try {
+        if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.provisionSubAdmin === "function" && window.NKS_FIREBASE.isSuperAdminAuth && window.NKS_FIREBASE.isSuperAdminAuth()) {
+          if (editU && password && fbUid && typeof window.NKS_FIREBASE.resetSubAdminPassword === "function") {
+            await window.NKS_FIREBASE.resetSubAdminPassword({
+              username: rawUsername,
+              displayName,
+              authEmail: fbEmail,
+              existingUid: fbUid,
+              oldPassword: editU.vaultPw || "",
+              newPassword: password,
+              permissions: perms,
+              active
+            });
+          }
+          const pRes = await window.NKS_FIREBASE.provisionSubAdmin({
+            username: rawUsername,
+            displayName,
+            password,
+            active,
+            permissions: perms,
+            existingUid: fbUid
+          });
+          if (pRes && pRes.uid) {
+            fbUid = pRes.uid;
+            fbEmail = pRes.authEmail || fbEmail;
+          } else if (pRes && pRes.reason && pRes.reason !== "not_super_firebase") {
+            provNote = ` (${pRes.reason})`;
+          }
+        }
+
+        const nextList = users.slice();
+        if (editU) {
+          const idx = nextList.findIndex(u => u.id === editU.id);
+          if (idx >= 0) {
+            nextList[idx] = {
+              ...nextList[idx],
+              username: rawUsername,
+              displayName,
+              firebaseUid: fbUid,
+              authEmail: fbEmail,
+              passwordHash: password ? hashUserPassword(password) : nextList[idx].passwordHash,
+              vaultPw: password ? password : (nextList[idx].vaultPw || ""),
+              active,
+              permissions: perms,
+              updatedAt: getHarstadTodayISO()
+            };
+          }
+          editingAdminUserId = null;
+        } else {
+          nextList.push({
+            id: "au_" + Date.now(),
+            username: rawUsername,
+            displayName,
+            firebaseUid: fbUid,
+            authEmail: fbEmail,
+            passwordHash: hashUserPassword(password),
+            vaultPw: password,
+            active,
+            permissions: perms,
+            createdAt: getHarstadTodayISO()
+          });
+        }
+
+        setAdminUsers(nextList);
+        logAdminAction("user_save", `${rawUsername} (${active ? "active" : "disabled"})`);
+        saveStore(true);
+        if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.saveAdminRegistryPrivate === "function") {
+          await window.NKS_FIREBASE.saveAdminRegistryPrivate(nextList);
+        }
+        renderAdmUsers();
+        const st = document.getElementById("adm-usr-status");
+        if (st) { st.style.display = "block"; st.textContent = "✅ " + tAdm("savedOk") + (fbUid ? " (☁️ Firebase)" : provNote); }
+        notifyQuickSaved();
+      } finally {
+        if (saveUsrBtn) saveUsrBtn.disabled = false;
+      }
+    });
+
+    box.querySelectorAll(".adm-edit-usr").forEach(b => b.addEventListener("click", () => {
+      editingAdminUserId = b.dataset.id;
+      renderAdmUsers();
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }));
+
+    box.querySelectorAll(".adm-tog-usr").forEach(b => b.addEventListener("click", async () => {
+      const nextList = getAdminUsers().slice();
+      const it = nextList.find(u => u.id === b.dataset.id);
+      if (it) {
+        it.active = it.active === false ? true : false;
+        setAdminUsers(nextList);
+        logAdminAction("user_toggle", `${it.username}: ${it.active ? "active" : "revoked"}`);
+        saveStore(true);
+        if (it.firebaseUid && window.NKS_FIREBASE && typeof window.NKS_FIREBASE.updateSubAdminStatus === "function") {
+          await window.NKS_FIREBASE.updateSubAdminStatus(it.firebaseUid, it.active, it.permissions, it.displayName);
+        }
+        if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.saveAdminRegistryPrivate === "function") {
+          await window.NKS_FIREBASE.saveAdminRegistryPrivate(nextList);
+        }
+        notifyQuickSaved();
+        renderAdmUsers();
+      }
+    }));
+
+    box.querySelectorAll(".adm-del-usr").forEach(b => b.addEventListener("click", async () => {
+      if (!confirm(tAdm("confirmDel"))) return;
+      const targetU = getAdminUsers().find(u => u.id === b.dataset.id);
+      if (editingAdminUserId === b.dataset.id) editingAdminUserId = null;
+      const nextList = getAdminUsers().filter(u => u.id !== b.dataset.id);
+      setAdminUsers(nextList);
+      logAdminAction("user_delete", (targetU && targetU.username) || b.dataset.id);
+      saveStore(true);
+      if (targetU && targetU.firebaseUid && window.NKS_FIREBASE && typeof window.NKS_FIREBASE.deleteSubAdmin === "function") {
+        await window.NKS_FIREBASE.deleteSubAdmin(targetU.firebaseUid);
+      }
+      if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.saveAdminRegistryPrivate === "function") {
+        await window.NKS_FIREBASE.saveAdminRegistryPrivate(nextList);
+      }
+      notifyQuickSaved();
+      renderAdmUsers();
+    }));
+
+    // Admin Activity Audit Log (Super-Admin Governance)
+    const auditList = Array.isArray(STORE.adminActivityLog) ? STORE.adminActivityLog : [];
+    const auditTitle = ext9("auditTitle", lang);
+    const clearLbl = ext9("clearLog", lang);
+    const emptyLog = ext9("emptyLog", lang);
+    const auditWrap = document.createElement("div");
+    auditWrap.style.marginTop = "22px";
+    auditWrap.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(auditTitle)}</h4>
+        ${auditList.length ? `<button type="button" class="btn btn-outline btn-sm" id="adm-clear-audit-log">${escapeHtml(clearLbl)}</button>` : ""}
+      </div>
+      ${auditList.length ? `
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead><tr><th>🕒</th><th>👤</th><th>⚡</th><th>📝</th></tr></thead>
+            <tbody>${auditList.map(ev => `<tr><td dir="ltr" style="white-space:nowrap;">${escapeHtml(ev.ts)}</td><td><strong>${escapeHtml(ev.user)}</strong></td><td><code>${escapeHtml(ev.action)}</code></td><td style="white-space:normal;">${escapeHtml(ev.detail)}</td></tr>`).join("")}</tbody>
+          </table>
+        </div>` : `<p style="font-size:0.84rem;color:var(--ink-muted);">${escapeHtml(emptyLog)}</p>`}`;
+    box.appendChild(auditWrap);
+    const clrLogBtn = document.getElementById("adm-clear-audit-log");
+    if (clrLogBtn) clrLogBtn.addEventListener("click", () => {
+      STORE.adminActivityLog = [];
+      saveStore(true);
+      renderAdmUsers();
+    });
+
+    // ---- FULL JSON BACKUP & RESTORE CENTER (Super-Admin ONLY + Pre-Restore Validator + Auto Safety Snapshot) ----
+    if (isSuperAdmin()) {
+      const BK_9 = {
+        nb: {
+          head: "💾 Sikkerhetskopi & gjenoppretting (Full JSON)",
+          desc: "Last ned en fullstendig sikkerhetskopi av hele nettstedets data som JSON-fil, eller gjenopprett fra en tidligere kopi med automatisk forhåndskontroll og sikkerhetsøyeblikksbilde.",
+          incPriv: "Inkluder private medlems- og givertabeller (GDPR — kun lokal lagring, aldri i sky)",
+          dlBtn: "📥 Last ned full JSON-kopi",
+          upLbl: "📤 Gjenopprett fra JSON-fil (forhåndskontroll først):",
+          validTitle: "✅ Filen er gyldig — oppsummering før gjenoppretting:",
+          warnTxt: "En automatisk sikkerhetskopi av gjeldende data lagres lokalt før gjenoppretting.",
+          confirmBtn: "✅ Bekreft og gjenopprett nå",
+          cancelBtn: "Avbryt",
+          snapBtn: "↩️ Rull tilbake til forrige sikkerhetsøyeblikksbilde",
+          badFile: "❌ Ugyldig eller skadet JSON-sikkerhetskopi. Ingen data ble endret.",
+          okDl: "✅ Sikkerhetskopi lastet ned!",
+          okRest: "✅ Gjenoppretting fullført og synkronisert!",
+          okRoll: "✅ Rullet tilbake til øyeblikksbildet før gjenoppretting!",
+          kNews: "Nyheter", kGal: "Galleri (bilder/video)", kPh: "Moské-faser", kDl: "Tilbud", kCmp: "Kampanjer", kHal: "Halal", kGr: "Hilsener", kMem: "Medlemmer"
+        },
+        en: {
+          head: "💾 Full JSON Backup & Restore Center",
+          desc: "Download a complete JSON snapshot of the website data, or restore from a previous backup with Pre-Restore Validation and an automatic local rollback snapshot.",
+          incPriv: "Include private members & recurring pledges (GDPR — strictly local, never cloud-synced)",
+          dlBtn: "📥 Download Full JSON Backup",
+          upLbl: "📤 Restore from JSON Backup (validates before applying):",
+          validTitle: "✅ Backup File Validated — Pre-Restore Summary:",
+          warnTxt: "An automatic safety snapshot of your current data will be saved locally before restoring.",
+          confirmBtn: "✅ Confirm & Restore Now",
+          cancelBtn: "Cancel",
+          snapBtn: "↩️ Rollback to Pre-Restore Safety Snapshot",
+          badFile: "❌ Invalid or corrupted JSON backup file. No data was modified.",
+          okDl: "✅ Full JSON backup downloaded!",
+          okRest: "✅ Backup restored and synced cleanly!",
+          okRoll: "✅ Rolled back to pre-restore safety snapshot!",
+          kNews: "News", kGal: "Gallery (photos/videos)", kPh: "Mosque Phases", kDl: "Deals", kCmp: "Campaigns", kHal: "Halal", kGr: "Greetings", kMem: "Members"
+        },
+        ar: {
+          head: "💾 مركز النسخ الاحتياطي والاستعادة الكاملة (Full JSON)",
+          desc: "نزّل نسخة احتياطية كاملة لجميع بيانات الموقع بصيغة JSON، أو استعد نسخة سابقة مع فحص أمان مسبق ولقطة أمان تلقائية للتراجع الفوري.",
+          incPriv: "تضمين سجل الأعضاء والتبرعات الدورية الخاصة (GDPR — محلية فقط ولا تُرفع للسحابة)",
+          dlBtn: "📥 تحميل نسخة احتياطية كاملة (JSON)",
+          upLbl: "📤 استعادة من ملف JSON (مع فحص أمان مسبق قبل التنفيذ):",
+          validTitle: "✅ الملف سليم ومطابق — ملخص المحتوى قبل الاستعادة:",
+          warnTxt: "سيحفظ النظام تلقائياً لقطة أمان لبياناتك الحالية في المتصفح قبل تنفيذ الاستعادة.",
+          confirmBtn: "✅ تأكيد وتنفيذ الاستعادة الآن",
+          cancelBtn: "إلغاء",
+          snapBtn: "↩️ استعادة لقطة الأمان السابقة",
+          badFile: "❌ ملف النسخة الاحتياطية غير صالح أو تالف — لم يتم تعديل أي بيانات.",
+          okDl: "✅ تم تحميل النسخة الاحتياطية الكاملة بنجاح!",
+          okRest: "✅ تمّت الاستعادة والمزامنة بنجاح!",
+          okRoll: "✅ تم الرجوع إلى لقطة الأمان السابقة بنجاح!",
+          kNews: "الأخبار", kGal: "المعرض (صور/فيديو)", kPh: "مراحل المسجد", kDl: "العروض", kCmp: "الحملات", kHal: "الحلال", kGr: "التهاني", kMem: "الأعضاء"
+        },
+        ur: {
+          head: "💾 مکمل JSON بیک اپ اور بحالی مرکز",
+          desc: "پوری ویب سائٹ کا مکمل JSON بیک اپ ڈاؤن لوڈ کریں یا حفاظتی جانچ کے بعد پچھلا بیک اپ بحال کریں۔",
+          incPriv: "نجی ارکان اور ماہانہ عطیات شامل کریں (GDPR — صرف مقامی)",
+          dlBtn: "📥 مکمل JSON بیک اپ ڈاؤن لوڈ کریں",
+          upLbl: "📤 JSON فائل سے بحال کریں (پہلے جانچ ہوگی):",
+          validTitle: "✅ فائل درست ہے — بحالی سے پہلے خلاصہ:",
+          warnTxt: "بحالی سے پہلے موجودہ ڈیٹا کا حفاظتی سنیپ شاٹ خودکار محفوظ کیا جائے گا۔",
+          confirmBtn: "✅ تصدیق کریں اور بحال کریں",
+          cancelBtn: "منسوخ",
+          snapBtn: "↩️ پچھلے حفاظتی سنیپ شاٹ پر واپس جائیں",
+          badFile: "❌ غیر درست JSON فائل۔ کوئی ڈیٹا تبدیل نہیں ہوا۔",
+          okDl: "✅ مکمل بیک اپ ڈاؤن لوڈ ہو گیا!",
+          okRest: "✅ بیک اپ کامیابی سے بحال ہو گیا!",
+          okRoll: "✅ پچھلے سنیپ شاٹ پر واپسی مکمل!",
+          kNews: "خبریں", kGal: "گیلری", kPh: "مسجد مراحل", kDl: "آفرز", kCmp: "مہمات", kHal: "حلال", kGr: "مبارکباد", kMem: "ارکان"
+        },
+        fa: {
+          head: "💾 مرکز پشتیبان‌گیری و بازیابی کامل (JSON)",
+          desc: "یک نسخه پشتیبان کامل JSON از داده‌های سایت دانلود کنید یا با بررسی امنیتی پیش از بازیابی، نسخه قبلی را برگردانید.",
+          incPriv: "شامل کردن لیست محرمانه اعضا و تعهدات ماهانه (GDPR — فقط محلی)",
+          dlBtn: "📥 دانلود نسخه پشتیبان کامل (JSON)",
+          upLbl: "📤 بازیابی از فایل JSON (اعتبارسنجی پیش از اجرا):",
+          validTitle: "✅ فایل معتبر است — خلاصه پیش از بازیابی:",
+          warnTxt: "پیش از بازیابی، یک تصویر ایمن از داده‌های فعلی شما ذخیره خواهد شد.",
+          confirmBtn: "✅ تأیید و بازیابی اکنون",
+          cancelBtn: "انصراف",
+          snapBtn: "↩️ بازگشت به تصویر ایمن قبلی",
+          badFile: "❌ فایل JSON نامعتبر است. هیچ داده‌ای تغییر نکرد.",
+          okDl: "✅ نسخه پشتیبان کامل دانلود شد!",
+          okRest: "✅ بازیابی با موفقیت انجام شد!",
+          okRoll: "✅ بازگشت به وضعیت قبلی انجام شد!",
+          kNews: "اخبار", kGal: "گالری", kPh: "مراحل مسجد", kDl: "تخفیف‌ها", kCmp: "کمپین‌ها", kHal: "حلال", kGr: "تبریک‌ها", kMem: "اعضا"
+        },
+        ps: {
+          head: "💾 د بشپړ JSON بیک‌اپ او بېرته راوستلو مرکز",
+          desc: "د سایټ ټول معلومات د JSON په بڼه ډاونلوډ کړئ یا له مخکېني چک وروسته پخوانی بیک‌اپ بېرته راولئ.",
+          incPriv: "د غړو خصوصي لېست شامل کړئ (GDPR — یوازې محلي)",
+          dlBtn: "📥 بشپړ JSON بیک‌اپ ډاونلوډ کړئ",
+          upLbl: "📤 له JSON فایل څخه بېرته راوستل:",
+          validTitle: "✅ فایل سم دی — تر بېرته راوستلو مخکې لنډیز:",
+          warnTxt: "تر بېرته راوستلو مخکې به ستاسو د اوسنیو معلوماتو خوندي کاپي ثبت شي.",
+          confirmBtn: "✅ تایید او بېرته راوستل",
+          cancelBtn: "لغوه",
+          snapBtn: "↩️ پخوانۍ خوندي کاپي ته بېرته ګرځېدل",
+          badFile: "❌ ناسمه JSON فایل — هېڅ بدلون نه دی راغلی.",
+          okDl: "✅ بیک‌اپ ډاونلوډ شو!",
+          okRest: "✅ معلومات په بریالیتوب بېرته راوستل شول!",
+          okRoll: "✅ پخواني حالت ته بېرته وګرځېد!",
+          kNews: "خبرونه", kGal: "ګالري", kPh: "د جومات مرحلې", kDl: "تخفیفونه", kCmp: "کمپاینونه", kHal: "حلال", kGr: "مبارکۍ", kMem: "غړي"
+        },
+        so: {
+          head: "💾 Xarunta Nuqul-kaydinta & Soo-celinta (JSON)",
+          desc: "Soo degso nuqul dhammaystiran oo JSON ah ama soo celi nuqul hore adigoo hubinaya ka hor.",
+          incPriv: "Ku dar xogta gaarka ah ee xubnaha (GDPR — maxalli keliya)",
+          dlBtn: "📥 Soo degso Nuqul JSON",
+          upLbl: "📤 Ka soo celi fayl JSON:",
+          validTitle: "✅ Faylku waa sax — soo koobid ka hor soo-celinta:",
+          warnTxt: "Nuqul badbaado ah ayaa si toos ah loo kaydin doonaa ka hor soo-celinta.",
+          confirmBtn: "✅ Xaqiiji oo Soo Celi",
+          cancelBtn: "Ka noqo",
+          snapBtn: "↩️ Ku noqo nuqulkii badbaadada",
+          badFile: "❌ Fayl JSON aan sax ahayn. Waxba lama beddelin.",
+          okDl: "✅ Nuqulkii waa la soo degsaday!",
+          okRest: "✅ Soo-celintii way guulaysatay!",
+          okRoll: "✅ Waa lagu noqday nuqulkii hore!",
+          kNews: "Wararka", kGal: "Sawirro/Video", kPh: "Marxaladaha", kDl: "Qiimo-dhimis", kCmp: "Ololeyaal", kHal: "Xalaal", kGr: "Hambalyo", kMem: "Xubnaha"
+        },
+        tr: {
+          head: "💾 Tam JSON Yedekleme & Geri Yükleme Merkezi",
+          desc: "Tüm site verilerinin tam JSON yedeğini indirin veya ön doğrulama ve otomatik geri alma yedeği ile eski bir yedeği güvenle geri yükleyin.",
+          incPriv: "Özel üye ve düzenli bağış kayıtlarını dahil et (GDPR — sadece yerel)",
+          dlBtn: "📥 Tam JSON Yedeğini İndir",
+          upLbl: "📤 JSON Yedeğinden Geri Yükle (önce doğrulanır):",
+          validTitle: "✅ Yedek Dosyası Geçerli — Geri Yükleme Özeti:",
+          warnTxt: "Geri yüklemeden önce mevcut verilerinizin otomatik yerel güvenlik yedeği alınacaktır.",
+          confirmBtn: "✅ Onayla ve Geri Yükle",
+          cancelBtn: "İptal",
+          snapBtn: "↩️ Önceki Güvenlik Anlık Görüntüsüne Dön",
+          badFile: "❌ Geçersiz veya bozuk JSON yedeği. Hiçbir veri değiştirilmedi.",
+          okDl: "✅ Tam JSON yedeği indirildi!",
+          okRest: "✅ Yedek başarıyla geri yüklendi!",
+          okRoll: "✅ Önceki güvenlik yedeğine dönüldü!",
+          kNews: "Haberler", kGal: "Galeri", kPh: "Cami Aşamaları", kDl: "Fırsatlar", kCmp: "Kampanyalar", kHal: "Helal", kGr: "Tebrikler", kMem: "Üyeler"
+        },
+        ku: {
+          head: "💾 Navenda Hilanîna Ewle & Vegerandinê (JSON)",
+          desc: "Kopiyeke tevahî ya JSON ya hemû daneyên malperê daxe an bi kontrolkirina pêşîn ji kopiyeke berê vegerîne.",
+          incPriv: "Tomara taybet a endaman têxe navê (GDPR — tenê herêmî)",
+          dlBtn: "📥 Kopiya Tevahî JSON Daxe",
+          upLbl: "📤 Ji pelê JSON Vegerîne:",
+          validTitle: "✅ Pel derbasdar e — kurteya berî vegerandinê:",
+          warnTxt: "Berî vegerandinê kopiyeke ewle ya daneyên niha dê herêmî were tomarkirin.",
+          confirmBtn: "✅ Piştrast bike û Vegerîne",
+          cancelBtn: "Betal bike",
+          snapBtn: "↩️ Vegere Kopiya Ewle ya Berê",
+          badFile: "❌ Pelê JSON nederbasdar e. Tu dane nehat guhertin.",
+          okDl: "✅ Kopiya ewle hat daxistin!",
+          okRest: "✅ Vegerandin bi serkeftî qediya!",
+          okRoll: "✅ Vegeriya rewşa berê!",
+          kNews: "Nûçe", kGal: "Galerî", kPh: "Qonaxên Mizgeftê", kDl: "Daxistin", kCmp: "Kampanya", kHal: "Helal", kGr: "Pîrozbahî", kMem: "Endam"
+        }
+      };
+      const BK = BK_9[lang] || BK_9.nb;
+      const SNAP_KEY = "nks_pre_restore_snapshot_v1";
+      let snapMeta = null;
+      try {
+        const rawSnap = localStorage.getItem(SNAP_KEY);
+        if (rawSnap) {
+          const parsedSnap = JSON.parse(rawSnap);
+          if (parsedSnap && parsedSnap.store && parsedSnap.savedAt) snapMeta = parsedSnap;
+        }
+      } catch {}
+
+      const bkWrap = document.createElement("div");
+      bkWrap.id = "adm-sec-backup";
+      bkWrap.className = "adm-backup-card";
+      bkWrap.innerHTML = `
+        <h4 style="margin:0 0 6px;color:var(--andalus-deep);">${escapeHtml(BK.head)}</h4>
+        <p style="font-size:0.83rem;color:#475569;margin:0 0 12px;line-height:1.55;">${escapeHtml(BK.desc)}</p>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.83rem;font-weight:700;margin-bottom:10px;cursor:pointer;">
+          <input type="checkbox" id="adm-bk-inc-private" />
+          <span>${escapeHtml(BK.incPriv)}</span>
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+          <button type="button" class="btn btn-gold btn-sm" id="adm-bk-download">${escapeHtml(BK.dlBtn)}</button>
+          ${snapMeta ? `<button type="button" class="btn btn-outline btn-sm" id="adm-bk-rollback">${escapeHtml(BK.snapBtn)} <small dir="ltr">(${escapeHtml(String(snapMeta.savedAt).slice(0, 16).replace("T", " "))})</small></button>` : ""}
+        </div>
+        <div class="form-group" style="margin-bottom:8px;">
+          <label style="font-size:0.83rem;font-weight:800;">${escapeHtml(BK.upLbl)}</label>
+          <input type="file" id="adm-bk-file" accept=".json,application/json" class="form-control" />
+        </div>
+        <div id="adm-bk-preview"></div>
+      `;
+      box.insertBefore(bkWrap, auditWrap);
+
+      const stripSecretsFromStore = (rawObj, includePrivate) => {
+        const clone = JSON.parse(JSON.stringify(rawObj || {}));
+        if (clone.settings && Array.isArray(clone.settings.adminUsers)) {
+          clone.settings.adminUsers = clone.settings.adminUsers.map(u => {
+            if (!u || typeof u !== "object") return u;
+            const c = { ...u };
+            delete c.vaultPw;
+            return c;
+          });
+        }
+        if (!includePrivate) {
+          delete clone.members;
+          delete clone.recurringPledges;
+        }
+        return clone;
+      };
+
+      document.getElementById("adm-bk-download")?.addEventListener("click", () => {
+        const incPriv = !!(document.getElementById("adm-bk-inc-private") && document.getElementById("adm-bk-inc-private").checked);
+        const nowIso = new Date().toISOString();
+        const payload = {
+          format: "nks-harstad-backup-v1",
+          version: "11.14",
+          exportedAt: nowIso,
+          includesPrivate: incPriv,
+          data: stripSecretsFromStore(STORE, incPriv)
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `nks-harstad-backup-${nowIso.slice(0, 16).replace(/[:T]/g, "-")}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        logAdminAction("backup_export", incPriv ? "full+private" : "public_data");
+        toast(BK.okDl, "success");
+      });
+
+      document.getElementById("adm-bk-rollback")?.addEventListener("click", () => {
+        if (!snapMeta || !snapMeta.store) return;
+        const localUsers = (STORE.settings && STORE.settings.adminUsers) || [];
+        Object.keys(STORE).forEach(k => delete STORE[k]);
+        Object.assign(STORE, snapMeta.store);
+        if (STORE.settings && !Array.isArray(STORE.settings.adminUsers)) STORE.settings.adminUsers = localUsers;
+        saveStore(false, "all");
+        logAdminAction("backup_rollback", snapMeta.savedAt || "snapshot");
+        toast(BK.okRoll, "success");
+        renderAdminPanel();
+      });
+
+      const bkFileInp = document.getElementById("adm-bk-file");
+      const bkPrev = document.getElementById("adm-bk-preview");
+      if (bkFileInp && bkPrev) {
+        bkFileInp.addEventListener("change", () => {
+          const f = bkFileInp.files && bkFileInp.files[0];
+          if (!f) { bkPrev.innerHTML = ""; return; }
+          const r = new FileReader();
+          r.onload = () => {
+            try {
+              const raw = JSON.parse(String(r.result || ""));
+              const candidate = (raw && raw.format === "nks-harstad-backup-v1" && raw.data && typeof raw.data === "object")
+                ? raw.data
+                : (raw && typeof raw === "object" && (Array.isArray(raw.news) || (raw.settings && typeof raw.settings === "object")) ? raw : null);
+              if (!candidate) throw new Error("Invalid schema");
+              const cNews = Array.isArray(candidate.news) ? candidate.news.length : 0;
+              const cPhotos = (candidate.gallery && Array.isArray(candidate.gallery.photos)) ? candidate.gallery.photos.length : 0;
+              const cVideos = (candidate.gallery && Array.isArray(candidate.gallery.videos)) ? candidate.gallery.videos.length : 0;
+              const cPhases = (candidate.settings && candidate.settings.mosqueRenovation && Array.isArray(candidate.settings.mosqueRenovation.phases)) ? candidate.settings.mosqueRenovation.phases.length : 0;
+              const cDeals = (candidate.settings && Array.isArray(candidate.settings.deals)) ? candidate.settings.deals.length : 0;
+              const cCamps = (candidate.settings && Array.isArray(candidate.settings.donationCampaigns)) ? candidate.settings.donationCampaigns.length : 0;
+              const cHalal = (candidate.settings && Array.isArray(candidate.settings.halalPlaces)) ? candidate.settings.halalPlaces.length : 0;
+              const cGreet = Array.isArray(candidate.greetings) ? candidate.greetings.length : 0;
+              const cMem = Array.isArray(candidate.members) ? candidate.members.length : null;
+              const expDate = (raw && raw.exportedAt) ? String(raw.exportedAt).slice(0, 16).replace("T", " ") : f.name;
+
+              bkPrev.innerHTML = `
+                <div class="adm-backup-validator-box">
+                  <strong>${escapeHtml(BK.validTitle)}</strong> <small dir="ltr">(${escapeHtml(expDate)})</small>
+                  <div class="adm-backup-preview-grid">
+                    <span>📰 ${escapeHtml(BK.kNews)}: <strong>${cNews}</strong></span>
+                    <span>🖼️ ${escapeHtml(BK.kGal)}: <strong>${cPhotos} / ${cVideos}</strong></span>
+                    <span>🏗️ ${escapeHtml(BK.kPh)}: <strong>${cPhases}</strong></span>
+                    <span>🏷️ ${escapeHtml(BK.kDl)}: <strong>${cDeals}</strong></span>
+                    <span>💛 ${escapeHtml(BK.kCmp)}: <strong>${cCamps}</strong></span>
+                    <span>🥩 ${escapeHtml(BK.kHal)}: <strong>${cHalal}</strong></span>
+                    <span>💐 ${escapeHtml(BK.kGr)}: <strong>${cGreet}</strong></span>
+                    ${cMem !== null ? `<span>👥 ${escapeHtml(BK.kMem)}: <strong>${cMem}</strong></span>` : ""}
+                  </div>
+                  <div class="alert-box alert-warn" style="margin:8px 0;font-size:0.8rem;">🛡️ ${escapeHtml(BK.warnTxt)}</div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-primary btn-sm" id="adm-bk-apply">${escapeHtml(BK.confirmBtn)}</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="adm-bk-cancel">${escapeHtml(BK.cancelBtn)}</button>
+                  </div>
+                </div>`;
+
+              document.getElementById("adm-bk-cancel")?.addEventListener("click", () => {
+                bkPrev.innerHTML = "";
+                bkFileInp.value = "";
+              });
+              document.getElementById("adm-bk-apply")?.addEventListener("click", () => {
+                // 1. Save automatic Pre-Restore Safety Snapshot locally
+                try {
+                  localStorage.setItem(SNAP_KEY, JSON.stringify({
+                    savedAt: new Date().toISOString(),
+                    store: stripSecretsFromStore(STORE, true)
+                  }));
+                } catch {}
+                // 2. Preserve current adminUsers & private GDPR lists unless explicitly included in backup
+                const prevUsers = (STORE.settings && Array.isArray(STORE.settings.adminUsers)) ? STORE.settings.adminUsers : [];
+                const prevMembers = Array.isArray(STORE.members) ? STORE.members : [];
+                const prevPledges = Array.isArray(STORE.recurringPledges) ? STORE.recurringPledges : [];
+                const restored = stripSecretsFromStore(candidate, true);
+                if (!Array.isArray(restored.members)) restored.members = prevMembers;
+                if (!Array.isArray(restored.recurringPledges)) restored.recurringPledges = prevPledges;
+                restored.settings = restored.settings || {};
+                restored.settings.adminUsers = prevUsers;
+
+                Object.keys(STORE).forEach(k => delete STORE[k]);
+                Object.assign(STORE, restored);
+                hydrateCommunityToolsDefaults(STORE);
+                saveStore(false, "all");
+                logAdminAction("backup_restore", `${f.name} (news:${cNews}, phases:${cPhases})`);
+                toast(BK.okRest, "success");
+                renderAdminPanel();
+              });
+            } catch {
+              bkPrev.innerHTML = `<div class="alert-box alert-danger" style="font-size:0.82rem;">${escapeHtml(BK.badFile)}</div>`;
+            }
+          };
+          r.readAsText(f, "utf-8");
+        });
+      }
+
+      // ---- SMART STORAGE METER, 1-CLICK WEBP OPTIMIZER & FIREBASE STORAGE HOOK (Super-Admin ONLY) ----
+      const STG_9 = {
+        nb: {
+          head: "🗜️ Lagringsmåler, WebP-optimalisering & Firebase Storage",
+          desc: "Overvåk forbruk i nettleserlagring (maks 5 MB) og Firestore, komprimer tunge Base64-bilder med ett klikk, og konfigurer valgfritt Firebase Storage-bøttenavn.",
+          usedLbl: "Totalt brukt lokal lagring:",
+          b64Lbl: "Innebygde Base64-bilder:",
+          optBtn: "🗜️ Komprimer tunge bilder til WebP nå",
+          optNone: "✅ Alle innebygde bilder er allerede optimaliserte!",
+          optDone: (n, kb) => `✅ Optimaliserte ${n} bilde(r) og sparte ${kb} KB!`,
+          fbLbl: "Firebase Storage Bucket (valgfritt — la stå tomt for lokal WebP-modus)",
+          fbSave: "💾 Lagre Storage-innstilling",
+          fbModeLoc: "Lokal WebP-modus aktiv (0 kr)",
+          fbModeCloud: "Firebase Storage-klargjort:",
+          kGal: "Galleri", kNews: "Nyheter", kMq: "Moské-planer", kGr: "Hilsener", kDl: "Tilbud", kSet: "Innstillinger", kPrv: "Privat / Logg"
+        },
+        en: {
+          head: "🗜️ Storage Meter, 1-Click WebP Optimizer & Firebase Storage",
+          desc: "Monitor browser storage usage (5 MB quota) & section weights, batch-compress heavy Base64 images to WebP in one click, and optionally configure a Firebase Storage bucket.",
+          usedLbl: "Total Local Storage Used:",
+          b64Lbl: "Embedded Base64 Images:",
+          optBtn: "🗜️ Optimize Heavy Images to WebP Now",
+          optNone: "✅ All embedded images are already lightweight!",
+          optDone: (n, kb) => `✅ Optimized ${n} image(s) and saved ${kb} KB!`,
+          fbLbl: "Firebase Storage Bucket (optional — leave blank for free local WebP mode)",
+          fbSave: "💾 Save Storage Setting",
+          fbModeLoc: "Local WebP Mode Active (Free)",
+          fbModeCloud: "Firebase Storage Hook Ready:",
+          kGal: "Gallery", kNews: "News", kMq: "Mosque Plans", kGr: "Greetings", kDl: "Deals", kSet: "Settings", kPrv: "Private / Logs"
+        },
+        ar: {
+          head: "🗜️ مقياس سعة التخزين، ضغط الصور (WebP) وربط Firebase Storage",
+          desc: "راقب استهلاك ذاكرة المتصفح (حد 5 MB) وحجم كل قسم، واضغط جميع الصور الثقيلة تلقائياً إلى WebP بنقرة واحدة، مع حقل ربط جاهز لـ Firebase Storage اختيارياً.",
+          usedLbl: "إجمالي التخزين المحلي المستخدم:",
+          b64Lbl: "الصور المضمّنة (Base64):",
+          optBtn: "🗜️ ضغط الصور الثقيلة إلى WebP الآن",
+          optNone: "✅ جميع الصور المضمّنة خفيفة ومضغوطة بالفعل!",
+          optDone: (n, kb) => `✅ تم ضغط ${n} صورة وتوفير ${kb} KB بنجاح!`,
+          fbLbl: "مسار Firebase Storage Bucket (اختياري — اتركه فارغاً لوضع WebP المجاني)",
+          fbSave: "💾 حفظ إعداد التخزين",
+          fbModeLoc: "وضع WebP المحلي المجاني مفعّل",
+          fbModeCloud: "ربط Firebase Storage جاهز:",
+          kGal: "المعرض", kNews: "الأخبار", kMq: "مخططات المسجد", kGr: "التهاني", kDl: "العروض", kSet: "الإعدادات", kPrv: "خاص / السجلات"
+        },
+        ur: {
+          head: "🗜️ اسٹوریج میٹر، WebP تصویر آپٹیمائزر اور Firebase Storage",
+          desc: "براؤزر اسٹوریج کا استعمال دیکھیں، بھاری تصاویر کو ایک کلک میں WebP بنائیں اور اختیاری طور پر Firebase Storage بکٹ ترتیب دیں۔",
+          usedLbl: "کل مقامی اسٹوریج:", b64Lbl: "شامل تصاویر (Base64):",
+          optBtn: "🗜️ بھاری تصاویر کو WebP میں کمپریس کریں", optNone: "✅ تمام تصاویر پہلے سے ہلکی ہیں!",
+          optDone: (n, kb) => `✅ ${n} تصاویر کمپریس ہوئیں اور ${kb} KB بچائے گئے!`,
+          fbLbl: "Firebase Storage Bucket (اختیاری)", fbSave: "💾 محفوظ کریں",
+          fbModeLoc: "مقامی WebP موڈ فعال", fbModeCloud: "Firebase Storage تیار:",
+          kGal: "گیلری", kNews: "خبریں", kMq: "مسجد نقشے", kGr: "مبارکباد", kDl: "آفرز", kSet: "ترتیبات", kPrv: "نجی / لاگز"
+        },
+        fa: {
+          head: "🗜️ سنجش فضای ذخیره، فشرده‌سازی WebP و اتصال Firebase Storage",
+          desc: "مصرف حافظه مرورگر را ببینید، تصاویر سنگین Base64 را با یک کلیک به WebP فشرده کنید و در صورت تمایل باکت Firebase Storage را تنظیم نمایید.",
+          usedLbl: "کل فضای محلی مصرف‌شده:", b64Lbl: "تصاویر درون‌خطی (Base64):",
+          optBtn: "🗜️ فشرده‌سازی تصاویر سنگین به WebP", optNone: "✅ همه تصاویر از قبل بهینه هستند!",
+          optDone: (n, kb) => `✅ ${n} تصویر بهینه شد و ${kb} KB صرفه‌جویی شد!`,
+          fbLbl: "Firebase Storage Bucket (اختیاری)", fbSave: "💾 ذخیره تنظیمات",
+          fbModeLoc: "حالت محلی WebP فعال", fbModeCloud: "آماده برای Firebase Storage:",
+          kGal: "گالری", kNews: "اخبار", kMq: "نقشه‌های مسجد", kGr: "تبریک‌ها", kDl: "تخفیف‌ها", kSet: "تنظیمات", kPrv: "خصوصی / گزارش‌ها"
+        },
+        ps: {
+          head: "🗜️ د ذخیره کولو کچه، WebP کمپریس او Firebase Storage",
+          desc: "د براوزر حافظې مصرف وګورئ، درانه انځورونه په یوه کلیک WebP ته کمپریس کړئ او که وغواړئ Firebase Storage تنظیم کړئ.",
+          usedLbl: "ټوله محلي ذخیره:", b64Lbl: "شامل انځورونه (Base64):",
+          optBtn: "🗜️ درانه انځورونه WebP ته کمپریس کړئ", optNone: "✅ ټول انځورونه لا دمخه سپک دي!",
+          optDone: (n, kb) => `✅ ${n} انځورونه کمپریس شول او ${kb} KB وسپمول شول!`,
+          fbLbl: "Firebase Storage Bucket (اختیاري)", fbSave: "💾 ثبتول",
+          fbModeLoc: "محلي WebP حالت فعال", fbModeCloud: "Firebase Storage چمتو:",
+          kGal: "ګالري", kNews: "خبرونه", kMq: "د جومات نقشې", kGr: "مبارکۍ", kDl: "تخفیفونه", kSet: "تنظیمات", kPrv: "خصوصي / ریکارډ"
+        },
+        so: {
+          head: "🗜️ Cabbirka Kaydka, Hagaajinta WebP & Firebase Storage",
+          desc: "La soco isticmaalka kaydka (5 MB), ku yaray sawirrada culus hal gujin oo WebP ah.",
+          usedLbl: "Kaydka Guud:", b64Lbl: "Sawirrada Base64:",
+          optBtn: "🗜️ Hagaaji Sawirrada Culus (WebP)", optNone: "✅ Dhammaan sawirradu way fudud yihiin!",
+          optDone: (n, kb) => `✅ Waxaa la hagaajiyay ${n} sawir (${kb} KB la badbaadiyay)!`,
+          fbLbl: "Firebase Storage Bucket (ikhtiyaari)", fbSave: "💾 Kaydi",
+          fbModeLoc: "Habka WebP Maxalli ah", fbModeCloud: "Firebase Storage diyaar:",
+          kGal: "Sawirrada", kNews: "Wararka", kMq: "Masjidka", kGr: "Hambalyo", kDl: "Qiimo-dhimis", kSet: "Dejinta", kPrv: "Gaar ah"
+        },
+        tr: {
+          head: "🗜️ Depolama Ölçer, Tek Tık WebP Sıkıştırıcı & Firebase Storage",
+          desc: "Tarayıcı depolama kullanımını (5 MB) izleyin, ağır Base64 görselleri tek tıkla WebP formatına sıkıştırın ve isteğe bağlı Firebase Storage bağlayın.",
+          usedLbl: "Kullanılan Yerel Depolama:", b64Lbl: "Gömülü Base64 Görseller:",
+          optBtn: "🗜️ Ağır Görselleri WebP'ye Sıkıştır", optNone: "✅ Tüm gömülü görseller zaten hafif!",
+          optDone: (n, kb) => `✅ ${n} görsel sıkıştırıldı ve ${kb} KB tasarruf edildi!`,
+          fbLbl: "Firebase Storage Bucket (isteğe bağlı)", fbSave: "💾 Kaydet",
+          fbModeLoc: "Yerel WebP Modu Aktif", fbModeCloud: "Firebase Storage Hazır:",
+          kGal: "Galeri", kNews: "Haberler", kMq: "Cami Planları", kGr: "Tebrikler", kDl: "Fırsatlar", kSet: "Ayarlar", kPrv: "Özel / Kayıtlar"
+        },
+        ku: {
+          head: "🗜️ Pîvana Hilanînê, Zexmkirina WebP & Firebase Storage",
+          desc: "Bikaranîna hilanîna gerokê (5 MB) bişopîne û wêneyên giran bi yek klîkê veguherîne WebP.",
+          usedLbl: "Hilanîna Herêmî ya Bikaranî:", b64Lbl: "Wêneyên Base64:",
+          optBtn: "🗜️ Wêneyên Giran Zexm bike (WebP)", optNone: "✅ Hemû wêne jixwe sivik in!",
+          optDone: (n, kb) => `✅ ${n} wêne hatin zexmkirin (${kb} KB hat parastin)!`,
+          fbLbl: "Firebase Storage Bucket (vebijarkî)", fbSave: "💾 Tomar bike",
+          fbModeLoc: "Moda WebP Herêmî Çalak", fbModeCloud: "Firebase Storage Amade:",
+          kGal: "Galerî", kNews: "Nûçe", kMq: "Planên Mizgeftê", kGr: "Pîrozbahî", kDl: "Daxistin", kSet: "Mîheng", kPrv: "Taybet / Tomar"
+        }
+      };
+      const STG = STG_9[lang] || STG_9.nb;
+      const byteSize = (val) => { try { return new Blob([JSON.stringify(val || "")]).size; } catch { return JSON.stringify(val || "").length; } };
+      const kbStr = (b) => b >= 1048576 ? (b / 1048576).toFixed(2) + " MB" : Math.round(b / 1024) + " KB";
+
+      let lsTotal = 0;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          lsTotal += (k ? k.length : 0) + String(localStorage.getItem(k) || "").length;
+        }
+      } catch {}
+      const quotaBytes = 5 * 1024 * 1024;
+      const pctUsed = Math.min(100, Math.round((lsTotal / quotaBytes) * 100));
+      const meterCls = pctUsed >= 80 ? "is-danger" : (pctUsed >= 55 ? "is-warn" : "is-ok");
+
+      const szGal  = byteSize(STORE.gallery);
+      const szNews = byteSize(STORE.news);
+      const szMq   = byteSize(STORE.settings && STORE.settings.mosqueRenovation);
+      const szGr   = byteSize(STORE.greetings);
+      const szDl   = byteSize(STORE.settings && STORE.settings.deals);
+      const szPrv  = byteSize({ m: STORE.members, p: STORE.recurringPledges, a: STORE.adminActivityLog, pa: STORE.publicationsAuditLog });
+      const szSet  = Math.max(0, byteSize(STORE.settings) - szMq - szDl);
+
+      // Count inline Base64 images in STORE
+      let b64Count = 0, b64Bytes = 0;
+      const visitB64 = (s) => {
+        if (typeof s === "string" && s.startsWith("data:image/")) {
+          b64Count++;
+          b64Bytes += s.length;
+        }
+      };
+      ((STORE.gallery && STORE.gallery.photos) || []).forEach(p => p && visitB64(p.src));
+      (STORE.news || []).forEach(n => {
+        if (!n) return;
+        visitB64(n.coverImage);
+        (n.inlineImages || []).forEach(visitB64);
+      });
+      (STORE.greetings || []).forEach(g => g && visitB64(g.image));
+      ((STORE.settings && STORE.settings.deals) || []).forEach(d => d && visitB64(d.image));
+      if (STORE.settings && STORE.settings.mosqueRenovation) {
+        visitB64(STORE.settings.mosqueRenovation.interiorPlanImage);
+        visitB64(STORE.settings.mosqueRenovation.exteriorPlanImage);
+      }
+      const STG_CLOUD_9 = {
+        nb: { enCloud: "☁️ Last opp nye bilder & PDF automatisk til Firebase Cloud Storage (anbefalt for maks hastighet)", testBtn: "🧪 Test Cloud Storage", migBtn: "☁️ Flytt eksisterende Base64-filer til skyen nå", testing: "⏳ Tester tilkobling til Firebase Storage...", testOk: (b) => `✅ Tilkoblet og klar! (${b})`, testFail: (r) => `⚠️ Firebase Storage ikke aktiv ennå (${r}). Aktiver Storage i Firebase Console og lim inn storage.rules.`, migRun: "⏳ Laster opp eksisterende bilder & PDF til Firebase Storage...", migNone: "✅ Ingen gjenværende Base64-bilder eller PDF å flytte!", migDone: (n, kb) => `☁️ Flyttet ${n} fil(er) til Firebase Storage og frigjorde ${kb} KB!`, migErr: "⚠️ Kunne ikke laste opp til Firebase Storage — sjekk Storage-aktivering og storage.rules." },
+        en: { enCloud: "☁️ Auto-upload new images & PDFs to Firebase Cloud Storage (recommended for max site speed)", testBtn: "🧪 Test Cloud Storage", migBtn: "☁️ Migrate Existing Base64 Media to Cloud", testing: "⏳ Testing Firebase Storage connection...", testOk: (b) => `✅ Connected & writable! (${b})`, testFail: (r) => `⚠️ Firebase Storage not active yet (${r}). Enable Storage in Firebase Console & paste storage.rules.`, migRun: "⏳ Migrating existing images & PDFs to Firebase Storage...", migNone: "✅ Zero remaining inline Base64 images or PDFs to migrate!", migDone: (n, kb) => `☁️ Migrated ${n} file(s) to Firebase Storage and freed ${kb} KB!`, migErr: "⚠️ Could not upload to Firebase Storage — check Storage activation & storage.rules." },
+        ar: { enCloud: "☁️ رفع الصور وملفات PDF الجديدة تلقائياً إلى Firebase Cloud Storage (لتسريع الموقع وتخفيف Firestore)", testBtn: "🧪 اختبار اتصال Firebase Storage", migBtn: "☁️ ترحيل الصور وملفات PDF الموجودة للسحابة الآن", testing: "⏳ جارٍ اختبار الاتصال بـ Firebase Storage...", testOk: (b) => `✅ متصل وجاهز للرفع السحابي! (${b})`, testFail: (r) => `⚠️ التخزين السحابي غير مفعّل بعد (${r}). فعّل Storage في Firebase Console والصق قواعد storage.rules.`, migRun: "⏳ جارٍ ترحيل الصور وملفات PDF الحالية إلى Firebase Storage...", migNone: "✅ لا توجد صور أو ملفات PDF مضمّنة (Base64) بحاجة للترحيل!", migDone: (n, kb) => `☁️ تم ترحيل ${n} ملف إلى Firebase Storage وتوفير ${kb} KB من حجم الموقع!`, migErr: "⚠️ تعذّر الرفع إلى Firebase Storage — تأكد من تفعيل Storage ولصق قواعد storage.rules." },
+        ur: { enCloud: "☁️ نئی تصاویر اور PDF خودکار Firebase Cloud Storage پر اپ لوڈ کریں", testBtn: "🧪 کنکشن ٹیسٹ کریں", migBtn: "☁️ موجودہ Base64 فائلیں کلاؤڈ پر منتقل کریں", testing: "⏳ ٹیسٹ ہو رہا ہے...", testOk: (b) => `✅ منسلک اور تیار! (${b})`, testFail: (r) => `⚠️ Firebase Storage فعال نہیں (${r})۔`, migRun: "⏳ منتقلی جاری ہے...", migNone: "✅ منتقل کرنے کے لیے کوئی Base64 فائل باقی نہیں!", migDone: (n, kb) => `☁️ ${n} فائلیں کلاؤڈ پر منتقل ہوئیں (${kb} KB آزاد)!`, migErr: "⚠️ کلاؤڈ اپ لوڈ ناکام — Storage اور rules چیک کریں۔" },
+        fa: { enCloud: "☁️ آپلود خودکار تصاویر و PDFهای جدید به Firebase Cloud Storage (برای حداکثر سرعت)", testBtn: "🧪 تست اتصال Storage", migBtn: "☁️ انتقال فایل‌های Base64 موجود به ابر", testing: "⏳ در حال تست اتصال...", testOk: (b) => `✅ متصل و آماده! (${b})`, testFail: (r) => `⚠️ Firebase Storage هنوز فعال نیست (${r}).`, migRun: "⏳ در حال انتقال فایل‌ها به ابر...", migNone: "✅ هیچ فایل Base64 برای انتقال باقی نمانده!", migDone: (n, kb) => `☁️ ${n} فایل به ابر منتقل شد و ${kb} KB آزاد شد!`, migErr: "⚠️ آپلود به Storage ناموفق بود — فعال‌سازی و rules را بررسی کنید." },
+        ps: { enCloud: "☁️ نوي انځورونه او PDF په اتومات ډول Firebase Cloud Storage ته پورته کړئ", testBtn: "🧪 د Storage ازموینه", migBtn: "☁️ موجود Base64 فایلونه ورېځې ته ولېږدوئ", testing: "⏳ ازموینه روانه ده...", testOk: (b) => `✅ وصل او چمتو دی! (${b})`, testFail: (r) => `⚠️ Firebase Storage لا فعال نه دی (${r}).`, migRun: "⏳ لېږد روان دی...", migNone: "✅ د لېږد لپاره هېڅ Base64 فایل نشته!", migDone: (n, kb) => `☁️ ${n} فایلونه ورېځې ته ولېږدول شول (${kb} KB سپما)!`, migErr: "⚠️ پورته کول ناکام شول — Storage او rules وګورئ." },
+        so: { enCloud: "☁️ Si toos ah ugu dir sawirrada & PDF-ka cusub Firebase Cloud Storage", testBtn: "🧪 Tijaabi Storage", migBtn: "☁️ U rari Base64 hadda jira Cloud", testing: "⏳ Waa la tijaabinayaa...", testOk: (b) => `✅ Wuu xiran yahay! (${b})`, testFail: (r) => `⚠️ Firebase Storage lama hawlgelin (${r}).`, migRun: "⏳ Waa la rarayo...", migNone: "✅ Ma jiraan faylal Base64 ah oo la raro!", migDone: (n, kb) => `☁️ Waxaa la raray ${n} fayl (${kb} KB la badbaadiyay)!`, migErr: "⚠️ Dirista Cloud way fashilantay — hubi Storage & rules." },
+        tr: { enCloud: "☁️ Yeni görselleri & PDF'leri otomatik Firebase Cloud Storage'a yükle (maksimum hız)", testBtn: "🧪 Storage Bağlantısını Test Et", migBtn: "☁️ Mevcut Base64 Dosyalarını Buluta Taşı", testing: "⏳ Test ediliyor...", testOk: (b) => `✅ Bağlandı ve hazır! (${b})`, testFail: (r) => `⚠️ Firebase Storage henüz etkin değil (${r}).`, migRun: "⏳ Mevcut dosyalar buluta taşınıyor...", migNone: "✅ Taşınacak gömülü Base64 dosya kalmadı!", migDone: (n, kb) => `☁️ ${n} dosya buluta taşındı, ${kb} KB yer açıldı!`, migErr: "⚠️ Buluta yüklenemedi — Storage ve kuralları kontrol edin." },
+        ku: { enCloud: "☁️ Wêne û PDFên nû bixweber bar bike Firebase Cloud Storage", testBtn: "🧪 Têkiliya Storage Test bike", migBtn: "☁️ Pelên Base64 yên heyî veguhezîne Ewr", testing: "⏳ Tê testkirin...", testOk: (b) => `✅ Girêdayî û amade ye! (${b})`, testFail: (r) => `⚠️ Firebase Storage hîn ne çalak e (${r}).`, migRun: "⏳ Veguhestin berdewam e...", migNone: "✅ Tu pelê Base64 nemaye!", migDone: (n, kb) => `☁️ ${n} pel hatin veguhestin (${kb} KB hat parastin)!`, migErr: "⚠️ Barkirina Ewr bi ser neket — Storage û qaîdeyan kontrol bike." }
+      };
+      const STC = STG_CLOUD_9[lang] || STG_CLOUD_9.nb;
+      const autoBucket = (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.getResolvedStorageBucket === "function") ? window.NKS_FIREBASE.getResolvedStorageBucket() : "";
+      const curBucket = String((STORE.settings && STORE.settings.firebaseStorageBucket) || autoBucket || "").trim();
+      const cloudEnabled = !(STORE.settings && STORE.settings.firebaseStorageEnabled === false);
+
+      const stgWrap = document.createElement("div");
+      stgWrap.id = "adm-sec-storage";
+      stgWrap.className = "adm-storage-card";
+      stgWrap.innerHTML = `
+        <h4 style="margin:0 0 6px;color:var(--andalus-deep);">${escapeHtml(STG.head)}</h4>
+        <p style="font-size:0.82rem;color:#475569;margin:0 0 10px;line-height:1.5;">${escapeHtml(STG.desc)}</p>
+        <div class="adm-stg-meter-head">
+          <span><strong>${escapeHtml(STG.usedLbl)}</strong> <span dir="ltr">${escapeHtml(kbStr(lsTotal))} / 5.00 MB (${pctUsed}%)</span></span>
+          <span>🖼️ ${escapeHtml(STG.b64Lbl)} <strong dir="ltr">${b64Count} (${escapeHtml(kbStr(b64Bytes))})</strong></span>
+        </div>
+        <div class="adm-stg-track"><div class="adm-stg-fill ${meterCls}" style="width:${pctUsed}%;"></div></div>
+        <div class="adm-stg-grid">
+          <span>🖼️ ${escapeHtml(STG.kGal)}: <strong dir="ltr">${escapeHtml(kbStr(szGal))}</strong></span>
+          <span>📰 ${escapeHtml(STG.kNews)}: <strong dir="ltr">${escapeHtml(kbStr(szNews))}</strong></span>
+          <span>🏗️ ${escapeHtml(STG.kMq)}: <strong dir="ltr">${escapeHtml(kbStr(szMq))}</strong></span>
+          <span>💐 ${escapeHtml(STG.kGr)}: <strong dir="ltr">${escapeHtml(kbStr(szGr))}</strong></span>
+          <span>🏷️ ${escapeHtml(STG.kDl)}: <strong dir="ltr">${escapeHtml(kbStr(szDl))}</strong></span>
+          <span>⚙️ ${escapeHtml(STG.kSet)}: <strong dir="ltr">${escapeHtml(kbStr(szSet))}</strong></span>
+          <span>🔒 ${escapeHtml(STG.kPrv)}: <strong dir="ltr">${escapeHtml(kbStr(szPrv))}</strong></span>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.83rem;font-weight:800;margin:10px 0 8px;cursor:pointer;color:#0b2239;">
+          <input type="checkbox" id="adm-storage-enable-chk" ${cloudEnabled ? "checked" : ""} />
+          <span>${escapeHtml(STC.enCloud)}</span>
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px;">
+          <button type="button" class="btn btn-primary btn-sm" id="adm-storage-migrate-btn">${escapeHtml(STC.migBtn)}</button>
+          <button type="button" class="btn btn-gold btn-sm" id="adm-storage-optimize-btn">${escapeHtml(STG.optBtn)}</button>
+          <button type="button" class="btn btn-outline btn-sm" id="adm-storage-test-btn">${escapeHtml(STC.testBtn)}</button>
+          <span class="adm-perf-pill ${curBucket && cloudEnabled ? "is-ok" : ""}">${curBucket && cloudEnabled ? "☁️ " + escapeHtml(STG.fbModeCloud) + " " + escapeHtml(curBucket) : "⚡ " + escapeHtml(STG.fbModeLoc)}</span>
+        </div>
+        <div id="adm-storage-opt-status" style="display:none;margin-bottom:10px;"></div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label style="font-size:0.8rem;font-weight:700;">${escapeHtml(STG.fbLbl)}</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="text" id="adm-storage-bucket-inp" class="form-control" dir="ltr" style="flex:1;min-width:220px;" value="${escapeHtml(curBucket)}" placeholder="norkultursenter-harstad.firebasestorage.app" />
+            <button type="button" class="btn btn-outline btn-sm" id="adm-storage-bucket-save">${escapeHtml(STG.fbSave)}</button>
+          </div>
+        </div>
+      `;
+      box.insertBefore(stgWrap, auditWrap);
+
+      const recompressDataUrl = (src, maxW) => new Promise((resolve) => {
+        if (typeof src !== "string" || !src.startsWith("data:image/")) return resolve(src);
+        if (src.startsWith("data:image/webp") && src.length <= 75000) return resolve(src);
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const sc = Math.min(1, (maxW || 960) / Math.max(1, img.width));
+            const cw = Math.max(1, Math.round(img.width * sc));
+            const ch = Math.max(1, Math.round(img.height * sc));
+            const cv = document.createElement("canvas");
+            cv.width = cw; cv.height = ch;
+            cv.getContext("2d").drawImage(img, 0, 0, cw, ch);
+            const out = cv.toDataURL("image/webp", 0.78);
+            if (out && out.startsWith("data:image/webp") && out.length < src.length) resolve(out);
+            else resolve(src);
+          } catch { resolve(src); }
+        };
+        img.onerror = () => resolve(src);
+        img.src = src;
+      });
+
+      document.getElementById("adm-storage-optimize-btn")?.addEventListener("click", async () => {
+        const btn = document.getElementById("adm-storage-optimize-btn");
+        const stEl = document.getElementById("adm-storage-opt-status");
+        if (btn) btn.disabled = true;
+        let optCnt = 0, savedBytes = 0;
+        const touchedScopes = new Set();
+        const tryOpt = async (obj, key, maxW, scopeName) => {
+          if (!obj || typeof obj[key] !== "string" || !obj[key].startsWith("data:image/")) return;
+          const before = obj[key].length;
+          const afterStr = await recompressDataUrl(obj[key], maxW);
+          if (afterStr.length < before) {
+            obj[key] = afterStr;
+            optCnt++;
+            savedBytes += (before - afterStr.length);
+            touchedScopes.add(scopeName);
+          }
+        };
+        for (const ph of ((STORE.gallery && STORE.gallery.photos) || [])) await tryOpt(ph, "src", 960, "gallery");
+        for (const nw of (STORE.news || [])) {
+          await tryOpt(nw, "coverImage", 1200, "news");
+          if (nw && Array.isArray(nw.inlineImages)) {
+            for (let k = 0; k < nw.inlineImages.length; k++) await tryOpt(nw.inlineImages, k, 1100, "news");
+          }
+        }
+        for (const gr of (STORE.greetings || [])) await tryOpt(gr, "image", 900, "greetings");
+        for (const dl of ((STORE.settings && STORE.settings.deals) || [])) await tryOpt(dl, "image", 800, "settings");
+        if (STORE.settings && STORE.settings.mosqueRenovation) {
+          await tryOpt(STORE.settings.mosqueRenovation, "interiorPlanImage", 1400, "settings");
+          await tryOpt(STORE.settings.mosqueRenovation, "exteriorPlanImage", 1400, "settings");
+        }
+        if (btn) btn.disabled = false;
+        if (optCnt > 0) {
+          const savedKb = Math.max(1, Math.round(savedBytes / 1024));
+          logAdminAction("storage_webp_optimize", `${optCnt} imgs (-${savedKb} KB)`);
+          saveStore(false, Array.from(touchedScopes));
+          toast(STG.optDone(optCnt, savedKb), "success");
+          renderAdmUsers();
+        } else if (stEl) {
+          stEl.className = "alert-box alert-success";
+          stEl.style.display = "block";
+          stEl.textContent = STG.optNone;
+        }
+      });
+
+      document.getElementById("adm-storage-enable-chk")?.addEventListener("change", (ev) => {
+        STORE.settings = STORE.settings || {};
+        STORE.settings.firebaseStorageEnabled = !!ev.target.checked;
+        saveStore(false, ["settings"]);
+        renderAdmUsers();
+      });
+
+      document.getElementById("adm-storage-bucket-save")?.addEventListener("click", () => {
+        const val = (document.getElementById("adm-storage-bucket-inp").value || "").trim().replace(/^gs:\/\//i, "");
+        STORE.settings = STORE.settings || {};
+        STORE.settings.firebaseStorageBucket = val;
+        STORE.settings.firebaseStorageEnabled = !!(document.getElementById("adm-storage-enable-chk") ? document.getElementById("adm-storage-enable-chk").checked : true);
+        logAdminAction("storage_bucket_save", val || "auto");
+        saveStore(false, ["settings"]);
+        toast("✅ " + tAdm("savedOk"), "success");
+        renderAdmUsers();
+      });
+
+      document.getElementById("adm-storage-test-btn")?.addEventListener("click", async () => {
+        const stEl = document.getElementById("adm-storage-opt-status");
+        const val = (document.getElementById("adm-storage-bucket-inp").value || "").trim().replace(/^gs:\/\//i, "");
+        if (stEl) { stEl.className = "alert-box alert-info"; stEl.style.display = "block"; stEl.textContent = STC.testing; }
+        if (!window.NKS_FIREBASE || typeof window.NKS_FIREBASE.testStorageConnection !== "function") {
+          if (stEl) { stEl.className = "alert-box alert-warn"; stEl.textContent = STC.testFail("ext_missing"); }
+          return;
+        }
+        const res = await window.NKS_FIREBASE.testStorageConnection(val);
+        if (stEl) {
+          stEl.className = res.ok ? "alert-box alert-success" : "alert-box alert-warn";
+          stEl.textContent = res.ok ? STC.testOk(res.bucket) : STC.testFail(res.reason || "denied");
+        }
+      });
+
+      document.getElementById("adm-storage-migrate-btn")?.addEventListener("click", async () => {
+        const btn = document.getElementById("adm-storage-migrate-btn");
+        const stEl = document.getElementById("adm-storage-opt-status");
+        const val = (document.getElementById("adm-storage-bucket-inp").value || "").trim().replace(/^gs:\/\//i, "");
+        if (!window.NKS_FIREBASE || typeof window.NKS_FIREBASE.uploadDataUrl !== "function") {
+          if (stEl) { stEl.className = "alert-box alert-warn"; stEl.style.display = "block"; stEl.textContent = STC.migErr; }
+          return;
+        }
+        if (btn) btn.disabled = true;
+        if (stEl) { stEl.className = "alert-box alert-info"; stEl.style.display = "block"; stEl.textContent = STC.migRun; }
+
+        let migCnt = 0, failCnt = 0, freedBytes = 0;
+        const touched = new Set();
+        const tryMig = async (obj, key, folder, scopeName, nameHint) => {
+          if (!obj || typeof obj[key] !== "string" || !obj[key].startsWith("data:")) return;
+          const origLen = obj[key].length;
+          const url = await window.NKS_FIREBASE.uploadDataUrl(obj[key], folder, val, nameHint);
+          if (url && /^https:\/\//i.test(url)) {
+            obj[key] = url;
+            migCnt++;
+            freedBytes += Math.max(0, origLen - url.length);
+            touched.add(scopeName);
+          } else {
+            failCnt++;
+          }
+        };
+
+        for (const ph of ((STORE.gallery && STORE.gallery.photos) || [])) await tryMig(ph, "src", "gallery", "gallery", "photo.webp");
+        for (const nw of (STORE.news || [])) {
+          await tryMig(nw, "coverImage", "news", "news", "cover.webp");
+          await tryMig(nw, "pdfUrl", "news_pdf", "news", (nw && nw.pdfName) || "doc.pdf");
+          if (nw && Array.isArray(nw.inlineImages)) {
+            for (let k = 0; k < nw.inlineImages.length; k++) await tryMig(nw.inlineImages, k, "news", "news", "inline.webp");
+          }
+        }
+        for (const gr of (STORE.greetings || [])) await tryMig(gr, "image", "greetings", "greetings", "greeting.webp");
+        for (const dl of ((STORE.settings && STORE.settings.deals) || [])) await tryMig(dl, "image", "deals", "settings", "deal.webp");
+        if (STORE.settings && STORE.settings.mosqueRenovation) {
+          await tryMig(STORE.settings.mosqueRenovation, "interiorPlanImage", "mosque", "settings", "interior.webp");
+          await tryMig(STORE.settings.mosqueRenovation, "exteriorPlanImage", "mosque", "settings", "exterior.webp");
+          await tryMig(STORE.settings.mosqueRenovation, "planPdfUrl", "mosque_pdf", "settings", STORE.settings.mosqueRenovation.planPdfName || "plan.pdf");
+        }
+        for (const ad of ((STORE.settings && STORE.settings.annualArchive) || [])) {
+          await tryMig(ad, "pdfUrl", "archive_pdf", "settings", (ad && ad.pdfName) || "archive.pdf");
+        }
+        if (STORE.quranSchool && STORE.quranSchool.knight) {
+          await tryMig(STORE.quranSchool.knight, "photo", "quran", "quranSchool", "knight.webp");
+        }
+
+        if (btn) btn.disabled = false;
+        if (migCnt > 0) {
+          const kb = Math.max(1, Math.round(freedBytes / 1024));
+          logAdminAction("storage_cloud_migrate", `${migCnt} files (-${kb} KB)`);
+          saveStore(false, Array.from(touched));
+          toast(STC.migDone(migCnt, kb), "success");
+          renderAdmUsers();
+        } else if (failCnt > 0) {
+          if (stEl) { stEl.className = "alert-box alert-warn"; stEl.textContent = STC.migErr; }
+        } else {
+          if (stEl) { stEl.className = "alert-box alert-success"; stEl.textContent = STC.migNone; }
+        }
+      });
+    }
+  }
+
+  // =========================================================================
+
+
+  // =========================================================================
+  // TAB 14 (PRIMARY ADMIN `admin` ONLY): PUBLICATIONS AUDIT ARCHIVE LOG
+  // Tracks Add / Edit / Delete / Restore across all website publications
+  // Strictly hidden from sub-admins & excluded from public exports
+  // =========================================================================
+  let pubArchActionFilter = "all";
+  let pubArchSectionFilter = "all";
+  let pubArchUserFilter = "all";
+  let pubArchSearch = "";
+  let _pubArchCloudSynced = false;
+  let _pubArchCloudStatus = "local"; // "local" | "syncing" | "synced" | "rules_needed"
+
+  function renderAdmPubArchive() {
+    const box = document.getElementById("adm-pub-archive");
+    if (!box) return;
+    if (!isPrimaryAdminOnly()) {
+      box.innerHTML = "";
+      return;
+    }
+    const lang = getLang();
+    const PA_9 = {
+      nb: {
+        head: "📜 Arkivlogg for publikasjoner (Lagt til / Endret / Slettet)",
+        badge: "🔒 Kun synlig for hovedadministrator (admin)",
+        desc: "Komplett historikk over alle opprettelser, redigeringer, slettinger og gjenopprettinger av nyheter, nyhetsstripe, dhikr, hilsener, galleri, tilbud, leksikon og moskéfaser.",
+        kAdd: "Lagt til", kEdit: "Endret", kDel: "Slettet", kRest: "Gjenopprettet",
+        fAllAct: "Alle handlinger", fAllSec: "Alle seksjoner", fAllUsr: "Alle brukere",
+        searchPh: "🔎 Søk etter tittel, bruker, dato eller detalj...",
+        csvBtn: "📥 Eksporter Excel (CSV)", printBtn: "🖨️ Skriv ut A4", clearBtn: "🗑️ Tøm logg",
+        clearConfirm: "Vil du slette hele publikasjonsloggen permanent?",
+        empty: "Ingen registrerte hendelser matcher filteret ennå — nye tillegg, redigeringer og slettinger lagres automatisk her.",
+        colTs: "Dato & tid", colUsr: "Bruker", colAct: "Handling", colSec: "Seksjon", colTit: "Publikasjon / Tittel", colDet: "Detalj",
+        sec: { news: "📰 Nyheter", ticker: "📢 Nyhetsstripe", dhikr: "✨ Dhikr", greetings: "💐 Hilsener", gallery: "🖼️ Galleri", deals: "🏷️ Tilbud", encyclopedia: "📚 Leksikon", mosque: "🏗️ Moské" }
+      },
+      en: {
+        head: "📜 Publications Audit Archive (Add / Edit / Delete / Restore)",
+        badge: "🔒 Visible ONLY to Primary Super-Admin (admin)",
+        desc: "Complete private history recording every addition, edit, deletion, and undo-restore across News, Ticker, Dhikr, Greetings, Gallery, Harstad Deals, Encyclopedia, and Mosque Plans.",
+        kAdd: "Added", kEdit: "Edited", kDel: "Deleted", kRest: "Restored",
+        fAllAct: "All Actions", fAllSec: "All Sections", fAllUsr: "All Users",
+        searchPh: "🔎 Search by title, user, date, or detail...",
+        csvBtn: "📥 Export Excel (CSV)", printBtn: "🖨️ Print A4 Report", clearBtn: "🗑️ Clear Archive",
+        clearConfirm: "Permanently clear the entire publications audit archive?",
+        empty: "No publication events match your filter yet — every new addition, edit, or deletion is archived here automatically.",
+        colTs: "Date & Time", colUsr: "User", colAct: "Action", colSec: "Section", colTit: "Publication / Title", colDet: "Details",
+        sec: { news: "📰 News", ticker: "📢 Ticker", dhikr: "✨ Dhikr", greetings: "💐 Greetings", gallery: "🖼️ Gallery", deals: "🏷️ Deals", encyclopedia: "📚 Encyclopedia", mosque: "🏗️ Mosque" }
+      },
+      ar: {
+        head: "📜 سجل أرشفة الإضافة والتعديل والحذف للمنشورات",
+        badge: "🔒 قسم سري خاص لا يظهر إلا للمستخدم الرئيسي (admin) فقط",
+        desc: "سجل أرشفة شامل ومستقل يوثّق تلقائياً كل عملية إضافة أو تعديل أو حذف أو استعادة في الأخبار، الشريط المتحرك، الأذكار، التهاني، المعرض، عروض هارستاد، الموسوعة، ومراحل المسجد.",
+        kAdd: "عمليات الإضافة", kEdit: "عمليات التعديل", kDel: "عمليات الحذف", kRest: "عمليات الاستعادة",
+        fAllAct: "كل العمليات", fAllSec: "كل الأقسام", fAllUsr: "كل المستخدمين",
+        searchPh: "🔎 ابحث بالعنوان أو اسم المستخدم أو التاريخ أو التفاصيل...",
+        csvBtn: "📥 تصدير Excel (CSV)", printBtn: "🖨️ طباعة تقرير A4", clearBtn: "🗑️ مسح السجل",
+        clearConfirm: "هل تريد مسح كامل سجل أرشفة المنشورات نهائياً؟",
+        empty: "لا توجد سجلات مطابقة حالياً — سيتم توثيق كل إضافة أو تعديل أو حذف لأي منشور هنا تلقائياً بالوقت والمستخدم.",
+        colTs: "التاريخ والوقت", colUsr: "المستخدم", colAct: "العملية", colSec: "القسم", colTit: "المنشور / العنوان", colDet: "التفاصيل",
+        sec: { news: "📰 الأخبار", ticker: "📢 الشريط المتحرك", dhikr: "✨ الأذكار", greetings: "💐 التهاني", gallery: "🖼️ المعرض", deals: "🏷️ العروض", encyclopedia: "📚 الموسوعة", mosque: "🏗️ المسجد" }
+      },
+      ur: {
+        head: "📜 اشاعتوں کا آڈٹ آرکائیو (شامل / ترمیم / حذف)",
+        badge: "🔒 صرف مرکزی منتظم (admin) کے لیے مخصوص",
+        desc: "خبروں، نیوز ٹکر، اذکار، مبارکباد، گیلری، آفرز، انسائیکلوپیڈیا اور مسجد کے مراحل میں ہر اضافے، ترمیم اور حذف کا مکمل ریکارڈ۔",
+        kAdd: "اضافہ", kEdit: "ترمیم", kDel: "حذف", kRest: "بحالی",
+        fAllAct: "تمام اعمال", fAllSec: "تمام شعبے", fAllUsr: "تمام صارفین",
+        searchPh: "🔎 عنوان، صارف یا تاریخ تلاش کریں...",
+        csvBtn: "📥 Excel (CSV) برآمد", printBtn: "🖨️ A4 پرنٹ", clearBtn: "🗑️ ریکارڈ صاف کریں",
+        clearConfirm: "کیا آپ واقعی مکمل اشاعت آرکائیو صاف کرنا چاہتے ہیں؟",
+        empty: "فی الحال کوئی ریکارڈ موجود نہیں — ہر نیا اضافہ، ترمیم اور حذف خودکار یہاں محفوظ ہوگا۔",
+        colTs: "تاریخ و وقت", colUsr: "صارف", colAct: "عمل", colSec: "شعبہ", colTit: "عنوان", colDet: "تفصیل",
+        sec: { news: "📰 خبریں", ticker: "📢 ٹکر", dhikr: "✨ اذکار", greetings: "💐 مبارکباد", gallery: "🖼️ گیلری", deals: "🏷️ آفرز", encyclopedia: "📚 انسائیکلوپیڈیا", mosque: "🏗️ مسجد" }
+      },
+      fa: {
+        head: "📜 بایگانی ثبت افزودن، ویرایش و حذف انتشارات",
+        badge: "🔒 فقط برای مدیر اصلی (admin) قابل مشاهده است",
+        desc: "تاریخچه کامل و محرمانه تمام افزودن‌ها، ویرایش‌ها، حذف‌ها و بازیابی‌ها در اخبار، نوار اخبار، اذکار، تبریک‌ها، گالری، تخفیف‌ها، دایره‌المعارف و مسجد.",
+        kAdd: "افزودن", kEdit: "ویرایش", kDel: "حذف", kRest: "بازیابی",
+        fAllAct: "همه عملیات", fAllSec: "همه بخش‌ها", fAllUsr: "همه کاربران",
+        searchPh: "🔎 جستجو بر اساس عنوان، کاربر یا تاریخ...",
+        csvBtn: "📥 خروجی Excel (CSV)", printBtn: "🖨️ چاپ گزارش A4", clearBtn: "🗑️ پاک کردن بایگانی",
+        clearConfirm: "آیا کل بایگانی تغییرات انتشارات برای همیشه پاک شود؟",
+        empty: "هنوز رکوردی مطابق فیلتر وجود ندارد — هر افزودن، ویرایش یا حذف جدید خودکار ثبت می‌شود.",
+        colTs: "تاریخ و زمان", colUsr: "کاربر", colAct: "عملیات", colSec: "بخش", colTit: "عنوان انتشار", colDet: "جزئیات",
+        sec: { news: "📰 اخبار", ticker: "📢 نوار اخبار", dhikr: "✨ اذکار", greetings: "💐 تبریک‌ها", gallery: "🖼️ گالری", deals: "🏷️ تخفیف‌ها", encyclopedia: "📚 دایره‌المعارف", mosque: "🏗️ مسجد" }
+      },
+      ps: {
+        head: "📜 د خپرونو د اضافه کولو، سمولو او حذف کولو آرشیف",
+        badge: "🔒 یوازې د اصلي مدیر (admin) لپاره ښکاري",
+        desc: "په خبرونو، پټۍ، اذکارو، مبارکیو، ګالري، تخفیفونو، موسوعه او جومات کې د هر بدلون بشپړ تاریخچه.",
+        kAdd: "اضافه", kEdit: "سمون", kDel: "حذف", kRest: "بېرته راوستل",
+        fAllAct: "ټولې کړنې", fAllSec: "ټولې برخې", fAllUsr: "ټول کاروونکي",
+        searchPh: "🔎 د سرلیک، کاروونکي یا نېټې لټون...",
+        csvBtn: "📥 Excel (CSV) صادرول", printBtn: "🖨️ A4 چاپ", clearBtn: "🗑️ آرشیف پاکول",
+        clearConfirm: "آیا غواړئ ټول آرشیف د تل لپاره پاک کړئ؟",
+        empty: "تراوسه هېڅ ریکارډ نشته — هر نوی بدلون به دلته په اتومات ډول ثبت شي.",
+        colTs: "نېټه او وخت", colUsr: "کاروونکی", colAct: "کړنه", colSec: "برخه", colTit: "سرلیک", colDet: "جزییات",
+        sec: { news: "📰 خبرونه", ticker: "📢 پټۍ", dhikr: "✨ اذکار", greetings: "💐 مبارکۍ", gallery: "🖼️ ګالري", deals: "🏷️ تخفیفونه", encyclopedia: "📚 موسوعه", mosque: "🏗️ جومات" }
+      },
+      so: {
+        head: "📜 Diiwaanka Kaydka Daabacaadda (Kudar / Beddel / Tirtir)",
+        badge: "🔒 Waxaa u muuqda Maamulaha Guud (admin) keliya",
+        desc: "Taariikhda oo dhammaystiran ee wax kasta oo lagu daray, la beddelay ama la tirtiray wararka, sawirrada, qiimo-dhimiska iyo masjidka.",
+        kAdd: "La daray", kEdit: "La beddelay", kDel: "La tirtiray", kRest: "La soo celiyay",
+        fAllAct: "Dhammaan", fAllSec: "Dhammaan qaybaha", fAllUsr: "Dhammaan",
+        searchPh: "🔎 Raadi cinwaan, isticmaale ama taariikh...",
+        csvBtn: "📥 Dhoofi Excel (CSV)", printBtn: "🖨️ Daabac A4", clearBtn: "🗑️ Nadiifi",
+        clearConfirm: "Ma hubtaa inaad tirtirto diiwaanka oo dhan?",
+        empty: "Weli waxba lama diiwaangelin — isbeddel kasta oo cusub si toos ah ayaa halkan loogu kaydinayaa.",
+        colTs: "Taariikh & Waqti", colUsr: "Isticmaale", colAct: "Ficil", colSec: "Qaybta", colTit: "Cinwaan", colDet: "Faahfaahin",
+        sec: { news: "📰 Wararka", ticker: "📢 Xariijinta", dhikr: "✨ Dikri", greetings: "💐 Hambalyo", gallery: "🖼️ Sawirro", deals: "🏷️ Qiimo-dhimis", encyclopedia: "📚 Mawsuucad", mosque: "🏗️ Masjidka" }
+      },
+      tr: {
+        head: "📜 Yayın Değişiklik Arşivi (Ekleme / Düzenleme / Silme)",
+        badge: "🔒 Yalnızca Ana Yönetici (admin) Görebilir",
+        desc: "Haberler, haber bandı, zikirler, tebrikler, galeri, fırsatlar, ansiklopedi ve cami aşamalarındaki tüm ekleme, düzenleme, silme ve geri yükleme işlemlerinin eksiksiz kaydı.",
+        kAdd: "Eklendi", kEdit: "Düzenlendi", kDel: "Silindi", kRest: "Geri Yüklendi",
+        fAllAct: "Tüm İşlemler", fAllSec: "Tüm Bölümler", fAllUsr: "Tüm Kullanıcılar",
+        searchPh: "🔎 Başlık, kullanıcı, tarih veya detay ara...",
+        csvBtn: "📥 Excel (CSV) Dışa Aktar", printBtn: "🖨️ A4 Yazdır", clearBtn: "🗑️ Arşivi Temizle",
+        clearConfirm: "Tüm yayın arşiv kaydı kalıcı olarak silinsin mi?",
+        empty: "Henüz filtreye uyan kayıt yok — her yeni ekleme, düzenleme ve silme burada otomatik arşivlenir.",
+        colTs: "Tarih & Saat", colUsr: "Kullanıcı", colAct: "İşlem", colSec: "Bölüm", colTit: "Yayın / Başlık", colDet: "Detay",
+        sec: { news: "📰 Haberler", ticker: "📢 Haber Bandı", dhikr: "✨ Zikir", greetings: "💐 Tebrikler", gallery: "🖼️ Galeri", deals: "🏷️ Fırsatlar", encyclopedia: "📚 Ansiklopedi", mosque: "🏗️ Cami" }
+      },
+      ku: {
+        head: "📜 Arşîva Guhertinên Weşanan (Zêde / Biguherîne / Jê bibe)",
+        badge: "🔒 Tenê ji bo Rêveberê Sereke (admin) xuya ye",
+        desc: "Tomara tevahî ya hemû zêdekirin, guhertin, jêbirin û vegerandinan di nûçe, galerî, daxistin û mizgeftê de.",
+        kAdd: "Zêde bû", kEdit: "Hat guhertin", kDel: "Hat jêbirin", kRest: "Hat vegerandin",
+        fAllAct: "Hemû kar", fAllSec: "Hemû beş", fAllUsr: "Hemû bikarhêner",
+        searchPh: "🔎 Li sernav, bikarhêner an dîrokê bigere...",
+        csvBtn: "📥 Excel (CSV) Daxe", printBtn: "🖨️ Çap A4", clearBtn: "🗑️ Arşîvê Paqij bike",
+        clearConfirm: "Hemû arşîva weşanan bi temamî were jêbirin?",
+        empty: "Hîn tu tomar tune — her guhertina nû dê li vir bixweber were tomarkirin.",
+        colTs: "Dîrok & Dem", colUsr: "Bikarhêner", colAct: "Kar", colSec: "Beş", colTit: "Weşan / Sernav", colDet: "Hûrgilî",
+        sec: { news: "📰 Nûçe", ticker: "📢 Şerîta Nûçeyan", dhikr: "✨ Zikir", greetings: "💐 Pîrozbahî", gallery: "🖼️ Galerî", deals: "🏷️ Daxistin", encyclopedia: "📚 Ansîklopedî", mosque: "🏗️ Mizgeft" }
+      }
+    };
+    const P = PA_9[lang] || PA_9.nb;
+    const allLogs = Array.isArray(STORE.publicationsAuditLog) ? STORE.publicationsAuditLog : [];
+    const cntAdd  = allLogs.filter(x => x && x.action === "add").length;
+    const cntEdit = allLogs.filter(x => x && x.action === "edit").length;
+    const cntDel  = allLogs.filter(x => x && x.action === "delete").length;
+    const cntRest = allLogs.filter(x => x && x.action === "restore").length;
+    const uniqueUsers = Array.from(new Set(allLogs.map(x => x && (x.user || x.username)).filter(Boolean)));
+    const secKeys = ["news", "ticker", "dhikr", "greetings", "gallery", "deals", "encyclopedia", "mosque"];
+
+    const q = pubArchSearch.trim().toLowerCase();
+    const filtered = allLogs.filter(ev => {
+      if (!ev) return false;
+      if (pubArchActionFilter !== "all" && ev.action !== pubArchActionFilter) return false;
+      if (pubArchSectionFilter !== "all" && ev.section !== pubArchSectionFilter) return false;
+      if (pubArchUserFilter !== "all" && (ev.user || ev.username) !== pubArchUserFilter) return false;
+      if (q) {
+        const hay = `${ev.ts} ${ev.user} ${ev.username} ${ev.title} ${ev.detail} ${ev.section} ${ev.action}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const actBadge = (act) => {
+      if (act === "add")     return `<span class="pub-act-pill is-add">➕ ${escapeHtml(P.kAdd)}</span>`;
+      if (act === "delete")  return `<span class="pub-act-pill is-del">🗑️ ${escapeHtml(P.kDel)}</span>`;
+      if (act === "restore") return `<span class="pub-act-pill is-rest">↩️ ${escapeHtml(P.kRest)}</span>`;
+      return `<span class="pub-act-pill is-edit">✏️ ${escapeHtml(P.kEdit)}</span>`;
+    };
+
+    const rowsHtml = filtered.map(ev => `
+      <tr>
+        <td dir="ltr" style="white-space:nowrap;font-size:0.78rem;">${escapeHtml(ev.ts || "")}</td>
+        <td style="white-space:nowrap;"><strong>${escapeHtml(ev.user || ev.username || "admin")}</strong></td>
+        <td style="white-space:nowrap;">${actBadge(ev.action)}</td>
+        <td style="white-space:nowrap;font-size:0.8rem;">${escapeHtml((P.sec && P.sec[ev.section]) || ev.section || "")}</td>
+        <td style="white-space:normal;min-width:190px;font-weight:700;color:var(--andalus-deep);">${escapeHtml(ev.title || "—")}</td>
+        <td style="white-space:normal;font-size:0.78rem;color:#475569;">${escapeHtml(ev.detail || "")}</td>
+      </tr>
+    `).join("");
+
+    box.innerHTML = `
+      <div class="pub-arch-header">
+        <div>
+          <h4 style="margin:0 0 4px;color:var(--andalus-deep);">${escapeHtml(P.head)} <span dir="ltr">(${allLogs.length})</span></h4>
+          <span class="pub-arch-lock-badge">${escapeHtml(P.badge)}</span>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+          <span class="adm-perf-pill ${_pubArchCloudStatus === "synced" ? "is-ok" : (_pubArchCloudStatus === "syncing" ? "is-warn" : "")}">${escapeHtml(
+            _pubArchCloudStatus === "synced"
+              ? (({nb:"☁️ Skysynkronisert",en:"☁️ Cloud Synced",ar:"☁️ متزامن سحابياً",ur:"☁️ کلاؤڈ ہم آہنگ",fa:"☁️ همگام با ابر",ps:"☁️ له ورېځې سره همغږی",so:"☁️ Cloud Synced",tr:"☁️ Bulutla Eşitlendi",ku:"☁️ Bi Ewr re Hevdeng"})[lang] || "☁️ Cloud Synced")
+              : (_pubArchCloudStatus === "syncing"
+                  ? "⏳ ..."
+                  : (({nb:"💾 Lokal",en:"💾 Local",ar:"💾 محلي",ur:"💾 مقامی",fa:"💾 محلی",ps:"💾 محلي",so:"💾 Maxalli",tr:"💾 Yerel",ku:"💾 Herêmî"})[lang] || "💾 Local"))
+          )}</span>
+          <button type="button" class="btn btn-primary btn-sm" id="pub-arch-sync-cloud">☁️ ${escapeHtml(({nb:"Hent fra skyen",en:"Sync from Cloud",ar:"تحديث من السحابة",ur:"کلاؤڈ سے لائیں",fa:"دریافت از ابر",ps:"له ورېځې تازه کړئ",so:"Ka keen Cloud",tr:"Buluttan Eşitle",ku:"Ji Ewr Bîne"})[lang] || "Sync Cloud")}</button>
+          <button type="button" class="btn btn-gold btn-sm" id="pub-arch-export-csv" ${filtered.length ? "" : "disabled"}>${escapeHtml(P.csvBtn)}</button>
+          <button type="button" class="btn btn-outline btn-sm" id="pub-arch-print" ${filtered.length ? "" : "disabled"}>${escapeHtml(P.printBtn)}</button>
+          <button type="button" class="btn btn-danger btn-sm" id="pub-arch-clear" ${allLogs.length ? "" : "disabled"}>${escapeHtml(P.clearBtn)}</button>
+        </div>
+      </div>
+      <p style="font-size:0.83rem;color:#475569;margin:8px 0 12px;line-height:1.55;">${escapeHtml(P.desc)}</p>
+
+      <div class="pub-arch-kpis">
+        <div class="pub-kpi is-add"><span>➕ ${escapeHtml(P.kAdd)}</span><strong>${cntAdd}</strong></div>
+        <div class="pub-kpi is-edit"><span>✏️ ${escapeHtml(P.kEdit)}</span><strong>${cntEdit}</strong></div>
+        <div class="pub-kpi is-del"><span>🗑️ ${escapeHtml(P.kDel)}</span><strong>${cntDel}</strong></div>
+        <div class="pub-kpi is-rest"><span>↩️ ${escapeHtml(P.kRest)}</span><strong>${cntRest}</strong></div>
+      </div>
+
+      <div class="pub-arch-filters">
+        <input type="search" id="pub-arch-search" class="form-control adm-search-ignore" value="${escapeHtml(pubArchSearch)}" placeholder="${escapeHtml(P.searchPh)}" />
+        <select id="pub-arch-act" class="form-control adm-search-ignore">
+          <option value="all" ${pubArchActionFilter === "all" ? "selected" : ""}>${escapeHtml(P.fAllAct)}</option>
+          <option value="add" ${pubArchActionFilter === "add" ? "selected" : ""}>➕ ${escapeHtml(P.kAdd)}</option>
+          <option value="edit" ${pubArchActionFilter === "edit" ? "selected" : ""}>✏️ ${escapeHtml(P.kEdit)}</option>
+          <option value="delete" ${pubArchActionFilter === "delete" ? "selected" : ""}>🗑️ ${escapeHtml(P.kDel)}</option>
+          <option value="restore" ${pubArchActionFilter === "restore" ? "selected" : ""}>↩️ ${escapeHtml(P.kRest)}</option>
+        </select>
+        <select id="pub-arch-sec" class="form-control adm-search-ignore">
+          <option value="all" ${pubArchSectionFilter === "all" ? "selected" : ""}>${escapeHtml(P.fAllSec)}</option>
+          ${secKeys.map(sk => `<option value="${sk}" ${pubArchSectionFilter === sk ? "selected" : ""}>${escapeHtml((P.sec && P.sec[sk]) || sk)}</option>`).join("")}
+        </select>
+        <select id="pub-arch-usr" class="form-control adm-search-ignore">
+          <option value="all" ${pubArchUserFilter === "all" ? "selected" : ""}>${escapeHtml(P.fAllUsr)}</option>
+          ${uniqueUsers.map(u => `<option value="${escapeHtml(u)}" ${pubArchUserFilter === u ? "selected" : ""}>👤 ${escapeHtml(u)}</option>`).join("")}
+        </select>
+      </div>
+
+      ${filtered.length ? `
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead><tr><th>${escapeHtml(P.colTs)}</th><th>${escapeHtml(P.colUsr)}</th><th>${escapeHtml(P.colAct)}</th><th>${escapeHtml(P.colSec)}</th><th>${escapeHtml(P.colTit)}</th><th>${escapeHtml(P.colDet)}</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>` : `<div class="alert-box alert-info" style="font-size:0.84rem;">${escapeHtml(P.empty)}</div>`}
+    `;
+
+    const sInp = document.getElementById("pub-arch-search");
+    if (sInp) sInp.addEventListener("input", () => {
+      pubArchSearch = sInp.value;
+      renderAdmPubArchive();
+      const f = document.getElementById("pub-arch-search");
+      if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
+    });
+    document.getElementById("pub-arch-act")?.addEventListener("change", (e) => { pubArchActionFilter = e.target.value; renderAdmPubArchive(); });
+    document.getElementById("pub-arch-sec")?.addEventListener("change", (e) => { pubArchSectionFilter = e.target.value; renderAdmPubArchive(); });
+    document.getElementById("pub-arch-usr")?.addEventListener("change", (e) => { pubArchUserFilter = e.target.value; renderAdmPubArchive(); });
+
+    document.getElementById("pub-arch-export-csv")?.addEventListener("click", () => {
+      const headers = [P.colTs, P.colUsr, P.colAct, P.colSec, P.colTit, P.colDet];
+      const csvRows = [
+        headers.map(h => `"${sanitizeCsvCell(h).replace(/"/g, '""')}"`).join(";"),
+        ...filtered.map(ev => [
+          ev.ts || "",
+          ev.user || ev.username || "admin",
+          ev.action || "",
+          (P.sec && P.sec[ev.section]) || ev.section || "",
+          ev.title || "",
+          ev.detail || ""
+        ].map(v => `"${sanitizeCsvCell(String(v)).replace(/"/g, '""')}"`).join(";"))
+      ];
+      const blob = new Blob(["\uFEFF" + csvRows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `nks-publications-archive-${getHarstadTodayISO()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    });
+
+    document.getElementById("pub-arch-print")?.addEventListener("click", () => {
+      const pr = document.getElementById("print-root");
+      if (!pr) return;
+      const isRtl = isRtlCode(lang);
+      pr.innerHTML = `
+        <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:6mm;color:#000;">
+          <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
+            <img src="images/logo-main.png?v=11.18" class="print-keep-color" style="width:48px;height:48px;object-fit:contain;" alt="Logo" />
+            <div>
+              <h2 style="margin:0;font-size:13pt;color:#0b2239;">${escapeHtml(P.head)}</h2>
+              <div style="font-size:8.5pt;color:#444;">Nor Kultursenter Harstad • ${escapeHtml(getHarstadTodayISO())} (${filtered.length})</div>
+            </div>
+          </div>
+          <table style="width:100%;border-collapse:collapse;font-size:8.5pt;">
+            <thead>
+              <tr style="border-bottom:1.5px solid #000;text-align:start;">
+                <th style="padding:5px;">${escapeHtml(P.colTs)}</th>
+                <th style="padding:5px;">${escapeHtml(P.colUsr)}</th>
+                <th style="padding:5px;">${escapeHtml(P.colAct)}</th>
+                <th style="padding:5px;">${escapeHtml(P.colSec)}</th>
+                <th style="padding:5px;">${escapeHtml(P.colTit)}</th>
+                <th style="padding:5px;">${escapeHtml(P.colDet)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map(ev => `
+                <tr style="border-bottom:1px solid #ccc;">
+                  <td style="padding:4px 5px;white-space:nowrap;" dir="ltr">${escapeHtml(ev.ts || "")}</td>
+                  <td style="padding:4px 5px;">${escapeHtml(ev.user || ev.username || "admin")}</td>
+                  <td style="padding:4px 5px;">${escapeHtml(ev.action || "")}</td>
+                  <td style="padding:4px 5px;">${escapeHtml((P.sec && P.sec[ev.section]) || ev.section || "")}</td>
+                  <td style="padding:4px 5px;font-weight:700;">${escapeHtml(ev.title || "")}</td>
+                  <td style="padding:4px 5px;">${escapeHtml(ev.detail || "")}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>`;
+      window.print();
+    });
+
+    const pullCloudAudit = async (manualTrigger) => {
+      if (!window.NKS_FIREBASE || typeof window.NKS_FIREBASE.fetchPubAuditCloud !== "function") return;
+      _pubArchCloudStatus = "syncing";
+      if (manualTrigger) renderAdmPubArchive();
+      const res = await window.NKS_FIREBASE.fetchPubAuditCloud(500);
+      if (res && res.ok) {
+        _pubArchCloudStatus = "synced";
+        _pubArchCloudSynced = true;
+        mergeCloudPubAuditItems(res.items || []);
+        renderAdmPubArchive();
+      } else {
+        _pubArchCloudStatus = "local";
+        if (manualTrigger) {
+          toast("⚠️ Firestore rule needed for nks_pub_audit (backend-templates/firestore-pub-audit-snippet.rules)", "warn");
+          renderAdmPubArchive();
+        }
+      }
+    };
+
+    document.getElementById("pub-arch-sync-cloud")?.addEventListener("click", () => pullCloudAudit(true));
+
+    if (!_pubArchCloudSynced && window.NKS_FIREBASE && typeof window.NKS_FIREBASE.fetchPubAuditCloud === "function") {
+      _pubArchCloudSynced = true;
+      pullCloudAudit(false);
+    }
+
+    document.getElementById("pub-arch-clear")?.addEventListener("click", async () => {
+      if (!confirm(P.clearConfirm)) return;
+      STORE.publicationsAuditLog = [];
+      saveStore(true);
+      if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.clearPubAuditCloud === "function") {
+        await window.NKS_FIREBASE.clearPubAuditCloud();
+      }
+      renderAdmPubArchive();
+    });
+  }
+
+
+  window.__NKS_ADM_MODS = window.__NKS_ADM_MODS || {};
+  window.__NKS_ADM_MODS.governance = {
+    renderAdmSettings,
+    renderAdmDisplay,
+    renderAdmUsers,
+    renderAdmPubArchive,
+    hasUnsavedDisplayChanges: () => _displayPendingChanges > 0,
+    resetDisplayPending: () => { _displayPendingChanges = 0; _displayLastSavedMsg = ""; },
+    resetAdminUserEdit: () => { editingAdminUserId = null; resettingAdminUserId = null; }
+  };
+})();
