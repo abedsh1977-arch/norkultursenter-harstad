@@ -2730,7 +2730,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.17" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.18" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3557,7 +3557,10 @@
 
   function isPrimaryAdminOnly() {
     const s = getCurrentAdminSession();
-    return !!(s && s.isSuperAdmin && (!s.username || String(s.username).toLowerCase() === "admin"));
+    if (!s || !s.isSuperAdmin) return false;
+    const u = String(s.username || "admin").trim().toLowerCase();
+    const superEm = String((window.NKS_FIREBASE && window.NKS_FIREBASE.SUPER_ADMIN_EMAIL) || "abedsh1977@gmail.com").toLowerCase();
+    return !u || u === "admin" || u === superEm;
   }
 
   function hasPermission(permKey) {
@@ -3687,7 +3690,7 @@
       s.onerror = () => res(false);
       document.head.appendChild(s);
     });
-    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.17").then((okPanel) => {
+    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.18").then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;

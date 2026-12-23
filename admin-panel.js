@@ -28,7 +28,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=11.17" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=11.18" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -628,8 +628,23 @@
       admGrTabBtn.textContent = grTabMap[lang] || grTabMap.nb;
     }
     const admCmsTabBtn = document.getElementById("adm-tab-cms-btn") || document.querySelector('[data-adm-tab="adm-cms"]');
-    if (admCmsTabBtn && window.__NKS_ADM_CMS && typeof window.__NKS_ADM_CMS.getTabLabel === "function") {
-      admCmsTabBtn.textContent = window.__NKS_ADM_CMS.getTabLabel(lang);
+    if (admCmsTabBtn) {
+      if (window.__NKS_ADM_CMS && typeof window.__NKS_ADM_CMS.getTabLabel === "function") {
+        admCmsTabBtn.textContent = window.__NKS_ADM_CMS.getTabLabel(lang);
+      } else {
+        const cmsTabMap = {
+          nb: "✍️ Innholds- & tekstredigerer",
+          en: "✍️ Site Text & Content Editor",
+          ar: "✍️ محرر النصوص والمحتوى",
+          ur: "✍️ ویب سائٹ ٹیکسٹ ایڈیٹر",
+          fa: "✍️ ویرایشگر متن و محتوا",
+          ps: "✍️ د متن او منځپانګې سموونکی",
+          so: "✍️ Tafatiraha Qoraalka",
+          tr: "✍️ İçerik & Metin Düzenleyici",
+          ku: "✍️ Serrastkerê Nivîsan"
+        };
+        admCmsTabBtn.textContent = cmsTabMap[lang] || cmsTabMap.nb;
+      }
     }
     const admDispTabBtn = document.getElementById("adm-tab-display-btn") || document.querySelector('[data-adm-tab="adm-display"]');
     if (admDispTabBtn) {
@@ -758,10 +773,10 @@
     if (isAdminModLoaded(modKey)) return Promise.resolve(true);
     if (_admModPromises[modKey]) return _admModPromises[modKey];
     const fileMap = {
-      content: "js/admin-mod-content.js?v=11.17",
-      community: "js/admin-mod-community.js?v=11.17",
-      governance: "js/admin-mod-governance.js?v=11.17",
-      cms: "js/admin-cms.js?v=11.17"
+      content: "js/admin-mod-content.js?v=11.18",
+      community: "js/admin-mod-community.js?v=11.18",
+      governance: "js/admin-mod-governance.js?v=11.18",
+      cms: "js/admin-cms.js?v=11.18"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(false);
