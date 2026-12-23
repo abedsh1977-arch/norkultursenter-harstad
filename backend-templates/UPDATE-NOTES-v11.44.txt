@@ -1,0 +1,30 @@
+NOR KULTURSENTER HARSTAD — STAGE 7A: COMPLETE RHETORIC TOUCHES (12/12 x 9 LANGS) + LEXICAL PAIR SEARCH (v11.44)
+================================================================================================================
+Total files: 20 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new in v11.44 (Stage 7A):
+ 1. COMPLETED ALL 12/12 RHETORIC TOUCHES (اللطائف البلاغية) IN js/encyclopedia-miracles-lang.js (ALL 9 LANGUAGES):
+    - Deepened rh_01..rh_12 (Taqdim/Ta'khir, Nominal/Verbal, Definite/Indefinite, Singular/Plural, Iltifat, Mutashabih, Kasabat/Iktasabat, Fawasil Rhythm, Intensive Forms, I'jaz, Hadhf/Waw, Surah Ring Unity) with verbatim Qur'anic verses & Scholar Quotes (Al-Jurjani, Prof. Al-Samarrai, Ibn Ashur).
+ 2. INSTANT LEXICAL-PAIR SEARCH (js/app.js):
+    - Extended Encyclopedia search index to match wordA/wordB Arabic terms and meanings directly.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/encyclopedia-miracles-lang.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
