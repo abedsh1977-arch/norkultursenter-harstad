@@ -1,0 +1,32 @@
+NOR KULTURSENTER HARSTAD — STAGE 9: DELUXE A4 BOOKLET PRINTING (ENCYCLOPEDIA + INTERACTIVE GUIDES) (v11.46)
+============================================================================================================
+Total files: 20 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new in v11.46 (Stage 9):
+ 1. DELUXE A4 BOOKLET ENGINE (js/app.js + css/print.css + index.html):
+    - Added '📖 A4 Booklet' button (#btn-booklet-encyclopedia) in Encyclopedia modal header generating an ink-saving Andalusian Cover Page + automatic numbered Table of Contents + paginated A4 body (including side-by-side 2-column Lexical Pair comparison boxes & Scholar Quotes) for any main or sub-section.
+ 2. INTERACTIVE GUIDES A4 BOOKLET (js/interactive-guides.js):
+    - Added '📖 A4' booklet button in Interactive Guides topbar printing illustrated step-by-step A4 booklets for Discover Islam, Wudu Guide, and Prayer Guide (with Arabic adhkar, transliteration & 9-language translation).
+ 3. DIRECT TOOL SHORTCUTS IN PILLARS OF ISLAM CARDS (js/app.js — 9 langs):
+    - Direct links inside Salah card -> Interactive Prayer Guide, Zakah card -> Zakah Calculator, and Ramadan card -> North Norway Midnight-Sun Rulings.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
