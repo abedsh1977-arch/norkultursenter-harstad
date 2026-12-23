@@ -197,6 +197,7 @@
     // Strictly remove admin credentials, API secrets, private webhooks, and internal admin emails before public export
     delete clone.adminUsers;
     delete clone.adminActivityLog;
+    delete clone.publicationsAuditLog;
     delete clone.smsApiKey;
     delete clone.smsApiSecret;
     delete clone.smsToken;
@@ -2297,6 +2298,72 @@
     } catch {}
   }
 
+  function formatHarstadNowStamp() {
+    try {
+      const d = new Date();
+      const parts = new Intl.DateTimeFormat("sv-SE", {
+        timeZone: "Europe/Oslo",
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit",
+        hour12: false
+      }).format(d);
+      return String(parts).replace("T", " ").slice(0, 19);
+    } catch {
+      return new Date().toISOString().replace("T", " ").slice(0, 19);
+    }
+  }
+
+  function logPublicationEvent(action, section, title, itemId, detail) {
+    try {
+      const sess = getCurrentAdminSession();
+      const actorName = (sess && (sess.displayName || sess.username)) || "admin";
+      const actorUser = (sess && sess.username) || "admin";
+      STORE.publicationsAuditLog = Array.isArray(STORE.publicationsAuditLog) ? STORE.publicationsAuditLog : [];
+      const cleanTitle = String(title || itemId || "—").replace(/\s+/g, " ").trim().slice(0, 140);
+      const cleanDetail = String(detail || "").replace(/\s+/g, " ").trim().slice(0, 180);
+      STORE.publicationsAuditLog.unshift({
+        id: "pa_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+        ts: formatHarstadNowStamp(),
+        user: actorName,
+        username: actorUser,
+        action: String(action || "edit"), // add | edit | delete | restore
+        section: String(section || "news"), // news | ticker | dhikr | greetings | gallery | deals | encyclopedia | mosque
+        title: cleanTitle,
+        itemId: String(itemId || "").slice(0, 80),
+        detail: cleanDetail
+      });
+      if (STORE.publicationsAuditLog.length > 500) {
+        STORE.publicationsAuditLog.length = 500;
+      }
+      // Persist privately in localStorage (never exported to public site-data.js)
+      try {
+        const snap = { ...STORE };
+        if (snap.settings && Array.isArray(snap.settings.adminUsers)) {
+          snap.settings = {
+            ...snap.settings,
+            adminUsers: snap.settings.adminUsers.map(u => {
+              if (!u || typeof u !== "object") return u;
+              const c = { ...u }; delete c.vaultPw; return c;
+            })
+          };
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(snap));
+      } catch {}
+    } catch {}
+  }
+
+  // Optional Firebase Storage Ready Upload Adapter (falls back gracefully to client-side WebP when bucket is not configured)
+  window.NKS_STORAGE_UPLOAD = async function (fileOrBlob, folderName) {
+    try {
+      const bucket = String((STORE.settings && STORE.settings.firebaseStorageBucket) || "").trim();
+      if (!bucket) return null;
+      if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.uploadStorageFile === "function") {
+        return await window.NKS_FIREBASE.uploadStorageFile(fileOrBlob, folderName || "uploads", bucket);
+      }
+    } catch {}
+    return null;
+  };
+
   const _ADMIN_CLIENT_ID = "adm_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
   let _admFormDirty = false;
   let _admSyncTimer = null;
@@ -2477,11 +2544,15 @@
     // Preserve strictly private local members list (GDPR)
     const localMembers = STORE.members || [];
     const localPledges = STORE.recurringPledges || [];
+    const localPubLog = Array.isArray(STORE.publicationsAuditLog) ? STORE.publicationsAuditLog : [];
+    const localActLog = Array.isArray(STORE.adminActivityLog) ? STORE.adminActivityLog : [];
     const _mergedCloud = {
       ...STORE,
       ...patch,
       members: localMembers,
       recurringPledges: localPledges,
+      publicationsAuditLog: localPubLog,
+      adminActivityLog: localActLog,
       quranSchool: patch.quranSchool ? { ...(STORE.quranSchool || {}), ...patch.quranSchool } : STORE.quranSchool,
       gallery: mergeGallerySafe(STORE.gallery, patch.gallery, patch.news || STORE.news, patch.visibility ? mergeVisibility(STORE.visibility, patch.visibility) : mergeVisibility(STORE.visibility)),
       greetings: hydrateGreetingsLangs(Array.isArray(patch.greetings) ? patch.greetings : (STORE.greetings || DEFAULT_GREETINGS)),
@@ -2601,7 +2672,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.15" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.16" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3426,9 +3497,15 @@
     return !!(s && s.isSuperAdmin);
   }
 
+  function isPrimaryAdminOnly() {
+    const s = getCurrentAdminSession();
+    return !!(s && s.isSuperAdmin && (!s.username || String(s.username).toLowerCase() === "admin"));
+  }
+
   function hasPermission(permKey) {
     const s = getCurrentAdminSession();
     if (!s) return false;
+    if (permKey === "adm-pub-archive") return isPrimaryAdminOnly();
     if (s.isSuperAdmin) return true;
     if (permKey === "adm-users") return false;
     return Array.isArray(s.permissions) && s.permissions.includes(permKey);
@@ -3541,7 +3618,7 @@
 
   let _adminPanelLoadPromise = null;
   function ensureAdminPanelLoaded() {
-    if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.renderAdminPanel === "function" && window.__NKS_ADM_CMS) {
+    if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.renderAdminPanel === "function") {
       return Promise.resolve(true);
     }
     if (_adminPanelLoadPromise) return _adminPanelLoadPromise;
@@ -3552,10 +3629,7 @@
       s.onerror = () => res(false);
       document.head.appendChild(s);
     });
-    _adminPanelLoadPromise = Promise.all([
-      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=11.15"),
-      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=11.15")
-    ]).then(([okPanel]) => {
+    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.16").then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;
@@ -3650,7 +3724,7 @@
   }
 
   window.__NKS_ADM_BRIDGE = {
-    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice,
+    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice, logPublicationEvent, isPrimaryAdminOnly,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,

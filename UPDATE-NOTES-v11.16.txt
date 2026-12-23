@@ -1,0 +1,39 @@
+NOR KULTURSENTER HARSTAD — MODULAR ADMIN SPLIT, STORAGE OPTIMIZER & ADMIN-ONLY PUBLICATIONS ARCHIVE: STAGE 6 FINAL (v11.16)
+============================================================================================================================
+Total files in package: 19 (ZERO repeated images — strictly < 100 GitHub limit!)
+
+What is new in v11.16 (Stage 6 of 6 — 10/10 Final Architecture):
+ 1. 4-MODULE LAZY ADMIN PANEL SPLIT (~70% smaller initial mobile admin load!):
+    - js/admin-panel.js          (93,061 B — Lean Core Orchestrator, KPIs, Quick Jump, Sync/Perf, Undo, Conflict Guard)
+    - js/admin-mod-content.js    (118,709 B — Lazy: News, Ticker, Dhikr, Gallery, Greetings)
+    - js/admin-mod-community.js  (164,934 B — Lazy: Quran School, Members, SMS, Community/Mosque)
+    - js/admin-mod-governance.js (367,670 B — Lazy: Settings, Display, Users, Storage Meter, Pub Archive)
+    - js/admin-cms.js is also now loaded strictly on-demand when clicking the CMS tab.
+ 2. DEDICATED PUBLICATIONS AUDIT ARCHIVE TAB (adm-pub-archive — STRICTLY primary admin `admin` ONLY):
+    - Invisible and blocked in RBAC & Quick Jump for all sub-admins and excluded from all public exports.
+    - Automatically logs every Add / Edit / Delete / Restore across News, Ticker, Dhikr, Greetings, Gallery, Deals, Weekly Stores, Encyclopedia, and Mosque Phases/Archive.
+    - Full 9-language UI with KPI counters, filters (Action / Section / User / Search), UTF-8 Excel/CSV export, A4 Print, and Clear Log.
+ 3. SMART STORAGE METER, 1-CLICK WEBP OPTIMIZER & FIREBASE STORAGE HOOK (adm-users, Super-Admin ONLY):
+    - Live 5 MB browser storage gauge & per-section breakdown + inline Base64 image counter.
+    - One-click batch WebP re-compression of heavy inline images across Gallery, News, Greetings, Deals, and Mosque Blueprints.
+    - Optional Firebase Storage Bucket setting + ready window.NKS_STORAGE_UPLOAD adapter.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [NEW] js/admin-mod-community.js
+ [NEW] js/admin-mod-content.js
+ [NEW] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
