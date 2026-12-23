@@ -108,9 +108,114 @@
         return raw || (U ? U.pickLang(obj, lang) : (typeof obj === "string" ? obj : ""));
       }
 
+      const GP_EXTRA_9 = {
+        nb: { more: "Les mer", less: "Vis mindre", pngBtn: "🖼️ Kort", pngTitle: "Lagre / del bildekort (PNG)", condLine: "Innaa lillaahi wa innaa ilayhi raaji'uun" },
+        en: { more: "Read more", less: "Show less", pngBtn: "🖼️ Card", pngTitle: "Save / Share Greeting Card (PNG)", condLine: "Inna lillahi wa inna ilayhi raji'un" },
+        ar: { more: "اقرأ المزيد", less: "عرض أقل", pngBtn: "🖼️ بطاقة", pngTitle: "حفظ / مشاركة كبطاقة معايدة (PNG)", condLine: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ" },
+        ur: { more: "مزید پڑھیں", less: "کم دکھائیں", pngBtn: "🖼️ کارڈ", pngTitle: "کارڈ تصویر (PNG)", condLine: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ" },
+        fa: { more: "بیشتر بخوانید", less: "نمایش کمتر", pngBtn: "🖼️ کارت", pngTitle: "ذخیره / اشتراک کارت تصویری (PNG)", condLine: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ" },
+        ps: { more: "نور ولولئ", less: "لږ وښایاست", pngBtn: "🖼️ کارت", pngTitle: "د انځور کارت (PNG)", condLine: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ" },
+        so: { more: "Akhri wax badan", less: "Muuji in yar", pngBtn: "🖼️ Kaar", pngTitle: "Kaarka Sawirka (PNG)", condLine: "Innaa lillaahi wa innaa ilayhi raajicuun" },
+        tr: { more: "Devamını oku", less: "Daha az", pngBtn: "🖼️ Kart", pngTitle: "Tebrik Kartı (PNG)", condLine: "İnnâ lillâhi ve innâ ileyhi râciûn" },
+        ku: { more: "Zêdetir bixwîne", less: "Kêmtir", pngBtn: "🖼️ Kart", pngTitle: "Karta Wêne (PNG)", condLine: "İnna lîllahî we înna îleyhî racîûn" }
+      };
+
+      function wrapLinesGp(ctx, text, maxW, maxLines) {
+        const words = String(text || "").replace(/\s+/g, " ").trim().split(" ");
+        const out = [];
+        let cur = "";
+        for (let i = 0; i < words.length; i++) {
+          const test = cur ? (cur + " " + words[i]) : words[i];
+          if (ctx.measureText(test).width <= maxW) cur = test;
+          else {
+            if (cur) out.push(cur);
+            cur = words[i];
+            if (out.length >= maxLines - 1) break;
+          }
+        }
+        if (cur && out.length < maxLines) out.push(cur);
+        return out;
+      }
+
+      async function exportStandaloneGreetingPng(item) {
+        if (!item) return;
+        const ui = UI_LABELS[lang] || UI_LABELS.nb;
+        const gx = GP_EXTRA_9[lang] || GP_EXTRA_9.nb;
+        const isCond = item.type === "condolence";
+        const isRtl = ["ar", "ur", "fa", "ps"].includes(lang);
+        const badge = isCond ? ui.badgeCo : ui.badgeGr;
+        const titleTxt = pickField(item, "title");
+        const msgTxt = pickField(item, "message");
+        const isEid = !isCond && /eid|عيد|عید|ramadan|رمضان|id al/i.test(`${titleTxt} ${item.image || ""}`);
+        try {
+          if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch {} }
+          const W = 1080, H = 1080;
+          const cv = document.createElement("canvas");
+          cv.width = W; cv.height = H;
+          const ctx = cv.getContext("2d");
+          ctx.direction = isRtl ? "rtl" : "ltr";
+          const bg = ctx.createLinearGradient(0, 0, W, H);
+          if (isCond) { bg.addColorStop(0, "#0f1e30"); bg.addColorStop(0.55, "#192d45"); bg.addColorStop(1, "#0b1624"); }
+          else if (isEid) { bg.addColorStop(0, "#091d33"); bg.addColorStop(0.5, "#12345a"); bg.addColorStop(1, "#081729"); }
+          else { bg.addColorStop(0, "#fffdf7"); bg.addColorStop(0.52, "#fbf1d8"); bg.addColorStop(1, "#f4e1b4"); }
+          ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+          const isDark = isCond || isEid;
+          ctx.strokeStyle = isCond ? "#94a3b8" : "#d49f2a";
+          ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72);
+          ctx.lineWidth = 2; ctx.strokeRect(52, 52, W - 104, H - 104);
+          const logo = await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = "images/logo-main.png?v=11.28"; });
+          if (logo) ctx.drawImage(logo, W / 2 - 58, 86, 116, 116);
+          const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
+          const heriFam = '"Amiri", "IBM Plex Sans Arabic", Georgia, serif';
+          ctx.textAlign = "center"; ctx.textBaseline = "top";
+          ctx.fillStyle = isDark ? "#f5d787" : "#7a520b";
+          ctx.font = `700 28px ${dispFam}`;
+          ctx.fillText("Nor Kultursenter Harstad", W / 2, 218);
+          let y = 286;
+          ctx.fillStyle = isCond ? "#e2e8f0" : (isDark ? "#fae49a" : "#7a520b");
+          ctx.font = `800 28px ${dispFam}`;
+          ctx.fillText(badge, W / 2, y);
+          y += 58;
+          if (isCond) { ctx.fillStyle = "#e2e8f0"; ctx.font = `700 34px ${heriFam}`; ctx.fillText(gx.condLine, W / 2, y); y += 60; }
+          ctx.fillStyle = isDark ? "#ffffff" : "#0b2239";
+          ctx.font = `800 44px ${dispFam}`;
+          wrapLinesGp(ctx, titleTxt, W - 180, 3).forEach((l) => { ctx.fillText(l, W / 2, y); y += 58; });
+          y += 14; ctx.fillStyle = isCond ? "#94a3b8" : "#d49f2a"; ctx.fillRect(W / 2 - 140, y, 280, 4); y += 34;
+          ctx.fillStyle = isDark ? "#e2e8f0" : "#2d3a4b";
+          ctx.font = `500 32px ${isRtl ? heriFam : dispFam}`;
+          wrapLinesGp(ctx, msgTxt, W - 180, 8).forEach((l) => { ctx.fillText(l, W / 2, y); y += 48; });
+          ctx.fillStyle = isDark ? "#cbd5e1" : "#6b5a3c";
+          ctx.font = `700 24px ${dispFam}`;
+          ctx.fillText(`${item.date ? item.date + "  •  " : ""}norkultursenter.no`, W / 2, H - 126);
+          const blob = await new Promise((res) => cv.toBlob(res, "image/png"));
+          if (!blob) return;
+          const fname = `NKS-Harstad-${isCond ? "Condolence" : "Greeting"}-${item.date || "card"}.png`;
+          let shared = false;
+          try {
+            if (typeof File !== "undefined" && navigator.share && navigator.canShare) {
+              const fObj = new File([blob], fname, { type: "image/png" });
+              if (navigator.canShare({ files: [fObj] })) { await navigator.share({ files: [fObj], title: titleTxt }); shared = true; }
+            }
+          } catch (e) { if (e && e.name === "AbortError") shared = true; }
+          if (!shared) {
+            const u = URL.createObjectURL(blob);
+            const a = document.createElement("a"); a.href = u; a.download = fname;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(u), 5000);
+          }
+        } catch {}
+      }
+
       function render() {
+        if (lang === "ur" && !document.getElementById("nks-urdu-nastaliq-font")) {
+          const uf = document.createElement("link");
+          uf.id = "nks-urdu-nastaliq-font"; uf.rel = "stylesheet";
+          uf.href = "https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap";
+          document.head.appendChild(uf);
+        }
         const dict = (window.NKS_I18N && window.NKS_I18N[lang]) || {};
         const ui = UI_LABELS[lang] || UI_LABELS.nb;
+        const gx = GP_EXTRA_9[lang] || GP_EXTRA_9.nb;
         document.documentElement.lang = lang;
         document.documentElement.dir = dict.dir || (["ar", "ur", "fa", "ps"].includes(lang) ? "rtl" : "ltr");
         const bn = document.querySelector(".brand-name");
@@ -158,10 +263,14 @@
               </div>
               <div class="occasion-body">
                 <h3 class="occasion-title">${esc(titleTxt)}</h3>
-                <p class="occasion-msg">${esc(msgTxt)}</p>
+                <p class="occasion-msg ${msgTxt.length > 118 ? "is-clamped" : ""}">${esc(msgTxt)}</p>
+                ${msgTxt.length > 118 ? `<button type="button" class="occasion-read-toggle" data-more="${esc(gx.more)}" data-less="${esc(gx.less)}" aria-expanded="false">${esc(gx.more)}</button>` : ""}
                 <div class="occasion-foot">
-                  <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.27" class="date-ico-inline" alt=""  width="44" height="44" /><span>${esc(item.date || "")}</span></span>
-                  ${(S && S.get().visibility && S.get().visibility.whatsappShare === false) ? "" : `<a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🔗 " + (location.origin + location.pathname) + "?id=" + encodeURIComponent(item.id || "") + "\n🌐 " + (location.origin + location.pathname.replace(/[^/]*$/, "")) + "")}" target="_blank" rel="noopener noreferrer" class="btn-wa-share occasion-wa-btn" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=11.27" class="wa-ico-img" alt=""  width="20" height="20" /></a>`}
+                  <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.28" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" /><span>${esc(item.date || "")}</span></span>
+                  <div class="occasion-card-actions">
+                    <button type="button" class="btn-occasion-png" data-gp-png="${esc(item.id || "")}" title="${esc(gx.pngTitle)}" aria-label="${esc(gx.pngTitle)}">${esc(gx.pngBtn)}</button>
+                    ${(S && S.get().visibility && S.get().visibility.whatsappShare === false) ? "" : `<a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🔗 " + (location.origin + location.pathname) + "?id=" + encodeURIComponent(item.id || "") + "\n🌐 " + (location.origin + location.pathname.replace(/[^/]*$/, "")) + "")}" target="_blank" rel="noopener noreferrer" class="btn-wa-share occasion-wa-btn" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=11.28" class="wa-ico-img" alt="" width="20" height="20" /></a>`}
+                  </div>
                 </div>
               </div>
             </article>`;
@@ -179,6 +288,24 @@
         filter = b.dataset.filter;
         document.querySelectorAll("#gr-page-filters .filter-pill").forEach(x => x.classList.toggle("active", x === b));
         render();
+      });
+      document.getElementById("gr-page-grid").addEventListener("click", (e) => {
+        const pngBtn = e.target.closest("[data-gp-png]");
+        if (pngBtn) {
+          const allG = (S && S.get().greetings) || [];
+          const found = allG.find(x => x && x.id === pngBtn.dataset.gpPng);
+          if (found) exportStandaloneGreetingPng(found);
+          return;
+        }
+        const tog = e.target.closest(".occasion-read-toggle");
+        if (tog) {
+          const m = tog.previousElementSibling;
+          if (m && m.classList.contains("occasion-msg")) {
+            const isExp = !m.classList.toggle("is-clamped");
+            tog.textContent = isExp ? (tog.dataset.less || "") : (tog.dataset.more || "");
+            tog.setAttribute("aria-expanded", isExp ? "true" : "false");
+          }
+        }
       });
       window.NKS_REFRESH_UI = render;
       render();

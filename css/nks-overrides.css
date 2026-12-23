@@ -1059,7 +1059,7 @@
     }
     html[lang="fa"] body,
     html[lang="ps"] body {
-      font-family: "Noto Sans Arabic", "Cairo", "IBM Plex Sans Arabic", sans-serif;
+      font-family: "IBM Plex Sans Arabic", "Cairo", sans-serif;
     }
     .btn-ics-cal {
       display: inline-flex;
@@ -2365,7 +2365,7 @@
     html[dir="rtl"] input,
     html[dir="rtl"] select,
     html[dir="rtl"] textarea {
-      font-family: "Noto Sans Arabic", "Cairo", "IBM Plex Sans Arabic", sans-serif;
+      font-family: "IBM Plex Sans Arabic", "Cairo", sans-serif;
     }
     html[dir="ltr"] body {
       font-family: "Plus Jakarta Sans", "Cairo", system-ui, -apple-system, sans-serif;
@@ -6774,4 +6774,162 @@ html[dir="rtl"] button#btn-open-monthly-plan {
   #print-root .doc-a4-claim {
     border-inline-start: 2.5pt solid #c99738 !important;
   }
+}
+
+
+/* --- nks-v11.28-4role-typography-tabular-nums-and-occasions-royal-overhaul --- */
+/* 1. Multi-Role Typography Hierarchy (Cairo Display + IBM Plex Body + Amiri Heritage + Lazy Urdu Nastaliq) */
+h1, h2, h3,
+.section-title,
+.brand-name,
+.carousel-title,
+.pillar-card h3,
+.news-card h3,
+.occasion-title,
+.modal-head h3 {
+  font-family: var(--font-display, "Cairo", "Plus Jakarta Sans", sans-serif);
+}
+.wisdom-arabic,
+.dlg-charter-verse,
+.ig-dhikr-ar,
+.qr-bismillah,
+.lex-verse {
+  font-family: var(--font-heritage, "Amiri", "IBM Plex Sans Arabic", serif) !important;
+}
+html[lang="ur"] body {
+  font-family: "Noto Nastaliq Urdu", "IBM Plex Sans Arabic", "Plus Jakarta Sans", serif;
+  line-height: 1.92;
+}
+html[lang="ur"] h1,
+html[lang="ur"] h2,
+html[lang="ur"] h3,
+html[lang="ur"] .section-title {
+  font-family: "Noto Nastaliq Urdu", "IBM Plex Sans Arabic", serif;
+  line-height: 1.75;
+}
+/* Tabular Numerals for zero-jitter clocks, prayer times, exchange & fuel figures */
+#live-clock,
+.prayer-time,
+#next-prayer-countdown,
+.currency-pill,
+#fx-conv-out,
+.fuel-price-chip,
+.fuel-stat-val,
+.qr-top-page-pill {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2. Social Occasions Aesthetic Polish (Andalusian Metallic Gold Greetings + Dignified Condolences + Uniform Height) */
+.occasions-home-filters {
+  margin: 0 0 14px !important;
+  gap: 7px !important;
+}
+.occasions-home-filters .filter-pill {
+  font-size: 0.8rem;
+  padding: 5px 12px;
+}
+@media screen {
+  .occasions-band {
+    position: relative;
+    overflow: hidden;
+  }
+  .occasions-band::before {
+    height: 4.5px !important;
+    background: linear-gradient(90deg, #0b2239 0%, #b8841c 28%, #fae49a 50%, #b8841c 72%, #0b2239 100%) !important;
+  }
+  .occasion-card.is-greeting {
+    background: linear-gradient(165deg, #fffefb 0%, #faf1da 100%) !important;
+    border: 1.5px solid #ddb85b !important;
+    border-top: 4px solid #c99738 !important;
+    box-shadow: 0 7px 20px rgba(154, 108, 18, 0.13), inset 0 1px 0 rgba(255, 250, 224, 0.85) !important;
+  }
+  .occasion-card.is-greeting::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    inset-inline-end: 6px;
+    width: 44px;
+    height: 44px;
+    pointer-events: none;
+    opacity: 0.22;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='none' stroke='%23b8841c' stroke-width='2.2' d='M32 6L39 25L58 32L39 39L32 58L25 39L6 32L25 25Z'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23d49f2a'/%3E%3C/svg%3E");
+  }
+  .occasion-card.is-greeting .occasion-pill {
+    background: var(--gold-metallic, linear-gradient(135deg, #a67414 0%, #fae49a 50%, #94630d 100%)) !important;
+    color: #0b2239 !important;
+    border: 1px solid #d9aa42 !important;
+    box-shadow: 0 2px 8px rgba(154, 108, 18, 0.28) !important;
+  }
+  .occasion-card.is-condolence {
+    background: linear-gradient(165deg, #fbfdff 0%, #edf2f7 100%) !important;
+    border: 1.5px solid #bccad9 !important;
+    border-top: 4px solid #1e3a5f !important;
+    box-shadow: 0 7px 18px rgba(15, 23, 42, 0.09) !important;
+  }
+  .occasion-card.is-condolence .occasion-pill {
+    background: linear-gradient(135deg, #1b2f47 0%, #334155 100%) !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  }
+}
+@media print {
+  .occasion-card.is-greeting::after,
+  .occasion-card-actions,
+  .occasion-read-toggle,
+  .occasions-home-filters {
+    display: none !important;
+  }
+}
+.occasion-msg.is-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.occasion-read-toggle {
+  align-self: flex-start;
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #0b2239;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.occasion-card.is-greeting .occasion-read-toggle {
+  color: #7a520b;
+}
+.occasion-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-occasion-png {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  border: 1px solid #cbd7e6;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0b2239;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.btn-occasion-png:hover,
+.btn-occasion-png:focus-visible {
+  background: #ffffff;
+  border-color: #c99738;
+  transform: translateY(-1px);
+}
+.occasion-card.is-greeting .btn-occasion-png {
+  border-color: #dec07c;
+  color: #6b4708;
 }

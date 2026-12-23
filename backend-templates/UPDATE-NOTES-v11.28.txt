@@ -1,0 +1,42 @@
+NOR KULTURSENTER HARSTAD — STAGE 3/4: 4-ROLE TYPOGRAPHY, SOCIAL OCCASIONS OVERHAUL & ZEN PERSISTENCE (v11.28)
+==============================================================================================================
+Total files in package: 20 (ZERO repeated images; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is new in v11.28 (Stage 3 of 4):
+ 1. SPECIALIZED 4-ROLE TYPOGRAPHY SYSTEM (index.html, greetings.html, css/styles.css, css/nks-overrides.css):
+    - Display/Headings (--font-display): Cairo (700;800) + Plus Jakarta Sans (700;800) for crisp visual hierarchy.
+    - Body/Reading (--font-body): IBM Plex Sans Arabic (400;500;600;700) + Plus Jakarta Sans (400;500;600) — fixes previously unloaded IBM Plex / Noto Sans references.
+    - Heritage/Verses/Dhikr/Cards (--font-heritage): Amiri (400;700) on screen & cards, while Amiri Quran stays lazy-loaded in Quran Reader.
+    - Lazy Urdu Nastaliq (Noto Nastaliq Urdu): injected on-demand ONLY when Urdu (ur) is active (0 KB cost for other 8 languages).
+    - Tabular numerals (font-variant-numeric: tabular-nums) on clocks, prayer times, exchange rates, and fuel prices.
+ 2. SOCIAL OCCASIONS ROYAL OVERHAUL (Homepage #greetings-section + #modal-greetings + greetings.html):
+    - Royal Andalusian metallic gold frame & corner star ornament for Greetings, dignified navy-slate frame for Condolences (ink-saving flat print preserved).
+    - Live quick filter pills directly on Homepage (All | Greetings | Condolences with counts, 9 languages).
+    - Independent '🖼️ Card' button generating a ceremonial 1080x1080 PNG card (tailored Eid, Festive Greeting, or Dignified Condolence palettes) with native mobile Share or desktop download.
+    - Uniform 3-line card height (line-clamp: 3) with 'Read more / Show less' toggle in all 9 languages.
+ 3. QURAN ZEN MODE PERSISTENCE:
+    - Remembers user's Zen Focus preference in localStorage (nks_qr_zen) across visits.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

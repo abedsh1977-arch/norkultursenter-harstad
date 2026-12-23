@@ -29,7 +29,10 @@
   --shadow-sm: 0 2px 8px rgba(11, 34, 57, 0.08);
   --shadow-md: 0 8px 24px rgba(11, 34, 57, 0.12);
   --shadow-lg: 0 18px 46px rgba(11, 34, 57, 0.22);
-  --font-sans: "Plus Jakarta Sans", "Cairo", "Noto Nastaliq Urdu", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Cairo", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heritage: "Amiri", "IBM Plex Sans Arabic", Georgia, serif;
+  --font-sans: var(--font-body);
 }
 
 *, *::before, *::after {
@@ -55,7 +58,7 @@ body {
 }
 
 html[dir="rtl"] body {
-  font-family: "Cairo", "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: var(--font-body);
 }
 
 img {
@@ -110,7 +113,7 @@ button, input, select, textarea {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=11.27");
+  background-image: url("../images/pattern-rajab.svg?v=11.28");
   background-repeat: repeat;
   background-position: center;
   background-size: 205px auto;
@@ -1437,7 +1440,7 @@ img.img-watermark,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=11.27");
+  background-image: url("../images/pattern-rajab.svg?v=11.28");
   background-repeat: repeat;
   background-position: top center;
   background-size: 240px auto;
