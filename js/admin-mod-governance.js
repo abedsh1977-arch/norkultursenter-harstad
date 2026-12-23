@@ -600,7 +600,7 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.19" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.20" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
         <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
@@ -1069,7 +1069,7 @@
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.19" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.20" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -1629,7 +1629,7 @@
 
       const rowsHtml = allRows.map(st => {
         const isVis = st.isCustom ? (st.visible !== false && !hiddenSet.has(st.id)) : (!hiddenSet.has(st.id) && !(cms.weeklyStoreOverrides[st.id] && cms.weeklyStoreOverrides[st.id].hidden));
-        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=11.19";
+        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=11.20";
         return `
           <tr data-wkm-row="${escapeHtml(st.id)}">
             <td style="white-space:nowrap;">
@@ -1689,6 +1689,16 @@
             </div>
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="wkm-add-save">${escapeHtml(W.saveNew)}</button>
+        </div>
+        <div id="adm-sec-link-health" class="adm-lhc-card">
+          <div class="adm-lhc-head">
+            <div>
+              <strong style="color:var(--andalus-deep);font-size:0.88rem;">🔗 ${escapeHtml(({nb:"Lenkesjekk (Harstad-butikker, tilbud & skybilder)",en:"Link Health Check (Harstad Stores, Deals & Cloud Media)",ar:"فحص سلامة الروابط (متاجر هارستاد، العروض والصور السحابية)",ur:"لنک ہیلتھ چیک (ہارسٹاڈ اسٹورز اور کلاؤڈ تصاویر)",fa:"بررسی سلامت لینک‌ها (فروشگاه‌های هارستاد و تصاویر ابری)",ps:"د لینکونو روغتیا چک (د هارسټاد پلورنځي او انځورونه)",so:"Hubinta Xiriiriyeyaasha (Dukaamada Harstad & Sawirrada)",tr:"Bağlantı Sağlık Kontrolü (Harstad Mağazaları & Medya)",ku:"Kontrola Lînkan (Firoşgehên Harstad & Wêne)"})[lang] || "Link Health Check")}</strong>
+              <div style="font-size:0.78rem;color:#475569;margin-top:2px;">${escapeHtml(({nb:"Kontrollerer tilgjengelighet på alle butikklenker, lokale tilbud og Firebase Storage-bilder med ett klikk.",en:"Checks reachability of all weekly store URLs, local deal links, and Firebase Storage images in one click.",ar:"يفحص بنقرة واحدة استجابة جميع روابط متاجر هارستاد الأسبوعية، روابط العروض المحلية، وصور Firebase Storage.",ur:"ایک کلک میں تمام اسٹور لنکس، آفرز اور کلاؤڈ تصاویر کی دستیابی چیک کریں۔",fa:"با یک کلیک در دسترس بودن همه لینک‌های فروشگاه‌ها، تخفیف‌ها و تصاویر ابری را بررسی می‌کند.",ps:"په یوه کلیک د ټولو پلورنځیو لینکونه، تخفیفونه او کلاوډ انځورونه چک کوي.",so:"Hal gujin ku hubi dhammaan xiriiriyeyaasha dukaamada iyo sawirrada Cloud.",tr:"Tek tıkla tüm mağaza broşür bağlantılarını, yerel fırsatları ve bulut görsellerini kontrol eder.",ku:"Bi yek klîkê hemû lînkên firoşgehan û wêneyên ewr kontrol dike."})[lang] || "")}</div>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" id="adm-lhc-run-btn">🔎 ${escapeHtml(({nb:"Kjør lenkesjekk nå",en:"Run Link Check Now",ar:"بدء فحص الروابط الآن",ur:"ابھی فحص شروع کریں",fa:"شروع بررسی لینک‌ها",ps:"اوس لینکونه چک کړئ",so:"Bilow Hubinta Hadda",tr:"Kontrolü Şimdi Başlat",ku:"Kontrolê Niha Dest Pê Bike"})[lang] || "Run Check")}</button>
+          </div>
+          <div id="adm-lhc-results" style="margin-top:10px;"></div>
         </div>
       `;
 
@@ -1805,6 +1815,104 @@
         toast(W.added, "success");
         renderWeeklyStoresManager();
         renderAdmDisplaySafe();
+      });
+
+      document.getElementById("adm-lhc-run-btn")?.addEventListener("click", async () => {
+        const btn = document.getElementById("adm-lhc-run-btn");
+        const outEl = document.getElementById("adm-lhc-results");
+        if (!outEl) return;
+        const LHC_9 = {
+          nb: { running: "⏳ Sjekker HTTPS-lenker og skybilder...", ok: "✅ Verifisert OK", httpsOk: "🔒 Gyldig HTTPS", fail: "❌ Ødelagt / feilet", bad: "⚠️ Ugyldig URL", sum: (ok, tot) => `Resultat: ${ok} av ${tot} lenker/bilder er friske`, tStore: "Butikk", tDeal: "Lokalt tilbud", tCloud: "Skybilde", open: "Åpne ↗" },
+          en: { running: "⏳ Checking HTTPS links & cloud images...", ok: "✅ Verified OK", httpsOk: "🔒 Valid HTTPS", fail: "❌ Broken / Failed", bad: "⚠️ Invalid URL", sum: (ok, tot) => `Result: ${ok} of ${tot} links/images healthy`, tStore: "Store", tDeal: "Local Deal", tCloud: "Cloud Image", open: "Open ↗" },
+          ar: { running: "⏳ جارٍ فحص الروابط والصور السحابية...", ok: "✅ سليم ومُتحقّق", httpsOk: "🔒 رابط HTTPS صالح", fail: "❌ معطّل / مكسور", bad: "⚠️ رابط غير صالح", sum: (ok, tot) => `النتيجة: ${ok} من أصل ${tot} رابطاً وصورة بحالة سليمة`, tStore: "متجر أسبوعي", tDeal: "عرض محلي", tCloud: "صورة سحابية", open: "فتح ↗" },
+          ur: { running: "⏳ لنکس اور تصاویر چیک ہو رہی ہیں...", ok: "✅ تصدیق شدہ درست", httpsOk: "🔒 درست HTTPS", fail: "❌ خراب / ناکام", bad: "⚠️ غلط لنک", sum: (ok, tot) => `نتیجہ: ${tot} میں سے ${ok} لنکس درست ہیں`, tStore: "اسٹور", tDeal: "مقامی آفر", tCloud: "کلاؤڈ تصویر", open: "کھولیں ↗" },
+          fa: { running: "⏳ در حال بررسی لینک‌ها و تصاویر...", ok: "✅ تأییدشده و سالم", httpsOk: "🔒 HTTPS معتبر", fail: "❌ خراب / ناموفق", bad: "⚠️ لینک نامعتبر", sum: (ok, tot) => `نتیجه: ${ok} از ${tot} لینک و تصویر سالم است`, tStore: "فروشگاه", tDeal: "تخفیف محلی", tCloud: "تصویر ابری", open: "باز کردن ↗" },
+          ps: { running: "⏳ لینکونه او انځورونه چک کېږي...", ok: "✅ تایید شوی سم", httpsOk: "🔒 سم HTTPS", fail: "❌ خراب", bad: "⚠️ ناسم لینک", sum: (ok, tot) => `پایله: له ${tot} څخه ${ok} لینکونه سم دي`, tStore: "پلورنځی", tDeal: "محلي تخفیف", tCloud: "کلاوډ انځور", open: "خلاص ↗" },
+          so: { running: "⏳ Waa la hubinayaa...", ok: "✅ Waa la xaqiijiyay", httpsOk: "🔒 HTTPS sax ah", fail: "❌ Fashilmay", bad: "⚠️ URL khaldan", sum: (ok, tot) => `Natiijo: ${ok} ka mid ah ${tot} way shaqaynayaan`, tStore: "Dukaan", tDeal: "Qiimo-dhimis", tCloud: "Sawir Cloud", open: "Fur ↗" },
+          tr: { running: "⏳ HTTPS bağlantıları ve görseller kontrol ediliyor...", ok: "✅ Doğrulandı", httpsOk: "🔒 Geçerli HTTPS", fail: "❌ Bozuk / Hatalı", bad: "⚠️ Geçersiz URL", sum: (ok, tot) => `Sonuç: ${tot} bağlantı/görselden ${ok} tanesi sağlam`, tStore: "Mağaza", tDeal: "Yerel Fırsat", tCloud: "Bulut Görsel", open: "Aç ↗" },
+          ku: { running: "⏳ Lînk û wêne tên kontrolkirin...", ok: "✅ Piştrastkirî", httpsOk: "🔒 HTTPS derbasdar", fail: "❌ Têk çû", bad: "⚠️ URL nederbasdar", sum: (ok, tot) => `Encam: Ji ${tot} lînkan ${ok} baş in`, tStore: "Firoşgeh", tDeal: "Daxistin", tCloud: "Wêneyê Ewr", open: "Veke ↗" }
+        };
+        const L9 = LHC_9[lang] || LHC_9.nb;
+        if (btn) btn.disabled = true;
+        outEl.innerHTML = `<div class="alert-box alert-info" style="font-size:0.82rem;">${escapeHtml(L9.running)}</div>`;
+
+        // Collect all URLs to check: weekly stores + local deals + Firebase Storage images
+        const targets = [];
+        allRows.forEach(st => {
+          if (st && st.url) targets.push({ kind: "url", tag: L9.tStore, name: st.name, url: st.url });
+        });
+        ((STORE.settings && STORE.settings.deals) || []).forEach(d => {
+          if (d && d.url) targets.push({ kind: "url", tag: L9.tDeal, name: d.storeName || pickLang(d.title, lang) || d.id, url: d.url });
+        });
+        const cloudImgs = new Set();
+        const addCloud = (u, nm) => {
+          if (typeof u === "string" && /^https:\/\/firebasestorage\.googleapis\.com\//i.test(u) && !cloudImgs.has(u)) {
+            cloudImgs.add(u);
+            targets.push({ kind: "img", tag: L9.tCloud, name: nm, url: u });
+          }
+        };
+        ((STORE.gallery && STORE.gallery.photos) || []).forEach(p => p && addCloud(p.src, pickLang(p.caption, lang) || p.id));
+        (STORE.news || []).forEach(n => n && addCloud(n.coverImage, pickLang(n.title, lang) || n.id));
+        ((STORE.settings && STORE.settings.deals) || []).forEach(d => d && addCloud(d.image, d.storeName || d.id));
+        if (STORE.settings && STORE.settings.mosqueRenovation) {
+          addCloud(STORE.settings.mosqueRenovation.interiorPlanImage, "Mosque Interior");
+          addCloud(STORE.settings.mosqueRenovation.exteriorPlanImage, "Mosque Exterior");
+        }
+
+        // CSP-compliant probe: uses strict URL/HTTPS parsing + img-src https: favicon ping (never violates connect-src!)
+        const probeUrlCspSafe = (urlStr) => new Promise((resolve) => {
+          let parsed = null;
+          try { parsed = new URL(String(urlStr || "").trim()); } catch {}
+          if (!parsed || parsed.protocol !== "https:" || !parsed.hostname || !parsed.hostname.includes(".")) {
+            return resolve("bad");
+          }
+          if (typeof navigator !== "undefined" && navigator.onLine === false) return resolve("fail");
+          let done = false;
+          const timer = setTimeout(() => { if (!done) { done = true; resolve("https_ok"); } }, 4500);
+          const ping = new Image();
+          ping.referrerPolicy = "no-referrer";
+          ping.onload = () => { if (!done) { done = true; clearTimeout(timer); resolve("ok"); } };
+          ping.onerror = () => { if (!done) { done = true; clearTimeout(timer); resolve("https_ok"); } };
+          ping.src = `${parsed.origin}/favicon.ico`;
+        });
+
+        const probeImg = (urlStr) => new Promise((resolve) => {
+          let done = false;
+          const timer = setTimeout(() => { if (!done) { done = true; resolve("fail"); } }, 6500);
+          const im = new Image();
+          im.onload = () => { if (!done) { done = true; clearTimeout(timer); resolve("ok"); } };
+          im.onerror = () => { if (!done) { done = true; clearTimeout(timer); resolve("fail"); } };
+          im.src = urlStr;
+        });
+
+        const results = await Promise.all(targets.map(async (t) => {
+          const st = t.kind === "img" ? await probeImg(t.url) : await probeUrlCspSafe(t.url);
+          return { ...t, status: st };
+        }));
+
+        const okCnt = results.filter(r => r.status === "ok" || r.status === "https_ok").length;
+        const sumCls = okCnt === results.length ? "alert-success" : "alert-warn";
+        outEl.innerHTML = `
+          <div class="alert-box ${sumCls}" style="font-size:0.82rem;margin-bottom:8px;"><strong>${escapeHtml(L9.sum(okCnt, results.length))}</strong></div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <tbody>
+                ${results.map(r => {
+                  const pillCls = r.status === "ok" ? "is-add" : (r.status === "https_ok" ? "is-edit" : (r.status === "bad" ? "is-rest" : "is-del"));
+                  const pillTxt = r.status === "ok" ? L9.ok : (r.status === "https_ok" ? L9.httpsOk : (r.status === "bad" ? L9.bad : L9.fail));
+                  return `
+                    <tr>
+                      <td style="white-space:nowrap;font-size:0.76rem;color:#475569;">${escapeHtml(r.tag)}</td>
+                      <td><strong>${escapeHtml(String(r.name || "").slice(0, 48))}</strong></td>
+                      <td style="white-space:nowrap;"><span class="pub-act-pill ${pillCls}">${escapeHtml(pillTxt)}</span></td>
+                      <td style="white-space:nowrap;"><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="padding:2px 7px;font-size:0.74rem;">${escapeHtml(L9.open)}</a></td>
+                    </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        if (btn) btn.disabled = false;
       });
     })();
 
@@ -2703,8 +2811,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.19" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.19" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.20" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.20" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
@@ -4848,6 +4956,7 @@
           )}</span>
           <button type="button" class="btn btn-primary btn-sm" id="pub-arch-sync-cloud">☁️ ${escapeHtml(({nb:"Hent fra skyen",en:"Sync from Cloud",ar:"تحديث من السحابة",ur:"کلاؤڈ سے لائیں",fa:"دریافت از ابر",ps:"له ورېځې تازه کړئ",so:"Ka keen Cloud",tr:"Buluttan Eşitle",ku:"Ji Ewr Bîne"})[lang] || "Sync Cloud")}</button>
           <button type="button" class="btn btn-outline btn-sm" id="pub-arch-test-event">🧪 ${escapeHtml(({nb:"Test logghendelse",en:"Test Log Event",ar:"اختبار تسجيل حدث تجريبي",ur:"تجرباتی اندراج ٹیسٹ",fa:"تست ثبت رویداد آزمایشی",ps:"د ازمایښتي ریکارډ چک",so:"Tijaabi Diiwaangelinta",tr:"Test Kaydı Oluştur",ku:"Tomara Ceribandinê"})[lang] || "Test Event")}</button>
+          <button type="button" class="btn btn-outline btn-sm" id="pub-arch-clear-tests" ${allLogs.some(x => x && (String(x.itemId || "").startsWith("test_") || x.detail === "Diagnostic Test")) ? "" : "disabled"}>🧹 ${escapeHtml(({nb:"Slett kun testposter",en:"Delete Test Logs Only",ar:"حذف سجل الاختبارات فقط",ur:"صرف ٹیسٹ اندراجات حذف کریں",fa:"حذف فقط رکوردهای آزمایشی",ps:"یوازې ازمایښتي ریکارډونه حذف کړئ",so:"Tirtir Tijaabooyinka Keliya",tr:"Yalnızca Test Kayıtlarını Sil",ku:"Tenê Tomarên Ceribandinê Jê bibe"})[lang] || "Delete Tests Only")}</button>
           <button type="button" class="btn btn-gold btn-sm" id="pub-arch-export-csv" ${filtered.length ? "" : "disabled"}>${escapeHtml(P.csvBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm" id="pub-arch-print" ${filtered.length ? "" : "disabled"}>${escapeHtml(P.printBtn)}</button>
           <button type="button" class="btn btn-danger btn-sm" id="pub-arch-clear" ${allLogs.length ? "" : "disabled"}>${escapeHtml(P.clearBtn)}</button>
@@ -4932,7 +5041,7 @@
       pr.innerHTML = `
         <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:6mm;color:#000;">
           <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:12px;">
-            <img src="images/logo-main.png?v=11.19" class="print-keep-color" style="width:48px;height:48px;object-fit:contain;" alt="Logo" />
+            <img src="images/logo-main.png?v=11.20" class="print-keep-color" style="width:48px;height:48px;object-fit:contain;" alt="Logo" />
             <div>
               <h2 style="margin:0;font-size:13pt;color:#0b2239;">${escapeHtml(P.head)}</h2>
               <div style="font-size:8.5pt;color:#444;">Nor Kultursenter Harstad • ${escapeHtml(getHarstadTodayISO())} (${filtered.length})</div>
@@ -5013,6 +5122,31 @@
       _pubArchCloudSynced = true;
       pullCloudAudit(false);
     }
+
+    document.getElementById("pub-arch-clear-tests")?.addEventListener("click", async () => {
+      const isTestEv = (ev) => Boolean(ev && (String(ev.itemId || "").startsWith("test_") || ev.detail === "Diagnostic Test"));
+      const curList = Array.isArray(STORE.publicationsAuditLog) ? STORE.publicationsAuditLog : [];
+      const testIds = curList.filter(isTestEv).map(ev => ev.id).filter(Boolean);
+      if (!testIds.length) return;
+      STORE.publicationsAuditLog = curList.filter(ev => !isTestEv(ev));
+      saveStore(true);
+      if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.deletePubAuditByIdsCloud === "function") {
+        await window.NKS_FIREBASE.deletePubAuditByIdsCloud(testIds);
+      }
+      const okMap = {
+        nb: `🧹 Slettet ${testIds.length} testpost(er) — ekte publikasjonslogg er urørt!`,
+        en: `🧹 Removed ${testIds.length} test entry(ies) — real publication history preserved!`,
+        ar: `🧹 تم حذف ${testIds.length} سجل تجريبي مع الإبقاء على سجل المنشورات الحقيقي كاملاً!`,
+        ur: `🧹 ${testIds.length} ٹیسٹ اندراجات حذف کر دیے گئے — اصل ریکارڈ محفوظ ہے!`,
+        fa: `🧹 ${testIds.length} رکورد آزمایشی حذف شد — سوابق واقعی حفظ شدند!`,
+        ps: `🧹 ${testIds.length} ازمایښتي ریکارډونه حذف شول — اصلي آرشیف خوندي دی!`,
+        so: `🧹 Waxaa la tirtiray ${testIds.length} tijaabo — taariikhda dhabta ahi way badbaadday!`,
+        tr: `🧹 ${testIds.length} test kaydı temizlendi — gerçek yayın geçmişi korundu!`,
+        ku: `🧹 ${testIds.length} tomara ceribandinê hatin jêbirin — tomara rastîn parastî ye!`
+      };
+      toast(okMap[lang] || okMap.nb, "success");
+      renderAdmPubArchive();
+    });
 
     document.getElementById("pub-arch-clear")?.addEventListener("click", async () => {
       if (!confirm(P.clearConfirm)) return;

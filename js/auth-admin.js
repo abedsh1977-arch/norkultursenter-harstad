@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "11.19";
+  window.__NKS_VER_AUTH = "11.20";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -2753,7 +2753,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.19" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.20" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3713,7 +3713,7 @@
       s.onerror = () => res(false);
       document.head.appendChild(s);
     });
-    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.19").then((okPanel) => {
+    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.20").then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;

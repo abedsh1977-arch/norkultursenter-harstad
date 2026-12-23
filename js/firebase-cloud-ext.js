@@ -245,6 +245,22 @@
     }
   }
 
+  async function deletePubAuditByIdsCloud(idsArr) {
+    try {
+      if (!Array.isArray(idsArr) || !idsArr.length || !isFirebaseUserSignedIn()) return 0;
+      const db = getDb();
+      if (!db) return 0;
+      const cleanIds = idsArr.map(x => String(x || "").trim()).filter(Boolean).slice(0, 450);
+      if (!cleanIds.length) return 0;
+      const batch = db.batch();
+      cleanIds.forEach(id => batch.delete(db.collection(PUB_AUDIT_COL).doc(id)));
+      await batch.commit();
+      return cleanIds.length;
+    } catch {
+      return 0;
+    }
+  }
+
   function attachExtensions() {
     window.NKS_FIREBASE = window.NKS_FIREBASE || {};
     window.NKS_FIREBASE.getResolvedStorageBucket = getResolvedStorageBucket;
@@ -255,8 +271,9 @@
     window.NKS_FIREBASE.pushPubAuditEntry = pushPubAuditEntry;
     window.NKS_FIREBASE.fetchPubAuditCloud = fetchPubAuditCloud;
     window.NKS_FIREBASE.clearPubAuditCloud = clearPubAuditCloud;
+    window.NKS_FIREBASE.deletePubAuditByIdsCloud = deletePubAuditByIdsCloud;
     window.NKS_FIREBASE.isFirebaseSignedIn = isFirebaseUserSignedIn;
-    window.NKS_FIREBASE.cloudExtVersion = "11.19";
+    window.NKS_FIREBASE.cloudExtVersion = "11.20";
   }
 
   attachExtensions();

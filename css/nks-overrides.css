@@ -6462,3 +6462,20 @@ html[dir="rtl"] button#btn-open-monthly-plan {
   background: linear-gradient(90deg, #0b2239, #c99738);
   transition: width 0.16s ease;
 }
+
+
+/* --- nks-v11.20-link-health-check --- */
+.adm-lhc-card {
+  margin-top: 14px;
+  padding: 12px 13px;
+  border-radius: 11px;
+  background: #f8fbff;
+  border: 1.5px solid #cbd7e6;
+}
+.adm-lhc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}

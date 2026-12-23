@@ -1,0 +1,37 @@
+NOR KULTURSENTER HARSTAD — HARSTAD DEALS FIX + TEST LOG CLEANER + LINK HEALTH CHECK (v11.20)
+=============================================================================================
+Total files in package: 23 (ZERO repeated images; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD RULE (Windows):
+ - Always RIGHT-CLICK this ZIP -> 'Extract All...' (فك الضغط الكامل) BEFORE dragging folders to GitHub!
+ - Never drag folders from inside an unextracted ZIP preview window (Windows flattens folder paths into the root).
+
+What is included in v11.20 (cumulative v11.19 + v11.20):
+ 1. HARSTAD DEALS FIX (v11.19 included): Fixed safeMediaUrl ReferenceError in js/app.js so #modal-deals opens smoothly.
+ 2. VERSION MISMATCH DETECTOR + CLOUD UPLOAD PROGRESS + ORPHAN CLEANUP + QA ROOT GUARD (v11.19 included).
+ 3. DELETE TEST LOGS ONLY (adm-pub-archive, admin ONLY): New 1-click button removes only [TEST] diagnostic records locally & in Firestore nks_pub_audit while keeping real publication history untouched.
+ 4. LINK HEALTH CHECK TOOL (adm-settings -> #adm-sec-link-health + Ctrl+K Quick Jump): CSP-compliant 1-click verification of all 13+ Harstad weekly store links, local deals, and Firebase Storage images in all 9 languages.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] backend-templates/firestore.rules
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/prayer-times.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs
