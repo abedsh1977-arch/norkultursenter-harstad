@@ -7,7 +7,7 @@
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
-    LANGS, STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, restoreDefaultGalleryPhotos, cleanupGallerySmart,
+    LANGS, STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
@@ -20,7 +20,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=11.11" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=11.12" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -150,15 +150,15 @@
 
     // 1. Localize Preview button & 4 tab-group titles
     const GRP_UI = {
-      nb: { prev: "Forhåndsvis", content: "📰 Innhold & Publisering", programs: "🏛️ Programmer & Moské", members: "👥 Medlemmer & Kommunikasjon", gov: "⚙️ Styring & Kontroll", kpiMem: "Aktive medlemmer", kpiU15: "Trenger 15+-bekreftelse", kpiNews: "Nyheter (Utkast)", kpiDh: "Egne påminnelser", subTitle: "Velkommen", subDesc: "Du har tilgang til følgende områder:" },
-      en: { prev: "Preview Site", content: "📰 Content & Publishing", programs: "🏛️ Programs & Mosque", members: "👥 Members & Communication", gov: "⚙️ Governance & Control", kpiMem: "Active Members", kpiU15: "Pending 15+ Confirm", kpiNews: "News (Drafts)", kpiDh: "Custom Dhikr", subTitle: "Welcome", subDesc: "Your granted workspace sections:" },
-      ar: { prev: "معاينة الموقع", content: "📰 المحتوى والنشر", programs: "🏛️ البرامج والمرافق", members: "👥 الأعضاء والتواصل", gov: "⚙️ الإدارة والتحكم", kpiMem: "الأعضاء الفعّالون", kpiU15: "بانتظار تأكيد 15+ سنة", kpiNews: "الأخبار (المسودات)", kpiDh: "الأذكار الموسمية", subTitle: "مرحباً", subDesc: "الصلاحيات والأقسام الممنوحة لحسابك:" },
-      ur: { prev: "سائٹ دیکھیں", content: "📰 مواد اور اشاعت", programs: "🏛️ پروگرامز اور مسجد", members: "👥 ارکان اور رابطہ", gov: "⚙️ انتظام اور کنٹرول", kpiMem: "فعال ارکان", kpiU15: "15+ تصدیق زیر التوا", kpiNews: "خبریں (مسودات)", kpiDh: "خصوصی اذکار", subTitle: "خوش آمدید", subDesc: "آپ کو تفویض کردہ حصے:" },
-      fa: { prev: "پیش‌نمایش سایت", content: "📰 محتوا و انتشار", programs: "🏛️ برنامه‌ها و مسجد", members: "👥 اعضا و ارتباطات", gov: "⚙️ مدیریت و کنترل", kpiMem: "اعضای فعال", kpiU15: "در انتظار تأیید ۱۵+ سال", kpiNews: "اخبار (پیش‌نویس‌ها)", kpiDh: "اذکار ویژه", subTitle: "خوش آمدید", subDesc: "بخش‌های مجاز برای حساب شما:" },
-      ps: { prev: "د سایټ کتنه", content: "📰 منځپانګه او خپرول", programs: "🏛️ پروګرامونه او جومات", members: "👥 غړي او اړیکې", gov: "⚙️ اداره او کنټرول", kpiMem: "فعال غړي", kpiU15: "د ۱۵+ تایید په تمه", kpiNews: "خبرونه (مسودې)", kpiDh: "ځانګړي اذکار", subTitle: "ښه راغلاست", subDesc: "ستاسو لپاره مجاز برخې:" },
-      so: { prev: "Eeg Bogga", content: "📰 Waxa ku qoran & Daabacaadda", programs: "🏛️ Barnaamijyada & Masjidka", members: "👥 Xubnaha & Isgaarsiinta", gov: "⚙️ Maamulka & Xakamaynta", kpiMem: "Xubnaha Firfircoon", kpiU15: "Xaqiijin 15+ Sugaysa", kpiNews: "Wararka (Qabyo)", kpiDh: "Dikri Gaar ah", subTitle: "Soo dhawoow", subDesc: "Qaybaha laguu oggol yahay:" },
-      tr: { prev: "Siteyi Önizle", content: "📰 İçerik & Yayın", programs: "🏛️ Programlar & Cami", members: "👥 Üyeler & İletişim", gov: "⚙️ Yönetim & Kontrol", kpiMem: "Aktif Üyeler", kpiU15: "15+ Onay Bekleyen", kpiNews: "Haberler (Taslak)", kpiDh: "Özel Zikirler", subTitle: "Hoş geldiniz", subDesc: "Yetkili olduğunuz bölümler:" },
-      ku: { prev: "Malperê Bibîne", content: "📰 Naverok & Weşandin", programs: "🏛️ Bername & Mizgeft", members: "👥 Endam & Têkilî", gov: "⚙️ Rêveberî & Kontrol", kpiMem: "Endamên Çalak", kpiU15: "Piştrastkirina 15+", kpiNews: "Nûçe (Reşnivîs)", kpiDh: "Zikirên Taybet", subTitle: "Bi xêr hatî", subDesc: "Beşên destûrdayî ji bo te:" }
+      nb: { prev: "Forhåndsvis", content: "📰 Innhold & Publisering", programs: "🏛️ Programmer & Moské", members: "👥 Medlemmer & Kommunikasjon", gov: "⚙️ Styring & Kontroll", kpiMem: "Aktive medlemmer", kpiU15: "Trenger 15+-bekreftelse", kpiNews: "Nyheter (Utkast)", kpiDh: "Egne påminnelser", kpiMq: "Moské-vedlikehold", kpiDeals: "Tilbud utløper snart", kpiCamp: "Aktive kampanjer", kpiFuel: "Drivstoffstasjoner", subTitle: "Velkommen", subDesc: "Du har tilgang til følgende områder:" },
+      en: { prev: "Preview Site", content: "📰 Content & Publishing", programs: "🏛️ Programs & Mosque", members: "👥 Members & Communication", gov: "⚙️ Governance & Control", kpiMem: "Active Members", kpiU15: "Pending 15+ Confirm", kpiNews: "News (Drafts)", kpiDh: "Custom Dhikr", kpiMq: "Mosque Renovation", kpiDeals: "Deals Ending Soon", kpiCamp: "Active Campaigns", kpiFuel: "Fuel Stations", subTitle: "Welcome", subDesc: "Your granted workspace sections:" },
+      ar: { prev: "معاينة الموقع", content: "📰 المحتوى والنشر", programs: "🏛️ البرامج والمرافق", members: "👥 الأعضاء والتواصل", gov: "⚙️ الإدارة والتحكم", kpiMem: "الأعضاء الفعّالون", kpiU15: "بانتظار تأكيد 15+ سنة", kpiNews: "الأخبار (المسودات)", kpiDh: "الأذكار الموسمية", kpiMq: "إنجاز صيانة المسجد", kpiDeals: "عروض تنتهي قريباً", kpiCamp: "حملات تبرع نشطة", kpiFuel: "محطات الوقود", subTitle: "مرحباً", subDesc: "الصلاحيات والأقسام الممنوحة لحسابك:" },
+      ur: { prev: "سائٹ دیکھیں", content: "📰 مواد اور اشاعت", programs: "🏛️ پروگرامز اور مسجد", members: "👥 ارکان اور رابطہ", gov: "⚙️ انتظام اور کنٹرول", kpiMem: "فعال ارکان", kpiU15: "15+ تصدیق زیر التوا", kpiNews: "خبریں (مسودات)", kpiDh: "خصوصی اذکار", kpiMq: "مسجد مرمت پیشرفت", kpiDeals: "جلد ختم آفرز", kpiCamp: "فعال مہمات", kpiFuel: "پیٹرول اسٹیشن", subTitle: "خوش آمدید", subDesc: "آپ کو تفویض کردہ حصے:" },
+      fa: { prev: "پیش‌نمایش سایت", content: "📰 محتوا و انتشار", programs: "🏛️ برنامه‌ها و مسجد", members: "👥 اعضا و ارتباطات", gov: "⚙️ مدیریت و کنترل", kpiMem: "اعضای فعال", kpiU15: "در انتظار تأیید ۱۵+ سال", kpiNews: "اخبار (پیش‌نویس‌ها)", kpiDh: "اذکار ویژه", kpiMq: "پیشرفت بازسازی مسجد", kpiDeals: "تخفیف‌های رو به پایان", kpiCamp: "کمپین‌های فعال", kpiFuel: "ایستگاه‌های سوخت", subTitle: "خوش آمدید", subDesc: "بخش‌های مجاز برای حساب شما:" },
+      ps: { prev: "د سایټ کتنه", content: "📰 منځپانګه او خپرول", programs: "🏛️ پروګرامونه او جومات", members: "👥 غړي او اړیکې", gov: "⚙️ اداره او کنټرول", kpiMem: "فعال غړي", kpiU15: "د ۱۵+ تایید په تمه", kpiNews: "خبرونه (مسودې)", kpiDh: "ځانګړي اذکار", kpiMq: "د جومات بیارغونه", kpiDeals: "ژر پای ته رسېدونکي", kpiCamp: "فعال کمپاینونه", kpiFuel: "د تېلو تمځایونه", subTitle: "ښه راغلاست", subDesc: "ستاسو لپاره مجاز برخې:" },
+      so: { prev: "Eeg Bogga", content: "📰 Waxa ku qoran & Daabacaadda", programs: "🏛️ Barnaamijyada & Masjidka", members: "👥 Xubnaha & Isgaarsiinta", gov: "⚙️ Maamulka & Xakamaynta", kpiMem: "Xubnaha Firfircoon", kpiU15: "Xaqiijin 15+ Sugaysa", kpiNews: "Wararka (Qabyo)", kpiDh: "Dikri Gaar ah", kpiMq: "Dayactirka Masjidka", kpiDeals: "Qiimo-dhimis Dhammaanaya", kpiCamp: "Ololayaasha Firfircoon", kpiFuel: "Xarumaha Shidaalka", subTitle: "Soo dhawoow", subDesc: "Qaybaha laguu oggol yahay:" },
+      tr: { prev: "Siteyi Önizle", content: "📰 İçerik & Yayın", programs: "🏛️ Programlar & Cami", members: "👥 Üyeler & İletişim", gov: "⚙️ Yönetim & Kontrol", kpiMem: "Aktif Üyeler", kpiU15: "15+ Onay Bekleyen", kpiNews: "Haberler (Taslak)", kpiDh: "Özel Zikirler", kpiMq: "Cami Yenileme", kpiDeals: "Bitmek Üzere Fırsatlar", kpiCamp: "Aktif Kampanyalar", kpiFuel: "Akaryakıt İstasyonları", subTitle: "Hoş geldiniz", subDesc: "Yetkili olduğunuz bölümler:" },
+      ku: { prev: "Malperê Bibîne", content: "📰 Naverok & Weşandin", programs: "🏛️ Bername & Mizgeft", members: "👥 Endam & Têkilî", gov: "⚙️ Rêveberî & Kontrol", kpiMem: "Endamên Çalak", kpiU15: "Piştrastkirina 15+", kpiNews: "Nûçe (Reşnivîs)", kpiDh: "Zikirên Taybet", kpiMq: "Nûjenkirina Mizgeftê", kpiDeals: "Daxistinên Zû Diqedin", kpiCamp: "Kampanyayên Çalak", kpiFuel: "Îstasyonên Sotemeniyê", subTitle: "Bi xêr hatî", subDesc: "Beşên destûrdayî ji bo te:" }
     };
     const G = GRP_UI[lang] || GRP_UI.nb;
     const setT = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
@@ -207,34 +207,206 @@
       const activeDh = (STORE.customWisdom || []).filter(d => d && d.active !== false).length;
       cards.push(`<button type="button" class="admin-kpi-card" data-kpi-jump="adm-dhikr"><div><span class="admin-kpi-lbl">${escapeHtml(G.kpiDh)}</span><span class="admin-kpi-val">${activeDh}</span></div><span class="admin-kpi-ico">✨</span></button>`);
     }
+    if (hasPermission("adm-community")) {
+      const mrPhases = (STORE.settings && STORE.settings.mosqueRenovation && Array.isArray(STORE.settings.mosqueRenovation.phases)) ? STORE.settings.mosqueRenovation.phases : [];
+      const avgMqPct = mrPhases.length ? Math.round(mrPhases.reduce((acc, p) => acc + Math.max(0, Math.min(100, Number(p && p.progress) || 0)), 0) / mrPhases.length) : 0;
+      cards.push(`<button type="button" class="admin-kpi-card" data-kpi-jump="adm-community" data-kpi-anchor="#adm-sec-mosque-phases"><div><span class="admin-kpi-lbl">${escapeHtml(G.kpiMq)}</span><span class="admin-kpi-val" dir="ltr">${avgMqPct}%</span></div><span class="admin-kpi-ico">🏗️</span></button>`);
+    }
+    if (hasPermission("adm-settings")) {
+      const todayIso = getHarstadTodayISO();
+      const todayMs = Date.parse(todayIso + "T00:00:00Z");
+      const activeDeals = ((STORE.settings && STORE.settings.harstadDeals) || []).filter(d => d && d.active !== false && d.visible !== false && (!d.endDate || d.endDate >= todayIso));
+      const urgentDeals = activeDeals.filter(d => {
+        if (!d.endDate) return false;
+        const diffD = Math.round((Date.parse(d.endDate + "T00:00:00Z") - todayMs) / 86400000);
+        return diffD >= 0 && diffD <= 3;
+      }).length;
+      const activeCamps = ((STORE.settings && STORE.settings.donationCampaigns) || []).filter(c => c && c.active !== false).length;
+      const fuelSt = (STORE.settings && STORE.settings.fuelStations) || [];
+      const lastFuelDate = fuelSt.map(st => st && st.updatedAt ? String(st.updatedAt).slice(0, 10) : "").filter(Boolean).sort().pop() || "";
+      cards.push(`<button type="button" class="admin-kpi-card ${urgentDeals > 0 ? "is-alert" : ""}" data-kpi-jump="adm-settings" data-kpi-anchor="#adm-sec-deals"><div><span class="admin-kpi-lbl">${escapeHtml(G.kpiDeals)}</span><span class="admin-kpi-val">${urgentDeals}<small style="font-size:0.74rem;color:#64748b;">/${activeDeals.length}</small></span></div><span class="admin-kpi-ico">🏷️</span></button>`);
+      cards.push(`<button type="button" class="admin-kpi-card" data-kpi-jump="adm-settings" data-kpi-anchor="#adm-sec-campaigns"><div><span class="admin-kpi-lbl">${escapeHtml(G.kpiCamp)}</span><span class="admin-kpi-val">${activeCamps}</span></div><span class="admin-kpi-ico">💛</span></button>`);
+      cards.push(`<button type="button" class="admin-kpi-card" data-kpi-jump="adm-settings" data-kpi-anchor="#adm-sec-fuel"><div><span class="admin-kpi-lbl">${escapeHtml(G.kpiFuel)}</span><span class="admin-kpi-val">${fuelSt.length}${lastFuelDate ? ` <small style="font-size:0.68rem;color:#475569;" dir="ltr">${escapeHtml(lastFuelDate.slice(5))}</small>` : ""}</span></div><span class="admin-kpi-ico">⛽</span></button>`);
+    }
     kpiWrap.innerHTML = cards.join("");
     kpiWrap.style.display = cards.length ? "" : "none";
     kpiWrap.querySelectorAll("[data-kpi-jump]").forEach(btn => {
       btn.addEventListener("click", () => {
         const targetTab = btn.dataset.kpiJump;
+        const targetAnchor = btn.dataset.kpiAnchor || "";
         if (btn.dataset.kpiFilter) {
           memberFilterMode = btn.dataset.kpiFilter;
         }
-        const tabBtn = document.querySelector(`#admin-tabs .admin-tab-btn[data-adm-tab="${targetTab}"]`);
-        if (tabBtn) tabBtn.click();
-        if (targetTab === "adm-members") renderSingleAdminTab("adm-members", true);
+        jumpToAdminTarget(targetTab, targetAnchor, targetTab === "adm-members");
       });
     });
 
-    // 4. Discreet Admin-Only Performance Telemetry Chip (Admin open ms + Encyclopedia open ms)
+    // 4. Discreet Admin-Only Performance Telemetry Chip + Quick Jump Search Bar
     updateAdminPerfChip(lang);
+    renderAdminQuickJumpBar(lang);
+  }
+
+  const ADM_QJ_UI = {
+    nb: { ph: "🔎 Hurtigsøk i kontrollpanelet (f.eks. vedlikehold, drivstoff, zakat, tilbud, koran, vipps)...", hint: "Ctrl+K", noRes: "Ingen treff i dine tilgjengelige seksjoner." },
+    en: { ph: "🔎 Quick Jump inside Admin Panel (e.g. renovation, fuel, zakat, deals, quran, vipps)...", hint: "Ctrl+K", noRes: "No matching setting in your authorized sections." },
+    ar: { ph: "🔎 بحث وقفز سريع في لوحة التحكم (مثال: صيانة، مراحل، وقود، زكاة، عروض، حلال، فيبس، فارس الشهر)...", hint: "Ctrl+K", noRes: "لا توجد نتائج مطابقة ضمن الأقسام المصرح لك بها." },
+    ur: { ph: "🔎 کنٹرول پینل میں فوری تلاش (مثلاً: مرمت، پیٹرول، زکوٰۃ، آفرز، حلال، قرآن)...", hint: "Ctrl+K", noRes: "آپ کے مجاز حصوں میں کوئی نتیجہ نہیں ملا۔" },
+    fa: { ph: "🔎 جستجو و پرش سریع در پنل مدیریت (مثال: بازسازی، سوخت، زکات، تخفیف، حلال، قرآن)...", hint: "Ctrl+K", noRes: "موردی در بخش‌های مجاز شما یافت نشد." },
+    ps: { ph: "🔎 په اداري پنل کې چټک لټون (بېلګه: بیارغونه، تېل، زکات، تخفیف، حلال، قرآن)...", hint: "Ctrl+K", noRes: "ستاسو په مجاز برخو کې کومه پایله ونه موندل شوه." },
+    so: { ph: "🔎 Raadin degdeg ah gudaha maamulka (dayactir, shidaal, sako, qiimo-dhimis, quraan)...", hint: "Ctrl+K", noRes: "Waxba lama helin." },
+    tr: { ph: "🔎 Panelde hızlı arama (yenileme, yakıt, zekât, fırsatlar, helal, kuran, vipps)...", hint: "Ctrl+K", noRes: "Yetkili bölümlerinizde sonuç bulunamadı." },
+    ku: { ph: "🔎 Lêgerîna bilez di panelê de (nûjenkirin, sotemenî, zekat, daxistin, helal, quran)...", hint: "Ctrl+K", noRes: "Tu encam nehat dîtin." }
+  };
+
+  const ADM_QUICK_JUMP_INDEX = [
+    { tab: "adm-community", anchor: "#adm-sec-mosque-phases", ico: "🏗️", kw: "صيانة مراحل انجاز إنجاز نسبة مسجد بناء مخطط داخلي خارجي renovation mosque phases progress vedlikehold faser fremdrift plan blueprint", labels: { nb: "Moské-vedlikehold & gjennomføringsfaser (%)", en: "Mosque Renovation & Execution Phases (%)", ar: "مراحل صيانة المسجد ونسب الإنجاز (%)", ur: "مسجد مرمت اور مراحل کی پیشرفت (%)", fa: "مراحل بازسازی مسجد و درصد پیشرفت (%)", ps: "د جومات د بیارغونې مرحلې او پرمختګ (%)", so: "Dayactirka Masjidka & Marxaladaha (%)", tr: "Cami Yenileme & Uygulama Aşamaları (%)", ku: "Nûjenkirina Mizgeftê & Qonax (%)" } },
+    { tab: "adm-community", anchor: "#adm-mosque-plan-box", ico: "📐", kw: "مخطط رؤية مسجدنا تصميم pdf layout vision interior exterior tegning planløsning", labels: { nb: "Moskeens visjon, tegninger & oppsett", en: "Mosque Vision, Floorplans & Layout", ar: "رؤية المسجد والمخطط الداخلي والخارجي", ur: "مسجد کا وژن اور نقشے", fa: "چشم‌انداز و نقشه‌های داخلی و بیرونی مسجد", ps: "د جومات لید او نقشې", so: "Aragtida & Naqshadaha Masjidka", tr: "Cami Vizyonu & Mimari Planlar", ku: "Dîtin û Planên Mizgeftê" } },
+    { tab: "adm-settings", anchor: "#adm-sec-fuel", ico: "⛽", kw: "وقود بنزين ديزل محطات اسعار أسعار drivstoff bensin diesel fuel prices stasjoner", labels: { nb: "Drivstoffpriser & stasjoner i Harstad", en: "Harstad Fuel Prices & Stations", ar: "أسعار الوقود ومحطات هارستاد", ur: "ہارسٹاڈ ایندھن کی قیمتیں", fa: "قیمت سوخت و جایگاه‌های هارستاد", ps: "د هارسټاد د تېلو بیې", so: "Qiimaha Shidaalka Harstad", tr: "Harstad Akaryakıt Fiyatları", ku: "Nirxên Sotemeniyê li Harstad" } },
+    { tab: "adm-settings", anchor: "#adm-sec-deals", ico: "🏷️", kw: "عروض تخفيضات متاجر هارستاد اعلانات إعلانات tilbud rabatter deals stores flyer kampanje", labels: { nb: "Tilbud & rabatter i Harstad (lokale annonser)", en: "Harstad Deals & Local Store Ads", ar: "عروض وتخفيضات متاجر هارستاد", ur: "ہارسٹاڈ اسٹور آفرز اور رعایتیں", fa: "تخفیف‌ها و آگهی‌های فروشگاه‌های هارستاد", ps: "د هارسټاد پلورنځیو تخفیفونه", so: "Qiimo-dhimiska Dukaamada Harstad", tr: "Harstad Mağaza Fırsatları", ku: "Daxistinên Firoşgehên Harstad" } },
+    { tab: "adm-settings", anchor: "#adm-sec-campaigns", ico: "💛", kw: "حملات تبرع تبرعات جمعية فيبس vipps kampanjer donasjon campaigns donate", labels: { nb: "Innsamlingskampanjer & fremdrift", en: "Donation Campaigns & Progress", ar: "حملات التبرع ونسب التقدم", ur: "عطیات کی مہمات", fa: "کمپین‌های جمع‌آوری کمک", ps: "د مرستو کمپاینونه", so: "Ololayaasha Taageerada", tr: "Bağış Kampanyaları", ku: "Kampanyayên Alîkariyê" } },
+    { tab: "adm-settings", anchor: "#adm-sec-donations", ico: "💳", kw: "فيبس حساب بنكي تبرع تبرعات vipps konto bank donate", labels: { nb: "Vipps-nummer, bankkonto & donasjon", en: "Vipps Number, Bank Account & Donations", ar: "رقم Vipps والحساب البنكي للتبرع", ur: "Vipps اور بینک اکاؤنٹ", fa: "شماره Vipps و حساب بانکی", ps: "Vipps او بانکي حساب", so: "Vipps & Akoonka Bangiga", tr: "Vipps ve Banka Hesabı", ku: "Vipps û Hesabê Bankê" } },
+    { tab: "adm-settings", anchor: "#adm-sec-recurring", ico: "🔁", kw: "تبرع شهري كفالة ثابتة faste gaver avtalegiro recurring monthly pledge", labels: { nb: "Faste månedlige gaver (Vipps / AvtaleGiro)", en: "Recurring Monthly Donations", ar: "التبرعات الشهرية الثابتة", ur: "ماہانہ مستقل عطیات", fa: "کمک‌های ماهانه منظم", ps: "میاشتنۍ منظمې مرستې", so: "Deeqaha Billaha ah", tr: "Düzenli Aylık Bağışlar", ku: "Alîkariyên Mehane" } },
+    { tab: "adm-settings", anchor: "#adm-sec-zakat", ico: "🧮", kw: "زكاة الفطر نصاب ذهب فطرة zakat fitr nisab gold", labels: { nb: "Zakat & Zakat al-Fitr satser", en: "Zakat & Zakat al-Fitr Calculator Rates", ar: "إعدادات حاسبة الزكاة وزكاة الفطر", ur: "زکوٰۃ اور فطرانہ کی شرح", fa: "نرخ زکات و زکات فطره", ps: "د زکات او فطرانې نرخونه", so: "Xisaabiyaha Sakada & Fidriga", tr: "Zekât & Fitre Oranları", ku: "Rêjeyên Zekat û Fitrê" } },
+    { tab: "adm-settings", anchor: "#adm-sec-halal", ico: "🥩", kw: "حلال مطاعم لحوم متاجر halal food meat restaurants", labels: { nb: "Halal-guide & butikker i Harstad", en: "Harstad Halal Directory", ar: "دليل المطاعم والمتاجر الحلال في هارستاد", ur: "ہارسٹاڈ حلال ڈائریکٹری", fa: "راهنمای حلال هارستاد", ps: "د هارسټاد حلال لارښود", so: "Hagaha Xalaasha Harstad", tr: "Harstad Helal Rehberi", ku: "Rêbera Helal a Harstad" } },
+    { tab: "adm-settings", anchor: "#adm-sec-encyclopedia", ico: "📚", kw: "موسوعة اسلامية اعجاز حوار قاف leksikon encyclopedia qaf ai dialogue science linguistic", labels: { nb: "Islamsk leksikon & Qaf AI", en: "Islamic Encyclopedia & Qaf AI", ar: "إدارة الموسوعة الإسلامية وبحث قاف", ur: "اسلامی انسائیکلوپیڈیا اور قاف", fa: "مدیریت دایره‌المعارف اسلامی و قاف", ps: "د اسلامي موسوعې اداره", so: "Mawsuucadda Islaamka & Qaf AI", tr: "İslam Ansiklopedisi & Qaf AI", ku: "Ansîklopediya Îslamî & Qaf AI" } },
+    { tab: "adm-settings", anchor: "#adm-sec-constants", ico: "🕒", kw: "ثوابت جمعة اقامة إقامة توقيت مواقيت صلاة بنك bankid tawkit jumuah iqamah prayer", labels: { nb: "Konstanter, Fredagsbønn, Iqamah & BankID", en: "Site Constants, Jumuah, Iqamah & BankID", ar: "الثوابت، وقت الجمعة، الإقامة وBankID", ur: "جمعہ، اقامت اور بنیادی ترتیبات", fa: "تنظیمات ثابت، نماز جمعه، اقامه و BankID", ps: "جمعه، اقامت او بنسټیز تنظیمات", so: "Jadwalka Jimcaha, Iqaamada & BankID", tr: "Cuma, İkamet, Sabitler & BankID", ku: "Nimêja Înê, Îqamet & BankID" } },
+    { tab: "adm-settings", anchor: "#adm-sec-emails", ico: "✉️", kw: "بريد ايميل إيميل تواصل اقسام e-post email contact departments", labels: { nb: "E-postadresser for avdelinger & kontakt", en: "Department Contact Emails", ar: "عناوين البريد الإلكتروني للأقسام والتواصل", ur: "شعبہ جاتی ای میل پتے", fa: "ایمیل‌های تماس بخش‌ها", ps: "د څانګو برېښنالیکونه", so: "Iimayllada Waaxyaha", tr: "Bölüm E-posta Adresleri", ku: "E-peyama Beşan" } },
+    { tab: "adm-settings", anchor: "#adm-sec-janazah", ico: "🕊️", kw: "جنائز جنازة وفاة مقبرة janazah funeral gravplass", labels: { nb: "Janazah-komité & begravelseshjelp", en: "Janazah Committee Contacts", ar: "لجنة الجنائز وخدمة الوفيات", ur: "جنازہ کمیٹی رابطہ", fa: "کمیته جنازه و تدفین", ps: "د جنازې کمېټه", so: "Guddiga Janaasada", tr: "Cenaze Komitesi", ku: "Komîteya Cenazeyê" } },
+    { tab: "adm-settings", anchor: "#adm-sec-board", ico: "👔", kw: "مجلس ادارة إدارة اعضاء لجان styret board committees", labels: { nb: "Styremedlemmer & komiteer", en: "Board of Directors & Committees", ar: "إدارة مجلس الإدارة واللجان", ur: "بورڈ آف ڈائریکٹرز اور کمیٹیاں", fa: "هیئت‌مدیره و کمیته‌ها", ps: "د مدیره پلاوي او کمېټو اداره", so: "Guddiga Maamulka", tr: "Yönetim Kurulu & Komiteler", ku: "Lijneya Rêveberiyê" } },
+    { tab: "adm-quran", anchor: "#adm-quran", ico: "📖", kw: "قران قرآن مدرسة فارس الشهر مقرر الاسبوع koranskole knight syllabus", labels: { nb: "Koranskole, Månedens helt & Ukens pensum", en: "Quran School, Knight of Month & Weekly Syllabus", ar: "مدرسة القرآن، فارس الشهر ومقرر الأسبوع", ur: "قرآن اسکول، ماہ کا ستارہ اور ہفتہ وار سبق", fa: "مکتب قرآن، قهرمان ماه و درس هفته", ps: "د قرآن مدرسه، د میاشتې اتل او د اونۍ درس", so: "Dugsiga Quraanka & Casharka Usbuuca", tr: "Kur'an Okulu, Ayın Kahramanı & Haftalık Ödev", ku: "Dibistana Quranê & Dersa Hefteyê" } },
+    { tab: "adm-news", anchor: "#adm-news", ico: "📰", kw: "اخبار أخبار مقال نشر مسودة nyheter news articles draft", labels: { nb: "Nyheter, aktiviteter & kunngjøringer", en: "News, Activities & Announcements", ar: "إدارة الأخبار والنشاطات والمسودات", ur: "خبریں اور سرگرمیاں", fa: "اخبار، فعالیت‌ها و پیش‌نویس‌ها", ps: "خبرونه او فعالیتونه", so: "Wararka & Waxqabadyada", tr: "Haberler & Etkinlikler", ku: "Nûçe & Çalakî" } },
+    { tab: "adm-ticker", anchor: "#adm-ticker", ico: "📢", kw: "شريط متحرك اعلان عاجل nyhetsstripe ticker marquee", labels: { nb: "Nyhetsstripe & hastemeldinger", en: "Scrolling News Ticker", ar: "شريط الأخبار المتحرك والإعلانات العاجلة", ur: "نیوز ٹکر پٹی", fa: "نوار اخبار متحرک", ps: "د خبرونو روانه پټۍ", so: "Xariijinta Wararka", tr: "Kayan Haber Bandı", ku: "Şerîta Nûçeyan" } },
+    { tab: "adm-gallery", anchor: "#adm-gallery", ico: "🖼️", kw: "معرض صور فيديو تنظيف galleri gallery photos videos", labels: { nb: "Foto- og videogalleri (opprydding)", en: "Photo & Video Gallery", ar: "معرض الصور والفيديو والتنظيف الذكي", ur: "تصاویر اور ویڈیو گیلری", fa: "گالری تصاویر و ویدیو", ps: "د انځورونو او ویډیو ګالري", so: "Sawirrada & Fiidiyowyada", tr: "Fotoğraf & Video Galerisi", ku: "Galeriya Wêne û Vîdyoyan" } },
+    { tab: "adm-members", anchor: "#adm-members", ico: "👥", kw: "اعضاء أعضاء عضوية تسجيل 15 سنة medlemmer members registry", labels: { nb: "Medlemsregister & 15+-bekreftelse", en: "Members Registry & 15+ Confirmations", ar: "سجل الأعضاء وتأكيدات +15 سنة", ur: "ارکان کا رجسٹر", fa: "فهرست اعضا و تأیید ۱۵+ سال", ps: "د غړو راجستر", so: "Diiwaanka Xubnaha", tr: "Üye Kayıt Defteri", ku: "Tomara Endaman" } },
+    { tab: "adm-display", anchor: "#adm-display", ico: "👁️", kw: "عرض اظهار إظهار اخفاء إخفاء ظهور اقسام visning skjul visibility display toggle", labels: { nb: "Visning & innhold (Vis / Skjul alt)", en: "Display & Visibility Control (Show / Hide)", ar: "التحكم بالعرض والإظهار والإخفاء", ur: "ڈسپلے اور ظہور کنٹرول", fa: "کنترل نمایش و مخفی‌سازی بخش‌ها", ps: "د ښکارېدو او پټولو کنټرول", so: "Xakamaynta Muuqashada", tr: "Görünürlük & Gösterim Kontrolü", ku: "Kontrola Xuyabûn û Veşartinê" } },
+    { tab: "adm-cms", anchor: "#adm-cms", ico: "✍️", kw: "نصوص تحرير تعديل شامل cms text editor innhold", labels: { nb: "Universal tekst- & innholdsredigerer (CMS)", en: "Universal Site Text Editor (CMS)", ar: "محرر النصوص والمحتوى الشامل (CMS)", ur: "جامع ویب سائٹ ٹیکسٹ ایڈیٹر", fa: "ویرایشگر جامع متن‌های سایت", ps: "د سایټ جامع متن سموونکی", so: "Tafatiraha Qoraallada Bogga", tr: "Evrensel Site Metin Düzenleyici", ku: "Serrastkerê Nivîsên Malperê" } },
+    { tab: "adm-community", anchor: "#adm-annual-archive-box", ico: "📂", kw: "ارشيف أرشيف سنوي مالية شفافية جمعية عمومية årsrapport årsmøte archive financial transparency", labels: { nb: "Årsrapporter & økonomisk åpenhet", en: "Annual Financial & Assembly Archive", ar: "الأرشيف السنوي والشفافية المالية", ur: "سالانہ مالیاتی شفافیت آرکائیو", fa: "آرشیو سالانه و شفافیت مالی", ps: "کلنی مالي شفافیت آرشیف", so: "Kaydka Sanadlaha & Hufnaanta", tr: "Yıllık Rapor & Mali Şeffaflık Arşivi", ku: "Arşîva Salane û Şefafiyeta Darayî" } },
+    { tab: "adm-users", anchor: "#adm-users", ico: "👤", kw: "مستخدمين مستخدمون صلاحيات مشرفين تدقيق brukere tilgang users rbac audit", labels: { nb: "Brukere, roller, tilgang & logg", en: "Users, Roles, Permissions & Audit Log", ar: "المستخدمون والصلاحيات وسجل التدقيق", ur: "صارفین، اختیارات اور آڈٹ لاگ", fa: "کاربران، دسترسی‌ها و گزارش فعالیت", ps: "کاروونکي، واکونه او د فعالیت راپور", so: "Isticmaalayaasha & Ogolaanshaha", tr: "Kullanıcılar, Yetkiler & Denetim Kaydı", ku: "Bikarhêner, Desthilatî & Tomar" } }
+  ];
+
+  function jumpToAdminTarget(tabId, anchorSelector, forceReRender) {
+    if (!tabId) return;
+    if (tabId === "adm-users" ? !isSuperAdmin() : !hasPermission(tabId)) return;
+    const tabBtn = document.querySelector(`#admin-tabs .admin-tab-btn[data-adm-tab="${tabId}"]`);
+    if (tabBtn) {
+      if (hasPermission("adm-news")) captureNewsDraftFromDom();
+      document.querySelectorAll("#admin-tabs .admin-tab-btn").forEach(b => b.classList.toggle("active", b === tabBtn));
+      document.querySelectorAll(".admin-panel-section").forEach(sec => sec.classList.toggle("active", sec.id === tabId));
+    }
+    renderSingleAdminTab(tabId, !!forceReRender);
+    if (anchorSelector) {
+      setTimeout(() => {
+        const targetEl = document.querySelector(anchorSelector);
+        if (!targetEl) return;
+        const det = targetEl.tagName === "DETAILS" ? targetEl : targetEl.closest("details");
+        if (det) det.open = true;
+        targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        targetEl.classList.remove("adm-jump-highlight");
+        void targetEl.offsetWidth;
+        targetEl.classList.add("adm-jump-highlight");
+        setTimeout(() => targetEl.classList.remove("adm-jump-highlight"), 2300);
+      }, 45);
+    }
+  }
+
+  function renderAdminQuickJumpBar(langCode) {
+    const tabsWrap = document.getElementById("admin-tabs");
+    if (!tabsWrap || !tabsWrap.parentNode) return;
+    const l = langCode || getLang();
+    const Q = ADM_QJ_UI[l] || ADM_QJ_UI.nb;
+    let wrap = document.getElementById("admin-quick-jump-wrap");
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.id = "admin-quick-jump-wrap";
+      wrap.className = "admin-qj-wrap";
+      wrap.innerHTML = `
+        <div class="admin-qj-input-row">
+          <input type="search" id="admin-quick-jump-input" class="form-control admin-qj-input" autocomplete="off" />
+          <kbd class="admin-qj-kbd" dir="ltr">${escapeHtml(Q.hint)}</kbd>
+        </div>
+        <div id="admin-quick-jump-results" class="admin-qj-results" style="display:none;" role="listbox"></div>
+      `;
+      tabsWrap.insertAdjacentElement("beforebegin", wrap);
+
+      const inp = document.getElementById("admin-quick-jump-input");
+      const resBox = document.getElementById("admin-quick-jump-results");
+
+      const updateResults = () => {
+        const curL = getLang();
+        const curQ = ADM_QJ_UI[curL] || ADM_QJ_UI.nb;
+        const q = (inp.value || "").trim().toLowerCase();
+        if (!q) {
+          resBox.style.display = "none";
+          resBox.innerHTML = "";
+          return;
+        }
+        const allowed = ADM_QUICK_JUMP_INDEX.filter(item =>
+          item.tab === "adm-users" ? isSuperAdmin() : hasPermission(item.tab)
+        );
+        const matches = allowed.filter(item => {
+          const allLabels = Object.values(item.labels || {}).join(" ").toLowerCase();
+          return (item.kw + " " + allLabels).toLowerCase().includes(q);
+        }).slice(0, 8);
+        if (!matches.length) {
+          resBox.innerHTML = `<div class="admin-qj-empty">${escapeHtml(curQ.noRes)}</div>`;
+          resBox.style.display = "block";
+          return;
+        }
+        resBox.innerHTML = matches.map((m, idx) => `
+          <button type="button" class="admin-qj-item ${idx === 0 ? "is-top" : ""}" data-qj-tab="${escapeHtml(m.tab)}" data-qj-anchor="${escapeHtml(m.anchor)}">
+            <span class="admin-qj-ico">${m.ico}</span>
+            <span class="admin-qj-lbl">${escapeHtml(pickLang(m.labels, curL))}</span>
+            <span class="admin-qj-arrow" aria-hidden="true">↵</span>
+          </button>`).join("");
+        resBox.style.display = "block";
+      };
+
+      inp.addEventListener("input", updateResults);
+      inp.addEventListener("focus", () => { if ((inp.value || "").trim()) updateResults(); });
+      inp.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape") {
+          inp.value = "";
+          resBox.style.display = "none";
+          resBox.innerHTML = "";
+          inp.blur();
+        } else if (ev.key === "Enter") {
+          const firstBtn = resBox.querySelector(".admin-qj-item");
+          if (firstBtn) {
+            ev.preventDefault();
+            firstBtn.click();
+          }
+        }
+      });
+      resBox.addEventListener("click", (ev) => {
+        const btn = ev.target.closest(".admin-qj-item");
+        if (!btn) return;
+        const t = btn.dataset.qjTab;
+        const a = btn.dataset.qjAnchor;
+        inp.value = "";
+        resBox.style.display = "none";
+        resBox.innerHTML = "";
+        jumpToAdminTarget(t, a, false);
+      });
+      document.addEventListener("click", (ev) => {
+        if (!wrap.contains(ev.target)) {
+          resBox.style.display = "none";
+        }
+      });
+    }
+    const inpEl = document.getElementById("admin-quick-jump-input");
+    if (inpEl) inpEl.placeholder = Q.ph;
   }
 
   const ADM_PERF_UI = {
-    nb: { panel: "Panel", enc: "Leksikon", lazy: "Hurtigmodus aktiv", pending: "Ventende oppdatering på forsiden" },
-    en: { panel: "Admin Panel", enc: "Encyclopedia", lazy: "Lazy Mode Active", pending: "Homepage refresh queued" },
-    ar: { panel: "لوحة التحكم", enc: "الموسوعة", lazy: "التحميل الكسول مفعّل", pending: "تحديث الواجهة مؤجّل حتى الإغلاق" },
-    ur: { panel: "ایڈمن پینل", enc: "انسائیکلوپیڈیا", lazy: "تیز رفتار موڈ فعال", pending: "ہوم پیج اپڈیٹ بند کرنے پر ہوگی" },
-    fa: { panel: "پنل مدیریت", enc: "دایره‌المعارف", lazy: "حالت سریع فعال", pending: "بروزرسانی صفحه اصلی هنگام بستن" },
-    ps: { panel: "د ادارې پینل", enc: "موسوعه", lazy: "چټک حالت فعال", pending: "د اصلي پاڼې تازه کول په تمه" },
-    so: { panel: "Maamulka", enc: "Mawsuucadda", lazy: "Habka Degdegga", pending: "Cusboonaysiinta bogga waa la sugayaa" },
-    tr: { panel: "Yönetim Paneli", enc: "Ansiklopedi", lazy: "Hızlı Mod Aktif", pending: "Ana sayfa kapatınca yenilenecek" },
-    ku: { panel: "Panela Rêveberiyê", enc: "Ansîklopedî", lazy: "Moda Bilez Çalak", pending: "Nûkirina rûpela sereke li bendê ye" }
+    nb: { panel: "Panel", enc: "Leksikon", lazy: "Hurtigmodus aktiv", pending: "Ventende oppdatering på forsiden", dirty: "Ulagrede endringer" },
+    en: { panel: "Admin Panel", enc: "Encyclopedia", lazy: "Lazy Mode Active", pending: "Homepage refresh queued", dirty: "Unsaved edits" },
+    ar: { panel: "لوحة التحكم", enc: "الموسوعة", lazy: "التحميل الكسول مفعّل", pending: "تحديث الواجهة مؤجّل حتى الإغلاق", dirty: "تعديلات غير محفوظة" },
+    ur: { panel: "ایڈمن پینل", enc: "انسائیکلوپیڈیا", lazy: "تیز رفتار موڈ فعال", pending: "ہوم پیج اپڈیٹ بند کرنے پر ہوگی", dirty: "غیر محفوظ تبدیلیاں" },
+    fa: { panel: "پنل مدیریت", enc: "دایره‌المعارف", lazy: "حالت سریع فعال", pending: "بروزرسانی صفحه اصلی هنگام بستن", dirty: "تغییرات ذخیره‌نشده" },
+    ps: { panel: "د ادارې پینل", enc: "موسوعه", lazy: "چټک حالت فعال", pending: "د اصلي پاڼې تازه کول په تمه", dirty: "نا ثبت شوي بدلونونه" },
+    so: { panel: "Maamulka", enc: "Mawsuucadda", lazy: "Habka Degdegga", pending: "Cusboonaysiinta bogga waa la sugayaa", dirty: "Isbeddello aan la kaydin" },
+    tr: { panel: "Yönetim Paneli", enc: "Ansiklopedi", lazy: "Hızlı Mod Aktif", pending: "Ana sayfa kapatınca yenilenecek", dirty: "Kaydedilmemiş değişiklik" },
+    ku: { panel: "Panela Rêveberiyê", enc: "Ansîklopedî", lazy: "Moda Bilez Çalak", pending: "Nûkirina rûpela sereke li bendê ye", dirty: "Guhertinên nehatî tomarkirin" }
   };
 
   function updateAdminPerfChip(langCode) {
@@ -252,6 +424,10 @@
     const perf = window.__NKS_PERF || {};
     const admMs = typeof perf.adminOpenMs === "number" ? `${perf.adminOpenMs} ms` : "—";
     const encMs = typeof perf.encOpenMs === "number" ? `${perf.encOpenMs} ms` : "—";
+    const dirtyNow = (typeof isAdminFormDirty === "function" && isAdminFormDirty()) || _displayPendingChanges > 0;
+    const dirtyHtml = dirtyNow
+      ? `<span class="adm-perf-pill is-dirty">● ${escapeHtml(P.dirty || "Unsaved")}</span>`
+      : "";
     const pendHtml = window.__NKS_PENDING_UI_REFRESH
       ? `<span class="adm-perf-pill is-warn">⏳ ${escapeHtml(P.pending)}</span>`
       : "";
@@ -259,6 +435,7 @@
       <span class="adm-perf-pill">⚡ ${escapeHtml(P.panel)}: <strong dir="ltr">${escapeHtml(admMs)}</strong></span>
       <span class="adm-perf-pill">📚 ${escapeHtml(P.enc)}: <strong dir="ltr">${escapeHtml(encMs)}</strong></span>
       <span class="adm-perf-pill is-ok">🚀 ${escapeHtml(P.lazy)}</span>
+      ${dirtyHtml}
       ${pendHtml}
     `;
   }
@@ -1130,7 +1307,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.11" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.12" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -2078,7 +2255,7 @@
       return `
       <div class="gallery-card" style="${(p.visible === false || isHiddenByNews) ? "opacity:0.58;" : ""}${editingGalleryPhotoId === p.id ? "outline:2px solid var(--gold);" : ""}">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.11"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.12"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption" style="display:flex;flex-direction:column;gap:6px;">
@@ -2113,7 +2290,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fbff;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.11" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.12" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -2130,7 +2307,7 @@
         </div>
 
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#fdfaf3;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.11" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.12" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -2175,7 +2352,7 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" class="btn btn-gold btn-sm" id="adm-gal-cleanup-btn">${escapeHtml(GP.cleanBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm" id="adm-gal-restore-btn" style="display:inline-flex;align-items:center;gap:6px;">
-            <img src="images/icon-gallery.png?v=11.11" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+            <img src="images/icon-gallery.png?v=11.12" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
             <span>${escapeHtml(gL.restoreBtn)}</span>
           </button>
         </div>
@@ -2626,7 +2803,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.11" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.12" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -2777,7 +2954,7 @@
       const reportTitle = memberFilterMode === "under15" ? tMain("under15ReportBtn") : tAdm("membersHead");
       pr.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
-          <img src="images/logo-main.png?v=11.11" style="width:52px;height:52px;object-fit:cover;" />
+          <img src="images/logo-main.png?v=11.12" style="width:52px;height:52px;object-fit:cover;" />
           <div>
             <h2 style="margin:0;font-size:14pt;">Nor Kultursenter Harstad — ${escapeHtml(reportTitle)}</h2>
             <div style="font-size:9pt;">Org.nr. 995 361 485 • ${new Date().toLocaleDateString()} • Total: ${list.length}</div>
@@ -3226,18 +3403,10 @@
     }
 
     box.innerHTML = `
-      <!-- 1. Section Visibility Toggles (Super-Admin "admin" ONLY) -->
-      ${hasPermission("adm-display") ? `<div style="border:1.5px solid #cbd7e6;border-radius:12px;padding:14px;background:#f7fbff;margin-bottom:18px;">
-        <h4 style="margin:0 0 10px;color:var(--andalus-deep);">👁️ ${escapeHtml(L.visHead)}</h4>
-        <div class="form-grid-2" style="gap:8px;margin-bottom:12px;">
-          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.88rem;cursor:pointer;"><input type="checkbox" id="vis-ticker" ${vis.ticker !== false ? "checked" : ""} /><span>${escapeHtml(L.visTicker)}</span></label>
-          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.88rem;cursor:pointer;"><input type="checkbox" id="vis-currency" ${vis.currency !== false ? "checked" : ""} /><span>${escapeHtml(L.visCurrency)}</span></label>
-          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.88rem;cursor:pointer;"><input type="checkbox" id="vis-wisdom" ${vis.wisdom !== false ? "checked" : ""} /><span>${escapeHtml(L.visWisdom)}</span></label>
-          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.88rem;cursor:pointer;"><input type="checkbox" id="vis-icons" ${vis.quickIcons !== false ? "checked" : ""} /><span>${escapeHtml(L.visIcons)}</span></label>
-          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.88rem;cursor:pointer;"><input type="checkbox" id="vis-pillars" ${vis.pillars !== false ? "checked" : ""} /><span>${escapeHtml(L.visPillars)}</span></label>
-          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.88rem;cursor:pointer;"><input type="checkbox" id="vis-news" ${vis.news !== false ? "checked" : ""} /><span>${escapeHtml(L.visNews)}</span></label>
-        </div>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-save-vis">${escapeHtml(L.saveVis)}</button>
+      <!-- 1. Unified Visibility Redirect (eliminates duplicate toggles; single source of truth in adm-display) -->
+      ${hasPermission("adm-display") ? `<div class="adm-vis-redirect-bar">
+        <span>👁️ <strong>${escapeHtml(L.visHead)}</strong></span>
+        <button type="button" class="btn btn-outline btn-sm" id="adm-comm-open-display">${escapeHtml(({nb:"Åpne «Visning & innhold» →",en:"Open «Display & Visibility» →",ar:"فتح تبويب «العرض والظهور» الموحّد ←",ur:"«ڈسپلے اور ظہور» ٹیب کھولیں ←",fa:"گشودن تب «نمایش و محتوا» ←",ps:"د «ښکارېدل او منځپانګه» برخه خلاص کړئ ←",so:"Fur «Muuqashada & Waxa ku qoran» →",tr:"«Görünürlük & Gösterim» Sekmesini Aç →",ku:"Beşa «Xuyabûn û Nîşandan» Veke →"})[lang] || "Open Display Control →")}</button>
       </div>` : ""}
 
       <!-- 2. Community Overview Heading & 3 Editable Cards -->
@@ -3277,21 +3446,9 @@
       <div id="adm-annual-archive-box"></div>
     `;
 
-    const saveVisBtn = document.getElementById("adm-save-vis");
-    if (saveVisBtn) saveVisBtn.addEventListener("click", () => {
-      if (!hasPermission("adm-display")) return;
-      STORE.visibility = mergeVisibility(STORE.visibility, {
-        ticker: document.getElementById("vis-ticker").checked,
-        currency: document.getElementById("vis-currency").checked,
-        wisdom: document.getElementById("vis-wisdom").checked,
-        quickIcons: document.getElementById("vis-icons").checked,
-        pillars: document.getElementById("vis-pillars").checked,
-        news: document.getElementById("vis-news").checked
-      });
-      saveStore();
-      renderAdmDisplay();
-      const st = document.getElementById("adm-comm-status");
-      if (st) { st.style.display = "block"; st.textContent = tAdm("savedOk"); }
+    const openDispBtn = document.getElementById("adm-comm-open-display");
+    if (openDispBtn) openDispBtn.addEventListener("click", () => {
+      jumpToAdminTarget("adm-display", "", false);
     });
 
     document.getElementById("adm-save-comm").addEventListener("click", async () => {
@@ -3619,7 +3776,7 @@
           <button type="button" class="btn btn-gold" id="adm-mq-save-texts">${escapeHtml(M.saveTexts)}</button>
 
           <hr style="margin:18px 0;border:none;border-top:1px dashed #d4be8a;" />
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(M.phHead)} (${phases.length})</h4>
+          <h4 id="adm-sec-mosque-phases" style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(M.phHead)} (${phases.length})</h4>
 
           <div class="form-grid-2">
             <div class="form-group"><label>${escapeHtml(M.phTitle)} (${lang.toUpperCase()})</label><input type="text" id="mqph-title" class="form-control" value="${editPh ? escapeHtml(pickLang(editPh.title, lang)) : ""}" /></div>
@@ -4704,7 +4861,7 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.11" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.12" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
         <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
@@ -4732,7 +4889,7 @@
 
     box.innerHTML = `
       <!-- 1. Donations -->
-      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("donateMgrHead"))}</h4>
+      <h4 id="adm-sec-donations" style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("donateMgrHead"))}</h4>
       <div class="form-grid-2">
         <div class="form-group"><label>${escapeHtml(tAdm("lblVippsNum"))}</label><input type="text" id="set-vipps" class="form-control" value="${escapeHtml(s.vippsNumber || "")}" placeholder="123456" /></div>
         <div class="form-group"><label>${escapeHtml(SL.vippsCode)}</label><input type="text" id="set-vipps-code" class="form-control" value="${escapeHtml(s.vippsCode || "")}" placeholder="https://qr.vipps.no/... / #123456" /></div>
@@ -4747,7 +4904,7 @@
       <hr style="margin:18px 0;border:none;border-top:1px solid var(--border);" />
 
       <!-- 2. Site Constants, News Categories, Tawkit & BankID -->
-      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("constantsHead"))}</h4>
+      <h4 id="adm-sec-constants" style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("constantsHead"))}</h4>
       <div class="filter-pills">${catPills}</div>
       <div style="display:flex;gap:8px;margin-bottom:14px;">
         <input type="text" id="set-new-cat" class="form-control" placeholder="${escapeHtml(tAdm("lblNewCat"))}" />
@@ -4775,7 +4932,7 @@
       <hr style="margin:22px 0;border:none;border-top:1px solid var(--border);" />
 
       <!-- 2B. Donation Campaigns with Progress Bars -->
-      <details ${editC ? "open" : ""} style="border:1.5px solid #e3cf9d;border-radius:12px;padding:12px;margin-bottom:14px;background:#fdfaf3;">
+      <details id="adm-sec-campaigns" ${editC ? "open" : ""} style="border:1.5px solid #e3cf9d;border-radius:12px;padding:12px;margin-bottom:14px;background:#fdfaf3;">
         <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.campHead)} (${campaigns.length})</summary>
         <div style="margin-top:12px;">
           <div class="form-grid-2">
@@ -4799,7 +4956,7 @@
       </details>
 
       <!-- 2C. Zakat & Zakat al-Fitr Calculator Rates -->
-      <details style="border:1.5px solid #cbd7e6;border-radius:12px;padding:12px;margin-bottom:14px;background:#f8fbff;">
+      <details id="adm-sec-zakat" style="border:1.5px solid #cbd7e6;border-radius:12px;padding:12px;margin-bottom:14px;background:#f8fbff;">
         <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.zakatHead)}</summary>
         <div class="form-grid-2" style="margin-top:12px;">
           <div class="form-group"><label>${escapeHtml(CTA.zGold)}</label><input type="number" id="set-zakat-gold" class="form-control" min="1" step="1" value="${Number(s.zakatGoldNok || 950)}" /></div>
@@ -4810,7 +4967,7 @@
       </details>
 
       <!-- 2D. Harstad Halal Directory Manager -->
-      <details ${editH ? "open" : ""} style="border:1.5px solid #a7f3d0;border-radius:12px;padding:12px;margin-bottom:14px;background:#f0fdf4;">
+      <details id="adm-sec-halal" ${editH ? "open" : ""} style="border:1.5px solid #a7f3d0;border-radius:12px;padding:12px;margin-bottom:14px;background:#f0fdf4;">
         <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.halalHead)} (${halalList.length})</summary>
         <div style="margin-top:12px;">
           <div class="form-grid-2">
@@ -4840,7 +4997,7 @@
       </details>
 
       <!-- 2D-2. Harstad Store Deals & Discounts Manager (7-Lang Auto-Translate + Super-Admin Visibility) -->
-      <details ${editD ? "open" : ""} style="border:1.5px solid #f59e0b;border-radius:12px;padding:12px;margin-bottom:14px;background:#fffbeb;">
+      <details id="adm-sec-deals" ${editD ? "open" : ""} style="border:1.5px solid #f59e0b;border-radius:12px;padding:12px;margin-bottom:14px;background:#fffbeb;">
         <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.dlHead)} (${dealsList.length})</summary>
         <div style="margin-top:12px;">
           <div class="form-grid-2">
@@ -4877,7 +5034,7 @@
       </details>
 
       <!-- 2B-2. Recurring Monthly Donations (Faste gaver / Vipps Recurring & AvtaleGiro) -->
-      <details style="border:1.5px solid #c99738;border-radius:12px;padding:12px;margin-bottom:14px;background:#fffdf5;">
+      <details id="adm-sec-recurring" style="border:1.5px solid #c99738;border-radius:12px;padding:12px;margin-bottom:14px;background:#fffdf5;">
         <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(RE.recHead)} (${pledgesList.length})</summary>
         <div style="margin-top:12px;">
           <label style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:0.86rem;margin-bottom:10px;cursor:pointer;">
@@ -4911,7 +5068,7 @@
       </details>
 
       <!-- 2D-3. Islamic Encyclopedia & Qaf AI Manager -->
-      <details ${editEnc ? "open" : ""} style="border:1.5px solid #1d4e89;border-radius:12px;padding:12px;margin-bottom:14px;background:#f5f9ff;">
+      <details id="adm-sec-encyclopedia" ${editEnc ? "open" : ""} style="border:1.5px solid #1d4e89;border-radius:12px;padding:12px;margin-bottom:14px;background:#f5f9ff;">
         <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(RE.encHead)} (${customEncList.length})</summary>
         <div style="margin-top:12px;">
           <div class="form-grid-2">
@@ -4993,7 +5150,7 @@
       </details>
 
       <!-- 2D-4. Department Contact Emails (General, Help, Suggestions + Bilingual Auto-Translation) -->
-      <details style="border:1.5px solid #0284c7;border-radius:12px;padding:12px;margin-bottom:14px;background:#f0f9ff;">
+      <details id="adm-sec-emails" style="border:1.5px solid #0284c7;border-radius:12px;padding:12px;margin-bottom:14px;background:#f0f9ff;">
         <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CML.emHead)}</summary>
         <div style="margin-top:12px;">
           <p class="alert-box alert-info" style="font-size:0.82rem;margin-bottom:10px;">${escapeHtml(CML.emNote)}</p>
@@ -5009,7 +5166,7 @@
       </details>
 
       <!-- 2D-5. Custom Family Leisure Places in Harstad -->
-      <details ${editLs ? "open" : ""} style="border:1.5px solid #10b981;border-radius:12px;padding:12px;margin-bottom:14px;background:#ecfdf5;">
+      <details id="adm-sec-leisure" ${editLs ? "open" : ""} style="border:1.5px solid #10b981;border-radius:12px;padding:12px;margin-bottom:14px;background:#ecfdf5;">
         <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CML.lsHead)} (${customLeisure.length})</summary>
         <div style="margin-top:12px;">
           <div class="form-grid-2">
@@ -5040,7 +5197,7 @@
       </details>
 
       <!-- 2E. Janazah Committee Contacts -->
-      <details style="border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;margin-bottom:16px;background:#f8fafc;">
+      <details id="adm-sec-janazah" style="border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;margin-bottom:16px;background:#f8fafc;">
         <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.janHead)}</summary>
         <div style="margin-top:12px;">
           <div class="form-grid-2">
@@ -5067,7 +5224,7 @@
           ps: { head: "د هارسټاد د تیلو پمپونه او بیې (وړیا Firebase همغږي)", note: "د ډیزل او پټرول 95 بیې دلته یا مستقیم د اصلي پاڼې له کړکۍ تازه کړئ.", st: "پمپ / سټیشن" }
         };
         const FA = FUEL_ADM_I18N[lang] || FUEL_ADM_I18N.nb;
-        return `<details style="border:1.5px solid #c99738;border-radius:12px;padding:12px;margin-bottom:16px;background:#fffdf6;">
+        return `<details id="adm-sec-fuel" style="border:1.5px solid #c99738;border-radius:12px;padding:12px;margin-bottom:16px;background:#fffdf6;">
         <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">⛽ ${escapeHtml(FA.head)} (${(s.fuelStations || []).length})</summary>
         <div style="margin-top:10px;">
           <p class="alert-box alert-info" style="font-size:0.82rem;margin-bottom:10px;">${escapeHtml(FA.note)}</p>
@@ -5118,7 +5275,7 @@
       </details>
 
       <!-- 3. Board of Directors Manager (with Qualifications & Experience Bio) -->
-      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("boardMgrHead"))}</h4>
+      <h4 id="adm-sec-board" style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("boardMgrHead"))}</h4>
       <div class="form-grid-2">
         <div class="form-group"><label>${escapeHtml(ext9("bmTypeLbl", lang))}</label>
           <select id="bm-type" class="form-control">
@@ -5139,7 +5296,7 @@
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.11" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.12" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -6838,8 +6995,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.11" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.11" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.12" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.12" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
@@ -8097,10 +8254,28 @@
   // BIND ALL AUTH & ADMIN EVENTS RELIABLY (Delegated + Direct + Keyboard)
   // =========================================================================
 
+  (function bindUniversalAdminDirtyTracker() {
+    const admModal = document.getElementById("modal-admin-panel");
+    if (!admModal || admModal.dataset.dirtyBound === "1") return;
+    admModal.dataset.dirtyBound = "1";
+    const onFormEdit = (ev) => {
+      const t = ev.target;
+      if (!t || !t.closest || !t.closest(".admin-panel-section")) return;
+      if (t.type === "search" || t.id === "admin-quick-jump-input" || t.classList.contains("adm-search-ignore")) return;
+      if (t.closest("#adm-display")) return; // adm-display tracks its own _displayPendingChanges
+      if (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT") {
+        markAdminDirty();
+      }
+    };
+    admModal.addEventListener("input", onFormEdit);
+    admModal.addEventListener("change", onFormEdit);
+  })();
+
   window.__NKS_ADM_UI = {
     renderAdminPanel,
     renderAdminTab: renderSingleAdminTab,
     updatePerfChip: updateAdminPerfChip,
+    jumpToTarget: jumpToAdminTarget,
     renderAdminWorkspaceChrome,
     captureNewsDraftFromDom,
     hasUnsavedNewsDraft,

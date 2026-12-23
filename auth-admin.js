@@ -2297,7 +2297,25 @@
     } catch {}
   }
 
+  let _admFormDirty = false;
+  function markAdminDirty() {
+    _admFormDirty = true;
+    if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.updatePerfChip === "function") {
+      try { window.__NKS_ADM_UI.updatePerfChip(getLang()); } catch {}
+    }
+  }
+  function clearAdminDirty() {
+    _admFormDirty = false;
+    if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.updatePerfChip === "function") {
+      try { window.__NKS_ADM_UI.updatePerfChip(getLang()); } catch {}
+    }
+  }
+  function isAdminFormDirty() {
+    return _admFormDirty;
+  }
+
   function saveStore(skipCloudPush, patchScope) {
+    _admFormDirty = false;
     try {
       const storeForLocal = (STORE.settings && Array.isArray(STORE.settings.adminUsers) && STORE.settings.adminUsers.some(u => u && u.vaultPw))
         ? {
@@ -2332,6 +2350,9 @@
     const _admIsOpen = Boolean(_admOpenEl && _admOpenEl.classList.contains("open"));
     if (_admIsOpen) {
       window.__NKS_PENDING_UI_REFRESH = true;
+      if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.updatePerfChip === "function") {
+        try { window.__NKS_ADM_UI.updatePerfChip(getLang()); } catch {}
+      }
     } else if (typeof window.NKS_REFRESH_UI === "function") {
       window.__NKS_PENDING_UI_REFRESH = false;
       window.NKS_REFRESH_UI();
@@ -2470,7 +2491,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.11" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.12" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3422,8 +3443,8 @@
       document.head.appendChild(s);
     });
     _adminPanelLoadPromise = Promise.all([
-      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=11.11"),
-      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=11.11")
+      window.__NKS_ADM_UI ? Promise.resolve(true) : loadScript("js/admin-panel.js?v=11.12"),
+      window.__NKS_ADM_CMS ? Promise.resolve(true) : loadScript("js/admin-cms.js?v=11.12")
     ]).then(([okPanel]) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
@@ -3476,6 +3497,21 @@
       };
       if (!confirm(newsGuardMap[l] || newsGuardMap.nb)) return false;
     }
+    if (_admFormDirty) {
+      const formDirtyMap = {
+        nb: "⚠️ Du har ulagrede endringer i et skjema i kontrollpanelet. Vil du lukke uten å lagre?",
+        en: "⚠️ You have unsaved edits in an admin form. Close without saving?",
+        ar: "⚠️ لديك تعديلات غير محفوظة في أحد نماذج لوحة التحكم. هل تريد الإغلاق دون حفظ؟",
+        so: "⚠️ Waxaad leedahay isbeddello aan la kaydin. Ma rabtaa inaad xirto adigoon kaydin?",
+        tr: "⚠️ Yönetim panelinde kaydedilmemiş değişiklikleriniz var. Kaydetmeden kapatmak istiyor musunuz?",
+        ku: "⚠️ Di panela rêveberiyê de guhertinên te yên nehatî tomarkirin hene. Bê tomarkirin bigire?",
+        ur: "⚠️ کنٹرول پینل کے فارم میں آپ کی غیر محفوظ تبدیلیاں موجود ہیں۔ کیا آپ محفوظ کیے بغیر بند کرنا چاہتے ہیں؟",
+        fa: "⚠️ تغییرات ذخیره‌نشده‌ای در فرم‌های پنل مدیریت دارید. آیا بدون ذخیره می‌بندید؟",
+        ps: "⚠️ په اداري پنل کې نا ثبت شوي بدلونونه لرئ. آیا له ثبت پرته یې تړئ؟"
+      };
+      if (!confirm(formDirtyMap[l] || formDirtyMap.nb)) return false;
+      _admFormDirty = false;
+    }
     return true;
   }
 
@@ -3504,7 +3540,7 @@
   }
 
   window.__NKS_ADM_BRIDGE = {
-    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart,
+    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
@@ -3561,8 +3597,31 @@
       }
     });
 
-    // Keyboard shortcut Ctrl + Shift + A
+    // Universal browser beforeunload protection if admin panel is open with unsaved edits
+    window.addEventListener("beforeunload", (e) => {
+      const m = document.getElementById("modal-admin-panel");
+      if (!m || !m.classList.contains("open") || !isLoggedIn()) return;
+      const dirty = _admFormDirty
+        || (hasPermission("adm-display") && hasUnsavedDisplayChanges())
+        || (hasPermission("adm-news") && hasUnsavedNewsDraft());
+      if (dirty) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    // Keyboard shortcut Ctrl + Shift + A (and Ctrl+K inside open admin panel for Quick Jump)
     document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === "k" || e.key === "K")) {
+        const m = document.getElementById("modal-admin-panel");
+        const qj = document.getElementById("admin-quick-jump-input");
+        if (m && m.classList.contains("open") && qj) {
+          e.preventDefault();
+          qj.focus();
+          qj.select();
+          return;
+        }
+      }
       if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
         e.preventDefault();
         handleAdminEntry();
