@@ -1,0 +1,45 @@
+NOR KULTURSENTER HARSTAD — PERMANENT PRINT STABILITY: SANDBOX IFRAME, @page PAGE NUMBERS, css/print.css & DESKTOP PDF (v11.34)
+================================================================================================================================
+Total files in package: 22 (ZERO repeated images; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is new & fixed in v11.34:
+ 1. PINNED FOOTER + NATIVE PAGE NUMBERS ('1 / 2', '2 / 2') ON EVERY A4 PAGE (INCLUDING LAST PAGE):
+    - Upgraded Desktop print to an isolated Print Sandbox <iframe> (zero CSP scripts, zero UI CSS interference) using CSS @page margin boxes:
+      * @top-left/center/right cleared -> suppresses ugly browser automatic date ('12/23/26') & '?_refresh=' URL.
+      * @bottom-left -> Direct link to printed article/card (LTR).
+      * @bottom-center -> Native page counter `counter(page) / counter(pages)` in crisp English numerals ('1 / 2', '2 / 2').
+      * @bottom-right -> Nor Kultursenter Harstad • Strandgata 19, 9405 Harstad.
+    - Automatic feature detection: browsers without @page margin boxes smoothly fall back to dynamic multi-page snapped <tfoot> (pages * 264mm).
+ 2. DEDICATED STANDALONE css/print.css (PERMANENT PRINT ISOLATION):
+    - Extracted all print rules out of css/nks-overrides.css into css/print.css (linked with media='print' in index.html & greetings.html and cached in sw.js) so future screen UI edits can never break printing.
+ 3. OFFICIAL A4 PDF DOWNLOAD BUTTONS ('⬇️ PDF') ON DESKTOP & MOBILE (ALL 9 LANGUAGES):
+    - Added direct '⬇️ PDF' button beside Print in Articles, Mosque Plan, Encyclopedia (+ every card), Janazah, Holidays, and Annual Archive.
+    - Unified PDF footer layout (Direct URL left | '1 / 2' page numbers center | Org Name right) matching Desktop Print 100%.
+ 4. ORPHAN/WIDOW PROTECTION & SMART MULTI-PHOTO HEIGHT BALANCE:
+    - Added orphans: 3; widows: 3; and balanced standalone photo height (86mm) in >=3-photo articles so short trailing lines stay cleanly on Page 1 whenever possible with 0% cropping.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [NEW] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs

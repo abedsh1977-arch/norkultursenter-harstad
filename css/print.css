@@ -1,0 +1,461 @@
+/* ==========================================================================
+   NOR KULTURSENTER HARSTAD — DEDICATED PRINT ARCHITECTURE (v11.34)
+   Isolated from screen UI overrides for permanent print layout stability.
+   - Native @page margin boxes (page numbers "1 / 2" + direct URL + org name)
+   - Zero browser default date/URL chrome
+   - Repeating official header on every page + fallback pinned <tfoot>
+   - Zero-crop proportional full-width photos & multi-image grids
+   - Orphans/widows protection (orphans: 3; widows: 3)
+   ========================================================================== */
+
+html, body {
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #ffffff !important;
+  color: #111111 !important;
+  overflow: visible !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+/* Prevent single/double orphan lines spilling onto a trailing page */
+p, li, div, h1, h2, h3, h4 {
+  orphans: 3;
+  widows: 3;
+}
+h1, h2, h3, h4 {
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+/* Direct page Ctrl+P cleanup when printing main site directly */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 9mm 10mm 15mm 10mm;
+  }
+
+  .gallery-lightbox-backdrop,
+  .nks-toast-container,
+  .modal-backdrop,
+  .occasion-card.is-greeting::after,
+  .occasion-card-actions,
+  .occasion-read-toggle,
+  .occasions-home-filters,
+  #gr-page-filters,
+  .header-actions {
+    display: none !important;
+  }
+
+  body.nks-printing > *:not(#print-root) {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  body.nks-printing #print-root {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+  }
+
+  .btn-gold,
+  .prayer-share-row .btn-monthly-plan,
+  .btn-donate-top,
+  .prayer-next-badge,
+  .knight-badge,
+  .carousel-cat-pill,
+  .deal-week-mini {
+    background: #c99738 !important;
+    color: #0b2239 !important;
+    border-color: #c99738 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  .wisdom-card {
+    border-inline-start-color: #c99738 !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Preserve ALL image colors & transparency inside print containers */
+#print-root img,
+body.nks-print-sandbox img {
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  background: transparent !important;
+  filter: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Multi-Page Repeating Header & Footer Layout (.nks-print-layout) */
+table.nks-print-layout {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #ffffff !important;
+  table-layout: fixed !important;
+}
+/* In modern browsers supporting @page margin boxes, hide HTML tfoot so ZERO duplicate footer appears! */
+html.nks-has-margin-boxes table.nks-print-layout > tfoot {
+  display: none !important;
+}
+/* In fallback browsers without @page margin boxes, keep <tfoot> pinned cleanly to page bottom */
+html.nks-no-margin-boxes table.nks-print-layout {
+  min-height: 265mm;
+}
+table.nks-print-layout > thead {
+  display: table-header-group !important;
+  height: 1px !important;
+}
+table.nks-print-layout > tbody {
+  display: table-row-group !important;
+  height: 100% !important;
+}
+table.nks-print-layout > tfoot {
+  display: table-footer-group !important;
+  height: 1px !important;
+}
+table.nks-print-layout > thead > tr > td,
+table.nks-print-layout > tbody > tr > td,
+table.nks-print-layout > tfoot > tr > td {
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  text-align: start !important;
+  vertical-align: top !important;
+}
+table.nks-print-layout > tfoot > tr > td {
+  vertical-align: bottom !important;
+}
+
+/* Official Repeating Document Header */
+.nks-print-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 5px 0 6px !important;
+  margin: 0 0 9px !important;
+  border-top: 2pt solid #0b2239 !important;
+  border-bottom: 2pt solid #c99738 !important;
+  background: #ffffff !important;
+}
+.nks-print-header-main {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+img.print-brand-logo {
+  width: 44px !important;
+  height: 44px !important;
+  max-width: 44px !important;
+  max-height: 44px !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+}
+.nks-print-head-title {
+  margin: 0 !important;
+  font-size: 12.5pt !important;
+  font-weight: 800 !important;
+  color: #0b2239 !important;
+  line-height: 1.3 !important;
+}
+.nks-print-head-sub {
+  margin: 2px 0 0 !important;
+  font-size: 8pt !important;
+  color: #475569 !important;
+  line-height: 1.35 !important;
+}
+.nks-print-head-meta {
+  font-size: 8.5pt !important;
+  color: #1e293b !important;
+  text-align: end !important;
+  flex-shrink: 0 !important;
+  line-height: 1.4 !important;
+}
+
+/* Fallback HTML Footer (shown ONLY when @page margin boxes are unavailable) */
+.nks-print-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+  padding: 6px 0 0 !important;
+  margin: 10px 0 0 !important;
+  border-top: 1pt solid #c99738 !important;
+  font-size: 7.6pt !important;
+  color: #475569 !important;
+  background: #ffffff !important;
+}
+.nks-print-footer-url {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  color: #0b2239 !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+
+/* Top-Aligned Print Body */
+.nks-print-body {
+  display: block !important;
+  width: 100% !important;
+  padding: 2px 0 4px !important;
+  color: #111111 !important;
+}
+.nks-print-body p {
+  margin: 0 0 7px;
+}
+.doc-a4-item {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.doc-a4-claim {
+  border-inline-start: 2.5pt solid #c99738 !important;
+  padding: 5px 10px !important;
+  background: #ffffff !important;
+}
+
+/* ZERO-CROP PROPORTIONAL PRINT PHOTOS */
+.print-media-wrap,
+.article-inline-img-wrap {
+  position: relative !important;
+  display: block !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  margin: 0 auto 9px !important;
+  padding: 0 !important;
+  border: 0.6pt solid #cbd7e6 !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}
+img.print-content-img,
+.article-inline-img-wrap > img.inline-photo {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+/* Multi-Image Zero-Crop Full-Width Side-by-Side Print Grid */
+.article-img-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: start !important;
+  gap: 7px !important;
+  width: 100% !important;
+  margin: 0 0 10px !important;
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}
+.article-img-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+.article-img-grid .print-media-wrap,
+.article-img-grid .article-inline-img-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  border-radius: 5px !important;
+}
+.article-img-grid img.print-content-img,
+.article-img-grid .article-inline-img-wrap > img.inline-photo {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 82mm !important;
+  object-fit: contain !important;
+}
+img.print-poster-img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 222mm !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+}
+
+/* Small Golden Watermark hugging the actual photo corner in Print (28px single, 22px grid) */
+img.img-watermark {
+  position: absolute !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: 7px !important;
+  inset-inline-end: 7px !important;
+  width: 28px !important;
+  height: 28px !important;
+  max-width: 28px !important;
+  max-height: 28px !important;
+  object-fit: contain !important;
+  opacity: 0.88 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  z-index: 6 !important;
+}
+.article-img-grid img.img-watermark {
+  width: 22px !important;
+  height: 22px !important;
+  max-width: 22px !important;
+  max-height: 22px !important;
+  bottom: 5px !important;
+  inset-inline-end: 5px !important;
+}
+
+/* Ink-Saving Inner Data Tables */
+table:not(.nks-print-layout) {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin: 6px 0 !important;
+}
+table:not(.nks-print-layout) thead {
+  display: table-header-group !important;
+}
+table:not(.nks-print-layout) tr {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+table:not(.nks-print-layout) th,
+table:not(.nks-print-layout) td {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 0.6pt solid #475569 !important;
+  padding: 4px 6px !important;
+  font-size: 8.6pt !important;
+}
+table:not(.nks-print-layout) th {
+  background: #f1f5f9 !important;
+  color: #0b2239 !important;
+  font-weight: 800 !important;
+  border-bottom: 1.5pt solid #0b2239 !important;
+}
+
+/* Dedicated Single-Page A4 Monthly Prayer Timetable (.mp-a4-sheet ONLY) */
+.mp-a4-sheet {
+  width: 100% !important;
+  height: 274mm !important;
+  min-height: 274mm !important;
+  max-height: 277mm !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  padding: 2mm 1.5mm !important;
+  border: 1pt solid #c99738 !important;
+  border-radius: 6px !important;
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+}
+.mp-a4-header {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 6px 10px 8px !important;
+  border-top: 2pt solid #0b2239 !important;
+  border-bottom: 2pt solid #c99738 !important;
+  margin-bottom: 6px !important;
+  background: #ffffff !important;
+}
+.mp-a4-header img {
+  width: 56px !important;
+  height: 56px !important;
+  max-width: 56px !important;
+  max-height: 56px !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+  background: transparent !important;
+}
+.mp-a4-table-wrap {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 0 5px !important;
+  min-height: 0 !important;
+}
+.mp-a4-sheet .print-prayer-table {
+  width: 100% !important;
+  height: 100% !important;
+  table-layout: fixed !important;
+}
+.mp-a4-sheet .print-prayer-table th {
+  padding: 5px 4px !important;
+  font-size: 9.8pt !important;
+  text-align: center !important;
+}
+.mp-a4-sheet .print-prayer-table td {
+  padding: 2.5px 5px !important;
+  font-size: 9.6pt !important;
+  line-height: 1.22 !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+.mp-a4-sheet .print-prayer-table th:nth-child(1),
+.mp-a4-sheet .print-prayer-table td:nth-child(1) {
+  width: 24% !important;
+  text-align: start !important;
+  padding-inline: 7px !important;
+}
+.mp-a4-sheet .print-prayer-table th:nth-child(2),
+.mp-a4-sheet .print-prayer-table td:nth-child(2) {
+  width: 13% !important;
+  white-space: nowrap !important;
+}
+.mp-a4-sheet .print-prayer-table tr.mp-row-fri td,
+.mp-a4-sheet .print-prayer-table tr.mp-row-isl td {
+  font-weight: 800 !important;
+  border-top: 1pt solid #0b2239 !important;
+  border-bottom: 1pt solid #0b2239 !important;
+}
+.mp-hol-tag {
+  font-size: 7.4pt !important;
+  padding: 1px 4px !important;
+  white-space: nowrap !important;
+  background: #ffffff !important;
+  color: #0b2239 !important;
+  border: 0.6pt solid #0b2239 !important;
+}
+.mp-a4-footer {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 6px 10px 4px !important;
+  margin-top: 5px !important;
+  border-top: 1pt solid #c99738 !important;
+  font-size: 8.2pt !important;
+  font-weight: 700 !important;
+  color: #334155 !important;
+}
