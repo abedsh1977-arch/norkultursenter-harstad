@@ -1,0 +1,37 @@
+NOR KULTURSENTER HARSTAD — STAGE 1/4: CRITICAL BUTTON FIXES (WHATSAPP + ADMIN PANEL TOAST) (v11.26)
+====================================================================================================
+Total files in package: 19 (ZERO repeated images; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is fixed in v11.26 (Stage 1 of 4):
+ 1. RESTORED ALL WHATSAPP SHARE BUTTONS (Desktop & Mobile — 10 call paths):
+    - Defined resilient openWhatsAppShare(text) in js/app.js using synchronous <a href='https://wa.me/?text=...'> navigation (works on Desktop Chrome/Edge/Firefox & Mobile Safari/Chrome/PWA without popup-blocker errors) + automatic clipboard fallback & 9-language toast.
+    - Added e.stopPropagation() on delegated WhatsApp share buttons across news, greetings, holidays, deals, and encyclopedia.
+ 2. FIXED ALL 18 BROKEN ADMIN PANEL BUTTONS (ReferenceError: toast is not defined):
+    - Defined safe toast(msg, type, durationMs) wrapper delegating to window.NKS_TOAST in js/admin-panel.js (2 calls: Undo & Conflict Reload) and js/admin-mod-governance.js (16 calls: Weekly Store Manager, JSON Backup/Restore, WebP Optimizer, Publication Archive tests).
+ 3. HARDENED COPY BUTTONS, ARCHIVE SEARCH & ORPHAN CLEANUP:
+    - Added copyTextResilient() with hidden-textarea fallback & 9-language confirmation toast on all [data-copy-val] buttons (Vipps, Bank, Zakat).
+    - Added 180ms Debounce to #archive-search-input.
+    - Removed 2 orphan unused Jumuah ICS DOM references.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
