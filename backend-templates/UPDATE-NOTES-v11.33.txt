@@ -1,0 +1,37 @@
+NOR KULTURSENTER HARSTAD — RESTORED PINNED-BOTTOM <tfoot> FOOTER & ZERO-CROP FULL-WIDTH PRINT PHOTOS (v11.33)
+==============================================================================================================
+Total files in package: 20 (ZERO repeated images; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is fixed in v11.33:
+ 1. RESTORED RELIABLE PINNED-BOTTOM FOOTER ON EVERY A4 PAGE:
+    - Replaced Chrome-unreliable position:fixed print footer with the native <tfoot> (.nks-print-footer) paired with table.nks-print-layout { height: 266mm } + tbody { height: 100% }.
+    - On 1-page cards (Encyclopedia, Occasions), the footer is pushed cleanly to the bottom of the A4 page; on multi-page articles/bylaws, the footer automatically repeats at the bottom of EVERY page.
+ 2. ZERO-CROP FULL-WIDTH PHOTOS (0% CROPPING ON SCREEN, DESKTOP PRINT & MOBILE A4 PDF):
+    - Removed the v11.32 fixed-height object-fit:cover rule (76mm / 70mm) that chopped off roofs and bases of landscape/4:3 photos.
+    - Single print photos now compute their exact uncropped physical width (up to 188mm) inside waitForPrintRootImages() using naturalWidth/naturalHeight, keeping 100% of every photo intact with the border and 28px golden watermark hugging the exact photo edges.
+    - When an article has a cover photo followed directly by inline photo(s) (e.g. Strandgata 19), printArticleById() automatically pairs them side-by-side in a unified full-width zero-crop 2-column or 3-column row so all photos + text fit harmoniously on Page 1 with 0% cropping.
+    - Mobile A4 PDF engine (exportPrintRootAsA4Pdf) switched to drawUncroppedPhotoBox() (0% cropping) with tight borders and golden watermark.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

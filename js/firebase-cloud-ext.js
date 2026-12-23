@@ -273,7 +273,7 @@
     window.NKS_FIREBASE.clearPubAuditCloud = clearPubAuditCloud;
     window.NKS_FIREBASE.deletePubAuditByIdsCloud = deletePubAuditByIdsCloud;
     window.NKS_FIREBASE.isFirebaseSignedIn = isFirebaseUserSignedIn;
-    window.NKS_FIREBASE.cloudExtVersion = "11.32";
+    window.NKS_FIREBASE.cloudExtVersion = "11.33";
   }
 
   attachExtensions();

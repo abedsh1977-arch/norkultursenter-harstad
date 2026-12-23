@@ -6817,36 +6817,38 @@ summary:focus-visible,
 
 
 /* ==========================================================================
-   NKS v11.32 — UNIFIED FULL-WIDTH EDITORIAL IMAGES, ALWAYS-VISIBLE SMALL
-   GOLDEN WATERMARK & PINNED-BOTTOM REPEATING FOOTER @media print
+   NKS v11.33 — ZERO-CROP FULL-WIDTH EDITORIAL IMAGES, ALWAYS-VISIBLE SMALL
+   GOLDEN WATERMARK & RELIABLE PINNED-BOTTOM <tfoot> @media print
    ========================================================================== */
 #print-root {
   display: none;
 }
 
-/* 1. Unified Full-Width Article Photos & Multi-Image Editorial Grids on Screen */
+/* 1. Zero-Crop Full-Width Article Photos & Multi-Image Grids on Screen */
 .article-inline-img-wrap {
   position: relative !important;
-  width: 100% !important;
-  aspect-ratio: 16 / 10;
+  width: fit-content !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
   overflow: hidden;
   border-radius: 12px;
   border: 1px solid var(--border, #dce4ee);
-  background: #0b2239;
-  margin: 12px 0;
+  background: #f8fafc;
+  margin: 12px auto;
 }
 .article-inline-img-wrap > img.inline-photo {
-  width: 100% !important;
-  height: 100% !important;
+  width: auto !important;
   max-width: 100% !important;
-  max-height: none !important;
-  object-fit: cover !important;
-  object-position: center 40% !important;
+  height: auto !important;
+  max-height: 76vh !important;
+  object-fit: contain !important;
   display: block !important;
 }
 .article-img-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 10px;
   width: 100%;
   margin: 12px 0;
@@ -6856,8 +6858,15 @@ summary:focus-visible,
 }
 .article-img-grid .article-inline-img-wrap {
   margin: 0 !important;
-  aspect-ratio: 4 / 3 !important;
+  width: 100% !important;
+  height: auto !important;
   border-radius: 10px;
+}
+.article-img-grid .article-inline-img-wrap > img.inline-photo {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 55vh !important;
+  object-fit: contain !important;
 }
 @media (max-width: 560px) {
   .article-img-grid.cols-3 {
@@ -6952,7 +6961,7 @@ summary:focus-visible,
   color: #6b4708;
 }
 
-/* 3. SINGLE AUTHORITATIVE @media print BLOCK (Pinned Bottom Footer + Unified Full-Width Photos + Repeating Header) */
+/* 3. SINGLE AUTHORITATIVE @media print BLOCK (Zero-Crop Full-Width Photos + Pinned <tfoot> Footer on EVERY Page) */
 @media print {
   @page {
     size: A4 portrait;
@@ -7026,9 +7035,10 @@ summary:focus-visible,
     opacity: 1 !important;
   }
 
-  /* Multi-Page Repeating Header Table Layout */
+  /* Multi-Page Repeating Header & Pinned-Bottom Footer Table Layout */
   table.nks-print-layout {
     width: 100% !important;
+    height: 266mm !important;
     border-collapse: collapse !important;
     border: none !important;
     margin: 0 !important;
@@ -7038,12 +7048,15 @@ summary:focus-visible,
   }
   table.nks-print-layout > thead {
     display: table-header-group !important;
+    height: 1px !important;
   }
   table.nks-print-layout > tbody {
     display: table-row-group !important;
+    height: 100% !important;
   }
   table.nks-print-layout > tfoot {
     display: table-footer-group !important;
+    height: 1px !important;
   }
   table.nks-print-layout > thead > tr > td,
   table.nks-print-layout > tbody > tr > td,
@@ -7054,6 +7067,9 @@ summary:focus-visible,
     background: transparent !important;
     text-align: start !important;
     vertical-align: top !important;
+  }
+  table.nks-print-layout > tfoot > tr > td {
+    vertical-align: bottom !important;
   }
 
   /* Official Repeating Document Header */
@@ -7107,30 +7123,19 @@ summary:focus-visible,
     line-height: 1.4 !important;
   }
 
-  /* Reserved spacer in tfoot + Pinned Footer strictly at the physical BOTTOM of EVERY A4 page! */
-  #print-root .nks-print-footer-spacer {
-    height: 13mm !important;
-    width: 100% !important;
-    display: block !important;
-  }
-  #print-root .nks-print-footer-fixed {
-    position: fixed !important;
-    bottom: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
+  /* Reliable Repeating Footer Pinned at Bottom of EVERY A4 Page */
+  #print-root .nks-print-footer {
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
     gap: 8px !important;
     flex-wrap: nowrap !important;
-    padding: 5px 0 1px !important;
-    margin: 0 !important;
-    background: #ffffff !important;
+    padding: 6px 0 0 !important;
+    margin: 10px 0 0 !important;
     border-top: 1pt solid #c99738 !important;
     font-size: 7.6pt !important;
     color: #475569 !important;
-    z-index: 99 !important;
+    background: #ffffff !important;
   }
   #print-root .nks-print-footer-url {
     direction: ltr !important;
@@ -7157,66 +7162,59 @@ summary:focus-visible,
     background: #ffffff !important;
   }
 
-  /* UNIFIED FULL-WIDTH EDITORIAL PHOTOS IN PRINT (Zero side gaps, compact height so images stay on Page 1!) */
+  /* ZERO-CROP PROPORTIONAL PRINT PHOTOS (Exact natural aspect ratio, auto-sized to fit page width!) */
   #print-root .print-media-wrap,
   #print-root .article-inline-img-wrap {
     position: relative !important;
     display: block !important;
-    width: 100% !important;
-    height: 76mm !important;
-    margin: 0 0 9px !important;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: auto !important;
+    margin: 0 auto 10px !important;
     padding: 0 !important;
     border: 0.6pt solid #cbd7e6 !important;
     border-radius: 6px !important;
     overflow: hidden !important;
-    background: #f8fafc !important;
+    background: #ffffff !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
-  }
-  #print-root .article-inline-img-wrap {
-    height: 70mm !important;
   }
   #print-root img.print-content-img,
   #print-root .article-inline-img-wrap > img.inline-photo {
     display: block !important;
     width: 100% !important;
-    height: 100% !important;
     max-width: 100% !important;
+    height: auto !important;
     max-height: none !important;
-    object-fit: cover !important;
-    object-position: center 40% !important;
+    object-fit: contain !important;
     margin: 0 !important;
     background: transparent !important;
   }
 
-  /* Multi-Image Unified Full-Width Print Grid (2-col / 3-col side by side — stays compact with article text!) */
+  /* Multi-Image Zero-Crop Full-Width Side-by-Side Print Grid (Cover + Inline / Multiple Inline) */
   #print-root .article-img-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 6px !important;
+    align-items: start !important;
+    gap: 7px !important;
     width: 100% !important;
-    margin: 8px 0 10px !important;
+    margin: 0 0 11px !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
   #print-root .article-img-grid.cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }
+  #print-root .article-img-grid .print-media-wrap,
   #print-root .article-img-grid .article-inline-img-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
     margin: 0 !important;
-    height: 54mm !important;
     border-radius: 5px !important;
   }
-  #print-root .article-img-grid.cols-3 .article-inline-img-wrap {
-    height: 44mm !important;
-  }
-
-  /* Blueprints & Wudu/Prayer Posters keep `contain` so zero architectural/guide details are cropped */
-  #print-root .print-media-wrap.is-blueprint-wrap {
-    height: auto !important;
-    background: #ffffff !important;
-  }
-  #print-root .print-media-wrap.is-blueprint-wrap > img.print-content-img {
+  #print-root .article-img-grid img.print-content-img,
+  #print-root .article-img-grid .article-inline-img-wrap > img.inline-photo {
     width: 100% !important;
     height: auto !important;
     max-height: 92mm !important;
@@ -7233,7 +7231,7 @@ summary:focus-visible,
     background: transparent !important;
   }
 
-  /* Small Golden Watermark anchored directly on the image corner in Print (28px single, 22px in grid) */
+  /* Small Golden Watermark hugging the actual photo corner in Print (28px single, 22px grid) */
   #print-root img.img-watermark {
     position: absolute !important;
     top: auto !important;
