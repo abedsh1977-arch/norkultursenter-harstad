@@ -1,0 +1,38 @@
+NOR KULTURSENTER HARSTAD — PINNED BOTTOM A4 FOOTER, UNIFIED FULL-WIDTH PHOTO GRIDS & HERO WATERMARK FIX (v11.32)
+====================================================================================================================
+Total files in package: 20 (ZERO repeated images; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is fixed & enhanced in v11.32:
+ 1. PINNED FOOTER AT THE EXACT PHYSICAL BOTTOM OF EVERY A4 PAGE (Encyclopedia, News, Occasions, Bylaws, etc.):
+    - Upgraded buildPrintLayoutHtml() and greetings-page.js to use a position:fixed bottom footer (.nks-print-footer-fixed) paired with a 13mm reserved tfoot spacer (.nks-print-footer-spacer) so the footer stays strictly pinned at the bottom of Page 1, 2, 3... rather than floating mid-page under short text, with zero content overlap.
+ 2. UNIFIED FULL-WIDTH EDITORIAL PHOTOS & AUTOMATIC MULTI-IMAGE GRIDS (Screen, Print & Mobile PDF):
+    - Cover & standalone inline images now fill 100% of page width uniformly with balanced editorial proportions (aspect-ratio: 16/10 on screen; compact 76mm/70mm height in A4 print with object-fit: cover at center 40%) — eliminating ugly empty white side margins on portrait photos and keeping photos cleanly on Page 1 alongside the article text.
+    - Multiple consecutive/extra article photos automatically group into a unified full-width 2-column or 3-column grid (.article-img-grid cols-2 / cols-3) across screen, desktop print, and mobile A4 PDF.
+    - Architectural Mosque blueprints (.is-blueprint-wrap) and Wudu/Prayer posters remain object-fit: contain so zero details are ever cropped.
+ 3. RESTORED ALWAYS-VISIBLE SMALL GOLDEN WATERMARK (.img-watermark):
+    - Removed legacy conflicting right:auto rule and pinned Hero Carousel watermark to top-end corner (z-index: 6) so the bottom carousel overlay never hides it.
+    - Because photos now fill 100% of their frame width cleanly, the small golden shield (28px single / 22px grid in print; 30-38px on screen) sits directly on the photo corner rather than floating in empty white space.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
