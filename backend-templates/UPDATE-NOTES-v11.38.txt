@@ -1,0 +1,34 @@
+NOR KULTURSENTER HARSTAD — STAGE 2: DOUBLED PERSUASIVE 'DIALOGUE WITH AN ATHEIST' PATH (14/14 x 9 LANGS) (v11.38)
+======================================================================================================================
+Total files in package: 20 (ZERO repeated images; preserves js/firebase-sync.js!)
+
+IMPORTANT UPLOAD REMINDER (Windows):
+ - Right-click this ZIP -> 'Extract All...' (فك الضغط الكامل) first, then drag folders from the extracted folder to GitHub!
+
+What is new in v11.38 (Stage 2):
+ 1. DOUBLED, DEEPLY PERSUASIVE REWRITE OF ALL 14 'DIALOGUE WITH AN ATHEIST' CARDS (mm_01 .. mm_14) IN js/encyclopedia-dialogue.js:
+    - Doubled card depth (~2,500–3,700 chars in Arabic, ~1,500–2,965 chars in Norwegian & English, full parity across all 9 languages: nb, en, ar, so, tr, ku, ur, fa, ps).
+    - Faithful to the authentic narrative dialogue voice, concrete analogies, and multi-axis arguments of Dr. Mustafa Mahmoud (حوار مع صديقي الملحد), Prof. Jaafar Sheikh Idris, Dr. Iyad Qunaibi, Dr. Sami Ameri, and Dr. Zakir Naik (domino/locomotive infinite regress, teacher's sealed grade envelope vs compulsion, artist's dark/light canvas, piano & pianist for soul/consciousness, cinematic angles for Quranic story repetition, compass/flag for Kaaba, Ahl al-Fatrah & Al-Ghazali's ruling, etc.).
+    - Embedded verbatim Qur'anic verses (highlighted automatically in Amiri font via formatEncEssayHtml) and authentic Prophetic Hadiths directly inside the persuasive flow of every card.
+    - Zero homepage load impact (js/encyclopedia-dialogue.js stays lazy-loaded on demand).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/encyclopedia-dialogue.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
