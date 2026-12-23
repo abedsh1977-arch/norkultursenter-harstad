@@ -6243,3 +6243,76 @@ html[dir="rtl"] button#btn-open-monthly-plan {
   flex-wrap: wrap;
   gap: 10px;
 }
+
+
+/* --- nks-v11.14-settings-subnav-mosque-hub-and-backup-center --- */
+.adm-set-nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 11px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: rgba(248, 251, 255, 0.96);
+  border: 1.5px solid #cbd7e6;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(11, 34, 57, 0.06);
+}
+.adm-set-nav-pills,
+.adm-set-nav-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.adm-mq-hub-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f0f6fc 0%, #fffdf5 100%);
+  border: 1.5px solid #c99738;
+}
+.adm-mq-hub-title {
+  font-size: 0.86rem;
+  color: #0b2239;
+  margin-inline-end: 4px;
+}
+.adm-iq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.adm-backup-card {
+  margin-top: 20px;
+  padding: 14px 15px;
+  border-radius: 13px;
+  border: 1.5px solid #c99738;
+  background: linear-gradient(135deg, #fffdf6 0%, #f8fbff 100%);
+}
+.adm-backup-validator-box {
+  margin-top: 8px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1.5px solid #86efac;
+  font-size: 0.84rem;
+  color: #0b2239;
+}
+.adm-backup-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 6px 10px;
+  margin-top: 8px;
+  font-size: 0.81rem;
+  color: #334155;
+}
