@@ -1,0 +1,41 @@
+NOR KULTURSENTER HARSTAD — 100% FULL-SITE IMAGE & TEXT ADMIN EDITABILITY (v11.64)
+===================================================================================
+Total files: 25 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new in v11.64 (Closing ALL Remaining Non-Editable Images & Texts):
+ 1. CUSTOM CENTER BRAND LOGO (js/app.js + js/admin-cms.js — ALL 9 LANGS):
+    - Upload a custom brand logo (cms.brandLogo) from Admin Panel -> CMS -> '⚖️ Logo, Privacy, Services & Bylaws'; automatically updates Header, Footer, About, Print headers & A4 Booklet covers with instant Reset-to-Default.
+ 2. CUSTOM IMAGES FOR ALL 14 WEEKLY DEAL STORES & ALL INTERACTIVE GUIDES (js/admin-cms.js + js/interactive-guides.js):
+    - Deals CMS tab: Upload/clear custom banner or logo image for every built-in & custom weekly store.
+    - Interactive Guides CMS tab: Upload/reset custom images for Discover Islam Hero, Certificate, Wudu/Prayer Posters, AND every individual Wudu (10) & Prayer (12) step.
+ 3. FULL 9-LANGUAGE TEXT EDITING FOR ALL REMAINING PAGES & SERVICES (js/admin-cms.js + js/app.js + js/mod-contact-janazah.js + js/mod-zakat.js + js/mod-membership-donate.js):
+    - GDPR Privacy Policy (cms.privacyHtml): Full text/safe-HTML editor with 9-lang auto-translation & Reset.
+    - Janazah & Burial Guide: Editable Ayah, section headings, AND every procedural step (title & description) with 9-lang auto-translation & Reset.
+    - Zakat Calculator, Recurring Donate, Contact Page & Membership Portal guidance texts: Full 9-lang CMS overrides + Reset.
+    - Official Bylaws (9 Chapters / 58 Clauses): Protected strictly for Super-Admin (isSuperAdmin()) with chapter selector, title/clause editor, 9-lang auto-translation & Reset.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-contact-janazah.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-zakat.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

@@ -5,18 +5,7 @@
 (function () {
   const B = window.__NKS_APP_BRIDGE;
   if (!B) return;
-  const { S, U, closeModal, openModal, formatNokNum } = B;
-
-  let zakatNisabBasis = "gold"; // gold (85g) | silver (595g)
-  let zakatFitrPeople = 4;
-
-  function renderZakatModal() {
-    const body = document.getElementById("zakat-modal-body");
-    if (!body) return;
-    const s = S.get().settings || {};
-    const goldPerG = Number(s.zakatGoldNok) || 950;
-    const silverPerG = Number(s.zakatSilverNok) || 12;
-    const fitrPerPerson = Number(s.zakatFitrNok) || 120;
+  const { S, U, closeModal, openModal, formatNokNum, mergeUiWithCms } = B;
 
     const ZK_I18N = {
       nb: {
@@ -146,7 +135,20 @@
         noteFx: "Têbînî: Hûn dikarin nirxa gramê an fitrê bi destî biguherînin."
       }
     };
-    const z = ZK_I18N[B.getLang()] || ZK_I18N.nb;
+
+  let zakatNisabBasis = "gold"; // gold (85g) | silver (595g)
+  let zakatFitrPeople = 4;
+
+  function renderZakatModal() {
+    const body = document.getElementById("zakat-modal-body");
+    if (!body) return;
+    const s = S.get().settings || {};
+    const goldPerG = Number(s.zakatGoldNok) || 950;
+    const silverPerG = Number(s.zakatSilverNok) || 12;
+    const fitrPerPerson = Number(s.zakatFitrNok) || 120;
+
+
+    const z = typeof mergeUiWithCms === "function" ? mergeUiWithCms("zakatPage", ZK_I18N[B.getLang()] || ZK_I18N.nb, B.getLang()) : (ZK_I18N[B.getLang()] || ZK_I18N.nb);
 
     const tabsHtml = `
       <div class="admin-tabs">
@@ -316,6 +318,7 @@
 
 
   window.__NKS_MOD_ZAKAT = {
-    render: renderZakatModal
+    render: renderZakatModal,
+    getDefaults: (l) => ZK_I18N[l] || ZK_I18N.nb
   };
 })();

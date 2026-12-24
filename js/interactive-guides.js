@@ -9,7 +9,7 @@
    language or automatic CC subtitles, strictly CSP-safe (zero inline handlers).
    ========================================================================== */
 (function () {
-  const VERSION_TAG = "?v=11.63";
+  const VERSION_TAG = "?v=11.64";
   const IG_BOOKLET_LBL_9 = {
     nb: "📖 A4-hefte",
     en: "📖 A4 Booklet",
@@ -40,7 +40,16 @@
     return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   }
 
-  function pickLangMap(v, lang) {
+  function resolveGuideAssetSrc(rawPath, fallbackPath) {
+    const clean = (window.NKS_UTILS && typeof window.NKS_UTILS.safeMediaUrl === "function")
+      ? window.NKS_UTILS.safeMediaUrl(rawPath, fallbackPath || "")
+      : String(rawPath || fallbackPath || "");
+    if (!clean) return "";
+    if (/^(?:https?:|data:|blob:)/i.test(clean) || clean.includes("?")) return clean;
+    return clean + VERSION_TAG;
+  }
+
+    function pickLangMap(v, lang) {
     if (v == null) return "";
     if (typeof v === "string") return v;
     if (typeof v === "object") {
@@ -80,6 +89,7 @@
       if (!ov || typeof ov !== "object") return st;
       return {
         ...st,
+        img: (ov.img && String(ov.img).trim()) ? String(ov.img).trim() : st.img,
         title: ov.title ? { ...(st.title || {}), ...ov.title } : st.title,
         desc: ov.desc ? { ...(st.desc || {}), ...ov.desc } : st.desc,
         meaning: ov.meaning ? { ...(st.meaning || {}), ...ov.meaning } : st.meaning,
@@ -481,7 +491,7 @@
         ${renderTopNavHtml("islam", lang, ui, vis)}
         <div class="ig-hero-card">
           <div class="ig-hero-img-wrap">
-            <img src="images/guides/islam-welcome.webp${VERSION_TAG}" alt="${esc(ui.islamHeroTitle)}" loading="lazy" width="960" height="540" />
+            <img src="${esc(resolveGuideAssetSrc((getGuidesCmsOverrides().images || {}).islamWelcome, "images/guides/islam-welcome.webp"))}" alt="${esc(ui.islamHeroTitle)}" loading="lazy" width="960" height="540" />
           </div>
           <div class="ig-hero-copy">
             <h3 class="ig-card-title-row">${ico3d("faith")} <span>${esc(ui.islamHeroTitle)}</span></h3>
@@ -513,7 +523,7 @@
 
         <div class="ig-section-card ig-cert-card">
           <div class="ig-cert-flex">
-            <img src="images/guides/islam-quran.webp${VERSION_TAG}" alt="" class="ig-cert-thumb" loading="lazy" width="320" height="180" />
+            <img src="${esc(resolveGuideAssetSrc((getGuidesCmsOverrides().images || {}).islamQuran, "images/guides/islam-quran.webp"))}" alt="" class="ig-cert-thumb" loading="lazy" width="320" height="180" />
             <div style="flex:1 1 240px;">
               <h4>${esc(ui.certTitle)}</h4>
               <p>${esc(ui.certBody)}</p>
@@ -542,7 +552,9 @@
     const st = steps[idx];
     const pct = Math.round(((idx + 1) / steps.length) * 100);
     const posterOpen = isWudu ? state.showWuduPoster : state.showPrayerPoster;
-    const posterPath = `images/guides/posters/${isWudu ? "wudu" : "prayer"}-poster-${lang}.webp${VERSION_TAG}`;
+    const _ovImgs = (getGuidesCmsOverrides().images) || {};
+    const _ovPoster = isWudu ? _ovImgs.wuduPoster : _ovImgs.prayerPoster;
+    const posterPath = _ovPoster ? resolveGuideAssetSrc(_ovPoster, "") : `images/guides/posters/${isWudu ? "wudu" : "prayer"}-poster-${lang}.webp${VERSION_TAG}`;
     const stepOfTxt = (ui.stepOf || "Step {n}/{t}").replace("{n}", String(idx + 1)).replace("{t}", String(steps.length));
 
     let prayerBarHtml = "";
@@ -617,7 +629,7 @@
 
           <div class="ig-step-main">
             <div class="ig-step-photo">
-              <img src="${st.img}${VERSION_TAG}" alt="${esc(st.title[lang] || st.title.nb)}" width="960" height="540" loading="lazy" decoding="async" />
+              <img src="${esc(resolveGuideAssetSrc(st.img, ""))}" alt="${esc(st.title[lang] || st.title.nb)}" width="960" height="540" loading="lazy" decoding="async" />
             </div>
             <div class="ig-step-content">
               <h3>${st.num}. ${esc(st.title[lang] || st.title.nb)}</h3>
@@ -656,7 +668,7 @@
         <div class="ig-hub-grid">
           ${showIslam ? `
             <button type="button" class="ig-hub-card" data-ig-open="islam">
-              <img src="images/guides/islam-welcome.webp${VERSION_TAG}" alt="" loading="lazy" width="320" height="180" />
+              <img src="${esc(resolveGuideAssetSrc((getGuidesCmsOverrides().images || {}).islamWelcome, "images/guides/islam-welcome.webp"))}" alt="" loading="lazy" width="320" height="180" />
               <div class="ig-hub-card-body">
                 <strong class="ig-card-title-row">${ico3d("faith")} <span>${esc(ui.cardIslamTitle)}</span></strong>
                 <span>${esc(ui.cardIslamSub)}</span>
@@ -773,7 +785,7 @@
         tocItems = list.map(st => pickLangMap(st.title, lang));
         bodyHtml = list.map((st, idx) => `
           <div class="ig-booklet-step">
-            <img src="${esc(st.img)}${VERSION_TAG}" alt="${esc(pickLangMap(st.title, lang))}" loading="eager" decoding="sync" />
+            <img src="${esc(resolveGuideAssetSrc(st.img, ""))}" alt="${esc(pickLangMap(st.title, lang))}" loading="eager" decoding="sync" />
             <div>
               <h3 style="margin:0 0 4px;font-size:11pt;color:#0b2239;">${idx + 1}. ${esc(pickLangMap(st.title, lang))}</h3>
               <p style="margin:0 0 5px;font-size:9.2pt;line-height:1.6;">${esc(pickLangMap(st.desc, lang))}</p>

@@ -7,106 +7,8 @@
   if (!B) return;
   const {
     S, U, getTodayHarstadISO, maskFnrDisplay,
-    formatNokNum, safeHref, safeMediaUrl, mdState: ms
+    formatNokNum, safeHref, safeMediaUrl, mergeUiWithCms, mdState: ms
   } = B;
-
-  function renderMembershipModal() {
-    const body = document.getElementById("membership-modal-body");
-    if (!body) return;
-    const s = S.get().settings || {};
-
-    // STEP 1: MUST SIGN IN WITH BANKID FIRST
-    if (!ms.bankIdSession) {
-      body.innerHTML = `
-        <div class="bankid-gate">
-          <div class="bankid-badge">🔐 BankID Norge (OIDC)</div>
-          <h4 style="margin:6px 0 8px;color:var(--andalus-deep);">${U.escapeHtml(U.tMain("bankIdStepTitle"))}</h4>
-          <p style="max-width:600px;margin:0 auto 16px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("bankIdStepDesc"))}</p>
-
-          ${s.bankIdLiveMode === "live" && s.bankIdIssuerUrl && s.bankIdClientId ? `
-            <div style="max-width:460px;margin:0 auto 14px;">
-              <button type="button" id="btn-bankid-oidc-redirect" class="btn btn-primary" style="width:100%;padding:12px 16px;font-size:1rem;">
-                🔐 ${U.escapeHtml(U.tMain("btnBankIdLogin"))} (Live OIDC)
-              </button>
-            </div>
-          ` : `
-            <form id="bankid-login-form" style="max-width:460px;margin:0 auto;text-align:start;">
-              <div class="form-group">
-                <label for="bid-fnr">${U.escapeHtml(U.tMain("bankIdFnrLabel"))}</label>
-                <input type="text" id="bid-fnr" class="form-control" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="DDMMYYXXXXX" required />
-              </div>
-              <div class="form-group">
-                <label for="bid-name">${U.escapeHtml(U.tMain("bankIdNameLabel"))}</label>
-                <input type="text" id="bid-name" class="form-control" required />
-              </div>
-              <div id="bid-err" class="alert-box alert-error" style="display:none;"></div>
-              <button type="submit" class="btn btn-primary" style="width:100%;">🔐 ${U.escapeHtml(U.tMain("btnBankIdLogin"))}</button>
-            </form>
-          `}
-
-          <p style="margin:14px 0 0;font-size:0.77rem;color:var(--ink-muted);">
-            ${U.escapeHtml(U.tMain("bankIdProtocolNote"))}<br/>
-            <code>Issuer: ${U.escapeHtml(s.bankIdIssuerUrl || "https://auth.bankid.no")} | Client: ${U.escapeHtml(s.bankIdClientId || "nks-harstad-oidc")}</code>
-          </p>
-        </div>`;
-
-      const oidcBtn = document.getElementById("btn-bankid-oidc-redirect");
-      if (oidcBtn) {
-        oidcBtn.addEventListener("click", () => {
-          const base = (s.bankIdIssuerUrl || "").replace(/\/+$/, "");
-          const authEndpoint = base.includes("/authorize") ? base : `${base}/authorize`;
-          const redirectUri = s.bankIdRedirectUri || (window.location.origin + window.location.pathname);
-          const state = "nks_" + Math.random().toString(36).slice(2);
-          sessionStorage.setItem("nks_bankid_state", state);
-          const params = new URLSearchParams({
-            client_id: s.bankIdClientId,
-            response_type: "code",
-            scope: "openid profile nnin",
-            redirect_uri: redirectUri,
-            state,
-            acr_values: "urn:bankid:bis"
-          });
-          window.location.href = `${authEndpoint}?${params.toString()}`;
-        });
-        return;
-      }
-
-      const bidForm = document.getElementById("bankid-login-form");
-      if (bidForm) bidForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const fnr = document.getElementById("bid-fnr").value.replace(/\D/g, "");
-        const fullName = document.getElementById("bid-name").value.trim();
-        const parsed = U.parseNorwegianFnr(fnr);
-        const err = document.getElementById("bid-err");
-        if (!parsed.valid) {
-          err.style.display = "block";
-          err.textContent = U.tMain("errFnrInvalid");
-          return;
-        }
-        const parts = fullName.split(/\s+/);
-        ms.bankIdSession = {
-          fnr: parsed.clean,
-          firstName: parts[0] || fullName,
-          lastName: parts.slice(1).join(" ") || "",
-          ageNow: parsed.ageNow
-        };
-        ms.familyChildrenDraft = [];
-        renderMembershipModal();
-      });
-      return;
-    }
-
-    // STEP 2: BANKID VERIFIED -> SHOW REGISTRATION OR WITHDRAWAL FORMS
-    const childrenHtml = ms.familyChildrenDraft.map((ch, idx) => `
-      <div style="border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;background:#f8fbff;">
-        <div class="form-grid-2">
-          <div class="form-group" style="margin:0;"><label>${U.escapeHtml(U.tMain("lblFirstName"))}</label><input type="text" class="form-control ch-fn" data-idx="${idx}" value="${U.escapeHtml(ch.firstName)}" required /></div>
-          <div class="form-group" style="margin:0;"><label>${U.escapeHtml(U.tMain("lblFnr"))}</label><input type="text" class="form-control ch-fnr" data-idx="${idx}" maxlength="11" value="${U.escapeHtml(ch.fnr)}" placeholder="DDMMYYXXXXX" required /></div>
-        </div>
-        <div class="ch-age-msg" data-idx="${idx}" style="font-size:0.8rem;margin-top:6px;"></div>
-        <button type="button" class="btn btn-danger btn-sm ch-remove" data-idx="${idx}" style="margin-top:6px;">${U.escapeHtml(U.tMain("btnDelete"))}</button>
-      </div>
-    `).join("");
 
     const MEM_PORTAL_I18N = {
       nb: {
@@ -209,7 +111,107 @@
         wSummary: (d, fnr) => `⚠️ Vekişînê piştrast bike: Nav: ${d.fn} ${d.ln} | Nasname: ${fnr} | Dîrok: ${d.wDate} | Sedem: «${d.reason}».`
       }
     };
-    const MP = MEM_PORTAL_I18N[B.getLang()] || MEM_PORTAL_I18N.nb;
+
+  function renderMembershipModal() {
+    const body = document.getElementById("membership-modal-body");
+    if (!body) return;
+    const s = S.get().settings || {};
+
+    // STEP 1: MUST SIGN IN WITH BANKID FIRST
+    if (!ms.bankIdSession) {
+      body.innerHTML = `
+        <div class="bankid-gate">
+          <div class="bankid-badge">🔐 BankID Norge (OIDC)</div>
+          <h4 style="margin:6px 0 8px;color:var(--andalus-deep);">${U.escapeHtml(U.tMain("bankIdStepTitle"))}</h4>
+          <p style="max-width:600px;margin:0 auto 16px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("bankIdStepDesc"))}</p>
+
+          ${s.bankIdLiveMode === "live" && s.bankIdIssuerUrl && s.bankIdClientId ? `
+            <div style="max-width:460px;margin:0 auto 14px;">
+              <button type="button" id="btn-bankid-oidc-redirect" class="btn btn-primary" style="width:100%;padding:12px 16px;font-size:1rem;">
+                🔐 ${U.escapeHtml(U.tMain("btnBankIdLogin"))} (Live OIDC)
+              </button>
+            </div>
+          ` : `
+            <form id="bankid-login-form" style="max-width:460px;margin:0 auto;text-align:start;">
+              <div class="form-group">
+                <label for="bid-fnr">${U.escapeHtml(U.tMain("bankIdFnrLabel"))}</label>
+                <input type="text" id="bid-fnr" class="form-control" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="DDMMYYXXXXX" required />
+              </div>
+              <div class="form-group">
+                <label for="bid-name">${U.escapeHtml(U.tMain("bankIdNameLabel"))}</label>
+                <input type="text" id="bid-name" class="form-control" required />
+              </div>
+              <div id="bid-err" class="alert-box alert-error" style="display:none;"></div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">🔐 ${U.escapeHtml(U.tMain("btnBankIdLogin"))}</button>
+            </form>
+          `}
+
+          <p style="margin:14px 0 0;font-size:0.77rem;color:var(--ink-muted);">
+            ${U.escapeHtml(U.tMain("bankIdProtocolNote"))}<br/>
+            <code>Issuer: ${U.escapeHtml(s.bankIdIssuerUrl || "https://auth.bankid.no")} | Client: ${U.escapeHtml(s.bankIdClientId || "nks-harstad-oidc")}</code>
+          </p>
+        </div>`;
+
+      const oidcBtn = document.getElementById("btn-bankid-oidc-redirect");
+      if (oidcBtn) {
+        oidcBtn.addEventListener("click", () => {
+          const base = (s.bankIdIssuerUrl || "").replace(/\/+$/, "");
+          const authEndpoint = base.includes("/authorize") ? base : `${base}/authorize`;
+          const redirectUri = s.bankIdRedirectUri || (window.location.origin + window.location.pathname);
+          const state = "nks_" + Math.random().toString(36).slice(2);
+          sessionStorage.setItem("nks_bankid_state", state);
+          const params = new URLSearchParams({
+            client_id: s.bankIdClientId,
+            response_type: "code",
+            scope: "openid profile nnin",
+            redirect_uri: redirectUri,
+            state,
+            acr_values: "urn:bankid:bis"
+          });
+          window.location.href = `${authEndpoint}?${params.toString()}`;
+        });
+        return;
+      }
+
+      const bidForm = document.getElementById("bankid-login-form");
+      if (bidForm) bidForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fnr = document.getElementById("bid-fnr").value.replace(/\D/g, "");
+        const fullName = document.getElementById("bid-name").value.trim();
+        const parsed = U.parseNorwegianFnr(fnr);
+        const err = document.getElementById("bid-err");
+        if (!parsed.valid) {
+          err.style.display = "block";
+          err.textContent = U.tMain("errFnrInvalid");
+          return;
+        }
+        const parts = fullName.split(/\s+/);
+        ms.bankIdSession = {
+          fnr: parsed.clean,
+          firstName: parts[0] || fullName,
+          lastName: parts.slice(1).join(" ") || "",
+          ageNow: parsed.ageNow
+        };
+        ms.familyChildrenDraft = [];
+        renderMembershipModal();
+      });
+      return;
+    }
+
+    // STEP 2: BANKID VERIFIED -> SHOW REGISTRATION OR WITHDRAWAL FORMS
+    const childrenHtml = ms.familyChildrenDraft.map((ch, idx) => `
+      <div style="border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;background:#f8fbff;">
+        <div class="form-grid-2">
+          <div class="form-group" style="margin:0;"><label>${U.escapeHtml(U.tMain("lblFirstName"))}</label><input type="text" class="form-control ch-fn" data-idx="${idx}" value="${U.escapeHtml(ch.firstName)}" required /></div>
+          <div class="form-group" style="margin:0;"><label>${U.escapeHtml(U.tMain("lblFnr"))}</label><input type="text" class="form-control ch-fnr" data-idx="${idx}" maxlength="11" value="${U.escapeHtml(ch.fnr)}" placeholder="DDMMYYXXXXX" required /></div>
+        </div>
+        <div class="ch-age-msg" data-idx="${idx}" style="font-size:0.8rem;margin-top:6px;"></div>
+        <button type="button" class="btn btn-danger btn-sm ch-remove" data-idx="${idx}" style="margin-top:6px;">${U.escapeHtml(U.tMain("btnDelete"))}</button>
+      </div>
+    `).join("");
+
+
+    const MP = typeof mergeUiWithCms === "function" ? mergeUiWithCms("membershipPortal", MEM_PORTAL_I18N[B.getLang()] || MEM_PORTAL_I18N.nb, B.getLang()) : (MEM_PORTAL_I18N[B.getLang()] || MEM_PORTAL_I18N.nb);
 
     body.innerHTML = `
       <div class="alert-box alert-success" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
@@ -724,7 +726,7 @@
     const showRecurring = visDon.donationRecurring !== false && recCfg.enabled !== false;
     if (!showRecurring && ms.donateActiveTab === "recurring") ms.donateActiveTab = "onetime";
 
-    const rui = RECURRING_UI[B.getLang()] || RECURRING_UI.nb;
+    const rui = typeof mergeUiWithCms === "function" ? mergeUiWithCms("donateRecurring", RECURRING_UI[B.getLang()] || RECURRING_UI.nb, B.getLang()) : (RECURRING_UI[B.getLang()] || RECURRING_UI.nb);
     const vippsCode = (s.vippsCode || "").trim();
     const isVippsUrl = /^(https?:|vipps:)/i.test(vippsCode);
     const VIPPS_EXTRA_I18N = {
@@ -1000,7 +1002,7 @@
       ${topTabsHtml}
       ${zkPrefillHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=11.63" alt="Vipps" width="66" height="66" loading="lazy" decoding="async" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=11.64" alt="Vipps" width="66" height="66" loading="lazy" decoding="async" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -1050,6 +1052,10 @@
 
   window.__NKS_MOD_MEM_DONATE = {
     renderMembership: renderMembershipModal,
-    renderDonate: renderDonateModal
+    renderDonate: renderDonateModal,
+    getDefaults: (l) => ({
+      donateRecurring: RECURRING_UI[l] || RECURRING_UI.nb,
+      membershipPortal: MEM_PORTAL_I18N[l] || MEM_PORTAL_I18N.nb
+    })
   };
 })();

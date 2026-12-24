@@ -7,14 +7,10 @@
   if (!B) return;
   const {
     S, U, COMMUNITY_TOOLS_NAV, buildPrintLayoutHtml,
-    getSiteOriginUrl, getTodayHarstadISO, isRtlLangCode, stripLeadingEmoji
+    getSiteOriginUrl, getTodayHarstadISO, isRtlLangCode, stripLeadingEmoji,
+    mergeUiWithCms, getSiteCms
   } = B;
 
-  function renderJanazahModal() {
-    const body = document.getElementById("janazah-modal-body");
-    if (!body) return;
-
-    const jz = (S.get().settings && S.get().settings.janazah) || {};
     const JZ_I18N = {
       nb: {
         ayah: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ — «Vi tilhører Allah, og til Ham skal vi vende tilbake.»",
@@ -152,233 +148,6 @@
         ]
       }
     };
-
-    const j = JZ_I18N[B.getLang()] || JZ_I18N.nb;
-    const coord = jz.coordinator || "Nor Kultursenter Harstad – Janazah";
-    const phone = jz.phone || "";
-    const email = jz.email || "post@norkultursenter.no";
-    const cemNote = U.pickLang(jz.cemeteryNote, B.getLang());
-
-    const stepsHtml = j.steps.map((st, idx) => `
-      <div class="jz-step">
-        <span class="jz-num">${idx + 1}</span>
-        <div>
-          <h5>${U.escapeHtml(st.t)}</h5>
-          <p>${U.escapeHtml(st.d)}</p>
-        </div>
-      </div>`).join("");
-
-    body.innerHTML = `
-      <p style="text-align:center;font-weight:800;color:var(--andalus-deep);font-size:1rem;margin:0 0 12px;">${U.escapeHtml(j.ayah)}</p>
-      <div class="jz-contact-box">
-        <h4>${U.escapeHtml(j.contactHead)}</h4>
-        <div style="font-size:0.9rem;line-height:1.7;">
-          <div><strong>${U.escapeHtml(coord)}</strong></div>
-          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:4px;">
-            ${phone ? `<span>${U.escapeHtml(j.phoneLbl)} <a href="tel:${U.escapeHtml(phone)}" dir="ltr" style="direction:ltr;unicode-bidi:isolate;">${U.escapeHtml(phone)}</a></span>` : ""}
-            <span>${U.escapeHtml(j.emailLbl)} <a href="mailto:${U.escapeHtml(email)}" dir="ltr">${U.escapeHtml(email)}</a></span>
-          </div>
-        </div>
-      </div>
-
-      ${cemNote ? `
-        <div class="alert-box alert-info" style="font-size:0.86rem;line-height:1.65;">
-          <strong>${U.escapeHtml(j.cemHead)}:</strong> ${U.escapeHtml(cemNote)}
-        </div>` : ""}
-
-      <h4 style="margin:12px 0 10px;color:var(--andalus-deep);">${U.escapeHtml(j.stepsHead)}</h4>
-      <div class="jz-steps">${stepsHtml}</div>
-
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
-        <button type="button" class="btn btn-primary btn-sm" data-modal="modal-contact">${U.escapeHtml(j.btnContact)}</button>
-        <button type="button" class="btn btn-outline btn-sm" data-modal="modal-greetings">${U.escapeHtml(j.btnGreetings)}</button>
-      </div>
-    `;
-
-    const isRtl = document.documentElement.dir === "rtl";
-    body.dataset.printHtml = buildPrintLayoutHtml({
-      title: stripLeadingEmoji((COMMUNITY_TOOLS_NAV[B.getLang()] || COMMUNITY_TOOLS_NAV.nb).janazah),
-      bodyHtml: `
-        <p style="font-weight:800;margin:0 0 8px;">${U.escapeHtml(j.contactHead)}: ${U.escapeHtml(coord)} | <span dir="ltr">${U.escapeHtml(phone)}</span> | <span dir="ltr">${U.escapeHtml(email)}</span></p>
-        ${cemNote ? `<p style="font-size:9.2pt;margin:0 0 10px;"><strong>${U.escapeHtml(j.cemHead)}:</strong> ${U.escapeHtml(cemNote)}</p>` : ""}
-        ${j.steps.map(st => `<div class="doc-a4-item" style="margin-bottom:9px;font-size:9.5pt;"><strong>${U.escapeHtml(st.t)}</strong><div style="color:#333;margin-top:2px;">${U.escapeHtml(st.d)}</div></div>`).join("")}`,
-      directUrl: `${getSiteOriginUrl()}?open=janazah`,
-      isRtl
-    });
-  }
-
-
-  function detectContactTextLang(text, uiLang) {
-    const s = String(text || "");
-    if (/[؀-ۿ]/.test(s)) {
-      if (uiLang === "ps" || /[ټډړڼځڅښږېۍ]/.test(s)) return "ps";
-      if (uiLang === "ur" || /[ٹڈڑںےھ]/.test(s)) return "ur";
-      if (uiLang === "fa" || /[پچژگ]/.test(s)) return "fa";
-      return "ar";
-    }
-    if (uiLang && !isRtlLangCode(uiLang)) return uiLang;
-    if (/[æøåÆØÅ]|(og|er|til|med|for|som|hei|takk|forslag|hjelp)/i.test(s)) return "nb";
-    if (/[ğışçĞİŞÇ]/.test(s)) return "tr";
-    return "en";
-  }
-
-  async function translateFieldForContact(text, srcLang, targetLang) {
-    const clean = String(text || "").trim();
-    if (!clean || srcLang === targetLang) return clean;
-    if (U && typeof U.translateOneLang === "function") {
-      try {
-        const res = await U.translateOneLang(clean, srcLang, targetLang);
-        if (res && res.text && res.text.trim()) return res.text.trim();
-      } catch {}
-    }
-    return clean;
-  }
-
-  async function dispatchBilingualContactEmail(opts) {
-    const {
-      deptKey, deptTagNb, deptTagAr, fullName, phone, email, topic, titleLine, message,
-      fbEl, submitBtn, ct
-    } = opts;
-
-    const s = S.get().settings || {};
-    const cEmails = s.contactEmails || {};
-    const cleanDeptEmail = (val, fb) => {
-      const v = String(val || "").trim();
-      if (!v || (String(v || "").trim().toLowerCase() === ("med" + "ia@norkultursenter.no"))) return fb;
-      return v;
-    };
-    const toEmail = (
-      deptKey === "help" ? cleanDeptEmail(cEmails.help, "sosialt@norkultursenter.no")
-      : (deptKey === "suggestions" ? cleanDeptEmail(cEmails.suggestions, "styre@norkultursenter.no")
-      : (deptKey === "membership" ? cleanDeptEmail(cEmails.membership, "medlem@norkultursenter.no")
-      : cleanDeptEmail(cEmails.general, "post@norkultursenter.no")))
-    );
-    const webhookUrl = (cEmails.webhookUrl || "").trim();
-
-    const origBtnHtml = submitBtn ? submitBtn.innerHTML : "";
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = ct.translatingSend;
-    }
-    fbEl.className = "alert-box alert-info";
-    fbEl.style.display = "block";
-    fbEl.textContent = ct.translatingSend;
-
-    try {
-      const detectedLang = detectContactTextLang(`${titleLine || ""} ${message || ""}`, B.getLang());
-      const topicSrcLang = B.getLang();
-
-      // Always generate BOTH Norwegian (nb) AND Arabic (ar) versions for every incoming message
-      const [topicNb, topicAr, titleNb, titleAr, msgNb, msgAr] = await Promise.all([
-        translateFieldForContact(topic, topicSrcLang, "nb"),
-        translateFieldForContact(topic, topicSrcLang, "ar"),
-        titleLine ? translateFieldForContact(titleLine, detectedLang, "nb") : Promise.resolve(""),
-        titleLine ? translateFieldForContact(titleLine, detectedLang, "ar") : Promise.resolve(""),
-        translateFieldForContact(message, detectedLang, "nb"),
-        translateFieldForContact(message, detectedLang, "ar")
-      ]);
-
-      const todayIso = getTodayHarstadISO();
-      const refId = `NKS-${todayIso.slice(0, 4)}-${String(Math.floor(1000 + Math.random() * 9000))}`;
-      const refLblMap = {
-        nb: "Referansenummer:",
-        en: "Reference ID:",
-        ar: "الرقم المرجعي للمتابعة:",
-        so: "Lambarka Tixraaca:",
-        tr: "Takip Numarası:",
-        ku: "Jimareya Şopandinê:",
-        ur: "ریفرنس نمبر:",
-        fa: "شماره پیگیری:",
-        ps: "د تعقیب شمېره:"
-      };
-      const refLbl = refLblMap[B.getLang()] || refLblMap.nb;
-      const lines = [
-        `[${deptTagNb} / ${deptTagAr}] (${refId})`,
-        `Referanse / الرقم المرجعي: ${refId}`,
-        `Dato / التاريخ: ${todayIso}`,
-        `Navn / الاسم الكامل: ${fullName}`,
-        `Telefon / رقم الهاتف: ${phone}`,
-        `E-post / البريد الإلكتروني: ${email}`,
-        `Opprinnelig språk / لغة الإرسال الأصلية: ${detectedLang.toUpperCase()} (UI: ${B.getLang().toUpperCase()})`,
-        "",
-        "========== NORSK (النسخة النرويجية) ==========",
-        `Tema / Kategori: ${topicNb}`,
-        ...(titleNb ? [`Tittel: ${titleNb}`] : []),
-        msgNb,
-        "",
-        "========== العربية (النسخة العربية) ==========",
-        `الموضوع / القسم: ${topicAr}`,
-        ...(titleAr ? [`العنوان: ${titleAr}`] : []),
-        msgAr
-      ];
-
-      // If originally written in a language other than Norwegian or Arabic (en, ur, so, tr, ku), also include verbatim original
-      if (detectedLang !== "nb" && detectedLang !== "ar") {
-        lines.push(
-          "",
-          `========== ORIGINAL (${detectedLang.toUpperCase()}) ==========`,
-          `Topic: ${topic}`,
-          ...(titleLine ? [`Title: ${titleLine}`] : []),
-          message
-        );
-      }
-
-      const bodyText = lines.join("\n");
-      const mailSubject = `[${refId}] [${deptTagNb} / ${deptTagAr}] ${titleNb || topicNb} — ${fullName}`;
-      const mailtoHref = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(bodyText)}`;
-
-      let sentViaWebhook = false;
-      if (webhookUrl && U.isSafeHttpsUrl && U.isSafeHttpsUrl(webhookUrl)) {
-        try {
-          const r = await fetch(webhookUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              refId,
-              department: deptKey,
-              website_hp: "",
-              subject: mailSubject,
-              body: bodyText,
-              sender: { fullName, phone, email },
-              originalLang: detectedLang,
-              norwegian: { topic: topicNb, title: titleNb, message: msgNb },
-              arabic: { topic: topicAr, title: titleAr, message: msgAr }
-            })
-          });
-          if (r.ok) sentViaWebhook = true;
-        } catch {}
-      }
-
-      fbEl.className = "alert-box alert-success";
-      fbEl.style.display = "block";
-      const confirmMsg = sentViaWebhook ? ct.sentDirectOk : ct.sentOk;
-      fbEl.innerHTML = `
-        <div>✅ ${U.escapeHtml(confirmMsg)}</div>
-        <div class="ct-ref-badge"><span>${U.escapeHtml(refLbl)}</span> <strong dir="ltr">${U.escapeHtml(refId)}</strong></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;">
-          ${sentViaWebhook ? "" : `<a href="${U.escapeHtml(mailtoHref)}" class="btn btn-primary btn-sm">✉️ ${U.escapeHtml(ct.openMailBtn)}</a>`}
-          <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(bodyText)}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
-        </div>
-        <pre style="white-space:pre-wrap;margin:6px 0 0;font-size:0.79rem;background:#fff;padding:8px;border-radius:6px;border:1px solid #b7e4c7;max-height:220px;overflow:auto;">${U.escapeHtml(bodyText)}</pre>
-      `;
-
-      if (typeof window.NKS_TOAST === "function") {
-        window.NKS_TOAST(`✅ ${confirmMsg} (${refId})`, "success", 5500);
-      }
-      if (!sentViaWebhook) {
-        window.location.href = mailtoHref;
-      }
-    } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = origBtnHtml;
-      }
-    }
-  }
-
-  function renderContactModal() {
-    const body = document.getElementById("contact-modal-body");
-    if (!body) return;
 
     const C_TXT = {
       nb: {
@@ -743,7 +512,257 @@
       }
     };
 
-    const ct = C_TXT[B.getLang()] || C_TXT.nb;
+  function renderJanazahModal() {
+    const body = document.getElementById("janazah-modal-body");
+    if (!body) return;
+
+    const jz = (S.get().settings && S.get().settings.janazah) || {};
+
+
+    const _jLang = B.getLang();
+    const _jBase = JZ_I18N[_jLang] || JZ_I18N.nb;
+    const _jMerged = typeof mergeUiWithCms === "function" ? mergeUiWithCms("janazah", _jBase, _jLang) : _jBase;
+    const _jStepOv = (typeof getSiteCms === "function" && getSiteCms().janazahStepsOverrides) || {};
+    const j = {
+      ..._jMerged,
+      steps: (_jBase.steps || []).map((st, idx) => {
+        const ov = _jStepOv[String(idx)];
+        if (!ov || typeof ov !== "object") return st;
+        return {
+          t: (ov.t && U.pickLang(ov.t, _jLang)) || st.t,
+          d: (ov.d && U.pickLang(ov.d, _jLang)) || st.d
+        };
+      })
+    };
+    const coord = jz.coordinator || "Nor Kultursenter Harstad – Janazah";
+    const phone = jz.phone || "";
+    const email = jz.email || "post@norkultursenter.no";
+    const cemNote = U.pickLang(jz.cemeteryNote, B.getLang());
+
+    const stepsHtml = j.steps.map((st, idx) => `
+      <div class="jz-step">
+        <span class="jz-num">${idx + 1}</span>
+        <div>
+          <h5>${U.escapeHtml(st.t)}</h5>
+          <p>${U.escapeHtml(st.d)}</p>
+        </div>
+      </div>`).join("");
+
+    body.innerHTML = `
+      <p style="text-align:center;font-weight:800;color:var(--andalus-deep);font-size:1rem;margin:0 0 12px;">${U.escapeHtml(j.ayah)}</p>
+      <div class="jz-contact-box">
+        <h4>${U.escapeHtml(j.contactHead)}</h4>
+        <div style="font-size:0.9rem;line-height:1.7;">
+          <div><strong>${U.escapeHtml(coord)}</strong></div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:4px;">
+            ${phone ? `<span>${U.escapeHtml(j.phoneLbl)} <a href="tel:${U.escapeHtml(phone)}" dir="ltr" style="direction:ltr;unicode-bidi:isolate;">${U.escapeHtml(phone)}</a></span>` : ""}
+            <span>${U.escapeHtml(j.emailLbl)} <a href="mailto:${U.escapeHtml(email)}" dir="ltr">${U.escapeHtml(email)}</a></span>
+          </div>
+        </div>
+      </div>
+
+      ${cemNote ? `
+        <div class="alert-box alert-info" style="font-size:0.86rem;line-height:1.65;">
+          <strong>${U.escapeHtml(j.cemHead)}:</strong> ${U.escapeHtml(cemNote)}
+        </div>` : ""}
+
+      <h4 style="margin:12px 0 10px;color:var(--andalus-deep);">${U.escapeHtml(j.stepsHead)}</h4>
+      <div class="jz-steps">${stepsHtml}</div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+        <button type="button" class="btn btn-primary btn-sm" data-modal="modal-contact">${U.escapeHtml(j.btnContact)}</button>
+        <button type="button" class="btn btn-outline btn-sm" data-modal="modal-greetings">${U.escapeHtml(j.btnGreetings)}</button>
+      </div>
+    `;
+
+    const isRtl = document.documentElement.dir === "rtl";
+    body.dataset.printHtml = buildPrintLayoutHtml({
+      title: stripLeadingEmoji((COMMUNITY_TOOLS_NAV[B.getLang()] || COMMUNITY_TOOLS_NAV.nb).janazah),
+      bodyHtml: `
+        <p style="font-weight:800;margin:0 0 8px;">${U.escapeHtml(j.contactHead)}: ${U.escapeHtml(coord)} | <span dir="ltr">${U.escapeHtml(phone)}</span> | <span dir="ltr">${U.escapeHtml(email)}</span></p>
+        ${cemNote ? `<p style="font-size:9.2pt;margin:0 0 10px;"><strong>${U.escapeHtml(j.cemHead)}:</strong> ${U.escapeHtml(cemNote)}</p>` : ""}
+        ${j.steps.map(st => `<div class="doc-a4-item" style="margin-bottom:9px;font-size:9.5pt;"><strong>${U.escapeHtml(st.t)}</strong><div style="color:#333;margin-top:2px;">${U.escapeHtml(st.d)}</div></div>`).join("")}`,
+      directUrl: `${getSiteOriginUrl()}?open=janazah`,
+      isRtl
+    });
+  }
+
+
+  function detectContactTextLang(text, uiLang) {
+    const s = String(text || "");
+    if (/[؀-ۿ]/.test(s)) {
+      if (uiLang === "ps" || /[ټډړڼځڅښږېۍ]/.test(s)) return "ps";
+      if (uiLang === "ur" || /[ٹڈڑںےھ]/.test(s)) return "ur";
+      if (uiLang === "fa" || /[پچژگ]/.test(s)) return "fa";
+      return "ar";
+    }
+    if (uiLang && !isRtlLangCode(uiLang)) return uiLang;
+    if (/[æøåÆØÅ]|(og|er|til|med|for|som|hei|takk|forslag|hjelp)/i.test(s)) return "nb";
+    if (/[ğışçĞİŞÇ]/.test(s)) return "tr";
+    return "en";
+  }
+
+  async function translateFieldForContact(text, srcLang, targetLang) {
+    const clean = String(text || "").trim();
+    if (!clean || srcLang === targetLang) return clean;
+    if (U && typeof U.translateOneLang === "function") {
+      try {
+        const res = await U.translateOneLang(clean, srcLang, targetLang);
+        if (res && res.text && res.text.trim()) return res.text.trim();
+      } catch {}
+    }
+    return clean;
+  }
+
+  async function dispatchBilingualContactEmail(opts) {
+    const {
+      deptKey, deptTagNb, deptTagAr, fullName, phone, email, topic, titleLine, message,
+      fbEl, submitBtn, ct
+    } = opts;
+
+    const s = S.get().settings || {};
+    const cEmails = s.contactEmails || {};
+    const cleanDeptEmail = (val, fb) => {
+      const v = String(val || "").trim();
+      if (!v || (String(v || "").trim().toLowerCase() === ("med" + "ia@norkultursenter.no"))) return fb;
+      return v;
+    };
+    const toEmail = (
+      deptKey === "help" ? cleanDeptEmail(cEmails.help, "sosialt@norkultursenter.no")
+      : (deptKey === "suggestions" ? cleanDeptEmail(cEmails.suggestions, "styre@norkultursenter.no")
+      : (deptKey === "membership" ? cleanDeptEmail(cEmails.membership, "medlem@norkultursenter.no")
+      : cleanDeptEmail(cEmails.general, "post@norkultursenter.no")))
+    );
+    const webhookUrl = (cEmails.webhookUrl || "").trim();
+
+    const origBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = ct.translatingSend;
+    }
+    fbEl.className = "alert-box alert-info";
+    fbEl.style.display = "block";
+    fbEl.textContent = ct.translatingSend;
+
+    try {
+      const detectedLang = detectContactTextLang(`${titleLine || ""} ${message || ""}`, B.getLang());
+      const topicSrcLang = B.getLang();
+
+      // Always generate BOTH Norwegian (nb) AND Arabic (ar) versions for every incoming message
+      const [topicNb, topicAr, titleNb, titleAr, msgNb, msgAr] = await Promise.all([
+        translateFieldForContact(topic, topicSrcLang, "nb"),
+        translateFieldForContact(topic, topicSrcLang, "ar"),
+        titleLine ? translateFieldForContact(titleLine, detectedLang, "nb") : Promise.resolve(""),
+        titleLine ? translateFieldForContact(titleLine, detectedLang, "ar") : Promise.resolve(""),
+        translateFieldForContact(message, detectedLang, "nb"),
+        translateFieldForContact(message, detectedLang, "ar")
+      ]);
+
+      const todayIso = getTodayHarstadISO();
+      const refId = `NKS-${todayIso.slice(0, 4)}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+      const refLblMap = {
+        nb: "Referansenummer:",
+        en: "Reference ID:",
+        ar: "الرقم المرجعي للمتابعة:",
+        so: "Lambarka Tixraaca:",
+        tr: "Takip Numarası:",
+        ku: "Jimareya Şopandinê:",
+        ur: "ریفرنس نمبر:",
+        fa: "شماره پیگیری:",
+        ps: "د تعقیب شمېره:"
+      };
+      const refLbl = refLblMap[B.getLang()] || refLblMap.nb;
+      const lines = [
+        `[${deptTagNb} / ${deptTagAr}] (${refId})`,
+        `Referanse / الرقم المرجعي: ${refId}`,
+        `Dato / التاريخ: ${todayIso}`,
+        `Navn / الاسم الكامل: ${fullName}`,
+        `Telefon / رقم الهاتف: ${phone}`,
+        `E-post / البريد الإلكتروني: ${email}`,
+        `Opprinnelig språk / لغة الإرسال الأصلية: ${detectedLang.toUpperCase()} (UI: ${B.getLang().toUpperCase()})`,
+        "",
+        "========== NORSK (النسخة النرويجية) ==========",
+        `Tema / Kategori: ${topicNb}`,
+        ...(titleNb ? [`Tittel: ${titleNb}`] : []),
+        msgNb,
+        "",
+        "========== العربية (النسخة العربية) ==========",
+        `الموضوع / القسم: ${topicAr}`,
+        ...(titleAr ? [`العنوان: ${titleAr}`] : []),
+        msgAr
+      ];
+
+      // If originally written in a language other than Norwegian or Arabic (en, ur, so, tr, ku), also include verbatim original
+      if (detectedLang !== "nb" && detectedLang !== "ar") {
+        lines.push(
+          "",
+          `========== ORIGINAL (${detectedLang.toUpperCase()}) ==========`,
+          `Topic: ${topic}`,
+          ...(titleLine ? [`Title: ${titleLine}`] : []),
+          message
+        );
+      }
+
+      const bodyText = lines.join("\n");
+      const mailSubject = `[${refId}] [${deptTagNb} / ${deptTagAr}] ${titleNb || topicNb} — ${fullName}`;
+      const mailtoHref = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(bodyText)}`;
+
+      let sentViaWebhook = false;
+      if (webhookUrl && U.isSafeHttpsUrl && U.isSafeHttpsUrl(webhookUrl)) {
+        try {
+          const r = await fetch(webhookUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              refId,
+              department: deptKey,
+              website_hp: "",
+              subject: mailSubject,
+              body: bodyText,
+              sender: { fullName, phone, email },
+              originalLang: detectedLang,
+              norwegian: { topic: topicNb, title: titleNb, message: msgNb },
+              arabic: { topic: topicAr, title: titleAr, message: msgAr }
+            })
+          });
+          if (r.ok) sentViaWebhook = true;
+        } catch {}
+      }
+
+      fbEl.className = "alert-box alert-success";
+      fbEl.style.display = "block";
+      const confirmMsg = sentViaWebhook ? ct.sentDirectOk : ct.sentOk;
+      fbEl.innerHTML = `
+        <div>✅ ${U.escapeHtml(confirmMsg)}</div>
+        <div class="ct-ref-badge"><span>${U.escapeHtml(refLbl)}</span> <strong dir="ltr">${U.escapeHtml(refId)}</strong></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;">
+          ${sentViaWebhook ? "" : `<a href="${U.escapeHtml(mailtoHref)}" class="btn btn-primary btn-sm">✉️ ${U.escapeHtml(ct.openMailBtn)}</a>`}
+          <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(bodyText)}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
+        </div>
+        <pre style="white-space:pre-wrap;margin:6px 0 0;font-size:0.79rem;background:#fff;padding:8px;border-radius:6px;border:1px solid #b7e4c7;max-height:220px;overflow:auto;">${U.escapeHtml(bodyText)}</pre>
+      `;
+
+      if (typeof window.NKS_TOAST === "function") {
+        window.NKS_TOAST(`✅ ${confirmMsg} (${refId})`, "success", 5500);
+      }
+      if (!sentViaWebhook) {
+        window.location.href = mailtoHref;
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = origBtnHtml;
+      }
+    }
+  }
+
+  function renderContactModal() {
+    const body = document.getElementById("contact-modal-body");
+    if (!body) return;
+
+
+
+    const ct = typeof mergeUiWithCms === "function" ? mergeUiWithCms("contactPage", C_TXT[B.getLang()] || C_TXT.nb, B.getLang()) : (C_TXT[B.getLang()] || C_TXT.nb);
     const CT_ROUTE_9 = {
       nb: { tabMem: "🪪 Medlemskap", memNote: "Spørsmål om innmelding, utmelding, familie-registrering eller medlemsregister sendes direkte til medlemsansvarlig.", memType: "Type medlemshenvendelse *", memOpts: ["Ny innmelding / BankID-hjelp", "Oppdatere adresse / telefon", "Familie & barn under 18 år", "Utmelding / bekreftelse", "Annet om medlemskap"], sendMemBtn: "Send til medlemsansvarlig", errSpam: "⏳ Vennligst vent noen sekunder før du sender en ny melding." },
       en: { tabMem: "🪪 Membership", memNote: "Questions about joining, withdrawal, family registration, or membership records are routed directly to our Membership desk.", memType: "Membership Inquiry Type *", memOpts: ["New Membership / BankID Help", "Update Address or Phone", "Family & Children Under 18", "Withdrawal / Confirmation", "Other Membership Question"], sendMemBtn: "Send to Membership Desk", errSpam: "⏳ Please wait a few seconds before sending another message." },
@@ -1098,6 +1117,10 @@
 
   window.__NKS_MOD_CONTACT_JANAZAH = {
     renderContact: renderContactModal,
-    renderJanazah: renderJanazahModal
+    renderJanazah: renderJanazahModal,
+    getDefaults: (l) => ({
+      janazah: JZ_I18N[l] || JZ_I18N.nb,
+      contact: C_TXT[l] || C_TXT.nb
+    })
   };
 })();
