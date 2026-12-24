@@ -1,0 +1,52 @@
+NOR KULTURSENTER HARSTAD — ADMIN ICON-PICKER FREEZE FIX + MOBILE 3D GOLD LANTERNS & FULL BANNER + CSS DEDUP + MOBILE SIZE CONTROL (v11.81)
+==========================================================================================================================================
+Total files: 33 (strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+Critical fixes & upgrades in v11.81:
+ 1. FIXED ADMIN PANEL DISAPPEARING / FREEZE WHEN CLICKING RAMADAN ICONS OR EID ORNAMENTS (css/nks-overrides.css):
+    - Root cause: .adm-ram-ico-opt lacked position:relative, so Chrome focused the position:absolute radio input inside #modal-admin-panel (overflow-y:auto) and scrolled the entire dialog off-screen, leaving only the blurred backdrop.
+    - Fix: Anchored radio inputs strictly inside .adm-ram-ico-opt (position:relative; overflow:hidden;) + locked #modal-admin-panel.modal-backdrop to overflow:hidden!important.
+ 2. NEW PHOTOREALISTIC 3D METALLIC GOLD RAMADAN LANTERNS (Tight-Cropped RGBA WebP):
+    - Added images/ramadan-lantern-gold-1.webp (110x300 Hexagonal 3D Gold Fanous) & images/ramadan-lantern-gold-2.webp (74x300 Slender Moroccan 3D Gold Lantern), plus upgraded ramadan-lantern-single.webp & tight-cropped eid-ornament-1..4.webp.
+    - Added Admin Panel Ramadan 3D Lantern Style picker (Both Combined / Hexagonal / Moroccan) in all 9 languages.
+ 3. FULL MOBILE VISIBILITY FOR SEASONAL BANNER & 3D GOLD LANTERNS / EID ORNAMENTS (index.html + css/nks-overrides.css + js/app.js):
+    - Switched seasonal banner & ornament images to loading='eager' for instant iOS/Android painting.
+    - Fixed mobile banner artwork cropping (object-fit:fill on mobile) so golden borders, crescents, and stars stay 100% visible on 360px-430px phones.
+    - Mounted crisp hanging 3D golden lanterns / Eid ornaments directly on mobile banner flanks (#ram-sb-mob-start / #ram-sb-mob-end) with golden glow & ZERO overlap on the prayer clock.
+    - Added Admin Panel Mobile Ornament Size control (Normal / Small / Hidden on Mobile Only) in all 9 languages + fixed Pearl Gold mobile hamburger/theme button contrast.
+ 4. DEDUPLICATED & CONSOLIDATED SEASONAL CSS (css/nks-overrides.css):
+    - Removed 4 obsolete superseded seasonal CSS blocks from v11.75-v11.78, eliminating cascade conflicts and slimming the stylesheet.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] images/eid-ornament-1.webp
+ [MOD] images/eid-ornament-2.webp
+ [MOD] images/eid-ornament-3.webp
+ [MOD] images/eid-ornament-4.webp
+ [NEW] images/ramadan-lantern-gold-1.webp
+ [NEW] images/ramadan-lantern-gold-2.webp
+ [MOD] images/ramadan-lantern-single.webp
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

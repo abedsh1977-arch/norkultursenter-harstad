@@ -1528,3 +1528,10 @@ body.nks-print-sandbox.is-ramadan-print {
 .ram-print-a4-page .ram-sheet-footer {
   flex: 0 0 auto !important;
 }
+
+/* --- nks-v11.81-proportional-3d-gold-lantern-print --- */
+.ram-print-a4-page .ram-hero-lantern {
+  width: auto !important;
+  height: 27mm !important;
+  top: 1mm !important;
+}
