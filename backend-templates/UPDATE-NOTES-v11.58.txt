@@ -1,0 +1,39 @@
+NOR KULTURSENTER HARSTAD — 100% 9/9 BYLAWS & DEFAULT DATA + ENCYCLOPEDIA SCROLL MEMORY + CI BOOT SMOKE TEST & STAGING WORKFLOW (v11.58)
+=========================================================================================================================================
+Total files: 23 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new in v11.58:
+ 1. 100% 9/9 LANGUAGE COMPLETION IN js/bylaws.js (FINAL 7/9 FILE CLOSED!):
+    - Added complete native Dari (fa) & Pashto (ps) translations for ALL 9 official Bylaws chapters (58 clauses + all notes & sub-items).
+    - Added complete native Dari (fa) & Pashto (ps) translations for ALL 70 multilingual fields in NKS_DEFAULT_DATA (Board of Directors, Quran School, Ticker, News, Gallery, Categories, SMS Groups, About & Mosque static pages).
+ 2. ENCYCLOPEDIA SCROLL POSITION MEMORY (js/app.js):
+    - Persists exact scrollTop inside sessionStorage (nks_enc_session_state) with debounced passive scroll tracking and restores reading position upon reopening (resetting cleanly on explicit tab switches).
+ 3. REAL NODE.JS BOOT SMOKE TEST & 9-LANG BYLAWS GUARD (scripts/qa-predeploy.mjs):
+    - Check #12: Validates all 9 languages in js/bylaws.js.
+    - Check #13: Executes core boot scripts (boot-init -> translations -> tawkit-engine -> site-data -> auth-admin -> responsive-media -> app) inside a Node.js `vm` browser sandbox to catch any SyntaxError, TDZ ReferenceError, or boot TypeError before deploy.
+ 4. GITHUB ACTIONS CI & STAGING WORKFLOW (.github/workflows/qa-and-staging.yml + backend-templates/STAGING-WORKFLOW.txt):
+    - Automatically runs `node scripts/qa-predeploy.mjs` on every push and pull request to `staging` and `main`.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [NEW] .github/workflows/qa-and-staging.yml
+ [NEW] backend-templates/STAGING-WORKFLOW.txt
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/bylaws.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs

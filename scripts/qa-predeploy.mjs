@@ -1,3 +1,4 @@
+import vm from 'node:vm';
 #!/usr/bin/env node
 /**
  * Nor Kultursenter Harstad — Automated Pre-Deploy Quality, Syntax, Asset & Security Gate
@@ -286,6 +287,116 @@ if (fs.existsSync(appPath)) {
   if (!appTxt.includes('..._encFb9') || !appTxt.includes('..._shFb9')) {
     errors.push('Lazy Encyclopedia UI renderers must merge ENC_MOD_FALLBACK_9 to prevent English fallback leaks');
   }
+}
+
+// 12. 9-Language Full Parity Guard on js/bylaws.js (NKS_BYLAWS.languages & meta)
+const bylawsPath = path.join(ROOT, 'js', 'bylaws.js');
+if (fs.existsSync(bylawsPath)) {
+  const byTxt = fs.readFileSync(bylawsPath, 'utf8');
+  const mBy = byTxt.match(/window\.NKS_BYLAWS\s*=\s*(\{[\s\S]*?\n\});/);
+  if (!mBy) {
+    errors.push('Missing window.NKS_BYLAWS object in js/bylaws.js');
+  } else {
+    try {
+      const byObj = JSON.parse(mBy[1]);
+      for (const lc of ['nb', 'en', 'ar', 'so', 'tr', 'ku', 'ur', 'fa', 'ps']) {
+        const chs = byObj.languages && byObj.languages[lc];
+        if (!Array.isArray(chs) || chs.length !== 9) {
+          errors.push(`NKS_BYLAWS.languages.${lc} missing or incomplete (${chs ? chs.length : 0} chapters, expected 9)`);
+        }
+        if (!byObj.meta || !byObj.meta.legalNote || !byObj.meta.legalNote[lc]) {
+          errors.push(`NKS_BYLAWS.meta.legalNote.${lc} missing`);
+        }
+      }
+    } catch (e) {
+      errors.push(`Failed parsing NKS_BYLAWS in js/bylaws.js: ${e.message}`);
+    }
+  }
+}
+
+// 13. Real Node.js Boot Smoke Test (vm sandbox) — catches SyntaxError, TDZ ReferenceError & boot crashes!
+const bootOrder = [
+  'js/boot-init.js',
+  'js/translations.js',
+  'js/tawkit-engine.js',
+  'js/site-data.js',
+  'js/auth-admin.js',
+  'js/responsive-media.js',
+  'js/app.js'
+];
+try {
+  const makeEl = (tag = 'div') => ({
+    tagName: String(tag).toUpperCase(),
+    id: '', className: '', innerHTML: '', textContent: '', value: '', style: {}, dataset: {},
+    children: [], childNodes: [],
+    classList: { add() {}, remove() {}, toggle() { return false; }, contains() { return false; } },
+    setAttribute() {}, getAttribute() { return ''; }, removeAttribute() {},
+    addEventListener() {}, removeEventListener() {},
+    appendChild(c) { return c; }, insertBefore(c) { return c; }, remove() {},
+    querySelector() { return null; }, querySelectorAll() { return []; },
+    closest() { return null; }, focus() {}, scrollIntoView() {}, scrollTo() {},
+    getBoundingClientRect() { return { top: 0, left: 0, width: 0, height: 0 }; }
+  });
+  const mkStorage = () => {
+    const m = new Map();
+    return {
+      getItem(k) { return m.has(k) ? m.get(k) : null; },
+      setItem(k, v) { m.set(String(k), String(v)); },
+      removeItem(k) { m.delete(k); },
+      clear() { m.clear(); }
+    };
+  };
+  const docMock = {
+    readyState: 'loading',
+    documentElement: makeEl('html'),
+    head: makeEl('head'),
+    body: makeEl('body'),
+    hidden: false,
+    title: 'Nor Kultursenter Harstad',
+    getElementById() { return null; },
+    querySelector() { return null; },
+    querySelectorAll() { return []; },
+    createElement: makeEl,
+    addEventListener() {},
+    removeEventListener() {}
+  };
+  const sandbox = {
+    console: { log() {}, warn() {}, error() {}, info() {} },
+    document: docMock,
+    navigator: { userAgent: 'NKS-QA-Bot', language: 'nb-NO', serviceWorker: undefined, clipboard: { writeText: async () => {} } },
+    location: { href: 'https://norkultursenter.no/', origin: 'https://norkultursenter.no', protocol: 'https:', hostname: 'norkultursenter.no', pathname: '/', search: '', hash: '' },
+    localStorage: mkStorage(),
+    sessionStorage: mkStorage(),
+    setTimeout: () => 1,
+    clearTimeout: () => {},
+    setInterval: () => 1,
+    clearInterval: () => {},
+    requestAnimationFrame: () => 1,
+    fetch: async () => ({ ok: false, status: 503, json: async () => ({}), text: async () => '' }),
+    URL, URLSearchParams, Intl, Date, Math, JSON, Map, Set, Promise, RegExp, Error, Array, Object, Number, String, Boolean,
+    parseInt, parseFloat, isNaN, isFinite, encodeURIComponent, decodeURIComponent,
+    matchMedia: () => ({ matches: false, addEventListener() {} }),
+    addEventListener() {},
+    removeEventListener() {}
+  };
+  sandbox.window = sandbox;
+  sandbox.self = sandbox;
+  sandbox.globalThis = sandbox;
+  const ctx = vm.createContext(sandbox);
+  for (const relJs of bootOrder) {
+    const fp = path.join(ROOT, relJs);
+    if (!fs.existsSync(fp)) continue;
+    const code = fs.readFileSync(fp, 'utf8');
+    vm.runInContext(code, ctx, { filename: relJs, timeout: 4000 });
+  }
+  if (!sandbox.NKS_I18N || !sandbox.NKS_I18N.nb || !sandbox.NKS_I18N.fa || !sandbox.NKS_I18N.ps) {
+    errors.push('Boot smoke test: window.NKS_I18N missing expected languages after boot');
+  }
+  if (!sandbox.__NKS_VER_APP || !sandbox.__NKS_VER_AUTH) {
+    errors.push('Boot smoke test: version markers missing after boot');
+  }
+} catch (bootErr) {
+  errors.push(`BOOT SMOKE TEST FAILED: ${bootErr && bootErr.stack ? bootErr.stack.split('\n').slice(0, 3).join(' | ') : String(bootErr)}`);
 }
 
 if (errors.length) {

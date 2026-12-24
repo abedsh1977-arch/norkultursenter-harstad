@@ -1,0 +1,25 @@
+NOR KULTURSENTER HARSTAD — SAFE STAGING & PRE-DEPLOY CI WORKFLOW
+================================================================
+
+1. AUTOMATIC CI PROTECTION (.github/workflows/qa-and-staging.yml):
+   - Every push or pull request to `staging` or `main` automatically runs:
+       node scripts/qa-predeploy.mjs
+   - This runs full JS syntax validation, 9-language parity checks (translations.js,
+     bylaws.js, ADMIN_I18N, ENC_MOD_FALLBACK_9), CSP/security rules, asset existence,
+     AND a real Node.js `vm` Boot Smoke Test that executes the core scripts to catch
+     any ReferenceError (TDZ) or SyntaxError before going live!
+
+2. HOW TO USE THE `staging` BRANCH FOR RISK-FREE PREVIEW:
+   Step 1: On GitHub, open the Branch dropdown (top-left of your repo) -> type `staging`
+           -> click "Create branch: staging from main" (done once).
+   Step 2: When testing a major update, upload the unzipped files to the `staging` branch
+           first via github.dev (switch branch at bottom-left to `staging`).
+   Step 3: Wait ~30 seconds for the green checkmark on "NKS Pre-Deploy QA & Staging Check"
+           in the Actions tab.
+   Step 4: Click "Compare & pull request" from `staging` -> `main` and click "Merge pull request"
+           once the green check passes!
+
+3. OPTIONAL BRANCH PROTECTION ON `main`:
+   In GitHub -> Settings -> Branches -> Add branch protection rule for `main`:
+   Enable "Require status checks to pass before merging" and select:
+     "Syntax, TDZ Boot Smoke Test, Security & 9-Lang QA".
