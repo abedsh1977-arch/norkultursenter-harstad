@@ -9,7 +9,7 @@
     S, U, getTodayHarstadISO, maskFnrDisplay,
     formatNokNum, safeHref, safeMediaUrl, mergeUiWithCms,
     getBrandLogoUrl, wrapJpegPagesAsA4PdfBlob, canvasToJpegPageObj,
-    loadImgForPdfCanvas, triggerScopedDesktopPrint, trackVisitorSubSection,
+    loadImgForPdfCanvas, triggerScopedDesktopPrint, trackVisitorSubSection, openHarstadGuide, openQuranSchool,
     mdState: ms
   } = B;
 
@@ -115,7 +115,7 @@
       }
     };
 
-  const MEM_PAPER_I18N = {"nb": {"welcomeTitle": "Hjertelig velkommen som medlem i Nor Kultursenter Harstad!", "welcomeBody": "Tusen takk for at du vurderer å melde deg og din familie inn hos oss. Ditt medlemskap er helt gratis og betyr enormt mye — det støtter direkte barne- og ungdomsaktiviteter, Koranskolen og moskeens daglige og sesongbaserte arbeid i Harstad.", "tabPaper": "📄 Papirskjema (last ned & skriv ut)", "tabOnline": "🔐 Elektronisk medlemskap (BankID)", "frozenTag": "Midlertidig pauset", "frozenHead": "Elektronisk innmelding (BankID) er midlertidig pauset", "goPaperBtn": "📄 Gå til papirskjema (last ned & skriv ut)", "docReg": "📝 Innmeldingsskjema (Registrering)", "docWd": "🚪 Utmeldingsskjema", "langRuleNote": "Du kan lese og gjennomgå hele skjemaet på ditt eget språk nedenfor. PDF-filen og utskriften som lastes ned er alltid på offisielt norsk (bokmål) for arkivering hos senteret og norske myndigheter.", "togglePrevNo": "🇳🇴 Vis norsk originaltekst", "togglePrevMine": "🌐 Vis på mitt språk", "modeBlank": "✍️ Tomt skjema (håndskrift)", "modePrefill": "⌨️ Fyll ut før utskrift (lokalt — 100 % GDPR)", "prefillPrivNote": "🔒 Personvern: Opplysningene du skriver her brukes KUN til å skrive ut din egen PDF-fil på din enhet og sendes aldri til internett eller lagres på server.", "btnClearFields": "🧹 Tøm feltene", "btnDownloadPdf": "⬇️ Last ned offisiell PDF (norsk A4)", "btnPrintA4": "🖨️ Skriv ut skjema (norsk A4)", "btnCustomPdf": "📥 Last ned senterets opplastede PDF", "busyPdf": "⏳ Genererer utskriftsklar norsk A4-PDF...", "donePdf": "✅ Norsk A4-PDF er klar!", "addRowBtn": "➕ Legg til familiemedlem", "submitWhereHead": "📮 Slik leverer du det signerte skjemaet:", "submitWhereBody": "Lever skjemaet i moskeen (Strandgata 19, 9405 Harstad) eller send et tydelig bilde / skannet kopi til medlem@norkultursenter.no.", "fRegTitle": "Innmeldingsskjema / Registreringsskjema", "fRegSub": "Støtt Nor Kultursenter Harstad ved å registrere deg og din familie. Det koster ingenting, og støtter direkte barnas aktiviteter og moskeen.", "fRegNb": "NB: Du/dere kan ikke være registrert i to trossamfunn eller livssynssamfunn samtidig.", "fCaps": "Vennligst skriv tydelig med STORE BOKSTAVER.", "colNo": "#", "colFn": "Fornavn", "colLn": "Etternavn", "colFnr": "Fødselsnummer (11 siffer)", "lblAddr": "Adresse", "lblPostnr": "Postnr. (4 siffer)", "lblPoststed": "Poststed", "lblKommune": "Kommune", "lblMob": "Mobilnr. (8 siffer)", "lblEmail": "E-post (valgfritt)", "lblDate": "Dato", "chkExcl": "Jeg bekrefter at personene ovenfor ikke er registrert i et annet trossamfunn/livssynssamfunn i Norge.", "chkGdpr": "Jeg samtykker til at Nor Kultursenter Harstad lagrer og behandler opplysningene etter trossamfunnsloven og GDPR.", "age15Note": "Barn fra fylte 15 år melder seg inn selv. For barn under 15 år kreves underskrift fra begge foresatte med foreldreansvar (eller én ved eneforeldreansvar).", "sig1": "Underskrift (medlem / foresatt 1)", "sig2": "Underskrift (foresatt 2 — ved barn under 15 år)", "adminBox": "For administrasjonen — Mottatt dato / Registrert av", "fWdTitle": "Utmeldingsskjema", "fWdSub": "Bruk dette skjemaet dersom du ønsker å melde deg og/eller barn under 15 år ut av Nor Kultursenter Harstad i henhold til trossamfunnsloven.", "fWdKidsHead": "Barn under 15 år som meldes ut sammen med foresatte (valgfritt):", "lblReason": "Årsak / merknad (valgfritt)", "chkWdConf": "Jeg bekrefter herved utmelding fra Nor Kultursenter Harstad, og ber om at medlemskapet avsluttes og bekreftes skriftlig."}, "en": {"welcomeTitle": "Warm Welcome as a Member of Nor Kultursenter Harstad!", "welcomeBody": "Thank you sincerely for considering registering yourself and your family with us. Membership is completely free and makes a real difference — it directly supports children's & youth activities, the Quran School, and the mosque's services in Harstad.", "tabPaper": "📄 Paper Form (Download & Print)", "tabOnline": "🔐 Electronic Membership (BankID)", "frozenTag": "Temporarily Paused", "frozenHead": "Electronic Membership (BankID) is Temporarily Paused", "goPaperBtn": "📄 Switch to Paper Form (Download & Print)", "docReg": "📝 Registration Form (Innmelding)", "docWd": "🚪 Withdrawal Form (Utmelding)", "langRuleNote": "You can review every field in your own language below. The downloaded PDF and printed A4 sheet are always generated in official Norwegian (Bokmål) for archiving and Norwegian authorities.", "togglePrevNo": "🇳🇴 View Official Norwegian", "togglePrevMine": "🌐 View in My Language", "modeBlank": "✍️ Blank Form (Handwriting)", "modePrefill": "⌨️ Pre-fill Before Printing (Local — 100% GDPR)", "prefillPrivNote": "🔒 Privacy: Details typed here are used ONLY to generate your A4 PDF on your own device and are never sent over the internet or stored on any server.", "btnClearFields": "🧹 Clear Fields", "btnDownloadPdf": "⬇️ Download Official PDF (Norwegian A4)", "btnPrintA4": "🖨️ Print Form (Norwegian A4)", "btnCustomPdf": "📥 Download Center's Uploaded PDF", "busyPdf": "⏳ Generating print-ready Norwegian A4 PDF...", "donePdf": "✅ Official Norwegian A4 PDF is ready!", "addRowBtn": "➕ Add Family Member", "submitWhereHead": "📮 How to submit the signed form:", "submitWhereBody": "Deliver the signed form at the mosque (Strandgata 19, 9405 Harstad) or email a clear scan to medlem@norkultursenter.no.", "fRegTitle": "Membership Registration Form", "fRegSub": "Support Nor Kultursenter Harstad by registering yourself and your family. It costs nothing and directly supports children's activities and the mosque.", "fRegNb": "NB: You cannot be registered in two religious or life-stance communities in Norway at the same time.", "fCaps": "Please write clearly in BLOCK LETTERS.", "colNo": "#", "colFn": "First Name", "colLn": "Last Name", "colFnr": "National ID (11 digits)", "lblAddr": "Street Address", "lblPostnr": "Postal Code (4 digits)", "lblPoststed": "City / Poststed", "lblKommune": "Municipality", "lblMob": "Mobile No. (8 digits)", "lblEmail": "Email (optional)", "lblDate": "Date", "chkExcl": "I confirm that the persons listed above are not registered in any other faith/life-stance community in Norway.", "chkGdpr": "I consent to Nor Kultursenter Harstad storing and processing this information under the Faith Communities Act and GDPR.", "age15Note": "Youth aged 15+ sign for themselves. Children under 15 require signatures from both legal guardians (or one if sole custody).", "sig1": "Signature (Member / Guardian 1)", "sig2": "Signature (Guardian 2 — for children under 15)", "adminBox": "For Administration — Date Received / Registered By", "fWdTitle": "Membership Withdrawal Form", "fWdSub": "Use this form to withdraw yourself and/or children under 15 from Nor Kultursenter Harstad in accordance with Norwegian law.", "fWdKidsHead": "Children under 15 withdrawing with parents (optional):", "lblReason": "Reason / Comment (optional)", "chkWdConf": "I hereby confirm withdrawal from Nor Kultursenter Harstad and request written confirmation."}, "ar": {"welcomeTitle": "أهلاً ومرحباً بك عضواً كريماً في مركز نور الثقافي – هارستاد!", "welcomeBody": "نشكر لك ولأسرتك الكريمة مبادرتكم بالانتساب إلى المركز؛ فاشتراككم مجاني تماماً ويمثّل دعماً مباشراً ومباركاً لأنشطة الأطفال والشباب ومدرسة القرآن الكريم، وللأنشطة والخدمات المتنوعة لمسجدنا في هارستاد.", "tabPaper": "📄 العضوية الورقية (تنزيل وطباعة النموذج)", "tabOnline": "🔐 العضوية الإلكترونية (BankID)", "frozenTag": "موقوفة مؤقتاً", "frozenHead": "قسم العضوية الإلكترونية (BankID) موقوف مؤقتاً", "goPaperBtn": "📄 الانتقال إلى العضوية الورقية (تنزيل وطباعة النموذج)", "docReg": "📝 نموذج التسجيل للعضوية (Innmelding)", "docWd": "🚪 نموذج الانسحاب (Utmelding)", "langRuleNote": "يمكنك الاطلاع على كامل بنود النموذج بلغتك العربية أدناه لسهولة الفهم، بينما يُصدَّر ملف PDF والورقة المطبوعة دائماً باللغة النرويجية الرسمية (Bokmål) لاعتمادها وأرشفتها رسمياً.", "togglePrevNo": "🇳🇴 معاينة النص النرويجي الرسمي", "togglePrevMine": "🌐 العرض بلغتي", "modeBlank": "✍️ طباعة نموذج فارغ للتعبئة اليدوية", "modePrefill": "⌨️ تعبئة البيانات قبل الطباعة (محلياً — 100% GDPR)", "prefillPrivNote": "🔒 حماية الخصوصية: البيانات التي تكتبها هنا تُستخدم فقط لطباعة ورقتك بوضوح على جهازك ولا تُرسَل للإنترنت ولا تُحفَظ على أي خادم.", "btnClearFields": "🧹 مسح الحقول", "btnDownloadPdf": "⬇️ تنزيل النموذج PDF بالنرويجية (A4)", "btnPrintA4": "🖨️ طباعة النموذج بالنرويجية (A4)", "btnCustomPdf": "📥 تنزيل ملف PDF المرفوع من الإدارة", "busyPdf": "⏳ جارٍ تجهيز ملف PDF الرسمي بالنرويجية (A4)...", "donePdf": "✅ ملف PDF الرسمي بالنرويجية جاهز!", "addRowBtn": "➕ إضافة فرد من الأسرة", "submitWhereHead": "📮 طريقة تسليم النموذج بعد التوقيع:", "submitWhereBody": "يُسلَّم النموذج الموقّع ورقياً في المسجد (Strandgata 19, 9405 Harstad) أو تُرسل نسخة ممسوحة ضوئياً بوضوح إلى البريد medlem@norkultursenter.no.", "fRegTitle": "نموذج التسجيل للعضوية (Innmeldingsskjema)", "fRegSub": "ادعم مركز نور الثقافي بهارستاد عبر تسجيلك وتسجيل أسرتك. العضوية مجانية تماماً وتدعم مباشرةً أنشطة الأطفال والمسجد.", "fRegNb": "ملاحظة قانونية: لا يجوز التسجيل في مجتمعَين دينيَّين أو فكريَّين في النرويج في وقت واحد.", "fCaps": "يرجى الكتابة بوضوح بالأحرف اللاتينية الكبيرة (STORE BOKSTAVER).", "colNo": "#", "colFn": "الاسم الأول", "colLn": "اسم العائلة", "colFnr": "الرقم الوطني النرويجي (11 خانة)", "lblAddr": "العنوان (الشارع ورقم المنزل)", "lblPostnr": "الرمز البريدي (4 أرقام)", "lblPoststed": "المدينة", "lblKommune": "البلدية", "lblMob": "رقم الجوال (8 أرقام)", "lblEmail": "البريد الإلكتروني (اختياري)", "lblDate": "التاريخ", "chkExcl": "أُقرّ بأن الأشخاص المذكورين أعلاه غير مسجّلين في أي مجتمع ديني أو فكري آخر في النرويج.", "chkGdpr": "أوافق على حفظ ومعالجة بياناتي لدى مركز نور الثقافي وفق قانون الجماعات الدينية ولائحة حماية البيانات (GDPR).", "age15Note": "من بلغ 15 عاماً فأكثر يوقّع لنفسه. أما الأطفال دون 15 عاماً فيلزم توقيع كلا الوالدين أصحاب الولاية (أو أحدهما في حال الولاية المنفردة).", "sig1": "التوقيع (العضو / ولي الأمر 1)", "sig2": "التوقيع (ولي الأمر 2 — للأطفال دون 15 عاماً)", "adminBox": "خاص بإدارة المركز — تاريخ الاستلام / المسجّل", "fWdTitle": "نموذج الانسحاب من العضوية (Utmeldingsskjema)", "fWdSub": "استخدم هذا النموذج في حال رغبتك بالانسحاب و/أو سحب عضوية أطفالك دون 15 عاماً من مركز نور الثقافي – هارستاد وفق القانون النرويجي.", "fWdKidsHead": "الأطفال دون 15 عاماً المنسحبون مع الوالدين (اختياري):", "lblReason": "السبب / ملاحظة (اختياري)", "chkWdConf": "أؤكّد بموجب هذا رغبتي بالانسحاب من عضوية مركز نور الثقافي – هارستاد، وأطلب إنهاء العضوية وتأكيد ذلك."}, "so": {"welcomeTitle": "Ku soo dhowow Xubinnimada Nor Kultursenter Harstad!", "welcomeBody": "Waad ku mahadsan tahay go'aankaaga aad adiga iyo qoyskaagu kaga mid noqonaysaan xarunta. Xubinnimadu waa bilaash, waxayna si toos ah u taageertaa hawlaha carruurta, Dugsiga Quraanka iyo adeegyada masaajidka Harstad.", "tabPaper": "📄 Foomka Warqadda (Soo deji & Daabac)", "tabOnline": "🔐 Xubinnimada Elektaroonigga (BankID)", "frozenTag": "Si ku-meel-gaar ah u joogsatay", "frozenHead": "Xubinnimada Elektaroonigga (BankID) si ku-meel-gaar ah ayaa loo joojiyay", "goPaperBtn": "📄 U gudub Foomka Warqadda (Soo deji & Daabac)", "docReg": "📝 Foomka Is-diiwaangelinta", "docWd": "🚪 Foomka Ka-bixidda", "langRuleNote": "Halkan waxaad foomka ugu akhrisan kartaa afkaaga hooyo, balse PDF-ka la soo dejinayo iyo daabacaaddu mar walba waa af-Noorwiiji rasmi ah (Bokmål).", "togglePrevNo": "🇳🇴 Eeg Noorwiijiga Rasmiga ah", "togglePrevMine": "🌐 Ku eeg afkayga", "modeBlank": "✍️ Foom madhan (gacanta ku qor)", "modePrefill": "⌨️ Buuxi ka hor daabacaadda (100% GDPR)", "prefillPrivNote": "🔒 Xogta aad halkan ku qorto waxaa loo isticmaalaa daabacaaddaada oo keliya, lama diro mana la kaydiyo.", "btnClearFields": "🧹 Nadiifi meelaha", "btnDownloadPdf": "⬇️ Soo deji PDF Rasmi ah (Noorwiiji A4)", "btnPrintA4": "🖨️ Daabac Foomka (Noorwiiji A4)", "btnCustomPdf": "📥 Soo deji PDF-ka Xarunta", "busyPdf": "⏳ Diyaarinaya PDF-ka Noorwiijiga ah (A4)...", "donePdf": "✅ PDF-ka A4 waa diyaar!", "addRowBtn": "➕ Ku dar xubin qoys", "submitWhereHead": "📮 Sida loo gudbiyo foomka saxiixan:", "submitWhereBody": "Ku wareeji masaajidka (Strandgata 19, 9405 Harstad) ama u dir nuqul iskaan ah medlem@norkultursenter.no.", "fRegTitle": "Foomka Is-diiwaangelinta Xubinnimada", "fRegSub": "Taageer Nor Kultursenter Harstad adigoo is-diiwaangelinaya adiga iyo qoyskaaga. Waa bilaash, waxayna caawisaa carruurta iyo masaajidka.", "fRegNb": "FG: Lama oggola inaad isku mar ka diiwaangashanaato laba urur diimeed.", "fCaps": "Fadlan si cad ugu qor XARFO WAAWEYN.", "colNo": "#", "colFn": "Magaca Koowaad", "colLn": "Magaca Aabbaha/Qoyska", "colFnr": "Lambarka Aqoonsiga (11 lambar)", "lblAddr": "Cinwaanka", "lblPostnr": "Koodhka Boostada (4)", "lblPoststed": "Magaalada", "lblKommune": "Degmada", "lblMob": "Telefoonka (8)", "lblEmail": "Iimayl (ikhtiyaari)", "lblDate": "Taariikhda", "chkExcl": "Waxaan xaqiijinayaa inaan dadkan kor ku xusan laga diiwaangelin urur diimeed kale oo Norway ah.", "chkGdpr": "Waxaan ogolahay in Nor Kultursenter Harstad kaydiso xogtan iyadoo raacaysa sharciga iyo GDPR.", "age15Note": "Carruurta 15 jir iyo ka weyn iyagaa is-saxiixa; kuwa ka yar 15 jir waxaa saxiixa labada waalid.", "sig1": "Saxiixa (Xubin / Waalid 1)", "sig2": "Saxiixa (Waalid 2 — carruurta ka yar 15)", "adminBox": "Maamulka — Taariikhda la helay / Qofka diiwaangeliyay", "fWdTitle": "Foomka Ka-bixidda Xubinnimada", "fWdSub": "U isticmaal foomkan haddii aad rabto inaad adiga iyo/ama carruurta ka yar 15 jir ka baxdaan xubinnimada Nor Kultursenter Harstad.", "fWdKidsHead": "Carruurta ka yar 15 jir ee la baxaya (ikhtiyaari):", "lblReason": "Sababta / Faallo (ikhtiyaari)", "chkWdConf": "Waxaan halkaan ku xaqiijinayaa ka-bixidda xubinnimada Nor Kultursenter Harstad."}, "tr": {"welcomeTitle": "Nor Kultursenter Harstad Üyeliğine Hoş Geldiniz!", "welcomeBody": "Kendinizi ve ailenizi merkezimize kaydettirdiğiniz için gönülden teşekkür ederiz. Üyeliğiniz tamamen ücretsizdir; Harstad'daki çocuk ve gençlik faaliyetlerini, Kur'an Okulumuzu ve camimizin çalışmalarını doğrudan destekler.", "tabPaper": "📄 Basılı Form (İndir & Yazdır)", "tabOnline": "🔐 Elektronik Üyelik (BankID)", "frozenTag": "Geçici olarak durduruldu", "frozenHead": "Elektronik Üyelik (BankID) Geçici Olarak Durduruldu", "goPaperBtn": "📄 Basılı Forma Geç (İndir & Yazdır)", "docReg": "📝 Üyelik Kayıt Formu (Innmelding)", "docWd": "🚪 Üyelikten Ayrılma Formu (Utmelding)", "langRuleNote": "Aşağıda tüm alanları kendi dilinizde inceleyebilirsiniz. İndirilen PDF ve A4 çıktısı resmî arşivleme için daima Norveççe (Bokmål) olarak oluşturulur.", "togglePrevNo": "🇳🇴 Resmî Norveççe Önizleme", "togglePrevMine": "🌐 Kendi Dilimde Göster", "modeBlank": "✍️ Boş Form (El Yazısı)", "modePrefill": "⌨️ Yazdırmadan Önce Doldur (Yerel — %100 GDPR)", "prefillPrivNote": "🔒 Gizlilik: Buraya yazdığınız bilgiler yalnızca kendi cihazınızda PDF oluşturmak için kullanılır; asla sunucuya gönderilmez veya kaydedilmez.", "btnClearFields": "🧹 Alanları Temizle", "btnDownloadPdf": "⬇️ Resmî PDF İndir (Norveççe A4)", "btnPrintA4": "🖨️ Formu Yazdır (Norveççe A4)", "btnCustomPdf": "📥 Merkezin Yüklediği PDF'yi İndir", "busyPdf": "⏳ Resmî Norveççe A4 PDF hazırlanıyor...", "donePdf": "✅ Resmî Norveççe A4 PDF hazır!", "addRowBtn": "➕ Aile Üyesi Ekle", "submitWhereHead": "📮 İmzalı formun teslimi:", "submitWhereBody": "İmzalı formu camiye teslim edebilir (Strandgata 19, 9405 Harstad) veya taranmış kopyasını medlem@norkultursenter.no adresine gönderebilirsiniz.", "fRegTitle": "Üyelik Kayıt Formu (Innmeldingsskjema)", "fRegSub": "Kendinizi ve ailenizi kaydederek Nor Kultursenter Harstad'a destek olun. Tamamen ücretsizdir; çocuk faaliyetlerini ve camimizi destekler.", "fRegNb": "Not: Norveç'te aynı anda iki farklı dinî veya inanç topluluğuna kayıtlı olamazsınız.", "fCaps": "Lütfen BÜYÜK HARFLERLE okunaklı yazınız.", "colNo": "#", "colFn": "Ad", "colLn": "Soyad", "colFnr": "Kimlik No / Personnummer (11 hane)", "lblAddr": "Adres", "lblPostnr": "Posta Kodu (4)", "lblPoststed": "Şehir", "lblKommune": "Belediye", "lblMob": "Cep Tel (8)", "lblEmail": "E-posta (isteğe bağlı)", "lblDate": "Tarih", "chkExcl": "Yukarıdaki kişilerin Norveç'te başka bir dinî/inanç topluluğuna kayıtlı olmadığını beyan ederim.", "chkGdpr": "Bilgilerin Trossamfunnsloven ve GDPR kapsamında Nor Kultursenter Harstad tarafından işlenmesini onaylıyorum.", "age15Note": "15 yaş ve üzeri bireyler kendileri imzalar. 15 yaş altı çocuklar için velayet sahibi her iki ebeveynin imzası gerekir.", "sig1": "İmza (Üye / Veli 1)", "sig2": "İmza (Veli 2 — 15 yaş altı çocuklar için)", "adminBox": "Yönetim İçin — Teslim Tarihi / Kaydeden", "fWdTitle": "Üyelikten Ayrılma Formu (Utmeldingsskjema)", "fWdSub": "Nor Kultursenter Harstad üyeliğinden kendiniz ve/veya 15 yaş altı çocuklarınız için ayrılmak üzere bu formu kullanabilirsiniz.", "fWdKidsHead": "Birlikte ayrılan 15 yaş altı çocuklar (isteğe bağlı):", "lblReason": "Neden / Not (isteğe bağlı)", "chkWdConf": "Nor Kultursenter Harstad üyeliğinden ayrıldığımı beyan eder, yazılı onay talep ederim."}, "ku": {"welcomeTitle": "Bi xêr hatî bo Endamtiya Nor Kultursenter Harstad!", "welcomeBody": "Spas ji dil ji bo tomarkirina te û malbata te li navenda me. Endamtî bi tevahî bêpere ye û rasterast piştgiriya çalakiyên zarokan, Dibistana Quranê û xizmetên mizgeftê li Harstadê dike.", "tabPaper": "📄 Forma Kaxezî (Daxe & Çap bike)", "tabOnline": "🔐 Endamtiya Elektronîk (BankID)", "frozenTag": "Bi demkî rawestiyaye", "frozenHead": "Endamtiya Elektronîk (BankID) bi demkî hatiye rawestandin", "goPaperBtn": "📄 Biçe Forma Kaxezî (Daxe & Çap bike)", "docReg": "📝 Forma Tomarkirinê (Innmelding)", "docWd": "🚪 Forma Derketinê (Utmelding)", "langRuleNote": "Hûn dikarin hemû beşan li jêr bi zimanê xwe bixwînin, lê belê PDF-ya ku tê daxistin her dem bi Norwêcî ya fermî (Bokmål) ye.", "togglePrevNo": "🇳🇴 Pêşdîtina Norwêcî ya Fermî", "togglePrevMine": "🌐 Bi zimanê min nîşan bide", "modeBlank": "✍️ Forma Vala (bi dest)", "modePrefill": "⌨️ Berî çapkirinê dagire (100% GDPR)", "prefillPrivNote": "🔒 Nepenîtî: Agahiyên vir tenê li ser cîhaza te PDF çêdikin û qet nayên şandin ser înternetê.", "btnClearFields": "🧹 Qadan paqij bike", "btnDownloadPdf": "⬇️ PDF-ya Fermî Daxe (Norwêcî A4)", "btnPrintA4": "🖨️ Formê Çap bike (Norwêcî A4)", "btnCustomPdf": "📥 PDF-ya Navendê Daxe", "busyPdf": "⏳ PDF-ya A4 ya Norwêcî tê amadekirin...", "donePdf": "✅ PDF-ya A4 amade ye!", "addRowBtn": "➕ Endamê malbatê zêde bike", "submitWhereHead": "📮 Rêya radestkirina forma îmzekirî:", "submitWhereBody": "Li mizgeftê radest bike (Strandgata 19, 9405 Harstad) an skanek zelal bişîne medlem@norkultursenter.no.", "fRegTitle": "Forma Tomarkirina Endamtiyê", "fRegSub": "Bi tomarkirina xwe û malbata xwe piştgiriya Nor Kultursenter Harstad bike. Bêpere ye û alîkariya zarokan û mizgeftê dike.", "fRegNb": "Têbînî: Hûn nikarin di heman demê de li du civakên olî werin tomarkirin.", "fCaps": "Ji kerema xwe bi TÎPÊN MEZIN zelal binivîsin.", "colNo": "#", "colFn": "Nav", "colLn": "Paşnav", "colFnr": "Jimareya Nasnameyê (11 reqem)", "lblAddr": "Navnîşan", "lblPostnr": "Koda Postê (4)", "lblPoststed": "Bajar", "lblKommune": "Şaredarî", "lblMob": "Mobîl (8)", "lblEmail": "E-peyam (bijarte)", "lblDate": "Dîrok", "chkExcl": "Ez piştrast dikim ku kesên li jor li tu civakeke olî ya din li Norwêcê nehatine tomarkirin.", "chkGdpr": "Ez razî me ku Nor Kultursenter Harstad van agahiyan li gorî qanûn û GDPR tomar bike.", "age15Note": "Zarokên 15 salî û jortir bixwe îmze dikin. Ji bo zarokên bin 15 salî îmzeya her du dêûbavan pêwîst e.", "sig1": "Îmze (Endam / Dêûbav 1)", "sig2": "Îmze (Dêûbav 2 — bin 15 salî)", "adminBox": "Ji bo Rêveberiyê — Dîrok / Tomarker", "fWdTitle": "Forma Derketina ji Endamtiyê", "fWdSub": "Vê formê bikar bînin heke hûn dixwazin xwe û/an zarokên bin 15 salî ji Nor Kultursenter Harstad derxin.", "fWdKidsHead": "Zarokên bin 15 salî yên ku derdikevin (bijarte):", "lblReason": "Sedem / Têbînî (bijarte)", "chkWdConf": "Ez derketina ji endamtiya Nor Kultursenter Harstad piştrast dikim."}, "ur": {"welcomeTitle": "نور کلچرل سینٹر ہارسٹاڈ کی رکنیت میں خوش آمدید!", "welcomeBody": "آپ اور آپ کے خاندان کی جانب سے مرکز میں شمولیت کے عزم پر ہم تہہ دل سے شکر گزار ہیں۔ رکنیت بالکل مفت ہے اور اس سے ہارسٹاڈ میں بچوں و نوجوانوں کی سرگرمیوں، قرآن اسکول اور مسجد کے خدمات کی براہِ راست سرپرستی ہوتی ہے۔", "tabPaper": "📄 کاغذی فارم (ڈاؤن لوڈ اور پرنٹ)", "tabOnline": "🔐 الیکٹرانک رکنیت (BankID)", "frozenTag": "عارضی طور پر معطل", "frozenHead": "الیکٹرانک رکنیت (BankID) عارضی طور پر معطل ہے", "goPaperBtn": "📄 کاغذی فارم پر جائیں (ڈاؤن لوڈ اور پرنٹ)", "docReg": "📝 رکنیت کا اندراج فارم (Innmelding)", "docWd": "🚪 رکنیت سے دستبرداری فارم (Utmelding)", "langRuleNote": "آپ سہولت کے لیے پورا فارم نیچے اپنی زبان میں دیکھ سکتے ہیں، جبکہ ڈاؤن لوڈ ہونے والی PDF اور پرنٹ ہمیشہ سرکاری نارویجین (Bokmål) زبان میں ہوگی۔", "togglePrevNo": "🇳🇴 سرکاری نارویجین دیکھیں", "togglePrevMine": "🌐 میری زبان میں دیکھیں", "modeBlank": "✍️ خالی فارم (ہاتھ سے لکھنے کے لیے)", "modePrefill": "⌨️ پرنٹ سے پہلے پُر کریں (مقامی — 100% GDPR)", "prefillPrivNote": "🔒 رازداری: یہاں لکھی گئی معلومات صرف آپ کے آلے پر PDF بنانے کے لیے استعمال ہوتی ہیں اور کبھی انٹرنیٹ پر نہیں بھیجی جاتیں۔", "btnClearFields": "🧹 خانے صاف کریں", "btnDownloadPdf": "⬇️ سرکاری PDF ڈاؤن لوڈ کریں (نارویجین A4)", "btnPrintA4": "🖨️ فارم پرنٹ کریں (نارویجین A4)", "btnCustomPdf": "📥 سینٹر کی اپ لوڈ کردہ PDF ڈاؤن لوڈ کریں", "busyPdf": "⏳ سرکاری نارویجین A4 PDF تیار ہو رہی ہے...", "donePdf": "✅ نارویجین A4 PDF تیار ہے!", "addRowBtn": "➕ خاندان کا فرد شامل کریں", "submitWhereHead": "📮 دستخط شدہ فارم جمع کرانے کا طریقہ:", "submitWhereBody": "دستخط شدہ فارم مسجد (Strandgata 19, 9405 Harstad) میں جمع کرائیں یا صاف اسکین کاپی medlem@norkultursenter.no پر ای میل کریں۔", "fRegTitle": "رکنیت کا اندراج فارم (Innmeldingsskjema)", "fRegSub": "اپنے اور اپنے خاندان کے اندراج سے نور کلچرل سینٹر ہارسٹاڈ کی حمایت کریں۔ یہ بالکل مفت ہے اور بچوں و مسجد کی سرگرمیوں میں مددگار ہے۔", "fRegNb": "نوٹ: آپ ناروے میں ایک ہی وقت میں دو مذہبی جماعتوں میں رجسٹرڈ نہیں ہو سکتے۔", "fCaps": "براہ کرم واضح بڑے لاطینی حروف (STORE BOKSTAVER) میں لکھیں۔", "colNo": "#", "colFn": "پہلا نام", "colLn": "خاندانی نام", "colFnr": "قومی شناختی نمبر (11 ہندسے)", "lblAddr": "پتہ", "lblPostnr": "پوسٹل کوڈ (4)", "lblPoststed": "شہر", "lblKommune": "میونسپلٹی", "lblMob": "موبائل نمبر (8)", "lblEmail": "ای میل (اختیاری)", "lblDate": "تاریخ", "chkExcl": "میں تصدیق کرتا/کرتی ہوں کہ درج بالا افراد ناروے میں کسی اور مذہبی جماعت میں رجسٹرڈ نہیں ہیں۔", "chkGdpr": "میں قانون اور GDPR کے مطابق نور کلچرل سینٹر ہارسٹاڈ کو اس ڈیٹا کو محفوظ کرنے کی اجازت دیتا/دیتی ہوں۔", "age15Note": "15 سال یا اس سے زیادہ عمر کے افراد خود دستخط کرتے ہیں۔ 15 سال سے کم عمر بچوں کے لیے دونوں والدین/سرپرستوں کے دستخط ضروری ہیں۔", "sig1": "دستخط (رکن / سرپرست 1)", "sig2": "دستخط (سرپرست 2 — 15 سال سے کم عمر بچوں کے لیے)", "adminBox": "انتظامیہ کے لیے — تاریخ وصولی / اندراج کنندہ", "fWdTitle": "رکنیت سے دستبرداری کا فارم (Utmeldingsskjema)", "fWdSub": "اگر آپ خود اور/یا 15 سال سے کم عمر بچوں کی رکنیت ختم کرنا چاہتے ہیں تو یہ فارم استعمال کریں۔", "fWdKidsHead": "15 سال سے کم عمر بچے جو ساتھ دستبردار ہو رہے ہیں (اختیاری):", "lblReason": "وجہ / تبصرہ (اختیاری)", "chkWdConf": "میں نور کلچرل سینٹر ہارسٹاڈ کی رکنیت سے دستبرداری کی تصدیق کرتا/کرتی ہوں۔"}, "fa": {"welcomeTitle": "به عضویت در مرکز فرهنگی نور هارستاد صمیمانه خوش آمدید!", "welcomeBody": "از شما و خانواده محترمتان برای پیوستن به مرکز سپاسگزاریم. عضویت کاملاً رایگان است و مستقیماً از برنامه‌های کودکان و نوجوانان، مکتب قرآن و فعالیت‌های مسجد ما در هارستاد حمایت می‌کند.", "tabPaper": "📄 فرم کاغذی (دانلود و چاپ)", "tabOnline": "🔐 عضویت الکترونیک (BankID)", "frozenTag": "موقتاً غیرفعال", "frozenHead": "بخش عضویت الکترونیک (BankID) موقتاً غیرفعال است", "goPaperBtn": "📄 رفتن به بخش فرم کاغذی (دانلود و چاپ)", "docReg": "📝 فرم ثبت‌نام عضویت (Innmelding)", "docWd": "🚪 فرم انصراف از عضویت (Utmelding)", "langRuleNote": "شما می‌توانید تمام بخش‌های فرم را به زبان خودتان در زیر مشاهده کنید، اما فایل PDF و نسخه چاپی همیشه به زبان رسمی نروژی (Bokmål) تولید می‌شود.", "togglePrevNo": "🇳🇴 مشاهده متن رسمی نروژی", "togglePrevMine": "🌐 نمایش به زبان من", "modeBlank": "✍️ فرم خالی (برای نوشتن با دست)", "modePrefill": "⌨️ تکمیل پیش از چاپ (محلی — ۱۰۰٪ GDPR)", "prefillPrivNote": "🔒 حریم خصوصی: اطلاعات واردشده فقط روی دستگاه خودتان برای تولید PDF استفاده می‌شود و هرگز به اینترنت ارسال یا ذخیره نمی‌شود.", "btnClearFields": "🧹 پاک کردن فیلدها", "btnDownloadPdf": "⬇️ دانلود PDF رسمی به نروژی (A4)", "btnPrintA4": "🖨️ چاپ فرم به نروژی (A4)", "btnCustomPdf": "📥 دانلود فایل PDF بارگذاری‌شده مرکز", "busyPdf": "⏳ در حال تولید فایل PDF رسمی نروژی (A4)...", "donePdf": "✅ فایل PDF رسمی نروژی آماده است!", "addRowBtn": "➕ افزودن عضو خانواده", "submitWhereHead": "📮 نحوه تحویل فرم امضاشده:", "submitWhereBody": "فرم امضاشده را در مسجد تحویل دهید (Strandgata 19, 9405 Harstad) یا نسخه اسکن‌شده واضح را به medlem@norkultursenter.no ارسال کنید.", "fRegTitle": "فرم ثبت‌نام عضویت (Innmeldingsskjema)", "fRegSub": "با ثبت‌نام خود و خانواده‌تان از مرکز فرهنگی نور هارستاد حمایت کنید. عضویت رایگان است و از فعالیت‌های کودکان و مسجد پشتیبانی می‌کند.", "fRegNb": "توجه: هم‌زمان نمی‌توان در دو جامعه دینی در نروژ عضو بود.", "fCaps": "لطفاً خوانا و با حروف بزرگ لاتین (STORE BOKSTAVER) بنویسید.", "colNo": "#", "colFn": "نام", "colLn": "نام خانوادگی", "colFnr": "شماره ملی نروژی (۱۱ رقم)", "lblAddr": "نشانی", "lblPostnr": "کد پستی (۴ رقم)", "lblPoststed": "شهر", "lblKommune": "شهرداری", "lblMob": "شماره موبایل (۸ رقم)", "lblEmail": "ایمیل (اختیاری)", "lblDate": "تاریخ", "chkExcl": "تأیید می‌کنم افراد فوق در هیچ جامعه دینی دیگری در نروژ ثبت‌نام نشده‌اند.", "chkGdpr": "موافقم مرکز فرهنگی نور هارستاد این اطلاعات را مطابق قانون جوامع دینی و GDPR ذخیره کند.", "age15Note": "افراد ۱۵ سال به بالا خود امضا می‌کنند. برای کودکان زیر ۱۵ سال امضای هر دو والد/سرپرست الزامی است.", "sig1": "امضا (عضو / ولی ۱)", "sig2": "امضا (ولی ۲ — برای کودکان زیر ۱۵ سال)", "adminBox": "ویژه مدیریت — تاریخ دریافت / ثبت‌کننده", "fWdTitle": "فرم انصراف از عضویت (Utmeldingsskjema)", "fWdSub": "برای انصراف خود و/یا کودکان زیر ۱۵ سال از عضویت مرکز فرهنگی نور هارستاد از این فرم استفاده کنید.", "fWdKidsHead": "کودکان زیر ۱۵ سال همراه در انصراف (اختیاری):", "lblReason": "دلیل / یادداشت (اختیاری)", "chkWdConf": "بدین‌وسیله انصراف خود را از عضویت مرکز فرهنگی نور هارستاد تأیید می‌کنم."}, "ps": {"welcomeTitle": "د هارسټاډ نور کلتوري مرکز غړیتوب ته ښه راغلاست!", "welcomeBody": "ستاسو او ستاسو د درنې کورنۍ له ګډون څخه د زړه له کومې مننه کوو. غړیتوب په بشپړه توګه وړیا دی او په مستقیمه توګه د ماشومانو فعالیتونو، د قرآن مدرسې او د جومات د خدمتونو ملاتړ کوي.", "tabPaper": "📄 کاغذي فورمه (ډاونلوډ او چاپ)", "tabOnline": "🔐 برېښنایي غړیتوب (BankID)", "frozenTag": "لنډمهاله تړل شوی", "frozenHead": "برېښنایي غړیتوب (BankID) په لنډمهاله توګه تړل شوی دی", "goPaperBtn": "📄 کاغذي فورمې ته لاړ شئ (ډاونلوډ او چاپ)", "docReg": "📝 د غړیتوب د نوم‌لیکنې فورمه", "docWd": "🚪 د غړیتوب څخه د وتلو فورمه", "langRuleNote": "تاسو کولای شئ ټوله فورمه لاندې په خپله ژبه ولولئ، خو ډاونلوډ کېدونکی PDF او چاپ تل په رسمي نارویژي ژبه (Bokmål) وي.", "togglePrevNo": "🇳🇴 رسمي نارویژي بڼه وګورئ", "togglePrevMine": "🌐 زما په ژبه وښایاست", "modeBlank": "✍️ تشه فورمه (په لاس لیکلو لپاره)", "modePrefill": "⌨️ له چاپ مخکې ډکه کړئ (محلي — 100% GDPR)", "prefillPrivNote": "🔒 محرمیت: دلته لیکل شوي معلومات یوازې ستاسو پر وسیله PDF جوړوي او هېڅکله انټرنېټ ته نه لېږل کېږي.", "btnClearFields": "🧹 خانې پاکې کړئ", "btnDownloadPdf": "⬇️ رسمي PDF ډاونلوډ کړئ (نارویژي A4)", "btnPrintA4": "🖨️ فورمه چاپ کړئ (نارویژي A4)", "btnCustomPdf": "📥 د مرکز پورته شوی PDF ډاونلوډ کړئ", "busyPdf": "⏳ رسمي نارویژي A4 PDF چمتو کېږي...", "donePdf": "✅ رسمي نارویژي A4 PDF چمتو شو!", "addRowBtn": "➕ د کورنۍ غړی زیات کړئ", "submitWhereHead": "📮 د لاسلیک شوې فورمې د سپارلو لاره:", "submitWhereBody": "لاسلیک شوې فورمه په جومات کې وسپارئ (Strandgata 19, 9405 Harstad) یا روښانه سکن کاپي medlem@norkultursenter.no ته ولېږئ.", "fRegTitle": "د غړیتوب د نوم‌لیکنې فورمه (Innmeldingsskjema)", "fRegSub": "د خپل ځان او کورنۍ په ثبتولو سره د هارسټاډ نور کلتوري مرکز ملاتړ وکړئ. دا وړیا دی او د ماشومانو او جومات فعالیتونو ته ګټه رسوي.", "fRegNb": "یادونه: تاسو په ناروې کې په یوه وخت کې په دوو دیني ټولنو کې ثبت کېدای نه شئ.", "fCaps": "مهرباني وکړئ په غټو لاتیني تورو (STORE BOKSTAVER) روښانه ولیکئ.", "colNo": "#", "colFn": "نوم", "colLn": "تخلص / کورنی نوم", "colFnr": "ملي پېژندنې شمېره (۱۱ عدده)", "lblAddr": "پته", "lblPostnr": "پوستي کوډ (۴)", "lblPoststed": "ښار", "lblKommune": "ښاروالي", "lblMob": "موبایل شمېره (۸)", "lblEmail": "برېښنالیک (اختیاري)", "lblDate": "نېټه", "chkExcl": "زه تاییدوم چې پورتني کسان په ناروې کې په بله دیني ټولنه کې ثبت نه دي.", "chkGdpr": "زه موافق یم چې د هارسټاډ نور کلتوري مرکز دا معلومات د قانون او GDPR له مخې وساتي.", "age15Note": "۱۵ کلن او له دې پورته کسان خپله لاسلیک کوي. له ۱۵ کلنۍ کم ماشومانو لپاره د دواړو والدینو لاسلیک اړین دی.", "sig1": "لاسلیک (غړی / ولي ۱)", "sig2": "لاسلیک (ولي ۲ — له ۱۵ کلنۍ کم ماشومانو لپاره)", "adminBox": "د ادارې لپاره — د ترلاسه کولو نېټه / ثبتوونکی", "fWdTitle": "له غړیتوب څخه د وتلو فورمه (Utmeldingsskjema)", "fWdSub": "که غواړئ خپل ځان او/یا له ۱۵ کلنۍ کم ماشومان د مرکز له غړیتوب وباسئ، دا فورمه وکاروئ.", "fWdKidsHead": "له ۱۵ کلنۍ کم ماشومان چې یوځای وځي (اختیاري):", "lblReason": "لامل / یادونه (اختیاري)", "chkWdConf": "زه د هارسټاډ نور کلتوري مرکز له غړیتوب څخه د وتلو تایید کوم."}};
+  const MEM_PAPER_I18N = {"nb": {"welcomeTitle": "Hjertelig velkommen som medlem i Nor Kultursenter Harstad!", "welcomeBody": "Tusen takk for at du vurderer å melde deg og din familie inn hos oss. Ditt medlemskap er helt gratis og betyr enormt mye — det støtter direkte barne- og ungdomsaktiviteter, Koranskolen og moskeens daglige og sesongbaserte arbeid i Harstad.", "tabPaper": "📄 Papirskjema (last ned & skriv ut)", "tabOnline": "🔐 Elektronisk medlemskap (BankID)", "frozenTag": "Midlertidig pauset", "frozenHead": "Elektronisk innmelding (BankID) er midlertidig pauset", "goPaperBtn": "📄 Gå til papirskjema (last ned & skriv ut)", "docReg": "📝 Innmeldingsskjema (Registrering)", "docWd": "🚪 Utmeldingsskjema", "langRuleNote": "Du kan lese og gjennomgå hele skjemaet på ditt eget språk nedenfor. PDF-filen og utskriften som lastes ned er alltid på offisielt norsk (bokmål) for arkivering hos senteret og norske myndigheter.", "togglePrevNo": "🇳🇴 Vis norsk originaltekst", "togglePrevMine": "🌐 Vis på mitt språk", "modeBlank": "✍️ Tomt skjema (håndskrift)", "modePrefill": "⌨️ Fyll ut før utskrift (lokalt — 100 % GDPR)", "prefillPrivNote": "🔒 Personvern: Opplysningene du skriver her brukes KUN til å skrive ut din egen PDF-fil på din enhet og sendes aldri til internett eller lagres på server.", "btnClearFields": "🧹 Tøm feltene", "btnDownloadPdf": "⬇️ Last ned offisiell PDF (norsk A4)", "btnPrintA4": "🖨️ Skriv ut skjema (norsk A4)", "btnCustomPdf": "📥 Last ned senterets opplastede PDF", "busyPdf": "⏳ Genererer utskriftsklar norsk A4-PDF...", "donePdf": "✅ Norsk A4-PDF er klar!", "addRowBtn": "➕ Legg til familiemedlem", "submitWhereHead": "📮 Slik leverer du det signerte skjemaet:", "submitWhereBody": "Lever skjemaet i moskeen (Strandgata 19, 9405 Harstad) eller send et tydelig bilde / skannet kopi til medlem@norkultursenter.no.", "fRegTitle": "Innmeldingsskjema / Registreringsskjema", "fRegSub": "Støtt Nor Kultursenter Harstad ved å registrere deg og din familie. Det koster ingenting, og støtter direkte barnas aktiviteter og moskeen.", "fRegNb": "NB: Du/dere kan ikke være registrert i to trossamfunn eller livssynssamfunn samtidig.", "fCaps": "Vennligst skriv tydelig med STORE BOKSTAVER.", "colNo": "#", "colFn": "Fornavn", "colLn": "Etternavn", "colFnr": "Fødselsnummer (11 siffer)", "lblAddr": "Adresse", "lblPostnr": "Postnr. (4 siffer)", "lblPoststed": "Poststed", "lblKommune": "Kommune", "lblMob": "Mobilnr. (8 siffer)", "lblEmail": "E-post (valgfritt)", "lblDate": "Dato", "chkExcl": "Jeg bekrefter at personene ovenfor ikke er registrert i et annet trossamfunn/livssynssamfunn i Norge.", "chkGdpr": "Jeg samtykker til at Nor Kultursenter Harstad lagrer og behandler opplysningene etter trossamfunnsloven og GDPR.", "age15Note": "Barn fra fylte 15 år melder seg inn selv. For barn under 15 år kreves underskrift fra begge foresatte med foreldreansvar (eller én ved eneforeldreansvar).", "sig1": "Underskrift (medlem / foresatt 1)", "sig2": "Underskrift (foresatt 2 — ved barn under 15 år)", "adminBox": "For administrasjonen — Mottatt dato / Registrert av", "fWdTitle": "Utmeldingsskjema", "fWdSub": "Bruk dette skjemaet dersom du ønsker å melde deg og/eller barn under 15 år ut av Nor Kultursenter Harstad i henhold til trossamfunnsloven.", "fWdKidsHead": "Barn under 15 år som meldes ut sammen med foresatte (valgfritt):", "lblReason": "Årsak / merknad (valgfritt)", "chkWdConf": "Jeg bekrefter herved utmelding fra Nor Kultursenter Harstad, og ber om at medlemskapet avsluttes og bekreftes skriftlig.", "newcomerHead": "🌟 Ny i Harstad eller har du barn i skolealder?", "newcomerBody": "Utforsk gjerne vår praktiske guide for nykommere i Harstad og meld barna på Koranskolen for helgeundervisning.", "btnGuide": "🧭 Harstad-guiden (Ny i Harstad)", "btnQuranSch": "🎓 Koranskolen"}, "en": {"welcomeTitle": "Warm Welcome as a Member of Nor Kultursenter Harstad!", "welcomeBody": "Thank you sincerely for considering registering yourself and your family with us. Membership is completely free and makes a real difference — it directly supports children's & youth activities, the Quran School, and the mosque's services in Harstad.", "tabPaper": "📄 Paper Form (Download & Print)", "tabOnline": "🔐 Electronic Membership (BankID)", "frozenTag": "Temporarily Paused", "frozenHead": "Electronic Membership (BankID) is Temporarily Paused", "goPaperBtn": "📄 Switch to Paper Form (Download & Print)", "docReg": "📝 Registration Form (Innmelding)", "docWd": "🚪 Withdrawal Form (Utmelding)", "langRuleNote": "You can review every field in your own language below. The downloaded PDF and printed A4 sheet are always generated in official Norwegian (Bokmål) for archiving and Norwegian authorities.", "togglePrevNo": "🇳🇴 View Official Norwegian", "togglePrevMine": "🌐 View in My Language", "modeBlank": "✍️ Blank Form (Handwriting)", "modePrefill": "⌨️ Pre-fill Before Printing (Local — 100% GDPR)", "prefillPrivNote": "🔒 Privacy: Details typed here are used ONLY to generate your A4 PDF on your own device and are never sent over the internet or stored on any server.", "btnClearFields": "🧹 Clear Fields", "btnDownloadPdf": "⬇️ Download Official PDF (Norwegian A4)", "btnPrintA4": "🖨️ Print Form (Norwegian A4)", "btnCustomPdf": "📥 Download Center's Uploaded PDF", "busyPdf": "⏳ Generating print-ready Norwegian A4 PDF...", "donePdf": "✅ Official Norwegian A4 PDF is ready!", "addRowBtn": "➕ Add Family Member", "submitWhereHead": "📮 How to submit the signed form:", "submitWhereBody": "Deliver the signed form at the mosque (Strandgata 19, 9405 Harstad) or email a clear scan to medlem@norkultursenter.no.", "fRegTitle": "Membership Registration Form", "fRegSub": "Support Nor Kultursenter Harstad by registering yourself and your family. It costs nothing and directly supports children's activities and the mosque.", "fRegNb": "NB: You cannot be registered in two religious or life-stance communities in Norway at the same time.", "fCaps": "Please write clearly in BLOCK LETTERS.", "colNo": "#", "colFn": "First Name", "colLn": "Last Name", "colFnr": "National ID (11 digits)", "lblAddr": "Street Address", "lblPostnr": "Postal Code (4 digits)", "lblPoststed": "City / Poststed", "lblKommune": "Municipality", "lblMob": "Mobile No. (8 digits)", "lblEmail": "Email (optional)", "lblDate": "Date", "chkExcl": "I confirm that the persons listed above are not registered in any other faith/life-stance community in Norway.", "chkGdpr": "I consent to Nor Kultursenter Harstad storing and processing this information under the Faith Communities Act and GDPR.", "age15Note": "Youth aged 15+ sign for themselves. Children under 15 require signatures from both legal guardians (or one if sole custody).", "sig1": "Signature (Member / Guardian 1)", "sig2": "Signature (Guardian 2 — for children under 15)", "adminBox": "For Administration — Date Received / Registered By", "fWdTitle": "Membership Withdrawal Form", "fWdSub": "Use this form to withdraw yourself and/or children under 15 from Nor Kultursenter Harstad in accordance with Norwegian law.", "fWdKidsHead": "Children under 15 withdrawing with parents (optional):", "lblReason": "Reason / Comment (optional)", "chkWdConf": "I hereby confirm withdrawal from Nor Kultursenter Harstad and request written confirmation.", "newcomerHead": "🌟 New in Harstad or have school-age children?", "newcomerBody": "Explore our practical Newcomer Guide to Harstad and check out our weekend Quran School classes for children.", "btnGuide": "🧭 Harstad Newcomer Guide", "btnQuranSch": "🎓 Quran School"}, "ar": {"welcomeTitle": "أهلاً ومرحباً بك عضواً كريماً في مركز نور الثقافي – هارستاد!", "welcomeBody": "نشكر لك ولأسرتك الكريمة مبادرتكم بالانتساب إلى المركز؛ فاشتراككم مجاني تماماً ويمثّل دعماً مباشراً ومباركاً لأنشطة الأطفال والشباب ومدرسة القرآن الكريم، وللأنشطة والخدمات المتنوعة لمسجدنا في هارستاد.", "tabPaper": "📄 العضوية الورقية (تنزيل وطباعة النموذج)", "tabOnline": "🔐 العضوية الإلكترونية (BankID)", "frozenTag": "موقوفة مؤقتاً", "frozenHead": "قسم العضوية الإلكترونية (BankID) موقوف مؤقتاً", "goPaperBtn": "📄 الانتقال إلى العضوية الورقية (تنزيل وطباعة النموذج)", "docReg": "📝 نموذج التسجيل للعضوية (Innmelding)", "docWd": "🚪 نموذج الانسحاب (Utmelding)", "langRuleNote": "يمكنك الاطلاع على كامل بنود النموذج بلغتك العربية أدناه لسهولة الفهم، بينما يُصدَّر ملف PDF والورقة المطبوعة دائماً باللغة النرويجية الرسمية (Bokmål) لاعتمادها وأرشفتها رسمياً.", "togglePrevNo": "🇳🇴 معاينة النص النرويجي الرسمي", "togglePrevMine": "🌐 العرض بلغتي", "modeBlank": "✍️ طباعة نموذج فارغ للتعبئة اليدوية", "modePrefill": "⌨️ تعبئة البيانات قبل الطباعة (محلياً — 100% GDPR)", "prefillPrivNote": "🔒 حماية الخصوصية: البيانات التي تكتبها هنا تُستخدم فقط لطباعة ورقتك بوضوح على جهازك ولا تُرسَل للإنترنت ولا تُحفَظ على أي خادم.", "btnClearFields": "🧹 مسح الحقول", "btnDownloadPdf": "⬇️ تنزيل النموذج PDF بالنرويجية (A4)", "btnPrintA4": "🖨️ طباعة النموذج بالنرويجية (A4)", "btnCustomPdf": "📥 تنزيل ملف PDF المرفوع من الإدارة", "busyPdf": "⏳ جارٍ تجهيز ملف PDF الرسمي بالنرويجية (A4)...", "donePdf": "✅ ملف PDF الرسمي بالنرويجية جاهز!", "addRowBtn": "➕ إضافة فرد من الأسرة", "submitWhereHead": "📮 طريقة تسليم النموذج بعد التوقيع:", "submitWhereBody": "يُسلَّم النموذج الموقّع ورقياً في المسجد (Strandgata 19, 9405 Harstad) أو تُرسل نسخة ممسوحة ضوئياً بوضوح إلى البريد medlem@norkultursenter.no.", "fRegTitle": "نموذج التسجيل للعضوية (Innmeldingsskjema)", "fRegSub": "ادعم مركز نور الثقافي بهارستاد عبر تسجيلك وتسجيل أسرتك. العضوية مجانية تماماً وتدعم مباشرةً أنشطة الأطفال والمسجد.", "fRegNb": "ملاحظة قانونية: لا يجوز التسجيل في مجتمعَين دينيَّين أو فكريَّين في النرويج في وقت واحد.", "fCaps": "يرجى الكتابة بوضوح بالأحرف اللاتينية الكبيرة (STORE BOKSTAVER).", "colNo": "#", "colFn": "الاسم الأول", "colLn": "اسم العائلة", "colFnr": "الرقم الوطني النرويجي (11 خانة)", "lblAddr": "العنوان (الشارع ورقم المنزل)", "lblPostnr": "الرمز البريدي (4 أرقام)", "lblPoststed": "المدينة", "lblKommune": "البلدية", "lblMob": "رقم الجوال (8 أرقام)", "lblEmail": "البريد الإلكتروني (اختياري)", "lblDate": "التاريخ", "chkExcl": "أُقرّ بأن الأشخاص المذكورين أعلاه غير مسجّلين في أي مجتمع ديني أو فكري آخر في النرويج.", "chkGdpr": "أوافق على حفظ ومعالجة بياناتي لدى مركز نور الثقافي وفق قانون الجماعات الدينية ولائحة حماية البيانات (GDPR).", "age15Note": "من بلغ 15 عاماً فأكثر يوقّع لنفسه. أما الأطفال دون 15 عاماً فيلزم توقيع كلا الوالدين أصحاب الولاية (أو أحدهما في حال الولاية المنفردة).", "sig1": "التوقيع (العضو / ولي الأمر 1)", "sig2": "التوقيع (ولي الأمر 2 — للأطفال دون 15 عاماً)", "adminBox": "خاص بإدارة المركز — تاريخ الاستلام / المسجّل", "fWdTitle": "نموذج الانسحاب من العضوية (Utmeldingsskjema)", "fWdSub": "استخدم هذا النموذج في حال رغبتك بالانسحاب و/أو سحب عضوية أطفالك دون 15 عاماً من مركز نور الثقافي – هارستاد وفق القانون النرويجي.", "fWdKidsHead": "الأطفال دون 15 عاماً المنسحبون مع الوالدين (اختياري):", "lblReason": "السبب / ملاحظة (اختياري)", "chkWdConf": "أؤكّد بموجب هذا رغبتي بالانسحاب من عضوية مركز نور الثقافي – هارستاد، وأطلب إنهاء العضوية وتأكيد ذلك.", "newcomerHead": "🌟 هل أنت قادم جديد إلى هارستاد أو لديك أطفال؟", "newcomerBody": "ندعوك للاطلاع على «دليل القادم الجديد في هارستاد» للخدمات والمدارس، والتعرّف على برامج «مدرسة القرآن الكريم» للأطفال.", "btnGuide": "🧭 دليل القادم الجديد في هارستاد", "btnQuranSch": "🎓 مدرسة القرآن الكريم"}, "so": {"welcomeTitle": "Ku soo dhowow Xubinnimada Nor Kultursenter Harstad!", "welcomeBody": "Waad ku mahadsan tahay go'aankaaga aad adiga iyo qoyskaagu kaga mid noqonaysaan xarunta. Xubinnimadu waa bilaash, waxayna si toos ah u taageertaa hawlaha carruurta, Dugsiga Quraanka iyo adeegyada masaajidka Harstad.", "tabPaper": "📄 Foomka Warqadda (Soo deji & Daabac)", "tabOnline": "🔐 Xubinnimada Elektaroonigga (BankID)", "frozenTag": "Si ku-meel-gaar ah u joogsatay", "frozenHead": "Xubinnimada Elektaroonigga (BankID) si ku-meel-gaar ah ayaa loo joojiyay", "goPaperBtn": "📄 U gudub Foomka Warqadda (Soo deji & Daabac)", "docReg": "📝 Foomka Is-diiwaangelinta", "docWd": "🚪 Foomka Ka-bixidda", "langRuleNote": "Halkan waxaad foomka ugu akhrisan kartaa afkaaga hooyo, balse PDF-ka la soo dejinayo iyo daabacaaddu mar walba waa af-Noorwiiji rasmi ah (Bokmål).", "togglePrevNo": "🇳🇴 Eeg Noorwiijiga Rasmiga ah", "togglePrevMine": "🌐 Ku eeg afkayga", "modeBlank": "✍️ Foom madhan (gacanta ku qor)", "modePrefill": "⌨️ Buuxi ka hor daabacaadda (100% GDPR)", "prefillPrivNote": "🔒 Xogta aad halkan ku qorto waxaa loo isticmaalaa daabacaaddaada oo keliya, lama diro mana la kaydiyo.", "btnClearFields": "🧹 Nadiifi meelaha", "btnDownloadPdf": "⬇️ Soo deji PDF Rasmi ah (Noorwiiji A4)", "btnPrintA4": "🖨️ Daabac Foomka (Noorwiiji A4)", "btnCustomPdf": "📥 Soo deji PDF-ka Xarunta", "busyPdf": "⏳ Diyaarinaya PDF-ka Noorwiijiga ah (A4)...", "donePdf": "✅ PDF-ka A4 waa diyaar!", "addRowBtn": "➕ Ku dar xubin qoys", "submitWhereHead": "📮 Sida loo gudbiyo foomka saxiixan:", "submitWhereBody": "Ku wareeji masaajidka (Strandgata 19, 9405 Harstad) ama u dir nuqul iskaan ah medlem@norkultursenter.no.", "fRegTitle": "Foomka Is-diiwaangelinta Xubinnimada", "fRegSub": "Taageer Nor Kultursenter Harstad adigoo is-diiwaangelinaya adiga iyo qoyskaaga. Waa bilaash, waxayna caawisaa carruurta iyo masaajidka.", "fRegNb": "FG: Lama oggola inaad isku mar ka diiwaangashanaato laba urur diimeed.", "fCaps": "Fadlan si cad ugu qor XARFO WAAWEYN.", "colNo": "#", "colFn": "Magaca Koowaad", "colLn": "Magaca Aabbaha/Qoyska", "colFnr": "Lambarka Aqoonsiga (11 lambar)", "lblAddr": "Cinwaanka", "lblPostnr": "Koodhka Boostada (4)", "lblPoststed": "Magaalada", "lblKommune": "Degmada", "lblMob": "Telefoonka (8)", "lblEmail": "Iimayl (ikhtiyaari)", "lblDate": "Taariikhda", "chkExcl": "Waxaan xaqiijinayaa inaan dadkan kor ku xusan laga diiwaangelin urur diimeed kale oo Norway ah.", "chkGdpr": "Waxaan ogolahay in Nor Kultursenter Harstad kaydiso xogtan iyadoo raacaysa sharciga iyo GDPR.", "age15Note": "Carruurta 15 jir iyo ka weyn iyagaa is-saxiixa; kuwa ka yar 15 jir waxaa saxiixa labada waalid.", "sig1": "Saxiixa (Xubin / Waalid 1)", "sig2": "Saxiixa (Waalid 2 — carruurta ka yar 15)", "adminBox": "Maamulka — Taariikhda la helay / Qofka diiwaangeliyay", "fWdTitle": "Foomka Ka-bixidda Xubinnimada", "fWdSub": "U isticmaal foomkan haddii aad rabto inaad adiga iyo/ama carruurta ka yar 15 jir ka baxdaan xubinnimada Nor Kultursenter Harstad.", "fWdKidsHead": "Carruurta ka yar 15 jir ee la baxaya (ikhtiyaari):", "lblReason": "Sababta / Faallo (ikhtiyaari)", "chkWdConf": "Waxaan halkaan ku xaqiijinayaa ka-bixidda xubinnimada Nor Kultursenter Harstad.", "newcomerHead": "🌟 Ma ku cusub tahay Harstad mise carruur ayaad leedahay?", "newcomerBody": "Eeg hagaha dadka ku cusub Harstad iyo barnaamijyada Dugsiga Quraanka ee carruurta.", "btnGuide": "🧭 Hagaha Harstad (Cusub)", "btnQuranSch": "🎓 Dugsiga Quraanka"}, "tr": {"welcomeTitle": "Nor Kultursenter Harstad Üyeliğine Hoş Geldiniz!", "welcomeBody": "Kendinizi ve ailenizi merkezimize kaydettirdiğiniz için gönülden teşekkür ederiz. Üyeliğiniz tamamen ücretsizdir; Harstad'daki çocuk ve gençlik faaliyetlerini, Kur'an Okulumuzu ve camimizin çalışmalarını doğrudan destekler.", "tabPaper": "📄 Basılı Form (İndir & Yazdır)", "tabOnline": "🔐 Elektronik Üyelik (BankID)", "frozenTag": "Geçici olarak durduruldu", "frozenHead": "Elektronik Üyelik (BankID) Geçici Olarak Durduruldu", "goPaperBtn": "📄 Basılı Forma Geç (İndir & Yazdır)", "docReg": "📝 Üyelik Kayıt Formu (Innmelding)", "docWd": "🚪 Üyelikten Ayrılma Formu (Utmelding)", "langRuleNote": "Aşağıda tüm alanları kendi dilinizde inceleyebilirsiniz. İndirilen PDF ve A4 çıktısı resmî arşivleme için daima Norveççe (Bokmål) olarak oluşturulur.", "togglePrevNo": "🇳🇴 Resmî Norveççe Önizleme", "togglePrevMine": "🌐 Kendi Dilimde Göster", "modeBlank": "✍️ Boş Form (El Yazısı)", "modePrefill": "⌨️ Yazdırmadan Önce Doldur (Yerel — %100 GDPR)", "prefillPrivNote": "🔒 Gizlilik: Buraya yazdığınız bilgiler yalnızca kendi cihazınızda PDF oluşturmak için kullanılır; asla sunucuya gönderilmez veya kaydedilmez.", "btnClearFields": "🧹 Alanları Temizle", "btnDownloadPdf": "⬇️ Resmî PDF İndir (Norveççe A4)", "btnPrintA4": "🖨️ Formu Yazdır (Norveççe A4)", "btnCustomPdf": "📥 Merkezin Yüklediği PDF'yi İndir", "busyPdf": "⏳ Resmî Norveççe A4 PDF hazırlanıyor...", "donePdf": "✅ Resmî Norveççe A4 PDF hazır!", "addRowBtn": "➕ Aile Üyesi Ekle", "submitWhereHead": "📮 İmzalı formun teslimi:", "submitWhereBody": "İmzalı formu camiye teslim edebilir (Strandgata 19, 9405 Harstad) veya taranmış kopyasını medlem@norkultursenter.no adresine gönderebilirsiniz.", "fRegTitle": "Üyelik Kayıt Formu (Innmeldingsskjema)", "fRegSub": "Kendinizi ve ailenizi kaydederek Nor Kultursenter Harstad'a destek olun. Tamamen ücretsizdir; çocuk faaliyetlerini ve camimizi destekler.", "fRegNb": "Not: Norveç'te aynı anda iki farklı dinî veya inanç topluluğuna kayıtlı olamazsınız.", "fCaps": "Lütfen BÜYÜK HARFLERLE okunaklı yazınız.", "colNo": "#", "colFn": "Ad", "colLn": "Soyad", "colFnr": "Kimlik No / Personnummer (11 hane)", "lblAddr": "Adres", "lblPostnr": "Posta Kodu (4)", "lblPoststed": "Şehir", "lblKommune": "Belediye", "lblMob": "Cep Tel (8)", "lblEmail": "E-posta (isteğe bağlı)", "lblDate": "Tarih", "chkExcl": "Yukarıdaki kişilerin Norveç'te başka bir dinî/inanç topluluğuna kayıtlı olmadığını beyan ederim.", "chkGdpr": "Bilgilerin Trossamfunnsloven ve GDPR kapsamında Nor Kultursenter Harstad tarafından işlenmesini onaylıyorum.", "age15Note": "15 yaş ve üzeri bireyler kendileri imzalar. 15 yaş altı çocuklar için velayet sahibi her iki ebeveynin imzası gerekir.", "sig1": "İmza (Üye / Veli 1)", "sig2": "İmza (Veli 2 — 15 yaş altı çocuklar için)", "adminBox": "Yönetim İçin — Teslim Tarihi / Kaydeden", "fWdTitle": "Üyelikten Ayrılma Formu (Utmeldingsskjema)", "fWdSub": "Nor Kultursenter Harstad üyeliğinden kendiniz ve/veya 15 yaş altı çocuklarınız için ayrılmak üzere bu formu kullanabilirsiniz.", "fWdKidsHead": "Birlikte ayrılan 15 yaş altı çocuklar (isteğe bağlı):", "lblReason": "Neden / Not (isteğe bağlı)", "chkWdConf": "Nor Kultursenter Harstad üyeliğinden ayrıldığımı beyan eder, yazılı onay talep ederim.", "newcomerHead": "🌟 Harstad'da yeni misiniz veya çocuklarınız mı var?", "newcomerBody": "Harstad Yeni Gelenler Rehberimizi inceleyebilir ve çocuklarınız için Kur'an Okulu programlarımıza göz atabilirsiniz.", "btnGuide": "🧭 Harstad Rehberi (Yeni Gelenler)", "btnQuranSch": "🎓 Kur'an Okulu"}, "ku": {"welcomeTitle": "Bi xêr hatî bo Endamtiya Nor Kultursenter Harstad!", "welcomeBody": "Spas ji dil ji bo tomarkirina te û malbata te li navenda me. Endamtî bi tevahî bêpere ye û rasterast piştgiriya çalakiyên zarokan, Dibistana Quranê û xizmetên mizgeftê li Harstadê dike.", "tabPaper": "📄 Forma Kaxezî (Daxe & Çap bike)", "tabOnline": "🔐 Endamtiya Elektronîk (BankID)", "frozenTag": "Bi demkî rawestiyaye", "frozenHead": "Endamtiya Elektronîk (BankID) bi demkî hatiye rawestandin", "goPaperBtn": "📄 Biçe Forma Kaxezî (Daxe & Çap bike)", "docReg": "📝 Forma Tomarkirinê (Innmelding)", "docWd": "🚪 Forma Derketinê (Utmelding)", "langRuleNote": "Hûn dikarin hemû beşan li jêr bi zimanê xwe bixwînin, lê belê PDF-ya ku tê daxistin her dem bi Norwêcî ya fermî (Bokmål) ye.", "togglePrevNo": "🇳🇴 Pêşdîtina Norwêcî ya Fermî", "togglePrevMine": "🌐 Bi zimanê min nîşan bide", "modeBlank": "✍️ Forma Vala (bi dest)", "modePrefill": "⌨️ Berî çapkirinê dagire (100% GDPR)", "prefillPrivNote": "🔒 Nepenîtî: Agahiyên vir tenê li ser cîhaza te PDF çêdikin û qet nayên şandin ser înternetê.", "btnClearFields": "🧹 Qadan paqij bike", "btnDownloadPdf": "⬇️ PDF-ya Fermî Daxe (Norwêcî A4)", "btnPrintA4": "🖨️ Formê Çap bike (Norwêcî A4)", "btnCustomPdf": "📥 PDF-ya Navendê Daxe", "busyPdf": "⏳ PDF-ya A4 ya Norwêcî tê amadekirin...", "donePdf": "✅ PDF-ya A4 amade ye!", "addRowBtn": "➕ Endamê malbatê zêde bike", "submitWhereHead": "📮 Rêya radestkirina forma îmzekirî:", "submitWhereBody": "Li mizgeftê radest bike (Strandgata 19, 9405 Harstad) an skanek zelal bişîne medlem@norkultursenter.no.", "fRegTitle": "Forma Tomarkirina Endamtiyê", "fRegSub": "Bi tomarkirina xwe û malbata xwe piştgiriya Nor Kultursenter Harstad bike. Bêpere ye û alîkariya zarokan û mizgeftê dike.", "fRegNb": "Têbînî: Hûn nikarin di heman demê de li du civakên olî werin tomarkirin.", "fCaps": "Ji kerema xwe bi TÎPÊN MEZIN zelal binivîsin.", "colNo": "#", "colFn": "Nav", "colLn": "Paşnav", "colFnr": "Jimareya Nasnameyê (11 reqem)", "lblAddr": "Navnîşan", "lblPostnr": "Koda Postê (4)", "lblPoststed": "Bajar", "lblKommune": "Şaredarî", "lblMob": "Mobîl (8)", "lblEmail": "E-peyam (bijarte)", "lblDate": "Dîrok", "chkExcl": "Ez piştrast dikim ku kesên li jor li tu civakeke olî ya din li Norwêcê nehatine tomarkirin.", "chkGdpr": "Ez razî me ku Nor Kultursenter Harstad van agahiyan li gorî qanûn û GDPR tomar bike.", "age15Note": "Zarokên 15 salî û jortir bixwe îmze dikin. Ji bo zarokên bin 15 salî îmzeya her du dêûbavan pêwîst e.", "sig1": "Îmze (Endam / Dêûbav 1)", "sig2": "Îmze (Dêûbav 2 — bin 15 salî)", "adminBox": "Ji bo Rêveberiyê — Dîrok / Tomarker", "fWdTitle": "Forma Derketina ji Endamtiyê", "fWdSub": "Vê formê bikar bînin heke hûn dixwazin xwe û/an zarokên bin 15 salî ji Nor Kultursenter Harstad derxin.", "fWdKidsHead": "Zarokên bin 15 salî yên ku derdikevin (bijarte):", "lblReason": "Sedem / Têbînî (bijarte)", "chkWdConf": "Ez derketina ji endamtiya Nor Kultursenter Harstad piştrast dikim.", "newcomerHead": "🌟 Tu li Harstadê nû yî an zarokên te hene?", "newcomerBody": "Rêbera me ya ji bo kesên nû li Harstadê bibîne û bernameyên Dibistana Quranê ji bo zarokan nas bike.", "btnGuide": "🧭 Rêbera Harstadê (Nû)", "btnQuranSch": "🎓 Dibistana Quranê"}, "ur": {"welcomeTitle": "نور کلچرل سینٹر ہارسٹاڈ کی رکنیت میں خوش آمدید!", "welcomeBody": "آپ اور آپ کے خاندان کی جانب سے مرکز میں شمولیت کے عزم پر ہم تہہ دل سے شکر گزار ہیں۔ رکنیت بالکل مفت ہے اور اس سے ہارسٹاڈ میں بچوں و نوجوانوں کی سرگرمیوں، قرآن اسکول اور مسجد کے خدمات کی براہِ راست سرپرستی ہوتی ہے۔", "tabPaper": "📄 کاغذی فارم (ڈاؤن لوڈ اور پرنٹ)", "tabOnline": "🔐 الیکٹرانک رکنیت (BankID)", "frozenTag": "عارضی طور پر معطل", "frozenHead": "الیکٹرانک رکنیت (BankID) عارضی طور پر معطل ہے", "goPaperBtn": "📄 کاغذی فارم پر جائیں (ڈاؤن لوڈ اور پرنٹ)", "docReg": "📝 رکنیت کا اندراج فارم (Innmelding)", "docWd": "🚪 رکنیت سے دستبرداری فارم (Utmelding)", "langRuleNote": "آپ سہولت کے لیے پورا فارم نیچے اپنی زبان میں دیکھ سکتے ہیں، جبکہ ڈاؤن لوڈ ہونے والی PDF اور پرنٹ ہمیشہ سرکاری نارویجین (Bokmål) زبان میں ہوگی۔", "togglePrevNo": "🇳🇴 سرکاری نارویجین دیکھیں", "togglePrevMine": "🌐 میری زبان میں دیکھیں", "modeBlank": "✍️ خالی فارم (ہاتھ سے لکھنے کے لیے)", "modePrefill": "⌨️ پرنٹ سے پہلے پُر کریں (مقامی — 100% GDPR)", "prefillPrivNote": "🔒 رازداری: یہاں لکھی گئی معلومات صرف آپ کے آلے پر PDF بنانے کے لیے استعمال ہوتی ہیں اور کبھی انٹرنیٹ پر نہیں بھیجی جاتیں۔", "btnClearFields": "🧹 خانے صاف کریں", "btnDownloadPdf": "⬇️ سرکاری PDF ڈاؤن لوڈ کریں (نارویجین A4)", "btnPrintA4": "🖨️ فارم پرنٹ کریں (نارویجین A4)", "btnCustomPdf": "📥 سینٹر کی اپ لوڈ کردہ PDF ڈاؤن لوڈ کریں", "busyPdf": "⏳ سرکاری نارویجین A4 PDF تیار ہو رہی ہے...", "donePdf": "✅ نارویجین A4 PDF تیار ہے!", "addRowBtn": "➕ خاندان کا فرد شامل کریں", "submitWhereHead": "📮 دستخط شدہ فارم جمع کرانے کا طریقہ:", "submitWhereBody": "دستخط شدہ فارم مسجد (Strandgata 19, 9405 Harstad) میں جمع کرائیں یا صاف اسکین کاپی medlem@norkultursenter.no پر ای میل کریں۔", "fRegTitle": "رکنیت کا اندراج فارم (Innmeldingsskjema)", "fRegSub": "اپنے اور اپنے خاندان کے اندراج سے نور کلچرل سینٹر ہارسٹاڈ کی حمایت کریں۔ یہ بالکل مفت ہے اور بچوں و مسجد کی سرگرمیوں میں مددگار ہے۔", "fRegNb": "نوٹ: آپ ناروے میں ایک ہی وقت میں دو مذہبی جماعتوں میں رجسٹرڈ نہیں ہو سکتے۔", "fCaps": "براہ کرم واضح بڑے لاطینی حروف (STORE BOKSTAVER) میں لکھیں۔", "colNo": "#", "colFn": "پہلا نام", "colLn": "خاندانی نام", "colFnr": "قومی شناختی نمبر (11 ہندسے)", "lblAddr": "پتہ", "lblPostnr": "پوسٹل کوڈ (4)", "lblPoststed": "شہر", "lblKommune": "میونسپلٹی", "lblMob": "موبائل نمبر (8)", "lblEmail": "ای میل (اختیاری)", "lblDate": "تاریخ", "chkExcl": "میں تصدیق کرتا/کرتی ہوں کہ درج بالا افراد ناروے میں کسی اور مذہبی جماعت میں رجسٹرڈ نہیں ہیں۔", "chkGdpr": "میں قانون اور GDPR کے مطابق نور کلچرل سینٹر ہارسٹاڈ کو اس ڈیٹا کو محفوظ کرنے کی اجازت دیتا/دیتی ہوں۔", "age15Note": "15 سال یا اس سے زیادہ عمر کے افراد خود دستخط کرتے ہیں۔ 15 سال سے کم عمر بچوں کے لیے دونوں والدین/سرپرستوں کے دستخط ضروری ہیں۔", "sig1": "دستخط (رکن / سرپرست 1)", "sig2": "دستخط (سرپرست 2 — 15 سال سے کم عمر بچوں کے لیے)", "adminBox": "انتظامیہ کے لیے — تاریخ وصولی / اندراج کنندہ", "fWdTitle": "رکنیت سے دستبرداری کا فارم (Utmeldingsskjema)", "fWdSub": "اگر آپ خود اور/یا 15 سال سے کم عمر بچوں کی رکنیت ختم کرنا چاہتے ہیں تو یہ فارم استعمال کریں۔", "fWdKidsHead": "15 سال سے کم عمر بچے جو ساتھ دستبردار ہو رہے ہیں (اختیاری):", "lblReason": "وجہ / تبصرہ (اختیاری)", "chkWdConf": "میں نور کلچرل سینٹر ہارسٹاڈ کی رکنیت سے دستبرداری کی تصدیق کرتا/کرتی ہوں۔", "newcomerHead": "🌟 کیا آپ ہارسٹاڈ میں نئے ہیں یا آپ کے بچے ہیں؟", "newcomerBody": "ہارسٹاڈ میں نئے آنے والوں کے لیے ہماری گائیڈ دیکھیں اور بچوں کے لیے قرآن اسکول کی کلاسز کے بارے میں جانیں۔", "btnGuide": "🧭 ہارسٹاڈ گائیڈ (نئے آنے والے)", "btnQuranSch": "🎓 قرآن اسکول"}, "fa": {"welcomeTitle": "به عضویت در مرکز فرهنگی نور هارستاد صمیمانه خوش آمدید!", "welcomeBody": "از شما و خانواده محترمتان برای پیوستن به مرکز سپاسگزاریم. عضویت کاملاً رایگان است و مستقیماً از برنامه‌های کودکان و نوجوانان، مکتب قرآن و فعالیت‌های مسجد ما در هارستاد حمایت می‌کند.", "tabPaper": "📄 فرم کاغذی (دانلود و چاپ)", "tabOnline": "🔐 عضویت الکترونیک (BankID)", "frozenTag": "موقتاً غیرفعال", "frozenHead": "بخش عضویت الکترونیک (BankID) موقتاً غیرفعال است", "goPaperBtn": "📄 رفتن به بخش فرم کاغذی (دانلود و چاپ)", "docReg": "📝 فرم ثبت‌نام عضویت (Innmelding)", "docWd": "🚪 فرم انصراف از عضویت (Utmelding)", "langRuleNote": "شما می‌توانید تمام بخش‌های فرم را به زبان خودتان در زیر مشاهده کنید، اما فایل PDF و نسخه چاپی همیشه به زبان رسمی نروژی (Bokmål) تولید می‌شود.", "togglePrevNo": "🇳🇴 مشاهده متن رسمی نروژی", "togglePrevMine": "🌐 نمایش به زبان من", "modeBlank": "✍️ فرم خالی (برای نوشتن با دست)", "modePrefill": "⌨️ تکمیل پیش از چاپ (محلی — ۱۰۰٪ GDPR)", "prefillPrivNote": "🔒 حریم خصوصی: اطلاعات واردشده فقط روی دستگاه خودتان برای تولید PDF استفاده می‌شود و هرگز به اینترنت ارسال یا ذخیره نمی‌شود.", "btnClearFields": "🧹 پاک کردن فیلدها", "btnDownloadPdf": "⬇️ دانلود PDF رسمی به نروژی (A4)", "btnPrintA4": "🖨️ چاپ فرم به نروژی (A4)", "btnCustomPdf": "📥 دانلود فایل PDF بارگذاری‌شده مرکز", "busyPdf": "⏳ در حال تولید فایل PDF رسمی نروژی (A4)...", "donePdf": "✅ فایل PDF رسمی نروژی آماده است!", "addRowBtn": "➕ افزودن عضو خانواده", "submitWhereHead": "📮 نحوه تحویل فرم امضاشده:", "submitWhereBody": "فرم امضاشده را در مسجد تحویل دهید (Strandgata 19, 9405 Harstad) یا نسخه اسکن‌شده واضح را به medlem@norkultursenter.no ارسال کنید.", "fRegTitle": "فرم ثبت‌نام عضویت (Innmeldingsskjema)", "fRegSub": "با ثبت‌نام خود و خانواده‌تان از مرکز فرهنگی نور هارستاد حمایت کنید. عضویت رایگان است و از فعالیت‌های کودکان و مسجد پشتیبانی می‌کند.", "fRegNb": "توجه: هم‌زمان نمی‌توان در دو جامعه دینی در نروژ عضو بود.", "fCaps": "لطفاً خوانا و با حروف بزرگ لاتین (STORE BOKSTAVER) بنویسید.", "colNo": "#", "colFn": "نام", "colLn": "نام خانوادگی", "colFnr": "شماره ملی نروژی (۱۱ رقم)", "lblAddr": "نشانی", "lblPostnr": "کد پستی (۴ رقم)", "lblPoststed": "شهر", "lblKommune": "شهرداری", "lblMob": "شماره موبایل (۸ رقم)", "lblEmail": "ایمیل (اختیاری)", "lblDate": "تاریخ", "chkExcl": "تأیید می‌کنم افراد فوق در هیچ جامعه دینی دیگری در نروژ ثبت‌نام نشده‌اند.", "chkGdpr": "موافقم مرکز فرهنگی نور هارستاد این اطلاعات را مطابق قانون جوامع دینی و GDPR ذخیره کند.", "age15Note": "افراد ۱۵ سال به بالا خود امضا می‌کنند. برای کودکان زیر ۱۵ سال امضای هر دو والد/سرپرست الزامی است.", "sig1": "امضا (عضو / ولی ۱)", "sig2": "امضا (ولی ۲ — برای کودکان زیر ۱۵ سال)", "adminBox": "ویژه مدیریت — تاریخ دریافت / ثبت‌کننده", "fWdTitle": "فرم انصراف از عضویت (Utmeldingsskjema)", "fWdSub": "برای انصراف خود و/یا کودکان زیر ۱۵ سال از عضویت مرکز فرهنگی نور هارستاد از این فرم استفاده کنید.", "fWdKidsHead": "کودکان زیر ۱۵ سال همراه در انصراف (اختیاری):", "lblReason": "دلیل / یادداشت (اختیاری)", "chkWdConf": "بدین‌وسیله انصراف خود را از عضویت مرکز فرهنگی نور هارستاد تأیید می‌کنم.", "newcomerHead": "🌟 تازه‌وارد در هارستاد هستید یا فرزند خردسال دارید؟", "newcomerBody": "راهنمای تازه‌واردان در هارستاد را ببینید و با برنامه‌های آموزشی مکتب قرآن کریم برای کودکان آشنا شوید.", "btnGuide": "🧭 راهنمای تازه‌واردان هارستاد", "btnQuranSch": "🎓 مکتب قرآن کریم"}, "ps": {"welcomeTitle": "د هارسټاډ نور کلتوري مرکز غړیتوب ته ښه راغلاست!", "welcomeBody": "ستاسو او ستاسو د درنې کورنۍ له ګډون څخه د زړه له کومې مننه کوو. غړیتوب په بشپړه توګه وړیا دی او په مستقیمه توګه د ماشومانو فعالیتونو، د قرآن مدرسې او د جومات د خدمتونو ملاتړ کوي.", "tabPaper": "📄 کاغذي فورمه (ډاونلوډ او چاپ)", "tabOnline": "🔐 برېښنایي غړیتوب (BankID)", "frozenTag": "لنډمهاله تړل شوی", "frozenHead": "برېښنایي غړیتوب (BankID) په لنډمهاله توګه تړل شوی دی", "goPaperBtn": "📄 کاغذي فورمې ته لاړ شئ (ډاونلوډ او چاپ)", "docReg": "📝 د غړیتوب د نوم‌لیکنې فورمه", "docWd": "🚪 د غړیتوب څخه د وتلو فورمه", "langRuleNote": "تاسو کولای شئ ټوله فورمه لاندې په خپله ژبه ولولئ، خو ډاونلوډ کېدونکی PDF او چاپ تل په رسمي نارویژي ژبه (Bokmål) وي.", "togglePrevNo": "🇳🇴 رسمي نارویژي بڼه وګورئ", "togglePrevMine": "🌐 زما په ژبه وښایاست", "modeBlank": "✍️ تشه فورمه (په لاس لیکلو لپاره)", "modePrefill": "⌨️ له چاپ مخکې ډکه کړئ (محلي — 100% GDPR)", "prefillPrivNote": "🔒 محرمیت: دلته لیکل شوي معلومات یوازې ستاسو پر وسیله PDF جوړوي او هېڅکله انټرنېټ ته نه لېږل کېږي.", "btnClearFields": "🧹 خانې پاکې کړئ", "btnDownloadPdf": "⬇️ رسمي PDF ډاونلوډ کړئ (نارویژي A4)", "btnPrintA4": "🖨️ فورمه چاپ کړئ (نارویژي A4)", "btnCustomPdf": "📥 د مرکز پورته شوی PDF ډاونلوډ کړئ", "busyPdf": "⏳ رسمي نارویژي A4 PDF چمتو کېږي...", "donePdf": "✅ رسمي نارویژي A4 PDF چمتو شو!", "addRowBtn": "➕ د کورنۍ غړی زیات کړئ", "submitWhereHead": "📮 د لاسلیک شوې فورمې د سپارلو لاره:", "submitWhereBody": "لاسلیک شوې فورمه په جومات کې وسپارئ (Strandgata 19, 9405 Harstad) یا روښانه سکن کاپي medlem@norkultursenter.no ته ولېږئ.", "fRegTitle": "د غړیتوب د نوم‌لیکنې فورمه (Innmeldingsskjema)", "fRegSub": "د خپل ځان او کورنۍ په ثبتولو سره د هارسټاډ نور کلتوري مرکز ملاتړ وکړئ. دا وړیا دی او د ماشومانو او جومات فعالیتونو ته ګټه رسوي.", "fRegNb": "یادونه: تاسو په ناروې کې په یوه وخت کې په دوو دیني ټولنو کې ثبت کېدای نه شئ.", "fCaps": "مهرباني وکړئ په غټو لاتیني تورو (STORE BOKSTAVER) روښانه ولیکئ.", "colNo": "#", "colFn": "نوم", "colLn": "تخلص / کورنی نوم", "colFnr": "ملي پېژندنې شمېره (۱۱ عدده)", "lblAddr": "پته", "lblPostnr": "پوستي کوډ (۴)", "lblPoststed": "ښار", "lblKommune": "ښاروالي", "lblMob": "موبایل شمېره (۸)", "lblEmail": "برېښنالیک (اختیاري)", "lblDate": "نېټه", "chkExcl": "زه تاییدوم چې پورتني کسان په ناروې کې په بله دیني ټولنه کې ثبت نه دي.", "chkGdpr": "زه موافق یم چې د هارسټاډ نور کلتوري مرکز دا معلومات د قانون او GDPR له مخې وساتي.", "age15Note": "۱۵ کلن او له دې پورته کسان خپله لاسلیک کوي. له ۱۵ کلنۍ کم ماشومانو لپاره د دواړو والدینو لاسلیک اړین دی.", "sig1": "لاسلیک (غړی / ولي ۱)", "sig2": "لاسلیک (ولي ۲ — له ۱۵ کلنۍ کم ماشومانو لپاره)", "adminBox": "د ادارې لپاره — د ترلاسه کولو نېټه / ثبتوونکی", "fWdTitle": "له غړیتوب څخه د وتلو فورمه (Utmeldingsskjema)", "fWdSub": "که غواړئ خپل ځان او/یا له ۱۵ کلنۍ کم ماشومان د مرکز له غړیتوب وباسئ، دا فورمه وکاروئ.", "fWdKidsHead": "له ۱۵ کلنۍ کم ماشومان چې یوځای وځي (اختیاري):", "lblReason": "لامل / یادونه (اختیاري)", "chkWdConf": "زه د هارسټاډ نور کلتوري مرکز له غړیتوب څخه د وتلو تایید کوم.", "newcomerHead": "🌟 آیا تاسو هارسټاډ ته نوي راغلي یاست یا ماشومان لرئ؟", "newcomerBody": "په هارسټاډ کې د نوي راغلو کسانو لارښود وګورئ او د ماشومانو لپاره د قرآن مدرسې له پروګرامونو خبر شئ.", "btnGuide": "🧭 د هارسټاډ لارښود (نوی)", "btnQuranSch": "🎓 د قرآن مدرسه"}};
 
   function getMemPaperUi(lang) {
     const l = lang || B.getLang();
@@ -123,11 +123,13 @@
     return typeof mergeUiWithCms === "function" ? mergeUiWithCms("membershipPortal", base, l) : base;
   }
 
+  const MEM_FORM_QR_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKUAAAClCAAAAAAYQGIGAAACKklEQVR42u2dQW7DUAhEcdUl9z8p+3bXyJGBYVMZ53mVtG7ypPEIhv/tHj+24PgyKKGEEkoon0P5/Xrp/dlxfuvZz4STR9+G4lDe3D1Xl3zqLc9Ojr/fem8h9dtQHMoN7rm6doUiEn09Up0SKA7lZvcIDdXLENH7QzgFxaH8CPcIh589g+JQfo57hAoRWRaaWyhQHMpnuEeoFVfJ37NXdfvmKA7lYspjvlqajglcLFSB4lA+rfZ435uNrJHO0tQlIRSHco171Harrjj1io76Z29vURzKDZ2bUICE2FKvBpn4ebgHyl1TA7VB87JzU4dsb3sS0kqH4lDevPaMykRqoZhEqHr2QO2BclfuEUKIsO8msgQ0n0KgOJQb3DNvxkK0QfRTCCtrHopDuaH2XHkmXQqtJ3LWTxfqndooDuWuqUH0pajutKJMMd476spWKA7lzacG1kd4711moiu89yrugXKNe9I2Sl2kqctO+nnCzakoDuWu3GMXed/OWSjNR0K8qYsXuQfKXe7xzCTp8Cxt8+oxgYk2RXEoF+YeIbtY2X2lGWe0ZY7ODcpdtac+YuKZev/B6D4HFIfy5u5JDSE0Y3XnJkwS6viF4lBucE+dSWziCnXmJlQ1FIdyjXuE9m1+f49wAx25B8qnu6eem3kfg4RHvtG5QbnVPeozdd4u/nTIJjxBtN7CjeJQbnDP/Plr9R4b62cKwvoqikN5x+PgP5BACSWUUEL5z8cvpd7AgdF9CtQAAAAASUVORK5CYII=";
+
   function getMemPrefillState(docKind) {
     if (docKind === "withdraw") {
       if (!ms.paperPrefillWd) {
         ms.paperPrefillWd = {
-          fn: "", ln: "", fnr: "", addr: "", postnr: "", poststed: "Harstad",
+          fn: "", ln: "", fnr: "", addr: "", postnr: "", poststed: "",
           mob: "", email: "", date: getTodayHarstadISO(), reason: "",
           kids: [{ fn: "", ln: "", fnr: "" }]
         };
@@ -137,16 +139,16 @@
     if (!ms.paperPrefillReg) {
       ms.paperPrefillReg = {
         rows: [{ fn: "", ln: "", fnr: "" }, { fn: "", ln: "", fnr: "" }],
-        addr: "", postnr: "", poststed: "Harstad", kommune: "Harstad",
+        addr: "", postnr: "", poststed: "", kommune: "",
         mob: "", email: "", date: getTodayHarstadISO()
       };
     }
     return ms.paperPrefillReg;
   }
 
-  // ---- OFFICIAL NORWEGIAN (BOKMÅL) SINGLE-PAGE A4 INK-SAVING HTML PRINT BUILDER ----
+  // ---- REDESIGNED BALANCED SINGLE-PAGE A4 NORWEGIAN HTML PRINT BUILDER ----
   function buildOfficialNorwegianFormPrintHtml(docKind, prefill) {
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=11.70";
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=11.71";
     const pf = prefill || {};
     const isWd = docKind === "withdraw";
     const boxDigitsHtml = (val, count) => {
@@ -161,7 +163,7 @@
     const headerHtml = `
       <div class="nks-pf-header">
         <div class="nks-pf-brand">
-          <img src="${U.escapeHtml(logoSrc)}" alt="Nor Kultursenter Harstad" class="nks-pf-logo print-keep-color" width="54" height="54" loading="eager" decoding="sync" />
+          <img src="${U.escapeHtml(logoSrc)}" alt="Nor Kultursenter Harstad" class="nks-pf-logo print-keep-color" width="58" height="58" loading="eager" decoding="sync" />
           <div>
             <div class="nks-pf-org">NOR KULTURSENTER HARSTAD</div>
             <div class="nks-pf-meta">Strandgata 19, 9405 Harstad &nbsp;•&nbsp; Org.nr. 995 361 485 &nbsp;•&nbsp; post@norkultursenter.no &nbsp;•&nbsp; norkultursenter.no</div>
@@ -174,12 +176,15 @@
       <div class="nks-pf-footer">
         <div class="nks-pf-admin-row">
           <strong>For administrasjonen:</strong>
-          <span>Mottatt dato: ___________________</span>
-          <span>Registrert av: ___________________________</span>
+          <span>Mottatt dato: _____________________</span>
+          <span>Registrert av: _____________________________</span>
         </div>
         <div class="nks-pf-foot-note">
-          <span>Leveres i moskeen (Strandgata 19, 9405 Harstad) eller skannet til medlem@norkultursenter.no</span>
-          <span>norkultursenter.no</span>
+          <div style="flex:1;line-height:1.45;">
+            <div><strong>Innlevering:</strong> Leveres i moskeen (Strandgata 19, 9405 Harstad) eller sendes skannet til <strong>medlem@norkultursenter.no</strong></div>
+            <div>Skann QR-koden for å lese veiledning på ditt språk: <strong>norkultursenter.no/?open=membership</strong></div>
+          </div>
+          <img src="${MEM_FORM_QR_DATA_URL}" alt="QR" width="46" height="46" style="width:46px;height:46px;flex-shrink:0;border:0.6pt solid #cbd5e1;padding:2px;background:#fff;" />
         </div>
       </div>`;
 
@@ -193,7 +198,7 @@
             <td class="nks-pf-num">${i + 1}</td>
             <td>${U.escapeHtml((r.fn || "").toUpperCase())}</td>
             <td>${U.escapeHtml((r.ln || "").toUpperCase())}</td>
-            <td style="letter-spacing:1.4px;font-family:monospace;">${U.escapeHtml((r.fnr || "").replace(/\D/g, "").slice(0, 11))}</td>
+            <td style="letter-spacing:1.5px;font-family:monospace;">${U.escapeHtml((r.fnr || "").replace(/\D/g, "").slice(0, 11))}</td>
           </tr>`);
       }
       return `
@@ -201,14 +206,14 @@
           ${headerHtml}
           <h1 class="nks-pf-title">INNMELDINGSSKJEMA / REGISTRERINGSSKJEMA</h1>
           <div class="nks-pf-welcome">
-            Hjertelig velkommen til Nor Kultursenter Harstad! Ved å registrere deg og din familie bidrar du direkte til å støtte barne- og ungdomsaktiviteter, Koranskolen og moskeens arbeid i Harstad. <strong>Medlemskapet er helt gratis.</strong><br/>
+            Hjertelig velkommen til Nor Kultursenter Harstad! Ved å registrere deg og din familie bidrar du direkte til å støtte barne- og ungdomsaktiviteter, Koranskolen og moskeens arbeid. <strong>Medlemskapet er helt gratis.</strong><br/>
             <strong>NB:</strong> Du/dere kan ikke være registrert i to trossamfunn eller livssynssamfunn samtidig.
           </div>
           <div class="nks-pf-inst">Vennligst skriv tydelig med <strong>STORE BOKSTAVER</strong>.</div>
           <table class="nks-pf-table">
             <thead>
               <tr>
-                <th style="width:7%;">#</th>
+                <th style="width:7%;text-align:center;">#</th>
                 <th style="width:28%;">Fornavn</th>
                 <th style="width:28%;">Etternavn</th>
                 <th style="width:37%;">Fødselsnummer / Personnummer (11 siffer)</th>
@@ -239,7 +244,7 @@
           </div>
 
           <div class="nks-pf-sigs">
-            <div class="nks-pf-sig-col" style="flex:0 0 24%;">
+            <div class="nks-pf-sig-col" style="flex:0 0 23%;">
               <div class="nks-pf-sig-val">${U.escapeHtml(pf.date || "")}</div>
               <div class="nks-pf-sig-line">Dato</div>
             </div>
@@ -256,7 +261,6 @@
         </div>`;
     }
 
-    // Withdrawal Form (Utmeldingsskjema) — Norwegian Bokmål
     const kidsData = Array.isArray(pf.kids) ? pf.kids : [];
     const kidRows = [];
     for (let i = 0; i < 4; i++) {
@@ -266,7 +270,7 @@
           <td class="nks-pf-num">${i + 1}</td>
           <td>${U.escapeHtml((k.fn || "").toUpperCase())}</td>
           <td>${U.escapeHtml((k.ln || "").toUpperCase())}</td>
-          <td style="letter-spacing:1.4px;font-family:monospace;">${U.escapeHtml((k.fnr || "").replace(/\D/g, "").slice(0, 11))}</td>
+          <td style="letter-spacing:1.5px;font-family:monospace;">${U.escapeHtml((k.fnr || "").replace(/\D/g, "").slice(0, 11))}</td>
         </tr>`);
     }
     return `
@@ -288,9 +292,9 @@
           </thead>
           <tbody>
             <tr>
-              <td style="height:28px;">${U.escapeHtml((pf.fn || "").toUpperCase())}</td>
-              <td style="height:28px;">${U.escapeHtml((pf.ln || "").toUpperCase())}</td>
-              <td style="height:28px;letter-spacing:1.4px;font-family:monospace;">${U.escapeHtml((pf.fnr || "").replace(/\D/g, "").slice(0, 11))}</td>
+              <td style="height:32px;">${U.escapeHtml((pf.fn || "").toUpperCase())}</td>
+              <td style="height:32px;">${U.escapeHtml((pf.ln || "").toUpperCase())}</td>
+              <td style="height:32px;letter-spacing:1.5px;font-family:monospace;">${U.escapeHtml((pf.fnr || "").replace(/\D/g, "").slice(0, 11))}</td>
             </tr>
           </tbody>
         </table>
@@ -309,11 +313,11 @@
           </div>
         </div>
 
-        <div class="nks-pf-inst" style="margin-top:8px;"><strong>Barn under 15 år som meldes ut sammen med foresatte (valgfritt):</strong></div>
+        <div class="nks-pf-inst" style="margin-top:10px;"><strong>Barn under 15 år som meldes ut sammen med foresatte (valgfritt):</strong></div>
         <table class="nks-pf-table">
           <thead>
             <tr>
-              <th style="width:7%;">#</th>
+              <th style="width:7%;text-align:center;">#</th>
               <th style="width:28%;">Barnets fornavn</th>
               <th style="width:28%;">Etternavn</th>
               <th style="width:37%;">Fødselsnummer (11 siffer)</th>
@@ -322,9 +326,9 @@
           <tbody>${kidRows.join("")}</tbody>
         </table>
 
-        <div class="nks-pf-fields" style="margin-top:8px;">
+        <div class="nks-pf-fields" style="margin-top:10px;">
           <div class="nks-pf-field-row">
-            <div class="nks-pf-field" style="flex:1;"><span class="nks-pf-lbl">Årsak / merknad (valgfritt):</span><div class="nks-pf-linebox" style="min-height:42px;">${U.escapeHtml(pf.reason || "")}</div></div>
+            <div class="nks-pf-field" style="flex:1;"><span class="nks-pf-lbl">Årsak / merknad (valgfritt):</span><div class="nks-pf-linebox" style="min-height:48px;">${U.escapeHtml(pf.reason || "")}</div></div>
           </div>
         </div>
 
@@ -334,7 +338,7 @@
         </div>
 
         <div class="nks-pf-sigs">
-          <div class="nks-pf-sig-col" style="flex:0 0 24%;">
+          <div class="nks-pf-sig-col" style="flex:0 0 23%;">
             <div class="nks-pf-sig-val">${U.escapeHtml(pf.date || "")}</div>
             <div class="nks-pf-sig-line">Dato</div>
           </div>
@@ -351,7 +355,7 @@
       </div>`;
   }
 
-  // ---- DEDICATED 300 DPI SINGLE-PAGE A4 NORWEGIAN PDF GENERATOR (MONOCHROME INK-SAVING) ----
+  // ---- BALANCED PROPORTIONAL 300 DPI SINGLE-PAGE A4 NORWEGIAN PDF GENERATOR ----
   async function buildOfficialMembershipFormPdfBlob(docKind, prefill) {
     if (typeof wrapJpegPagesAsA4PdfBlob !== "function" || typeof canvasToJpegPageObj !== "function") return null;
     const isWd = docKind === "withdraw";
@@ -369,54 +373,56 @@
 
     const fontSans = '"Plus Jakarta Sans", "Segoe UI", Arial, sans-serif';
     const fontMono = '"Courier New", monospace';
-    const M = 64, CW = W - M * 2; // 1112px content width
+    const M = 62, CW = W - M * 2; // 1116px content width
 
-    // Pure white ink-saving sheet + subtle hairline border
+    // Pure white ink-saving sheet + crisp outer frame
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = "#cbd5e1";
-    ctx.lineWidth = 1.2;
-    ctx.strokeRect(28, 28, W - 56, H - 56);
+    ctx.lineWidth = 1.4;
+    ctx.strokeRect(26, 26, W - 52, H - 52);
 
-    // Top Header (Ink-saving white background with navy/gold hairline rule + real Center Logo)
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=11.70";
-    const logoIm = typeof loadImgForPdfCanvas === "function" ? await loadImgForPdfCanvas(logoSrc) : null;
-    let y = 52;
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=11.71";
+    const [logoIm, qrIm] = await Promise.all([
+      typeof loadImgForPdfCanvas === "function" ? loadImgForPdfCanvas(logoSrc) : Promise.resolve(null),
+      typeof loadImgForPdfCanvas === "function" ? loadImgForPdfCanvas(MEM_FORM_QR_DATA_URL) : Promise.resolve(null)
+    ]);
+
+    // 1. Official Center Header
+    let y = 48;
     ctx.fillStyle = "#0b2239";
-    ctx.fillRect(M, y, CW, 3.5);
+    ctx.fillRect(M, y, CW, 4);
     y += 14;
-    if (logoIm) ctx.drawImage(logoIm, M, y, 76, 76);
-    const tx = logoIm ? (M + 94) : M;
+    if (logoIm) ctx.drawImage(logoIm, M, y, 80, 80);
+    const tx = logoIm ? (M + 98) : M;
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
     ctx.fillStyle = "#0b2239";
-    ctx.font = `800 28px ${fontSans}`;
+    ctx.font = `800 30px ${fontSans}`;
     ctx.fillText("NOR KULTURSENTER HARSTAD", tx, y + 6);
-    ctx.fillStyle = "#334155";
-    ctx.font = `600 16px ${fontSans}`;
-    ctx.fillText("Strandgata 19, 9405 Harstad  •  Org.nr. 995 361 485", tx, y + 42);
-    ctx.font = `500 14.5px ${fontSans}`;
+    ctx.fillStyle = "#1e293b";
+    ctx.font = `600 17px ${fontSans}`;
+    ctx.fillText("Strandgata 19, 9405 Harstad  •  Org.nr. 995 361 485", tx, y + 44);
+    ctx.font = `500 15.5px ${fontSans}`;
     ctx.fillStyle = "#475569";
-    ctx.fillText("post@norkultursenter.no  •  medlem@norkultursenter.no  •  norkultursenter.no", tx, y + 63);
+    ctx.fillText("post@norkultursenter.no  •  medlem@norkultursenter.no  •  norkultursenter.no", tx, y + 67);
 
-    // Ink-saving outlined badge on right
     const badgeTxt = isWd ? "UTMELDING" : "INNMELDING";
-    ctx.font = `800 15px ${fontSans}`;
-    const bw = 152, bh = 32, bx = M + CW - bw, by = y + 18;
+    const bw = 162, bh = 36, bx = M + CW - bw, by = y + 20;
     ctx.strokeStyle = "#0b2239";
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = 1.8;
     ctx.strokeRect(bx, by, bw, bh);
     ctx.fillStyle = "#0b2239";
+    ctx.font = `800 16px ${fontSans}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(badgeTxt, bx + bw / 2, by + bh / 2);
 
-    y += 94;
+    y += 98;
     ctx.fillStyle = "#c99738";
-    ctx.fillRect(M, y, CW, 2.5);
-    y += 22;
+    ctx.fillRect(M, y, CW, 3);
+    y += 24;
 
-    // Helper: wrapped paragraph
     const drawWrapped = (text, x, startY, maxW, lineH, font, color, align) => {
       ctx.font = font;
       ctx.fillStyle = color;
@@ -438,23 +444,22 @@
       return cy;
     };
 
-    // Helper: digit character boxes
     const drawCharBoxes = (lbl, val, count, bx0, by0, boxW, boxH) => {
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
       ctx.fillStyle = "#0b2239";
-      ctx.font = `700 16px ${fontSans}`;
+      ctx.font = `700 17.5px ${fontSans}`;
       ctx.fillText(lbl, bx0, by0);
       const clean = String(val || "").replace(/\D/g, "").slice(0, count);
-      const topY = by0 + 24;
-      ctx.strokeStyle = "#1e293b";
-      ctx.lineWidth = 1.4;
+      const topY = by0 + 26;
+      ctx.strokeStyle = "#0b2239";
+      ctx.lineWidth = 1.5;
       for (let i = 0; i < count; i++) {
         const cx = bx0 + i * boxW;
         ctx.strokeRect(cx, topY, boxW, boxH);
         if (clean[i]) {
           ctx.fillStyle = "#0b2239";
-          ctx.font = `700 20px ${fontMono}`;
+          ctx.font = `700 22px ${fontMono}`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillText(clean[i], cx + boxW / 2, topY + boxH / 2 + 1);
@@ -467,56 +472,54 @@
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
       ctx.fillStyle = "#0b2239";
-      ctx.font = `700 16px ${fontSans}`;
+      ctx.font = `700 17.5px ${fontSans}`;
       ctx.fillText(lbl, bx0, by0);
-      const topY = by0 + 24;
-      ctx.strokeStyle = "#1e293b";
-      ctx.lineWidth = 1.4;
+      const topY = by0 + 26;
+      ctx.strokeStyle = "#0b2239";
+      ctx.lineWidth = 1.5;
       ctx.strokeRect(bx0, topY, w, h);
       if (val) {
         ctx.fillStyle = "#0b2239";
-        ctx.font = `600 19px ${fontSans}`;
+        ctx.font = `600 20px ${fontSans}`;
         ctx.textBaseline = "middle";
-        ctx.fillText(String(val).slice(0, 68), bx0 + 12, topY + h / 2 + 1, w - 24);
+        ctx.fillText(String(val).slice(0, 68), bx0 + 14, topY + h / 2 + 1, w - 28);
       }
       return topY + h;
     };
 
-    // Document Title
+    // 2. Document Title
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
     ctx.fillStyle = "#0b2239";
-    ctx.font = `800 28px ${fontSans}`;
+    ctx.font = `800 30px ${fontSans}`;
     ctx.fillText(isWd ? "UTMELDINGSSKJEMA" : "INNMELDINGSSKJEMA / REGISTRERINGSSKJEMA", W / 2, y);
-    y += 42;
+    y += 44;
 
     if (!isWd) {
-      // Welcome & Legal Box (ink-saving crisp white box with thin border)
       const boxTop = y;
       let cy = drawWrapped(
-        "Hjertelig velkommen til Nor Kultursenter Harstad! Ved å registrere deg og din familie bidrar du direkte til å støtte barne- og ungdomsaktiviteter, Koranskolen og moskeens arbeid i Harstad. Medlemskapet er helt gratis.",
-        M + 16, boxTop + 12, CW - 32, 23, `500 16.5px ${fontSans}`, "#1e293b", "left"
+        "Hjertelig velkommen til Nor Kultursenter Harstad! Ved å registrere deg og din familie bidrar du direkte til å støtte barne- og ungdomsaktiviteter, Koranskolen og moskeens arbeid. Medlemskapet er helt gratis.",
+        M + 18, boxTop + 13, CW - 36, 25, `500 17.5px ${fontSans}`, "#1e293b", "left"
       );
       cy = drawWrapped(
         "NB: Du/dere kan ikke være registrert i to trossamfunn eller livssynssamfunn samtidig.",
-        M + 16, cy + 4, CW - 32, 22, `700 16px ${fontSans}`, "#0b2239", "left"
+        M + 18, cy + 5, CW - 36, 24, `700 17px ${fontSans}`, "#0b2239", "left"
       );
-      ctx.strokeStyle = "#94a3b8";
-      ctx.lineWidth = 1.2;
-      ctx.strokeRect(M, boxTop, CW, (cy - boxTop) + 10);
-      y = cy + 24;
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = 1.3;
+      ctx.strokeRect(M, boxTop, CW, (cy - boxTop) + 12);
+      y = cy + 28;
 
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
       ctx.fillStyle = "#1e293b";
-      ctx.font = `italic 600 16px ${fontSans}`;
+      ctx.font = `italic 600 17px ${fontSans}`;
       ctx.fillText("Vennligst skriv tydelig med STORE BOKSTAVER.", M, y);
       y += 28;
 
-      // 8-Row Monochrome Ink-Saving Family Table (WHITE header, crisp dark borders!)
-      const colW = [58, 320, 320, CW - 698];
+      const colW = [60, 324, 324, CW - 708];
       const colT = ["#", "Fornavn", "Etternavn", "Fødselsnummer / Personnummer (11 siffer)"];
-      const hdrH = 42, rowH = 54;
+      const hdrH = 46, rowH = 60;
       ctx.strokeStyle = "#0b2239";
       ctx.lineWidth = 1.8;
       ctx.strokeRect(M, y, CW, hdrH);
@@ -524,16 +527,16 @@
       for (let c = 0; c < 4; c++) {
         if (c > 0) { ctx.beginPath(); ctx.moveTo(cx, y); ctx.lineTo(cx, y + hdrH); ctx.stroke(); }
         ctx.fillStyle = "#0b2239";
-        ctx.font = `800 16.5px ${fontSans}`;
+        ctx.font = `800 17.5px ${fontSans}`;
         ctx.textAlign = c === 0 ? "center" : "left";
         ctx.textBaseline = "middle";
-        ctx.fillText(colT[c], c === 0 ? cx + colW[c] / 2 : cx + 10, y + hdrH / 2);
+        ctx.fillText(colT[c], c === 0 ? cx + colW[c] / 2 : cx + 12, y + hdrH / 2);
         cx += colW[c];
       }
       y += hdrH;
       const rowsData = Array.isArray(pf.rows) ? pf.rows : [];
       ctx.strokeStyle = "#334155";
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = 1.3;
       for (let r = 0; r < 8; r++) {
         const rd = rowsData[r] || {};
         ctx.strokeRect(M, y, CW, rowH);
@@ -542,201 +545,195 @@
         for (let c = 0; c < 4; c++) {
           if (c > 0) { ctx.beginPath(); ctx.moveTo(rx, y); ctx.lineTo(rx, y + rowH); ctx.stroke(); }
           ctx.fillStyle = c === 0 ? "#475569" : "#0b2239";
-          ctx.font = c === 3 ? `700 19px ${fontMono}` : (c === 0 ? `700 15px ${fontSans}` : `600 18px ${fontSans}`);
+          ctx.font = c === 3 ? `700 21px ${fontMono}` : (c === 0 ? `700 16px ${fontSans}` : `600 19.5px ${fontSans}`);
           ctx.textAlign = c === 0 ? "center" : "left";
           ctx.textBaseline = "middle";
-          ctx.fillText(vals[c], c === 0 ? rx + colW[c] / 2 : rx + 10, y + rowH / 2 + 1, colW[c] - 18);
+          ctx.fillText(vals[c], c === 0 ? rx + colW[c] / 2 : rx + 12, y + rowH / 2 + 1, colW[c] - 20);
           rx += colW[c];
         }
         y += rowH;
       }
-      y += 24;
+      y += 28;
 
-      // Contact Fields (Fixed 4-box Postnr + Poststed + Kommune + 8-box Mobilnr + E-post!)
-      y = drawLineBox("Adresse:", String(pf.addr || "").toUpperCase(), M, y, CW, 42) + 18;
-      const postBoxW = 42;
-      const postEnd = drawCharBoxes("Postnr. (4 siffer):", pf.postnr, 4, M, y, postBoxW, 42);
-      const xPoststed = M + postBoxW * 4 + 26;
-      const wPoststed = 430;
-      drawLineBox("Poststed:", String(pf.poststed || "").toUpperCase(), xPoststed, y, wPoststed, 42);
+      y = drawLineBox("Adresse:", String(pf.addr || "").toUpperCase(), M, y, CW, 46) + 20;
+      const postBoxW = 46;
+      const postEnd = drawCharBoxes("Postnr. (4 siffer):", pf.postnr, 4, M, y, postBoxW, 46);
+      const xPoststed = M + postBoxW * 4 + 28;
+      const wPoststed = 435;
+      drawLineBox("Poststed:", String(pf.poststed || "").toUpperCase(), xPoststed, y, wPoststed, 46);
       const xKomm = xPoststed + wPoststed + 24;
-      drawLineBox("Kommune:", String(pf.kommune || "").toUpperCase(), xKomm, y, (M + CW) - xKomm, 42);
-      y = postEnd + 18;
+      drawLineBox("Kommune:", String(pf.kommune || "").toUpperCase(), xKomm, y, (M + CW) - xKomm, 46);
+      y = postEnd + 20;
 
-      const mobBoxW = 42;
-      const mobEnd = drawCharBoxes("Mobilnr. (8 siffer):", pf.mob, 8, M, y, mobBoxW, 42);
-      const xEmail = M + mobBoxW * 8 + 26;
-      drawLineBox("E-post (valgfritt):", String(pf.email || ""), xEmail, y, (M + CW) - xEmail, 42);
-      y = mobEnd + 24;
+      const mobBoxW = 46;
+      const mobEnd = drawCharBoxes("Mobilnr. (8 siffer):", pf.mob, 8, M, y, mobBoxW, 46);
+      const xEmail = M + mobBoxW * 8 + 28;
+      drawLineBox("E-post (valgfritt):", String(pf.email || ""), xEmail, y, (M + CW) - xEmail, 46);
+      y = mobEnd + 26;
 
-      // Legal Declaration Checkboxes
       const drawChk = (txt, yy) => {
         ctx.strokeStyle = "#0b2239";
-        ctx.lineWidth = 1.6;
-        ctx.strokeRect(M, yy + 1, 18, 18);
-        return drawWrapped(txt, M + 28, yy, CW - 28, 22, `600 15.5px ${fontSans}`, "#1e293b", "left");
+        ctx.lineWidth = 1.7;
+        ctx.strokeRect(M, yy + 2, 20, 20);
+        return drawWrapped(txt, M + 30, yy, CW - 30, 24, `600 16.5px ${fontSans}`, "#1e293b", "left");
       };
-      y = drawChk("Jeg bekrefter at personene ovenfor ikke er registrert i et annet trossamfunn eller livssynssamfunn i Norge.", y) + 8;
-      y = drawChk("Jeg samtykker til at Nor Kultursenter Harstad lagrer og behandler opplysningene etter trossamfunnsloven og GDPR.", y) + 10;
-      y = drawWrapped("Barn fra fylte 15 år melder seg inn selv. For barn under 15 år kreves underskrift fra begge foresatte med foreldreansvar (eller én ved eneforeldreansvar).", M, y, CW, 20, `italic 500 14.5px ${fontSans}`, "#475569", "left") + 28;
+      y = drawChk("Jeg bekrefter at personene ovenfor ikke er registrert i et annet trossamfunn eller livssynssamfunn i Norge.", y) + 10;
+      y = drawChk("Jeg samtykker til at Nor Kultursenter Harstad lagrer og behandler opplysningene etter trossamfunnsloven og GDPR.", y) + 12;
+      y = drawWrapped("Barn fra fylte 15 år melder seg inn selv. For barn under 15 år kreves underskrift fra begge foresatte med foreldreansvar (eller én ved eneforeldreansvar).", M, y, CW, 22, `italic 500 15.5px ${fontSans}`, "#475569", "left") + 20;
     } else {
-      // Withdrawal Form (Utmeldingsskjema)
       const boxTop = y;
       const cy = drawWrapped(
         "Bruk dette skjemaet dersom du ønsker å melde deg og/eller barn under 15 år ut av Nor Kultursenter Harstad i henhold til trossamfunnsloven.",
-        M + 16, boxTop + 12, CW - 32, 23, `500 17px ${fontSans}`, "#1e293b", "left"
+        M + 18, boxTop + 14, CW - 36, 25, `500 18px ${fontSans}`, "#1e293b", "left"
       );
-      ctx.strokeStyle = "#94a3b8";
-      ctx.lineWidth = 1.2;
-      ctx.strokeRect(M, boxTop, CW, (cy - boxTop) + 10);
-      y = cy + 26;
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = 1.3;
+      ctx.strokeRect(M, boxTop, CW, (cy - boxTop) + 14);
+      y = cy + 30;
 
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
       ctx.fillStyle = "#1e293b";
-      ctx.font = `italic 600 16px ${fontSans}`;
+      ctx.font = `italic 600 17px ${fontSans}`;
       ctx.fillText("Vennligst skriv tydelig med STORE BOKSTAVER.", M, y);
-      y += 28;
+      y += 30;
 
-      // Primary Member Row
       const mColW = [345, 345, CW - 690];
       const mColT = ["Fornavn (medlem / foresatt)", "Etternavn", "Fødselsnummer (11 siffer)"];
       ctx.strokeStyle = "#0b2239";
       ctx.lineWidth = 1.8;
-      ctx.strokeRect(M, y, CW, 42);
+      ctx.strokeRect(M, y, CW, 46);
       let mx = M;
       for (let c = 0; c < 3; c++) {
-        if (c > 0) { ctx.beginPath(); ctx.moveTo(mx, y); ctx.lineTo(mx, y + 42); ctx.stroke(); }
+        if (c > 0) { ctx.beginPath(); ctx.moveTo(mx, y); ctx.lineTo(mx, y + 46); ctx.stroke(); }
         ctx.fillStyle = "#0b2239";
-        ctx.font = `800 16.5px ${fontSans}`;
+        ctx.font = `800 17.5px ${fontSans}`;
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
-        ctx.fillText(mColT[c], mx + 10, y + 21);
+        ctx.fillText(mColT[c], mx + 12, y + 23);
         mx += mColW[c];
       }
-      y += 42;
+      y += 46;
       ctx.strokeStyle = "#334155";
-      ctx.lineWidth = 1.2;
-      ctx.strokeRect(M, y, CW, 56);
+      ctx.lineWidth = 1.3;
+      ctx.strokeRect(M, y, CW, 62);
       mx = M;
       const mVals = [String(pf.fn || "").toUpperCase(), String(pf.ln || "").toUpperCase(), String(pf.fnr || "").replace(/\D/g, "").slice(0, 11)];
       for (let c = 0; c < 3; c++) {
-        if (c > 0) { ctx.beginPath(); ctx.moveTo(mx, y); ctx.lineTo(mx, y + 56); ctx.stroke(); }
+        if (c > 0) { ctx.beginPath(); ctx.moveTo(mx, y); ctx.lineTo(mx, y + 62); ctx.stroke(); }
         ctx.fillStyle = "#0b2239";
-        ctx.font = c === 2 ? `700 20px ${fontMono}` : `600 19px ${fontSans}`;
+        ctx.font = c === 2 ? `700 22px ${fontMono}` : `600 20px ${fontSans}`;
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
-        ctx.fillText(mVals[c], mx + 10, y + 29, mColW[c] - 20);
+        ctx.fillText(mVals[c], mx + 12, y + 32, mColW[c] - 24);
         mx += mColW[c];
       }
-      y += 78;
+      y += 88;
 
-      // Contact info
-      y = drawLineBox("Adresse:", String(pf.addr || "").toUpperCase(), M, y, CW, 42) + 18;
-      const pEnd = drawCharBoxes("Postnr. (4 siffer):", pf.postnr, 4, M, y, 42, 42);
-      drawLineBox("Poststed:", String(pf.poststed || "").toUpperCase(), M + 194, y, CW - 194, 42);
-      y = pEnd + 18;
-      const mEnd = drawCharBoxes("Mobilnr. (8 siffer):", pf.mob, 8, M, y, 42, 42);
-      drawLineBox("E-post (for skriftlig bekreftelse):", String(pf.email || ""), M + 362, y, CW - 362, 42);
-      y = mEnd + 28;
+      y = drawLineBox("Adresse:", String(pf.addr || "").toUpperCase(), M, y, CW, 48) + 22;
+      const pEnd = drawCharBoxes("Postnr. (4 siffer):", pf.postnr, 4, M, y, 46, 48);
+      drawLineBox("Poststed:", String(pf.poststed || "").toUpperCase(), M + 212, y, CW - 212, 48);
+      y = pEnd + 22;
+      const mEnd = drawCharBoxes("Mobilnr. (8 siffer):", pf.mob, 8, M, y, 46, 48);
+      drawLineBox("E-post (for skriftlig bekreftelse):", String(pf.email || ""), M + 396, y, CW - 396, 48);
+      y = mEnd + 32;
 
-      // Optional Children Under 15 Table (4 rows)
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
       ctx.fillStyle = "#0b2239";
-      ctx.font = `700 16.5px ${fontSans}`;
+      ctx.font = `700 17.5px ${fontSans}`;
       ctx.fillText("Barn under 15 år som meldes ut sammen med foresatte (valgfritt):", M, y);
-      y += 26;
-      const kColW = [58, 320, 320, CW - 698];
+      y += 28;
+      const kColW = [60, 324, 324, CW - 708];
       const kColT = ["#", "Barnets fornavn", "Etternavn", "Fødselsnummer (11 siffer)"];
       ctx.strokeStyle = "#0b2239";
-      ctx.lineWidth = 1.6;
-      ctx.strokeRect(M, y, CW, 38);
+      ctx.lineWidth = 1.7;
+      ctx.strokeRect(M, y, CW, 44);
       let kx = M;
       for (let c = 0; c < 4; c++) {
-        if (c > 0) { ctx.beginPath(); ctx.moveTo(kx, y); ctx.lineTo(kx, y + 38); ctx.stroke(); }
+        if (c > 0) { ctx.beginPath(); ctx.moveTo(kx, y); ctx.lineTo(kx, y + 44); ctx.stroke(); }
         ctx.fillStyle = "#0b2239";
-        ctx.font = `800 15.5px ${fontSans}`;
+        ctx.font = `800 17px ${fontSans}`;
         ctx.textAlign = c === 0 ? "center" : "left";
         ctx.textBaseline = "middle";
-        ctx.fillText(kColT[c], c === 0 ? kx + kColW[c] / 2 : kx + 10, y + 19);
+        ctx.fillText(kColT[c], c === 0 ? kx + kColW[c] / 2 : kx + 12, y + 22);
         kx += kColW[c];
       }
-      y += 38;
+      y += 44;
       const kidsData = Array.isArray(pf.kids) ? pf.kids : [];
       ctx.strokeStyle = "#334155";
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = 1.3;
       for (let r = 0; r < 4; r++) {
         const kd = kidsData[r] || {};
-        ctx.strokeRect(M, y, CW, 50);
+        ctx.strokeRect(M, y, CW, 58);
         let rx = M;
         const vals = [String(r + 1), String(kd.fn || "").toUpperCase(), String(kd.ln || "").toUpperCase(), String(kd.fnr || "").replace(/\D/g, "").slice(0, 11)];
         for (let c = 0; c < 4; c++) {
-          if (c > 0) { ctx.beginPath(); ctx.moveTo(rx, y); ctx.lineTo(rx, y + 50); ctx.stroke(); }
+          if (c > 0) { ctx.beginPath(); ctx.moveTo(rx, y); ctx.lineTo(rx, y + 58); ctx.stroke(); }
           ctx.fillStyle = c === 0 ? "#475569" : "#0b2239";
-          ctx.font = c === 3 ? `700 19px ${fontMono}` : (c === 0 ? `700 15px ${fontSans}` : `600 18px ${fontSans}`);
+          ctx.font = c === 3 ? `700 21px ${fontMono}` : (c === 0 ? `700 16px ${fontSans}` : `600 19.5px ${fontSans}`);
           ctx.textAlign = c === 0 ? "center" : "left";
           ctx.textBaseline = "middle";
-          ctx.fillText(vals[c], c === 0 ? rx + kColW[c] / 2 : rx + 10, y + 26, kColW[c] - 18);
+          ctx.fillText(vals[c], c === 0 ? rx + kColW[c] / 2 : rx + 12, y + 30, kColW[c] - 20);
           rx += kColW[c];
         }
-        y += 50;
+        y += 58;
       }
-      y += 22;
+      y += 26;
 
-      // Optional Reason Box
-      y = drawLineBox("Årsak / merknad (valgfritt):", String(pf.reason || ""), M, y, CW, 76) + 26;
+      y = drawLineBox("Årsak / merknad (valgfritt):", String(pf.reason || ""), M, y, CW, 92) + 30;
 
-      // Legal Confirmation Checkbox
       ctx.strokeStyle = "#0b2239";
-      ctx.lineWidth = 1.6;
-      ctx.strokeRect(M, y + 1, 18, 18);
-      y = drawWrapped("Jeg bekrefter herved utmelding fra Nor Kultursenter Harstad, og ber om at medlemskapet avsluttes og bekreftes skriftlig.", M + 28, y, CW - 28, 22, `600 16px ${fontSans}`, "#1e293b", "left") + 10;
-      y = drawWrapped("Personer fra fylte 15 år melder seg ut selv. Utmelding av barn under 15 år krever underskrift fra begge foresatte med foreldreansvar (eller én ved eneforeldreansvar).", M, y, CW, 20, `italic 500 14.5px ${fontSans}`, "#475569", "left") + 32;
+      ctx.lineWidth = 1.7;
+      ctx.strokeRect(M, y + 2, 20, 20);
+      y = drawWrapped("Jeg bekrefter herved utmelding fra Nor Kultursenter Harstad, og ber om at medlemskapet avsluttes og bekreftes skriftlig.", M + 30, y, CW - 30, 24, `600 17px ${fontSans}`, "#1e293b", "left") + 12;
+      y = drawWrapped("Personer fra fylte 15 år melder seg ut selv. Utmelding av barn under 15 år krever underskrift fra begge foresatte med foreldreansvar (eller én ved eneforeldreansvar).", M, y, CW, 22, `italic 500 15.5px ${fontSans}`, "#475569", "left") + 20;
     }
 
-    // Signatures Row (pinned neatly above footer so 100% single-page A4!)
-    const sigY = Math.max(y + 24, 1510);
-    const sigLineY = sigY + 34;
+    // 3. Dynamically Centered Signature Zone between legal text and Footer (zero awkward gap!)
+    const admY = 1572;
+    const sigBlockH = 74;
+    const sigY = Math.round(y + Math.max(18, (admY - y - sigBlockH) * 0.52));
+    const sigLineY = sigY + 38;
     ctx.strokeStyle = "#0b2239";
-    ctx.lineWidth = 1.4;
-    // Date
+    ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(M, sigLineY); ctx.lineTo(M + 230, sigLineY); ctx.stroke();
     if (pf.date) {
-      ctx.fillStyle = "#0b2239"; ctx.font = `600 18px ${fontSans}`; ctx.textAlign = "left"; ctx.textBaseline = "bottom";
-      ctx.fillText(String(pf.date), M + 6, sigLineY - 5);
+      ctx.fillStyle = "#0b2239"; ctx.font = `600 19px ${fontSans}`; ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+      ctx.fillText(String(pf.date), M + 8, sigLineY - 5);
     }
-    ctx.fillStyle = "#334155"; ctx.font = `700 14.5px ${fontSans}`; ctx.textAlign = "left"; ctx.textBaseline = "top";
-    ctx.fillText("Dato", M, sigLineY + 7);
-    // Sig 1
-    ctx.beginPath(); ctx.moveTo(M + 264, sigLineY); ctx.lineTo(M + 670, sigLineY); ctx.stroke();
-    ctx.fillText("Underskrift (medlem / foresatt 1)", M + 264, sigLineY + 7);
-    // Sig 2
-    ctx.beginPath(); ctx.moveTo(M + 704, sigLineY); ctx.lineTo(M + CW, sigLineY); ctx.stroke();
-    ctx.fillText("Underskrift (foresatt 2 – ved barn under 15 år)", M + 704, sigLineY + 7);
+    ctx.fillStyle = "#1e293b"; ctx.font = `700 15.5px ${fontSans}`; ctx.textAlign = "left"; ctx.textBaseline = "top";
+    ctx.fillText("Dato", M, sigLineY + 8);
+    ctx.beginPath(); ctx.moveTo(M + 264, sigLineY); ctx.lineTo(M + 672, sigLineY); ctx.stroke();
+    ctx.fillText("Underskrift (medlem / foresatt 1)", M + 264, sigLineY + 8);
+    ctx.beginPath(); ctx.moveTo(M + 706, sigLineY); ctx.lineTo(M + CW, sigLineY); ctx.stroke();
+    ctx.fillText("Underskrift (foresatt 2 – ved barn under 15 år)", M + 706, sigLineY + 8);
 
-    // Ink-Saving Footer & Admin Receipt Strip
-    const admY = 1612;
-    ctx.strokeStyle = "#94a3b8";
-    ctx.lineWidth = 1.1;
-    ctx.strokeRect(M, admY, CW, 38);
-    ctx.fillStyle = "#334155";
-    ctx.font = `700 14px ${fontSans}`;
+    // 4. Ink-Saving Footer with Administration Strip & Miniature QR Code
+    ctx.strokeStyle = "#64748b";
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(M, admY, CW, 42);
+    ctx.fillStyle = "#1e293b";
+    ctx.font = `700 15px ${fontSans}`;
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText("For administrasjonen:     Mottatt dato: ______________________     Registrert av: ____________________________________", M + 14, admY + 19);
+    ctx.fillText("For administrasjonen:     Mottatt dato: ______________________     Registrert av: ____________________________________", M + 16, admY + 21);
 
     ctx.fillStyle = "#c99738";
-    ctx.fillRect(M, 1666, CW, 2);
-    ctx.fillStyle = "#475569";
-    ctx.font = `600 14px ${fontSans}`;
+    ctx.fillRect(M, 1628, CW, 2.5);
+    const qrSz = 68;
+    const qrX = M + CW - qrSz;
+    const qrY = 1638;
+    if (qrIm) ctx.drawImage(qrIm, qrX, qrY, qrSz, qrSz);
+
+    ctx.fillStyle = "#334155";
+    ctx.font = `600 14.5px ${fontSans}`;
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
-    ctx.fillText("Leveres i moskeen (Strandgata 19, 9405 Harstad) eller sendes skannet til medlem@norkultursenter.no", M, 1678);
-    ctx.textAlign = "right";
+    ctx.fillText("Innlevering: Leveres i moskeen (Strandgata 19, 9405 Harstad) eller sendes skannet til medlem@norkultursenter.no", M, 1644);
     ctx.fillStyle = "#0b2239";
-    ctx.font = `700 14px ${fontSans}`;
-    ctx.fillText("norkultursenter.no", M + CW, 1678);
+    ctx.font = `700 14.5px ${fontSans}`;
+    ctx.fillText("Skann QR-koden for å lese skjemaet på ditt språk:  norkultursenter.no/?open=membership", M, 1672);
 
     const pageObj = await canvasToJpegPageObj(cv);
     return wrapJpegPagesAsA4PdfBlob([pageObj]);
@@ -808,7 +805,7 @@
     const isRtlPrev = ["ar", "ur", "fa", "ps"].includes(viewLang);
     const isWd = docKind === "withdraw";
     const pf = prefill || {};
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=11.70";
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=11.71";
 
     const digitsPrev = (val, n) => {
       const clean = String(val || "").replace(/\D/g, "").slice(0, n);
@@ -1453,6 +1450,17 @@
 
       <div class="alert-box alert-success" style="margin-top:12px;font-size:0.84rem;line-height:1.65;">
         <strong>${U.escapeHtml(ui.submitWhereHead)}</strong> ${U.escapeHtml(ui.submitWhereBody)}
+      </div>
+
+      <div class="mem-newcomer-strip">
+        <div style="flex:1;min-width:220px;">
+          <strong style="display:block;color:var(--andalus-deep);font-size:0.9rem;margin-bottom:3px;">${U.escapeHtml(ui.newcomerHead)}</strong>
+          <span style="font-size:0.82rem;color:var(--ink-muted);line-height:1.55;">${U.escapeHtml(ui.newcomerBody)}</span>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-mem-go-harstad-newcomer">${U.escapeHtml(ui.btnGuide)}</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-mem-go-quran-school">${U.escapeHtml(ui.btnQuranSch)}</button>
+        </div>
       </div>`;
 
     bindMemChannelTabs(body);
@@ -1520,6 +1528,12 @@
     });
     document.getElementById("btn-mem-print-a4")?.addEventListener("click", async () => {
       await downloadOrPrintNorwegianForm(docKind, "print", isPrefill ? getMemPrefillState(docKind) : null, "");
+    });
+    document.getElementById("btn-mem-go-harstad-newcomer")?.addEventListener("click", () => {
+      if (typeof openHarstadGuide === "function") openHarstadGuide("newcomer");
+    });
+    document.getElementById("btn-mem-go-quran-school")?.addEventListener("click", () => {
+      if (typeof openQuranSchool === "function") openQuranSchool();
     });
   }
 
@@ -2049,7 +2063,7 @@
       ${topTabsHtml}
       ${zkPrefillHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=11.70" alt="Vipps" width="66" height="66" loading="lazy" decoding="async" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=11.71" alt="Vipps" width="66" height="66" loading="lazy" decoding="async" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>

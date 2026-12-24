@@ -1,0 +1,38 @@
+NOR KULTURSENTER HARSTAD — REDESIGNED BALANCED A4 FORMS + BLANK CITY/KOMMUNE + FOOTER QR + NEWCOMER & QURAN SCHOOL LINKS (v11.71)
+==========================================================================================================================================
+Total files: 25 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is fixed & new in v11.71:
+ 1. REMOVED HARDCODED 'Harstad' CITY/MUNICIPALITY PREFILL (js/mod-membership-donate.js):
+    - Poststed & Kommune fields now start completely blank so members from any municipality across Norway can register seamlessly.
+ 2. REDESIGNED BALANCED SINGLE-PAGE A4 NORWEGIAN PDF & PRINT LAYOUT (js/mod-membership-donate.js + css/print.css):
+    - Increased table row heights (60px / 58px), field box heights (46px / 48px), and crisp typography, and dynamically centered the Signature Zone between the legal checkboxes and the Administration footer so there are no awkward gaps on either Registration or Withdrawal forms.
+ 3. MINIATURE QR CODE IN PRINTED FORM FOOTER + NEWCOMER & QURAN SCHOOL GUIDANCE STRIP (ALL 9 LANGS):
+    - Embedded offline high-contrast QR code in the printed Norwegian form footer (norkultursenter.no/?open=membership) so families picking up a paper copy at the mosque can scan and read the form in their native language.
+    - Added localized Newcomer Guide to Harstad & Quran School shortcut strip inside the Membership modal.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

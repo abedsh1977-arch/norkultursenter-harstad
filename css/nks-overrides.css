@@ -8420,3 +8420,21 @@ html[data-theme="dark"] .mem-paper-sheet {
   background: #f8fafc !important;
   color: #0f172a !important;
 }
+
+/* --- nks-v11.71-membership-newcomer-strip --- */
+.mem-newcomer-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #f8fbff;
+  border: 1.5px solid #cbd7e6;
+}
+html[data-theme="dark"] .mem-newcomer-strip {
+  background: #132d48 !important;
+  border-color: #335275 !important;
+}

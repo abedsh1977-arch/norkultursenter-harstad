@@ -1036,3 +1036,16 @@ bdi[dir="ltr"],
   border-top: 1.2pt solid #c99738;
   padding-top: 4px;
 }
+
+/* --- nks-v11.71-balanced-a4-form-proportions --- */
+.nks-pf-table td {
+  height: 27px !important;
+  font-size: 9.5pt !important;
+}
+.nks-pf-sigs {
+  margin: 24px 0 14px !important;
+}
+.nks-pf-foot-note {
+  align-items: center !important;
+  gap: 10px !important;
+}
