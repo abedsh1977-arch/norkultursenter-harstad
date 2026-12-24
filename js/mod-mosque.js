@@ -26,7 +26,7 @@
       schematicExteriorNote: "Illustrativ fasadeskisse av senterbygget i Strandgata 19 – kan erstattes med arkitekttegning eller 3D-modell fra kontrollpanelet.",
       zoomHint: "🔍 Klikk på tegningen for å åpne i full størrelse",
       svgMenHall: "Hovedbønnesal (Menn)",
-      svgQibla: "Qibla 146° SØ",
+      svgQibla: "Qibla ${qiblaDeg}° SØ",
       svgWomenHall: "Bønnesal (Kvinner)",
       svgWudu: "Oppvarmet Wudu & HC",
       svgSchool: "Koranskolen (Klasserom)",
@@ -39,7 +39,7 @@
       svgHeat: "Varmepumpe & Energi",
       svgPark: "Parkering & Barnevogn",
       interiorZones: [
-        { icon: "🕌", t: "Hovedbønnesal (Menn)", d: "Utvidet sal orientert mot Qibla (146° SØ) med akustikkplater, varm belysning, nytt teppe og moderne lydanlegg." },
+        { icon: "🕌", t: "Hovedbønnesal (Menn)", d: "Utvidet sal orientert mot Qibla (${qiblaDeg}° SØ) med akustikkplater, varm belysning, nytt teppe og moderne lydanlegg." },
         { icon: "🧕", t: "Bønnesal for kvinner", d: "Skjermet, lys og komfortabel bønnesal med egen inngang, lydoverføring og rolig barnekrok." },
         { icon: "💧", t: "Oppvarmede Wudu- & HC-rom", d: "Moderne, sklisikre og oppvarmede vaskerom for menn og kvinner, inkludert universelt utformet toalett." },
         { icon: "📖", t: "Koranskolens klasserom", d: "Lyse undervisningsrom med tavler og ergonomiske pulter for barn og ungdom i helgene." },
@@ -78,7 +78,7 @@
       schematicExteriorNote: "Illustrative exterior schematic of the center building at Strandgata 19 — replaceable with official architectural drawings from the Admin Panel.",
       zoomHint: "🔍 Click blueprint image to view full size",
       svgMenHall: "Men's Main Prayer Hall",
-      svgQibla: "Qibla 146° SE",
+      svgQibla: "Qibla ${qiblaDeg}° SE",
       svgWomenHall: "Women's Prayer Hall",
       svgWudu: "Heated Wudu & Accessible WC",
       svgSchool: "Quran School Classrooms",
@@ -91,7 +91,7 @@
       svgHeat: "Heat Pumps & Energy",
       svgPark: "Parking & Stroller Bay",
       interiorZones: [
-        { icon: "🕌", t: "Men's Main Prayer Hall", d: "Expanded Qibla-aligned hall (146° SE) with acoustic ceiling panels, warm LED lighting, new prayer carpet, and clear audio." },
+        { icon: "🕌", t: "Men's Main Prayer Hall", d: "Expanded Qibla-aligned hall (${qiblaDeg}° SE) with acoustic ceiling panels, warm LED lighting, new prayer carpet, and clear audio." },
         { icon: "🧕", t: "Women's Prayer Hall", d: "Bright, private hall with dedicated entrance, clear audio link, and a calm family/mother-child corner." },
         { icon: "💧", t: "Heated Wudu & Accessible WC", d: "Modern, slip-resistant heated ablution rooms for men and women plus a wheelchair-accessible restroom." },
         { icon: "📖", t: "Quran School Classrooms", d: "Well-lit classrooms with modern boards and comfortable seating for weekend Quran and Arabic lessons." },
@@ -130,7 +130,7 @@
       schematicExteriorNote: "تصوّر تخطيطي خارجي لمبنى المركز في Strandgata 19 — يمكن استبداله بصورة الواجهة أو المخطط الخارجي من لوحة التحكم.",
       zoomHint: "🔍 اضغط على المخطط لفتحه بالحجم الكامل",
       svgMenHall: "قاعة الصلاة الرئيسية (للرجال)",
-      svgQibla: "اتجاه القبلة 146° جنوب شرق",
+      svgQibla: "اتجاه القبلة ${qiblaDeg}° جنوب شرق",
       svgWomenHall: "قاعة صلاة النساء المستقلة",
       svgWudu: "مواضئ مدفّأة ودورات مياه (HC)",
       svgSchool: "فصول مدرسة القرآن الكريم",
@@ -143,7 +143,7 @@
       svgHeat: "مضخات التدفئة والطاقة",
       svgPark: "المواقف ومدخل العربات",
       interiorZones: [
-        { icon: "🕌", t: "قاعة الصلاة الرئيسية للرجال", d: "توسعة وتهيئة المصلى باتجاه القبلة (146° جنوب شرق) بعزل صوتي وإضاءة دافئة وسجاد جديد ومحراب ونظام صوت متكامل." },
+        { icon: "🕌", t: "قاعة الصلاة الرئيسية للرجال", d: "توسعة وتهيئة المصلى باتجاه القبلة (${qiblaDeg}° جنوب شرق) بعزل صوتي وإضاءة دافئة وسجاد جديد ومحراب ونظام صوت متكامل." },
         { icon: "🧕", t: "قاعة صلاة النساء المستقلة", d: "قاعة مشرقة وهادئة بمدخل مستقل وربط صوتي واضح مع ركن مريح للأمهات والأطفال." },
         { icon: "💧", t: "مرافق الوضوء المدفّأة ودورات المياه", d: "مواضئ حديثة مانعة للانزلاق ومدفّأة للرجال والنساء مع دورة مياه مهيّأة لذوي الاحتياجات الخاصة." },
         { icon: "📖", t: "فصول مدرسة القرآن الكريم", d: "قاعات دراسية مشرقة ومجهّزة بسبورات حديثة ومقاعد مريحة لتعليم القرآن والعربية في عطلة نهاية الأسبوع." },
@@ -182,7 +182,7 @@
       schematicExteriorNote: "بیرونی عمارت کا توضیحی خاکہ – کنٹرول پینل سے تبدیل کیا جا سکتا ہے۔",
       zoomHint: "🔍 مکمل سائز میں دیکھنے کے لیے نقشے پر کلک کریں",
       svgMenHall: "مرکزی نماز ہال (مرد)",
-      svgQibla: "قبلہ 146° جنوب مشرق",
+      svgQibla: "قبلہ ${qiblaDeg}° جنوب مشرق",
       svgWomenHall: "نماز ہال (خواتین)",
       svgWudu: "گرم وضو خانے اور HC",
       svgSchool: "قرآن اسکول کلاس رومز",
@@ -338,7 +338,7 @@
       schematicExteriorNote: "Tusaalaha wajiga dibadda ee dhismaha xarunta (Strandgata 19) – waxaa lagu beddeli karaa sawirka rasmiga ah.",
       zoomHint: "🔍 Guji sawirka si aad u aragto cabbir buuxa",
       svgMenHall: "Hoolka Salaadda (Ragga)",
-      svgQibla: "Qibla 146° SE",
+      svgQibla: "Qibla ${qiblaDeg}° SE",
       svgWomenHall: "Hoolka Salaadda (Dumarka)",
       svgWudu: "Weesada Diirran & HC",
       svgSchool: "Fasallada Dugsiga Quraanka",
@@ -390,7 +390,7 @@
       schematicExteriorNote: "Strandgata 19 merkez binası örnek cephe şeması — kontrol panelinden resmî çizimle değiştirilebilir.",
       zoomHint: "🔍 Tam boyutta görmek için çizime tıklayın",
       svgMenHall: "Ana İbadet Salonu (Erkekler)",
-      svgQibla: "Kıble 146° GD",
+      svgQibla: "Kıble ${qiblaDeg}° GD",
       svgWomenHall: "Kadınlar İbadet Salonu",
       svgWudu: "Isıtmalı Abdesthane & Engelli WC",
       svgSchool: "Kur'an Okulu Sınıfları",
@@ -442,7 +442,7 @@
       schematicExteriorNote: "Nexşeya mînakî ya derve ya avahiya navendê (Strandgata 19) – dikare bi wêneya fermî were guhertin.",
       zoomHint: "🔍 Ji bo mezinbûna temam li ser wêneyê bitikîne",
       svgMenHall: "Salona Nimêjê (Mêr)",
-      svgQibla: "Qible 146° BR",
+      svgQibla: "Qible ${qiblaDeg}° BR",
       svgWomenHall: "Salona Nimêjê (Jin)",
       svgWudu: "Destnimêja Germ & HC",
       svgSchool: "Polên Dibistana Quranê",
@@ -685,22 +685,10 @@
           <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(mosqueHtml)}</div>
           <div style="background:#f4f8fc;border:1.5px solid var(--gold);border-radius:14px;padding:16px;text-align:center;">
             <h4 style="margin:0 0 8px;color:var(--andalus-deep);">🧭 ${U.escapeHtml(U.tMain("qiblaTitle"))}</h4>
-            ${mr.qiblaCompassImage
-              ? `<img id="qibla-compass-dial" src="${U.escapeHtml(safeMediaUrl(mr.qiblaCompassImage))}" alt="${U.escapeHtml(U.tMain("qiblaTitle"))}" width="126" height="126" style="width:126px;height:126px;object-fit:contain;margin:0 auto 8px;display:block;border-radius:50%;transition:transform 0.14s ease-out;" />`
-              : `<svg id="qibla-compass-svg" viewBox="0 0 140 140" width="126" height="126" style="margin:0 auto 8px;display:block;">
-              <g id="qibla-compass-dial" style="transform-origin:70px 70px;transition:transform 0.14s ease-out;">
-                <circle cx="70" cy="70" r="62" fill="#0b2239" stroke="#c99738" stroke-width="3"/>
-                <text x="70" y="22" fill="#e3b963" font-size="11" font-weight="800" text-anchor="middle">N</text>
-                <text x="70" y="126" fill="#fff" font-size="10" text-anchor="middle">S</text>
-                <text x="122" y="74" fill="#fff" font-size="10" text-anchor="middle">E</text>
-                <text x="18" y="74" fill="#fff" font-size="10" text-anchor="middle">W</text>
-                <g transform="rotate(146 70 70)">
-                  <polygon points="70,22 77,70 63,70" fill="#e8c66b"/>
-                  <polygon points="70,114 75,70 65,70" fill="#4b6b8a"/>
-                </g>
-              </g>
-              <circle cx="70" cy="70" r="5" fill="#fff"/>
-            </svg>`}
+            ${(() => {
+              const cmpSrc = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=11.62";
+              return `<img id="qibla-compass-dial" src="${U.escapeHtml(cmpSrc)}" alt="${U.escapeHtml(U.tMain("qiblaTitle"))}" width="142" height="142" loading="eager" decoding="async" style="width:142px;height:142px;object-fit:contain;margin:0 auto 8px;display:block;border-radius:50%;filter:drop-shadow(0 5px 12px rgba(11,34,57,0.22));transition:transform 0.14s ease-out;" />`;
+            })()}
             <p style="margin:0 0 8px;font-size:0.84rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("qiblaDesc"))}</p>
             <button type="button" class="btn btn-outline btn-sm" id="btn-qibla-live-compass">🧭 ${U.escapeHtml(({
               nb: "Aktiver live kompass (mobil)", en: "Enable Live Compass (Mobile)", ar: "تفعيل البوصلة الحية (للهواتف)",
@@ -711,20 +699,30 @@
           </div>
         </div>
         ${(() => {
-          const defaultPhotos = ["images/mosque-exterior.jpg", "images/mosque-hall-1.jpg", "images/mosque-hall-2.jpg"];
-          const curPhotos = Array.isArray(mr.currentPhotos) ? mr.currentPhotos : defaultPhotos;
-          if (!curPhotos.length) return "";
-          return `<div class="gallery-grid">${curPhotos.map((src, pi) => {
-            const safeSrc = safeMediaUrl(src, defaultPhotos[pi % defaultPhotos.length]);
-            const isBuiltIn = defaultPhotos.includes(safeSrc);
+          const defaultPhotos = [
+            { url: "images/mosque-exterior.jpg", caption: "" },
+            { url: "images/mosque-hall-1.jpg", caption: "" },
+            { url: "images/mosque-hall-2.jpg", caption: "" }
+          ];
+          const rawList = Array.isArray(mr.currentPhotos) ? mr.currentPhotos : defaultPhotos;
+          const normList = rawList.map((entry, pi) => {
+            if (typeof entry === "string") return { url: entry, caption: "" };
+            if (entry && typeof entry === "object" && entry.url) return { url: entry.url, caption: entry.caption || "" };
+            return null;
+          }).filter(Boolean);
+          if (!normList.length) return "";
+          return `<div class="gallery-grid">${normList.map((ph, pi) => {
+            const safeSrc = safeMediaUrl(ph.url, defaultPhotos[pi % defaultPhotos.length].url);
+            const isBuiltIn = ["images/mosque-exterior.jpg", "images/mosque-hall-1.jpg", "images/mosque-hall-2.jpg"].includes(safeSrc);
+            const capTxt = U.pickLang(ph.caption, B.getLang()) || "";
             const imgTag = isBuiltIn
-              ? `<img ${respImgAttrs(safeSrc, safeSrc, "(max-width: 640px) 92vw, 320px", { width: 640, height: 420 })} alt="Nor Kultursenter Harstad" />`
-              : `<img src="${U.escapeHtml(safeSrc)}" alt="Nor Kultursenter Harstad" width="640" height="420" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />`;
-            return `<div class="gallery-card"><div class="gallery-media-wrap">${imgTag}</div></div>`;
+              ? `<img ${respImgAttrs(safeSrc, safeSrc, "(max-width: 640px) 92vw, 320px", { width: 640, height: 420 })} alt="${U.escapeHtml(capTxt || "Nor Kultursenter Harstad")}" />`
+              : `<img src="${U.escapeHtml(safeSrc)}" alt="${U.escapeHtml(capTxt || "Nor Kultursenter Harstad")}" width="640" height="420" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />`;
+            return `<div class="gallery-card mq-cur-photo-card" data-mq-lb-idx="${pi}" role="button" tabindex="0" style="cursor:zoom-in;"><div class="gallery-media-wrap">${imgTag}</div>${capTxt ? `<div class="gallery-caption" style="padding:7px 10px;font-size:0.82rem;text-align:center;">${U.escapeHtml(capTxt)}</div>` : ""}</div>`;
           }).join("")}</div>`;
         })()}
         <div style="margin-top:14px;text-align:center;">
-          <a href="https://maps.google.com/?q=Strandgata+19,+9405+Harstad,+Norway" target="_blank" rel="noopener noreferrer" class="btn btn-primary">📍 Strandgata 19, 9405 Harstad (Google Maps)</a>
+          <a href="${safeHref((mr && mr.mapsUrl) || "https://maps.google.com/?q=Strandgata+19,+9405+Harstad,+Norway")}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">📍 Strandgata 19, 9405 Harstad (Google Maps)</a>
         </div>
         ${(mqVis.vision !== false || mqVis.plan !== false) ? `
           <div class="mq-callout-strip">
@@ -871,21 +869,42 @@
       isRtl: isRtlLang
     });
 
+    body.querySelectorAll(".mq-cur-photo-card").forEach((card) => {
+      const openIt = () => {
+        const defaultPhotos = [
+          { url: "images/mosque-exterior.jpg", caption: "" },
+          { url: "images/mosque-hall-1.jpg", caption: "" },
+          { url: "images/mosque-hall-2.jpg", caption: "" }
+        ];
+        const rawList = Array.isArray(mr.currentPhotos) ? mr.currentPhotos : defaultPhotos;
+        const lbItems = rawList.map((entry) => {
+          const u = typeof entry === "string" ? entry : (entry && entry.url ? entry.url : "");
+          const c = (entry && typeof entry === "object" && entry.caption) ? entry.caption : "";
+          return u ? { src: safeMediaUrl(u), caption: c || U.tMain("mosqueModalTitle"), cleanWatermark: true } : null;
+        }).filter(Boolean);
+        const startI = parseInt(card.dataset.mqLbIdx, 10) || 0;
+        if (lbItems.length && typeof B.openPhotoLightbox === "function") B.openPhotoLightbox(lbItems, startI);
+      };
+      card.addEventListener("click", openIt);
+      card.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openIt(); } });
+    });
+
+    const qiblaDeg = Math.max(0, Math.min(359, Number(mr && mr.qiblaAngle) || 146));
     const qiblaBtn = document.getElementById("btn-qibla-live-compass");
     if (qiblaBtn) {
       qiblaBtn.addEventListener("click", async () => {
         const stEl = document.getElementById("qibla-live-status");
         const dial = document.getElementById("qibla-compass-dial");
         const Q_MSG = {
-          nb: { ok: "✅ Kompass aktivt — hold telefonen flatt mot Qibla (146° SØ)", unsup: "ℹ️ Enheten mangler kompassensor — bruk pilen ovenfor (146° SØ)." },
-          en: { ok: "✅ Live compass active — hold phone flat toward Qibla (146° SE)", unsup: "ℹ️ Compass sensor unavailable on this device — follow 146° SE above." },
-          ar: { ok: "✅ البوصلة الحية مفعّلة — أمسك الهاتف أفقياً باتجاه القبلة (146° جنوب شرق)", unsup: "ℹ️ حساس البوصلة غير متاح على هذا الجهاز — اعتمد السهم الثابت (146° جنوب شرق)." },
-          ur: { ok: "✅ لائیو کمپاس فعال ہے — فون سیدھا رکھیں (146° جنوب مشرق)", unsup: "ℹ️ اس ڈیوائس پر کمپاس سینسر دستیاب نہیں — اوپر 146° سمت دیکھیں۔" },
-          fa: { ok: "✅ قطب‌نما فعال شد — گوشی را صاف نگه دارید (146° جنوب شرق)", unsup: "ℹ️ حسگر قطب‌نما در این دستگاه در دسترس نیست — جهت 146° بالا را دنبال کنید." },
-          ps: { ok: "✅ قطب‌نما فعاله شوه — موبایل هموار ونیسئ (146° سویل ختیځ)", unsup: "ℹ️ دا وسیله قطب‌نما سنسر نلري — پورتنۍ 146° لار وکاروئ." },
-          so: { ok: "✅ Kumbasku wuu shaqaynayaa — qabo telefoonka si siman (146° SE)", unsup: "ℹ️ Qalabkani ma laha dareeme kumbas — raac 146° SE." },
-          tr: { ok: "✅ Canlı pusula aktif — telefonu düz tutun (146° GD)", unsup: "ℹ️ Bu cihazda pusula sensörü yok — yukarıdaki 146° GD yönünü izleyin." },
-          ku: { ok: "✅ Qibleya zindî çalak e — telefonê rast bigire (146° Başûrê Rojhilat)", unsup: "ℹ️ Sensora qibleyê li ser vê cîhazê tune — 146° bi kar bîne." }
+          nb: { ok: `✅ Kompass aktivt — hold telefonen flatt mot Qibla (${qiblaDeg}° SØ)`, unsup: `ℹ️ Enheten mangler kompassensor — bruk pilen ovenfor (${qiblaDeg}° SØ).` },
+          en: { ok: `✅ Live compass active — hold phone flat toward Qibla (${qiblaDeg}° SE)`, unsup: `ℹ️ Compass sensor unavailable on this device — follow ${qiblaDeg}° SE above.` },
+          ar: { ok: `✅ البوصلة الحية مفعّلة — أمسك الهاتف أفقياً باتجاه القبلة (${qiblaDeg}° جنوب شرق)`, unsup: `ℹ️ حساس البوصلة غير متاح على هذا الجهاز — اعتمد السهم الثابت (${qiblaDeg}° جنوب شرق).` },
+          ur: { ok: `✅ لائیو کمپاس فعال ہے — فون سیدھا رکھیں (${qiblaDeg}° جنوب مشرق)`, unsup: `ℹ️ اس ڈیوائس پر کمپاس سینسر دستیاب نہیں — اوپر ${qiblaDeg}° سمت دیکھیں۔` },
+          fa: { ok: `✅ قطب‌نما فعال شد — گوشی را صاف نگه دارید (${qiblaDeg}° جنوب شرق)`, unsup: `ℹ️ حسگر قطب‌نما در این دستگاه در دسترس نیست — جهت ${qiblaDeg}° بالا را دنبال کنید.` },
+          ps: { ok: `✅ قطب‌نما فعاله شوه — موبایل هموار ونیسئ (${qiblaDeg}° سویل ختیځ)`, unsup: `ℹ️ دا وسیله قطب‌نما سنسر نلري — پورتنۍ ${qiblaDeg}° لار وکاروئ.` },
+          so: { ok: `✅ Kumbasku wuu shaqaynayaa — qabo telefoonka si siman (${qiblaDeg}° SE)`, unsup: `ℹ️ Qalabkani ma laha dareeme kumbas — raac ${qiblaDeg}° SE.` },
+          tr: { ok: `✅ Canlı pusula aktif — telefonu düz tutun (${qiblaDeg}° GD)`, unsup: `ℹ️ Bu cihazda pusula sensörü yok — yukarıdaki ${qiblaDeg}° GD yönünü izleyin.` },
+          ku: { ok: `✅ Qibleya zindî çalak e — telefonê rast bigire (${qiblaDeg}° Başûrê Rojhilat)`, unsup: `ℹ️ Sensora qibleyê li ser vê cîhazê tune — ${qiblaDeg}° bi kar bîne.` }
         };
         const qm = Q_MSG[B.getLang()] || Q_MSG.nb;
         if (typeof window.DeviceOrientationEvent === "undefined") {
@@ -909,7 +928,8 @@
             : (typeof ev.alpha === "number" ? (360 - ev.alpha) % 360 : null);
           if (heading === null || !Number.isFinite(heading)) return;
           gotReading = true;
-          if (dial) dial.style.transform = `rotate(${(-heading).toFixed(1)}deg)`;
+          const degOffset = (qiblaDeg - 146);
+          if (dial) dial.style.transform = `rotate(${(degOffset - heading).toFixed(1)}deg)`;
           if (stEl) stEl.textContent = qm.ok;
         };
         window.addEventListener("deviceorientationabsolute", _qiblaOrientHandler, true);

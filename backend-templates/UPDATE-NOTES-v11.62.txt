@@ -1,0 +1,36 @@
+NOR KULTURSENTER HARSTAD — LUXURY 3D GOLD/NAVY QIBLA COMPASS (29.6 KB WEBP) + MOSQUE PHOTO REORDER, CAPTIONS, LIGHTBOX & EDITABLE ANGLE/MAP (v11.62)
+=======================================================================================================================================================
+Total files: 23 (1 new optimized WebP compass image; preserves js/firebase-sync.js!)
+
+What is new in v11.62:
+ 1. LUXURY 3D METALLIC GOLD & ROYAL NAVY QIBLA COMPASS (images/qibla-compass.webp — 256x256 Transparent WebP, 29.6 KB!):
+    - Replaced the default SVG compass dial with the lightweight 3D WebP compass in js/mod-mosque.js, rotating live with phone orientation sensors.
+ 2. ADMIN-EDITABLE QIBLA ANGLE (default 146°) & GOOGLE MAPS LINK (js/admin-mod-community.js + js/mod-mosque.js — 9 LANGS):
+    - Edit Qibla degree angle and Mosque Google Maps URL directly from Admin Panel -> Community & Pages -> Unified Mosque Hub.
+ 3. MOSQUE CURRENT PHOTOS REORDER (↑/↓), OPTIONAL CAPTIONS & LIGHTBOX ZOOM (js/mod-mosque.js + js/app.js + js/admin-mod-community.js):
+    - Click any of the Mosque current photos to view full-screen in the Gallery Lightbox.
+    - Reorder photos up/down, add localized captions, upload new photos, delete, or restore defaults right from Admin Panel.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/styles.css
+ [NEW] images/qibla-compass.webp
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

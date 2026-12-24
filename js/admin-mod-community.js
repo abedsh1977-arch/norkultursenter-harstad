@@ -624,7 +624,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.61" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.62" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -1650,29 +1650,40 @@
 
           ${(() => {
             const MQC_9 = {
-              nb: { head: "📸 Nåværende moskébilder & Qibla-kompassbilde (Fane 1)", photosLbl: "Bilder av nåværende moské (Strandgata 19):", addPhoto: "➕ Legg til / last opp bilde", resetPhotos: "↺ Tilbakestill 3 standardbilder", emptyPhotos: "Ingen bilder valgt (vises skjult).", compassLbl: "🧭 Egendefinert Qibla-kompassbilde (valgfritt – erstatter standardkompass):", compassReset: "↺ Bruk standardkompass (SVG)", saved: "✅ Moskébilder / kompass oppdatert!" },
-              en: { head: "📸 Current Mosque Photos & Qibla Compass Image (Tab 1)", photosLbl: "Current Mosque Photos (Strandgata 19):", addPhoto: "➕ Add / Upload Photo", resetPhotos: "↺ Restore 3 Default Photos", emptyPhotos: "No photos selected (gallery hidden).", compassLbl: "🧭 Custom Qibla Compass Image (optional — replaces default SVG dial):", compassReset: "↺ Use Default Compass (SVG)", saved: "✅ Mosque photos / compass updated!" },
-              ar: { head: "📸 صور المسجد الحالية وصورة البوصلة (تبويب الوضع الحالي والقبلة)", photosLbl: "صور المسجد الحالية (Strandgata 19 — يمكنك الحذف أو إضافة صور جديدة):", addPhoto: "➕ رفع / إضافة صورة للمسجد", resetPhotos: "↺ استعادة الصور الافتراضية الثلاث", emptyPhotos: "لا توجد صور حالياً (سيُخفى شريط الصور).", compassLbl: "🧭 تغيير صورة بوصلة القبلة (اختياري — تستبدل البوصلة المرسومة وتدور حياً):", compassReset: "↺ العودة للبوصلة الافتراضية (SVG)", saved: "✅ تم تحديث صور المسجد / البوصلة وحفظها!" },
-              so: { head: "📸 Sawirrada Masaajidka Hadda & Sawirka Kumbaska Qiblada", photosLbl: "Sawirrada masaajidka hadda (Strandgata 19):", addPhoto: "➕ Ku dar / Soo geli sawir", resetPhotos: "↺ Soo celi 3-da sawir ee asalka ah", emptyPhotos: "Wax sawir ah lama dooran.", compassLbl: "🧭 Sawirka Kumbaska Qiblada (ikhtiyaari):", compassReset: "↺ Isticmaal kumbaska asalka ah (SVG)", saved: "✅ Sawirrada masaajidka waa la cusboonaysiiyay!" },
-              tr: { head: "📸 Mevcut Cami Fotoğrafları ve Kıble Pusulası Görseli (Sekme 1)", photosLbl: "Mevcut Cami Fotoğrafları (Strandgata 19):", addPhoto: "➕ Fotoğraf Ekle / Yükle", resetPhotos: "↺ 3 Varsayılan Fotoğrafı Geri Yükle", emptyPhotos: "Fotoğraf yok (galeri gizli).", compassLbl: "🧭 Özel Kıble Pusulası Görseli (isteğe bağlı):", compassReset: "↺ Varsayılan Pusulayı Kullan (SVG)", saved: "✅ Cami fotoğrafları / pusula güncellendi!" },
-              ku: { head: "📸 Wêneyên Mizgefta Niha & Wêneyê Qiblenamayê (Tab 1)", photosLbl: "Wêneyên mizgefta niha (Strandgata 19):", addPhoto: "➕ Wêne Zêde bike / Bar bike", resetPhotos: "↺ 3 Wêneyên Destpêkê Vegerîne", emptyPhotos: "Tu wêne nîne.", compassLbl: "🧭 Wêneyê Qiblenamê yê Taybet (bijarte):", compassReset: "↺ Qiblenamê Destpêkê Bikar bîne (SVG)", saved: "✅ Wêneyên mizgeftê hatin nûkirin!" },
-              ur: { head: "📸 موجودہ مسجد کی تصاویر اور قبلہ کمپاس کی تصویر (ٹیب 1)", photosLbl: "موجودہ مسجد کی تصاویر (Strandgata 19):", addPhoto: "➕ نئی تصویر اپ لوڈ کریں", resetPhotos: "↺ 3 بنیادی تصاویر بحال کریں", emptyPhotos: "کوئی تصویر منتخب نہیں۔", compassLbl: "🧭 کسٹم قبلہ کمپاس تصویر (اختیاری):", compassReset: "↺ بنیادی کمپاس (SVG) استعمال کریں", saved: "✅ مسجد کی تصاویر / کمپاس اپ ڈیٹ ہو گیا!" },
-              fa: { head: "📸 تصاویر فعلی مسجد و تصویر قطب‌نمای قبله (تب ۱)", photosLbl: "تصاویر فعلی مسجد (Strandgata 19):", addPhoto: "➕ افزودن / بارگذاری تصویر", resetPhotos: "↺ بازگردانی ۳ تصویر پیش‌فرض", emptyPhotos: "تصویری انتخاب نشده است.", compassLbl: "🧭 تصویر سفارشی قطب‌نمای قبله (اختیاری):", compassReset: "↺ استفاده از قطب‌نمای پیش‌فرض (SVG)", saved: "✅ تصاویر مسجد / قطب‌نما ذخیره شد!" },
-              ps: { head: "📸 د اوسني جومات انځورونه او د قبلې قطب‌نما انځور (لومړی تب)", photosLbl: "د اوسني جومات انځورونه (Strandgata 19):", addPhoto: "➕ نوی انځور پورته کول", resetPhotos: "↺ ۳ اصلي انځورونه بېرته راوستل", emptyPhotos: "هېڅ انځور نشته.", compassLbl: "🧭 د قبلې قطب‌نما ځانګړی انځور (اختیاري):", compassReset: "↺ اصلي قطب‌نما (SVG) کارول", saved: "✅ د جومات انځورونه / قطب‌نما تازه شول!" }
+              nb: { head: "📸 Nåværende moskébilder, Qibla-kompass & kartlenke (Fane 1)", photosLbl: "Bilder av nåværende moské (endre rekkefølge, bildetekst, legg til eller slett):", addPhoto: "➕ Last opp bilde", resetPhotos: "↺ 3 standardbilder", emptyPhotos: "Ingen bilder valgt (skjult).", capPh: "Valgfri bildetekst...", compassLbl: "🧭 Qibla-kompassbilde (standard: 3D gull/marineblå WebP, eller last opp eget):", compassReset: "↺ Standard 3D-kompass", angleLbl: "Qibla-vinkel (grader, standard 146°)", mapsLbl: "Google Maps-lenke for moskeen", saveMeta: "💾 Lagre vinkel, kartlenke & bildetekster", savedToast: "✅ Lagret!" },
+              en: { head: "📸 Current Mosque Photos, Qibla Compass & Map Link (Tab 1)", photosLbl: "Current Mosque Photos (reorder, add caption, upload, or delete):", addPhoto: "➕ Upload Photo", resetPhotos: "↺ 3 Default Photos", emptyPhotos: "No photos selected (hidden).", capPh: "Optional caption...", compassLbl: "🧭 Qibla Compass Image (default: 3D Gold/Navy WebP, or upload custom):", compassReset: "↺ Default 3D Compass", angleLbl: "Qibla Angle (degrees, default 146°)", mapsLbl: "Mosque Google Maps URL", saveMeta: "💾 Save Angle, Map Link & Captions", savedToast: "✅ Saved!" },
+              ar: { head: "📸 صور المسجد الحالية، البوصلة الفاخرة، وزاوية القبلة والخريطة (تبويب الوضع الحالي)", photosLbl: "صور المسجد الحالية (يمكنك الترتيب ↑↓ وإضافة تعليق أو الحذف أو رفع صور جديدة):", addPhoto: "➕ رفع صورة جديدة", resetPhotos: "↺ استعادة الصور الافتراضية", emptyPhotos: "لا توجد صور حالياً (سيُخفى شريط الصور).", capPh: "تعليق اختياري أسفل الصورة...", compassLbl: "🧭 صورة بوصلة القبلة (الافتراضية: البوصلة الذهبية الزرقاء المجسمة 3D — أو ارفع صورة أخرى):", compassReset: "↺ العودة للبوصلة المجسمة الافتراضية", angleLbl: "زاوية القبلة (بالدرجات — افتراضياً 146°)", mapsLbl: "رابط خريطة Google Maps للمسجد", saveMeta: "💾 حفظ زاوية القبلة والرابط والتعليقات", savedToast: "✅ تم الحفظ بنجاح!" },
+              so: { head: "📸 Sawirrada Masaajidka, Kumbaska Qiblada & Khariidadda", photosLbl: "Sawirrada masaajidka (habee, qoraal ku dar ama tirtir):", addPhoto: "➕ Soo geli sawir", resetPhotos: "↺ 3 sawir ee asalka", emptyPhotos: "Wax sawir ah lama dooran.", capPh: "Faallo ikhtiyaari ah...", compassLbl: "🧭 Sawirka Kumbaska (asalka: 3D dahab/buluug):", compassReset: "↺ Kumbaska 3D ee asalka", angleLbl: "Xagasha Qiblada (146°)", mapsLbl: "Linkiga Google Maps", saveMeta: "💾 Kaydi xagasha, khariidadda & faallooyinka", savedToast: "✅ Waa la kaydiyay!" },
+              tr: { head: "📸 Mevcut Cami Fotoğrafları, Kıble Pusulası & Harita Bağlantısı", photosLbl: "Mevcut Cami Fotoğrafları (sırala, açıklama ekle, yükle veya sil):", addPhoto: "➕ Fotoğraf Yükle", resetPhotos: "↺ 3 Varsayılan Fotoğraf", emptyPhotos: "Fotoğraf yok.", capPh: "İsteğe bağlı açıklama...", compassLbl: "🧭 Kıble Pusulası Görseli (varsayılan: 3D Altın/Lacivert WebP):", compassReset: "↺ Varsayılan 3D Pusula", angleLbl: "Kıble Açısı (derece, varsayılan 146°)", mapsLbl: "Cami Google Maps Bağlantısı", saveMeta: "💾 Açı, Harita ve Açıklamaları Kaydet", savedToast: "✅ Kaydedildi!" },
+              ku: { head: "📸 Wêneyên Mizgeftê, Qiblenamê 3D & Girêdana Nexşeyê", photosLbl: "Wêneyên mizgefta niha (rêz bike, şîrove lê zêde bike an jê bibe):", addPhoto: "➕ Wêne Bar bike", resetPhotos: "↺ 3 Wêneyên Destpêkê", emptyPhotos: "Tu wêne nîne.", capPh: "Şîroveya bijarte...", compassLbl: "🧭 Wêneyê Qiblenamê (destpêk: 3D Zêr/Şîn):", compassReset: "↺ Qiblenamê 3D yê Destpêkê", angleLbl: "Goşeya Qibleyê (146°)", mapsLbl: "Girêdana Google Maps", saveMeta: "💾 Goşe, Nexşe û Şîroveyan Tomar bike", savedToast: "✅ Hat tomarkirin!" },
+              ur: { head: "📸 مسجد کی تصاویر، 3D قبلہ کمپاس اور گوگل میپس لنک", photosLbl: "موجودہ مسجد کی تصاویر (ترتیب بدلیں، کیپشن لکھیں، اپ لوڈ یا حذف کریں):", addPhoto: "➕ نئی تصویر اپ لوڈ کریں", resetPhotos: "↺ 3 بنیادی تصاویر", emptyPhotos: "کوئی تصویر منتخب نہیں۔", capPh: "اختیاری کیپشن...", compassLbl: "🧭 قبلہ کمپاس تصویر (بنیادی: 3D گولڈ/نیوی WebP):", compassReset: "↺ بنیادی 3D کمپاس", angleLbl: "قبلہ کا زاویہ (ڈگری، بنیادی 146°)", mapsLbl: "مسجد گوگل میپس لنک", saveMeta: "💾 زاویہ، میپ لنک اور کیپشن محفوظ کریں", savedToast: "✅ محفوظ ہو گیا!" },
+              fa: { head: "📸 تصاویر فعلی مسجد، قطب‌نمای 3D و لینک نقشه (تب ۱)", photosLbl: "تصاویر فعلی مسجد (چیدمان، افزودن توضیح، بارگذاری یا حذف):", addPhoto: "➕ بارگذاری تصویر", resetPhotos: "↺ ۳ تصویر پیش‌فرض", emptyPhotos: "تصویری انتخاب نشده است.", capPh: "توضیح اختیاری زیر تصویر...", compassLbl: "🧭 تصویر قطب‌نما (پیش‌فرض: قطب‌نمای سه‌بعدی طلایی/سرمه‌ای):", compassReset: "↺ قطب‌نمای 3D پیش‌فرض", angleLbl: "زاویه قبله (درجه، پیش‌فرض 146°)", mapsLbl: "لینک گوگل مپس مسجد", saveMeta: "💾 ذخیره زاویه، لینک نقشه و توضیحات", savedToast: "✅ ذخیره شد!" },
+              ps: { head: "📸 د جومات انځورونه، 3D قطب‌نما او د نقشې لینک", photosLbl: "د اوسني جومات انځورونه (ترتیب، شرحه، پورته کول یا لرې کول):", addPhoto: "➕ انځور پورته کول", resetPhotos: "↺ ۳ اصلي انځورونه", emptyPhotos: "هېڅ انځور نشته.", capPh: "اختیاري شرحه...", compassLbl: "🧭 د قطب‌نما انځور (اصلي: 3D زرین/آبي WebP):", compassReset: "↺ اصلي 3D قطب‌نما", angleLbl: "د قبلې زاویه (درجې، اصلي 146°)", mapsLbl: "د جومات Google Maps لینک", saveMeta: "💾 زاویه، نقشه او شرحې خوندي کړئ", savedToast: "✅ خوندي شو!" }
             };
             const MC9 = MQC_9[lang] || MQC_9.nb;
-            const defCurPhotos = ["images/mosque-exterior.jpg", "images/mosque-hall-1.jpg", "images/mosque-hall-2.jpg"];
-            const curPhotos = Array.isArray(mr.currentPhotos) ? mr.currentPhotos : defCurPhotos;
+            const defCurPhotos = [
+              { url: "images/mosque-exterior.jpg", caption: "" },
+              { url: "images/mosque-hall-1.jpg", caption: "" },
+              { url: "images/mosque-hall-2.jpg", caption: "" }
+            ];
+            const rawCur = Array.isArray(mr.currentPhotos) ? mr.currentPhotos : defCurPhotos;
+            const curPhotos = rawCur.map((e) => typeof e === "string" ? { url: e, caption: "" } : (e && e.url ? { url: e.url, caption: e.caption || "" } : null)).filter(Boolean);
+            const cmpPreview = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=11.62";
             return `
               <div id="adm-sec-mosque-current-media" style="background:#f8fbff;border:1.5px solid #cbd7e6;border-radius:12px;padding:12px;margin-bottom:14px;">
                 <h5 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(MC9.head)}</h5>
                 <div class="form-group">
                   <label style="font-weight:700;">${escapeHtml(MC9.photosLbl)} (${curPhotos.length})</label>
                   <div style="display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;">
-                    ${curPhotos.length ? curPhotos.map((src, pi) => `
-                      <div style="position:relative;width:118px;border:1px solid #cbd7e6;border-radius:9px;overflow:hidden;background:#fff;">
-                        <img src="${escapeHtml(safeMediaUrl(src))}" alt="" style="width:118px;height:78px;object-fit:cover;display:block;" />
-                        <button type="button" class="btn btn-danger btn-sm adm-mq-cur-del" data-pidx="${pi}" style="width:100%;border-radius:0;padding:3px 6px;font-size:0.74rem;">🗑️ ${escapeHtml(tMain("btnDelete"))}</button>
+                    ${curPhotos.length ? curPhotos.map((ph, pi) => `
+                      <div style="width:156px;border:1px solid #cbd7e6;border-radius:9px;overflow:hidden;background:#fff;display:flex;flex-direction:column;">
+                        <img src="${escapeHtml(safeMediaUrl(ph.url))}" alt="" style="width:156px;height:90px;object-fit:cover;display:block;" />
+                        <input type="text" class="form-control adm-mq-cur-cap" data-pidx="${pi}" value="${escapeHtml(pickLang(ph.caption, lang))}" placeholder="${escapeHtml(MC9.capPh)}" style="border:none;border-top:1px solid #e2e8f0;border-radius:0;font-size:0.75rem;padding:4px 6px;" />
+                        <div style="display:flex;border-top:1px solid #e2e8f0;">
+                          <button type="button" class="btn btn-outline btn-sm adm-mq-cur-up" data-pidx="${pi}" ${pi === 0 ? "disabled" : ""} style="flex:1;border-radius:0;padding:3px;font-size:0.74rem;" title="↑">↑</button>
+                          <button type="button" class="btn btn-outline btn-sm adm-mq-cur-dn" data-pidx="${pi}" ${pi === curPhotos.length - 1 ? "disabled" : ""} style="flex:1;border-radius:0;padding:3px;font-size:0.74rem;" title="↓">↓</button>
+                          <button type="button" class="btn btn-danger btn-sm adm-mq-cur-del" data-pidx="${pi}" style="flex:1.4;border-radius:0;padding:3px;font-size:0.74rem;">🗑️</button>
+                        </div>
                       </div>`).join("") : `<small style="color:var(--ink-muted);">${escapeHtml(MC9.emptyPhotos)}</small>`}
                   </div>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -1680,13 +1691,19 @@
                     <button type="button" class="btn btn-outline btn-sm" id="adm-mq-cur-reset">${escapeHtml(MC9.resetPhotos)}</button>
                   </div>
                 </div>
-                <div class="form-group" style="margin-top:12px;margin-bottom:0;padding-top:10px;border-top:1px dashed #cbd7e6;">
+                <div class="form-group" style="margin-top:12px;padding-top:10px;border-top:1px dashed #cbd7e6;">
                   <label style="font-weight:700;">${escapeHtml(MC9.compassLbl)}</label>
                   <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px;">
-                    <input type="file" id="adm-mq-compass-file" accept="image/*" class="form-control" style="max-width:290px;" />
-                    ${mr.qiblaCompassImage ? `<img src="${escapeHtml(safeMediaUrl(mr.qiblaCompassImage))}" alt="Qibla" style="width:52px;height:52px;object-fit:contain;border-radius:50%;border:1px solid #c99738;background:#fff;" /><button type="button" class="btn btn-outline btn-sm" id="adm-mq-compass-clear">${escapeHtml(MC9.compassReset)}</button>` : ""}
+                    <img src="${escapeHtml(cmpPreview)}" alt="Qibla" style="width:58px;height:58px;object-fit:contain;border-radius:50%;border:1.5px solid #c99738;background:#fff;" />
+                    <input type="file" id="adm-mq-compass-file" accept="image/*" class="form-control" style="max-width:260px;" />
+                    ${mr.qiblaCompassImage ? `<button type="button" class="btn btn-outline btn-sm" id="adm-mq-compass-clear">${escapeHtml(MC9.compassReset)}</button>` : ""}
                   </div>
                 </div>
+                <div class="form-grid-2" style="margin-top:10px;padding-top:10px;border-top:1px dashed #cbd7e6;">
+                  <div class="form-group" style="margin-bottom:6px;"><label style="font-weight:700;">${escapeHtml(MC9.angleLbl)}</label><input type="number" id="adm-mq-qibla-angle" class="form-control" min="0" max="359" step="1" dir="ltr" value="${escapeHtml(String(mr.qiblaAngle !== undefined && mr.qiblaAngle !== "" ? mr.qiblaAngle : 146))}" /></div>
+                  <div class="form-group" style="margin-bottom:6px;"><label style="font-weight:700;">${escapeHtml(MC9.mapsLbl)}</label><input type="url" id="adm-mq-maps-url" class="form-control" dir="ltr" value="${escapeHtml(mr.mapsUrl || "https://maps.google.com/?q=Strandgata+19,+9405+Harstad,+Norway")}" /></div>
+                </div>
+                <button type="button" class="btn btn-gold btn-sm" id="adm-mq-cur-save-meta" data-saved-toast="${escapeHtml(MC9.savedToast)}">${escapeHtml(MC9.saveMeta)}</button>
               </div>`;
           })()}
 
@@ -1783,12 +1800,40 @@
         r.readAsDataURL(file);
       }
 
-      const defCurPhotosArr = ["images/mosque-exterior.jpg", "images/mosque-hall-1.jpg", "images/mosque-hall-2.jpg"];
+      const getNormCurPhotos = () => {
+        const defArr = [
+          { url: "images/mosque-exterior.jpg", caption: "" },
+          { url: "images/mosque-hall-1.jpg", caption: "" },
+          { url: "images/mosque-hall-2.jpg", caption: "" }
+        ];
+        const raw = Array.isArray(mr.currentPhotos) ? mr.currentPhotos : defArr;
+        return raw.map((e) => typeof e === "string" ? { url: e, caption: "" } : (e && e.url ? { url: e.url, caption: e.caption || "" } : null)).filter(Boolean);
+      };
       wrap.querySelectorAll(".adm-mq-cur-del").forEach((btn) => btn.addEventListener("click", () => {
         const pi = parseInt(btn.dataset.pidx, 10);
-        const curList = Array.isArray(mr.currentPhotos) ? mr.currentPhotos.slice() : defCurPhotosArr.slice();
+        const curList = getNormCurPhotos();
         if (pi >= 0 && pi < curList.length) {
           curList.splice(pi, 1);
+          mr.currentPhotos = curList;
+          saveStore(false, ["settings"]);
+          renderMosqueRenovationEditor();
+        }
+      }));
+      wrap.querySelectorAll(".adm-mq-cur-up").forEach((btn) => btn.addEventListener("click", () => {
+        const pi = parseInt(btn.dataset.pidx, 10);
+        const curList = getNormCurPhotos();
+        if (pi > 0 && pi < curList.length) {
+          const tmp = curList[pi - 1]; curList[pi - 1] = curList[pi]; curList[pi] = tmp;
+          mr.currentPhotos = curList;
+          saveStore(false, ["settings"]);
+          renderMosqueRenovationEditor();
+        }
+      }));
+      wrap.querySelectorAll(".adm-mq-cur-dn").forEach((btn) => btn.addEventListener("click", () => {
+        const pi = parseInt(btn.dataset.pidx, 10);
+        const curList = getNormCurPhotos();
+        if (pi >= 0 && pi < curList.length - 1) {
+          const tmp = curList[pi + 1]; curList[pi + 1] = curList[pi]; curList[pi] = tmp;
           mr.currentPhotos = curList;
           saveStore(false, ["settings"]);
           renderMosqueRenovationEditor();
@@ -1798,8 +1843,8 @@
       if (addCurInp) addCurInp.addEventListener("change", (e) => {
         if (e.target.files[0]) readBlueprintImage(e.target.files[0], async (d) => {
           const url = await uploadMediaToCloudOrKeep(d, "mosque", `current-${Date.now()}.webp`);
-          const curList = Array.isArray(mr.currentPhotos) ? mr.currentPhotos.slice() : defCurPhotosArr.slice();
-          curList.push(url);
+          const curList = getNormCurPhotos();
+          curList.push({ url, caption: "" });
           mr.currentPhotos = curList;
           saveStore(false, ["settings"]);
           renderMosqueRenovationEditor();
@@ -1823,6 +1868,31 @@
       if (clrCmpBtn) clrCmpBtn.addEventListener("click", () => {
         mr.qiblaCompassImage = "";
         saveStore(false, ["settings"]);
+        renderMosqueRenovationEditor();
+      });
+      const saveMetaBtn = document.getElementById("adm-mq-cur-save-meta");
+      if (saveMetaBtn) saveMetaBtn.addEventListener("click", async () => {
+        const degVal = Math.max(0, Math.min(359, parseInt(document.getElementById("adm-mq-qibla-angle").value, 10) || 146));
+        const mapVal = (document.getElementById("adm-mq-maps-url").value || "").trim();
+        mr.qiblaAngle = degVal;
+        mr.mapsUrl = mapVal || "https://maps.google.com/?q=Strandgata+19,+9405+Harstad,+Norway";
+        const curList = getNormCurPhotos();
+        wrap.querySelectorAll(".adm-mq-cur-cap").forEach((inp) => {
+          const pi = parseInt(inp.dataset.pidx, 10);
+          if (curList[pi]) {
+            const cVal = (inp.value || "").trim();
+            if (cVal) {
+              const prevObj = (curList[pi].caption && typeof curList[pi].caption === "object") ? { ...curList[pi].caption } : {};
+              prevObj[lang] = cVal;
+              curList[pi].caption = prevObj;
+            } else {
+              curList[pi].caption = "";
+            }
+          }
+        });
+        mr.currentPhotos = curList;
+        saveStore(false, ["settings"]);
+        if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(saveMetaBtn.dataset.savedToast || "✅", "success", 2600);
         renderMosqueRenovationEditor();
       });
 
