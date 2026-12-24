@@ -1402,3 +1402,62 @@ body.nks-print-sandbox.is-ramadan-print {
   gap: 6px !important;
   color: #475569 !important;
 }
+
+/* --- nks-v11.78-guaranteed-1-page-a4-ramadan-print-fit --- */
+body.nks-print-sandbox.is-ramadan-print {
+  width: 210mm !important;
+  height: 296mm !important;
+  max-height: 296mm !important;
+  padding: 4.5mm 6mm !important;
+  overflow: hidden !important;
+}
+.ram-print-a4-page {
+  width: 198mm !important;
+  max-width: 198mm !important;
+}
+.ram-print-a4-page .ram-hero-banner.has-real-art.is-pano-4x1 {
+  height: 41mm !important;
+  min-height: 41mm !important;
+  max-height: 41mm !important;
+  padding: 3px 48px !important;
+  margin-bottom: 3px !important;
+}
+.ram-print-a4-page .ram-hero-lantern {
+  width: 19mm !important;
+  height: 19mm !important;
+}
+.ram-print-a4-page .ram-hero-logo-medallion {
+  width: 30px !important;
+  height: 30px !important;
+}
+.ram-print-a4-page .ram-hero-logo {
+  width: 24px !important;
+  height: 24px !important;
+}
+.ram-print-a4-page .ram-hero-title {
+  font-size: 11pt !important;
+}
+.ram-print-a4-page .ram-prayer-table th {
+  padding: 2.2px 3px !important;
+  font-size: 7.2pt !important;
+}
+.ram-print-a4-page .ram-prayer-table td {
+  padding: 1.55px 3px !important;
+  font-size: 7.4pt !important;
+  line-height: 1.14 !important;
+}
+.ram-print-a4-page .ram-taraweeh-strip {
+  margin-top: 3px !important;
+  padding: 2.2px 6px !important;
+  font-size: 7.1pt !important;
+}
+.ram-print-a4-page .ram-sheet-footer {
+  margin-top: 3px !important;
+  padding-top: 3px !important;
+  gap: 2px !important;
+  font-size: 6.9pt !important;
+}
+.ram-print-a4-page .ram-dua-box {
+  padding: 2.2px 6px !important;
+  font-size: 7.2pt !important;
+}

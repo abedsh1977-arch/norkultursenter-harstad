@@ -1,6 +1,6 @@
-/* Nor Kultursenter Harstad — Auto-Update SW Registration & Cache Guard (v11.77, CSP-safe) */
+/* Nor Kultursenter Harstad — Auto-Update SW Registration & Cache Guard (v11.78, CSP-safe) */
 (function () {
-  const APP_VERSION = "11.77";
+  const APP_VERSION = "11.78";
   const RELOAD_GUARD_KEY = "nks_sw_reloaded_v";
   let reloading = false;
 
@@ -62,7 +62,7 @@
     });
 
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js?v=11.77", { updateViaCache: "none" })
+      navigator.serviceWorker.register("sw.js?v=11.78", { updateViaCache: "none" })
         .then(function (reg) {
           if (reg && reg.waiting) {
             try { reg.waiting.postMessage({ type: "SKIP_WAITING" }); } catch (e) {}

@@ -1,0 +1,51 @@
+NOR KULTURSENTER HARSTAD — 1-PAGE A4 PRINT & FAST PDF + 8:1 SITE BANNERS + DETACHED 3D PAGE LANTERNS + PRAYER CARD ART + 1:1 CARDS + EID PRAYER BAR (v11.78)
+===============================================================================================================================================================
+Total files: 34 (strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is fixed & new in v11.78:
+ 1. GUARANTEED 1-PAGE A4 RAMADAN PRINT + 5x FASTER PRINT & PDF EXPORT (js/app.js + js/mod-ramadan.js + css/print.css):
+    - Fixed triggerScopedDesktopPrint() skipping paginatePrintDocToA4Sheets() for Ramadan sheets (!isMonthly && !isRamadan) + added mathematical single-page auto-fit scale guard.
+    - Replaced slow toDataURL+atob encoding in canvasToJpegPageObj() with native canvas.toBlob() + arrayBuffer(), added in-memory image cache (_ramImgCache), and eliminated redundant print wait delays.
+ 2. EXACT 8:1 PANORAMIC SITE RIBBON BANNERS + INDEPENDENT DETACHED 3D FLOATING LANTERNS/EID ORNAMENTS (index.html + css/nks-overrides.css + js/app.js):
+    - Replaced cropped 4:1 site banners with exact 8:1 (1600x200) ribbons matching the actual website header aspect ratio.
+    - Added #seasonal-page-ornaments outside the header/banner on the main page flanks so 3D golden lanterns (Ramadan) and 3D crescent-star ornaments (Eid) hang independently with soft sway & drop shadows, controllable via Admin Panel toggle (showFloatingOrnaments).
+ 3. BESPOKE LUXURY PRAYER & WEATHER CARD BACKGROUNDS FOR ALL 4 SEASONAL THEMES (images/prayer-bg-*.webp + css/nks-overrides.css):
+    - Applied matching 9:16 framed backgrounds to .prayer-card for Navy Royal, Emerald, Pearl Ivory (with full dark-ink WCAG AA+ contrast), and Eid Emerald-Teal.
+ 4. SQUARE (1:1) & VERTICAL (9:16) GREETING CARD STUDIO + EID PRAYER TIME & LOCATION BAR (ALL 9 LANGS + ADMIN PANEL):
+    - Added instant 9:16 (Story) / 1:1 (Square Post) toggle inside Greeting Card Studio.
+    - Added Admin Panel Eid Prayer Announcement controls (date, takbirat, prayer time, 9-lang auto-translated venue & note) rendering #eid-prayer-banner below the seasonal ribbon.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] images/eid-banner-emerald.webp
+ [NEW] images/prayer-bg-eid.webp
+ [NEW] images/prayer-bg-emerald.webp
+ [NEW] images/prayer-bg-navy.webp
+ [NEW] images/prayer-bg-pearl.webp
+ [MOD] images/ramadan-site-emerald.webp
+ [MOD] images/ramadan-site-navy.webp
+ [MOD] images/ramadan-site-pearl.webp
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

@@ -9329,16 +9329,16 @@ html[data-ramadan-theme="emerald_light"] .wisdom-box {
   box-shadow: 0 4px 18px rgba(7, 20, 36, 0.26);
 }
 .ramadan-site-banner.is-theme-navy {
-  background-image: url('../images/ramadan-site-navy.webp?v=11.77') !important;
+  background-image: url('../images/ramadan-site-navy.webp?v=11.78') !important;
   color: #f6dc9b;
 }
 .ramadan-site-banner.is-theme-emerald {
-  background-image: url('../images/ramadan-site-emerald.webp?v=11.77') !important;
+  background-image: url('../images/ramadan-site-emerald.webp?v=11.78') !important;
   color: #fff8e6;
   border-bottom-color: #c99738;
 }
 .ramadan-site-banner.is-theme-pearl {
-  background-image: url('../images/ramadan-site-pearl.webp?v=11.77') !important;
+  background-image: url('../images/ramadan-site-pearl.webp?v=11.78') !important;
   color: #0b2239;
   border-bottom-color: #c99738;
 }
@@ -9782,4 +9782,210 @@ html[data-theme="dark"] .gs-tpl-thumb span {
 html[data-theme="dark"] .gs-tpl-thumb.is-active {
   background: #243422;
   border-color: #e2ba68;
+}
+
+/* --- nks-v11.78-8x1-banner-detached-3d-ornaments-prayer-card-art-eid-prayer-bar-and-square-cards --- */
+
+/* 1. EXACT 8:1 SITE RIBBON PROPORTION (NO vertical cropping!) */
+.ramadan-site-banner {
+  min-height: clamp(64px, 6.8vw, 108px) !important;
+  background-color: #0b2239;
+}
+.ramadan-site-banner.is-theme-pearl {
+  background-color: #f8f4e8;
+}
+.ramadan-site-banner.is-theme-emerald {
+  background-color: #0b3f2b;
+}
+.ramadan-site-banner.is-theme-eid {
+  background-color: #084a40;
+}
+.ram-sb-bg-img {
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+.ram-site-banner-inner {
+  min-height: clamp(64px, 6.8vw, 108px) !important;
+  padding: 8px 40px !important;
+}
+
+/* 2. EID PRAYER TIME & LOCATION ANNOUNCEMENT BAR */
+.eid-prayer-banner {
+  background: linear-gradient(90deg, #063930 0%, #0b5649 50%, #063930 100%);
+  border-bottom: 2px solid #d4a84e;
+  color: #fffbeb;
+  padding-block: 7px;
+  box-shadow: 0 3px 12px rgba(5, 42, 35, 0.22);
+}
+.eid-prayer-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 0.84rem;
+  text-align: center;
+}
+.epb-head {
+  color: #fde68a;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+.epb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(253, 230, 138, 0.35);
+  font-weight: 700;
+  color: #f0fdfa;
+}
+.epb-pill.is-highlight {
+  background: rgba(217, 169, 60, 0.28);
+  border-color: #f6dc9b;
+  color: #fffbeb;
+}
+.epb-note {
+  font-size: 0.8rem;
+  color: #ccfbf1;
+  font-weight: 600;
+}
+
+/* 3. INDEPENDENT DETACHED FLOATING 3D HANGING LANTERNS (RAMADAN) / EID ORNAMENTS ON PAGE SIDES */
+#main-content {
+  position: relative;
+}
+.seasonal-page-ornaments {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 220px;
+  pointer-events: none;
+  z-index: 35;
+  overflow: visible;
+}
+.spo-flank {
+  position: absolute;
+  top: -4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+}
+.spo-flank.is-start { inset-inline-start: clamp(4px, 1vw, 22px); }
+.spo-flank.is-end { inset-inline-end: clamp(4px, 1vw, 22px); flex-direction: row-reverse; }
+.spo-orn {
+  object-fit: contain;
+  display: block;
+  transform-origin: top center;
+  filter: drop-shadow(0 8px 14px rgba(6, 18, 32, 0.38));
+  animation: nksLanternSway 5.6s ease-in-out infinite;
+}
+.spo-orn.is-lg {
+  width: 96px;
+  height: 96px;
+}
+.spo-orn.is-sm {
+  width: 66px;
+  height: 66px;
+  margin-top: -2px;
+  opacity: 0.94;
+  animation-duration: 6.8s;
+  animation-delay: -1.8s;
+}
+@keyframes nksLanternSway {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50% { transform: rotate(2.2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spo-orn { animation: none !important; }
+}
+@media (max-width: 1380px) {
+  .spo-orn.is-lg { width: 72px; height: 72px; }
+  .spo-orn.is-sm { display: none; }
+}
+@media (max-width: 960px) {
+  .spo-orn.is-lg { width: 52px; height: 52px; opacity: 0.9; }
+}
+@media (max-width: 640px) {
+  .spo-orn.is-lg { width: 42px; height: 42px; opacity: 0.85; }
+}
+
+/* 4. BESPOKE LUXURY PRAYER & WEATHER CARD BACKGROUNDS FOR ALL 4 SEASONAL THEMES */
+html[data-ramadan-theme="navy_royal"] .prayer-card {
+  background-color: #0b1c36 !important;
+  background-image: linear-gradient(180deg, rgba(8, 19, 38, 0.28) 0%, rgba(8, 19, 38, 0.16) 50%, rgba(8, 19, 38, 0.32) 100%), url('../images/prayer-bg-navy.webp?v=11.78') !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  border: 1.5px solid #d4a84e !important;
+}
+html[data-ramadan-theme="emerald_light"] .prayer-card {
+  background-color: #0b4125 !important;
+  background-image: linear-gradient(180deg, rgba(7, 45, 25, 0.25) 0%, rgba(7, 45, 25, 0.14) 50%, rgba(7, 45, 25, 0.28) 100%), url('../images/prayer-bg-emerald.webp?v=11.78') !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  border: 1.5px solid #d4a84e !important;
+}
+html[data-ramadan-theme="eid_emerald"] .prayer-card {
+  background-color: #07443b !important;
+  background-image: linear-gradient(180deg, rgba(5, 48, 41, 0.24) 0%, rgba(5, 48, 41, 0.12) 50%, rgba(5, 48, 41, 0.28) 100%), url('../images/prayer-bg-eid.webp?v=11.78') !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  border: 1.5px solid #e5c16c !important;
+}
+/* Luminous Pearl Ivory Prayer Card — Full High-Contrast Dark Ink Adaptation (WCAG AA+) */
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card {
+  background-color: #f9f5eb !important;
+  background-image: url('../images/prayer-bg-pearl.webp?v=11.78') !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  border: 1.5px solid #c99738 !important;
+  color: #0b2239 !important;
+  box-shadow: 0 8px 24px rgba(154, 108, 18, 0.16) !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-title,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-date,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .digital-clock-time,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .digital-clock-tz,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .ws-val,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-row,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-time-val,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-footer,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-footer a,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-adhan-bar,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .weather-condition-bar,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-holiday-bar,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .btn-monthly-plan,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .ram-btn-glass-pill {
+  color: #0b2239 !important;
+  text-shadow: none !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .ws-label,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-iqamah-val {
+  color: #5c4924 !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .digital-clock-box,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .ws-cell,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-row,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-holiday-bar,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .weather-condition-bar,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-adhan-bar {
+  background: rgba(255, 252, 244, 0.78) !important;
+  border-color: rgba(201, 151, 56, 0.42) !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-row.next-prayer {
+  background: rgba(246, 226, 172, 0.72) !important;
+  border-color: #c99738 !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .btn-holidays-mini,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .btn-adhan-test {
+  background: rgba(201, 151, 56, 0.16) !important;
+  color: #0b2239 !important;
+  border-color: rgba(166, 116, 20, 0.55) !important;
+}
+
+/* 5. SQUARE (1:1) PREVIEW FRAME IN GREETING CARD STUDIO */
+.gs-canvas-frame.is-square {
+  max-width: 360px;
 }

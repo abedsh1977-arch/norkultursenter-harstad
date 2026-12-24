@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "11.77";
+  window.__NKS_VER_AUTH = "11.78";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -1467,6 +1467,8 @@
     }
   ];
 
+  const DEFAULT_EID_PRAYER_LOC = {"nb": "Nor Kultursenter Harstad (Strandgata 19)", "en": "Nor Kultursenter Harstad (Strandgata 19)", "ar": "مسجد مركز نور الثقافي – هارستاد (Strandgata 19)", "so": "Masaajidka Nor Kultursenter Harstad (Strandgata 19)", "tr": "Nor Kultursenter Harstad Camii (Strandgata 19)", "ku": "Mizgefta Nor Kultursenter Harstad (Strandgata 19)", "ur": "مسجد نور کلچرل سینٹر ہارسٹاڈ (Strandgata 19)", "fa": "مسجد مرکز فرهنگی نور هارستاد (Strandgata 19)", "ps": "د هارسټاډ نور کلتوري مرکز جومات (Strandgata 19)"};
+
   const DEFAULT_EID_GREETING = {"nb": "Eid Mubarak! Nor Kultursenter Harstad ønsker deg og din familie en gledelig og velsignet Eid fylt med fred, glede og fellesskap. Taqabbal Allahu minna wa minkum!", "en": "Eid Mubarak! Nor Kultursenter Harstad wishes you and your family a joyful and blessed Eid filled with peace, happiness, and unity. Taqabbal Allahu minna wa minkum!", "ar": "عيد مبارك! يتقدّم مركز نور الثقافي – هارستاد بأطيب التهاني والتبريكات لكم ولأسركم الكريمة، تقبّل الله منّا ومنكم صالح الأعمال وأعاده علينا وعليكم بالخير والبركة.", "so": "Ciid Mubaarak! Nor Kultursenter Harstad waxay adiga iyo qoyskaaga idiin rajaynaysaa Ciid farxad, nabad iyo barako leh. Taqabbal Allaahu minnaa wa minkum!", "tr": "Bayramınız Mübarek Olsun! Nor Kultursenter Harstad olarak sizlere ve sevdiklerinize huzur, sağlık ve bereket dolu nice güzel bayramlar dileriz.", "ku": "Cejna we pîroz be! Nor Kultursenter Harstad ji we û malbata we re cejneke xweş û tijî aramî, şadî û bereket dixwaze.", "ur": "عید مبارک! نور کلچرل سینٹر ہارسٹاڈ کی جانب سے آپ اور آپ کے اہلِ خانہ کو دلی عید مبارک۔ اللہ تعالیٰ ہماری اور آپ کی عبادات قبول فرمائے۔", "fa": "عید سعید فطر مبارک! مرکز فرهنگی نور هارستاد فرا رسیدن عید پر برکت را به شما و خانواده گرامی تبریک عرض می‌نماید. طاعات و عباداتتان قبول درگاه حق باد.", "ps": "اختر مو مبارک شه! د هارسټاډ نور کلتوري مرکز تاسو او ستاسو درنې کورنۍ ته د نېکمرغه اختر مبارکي وايي. الله دې ستاسو عبادتونه قبول کړي."};
 
   const DEFAULT_RAMADAN_TARAWEEH = {"nb": "Taraweeh-bønn avholdes i moskeen rett etter Isha hver kveld i Ramadan.", "en": "Taraweeh prayers are held at the mosque immediately after Isha every night of Ramadan.", "ar": "تُقام صلاة التراويح في المسجد مباشرةً بعد صلاة العشاء طوال ليالي شهر رمضان المبارك.", "so": "Salaadda Taraawiixda waxaa lagu tukadaa masaajidka isla marka Cishe laga baxo habeen walba oo Ramadaan ah.", "tr": "Teravih namazı Ramazan boyunca her akşam yatsı namazının hemen ardından camimizde kılınmaktadır.", "ku": "Nimêja Terawîhê her şev di meha Remezanê de rasterast piştî nimêja Îşayê li mizgeftê tê kirin.", "ur": "رمضان المبارک کی ہر رات مسجد میں نمازِ عشاء کے فوراً بعد نمازِ تراویح ادا کی جاتی ہے۔", "fa": "نماز تراویح در تمام شب‌های ماه مبارک رمضان بلافاصله پس از نماز عشاء در مسجد اقامه می‌شود.", "ps": "د رمضان المبارک په ټولو شپو کې د ماخستن له لمانځه سمدستي وروسته په جومات کې د تراویح لمونځ ادا کېږي."};
@@ -2096,6 +2098,15 @@
         autoDaysAfter: 4,
         defaultRamCard: "ram_charcoal",
         defaultEidCard: "eid_emerald",
+        showFloatingOrnaments: true,
+        eidPrayer: {
+          enabled: false,
+          date: "",
+          takbirTime: "08:30",
+          prayerTime: "09:00",
+          location: { ...DEFAULT_EID_PRAYER_LOC },
+          note: {}
+        },
         eidGreeting: { ...DEFAULT_EID_GREETING },
         cardBgCustom: "",
         taraweehNote: { ...DEFAULT_RAMADAN_TARAWEEH },
@@ -2131,6 +2142,21 @@
         LANGS.forEach((lc) => {
           if (!rt.eidGreeting[lc]) rt.eidGreeting[lc] = DEFAULT_EID_GREETING[lc];
         });
+      }
+      if (typeof rt.showFloatingOrnaments !== "boolean") rt.showFloatingOrnaments = true;
+      if (!rt.eidPrayer || typeof rt.eidPrayer !== "object") {
+        rt.eidPrayer = {
+          enabled: false, date: "", takbirTime: "08:30", prayerTime: "09:00",
+          location: { ...DEFAULT_EID_PRAYER_LOC }, note: {}
+        };
+      } else {
+        const ep = rt.eidPrayer;
+        if (typeof ep.enabled !== "boolean") ep.enabled = false;
+        if (typeof ep.date !== "string") ep.date = "";
+        if (typeof ep.takbirTime !== "string") ep.takbirTime = "08:30";
+        if (typeof ep.prayerTime !== "string") ep.prayerTime = "09:00";
+        if (!ep.location || typeof ep.location !== "object") ep.location = { ...DEFAULT_EID_PRAYER_LOC };
+        if (!ep.note || typeof ep.note !== "object") ep.note = {};
       }
       if (typeof rt.cardBgCustom !== "string") rt.cardBgCustom = "";
       if (!rt.taraweehNote || typeof rt.taraweehNote !== "object") {
@@ -2870,7 +2896,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.77" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.78" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3862,7 +3888,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=11.77";
+      lnk.href = "css/admin-panel.css?v=11.78";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3873,12 +3899,12 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=11.77")
+          : loadScript("js/firebase-cloud-ext.js?v=11.78")
       );
     };
     // Load cloud storage extension in parallel WITHOUT blocking Admin Panel paint!
     loadCloudExt().catch(() => {});
-    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.77").then((okPanel) => {
+    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.78").then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;
@@ -3973,7 +3999,7 @@
   }
 
   window.__NKS_ADM_BRIDGE = {
-    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, DEFAULT_MEMBERSHIP_FROZEN_NOTICE, DEFAULT_RAMADAN_WELCOME, DEFAULT_RAMADAN_TARAWEEH, DEFAULT_EID_GREETING, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice, logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive, cleanupOrphanCloudUrls,
+    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, DEFAULT_MEMBERSHIP_FROZEN_NOTICE, DEFAULT_RAMADAN_WELCOME, DEFAULT_RAMADAN_TARAWEEH, DEFAULT_EID_GREETING, DEFAULT_EID_PRAYER_LOC, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice, logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive, cleanupOrphanCloudUrls,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, isolateLtrTokens, isolateLtrHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
@@ -4660,7 +4686,7 @@
     normalizeNorwayPhone, applyLogoWatermark, needsOverlayWatermark, watermarkImgHtml, autoTranslateToAllLangs, translateOneLang, translateBatchOneLang, getLastTranslateReport, resetTranslateReport, formatTranslateWarning,
     ABOUT_CENTER_I18N, looksLikeNorwegianAbout,
     MOSQUE_PAGE_I18N, looksLikeNorwegianMosque,
-    DEFAULT_MOSQUE_RENOVATION, DEFAULT_MEMBERSHIP_FROZEN_NOTICE, DEFAULT_RAMADAN_WELCOME, DEFAULT_RAMADAN_TARAWEEH, DEFAULT_EID_GREETING
+    DEFAULT_MOSQUE_RENOVATION, DEFAULT_MEMBERSHIP_FROZEN_NOTICE, DEFAULT_RAMADAN_WELCOME, DEFAULT_RAMADAN_TARAWEEH, DEFAULT_EID_GREETING, DEFAULT_EID_PRAYER_LOC
   };
 
   window.NKS_ADMIN = {
