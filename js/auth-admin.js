@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "11.74";
+  window.__NKS_VER_AUTH = "11.75";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -1467,6 +1467,8 @@
     }
   ];
 
+  const DEFAULT_RAMADAN_TARAWEEH = {"nb": "Taraweeh-bønn avholdes i moskeen rett etter Isha hver kveld i Ramadan.", "en": "Taraweeh prayers are held at the mosque immediately after Isha every night of Ramadan.", "ar": "تُقام صلاة التراويح في المسجد مباشرةً بعد صلاة العشاء طوال ليالي شهر رمضان المبارك.", "so": "Salaadda Taraawiixda waxaa lagu tukadaa masaajidka isla marka Cishe laga baxo habeen walba oo Ramadaan ah.", "tr": "Teravih namazı Ramazan boyunca her akşam yatsı namazının hemen ardından camimizde kılınmaktadır.", "ku": "Nimêja Terawîhê her şev di meha Remezanê de rasterast piştî nimêja Îşayê li mizgeftê tê kirin.", "ur": "رمضان المبارک کی ہر رات مسجد میں نمازِ عشاء کے فوراً بعد نمازِ تراویح ادا کی جاتی ہے۔", "fa": "نماز تراویح در تمام شب‌های ماه مبارک رمضان بلافاصله پس از نماز عشاء در مسجد اقامه می‌شود.", "ps": "د رمضان المبارک په ټولو شپو کې د ماخستن له لمانځه سمدستي وروسته په جومات کې د تراویح لمونځ ادا کېږي."};
+
   const DEFAULT_RAMADAN_WELCOME = {"nb": "Ramadan Mubarak! Nor Kultursenter Harstad ønsker deg og din familie en velsignet måned fylt med fred, bønn, fellesskap og barakah.", "en": "Ramadan Mubarak! Nor Kultursenter Harstad wishes you and your family a blessed month filled with peace, devotion, and community.", "ar": "رمضان مبارك! يرحّب بكم مركز نور الثقافي – هارستاد ويسأل الله أن يجعله شهر خير وبركة وطمأنينة لكم ولأسركم الكريمة.", "so": "Ramadaan Mubaarak! Nor Kultursenter Harstad waxay adiga iyo qoyskaaga idiin rajaynaysaa bil barakaysan oo nabad iyo cibaado leh.", "tr": "Ramazan Mübarek! Nor Kultursenter Harstad olarak sizlere ve ailenize huzur, bereket ve mağfiret dolu mübarek bir Ramazan dileriz.", "ku": "Remezana we pîroz be! Nor Kultursenter Harstad ji we û malbata we re meheke pîroz û tijî aramî û bereket dixwaze.", "ur": "رمضان مبارک! نور کلچرل سینٹر ہارسٹاڈ آپ اور آپ کے خاندان کو رحمت، مغفرت اور برکتوں بھرے مہینے کی دلی مبارکباد پیش کرتا ہے۔", "fa": "رمضان مبارک! مرکز فرهنگی نور هارستاد فرا رسیدن ماه پر برکت رمضان را به شما و خانواده محترمتان صمیمانه تبریک می‌گوید.", "ps": "رمضان مو مبارک شه! د هارسټاډ نور کلتوري مرکز تاسو او ستاسو درنې کورنۍ ته د برکت، رحمت او سولې میاشت هیله کوي."};
 
   const DEFAULT_MEMBERSHIP_FROZEN_NOTICE = {"nb": "Tjenesten er midlertidig deaktivert inntil de juridiske prosedyrene for tjenesten er ferdigstilt.", "en": "This service is temporarily disabled until the legal procedures for the service are finalized.", "ar": "الخدمة معطّلة لحين تسوية الإجراءات القانونية للخدمة.", "so": "Adeeggan si ku-meel-gaar ah ayaa loo joojiyay ilaa inta laga dhammaystirayo habraacyada sharciga ah ee adeegga.", "tr": "Hizmet, yasal prosedürler tamamlanıncaya kadar geçici olarak devre dışı bırakılmıştır.", "ku": "Ev xizmet heta ku rêkarên qanûnî yên xizmetê werin temamkirin bi demkî hatiye rawestandin.", "ur": "یہ سروس قانونی کارروائی مکمل ہونے تک عارضی طور پر معطل ہے۔", "fa": "این خدمت تا تکمیل مراحل قانونی مربوطه به‌طور موقت غیرفعال است.", "ps": "دا خدمت د قانوني پړاوونو تر بشپړېدو پورې په لنډمهاله توګه تړل شوی دی."};
@@ -2081,6 +2083,12 @@
         hijriYear: "1448",
         showImsak: false,
         imsakOffsetMin: 10,
+        timetableStyle: "pearl_gold",
+        watermarkMode: "logo",
+        watermarkOpacity: 0.09,
+        iconStyle: "3",
+        siteTheme: "off",
+        taraweehNote: { ...DEFAULT_RAMADAN_TARAWEEH },
         welcome: { ...DEFAULT_RAMADAN_WELCOME }
       };
     } else {
@@ -2092,6 +2100,20 @@
       if (typeof rt.showImsak !== "boolean") rt.showImsak = false;
       const imsMin = parseInt(rt.imsakOffsetMin, 10);
       rt.imsakOffsetMin = (Number.isFinite(imsMin) && imsMin >= 5 && imsMin <= 30) ? imsMin : 10;
+      if (!["pearl_gold", "emerald_gold", "navy_gold"].includes(rt.timetableStyle)) rt.timetableStyle = "pearl_gold";
+      if (!["logo", "ornament", "both", "none"].includes(rt.watermarkMode)) rt.watermarkMode = "logo";
+      const wmOp = Number(rt.watermarkOpacity);
+      rt.watermarkOpacity = (Number.isFinite(wmOp) && wmOp >= 0.03 && wmOp <= 0.22) ? wmOp : 0.09;
+      if (!["1", "2", "3", "4"].includes(String(rt.iconStyle || ""))) rt.iconStyle = "3";
+      else rt.iconStyle = String(rt.iconStyle);
+      if (!["off", "navy_royal", "emerald_light"].includes(rt.siteTheme)) rt.siteTheme = "off";
+      if (!rt.taraweehNote || typeof rt.taraweehNote !== "object") {
+        rt.taraweehNote = { ...DEFAULT_RAMADAN_TARAWEEH };
+      } else {
+        LANGS.forEach((lc) => {
+          if (typeof rt.taraweehNote[lc] !== "string") rt.taraweehNote[lc] = "";
+        });
+      }
       if (!rt.welcome || typeof rt.welcome !== "object") {
         rt.welcome = { ...DEFAULT_RAMADAN_WELCOME };
       } else {
@@ -2822,7 +2844,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.74" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.75" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3814,7 +3836,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=11.74";
+      lnk.href = "css/admin-panel.css?v=11.75";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3825,12 +3847,12 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=11.74")
+          : loadScript("js/firebase-cloud-ext.js?v=11.75")
       );
     };
     // Load cloud storage extension in parallel WITHOUT blocking Admin Panel paint!
     loadCloudExt().catch(() => {});
-    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.74").then((okPanel) => {
+    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.75").then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;
@@ -3925,7 +3947,7 @@
   }
 
   window.__NKS_ADM_BRIDGE = {
-    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, DEFAULT_MEMBERSHIP_FROZEN_NOTICE, DEFAULT_RAMADAN_WELCOME, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice, logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive, cleanupOrphanCloudUrls,
+    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, DEFAULT_MEMBERSHIP_FROZEN_NOTICE, DEFAULT_RAMADAN_WELCOME, DEFAULT_RAMADAN_TARAWEEH, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice, logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive, cleanupOrphanCloudUrls,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, isolateLtrTokens, isolateLtrHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
@@ -4612,7 +4634,7 @@
     normalizeNorwayPhone, applyLogoWatermark, needsOverlayWatermark, watermarkImgHtml, autoTranslateToAllLangs, translateOneLang, translateBatchOneLang, getLastTranslateReport, resetTranslateReport, formatTranslateWarning,
     ABOUT_CENTER_I18N, looksLikeNorwegianAbout,
     MOSQUE_PAGE_I18N, looksLikeNorwegianMosque,
-    DEFAULT_MOSQUE_RENOVATION, DEFAULT_MEMBERSHIP_FROZEN_NOTICE, DEFAULT_RAMADAN_WELCOME
+    DEFAULT_MOSQUE_RENOVATION, DEFAULT_MEMBERSHIP_FROZEN_NOTICE, DEFAULT_RAMADAN_WELCOME, DEFAULT_RAMADAN_TARAWEEH
   };
 
   window.NKS_ADMIN = {

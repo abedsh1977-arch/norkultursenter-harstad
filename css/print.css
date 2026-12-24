@@ -1088,3 +1088,21 @@ bdi[dir="ltr"],
   gap: 3px !important;
   font-size: 7.5pt !important;
 }
+
+/* --- nks-v11.75-ramadan-3-templates-watermark-and-taraweeh-print --- */
+.ram-a4-sheet .ram-hero-logo-medallion {
+  width: 42px !important;
+  height: 42px !important;
+  padding: 2px !important;
+}
+.ram-a4-sheet .ram-hero-karem-tag {
+  font-size: 7.4pt !important;
+  margin-bottom: 2px !important;
+}
+.ram-a4-sheet .ram-taraweeh-strip {
+  padding: 3px 6px !important;
+  font-size: 7.6pt !important;
+}
+.ram-a4-sheet .ram-table-wm-layer {
+  z-index: 1 !important;
+}

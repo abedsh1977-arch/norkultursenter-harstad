@@ -1,0 +1,47 @@
+NOR KULTURSENTER HARSTAD — LUXURY RAMADAN TIMETABLE SUITE (3 TEMPLATES + WATERMARKS + 4 3D ICONS + 2 SEASONAL SITE THEMES + LIVE COUNTDOWN + TARAWEEH) (v11.75)
+=====================================================================================================================================================================
+Total files: 30 (only 4 tiny new Ramadan 3D WebP icons; preserves js/firebase-sync.js!)
+
+What is new in v11.75:
+ 1. LUXURY RAMADAN TIMETABLE REDESIGN (3 SELECTABLE TEMPLATES + CENTER LOGO MEDALLION + CUSTOM WATERMARKS):
+    - Default: Template 1 (Pearl Ivory & Antique Gold — ink-saving Mashrabiya arch, hanging lanterns, crescent, Center Logo framed inside gold medallion, and Center Logo watermark at 9% opacity).
+    - Also selectable from Admin Panel: Template 2 (Royal Emerald & Gold) & Template 3 (Royal Midnight-Navy & Gold), plus Watermark Mode (Center Logo | Islamic Ornament | Both | None) and Opacity (6% | 9% | 14%).
+    - Identical luxury rendering across Screen Modal, A4 HTML Print, and 300 DPI Canvas PDF.
+ 2. TACTILE 3D RAMADAN BUTTON & 4 REALISTIC 3D WEBP ICONS (images/ramadan-icon-1..4.webp — 7.7–13 KB each):
+    - Default: Icon #3 (Pearl Ivory Golden Lantern & Calendar) inside a 3D tactile button with drop shadow, hover lift, and physical press animation.
+    - All 4 icons are selectable visually from the Admin Panel Ramadan card.
+ 3. SEASONAL WEBSITE RAMADAN THEME (PRESERVES CENTER LOGO) + LIVE IFTAR/SUHOOR COUNTDOWN + TARAWEEH NOTE:
+    - Selectable in Admin Panel: Off | Template B (Royal Midnight-Navy & Gold starry banner — Recommended) | Template A (Luminous Emerald & Champagne Gold).
+    - Live zero-rebuild 1-second Ramadan Countdown (Iftar/Maghrib & Suhoor/Fajr) inside Prayer Card during approved 1–30 Ramadan dates.
+    - Editable 9-language Taraweeh prayer note printed in Ramadan timetable footer (screen, print, and PDF).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [NEW] images/ramadan-icon-1.webp
+ [NEW] images/ramadan-icon-2.webp
+ [NEW] images/ramadan-icon-3.webp
+ [NEW] images/ramadan-icon-4.webp
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
