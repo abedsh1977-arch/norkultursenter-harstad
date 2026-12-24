@@ -7,7 +7,7 @@
      - js/admin-cms.js            (Universal Site Text Editor)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_ADMIN = "11.72";
+  window.__NKS_VER_ADMIN = "11.73";
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
@@ -35,7 +35,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=11.72" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=11.73" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -73,6 +73,17 @@
     bmCommLbl:  { nb: "Fagkomité (Arbeidsplan 2026–2028)", en: "Specialized Committee (2026–2028 Plan)", ar: "اللجنة التخصصية المُشرف عليها (خطة 2026–2028)", so: "Guddiga Hoosaadka (Qorshaha 2026–2028)", tr: "Sorumlu Olduğu Uzmanlık Komitesi (2026–2028)", ku: "Komîteya Pisporî ya Berpirs (Plana 2026–2028)", ur: "نگرانی کی خصوصی کمیٹی (منصوبہ 2026–2028)", fa: "کمیته تخصصی تحت سرپرستی (برنامه ۲۰۲۶–۲۰۲۸)", ps: "تخصصي کمېټه چې څارنه یې کوي (پلان ۲۰۲۶–۲۰۲۸)" },
     bmCommNone: { nb: "— Ingen fast komité (Leder / Nestleder / Vara)", en: "— No specific committee (Chair / Vice Chair / Reserve)", ar: "— بدون لجنة محددة (الرئيس / نائب الرئيس / احتياط)", so: "— Guddi gaar ah ma laha (Guddoomiye / Kayd)", tr: "— Belirli komite yok (Başkan / Yedek)", ku: "— Bê komîteya taybet (Serok / Yedek)", ur: "— کوئی مخصوص کمیٹی نہیں (صدر / نائب صدر / احتیاطی)", fa: "— بدون کمیته مشخص (رئیس / نایب رئیس / علی‌البدل)", ps: "— بې له ځانګړې کمېټې (رئیس / مرستیال / احتیاطي)" },
     bmFillComm: { nb: "Fyll inn offisiell rolle og oppgaver for valgt komité", en: "Auto-fill Official Role & Tasks for Selected Committee", ar: "تعبئة الدور والمهام الرسمية للجنة المختارة", so: "Buuxi doorka iyo hawlaha rasmiga ah ee guddiga", tr: "Seçili Komitenin Resmi Rol ve Görevlerini Doldur", ku: "Rol û erkên fermî yên komîteyê bixweber dagire", ur: "منتخب کمیٹی کا سرکاری کردار اور ذمہ داریاں بھریں", fa: "تکمیل خودکار نقش و وظایف رسمی کمیته انتخاب‌شده", ps: "د ټاکل شوې کمېټې رسمي رول او دندې ډکول" },
+    prRamadan: {
+      nb: "🌙 Knapp for Ramadan-bønnetabell (30 dager)",
+      en: "🌙 Ramadan Prayer Timetable Button (30 Days)",
+      ar: "🌙 زر إمساكية ومواقيت شهر رمضان (30 يوماً)",
+      so: "🌙 Badhanka Jadwalka Ramadaan (30 Maalmood)",
+      tr: "🌙 Ramazan İmsakiyesi Düğmesi (30 Gün)",
+      ku: "🌙 Bişkoja Îmsakiyeya Remezanê (30 Roj)",
+      ur: "🌙 رمضان اوقاتِ نماز بٹن (30 دن)",
+      fa: "🌙 دکمه جدول اوقات ماه رمضان (۳۰ روز)",
+      ps: "🌙 د رمضان د لمانځه جدول تڼۍ (۳۰ ورځې)"
+    },
     installAppDisp: {
       nb: "📲 Knapp for «Installer app (PWA)» i toppmeny & bunntekst",
       en: "📲 «Install App (PWA)» Button in Header & Footer",
@@ -401,6 +412,7 @@
     { tab: "adm-settings", anchor: "#adm-sec-campaigns", ico: "💛", kw: "حملات تبرع تبرعات جمعية فيبس vipps kampanjer donasjon campaigns donate", labels: { nb: "Innsamlingskampanjer & fremdrift", en: "Donation Campaigns & Progress", ar: "حملات التبرع ونسب التقدم", ur: "عطیات کی مہمات", fa: "کمپین‌های جمع‌آوری کمک", ps: "د مرستو کمپاینونه", so: "Ololayaasha Taageerada", tr: "Bağış Kampanyaları", ku: "Kampanyayên Alîkariyê" } },
     { tab: "adm-settings", anchor: "#adm-sec-donations", ico: "💳", kw: "فيبس حساب بنكي تبرع تبرعات vipps konto bank donate", labels: { nb: "Vipps-nummer, bankkonto & donasjon", en: "Vipps Number, Bank Account & Donations", ar: "رقم Vipps والحساب البنكي للتبرع", ur: "Vipps اور بینک اکاؤنٹ", fa: "شماره Vipps و حساب بانکی", ps: "Vipps او بانکي حساب", so: "Vipps & Akoonka Bangiga", tr: "Vipps ve Banka Hesabı", ku: "Vipps û Hesabê Bankê" } },
     { tab: "adm-settings", anchor: "#adm-sec-recurring", ico: "🔁", kw: "تبرع شهري كفالة ثابتة faste gaver avtalegiro recurring monthly pledge", labels: { nb: "Faste månedlige gaver (Vipps / AvtaleGiro)", en: "Recurring Monthly Donations", ar: "التبرعات الشهرية الثابتة", ur: "ماہانہ مستقل عطیات", fa: "کمک‌های ماهانه منظم", ps: "میاشتنۍ منظمې مرستې", so: "Deeqaha Billaha ah", tr: "Düzenli Aylık Bağışlar", ku: "Alîkariyên Mehane" } },
+    { tab: "adm-settings", anchor: "#adm-sec-ramadan-timetable", ico: "🌙", kw: "رمضان امساكية إمساكية صيام افطار إفطار مواقيت 30 يوم ramadan imsak iftar timetable schedule", labels: { nb: "Ramadan-bønnetabell (30 dager & startdato)", en: "Ramadan 30-Day Timetable & Start Date", ar: "إمساكية ومواقيت شهر رمضان (تحديد أول يوم واعتماد 30 يوماً)", ur: "رمضان 30 روزہ اوقاتِ نماز اور تاریخ آغاز", fa: "جدول ۳۰ روزه ماه رمضان و تاریخ شروع", ps: "د رمضان ۳۰ ورځنی مهالوېش او پیل نېټه", so: "Jadwalka 30-ka Maalmood ee Ramadaan", tr: "Ramazan 30 Günlük İmsakiye ve Başlangıç Tarihi", ku: "Îmsakiyeya 30 Rojî ya Remezanê" } },
     { tab: "adm-settings", anchor: "#adm-sec-zakat", ico: "🧮", kw: "زكاة الفطر نصاب ذهب فطرة zakat fitr nisab gold", labels: { nb: "Zakat & Zakat al-Fitr satser", en: "Zakat & Zakat al-Fitr Calculator Rates", ar: "إعدادات حاسبة الزكاة وزكاة الفطر", ur: "زکوٰۃ اور فطرانہ کی شرح", fa: "نرخ زکات و زکات فطره", ps: "د زکات او فطرانې نرخونه", so: "Xisaabiyaha Sakada & Fidriga", tr: "Zekât & Fitre Oranları", ku: "Rêjeyên Zekat û Fitrê" } },
     { tab: "adm-settings", anchor: "#adm-sec-halal", ico: "🥩", kw: "حلال مطاعم لحوم متاجر halal food meat restaurants", labels: { nb: "Halal-guide & butikker i Harstad", en: "Harstad Halal Directory", ar: "دليل المطاعم والمتاجر الحلال في هارستاد", ur: "ہارسٹاڈ حلال ڈائریکٹری", fa: "راهنمای حلال هارستاد", ps: "د هارسټاد حلال لارښود", so: "Hagaha Xalaasha Harstad", tr: "Harstad Helal Rehberi", ku: "Rêbera Helal a Harstad" } },
     { tab: "adm-settings", anchor: "#adm-sec-encyclopedia", ico: "📚", kw: "موسوعة اسلامية اعجاز حوار قاف leksikon encyclopedia qaf ai dialogue science linguistic", labels: { nb: "Islamsk leksikon & Qaf AI", en: "Islamic Encyclopedia & Qaf AI", ar: "إدارة الموسوعة الإسلامية وبحث قاف", ur: "اسلامی انسائیکلوپیڈیا اور قاف", fa: "مدیریت دایره‌المعارف اسلامی و قاف", ps: "د اسلامي موسوعې اداره", so: "Mawsuucadda Islaamka & Qaf AI", tr: "İslam Ansiklopedisi & Qaf AI", ku: "Ansîklopediya Îslamî & Qaf AI" } },
@@ -964,10 +976,10 @@
     if (isAdminModLoaded(modKey)) return Promise.resolve(true);
     if (_admModPromises[modKey]) return _admModPromises[modKey];
     const fileMap = {
-      content: "js/admin-mod-content.js?v=11.72",
-      community: "js/admin-mod-community.js?v=11.72",
-      governance: "js/admin-mod-governance.js?v=11.72",
-      cms: "js/admin-cms.js?v=11.72"
+      content: "js/admin-mod-content.js?v=11.73",
+      community: "js/admin-mod-community.js?v=11.73",
+      governance: "js/admin-mod-governance.js?v=11.73",
+      cms: "js/admin-cms.js?v=11.73"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(false);

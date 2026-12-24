@@ -1101,7 +1101,7 @@
     }
 
     const safeUrl = core().safeMediaUrl || ((x) => x);
-    const curLogo = cms.brandLogo ? safeUrl(cms.brandLogo) : "images/logo-main.png?v=11.72";
+    const curLogo = cms.brandLogo ? safeUrl(cms.brandLogo) : "images/logo-main.png?v=11.73";
     const privDef = (window.NKS_PRIVACY_HTML && (window.NKS_PRIVACY_HTML[lang] || window.NKS_PRIVACY_HTML.nb)) || "";
     const privCur = (cms.privacyHtml && pickLang(cms.privacyHtml, lang)) || privDef;
     const hasPrivOv = Boolean(cms.privacyHtml && Object.keys(cms.privacyHtml).length);
@@ -1145,10 +1145,22 @@
     const mpFields = [
       { key: "welcomeTitle", label: "Membership Welcome Title", defVal: mpDef.welcomeTitle },
       { key: "welcomeBody", label: "Membership Welcome & Appreciation Text", defVal: mpDef.welcomeBody, multiline: true },
-      { key: "fRegNb", label: "Dual-Membership Legal Warning (Withdrawal Required)", defVal: mpDef.fRegNb, multiline: true },
+      { key: "fRegNb", label: "Dual-Membership Legal Warning (No 2 Communities)", defVal: mpDef.fRegNb, multiline: true },
+      { key: "langRuleNote", label: "Paper Form Language Rule Notice (Preview vs Norwegian PDF)", defVal: mpDef.langRuleNote, multiline: true },
+      { key: "prefillPrivNote", label: "Pre-fill Local GDPR Privacy Notice", defVal: mpDef.prefillPrivNote, multiline: true },
+      { key: "fRegSub", label: "Registration Form Intro Text", defVal: mpDef.fRegSub, multiline: true },
+      { key: "chkExcl", label: "Declaration: Not Registered in Another Community", defVal: mpDef.chkExcl, multiline: true },
+      { key: "chkGdpr", label: "Declaration: GDPR & Faith Communities Act Consent", defVal: mpDef.chkGdpr, multiline: true },
+      { key: "age15Note", label: "15-Year Age & Guardian Signature Rule", defVal: mpDef.age15Note, multiline: true },
+      { key: "fWdSub", label: "Withdrawal Form Intro Text", defVal: mpDef.fWdSub, multiline: true },
+      { key: "chkWdConf", label: "Withdrawal Confirmation Declaration", defVal: mpDef.chkWdConf, multiline: true },
+      { key: "submitWhereHead", label: "Submission Instructions Heading", defVal: mpDef.submitWhereHead },
       { key: "submitWhereBody", label: "Paper Form Submission Instructions", defVal: mpDef.submitWhereBody, multiline: true },
-      { key: "confirmRegBtn", label: "Membership Confirm Button", defVal: mpDef.confirmRegBtn },
-      { key: "confirmWBtn", label: "Withdraw Confirm Button", defVal: mpDef.confirmWBtn }
+      { key: "newcomerHead", label: "Newcomer & Quran School Reminder Heading", defVal: mpDef.newcomerHead },
+      { key: "newcomerBody", label: "Newcomer & Quran School Reminder Text", defVal: mpDef.newcomerBody, multiline: true },
+      { key: "frozenHead", label: "Frozen Electronic Membership Heading", defVal: mpDef.frozenHead },
+      { key: "confirmRegBtn", label: "Online Membership Confirm Button", defVal: mpDef.confirmRegBtn },
+      { key: "confirmWBtn", label: "Online Withdraw Confirm Button", defVal: mpDef.confirmWBtn }
     ];
 
     const isSuper = typeof core().isSuperAdmin === "function" ? core().isSuperAdmin() : false;

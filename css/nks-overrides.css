@@ -8438,3 +8438,218 @@ html[data-theme="dark"] .mem-newcomer-strip {
   background: #132d48 !important;
   border-color: #335275 !important;
 }
+
+/* --- nks-v11.73-ramadan-30-day-button-modal-lanterns-and-dark-mode --- */
+.prayer-ramadan-row {
+  margin-top: 8px;
+}
+.btn-ramadan-plan {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #d4b062;
+  background: linear-gradient(135deg, #0F513D 0%, #0b3b2d 55%, #0b2239 100%);
+  color: #fffbeb;
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 81, 61, 0.24);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+.btn-ramadan-plan:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15, 81, 61, 0.32);
+  filter: brightness(1.06);
+}
+.ram-btn-ico {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.ramadan-modal-head {
+  background: linear-gradient(135deg, #0F513D 0%, #0b2239 100%) !important;
+  border-bottom: 2.5px solid #c99738 !important;
+}
+.ram-hero-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #eefaf4 0%, #ffffff 50%, #fffbeb 100%);
+  border: 1.5px solid #c99738;
+  border-top: 4px solid #0F513D;
+  overflow: hidden;
+}
+.ram-lantern-svg {
+  flex-shrink: 0;
+  width: 48px;
+  height: 88px;
+  align-self: flex-start;
+  margin-top: -12px;
+}
+.ram-hero-center {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.ram-hero-brand-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ram-hero-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+.ram-hero-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #0F513D;
+}
+.ram-hero-sub {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #8a6116;
+  margin-top: 2px;
+}
+.ram-crest-svg {
+  display: block;
+  margin: 4px auto;
+}
+.ram-hero-welcome {
+  margin: 4px auto 0;
+  max-width: 660px;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #0b2239;
+  font-weight: 600;
+}
+.ram-prayer-table th {
+  background: #edf7f2 !important;
+  color: #0b2239 !important;
+  border-bottom: 2px solid #c99738 !important;
+}
+.ram-prayer-table th.ram-iftar-th {
+  background: #fdf3d7 !important;
+  color: #7a520b !important;
+}
+.ram-prayer-table td.ram-iftar-cell {
+  background: #fffbeb;
+  color: #7a520b;
+}
+.ram-prayer-table tr.is-ram-fri td {
+  background: #fdf6e4;
+}
+.ram-prayer-table tr.is-ram-qadr td {
+  background: #e8f8f0;
+}
+.ram-day-cell {
+  white-space: nowrap;
+  font-weight: 800;
+  color: #0F513D;
+}
+.ram-sheet-footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1.5px solid #c99738;
+  font-size: 0.8rem;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ram-legend-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-weight: 700;
+  color: #0F513D;
+}
+.ram-dua-strip {
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fffbeb;
+  border: 1px solid #e5cc8f;
+  color: #7a520b;
+  font-weight: 700;
+}
+.ram-dua-ar {
+  font-family: "Amiri", "Cairo", serif;
+  font-size: 0.96rem;
+}
+.ram-org-foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: #475569;
+}
+@media (max-width: 640px) {
+  .ram-lantern-svg {
+    width: 30px;
+    height: 56px;
+  }
+  .ram-hero-title {
+    font-size: 0.98rem;
+  }
+}
+html[data-theme="dark"] .ram-hero-banner {
+  background: linear-gradient(135deg, #0c3528 0%, #10253b 52%, #232a18 100%) !important;
+  border-color: #c99738 !important;
+}
+html[data-theme="dark"] .ram-hero-title {
+  color: #6ee7b7 !important;
+}
+html[data-theme="dark"] .ram-hero-sub {
+  color: #f6dc9b !important;
+}
+html[data-theme="dark"] .ram-hero-welcome {
+  color: #e2e8f0 !important;
+}
+html[data-theme="dark"] .ram-prayer-table th {
+  background: #0c3528 !important;
+  color: #f6dc9b !important;
+}
+html[data-theme="dark"] .ram-prayer-table th.ram-iftar-th {
+  background: #33270d !important;
+  color: #f6dc9b !important;
+}
+html[data-theme="dark"] .ram-prayer-table td.ram-iftar-cell {
+  background: rgba(201, 151, 56, 0.14) !important;
+  color: #f6dc9b !important;
+}
+html[data-theme="dark"] .ram-prayer-table tr.is-ram-fri td {
+  background: rgba(201, 151, 56, 0.16) !important;
+}
+html[data-theme="dark"] .ram-prayer-table tr.is-ram-qadr td {
+  background: rgba(16, 185, 129, 0.18) !important;
+}
+html[data-theme="dark"] .ram-day-cell {
+  color: #6ee7b7 !important;
+}
+html[data-theme="dark"] .ram-legend-row {
+  color: #6ee7b7 !important;
+}
+html[data-theme="dark"] .ram-dua-strip {
+  background: #232a18 !important;
+  border-color: #c99738 !important;
+  color: #f6dc9b !important;
+}
+html[data-theme="dark"] .ram-org-foot {
+  color: #cbd5e1 !important;
+}

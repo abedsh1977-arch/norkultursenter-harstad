@@ -1039,7 +1039,7 @@ bdi[dir="ltr"],
 
 /* --- nks-v11.71-balanced-a4-form-proportions --- */
 .nks-pf-table td {
-  height: 25px !important;
+  height: 27px !important;
   font-size: 9.5pt !important;
 }
 .nks-pf-sigs {
@@ -1048,4 +1048,43 @@ bdi[dir="ltr"],
 .nks-pf-foot-note {
   align-items: center !important;
   gap: 10px !important;
+}
+
+/* --- nks-v11.73-ramadan-30-day-a4-single-page-print --- */
+.ram-a4-sheet .ram-hero-banner {
+  padding: 6px 10px !important;
+  margin-bottom: 6px !important;
+  border-width: 1.2pt !important;
+}
+.ram-a4-sheet .ram-lantern-svg {
+  width: 36px !important;
+  height: 64px !important;
+  margin-top: -6px !important;
+}
+.ram-a4-sheet .ram-hero-logo {
+  width: 38px !important;
+  height: 38px !important;
+}
+.ram-a4-sheet .ram-hero-title {
+  font-size: 12pt !important;
+}
+.ram-a4-sheet .ram-hero-sub,
+.ram-a4-sheet .ram-hero-welcome {
+  font-size: 8.2pt !important;
+  line-height: 1.35 !important;
+}
+.ram-a4-sheet .ram-crest-svg {
+  height: 16px !important;
+  margin: 2px auto !important;
+}
+.ram-a4-sheet .ram-prayer-table th,
+.ram-a4-sheet .ram-prayer-table td {
+  padding: 2.3px 4px !important;
+  font-size: 8.2pt !important;
+}
+.ram-a4-sheet .ram-sheet-footer {
+  margin-top: 5px !important;
+  padding-top: 4px !important;
+  gap: 3px !important;
+  font-size: 7.5pt !important;
 }

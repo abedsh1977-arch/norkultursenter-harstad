@@ -1,0 +1,40 @@
+NOR KULTURSENTER HARSTAD — RAMADAN 30-DAY PRAYER TIMETABLE GENERATOR (LANTERNS + A4 PDF) + 100% MEMBERSHIP CMS EDITABILITY (v11.73)
+======================================================================================================================================
+Total files: 27 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new in v11.73:
+ 1. RAMADAN 30-DAY PRAYER TIMETABLE GENERATOR & FESTIVE DESIGN (js/mod-ramadan.js + index.html + js/app.js + js/admin-mod-governance.js + css/nks-overrides.css + css/print.css — ALL 9 LANGS):
+    - Admin Panel -> Settings -> '🌙 Ramadan Prayer Timetable': Select First Day of Ramadan (1 Ramadan), days (30 or 29), Hijri Year, and editable 9-language Welcome Greeting, then approve/enable.
+    - Once approved, a dedicated festive Ramadan emerald/gold button with lantern & crescent icon appears cleanly below the Monthly Prayer Timetable button (without removing or altering Monthly Plan!).
+    - Computes 30 consecutive days using TawkitEngine with highlighted Maghrib (Iftar) column, Fridays, and Laylat al-Qadr odd nights (21, 23, 25, 27, 29), inline SVG hanging Fanous lanterns & crescent/stars, Iftar Dua, WhatsApp PDF share, and single-page 300 DPI ink-saving festive A4 PDF.
+    - Lazy-loaded module (js/mod-ramadan.js — 0 KB on homepage initial load), plus visibility toggle in Display Control (prayerRamadanBtn), Quick Jump entry, and Visitor Analytics tracking (ramadan_plan).
+ 2. 100% ADMIN CMS EDITABILITY FOR ALL MEMBERSHIP TEXTS & LEGAL ALERTS (js/admin-cms.js + js/mod-membership-donate.js):
+    - Exposed all 18 Membership portal texts & legal alerts inside adm-cms -> membershipPortal (9-lang auto-translation + reset) and synced Norwegian PDF/Print notices with NB CMS overrides.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [NEW] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs
