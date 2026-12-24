@@ -1039,7 +1039,7 @@ bdi[dir="ltr"],
 
 /* --- nks-v11.71-balanced-a4-form-proportions --- */
 .nks-pf-table td {
-  height: 27px !important;
+  height: 25px !important;
   font-size: 9.5pt !important;
 }
 .nks-pf-sigs {

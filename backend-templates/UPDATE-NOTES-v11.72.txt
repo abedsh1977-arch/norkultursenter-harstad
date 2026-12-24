@@ -1,0 +1,34 @@
+NOR KULTURSENTER HARSTAD — EXPLICIT DUAL-MEMBERSHIP LEGAL CLARIFICATION (WITHDRAWAL REQUIRED OR BOTH VOID) ACROSS 9 LANGS & NORWEGIAN A4 FORM (v11.72)
+=========================================================================================================================================================
+Total files: 24 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new in v11.72:
+ 1. CLEAR DUAL-MEMBERSHIP LEGAL CLARIFICATION (ALL 9 LANGUAGES — js/mod-membership-donate.js + js/admin-cms.js):
+    - Explicitly states that registering in two religious/life-stance communities at the same time in Norway is not permitted; applicants must first have submitted a withdrawal (utmelding) from the other community, otherwise BOTH memberships are considered invalid/void.
+    - Displayed prominently in a legal callout box at the top of 'Become a Member', inside the 9-language on-screen form preview, in the confirmation checkbox, AND in both the official Norwegian A4 HTML print & 300 DPI PDF (with balanced single-page proportions).
+    - Editable in Admin CMS (adm-cms -> membershipPortal -> Dual-Membership Legal Warning).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

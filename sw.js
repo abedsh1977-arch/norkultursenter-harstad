@@ -1,26 +1,26 @@
-/* Nor Kultursenter Harstad — Offline-Resilient PWA Service Worker (v11.71) */
-const CACHE_NAME = "nks-harstad-v11-71";
+/* Nor Kultursenter Harstad — Offline-Resilient PWA Service Worker (v11.72) */
+const CACHE_NAME = "nks-harstad-v11-72";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./greetings.html",
-  "./manifest.json?v=11.71",
-  "./css/styles.css?v=11.71",
-  "./css/nks-overrides.css?v=11.71",
-  "./css/print.css?v=11.71",
-  "./js/boot-init.js?v=11.71",
-  "./js/translations.js?v=11.71",
-  "./js/tawkit-engine.js?v=11.71",
-  "./js/site-data.js?v=11.71",
-  "./js/auth-admin.js?v=11.71",
-  "./js/responsive-media.js?v=11.71",
-  "./js/app.js?v=11.71",
-  "./js/pwa-install.js?v=11.71",
-  "./js/firebase-sync.js?v=11.71",
-  "./js/sw-register.js?v=11.71",
-  "./images/logo-main.png?v=11.71",
-  "./images/icon-192.png?v=11.71",
-  "./images/apple-touch-icon-180.png?v=11.71"
+  "./manifest.json?v=11.72",
+  "./css/styles.css?v=11.72",
+  "./css/nks-overrides.css?v=11.72",
+  "./css/print.css?v=11.72",
+  "./js/boot-init.js?v=11.72",
+  "./js/translations.js?v=11.72",
+  "./js/tawkit-engine.js?v=11.72",
+  "./js/site-data.js?v=11.72",
+  "./js/auth-admin.js?v=11.72",
+  "./js/responsive-media.js?v=11.72",
+  "./js/app.js?v=11.72",
+  "./js/pwa-install.js?v=11.72",
+  "./js/firebase-sync.js?v=11.72",
+  "./js/sw-register.js?v=11.72",
+  "./images/logo-main.png?v=11.72",
+  "./images/icon-192.png?v=11.72",
+  "./images/apple-touch-icon-180.png?v=11.72"
 ];
 
 self.addEventListener("install", (event) => {
