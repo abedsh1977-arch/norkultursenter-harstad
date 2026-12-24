@@ -606,7 +606,7 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.73" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.74" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
         <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
@@ -743,22 +743,28 @@
       })()}
 
       ${(() => {
-        const RM9 = {"nb": {"head": "🌙 Ramadan-bønnetabell (30 dager — godkjenn første dag)", "enableChk": "✅ Aktiver og vis Ramadan-ikonet på forsiden (under månedsplanen)", "hint": "Velg første dag i Ramadan nedenfor. Nettstedet genererer automatisk 30 dager med bønnetider via Tawkit-motoren med egen Ramadan-design, lykter og A4-PDF.", "startLbl": "Første dag i Ramadan (1. Ramadan) *", "daysLbl": "Antall dager", "hijriLbl": "Hijri-år (f.eks. 1448)", "welLbl": "Ramadan-hilsen / velkomsttekst (oversettes automatisk til 9 språk):", "btnSave": "💾 Godkjenn & generer Ramadan-tabell", "btnPrev": "👁️ Forhåndsvis", "btnPdf": "⬇️ Last ned Ramadan PDF (A4)", "errDate": "⚠️ Vennligst velg startdato for 1. Ramadan først.", "savedOk": "✅ Ramadan-bønnetabellen er godkjent og oppdatert på alle 9 språk!"}, "en": {"head": "🌙 Ramadan Prayer Timetable (30 Days — Approve Start Date)", "enableChk": "✅ Approve & show the Ramadan icon on the homepage (below Monthly Plan)", "hint": "Select the first day of Ramadan below. The site automatically generates 30 days of prayer times using the Tawkit engine with festive lanterns, greeting, and A4 PDF.", "startLbl": "First Day of Ramadan (1 Ramadan) *", "daysLbl": "Number of Days", "hijriLbl": "Hijri Year (e.g. 1448)", "welLbl": "Ramadan Welcome Greeting (auto-translated to all 9 languages):", "btnSave": "💾 Approve & Generate Ramadan Timetable", "btnPrev": "👁️ Live Preview", "btnPdf": "⬇️ Download Ramadan PDF (A4)", "errDate": "⚠️ Please select the start date for 1 Ramadan first.", "savedOk": "✅ Ramadan 30-day timetable approved and updated across all 9 languages!"}, "ar": {"head": "🌙 إمساكية ومواقيت شهر رمضان (تحديد أول يوم وتوليد 30 يوماً)", "enableChk": "✅ اعتماد وتفعيل جدول رمضان وإظهار أيقونته أسفل زر الجدول الشهري", "hint": "حدّد تاريخ أول يوم في شهر رمضان (1 رمضان)، وسيولّد النظام تلقائياً مواقيت 30 يوماً بنفس محرّك Tawkit الحالي بألوان رمضانية وفوانيس ورسومات وتصدير A4 PDF.", "startLbl": "تاريخ أول يوم في شهر رمضان (1 رمضان) *", "daysLbl": "عدد الأيام", "hijriLbl": "السنة الهجرية (مثال: 1448)", "welLbl": "رسالة الترحيب بشهر رمضان (تُترجم تلقائياً لجميع اللغات الـ 9 عند الاعتماد):", "btnSave": "💾 اعتماد وتوليد جدول رمضان", "btnPrev": "👁️ معاينة فورية", "btnPdf": "⬇️ تنزيل إمساكية رمضان PDF (A4)", "errDate": "⚠️ يرجى تحديد تاريخ أول يوم في شهر رمضان أولاً.", "savedOk": "✅ تم اعتماد وتوليد إمساكية رمضان (30 يوماً) وتحديث اللغات التسع بنجاح!"}, "so": {"head": "🌙 Jadwalka Salaadda Ramadaan (30 Maalmood — Xaqiiji Maalinta 1aad)", "enableChk": "✅ Ansixi oo muuji astaanta Ramadaan (ka hooseysa jadwalka bisha)", "hint": "Dooro maalinta koowaad ee Ramadaan si nidaamku u soo saaro 30 maalmood oo waqtiyo salaad ah iyo PDF qurux badan.", "startLbl": "Maalinta 1aad ee Ramadaan *", "daysLbl": "Tirada maalmaha", "hijriLbl": "Sanadka Hijriga (tusaale 1448)", "welLbl": "Fariinta soo dhoweynta Ramadaan (9 luqadood):", "btnSave": "💾 Ansixi & Samee Jadwalka Ramadaan", "btnPrev": "👁️ Eegid toos ah", "btnPdf": "⬇️ Soo deji PDF Ramadaan (A4)", "errDate": "⚠️ Fadlan dooro taariikhda maalinta 1aad ee Ramadaan.", "savedOk": "✅ Jadwalka Ramadaan waa la ansixiyay!"}, "tr": {"head": "🌙 Ramazan İmsakiyesi (30 Gün — İlk Günü Onayla)", "enableChk": "✅ Ramazan tablosunu onayla ve ana sayfada simgesini göster (Aylık Plan altında)", "hint": "Ramazan'ın ilk gününü seçin; sistem Tawkit motoruyla 30 günlük imsakiyeyi Ramazan teması, fener çizimleri ve A4 PDF ile otomatik oluşturur.", "startLbl": "Ramazan'ın İlk Günü (1 Ramazan) *", "daysLbl": "Gün Sayısı", "hijriLbl": "Hicrî Yıl (örn. 1448)", "welLbl": "Ramazan Hoş Geldin Mesajı (9 dile otomatik çevrilir):", "btnSave": "💾 Onayla ve Ramazan İmsakiyesini Oluştur", "btnPrev": "👁️ Anlık Önizleme", "btnPdf": "⬇️ Ramazan PDF İndir (A4)", "errDate": "⚠️ Lütfen önce 1 Ramazan başlangıç tarihini seçin.", "savedOk": "✅ 30 günlük Ramazan imsakiyesi onaylandı ve 9 dile güncellendi!"}, "ku": {"head": "🌙 Îmsakiyeya Remezanê (30 Roj — Roja Yekem Pejirîne)", "enableChk": "✅ Îmsakiyeya Remezanê çalak bike û nîşana wê li ser rûpelê nîşan bide", "hint": "Roja yekem a Remezanê hilbijêre; pergal bixweber 30 rojan bi sêwirana Remezanê, fanûsan û PDF-ya A4 çêdike.", "startLbl": "Roja Yekem a Remezanê (1 Remezan) *", "daysLbl": "Hejmara Rojan", "hijriLbl": "Sala Hicrî (mînak 1448)", "welLbl": "Peyama Pîrozbahiya Remezanê (bo 9 zimanan tê wergerandin):", "btnSave": "💾 Pejirîne & Îmsakiyeyê Çêke", "btnPrev": "👁️ Pêşdîtina Zindî", "btnPdf": "⬇️ PDF-ya Remezanê Daxe (A4)", "errDate": "⚠️ Ji kerema xwe berê dîroka roja 1em a Remezanê hilbijêre.", "savedOk": "✅ Îmsakiyeya Remezanê hat pejirandin û nûkirin!"}, "ur": {"head": "🌙 رمضان 30 روزہ اوقاتِ نماز (یکم رمضان کی منظوری)", "enableChk": "✅ رمضان کیلنڈر فعال کریں اور ہوم پیج پر ماہانہ جدول کے نیچے آئیکن دکھائیں", "hint": "یکم رمضان کی تاریخ منتخب کریں؛ سسٹم Tawkit انجن سے 30 دنوں کے اوقات رمضان کے رنگوں، فانوس اور A4 PDF کے ساتھ خودکار بنا دے گا۔", "startLbl": "یکم رمضان کی تاریخ *", "daysLbl": "دنوں کی تعداد", "hijriLbl": "ہجری سال (مثلاً 1448)", "welLbl": "رمضان مبارکباد / خوش آمدید پیغام (9 زبانوں میں خودکار ترجمہ):", "btnSave": "💾 منظور کریں اور رمضان جدول بنائیں", "btnPrev": "👁️ فوری پیش نظارہ", "btnPdf": "⬇️ رمضان PDF ڈاؤن لوڈ (A4)", "errDate": "⚠️ براہ کرم پہلے یکم رمضان کی تاریخ منتخب کریں۔", "savedOk": "✅ 30 روزہ رمضان کیلنڈر منظور اور تمام 9 زبانوں میں محفوظ ہو گیا!"}, "fa": {"head": "🌙 جدول اوقات شرعی ماه رمضان (۳۰ روز — تأیید روز اول)", "enableChk": "✅ تأیید و فعال‌سازی جدول رمضان و نمایش آیکون آن زیر جدول ماهانه", "hint": "تاریخ اول ماه رمضان را انتخاب کنید؛ سیستم به‌طور خودکار اوقات ۳۰ روز را با موتور Tawkit، رنگ‌های رمضانی، فانوس‌ها و خروجی A4 PDF تولید می‌کند.", "startLbl": "تاریخ روز اول ماه رمضان (۱ رمضان) *", "daysLbl": "تعداد روزها", "hijriLbl": "سال هجری قمری (مثلاً 1448)", "welLbl": "پیام خوش‌آمدگویی و تبریک رمضان (ترجمه خودکار به ۹ زبان):", "btnSave": "💾 تأیید و تولید جدول رمضان", "btnPrev": "👁️ پیش‌نمایش فوری", "btnPdf": "⬇️ دانلود PDF رمضان (A4)", "errDate": "⚠️ لطفاً ابتدا تاریخ اول ماه رمضان را انتخاب کنید.", "savedOk": "✅ جدول ۳۰ روزه رمضان تأیید و در هر ۹ زبان ذخیره شد!"}, "ps": {"head": "🌙 د رمضان ۳۰ ورځنی د لمانځه مهالوېش (د لومړۍ ورځې تایید)", "enableChk": "✅ د رمضان جدول فعال کړئ او آیکون یې د میاشتني جدول لاندې وښایاست", "hint": "د رمضان لومړۍ ورځ وټاکئ؛ سیسټم به په اوتومات ډول د Tawkit له مخې ۳۰ ورځني وختونه له رمضاني رنګونو، فانوسونو او A4 PDF سره چمتو کړي.", "startLbl": "د رمضان لومړۍ ورځ (۱ رمضان) *", "daysLbl": "د ورځو شمېر", "hijriLbl": "هجري کال (لکه 1448)", "welLbl": "د رمضان د مبارکۍ او ښه راغلاست پیغام (۹ ژبو ته ژباړل کېږي):", "btnSave": "💾 تایید او د رمضان جدول جوړول", "btnPrev": "👁️ سمدستي کتنه", "btnPdf": "⬇️ د رمضان PDF ډاونلوډ (A4)", "errDate": "⚠️ مهرباني وکړئ لومړی د ۱ رمضان نېټه وټاکئ.", "savedOk": "✅ د رمضان ۳۰ ورځنی مهالوېش تایید او په ۹ ژبو ثبت شو!"}};
+        const RM9 = {"nb": {"head": "🌙 Ramadan-bønnetabell (30 dager — godkjenn første dag)", "enableChk": "✅ Aktiver og vis Ramadan-ikonet på forsiden (under månedsplanen)", "hint": "Velg første dag i Ramadan nedenfor. Nettstedet genererer automatisk 30 dager med bønnetider via Tawkit-motoren med egen Ramadan-design, lykter og A4-PDF.", "startLbl": "Første dag i Ramadan (1. Ramadan) *", "daysLbl": "Antall dager", "hijriLbl": "Hijri-år (f.eks. 1448)", "welLbl": "Ramadan-hilsen / velkomsttekst (oversettes automatisk til 9 språk):", "btnSave": "💾 Godkjenn & generer Ramadan-tabell", "btnPrev": "👁️ Forhåndsvis", "btnPdf": "⬇️ Last ned Ramadan PDF (A4)", "errDate": "⚠️ Vennligst velg startdato for 1. Ramadan først.", "savedOk": "✅ Ramadan-bønnetabellen er godkjent og oppdatert på alle 9 språk!", "statusVisible": "🟢 Ikonet er SYNLIG på forsiden", "statusHidden": "⚪ Ikonet er SKJULT for besøkende", "imsakChk": "⏱️ Vis ekstra «Imsak»-kolonne (forsiktighetstid før Fajr)", "imsakMinLbl": "Minutter før Fajr (Imsak)", "btnIcs": "📅 Last ned kalender (.ics)", "needDateHint": "ℹ️ Velg startdato for 1. Ramadan under «Konstanter» for at ikonet skal vises på forsiden."}, "en": {"head": "🌙 Ramadan Prayer Timetable (30 Days — Approve Start Date)", "enableChk": "✅ Approve & show the Ramadan icon on the homepage (below Monthly Plan)", "hint": "Select the first day of Ramadan below. The site automatically generates 30 days of prayer times using the Tawkit engine with festive lanterns, greeting, and A4 PDF.", "startLbl": "First Day of Ramadan (1 Ramadan) *", "daysLbl": "Number of Days", "hijriLbl": "Hijri Year (e.g. 1448)", "welLbl": "Ramadan Welcome Greeting (auto-translated to all 9 languages):", "btnSave": "💾 Approve & Generate Ramadan Timetable", "btnPrev": "👁️ Live Preview", "btnPdf": "⬇️ Download Ramadan PDF (A4)", "errDate": "⚠️ Please select the start date for 1 Ramadan first.", "savedOk": "✅ Ramadan 30-day timetable approved and updated across all 9 languages!", "statusVisible": "🟢 Icon is VISIBLE on homepage", "statusHidden": "⚪ Icon is HIDDEN from visitors", "imsakChk": "⏱️ Show optional «Imsak» column (precautionary time before Fajr)", "imsakMinLbl": "Minutes before Fajr (Imsak)", "btnIcs": "📅 Download Calendar (.ics)", "needDateHint": "ℹ️ Please set the First Day of Ramadan in Settings so the icon can appear on the homepage."}, "ar": {"head": "🌙 إمساكية ومواقيت شهر رمضان (تحديد أول يوم وتوليد 30 يوماً)", "enableChk": "✅ اعتماد وتفعيل جدول رمضان وإظهار أيقونته أسفل زر الجدول الشهري", "hint": "حدّد تاريخ أول يوم في شهر رمضان (1 رمضان)، وسيولّد النظام تلقائياً مواقيت 30 يوماً بنفس محرّك Tawkit الحالي بألوان رمضانية وفوانيس ورسومات وتصدير A4 PDF.", "startLbl": "تاريخ أول يوم في شهر رمضان (1 رمضان) *", "daysLbl": "عدد الأيام", "hijriLbl": "السنة الهجرية (مثال: 1448)", "welLbl": "رسالة الترحيب بشهر رمضان (تُترجم تلقائياً لجميع اللغات الـ 9 عند الاعتماد):", "btnSave": "💾 اعتماد وتوليد جدول رمضان", "btnPrev": "👁️ معاينة فورية", "btnPdf": "⬇️ تنزيل إمساكية رمضان PDF (A4)", "errDate": "⚠️ يرجى تحديد تاريخ أول يوم في شهر رمضان أولاً.", "savedOk": "✅ تم اعتماد وتوليد إمساكية رمضان (30 يوماً) وتحديث اللغات التسع بنجاح!", "statusVisible": "🟢 الأيقونة ظاهرة حالياً على الصفحة الرئيسية", "statusHidden": "⚪ الأيقونة مخفية حالياً عن الزوار", "imsakChk": "⏱️ إظهار عمود «وقت الإمساك الاحتياطي» قبل الفجر في الجدول وملف PDF", "imsakMinLbl": "عدد الدقائق قبل الفجر (الإمساك)", "btnIcs": "📅 تنزيل تقويم (.ics)", "needDateHint": "ℹ️ يرجى تحديد تاريخ أول يوم في رمضان داخل «الثوابت» حتى تظهر الأيقونة على الصفحة الرئيسية."}, "so": {"head": "🌙 Jadwalka Salaadda Ramadaan (30 Maalmood — Xaqiiji Maalinta 1aad)", "enableChk": "✅ Ansixi oo muuji astaanta Ramadaan (ka hooseysa jadwalka bisha)", "hint": "Dooro maalinta koowaad ee Ramadaan si nidaamku u soo saaro 30 maalmood oo waqtiyo salaad ah iyo PDF qurux badan.", "startLbl": "Maalinta 1aad ee Ramadaan *", "daysLbl": "Tirada maalmaha", "hijriLbl": "Sanadka Hijriga (tusaale 1448)", "welLbl": "Fariinta soo dhoweynta Ramadaan (9 luqadood):", "btnSave": "💾 Ansixi & Samee Jadwalka Ramadaan", "btnPrev": "👁️ Eegid toos ah", "btnPdf": "⬇️ Soo deji PDF Ramadaan (A4)", "errDate": "⚠️ Fadlan dooro taariikhda maalinta 1aad ee Ramadaan.", "savedOk": "✅ Jadwalka Ramadaan waa la ansixiyay!", "statusVisible": "🟢 Astaantu way MUUQATAA bogga hore", "statusHidden": "⚪ Astaantu way QARSOON TAHAY", "imsakChk": "⏱️ Muuji tiirka «Imsak» (ka hor Fajr)", "imsakMinLbl": "Daqiiqadaha ka hor Fajr", "btnIcs": "📅 Soo deji Kalandar (.ics)", "needDateHint": "ℹ️ Fadlan dooro maalinta 1aad ee Ramadaan si astaantu u muuqato."}, "tr": {"head": "🌙 Ramazan İmsakiyesi (30 Gün — İlk Günü Onayla)", "enableChk": "✅ Ramazan tablosunu onayla ve ana sayfada simgesini göster (Aylık Plan altında)", "hint": "Ramazan'ın ilk gününü seçin; sistem Tawkit motoruyla 30 günlük imsakiyeyi Ramazan teması, fener çizimleri ve A4 PDF ile otomatik oluşturur.", "startLbl": "Ramazan'ın İlk Günü (1 Ramazan) *", "daysLbl": "Gün Sayısı", "hijriLbl": "Hicrî Yıl (örn. 1448)", "welLbl": "Ramazan Hoş Geldin Mesajı (9 dile otomatik çevrilir):", "btnSave": "💾 Onayla ve Ramazan İmsakiyesini Oluştur", "btnPrev": "👁️ Anlık Önizleme", "btnPdf": "⬇️ Ramazan PDF İndir (A4)", "errDate": "⚠️ Lütfen önce 1 Ramazan başlangıç tarihini seçin.", "savedOk": "✅ 30 günlük Ramazan imsakiyesi onaylandı ve 9 dile güncellendi!", "statusVisible": "🟢 Simge ana sayfada GÖRÜNÜR", "statusHidden": "⚪ Simge ziyaretçilerden GİZLİ", "imsakChk": "⏱️ İsteğe bağlı «İmsak» sütununu göster (Fecir'den önce)", "imsakMinLbl": "Fecir'den kaç dk önce (İmsak)", "btnIcs": "📅 Takvim İndir (.ics)", "needDateHint": "ℹ️ Simgenin görünmesi için Ayarlar'dan 1 Ramazan tarihini seçin."}, "ku": {"head": "🌙 Îmsakiyeya Remezanê (30 Roj — Roja Yekem Pejirîne)", "enableChk": "✅ Îmsakiyeya Remezanê çalak bike û nîşana wê li ser rûpelê nîşan bide", "hint": "Roja yekem a Remezanê hilbijêre; pergal bixweber 30 rojan bi sêwirana Remezanê, fanûsan û PDF-ya A4 çêdike.", "startLbl": "Roja Yekem a Remezanê (1 Remezan) *", "daysLbl": "Hejmara Rojan", "hijriLbl": "Sala Hicrî (mînak 1448)", "welLbl": "Peyama Pîrozbahiya Remezanê (bo 9 zimanan tê wergerandin):", "btnSave": "💾 Pejirîne & Îmsakiyeyê Çêke", "btnPrev": "👁️ Pêşdîtina Zindî", "btnPdf": "⬇️ PDF-ya Remezanê Daxe (A4)", "errDate": "⚠️ Ji kerema xwe berê dîroka roja 1em a Remezanê hilbijêre.", "savedOk": "✅ Îmsakiyeya Remezanê hat pejirandin û nûkirin!", "statusVisible": "🟢 Nîşan li ser rûpela sereke XUYAYE", "statusHidden": "⚪ Nîşan ji mêvanan VEŞARTÎ YE", "imsakChk": "⏱️ Stûna «Îmsak» nîşan bide (berî Fecrê)", "imsakMinLbl": "Deqîqe berî Fecrê", "btnIcs": "📅 Salname Daxe (.ics)", "needDateHint": "ℹ️ Ji bo nîşan xuya bibe roja 1em a Remezanê di Mîhengan de hilbijêre."}, "ur": {"head": "🌙 رمضان 30 روزہ اوقاتِ نماز (یکم رمضان کی منظوری)", "enableChk": "✅ رمضان کیلنڈر فعال کریں اور ہوم پیج پر ماہانہ جدول کے نیچے آئیکن دکھائیں", "hint": "یکم رمضان کی تاریخ منتخب کریں؛ سسٹم Tawkit انجن سے 30 دنوں کے اوقات رمضان کے رنگوں، فانوس اور A4 PDF کے ساتھ خودکار بنا دے گا۔", "startLbl": "یکم رمضان کی تاریخ *", "daysLbl": "دنوں کی تعداد", "hijriLbl": "ہجری سال (مثلاً 1448)", "welLbl": "رمضان مبارکباد / خوش آمدید پیغام (9 زبانوں میں خودکار ترجمہ):", "btnSave": "💾 منظور کریں اور رمضان جدول بنائیں", "btnPrev": "👁️ فوری پیش نظارہ", "btnPdf": "⬇️ رمضان PDF ڈاؤن لوڈ (A4)", "errDate": "⚠️ براہ کرم پہلے یکم رمضان کی تاریخ منتخب کریں۔", "savedOk": "✅ 30 روزہ رمضان کیلنڈر منظور اور تمام 9 زبانوں میں محفوظ ہو گیا!", "statusVisible": "🟢 آئیکن ہوم پیج پر ظاہر ہے", "statusHidden": "⚪ آئیکن فی الحال پوشیدہ ہے", "imsakChk": "⏱️ فجر سے پہلے احتیاطی «امساک» کالم دکھائیں", "imsakMinLbl": "فجر سے کتنے منٹ پہلے", "btnIcs": "📅 کیلنڈر ڈاؤن لوڈ (.ics)", "needDateHint": "ℹ️ آئیکن دکھانے کے لیے ترتیبات میں یکم رمضان کی تاریخ مقرر کریں۔"}, "fa": {"head": "🌙 جدول اوقات شرعی ماه رمضان (۳۰ روز — تأیید روز اول)", "enableChk": "✅ تأیید و فعال‌سازی جدول رمضان و نمایش آیکون آن زیر جدول ماهانه", "hint": "تاریخ اول ماه رمضان را انتخاب کنید؛ سیستم به‌طور خودکار اوقات ۳۰ روز را با موتور Tawkit، رنگ‌های رمضانی، فانوس‌ها و خروجی A4 PDF تولید می‌کند.", "startLbl": "تاریخ روز اول ماه رمضان (۱ رمضان) *", "daysLbl": "تعداد روزها", "hijriLbl": "سال هجری قمری (مثلاً 1448)", "welLbl": "پیام خوش‌آمدگویی و تبریک رمضان (ترجمه خودکار به ۹ زبان):", "btnSave": "💾 تأیید و تولید جدول رمضان", "btnPrev": "👁️ پیش‌نمایش فوری", "btnPdf": "⬇️ دانلود PDF رمضان (A4)", "errDate": "⚠️ لطفاً ابتدا تاریخ اول ماه رمضان را انتخاب کنید.", "savedOk": "✅ جدول ۳۰ روزه رمضان تأیید و در هر ۹ زبان ذخیره شد!", "statusVisible": "🟢 آیکون در صفحه اصلی نمایان است", "statusHidden": "⚪ آیکون در حال حاضر مخفی است", "imsakChk": "⏱️ نمایش ستون اختیاری «امساک» پیش از فجر در جدول و PDF", "imsakMinLbl": "دقیقه پیش از فجر (امساک)", "btnIcs": "📅 دانلود تقویم (.ics)", "needDateHint": "ℹ️ برای نمایش آیکون، تاریخ اول ماه رمضان را در تنظیمات انتخاب کنید."}, "ps": {"head": "🌙 د رمضان ۳۰ ورځنی د لمانځه مهالوېش (د لومړۍ ورځې تایید)", "enableChk": "✅ د رمضان جدول فعال کړئ او آیکون یې د میاشتني جدول لاندې وښایاست", "hint": "د رمضان لومړۍ ورځ وټاکئ؛ سیسټم به په اوتومات ډول د Tawkit له مخې ۳۰ ورځني وختونه له رمضاني رنګونو، فانوسونو او A4 PDF سره چمتو کړي.", "startLbl": "د رمضان لومړۍ ورځ (۱ رمضان) *", "daysLbl": "د ورځو شمېر", "hijriLbl": "هجري کال (لکه 1448)", "welLbl": "د رمضان د مبارکۍ او ښه راغلاست پیغام (۹ ژبو ته ژباړل کېږي):", "btnSave": "💾 تایید او د رمضان جدول جوړول", "btnPrev": "👁️ سمدستي کتنه", "btnPdf": "⬇️ د رمضان PDF ډاونلوډ (A4)", "errDate": "⚠️ مهرباني وکړئ لومړی د ۱ رمضان نېټه وټاکئ.", "savedOk": "✅ د رمضان ۳۰ ورځنی مهالوېش تایید او په ۹ ژبو ثبت شو!", "statusVisible": "🟢 آیکون په اصلي پاڼه کې ښکاري", "statusHidden": "⚪ آیکون اوس پټ دی", "imsakChk": "⏱️ له سهاره مخکې د احتیاطي «امساک» ستون وښایاست", "imsakMinLbl": "له سهاره څو دقیقې مخکې", "btnIcs": "📅 کلیزه ډاونلوډ (.ics)", "needDateHint": "ℹ️ د آیکون د ښکارېدو لپاره په تنظیماتو کې د ۱ رمضان نېټه وټاکئ."}};
         const RM = RM9[lang] || RM9.nb;
-        const rt = (s.ramadanTimetable && typeof s.ramadanTimetable === "object") ? s.ramadanTimetable : { enabled: false, startDate: "", days: 30, hijriYear: "1448", welcome: {} };
+        const rt = (s.ramadanTimetable && typeof s.ramadanTimetable === "object") ? s.ramadanTimetable : { enabled: false, startDate: "", days: 30, hijriYear: "1448", showImsak: false, imsakOffsetMin: 10, welcome: {} };
         const defW = (DEFAULT_RAMADAN_WELCOME && (DEFAULT_RAMADAN_WELCOME[lang] || DEFAULT_RAMADAN_WELCOME.nb)) || "";
         const curW = (rt.welcome && pickLang(rt.welcome, lang)) || defW;
+        const visRamOn = !STORE.visibility || STORE.visibility.prayerRamadanBtn !== false;
+        const isLiveVisible = !!(rt.enabled && visRamOn && /^\d{4}-\d{2}-\d{2}$/.test(String(rt.startDate || "").trim()));
         return `
           <div id="adm-sec-ramadan-timetable" style="margin-top:16px;padding:14px;border:1.5px solid #0F513D;border-radius:12px;background:linear-gradient(135deg,#f2faf6 0%,#fffdf5 100%);">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-              <h4 style="margin:0;color:#0F513D;font-size:0.98rem;">${escapeHtml(RM.head)}</h4>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <h4 style="margin:0;color:#0F513D;font-size:0.98rem;">${escapeHtml(RM.head)}</h4>
+                <span class="ram-status-pill ${isLiveVisible ? "is-live" : "is-hidden"}">${escapeHtml(isLiveVisible ? RM.statusVisible : RM.statusHidden)}</span>
+              </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-gold btn-sm" id="set-ram-preview-btn">${escapeHtml(RM.btnPrev)}</button>
                 <button type="button" class="btn btn-outline btn-sm" id="set-ram-pdf-btn"><span id="lbl-adm-ram-pdf">${escapeHtml(RM.btnPdf)}</span></button>
+                <button type="button" class="btn btn-outline btn-sm" id="set-ram-ics-btn">${escapeHtml(RM.btnIcs)}</button>
               </div>
             </div>
             <label style="display:flex;align-items:center;gap:9px;font-weight:800;font-size:0.88rem;color:#0F513D;cursor:pointer;margin-bottom:6px;">
-              <input type="checkbox" id="set-ram-enabled" ${rt.enabled ? "checked" : ""} style="width:18px;height:18px;accent-color:#0F513D;" />
+              <input type="checkbox" id="set-ram-enabled" ${(rt.enabled && visRamOn) ? "checked" : ""} style="width:18px;height:18px;accent-color:#0F513D;" />
               <span>${escapeHtml(RM.enableChk)}</span>
             </label>
             <p style="margin:0 0 10px;font-size:0.8rem;color:#334155;">${escapeHtml(RM.hint)}</p>
@@ -779,7 +785,17 @@
                 <input type="text" id="set-ram-hijri" class="form-control" dir="ltr" maxlength="12" value="${escapeHtml(rt.hijriYear || "1448")}" />
               </div>
             </div>
-            <div class="form-group">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:9px 11px;margin:8px 0 10px;border-radius:9px;background:#ffffff;border:1px solid #cbd7e6;">
+              <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.84rem;color:#0b2239;cursor:pointer;margin:0;">
+                <input type="checkbox" id="set-ram-show-imsak" ${rt.showImsak ? "checked" : ""} style="width:17px;height:17px;accent-color:#0F513D;" />
+                <span>${escapeHtml(RM.imsakChk)}</span>
+              </label>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <label for="set-ram-imsak-min" style="font-size:0.8rem;font-weight:700;margin:0;color:#475569;">${escapeHtml(RM.imsakMinLbl)}:</label>
+                <input type="number" id="set-ram-imsak-min" class="form-control" dir="ltr" min="5" max="30" step="1" value="${escapeHtml(String(rt.imsakOffsetMin || 10))}" style="width:74px;padding:4px 8px;" />
+              </div>
+            </div>
+                        <div class="form-group">
               <label style="font-weight:700;">${escapeHtml(RM.welLbl)} (${lang.toUpperCase()})</label>
               <textarea id="set-ram-welcome" rows="2" class="form-control">${escapeHtml(curW)}</textarea>
             </div>
@@ -1163,7 +1179,7 @@
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.73" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.74" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -1339,7 +1355,10 @@
     document.getElementById("set-ram-preview-btn")?.addEventListener("click", () => {
       if (typeof window.NKS_PREVIEW_MODAL === "function") window.NKS_PREVIEW_MODAL("modal-ramadan-plan");
     });
-    document.getElementById("set-ram-pdf-btn")?.addEventListener("click", () => {
+    document.getElementById("set-ram-ics-btn")?.addEventListener("click", () => {
+      if (typeof window.NKS_DOWNLOAD_RAMADAN_ICS === "function") window.NKS_DOWNLOAD_RAMADAN_ICS();
+    });
+        document.getElementById("set-ram-pdf-btn")?.addEventListener("click", () => {
       if (typeof window.NKS_DOWNLOAD_RAMADAN_PDF === "function") window.NKS_DOWNLOAD_RAMADAN_PDF("lbl-adm-ram-pdf");
     });
     const saveRamBtn = document.getElementById("set-ram-save");
@@ -1367,18 +1386,28 @@
             welMap = { ...welMap, ...trMap, [lang]: welVal };
           }
         }
+        const showImsNow = !!(document.getElementById("set-ram-show-imsak")?.checked);
+        const rawImsMin = parseInt(document.getElementById("set-ram-imsak-min")?.value, 10);
+        const imsMinNow = (Number.isFinite(rawImsMin) && rawImsMin >= 5 && rawImsMin <= 30) ? rawImsMin : 10;
         STORE.settings.ramadanTimetable = {
           enabled: enNow,
           startDate: startVal,
           days: daysVal,
           hijriYear: hijriVal || "1448",
+          showImsak: showImsNow,
+          imsakOffsetMin: imsMinNow,
           welcome: welMap
         };
-        saveStore(false, ["settings"]);
-        logAdminAction("ramadan_timetable", `${enNow ? "enabled" : "disabled"} ${startVal} (${daysVal}d)`);
+        STORE.visibility = mergeVisibility(STORE.visibility);
+        STORE.visibility.prayerRamadanBtn = enNow;
+        saveStore(false, ["settings", "visibility"]);
+        markAdminTabDirty("adm-display");
+        logAdminAction("ramadan_timetable", `${enNow ? "visible" : "hidden"} ${startVal} (${daysVal}d, imsak:${showImsNow ? imsMinNow : "off"})`);
         const okMsg = saveRamBtn.dataset.okMsg || tAdm("savedOk");
-        if (stEl) { stEl.className = "alert-box alert-success"; stEl.style.display = "block"; stEl.textContent = okMsg; }
         if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(okMsg, "success", 3400);
+        renderAdmSettings();
+        const stFresh = document.getElementById("set-ram-status");
+        if (stFresh) { stFresh.className = "alert-box alert-success"; stFresh.style.display = "block"; stFresh.textContent = okMsg; }
       } finally {
         saveRamBtn.disabled = false;
         saveRamBtn.textContent = origTxt;
@@ -1840,7 +1869,7 @@
 
       const rowsHtml = allRows.map(st => {
         const isVis = st.isCustom ? (st.visible !== false && !hiddenSet.has(st.id)) : (!hiddenSet.has(st.id) && !(cms.weeklyStoreOverrides[st.id] && cms.weeklyStoreOverrides[st.id].hidden));
-        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=11.73";
+        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=11.74";
         return `
           <tr data-wkm-row="${escapeHtml(st.id)}">
             <td style="white-space:nowrap;">
@@ -2700,7 +2729,7 @@
     // 3. Prayer Elements & Individual Prayers
     const prElDefs = [
       ["prayerClock", L.prClock], ["prayerHolidayBar", L.prHolBar],
-      ["prayerWeather", L.prWeather], ["prayerAdhan", ext9("prAdhan", lang)], ["prayerMonthlyBtn", L.prMonthly], ["prayerRamadanBtn", ext9("prRamadan", lang)]
+      ["prayerWeather", L.prWeather], ["prayerAdhan", ext9("prAdhan", lang)], ["prayerMonthlyBtn", L.prMonthly], ["prayerRamadanBtn", ext9("prRamadan", lang) + ((STORE.settings && STORE.settings.ramadanTimetable && STORE.settings.ramadanTimetable.startDate) ? ` (${STORE.settings.ramadanTimetable.startDate})` : "")]
     ];
     const prRowDefs = [
       ["fajr", tMain("fajr")], ["dhuhr", tMain("dhuhr")], ["asr", tMain("asr")],
@@ -3027,8 +3056,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.73" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.73" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.74" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.74" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
@@ -3141,6 +3170,10 @@
         } else if (grpKey === "prayer") {
           prElDefs.forEach(([k]) => { vis[k] = on; });
           prRowDefs.forEach(([k]) => { vis.prayers[k] = on; });
+          if (STORE.settings && STORE.settings.ramadanTimetable) {
+            STORE.settings.ramadanTimetable.enabled = on;
+            markAdminTabDirty("adm-settings");
+          }
         } else if (grpKey === "holidays") {
           vis.holidays.norway = on;
           vis.holidays.school = on;
@@ -3192,7 +3225,19 @@
     box.querySelectorAll('input[type="checkbox"]').forEach(chk => {
       chk.addEventListener("change", () => {
         const on = chk.checked;
-        if (chk.dataset.vSec) vis[chk.dataset.vSec] = on;
+        if (chk.dataset.vSec) {
+          vis[chk.dataset.vSec] = on;
+          if (chk.dataset.vSec === "prayerRamadanBtn") {
+            STORE.settings = STORE.settings || {};
+            STORE.settings.ramadanTimetable = STORE.settings.ramadanTimetable || { enabled: false, startDate: "", days: 30, hijriYear: "1448", showImsak: false, imsakOffsetMin: 10, welcome: { ...(DEFAULT_RAMADAN_WELCOME || {}) } };
+            STORE.settings.ramadanTimetable.enabled = on;
+            markAdminTabDirty("adm-settings");
+            if (on && !/^\d{4}-\d{2}-\d{2}$/.test(String(STORE.settings.ramadanTimetable.startDate || "").trim())) {
+              const hintMap = { nb: "ℹ️ Velg startdato for 1. Ramadan under «Konstanter» for at ikonet skal vises.", en: "ℹ️ Please set 1 Ramadan start date in Settings to display the icon.", ar: "ℹ️ يرجى تحديد تاريخ أول يوم في رمضان داخل «الثوابت» حتى تظهر الأيقونة على الصفحة الرئيسية.", so: "ℹ️ Dooro taariikhda 1 Ramadaan gudaha Settings.", tr: "ℹ️ Simgenin görünmesi için Ayarlar'dan 1 Ramazan tarihini seçin.", ku: "ℹ️ Roja 1em a Remezanê di Mîhengan de hilbijêre.", ur: "ℹ️ آئیکن دکھانے کے لیے ترتیبات میں یکم رمضان کی تاریخ مقرر کریں۔", fa: "ℹ️ برای نمایش آیکون، تاریخ اول ماه رمضان را در تنظیمات انتخاب کنید.", ps: "ℹ️ د آیکون د ښکارېدو لپاره په تنظیماتو کې د ۱ رمضان نېټه وټاکئ." };
+              if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(hintMap[lang] || hintMap.nb, "info", 5000);
+            }
+          }
+        }
         else if (chk.dataset.vSvc) vis.services[chk.dataset.vSvc] = on;
         else if (chk.dataset.vPr) vis.prayers[chk.dataset.vPr] = on;
         else if (chk.dataset.vHolcat) vis.holidays[chk.dataset.vHolcat] = on;

@@ -12,7 +12,7 @@
     triggerScopedDesktopPrint, isMobileOrTabletDevice, HIJRI_MOON_NOTE
   } = B;
 
-  const RAM_UI_9 = {"nb": {"title": "Ramadan-bønnetabell", "btnLabel": "Ramadan-bønnetabell (30 dager)", "colRam": "Ramadan", "colDate": "Dato", "colDay": "Dag", "iftarTag": "(Iftar)", "qadrLegend": "✨ Odde netter i de siste 10 dagene (Laylat al-Qadr)", "fridayLegend": "🕌 Fredag (Jumuah)", "iftarDuaLbl": "Dua ved Iftar:", "iftarDuaTr": "Dhahaba az-zama'u wabtallatil-'uruqu wa thabatal-ajru in sha Allah.", "notSet": "Ramadan-tabellen er ikke aktivert ennå. Administrator angir første dag i Ramadan fra kontrollpanelet.", "pdfBusy": "⏳ Lager Ramadan PDF (A4)...", "pdfDone": "✅ Ramadan-bønnetabell (PDF) er klar!", "hijriSuffix": "H"}, "en": {"title": "Ramadan Prayer Timetable", "btnLabel": "Ramadan Prayer Timetable (30 Days)", "colRam": "Ramadan", "colDate": "Date", "colDay": "Day", "iftarTag": "(Iftar)", "qadrLegend": "✨ Odd nights of the last 10 days (Laylat al-Qadr)", "fridayLegend": "🕌 Friday (Jumuah)", "iftarDuaLbl": "Iftar Dua:", "iftarDuaTr": "The thirst is gone, the veins are moistened, and the reward is confirmed, if Allah wills.", "notSet": "The Ramadan timetable has not been activated yet. Admin can set the first day of Ramadan in the Admin Panel.", "pdfBusy": "⏳ Generating Ramadan A4 PDF...", "pdfDone": "✅ Ramadan A4 PDF is ready!", "hijriSuffix": "AH"}, "ar": {"title": "إمساكية ومواقيت شهر رمضان المبارك", "btnLabel": "إمساكية ومواقيت شهر رمضان (30 يوماً)", "colRam": "رمضان", "colDate": "التاريخ", "colDay": "اليوم", "iftarTag": "(الإفطار)", "qadrLegend": "✨ الليالي الوترية من العشر الأواخر (ليلة القدر)", "fridayLegend": "🕌 يوم الجمعة", "iftarDuaLbl": "دعاء الإفطار:", "iftarDuaTr": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ", "notSet": "لم يُعتمَد جدول شهر رمضان بعد؛ يمكن للإدارة تحديد أول يوم في رمضان من لوحة التحكم.", "pdfBusy": "⏳ جارٍ تجهيز إمساكية رمضان PDF (A4)...", "pdfDone": "✅ إمساكية شهر رمضان (PDF) جاهزة!", "hijriSuffix": "هـ"}, "so": {"title": "Jadwalka Salaadda Bisha Ramadaan", "btnLabel": "Jadwalka Ramadaan (30 Maalmood)", "colRam": "Ramadaan", "colDate": "Taariikh", "colDay": "Maalin", "iftarTag": "(Afur)", "qadrLegend": "✨ Habeennada tirada is-dhaafka ee 10-ka dambe (Laylatul-Qadri)", "fridayLegend": "🕌 Jimce", "iftarDuaLbl": "Ducada Afurka:", "iftarDuaTr": "Harraadkii wuu tegay, xididdadiina way qoyeen, ajarkina wuu sugnaaday in shaa Allaah.", "notSet": "Jadwalka Ramadaan weli lama hawlgelin. Maamulka ayaa ka dejinaya looxda maamulka.", "pdfBusy": "⏳ Diyaarinaya PDF-ka Ramadaan (A4)...", "pdfDone": "✅ Jadwalka Ramadaan (PDF) waa diyaar!", "hijriSuffix": "H"}, "tr": {"title": "Ramazan İmsakiyesi ve Namaz Vakitleri", "btnLabel": "Ramazan İmsakiyesi (30 Gün)", "colRam": "Ramazan", "colDate": "Tarih", "colDay": "Gün", "iftarTag": "(İftar)", "qadrLegend": "✨ Son 10 günün tek geceleri (Kadir Gecesi)", "fridayLegend": "🕌 Cuma Günü", "iftarDuaLbl": "İftar Duası:", "iftarDuaTr": "Susuzluk gitti, damarlar ıslandı ve inşallah ecir sabit oldu.", "notSet": "Ramazan imsakiyesi henüz etkinleştirilmedi. Yönetici panelden Ramazan'ın ilk gününü seçebilir.", "pdfBusy": "⏳ Ramazan İmsakiyesi PDF (A4) hazırlanıyor...", "pdfDone": "✅ Ramazan İmsakiyesi (PDF) hazır!", "hijriSuffix": "H"}, "ku": {"title": "Îmsakiye û Demên Nimêjê yên Remezanê", "btnLabel": "Îmsakiyeya Remezanê (30 Roj)", "colRam": "Remezan", "colDate": "Dîrok", "colDay": "Roj", "iftarTag": "(Fitar)", "qadrLegend": "✨ Şevên tak ên 10 rojên dawî (Şeva Qedrê)", "fridayLegend": "🕌 Roja Înê", "iftarDuaLbl": "Duaya Fitarê:", "iftarDuaTr": "Tîbûn çû, damar şil bûn û bi izna Xwedê xelat cih girt.", "notSet": "Tabloya Remezanê hêj nehatiye çalakkirin. Rêveber dikare roja yekem ji panelê destnîşan bike.", "pdfBusy": "⏳ PDF-ya Remezanê (A4) tê amadekirin...", "pdfDone": "✅ PDF-ya Remezanê amade ye!", "hijriSuffix": "H"}, "ur": {"title": "رمضان المبارک کیلنڈر اور اوقاتِ سحر و افطار", "btnLabel": "رمضان اوقاتِ نماز (30 دن)", "colRam": "رمضان", "colDate": "تاریخ", "colDay": "دن", "iftarTag": "(افطار)", "qadrLegend": "✨ آخری عشرے کی طاق راتیں (شبِ قدر)", "fridayLegend": "🕌 جمعۃ المبارک", "iftarDuaLbl": "دعائے افطار:", "iftarDuaTr": "پیاس بجھ گئی، رگیں تر ہو گئیں اور ان شاء اللہ اجر ثابت ہو گیا۔", "notSet": "رمضان کیلنڈر ابھی فعال نہیں کیا گیا۔ ایڈمن پینل سے یکم رمضان کی تاریخ مقرر کریں۔", "pdfBusy": "⏳ رمضان کیلنڈر PDF (A4) تیار ہو رہا ہے...", "pdfDone": "✅ رمضان کیلنڈر (PDF) تیار ہے!", "hijriSuffix": "ھ"}, "fa": {"title": "تقویم اوقات شرعی ماه مبارک رمضان", "btnLabel": "اوقات نماز ماه رمضان (۳۰ روز)", "colRam": "رمضان", "colDate": "تاریخ", "colDay": "روز", "iftarTag": "(افطار)", "qadrLegend": "✨ شب‌های طاق دهه آخر (شب قدر)", "fridayLegend": "🕌 روز جمعه", "iftarDuaLbl": "دعای افطار:", "iftarDuaTr": "تشنگی برطرف شد، رگ‌ها سیراب گشتند و ان‌شاءالله پاداش ثابت گردید.", "notSet": "جدول ماه رمضان هنوز فعال نشده است. مدیر می‌تواند روز اول رمضان را از پنل مدیریت تعیین کند.", "pdfBusy": "⏳ در حال تولید فایل PDF رمضان (A4)...", "pdfDone": "✅ جدول ماه رمضان (PDF) آماده است!", "hijriSuffix": "ق"}, "ps": {"title": "د رمضان المبارک د لمانځه او روژه ماتي مهالوېش", "btnLabel": "د رمضان د لمانځه وختونه (۳۰ ورځې)", "colRam": "رمضان", "colDate": "نېټه", "colDay": "ورځ", "iftarTag": "(روژه ماتی)", "qadrLegend": "✨ د وروستۍ لسیزې طاق شپې (د قدر شپه)", "fridayLegend": "🕌 د جمعې ورځ", "iftarDuaLbl": "د روژه ماتي دعا:", "iftarDuaTr": "تنده ماته شوه، رګونه لانده شول او ان شاءالله اجر ثابت شو.", "notSet": "د رمضان مهالوېش لا نه دی فعال شوی. مدیر کولای شي د رمضان لومړۍ ورځ له پینل څخه وټاکي.", "pdfBusy": "⏳ د رمضان PDF (A4) چمتو کېږي...", "pdfDone": "✅ د رمضان مهالوېش (PDF) چمتو شو!", "hijriSuffix": "هـ"}};
+  const RAM_UI_9 = {"nb": {"title": "Ramadan-bønnetabell", "btnLabel": "Ramadan-bønnetabell (30 dager)", "colRam": "Ramadan", "colDate": "Dato", "colDay": "Dag", "iftarTag": "(Iftar)", "qadrLegend": "✨ Odde netter i de siste 10 dagene (Laylat al-Qadr)", "fridayLegend": "🕌 Fredag (Jumuah)", "iftarDuaLbl": "Dua ved Iftar:", "iftarDuaTr": "Dhahaba az-zama'u wabtallatil-'uruqu wa thabatal-ajru in sha Allah.", "notSet": "Ramadan-tabellen er ikke aktivert ennå. Administrator angir første dag i Ramadan fra kontrollpanelet.", "pdfBusy": "⏳ Lager Ramadan PDF (A4)...", "pdfDone": "✅ Ramadan-bønnetabell (PDF) er klar!", "hijriSuffix": "H", "colImsak": "Imsak", "imsakNote": "⏱️ Imsak = {m} min før Fajr (forsiktighetstid)", "icsBtn": "Kalender (.ics)", "icsDone": "✅ Ramadan-kalender (.ics) for 30 dager ble lastet ned!", "icsSuhoor": "🌙 Suhoor / Fajr (Ramadan dag {d})", "icsIftar": "🌅 Iftar / Maghrib (Ramadan dag {d})", "icsDescSuhoor": "Fajr: {fajr} • Imsak: {imsak} — Nor Kultursenter Harstad", "icsDescIftar": "Maghrib (Iftar): {maghrib} — Dua: {dua} — Nor Kultursenter Harstad"}, "en": {"title": "Ramadan Prayer Timetable", "btnLabel": "Ramadan Prayer Timetable (30 Days)", "colRam": "Ramadan", "colDate": "Date", "colDay": "Day", "iftarTag": "(Iftar)", "qadrLegend": "✨ Odd nights of the last 10 days (Laylat al-Qadr)", "fridayLegend": "🕌 Friday (Jumuah)", "iftarDuaLbl": "Iftar Dua:", "iftarDuaTr": "The thirst is gone, the veins are moistened, and the reward is confirmed, if Allah wills.", "notSet": "The Ramadan timetable has not been activated yet. Admin can set the first day of Ramadan in the Admin Panel.", "pdfBusy": "⏳ Generating Ramadan A4 PDF...", "pdfDone": "✅ Ramadan A4 PDF is ready!", "hijriSuffix": "AH", "colImsak": "Imsak", "imsakNote": "⏱️ Imsak = {m} min before Fajr (precautionary)", "icsBtn": "Calendar (.ics)", "icsDone": "✅ 30-day Ramadan calendar (.ics) downloaded!", "icsSuhoor": "🌙 Suhoor / Fajr (Ramadan Day {d})", "icsIftar": "🌅 Iftar / Maghrib (Ramadan Day {d})", "icsDescSuhoor": "Fajr: {fajr} • Imsak: {imsak} — Nor Kultursenter Harstad", "icsDescIftar": "Maghrib (Iftar): {maghrib} — Dua: {dua} — Nor Kultursenter Harstad"}, "ar": {"title": "إمساكية ومواقيت شهر رمضان المبارك", "btnLabel": "إمساكية ومواقيت شهر رمضان (30 يوماً)", "colRam": "رمضان", "colDate": "التاريخ", "colDay": "اليوم", "iftarTag": "(الإفطار)", "qadrLegend": "✨ الليالي الوترية من العشر الأواخر (ليلة القدر)", "fridayLegend": "🕌 يوم الجمعة", "iftarDuaLbl": "دعاء الإفطار:", "iftarDuaTr": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ", "notSet": "لم يُعتمَد جدول شهر رمضان بعد؛ يمكن للإدارة تحديد أول يوم في رمضان من لوحة التحكم.", "pdfBusy": "⏳ جارٍ تجهيز إمساكية رمضان PDF (A4)...", "pdfDone": "✅ إمساكية شهر رمضان (PDF) جاهزة!", "hijriSuffix": "هـ", "colImsak": "الإمساك", "imsakNote": "⏱️ الإمساك الاحتياطي = قبل الفجر بـ {m} دقيقة", "icsBtn": "إضافة للتقويم (.ics)", "icsDone": "✅ تم تحميل ملف تقويم رمضان (.ics) لمواعيد السحور والإفطار!", "icsSuhoor": "🌙 السحور والفجر (اليوم {d} من رمضان)", "icsIftar": "🌅 الإفطار والمغرب (اليوم {d} من رمضان)", "icsDescSuhoor": "الفجر: {fajr} • الإمساك: {imsak} — مركز نور الثقافي بهارستاد", "icsDescIftar": "المغرب (الإفطار): {maghrib} — دعاء الإفطار: {dua} — مركز نور الثقافي بهارستاد"}, "so": {"title": "Jadwalka Salaadda Bisha Ramadaan", "btnLabel": "Jadwalka Ramadaan (30 Maalmood)", "colRam": "Ramadaan", "colDate": "Taariikh", "colDay": "Maalin", "iftarTag": "(Afur)", "qadrLegend": "✨ Habeennada tirada is-dhaafka ee 10-ka dambe (Laylatul-Qadri)", "fridayLegend": "🕌 Jimce", "iftarDuaLbl": "Ducada Afurka:", "iftarDuaTr": "Harraadkii wuu tegay, xididdadiina way qoyeen, ajarkina wuu sugnaaday in shaa Allaah.", "notSet": "Jadwalka Ramadaan weli lama hawlgelin. Maamulka ayaa ka dejinaya looxda maamulka.", "pdfBusy": "⏳ Diyaarinaya PDF-ka Ramadaan (A4)...", "pdfDone": "✅ Jadwalka Ramadaan (PDF) waa diyaar!", "hijriSuffix": "H", "colImsak": "Imsak", "imsakNote": "⏱️ Imsak = {m} daqiiqo ka hor Fajr", "icsBtn": "Kalandarka (.ics)", "icsDone": "✅ Kalandarka Ramadaan (.ics) waa la soo dejiyay!", "icsSuhoor": "🌙 Suxuur / Fajr (Ramadaan Maalinta {d})", "icsIftar": "🌅 Afur / Maghrib (Ramadaan Maalinta {d})", "icsDescSuhoor": "Fajr: {fajr} • Imsak: {imsak} — Nor Kultursenter Harstad", "icsDescIftar": "Maghrib (Afur): {maghrib} — {dua} — Nor Kultursenter Harstad"}, "tr": {"title": "Ramazan İmsakiyesi ve Namaz Vakitleri", "btnLabel": "Ramazan İmsakiyesi (30 Gün)", "colRam": "Ramazan", "colDate": "Tarih", "colDay": "Gün", "iftarTag": "(İftar)", "qadrLegend": "✨ Son 10 günün tek geceleri (Kadir Gecesi)", "fridayLegend": "🕌 Cuma Günü", "iftarDuaLbl": "İftar Duası:", "iftarDuaTr": "Susuzluk gitti, damarlar ıslandı ve inşallah ecir sabit oldu.", "notSet": "Ramazan imsakiyesi henüz etkinleştirilmedi. Yönetici panelden Ramazan'ın ilk gününü seçebilir.", "pdfBusy": "⏳ Ramazan İmsakiyesi PDF (A4) hazırlanıyor...", "pdfDone": "✅ Ramazan İmsakiyesi (PDF) hazır!", "hijriSuffix": "H", "colImsak": "İmsak", "imsakNote": "⏱️ İmsak = Fecir'den {m} dk önce (ihtiyat vakti)", "icsBtn": "Takvime Ekle (.ics)", "icsDone": "✅ 30 günlük Ramazan takvimi (.ics) indirildi!", "icsSuhoor": "🌙 Sahur / İmsak (Ramazan {d}. Gün)", "icsIftar": "🌅 İftar / Akşam (Ramazan {d}. Gün)", "icsDescSuhoor": "Fecir: {fajr} • İmsak: {imsak} — Nor Kultursenter Harstad", "icsDescIftar": "İftar (Akşam): {maghrib} — {dua} — Nor Kultursenter Harstad"}, "ku": {"title": "Îmsakiye û Demên Nimêjê yên Remezanê", "btnLabel": "Îmsakiyeya Remezanê (30 Roj)", "colRam": "Remezan", "colDate": "Dîrok", "colDay": "Roj", "iftarTag": "(Fitar)", "qadrLegend": "✨ Şevên tak ên 10 rojên dawî (Şeva Qedrê)", "fridayLegend": "🕌 Roja Înê", "iftarDuaLbl": "Duaya Fitarê:", "iftarDuaTr": "Tîbûn çû, damar şil bûn û bi izna Xwedê xelat cih girt.", "notSet": "Tabloya Remezanê hêj nehatiye çalakkirin. Rêveber dikare roja yekem ji panelê destnîşan bike.", "pdfBusy": "⏳ PDF-ya Remezanê (A4) tê amadekirin...", "pdfDone": "✅ PDF-ya Remezanê amade ye!", "hijriSuffix": "H", "colImsak": "Îmsak", "imsakNote": "⏱️ Îmsak = {m} deqîqe berî Fecrê", "icsBtn": "Salname (.ics)", "icsDone": "✅ Salnameya Remezanê (.ics) hat daxistin!", "icsSuhoor": "🌙 Paşîv / Fecr (Roja {d} a Remezanê)", "icsIftar": "🌅 Fitar / Mexrîb (Roja {d} a Remezanê)", "icsDescSuhoor": "Fecr: {fajr} • Îmsak: {imsak} — Nor Kultursenter Harstad", "icsDescIftar": "Fitar: {maghrib} — {dua} — Nor Kultursenter Harstad"}, "ur": {"title": "رمضان المبارک کیلنڈر اور اوقاتِ سحر و افطار", "btnLabel": "رمضان اوقاتِ نماز (30 دن)", "colRam": "رمضان", "colDate": "تاریخ", "colDay": "دن", "iftarTag": "(افطار)", "qadrLegend": "✨ آخری عشرے کی طاق راتیں (شبِ قدر)", "fridayLegend": "🕌 جمعۃ المبارک", "iftarDuaLbl": "دعائے افطار:", "iftarDuaTr": "پیاس بجھ گئی، رگیں تر ہو گئیں اور ان شاء اللہ اجر ثابت ہو گیا۔", "notSet": "رمضان کیلنڈر ابھی فعال نہیں کیا گیا۔ ایڈمن پینل سے یکم رمضان کی تاریخ مقرر کریں۔", "pdfBusy": "⏳ رمضان کیلنڈر PDF (A4) تیار ہو رہا ہے...", "pdfDone": "✅ رمضان کیلنڈر (PDF) تیار ہے!", "hijriSuffix": "ھ", "colImsak": "امساک", "imsakNote": "⏱️ احتیاطی امساک = فجر سے {m} منٹ پہلے", "icsBtn": "کیلنڈر (.ics)", "icsDone": "✅ 30 روزہ رمضان کیلنڈر (.ics) ڈاؤن لوڈ ہو گیا!", "icsSuhoor": "🌙 سحری و فجر (رمضان دن {d})", "icsIftar": "🌅 افطار و مغرب (رمضان دن {d})", "icsDescSuhoor": "فجر: {fajr} • امساک: {imsak} — نور کلچرل سینٹر ہارسٹاڈ", "icsDescIftar": "مغرب (افطار): {maghrib} — {dua} — نور کلچرل سینٹر ہارسٹاڈ"}, "fa": {"title": "تقویم اوقات شرعی ماه مبارک رمضان", "btnLabel": "اوقات نماز ماه رمضان (۳۰ روز)", "colRam": "رمضان", "colDate": "تاریخ", "colDay": "روز", "iftarTag": "(افطار)", "qadrLegend": "✨ شب‌های طاق دهه آخر (شب قدر)", "fridayLegend": "🕌 روز جمعه", "iftarDuaLbl": "دعای افطار:", "iftarDuaTr": "تشنگی برطرف شد، رگ‌ها سیراب گشتند و ان‌شاءالله پاداش ثابت گردید.", "notSet": "جدول ماه رمضان هنوز فعال نشده است. مدیر می‌تواند روز اول رمضان را از پنل مدیریت تعیین کند.", "pdfBusy": "⏳ در حال تولید فایل PDF رمضان (A4)...", "pdfDone": "✅ جدول ماه رمضان (PDF) آماده است!", "hijriSuffix": "ق", "colImsak": "امساک", "imsakNote": "⏱️ امساک احتیاطی = {m} دقیقه پیش از فجر", "icsBtn": "افزودن به تقویم (.ics)", "icsDone": "✅ فایل تقویم ۳۰ روزه رمضان (.ics) دانلود شد!", "icsSuhoor": "🌙 سحری و فجر (روز {d} رمضان)", "icsIftar": "🌅 افطار و مغرب (روز {d} رمضان)", "icsDescSuhoor": "فجر: {fajr} • امساک: {imsak} — مرکز فرهنگی نور هارستاد", "icsDescIftar": "مغرب (افطار): {maghrib} — {dua} — مرکز فرهنگی نور هارستاد"}, "ps": {"title": "د رمضان المبارک د لمانځه او روژه ماتي مهالوېش", "btnLabel": "د رمضان د لمانځه وختونه (۳۰ ورځې)", "colRam": "رمضان", "colDate": "نېټه", "colDay": "ورځ", "iftarTag": "(روژه ماتی)", "qadrLegend": "✨ د وروستۍ لسیزې طاق شپې (د قدر شپه)", "fridayLegend": "🕌 د جمعې ورځ", "iftarDuaLbl": "د روژه ماتي دعا:", "iftarDuaTr": "تنده ماته شوه، رګونه لانده شول او ان شاءالله اجر ثابت شو.", "notSet": "د رمضان مهالوېش لا نه دی فعال شوی. مدیر کولای شي د رمضان لومړۍ ورځ له پینل څخه وټاکي.", "pdfBusy": "⏳ د رمضان PDF (A4) چمتو کېږي...", "pdfDone": "✅ د رمضان مهالوېش (PDF) چمتو شو!", "hijriSuffix": "هـ", "colImsak": "امساک", "imsakNote": "⏱️ احتیاطي امساک = له سهاره {m} دقیقې مخکې", "icsBtn": "کلیزه (.ics)", "icsDone": "✅ د رمضان ۳۰ ورځنۍ کلیزه (.ics) ډاونلوډ شوه!", "icsSuhoor": "🌙 پېشلمی او سهار (د رمضان {d} ورځ)", "icsIftar": "🌅 روژه ماتی او ماښام (د رمضان {d} ورځ)", "icsDescSuhoor": "سهار: {fajr} • امساک: {imsak} — د هارسټاډ نور کلتوري مرکز", "icsDescIftar": "ماښام (روژه ماتی): {maghrib} — {dua} — د هارسټاډ نور کلتوري مرکز"}};
   const IFTAR_DUA_AR = "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ";
 
   function getRamUi(lang) {
@@ -20,13 +20,25 @@
     return RAM_UI_9[l] || RAM_UI_9.nb;
   }
 
+  function subtractMinutesFromHHMM(hhmm, deltaMin) {
+    const m = String(hhmm || "").match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return String(hhmm || "");
+    const mins = (parseInt(m[1], 10) * 60 + parseInt(m[2], 10) - (Number(deltaMin) || 10) + 1440) % 1440;
+    const hh = Math.floor(mins / 60);
+    const mm = mins % 60;
+    return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+  }
+
   function getRamadanConfig() {
     const rt = (S.get().settings && S.get().settings.ramadanTimetable) || {};
+    const imsMin = parseInt(rt.imsakOffsetMin, 10);
     return {
       enabled: !!rt.enabled,
       startDate: String(rt.startDate || "").trim(),
       days: Number(rt.days) === 29 ? 29 : 30,
       hijriYear: String(rt.hijriYear || "1448").trim(),
+      showImsak: rt.showImsak === true,
+      imsakOffsetMin: (Number.isFinite(imsMin) && imsMin >= 5 && imsMin <= 30) ? imsMin : 10,
       welcome: (rt.welcome && typeof rt.welcome === "object") ? rt.welcome : (U.DEFAULT_RAMADAN_WELCOME || {})
     };
   }
@@ -35,6 +47,7 @@
     if (!cfg || !/^\d{4}-\d{2}-\d{2}$/.test(cfg.startDate) || !window.TawkitEngine) return [];
     const [sy, sm, sd] = cfg.startDate.split("-").map(Number);
     const totalDays = cfg.days === 29 ? 29 : 30;
+    const imsOff = cfg.imsakOffsetMin || 10;
     const rows = [];
     for (let i = 0; i < totalDays; i++) {
       const dt = new Date(Date.UTC(sy, sm - 1, sd + i));
@@ -49,6 +62,7 @@
       const wkDay = typeof formatWeekdayName === "function" ? formatWeekdayName(y, m, d, lang) : "";
       rows.push({
         ramDay, y, m, d, dateStr, wkDay, isFri, isQadrOdd,
+        imsak: subtractMinutesFromHHMM(t.fajr, imsOff),
         fajr: t.fajr, sunrise: t.sunrise, dhuhr: t.dhuhr, asr: t.asr, maghrib: t.maghrib, isha: t.isha
       });
     }
@@ -109,7 +123,7 @@
     const dateSpan = `${firstRow.dateStr} – ${lastRow.dateStr}`;
     const welcomeTxt = U.pickLang(cfg.welcome, lang) || U.pickLang(U.DEFAULT_RAMADAN_WELCOME, lang);
     const jumuahTime = (S.get().settings && S.get().settings.jumuahTime) || "12:30";
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=11.73";
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=11.74";
     const moonNote = (HIJRI_MOON_NOTE && (HIJRI_MOON_NOTE[lang] || HIJRI_MOON_NOTE.nb)) || "±1 dag";
     const isoH = (s) => (isRtl && U && typeof U.isolateLtrHtml === "function") ? U.isolateLtrHtml(s) : s;
 
@@ -120,6 +134,7 @@
           <td class="ram-day-cell"><strong>${r.ramDay}</strong>${r.isQadrOdd ? ' <span title="Laylat al-Qadr">✨</span>' : ""}</td>
           <td dir="ltr" style="white-space:nowrap;">${U.escapeHtml(r.dateStr)}</td>
           <td style="white-space:nowrap;">${U.escapeHtml(r.wkDay)}</td>
+          ${cfg.showImsak ? `<td dir="ltr" class="ram-imsak-cell"><strong>${U.escapeHtml(r.imsak)}</strong></td>` : ""}
           <td dir="ltr">${U.escapeHtml(r.fajr)}</td>
           <td dir="ltr">${U.escapeHtml(r.sunrise)}</td>
           <td dir="ltr">${U.escapeHtml(r.dhuhr)}</td>
@@ -153,6 +168,7 @@
             <th>${U.escapeHtml(ui.colRam)}</th>
             <th>${U.escapeHtml(ui.colDate)}</th>
             <th>${U.escapeHtml(ui.colDay)}</th>
+            ${cfg.showImsak ? `<th class="ram-imsak-th">${U.escapeHtml(ui.colImsak)}</th>` : ""}
             <th>${U.escapeHtml(U.tMain("fajr"))}</th>
             <th>${U.escapeHtml(U.tMain("sunriseLabel"))}</th>
             <th>${U.escapeHtml(U.tMain("dhuhr"))}</th>
@@ -167,6 +183,7 @@
     const footerHtml = `
       <div class="ram-sheet-footer" dir="${isRtl ? "rtl" : "ltr"}">
         <div class="ram-legend-row">
+          ${cfg.showImsak ? `<span>${U.escapeHtml((ui.imsakNote || "").replace("{m}", String(cfg.imsakOffsetMin)))}</span>` : ""}
           <span>${U.escapeHtml(ui.fridayLegend)}</span>
           <span>${U.escapeHtml(ui.qadrLegend)}</span>
           <span>🌙 ${U.escapeHtml(moonNote)}</span>
@@ -323,7 +340,7 @@
     drawCanvasCrescent(ctx, hdrX + hdrW - 104, hdrY + 72, 11, "#0F513D");
 
     // Center Logo inside Header (positioned neatly next to title)
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=11.73";
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=11.74";
     const logoIm = typeof loadImgForPdfCanvas === "function" ? await loadImgForPdfCanvas(logoSrc) : null;
     if (logoIm) {
       const lSz = 82;
@@ -363,18 +380,22 @@
     ctx.fillText(isoT(wLine1), W / 2, hdrY + 114, maxWelW);
     if (wLine2) ctx.fillText(isoT(wLine2), W / 2, hdrY + 144, maxWelW);
 
-    // 3. 30-Day Ramadan Table (9 columns: Ramadan Day | Date | Day | 6 Prayer Times; total width = 1144px)
+    // 3. 30-Day Ramadan Table (10 cols with Imsak or 9 cols without; sum = 1144px)
     const tableX = 48, tableW = W - 96; // 1144px
     const startY = 258, bottomTableY = 1608;
     const headerH = 50;
     const rowH = (bottomTableY - startY - headerH) / rows.length;
-    const colWidths = [96, 152, 134, 127, 127, 127, 127, 127, 127]; // sum = 1144
-    const colTitles = [
-      ui.colRam, ui.colDate, ui.colDay,
-      U.tMain("fajr"), U.tMain("sunriseLabel"), U.tMain("dhuhr"), U.tMain("asr"),
-      `${U.tMain("maghrib")} ${ui.iftarTag}`, U.tMain("isha")
-    ];
-    const colOrder = isRtl ? [8, 7, 6, 5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    const hasIms = cfg.showImsak === true;
+    const imsColIdx = hasIms ? 3 : -1;
+    const iftarColIdx = hasIms ? 8 : 7;
+    const colWidths = hasIms
+      ? [86, 140, 120, 114, 114, 114, 114, 114, 114, 114]
+      : [96, 152, 134, 127, 127, 127, 127, 127, 127];
+    const colTitles = hasIms
+      ? [ui.colRam, ui.colDate, ui.colDay, ui.colImsak, U.tMain("fajr"), U.tMain("sunriseLabel"), U.tMain("dhuhr"), U.tMain("asr"), `${U.tMain("maghrib")} ${ui.iftarTag}`, U.tMain("isha")]
+      : [ui.colRam, ui.colDate, ui.colDay, U.tMain("fajr"), U.tMain("sunriseLabel"), U.tMain("dhuhr"), U.tMain("asr"), `${U.tMain("maghrib")} ${ui.iftarTag}`, U.tMain("isha")];
+    const colOrder = colWidths.map((_, i) => i);
+    if (isRtl) colOrder.reverse();
     const colX = [];
     let cx = tableX;
     colOrder.forEach((ci) => { colX[ci] = { x: cx, w: colWidths[ci] }; cx += colWidths[ci]; });
@@ -382,9 +403,12 @@
     // Light ink-saving emerald-tinted table header
     ctx.fillStyle = "#edf7f2";
     ctx.fillRect(tableX, startY, tableW, headerH);
-    // Subtle gold highlight on Maghrib/Iftar header column
+    if (hasIms) {
+      ctx.fillStyle = "#e0f2fe";
+      ctx.fillRect(colX[imsColIdx].x, startY, colX[imsColIdx].w, headerH);
+    }
     ctx.fillStyle = "#fdf3d7";
-    ctx.fillRect(colX[7].x, startY, colX[7].w, headerH);
+    ctx.fillRect(colX[iftarColIdx].x, startY, colX[iftarColIdx].w, headerH);
     ctx.strokeStyle = "#0F513D";
     ctx.lineWidth = 1.4;
     ctx.strokeRect(tableX, startY, tableW, headerH);
@@ -394,8 +418,9 @@
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     colTitles.forEach((lbl, ci) => {
-      ctx.fillStyle = ci === 7 ? "#7a520b" : "#0b2239";
-      ctx.font = `800 ${ci === 7 ? "18.5" : "19.5"}px ${fontFamily}`;
+      ctx.fillStyle = ci === iftarColIdx ? "#7a520b" : (ci === imsColIdx ? "#0c4a6e" : "#0b2239");
+      const hdrSz = ci === iftarColIdx ? (hasIms ? "16.5" : "18.5") : (hasIms ? "17.5" : "19.5");
+      ctx.font = `800 ${hdrSz}px ${fontFamily}`;
       ctx.fillText(lbl, colX[ci].x + colX[ci].w / 2, startY + headerH / 2 - 1, colX[ci].w - 8);
     });
 
@@ -407,12 +432,14 @@
       else ctx.fillStyle = (idx % 2 === 0) ? "#ffffff" : "#f8fafc";
       ctx.fillRect(tableX, ry, tableW, rowH);
 
-      // Gentle warm tint on Maghrib/Iftar column
       if (!r.isQadrOdd && !r.isFri) {
+        if (hasIms) {
+          ctx.fillStyle = "#f0f9ff";
+          ctx.fillRect(colX[imsColIdx].x, ry, colX[imsColIdx].w, rowH);
+        }
         ctx.fillStyle = "#fffbeb";
-        ctx.fillRect(colX[7].x, ry, colX[7].w, rowH);
+        ctx.fillRect(colX[iftarColIdx].x, ry, colX[iftarColIdx].w, rowH);
       }
-      // Subtle edge accent for Odd Last-10 Nights or Fridays
       if (r.isQadrOdd || r.isFri) {
         ctx.fillStyle = r.isQadrOdd ? "#0F513D" : "#c99738";
         ctx.fillRect(isRtl ? (tableX + tableW - 5) : tableX, ry, 5, rowH);
@@ -423,11 +450,13 @@
       ctx.strokeRect(tableX, ry, tableW, rowH);
 
       const ramStr = r.isQadrOdd ? `${r.ramDay} ★` : String(r.ramDay);
-      const vals = [ramStr, isoT(r.dateStr), r.wkDay, r.fajr, r.sunrise, r.dhuhr, r.asr, r.maghrib, r.isha];
+      const vals = hasIms
+        ? [ramStr, isoT(r.dateStr), r.wkDay, r.imsak, r.fajr, r.sunrise, r.dhuhr, r.asr, r.maghrib, r.isha]
+        : [ramStr, isoT(r.dateStr), r.wkDay, r.fajr, r.sunrise, r.dhuhr, r.asr, r.maghrib, r.isha];
       vals.forEach((val, ci) => {
-        ctx.fillStyle = ci === 0 ? (r.isQadrOdd ? "#0F513D" : "#0b2239") : (ci === 7 ? "#7a520b" : "#0b2239");
-        const isBold = ci === 0 || ci === 7 || r.isFri || r.isQadrOdd;
-        const fSz = ci === 1 ? 17.5 : (ci === 2 ? 18 : 19.5);
+        ctx.fillStyle = ci === 0 ? (r.isQadrOdd ? "#0F513D" : "#0b2239") : (ci === iftarColIdx ? "#7a520b" : (ci === imsColIdx ? "#0c4a6e" : "#0b2239"));
+        const isBold = ci === 0 || ci === iftarColIdx || ci === imsColIdx || r.isFri || r.isQadrOdd;
+        const fSz = ci === 1 ? (hasIms ? 16.5 : 17.5) : (ci === 2 ? (hasIms ? 17 : 18) : (hasIms ? 18.5 : 19.5));
         ctx.font = `${isBold ? "800" : "600"} ${fSz}px ${fontFamily}`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -448,7 +477,8 @@
 
     ctx.fillStyle = "#0F513D";
     ctx.font = `700 15.5px ${fontFamily}`;
-    ctx.fillText(isoT(`${ui.fridayLegend}   •   ${ui.qadrLegend}   •   🌙 ${moonNote}`), W / 2, 1632, tableW);
+    const imsLeg = cfg.showImsak ? `${(ui.imsakNote || "").replace("{m}", String(cfg.imsakOffsetMin))}   •   ` : "";
+    ctx.fillText(isoT(`${imsLeg}${ui.fridayLegend}   •   ${ui.qadrLegend}   •   🌙 ${moonNote}`), W / 2, 1632, tableW);
 
     ctx.fillStyle = "#7a520b";
     ctx.font = `700 17px "Cairo", "IBM Plex Sans Arabic", sans-serif`;
@@ -530,11 +560,107 @@
     }
   }
 
+  function escapeRamIcsText(str) {
+    return String(str || "")
+      .replace(/\\/g, "\\\\")
+      .replace(/\n/g, "\\n")
+      .replace(/,/g, "\\,")
+      .replace(/;/g, "\\;");
+  }
+
+  function addMinutesToHHMM(hhmm, deltaMin) {
+    const m = String(hhmm || "").match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return "000000";
+    const mins = (parseInt(m[1], 10) * 60 + parseInt(m[2], 10) + (Number(deltaMin) || 0) + 1440) % 1440;
+    return `${String(Math.floor(mins / 60)).padStart(2, "0")}${String(mins % 60).padStart(2, "0")}00`;
+  }
+
+  function downloadRamadanIcs() {
+    const lang = B.getLang();
+    const ui = getRamUi(lang);
+    const cfg = getRamadanConfig();
+    const rows = computeRamadanRows(cfg, lang);
+    if (!rows.length) {
+      if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(ui.notSet, "warn", 3200);
+      return;
+    }
+    const nowStamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+    const lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Nor Kultursenter Harstad//Ramadan Calendar//NO",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      `X-WR-CALNAME:${escapeRamIcsText(ui.title)}`,
+      "X-WR-TIMEZONE:Europe/Oslo"
+    ];
+    const locStr = escapeRamIcsText("Nor Kultursenter Harstad, Strandgata 19, 9405 Harstad");
+    rows.forEach((r) => {
+      const ymd = `${r.y}${String(r.m).padStart(2, "0")}${String(r.d).padStart(2, "0")}`;
+      // 1. Suhoor / Fajr (or Imsak if enabled)
+      const suhBase = cfg.showImsak ? r.imsak : r.fajr;
+      const suhStart = `${ymd}T${addMinutesToHHMM(suhBase, 0)}`;
+      const suhEnd = `${ymd}T${addMinutesToHHMM(r.fajr, 15)}`;
+      const suhSum = (ui.icsSuhoor || "Suhoor / Fajr (Day {d})").replace("{d}", String(r.ramDay));
+      const suhDesc = (ui.icsDescSuhoor || "Fajr: {fajr}")
+        .replace("{fajr}", r.fajr)
+        .replace("{imsak}", r.imsak);
+      lines.push("BEGIN:VEVENT");
+      lines.push(`UID:nks-ram-${cfg.hijriYear || "1448"}-d${r.ramDay}-suhoor@norkultursenter.no`);
+      lines.push(`DTSTAMP:${nowStamp}`);
+      lines.push(`DTSTART;TZID=Europe/Oslo:${suhStart}`);
+      lines.push(`DTEND;TZID=Europe/Oslo:${suhEnd}`);
+      lines.push(`SUMMARY:${escapeRamIcsText(suhSum)}`);
+      lines.push(`DESCRIPTION:${escapeRamIcsText(suhDesc)}`);
+      lines.push(`LOCATION:${locStr}`);
+      lines.push("BEGIN:VALARM");
+      lines.push("ACTION:DISPLAY");
+      lines.push("TRIGGER:-PT15M");
+      lines.push(`DESCRIPTION:${escapeRamIcsText(suhSum)}`);
+      lines.push("END:VALARM");
+      lines.push("END:VEVENT");
+
+      // 2. Iftar / Maghrib
+      const iftStart = `${ymd}T${addMinutesToHHMM(r.maghrib, 0)}`;
+      const iftEnd = `${ymd}T${addMinutesToHHMM(r.maghrib, 30)}`;
+      const iftSum = (ui.icsIftar || "Iftar / Maghrib (Day {d})").replace("{d}", String(r.ramDay));
+      const iftDesc = (ui.icsDescIftar || "Maghrib: {maghrib}")
+        .replace("{maghrib}", r.maghrib)
+        .replace("{dua}", IFTAR_DUA_AR);
+      lines.push("BEGIN:VEVENT");
+      lines.push(`UID:nks-ram-${cfg.hijriYear || "1448"}-d${r.ramDay}-iftar@norkultursenter.no`);
+      lines.push(`DTSTAMP:${nowStamp}`);
+      lines.push(`DTSTART;TZID=Europe/Oslo:${iftStart}`);
+      lines.push(`DTEND;TZID=Europe/Oslo:${iftEnd}`);
+      lines.push(`SUMMARY:${escapeRamIcsText(iftSum)}`);
+      lines.push(`DESCRIPTION:${escapeRamIcsText(iftDesc)}`);
+      lines.push(`LOCATION:${locStr}`);
+      lines.push("BEGIN:VALARM");
+      lines.push("ACTION:DISPLAY");
+      lines.push("TRIGGER:-PT10M");
+      lines.push(`DESCRIPTION:${escapeRamIcsText(iftSum)}`);
+      lines.push("END:VALARM");
+      lines.push("END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `NKS-Harstad-Ramadan-${cfg.hijriYear || "1448"}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => { try { URL.revokeObjectURL(url); } catch {} }, 4000);
+    if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(ui.icsDone, "success", 3600);
+  }
+
   window.__NKS_MOD_RAMADAN = {
     render: renderRamadanPlanModal,
     downloadPdf: downloadRamadanPdf,
     shareWhatsApp: shareRamadanPdfWhatsApp,
     printPlan: printRamadanPlan,
+    downloadIcs: downloadRamadanIcs,
     UI: RAM_UI_9
   };
 })();

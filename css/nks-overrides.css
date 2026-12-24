@@ -8653,3 +8653,55 @@ html[data-theme="dark"] .ram-dua-strip {
 html[data-theme="dark"] .ram-org-foot {
   color: #cbd5e1 !important;
 }
+
+/* --- nks-v11.74-ramadan-imsak-col-ics-btn-and-visibility-status-pill --- */
+.ram-prayer-table th.ram-imsak-th {
+  background: #e0f2fe !important;
+  color: #0c4a6e !important;
+}
+.ram-prayer-table td.ram-imsak-cell {
+  background: #f0f9ff;
+  color: #0c4a6e;
+}
+.btn-ram-ics {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #0b2239 !important;
+  border-color: #d4b062 !important;
+  font-weight: 700 !important;
+}
+.ram-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+.ram-status-pill.is-live {
+  background: #dcfce7;
+  color: #0F513D;
+  border: 1px solid #86efac;
+}
+.ram-status-pill.is-hidden {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+html[data-theme="dark"] .ram-prayer-table th.ram-imsak-th {
+  background: #0c3547 !important;
+  color: #bae6fd !important;
+}
+html[data-theme="dark"] .ram-prayer-table td.ram-imsak-cell {
+  background: rgba(56, 189, 248, 0.14) !important;
+  color: #bae6fd !important;
+}
+html[data-theme="dark"] .ram-status-pill.is-live {
+  background: #0c3528 !important;
+  color: #6ee7b7 !important;
+  border-color: #10b981 !important;
+}
+html[data-theme="dark"] .ram-status-pill.is-hidden {
+  background: #1a3552 !important;
+  color: #cbd5e1 !important;
+  border-color: #335275 !important;
+}

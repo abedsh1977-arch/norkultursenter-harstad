@@ -1,0 +1,39 @@
+NOR KULTURSENTER HARSTAD — RAMADAN IMSAK COLUMN + 30-DAY SUHOOR/IFTAR CALENDAR (.ICS) + TWO-WAY ADMIN VISIBILITY CONTROL (v11.74)
+=====================================================================================================================================
+Total files: 25 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new in v11.74:
+ 1. FULL TWO-WAY ADMIN CONTROL FOR RAMADAN ICON VISIBILITY (js/admin-mod-governance.js + css/nks-overrides.css):
+    - Show or hide the Ramadan homepage icon instantly from EITHER Settings (adm-settings -> Ramadan card -> live Visible/Hidden status pill) OR Display Control (adm-display -> Prayer Elements -> prayerRamadanBtn); both stay 100% synchronized with explicit boolean persistence.
+ 2. OPTIONAL PRECAUTIONARY IMSAK COLUMN (js/mod-ramadan.js + js/auth-admin.js + js/admin-mod-governance.js — ALL 9 LANGS):
+    - Toggleable from Admin Panel Settings with configurable offset (5–30 min before Fajr, default 10 min).
+    - Dynamically renders across the on-screen Ramadan table, HTML A4 print, and 300 DPI festive A4 PDF (auto-adjusting 10-column vs 9-column widths to 1144px).
+ 3. 30-DAY RAMADAN SUHOOR & IFTAR PHONE CALENDAR EXPORT (.ICS) (index.html + js/app.js + js/mod-ramadan.js — ALL 9 LANGS):
+    - Added '#btn-ics-ramadan-plan' inside the Ramadan modal and '#set-ram-ics-btn' in Admin Settings.
+    - Generates an RFC 5545 .ics calendar file (TZID=Europe/Oslo) with 60 timed events (Suhoor/Fajr with -15m reminder + Iftar/Maghrib with -10m reminder & Iftar Dua) in the visitor's active language.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
