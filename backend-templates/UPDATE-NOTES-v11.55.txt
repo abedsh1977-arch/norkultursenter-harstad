@@ -1,0 +1,28 @@
+NOR KULTURSENTER HARSTAD — HOTFIX: INSTANT 9-LANGUAGE ENCYCLOPEDIA TAB LABELS WITH ON-DEMAND LAZY SPEED (v11.55)
+==================================================================================================================
+Total files: 19 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is fixed in v11.55:
+ 1. FIXED ENGLISH FALLBACK LABELS ON ENCYCLOPEDIA TABS & FILTER PILLS (js/app.js):
+    - Root cause: After disabling the heavy 1.68 MB background prefetch in v11.54 for mobile speed, NKS_DIALOGUE_UI / NKS_SCI_MIRACLES_UI / NKS_LANG_MIRACLES_UI were not yet loaded on initial open, exposing hardcoded English fallbacks ('Horizons of Certainty', 'Scientific Signs', 'Linguistic Miracles').
+    - Fix: Embedded compact verified 9-language fallback dictionary (ENC_MOD_FALLBACK_9 — 9 langs x 16 keys, ~1 KB gzip) merged into dlgUi, sciUi, and langUi in both renderEncyclopediaModal() and share/card helpers — keeping instant mobile open speed AND 100% native 9-language labels immediately!
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
