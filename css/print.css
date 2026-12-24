@@ -786,3 +786,29 @@ html[lang="ar"] .nks-print-head-title {
     color: #000000 !important;
   }
 }
+
+/* --- nks-v11.59-all-sections-booklet-section-banners-and-toc-headers --- */
+.nks-booklet-toc-sec {
+  margin: 8px 0 3px !important;
+  padding: 3px 7px !important;
+  font-size: 9.4pt !important;
+  font-weight: 800 !important;
+  color: #0b2239 !important;
+  border-inline-start: 2.5pt solid #c99738 !important;
+  background: #f8fafc !important;
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}
+.nks-booklet-sec-banner {
+  margin: 14px 0 9px !important;
+  padding: 6px 10px !important;
+  font-size: 12.2pt !important;
+  font-weight: 800 !important;
+  color: #0b2239 !important;
+  border: 1pt solid #0b2239 !important;
+  border-inline-start: 4pt solid #c99738 !important;
+  border-radius: 5px !important;
+  background: #ffffff !important;
+  page-break-after: avoid !important;
+  break-after: avoid !important;
+}

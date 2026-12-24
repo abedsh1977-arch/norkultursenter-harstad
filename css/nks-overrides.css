@@ -7700,3 +7700,160 @@ html[data-theme="dark"] .filter-pill.active {
 html[data-theme="dark"] .modal-close {
   color: #f1f5f9 !important;
 }
+
+/* ==========================================================================
+   NKS v11.59 — COMPLETE DARK MODE PARITY + MOBILE FILTER SCROLL & GUIDE STABILITY
+   ========================================================================== */
+html[data-theme="dark"] .data-table,
+html[data-theme="dark"] .table-responsive {
+  background: #0f243b !important;
+  color: #e8eef5 !important;
+  border-color: #244161 !important;
+}
+html[data-theme="dark"] .data-table thead th {
+  background: #132d48 !important;
+  color: #f6dc9b !important;
+  border-color: #2c4c6e !important;
+}
+html[data-theme="dark"] .data-table td {
+  color: #e8eef5 !important;
+  border-color: #1f3956 !important;
+}
+html[data-theme="dark"] .data-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+html[data-theme="dark"] .ig-hero-card,
+html[data-theme="dark"] .ig-stepper-card,
+html[data-theme="dark"] .ig-dhikr-box,
+html[data-theme="dark"] .hg-card,
+html[data-theme="dark"] .deal-card,
+html[data-theme="dark"] .bylaw-chapter,
+html[data-theme="dark"] .bylaw-clause,
+html[data-theme="dark"] .zk-nisab-bar,
+html[data-theme="dark"] .zk-result-box,
+html[data-theme="dark"] .zk-stat,
+html[data-theme="dark"] .greeting-card {
+  background: #0f243b !important;
+  color: #e8eef5 !important;
+  border-color: #244161 !important;
+}
+html[data-theme="dark"] .ig-topbar,
+html[data-theme="dark"] .hg-card-head,
+html[data-theme="dark"] .ig-arabic-display,
+html[data-theme="dark"] .bylaw-chapter > h4,
+html[data-theme="dark"] .zk-stat-val {
+  color: #f6dc9b !important;
+  border-color: #2c4c6e !important;
+}
+html[data-theme="dark"] .ig-dot-btn {
+  background: #132d48 !important;
+  color: #e8eef5 !important;
+  border-color: #335275 !important;
+}
+html[data-theme="dark"] .ig-dot-btn.active {
+  background: #c99738 !important;
+  color: #081829 !important;
+}
+html[data-theme="dark"] .ig-dot-btn.done {
+  background: #0F513D !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .admin-tab-btn {
+  background: #132d48 !important;
+  color: #e8eef5 !important;
+  border-color: #2c4c6e !important;
+}
+html[data-theme="dark"] .admin-tab-btn.active {
+  background: #c99738 !important;
+  color: #081829 !important;
+  border-color: #f6dc9b !important;
+}
+html[data-theme="dark"] .alert-box.alert-info {
+  background: #112942 !important;
+  color: #dbeafe !important;
+  border-color: #2b4e73 !important;
+}
+html[data-theme="dark"] .alert-box.alert-warn {
+  background: #2b2110 !important;
+  color: #fde68a !important;
+  border-color: #7a520b !important;
+}
+/* Warm Eye-Friendly Night Parchment for Quran Reader in Dark Mode */
+html[data-theme="dark"] #modal-quran-reader .qr-toolbar,
+html[data-theme="dark"] #modal-quran-reader .qr-quick-bar,
+html[data-theme="dark"] #modal-quran-reader .qr-khatmah-bar,
+html[data-theme="dark"] #modal-quran-reader .qr-audio-bar,
+html[data-theme="dark"] #modal-quran-reader .qr-top-nav-bar {
+  background: #132d48 !important;
+  color: #e8eef5 !important;
+  border-color: #2c4c6e !important;
+}
+html[data-theme="dark"] #modal-quran-reader .qr-book-stage,
+html[data-theme="dark"] #modal-quran-reader .qr-mushaf-page,
+html[data-theme="dark"] #modal-quran-reader .qr-page-frame {
+  background: #102033 !important;
+  color: #f4eee1 !important;
+  border-color: #365273 !important;
+}
+html[data-theme="dark"] #modal-quran-reader .qr-arabic-flow,
+html[data-theme="dark"] #modal-quran-reader .qr-bismillah,
+html[data-theme="dark"] #modal-quran-reader .qr-trans-ar {
+  color: #f8f2e4 !important;
+}
+html[data-theme="dark"] #modal-quran-reader .qr-trans-txt {
+  color: #dbe6f2 !important;
+}
+html[data-theme="dark"] #modal-quran-reader .qr-ayah-num {
+  color: #f6dc9b !important;
+}
+html[data-theme="dark"] .hg-dial-pill {
+  background: #132d48 !important;
+  color: #f6dc9b !important;
+  border-color: #335275 !important;
+}
+html[data-theme="dark"] .site-footer {
+  background: #061220 !important;
+  border-top: 1px solid #1e3a59 !important;
+}
+.enc-export-menu {
+  min-width: 235px;
+}
+
+/* Single-Row Horizontal-Scroll Filter & Tab Strips on Mobile (<= 680px) */
+@media (max-width: 680px) {
+  #bylaws-cat-filters,
+  #archive-news-filters,
+  #modal-harstad-guide .admin-tabs,
+  #modal-deals .admin-tabs,
+  .ig-switch-pills {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    gap: 6px !important;
+    padding-bottom: 4px !important;
+  }
+  #bylaws-cat-filters::-webkit-scrollbar,
+  #archive-news-filters::-webkit-scrollbar,
+  #modal-harstad-guide .admin-tabs::-webkit-scrollbar,
+  #modal-deals .admin-tabs::-webkit-scrollbar,
+  .ig-switch-pills::-webkit-scrollbar {
+    display: none !important;
+  }
+  #bylaws-cat-filters > button,
+  #archive-news-filters > button,
+  #modal-harstad-guide .admin-tabs > button,
+  #modal-deals .admin-tabs > button,
+  .ig-switch-pills > button {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+  .ig-topbar {
+    gap: 6px !important;
+    padding-bottom: 8px !important;
+  }
+  .ig-stepper-card {
+    scroll-margin-top: 8px;
+  }
+}

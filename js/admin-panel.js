@@ -7,7 +7,7 @@
      - js/admin-cms.js            (Universal Site Text Editor)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_ADMIN = "11.58";
+  window.__NKS_VER_ADMIN = "11.59";
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
@@ -35,7 +35,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=11.58" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=11.59" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -84,7 +84,18 @@
       fa: "📲 دکمه «نصب اپلیکیشن (PWA)» در سرصفحه و پاورقی",
       ps: "📲 په پورتنۍ او لاندینۍ برخه کې د «اپلیکیشن نصبول (PWA)» تڼۍ"
     },
-    bdCommDisp: { nb: "📋 De 5 fagkomiteene i styrevinduet", en: "📋 5 Specialized Committees in Board Modal", ar: "📋 قسم اللجان الخمس التخصصية في نافذة مجلس الإدارة", so: "📋 5-ta Guddi Hoosaad ee daaqadda guddiga", tr: "📋 Yönetim Penceresinde 5 Uzmanlık Komitesi", ku: "📋 Beşa 5 Komîteyên Pisporî di pencereya desteyê de", ur: "📋 بورڈ ونڈو میں 5 خصوصی کمیٹیوں کا سیکشن", fa: "📋 بخش ۵ کمیته تخصصی در پنجره هیئت مدیره", ps: "📋 د مدیره پلاوي په کړکۍ کې د ۵ تخصصي کمېټو برخه" },
+    themeToggleDisp: {
+      nb: "🌙 Knapp for mørk / lys modus i toppmeny",
+      en: "🌙 Dark / Light Mode Toggle in Header",
+      ar: "🌙 زر تبديل الوضع الليلي والنهاري في الشريط العلوي",
+      so: "🌙 Badhanka habka habeenka / maalinta ee kor",
+      tr: "🌙 Üst Menüde Karanlık / Aydınlık Mod Düğmesi",
+      ku: "🌙 Bişkoka moda tarî / ronî li jor",
+      ur: "🌙 ہیڈر میں ڈارک / لائٹ موڈ بٹن",
+      fa: "🌙 دکمه حالت شب و روز در سرصفحه",
+      ps: "🌙 په پورتنۍ برخه کې د شپې او ورځې حالت تڼۍ"
+    },
+        bdCommDisp: { nb: "📋 De 5 fagkomiteene i styrevinduet", en: "📋 5 Specialized Committees in Board Modal", ar: "📋 قسم اللجان الخمس التخصصية في نافذة مجلس الإدارة", so: "📋 5-ta Guddi Hoosaad ee daaqadda guddiga", tr: "📋 Yönetim Penceresinde 5 Uzmanlık Komitesi", ku: "📋 Beşa 5 Komîteyên Pisporî di pencereya desteyê de", ur: "📋 بورڈ ونڈو میں 5 خصوصی کمیٹیوں کا سیکشن", fa: "📋 بخش ۵ کمیته تخصصی در پنجره هیئت مدیره", ps: "📋 د مدیره پلاوي په کړکۍ کې د ۵ تخصصي کمېټو برخه" },
     encQRef:   { nb: "📖 Koranen (henvisning – valgfritt)", en: "📖 Quran Reference (optional)", ar: "📖 الدليل من القرآن الكريم (اختياري)", so: "📖 Caddeynta Qur'aanka (ikhtiyaari)", tr: "📖 Kur'an Delili (isteğe bağlı)", ku: "📖 Delîl ji Quranê (bijarte)", ur: "📖 قرآنی دلیل (اختیاری)", fa: "📖 دلیل از قرآن کریم (اختیاری)", ps: "📖 د قرآن دلیل (اختیاري)" },
     encHRef:   { nb: "📜 Autentisk Sunnah (henvisning – valgfritt)", en: "📜 Authentic Sunnah Reference (optional)", ar: "📜 الدليل من السنة الصحيحة (اختياري)", so: "📜 Sunnada Saxiixa (ikhtiyaari)", tr: "📜 Sahih Sünnet Delili (isteğe bağlı)", ku: "📜 Delîl ji Sunnetê (bijarte)", ur: "📜 صحیح سنت کی دلیل (اختیاری)", fa: "📜 دلیل از سنت صحیح (اختیاری)", ps: "📜 د صحیح سنت دلیل (اختیاري)" },
     encSRef:   { nb: "📚 Vitenskapelige kilder (valgfritt)", en: "📚 Scholarly Sources (optional)", ar: "📚 المصادر العلمية الموثّقة (اختياري)", so: "📚 Ilaha Cilmiyeed (ikhtiyaari)", tr: "📚 Güvenilir Kaynaklar (isteğe bağlı)", ku: "📚 Çavkaniyên Zanistî (bijarte)", ur: "📚 علمی مصادر (اختیاری)", fa: "📚 منابع علمی معتبر (اختیاری)", ps: "📚 علمي سرچینې (اختیاري)" },
@@ -893,10 +904,10 @@
     if (isAdminModLoaded(modKey)) return Promise.resolve(true);
     if (_admModPromises[modKey]) return _admModPromises[modKey];
     const fileMap = {
-      content: "js/admin-mod-content.js?v=11.58",
-      community: "js/admin-mod-community.js?v=11.58",
-      governance: "js/admin-mod-governance.js?v=11.58",
-      cms: "js/admin-cms.js?v=11.58"
+      content: "js/admin-mod-content.js?v=11.59",
+      community: "js/admin-mod-community.js?v=11.59",
+      governance: "js/admin-mod-governance.js?v=11.59",
+      cms: "js/admin-cms.js?v=11.59"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(false);

@@ -1,0 +1,43 @@
+NOR KULTURSENTER HARSTAD — ALL-SECTIONS 142-TOPIC A4 BOOKLET + COMPREHENSIVE AUDIT PRIORITY-1 FIXES (v11.59)
+==============================================================================================================
+Total files: 21 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new & fixed in v11.59:
+ 1. COMPLETE ALL-SECTIONS A4 BOOKLET EXPORT (142 TOPICS AT ONCE — index.html + js/app.js + css/print.css — ALL 9 LANGS):
+    - Added dedicated '📚 Complete A4 Booklet (All Sections)' (#btn-booklet-all-encyclopedia) inside #enc-export-menu working from ANY active tab.
+    - Automatically loads all 4 lazy encyclopedia modules (ensureEncyclopediaLoaded()) when exporting All Sections or when encActiveCat === 'all' across Print, Booklet, and PDF.
+    - Groups all 142 topics by official section order with ink-saving Section Divider Banners (.nks-booklet-sec-banner) in both the Table of Contents and A4 Body.
+ 2. COMPLETE DARK MODE PARITY (css/nks-overrides.css + js/greetings-page.js):
+    - Full WCAG 2.2 AA+ Dark Mode styling for .data-table, Interactive Guides, Harstad Guide, Deals, Bylaws, Zakat Calculator, Greetings page, and Warm Night Parchment for the Quran Reader.
+    - Synced localStorage nks_theme on boot in js/greetings-page.js so greetings.html matches Dark Mode immediately.
+ 3. MOBILE SMOOTHNESS & FIXED-VIEWPORT STABILITY (js/app.js + js/interactive-guides.js + css/nks-overrides.css):
+    - Added #modal-janazah to crowdedModalIds (unified '⋯' mobile header popover).
+    - Single-row horizontal-scroll filter/tab bars on mobile (<= 680px) for Bylaws, News Archive, Harstad Guide, Deals, and Interactive Guides.
+    - Fixed-viewport step scroll stability in Wudu & Prayer interactive guides (.ig-stepper-card scrollIntoView).
+    - Added Prev/Next card navigation inside opened Encyclopedia cards + vertical-scroll guard on Quran Reader touch swipe.
+ 4. PRINT POLISH & ADMIN DISPLAY CONTROL (js/interactive-guides.js + js/app.js + js/auth-admin.js + js/admin-panel.js + js/admin-mod-governance.js):
+    - Localized Interactive Guides '📖 A4 Booklet' button across all 9 languages.
+    - Added polite 9-language mobile warning before exporting large PDFs/booklets (> 25 topics on <= 768px).
+    - Added Admin Display Control visibility toggle (themeToggle) for the Dark/Light Mode button.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
