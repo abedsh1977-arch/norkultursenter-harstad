@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "11.75";
+  window.__NKS_VER_AUTH = "11.76";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -2088,6 +2088,10 @@
         watermarkOpacity: 0.09,
         iconStyle: "3",
         siteTheme: "off",
+        autoScheduleTheme: false,
+        autoDaysBefore: 3,
+        autoDaysAfter: 4,
+        cardBgCustom: "",
         taraweehNote: { ...DEFAULT_RAMADAN_TARAWEEH },
         welcome: { ...DEFAULT_RAMADAN_WELCOME }
       };
@@ -2106,7 +2110,13 @@
       rt.watermarkOpacity = (Number.isFinite(wmOp) && wmOp >= 0.03 && wmOp <= 0.22) ? wmOp : 0.09;
       if (!["1", "2", "3", "4"].includes(String(rt.iconStyle || ""))) rt.iconStyle = "3";
       else rt.iconStyle = String(rt.iconStyle);
-      if (!["off", "navy_royal", "emerald_light"].includes(rt.siteTheme)) rt.siteTheme = "off";
+      if (!["off", "navy_royal", "emerald_light", "pearl_gold"].includes(rt.siteTheme)) rt.siteTheme = "off";
+      if (typeof rt.autoScheduleTheme !== "boolean") rt.autoScheduleTheme = false;
+      const dBef = parseInt(rt.autoDaysBefore, 10);
+      rt.autoDaysBefore = (Number.isFinite(dBef) && dBef >= 0 && dBef <= 14) ? dBef : 3;
+      const dAft = parseInt(rt.autoDaysAfter, 10);
+      rt.autoDaysAfter = (Number.isFinite(dAft) && dAft >= 0 && dAft <= 14) ? dAft : 4;
+      if (typeof rt.cardBgCustom !== "string") rt.cardBgCustom = "";
       if (!rt.taraweehNote || typeof rt.taraweehNote !== "object") {
         rt.taraweehNote = { ...DEFAULT_RAMADAN_TARAWEEH };
       } else {
@@ -2844,7 +2854,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.75" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.76" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3836,7 +3846,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=11.75";
+      lnk.href = "css/admin-panel.css?v=11.76";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3847,12 +3857,12 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=11.75")
+          : loadScript("js/firebase-cloud-ext.js?v=11.76")
       );
     };
     // Load cloud storage extension in parallel WITHOUT blocking Admin Panel paint!
     loadCloudExt().catch(() => {});
-    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.75").then((okPanel) => {
+    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.76").then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;

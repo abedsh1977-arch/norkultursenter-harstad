@@ -9058,3 +9058,388 @@ html[data-ramadan-theme="emerald_light"] .prayer-card,
 html[data-ramadan-theme="emerald_light"] .wisdom-box {
   border-color: rgba(15, 81, 61, 0.36);
 }
+
+/* --- nks-v11.76-translucent-60pct-metallic-gold-buttons-and-real-art-ramadan-suite --- */
+@media screen {
+  :root {
+    --gold-metallic: linear-gradient(135deg, rgba(166, 116, 20, 0.40) 0%, rgba(217, 169, 60, 0.40) 24%, rgba(250, 228, 154, 0.40) 48%, rgba(212, 159, 42, 0.40) 72%, rgba(148, 99, 13, 0.40) 100%);
+    --gold-metallic-hover: linear-gradient(135deg, rgba(184, 132, 28, 0.56) 0%, rgba(229, 185, 76, 0.56) 26%, rgba(255, 240, 184, 0.56) 50%, rgba(224, 171, 54, 0.56) 74%, rgba(166, 116, 20, 0.56) 100%);
+    --gold-metallic-border: rgba(217, 170, 66, 0.85);
+    --gold-metallic-shadow: 0 4px 12px rgba(154, 108, 18, 0.22), inset 0 1px 0 rgba(255, 250, 224, 0.72), inset 0 -1px 0 rgba(122, 80, 10, 0.28);
+  }
+  .btn-gold,
+  .prayer-share-row .btn-monthly-plan,
+  .btn-donate-top {
+    background: var(--gold-metallic) !important;
+    backdrop-filter: blur(8px) saturate(1.18);
+    -webkit-backdrop-filter: blur(8px) saturate(1.18);
+    border: 1.25px solid var(--gold-metallic-border) !important;
+    box-shadow: var(--gold-metallic-shadow) !important;
+  }
+  /* Crisp high-contrast text on dark surfaces (Header, Prayer Card, Modal Head, Dark Mode, Navy Banner) */
+  .site-header .btn-donate-top,
+  .prayer-card .btn-monthly-plan,
+  .modal-head .btn-gold,
+  .ramadan-site-banner.is-theme-navy .btn-gold,
+  .ramadan-site-banner.is-theme-emerald .btn-gold,
+  html[data-theme="dark"] .btn-gold {
+    color: #fffbeb !important;
+    text-shadow: 0 1px 2px rgba(6, 18, 32, 0.68) !important;
+  }
+  .btn-gold:hover,
+  .btn-gold:focus-visible,
+  .prayer-share-row .btn-monthly-plan:hover,
+  .prayer-share-row .btn-monthly-plan:focus-visible,
+  .btn-donate-top:hover,
+  .btn-donate-top:focus-visible {
+    background: var(--gold-metallic-hover) !important;
+    border-color: #f2cf78 !important;
+    box-shadow: 0 6px 16px rgba(154, 108, 18, 0.34), inset 0 1px 0 rgba(255, 252, 232, 0.88) !important;
+  }
+}
+
+/* Floating 3D Icon-Only Ramadan Trigger (NO bulky solid box, sleek transparent glass pill label!) */
+.prayer-ramadan-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+.btn-ramadan-icon-only {
+  background: transparent !important;
+  border: none !important;
+  padding: 2px 4px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  color: #fffbeb;
+  outline-offset: 4px;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ram-3d-icon-stage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 15px;
+  filter: drop-shadow(0 6px 10px rgba(4, 12, 24, 0.55));
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease;
+}
+.btn-ramadan-icon-only .ram-btn-3d-ico {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  display: block;
+  border-radius: 13px;
+}
+.btn-ramadan-icon-only:hover .ram-3d-icon-stage {
+  transform: translateY(-3px) scale(1.06);
+  filter: drop-shadow(0 10px 16px rgba(212, 168, 78, 0.45));
+}
+.btn-ramadan-icon-only:active .ram-3d-icon-stage {
+  transform: translateY(2px) scale(0.93);
+  filter: drop-shadow(0 3px 5px rgba(4, 12, 24, 0.55));
+}
+.ram-btn-glass-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(217, 169, 60, 0.22);
+  border: 1px solid rgba(246, 220, 155, 0.52);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #fffbeb;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 2px rgba(6, 18, 32, 0.55);
+  box-shadow: 0 3px 10px rgba(4, 12, 24, 0.24), inset 0 1px 0 rgba(255, 248, 220, 0.35);
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+.btn-ramadan-icon-only:hover .ram-btn-glass-pill {
+  background: rgba(217, 169, 60, 0.36);
+  border-color: rgba(246, 220, 155, 0.85);
+}
+.btn-ramadan-icon-only:active .ram-btn-glass-pill {
+  transform: scale(0.97);
+}
+
+/* Real-Artwork Luxury Ramadan Timetable Sheet inside Modal */
+.ram-a4-sheet {
+  background: #ffffff;
+  border: 2px solid #c99738;
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 10px;
+  color: #0b2239;
+}
+.ram-hero-banner.has-real-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 205px;
+  padding: 18px 84px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  border: 1.5px solid #c99738 !important;
+  overflow: hidden;
+}
+.ram-hero-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.ram-hero-banner.has-real-art .ram-hero-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 640px;
+}
+.ram-hero-banner.has-real-art .ram-hero-logo-medallion {
+  width: 62px;
+  height: 62px;
+  margin-bottom: 6px;
+}
+.ram-hero-banner.has-real-art .ram-hero-title {
+  margin: 2px 0;
+  font-size: 1.24rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.ram-hero-banner.has-real-art .ram-hero-sub {
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+.ram-hero-banner.has-real-art .ram-hero-welcome {
+  margin: 6px auto 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  max-width: 580px;
+}
+.ram-table-wrap {
+  position: relative;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1.2px solid #d8c89f;
+}
+.ram-table-wrap .ram-table-wm-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+}
+.ram-wm-orn-img {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  object-fit: contain;
+}
+.ram-wm-logo-img {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+}
+.ram-table-wrap .ram-prayer-table {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  border-collapse: collapse;
+  background: transparent !important;
+  font-size: 0.85rem;
+}
+.ram-table-wrap .ram-prayer-table th {
+  padding: 8px 6px;
+  text-align: center;
+  font-weight: 800;
+  white-space: nowrap;
+  border-bottom: 2px solid #c99738;
+}
+.ram-table-wrap .ram-prayer-table td {
+  padding: 6px 5px;
+  text-align: center;
+  border-bottom: 1px solid rgba(201, 151, 56, 0.24);
+  background: transparent;
+}
+.ram-table-wrap .ram-prayer-table tr:nth-child(even) {
+  background: rgba(250, 245, 232, 0.45);
+}
+.ram-table-wrap .ram-prayer-table tr.is-ram-friday {
+  background: rgba(232, 248, 240, 0.72) !important;
+}
+.ram-table-wrap .ram-prayer-table tr.is-ram-qadr {
+  background: rgba(254, 243, 199, 0.72) !important;
+}
+.ram-table-wrap .ram-prayer-table td.ram-col-maghrib {
+  background: rgba(251, 240, 211, 0.76);
+  color: #784909;
+}
+.ram-table-wrap .ram-prayer-table td.ram-col-imsak {
+  background: rgba(235, 247, 252, 0.72);
+  color: #154b62;
+  font-weight: 700;
+}
+.ram-dua-box {
+  text-align: center;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #fffbeb;
+  border: 1px solid #e5cc8f;
+  color: #6b4508;
+  font-size: 0.84rem;
+}
+.ram-meta-foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: #475569;
+}
+.btn-ram-card {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #0b2239 !important;
+  border-color: #d4b062 !important;
+  font-weight: 700 !important;
+}
+
+/* REAL-ARTWORK SEASONAL WEBSITE RAMADAN THEMES (Strictly Preserving Center Logo!) */
+.ramadan-site-banner {
+  position: relative;
+  overflow: hidden;
+  min-height: 76px;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  border-bottom: 2.5px solid #d4a84e;
+  box-shadow: 0 4px 18px rgba(7, 20, 36, 0.26);
+}
+.ramadan-site-banner.is-theme-navy {
+  background-image: url('../images/ramadan-site-navy.webp?v=11.76') !important;
+  color: #f6dc9b;
+}
+.ramadan-site-banner.is-theme-emerald {
+  background-image: url('../images/ramadan-site-emerald.webp?v=11.76') !important;
+  color: #fff8e6;
+  border-bottom-color: #c99738;
+}
+.ramadan-site-banner.is-theme-pearl {
+  background-image: url('../images/ramadan-site-pearl.webp?v=11.76') !important;
+  color: #0b2239;
+  border-bottom-color: #c99738;
+}
+.ram-sb-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.ramadan-site-banner.is-theme-navy .ram-sb-overlay {
+  background: linear-gradient(90deg, rgba(7,22,38,0.12) 0%, rgba(7,22,38,0.62) 32%, rgba(7,22,38,0.62) 68%, rgba(7,22,38,0.12) 100%);
+}
+.ramadan-site-banner.is-theme-emerald .ram-sb-overlay {
+  background: linear-gradient(90deg, rgba(8,48,36,0.12) 0%, rgba(8,48,36,0.62) 32%, rgba(8,48,36,0.62) 68%, rgba(8,48,36,0.12) 100%);
+}
+.ramadan-site-banner.is-theme-pearl .ram-sb-overlay {
+  background: linear-gradient(90deg, rgba(255,252,244,0.12) 0%, rgba(255,252,244,0.72) 30%, rgba(255,252,244,0.72) 70%, rgba(255,252,244,0.12) 100%);
+}
+.ram-site-banner-inner {
+  position: relative;
+  z-index: 2;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 64px;
+}
+.ramadan-site-banner.is-theme-pearl .ram-sb-title {
+  color: #7a520b;
+}
+.ramadan-site-banner.is-theme-navy .ram-sb-title,
+.ramadan-site-banner.is-theme-emerald .ram-sb-title {
+  color: #f6dc9b;
+  text-shadow: 0 2px 6px rgba(4, 12, 24, 0.72);
+}
+html[data-ramadan-theme="navy_royal"] .site-header {
+  background-image: linear-gradient(120deg, #061322 0%, #0b2239 55%, #123354 100%) !important;
+  border-bottom: 2.5px solid #d4a84e !important;
+}
+html[data-ramadan-theme="emerald_light"] .site-header {
+  background-image: linear-gradient(120deg, #093326 0%, #0f513d 55%, #136149 100%) !important;
+  border-bottom: 2.5px solid #d4a84e !important;
+}
+html[data-ramadan-theme="pearl_gold"] .site-header {
+  border-bottom: 2.5px solid #c99738 !important;
+}
+html[data-ramadan-theme="navy_royal"] .brand img,
+html[data-ramadan-theme="emerald_light"] .brand img,
+html[data-ramadan-theme="pearl_gold"] .brand img {
+  filter: drop-shadow(0 0 10px rgba(246, 220, 155, 0.65));
+}
+html[data-ramadan-theme="navy_royal"] .prayer-card {
+  background: linear-gradient(160deg, #071626 0%, #0c2642 52%, #13395d 100%) !important;
+  border: 1.5px solid rgba(217, 170, 66, 0.65) !important;
+  box-shadow: 0 8px 24px rgba(6, 18, 34, 0.34), inset 0 1px 0 rgba(246, 220, 155, 0.22) !important;
+}
+html[data-ramadan-theme="emerald_light"] .prayer-card {
+  background: linear-gradient(160deg, #082e23 0%, #0f513d 55%, #15624a 100%) !important;
+  border: 1.5px solid rgba(217, 170, 66, 0.65) !important;
+}
+html[data-ramadan-theme="pearl_gold"] .prayer-card,
+html[data-ramadan-theme="pearl_gold"] .wisdom-box,
+html[data-ramadan-theme="navy_royal"] .wisdom-box,
+html[data-ramadan-theme="emerald_light"] .wisdom-box {
+  border-color: rgba(201, 151, 56, 0.58) !important;
+}
+@media (max-width: 680px) {
+  .ram-hero-banner.has-real-art {
+    min-height: 170px;
+    padding: 14px 16px;
+  }
+  .ram-site-banner-inner {
+    min-height: 62px;
+    padding: 8px 14px;
+  }
+  .ram-wm-orn-img { width: 220px; height: 220px; }
+  .ram-wm-logo-img { width: 150px; height: 150px; }
+}
+html[data-theme="dark"] .ram-a4-sheet {
+  background: #0e2034 !important;
+  color: #e2e8f0 !important;
+}
+html[data-theme="dark"] .ram-table-wrap .ram-prayer-table td {
+  color: #e2e8f0;
+}
+html[data-theme="dark"] .ram-table-wrap .ram-prayer-table tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.04);
+}
+html[data-theme="dark"] .ram-table-wrap .ram-prayer-table td.ram-col-maghrib {
+  background: rgba(201, 151, 56, 0.18);
+  color: #f6dc9b;
+}
+html[data-theme="dark"] .ram-table-wrap .ram-prayer-table td.ram-col-imsak {
+  background: rgba(56, 189, 248, 0.14);
+  color: #bae6fd;
+}
+html[data-theme="dark"] .ram-dua-box {
+  background: #232a18 !important;
+  border-color: #c99738 !important;
+  color: #f6dc9b !important;
+}
+html[data-theme="dark"] .ram-meta-foot {
+  color: #cbd5e1 !important;
+}

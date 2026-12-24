@@ -1,0 +1,51 @@
+NOR KULTURSENTER HARSTAD — REAL LUXURY RAMADAN ARTWORK SUITE + 60% TRANSLUCENT METALLIC GOLD BUTTONS + FLOATING 3D ICON + LUXURY GREETING CARD + AUTO-SCHEDULE (v11.76)
+============================================================================================================================================================================
+Total files: 35 (9 new lazy-loaded luxury WebP assets; preserves js/firebase-sync.js!)
+
+What is new & fixed in v11.76:
+ 1. 60% TRANSPARENT METALLIC GOLD GLASS BUTTONS (css/nks-overrides.css):
+    - Upgraded --gold-metallic to translucent 40%-opacity glassmorphic metallic gold (60% transparency) with backdrop-filter blur, specular border, and adaptive WCAG AA+ text contrast across light and dark backgrounds.
+ 2. FLOATING 3D ICON-ONLY RAMADAN BUTTON (index.html + js/app.js + css/nks-overrides.css):
+    - Removed bulky yellow box and '(30 days)' / 'A4 PDF' clutter; button is now the floating 3D Icon #3 with drop shadow, tactile press motion, and sleek compact transparent glass label.
+ 3. REAL APPROVED LUXURY ARTWORK FOR TIMETABLE (3 TEMPLATES) & LOCKED SINGLE-PAGE A4 PRINT/PDF (js/mod-ramadan.js + css/print.css):
+    - Replaced crude vector SVGs with real high-res WebP artwork headers (Pearl Gold [Default] | Emerald Gold | Navy Gold), real golden ornament/logo watermark, aspect-preserving drawCoverImage(), and locked single-page A4 print/PDF geometry with zero distortion.
+ 4. REAL-ARTWORK SEASONAL WEBSITE THEMES (3 THEMES) + AUTO-SCHEDULE (index.html + js/app.js + js/auth-admin.js + js/admin-mod-governance.js):
+    - Replaced procedural site banner lanterns with real approved artwork themes (Navy Royal | Emerald Light | Pearl Gold) while strictly preserving the Center Logo, plus automatic start/end date scheduling (days before 1 Ramadan / days after Eid).
+ 5. APPROVED LUXURY DARK-GOLD VERTICAL RAMADAN GREETING CARD (PNG 1080x1920):
+    - Embedded images/ramadan-card-bg.webp (matching the approved half-mandala, gold crescent & mosque silhouette template) in both the Ramadan Timetable modal ('🎨 Greeting Card PNG') and the Greetings & Occasions PNG share engine, with optional custom card background upload in Admin Panel.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [NEW] images/ramadan-card-bg.webp
+ [NEW] images/ramadan-hdr-emerald.webp
+ [NEW] images/ramadan-hdr-navy.webp
+ [NEW] images/ramadan-hdr-pearl.webp
+ [NEW] images/ramadan-lanterns-3d.webp
+ [NEW] images/ramadan-site-emerald.webp
+ [NEW] images/ramadan-site-navy.webp
+ [NEW] images/ramadan-site-pearl.webp
+ [NEW] images/ramadan-wm-ornament.webp
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
