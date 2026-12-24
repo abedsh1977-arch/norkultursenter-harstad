@@ -1,0 +1,30 @@
+NOR KULTURSENTER HARSTAD — CRITICAL BOOT HOTFIX: TDZ ReferenceError IN js/app.js (v11.57)
+==========================================================================================
+Total files: 19 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is fixed in v11.57:
+ 1. FIXED CRITICAL BOOT CRASH IN js/app.js (TDZ ReferenceError on _initEncSess):
+    - Root cause in v11.56: Line 10895 evaluated `let encActiveGuide = (_initEncSess && ...)` BEFORE `const _initEncSess = loadEncSessionState();` was declared on Line 11566, throwing `Uncaught ReferenceError: Cannot access '_initEncSess' before initialization` and halting site boot.
+    - Fix: Moved `ENC_SESSION_KEY`, `saveEncSessionState()`, `loadEncSessionState()`, and `const _initEncSess = loadEncSessionState();` directly above `encActiveGuide` so all three session-restored variables initialize cleanly.
+ 2. ADDED PERMANENT TOP-LEVEL TDZ AUDITOR TO PRE-ZIP QA:
+    - Verified 0 TDZ ReferenceErrors, 0 SyntaxErrors, and 0 duplicate const/let declarations across all 31 JS/MJS files.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
