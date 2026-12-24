@@ -322,7 +322,12 @@ const bootOrder = [
   'js/site-data.js',
   'js/auth-admin.js',
   'js/responsive-media.js',
-  'js/app.js'
+  'js/app.js',
+  'js/mod-quran-reader.js',
+  'js/mod-mosque.js',
+  'js/mod-harstad-guide.js',
+  'js/mod-zakat.js',
+  'js/mod-contact-janazah.js'
 ];
 try {
   const makeEl = (tag = 'div') => ({
@@ -394,6 +399,9 @@ try {
   }
   if (!sandbox.__NKS_VER_APP || !sandbox.__NKS_VER_AUTH) {
     errors.push('Boot smoke test: version markers missing after boot');
+  }
+  for (const modKey of ['__NKS_APP_BRIDGE', '__NKS_MOD_QURAN', '__NKS_MOD_MOSQUE', '__NKS_MOD_HARSTAD', '__NKS_MOD_ZAKAT', '__NKS_MOD_CONTACT_JANAZAH']) {
+    if (!sandbox[modKey]) errors.push(`Boot smoke test: missing ${modKey} after loading lazy modules`);
   }
 } catch (bootErr) {
   errors.push(`BOOT SMOKE TEST FAILED: ${bootErr && bootErr.stack ? bootErr.stack.split('\n').slice(0, 3).join(' | ') : String(bootErr)}`);

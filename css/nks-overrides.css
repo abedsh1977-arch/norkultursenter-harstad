@@ -279,11 +279,7 @@
 
 /* --- nks-pillars-layout-styles --- */
 /* Community Pillar Cards: Larger, crystal-clear icon placed on the opposite side of the text (Right in LTR, Left in RTL) */
-    #home-pillars-grid .pillar-card {
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: space-between !important;
-    }
+    
     #home-pillars-grid .pillar-main-row {
       display: flex !important;
       flex-direction: row !important;
@@ -297,46 +293,12 @@
       min-width: 0 !important;
       text-align: start !important;
     }
-    #home-pillars-grid .pillar-text-col h3 {
-      margin: 0 0 8px !important;
-      line-height: 1.38 !important;
-    }
-    #home-pillars-grid .pillar-text-col p {
-      margin: 0 !important;
-      line-height: 1.65 !important;
-    }
-    #home-pillars-grid .pillar-icon-badge {
-      flex: 0 0 auto !important;
-      width: 88px !important;
-      height: 88px !important;
-      min-width: 88px !important;
-      padding: 6px !important;
-      margin: 0 !important;
-      border-radius: 16px !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      background: linear-gradient(145deg, #f3f7fc 0%, #e7eff8 100%) !important;
-      border: 1px solid rgba(11, 34, 57, 0.08) !important;
-      box-shadow: 0 4px 12px rgba(11, 34, 57, 0.06) !important;
-    }
-    #home-pillars-grid .pillar-card.gold-top .pillar-icon-badge {
-      background: linear-gradient(145deg, #fdf8ec 0%, #f5e8c8 100%) !important;
-      border-color: rgba(201, 151, 56, 0.28) !important;
-    }
-    #home-pillars-grid .pillar-icon-badge img {
-      width: 74px !important;
-      height: 74px !important;
-      max-width: 100% !important;
-      max-height: 100% !important;
-      object-fit: contain !important;
-      display: block !important;
-    }
-    #home-pillars-grid .pillar-footer-row {
-      margin-top: 16px !important;
-      display: flex !important;
-      justify-content: flex-start !important;
-    }
+    
+    
+    
+    
+    
+    
     @media (max-width: 480px) {
       #home-pillars-grid .pillar-main-row { gap: 12px !important; }
     }
@@ -587,11 +549,7 @@
       border: 1px solid #cbd7e6;
       white-space: nowrap;
     }
-    .hg-badge.is-gold {
-      background: #fef3c7;
-      color: #92400e;
-      border-color: #fde68a;
-    }
+    
     .hg-badge.is-green {
       background: #dcfce7;
       color: #065f46;
@@ -1077,10 +1035,7 @@
       gap: 8px;
       margin-top: 8px;
     }
-    .prayer-share-row .btn-monthly-plan {
-      flex: 1;
-      margin-top: 0 !important;
-    }
+    
 
 /* --- nks-ticker-mobile-speed-styles --- */
 /* Keep mobile ticker speed balanced relative to desktop without breaking admin duration setting */
@@ -1411,14 +1366,7 @@
       color: #1e293b;
       white-space: pre-line;
     }
-    .enc-item-foot {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid #f1f5f9;
-    }
+    
     .enc-enum-box {
       margin-top: 18px;
       padding: 14px;
@@ -1606,15 +1554,7 @@
     .occasion-media-frame {
       padding: 10px 10px 0;
     }
-    .occasion-thumb-wrap {
-      position: relative !important;
-      width: 100%;
-      height: 138px;
-      border-radius: 11px;
-      overflow: hidden;
-      border: 1px solid rgba(11, 34, 57, 0.1);
-      background: #0b2239;
-    }
+    
     .occasion-card.is-greeting .occasion-thumb-wrap {
       border-color: rgba(201, 151, 56, 0.45);
     }
@@ -1815,14 +1755,7 @@
       background: #f4f8fc;
       margin-bottom: 12px;
     }
-    .mq-blueprint-frame img {
-      width: 100%;
-      max-height: 400px;
-      object-fit: contain;
-      display: block;
-      background: #ffffff;
-      cursor: zoom-in;
-    }
+    
     .mq-blueprint-svg-wrap {
       padding: 12px;
       background: linear-gradient(180deg, #f8fbff 0%, #eef4fa 100%);
@@ -2270,16 +2203,19 @@
       }
     }
     #home-pillars-grid .pillar-card {
-      position: relative !important;
-      overflow: hidden !important;
-      background: linear-gradient(180deg, #ffffff 0%, #fcfbf8 100%) !important;
-      border: 1px solid rgba(11, 34, 57, 0.10) !important;
-      border-top: none !important;
-      border-radius: 20px !important;
-      padding: 24px 22px 20px !important;
-      box-shadow: 0 10px 28px rgba(11, 34, 57, 0.06), 0 2px 6px rgba(11, 34, 57, 0.03) !important;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease !important;
-    }
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfbf8 100%) !important;
+  border: 1px solid rgba(11, 34, 57, 0.10) !important;
+  border-top: none !important;
+  border-radius: 20px !important;
+  padding: 24px 22px 20px !important;
+  box-shadow: 0 10px 28px rgba(11, 34, 57, 0.06), 0 2px 6px rgba(11, 34, 57, 0.03) !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease !important;
+}
     #home-pillars-grid .pillar-card::before {
       content: "";
       position: absolute;
@@ -2298,48 +2234,57 @@
       border-color: rgba(201, 151, 56, 0.45) !important;
     }
     #home-pillars-grid .pillar-text-col h3 {
-      font-size: 1.12rem !important;
-      font-weight: 800 !important;
-      color: #0b2239 !important;
-      margin: 0 0 9px !important;
-      line-height: 1.42 !important;
-    }
+  margin: 0 0 9px !important;
+  line-height: 1.42 !important;
+  font-size: 1.12rem !important;
+  font-weight: 800 !important;
+  color: #0b2239 !important;
+}
     #home-pillars-grid .pillar-text-col p {
-      font-size: 0.91rem !important;
-      color: #475569 !important;
-      line-height: 1.72 !important;
-      margin: 0 !important;
-    }
+  margin: 0 !important;
+  line-height: 1.72 !important;
+  font-size: 0.91rem !important;
+  color: #475569 !important;
+}
     #home-pillars-grid .pillar-icon-badge {
-      width: 82px !important;
-      height: 82px !important;
-      min-width: 82px !important;
-      border-radius: 18px !important;
-      padding: 8px !important;
-      background: linear-gradient(145deg, #f4f8fc 0%, #eaf1f9 100%) !important;
-      border: 1px solid rgba(11, 34, 57, 0.08) !important;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 6px 14px rgba(11, 34, 57, 0.07) !important;
-      transition: transform 0.24s ease !important;
-    }
+  flex: 0 0 auto !important;
+  width: 82px !important;
+  height: 82px !important;
+  min-width: 82px !important;
+  padding: 8px !important;
+  margin: 0 !important;
+  border-radius: 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: linear-gradient(145deg, #f4f8fc 0%, #eaf1f9 100%) !important;
+  border: 1px solid rgba(11, 34, 57, 0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 6px 14px rgba(11, 34, 57, 0.07) !important;
+  transition: transform 0.24s ease !important;
+}
     #home-pillars-grid .pillar-card.gold-top .pillar-icon-badge {
-      background: linear-gradient(145deg, #fefaf0 0%, #f7ead0 100%) !important;
-      border-color: rgba(201, 151, 56, 0.30) !important;
-    }
+  background: linear-gradient(145deg, #fefaf0 0%, #f7ead0 100%) !important;
+  border-color: rgba(201, 151, 56, 0.30) !important;
+}
     #home-pillars-grid .pillar-card:hover .pillar-icon-badge {
       transform: scale(1.04) !important;
     }
     #home-pillars-grid .pillar-icon-badge img {
-      width: 66px !important;
-      height: 66px !important;
-      filter: drop-shadow(0 3px 6px rgba(11, 34, 57, 0.14));
-    }
+  width: 66px !important;
+  height: 66px !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+  filter: drop-shadow(0 3px 6px rgba(11, 34, 57, 0.14));
+}
     #home-pillars-grid .pillar-footer-row {
-      margin-top: 20px !important;
-      padding-top: 14px !important;
-      border-top: 1px dashed rgba(11, 34, 57, 0.10) !important;
-      display: flex !important;
-      justify-content: flex-start !important;
-    }
+  margin-top: 20px !important;
+  display: flex !important;
+  justify-content: flex-start !important;
+  padding-top: 14px !important;
+  border-top: 1px dashed rgba(11, 34, 57, 0.10) !important;
+}
     #home-pillars-grid .pillar-btn {
       display: inline-flex !important;
       align-items: center !important;
@@ -2515,7 +2460,6 @@
       }
     }
 
-
     /* Unified Custom 3D Service Icons Across Footer, Modals, Header & Sitemap (v62) */
     .ft-ico {
       width: 19px !important;
@@ -2558,7 +2502,6 @@
       width: 14px !important;
       height: 14px !important;
     }
-
 
 /* --- nks-v63-admin-workspace-and-a11y --- */
 #modal-admin-panel .modal-dialog.admin-workspace-dialog {
@@ -2771,7 +2714,6 @@ textarea:focus-visible {
   }
 }
 
-
 /* --- nks-v64-egenberedskap-dsb --- */
 .hg-emergency-card .hg-checklist {
   margin: 10px 0 12px;
@@ -2810,7 +2752,6 @@ textarea:focus-visible {
   outline: 3px solid #c99738;
   outline-offset: 2px;
 }
-
 
 /* --- nks-v71-annual-archive --- */
 .aa-banner {
@@ -2949,7 +2890,6 @@ textarea:focus-visible {
   padding: 6px 8px;
   vertical-align: top;
 }
-
 
 /* --- nks-v73-interactive-guides --- */
 .ig-hub-box {
@@ -3390,7 +3330,6 @@ textarea:focus-visible {
   .ig-step-main { grid-template-columns: 1fr; }
 }
 
-
 /* --- nks-v74-encyclopedia-verified-docs --- */
 .enc-item-text {
   white-space: pre-line;
@@ -3448,7 +3387,6 @@ textarea:focus-visible {
   padding-top: 4px;
   border-top: 1px dashed #cbd5e1;
 }
-
 
 /* --- nks-v75-realistic-icons-and-universal-cms --- */
 .nks-ico-inline,
@@ -3563,7 +3501,6 @@ textarea:focus-visible {
   border: 1px solid #f59e0b;
 }
 
-
 /* --- nks-v78-prayer-adhan-controls --- */
 .prayer-adhan-bar {
   display: flex;
@@ -3669,7 +3606,6 @@ textarea:focus-visible {
   background: #0b2239;
   color: #f6dc9b;
 }
-
 
 /* --- nks-v83-board-regular-and-deputy-sections --- */
 #board-members-grid.board-sections-wrap {
@@ -3831,7 +3767,6 @@ textarea:focus-visible {
   }
 }
 
-
 /* --- nks-v85-board-5-committees --- */
 .board-comm-chip {
   display: inline-flex;
@@ -3928,7 +3863,6 @@ textarea:focus-visible {
   text-decoration: underline;
 }
 
-
 /* --- nks-v87-board-3d-icons-and-layout --- */
 .board-pill-ico {
   width: 18px !important;
@@ -3983,7 +3917,6 @@ textarea:focus-visible {
   max-width: 100%;
   white-space: normal;
 }
-
 
 /* =========================================================================
    v87 (v10.95): Gallery Album Integrity, Accessible Lightbox & 3D Icons
@@ -4204,9 +4137,6 @@ textarea:focus-visible {
   }
 }
 
-
-
-
 /* --- nks-v10.96-phase1-persistence-and-cache-controls --- */
 .admin-cloud-warn-banner {
   display: flex;
@@ -4291,7 +4221,6 @@ textarea:focus-visible {
 .btn-cache-refresh:hover {
   opacity: 1;
 }
-
 
 /* --- nks-v10.97-phase2-pwa-install-and-offline --- */
 .btn-install-top {
@@ -4431,7 +4360,6 @@ textarea:focus-visible {
   }
 }
 
-
 /* --- nks-v10.98-phase3-mail-routing-honeypot-and-ics --- */
 .nks-hp-field {
   position: absolute !important;
@@ -4469,7 +4397,6 @@ textarea:focus-visible {
   display: block;
 }
 
-
 /* --- nks-v10.99-phase4-visual-polish-wcag22-view-transitions-ecoprint --- */
 /* 1. Native CSS View Transitions API (progressive enhancement, zero extra JS) */
 @view-transition {
@@ -4485,34 +4412,6 @@ textarea:focus-visible {
 }
 
 /* 2. Strict direct-child cover image scoping & CLS aspect-ratio protection (protects inline 3D icons) */
-.news-thumb-wrap {
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-}
-.news-thumb-wrap > img.news-thumb {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.occasion-thumb-wrap {
-  aspect-ratio: 16 / 10;
-}
-.occasion-thumb-wrap > img.occasion-thumb {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.gallery-media-wrap {
-  aspect-ratio: 16 / 10;
-}
-.gallery-media-wrap > img:not(.img-watermark) {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
 
 /* 3. WCAG 2.2 AA Contrast Polish for Antique Gold Accents on Light Backgrounds */
 .qr-page-meta,
@@ -4553,8 +4452,6 @@ textarea:focus-visible {
 }
 
 /* 5. Unified Ink-Saving Monochrome Eco-Print (@media print) across ALL printable sheets */
-
-
 
 /* --- nks-v11.02-dialogue-apologetics-and-contact-ref --- */
 .enc-mode-btn.is-dialogue {
@@ -4655,6 +4552,7 @@ textarea:focus-visible {
 .hg-badge.is-gold {
   background: #fef3c7;
   color: #704c0c;
+  border-color: #fde68a;
   border: 1px solid #e5b95b;
 }
 .dlg-claim-box {
@@ -4751,7 +4649,6 @@ textarea:focus-visible {
   font-size: 0.81rem;
   font-weight: 700;
 }
-
 
 /* --- nks-v11.03-quran-reader-plus-ecoprint-mosque-layout-harstad --- */
 .adm-inline-vis-bar {
@@ -5040,8 +4937,6 @@ textarea:focus-visible {
   color: #704c0c;
 }
 
-
-
 /* --- nks-v11.05-mustafa-mahmoud-reading-time --- */
 .dlg-read-time {
   display: inline-flex;
@@ -5057,9 +4952,10 @@ textarea:focus-visible {
   white-space: nowrap;
 }
 
-
 /* --- nks-v11.06-monthly-btn-uniform-size-and-certainty-progress --- */
 .prayer-share-row .btn-monthly-plan {
+  flex: 1;
+  margin-top: 0 !important;
   font-size: 0.78rem !important;
   line-height: 1.2 !important;
   padding: 8px 10px !important;
@@ -5130,7 +5026,6 @@ html[dir="rtl"] .prayer-share-row .btn-monthly-plan {
   font-weight: 800;
   white-space: nowrap;
 }
-
 
 /* --- nks-v11.07-uniform-38px-monthly-btn-and-scientific-miracles --- */
 .prayer-share-row .btn-monthly-plan,
@@ -5216,7 +5111,6 @@ html[dir="rtl"] button#btn-open-monthly-plan {
   font-weight: 800;
   white-space: nowrap;
 }
-
 
 /* --- nks-v11.08-yr-weather-visuals-and-harstad-deals-polish --- */
 .weather-condition-bar {
@@ -5434,7 +5328,6 @@ html[dir="rtl"] button#btn-open-monthly-plan {
   color: #b91c1c !important;
   font-weight: 800;
 }
-
 
 /* --- nks-v11.09-visual-deal-ad-cards-and-linguistic-miracles --- */
 .deals-agg-visual-card {
@@ -5710,7 +5603,6 @@ html[dir="rtl"] button#btn-open-monthly-plan {
   margin-top: auto;
 }
 
-
 /* --- nks-v11.10-scandinavian-deals-logo-grid-and-enc-icons --- */
 .deals-logo-grid {
   display: grid;
@@ -5751,7 +5643,6 @@ html[dir="rtl"] button#btn-open-monthly-plan {
   border-radius: 99px;
   padding: 1px 8px;
 }
-
 
 /* --- nks-v11.11-encyclopedia-instant-shell-pagination-and-admin-perf-bar --- */
 @keyframes nksSkelPulse {
@@ -5856,7 +5747,6 @@ html[dir="rtl"] button#btn-open-monthly-plan {
   border-color: #fcd34d;
   color: #92400e;
 }
-
 
 /* --- nks-v11.21-hero-lcp-ux-converter-and-accessibility --- */
 .hero-skel-placeholder {
@@ -6051,7 +5941,6 @@ html[dir="rtl"] button#btn-open-monthly-plan {
   }
 }
 
-
 /* --- nks-v11.22-clean-white-deals-tiles-and-home-cls-skeletons --- */
 .ticker-bar.is-ticker-paused #news-ticker-track,
 .ticker-bar.is-ticker-paused .ticker-track {
@@ -6207,7 +6096,6 @@ html[dir="rtl"] button#btn-open-monthly-plan {
   object-fit: contain;
 }
 
-
 /* --- nks-v11.23-stage2-encyclopedia-backtop-and-guide-cls --- */
 .enc-back-top-wrap {
   display: flex;
@@ -6218,7 +6106,6 @@ html[dir="rtl"] button#btn-open-monthly-plan {
 .ig-step-photo img {
   height: auto;
 }
-
 
 /* --- nks-v11.24-true-metallic-gold-screen-and-flat-ink-saving-print --- */
 @media screen {
@@ -6278,8 +6165,6 @@ html[dir="rtl"] button#btn-open-monthly-plan {
     ) !important;
   }
 }
-
-
 
 /* --- nks-v11.25-quran-fixed-position-and-encyclopedia-mobile-compact --- */
 #qr-book-stage {
@@ -6377,7 +6262,6 @@ html[dir="rtl"] button#btn-open-monthly-plan {
 .enc-mobile-fold-body {
   padding: 0 8px 8px;
 }
-
 
 /* --- nks-v11.27-quran-top-nav-zen-landscape-and-clean-doc-a4-print --- */
 .qr-top-nav-bar {
@@ -6488,8 +6372,6 @@ html[dir="rtl"] button#btn-open-monthly-plan {
 }
 
 /* Unified Clean A4 Document Print (.doc-a4-sheet — top-aligned, multi-page, zero modal bleed) */
-
-
 
 /* --- nks-v11.28-4role-typography-tabular-nums-and-occasions-royal-overhaul --- */
 /* 1. Multi-Role Typography Hierarchy (Cairo Display + IBM Plex Body + Amiri Heritage + Lazy Urdu Nastaliq) */
@@ -6641,7 +6523,6 @@ html[lang="ur"] .section-title {
   color: #6b4708;
 }
 
-
 /* --- nks-v11.29-wcag-gold-focus-rings-and-mobile-modal-dvh-polish --- */
 button:focus-visible,
 a:focus-visible,
@@ -6673,7 +6554,6 @@ summary:focus-visible,
     padding: 7px 14px !important;
   }
 }
-
 
 /* --- nks-v11.30-fuel-community-banner-and-aspect-safe-fullwidth-images --- */
 /* 1. Transparent Community Fuel Banner */
@@ -6736,42 +6616,48 @@ summary:focus-visible,
 
 /* C) Social Occasions thumbnails: remove conflicting fixed height:138px so 800x500 (16:10) images fill card width proportionally */
 .occasion-thumb-wrap {
+  position: relative !important;
   width: 100% !important;
   height: auto !important;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 1px solid rgba(11, 34, 57, 0.1);
+  background: #0b2239;
   aspect-ratio: 16 / 10 !important;
 }
 .occasion-thumb-wrap > img.occasion-thumb {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
-  object-position: center;
   display: block !important;
+  object-position: center;
 }
 
 /* D) News cards & Gallery cards: remove conflicting fixed heights so aspect-ratio scales smoothly with container width */
 .news-thumb-wrap {
+  aspect-ratio: 16 / 9 !important;
+  overflow: hidden;
   width: 100% !important;
   height: auto !important;
-  aspect-ratio: 16 / 9 !important;
 }
 .news-thumb-wrap > img.news-thumb {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
-  object-position: center;
   display: block !important;
+  object-position: center;
 }
 .gallery-media-wrap {
+  aspect-ratio: 16 / 10 !important;
   width: 100% !important;
   height: auto !important;
-  aspect-ratio: 16 / 10 !important;
 }
 .gallery-media-wrap > img:not(.img-watermark) {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
-  object-position: center;
   display: block !important;
+  object-position: center;
 }
 
 /* E) Interactive Guide Step Illustrations (960x540 = 16:9) & Mosque Blueprints: full width, zero cropping */
@@ -6785,16 +6671,16 @@ summary:focus-visible,
 }
 .mq-blueprint-frame img {
   width: 100% !important;
-  max-width: 100% !important;
-  height: auto !important;
   max-height: 520px;
   object-fit: contain !important;
   display: block !important;
+  background: #ffffff;
+  cursor: zoom-in;
+  max-width: 100% !important;
+  height: auto !important;
 }
 
 /* F) Print safety: ensure all printed content images fit page width proportionally */
-
-
 
 /* ==========================================================================
    NKS v11.33 — ZERO-CROP FULL-WIDTH EDITORIAL IMAGES, ALWAYS-VISIBLE SMALL
@@ -7127,7 +7013,6 @@ summary:focus-visible,
   border-inline-start: 2.5px solid #d4a644;
   line-height: 1.78;
 }
-.enc-ayah-inline { unicode-bidi: isolate; }
 
 /* --- nks-v11.40-encyclopedia-inline-formula-and-strong --- */
 .enc-item-text strong {
@@ -7405,6 +7290,7 @@ html[lang="ar"] .occasion-title {
   line-height: 2.15 !important;
 }
 .enc-ayah-inline {
+  unicode-bidi: isolate;
   font-size: 1.12em !important;
   color: #0b2239 !important;
 }
@@ -7467,21 +7353,7 @@ html[lang="fa"] .enc-quote-text {
   display: inline-flex;
   align-items: center;
 }
-.enc-export-menu {
-  display: none;
-  position: absolute;
-  top: calc(100% + 6px);
-  inset-inline-end: 0;
-  z-index: 65;
-  min-width: 195px;
-  padding: 8px;
-  border-radius: 12px;
-  background: #ffffff;
-  border: 1.5px solid #c99738;
-  box-shadow: 0 12px 28px rgba(11, 34, 57, 0.22);
-  flex-direction: column;
-  gap: 6px;
-}
+
 .enc-export-drop.is-open .enc-export-menu {
   display: flex;
 }
@@ -7516,10 +7388,13 @@ html[lang="fa"] .enc-quote-text {
 /* 1. Tidy Encyclopedia Card Footer (.enc-foot-quick + .enc-foot-primary) */
 .enc-item-foot {
   display: flex;
+  gap: 8px;
   flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
 }
 .enc-foot-quick,
 .enc-foot-primary {
@@ -7816,7 +7691,19 @@ html[data-theme="dark"] .site-footer {
   border-top: 1px solid #1e3a59 !important;
 }
 .enc-export-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-end: 0;
+  z-index: 65;
   min-width: 235px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1.5px solid #c99738;
+  box-shadow: 0 12px 28px rgba(11, 34, 57, 0.22);
+  flex-direction: column;
+  gap: 6px;
 }
 
 /* Single-Row Horizontal-Scroll Filter & Tab Strips on Mobile (<= 680px) */

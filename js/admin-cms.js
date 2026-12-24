@@ -290,6 +290,14 @@
 
   // ---- SUB-TAB 2: HARSTAD GUIDE (ALL 6 TABS) ----
   function renderHarstadCms(box, cms, cat, lang) {
+    if (!window.__NKS_MOD_HARSTAD && typeof window.NKS_ENSURE_HARSTAD_GUIDE === "function") {
+      box.innerHTML = `<div class="alert-box alert-info">⏳ ${esc(tC("stGuide"))}...</div>`;
+      window.NKS_ENSURE_HARSTAD_GUIDE().then((ok) => {
+        if (ok) renderAdmCms();
+        else box.innerHTML = `<div class="alert-box alert-warn">⚠️ Could not load js/mod-harstad-guide.js.</div>`;
+      });
+      return;
+    }
     const hg = cat.harstadGuide || {};
     const eb = cat.egenberedskap || {};
     const fields = [

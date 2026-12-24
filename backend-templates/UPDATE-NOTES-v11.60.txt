@@ -1,0 +1,44 @@
+NOR KULTURSENTER HARSTAD — PERFORMANCE ARCHITECTURE OVERHAUL: 5 LAZY MODULES + CSS DEDUPLICATION (v11.60)
+==========================================================================================================
+Total files: 27 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new & optimized in v11.60:
+ 1. SPLIT 5 HEAVY MODALS OUT OF js/app.js INTO ON-DEMAND LAZY MODULES (-328 KB raw / -94.1 KB gzip on Homepage!):
+    - js/mod-quran-reader.js (44.1 KB): Holy Quran Book Reader loaded only when opened; slim 9-lang QURAN_NAV_FALLBACK_9 stays in app.js for instant labels.
+    - js/mod-mosque.js (61.1 KB): Mosque Plans, Blueprints & Live Qibla Compass.
+    - js/mod-harstad-guide.js (112.8 KB): Harstad Life Guide + DSB Preparedness; auto-loaded seamlessly in Admin CMS via window.NKS_ENSURE_HARSTAD_GUIDE().
+    - js/mod-zakat.js (21.8 KB): Interactive Zakat & Fitr Calculator (preserving direct Donate prefill bridge).
+    - js/mod-contact-janazah.js (68.2 KB): Contact Modal, Bilingual Email Dispatcher & Janazah Guide.
+    - Clean shared window.__NKS_APP_BRIDGE with single source of truth for shared state and zero TDZ errors.
+ 2. CSS DEDUPLICATION IN css/nks-overrides.css:
+    - Merged all 19 repeated top-level selectors (removed 20 superseded duplicate blocks) while preserving exact cascade specificity and visual output.
+ 3. CI BOOT SMOKE TEST UPGRADE (scripts/qa-predeploy.mjs):
+    - Added all 5 new lazy modules + __NKS_APP_BRIDGE assertions to the Node.js vm Boot Smoke Test.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [NEW] js/mod-contact-janazah.js
+ [NEW] js/mod-harstad-guide.js
+ [NEW] js/mod-mosque.js
+ [NEW] js/mod-quran-reader.js
+ [NEW] js/mod-zakat.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs

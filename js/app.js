@@ -15,7 +15,7 @@
    - BankID-First Membership Portal (18+ Family Member Rule via DDMMYY + Withdrawal)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_APP = "11.59";
+  window.__NKS_VER_APP = "11.60";
   const U = window.NKS_UTILS;
   const S = window.NKS_STORE;
   const safeMediaUrl = (u, fb) => (U && typeof U.safeMediaUrl === "function") ? U.safeMediaUrl(u, fb || "") : String(u || fb || "");
@@ -39,7 +39,7 @@
   }
 
   function nksIcoImg(iconKey, cls) {
-    return `<img src="images/icon-${iconKey}.png?v=11.59" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
+    return `<img src="images/icon-${iconKey}.png?v=11.60" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
   }
 
   function getSiteCms() {
@@ -256,8 +256,8 @@
   function applyLanguage(lang) {
     if (!window.NKS_I18N || !window.NKS_I18N[lang]) lang = "nb";
     currentLang = lang;
-    quranTransLang = null;
-    quranViewMode = null;
+    quranState.transLang = null;
+    quranState.viewMode = null;
     localStorage.setItem("nks_lang", lang);
 
     const dict = window.NKS_I18N[lang];
@@ -753,7 +753,7 @@
       icon: s.icon,
       cat: s.cat,
       url: s.url,
-      defaultImage: DEAL_IMAGE_MAP[s.id] || "images/deals/deal-local-default.webp?v=11.59"
+      defaultImage: DEAL_IMAGE_MAP[s.id] || "images/deals/deal-local-default.webp?v=11.60"
     }));
   };
 
@@ -780,20 +780,20 @@
   };
 
   const DEAL_IMAGE_MAP = {
-    wk_etilbudsavis: "images/deals/deal-etilbudsavis.webp?v=11.59",
-    wk_mattilbud: "images/deals/deal-mattilbud.webp?v=11.59",
-    wk_rema: "images/deals/deal-rema.webp?v=11.59",
-    wk_kiwi: "images/deals/deal-kiwi.webp?v=11.59",
-    wk_extra: "images/deals/deal-extra.webp?v=11.59",
-    wk_coop: "images/deals/deal-coop.webp?v=11.59",
-    wk_joker: "images/deals/deal-joker.webp?v=11.59",
-    wk_europris: "images/deals/deal-europris.webp?v=11.59",
-    wk_elkjop: "images/deals/deal-elkjop.webp?v=11.59",
-    wk_bunnpris: "images/deals/deal-bunnpris.webp?v=11.59",
-    wk_coop_mega: "images/deals/deal-coop-mega.webp?v=11.59",
-    wk_coop_marked: "images/deals/deal-coop-marked.webp?v=11.59",
-    wk_clas_ohlson: "images/deals/deal-clas-ohlson.webp?v=11.59",
-    wk_spar: "images/deals/deal-spar.webp?v=11.59"
+    wk_etilbudsavis: "images/deals/deal-etilbudsavis.webp?v=11.60",
+    wk_mattilbud: "images/deals/deal-mattilbud.webp?v=11.60",
+    wk_rema: "images/deals/deal-rema.webp?v=11.60",
+    wk_kiwi: "images/deals/deal-kiwi.webp?v=11.60",
+    wk_extra: "images/deals/deal-extra.webp?v=11.60",
+    wk_coop: "images/deals/deal-coop.webp?v=11.60",
+    wk_joker: "images/deals/deal-joker.webp?v=11.60",
+    wk_europris: "images/deals/deal-europris.webp?v=11.60",
+    wk_elkjop: "images/deals/deal-elkjop.webp?v=11.60",
+    wk_bunnpris: "images/deals/deal-bunnpris.webp?v=11.60",
+    wk_coop_mega: "images/deals/deal-coop-mega.webp?v=11.60",
+    wk_coop_marked: "images/deals/deal-coop-marked.webp?v=11.60",
+    wk_clas_ohlson: "images/deals/deal-clas-ohlson.webp?v=11.60",
+    wk_spar: "images/deals/deal-spar.webp?v=11.60"
   };
 
   const DEALS_EXTRA_I18N = {
@@ -954,13 +954,13 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=11.59" class="wa-ico-img" alt="" />';
+    return '<img src="images/icon-whatsapp.png?v=11.60" class="wa-ico-img" alt="" />';
   }
   function printIconImgHtml() {
-    return '<img src="images/icon-print.png?v=11.59" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-print.png?v=11.60" class="act-ico-img" alt="" />';
   }
   function calIconImgHtml() {
-    return '<img src="images/icon-calendar.png?v=11.59" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-calendar.png?v=11.60" class="act-ico-img" alt="" />';
   }
 
   function updateWaIcsLabels() {
@@ -1535,7 +1535,7 @@
           <div class="deals-subhead">${U.escapeHtml(xui.aggHead)}</div>
           <div class="deals-clean-grid is-agg-2col">
             ${aggStores.map(st => {
-              const logoSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=11.59";
+              const logoSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=11.60";
               return `
                 <article class="deal-clean-tile is-agg-tile">
                   <a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="deal-clean-tile-link" aria-label="${U.escapeHtml(st.name)}">
@@ -1574,7 +1574,7 @@
           `🏛️ ${U.tMain("brandName")} – Harstad`,
           `🌐 ${directUrl}`
         ].filter(Boolean).join("\n");
-        const bannerSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=11.59";
+        const bannerSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=11.60";
         return `
           <article class="deal-clean-tile ${isFav ? "is-deal-fav" : ""}">
             <div class="deal-clean-tile-actions">
@@ -1634,7 +1634,7 @@
           `🌐 ${origin}`
         ].filter(Boolean).join("\n");
         const isHl = highlightedDealId && highlightedDealId === d.id;
-        const localImg = U.safeMediaUrl(d.image || "") || "images/deals/deal-local-default.webp?v=11.59";
+        const localImg = U.safeMediaUrl(d.image || "") || "images/deals/deal-local-default.webp?v=11.60";
         return `
           <article class="deal-card deal-ad-card ${isHl ? "is-highlighted" : ""} ${isFav ? "is-deal-fav" : ""}" data-deal-card-id="${U.escapeHtml(d.id)}">
             <div class="deal-ad-banner-wrap">
@@ -2124,7 +2124,7 @@
             <td>
               <div class="nks-print-header">
                 <div class="nks-print-header-main">
-                  <img src="images/logo-main.png?v=11.59" class="print-brand-logo print-keep-color" alt="Nor Kultursenter Harstad" width="44" height="44" loading="eager" decoding="sync" />
+                  <img src="images/logo-main.png?v=11.60" class="print-brand-logo print-keep-color" alt="Nor Kultursenter Harstad" width="44" height="44" loading="eager" decoding="sync" />
                   <div style="min-width:0;flex:1;">
                     <h2 class="nks-print-head-title">${U.escapeHtml(title)}</h2>
                     <div class="nks-print-head-sub">${U.escapeHtml(subLine)}</div>
@@ -2439,7 +2439,7 @@
   <base href="${U.escapeHtml(baseHref)}" />
   <title></title>
   <link rel="stylesheet" href="${fontsHref}" />
-  <link rel="stylesheet" href="css/print.css?v=11.59" />
+  <link rel="stylesheet" href="css/print.css?v=11.60" />
 </head>
 <body class="nks-print-sandbox ${isMonthly ? "is-monthly-print" : ""}">${pr.innerHTML}</body>
 </html>`);
@@ -2507,8 +2507,8 @@
       const isRtl = (pr.querySelector("[dir]") && pr.querySelector("[dir]").getAttribute("dir") === "rtl") || isRtlLangCode(currentLang);
       const fontFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
       const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
-      const logoIm = await loadImgForPdfCanvas("images/logo-main.png?v=11.59");
-      const wmIm = await loadImgForPdfCanvas("images/watermark-shield.png?v=11.59");
+      const logoIm = await loadImgForPdfCanvas("images/logo-main.png?v=11.60");
+      const wmIm = await loadImgForPdfCanvas("images/watermark-shield.png?v=11.60");
       const safeName = (String(fileName || "NKS-Harstad-Document").replace(/[^A-Za-z0-9._-]+/g, "-") + (String(fileName || "").toLowerCase().endsWith(".pdf") ? "" : ".pdf"));
       const directUrlStr = String((opts && opts.directUrl) || (pr.querySelector(".nks-print-footer-url") && pr.querySelector(".nks-print-footer-url").textContent) || "https://norkultursenter.no/").trim();
       const pagesOut = [];
@@ -2983,7 +2983,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = await loadImg("images/logo-main.png?v=11.59");
+    const logoIm = await loadImg("images/logo-main.png?v=11.60");
     if (logoIm) {
       const logoSize = 122;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -3399,7 +3399,7 @@
       const pTitle = kSet[0] ? pickPillarLangOrDefault(pl.title, kSet[0]) : U.pickLang(pl.title, currentLang);
       const pDesc = kSet[1] ? pickPillarLangOrDefault(pl.desc, kSet[1]) : U.pickLang(pl.desc, currentLang);
       const pBtn = kSet[2] ? pickPillarLangOrDefault(pl.btnLabel, kSet[2]) : U.pickLang(pl.btnLabel, currentLang);
-      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=11.59" : pl.icon) || "images/icon-about.png?v=11.59";
+      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=11.60" : pl.icon) || "images/icon-about.png?v=11.60";
       return `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
         <div class="pillar-main-row">
@@ -3408,7 +3408,7 @@
             <p dir="auto">${U.escapeHtml(pDesc)}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${safeImg(iconRaw, "images/icon-about.png?v=11.59")}" alt="" loading="lazy" />
+            <img src="${safeImg(iconRaw, "images/icon-about.png?v=11.60")}" alt="" loading="lazy" />
           </div>
         </div>
         <div class="pillar-footer-row">
@@ -3764,7 +3764,7 @@
       [[86, 86], [W - 86, 86], [86, H - 86], [W - 86, H - 86]].forEach(([sx, sy]) => drawStar(sx, sy, 20, 9, starCol));
 
       // 3. Center Logo + Brand Header
-      const logoIm = await loadImgForPdfCanvas("images/logo-main.png?v=11.59");
+      const logoIm = await loadImgForPdfCanvas("images/logo-main.png?v=11.60");
       if (logoIm) {
         ctx.drawImage(logoIm, W / 2 - 58, 86, 116, 116);
       }
@@ -3889,7 +3889,7 @@ https://norkultursenter.no/` });
           <p class="occasion-msg ${isLong ? "is-clamped" : ""}">${U.escapeHtml(msgStr)}</p>
           ${isLong ? `<button type="button" class="occasion-read-toggle" data-more="${U.escapeHtml(gx.more)}" data-less="${U.escapeHtml(gx.less)}" aria-expanded="false">${U.escapeHtml(gx.more)}</button>` : ""}
           <div class="occasion-foot">
-            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.59" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" /><span>${U.escapeHtml(item.date || "")}</span></span>
+            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.60" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" /><span>${U.escapeHtml(item.date || "")}</span></span>
             <div class="occasion-card-actions">
               <button type="button" class="btn-occasion-print" data-gr-print="${U.escapeHtml(item.id)}" title="${U.escapeHtml(gx.printTitle)}" aria-label="${U.escapeHtml(gx.printTitle)}">${U.escapeHtml(gx.printBtn)}</button>
               <button type="button" class="btn-occasion-png" data-gr-png="${U.escapeHtml(item.id)}" title="${U.escapeHtml(gx.pngTitle)}" aria-label="${U.escapeHtml(gx.pngTitle)}">${U.escapeHtml(gx.pngBtn)}</button>
@@ -5249,7 +5249,7 @@ https://norkultursenter.no/` });
   // =========================================================================
   // 4C. AUTOMATIC PRAYER-TIME ADHAN ENGINE (audio/athan.mp3 + 9 Languages)
   // =========================================================================
-  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=11.59";
+  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=11.60";
   const ADHAN_SILENT_WAV = "data:audio/wav;base64,UklGRmQBAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
   const ADHAN_PREF_KEY = "nks_adhan_enabled_v1";
   const ADHAN_LAST_KEY = "nks_adhan_last_played_v1";
@@ -5491,7 +5491,7 @@ https://norkultursenter.no/` });
       const pName = U.tMain(prayerKey);
       const n = new Notification(ui.notifTitle.replace("{p}", pName), {
         body: ui.notifBody.replace("{p}", pName).replace("{t}", timeStr || ""),
-        icon: "images/logo-main.png?v=11.59",
+        icon: "images/logo-main.png?v=11.60",
         tag: `nks-adhan-${prayerKey}`
       });
       n.onclick = () => { try { window.focus(); } catch {} };
@@ -6526,7 +6526,7 @@ https://norkultursenter.no/` });
         </div>
         <div class="news-body">
           <div class="news-meta">
-            <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.59" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+            <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.60" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
             ${pdfBadge}
           </div>
           <h3 class="news-card-title">${U.escapeHtml(titleStr)}</h3>
@@ -6688,7 +6688,7 @@ https://norkultursenter.no/` });
       bodyEl.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:0.85rem;color:var(--ink-muted);">
           <span class="board-role-badge">${U.escapeHtml(getCategoryLabel(item.category))}</span>
-          <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.59" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+          <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.60" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
         </div>
         <div class="article-inline-img-wrap" style="margin-top:0;">
           <img src="${safeImg(item.image, "images/mosque-exterior.jpg")}" class="inline-photo" alt="" />
@@ -6782,7 +6782,7 @@ https://norkultursenter.no/` });
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=11.59" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=11.60" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -6840,188 +6840,37 @@ https://norkultursenter.no/` });
   // =========================================================================
   const QURAN_SURAHS = [[1, "الفاتحة", "Al-Fatihah", 1], [2, "البقرة", "Al-Baqarah", 2], [3, "آل عمران", "Ali 'Imran", 50], [4, "النساء", "An-Nisa", 77], [5, "المائدة", "Al-Ma'idah", 106], [6, "الأنعام", "Al-An'am", 128], [7, "الأعراف", "Al-A'raf", 151], [8, "الأنفال", "Al-Anfal", 177], [9, "التوبة", "At-Tawbah", 187], [10, "يونس", "Yunus", 208], [11, "هود", "Hud", 221], [12, "يوسف", "Yusuf", 235], [13, "الرعد", "Ar-Ra'd", 249], [14, "إبراهيم", "Ibrahim", 255], [15, "الحجر", "Al-Hijr", 262], [16, "النحل", "An-Nahl", 267], [17, "الإسراء", "Al-Isra", 282], [18, "الكهف", "Al-Kahf", 293], [19, "مريم", "Maryam", 305], [20, "طه", "Taha", 312], [21, "الأنبياء", "Al-Anbya", 322], [22, "الحج", "Al-Hajj", 332], [23, "المؤمنون", "Al-Mu'minun", 342], [24, "النور", "An-Nur", 350], [25, "الفرقان", "Al-Furqan", 359], [26, "الشعراء", "Ash-Shu'ara", 367], [27, "النمل", "An-Naml", 377], [28, "القصص", "Al-Qasas", 385], [29, "العنكبوت", "Al-'Ankabut", 396], [30, "الروم", "Ar-Rum", 404], [31, "لقمان", "Luqman", 411], [32, "السجدة", "As-Sajdah", 415], [33, "الأحزاب", "Al-Ahzab", 418], [34, "سبأ", "Saba", 428], [35, "فاطر", "Fatir", 434], [36, "يس", "Ya-Sin", 440], [37, "الصافات", "As-Saffat", 446], [38, "ص", "Sad", 453], [39, "الزمر", "Az-Zumar", 458], [40, "غافر", "Ghafir", 467], [41, "فصلت", "Fussilat", 477], [42, "الشورى", "Ash-Shuraa", 483], [43, "الزخرف", "Az-Zukhruf", 489], [44, "الدخان", "Ad-Dukhan", 496], [45, "الجاثية", "Al-Jathiyah", 499], [46, "الأحقاف", "Al-Ahqaf", 502], [47, "محمد", "Muhammad", 507], [48, "الفتح", "Al-Fath", 511], [49, "الحجرات", "Al-Hujurat", 515], [50, "ق", "Qaf", 518], [51, "الذاريات", "Adh-Dhariyat", 520], [52, "الطور", "At-Tur", 523], [53, "النجم", "An-Najm", 526], [54, "القمر", "Al-Qamar", 528], [55, "الرحمن", "Al-Rahman", 531], [56, "الواقعة", "Al-Waqi'ah", 534], [57, "الحديد", "Al-Hadid", 537], [58, "المجادلة", "Al-Mujadila", 542], [59, "الحشر", "Al-Hashr", 545], [60, "الممتحنة", "Al-Mumtahanah", 549], [61, "الصف", "As-Saf", 551], [62, "الجمعة", "Al-Jumu'ah", 553], [63, "المنافقون", "Al-Munafiqun", 554], [64, "التغابن", "At-Taghabun", 556], [65, "الطلاق", "At-Talaq", 558], [66, "التحريم", "At-Tahrim", 560], [67, "الملك", "Al-Mulk", 562], [68, "القلم", "Al-Qalam", 564], [69, "الحاقة", "Al-Haqqah", 566], [70, "المعارج", "Al-Ma'arij", 568], [71, "نوح", "Nuh", 570], [72, "الجن", "Al-Jinn", 572], [73, "المزمل", "Al-Muzzammil", 574], [74, "المدثر", "Al-Muddaththir", 575], [75, "القيامة", "Al-Qiyamah", 577], [76, "الإنسان", "Al-Insan", 578], [77, "المرسلات", "Al-Mursalat", 580], [78, "النبأ", "An-Naba", 582], [79, "النازعات", "An-Nazi'at", 583], [80, "عبس", "'Abasa", 585], [81, "التكوير", "At-Takwir", 586], [82, "الانفطار", "Al-Infitar", 587], [83, "المطففين", "Al-Mutaffifin", 587], [84, "الانشقاق", "Al-Inshiqaq", 589], [85, "البروج", "Al-Buruj", 590], [86, "الطارق", "At-Tariq", 591], [87, "الأعلى", "Al-A'la", 591], [88, "الغاشية", "Al-Ghashiyah", 592], [89, "الفجر", "Al-Fajr", 593], [90, "البلد", "Al-Balad", 594], [91, "الشمس", "Ash-Shams", 595], [92, "الليل", "Al-Layl", 595], [93, "الضحى", "Ad-Duhaa", 596], [94, "الشرح", "Ash-Sharh", 596], [95, "التين", "At-Tin", 597], [96, "العلق", "Al-'Alaq", 597], [97, "القدر", "Al-Qadr", 598], [98, "البينة", "Al-Bayyinah", 598], [99, "الزلزلة", "Az-Zalzalah", 599], [100, "العاديات", "Al-'Adiyat", 599], [101, "القارعة", "Al-Qari'ah", 600], [102, "التكاثر", "At-Takathur", 600], [103, "العصر", "Al-'Asr", 601], [104, "الهمزة", "Al-Humazah", 601], [105, "الفيل", "Al-Fil", 601], [106, "قريش", "Quraysh", 602], [107, "الماعون", "Al-Ma'un", 602], [108, "الكوثر", "Al-Kawthar", 602], [109, "الكافرون", "Al-Kafirun", 603], [110, "النصر", "An-Nasr", 603], [111, "المسد", "Al-Masad", 603], [112, "الإخلاص", "Al-Ikhlas", 604], [113, "الفلق", "Al-Falaq", 604], [114, "الناس", "An-Nas", 604]];
 
-  const QURAN_LANG_EDITIONS = {
-    nb: { edition: "no.berg", label: "Norsk (Einar Berg)", qcom: (p) => `https://quran.com/page/${p}?translations=41` },
-    en: { edition: "en.sahih", label: "English (Saheeh International)", qcom: (p) => `https://quran.com/en/page/${p}` },
-    ar: { edition: "ar.muyassar", label: "العربية (التفسير الميسر)", qcom: (p) => `https://quran.com/ar/page/${p}` },
-    so: { edition: "so.abduh", label: "Soomaali (M. M. Cabduh)", qcom: (p) => `https://quran.com/page/${p}?translations=46` },
-    tr: { edition: "tr.diyanet", label: "Türkçe (Diyanet İşleri)", qcom: (p) => `https://quran.com/tr/page/${p}` },
-    ku: { edition: "ku.asan", label: "Kurdî (Burhan M. Amin)", qcom: (p) => `https://quran.com/page/${p}?translations=81` },
-    ur: { edition: "ur.jalandhry", label: "اردو (جالندھری)", qcom: (p) => `https://quran.com/ur/page/${p}` },
-    fa: { edition: "fa.makarem", label: "دری / فارسی (مکارم شیرازی)", qcom: (p) => `https://quran.com/fa/page/${p}` },
-    ps: { edition: "ps.abdulwali", label: "پښتو (عبدالولي)", qcom: (p) => `https://quran.com/ps/page/${p}` }
+  const QURAN_NAV_FALLBACK_9 = {
+    nb: { iconLabel: "Den hellige Koranen", modalTitle: "📖 Den hellige Koranen – Bokvisning", openQcom: "Åpne på Quran.com ↗", qcom: (p) => `https://quran.com/page/${p}?translations=41` },
+    en: { iconLabel: "The Holy Quran", modalTitle: "📖 The Holy Quran – Book Reader", openQcom: "Open on Quran.com ↗", qcom: (p) => `https://quran.com/en/page/${p}` },
+    ar: { iconLabel: "القرآن الكريم", modalTitle: "📖 المصحف الشريف – تصفح كالكتاب", openQcom: "فتح في Quran.com ↗", qcom: (p) => `https://quran.com/ar/page/${p}` },
+    so: { iconLabel: "Quraanka Kariimka", modalTitle: "📖 Quraanka Kariimka – Habka Buugga", openQcom: "Ku fur Quran.com ↗", qcom: (p) => `https://quran.com/page/${p}?translations=46` },
+    tr: { iconLabel: "Kur'an-ı Kerim", modalTitle: "📖 Kur'an-ı Kerim – Kitap Görünümü", openQcom: "Quran.com'da Aç ↗", qcom: (p) => `https://quran.com/tr/page/${p}` },
+    ku: { iconLabel: "Qur'ana Pîroz", modalTitle: "📖 Qur'ana Pîroz – Xwendina Pirtûkê", openQcom: "Li Quran.com Veke ↗", qcom: (p) => `https://quran.com/page/${p}?translations=81` },
+    ur: { iconLabel: "قرآنِ کریم", modalTitle: "📖 قرآنِ کریم – کتابی مطالعہ", openQcom: "Quran.com پر کھولیں ↗", qcom: (p) => `https://quran.com/ur/page/${p}` },
+    fa: { iconLabel: "قرآن کریم", modalTitle: "📖 قرآن کریم – مطالعه کتابی", openQcom: "باز کردن در Quran.com ↗", qcom: (p) => `https://quran.com/fa/page/${p}` },
+    ps: { iconLabel: "قرآن کریم", modalTitle: "📖 قرآن کریم – د کتاب په بڼه مطالعه", openQcom: "په Quran.com کې پرانیزئ ↗", qcom: (p) => `https://quran.com/page/${p}?translations=118` }
   };
-
-  const QURAN_READER_UI = {
-    nb: {
-      iconLabel: "Den hellige Koranen",
-      modalTitle: "📖 Den hellige Koranen – Bokvisning",
-      modeBook: "📖 Bokvisning (Mushaf)",
-      modeTrans: "🌐 Med oversettelse",
-      surahLbl: "Surah",
-      pageLbl: "Side",
-      juzLbl: "Juz",
-      prevPage: "← Forrige side",
-      nextPage: "Neste side →",
-      audioLbl: "🔊 Lytt til resitasjon (Alafasy)",
-      loading: "Laster koransiden...",
-      errLoad: "Kunne ikke laste koransiden akkurat nå. Prøv igjen eller åpne direkte på Quran.com.",
-      retry: "Prøv igjen",
-      openQcom: "Åpne på Quran.com ↗",
-      swipeHint: "Tips: Bla med knappene, piltastene (←/→) eller sveip på mobil."
-    },
-    ar: {
-      iconLabel: "القرآن الكريم",
-      modalTitle: "📖 المصحف الشريف – تصفح كالكتاب",
-      modeBook: "📖 وضع المصحف (صفحتان)",
-      modeTrans: "🌐 وضع الترجمة / التفسير",
-      surahLbl: "السورة",
-      pageLbl: "الصفحة",
-      juzLbl: "الجزء",
-      prevPage: "→ الصفحة السابقة",
-      nextPage: "الصفحة التالية ←",
-      audioLbl: "🔊 الاستماع للتلاوة (مشاري العفاسي)",
-      loading: "جارٍ تحميل صفحات المصحف الشريف...",
-      errLoad: "تعذّر تحميل الصفحة حالياً، يرجى المحاولة مرة أخرى أو الفتح المباشر في موقع Quran.com.",
-      retry: "إعادة المحاولة",
-      openQcom: "فتح في Quran.com ↗",
-      swipeHint: "يمكنك تقليب الصفحات بالأزرار أو أسهم لوحة المفاتيح أو السحب على شاشة الهاتف."
-    },
-    en: {
-      iconLabel: "The Holy Quran",
-      modalTitle: "📖 The Holy Quran – Book Reader",
-      modeBook: "📖 Book Spread (Mushaf)",
-      modeTrans: "🌐 With Translation",
-      surahLbl: "Surah",
-      pageLbl: "Page",
-      juzLbl: "Juz",
-      prevPage: "← Previous Page",
-      nextPage: "Next Page →",
-      audioLbl: "🔊 Listen to Recitation (Alafasy)",
-      loading: "Loading Quran page...",
-      errLoad: "Could not load this page right now. Please retry or open directly on Quran.com.",
-      retry: "Retry",
-      openQcom: "Open on Quran.com ↗",
-      swipeHint: "Flip pages using buttons, arrow keys (←/→), or swipe on mobile."
-    },
-    ur: {
-      iconLabel: "قرآنِ کریم",
-      modalTitle: "📖 قرآنِ کریم – کتابی مطالعہ",
-      modeBook: "📖 مصحف (کتابی انداز)",
-      modeTrans: "🌐 ترجمہ کے ساتھ",
-      surahLbl: "سورۃ",
-      pageLbl: "صفحہ",
-      juzLbl: "پارہ",
-      prevPage: "→ پچھلا صفحہ",
-      nextPage: "اگلا صفحہ ←",
-      audioLbl: "🔊 تلاوت سنیں (العفاسی)",
-      loading: "قرآن کا صفحہ لوڈ ہو رہا ہے...",
-      errLoad: "صفحہ لوڈ نہیں ہو سکا، دوبارہ کوشش کریں یا Quran.com پر کھولیں۔",
-      retry: "دوبارہ کوشش کریں",
-      openQcom: "Quran.com پر کھولیں ↗",
-      swipeHint: "صفحات پلٹنے کے لیے بٹن یا موبائل پر سوائپ استعمال کریں۔"
-    },
-    fa: {
-      iconLabel: "قرآن کریم",
-      modalTitle: "📖 قرآن کریم – مطالعه کتابی",
-      modeBook: "📖 حالت مصحف (دو صفحه)",
-      modeTrans: "🌐 همراه با ترجمه",
-      surahLbl: "سوره",
-      pageLbl: "صفحه",
-      juzLbl: "جزء",
-      prevPage: "→ صفحه قبلی",
-      nextPage: "صفحه بعدی ←",
-      audioLbl: "🔊 شنیدن تلاوت (مشاری العفاسی)",
-      loading: "در حال بارگذاری صفحه قرآن کریم...",
-      errLoad: "بارگذاری صفحه ممکن نشد. دوباره تلاش کنید یا مستقیماً در Quran.com باز کنید.",
-      retry: "تلاش دوباره",
-      openQcom: "باز کردن در Quran.com ↗",
-      swipeHint: "برای ورق زدن از دکمه‌ها، کلیدهای جهت‌نما یا کشیدن روی صفحه موبایل استفاده کنید."
-    },
-    ps: {
-      iconLabel: "قرآن کریم",
-      modalTitle: "📖 قرآن کریم – د کتاب په بڼه مطالعه",
-      modeBook: "📖 مصحف (دوه پاڼې)",
-      modeTrans: "🌐 له ژباړې سره",
-      surahLbl: "سورت",
-      pageLbl: "پاڼه",
-      juzLbl: "سیپاره",
-      prevPage: "→ مخکنۍ پاڼه",
-      nextPage: "راتلونکې پاڼه ←",
-      audioLbl: "🔊 تلاوت واورئ (العفاسي)",
-      loading: "د قرآن پاڼه بارېږي...",
-      errLoad: "پاڼه بار نه شوه. بیا هڅه وکړئ یا یې په Quran.com کې پرانیزئ.",
-      retry: "بیا هڅه",
-      openQcom: "په Quran.com کې پرانیزئ ↗",
-      swipeHint: "د پاڼو اړولو لپاره تڼۍ یا پر موبایل سوایپ وکاروئ."
-    },
-    so: {
-      iconLabel: "Quraanka Kariimka",
-      modalTitle: "📖 Quraanka Kariimka – Habka Buugga",
-      modeBook: "📖 Habka Kitaabka",
-      modeTrans: "🌐 Turjumaadda",
-      surahLbl: "Suuradda",
-      pageLbl: "Bogga",
-      juzLbl: "Juz",
-      prevPage: "← Bogga hore",
-      nextPage: "Bogga xiga →",
-      audioLbl: "🔊 Dhageyso Akhriska (Alafasy)",
-      loading: "Bogga Quraanka waa la soo dejinayaa...",
-      errLoad: "Bogga lama soo dejin karin hadda. Isku day mar kale ama ku fur Quran.com.",
-      retry: "Isku day mar kale",
-      openQcom: "Ku fur Quran.com ↗",
-      swipeHint: "U rog bogagga adigoo adeegsanaya badhamada ama fallaaraha."
-    },
-    tr: {
-      iconLabel: "Kur'an-ı Kerim",
-      modalTitle: "📖 Kur'an-ı Kerim – Kitap Görünümü",
-      modeBook: "📖 Mushaf (Kitap Modu)",
-      modeTrans: "🌐 Meal ile Oku",
-      surahLbl: "Sure",
-      pageLbl: "Sayfa",
-      juzLbl: "Cüz",
-      prevPage: "← Önceki Sayfa",
-      nextPage: "Sonraki Sayfa →",
-      audioLbl: "🔊 Tilavet Dinle (Alafasy)",
-      loading: "Sayfa yükleniyor...",
-      errLoad: "Sayfa şu anda yüklenemedi. Tekrar deneyin veya Quran.com üzerinden açın.",
-      retry: "Tekrar Dene",
-      openQcom: "Quran.com'da Aç ↗",
-      swipeHint: "Sayfaları düğmelerle, ok tuşlarıyla veya mobilde kaydırarak çevirebilirsiniz."
-    },
-    ku: {
-      iconLabel: "Qur'ana Pîroz",
-      modalTitle: "📖 Qur'ana Pîroz – Xwendina Pirtûkê",
-      modeBook: "📖 Şêwaza Pirtûkê",
-      modeTrans: "🌐 Bi Wergerê re",
-      surahLbl: "Sûre",
-      pageLbl: "Rûpel",
-      juzLbl: "Cuz",
-      prevPage: "← Rûpela Berê",
-      nextPage: "Rûpela Pêş →",
-      audioLbl: "🔊 Guhdariya Xwendinê (Alafasy)",
-      loading: "Rûpela Qur'anê tê barkirin...",
-      errLoad: "Niha rûpel nehat barkirin. Dîsa biceribîne an li ser Quran.com veke.",
-      retry: "Dîsa Biceribîne",
-      openQcom: "Li Quran.com Veke ↗",
-      swipeHint: "Bi bişkokan an tîrên klavyeyê rûpelan bizivirîne."
-    }
+  const quranState = {
+    page: Math.max(1, Math.min(604, parseInt(localStorage.getItem("nks_quran_last_page") || "1", 10) || 1)),
+    viewMode: null,
+    transLang: null,
+    showAudio: false
   };
-
-  let quranPage = Math.max(1, Math.min(604, parseInt(localStorage.getItem("nks_quran_last_page") || "1", 10) || 1));
-  let quranViewMode = null; // null => auto ("book" for Arabic, "trans" for other languages)
-  let quranTransLang = null; // null => follow active site currentLang
-  let quranFontRem = Math.max(1.05, Math.min(2.35, Number(localStorage.getItem("nks_qr_font")) || 1.45));
-  let quranLastFlipDir = "";
-  let quranShowAudio = false;
-  const quranPageCache = {};
-  let quranRenderToken = 0;
-
+    const QURAN_PLUS_I18N = {"nb": {"juzLbl": "Juz", "reciterLbl": "Resitatør", "repeatOn": "🔁 Gjenta: PÅ", "repeatOff": "🔁 Gjenta", "speedLbl": "Hastighet", "themeCream": "📜 Krem", "themeSepia": "🌅 Sepia", "themeNight": "🌙 Natt", "searchPh": "🔎 Søk surah (f.eks. Kahf, Yasin, Mulk)...", "quickLbl": "Hurtigvalg:", "qKahf": "Al-Kahf", "qMulk": "Al-Mulk", "qYasin": "Ya-Sin", "qKursi": "Ayat al-Kursi", "qAmma": "Juz Amma", "bmSave": "🔖 Lagre bokmerke", "bmTitle": "Bokmerker", "bmSavedToast": "✅ Bokmerke lagret!", "khTitle": "Khatmah-fremdrift", "khRem": "sider igjen til fullført Khatmah (ca. {d} sider/dag i 30 dager)", "syHead": "📖 Ukens pensum i Koranskolen", "syOpenBtn": "🔊 Åpne ukens surah i Koranen med lyd"}, "en": {"juzLbl": "Juz", "reciterLbl": "Reciter", "repeatOn": "🔁 Repeat: ON", "repeatOff": "🔁 Repeat", "speedLbl": "Speed", "themeCream": "📜 Cream", "themeSepia": "🌅 Sepia", "themeNight": "🌙 Night", "searchPh": "🔎 Filter surah (e.g. Kahf, Yasin, Mulk)...", "quickLbl": "Quick Picks:", "qKahf": "Al-Kahf", "qMulk": "Al-Mulk", "qYasin": "Ya-Sin", "qKursi": "Ayat al-Kursi", "qAmma": "Juz Amma", "bmSave": "🔖 Save Bookmark", "bmTitle": "Bookmarks", "bmSavedToast": "✅ Bookmark saved!", "khTitle": "Khatmah Progress", "khRem": "pages remaining for Khatmah (~{d} pages/day for 30 days)", "syHead": "📖 This Week's Quran School Assignment", "syOpenBtn": "🔊 Open Weekly Surah in Mushaf with Audio"}, "ar": {"juzLbl": "الجزء", "reciterLbl": "القارئ", "repeatOn": "🔁 تكرار: مفعّل", "repeatOff": "🔁 تكرار للحفظ", "speedLbl": "السرعة", "themeCream": "📜 كريمي", "themeSepia": "🌅 دافئ", "themeNight": "🌙 ليلي", "searchPh": "🔎 ابحث عن سورة (مثال: الكهف، الملك، يس)...", "quickLbl": "أوراد وسور سريعة:", "qKahf": "الكهف", "qMulk": "الملك", "qYasin": "يس", "qKursi": "آية الكرسي", "qAmma": "جزء عمّ", "bmSave": "🔖 حفظ علامة هنا", "bmTitle": "العلامات المحفوظة", "bmSavedToast": "✅ تم حفظ العلامة المرجعية!", "khTitle": "متابع الختمة", "khRem": "صفحة متبقية لإتمام الختمة (بمعدل ~{d} صفحة يومياً لشهر)", "syHead": "📖 مقرر الأسبوع لطلاب مدرسة القرآن", "syOpenBtn": "🔊 افتح سورة المقرر في المصحف مع التلاوة"}, "so": {"juzLbl": "Juz", "reciterLbl": "Qari", "repeatOn": "🔁 Ku-celin: SHIDAN", "repeatOff": "🔁 Ku-celin", "speedLbl": "Xawaare", "themeCream": "📜 Caadi", "themeSepia": "🌅 Diirran", "themeNight": "🌙 Habeen", "searchPh": "🔎 Raadi suurad (Kahf, Mulk, Yasin)...", "quickLbl": "Xulasho degdeg:", "qKahf": "Al-Kahf", "qMulk": "Al-Mulk", "qYasin": "Ya-Sin", "qKursi": "Aayatul Kursi", "qAmma": "Juz Camma", "bmSave": "🔖 Calaamadee", "bmTitle": "Calaamadaha", "bmSavedToast": "✅ Waa la calaamadeeyay!", "khTitle": "Horumarka Khatmada", "khRem": "bog ayaa ka haray Khatmada (~{d} bog/maalin)", "syHead": "📖 Casharka Usbuuca ee Dugsiga Quraanka", "syOpenBtn": "🔊 Fur Suuradda Casharka Cod leh"}, "tr": {"juzLbl": "Cüz", "reciterLbl": "Kâri", "repeatOn": "🔁 Tekrar: AÇIK", "repeatOff": "🔁 Tekrar", "speedLbl": "Hız", "themeCream": "📜 Krem", "themeSepia": "🌅 Sepya", "themeNight": "🌙 Gece", "searchPh": "🔎 Sure ara (Kehf, Mülk, Yasin)...", "quickLbl": "Hızlı Seçim:", "qKahf": "Kehf", "qMulk": "Mülk", "qYasin": "Yasin", "qKursi": "Âyetel Kürsî", "qAmma": "Amme Cüzü", "bmSave": "🔖 Yer İmi Ekle", "bmTitle": "Yer İmleri", "bmSavedToast": "✅ Yer imi kaydedildi!", "khTitle": "Hatim İlerlemesi", "khRem": "sayfa kaldı (~günde {d} sayfa / 30 gün)", "syHead": "📖 Kur'an Okulu Haftalık Ödevi", "syOpenBtn": "🔊 Haftalık Sureyi Sesli Aç"}, "ku": {"juzLbl": "Cuz", "reciterLbl": "Xwendevan", "repeatOn": "🔁 Dubare: VEKIRÎ", "repeatOff": "🔁 Dubare", "speedLbl": "Lez", "themeCream": "📜 Krem", "themeSepia": "🌅 Germ", "themeNight": "🌙 Şev", "searchPh": "🔎 Li sûreyê bigere (Kehf, Mulk, Yasîn)...", "quickLbl": "Hilbijartina Bilez:", "qKahf": "Kehf", "qMulk": "Mulk", "qYasin": "Yasîn", "qKursi": "Ayeta Kursî", "qAmma": "Cuzê Emme", "bmSave": "🔖 Nîşan Tomar bike", "bmTitle": "Nîşanên Tomarkirî", "bmSavedToast": "✅ Nîşan hat tomarkirin!", "khTitle": "Pêşveçûna Xetmê", "khRem": "rûpel mane (~{d} rûpel/roj)", "syHead": "📖 Dersa Hefteyê ya Dibistana Quranê", "syOpenBtn": "🔊 Sûreya Dersê bi Deng Veke"}, "ur": {"juzLbl": "پارہ", "reciterLbl": "قاری", "repeatOn": "🔁 تکرار: جاری", "repeatOff": "🔁 تکرار برائے حفظ", "speedLbl": "رفتار", "themeCream": "📜 کریم", "themeSepia": "🌅 سیپیا", "themeNight": "🌙 نائٹ", "searchPh": "🔎 سورت تلاش کریں (کہف، ملک، یٰس)...", "quickLbl": "فوری سورتیں:", "qKahf": "الکہف", "qMulk": "الملک", "qYasin": "یٰس", "qKursi": "آیت الکرسی", "qAmma": "پارہ عمّ", "bmSave": "🔖 بک مارک محفوظ کریں", "bmTitle": "محفوظ بک مارکس", "bmSavedToast": "✅ بک مارک محفوظ ہو گیا!", "khTitle": "ختمِ قرآن پیشرفت", "khRem": "صفحات باقی ہیں (30 دن کے لیے ~{d} صفحات روزانہ)", "syHead": "📖 قرآن اسکول کا ہفتہ وار سبق", "syOpenBtn": "🔊 ہفتہ وار سورت تلاوت کے ساتھ کھولیں"}, "fa": {"juzLbl": "جزء", "reciterLbl": "قاری", "repeatOn": "🔁 تکرار: فعال", "repeatOff": "🔁 تکرار برای حفظ", "speedLbl": "سرعت", "themeCream": "📜 کرم", "themeSepia": "🌅 گرم", "themeNight": "🌙 شب", "searchPh": "🔎 جستجوی سوره (کهف، ملک، یس)...", "quickLbl": "دسترسی سریع:", "qKahf": "کهف", "qMulk": "ملک", "qYasin": "یس", "qKursi": "آیت‌الکرسی", "qAmma": "جزء عمّ", "bmSave": "🔖 ذخیره نشانک", "bmTitle": "نشانک‌های من", "bmSavedToast": "✅ نشانک ذخیره شد!", "khTitle": "پیشرفت ختم قرآن", "khRem": "صفحه باقی‌مانده (حدود {d} صفحه در روز)", "syHead": "📖 درس هفته مکتب قرآن", "syOpenBtn": "🔊 باز کردن سوره هفته با تلاوت"}, "ps": {"juzLbl": "سپاره", "reciterLbl": "قاري", "repeatOn": "🔁 تکرار: فعال", "repeatOff": "🔁 تکرار د حفظ لپاره", "speedLbl": "چټکتیا", "themeCream": "📜 کریم", "themeSepia": "🌅 تود", "themeNight": "🌙 شپه", "searchPh": "🔎 سورت ولټوئ (کهف، ملک، یس)...", "quickLbl": "چټک سورتونه:", "qKahf": "کهف", "qMulk": "ملک", "qYasin": "یس", "qKursi": "آیت الکرسي", "qAmma": "دېرشمه سپاره", "bmSave": "🔖 نښه خوندي کړئ", "bmTitle": "خوندي شوې نښې", "bmSavedToast": "✅ نښه خوندي شوه!", "khTitle": "د ختم پرمختګ", "khRem": "مخونه پاتې دي (په ۳۰ ورځو کې ~{d} مخه/ورځ)", "syHead": "📖 د قرآن مدرسې د اونۍ درس", "syOpenBtn": "🔊 د اونۍ سورت له تلاوت سره خلاص کړئ"}};
   function getQuranUi() {
-    return QURAN_READER_UI[currentLang] || QURAN_READER_UI.nb;
+    if (window.__NKS_MOD_QURAN && typeof window.__NKS_MOD_QURAN.getUi === "function") return window.__NKS_MOD_QURAN.getUi();
+    return QURAN_NAV_FALLBACK_9[currentLang] || QURAN_NAV_FALLBACK_9.nb;
   }
-
+  function isWideQuranSpread() {
+    if (window.innerWidth <= 560) return false;
+    return window.innerWidth > 860 || (window.innerWidth >= 560 && window.innerWidth > window.innerHeight);
+  }
   function updateQuranReaderLabels() {
+    if (window.__NKS_MOD_QURAN && typeof window.__NKS_MOD_QURAN.updateLabels === "function") {
+      window.__NKS_MOD_QURAN.updateLabels();
+      return;
+    }
     const ui = getQuranUi();
     const qiLbl = document.getElementById("qi-quran-book-label");
     if (qiLbl) qiLbl.textContent = ui.iconLabel;
@@ -7031,688 +6880,36 @@ https://norkultursenter.no/` });
     if (mTitle) mTitle.textContent = stripLeadingEmoji(ui.modalTitle);
     const extBtn = document.getElementById("btn-open-quran-external");
     if (extBtn) {
-      const tLang = quranTransLang || currentLang;
-      const cfg = QURAN_LANG_EDITIONS[tLang] || QURAN_LANG_EDITIONS.en;
-      extBtn.href = cfg.qcom(quranPage);
+      const cfg = QURAN_NAV_FALLBACK_9[quranState.transLang || currentLang] || QURAN_NAV_FALLBACK_9.en;
+      extBtn.href = cfg.qcom(quranState.page);
       extBtn.textContent = ui.openQcom;
     }
   }
-
-  function toArabicIndicDigits(n) {
-    return String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
-  }
-
-  function getSurahForPage(pageNum) {
-    let found = QURAN_SURAHS[0];
-    for (const s of QURAN_SURAHS) {
-      if (s[3] <= pageNum) found = s;
-      else break;
-    }
-    return found;
-  }
-
-  function readQuranSessionCache(key) {
-    try {
-      const raw = sessionStorage.getItem("nks_qr_pgcache_v1");
-      if (!raw) return null;
-      const obj = JSON.parse(raw);
-      return (obj && obj[key]) ? obj[key] : null;
-    } catch { return null; }
-  }
-
-  function writeQuranSessionCache(key, data) {
-    try {
-      const raw = sessionStorage.getItem("nks_qr_pgcache_v1");
-      const obj = raw ? (JSON.parse(raw) || {}) : {};
-      obj[key] = data;
-      const keys = Object.keys(obj);
-      while (keys.length > 15) {
-        const oldest = keys.shift();
-        delete obj[oldest];
-      }
-      sessionStorage.setItem("nks_qr_pgcache_v1", JSON.stringify(obj));
-    } catch {}
-  }
-
-  async function fetchQuranPageEdition(pageNum, edition) {
-    const key = `${pageNum}::${edition}`;
-    if (quranPageCache[key]) return quranPageCache[key];
-    const cached = readQuranSessionCache(key);
-    if (cached) {
-      quranPageCache[key] = cached;
-      return cached;
-    }
-    const url = `https://api.alquran.cloud/v1/page/${pageNum}/${edition}`;
-    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
-    try {
-      const res = await fetch(url, { referrerPolicy: "no-referrer", ...(ctrl ? { signal: ctrl.signal } : {}) });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const json = await res.json();
-      if (!json || json.code !== 200 || !json.data || !Array.isArray(json.data.ayahs)) {
-        throw new Error("Invalid payload");
-      }
-      quranPageCache[key] = json.data;
-      writeQuranSessionCache(key, json.data);
-      return json.data;
-    } finally {
-      if (timer) clearTimeout(timer);
-    }
-  }
-
-  function stripLeadingBismillah(text, surahNum, ayahInSurah) {
-    if (ayahInSurah !== 1 || surahNum === 1 || surahNum === 9) return text;
-    // Strip standard Uthmani Bismillah prefix when API prepends it to ayah 1
-    const cleaned = String(text || "").replace(/^بِسْمِ\s+ٱللَّهِ\s+ٱلرَّحْمَٰنِ\s+ٱلرَّحِيمِ\s*/u, "").trim();
-    return cleaned || text;
-  }
-
-  function buildMushafSinglePageHtml(pageData, pageNum, ui) {
-    const ayahs = pageData.ayahs || [];
-    const juz = ayahs[0] ? ayahs[0].juz : "";
-    const surahNames = [...new Set(ayahs.map(a => a.surah && a.surah.name).filter(Boolean))].join(" • ");
-    let bodyHtml = "";
-    let flowOpen = false;
-
-    ayahs.forEach((a) => {
-      const sNum = a.surah ? a.surah.number : 1;
-      const isStart = a.numberInSurah === 1;
-      if (isStart) {
-        if (flowOpen) { bodyHtml += "</div>"; flowOpen = false; }
-        bodyHtml += `<div class="qr-surah-banner">${U.escapeHtml((a.surah && a.surah.name) || "")}</div>`;
-        if (sNum !== 1 && sNum !== 9) {
-          bodyHtml += `<div class="qr-bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`;
-        }
-      }
-      if (!flowOpen) {
-        bodyHtml += `<div class="qr-arabic-flow" style="font-size:${quranFontRem}rem;">`;
-        flowOpen = true;
-      }
-      const txt = stripLeadingBismillah(a.text, sNum, a.numberInSurah);
-      bodyHtml += `${U.escapeHtml(txt)} <span class="qr-ayah-num">﴿${toArabicIndicDigits(a.numberInSurah)}﴾</span> `;
-    });
-    if (flowOpen) bodyHtml += "</div>";
-
-    return `
-      <div class="qr-mushaf-page">
-        <div class="qr-page-frame">
-          <div class="qr-page-meta">
-            <span>${U.escapeHtml(surahNames)}</span>
-            <span>${U.escapeHtml(ui.juzLbl)} ${U.escapeHtml(currentLang === "ar" ? toArabicIndicDigits(juz) : juz)}</span>
-          </div>
-          ${bodyHtml}
-        </div>
-        <div class="qr-page-foot">— ${U.escapeHtml(ui.pageLbl)} ${currentLang === "ar" ? toArabicIndicDigits(pageNum) : pageNum} —</div>
-      </div>`;
-  }
-
-  function buildTranslationPageHtml(arData, trData, pageNum, ui, tLang) {
-    const ayahs = arData.ayahs || [];
-    const trAyahs = (trData && trData.ayahs) || [];
-    const juz = ayahs[0] ? ayahs[0].juz : "";
-    const surahNames = [...new Set(ayahs.map(a => a.surah && (currentLang === "ar" ? a.surah.name : `${a.surah.englishName} (${a.surah.name})` )).filter(Boolean))].join(" • ");
-    const trDir = isRtlLangCode(tLang) ? "rtl" : "ltr";
-
-    let itemsHtml = "";
-    ayahs.forEach((a, idx) => {
-      const sNum = a.surah ? a.surah.number : 1;
-      if (a.numberInSurah === 1) {
-        const sHead = tLang === "ar"
-          ? ((a.surah && a.surah.name) || "")
-          : `${(a.surah && a.surah.englishName) || ""} — ${(a.surah && a.surah.name) || ""}`;
-        itemsHtml += `<div class="qr-surah-banner">${U.escapeHtml(sHead)}</div>`;
-        if (sNum !== 1 && sNum !== 9) {
-          itemsHtml += `<div class="qr-bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`;
-        }
-      }
-      const arTxt = stripLeadingBismillah(a.text, sNum, a.numberInSurah);
-      const trItem = trAyahs[idx];
-      const trTxt = trItem ? trItem.text : "";
-      itemsHtml += `
-        <div class="qr-trans-row">
-          <div class="qr-trans-ar" style="font-size:${quranFontRem}rem;">
-            ${U.escapeHtml(arTxt)} <span class="qr-ayah-num">﴿${toArabicIndicDigits(a.numberInSurah)}﴾</span>
-          </div>
-          ${trTxt ? `<div class="qr-trans-txt" dir="${trDir}"><strong>[${sNum}:${a.numberInSurah}]</strong> ${U.escapeHtml(trTxt)}</div>` : ""}
-        </div>`;
-    });
-
-    return `
-      <div class="qr-mushaf-page" dir="ltr">
-        <div class="qr-page-frame">
-          <div class="qr-page-meta" dir="${trDir}">
-            <span>${U.escapeHtml(surahNames)}</span>
-            <span>${U.escapeHtml(ui.juzLbl)} ${U.escapeHtml(juz)} • ${U.escapeHtml(ui.pageLbl)} ${pageNum} / 604</span>
-          </div>
-          <div class="qr-trans-list">${itemsHtml}</div>
-        </div>
-        <div class="qr-page-foot">— ${U.escapeHtml(ui.pageLbl)} ${pageNum} / 604 —</div>
-      </div>`;
-  }
-
-  let quranZenMode = (function () { try { return localStorage.getItem("nks_qr_zen") === "1"; } catch { return false; } })();
-  let quranFontManual = false;
-
   function fitQuranStageToViewport() {
-    const stage = document.getElementById("qr-book-stage");
-    if (!stage) return;
-    stage.scrollTop = 0;
-    const effectiveMode = quranViewMode || (currentLang === "ar" ? "book" : "trans");
-    // In Book (Mushaf) mode, auto-scale font & line-height so the FULL Mushaf page fits inside the available viewport height without scrolling!
-    if (effectiveMode !== "book" || quranFontManual) return;
-    const availH = stage.clientHeight;
-    if (!availH || availH < 180) return;
-    const flows = Array.from(stage.querySelectorAll(".qr-arabic-flow"));
-    const pages = Array.from(stage.querySelectorAll(".qr-mushaf-page"));
-    if (!flows.length || !pages.length) return;
-    const isMob = window.innerWidth <= 680;
-    let sz = isMob ? 1.42 : Math.min(1.62, quranFontRem || 1.5);
-    let lh = isMob ? 2.05 : 2.22;
-    const minSz = isMob ? 0.88 : 1.02;
-    const applySz = () => {
-      flows.forEach(el => {
-        el.style.fontSize = sz.toFixed(2) + "rem";
-        el.style.lineHeight = lh.toFixed(2);
-      });
-    };
-    applySz();
-    const targetH = availH - 12;
-    for (let step = 0; step < 26; step++) {
-      const maxPageH = Math.max(...pages.map(p => p.scrollHeight));
-      if (maxPageH <= targetH || sz <= minSz) break;
-      sz = Math.max(minSz, sz - 0.05);
-      lh = Math.max(1.72, lh - 0.04);
-      applySz();
-    }
+    if (window.__NKS_MOD_QURAN && typeof window.__NKS_MOD_QURAN.fitStage === "function") window.__NKS_MOD_QURAN.fitStage();
   }
-  const QR_ZEN_9 = {
-    nb: { on: "⛶ Fokus", off: "⤢ Verktøy", pageShort: (p) => `Side ${p} / 604` },
-    en: { on: "⛶ Focus", off: "⤢ Tools", pageShort: (p) => `Page ${p} / 604` },
-    ar: { on: "⛶ تركيز", off: "⤢ الأدوات", pageShort: (p) => `صفحة ${p} / 604` },
-    ur: { on: "⛶ فوکس", off: "⤢ ٹولز", pageShort: (p) => `صفحہ ${p} / 604` },
-    fa: { on: "⛶ تمرکز", off: "⤢ ابزارها", pageShort: (p) => `صفحه ${p} / 604` },
-    ps: { on: "⛶ تمرکز", off: "⤢ وسایل", pageShort: (p) => `پاڼه ${p} / 604` },
-    so: { on: "⛶ Diirad", off: "⤢ Qalab", pageShort: (p) => `Bogga ${p} / 604` },
-    tr: { on: "⛶ Odak", off: "⤢ Araçlar", pageShort: (p) => `Sayfa ${p} / 604` },
-    ku: { on: "⛶ Fokus", off: "⤢ Amûr", pageShort: (p) => `Rûpel ${p} / 604` }
-  };
-
-  function isWideQuranSpread() {
-    if (typeof window === "undefined") return false;
-    return window.innerWidth > 860 || (window.innerWidth >= 560 && window.innerWidth > window.innerHeight);
-  }
-
   function stepQuranPage(delta) {
-    const effectiveMode = quranViewMode || (currentLang === "ar" ? "book" : "trans");
-    const isSpread = effectiveMode === "book" && isWideQuranSpread();
-    const step = isSpread ? (delta > 0 ? 2 : -2) : (delta > 0 ? 1 : -1);
-    let target = quranPage + step;
-    if (isSpread && target > 1 && target % 2 === 0) target = delta > 0 ? target + 1 : target - 1;
-    quranPage = Math.max(1, Math.min(604, target));
-    quranLastFlipDir = delta > 0 ? "next" : "prev";
-    localStorage.setItem("nks_quran_last_page", String(quranPage));
-    renderQuranReaderModal();
+    if (window.__NKS_MOD_QURAN && typeof window.__NKS_MOD_QURAN.stepPage === "function") window.__NKS_MOD_QURAN.stepPage(delta);
   }
-
-  let _amiriFontLoaded = false;
-  function ensureAmiriQuranFont() {
-    if (_amiriFontLoaded) return;
-    _amiriFontLoaded = true;
-    const lnk = document.createElement("link");
-    lnk.rel = "stylesheet";
-    lnk.href = "https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap";
-    document.head.appendChild(lnk);
-  }
-
-  const QURAN_JUZ_PAGES = [1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
-  const QURAN_RECITERS = [
-    { id: "ar.alafasy", name: "مشاري العفاسي — Mishary Alafasy" },
-    { id: "ar.husary", name: "محمود خليل الحصري — Al-Husary" },
-    { id: "ar.minshawi", name: "محمد صديق المنشاوي — Al-Minshawi" },
-    { id: "ar.abdurrahmaansudais", name: "عبد الرحمن السديس — Al-Sudais" }
-  ];
-  const QURAN_PLUS_I18N = {"nb": {"juzLbl": "Juz", "reciterLbl": "Resitatør", "repeatOn": "🔁 Gjenta: PÅ", "repeatOff": "🔁 Gjenta", "speedLbl": "Hastighet", "themeCream": "📜 Krem", "themeSepia": "🌅 Sepia", "themeNight": "🌙 Natt", "searchPh": "🔎 Søk surah (f.eks. Kahf, Yasin, Mulk)...", "quickLbl": "Hurtigvalg:", "qKahf": "Al-Kahf", "qMulk": "Al-Mulk", "qYasin": "Ya-Sin", "qKursi": "Ayat al-Kursi", "qAmma": "Juz Amma", "bmSave": "🔖 Lagre bokmerke", "bmTitle": "Bokmerker", "bmSavedToast": "✅ Bokmerke lagret!", "khTitle": "Khatmah-fremdrift", "khRem": "sider igjen til fullført Khatmah (ca. {d} sider/dag i 30 dager)", "syHead": "📖 Ukens pensum i Koranskolen", "syOpenBtn": "🔊 Åpne ukens surah i Koranen med lyd"}, "en": {"juzLbl": "Juz", "reciterLbl": "Reciter", "repeatOn": "🔁 Repeat: ON", "repeatOff": "🔁 Repeat", "speedLbl": "Speed", "themeCream": "📜 Cream", "themeSepia": "🌅 Sepia", "themeNight": "🌙 Night", "searchPh": "🔎 Filter surah (e.g. Kahf, Yasin, Mulk)...", "quickLbl": "Quick Picks:", "qKahf": "Al-Kahf", "qMulk": "Al-Mulk", "qYasin": "Ya-Sin", "qKursi": "Ayat al-Kursi", "qAmma": "Juz Amma", "bmSave": "🔖 Save Bookmark", "bmTitle": "Bookmarks", "bmSavedToast": "✅ Bookmark saved!", "khTitle": "Khatmah Progress", "khRem": "pages remaining for Khatmah (~{d} pages/day for 30 days)", "syHead": "📖 This Week's Quran School Assignment", "syOpenBtn": "🔊 Open Weekly Surah in Mushaf with Audio"}, "ar": {"juzLbl": "الجزء", "reciterLbl": "القارئ", "repeatOn": "🔁 تكرار: مفعّل", "repeatOff": "🔁 تكرار للحفظ", "speedLbl": "السرعة", "themeCream": "📜 كريمي", "themeSepia": "🌅 دافئ", "themeNight": "🌙 ليلي", "searchPh": "🔎 ابحث عن سورة (مثال: الكهف، الملك، يس)...", "quickLbl": "أوراد وسور سريعة:", "qKahf": "الكهف", "qMulk": "الملك", "qYasin": "يس", "qKursi": "آية الكرسي", "qAmma": "جزء عمّ", "bmSave": "🔖 حفظ علامة هنا", "bmTitle": "العلامات المحفوظة", "bmSavedToast": "✅ تم حفظ العلامة المرجعية!", "khTitle": "متابع الختمة", "khRem": "صفحة متبقية لإتمام الختمة (بمعدل ~{d} صفحة يومياً لشهر)", "syHead": "📖 مقرر الأسبوع لطلاب مدرسة القرآن", "syOpenBtn": "🔊 افتح سورة المقرر في المصحف مع التلاوة"}, "so": {"juzLbl": "Juz", "reciterLbl": "Qari", "repeatOn": "🔁 Ku-celin: SHIDAN", "repeatOff": "🔁 Ku-celin", "speedLbl": "Xawaare", "themeCream": "📜 Caadi", "themeSepia": "🌅 Diirran", "themeNight": "🌙 Habeen", "searchPh": "🔎 Raadi suurad (Kahf, Mulk, Yasin)...", "quickLbl": "Xulasho degdeg:", "qKahf": "Al-Kahf", "qMulk": "Al-Mulk", "qYasin": "Ya-Sin", "qKursi": "Aayatul Kursi", "qAmma": "Juz Camma", "bmSave": "🔖 Calaamadee", "bmTitle": "Calaamadaha", "bmSavedToast": "✅ Waa la calaamadeeyay!", "khTitle": "Horumarka Khatmada", "khRem": "bog ayaa ka haray Khatmada (~{d} bog/maalin)", "syHead": "📖 Casharka Usbuuca ee Dugsiga Quraanka", "syOpenBtn": "🔊 Fur Suuradda Casharka Cod leh"}, "tr": {"juzLbl": "Cüz", "reciterLbl": "Kâri", "repeatOn": "🔁 Tekrar: AÇIK", "repeatOff": "🔁 Tekrar", "speedLbl": "Hız", "themeCream": "📜 Krem", "themeSepia": "🌅 Sepya", "themeNight": "🌙 Gece", "searchPh": "🔎 Sure ara (Kehf, Mülk, Yasin)...", "quickLbl": "Hızlı Seçim:", "qKahf": "Kehf", "qMulk": "Mülk", "qYasin": "Yasin", "qKursi": "Âyetel Kürsî", "qAmma": "Amme Cüzü", "bmSave": "🔖 Yer İmi Ekle", "bmTitle": "Yer İmleri", "bmSavedToast": "✅ Yer imi kaydedildi!", "khTitle": "Hatim İlerlemesi", "khRem": "sayfa kaldı (~günde {d} sayfa / 30 gün)", "syHead": "📖 Kur'an Okulu Haftalık Ödevi", "syOpenBtn": "🔊 Haftalık Sureyi Sesli Aç"}, "ku": {"juzLbl": "Cuz", "reciterLbl": "Xwendevan", "repeatOn": "🔁 Dubare: VEKIRÎ", "repeatOff": "🔁 Dubare", "speedLbl": "Lez", "themeCream": "📜 Krem", "themeSepia": "🌅 Germ", "themeNight": "🌙 Şev", "searchPh": "🔎 Li sûreyê bigere (Kehf, Mulk, Yasîn)...", "quickLbl": "Hilbijartina Bilez:", "qKahf": "Kehf", "qMulk": "Mulk", "qYasin": "Yasîn", "qKursi": "Ayeta Kursî", "qAmma": "Cuzê Emme", "bmSave": "🔖 Nîşan Tomar bike", "bmTitle": "Nîşanên Tomarkirî", "bmSavedToast": "✅ Nîşan hat tomarkirin!", "khTitle": "Pêşveçûna Xetmê", "khRem": "rûpel mane (~{d} rûpel/roj)", "syHead": "📖 Dersa Hefteyê ya Dibistana Quranê", "syOpenBtn": "🔊 Sûreya Dersê bi Deng Veke"}, "ur": {"juzLbl": "پارہ", "reciterLbl": "قاری", "repeatOn": "🔁 تکرار: جاری", "repeatOff": "🔁 تکرار برائے حفظ", "speedLbl": "رفتار", "themeCream": "📜 کریم", "themeSepia": "🌅 سیپیا", "themeNight": "🌙 نائٹ", "searchPh": "🔎 سورت تلاش کریں (کہف، ملک، یٰس)...", "quickLbl": "فوری سورتیں:", "qKahf": "الکہف", "qMulk": "الملک", "qYasin": "یٰس", "qKursi": "آیت الکرسی", "qAmma": "پارہ عمّ", "bmSave": "🔖 بک مارک محفوظ کریں", "bmTitle": "محفوظ بک مارکس", "bmSavedToast": "✅ بک مارک محفوظ ہو گیا!", "khTitle": "ختمِ قرآن پیشرفت", "khRem": "صفحات باقی ہیں (30 دن کے لیے ~{d} صفحات روزانہ)", "syHead": "📖 قرآن اسکول کا ہفتہ وار سبق", "syOpenBtn": "🔊 ہفتہ وار سورت تلاوت کے ساتھ کھولیں"}, "fa": {"juzLbl": "جزء", "reciterLbl": "قاری", "repeatOn": "🔁 تکرار: فعال", "repeatOff": "🔁 تکرار برای حفظ", "speedLbl": "سرعت", "themeCream": "📜 کرم", "themeSepia": "🌅 گرم", "themeNight": "🌙 شب", "searchPh": "🔎 جستجوی سوره (کهف، ملک، یس)...", "quickLbl": "دسترسی سریع:", "qKahf": "کهف", "qMulk": "ملک", "qYasin": "یس", "qKursi": "آیت‌الکرسی", "qAmma": "جزء عمّ", "bmSave": "🔖 ذخیره نشانک", "bmTitle": "نشانک‌های من", "bmSavedToast": "✅ نشانک ذخیره شد!", "khTitle": "پیشرفت ختم قرآن", "khRem": "صفحه باقی‌مانده (حدود {d} صفحه در روز)", "syHead": "📖 درس هفته مکتب قرآن", "syOpenBtn": "🔊 باز کردن سوره هفته با تلاوت"}, "ps": {"juzLbl": "سپاره", "reciterLbl": "قاري", "repeatOn": "🔁 تکرار: فعال", "repeatOff": "🔁 تکرار د حفظ لپاره", "speedLbl": "چټکتیا", "themeCream": "📜 کریم", "themeSepia": "🌅 تود", "themeNight": "🌙 شپه", "searchPh": "🔎 سورت ولټوئ (کهف، ملک، یس)...", "quickLbl": "چټک سورتونه:", "qKahf": "کهف", "qMulk": "ملک", "qYasin": "یس", "qKursi": "آیت الکرسي", "qAmma": "دېرشمه سپاره", "bmSave": "🔖 نښه خوندي کړئ", "bmTitle": "خوندي شوې نښې", "bmSavedToast": "✅ نښه خوندي شوه!", "khTitle": "د ختم پرمختګ", "khRem": "مخونه پاتې دي (په ۳۰ ورځو کې ~{d} مخه/ورځ)", "syHead": "📖 د قرآن مدرسې د اونۍ درس", "syOpenBtn": "🔊 د اونۍ سورت له تلاوت سره خلاص کړئ"}};
-
-  let quranReciter = localStorage.getItem("nks_qr_reciter") || "ar.alafasy";
-  let quranAudioLoop = false;
-  let quranAudioSpeed = Number(localStorage.getItem("nks_qr_speed") || "1") || 1;
-  let quranTheme = localStorage.getItem("nks_qr_theme") || "cream"; // cream | sepia | night
-  let quranSurahQuery = "";
-
-  function loadQuranBookmarks() {
-    try {
-      const arr = JSON.parse(localStorage.getItem("nks_qr_bookmarks_v1") || "[]");
-      return Array.isArray(arr) ? arr : [];
-    } catch { return []; }
-  }
-  function saveQuranBookmarks(arr) {
-    try { localStorage.setItem("nks_qr_bookmarks_v1", JSON.stringify(arr.slice(0, 12))); } catch {}
-  }
-
   function openQuranAtPage(pageNum, enableAudio) {
-    quranPage = Math.max(1, Math.min(604, parseInt(pageNum, 10) || 1));
-    localStorage.setItem("nks_quran_last_page", String(quranPage));
-    if (enableAudio) quranShowAudio = true;
+    quranState.page = Math.max(1, Math.min(604, parseInt(pageNum, 10) || 1));
+    localStorage.setItem("nks_quran_last_page", String(quranState.page));
+    if (enableAudio) quranState.showAudio = true;
     openModal("modal-quran-reader");
   }
   window.NKS_OPEN_QURAN_AT = openQuranAtPage;
-
-  async function renderQuranReaderModal() {
-    ensureAmiriQuranFont();
-    updateQuranReaderLabels();
+  function renderQuranReaderModal() {
+    if (window.__NKS_MOD_QURAN && typeof window.__NKS_MOD_QURAN.render === "function") {
+      return window.__NKS_MOD_QURAN.render();
+    }
     const body = document.getElementById("quran-reader-body");
-    if (!body) return;
-
-    const ui = getQuranUi();
-    const qp = QURAN_PLUS_I18N[currentLang] || QURAN_PLUS_I18N.nb;
-    const effectiveMode = quranViewMode || (currentLang === "ar" ? "book" : "trans");
-    const activeTLang = quranTransLang || currentLang;
-    const tCfg = QURAN_LANG_EDITIONS[activeTLang] || QURAN_LANG_EDITIONS.en;
-    const curSurah = getSurahForPage(quranPage);
-    const isSpread = effectiveMode === "book" && isWideQuranSpread();
-    let curJuz = 1;
-    for (let ji = 0; ji < QURAN_JUZ_PAGES.length; ji++) {
-      if (quranPage >= QURAN_JUZ_PAGES[ji]) curJuz = ji + 1;
-    }
-
-    const extBtn = document.getElementById("btn-open-quran-external");
-    if (extBtn) {
-      extBtn.href = tCfg.qcom(quranPage);
-      extBtn.textContent = ui.openQcom;
-    }
-
-    const qSq = quranSurahQuery.trim().toLowerCase();
-    const matchingSurahs = qSq
-      ? QURAN_SURAHS.filter(s => `${s[0]} ${s[1]} ${s[2]}`.toLowerCase().includes(qSq))
-      : QURAN_SURAHS;
-
-    const surahOptions = (matchingSurahs.length ? matchingSurahs : QURAN_SURAHS).map(s =>
-      `<option value="${s[3]}" ${s[0] === curSurah[0] ? "selected" : ""}>${s[0]}. ${U.escapeHtml(isRtlLangCode(currentLang) ? s[1] : `${s[2]} – ${s[1]}`)}</option>`
-    ).join("");
-
-    const juzOptions = QURAN_JUZ_PAGES.map((pg, idx) =>
-      `<option value="${pg}" ${idx + 1 === curJuz ? "selected" : ""}>${U.escapeHtml(qp.juzLbl)} ${idx + 1}</option>`
-    ).join("");
-
-    const reciterOptions = QURAN_RECITERS.map(rc =>
-      `<option value="${rc.id}" ${rc.id === quranReciter ? "selected" : ""}>${U.escapeHtml(rc.name)}</option>`
-    ).join("");
-
-    const langOptions = Object.keys(QURAN_LANG_EDITIONS).map(k =>
-      `<option value="${k}" ${k === activeTLang ? "selected" : ""}>${U.escapeHtml(QURAN_LANG_EDITIONS[k].label)}</option>`
-    ).join("");
-
-    const bookmarks = loadQuranBookmarks();
-    const khPct = Math.max(1, Math.min(100, Math.round((quranPage / 604) * 100)));
-    const khRemPages = Math.max(0, 604 - quranPage);
-    const khDaily = Math.max(1, Math.ceil(khRemPages / 30));
-    const audioSrc = `https://cdn.islamic.network/quran/audio-surah/128/${encodeURIComponent(quranReciter)}/${curSurah[0]}.mp3`;
-    const shellSig = `${effectiveMode}::${isSpread ? 2 : 1}::${currentLang}::${activeTLang}::${quranShowAudio ? 1 : 0}::${quranReciter}::${bookmarks.length}`;
-    const existingStage = document.getElementById("qr-book-stage");
-    const canUpdateInPlace = Boolean(existingStage && body.dataset.qrShellSig === shellSig);
-
-    if (canUpdateInPlace) {
-      // Preserve reader viewport & scroll position seamlessly without destroying toolbar or <audio>!
-      const prevH = existingStage.offsetHeight || 420;
-      existingStage.style.minHeight = Math.max(420, prevH) + "px";
-      existingStage.classList.add("is-page-loading");
-      const pgInp = document.getElementById("qr-page-input");
-      if (pgInp) pgInp.value = String(quranPage);
-      const sSel = document.getElementById("qr-surah-select");
-      if (sSel) sSel.value = String(curSurah[3]);
-      const jSel = document.getElementById("qr-juz-select");
-      if (jSel) jSel.value = String(QURAN_JUZ_PAGES[curJuz - 1] || 1);
-      const prevB = document.getElementById("qr-btn-prev");
-      const nextB = document.getElementById("qr-btn-next");
-      const topPrevB = document.getElementById("qr-top-prev");
-      const topNextB = document.getElementById("qr-top-next");
-      const topPill = document.getElementById("qr-top-page-pill");
-      const z9i = QR_ZEN_9[currentLang] || QR_ZEN_9.nb;
-      if (prevB) prevB.disabled = quranPage <= 1;
-      if (nextB) nextB.disabled = quranPage >= 604;
-      if (topPrevB) topPrevB.disabled = quranPage <= 1;
-      if (topNextB) topNextB.disabled = quranPage >= 604;
-      if (topPill) topPill.textContent = z9i.pageShort(quranPage);
-      const khPctEl = document.getElementById("qr-kh-pct");
-      const khRemEl = document.getElementById("qr-kh-rem");
-      const khFillEl = document.getElementById("qr-kh-fill");
-      if (khPctEl) khPctEl.textContent = `${khPct}% (${quranPage}/604)`;
-      if (khRemEl) khRemEl.textContent = String(khRemPages) + " " + qp.khRem.replace("{d}", String(khDaily));
-      if (khFillEl) khFillEl.style.width = `${khPct}%`;
-      const audEl = document.getElementById("qr-surah-audio");
-      const audLbl = document.getElementById("qr-audio-surah-lbl");
-      if (audLbl) audLbl.textContent = `${ui.audioLbl} — ${curSurah[1]}`;
-      if (audEl && audEl.dataset.surahNum !== String(curSurah[0])) {
-        const wasPlaying = !audEl.paused;
-        audEl.dataset.surahNum = String(curSurah[0]);
-        audEl.src = audioSrc;
-        try { audEl.playbackRate = quranAudioSpeed; } catch {}
-        if (wasPlaying) { try { audEl.play().catch(() => {}); } catch {} }
-      }
-    } else {
-      body.dataset.qrShellSig = shellSig;
-      body.innerHTML = `
-      <div class="qr-toolbar">
-        <div class="qr-toolbar-group">
-          <button type="button" class="btn ${effectiveMode === "book" ? "btn-primary" : "btn-outline"} btn-sm" id="qr-mode-book">${U.escapeHtml(ui.modeBook)}</button>
-          <button type="button" class="btn ${effectiveMode === "trans" ? "btn-primary" : "btn-outline"} btn-sm" id="qr-mode-trans">${U.escapeHtml(ui.modeTrans)}</button>
-        </div>
-        <div class="qr-toolbar-group">
-          <input type="search" id="qr-surah-search" class="form-control" value="${U.escapeHtml(quranSurahQuery)}" placeholder="${U.escapeHtml(qp.searchPh)}" style="width:160px;padding:4px 8px;font-size:0.78rem;" />
-          <select id="qr-surah-select" aria-label="${U.escapeHtml(ui.surahLbl)}">${surahOptions}</select>
-          <select id="qr-juz-select" aria-label="${U.escapeHtml(qp.juzLbl)}">${juzOptions}</select>
-          <label style="font-size:0.82rem;font-weight:700;display:inline-flex;align-items:center;gap:4px;">
-            ${U.escapeHtml(ui.pageLbl)}:
-            <input type="number" id="qr-page-input" min="1" max="604" value="${quranPage}" style="width:62px;" />
-            <span style="opacity:0.7;">/ 604</span>
-          </label>
-        </div>
-        ${effectiveMode === "trans" ? `<select id="qr-trans-lang-select">${langOptions}</select>` : ""}
-        <div class="qr-spacer"></div>
-        <div class="qr-toolbar-group">
-          <button type="button" class="btn ${quranTheme === "cream" ? "btn-primary" : "btn-outline"} btn-sm qr-theme-btn" data-qr-theme="cream" title="${U.escapeHtml(qp.themeCream)}">📜</button>
-          <button type="button" class="btn ${quranTheme === "sepia" ? "btn-primary" : "btn-outline"} btn-sm qr-theme-btn" data-qr-theme="sepia" title="${U.escapeHtml(qp.themeSepia)}">🌅</button>
-          <button type="button" class="btn ${quranTheme === "night" ? "btn-primary" : "btn-outline"} btn-sm qr-theme-btn" data-qr-theme="night" title="${U.escapeHtml(qp.themeNight)}">🌙</button>
-          <button type="button" class="btn btn-outline btn-sm" id="qr-font-dec" title="A-">A-</button>
-          <button type="button" class="btn btn-outline btn-sm" id="qr-font-inc" title="A+">A+</button>
-          <button type="button" class="btn btn-outline btn-sm" id="qr-add-bookmark" title="${U.escapeHtml(qp.bmSave)}">🔖</button>
-          <button type="button" class="btn ${quranShowAudio ? "btn-gold" : "btn-outline"} btn-sm" id="qr-toggle-audio">🔊</button>
-        </div>
-      </div>
-
-      <div class="qr-quick-bar">
-        <span class="qr-quick-lbl">${U.escapeHtml(qp.quickLbl)}</span>
-        <button type="button" class="qr-quick-chip" data-qr-jump="293">${U.escapeHtml(qp.qKahf)}</button>
-        <button type="button" class="qr-quick-chip" data-qr-jump="562">${U.escapeHtml(qp.qMulk)}</button>
-        <button type="button" class="qr-quick-chip" data-qr-jump="440">${U.escapeHtml(qp.qYasin)}</button>
-        <button type="button" class="qr-quick-chip" data-qr-jump="42">${U.escapeHtml(qp.qKursi)}</button>
-        <button type="button" class="qr-quick-chip" data-qr-jump="582">${U.escapeHtml(qp.qAmma)}</button>
-      </div>
-
-      <div class="qr-khatmah-bar">
-        <div class="qr-khatmah-meta">
-          <strong>📖 ${U.escapeHtml(qp.khTitle)}: <span id="qr-kh-pct" dir="ltr">${khPct}% (${quranPage}/604)</span></strong>
-          <span id="qr-kh-rem">${U.escapeHtml(String(khRemPages) + " " + qp.khRem.replace("{d}", String(khDaily)))}</span>
-        </div>
-        <div class="qr-khatmah-track"><div class="qr-khatmah-fill" id="qr-kh-fill" style="width:${khPct}%;"></div></div>
-        ${bookmarks.length ? `
-          <div class="qr-bm-row">
-            <span class="qr-quick-lbl">🔖 ${U.escapeHtml(qp.bmTitle)}:</span>
-            ${bookmarks.map((bm, bi) => `
-              <span class="qr-bm-pill">
-                <button type="button" class="qr-bm-go" data-qr-jump="${bm.page}">${U.escapeHtml(bm.label)} (${bm.page})</button>
-                <button type="button" class="qr-bm-del" data-bm-idx="${bi}" aria-label="Remove">&times;</button>
-              </span>`).join("")}
-          </div>` : ""}
-      </div>
-
-      ${quranShowAudio ? `
-        <div class="qr-audio-bar">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;justify-content:space-between;">
-            <span id="qr-audio-surah-lbl" style="font-size:0.84rem;font-weight:700;color:var(--andalus-deep);">${U.escapeHtml(ui.audioLbl)} — ${U.escapeHtml(curSurah[1])}</span>
-            <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <select id="qr-reciter-select" aria-label="${U.escapeHtml(qp.reciterLbl)}" style="font-size:0.78rem;padding:3px 7px;border-radius:7px;border:1px solid #cbd7e6;">${reciterOptions}</select>
-              <button type="button" class="btn ${quranAudioLoop ? "btn-gold" : "btn-outline"} btn-sm" id="qr-audio-loop" style="padding:3px 8px;font-size:0.76rem;">${U.escapeHtml(quranAudioLoop ? qp.repeatOn : qp.repeatOff)}</button>
-              <select id="qr-audio-speed" aria-label="${U.escapeHtml(qp.speedLbl)}" style="font-size:0.78rem;padding:3px 6px;border-radius:7px;border:1px solid #cbd7e6;">
-                <option value="0.75" ${quranAudioSpeed === 0.75 ? "selected" : ""}>0.75x</option>
-                <option value="1" ${quranAudioSpeed === 1 ? "selected" : ""}>1.0x</option>
-                <option value="1.25" ${quranAudioSpeed === 1.25 ? "selected" : ""}>1.25x</option>
-              </select>
-            </div>
-          </div>
-          <audio id="qr-surah-audio" data-surah-num="${curSurah[0]}" controls preload="none" ${quranAudioLoop ? "loop" : ""} src="${safeHref(audioSrc)}" style="width:100%;"></audio>
-        </div>` : ""}
-
-      <div class="qr-top-nav-bar" id="qr-top-nav-bar">
-        <button type="button" class="btn btn-primary btn-sm qr-top-nav-btn" id="qr-top-prev" ${quranPage <= 1 ? "disabled" : ""}>${U.escapeHtml(ui.prevPage)}</button>
-        <span class="qr-top-page-pill" id="qr-top-page-pill" dir="ltr">${U.escapeHtml((QR_ZEN_9[currentLang] || QR_ZEN_9.nb).pageShort(quranPage))}</span>
-        <button type="button" class="btn btn-primary btn-sm qr-top-nav-btn" id="qr-top-next" ${quranPage >= 604 ? "disabled" : ""}>${U.escapeHtml(ui.nextPage)}</button>
-        <button type="button" class="btn btn-outline btn-sm btn-qr-mob-tools" id="qr-btn-mob-tools" aria-expanded="false">${U.escapeHtml((MOBILE_UI_9[currentLang] || MOBILE_UI_9.nb).qrTools)}</button>
-        <button type="button" class="btn ${quranZenMode ? "btn-gold" : "btn-outline"} btn-sm qr-zen-btn" id="qr-btn-zen" aria-pressed="${quranZenMode ? "true" : "false"}">${U.escapeHtml(quranZenMode ? (QR_ZEN_9[currentLang] || QR_ZEN_9.nb).off : (QR_ZEN_9[currentLang] || QR_ZEN_9.nb).on)}</button>
-      </div>
-
-      <div class="qr-book-stage qr-theme-${U.escapeHtml(quranTheme)}" id="qr-book-stage">
-        <div style="text-align:center;padding:48px 16px;font-weight:700;color:var(--andalus-deep);">
-          📖 ${U.escapeHtml(ui.loading)}
-        </div>
-      </div>
-
-      <div class="qr-nav-bar">
-        <button type="button" class="btn btn-primary btn-sm" id="qr-btn-prev" ${quranPage <= 1 ? "disabled" : ""}>${U.escapeHtml(ui.prevPage)}</button>
-        <span style="font-size:0.8rem;color:var(--ink-muted);text-align:center;">${U.escapeHtml(ui.swipeHint)}</span>
-        <button type="button" class="btn btn-primary btn-sm" id="qr-btn-next" ${quranPage >= 604 ? "disabled" : ""}>${U.escapeHtml(ui.nextPage)}</button>
-      </div>
-    `;
-
-    // Bind toolbar, reciter, speed, repeat, theme, bookmarks & navigation controls
-    const qrAudioEl = document.getElementById("qr-surah-audio");
-    if (qrAudioEl) {
-      try { qrAudioEl.playbackRate = quranAudioSpeed; } catch {}
-      qrAudioEl.addEventListener("play", () => {
-        stopAdhanAudio();
-        if (window.NKS_INTERACTIVE_GUIDES && typeof window.NKS_INTERACTIVE_GUIDES.stopAudio === "function") {
-          try { window.NKS_INTERACTIVE_GUIDES.stopAudio(); } catch {}
-        }
-      });
-    }
-    const recSel = document.getElementById("qr-reciter-select");
-    if (recSel) recSel.addEventListener("change", (e) => {
-      quranReciter = e.target.value || "ar.alafasy";
-      try { localStorage.setItem("nks_qr_reciter", quranReciter); } catch {}
-      renderQuranReaderModal();
+    if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji(getQuranUi().modalTitle));
+    ensureAppModule("quran", "js/mod-quran-reader.js?v=11.60", () => !!window.__NKS_MOD_QURAN).then((ok) => {
+      const m = document.getElementById("modal-quran-reader");
+      if (ok && m && m.classList.contains("open")) window.__NKS_MOD_QURAN.render();
+      else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
     });
-    const loopBtn = document.getElementById("qr-audio-loop");
-    if (loopBtn) loopBtn.addEventListener("click", () => {
-      quranAudioLoop = !quranAudioLoop;
-      const aud = document.getElementById("qr-surah-audio");
-      if (aud) aud.loop = quranAudioLoop;
-      loopBtn.textContent = quranAudioLoop ? qp.repeatOn : qp.repeatOff;
-      loopBtn.classList.toggle("btn-gold", quranAudioLoop);
-      loopBtn.classList.toggle("btn-outline", !quranAudioLoop);
-    });
-    const spdSel = document.getElementById("qr-audio-speed");
-    if (spdSel) spdSel.addEventListener("change", (e) => {
-      quranAudioSpeed = Number(e.target.value) || 1;
-      try { localStorage.setItem("nks_qr_speed", String(quranAudioSpeed)); } catch {}
-      const aud = document.getElementById("qr-surah-audio");
-      if (aud) { try { aud.playbackRate = quranAudioSpeed; } catch {} }
-    });
-    const sSearch = document.getElementById("qr-surah-search");
-    if (sSearch) sSearch.addEventListener("input", () => {
-      quranSurahQuery = sSearch.value;
-      const qLow = quranSurahQuery.trim().toLowerCase();
-      const matches = qLow ? QURAN_SURAHS.filter(s => `${s[0]} ${s[1]} ${s[2]}`.toLowerCase().includes(qLow)) : QURAN_SURAHS;
-      const sSel = document.getElementById("qr-surah-select");
-      if (sSel) {
-        const list = matches.length ? matches : QURAN_SURAHS;
-        sSel.innerHTML = list.map(s =>
-          `<option value="${s[3]}" ${s[0] === curSurah[0] ? "selected" : ""}>${s[0]}. ${U.escapeHtml(isRtlLangCode(currentLang) ? s[1] : `${s[2]} – ${s[1]}`)}</option>`
-        ).join("");
-      }
-    });
-    body.querySelectorAll(".qr-theme-btn").forEach(btn => btn.addEventListener("click", () => {
-      quranTheme = btn.dataset.qrTheme || "cream";
-      try { localStorage.setItem("nks_qr_theme", quranTheme); } catch {}
-      const stg = document.getElementById("qr-book-stage");
-      if (stg) {
-        stg.classList.remove("qr-theme-cream", "qr-theme-sepia", "qr-theme-night");
-        stg.classList.add("qr-theme-" + quranTheme);
-      }
-      body.querySelectorAll(".qr-theme-btn").forEach(b => {
-        const isAct = (b.dataset.qrTheme || "cream") === quranTheme;
-        b.classList.toggle("active", isAct);
-      });
-    }));
-    body.querySelectorAll("[data-qr-jump]").forEach(btn => btn.addEventListener("click", () => {
-      quranPage = Math.max(1, Math.min(604, parseInt(btn.dataset.qrJump, 10) || 1));
-      localStorage.setItem("nks_quran_last_page", String(quranPage));
-      renderQuranReaderModal();
-    }));
-    const addBmBtn = document.getElementById("qr-add-bookmark");
-    if (addBmBtn) addBmBtn.addEventListener("click", () => {
-      const list = loadQuranBookmarks().filter(x => x.page !== quranPage);
-      list.unshift({ page: quranPage, label: isRtlLangCode(currentLang) ? curSurah[1] : curSurah[2] });
-      saveQuranBookmarks(list);
-      if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(qp.bmSavedToast, "success", 2800);
-      renderQuranReaderModal();
-    });
-    body.querySelectorAll(".qr-bm-del").forEach(btn => btn.addEventListener("click", () => {
-      const idx = Number(btn.dataset.bmIdx);
-      const list = loadQuranBookmarks();
-      if (idx >= 0 && idx < list.length) {
-        list.splice(idx, 1);
-        saveQuranBookmarks(list);
-        renderQuranReaderModal();
-      }
-    }));
-
-    document.getElementById("qr-mode-book").addEventListener("click", () => { quranViewMode = "book"; renderQuranReaderModal(); });
-    document.getElementById("qr-mode-trans").addEventListener("click", () => { quranViewMode = "trans"; renderQuranReaderModal(); });
-    document.getElementById("qr-surah-select").addEventListener("change", (e) => {
-      quranPage = Math.max(1, Math.min(604, parseInt(e.target.value, 10) || 1));
-      quranLastFlipDir = "next";
-      localStorage.setItem("nks_quran_last_page", String(quranPage));
-      renderQuranReaderModal();
-    });
-    const jSel = document.getElementById("qr-juz-select");
-    if (jSel) jSel.addEventListener("change", (e) => {
-      quranPage = Math.max(1, Math.min(604, parseInt(e.target.value, 10) || 1));
-      quranLastFlipDir = "next";
-      localStorage.setItem("nks_quran_last_page", String(quranPage));
-      renderQuranReaderModal();
-    });
-    document.getElementById("qr-page-input").addEventListener("change", (e) => {
-      quranPage = Math.max(1, Math.min(604, parseInt(e.target.value, 10) || 1));
-      quranLastFlipDir = "next";
-      localStorage.setItem("nks_quran_last_page", String(quranPage));
-      renderQuranReaderModal();
-    });
-    const tSel = document.getElementById("qr-trans-lang-select");
-    if (tSel) tSel.addEventListener("change", (e) => { quranTransLang = e.target.value; renderQuranReaderModal(); });
-    const applyQuranFontLive = (delta) => {
-      quranFontManual = true;
-      quranFontRem = Math.max(0.92, Math.min(2.35, +(quranFontRem + delta).toFixed(2)));
-      try { localStorage.setItem("nks_qr_font", String(quranFontRem)); } catch {}
-      body.querySelectorAll(".qr-arabic-flow, .qr-trans-ar, .qr-ayah-ar").forEach(el => {
-        el.style.fontSize = quranFontRem + "rem";
-        el.style.lineHeight = "";
-      });
-    };
-    document.getElementById("qr-font-dec").addEventListener("click", () => applyQuranFontLive(-0.12));
-    document.getElementById("qr-font-inc").addEventListener("click", () => applyQuranFontLive(0.12));
-    document.getElementById("qr-toggle-audio").addEventListener("click", () => { quranShowAudio = !quranShowAudio; renderQuranReaderModal(); });
-    document.getElementById("qr-btn-prev").addEventListener("click", () => stepQuranPage(-1));
-    document.getElementById("qr-btn-next").addEventListener("click", () => stepQuranPage(1));
-    document.getElementById("qr-top-prev")?.addEventListener("click", () => stepQuranPage(-1));
-    document.getElementById("qr-top-next")?.addEventListener("click", () => stepQuranPage(1));
-    const qrModalWrap = document.getElementById("modal-quran-reader");
-    if (qrModalWrap) qrModalWrap.classList.toggle("is-qr-zen", !!quranZenMode);
-    const qrMobToolsBtn = document.getElementById("qr-btn-mob-tools");
-    if (qrMobToolsBtn) qrMobToolsBtn.addEventListener("click", () => {
-      const mEl = document.getElementById("modal-quran-reader");
-      if (!mEl) return;
-      const openNow = mEl.classList.toggle("is-qr-tools-open");
-      qrMobToolsBtn.setAttribute("aria-expanded", openNow ? "true" : "false");
-      qrMobToolsBtn.classList.toggle("btn-gold", openNow);
-      qrMobToolsBtn.classList.toggle("btn-outline", !openNow);
-      requestAnimationFrame(() => fitQuranStageToViewport());
-    });
-        const zenBtn = document.getElementById("qr-btn-zen");
-    if (zenBtn) zenBtn.addEventListener("click", () => {
-      quranZenMode = !quranZenMode;
-      try { localStorage.setItem("nks_qr_zen", quranZenMode ? "1" : "0"); } catch {}
-      const mEl = document.getElementById("modal-quran-reader");
-      if (mEl) mEl.classList.toggle("is-qr-zen", quranZenMode);
-      const z9 = QR_ZEN_9[currentLang] || QR_ZEN_9.nb;
-      zenBtn.textContent = quranZenMode ? z9.off : z9.on;
-      zenBtn.setAttribute("aria-pressed", quranZenMode ? "true" : "false");
-      zenBtn.classList.toggle("btn-gold", quranZenMode);
-      zenBtn.classList.toggle("btn-outline", !quranZenMode);
-      requestAnimationFrame(() => fitQuranStageToViewport());
-    });
-
-    // Touch swipe page flipping on mobile
-    const stageBind = document.getElementById("qr-book-stage");
-    let touchStartX = null;
-    let touchStartY = null;
-    if (stageBind) {
-      stageBind.addEventListener("touchstart", (ev) => {
-        if (ev.touches && ev.touches.length === 1) {
-          touchStartX = ev.touches[0].clientX;
-          touchStartY = ev.touches[0].clientY;
-        }
-      }, { passive: true });
-      stageBind.addEventListener("touchend", (ev) => {
-        if (touchStartX === null || !ev.changedTouches || !ev.changedTouches.length) return;
-        const dx = ev.changedTouches[0].clientX - touchStartX;
-        const dy = Math.abs(ev.changedTouches[0].clientY - (touchStartY || 0));
-        touchStartX = null;
-        touchStartY = null;
-        if (Math.abs(dx) > 60 && dy < 48) {
-          // In RTL Arabic book: swipe right => next page, swipe left => prev page
-          const isRtlBook = effectiveMode === "book" || isRtlLangCode(currentLang);
-          if (isRtlBook) stepQuranPage(dx > 0 ? 1 : -1);
-          else stepQuranPage(dx < 0 ? 1 : -1);
-        }
-      }, { passive: true });
-    }
-
-    } // end if (!canUpdateInPlace)
-
-    // Fetch & render Mushaf pages (scroll-locked & smooth!)
-    const stage = document.getElementById("qr-book-stage");
-    if (!stage) return;
-    const myToken = ++quranRenderToken;
-    const flipCls = quranLastFlipDir === "next" ? "qr-flip-next" : (quranLastFlipDir === "prev" ? "qr-flip-prev" : "");
-    quranLastFlipDir = "";
-
-    try {
-      if (effectiveMode === "book") {
-        if (isSpread && quranPage < 604) {
-          // Align spread: page 1 (Al-Fatihah) + page 2 (Al-Baqarah) OR odd right + even left
-          const rightP = quranPage;
-          const leftP = Math.min(604, quranPage + 1);
-          const [pRight, pLeft] = await Promise.all([
-            fetchQuranPageEdition(rightP, "quran-uthmani"),
-            fetchQuranPageEdition(leftP, "quran-uthmani")
-          ]);
-          if (myToken !== quranRenderToken) return;
-          stage.innerHTML = `<div class="qr-book-spread ${flipCls}">${buildMushafSinglePageHtml(pRight, rightP, ui)}${buildMushafSinglePageHtml(pLeft, leftP, ui)}</div>`;
-        } else {
-          const pData = await fetchQuranPageEdition(quranPage, "quran-uthmani");
-          if (myToken !== quranRenderToken) return;
-          stage.innerHTML = `<div class="qr-book-spread single-page ${flipCls}">${buildMushafSinglePageHtml(pData, quranPage, ui)}</div>`;
-        }
-      } else {
-        const [arData, trData] = await Promise.all([
-          fetchQuranPageEdition(quranPage, "quran-uthmani"),
-          fetchQuranPageEdition(quranPage, tCfg.edition).catch(() => fetchQuranPageEdition(quranPage, "en.sahih").catch(() => null))
-        ]);
-        if (myToken !== quranRenderToken) return;
-        stage.innerHTML = `<div class="qr-book-spread single-page ${flipCls}">${buildTranslationPageHtml(arData, trData, quranPage, ui, activeTLang)}</div>`;
-      }
-    } catch (err) {
-      if (myToken !== quranRenderToken) return;
-      stage.innerHTML = `
-        <div class="alert-box alert-warn" style="text-align:center;padding:22px;">
-          <p style="margin:0 0 12px;font-weight:700;">⚠️ ${U.escapeHtml(ui.errLoad)}</p>
-          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" id="qr-retry-btn">↻ ${U.escapeHtml(ui.retry)}</button>
-            <a href="${U.escapeHtml(tCfg.qcom(quranPage))}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">${U.escapeHtml(ui.openQcom)}</a>
-          </div>
-        </div>`;
-      const rb = document.getElementById("qr-retry-btn");
-      if (rb) rb.addEventListener("click", () => renderQuranReaderModal());
-    } finally {
-      if (myToken === quranRenderToken && stage) {
-        stage.classList.remove("is-page-loading");
-        stage.style.minHeight = "";
-        stage.scrollTop = 0;
-        requestAnimationFrame(() => fitQuranStageToViewport());
-      }
-    }
   }
-
   let qsShowAllArchive = false;
   let contactPreselectSubIdx = -1;
 
@@ -7890,906 +7087,30 @@ https://norkultursenter.no/` });
 
   let mosqueActiveTab = "current"; // "current" | "vision" | "plan"
 
-  const MOSQUE_PLAN_UI = {
-    nb: {
-      tabCurrent: "🕌 Dagens moské & Qibla",
-      tabVision: "🏗️ Fremtidsvisjon & plantegninger",
-      tabPlan: "📋 Gjennomføringsplan & faser",
-      calloutText: "Se hvordan vi planlegger å oppgradere hele moskeen i Strandgata 19 – med innvendig og utvendig planløsning samt faser.",
-      calloutBtnVision: "🏗️ Se fremtidige planer",
-      calloutBtnPlan: "📋 Se gjennomføringsplan",
-      visionBannerTitle: "Fremtidsvisjon – Nor Kultursenter Harstad etter helhetsoppgradering",
-      interiorTitle: "📐 Innvendig plantegning & romfordeling (etter oppgradering)",
-      exteriorTitle: "🏛️ Utvendig plan, fasade & tilgjengelighet",
-      schematicInteriorNote: "Illustrativ planoversikt – styret kan laste opp endelige arkitekttegninger/3D-bilder direkte fra kontrollpanelet.",
-      schematicExteriorNote: "Illustrativ fasadeskisse av senterbygget i Strandgata 19 – kan erstattes med arkitekttegning eller 3D-modell fra kontrollpanelet.",
-      zoomHint: "🔍 Klikk på tegningen for å åpne i full størrelse",
-      svgMenHall: "Hovedbønnesal (Menn)",
-      svgQibla: "Qibla 146° SØ",
-      svgWomenHall: "Bønnesal (Kvinner)",
-      svgWudu: "Oppvarmet Wudu & HC",
-      svgSchool: "Koranskolen (Klasserom)",
-      svgFamily: "Familierom & Kjøkken",
-      svgOffice: "Bibliotek & Kontor",
-      svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
-      svgRoof: "Tak, snøsikring & isolasjon",
-      svgSign: "NOR KULTURSENTER HARSTAD",
-      svgRamp: "Rampe / HC-inngang",
-      svgHeat: "Varmepumpe & Energi",
-      svgPark: "Parkering & Barnevogn",
-      interiorZones: [
-        { icon: "🕌", t: "Hovedbønnesal (Menn)", d: "Utvidet sal orientert mot Qibla (146° SØ) med akustikkplater, varm belysning, nytt teppe og moderne lydanlegg." },
-        { icon: "🧕", t: "Bønnesal for kvinner", d: "Skjermet, lys og komfortabel bønnesal med egen inngang, lydoverføring og rolig barnekrok." },
-        { icon: "💧", t: "Oppvarmede Wudu- & HC-rom", d: "Moderne, sklisikre og oppvarmede vaskerom for menn og kvinner, inkludert universelt utformet toalett." },
-        { icon: "📖", t: "Koranskolens klasserom", d: "Lyse undervisningsrom med tavler og ergonomiske pulter for barn og ungdom i helgene." },
-        { icon: "☕", t: "Familie-, ungdomsrom & kjøkken", d: "Fellesareal for sosialt samvær, foredrag, Ramadan-iftar og ungdomskvelder." },
-        { icon: "📚", t: "Bibliotek & administrasjon", d: "Stille lesehjørne med flerspråklig litteratur samt ryddig kontor for styret og rådgivning." }
-      ],
-      exteriorZones: [
-        { icon: "🏛️", t: "Bevaringsverdig fasade & tak", d: "Skånsom rehabilitering av byggets historiske fasade, taktekking og sikker snø-/vanndrenering." },
-        { icon: "❄️", t: "Arktisk isolasjon & oppvarming", d: "Etterisolering, nye energieffektive vinduer og varmepumper som gir lun varme og lavere strømregning." },
-        { icon: "♿", t: "Universell utforming (Rampe)", d: "Trinnfri adkomst for rullestol, eldre og barnevogner med varm, innbydende utebelysning." },
-        { icon: "🪧", t: "Verdig skilting & uteområde", d: "Tydelig NKS-skilt mot Strandgata, ryddig inngangsparti samt sone for sykler og parkering." }
-      ],
-      planBannerTitle: "Gjennomføringsplan, styring & kvalitetssikring",
-      overallLbl: "Samlet fremdrift i vedlikeholdsplanen",
-      stDone: "✅ Fullført",
-      stProg: "🔨 Pågår nå",
-      stPlan: "🗓️ Planlagt",
-      pdfHead: "📄 Vedlagte arkitekttegninger & prosjektplan (PDF)",
-      pdfOpen: "Åpne PDF ↗",
-      pdfDl: "⬇️ Last ned PDF",
-      supportCtaTitle: "💛 Vil du bidra til oppgraderingen av moskeen?",
-      supportCtaDesc: "Alle bidrag – faste månedlige gaver eller engangsbeløp – går direkte til vedlikehold og utvikling av Strandgata 19.",
-      supportCtaBtn: "💛 Støtt prosjektet nå"
-    },
-    en: {
-      tabCurrent: "🕌 Current Mosque & Qibla",
-      tabVision: "🏗️ Post-Renovation Vision & Plans",
-      tabPlan: "📋 Execution Plan & Phases",
-      calloutText: "Explore how we plan to fully renovate Strandgata 19 — including interior & exterior floorplans and our phased execution roadmap.",
-      calloutBtnVision: "🏗️ View Future Plans",
-      calloutBtnPlan: "📋 View Execution Plan",
-      visionBannerTitle: "Future Vision – Nor Kultursenter Harstad After Full Renovation",
-      interiorTitle: "📐 Interior Floorplan & Space Allocation (Post-Renovation)",
-      exteriorTitle: "🏛️ Exterior Plan, Facade & Accessibility",
-      schematicInteriorNote: "Illustrative schematic layout — the board can upload final architectural blueprints or 3D renders directly from the Admin Panel.",
-      schematicExteriorNote: "Illustrative exterior schematic of the center building at Strandgata 19 — replaceable with official architectural drawings from the Admin Panel.",
-      zoomHint: "🔍 Click blueprint image to view full size",
-      svgMenHall: "Men's Main Prayer Hall",
-      svgQibla: "Qibla 146° SE",
-      svgWomenHall: "Women's Prayer Hall",
-      svgWudu: "Heated Wudu & Accessible WC",
-      svgSchool: "Quran School Classrooms",
-      svgFamily: "Family Hall & Kitchen",
-      svgOffice: "Library & Office",
-      svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
-      svgRoof: "Roof, Snow Drainage & Insulation",
-      svgSign: "NOR KULTURSENTER HARSTAD",
-      svgRamp: "Step-Free Ramp Entry",
-      svgHeat: "Heat Pumps & Energy",
-      svgPark: "Parking & Stroller Bay",
-      interiorZones: [
-        { icon: "🕌", t: "Men's Main Prayer Hall", d: "Expanded Qibla-aligned hall (146° SE) with acoustic ceiling panels, warm LED lighting, new prayer carpet, and clear audio." },
-        { icon: "🧕", t: "Women's Prayer Hall", d: "Bright, private hall with dedicated entrance, clear audio link, and a calm family/mother-child corner." },
-        { icon: "💧", t: "Heated Wudu & Accessible WC", d: "Modern, slip-resistant heated ablution rooms for men and women plus a wheelchair-accessible restroom." },
-        { icon: "📖", t: "Quran School Classrooms", d: "Well-lit classrooms with modern boards and comfortable seating for weekend Quran and Arabic lessons." },
-        { icon: "☕", t: "Family/Youth Hall & Kitchen", d: "Welcoming shared lounge for community gatherings, Ramadan iftar, lectures, and youth evenings." },
-        { icon: "📚", t: "Library & Center Office", d: "Quiet multilingual reading nook and organized administrative office for board services and counseling." }
-      ],
-      exteriorZones: [
-        { icon: "🏛️", t: "Historic Facade & Roof", d: "Careful restoration of the building's historic facade, roof weatherproofing, and Arctic snow/rain drainage." },
-        { icon: "❄️", t: "Arctic Insulation & Heating", d: "Upgraded thermal insulation, energy-efficient windows, and modern heat pumps for warm winters and lower energy costs." },
-        { icon: "♿", t: "Accessible Entrance (Ramp)", d: "Step-free ramp for wheelchairs, elders, and strollers complemented by warm welcoming entrance lighting." },
-        { icon: "🪧", t: "Dignified Signage & Grounds", d: "Clear NKS exterior sign facing Strandgata, tidy courtyard, and organized parking/bike bay." }
-      ],
-      planBannerTitle: "Implementation Strategy, Governance & Quality Assurance",
-      overallLbl: "Overall Renovation Plan Progress",
-      stDone: "✅ Completed",
-      stProg: "🔨 In Progress",
-      stPlan: "🗓️ Planned",
-      pdfHead: "📄 Architectural Blueprints & Renovation Plan (PDF)",
-      pdfOpen: "Open PDF ↗",
-      pdfDl: "⬇️ Download PDF",
-      supportCtaTitle: "💛 Would you like to support the mosque renovation?",
-      supportCtaDesc: "Every contribution — monthly recurring gifts or one-time donations — goes directly toward upgrading Strandgata 19.",
-      supportCtaBtn: "💛 Support the Project"
-    },
-    ar: {
-      tabCurrent: "🕌 الوضع الحالي والقبلة",
-      tabVision: "🏗️ المسجد بعد الصيانة والمخططات",
-      tabPlan: "📋 خطة التنفيذ والمراحل",
-      calloutText: "اطّلع على الرؤية المستقبلية لمسجدنا بعد إكمال الصيانة الشاملة (المخطط الداخلي والخارجي وخطة التنفيذ المرحلية).",
-      calloutBtnVision: "🏗️ استعراض المخططات",
-      calloutBtnPlan: "📋 خطة التنفيذ",
-      visionBannerTitle: "الرؤية المستقبلية — كيف سيبدو مسجد ومركز نور الثقافي بعد إكمال الصيانة",
-      interiorTitle: "📐 المخطط الداخلي وتوزيع القاعات والمرافق",
-      exteriorTitle: "🏛️ المخطط الخارجي والواجهة وسهولة الوصول",
-      schematicInteriorNote: "مخطط توضيحي افتراضي — يمكن لإدارة المركز رفع المخططات الهندسية أو التصاميم ثلاثية الأبعاد مباشرة من لوحة التحكم.",
-      schematicExteriorNote: "تصوّر تخطيطي خارجي لمبنى المركز في Strandgata 19 — يمكن استبداله بصورة الواجهة أو المخطط الخارجي من لوحة التحكم.",
-      zoomHint: "🔍 اضغط على المخطط لفتحه بالحجم الكامل",
-      svgMenHall: "قاعة الصلاة الرئيسية (للرجال)",
-      svgQibla: "اتجاه القبلة 146° جنوب شرق",
-      svgWomenHall: "قاعة صلاة النساء المستقلة",
-      svgWudu: "مواضئ مدفّأة ودورات مياه (HC)",
-      svgSchool: "فصول مدرسة القرآن الكريم",
-      svgFamily: "القاعة الأسرية والمطبخ",
-      svgOffice: "المكتبة ومكتب الإدارة",
-      svgFacadeTitle: "مقر مركز نور الثقافي – Strandgata 19",
-      svgRoof: "صيانة السقف والعزل الحراري",
-      svgSign: "مركز نور الثقافي هارستاد",
-      svgRamp: "منحدر ميسّر لذوي الهمم",
-      svgHeat: "مضخات التدفئة والطاقة",
-      svgPark: "المواقف ومدخل العربات",
-      interiorZones: [
-        { icon: "🕌", t: "قاعة الصلاة الرئيسية للرجال", d: "توسعة وتهيئة المصلى باتجاه القبلة (146° جنوب شرق) بعزل صوتي وإضاءة دافئة وسجاد جديد ومحراب ونظام صوت متكامل." },
-        { icon: "🧕", t: "قاعة صلاة النساء المستقلة", d: "قاعة مشرقة وهادئة بمدخل مستقل وربط صوتي واضح مع ركن مريح للأمهات والأطفال." },
-        { icon: "💧", t: "مرافق الوضوء المدفّأة ودورات المياه", d: "مواضئ حديثة مانعة للانزلاق ومدفّأة للرجال والنساء مع دورة مياه مهيّأة لذوي الاحتياجات الخاصة." },
-        { icon: "📖", t: "فصول مدرسة القرآن الكريم", d: "قاعات دراسية مشرقة ومجهّزة بسبورات حديثة ومقاعد مريحة لتعليم القرآن والعربية في عطلة نهاية الأسبوع." },
-        { icon: "☕", t: "القاعة الأسرية والمطبخ التحضيري", d: "مساحة اجتماعية رحبة لإفطار رمضان، لقاءات الأسر، المحاضرات، وبرامج الشباب." },
-        { icon: "📚", t: "المكتبة ومكتب الإدارة", d: "ركن قراءة هادئ بكتب متعددة اللغات ومكتب إداري منظّم لخدمة الأعضاء واستقبال الزوار." }
-      ],
-      exteriorZones: [
-        { icon: "🏛️", t: "ترميم الواجهة التاريخية والسقف", d: "صيانة الواجهة الأصيلة لمبنى المركز وتجديد السقف ونظام تصريف الأمطار والثلوج." },
-        { icon: "❄️", t: "العزل الحراري والتدفئة الموفّرة للطاقة", d: "تقوية العزل الحراري واستبدال النوافذ وتركيب مضخات تدفئة حديثة لمواجهة شتاء شمال النرويج بكفاءة." },
-        { icon: "♿", t: "مدخل ميسّر ومنحدر للجميع", d: "تسهيل الدخول لكبار السن وذوي الاحتياجات الخاصة وعربات الأطفال مع إضاءة خارجية دافئة وآمنة." },
-        { icon: "🪧", t: "لوحة تعريفية رسمية وتنظيم المحيط", d: "لوحة أنيقة باسم المركز على شارع Strandgata مع تنظيم المدخل ومواقف السيارات والدراجات." }
-      ],
-      planBannerTitle: "الخطة الموضوعة للتنفيذ والحوكمة والشفافية",
-      overallLbl: "نسبة التقدّم الإجمالية في خطة الصيانة",
-      stDone: "✅ مكتملة",
-      stProg: "🔨 قيد التنفيذ",
-      stPlan: "🗓️ مخطط لها",
-      pdfHead: "📄 ملف المخططات الهندسية وخطة الصيانة الكاملة (PDF)",
-      pdfOpen: "فتح الملف ↗",
-      pdfDl: "⬇️ تنزيل PDF",
-      supportCtaTitle: "💛 هل ترغب بالمساهمة في إعمار وصيانة مسجدنا؟",
-      supportCtaDesc: "كل مساهمة — سواءً بتبرع شهري ثابت أو لمرة واحدة — تُخصَّص مباشرة لإتمام مراحل صيانة وتطوير مقر المركز في Strandgata 19.",
-      supportCtaBtn: "💛 ساهم في دعم المشروع الآن"
-    },
-    ur: {
-      tabCurrent: "🕌 موجودہ مسجد اور قبلہ",
-      tabVision: "🏗️ مرمت کے بعد وژن اور نقشے",
-      tabPlan: "📋 عملدرآمد کا منصوبہ اور مراحل",
-      calloutText: "Strandgata 19 میں مسجد کی مکمل مرمت کے بعد اندرونی و بیرونی نقشے اور عملدرآمد کے مراحل دیکھیں۔",
-      calloutBtnVision: "🏗️ مستقبل کے نقشے دیکھیں",
-      calloutBtnPlan: "📋 عملدرآمد کے مراحل",
-      visionBannerTitle: "مستقبل کا وژن – جامع مرمت کے بعد نور کلچرل سینٹر ہارسٹاڈ",
-      interiorTitle: "📐 اندرونی نقشہ اور ہالز کی تقسیم",
-      exteriorTitle: "🏛️ بیرونی منصوبہ، عمارت کا منظر اور رسائی",
-      schematicInteriorNote: "توضیحی خاکہ – انتظامیہ کنٹرول پینل سے اصل انجینئرنگ نقشے اپ لوڈ کر سکتی ہے۔",
-      schematicExteriorNote: "بیرونی عمارت کا توضیحی خاکہ – کنٹرول پینل سے تبدیل کیا جا سکتا ہے۔",
-      zoomHint: "🔍 مکمل سائز میں دیکھنے کے لیے نقشے پر کلک کریں",
-      svgMenHall: "مرکزی نماز ہال (مرد)",
-      svgQibla: "قبلہ 146° جنوب مشرق",
-      svgWomenHall: "نماز ہال (خواتین)",
-      svgWudu: "گرم وضو خانے اور HC",
-      svgSchool: "قرآن اسکول کلاس رومز",
-      svgFamily: "فیملی ہال اور کچن",
-      svgOffice: "لائبریری اور دفتر",
-      svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
-      svgRoof: "چھت اور تھرمل انسولیشن",
-      svgSign: "نور کلچرل سینٹر ہارسٹاڈ",
-      svgRamp: "ریمپ / آسان داخلہ",
-      svgHeat: "ہیٹ پمپ اور توانائی",
-      svgPark: "پارکنگ اور سٹرولر ایریا",
-      interiorZones: [
-        { icon: "🕌", t: "مردوں کا مرکزی نماز ہال", d: "قبلہ رخ کشادہ ہال، جدید ساؤنڈ سسٹم، صوتی پینلز اور نیا قالین۔" },
-        { icon: "🧕", t: "خواتین کا علیحدہ نماز ہال", d: "علیحدہ داخلے، واضح آڈیو اور ماؤں و بچوں کے لیے پرسکون گوشے کے ساتھ۔" },
-        { icon: "💧", t: "جدید گرم وضو خانے", d: "مردوں اور خواتین کے لیے آرام دہ، غیر پھسلنے والے وضو خانے اور معذور افراد کے لیے سہولت۔" },
-        { icon: "📖", t: "قرآن اسکول کلاس رومز", d: "بچوں کے لیے روشن، محفوظ اور جدید تعلیمی کمرے۔" },
-        { icon: "☕", t: "فیملی ہال اور کچن", d: "رمضان افطار، خاندانی اجتماعات اور نوجوانوں کی سرگرمیوں کے لیے۔" },
-        { icon: "📚", t: "لائبریری اور انتظامی دفتر", d: "کثیر لسانی مطالعہ گوشہ اور کمیونٹی رہنمائی کا دفتر۔" }
-      ],
-      exteriorZones: [
-        { icon: "🏛️", t: "تاریخی عمارت اور چھت کی مرمت", d: "عمارت کے بیرونی حسن کی بحالی اور برف و بارش کے نکاس کا بہتر نظام۔" },
-        { icon: "❄️", t: "انسولیشن اور جدید ہیٹنگ", d: "سرد موسم کے لیے بہتر تھرمل انسولیشن، نئی کھڑکیاں اور ہیٹ پمپس۔" },
-        { icon: "♿", t: "آسان رسائی (ریمپ)", d: "بزرگوں، وہیل چیئر اور بچوں کی سٹرولر کے لیے محفوظ راستہ۔" },
-        { icon: "🪧", t: "نمایاں سائن بورڈ اور پارکنگ", d: "Strandgata پر خوبصورت سائن بورڈ اور منظم بیرونی احاطہ۔" }
-      ],
-      planBannerTitle: "عملدرآمد کی حکمتِ عملی اور شفافیت",
-      overallLbl: "منصوبے کی مجموعی پیش رفت",
-      stDone: "✅ مکمل",
-      stProg: "🔨 جاری",
-      stPlan: "🗓️ منصوبہ بند",
-      pdfHead: "📄 مکمل نقشے اور پراجیکٹ پلان (PDF)",
-      pdfOpen: "PDF کھولیں ↗",
-      pdfDl: "⬇️ PDF ڈاؤن لوڈ",
-      supportCtaTitle: "💛 کیا آپ مسجد کی مرمت میں حصہ ڈالنا چاہتے ہیں؟",
-      supportCtaDesc: "آپ کا ہر عطیہ براہِ راست Strandgata 19 کی تعمیر و ترقی میں استعمال ہوتا ہے۔",
-      supportCtaBtn: "💛 ابھی تعاون کریں"
-    },
-    fa: {
-      tabCurrent: "🕌 وضعیت فعلی و قبله",
-      tabVision: "🏗️ چشم‌انداز آینده و نقشه‌ها",
-      tabPlan: "📋 پلان اجرایی و مراحل",
-      calloutText: "چشم‌انداز بازسازی کامل مسجد در Strandgata 19 (نقشه داخلی، بیرونی و مراحل اجرا) را ببینید.",
-      calloutBtnVision: "🏗️ مشاهده نقشه‌ها",
-      calloutBtnPlan: "📋 پلان اجرایی",
-      visionBannerTitle: "چشم‌انداز آینده – مرکز فرهنگی نور هارستاد پس از بازسازی کامل",
-      interiorTitle: "📐 نقشه داخلی و تقسیم تالارها (پس از بازسازی)",
-      exteriorTitle: "🏛️ طرح بیرونی، نما و دسترسی آسان",
-      schematicInteriorNote: "طرح نمایشی — هیئت مدیره می‌تواند نقشه‌های مهندسی یا تصاویر سه‌بعدی را از پنل مدیریت آپلود کند.",
-      schematicExteriorNote: "نمای نمایشی ساختمان مرکز در Strandgata 19 — قابل تعویض با طرح رسمی از پنل مدیریت.",
-      zoomHint: "🔍 برای مشاهده اندازه کامل روی نقشه کلیک کنید",
-      svgMenHall: "تالار نماز اصلی (مردان)",
-      svgQibla: "قبله ۱۴۶° جنوب‌شرق",
-      svgWomenHall: "تالار نماز زنان",
-      svgWudu: "وضوخانه گرم و HC",
-      svgSchool: "صنف‌های مکتب قرآن",
-      svgFamily: "سالن خانواده و آشپزخانه",
-      svgOffice: "کتابخانه و دفتر",
-      svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
-      svgRoof: "سقف، برف‌گیر و عایق",
-      svgSign: "مرکز فرهنگی نور هارستاد",
-      svgRamp: "رمپ / ورودی آسان",
-      svgHeat: "پمپ گرمایش و انرژی",
-      svgPark: "پارکینگ و کالسکه",
-      interiorZones: [
-        { icon: "🕌", t: "تالار نماز اصلی مردان", d: "تالار وسیع رو به قبله (۱۴۶° جنوب‌شرق) با عایق صوتی، روشنایی گرم، فرش جدید و سیستم صوتی پیشرفته." },
-        { icon: "🧕", t: "تالار نماز مستقل زنان", d: "فضای روشن و آرام با ورودی جداگانه، ارتباط صوتی شفاف و گوشه مادر و کودک." },
-        { icon: "💧", t: "وضوخانه‌های گرم و تشناب معلولین", d: "وضوخانه‌های مدرن و ضدلغزش برای مردان و زنان همراه با تشناب استاندارد ویلچر." },
-        { icon: "📖", t: "صنف‌های مکتب قرآن", d: "صنف‌های روشن و ایمن با تخته و میز مناسب برای آموزش کودکان و نوجوانان." },
-        { icon: "☕", t: "سالن خانوادگی و آشپزخانه", d: "فضای صمیمی برای افطارهای رمضان، نشست‌های خانوادگی، سخنرانی‌ها و جوانان." },
-        { icon: "📚", t: "کتابخانه و دفتر اداری", d: "گوشه مطالعه چندزبانه و دفتر منظم برای خدمات اعضا و مدیریت." }
-      ],
-      exteriorZones: [
-        { icon: "🏛️", t: "ترمیم نمای تاریخی و سقف", d: "حفظ زیبایی تاریخی ساختمان و نوسازی سقف و سیستم تخلیه برف و باران." },
-        { icon: "❄️", t: "عایق‌بندی قطبی و گرمایش", d: "عایق حرارتی قوی، کلکین‌های دوجداره و پمپ‌های گرمایش کم‌مصرف." },
-        { icon: "♿", t: "ورودی همگانی (رمپ)", d: "مسیر هموار بدون پله برای ویلچر، سالمندان و کالسکه کودکان همراه با نورپردازی گرم." },
-        { icon: "🪧", t: "تابلوی رسمی و محوطه منظم", d: "تابلوی شکیل مرکز رو به Strandgata و نظم‌دهی پارکینگ و بایسکل." }
-      ],
-      planBannerTitle: "استراتژی اجرا، نظارت و شفافیت مالی",
-      overallLbl: "پیشرفت کلی پروژه بازسازی",
-      stDone: "✅ تکمیل شده",
-      stProg: "🔨 در حال اجرا",
-      stPlan: "🗓️ برنامه‌ریزی شده",
-      pdfHead: "📄 نقشه‌های مهندسی و پلان پروژه (PDF)",
-      pdfOpen: "باز کردن PDF ↗",
-      pdfDl: "⬇️ دانلود PDF",
-      supportCtaTitle: "💛 می‌خواهید در بازسازی مسجد سهیم شوید؟",
-      supportCtaDesc: "تمام کمک‌های شما — ماهانه یا یک‌باره — مستقیماً برای ارتقای مقر مرکز در Strandgata 19 مصرف می‌شود.",
-      supportCtaBtn: "💛 حمایت از پروژه"
-    },
-    ps: {
-      tabCurrent: "🕌 اوسنی جومات او قبله",
-      tabVision: "🏗️ راتلونکی لید او نقشې",
-      tabPlan: "📋 د پلي کولو پلان او مرحلې",
-      calloutText: "په Strandgata 19 کې د جومات د بشپړې بیارغونې داخلي او بهرنۍ نقشې او مرحلې وګورئ.",
-      calloutBtnVision: "🏗️ نقشې وګورئ",
-      calloutBtnPlan: "📋 د پلي کولو پلان",
-      visionBannerTitle: "راتلونکی لید – له بشپړې بیارغونې وروسته د هارسټاد نور کلتوري مرکز",
-      interiorTitle: "📐 داخلي نقشه او د خونو وېش (له بیارغونې وروسته)",
-      exteriorTitle: "🏛️ بهرنی پلان، نما او اسانه لاسرسی",
-      schematicInteriorNote: "توضیحي خاکه — اداره کولی شي اصلي انجنیري نقشې د کنټرول پنل له لارې پورته کړي.",
-      schematicExteriorNote: "د مرکز د ودانۍ (Strandgata 19) بهرنۍ خاکه — له اداري پنل څخه بدلیدای شي.",
-      zoomHint: "🔍 په بشپړه اندازه د لیدلو لپاره پر نقشه کلیک وکړئ",
-      svgMenHall: "د نارینه وو اصلي سالون",
-      svgQibla: "قبله ۱۴۶° سویل ختیځ",
-      svgWomenHall: "د ښځینه وو سالون",
-      svgWudu: "ګرم اودس ځای او HC",
-      svgSchool: "د قرآن مدرسې خونې",
-      svgFamily: "کورنی هال او پخلنځی",
-      svgOffice: "کتابتون او دفتر",
-      svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
-      svgRoof: "بام او د تودوخې عایق",
-      svgSign: "د هارسټاد نور کلتوري مرکز",
-      svgRamp: "د ویلچر اسانه لاره",
-      svgHeat: "هیټ پمپ او انرژي",
-      svgPark: "پارکینګ او کراچۍ",
-      interiorZones: [
-        { icon: "🕌", t: "د نارینه وو اصلي د لمانځه سالون", d: "قبلې ته مخامخ پراخ سالون، غږیز عایق، نوې غالۍ، آرامه رڼا او عصري لوډسپیکر." },
-        { icon: "🧕", t: "د ښځینه وو جلا سالون", d: "روښانه او ارامه فضا له جلا دروازې او د میندو او ماشومانو گوشې سره." },
-        { icon: "💧", t: "عصري ګرم اودس ځایونه او HC", d: "د نارینه وو، ښځینه وو او معلولینو لپاره پاک او ګرم اودس ځایونه." },
-        { icon: "📖", t: "د قرآن مدرسې درسي خونې", d: "د ماشومانو او ځوانانو لپاره روښانه او خوندي صنفونه." },
-        { icon: "☕", t: "کورنی هال او پخلنځی", d: "د رمضان روژه مات، کورنیو غونډو او ځوانانو فعالیتونو لپاره." },
-        { icon: "📚", t: "کتابتون او اداري دفتر", d: "د مطالعې ارامه گوشه او د غړو د خدمتونو دفتر." }
-      ],
-      exteriorZones: [
-        { icon: "🏛️", t: "تاریخي نما او د بام ترمیم", d: "د ودانۍ د تاریخي ښکلا ساتنه او د واورې او باران د اوبو منظم وتل." },
-        { icon: "❄️", t: "د ژمي عایق او تودوخه", d: "قوي عایق، نوې کړکۍ او کم‌مصرفه هیټ پمپونه." },
-        { icon: "♿", t: "اسانه ننوتل (رمپ)", d: "د مشرانو، ویلچر او ماشومانو کراچۍ لپاره هواره لاره." },
-        { icon: "🪧", t: "رسمي لوحه او پارکینګ", d: "پر Strandgata ښکلې رسمي لوحه او منظم بهرنی چاپیریال." }
-      ],
-      planBannerTitle: "د پلي کولو تګلاره او مالي روڼتیا",
-      overallLbl: "د پروژې ټولیز پرمختګ",
-      stDone: "✅ بشپړ شو",
-      stProg: "🔨 روان دی",
-      stPlan: "🗓️ پلان شوی",
-      pdfHead: "📄 انجنیري نقشې او د پروژې پلان (PDF)",
-      pdfOpen: "PDF پرانیزئ ↗",
-      pdfDl: "⬇️ PDF ډاونلوډ",
-      supportCtaTitle: "💛 آیا غواړئ د جومات په بیارغونه کې برخه واخلئ؟",
-      supportCtaDesc: "ستاسو هره مرسته مستقیم د Strandgata 19 د بیارغونې لپاره لګول کېږي.",
-      supportCtaBtn: "💛 له پروژې ملاتړ وکړئ"
-    },
-    so: {
-      tabCurrent: "🕌 Masjidka Hadda & Qibla",
-      tabVision: "🏗️ Aragtida Mustaqbalka & Naqshadaha",
-      tabPlan: "📋 Qorshaha Fulinta & Marxaladaha",
-      calloutText: "Eeg sida aan u qorshaynayno inaan u casriyeyno masjidka Strandgata 19 – naqshadaha gudaha, dibadda iyo marxaladaha fulinta.",
-      calloutBtnVision: "🏗️ Eeg Naqshadaha",
-      calloutBtnPlan: "📋 Eeg Qorshaha Fulinta",
-      visionBannerTitle: "Aragtida Mustaqbalka – Nor Kultursenter Harstad Kaddib Dayactirka",
-      interiorTitle: "📐 Naqshadda Gudaha & Qaybinta Hoolalka",
-      exteriorTitle: "🏛️ Qorshaha Dibadda, Wajiga Dhismaha & Helitaanka",
-      schematicInteriorNote: "Sawir tusaale ah – guddiga ayaa ka soo gelin kara naqshadaha rasmiga ah bogga maamulka.",
-      schematicExteriorNote: "Tusaalaha wajiga dibadda ee dhismaha xarunta (Strandgata 19) – waxaa lagu beddeli karaa sawirka rasmiga ah.",
-      zoomHint: "🔍 Guji sawirka si aad u aragto cabbir buuxa",
-      svgMenHall: "Hoolka Salaadda (Ragga)",
-      svgQibla: "Qibla 146° SE",
-      svgWomenHall: "Hoolka Salaadda (Dumarka)",
-      svgWudu: "Weesada Diirran & HC",
-      svgSchool: "Fasallada Dugsiga Quraanka",
-      svgFamily: "Hoolka Qoyska & Jikada",
-      svgOffice: "Maktabadda & Xafiiska",
-      svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
-      svgRoof: "Saqafka & Kulayl-xajinta",
-      svgSign: "NOR KULTURSENTER HARSTAD",
-      svgRamp: "Jidka Curyaamiinta",
-      svgHeat: "Kuleyliyaha & Tamarta",
-      svgPark: "Baarkinka & Gaariga Carruurta",
-      interiorZones: [
-        { icon: "🕌", t: "Hoolka Salaadda Ragga", d: "Hool ballaaran oo u jeeda Qiblada, lehna roog cusub, iftiin diirran iyo cod cad." },
-        { icon: "🧕", t: "Hoolka Salaadda Dumarka", d: "Hool u gaar ah dumarka oo leh albaab gaar ah iyo meel deggen oo carruurta." },
-        { icon: "💧", t: "Goobaha Weesada & Musqulaha", d: "Goobo weeso oo casri ah oo diirran iyo musqul u habboon dadka baahiyaha gaarka ah leh." },
-        { icon: "📖", t: "Fasallada Dugsiga Quraanka", d: "Fasallo iftiin leh oo loogu talagalay waxbarashada carruurta iyo dhallinyarada." },
-        { icon: "☕", t: "Hoolka Qoyska & Jikada", d: "Meel loogu talagalay afurka Ramadaan, kulamada qoysaska iyo hawlaha dhallinyarada." },
-        { icon: "📚", t: "Maktabadda & Xafiiska", d: "Gees akhris iyo xafiiska maamulka xarunta." }
-      ],
-      exteriorZones: [
-        { icon: "🏛️", t: "Wajiga Dhismaha & Saqafka", d: "Dayactirka saqafka, biyo-mareenka barafka iyo ilaalinta bilicda taariikhiga ah." },
-        { icon: "❄️", t: "Kulayl-xajinta & Kuleyliyaha", d: "Daaqado cusub iyo kuleyliyeyaal tamar-badbaadin leh oo loogu talagalay jiilaalka." },
-        { icon: "♿", t: "Albaab u Fudud Qof Kasta", d: "Jidka curyaamiinta, waayeelka iyo gaariga carruurta oo leh iftiin wanaagsan." },
-        { icon: "🪧", t: "Calaamadda Xarunta & Baarkinka", d: "Boodhka rasmiga ah ee NKS iyo habaynta aagga baarkinka." }
-      ],
-      planBannerTitle: "Qorshaha Fulinta & Daahfurnaanta",
-      overallLbl: "Horumarka Guud ee Mashruuca",
-      stDone: "✅ Dhammaaday",
-      stProg: "🔨 Socda",
-      stPlan: "🗓️ Qorshaysan",
-      pdfHead: "📄 Naqshadaha & Qorshaha Mashruuca (PDF)",
-      pdfOpen: "Fur PDF ↗",
-      pdfDl: "⬇️ Soo degso PDF",
-      supportCtaTitle: "💛 Ma rabtaa inaad taageerto dayactirka masjidka?",
-      supportCtaDesc: "Tabaruc kasta wuxuu toos u caawiyaa horumarinta xarunta Strandgata 19.",
-      supportCtaBtn: "💛 Taageer Mashruuca"
-    },
-    tr: {
-      tabCurrent: "🕌 Mevcut Cami & Kıble",
-      tabVision: "🏗️ Yenileme Vizyonu & Planlar",
-      tabPlan: "📋 Uygulama Planı & Aşamalar",
-      calloutText: "Strandgata 19'daki camimizin kapsamlı yenileme sonrası iç/dış planlarını ve aşamalı uygulama takvimini inceleyin.",
-      calloutBtnVision: "🏗️ Planları İncele",
-      calloutBtnPlan: "📋 Uygulama Planı",
-      visionBannerTitle: "Gelecek Vizyonu – Kapsamlı Yenileme Sonrası Nor Kultursenter Harstad",
-      interiorTitle: "📐 İç Mekân Planı ve Bölüm Dağılımı",
-      exteriorTitle: "🏛️ Dış Mekân Planı, Cephe ve Erişilebilirlik",
-      schematicInteriorNote: "Örnek yerleşim şeması — yönetim, kesin mimari çizimleri veya 3B görselleri kontrol panelinden yükleyebilir.",
-      schematicExteriorNote: "Strandgata 19 merkez binası örnek cephe şeması — kontrol panelinden resmî çizimle değiştirilebilir.",
-      zoomHint: "🔍 Tam boyutta görmek için çizime tıklayın",
-      svgMenHall: "Ana İbadet Salonu (Erkekler)",
-      svgQibla: "Kıble 146° GD",
-      svgWomenHall: "Kadınlar İbadet Salonu",
-      svgWudu: "Isıtmalı Abdesthane & Engelli WC",
-      svgSchool: "Kur'an Okulu Sınıfları",
-      svgFamily: "Aile Salonu & Mutfak",
-      svgOffice: "Kütüphane & Ofis",
-      svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
-      svgRoof: "Çatı, Kar Tahliyesi & Yalıtım",
-      svgSign: "NOR KULTURSENTER HARSTAD",
-      svgRamp: "Engelsiz Giriş Rampası",
-      svgHeat: "Isı Pompası & Enerji",
-      svgPark: "Otopark & Bebek Arabası",
-      interiorZones: [
-        { icon: "🕌", t: "Erkekler Ana İbadet Salonu", d: "Kıble yönünde genişletilmiş salon, akustik tavan, sıcak aydınlatma, yeni halı ve kaliteli ses sistemi." },
-        { icon: "🧕", t: "Kadınlar İbadet Salonu", d: "Bağımsız girişli, ferah, ses bağlantılı ve anne-çocuk köşeli özel salon." },
-        { icon: "💧", t: "Isıtmalı Abdesthane & Engelli WC", d: "Kadın ve erkekler için modern kaymaz zeminli ısıtmalı abdesthaneler ve engelsiz lavabo." },
-        { icon: "📖", t: "Kur'an Okulu Sınıfları", d: "Hafta sonu dersleri için aydınlık, modern tahtalı ve güvenli derslikler." },
-        { icon: "☕", t: "Aile/Gençlik Salonu & Mutfak", d: "Ramazan iftarları, sohbetler ve gençlik etkinlikleri için ortak yaşam alanı." },
-        { icon: "📚", t: "Kütüphane & Yönetim Ofisi", d: "Çok dilli kitap köşesi ve üye hizmetleri için düzenli yönetim ofisi." }
-      ],
-      exteriorZones: [
-        { icon: "🏛️", t: "Tarihî Cephe & Çatı Restorasyonu", d: "Binanın tarihî dokusuna saygılı cephe yenileme ve kar/yağmur tahliyesi." },
-        { icon: "❄️", t: "Arktik Isı Yalıtımı & Isıtma", d: "Güçlendirilmiş yalıtım, verimli pencereler ve düşük tüketimli modern ısı pompaları." },
-        { icon: "♿", t: "Engelsiz Giriş Rampası", d: "Tekerlekli sandalye, yaşlılar ve bebek arabaları için basamaksız sıcak aydınlatmalı giriş." },
-        { icon: "🪧", t: "Şık Tabela & Çevre Düzeni", d: "Strandgata cephesinde belirgin NKS tabelası, düzenli giriş ve park/bisiklet alanı." }
-      ],
-      planBannerTitle: "Uygulama Stratejisi, Yönetim ve Mali Şeffaflık",
-      overallLbl: "Genel Yenileme İlerlemesi",
-      stDone: "✅ Tamamlandı",
-      stProg: "🔨 Devam Ediyor",
-      stPlan: "🗓️ Planlandı",
-      pdfHead: "📄 Mimari Çizimler & Proje Planı (PDF)",
-      pdfOpen: "PDF Aç ↗",
-      pdfDl: "⬇️ PDF İndir",
-      supportCtaTitle: "💛 Cami yenileme projesine destek olmak ister misiniz?",
-      supportCtaDesc: "Düzenli aylık veya tek seferlik tüm bağışlar doğrudan Strandgata 19'un yenilenmesine aktarılır.",
-      supportCtaBtn: "💛 Projeyi Destekle"
-    },
-    ku: {
-      tabCurrent: "🕌 Mizgefta Niha & Qible",
-      tabVision: "🏗️ Dîtina Paşerojê & Plan",
-      tabPlan: "📋 Plana Pêkanînê & Qonax",
-      calloutText: "Bibîne ka em çawa plan dikin mizgefta Strandgata 19 bi temamî nûjen bikin – plana hundir, derve û qonaxên pêkanînê.",
-      calloutBtnVision: "🏗️ Planan Bibîne",
-      calloutBtnPlan: "📋 Plana Pêkanînê",
-      visionBannerTitle: "Dîtina Paşerojê – Nor Kultursenter Harstad Piştî Nûjenkirinê",
-      interiorTitle: "📐 Plana Hundirîn & Dabeşkirina Salonan",
-      exteriorTitle: "🏛️ Plana Derve, Rûkar û Gihîştin",
-      schematicInteriorNote: "Nexşeya mînakî – rêveberî dikare planên mîmarî yên dawî ji panela kontrolê bar bike.",
-      schematicExteriorNote: "Nexşeya mînakî ya derve ya avahiya navendê (Strandgata 19) – dikare bi wêneya fermî were guhertin.",
-      zoomHint: "🔍 Ji bo mezinbûna temam li ser wêneyê bitikîne",
-      svgMenHall: "Salona Nimêjê (Mêr)",
-      svgQibla: "Qible 146° BR",
-      svgWomenHall: "Salona Nimêjê (Jin)",
-      svgWudu: "Destnimêja Germ & HC",
-      svgSchool: "Polên Dibistana Quranê",
-      svgFamily: "Salona Malbatê & Metbex",
-      svgOffice: "Pirtûkxane & Ofîs",
-      svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
-      svgRoof: "Ban & Îzolasyona Germahiyê",
-      svgSign: "NOR KULTURSENTER HARSTAD",
-      svgRamp: "Rêya Astengdaran",
-      svgHeat: "Pompeya Germahiyê",
-      svgPark: "Park & Ereboka Zarokan",
-      interiorZones: [
-        { icon: "🕌", t: "Salona Nimêjê ya Mêran", d: "Salona fireh ber bi Qibleyê ve bi xalîçeya nû, ronahiya germ û sîstema deng." },
-        { icon: "🧕", t: "Salona Nimêjê ya Jinan", d: "Salona taybet bi deriyê serbixwe û goşeyek aram ji bo dayik û zarokan." },
-        { icon: "💧", t: "Destnimêja Germ & HC", d: "Cihên destnimêjê yên nûjen û germ ji bo mêr, jin û kesên astengdar." },
-        { icon: "📖", t: "Polên Dibistana Quranê", d: "Polên ronak û ewle ji bo perwerdeya zarok û ciwanan." },
-        { icon: "☕", t: "Salona Malbatê & Metbex", d: "Qada civakî ji bo îftara Remezanê, civînan û çalakiyên ciwanan." },
-        { icon: "📚", t: "Pirtûkxane & Ofîsa Rêveberiyê", d: "Goşeya xwendinê ya pirzimanî û ofîsa rêveberiya navendê." }
-      ],
-      exteriorZones: [
-        { icon: "🏛️", t: "Rûkarê Dîrokî & Ban", d: "Parastina rûkarê dîrokî yê avahiyê û nûjenkirina ban û avdestan." },
-        { icon: "❄️", t: "Îzolasyon & Germkirin", d: "Îzolasyona zivistanê, paceyên nû û pompeyên germahiyê yên aborî." },
-        { icon: "♿", t: "Deriyê Hêsan (Rampe)", d: "Rêya bê-pêpelûk ji bo astengdar, kal û erebokên zarokan." },
-        { icon: "🪧", t: "Tabela Fermî & Park", d: "Tabelaya xuya ya NKS li ser Strandgata û qada parkê ya rêkûpêk." }
-      ],
-      planBannerTitle: "Plana Pêkanînê, Rêveberî & Zelalî",
-      overallLbl: "Pêşketina Giştî ya Nûjenkirinê",
-      stDone: "✅ Temam bû",
-      stProg: "🔨 Berdewam e",
-      stPlan: "🗓️ Plankirî",
-      pdfHead: "📄 Planên Mîmarî & Plana Projeyê (PDF)",
-      pdfOpen: "PDF Veke ↗",
-      pdfDl: "⬇️ PDF Daxe",
-      supportCtaTitle: "💛 Tu dixwazî piştgiriya nûjenkirina mizgeftê bikî?",
-      supportCtaDesc: "Hemû bexş rasterast ji bo parastin û pêşxistina Strandgata 19 têne bikaranîn.",
-      supportCtaBtn: "💛 Piştgiriya Projeyê Bike"
-    }
-  };
-
-  function getMosqueRenovationData() {
-    const s = S.get().settings || {};
-    const def = (U && U.DEFAULT_MOSQUE_RENOVATION) || {
-      visionIntro: {}, interiorPlanImage: "", interiorDesc: {},
-      exteriorPlanImage: "", exteriorDesc: {}, planIntro: {},
-      planPdfUrl: "", planPdfName: "", phases: []
-    };
-    const mr = s.mosqueRenovation || def;
-    return {
-      ...def,
-      ...mr,
-      phases: (Array.isArray(mr.phases) && mr.phases.length) ? mr.phases : (def.phases || [])
-    };
-  }
-
-  function buildInteriorFloorplanSvg(ui) {
-    return `
-      <div class="mq-blueprint-svg-wrap">
-        <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${U.escapeHtml(ui.interiorTitle)}">
-          <defs>
-            <pattern id="mqGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#d8e4f0" stroke-width="0.7"/>
-            </pattern>
-          </defs>
-          <rect x="6" y="6" width="748" height="318" rx="14" fill="url(#mqGrid)" stroke="#0b2239" stroke-width="3"/>
-          <!-- Men's Main Prayer Hall (Left-Top, large Qibla hall) -->
-          <rect x="22" y="22" width="350" height="190" rx="10" fill="#e9f4ee" stroke="#0b2239" stroke-width="2.2"/>
-          <path d="M 356 88 Q 382 117 356 146" fill="#fef3c7" stroke="#c99738" stroke-width="3"/>
-          <line x1="62" y1="54" x2="330" y2="54" stroke="#86efac" stroke-width="1.2" stroke-dasharray="6,4"/>
-          <line x1="62" y1="86" x2="330" y2="86" stroke="#86efac" stroke-width="1.2" stroke-dasharray="6,4"/>
-          <line x1="62" y1="118" x2="330" y2="118" stroke="#86efac" stroke-width="1.2" stroke-dasharray="6,4"/>
-          <line x1="62" y1="150" x2="330" y2="150" stroke="#86efac" stroke-width="1.2" stroke-dasharray="6,4"/>
-          <line x1="62" y1="182" x2="330" y2="182" stroke="#86efac" stroke-width="1.2" stroke-dasharray="6,4"/>
-          <text x="190" y="106" text-anchor="middle" fill="#0b2239" font-size="16" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">🕌 ${U.escapeHtml(ui.svgMenHall)}</text>
-          <rect x="115" y="122" width="150" height="24" rx="12" fill="#0b2239"/>
-          <text x="190" y="138" text-anchor="middle" fill="#f6dc9b" font-size="11.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">🧭 ${U.escapeHtml(ui.svgQibla)}</text>
-
-          <!-- Women's Prayer Hall (Right-Top) -->
-          <rect x="394" y="22" width="212" height="145" rx="10" fill="#fdf6e7" stroke="#c99738" stroke-width="2.2"/>
-          <text x="500" y="92" text-anchor="middle" fill="#5c3f08" font-size="14.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">🧕 ${U.escapeHtml(ui.svgWomenHall)}</text>
-          <line x1="420" y1="115" x2="580" y2="115" stroke="#e5c87e" stroke-width="1.4" stroke-dasharray="5,4"/>
-          <line x1="420" y1="138" x2="580" y2="138" stroke="#e5c87e" stroke-width="1.4" stroke-dasharray="5,4"/>
-
-          <!-- Heated Wudu & Accessible WC (Far Right-Top) -->
-          <rect x="618" y="22" width="120" height="145" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-          <text x="678" y="88" text-anchor="middle" fill="#075985" font-size="12.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">💧</text>
-          <text x="678" y="110" text-anchor="middle" fill="#075985" font-size="11.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">${U.escapeHtml(ui.svgWudu)}</text>
-
-          <!-- Quran School Classrooms (Bottom-Left) -->
-          <rect x="22" y="224" width="245" height="84" rx="10" fill="#eef4fb" stroke="#1d4e89" stroke-width="2"/>
-          <text x="144" y="271" text-anchor="middle" fill="#0b2239" font-size="13.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">📖 ${U.escapeHtml(ui.svgSchool)}</text>
-
-          <!-- Family/Youth Hall & Kitchen (Bottom-Middle) -->
-          <rect x="279" y="224" width="246" height="84" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
-          <text x="402" y="271" text-anchor="middle" fill="#3b0764" font-size="13.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">☕ ${U.escapeHtml(ui.svgFamily)}</text>
-
-          <!-- Library & Office (Bottom-Right) -->
-          <rect x="537" y="180" width="201" height="128" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
-          <text x="637" y="248" text-anchor="middle" fill="#1e293b" font-size="13.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">📚 ${U.escapeHtml(ui.svgOffice)}</text>
-
-          <!-- Central Circulation Corridor -->
-          <rect x="394" y="180" width="131" height="32" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="4,3"/>
-          <text x="459" y="200" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700" font-family="Cairo,Plus Jakarta Sans,sans-serif">↕ Strandgata 19</text>
-        </svg>
-      </div>
-      <div class="mq-blueprint-note">${U.escapeHtml(ui.schematicInteriorNote)}</div>`;
-  }
-
-  function buildExteriorElevationSvg(ui) {
-    return `
-      <div class="mq-blueprint-svg-wrap" style="background:linear-gradient(180deg, #e7f1fa 0%, #f8fafc 74%, #e8e2d5 74%, #ded5c3 100%);">
-        <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${U.escapeHtml(ui.exteriorTitle)}">
-          <!-- Roof & Arctic Snow Protection -->
-          <polygon points="105,96 380,30 655,96" fill="#0b2239" stroke="#c99738" stroke-width="2.5"/>
-          <rect x="255" y="12" width="250" height="22" rx="11" fill="#0b2239" stroke="#c99738" stroke-width="1.2"/>
-          <text x="380" y="27" text-anchor="middle" fill="#f6dc9b" font-size="11.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">❄️ ${U.escapeHtml(ui.svgRoof)}</text>
-
-          <!-- Main Historic Facade Body -->
-          <rect x="130" y="96" width="500" height="128" rx="4" fill="#fffdf8" stroke="#0b2239" stroke-width="2.5"/>
-          <!-- Upper Windows -->
-          <rect x="160" y="114" width="54" height="38" rx="4" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.8"/>
-          <rect x="234" y="114" width="54" height="38" rx="4" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.8"/>
-          <rect x="472" y="114" width="54" height="38" rx="4" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.8"/>
-          <rect x="546" y="114" width="54" height="38" rx="4" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.8"/>
-
-          <!-- Official Center Signage -->
-          <rect x="302" y="112" width="156" height="34" rx="7" fill="#0b2239" stroke="#c99738" stroke-width="2"/>
-          <text x="380" y="133" text-anchor="middle" fill="#f6dc9b" font-size="10.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">${U.escapeHtml(ui.svgSign)}</text>
-
-          <!-- Warm Entrance Arch & Door -->
-          <path d="M 342 224 L 342 174 Q 380 148 418 174 L 418 224 Z" fill="#133457" stroke="#c99738" stroke-width="2.5"/>
-          <circle cx="380" cy="162" r="5" fill="#fde68a"/>
-
-          <!-- Lower Windows -->
-          <rect x="160" y="170" width="54" height="38" rx="4" fill="#e0f2fe" stroke="#1e3a5f" stroke-width="1.8"/>
-          <rect x="234" y="170" width="54" height="38" rx="4" fill="#e0f2fe" stroke="#1e3a5f" stroke-width="1.8"/>
-          <rect x="472" y="170" width="54" height="38" rx="4" fill="#e0f2fe" stroke="#1e3a5f" stroke-width="1.8"/>
-          <rect x="546" y="170" width="54" height="38" rx="4" fill="#e0f2fe" stroke="#1e3a5f" stroke-width="1.8"/>
-
-          <!-- Accessible Step-Free Ramp -->
-          <polygon points="295,224 465,224 492,240 268,240" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
-          <rect x="295" y="246" width="170" height="22" rx="11" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
-          <text x="380" y="261" text-anchor="middle" fill="#065f46" font-size="11" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">♿ ${U.escapeHtml(ui.svgRamp)}</text>
-
-          <!-- Left Callout: Heat Pumps / Energy -->
-          <rect x="18" y="162" width="96" height="44" rx="9" fill="#fef3c7" stroke="#c99738" stroke-width="1.5"/>
-          <text x="66" y="182" text-anchor="middle" fill="#78350f" font-size="10.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">⚡ ${U.escapeHtml(ui.svgHeat)}</text>
-          <text x="66" y="198" text-anchor="middle" fill="#78350f" font-size="9.5" font-weight="700" font-family="Cairo,Plus Jakarta Sans,sans-serif">Harstad</text>
-
-          <!-- Right Callout: Parking & Strollers -->
-          <rect x="646" y="162" width="98" height="44" rx="9" fill="#eef4fb" stroke="#1d4e89" stroke-width="1.5"/>
-          <text x="695" y="188" text-anchor="middle" fill="#0b2239" font-size="10.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">🅿️ ${U.escapeHtml(ui.svgPark)}</text>
-        </svg>
-      </div>
-      <div class="mq-blueprint-note">${U.escapeHtml(ui.schematicExteriorNote)}</div>`;
-  }
-
-  function shareMosqueWhatsApp() {
-    const ui = MOSQUE_PLAN_UI[currentLang] || MOSQUE_PLAN_UI.nb;
-    const mr = getMosqueRenovationData();
-    const origin = getSiteOriginUrl();
-    const directUrl = `${origin}?open=mosque&tab=${encodeURIComponent(mosqueActiveTab)}`;
-    const visionTxt = U.pickLang(mr.visionIntro, currentLang);
-    const phases = mr.phases || [];
-    const avgPct = phases.length
-      ? Math.round(phases.reduce((acc, p) => acc + (Number(p.progress) || 0), 0) / phases.length)
-      : 0;
-    const lines = [
-      `🕌 *${U.tMain("mosqueModalTitle")} — ${U.tMain("brandName")}*`,
-      mosqueActiveTab === "vision" ? `🏗️ ${ui.tabVision}` : (mosqueActiveTab === "plan" ? `📋 ${ui.tabPlan} (${avgPct}%)` : `📍 Strandgata 19, 9405 Harstad`),
-      mosqueActiveTab === "current" ? `🧭 ${U.tMain("qiblaTitle")}: ${U.tMain("qiblaDesc")}` : visionTxt,
-      `🔗 ${directUrl}`,
-      `🌐 ${origin}`
-    ].filter(Boolean);
-    openWhatsAppShare(lines.join("\n"));
-  }
-
-  let _qiblaOrientHandler = null;
   function stopLiveQiblaCompass() {
-    if (_qiblaOrientHandler) {
-      try {
-        window.removeEventListener("deviceorientationabsolute", _qiblaOrientHandler, true);
-        window.removeEventListener("deviceorientation", _qiblaOrientHandler, true);
-      } catch {}
-      _qiblaOrientHandler = null;
-    }
+    if (window.__NKS_MOD_MOSQUE && typeof window.__NKS_MOD_MOSQUE.stopQibla === "function") window.__NKS_MOD_MOSQUE.stopQibla();
   }
-
-  function renderMosqueModal() {
-    stopLiveQiblaCompass();
-    const body = document.getElementById("mosque-modal-body");
-    if (!body) return;
-    const isRtlLang = isRtlLangCode(currentLang);
-    const ui = MOSQUE_PLAN_UI[currentLang] || MOSQUE_PLAN_UI.nb;
-    const mosqueHtml = resolveMosquePageHtml();
-    const mr = getMosqueRenovationData();
-    const mqVis = (S.get().visibility && S.get().visibility.mosqueTabs) || {};
-    const visibleTabs = ["current", "vision", "plan"].filter(t => mqVis[t] !== false);
-    if (visibleTabs.length && !visibleTabs.includes(mosqueActiveTab)) {
-      mosqueActiveTab = visibleTabs[0];
+  function shareMosqueWhatsApp() {
+    if (window.__NKS_MOD_MOSQUE && typeof window.__NKS_MOD_MOSQUE.shareWhatsApp === "function") {
+      window.__NKS_MOD_MOSQUE.shareWhatsApp();
+      return;
     }
-
-    const tabsHtml = visibleTabs.length > 1 ? `
-      <div class="mq-tabs-bar" role="tablist">
-        ${mqVis.current !== false ? `<button type="button" class="mq-tab-btn ${mosqueActiveTab === "current" ? "active" : ""}" data-mq-tab="current" role="tab">${U.escapeHtml(ui.tabCurrent)}</button>` : ""}
-        ${mqVis.vision !== false ? `<button type="button" class="mq-tab-btn ${mosqueActiveTab === "vision" ? "active" : ""}" data-mq-tab="vision" role="tab">${U.escapeHtml(ui.tabVision)}</button>` : ""}
-        ${mqVis.plan !== false ? `<button type="button" class="mq-tab-btn ${mosqueActiveTab === "plan" ? "active" : ""}" data-mq-tab="plan" role="tab">${U.escapeHtml(ui.tabPlan)}</button>` : ""}
-      </div>` : "";
-
-    const phases = mr.phases || [];
-    const overallPct = phases.length
-      ? Math.round(phases.reduce((acc, p) => acc + Math.max(0, Math.min(100, Number(p.progress) || 0)), 0) / phases.length)
-      : 0;
-
-    const pdfBlockHtml = mr.planPdfUrl ? `
-      <div style="margin:14px 0;padding:12px 14px;border:1.5px solid #cbd7e6;border-radius:12px;background:#f4f8fc;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-        <div>
-          <strong style="color:#0b2239;display:block;font-size:0.9rem;">${U.escapeHtml(ui.pdfHead)}</strong>
-          <small style="color:#475569;">${U.escapeHtml(mr.planPdfName || "NKS-Mosque-Plan.pdf")}</small>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a href="${safeHref(mr.planPdfUrl, true)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(ui.pdfOpen)}</a>
-          <a href="${safeHref(mr.planPdfUrl, true)}" download="${U.escapeHtml(mr.planPdfName || "NKS-Mosque-Plan.pdf")}" class="btn btn-primary btn-sm">${U.escapeHtml(ui.pdfDl)}</a>
-        </div>
-      </div>` : "";
-
-    const supportCtaHtml = `
-      <div class="mq-callout-strip">
-        <div style="flex:1 1 260px;">
-          <strong style="color:#0b2239;display:block;font-size:0.94rem;">${U.escapeHtml(ui.supportCtaTitle)}</strong>
-          <span style="font-size:0.83rem;color:#5b503b;">${U.escapeHtml(ui.supportCtaDesc)}</span>
-        </div>
-        <button type="button" class="btn btn-gold btn-sm" data-modal="modal-donate">${U.escapeHtml(ui.supportCtaBtn)}</button>
-      </div>`;
-
-    let panelHtml = "";
-
-    if (mosqueActiveTab === "current") {
-      panelHtml = `
-        <div class="form-grid-2" style="align-items:center;margin-bottom:16px;">
-          <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(mosqueHtml)}</div>
-          <div style="background:#f4f8fc;border:1.5px solid var(--gold);border-radius:14px;padding:16px;text-align:center;">
-            <h4 style="margin:0 0 8px;color:var(--andalus-deep);">🧭 ${U.escapeHtml(U.tMain("qiblaTitle"))}</h4>
-            <svg id="qibla-compass-svg" viewBox="0 0 140 140" width="126" height="126" style="margin:0 auto 8px;display:block;">
-              <g id="qibla-compass-dial" style="transform-origin:70px 70px;transition:transform 0.14s ease-out;">
-                <circle cx="70" cy="70" r="62" fill="#0b2239" stroke="#c99738" stroke-width="3"/>
-                <text x="70" y="22" fill="#e3b963" font-size="11" font-weight="800" text-anchor="middle">N</text>
-                <text x="70" y="126" fill="#fff" font-size="10" text-anchor="middle">S</text>
-                <text x="122" y="74" fill="#fff" font-size="10" text-anchor="middle">E</text>
-                <text x="18" y="74" fill="#fff" font-size="10" text-anchor="middle">W</text>
-                <g transform="rotate(146 70 70)">
-                  <polygon points="70,22 77,70 63,70" fill="#e8c66b"/>
-                  <polygon points="70,114 75,70 65,70" fill="#4b6b8a"/>
-                </g>
-              </g>
-              <circle cx="70" cy="70" r="5" fill="#fff"/>
-            </svg>
-            <p style="margin:0 0 8px;font-size:0.84rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("qiblaDesc"))}</p>
-            <button type="button" class="btn btn-outline btn-sm" id="btn-qibla-live-compass">🧭 ${U.escapeHtml(({
-              nb: "Aktiver live kompass (mobil)", en: "Enable Live Compass (Mobile)", ar: "تفعيل البوصلة الحية (للهواتف)",
-              ur: "لائیو کمپاس فعال کریں (موبائل)", fa: "فعال‌سازی قطب‌نمای زنده (موبایل)", ps: "ژوندۍ قطب‌نما فعاله کړئ (موبایل)",
-              so: "Daar Kumbaska Tooska ah (Mobil)", tr: "Canlı Pusulayı Aç (Mobil)", ku: "Qibleya Zindî Çalak bike (Mobîl)"
-            })[currentLang] || "Enable Live Compass")}</button>
-            <div id="qibla-live-status" style="font-size:0.76rem;color:#0f5132;margin-top:5px;min-height:16px;"></div>
-          </div>
-        </div>
-        <div class="gallery-grid">
-          <div class="gallery-card"><div class="gallery-media-wrap"><img ${respImgAttrs("images/mosque-exterior.jpg", "images/mosque-exterior.jpg", "(max-width: 640px) 92vw, 320px", { width: 480, height: 320 })} alt="Nor Kultursenter Harstad" /></div></div>
-          <div class="gallery-card"><div class="gallery-media-wrap"><img ${respImgAttrs("images/mosque-hall-1.jpg", "images/mosque-hall-1.jpg", "(max-width: 640px) 92vw, 320px", { width: 480, height: 320 })} alt="Bønnesal – Harstad" /></div></div>
-          <div class="gallery-card"><div class="gallery-media-wrap"><img ${respImgAttrs("images/mosque-hall-2.jpg", "images/mosque-hall-2.jpg", "(max-width: 640px) 92vw, 320px", { width: 480, height: 320 })} alt="Moské – Strandgata 19" /></div></div>
-        </div>
-        <div style="margin-top:14px;text-align:center;">
-          <a href="https://maps.google.com/?q=Strandgata+19,+9405+Harstad,+Norway" target="_blank" rel="noopener noreferrer" class="btn btn-primary">📍 Strandgata 19, 9405 Harstad (Google Maps)</a>
-        </div>
-        ${(mqVis.vision !== false || mqVis.plan !== false) ? `
-          <div class="mq-callout-strip">
-            <div style="flex:1 1 250px;font-size:0.87rem;font-weight:700;color:#0b2239;">🏗️ ${U.escapeHtml(ui.calloutText)}</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              ${mqVis.vision !== false ? `<button type="button" class="btn btn-gold btn-sm" data-mq-tab="vision">${U.escapeHtml(ui.calloutBtnVision)}</button>` : ""}
-              ${mqVis.plan !== false ? `<button type="button" class="btn btn-outline btn-sm" data-mq-tab="plan">${U.escapeHtml(ui.calloutBtnPlan)}</button>` : ""}
-            </div>
-          </div>` : ""}`;
-    } else if (mosqueActiveTab === "vision") {
-      const lay = (mr && mr.layout && typeof mr.layout === "object") ? mr.layout : {};
-      const showVisBanner = lay.showVisionBanner !== false;
-      const showInt = lay.showInterior !== false;
-      const showIntZones = lay.showInteriorZones !== false;
-      const showExt = lay.showExterior !== false;
-      const showExtZones = lay.showExteriorZones !== false;
-      const showSvg = lay.showSvgFallback !== false;
-      const showSupport = lay.showSupportCta !== false;
-      const orderExtFirst = lay.order === "exterior_first";
-      const isSideBySide = lay.gridMode === "side_by_side";
-
-      const intImg = mr.interiorPlanImage ? U.safeMediaUrl(mr.interiorPlanImage) : "";
-      const extImg = mr.exteriorPlanImage ? U.safeMediaUrl(mr.exteriorPlanImage) : "";
-      const intVisual = intImg
-        ? `<div class="mq-blueprint-frame"><a href="${safeHref(intImg)}" target="_blank" rel="noopener noreferrer" title="${U.escapeHtml(ui.zoomHint)}"><img src="${U.escapeHtml(intImg)}" alt="${U.escapeHtml(ui.interiorTitle)}" loading="lazy" decoding="async" /></a><div class="mq-blueprint-note">${U.escapeHtml(ui.zoomHint)}</div></div>`
-        : (showSvg ? `<div class="mq-blueprint-frame">${buildInteriorFloorplanSvg(ui)}</div>` : "");
-      const extVisual = extImg
-        ? `<div class="mq-blueprint-frame"><a href="${safeHref(extImg)}" target="_blank" rel="noopener noreferrer" title="${U.escapeHtml(ui.zoomHint)}"><img src="${U.escapeHtml(extImg)}" alt="${U.escapeHtml(ui.exteriorTitle)}" loading="lazy" decoding="async" /></a><div class="mq-blueprint-note">${U.escapeHtml(ui.zoomHint)}</div></div>`
-        : (showSvg ? `<div class="mq-blueprint-frame">${buildExteriorElevationSvg(ui)}</div>` : "");
-
-      const interiorSecHtml = showInt ? `
-        <section class="mq-plan-section">
-          <div class="mq-plan-head">
-            <h4>${U.escapeHtml(ui.interiorTitle)}</h4>
-          </div>
-          ${intVisual}
-          <p style="margin:0 0 10px;font-size:0.9rem;line-height:1.75;color:#1e293b;">${U.escapeHtml(U.pickLang(mr.interiorDesc, currentLang))}</p>
-          ${showIntZones ? `<div class="mq-zones-grid">${(ui.interiorZones || []).map(z => `
-              <div class="mq-zone-card">
-                <h5>${z.icon} ${U.escapeHtml(z.t)}</h5>
-                <p>${U.escapeHtml(z.d)}</p>
-              </div>`).join("")}</div>` : ""}
-        </section>` : "";
-
-      const exteriorSecHtml = showExt ? `
-        <section class="mq-plan-section is-exterior">
-          <div class="mq-plan-head">
-            <h4>${U.escapeHtml(ui.exteriorTitle)}</h4>
-          </div>
-          ${extVisual}
-          <p style="margin:0 0 10px;font-size:0.9rem;line-height:1.75;color:#1e293b;">${U.escapeHtml(U.pickLang(mr.exteriorDesc, currentLang))}</p>
-          ${showExtZones ? `<div class="mq-zones-grid">${(ui.exteriorZones || []).map(z => `
-              <div class="mq-zone-card">
-                <h5>${z.icon} ${U.escapeHtml(z.t)}</h5>
-                <p>${U.escapeHtml(z.d)}</p>
-              </div>`).join("")}</div>` : ""}
-        </section>` : "";
-
-      panelHtml = `
-        ${showVisBanner ? `
-        <div class="mq-vision-banner">
-          <h4>✨ ${U.escapeHtml(ui.visionBannerTitle)}</h4>
-          <p>${U.escapeHtml(U.pickLang(mr.visionIntro, currentLang))}</p>
-        </div>` : ""}
-
-        <div class="${isSideBySide ? "mq-vision-grid-2" : ""}">
-          ${orderExtFirst ? (exteriorSecHtml + interiorSecHtml) : (interiorSecHtml + exteriorSecHtml)}
-        </div>
-
-        ${pdfBlockHtml}
-        ${showSupport ? supportCtaHtml : ""}`;
-    } else {
-      const stLabel = (st) => st === "done" ? ui.stDone : (st === "in_progress" ? ui.stProg : ui.stPlan);
-      const phasesHtml = phases.map((ph, idx) => {
-        const st = ph.status === "done" ? "done" : (ph.status === "in_progress" ? "in_progress" : "planned");
-        const pct = Math.max(0, Math.min(100, Math.round(Number(ph.progress) || 0)));
-        return `
-          <div class="mq-phase-card st-${st}">
-            <span class="mq-phase-num">${st === "done" ? "✓" : (idx + 1)}</span>
-            <div class="mq-phase-body">
-              <div class="mq-phase-top">
-                <h5>${U.escapeHtml(U.pickLang(ph.title, currentLang))}</h5>
-                <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  ${ph.timeframe ? `<span class="hg-badge">${U.escapeHtml(ph.timeframe)}</span>` : ""}
-                  <span class="mq-status-pill st-${st}">${U.escapeHtml(stLabel(st))}</span>
-                </div>
-              </div>
-              <p style="margin:0;font-size:0.86rem;line-height:1.68;color:#334155;">${U.escapeHtml(U.pickLang(ph.desc, currentLang))}</p>
-              <div class="mq-phase-meta">
-                <div class="mq-phase-bar"><div class="mq-phase-bar-fill" style="width:${pct}%;"></div></div>
-                <strong style="font-size:0.8rem;color:#0b2239;direction:ltr;">${pct}%</strong>
-              </div>
-            </div>
-          </div>`;
-      }).join("");
-
-      panelHtml = `
-        <div class="mq-vision-banner">
-          <h4>📋 ${U.escapeHtml(ui.planBannerTitle)}</h4>
-          <p>${U.escapeHtml(U.pickLang(mr.planIntro, currentLang))}</p>
-        </div>
-
-        <div class="mq-overall-box">
-          <div class="mq-overall-head">
-            <strong style="color:#0b2239;font-size:0.93rem;">📊 ${U.escapeHtml(ui.overallLbl)}</strong>
-            <span class="don-pct-pill">${overallPct}%</span>
-          </div>
-          <div class="don-prog-track" role="progressbar" aria-valuenow="${overallPct}" aria-valuemin="0" aria-valuemax="100">
-            <div class="don-prog-fill" style="width:${overallPct}%;"></div>
-          </div>
-        </div>
-
-        <div class="mq-timeline">${phasesHtml}</div>
-        ${pdfBlockHtml}
-        ${supportCtaHtml}`;
-    }
-
-    body.innerHTML = `${tabsHtml}${panelHtml}`;
-
-    // Build complete print-ready summary (Current + Vision + Interior/Exterior Plans + Phased Execution Plan)
-    const stLblPrint = (st) => st === "done" ? ui.stDone : (st === "in_progress" ? ui.stProg : ui.stPlan);
-    body.dataset.printHtml = buildPrintLayoutHtml({
-      title: `${stripLeadingEmoji(U.tMain("mosqueModalTitle"))} — ${U.tMain("brandName")}`,
-      bodyHtml: `
-        <h3 style="margin:0 0 6px;font-size:11pt;color:#0b2239;">${U.escapeHtml(ui.visionBannerTitle)}</h3>
-        <p style="margin:0 0 10px;font-size:9.5pt;line-height:1.65;">${U.escapeHtml(U.pickLang(mr.visionIntro, currentLang))}</p>
-
-        <h3 style="margin:10px 0 5px;font-size:11pt;color:#0b2239;">${U.escapeHtml(ui.interiorTitle)}</h3>
-        ${mr.interiorPlanImage ? `<div class="print-media-wrap is-blueprint-wrap"><img src="${U.escapeHtml(U.safeMediaUrl(mr.interiorPlanImage))}" class="print-content-img" alt="" loading="eager" decoding="sync" /></div>` : ""}
-        <p style="margin:0 0 10px;font-size:9.3pt;line-height:1.65;">${U.escapeHtml(U.pickLang(mr.interiorDesc, currentLang))}</p>
-
-        <h3 style="margin:10px 0 5px;font-size:11pt;color:#0b2239;">${U.escapeHtml(ui.exteriorTitle)}</h3>
-        ${mr.exteriorPlanImage ? `<div class="print-media-wrap is-blueprint-wrap"><img src="${U.escapeHtml(U.safeMediaUrl(mr.exteriorPlanImage))}" class="print-content-img" alt="" loading="eager" decoding="sync" /></div>` : ""}
-        <p style="margin:0 0 10px;font-size:9.3pt;line-height:1.65;">${U.escapeHtml(U.pickLang(mr.exteriorDesc, currentLang))}</p>
-
-        <h3 style="margin:12px 0 6px;font-size:11pt;color:#0b2239;">${U.escapeHtml(ui.planBannerTitle)} (${overallPct}%)</h3>
-        <p style="margin:0 0 8px;font-size:9.3pt;line-height:1.65;">${U.escapeHtml(U.pickLang(mr.planIntro, currentLang))}</p>
-        ${phases.map((ph, idx) => `
-          <div class="doc-a4-item" style="margin-bottom:7px;padding:6px 8px;border:1px solid #cbd7e6;border-radius:6px;font-size:9pt;">
-            <strong>${idx + 1}. ${U.escapeHtml(U.pickLang(ph.title, currentLang))}</strong> (${U.escapeHtml(ph.timeframe || "")} • ${U.escapeHtml(stLblPrint(ph.status))} • ${Number(ph.progress || 0)}%)
-            <div style="color:#333;margin-top:2px;">${U.escapeHtml(U.pickLang(ph.desc, currentLang))}</div>
-          </div>`).join("")}`,
-      directUrl: `${getSiteOriginUrl()}?open=mosque`,
-      isRtl: isRtlLang
+    ensureAppModule("mosque", "js/mod-mosque.js?v=11.60", () => !!window.__NKS_MOD_MOSQUE).then((ok) => {
+      if (ok) window.__NKS_MOD_MOSQUE.shareWhatsApp();
     });
-
-    const qiblaBtn = document.getElementById("btn-qibla-live-compass");
-    if (qiblaBtn) {
-      qiblaBtn.addEventListener("click", async () => {
-        const stEl = document.getElementById("qibla-live-status");
-        const dial = document.getElementById("qibla-compass-dial");
-        const Q_MSG = {
-          nb: { ok: "✅ Kompass aktivt — hold telefonen flatt mot Qibla (146° SØ)", unsup: "ℹ️ Enheten mangler kompassensor — bruk pilen ovenfor (146° SØ)." },
-          en: { ok: "✅ Live compass active — hold phone flat toward Qibla (146° SE)", unsup: "ℹ️ Compass sensor unavailable on this device — follow 146° SE above." },
-          ar: { ok: "✅ البوصلة الحية مفعّلة — أمسك الهاتف أفقياً باتجاه القبلة (146° جنوب شرق)", unsup: "ℹ️ حساس البوصلة غير متاح على هذا الجهاز — اعتمد السهم الثابت (146° جنوب شرق)." },
-          ur: { ok: "✅ لائیو کمپاس فعال ہے — فون سیدھا رکھیں (146° جنوب مشرق)", unsup: "ℹ️ اس ڈیوائس پر کمپاس سینسر دستیاب نہیں — اوپر 146° سمت دیکھیں۔" },
-          fa: { ok: "✅ قطب‌نما فعال شد — گوشی را صاف نگه دارید (146° جنوب شرق)", unsup: "ℹ️ حسگر قطب‌نما در این دستگاه در دسترس نیست — جهت 146° بالا را دنبال کنید." },
-          ps: { ok: "✅ قطب‌نما فعاله شوه — موبایل هموار ونیسئ (146° سویل ختیځ)", unsup: "ℹ️ دا وسیله قطب‌نما سنسر نلري — پورتنۍ 146° لار وکاروئ." },
-          so: { ok: "✅ Kumbasku wuu shaqaynayaa — qabo telefoonka si siman (146° SE)", unsup: "ℹ️ Qalabkani ma laha dareeme kumbas — raac 146° SE." },
-          tr: { ok: "✅ Canlı pusula aktif — telefonu düz tutun (146° GD)", unsup: "ℹ️ Bu cihazda pusula sensörü yok — yukarıdaki 146° GD yönünü izleyin." },
-          ku: { ok: "✅ Qibleya zindî çalak e — telefonê rast bigire (146° Başûrê Rojhilat)", unsup: "ℹ️ Sensora qibleyê li ser vê cîhazê tune — 146° bi kar bîne." }
-        };
-        const qm = Q_MSG[currentLang] || Q_MSG.nb;
-        if (typeof window.DeviceOrientationEvent === "undefined") {
-          if (stEl) stEl.textContent = qm.unsup;
-          return;
-        }
-        try {
-          if (typeof window.DeviceOrientationEvent.requestPermission === "function") {
-            const perm = await window.DeviceOrientationEvent.requestPermission();
-            if (perm !== "granted") { if (stEl) stEl.textContent = qm.unsup; return; }
-          }
-        } catch {
-          if (stEl) stEl.textContent = qm.unsup;
-          return;
-        }
-        stopLiveQiblaCompass();
-        let gotReading = false;
-        _qiblaOrientHandler = (ev) => {
-          const heading = typeof ev.webkitCompassHeading === "number"
-            ? ev.webkitCompassHeading
-            : (typeof ev.alpha === "number" ? (360 - ev.alpha) % 360 : null);
-          if (heading === null || !Number.isFinite(heading)) return;
-          gotReading = true;
-          if (dial) dial.style.transform = `rotate(${(-heading).toFixed(1)}deg)`;
-          if (stEl) stEl.textContent = qm.ok;
-        };
-        window.addEventListener("deviceorientationabsolute", _qiblaOrientHandler, true);
-        window.addEventListener("deviceorientation", _qiblaOrientHandler, true);
-        setTimeout(() => {
-          if (!gotReading && stEl) stEl.textContent = qm.unsup;
-        }, 1600);
-      });
-    }
   }
-
+  function renderMosqueModal() {
+    if (window.__NKS_MOD_MOSQUE && typeof window.__NKS_MOD_MOSQUE.render === "function") {
+      return window.__NKS_MOD_MOSQUE.render();
+    }
+    const body = document.getElementById("mosque-modal-body");
+    if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji(U.tMain("mosqueModalTitle")));
+    ensureAppModule("mosque", "js/mod-mosque.js?v=11.60", () => !!window.__NKS_MOD_MOSQUE).then((ok) => {
+      const m = document.getElementById("modal-mosque");
+      if (ok && m && m.classList.contains("open")) window.__NKS_MOD_MOSQUE.render();
+      else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
+    });
+  }
   const GALLERY_UI = {
     nb: {
       emptyPhotos: "Ingen bilder i denne kategorien ennå.",
@@ -8917,7 +7238,7 @@ https://norkultursenter.no/` });
     const closeBtn = document.getElementById("gallery-lightbox-close");
 
     const cap = U.pickLang(item.caption, currentLang) || "Nor Kultursenter Harstad";
-    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=11.59") : item.src;
+    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=11.60") : item.src;
 
     if (headTxt) headTxt.textContent = gUi.lightboxTitle;
     if (imgEl) {
@@ -9033,12 +7354,12 @@ https://norkultursenter.no/` });
       }
       gridEl.innerHTML = items.map((p, idx) => {
         const cap = U.pickLang(p.caption, currentLang) || "Nor Kultursenter Harstad";
-        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=11.59") : p.src;
+        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=11.60") : p.src;
         return `
         <div class="gallery-card">
           <button type="button" class="gallery-media-btn" data-gal-lightbox-idx="${idx}" aria-label="${U.escapeHtml(gUi.viewPhoto + ": " + cap)}">
             <div class="gallery-media-wrap">
-              <img ${respImgAttrs(safeSrc, "images/logo-main.png?v=11.59", "(max-width: 640px) 90vw, 360px", { width: 400, height: 260 })} alt="${U.escapeHtml(cap)}" />
+              <img ${respImgAttrs(safeSrc, "images/logo-main.png?v=11.60", "(max-width: 640px) 90vw, 360px", { width: 400, height: 260 })} alt="${U.escapeHtml(cap)}" />
               ${U.watermarkImgHtml(p.src, p.cleanWatermark)}
             </div>
           </button>
@@ -9696,7 +8017,7 @@ https://norkultursenter.no/` });
             <div class="aa-card-top">
               <span class="aa-year-pill">${U.escapeHtml(d.year || "—")}</span>
               <span class="aa-cat-badge cat-${U.escapeHtml(d.category || "annual_report")}">${U.escapeHtml(catLbl)}</span>
-              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=11.59" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
+              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=11.60" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
             </div>
             <h4 class="aa-title">${U.escapeHtml(titleTxt)}</h4>
             ${sumTxt ? `<p class="aa-summary">${U.escapeHtml(sumTxt)}</p>` : ""}
@@ -9736,7 +8057,7 @@ https://norkultursenter.no/` });
       const contentHtml = resolveAboutPageHtml();
       panelHtml = `
         <div style="text-align:center;margin-bottom:14px;">
-          <img src="images/logo-main.png?v=11.59" alt="Logo" width="88" height="88" loading="lazy" decoding="async" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
+          <img src="images/logo-main.png?v=11.60" alt="Logo" width="88" height="88" loading="lazy" decoding="async" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
         </div>
         <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(contentHtml)}</div>
         ${showArchive ? `
@@ -10165,7 +8486,7 @@ https://norkultursenter.no/` });
     if (_bylawsLoadPromise) return _bylawsLoadPromise;
     _bylawsLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/bylaws.js?v=11.59";
+      s.src = "js/bylaws.js?v=11.60";
       s.onload = () => {
         const ok = !!window.NKS_BYLAWS;
         if (ok) patchBylawsAdoptionDateEverywhere();
@@ -10820,6 +9141,17 @@ https://norkultursenter.no/` });
       document.head.appendChild(s);
     });
   }
+  const _appModPromises = {};
+  function ensureAppModule(key, src, isReadyFn) {
+    if (typeof isReadyFn === "function" && isReadyFn()) return Promise.resolve(true);
+    if (_appModPromises[key]) return _appModPromises[key];
+    _appModPromises[key] = loadScriptOnce(src).then(() => {
+      const ok = typeof isReadyFn === "function" ? !!isReadyFn() : true;
+      if (!ok) delete _appModPromises[key];
+      return ok;
+    });
+    return _appModPromises[key];
+  }
   const _encModPromises = {};
   let _encBgPrefetchStarted = false;
   let encVisibleLimit = 12;
@@ -10849,10 +9181,10 @@ https://norkultursenter.no/` });
     if (isEncModuleReady(modKey)) return Promise.resolve(true);
     if (_encModPromises[modKey]) return _encModPromises[modKey];
     const fileMap = {
-      core: "js/encyclopedia-data.js?v=11.59",
-      dialogue: "js/encyclopedia-dialogue.js?v=11.59",
-      science: "js/encyclopedia-miracles-science.js?v=11.59",
-      lang: "js/encyclopedia-miracles-lang.js?v=11.59"
+      core: "js/encyclopedia-data.js?v=11.60",
+      dialogue: "js/encyclopedia-dialogue.js?v=11.60",
+      science: "js/encyclopedia-miracles-science.js?v=11.60",
+      lang: "js/encyclopedia-miracles-lang.js?v=11.60"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(true);
@@ -10934,7 +9266,7 @@ https://norkultursenter.no/` });
     if (_igLoadPromise) return _igLoadPromise;
     _igLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/interactive-guides.js?v=11.59";
+      s.src = "js/interactive-guides.js?v=11.60";
       s.onload = () => resolve(!!(window.NKS_INTERACTIVE_GUIDES && window.NKS_INTERACTIVE_GUIDES.renderInto));
       s.onerror = () => { _igLoadPromise = null; resolve(false); };
       document.head.appendChild(s);
@@ -10970,9 +9302,9 @@ https://norkultursenter.no/` });
           <p>${U.escapeHtml(fb.s)}</p>
         </div>
         <div class="ig-hub-grid">
-          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=11.59" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
-          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=11.59" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
-          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=11.59" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
+          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=11.60" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
+          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=11.60" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
+          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=11.60" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
         </div>
       </div>`;
   }
@@ -11528,7 +9860,7 @@ https://norkultursenter.no/` });
       ${topTabsHtml}
       ${zkPrefillHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=11.59" alt="Vipps" width="66" height="66" loading="lazy" decoding="async" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=11.60" alt="Vipps" width="66" height="66" loading="lazy" decoding="async" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -11643,7 +9975,7 @@ https://norkultursenter.no/` });
     const coverHtml = `
       <div class="nks-booklet-cover">
         <div>
-          <img src="images/logo-main.png?v=11.59" class="nks-booklet-cover-logo print-keep-color" alt="${U.escapeHtml(orgName)}" width="92" height="92" loading="eager" decoding="sync" />
+          <img src="images/logo-main.png?v=11.60" class="nks-booklet-cover-logo print-keep-color" alt="${U.escapeHtml(orgName)}" width="92" height="92" loading="eager" decoding="sync" />
           <div class="nks-booklet-cover-org">${U.escapeHtml(orgName)}</div>
           <div class="nks-booklet-cover-sub">${U.escapeHtml(orgAddr)} • ${U.escapeHtml(orgNr)}</div>
         </div>
@@ -13356,1410 +11688,49 @@ https://norkultursenter.no/` });
   let harstadGuideTab = "services"; // services | kids | leisure | halal | transport
   let harstadLeisureFilter = "all"; // all | park | beach | kids
 
-  const HARSTAD_LEISURE_BUILTINS = [
-    {
-      id: "hl_ls_folkeparken", cat: "park", icon: "🌲",
-      name: "Folkeparken (Harstad)",
-      address: "Folkeparken, 9404 Harstad",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Folkeparken+Harstad",
-      note: {
-        nb: "Harstads største og mest populære friområde for familier: rolige skogsstier, tjern, tilrettelagte grillplasser for piknik, bærplukking om høsten og aking/ski om vinteren. God plass og ro for muslimske familier.",
-        en: "Harstad's largest family forest & recreation park: peaceful walking trails, lakes, picnic & barbecue spots (grillplasser), autumn berry picking, and winter sledding/skiing. Plenty of quiet space for Muslim families.",
-        ar: "أكبر متنزه طبيعي وعائلي في هارستاد: مسارات مشي هادئة بين الغابات، بحيرات صغيرة، أماكن مخصصة للشواء والنزهات الأسرية (Grillplasser)، قطف التوت في الخريف، والتزلج في الشتاء — مثالي لخصوصية الأسرة المسلمة.",
-        ur: "ہارسٹاڈ کا سب سے بڑا خاندانی پارک: پرسکون پگڈنڈیاں، جھیلیں، فیملی باربی کیو اور پکنک کے مقامات، اور سردیوں میں برف پر کھیل۔ مسلم خاندانوں کے لیے پرامن اور مناسب جگہ۔",
-        fa: "بزرگ‌ترین پارک طبیعی و خانوادگی هارستاد با مسیرهای پیاده‌روی آرام، جهیل‌ها، محل کباب و پیک‌نیک و بازی برف در زمستان — بسیار مناسب برای خانواده‌های مسلمان.",
-        ps: "د هارسټاد تر ټولو لوی کورنی پارک: ارامې لارې، جهیلونه، د کباب او پکنک ځایونه او په ژمي کې د واورې لوبې — د مسلمانو کورنیو لپاره ډېر مناسب.",
-        so: "Beerta ugu weyn ee qoysaska Harstad: waddooyin deggen oo kayn ah, harooyin, meelo hilibka lagu dubto (piknik) iyo baraf-ka-ciyaar jiilaalka. Waxay ku habboon tahay qoysaska Muslimiinta.",
-        tr: "Harstad'ın en büyük aile doğa parkı: sakin yürüyüş yolları, göletler, aile piknik ve mangal alanları (grillplasser) ve kışın kızak/kayak imkânı. Müslüman aileler için huzurlu ve geniş bir alan.",
-        ku: "Parka xwezayî ya herî mezin ji bo malbatan li Harstadê: rêyên meşê yên aram, gol, cihên pîknîk û biraştinê (grillplasser) û lîstika berfê di zivistanê de. Ji bo malbatên misilman guncav e."
-      }
-    },
-    {
-      id: "hl_ls_generalhagen", cat: "park", icon: "🌳",
-      name: "Generalhagen (Harstad Sentrum)",
-      address: "Sentrum, 9405 Harstad",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Generalhagen+Harstad",
-      note: {
-        nb: "Koselig og sentral bypark med grøntområder, benker og lekeplass i gangavstand fra sentrum og Nor Kultursenter – ideell for en hyggelig familieettermiddag.",
-        en: "Charming central green park with open lawns, benches, and a children's playground within walking distance of downtown and Nor Kultursenter — great for a relaxed family afternoon.",
-        ar: "حديقة خضراء هادئة في وسط مدينة هارستاد على بُعد خطوات من المركز الثقافي، تضم مسطحات خضراء ومقاعد للجلوس ومنطقة ألعاب للأطفال — مثالية لنزهة عائلية سريعة ومريحة.",
-        ur: "ہارسٹاڈ سینٹر اور نور کلچرل سینٹر کے قریب خوبصورت سرسبز پارک، جہاں بیٹھنے کی جگہ اور بچوں کا پلے گراؤنڈ موجود ہے۔",
-        fa: "پارک سرسبز و مرکزی هارستاد در چند قدمی مرکز فرهنگی نور با چمنزار، چوکی و میدان بازی کودکان.",
-        ps: "د هارسټاد په مرکز کې د نور کلتوري مرکز ته نږدې شین پارک چې د ماشومانو د لوبو ځای او د ناستې څوکۍ لري.",
-        so: "Beer cagaaran oo ku taalla bartamaha Harstad oo u dhow xarunta, lehna meel carruurtu ku ciyaarto iyo kuraas nasasho.",
-        tr: "Şehir merkezinde ve Nor Kultursenter'e yürüme mesafesinde yeşil alanlar, oturma bankları ve çocuk oyun alanı bulunan sakin şehir parkı.",
-        ku: "Parkeke kesk li navenda Harstadê nêzîkî navendê bi qadên kesk, kursî û qada lîstikê ya zarokan."
-      }
-    },
-    {
-      id: "hl_ls_trondenes", cat: "park", icon: "🌊",
-      name: "Trondenes Halvøy & Kyststien",
-      address: "Trondenesveien, 9404 Harstad",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Trondenes+Historiske+Senter+Harstad",
-      note: {
-        nb: "Nydelig og barnevognvennlig kyststi langs fjorden med åpne gressletter, frisk sjøluft og Trondenes Historiske Senter (familievennlig museum).",
-        en: "Scenic, stroller-friendly coastal walking trail along the fjord with open green lawns, sea views, and the family-friendly Trondenes Historical Center.",
-        ar: "ممشى ساحلي خلاب مناسب لعربات الأطفال على امتداد المضيق البحري مع مساحات خضراء واسعة وإطلالات بحرية هادئة ومركز تروندينس التاريخي المناسب للأسرة.",
-        ur: "سمندر کے کنارے خوبصورت اور پرسکون واکنگ ٹریک (بچوں کی سٹرولر کے لیے موزوں)، ہریالی اور خاندانی میوزیم۔",
-        fa: "مسیر پیاده‌روی ساحلی زیبا و مناسب کالسکه کودکان در کنار دریا همراه با موزیم تاریخی خانوادگی تروندنس.",
-        ps: "د سمندر پر غاړه ښکلې او ارامه د ګرځېدو لاره (د ماشومانو کراچۍ لپاره مناسبه) او د تروندنس تاریخي موزیم.",
-        so: "Waddo qurux badan oo xeebta dhinaceeda ah oo ku habboon qoysaska iyo gaariga carruurta, lehna muuqaal baddeed deggen.",
-        tr: "Bebek arabasına uygun fiyort kıyısı yürüyüş yolu, geniş yeşil alanlar ve aile dostu Trondenes Tarih Merkezi.",
-        ku: "Rêya meşê ya li ber peravê (ji bo ereboka zarokan guncav) bi dîmenên deryayê û Navenda Dîrokî ya Trondenes."
-      }
-    },
-    {
-      id: "hl_ls_grotavaer_ervika", cat: "beach", icon: "🏖️",
-      name: "Grøtavær & Ervika (Strender & Kyst)",
-      address: "Grøtavær / Ervika, Harstad",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Gr%C3%B8tav%C3%A6r+Harstad",
-      note: {
-        nb: "Vakre, hvite sandstrender og stille viker rett utenfor Harstad sentrum. Perfekt for sommerpiknik, sandslott for barna og rolige stunder i naturen borte fra trengsel.",
-        en: "Beautiful sandy beaches and quiet coastal coves just outside Harstad center. Ideal for summer family picnics, children's sand play, and calm views away from crowds.",
-        ar: "شواطئ رملية بيضاء خلابة وخلجان هادئة قريبة من هارستاد؛ مثالية للرحلات الصيفية الأسرية ولعب الأطفال على الرمل وتأمل الغروب في أجواء هادئة بعيداً عن الازدحام.",
-        ur: "ہارسٹاڈ کے قریب خوبصورت ریتیلے ساحل اور پرسکون مقامات، گرمیوں میں فیملی پکنک اور بچوں کے ریت پر کھیلنے کے لیے بہترین۔",
-        fa: "سواحل شنی سفید و خلیج‌های آرام در بیرون شهر هارستاد؛ عالی برای پیک‌نیک تابستانی خانواده و بازی کودکان.",
-        ps: "د هارسټاد په څنډه کې ښکلي شګلن ساحلونه او ارام ځایونه؛ د اوړي کورني پکنک او د ماشومانو لوبو لپاره غوره.",
-        so: "Xeebaha bacaadka cad leh ee deggen ee u dhow Harstad, ku habboon piknikga xagaaga iyo ciyaarta carruurta.",
-        tr: "Harstad merkeze yakın sakin kumsallar ve koylar; yazın kalabalıktan uzak aile pikniği ve çocukların kum oyunu için ideal.",
-        ku: "Peravên qûma spî û aram nêzîkî Harstadê; ji bo pîknîka havînê ya malbatî û lîstika zarokan bê qerebalix."
-      }
-    },
-    {
-      id: "hl_ls_fjord_picnic", cat: "beach", icon: "🌅",
-      name: "Åsegarden, Røkenes & Sørvika",
-      address: "Harstad (Fjord & strandområder)",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=S%C3%B8rvika+Harstad",
-      note: {
-        nb: "Rolige og familievennlige fjord- og pikniksteder rundt Harstad der familier kan grille, fiske fra land eller nyte ettermiddagen i skjermede omgivelser.",
-        en: "Calm, family-friendly fjord shores and picnic areas around Harstad where families can barbecue, fish from the shore, or enjoy a peaceful afternoon.",
-        ar: "شواطئ ومضائق بحرية هادئة ومحبّبة للأسر حول هارستاد (أوسيغاردن، روكينيس، وسورفيكا) مناسبة للشواء العائلي، الصيد البسيط من الشاطئ، وجلسات الشاي الهادئة.",
-        ur: "ہارسٹاڈ کے گرد پرسکون ساحلی اور پکنک کے مقامات جہاں خاندان باربی کیو اور ماہی گیری سے لطف اندوز ہو سکتے ہیں۔",
-        fa: "سواحل آرام اطراف هارستاد برای کباب خانوادگی، ماهی‌گیری و عصرهای آرام در طبیعت.",
-        ps: "د هارسټاد شاوخوا ارام ساحلونه چیرې چې کورنۍ پکنک او کبان نیول کولی شي.",
-        so: "Meelo xeebeed oo deggen oo hareeraha Harstad ah oo qoysasku ku nastan karaan ama ku duban karaan cunto.",
-        tr: "Harstad çevresinde ailece mangal yapabileceğiniz, kıyıdan balık tutabileceğiniz sakin fiyort ve piknik noktaları.",
-        ku: "Peravên aram ên dora Harstadê ku malbat dikarin pîknîk bikin, masî bigirin û bêhna xwe vedin."
-      }
-    },
-    {
-      id: "hl_ls_ellis_lekeland", cat: "kids", icon: "🎪",
-      name: "Ellis Lekeland",
-      address: "Verkstedveien 15B, 9406 Harstad",
-      phone: "+47 46 52 96 10",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Ellis+Lekeland+Verkstedveien+15B+9406+Harstad",
-      note: {
-        nb: "Populært innendørs lekeland i Harstad med hoppeslott, sklier, klatrestativer og trygge lekeområder for barn – perfekt familieaktivitet på regnværs- og vinterdager. Tlf: +47 46 52 96 10.",
-        en: "Popular indoor children's play center in Harstad featuring bouncy castles, slides, climbing structures, and safe play zones — an ideal family outing on rainy or cold days. Phone: +47 46 52 96 10.",
-        ar: "مدينة ألعاب داخلية (مغلقة) مميزة ومناسبة جداً للأطفال والأسرة المسلمة في هارستاد، تضم نطاطيات هوائية وزحاليق ومساحات لعب آمنة؛ خيار مثالي للأيام الباردة أو الممطرة. الهاتف: 10 96 52 46 47+.",
-        ur: "ہارسٹاڈ میں بچوں کا مشہور انڈور پلے لینڈ جہاں جمپنگ کاسل، سلائیڈز اور محفوظ کھیل کا ماحول موجود ہے — سردی اور بارش کے دنوں میں خاندانوں کے لیے بہترین۔ فون: +47 46 52 96 10۔",
-        fa: "شهربازی سرپوشیده محبوب کودکان در هارستاد با قلعه بادی، سرسره و فضای بازی امن برای روزهای سرد و بارانی. تیلفون: +47 46 52 96 10.",
-        ps: "په هارسټاد کې د ماشومانو مشهور سرپټی لوبغالی چې د یخو او باراني ورځو لپاره د کورنیو غوره انتخاب دی. ټیلیفون: +47 46 52 96 10.",
-        so: "Goob ciyaar oo gudaha ah oo loogu talagalay carruurta Harstad, lehna ciyaaro ammaan ah — aad ugu fiican qoysaska maalmaha qabowga iyo roobka. Tel: +47 46 52 96 10.",
-        tr: "Harstad'da şişme oyun alanları, kaydıraklar ve güvenli çocuk oyun bölümleri sunan popüler kapalı oyun parkı — yağmurlu ve soğuk günler için aile dostu ideal bir seçenek. Tel: +47 46 52 96 10.",
-        ku: "Qada lîstika zarokan a hundirîn a naskirî li Harstadê bi lîstikên ewle ji bo zarokan — di rojên sar û baranê de ji bo malbatan pir guncav e. Tel: +47 46 52 96 10."
-      }
-    },
-    {
-      id: "hl_ls_playgrounds", cat: "kids", icon: "🎠",
-      name: "Lekeparker & Skolegårder i Harstad",
-      address: "Sentrum, Kanebogen, Seljestad & Heggen",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=lekeplass+Harstad",
-      note: {
-        nb: "Gratis, trygge og åpne lekeplasser og ballbinger ved nabolag og skoler (bl.a. Kanebogen, Seljestad, Stangnes og sentrum) – perfekt for aktiv og sunn barnelek hele året.",
-        en: "Free, safe outdoor playgrounds and mini-pitches in Harstad neighborhoods and schoolyards (Kanebogen, Seljestad, Stangnes & center) — great for active, healthy kids' play.",
-        ar: "ملاعب وحدائق أطفال مجانية وآمنة منتشرة في أحياء ومدارس هارستاد (وسط المدينة، كانبوغن، سيليستاد، هيغن) مزودة بأراجيح وملاعب كرة قدم مصغّرة للأطفال طوال العام.",
-        ur: "ہارسٹاڈ کے محلوں اور اسکولوں میں بچوں کے لیے مفت اور محفوظ پلے گراؤنڈز اور کھیل کے میدان۔",
-        fa: "میدان‌های بازی رایگان و امن کودکان در محله‌ها و مکاتب هارستاد در تمام طول سال.",
-        ps: "د هارسټاد په کوڅو او ښوونځیو کې د ماشومانو لپاره وړیا او خوندي لوبغالي.",
-        so: "Garoomada ciyaarta carruurta ee bilaashka ah oo ammaanka ah ee ku yaalla xaafadaha iyo dugsiyada Harstad.",
-        tr: "Harstad mahalle ve okul bahçelerinde (Kanebogen, Seljestad, merkez) çocuklar için ücretsiz, güvenli oyun parkları ve mini sahalar.",
-        ku: "Parkên lîstikê yên belaş û ewle ji bo zarokan li tax û dibistanên Harstadê."
-      }
-    },
-    {
-      id: "hl_ls_grottebadet", cat: "kids", icon: "🏊",
-      name: "Grottebadet – Familiebadet i fjellet",
-      address: "Tordenskjolds gate 1, 9405 Harstad",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Grottebadet+Harstad",
-      url: "https://www.grottebadet.no/",
-      note: {
-        nb: "Populært innendørs badeland inne i fjellet med varmt vann, sklier og barnebasseng. Merk for muslimske familier: heldekkende badetøy (burkini i rent badestoff) er tillatt; rolige formiddags- eller familietimer anbefales.",
-        en: "Popular indoor warm waterpark inside the mountain with slides and kids' pools. Note for Muslim families: modest swimwear (clean burkini/swim fabric) is welcome; quieter morning/family hours are recommended.",
-        ar: "مدينة ألعاب مائية داخلية دافئة مشهورة داخل الجبل في هارستاد بها منزلقات ومسابح للأطفال. ملاحظة للأسرة المسلمة: يُسمح بملابس السباحة المحتشمة (البوركيني المخصص للسباحة)، ويُنصح باختيار الساعات الصباحية أو الأوقات الأقل ازدحاماً.",
-        ur: "پہاڑ کے اندر گرم پانی کا مشہور انڈور واٹر پارک اور بچوں کے پول۔ مسلم خاندانوں کے لیے نوٹ: باحیا سوئمنگ لباس (برقینی) کی اجازت ہے اور کم رش والے اوقات بہتر رہتے ہیں۔",
-        fa: "پارک آبی سرپوشیده گرم داخل کوه با سرسره و حوض کودکان. نکته برای خانواده‌های مسلمان: لباس شنای محجبه (بورکینی) مجاز است و ساعات خلوت‌تر توصیه می‌شود.",
-        ps: "د غره دننه ګرم اوبو پارک او د ماشومانو حوضونه. د مسلمانو کورنیو لپاره یادونه: اسلامي د لامبو جامې (بورکیني) اجازه لري او ارام وختونه غوره دي.",
-        so: "Goob dabaal oo diirran oo ku dhex taal buurta Harstad. Ogeysiis qoysaska Muslimiinta: dharka dabaasha ee asturan (burkini) waa la oggol yahay.",
-        tr: "Dağ içine kurulu sıcak sulu kapalı su parkı ve çocuk havuzları. Müslüman aileler için not: temiz yüzme kumaşından tesettür mayo (haşema) kabul edilmektedir; sakin saatler tercih edilebilir.",
-        ku: "Parka avê ya hundirîn a germ di nav çiyê de bi hewzên zarokan. Têbînî ji bo malbatên misilman: cilên avjeniyê yên nixumandî (burkini) rêpêdayî ne."
-      }
-    },
-    {
-      id: "hl_ls_indoor_family", cat: "kids", icon: "📚",
-      name: "Harstad Bibliotek, Kino & Sollifjellet",
-      address: "Harstad Sentrum & Sollifjellet",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Harstad+Bibliotek",
-      url: "https://www.harstadbibliotek.no/",
-      note: {
-        nb: "På regnværs- og vinterdager tilbyr Harstad Bibliotek en gratis, alkohol-fri barneavdeling med bøker, spill og lesekroker (og Harstad Kino har familiefilmer). På klare vinterkvelder er Sollifjellet flott for å se nordlys med familien.",
-        en: "On rainy or cold days, Harstad Library offers a free, welcoming, alcohol-free children's corner with games and books (and Harstad Cinema shows family films). On clear winter nights, Sollifjellet is great for viewing the Northern Lights.",
-        ar: "في الأيام الممطرة أو الباردة توفّر مكتبة هارستاد ركناً مجانياً وآمناً تماماً للأطفال للقراءة والألعاب الهادئة (خالي من أي أجواء غير مناسبة)، كما تعرض سينما هارستاد أفلاماً عائلية؛ وفي الليالي الصافية يُعد Sollifjellet مكاناً رائعاً لمشاهدة الشفق القطبي (Nordlys) مع الأسرة.",
-        ur: "بارش یا سردی کے دنوں میں ہارسٹاڈ لائبریری میں بچوں کے لیے مفت کتابیں اور پرسکون کھیل کا گوشہ موجود ہے، اور صاف راتوں میں Sollifjellet سے شمالی روشنیاں (Nordlys) دیکھی جا سکتی ہیں۔",
-        fa: "در روزهای بارانی و زمستانی، کتابخانه هارستاد بخش رایگان و امنی برای کودکان با کتاب‌ها و بازی‌های آرام دارد و در شب‌های صاف، کوه Sollifjellet برای تماشای شفق قطبی (Nordlys) با خانواده عالی است.",
-        ps: "په باراني او یخو ورځو کې د هارسټاد کتابتون د ماشومانو لپاره وړیا او خوندي برخه لري او په صافه شپه کې Sollifjellet له کورنۍ سره د شمالي رڼا (Nordlys) د لیدو لپاره غوره ځای دی.",
-        so: "Maalmaha roobka iyo qabowga, Maktabadda Harstad waxay leedahay qayb carruur oo bilaash ah oo ammaan ah; habeenada caddana Sollifjellet waxaa laga daawadaa iftiinka Nordlys.",
-        tr: "Yağmurlu ve soğuk günlerde Harstad Kütüphanesi'nin ücretsiz ve huzurlu çocuk bölümü aileler için idealdir; açık kış gecelerinde ise Sollifjellet'te Kuzey Işıkları (Nordlys) izlenebilir.",
-        ku: "Di rojên baran û sar de Pirtûkxaneya Harstadê beşa zarokan a belaş û aram pêşkêş dike; di şevên vekirî de li Sollifjellet ronahiya bakur (Nordlys) tê dîtin."
-      }
-    }
-  ];
-
-
-  const DSB_LOCAL_PDFS = {
-    nb: { path: "docs/dsb-nb.pdf", filename: "DSB-Egenberedskap-Norsk.pdf" },
-    en: { path: "docs/dsb-en.pdf", filename: "DSB-Self-Preparedness-English.pdf" },
-    ar: { path: "docs/dsb-ar.pdf", filename: "DSB-Egenberedskap-Arabic.pdf" },
-    fa: { path: "docs/dsb-fa.pdf", filename: "DSB-Egenberedskap-Persian.pdf" },
-    so: { path: "docs/dsb-so.pdf", filename: "DSB-Egenberedskap-Somali.pdf" },
-    tr: { path: "docs/dsb-tr.pdf", filename: "DSB-Egenberedskap-Turkish.pdf" },
-    ur: { path: "docs/dsb-ur.pdf", filename: "DSB-Egenberedskap-Urdu.pdf" },
-    ps: { path: "docs/dsb-nb.pdf", filename: "DSB-Egenberedskap-Norsk.pdf" },
-    ku: { path: "docs/dsb-nb.pdf", filename: "DSB-Egenberedskap-Norsk.pdf" }
-  };
-
-  const EGENBEREDSKAP_I18N = {
-    nb: {
-      tabLbl: "🛡️ Egenberedskap (DSB)",
-      badge: "DSB • PDF",
-      title: "Egenberedskap i hjemmet (DSB-veileder)",
-      summary: "Direktoratet for samfunnssikkerhet og beredskap (DSB) anbefaler at alle husstander i Norge kan klare seg selv i minst én uke ved strømbrudd, uvær eller bortfall av vann og mobilnett.",
-      items: [
-        "💧 Drikkevann (ca. 20 liter per person) og mat som tåler lagring uten kjøling eller koking",
-        "🔥 Alternativ oppvarming, varme vinterklær, soveposer/pledd, lommelykt/hodelykt og stearinlys/fyrstikker",
-        "📻 DAB-radio på batteri/sveiv, oppladet powerbank og nedskrevne viktige telefonnumre på papir",
-        "🩺 Førstehjelpsutstyr, faste medisiner, hygieneartikler, jodtabletter (for barn/unge) og litt kontanter"
-      ],
-      cta: "⬇️ Last ned DSB-brosjyren (PDF – Norsk)",
-      note: "Offisiell DSB-brosjyre «Slik bidrar du til Norges beredskap» – lastes ned direkte i PDF-format."
-    },
-    en: {
-      tabLbl: "🛡️ Self-Preparedness (DSB)",
-      badge: "DSB • PDF",
-      title: "Emergency Self-Preparedness at Home (DSB Guide)",
-      summary: "The Norwegian Directorate for Civil Protection (DSB) recommends every household be prepared to manage independently for at least one week during power, water, or telecom outages.",
-      items: [
-        "💧 Drinking water (~20 liters per person) and non-perishable food requiring no cooking",
-        "🔥 Alternative heating, warm winter clothing, blankets/sleeping bags, flashlights, and candles/matches",
-        "📻 Battery/crank DAB radio, charged power bank, and essential phone numbers written on paper",
-        "🩺 First-aid kit, essential medications, hygiene supplies, iodine tablets (under 40), and some cash"
-      ],
-      cta: "⬇️ Download DSB Brochure (PDF – English)",
-      note: "Official DSB brochure «Slik bidrar du til Norges beredskap» — downloads directly as PDF."
-    },
-    ar: {
-      tabLbl: "🛡️ الاستعداد الذاتي للطوارئ (DSB)",
-      badge: "DSB • PDF",
-      title: "الاستعداد الذاتي للطوارئ في المنزل (تعليمات DSB النرويجية)",
-      summary: "توصي مديرية الحماية المدنية والطوارئ النرويجية (DSB) بأن تكون كل أسرة مستعدة للاكتفاء الذاتي لمدة أسبوع على الأقل عند انقطاع الكهرباء أو الماء أو شبكات الاتصال أو العواصف الشتوية في شمال النرويج.",
-      items: [
-        "💧 مياه شرب مخزّنة (نحو 20 لتراً لكل فرد) وأغذية جافة أو معلّبة لا تحتاج إلى طهي أو تبريد",
-        "🔥 تدفئة بديلة، ملابس شتوية دافئة وبطانيات، مصابيح يدوية ببطاريات، وشموع وأعواد ثقاب",
-        "📻 راديو DAB يعمل بالبطارية أو اليد لمتابعة تنبيهات الطوارئ، باوربانك مشحون، وأرقام الطوارئ مكتوبة ورقياً",
-        "🩺 حقيبة إسعافات أولية، الأدوية الأساسية، مستلزمات النظافة، أقراص اليود (لمن هم دون 40 عاماً)، ومبلغ نقدي احتياطي"
-      ],
-      cta: "⬇️ تحميل دليل DSB الإرشادي مباشرة (PDF – العربية)",
-      note: "الكتيّب الرسمي الصادر عن DSB يُحمَّل مباشرة بصيغة PDF باللغة العربية."
-    },
-    ur: {
-      tabLbl: "🛡️ ہنگامی تیاری (DSB)",
-      badge: "DSB • PDF",
-      title: "گھر میں ہنگامی خود انحصاری (DSB گائیڈ)",
-      summary: "ناروے کا ادارہ برائے شہری تحفظ (DSB) سفارش کرتا ہے کہ ہر گھرانہ بجلی، پانی یا نیٹ ورک کی بندش کی صورت میں کم از کم ایک ہفتے کے لیے ضروری سامان تیار رکھے۔",
-      items: [
-        "💧 پینے کا پانی (تقریباً 20 لیٹر فی فرد) اور بغیر پکائے کھانے والی محفوظ اشیاء",
-        "🔥 متبادل حرارت، گرم سردیوں کے کپڑے، کمبل، ٹارچ اور موم بتیاں/ماچس",
-        "📻 بیٹری والا DAB ریڈیو، چارج شدہ پاور بینک اور کاغذ پر لکھے ہوئے اہم فون نمبرز",
-        "🩺 فرسٹ ایڈ کٹ، ضروری ادویات، صفائی کا سامان اور کچھ نقد رقم"
-      ],
-      cta: "⬇️ DSB گائیڈ براہِ راست ڈاؤن لوڈ کریں (PDF – اردو)",
-      note: "DSB کا سرکاری کتابچہ براہِ راست PDF فارمیٹ میں ڈاؤن لوڈ ہوتا ہے۔"
-    },
-    fa: {
-      tabLbl: "🛡️ آمادگی اضطراری (DSB)",
-      badge: "DSB • PDF",
-      title: "آمادگی خودجوش اضطراری در منزل (راهنمای DSB)",
-      summary: "اداره حفاظت ملکی ناروی (DSB) توصیه می‌کند هر خانواده برای حداقل یک هفته قطعی برق، آب یا مخابرات در شرایط زمستانی آماده باشد.",
-      items: [
-        "💧 آب آشامیدنی (حدود ۲۰ لیتر برای هر نفر) و مواد غذایی خشک و کنسروی بدون نیاز به پخت‌وپز",
-        "🔥 گرمایش جایگزین، لباس گرم زمستانی، کمپل، چراغ‌قوه و شمع/گوگرد",
-        "📻 رادیو DAB باتری‌دار، پاوربانک شارژشده و شماره‌های مهم نوشته‌شده روی کاغذ",
-        "🩺 جعبه کمک‌های اولیه، داروهای ضروری، لوازم بهداشتی و مقدار کمی پول نقد"
-      ],
-      cta: "⬇️ دانلود مستقیم راهنمای DSB (PDF – فارسی / دری)",
-      note: "بروشور رسمی DSB مستقیماً در فرمت PDF دانلود می‌شود."
-    },
-    ps: {
-      tabLbl: "🛡️ د بیړنیو حالاتو چمتووالی (DSB)",
-      badge: "DSB • PDF (Norsk)",
-      title: "په کور کې د بیړنیو حالاتو چمتووالی (د DSB لارښود)",
-      summary: "د ناروې د ملکي خوندیتوب اداره (DSB) سپارښتنه کوي چې هره کورنۍ د برېښنا، اوبو یا مخابراتو د پرې کېدو پر مهال لږ تر لږه د یوې اونۍ لپاره چمتووالی ولري.",
-      items: [
-        "💧 د څښاک پاکې اوبه (شاوخوا ۲۰ لیتره د هر کس لپاره) او وچ یا قطۍ خوراکي توکي",
-        "🔥 بدیله تودوخه، تودې ژمنۍ جامې، کمپلې، لاسي څراغ او شمعې/اورلګیت",
-        "📻 د بیټرۍ راډیو، چارج شوی پاوربانک او پر کاغذ لیکل شوې اړینې شمېرې",
-        "🩺 د لومړنیو مرستو بکس، اړین درمل، د پاکوالي توکي او لږ نغدې پیسې"
-      ],
-      cta: "⬇️ د DSB لارښود مستقیم ډاونلوډ کړئ (PDF – Norsk)",
-      note: "د DSB رسمي لارښود په نارویژي ژبه (Norsk) مستقیماً د PDF په بڼه ډاونلوډ کېږي."
-    },
-    so: {
-      tabLbl: "🛡️ U-diyaargarowga Degdegga (DSB)",
-      badge: "DSB • PDF",
-      title: "U-diyaargarowga Xaaladaha Degdegga ah (Hagaha DSB)",
-      summary: "Hay'adda DSB ee Norway waxay ku talinaysaa in qoys kastaa diyaar u ahaado inuu isku filnaado ugu yaraan hal toddobaad haddii korontadu ama biyuhu go'aan.",
-      items: [
-        "💧 Biyo cabitaan ah (~20 litir qofkiiba) iyo cunto qalalan oo aan u baahnayn karkarinta",
-        "🔥 Kuleyl dheeraad ah, dhar diirran, bustayaal, toosh iyo shumacyo",
-        "📻 Raadiye DAB oo baytari leh, power bank buuxa iyo telefoonno muhiim ah oo warqad ku qoran",
-        "🩺 Sanduuqa gargaarka degdegga ah, daawooyinka muhiimka ah iyo xoogaa lacag kaash ah"
-      ],
-      cta: "⬇️ Soo degso Buug-yaraha DSB (PDF – Soomaali)",
-      note: "Buug-yaraha rasmiga ah ee DSB wuxuu si toos ah ugu soo degayaa qaabka PDF."
-    },
-    tr: {
-      tabLbl: "🛡️ Acil Durum Hazırlığı (DSB)",
-      badge: "DSB • PDF",
-      title: "Evde Acil Durum Hazırlığı (DSB Rehberi)",
-      summary: "Norveç Sivil Koruma Müdürlüğü (DSB), elektrik, su veya iletişim kesintilerine karşı her hanenin en az bir hafta kendi kendine yetebilecek hazırlığa sahip olmasını önerir.",
-      items: [
-        "💧 İçme suyu (kişi başı yaklaşık 20 litre) ve pişirme gerektirmeyen dayanıklı gıdalar",
-        "🔥 Yedek ısınma, sıcak kışlık giysiler, battaniye, el feneri ve mum/kibrit",
-        "📻 Pilli/kurmalı DAB radyo, dolu powerbank ve kâğıda yazılı önemli telefon numaraları",
-        "🩺 İlk yardım çantası, düzenli ilaçlar, hijyen malzemeleri ve bir miktar nakit para"
-      ],
-      cta: "⬇️ DSB Rehberini Doğrudan İndir (PDF – Türkçe)",
-      note: "Resmî DSB broşürü doğrudan PDF olarak indirilir."
-    },
-    ku: {
-      tabLbl: "🛡️ Amadekariya Lezgîn (DSB)",
-      badge: "DSB • PDF (Norsk)",
-      title: "Amadekariya Rewşên Lezgîn li Malê (Rêbera DSB)",
-      summary: "Rêveberiya Parastina Sivîl a Norwêcê (DSB) pêşniyar dike ku her malbat ji bo qutbûna elektrîk, av an ragihandinê herî kêm hefteyekê amade be.",
-      items: [
-        "💧 Ava vexwarinê (nêzî 20 lître ji bo her kesî) û xwarinên hişk ên bê kelandin",
-        "🔥 Germahiya cîgir, cilên zivistanê yên germ, betanî, çira û mûm/kibrît",
-        "📻 Radyoya DAB a bi pîl, powerbanka dagirtî û hejmarên girîng ên li ser kaxezê nivîsandî",
-        "🩺 Çenteyê alîkariya destpêkê, dermanên pêwîst, kelûpelên paqijiyê û hinek pereyê neqd"
-      ],
-      cta: "⬇️ Rêbera DSB Rasterast Daxe (PDF – Norsk)",
-      note: "Rêbera fermî ya DSB bi zimanê Norwêcî (Norsk) rasterast wek PDF tê daxistin."
-    }
-  };
-
-  const HG_I18N = {
-      nb: {
-        intro: "Praktisk oversikt for familier og nykommere i Harstad – offentlige tjenester, gratis fritidsutstyr for barn, familievennlige parker & strender, halal-mat og vintertrygghet.",
-        tServ: "🏛️ Offentlige tjenester", tKids: "🎿 Barn & gratis utlån (BUA)", tLeisure: "🏖️ Familie, parker & strender", tHalal: "🥩 Halal & matbutikker", tTrans: "🚌 Transport & vinter",
-        openBtn: "Åpne nettside ↗", mapBtn: "📍 Google Maps ↗", quranBtn: "📖 Gå til Koranskolen",
-        halalTip: "💡 Tips: Du kan foreslå nye halal-butikker eller restauranter i Harstad via Kontakt-skjemaet, så legger styret dem inn her.",
-        lsIntro: "🌿 Familievennlig fritidsguide for muslimske familier i Harstad: trygge, alkoholfrie og rolige parker, lekeplasser, strender og innendørsaktiviteter. Husk gjerne reisebønneteppe – bønnetider og Qibla (146° SØ) finner du alltid på forsiden!",
-        lsAll: "Alle steder", lsPark: "🌳 Parker & natur", lsBeach: "🏖️ Strender & fjord", lsKids: "🎠 Barn & inneaktivitet",
-        emHead: "🚨 Viktige nødnumre i Norge", emFire: "Brann", emPol: "Politi", emAmb: "Ambulanse", emLeg: "Legevakt (24/7)",
-        typeGro: "Matbutikk", typeRes: "Restaurant", typeOth: "Annet",
-        services: [
-          { badge: "Kommune", title: "Barnehage, skole & SFO (Harstad kommune)", desc: "Søk barnehageplass, SFO-plass, skoleruta og søskenmoderasjon digitalt via Harstad kommune.", url: "https://www.harstad.kommune.no/barnehage-og-skole.495679.no.html" },
-          { badge: "Helse", title: "Helsenorge – Fastlege & resepter", desc: "Bytt eller finn fastlege, bestill legetime, se prøvesvar og vaksiner med BankID. Ved akutt behov utenom åpningstid: ring Legevakt 116 117.", url: "https://www.helsenorge.no/" },
-          { badge: "Familie & arbeid", title: "NAV Harstad", desc: "Barnetrygd, kontantstøtte, foreldrepenger, jobbsøking og økonomisk veiledning.", url: "https://www.nav.no/" },
-          { badge: "Skatt & ID", title: "Skatteetaten", desc: "Skattekort, skattemelding, flyttemelding (Folkeregisteret) og fødselsnummer.", url: "https://www.skatteetaten.no/" },
-          { badge: "Språk", title: "Harstad Voksenopplæring (Norskkurs)", desc: "Norskopplæring, samfunnskunnskap, forberedelse til Norskprøven og introduksjonsprogram.", url: "https://www.harstad.kommune.no/" },
-          { badge: "Gratis", title: "Harstad Bibliotek", desc: "Gratis utlån av bøker på flere språk, stille lesesaler for elever, PC og hjelp med lekser.", url: "https://www.harstadbibliotek.no/" }
-        ],
-        kids: [
-          { badge: "100% Gratis", gold: false, green: true, title: "BUA Harstad – Gratis lån av sportsutstyr", desc: "Lån ski, skøyter, akebrett, sykler, telt og friluftsutstyr helt gratis i én uke for barn, ungdom og voksne.", url: "https://www.bua.no/bua-harstad" },
-          { badge: "Støtte", gold: true, green: false, title: "Fritidskortet / Aktivitetskortet i Harstad", desc: "Økonomisk støtte og gratis aktiviteter for barn og unge slik at alle kan delta i idrett, musikk, svømming (Grottebadet) og kultur.", url: "https://www.harstad.kommune.no/" },
-          { badge: "Senteret", gold: true, green: false, title: "Koranskolen & ungdomsaktiviteter (NKS)", desc: "Helgeskole i Koran, arabisk og verdier samt trygge fellesskapsaktiviteter i Strandgata 19.", modal: "modal-quran-school" }
-        ],
-        transport: [
-          { badge: "Buss & båt", title: "Svipper – Kollektivtransport i Harstad & Troms", desc: "Rutetabeller, reiseplanlegger og billettkjøp for buss og hurtigbåt i Harstad og Troms.", url: "https://svipper.no/" },
-          { badge: "Vær", title: "Yr.no – Værvarsel & føreforhold (Harstad)", desc: "Følg temperatur, snøfall, vind og glatt føre før skolevei og bilturer.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
-          { badge: "Vintertips", title: "Trygg vinter i Nord-Norge", desc: "• Bruk alltid refleks i mørketiden (nov–feb).\n• Kle barn etter trelagsprinsippet (ull innerst, fleece/ull i midten, vindtett ytterst).\n• Bruk brodder på skoene når det er isete i Harstad.", url: "" }
-        ]
-      },
-      en: {
-        intro: "Practical guide for families and newcomers in Harstad – public services, free kids' sports gear, Muslim-friendly family parks & beaches, halal food directory, and winter safety.",
-        tServ: "🏛️ Public Services", tKids: "🎿 Kids & Free Gear (BUA)", tLeisure: "🏖️ Family Parks & Beaches", tHalal: "🥩 Halal & Groceries", tTrans: "🚌 Transport & Winter",
-        openBtn: "Open Website ↗", mapBtn: "📍 Google Maps ↗", quranBtn: "📖 Open Quran School",
-        halalTip: "💡 Tip: Know another halal shop or restaurant in Harstad? Send it via the Contact form so the board can add it here.",
-        lsIntro: "🌿 Muslim-family leisure guide in Harstad: peaceful, alcohol-free parks, playgrounds, beaches, and indoor activities. Tip: Pack a travel prayer mat — live Harstad prayer times and Qibla (146° SE) are right on our homepage!",
-        lsAll: "All Places", lsPark: "🌳 Parks & Nature", lsBeach: "🏖️ Beaches & Fjords", lsKids: "🎠 Kids & Indoor Play",
-        emHead: "🚨 Emergency Numbers in Norway", emFire: "Fire", emPol: "Police", emAmb: "Ambulance", emLeg: "Out-of-hours Doctor",
-        typeGro: "Grocery", typeRes: "Restaurant", typeOth: "Other",
-        services: [
-          { badge: "Municipality", title: "Kindergarten, School & SFO (Harstad kommune)", desc: "Apply for kindergarten (Barnehage), after-school care (SFO), school routes, and reduced fees.", url: "https://www.harstad.kommune.no/barnehage-og-skole.495679.no.html" },
-          { badge: "Health", title: "Helsenorge – GP (Fastlege) & Medical Care", desc: "Choose or change your GP, book appointments, and view prescriptions with BankID. Urgent medical care: call 116 117.", url: "https://www.helsenorge.no/" },
-          { badge: "Family & Work", title: "NAV Harstad", desc: "Child benefit (Barnetrygd), parental leave, job-seeking support, and family financial guidance.", url: "https://www.nav.no/" },
-          { badge: "Tax & ID", title: "Skatteetaten (Norwegian Tax Administration)", desc: "Tax deduction card, tax return, change of address (National Registry), and ID numbers.", url: "https://www.skatteetaten.no/" },
-          { badge: "Language", title: "Harstad Adult Education (Voksenopplæring)", desc: "Norwegian language courses, social studies, Norskprøven exam prep, and introduction program.", url: "https://www.harstad.kommune.no/" },
-          { badge: "Free", title: "Harstad Public Library", desc: "Free multilingual books, quiet study spaces for students, computers, and homework help.", url: "https://www.harstadbibliotek.no/" }
-        ],
-        kids: [
-          { badge: "100% Free", gold: false, green: true, title: "BUA Harstad – Free Sports & Outdoor Gear", desc: "Borrow skis, skates, sleds, bicycles, tents, and outdoor equipment completely free for up to a week.", url: "https://www.bua.no/bua-harstad" },
-          { badge: "Support", gold: true, green: false, title: "Fritidskortet / Aktivitetskortet Harstad", desc: "Municipal support cards helping children and youth join sports clubs, swimming (Grottebadet), and cultural activities.", url: "https://www.harstad.kommune.no/" },
-          { badge: "Center", gold: true, green: false, title: "Quran School & Youth Activities (NKS)", desc: "Weekend Quran, Arabic, and values classes plus safe family activities at Strandgata 19.", modal: "modal-quran-school" }
-        ],
-        transport: [
-          { badge: "Bus & Ferry", title: "Svipper – Public Transport in Harstad & Troms", desc: "Bus & express boat schedules, route planner, and mobile tickets across Harstad and Troms.", url: "https://svipper.no/" },
-          { badge: "Weather", title: "Yr.no – Harstad Weather & Road Conditions", desc: "Check temperature, snowfall, wind, and icy conditions before school or travel.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
-          { badge: "Winter Tips", title: "Staying Safe in Northern Norway Winter", desc: "• Always wear a light reflector (Refleks) during dark months (Nov–Feb).\n• Dress kids in 3 layers (wool base layer, fleece/wool middle, wind/waterproof outer).\n• Use shoe ice-grips (Brodder) on icy Harstad sidewalks.", url: "" }
-        ]
-      },
-      ar: {
-        intro: "مرجع عملي شامل لأسر الجالية والقادمين الجدد في هارستاد — الخدمات الحكومية الأساسية، استعارة أدوات الأطفال مجاناً، دليل الترفيه والحدائق والشواطئ للأسرة المسلمة، دليل الحلال، والمواصلات والشتاء.",
-        tServ: "🏛️ الخدمات الأساسية", tKids: "🎿 الأطفال و BUA المجانية", tLeisure: "🏖️ ترفيه الأسرة والحدائق والشواطئ", tHalal: "🥩 المحلات الحلال", tTrans: "🚌 المواصلات والشتاء",
-        openBtn: "فتح الموقع الرسمي ↗", mapBtn: "📍 الموقع على الخريطة ↗", quranBtn: "📖 فتح مدرسة القرآن",
-        halalTip: "💡 ملاحظة: يمكن لأي عضو اقتراح محل أو مطعم حلال جديد في هارستاد عبر نافذة التواصل ليضيفه المجلس فوراً من لوحة التحكم.",
-        lsIntro: "🌿 دليل ترفيه واستجمام مختار بعناية للأسرة المسلمة في هارستاد: متنزهات هادئة، ملاعب أطفال، شواطئ عائلية، وأنشطة مغلقة آمنة وخالية من الأجواء غير المناسبة. نصيحة: اصطحب سجادة صلاة جيب، ومواقيت الصلاة واتجاه القبلة (146° جنوب شرق) متوفرة دائماً على الموقع!",
-        lsAll: "جميع الأماكن", lsPark: "🌳 حدائق ومتنزهات", lsBeach: "🏖️ شواطئ ومضائق", lsKids: "🎠 ألعاب أطفال ومغلقة",
-        emHead: "🚨 أرقام الطوارئ الأساسية في النرويج", emFire: "الإطفاء", emPol: "الشرطة", emAmb: "الإسعاف", emLeg: "الطوارئ الطبية 24/7",
-        typeGro: "بقالة / سوبرماركت", typeRes: "مطعم / مقهى", typeOth: "أخرى",
-        services: [
-          { badge: "البلدية", title: "الروضة والمدرسة و SFO (بلدية هارستاد)", desc: "التسجيل الإلكتروني في الروضة (Barnehage) والنشاط ما بعد المدرسة (SFO) وتقديم طلب تخفيض الرسوم للأسر.", url: "https://www.harstad.kommune.no/barnehage-og-skole.495679.no.html" },
-          { badge: "الصحة", title: "منصة Helsenorge — الطبيب العام والوصفات", desc: "اختيار أو تغيير الطبيب العام (Fastlege)، حجز المواعيد، والاطلاع على التحاليل عبر BankID. للحالات العاجلة خارج الدوام: 116 117.", url: "https://www.helsenorge.no/" },
-          { badge: "الأسرة والعمل", title: "مكتب العمل والرفاه (NAV Harstad)", desc: "التقديم على إعانة الأطفال (Barnetrygd)، إجازة الأمومة والأبوة، ودعم البحث عن عمل والاندماج.", url: "https://www.nav.no/" },
-          { badge: "الضرائب والسجل", title: "دائرة الضرائب (Skatteetaten)", desc: "إصدار البطاقة الضريبية (Skattekort)، الإقرار الضريبي، وتحديث عنوان السكن الرسمي في السجل المدني.", url: "https://www.skatteetaten.no/" },
-          { badge: "اللغة", title: "تعليم الكبار في هارستاد (Voksenopplæring)", desc: "دورات اللغة النرويجية، المواد الاجتماعية، التحضير لامتحان Norskprøven، وبرنامج التعريف للقادمين الجدد.", url: "https://www.harstad.kommune.no/" },
-          { badge: "مجاني", title: "مكتبة هارستاد العامة (Harstad Bibliotek)", desc: "استعارة كتب مجانية بعدة لغات، قاعات دراسة هادئة للطلاب، أجهزة حاسوب، وأنشطة عائلية مجانية.", url: "https://www.harstadbibliotek.no/" }
-        ],
-        kids: [
-          { badge: "مجاني 100%", gold: false, green: true, title: "BUA Harstad — استعارة مجانية لأدوات الرياضة والشتاء", desc: "يمكن لكل أسرة في هارستاد استعارة زلاجات الثلج، الزلاجات الجليدية، الدراجات، الخيام، وأدوات الرحلات مجاناً لمدة أسبوع كامل.", url: "https://www.bua.no/bua-harstad" },
-          { badge: "دعم للأطفال", gold: true, green: false, title: "بطاقة الأنشطة (Aktivitetskortet / Fritidskortet)", desc: "دعم مالي وبطاقات مخفّضة أو مجانية من بلدية هارستاد لتسهيل مشاركة الأطفال في الأندية الرياضية والمسبح (Grottebadet).", url: "https://www.harstad.kommune.no/" },
-          { badge: "المركز", gold: true, green: false, title: "مدرسة القرآن الكريم وأنشطة الشباب (المركز)", desc: "دروس نهاية الأسبوع في القرآن واللغة العربية والقيم مع أنشطة ترفيهية وتربوية آمنة في Strandgata 19.", modal: "modal-quran-school" }
-        ],
-        transport: [
-          { badge: "الحافلات", title: "Svipper — مواصلات هارستاد ومقاطعة ترومس", desc: "مواعيد الحافلات والعبارات السريعة وتخطيط الرحلات وشراء التذاكر مباشرة عبر التطبيق والموقع.", url: "https://svipper.no/" },
-          { badge: "الطقس", title: "Yr.no — طقس وحالة الطرق في هارستاد", desc: "متابعة درجات الحرارة والثلوج والرياح يومياً قبل التوجه للمدارس أو السفر بالسيارة.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
-          { badge: "إرشادات الشتاء", title: "نصائح السلامة في شتاء شمال النرويج", desc: "• احرص دائماً على وضع العاكس الضوئي (Refleks) على معطفك وحقائب الأطفال خلال أشهر الظلام.\n• ألبس الأطفال قاعدة الطبقات الثلاث: صوف (Ull) ملاصق للجسم، ثم طبقة دافئة، ثم طبقة خارجية مقاومة للرياح والمطر.\n• استخدم مانعات الانزلاق للأحذية (Brodder) في الأيام الجليدية.", url: "" }
-        ]
-      },
-      ur: {
-        intro: "ہارسٹاڈ کے خاندانوں اور نئے آنے والوں کے لیے عملی رہنمائی – سرکاری خدمات، مفت BUA سامان، مسلم خاندانوں کے لیے پارکس و ساحل، حلال دکانیں اور موسمِ سرما کی حفاظت۔",
-        tServ: "🏛️ سرکاری خدمات", tKids: "🎿 بچے اور مفت BUA", tLeisure: "🏖️ خاندانی تفریح، پارکس اور ساحل", tHalal: "🥩 حلال دکانیں", tTrans: "🚌 ٹرانسپورٹ اور سردی",
-        openBtn: "ویب سائٹ کھولیں ↗", mapBtn: "📍 گوگل میپس ↗", quranBtn: "📖 قرآن اسکول کھولیں",
-        halalTip: "💡 مشورہ: اگر آپ ہارسٹاڈ میں کسی اور حلال دکان کو جانتے ہیں تو رابطہ فارم کے ذریعے اطلاع دیں۔",
-        lsIntro: "🌿 ہارسٹاڈ میں مسلم خاندانوں کے لیے پرسکون اور محفوظ تفریحی مقامات: پارکس، بچوں کے پلے گراؤنڈز، ساحل اور انڈور سرگرمیاں۔",
-        lsAll: "تمام مقامات", lsPark: "🌳 پارکس اور فطرت", lsBeach: "🏖️ ساحل", lsKids: "🎠 بچوں کے کھیل",
-        emHead: "🚨 ناروے کے ہنگامی نمبر", emFire: "فائر بریگیڈ", emPol: "پولیس", emAmb: "ایمبولینس", emLeg: "طبی ایمرجنسی",
-        typeGro: "گروسری", typeRes: "ریستوران", typeOth: "دیگر",
-        services: [
-          { badge: "بلدیہ", title: "Barnehage، اسکول اور SFO (ہارسٹاڈ)", desc: "کنڈرگارٹن، اسکول اور SFO میں آن لائن رجسٹریشن اور فیس میں رعایت۔", url: "https://www.harstad.kommune.no/barnehage-og-skole.495679.no.html" },
-          { badge: "صحت", title: "Helsenorge – فیملی ڈاکٹر اور طبی سہولت", desc: "BankID کے ذریعے ڈاکٹر کا انتخاب اور اپائنٹمنٹ۔ فوری طبی مدد: 116 117۔", url: "https://www.helsenorge.no/" },
-          { badge: "خاندان", title: "NAV Harstad", desc: "چائلڈ بینیفٹ (Barnetrygd)، ملازمت اور خاندانی امداد۔", url: "https://www.nav.no/" },
-          { badge: "ٹیکس", title: "Skatteetaten", desc: "ٹیکس کارڈ، پتہ کی تبدیلی اور شناختی ریکارڈ۔", url: "https://www.skatteetaten.no/" }
-        ],
-        kids: [
-          { badge: "مفت", gold: false, green: true, title: "BUA Harstad – مفت کھیلوں اور سردیوں کا سامان", desc: "سکی، سائیکل اور آؤٹ ڈور سامان ایک ہفتے کے لیے بالکل مفت مستعار لیں۔", url: "https://www.bua.no/bua-harstad" },
-          { badge: "تعاون", gold: true, green: false, title: "Aktivitetskortet / Fritidskortet", desc: "بچوں کی کھیلوں اور ثقافتی سرگرمیوں کے لیے بلدیاتی تعاون۔", url: "https://www.harstad.kommune.no/" },
-          { badge: "مرکز", gold: true, green: false, title: "قرآن اسکول اور نوجوانوں کی سرگرمیاں", desc: "ہفتہ وار قرآن، عربی اور تربیتی کلاسز Strandgata 19 میں۔", modal: "modal-quran-school" }
-        ],
-        transport: [
-          { badge: "بس", title: "Svipper – ہارسٹاڈ بس اور فیری", desc: "بسوں کے اوقات اور ٹکٹ کے لیے سرکاری ایپ اور ویب سائٹ۔", url: "https://svipper.no/" },
-          { badge: "موسم", title: "Yr.no – ہارسٹاڈ موسم", desc: "روزانہ درجہ حرارت اور برفباری کی تازہ صورتحال۔", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
-          { badge: "سردی", title: "شمالی ناروے میں سردی کی احتیاطی تدابیر", desc: "• اندھیرے میں ہمیشہ Refleks پہنیں۔\n• بچوں کو اونی لباس (Ull) اور برف پر پھسلن سے بچاؤ (Brodder) استعمال کرائیں۔", url: "" }
-        ]
-      },
-      fa: {
-        intro: "راهنمای عملی برای خانواده‌ها و تازه‌واردان در هارستاد – خدمات دولتی، وسایل رایگان BUA، پارک‌ها و سواحل خانوادگی، فروشگاه‌های حلال و ایمنی زمستان.",
-        tServ: "🏛️ خدمات دولتی", tKids: "🎿 کودکان و امانت رایگان (BUA)", tLeisure: "🏖️ تفریح خانواده، پارک و ساحل", tHalal: "🥩 حلال و فروشگاه‌ها", tTrans: "🚌 ترانسپورت و زمستان",
-        openBtn: "باز کردن وب‌سایت ↗", mapBtn: "📍 گوگل مپس ↗", quranBtn: "📖 رفتن به مکتب قرآن",
-        halalTip: "💡 نکته: اگر فروشگاه یا رستورانت حلال دیگری در هارستاد می‌شناسید از طریق فرم تماس اطلاع دهید.",
-        lsIntro: "🌿 راهنمای تفریح خانوادگی در هارستاد برای خانواده‌های مسلمان: پارک‌ها، میدان‌های بازی، سواحل آرام و مکان‌های سرپوشیده.",
-        lsAll: "همه مکان‌ها", lsPark: "🌳 پارک و طبیعت", lsBeach: "🏖️ ساحل و دریا", lsKids: "🎠 بازی کودکان و سرپوشیده",
-        emHead: "🚨 شماره‌های اضطراری در ناروی", emFire: "اطفائیه", emPol: "پولیس", emAmb: "آمبولانس", emLeg: "داکتر عاجل (24/7)",
-        typeGro: "فروشگاه", typeRes: "رستورانت", typeOth: "سایر",
-        services: [
-          { badge: "شاروالی", title: "کودکستان، مکتب و SFO (شاروالی هارستاد)", desc: "درخواست آنلاین کودکستان، مکتب، SFO و تخفیف خواهر و برادر.", url: "https://www.harstad.kommune.no/barnehage-og-skole.495679.no.html" },
-          { badge: "صحت", title: "Helsenorge – داکتر فامیلی و نسخه‌ها", desc: "انتخاب داکتر فامیلی و گرفتن نوبت با BankID. موارد عاجل: 116 117.", url: "https://www.helsenorge.no/" },
-          { badge: "خانواده", title: "NAV Harstad", desc: "کمک‌هزینه کودک (Barnetrygd)، جستجوی کار و مشاوره مالی.", url: "https://www.nav.no/" },
-          { badge: "مالیات", title: "Skatteetaten", desc: "کارت مالیاتی، اظهارنامه و تغییر آدرس رسمی.", url: "https://www.skatteetaten.no/" }
-        ],
-        kids: [
-          { badge: "۱۰۰٪ رایگان", gold: false, green: true, title: "BUA Harstad – امانت رایگان وسایل ورزشی", desc: "اسکی، بایسکل، اسکیت و وسایل تفریحی را برای یک هفته رایگان امانت بگیرید.", url: "https://www.bua.no/bua-harstad" },
-          { badge: "حمایت", gold: true, green: false, title: "Aktivitetskortet / Fritidskortet", desc: "حمایت مالی شاروالی برای شرکت کودکان در ورزش، شنا (Grottebadet) و فرهنگ.", url: "https://www.harstad.kommune.no/" },
-          { badge: "مرکز", gold: true, green: false, title: "مکتب قرآن و فعالیت‌های جوانان (NKS)", desc: "صنف‌های آخر هفته قرآن و ارزش‌های اسلامی در Strandgata 19.", modal: "modal-quran-school" }
-        ],
-        transport: [
-          { badge: "بس و کشتی", title: "Svipper – ترانسپورت عامه هارستاد و ترومس", desc: "جدول اوقات و خرید تکت بس و کشتی تندرو.", url: "https://svipper.no/" },
-          { badge: "آب‌وهوا", title: "Yr.no – پیش‌بینی آب‌وهوای هارستاد", desc: "بررسی دما، برف، باد و یخبندان پیش از سفر.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
-          { badge: "زمستان", title: "نکات ایمنی زمستان در شمال ناروی", desc: "• در فصل تاریکی همیشه شب‌رنگ (Refleks) ببندید.\n• لباس سه‌لایه پشمی (Ull) برای کودکان و یخ‌شکن کفش (Brodder) در روزهای یخبندان استفاده کنید.", url: "" }
-        ]
-      },
-      ps: {
-        intro: "په هارسټاد کې د کورنیو او نویو راغلو کسانو لپاره عملي لارښود – دولتي خدمات، د ماشومانو لپاره وړیا BUA وسایل، کورني پارکونه او ساحلونه، حلال پلورنځي او د ژمي خوندیتوب.",
-        tServ: "🏛️ دولتي خدمات", tKids: "🎿 ماشومان او وړیا BUA", tLeisure: "🏖️ کورنۍ تفریح، پارکونه او ساحل", tHalal: "🥩 حلال پلورنځي", tTrans: "🚌 ترانسپورت او ژمی",
-        openBtn: "ویب‌سایټ پرانیزئ ↗", mapBtn: "📍 ګوګل نقشه ↗", quranBtn: "📖 د قرآن مدرسې ته ورشئ",
-        halalTip: "💡 یادونه: که په هارسټاد کې بل حلال پلورنځی یا رستورانت پېژنئ د اړیکې فورم له لارې موږ ته خبر راکړئ.",
-        lsIntro: "🌿 په هارسټاد کې د مسلمانو کورنیو لپاره ارام او خوندي تفریحي ځایونه: پارکونه، د ماشومانو لوبغالي، ساحلونه او د ننه لوبې.",
-        lsAll: "ټول ځایونه", lsPark: "🌳 پارکونه او طبیعت", lsBeach: "🏖️ ساحل او سمندر", lsKids: "🎠 د ماشومانو لوبې",
-        emHead: "🚨 په ناروې کې بېړنۍ شمېرې", emFire: "اور وژنه", emPol: "پولیس", emAmb: "امبولانس", emLeg: "بېړنی ډاکټر (24/7)",
-        typeGro: "پلورنځی", typeRes: "رستورانت", typeOth: "نور",
-        services: [
-          { badge: "ښاروالي", title: "وړکتون، ښوونځی او SFO (د هارسټاد ښاروالي)", desc: "د وړکتون، ښوونځي او SFO لپاره آنلاین نوم‌لیکنه.", url: "https://www.harstad.kommune.no/barnehage-og-skole.495679.no.html" },
-          { badge: "روغتیا", title: "Helsenorge – کورنی ډاکټر او نسخې", desc: "د BankID له لارې د ډاکټر ټاکل او وخت اخیستل. بېړنۍ مرسته: 116 117.", url: "https://www.helsenorge.no/" },
-          { badge: "کورنۍ", title: "NAV Harstad", desc: "د ماشومانو مرسته (Barnetrygd)، کار موندنه او مالي لارښوونه.", url: "https://www.nav.no/" },
-          { badge: "مالیه", title: "Skatteetaten", desc: "مالیاتي کارت، د پتې بدلون او رسمي ثبت.", url: "https://www.skatteetaten.no/" }
-        ],
-        kids: [
-          { badge: "۱۰۰٪ وړیا", gold: false, green: true, title: "BUA Harstad – وړیا ورزشي وسایل", desc: "سکي، بایسکل او د ژمي وسایل د یوې اونۍ لپاره په بشپړه توګه وړیا په امانت واخلئ.", url: "https://www.bua.no/bua-harstad" },
-          { badge: "ملاتړ", gold: true, green: false, title: "Aktivitetskortet / Fritidskortet", desc: "په ورزش او لامبو (Grottebadet) کې د ماشومانو د ګډون مالي ملاتړ.", url: "https://www.harstad.kommune.no/" },
-          { badge: "مرکز", gold: true, green: false, title: "د قرآن مدرسه او د ځوانانو فعالیتونه (NKS)", desc: "په Strandgata 19 کې د اونۍ پای قرآن او اسلامي زده‌کړې.", modal: "modal-quran-school" }
-        ],
-        transport: [
-          { badge: "بس او کښتۍ", title: "Svipper – د هارسټاد او ترومس بسونه", desc: "د بسونو مهالوېش او ټکټ اخیستل.", url: "https://svipper.no/" },
-          { badge: "هوا", title: "Yr.no – د هارسټاد هوا پېژندنه", desc: "د تودوخې، واورې او یخ حالت ورځنۍ کتنه.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
-          { badge: "ژمی", title: "په شمالي ناروې کې د ژمي خوندیتوب", desc: "• په تیاره موسم کې تل Refleks وکاروئ.\n• ماشومانو ته وړینې جامې (Ull) او پر یخ د بوټانو یخ‌ماتوونکي (Brodder) واغوندئ.", url: "" }
-        ]
-      },
-      so: {
-        intro: "Hage wax ku ool ah oo loogu talagalay qoysaska Harstad – adeegyada dowladda, BUA, beeraha & xeebaha qoysaska Muslimiinta, xalaasha iyo gaadiidka.",
-        tServ: "🏛️ Adeegyada Guud", tKids: "🎿 Carruurta & BUA", tLeisure: "🏖️ Madadaalada Qoyska, Beeraha & Xeebaha", tHalal: "🥩 Goobaha Xalaasha", tTrans: "🚌 Gaadiidka & Jiilaalka",
-        openBtn: "Fur bogga ↗", mapBtn: "📍 Google Maps ↗", quranBtn: "📖 Fur Dugsiga Quraanka",
-        halalTip: "💡 Talo: Noo soo sheeg dukaamada cusub ee xalaasha adigoo adeegsanaya foomka xiriirka.",
-        lsIntro: "🌿 Goobo ammaan ah oo deggen oo ku habboon qoysaska Muslimiinta ee Harstad: beero, meelo carruurtu ku ciyaarto, xeebaha iyo hawlaha gudaha.",
-        lsAll: "Dhammaan", lsPark: "🌳 Beero & Dabeecad", lsBeach: "🏖️ Xeebaha", lsKids: "🎠 Carruurta & Gudaha",
-        emHead: "🚨 Lambarrada Degdegga ah (Norway)", emFire: "Dab-damis", emPol: "Boolis", emAmb: "Ambalaas", emLeg: "Dhakhtarka Degdegga",
-        typeGro: "Dukaan", typeRes: "Maqaayad", typeOth: "Kale",
-        services: [
-          { badge: "Degmada", title: "Barnehage, Dugsi & SFO (Harstad kommune)", desc: "Codso xanaanada carruurta (Barnehage) iyo SFO.", url: "https://www.harstad.kommune.no/barnehage-og-skole.495679.no.html" },
-          { badge: "Caafimaad", title: "Helsenorge – Fastlege & Legevakt", desc: "Dooro dhakhtarka qoyska adigoo adeegsanaya BankID. Xaalad degdeg ah: 116 117.", url: "https://www.helsenorge.no/" },
-          { badge: "Qoys", title: "NAV Harstad", desc: "Lacagta carruurta (Barnetrygd) iyo taageerada shaqada.", url: "https://www.nav.no/" },
-          { badge: "Canshuur", title: "Skatteetaten", desc: "Kaarka canshuurta iyo beddelka cinwaanka.", url: "https://www.skatteetaten.no/" }
-        ],
-        kids: [
-          { badge: "Bilaash", gold: false, green: true, title: "BUA Harstad – Amaah Bilaash ah", desc: "Si bilaash ah uga amaaho qalabka barafka, baaskiilada iyo ciyaaraha.", url: "https://www.bua.no/bua-harstad" },
-          { badge: "Taageero", gold: true, green: false, title: "Aktivitetskortet Harstad", desc: "Taageero dhaqaale oo loogu talagalay hawlaha carruurta.", url: "https://www.harstad.kommune.no/" },
-          { badge: "Xarunta", gold: true, green: false, title: "Dugsiga Quraanka (NKS)", desc: "Waxbarashada Quraanka iyo hawlaha dhallinyarada ee Strandgata 19.", modal: "modal-quran-school" }
-        ],
-        transport: [
-          { badge: "Bas", title: "Svipper – Gaadiidka Harstad & Troms", desc: "Jadwalka basaska iyo tigidhada.", url: "https://svipper.no/" },
-          { badge: "Cimilo", title: "Yr.no – Cimilada Harstad", desc: "La soco heerkulka iyo barafka maalinlaha ah.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
-          { badge: "Jiilaal", title: "Badbaadada Jiilaalka Waqooyiga Norway", desc: "• Had iyo jeer xiro iftiimiyaha (Refleks) xilliga mugdiga.\n• Isticmaal dharka dhogorta (Ull) iyo biraha barafka (Brodder).", url: "" }
-        ]
-      },
-      tr: {
-        intro: "Harstad'daki aileler ve yeni gelenler için pratik rehber – kamu hizmetleri, ücretsiz BUA ekipmanı, Müslüman ailelere uygun park & plajlar, helal marketler ve kış güvenliği.",
-        tServ: "🏛️ Kamu Hizmetleri", tKids: "🎿 Çocuklar & Ücretsiz BUA", tLeisure: "🏖️ Aile Parkları, Oyun Alanları & Plajlar", tHalal: "🥩 Helal & Marketler", tTrans: "🚌 Ulaşım & Kış",
-        openBtn: "Web Sitesini Aç ↗", mapBtn: "📍 Google Maps ↗", quranBtn: "📖 Kur'an Okulunu Aç",
-        halalTip: "💡 İpucu: Harstad'da bildiğiniz başka bir helal market veya restoranı İletişim formundan bildirebilirsiniz.",
-        lsIntro: "🌿 Harstad'daki Müslüman aileler için huzurlu, alkolsüz ve aile dostu parklar, çocuk oyun alanları, sakin plajlar ve kapalı mekânlar rehberi.",
-        lsAll: "Tüm Yerler", lsPark: "🌳 Park & Doğa", lsBeach: "🏖️ Plaj & Fiyort", lsKids: "🎠 Çocuk & Kapalı Alan",
-        emHead: "🚨 Norveç Acil Numaraları", emFire: "İtfaiye", emPol: "Polis", emAmb: "Ambulans", emLeg: "Nöbetçi Doktor",
-        typeGro: "Market", typeRes: "Restoran", typeOth: "Diğer",
-        services: [
-          { badge: "Belediye", title: "Anaokulu, Okul & SFO (Harstad kommune)", desc: "Barnehage ve SFO başvuruları ile aile ücret indirimleri.", url: "https://www.harstad.kommune.no/barnehage-og-skole.495679.no.html" },
-          { badge: "Sağlık", title: "Helsenorge – Aile Hekimi (Fastlege)", desc: "BankID ile doktor seçimi ve randevu. Mesai dışı acil tıbbi destek: 116 117.", url: "https://www.helsenorge.no/" },
-          { badge: "Aile & İş", title: "NAV Harstad", desc: "Çocuk yardımı (Barnetrygd), ebeveyn izni ve iş danışmanlığı.", url: "https://www.nav.no/" },
-          { badge: "Vergi", title: "Skatteetaten", desc: "Vergi kartı (Skattekort) ve adres değişikliği bildirimi.", url: "https://www.skatteetaten.no/" },
-          { badge: "Dil", title: "Harstad Yetişkin Eğitimi (Voksenopplæring)", desc: "Norveççe dil kursları ve Norskprøven hazırlığı.", url: "https://www.harstad.kommune.no/" },
-          { badge: "Ücretsiz", title: "Harstad Halk Kütüphanesi", desc: "Ücretsiz kitap ödünç alma, çalışma odaları ve ödev desteği.", url: "https://www.harstadbibliotek.no/" }
-        ],
-        kids: [
-          { badge: "%100 Ücretsiz", gold: false, green: true, title: "BUA Harstad – Ücretsiz Spor Ekipmanı", desc: "Kayak, paten, bisiklet ve kamp malzemelerini bir haftaya kadar ücretsiz ödünç alın.", url: "https://www.bua.no/bua-harstad" },
-          { badge: "Destek", gold: true, green: false, title: "Fritidskortet / Aktivitetskortet Harstad", desc: "Çocukların spor kulüpleri ve Grottebadet etkinliklerine katılımı için belediye desteği.", url: "https://www.harstad.kommune.no/" },
-          { badge: "Merkez", gold: true, green: false, title: "Kur'an Okulu & Gençlik Faaliyetleri", desc: "Strandgata 19'da hafta sonu Kur'an, değerler eğitimi ve güvenli etkinlikler.", modal: "modal-quran-school" }
-        ],
-        transport: [
-          { badge: "Otobüs", title: "Svipper – Harstad & Troms Toplu Taşıma", desc: "Otobüs ve feribot saatleri, güzergâh planlama ve biletler.", url: "https://svipper.no/" },
-          { badge: "Hava", title: "Yr.no – Harstad Hava Durumu", desc: "Sıcaklık, kar yağışı ve buzlanma durumunu günlük takip edin.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
-          { badge: "Kış İpuçları", title: "Kuzey Norveç Kış Güvenliği", desc: "• Karanlık aylarda mutlaka reflektör (Refleks) takın.\n• Çocuklara iç katman olarak yün (Ull) giydirin.\n• Buzlu günlerde ayakkabı kaymazı (Brodder) kullanın.", url: "" }
-        ]
-      },
-      ku: {
-        intro: "Rêbera pratîk ji bo malbat û nûhatiyên li Harstad – xizmetên giştî, BUA, park û peravên guncav ji bo malbatên misilman, firoşgehên helal û zivistan.",
-        tServ: "🏛️ Xizmetên Giştî", tKids: "🎿 Zarok & BUA Belaş", tLeisure: "🏖️ Şahiyên Malbatê, Park û Perav", tHalal: "🥩 Helal & Market", tTrans: "🚌 Veguhastin & Zivistan",
-        openBtn: "Malperê Veke ↗", mapBtn: "📍 Google Maps ↗", quranBtn: "📖 Dibistana Quranê",
-        halalTip: "💡 Têbînî: Hûn dikarin firoşgeheke nû ya helal bi rêya forma têkiliyê pêşniyar bikin.",
-        lsIntro: "🌿 Rêbera park, qadên lîstika zarokan û peravên aram û guncav ji bo malbatên misilman li Harstadê.",
-        lsAll: "Hemû Cih", lsPark: "🌳 Park & Xweza", lsBeach: "🏖️ Perav", lsKids: "🎠 Zarok & Hundir",
-        emHead: "🚨 Hejmarên Bilez li Norwêcê", emFire: "Agir", emPol: "Polîs", emAmb: "Ambûlans", emLeg: "Bijîşkê Bilez",
-        typeGro: "Market", typeRes: "Xwaringeh", typeOth: "Din",
-        services: [
-          { badge: "Şaredarî", title: "Barnehage, Dibistan & SFO (Harstad)", desc: "Tomarkirina zarokan ji bo baxçeyê zarokan û SFO.", url: "https://www.harstad.kommune.no/barnehage-og-skole.495679.no.html" },
-          { badge: "Tenduristî", title: "Helsenorge – Bijîşkê Malbatê", desc: "Hilbijartina bijîşk û randevû bi BankID. Bijîşkê bilez: 116 117.", url: "https://www.helsenorge.no/" },
-          { badge: "Malbat", title: "NAV Harstad", desc: "Alîkariya zarokan (Barnetrygd) û kar.", url: "https://www.nav.no/" },
-          { badge: "Bac", title: "Skatteetaten", desc: "Karta bacê û guherandina navnîşanê.", url: "https://www.skatteetaten.no/" }
-        ],
-        kids: [
-          { badge: "Belaş", gold: false, green: true, title: "BUA Harstad – Amûrên Werzişê yên Belaş", desc: "Skî, bîsîklet û kelûpelên derve heta hefteyekê belaş bistînin.", url: "https://www.bua.no/bua-harstad" },
-          { badge: "Piştgirî", gold: true, green: false, title: "Aktivitetskortet Harstad", desc: "Piştgiriya şaredariyê ji bo çalakiyên zarokan.", url: "https://www.harstad.kommune.no/" },
-          { badge: "Navend", gold: true, green: false, title: "Dibistana Quranê (NKS)", desc: "Dersên dawiya hefteyê li Strandgata 19.", modal: "modal-quran-school" }
-        ],
-        transport: [
-          { badge: "Otobûs", title: "Svipper – Veguhastina Harstad & Troms", desc: "Demjimêrên otobûsan û bilêtan.", url: "https://svipper.no/" },
-          { badge: "Hewa", title: "Yr.no – Hewaya Harstad", desc: "Germahî û berfê rojane bişopînin.", url: "https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" },
-          { badge: "Zivistan", title: "Ewlehiya Zivistana Bakurê Norwêcê", desc: "• Di tarîtiyê de her tim Refleks bi kar bînin.\n• Cilên hirî (Ull) û Brodder ji bo cemedê bi kar bînin.", url: "" }
-        ]
-      }
-    };
-
-  const HG_PLUS_I18N = {"nb": {"tNewcomer": "🧳 Ny i Harstad (30 dager)", "tRights": "⚖️ Rettigheter (Skole & Jobb)", "tArctic": "❄️ Arktisk vinter & sol", "emQuickHead": "📞 Hurtignumre i Harstad (trykk for å ringe)", "emKommune": "Harstad kommune", "emJanazah": "Janazah-komité (NKS)", "ncTitle": "🧳 Sjekkliste for nyinnflyttede i Harstad (første 30 dager)", "ncSub": "Huk av det du har fullført – fremdriften lagres lokalt på enheten din.", "ncSteps": [{"id": "skatt", "t": "1. Folkeregister, adresse & D-/fødselsnummer (Skatteetaten)", "d": "Meld flytting og bestill time for ID-kontroll hos Skatteetaten i Harstad for å få skattekort og registrert adresse.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. Velg fastlege & logg inn på Helsenorge", "d": "Velg fastlege for hele familien og sjekk resepter, vaksiner og timer via Helsenorge.no.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. Norsk bankkonto & BankID", "d": "Åpne konto i lokal bank (f.eks. SpareBank 1 Nord-Norge / DNB) og bestill BankID for offentlige tjenester.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. Barnehage, SFO & skole (Harstad kommune)", "d": "Søk barnehageplass eller skoleinnmelding, og informer tidlig om behov for halal-mat og morsmålsopplæring.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV, barnetrygd & introduksjonsprogram", "d": "Søk om barnetrygd og få oversikt over rettigheter, norskkurs og arbeidsveiledning via NAV.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ Muslimers rettigheter i norsk skole, barnehage og arbeidsliv", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 2 helligdager med rett til fri (Eid al-Fitr & Eid al-Adha)", "d": "Etter norsk lov (§ 18) har arbeidstakere som ikke tilhører Den norske kirke rett til fri fra arbeid inntil 2 dager hvert kalenderår ved religiøse høytider. Gi beskjed til arbeidsgiver minst 14 dager i forveien."}, {"badge": "Opplæringsloven", "t": "🏫 Fri fra skole på Eid & tilrettelegging for halal-mat", "d": "Foreldre kan søke om permisjon for barna på Eid. Barnehager og SFO i Harstad legger som hovedregel til rette for halal- eller vegetar-/fiskealternativ når foreldre gir tydelig skriftlig beskjed."}, {"badge": "Dialog & respekt", "t": "🌙 Faste i Ramadan, bønn & kroppsøving", "d": "En vennlig og tidlig dialog med kontaktlærer eller leder gjør det enkelt å finne gode ordninger under Ramadan eller korte bønnepauser."}], "rtLettersHead": "📄 Klare maler på norsk – kopier og send direkte", "rtCopyBtn": "📋 Kopier malen (Norsk)", "rtL1Title": "Mal 1: Søknad til arbeidsgiver om fri på Eid (Trossamfunnsloven § 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "Mal 2: Melding til barnehage / skole om halal-mat og Eid-fri", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ Praktisk guide til vinter og midnattssol i Harstad (68,8° N)", "arcCards": [{"badge": "16. okt – 1. mai", "t": "🚗 Vinterdekk & kjøring i Troms", "d": "I Troms er piggdekk tillatt fra 16. oktober til og med 1. mai (minst 3 mm mønsterdybde). Bruk alltid refleks i mørketiden og hold god avstand på glatt føre."}, {"badge": "Helse i mørketiden", "t": "☀️ D-vitamin, tran & trivsel i polarnatten", "d": "Fra slutten av november til midten av januar står solen under horisonten i Harstad. Velg daglig D-vitamin uten svinegelatin (flytende tran eller vegetabilske D-dråper)."}, {"badge": "Bønn & faste 68,8° N", "t": "🕌 Bønnetider og Ramadan i midnattssol", "d": "Følg alltid senterets lokalt tilpassede bønnetabell (Tawkit Harstad) og les detaljert veiledning i «Muslim i Nord-Norge» i leksikonet."}], "arcEncBtn": "❄️ Åpne «Muslim i Nord-Norge» i leksikonet"}, "en": {"tNewcomer": "🧳 New in Harstad (30 Days)", "tRights": "⚖️ School & Work Rights", "tArctic": "❄️ Arctic Winter & Sun", "emQuickHead": "📞 Quick Call Numbers in Harstad (tap to call)", "emKommune": "Harstad Municipality", "emJanazah": "Janazah Committee (NKS)", "ncTitle": "🧳 Newcomer Checklist in Harstad (First 30 Days)", "ncSub": "Check off completed steps—your progress is saved locally on your device.", "ncSteps": [{"id": "skatt", "t": "1. Tax Office, Address & National ID (Skatteetaten)", "d": "Report your address and book an ID check at Skatteetaten Harstad for your tax card and registration.", "url": "https://www.skatteetaten.no/en/"}, {"id": "fastlege", "t": "2. Choose a Family Doctor (Fastlege) & Helsenorge", "d": "Select your family GP and manage prescriptions and appointments on Helsenorge.no.", "url": "https://www.helsenorge.no/en/"}, {"id": "bankid", "t": "3. Norwegian Bank Account & BankID", "d": "Open a local bank account (SpareBank 1 Nord-Norge / DNB) and activate BankID.", "url": "https://www.bankid.no/en/"}, {"id": "skole", "t": "4. Kindergarten (Barnehage), SFO & School", "d": "Apply via Harstad Kommune and notify staff early about halal meals and mother-tongue support.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV, Child Benefit & Integration Support", "d": "Apply for child benefit (Barnetrygd) and explore Norwegian classes via NAV.", "url": "https://www.nav.no/en/"}], "rtTitle": "⚖️ Muslim Rights in Norwegian Schools, Kindergartens & Workplaces", "rtCards": [{"badge": "Religious Communities Act § 18", "t": "🎉 Right to 2 Days Off for Eid (§ 18)", "d": "Under Norwegian law (§ 18), Muslim employees are entitled to up to 2 days off per calendar year for Eid holidays (notify employer at least 14 days in advance)."}, {"badge": "Education Act", "t": "🏫 School Leave for Eid & Halal Meals", "d": "Parents may request excused leave on Eid. Kindergartens and schools in Harstad accommodate halal, fish, or vegetarian options upon clear written notice."}, {"badge": "Respectful Dialogue", "t": "🌙 Fasting in Ramadan & Quiet Prayer Breaks", "d": "Early, friendly communication with your teacher or manager makes Ramadan and brief prayer breaks easy to arrange."}], "rtLettersHead": "📄 Ready-to-Use Formal Norwegian Letter Templates (Copy & Send)", "rtCopyBtn": "📋 Copy Norwegian Template", "rtL1Title": "Template 1: Eid Leave Request to Employer (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "Template 2: Notice to Kindergarten / School (Halal Food & Eid Leave)", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ Living Through Arctic Winter & Midnight Sun in Harstad (68.8° N)", "arcCards": [{"badge": "Oct 16 – May 1", "t": "🚗 Winter Tires & Ice Driving in Troms", "d": "Studded winter tires are permitted Oct 16 – May 1 (min 3 mm tread). Wear reflectors in the Polar Night and keep safe braking distance."}, {"badge": "Polar Night Health", "t": "☀️ Vitamin D & Well-Being in Winter", "d": "Take daily halal Vitamin D (liquid fish oil or gelatin-free vegan drops) during the dark winter months."}, {"badge": "Prayers at 68.8° N", "t": "🕌 Prayer & Fasting Under the Midnight Sun", "d": "Follow Tawkit Harstad and read the detailed guidance inside 'Muslim in Northern Norway' in our Encyclopedia."}], "arcEncBtn": "❄️ Open 'Muslim in Northern Norway' in Encyclopedia"}, "ar": {"tNewcomer": "🧳 القادم الجديد (أول 30 يوماً)", "tRights": "⚖️ الحقوق (المدرسة والعمل)", "tArctic": "❄️ الشتاء القطبي والشمس", "emQuickHead": "📞 أرقام الطوارئ والخدمات السريعة في هارستاد (اضغط للاتصال)", "emKommune": "بلدية هارستاد", "emJanazah": "منسّق الجنائز (المركز)", "ncTitle": "🧳 دليل القادم الجديد إلى هارستاد (قائمة أول 30 يوماً)", "ncSub": "أشّر على كل خطوة تُنجزها — يُحفظ تقدمك تلقائياً على جهازك.", "ncSteps": [{"id": "skatt", "t": "1. تسجيل العنوان والرقم الوطني / المؤقت (Skatteetaten)", "d": "احجز موعد التحقق من الهوية في مكتب الضرائب بهارستاد لتسجيل العنوان والحصول على بطاقة الضريبة.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. اختيار طبيب العائلة (Fastlege) وفتح Helsenorge", "d": "اختر طبيب العائلة لجميع أفراد الأسرة وتابع المواعيد والوصفات الطبية عبر موقع Helsenorge.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. فتح حساب بنكي نرويجي وتفعيل BankID", "d": "افتح حساباً في أحد البنوك المحلية (مثل SpareBank 1 Nord-Norge أو DNB) لتفعيل BankID الضروري للمعاملات.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. تسجيل الروضة والمدرسة (Barnehage / SFO)", "d": "قدّم عبر موقع بلدية هارستاد وأبلغ الروضة أو المدرسة مبكراً بشأن الطعام الحلال وتعليم اللغة الأم.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. مخصصات الأطفال (Barnetrygd) وبرامج NAV", "d": "قدّم على مخصصات الأطفال وتعرّف على برامج اللغة النرويجية والتوجيه المهني عبر NAV.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ حقوق المسلم في المدرسة والروضة والعمل بالنرويج", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 حق يومَي إجازة دينية في العيدين (الفطر والأضحى)", "d": "يكفل القانون النرويجي (المادة 18 من قانون الطوائف الدينية) للموظف المسلم حق الحصول على إجازة تصل إلى يومين سنوياً للأعياد الدينية بشرط إبلاغ جهة العمل قبل 14 يوماً على الأقل."}, {"badge": "قانون التعليم النرويجي", "t": "🏫 إجازة العيد للطلاب والطعام الحلال في الروضة والمدرسة", "d": "يحق لأولياء الأمور طلب إذن غياب لأبنائهم في يومي العيدين، كما تتعاون رياض الأطفال والمدارس في هارستاد في توفير بدائل السمك أو النباتي أو الحلال عند تقديم إشعار خطي واضح."}, {"badge": "حوار هادئ ومبكر", "t": "🌙 مراعاة الصيام في رمضان والصلاة في الاستراحة", "d": "التواصل اللطيف والمبكر مع المعلم أو المدير يسهّل إيجاد ترتيبات مريحة للصيام أو لاستراحة صلاة هادئة دون أي إشكال."}], "rtLettersHead": "📄 نماذج رسائل رسمية جاهزة باللغة النرويجية (انسخها وأرسلها مباشرة)", "rtCopyBtn": "📋 نسخ النموذج بالنرويجية", "rtL1Title": "نموذج 1: طلب إجازة العيد لجهة العمل (وفق المادة 18 من القانون النرويجي)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "نموذج 2: رسالة للروضة / المدرسة حول الطعام الحلال وإجازة العيد", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ دليل الحياة في الشتاء القطبي وشمس منتصف الليل بهارستاد (68.8° شمالاً)", "arcCards": [{"badge": "16 أكتوبر – 1 مايو", "t": "🚗 إطارات الشتاء والقيادة الآمنة في شمال النرويج (Troms)", "d": "يُسمح بالإطارات المسنّنة (Piggdekk) في ترومس من 16 أكتوبر حتى 1 مايو (عمق نقشة لا يقل عن 3 ملم). احرص على ارتداء العاكس الضوئي (Refleks) في فترة الليل القطبي."}, {"badge": "الصحة في الشتاء القطبي", "t": "☀️ فيتامين D وزيت السمك (Tran) في شهور الظلام", "d": "تغيب الشمس تحت الأفق في هارستاد من أواخر نوفمبر حتى منتصف يناير؛ يُنصح بتناول فيتامين D يومياً (قطرات نباتية أو زيت سمك سائل خالٍ من جيلاتين الخنزير)."}, {"badge": "الصلاة والصيام 68.8° شمالاً", "t": "🕌 التكيف مع مواقيت الصلاة والصيام في الصيف القطبي", "d": "اعتمد دائماً جدول المركز المعايَر لهارستاد (Tawkit Harstad)، وراجع الأحكام الفقهية المفصّلة في قسم «المسلم في شمال النرويج» داخل الموسوعة الإسلامية."}], "arcEncBtn": "❄️ فتح قسم «المسلم في شمال النرويج» في الموسوعة"}, "so": {"tNewcomer": "🧳 Cusub Harstad (30 Maalmood)", "tRights": "⚖️ Xuquuqda (Dugsi & Shaqo)", "tArctic": "❄️ Jiilaalka & Qorraxda", "emQuickHead": "📞 Lambarrada Degdegga ah ee Harstad", "emKommune": "Degmada Harstad", "emJanazah": "Guddiga Janaasada (NKS)", "ncTitle": "🧳 Liiska Qofka Ku Cusub Harstad (30 Maalmood)", "ncSub": "Calaamadee wixii aad dhammayso – qalabkaaga ayuu ku kaydsamaa.", "ncSteps": [{"id": "skatt", "t": "1. Skatteetaten & Cinwaanka", "d": "Ballan ka qabso Skatteetaten si aad u hesho aqoonsiga iyo kaarka canshuurta.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. Dhakhtarka Qoyska (Fastlege) & Helsenorge", "d": "Ka dooro dhakhtarka qoyska bogga Helsenorge.no.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. Akoon Bangi & BankID", "d": "Furo akoon bangi maxalli ah oo hel BankID.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. Xanaanada & Dugsiga", "d": "Ka codso degmada Harstad una sheeg cuntada xalaasha ah.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV & Barnetrygd", "d": "Ka codso lacagta carruurta iyo hagidda shaqada NAV.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ Xuquuqda Muslimiinta ee Dugsiga iyo Shaqada Norway", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 2 Maalmood oo Fasax Ciid ah", "d": "Sharciga Norway (§ 18) wuxuu shaqaalaha Muslimiinta siinayaa xaq 2 maalmood oo fasax ciid ah sanadkii (ogeysiin 14 maalmood ka hor)."}, {"badge": "Sharciga Waxbarashada", "t": "🏫 Fasaxa Ciidda & Cuntada Xalaasha", "d": "Waalidiintu waxay codsan karaan fasax ciid iyo cunto xalaal/kalluun ah xanaanada iyo dugsiga."}], "rtLettersHead": "📄 Foomam Warqado Norwiiji ah oo Diyaar ah", "rtCopyBtn": "📋 Koobiyee (Norwiiji)", "rtL1Title": "Foomka 1: Codsiga Fasaxa Ciidda (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "Foomka 2: Ogeysiiska Cuntada Xalaasha & Ciidda", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ Nolosha Jiilaalka & Qorraxda Habeenka ee Harstad", "arcCards": [{"badge": "16 Okt – 1 May", "t": "🚗 Taayirrada Jiilaalka ee Troms", "d": "Taayirrada barafka waxaa la ogol yahay 16 Okt ilaa 1 May. Xiro iftiimiye (Refleks) xilliga mugdiga."}, {"badge": "Caafimaadka", "t": "☀️ Fitamiin D xilliga jiilaalka", "d": "Qaado Fitamiin D xalaal ah (saliidda kalluunka ama dhibco dhir ah oo aan lahayn jelatiin doofaar)."}], "arcEncBtn": "❄️ Fur «Muslimka Waqooyiga Norway»"}, "tr": {"tNewcomer": "🧳 Harstad'a Yeni Gelenler", "tRights": "⚖️ Okul & İş Hakları", "tArctic": "❄️ Kutup Kışı & Güneş", "emQuickHead": "📞 Harstad Hızlı Arama Numaraları", "emKommune": "Harstad Belediyesi", "emJanazah": "Cenaze Komitesi (NKS)", "ncTitle": "🧳 Harstad'a Yeni Taşınanlar İçin İlk 30 Gün", "ncSub": "Tamamladıklarınızı işaretleyin — cihazınızda otomatik kaydedilir.", "ncSteps": [{"id": "skatt", "t": "1. Adres Kaydı & Kimlik Kontrolü (Skatteetaten)", "d": "Vergi kartı ve nüfus kaydı için Skatteetaten Harstad'dan randevu alın.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. Aile Hekimi (Fastlege) & Helsenorge", "d": "Helsenorge.no üzerinden aile hekiminizi seçin.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. Norveç Banka Hesabı & BankID", "d": "Yerel bankada hesap açıp BankID etkinleştirin.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. Kreş (Barnehage), SFO & Okul", "d": "Harstad Belediyesi üzerinden başvurun; helal yemek hassasiyetinizi yazılı bildirin.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV & Çocuk Yardımı (Barnetrygd)", "d": "Barnetrygd başvurusu ve dil/iş rehberliği için NAV'a başvurun.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ Norveç'te Okul ve İş Hayatında Müslüman Hakları", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 Bayramlarda Yılda 2 Gün İzin Hakkı", "d": "Norveç yasasına (§ 18) göre Müslüman çalışanlar 14 gün önceden bildirerek yılda 2 gün bayram izni hakkına sahiptir."}, {"badge": "Eğitim Kanunu", "t": "🏫 Okulda Bayram İzni & Helal Yemek", "d": "Veliler bayram izni talep edebilir; kreş ve okullara yazılı bildirimle helal/balık/vejetaryen menü sağlanır."}], "rtLettersHead": "📄 Hazır Norveççe Resmi Dilekçe Şablonları", "rtCopyBtn": "📋 Norveççe Kopyala", "rtL1Title": "Şablon 1: İşverene Bayram İzni Dilekçesi (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "Şablon 2: Kreş / Okul Helal Gıda & Bayram Bildirimi", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ Harstad'da Kutup Kışı ve Geceyarısı Güneşi", "arcCards": [{"badge": "16 Eki – 1 May", "t": "🚗 Troms Kış Lastiği & Güvenli Sürüş", "d": "Troms bölgesinde çivili lastikler 16 Ekim – 1 Mayıs arası serbesttir. Karanlık dönemde reflektör takın."}, {"badge": "Kış Sağlığı", "t": "☀️ D Vitamini (Helal Seçenekler)", "d": "Kutup gecesinde domuz jelatini içermeyen sıvı balık yağı (tran) veya bitkisel D vitamini damlaları tercih edin."}], "arcEncBtn": "❄️ «Kuzey Norveç'te Müslüman» Bölümünü Aç"}, "ku": {"tNewcomer": "🧳 Nû li Harstad (30 Roj)", "tRights": "⚖️ Maf (Dibistan & Kar)", "tArctic": "❄️ Zivistana Bakur & Roj", "emQuickHead": "📞 Hejmarên Lezgîn li Harstad", "emKommune": "Şaredariya Harstad", "emJanazah": "Komîteya Cenaze (NKS)", "ncTitle": "🧳 Lîsteya 30 Rojên Yekem li Harstad", "ncSub": "Gavên ku te qedandin nîşan bike.", "ncSteps": [{"id": "skatt", "t": "1. Tomarkirina Navnîşan & Skatteetaten", "d": "Ji bo karta bacê li Skatteetaten randevû bigire.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. Bijîşkê Malbatê (Fastlege)", "d": "Li Helsenorge.no bijîşkê malbatê hilbijêre.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. Hesabê Bankê & BankID", "d": "Hesabê bankê veke û BankID çalak bike.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. Baxçeyê Zarokan & Dibistan", "d": "Li Harstad Kommune serlêdan bike û xwarina helal ragihîne.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV & Barnetrygd", "d": "Ji bo Barnetrygd û kursên ziman serî li NAV bide.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ Mafên Misilmanan li Dibistan û Kar li Norwêcê", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 Mafê 2 Rojên Betlaneya Cejnê", "d": "Li gorî qanûna Norwêcê (§ 18) karkerên Misilman dikarin salê 2 rojan ji bo Cejnan betlane bistînin."}, {"badge": "Qanûna Perwerdeyê", "t": "🏫 Betlaneya Cejnê & Xwarina Helal", "d": "Dê û bav dikarin ji bo Cejnê destûrê û xwarina helal/masî daxwaz bikin."}], "rtLettersHead": "📄 Nimûneyên Nameyên Fermî bi Norwêcî", "rtCopyBtn": "📋 Kopî bike (Norwêcî)", "rtL1Title": "Nimûne 1: Daxwaza Betlaneya Cejnê (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "Nimûne 2: Agahdarkirina Xwarina Helal & Cejnê", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ Rêbera Zivistana Bakur li Harstad", "arcCards": [{"badge": "16 Cot – 1 Gul", "t": "🚗 Tekerên Zivistanê li Troms", "d": "Tekerên zivistanê ji 16 Cotmehê heta 1 Gulanê destûrdar in."}, {"badge": "Tenduristî", "t": "☀️ Vîtamîna D di Zivistanê de", "d": "Vîtamîna D ya helal (bê jelatîna beraz) bikar bîne."}], "arcEncBtn": "❄️ Beşa «Misilman li Bakurê Norwêcê» Veke"}, "ur": {"tNewcomer": "🧳 ہارسٹاڈ میں نئے افراد (30 دن)", "tRights": "⚖️ حقوق (اسکول و ملازمت)", "tArctic": "❄️ قطبی سردی اور سورج", "emQuickHead": "📞 ہارسٹاڈ کے فوری رابطہ نمبرز", "emKommune": "ہارسٹاڈ بلدیہ", "emJanazah": "جنازہ کمیٹی (مرکز)", "ncTitle": "🧳 ہارسٹاڈ میں نئے خاندانوں کے لیے پہلے 30 دن کی چیک لسٹ", "ncSub": "مکمل مراحل پر نشان لگائیں — ریکارڈ آپ کے آلے پر محفوظ رہتا ہے۔", "ncSteps": [{"id": "skatt", "t": "1. پتہ رجسٹریشن اور شناختی نمبر (Skatteetaten)", "d": "ٹیکس کارڈ اور پتے کی رجسٹریشن کے لیے Skatteetaten میں وقت لیں۔", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. فیملی ڈاکٹر (Fastlege) اور Helsenorge", "d": "خاندان کے لیے ڈاکٹر منتخب کریں۔", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. بینک اکاؤنٹ اور BankID", "d": "مقامی بینک میں اکاؤنٹ کھول کر BankID فعال کروائیں۔", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. کنڈرگارٹن (Barnehage) اور اسکول", "d": "بلدیہ کے ذریعے درخواست دیں اور حلال خوراک کی تحریری اطلاع دیں۔", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV اور چائلڈ بینیفٹ (Barnetrygd)", "d": "بچوں کے الاؤنس اور زبان کی رہنمائی کے لیے NAV سے رابطہ کریں۔", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ ناروے کے اسکول اور ملازمت میں مسلمانوں کے حقوق", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 عیدین پر سالانہ 2 دن چھٹی کا حق", "d": "ناروے کے قانون (§ 18) کے تحت مسلم ملازمین 14 دن قبل اطلاع دے کر سال میں 2 دن عید کی چھٹی کے حقدار ہیں۔"}, {"badge": "قانونِ تعلیم", "t": "🏫 اسکول میں عید کی چھٹی اور حلال خوراک", "d": "والدین عید کی رخصت اور کنڈرگارٹن میں حلال/مچھلی/سبزی خوراک کی تحریری درخواست دے سکتے ہیں۔"}], "rtLettersHead": "📄 نارویجن زبان میں تیار رسمی درخواستیں", "rtCopyBtn": "📋 نارویجن نمونہ کاپی کریں", "rtL1Title": "نمونہ 1: آجر کے نام عید کی چھٹی کی درخواست (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "نمونہ 2: اسکول / کنڈرگارٹن کو حلال خوراک اور عید کی اطلاع", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ ہارسٹاڈ میں قطبی سردی اور آدھی رات کا سورج", "arcCards": [{"badge": "16 اکتوبر – 1 مئی", "t": "🚗 ٹرومس میں سردیوں کے ٹائر", "d": "16 اکتوبر سے 1 مئی تک سردیوں کے ٹائر استعمال کریں اور اندھیرے میں ریفلیکٹر پہنیں۔"}, {"badge": "سردیوں کی صحت", "t": "☀️ وٹامن D (حلال انتخاب)", "d": "خنزیر کے جیلاٹن سے پاک حلال وٹامن D (مائع مچھلی کا تیل یا نباتاتی قطرے) لیں۔"}], "arcEncBtn": "❄️ انسائیکلوپیڈیا میں «شمالی ناروے میں مسلمان» کھولیں"}, "fa": {"tNewcomer": "🧳 تازه‌وارد در هارستاد (۳۰ روز)", "tRights": "⚖️ حقوق (مکتب و کار)", "tArctic": "❄️ زمستان قطبی و آفتاب", "emQuickHead": "📞 شماره‌های فوری هارستاد", "emKommune": "شاروالی هارستاد", "emJanazah": "کمیته جنازه (مرکز)", "ncTitle": "🧳 فهرست کارهای ۳۰ روز نخست در هارستاد", "ncSub": "مراحل تکمیل‌شده را تیک بزنید — در دستگاهتان ذخیره می‌شود.", "ncSteps": [{"id": "skatt", "t": "1. ثبت آدرس و شماره شناسایی (Skatteetaten)", "d": "برای کارت مالیاتی و ثبت آدرس در Skatteetaten وقت بگیرید.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. داکتر خانواده (Fastlege) و Helsenorge", "d": "داکتر خانواده را در Helsenorge.no انتخاب کنید.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. حساب بانکی و BankID", "d": "حساب بانکی باز کرده و BankID را فعال کنید.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. کودکستان و مکتب", "d": "از طریق شاروالی ثبت‌نام کنید و موضوع غذای حلال را کتباً اطلاع دهید.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV و کمک‌هزینه اطفال", "d": "برای Barnetrygd و راهنمایی زبان به NAV مراجعه کنید.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ حقوق مسلمانان در مکتب و محیط کار در ناروی", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 حق ۲ روز رخصتی در عیدین", "d": "طبق ماده ۱۸ قانون ناروی، کارمندان مسلمان با اطلاع ۱۴ روز قبل سالانه حق ۲ روز رخصتی عید دارند."}, {"badge": "قانون آموزش", "t": "🏫 رخصتی عید و غذای حلال", "d": "والدین می‌توانند برای روزهای عید مرخصی و گزینه حلال/ماهی/گیاهی درخواست کنند."}], "rtLettersHead": "📄 نمونه‌نامه‌های رسمی آماده به زبان نارویژی", "rtCopyBtn": "📋 کپی نمونه نارویژی", "rtL1Title": "نمونه ۱: درخواست رخصتی عید (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "نمونه ۲: اطلاعیه غذای حلال و عید برای مکتب", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ راهنمای زمستان قطبی و آفتاب نیمه‌شب در هارستاد", "arcCards": [{"badge": "۱۶ اکتبر – ۱ می", "t": "🚗 تایر زمستانی در ترومس", "d": "از ۱۶ اکتبر تا ۱ می استفاده از تایر زمستانی مجاز است. در ماه‌های تاریک Refleks همراه داشته باشید."}, {"badge": "سلامت زمستانی", "t": "☀️ ویتامین D حلال", "d": "از ویتامین D حلال (روغن ماهی مایع یا قطره‌های گیاهی بدون ژلاتین خوک) استفاده کنید."}], "arcEncBtn": "❄️ باز کردن بخش «مسلمان در شمال ناروی»"}, "ps": {"tNewcomer": "🧳 هارسټاد کې نوي کسان (۳۰ ورځې)", "tRights": "⚖️ حقوق (ښوونځی او کار)", "tArctic": "❄️ قطبي ژمی او لمر", "emQuickHead": "📞 په هارسټاد کې بېړنۍ شمېرې", "emKommune": "د هارسټاد ښاروالي", "emJanazah": "د جنازې کمېټه (مرکز)", "ncTitle": "🧳 په هارسټاد کې د لومړیو ۳۰ ورځو لېست", "ncSub": "بشپړ شوي پړاوونه نښاني کړئ.", "ncSteps": [{"id": "skatt", "t": "1. د پتې ثبت او پېژندپاڼه (Skatteetaten)", "d": "د مالیې کارت او پتې ثبتولو لپاره په Skatteetaten کې وخت واخلئ.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. د کورنۍ ډاکټر (Fastlege)", "d": "په Helsenorge.no کې د کورنۍ ډاکټر وټاکئ.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. بانکي حساب او BankID", "d": "بانکي حساب خلاص او BankID فعال کړئ.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. وړکتون او ښوونځی", "d": "د ښاروالۍ له لارې غوښتنه وکړئ او د حلال خوړو خبر ورکړئ.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV او Barnetrygd", "d": "د ماشومانو مرستې او ژبې لارښوونې لپاره NAV ته مراجعه وکړئ.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ په ناروې کې د ښوونځي او کار په برخه کې حقوق", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 په اخترونو کې د ۲ ورځو رخصتۍ حق", "d": "د ناروې د قانون (۱۸ ماده) له مخې مسلمان کارکوونکي د ۱۴ ورځو مخکې خبرتیا سره په کال کې ۲ ورځې د اختر رخصتۍ حق لري."}, {"badge": "د پوهنې قانون", "t": "🏫 د اختر رخصتي او حلال خواړه", "d": "والدین کولی شي د اختر رخصتي او حلال یا کب/سبزیو خوړو غوښتنه وکړي."}], "rtLettersHead": "📄 په نارویژي ژبه چمتو رسمي لیکونه", "rtCopyBtn": "📋 نارویژي نمونه کاپي کړئ", "rtL1Title": "نمونه ۱: د اختر رخصتۍ غوښتنلیک (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "نمونه ۲: ښوونځي ته د حلال خوړو او اختر خبرتیا", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ په هارسټاد کې د قطبي ژمي او نیمې شپې لمر", "arcCards": [{"badge": "۱۶ اکتوبر – ۱ می", "t": "🚗 په ټرومس کې د ژمي ټایرونه", "d": "له ۱۶ اکتوبر تر ۱ می د ژمي ټایرونه اجازه لري او په تیاره میاشتو کې Refleks وکاروئ."}, {"badge": "د ژمي روغتیا", "t": "☀️ حلال ویټامین D", "d": "د خوګ له جلاتین پرته حلال ویټامین D (د کب مایع تیل یا نباتي څاڅکي) وکاروئ."}], "arcEncBtn": "❄️ په موسوعه کې «په شمالي ناروې کې مسلمان» خلاص کړئ"}};
-
   function renderHarstadGuideModal() {
+    if (window.__NKS_MOD_HARSTAD && typeof window.__NKS_MOD_HARSTAD.render === "function") {
+      return window.__NKS_MOD_HARSTAD.render();
+    }
     const body = document.getElementById("harstad-guide-body");
-    if (!body) return;
-
-    const cmsHg = getSiteCms();
-    const ho = cmsHg.harstadOverrides || {};
-    const gBase = HG_I18N[currentLang] || HG_I18N.nb;
-    const g = mergeUiWithCms("harstadGuide", gBase);
-    const ebBase = EGENBEREDSKAP_I18N[currentLang] || EGENBEREDSKAP_I18N.nb;
-    const eb = {
-      ...ebBase,
-      tabLbl: cmsText("harstadGuide", "prepTabLbl", ebBase.tabLbl),
-      title: cmsText("harstadGuide", "prepTitle", ebBase.title),
-      summary: cmsText("harstadGuide", "prepSummary", ebBase.summary),
-      note: cmsText("harstadGuide", "prepNote", ebBase.note)
-    };
-    const applyHgSectionOverrides = (arr, ovKey, cuKey) => {
-      const ovMap = (ho && ho[ovKey]) || {};
-      const built = (Array.isArray(arr) ? arr : [])
-        .map((it, i) => ({ it, o: ovMap[String(i)] }))
-        .filter(x => !(x.o && x.o.hidden))
-        .map(({ it, o }) => o ? {
-          ...it,
-          badge: o.badge ? U.pickLang(o.badge, currentLang) : it.badge,
-          title: o.title ? U.pickLang(o.title, currentLang) : it.title,
-          desc: o.desc ? U.pickLang(o.desc, currentLang) : it.desc,
-          url: o.url !== undefined ? o.url : it.url
-        } : it);
-      const cust = ((ho && Array.isArray(ho[cuKey])) ? ho[cuKey] : [])
-        .filter(it => it && it.visible !== false)
-        .map(it => ({
-          badge: U.pickLang(it.badge, currentLang),
-          title: U.pickLang(it.title, currentLang),
-          desc: U.pickLang(it.desc, currentLang),
-          url: it.url || ""
-        }));
-      return [...cust, ...built];
-    };
-    g.services = applyHgSectionOverrides(gBase.services, "servicesOverrides", "customServices");
-    g.kids = applyHgSectionOverrides(gBase.kids, "kidsOverrides", "customKids");
-    g.transport = applyHgSectionOverrides(gBase.transport, "transportOverrides", "customTransport");
-    const hgVis = (S.get().visibility && S.get().visibility.harstadTabs) || {};
-    const hgPlus = HG_PLUS_I18N[currentLang] || HG_PLUS_I18N.nb;
-    const hgVisibleTabs = ["services", "newcomer", "rights", "kids", "leisure", "halal", "arctic", "transport", "preparedness"].filter(t => hgVis[t] !== false);
-    if (hgVisibleTabs.length && !hgVisibleTabs.includes(harstadGuideTab)) harstadGuideTab = hgVisibleTabs[0];
-    const halalPlaces = ((S.get().settings && S.get().settings.halalPlaces) || []).filter(h => h && h.visible !== false);
-
-    let tabContentHtml = "";
-    if (harstadGuideTab === "services") {
-      tabContentHtml = `
-        <div class="hg-grid">
-          ${g.services.map(item => `
-            <div class="hg-card">
-              <div>
-                <div class="hg-card-head">
-                  <h4>${U.escapeHtml(item.title)}</h4>
-                  <span class="hg-badge">${U.escapeHtml(item.badge)}</span>
-                </div>
-                <p style="margin-top:6px;">${U.escapeHtml(item.desc)}</p>
-              </div>
-              <a href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.openBtn)}</a>
-            </div>
-          `).join("")}
-        </div>`;
-    } else if (harstadGuideTab === "kids") {
-      tabContentHtml = `
-        <div class="hg-grid">
-          ${g.kids.map(item => `
-            <div class="hg-card">
-              <div>
-                <div class="hg-card-head">
-                  <h4>${U.escapeHtml(item.title)}</h4>
-                  <span class="hg-badge ${item.green ? "is-green" : (item.gold ? "is-gold" : "")}">${U.escapeHtml(item.badge)}</span>
-                </div>
-                <p style="margin-top:6px;">${U.escapeHtml(item.desc)}</p>
-              </div>
-              ${item.modal
-                ? `<button type="button" class="btn btn-gold btn-sm" style="align-self:flex-start;" data-modal="${item.modal}">${U.escapeHtml(g.quranBtn)}</button>`
-                : `<a href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.openBtn)}</a>`}
-            </div>
-          `).join("")}
-        </div>`;
-    } else if (harstadGuideTab === "leisure") {
-      const customLs = ((S.get().settings && S.get().settings.customLeisurePlaces) || []).filter(x => x && x.visible !== false);
-      const lsOv = (ho && ho.leisureOverrides) || {};
-      const mergedBuiltLs = HARSTAD_LEISURE_BUILTINS
-        .filter(it => !(lsOv[it.id] && lsOv[it.id].hidden))
-        .map(it => {
-          const o = lsOv[it.id];
-          return o ? { ...it, name: o.name || it.name, address: o.address !== undefined ? o.address : it.address, phone: o.phone !== undefined ? o.phone : it.phone, url: o.url !== undefined ? o.url : it.url, note: o.note ? { ...(it.note || {}), ...o.note } : it.note } : it;
-        });
-      const allLeisure = [...customLs, ...mergedBuiltLs];
-      const filteredLs = allLeisure.filter(item => harstadLeisureFilter === "all" || item.cat === harstadLeisureFilter);
-      const catBadge = (c) => c === "beach" ? g.lsBeach : (c === "kids" ? g.lsKids : g.lsPark);
-      const origin = getSiteOriginUrl();
-
-      tabContentHtml = `
-        <div class="alert-box alert-success" style="font-size:0.85rem;margin-bottom:10px;">${U.escapeHtml(g.lsIntro)}</div>
-        <div class="filter-pills" style="margin-bottom:10px;">
-          <button type="button" class="filter-pill ${harstadLeisureFilter === "all" ? "active" : ""}" data-ls-filter="all">${U.escapeHtml(g.lsAll)} (${allLeisure.length})</button>
-          <button type="button" class="filter-pill ${harstadLeisureFilter === "park" ? "active" : ""}" data-ls-filter="park">${U.escapeHtml(g.lsPark)}</button>
-          <button type="button" class="filter-pill ${harstadLeisureFilter === "beach" ? "active" : ""}" data-ls-filter="beach">${U.escapeHtml(g.lsBeach)}</button>
-          <button type="button" class="filter-pill ${harstadLeisureFilter === "kids" ? "active" : ""}" data-ls-filter="kids">${U.escapeHtml(g.lsKids)}</button>
-        </div>
-        <div class="hg-grid">
-          ${filteredLs.map(item => {
-            const noteTxt = U.pickLang(item.note, currentLang);
-            const mapHref = item.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((item.name || "") + " Harstad")}`;
-            const waMsg = [
-              `${item.icon || "🏖️"} *${item.name}*`,
-              item.address ? `📍 ${item.address}` : "",
-              item.phone ? `📞 ${item.phone}` : "",
-              noteTxt,
-              `🗺️ ${mapHref}`,
-              `🏛️ ${U.tMain("brandName")} – ${origin}`
-            ].filter(Boolean).join("\n");
-            return `
-              <div class="hg-card">
-                <div>
-                  <div class="hg-card-head">
-                    <h4>${U.escapeHtml(item.icon || "🌿")} ${U.escapeHtml(item.name)}</h4>
-                    <span class="hg-badge ${item.cat === "beach" ? "is-gold" : "is-green"}">${U.escapeHtml(catBadge(item.cat))}</span>
-                  </div>
-                  ${item.address ? `<div style="font-size:0.78rem;font-weight:700;color:var(--andalus-royal);margin-top:4px;">📍 ${U.escapeHtml(item.address)}</div>` : ""}
-                  ${item.phone ? `<div style="font-size:0.78rem;font-weight:700;color:var(--andalus-deep);margin-top:2px;">📞 <a href="tel:${U.escapeHtml(item.phone.replace(/\s+/g, ""))}" dir="ltr" style="direction:ltr;unicode-bidi:isolate;color:inherit;text-decoration:underline;">${U.escapeHtml(item.phone)}</a></div>` : ""}
-                  <p style="margin-top:6px;">${U.escapeHtml(noteTxt)}</p>
-                </div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-                  <a href="${safeHref(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(g.mapBtn)}</a>
-                  ${item.url ? `<a href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${U.escapeHtml(g.openBtn)}</a>` : ""}
-                  <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waMsg)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
-                </div>
-              </div>`;
-          }).join("")}
-        </div>`;
-    } else if (harstadGuideTab === "halal") {
-      tabContentHtml = `
-        <div class="hg-grid">
-          ${halalPlaces.map(h => {
-            const tLbl = h.type === "restaurant" ? g.typeRes : (h.type === "other" ? g.typeOth : g.typeGro);
-            const mapHref = h.mapsUrl || `https://www.google.com/maps/search/${encodeURIComponent((h.name || "") + " " + (h.address || "Harstad"))}`;
-            return `
-              <div class="hg-card">
-                <div>
-                  <div class="hg-card-head">
-                    <h4>${U.escapeHtml(h.name)}</h4>
-                    <span class="hg-badge is-green">${U.escapeHtml(tLbl)}</span>
-                  </div>
-                  ${h.address ? `<div style="font-size:0.79rem;font-weight:700;color:var(--andalus-royal);margin-top:4px;">📍 ${U.escapeHtml(h.address)}</div>` : ""}
-                  <p style="margin-top:6px;">${U.escapeHtml(U.pickLang(h.note, currentLang))}</p>
-                </div>
-                <a href="${safeHref(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.mapBtn)}</a>
-              </div>`;
-          }).join("")}
-        </div>
-        <div class="alert-box alert-info" style="margin-top:12px;font-size:0.84rem;">${U.escapeHtml(g.halalTip)}</div>`;
-    } else if (harstadGuideTab === "newcomer") {
-      let ncSaved = {};
-      try { ncSaved = JSON.parse(localStorage.getItem("nks_hg_newcomer_v1") || "{}"); } catch {}
-      const doneCnt = (hgPlus.ncSteps || []).filter(st => ncSaved[st.id]).length;
-      tabContentHtml = `
-        <div class="alert-box alert-info" style="font-size:0.86rem;margin-bottom:12px;">
-          <strong>${U.escapeHtml(hgPlus.ncTitle)}</strong> (${doneCnt}/${(hgPlus.ncSteps || []).length})<br/>
-          <span>${U.escapeHtml(hgPlus.ncSub)}</span>
-        </div>
-        <div class="hg-newcomer-list">
-          ${(hgPlus.ncSteps || []).map(st => `
-            <div class="hg-card hg-nc-card ${ncSaved[st.id] ? "is-done" : ""}">
-              <label class="hg-nc-check">
-                <input type="checkbox" class="hg-nc-chk" data-nc-id="${U.escapeHtml(st.id)}" ${ncSaved[st.id] ? "checked" : ""} />
-                <div>
-                  <h4 style="margin:0 0 4px;">${U.escapeHtml(st.t)}</h4>
-                  <p style="margin:0;font-size:0.86rem;">${U.escapeHtml(st.d)}</p>
-                </div>
-              </label>
-              ${st.url ? `<a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.openBtn)}</a>` : ""}
-            </div>`).join("")}
-        </div>`;
-    } else if (harstadGuideTab === "rights") {
-      tabContentHtml = `
-        <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${U.escapeHtml(hgPlus.rtTitle)}</h4>
-        <div class="hg-grid" style="margin-bottom:16px;">
-          ${(hgPlus.rtCards || []).map(c => `
-            <div class="hg-card">
-              <div>
-                <div class="hg-card-head">
-                  <h4>${U.escapeHtml(c.t)}</h4>
-                  <span class="hg-badge is-gold">${U.escapeHtml(c.badge)}</span>
-                </div>
-                <p style="margin-top:6px;">${U.escapeHtml(c.d)}</p>
-              </div>
-            </div>`).join("")}
-        </div>
-        <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${U.escapeHtml(hgPlus.rtLettersHead)}</h4>
-        <div class="hg-letters-grid">
-          <div class="hg-letter-card">
-            <div class="hg-letter-head">
-              <strong>${U.escapeHtml(hgPlus.rtL1Title)}</strong>
-              <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(hgPlus.rtL1Text)}">${U.escapeHtml(hgPlus.rtCopyBtn)}</button>
-            </div>
-            <pre class="hg-letter-pre" dir="ltr">${U.escapeHtml(hgPlus.rtL1Text)}</pre>
-          </div>
-          <div class="hg-letter-card">
-            <div class="hg-letter-head">
-              <strong>${U.escapeHtml(hgPlus.rtL2Title)}</strong>
-              <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(hgPlus.rtL2Text)}">${U.escapeHtml(hgPlus.rtCopyBtn)}</button>
-            </div>
-            <pre class="hg-letter-pre" dir="ltr">${U.escapeHtml(hgPlus.rtL2Text)}</pre>
-          </div>
-        </div>`;
-    } else if (harstadGuideTab === "arctic") {
-      tabContentHtml = `
-        <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${U.escapeHtml(hgPlus.arcTitle)}</h4>
-        <div class="hg-grid" style="margin-bottom:14px;">
-          ${(hgPlus.arcCards || []).map(c => `
-            <div class="hg-card">
-              <div>
-                <div class="hg-card-head">
-                  <h4>${U.escapeHtml(c.t)}</h4>
-                  <span class="hg-badge is-green">${U.escapeHtml(c.badge)}</span>
-                </div>
-                <p style="margin-top:6px;">${U.escapeHtml(c.d)}</p>
-              </div>
-            </div>`).join("")}
-        </div>
-        <button type="button" class="btn btn-primary btn-sm" id="btn-hg-open-north-enc">${U.escapeHtml(hgPlus.arcEncBtn)}</button>`;
-    } else if (harstadGuideTab === "preparedness") {
-      const origin = getSiteOriginUrl();
-      const dsbPdf = DSB_LOCAL_PDFS[currentLang] || DSB_LOCAL_PDFS.nb;
-      const dsbDirectFullUrl = `${origin}${dsbPdf.path}`;
-      const waPrepText = [
-        `🛡️ *${eb.title}*`,
-        eb.summary,
-        "",
-        ...eb.items,
-        "",
-        `📥 ${eb.cta}: ${dsbDirectFullUrl}`,
-        `🏛️ ${U.tMain("brandName")} – ${origin}`
-      ].join("\n");
-      tabContentHtml = `
-        <div class="hg-card hg-emergency-card" style="border:1.5px solid #c99738;background:linear-gradient(145deg,#fffdf8 0%,#f7f1e3 100%);">
-          <div>
-            <div class="hg-card-head">
-              <h4 class="nks-heading-ico" style="font-size:1.05rem;">${nksIcoImg("dsb-shield", "nks-ico-inline")}<span>${U.escapeHtml(stripLeadingEmoji(eb.title))}</span></h4>
-              <span class="hg-badge is-gold">${U.escapeHtml(eb.badge)}</span>
-            </div>
-            <p style="margin-top:8px;font-size:0.9rem;color:#1e293b;">${U.escapeHtml(eb.summary)}</p>
-            <ul class="hg-checklist">
-              ${eb.items.map(it => `<li>${U.escapeHtml(it)}</li>`).join("")}
-            </ul>
-            <p style="font-size:0.8rem;color:#64748b;margin-top:4px;">ℹ️ ${U.escapeHtml(eb.note)}</p>
-          </div>
-          <div class="hg-actions" style="margin-top:10px;padding-top:10px;border-top:1px dashed #dec07c;">
-            <a href="${safeHref(dsbPdf.path)}" download="${U.escapeHtml(dsbPdf.filename)}" class="btn btn-primary btn-sm" aria-label="${U.escapeHtml(eb.cta)}">
-              <img src="images/icon-bylaws.png?v=11.59" class="btn-ico-inline" alt="" width="18" height="18" loading="lazy" decoding="async" />
-              <span>${U.escapeHtml(eb.cta)}</span>
-            </a>
-            <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waPrepText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
-          </div>
-        </div>
-        <h4 style="margin:16px 0 6px;color:#991b1b;font-size:0.95rem;">${U.escapeHtml(g.emHead)}</h4>
-        <div class="hg-emergency-strip">
-          <div class="hg-em-box"><span class="hg-em-num">110</span><span class="hg-em-lbl">🚒 ${U.escapeHtml(g.emFire)}</span></div>
-          <div class="hg-em-box"><span class="hg-em-num">112</span><span class="hg-em-lbl">🚓 ${U.escapeHtml(g.emPol)}</span></div>
-          <div class="hg-em-box"><span class="hg-em-num">113</span><span class="hg-em-lbl">🚑 ${U.escapeHtml(g.emAmb)}</span></div>
-          <div class="hg-em-box"><span class="hg-em-num">116 117</span><span class="hg-em-lbl">🏥 ${U.escapeHtml(g.emLeg)}</span></div>
-        </div>`;
-    } else {
-      tabContentHtml = `
-        <div class="hg-grid">
-          ${g.transport.map(item => `
-            <div class="hg-card">
-              <div>
-                <div class="hg-card-head">
-                  <h4>${U.escapeHtml(item.title)}</h4>
-                  <span class="hg-badge">${U.escapeHtml(item.badge)}</span>
-                </div>
-                <p style="margin-top:6px;white-space:pre-line;">${U.escapeHtml(item.desc)}</p>
-              </div>
-              ${item.url ? `<a href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.openBtn)}</a>` : ""}
-            </div>
-          `).join("")}
-        </div>
-        <h4 style="margin:16px 0 6px;color:#991b1b;font-size:0.95rem;">${U.escapeHtml(g.emHead)}</h4>
-        <div class="hg-emergency-strip">
-          <div class="hg-em-box"><span class="hg-em-num">110</span><span class="hg-em-lbl">🚒 ${U.escapeHtml(g.emFire)}</span></div>
-          <div class="hg-em-box"><span class="hg-em-num">112</span><span class="hg-em-lbl">🚓 ${U.escapeHtml(g.emPol)}</span></div>
-          <div class="hg-em-box"><span class="hg-em-num">113</span><span class="hg-em-lbl">🚑 ${U.escapeHtml(g.emAmb)}</span></div>
-          <div class="hg-em-box"><span class="hg-em-num">116 117</span><span class="hg-em-lbl">🏥 ${U.escapeHtml(g.emLeg)}</span></div>
-        </div>`;
-    }
-
-    const jzPhoneRaw = String((S.get().settings && S.get().settings.janazah && S.get().settings.janazah.phone) || "").trim();
-    const jzPhoneSafe = jzPhoneRaw && !jzPhoneRaw.includes("000 00") ? jzPhoneRaw : "";
-
-    body.innerHTML = `
-      <p class="alert-box alert-info" style="font-size:0.87rem;">${U.escapeHtml(g.intro)}</p>
-      <div class="admin-tabs">
-        ${hgVis.services !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "services" ? "active" : ""}" data-hg-tab="services">${nksIcoImg("about", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(g.tServ))}</span></button>` : ""}
-        ${hgVis.newcomer !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "newcomer" ? "active" : ""}" data-hg-tab="newcomer">${nksIcoImg("harstad-guide", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(hgPlus.tNewcomer))}</span></button>` : ""}
-        ${hgVis.rights !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "rights" ? "active" : ""}" data-hg-tab="rights">${nksIcoImg("bylaws", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(hgPlus.tRights))}</span></button>` : ""}
-        ${hgVis.kids !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "kids" ? "active" : ""}" data-hg-tab="kids">${nksIcoImg("kids-edu", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(g.tKids))}</span></button>` : ""}
-        ${hgVis.leisure !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "leisure" ? "active" : ""}" data-hg-tab="leisure">${nksIcoImg("family", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(g.tLeisure))}</span></button>` : ""}
-        ${hgVis.halal !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "halal" ? "active" : ""}" data-hg-tab="halal">${nksIcoImg("halal", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(g.tHalal))}</span></button>` : ""}
-        ${hgVis.arctic !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "arctic" ? "active" : ""}" data-hg-tab="arctic">${nksIcoImg("north-norway", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(hgPlus.tArctic))}</span></button>` : ""}
-        ${hgVis.transport !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "transport" ? "active" : ""}" data-hg-tab="transport">${nksIcoImg("fuel", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(g.tTrans))}</span></button>` : ""}
-        ${hgVis.preparedness !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${harstadGuideTab === "preparedness" ? "active" : ""}" data-hg-tab="preparedness">${nksIcoImg("dsb-shield", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(eb.tabLbl))}</span></button>` : ""}
-      </div>
-      ${tabContentHtml}
-      <div class="hg-quick-dial-bar">
-        <div class="hg-quick-dial-head">${U.escapeHtml(hgPlus.emQuickHead)}</div>
-        <div class="hg-quick-dial-grid">
-          <a href="tel:110" class="hg-dial-pill is-em"><span dir="ltr">110</span><small>${U.escapeHtml(g.emFire)}</small></a>
-          <a href="tel:112" class="hg-dial-pill is-em"><span dir="ltr">112</span><small>${U.escapeHtml(g.emPol)}</small></a>
-          <a href="tel:113" class="hg-dial-pill is-em"><span dir="ltr">113</span><small>${U.escapeHtml(g.emAmb)}</small></a>
-          <a href="tel:116117" class="hg-dial-pill is-med"><span dir="ltr">116 117</span><small>${U.escapeHtml(g.emLeg)}</small></a>
-          <a href="tel:+4777026000" class="hg-dial-pill"><span dir="ltr">77 02 60 00</span><small>${U.escapeHtml(hgPlus.emKommune)}</small></a>
-          ${jzPhoneSafe ? `<a href="tel:${U.escapeHtml(jzPhoneSafe.replace(/\s+/g, ""))}" class="hg-dial-pill is-gold"><span dir="ltr">${U.escapeHtml(jzPhoneSafe)}</span><small>${U.escapeHtml(hgPlus.emJanazah)}</small></a>` : ""}
-        </div>
-      </div>
-    `;
-
-    body.querySelectorAll(".hg-nc-chk").forEach(chk => {
-      chk.addEventListener("change", () => {
-        let cur = {};
-        try { cur = JSON.parse(localStorage.getItem("nks_hg_newcomer_v1") || "{}"); } catch {}
-        cur[chk.dataset.ncId] = chk.checked;
-        try { localStorage.setItem("nks_hg_newcomer_v1", JSON.stringify(cur)); } catch {}
-        renderHarstadGuideModal();
-      });
+    if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).guide));
+    ensureAppModule("harstad", "js/mod-harstad-guide.js?v=11.60", () => !!window.__NKS_MOD_HARSTAD).then((ok) => {
+      const m = document.getElementById("modal-harstad-guide");
+      if (ok && m && m.classList.contains("open")) window.__NKS_MOD_HARSTAD.render();
+      else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
     });
-    const openNorthBtn = document.getElementById("btn-hg-open-north-enc");
-    if (openNorthBtn) {
-      openNorthBtn.addEventListener("click", () => {
-        closeModal(document.getElementById("modal-harstad-guide"));
-        encActiveCat = "north_norway";
-        openModal("modal-encyclopedia");
-      });
-    }
   }
-
   // =========================================================================
   // 12C. JANAZAH & MUSLIM BURIAL PROCEDURES GUIDE (HARSTAD / NORWAY)
   // =========================================================================
   function renderJanazahModal() {
+    if (window.__NKS_MOD_CONTACT_JANAZAH && typeof window.__NKS_MOD_CONTACT_JANAZAH.renderJanazah === "function") {
+      return window.__NKS_MOD_CONTACT_JANAZAH.renderJanazah();
+    }
     const body = document.getElementById("janazah-modal-body");
-    if (!body) return;
-
-    const jz = (S.get().settings && S.get().settings.janazah) || {};
-    const JZ_I18N = {
-      nb: {
-        ayah: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ — «Vi tilhører Allah, og til Ham skal vi vende tilbake.»",
-        contactHead: "📞 Hurtigkontakt – Senterets Janazah-komité",
-        phoneLbl: "Telefon:", emailLbl: "E-post:",
-        cemHead: "🪦 Muslimsk gravfelt i Harstad",
-        stepsHead: "Steg-for-steg ved dødsfall i Harstad / Norge",
-        btnContact: "✉️ Send melding til senteret", btnGreetings: "🕊️ Kondolansekort",
-        steps: [
-          { t: "1. Medisinsk bekreftelse (Lege / 113 / 116 117)", d: "Tilkall lege eller legevakt (116 117) for å utstede dødsmelding. Informer sykehuset (UNN Harstad) eller legen umiddelbart om at familien ønsker islamsk gravferd så raskt som mulig." },
-          { t: "2. Kontakt Janazah-komiteen ved Nor Kultursenter", d: "Ta kontakt med komiteen slik at imam og frivillige for rituell vask (Ghusl) og svøping (Kafan) kan mobiliseres, og tidspunkt for Janazah-bønn i moskeen kunngjøres til fellesskapet." },
-          { t: "3. Begravelsesbyrå & gravferdsmelding", d: "Begravelsesbyrået bistår med transport, papirarbeid med kommunen/kirkevergen og bestilling av grav. Familien har rett til selv å utføre rituell vask og tilstedeværelse." },
-          { t: "4. Begravelse på muslimsk gravfelt (Gravplassloven)", d: "Etter norsk lov har enhver bosatt i kommunen rett til fri gravplass i tråd med egen tro. Graven orienteres mot Qibla, og felles bønn (Janazah) holdes før nedsettelse." },
-          { t: "5. Økonomisk støtte (NAV) & minnestund i senteret", d: "Familier med begrenset økonomi kan søke NAV om behovsprøvd gravferdsstønad. Senterets lokaler kan avtales for mottak av kondolanser (Azaa)." }
-        ]
-      },
-      en: {
-        ayah: "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ — “To Allah we belong, and to Him we shall return.”",
-        contactHead: "📞 Quick Contact – Center Janazah Committee",
-        phoneLbl: "Phone:", emailLbl: "Email:",
-        cemHead: "🪦 Muslim Burial Section in Harstad",
-        stepsHead: "Step-by-Step Guide Upon a Death in Harstad / Norway",
-        btnContact: "✉️ Contact the Center", btnGreetings: "🕊️ Condolence Notices",
-        steps: [
-          { t: "1. Medical Certification (Doctor / 113 / 116 117)", d: "Contact a doctor or urgent care (116 117) to issue the official death certificate (Dødsmelding). Inform the hospital (UNN Harstad) immediately that the family requests an Islamic burial." },
-          { t: "2. Contact the Nor Kultursenter Janazah Committee", d: "Notify our committee promptly to arrange the Imam, volunteers for ritual washing (Ghusl) and shrouding (Kafan), and announce the Janazah prayer time to the Harstad community." },
-          { t: "3. Funeral Agency (Begravelsesbyrå)", d: "A licensed funeral agency coordinates transport, municipal paperwork, and cemetery booking. Families have the right to perform Islamic washing and shrouding." },
-          { t: "4. Burial at the Local Muslim Plot (Norwegian Funeral Act)", d: "Every resident in Norway has a legal right to a free burial plot in accordance with their faith, oriented toward Qibla, with Janazah prayer held at the mosque or graveside." },
-          { t: "5. Financial Aid (NAV Gravferdsstønad) & Condolences", d: "Low-income families may apply to NAV for funeral cost assistance. The center hall can also be arranged for receiving condolences and posting a community notice." }
-        ]
-      },
-      ar: {
-        ayah: "﴿ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ﴾",
-        contactHead: "📞 التواصل السريع مع لجنة الجنائز في المركز",
-        phoneLbl: "الهاتف:", emailLbl: "البريد الإلكتروني:",
-        cemHead: "🪦 القسم الإسلامي في مقبرة هارستاد",
-        stepsHead: "الإجراءات العملية خطوة بخطوة عند حدوث حالة وفاة في هارستاد / النرويج",
-        btnContact: "✉️ التواصل مع إدارة المركز", btnGreetings: "🕊️ قسم التعازي والمناسبات",
-        steps: [
-          { t: "1. التبليغ الطبي وإصدار شهادة الوفاة (Lege / 113 / 116 117)", d: "في حالة الوفاة بالمنزل يُتصل بالطوارئ الطبية (116 117) أو الإسعاف (113) لحضور الطبيب وإصدار شهادة الوفاة (Dødsmelding). ويُبلّغ المستشفى (UNN Harstad) فوراً برغبة الأسرة في الدفن الإسلامي الشرعي." },
-          { t: "2. التواصل الفوري مع لجنة الجنائز في مركز نور الثقافي", d: "تتولى اللجنة التنسيق مع الإمام وفريق التغسيل والتكفين (للرجال أو النساء)، وتحديد موعد صلاة الجنازة في المسجد وإبلاغ الجالية في هارستاد للمشاركة." },
-          { t: "3. التواصل مع مكتب خدمات الجنائز (Begravelsesbyrå)", d: "يتولى المكتب الإجراءات الرسمية مع البلدية ونقل الجثمان وتجهيز الصندوق وحجز موعد الدفن، مع حفظ حق الأسرة واللجنة الكامل في التغسيل والتكفين وفق السنة النبوية." },
-          { t: "4. الدفن في القسم الإسلامي بالمقبرة (قانون المقابر النرويجي)", d: "يكفل القانون النرويجي (Gravplassloven) لكل مقيم في البلدية حق الحصول على قبر مجاني وفق شعائر دينه، مع توجيه القبر نحو القبلة وإقامة صلاة الجنازة." },
-          { t: "5. الدعم المالي من NAV واستقبال العزاء في المركز", d: "يمكن للأسر ذات الدخل المحدود التقدم بطلب دعم مصاريف الدفن من NAV (Gravferdsstønad). كما يمكن التنسيق مع إدارة المركز لفتح القاعة لاستقبال المعزّين ونشر بطاقة تعزية." }
-        ]
-      },
-      ur: {
-        ayah: "﴿ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ﴾",
-        contactHead: "📞 فوری رابطہ – مرکز جنازہ کمیٹی",
-        phoneLbl: "فون:", emailLbl: "ای میل:",
-        cemHead: "🪦 ہارسٹاڈ میں مسلم قبرستان سیکشن",
-        stepsHead: "ناروے / ہارسٹاڈ میں وفات کی صورت میں مرحلہ وار رہنمائی",
-        btnContact: "✉️ مرکز سے رابطہ کریں", btnGreetings: "🕊️ تعزیتی پیغامات",
-        steps: [
-          { t: "1. طبی تصدیق (ڈاکٹر / 113 / 116 117)", d: "ڈیتھ سرٹیفکیٹ (Dødsmelding) کے لیے ڈاکٹر یا 116 117 پر رابطہ کریں اور اسپتال (UNN Harstad) کو اسلامی تدفین کی خواہش سے آگاہ کریں۔" },
-          { t: "2. نور کلچرل سینٹر کی جنازہ کمیٹی سے رابطہ", d: "امام، غسل و کفن کے رضاکاروں اور مسجد میں نمازِ جنازہ کے وقت کے اعلان کے لیے فوری رابطہ کریں۔" },
-          { t: "3. فیونرل ایجنسی (Begravelsesbyrå)", d: "ایجنسی بلدیہ اور قبرستان کے کاغذات و ٹرانسپورٹ کا انتظام کرتی ہے جبکہ غسل و کفن اسلامی طریقے سے انجام دیا جاتا ہے۔" },
-          { t: "4. مسلم قبرستان میں تدفین", d: "ناروے کے قانون کے مطابق ہر رہائشی کو اپنے مذہب کے مطابق مفت قبر کا حق حاصل ہے۔" },
-          { t: "5. NAV مالی امداد اور تعزیت", d: "کم آمدنی والے خاندان NAV سے تدفین کے اخراجات کے لیے امداد کی درخواست دے سکتے ہیں۔" }
-        ]
-      },
-      fa: {
-        ayah: "﴿ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ﴾",
-        contactHead: "📞 تماس عاجل – کمیته جنازه مرکز",
-        phoneLbl: "تیلفون:", emailLbl: "ایمیل:",
-        cemHead: "🪦 بخش قبرستان مسلمانان در هارستاد",
-        stepsHead: "راهنمای گام‌به‌گام هنگام وفات در ناروی / هارستاد",
-        btnContact: "✉️ تماس با مرکز", btnGreetings: "🕊️ پیام‌های تسلیت",
-        steps: [
-          { t: "۱. تأیید طبی (داکتر / 113 / 116 117)", d: "برای صدور گواهی فوت (Dødsmelding) با داکتر یا 116 117 تماس بگیرید و شفاخانه (UNN Harstad) را از خواست دفن اسلامی آگاه سازید." },
-          { t: "۲. تماس با کمیته جنازه مرکز فرهنگی نور", d: "برای هماهنگی با امام، داوطلبان غسل و کفن و اعلام وقت نماز جنازه در مسجد فوراً تماس بگیرید." },
-          { t: "۳. دفتر خدمات جنازه (Begravelsesbyrå)", d: "دفتر جنازه امور اداری، انتقال و قبرستان را با شاروالی تنظیم می‌کند و غسل و کفن مطابق شریعت انجام می‌شود." },
-          { t: "۴. دفن در بخش مسلمانان قبرستان", d: "مطابق قانون ناروی هر مقیم حق قانونی دریافت قبر رایگان مطابق دین خود (رو به قبله) را دارد." },
-          { t: "۵. کمک‌هزینه NAV و تسلیت", d: "خانواده‌های کم‌درآمد می‌توانند برای کمک مصارف دفن به NAV درخواست دهند." }
-        ]
-      },
-      ps: {
-        ayah: "﴿ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ﴾",
-        contactHead: "📞 بېړنۍ اړیکه – د مرکز د جنازې کمیټه",
-        phoneLbl: "ټیلیفون:", emailLbl: "برېښنالیک:",
-        cemHead: "🪦 په هارسټاد کې د مسلمانانو هدیره",
-        stepsHead: "په ناروې / هارسټاد کې د وفات پر مهال ګام په ګام لارښود",
-        btnContact: "✉️ له مرکز سره اړیکه", btnGreetings: "🕊️ د تسلیت پیغامونه",
-        steps: [
-          { t: "۱. طبي تایید (ډاکټر / 113 / 116 117)", d: "د مړینې تصدیق (Dødsmelding) لپاره له ډاکټر یا 116 117 سره اړیکه ونیسئ او روغتون (UNN Harstad) د اسلامي تدفین څخه خبر کړئ." },
-          { t: "۲. د نور کلتوري مرکز د جنازې کمیټې سره اړیکه", d: "د امام، غسل او کفن رضاکارانو او په جومات کې د جنازې لمانځه د وخت اعلان لپاره سمدستي اړیکه ونیسئ." },
-          { t: "۳. د جنازې اداره (Begravelsesbyrå)", d: "دا اداره له ښاروالۍ سره رسمي اسناد او انتقال تنظیموي او غسل او کفن په اسلامي طریقه ترسره کېږي." },
-          { t: "۴. د مسلمانانو په هدیره کې خښول", d: "د ناروې قانون له مخې هر اوسېدونکی د خپل دین مطابق د وړیا قبر قانوني حق لري." },
-          { t: "۵. د NAV مالي مرسته او تسلیت", d: "کم عاید لرونکې کورنۍ کولی شي د تدفین لګښت لپاره له NAV څخه د مرستې غوښتنه وکړي." }
-        ]
-      },
-      so: {
-        ayah: "﴿ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ﴾",
-        contactHead: "📞 Xiriirka Degdegga ah – Guddiga Janaasada",
-        phoneLbl: "Telefoon:", emailLbl: "Iimayl:",
-        cemHead: "🪦 Qaybta Qabuuraha Muslimiinta ee Harstad",
-        stepsHead: "Tallaabooyinka Aaska Islaamka ee Harstad / Norway",
-        btnContact: "✉️ La xiriir Xarunta", btnGreetings: "🕊️ Tacsida",
-        steps: [
-          { t: "1. Xaqiijinta Dhakhtarka (113 / 116 117)", d: "La xiriir dhakhtarka si loo helo warqadda dhimashada (Dødsmelding), uguna sheeg isbitaalka (UNN Harstad) in la rabo aas Islaami ah." },
-          { t: "2. La xiriir Guddiga Janaasada ee Xarunta", d: "Si degdeg ah ula xiriir guddiga si loo diyaariyo mayridda (Ghusl), karfanta (Kafan) iyo salaadda Janaasada." },
-          { t: "3. Xafiiska Aaska (Begravelsesbyrå)", d: "Waxay caawiyaan gaadiidka, waraaqaha degmada iyo diyaarinta qabriga." },
-          { t: "4. Aaska Qabuuraha Muslimiinta", d: "Sharciga Norway wuxuu siinayaa qof kasta oo deggen degmada xaq qabri bilaash ah oo waafaqsan diintiisa." },
-          { badge: "", t: "5. Taageerada NAV & Tacsida", d: "Qoysaska dakhligoodu yar yahay waxay NAV ka codsan karaan taageerada kharashka aaska (Gravferdsstønad)." }
-        ]
-      },
-      tr: {
-        ayah: "﴿ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ﴾",
-        contactHead: "📞 Acil İletişim – Merkez Cenaze (Janazah) Komitesi",
-        phoneLbl: "Telefon:", emailLbl: "E-posta:",
-        cemHead: "🪦 Harstad Müslüman Mezarlığı Bölümü",
-        stepsHead: "Harstad / Norveç'te Vefat Durumunda Adım Adım Rehber",
-        btnContact: "✉️ Merkezle İletişime Geç", btnGreetings: "🕊️ Taziye Kartları",
-        steps: [
-          { t: "1. Tıbbi Bildirim (Doktor / 113 / 116 117)", d: "Ölüm belgesi (Dødsmelding) için doktoru veya 116 117'yi arayın. Hastaneye (UNN Harstad) İslami defin talebinizi hemen bildirin." },
-          { t: "2. Nor Kultursenter Cenaze Komitesi ile İletişim", d: "İmam, gassal (gasl ve kefenleme) gönüllüleri ve camideki cenaze namazı duyurusu için komitemizle iletişime geçin." },
-          { t: "3. Cenaze Hizmetleri Bürosu (Begravelsesbyrå)", d: "Resmî belediye işlemleri, nakil ve mezarlık koordinasyonunu sağlar; gasl ve kefenleme İslami usullere göre yapılır." },
-          { t: "4. Müslüman Mezarlığına Defin (Gravplassloven)", d: "Norveç yasalarına göre belediyede ikamet eden herkes inancına uygun ücretsiz mezar yeri hakkına sahiptir." },
-          { t: "5. NAV Maddi Desteği & Taziye Salonu", d: "Düşük gelirli aileler NAV cenaze yardımına (Gravferdsstønad) başvurabilir. Taziye kabulü için merkez salonu ayarlanabilir." }
-        ]
-      },
-      ku: {
-        ayah: "﴿ إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ ﴾",
-        contactHead: "📞 Têkiliya Bilez – Komîteya Cenazeyê ya Navendê",
-        phoneLbl: "Telefon:", emailLbl: "E-name:",
-        cemHead: "🪦 Beşa Goristana Misilmanan li Harstad",
-        stepsHead: "Rêbera Gav bi Gav dema Mirinê li Harstad / Norwêcê",
-        btnContact: "✉️ Têkilî bi Navendê re", btnGreetings: "🕊️ Sersaxî",
-        steps: [
-          { t: "1. Pejirandina Bijîşkî (113 / 116 117)", d: "Bi bijîşk an 116 117 re têkilî daynin ji bo belgeya mirinê (Dødsmelding) û nexweşxaneyê ji veşartina Îslamî agahdar bikin." },
-          { t: "2. Têkilî bi Komîteya Cenazeyê ya Nor Kultursenter", d: "Ji bo şûştin (Xusl), kefenkirin û ragihandina nimêja cenazeyê li mizgeftê bi komîteyê re têkilî daynin." },
-          { t: "3. Ofîsa Xizmetên Cenazeyê (Begravelsesbyrå)", d: "Karên fermî yên şaredariyê, veguhestin û amadekirina gorê birêve dibe." },
-          { t: "4. Veşartin li Goristana Misilmanan", d: "Li gorî qanûna Norwêcê her niştecih mafê goreke belaş li gorî ola xwe heye." },
-          { t: "5. Piştgiriya NAV û Sersaxî", d: "Malbatên kêm-dahat dikarin ji NAV alîkariya lêçûna cenazeyê (Gravferdsstønad) bixwazin." }
-        ]
-      }
-    };
-
-    const j = JZ_I18N[currentLang] || JZ_I18N.nb;
-    const coord = jz.coordinator || "Nor Kultursenter Harstad – Janazah";
-    const phone = jz.phone || "";
-    const email = jz.email || "post@norkultursenter.no";
-    const cemNote = U.pickLang(jz.cemeteryNote, currentLang);
-
-    const stepsHtml = j.steps.map((st, idx) => `
-      <div class="jz-step">
-        <span class="jz-num">${idx + 1}</span>
-        <div>
-          <h5>${U.escapeHtml(st.t)}</h5>
-          <p>${U.escapeHtml(st.d)}</p>
-        </div>
-      </div>`).join("");
-
-    body.innerHTML = `
-      <p style="text-align:center;font-weight:800;color:var(--andalus-deep);font-size:1rem;margin:0 0 12px;">${U.escapeHtml(j.ayah)}</p>
-      <div class="jz-contact-box">
-        <h4>${U.escapeHtml(j.contactHead)}</h4>
-        <div style="font-size:0.9rem;line-height:1.7;">
-          <div><strong>${U.escapeHtml(coord)}</strong></div>
-          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:4px;">
-            ${phone ? `<span>${U.escapeHtml(j.phoneLbl)} <a href="tel:${U.escapeHtml(phone)}" dir="ltr" style="direction:ltr;unicode-bidi:isolate;">${U.escapeHtml(phone)}</a></span>` : ""}
-            <span>${U.escapeHtml(j.emailLbl)} <a href="mailto:${U.escapeHtml(email)}" dir="ltr">${U.escapeHtml(email)}</a></span>
-          </div>
-        </div>
-      </div>
-
-      ${cemNote ? `
-        <div class="alert-box alert-info" style="font-size:0.86rem;line-height:1.65;">
-          <strong>${U.escapeHtml(j.cemHead)}:</strong> ${U.escapeHtml(cemNote)}
-        </div>` : ""}
-
-      <h4 style="margin:12px 0 10px;color:var(--andalus-deep);">${U.escapeHtml(j.stepsHead)}</h4>
-      <div class="jz-steps">${stepsHtml}</div>
-
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
-        <button type="button" class="btn btn-primary btn-sm" data-modal="modal-contact">${U.escapeHtml(j.btnContact)}</button>
-        <button type="button" class="btn btn-outline btn-sm" data-modal="modal-greetings">${U.escapeHtml(j.btnGreetings)}</button>
-      </div>
-    `;
-
-    const isRtl = document.documentElement.dir === "rtl";
-    body.dataset.printHtml = buildPrintLayoutHtml({
-      title: stripLeadingEmoji((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah),
-      bodyHtml: `
-        <p style="font-weight:800;margin:0 0 8px;">${U.escapeHtml(j.contactHead)}: ${U.escapeHtml(coord)} | <span dir="ltr">${U.escapeHtml(phone)}</span> | <span dir="ltr">${U.escapeHtml(email)}</span></p>
-        ${cemNote ? `<p style="font-size:9.2pt;margin:0 0 10px;"><strong>${U.escapeHtml(j.cemHead)}:</strong> ${U.escapeHtml(cemNote)}</p>` : ""}
-        ${j.steps.map(st => `<div class="doc-a4-item" style="margin-bottom:9px;font-size:9.5pt;"><strong>${U.escapeHtml(st.t)}</strong><div style="color:#333;margin-top:2px;">${U.escapeHtml(st.d)}</div></div>`).join("")}`,
-      directUrl: `${getSiteOriginUrl()}?open=janazah`,
-      isRtl
+    if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah));
+    ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=11.60", () => !!window.__NKS_MOD_CONTACT_JANAZAH).then((ok) => {
+      const m = document.getElementById("modal-janazah");
+      if (ok && m && m.classList.contains("open")) window.__NKS_MOD_CONTACT_JANAZAH.renderJanazah();
+      else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
     });
   }
-
   // =========================================================================
   // 12D. INTERACTIVE ZAKAT & ZAKAT AL-FITR CALCULATOR (NOK)
   // =========================================================================
   let zakatActiveTab = "mal"; // mal | fitr
-  let zakatNisabBasis = "gold"; // gold (85g) | silver (595g)
-  let zakatFitrPeople = 4;
-
   function renderZakatModal() {
-    const body = document.getElementById("zakat-modal-body");
-    if (!body) return;
-    const s = S.get().settings || {};
-    const goldPerG = Number(s.zakatGoldNok) || 950;
-    const silverPerG = Number(s.zakatSilverNok) || 12;
-    const fitrPerPerson = Number(s.zakatFitrNok) || 120;
-
-    const ZK_I18N = {
-      nb: {
-        tabMal: "⚖️ Zakat al-Mal (2,5 %)", tabFitr: "🌾 Zakat al-Fitr",
-        nisabBasis: "Nisab-grunnlag:", optGold: "Gull (85 g)", optSilver: "Sølv (595 g)",
-        rateLbl: "Pris pr. gram (NOK – kan justeres):", nisabValLbl: "Gjeldende Nisab:",
-        cashLbl: "Kontanter & bankinnskudd (NOK)", goldValLbl: "Gull & sølv (markedsverdi i NOK)",
-        sharesLbl: "Aksjer, fond & investeringer (NOK)", bizLbl: "Handelsvarer & utestående krav (NOK)",
-        debtLbl: "Trekk fra kortsiktig gjeld som forfaller (NOK)",
-        netLbl: "Netto zakat-pliktig formue", dueLbl: "Zakat å betale (2,5 %)",
-        statusDue: "✅ Over Nisab – Zakat er pliktig (hvis eid i 1 måneår)", statusBelow: "ℹ️ Under Nisab – Ingen Zakat påkrevd",
-        payDonateBtn: "💛 Betal via Vipps / Donasjon", resetBtn: "↺ Nullstill",
-        fitrIntro: "Zakat al-Fitr er pliktig for hvert medlem av husstanden (voksne og barn) og betales før Id al-Fitr-bønnen.",
-        fitrCountLbl: "Antall personer i familien", fitrRateLbl: "Sats pr. person (NOK)", fitrTotalLbl: "Total Zakat al-Fitr å betale",
-        noteFx: "Merk: Satsene kan tilpasses fritt etter dagens gullpris eller beløp kunngjort av styret."
-      },
-      en: {
-        tabMal: "⚖️ Zakat al-Mal (2.5%)", tabFitr: "🌾 Zakat al-Fitr",
-        nisabBasis: "Nisab Standard:", optGold: "Gold (85g)", optSilver: "Silver (595g)",
-        rateLbl: "Price per gram (NOK – editable):", nisabValLbl: "Current Nisab:",
-        cashLbl: "Cash & Bank Balances (NOK)", goldValLbl: "Gold & Silver Savings (NOK)",
-        sharesLbl: "Shares, Funds & Investments (NOK)", bizLbl: "Business Inventory & Receivables (NOK)",
-        debtLbl: "Deduct Immediate Debts Due (NOK)",
-        netLbl: "Net Zakatable Wealth", dueLbl: "Zakat Payable (2.5%)",
-        statusDue: "✅ Above Nisab – Zakat is Due (if held for 1 lunar year)", statusBelow: "ℹ️ Below Nisab – No Zakat Due",
-        payDonateBtn: "💛 Pay via Vipps / Donate", resetBtn: "↺ Reset",
-        fitrIntro: "Zakat al-Fitr is obligatory for every member of the household (adults and children) and must be given before the Eid al-Fitr prayer.",
-        fitrCountLbl: "Number of Family Members", fitrRateLbl: "Rate per Person (NOK)", fitrTotalLbl: "Total Zakat al-Fitr Due",
-        noteFx: "Note: You can adjust the gram price or per-person rate freely according to current market rates."
-      },
-      ar: {
-        tabMal: "⚖️ حاسبة زكاة المال (2.5%)", tabFitr: "🌾 حاسبة زكاة الفطر",
-        nisabBasis: "معيار النصاب:", optGold: "الذهب (85 غرام)", optSilver: "الفضة (595 غرام)",
-        rateLbl: "سعر الغرام بالكرونة (قابل للتعديل):", nisabValLbl: "قيمة النصاب الحالية:",
-        cashLbl: "النقد والأرصدة البنكية (NOK)", goldValLbl: "قيمة الذهب والفضة المدّخرة (NOK)",
-        sharesLbl: "الأسهم والصناديق والاستثمارات (NOK)", bizLbl: "عروض التجارة والديون المرجوّة (NOK)",
-        debtLbl: "يُخصم: الديون والالتزامات الحالة (NOK)",
-        netLbl: "صافي الوعاء الزكوي", dueLbl: "مقدار الزكاة الواجبة (2.5%)",
-        statusDue: "✅ بلغ المال النصاب — تجب الزكاة (بشرط مرور حول هجري كامل)", statusBelow: "ℹ️ لم يبلغ المال النصاب — لا تجب فيه زكاة",
-        payDonateBtn: "💛 الدفع عبر Vipps / نافذة التبرع", resetBtn: "↺ تصفير الحقول",
-        fitrIntro: "زكاة الفطر واجبة عن كل فرد في الأسرة (الكبار والصغار)، والأفضل إخراجها قبل صلاة عيد الفطر لتصل للمستحقين في وقتها.",
-        fitrCountLbl: "عدد أفراد الأسرة", fitrRateLbl: "قيمة زكاة الفطر للفرد (NOK)", fitrTotalLbl: "إجمالي زكاة الفطر الواجبة",
-        noteFx: "ملاحظة: الأسعار الافتراضية مضبوطة من إدارة المركز ويمكنك تعديلها يدوياً في أي لحظة حسب سعر السوق اليومي."
-      },
-      ur: {
-        tabMal: "⚖️ زکوٰۃ المال (2.5%)", tabFitr: "🌾 صدقہ فطر (زکوٰۃ الفطر)",
-        nisabBasis: "نصاب کا معیار:", optGold: "سونا (85 گرام)", optSilver: "چاندی (595 گرام)",
-        rateLbl: "فی گرام قیمت (NOK):", nisabValLbl: "موجودہ نصاب:",
-        cashLbl: "نقد رقم اور بینک بیلنس (NOK)", goldValLbl: "سونا اور چاندی (NOK)",
-        sharesLbl: "شیئرز اور سرمایہ کاری (NOK)", bizLbl: "تجارتی مال اور قابلِ وصول رقوم (NOK)",
-        debtLbl: "واجب الادا قرض منہا کریں (NOK)",
-        netLbl: "خالص قابلِ زکوٰۃ مال", dueLbl: "واجب الادا زکوٰۃ (2.5%)",
-        statusDue: "✅ نصاب مکمل ہے – زکوٰۃ واجب ہے (ایک قمری سال گزرنے پر)", statusBelow: "ℹ️ نصاب سے کم – زکوٰۃ واجب نہیں",
-        payDonateBtn: "💛 Vipps / عطیات کے ذریعے ادا کریں", resetBtn: "↺ ری سیٹ",
-        fitrIntro: "صدقہ فطر گھر کے ہر فرد (بڑے اور بچے) پر واجب ہے اور نمازِ عید الفطر سے قبل ادا کرنا لازم ہے۔",
-        fitrCountLbl: "خاندان کے افراد کی تعداد", fitrRateLbl: "فی فرد رقم (NOK)", fitrTotalLbl: "کل واجب الادا فطرانہ",
-        noteFx: "نوٹ: آپ سونے/چاندی یا فطرانہ کی شرح بازار کے مطابق خود بھی تبدیل کر سکتے ہیں۔"
-      },
-      fa: {
-        tabMal: "⚖️ زکات مال (2.5%)", tabFitr: "🌾 زکات فطر (سرسایه)",
-        nisabBasis: "معیار نصاب:", optGold: "طلا (۸۵ گرام)", optSilver: "نقره (۵۹۵ گرام)",
-        rateLbl: "قیمت فی گرام (NOK):", nisabValLbl: "نصاب فعلی:",
-        cashLbl: "پول نقد و پس‌انداز بانکی (NOK)", goldValLbl: "ارزش طلا و نقره (NOK)",
-        sharesLbl: "سهام و سرمایه‌گذاری (NOK)", bizLbl: "اموال تجاری و طلب‌ها (NOK)",
-        debtLbl: "کسر بدهی‌های واجب‌الادا (NOK)",
-        netLbl: "خالص مال مشمول زکات", dueLbl: "زکات واجب (2.5%)",
-        statusDue: "✅ به حد نصاب رسیده — زکات واجب است (با گذشت یک سال قمری)", statusBelow: "ℹ️ کمتر از نصاب — زکات واجب نیست",
-        payDonateBtn: "💛 پرداخت از طریق Vipps / بخش کمک‌ها", resetBtn: "↺ پاک کردن",
-        fitrIntro: "زکات فطر بر هر فرد خانواده (بزرگ و کوچک) واجب است و باید پیش از نماز عید فطر پرداخت شود.",
-        fitrCountLbl: "تعداد اعضای خانواده", fitrRateLbl: "مبلغ برای هر نفر (NOK)", fitrTotalLbl: "مجموع زکات فطر",
-        noteFx: "نکته: قیمت روز طلا/نقره یا زکات فطر را می‌توانید مطابق بازار دستی تغییر دهید."
-      },
-      ps: {
-        tabMal: "⚖️ د مال زکات (2.5%)", tabFitr: "🌾 صدقة الفطر (سرسایه)",
-        nisabBasis: "د نصاب معیار:", optGold: "سره زر (۸۵ ګرامه)", optSilver: "سپین زر (۵۹۵ ګرامه)",
-        rateLbl: "د یو ګرام بیه (NOK):", nisabValLbl: "اوسنی نصاب:",
-        cashLbl: "نغدې پیسې او بانکي سپما (NOK)", goldValLbl: "د سرو او سپینو زرو ارزښت (NOK)",
-        sharesLbl: "اسهام او پانګونه (NOK)", bizLbl: "تجارتي مال او راتلونکې پیسې (NOK)",
-        debtLbl: "واجب الادا پورونه منفي کړئ (NOK)",
-        netLbl: "خالص زکاتي شتمني", dueLbl: "واجب زکات (2.5%)",
-        statusDue: "✅ نصاب بشپړ دی — زکات واجب دی (که یو قمري کال تېر شوی وي)", statusBelow: "ℹ️ له نصاب کم دی — زکات نشته",
-        payDonateBtn: "💛 د Vipps / مرستو له لارې ورکړه", resetBtn: "↺ بیا تنظیم",
-        fitrIntro: "سرسایه (صدقة الفطر) د کورنۍ پر هر غړي (لوی او کوچني) واجب ده او د کوچني اختر له لمانځه مخکې ورکول کېږي.",
-        fitrCountLbl: "د کورنۍ د غړو شمېر", fitrRateLbl: "د هر کس اندازه (NOK)", fitrTotalLbl: "ټوله واجب سرسایه",
-        noteFx: "یادونه: تاسو کولی شئ د سرو زرو یا سرسایې بیه د بازار مطابق پخپله بدله کړئ."
-      },
-      so: {
-        tabMal: "⚖️ Zakaatul Maal (2.5%)", tabFitr: "🌾 Zakaatul Fidriga",
-        nisabBasis: "Heerka Nisaabka:", optGold: "Dahab (85g)", optSilver: "Qalin (595g)",
-        rateLbl: "Qiimaha garaamkiiba (NOK):", nisabValLbl: "Nisaabka hadda:",
-        cashLbl: "Lacagta caddaanka & bangiga (NOK)", goldValLbl: "Dahab & Qalin (NOK)",
-        sharesLbl: "Saamiyada & maalgashiga (NOK)", bizLbl: "Badeecad ganacsi (NOK)",
-        debtLbl: "Ka jar deynta degdegga ah (NOK)",
-        netLbl: "Hantida saafida ah", dueLbl: "Zakada waajibka ah (2.5%)",
-        statusDue: "✅ Waa gaaray Nisaabka – Zako ayaa ku waajibtay", statusBelow: "ℹ️ Kama gaarin Nisaabka – Zako kuma waajibin",
-        payDonateBtn: "💛 Ku bixi Vipps / Tabaruc", resetBtn: "↺ Nadiifi",
-        fitrIntro: "Zakaatul Fidrigu waxay ku waajibtay qof kasta oo qoyska ka mid ah waxaana la bixiyaa ka hor salaadda Ciidda.",
-        fitrCountLbl: "Tirada xubnaha qoyska", fitrRateLbl: "Qofkiiba (NOK)", fitrTotalLbl: "Wadarta Zakaatul Fidriga",
-        noteFx: "Ogeysiis: Waad beddeli kartaa qiimaha garaamka ama qofkiiba."
-      },
-      tr: {
-        tabMal: "⚖️ Zekât Hesaplama (%2,5)", tabFitr: "🌾 Fitre (Fıtır Sadakası)",
-        nisabBasis: "Nisap Ölçütü:", optGold: "Altın (85 gr)", optSilver: "Gümüş (595 gr)",
-        rateLbl: "Gram fiyatı (NOK – düzenlenebilir):", nisabValLbl: "Güncel Nisap:",
-        cashLbl: "Nakit & Banka Birikimleri (NOK)", goldValLbl: "Altın & Gümüş Değeri (NOK)",
-        sharesLbl: "Hisse, Fon & Yatırımlar (NOK)", bizLbl: "Ticari Mal & Alacaklar (NOK)",
-        debtLbl: "Vadesi Gelen Borçları Düş (NOK)",
-        netLbl: "Net Zekâta Tabi Varlık", dueLbl: "Ödenecek Zekât (%2,5)",
-        statusDue: "✅ Nisap Üzerinde – Zekât Gereklidir (1 kamerî yıl elde tutulduysa)", statusBelow: "ℹ️ Nisap Altında – Zekât Gerekmez",
-        payDonateBtn: "💛 Vipps / Bağış ile Öde", resetBtn: "↺ Sıfırla",
-        fitrIntro: "Fitre (Fıtır Sadakası) hanedeki her birey için gereklidir ve Ramazan Bayramı namazından önce verilmesi gerekir.",
-        fitrCountLbl: "Aile Bireyi Sayısı", fitrRateLbl: "Kişi Başı Fitre (NOK)", fitrTotalLbl: "Toplam Ödenecek Fitre",
-        noteFx: "Not: Gram fiyatını veya kişi başı fitre tutarını güncel piyasa değerine göre değiştirebilirsiniz."
-      },
-      ku: {
-        tabMal: "⚖️ Zekata Malê (2.5%)", tabFitr: "🌾 Zekata Fitrê",
-        nisabBasis: "Pîvana Nîsabê:", optGold: "Zêr (85g)", optSilver: "Zîv (595g)",
-        rateLbl: "Bihayê gramê (NOK):", nisabValLbl: "Nîsaba Niha:",
-        cashLbl: "Pereyê dest û bankê (NOK)", goldValLbl: "Zêr û zîv (NOK)",
-        sharesLbl: "Pişk û veberhênan (NOK)", bizLbl: "Malê bazirganiyê (NOK)",
-        debtLbl: "Deynên niha jê derxe (NOK)",
-        netLbl: "Sermayeya safî", dueLbl: "Zekata pêwîst (2.5%)",
-        statusDue: "✅ Gihîştiye Nîsabê – Zekat pêwîst e", statusBelow: "ℹ️ Li jêr Nîsabê ye – Zekat ne pêwîst e",
-        payDonateBtn: "💛 Bi Vipps / Bexşê Bide", resetBtn: "↺ Sifir bike",
-        fitrIntro: "Zekata Fitrê li ser her endamê malbatê pêwîst e û berî nimêja Cejnê tê dayîn.",
-        fitrCountLbl: "Hejmara endamên malbatê", fitrRateLbl: "Ji bo her kesî (NOK)", fitrTotalLbl: "Tevahiya Zekata Fitrê",
-        noteFx: "Têbînî: Hûn dikarin nirxa gramê an fitrê bi destî biguherînin."
-      }
-    };
-    const z = ZK_I18N[currentLang] || ZK_I18N.nb;
-
-    const tabsHtml = `
-      <div class="admin-tabs">
-        <button type="button" class="admin-tab-btn ${zakatActiveTab === "mal" ? "active" : ""}" data-zk-tab="mal">${U.escapeHtml(z.tabMal)}</button>
-        <button type="button" class="admin-tab-btn ${zakatActiveTab === "fitr" ? "active" : ""}" data-zk-tab="fitr">${U.escapeHtml(z.tabFitr)}</button>
-      </div>`;
-
-    if (zakatActiveTab === "mal") {
-      const defRate = zakatNisabBasis === "silver" ? silverPerG : goldPerG;
-      const grams = zakatNisabBasis === "silver" ? 595 : 85;
-      body.innerHTML = `
-        ${tabsHtml}
-        <div class="zk-nisab-bar">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong>${U.escapeHtml(z.nisabBasis)}</strong>
-            <label style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
-              <input type="radio" name="zk-basis" value="gold" ${zakatNisabBasis === "gold" ? "checked" : ""} /> ${U.escapeHtml(z.optGold)}
-            </label>
-            <label style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
-              <input type="radio" name="zk-basis" value="silver" ${zakatNisabBasis === "silver" ? "checked" : ""} /> ${U.escapeHtml(z.optSilver)}
-            </label>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <label for="zk-gram-rate" style="font-weight:700;">${U.escapeHtml(z.rateLbl)}</label>
-            <input type="number" id="zk-gram-rate" class="form-control" style="width:92px;padding:4px 8px;" min="1" step="0.5" value="${defRate}" />
-            <span style="font-weight:800;color:var(--andalus-deep);">${U.escapeHtml(z.nisabValLbl)} <strong id="zk-nisab-val" dir="ltr">${formatNokNum(grams * defRate)} NOK</strong></span>
-          </div>
-        </div>
-
-        <div class="form-grid-2">
-          <div class="form-group"><label for="zk-cash">${U.escapeHtml(z.cashLbl)}</label><input type="number" id="zk-cash" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
-          <div class="form-group"><label for="zk-gold">${U.escapeHtml(z.goldValLbl)}</label><input type="number" id="zk-gold" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
-          <div class="form-group"><label for="zk-shares">${U.escapeHtml(z.sharesLbl)}</label><input type="number" id="zk-shares" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
-          <div class="form-group"><label for="zk-biz">${U.escapeHtml(z.bizLbl)}</label><input type="number" id="zk-biz" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
-          <div class="form-group" style="grid-column:1/-1;"><label for="zk-debt" style="color:#991b1b;">${U.escapeHtml(z.debtLbl)}</label><input type="number" id="zk-debt" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
-        </div>
-
-        <div class="zk-result-box">
-          <div class="zk-result-grid">
-            <div class="zk-stat">
-              <span class="zk-stat-lbl">${U.escapeHtml(z.netLbl)}</span>
-              <span class="zk-stat-val" id="zk-net-out">0 NOK</span>
-            </div>
-            <div class="zk-stat">
-              <span class="zk-stat-lbl">${U.escapeHtml(z.dueLbl)}</span>
-              <span class="zk-stat-val" id="zk-due-out" style="font-size:1.35rem;color:#fde68a;">0 NOK</span>
-            </div>
-          </div>
-          <div id="zk-status-line" style="font-size:0.86rem;font-weight:700;margin-bottom:12px;color:#cbd5e1;">${U.escapeHtml(z.statusBelow)}</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-gold btn-sm" id="zk-mal-pay-btn">${U.escapeHtml(z.payDonateBtn)}</button>
-            <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35);" id="zk-copy-btn" data-copy-val="0 NOK">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
-            <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35);" id="zk-reset-btn">${U.escapeHtml(z.resetBtn)}</button>
-          </div>
-        </div>
-        <p style="margin:10px 0 0;font-size:0.78rem;color:var(--ink-muted);">${U.escapeHtml(z.noteFx)}</p>
-      `;
-
-      const recalcMal = () => {
-        const rate = Math.max(1, Number(document.getElementById("zk-gram-rate").value) || defRate);
-        const nisab = grams * rate;
-        const cash = Math.max(0, Number(document.getElementById("zk-cash").value) || 0);
-        const gVal = Math.max(0, Number(document.getElementById("zk-gold").value) || 0);
-        const sh = Math.max(0, Number(document.getElementById("zk-shares").value) || 0);
-        const bz = Math.max(0, Number(document.getElementById("zk-biz").value) || 0);
-        const db = Math.max(0, Number(document.getElementById("zk-debt").value) || 0);
-        const net = Math.max(0, cash + gVal + sh + bz - db);
-        const due = net >= nisab ? Math.round(net * 0.025) : 0;
-
-        document.getElementById("zk-nisab-val").textContent = `${formatNokNum(nisab)} NOK`;
-        document.getElementById("zk-net-out").textContent = `${formatNokNum(net)} NOK`;
-        document.getElementById("zk-due-out").textContent = `${formatNokNum(due)} NOK`;
-        const stLine = document.getElementById("zk-status-line");
-        if (stLine) {
-          stLine.textContent = net >= nisab ? z.statusDue : z.statusBelow;
-          stLine.style.color = net >= nisab ? "#a7f3d0" : "#cbd5e1";
-        }
-        const cpBtn = document.getElementById("zk-copy-btn");
-        if (cpBtn) cpBtn.dataset.copyVal = `${z.tabMal} | ${z.netLbl}: ${formatNokNum(net)} NOK | ${z.dueLbl}: ${formatNokNum(due)} NOK`;
-        const payBtn = document.getElementById("zk-mal-pay-btn");
-        if (payBtn) payBtn.dataset.zkAmt = String(due);
-      };
-
-      body.querySelectorAll('input[name="zk-basis"]').forEach(r => r.addEventListener("change", () => {
-        zakatNisabBasis = r.value;
-        renderZakatModal();
-      }));
-      body.querySelectorAll(".zk-inp, #zk-gram-rate").forEach(inp => inp.addEventListener("input", recalcMal));
-      document.getElementById("zk-reset-btn").addEventListener("click", () => {
-        body.querySelectorAll(".zk-inp").forEach(i => { i.value = ""; });
-        recalcMal();
-      });
-      document.getElementById("zk-mal-pay-btn")?.addEventListener("click", (ev) => {
-        const amt = Math.max(0, parseInt(ev.currentTarget.dataset.zkAmt || "0", 10) || 0);
-        zakatDonatePrefill = amt > 0 ? { amountNok: amt, kind: "mal" } : null;
-        if (amt >= 20) recurringAmount = amt;
-        donateActiveTab = "onetime";
-        closeModal(document.getElementById("modal-zakat"));
-        openModal("modal-donate");
-      });
-      recalcMal();
-    } else {
-      body.innerHTML = `
-        ${tabsHtml}
-        <div class="alert-box alert-info" style="font-size:0.87rem;">🌾 ${U.escapeHtml(z.fitrIntro)}</div>
-        <div class="form-grid-2" style="align-items:end;">
-          <div class="form-group">
-            <label for="zk-fitr-count">${U.escapeHtml(z.fitrCountLbl)}</label>
-            <div class="zk-fitr-stepper">
-              <button type="button" id="zk-fitr-dec" aria-label="-">−</button>
-              <input type="number" id="zk-fitr-count" class="form-control" style="width:90px;text-align:center;font-weight:800;" min="1" max="50" value="${zakatFitrPeople}" />
-              <button type="button" id="zk-fitr-inc" aria-label="+">+</button>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="zk-fitr-rate">${U.escapeHtml(z.fitrRateLbl)}</label>
-            <input type="number" id="zk-fitr-rate" class="form-control" min="10" step="5" value="${fitrPerPerson}" />
-          </div>
-        </div>
-
-        <div class="zk-result-box">
-          <div class="zk-result-grid">
-            <div class="zk-stat">
-              <span class="zk-stat-lbl">${U.escapeHtml(z.fitrTotalLbl)}</span>
-              <span class="zk-stat-val" id="zk-fitr-total" style="font-size:1.45rem;color:#fde68a;">${formatNokNum(zakatFitrPeople * fitrPerPerson)} NOK</span>
-            </div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-gold btn-sm" id="zk-fitr-pay-btn" data-zk-amt="${zakatFitrPeople * fitrPerPerson}">${U.escapeHtml(z.payDonateBtn)}</button>
-            <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35);" id="zk-fitr-copy" data-copy-val="${zakatFitrPeople * fitrPerPerson} NOK">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
-          </div>
-        </div>
-        <p style="margin:10px 0 0;font-size:0.78rem;color:var(--ink-muted);">${U.escapeHtml(z.noteFx)}</p>
-      `;
-
-      const recalcFitr = () => {
-        const cntEl = document.getElementById("zk-fitr-count");
-        const rateEl = document.getElementById("zk-fitr-rate");
-        zakatFitrPeople = Math.max(1, Math.min(50, parseInt(cntEl.value, 10) || 1));
-        const rate = Math.max(10, Number(rateEl.value) || fitrPerPerson);
-        const total = Math.round(zakatFitrPeople * rate);
-        document.getElementById("zk-fitr-total").textContent = `${formatNokNum(total)} NOK`;
-        const cp = document.getElementById("zk-fitr-copy");
-        if (cp) cp.dataset.copyVal = `${z.tabFitr} (${zakatFitrPeople} × ${rate} NOK) = ${formatNokNum(total)} NOK`;
-        const payBtn = document.getElementById("zk-fitr-pay-btn");
-        if (payBtn) payBtn.dataset.zkAmt = String(total);
-      };
-
-      document.getElementById("zk-fitr-dec").addEventListener("click", () => {
-        const cntEl = document.getElementById("zk-fitr-count");
-        cntEl.value = Math.max(1, (parseInt(cntEl.value, 10) || 1) - 1);
-        recalcFitr();
-      });
-      document.getElementById("zk-fitr-inc").addEventListener("click", () => {
-        const cntEl = document.getElementById("zk-fitr-count");
-        cntEl.value = Math.min(50, (parseInt(cntEl.value, 10) || 1) + 1);
-        recalcFitr();
-      });
-      document.getElementById("zk-fitr-count").addEventListener("input", recalcFitr);
-      document.getElementById("zk-fitr-rate").addEventListener("input", recalcFitr);
-      document.getElementById("zk-fitr-pay-btn")?.addEventListener("click", (ev) => {
-        const amt = Math.max(0, parseInt(ev.currentTarget.dataset.zkAmt || "0", 10) || 0);
-        zakatDonatePrefill = amt > 0 ? { amountNok: amt, kind: "fitr" } : null;
-        if (amt >= 20) recurringAmount = amt;
-        donateActiveTab = "onetime";
-        closeModal(document.getElementById("modal-zakat"));
-        openModal("modal-donate");
-      });
+    if (window.__NKS_MOD_ZAKAT && typeof window.__NKS_MOD_ZAKAT.render === "function") {
+      return window.__NKS_MOD_ZAKAT.render();
     }
+    const body = document.getElementById("zakat-modal-body");
+    if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).zakat));
+    ensureAppModule("zakat", "js/mod-zakat.js?v=11.60", () => !!window.__NKS_MOD_ZAKAT).then((ok) => {
+      const m = document.getElementById("modal-zakat");
+      if (ok && m && m.classList.contains("open")) window.__NKS_MOD_ZAKAT.render();
+      else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
+    });
   }
-
   function renderPrivacyModal() {
     const body = document.getElementById("privacy-modal-body");
     if (!body) return;
@@ -14772,27 +11743,27 @@ https://norkultursenter.no/` });
     const visSm = (S.get().visibility) || {};
     const svSm = visSm.services || {};
     const links = [
-      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=11.59", svSm.quranReader !== false],
-      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=11.59", svSm.quranSchool !== false],
-      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=11.59", svSm.mosque !== false],
-      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=11.59", svSm.gallery !== false],
-      ["modal-board", "ddBoard", "images/icon-member.png?v=11.59", svSm.board !== false],
-      ["modal-about", "ddAbout", "images/icon-about.png?v=11.59", svSm.about !== false],
-      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=11.59", visSm.annualArchive !== false],
-      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=11.59", svSm.bylaws !== false],
-      ["modal-membership", "navMember", "images/icon-member.png?v=11.59", svSm.membership !== false],
-      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=11.59", svSm.donate !== false],
-      ["modal-news-archive", "navNews", "images/icon-about.png?v=11.59", visSm.news !== false],
-      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=11.59", visSm.prayerMonthlyBtn !== false],
-      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=11.59", visSm.prayerHolidayBar !== false],
-      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=11.59", svSm.encyclopedia !== false],
-      ["modal-deals", "__deals__", "images/icon-deals.png?v=11.59", svSm.deals !== false],
-      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=11.59", visSm.fuelPrices !== false],
-      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=11.59", svSm.harstadGuide !== false],
-      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=11.59", svSm.janazah !== false],
-      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=11.59", svSm.zakat !== false],
-      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=11.59", svSm.privacy !== false],
-      ["modal-contact", "navContact", "images/icon-contact.png?v=11.59", svSm.contact !== false]
+      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=11.60", svSm.quranReader !== false],
+      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=11.60", svSm.quranSchool !== false],
+      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=11.60", svSm.mosque !== false],
+      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=11.60", svSm.gallery !== false],
+      ["modal-board", "ddBoard", "images/icon-member.png?v=11.60", svSm.board !== false],
+      ["modal-about", "ddAbout", "images/icon-about.png?v=11.60", svSm.about !== false],
+      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=11.60", visSm.annualArchive !== false],
+      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=11.60", svSm.bylaws !== false],
+      ["modal-membership", "navMember", "images/icon-member.png?v=11.60", svSm.membership !== false],
+      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=11.60", svSm.donate !== false],
+      ["modal-news-archive", "navNews", "images/icon-about.png?v=11.60", visSm.news !== false],
+      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=11.60", visSm.prayerMonthlyBtn !== false],
+      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=11.60", visSm.prayerHolidayBar !== false],
+      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=11.60", svSm.encyclopedia !== false],
+      ["modal-deals", "__deals__", "images/icon-deals.png?v=11.60", svSm.deals !== false],
+      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=11.60", visSm.fuelPrices !== false],
+      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=11.60", svSm.harstadGuide !== false],
+      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=11.60", svSm.janazah !== false],
+      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=11.60", svSm.zakat !== false],
+      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=11.60", svSm.privacy !== false],
+      ["modal-contact", "navContact", "images/icon-contact.png?v=11.60", svSm.contact !== false]
     ].filter(x => x[3]);
 
     const getSitemapLabel = (key) => {
@@ -14812,7 +11783,7 @@ https://norkultursenter.no/` });
       <div class="board-grid">
         ${links.map(([mid, key, ico]) => `
           <button type="button" class="btn btn-outline" style="justify-content:flex-start;gap:10px;align-items:center;" ${mid === "__open_archive__" ? 'data-open-about-archive="1"' : `data-modal="${mid}"`}>
-            <img src="${safeImg(ico, "images/icon-about.png?v=11.59")}" class="sm-ico" width="20" height="20" alt="" />
+            <img src="${safeImg(ico, "images/icon-about.png?v=11.60")}" class="sm-ico" width="20" height="20" alt="" />
             <span>${U.escapeHtml(getSitemapLabel(key))}</span>
           </button>
         `).join("")}
@@ -14820,893 +11791,18 @@ https://norkultursenter.no/` });
   }
   let contactActiveTab = "message"; // "message" | "help" | "suggestion"
 
-  function detectContactTextLang(text, uiLang) {
-    const s = String(text || "");
-    if (/[؀-ۿ]/.test(s)) {
-      if (uiLang === "ps" || /[ټډړڼځڅښږېۍ]/.test(s)) return "ps";
-      if (uiLang === "ur" || /[ٹڈڑںےھ]/.test(s)) return "ur";
-      if (uiLang === "fa" || /[پچژگ]/.test(s)) return "fa";
-      return "ar";
-    }
-    if (uiLang && !isRtlLangCode(uiLang)) return uiLang;
-    if (/[æøåÆØÅ]|(og|er|til|med|for|som|hei|takk|forslag|hjelp)/i.test(s)) return "nb";
-    if (/[ğışçĞİŞÇ]/.test(s)) return "tr";
-    return "en";
-  }
-
-  async function translateFieldForContact(text, srcLang, targetLang) {
-    const clean = String(text || "").trim();
-    if (!clean || srcLang === targetLang) return clean;
-    if (U && typeof U.translateOneLang === "function") {
-      try {
-        const res = await U.translateOneLang(clean, srcLang, targetLang);
-        if (res && res.text && res.text.trim()) return res.text.trim();
-      } catch {}
-    }
-    return clean;
-  }
-
-  async function dispatchBilingualContactEmail(opts) {
-    const {
-      deptKey, deptTagNb, deptTagAr, fullName, phone, email, topic, titleLine, message,
-      fbEl, submitBtn, ct
-    } = opts;
-
-    const s = S.get().settings || {};
-    const cEmails = s.contactEmails || {};
-    const cleanDeptEmail = (val, fb) => {
-      const v = String(val || "").trim();
-      if (!v || (String(v || "").trim().toLowerCase() === ("med" + "ia@norkultursenter.no"))) return fb;
-      return v;
-    };
-    const toEmail = (
-      deptKey === "help" ? cleanDeptEmail(cEmails.help, "sosialt@norkultursenter.no")
-      : (deptKey === "suggestions" ? cleanDeptEmail(cEmails.suggestions, "styre@norkultursenter.no")
-      : (deptKey === "membership" ? cleanDeptEmail(cEmails.membership, "medlem@norkultursenter.no")
-      : cleanDeptEmail(cEmails.general, "post@norkultursenter.no")))
-    );
-    const webhookUrl = (cEmails.webhookUrl || "").trim();
-
-    const origBtnHtml = submitBtn ? submitBtn.innerHTML : "";
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = ct.translatingSend;
-    }
-    fbEl.className = "alert-box alert-info";
-    fbEl.style.display = "block";
-    fbEl.textContent = ct.translatingSend;
-
-    try {
-      const detectedLang = detectContactTextLang(`${titleLine || ""} ${message || ""}`, currentLang);
-      const topicSrcLang = currentLang;
-
-      // Always generate BOTH Norwegian (nb) AND Arabic (ar) versions for every incoming message
-      const [topicNb, topicAr, titleNb, titleAr, msgNb, msgAr] = await Promise.all([
-        translateFieldForContact(topic, topicSrcLang, "nb"),
-        translateFieldForContact(topic, topicSrcLang, "ar"),
-        titleLine ? translateFieldForContact(titleLine, detectedLang, "nb") : Promise.resolve(""),
-        titleLine ? translateFieldForContact(titleLine, detectedLang, "ar") : Promise.resolve(""),
-        translateFieldForContact(message, detectedLang, "nb"),
-        translateFieldForContact(message, detectedLang, "ar")
-      ]);
-
-      const todayIso = getTodayHarstadISO();
-      const refId = `NKS-${todayIso.slice(0, 4)}-${String(Math.floor(1000 + Math.random() * 9000))}`;
-      const refLblMap = {
-        nb: "Referansenummer:",
-        en: "Reference ID:",
-        ar: "الرقم المرجعي للمتابعة:",
-        so: "Lambarka Tixraaca:",
-        tr: "Takip Numarası:",
-        ku: "Jimareya Şopandinê:",
-        ur: "ریفرنس نمبر:",
-        fa: "شماره پیگیری:",
-        ps: "د تعقیب شمېره:"
-      };
-      const refLbl = refLblMap[currentLang] || refLblMap.nb;
-      const lines = [
-        `[${deptTagNb} / ${deptTagAr}] (${refId})`,
-        `Referanse / الرقم المرجعي: ${refId}`,
-        `Dato / التاريخ: ${todayIso}`,
-        `Navn / الاسم الكامل: ${fullName}`,
-        `Telefon / رقم الهاتف: ${phone}`,
-        `E-post / البريد الإلكتروني: ${email}`,
-        `Opprinnelig språk / لغة الإرسال الأصلية: ${detectedLang.toUpperCase()} (UI: ${currentLang.toUpperCase()})`,
-        "",
-        "========== NORSK (النسخة النرويجية) ==========",
-        `Tema / Kategori: ${topicNb}`,
-        ...(titleNb ? [`Tittel: ${titleNb}`] : []),
-        msgNb,
-        "",
-        "========== العربية (النسخة العربية) ==========",
-        `الموضوع / القسم: ${topicAr}`,
-        ...(titleAr ? [`العنوان: ${titleAr}`] : []),
-        msgAr
-      ];
-
-      // If originally written in a language other than Norwegian or Arabic (en, ur, so, tr, ku), also include verbatim original
-      if (detectedLang !== "nb" && detectedLang !== "ar") {
-        lines.push(
-          "",
-          `========== ORIGINAL (${detectedLang.toUpperCase()}) ==========`,
-          `Topic: ${topic}`,
-          ...(titleLine ? [`Title: ${titleLine}`] : []),
-          message
-        );
-      }
-
-      const bodyText = lines.join("\n");
-      const mailSubject = `[${refId}] [${deptTagNb} / ${deptTagAr}] ${titleNb || topicNb} — ${fullName}`;
-      const mailtoHref = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(bodyText)}`;
-
-      let sentViaWebhook = false;
-      if (webhookUrl && U.isSafeHttpsUrl && U.isSafeHttpsUrl(webhookUrl)) {
-        try {
-          const r = await fetch(webhookUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              refId,
-              department: deptKey,
-              website_hp: "",
-              subject: mailSubject,
-              body: bodyText,
-              sender: { fullName, phone, email },
-              originalLang: detectedLang,
-              norwegian: { topic: topicNb, title: titleNb, message: msgNb },
-              arabic: { topic: topicAr, title: titleAr, message: msgAr }
-            })
-          });
-          if (r.ok) sentViaWebhook = true;
-        } catch {}
-      }
-
-      fbEl.className = "alert-box alert-success";
-      fbEl.style.display = "block";
-      const confirmMsg = sentViaWebhook ? ct.sentDirectOk : ct.sentOk;
-      fbEl.innerHTML = `
-        <div>✅ ${U.escapeHtml(confirmMsg)}</div>
-        <div class="ct-ref-badge"><span>${U.escapeHtml(refLbl)}</span> <strong dir="ltr">${U.escapeHtml(refId)}</strong></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;">
-          ${sentViaWebhook ? "" : `<a href="${U.escapeHtml(mailtoHref)}" class="btn btn-primary btn-sm">✉️ ${U.escapeHtml(ct.openMailBtn)}</a>`}
-          <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(bodyText)}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
-        </div>
-        <pre style="white-space:pre-wrap;margin:6px 0 0;font-size:0.79rem;background:#fff;padding:8px;border-radius:6px;border:1px solid #b7e4c7;max-height:220px;overflow:auto;">${U.escapeHtml(bodyText)}</pre>
-      `;
-
-      if (typeof window.NKS_TOAST === "function") {
-        window.NKS_TOAST(`✅ ${confirmMsg} (${refId})`, "success", 5500);
-      }
-      if (!sentViaWebhook) {
-        window.location.href = mailtoHref;
-      }
-    } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = origBtnHtml;
-      }
-    }
-  }
-
   function renderContactModal() {
+    if (window.__NKS_MOD_CONTACT_JANAZAH && typeof window.__NKS_MOD_CONTACT_JANAZAH.renderContact === "function") {
+      return window.__NKS_MOD_CONTACT_JANAZAH.renderContact();
+    }
     const body = document.getElementById("contact-modal-body");
-    if (!body) return;
-
-    const C_TXT = {
-      nb: {
-        tabMsg: "✉️ Kontakt oss",
-        tabHelp: "🤝 Be om hjelp",
-        tabSug: "💡 Send ditt forslag",
-        allReqNote: "Alle felt merket med (*) er obligatoriske. Meldinger sendes automatisk med både norsk og arabisk versjon til riktig avdeling.",
-        fullName: "Fullt navn (fornavn og etternavn) *",
-        fullNamePh: "Skriv inn hele navnet ditt",
-        phone: "Telefonnummer *",
-        phonePh: "+47 XXX XX XXX",
-        email: "E-postadresse *",
-        emailPh: "navn@eksempel.no",
-        subject: "Emne / Tema *",
-        choosePh: "-- Velg fra listen --",
-        subOpts: ["Generell henvendelse", "Koranskolen & påmelding", "Medlemskap", "Skole- eller nabobesøk i moskeen", "Frivillig arbeid / Dugnad", "Annet"],
-        msgLbl: "Melding *",
-        msgPh: "Skriv din melding her...",
-        sendMsgBtn: "Send melding til senteret",
-        helpNote: "Alle forespørsler om hjelp behandles strengt konfidensielt av senterets sosialkomité og ledelse.",
-        helpType: "Type hjelp du trenger *",
-        helpOpts: ["Sosial eller økonomisk bistand (Zakaat / Nødhjelp)", "Religiøs eller familieveiledning", "Praktisk hjelp, språkhjelp eller ny i Harstad", "Begravelseshjelp (Janazah)", "Annen støtte"],
-        helpDesc: "Beskriv behovet ditt *",
-        helpPh: "Forklar kort hvordan vi kan hjelpe deg...",
-        sendHelpBtn: "Send hjelpeforespørsel (konfidensielt)",
-        sugNote: "Er du medlem i Nor Kultursenter Harstad? Del dine ideer og forslag for å utvikle senteret, aktivitetene, Koranskolen eller nettstedet. Alle felt er obligatoriske.",
-        sugArea: "Område for forslaget *",
-        sugOpts: ["Moskeen & fasiliteter", "Koranskolen & barn/ungdom", "Kulturelle & sosiale aktiviteter", "Kvinne- og familieprogrammer", "Nettsted & digitale tjenester", "Generell forbedring / Annet"],
-        sugTitle: "Kort tittel på forslaget *",
-        sugTitlePh: "F.eks. Helgeaktivitet for familier...",
-        sugDesc: "Beskriv forslaget ditt i detalj *",
-        sugDescPh: "Forklar ideen din og hvordan den kan gagne fellesskapet...",
-        sendSugBtn: "Send forslag til styret",
-        translatingSend: "⏳ Oversetter meldingen til norsk & arabisk og klargjør e-post...",
-        openMailBtn: "Åpne i e-postprogram",
-        errAllRequired: "Alle felt er obligatoriske. Vennligst fyll ut samtlige felt før innsending.",
-        errFullName: "Vennligst skriv inn både fornavn og etternavn (fullt navn).",
-        errPhone: "Vennligst oppgi et gyldig telefonnummer (minst 8 siffer).",
-        errEmail: "Vennligst oppgi en gyldig e-postadresse.",
-        sentOk: "Forespørselen er klargjort på både norsk og arabisk for utsending til riktig avdeling.",
-        sentDirectOk: "Forespørselen er sendt på både norsk og arabisk til riktig avdeling."
-      },
-      en: {
-        tabMsg: "✉️ Contact Us",
-        tabHelp: "🤝 Request Help",
-        tabSug: "💡 Send Your Suggestion",
-        allReqNote: "All fields marked with (*) are mandatory. Messages are automatically translated into BOTH Norwegian and Arabic before routing to the department email.",
-        fullName: "Full Name (First & Last Name) *",
-        fullNamePh: "Enter your full name",
-        phone: "Phone Number *",
-        phonePh: "+47 XXX XX XXX",
-        email: "Email Address *",
-        emailPh: "name@example.com",
-        subject: "Subject / Topic *",
-        choosePh: "-- Select an option --",
-        subOpts: ["General Inquiry", "Quran School & Enrollment", "Membership", "Mosque Visit / School Tour", "Volunteering", "Other"],
-        msgLbl: "Message *",
-        msgPh: "Write your message here...",
-        sendMsgBtn: "Send Message to the Center",
-        helpNote: "All requests for assistance are handled strictly confidentially by the center's Social Committee and leadership.",
-        helpType: "Type of Assistance Needed *",
-        helpOpts: ["Social or Financial Aid (Zakaat / Relief)", "Religious or Family Counseling", "Practical / Language Support / New in Harstad", "Funeral Assistance (Janazah)", "Other Support"],
-        helpDesc: "Describe how we can help *",
-        helpPh: "Briefly describe your situation and how we can assist...",
-        sendHelpBtn: "Submit Confidential Help Request",
-        sugNote: "For members of Nor Kultursenter Harstad: share your ideas and suggestions to improve our mosque, Quran school, community activities, or website. Every field is mandatory.",
-        sugArea: "Suggestion Area *",
-        sugOpts: ["Mosque & Facilities", "Quran School & Youth", "Cultural & Social Activities", "Women & Family Programs", "Website & Digital Services", "General Improvement / Other"],
-        sugTitle: "Suggestion Title *",
-        sugTitlePh: "e.g., Weekend family outdoor activity...",
-        sugDesc: "Detailed Suggestion *",
-        sugDescPh: "Describe your suggestion and how it benefits the community...",
-        sendSugBtn: "Submit Member Suggestion",
-        translatingSend: "⏳ Translating your message into Norwegian & Arabic...",
-        openMailBtn: "Open Email App",
-        errAllRequired: "All fields are mandatory. Please complete every field before submitting.",
-        errFullName: "Please enter your full name (both first and last name).",
-        errPhone: "Please enter a valid phone number (at least 8 digits).",
-        errEmail: "Please enter a valid email address.",
-        sentOk: "Your message has been prepared in BOTH Norwegian & Arabic for the relevant department.",
-        sentDirectOk: "Your message has been delivered in BOTH Norwegian & Arabic to the relevant department."
-      },
-      ar: {
-        tabMsg: "✉️ راسلنا",
-        tabHelp: "🤝 طلب المساعدة",
-        tabSug: "💡 أرسل مقترحك",
-        allReqNote: "جميع الخانات المشار إليها بعلامة (*) إجبارية التعبئة. تُترجم جميع الرسائل تلقائياً وتُرسل بالنرويجية والعربية معاً إلى البريد المخصص لكل قسم.",
-        fullName: "الاسم الكامل (الاسم الأول واسم العائلة) *",
-        fullNamePh: "أدخل اسمك الكامل",
-        phone: "رقم الهاتف *",
-        phonePh: "+47 XXX XX XXX",
-        email: "البريد الإلكتروني *",
-        emailPh: "example@email.com",
-        subject: "موضوع الرسالة *",
-        choosePh: "-- اختر من القائمة --",
-        subOpts: ["استفسار عام", "مدرسة القرآن الكريم والتسجيل", "شؤون العضوية", "تنسيق زيارة للمسجد أو المدارس", "التطوع والمشاركة في الأنشطة", "أخرى"],
-        msgLbl: "نص الرسالة *",
-        msgPh: "اكتب رسالتك هنا...",
-        sendMsgBtn: "إرسال الرسالة إلى المركز",
-        helpNote: "تُعامل جميع طلبات المساعدة بسرّية وخصوصية تامة من قِبل اللجنة الاجتماعية وإدارة المركز.",
-        helpType: "نوع المساعدة المطلوبة *",
-        helpOpts: ["مساعدة اجتماعية أو مالية (صندوق الزكاة / التكافل)", "استشارة دينية أو أسرية", "مساعدة عملية أو لغوية أو استقبال أسر جديدة في هارستاد", "خدمات الجنائز والدفن", "مساعدة أخرى"],
-        helpDesc: "تفاصيل طلب المساعدة *",
-        helpPh: "اشرح باختصار كيف يمكننا مساعدتك...",
-        sendHelpBtn: "إرسال طلب المساعدة (بسرّية تامة)",
-        sugNote: "ركن مخصص لأعضاء مركز نور الثقافي هارستاد لتقديم أفكارهم ومقترحاتهم التطويرية للمسجد والأنشطة ومدرسة القرآن والموقع الإلكتروني. جميع البيانات إجبارية الإدخال.",
-        sugArea: "مجال المقترح *",
-        sugOpts: ["المسجد والمرافق", "مدرسة القرآن والأطفال والشباب", "الأنشطة الثقافية والاجتماعية", "برامج الأسرة والأخوات", "الموقع الإلكتروني والخدمات الرقمية", "تطوير عام / أخرى"],
-        sugTitle: "عنوان المقترح *",
-        sugTitlePh: "مثال: تنظيم رحلة عائلية صيفية...",
-        sugDesc: "تفاصيل المقترح *",
-        sugDescPh: "اكتب فكرتك بالتفصيل وكيف يمكن أن تفيد المركز والجالية...",
-        sendSugBtn: "إرسال المقترح إلى مجلس الإدارة",
-        translatingSend: "⏳ جارٍ تجهيز وترجمة رسالتك بالنرويجية والعربية معاً...",
-        openMailBtn: "فتح تطبيق البريد",
-        errAllRequired: "جميع الخانات إجبارية التعبئة. يرجى تعبئة كافة الحقول المطلوبة قبل الإرسال.",
-        errFullName: "يرجى كتابة الاسم كاملاً (الاسم الأول واسم العائلة على الأقل).",
-        errPhone: "يرجى إدخال رقم هاتف صحيح (8 أرقام على الأقل).",
-        errEmail: "يرجى إدخال عنوان بريد إلكتروني صحيح.",
-        sentOk: "تم تجهيز رسالتك باللغتين النرويجية والعربية معاً وفتح تطبيق البريد لإرسالها إلى القسم المختص.",
-        sentDirectOk: "تم إرسال رسالتك باللغتين النرويجية والعربية بنجاح إلى القسم المختص."
-      },
-      ur: {
-        tabMsg: "✉️ رابطہ کریں",
-        tabHelp: "🤝 مدد کی درخواست",
-        tabSug: "💡 اپنی تجویز بھیجیں",
-        allReqNote: "(*) سے نشان زد تمام خانے لازمی ہیں۔ ہر پیغام خودکار طور پر نارویجن اور عربی دونوں زبانوں میں متعلقہ ای میل پر بھیجا جائے گا۔",
-        fullName: "مکمل نام (پہلا اور آخری نام) *",
-        fullNamePh: "اپنا مکمل نام درج کریں",
-        phone: "فون نمبر *",
-        phonePh: "+47 XXX XX XXX",
-        email: "ای میل *",
-        emailPh: "example@email.com",
-        subject: "موضوع *",
-        choosePh: "-- فہرست سے منتخب کریں --",
-        subOpts: ["عمومی استفسار", "قرآن اسکول", "رکنیت", "مسجد کا دورہ", "رضاکارانہ خدمت", "دیگر"],
-        msgLbl: "پیغام *",
-        msgPh: "اپنا پیغام یہاں لکھیں...",
-        sendMsgBtn: "پیغام بھیجیں",
-        helpNote: "مدد کی تمام درخواستیں مکمل رازداری کے ساتھ دیکھی جاتی ہیں۔",
-        helpType: "مدد کی نوعیت *",
-        helpOpts: ["سماجی یا مالی امداد (زکوٰۃ)", "دینی یا خاندانی مشاورت", "عملی مدد / ہارسٹاڈ میں نئے خاندان", "تجہیز و تکفین (جنازہ)", "دیگر"],
-        helpDesc: "تفصیلات *",
-        helpPh: "مختصراً بتائیں کہ ہم آپ کی کیسے مدد کر سکتے ہیں...",
-        sendHelpBtn: "مدد کی درخواست بھیجیں",
-        sugNote: "مرکز کے ارکان اپنی مفید تجاویز یہاں بھیج سکتے ہیں۔ تمام خانے پُر کرنا لازمی ہے۔",
-        sugArea: "تجویز کا شعبہ *",
-        sugOpts: ["مسجد اور سہولیات", "قرآن اسکول اور نوجوان", "ثقافتی و سماجی سرگرمیاں", "خواتین اور خاندانی پروگرام", "ویب سائٹ اور ڈیجیٹل خدمات", "عمومی بہتری / دیگر"],
-        sugTitle: "تجویز کا عنوان *",
-        sugTitlePh: "مثلاً: خاندانی تفریحی پروگرام...",
-        sugDesc: "تجویز کی تفصیل *",
-        sugDescPh: "اپنی تجویز تفصیل سے لکھیں...",
-        sendSugBtn: "تجویز ارسال کریں",
-        translatingSend: "⏳ پیغام کا نارویجن اور عربی میں ترجمہ کیا جا رہا ہے...",
-        openMailBtn: "ای میل ایپ کھولیں",
-        errAllRequired: "تمام خانے لازمی ہیں۔ براہِ کرم بھیجنے سے پہلے تمام معلومات درج کریں۔",
-        errFullName: "براہِ کرم اپنا مکمل نام (پہلا اور آخری نام) لکھیں۔",
-        errPhone: "براہِ کرم درست فون نمبر درج کریں۔",
-        errEmail: "براہِ کرم درست ای میل پتہ درج کریں۔",
-        sentOk: "آپ کا پیغام نارویجن اور عربی دونوں میں متعلقہ شعبے کے لیے تیار ہو گیا ہے۔",
-        sentDirectOk: "آپ کا پیغام نارویجن اور عربی میں متعلقہ شعبے کو کامیابی سے بھیج دیا گیا۔"
-      },
-      fa: {
-        tabMsg: "✉️ تماس با ما",
-        tabHelp: "🤝 درخواست کمک",
-        tabSug: "💡 ارسال پیشنهاد",
-        allReqNote: "تمام خانه‌های علامت‌دار (*) الزامی است. هر پیام به‌طور خودکار به هر دو زبان نارویژی و عربی ترجمه و به ایمیل بخش مربوطه ارسال می‌شود.",
-        fullName: "نام و تخلص کامل *",
-        fullNamePh: "نام کامل خود را بنویسید",
-        phone: "شماره تیلفون *",
-        phonePh: "+47 XXX XX XXX",
-        email: "ایمیل *",
-        emailPh: "example@email.com",
-        subject: "موضوع *",
-        choosePh: "-- از فهرست انتخاب کنید --",
-        subOpts: ["پرسش عمومی", "مکتب قرآن و ثبت‌نام", "عضویت", "بازدید از مسجد", "کار داوطلبانه", "سایر"],
-        msgLbl: "پیام *",
-        msgPh: "پیام خود را اینجا بنویسید...",
-        sendMsgBtn: "ارسال پیام به مرکز",
-        helpNote: "تمام درخواست‌های کمک به‌صورت کاملاً محرمانه توسط کمیته اجتماعی بررسی می‌شود.",
-        helpType: "نوع کمک مورد نیاز *",
-        helpOpts: ["کمک اجتماعی یا مالی (زکات)", "مشاوره دینی یا خانوادگی", "کمک عملی / تازه‌وارد در هارستاد", "خدمات جنازه", "سایر"],
-        helpDesc: "توضیح نیاز شما *",
-        helpPh: "به‌طور خلاصه توضیح دهید چگونه می‌توانیم کمک کنیم...",
-        sendHelpBtn: "ارسال درخواست کمک (محرمانه)",
-        sugNote: "اعضای مرکز فرهنگی نور می‌توانند پیشنهادهای خود را برای بهبود خدمات و فعالیت‌ها ارسال کنند. تمام خانه‌ها الزامی است.",
-        sugArea: "بخش پیشنهاد *",
-        sugOpts: ["مسجد و امکانات", "مکتب قرآن و جوانان", "فعالیت‌های فرهنگی و اجتماعی", "برنامه‌های زنان و خانواده", "وب‌سایت و خدمات دیجیتال", "بهبود عمومی / سایر"],
-        sugTitle: "عنوان کوتاه پیشنهاد *",
-        sugTitlePh: "مثال: برنامه خانوادگی آخر هفته...",
-        sugDesc: "توضیح کامل پیشنهاد *",
-        sugDescPh: "پیشنهاد خود و فایده آن برای جامعه را بنویسید...",
-        sendSugBtn: "ارسال پیشنهاد به هیئت مدیره",
-        translatingSend: "⏳ در حال ترجمه پیام به نارویژی و عربی و آماده‌سازی ایمیل...",
-        openMailBtn: "باز کردن برنامه ایمیل",
-        errAllRequired: "تمام خانه‌ها الزامی هستند. لطفاً همه را تکمیل کنید.",
-        errFullName: "لطفاً نام و تخلص کامل خود را بنویسید.",
-        errPhone: "لطفاً شماره تیلفون معتبر وارد کنید (حداقل ۸ رقم).",
-        errEmail: "لطفاً آدرس ایمیل معتبر وارد کنید.",
-        sentOk: "درخواست شما به دو زبان نارویژی و عربی برای بخش مربوطه آماده ارسال است.",
-        sentDirectOk: "درخواست شما به دو زبان نارویژی و عربی با موفقیت به بخش مربوطه ارسال شد."
-      },
-      ps: {
-        tabMsg: "✉️ له موږ سره اړیکه",
-        tabHelp: "🤝 د مرستې غوښتنه",
-        tabSug: "💡 خپل وړاندیز ولېږئ",
-        allReqNote: "د (*) نښې لرونکې ټولې برخې اړینې دي. هر پیغام په اتومات ډول نارویژي او عربي دواړو ژبو ته ژباړل کېږي او اړوند برېښنالیک ته لېږل کېږي.",
-        fullName: "بشپړ نوم او تخلص *",
-        fullNamePh: "خپل بشپړ نوم ولیکئ",
-        phone: "ټیلیفون شمېره *",
-        phonePh: "+47 XXX XX XXX",
-        email: "برېښنالیک *",
-        emailPh: "example@email.com",
-        subject: "موضوع *",
-        choosePh: "-- له لیست څخه وټاکئ --",
-        subOpts: ["عمومي پوښتنه", "د قرآن مدرسه او نوم‌لیکنه", "غړیتوب", "د جومات لیدنه", "رضاکارانه کار", "نور"],
-        msgLbl: "پیغام *",
-        msgPh: "خپل پیغام دلته ولیکئ...",
-        sendMsgBtn: "مرکز ته پیغام ولېږئ",
-        helpNote: "د مرستې ټولې غوښتنې په بشپړه توګه پټې او محرمې ساتل کېږي.",
-        helpType: "د مرستې ډول *",
-        helpOpts: ["ټولنیزه یا مالي مرسته (زکات)", "دیني یا کورنۍ مشوره", "عملي مرسته / هارسټاد کې نوي راغلي", "د جنازې مرسته", "نور"],
-        helpDesc: "د اړتیا تشریح *",
-        helpPh: "په لنډ ډول ولیکئ چې څنګه مرسته کولی شو...",
-        sendHelpBtn: "د مرستې غوښتنه ولېږئ (محرم)",
-        sugNote: "د هارسټاد نور کلتوري مرکز غړي کولی شي د مرکز د پرمختګ لپاره خپل وړاندیزونه ولېږي. ټولې برخې اړینې دي.",
-        sugArea: "د وړاندیز برخه *",
-        sugOpts: ["جومات او اسانتیاوې", "د قرآن مدرسه او ځوانان", "کلتوري او ټولنیز فعالیتونه", "د ښځو او کورنیو پروګرامونه", "ویب‌سایټ او ډیجیټل خدمات", "عمومي پرمختګ / نور"],
-        sugTitle: "د وړاندیز لنډ سرلیک *",
-        sugTitlePh: "بېلګه: د کورنیو تفریحي پروګرام...",
-        sugDesc: "د وړاندیز بشپړه تشریح *",
-        sugDescPh: "خپل نظر او ټولنې ته یې ګټه ولیکئ...",
-        sendSugBtn: "اداري پلاوي ته وړاندیز ولېږئ",
-        translatingSend: "⏳ پیغام نارویژي او عربي ته ژباړل کېږي...",
-        openMailBtn: "د برېښنالیک اپلیکیشن پرانیزئ",
-        errAllRequired: "ټولې برخې اړینې دي. مهرباني وکړئ ټولې ډکې کړئ.",
-        errFullName: "مهرباني وکړئ خپل بشپړ نوم او تخلص ولیکئ.",
-        errPhone: "مهرباني وکړئ سمه ټیلیفون شمېره ولیکئ (لږ تر لږه ۸ عددونه).",
-        errEmail: "مهرباني وکړئ سم برېښنالیک ولیکئ.",
-        sentOk: "ستاسو غوښتنه په نارویژي او عربي دواړو کې اړوندې برخې ته چمتو شوه.",
-        sentDirectOk: "ستاسو غوښتنه په بریالیتوب سره په نارویژي او عربي کې اړوندې برخې ته ولېږل شوه."
-      },
-      so: {
-        tabMsg: "✉️ Nala Soo Xiriir",
-        tabHelp: "🤝 Codso Caawimaad",
-        tabSug: "💡 Dir Soo-jeedintaada",
-        allReqNote: "Dhammaan goobaha leh (*) waa waajib. Fariin kasta waxaa si toos ah loogu turjumaa Norwiiji iyo Carabi labadaba.",
-        fullName: "Magaca Buuxa (Magaca Hore & Dambe) *",
-        fullNamePh: "Geli magacaaga oo buuxa",
-        phone: "Lambarka Telefoonka *",
-        phonePh: "+47 XXX XX XXX",
-        email: "Iimaylka *",
-        emailPh: "magac@example.com",
-        subject: "Mawduuca *",
-        choosePh: "-- Ka dooro liiska --",
-        subOpts: ["Su'aal Guud", "Dugsiga Quraanka", "Xubinnimada", "Booqashada Masjidka", "Mutadawacnimo", "Kale"],
-        msgLbl: "Fariinta *",
-        msgPh: "Halkan ku qor fariintaada...",
-        sendMsgBtn: "Dir Fariinta",
-        helpNote: "Dhammaan codsiyada caawimaadda waxaa loo maareeyaa si qarsoodi ah oo xushmad leh.",
-        helpType: "Nooca Caawimaadda *",
-        helpOpts: ["Taageero Bulsho ama Maaliyadeed (Zakaat)", "La-talin Diini ama Qoys", "Caawimaad Farsamo / Luqad / Qoys Cusub", "Adeegga Janaasada", "Kale"],
-        helpDesc: "Faahfaahinta Codsiga *",
-        helpPh: "Si kooban u sharax sida aan kuu caawin karno...",
-        sendHelpBtn: "Dir Codsiga Caawimaadda",
-        sugNote: "Xubnaha xaruntu waxay halkan ku soo diri karaan talooyinkooda iyo soo-jeedintooda. Dhammaan goobaha waa waajib.",
-        sugArea: "Qaybta Soo-jeedinta *",
-        sugOpts: ["Masjidka & agabka", "Dugsiga Quraanka & dhallinyarada", "Hawlaha dhaqanka & bulshada", "Barnaamijyada qoyska", "Bogga internetka", "Horumarin guud / Kale"],
-        sugTitle: "Cinwaanka Soo-jeedinta *",
-        sugTitlePh: "Tusaale: Dalxiis qoys...",
-        sugDesc: "Faahfaahinta Soo-jeedinta *",
-        sugDescPh: "Sharax fikraddaada...",
-        sendSugBtn: "Dir Soo-jeedinta",
-        translatingSend: "⏳ Fariinta waxaa loo turjumayaa Norwiiji & Carabi...",
-        openMailBtn: "Fur Iimaylka",
-        errAllRequired: "Dhammaan goobaha waa waajib. Fadlan buuxi dhammaan ka hor inta aanad dirin.",
-        errFullName: "Fadlan geli magacaaga oo buuxa (magaca hore iyo kan dambe).",
-        errPhone: "Fadlan geli lambar telefoon oo sax ah.",
-        errEmail: "Fadlan geli cinwaan iimayl oo sax ah.",
-        sentOk: "Fariintaada waxaa loogu diyaariyay Norwiiji iyo Carabi labadaba qaybta ku habboon.",
-        sentDirectOk: "Fariintaada waxaa si guul leh loogu diray qaybta ku habboon."
-      },
-      tr: {
-        tabMsg: "✉️ Bize Yazın",
-        tabHelp: "🤝 Yardım Talebi",
-        tabSug: "💡 Önerinizi Gönderin",
-        allReqNote: "(*) ile işaretli tüm alanlar zorunludur. Gönderilen her mesaj otomatik olarak hem Norveççe hem Arapça hazırlanarak ilgili bölüm e-postasına yönlendirilir.",
-        fullName: "Ad Soyad (Tam İsim) *",
-        fullNamePh: "Adınızı ve soyadınızı yazın",
-        phone: "Telefon Numarası *",
-        phonePh: "+47 XXX XX XXX",
-        email: "E-posta Adresi *",
-        emailPh: "ornek@eposta.com",
-        subject: "Konu *",
-        choosePh: "-- Listeden seçiniz --",
-        subOpts: ["Genel Bilgi", "Kur'an Okulu", "Üyelik", "Cami Ziyareti", "Gönüllülük", "Diğer"],
-        msgLbl: "Mesajınız *",
-        msgPh: "Mesajınızı buraya yazın...",
-        sendMsgBtn: "Mesajı Gönder",
-        helpNote: "Tüm yardım talepleri Sosyal Komite tarafından tamamen gizlilik içinde değerlendirilir.",
-        helpType: "İhtiyaç Duyulan Destek Türü *",
-        helpOpts: ["Sosyal veya Maddi Destek (Zekât)", "Dini veya Aile Danışmanlığı", "Harstad'a Yeni Gelenler / Dil & Pratik Destek", "Cenaze Hizmetleri", "Diğer"],
-        helpDesc: "Talep Detayları *",
-        helpPh: "Size nasıl yardımcı olabileceğimizi kısaca açıklayın...",
-        sendHelpBtn: "Gizli Yardım Talebi Gönder",
-        sugNote: "Nor Kultursenter Harstad üyeleri için öneri ve fikir köşesi. Tüm alanların doldurulması zorunludur.",
-        sugArea: "Öneri Alanı *",
-        sugOpts: ["Cami & İmkânlar", "Kur'an Okulu & Gençlik", "Kültürel & Sosyal Etkinlikler", "Kadın & Aile Programları", "Web Sitesi & Dijital Hizmetler", "Genel Geliştirme / Diğer"],
-        sugTitle: "Öneri Başlığı *",
-        sugTitlePh: "Ör. Aile hafta sonu etkinliği...",
-        sugDesc: "Önerinizin Detayları *",
-        sugDescPh: "Fikrinizi ve topluluğa katkısını açıklayın...",
-        sendSugBtn: "Öneriyi Yönetime Gönder",
-        translatingSend: "⏳ Mesajınız Norveççe ve Arapçaya çevriliyor...",
-        openMailBtn: "E-posta Uygulamasını Aç",
-        errAllRequired: "Tüm alanların doldurulması zorunludur. Lütfen eksik alan bırakmayınız.",
-        errFullName: "Lütfen adınızı ve soyadınızı eksiksiz yazınız.",
-        errPhone: "Lütfen geçerli bir telefon numarası giriniz.",
-        errEmail: "Lütfen geçerli bir e-posta adresi giriniz.",
-        sentOk: "Mesajınız hem Norveççe hem Arapça olarak ilgili birim için hazırlandı.",
-        sentDirectOk: "Mesajınız hem Norveççe hem Arapça olarak ilgili birime iletildi."
-      },
-      ku: {
-        tabMsg: "✉️ Ji Me Re Binivîse",
-        tabHelp: "🤝 Daxwaza Alîkariyê",
-        tabSug: "💡 Pêşniyara Xwe Bişîne",
-        allReqNote: "Hemû qadên bi (*) pêwîst in. Hemû peyam bi xweber bi Norwêcî û Erebî têne wergerandin û şandin.",
-        fullName: "Navê Temam (Nav û Paşnav) *",
-        fullNamePh: "Nav û paşnavê xwe binivîse",
-        phone: "Hejmara Telefonê *",
-        phonePh: "+47 XXX XX XXX",
-        email: "E-name *",
-        emailPh: "nav@nimune.com",
-        subject: "Mijar *",
-        choosePh: "-- Ji lîsteyê hilbijêre --",
-        subOpts: ["Pirsa Giştî", "Dibistana Quranê", "Endamtî", "Serdana Mizgeftê", "Dilxwazî", "Din"],
-        msgLbl: "Peyam *",
-        msgPh: "Peyama xwe li vir binivîse...",
-        sendMsgBtn: "Peyamê Bişîne",
-        helpNote: "Hemû daxwazên alîkariyê bi nepenîtiya temam têne parastin.",
-        helpType: "Cureyê Alîkariyê *",
-        helpOpts: ["Alîkariya Civakî an Darayî (Zekat)", "Şêwirmendiya Olî an Malbatî", "Alîkariya Ziman / Malbatên Nû li Harstad", "Xizmetên Cenazeyê", "Din"],
-        helpDesc: "Hûrguliyên Daxwazê *",
-        helpPh: "Bi kurtî binivîse em çawa dikarin alîkariya we bikin...",
-        sendHelpBtn: "Daxwaza Alîkariyê Bişîne",
-        sugNote: "Beşa pêşniyaran ji bo endamên Nor Kultursenter Harstad. Hemû qad pêwîst in.",
-        sugArea: "Qada Pêşniyarê *",
-        sugOpts: ["Mizgeft & Derfet", "Dibistana Quranê & Ciwan", "Çalakiyên Çandî & Civakî", "Bernameyên Malbatê", "Malper & Xizmetên Dîjîtal", "Pêşxistina Giştî / Din"],
-        sugTitle: "Sernavê Pêşniyarê *",
-        sugTitlePh: "Mînak: Çalakiya malbatî...",
-        sugDesc: "Hûrguliyên Pêşniyarê *",
-        sugDescPh: "Fikra xwe bi berfirehî binivîse...",
-        sendSugBtn: "Pêşniyarê Bişîne",
-        translatingSend: "⏳ Peyama te bi Norwêcî û Erebî tê wergerandin...",
-        openMailBtn: "E-nameyê Veke",
-        errAllRequired: "Hemû qad pêwîst in. Ji kerema xwe berî şandinê hemû qadan dagire.",
-        errFullName: "Ji kerema xwe nav û paşnavê xwe bi temamî binivîse.",
-        errPhone: "Ji kerema xwe hejmara telefonê ya rast binivîse.",
-        errEmail: "Ji kerema xwe navnîşana e-nameya rast binivîse.",
-        sentOk: "Peyama te bi Norwêcî û Erebî ji bo beşa pêwendîdar amade bû.",
-        sentDirectOk: "Peyama te bi Norwêcî û Erebî ji bo beşa pêwendîdar hat şandin."
-      }
-    };
-
-    const ct = C_TXT[currentLang] || C_TXT.nb;
-    const CT_ROUTE_9 = {
-      nb: { tabMem: "🪪 Medlemskap", memNote: "Spørsmål om innmelding, utmelding, familie-registrering eller medlemsregister sendes direkte til medlemsansvarlig.", memType: "Type medlemshenvendelse *", memOpts: ["Ny innmelding / BankID-hjelp", "Oppdatere adresse / telefon", "Familie & barn under 18 år", "Utmelding / bekreftelse", "Annet om medlemskap"], sendMemBtn: "Send til medlemsansvarlig", errSpam: "⏳ Vennligst vent noen sekunder før du sender en ny melding." },
-      en: { tabMem: "🪪 Membership", memNote: "Questions about joining, withdrawal, family registration, or membership records are routed directly to our Membership desk.", memType: "Membership Inquiry Type *", memOpts: ["New Membership / BankID Help", "Update Address or Phone", "Family & Children Under 18", "Withdrawal / Confirmation", "Other Membership Question"], sendMemBtn: "Send to Membership Desk", errSpam: "⏳ Please wait a few seconds before sending another message." },
-      ar: { tabMem: "🪪 شؤون العضوية", memNote: "جميع استفسارات التسجيل الجديد، وتحديث البيانات، وتسجيل الأطفال، أو الانسحاب تُوجَّه مباشرةً إلى بريد العضوية الرسمي.", memType: "نوع طلب العضوية *", memOpts: ["تسجيل عضو جديد / مساعدة BankID", "تحديث العنوان أو رقم الهاتف", "تسجيل الأسرة والأطفال دون 18 سنة", "تأكيد أو إلغاء العضوية", "استفسار آخر حول العضوية"], sendMemBtn: "إرسال إلى مسؤول العضوية", errSpam: "⏳ يُرجى الانتظار بضع ثوانٍ قبل إرسال رسالة أخرى." },
-      so: { tabMem: "🪪 Xubinnimada", memNote: "Su'aalaha diiwaangelinta, cusboonaysiinta xogta, ama ka bixidda xubinnimada waxaa toos loogu diraa xafiiska xubinnimada.", memType: "Nooca codsiga xubinnimada *", memOpts: ["Is-diiwaangelin cusub / BankID", "Cusboonaysii cinwaan ama telefoon", "Qoyska & carruurta ka yar 18", "Ka bixidda / Xaqiijin", "Su'aal kale oo xubinnimo"], sendMemBtn: "U dir xafiiska xubinnimada", errSpam: "⏳ Fadlan sug dhowr ilbiriqsi ka hor intaadan fariin kale dirin." },
-      tr: { tabMem: "🪪 Üyelik", memNote: "Üyelik kaydı, bilgi güncelleme, aile kaydı veya üyelikten ayrılma talepleri doğrudan üyelik birimimize yönlendirilir.", memType: "Üyelik Talep Türü *", memOpts: ["Yeni Üyelik / BankID Desteği", "Adres / Telefon Güncelleme", "Aile ve 18 Yaş Altı Çocuklar", "Üyelikten Ayrılma / Onay", "Diğer Üyelik Sorusu"], sendMemBtn: "Üyelik Birimine Gönder", errSpam: "⏳ Yeni bir mesaj göndermeden önce lütfen birkaç saniye bekleyin." },
-      ku: { tabMem: "🪪 Endamtî", memNote: "Pirsên tomarkirinê, nûkirina agahiyan an vekişînê rasterast ji beşa endamtiyê re têne şandin.", memType: "Cureyê daxwaza endamtiyê *", memOpts: ["Endamtiya Nû / Alîkariya BankID", "Nûkirina Navnîşan / Telefon", "Malbat û Zarokên bin 18", "Vekişîn / Piştrastkirin", "Pirseke din a endamtiyê"], sendMemBtn: "Ji Beşa Endamtiyê re Bişîne", errSpam: "⏳ Ji kerema xwe berî şandina peyameke din çend çirkeyan bisekine." },
-      ur: { tabMem: "🪪 رکنیت", memNote: "نئی رکنیت، معلومات کی تبدیلی، خاندانی رجسٹریشن یا رکنیت منسوخی کے سوالات براہِ راست رکنیت ڈیسک کو بھیجے جاتے ہیں۔", memType: "رکنیت کی درخواست کی قسم *", memOpts: ["نئی رکنیت / BankID مدد", "پتہ یا فون نمبر اپ ڈیٹ", "خاندان اور 18 سال سے کم بچے", "رکنیت کی تصدیق یا دستبرداری", "رکنیت سے متعلق دیگر سوال"], sendMemBtn: "رکنیت ڈیسک کو بھیجیں", errSpam: "⏳ نیا پیغام بھیجنے سے پہلے چند سیکنڈ انتظار کریں۔" },
-      fa: { tabMem: "🪪 عضویت", memNote: "پرسش‌های ثبت‌نام جدید، به‌روزرسانی مشخصات، ثبت فرزندان یا انصراف از عضویت مستقیماً به بخش عضویت ارسال می‌شود.", memType: "نوع درخواست عضویت *", memOpts: ["ثبت عضویت جدید / راهنمایی BankID", "به‌روزرسانی آدرس یا تیلفون", "خانواده و فرزندان زیر ۱۸ سال", "انصراف یا تأیید عضویت", "سایر موارد عضویت"], sendMemBtn: "ارسال به بخش عضویت", errSpam: "⏳ لطفاً پیش از ارسال پیام بعدی چند ثانیه صبر کنید." },
-      ps: { tabMem: "🪪 غړیتوب", memNote: "د نوي غړیتوب، د معلوماتو تازه کولو، د کورنۍ ثبت یا له غړیتوب څخه د وتلو پوښتنې مستقیم د غړیتوب برخې ته لېږل کېږي.", memType: "د غړیتوب غوښتنې ډول *", memOpts: ["نوی غړیتوب / د BankID مرسته", "د پتې یا ټیلیفون تازه کول", "کورنۍ او له ۱۸ کلونو کم ماشومان", "د غړیتوب تایید یا وتل", "د غړیتوب بله پوښتنه"], sendMemBtn: "د غړیتوب برخې ته یې ولېږئ", errSpam: "⏳ مهرباني وکړئ د بل پیغام لېږلو دمخه څو ثانیې صبر وکړئ." }
-    };
-    const ctr = CT_ROUTE_9[currentLang] || CT_ROUTE_9.nb;
-    const contactOpenedAt = Date.now();
-    const hpHtml = `<div class="nks-hp-field" aria-hidden="true"><label for="ct-website-hp">Website</label><input type="text" id="ct-website-hp" name="website_hp" tabindex="-1" autocomplete="off" value="" /></div>`;
-
-    let formHtml = "";
-    if (contactActiveTab === "message") {
-      formHtml = `
-        <form id="contact-send-form" novalidate>
-          ${hpHtml}
-          <div class="form-grid-2">
-            <div class="form-group">
-              <label for="ct-name">${U.escapeHtml(ct.fullName)}</label>
-              <input type="text" id="ct-name" class="form-control" placeholder="${U.escapeHtml(ct.fullNamePh)}" required />
-            </div>
-            <div class="form-group">
-              <label for="ct-phone">${U.escapeHtml(ct.phone)}</label>
-              <input type="tel" id="ct-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.phonePh)}" required />
-            </div>
-            <div class="form-group">
-              <label for="ct-email">${U.escapeHtml(ct.email)}</label>
-              <input type="email" id="ct-email" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.emailPh)}" required />
-            </div>
-            <div class="form-group">
-              <label for="ct-subject">${U.escapeHtml(ct.subject)}</label>
-              <select id="ct-subject" class="form-control" required>
-                <option value="" ${contactPreselectSubIdx < 0 ? "selected" : ""} disabled>${U.escapeHtml(ct.choosePh)}</option>
-                ${ct.subOpts.map((o, oi) => `<option value="${U.escapeHtml(o)}" ${oi === contactPreselectSubIdx ? "selected" : ""}>${U.escapeHtml(o)}</option>`).join("")}
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="ct-msg">${U.escapeHtml(ct.msgLbl)}</label>
-            <textarea id="ct-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.msgPh)}" required></textarea>
-          </div>
-          <div id="ct-feedback" style="display:none;margin-bottom:10px;"></div>
-          <button type="submit" id="btn-ct-submit" class="btn btn-primary" style="width:100%;">✉️ ${U.escapeHtml(ct.sendMsgBtn)}</button>
-        </form>`;
-    } else if (contactActiveTab === "help") {
-      formHtml = `
-        <div class="alert-box alert-warn" style="font-size:0.84rem;">🔒 ${U.escapeHtml(ct.helpNote)}</div>
-        <form id="help-request-form" novalidate>
-          ${hpHtml}
-          <div class="form-grid-2">
-            <div class="form-group">
-              <label for="hlp-name">${U.escapeHtml(ct.fullName)}</label>
-              <input type="text" id="hlp-name" class="form-control" placeholder="${U.escapeHtml(ct.fullNamePh)}" required />
-            </div>
-            <div class="form-group">
-              <label for="hlp-phone">${U.escapeHtml(ct.phone)}</label>
-              <input type="tel" id="hlp-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.phonePh)}" required />
-            </div>
-            <div class="form-group">
-              <label for="hlp-email">${U.escapeHtml(ct.email)}</label>
-              <input type="email" id="hlp-email" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.emailPh)}" required />
-            </div>
-            <div class="form-group">
-              <label for="hlp-type">${U.escapeHtml(ct.helpType)}</label>
-              <select id="hlp-type" class="form-control" required>
-                <option value="" selected disabled>${U.escapeHtml(ct.choosePh)}</option>
-                ${ct.helpOpts.map(o => `<option value="${U.escapeHtml(o)}">${U.escapeHtml(o)}</option>`).join("")}
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="hlp-msg">${U.escapeHtml(ct.helpDesc)}</label>
-            <textarea id="hlp-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.helpPh)}" required></textarea>
-          </div>
-          <div id="hlp-feedback" style="display:none;margin-bottom:10px;"></div>
-          <button type="submit" id="btn-hlp-submit" class="btn btn-gold" style="width:100%;">🤝 ${U.escapeHtml(ct.sendHelpBtn)}</button>
-        </form>`;
-    } else if (contactActiveTab === "membership") {
-      formHtml = `
-        <div class="alert-box alert-info" style="font-size:0.84rem;">🪪 ${U.escapeHtml(ctr.memNote)}</div>
-        <form id="membership-contact-form" novalidate>
-          ${hpHtml}
-          <div class="form-grid-2">
-            <div class="form-group">
-              <label for="memc-name">${U.escapeHtml(ct.fullName)}</label>
-              <input type="text" id="memc-name" class="form-control" placeholder="${U.escapeHtml(ct.fullNamePh)}" required />
-            </div>
-            <div class="form-group">
-              <label for="memc-phone">${U.escapeHtml(ct.phone)}</label>
-              <input type="tel" id="memc-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.phonePh)}" required />
-            </div>
-            <div class="form-group">
-              <label for="memc-email">${U.escapeHtml(ct.email)}</label>
-              <input type="email" id="memc-email" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.emailPh)}" required />
-            </div>
-            <div class="form-group">
-              <label for="memc-type">${U.escapeHtml(ctr.memType)}</label>
-              <select id="memc-type" class="form-control" required>
-                <option value="" selected disabled>${U.escapeHtml(ct.choosePh)}</option>
-                ${ctr.memOpts.map(o => `<option value="${U.escapeHtml(o)}">${U.escapeHtml(o)}</option>`).join("")}
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="memc-msg">${U.escapeHtml(ct.msgLbl)}</label>
-            <textarea id="memc-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.msgPh)}" required></textarea>
-          </div>
-          <div id="memc-feedback" style="display:none;margin-bottom:10px;"></div>
-          <button type="submit" id="btn-memc-submit" class="btn btn-primary" style="width:100%;">🪪 ${U.escapeHtml(ctr.sendMemBtn)}</button>
-        </form>`;
-    } else {
-      formHtml = `
-        <div class="alert-box alert-info" style="font-size:0.84rem;">💡 ${U.escapeHtml(ct.sugNote)}</div>
-        <form id="suggestion-send-form" novalidate>
-          ${hpHtml}
-          <div class="form-grid-2">
-            <div class="form-group">
-              <label for="sug-name">${U.escapeHtml(ct.fullName)}</label>
-              <input type="text" id="sug-name" class="form-control" placeholder="${U.escapeHtml(ct.fullNamePh)}" required />
-            </div>
-            <div class="form-group">
-              <label for="sug-phone">${U.escapeHtml(ct.phone)}</label>
-              <input type="tel" id="sug-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.phonePh)}" required />
-            </div>
-            <div class="form-group">
-              <label for="sug-email">${U.escapeHtml(ct.email)}</label>
-              <input type="email" id="sug-email" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.emailPh)}" required />
-            </div>
-            <div class="form-group">
-              <label for="sug-area">${U.escapeHtml(ct.sugArea)}</label>
-              <select id="sug-area" class="form-control" required>
-                <option value="" selected disabled>${U.escapeHtml(ct.choosePh)}</option>
-                ${ct.sugOpts.map(o => `<option value="${U.escapeHtml(o)}">${U.escapeHtml(o)}</option>`).join("")}
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="sug-title">${U.escapeHtml(ct.sugTitle)}</label>
-            <input type="text" id="sug-title" class="form-control" placeholder="${U.escapeHtml(ct.sugTitlePh)}" required />
-          </div>
-          <div class="form-group">
-            <label for="sug-msg">${U.escapeHtml(ct.sugDesc)}</label>
-            <textarea id="sug-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.sugDescPh)}" required></textarea>
-          </div>
-          <div id="sug-feedback" style="display:none;margin-bottom:10px;"></div>
-          <button type="submit" id="btn-sug-submit" class="btn btn-primary" style="width:100%;">💡 ${U.escapeHtml(ct.sendSugBtn)}</button>
-        </form>`;
-    }
-
-    body.innerHTML = `
-      <div class="alert-box alert-info" style="font-size:0.86rem;">
-        <strong>${U.escapeHtml(U.tMain("footerOrgName"))}</strong><br/>
-        ${U.escapeHtml(U.tMain("footerAddress"))}<br/>
-        ${U.escapeHtml(U.tMain("footerEmail"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}
-      </div>
-
-      <div class="admin-tabs" id="contact-mode-tabs">
-        <button type="button" class="admin-tab-btn ${contactActiveTab === "message" ? "active" : ""}" data-ct-tab="message">${U.escapeHtml(ct.tabMsg)}</button>
-        <button type="button" class="admin-tab-btn ${contactActiveTab === "membership" ? "active" : ""}" data-ct-tab="membership">${U.escapeHtml(ctr.tabMem)}</button>
-        <button type="button" class="admin-tab-btn ${contactActiveTab === "suggestion" ? "active" : ""}" data-ct-tab="suggestion">${U.escapeHtml(ct.tabSug)}</button>
-        <button type="button" class="admin-tab-btn ${contactActiveTab === "help" ? "active" : ""}" data-ct-tab="help">${U.escapeHtml(ct.tabHelp)}</button>
-      </div>
-
-      <p style="margin:0 0 10px;font-size:0.82rem;color:var(--ink-muted);font-weight:600;">ℹ️ ${U.escapeHtml(ct.allReqNote)}</p>
-      ${formHtml}
-    `;
-
-    body.querySelectorAll("[data-ct-tab]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        contactActiveTab = btn.dataset.ctTab;
-        renderContactModal();
-      });
+    if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji(U.tMain("contactModalTitle")));
+    ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=11.60", () => !!window.__NKS_MOD_CONTACT_JANAZAH).then((ok) => {
+      const m = document.getElementById("modal-contact");
+      if (ok && m && m.classList.contains("open")) window.__NKS_MOD_CONTACT_JANAZAH.renderContact();
+      else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
     });
-
-    function checkContactAntiSpam(fbEl) {
-      const hp = document.getElementById("ct-website-hp");
-      if (hp && hp.value && hp.value.trim().length > 0) {
-        return false; // Silent honeypot drop for bots
-      }
-      const now = Date.now();
-      if ((now - contactOpenedAt) < 1200) {
-        fbEl.className = "alert-box alert-warn";
-        fbEl.style.display = "block";
-        fbEl.textContent = ctr.errSpam;
-        return false;
-      }
-      const lastSent = Number(sessionStorage.getItem("nks_ct_last_sent_ts") || "0");
-      if (lastSent && (now - lastSent) < 15000) {
-        fbEl.className = "alert-box alert-warn";
-        fbEl.style.display = "block";
-        fbEl.textContent = ctr.errSpam;
-        return false;
-      }
-      try { sessionStorage.setItem("nks_ct_last_sent_ts", String(now)); } catch {}
-      return true;
-    }
-
-    function validateAllFields(fullName, phone, email, topic, msg, fbEl, extraReq) {
-      if (!fullName || !phone || !email || !topic || !msg || (extraReq !== undefined && !extraReq)) {
-        fbEl.className = "alert-box alert-error";
-        fbEl.style.display = "block";
-        fbEl.textContent = "❌ " + ct.errAllRequired;
-        return false;
-      }
-      if (fullName.split(/\s+/).filter(Boolean).length < 2) {
-        fbEl.className = "alert-box alert-error";
-        fbEl.style.display = "block";
-        fbEl.textContent = "❌ " + ct.errFullName;
-        return false;
-      }
-      if (phone.replace(/\D/g, "").length < 8) {
-        fbEl.className = "alert-box alert-error";
-        fbEl.style.display = "block";
-        fbEl.textContent = "❌ " + ct.errPhone;
-        return false;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        fbEl.className = "alert-box alert-error";
-        fbEl.style.display = "block";
-        fbEl.textContent = "❌ " + ct.errEmail;
-        return false;
-      }
-      return true;
-    }
-
-    const ctSubjectSel = document.getElementById("ct-subject");
-
-    contactPreselectSubIdx = -1;
-    const msgForm = document.getElementById("contact-send-form");
-    if (msgForm) {
-      msgForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const fb = document.getElementById("ct-feedback");
-        const fullName = document.getElementById("ct-name").value.trim();
-        const rawPhone = document.getElementById("ct-phone").value.trim();
-        const phone = U.normalizeNorwayPhone(rawPhone) || rawPhone;
-        const email = document.getElementById("ct-email").value.trim();
-        const subject = document.getElementById("ct-subject").value.trim();
-        const msg = document.getElementById("ct-msg").value.trim();
-        if (!validateAllFields(fullName, phone, email, subject, msg, fb)) return;
-        if (!checkContactAntiSpam(fb)) return;
-
-        const isMemTopic = (ctSubjectSel && ctSubjectSel.selectedIndex === 3) || /medlemskap|membership|العضوية|رکنیت|عضویت|غړیتوب|xubinnimo|üyelik|endamtî/i.test(subject);
-        await dispatchBilingualContactEmail({
-          deptKey: isMemTopic ? "membership" : "general",
-          deptTagNb: isMemTopic ? "Medlemskap" : "Kontakt",
-          deptTagAr: isMemTopic ? "شؤون العضوية" : "راسلنا",
-          fullName, phone, email,
-          topic: subject,
-          titleLine: "",
-          message: msg,
-          fbEl: fb,
-          submitBtn: document.getElementById("btn-ct-submit"),
-          ct
-        });
-      });
-    }
-
-    const helpForm = document.getElementById("help-request-form");
-    if (helpForm) {
-      helpForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const fb = document.getElementById("hlp-feedback");
-        const fullName = document.getElementById("hlp-name").value.trim();
-        const rawPhone = document.getElementById("hlp-phone").value.trim();
-        const phone = U.normalizeNorwayPhone(rawPhone) || rawPhone;
-        const email = document.getElementById("hlp-email").value.trim();
-        const helpType = document.getElementById("hlp-type").value.trim();
-        const msg = document.getElementById("hlp-msg").value.trim();
-        if (!validateAllFields(fullName, phone, email, helpType, msg, fb)) return;
-        if (!checkContactAntiSpam(fb)) return;
-
-        await dispatchBilingualContactEmail({
-          deptKey: "help",
-          deptTagNb: "KONFIDENSIELT – Hjelpeforespørsel",
-          deptTagAr: "سري – طلب مساعدة",
-          fullName, phone, email,
-          topic: helpType,
-          titleLine: "",
-          message: msg,
-          fbEl: fb,
-          submitBtn: document.getElementById("btn-hlp-submit"),
-          ct
-        });
-      });
-    }
-
-    const sugForm = document.getElementById("suggestion-send-form");
-    if (sugForm) {
-      sugForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const fb = document.getElementById("sug-feedback");
-        const fullName = document.getElementById("sug-name").value.trim();
-        const rawPhone = document.getElementById("sug-phone").value.trim();
-        const phone = U.normalizeNorwayPhone(rawPhone) || rawPhone;
-        const email = document.getElementById("sug-email").value.trim();
-        const area = document.getElementById("sug-area").value.trim();
-        const sugTitle = document.getElementById("sug-title").value.trim();
-        const msg = document.getElementById("sug-msg").value.trim();
-        if (!validateAllFields(fullName, phone, email, area, msg, fb, sugTitle)) return;
-        if (!checkContactAntiSpam(fb)) return;
-
-        await dispatchBilingualContactEmail({
-          deptKey: "suggestions",
-          deptTagNb: "Medlemsforslag",
-          deptTagAr: "مقترح عضو",
-          fullName, phone, email,
-          topic: area,
-          titleLine: sugTitle,
-          message: msg,
-          fbEl: fb,
-          submitBtn: document.getElementById("btn-sug-submit"),
-          ct
-        });
-      });
-    }
-
-    const memcForm = document.getElementById("membership-contact-form");
-    if (memcForm) {
-      memcForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const fb = document.getElementById("memc-feedback");
-        const fullName = document.getElementById("memc-name").value.trim();
-        const rawPhone = document.getElementById("memc-phone").value.trim();
-        const phone = U.normalizeNorwayPhone(rawPhone) || rawPhone;
-        const email = document.getElementById("memc-email").value.trim();
-        const memType = document.getElementById("memc-type").value.trim();
-        const msg = document.getElementById("memc-msg").value.trim();
-        if (!validateAllFields(fullName, phone, email, memType, msg, fb)) return;
-        if (!checkContactAntiSpam(fb)) return;
-
-        await dispatchBilingualContactEmail({
-          deptKey: "membership",
-          deptTagNb: "Medlemskap",
-          deptTagAr: "شؤون العضوية",
-          fullName, phone, email,
-          topic: memType,
-          titleLine: "",
-          message: msg,
-          fbEl: fb,
-          submitBtn: document.getElementById("btn-memc-submit"),
-          ct
-        });
-      });
-    }
   }
-
   // =========================================================================
   // 13. GLOBAL EVENT LISTENERS & BOOTSTRAP
   // =========================================================================
@@ -16559,7 +12655,7 @@ https://norkultursenter.no/` });
     document.addEventListener("keydown", (e) => {
       const qrModal = document.getElementById("modal-quran-reader");
       if (qrModal && qrModal.classList.contains("open") && (!document.activeElement || (document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT" && document.activeElement.tagName !== "TEXTAREA"))) {
-        const isRtlBook = (quranViewMode || (currentLang === "ar" ? "book" : "trans")) === "book" || isRtlLangCode(currentLang);
+        const isRtlBook = (quranState.viewMode || (currentLang === "ar" ? "book" : "trans")) === "book" || isRtlLangCode(currentLang);
         if (e.key === "ArrowLeft") { e.preventDefault(); stepQuranPage(isRtlBook ? 1 : -1); return; }
         if (e.key === "ArrowRight") { e.preventDefault(); stepQuranPage(isRtlBook ? -1 : 1); return; }
       }
@@ -16632,7 +12728,7 @@ https://norkultursenter.no/` });
       if (img.dataset.fbApplied === "1") return;
       img.dataset.fbApplied = "1";
       img.classList.add("is-fallback-img");
-      img.src = "images/logo-main.png?v=11.59";
+      img.src = "images/logo-main.png?v=11.60";
     }, true);
 
     // Responsive Quran book spread adaptation when rotating phone/tablet (Portrait <-> Landscape)
@@ -16820,26 +12916,60 @@ https://norkultursenter.no/` });
     setInterval(() => renderClockAndPrayers(false), 1000);
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  window.__NKS_APP_BRIDGE = {
+    S, U,
+    getLang: () => currentLang,
+    QURAN_SURAHS, QURAN_PLUS_I18N, MOBILE_UI_9, COMMUNITY_TOOLS_NAV,
+    quranState,
+    isRtlLangCode, safeHref, safeHtml, safeMediaUrl,
+    stopAdhanAudio, stripLeadingEmoji, isWideQuranSpread,
+    buildPrintLayoutHtml, getSiteOriginUrl, getTodayHarstadISO,
+    openWhatsAppShare, resolveMosquePageHtml, respImgAttrs,
+    closeModal, openModal, cmsText, getSiteCms, getWaIcsUi,
+    mergeUiWithCms, nksIcoImg, waIconImgHtml, formatNokNum,
+    getMosqueTab: () => mosqueActiveTab,
+    setMosqueTab: (v) => { mosqueActiveTab = v || "current"; },
+    getHarstadTab: () => harstadGuideTab,
+    setHarstadTab: (v) => { harstadGuideTab = v || "services"; },
+    getHarstadFilter: () => harstadLeisureFilter,
+    setHarstadFilter: (v) => { harstadLeisureFilter = v || "all"; },
+    openEncNorthNorway: () => { encActiveCat = "north_norway"; openModal("modal-encyclopedia"); },
+    getZakatTab: () => zakatActiveTab,
+    applyZakatToDonate: (amt, kind) => {
+      zakatDonatePrefill = amt > 0 ? { amountNok: amt, kind: kind || "mal" } : null;
+      if (amt >= 20) recurringAmount = amt;
+      donateActiveTab = "onetime";
+    },
+    getContactTab: () => contactActiveTab,
+    setContactTab: (v) => { contactActiveTab = v || "message"; },
+    getContactPreselect: () => contactPreselectSubIdx,
+    setContactPreselect: (v) => { contactPreselectSubIdx = v; }
+  };
 
   window.NKS_STOP_ADHAN = stopAdhanAudio;
   window.NKS_STOP_QURAN_AUDIO = () => { const a = document.getElementById("qr-surah-audio"); if (a) { try { a.pause(); } catch {} } };
   window.NKS_ENSURE_ENCYCLOPEDIA = ensureEncyclopediaLoaded;
+  window.NKS_ENSURE_HARSTAD_GUIDE = () => ensureAppModule("harstad", "js/mod-harstad-guide.js?v=11.60", () => !!window.__NKS_MOD_HARSTAD);
   window.NKS_GET_CMS_CATALOG = function (lang) {
     const l = lang || currentLang;
+    const hgCat = (window.__NKS_MOD_HARSTAD && typeof window.__NKS_MOD_HARSTAD.getCatalog === "function")
+      ? window.__NKS_MOD_HARSTAD.getCatalog(l)
+      : { harstadGuide: {}, egenberedskap: {}, leisureBuiltins: [] };
     return {
       dealsUi: DEALS_UI[l] || DEALS_UI.nb,
       weeklyStores: WEEKLY_DEAL_STORES,
-      harstadGuide: HG_I18N[l] || HG_I18N.nb,
-      egenberedskap: EGENBEREDSKAP_I18N[l] || EGENBEREDSKAP_I18N.nb,
-      leisureBuiltins: HARSTAD_LEISURE_BUILTINS,
+      harstadGuide: hgCat.harstadGuide,
+      egenberedskap: hgCat.egenberedskap,
+      leisureBuiltins: hgCat.leisureBuiltins,
       fuelUi: FUEL_UI[l] || FUEL_UI.nb,
       holidaysUi: HOLIDAYS_UI[l] || HOLIDAYS_UI.nb,
       greetingsUi: GREETINGS_UI[l] || GREETINGS_UI.nb
     };
   };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();
