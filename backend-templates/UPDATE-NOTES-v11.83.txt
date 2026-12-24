@@ -1,0 +1,51 @@
+NOR KULTURSENTER — MOBILE LANTERN OFF-STATE FIX + SITE-WIDE DARK/LIGHT/SEASONAL CONTRAST + CLEAN 3D ICONS + RAMADAN MAGHRIB (IFTAR) HIGHLIGHT + LAZY ENCYCLOPEDIA + ADMIN 390px MOBILE PREVIEW (v11.83)
+==========================================================================================================================================================================================================
+Total files: 30 (strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is fixed & upgraded in v11.83:
+ 1. FIXED MOBILE LANTERNS STAYING VISIBLE WHEN SEASONAL THEME IS OFF (js/app.js + css/nks-overrides.css):
+    - Scoped mobile .seasonal-page-ornaments strictly to html[data-ramadan-theme] .seasonal-page-ornaments.is-orn-active:not([data-mob-orn='hidden']) so turning Ramadan/Eid theme OFF immediately hides lanterns on BOTH mobile & desktop.
+ 2. COMPLETE SITE-WIDE DARK MODE, LIGHT MODE & SEASONAL THEME CONTRAST AUDIT & FIX (css/nks-overrides.css + js/app.js):
+    - Added full semantic CSS custom property overrides on html[data-theme='dark'] (--surface, --bg-warm, --ink, --ink-muted, --border, --nks-navy-head, --nks-emerald-head, --nks-bronze-head).
+    - Fixed Social Occasions band (.occasions-band) white background in Dark Mode + unreadable dark titles/body text on condolence & greeting cards.
+    - Harmonized Dark Mode text & surface contrast across ALL sections & modals (Ticker Bar, Deals Alert, Wisdom Card, Dropdowns, Board/Committees, Gallery, Deals, Fuel, Currency, Annual Archive, Harstad Guide, Membership/Donate, Encyclopedia, Interactive Guides, Holidays, Admin Panel).
+    - Replaced muddy hardcoded inline Hijri date color (#a6761d) with adaptive .prayer-hijri-line (AAA contrast across Navy, Emerald, Eid Teal, Pearl Light, & Pearl Dark).
+ 3. FIXED WHITE/GREY BAKED SHADOW ON ALL 4 RAMADAN TIMETABLE 3D ICONS (images/ramadan-icon-1..4.webp + css/nks-overrides.css):
+    - Surgically removed baked white/grey exterior shadows from ramadan-icon-1..4.webp, re-centered cleanly in 160x160 RGBA WebP, paired with clean dark translucent CSS drop-shadow.
+ 4. ELEGANT MAGHRIB (IFTAR) ROW HIGHLIGHT STRICTLY DURING RAMADAN ONLY (js/app.js + css/nks-overrides.css):
+    - Automatically detects Ramadan via Admin startDate/days (with Hijri month 9 fallback), highlighting Maghrib with a warm golden-amber accent & 9-language Iftar pill badge tailored to all themes.
+ 5. ACCEPTED PROPOSAL 1 — LAZY-LOADED ISLAMIC ENCYCLOPEDIA MODULE (NEW js/mod-encyclopedia.js + js/app.js):
+    - Extracted 1,731 lines (~94 KB raw) of Encyclopedia UI, Qaf AI search, image-card sharing, & A4 booklet exports out of js/app.js into on-demand js/mod-encyclopedia.js with 100% bridge parity.
+ 6. ACCEPTED PROPOSAL 2 — LIVE 390px MOBILE PREVIEW WIDGET IN ADMIN PANEL (js/admin-mod-governance.js + css/nks-overrides.css):
+    - Interactive 390px phone preview inside adm-settings (Light/Dark toggle, 9 languages) showing live header, end-cap banner, lanterns/Eid ornaments, prayer card + Maghrib Iftar highlight, timetable icon, & footer before saving.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] images/ramadan-icon-1.webp
+ [MOD] images/ramadan-icon-2.webp
+ [MOD] images/ramadan-icon-3.webp
+ [MOD] images/ramadan-icon-4.webp
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [NEW] js/mod-encyclopedia.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

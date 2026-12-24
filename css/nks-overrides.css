@@ -10074,7 +10074,7 @@ html[data-ramadan-theme] .prayer-card::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url('../images/pattern-rajab.svg?v=11.82');
+  background-image: url('../images/pattern-rajab.svg?v=11.83');
   background-repeat: repeat;
   background-size: 185px auto;
   background-position: center;
@@ -10185,8 +10185,11 @@ html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card::aft
   .ram-sb-title { font-size: 0.98rem !important; line-height: 1.25; }
   .ram-sb-sub { display: block !important; font-size: 0.74rem !important; }
 
-  /* Switch #seasonal-page-ornaments from absolute overlay to an in-flow dedicated hanging ribbon between ticker & prayer-card! */
+  /* Hide seasonal ornaments on mobile by default; ONLY show when a seasonal theme is actively ON! */
   .seasonal-page-ornaments {
+    display: none !important;
+  }
+  html[data-ramadan-theme] .seasonal-page-ornaments.is-orn-active:not([data-mob-orn="hidden"]) {
     position: relative !important;
     top: auto !important;
     inset-inline: auto !important;
@@ -10301,3 +10304,635 @@ html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card::aft
     box-shadow: 0 -4px 12px rgba(11, 34, 57, 0.08) !important;
   }
 }
+
+/* --- nks-v11.83-sitewide-dark-light-seasonal-contrast-clean-icons-maghrib-iftar-and-admin-mobile-preview --- */
+
+/* 1. CLEAN DARK TRANSLUCENT SHADOW ON RAMADAN TIMETABLE 3D ICONS */
+.ram-3d-icon-stage {
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.52)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.34)) !important;
+}
+.btn-ramadan-icon-only:hover .ram-3d-icon-stage {
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.56)) drop-shadow(0 0 10px rgba(246, 210, 110, 0.42)) !important;
+}
+.btn-ramadan-icon-only .ram-btn-3d-ico {
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.adm-ram-ico-opt img {
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.36)) !important;
+}
+
+/* 2. GLOBAL SEMANTIC DARK MODE TOKENS + COMPLETE ALL-SECTION DARK MODE COVERAGE (WCAG 2.2 AA/AAA) */
+html[data-theme="dark"] {
+  --bg-warm: #081829;
+  --surface: #0f243b;
+  --ink: #edf3f9;
+  --ink-muted: #b6c7db;
+  --border: #264363;
+  --andalus-light: #132d48;
+  --gold-pale: #1b2838;
+  --nks-navy-head: #f6dc9b;
+  --nks-emerald-head: #6ee7b7;
+  --nks-bronze-head: #f6dc9b;
+}
+
+/* 2A. Occasions / Social Greetings Band & Greeting/Condolence Cards in Dark Mode (Fixes image_29e6b4.jpg!) */
+html[data-theme="dark"] .occasions-band {
+  background: linear-gradient(145deg, #0d2136 0%, #0a1a2b 100%) !important;
+  border-color: #2b4968 !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36) !important;
+}
+html[data-theme="dark"] .occasions-band .section-title {
+  color: #f6dc9b !important;
+}
+html[data-theme="dark"] .occasions-band .section-sub {
+  color: #cbd5e1 !important;
+}
+html[data-theme="dark"] .btn-occasions-all {
+  background: #132d48 !important;
+  color: #f6dc9b !important;
+  border-color: rgba(217, 170, 66, 0.65) !important;
+}
+html[data-theme="dark"] .btn-occasions-all:hover {
+  background: #1a3b5c !important;
+  border-color: #f6dc9b !important;
+}
+html[data-theme="dark"] .occasion-card.is-greeting {
+  background: linear-gradient(165deg, #132942 0%, #0e2035 100%) !important;
+  border: 1.5px solid rgba(217, 170, 66, 0.55) !important;
+  border-top: 4px solid #d4a84e !important;
+}
+html[data-theme="dark"] .occasion-card.is-condolence {
+  background: linear-gradient(165deg, #122236 0%, #0c1826 100%) !important;
+  border: 1.5px solid #335275 !important;
+  border-top: 4px solid #64748b !important;
+}
+html[data-theme="dark"] .occasion-card.is-greeting .occasion-title {
+  color: #fde68a !important;
+}
+html[data-theme="dark"] .occasion-card.is-condolence .occasion-title {
+  color: #f1f5f9 !important;
+}
+html[data-theme="dark"] .occasion-card .occasion-msg,
+html[data-theme="dark"] .occasion-card.is-greeting .occasion-msg,
+html[data-theme="dark"] .occasion-card.is-condolence .occasion-msg {
+  color: #dbe6f2 !important;
+}
+html[data-theme="dark"] .occasion-card .occasion-date,
+html[data-theme="dark"] .occasion-card.is-greeting .occasion-date {
+  color: #cbd5e1 !important;
+}
+html[data-theme="dark"] .occasion-card .occasion-read-toggle,
+html[data-theme="dark"] .occasion-card.is-greeting .occasion-read-toggle {
+  color: #f6dc9b !important;
+}
+html[data-theme="dark"] .occasion-card .occasion-foot,
+html[data-theme="dark"] .occasion-card.is-greeting .occasion-foot {
+  border-top-color: rgba(148, 163, 184, 0.24) !important;
+}
+html[data-theme="dark"] .btn-occasion-png,
+html[data-theme="dark"] .btn-occasion-print,
+html[data-theme="dark"] .occasion-card.is-greeting .btn-occasion-png,
+html[data-theme="dark"] .occasion-card.is-greeting .btn-occasion-print {
+  background: #173352 !important;
+  color: #f8fafc !important;
+  border-color: #3c6085 !important;
+}
+html[data-theme="dark"] .btn-occasion-png:hover,
+html[data-theme="dark"] .btn-occasion-print:hover {
+  background: #1f436b !important;
+  border-color: #f6dc9b !important;
+}
+html[data-theme="dark"] .occasion-card.is-greeting .occasion-pill {
+  color: #0b2239 !important;
+  background: linear-gradient(135deg, #d9a93c 0%, #fae49a 55%, #c99738 100%) !important;
+}
+
+/* 2B. Ticker Bar, Deals Alert Pill, Wisdom Card, Dropdown Menu, Utility Strip, Quick Icons */
+html[data-theme="dark"] .ticker-bar {
+  background: rgba(12, 30, 50, 0.94) !important;
+  border-color: #244161 !important;
+  color: #e8eef5 !important;
+}
+html[data-theme="dark"] .ticker-item {
+  color: #edf3f9 !important;
+}
+html[data-theme="dark"] .deals-alert-pill {
+  background: #132d48 !important;
+  color: #f6dc9b !important;
+  border-color: #c99738 !important;
+}
+html[data-theme="dark"] .deals-alert-dismiss {
+  color: #e2e8f0 !important;
+}
+html[data-theme="dark"] .wisdom-card,
+html[data-theme="dark"] .wisdom-box {
+  background: #0f243b !important;
+  color: #edf3f9 !important;
+  border-color: #2c4c6e !important;
+}
+html[data-theme="dark"] .wisdom-text,
+html[data-theme="dark"] .wisdom-ref,
+html[data-theme="dark"] .wisdom-translation {
+  color: #dbe6f2 !important;
+}
+html[data-theme="dark"] .btn-wisdom-action,
+html[data-theme="dark"] .btn-wisdom-next,
+html[data-theme="dark"] .btn-wisdom-wa {
+  background: #15314f !important;
+  color: #f6dc9b !important;
+  border-color: #335275 !important;
+}
+html[data-theme="dark"] .dropdown-menu {
+  background: #0f243b !important;
+  border-color: #2c4c6e !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45) !important;
+}
+html[data-theme="dark"] .dropdown-item {
+  color: #edf3f9 !important;
+}
+html[data-theme="dark"] .dropdown-item:hover {
+  background: #173554 !important;
+  color: #f6dc9b !important;
+}
+html[data-theme="dark"] .fx-label,
+html[data-theme="dark"] .fx-pair,
+html[data-theme="dark"] .fx-source-inline,
+html[data-theme="dark"] .fuel-pill-lbl,
+html[data-theme="dark"] .fuel-pill-pair,
+html[data-theme="dark"] .news-meta,
+html[data-theme="dark"] .form-group label {
+  color: #cbd5e1 !important;
+}
+html[data-theme="dark"] .fx-conv-rate-chip,
+html[data-theme="dark"] .fx-conv-result-box {
+  background: #132d48 !important;
+  color: #f6dc9b !important;
+  border-color: #335275 !important;
+}
+
+/* 2C. ALL Modal Cards & Sub-Sections in Dark Mode (Board, Gallery, Deals, Fuel, Harstad Guide, Archive, Membership/Donate, Encyclopedia, Guides, Admin) */
+html[data-theme="dark"] .board-card,
+html[data-theme="dark"] .board-comm-card,
+html[data-theme="dark"] .board-filter-bar,
+html[data-theme="dark"] .gallery-card,
+html[data-theme="dark"] .gallery-empty-state,
+html[data-theme="dark"] .gallery-empty-video,
+html[data-theme="dark"] .deal-ad-card,
+html[data-theme="dark"] .deal-clean-tile,
+html[data-theme="dark"] .deals-agg-box,
+html[data-theme="dark"] .deals-agg-card,
+html[data-theme="dark"] .deals-agg-visual-card,
+html[data-theme="dark"] .deals-toolbar,
+html[data-theme="dark"] .fuel-stat-card,
+html[data-theme="dark"] .fuel-station-card,
+html[data-theme="dark"] .fuel-community-banner,
+html[data-theme="dark"] .aa-card,
+html[data-theme="dark"] .hg-nc-card,
+html[data-theme="dark"] .hg-letter-card,
+html[data-theme="dark"] .hg-em-box,
+html[data-theme="dark"] .hg-quick-dial-bar,
+html[data-theme="dark"] .don-camp-card,
+html[data-theme="dark"] .bankid-gate,
+html[data-theme="dark"] .mem-welcome-hero,
+html[data-theme="dark"] .dlg-rules-card,
+html[data-theme="dark"] .dlg-ask-box,
+html[data-theme="dark"] .dlg-progress-bar,
+html[data-theme="dark"] .dlg-scholar-spotlight,
+html[data-theme="dark"] .dlg-filter-panel,
+html[data-theme="dark"] .enc-mobile-fold,
+html[data-theme="dark"] .enc-qaf-row,
+html[data-theme="dark"] .enc-qaf-reply,
+html[data-theme="dark"] .enc-enum-box,
+html[data-theme="dark"] .enc-load-more-bar,
+html[data-theme="dark"] .ig-hub-card,
+html[data-theme="dark"] .ig-proof-box,
+html[data-theme="dark"] .ig-qibla-strip,
+html[data-theme="dark"] .ig-ps-summary,
+html[data-theme="dark"] .admin-kpi-card,
+html[data-theme="dark"] .admin-tab-group,
+html[data-theme="dark"] .adm-mob-prev-wrap,
+html[data-theme="dark"] .cms-top-banner,
+html[data-theme="dark"] .cms-text-row {
+  background: #10263e !important;
+  color: #edf3f9 !important;
+  border-color: #2a496a !important;
+}
+html[data-theme="dark"] .board-section-head,
+html[data-theme="dark"] .board-comm-card-head,
+html[data-theme="dark"] .board-lead,
+html[data-theme="dark"] .aa-title,
+html[data-theme="dark"] .don-camp-title,
+html[data-theme="dark"] .fuel-stat-val,
+html[data-theme="dark"] .deal-clean-name,
+html[data-theme="dark"] .deal-clean-tile-link,
+html[data-theme="dark"] .hg-letter-head,
+html[data-theme="dark"] .hg-quick-dial-head,
+html[data-theme="dark"] .admin-kpi-val,
+html[data-theme="dark"] .admin-tab-group-title,
+html[data-theme="dark"] .adm-mob-prev-head strong,
+html[data-theme="dark"] .article-content-block h2,
+html[data-theme="dark"] .article-content-block h3,
+html[data-theme="dark"] .article-content-block h4 {
+  color: #f6dc9b !important;
+}
+html[data-theme="dark"] .board-bio,
+html[data-theme="dark"] .board-contact,
+html[data-theme="dark"] .board-comm-tasks,
+html[data-theme="dark"] .board-comm-lead,
+html[data-theme="dark"] .board-comm-lead-lbl,
+html[data-theme="dark"] .board-sec-count,
+html[data-theme="dark"] .gallery-caption,
+html[data-theme="dark"] .aa-summary,
+html[data-theme="dark"] .aa-date,
+html[data-theme="dark"] .don-camp-desc,
+html[data-theme="dark"] .don-camp-meta,
+html[data-theme="dark"] .deal-ad-teaser,
+html[data-theme="dark"] .deal-meta-dates,
+html[data-theme="dark"] .deals-agg-info,
+html[data-theme="dark"] .deals-agg-caption,
+html[data-theme="dark"] .deals-subhead,
+html[data-theme="dark"] .fuel-stat-lbl,
+html[data-theme="dark"] .fuel-age-tag,
+html[data-theme="dark"] .fuel-community-copy,
+html[data-theme="dark"] .hg-checklist,
+html[data-theme="dark"] .hg-em-lbl,
+html[data-theme="dark"] .dlg-rules-list,
+html[data-theme="dark"] .dlg-progress-meta,
+html[data-theme="dark"] .dlg-filter-lbl,
+html[data-theme="dark"] .dlg-scholars-lbl,
+html[data-theme="dark"] .enc-load-more-meta,
+html[data-theme="dark"] .ig-hero-copy,
+html[data-theme="dark"] .admin-kpi-lbl,
+html[data-theme="dark"] .adm-mob-prev-hint,
+html[data-theme="dark"] .article-content-block,
+html[data-theme="dark"] .article-content-block p,
+html[data-theme="dark"] .article-content-block li {
+  color: #dbe6f2 !important;
+}
+html[data-theme="dark"] .hg-letter-pre {
+  background: #0b1c2e !important;
+  color: #edf3f9 !important;
+  border-color: #2c4c6e !important;
+}
+html[data-theme="dark"] .board-role-badge,
+html[data-theme="dark"] .board-comm-chip,
+html[data-theme="dark"] .board-type-pill,
+html[data-theme="dark"] .aa-cat-badge,
+html[data-theme="dark"] .deal-ad-cat-pill,
+html[data-theme="dark"] .deal-clean-mini-btn,
+html[data-theme="dark"] .dlg-scholar-chip,
+html[data-theme="dark"] .dlg-read-time,
+html[data-theme="dark"] .enc-mode-btn,
+html[data-theme="dark"] .enc-doc-badge,
+html[data-theme="dark"] .enc-formula-inline,
+html[data-theme="dark"] .btn-ics-cal,
+html[data-theme="dark"] .btn-ram-card,
+html[data-theme="dark"] .btn-ram-ics,
+html[data-theme="dark"] .btn-ram-today-wa,
+html[data-theme="dark"] .ct-ref-badge,
+html[data-theme="dark"] .hg-badge {
+  background: #173352 !important;
+  color: #f1f5f9 !important;
+  border-color: #35587c !important;
+}
+html[data-theme="dark"] .alert-box.alert-success {
+  background: #0d3328 !important;
+  color: #d1fae5 !important;
+  border-color: #10b981 !important;
+}
+html[data-theme="dark"] .alert-box.alert-error {
+  background: #3b141a !important;
+  color: #fecaca !important;
+  border-color: #ef4444 !important;
+}
+html[data-theme="dark"] .hol-row-next {
+  background: rgba(201, 151, 56, 0.20) !important;
+}
+html[data-theme="dark"] .hol-badge-no,
+html[data-theme="dark"] .hol-badge-isl,
+html[data-theme="dark"] .hol-badge-sch,
+html[data-theme="dark"] .hol-badge-eid {
+  background: #173352 !important;
+  color: #fde68a !important;
+  border-color: #35587c !important;
+}
+html[data-theme="dark"] .adm-ram-ico-opt {
+  background: #132d48 !important;
+  border-color: #335275 !important;
+}
+html[data-theme="dark"] .adm-ram-ico-opt span,
+html[data-theme="dark"] .adm-eid-mix-opt span {
+  color: #f6dc9b !important;
+}
+html[data-theme="dark"] .adm-ram-ico-opt.is-selected {
+  background: #263524 !important;
+  border-color: #e2ba68 !important;
+}
+
+/* 3. AUTOMATIC THEME-ADAPTIVE TEXT COLORS FOR PRAYER CARD & SEASONAL THEMES (LIGHT & DARK!) */
+.prayer-hijri-line {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #f6dc9b;
+}
+.prayer-hijri-line small {
+  opacity: 0.86;
+  font-weight: 600;
+}
+html[data-ramadan-theme="navy_royal"] .prayer-card,
+html[data-ramadan-theme="emerald_light"] .prayer-card,
+html[data-ramadan-theme="eid_emerald"] .prayer-card {
+  color: #f8fafc !important;
+}
+html[data-ramadan-theme="navy_royal"] .prayer-card .prayer-title,
+html[data-ramadan-theme="emerald_light"] .prayer-card .prayer-title,
+html[data-ramadan-theme="eid_emerald"] .prayer-card .prayer-title,
+html[data-ramadan-theme="navy_royal"] .prayer-card .prayer-hijri-line,
+html[data-ramadan-theme="emerald_light"] .prayer-card .prayer-hijri-line,
+html[data-ramadan-theme="eid_emerald"] .prayer-card .prayer-hijri-line,
+html[data-ramadan-theme="navy_royal"] .prayer-card .digital-clock-tz,
+html[data-ramadan-theme="emerald_light"] .prayer-card .digital-clock-tz,
+html[data-ramadan-theme="eid_emerald"] .prayer-card .digital-clock-tz,
+html[data-ramadan-theme="navy_royal"] .prayer-card .weather-source-link,
+html[data-ramadan-theme="emerald_light"] .prayer-card .weather-source-link,
+html[data-ramadan-theme="eid_emerald"] .prayer-card .weather-source-link,
+html[data-ramadan-theme="navy_royal"] .prayer-card .prayer-footer a,
+html[data-ramadan-theme="emerald_light"] .prayer-card .prayer-footer a,
+html[data-ramadan-theme="eid_emerald"] .prayer-card .prayer-footer a,
+html[data-ramadan-theme="navy_royal"] .prayer-card .prayer-countdown,
+html[data-ramadan-theme="emerald_light"] .prayer-card .prayer-countdown,
+html[data-ramadan-theme="eid_emerald"] .prayer-card .prayer-countdown {
+  color: #fde68a !important;
+}
+html[data-ramadan-theme="navy_royal"] .prayer-card .prayer-date,
+html[data-ramadan-theme="emerald_light"] .prayer-card .prayer-date,
+html[data-ramadan-theme="eid_emerald"] .prayer-card .prayer-date,
+html[data-ramadan-theme="navy_royal"] .prayer-card .ws-label,
+html[data-ramadan-theme="emerald_light"] .prayer-card .ws-label,
+html[data-ramadan-theme="eid_emerald"] .prayer-card .ws-label,
+html[data-ramadan-theme="navy_royal"] .prayer-card .prayer-iqamah-note,
+html[data-ramadan-theme="emerald_light"] .prayer-card .prayer-iqamah-note,
+html[data-ramadan-theme="eid_emerald"] .prayer-card .prayer-iqamah-note,
+html[data-ramadan-theme="navy_royal"] .prayer-card .prayer-footer,
+html[data-ramadan-theme="emerald_light"] .prayer-card .prayer-footer,
+html[data-ramadan-theme="eid_emerald"] .prayer-card .prayer-footer {
+  color: rgba(248, 250, 252, 0.88) !important;
+}
+html[data-ramadan-theme="navy_royal"] .prayer-card .btn-holidays-mini,
+html[data-ramadan-theme="emerald_light"] .prayer-card .btn-holidays-mini,
+html[data-ramadan-theme="eid_emerald"] .prayer-card .btn-holidays-mini,
+html[data-ramadan-theme="navy_royal"] .prayer-card .btn-adhan-test,
+html[data-ramadan-theme="emerald_light"] .prayer-card .btn-adhan-test,
+html[data-ramadan-theme="eid_emerald"] .prayer-card .btn-adhan-test {
+  color: #fffbeb !important;
+  border-color: rgba(253, 230, 138, 0.55) !important;
+  background: rgba(255, 255, 255, 0.11) !important;
+}
+html[data-ramadan-theme="navy_royal"] .site-header .nav-link,
+html[data-ramadan-theme="emerald_light"] .site-header .nav-link,
+html[data-ramadan-theme="eid_emerald"] .site-header .nav-link,
+html[data-ramadan-theme="navy_royal"] .site-header .brand-name,
+html[data-ramadan-theme="emerald_light"] .site-header .brand-name,
+html[data-ramadan-theme="eid_emerald"] .site-header .brand-name {
+  color: #ffffff !important;
+}
+html[data-ramadan-theme="navy_royal"] .site-footer .footer-col h4,
+html[data-ramadan-theme="emerald_light"] .site-footer .footer-col h4,
+html[data-ramadan-theme="eid_emerald"] .site-footer .footer-col h4 {
+  color: #fde68a !important;
+}
+
+/* Pearl Gold Light Mode — Complete Dark-Ink & Warm-Bronze Adaptation */
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-title,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-hijri-line,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .digital-clock-tz,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .weather-source-link,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-footer a,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-countdown {
+  color: #7a520b !important;
+  text-shadow: none !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-name-wrap,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-time-wrap,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .weather-status,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-holiday-status,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .btn-adhan-toggle,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .ram-cd-day,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .ram-cd-lbl,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .ram-cd-time {
+  color: #0b2239 !important;
+  text-shadow: none !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-iqamah-note,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-hijri-line small {
+  color: #544222 !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .next-badge {
+  background: #0b2239 !important;
+  color: #f6dc9b !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .prayer-ramadan-countdown {
+  background: rgba(246, 224, 166, 0.52) !important;
+  border-color: rgba(180, 134, 45, 0.55) !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .ram-btn-glass-pill {
+  background: rgba(201, 151, 56, 0.20) !important;
+  border-color: rgba(166, 116, 20, 0.62) !important;
+  color: #0b2239 !important;
+}
+
+/* Pearl Gold DARK Mode — Warm Espresso-Bronze Banner & Prayer Card (Zero Glare!) */
+html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .ramadan-site-banner.is-theme-pearl {
+  background: radial-gradient(ellipse 65% 130% at 50% 50%, #312819 0%, #231c12 58%, #18130c 100%) !important;
+  color: #f6dc9b !important;
+  border-bottom-color: #d4a84e !important;
+}
+html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .ramadan-site-banner.is-theme-pearl .ram-sb-title {
+  color: #f6dc9b !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .ramadan-site-banner.is-theme-pearl .ram-sb-sub {
+  color: #e8dcc0 !important;
+}
+html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .ramadan-site-banner.is-theme-pearl .ram-sb-cap {
+  opacity: 0.35;
+  filter: invert(1) sepia(0.8) saturate(1.4) brightness(0.95);
+}
+html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .prayer-card {
+  background: radial-gradient(circle at 50% 0%, rgba(212, 168, 78, 0.18) 0%, transparent 48%),
+              linear-gradient(165deg, #1c170f 0%, #2a2216 55%, #17120c 100%) !important;
+  border: 1.8px solid #d4a84e !important;
+  color: #fffbeb !important;
+}
+html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .prayer-card .prayer-title,
+html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .prayer-card .prayer-hijri-line,
+html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .prayer-card .weather-source-link,
+html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .prayer-card .prayer-footer a {
+  color: #f6dc9b !important;
+}
+
+/* 4. ELEGANT MAGHRIB (IFTAR) ROW HIGHLIGHT — STRICTLY DURING RAMADAN ONLY! */
+.prayer-row.is-ramadan-iftar {
+  background: linear-gradient(90deg, rgba(217, 169, 60, 0.22) 0%, rgba(250, 224, 145, 0.12) 55%, rgba(217, 169, 60, 0.20) 100%) !important;
+  border: 1.4px solid rgba(235, 194, 96, 0.68) !important;
+  border-inline-start: 4px solid #e6be62 !important;
+  box-shadow: 0 3px 12px rgba(180, 128, 24, 0.20), inset 0 1px 0 rgba(255, 248, 220, 0.22) !important;
+}
+.prayer-row.is-ramadan-iftar .prayer-name-wrap,
+.prayer-row.is-ramadan-iftar .prayer-time-val {
+  color: #fde68a !important;
+  font-weight: 800 !important;
+}
+.ram-iftar-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: rgba(217, 169, 60, 0.28);
+  border: 1px solid rgba(253, 230, 138, 0.65);
+  color: #fffbeb;
+  letter-spacing: 0.01em;
+}
+.prayer-row.is-ramadan-iftar.next-prayer {
+  background: linear-gradient(90deg, rgba(217, 169, 60, 0.34) 0%, rgba(250, 224, 145, 0.20) 55%, rgba(217, 169, 60, 0.32) 100%) !important;
+  border-color: #f6dc9b !important;
+  box-shadow: 0 4px 16px rgba(217, 169, 60, 0.34) !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-row.is-ramadan-iftar {
+  background: linear-gradient(90deg, rgba(244, 217, 146, 0.62) 0%, rgba(255, 247, 222, 0.85) 55%, rgba(244, 217, 146, 0.56) 100%) !important;
+  border: 1.5px solid #c99738 !important;
+  border-inline-start: 4px solid #a67214 !important;
+  box-shadow: 0 3px 10px rgba(166, 114, 20, 0.14) !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-row.is-ramadan-iftar .prayer-name-wrap,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-row.is-ramadan-iftar .prayer-time-val {
+  color: #5e3a04 !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-row.is-ramadan-iftar .ram-iftar-badge {
+  background: #8c5a0a !important;
+  border-color: #8c5a0a !important;
+  color: #fffdf7 !important;
+}
+
+/* 5. ADMIN PANEL LIVE 390px MOBILE PREVIEW WIDGET */
+.adm-mob-prev-wrap {
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1.5px solid #cbd7e6;
+}
+.adm-mob-prev-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.adm-mob-prev-head strong { color: #0b2239; font-size: 0.88rem; }
+.adm-mob-prev-hint { font-size: 0.76rem; color: #475569; }
+.adm-mob-prev-mode-btns { display: flex; gap: 6px; }
+.adm-mob-phone-shell {
+  width: 100%;
+  max-width: 310px;
+  margin: 0 auto;
+  border-radius: 22px;
+  border: 4px solid #1e293b;
+  overflow: hidden;
+  background: #f4f6f9;
+  box-shadow: 0 10px 26px rgba(11, 34, 57, 0.2);
+  font-size: 0.72rem;
+}
+.adm-mob-phone-shell[data-prev-mode="dark"] { background: #081523; }
+.adm-mob-phone-shell .amp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  background: linear-gradient(120deg, #0b2239 0%, #123c69 100%);
+  color: #ffffff;
+  border-bottom: 2px solid #c99738;
+}
+.adm-mob-phone-shell .amp-brand { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 0.75rem; }
+.adm-mob-phone-shell .amp-hdr-btns span { display: inline-block; padding: 2px 6px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.35); font-size: 0.72rem; }
+.adm-mob-phone-shell .amp-banner {
+  position: relative;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 2px solid #d4a84e;
+  padding: 6px 46px;
+  text-align: center;
+  background: radial-gradient(ellipse 60% 130% at 50% 50%, #163664 0%, #071429 100%);
+  color: #f6dc9b;
+}
+.adm-mob-phone-shell .amp-cap { position: absolute; top: 0; bottom: 0; height: 100%; width: auto; max-width: 34%; object-fit: contain; }
+.adm-mob-phone-shell .amp-cap.is-l { left: 0; }
+.adm-mob-phone-shell .amp-cap.is-r { right: 0; }
+.adm-mob-phone-shell .amp-banner-txt { position: relative; z-index: 2; display: flex; flex-direction: column; line-height: 1.2; }
+.adm-mob-phone-shell .amp-banner-txt strong { font-size: 0.78rem; }
+.adm-mob-phone-shell .amp-banner-txt small { font-size: 0.62rem; opacity: 0.9; }
+.adm-mob-phone-shell .amp-orn-stage { align-items: flex-start; justify-content: space-between; padding: 0 14px 2px; margin-bottom: -6px; }
+.adm-mob-phone-shell .amp-orn-pair { display: flex; align-items: flex-start; gap: 5px; }
+.adm-mob-phone-shell .amp-orn-pair img { width: auto; height: 42px; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.42)); }
+.adm-mob-phone-shell .amp-orn-pair img:last-child { height: 30px; }
+.adm-mob-phone-shell .amp-orn-stage.is-small .amp-orn-pair img { height: 30px; }
+.adm-mob-phone-shell .amp-orn-stage.is-small .amp-orn-pair img:last-child { height: 22px; }
+.adm-mob-phone-shell .amp-orn-stage.is-eid .amp-orn-pair img { height: 34px; }
+.adm-mob-phone-shell .amp-orn-stage.is-eid .amp-orn-pair img:last-child { height: 26px; }
+.adm-mob-phone-shell .amp-prayer-card {
+  margin: 10px 10px 8px;
+  padding: 10px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #091d33 0%, #10355a 55%, #155670 100%);
+  color: #ffffff;
+  border: 1.5px solid #d4a84e;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.adm-mob-phone-shell .amp-pc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px; }
+.adm-mob-phone-shell .amp-pc-title { font-weight: 800; color: #fde68a; font-size: 0.78rem; }
+.adm-mob-phone-shell .amp-pc-hijri { font-size: 0.64rem; color: #f6dc9b; }
+.adm-mob-phone-shell .amp-pc-clock { padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,0.12); font-weight: 800; font-size: 0.72rem; }
+.adm-mob-phone-shell .amp-pc-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; border-radius: 7px; background: rgba(255,255,255,0.08); font-size: 0.7rem; }
+.adm-mob-phone-shell .amp-pc-row.is-iftar { background: linear-gradient(90deg, rgba(217,169,60,0.28) 0%, rgba(250,224,145,0.16) 100%); border: 1px solid rgba(246,220,155,0.75); border-inline-start: 3px solid #e6be62; color: #fde68a; }
+.adm-mob-phone-shell .amp-iftar-tag { font-style: normal; font-size: 0.6rem; padding: 1px 5px; border-radius: 99px; background: rgba(217,169,60,0.32); color: #fffbeb; margin-inline-start: 4px; }
+.adm-mob-phone-shell .amp-pc-ram-btn { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 3px; }
+.adm-mob-phone-shell .amp-pc-ram-btn img { filter: drop-shadow(0 3px 5px rgba(0,0,0,0.5)); }
+.adm-mob-phone-shell .amp-pc-ram-btn span { padding: 3px 10px; border-radius: 99px; background: rgba(217,169,60,0.24); border: 1px solid rgba(246,220,155,0.55); font-weight: 800; font-size: 0.68rem; }
+.adm-mob-phone-shell .amp-footer { padding: 7px 10px; text-align: center; font-size: 0.62rem; background: linear-gradient(155deg, #0b2239 0%, #123c69 100%); color: rgba(255,255,255,0.88); border-top: 2px solid #c99738; }
+.adm-mob-prev-status { text-align: center; margin-top: 6px; font-size: 0.74rem; font-weight: 700; color: #0F513D; }
+html[data-theme="dark"] .adm-mob-prev-status { color: #6ee7b7 !important; }
+.adm-mob-phone-shell[data-prev-theme="navy_royal"] .amp-header,
+.adm-mob-phone-shell[data-prev-theme="navy_royal"] .amp-footer { background: linear-gradient(120deg, #061322 0%, #0b2239 55%, #123354 100%); }
+.adm-mob-phone-shell[data-prev-theme="navy_royal"] .amp-prayer-card { background: linear-gradient(165deg, #07152a 0%, #0d2444 55%, #08182e 100%); }
+.adm-mob-phone-shell[data-prev-theme="emerald_light"] .amp-header,
+.adm-mob-phone-shell[data-prev-theme="emerald_light"] .amp-footer { background: linear-gradient(120deg, #07291f 0%, #0f513d 55%, #14664d 100%); }
+.adm-mob-phone-shell[data-prev-theme="emerald_light"] .amp-banner { background: radial-gradient(ellipse 60% 130% at 50% 50%, #14633a 0%, #072e1a 100%); }
+.adm-mob-phone-shell[data-prev-theme="emerald_light"] .amp-prayer-card { background: linear-gradient(165deg, #072c1b 0%, #0e4c30 55%, #08321e 100%); }
+.adm-mob-phone-shell[data-prev-theme="eid_emerald"] .amp-header,
+.adm-mob-phone-shell[data-prev-theme="eid_emerald"] .amp-footer { background: linear-gradient(120deg, #05322b 0%, #0a5447 55%, #0f6e5c 100%); }
+.adm-mob-phone-shell[data-prev-theme="eid_emerald"] .amp-banner { background: radial-gradient(ellipse 60% 130% at 50% 50%, #0d6960 0%, #043632 100%); }
+.adm-mob-phone-shell[data-prev-theme="eid_emerald"] .amp-prayer-card { background: linear-gradient(165deg, #04332e 0%, #0a5850 55%, #053b35 100%); }
+.adm-mob-phone-shell[data-prev-theme="pearl_gold"][data-prev-mode="light"] .amp-header,
+.adm-mob-phone-shell[data-prev-theme="pearl_gold"][data-prev-mode="light"] .amp-footer { background: linear-gradient(120deg, #fdfaf0 0%, #f5ecd6 55%, #efe2c0 100%); color: #0b2239; }
+.adm-mob-phone-shell[data-prev-theme="pearl_gold"][data-prev-mode="light"] .amp-hdr-btns span { border-color: rgba(166,116,20,0.55); color: #0b2239; }
+.adm-mob-phone-shell[data-prev-theme="pearl_gold"][data-prev-mode="light"] .amp-banner { background: radial-gradient(ellipse 65% 130% at 50% 50%, #ffffff 0%, #f1e6cc 100%); color: #7a520b; }
+.adm-mob-phone-shell[data-prev-theme="pearl_gold"][data-prev-mode="light"] .amp-prayer-card { background: linear-gradient(165deg, #fffdf7 0%, #f7efe0 55%, #f0e3c6 100%); color: #0b2239; }
+.adm-mob-phone-shell[data-prev-theme="pearl_gold"][data-prev-mode="light"] .amp-pc-title,
+.adm-mob-phone-shell[data-prev-theme="pearl_gold"][data-prev-mode="light"] .amp-pc-hijri { color: #7a520b; }
+.adm-mob-phone-shell[data-prev-theme="pearl_gold"][data-prev-mode="light"] .amp-pc-clock,
+.adm-mob-phone-shell[data-prev-theme="pearl_gold"][data-prev-mode="light"] .amp-pc-row { background: rgba(255,252,244,0.82); color: #0b2239; border: 1px solid rgba(201,151,56,0.35); }
+.adm-mob-phone-shell[data-prev-theme="pearl_gold"][data-prev-mode="light"] .amp-pc-row.is-iftar { background: rgba(244,217,146,0.62); border-color: #c99738; color: #5e3a04; }
+.adm-mob-phone-shell[data-prev-theme="pearl_gold"][data-prev-mode="light"] .amp-iftar-tag { background: #8c5a0a; color: #fffdf7; }
+.adm-mob-phone-shell[data-prev-theme="pearl_gold"][data-prev-mode="light"] .amp-pc-ram-btn span { color: #0b2239; }
+.adm-mob-phone-shell[data-prev-theme="pearl_gold"][data-prev-mode="dark"] .amp-header,
+.adm-mob-phone-shell[data-prev-theme="pearl_gold"][data-prev-mode="dark"] .amp-footer { background: linear-gradient(155deg, #1b1710 0%, #262015 55%, #31291a 100%); color: #fffbeb; }
+.adm-mob-phone-shell[data-prev-theme="pearl_gold"][data-prev-mode="dark"] .amp-banner { background: radial-gradient(ellipse 65% 130% at 50% 50%, #312819 0%, #18130c 100%); color: #f6dc9b; }
+.adm-mob-phone-shell[data-prev-theme="pearl_gold"][data-prev-mode="dark"] .amp-prayer-card { background: linear-gradient(165deg, #1c170f 0%, #2a2216 55%, #17120c 100%); color: #fffbeb; }
