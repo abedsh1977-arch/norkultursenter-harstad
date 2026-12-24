@@ -831,3 +831,208 @@ bdi[dir="ltr"],
   color: #0b2239;
   background: #ffffff;
 }
+
+/* --- nks-v11.70-official-norwegian-a4-membership-and-withdrawal-forms (monochrome ink-saving) --- */
+.nks-pf-a4 {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: #000000;
+  background: #ffffff;
+  font-size: 9.2pt;
+  line-height: 1.42;
+}
+.nks-pf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+  border-top: 2.5pt solid #0b2239;
+  border-bottom: 1.5pt solid #c99738;
+  padding-top: 7px;
+}
+.nks-pf-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nks-pf-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.nks-pf-org {
+  font-size: 13pt;
+  font-weight: 800;
+  color: #0b2239;
+}
+.nks-pf-meta {
+  font-size: 7.8pt;
+  color: #334155;
+}
+.nks-pf-doc-tag {
+  border: 1.2pt solid #0b2239;
+  padding: 3px 9px;
+  font-size: 8pt;
+  font-weight: 800;
+  color: #0b2239;
+  background: #ffffff;
+}
+.nks-pf-title {
+  text-align: center;
+  margin: 4px 0 8px;
+  font-size: 13.5pt;
+  font-weight: 800;
+  color: #0b2239;
+}
+.nks-pf-welcome {
+  border: 0.9pt solid #64748b;
+  padding: 7px 10px;
+  margin-bottom: 8px;
+  font-size: 8.6pt;
+  line-height: 1.45;
+  background: #ffffff;
+}
+.nks-pf-inst {
+  font-size: 8.4pt;
+  font-style: italic;
+  margin-bottom: 5px;
+}
+.nks-pf-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+.nks-pf-table th {
+  background: #ffffff !important;
+  color: #0b2239 !important;
+  border: 1.2pt solid #0b2239 !important;
+  padding: 5px 7px;
+  font-size: 8.6pt;
+  font-weight: 800;
+  text-align: left;
+}
+.nks-pf-table td {
+  border: 0.9pt solid #334155 !important;
+  padding: 4px 7px;
+  height: 23px;
+  font-size: 9pt;
+  color: #000000;
+}
+.nks-pf-num {
+  text-align: center;
+  font-weight: 700;
+  color: #475569;
+}
+.nks-pf-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.nks-pf-field-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+.nks-pf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nks-pf-lbl {
+  font-size: 8.2pt;
+  font-weight: 700;
+  color: #0b2239;
+}
+.nks-pf-linebox {
+  min-height: 22px;
+  border: 0.9pt solid #1e293b;
+  padding: 3px 7px;
+  font-size: 9pt;
+  font-weight: 600;
+}
+.nks-pf-charwrap {
+  display: inline-flex;
+}
+.nks-pf-charbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 24px;
+  border: 0.9pt solid #1e293b;
+  margin-right: -0.9pt;
+  font-family: monospace;
+  font-size: 9.5pt;
+  font-weight: 700;
+}
+.nks-pf-legal {
+  margin: 8px 0 12px;
+  font-size: 8.3pt;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.nks-pf-chk-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+.nks-pf-chk {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 1pt solid #0b2239;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.nks-pf-age-note {
+  font-size: 7.8pt;
+  font-style: italic;
+  color: #334155;
+  margin-top: 2px;
+}
+.nks-pf-sigs {
+  display: flex;
+  gap: 16px;
+  margin: 18px 0 12px;
+}
+.nks-pf-sig-col {
+  display: flex;
+  flex-direction: column;
+}
+.nks-pf-sig-val {
+  min-height: 22px;
+  border-bottom: 1pt solid #0b2239;
+  font-size: 9pt;
+  font-weight: 600;
+  padding-bottom: 2px;
+}
+.nks-pf-sig-line {
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #334155;
+  margin-top: 3px;
+}
+.nks-pf-footer {
+  margin-top: 10px;
+}
+.nks-pf-admin-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border: 0.8pt solid #64748b;
+  padding: 5px 8px;
+  font-size: 7.8pt;
+  margin-bottom: 6px;
+}
+.nks-pf-foot-note {
+  display: flex;
+  justify-content: space-between;
+  font-size: 7.6pt;
+  color: #475569;
+  border-top: 1.2pt solid #c99738;
+  padding-top: 4px;
+}

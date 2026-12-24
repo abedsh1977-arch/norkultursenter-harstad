@@ -1,0 +1,40 @@
+NOR KULTURSENTER HARSTAD — ENHANCED PAPER MEMBERSHIP & WITHDRAWAL FORMS (A4 NORWEGIAN PDF) + BANKID FREEZE CONTROL (v11.70)
+================================================================================================================================
+Total files: 25 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new in v11.70:
+ 1. WELCOME & APPRECIATION BANNER IN 'BECOME A MEMBER' (js/mod-membership-donate.js + js/admin-cms.js — ALL 9 LANGS):
+    - Warm welcome thanking prospective members for supporting children's activities, Quran School, and mosque activities (editable via adm-cms).
+ 2. TWO-SECTION MEMBERSHIP PORTAL (PAPER FORMS + ELECTRONIC BANKID — ALL 9 LANGS):
+    - Section 1 (Paper Membership): Improved single-page ink-saving monochrome A4 Registration Form (Innmeldingsskjema) AND Withdrawal Form (Utmeldingsskjema) with official Center Header, Logo, Org.nr. 995 361 485, fixed 4-box Postnr / 8-box Mobilnr, GDPR & Trossamfunnsloven checkboxes, 15-year signature rule, and Administration footer.
+    - Visitors inspect the full form preview in their active language (all 9 languages) with a toggle to compare the official Norwegian text, while Downloaded PDF (300 DPI) & Print (A4) are ALWAYS generated in official Norwegian (Bokmål).
+    - Optional 100% client-side 'Fill Before Printing' mode (zero server transmission / GDPR-safe) to type names & address cleanly before printing for handwritten signature.
+    - Section 2 (Electronic BankID Membership): Freezeable directly from Admin Panel (default: FROZEN) with editable 9-language notice defaulting to: 'الخدمة معطّلة لحين تسوية الإجراءات القانونية للخدمة.'
+ 3. FULL ADMIN PANEL CONTROL (js/admin-mod-governance.js + js/auth-admin.js + js/admin-cms.js):
+    - Dedicated Membership Portal card in Settings (adm-settings) with boolean Freeze toggle, 9-language auto-translated Freeze Notice, optional custom PDF overrides, and instant Live Preview button.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

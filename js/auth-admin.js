@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "11.69";
+  window.__NKS_VER_AUTH = "11.70";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -1466,6 +1466,8 @@
     }
   ];
 
+  const DEFAULT_MEMBERSHIP_FROZEN_NOTICE = {"nb": "Tjenesten er midlertidig deaktivert inntil de juridiske prosedyrene for tjenesten er ferdigstilt.", "en": "This service is temporarily disabled until the legal procedures for the service are finalized.", "ar": "الخدمة معطّلة لحين تسوية الإجراءات القانونية للخدمة.", "so": "Adeeggan si ku-meel-gaar ah ayaa loo joojiyay ilaa inta laga dhammaystirayo habraacyada sharciga ah ee adeegga.", "tr": "Hizmet, yasal prosedürler tamamlanıncaya kadar geçici olarak devre dışı bırakılmıştır.", "ku": "Ev xizmet heta ku rêkarên qanûnî yên xizmetê werin temamkirin bi demkî hatiye rawestandin.", "ur": "یہ سروس قانونی کارروائی مکمل ہونے تک عارضی طور پر معطل ہے۔", "fa": "این خدمت تا تکمیل مراحل قانونی مربوطه به‌طور موقت غیرفعال است.", "ps": "دا خدمت د قانوني پړاوونو تر بشپړېدو پورې په لنډمهاله توګه تړل شوی دی."};
+
   const DEFAULT_JANAZAH_CONFIG = {
     coordinator: "Nor Kultursenter Harstad – Janazah-komité",
     phone: "+47 900 00 000",
@@ -2056,6 +2058,18 @@
   function hydrateCommunityToolsDefaults(obj) {
     if (!obj || typeof obj !== "object") return obj;
     obj.settings = obj.settings || {};
+    if (typeof obj.settings.membershipOnlineFrozen !== "boolean") {
+      obj.settings.membershipOnlineFrozen = true;
+    }
+    if (!obj.settings.membershipFrozenNotice || typeof obj.settings.membershipFrozenNotice !== "object") {
+      obj.settings.membershipFrozenNotice = { ...DEFAULT_MEMBERSHIP_FROZEN_NOTICE };
+    } else {
+      LANGS.forEach((lc) => {
+        if (!obj.settings.membershipFrozenNotice[lc]) {
+          obj.settings.membershipFrozenNotice[lc] = DEFAULT_MEMBERSHIP_FROZEN_NOTICE[lc];
+        }
+      });
+    }
     if (!Array.isArray(obj.settings.donationCampaigns) || !obj.settings.donationCampaigns.length) {
       obj.settings.donationCampaigns = JSON.parse(JSON.stringify(DEFAULT_DONATION_CAMPAIGNS));
     }
@@ -2778,7 +2792,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.69" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.70" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3770,7 +3784,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=11.69";
+      lnk.href = "css/admin-panel.css?v=11.70";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3781,12 +3795,12 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=11.69")
+          : loadScript("js/firebase-cloud-ext.js?v=11.70")
       );
     };
     // Load cloud storage extension in parallel WITHOUT blocking Admin Panel paint!
     loadCloudExt().catch(() => {});
-    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.69").then((okPanel) => {
+    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.70").then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;
@@ -3881,7 +3895,7 @@
   }
 
   window.__NKS_ADM_BRIDGE = {
-    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice, logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive, cleanupOrphanCloudUrls,
+    LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, DEFAULT_MEMBERSHIP_FROZEN_NOTICE, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice, logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive, cleanupOrphanCloudUrls,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
     clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, isolateLtrTokens, isolateLtrHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
@@ -4568,7 +4582,7 @@
     normalizeNorwayPhone, applyLogoWatermark, needsOverlayWatermark, watermarkImgHtml, autoTranslateToAllLangs, translateOneLang, translateBatchOneLang, getLastTranslateReport, resetTranslateReport, formatTranslateWarning,
     ABOUT_CENTER_I18N, looksLikeNorwegianAbout,
     MOSQUE_PAGE_I18N, looksLikeNorwegianMosque,
-    DEFAULT_MOSQUE_RENOVATION
+    DEFAULT_MOSQUE_RENOVATION, DEFAULT_MEMBERSHIP_FROZEN_NOTICE
   };
 
   window.NKS_ADMIN = {

@@ -1101,7 +1101,7 @@
     }
 
     const safeUrl = core().safeMediaUrl || ((x) => x);
-    const curLogo = cms.brandLogo ? safeUrl(cms.brandLogo) : "images/logo-main.png?v=11.69";
+    const curLogo = cms.brandLogo ? safeUrl(cms.brandLogo) : "images/logo-main.png?v=11.70";
     const privDef = (window.NKS_PRIVACY_HTML && (window.NKS_PRIVACY_HTML[lang] || window.NKS_PRIVACY_HTML.nb)) || "";
     const privCur = (cms.privacyHtml && pickLang(cms.privacyHtml, lang)) || privDef;
     const hasPrivOv = Boolean(cms.privacyHtml && Object.keys(cms.privacyHtml).length);
@@ -1143,6 +1143,9 @@
       { key: "sentOk", label: "Contact Confirmation Message", defVal: ctDef.sentOk }
     ];
     const mpFields = [
+      { key: "welcomeTitle", label: "Membership Welcome Title", defVal: mpDef.welcomeTitle },
+      { key: "welcomeBody", label: "Membership Welcome & Appreciation Text", defVal: mpDef.welcomeBody, multiline: true },
+      { key: "submitWhereBody", label: "Paper Form Submission Instructions", defVal: mpDef.submitWhereBody, multiline: true },
       { key: "confirmRegBtn", label: "Membership Confirm Button", defVal: mpDef.confirmRegBtn },
       { key: "confirmWBtn", label: "Withdraw Confirm Button", defVal: mpDef.confirmWBtn }
     ];
