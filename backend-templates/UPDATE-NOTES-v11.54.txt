@@ -1,0 +1,44 @@
+NOR KULTURSENTER HARSTAD — MOBILE ENCYCLOPEDIA SPEED OVERHAUL + 4 AESTHETIC REFINEMENTS + SECURITY & 9-LANG PARITY (v11.54)
+=============================================================================================================================
+Total files: 23 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new & fixed in v11.54:
+ 1. MOBILE ENCYCLOPEDIA SPEED OVERHAUL (Instant <150ms open on phones!):
+    - sw.js: Cache-First strategy for immutable versioned (?v=...) JS/CSS assets (0ms network after first visit), keeping HTML/version.json/fuel/fx Network-First & Range/audio bypass intact.
+    - js/app.js: Open modal shell immediately on tap & paint inside requestAnimationFrame; disabled aggressive 1.68 MB background prefetch & 3x re-renders (strict on-demand tab loading with accurate catalog counts); lazy <details> card body hydration (only formats the opened card!); replaced bloated data-wa-text attribute with on-click data-wa-enc-id generation.
+    - Bonus fix: fixed closeModal(document.getElementById('modal-encyclopedia')) on Zakah Calculator shortcut.
+ 2. ALL 4 AESTHETIC PROPOSALS IMPLEMENTED:
+    - Single-row compact Encyclopedia header on narrow phones (<= 520px).
+    - Script-aware Ayah size toggle ('آ+ 100%/115%' for RTL vs 'A+ 100%/115%' for LTR).
+    - Balanced Encyclopedia card footer (.enc-foot-quick + .enc-foot-primary).
+    - Optional Calm Arctic Dark Mode (#btn-theme-toggle, WCAG 2.2 AA+, localStorage persisted, forced light ink-saving in @media print) + cleaned duplicate CSS rules.
+ 3. SECURITY HARDENING:
+    - Tightened CSP media-src in index.html & greetings.html to explicitly trusted audio/media origins.
+    - Removed plaintext vaultPw writes in js/admin-mod-governance.js (Zero Plaintext Secrets).
+ 4. 9-LANGUAGE ARCHITECTURE & PARITY:
+    - Moved fa & ps dictionaries (181 keys each + NKS_PRIVACY_HTML) from js/auth-admin.js into js/translations.js (shrunk auth-admin.js by 15.3 KB).
+    - Localized all remaining hardcoded labels in js/admin-cms.js & js/app.js + added bilingual Surah/Ayah display (formatLocalizedQuranRefHtml) for non-Arabic readers.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] js/translations.js

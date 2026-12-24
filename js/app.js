@@ -15,7 +15,7 @@
    - BankID-First Membership Portal (18+ Family Member Rule via DDMMYY + Withdrawal)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_APP = "11.53";
+  window.__NKS_VER_APP = "11.54";
   const U = window.NKS_UTILS;
   const S = window.NKS_STORE;
   const safeMediaUrl = (u, fb) => (U && typeof U.safeMediaUrl === "function") ? U.safeMediaUrl(u, fb || "") : String(u || fb || "");
@@ -39,7 +39,7 @@
   }
 
   function nksIcoImg(iconKey, cls) {
-    return `<img src="images/icon-${iconKey}.png?v=11.53" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
+    return `<img src="images/icon-${iconKey}.png?v=11.54" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
   }
 
   function getSiteCms() {
@@ -173,8 +173,20 @@
         if (loaded && id === "modal-gallery") renderModalContent("modal-gallery");
       });
     }
-    renderModalContent(id);
-    el.classList.add("open");
+    if (id === "modal-encyclopedia") {
+      el.classList.add("open");
+      const _eb = document.getElementById("encyclopedia-modal-body");
+      if (_eb && !_eb.children.length) {
+        const _fbLbl = (ENCYCLOPEDIA_NAV_FALLBACK[currentLang] || ENCYCLOPEDIA_NAV_FALLBACK.nb).iconLabel;
+        _eb.innerHTML = buildEncyclopediaSkeletonHtml(_fbLbl);
+      }
+      requestAnimationFrame(() => {
+        if (el.classList.contains("open")) renderModalContent(id);
+      });
+    } else {
+      renderModalContent(id);
+      el.classList.add("open");
+    }
     // Accessibility: focus the modal dialog close button or first focusable element
     setTimeout(() => {
       const firstBtn = el.querySelector(".modal-close, button, [href], input, select, textarea");
@@ -736,7 +748,7 @@
       icon: s.icon,
       cat: s.cat,
       url: s.url,
-      defaultImage: DEAL_IMAGE_MAP[s.id] || "images/deals/deal-local-default.webp?v=11.53"
+      defaultImage: DEAL_IMAGE_MAP[s.id] || "images/deals/deal-local-default.webp?v=11.54"
     }));
   };
 
@@ -763,20 +775,20 @@
   };
 
   const DEAL_IMAGE_MAP = {
-    wk_etilbudsavis: "images/deals/deal-etilbudsavis.webp?v=11.53",
-    wk_mattilbud: "images/deals/deal-mattilbud.webp?v=11.53",
-    wk_rema: "images/deals/deal-rema.webp?v=11.53",
-    wk_kiwi: "images/deals/deal-kiwi.webp?v=11.53",
-    wk_extra: "images/deals/deal-extra.webp?v=11.53",
-    wk_coop: "images/deals/deal-coop.webp?v=11.53",
-    wk_joker: "images/deals/deal-joker.webp?v=11.53",
-    wk_europris: "images/deals/deal-europris.webp?v=11.53",
-    wk_elkjop: "images/deals/deal-elkjop.webp?v=11.53",
-    wk_bunnpris: "images/deals/deal-bunnpris.webp?v=11.53",
-    wk_coop_mega: "images/deals/deal-coop-mega.webp?v=11.53",
-    wk_coop_marked: "images/deals/deal-coop-marked.webp?v=11.53",
-    wk_clas_ohlson: "images/deals/deal-clas-ohlson.webp?v=11.53",
-    wk_spar: "images/deals/deal-spar.webp?v=11.53"
+    wk_etilbudsavis: "images/deals/deal-etilbudsavis.webp?v=11.54",
+    wk_mattilbud: "images/deals/deal-mattilbud.webp?v=11.54",
+    wk_rema: "images/deals/deal-rema.webp?v=11.54",
+    wk_kiwi: "images/deals/deal-kiwi.webp?v=11.54",
+    wk_extra: "images/deals/deal-extra.webp?v=11.54",
+    wk_coop: "images/deals/deal-coop.webp?v=11.54",
+    wk_joker: "images/deals/deal-joker.webp?v=11.54",
+    wk_europris: "images/deals/deal-europris.webp?v=11.54",
+    wk_elkjop: "images/deals/deal-elkjop.webp?v=11.54",
+    wk_bunnpris: "images/deals/deal-bunnpris.webp?v=11.54",
+    wk_coop_mega: "images/deals/deal-coop-mega.webp?v=11.54",
+    wk_coop_marked: "images/deals/deal-coop-marked.webp?v=11.54",
+    wk_clas_ohlson: "images/deals/deal-clas-ohlson.webp?v=11.54",
+    wk_spar: "images/deals/deal-spar.webp?v=11.54"
   };
 
   const DEALS_EXTRA_I18N = {
@@ -937,13 +949,13 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=11.53" class="wa-ico-img" alt="" />';
+    return '<img src="images/icon-whatsapp.png?v=11.54" class="wa-ico-img" alt="" />';
   }
   function printIconImgHtml() {
-    return '<img src="images/icon-print.png?v=11.53" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-print.png?v=11.54" class="act-ico-img" alt="" />';
   }
   function calIconImgHtml() {
-    return '<img src="images/icon-calendar.png?v=11.53" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-calendar.png?v=11.54" class="act-ico-img" alt="" />';
   }
 
   function updateWaIcsLabels() {
@@ -1518,7 +1530,7 @@
           <div class="deals-subhead">${U.escapeHtml(xui.aggHead)}</div>
           <div class="deals-clean-grid is-agg-2col">
             ${aggStores.map(st => {
-              const logoSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=11.53";
+              const logoSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=11.54";
               return `
                 <article class="deal-clean-tile is-agg-tile">
                   <a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="deal-clean-tile-link" aria-label="${U.escapeHtml(st.name)}">
@@ -1557,7 +1569,7 @@
           `🏛️ ${U.tMain("brandName")} – Harstad`,
           `🌐 ${directUrl}`
         ].filter(Boolean).join("\n");
-        const bannerSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=11.53";
+        const bannerSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=11.54";
         return `
           <article class="deal-clean-tile ${isFav ? "is-deal-fav" : ""}">
             <div class="deal-clean-tile-actions">
@@ -1617,7 +1629,7 @@
           `🌐 ${origin}`
         ].filter(Boolean).join("\n");
         const isHl = highlightedDealId && highlightedDealId === d.id;
-        const localImg = U.safeMediaUrl(d.image || "") || "images/deals/deal-local-default.webp?v=11.53";
+        const localImg = U.safeMediaUrl(d.image || "") || "images/deals/deal-local-default.webp?v=11.54";
         return `
           <article class="deal-card deal-ad-card ${isHl ? "is-highlighted" : ""} ${isFav ? "is-deal-fav" : ""}" data-deal-card-id="${U.escapeHtml(d.id)}">
             <div class="deal-ad-banner-wrap">
@@ -2107,7 +2119,7 @@
             <td>
               <div class="nks-print-header">
                 <div class="nks-print-header-main">
-                  <img src="images/logo-main.png?v=11.53" class="print-brand-logo print-keep-color" alt="Nor Kultursenter Harstad" width="44" height="44" loading="eager" decoding="sync" />
+                  <img src="images/logo-main.png?v=11.54" class="print-brand-logo print-keep-color" alt="Nor Kultursenter Harstad" width="44" height="44" loading="eager" decoding="sync" />
                   <div style="min-width:0;flex:1;">
                     <h2 class="nks-print-head-title">${U.escapeHtml(title)}</h2>
                     <div class="nks-print-head-sub">${U.escapeHtml(subLine)}</div>
@@ -2422,7 +2434,7 @@
   <base href="${U.escapeHtml(baseHref)}" />
   <title></title>
   <link rel="stylesheet" href="${fontsHref}" />
-  <link rel="stylesheet" href="css/print.css?v=11.53" />
+  <link rel="stylesheet" href="css/print.css?v=11.54" />
 </head>
 <body class="nks-print-sandbox ${isMonthly ? "is-monthly-print" : ""}">${pr.innerHTML}</body>
 </html>`);
@@ -2490,8 +2502,8 @@
       const isRtl = (pr.querySelector("[dir]") && pr.querySelector("[dir]").getAttribute("dir") === "rtl") || isRtlLangCode(currentLang);
       const fontFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
       const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
-      const logoIm = await loadImgForPdfCanvas("images/logo-main.png?v=11.53");
-      const wmIm = await loadImgForPdfCanvas("images/watermark-shield.png?v=11.53");
+      const logoIm = await loadImgForPdfCanvas("images/logo-main.png?v=11.54");
+      const wmIm = await loadImgForPdfCanvas("images/watermark-shield.png?v=11.54");
       const safeName = (String(fileName || "NKS-Harstad-Document").replace(/[^A-Za-z0-9._-]+/g, "-") + (String(fileName || "").toLowerCase().endsWith(".pdf") ? "" : ".pdf"));
       const directUrlStr = String((opts && opts.directUrl) || (pr.querySelector(".nks-print-footer-url") && pr.querySelector(".nks-print-footer-url").textContent) || "https://norkultursenter.no/").trim();
       const pagesOut = [];
@@ -2966,7 +2978,7 @@
       im.onerror = () => resolve(null);
       im.src = src;
     });
-    const logoIm = await loadImg("images/logo-main.png?v=11.53");
+    const logoIm = await loadImg("images/logo-main.png?v=11.54");
     if (logoIm) {
       const logoSize = 122;
       const lx = isRtl ? hdrX + hdrW - 18 - logoSize : hdrX + 18;
@@ -3382,7 +3394,7 @@
       const pTitle = kSet[0] ? pickPillarLangOrDefault(pl.title, kSet[0]) : U.pickLang(pl.title, currentLang);
       const pDesc = kSet[1] ? pickPillarLangOrDefault(pl.desc, kSet[1]) : U.pickLang(pl.desc, currentLang);
       const pBtn = kSet[2] ? pickPillarLangOrDefault(pl.btnLabel, kSet[2]) : U.pickLang(pl.btnLabel, currentLang);
-      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=11.53" : pl.icon) || "images/icon-about.png?v=11.53";
+      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=11.54" : pl.icon) || "images/icon-about.png?v=11.54";
       return `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
         <div class="pillar-main-row">
@@ -3391,7 +3403,7 @@
             <p dir="auto">${U.escapeHtml(pDesc)}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${safeImg(iconRaw, "images/icon-about.png?v=11.53")}" alt="" loading="lazy" />
+            <img src="${safeImg(iconRaw, "images/icon-about.png?v=11.54")}" alt="" loading="lazy" />
           </div>
         </div>
         <div class="pillar-footer-row">
@@ -3747,7 +3759,7 @@
       [[86, 86], [W - 86, 86], [86, H - 86], [W - 86, H - 86]].forEach(([sx, sy]) => drawStar(sx, sy, 20, 9, starCol));
 
       // 3. Center Logo + Brand Header
-      const logoIm = await loadImgForPdfCanvas("images/logo-main.png?v=11.53");
+      const logoIm = await loadImgForPdfCanvas("images/logo-main.png?v=11.54");
       if (logoIm) {
         ctx.drawImage(logoIm, W / 2 - 58, 86, 116, 116);
       }
@@ -3872,7 +3884,7 @@ https://norkultursenter.no/` });
           <p class="occasion-msg ${isLong ? "is-clamped" : ""}">${U.escapeHtml(msgStr)}</p>
           ${isLong ? `<button type="button" class="occasion-read-toggle" data-more="${U.escapeHtml(gx.more)}" data-less="${U.escapeHtml(gx.less)}" aria-expanded="false">${U.escapeHtml(gx.more)}</button>` : ""}
           <div class="occasion-foot">
-            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.53" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" /><span>${U.escapeHtml(item.date || "")}</span></span>
+            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.54" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" /><span>${U.escapeHtml(item.date || "")}</span></span>
             <div class="occasion-card-actions">
               <button type="button" class="btn-occasion-print" data-gr-print="${U.escapeHtml(item.id)}" title="${U.escapeHtml(gx.printTitle)}" aria-label="${U.escapeHtml(gx.printTitle)}">${U.escapeHtml(gx.printBtn)}</button>
               <button type="button" class="btn-occasion-png" data-gr-png="${U.escapeHtml(item.id)}" title="${U.escapeHtml(gx.pngTitle)}" aria-label="${U.escapeHtml(gx.pngTitle)}">${U.escapeHtml(gx.pngBtn)}</button>
@@ -5232,7 +5244,7 @@ https://norkultursenter.no/` });
   // =========================================================================
   // 4C. AUTOMATIC PRAYER-TIME ADHAN ENGINE (audio/athan.mp3 + 9 Languages)
   // =========================================================================
-  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=11.53";
+  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=11.54";
   const ADHAN_SILENT_WAV = "data:audio/wav;base64,UklGRmQBAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
   const ADHAN_PREF_KEY = "nks_adhan_enabled_v1";
   const ADHAN_LAST_KEY = "nks_adhan_last_played_v1";
@@ -5474,7 +5486,7 @@ https://norkultursenter.no/` });
       const pName = U.tMain(prayerKey);
       const n = new Notification(ui.notifTitle.replace("{p}", pName), {
         body: ui.notifBody.replace("{p}", pName).replace("{t}", timeStr || ""),
-        icon: "images/logo-main.png?v=11.53",
+        icon: "images/logo-main.png?v=11.54",
         tag: `nks-adhan-${prayerKey}`
       });
       n.onclick = () => { try { window.focus(); } catch {} };
@@ -6509,7 +6521,7 @@ https://norkultursenter.no/` });
         </div>
         <div class="news-body">
           <div class="news-meta">
-            <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.53" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+            <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.54" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
             ${pdfBadge}
           </div>
           <h3 class="news-card-title">${U.escapeHtml(titleStr)}</h3>
@@ -6671,7 +6683,7 @@ https://norkultursenter.no/` });
       bodyEl.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:0.85rem;color:var(--ink-muted);">
           <span class="board-role-badge">${U.escapeHtml(getCategoryLabel(item.category))}</span>
-          <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.53" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+          <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.54" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
         </div>
         <div class="article-inline-img-wrap" style="margin-top:0;">
           <img src="${safeImg(item.image, "images/mosque-exterior.jpg")}" class="inline-photo" alt="" />
@@ -6765,7 +6777,7 @@ https://norkultursenter.no/` });
     const headerHtml = `
       <div class="mp-a4-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0b2239;padding-bottom:8px;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <img src="images/logo-main.png?v=11.53" style="width:60px;height:60px;object-fit:contain;" />
+          <img src="images/logo-main.png?v=11.54" style="width:60px;height:60px;object-fit:contain;" />
           <div>
             <h4 style="margin:0;font-size:1.12rem;color:#0b2239;">${U.escapeHtml(U.tMain("prayerTitle"))} — ${U.escapeHtml(monthTitle)}</h4>
             <div style="font-size:0.88rem;color:#8a6116;font-weight:700;margin-top:2px;">🌙 ${U.escapeHtml(hijriRange)} • 🕌 ${U.escapeHtml(U.tMain("jumuah"))}: ${U.escapeHtml(jumuahTime)}</div>
@@ -8894,7 +8906,7 @@ https://norkultursenter.no/` });
     const closeBtn = document.getElementById("gallery-lightbox-close");
 
     const cap = U.pickLang(item.caption, currentLang) || "Nor Kultursenter Harstad";
-    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=11.53") : item.src;
+    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=11.54") : item.src;
 
     if (headTxt) headTxt.textContent = gUi.lightboxTitle;
     if (imgEl) {
@@ -9010,12 +9022,12 @@ https://norkultursenter.no/` });
       }
       gridEl.innerHTML = items.map((p, idx) => {
         const cap = U.pickLang(p.caption, currentLang) || "Nor Kultursenter Harstad";
-        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=11.53") : p.src;
+        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=11.54") : p.src;
         return `
         <div class="gallery-card">
           <button type="button" class="gallery-media-btn" data-gal-lightbox-idx="${idx}" aria-label="${U.escapeHtml(gUi.viewPhoto + ": " + cap)}">
             <div class="gallery-media-wrap">
-              <img ${respImgAttrs(safeSrc, "images/logo-main.png?v=11.53", "(max-width: 640px) 90vw, 360px", { width: 400, height: 260 })} alt="${U.escapeHtml(cap)}" />
+              <img ${respImgAttrs(safeSrc, "images/logo-main.png?v=11.54", "(max-width: 640px) 90vw, 360px", { width: 400, height: 260 })} alt="${U.escapeHtml(cap)}" />
               ${U.watermarkImgHtml(p.src, p.cleanWatermark)}
             </div>
           </button>
@@ -9673,7 +9685,7 @@ https://norkultursenter.no/` });
             <div class="aa-card-top">
               <span class="aa-year-pill">${U.escapeHtml(d.year || "—")}</span>
               <span class="aa-cat-badge cat-${U.escapeHtml(d.category || "annual_report")}">${U.escapeHtml(catLbl)}</span>
-              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=11.53" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
+              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=11.54" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
             </div>
             <h4 class="aa-title">${U.escapeHtml(titleTxt)}</h4>
             ${sumTxt ? `<p class="aa-summary">${U.escapeHtml(sumTxt)}</p>` : ""}
@@ -9713,7 +9725,7 @@ https://norkultursenter.no/` });
       const contentHtml = resolveAboutPageHtml();
       panelHtml = `
         <div style="text-align:center;margin-bottom:14px;">
-          <img src="images/logo-main.png?v=11.53" alt="Logo" width="88" height="88" loading="lazy" decoding="async" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
+          <img src="images/logo-main.png?v=11.54" alt="Logo" width="88" height="88" loading="lazy" decoding="async" style="width:88px;height:88px;border-radius:14px;margin:0 auto 10px;border:2px solid var(--gold);" />
         </div>
         <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(contentHtml)}</div>
         ${showArchive ? `
@@ -10142,7 +10154,7 @@ https://norkultursenter.no/` });
     if (_bylawsLoadPromise) return _bylawsLoadPromise;
     _bylawsLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/bylaws.js?v=11.53";
+      s.src = "js/bylaws.js?v=11.54";
       s.onload = () => {
         const ok = !!window.NKS_BYLAWS;
         if (ok) patchBylawsAdoptionDateEverywhere();
@@ -10826,10 +10838,10 @@ https://norkultursenter.no/` });
     if (isEncModuleReady(modKey)) return Promise.resolve(true);
     if (_encModPromises[modKey]) return _encModPromises[modKey];
     const fileMap = {
-      core: "js/encyclopedia-data.js?v=11.53",
-      dialogue: "js/encyclopedia-dialogue.js?v=11.53",
-      science: "js/encyclopedia-miracles-science.js?v=11.53",
-      lang: "js/encyclopedia-miracles-lang.js?v=11.53"
+      core: "js/encyclopedia-data.js?v=11.54",
+      dialogue: "js/encyclopedia-dialogue.js?v=11.54",
+      science: "js/encyclopedia-miracles-science.js?v=11.54",
+      lang: "js/encyclopedia-miracles-lang.js?v=11.54"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(true);
@@ -10856,37 +10868,9 @@ https://norkultursenter.no/` });
   }
 
   function scheduleEncBackgroundPrefetch() {
-    if (_encBgPrefetchStarted) return;
+    // v11.54 Mobile Speed Optimization: Strictly load dialogue/science/lang on-demand when clicked or searched
+    // instead of auto-downloading 1.68 MB & re-rendering 3 times right after opening on mobile!
     _encBgPrefetchStarted = true;
-    // Skip aggressive prefetch on Save-Data or slow 2G connections
-    try {
-      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-      if (conn && (conn.saveData || /2g/i.test(String(conn.effectiveType || "")))) return;
-    } catch {}
-    const runNext = (queue) => {
-      if (!queue.length) return;
-      const mod = queue.shift();
-      const step = () => {
-        if (isEncModuleReady(mod)) { runNext(queue); return; }
-        loadEncModule(mod).then((ok) => {
-          if (ok) {
-            const modalEl = document.getElementById("modal-encyclopedia");
-            const activeEl = document.activeElement;
-            const isTyping = activeEl && (activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA");
-            if (modalEl && modalEl.classList.contains("open") && !encActiveGuide && !isTyping && encActiveCat === "all") {
-              renderEncyclopediaModal();
-            }
-          }
-          runNext(queue);
-        });
-      };
-      if (typeof window.requestIdleCallback === "function") {
-        window.requestIdleCallback(step, { timeout: 1400 });
-      } else {
-        setTimeout(step, 350);
-      }
-    };
-    runNext(["dialogue", "science", "lang"]);
   }
 
   function ensureEncyclopediaLoaded() {
@@ -10917,7 +10901,7 @@ https://norkultursenter.no/` });
     if (_igLoadPromise) return _igLoadPromise;
     _igLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/interactive-guides.js?v=11.53";
+      s.src = "js/interactive-guides.js?v=11.54";
       s.onload = () => resolve(!!(window.NKS_INTERACTIVE_GUIDES && window.NKS_INTERACTIVE_GUIDES.renderInto));
       s.onerror = () => { _igLoadPromise = null; resolve(false); };
       document.head.appendChild(s);
@@ -10953,9 +10937,9 @@ https://norkultursenter.no/` });
           <p>${U.escapeHtml(fb.s)}</p>
         </div>
         <div class="ig-hub-grid">
-          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=11.53" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
-          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=11.53" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
-          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=11.53" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
+          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=11.54" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
+          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=11.54" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
+          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=11.54" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
         </div>
       </div>`;
   }
@@ -11511,7 +11495,7 @@ https://norkultursenter.no/` });
       ${topTabsHtml}
       ${zkPrefillHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=11.53" alt="Vipps" width="66" height="66" loading="lazy" decoding="async" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=11.54" alt="Vipps" width="66" height="66" loading="lazy" decoding="async" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -11626,7 +11610,7 @@ https://norkultursenter.no/` });
     const coverHtml = `
       <div class="nks-booklet-cover">
         <div>
-          <img src="images/logo-main.png?v=11.53" class="nks-booklet-cover-logo print-keep-color" alt="${U.escapeHtml(orgName)}" width="92" height="92" loading="eager" decoding="sync" />
+          <img src="images/logo-main.png?v=11.54" class="nks-booklet-cover-logo print-keep-color" alt="${U.escapeHtml(orgName)}" width="92" height="92" loading="eager" decoding="sync" />
           <div class="nks-booklet-cover-org">${U.escapeHtml(orgName)}</div>
           <div class="nks-booklet-cover-sub">${U.escapeHtml(orgAddr)} • ${U.escapeHtml(orgNr)}</div>
         </div>
@@ -11667,7 +11651,47 @@ https://norkultursenter.no/` });
     });
   };
 
-  function resolveEncEntryDeepLink(it) {
+  const ENC_LOAD_ERR_9 = {
+    nb: { enc: "⚠️ Kunne ikke laste leksikondata. Vennligst oppdater siden.", ig: "⚠️ Kunne ikke laste interaktive guider. Vennligst oppdater siden." },
+    en: { enc: "⚠️ Could not load encyclopedia data. Please refresh.", ig: "⚠️ Could not load interactive guides. Please refresh." },
+    ar: { enc: "⚠️ تعذّر تحميل بيانات الموسوعة. يرجى تحديث الصفحة.", ig: "⚠️ تعذّر تحميل الأدلة التفاعلية. يرجى تحديث الصفحة." },
+    ur: { enc: "⚠️ انسائیکلوپیڈیا کا ڈیٹا لوڈ نہ ہو سکا۔ براہِ کرم صفحہ ریفریش کریں۔", ig: "⚠️ انٹرایکٹو گائیڈز لوڈ نہ ہو سکے۔ براہِ کرم صفحہ ریفریش کریں۔" },
+    fa: { enc: "⚠️ بارگذاری داده‌های دانشنامه ممکن نشد. لطفاً صفحه را تازه‌سازی کنید.", ig: "⚠️ بارگذاری راهنماهای تعاملی ممکن نشد. لطفاً صفحه را تازه‌سازی کنید." },
+    ps: { enc: "⚠️ د پوهنغونډ معلومات بار نه شول. مهرباني وکړئ پاڼه تازه کړئ.", ig: "⚠️ تعاملي لارښودونه بار نه شول. مهرباني وکړئ پاڼه تازه کړئ." },
+    so: { enc: "⚠️ Lama soo dejin karin xogta qaamuuska. Fadlan cusboonaysii bogga.", ig: "⚠️ Lama soo dejin karin hagayaasha. Fadlan cusboonaysii bogga." },
+    tr: { enc: "⚠️ Ansiklopedi verileri yüklenemedi. Lütfen sayfayı yenileyin.", ig: "⚠️ Etkileşimli rehberler yüklenemedi. Lütfen sayfayı yenileyin." },
+    ku: { enc: "⚠️ Daneyên ansîklopediyê nehatin barkirin. Ji kerema xwe rûpelê nû bikin.", ig: "⚠️ Rêberên înteraktîf nehatin barkirin. Ji kerema xwe rûpelê nû bikin." }
+  };
+
+  const THEME_TOGGLE_9 = {
+    nb: { toDark: "Bytt til mørk modus (skånsom om vinteren)", toLight: "Bytt til lys modus" },
+    en: { toDark: "Switch to Dark Mode", toLight: "Switch to Light Mode" },
+    ar: { toDark: "التبديل إلى الوضع الليلي الهادئ", toLight: "التبديل إلى الوضع النهاري" },
+    ur: { toDark: "ڈارک موڈ آن کریں", toLight: "لائٹ موڈ آن کریں" },
+    fa: { toDark: "فعال‌سازی حالت شب", toLight: "فعال‌سازی حالت روز" },
+    ps: { toDark: "د شپې حالت فعال کړئ", toLight: "د ورځې حالت فعال کړئ" },
+    so: { toDark: "U beddel qaabka habeenka", toLight: "U beddel qaabka maalinta" },
+    tr: { toDark: "Karanlık moda geç", toLight: "Aydınlık moda geç" },
+    ku: { toDark: "Biguherîne moda tarî", toLight: "Biguherîne moda ronî" }
+  };
+
+  const QURAN_BOOK_NAME_9 = {
+    nb: "Koranen", en: "Quran", ar: "", ur: "قرآن", fa: "قرآن", ps: "قرآن", so: "Quraanka", tr: "Kur'an", ku: "Quran"
+  };
+
+  function formatLocalizedQuranRefHtml(qRef, lang) {
+    const raw = String(qRef || "").trim();
+    if (!raw) return "";
+    const arSpan = `<span dir="rtl" lang="ar">${U.escapeHtml(raw)}</span>`;
+    if (lang === "ar") return arSpan;
+    const nums = [];
+    raw.replace(/(\d{1,3}:\d{1,3}(?:[–-]\d{1,3})?)/g, (_, m) => { if (!nums.includes(m)) nums.push(m); return ""; });
+    if (!nums.length) return arSpan;
+    const bkLbl = QURAN_BOOK_NAME_9[lang] || "Quran";
+    return `<span class="enc-qref-num" dir="ltr">${U.escapeHtml(bkLbl)} ${U.escapeHtml(nums.join(", "))}</span> <span class="enc-qref-sep">•</span> ${arSpan}`;
+  }
+
+    function resolveEncEntryDeepLink(it) {
     const cat = (it && it.cat) || "";
     const modeMap = {
       scientific_miracles: "science",
@@ -12110,7 +12134,7 @@ https://norkultursenter.no/` });
           ensureInteractiveGuidesLoaded().then((ok) => {
             const m = document.getElementById("modal-encyclopedia");
             if (ok && m && m.classList.contains("open")) renderEncyclopediaModal();
-            else if (!ok) body.innerHTML = `<div class="alert-box alert-warn">⚠️ Could not load interactive guides. Please refresh.</div>`;
+            else if (!ok) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).ig)}</div>`;
           });
           return;
         }
@@ -12136,7 +12160,7 @@ https://norkultursenter.no/` });
           const m = document.getElementById("modal-encyclopedia");
           if (m && m.classList.contains("open")) renderEncyclopediaModal();
         } else {
-          body.innerHTML = `<div class="alert-box alert-warn">⚠️ Could not load encyclopedia data. Please refresh.</div>`;
+          body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
         }
       });
       return;
@@ -12219,10 +12243,14 @@ https://norkultursenter.no/` });
     const showEnumsTable = showNorth && (encActiveCat === "north_norway" || (q && filteredEnums.length > 0));
 
     const catOrder = ["all", ...(showDialogue ? ["dialogue_apologetics"] : []), ...(showSciMiracles ? ["scientific_miracles"] : []), ...(showLangMiracles ? ["linguistic_miracles"] : []), ...(showFound ? ["foundations"] : []), ...(showNorth ? ["north_norway"] : []), "islam_pillars", "iman_pillars", "worship", "family_ethics"];
+    const knownLazyCounts = { dialogue_apologetics: 42, scientific_miracles: 14, linguistic_miracles: 52 };
     const catCounts = {};
     catOrder.forEach(c => {
-      catCounts[c] = c === "all" ? allEntries.length : allEntries.filter(e => e.cat === c).length;
+      if (c === "all") return;
+      const loadedCnt = allEntries.filter(e => e.cat === c).length;
+      catCounts[c] = loadedCnt > 0 ? loadedCnt : (knownLazyCounts[c] || 0);
     });
+    catCounts.all = catOrder.filter(c => c !== "all").reduce((acc, c) => acc + (catCounts[c] || 0), 0);
 
     const isNorthMode = encActiveCat === "north_norway";
     const origin = getSiteOriginUrl();
@@ -12239,11 +12267,10 @@ https://norkultursenter.no/` });
     const hasMoreCards = filtered.length > visibleItems.length;
     const pgUi = ENC_PAGINATION_UI[currentLang] || ENC_PAGINATION_UI.nb;
 
-    const cardsHtml = visibleItems.length ? visibleItems.map((item, idx) => {
+    const buildEncCardBodyHtml = (item) => {
       const tStr = U.pickLang(item.title, currentLang);
       const claimStr = item.claim ? U.pickLang(item.claim, currentLang) : "";
       const bStr = U.pickLang(item.body, currentLang);
-      const catLabel = cats[item.cat] || item.cat;
       const isNorthItem = item.cat === "north_norway";
       const isDlgItem = item.cat === "dialogue_apologetics";
       const isSciItem = item.cat === "scientific_miracles";
@@ -12253,8 +12280,6 @@ https://norkultursenter.no/` });
         .map(sid => scholarById[sid])
         .filter(Boolean);
       const nextEntry = (isDlgItem && item.nextId && entryById[item.nextId]) ? entryById[item.nextId] : null;
-      const isOpen = (encOpenEntryId && encOpenEntryId === item.id) || (!encOpenEntryId && idx === 0 && (q || encActiveCat !== "all"));
-
       const qRef = String(item.quranRefs || "").trim();
       const hRef = String(item.hadithRefs || "").trim();
       const sRef = String(item.sources || "").trim();
@@ -12262,7 +12287,7 @@ https://norkultursenter.no/` });
       const docHtml = hasDoc ? `
         <div class="enc-doc-box">
           <div class="enc-doc-badge">${U.escapeHtml(ui.verifiedBadge || "✓ Verified by Quran & Sunnah")}</div>
-          ${qRef ? `<div class="enc-doc-row"><strong>${U.escapeHtml(ui.quranLbl || "📖 Quran:")}</strong> <span dir="rtl" lang="ar">${U.escapeHtml(qRef)}</span>${(() => { const pg = resolveQuranPageFromRef(qRef); return pg ? ` <button type="button" class="btn btn-outline btn-sm dlg-open-quran-ref" data-qr-ref-page="${pg}" style="padding:1px 8px;font-size:0.74rem;margin-inline-start:6px;">${U.escapeHtml(dlgUi.openQuranBtn || "📖 Mushaf")}</button>` : ""; })()}</div>` : ""}
+          ${qRef ? `<div class="enc-doc-row"><strong>${U.escapeHtml(ui.quranLbl || "📖 Quran:")}</strong> ${formatLocalizedQuranRefHtml(qRef, currentLang)}${(() => { const pg = resolveQuranPageFromRef(qRef); return pg ? ` <button type="button" class="btn btn-outline btn-sm dlg-open-quran-ref" data-qr-ref-page="${pg}" style="padding:1px 8px;font-size:0.74rem;margin-inline-start:6px;">${U.escapeHtml(dlgUi.openQuranBtn || "📖 Mushaf")}</button>` : ""; })()}</div>` : ""}
           ${hRef ? `<div class="enc-doc-row"><strong>${U.escapeHtml(ui.hadithLbl || "📜 Sunnah:")}</strong> <span dir="rtl" lang="ar">${U.escapeHtml(hRef)}</span></div>` : ""}
           ${sRef ? `<div class="enc-doc-row enc-doc-sources"><strong>${U.escapeHtml(ui.sourceLbl || "📚 Sources:")}</strong> <span>${U.escapeHtml(sRef)}</span></div>` : ""}
         </div>` : "";
@@ -12311,18 +12336,50 @@ https://norkultursenter.no/` });
         <button type="button" class="btn btn-gold btn-sm dlg-next-btn" data-dlg-jump="${U.escapeHtml(nextEntry.id)}">
           ${U.escapeHtml(dlgUi.nextStepBtn || "Next →")}
         </button>` : "";
+      const bk9Card = ENC_BOOKLET_9[currentLang] || ENC_BOOKLET_9.nb;
+      const ct9Card = ENC_CARD_TOOLS_9[currentLang] || ENC_CARD_TOOLS_9.nb;
+      const toolShortcutHtml =
+        (item.id === "enc_isl_2" ? `<button type="button" class="btn btn-gold btn-sm" data-enc-action="prayer_guide">${U.escapeHtml(bk9Card.openPrayer)}</button>` : "") +
+        (item.id === "enc_isl_3" || item.id === "enc_nn_3" ? `<button type="button" class="btn btn-gold btn-sm" data-enc-action="zakat_calc">${U.escapeHtml(bk9Card.openZakat)}</button>` : "") +
+        (item.id === "enc_isl_4" ? `<button type="button" class="btn btn-gold btn-sm" data-enc-action="north_cat">${U.escapeHtml(bk9Card.openNorth)}</button>` : "") +
+        (item.id === "enc_wor_1" ? `<button type="button" class="btn btn-gold btn-sm" data-enc-action="wudu_guide">${U.escapeHtml(bk9Card.openWudu)}</button>` : "");
 
-      const waMsg = [
-        `📚 *${tStr}*`,
-        claimStr ? `❓ ${claimStr}` : "",
-        stripEncMarkdown(bStr),
-        qRef ? `📖 ${qRef}` : "",
-        hRef ? `📜 ${hRef}` : "",
-        sRef ? `📚 ${sRef}` : "",
-        "",
-        `🏛️ ${U.tMain("brandName")} – Harstad`,
-        `🔗 ${resolveEncEntryDeepLink(item)}`
-      ].filter(Boolean).join("\n");
+      return `
+        ${claimHtml}
+        ${isDlgItem && dlgUi.answerLbl ? `<div class="dlg-answer-head">${U.escapeHtml(dlgUi.answerLbl)}</div>` : ""}
+        <div class="enc-item-text">${formatEncEssayHtml(bStr)}</div>
+        ${buildEncScholarQuoteHtml(item, false)}
+        ${videoSlotHtml}
+        ${scholarsChipsHtml}
+        ${docHtml}
+        <div class="enc-item-foot">
+          <div class="enc-foot-quick">
+            <button type="button" class="btn-wa-share" data-wa-enc-id="${U.escapeHtml(item.id)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
+            <button type="button" class="btn btn-outline btn-sm btn-enc-copy-link" data-enc-copy-link="${U.escapeHtml(resolveEncEntryDeepLink(item))}" title="${U.escapeHtml(ct9Card.copyTitle)}">${U.escapeHtml(ct9Card.copyBtn)}</button>
+            ${favBtnHtml}
+            ${isRichItem ? `<button type="button" class="btn ${dlgReadSet.has(item.id) ? "btn-primary" : "btn-outline"} btn-sm dlg-read-toggle" data-dlg-read-id="${U.escapeHtml(item.id)}">${U.escapeHtml(dlgReadSet.has(item.id) ? (dlgUi.markUnreadBtn || "✓ Read") : (dlgUi.markReadBtn || "✓ Mark Read"))}</button>` : ""}
+            <button type="button" class="btn btn-outline btn-sm enc-ask-qaf-topic" data-qaf-q="${U.escapeHtml(tStr)}" data-qaf-north="${isNorthItem ? "1" : "0"}">${nksIcoImg("qaf-ai", "nks-ico-inline")} ${U.escapeHtml(stripLeadingEmoji(ui.qafBtn || "Qaf AI ↗"))}</button>
+          </div>
+          <div class="enc-foot-primary">
+            ${printOneBtnHtml}
+            ${toolShortcutHtml}
+            ${nextPathHtml}
+            ${bStr.length > 900 ? `<button type="button" class="btn btn-outline btn-sm btn-enc-card-top" data-enc-card-top="enc-card-${U.escapeHtml(item.id)}" title="${U.escapeHtml(ct9Card.topTitle)}">${U.escapeHtml(ct9Card.topBtn)}</button>` : ""}
+          </div>
+        </div>`;
+    };
+
+    const cardsHtml = visibleItems.length ? visibleItems.map((item, idx) => {
+      const tStr = U.pickLang(item.title, currentLang);
+      const bStr = U.pickLang(item.body, currentLang);
+      const catLabel = cats[item.cat] || item.cat;
+      const isNorthItem = item.cat === "north_norway";
+      const isDlgItem = item.cat === "dialogue_apologetics";
+      const isSciItem = item.cat === "scientific_miracles";
+      const isLangItem = item.cat === "linguistic_miracles";
+      const isRichItem = isDlgItem || isSciItem || isLangItem;
+      const hasDoc = Boolean(String(item.quranRefs || "").trim() || String(item.hadithRefs || "").trim() || String(item.sources || "").trim());
+      const isOpen = (encOpenEntryId && encOpenEntryId === item.id) || (!encOpenEntryId && idx === 0 && (q || encActiveCat !== "all"));
       return `
         <details class="enc-item ${isNorthItem ? "is-north" : ""} ${isDlgItem ? "is-dialogue" : ""}" id="enc-card-${U.escapeHtml(item.id)}" ${isOpen ? "open" : ""}>
           <summary>
@@ -12336,24 +12393,7 @@ https://norkultursenter.no/` });
               <span class="hg-badge ${isNorthItem ? "is-green" : (isDlgItem ? "is-gold" : "")}">${U.escapeHtml(catLabel)}</span>
             </span>
           </summary>
-          <div class="enc-item-body">
-            ${claimHtml}
-            ${isDlgItem && dlgUi.answerLbl ? `<div class="dlg-answer-head">${U.escapeHtml(dlgUi.answerLbl)}</div>` : ""}
-            <div class="enc-item-text">${formatEncEssayHtml(bStr)}</div>
-            ${buildEncScholarQuoteHtml(item, false)}
-            ${videoSlotHtml}
-            ${scholarsChipsHtml}
-            ${docHtml}
-            <div class="enc-item-foot">
-              <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waMsg)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
-              <button type="button" class="btn btn-outline btn-sm btn-enc-copy-link" data-enc-copy-link="${U.escapeHtml(resolveEncEntryDeepLink(item))}" title="${U.escapeHtml((ENC_CARD_TOOLS_9[currentLang] || ENC_CARD_TOOLS_9.nb).copyTitle)}">${U.escapeHtml((ENC_CARD_TOOLS_9[currentLang] || ENC_CARD_TOOLS_9.nb).copyBtn)}</button>
-              ${favBtnHtml}${isRichItem ? `<button type="button" class="btn ${dlgReadSet.has(item.id) ? "btn-primary" : "btn-outline"} btn-sm dlg-read-toggle" data-dlg-read-id="${U.escapeHtml(item.id)}">${U.escapeHtml(dlgReadSet.has(item.id) ? (dlgUi.markUnreadBtn || "✓ Read") : (dlgUi.markReadBtn || "✓ Mark Read"))}</button>` : ""}
-              <button type="button" class="btn btn-outline btn-sm enc-ask-qaf-topic" data-qaf-q="${U.escapeHtml(tStr)}" data-qaf-north="${isNorthItem ? "1" : "0"}">${nksIcoImg("qaf-ai", "nks-ico-inline")} ${U.escapeHtml(stripLeadingEmoji(ui.qafBtn || "Qaf AI ↗"))}</button>
-              ${printOneBtnHtml}
-              ${item.id === "enc_isl_2" ? `<button type="button" class="btn btn-gold btn-sm" data-enc-action="prayer_guide">${U.escapeHtml((ENC_BOOKLET_9[currentLang] || ENC_BOOKLET_9.nb).openPrayer)}</button>` : ""}${item.id === "enc_isl_3" ? `<button type="button" class="btn btn-gold btn-sm" data-enc-action="zakat_calc">${U.escapeHtml((ENC_BOOKLET_9[currentLang] || ENC_BOOKLET_9.nb).openZakat)}</button>` : ""}${item.id === "enc_isl_4" ? `<button type="button" class="btn btn-gold btn-sm" data-enc-action="north_cat">${U.escapeHtml((ENC_BOOKLET_9[currentLang] || ENC_BOOKLET_9.nb).openNorth)}</button>` : ""}${item.id === "enc_wor_1" ? `<button type="button" class="btn btn-gold btn-sm" data-enc-action="wudu_guide">${U.escapeHtml((ENC_BOOKLET_9[currentLang] || ENC_BOOKLET_9.nb).openWudu)}</button>` : ""}${item.id === "enc_nn_3" ? `<button type="button" class="btn btn-gold btn-sm" data-enc-action="zakat_calc">${U.escapeHtml((ENC_BOOKLET_9[currentLang] || ENC_BOOKLET_9.nb).openZakat)}</button>` : ""}${nextPathHtml}
-              ${bStr.length > 900 ? `<button type="button" class="btn btn-outline btn-sm btn-enc-card-top" data-enc-card-top="enc-card-${U.escapeHtml(item.id)}" title="${U.escapeHtml((ENC_CARD_TOOLS_9[currentLang] || ENC_CARD_TOOLS_9.nb).topTitle)}">${U.escapeHtml((ENC_CARD_TOOLS_9[currentLang] || ENC_CARD_TOOLS_9.nb).topBtn)}</button>` : ""}
-            </div>
-          </div>
+          <div class="enc-item-body" data-lazy-body="${isOpen ? "0" : "1"}">${isOpen ? buildEncCardBodyHtml(item) : ""}</div>
         </details>`;
     }).join("") : `<div class="alert-box alert-warn">${U.escapeHtml(ui.empty || "")}</div>`;
 
@@ -12706,7 +12746,7 @@ https://norkultursenter.no/` });
         }
       });
     }
-    body.querySelectorAll(".enc-ask-qaf-topic").forEach(btn => {
+    body.querySelectorAll(":scope > :not(.enc-list) .enc-ask-qaf-topic").forEach(btn => {
       btn.addEventListener("click", () => {
         launchQafAiSearch(btn.dataset.qafQ || "", btn.dataset.qafNorth === "1");
       });
@@ -12777,20 +12817,20 @@ https://norkultursenter.no/` });
         }, 60);
       });
     }
-    body.querySelectorAll(".lang-share-card-btn").forEach(btn => {
+    body.querySelectorAll(":scope > :not(.enc-list) .lang-share-card-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const it = entryById[btn.dataset.langShareId];
         if (it) shareEncyclopediaCardImage(it);
       });
     });
-    body.querySelectorAll(".dlg-open-quran-ref").forEach(btn => {
+    body.querySelectorAll(":scope > :not(.enc-list) .dlg-open-quran-ref").forEach(btn => {
       btn.addEventListener("click", () => {
         const pg = parseInt(btn.dataset.qrRefPage, 10) || 1;
         closeModal(document.getElementById("modal-encyclopedia"));
         openQuranAtPage(pg, false);
       });
     });
-    body.querySelectorAll(".dlg-read-toggle").forEach(btn => {
+    body.querySelectorAll(":scope > :not(.enc-list) .dlg-read-toggle").forEach(btn => {
       btn.addEventListener("click", () => {
         const rid = btn.dataset.dlgReadId;
         if (!rid) return;
@@ -12801,18 +12841,163 @@ https://norkultursenter.no/` });
         renderEncyclopediaModal();
       });
     });
+    const bindHydratedCardButtons = (scopeEl) => {
+      if (!scopeEl) return;
+      scopeEl.querySelectorAll("[data-wa-enc-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const it = entryById[btn.dataset.waEncId];
+          if (!it) return;
+          const waMsg = [
+            `📚 *${U.pickLang(it.title, currentLang)}*`,
+            it.claim ? `❓ ${U.pickLang(it.claim, currentLang)}` : "",
+            stripEncMarkdown(U.pickLang(it.body, currentLang)),
+            it.quranRefs ? `📖 ${it.quranRefs}` : "",
+            it.hadithRefs ? `📜 ${it.hadithRefs}` : "",
+            it.sources ? `📚 ${it.sources}` : "",
+            "",
+            `🏛️ ${U.tMain("brandName")} – Harstad`,
+            `🔗 ${resolveEncEntryDeepLink(it)}`
+          ].filter(Boolean).join("\n");
+          window.open("https://wa.me/?text=" + encodeURIComponent(waMsg), "_blank", "noopener,noreferrer");
+        });
+      });
+      scopeEl.querySelectorAll(".enc-ask-qaf-topic").forEach(btn => {
+        btn.addEventListener("click", () => launchQafAiSearch(btn.dataset.qafQ || "", btn.dataset.qafNorth === "1"));
+      });
+      scopeEl.querySelectorAll(".lang-share-card-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const it = entryById[btn.dataset.langShareId];
+          if (it) shareEncyclopediaCardImage(it);
+        });
+      });
+      scopeEl.querySelectorAll(".dlg-open-quran-ref").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const pg = parseInt(btn.dataset.qrRefPage, 10) || 1;
+          closeModal(document.getElementById("modal-encyclopedia"));
+          openQuranAtPage(pg, false);
+        });
+      });
+      scopeEl.querySelectorAll(".dlg-read-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const rid = btn.dataset.dlgReadId;
+          if (!rid) return;
+          const rset = loadDlgReadSet();
+          if (rset.has(rid)) rset.delete(rid); else rset.add(rid);
+          saveDlgReadSet(rset);
+          encOpenEntryId = rid;
+          renderEncyclopediaModal();
+        });
+      });
+      scopeEl.querySelectorAll(".enc-fav-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const fid = btn.dataset.encFav;
+          if (!fid) return;
+          const set = loadEncFavorites();
+          if (set.has(fid)) set.delete(fid); else set.add(fid);
+          saveEncFavorites(set);
+          renderEncyclopediaModal();
+        });
+      });
+      scopeEl.querySelectorAll("[data-enc-action]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const act = btn.dataset.encAction;
+          if (act === "prayer_guide") { encActiveGuide = "prayer"; renderEncyclopediaModal(); }
+          else if (act === "wudu_guide") { encActiveGuide = "wudu"; renderEncyclopediaModal(); }
+          else if (act === "zakat_calc") { closeModal(document.getElementById("modal-encyclopedia")); openModal("modal-zakat"); }
+          else if (act === "north_cat") { encActiveCat = "north_norway"; encOpenEntryId = ""; renderEncyclopediaModal(); }
+        });
+      });
+      scopeEl.querySelectorAll("[data-enc-copy-link]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const url = btn.dataset.encCopyLink || `${getSiteOriginUrl()}?open=encyclopedia`;
+          const ct9 = ENC_CARD_TOOLS_9[currentLang] || ENC_CARD_TOOLS_9.nb;
+          copyTextResilient(url).then(() => {
+            if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(ct9.copied, "success", 2800);
+          });
+        });
+      });
+      scopeEl.querySelectorAll("[data-enc-card-top]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cardEl = document.getElementById(btn.dataset.encCardTop || "");
+          if (cardEl) cardEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+      scopeEl.querySelectorAll("[data-dlg-print-one]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const it = entryById[btn.dataset.dlgPrintOne];
+          if (!it) return;
+          const secLabel = stripLeadingEmoji((cats && cats[it.cat]) || ui.modalTitle || "Encyclopedia");
+          const cardTitle = U.pickLang(it.title, currentLang);
+          const dUrl = resolveEncCardDeepLink(it);
+          printOrMobilePdf(buildDialoguePrintHtml([it], secLabel, dUrl), `NKS-Card-${it.id || "item"}.pdf`, U.tMain("footerOrgName"), { directUrl: dUrl, shareTitle: cardTitle });
+        });
+      });
+      scopeEl.querySelectorAll("[data-dlg-pdf-one]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const it = entryById[btn.dataset.dlgPdfOne];
+          if (!it) return;
+          const secLabel = stripLeadingEmoji((cats && cats[it.cat]) || ui.modalTitle || "Encyclopedia");
+          const cardTitle = U.pickLang(it.title, currentLang);
+          const dUrl = resolveEncCardDeepLink(it);
+          printOrMobilePdf(buildDialoguePrintHtml([it], secLabel, dUrl), `NKS-Card-${it.id || "item"}.pdf`, U.tMain("footerOrgName"), { directUrl: dUrl, shareTitle: cardTitle, forcePdf: true });
+        });
+      });
+      scopeEl.querySelectorAll("[data-dlg-scholar]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          encDialogueScholar = btn.dataset.dlgScholar || "all";
+          encOpenEntryId = "";
+          renderEncyclopediaModal();
+        });
+      });
+      scopeEl.querySelectorAll("[data-dlg-jump]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.dlgJump;
+          if (!targetId) return;
+          encDialoguePath = "all";
+          encDialogueTopic = "all";
+          encDialogueScholar = "all";
+          encFavOnly = false;
+          encOpenEntryId = targetId;
+          renderEncyclopediaModal();
+          setTimeout(() => {
+            const el = document.getElementById("enc-card-" + targetId);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 60);
+        });
+      });
+      scopeEl.querySelectorAll("[data-dlg-load-video]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const vUrl = btn.dataset.dlgLoadVideo || "";
+          const tid = btn.dataset.dlgVidTarget || "";
+          const slot = scopeEl.querySelector(`[data-dlg-vid-box="${tid}"]`);
+          if (slot && vUrl) {
+            slot.innerHTML = `<div class="dlg-video-frame"><iframe src="${U.escapeHtml(vUrl)}" loading="lazy" allowfullscreen referrerpolicy="no-referrer"></iframe></div>`;
+          }
+        });
+      });
+    };
+
     body.querySelectorAll("details.enc-item").forEach(det => {
+      const bDiv = det.querySelector(".enc-item-body");
+      if (det.open && bDiv && bDiv.dataset.lazyBody === "0") {
+        bindHydratedCardButtons(bDiv);
+      }
       det.addEventListener("toggle", () => {
         if (!det.open) return;
         const eid = (det.id || "").replace(/^enc-card-/, "");
         const itemObj = entryById[eid];
+        if (bDiv && bDiv.dataset.lazyBody === "1" && itemObj) {
+          bDiv.innerHTML = buildEncCardBodyHtml(itemObj);
+          bDiv.dataset.lazyBody = "0";
+          bindHydratedCardButtons(bDiv);
+        }
         if (itemObj && (itemObj.cat === "dialogue_apologetics" || itemObj.cat === "scientific_miracles" || itemObj.cat === "linguistic_miracles")) {
           const rset = loadDlgReadSet();
           if (!rset.has(eid)) { rset.add(eid); saveDlgReadSet(rset); }
         }
       });
     });
-    body.querySelectorAll(".enc-fav-toggle").forEach(btn => {
+    body.querySelectorAll(":scope > :not(.enc-list) .enc-fav-toggle").forEach(btn => {
       btn.addEventListener("click", () => {
         const fid = btn.dataset.encFav;
         if (!fid) return;
@@ -12886,16 +13071,16 @@ https://norkultursenter.no/` });
         btn.classList.toggle("btn-outline", !openNow);
       });
     });
-    body.querySelectorAll("[data-enc-action]").forEach(btn => {
+    body.querySelectorAll(":scope > :not(.enc-list) [data-enc-action]").forEach(btn => {
       btn.addEventListener("click", () => {
         const act = btn.dataset.encAction;
         if (act === "prayer_guide") { encActiveGuide = "prayer"; renderEncyclopediaModal(); }
         else if (act === "wudu_guide") { encActiveGuide = "wudu"; renderEncyclopediaModal(); }
-        else if (act === "zakat_calc") { closeModal("modal-encyclopedia"); openModal("modal-zakat"); }
+        else if (act === "zakat_calc") { closeModal(document.getElementById("modal-encyclopedia")); openModal("modal-zakat"); }
         else if (act === "north_cat") { encActiveCat = "north_norway"; encOpenEntryId = ""; renderEncyclopediaModal(); }
       });
     });
-    body.querySelectorAll("[data-enc-copy-link]").forEach(btn => {
+    body.querySelectorAll(":scope > :not(.enc-list) [data-enc-copy-link]").forEach(btn => {
       btn.addEventListener("click", () => {
         const url = btn.dataset.encCopyLink || `${getSiteOriginUrl()}?open=encyclopedia`;
         const ct9 = ENC_CARD_TOOLS_9[currentLang] || ENC_CARD_TOOLS_9.nb;
@@ -12904,13 +13089,13 @@ https://norkultursenter.no/` });
         });
       });
     });
-    body.querySelectorAll("[data-enc-card-top]").forEach(btn => {
+    body.querySelectorAll(":scope > :not(.enc-list) [data-enc-card-top]").forEach(btn => {
       btn.addEventListener("click", () => {
         const cardEl = document.getElementById(btn.dataset.encCardTop || "");
         if (cardEl) cardEl.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
-    body.querySelectorAll("[data-dlg-print-one]").forEach(btn => {
+    body.querySelectorAll(":scope > :not(.enc-list) [data-dlg-print-one]").forEach(btn => {
       btn.addEventListener("click", () => {
         const it = entryById[btn.dataset.dlgPrintOne];
         if (!it) return;
@@ -12920,7 +13105,7 @@ https://norkultursenter.no/` });
         printOrMobilePdf(buildDialoguePrintHtml([it], secLabel, dUrl), `NKS-Card-${it.id || "item"}.pdf`, U.tMain("footerOrgName"), { directUrl: dUrl, shareTitle: cardTitle });
       });
     });
-    body.querySelectorAll("[data-dlg-pdf-one]").forEach(btn => {
+    body.querySelectorAll(":scope > :not(.enc-list) [data-dlg-pdf-one]").forEach(btn => {
       btn.addEventListener("click", () => {
         const it = entryById[btn.dataset.dlgPdfOne];
         if (!it) return;
@@ -13796,7 +13981,7 @@ https://norkultursenter.no/` });
           </div>
           <div class="hg-actions" style="margin-top:10px;padding-top:10px;border-top:1px dashed #dec07c;">
             <a href="${safeHref(dsbPdf.path)}" download="${U.escapeHtml(dsbPdf.filename)}" class="btn btn-primary btn-sm" aria-label="${U.escapeHtml(eb.cta)}">
-              <img src="images/icon-bylaws.png?v=11.53" class="btn-ico-inline" alt="" width="18" height="18" loading="lazy" decoding="async" />
+              <img src="images/icon-bylaws.png?v=11.54" class="btn-ico-inline" alt="" width="18" height="18" loading="lazy" decoding="async" />
               <span>${U.escapeHtml(eb.cta)}</span>
             </a>
             <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waPrepText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
@@ -14410,27 +14595,27 @@ https://norkultursenter.no/` });
     const visSm = (S.get().visibility) || {};
     const svSm = visSm.services || {};
     const links = [
-      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=11.53", svSm.quranReader !== false],
-      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=11.53", svSm.quranSchool !== false],
-      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=11.53", svSm.mosque !== false],
-      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=11.53", svSm.gallery !== false],
-      ["modal-board", "ddBoard", "images/icon-member.png?v=11.53", svSm.board !== false],
-      ["modal-about", "ddAbout", "images/icon-about.png?v=11.53", svSm.about !== false],
-      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=11.53", visSm.annualArchive !== false],
-      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=11.53", svSm.bylaws !== false],
-      ["modal-membership", "navMember", "images/icon-member.png?v=11.53", svSm.membership !== false],
-      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=11.53", svSm.donate !== false],
-      ["modal-news-archive", "navNews", "images/icon-about.png?v=11.53", visSm.news !== false],
-      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=11.53", visSm.prayerMonthlyBtn !== false],
-      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=11.53", visSm.prayerHolidayBar !== false],
-      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=11.53", svSm.encyclopedia !== false],
-      ["modal-deals", "__deals__", "images/icon-deals.png?v=11.53", svSm.deals !== false],
-      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=11.53", visSm.fuelPrices !== false],
-      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=11.53", svSm.harstadGuide !== false],
-      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=11.53", svSm.janazah !== false],
-      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=11.53", svSm.zakat !== false],
-      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=11.53", svSm.privacy !== false],
-      ["modal-contact", "navContact", "images/icon-contact.png?v=11.53", svSm.contact !== false]
+      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=11.54", svSm.quranReader !== false],
+      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=11.54", svSm.quranSchool !== false],
+      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=11.54", svSm.mosque !== false],
+      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=11.54", svSm.gallery !== false],
+      ["modal-board", "ddBoard", "images/icon-member.png?v=11.54", svSm.board !== false],
+      ["modal-about", "ddAbout", "images/icon-about.png?v=11.54", svSm.about !== false],
+      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=11.54", visSm.annualArchive !== false],
+      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=11.54", svSm.bylaws !== false],
+      ["modal-membership", "navMember", "images/icon-member.png?v=11.54", svSm.membership !== false],
+      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=11.54", svSm.donate !== false],
+      ["modal-news-archive", "navNews", "images/icon-about.png?v=11.54", visSm.news !== false],
+      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=11.54", visSm.prayerMonthlyBtn !== false],
+      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=11.54", visSm.prayerHolidayBar !== false],
+      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=11.54", svSm.encyclopedia !== false],
+      ["modal-deals", "__deals__", "images/icon-deals.png?v=11.54", svSm.deals !== false],
+      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=11.54", visSm.fuelPrices !== false],
+      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=11.54", svSm.harstadGuide !== false],
+      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=11.54", svSm.janazah !== false],
+      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=11.54", svSm.zakat !== false],
+      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=11.54", svSm.privacy !== false],
+      ["modal-contact", "navContact", "images/icon-contact.png?v=11.54", svSm.contact !== false]
     ].filter(x => x[3]);
 
     const getSitemapLabel = (key) => {
@@ -14450,7 +14635,7 @@ https://norkultursenter.no/` });
       <div class="board-grid">
         ${links.map(([mid, key, ico]) => `
           <button type="button" class="btn btn-outline" style="justify-content:flex-start;gap:10px;align-items:center;" ${mid === "__open_archive__" ? 'data-open-about-archive="1"' : `data-modal="${mid}"`}>
-            <img src="${safeImg(ico, "images/icon-about.png?v=11.53")}" class="sm-ico" width="20" height="20" alt="" />
+            <img src="${safeImg(ico, "images/icon-about.png?v=11.54")}" class="sm-ico" width="20" height="20" alt="" />
             <span>${U.escapeHtml(getSitemapLabel(key))}</span>
           </button>
         `).join("")}
@@ -15375,9 +15560,22 @@ https://norkultursenter.no/` });
     const encExpLbl = document.getElementById("lbl-enc-export");
     if (encExpLbl) encExpLbl.textContent = m9.expLbl;
     const ayahSzBtn = document.getElementById("btn-enc-ayah-size");
-    if (ayahSzBtn && m9.ayahSzTitle) {
-      ayahSzBtn.title = m9.ayahSzTitle;
-      ayahSzBtn.setAttribute("aria-label", m9.ayahSzTitle);
+    if (ayahSzBtn) {
+      const isRtlA = ["ar", "ur", "fa", "ps"].includes(currentLang);
+      const isLgA = ayahSzBtn.getAttribute("aria-pressed") === "true";
+      ayahSzBtn.innerHTML = `<span class="ayah-glyph">${isRtlA ? "آ+" : "A+"}</span><span class="ayah-pct"> ${isLgA ? "115%" : "100%"}</span>`;
+      if (m9.ayahSzTitle) {
+        ayahSzBtn.title = m9.ayahSzTitle;
+        ayahSzBtn.setAttribute("aria-label", m9.ayahSzTitle);
+      }
+    }
+    const themeBtn = document.getElementById("btn-theme-toggle");
+    if (themeBtn) {
+      const tm9 = THEME_TOGGLE_9[currentLang] || THEME_TOGGLE_9.nb;
+      const isDarkNow = document.documentElement.getAttribute("data-theme") === "dark";
+      const tLbl = isDarkNow ? tm9.toLight : tm9.toDark;
+      themeBtn.title = tLbl;
+      themeBtn.setAttribute("aria-label", tLbl);
     }
     const admSel = document.getElementById("adm-mob-tab-select");
     if (admSel) {
@@ -15492,7 +15690,8 @@ https://norkultursenter.no/` });
         ayahBtn.classList.toggle("btn-gold", isLg);
         ayahBtn.classList.toggle("btn-outline", !isLg);
         ayahBtn.setAttribute("aria-pressed", isLg ? "true" : "false");
-        ayahBtn.textContent = isLg ? "آ+ 115%" : "آ+ 100%";
+        const isRtlL = ["ar", "ur", "fa", "ps"].includes(currentLang);
+        ayahBtn.innerHTML = `<span class="ayah-glyph">${isRtlL ? "آ+" : "A+"}</span><span class="ayah-pct"> ${isLg ? "115%" : "100%"}</span>`;
       };
       let savedLg = false;
       try { savedLg = localStorage.getItem("nks_enc_ayah_lg") === "1"; } catch (_) {}
@@ -15501,6 +15700,31 @@ https://norkultursenter.no/` });
         const nextLg = !encModalEl.classList.contains("is-ayah-lg");
         syncAyahBtn(nextLg);
         try { localStorage.setItem("nks_enc_ayah_lg", nextLg ? "1" : "0"); } catch (_) {}
+      });
+    }
+
+        // 1D. Calm Arctic Dark Mode Toggle (#btn-theme-toggle) with localStorage persistence
+    const themeToggleBtn = document.getElementById("btn-theme-toggle");
+    const applyThemeMode = (darkOn) => {
+      document.documentElement.setAttribute("data-theme", darkOn ? "dark" : "light");
+      if (themeToggleBtn) {
+        themeToggleBtn.textContent = darkOn ? "☀️" : "🌙";
+        themeToggleBtn.setAttribute("aria-pressed", darkOn ? "true" : "false");
+        const tm9 = THEME_TOGGLE_9[currentLang] || THEME_TOGGLE_9.nb;
+        const lbl = darkOn ? tm9.toLight : tm9.toDark;
+        themeToggleBtn.title = lbl;
+        themeToggleBtn.setAttribute("aria-label", lbl);
+      }
+    };
+    let savedDark = false;
+    try { savedDark = localStorage.getItem("nks_theme") === "dark"; } catch (_) {}
+    applyThemeMode(savedDark);
+    if (themeToggleBtn && themeToggleBtn.dataset.themeInit !== "1") {
+      themeToggleBtn.dataset.themeInit = "1";
+      themeToggleBtn.addEventListener("click", () => {
+        const nextDark = document.documentElement.getAttribute("data-theme") !== "dark";
+        applyThemeMode(nextDark);
+        try { localStorage.setItem("nks_theme", nextDark ? "dark" : "light"); } catch (_) {}
       });
     }
 
@@ -16204,7 +16428,7 @@ https://norkultursenter.no/` });
       if (img.dataset.fbApplied === "1") return;
       img.dataset.fbApplied = "1";
       img.classList.add("is-fallback-img");
-      img.src = "images/logo-main.png?v=11.53";
+      img.src = "images/logo-main.png?v=11.54";
     }, true);
 
     // Responsive Quran book spread adaptation when rotating phone/tablet (Portrait <-> Landscape)

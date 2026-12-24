@@ -7127,13 +7127,7 @@ summary:focus-visible,
   border-inline-start: 2.5px solid #d4a644;
   line-height: 1.78;
 }
-.enc-ayah-inline {
-  font-family: var(--font-heritage, "Amiri", Georgia, serif) !important;
-  font-weight: 700;
-  color: #0b2239;
-  font-size: 1.08em;
-  unicode-bidi: isolate;
-}
+.enc-ayah-inline { unicode-bidi: isolate; }
 
 /* --- nks-v11.40-encyclopedia-inline-formula-and-strong --- */
 .enc-item-text strong {
@@ -7514,4 +7508,195 @@ html[lang="fa"] .enc-quote-text {
 #btn-enc-ayah-size {
   font-weight: 700;
   white-space: nowrap;
+}
+
+/* ==========================================================================
+   NKS v11.54 — AESTHETIC FINAL POLISH + CALM ARCTIC DARK MODE + MOBILE SPEED UI
+   ========================================================================== */
+/* 1. Tidy Encyclopedia Card Footer (.enc-foot-quick + .enc-foot-primary) */
+.enc-item-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.enc-foot-quick,
+.enc-foot-primary {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.enc-foot-quick > button,
+.enc-foot-primary > button {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.enc-qref-num {
+  display: inline-block;
+  font-weight: 800;
+  color: #0F513D;
+  font-size: 0.88em;
+}
+.enc-qref-sep {
+  color: #94a3b8;
+  margin: 0 3px;
+}
+
+/* 2. Narrow Phone (<= 520px) Single-Row Encyclopedia Header */
+@media (max-width: 520px) {
+  #modal-encyclopedia .modal-head {
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    padding: 8px 10px !important;
+  }
+  #modal-encyclopedia .modal-head > h3 {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    font-size: 0.9rem !important;
+  }
+  #modal-encyclopedia .modal-head > h3 > span {
+    display: block !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  #modal-encyclopedia .modal-head > div {
+    flex: 0 0 auto !important;
+    gap: 4px !important;
+  }
+  #btn-enc-ayah-size .ayah-pct {
+    display: none !important;
+  }
+  #btn-enc-ayah-size {
+    padding: 4px 8px !important;
+    font-size: 0.78rem !important;
+  }
+  #lbl-enc-export {
+    display: none !important;
+  }
+  #btn-enc-export-toggle {
+    padding: 4px 8px !important;
+  }
+  #btn-enc-export-toggle::after {
+    content: " ▾";
+    font-size: 0.78rem;
+  }
+}
+
+/* 3. Header Dark Mode Toggle Button */
+.btn-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid rgba(246, 220, 155, 0.42);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f6dc9b;
+  font-size: 0.96rem;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+.btn-theme-toggle:hover {
+  background: rgba(246, 220, 155, 0.22);
+  transform: translateY(-1px);
+}
+
+/* 4. Calm Arctic Dark Mode (html[data-theme="dark"] — WCAG 2.2 AA+ Contrast) */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background: #081829 !important;
+  color: #e8eef5 !important;
+}
+html[data-theme="dark"] .news-section,
+html[data-theme="dark"] .occasions-section,
+html[data-theme="dark"] .quick-icons-section,
+html[data-theme="dark"] .nks-utility-strip-wrap,
+html[data-theme="dark"] .ticker-wrapper {
+  background: #081829 !important;
+}
+html[data-theme="dark"] .news-card,
+html[data-theme="dark"] .occasion-card,
+html[data-theme="dark"] .wisdom-card,
+html[data-theme="dark"] .quick-icon-btn,
+html[data-theme="dark"] .currency-pill,
+html[data-theme="dark"] .fuel-pill,
+html[data-theme="dark"] .modal-dialog,
+html[data-theme="dark"] .modal-body,
+html[data-theme="dark"] .enc-item,
+html[data-theme="dark"] .enc-doc-box,
+html[data-theme="dark"] .enc-export-menu,
+html[data-theme="dark"] .nks-mob-act-menu,
+html[data-theme="dark"] .cms-card,
+html[data-theme="dark"] .cms-edit-box {
+  background: #0f243b !important;
+  color: #e8eef5 !important;
+  border-color: #244161 !important;
+}
+html[data-theme="dark"] .modal-head,
+html[data-theme="dark"] .enc-item > summary,
+html[data-theme="dark"] .enc-scholar-quote,
+html[data-theme="dark"] .dlg-claim-box,
+html[data-theme="dark"] .sci-fact-box,
+html[data-theme="dark"] .lang-claim-box,
+html[data-theme="dark"] .lex-col {
+  background: #132d48 !important;
+  color: #f1f5f9 !important;
+  border-color: #2c4c6e !important;
+}
+html[data-theme="dark"] .section-title,
+html[data-theme="dark"] .news-card-title,
+html[data-theme="dark"] .modal-head h3,
+html[data-theme="dark"] .enc-item-text strong,
+html[data-theme="dark"] .enc-ayah-inline,
+html[data-theme="dark"] .enc-quote-text,
+html[data-theme="dark"] #wisdom-arabic,
+html[data-theme="dark"] .lex-word-badge {
+  color: #f6dc9b !important;
+}
+html[data-theme="dark"] #modal-encyclopedia .enc-sum-title > span,
+html[data-theme="dark"] #modal-encyclopedia .enc-item-body h3,
+html[data-theme="dark"] #modal-encyclopedia .enc-item-body h4,
+html[data-theme="dark"] #modal-encyclopedia .dlg-answer-head,
+html[data-theme="dark"] .enc-qref-num {
+  color: #6ee7b7 !important;
+}
+html[data-theme="dark"] .enc-quote-lbl,
+html[data-theme="dark"] .occasion-card.is-greeting .occasion-title,
+html[data-theme="dark"] .section-kicker {
+  color: #f3c86a !important;
+}
+html[data-theme="dark"] .news-card-excerpt,
+html[data-theme="dark"] .section-sub,
+html[data-theme="dark"] .enc-quote-author,
+html[data-theme="dark"] .enc-doc-sources,
+html[data-theme="dark"] .quick-icon-btn span {
+  color: #cbd5e1 !important;
+}
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: #0b1c2e !important;
+  color: #f1f5f9 !important;
+  border-color: #335275 !important;
+}
+html[data-theme="dark"] .btn-outline,
+html[data-theme="dark"] .filter-pill {
+  background: #132d48 !important;
+  color: #e8eef5 !important;
+  border-color: #335275 !important;
+}
+html[data-theme="dark"] .filter-pill.active {
+  background: #c99738 !important;
+  color: #081829 !important;
+  border-color: #f6dc9b !important;
+}
+html[data-theme="dark"] .modal-close {
+  color: #f1f5f9 !important;
 }

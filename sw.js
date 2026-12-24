@@ -1,26 +1,26 @@
-/* Nor Kultursenter Harstad — Offline-Resilient PWA Service Worker (v11.53) */
-const CACHE_NAME = "nks-harstad-v11-53";
+/* Nor Kultursenter Harstad — Offline-Resilient PWA Service Worker (v11.54) */
+const CACHE_NAME = "nks-harstad-v11-54";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./greetings.html",
-  "./manifest.json?v=11.53",
-  "./css/styles.css?v=11.53",
-  "./css/nks-overrides.css?v=11.53",
-  "./css/print.css?v=11.53",
-  "./js/boot-init.js?v=11.53",
-  "./js/translations.js?v=11.53",
-  "./js/tawkit-engine.js?v=11.53",
-  "./js/site-data.js?v=11.53",
-  "./js/auth-admin.js?v=11.53",
-  "./js/responsive-media.js?v=11.53",
-  "./js/app.js?v=11.53",
-  "./js/pwa-install.js?v=11.53",
-  "./js/firebase-sync.js?v=11.53",
-  "./js/sw-register.js?v=11.53",
-  "./images/logo-main.png?v=11.53",
-  "./images/icon-192.png?v=11.53",
-  "./images/apple-touch-icon-180.png?v=11.53"
+  "./manifest.json?v=11.54",
+  "./css/styles.css?v=11.54",
+  "./css/nks-overrides.css?v=11.54",
+  "./css/print.css?v=11.54",
+  "./js/boot-init.js?v=11.54",
+  "./js/translations.js?v=11.54",
+  "./js/tawkit-engine.js?v=11.54",
+  "./js/site-data.js?v=11.54",
+  "./js/auth-admin.js?v=11.54",
+  "./js/responsive-media.js?v=11.54",
+  "./js/app.js?v=11.54",
+  "./js/pwa-install.js?v=11.54",
+  "./js/firebase-sync.js?v=11.54",
+  "./js/sw-register.js?v=11.54",
+  "./images/logo-main.png?v=11.54",
+  "./images/icon-192.png?v=11.54",
+  "./images/apple-touch-icon-180.png?v=11.54"
 ];
 
 self.addEventListener("install", (event) => {
@@ -63,6 +63,23 @@ self.addEventListener("fetch", (event) => {
   // Never cache version.json or live fuel JSON so updates are detected immediately
   if (/(?:^|\/)version\.json$/i.test(url.pathname) || /data\/(?:fuel-prices|fx-rates)\.json$/i.test(url.pathname)) {
     event.respondWith(fetch(req, { cache: "no-store" }));
+    return;
+  }
+  // Cache-First for immutable versioned JS/CSS assets (?v=...) -> instant mobile open (0ms network after first load!)
+  const isVersionedAsset = url.searchParams.has("v") && /\.(?:js|css)$/i.test(url.pathname);
+  if (isVersionedAsset) {
+    event.respondWith(
+      caches.match(req).then((hit) => {
+        if (hit) return hit;
+        return fetch(req).then((res) => {
+          if (res && res.ok && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        });
+      })
+    );
     return;
   }
   const isCodeOrHtml = req.mode === "navigate" || /\.(?:html|js|css|json)$/i.test(url.pathname) || url.pathname === "/";
