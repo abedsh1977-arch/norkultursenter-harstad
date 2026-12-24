@@ -82,10 +82,16 @@ service cloud.firestore {
       allow update: if false;
     }
 
-    // 4C. GDPR-Safe Anonymous Visitor & Section Analytics (read & reset strictly Super-Admin ONLY)
+    // 4C. GDPR-Safe Anonymous Visitor, Section & Top-Encyclopedia Analytics (read & reset strictly Super-Admin ONLY)
     match /nks_stats/{docId} {
       function isValidStatsDocId() {
-        return docId == 'summary' || docId.matches('^m_20[2-9][0-9]-[01][0-9]$');
+        return docId == 'summary'
+          || docId == 'enc_topics'
+          || docId.matches('^m_20[2-9][0-9]-[01][0-9]$')
+          || docId.matches('^et_20[2-9][0-9]-[01][0-9]$');
+      }
+      function isEncTopicDoc() {
+        return docId == 'enc_topics' || docId.matches('^et_20[2-9][0-9]-[01][0-9]$');
       }
       allow read, delete: if isSuperAdmin();
       allow create: if isSuperAdmin() || (
@@ -96,7 +102,7 @@ service cloud.firestore {
       );
       allow update: if isSuperAdmin() || (
         isValidStatsDocId()
-        && request.resource.data.keys().size() <= 90
+        && request.resource.data.keys().size() <= (isEncTopicDoc() ? 200 : 90)
         && request.resource.data.diff(resource.data).removedKeys().size() == 0
         && request.resource.data.diff(resource.data).affectedKeys().size() <= 25
         && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['visits'])

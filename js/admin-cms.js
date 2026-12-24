@@ -1101,7 +1101,7 @@
     }
 
     const safeUrl = core().safeMediaUrl || ((x) => x);
-    const curLogo = cms.brandLogo ? safeUrl(cms.brandLogo) : "images/logo-main.png?v=11.66";
+    const curLogo = cms.brandLogo ? safeUrl(cms.brandLogo) : "images/logo-main.png?v=11.67";
     const privDef = (window.NKS_PRIVACY_HTML && (window.NKS_PRIVACY_HTML[lang] || window.NKS_PRIVACY_HTML.nb)) || "";
     const privCur = (cms.privacyHtml && pickLang(cms.privacyHtml, lang)) || privDef;
     const hasPrivOv = Boolean(cms.privacyHtml && Object.keys(cms.privacyHtml).length);

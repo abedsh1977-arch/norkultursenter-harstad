@@ -1,0 +1,41 @@
+NOR KULTURSENTER HARSTAD — MONTHLY GROWTH % COMPARISON + TOP 10 MOST READ ENCYCLOPEDIA TOPICS (v11.67)
+=======================================================================================================
+Total files: 25 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new in v11.67 (Super-Admin-Only Analytics Enhancements):
+ 1. AUTOMATIC MONTH-OVER-MONTH GROWTH COMPARISON (+X% / -X% vs. PREVIOUS MONTH):
+    - Displays automatic growth pill (▲ +X% emerald / ▼ -X% soft coral / ✨ First tracked month) directly inside the Month KPI card, A4 Print Report, and CSV export across all 9 languages.
+ 2. TOP 10 MOST READ ENCYCLOPEDIA TOPICS (ALL-TIME & PER-MONTH):
+    - js/app.js: GDPR-safe session-deduplicated tracking of opened encyclopedia cards flushed inside the existing single Firestore batch into nks_stats/enc_topics & nks_stats/et_YYYY-MM.
+    - js/firebase-cloud-ext.js: fetchVisitorStatsCloud() now returns encTopics & encMonths with zero extra Firestore collections.
+    - js/admin-mod-governance.js: Automatically resolves localized 9-language titles & category chips across all 142 built-in + custom entries (lazy-loading encyclopedia modules only if needed) and includes Top 10 in UI, A4 Print, and CSV.
+    - backend-templates/firestore.rules: Added strict validation for enc_topics & et_YYYY-MM (read/delete strictly Super-Admin ONLY).
+
+IMPORTANT ONE-TIME ACTIVATION STEP:
+  Copy the updated backend-templates/firestore.rules -> Firebase Console -> Firestore Database -> Rules -> Publish.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] backend-templates/firestore.rules
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

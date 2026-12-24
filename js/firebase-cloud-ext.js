@@ -270,17 +270,23 @@
       if (!db) return { ok: false, summary: null, months: [], reason: "no_db" };
       const snap = await db.collection(STATS_COL).get();
       let summary = null;
+      let encTopics = null;
       const months = [];
+      const encMonths = {};
       snap.forEach((doc) => {
         const d = doc.data() || {};
         if (doc.id === "summary") {
           summary = d;
+        } else if (doc.id === "enc_topics") {
+          encTopics = d;
         } else if (/^m_\d{4}-\d{2}$/.test(doc.id)) {
           months.push({ id: doc.id, month: doc.id.slice(2), data: d });
+        } else if (/^et_\d{4}-\d{2}$/.test(doc.id)) {
+          encMonths[doc.id.slice(3)] = d;
         }
       });
       months.sort((a, b) => b.month.localeCompare(a.month));
-      return { ok: true, summary: summary || {}, months };
+      return { ok: true, summary: summary || {}, months, encTopics: encTopics || {}, encMonths };
     } catch (err) {
       return { ok: false, summary: null, months: [], reason: String((err && (err.code || err.message)) || "read_denied") };
     }
@@ -316,7 +322,7 @@
     window.NKS_FIREBASE.isFirebaseSignedIn = isFirebaseUserSignedIn;
     window.NKS_FIREBASE.fetchVisitorStatsCloud = fetchVisitorStatsCloud;
     window.NKS_FIREBASE.resetVisitorStatsCloud = resetVisitorStatsCloud;
-    window.NKS_FIREBASE.cloudExtVersion = "11.66";
+    window.NKS_FIREBASE.cloudExtVersion = "11.67";
   }
 
   attachExtensions();
