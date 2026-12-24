@@ -685,7 +685,9 @@
           <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(mosqueHtml)}</div>
           <div style="background:#f4f8fc;border:1.5px solid var(--gold);border-radius:14px;padding:16px;text-align:center;">
             <h4 style="margin:0 0 8px;color:var(--andalus-deep);">🧭 ${U.escapeHtml(U.tMain("qiblaTitle"))}</h4>
-            <svg id="qibla-compass-svg" viewBox="0 0 140 140" width="126" height="126" style="margin:0 auto 8px;display:block;">
+            ${mr.qiblaCompassImage
+              ? `<img id="qibla-compass-dial" src="${U.escapeHtml(safeMediaUrl(mr.qiblaCompassImage))}" alt="${U.escapeHtml(U.tMain("qiblaTitle"))}" width="126" height="126" style="width:126px;height:126px;object-fit:contain;margin:0 auto 8px;display:block;border-radius:50%;transition:transform 0.14s ease-out;" />`
+              : `<svg id="qibla-compass-svg" viewBox="0 0 140 140" width="126" height="126" style="margin:0 auto 8px;display:block;">
               <g id="qibla-compass-dial" style="transform-origin:70px 70px;transition:transform 0.14s ease-out;">
                 <circle cx="70" cy="70" r="62" fill="#0b2239" stroke="#c99738" stroke-width="3"/>
                 <text x="70" y="22" fill="#e3b963" font-size="11" font-weight="800" text-anchor="middle">N</text>
@@ -698,7 +700,7 @@
                 </g>
               </g>
               <circle cx="70" cy="70" r="5" fill="#fff"/>
-            </svg>
+            </svg>`}
             <p style="margin:0 0 8px;font-size:0.84rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("qiblaDesc"))}</p>
             <button type="button" class="btn btn-outline btn-sm" id="btn-qibla-live-compass">🧭 ${U.escapeHtml(({
               nb: "Aktiver live kompass (mobil)", en: "Enable Live Compass (Mobile)", ar: "تفعيل البوصلة الحية (للهواتف)",
@@ -708,11 +710,19 @@
             <div id="qibla-live-status" style="font-size:0.76rem;color:#0f5132;margin-top:5px;min-height:16px;"></div>
           </div>
         </div>
-        <div class="gallery-grid">
-          <div class="gallery-card"><div class="gallery-media-wrap"><img ${respImgAttrs("images/mosque-exterior.jpg", "images/mosque-exterior.jpg", "(max-width: 640px) 92vw, 320px", { width: 480, height: 320 })} alt="Nor Kultursenter Harstad" /></div></div>
-          <div class="gallery-card"><div class="gallery-media-wrap"><img ${respImgAttrs("images/mosque-hall-1.jpg", "images/mosque-hall-1.jpg", "(max-width: 640px) 92vw, 320px", { width: 480, height: 320 })} alt="Bønnesal – Harstad" /></div></div>
-          <div class="gallery-card"><div class="gallery-media-wrap"><img ${respImgAttrs("images/mosque-hall-2.jpg", "images/mosque-hall-2.jpg", "(max-width: 640px) 92vw, 320px", { width: 480, height: 320 })} alt="Moské – Strandgata 19" /></div></div>
-        </div>
+        ${(() => {
+          const defaultPhotos = ["images/mosque-exterior.jpg", "images/mosque-hall-1.jpg", "images/mosque-hall-2.jpg"];
+          const curPhotos = Array.isArray(mr.currentPhotos) ? mr.currentPhotos : defaultPhotos;
+          if (!curPhotos.length) return "";
+          return `<div class="gallery-grid">${curPhotos.map((src, pi) => {
+            const safeSrc = safeMediaUrl(src, defaultPhotos[pi % defaultPhotos.length]);
+            const isBuiltIn = defaultPhotos.includes(safeSrc);
+            const imgTag = isBuiltIn
+              ? `<img ${respImgAttrs(safeSrc, safeSrc, "(max-width: 640px) 92vw, 320px", { width: 640, height: 420 })} alt="Nor Kultursenter Harstad" />`
+              : `<img src="${U.escapeHtml(safeSrc)}" alt="Nor Kultursenter Harstad" width="640" height="420" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />`;
+            return `<div class="gallery-card"><div class="gallery-media-wrap">${imgTag}</div></div>`;
+          }).join("")}</div>`;
+        })()}
         <div style="margin-top:14px;text-align:center;">
           <a href="https://maps.google.com/?q=Strandgata+19,+9405+Harstad,+Norway" target="_blank" rel="noopener noreferrer" class="btn btn-primary">📍 Strandgata 19, 9405 Harstad (Google Maps)</a>
         </div>

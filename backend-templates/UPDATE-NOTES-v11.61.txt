@@ -1,0 +1,42 @@
+NOR KULTURSENTER HARSTAD — INTERACTIVE GUIDES CMS + MOSQUE CURRENT PHOTOS & COMPASS ADMIN + ZERO PLAINTEXT SECRETS + PHASE-2 LAZY SPLIT (v11.61)
+====================================================================================================================================================
+Total files: 24 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new & fixed in v11.61:
+ 1. FULL ADMIN CONTROL FOR CURRENT MOSQUE PHOTOS & QIBLA COMPASS (js/mod-mosque.js + js/admin-mod-community.js — ALL 9 LANGS):
+    - Inside Admin Panel -> Community & Pages (adm-community) -> Unified Mosque Hub -> 'Current Mosque Photos & Qibla Compass Image':
+      * View, delete, add/upload new photos, or restore the 3 default Strandgata 19 photos (mr.currentPhotos).
+      * Upload a custom Qibla compass image (mr.qiblaCompassImage — rotates live with phone sensors!) or revert to the default SVG compass.
+ 2. INTERACTIVE GUIDES CMS EDITOR + FIXED A4 BOOKLET EXPORT (js/admin-cms.js + js/interactive-guides.js — ALL 9 LANGS):
+    - Added 5th CMS sub-tab ('🕌 Interactive Guides') to edit Discover Islam texts & all 10 Wudu + 12 Prayer steps with 9-language auto-translation & reset.
+    - Fixed data-ig-booklet runtime bug (pickLangMap, st.arabic/st.translit, and Discover Islam sections).
+ 3. ZERO PLAINTEXT SECRETS CLEANUP (js/admin-mod-governance.js):
+    - Removed all remaining legacy plaintext vaultPw UI reads, reveal/copy buttons, and prefill; retained only defensive delete c.vaultPw scrubbing on save.
+ 4. PHASE-2 PERFORMANCE LAZY SPLIT (js/mod-membership-donate.js + js/app.js + scripts/qa-predeploy.mjs):
+    - Extracted BankID Membership & Donate portals into lazy module js/mod-membership-donate.js (70.4 KB), shrinking js/app.js to 678.4 KB raw (180.8 KB gzip).
+    - Added js/mod-membership-donate.js and js/interactive-guides.js to the Node.js vm Boot Smoke Test in scripts/qa-predeploy.mjs.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [NEW] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs

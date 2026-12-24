@@ -624,7 +624,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.60" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.61" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -1648,7 +1648,49 @@
             <button type="button" class="btn btn-primary btn-sm" id="adm-mq-save-layout">${escapeHtml(ML.saveLay)}</button>
           </div>
 
-          <div class="form-group">
+          ${(() => {
+            const MQC_9 = {
+              nb: { head: "📸 Nåværende moskébilder & Qibla-kompassbilde (Fane 1)", photosLbl: "Bilder av nåværende moské (Strandgata 19):", addPhoto: "➕ Legg til / last opp bilde", resetPhotos: "↺ Tilbakestill 3 standardbilder", emptyPhotos: "Ingen bilder valgt (vises skjult).", compassLbl: "🧭 Egendefinert Qibla-kompassbilde (valgfritt – erstatter standardkompass):", compassReset: "↺ Bruk standardkompass (SVG)", saved: "✅ Moskébilder / kompass oppdatert!" },
+              en: { head: "📸 Current Mosque Photos & Qibla Compass Image (Tab 1)", photosLbl: "Current Mosque Photos (Strandgata 19):", addPhoto: "➕ Add / Upload Photo", resetPhotos: "↺ Restore 3 Default Photos", emptyPhotos: "No photos selected (gallery hidden).", compassLbl: "🧭 Custom Qibla Compass Image (optional — replaces default SVG dial):", compassReset: "↺ Use Default Compass (SVG)", saved: "✅ Mosque photos / compass updated!" },
+              ar: { head: "📸 صور المسجد الحالية وصورة البوصلة (تبويب الوضع الحالي والقبلة)", photosLbl: "صور المسجد الحالية (Strandgata 19 — يمكنك الحذف أو إضافة صور جديدة):", addPhoto: "➕ رفع / إضافة صورة للمسجد", resetPhotos: "↺ استعادة الصور الافتراضية الثلاث", emptyPhotos: "لا توجد صور حالياً (سيُخفى شريط الصور).", compassLbl: "🧭 تغيير صورة بوصلة القبلة (اختياري — تستبدل البوصلة المرسومة وتدور حياً):", compassReset: "↺ العودة للبوصلة الافتراضية (SVG)", saved: "✅ تم تحديث صور المسجد / البوصلة وحفظها!" },
+              so: { head: "📸 Sawirrada Masaajidka Hadda & Sawirka Kumbaska Qiblada", photosLbl: "Sawirrada masaajidka hadda (Strandgata 19):", addPhoto: "➕ Ku dar / Soo geli sawir", resetPhotos: "↺ Soo celi 3-da sawir ee asalka ah", emptyPhotos: "Wax sawir ah lama dooran.", compassLbl: "🧭 Sawirka Kumbaska Qiblada (ikhtiyaari):", compassReset: "↺ Isticmaal kumbaska asalka ah (SVG)", saved: "✅ Sawirrada masaajidka waa la cusboonaysiiyay!" },
+              tr: { head: "📸 Mevcut Cami Fotoğrafları ve Kıble Pusulası Görseli (Sekme 1)", photosLbl: "Mevcut Cami Fotoğrafları (Strandgata 19):", addPhoto: "➕ Fotoğraf Ekle / Yükle", resetPhotos: "↺ 3 Varsayılan Fotoğrafı Geri Yükle", emptyPhotos: "Fotoğraf yok (galeri gizli).", compassLbl: "🧭 Özel Kıble Pusulası Görseli (isteğe bağlı):", compassReset: "↺ Varsayılan Pusulayı Kullan (SVG)", saved: "✅ Cami fotoğrafları / pusula güncellendi!" },
+              ku: { head: "📸 Wêneyên Mizgefta Niha & Wêneyê Qiblenamayê (Tab 1)", photosLbl: "Wêneyên mizgefta niha (Strandgata 19):", addPhoto: "➕ Wêne Zêde bike / Bar bike", resetPhotos: "↺ 3 Wêneyên Destpêkê Vegerîne", emptyPhotos: "Tu wêne nîne.", compassLbl: "🧭 Wêneyê Qiblenamê yê Taybet (bijarte):", compassReset: "↺ Qiblenamê Destpêkê Bikar bîne (SVG)", saved: "✅ Wêneyên mizgeftê hatin nûkirin!" },
+              ur: { head: "📸 موجودہ مسجد کی تصاویر اور قبلہ کمپاس کی تصویر (ٹیب 1)", photosLbl: "موجودہ مسجد کی تصاویر (Strandgata 19):", addPhoto: "➕ نئی تصویر اپ لوڈ کریں", resetPhotos: "↺ 3 بنیادی تصاویر بحال کریں", emptyPhotos: "کوئی تصویر منتخب نہیں۔", compassLbl: "🧭 کسٹم قبلہ کمپاس تصویر (اختیاری):", compassReset: "↺ بنیادی کمپاس (SVG) استعمال کریں", saved: "✅ مسجد کی تصاویر / کمپاس اپ ڈیٹ ہو گیا!" },
+              fa: { head: "📸 تصاویر فعلی مسجد و تصویر قطب‌نمای قبله (تب ۱)", photosLbl: "تصاویر فعلی مسجد (Strandgata 19):", addPhoto: "➕ افزودن / بارگذاری تصویر", resetPhotos: "↺ بازگردانی ۳ تصویر پیش‌فرض", emptyPhotos: "تصویری انتخاب نشده است.", compassLbl: "🧭 تصویر سفارشی قطب‌نمای قبله (اختیاری):", compassReset: "↺ استفاده از قطب‌نمای پیش‌فرض (SVG)", saved: "✅ تصاویر مسجد / قطب‌نما ذخیره شد!" },
+              ps: { head: "📸 د اوسني جومات انځورونه او د قبلې قطب‌نما انځور (لومړی تب)", photosLbl: "د اوسني جومات انځورونه (Strandgata 19):", addPhoto: "➕ نوی انځور پورته کول", resetPhotos: "↺ ۳ اصلي انځورونه بېرته راوستل", emptyPhotos: "هېڅ انځور نشته.", compassLbl: "🧭 د قبلې قطب‌نما ځانګړی انځور (اختیاري):", compassReset: "↺ اصلي قطب‌نما (SVG) کارول", saved: "✅ د جومات انځورونه / قطب‌نما تازه شول!" }
+            };
+            const MC9 = MQC_9[lang] || MQC_9.nb;
+            const defCurPhotos = ["images/mosque-exterior.jpg", "images/mosque-hall-1.jpg", "images/mosque-hall-2.jpg"];
+            const curPhotos = Array.isArray(mr.currentPhotos) ? mr.currentPhotos : defCurPhotos;
+            return `
+              <div id="adm-sec-mosque-current-media" style="background:#f8fbff;border:1.5px solid #cbd7e6;border-radius:12px;padding:12px;margin-bottom:14px;">
+                <h5 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(MC9.head)}</h5>
+                <div class="form-group">
+                  <label style="font-weight:700;">${escapeHtml(MC9.photosLbl)} (${curPhotos.length})</label>
+                  <div style="display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;">
+                    ${curPhotos.length ? curPhotos.map((src, pi) => `
+                      <div style="position:relative;width:118px;border:1px solid #cbd7e6;border-radius:9px;overflow:hidden;background:#fff;">
+                        <img src="${escapeHtml(safeMediaUrl(src))}" alt="" style="width:118px;height:78px;object-fit:cover;display:block;" />
+                        <button type="button" class="btn btn-danger btn-sm adm-mq-cur-del" data-pidx="${pi}" style="width:100%;border-radius:0;padding:3px 6px;font-size:0.74rem;">🗑️ ${escapeHtml(tMain("btnDelete"))}</button>
+                      </div>`).join("") : `<small style="color:var(--ink-muted);">${escapeHtml(MC9.emptyPhotos)}</small>`}
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                    <label class="btn btn-primary btn-sm" style="margin:0;cursor:pointer;">${escapeHtml(MC9.addPhoto)}<input type="file" id="adm-mq-cur-add-file" accept="image/*" style="display:none;" /></label>
+                    <button type="button" class="btn btn-outline btn-sm" id="adm-mq-cur-reset">${escapeHtml(MC9.resetPhotos)}</button>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-top:12px;margin-bottom:0;padding-top:10px;border-top:1px dashed #cbd7e6;">
+                  <label style="font-weight:700;">${escapeHtml(MC9.compassLbl)}</label>
+                  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px;">
+                    <input type="file" id="adm-mq-compass-file" accept="image/*" class="form-control" style="max-width:290px;" />
+                    ${mr.qiblaCompassImage ? `<img src="${escapeHtml(safeMediaUrl(mr.qiblaCompassImage))}" alt="Qibla" style="width:52px;height:52px;object-fit:contain;border-radius:50%;border:1px solid #c99738;background:#fff;" /><button type="button" class="btn btn-outline btn-sm" id="adm-mq-compass-clear">${escapeHtml(MC9.compassReset)}</button>` : ""}
+                  </div>
+                </div>
+              </div>`;
+          })()}
+
+                    <div class="form-group">
             <label>${escapeHtml(M.visLbl)} (${lang.toUpperCase()})</label>
             <textarea rows="3" id="adm-mq-vis" class="form-control">${escapeHtml(pickLang(mr.visionIntro, lang))}</textarea>
           </div>
@@ -1741,7 +1783,50 @@
         r.readAsDataURL(file);
       }
 
-      document.getElementById("adm-mq-int-file").addEventListener("change", (e) => {
+      const defCurPhotosArr = ["images/mosque-exterior.jpg", "images/mosque-hall-1.jpg", "images/mosque-hall-2.jpg"];
+      wrap.querySelectorAll(".adm-mq-cur-del").forEach((btn) => btn.addEventListener("click", () => {
+        const pi = parseInt(btn.dataset.pidx, 10);
+        const curList = Array.isArray(mr.currentPhotos) ? mr.currentPhotos.slice() : defCurPhotosArr.slice();
+        if (pi >= 0 && pi < curList.length) {
+          curList.splice(pi, 1);
+          mr.currentPhotos = curList;
+          saveStore(false, ["settings"]);
+          renderMosqueRenovationEditor();
+        }
+      }));
+      const addCurInp = document.getElementById("adm-mq-cur-add-file");
+      if (addCurInp) addCurInp.addEventListener("change", (e) => {
+        if (e.target.files[0]) readBlueprintImage(e.target.files[0], async (d) => {
+          const url = await uploadMediaToCloudOrKeep(d, "mosque", `current-${Date.now()}.webp`);
+          const curList = Array.isArray(mr.currentPhotos) ? mr.currentPhotos.slice() : defCurPhotosArr.slice();
+          curList.push(url);
+          mr.currentPhotos = curList;
+          saveStore(false, ["settings"]);
+          renderMosqueRenovationEditor();
+        });
+      });
+      const rstCurBtn = document.getElementById("adm-mq-cur-reset");
+      if (rstCurBtn) rstCurBtn.addEventListener("click", () => {
+        delete mr.currentPhotos;
+        saveStore(false, ["settings"]);
+        renderMosqueRenovationEditor();
+      });
+      const cmpFileInp = document.getElementById("adm-mq-compass-file");
+      if (cmpFileInp) cmpFileInp.addEventListener("change", (e) => {
+        if (e.target.files[0]) readBlueprintImage(e.target.files[0], async (d) => {
+          mr.qiblaCompassImage = await uploadMediaToCloudOrKeep(d, "mosque", "qibla-compass.webp");
+          saveStore(false, ["settings"]);
+          renderMosqueRenovationEditor();
+        });
+      });
+      const clrCmpBtn = document.getElementById("adm-mq-compass-clear");
+      if (clrCmpBtn) clrCmpBtn.addEventListener("click", () => {
+        mr.qiblaCompassImage = "";
+        saveStore(false, ["settings"]);
+        renderMosqueRenovationEditor();
+      });
+
+            document.getElementById("adm-mq-int-file").addEventListener("change", (e) => {
         if (e.target.files[0]) readBlueprintImage(e.target.files[0], async (d) => {
           mr.interiorPlanImage = await uploadMediaToCloudOrKeep(d, "mosque", "interior.webp");
           saveStore(false, ["settings"]); renderMosqueRenovationEditor();

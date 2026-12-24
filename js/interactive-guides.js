@@ -9,7 +9,7 @@
    language or automatic CC subtitles, strictly CSP-safe (zero inline handlers).
    ========================================================================== */
 (function () {
-  const VERSION_TAG = "?v=11.60";
+  const VERSION_TAG = "?v=11.61";
   const IG_BOOKLET_LBL_9 = {
     nb: "📖 A4-hefte",
     en: "📖 A4 Booklet",
@@ -38,6 +38,57 @@
   function esc(s) {
     if (window.NKS_UTILS && window.NKS_UTILS.escapeHtml) return window.NKS_UTILS.escapeHtml(s);
     return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  }
+
+  function pickLangMap(v, lang) {
+    if (v == null) return "";
+    if (typeof v === "string") return v;
+    if (typeof v === "object") {
+      if (v[lang] && String(v[lang]).trim()) return String(v[lang]);
+      for (const fb of ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"]) {
+        if (v[fb] && String(v[fb]).trim()) return String(v[fb]);
+      }
+    }
+    return "";
+  }
+
+  function getGuidesCmsOverrides() {
+    try {
+      const st = window.NKS_STORE && typeof window.NKS_STORE.get === "function" ? window.NKS_STORE.get() : null;
+      const ov = st && st.settings && st.settings.siteCms && st.settings.siteCms.guidesOverrides;
+      return (ov && typeof ov === "object") ? ov : {};
+    } catch { return {}; }
+  }
+
+  function getResolvedGuideUi(lang) {
+    const base = GUIDE_UI[lang] || GUIDE_UI.nb;
+    const ovUi = (getGuidesCmsOverrides().ui) || {};
+    const out = { ...base };
+    Object.keys(ovUi).forEach((k) => {
+      const val = pickLangMap(ovUi[k], lang);
+      if (val && String(val).trim()) out[k] = val;
+    });
+    return out;
+  }
+
+  function getResolvedSteps(kind) {
+    const isWudu = kind === "wudu";
+    const baseSteps = isWudu ? WUDU_STEPS : PRAYER_STEPS;
+    const ovMap = (getGuidesCmsOverrides()[isWudu ? "wudu" : "prayer"]) || {};
+    return baseSteps.map((st) => {
+      const ov = ovMap[String(st.num)];
+      if (!ov || typeof ov !== "object") return st;
+      return {
+        ...st,
+        title: ov.title ? { ...(st.title || {}), ...ov.title } : st.title,
+        desc: ov.desc ? { ...(st.desc || {}), ...ov.desc } : st.desc,
+        meaning: ov.meaning ? { ...(st.meaning || {}), ...ov.meaning } : st.meaning,
+        arabic: ov.arabic !== undefined ? ov.arabic : st.arabic,
+        translit: ov.translit !== undefined ? ov.translit : st.translit,
+        proof: ov.proof !== undefined ? ov.proof : st.proof,
+        source: ov.source !== undefined ? ov.source : st.source
+      };
+    });
   }
 
   function extractYouTubeId(raw) {
@@ -486,7 +537,7 @@
 
   function renderStepperGuideHtml(kind, lang, ui, vis) {
     const isWudu = kind === "wudu";
-    const steps = isWudu ? WUDU_STEPS : PRAYER_STEPS;
+    const steps = getResolvedSteps(kind);
     const idx = Math.max(0, Math.min(steps.length - 1, isWudu ? state.wuduStep : state.prayerStep));
     const st = steps[idx];
     const pct = Math.round(((idx + 1) / steps.length) * 100);
@@ -591,7 +642,7 @@
   }
 
   function buildHubBannerHtml(lang, vis) {
-    const ui = GUIDE_UI[lang] || GUIDE_UI.nb;
+    const ui = getResolvedGuideUi(lang);
     const showIslam = vis.guideEnterIslam !== false;
     const showWudu  = vis.guideWudu !== false;
     const showPray  = vis.guidePrayer !== false;
@@ -633,7 +684,7 @@
 
   function renderInto(container, activeGuide, lang, vis, onBack, onSwitch) {
     if (!container) return;
-    const ui = GUIDE_UI[lang] || GUIDE_UI.nb;
+    const ui = getResolvedGuideUi(lang);
     const isRtl = lang === "ar" || lang === "ur" || lang === "fa" || lang === "ps";
     let htmlOut = "";
     if (activeGuide === "islam") htmlOut = renderIslamGuideHtml(lang, ui, vis);
@@ -718,25 +769,35 @@
       let tocItems = [];
       let bodyHtml = "";
       if (gKey === "wudu" || gKey === "prayer") {
-        const list = gKey === "wudu" ? WUDU_STEPS : PRAYER_STEPS;
-        tocItems = list.map(st => pick(st.title, lang));
+        const list = getResolvedSteps(gKey);
+        tocItems = list.map(st => pickLangMap(st.title, lang));
         bodyHtml = list.map((st, idx) => `
           <div class="ig-booklet-step">
-            <img src="${esc(st.img)}" alt="${esc(pick(st.title, lang))}" loading="eager" decoding="sync" />
+            <img src="${esc(st.img)}${VERSION_TAG}" alt="${esc(pickLangMap(st.title, lang))}" loading="eager" decoding="sync" />
             <div>
-              <h3 style="margin:0 0 4px;font-size:11pt;color:#0b2239;">${idx + 1}. ${esc(pick(st.title, lang))}</h3>
-              <p style="margin:0 0 5px;font-size:9.2pt;line-height:1.6;">${esc(pick(st.desc, lang))}</p>
-              ${st.ar ? `<div class="ig-booklet-ar" dir="rtl" lang="ar">${esc(st.ar)}</div>` : ""}
-              ${st.tr ? `<div style="font-size:8.4pt;color:#704c0c;font-style:italic;" dir="ltr">${esc(st.tr)}</div>` : ""}
-              ${st.meaning ? `<div style="font-size:8.4pt;color:#334155;margin-top:2px;">${esc(pick(st.meaning, lang))}</div>` : ""}
+              <h3 style="margin:0 0 4px;font-size:11pt;color:#0b2239;">${idx + 1}. ${esc(pickLangMap(st.title, lang))}</h3>
+              <p style="margin:0 0 5px;font-size:9.2pt;line-height:1.6;">${esc(pickLangMap(st.desc, lang))}</p>
+              ${st.arabic ? `<div class="ig-booklet-ar" dir="rtl" lang="ar">${esc(st.arabic)}</div>` : ""}
+              ${st.translit ? `<div style="font-size:8.4pt;color:#704c0c;font-style:italic;" dir="ltr">${esc(st.translit)}</div>` : ""}
+              ${pickLangMap(st.meaning, lang) ? `<div style="font-size:8.4pt;color:#334155;margin-top:2px;">${esc(pickLangMap(st.meaning, lang))}</div>` : ""}
+              ${st.proof ? `<div style="font-size:8pt;color:#475569;margin-top:3px;">${esc(st.proof)}${st.source ? ` (${esc(st.source)})` : ""}</div>` : ""}
             </div>
           </div>`).join("");
       } else {
-        tocItems = ISLAM_INTRO_SECTIONS.map(sec => pick(sec.title, lang));
-        bodyHtml = ISLAM_INTRO_SECTIONS.map((sec, idx) => `
+        const shahadahAr = "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ";
+        const shahadahTr = "Ash-hadu an lā ilāha illallāh, wa ash-hadu anna Muḥammadan rasūlullāh";
+        const islamSections = [
+          { title: ui.islamHeroTitle, html: `<p style="margin:0;font-size:9.5pt;line-height:1.72;">${esc(ui.islamHeroBody)}</p>` },
+          { title: ui.shahadahTitle, html: `<div class="ig-booklet-ar" dir="rtl" lang="ar">${esc(shahadahAr)}</div><div style="font-size:8.6pt;color:#704c0c;font-style:italic;" dir="ltr">${esc(shahadahTr)}</div><p style="margin:5px 0 0;font-size:9.2pt;line-height:1.65;">${esc(ui.shahadahMeaning)}</p>` },
+          { title: ui.islamCondTitle, html: `<p style="margin:0 0 5px;font-size:9.2pt;">${esc(ui.islamCondIntro)}</p><ul style="margin:0;padding-inline-start:18px;font-size:9.2pt;line-height:1.65;">${(ui.islamConds || []).map(c => `<li>${esc(c)}</li>`).join("")}</ul>` },
+          { title: ui.certTitle, html: `<p style="margin:0;font-size:9.5pt;line-height:1.72;">${esc(ui.certBody)}</p>` },
+          { title: ui.day1Title, html: `<ul style="margin:0;padding-inline-start:18px;font-size:9.2pt;line-height:1.65;">${(ui.day1Steps || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>` }
+        ];
+        tocItems = islamSections.map(sec => sec.title);
+        bodyHtml = islamSections.map((sec, idx) => `
           <div class="doc-a4-item" style="margin-bottom:12px;border-bottom:1px solid #cbd7e6;padding-bottom:8px;">
-            <h3 style="margin:0 0 5px;font-size:11.5pt;color:#0b2239;">${idx + 1}. ${esc(pick(sec.title, lang))}</h3>
-            <p style="margin:0;font-size:9.5pt;line-height:1.72;">${esc(pick(sec.body, lang))}</p>
+            <h3 style="margin:0 0 5px;font-size:11.5pt;color:#0b2239;">${idx + 1}. ${esc(sec.title)}</h3>
+            ${sec.html}
           </div>`).join("");
       }
       window.NKS_PRINT_BOOKLET({
@@ -768,6 +829,10 @@
 
   window.NKS_INTERACTIVE_GUIDES = {
     UI: GUIDE_UI,
+    WUDU_STEPS,
+    PRAYER_STEPS,
+    getResolvedGuideUi,
+    getResolvedSteps,
     buildHubBannerHtml,
     renderInto,
     extractYouTubeId,

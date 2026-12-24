@@ -606,7 +606,7 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.60" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.61" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
         <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
@@ -1079,7 +1079,7 @@
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.60" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.61" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -1639,7 +1639,7 @@
 
       const rowsHtml = allRows.map(st => {
         const isVis = st.isCustom ? (st.visible !== false && !hiddenSet.has(st.id)) : (!hiddenSet.has(st.id) && !(cms.weeklyStoreOverrides[st.id] && cms.weeklyStoreOverrides[st.id].hidden));
-        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=11.60";
+        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=11.61";
         return `
           <tr data-wkm-row="${escapeHtml(st.id)}">
             <td style="white-space:nowrap;">
@@ -2826,8 +2826,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.60" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.60" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.61" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.61" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
@@ -3589,7 +3589,6 @@
         if (!def) return "";
         return `<span style="display:inline-block;background:#eef4fb;color:#0b2239;border:1px solid #cbd7e6;border-radius:99px;padding:2px 8px;font-size:0.74rem;font-weight:700;margin:2px;">${renderPermIconHtml(def)} ${escapeHtml(pickLang(def.labels, lang))}</span>`;
       }).join("");
-      const hasVaultPw = Boolean(isFbSuperLogged && u.vaultPw);
       const userRealMail = isRealEmail(u.authEmail) ? u.authEmail : (isRealEmail(u.username) ? u.username : "");
       return `
         <tr style="${editingAdminUserId === u.id || resettingAdminUserId === u.id ? "background:#fef9c3;" : ""}">
@@ -3599,13 +3598,7 @@
             ${u.displayName && u.displayName !== u.username ? `<br/><small style="color:var(--ink-muted);">${escapeHtml(u.displayName)}</small>` : ""}
           </td>
           <td style="white-space:nowrap;">
-            ${hasVaultPw ? `
-              <div class="adm-pw-cell">
-                <code class="adm-pw-val" data-pw-id="${escapeHtml(u.id)}" data-pw-shown="0" dir="ltr">••••••••</code>
-                <button type="button" class="btn btn-outline btn-sm adm-pw-toggle" data-id="${escapeHtml(u.id)}" title="👁️" style="padding:2px 6px;">👁️</button>
-                <button type="button" class="btn btn-outline btn-sm adm-pw-copy" data-id="${escapeHtml(u.id)}" title="${escapeHtml(PW.btnCopy)}" style="padding:2px 6px;">${escapeHtml(PW.btnCopy)}</button>
-              </div>
-            ` : `<small style="color:var(--ink-muted);display:block;margin-bottom:4px;">${escapeHtml(PW.notStored)}</small>`}
+            <small style="color:var(--ink-muted);display:block;margin-bottom:4px;">🔒 ${escapeHtml(PW.notStored)}</small>
             <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">
               <button type="button" class="btn btn-gold btn-sm adm-reset-pw-open" data-id="${escapeHtml(u.id)}" style="padding:2px 8px;font-size:0.74rem;">${escapeHtml(PW.btnReset)}</button>
               ${userRealMail ? `<button type="button" class="btn btn-outline btn-sm adm-send-pw-mail" data-email="${escapeHtml(userRealMail)}" style="padding:2px 7px;font-size:0.74rem;">${escapeHtml(PW.btnSendMail)}</button>` : ""}
@@ -3700,7 +3693,7 @@
             </div>
             <div class="form-group">
               <label for="adm-rst-old-pw">${escapeHtml(PW.lblOldPw)}</label>
-              <input type="password" id="adm-rst-old-pw" class="form-control" dir="ltr" style="direction:ltr;text-align:left;" value="${isFbSuperLogged && resetU.vaultPw ? escapeHtml(resetU.vaultPw) : ""}" autocomplete="off" />
+              <input type="password" id="adm-rst-old-pw" class="form-control" dir="ltr" style="direction:ltr;text-align:left;" value="" autocomplete="off" />
             </div>
           </div>
           <div id="adm-rst-msg" class="alert-box" style="display:none;margin-bottom:10px;"></div>
@@ -3770,24 +3763,7 @@
       }
     });
 
-    // Per-row masked password toggle & copy (Super-Admin private vault only)
-    box.querySelectorAll(".adm-pw-toggle").forEach(btn => btn.addEventListener("click", () => {
-      const uid = btn.dataset.id;
-      const uObj = getAdminUsers().find(x => x && x.id === uid);
-      const codeEl = box.querySelector(`.adm-pw-val[data-pw-id="${uid}"]`);
-      if (!uObj || !uObj.vaultPw || !codeEl) return;
-      const shown = codeEl.dataset.pwShown === "1";
-      codeEl.textContent = shown ? "••••••••" : uObj.vaultPw;
-      codeEl.dataset.pwShown = shown ? "0" : "1";
-      btn.textContent = shown ? "👁️" : "🙈";
-    }));
-
-    box.querySelectorAll(".adm-pw-copy").forEach(btn => btn.addEventListener("click", () => {
-      const uObj = getAdminUsers().find(x => x && x.id === btn.dataset.id);
-      if (!uObj || !uObj.vaultPw) return;
-      try { navigator.clipboard.writeText(uObj.vaultPw); } catch {}
-      if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(PW.copied, "success", 2800);
-    }));
+    // Zero Plaintext Secrets: sub-admin passwords are never stored, read, or revealed in plaintext.
 
     box.querySelectorAll(".adm-reset-pw-open").forEach(btn => btn.addEventListener("click", () => {
       resettingAdminUserId = btn.dataset.id;
@@ -3939,7 +3915,7 @@
               displayName,
               authEmail: fbEmail,
               existingUid: fbUid,
-              oldPassword: editU.vaultPw || "",
+              oldPassword: "",
               newPassword: password,
               permissions: perms,
               active

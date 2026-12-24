@@ -327,7 +327,9 @@ const bootOrder = [
   'js/mod-mosque.js',
   'js/mod-harstad-guide.js',
   'js/mod-zakat.js',
-  'js/mod-contact-janazah.js'
+  'js/mod-contact-janazah.js',
+  'js/mod-membership-donate.js',
+  'js/interactive-guides.js'
 ];
 try {
   const makeEl = (tag = 'div') => ({
@@ -400,7 +402,7 @@ try {
   if (!sandbox.__NKS_VER_APP || !sandbox.__NKS_VER_AUTH) {
     errors.push('Boot smoke test: version markers missing after boot');
   }
-  for (const modKey of ['__NKS_APP_BRIDGE', '__NKS_MOD_QURAN', '__NKS_MOD_MOSQUE', '__NKS_MOD_HARSTAD', '__NKS_MOD_ZAKAT', '__NKS_MOD_CONTACT_JANAZAH']) {
+  for (const modKey of ['__NKS_APP_BRIDGE', '__NKS_MOD_QURAN', '__NKS_MOD_MOSQUE', '__NKS_MOD_HARSTAD', '__NKS_MOD_ZAKAT', '__NKS_MOD_CONTACT_JANAZAH', '__NKS_MOD_MEM_DONATE', 'NKS_INTERACTIVE_GUIDES']) {
     if (!sandbox[modKey]) errors.push(`Boot smoke test: missing ${modKey} after loading lazy modules`);
   }
 } catch (bootErr) {
