@@ -235,20 +235,56 @@ if (fs.existsSync(authPath)) {
       errors.push(`Failed parsing ADMIN_I18N in js/auth-admin.js: ${e.message}`);
     }
   }
-  for (const lc of ['fa', 'ps']) {
-    const ml = authTxt.match(new RegExp(`window\\.NKS_I18N\\.${lc}\\s*=\\s*\\{[^\\n]*?\\.\\.\\.(\\{.*?\\})\\s*\\};`));
-    if (!ml) {
-      errors.push(`Missing window.NKS_I18N.${lc} definition in js/auth-admin.js`);
-    } else {
-      try {
-        const lObj = JSON.parse(ml[1]);
-        if (Object.keys(lObj).length < 181) {
-          errors.push(`NKS_I18N.${lc} has only ${Object.keys(lObj).length} keys (expected >= 181)`);
+}
+
+// 10B. 9-Language Full Parity Guard directly in js/translations.js (nb..ps >= 181 keys each + NKS_PRIVACY_HTML + NKS_WISDOM_ITEMS)
+const trPath = path.join(ROOT, 'js', 'translations.js');
+if (fs.existsSync(trPath)) {
+  const trTxt = fs.readFileSync(trPath, 'utf8');
+  const mI18n = trTxt.match(/window\.NKS_I18N\s*=\s*(\{[\s\S]*?\n\});/);
+  if (!mI18n) {
+    errors.push('Missing window.NKS_I18N object in js/translations.js');
+  } else {
+    try {
+      const iObj = JSON.parse(mI18n[1]);
+      const nbCnt = Object.keys(iObj.nb || {}).length;
+      for (const lc of ['nb', 'en', 'ar', 'so', 'tr', 'ku', 'ur', 'fa', 'ps']) {
+        const cnt = Object.keys(iObj[lc] || {}).length;
+        if (cnt !== nbCnt || cnt < 181) {
+          errors.push(`NKS_I18N.${lc} in js/translations.js has ${cnt} keys (expected ${nbCnt})`);
         }
-      } catch (e) {
-        errors.push(`Invalid JSON in NKS_I18N.${lc}: ${e.message}`);
       }
+    } catch (e) {
+      errors.push(`Failed parsing NKS_I18N in js/translations.js: ${e.message}`);
     }
+  }
+}
+
+// 11. Pre-Load Fallback Lint for Lazy Encyclopedia Modules in js/app.js
+const appPath = path.join(ROOT, 'js', 'app.js');
+if (fs.existsSync(appPath)) {
+  const appTxt = fs.readFileSync(appPath, 'utf8');
+  const mFb = appTxt.match(/const\s+ENC_MOD_FALLBACK_9\s*=\s*(\{.*?\});/);
+  if (!mFb) {
+    errors.push('Missing ENC_MOD_FALLBACK_9 dictionary in js/app.js (required for lazy module 9-lang labels)');
+  } else {
+    try {
+      const fbObj = JSON.parse(mFb[1]);
+      const nbKeys = Object.keys(fbObj.nb || {});
+      for (const lc of ['nb', 'en', 'ar', 'so', 'tr', 'ku', 'ur', 'fa', 'ps']) {
+        const lcObj = fbObj[lc] || {};
+        for (const k of nbKeys) {
+          if (!lcObj[k] || !String(lcObj[k]).trim()) {
+            errors.push(`ENC_MOD_FALLBACK_9.${lc}.${k} is missing or empty`);
+          }
+        }
+      }
+    } catch (e) {
+      errors.push(`Invalid JSON in ENC_MOD_FALLBACK_9: ${e.message}`);
+    }
+  }
+  if (!appTxt.includes('..._encFb9') || !appTxt.includes('..._shFb9')) {
+    errors.push('Lazy Encyclopedia UI renderers must merge ENC_MOD_FALLBACK_9 to prevent English fallback leaks');
   }
 }
 

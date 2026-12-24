@@ -16,7 +16,9 @@ window.NKS_BYLAWS = {
       "ur": "باضابطہ نارویجن آئین کے تمام 9 ابواب اور شقوں کے عین مطابق اردو ترجمہ (قانونی حوالہ نارویجن متن ہے)۔",
       "so": "Turjumaadda Soomaaliga ee waafaqsan 9-ka cutub iyo qodobbada xeer-hoosaadka rasmiga ah.",
       "tr": "Resmi Norveççe tüzüğün 9 bölümü ve madde numaralarıyla birebir uyumlu Türkçe çeviri.",
-      "ku": "Wergera Kurdî ya ku bi tevahî li gorî 9 beş û hejmarên madeyên rêziknameya fermî ye."
+      "ku": "Wergera Kurdî ya ku bi tevahî li gorî 9 beş û hejmarên madeyên rêziknameya fermî ye.",
+      "fa": "ترجمه دقیق دری مطابق با ۹ فصل و شماره‌گذاری مواد اساسنامه رسمی مصوب (متن نروژی مرجع قانونی است).",
+      "ps": "د رسمي اساسنامې له ۹ فصلونو او مادو سره سمه پښتو ژباړه (قانوني مرجع نارویژي متن دی)."
     },
     "showOriginalBtn": {
       "nb": "Vis original (Norsk)",
@@ -25,7 +27,9 @@ window.NKS_BYLAWS = {
       "ur": "اصل نارویجن متن دیکھیں",
       "so": "Muuji Qoraalka Asalka (Norsk)",
       "tr": "Orijinal Norveççe Metni Göster",
-      "ku": "Nivîsa Resen (Norsk) Nîşan Bide"
+      "ku": "Nivîsa Resen (Norsk) Nîşan Bide",
+      "fa": "نمایش متن اصلی (نروژی)",
+      "ps": "اصلي نارویژي متن ښودل"
     }
   },
   "languages": {

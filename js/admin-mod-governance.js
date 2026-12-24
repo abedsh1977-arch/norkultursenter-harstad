@@ -606,7 +606,7 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.55" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.56" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
         <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
@@ -883,30 +883,34 @@
             <div class="form-group"><label>${escapeHtml(({nb:"🎓 Lærd / Metode (valgfritt for dialog)",en:"🎓 Referenced Scholar (optional for dialogue)",ar:"🎓 العالِم المرجعي (اختياري لقسم الحوار)",so:"🎓 Caalimka (ikhtiyaari)",tr:"🎓 İlgili Âlim (diyalog için isteğe bağlı)",ku:"🎓 Zana (bijarte)",ur:"🎓 متعلقہ عالم (اختیاری)",fa:"🎓 عالم مرجع (اختیاری)",ps:"🎓 اړوند عالم (اختیاری)"})[lang] || "Scholar (optional)")}</label>
               <select id="enc-scholar" class="form-control">
                 <option value="">—</option>
-                <option value="deedat" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("deedat") ? "selected" : ""}>Ahmed Deedat / أحمد ديدات</option>
-                <option value="estes" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("estes") ? "selected" : ""}>Yusuf Estes / يوسف إستس</option>
-                <option value="naik" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("naik") ? "selected" : ""}>Dr. Zakir Naik / د. ذاكر نايك</option>
-                <option value="idris" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("idris") ? "selected" : ""}>Prof. Jaafar Sheikh Idris / أ.د. جعفر شيخ إدريس</option>
-                <option value="ameri" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("ameri") ? "selected" : ""}>Dr. Sami Ameri / د. سامي عامري</option>
-                <option value="qunaibi" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("qunaibi") ? "selected" : ""}>Dr. Iyad Qunaibi / د. إياد قنيبي</option>
-                <option value="mahmoud" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes("mahmoud") ? "selected" : ""}>Dr. Mustafa Mahmoud / د. مصطفى محمود</option>
+                ${[
+                  ["deedat", { nb: "Sjeik Ahmed Deedat", en: "Sheikh Ahmed Deedat", ar: "الشيخ أحمد ديدات", so: "Sheikh Ahmed Deedat", tr: "Şeyh Ahmed Deedat", ku: "Şêx Ehmed Deedat", ur: "شیخ احمد دیدات", fa: "شیخ احمد دیدات", ps: "شیخ احمد دیدات" }],
+                  ["estes", { nb: "Sjeik Yusuf Estes", en: "Sheikh Yusuf Estes", ar: "الشيخ يوسف إستس", so: "Sheikh Yusuf Estes", tr: "Şeyh Yusuf Estes", ku: "Şêx Yûsif Estes", ur: "شیخ یوسف ایسٹس", fa: "شیخ یوسف استس", ps: "شیخ یوسف ایسټس" }],
+                  ["naik", { nb: "Dr. Zakir Naik", en: "Dr. Zakir Naik", ar: "د. ذاكر نايك", so: "Dr. Zakir Naik", tr: "Dr. Zakir Naik", ku: "Dr. Zakir Naik", ur: "ڈاکٹر ذاکر نائیک", fa: "دکتر ذاکر نایک", ps: "ډاکټر ذاکر نایک" }],
+                  ["idris", { nb: "Prof. Jaafar Sheikh Idris", en: "Prof. Jaafar Sheikh Idris", ar: "أ.د. جعفر شيخ إدريس", so: "Prof. Jaafar Sheikh Idris", tr: "Prof. Cafer Şeyh İdris", ku: "Prof. Cefer Şêx Îdrîs", ur: "پروفیسر جعفر شیخ ادریس", fa: "استاد جعفر شیخ ادریس", ps: "پروفیسور جعفر شیخ ادریس" }],
+                  ["ameri", { nb: "Dr. Sami Ameri", en: "Dr. Sami Ameri", ar: "د. سامي عامري", so: "Dr. Sami Ameri", tr: "Dr. Sami Ameri", ku: "Dr. Samî Amerî", ur: "ڈاکٹر سامی عامری", fa: "دکتر سامی عامری", ps: "ډاکټر سامی عامري" }],
+                  ["qunaibi", { nb: "Dr. Iyad Qunaibi", en: "Dr. Iyad Qunaibi", ar: "د. إياد قنيبي", so: "Dr. Iyad Qunaibi", tr: "Dr. İyad Kuneybi", ku: "Dr. Îyad Quneybî", ur: "ڈاکٹر ایاد قنیبی", fa: "دکتر ایاد قنیبی", ps: "ډاکټر ایاد قنیبي" }],
+                  ["mahmoud", { nb: "Dr. Mustafa Mahmoud", en: "Dr. Mustafa Mahmoud", ar: "د. مصطفى محمود", so: "Dr. Mustafa Mahmoud", tr: "Dr. Mustafa Mahmud", ku: "Dr. Mistefa Mehmûd", ur: "ڈاکٹر مصطفیٰ محمود", fa: "دکتر مصطفی محمود", ps: "ډاکټر مصطفی محمود" }]
+                ].map(([sid, m9]) => `<option value="${sid}" ${editEnc && Array.isArray(editEnc.scholars) && editEnc.scholars.includes(sid) ? "selected" : ""}>${escapeHtml(m9[lang] || m9.nb)}</option>`).join("")}
               </select>
             </div>
             <div class="form-group"><label>${escapeHtml(({nb:"🏷️ Undertema (valgfritt)",en:"🏷️ Sub-Topic (optional)",ar:"🏷️ الوسم الموضوعي (اختياري)",so:"🏷️ Mawduuca Hoose (ikhtiyaari)",tr:"🏷️ Alt Konu (isteğe bağlı)",ku:"🏷️ Mijara Binî (bijarte)",ur:"🏷️ ذیلی موضوع (اختیاری)",fa:"🏷️ زیرموضوع (اختیاری)",ps:"🏷️ فرعي موضوع (اختیاري)"})[lang] || "Sub-Topic")}</label>
               <select id="enc-topic" class="form-control">
-                <option value="tawhid" ${editEnc && editEnc.topicTag === "tawhid" ? "selected" : ""}>Tawhid &amp; Trinity / التوحيد والتثليث</option>
-                <option value="jesus_bible" ${editEnc && editEnc.topicTag === "jesus_bible" ? "selected" : ""}>Jesus &amp; Bible / عيسى والإنجيل</option>
-                <option value="crucifixion" ${editEnc && editEnc.topicTag === "crucifixion" ? "selected" : ""}>Crucifixion &amp; Forgiveness / الصلب والتوبة</option>
-                <option value="quran_prophecies" ${editEnc && editEnc.topicTag === "quran_prophecies" ? "selected" : ""}>Quran &amp; Prophecies / حفظ القرآن والبشارات</option>
-                <option value="women_family" ${editEnc && editEnc.topicTag === "women_family" ? "selected" : ""}>Women &amp; Family / المرأة والأسرة</option>
-                <option value="jihad_peace" ${editEnc && editEnc.topicTag === "jihad_peace" ? "selected" : ""}>Jihad &amp; Coexistence / الجهاد والتعايش</option>
-                <option value="shariah_freedom" ${editEnc && editEnc.topicTag === "shariah_freedom" ? "selected" : ""}>Shariah &amp; Freedom / الشريعة والحرية</option>
-                <option value="god_prophethood" ${editEnc && editEnc.topicTag === "god_prophethood" ? "selected" : ""}>God &amp; Prophethood / وجود الله والنبوة</option>
-                <option value="science_evil" ${editEnc && editEnc.topicTag === "science_evil" ? "selected" : ""}>Science &amp; Suffering / العلم والابتلاء</option>
-                <option value="destiny_freewill" ${editEnc && editEnc.topicTag === "destiny_freewill" ? "selected" : ""}>Destiny &amp; Free Will / القدر وحرية الإرادة</option>
-                <option value="worship_wisdom" ${editEnc && editEnc.topicTag === "worship_wisdom" ? "selected" : ""}>Worship &amp; Hajj / حكمة العبادة والحج</option>
-                <option value="afterlife_soul" ${editEnc && editEnc.topicTag === "afterlife_soul" ? "selected" : ""}>Soul &amp; Hereafter / الروح والآخرة</option>
-                <option value="quran_society" ${editEnc && editEnc.topicTag === "quran_society" ? "selected" : ""}>Quran, Art &amp; Society / القرآن والفن والمجتمع</option>
+                ${[
+                  ["tawhid", { nb: "Tawhid & Treenighet", en: "Tawhid & Trinity", ar: "التوحيد والتثليث", so: "Tawxiid & Saddex-midnimo", tr: "Tevhid ve Teslis", ku: "Tewhîd û Teslîs", ur: "توحید اور تثلیث", fa: "توحید و تثلیث", ps: "توحید او تثلیث" }],
+                  ["jesus_bible", { nb: "Jesus & Bibelen", en: "Jesus & Bible", ar: "عيسى والإنجيل", so: "Ciise & Baybalka", tr: "Hz. İsa ve İncil", ku: "Îsa û Încîl", ur: "عیسیٰؑ اور انجیل", fa: "عیسی و انجیل", ps: "عیسیٰؑ او انجیل" }],
+                  ["crucifixion", { nb: "Korsfestelse & Tilgivelse", en: "Crucifixion & Forgiveness", ar: "الصلب والتوبة", so: "Daldalaadda & Toobadda", tr: "Çarmıh ve Tövbe", ku: "Çarmîx û Tobe", ur: "صلیب اور توبہ", fa: "صلیب و توبه", ps: "صلیب او توبه" }],
+                  ["quran_prophecies", { nb: "Koranen & Profetier", en: "Quran & Prophecies", ar: "حفظ القرآن والبشارات", so: "Quraanka & Bishaarooyinka", tr: "Kur'an ve Müjdeler", ku: "Quran û Mizgînî", ur: "حفاظتِ قرآن اور بشارتیں", fa: "حفظ قرآن و بشارت‌ها", ps: "د قرآن ساتنه او زېري" }],
+                  ["women_family", { nb: "Kvinner & Familie", en: "Women & Family", ar: "المرأة والأسرة", so: "Haweenka & Qoyska", tr: "Kadın ve Aile", ku: "Jin û Malbat", ur: "عورت اور خاندان", fa: "زن و خانواده", ps: "ښځه او کورنۍ" }],
+                  ["jihad_peace", { nb: "Jihad & Sameksistens", en: "Jihad & Coexistence", ar: "الجهاد والتعايش", so: "Jihaad & Nabad", tr: "Cihat ve Birlikte Yaşam", ku: "Cîhad û Jiyana Hevbeş", ur: "جہاد اور بقائے باہمی", fa: "جهاد و همزیستی", ps: "جهاد او ګډ ژوند" }],
+                  ["shariah_freedom", { nb: "Sharia & Trosfrihet", en: "Shariah & Freedom", ar: "الشريعة والحرية", so: "Shareecada & Xorriyadda", tr: "Şeriat ve Özgürlük", ku: "Şerîet û Azadî", ur: "شریعت اور آزادی", fa: "شریعت و آزادی", ps: "شریعت او آزادي" }],
+                  ["god_prophethood", { nb: "Gud & Profetskap", en: "God & Prophethood", ar: "وجود الله والنبوة", so: "Jiritaanka Alle & Nabinnimada", tr: "Allah'ın Varlığı ve Nübüvvet", ku: "Hebûna Xwedê û Pêxemberî", ur: "وجودِ باری اور نبوت", fa: "وجود خدا و نبوت", ps: "د الله شتون او نبوت" }],
+                  ["science_evil", { nb: "Vitenskap & Lidelse", en: "Science & Suffering", ar: "العلم والابتلاء", so: "Cilmiga & Imtixaanka", tr: "Bilim ve İmtihan", ku: "Zanist û Ezmûn", ur: "سائنس اور آزمائش", fa: "علم و آزمایش", ps: "ساینس او ازموینه" }],
+                  ["destiny_freewill", { nb: "Skjebne & Fri vilje", en: "Destiny & Free Will", ar: "القدر وحرية الإرادة", so: "Qadarka & Xorriyadda", tr: "Kader ve Özgür İrade", ku: "Qeder û Îradeya Azad", ur: "تقدیر اور آزاد ارادہ", fa: "قدر و اراده آزاد", ps: "تقدیر او آزاده اراده" }],
+                  ["worship_wisdom", { nb: "Tilbedelse & Hajj", en: "Worship & Hajj", ar: "حكمة العبادة والحج", so: "Cibaadada & Xajka", tr: "İbadet ve Hac Hikmeti", ku: "Hikmeta Îbadet û Hecê", ur: "حکمتِ عبادت اور حج", fa: "حکمت عبادت و حج", ps: "د عبادت او حج حکمت" }],
+                  ["afterlife_soul", { nb: "Sjel & Evighet", en: "Soul & Hereafter", ar: "الروح والآخرة", so: "Ruuxda & Aakhiro", tr: "Ruh ve Ahiret", ku: "Ruh û Axret", ur: "روح اور آخرت", fa: "روح و آخرت", ps: "روح او آخرت" }],
+                  ["quran_society", { nb: "Koranen, Kunst & Samfunn", en: "Quran, Art & Society", ar: "القرآن والفن والمجتمع", so: "Quraanka, Farshaxanka & Bulshada", tr: "Kur'an, Sanat ve Toplum", ku: "Quran, Huner û Civak", ur: "قرآن، فن اور معاشرہ", fa: "قرآن، هنر و جامعه", ps: "قرآن، هنر او ټولنه" }]
+                ].map(([tid, m9]) => `<option value="${tid}" ${editEnc && editEnc.topicTag === tid ? "selected" : ""}>${escapeHtml(m9[lang] || m9.nb)}</option>`).join("")}
               </select>
             </div>
             <div class="form-group"><label>${escapeHtml(({nb:"▶️ Video-foredrag URL (YouTube – valgfritt)",en:"▶️ Video Lecture URL (YouTube – optional)",ar:"▶️ رابط محاضرة مرئية موثّقة (YouTube – اختياري)",so:"▶️ Linkiga Fiidiyowga (YouTube – ikhtiyaari)",tr:"▶️ Video Ders URL (YouTube – isteğe bağlı)",ku:"▶️ Girêdana Vîdyoyê (YouTube – bijarte)",ur:"▶️ ویڈیو لیکچر لنک (YouTube – اختیاری)",fa:"▶️ لینک ویدیوی سخنرانی (YouTube – اختیاری)",ps:"▶️ د ویډیو لکچر لینک (YouTube – اختیاري)"})[lang] || "Video URL (optional)")}</label>
@@ -1075,7 +1079,7 @@
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.55" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.56" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -1635,7 +1639,7 @@
 
       const rowsHtml = allRows.map(st => {
         const isVis = st.isCustom ? (st.visible !== false && !hiddenSet.has(st.id)) : (!hiddenSet.has(st.id) && !(cms.weeklyStoreOverrides[st.id] && cms.weeklyStoreOverrides[st.id].hidden));
-        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=11.55";
+        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=11.56";
         return `
           <tr data-wkm-row="${escapeHtml(st.id)}">
             <td style="white-space:nowrap;">
@@ -2821,8 +2825,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.55" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.55" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.56" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.56" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}

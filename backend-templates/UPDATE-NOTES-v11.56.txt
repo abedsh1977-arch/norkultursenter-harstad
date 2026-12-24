@@ -1,0 +1,40 @@
+NOR KULTURSENTER HARSTAD — FULL 9-LANGUAGE SITE & ADMIN AUDIT FIXES + ENCYCLOPEDIA SESSION MEMORY + PRE-LOAD FALLBACK LINT (v11.56)
+=======================================================================================================================================
+Total files: 23 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new & fixed in v11.56:
+ 1. ACCEPTED PROPOSAL #1 — PRE-LOAD FALLBACK LINT & 9-LANG CI GUARD (scripts/qa-predeploy.mjs):
+    - Fixed Check #10 to validate all 9 languages (181 keys each) directly inside js/translations.js alongside ADMIN_I18N.
+    - Added Check #11 (Pre-Load Fallback Lint) verifying ENC_MOD_FALLBACK_9 (9x16) parity & merge guards in js/app.js.
+ 2. ACCEPTED PROPOSAL #2 — ENCYCLOPEDIA SESSION MEMORY (js/app.js):
+    - Persists last active Encyclopedia category, interactive guide, and opened card in sessionStorage (nks_enc_session_state) so readers returning from Mushaf or Zakah Calculator resume right where they left off (while URL deep-links keep priority).
+ 3. FULL SITE & ADMIN PANEL 9-LANGUAGE AUDIT FIXES:
+    - js/admin-mod-content.js: Localized '📝 Draft' news badge across all 9 languages.
+    - js/admin-mod-governance.js: Localized all 7 Scholars & 13 Sub-Topics admin dropdown options across all 9 languages.
+    - js/translations.js: Folded fa & ps inside NKS_PRIVACY_HTML + completed native Dari (fa) & Pashto (ps) translations for ALL 30 base daily reminders in NKS_WISDOM_ITEMS (+90 translated fields; all 60 reminders now 9/9!).
+    - js/site-data.js: Added full native Dari (fa) & Pashto (ps) translations to default Rajab news & seasonal wisdom cards (9/9!).
+    - js/bylaws.js: Added native Dari (fa) & Pashto (ps) translations to NKS_BYLAWS.meta (legalNote & showOriginalBtn).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/bylaws.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/site-data.js
+ [MOD] js/sw-register.js
+ [MOD] js/translations.js
+ [MOD] scripts/qa-predeploy.mjs

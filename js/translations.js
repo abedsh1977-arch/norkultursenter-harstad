@@ -1658,7 +1658,9 @@ window.NKS_PRIVACY_HTML = {
   "ur": "\n    <h4>1. ڈیٹا کنٹرولر</h4>\n    <p><strong>نور کلچرل سینٹر ہارسٹاڈ</strong> (Org.nr. 995 361 485)، Strandgata 19, 9405 Harstad، ای میل: post@norkultursenter.no ذاتی ڈیٹا کے تحفظ کا ذمہ دار ہے۔</p>\n    <h4>2. مقصد اور قانونی بنیاد (GDPR)</h4>\n    <p>رکنیت کی رجسٹریشن، دستبرداری اور قانونی تقاضوں (15 اور 18 سال کے قواعد) کے مطابق ڈیٹا محفوظ رکھا جاتا ہے۔ آپ کو اپنے ڈیٹا تک رسائی، تصحیح اور حذف کروانے کا مکمل حق حاصل ہے۔</p>\n  ",
   "so": "\n    <h4>1. Mas'uulka Xogta</h4>\n    <p><strong>Nor Kultursenter Harstad</strong> (Org.nr. 995 361 485), Strandgata 19, 9405 Harstad, iimayl: post@norkultursenter.no ayaa mas'uul ka ah ilaalinta xogta shakhsiyeed (GDPR).</p>\n    <h4>2. Ujeeddada & Xuquuqdaada</h4>\n    <p>Xogta waxaa loo isticmaalaa diiwaangelinta xubinnimada, xaqiijinta da'da sharciga ah (15 iyo 18 sano), iyo ogeysiisyada shirweynaha. Waxaad xaq u leedahay inaad aragto, saxdo ama tirtirto xogtaada.</p>\n  ",
   "tr": "\n    <h4>1. Veri Sorumlusu</h4>\n    <p><strong>Nor Kultursenter Harstad</strong> (Org.nr. 995 361 485), Strandgata 19, 9405 Harstad, e-posta: post@norkultursenter.no kişisel verilerin korunmasından (GDPR) sorumludur.</p>\n    <h4>2. Amaç ve Haklarınız</h4>\n    <p>Veriler yalnızca üyelik kayıtları, yasal yaş doğrulaması (15 ve 18 yaş kuralları) ve topluluk duyuruları için işlenir. Verilerinize erişme, düzeltme ve silme hakkına sahipsiniz.</p>\n  ",
-  "ku": "\n    <h4>1. Berpirsê Daneyan</h4>\n    <p><strong>Nor Kultursenter Harstad</strong> (Org.nr. 995 361 485), Strandgata 19, 9405 Harstad, e-name: post@norkultursenter.no ji parastina daneyên kesane (GDPR) berpirsiyar e.</p>\n    <h4>2. Armanc û Mafên We</h4>\n    <p>Daneyên we tenê ji bo tomarkirina endamtiyê, piştrastkirina temenê qanûnî (15 û 18 salî) û agahdariyên civakî têne bikaranîn. Mafê we heye ku hûn daneyên xwe bibînin, sererast bikin an jê bibin.</p>\n  "
+  "ku": "\n    <h4>1. Berpirsê Daneyan</h4>\n    <p><strong>Nor Kultursenter Harstad</strong> (Org.nr. 995 361 485), Strandgata 19, 9405 Harstad, e-name: post@norkultursenter.no ji parastina daneyên kesane (GDPR) berpirsiyar e.</p>\n    <h4>2. Armanc û Mafên We</h4>\n    <p>Daneyên we tenê ji bo tomarkirina endamtiyê, piştrastkirina temenê qanûnî (15 û 18 salî) û agahdariyên civakî têne bikaranîn. Mafê we heye ku hûn daneyên xwe bibînin, sererast bikin an jê bibin.</p>\n  ",
+  "fa": "<div dir=\"rtl\" style=\"line-height:1.85;font-size:0.93rem;\">\n<p><strong>مرکز فرهنگی نور هارستاد</strong> (شماره ثبت: 995 361 485) به حفظ حریم خصوصی اعضا و بازدیدکنندگان مطابق قانون حمایت از داده‌های شخصی ناروی و مقررات <strong>GDPR</strong> متعهد است.</p>\n<ul style=\"padding-inline-start:20px;\">\n  <li><strong>داده‌های عضویت:</strong> نام، شماره ملی (Fødselsnummer)، آدرس و شماره تماس صرفاً برای ثبت رسمی عضویت جامعه دینی نزد مقامات ناروی (Statsforvalteren) و ارتباط با اعضا استفاده می‌شود و هرگز با اشخاص ثالث غیرمجاز شریک نمی‌گردد.</li>\n  <li><strong>حقوق شما:</strong> هر عضو در هر زمان حق دسترسی، اصلاح یا حذف اطلاعات و انصراف از عضویت را دارد.</li>\n  <li><strong>تماس در امور حریم خصوصی:</strong> <code>post@norkultursenter.no</code></li>\n</ul></div>",
+  "ps": "<div dir=\"rtl\" style=\"line-height:1.85;font-size:0.93rem;\">\n<p><strong>د هارسټاد نور کلتوري مرکز</strong> (د ثبت شمېره: 995 361 485) د ناروې د شخصي معلوماتو د ساتنې قانون او <strong>GDPR</strong> سره سم د غړو او لیدونکو د محرمیت ساتنې ته ژمن دی.</p>\n<ul style=\"padding-inline-start:20px;\">\n  <li><strong>د غړیتوب معلومات:</strong> نوم، ملي شمېره (Fødselsnummer)، پته او ټیلیفون یوازې د مذهبي ټولنې د رسمي ثبت (Statsforvalteren) او له غړو سره د اړیکې لپاره کارول کېږي او هیڅکله له غیرمجاز درېیم لوري سره نه شریکېږي.</li>\n  <li><strong>ستاسو حقوق:</strong> هر غړی په هر وخت کې خپلو معلوماتو ته د لاسرسي، سمون، حذف او له غړیتوب څخه د وتلو حق لري.</li>\n  <li><strong>د محرمیت اړیکه:</strong> <code>post@norkultursenter.no</code></li>\n</ul></div>"
 };
 
 window.NKS_WISDOM_ITEMS = [
@@ -1671,7 +1673,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "سورۃ الرعد – آیت 28",
       "so": "Suuradda Ar-Racd (13:28)",
       "tr": "Ra'd Suresi (13:28)",
-      "ku": "Sûreya Red (13:28)"
+      "ku": "Sûreya Red (13:28)",
+      "fa": "سوره رعد – آیه ۲۸",
+      "ps": "سورت الرعد – ۲۸ آیت"
     },
     "season": {
       "nb": "Ro & dhikr",
@@ -1680,7 +1684,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "ذکر اور اطمینان",
       "so": "Xasilooni & Dikri",
       "tr": "Huzur & Zikir",
-      "ku": "Aramî & Zikir"
+      "ku": "Aramî & Zikir",
+      "fa": "آرامش و ذکر",
+      "ps": "سکون او ذکر"
     },
     "text": {
       "nb": "«Sannelig, ved å minnes Allah finner hjertene ro.» Sett av noen stille minutter etter hver bønn til dhikr og takknemlighet.",
@@ -1689,7 +1695,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "بے شک اللہ کے ذکر سے دلوں کو سکون ملتا ہے۔ ہر نماز کے بعد چند لمحے ذکر اور شکر کے لیے نکالیں۔",
       "so": "Xuska Eebbe ayay quluubtu ku xasishaa. Qaado daqiiqado deggan salaad kasta ka dib.",
       "tr": "“Kalpler ancak Allah’ı anmakla huzur bulur.” Her namazdan sonra şükür ve zikir için sakin dakikalar ayırın.",
-      "ku": "“Dil tenê bi bîranîna Xwedê aram dibin.” Piştî her nimêjê çend deqîqeyan ji bo zikir veqetînin."
+      "ku": "“Dil tenê bi bîranîna Xwedê aram dibin.” Piştî her nimêjê çend deqîqeyan ji bo zikir veqetînin.",
+      "fa": "پس از هر نماز دقایقی آرام را به استغفار و یاد خدا اختصاص دهید؛ زیرا آرامش دل‌ها در یاد اوست.",
+      "ps": "له هر لمانځه وروسته څو آرامې دقیقې استغفار او د الله یاد ته ځانګړې کړئ؛ ځکه د زړونو سکون د الله په یاد کې دی."
     }
   },
   {
@@ -1701,7 +1709,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "صحیح بخاری (5027)",
       "so": "Saxiix al-Bukhaari (5027)",
       "tr": "Sahih-i Buhârî (5027)",
-      "ku": "Sehîhê Buxarî (5027)"
+      "ku": "Sehîhê Buxarî (5027)",
+      "fa": "صحیح بخاری (۵۰۲۷)",
+      "ps": "صحیح بخاري (۵۰۲۷)"
     },
     "season": {
       "nb": "Koranen & kunnskap",
@@ -1710,7 +1720,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "قرآن کی تعلیم",
       "so": "Barashada Quraanka",
       "tr": "Kur'an Eğitimi",
-      "ku": "Fêrbûna Quranê"
+      "ku": "Fêrbûna Quranê",
+      "fa": "فضیلت قرآن",
+      "ps": "د قرآن فضیلت"
     },
     "text": {
       "nb": "«De beste blant dere er de som lærer Koranen og underviser i den.» Les noen vers sammen med familien hver dag.",
@@ -1719,7 +1731,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "تم میں سے بہترین وہ ہے جو قرآن سیکھے اور سکھائے۔ گھر میں روزانہ تلاوتِ قرآن کا معمول بنائیں۔",
       "so": "Kuwii idiinku kheyrka badan waa kuwa barta Quraanka oo bara. Maalin walba aayado la akhri qoyskaaga.",
       "tr": "“Sizin en hayırlınız Kur’an’ı öğrenen ve öğretendir.” Ailenizle her gün birkaç ayet okuyun.",
-      "ku": "“Yê herî baş ew e ku Quranê fêr dibe û fêr dike.” Her roj çend ayetan bi malbata xwe re bixwînin."
+      "ku": "“Yê herî baş ew e ku Quranê fêr dibe û fêr dike.” Her roj çend ayetan bi malbata xwe re bixwînin.",
+      "fa": "در خانه خود برنامه روزانه‌ای هرچند اندک برای تلاوت قرآن بگذارید و فرزندان را به محبت قرآن تشویق کنید.",
+      "ps": "په خپل کور کې د قرآن د تلاوت ورځنۍ برخه وټاکئ که څه هم لږ وي، او اولادونه د قرآن مینې ته وهڅوئ."
     }
   },
   {
@@ -1731,7 +1745,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "صحیح بخاری و مسلم",
       "so": "Bukhaari & Muslim",
       "tr": "Buhârî & Müslim",
-      "ku": "Buxarî & Muslim"
+      "ku": "Buxarî & Muslim",
+      "fa": "متفق علیه (بخاری و مسلم)",
+      "ps": "متفق علیه (بخاري او مسلم)"
     },
     "season": {
       "nb": "Gode vaner",
@@ -1740,7 +1756,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "نیک اعمال میں استقامت",
       "so": "Joogteynta Kheyrka",
       "tr": "İstikrarlı İbadet",
-      "ku": "Berdewamiya Qenciyê"
+      "ku": "Berdewamiya Qenciyê",
+      "fa": "تداوم در نیکی",
+      "ps": "په خیر کې دوام"
     },
     "text": {
       "nb": "«De mest elskede gjerningene hos Allah er de mest vedvarende, selv om de er små.» Hold fast ved en fast daglig god vane.",
@@ -1749,7 +1767,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "اللہ کے نزدیک سب سے محبوب عمل وہ ہے جو مستقل ہو چاہے تھوڑا ہی ہو۔ روزانہ کوئی نیک معمول قائم رکھیں۔",
       "so": "Camalka Eebbe ugu jecel yahay waa kan joogtada ah xitaa haddii uu yar yahay.",
       "tr": "“Allah’a en sevimli amel, az da olsa devamlı olandır.” Her gün küçük ama düzenli bir iyilik sürdürün.",
-      "ku": "“Karê herî hezkirî li cem Xwedê ew e ku berdewam be, her çend kêm be jî.”"
+      "ku": "“Karê herî hezkirî li cem Xwedê ew e ku berdewam be, her çend kêm be jî.”",
+      "fa": "عمل اندکِ پیوسته بهتر از عمل بسیارِ ناپیوسته است؛ بر ذکر یا تلاوت روزانه مداومت ورزید.",
+      "ps": "لږ خو دوامداره عمل له ډېر خو پرېکونکي عمله غوره دی؛ پر ورځني ذکر یا تلاوت دوام وساتئ."
     }
   },
   {
@@ -1761,7 +1781,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "صحیح بخاری (6406)",
       "so": "Saxiix al-Bukhaari (6406)",
       "tr": "Sahih-i Buhârî (6406)",
-      "ku": "Sehîhê Buxarî (6406)"
+      "ku": "Sehîhê Buxarî (6406)",
+      "fa": "صحیح بخاری (۶۴۰۶)",
+      "ps": "صحیح بخاري (۶۴۰۶)"
     },
     "season": {
       "nb": "Daglig tasbih",
@@ -1770,7 +1792,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "روزانہ تسبیح",
       "so": "Tasbiix Maalinle",
       "tr": "Günlük Tesbih",
-      "ku": "Tesbîha Rojane"
+      "ku": "Tesbîha Rojane",
+      "fa": "تسبیح روزانه",
+      "ps": "ورځنۍ تسبیح"
     },
     "text": {
       "nb": "«To ord som er lette på tungen, tunge på vektskålen og elsket av Den Nåderike: SubhanAllahi wa bihamdihi, SubhanAllahil-Azim.»",
@@ -1779,7 +1803,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "دو کلمات زبان پر ہلکے، میزان میں بھاری اور رحمٰن کو محبوب ہیں: سبحان اللہ وبحمدہ، سبحان اللہ العظیم۔",
       "so": "Laba eray oo carrabka u fudud, miisaanka ku culus, Eebbana jecel yahay: Subxaanallaahi wa bixamdihi.",
       "tr": "Dilde hafif, mizanda ağır, Rahmân’a sevgili iki kelime: Sübhânallâhi ve bi-hamdihî, Sübhânallâhil-azîm.",
-      "ku": "Du gotinên li ser ziman sivik û li mêzînê giran: SubhanAllahi we bihemdihî, SubhanAllahil-Ezîm."
+      "ku": "Du gotinên li ser ziman sivik û li mêzînê giran: SubhanAllahi we bihemdihî, SubhanAllahil-Ezîm.",
+      "fa": "دو جمله سبک بر زبان، سنگین در ترازو و محبوب نزد خداوند رحمان: سبحان الله و بحمده، سبحان الله العظیم.",
+      "ps": "دوه کلمې چې پر ژبه سپکې، په تله درنې او رحمن ته ګرانې دي: سبحان الله وبحمده، سبحان الله العظیم."
     }
   },
   {
@@ -1791,7 +1817,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "سورۃ النور – آیت 22",
       "so": "Suuradda An-Nuur (24:22)",
       "tr": "Nûr Suresi (24:22)",
-      "ku": "Sûreya Nûr (24:22)"
+      "ku": "Sûreya Nûr (24:22)",
+      "fa": "سوره نور – آیه ۲۲",
+      "ps": "سورت النور – ۲۲ آیت"
     },
     "season": {
       "nb": "Tilgivelse & fred",
@@ -1800,7 +1828,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "درگزر اور معافی",
       "so": "Cafis & Saamax",
       "tr": "Affetme & Hoşgörü",
-      "ku": "Efûkirin & Aştî"
+      "ku": "Efûkirin & Aştî",
+      "fa": "بخشش و صفای دل",
+      "ps": "بښنه او د زړه پاکوالی"
     },
     "text": {
       "nb": "«La dem tilgi og bære over. Ønsker dere ikke at Allah skal tilgi dere?» Rens hjertet for nag og møt andre med vennlighet.",
@@ -1809,7 +1839,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "معاف کرو اور درگزر کرو؛ کیا تم یہ نہیں چاہتے کہ اللہ تمہیں بخش دے؟ دل کو کینے سے پاک رکھیں۔",
       "so": "Ha cafiyeen oo ha saamaxeen; miyaadan jeclayn in Eebbe idiin dembi dhaafo?",
       "tr": "“Affetsinler, hoşgörsünler. Allah’ın sizi bağışlamasını arzu etmez misiniz?” Gönlümüzü kin ve kırgınlıktan arındıralım.",
-      "ku": "“Bila efû bikin û biborînin. Ma hûn naxwazin Xwedê we bibaxşîne?” Dilê xwe paqij bihêlin."
+      "ku": "“Bila efû bikin û biborînin. Ma hûn naxwazin Xwedê we bibaxşîne?” Dilê xwe paqij bihêlin.",
+      "fa": "دل خود را پاک کنید، ببخشید و درگذرید؛ زیرا عفو کلید آمرزش الهی و آرامش جان است.",
+      "ps": "خپل زړه پاک کړئ، بښنه او تېرېدنه وکړئ؛ ځکه بښنه د الله د مغفرت او د زړه د سکون دروازه ده."
     }
   },
   {
@@ -1821,7 +1853,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "سورۃ الم نشرح – 5–6",
       "so": "Suuradda Ash-Sharx (94:5–6)",
       "tr": "İnşirah Suresi (94:5–6)",
-      "ku": "Sûreya Şerh (94:5–6)"
+      "ku": "Sûreya Şerh (94:5–6)",
+      "fa": "سوره شرح – آیات ۵–۶",
+      "ps": "سورت الشرح – ۵–۶ آیتونه"
     },
     "season": {
       "nb": "Håp & tillit",
@@ -1830,7 +1864,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "امید اور توکل",
       "so": "Rajo & Kalsooni",
       "tr": "Umut & Tevekkül",
-      "ku": "Hêvî & Tewekkul"
+      "ku": "Hêvî & Tewekkul",
+      "fa": "امید و گشایش",
+      "ps": "هیله او آساني"
     },
     "text": {
       "nb": "«Sannelig, med vanskeligheten følger lettelse.» Ha tillit til Allah i utfordrende tider — etter mørket kommer alltid lys.",
@@ -1839,7 +1875,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "بے شک مشکل کے ساتھ آسانی ہے۔ کٹھن وقت میں اللہ پر کامل بھروسہ رکھیں۔",
       "so": "Hubaal culeyska waxaa la socda fudayd. Ku kalsoonow Eebbe xilliyada adag.",
       "tr": "“Şüphesiz zorlukla beraber bir kolaylık vardır.” Zor zamanlarda Allah’a güvenin; her gecenin bir sabahı vardır.",
-      "ku": "“Bi rastî ligel zehmetiyê hêsanî heye.” Di demên teng de baweriya xwe bi Xwedê bînin."
+      "ku": "“Bi rastî ligel zehmetiyê hêsanî heye.” Di demên teng de baweriya xwe bi Xwedê bînin.",
+      "fa": "هرقدر سختی‌ها سنگین شوند، گشایش نزدیک است؛ به خداوند خوش‌گمان باشید که همراه هر سختی آسانی است.",
+      "ps": "سختۍ هرڅومره زیاتې شي، آساني نږدې ده؛ پر الله ښه ګمان وکړئ ځکه له هرې سختۍ سره آساني ده."
     }
   },
   {
@@ -1851,7 +1889,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "صحیح مسلم (2702)",
       "so": "Saxiix Muslim (2702)",
       "tr": "Sahih-i Müslim (2702)",
-      "ku": "Sehîhê Muslim (2702)"
+      "ku": "Sehîhê Muslim (2702)",
+      "fa": "صحیح مسلم (۲۷۰۲)",
+      "ps": "صحیح مسلم (۲۷۰۲)"
     },
     "season": {
       "nb": "Istighfar",
@@ -1860,7 +1900,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "استغفار",
       "so": "Istiqfaar",
       "tr": "İstiğfar",
-      "ku": "Îstîxfar"
+      "ku": "Îstîxfar",
+      "fa": "استغفار",
+      "ps": "استغفار"
     },
     "text": {
       "nb": "«Jeg ber Allah Den Allmektige om tilgivelse og vender meg til Ham i anger.» Istighfar åpner dører til ro, velsignelse og styrke.",
@@ -1869,7 +1911,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "صبح و شام کثرت سے استغفار کریں؛ یہ رحمت، برکت اور دل کے سکون کا ذریعہ ہے۔",
       "so": "Badi istiqfaarta subax iyo galab; waxay furtaa albaabada naxariista iyo barakada.",
       "tr": "Sabah akşam istiğfarı dilimizden düşürmeyelim; bağışlanma dilemek rahmet ve bereket kapılarını açar.",
-      "ku": "Sibeh û êvarê îstîxfarê pir bikin; ew deriyên rehmet û bereketê vedike."
+      "ku": "Sibeh û êvarê îstîxfarê pir bikin; ew deriyên rehmet û bereketê vedike.",
+      "fa": "در صبح و شام بسیار استغفار کنید؛ زیرا سبب نزول رحمت، گشایش غم‌ها و برکت روزی است.",
+      "ps": "سهار او ماښام ډېر استغفار ووایئ؛ ځکه دا د رحمت د نزول، د غمونو د لرې کېدو او د روزي د برکت سبب دی."
     }
   },
   {
@@ -1881,7 +1925,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "صحیح مسلم (384)",
       "so": "Saxiix Muslim (384)",
       "tr": "Sahih-i Müslim (384)",
-      "ku": "Sehîhê Muslim (384)"
+      "ku": "Sehîhê Muslim (384)",
+      "fa": "صحیح مسلم (۳۸۴)",
+      "ps": "صحیح مسلم (۳۸۴)"
     },
     "season": {
       "nb": "Salawat & fredag",
@@ -1890,7 +1936,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "درود شریف",
       "so": "Salliga Nebiga ﷺ",
       "tr": "Salavat-ı Şerife",
-      "ku": "Selewat li ser Pêxember ﷺ"
+      "ku": "Selewat li ser Pêxember ﷺ",
+      "fa": "صلوات بر پیامبر ﷺ",
+      "ps": "پر پیغمبر ﷺ درود"
     },
     "text": {
       "nb": "«Den som sender én velsignelse over meg, vil Allah velsigne ti ganger.» Send salawat på Profeten ﷺ hver dag, særlig på fredager.",
@@ -1899,7 +1947,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "جو شخص مجھ پر ایک مرتبہ درود بھیجتا ہے اللہ اس پر دس رحمتیں نازل فرماتا ہے۔ خاص طور پر جمعہ کے دن کثرت سے درود پڑھیں۔",
       "so": "Qofkii mar igu salliya Eebbe toban jeer ayuu u naxariistaa. Badi salliga Nebiga ﷺ gaar ahaan Jimcaha.",
       "tr": "“Bana bir salât getirene Allah on rahmet eder.” Özellikle Cuma günleri Efendimiz’e ﷺ bolca salavat getirelim.",
-      "ku": "“Yê carekê selewatê bîne ser min, Xwedê deh caran rehmetê lê dike.” Bi taybetî roja Înê selewatan pir bînin."
+      "ku": "“Yê carekê selewatê bîne ser min, Xwedê deh caran rehmetê lê dike.” Bi taybetî roja Înê selewatan pir bînin.",
+      "fa": "هرکس یک بار بر پیامبر ﷺ صلوات بفرستد، خداوند ده بار بر او رحمت می‌فرستد؛ در صلوات بکوشید.",
+      "ps": "څوک چې پر پیغمبر ﷺ یو ځل درود ووایي، الله پرې لس رحمتونه نازلوي؛ پر درود ویلو ډېر کوښښ وکړئ."
     }
   },
   {
@@ -1911,7 +1961,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "سورۃ ابراہیم – آیت 7",
       "so": "Suuradda Ibraahiim (14:7)",
       "tr": "İbrahim Suresi (14:7)",
-      "ku": "Sûreya Îbrahîm (14:7)"
+      "ku": "Sûreya Îbrahîm (14:7)",
+      "fa": "سوره ابراهیم – آیه ۷",
+      "ps": "سورت ابراهیم – ۷ آیت"
     },
     "season": {
       "nb": "Takknemlighet",
@@ -1920,7 +1972,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "شکر گزاری",
       "so": "Mahadnaq",
       "tr": "Şükür",
-      "ku": "Şukirkirin"
+      "ku": "Şukirkirin",
+      "fa": "سپاسگزاری نعمت‌ها",
+      "ps": "د نعمتونو شکر"
     },
     "text": {
       "nb": "«Hvis dere er takknemlige, vil Jeg sannelig gi dere mer.» Si Alhamdulillah for helse, familie, trygghet og tro.",
@@ -1929,7 +1983,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "اگر تم شکر ادا کرو گے تو میں تمہیں ضرور اور زیادہ دوں گا۔ صحت، خاندان اور ایمان پر الحمدللہ کہیں۔",
       "so": "Haddaad mahadnaqdaan waan idiin kordhin doonaa. Dheh Alxamdulillaah nimcooyinka caafimaadka iyo qoyska.",
       "tr": "“Eğer şükrederseniz, elbette size nimetimi artırırım.” Sağlık, aile ve huzur için her gün Elhamdülillah diyelim.",
-      "ku": "“Heke hûn şukir bikin, ez ê bêguman ji we re zêde bikim.” Ji bo tenduristî û malbatê Elhemdu lîllah bêjin."
+      "ku": "“Heke hûn şukir bikin, ez ê bêguman ji we re zêde bikim.” Ji bo tenduristî û malbatê Elhemdu lîllah bêjin.",
+      "fa": "با شکرگزاری نعمت‌ها پایدار و افزون می‌شوند؛ امروز نعمت سلامتی، خانواده و امنیت خود را به یاد آورید.",
+      "ps": "په شکر سره نعمتونه دوام کوي او زیاتېږي؛ نن د خپلې روغتیا، کورنۍ او امن نعمتونه یاد کړئ."
     }
   },
   {
@@ -1941,7 +1997,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "جامع ترمذی (1956)",
       "so": "Tirmidi (1956)",
       "tr": "Tirmizî (1956)",
-      "ku": "Tirmizî (1956)"
+      "ku": "Tirmizî (1956)",
+      "fa": "سنن ترمذی (۱۹۵۶)",
+      "ps": "سنن ترمذي (۱۹۵۶)"
     },
     "season": {
       "nb": "God oppførsel",
@@ -1950,7 +2008,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "حسنِ اخلاق",
       "so": "Akhlaaq Wanaagsan",
       "tr": "Güzel Ahlak",
-      "ku": "Exlaqê Baş"
+      "ku": "Exlaqê Baş",
+      "fa": "اخلاق نیکو",
+      "ps": "غوره اخلاق"
     },
     "text": {
       "nb": "«Ditt smil til din bror eller søster er en veldedighet (sadaqah).» Et varmt smil og vennlige ord sprer glede i hele lokalsamfunnet.",
@@ -1959,7 +2019,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "اپنے بھائی کے سامنے مسکرانا بھی صدقہ ہے۔ مسکراہٹ اور میٹھے بول سے معاشرے میں محبت پھیلائیں۔",
       "so": "Dhoolla-caddaynta aad u dhoolla-caddayso walaalkaa waa sadaqo.",
       "tr": "“Kardeşinin yüzüne tebessüm etmen senin için bir sadakadır.” Güler yüz ve tatlı dil gönülleri birleştirir.",
-      "ku": "“Kenîna te li rûyê birayê te ji bo te sedeqe ye.” Bi rûkenî û gotinên xweş dilan xweş bikin."
+      "ku": "“Kenîna te li rûyê birayê te ji bo te sedeqe ye.” Bi rûkenî û gotinên xweş dilan xweş bikin.",
+      "fa": "لبخند صادقانه و سخن نیکو صدقه‌ای بی‌هزینه است که اثری ماندگار در دل‌ها بر جای می‌گذارد.",
+      "ps": "ریښتینې موسکا او ښکلې خبره بې‌لګښته صدقه ده چې په زړونو کې تلپاتې ښکلی اغېز پرېږدي."
     }
   },
   {
@@ -1971,7 +2033,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "سنن ابی داؤد (1522)",
       "so": "Abuu Daa'uud (1522)",
       "tr": "Ebû Dâvûd (1522)",
-      "ku": "Ebû Dawûd (1522)"
+      "ku": "Ebû Dawûd (1522)",
+      "fa": "سنن ابوداود (۱۵۲۲)",
+      "ps": "سنن ابوداود (۱۵۲۲)"
     },
     "season": {
       "nb": "Bønn etter salat",
@@ -1980,7 +2044,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "نماز کے بعد دعا",
       "so": "Ducada Salaadda ka dib",
       "tr": "Namaz Sonrası Dua",
-      "ku": "Duaya Piştî Nimêjê"
+      "ku": "Duaya Piştî Nimêjê",
+      "fa": "دعای پس از نماز",
+      "ps": "تر لمانځه وروسته دعا"
     },
     "text": {
       "nb": "«O Allah, hjelp meg til å minnes Deg, takke Deg og tilbe Deg på beste måte.» En vakker bønn Profeten ﷺ rådet oss å lese etter bønn.",
@@ -1989,7 +2055,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "نبی کریم ﷺ کی پیاری وصیت: ہر نماز کے بعد اللہ سے اس کے ذکر، شکر اور بہترین عبادت کی توفیق مانگیں۔",
       "so": "Allow iigu kaalmee xuskaaga, mahadnaqaaga iyo wanaajinta cibaadadaada.",
       "tr": "“Allah’ım! Seni zikretmek, sana şükretmek ve sana güzelce kulluk etmek için bana yardım et.”",
-      "ku": "“Ya Rebbî! Ji bo zikir, şukir û îbadeta herî baş alîkariya min bike.”"
+      "ku": "“Ya Rebbî! Ji bo zikir, şukir û îbadeta herî baş alîkariya min bike.”",
+      "fa": "سفارش گرانقدر نبوی پس از هر نماز را فراموش نکنید: خدایا مرا بر یاد، شکر و نیکو عبادت کردنت یاری ده.",
+      "ps": "د هر لمانځه وروسته نبوي وصیت مه هېروئ: اې الله! ستا پر ذکر، شکر او ښکلي عبادت زما مرسته وکړه."
     }
   },
   {
@@ -2001,7 +2069,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "سورۃ البقرۃ – آیت 201",
       "so": "Suuradda Al-Baqarah (2:201)",
       "tr": "Bakara Suresi (2:201)",
-      "ku": "Sûreya Beqere (2:201)"
+      "ku": "Sûreya Beqere (2:201)",
+      "fa": "سوره بقره – آیه ۲۰۱",
+      "ps": "سورت البقره – ۲۰۱ آیت"
     },
     "season": {
       "nb": "Omfattende dua",
@@ -2010,7 +2080,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "جامع دعا",
       "so": "Duco Kooban oo Weyn",
       "tr": "Kapsamlı Dua",
-      "ku": "Duaya Giştî"
+      "ku": "Duaya Giştî",
+      "fa": "دعاهای جامع",
+      "ps": "جامع دعاوې"
     },
     "text": {
       "nb": "«Vår Herre, gi oss godt i denne verden og godt i det hinsidige, og vern oss mot Ildens straff.» Den hyppigste bønnen til Profeten ﷺ.",
@@ -2019,7 +2091,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "نبی کریم ﷺ کی سب سے زیادہ پڑھی جانے والی جامع دعا جو دنیا اور آخرت دونوں کی بھلائی پر مشتمل ہے۔",
       "so": "Rabbiyow adduunyada wanaag nagu sii, aakhirana wanaag nagu sii, cadaabka naartana naga badbaadi.",
       "tr": "“Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.”",
-      "ku": "“Rebbê me! Li dinyayê jî qencî bide me, li axretê jî qencî bide me û me ji ezabê agir biparêze.”"
+      "ku": "“Rebbê me! Li dinyayê jî qencî bide me, li axretê jî qencî bide me û me ji ezabê agir biparêze.”",
+      "fa": "از پربارترین دعاهای پیامبر ﷺ: پروردگارا، در دنیا و آخرت به ما نیکی عطا فرما و ما را از آتش نگاه دار.",
+      "ps": "د پیغمبر ﷺ له غوره دعاوو: اې ربه! موږ ته په دنیا او آخرت کې نېکي راکړه او د اور له عذابه مو وساته."
     }
   },
   {
@@ -2031,7 +2105,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "صحیح بخاری (4205)",
       "so": "Saxiix al-Bukhaari (4205)",
       "tr": "Sahih-i Buhârî (4205)",
-      "ku": "Sehîhê Buxarî (4205)"
+      "ku": "Sehîhê Buxarî (4205)",
+      "fa": "صحیح بخاری (۴۲۰۵)",
+      "ps": "صحیح بخاري (۴۲۰۵)"
     },
     "season": {
       "nb": "Skatt fra Paradiset",
@@ -2040,7 +2116,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "جنت کا خزانہ",
       "so": "Khasnadaha Jannada",
       "tr": "Cennet Hazinesi",
-      "ku": "Gencîneya Bihiştê"
+      "ku": "Gencîneya Bihiştê",
+      "fa": "گنجی از گنج‌های بهشت",
+      "ps": "د جنت له خزانو خزانه"
     },
     "text": {
       "nb": "«Det finnes ingen makt eller styrke uten ved Allah.» Et skattkammer fra Paradiset når oppgavene føles tunge.",
@@ -2049,7 +2127,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "جنت کے خزانوں میں سے ایک خزانہ؛ جب کوئی کام مشکل لگے تو کثرت سے لاحول ولا قوۃ الا باللہ پڑھیں۔",
       "so": "Awood iyo xeelad midna ma jirto Eebbe mooyee — waa khasnad ka mid ah khasnada Jannada.",
       "tr": "“Güç ve kuvvet yalnızca Allah’tandır.” Cennet hazinelerinden biri olan bu zikri zor anlarda bolca söyleyelim.",
-      "ku": "“Tu hêz û quwet nîne ji bilî Xwedê.” Ew gencîneyek ji gencîneyên Bihiştê ye."
+      "ku": "“Tu hêz û quwet nîne ji bilî Xwedê.” Ew gencîneyek ji gencîneyên Bihiştê ye.",
+      "fa": "«لا حول ولا قوة الا بالله» گنجی از گنج‌های بهشت است؛ در هر کار دشوار با آن از خدا یاری بجویید.",
+      "ps": "«لا حول ولا قوة الا بالله» د جنت له خزانو یوه خزانه ده؛ په هر سخت کار کې پرې له الله مرسته وغواړئ."
     }
   },
   {
@@ -2061,7 +2141,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "صحیح مسلم (2588)",
       "so": "Saxiix Muslim (2588)",
       "tr": "Sahih-i Müslim (2588)",
-      "ku": "Sehîhê Muslim (2588)"
+      "ku": "Sehîhê Muslim (2588)",
+      "fa": "صحیح مسلم (۲۵۸۸)",
+      "ps": "صحیح مسلم (۲۵۸۸)"
     },
     "season": {
       "nb": "Gavmildhet",
@@ -2070,7 +2152,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "صدقہ کی برکت",
       "so": "Barakada Sadaqada",
       "tr": "Sadakanın Bereketi",
-      "ku": "Bereketa Sedeqeyê"
+      "ku": "Bereketa Sedeqeyê",
+      "fa": "برکت صدقه",
+      "ps": "د صدقې برکت"
     },
     "text": {
       "nb": "«Veldedighet reduserer aldri rikdom.» Å dele med andre bringer velsignelse i hjemmet, hjertet og fellesskapet.",
@@ -2079,7 +2163,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "صدقہ کبھی مال کو کم نہیں کرتا بلکہ اس میں برکت اور دل میں سکون پیدا کرتا ہے۔",
       "so": "Sadaqadu weligeed ma dhinto maalka, waxayse u kordhisaa barako.",
       "tr": "“Sadaka malı asla eksiltmez.” Paylaşmak malımıza bereket, gönlümüze huzur katar.",
-      "ku": "“Sedeqe tu carî mal kêm nake.” Parvekirin bereketê tîne mal û civakê."
+      "ku": "“Sedeqe tu carî mal kêm nake.” Parvekirin bereketê tîne mal û civakê.",
+      "fa": "صدقه هرگز از مال نمی‌کاهد بلکه برکت و پاکی می‌افزاید، بلا را دور می‌کند و شادی به دل نیازمندان می‌آورد.",
+      "ps": "صدقه هېڅکله مال نه کموي بلکې برکت او پاکوالی زیاتوي، بلا لرې کوي او اړمنو ته خوښي ورکوي."
     }
   },
   {
@@ -2091,7 +2177,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "سورۃ البقرۃ – آیت 83",
       "so": "Suuradda Al-Baqarah (2:83)",
       "tr": "Bakara Suresi (2:83)",
-      "ku": "Sûreya Beqere (2:83)"
+      "ku": "Sûreya Beqere (2:83)",
+      "fa": "سوره بقره – آیه ۸۳",
+      "ps": "سورت البقره – ۸۳ آیت"
     },
     "season": {
       "nb": "Vennlige ord",
@@ -2100,7 +2188,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "اچھی بات کہنا",
       "so": "Hadalka Wanaagsan",
       "tr": "Güzel Söz",
-      "ku": "Gotina Xweş"
+      "ku": "Gotina Xweş",
+      "fa": "سخن نیکو",
+      "ps": "ښکلې خبره"
     },
     "text": {
       "nb": "«Og tal vennlig til menneskene.» Velg ord som bygger broer, sprer respekt og bringer fred i hjem og samfunn.",
@@ -2109,7 +2199,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "لوگوں سے بھلی بات کہو۔ ایسے الفاظ منتخب کریں جو دلوں کو جوڑیں اور احترام پیدا کریں۔",
       "so": "Dadka kula hadal hadal wanaagsan oo xushmad iyo nabad leh.",
       "tr": "“İnsanlara güzel söz söyleyin.” Gönüller arasında köprü kuran, saygılı ve nazik sözler seçelim.",
-      "ku": "“Bi mirovan re gotinên baş bibêjin.” Gotinên ku rêz û aştiyê belav dikin hilbijêrin."
+      "ku": "“Bi mirovan re gotinên baş bibêjin.” Gotinên ku rêz û aştiyê belav dikin hilbijêrin.",
+      "fa": "در گفتگو با خانواده، همسایگان و همه مردم نیکوترین واژگان را برگزینید؛ سخن نیکو کلید دل‌هاست.",
+      "ps": "له کورنۍ، ګاونډیانو او ټولو خلکو سره په خبرو کې تر ټولو ښکلې کلمې غوره کړئ؛ ښکلې خبره د زړونو کیلي ده."
     }
   },
   {
@@ -2121,7 +2213,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "حدیث حسن – طبرانی",
       "so": "Xadiis Xasan – Tabaraani",
       "tr": "Hasen Hadis – Taberânî",
-      "ku": "Hedîsa Hesen – Teberanî"
+      "ku": "Hedîsa Hesen – Teberanî",
+      "fa": "حدیث حسن – طبرانی",
+      "ps": "حسن حدیث – طبراني"
     },
     "season": {
       "nb": "Frivillighet & nytte",
@@ -2130,7 +2224,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "خدمتِ خلق",
       "so": "U Adeegidda Bulshada",
       "tr": "İnsanlara Fayda",
-      "ku": "Xizmeta Mirovan"
+      "ku": "Xizmeta Mirovan",
+      "fa": "یاری مردم و داوطلبی",
+      "ps": "د خلکو مرسته او رضاکاري"
     },
     "text": {
       "nb": "«De beste menneskene er de som er mest til nytte for andre.» Frivillig innsats i moskeen og nabolaget har stor belønning.",
@@ -2139,7 +2235,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "لوگوں میں سب سے بہترین وہ ہے جو دوسروں کو سب سے زیادہ فائدہ پہنچائے۔ رضاکارانہ خدمت بڑا اجر رکھتی ہے۔",
       "so": "Dadka waxaa ugu khayr badan kan dadka ugu waxtarka badan.",
       "tr": "“İnsanların en hayırlısı, insanlara en faydalı olandır.” Gönüllü hizmetler büyük ecir vesilesidir.",
-      "ku": "“Yê herî baş di nav mirovan de ew e ku herî zêde kêrî mirovan tê.”"
+      "ku": "“Yê herî baş di nav mirovan de ew e ku herî zêde kêrî mirovan tê.”",
+      "fa": "در سود رساندن به مردم با دانش، یاری و کار داوطلبانه در مرکز و جامعه پیشقدم شوید.",
+      "ps": "د علم، مرستې او په مرکز و ټولنه کې د رضاکارانه کار له لارې خلکو ته په ګټه رسولو کې مخکښ اوسئ."
     }
   },
   {
@@ -2151,7 +2249,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "سورۃ طٰہٰ – 25–26",
       "so": "Suuradda Daahaa (20:25–26)",
       "tr": "Tâhâ Suresi (20:25–26)",
-      "ku": "Sûreya Taha (20:25–26)"
+      "ku": "Sûreya Taha (20:25–26)",
+      "fa": "سوره طه – آیات ۲۵–۲۶",
+      "ps": "سورت طه – ۲۵–۲۶ آیتونه"
     },
     "season": {
       "nb": "Studier & arbeid",
@@ -2160,7 +2260,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "آسانی کی دعا",
       "so": "Ducada Fududeynta",
       "tr": "Kolaylık Duası",
-      "ku": "Duaya Hêsaniyê"
+      "ku": "Duaya Hêsaniyê",
+      "fa": "دعای گشایش کار",
+      "ps": "د آسانتیا دعا"
     },
     "text": {
       "nb": "«Min Herre, gjør mitt bryst romslig og gjør min oppgave lett for meg.» En fin dua før eksamen, møter og dagens arbeid.",
@@ -2169,7 +2271,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "امتحان، کام یا کسی اہم ذمہ داری سے پہلے حضرت موسیٰ علیہ السلام کی یہ بابرکت دعا پڑھیں۔",
       "so": "Rabbiyow laabtayda ii waasici, arrinkaygana ii fududee.",
       "tr": "“Rabbim! Göğsüme genişlik ver, işimi kolaylaştır.” Sınav, iş ve önemli görüşmelerden önce okunacak güzel bir dua.",
-      "ku": "“Rebbê min! Sînga min fireh bike û karê min hêsan bike.”"
+      "ku": "“Rebbê min! Sînga min fireh bike û karê min hêsan bike.”",
+      "fa": "دعای حضرت موسی علیه‌السلام: روز، کار و مطالعه خود را با آن آغاز کنید تا خداوند کارهایتان را آسان سازد.",
+      "ps": "د حضرت موسیٰ علیه‌السلام دعا: خپله ورځ، کار او زده کړه پرې پیل کړئ څو الله مو چارې اسانه کړي."
     }
   },
   {
@@ -2181,7 +2285,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "صبح کے اذکار – مسلم",
       "so": "Adkaarta Subaxda – Muslim",
       "tr": "Sabah Zikri – Müslim",
-      "ku": "Zikrên Sibehê – Muslim"
+      "ku": "Zikrên Sibehê – Muslim",
+      "fa": "اذکار صبح – صحیح مسلم",
+      "ps": "د سهار اذکار – صحیح مسلم"
     },
     "season": {
       "nb": "Morgen- & kveldsdhikr",
@@ -2190,7 +2296,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "صبح و شام کے اذکار",
       "so": "Subax & Galab",
       "tr": "Sabah & Akşam Zikri",
-      "ku": "Zikrên Sibeh & Êvarê"
+      "ku": "Zikrên Sibeh & Êvarê",
+      "fa": "اذکار صبح و شام",
+      "ps": "د سهار او ماښام اذکار"
     },
     "text": {
       "nb": "«Vi har nådd morgenen og herredømmet tilhører Allah, og all lovprisning tilhører Allah.» Start og avslutt dagen i Allahs vern.",
@@ -2199,7 +2307,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "صبح و شام کے اذکار مؤمن کے لیے روحانی حصار اور پورے دن کی حفاظت کا سبب ہیں۔",
       "so": "Ilaalinta adkaarta subaxda iyo galabta waa dhufayska qofka Muslimka ah.",
       "tr": "Sabah ve akşam zikirlerini korumak mümin için manevi bir kalkan ve gün boyu huzur kaynağıdır.",
-      "ku": "Parastina zikrên sibeh û êvarê keleha Misilman e û aramiya rojê dide."
+      "ku": "Parastina zikrên sibeh û êvarê keleha Misilman e û aramiya rojê dide.",
+      "fa": "پایبندی به اذکار صبح و شام دژی استوار برای مؤمن و مایه آرامش دل و حفاظت در طول روز است.",
+      "ps": "د سهار او ماښام پر اذکارو پابندي د مؤمن کلکه کلا، د زړه سکون او د ټولې ورځې ساتنه ده."
     }
   },
   {
@@ -2211,7 +2321,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "ابو داؤد و ترمذی",
       "so": "Abuu Daa'uud & Tirmidi",
       "tr": "Ebû Dâvûd & Tirmizî",
-      "ku": "Ebû Dawûd & Tirmizî"
+      "ku": "Ebû Dawûd & Tirmizî",
+      "fa": "سنن ابوداود و ترمذی",
+      "ps": "سنن ابوداود او ترمذي"
     },
     "season": {
       "nb": "Vern & trygghet",
@@ -2220,7 +2332,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "حفاظت کی دعا",
       "so": "Ducada Ilaalinta",
       "tr": "Korunma Duası",
-      "ku": "Duaya Parastinê"
+      "ku": "Duaya Parastinê",
+      "fa": "دعای حفاظت",
+      "ps": "د ساتنې دعا"
     },
     "text": {
       "nb": "«I Allahs navn, med hvis navn ingenting på jorden eller i himmelen kan skade, og Han er Den Allhørende, Den Allvitende.» Leses 3 ganger morgen og kveld.",
@@ -2229,7 +2343,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "جو شخص اسے صبح و شام تین تین مرتبہ پڑھے، اللہ کے حکم سے اسے کوئی چیز نقصان نہیں پہنچا سکتی۔",
       "so": "Qofkii saddex jeer subax iyo galab akhriya waxba ma dhibaan idanka Eebbe.",
       "tr": "Sabah ve akşam üçer defa okuyan kimseye Allah’ın izniyle hiçbir şey zarar vermez.",
-      "ku": "Yê sibeh û êvarê sê caran bixwîne, bi izna Xwedê tu tişt ziyanê nade wî."
+      "ku": "Yê sibeh û êvarê sê caran bixwîne, bi izna Xwedê tu tişt ziyanê nade wî.",
+      "fa": "هرکس آن را سه بار صبح و سه بار شام بخواند به اذن خدا گزندی به او نمی‌رسد؛ به فرزندان خود بیاموزید.",
+      "ps": "څوک یې چې سهار درې ځله او ماښام درې ځله ووایي د الله په اذن به هېڅ زیان ورته ونه رسېږي؛ اولادونو ته یې وښایاست."
     }
   },
   {
@@ -2241,7 +2357,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "سورۃ بنی اسرائیل – 23",
       "so": "Suuradda Al-Israa (17:23)",
       "tr": "İsrâ Suresi (17:23)",
-      "ku": "Sûreya Îsra (17:23)"
+      "ku": "Sûreya Îsra (17:23)",
+      "fa": "سوره اسراء – آیه ۲۳",
+      "ps": "سورت الاسراء – ۲۳ آیت"
     },
     "season": {
       "nb": "Familie & respekt",
@@ -2250,7 +2368,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "والدین سے حسنِ سلوک",
       "so": "Baarrinimada Waalidka",
       "tr": "Anne-Babaya İyilik",
-      "ku": "Rêza Dê û Bavan"
+      "ku": "Rêza Dê û Bavan",
+      "fa": "نیکی به والدین",
+      "ps": "له مور و پلار سره ښېګڼه"
     },
     "text": {
       "nb": "«Og vis godhet mot foreldrene.» Ring foreldrene dine i dag, vis takknemlighet og be for dem: Rabbi irhamhuma kama rabbayani saghira.",
@@ -2259,7 +2379,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "والدین سے حسنِ سلوک اللہ کو بے حد محبوب ہے۔ آج اپنے والدین سے محبت سے بات کریں اور ان کے لیے دعا کریں۔",
       "so": "U sama-falidda waalidka waa camalka Eebbe ugu jecel yahay. La hadal waalidkaa maanta oo u ducee.",
       "tr": "Anne ve babaya iyilik Allah katında en değerli amellerdendir. Bugün onları arayıp gönüllerini alalım ve dua edelim.",
-      "ku": "Qencîkirina li dê û bavan karekî herî pîroz e. Îro bi wan re biaxivin û ji wan re dua bikin."
+      "ku": "Qencîkirina li dê û bavan karekî herî pîroz e. Îro bi wan re biaxivin û ji wan re dua bikin.",
+      "fa": "نیکی به پدر و مادر از محبوب‌ترین اعمال نزد خداست؛ امروز با والدین خود تماس بگیرید و دلشان را شاد کنید.",
+      "ps": "له مور و پلار سره ښېګڼه الله ته له تر ټولو غوره اعمالو ده؛ نن له خپل مور و پلار سره اړیکه ونیسئ او زړونه یې خوشحاله کړئ."
     }
   },
   {
@@ -2271,7 +2393,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "صحیح بخاری و مسلم",
       "so": "Bukhaari & Muslim",
       "tr": "Buhârî & Müslim",
-      "ku": "Buxarî & Muslim"
+      "ku": "Buxarî & Muslim",
+      "fa": "متفق علیه (بخاری و مسلم)",
+      "ps": "متفق علیه (بخاري او مسلم)"
     },
     "season": {
       "nb": "Godt naboskap",
@@ -2280,7 +2404,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "پڑوسیوں کا حق",
       "so": "Deris-wanaagga",
       "tr": "Komşuluk Hakkı",
-      "ku": "Mafê Cîrantiyê"
+      "ku": "Mafê Cîrantiyê",
+      "fa": "نیکی به همسایه",
+      "ps": "له ګاونډي سره ښېګڼه"
     },
     "text": {
       "nb": "«Den som tror på Allah og den ytterste dag, skal vise ære og vennlighet mot sin nabo.» Godt naboskap er en kjerne i islamsk etikk.",
@@ -2289,7 +2415,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "جو اللہ اور آخرت پر ایمان رکھتا ہے وہ اپنے پڑوسی کا اکرام کرے۔ اچھا پڑوسی بننا اسلام کی خوبصورت تعلیم ہے۔",
       "so": "Qofkii Eebbe iyo maalinta aakhiro rumeeyay ha sharfo deriskiisa.",
       "tr": "“Allah’a ve ahiret gününe iman eden komşusuna ikram etsin.” İyi komşuluk İslam ahlakının temelidir.",
-      "ku": "“Yê bawerî bi Xwedê û roja axretê tîne bila rêzê li cîranê xwe bigire.”"
+      "ku": "“Yê bawerî bi Xwedê û roja axretê tîne bila rêzê li cîranê xwe bigire.”",
+      "fa": "همسایه خود را با سلام، لبخند، همکاری و رفتار نیکو گرامی بدارید؛ زیرا همسایه در اسلام حق بزرگی دارد.",
+      "ps": "خپل ګاونډی په سلام، موسکا، همکارۍ او ښه چلند ونازوئ؛ ځکه په اسلام کې د ګاونډي ستر حق دی."
     }
   },
   {
@@ -2301,7 +2429,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "جامع ترمذی (2140)",
       "so": "Tirmidi (2140)",
       "tr": "Tirmizî (2140)",
-      "ku": "Tirmizî (2140)"
+      "ku": "Tirmizî (2140)",
+      "fa": "سنن ترمذی (۲۱۴۰)",
+      "ps": "سنن ترمذي (۲۱۴۰)"
     },
     "season": {
       "nb": "Standhaftighet",
@@ -2310,7 +2440,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "استقامت کی دعا",
       "so": "Sugnaanta Diinta",
       "tr": "İstikamet Duası",
-      "ku": "Duaya Sabitbûnê"
+      "ku": "Duaya Sabitbûnê",
+      "fa": "پایداری بر حق",
+      "ps": "پر حق استقامت"
     },
     "text": {
       "nb": "«O Du som vender hjertene, hold mitt hjerte standhaftig i Din tro.» Be alltid om veiledning og styrke i hjertet.",
@@ -2319,7 +2451,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "اے دلوں کو پھیرنے والے! میرے دل کو اپنے دین پر ثابت قدم رکھ۔ ہمیشہ ہدایت اور استقامت کی دعا مانگیں۔",
       "so": "Allow quluubta gediyaay, qalbigayga ku sug diintaada.",
       "tr": "“Ey kalpleri halden hale çeviren Allah’ım! Kalbimi dinin üzere sabit kıl.”",
-      "ku": "“Ey Xwedayê ku dilan dizivirîne! Dilê min li ser dînê xwe sabit bike.”"
+      "ku": "“Ey Xwedayê ku dilan dizivirîne! Dilê min li ser dînê xwe sabit bike.”",
+      "fa": "از فراوان‌ترین دعاهای پیامبر ﷺ: همواره از خداوند استقامت بر ایمان، هدایت و تقوا بخواهید.",
+      "ps": "د پیغمبر ﷺ له ډېرو دعاوو: تل له الله تعالی پر ایمان، هدایت او تقوا د استقامت غوښتنه وکړئ."
     }
   },
   {
@@ -2331,7 +2465,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "سورۃ المائدۃ – آیت 2",
       "so": "Suuradda Al-Maa'idah (5:2)",
       "tr": "Mâide Suresi (5:2)",
-      "ku": "Sûreya Maîde (5:2)"
+      "ku": "Sûreya Maîde (5:2)",
+      "fa": "سوره مائده – آیه ۲",
+      "ps": "سورت المائده – ۲ آیت"
     },
     "season": {
       "nb": "Fellesskap & dugnad",
@@ -2340,7 +2476,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "نیکی میں تعاون",
       "so": "Iskaashiga Wanaagga",
       "tr": "İyilikte Yardımlaşma",
-      "ku": "Hevkariya Qenciyê"
+      "ku": "Hevkariya Qenciyê",
+      "fa": "همکاری در نیکی",
+      "ps": "په نېکۍ کې همکاري"
     },
     "text": {
       "nb": "«Hjelp hverandre i godhet og gudsfrykt.» Sammen bygger vi et varmt, inkluderende og sterkt fellesskap i Harstad.",
@@ -2349,7 +2487,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "نیکی اور پرہیزگاری کے کاموں میں ایک دوسرے کی مدد کرو۔ مل جل کر مضبوط کمیونٹی تعمیر کریں۔",
       "so": "Iska kaashada samafalka iyo Alle-ka-cabsiga si aan u dhisno bulsho midaysan.",
       "tr": "“İyilik ve takva hususunda yardımlaşın.” Birlik ve dayanışma içinde güzel işler başaralım.",
-      "ku": "“Di qencî û teqwayê de alîkariya hev bikin.” Bi hev re civakeke xurt ava bikin."
+      "ku": "“Di qencî û teqwayê de alîkariya hev bikin.” Bi hev re civakeke xurt ava bikin.",
+      "fa": "با همکاری صادقانه و روحیه همبستگی جامعه‌ای استوار و مرکزی می‌سازیم که به همه خانواده‌ها خدمت می‌کند.",
+      "ps": "په رښتینې همکارۍ او ټیمي روحیه موږ یوه پیاوړې ټولنه او مرکز جوړوو چې ټولو کورنیو ته خدمت کوي."
     }
   },
   {
@@ -2361,7 +2501,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "سورۃ طٰہٰ – آیت 114",
       "so": "Suuradda Daahaa (20:114)",
       "tr": "Tâhâ Suresi (20:114)",
-      "ku": "Sûreya Taha (20:114)"
+      "ku": "Sûreya Taha (20:114)",
+      "fa": "سوره طه – آیه ۱۱۴",
+      "ps": "سورت طه – ۱۱۴ آیت"
     },
     "season": {
       "nb": "Kunnskap & læring",
@@ -2370,7 +2512,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "علم میں اضافہ",
       "so": "Kordhinta Cilmiga",
       "tr": "İlim Talebi",
-      "ku": "Lêgerîna Zanînê"
+      "ku": "Lêgerîna Zanînê",
+      "fa": "طلب علم سودمند",
+      "ps": "د ګټور علم غوښتنه"
     },
     "text": {
       "nb": "«Min Herre, øk meg i kunnskap.» Kunnskap som gagner mennesker er en livslang reise og en kilde til lys.",
@@ -2379,7 +2523,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "اے میرے رب! میرے علم میں اضافہ فرما۔ نفع بخش علم حاصل کرنا زندگی بھر کا روشن سفر ہے۔",
       "so": "Rabbiyow cilmiga ii kordhi. Barashada cilmiga waxtarka leh waa nuur.",
       "tr": "“Rabbim! İlmimi artır.” Faydalı ilim öğrenmek ömür boyu süren bereketli bir yolculuktur.",
-      "ku": "“Rebbê min! Zanîna min zêde bike.” Fêrbûna zanîna bikêr ronahiya jiyanê ye."
+      "ku": "“Rebbê min! Zanîna min zêde bike.” Fêrbûna zanîna bikêr ronahiya jiyanê ye.",
+      "fa": "خدایا آنچه به ما آموخته‌ای سودمند گردان و دانش سودمندمان بیاموز؛ طلب علم راه سربلندی امت است.",
+      "ps": "اې الله! هغه څه چې موږ ته دې ښودلي ګټور کړه او ګټور علم موږ ته رازده کړه؛ علم د امت د لوړوالي لار ده."
     }
   },
   {
@@ -2391,7 +2537,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "ترمذی و ابو داؤد",
       "so": "Tirmidi & Abuu Daa'uud",
       "tr": "Tirmizî & Ebû Dâvûd",
-      "ku": "Tirmizî & Ebû Dawûd"
+      "ku": "Tirmizî & Ebû Dawûd",
+      "fa": "سنن ترمذی و ابوداود",
+      "ps": "سنن ترمذي او ابوداود"
     },
     "season": {
       "nb": "Bønnens kraft",
@@ -2400,7 +2548,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "دعا کی اہمیت",
       "so": "Fadliga Ducada",
       "tr": "Duanın Fazileti",
-      "ku": "Fazîleta Duayê"
+      "ku": "Fazîleta Duayê",
+      "fa": "فضیلت دعا",
+      "ps": "د دعا فضیلت"
     },
     "text": {
       "nb": "«Bønn (dua) er selve kjernen i tilbedelse.» Snakk med Allah i stillhet, be for dine kjære og for fred i verden.",
@@ -2409,7 +2559,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "دعا ہی عبادت کا مغز ہے۔ اللہ تعالیٰ قریب اور دعا سننے والا ہے؛ اپنے اور سب کے لیے خیر کی دعا کریں۔",
       "so": "Ducadu waa cibaado. Eebbe wuu dhow yahay wuuna aqbalaa ducada addoomadiisa.",
       "tr": "“Dua ibadetin özüdür.” Kendimiz, ailemiz ve tüm insanlığın huzuru için gönülden dua edelim.",
-      "ku": "“Dua bingeha îbadetê ye.” Ji bo xwe, malbata xwe û aştiya cîhanê ji dil dua bikin."
+      "ku": "“Dua bingeha îbadetê ye.” Ji bo xwe, malbata xwe û aştiya cîhanê ji dil dua bikin.",
+      "fa": "هیچ دعایی را کوچک نشمارید؛ خداوند نزدیک و اجابت‌کننده است، برای خود، خانواده و جامعه دعا کنید.",
+      "ps": "هېڅ دعا کوچنۍ مه ګڼئ؛ الله نږدې او قبولونکی دی، د ځان، کورنۍ او مسلمانانو لپاره دعا وکړئ."
     }
   },
   {
@@ -2421,7 +2573,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "حاکم و بیہقی (صحیح)",
       "so": "Al-Xaakim & Al-Bayhaqi",
       "tr": "Hâkim & Beyhakî (Sahih)",
-      "ku": "Hakim & Beyheqî (Sehîh)"
+      "ku": "Hakim & Beyheqî (Sehîh)",
+      "fa": "مستدرک حاکم و بیهقی",
+      "ps": "حاکم او بیهقي (صحیح)"
     },
     "season": {
       "nb": "Fredagens lys",
@@ -2430,7 +2584,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "جمعہ کی سنتیں",
       "so": "Sunnada Jimcaha",
       "tr": "Cuma Sünneti",
-      "ku": "Sunnetên Roja Înê"
+      "ku": "Sunnetên Roja Înê",
+      "fa": "سنت‌های روز جمعه",
+      "ps": "د جمعې سنتونه"
     },
     "text": {
       "nb": "«Den som leser Sura Al-Kahf på fredag, vil få et lys som skinner for dem mellom de to fredagene.» Velkommen til fredagsbønn kl. 12:30.",
@@ -2439,7 +2595,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "جمعہ کے دن سورۃ الکہف کی تلاوت، غسل اور کثرتِ درود کا اہتمام کریں۔ نمازِ جمعہ 12:30 بجے ادا کی جاتی ہے۔",
       "so": "Xasuuso akhrinta Suuradda Al-Kahf maalinta Jimcaha iyo imaatinka salaadda Jimcaha 12:30.",
       "tr": "Cuma günü Kehf Suresini okumayı, erken hazırlanmayı ve saat 12:30’daki Cuma namazını unutmayalım.",
-      "ku": "Roja Înê xwendina Sûreya Kehfê û amadebûna zû ji bo nimêja Înê (12:30) ji bîr nekin."
+      "ku": "Roja Înê xwendina Sûreya Kehfê û amadebûna zû ji bo nimêja Înê (12:30) ji bîr nekin.",
+      "fa": "به سنت‌های جمعه پایبند باشید: غسل، زود رفتن به مسجد، تلاوت سوره کهف و فرستادن صلوات فراوان.",
+      "ps": "د جمعې پر سنتونو پابند اوسئ: غسل، جومات ته ژر تلل، د سورت الکهف تلاوت او ډېر درود ویل."
     }
   },
   {
@@ -2451,7 +2609,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "ترمذی و ابن ماجہ",
       "so": "Tirmidi & Ibnu Maajah",
       "tr": "Tirmizî & İbn Mâce",
-      "ku": "Tirmizî & Îbn Mace"
+      "ku": "Tirmizî & Îbn Mace",
+      "fa": "سنن ترمذی و ابن ماجه",
+      "ps": "سنن ترمذي او ابن ماجه"
     },
     "season": {
       "nb": "Tilgivelsens dua",
@@ -2460,7 +2620,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "معافی کی دعا",
       "so": "Ducada Cafiska",
       "tr": "Bağışlanma Duası",
-      "ku": "Duaya Efûyê"
+      "ku": "Duaya Efûyê",
+      "fa": "دعای عفو و آمرزش",
+      "ps": "د بښنې او مغفرت دعا"
     },
     "text": {
       "nb": "«O Allah, Du er Den Tilgivende og elsker tilgivelse, så tilgi meg.» En vakker bønn for alle netter, særlig i velsignede tider og Ramadan.",
@@ -2469,7 +2631,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "اے اللہ! تو معاف فرمانے والا ہے اور معاف کرنے کو پسند کرتا ہے، پس مجھے معاف فرما دے۔",
       "so": "Allow waxaad tahay Cafiye jecel cafiska ee i cafi.",
       "tr": "“Allah’ım! Sen çok affedicisin, affetmeyi seversin, beni de affet.”",
-      "ku": "“Ya Rebbî! Tu efûkar î û ji efûkirinê hez dikî, min jî efû bike.”"
+      "ku": "“Ya Rebbî! Tu efûkar î û ji efûkirinê hez dikî, min jî efû bike.”",
+      "fa": "دعایی که پیامبر ﷺ به حضرت عایشه آموخت: خدایا تو بخشنده‌ای و بخشش را دوست داری، پس مرا ببخش.",
+      "ps": "هغه دعا چې پیغمبر ﷺ حضرت عایشېؓ ته وښوده: اې الله! ته بښونکی یې او بښنه خوښوې، نو ما وبښه."
     }
   },
   {
@@ -2481,7 +2645,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "سورۃ البقرۃ – آیت 153",
       "so": "Suuradda Al-Baqarah (2:153)",
       "tr": "Bakara Suresi (2:153)",
-      "ku": "Sûreya Beqere (2:153)"
+      "ku": "Sûreya Beqere (2:153)",
+      "fa": "سوره بقره – آیه ۱۵۳",
+      "ps": "سورت البقره – ۱۵۳ آیت"
     },
     "season": {
       "nb": "Tålmodighet & styrke",
@@ -2490,7 +2656,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "صبر اور ہمت",
       "so": "Sabir & Awood",
       "tr": "Sabır & Metanet",
-      "ku": "Sebir & Hêz"
+      "ku": "Sebir & Hêz",
+      "fa": "صبر و آرامش",
+      "ps": "صبر او سکون"
     },
     "text": {
       "nb": "«Sannelig, Allah er med de tålmodige.» Søk styrke i bønn og tålmodighet når hverdagen prøver deg.",
@@ -2499,7 +2667,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "بے شک اللہ صبر کرنے والوں کے ساتھ ہے۔ آزمائش میں نماز اور صبر سے مدد حاصل کریں۔",
       "so": "Hubaal Eebbe wuxuu la jiraa kuwa samra. Kaasho sabirka iyo salaadda.",
       "tr": "“Şüphesiz Allah sabredenlerle beraberdir.” Zorluklarda namaz ve sabırla güç bulalım.",
-      "ku": "“Bi rastî Xwedê ligel sebirkeran e.” Di zehmetiyan de bi sebir û nimêjê alîkariyê bixwazin."
+      "ku": "“Bi rastî Xwedê ligel sebirkeran e.” Di zehmetiyan de bi sebir û nimêjê alîkariyê bixwazin.",
+      "fa": "در هر آزمایش از صبر و نماز یاری بجویید؛ زیرا همراهی خداوند با صابران بزرگ‌ترین تکیه‌گاه دل است.",
+      "ps": "په هره ازموینه کې له صبر او لمانځه مرسته وغواړئ؛ ځکه له صابرانو سره د الله ملګرتیا تر ټولو ستر ملاتړ دی."
     }
   },
   {
@@ -2511,7 +2681,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "سورۃ آل عمران – 173",
       "so": "Suuradda Aali Cimraan (3:173)",
       "tr": "Âl-i İmrân Suresi (3:173)",
-      "ku": "Sûreya Alî Îmran (3:173)"
+      "ku": "Sûreya Alî Îmran (3:173)",
+      "fa": "سوره آل عمران – آیه ۱۷۳",
+      "ps": "سورت آل عمران – ۱۷۳ آیت"
     },
     "season": {
       "nb": "Tawakkul (Tillit)",
@@ -2520,7 +2692,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "توکل علی اللہ",
       "so": "Tala-saarashada Eebbe",
       "tr": "Allah’a Tevekkül",
-      "ku": "Baweriya bi Xwedê"
+      "ku": "Baweriya bi Xwedê",
+      "fa": "توکل بر خداوند",
+      "ps": "پر الله توکل"
     },
     "text": {
       "nb": "«Allah er tilstrekkelig for oss, og Han er den beste beskytter.» Gjør ditt beste og overlat utfallet med ro til Allah.",
@@ -2529,7 +2703,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "ہمارے لیے اللہ ہی کافی ہے اور وہ بہترین کارساز ہے۔ محنت کریں اور نتیجہ اللہ پر چھوڑ دیں۔",
       "so": "Eebbe ayaa nagu filan, isagaana ugu fiican cid la talo-saarto.",
       "tr": "“Allah bize yeter, O ne güzel vekildir.” Elimizden geleni yapıp sonucu huzurla Allah’a bırakalım.",
-      "ku": "“Xwedê ji me re bes e û Ew çi wekîlekî qenc e.” Karê xwe bikin û encamê bispêrin Xwedê."
+      "ku": "“Xwedê ji me re bes e û Ew çi wekîlekî qenc e.” Karê xwe bikin û encamê bispêrin Xwedê.",
+      "fa": "با اخلاص اسباب را به کار گیرید و سپس با آرامش کار خود را به خدا بسپارید؛ او برای توکل‌کنندگان کافی است.",
+      "ps": "په اخلاص سره اسباب وکاروئ او بیا په ډاډه زړه خپل کار الله ته وسپارئ؛ هغه د توکل کوونکو لپاره بس دی."
     }
   },
   {
@@ -2541,7 +2717,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "نور کلچرل سینٹر کی دعا",
       "so": "Duco – Nor Kultursenter",
       "tr": "Nor Kültür Merkezi Hatırlatması",
-      "ku": "Bîranîna Nor Kultursenter"
+      "ku": "Bîranîna Nor Kultursenter",
+      "fa": "یادآوری مرکز فرهنگی نور",
+      "ps": "د نور کلتوري مرکز یادونه"
     },
     "season": {
       "nb": "Velsignelse i fellesskapet",
@@ -2550,7 +2728,9 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "وقت اور خاندان میں برکت",
       "so": "Barakada Waqtiga & Qoyska",
       "tr": "Vakit ve Aile Bereketi",
-      "ku": "Bereketa Dem û Malbatê"
+      "ku": "Bereketa Dem û Malbatê",
+      "fa": "برکت در وقت و خانواده",
+      "ps": "په وخت او کورنۍ کې برکت"
     },
     "text": {
       "nb": "«O Allah, velsign vår tid, våre familier og vårt fellesskap i Harstad.» Ta vare på båndene til familie, venner og moskeen.",
@@ -2559,11 +2739,10 @@ window.NKS_WISDOM_ITEMS = [
       "ur": "اے اللہ! ہمارے وقت، اہلِ خانہ اور ہارسٹاڈ کی کمیونٹی میں برکت، محبت اور خیر عطا فرما۔",
       "so": "Allow noo barakee waqtigeenna, qoysaskeena iyo bulshadeenna ku nool Harstad.",
       "tr": "Allah’ım! Vaktimizi, ailelerimizi ve Harstad’daki topluluğumuzu bereket, sevgi ve huzurla doldur.",
-      "ku": "Ya Rebbî! Dem, malbat û civaka me ya li Harstad bi bereket, hezkirin û aştiyê bixemilîne."
+      "ku": "Ya Rebbî! Dem, malbat û civaka me ya li Harstad bi bereket, hezkirin û aştiyê bixemilîne.",
+      "fa": "خدایا در اوقات، خانواده‌ها و فرزندانمان برکت ببخش و جامعه ما در هارستاد را در الفت و خیر نگاه دار.",
+      "ps": "اې الله! زموږ په وختونو، کورنیو او اولادونو کې برکت واچوه او په هارسټاډ کې زموږ ټولنه په مینه او خیر کې وساته."
     }
   }
 ];
 
-window.NKS_PRIVACY_HTML = window.NKS_PRIVACY_HTML || {};
-window.NKS_PRIVACY_HTML.fa = "<div dir=\"rtl\" style=\"line-height:1.85;font-size:0.93rem;\">\n<p><strong>مرکز فرهنگی نور هارستاد</strong> (شماره ثبت: 995 361 485) به حفظ حریم خصوصی اعضا و بازدیدکنندگان مطابق قانون حمایت از داده‌های شخصی ناروی و مقررات <strong>GDPR</strong> متعهد است.</p>\n<ul style=\"padding-inline-start:20px;\">\n  <li><strong>داده‌های عضویت:</strong> نام، شماره ملی (Fødselsnummer)، آدرس و شماره تماس صرفاً برای ثبت رسمی عضویت جامعه دینی نزد مقامات ناروی (Statsforvalteren) و ارتباط با اعضا استفاده می‌شود و هرگز با اشخاص ثالث غیرمجاز شریک نمی‌گردد.</li>\n  <li><strong>حقوق شما:</strong> هر عضو در هر زمان حق دسترسی، اصلاح یا حذف اطلاعات و انصراف از عضویت را دارد.</li>\n  <li><strong>تماس در امور حریم خصوصی:</strong> <code>post@norkultursenter.no</code></li>\n</ul></div>";
-window.NKS_PRIVACY_HTML.ps = "<div dir=\"rtl\" style=\"line-height:1.85;font-size:0.93rem;\">\n<p><strong>د هارسټاد نور کلتوري مرکز</strong> (د ثبت شمېره: 995 361 485) د ناروې د شخصي معلوماتو د ساتنې قانون او <strong>GDPR</strong> سره سم د غړو او لیدونکو د محرمیت ساتنې ته ژمن دی.</p>\n<ul style=\"padding-inline-start:20px;\">\n  <li><strong>د غړیتوب معلومات:</strong> نوم، ملي شمېره (Fødselsnummer)، پته او ټیلیفون یوازې د مذهبي ټولنې د رسمي ثبت (Statsforvalteren) او له غړو سره د اړیکې لپاره کارول کېږي او هیڅکله له غیرمجاز درېیم لوري سره نه شریکېږي.</li>\n  <li><strong>ستاسو حقوق:</strong> هر غړی په هر وخت کې خپلو معلوماتو ته د لاسرسي، سمون، حذف او له غړیتوب څخه د وتلو حق لري.</li>\n  <li><strong>د محرمیت اړیکه:</strong> <code>post@norkultursenter.no</code></li>\n</ul></div>";
