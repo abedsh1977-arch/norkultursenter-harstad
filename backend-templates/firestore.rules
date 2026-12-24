@@ -87,11 +87,16 @@ service cloud.firestore {
       function isValidStatsDocId() {
         return docId == 'summary'
           || docId == 'enc_topics'
+          || docId == 'sub_sections'
           || docId.matches('^m_20[2-9][0-9]-[01][0-9]$')
-          || docId.matches('^et_20[2-9][0-9]-[01][0-9]$');
+          || docId.matches('^et_20[2-9][0-9]-[01][0-9]$')
+          || docId.matches('^ss_20[2-9][0-9]-[01][0-9]$');
       }
-      function isEncTopicDoc() {
-        return docId == 'enc_topics' || docId.matches('^et_20[2-9][0-9]-[01][0-9]$');
+      function isWideStatsDoc() {
+        return docId == 'enc_topics'
+          || docId == 'sub_sections'
+          || docId.matches('^et_20[2-9][0-9]-[01][0-9]$')
+          || docId.matches('^ss_20[2-9][0-9]-[01][0-9]$');
       }
       allow read, delete: if isSuperAdmin();
       allow create: if isSuperAdmin() || (
@@ -102,7 +107,7 @@ service cloud.firestore {
       );
       allow update: if isSuperAdmin() || (
         isValidStatsDocId()
-        && request.resource.data.keys().size() <= (isEncTopicDoc() ? 200 : 90)
+        && request.resource.data.keys().size() <= (isWideStatsDoc() ? 200 : 90)
         && request.resource.data.diff(resource.data).removedKeys().size() == 0
         && request.resource.data.diff(resource.data).affectedKeys().size() <= 25
         && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['visits'])

@@ -271,22 +271,28 @@
       const snap = await db.collection(STATS_COL).get();
       let summary = null;
       let encTopics = null;
+      let subSections = null;
       const months = [];
       const encMonths = {};
+      const subMonths = {};
       snap.forEach((doc) => {
         const d = doc.data() || {};
         if (doc.id === "summary") {
           summary = d;
         } else if (doc.id === "enc_topics") {
           encTopics = d;
+        } else if (doc.id === "sub_sections") {
+          subSections = d;
         } else if (/^m_\d{4}-\d{2}$/.test(doc.id)) {
           months.push({ id: doc.id, month: doc.id.slice(2), data: d });
         } else if (/^et_\d{4}-\d{2}$/.test(doc.id)) {
           encMonths[doc.id.slice(3)] = d;
+        } else if (/^ss_\d{4}-\d{2}$/.test(doc.id)) {
+          subMonths[doc.id.slice(3)] = d;
         }
       });
       months.sort((a, b) => b.month.localeCompare(a.month));
-      return { ok: true, summary: summary || {}, months, encTopics: encTopics || {}, encMonths };
+      return { ok: true, summary: summary || {}, months, encTopics: encTopics || {}, encMonths, subSections: subSections || {}, subMonths };
     } catch (err) {
       return { ok: false, summary: null, months: [], reason: String((err && (err.code || err.message)) || "read_denied") };
     }
@@ -322,7 +328,7 @@
     window.NKS_FIREBASE.isFirebaseSignedIn = isFirebaseUserSignedIn;
     window.NKS_FIREBASE.fetchVisitorStatsCloud = fetchVisitorStatsCloud;
     window.NKS_FIREBASE.resetVisitorStatsCloud = resetVisitorStatsCloud;
-    window.NKS_FIREBASE.cloudExtVersion = "11.68";
+    window.NKS_FIREBASE.cloudExtVersion = "11.69";
   }
 
   attachExtensions();

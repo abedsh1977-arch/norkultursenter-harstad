@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "11.68";
+  window.__NKS_VER_AUTH = "11.69";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -2778,7 +2778,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.68" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.69" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3719,12 +3719,19 @@
           ur: "پاس ورڈ دکھائیں", fa: "نمایش رمز عبور", ps: "پټنوم وښایاست",
           so: "Muuji furaha sirta", tr: "Şifreyi göster", ku: "Şîfreyê nîşan bide"
         };
+        const shortShow9 = {
+          nb: "👁️ Vis", en: "👁️ Show", ar: "👁️ إظهار",
+          ur: "👁️ دکھائیں", fa: "👁️ نمایش", ps: "👁️ وښایه",
+          so: "👁️ Muuji", tr: "👁️ Göster", ku: "👁️ Nîşan bide"
+        };
         const sl = showLbl9[getLang()] || showLbl9.nb;
-        pVisBtn.textContent = "👁️";
+        pVisBtn.textContent = shortShow9[getLang()] || shortShow9.nb;
         pVisBtn.setAttribute("aria-pressed", "false");
         pVisBtn.setAttribute("aria-label", sl);
         pVisBtn.title = sl;
       }
+      const capsEl = document.getElementById("admin-pass-caps-warn");
+      if (capsEl) capsEl.style.display = "none";
       ensureAdminPanelLoaded();
       openModalById("modal-admin-login");
       const fpBtn = document.getElementById("btn-admin-forgot-pass");
@@ -3763,7 +3770,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=11.68";
+      lnk.href = "css/admin-panel.css?v=11.69";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3774,12 +3781,12 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=11.68")
+          : loadScript("js/firebase-cloud-ext.js?v=11.69")
       );
     };
     // Load cloud storage extension in parallel WITHOUT blocking Admin Panel paint!
     loadCloudExt().catch(() => {});
-    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.68").then((okPanel) => {
+    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.69").then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;
@@ -3921,8 +3928,17 @@
             ur: "پاس ورڈ دکھائیں", fa: "نمایش رمز عبور", ps: "پټنوم وښایاست",
             so: "Muuji furaha sirta", tr: "Şifreyi göster", ku: "Şîfreyê nîşan bide"
           };
+          const shortTxt = (showing ? {
+            nb: "🙈 Skjul", en: "🙈 Hide", ar: "🙈 إخفاء",
+            ur: "🙈 چھپائیں", fa: "🙈 پنهان", ps: "🙈 پټ کړئ",
+            so: "🙈 Qari", tr: "🙈 Gizle", ku: "🙈 Veşêre"
+          } : {
+            nb: "👁️ Vis", en: "👁️ Show", ar: "👁️ إظهار",
+            ur: "👁️ دکھائیں", fa: "👁️ نمایش", ps: "👁️ وښایه",
+            so: "👁️ Muuji", tr: "👁️ Göster", ku: "👁️ Nîşan bide"
+          })[getLang()] || (showing ? "🙈 Hide" : "👁️ Show");
           const lbl = lblMap[getLang()] || lblMap.nb;
-          loginPwVis.textContent = showing ? "🙈" : "👁️";
+          loginPwVis.textContent = shortTxt;
           loginPwVis.setAttribute("aria-pressed", showing ? "true" : "false");
           loginPwVis.setAttribute("aria-label", lbl);
           loginPwVis.title = lbl;
@@ -3987,7 +4003,35 @@
     });
 
     // Login Form (Primary Super-Admin "admin" + Delegated Sub-Users with Granular Permissions)
-    const loginForm = document.getElementById("admin-login-form");
+    const adminPassInp = document.getElementById("admin-pass");
+    if (adminPassInp && adminPassInp.dataset.capsBound !== "1") {
+      adminPassInp.dataset.capsBound = "1";
+      const onCapsEvt = (ev) => {
+        const capsEl = document.getElementById("admin-pass-caps-warn");
+        if (!capsEl || typeof ev.getModifierState !== "function") return;
+        const isCaps = ev.getModifierState("CapsLock");
+        if (isCaps) {
+          const capsMsg9 = {
+            nb: "⚠️ Caps Lock er aktivert — sjekk store/små bokstaver i passordet.",
+            en: "⚠️ Caps Lock is ON — check uppercase/lowercase in your password.",
+            ar: "⚠️ مفتاح الحروف الكبيرة (Caps Lock) مفعّل — تأكّد من حالة الأحرف في كلمة المرور.",
+            ur: "⚠️ Caps Lock آن ہے — پاس ورڈ میں بڑے/چھوٹے حروف چیک کریں۔",
+            fa: "⚠️ کلید Caps Lock روشن است — حروف بزرگ و کوچک رمز عبور را بررسی کنید.",
+            ps: "⚠️ Caps Lock فعال دی — په پټنوم کې غټ او واړه توري وګورئ.",
+            so: "⚠️ Caps Lock wuu shidan yahay — hubi xarfaha waaweyn ee furaha sirta.",
+            tr: "⚠️ Caps Lock açık — şifrenizdeki büyük/küçük harfleri kontrol edin.",
+            ku: "⚠️ Caps Lock vekirî ye — tîpên mezin û biçûk ên şîfreyê kontrol bike."
+          };
+          capsEl.textContent = capsMsg9[getLang()] || capsMsg9.nb;
+          capsEl.style.display = "block";
+        } else {
+          capsEl.style.display = "none";
+        }
+      };
+      adminPassInp.addEventListener("keydown", onCapsEvt);
+      adminPassInp.addEventListener("keyup", onCapsEvt);
+    }
+        const loginForm = document.getElementById("admin-login-form");
     if (loginForm) {
       loginForm.addEventListener("submit", async (e) => {
         e.preventDefault();

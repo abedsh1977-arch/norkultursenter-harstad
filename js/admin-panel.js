@@ -7,7 +7,7 @@
      - js/admin-cms.js            (Universal Site Text Editor)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_ADMIN = "11.68";
+  window.__NKS_VER_ADMIN = "11.69";
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
@@ -35,7 +35,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=11.68" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=11.69" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -964,10 +964,10 @@
     if (isAdminModLoaded(modKey)) return Promise.resolve(true);
     if (_admModPromises[modKey]) return _admModPromises[modKey];
     const fileMap = {
-      content: "js/admin-mod-content.js?v=11.68",
-      community: "js/admin-mod-community.js?v=11.68",
-      governance: "js/admin-mod-governance.js?v=11.68",
-      cms: "js/admin-cms.js?v=11.68"
+      content: "js/admin-mod-content.js?v=11.69",
+      community: "js/admin-mod-community.js?v=11.69",
+      governance: "js/admin-mod-governance.js?v=11.69",
+      cms: "js/admin-cms.js?v=11.69"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(false);
@@ -990,7 +990,8 @@
   }
 
   function invokeLoadedAdminTab(tabId) {
-    const M = window.__NKS_ADM_MODS;
+    try {
+      const M = window.__NKS_ADM_MODS;
     if (tabId === "adm-news" && M.content) M.content.renderAdmNews();
     else if (tabId === "adm-ticker" && M.content) M.content.renderAdmTicker();
     else if (tabId === "adm-dhikr" && M.content) M.content.renderAdmDhikr();
@@ -1008,7 +1009,13 @@
     else if (tabId === "adm-users" && isSuperAdmin() && M.governance) M.governance.renderAdmUsers();
     else if (tabId === "adm-pub-archive" && isPrimaryAdminOnly() && M.governance) M.governance.renderAdmPubArchive();
     else if (tabId === "adm-stats" && isPrimaryAdminOnly() && M.governance && typeof M.governance.renderAdmStats === "function") M.governance.renderAdmStats();
-    else if (tabId === "adm-cms" && window.__NKS_ADM_CMS && typeof window.__NKS_ADM_CMS.renderAdmCms === "function") window.__NKS_ADM_CMS.renderAdmCms();
+      else if (tabId === "adm-cms" && window.__NKS_ADM_CMS && typeof window.__NKS_ADM_CMS.renderAdmCms === "function") window.__NKS_ADM_CMS.renderAdmCms();
+    } catch (tabErr) {
+      const errSec = document.getElementById(tabId);
+      if (errSec) {
+        errSec.innerHTML = `<div class="alert-box alert-error" style="line-height:1.6;"><strong>⚠️ Tab render error (${escapeHtml(tabId)})</strong><div style="font-size:0.82rem;margin-top:4px;" dir="ltr">${escapeHtml(String((tabErr && tabErr.message) || tabErr || "Unknown error"))}</div></div>`;
+      }
+    }
   }
 
   function renderSingleAdminTab(tabId, forceRender) {

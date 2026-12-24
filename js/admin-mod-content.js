@@ -28,6 +28,12 @@
     getAdmSettingsGroup, setAdmSettingsGroup, getMemberFilterMode, setMemberFilterMode
   } = C;
 
+  const TRANS_EMPTY_ONLY_9 = {
+    nb: "Kun tomme felt", en: "Empty fields only", ar: "الفارغ فقط",
+    ur: "صرف خالی خانے", fa: "فقط فیلدهای خالی", ps: "یوازې تشې برخې",
+    so: "Meelaha bannaan keliya", tr: "Sadece boş alanlar", ku: "Tenê qadên vala"
+  };
+
   let editingNewsId = null;
   let newsDraft = null;
   let draftInlineImgs = [];
@@ -132,11 +138,7 @@
     const builtinCount = (window.NKS_WISDOM_ITEMS || []).length;
     const curSec = (STORE.settings && Number(STORE.settings.wisdomIntervalSec)) || 30;
 
-    const TRANS_EMPTY_ONLY_9 = {
-    nb: "Kun tomme felt", en: "Empty fields only", ar: "الفارغ فقط",
-    ur: "صرف خالی خانے", fa: "فقط فیلدهای خالی", ps: "یوازې تشې برخې",
-    so: "Meelaha bannaan keliya", tr: "Sadece boş alanlar", ku: "Tenê qadên vala"
-  };
+
 
   const DH_I18N = {
       nb: {
@@ -370,7 +372,7 @@
         const el = box.querySelector(`.adm-dh-txt[data-lang="${l}"]`);
         return el && el.value.trim().length > 0;
       }).length;
-      const lbl = (ADM_EXT9.langReady[lang] || ADM_EXT9.langReady.nb)(doneCnt);
+      const _lrFn = ext9("langReady", lang); const lbl = typeof _lrFn === "function" ? _lrFn(doneCnt) : `(${doneCnt}/9)`;
       bar.innerHTML = `<span>🌐 ${escapeHtml(lbl)}</span>` + LANGS.map(l => {
         const el = box.querySelector(`.adm-dh-txt[data-lang="${l}"]`);
         const ok = el && el.value.trim().length > 0;
@@ -751,7 +753,7 @@
       const bar = document.getElementById("adm-news-lang-bar");
       if (!bar) return;
       const doneCnt = LANGS.filter(l => (newsDraft.title[l] || "").trim().length > 0).length;
-      const lbl = (ADM_EXT9.langReady[lang] || ADM_EXT9.langReady.nb)(doneCnt);
+      const _lrFn = ext9("langReady", lang); const lbl = typeof _lrFn === "function" ? _lrFn(doneCnt) : `(${doneCnt}/9)`;
       bar.innerHTML = `<span>🌐 ${escapeHtml(lbl)}</span>` + LANGS.map(l => {
         const ok = (newsDraft.title[l] || "").trim().length > 0;
         return `<button type="button" class="lang-ready-pill ${ok ? "is-done" : ""}" data-focus-lang="${l}">${ok ? "✓" : "•"} ${l.toUpperCase()}</button>`;
@@ -789,7 +791,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.68" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.69" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -1480,7 +1482,7 @@
       return `
       <div class="gallery-card" style="${(p.visible === false || isHiddenByNews) ? "opacity:0.58;" : ""}${editingGalleryPhotoId === p.id ? "outline:2px solid var(--gold);" : ""}">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.68"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.69"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption" style="display:flex;flex-direction:column;gap:6px;">
@@ -1515,7 +1517,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fbff;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.68" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.69" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -1532,7 +1534,7 @@
         </div>
 
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#fdfaf3;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.68" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.69" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -1577,7 +1579,7 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" class="btn btn-gold btn-sm" id="adm-gal-cleanup-btn">${escapeHtml(GP.cleanBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm" id="adm-gal-restore-btn" style="display:inline-flex;align-items:center;gap:6px;">
-            <img src="images/icon-gallery.png?v=11.68" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+            <img src="images/icon-gallery.png?v=11.69" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
             <span>${escapeHtml(gL.restoreBtn)}</span>
           </button>
         </div>

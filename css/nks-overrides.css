@@ -8077,3 +8077,38 @@ html[data-theme="dark"] #btn-admin-preview-site {
   color: #f6dc9b !important;
   border-color: #335275 !important;
 }
+
+/* --- nks-v11.69-stats-executive-strip-and-clean-subtabs --- */
+.adm-stats-exec-strip {
+  margin-top: 10px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #f8fbff 0%, #fffbeb 100%);
+  border: 1px solid #d4b062;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: #0b2239;
+}
+html[data-theme="dark"] .adm-stats-exec-strip {
+  background: linear-gradient(90deg, #132d48 0%, #232a18 100%) !important;
+  border-color: #c99738 !important;
+  color: #f6dc9b !important;
+}
+@media (max-width: 680px) {
+  .adm-stats-subtabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    gap: 6px !important;
+    padding-bottom: 4px !important;
+  }
+  .adm-stats-subtabs::-webkit-scrollbar {
+    display: none !important;
+  }
+  .adm-stats-subtabs > button {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+}

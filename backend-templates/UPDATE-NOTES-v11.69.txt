@@ -1,0 +1,43 @@
+NOR KULTURSENTER HARSTAD — FIX NEWS & TICKER ADMIN TABS + UNCLUTTERED 4-TAB DETAILED SITE ANALYTICS + ENHANCED LOGIN PASSWORD EYE & CAPS LOCK (v11.69)
+=========================================================================================================================================================
+Total files: 25 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is fixed & new in v11.69:
+ 1. CRITICAL FIX FOR ADMIN NEWS & TICKER TABS (js/admin-mod-content.js + js/admin-panel.js):
+    - Hoisted TRANS_EMPTY_ONLY_9 from inside renderAdmDhikr() to module top-level (eliminating ReferenceError that froze adm-news on '⏳ ...' and left adm-ticker blank).
+    - Replaced undefined ADM_EXT9.langReady calls with safe ext9('langReady', lang)(doneCnt) so the 9-language readiness bar works cleanly in News & Dhikr.
+    - Wrapped invokeLoadedAdminTab() in try/catch to prevent future silent spinner hangs.
+ 2. COMPREHENSIVE, UNCLUTTERED 4-SUB-TAB DETAILED VISITOR REPORT (js/app.js + js/firebase-cloud-ext.js + js/admin-mod-governance.js + css/nks-overrides.css + backend-templates/firestore.rules — ALL 9 LANGS):
+    - Tracks Homepage & Prayer Times (sec_home) + all 25 site sections + 46 sub-sections inside Harstad Guide (9 tabs), Official Bylaws (9 chapters), Encyclopedia & Interactive Guides (12 tracks), Mosque (3), Zakat (2), Deals (2), Donate (2), About (2), and Contact (4) — batched in 1 single Firestore commit.
+    - Organized into 4 clean sub-tabs (All Site Sections | Inside Sections | Top 10 Encyclopedia Topics | Languages, Devices & Peak Days) + 1-line Executive Highlight Strip + full A4 Print Report & CSV Export.
+ 3. PROMINENT 9-LANG LOGIN PASSWORD SHOW/HIDE BUTTON + CAPS LOCK ALERT (index.html + js/auth-admin.js):
+    - Upgraded #btn-admin-pass-vis to labeled '👁️ Show / 🙈 Hide' (all 9 languages) + live Caps Lock warning (#admin-pass-caps-warn).
+
+IMPORTANT ONE-TIME ACTIVATION STEP:
+  Copy the updated backend-templates/firestore.rules -> Firebase Console -> Firestore Database -> Rules -> Publish (activates sub_sections & ss_YYYY-MM).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] backend-templates/firestore.rules
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
