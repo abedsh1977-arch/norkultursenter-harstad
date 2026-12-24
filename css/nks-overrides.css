@@ -8018,3 +8018,62 @@ html[data-theme="dark"] .adm-stats-cat-chip {
   color: #f6dc9b !important;
   border-color: #c99738 !important;
 }
+
+/* --- nks-v11.68-weekly-peak-days-chart-and-preview-btn-dark --- */
+.adm-stats-wk-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+  padding-top: 6px;
+}
+.adm-stats-wk-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.adm-stats-wk-bar-wrap {
+  width: 100%;
+  max-width: 44px;
+  height: 92px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: #f1f5f9;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 2px;
+}
+.adm-stats-wk-bar {
+  width: 100%;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #1b4965 0%, #0b2239 100%);
+}
+.adm-stats-wk-bar.is-peak {
+  background: linear-gradient(180deg, #d49f2a 0%, #0F513D 100%);
+}
+.adm-stats-wk-lbl {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #334155;
+  text-align: center;
+}
+.adm-stats-wk-col.is-peak .adm-stats-wk-lbl {
+  color: #0F513D;
+  font-weight: 800;
+}
+html[data-theme="dark"] .adm-stats-wk-bar-wrap {
+  background: #132d48 !important;
+}
+html[data-theme="dark"] .adm-stats-wk-lbl {
+  color: #cbd5e1 !important;
+}
+html[data-theme="dark"] .adm-stats-wk-col.is-peak .adm-stats-wk-lbl {
+  color: #6ee7b7 !important;
+}
+html[data-theme="dark"] #btn-admin-preview-site {
+  background: #1a3552 !important;
+  color: #f6dc9b !important;
+  border-color: #335275 !important;
+}

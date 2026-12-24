@@ -1,0 +1,47 @@
+NOR KULTURSENTER HARSTAD — INSTANT ADMIN PANEL SPEED + PASSWORD EYE TOGGLES + FULL ANALYTICS SUITE (v11.68)
+==============================================================================================================
+Total files: 25 (0 repeated images; preserves js/firebase-sync.js! Cumulative over v11.66 & v11.67)
+
+What is new & fixed in v11.68:
+ 1. INSTANT ADMIN PANEL SPEED & UI POLISH (js/auth-admin.js + js/admin-panel.js + index.html + css/nks-overrides.css):
+    - Decoupled external firebase-storage-compat.js from Admin Panel boot so the panel paints immediately without waiting on external CDN.
+    - Added idle background prefetching (requestIdleCallback) for remaining admin modules while logged in as admin (zero visitor overhead), eliminating '⏳ ...' pauses when switching tabs.
+    - Added Primary-Admin-Only golden shortcut KPI card ('📊 Visitor Stats') at the top of #admin-kpi-strip.
+    - Fixed low-contrast white-on-white '#btn-admin-preview-site' header button in Light & Dark modes.
+ 2. PASSWORD VISIBILITY EYE TOGGLES (👁️ / 🙈 — ALL 9 LANGS, CSP-COMPLIANT):
+    - Added '#btn-admin-pass-vis' toggle next to '#admin-pass' in the Admin Login modal (auto-resets to hidden on open).
+    - Added '#adm-rst-old-pw-vis' toggle in the Sub-Admin password reset form and unified 👁️/🙈 state on '#adm-usr-pass-vis'.
+ 3. COMPLETE SUPER-ADMIN ANALYTICS SUITE (includes all v11.67 + v11.68 features across UI, A4 Print & CSV):
+    - Automatic Month-over-Month Growth % badge (▲ +X% / ▼ -X% vs. previous month).
+    - Top 10 Most Read Encyclopedia Topics with one-click '📖 Open Card' live preview button above the Admin Panel.
+    - Weekly Peak Days 7-day bar chart (w_0..w_6 tracked inside existing batch — zero extra Firestore writes).
+    - Updated backend-templates/firestore.rules supporting enc_topics & et_YYYY-MM (read/delete strictly Super-Admin ONLY).
+
+IMPORTANT ONE-TIME ACTIVATION STEP (if not already published from v11.67):
+  Copy backend-templates/firestore.rules -> Firebase Console -> Firestore Database -> Rules -> Publish.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] backend-templates/firestore.rules
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "11.67";
+  window.__NKS_VER_AUTH = "11.68";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -2778,7 +2778,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.67" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.68" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3711,7 +3711,20 @@
       const u = document.getElementById("admin-user");
       const p = document.getElementById("admin-pass");
       if (u) u.value = "";
-      if (p) p.value = "";
+      if (p) { p.value = ""; p.type = "password"; }
+      const pVisBtn = document.getElementById("btn-admin-pass-vis");
+      if (pVisBtn) {
+        const showLbl9 = {
+          nb: "Vis passord", en: "Show password", ar: "إظهار كلمة المرور",
+          ur: "پاس ورڈ دکھائیں", fa: "نمایش رمز عبور", ps: "پټنوم وښایاست",
+          so: "Muuji furaha sirta", tr: "Şifreyi göster", ku: "Şîfreyê nîşan bide"
+        };
+        const sl = showLbl9[getLang()] || showLbl9.nb;
+        pVisBtn.textContent = "👁️";
+        pVisBtn.setAttribute("aria-pressed", "false");
+        pVisBtn.setAttribute("aria-label", sl);
+        pVisBtn.title = sl;
+      }
       ensureAdminPanelLoaded();
       openModalById("modal-admin-login");
       const fpBtn = document.getElementById("btn-admin-forgot-pass");
@@ -3750,7 +3763,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=11.67";
+      lnk.href = "css/admin-panel.css?v=11.68";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3761,13 +3774,12 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=11.67")
+          : loadScript("js/firebase-cloud-ext.js?v=11.68")
       );
     };
-    _adminPanelLoadPromise = Promise.all([
-      loadScript("js/admin-panel.js?v=11.67"),
-      loadCloudExt()
-    ]).then(([okPanel]) => {
+    // Load cloud storage extension in parallel WITHOUT blocking Admin Panel paint!
+    loadCloudExt().catch(() => {});
+    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.68").then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;
@@ -3894,7 +3906,31 @@
         }
         return;
       }
-      const lockBtn = e.target.closest("#admin-open-btn, #admin-lock-btn");
+      const loginPwVis = e.target.closest("#btn-admin-pass-vis");
+      if (loginPwVis) {
+        const pwInp = document.getElementById("admin-pass");
+        if (pwInp) {
+          const showing = pwInp.type === "password";
+          pwInp.type = showing ? "text" : "password";
+          const lblMap = showing ? {
+            nb: "Skjul passord", en: "Hide password", ar: "إخفاء كلمة المرور",
+            ur: "پاس ورڈ چھپائیں", fa: "پنهان کردن رمز عبور", ps: "پټنوم پټ کړئ",
+            so: "Qari furaha sirta", tr: "Şifreyi gizle", ku: "Şîfreyê veşêre"
+          } : {
+            nb: "Vis passord", en: "Show password", ar: "إظهار كلمة المرور",
+            ur: "پاس ورڈ دکھائیں", fa: "نمایش رمز عبور", ps: "پټنوم وښایاست",
+            so: "Muuji furaha sirta", tr: "Şifreyi göster", ku: "Şîfreyê nîşan bide"
+          };
+          const lbl = lblMap[getLang()] || lblMap.nb;
+          loginPwVis.textContent = showing ? "🙈" : "👁️";
+          loginPwVis.setAttribute("aria-pressed", showing ? "true" : "false");
+          loginPwVis.setAttribute("aria-label", lbl);
+          loginPwVis.title = lbl;
+          pwInp.focus();
+        }
+        return;
+      }
+            const lockBtn = e.target.closest("#admin-open-btn, #admin-lock-btn");
       if (lockBtn) {
         e.preventDefault();
         handleAdminEntry();

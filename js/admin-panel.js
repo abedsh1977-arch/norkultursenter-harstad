@@ -7,7 +7,7 @@
      - js/admin-cms.js            (Universal Site Text Editor)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_ADMIN = "11.67";
+  window.__NKS_VER_ADMIN = "11.68";
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
@@ -35,7 +35,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=11.67" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=11.68" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -254,7 +254,20 @@
       cards.push(`<button type="button" class="admin-kpi-card" data-kpi-jump="adm-settings" data-kpi-anchor="#adm-sec-campaigns"><div><span class="admin-kpi-lbl">${escapeHtml(G.kpiCamp)}</span><span class="admin-kpi-val">${activeCamps}</span></div><span class="admin-kpi-ico">💛</span></button>`);
       cards.push(`<button type="button" class="admin-kpi-card" data-kpi-jump="adm-settings" data-kpi-anchor="#adm-sec-fuel"><div><span class="admin-kpi-lbl">${escapeHtml(G.kpiFuel)}</span><span class="admin-kpi-val">${fuelSt.length}${lastFuelDate ? ` <small style="font-size:0.68rem;color:#475569;" dir="ltr">${escapeHtml(lastFuelDate.slice(5))}</small>` : ""}</span></div><span class="admin-kpi-ico">⛽</span></button>`);
     }
-    kpiWrap.innerHTML = cards.join("");
+    if (isPrimaryAdminOnly()) {
+      const stLbl9 = {
+        nb: "Besøksstatistikk", en: "Visitor Stats", ar: "إحصائيات الزيارات",
+        ur: "وزٹرز اعداد و شمار", fa: "آمار بازدیدها", ps: "د لیدونکو احصایه",
+        so: "Tirakoobka Booqdayaasha", tr: "Ziyaretçi İstatistikleri", ku: "Amarên Serdêran"
+      };
+      const stOpen9 = {
+        nb: "Åpne ↗", en: "Open ↗", ar: "عرض ↗",
+        ur: "کھولیں ↗", fa: "مشاهده ↗", ps: "خلاص ↗",
+        so: "Fur ↗", tr: "Aç ↗", ku: "Veke ↗"
+      };
+      cards.push(`<button type="button" class="admin-kpi-card" data-kpi-jump="adm-stats" style="border-color:#c99738;background:#fffbeb;"><div><span class="admin-kpi-lbl">${escapeHtml(stLbl9[lang] || stLbl9.nb)}</span><span class="admin-kpi-val" style="font-size:0.95rem;color:#0F513D;">${escapeHtml(stOpen9[lang] || stOpen9.nb)}</span></div><span class="admin-kpi-ico">📊</span></button>`);
+    }
+        kpiWrap.innerHTML = cards.join("");
     kpiWrap.style.display = cards.length ? "" : "none";
     kpiWrap.querySelectorAll("[data-kpi-jump]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -578,7 +591,7 @@
       ${syncPillHtml}
       <span class="adm-perf-pill">⚡ ${escapeHtml(P.panel)}: <strong dir="ltr">${escapeHtml(admMs)}</strong></span>
       <span class="adm-perf-pill">📚 ${escapeHtml(P.enc)}: <strong dir="ltr">${escapeHtml(encMs)}</strong></span>
-      <span class="adm-perf-pill is-ok">🚀 ${escapeHtml(P.lazy)} <small dir="ltr">(${Object.keys(window.__NKS_ADM_MODS || {}).length}/4)</small></span>
+      <span class="adm-perf-pill is-ok">🚀 ${escapeHtml(P.lazy)} <small dir="ltr">(${Object.keys(window.__NKS_ADM_MODS || {}).length + (window.__NKS_ADM_CMS ? 1 : 0)}/4)</small></span>
       ${(() => {
         try {
           const raw = localStorage.getItem("nks_last_lhc_result");
@@ -857,6 +870,36 @@
     window.__NKS_PERF = window.__NKS_PERF || {};
     window.__NKS_PERF.adminOpenMs = Math.max(1, Math.round(_t1 - _t0));
     updateAdminPerfChip(lang);
+    scheduleAdminModulesPrefetch();
+  }
+
+  let _admPrefetchScheduled = false;
+  function scheduleAdminModulesPrefetch() {
+    if (_admPrefetchScheduled || !isLoggedIn()) return;
+    _admPrefetchScheduled = true;
+    const runPrefetch = () => {
+      if (!isLoggedIn()) return;
+      const order = ["content", "governance", "community", "cms"];
+      let idx = 0;
+      const loadNext = () => {
+        if (!isLoggedIn() || idx >= order.length) {
+          updateAdminPerfChip(getLang());
+          return;
+        }
+        const mk = order[idx++];
+        if (isAdminModLoaded(mk)) { loadNext(); return; }
+        loadAdminModule(mk).then(() => {
+          updateAdminPerfChip(getLang());
+          setTimeout(loadNext, 220);
+        });
+      };
+      loadNext();
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(runPrefetch, { timeout: 1400 });
+    } else {
+      setTimeout(runPrefetch, 650);
+    }
   }
 
   const _ALL_ADMIN_TAB_IDS = [
@@ -921,10 +964,10 @@
     if (isAdminModLoaded(modKey)) return Promise.resolve(true);
     if (_admModPromises[modKey]) return _admModPromises[modKey];
     const fileMap = {
-      content: "js/admin-mod-content.js?v=11.67",
-      community: "js/admin-mod-community.js?v=11.67",
-      governance: "js/admin-mod-governance.js?v=11.67",
-      cms: "js/admin-cms.js?v=11.67"
+      content: "js/admin-mod-content.js?v=11.68",
+      community: "js/admin-mod-community.js?v=11.68",
+      governance: "js/admin-mod-governance.js?v=11.68",
+      cms: "js/admin-cms.js?v=11.68"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(false);
