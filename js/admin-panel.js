@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — MODULAR ADMIN CORE ORCHESTRATOR (v11.16)
+   NOR KULTURSENTER — MODULAR ADMIN CORE ORCHESTRATOR (v11.16)
    Lean core (~75 KB) loaded on Admin login; tab modules load lazily on-demand:
      - js/admin-mod-content.js    (News, Ticker, Dhikr, Gallery, Greetings)
      - js/admin-mod-community.js  (Quran School, Members, SMS, Community/Mosque)
@@ -7,7 +7,7 @@
      - js/admin-cms.js            (Universal Site Text Editor)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_ADMIN = "11.81";
+  window.__NKS_VER_ADMIN = "11.82";
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
@@ -35,7 +35,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=11.81" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=11.82" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -976,10 +976,10 @@
     if (isAdminModLoaded(modKey)) return Promise.resolve(true);
     if (_admModPromises[modKey]) return _admModPromises[modKey];
     const fileMap = {
-      content: "js/admin-mod-content.js?v=11.81",
-      community: "js/admin-mod-community.js?v=11.81",
-      governance: "js/admin-mod-governance.js?v=11.81",
-      cms: "js/admin-cms.js?v=11.81"
+      content: "js/admin-mod-content.js?v=11.82",
+      community: "js/admin-mod-community.js?v=11.82",
+      governance: "js/admin-mod-governance.js?v=11.82",
+      cms: "js/admin-cms.js?v=11.82"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(false);

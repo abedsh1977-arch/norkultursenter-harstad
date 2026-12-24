@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY ADMIN MODULE: PROGRAMS & COMMUNITY (v11.16)
+   NOR KULTURSENTER — LAZY ADMIN MODULE: PROGRAMS & COMMUNITY (v11.16)
    Tabs: adm-quran, adm-members, adm-sms, adm-community (Unified Mosque Hub)
    ========================================================================== */
 (function () {
@@ -624,7 +624,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.81" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.82" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -783,7 +783,7 @@
         </table>`;
       const memHtml = (typeof window.NKS_BUILD_PRINT_LAYOUT === "function")
         ? window.NKS_BUILD_PRINT_LAYOUT({
-            title: `Nor Kultursenter Harstad — ${reportTitle}`,
+            title: `Nor Kultursenter — ${reportTitle}`,
             subtitle: `${tMain("footerOrgNr")} • ${new Date().toLocaleDateString()} • ${list.length}`,
             bodyHtml: memTable,
             directUrl: "https://norkultursenter.no/"
@@ -899,51 +899,51 @@
     document.getElementById("adm-sms-grp").addEventListener("change", getTargetPhones);
     const smsTemplates = {
       nb: [
-        ["🕌 Fredagsbønn", "Salam! Påminnelse om fredagsbønn (Jumuah) kl. 12:30 ved Nor Kultursenter Harstad, Strandgata 19. Velkommen!"],
-        ["🏛️ Generalforsamling", "Innkalling til generalforsamling ved Nor Kultursenter Harstad (Strandgata 19). Se tid og agenda på norkultursenter.no."],
-        ["🌙 Eid Mubarak", "Eid Mubarak! Nor Kultursenter Harstad ønsker deg og familien en velsignet og gledelig høytid."],
-        ["📖 Koranskolen", "Hei foresatte! Påminnelse om Koranskolen i helgen ved Nor Kultursenter Harstad. Vel møtt!"]
+        ["🕌 Fredagsbønn", "Salam! Påminnelse om fredagsbønn (Jumuah) kl. 12:30 ved Nor Kultursenter, Strandgata 19. Velkommen!"],
+        ["🏛️ Generalforsamling", "Innkalling til generalforsamling ved Nor Kultursenter (Strandgata 19). Se tid og agenda på norkultursenter.no."],
+        ["🌙 Eid Mubarak", "Eid Mubarak! Nor Kultursenter ønsker deg og familien en velsignet og gledelig høytid."],
+        ["📖 Koranskolen", "Hei foresatte! Påminnelse om Koranskolen i helgen ved Nor Kultursenter. Vel møtt!"]
       ],
       en: [
-        ["🕌 Friday Prayer", "Salam! Reminder: Friday Prayer (Jumuah) at 12:30 at Nor Kultursenter Harstad, Strandgata 19. Welcome!"],
-        ["🏛️ General Assembly", "Invitation to the General Assembly at Nor Kultursenter Harstad (Strandgata 19). Details on norkultursenter.no."],
-        ["🌙 Eid Mubarak", "Eid Mubarak! Nor Kultursenter Harstad wishes you and your family a blessed and joyful Eid."],
-        ["📖 Quran School", "Dear parents, reminder about weekend Quran School classes at Nor Kultursenter Harstad."]
+        ["🕌 Friday Prayer", "Salam! Reminder: Friday Prayer (Jumuah) at 12:30 at Nor Kultursenter, Strandgata 19. Welcome!"],
+        ["🏛️ General Assembly", "Invitation to the General Assembly at Nor Kultursenter (Strandgata 19). Details on norkultursenter.no."],
+        ["🌙 Eid Mubarak", "Eid Mubarak! Nor Kultursenter wishes you and your family a blessed and joyful Eid."],
+        ["📖 Quran School", "Dear parents, reminder about weekend Quran School classes at Nor Kultursenter."]
       ],
       ar: [
-        ["🕌 صلاة الجمعة", "السلام عليكم، تذكير بموعد صلاة الجمعة الساعة 12:30 في مركز نور الثقافي هارستاد (Strandgata 19)."],
-        ["🏛️ الجمعية العمومية", "دعوة كريمة لحضور اجتماع الجمعية العمومية لمركز نور الثقافي هارستاد في Strandgata 19. التفاصيل على norkultursenter.no."],
-        ["🌙 تهنئة بالعيد", "عيدكم مبارك وكل عام وأنتم بخير! يتمنى لكم مركز نور الثقافي هارستاد عيداً سعيداً."],
+        ["🕌 صلاة الجمعة", "السلام عليكم، تذكير بموعد صلاة الجمعة الساعة 12:30 في مركز نور الثقافي (Strandgata 19)."],
+        ["🏛️ الجمعية العمومية", "دعوة كريمة لحضور اجتماع الجمعية العمومية لمركز نور الثقافي في Strandgata 19. التفاصيل على norkultursenter.no."],
+        ["🌙 تهنئة بالعيد", "عيدكم مبارك وكل عام وأنتم بخير! يتمنى لكم مركز نور الثقافي عيداً سعيداً."],
         ["📖 مدرسة القرآن", "أولياء الأمور الكرام، تذكير بموعد دروس مدرسة القرآن الكريم في عطلة نهاية الأسبوع في مقر المركز."]
       ],
       so: [
-        ["🕌 Salaadda Jimcaha", "Salaamu calaykum! Xusuusin: Salaadda Jimcaha 12:30 ee Nor Kultursenter Harstad, Strandgata 19."],
-        ["🏛️ Golaha Guud", "Casuumaad shirka Golaha Guud ee Nor Kultursenter Harstad (Strandgata 19). Faahfaahinta: norkultursenter.no."],
-        ["🌙 Ciid Mubarak", "Ciid Mubarak! Nor Kultursenter Harstad waxay idiin rajaynaysaa ciid barakaysan."],
+        ["🕌 Salaadda Jimcaha", "Salaamu calaykum! Xusuusin: Salaadda Jimcaha 12:30 ee Nor Kultursenter, Strandgata 19."],
+        ["🏛️ Golaha Guud", "Casuumaad shirka Golaha Guud ee Nor Kultursenter (Strandgata 19). Faahfaahinta: norkultursenter.no."],
+        ["🌙 Ciid Mubarak", "Ciid Mubarak! Nor Kultursenter waxay idiin rajaynaysaa ciid barakaysan."],
         ["📖 Dugsiga Quraanka", "Waalidiinta sharafta leh, xusuusin casharrada Dugsiga Quraanka ee dhammaadka toddobaadka."]
       ],
       tr: [
-        ["🕌 Cuma Namazı", "Selam! Hatırlatma: Cuma Namazı saat 12:30'da Nor Kultursenter Harstad'da (Strandgata 19)."],
-        ["🏛️ Genel Kurul", "Nor Kultursenter Harstad (Strandgata 19) Genel Kurul toplantısına davetlisiniz. Detaylar: norkultursenter.no."],
-        ["🌙 Bayram Tebriği", "Bayramınız mübarek olsun! Nor Kultursenter Harstad ailenize hayırlı bayramlar diler."],
+        ["🕌 Cuma Namazı", "Selam! Hatırlatma: Cuma Namazı saat 12:30'da Nor Kultursenter'da (Strandgata 19)."],
+        ["🏛️ Genel Kurul", "Nor Kultursenter (Strandgata 19) Genel Kurul toplantısına davetlisiniz. Detaylar: norkultursenter.no."],
+        ["🌙 Bayram Tebriği", "Bayramınız mübarek olsun! Nor Kultursenter ailenize hayırlı bayramlar diler."],
         ["📖 Kur'an Okulu", "Değerli veliler, hafta sonu Kur'an Okulu derslerini hatırlatırız."]
       ],
       ku: [
-        ["🕌 Nimêja Înê", "Silav! Bîranîn: Nimêja Înê saet 12:30 li Nor Kultursenter Harstad (Strandgata 19)."],
-        ["🏛️ Civata Giştî", "Vexwendin ji bo Civata Giştî ya Nor Kultursenter Harstad (Strandgata 19). Hûrgulî: norkultursenter.no."],
-        ["🌙 Cejna we Pîroz", "Cejna we pîroz be! Nor Kultursenter Harstad cejneke xweş ji we û malbata we re dixwaze."],
+        ["🕌 Nimêja Înê", "Silav! Bîranîn: Nimêja Înê saet 12:30 li Nor Kultursenter (Strandgata 19)."],
+        ["🏛️ Civata Giştî", "Vexwendin ji bo Civata Giştî ya Nor Kultursenter (Strandgata 19). Hûrgulî: norkultursenter.no."],
+        ["🌙 Cejna we Pîroz", "Cejna we pîroz be! Nor Kultursenter cejneke xweş ji we û malbata we re dixwaze."],
         ["📖 Dibistana Quranê", "Dê û bavên hêja, bîranîna dersên dawiya hefteyê yên Dibistana Quranê."]
       ],
       ur: [
-        ["🕌 نمازِ جمعہ", "السلام علیکم! یاددہانی: نمازِ جمعہ 12:30 بجے نور کلچرل سینٹر ہارسٹاڈ (Strandgata 19) میں ادا کی جائے گی۔"],
-        ["🏛️ جنرل اسمبلی", "نور کلچرل سینٹر ہارسٹاڈ کے جنرل اسمبلی اجلاس میں شرکت کی دعوت۔ تفصیلات: norkultursenter.no۔"],
-        ["🌙 عید مبارک", "عید مبارک! نور کلچرل سینٹر ہارسٹاڈ کی جانب سے آپ اور اہلِ خانہ کو دلی مبارکباد۔"],
+        ["🕌 نمازِ جمعہ", "السلام علیکم! یاددہانی: نمازِ جمعہ 12:30 بجے نور کلچرل سینٹر (Strandgata 19) میں ادا کی جائے گی۔"],
+        ["🏛️ جنرل اسمبلی", "نور کلچرل سینٹر کے جنرل اسمبلی اجلاس میں شرکت کی دعوت۔ تفصیلات: norkultursenter.no۔"],
+        ["🌙 عید مبارک", "عید مبارک! نور کلچرل سینٹر کی جانب سے آپ اور اہلِ خانہ کو دلی مبارکباد۔"],
         ["📖 قرآن اسکول", "معزز والدین، ہفتہ وار قرآن اسکول کلاسز کی یاددہانی۔"]
       ],
       fa: [
-        ["🕌 نماز جمعه", "سلام علیکم! یادآوری: نماز جمعه ساعت 12:30 در مرکز فرهنگی نور هارستاد (Strandgata 19) برگزار می‌شود."],
-        ["🏛️ مجمع عمومی", "دعوت به نشست مجمع عمومی مرکز فرهنگی نور هارستاد (Strandgata 19). جزئیات: norkultursenter.no."],
-        ["🌙 عید مبارک", "عید مبارک! مرکز فرهنگی نور هارستاد عیدی پرخیر و برکت برای شما و خانواده آرزو می‌کند."],
+        ["🕌 نماز جمعه", "سلام علیکم! یادآوری: نماز جمعه ساعت 12:30 در مرکز فرهنگی نور (Strandgata 19) برگزار می‌شود."],
+        ["🏛️ مجمع عمومی", "دعوت به نشست مجمع عمومی مرکز فرهنگی نور (Strandgata 19). جزئیات: norkultursenter.no."],
+        ["🌙 عید مبارک", "عید مبارک! مرکز فرهنگی نور عیدی پرخیر و برکت برای شما و خانواده آرزو می‌کند."],
         ["📖 مکتب قرآن", "والدین گرامی، یادآوری صنف‌های آخر هفته مکتب قرآن کریم در مرکز."]
       ],
       ps: [
@@ -1668,7 +1668,7 @@
             ];
             const rawCur = Array.isArray(mr.currentPhotos) ? mr.currentPhotos : defCurPhotos;
             const curPhotos = rawCur.map((e) => typeof e === "string" ? { url: e, caption: "" } : (e && e.url ? { url: e.url, caption: e.caption || "" } : null)).filter(Boolean);
-            const cmpPreview = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=11.81";
+            const cmpPreview = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=11.82";
             return `
               <div id="adm-sec-mosque-current-media" style="background:#f8fbff;border:1.5px solid #cbd7e6;border-radius:12px;padding:12px;margin-bottom:14px;">
                 <h5 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(MC9.head)}</h5>

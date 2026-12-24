@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY MODULE: MOSQUE, PLANS & QIBLA (v11.60)
+   NOR KULTURSENTER — LAZY MODULE: MOSQUE, PLANS & QIBLA (v11.60)
    Loaded on-demand ONLY when user opens the Mosque modal (0 KB on homepage!)
    ========================================================================== */
 (function () {
@@ -19,7 +19,7 @@
       calloutText: "Se hvordan vi planlegger å oppgradere hele moskeen i Strandgata 19 – med innvendig og utvendig planløsning samt faser.",
       calloutBtnVision: "🏗️ Se fremtidige planer",
       calloutBtnPlan: "📋 Se gjennomføringsplan",
-      visionBannerTitle: "Fremtidsvisjon – Nor Kultursenter Harstad etter helhetsoppgradering",
+      visionBannerTitle: "Fremtidsvisjon – Nor Kultursenter etter helhetsoppgradering",
       interiorTitle: "📐 Innvendig plantegning & romfordeling (etter oppgradering)",
       exteriorTitle: "🏛️ Utvendig plan, fasade & tilgjengelighet",
       schematicInteriorNote: "Illustrativ planoversikt – styret kan laste opp endelige arkitekttegninger/3D-bilder direkte fra kontrollpanelet.",
@@ -34,7 +34,7 @@
       svgOffice: "Bibliotek & Kontor",
       svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
       svgRoof: "Tak, snøsikring & isolasjon",
-      svgSign: "NOR KULTURSENTER HARSTAD",
+      svgSign: "NOR KULTURSENTER",
       svgRamp: "Rampe / HC-inngang",
       svgHeat: "Varmepumpe & Energi",
       svgPark: "Parkering & Barnevogn",
@@ -71,7 +71,7 @@
       calloutText: "Explore how we plan to fully renovate Strandgata 19 — including interior & exterior floorplans and our phased execution roadmap.",
       calloutBtnVision: "🏗️ View Future Plans",
       calloutBtnPlan: "📋 View Execution Plan",
-      visionBannerTitle: "Future Vision – Nor Kultursenter Harstad After Full Renovation",
+      visionBannerTitle: "Future Vision – Nor Kultursenter After Full Renovation",
       interiorTitle: "📐 Interior Floorplan & Space Allocation (Post-Renovation)",
       exteriorTitle: "🏛️ Exterior Plan, Facade & Accessibility",
       schematicInteriorNote: "Illustrative schematic layout — the board can upload final architectural blueprints or 3D renders directly from the Admin Panel.",
@@ -86,7 +86,7 @@
       svgOffice: "Library & Office",
       svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
       svgRoof: "Roof, Snow Drainage & Insulation",
-      svgSign: "NOR KULTURSENTER HARSTAD",
+      svgSign: "NOR KULTURSENTER",
       svgRamp: "Step-Free Ramp Entry",
       svgHeat: "Heat Pumps & Energy",
       svgPark: "Parking & Stroller Bay",
@@ -138,7 +138,7 @@
       svgOffice: "المكتبة ومكتب الإدارة",
       svgFacadeTitle: "مقر مركز نور الثقافي – Strandgata 19",
       svgRoof: "صيانة السقف والعزل الحراري",
-      svgSign: "مركز نور الثقافي هارستاد",
+      svgSign: "مركز نور الثقافي",
       svgRamp: "منحدر ميسّر لذوي الهمم",
       svgHeat: "مضخات التدفئة والطاقة",
       svgPark: "المواقف ومدخل العربات",
@@ -175,7 +175,7 @@
       calloutText: "Strandgata 19 میں مسجد کی مکمل مرمت کے بعد اندرونی و بیرونی نقشے اور عملدرآمد کے مراحل دیکھیں۔",
       calloutBtnVision: "🏗️ مستقبل کے نقشے دیکھیں",
       calloutBtnPlan: "📋 عملدرآمد کے مراحل",
-      visionBannerTitle: "مستقبل کا وژن – جامع مرمت کے بعد نور کلچرل سینٹر ہارسٹاڈ",
+      visionBannerTitle: "مستقبل کا وژن – جامع مرمت کے بعد نور کلچرل سینٹر",
       interiorTitle: "📐 اندرونی نقشہ اور ہالز کی تقسیم",
       exteriorTitle: "🏛️ بیرونی منصوبہ، عمارت کا منظر اور رسائی",
       schematicInteriorNote: "توضیحی خاکہ – انتظامیہ کنٹرول پینل سے اصل انجینئرنگ نقشے اپ لوڈ کر سکتی ہے۔",
@@ -190,7 +190,7 @@
       svgOffice: "لائبریری اور دفتر",
       svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
       svgRoof: "چھت اور تھرمل انسولیشن",
-      svgSign: "نور کلچرل سینٹر ہارسٹاڈ",
+      svgSign: "نور کلچرل سینٹر",
       svgRamp: "ریمپ / آسان داخلہ",
       svgHeat: "ہیٹ پمپ اور توانائی",
       svgPark: "پارکنگ اور سٹرولر ایریا",
@@ -227,7 +227,7 @@
       calloutText: "چشم‌انداز بازسازی کامل مسجد در Strandgata 19 (نقشه داخلی، بیرونی و مراحل اجرا) را ببینید.",
       calloutBtnVision: "🏗️ مشاهده نقشه‌ها",
       calloutBtnPlan: "📋 پلان اجرایی",
-      visionBannerTitle: "چشم‌انداز آینده – مرکز فرهنگی نور هارستاد پس از بازسازی کامل",
+      visionBannerTitle: "چشم‌انداز آینده – مرکز فرهنگی نور پس از بازسازی کامل",
       interiorTitle: "📐 نقشه داخلی و تقسیم تالارها (پس از بازسازی)",
       exteriorTitle: "🏛️ طرح بیرونی، نما و دسترسی آسان",
       schematicInteriorNote: "طرح نمایشی — هیئت مدیره می‌تواند نقشه‌های مهندسی یا تصاویر سه‌بعدی را از پنل مدیریت آپلود کند.",
@@ -242,7 +242,7 @@
       svgOffice: "کتابخانه و دفتر",
       svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
       svgRoof: "سقف، برف‌گیر و عایق",
-      svgSign: "مرکز فرهنگی نور هارستاد",
+      svgSign: "مرکز فرهنگی نور",
       svgRamp: "رمپ / ورودی آسان",
       svgHeat: "پمپ گرمایش و انرژی",
       svgPark: "پارکینگ و کالسکه",
@@ -331,7 +331,7 @@
       calloutText: "Eeg sida aan u qorshaynayno inaan u casriyeyno masjidka Strandgata 19 – naqshadaha gudaha, dibadda iyo marxaladaha fulinta.",
       calloutBtnVision: "🏗️ Eeg Naqshadaha",
       calloutBtnPlan: "📋 Eeg Qorshaha Fulinta",
-      visionBannerTitle: "Aragtida Mustaqbalka – Nor Kultursenter Harstad Kaddib Dayactirka",
+      visionBannerTitle: "Aragtida Mustaqbalka – Nor Kultursenter Kaddib Dayactirka",
       interiorTitle: "📐 Naqshadda Gudaha & Qaybinta Hoolalka",
       exteriorTitle: "🏛️ Qorshaha Dibadda, Wajiga Dhismaha & Helitaanka",
       schematicInteriorNote: "Sawir tusaale ah – guddiga ayaa ka soo gelin kara naqshadaha rasmiga ah bogga maamulka.",
@@ -346,7 +346,7 @@
       svgOffice: "Maktabadda & Xafiiska",
       svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
       svgRoof: "Saqafka & Kulayl-xajinta",
-      svgSign: "NOR KULTURSENTER HARSTAD",
+      svgSign: "NOR KULTURSENTER",
       svgRamp: "Jidka Curyaamiinta",
       svgHeat: "Kuleyliyaha & Tamarta",
       svgPark: "Baarkinka & Gaariga Carruurta",
@@ -383,7 +383,7 @@
       calloutText: "Strandgata 19'daki camimizin kapsamlı yenileme sonrası iç/dış planlarını ve aşamalı uygulama takvimini inceleyin.",
       calloutBtnVision: "🏗️ Planları İncele",
       calloutBtnPlan: "📋 Uygulama Planı",
-      visionBannerTitle: "Gelecek Vizyonu – Kapsamlı Yenileme Sonrası Nor Kultursenter Harstad",
+      visionBannerTitle: "Gelecek Vizyonu – Kapsamlı Yenileme Sonrası Nor Kultursenter",
       interiorTitle: "📐 İç Mekân Planı ve Bölüm Dağılımı",
       exteriorTitle: "🏛️ Dış Mekân Planı, Cephe ve Erişilebilirlik",
       schematicInteriorNote: "Örnek yerleşim şeması — yönetim, kesin mimari çizimleri veya 3B görselleri kontrol panelinden yükleyebilir.",
@@ -398,7 +398,7 @@
       svgOffice: "Kütüphane & Ofis",
       svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
       svgRoof: "Çatı, Kar Tahliyesi & Yalıtım",
-      svgSign: "NOR KULTURSENTER HARSTAD",
+      svgSign: "NOR KULTURSENTER",
       svgRamp: "Engelsiz Giriş Rampası",
       svgHeat: "Isı Pompası & Enerji",
       svgPark: "Otopark & Bebek Arabası",
@@ -435,7 +435,7 @@
       calloutText: "Bibîne ka em çawa plan dikin mizgefta Strandgata 19 bi temamî nûjen bikin – plana hundir, derve û qonaxên pêkanînê.",
       calloutBtnVision: "🏗️ Planan Bibîne",
       calloutBtnPlan: "📋 Plana Pêkanînê",
-      visionBannerTitle: "Dîtina Paşerojê – Nor Kultursenter Harstad Piştî Nûjenkirinê",
+      visionBannerTitle: "Dîtina Paşerojê – Nor Kultursenter Piştî Nûjenkirinê",
       interiorTitle: "📐 Plana Hundirîn & Dabeşkirina Salonan",
       exteriorTitle: "🏛️ Plana Derve, Rûkar û Gihîştin",
       schematicInteriorNote: "Nexşeya mînakî – rêveberî dikare planên mîmarî yên dawî ji panela kontrolê bar bike.",
@@ -450,7 +450,7 @@
       svgOffice: "Pirtûkxane & Ofîs",
       svgFacadeTitle: "Nor Kultursenter – Strandgata 19",
       svgRoof: "Ban & Îzolasyona Germahiyê",
-      svgSign: "NOR KULTURSENTER HARSTAD",
+      svgSign: "NOR KULTURSENTER",
       svgRamp: "Rêya Astengdaran",
       svgHeat: "Pompeya Germahiyê",
       svgPark: "Park & Ereboka Zarokan",
@@ -688,7 +688,7 @@
             <div class="qibla-dial-ring" id="qibla-dial-ring">
               <div class="qibla-top-pointer" aria-hidden="true">▼</div>
               ${(() => {
-                const cmpSrc = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=11.81";
+                const cmpSrc = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=11.82";
                 return `<img id="qibla-compass-dial" src="${U.escapeHtml(cmpSrc)}" alt="${U.escapeHtml(U.tMain("qiblaTitle"))}" width="142" height="142" loading="eager" decoding="async" style="width:142px;height:142px;object-fit:contain;margin:0 auto;display:block;border-radius:50%;filter:drop-shadow(0 5px 12px rgba(11,34,57,0.22));transition:transform 0.14s ease-out;" />`;
               })()}
             </div>
@@ -727,8 +727,8 @@
             const isBuiltIn = ["images/mosque-exterior.jpg", "images/mosque-hall-1.jpg", "images/mosque-hall-2.jpg"].includes(safeSrc);
             const capTxt = U.pickLang(ph.caption, B.getLang()) || "";
             const imgTag = isBuiltIn
-              ? `<img ${respImgAttrs(safeSrc, safeSrc, "(max-width: 640px) 92vw, 320px", { width: 640, height: 420 })} alt="${U.escapeHtml(capTxt || "Nor Kultursenter Harstad")}" />`
-              : `<img src="${U.escapeHtml(safeSrc)}" alt="${U.escapeHtml(capTxt || "Nor Kultursenter Harstad")}" width="640" height="420" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />`;
+              ? `<img ${respImgAttrs(safeSrc, safeSrc, "(max-width: 640px) 92vw, 320px", { width: 640, height: 420 })} alt="${U.escapeHtml(capTxt || "Nor Kultursenter")}" />`
+              : `<img src="${U.escapeHtml(safeSrc)}" alt="${U.escapeHtml(capTxt || "Nor Kultursenter")}" width="640" height="420" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />`;
             return `<div class="gallery-card mq-cur-photo-card" data-mq-lb-idx="${pi}" role="button" tabindex="0" style="cursor:zoom-in;"><div class="gallery-media-wrap">${imgTag}</div>${capTxt ? `<div class="gallery-caption" style="padding:7px 10px;font-size:0.82rem;text-align:center;">${U.escapeHtml(capTxt)}</div>` : ""}</div>`;
           }).join("")}</div>`;
         })()}

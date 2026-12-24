@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — SMART PWA INSTALL & OFFLINE RESILIENCE (v10.97)
+   NOR KULTURSENTER — SMART PWA INSTALL & OFFLINE RESILIENCE (v10.97)
    - Captures native Android/Desktop `beforeinstallprompt` for 1-tap install
    - Dedicated 9-language visual guide for iPhone/iPad (Safari Share -> Home Screen)
    - Auto-hides install button when running inside installed standalone app
@@ -73,7 +73,7 @@
     ar: {
       btnTop: "تثبيت التطبيق",
       btnFooter: "📲 تنزيل / تثبيت التطبيق",
-      modalTitle: "📲 تثبيت تطبيق مركز نور الثقافي هارستاد",
+      modalTitle: "📲 تثبيت تطبيق مركز نور الثقافي",
       subtitle: "افتح مواقيت الصلاة في هارستاد، والجدول الشهري، والأخبار، ودليل هارستاد مباشرة من شاشة هاتفك — ويعمل أيضاً دون إنترنت.",
       badgeInstalled: "✅ التطبيق مثبّت بالفعل ويعمل الآن على جهازك!",
       badgeReady: "⚡ جاهز للتثبيت المباشر بضغطة واحدة",
@@ -228,7 +228,7 @@
     fa: {
       btnTop: "نصب اپلیکیشن",
       btnFooter: "📲 دانلود / نصب اپلیکیشن",
-      modalTitle: "📲 نصب اپلیکیشن مرکز فرهنگی نور هارستاد",
+      modalTitle: "📲 نصب اپلیکیشن مرکز فرهنگی نور",
       subtitle: "دسترسی سریع به اوقات نماز هارستاد، جدول ماهانه، اخبار و راهنماها مستقیم از صفحه اصلی گوشی — حتی بدون اینترنت.",
       badgeInstalled: "✅ اپلیکیشن هم‌اکنون روی این دستگاه نصب شده است!",
       badgeReady: "⚡ آماده نصب مستقیم با یک کلیک",
@@ -378,9 +378,9 @@
 
     body.innerHTML = `
       <div class="pwa-hero-row">
-        <img src="images/icon-192.png?v=11.81" alt="Nor Kultursenter Harstad" class="pwa-hero-icon" width="72" height="72" />
+        <img src="images/icon-192.png?v=11.82" alt="Nor Kultursenter" class="pwa-hero-icon" width="72" height="72" />
         <div class="pwa-hero-copy">
-          <strong>Nor Kultursenter Harstad</strong>
+          <strong>Nor Kultursenter</strong>
           <p>${esc(L.subtitle)}</p>
         </div>
       </div>

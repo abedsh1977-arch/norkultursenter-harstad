@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — FIREBASE CLOUD STORAGE & PUB AUDIT EXTENSION (v11.17)
+   NOR KULTURSENTER — FIREBASE CLOUD STORAGE & PUB AUDIT EXTENSION (v11.17)
    Companion module loaded right after js/firebase-sync.js (preserves existing config):
      1) Firebase Cloud Storage uploads for heavy images (WebP) & PDFs (public CDN URLs)
      2) One-click connection test & Base64-to-Cloud migration helper
@@ -328,7 +328,7 @@
     window.NKS_FIREBASE.isFirebaseSignedIn = isFirebaseUserSignedIn;
     window.NKS_FIREBASE.fetchVisitorStatsCloud = fetchVisitorStatsCloud;
     window.NKS_FIREBASE.resetVisitorStatsCloud = resetVisitorStatsCloud;
-    window.NKS_FIREBASE.cloudExtVersion = "11.81";
+    window.NKS_FIREBASE.cloudExtVersion = "11.82";
   }
 
   attachExtensions();

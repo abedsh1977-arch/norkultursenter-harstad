@@ -1,0 +1,52 @@
+NOR KULTURSENTER — ZERO-DISTORTION END-CAP BANNERS + ADAPTIVE PRAYER CARD + MOBILE ORNAMENTS BETWEEN BANNER & CARD + DARK DROP SHADOW + ORG NAME + COMPACT RAMADAN MOBILE HEADER + QURAN 100dvh (v11.82)
+==========================================================================================================================================================================================================
+Total files: 33 (strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is fixed & upgraded in v11.82:
+ 1. ZERO-DISTORTION ADAPTIVE SEASONAL BANNERS (images/banner-cap-*.webp + css/nks-overrides.css + index.html + js/app.js):
+    - Replaced full-width stretched banner rasters with pure CSS luxury radial gradients + aspect-locked feathered left/right end-cap WebP artworks (height:100%; width:auto) that NEVER squish, stretch, or clip at ANY screen width (360px mobile to 2560px desktop), while cutting seasonal banner weight by ~45%.
+ 2. ZERO-DISTORTION ADAPTIVE PRAYER & WEATHER CARD (css/nks-overrides.css):
+    - Replaced stretched 100% 100% raster backgrounds on .prayer-card with pure CSS theme gradients, inset double antique-gold hairline border (::before), and subtle non-stretched geometric texture (::after) — zero distortion, zero collision behind the digital clock, and 87 KB lighter.
+ 3. MOBILE HANGING LANTERNS & EID ORNAMENTS CLEANLY BETWEEN BANNER & PRAYER CARD + SUBTLE DARK TRANSLUCENT SHADOW:
+    - Removed overlapping ornaments from inside the seasonal banner.
+    - Repositioned #seasonal-page-ornaments on mobile (<= 960px) as a dedicated in-flow hanging ornament stage cleanly between the ticker/banner and the prayer card, with subtle dark translucent drop-shadows so gleaming metallic gold pops on both light and dark backgrounds.
+ 4. OFFICIAL ORGANIZATION NAME UNIFIED TO 'مركز نور الثقافي' / 'Nor Kultursenter' (WITHOUT HARSTAD):
+    - Updated organization name across all 9 languages (both static files and runtime tMain()/applyLanguage() normalization) while keeping 'Harstad' strictly inside addresses and city-specific titles (e.g. Strandgata 19, 9405 Harstad).
+ 5. ACCEPTED PROPOSAL 1 — COMPACT SINGLE-ROW RAMADAN MODAL HEADER ON NARROW PHONES (js/app.js + css/nks-overrides.css):
+    - Keeps 'PDF' and 'Card' directly visible inline while grouping secondary buttons (Today Share, .ics, WhatsApp PDF, Print) into a clean '⋯' action popover on mobile.
+ 6. ACCEPTED PROPOSAL 2 — FIXED FULL-VIEWPORT 100dvh QURAN READER ON MOBILE + PINNED BOTTOM NAVIGATION BAR (css/nks-overrides.css):
+    - Prevents viewport jumps or scroll-position resets when turning pages/surahs on iOS Safari and Android Chrome.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [NEW] images/banner-cap-eid-l.webp
+ [NEW] images/banner-cap-eid-r.webp
+ [NEW] images/banner-cap-emerald-l.webp
+ [NEW] images/banner-cap-emerald-r.webp
+ [NEW] images/banner-cap-navy-l.webp
+ [NEW] images/banner-cap-navy-r.webp
+ [NEW] images/banner-cap-pearl-l.webp
+ [NEW] images/banner-cap-pearl-r.webp
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

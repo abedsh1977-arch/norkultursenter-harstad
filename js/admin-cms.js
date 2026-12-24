@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — UNIVERSAL CMS & SECTION TEXT EDITOR (v10.84)
+   NOR KULTURSENTER — UNIVERSAL CMS & SECTION TEXT EDITOR (v10.84)
    Lazy-loaded alongside js/admin-panel.js ONLY when Admin Panel is opened.
    Accessible to Super-Admin ("admin") AND any sub-user granted "adm-cms".
    Full editing + show/hide + 9-language auto-translation + reset for:
@@ -1101,7 +1101,7 @@
     }
 
     const safeUrl = core().safeMediaUrl || ((x) => x);
-    const curLogo = cms.brandLogo ? safeUrl(cms.brandLogo) : "images/logo-main.png?v=11.81";
+    const curLogo = cms.brandLogo ? safeUrl(cms.brandLogo) : "images/logo-main.png?v=11.82";
     const privDef = (window.NKS_PRIVACY_HTML && (window.NKS_PRIVACY_HTML[lang] || window.NKS_PRIVACY_HTML.nb)) || "";
     const privCur = (cms.privacyHtml && pickLang(cms.privacyHtml, lang)) || privDef;
     const hasPrivOv = Boolean(cms.privacyHtml && Object.keys(cms.privacyHtml).length);

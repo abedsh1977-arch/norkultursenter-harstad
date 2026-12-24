@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — MAIN FRONTEND ENGINE (v10)
+   NOR KULTURSENTER — MAIN FRONTEND ENGINE (v10)
    - Full 7-Language UI Engine (nb, en, ar, ur, so, tr, ku) with RTL/LTR
    - Live Digital Clock (Europe/Oslo) & Tawkit Prayer Times + Countdown
    - Live Weather for Harstad (MET Norway / Yr.no Nordic model via CORS-safe API)
@@ -15,7 +15,7 @@
    - BankID-First Membership Portal (18+ Family Member Rule via DDMMYY + Withdrawal)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_APP = "11.81";
+  window.__NKS_VER_APP = "11.82";
   const U = window.NKS_UTILS;
   const S = window.NKS_STORE;
   const safeMediaUrl = (u, fb) => (U && typeof U.safeMediaUrl === "function") ? U.safeMediaUrl(u, fb || "") : String(u || fb || "");
@@ -39,7 +39,7 @@
   }
 
   function nksIcoImg(iconKey, cls) {
-    return `<img src="images/icon-${iconKey}.png?v=11.81" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
+    return `<img src="images/icon-${iconKey}.png?v=11.82" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
   }
 
   function getSiteCms() {
@@ -75,7 +75,7 @@
   function getBrandLogoUrl() {
     const cms = getSiteCms();
     const custom = cms && cms.brandLogo ? U.safeMediaUrl(cms.brandLogo, "") : "";
-    return custom || "images/logo-main.png?v=11.81";
+    return custom || "images/logo-main.png?v=11.82";
   }
   function applyBrandLogoEverywhere() {
     const src = getBrandLogoUrl();
@@ -521,6 +521,15 @@
       const key = el.getAttribute("data-i18n");
       if (dict[key] !== undefined) {
         let val = String(cmsText("i18n", key, dict[key], lang));
+        if (key === "footerOrgName" || key === "brandName" || key === "footerCopy" || key === "siteTitle") {
+          val = val
+            .replace(/NOR KULTURSENTER\s*[-–]?\s*HARSTAD/g, "NOR KULTURSENTER")
+            .replace(/Nor Kultursenter\s*[-–]?\s*Harstad/g, "Nor Kultursenter")
+            .replace(/مركز نور الثقافي\s*[-–ـ]?\s*هارستاد/g, "مركز نور الثقافي")
+            .replace(/نور کلچرل سینٹر\s*[-–]?\s*ہارسٹاڈ/g, "نور کلچرل سینٹر")
+            .replace(/مرکز فرهنگی نور\s*[-–]?\s*هارستاد/g, "مرکز فرهنگی نور")
+            .replace(/د هارسټاډ نور کلتوري مرکز/g, "نور کلتوري مرکز");
+        }
         if (key === "footerOrgNr" || key === "footerEmail") {
           val = val
             .replace(/(\d{3}\s\d{3}\s\d{3})/g, "\u2066$1\u2069")
@@ -997,7 +1006,7 @@
       icon: s.icon,
       cat: s.cat,
       url: s.url,
-      defaultImage: DEAL_IMAGE_MAP[s.id] || "images/deals/deal-local-default.webp?v=11.81"
+      defaultImage: DEAL_IMAGE_MAP[s.id] || "images/deals/deal-local-default.webp?v=11.82"
     }));
   };
 
@@ -1024,20 +1033,20 @@
   };
 
   const DEAL_IMAGE_MAP = {
-    wk_etilbudsavis: "images/deals/deal-etilbudsavis.webp?v=11.81",
-    wk_mattilbud: "images/deals/deal-mattilbud.webp?v=11.81",
-    wk_rema: "images/deals/deal-rema.webp?v=11.81",
-    wk_kiwi: "images/deals/deal-kiwi.webp?v=11.81",
-    wk_extra: "images/deals/deal-extra.webp?v=11.81",
-    wk_coop: "images/deals/deal-coop.webp?v=11.81",
-    wk_joker: "images/deals/deal-joker.webp?v=11.81",
-    wk_europris: "images/deals/deal-europris.webp?v=11.81",
-    wk_elkjop: "images/deals/deal-elkjop.webp?v=11.81",
-    wk_bunnpris: "images/deals/deal-bunnpris.webp?v=11.81",
-    wk_coop_mega: "images/deals/deal-coop-mega.webp?v=11.81",
-    wk_coop_marked: "images/deals/deal-coop-marked.webp?v=11.81",
-    wk_clas_ohlson: "images/deals/deal-clas-ohlson.webp?v=11.81",
-    wk_spar: "images/deals/deal-spar.webp?v=11.81"
+    wk_etilbudsavis: "images/deals/deal-etilbudsavis.webp?v=11.82",
+    wk_mattilbud: "images/deals/deal-mattilbud.webp?v=11.82",
+    wk_rema: "images/deals/deal-rema.webp?v=11.82",
+    wk_kiwi: "images/deals/deal-kiwi.webp?v=11.82",
+    wk_extra: "images/deals/deal-extra.webp?v=11.82",
+    wk_coop: "images/deals/deal-coop.webp?v=11.82",
+    wk_joker: "images/deals/deal-joker.webp?v=11.82",
+    wk_europris: "images/deals/deal-europris.webp?v=11.82",
+    wk_elkjop: "images/deals/deal-elkjop.webp?v=11.82",
+    wk_bunnpris: "images/deals/deal-bunnpris.webp?v=11.82",
+    wk_coop_mega: "images/deals/deal-coop-mega.webp?v=11.82",
+    wk_coop_marked: "images/deals/deal-coop-marked.webp?v=11.82",
+    wk_clas_ohlson: "images/deals/deal-clas-ohlson.webp?v=11.82",
+    wk_spar: "images/deals/deal-spar.webp?v=11.82"
   };
 
   const DEALS_EXTRA_I18N = {
@@ -1198,13 +1207,13 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=11.81" class="wa-ico-img" alt="" />';
+    return '<img src="images/icon-whatsapp.png?v=11.82" class="wa-ico-img" alt="" />';
   }
   function printIconImgHtml() {
-    return '<img src="images/icon-print.png?v=11.81" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-print.png?v=11.82" class="act-ico-img" alt="" />';
   }
   function calIconImgHtml() {
-    return '<img src="images/icon-calendar.png?v=11.81" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-calendar.png?v=11.82" class="act-ico-img" alt="" />';
   }
 
   function updateWaIcsLabels() {
@@ -1779,7 +1788,7 @@
           <div class="deals-subhead">${U.escapeHtml(xui.aggHead)}</div>
           <div class="deals-clean-grid is-agg-2col">
             ${aggStores.map(st => {
-              const logoSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=11.81";
+              const logoSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=11.82";
               return `
                 <article class="deal-clean-tile is-agg-tile">
                   <a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="deal-clean-tile-link" aria-label="${U.escapeHtml(st.name)}">
@@ -1818,7 +1827,7 @@
           `🏛️ ${U.tMain("brandName")} – Harstad`,
           `🌐 ${directUrl}`
         ].filter(Boolean).join("\n");
-        const bannerSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=11.81";
+        const bannerSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=11.82";
         return `
           <article class="deal-clean-tile ${isFav ? "is-deal-fav" : ""}">
             <div class="deal-clean-tile-actions">
@@ -1878,7 +1887,7 @@
           `🌐 ${origin}`
         ].filter(Boolean).join("\n");
         const isHl = highlightedDealId && highlightedDealId === d.id;
-        const localImg = U.safeMediaUrl(d.image || "") || "images/deals/deal-local-default.webp?v=11.81";
+        const localImg = U.safeMediaUrl(d.image || "") || "images/deals/deal-local-default.webp?v=11.82";
         return `
           <article class="deal-card deal-ad-card ${isHl ? "is-highlighted" : ""} ${isFav ? "is-deal-fav" : ""}" data-deal-card-id="${U.escapeHtml(d.id)}">
             <div class="deal-ad-banner-wrap">
@@ -1981,7 +1990,7 @@
     const lines = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//Nor Kultursenter Harstad//Website Calendar//NO",
+      "PRODID:-//Nor Kultursenter//Website Calendar//NO",
       "CALSCALE:GREGORIAN",
       "METHOD:PUBLISH"
     ];
@@ -1997,9 +2006,9 @@
       lines.push(`DTSTAMP:${nowStamp}`);
       lines.push(`DTSTART;VALUE=DATE:${startStr}`);
       lines.push(`DTEND;VALUE=DATE:${endStr}`);
-      lines.push(`SUMMARY:${escapeIcsText(ev.title || "Nor Kultursenter Harstad")}`);
+      lines.push(`SUMMARY:${escapeIcsText(ev.title || "Nor Kultursenter")}`);
       if (ev.desc) lines.push(`DESCRIPTION:${escapeIcsText(ev.desc)}`);
-      lines.push(`LOCATION:${escapeIcsText(ev.location || "Nor Kultursenter Harstad, Strandgata 19, 9405 Harstad")}`);
+      lines.push(`LOCATION:${escapeIcsText(ev.location || "Nor Kultursenter, Strandgata 19, 9405 Harstad")}`);
       lines.push("END:VEVENT");
     });
     lines.push("END:VCALENDAR");
@@ -2078,14 +2087,14 @@
   }
 
   const JUMUAH_ICS_UI = {
-    nb: { btnShort: "Fredagsbønn & hendelser (.ics)", btnMini: "Kalender: Fredagsbønn (.ics)", summary: "Fredagsbønn (Jumuah) — Nor Kultursenter Harstad", desc: "Ukentlig fredagsbønn kl. {t} i Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ Kalenderfil (.ics) for ukentlig fredagsbønn og kommende hendelser er lastet ned!" },
-    en: { btnShort: "Friday Prayer & Events (.ics)", btnMini: "Calendar: Friday Prayer (.ics)", summary: "Friday Prayer (Jumuah) — Nor Kultursenter Harstad", desc: "Weekly Friday prayer at {t} at Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ Calendar file (.ics) for weekly Friday prayer & upcoming events downloaded!" },
-    ar: { btnShort: "رزنامة الجمعة والمناسبات (.ics)", btnMini: "أضف الجمعة للتقويم (.ics)", summary: "صلاة الجمعة — مركز نور الثقافي هارستاد", desc: "صلاة الجمعة الأسبوعية الساعة {t} في مقر المركز Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ تم تنزيل ملف التقويم (.ics) لصلاة الجمعة الأسبوعية والمناسبات القادمة!" },
-    so: { btnShort: "Jimcaha & Munaasabadaha (.ics)", btnMini: "Kalandar: Jimcaha (.ics)", summary: "Salaadda Jimcaha — Nor Kultursenter Harstad", desc: "Salaadda Jimcaha toddobaadlaha ah {t} ee Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ Faylka kalandarka (.ics) ee Jimcaha iyo munaasabadaha waa la soo dejiyay!" },
-    tr: { btnShort: "Cuma & Etkinlik Takvimi (.ics)", btnMini: "Takvim: Cuma Namazı (.ics)", summary: "Cuma Namazı — Nor Kultursenter Harstad", desc: "Haftalık Cuma namazı saat {t}, Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ Haftalık Cuma namazı ve yaklaşan etkinlikler takvim dosyası (.ics) indirildi!" },
-    ku: { btnShort: "Salnameya Înê & Çalakiyan (.ics)", btnMini: "Salname: Nimêja Înê (.ics)", summary: "Nimêja Înê — Nor Kultursenter Harstad", desc: "Nimêja Înê ya heftane saet {t} li Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ Pelê salnameyê (.ics) ji bo Nimêja Înê û çalakiyan hat daxistin!" },
-    ur: { btnShort: "جمعہ اور تقریبات کیلنڈر (.ics)", btnMini: "کیلنڈر: نمازِ جمعہ (.ics)", summary: "نمازِ جمعہ — نور کلچرل سینٹر ہارسٹاڈ", desc: "ہفتہ وار نمازِ جمعہ {t} بجے بمقام Strandgata 19, 9405 Harstad (norkultursenter.no)۔", toastOk: "✅ ہفتہ وار نمازِ جمعہ اور آئندہ تقریبات کی کیلنڈر فائل (.ics) ڈاؤن لوڈ ہو گئی!" },
-    fa: { btnShort: "تقویم نماز جمعه و مناسبت‌ها (.ics)", btnMini: "افزودن جمعه به تقویم (.ics)", summary: "نماز جمعه — مرکز فرهنگی نور هارستاد", desc: "نماز جمعه هفتگی ساعت {t} در Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ فایل تقویم (.ics) نماز جمعه هفتگی و رویدادهای پیش‌رو دانلود شد!" },
+    nb: { btnShort: "Fredagsbønn & hendelser (.ics)", btnMini: "Kalender: Fredagsbønn (.ics)", summary: "Fredagsbønn (Jumuah) — Nor Kultursenter", desc: "Ukentlig fredagsbønn kl. {t} i Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ Kalenderfil (.ics) for ukentlig fredagsbønn og kommende hendelser er lastet ned!" },
+    en: { btnShort: "Friday Prayer & Events (.ics)", btnMini: "Calendar: Friday Prayer (.ics)", summary: "Friday Prayer (Jumuah) — Nor Kultursenter", desc: "Weekly Friday prayer at {t} at Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ Calendar file (.ics) for weekly Friday prayer & upcoming events downloaded!" },
+    ar: { btnShort: "رزنامة الجمعة والمناسبات (.ics)", btnMini: "أضف الجمعة للتقويم (.ics)", summary: "صلاة الجمعة — مركز نور الثقافي", desc: "صلاة الجمعة الأسبوعية الساعة {t} في مقر المركز Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ تم تنزيل ملف التقويم (.ics) لصلاة الجمعة الأسبوعية والمناسبات القادمة!" },
+    so: { btnShort: "Jimcaha & Munaasabadaha (.ics)", btnMini: "Kalandar: Jimcaha (.ics)", summary: "Salaadda Jimcaha — Nor Kultursenter", desc: "Salaadda Jimcaha toddobaadlaha ah {t} ee Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ Faylka kalandarka (.ics) ee Jimcaha iyo munaasabadaha waa la soo dejiyay!" },
+    tr: { btnShort: "Cuma & Etkinlik Takvimi (.ics)", btnMini: "Takvim: Cuma Namazı (.ics)", summary: "Cuma Namazı — Nor Kultursenter", desc: "Haftalık Cuma namazı saat {t}, Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ Haftalık Cuma namazı ve yaklaşan etkinlikler takvim dosyası (.ics) indirildi!" },
+    ku: { btnShort: "Salnameya Înê & Çalakiyan (.ics)", btnMini: "Salname: Nimêja Înê (.ics)", summary: "Nimêja Înê — Nor Kultursenter", desc: "Nimêja Înê ya heftane saet {t} li Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ Pelê salnameyê (.ics) ji bo Nimêja Înê û çalakiyan hat daxistin!" },
+    ur: { btnShort: "جمعہ اور تقریبات کیلنڈر (.ics)", btnMini: "کیلنڈر: نمازِ جمعہ (.ics)", summary: "نمازِ جمعہ — نور کلچرل سینٹر", desc: "ہفتہ وار نمازِ جمعہ {t} بجے بمقام Strandgata 19, 9405 Harstad (norkultursenter.no)۔", toastOk: "✅ ہفتہ وار نمازِ جمعہ اور آئندہ تقریبات کی کیلنڈر فائل (.ics) ڈاؤن لوڈ ہو گئی!" },
+    fa: { btnShort: "تقویم نماز جمعه و مناسبت‌ها (.ics)", btnMini: "افزودن جمعه به تقویم (.ics)", summary: "نماز جمعه — مرکز فرهنگی نور", desc: "نماز جمعه هفتگی ساعت {t} در Strandgata 19, 9405 Harstad (norkultursenter.no).", toastOk: "✅ فایل تقویم (.ics) نماز جمعه هفتگی و رویدادهای پیش‌رو دانلود شد!" },
     ps: { btnShort: "د جمعې او مناسبتونو کالینډر (.ics)", btnMini: "کالینډر: د جمعې لمونځ (.ics)", summary: "د جمعې لمونځ — د هارسټاد نور کلتوري مرکز", desc: "اوونیز د جمعې لمونځ په {t} بجو په Strandgata 19, 9405 Harstad کې (norkultursenter.no).", toastOk: "✅ د جمعې لمانځه او راتلونکو پروګرامونو د کالینډر فایل (.ics) ډاونلوډ شو!" }
   };
 
@@ -2109,13 +2118,13 @@
     const startDt = `${friYmd}T${String(hh).padStart(2, "0")}${String(mm).padStart(2, "0")}00`;
     const endDt = `${friYmd}T${String(endHh).padStart(2, "0")}${String(endMm).padStart(2, "0")}00`;
     const nowStamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
-    const loc = "Nor Kultursenter Harstad, Strandgata 19, 9405 Harstad";
+    const loc = "Nor Kultursenter, Strandgata 19, 9405 Harstad";
     const origin = getSiteOriginUrl();
 
     const lines = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//Nor Kultursenter Harstad//Jumuah & Events Calendar//NO",
+      "PRODID:-//Nor Kultursenter//Jumuah & Events Calendar//NO",
       "CALSCALE:GREGORIAN",
       "METHOD:PUBLISH",
       `X-WR-CALNAME:${escapeIcsText(U.tMain("brandName"))}`,
@@ -2362,8 +2371,8 @@
   function buildPrintLayoutHtml(cfg) {
     const o = cfg || {};
     const isRtl = typeof o.isRtl === "boolean" ? o.isRtl : isRtlLangCode(currentLang);
-    const title = String(o.title || U.tMain("brandName") || "Nor Kultursenter Harstad");
-    const orgName = U.tMain("footerOrgName") || "Nor Kultursenter Harstad";
+    const title = String(o.title || U.tMain("brandName") || "Nor Kultursenter");
+    const orgName = U.tMain("footerOrgName") || "Nor Kultursenter";
     const orgAddr = U.tMain("footerAddress") || "Strandgata 19, 9405 Harstad";
     const orgNr = U.tMain("footerOrgNr") || "Org.nr. 995 361 485";
     const subLine = o.subtitle ? String(o.subtitle) : (title.trim() === orgName.trim() ? `${orgAddr} • ${orgNr}` : `${orgName} • ${orgAddr} • ${orgNr}`);
@@ -2381,7 +2390,7 @@
             <td>
               <div class="nks-print-header">
                 <div class="nks-print-header-main">
-                  <img src="${U.escapeHtml(getBrandLogoUrl())}" class="print-brand-logo print-keep-color" alt="Nor Kultursenter Harstad" width="44" height="44" loading="eager" decoding="sync" />
+                  <img src="${U.escapeHtml(getBrandLogoUrl())}" class="print-brand-logo print-keep-color" alt="Nor Kultursenter" width="44" height="44" loading="eager" decoding="sync" />
                   <div style="min-width:0;flex:1;">
                     <h2 class="nks-print-head-title">${isoH(U.escapeHtml(title))}</h2>
                     <div class="nks-print-head-sub">${subLineHtml}</div>
@@ -2477,7 +2486,7 @@
     const headHtml = (tbl.querySelector(":scope > thead .nks-print-header") || {}).outerHTML || "";
     const footEl = tbl.querySelector(":scope > tfoot .nks-print-footer");
     const urlTxt = (footEl && footEl.querySelector(".nks-print-footer-url") && footEl.querySelector(".nks-print-footer-url").textContent) || "https://norkultursenter.no/";
-    const orgTxt = (footEl && footEl.querySelector(".nks-print-footer-org") && footEl.querySelector(".nks-print-footer-org").textContent) || "Nor Kultursenter Harstad";
+    const orgTxt = (footEl && footEl.querySelector(".nks-print-footer-org") && footEl.querySelector(".nks-print-footer-org").textContent) || "Nor Kultursenter";
     const bodyRoot = tbl.querySelector(":scope > tbody .nks-print-body") || tbl.querySelector(":scope > tbody > tr > td");
     if (!bodyRoot) return false;
 
@@ -2698,7 +2707,7 @@
   <base href="${U.escapeHtml(baseHref)}" />
   <title></title>
   <link rel="stylesheet" href="${fontsHref}" />
-  <link rel="stylesheet" href="css/print.css?v=11.81" />
+  <link rel="stylesheet" href="css/print.css?v=11.82" />
 </head>
 <body class="nks-print-sandbox ${isMonthly ? "is-monthly-print" : ""} ${isRamadan ? "is-ramadan-print" : ""}">${pr.innerHTML}</body>
 </html>`);
@@ -2782,7 +2791,7 @@
       const fontFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
       const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
       const logoIm = await loadImgForPdfCanvas(getBrandLogoUrl());
-      const wmIm = await loadImgForPdfCanvas("images/watermark-shield.png?v=11.81");
+      const wmIm = await loadImgForPdfCanvas("images/watermark-shield.png?v=11.82");
       const safeName = (String(fileName || "NKS-Harstad-Document").replace(/[^A-Za-z0-9._-]+/g, "-") + (String(fileName || "").toLowerCase().endsWith(".pdf") ? "" : ".pdf"));
       const directUrlStr = String((opts && opts.directUrl) || (pr.querySelector(".nks-print-footer-url") && pr.querySelector(".nks-print-footer-url").textContent) || "https://norkultursenter.no/").trim();
       const pagesOut = [];
@@ -2803,7 +2812,7 @@
           ctx.font = `800 28px ${dispFam}`;
           ctx.textAlign = "center";
           ctx.textBaseline = "top";
-          ctx.fillText(String(docTitle || "Nor Kultursenter Harstad").slice(0, 74), W / 2, 42);
+          ctx.fillText(String(docTitle || "Nor Kultursenter").slice(0, 74), W / 2, 42);
           ctx.fillStyle = "#c99738";
           ctx.fillRect(56, 98, W - 112, 4);
           const maxW = W - 92, maxH = H - 178;
@@ -2813,7 +2822,7 @@
           ctx.drawImage(posterIm, (W - dw) / 2, 112 + (maxH - dh) / 2, dw, dh);
           ctx.fillStyle = "#475569";
           ctx.font = `600 16px ${fontFam}`;
-          ctx.fillText(`Nor Kultursenter Harstad • ${directUrlStr}`, W / 2, H - 46);
+          ctx.fillText(`Nor Kultursenter • ${directUrlStr}`, W / 2, H - 46);
           pagesOut.push(await canvasToJpegPageObj(cv));
         }
       }
@@ -2826,7 +2835,7 @@
         const officialSubEl = pr.querySelector(".nks-print-head-sub");
         const officialMetaEl = pr.querySelector(".nks-print-head-meta");
         const fallbackHeadEl = pr.querySelector("h1, h2");
-        const headerTitle = String((officialHeadEl && officialHeadEl.textContent) || docTitle || (fallbackHeadEl && fallbackHeadEl.textContent) || U.tMain("brandName") || "Nor Kultursenter Harstad").trim();
+        const headerTitle = String((officialHeadEl && officialHeadEl.textContent) || docTitle || (fallbackHeadEl && fallbackHeadEl.textContent) || U.tMain("brandName") || "Nor Kultursenter").trim();
         const orgLine = String((officialSubEl && officialSubEl.textContent) || `${U.tMain("footerOrgName")} • ${U.tMain("footerAddress")} • norkultursenter.no`).trim();
         const headerMetaLine = officialMetaEl ? officialMetaEl.textContent.replace(/\s+/g, " ").trim() : "";
 
@@ -3187,7 +3196,7 @@
     if (!pr) return;
     if (typeof htmlContent === "string") pr.innerHTML = htmlContent;
     if ((opts && opts.forcePdf) || isMobileOrTabletDevice()) {
-      await exportPrintRootAsA4Pdf(fileName || "NKS-Harstad.pdf", docTitle || "Nor Kultursenter Harstad", opts);
+      await exportPrintRootAsA4Pdf(fileName || "NKS-Harstad.pdf", docTitle || "Nor Kultursenter", opts);
     } else {
       await triggerScopedDesktopPrint(pr);
     }
@@ -3679,7 +3688,7 @@
       const pTitle = kSet[0] ? pickPillarLangOrDefault(pl.title, kSet[0]) : U.pickLang(pl.title, currentLang);
       const pDesc = kSet[1] ? pickPillarLangOrDefault(pl.desc, kSet[1]) : U.pickLang(pl.desc, currentLang);
       const pBtn = kSet[2] ? pickPillarLangOrDefault(pl.btnLabel, kSet[2]) : U.pickLang(pl.btnLabel, currentLang);
-      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=11.81" : pl.icon) || "images/icon-about.png?v=11.81";
+      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=11.82" : pl.icon) || "images/icon-about.png?v=11.82";
       return `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
         <div class="pillar-main-row">
@@ -3688,7 +3697,7 @@
             <p dir="auto">${U.escapeHtml(pDesc)}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${safeImg(iconRaw, "images/icon-about.png?v=11.81")}" alt="" loading="lazy" />
+            <img src="${safeImg(iconRaw, "images/icon-about.png?v=11.82")}" alt="" loading="lazy" />
           </div>
         </div>
         <div class="pillar-footer-row">
@@ -3996,8 +4005,8 @@
         cV.direction = isRtl ? "rtl" : "ltr";
         const rtCfg = (S.get().settings && S.get().settings.ramadanTimetable) || {};
         const isEidCardItem = /eid|عيد|عید|bayram|ciid|cejn|اختر/.test(lowHay) && !/ramadan|رمضان|remezan|ramazan/.test(lowHay);
-        const ramTplMap = { ram_charcoal: "images/ramadan-card-bg.webp?v=11.81", ram_pearl_dome: "images/card-ram-pearl-dome.webp?v=11.81", ram_pearl_arch: "images/card-ram-pearl-arch.webp?v=11.81", ram_emerald: "images/card-ram-emerald.webp?v=11.81", ram_navy: "images/card-ram-navy.webp?v=11.81" };
-        const eidTplMap = { eid_emerald: "images/card-eid-emerald.webp?v=11.81", eid_navy: "images/card-eid-navy.webp?v=11.81", eid_pearl: "images/card-eid-pearl.webp?v=11.81" };
+        const ramTplMap = { ram_charcoal: "images/ramadan-card-bg.webp?v=11.82", ram_pearl_dome: "images/card-ram-pearl-dome.webp?v=11.82", ram_pearl_arch: "images/card-ram-pearl-arch.webp?v=11.82", ram_emerald: "images/card-ram-emerald.webp?v=11.82", ram_navy: "images/card-ram-navy.webp?v=11.82" };
+        const eidTplMap = { eid_emerald: "images/card-eid-emerald.webp?v=11.82", eid_navy: "images/card-eid-navy.webp?v=11.82", eid_pearl: "images/card-eid-pearl.webp?v=11.82" };
         const defaultBg = isEidCardItem ? (eidTplMap[rtCfg.defaultEidCard] || eidTplMap.eid_emerald) : (ramTplMap[rtCfg.defaultRamCard] || ramTplMap.ram_charcoal);
         const cardBgSrc = (!isEidCardItem && rtCfg.cardBgCustom && /^data:image\//.test(rtCfg.cardBgCustom)) ? rtCfg.cardBgCustom : defaultBg;
         const isLightCardBg = /pearl/.test(cardBgSrc);
@@ -4055,7 +4064,7 @@
         showLines.forEach((ln, idx) => cV.fillText(ln, Wv / 2, startY + idx * lineH));
         cV.fillStyle = isLightCardBg ? "#7a520b" : "#d9b05c";
         cV.font = `700 26px ${fSans}`;
-        cV.fillText(U.isolateLtrTokens(U.tMain("footerOrgName") || "Nor Kultursenter Harstad"), Wv / 2, 1808);
+        cV.fillText(U.isolateLtrTokens(U.tMain("footerOrgName") || "Nor Kultursenter"), Wv / 2, 1808);
         cV.fillStyle = "rgba(229,213,178,0.75)";
         cV.font = `500 20px ${fSans}`;
         cV.fillText("norkultursenter.no  •  Harstad", Wv / 2, 1852);
@@ -4144,7 +4153,7 @@
       ctx.textBaseline = "top";
       ctx.fillStyle = isDarkCard ? "#f5d787" : "#7a520b";
       ctx.font = `700 28px ${dispFam}`;
-      ctx.fillText(U.tMain("brandName") || "Nor Kultursenter Harstad", W / 2, 218);
+      ctx.fillText(U.tMain("brandName") || "Nor Kultursenter", W / 2, 218);
 
       // 4. Occasion Pill Badge
       const pillTxt = stripLeadingEmoji(badge);
@@ -4257,7 +4266,7 @@ https://norkultursenter.no/` });
           <p class="occasion-msg ${isLong ? "is-clamped" : ""}">${U.escapeHtml(msgStr)}</p>
           ${isLong ? `<button type="button" class="occasion-read-toggle" data-more="${U.escapeHtml(gx.more)}" data-less="${U.escapeHtml(gx.less)}" aria-expanded="false">${U.escapeHtml(gx.more)}</button>` : ""}
           <div class="occasion-foot">
-            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.81" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" /><span>${U.escapeHtml(item.date || "")}</span></span>
+            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=11.82" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" /><span>${U.escapeHtml(item.date || "")}</span></span>
             <div class="occasion-card-actions">
               <button type="button" class="btn-occasion-print" data-gr-print="${U.escapeHtml(item.id)}" title="${U.escapeHtml(gx.printTitle)}" aria-label="${U.escapeHtml(gx.printTitle)}">${U.escapeHtml(gx.printBtn)}</button>
               <button type="button" class="btn-occasion-png" data-gr-png="${U.escapeHtml(item.id)}" title="${U.escapeHtml(gx.pngTitle)}" aria-label="${U.escapeHtml(gx.pngTitle)}">${U.escapeHtml(gx.pngBtn)}</button>
@@ -5618,11 +5627,11 @@ https://norkultursenter.no/` });
   // =========================================================================
   // 4C. AUTOMATIC PRAYER-TIME ADHAN ENGINE (audio/athan.mp3 + 9 Languages)
   // =========================================================================
-  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=11.81";
+  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=11.82";
   const ADHAN_SILENT_WAV = "data:audio/wav;base64,UklGRmQBAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
   const ADHAN_PREF_KEY = "nks_adhan_enabled_v1";
   const ADHAN_LAST_KEY = "nks_adhan_last_played_v1";
-  const ADHAN_UI = {"nb": {"onLbl": "🔔 Automatisk Adhan: På", "offLbl": "🔕 Automatisk Adhan: Av", "testBtn": "🔊 Lytt", "stopBtn": "⏹️ Stopp", "playNowBtn": "🔊 Spill Adhan", "nowTitle": "🕌 Tid for {p}-bønn ({t})", "testTitle": "🕌 Adhan (forhåndslytting)", "notifTitle": "🕌 Bønnetid i Harstad — {p}", "notifBody": "Det er nå tid for {p}-bønn ({t}). Nor Kultursenter Harstad.", "enabledToast": "🔔 Automatisk Adhan er aktivert for alle fem bønner når siden er åpen.", "disabledToast": "🔕 Automatisk Adhan er slått av.", "blockedNote": "Klikk «Spill Adhan» for å høre kallet til bønn."}, "en": {"onLbl": "🔔 Auto Adhan: On", "offLbl": "🔕 Auto Adhan: Off", "testBtn": "🔊 Listen", "stopBtn": "⏹️ Stop", "playNowBtn": "🔊 Play Adhan", "nowTitle": "🕌 Time for {p} Prayer ({t})", "testTitle": "🕌 Adhan (Preview)", "notifTitle": "🕌 Prayer Time in Harstad — {p}", "notifBody": "It is now time for {p} prayer ({t}). Nor Kultursenter Harstad.", "enabledToast": "🔔 Automatic Adhan enabled for all 5 daily prayers while the page is open.", "disabledToast": "🔕 Automatic Adhan turned off.", "blockedNote": "Click «Play Adhan» to hear the call to prayer."}, "ar": {"onLbl": "🔔 الأذان التلقائي: مفعّل", "offLbl": "🔕 الأذان التلقائي: متوقف", "testBtn": "🔊 استماع", "stopBtn": "⏹️ إيقاف", "playNowBtn": "🔊 تشغيل الأذان", "nowTitle": "🕌 حان الآن موعد أذان صلاة {p} ({t})", "testTitle": "🕌 الأذان (تجربة الصوت)", "notifTitle": "🕌 حان موعد الصلاة في هارستاد — {p}", "notifBody": "حان الآن موعد أذان صلاة {p} الساعة {t}. مركز نور الثقافي هارستاد.", "enabledToast": "🔔 تم تفعيل الأذان التلقائي عند دخول وقت كل صلاة (أبقِ الصفحة مفتوحة).", "disabledToast": "🔕 تم إيقاف الأذان التلقائي.", "blockedNote": "اضغط «تشغيل الأذان» لسماع الأذان الآن."}, "so": {"onLbl": "🔔 Aadaan Toos ah: Daaran", "offLbl": "🔕 Aadaan Toos ah: Dansan", "testBtn": "🔊 Dhageyso", "stopBtn": "⏹️ Jooji", "playNowBtn": "🔊 Daar Aadaanka", "nowTitle": "🕌 Waa waqtigii salaadda {p} ({t})", "testTitle": "🕌 Aadaanka (Tijaabo)", "notifTitle": "🕌 Waqtiga Salaadda Harstad — {p}", "notifBody": "Waxaa la gaaray waqtiga salaadda {p} ({t}). Nor Kultursenter Harstad.", "enabledToast": "🔔 Aadaanka tooska ah waa la daaray dhammaan 5-ta salaadood.", "disabledToast": "🔕 Aadaanka tooska ah waa la damiyay.", "blockedNote": "Guji «Daar Aadaanka» si aad u dhageysato."}, "tr": {"onLbl": "🔔 Otomatik Ezan: Açık", "offLbl": "🔕 Otomatik Ezan: Kapalı", "testBtn": "🔊 Dinle", "stopBtn": "⏹️ Durdur", "playNowBtn": "🔊 Ezanı Oynat", "nowTitle": "🕌 {p} Namazı Vakti ({t})", "testTitle": "🕌 Ezan (Önizleme)", "notifTitle": "🕌 Harstad Namaz Vakti — {p}", "notifBody": "{p} namazı vakti girdi ({t}). Nor Kultursenter Harstad.", "enabledToast": "🔔 Sayfa açıkken tüm 5 vakitte otomatik ezan etkinleştirildi.", "disabledToast": "🔕 Otomatik ezan kapatıldı.", "blockedNote": "Ezanı dinlemek için «Ezanı Oynat» düğmesine tıklayın."}, "ku": {"onLbl": "🔔 Ezanê Xweber: Vekirî", "offLbl": "🔕 Ezanê Xweber: Girtî", "testBtn": "🔊 Guhdarî bike", "stopBtn": "⏹️ Rawestîne", "playNowBtn": "🔊 Ezanê Bilîze", "nowTitle": "🕌 Dema Nimêja {p} ({t})", "testTitle": "🕌 Ezan (Ceribandin)", "notifTitle": "🕌 Dema Nimêjê li Harstad — {p}", "notifBody": "Niha dema nimêja {p} ye ({t}). Nor Kultursenter Harstad.", "enabledToast": "🔔 Ezanê xweber ji bo her 5 nimêjan hat çalakkirin.", "disabledToast": "🔕 Ezanê xweber hat girtin.", "blockedNote": "Ji bo guhdarîkirinê li «Ezanê Bilîze» bitikîne."}, "ur": {"onLbl": "🔔 خودکار اذان: فعال", "offLbl": "🔕 خودکار اذان: بند", "testBtn": "🔊 سنیں", "stopBtn": "⏹️ روکیں", "playNowBtn": "🔊 اذان چلائیں", "nowTitle": "🕌 نمازِ {p} کا وقت ہو گیا ({t})", "testTitle": "🕌 اذان (آواز کا تجربہ)", "notifTitle": "🕌 ہارسٹاڈ میں نماز کا وقت — {p}", "notifBody": "اب نمازِ {p} کا وقت ہو گیا ہے ({t})۔ نور کلچرل سینٹر ہارسٹاڈ۔", "enabledToast": "🔔 تمام پانچ نمازوں کے وقت خودکار اذان فعال کر دی گئی ہے۔", "disabledToast": "🔕 خودکار اذان بند کر دی گئی ہے۔", "blockedNote": "اذان سننے کے لیے «اذان چلائیں» پر کلک کریں۔"}, "fa": {"onLbl": "🔔 اذان خودکار: فعال", "offLbl": "🔕 اذان خودکار: خاموش", "testBtn": "🔊 شنیدن", "stopBtn": "⏹️ توقف", "playNowBtn": "🔊 پخش اذان", "nowTitle": "🕌 وقت اذان نماز {p} فرا رسید ({t})", "testTitle": "🕌 اذان (آزمایش صدا)", "notifTitle": "🕌 وقت نماز در هارستاد — {p}", "notifBody": "اکنون وقت نماز {p} است ({t}). مرکز فرهنگی نور هارستاد.", "enabledToast": "🔔 پخش خودکار اذان برای هر ۵ وقت نماز فعال شد.", "disabledToast": "🔕 پخش خودکار اذان خاموش شد.", "blockedNote": "برای شنیدن صدا روی «پخش اذان» کلیک کنید."}, "ps": {"onLbl": "🔔 اتومات اذان: فعال", "offLbl": "🔕 اتومات اذان: بند", "testBtn": "🔊 واورئ", "stopBtn": "⏹️ ودروئ", "playNowBtn": "🔊 اذان چالان کړئ", "nowTitle": "🕌 د {p} لمانځه وخت شو ({t})", "testTitle": "🕌 اذان (د غږ ازموینه)", "notifTitle": "🕌 په هارسټاد کې د لمانځه وخت — {p}", "notifBody": "اوس د {p} لمانځه وخت دی ({t}). د هارسټاد نور کلتوري مرکز.", "enabledToast": "🔔 د پنځو واړو لمونځونو لپاره اتومات اذان فعال شو.", "disabledToast": "🔕 اتومات اذان بند شو.", "blockedNote": "د اذان اورېدو لپاره پر «اذان چالان کړئ» کلیک وکړئ."}};
+  const ADHAN_UI = {"nb": {"onLbl": "🔔 Automatisk Adhan: På", "offLbl": "🔕 Automatisk Adhan: Av", "testBtn": "🔊 Lytt", "stopBtn": "⏹️ Stopp", "playNowBtn": "🔊 Spill Adhan", "nowTitle": "🕌 Tid for {p}-bønn ({t})", "testTitle": "🕌 Adhan (forhåndslytting)", "notifTitle": "🕌 Bønnetid i Harstad — {p}", "notifBody": "Det er nå tid for {p}-bønn ({t}). Nor Kultursenter.", "enabledToast": "🔔 Automatisk Adhan er aktivert for alle fem bønner når siden er åpen.", "disabledToast": "🔕 Automatisk Adhan er slått av.", "blockedNote": "Klikk «Spill Adhan» for å høre kallet til bønn."}, "en": {"onLbl": "🔔 Auto Adhan: On", "offLbl": "🔕 Auto Adhan: Off", "testBtn": "🔊 Listen", "stopBtn": "⏹️ Stop", "playNowBtn": "🔊 Play Adhan", "nowTitle": "🕌 Time for {p} Prayer ({t})", "testTitle": "🕌 Adhan (Preview)", "notifTitle": "🕌 Prayer Time in Harstad — {p}", "notifBody": "It is now time for {p} prayer ({t}). Nor Kultursenter.", "enabledToast": "🔔 Automatic Adhan enabled for all 5 daily prayers while the page is open.", "disabledToast": "🔕 Automatic Adhan turned off.", "blockedNote": "Click «Play Adhan» to hear the call to prayer."}, "ar": {"onLbl": "🔔 الأذان التلقائي: مفعّل", "offLbl": "🔕 الأذان التلقائي: متوقف", "testBtn": "🔊 استماع", "stopBtn": "⏹️ إيقاف", "playNowBtn": "🔊 تشغيل الأذان", "nowTitle": "🕌 حان الآن موعد أذان صلاة {p} ({t})", "testTitle": "🕌 الأذان (تجربة الصوت)", "notifTitle": "🕌 حان موعد الصلاة في هارستاد — {p}", "notifBody": "حان الآن موعد أذان صلاة {p} الساعة {t}. مركز نور الثقافي.", "enabledToast": "🔔 تم تفعيل الأذان التلقائي عند دخول وقت كل صلاة (أبقِ الصفحة مفتوحة).", "disabledToast": "🔕 تم إيقاف الأذان التلقائي.", "blockedNote": "اضغط «تشغيل الأذان» لسماع الأذان الآن."}, "so": {"onLbl": "🔔 Aadaan Toos ah: Daaran", "offLbl": "🔕 Aadaan Toos ah: Dansan", "testBtn": "🔊 Dhageyso", "stopBtn": "⏹️ Jooji", "playNowBtn": "🔊 Daar Aadaanka", "nowTitle": "🕌 Waa waqtigii salaadda {p} ({t})", "testTitle": "🕌 Aadaanka (Tijaabo)", "notifTitle": "🕌 Waqtiga Salaadda Harstad — {p}", "notifBody": "Waxaa la gaaray waqtiga salaadda {p} ({t}). Nor Kultursenter.", "enabledToast": "🔔 Aadaanka tooska ah waa la daaray dhammaan 5-ta salaadood.", "disabledToast": "🔕 Aadaanka tooska ah waa la damiyay.", "blockedNote": "Guji «Daar Aadaanka» si aad u dhageysato."}, "tr": {"onLbl": "🔔 Otomatik Ezan: Açık", "offLbl": "🔕 Otomatik Ezan: Kapalı", "testBtn": "🔊 Dinle", "stopBtn": "⏹️ Durdur", "playNowBtn": "🔊 Ezanı Oynat", "nowTitle": "🕌 {p} Namazı Vakti ({t})", "testTitle": "🕌 Ezan (Önizleme)", "notifTitle": "🕌 Harstad Namaz Vakti — {p}", "notifBody": "{p} namazı vakti girdi ({t}). Nor Kultursenter.", "enabledToast": "🔔 Sayfa açıkken tüm 5 vakitte otomatik ezan etkinleştirildi.", "disabledToast": "🔕 Otomatik ezan kapatıldı.", "blockedNote": "Ezanı dinlemek için «Ezanı Oynat» düğmesine tıklayın."}, "ku": {"onLbl": "🔔 Ezanê Xweber: Vekirî", "offLbl": "🔕 Ezanê Xweber: Girtî", "testBtn": "🔊 Guhdarî bike", "stopBtn": "⏹️ Rawestîne", "playNowBtn": "🔊 Ezanê Bilîze", "nowTitle": "🕌 Dema Nimêja {p} ({t})", "testTitle": "🕌 Ezan (Ceribandin)", "notifTitle": "🕌 Dema Nimêjê li Harstad — {p}", "notifBody": "Niha dema nimêja {p} ye ({t}). Nor Kultursenter.", "enabledToast": "🔔 Ezanê xweber ji bo her 5 nimêjan hat çalakkirin.", "disabledToast": "🔕 Ezanê xweber hat girtin.", "blockedNote": "Ji bo guhdarîkirinê li «Ezanê Bilîze» bitikîne."}, "ur": {"onLbl": "🔔 خودکار اذان: فعال", "offLbl": "🔕 خودکار اذان: بند", "testBtn": "🔊 سنیں", "stopBtn": "⏹️ روکیں", "playNowBtn": "🔊 اذان چلائیں", "nowTitle": "🕌 نمازِ {p} کا وقت ہو گیا ({t})", "testTitle": "🕌 اذان (آواز کا تجربہ)", "notifTitle": "🕌 ہارسٹاڈ میں نماز کا وقت — {p}", "notifBody": "اب نمازِ {p} کا وقت ہو گیا ہے ({t})۔ نور کلچرل سینٹر۔", "enabledToast": "🔔 تمام پانچ نمازوں کے وقت خودکار اذان فعال کر دی گئی ہے۔", "disabledToast": "🔕 خودکار اذان بند کر دی گئی ہے۔", "blockedNote": "اذان سننے کے لیے «اذان چلائیں» پر کلک کریں۔"}, "fa": {"onLbl": "🔔 اذان خودکار: فعال", "offLbl": "🔕 اذان خودکار: خاموش", "testBtn": "🔊 شنیدن", "stopBtn": "⏹️ توقف", "playNowBtn": "🔊 پخش اذان", "nowTitle": "🕌 وقت اذان نماز {p} فرا رسید ({t})", "testTitle": "🕌 اذان (آزمایش صدا)", "notifTitle": "🕌 وقت نماز در هارستاد — {p}", "notifBody": "اکنون وقت نماز {p} است ({t}). مرکز فرهنگی نور.", "enabledToast": "🔔 پخش خودکار اذان برای هر ۵ وقت نماز فعال شد.", "disabledToast": "🔕 پخش خودکار اذان خاموش شد.", "blockedNote": "برای شنیدن صدا روی «پخش اذان» کلیک کنید."}, "ps": {"onLbl": "🔔 اتومات اذان: فعال", "offLbl": "🔕 اتومات اذان: بند", "testBtn": "🔊 واورئ", "stopBtn": "⏹️ ودروئ", "playNowBtn": "🔊 اذان چالان کړئ", "nowTitle": "🕌 د {p} لمانځه وخت شو ({t})", "testTitle": "🕌 اذان (د غږ ازموینه)", "notifTitle": "🕌 په هارسټاد کې د لمانځه وخت — {p}", "notifBody": "اوس د {p} لمانځه وخت دی ({t}). د هارسټاد نور کلتوري مرکز.", "enabledToast": "🔔 د پنځو واړو لمونځونو لپاره اتومات اذان فعال شو.", "disabledToast": "🔕 اتومات اذان بند شو.", "blockedNote": "د اذان اورېدو لپاره پر «اذان چالان کړئ» کلیک وکړئ."}};
 
   let adhanEnabled = (() => {
     try {
@@ -5860,7 +5869,7 @@ https://norkultursenter.no/` });
       const pName = U.tMain(prayerKey);
       const n = new Notification(ui.notifTitle.replace("{p}", pName), {
         body: ui.notifBody.replace("{p}", pName).replace("{t}", timeStr || ""),
-        icon: "images/logo-main.png?v=11.81",
+        icon: "images/logo-main.png?v=11.82",
         tag: `nks-adhan-${prayerKey}`
       });
       n.onclick = () => { try { window.focus(); } catch {} };
@@ -6896,7 +6905,7 @@ https://norkultursenter.no/` });
         </div>
         <div class="news-body">
           <div class="news-meta">
-            <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.81" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+            <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.82" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
             ${pdfBadge}
           </div>
           <h3 class="news-card-title">${U.escapeHtml(titleStr)}</h3>
@@ -7058,7 +7067,7 @@ https://norkultursenter.no/` });
       bodyEl.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:0.85rem;color:var(--ink-muted);">
           <span class="board-role-badge">${U.escapeHtml(getCategoryLabel(item.category))}</span>
-          <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.81" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+          <span class="date-with-ico"><img src="images/icon-calendar.png?v=11.82" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
         </div>
         <div class="article-inline-img-wrap" style="margin-top:0;">
           <img src="${safeImg(item.image, "images/mosque-exterior.jpg")}" class="inline-photo" alt="" />
@@ -7144,18 +7153,24 @@ https://norkultursenter.no/` });
         const tEl = document.getElementById("ram-sb-title");
         const sEl = document.getElementById("ram-sb-sub");
         if (tEl) tEl.textContent = isEidTh ? rl.eidTitle : rl.mubarak;
-        if (sEl) sEl.textContent = U.tMain("footerOrgName") || "Nor Kultursenter Harstad";
-        const bgMap = {
-          navy_royal: "images/ramadan-site-navy.webp?v=11.81",
-          emerald_light: "images/ramadan-site-emerald.webp?v=11.81",
-          pearl_gold: "images/ramadan-site-pearl.webp?v=11.81",
-          eid_emerald: "images/eid-banner-emerald.webp?v=11.81"
+        if (sEl) sEl.textContent = U.tMain("footerOrgName") || "Nor Kultursenter";
+        const capPrefixMap = {
+          navy_royal: "images/banner-cap-navy",
+          emerald_light: "images/banner-cap-emerald",
+          pearl_gold: "images/banner-cap-pearl",
+          eid_emerald: "images/banner-cap-eid"
         };
-        const bgImg = document.getElementById("ram-sb-bg-img");
-        if (bgImg && bgMap[th] && bgImg.getAttribute("src") !== bgMap[th]) bgImg.setAttribute("src", bgMap[th]);
+        const cPref = capPrefixMap[th] || capPrefixMap.navy_royal;
+        const capL = document.getElementById("ram-sb-cap-l");
+        const capR = document.getElementById("ram-sb-cap-r");
+        const srcL = `${cPref}-l.webp?v=11.82`;
+        const srcR = `${cPref}-r.webp?v=11.82`;
+        if (capL && capL.getAttribute("src") !== srcL) capL.setAttribute("src", srcL);
+        if (capR && capR.getAttribute("src") !== srcR) capR.setAttribute("src", srcR);
       }
     }
-    // Independent Detached 3D Gold Hanging Lanterns (Ramadan) / Crescent-Star Ornaments (Eid) — Desktop Flanks + Mobile Banner!
+    // Independent Detached 3D Gold Hanging Lanterns (Ramadan) / Crescent-Star Ornaments (Eid)
+    // Desktop: flanks of <main> | Mobile: dedicated hanging ribbon cleanly BETWEEN ticker/banner & Prayer Card!
     const spoWrap = document.getElementById("seasonal-page-ornaments");
     const showOrn = th !== "off" && rt.showFloatingOrnaments !== false;
     const mobOrnSz = ["normal", "small", "hidden"].includes(String(rt.mobileLanternSize || "")) ? String(rt.mobileLanternSize) : "normal";
@@ -7164,19 +7179,19 @@ https://norkultursenter.no/` });
       const est = ["mix", "1", "2", "3", "4"].includes(String(rt.eidOrnamentStyle || "")) ? String(rt.eidOrnamentStyle) : "mix";
       if (est === "mix") {
         ornSrcs = [
-          "images/eid-ornament-1.webp?v=11.81",
-          "images/eid-ornament-2.webp?v=11.81",
-          "images/eid-ornament-4.webp?v=11.81",
-          "images/eid-ornament-3.webp?v=11.81"
+          "images/eid-ornament-1.webp?v=11.82",
+          "images/eid-ornament-2.webp?v=11.82",
+          "images/eid-ornament-4.webp?v=11.82",
+          "images/eid-ornament-3.webp?v=11.82"
         ];
       } else {
-        const s1 = `images/eid-ornament-${est}.webp?v=11.81`;
+        const s1 = `images/eid-ornament-${est}.webp?v=11.82`;
         ornSrcs = [s1, s1, s1, s1];
       }
     } else {
       const rst = ["mix", "1", "2"].includes(String(rt.ramadanLanternStyle || "")) ? String(rt.ramadanLanternStyle) : "mix";
-      const g1 = "images/ramadan-lantern-gold-1.webp?v=11.81";
-      const g2 = "images/ramadan-lantern-gold-2.webp?v=11.81";
+      const g1 = "images/ramadan-lantern-gold-1.webp?v=11.82";
+      const g2 = "images/ramadan-lantern-gold-2.webp?v=11.82";
       ornSrcs = rst === "1" ? [g1, g1, g1, g1] : (rst === "2" ? [g2, g2, g2, g2] : [g1, g2, g1, g2]);
     }
     if (spoWrap) {
@@ -7188,22 +7203,6 @@ https://norkultursenter.no/` });
           const oEl = document.getElementById(oid);
           if (oEl && oEl.getAttribute("src") !== ornSrcs[idx]) oEl.setAttribute("src", ornSrcs[idx]);
         });
-      }
-    }
-    if (ban) {
-      const showMobBannerOrn = showOrn && mobOrnSz !== "hidden";
-      ban.setAttribute("data-mob-orn", showMobBannerOrn ? mobOrnSz : "hidden");
-      ban.classList.toggle("is-eid-orn", th === "eid_emerald");
-      const mStart = document.getElementById("ram-sb-mob-start");
-      const mEnd = document.getElementById("ram-sb-mob-end");
-      const mobPair = th === "eid_emerald" ? [ornSrcs[0], ornSrcs[2]] : [ornSrcs[0], ornSrcs[1]];
-      if (mStart) {
-        mStart.style.display = showMobBannerOrn ? "" : "none";
-        if (showMobBannerOrn && mStart.getAttribute("src") !== mobPair[0]) mStart.setAttribute("src", mobPair[0]);
-      }
-      if (mEnd) {
-        mEnd.style.display = showMobBannerOrn ? "" : "none";
-        if (showMobBannerOrn && mEnd.getAttribute("src") !== mobPair[1]) mEnd.setAttribute("src", mobPair[1]);
       }
     }
     // Dedicated Eid Prayer Time & Location Announcement Bar (9 languages + .ics + Map + WhatsApp)
@@ -7235,7 +7234,7 @@ https://norkultursenter.no/` });
         if (dateIso) {
           acts.push(`<button type="button" class="epb-act-btn" id="btn-eid-prayer-ics">📅 ${U.escapeHtml(eu.ics)}</button>`);
         }
-        acts.push(`<button type="button" class="epb-act-btn is-wa" id="btn-eid-prayer-wa"><img src="images/icon-whatsapp.png?v=11.81" alt="" width="15" height="15" /> ${U.escapeHtml(eu.wa)}</button>`);
+        acts.push(`<button type="button" class="epb-act-btn is-wa" id="btn-eid-prayer-wa"><img src="images/icon-whatsapp.png?v=11.82" alt="" width="15" height="15" /> ${U.escapeHtml(eu.wa)}</button>`);
         parts.push(`<span class="epb-actions">${acts.join("")}</span>`);
         epInner.innerHTML = parts.join("");
 
@@ -7250,7 +7249,7 @@ https://norkultursenter.no/` });
           const startHH = ep.takbirTime || ep.prayerTime || "08:30";
           const endHH = toHHMMSS(ep.prayerTime || startHH, 60);
           const nowSt = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
-          const sumTxt = `${eu.head.replace(/^🕌\s*/, "").replace(/:$/, "")} — ${U.tMain("footerOrgName") || "Nor Kultursenter Harstad"}`;
+          const sumTxt = `${eu.head.replace(/^🕌\s*/, "").replace(/:$/, "")} — ${U.tMain("footerOrgName") || "Nor Kultursenter"}`;
           const descLines = [
             ep.takbirTime ? `${eu.takbir}: ${ep.takbirTime}` : "",
             ep.prayerTime ? `${eu.prayer}: ${ep.prayerTime}` : "",
@@ -7259,7 +7258,7 @@ https://norkultursenter.no/` });
             safeMapHref && safeMapHref !== "#" ? safeMapHref : ""
           ].filter(Boolean).join("\n");
           const icsLines = [
-            "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Nor Kultursenter Harstad//Eid Prayer//NO",
+            "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Nor Kultursenter//Eid Prayer//NO",
             "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-TIMEZONE:Europe/Oslo",
             "BEGIN:VEVENT",
             `UID:nks-eid-prayer-${ymd}@norkultursenter.no`,
@@ -7283,7 +7282,7 @@ https://norkultursenter.no/` });
 
         document.getElementById("btn-eid-prayer-wa")?.addEventListener("click", () => {
           const msgLines = [
-            `${eu.head} ${U.tMain("footerOrgName") || "Nor Kultursenter Harstad"}`,
+            `${eu.head} ${U.tMain("footerOrgName") || "Nor Kultursenter"}`,
             dateFmt ? `📅 ${dateFmt}` : "",
             ep.takbirTime ? `🔊 ${eu.takbir}: ${ep.takbirTime}` : "",
             ep.prayerTime ? `🕒 ${eu.prayer}: ${ep.prayerTime}` : "",
@@ -7299,7 +7298,7 @@ https://norkultursenter.no/` });
     const icoImg = document.getElementById("ramadan-btn-icon-img");
     if (icoImg) {
       const icNum = ["1", "2", "3", "4"].includes(String(rt.iconStyle || "")) ? String(rt.iconStyle) : "3";
-      const wantSrc = `images/ramadan-icon-${icNum}.webp?v=11.81`;
+      const wantSrc = `images/ramadan-icon-${icNum}.webp?v=11.82`;
       if (icoImg.getAttribute("src") !== wantSrc) icoImg.setAttribute("src", wantSrc);
     }
     const rlNow = RAMADAN_LIVE_9[currentLang] || RAMADAN_LIVE_9.nb;
@@ -7380,7 +7379,7 @@ https://norkultursenter.no/` });
   }
 
   function ensureRamadanModule() {
-    return ensureAppModule("ramadan", "js/mod-ramadan.js?v=11.81", () => !!window.__NKS_MOD_RAMADAN);
+    return ensureAppModule("ramadan", "js/mod-ramadan.js?v=11.82", () => !!window.__NKS_MOD_RAMADAN);
   }
 
   function renderRamadanPlanModal() {
@@ -7598,7 +7597,7 @@ https://norkultursenter.no/` });
     }
     const body = document.getElementById("quran-reader-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji(getQuranUi().modalTitle));
-    ensureAppModule("quran", "js/mod-quran-reader.js?v=11.81", () => !!window.__NKS_MOD_QURAN).then((ok) => {
+    ensureAppModule("quran", "js/mod-quran-reader.js?v=11.82", () => !!window.__NKS_MOD_QURAN).then((ok) => {
       const m = document.getElementById("modal-quran-reader");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_QURAN.render();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -7789,7 +7788,7 @@ https://norkultursenter.no/` });
       window.__NKS_MOD_MOSQUE.shareWhatsApp();
       return;
     }
-    ensureAppModule("mosque", "js/mod-mosque.js?v=11.81", () => !!window.__NKS_MOD_MOSQUE).then((ok) => {
+    ensureAppModule("mosque", "js/mod-mosque.js?v=11.82", () => !!window.__NKS_MOD_MOSQUE).then((ok) => {
       if (ok) window.__NKS_MOD_MOSQUE.shareWhatsApp();
     });
   }
@@ -7799,7 +7798,7 @@ https://norkultursenter.no/` });
     }
     const body = document.getElementById("mosque-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji(U.tMain("mosqueModalTitle")));
-    ensureAppModule("mosque", "js/mod-mosque.js?v=11.81", () => !!window.__NKS_MOD_MOSQUE).then((ok) => {
+    ensureAppModule("mosque", "js/mod-mosque.js?v=11.82", () => !!window.__NKS_MOD_MOSQUE).then((ok) => {
       const m = document.getElementById("modal-mosque");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_MOSQUE.render();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -7931,8 +7930,8 @@ https://norkultursenter.no/` });
     const nextBtn = document.getElementById("gallery-lightbox-next");
     const closeBtn = document.getElementById("gallery-lightbox-close");
 
-    const cap = U.pickLang(item.caption, currentLang) || "Nor Kultursenter Harstad";
-    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=11.81") : item.src;
+    const cap = U.pickLang(item.caption, currentLang) || "Nor Kultursenter";
+    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=11.82") : item.src;
 
     if (headTxt) headTxt.textContent = gUi.lightboxTitle;
     if (imgEl) {
@@ -8047,13 +8046,13 @@ https://norkultursenter.no/` });
         return;
       }
       gridEl.innerHTML = items.map((p, idx) => {
-        const cap = U.pickLang(p.caption, currentLang) || "Nor Kultursenter Harstad";
-        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=11.81") : p.src;
+        const cap = U.pickLang(p.caption, currentLang) || "Nor Kultursenter";
+        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=11.82") : p.src;
         return `
         <div class="gallery-card">
           <button type="button" class="gallery-media-btn" data-gal-lightbox-idx="${idx}" aria-label="${U.escapeHtml(gUi.viewPhoto + ": " + cap)}">
             <div class="gallery-media-wrap">
-              <img ${respImgAttrs(safeSrc, "images/logo-main.png?v=11.81", "(max-width: 640px) 90vw, 360px", { width: 400, height: 260 })} alt="${U.escapeHtml(cap)}" />
+              <img ${respImgAttrs(safeSrc, "images/logo-main.png?v=11.82", "(max-width: 640px) 90vw, 360px", { width: 400, height: 260 })} alt="${U.escapeHtml(cap)}" />
               ${U.watermarkImgHtml(p.src, p.cleanWatermark)}
             </div>
           </button>
@@ -8275,7 +8274,7 @@ https://norkultursenter.no/` });
       tabAbout: "🏛️ Om senteret & oppdrag",
       tabArchive: "📂 Åpenhetsarkiv & rapporter",
       bannerTitle: "Årlig arkiv for økonomisk åpenhet & generalforsamling",
-      bannerDesc: "Offentlige årsrapporter, godkjente regnskaper og protokoller fra generalforsamlingen ved Nor Kultursenter Harstad (Org.nr. 995 361 485) – tilgjengelig for medlemmer, Harstad kommune og tilskuddsordninger.",
+      bannerDesc: "Offentlige årsrapporter, godkjente regnskaper og protokoller fra generalforsamlingen ved Nor Kultursenter (Org.nr. 995 361 485) – tilgjengelig for medlemmer, Harstad kommune og tilskuddsordninger.",
       allYears: "Alle år",
       allCats: "Alle dokumenter",
       cats: {
@@ -8306,7 +8305,7 @@ https://norkultursenter.no/` });
       tabAbout: "🏛️ About & Mission",
       tabArchive: "📂 Transparency & Annual Archive",
       bannerTitle: "Annual Financial Transparency & General Assembly Archive",
-      bannerDesc: "Official annual reports, audited financial statements, and General Assembly minutes for Nor Kultursenter Harstad (Org. no. 995 361 485) — open to members, Harstad municipality, and grant authorities.",
+      bannerDesc: "Official annual reports, audited financial statements, and General Assembly minutes for Nor Kultursenter (Org. no. 995 361 485) — open to members, Harstad municipality, and grant authorities.",
       allYears: "All Years",
       allCats: "All Documents",
       cats: {
@@ -8368,7 +8367,7 @@ https://norkultursenter.no/` });
       tabAbout: "🏛️ مرکز کا تعارف",
       tabArchive: "📂 سالانہ شفافیت آرکائیو",
       bannerTitle: "مالی شفافیت اور جنرل اسمبلی کا سالانہ آرکائیو",
-      bannerDesc: "نور کلچرل سینٹر ہارسٹاڈ (Org.nr. 995 361 485) کی سرکاری سالانہ رپورٹس، مالیاتی گوشوارے اور جنرل اسمبلی کی کارروائیاں۔",
+      bannerDesc: "نور کلچرل سینٹر (Org.nr. 995 361 485) کی سرکاری سالانہ رپورٹس، مالیاتی گوشوارے اور جنرل اسمبلی کی کارروائیاں۔",
       allYears: "تمام سال",
       allCats: "تمام دستاویزات",
       cats: {
@@ -8399,7 +8398,7 @@ https://norkultursenter.no/` });
       tabAbout: "🏛️ درباره مرکز و رسالت",
       tabArchive: "📂 آرشیف سالانه و شفافیت",
       bannerTitle: "آرشیف سالانه شفافیت مالی و مجمع عمومی",
-      bannerDesc: "گزارش‌های سالانه (Årsrapport)، صورت‌جلسات مجمع عمومی و گزارش‌های مالی مرکز فرهنگی نور هارستاد (Org.nr. 995 361 485) برای اعضا، شاروالی هارستاد و نهادهای حمایتی.",
+      bannerDesc: "گزارش‌های سالانه (Årsrapport)، صورت‌جلسات مجمع عمومی و گزارش‌های مالی مرکز فرهنگی نور (Org.nr. 995 361 485) برای اعضا، شاروالی هارستاد و نهادهای حمایتی.",
       allYears: "همه سال‌ها",
       allCats: "همه اسناد",
       cats: {
@@ -8461,7 +8460,7 @@ https://norkultursenter.no/` });
       tabAbout: "🏛️ Ku saabsan Xarunta",
       tabArchive: "📂 Kaydka Daahfurnaanta",
       bannerTitle: "Kaydka Sannadlaha ee Daahfurnaanta & Golaha Guud",
-      bannerDesc: "Warbixinnada sannadlaha ah, xisaab-xirka la hubiyay iyo qoraallada Golaha Guud ee Nor Kultursenter Harstad (Org.nr. 995 361 485).",
+      bannerDesc: "Warbixinnada sannadlaha ah, xisaab-xirka la hubiyay iyo qoraallada Golaha Guud ee Nor Kultursenter (Org.nr. 995 361 485).",
       allYears: "Dhammaan",
       allCats: "Dhammaan dukumeentiyada",
       cats: {
@@ -8492,7 +8491,7 @@ https://norkultursenter.no/` });
       tabAbout: "🏛️ Merkez Hakkında",
       tabArchive: "📂 Yıllık Şeffaflık Arşivi",
       bannerTitle: "Yıllık Mali Şeffaflık ve Genel Kurul Arşivi",
-      bannerDesc: "Nor Kultursenter Harstad (Org.nr. 995 361 485) resmî yıllık faaliyet raporları, denetlenmiş mali tablolar ve Genel Kurul tutanakları.",
+      bannerDesc: "Nor Kultursenter (Org.nr. 995 361 485) resmî yıllık faaliyet raporları, denetlenmiş mali tablolar ve Genel Kurul tutanakları.",
       allYears: "Tüm Yıllar",
       allCats: "Tüm Belgeler",
       cats: {
@@ -8523,7 +8522,7 @@ https://norkultursenter.no/` });
       tabAbout: "🏛️ Derbarê Navendê",
       tabArchive: "📂 Arşîva Salane û Zelalî",
       bannerTitle: "Arşîva Salane ya Zelaliya Darayî û Civata Giştî",
-      bannerDesc: "Raporên salane, hesabên darayî û protokolên Civata Giştî yên Nor Kultursenter Harstad (Org.nr. 995 361 485).",
+      bannerDesc: "Raporên salane, hesabên darayî û protokolên Civata Giştî yên Nor Kultursenter (Org.nr. 995 361 485).",
       allYears: "Hemû Sal",
       allCats: "Hemû Belge",
       cats: {
@@ -8711,7 +8710,7 @@ https://norkultursenter.no/` });
             <div class="aa-card-top">
               <span class="aa-year-pill">${U.escapeHtml(d.year || "—")}</span>
               <span class="aa-cat-badge cat-${U.escapeHtml(d.category || "annual_report")}">${U.escapeHtml(catLbl)}</span>
-              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=11.81" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
+              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=11.82" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
             </div>
             <h4 class="aa-title">${U.escapeHtml(titleTxt)}</h4>
             ${sumTxt ? `<p class="aa-summary">${U.escapeHtml(sumTxt)}</p>` : ""}
@@ -8796,15 +8795,15 @@ https://norkultursenter.no/` });
   };
 
   const BYLAWS_ADOPTION_FOOTER = {
-    nb: "Nor Kultursenter Harstad — Vedtatt av generalforsamlingen den 06.12.2026",
-    en: "Nor Kultursenter Harstad — Officially adopted by the General Assembly on 06.12.2026",
-    ar: "مركز نور الثقافي هارستاد — تم اعتماد هذا النظام الأساسي في اجتماع الجمعية العمومية بتاريخ 06.12.2026",
-    ur: "نور کلچرل سینٹر ہارسٹاڈ — جنرل اسمبلی کے اجلاس میں مورخہ 06.12.2026 کو باضابطہ منظور شدہ",
-    fa: "مرکز فرهنگی نور هارستاد — مصوب رسمی مجمع عمومی به تاریخ 06.12.2026",
+    nb: "Nor Kultursenter — Vedtatt av generalforsamlingen den 06.12.2026",
+    en: "Nor Kultursenter — Officially adopted by the General Assembly on 06.12.2026",
+    ar: "مركز نور الثقافي — تم اعتماد هذا النظام الأساسي في اجتماع الجمعية العمومية بتاريخ 06.12.2026",
+    ur: "نور کلچرل سینٹر — جنرل اسمبلی کے اجلاس میں مورخہ 06.12.2026 کو باضابطہ منظور شدہ",
+    fa: "مرکز فرهنگی نور — مصوب رسمی مجمع عمومی به تاریخ 06.12.2026",
     ps: "د هارسټاد نور کلتوري مرکز — د 06.12.2026 عمومي غونډې لخوا په رسمي توګه تصویب شوې",
-    so: "Nor Kultursenter Harstad — Waxaa si rasmi ah u ansixiyay Golaha Guud 06.12.2026",
-    tr: "Nor Kultursenter Harstad — 06.12.2026 tarihli Genel Kurul toplantısında resmen kabul edilmiştir",
-    ku: "Nor Kultursenter Harstad — Di civîna Civata Giştî ya 06.12.2026 de bi fermî hatiye pejirandin"
+    so: "Nor Kultursenter — Waxaa si rasmi ah u ansixiyay Golaha Guud 06.12.2026",
+    tr: "Nor Kultursenter — 06.12.2026 tarihli Genel Kurul toplantısında resmen kabul edilmiştir",
+    ku: "Nor Kultursenter — Di civîna Civata Giştî ya 06.12.2026 de bi fermî hatiye pejirandin"
   };
 
   const BYLAWS_ADOPTION_KEYWORDS_RE = /(vedtatt|generalforsamling|ikraft|oppdatert|revidert|gjeldende|adopted|general assembly|effective|approved|الجمعية\s*العمومية|اعتماد|المعتمد|صودق|أُقر|أقر|منظور|ansixiyay|golaha\s*guud|genel\s*kurul|kabul|civata\s*giştî|pejirandin)/i;
@@ -8895,7 +8894,7 @@ https://norkultursenter.no/` });
     // Inject Dari (fa) & Pashto (ps) bylaws metadata + restore any cached translations
     if (window.NKS_BYLAWS && window.NKS_BYLAWS.meta) {
       if (window.NKS_BYLAWS.meta.legalNote && typeof window.NKS_BYLAWS.meta.legalNote === "object") {
-        window.NKS_BYLAWS.meta.legalNote.fa = window.NKS_BYLAWS.meta.legalNote.fa || "اساسنامه رسمی ثبت‌شده مرکز فرهنگی نور هارستاد (مصوب 06.12.2026).";
+        window.NKS_BYLAWS.meta.legalNote.fa = window.NKS_BYLAWS.meta.legalNote.fa || "اساسنامه رسمی ثبت‌شده مرکز فرهنگی نور (مصوب 06.12.2026).";
         window.NKS_BYLAWS.meta.legalNote.ps = window.NKS_BYLAWS.meta.legalNote.ps || "د هارسټاد د نور کلتوري مرکز رسمي اساسنامه (د 06.12.2026 تصویب شوې).";
       }
       if (window.NKS_BYLAWS.meta.showOriginalBtn && typeof window.NKS_BYLAWS.meta.showOriginalBtn === "object") {
@@ -8997,7 +8996,7 @@ https://norkultursenter.no/` });
     const isRtl = isRtlLangCode(activeLang);
     const bylDirect = `${getSiteOriginUrl()}?open=bylaws`;
     const bylPrintHtml = buildPrintLayoutHtml({
-      title: replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true),
+      title: replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER", activeLang, true),
       subtitle: `${U.tMain("footerAddress")} • ${U.tMain("footerOrgNr")} • ${getBylawsAdoptionText(activeLang)}`,
       bodyHtml: `
         <p style="text-align:center;font-weight:700;margin:0 0 12px;font-size:11pt;">${U.escapeHtml(BYLAWS_BISMILLAH_I18N[activeLang] || meta.bismillah || "")}</p>
@@ -9205,7 +9204,7 @@ https://norkultursenter.no/` });
     if (_bylawsLoadPromise) return _bylawsLoadPromise;
     _bylawsLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/bylaws.js?v=11.81";
+      s.src = "js/bylaws.js?v=11.82";
       s.onload = () => {
         const ok = !!window.NKS_BYLAWS;
         if (ok) patchBylawsAdoptionDateEverywhere();
@@ -9299,7 +9298,7 @@ https://norkultursenter.no/` });
         return hay.includes(bq);
       });
     const meta = window.NKS_BYLAWS.meta || {};
-    const cleanOrgTitle = replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER HARSTAD", activeLang, true);
+    const cleanOrgTitle = replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER", activeLang, true);
     const cleanLegalNote = replaceBylawsOldDates(U.pickLang(meta.legalNote, activeLang), activeLang, true);
     const localizedBismillah = BYLAWS_BISMILLAH_I18N[activeLang] || meta.bismillah || "";
     const trUi = BYLAWS_TR_UI[currentLang] || BYLAWS_TR_UI.nb;
@@ -9378,7 +9377,7 @@ https://norkultursenter.no/` });
     }
     const body = document.getElementById("membership-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji(U.tMain("memModalTitle")));
-    ensureAppModule("mem_donate", "js/mod-membership-donate.js?v=11.81", () => !!window.__NKS_MOD_MEM_DONATE).then((ok) => {
+    ensureAppModule("mem_donate", "js/mod-membership-donate.js?v=11.82", () => !!window.__NKS_MOD_MEM_DONATE).then((ok) => {
       const m = document.getElementById("modal-membership");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_MEM_DONATE.renderMembership();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -9460,10 +9459,10 @@ https://norkultursenter.no/` });
     if (isEncModuleReady(modKey)) return Promise.resolve(true);
     if (_encModPromises[modKey]) return _encModPromises[modKey];
     const fileMap = {
-      core: "js/encyclopedia-data.js?v=11.81",
-      dialogue: "js/encyclopedia-dialogue.js?v=11.81",
-      science: "js/encyclopedia-miracles-science.js?v=11.81",
-      lang: "js/encyclopedia-miracles-lang.js?v=11.81"
+      core: "js/encyclopedia-data.js?v=11.82",
+      dialogue: "js/encyclopedia-dialogue.js?v=11.82",
+      science: "js/encyclopedia-miracles-science.js?v=11.82",
+      lang: "js/encyclopedia-miracles-lang.js?v=11.82"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(true);
@@ -9545,7 +9544,7 @@ https://norkultursenter.no/` });
     if (_igLoadPromise) return _igLoadPromise;
     _igLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/interactive-guides.js?v=11.81";
+      s.src = "js/interactive-guides.js?v=11.82";
       s.onload = () => resolve(!!(window.NKS_INTERACTIVE_GUIDES && window.NKS_INTERACTIVE_GUIDES.renderInto));
       s.onerror = () => { _igLoadPromise = null; resolve(false); };
       document.head.appendChild(s);
@@ -9581,9 +9580,9 @@ https://norkultursenter.no/` });
           <p>${U.escapeHtml(fb.s)}</p>
         </div>
         <div class="ig-hub-grid">
-          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=11.81" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
-          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=11.81" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
-          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=11.81" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
+          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=11.82" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
+          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=11.82" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
+          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=11.82" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
         </div>
       </div>`;
   }
@@ -9626,7 +9625,7 @@ https://norkultursenter.no/` });
     }
     const body = document.getElementById("donate-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji(U.tMain("donateModalTitle")));
-    ensureAppModule("mem_donate", "js/mod-membership-donate.js?v=11.81", () => !!window.__NKS_MOD_MEM_DONATE).then((ok) => {
+    ensureAppModule("mem_donate", "js/mod-membership-donate.js?v=11.82", () => !!window.__NKS_MOD_MEM_DONATE).then((ok) => {
       const m = document.getElementById("modal-donate");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_MEM_DONATE.renderDonate();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -9688,7 +9687,7 @@ https://norkultursenter.no/` });
     const o = cfg || {};
     const bk = ENC_BOOKLET_9[currentLang] || ENC_BOOKLET_9.nb;
     const isRtl = typeof o.isRtl === "boolean" ? o.isRtl : isRtlLangCode(currentLang);
-    const orgName = U.tMain("footerOrgName") || "Nor Kultursenter Harstad";
+    const orgName = U.tMain("footerOrgName") || "Nor Kultursenter";
     const orgAddr = U.tMain("footerAddress") || "Strandgata 19, 9405 Harstad";
     const orgNr = U.tMain("footerOrgNr") || "Org.nr. 995 361 485";
     const secTitle = String(o.sectionTitle || "Encyclopedia").trim();
@@ -10155,7 +10154,7 @@ https://norkultursenter.no/` });
       ctx.direction = isRtl ? "rtl" : "ltr";
       ctx.fillStyle = "#f6dc9b";
       ctx.font = "700 27px system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif";
-      ctx.fillText("Nor Kultursenter Harstad  •  " + sectionLabel, W / 2, 106);
+      ctx.fillText("Nor Kultursenter  •  " + sectionLabel, W / 2, 106);
 
       ctx.fillStyle = "#c99738";
       ctx.fillRect(W / 2 - 140, 126, 280, 4);
@@ -11433,7 +11432,7 @@ https://norkultursenter.no/` });
     }
     const body = document.getElementById("harstad-guide-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).guide));
-    ensureAppModule("harstad", "js/mod-harstad-guide.js?v=11.81", () => !!window.__NKS_MOD_HARSTAD).then((ok) => {
+    ensureAppModule("harstad", "js/mod-harstad-guide.js?v=11.82", () => !!window.__NKS_MOD_HARSTAD).then((ok) => {
       const m = document.getElementById("modal-harstad-guide");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_HARSTAD.render();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -11448,7 +11447,7 @@ https://norkultursenter.no/` });
     }
     const body = document.getElementById("janazah-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah));
-    ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=11.81", () => !!window.__NKS_MOD_CONTACT_JANAZAH).then((ok) => {
+    ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=11.82", () => !!window.__NKS_MOD_CONTACT_JANAZAH).then((ok) => {
       const m = document.getElementById("modal-janazah");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_CONTACT_JANAZAH.renderJanazah();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -11464,7 +11463,7 @@ https://norkultursenter.no/` });
     }
     const body = document.getElementById("zakat-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).zakat));
-    ensureAppModule("zakat", "js/mod-zakat.js?v=11.81", () => !!window.__NKS_MOD_ZAKAT).then((ok) => {
+    ensureAppModule("zakat", "js/mod-zakat.js?v=11.82", () => !!window.__NKS_MOD_ZAKAT).then((ok) => {
       const m = document.getElementById("modal-zakat");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_ZAKAT.render();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -11492,27 +11491,27 @@ https://norkultursenter.no/` });
     const visSm = (S.get().visibility) || {};
     const svSm = visSm.services || {};
     const links = [
-      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=11.81", svSm.quranReader !== false],
-      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=11.81", svSm.quranSchool !== false],
-      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=11.81", svSm.mosque !== false],
-      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=11.81", svSm.gallery !== false],
-      ["modal-board", "ddBoard", "images/icon-member.png?v=11.81", svSm.board !== false],
-      ["modal-about", "ddAbout", "images/icon-about.png?v=11.81", svSm.about !== false],
-      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=11.81", visSm.annualArchive !== false],
-      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=11.81", svSm.bylaws !== false],
-      ["modal-membership", "navMember", "images/icon-member.png?v=11.81", svSm.membership !== false],
-      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=11.81", svSm.donate !== false],
-      ["modal-news-archive", "navNews", "images/icon-about.png?v=11.81", visSm.news !== false],
-      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=11.81", visSm.prayerMonthlyBtn !== false],
-      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=11.81", visSm.prayerHolidayBar !== false],
-      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=11.81", svSm.encyclopedia !== false],
-      ["modal-deals", "__deals__", "images/icon-deals.png?v=11.81", svSm.deals !== false],
-      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=11.81", visSm.fuelPrices !== false],
-      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=11.81", svSm.harstadGuide !== false],
-      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=11.81", svSm.janazah !== false],
-      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=11.81", svSm.zakat !== false],
-      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=11.81", svSm.privacy !== false],
-      ["modal-contact", "navContact", "images/icon-contact.png?v=11.81", svSm.contact !== false]
+      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=11.82", svSm.quranReader !== false],
+      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=11.82", svSm.quranSchool !== false],
+      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=11.82", svSm.mosque !== false],
+      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=11.82", svSm.gallery !== false],
+      ["modal-board", "ddBoard", "images/icon-member.png?v=11.82", svSm.board !== false],
+      ["modal-about", "ddAbout", "images/icon-about.png?v=11.82", svSm.about !== false],
+      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=11.82", visSm.annualArchive !== false],
+      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=11.82", svSm.bylaws !== false],
+      ["modal-membership", "navMember", "images/icon-member.png?v=11.82", svSm.membership !== false],
+      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=11.82", svSm.donate !== false],
+      ["modal-news-archive", "navNews", "images/icon-about.png?v=11.82", visSm.news !== false],
+      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=11.82", visSm.prayerMonthlyBtn !== false],
+      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=11.82", visSm.prayerHolidayBar !== false],
+      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=11.82", svSm.encyclopedia !== false],
+      ["modal-deals", "__deals__", "images/icon-deals.png?v=11.82", svSm.deals !== false],
+      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=11.82", visSm.fuelPrices !== false],
+      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=11.82", svSm.harstadGuide !== false],
+      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=11.82", svSm.janazah !== false],
+      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=11.82", svSm.zakat !== false],
+      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=11.82", svSm.privacy !== false],
+      ["modal-contact", "navContact", "images/icon-contact.png?v=11.82", svSm.contact !== false]
     ].filter(x => x[3]);
 
     const getSitemapLabel = (key) => {
@@ -11532,7 +11531,7 @@ https://norkultursenter.no/` });
       <div class="board-grid">
         ${links.map(([mid, key, ico]) => `
           <button type="button" class="btn btn-outline" style="justify-content:flex-start;gap:10px;align-items:center;" ${mid === "__open_archive__" ? 'data-open-about-archive="1"' : `data-modal="${mid}"`}>
-            <img src="${safeImg(ico, "images/icon-about.png?v=11.81")}" class="sm-ico" width="20" height="20" alt="" />
+            <img src="${safeImg(ico, "images/icon-about.png?v=11.82")}" class="sm-ico" width="20" height="20" alt="" />
             <span>${U.escapeHtml(getSitemapLabel(key))}</span>
           </button>
         `).join("")}
@@ -11546,7 +11545,7 @@ https://norkultursenter.no/` });
     }
     const body = document.getElementById("contact-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji(U.tMain("contactModalTitle")));
-    ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=11.81", () => !!window.__NKS_MOD_CONTACT_JANAZAH).then((ok) => {
+    ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=11.82", () => !!window.__NKS_MOD_CONTACT_JANAZAH).then((ok) => {
       const m = document.getElementById("modal-contact");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_CONTACT_JANAZAH.renderContact();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -11613,7 +11612,7 @@ https://norkultursenter.no/` });
   function initMobileUiReengineering() {
     const m9 = MOBILE_UI_9[currentLang] || MOBILE_UI_9.nb;
     // 1. Unified '⋯' Action Popover on the 6 crowded modal headers (<= 680px)
-    const crowdedModalIds = ["modal-holidays", "modal-monthly-plan", "modal-article", "modal-mosque", "modal-janazah", "modal-admin-panel"];
+    const crowdedModalIds = ["modal-holidays", "modal-monthly-plan", "modal-article", "modal-mosque", "modal-janazah", "modal-admin-panel", "modal-ramadan-plan"];
     crowdedModalIds.forEach((mid) => {
       const modal = document.getElementById(mid);
       if (!modal || modal.dataset.mobActionsInit === "1") return;
@@ -11621,7 +11620,8 @@ https://norkultursenter.no/` });
       const actionsWrap = head && head.querySelector(":scope > div");
       if (!head || !actionsWrap) return;
       const closeBtn = actionsWrap.querySelector(".modal-close, #btn-admin-close-x");
-      const movable = Array.from(actionsWrap.children).filter(el => el !== closeBtn);
+      const keepInlineIds = mid === "modal-ramadan-plan" ? ["btn-download-ramadan-pdf", "btn-card-ramadan-png"] : [];
+      const movable = Array.from(actionsWrap.children).filter(el => el !== closeBtn && !keepInlineIds.includes(el.id));
       if (movable.length < 2) return;
 
       const menu = document.createElement("div");
@@ -12516,7 +12516,7 @@ https://norkultursenter.no/` });
       if (img.dataset.fbApplied === "1") return;
       img.dataset.fbApplied = "1";
       img.classList.add("is-fallback-img");
-      img.src = "images/logo-main.png?v=11.81";
+      img.src = "images/logo-main.png?v=11.82";
     }, true);
 
     // Responsive Quran book spread adaptation when rotating phone/tablet (Portrait <-> Landscape)
@@ -12828,10 +12828,10 @@ https://norkultursenter.no/` });
     window.NKS_DOWNLOAD_RAMADAN_ICS = () => ensureRamadanModule().then((ok) => { if (ok && typeof window.__NKS_MOD_RAMADAN.downloadIcs === "function") window.__NKS_MOD_RAMADAN.downloadIcs(); });
     window.NKS_DOWNLOAD_RAMADAN_PDF = (lblId) => ensureRamadanModule().then((ok) => { if (ok) return window.__NKS_MOD_RAMADAN.downloadPdf(lblId); });
     window.NKS_ENSURE_BYLAWS = ensureBylawsLoaded;
-  window.NKS_ENSURE_CONTACT_JANAZAH = () => ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=11.81", () => !!window.__NKS_MOD_CONTACT_JANAZAH);
-  window.NKS_ENSURE_ZAKAT = () => ensureAppModule("zakat", "js/mod-zakat.js?v=11.81", () => !!window.__NKS_MOD_ZAKAT);
-  window.NKS_ENSURE_MEM_DONATE = () => ensureAppModule("mem_donate", "js/mod-membership-donate.js?v=11.81", () => !!window.__NKS_MOD_MEM_DONATE);
-    window.NKS_ENSURE_HARSTAD_GUIDE = () => ensureAppModule("harstad", "js/mod-harstad-guide.js?v=11.81", () => !!window.__NKS_MOD_HARSTAD);
+  window.NKS_ENSURE_CONTACT_JANAZAH = () => ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=11.82", () => !!window.__NKS_MOD_CONTACT_JANAZAH);
+  window.NKS_ENSURE_ZAKAT = () => ensureAppModule("zakat", "js/mod-zakat.js?v=11.82", () => !!window.__NKS_MOD_ZAKAT);
+  window.NKS_ENSURE_MEM_DONATE = () => ensureAppModule("mem_donate", "js/mod-membership-donate.js?v=11.82", () => !!window.__NKS_MOD_MEM_DONATE);
+    window.NKS_ENSURE_HARSTAD_GUIDE = () => ensureAppModule("harstad", "js/mod-harstad-guide.js?v=11.82", () => !!window.__NKS_MOD_HARSTAD);
   window.NKS_GET_CMS_CATALOG = function (lang) {
     const l = lang || currentLang;
     const hgCat = (window.__NKS_MOD_HARSTAD && typeof window.__NKS_MOD_HARSTAD.getCatalog === "function")

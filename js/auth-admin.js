@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — AUTH, DATA STORE, UTILS & 7-LANGUAGE ADMIN (v10)
+   NOR KULTURSENTER — AUTH, DATA STORE, UTILS & 7-LANGUAGE ADMIN (v10)
    - Bulletproof #admin-lock-btn + Ctrl+Shift+A (Role-Based Access Control)
    - 7-Language Admin Interface + Auto-Translate across nb, en, ar, ur, so, tr, ku
    - News/Activities Create & Edit, Multiple Inline Photos, PDF, Top-Left Watermark
@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "11.81";
+  window.__NKS_VER_AUTH = "11.82";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -78,6 +78,15 @@
       ? String(ov[l])
       : ((window.NKS_I18N && window.NKS_I18N[l] && window.NKS_I18N[l][key]) ||
          (window.NKS_I18N && window.NKS_I18N.nb && window.NKS_I18N.nb[key]) || key);
+    if (key === "footerOrgName" || key === "brandName" || key === "footerCopy" || key === "siteTitle") {
+      val = String(val)
+        .replace(/NOR KULTURSENTER\s*[-–]?\s*HARSTAD/g, "NOR KULTURSENTER")
+        .replace(/Nor Kultursenter\s*[-–]?\s*Harstad/g, "Nor Kultursenter")
+        .replace(/مركز نور الثقافي\s*[-–ـ]?\s*هارستاد/g, "مركز نور الثقافي")
+        .replace(/نور کلچرل سینٹر\s*[-–]?\s*ہارسٹاڈ/g, "نور کلچرل سینٹر")
+        .replace(/مرکز فرهنگی نور\s*[-–]?\s*هارستاد/g, "مرکز فرهنگی نور")
+        .replace(/د هارسټاډ نور کلتوري مرکز/g, "نور کلتوري مرکز");
+    }
     if (isRtlCode(l) && (key === "footerOrgNr" || key === "footerEmail" || key === "footerAddress")) {
       val = isolateLtrTokens(val);
     }
@@ -423,7 +432,7 @@
         so: "Xarunta Dhaqanka ee Nor Kultursenter, Harstad – Strandgata 19",
         tr: "Harstad Nor Kultursenter – Strandgata 19",
         ku: "Navenda Çandî ya Nor Kultursenter li Harstad – Strandgata 19",
-        ur: "نور کلچرل سینٹر ہارسٹاڈ – Strandgata 19",
+        ur: "نور کلچرل سینٹر – Strandgata 19",
         fa: "مرکز فرهنگی نور در هارستاد – Strandgata 19",
         ps: "په هارسټاد کې د نور کلتوري مرکز – Strandgata 19"
       }
@@ -537,8 +546,8 @@
     if (!rawSrc) return null;
     const capObj = (p.caption && typeof p.caption === "object")
       ? { ...p.caption }
-      : { nb: String(p.caption || "Nor Kultursenter Harstad") };
-    const fallbackCap = capObj.nb || capObj.en || capObj.ar || "Nor Kultursenter Harstad";
+      : { nb: String(p.caption || "Nor Kultursenter") };
+    const fallbackCap = capObj.nb || capObj.en || capObj.ar || "Nor Kultursenter";
     LANGS.forEach(l => {
       if (!capObj[l] || !String(capObj[l]).trim()) capObj[l] = fallbackCap;
     });
@@ -577,7 +586,7 @@
     newsList.forEach((n, idx) => {
       if (!n || !n.image || n.visible === false || n.status === "draft") return;
       const capObj = {};
-      const baseTitle = pickLang(n.title, "nb") || "Nor Kultursenter Harstad";
+      const baseTitle = pickLang(n.title, "nb") || "Nor Kultursenter";
       LANGS.forEach(l => {
         const t = (n.title && n.title[l]) ? String(n.title[l]).trim() : baseTitle;
         capObj[l] = n.date ? `${t} (${n.date})` : t;
@@ -1032,7 +1041,7 @@
 
 
   const ABOUT_CENTER_I18N = {
-    nb: `<p>Nor Kultursenter Harstad (Org.nr. 995 361 485) er et ideelt, religiøst og kulturelt trossamfunn med besøksadresse i Strandgata 19, 9405 Harstad.</p>
+    nb: `<p>Nor Kultursenter (Org.nr. 995 361 485) er et ideelt, religiøst og kulturelt trossamfunn med besøksadresse i Strandgata 19, 9405 Harstad.</p>
 <p>Senteret har egne bønnesaler for kvinner og menn, undervisningsrom for Koranskolen, og sosiale fellesrom for familier, ungdom og dialog med lokalsamfunnet i Harstad. All virksomhet bygger på åpenhet, frivillighet, demokratisk styring og respekt for både islamske verdier og norsk lovgivning.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Vårt samfunnsoppdrag</h4>
 <p><strong>NOR Kultursenter Harstad ønsker å være mer enn et religiøst samlingssted – integrering, inkludering og fellesskap.</strong></p>
@@ -1064,7 +1073,7 @@
   <li>المساهمة في بناء مجتمع محلي شامل ومتنوع ومستدام.</li>
 </ul>
 <p>ومن خلال التعاون مع السلطات الرسمية، وقطاع الأعمال، والمنظمات التطوعية، وسائر الجهات المحلية الفاعلة، يطمح مركز نور الثقافي إلى الإسهام في تنمية مجتمعية إيجابية وفتح آفاق وفرص للجميع، بغضّ النظر عن الخلفية أو الثقافة أو الدين.</p>`,
-    en: `<p>Nor Kultursenter Harstad (Org. no. 995 361 485) is a non-profit religious and cultural community located at Strandgata 19, 9405 Harstad.</p>
+    en: `<p>Nor Kultursenter (Org. no. 995 361 485) is a non-profit religious and cultural community located at Strandgata 19, 9405 Harstad.</p>
 <p>The center features separate prayer halls for women and men, classrooms for the Quran School, and welcoming social spaces for families, youth, and dialogue with the local community in Harstad. All activities are built on transparency, volunteerism, democratic governance, and respect for both Islamic values and Norwegian law.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Our Community Mission</h4>
 <p><strong>NOR Kultursenter Harstad aims to be more than a religious gathering place – a hub for integration, inclusion, and community.</strong></p>
@@ -1080,10 +1089,10 @@
   <li>Contribute to an inclusive, diverse, and sustainable local community.</li>
 </ul>
 <p>Through collaboration with public authorities, local businesses, voluntary organizations, and other local partners, NOR Kultursenter seeks to contribute to positive societal development and create opportunities for everyone, regardless of background, culture, or religion.</p>`,
-    fa: `<p>مرکز فرهنگی نور هارستاد (شماره ثبت: 995 361 485) یک جامعه دینی و فرهنگی غیرانتفاعی است که به آدرس Strandgata 19, 9405 Harstad موقعیت دارد.</p>
+    fa: `<p>مرکز فرهنگی نور (شماره ثبت: 995 361 485) یک جامعه دینی و فرهنگی غیرانتفاعی است که به آدرس Strandgata 19, 9405 Harstad موقعیت دارد.</p>
 <p>این مرکز دارای تالارهای نماز جداگانه برای مردان و زنان، صنف‌های درسی برای مکتب قرآن کریم، و فضاهای اجتماعی برای خانواده‌ها، جوانان و گفتگو با جامعه محلی هارستاد است. تمامی فعالیت‌ها بر پایه شفافیت، کار داوطلبانه، مدیریت دموکراتیک و احترام به ارزش‌های اسلامی و قوانین ناروی استوار است.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">رسالت اجتماعی ما</h4>
-<p><strong>مرکز فرهنگی نور هارستاد می‌خواهد فراتر از یک مکان عبادی باشد — پل ادغام، شمولیت و همبستگی اجتماعی.</strong></p>
+<p><strong>مرکز فرهنگی نور می‌خواهد فراتر از یک مکان عبادی باشد — پل ادغام، شمولیت و همبستگی اجتماعی.</strong></p>
 <ul style="margin:6px 0 12px;padding-inline-start:20px;line-height:1.9;">
   <li>تقویت ادغام و مشارکت فعال در جامعه ناروی.</li>
   <li>پیشگیری از انزوا، تنهایی و تبعیض.</li>
@@ -1101,10 +1110,10 @@
   <li>د ماشومانو، ځوانانو، ښځو او کورنیو لپاره د خوندي ناستو ځایونو برابرول.</li>
   <li>د زده‌کړې، رواني روغتیا او متقابل درناوي وده.</li>
 </ul>`,
-    ur: `<p>نور کلچرل سینٹر ہارسٹاڈ (Org.nr. 995 361 485) ایک غیر منافع بخش دینی و ثقافتی کمیونٹی مرکز ہے جو Strandgata 19, 9405 Harstad میں واقع ہے۔</p>
+    ur: `<p>نور کلچرل سینٹر (Org.nr. 995 361 485) ایک غیر منافع بخش دینی و ثقافتی کمیونٹی مرکز ہے جو Strandgata 19, 9405 Harstad میں واقع ہے۔</p>
 <p>اس مرکز میں خواتین اور مردوں کے لیے علیحدہ نماز ہال، قرآن اسکول کے لیے تدریسی کمرے، اور خاندانوں، نوجوانوں اور ہارسٹاڈ کی مقامی کمیونٹی کے ساتھ مکالمے کے لیے سماجی مشترکہ کمرے موجود ہیں۔ تمام سرگرمیاں شفافیت، رضاکارانہ خدمت، جمہوری انتظام اور اسلامی اقدار و نارویجن قوانین کے احترام پر مبنی ہیں۔</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">ہمارا سماجی مشن</h4>
-<p><strong>نور کلچرل سینٹر ہارسٹاڈ محض ایک دینی اجتماع گاہ سے بڑھ کر انضمام، شمولیت اور باہمی ربط کا مرکز بننا چاہتا ہے۔</strong></p>
+<p><strong>نور کلچرل سینٹر محض ایک دینی اجتماع گاہ سے بڑھ کر انضمام، شمولیت اور باہمی ربط کا مرکز بننا چاہتا ہے۔</strong></p>
 <p>ہم معاشرے کے ایک فعال رکن کے طور پر انضمام، شمولیت، تنوع اور ایک محفوظ مقامی کمیونٹی کے فروغ میں کردار ادا کرنا چاہتے ہیں۔ رضاکارانہ کام، تعلیم اور ثقافتی، سماجی و کھیلوں کی سرگرمیوں کے ذریعے ہمارے مقاصد ہیں:</p>
 <ul style="margin:6px 0 12px;padding-inline-start:20px;line-height:1.9;">
   <li>نارویجن معاشرے میں انضمام اور فعال شرکت کو فروغ دینا۔</li>
@@ -1117,7 +1126,7 @@
   <li>ایک جامع، متنوع اور پائیدار مقامی معاشرے کی تعمیر میں حصہ ڈالنا۔</li>
 </ul>
 <p>سرکاری اداروں، کاروباری طبقے، رضاکارانہ تنظیموں اور دیگر مقامی شراکت داروں کے تعاون سے نور کلچرل سینٹر پس منظر، ثقافت یا مذہب سے بالاتر ہو کر مثبت سماجی ترقی اور سب کے لیے یکساں مواقع پیدا کرنے کا خواہاں ہے۔</p>`,
-    so: `<p>Nor Kultursenter Harstad (Org.nr. 995 361 485) waa urur diimeed iyo dhaqameed aan faa'iido doon ahayn oo xaruntiisu tahay Strandgata 19, 9405 Harstad.</p>
+    so: `<p>Nor Kultursenter (Org.nr. 995 361 485) waa urur diimeed iyo dhaqameed aan faa'iido doon ahayn oo xaruntiisu tahay Strandgata 19, 9405 Harstad.</p>
 <p>Xaruntu waxay leedahay hoolal salaadeed oo u gaar ah dumarka iyo ragga, fasallo waxbarasho oo loogu talagalay Dugsiga Quraanka, iyo goobo bulsho oo ay ku kulmaan qoysaska, dhallinyarada iyo wada-hadalka bulshada deegaanka Harstad. Dhammaan hawlaha waxaa lagu dhisaa daahfurnaan, mutadawacnimo, maamul dimoqraadi ah iyo ixtiraamka qiyamka Islaamka iyo sharciga Norway.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Hadafkeenna Bulsho</h4>
 <p><strong>NOR Kultursenter Harstad waxay doonaysaa inay noqoto wax ka badan goob kulan diimeed – is-dhexgal, ka-qaybgal iyo wada-jir.</strong></p>
@@ -1133,7 +1142,7 @@
   <li>Ka qayb qaadashada bulsho loo dhan yahay, kala duwan oo waarta.</li>
 </ul>
 <p>Anagoo la kaashanayna hay'adaha dowladda, ganacsiga, ururrada mutadawaciinta iyo jilayaasha kale ee deegaanka, NOR Kultursenter waxay doonaysaa inay gacan ka geysato horumar bulsho oo togan isla markaana u abuurto fursado qof kasta, iyadoon loo eegin asalkiisa, dhaqankiisa ama diintiisa.</p>`,
-    tr: `<p>Nor Kultursenter Harstad (Org.nr. 995 361 485), Strandgata 19, 9405 Harstad adresinde faaliyet gösteren kâr amacı gütmeyen dinî ve kültürel bir topluluktur.</p>
+    tr: `<p>Nor Kultursenter (Org.nr. 995 361 485), Strandgata 19, 9405 Harstad adresinde faaliyet gösteren kâr amacı gütmeyen dinî ve kültürel bir topluluktur.</p>
 <p>Merkezde kadınlar ve erkekler için ayrı ibadet salonları, Kur'an Okulu için derslikler ile aileler, gençler ve Harstad yerel toplumuyla diyalog için sosyal ortak alanlar bulunmaktadır. Tüm faaliyetler şeffaflık, gönüllülük, demokratik yönetim ve hem İslami değerlere hem de Norveç yasalarına saygı ilkelerine dayanmaktadır.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Toplumsal Misyonumuz</h4>
 <p><strong>NOR Kultursenter Harstad, yalnızca dinî bir buluşma yeri olmanın ötesinde; uyum, kapsayıcılık ve birliktelik merkezi olmayı hedeflemektedir.</strong></p>
@@ -1149,7 +1158,7 @@
   <li>Kapsayıcı, çeşitliliğe açık ve sürdürülebilir bir yerel topluma katkıda bulunmak.</li>
 </ul>
 <p>Kamu kurumları, iş dünyası, gönüllü kuruluşlar ve diğer yerel paydaşlarla iş birliği içinde NOR Kultursenter, kökeni, kültürü ve dini ne olursa olsun herkes için olumlu bir toplumsal gelişime katkı sunmayı ve fırsatlar oluşturmayı hedeflemektedir.</p>`,
-    ku: `<p>Nor Kultursenter Harstad (Org.nr. 995 361 485) civakeke olî û çandî ya ne-qezenc e ku navnîşana wê li Strandgata 19, 9405 Harstad e.</p>
+    ku: `<p>Nor Kultursenter (Org.nr. 995 361 485) civakeke olî û çandî ya ne-qezenc e ku navnîşana wê li Strandgata 19, 9405 Harstad e.</p>
 <p>Navend xwedî salonên nimêjê yên cuda ji bo jin û mêran, polên xwendinê ji bo Dibistana Quranê, û cihên civakî yên hevpar ji bo malbat, ciwan û diyaloga bi civaka herêmî ya Harstadê re ye. Hemû çalakî li ser zelalî, dilxwazî, rêveberiya demokratîk û rêzgirtina hem li nirxên Îslamî û hem jî li qanûnên Norwêcê hatine avakirin.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Erka Me ya Civakî</h4>
 <p><strong>NOR Kultursenter Harstad dixwaze ji cihê civîna olî wêdetir bibe – navendeke tevlîbûn, hevgirtin û hevbeşiyê.</strong></p>
@@ -1467,18 +1476,18 @@
     }
   ];
 
-  const DEFAULT_EID_PRAYER_LOC = {"nb": "Nor Kultursenter Harstad (Strandgata 19)", "en": "Nor Kultursenter Harstad (Strandgata 19)", "ar": "مسجد مركز نور الثقافي – هارستاد (Strandgata 19)", "so": "Masaajidka Nor Kultursenter Harstad (Strandgata 19)", "tr": "Nor Kultursenter Harstad Camii (Strandgata 19)", "ku": "Mizgefta Nor Kultursenter Harstad (Strandgata 19)", "ur": "مسجد نور کلچرل سینٹر ہارسٹاڈ (Strandgata 19)", "fa": "مسجد مرکز فرهنگی نور هارستاد (Strandgata 19)", "ps": "د هارسټاډ نور کلتوري مرکز جومات (Strandgata 19)"};
+  const DEFAULT_EID_PRAYER_LOC = {"nb": "Nor Kultursenter (Strandgata 19)", "en": "Nor Kultursenter (Strandgata 19)", "ar": "مسجد مركز نور الثقافي (Strandgata 19)", "so": "Masaajidka Nor Kultursenter (Strandgata 19)", "tr": "Nor Kultursenter Camii (Strandgata 19)", "ku": "Mizgefta Nor Kultursenter (Strandgata 19)", "ur": "مسجد نور کلچرل سینٹر (Strandgata 19)", "fa": "مسجد مرکز فرهنگی نور (Strandgata 19)", "ps": "نور کلتوري مرکز جومات (Strandgata 19)"};
 
-  const DEFAULT_EID_GREETING = {"nb": "Eid Mubarak! Nor Kultursenter Harstad ønsker deg og din familie en gledelig og velsignet Eid fylt med fred, glede og fellesskap. Taqabbal Allahu minna wa minkum!", "en": "Eid Mubarak! Nor Kultursenter Harstad wishes you and your family a joyful and blessed Eid filled with peace, happiness, and unity. Taqabbal Allahu minna wa minkum!", "ar": "عيد مبارك! يتقدّم مركز نور الثقافي – هارستاد بأطيب التهاني والتبريكات لكم ولأسركم الكريمة، تقبّل الله منّا ومنكم صالح الأعمال وأعاده علينا وعليكم بالخير والبركة.", "so": "Ciid Mubaarak! Nor Kultursenter Harstad waxay adiga iyo qoyskaaga idiin rajaynaysaa Ciid farxad, nabad iyo barako leh. Taqabbal Allaahu minnaa wa minkum!", "tr": "Bayramınız Mübarek Olsun! Nor Kultursenter Harstad olarak sizlere ve sevdiklerinize huzur, sağlık ve bereket dolu nice güzel bayramlar dileriz.", "ku": "Cejna we pîroz be! Nor Kultursenter Harstad ji we û malbata we re cejneke xweş û tijî aramî, şadî û bereket dixwaze.", "ur": "عید مبارک! نور کلچرل سینٹر ہارسٹاڈ کی جانب سے آپ اور آپ کے اہلِ خانہ کو دلی عید مبارک۔ اللہ تعالیٰ ہماری اور آپ کی عبادات قبول فرمائے۔", "fa": "عید سعید فطر مبارک! مرکز فرهنگی نور هارستاد فرا رسیدن عید پر برکت را به شما و خانواده گرامی تبریک عرض می‌نماید. طاعات و عباداتتان قبول درگاه حق باد.", "ps": "اختر مو مبارک شه! د هارسټاډ نور کلتوري مرکز تاسو او ستاسو درنې کورنۍ ته د نېکمرغه اختر مبارکي وايي. الله دې ستاسو عبادتونه قبول کړي."};
+  const DEFAULT_EID_GREETING = {"nb": "Eid Mubarak! Nor Kultursenter ønsker deg og din familie en gledelig og velsignet Eid fylt med fred, glede og fellesskap. Taqabbal Allahu minna wa minkum!", "en": "Eid Mubarak! Nor Kultursenter wishes you and your family a joyful and blessed Eid filled with peace, happiness, and unity. Taqabbal Allahu minna wa minkum!", "ar": "عيد مبارك! يتقدّم مركز نور الثقافي بأطيب التهاني والتبريكات لكم ولأسركم الكريمة، تقبّل الله منّا ومنكم صالح الأعمال وأعاده علينا وعليكم بالخير والبركة.", "so": "Ciid Mubaarak! Nor Kultursenter waxay adiga iyo qoyskaaga idiin rajaynaysaa Ciid farxad, nabad iyo barako leh. Taqabbal Allaahu minnaa wa minkum!", "tr": "Bayramınız Mübarek Olsun! Nor Kultursenter olarak sizlere ve sevdiklerinize huzur, sağlık ve bereket dolu nice güzel bayramlar dileriz.", "ku": "Cejna we pîroz be! Nor Kultursenter ji we û malbata we re cejneke xweş û tijî aramî, şadî û bereket dixwaze.", "ur": "عید مبارک! نور کلچرل سینٹر کی جانب سے آپ اور آپ کے اہلِ خانہ کو دلی عید مبارک۔ اللہ تعالیٰ ہماری اور آپ کی عبادات قبول فرمائے۔", "fa": "عید سعید فطر مبارک! مرکز فرهنگی نور فرا رسیدن عید پر برکت را به شما و خانواده گرامی تبریک عرض می‌نماید. طاعات و عباداتتان قبول درگاه حق باد.", "ps": "اختر مو مبارک شه! نور کلتوري مرکز تاسو او ستاسو درنې کورنۍ ته د نېکمرغه اختر مبارکي وايي. الله دې ستاسو عبادتونه قبول کړي."};
 
   const DEFAULT_RAMADAN_TARAWEEH = {"nb": "Taraweeh-bønn avholdes i moskeen rett etter Isha hver kveld i Ramadan.", "en": "Taraweeh prayers are held at the mosque immediately after Isha every night of Ramadan.", "ar": "تُقام صلاة التراويح في المسجد مباشرةً بعد صلاة العشاء طوال ليالي شهر رمضان المبارك.", "so": "Salaadda Taraawiixda waxaa lagu tukadaa masaajidka isla marka Cishe laga baxo habeen walba oo Ramadaan ah.", "tr": "Teravih namazı Ramazan boyunca her akşam yatsı namazının hemen ardından camimizde kılınmaktadır.", "ku": "Nimêja Terawîhê her şev di meha Remezanê de rasterast piştî nimêja Îşayê li mizgeftê tê kirin.", "ur": "رمضان المبارک کی ہر رات مسجد میں نمازِ عشاء کے فوراً بعد نمازِ تراویح ادا کی جاتی ہے۔", "fa": "نماز تراویح در تمام شب‌های ماه مبارک رمضان بلافاصله پس از نماز عشاء در مسجد اقامه می‌شود.", "ps": "د رمضان المبارک په ټولو شپو کې د ماخستن له لمانځه سمدستي وروسته په جومات کې د تراویح لمونځ ادا کېږي."};
 
-  const DEFAULT_RAMADAN_WELCOME = {"nb": "Ramadan Mubarak! Nor Kultursenter Harstad ønsker deg og din familie en velsignet måned fylt med fred, bønn, fellesskap og barakah.", "en": "Ramadan Mubarak! Nor Kultursenter Harstad wishes you and your family a blessed month filled with peace, devotion, and community.", "ar": "رمضان مبارك! يرحّب بكم مركز نور الثقافي – هارستاد ويسأل الله أن يجعله شهر خير وبركة وطمأنينة لكم ولأسركم الكريمة.", "so": "Ramadaan Mubaarak! Nor Kultursenter Harstad waxay adiga iyo qoyskaaga idiin rajaynaysaa bil barakaysan oo nabad iyo cibaado leh.", "tr": "Ramazan Mübarek! Nor Kultursenter Harstad olarak sizlere ve ailenize huzur, bereket ve mağfiret dolu mübarek bir Ramazan dileriz.", "ku": "Remezana we pîroz be! Nor Kultursenter Harstad ji we û malbata we re meheke pîroz û tijî aramî û bereket dixwaze.", "ur": "رمضان مبارک! نور کلچرل سینٹر ہارسٹاڈ آپ اور آپ کے خاندان کو رحمت، مغفرت اور برکتوں بھرے مہینے کی دلی مبارکباد پیش کرتا ہے۔", "fa": "رمضان مبارک! مرکز فرهنگی نور هارستاد فرا رسیدن ماه پر برکت رمضان را به شما و خانواده محترمتان صمیمانه تبریک می‌گوید.", "ps": "رمضان مو مبارک شه! د هارسټاډ نور کلتوري مرکز تاسو او ستاسو درنې کورنۍ ته د برکت، رحمت او سولې میاشت هیله کوي."};
+  const DEFAULT_RAMADAN_WELCOME = {"nb": "Ramadan Mubarak! Nor Kultursenter ønsker deg og din familie en velsignet måned fylt med fred, bønn, fellesskap og barakah.", "en": "Ramadan Mubarak! Nor Kultursenter wishes you and your family a blessed month filled with peace, devotion, and community.", "ar": "رمضان مبارك! يرحّب بكم مركز نور الثقافي ويسأل الله أن يجعله شهر خير وبركة وطمأنينة لكم ولأسركم الكريمة.", "so": "Ramadaan Mubaarak! Nor Kultursenter waxay adiga iyo qoyskaaga idiin rajaynaysaa bil barakaysan oo nabad iyo cibaado leh.", "tr": "Ramazan Mübarek! Nor Kultursenter olarak sizlere ve ailenize huzur, bereket ve mağfiret dolu mübarek bir Ramazan dileriz.", "ku": "Remezana we pîroz be! Nor Kultursenter ji we û malbata we re meheke pîroz û tijî aramî û bereket dixwaze.", "ur": "رمضان مبارک! نور کلچرل سینٹر آپ اور آپ کے خاندان کو رحمت، مغفرت اور برکتوں بھرے مہینے کی دلی مبارکباد پیش کرتا ہے۔", "fa": "رمضان مبارک! مرکز فرهنگی نور فرا رسیدن ماه پر برکت رمضان را به شما و خانواده محترمتان صمیمانه تبریک می‌گوید.", "ps": "رمضان مو مبارک شه! نور کلتوري مرکز تاسو او ستاسو درنې کورنۍ ته د برکت، رحمت او سولې میاشت هیله کوي."};
 
   const DEFAULT_MEMBERSHIP_FROZEN_NOTICE = {"nb": "Tjenesten er midlertidig deaktivert inntil de juridiske prosedyrene for tjenesten er ferdigstilt.", "en": "This service is temporarily disabled until the legal procedures for the service are finalized.", "ar": "الخدمة معطّلة لحين تسوية الإجراءات القانونية للخدمة.", "so": "Adeeggan si ku-meel-gaar ah ayaa loo joojiyay ilaa inta laga dhammaystirayo habraacyada sharciga ah ee adeegga.", "tr": "Hizmet, yasal prosedürler tamamlanıncaya kadar geçici olarak devre dışı bırakılmıştır.", "ku": "Ev xizmet heta ku rêkarên qanûnî yên xizmetê werin temamkirin bi demkî hatiye rawestandin.", "ur": "یہ سروس قانونی کارروائی مکمل ہونے تک عارضی طور پر معطل ہے۔", "fa": "این خدمت تا تکمیل مراحل قانونی مربوطه به‌طور موقت غیرفعال است.", "ps": "دا خدمت د قانوني پړاوونو تر بشپړېدو پورې په لنډمهاله توګه تړل شوی دی."};
 
   const DEFAULT_JANAZAH_CONFIG = {
-    coordinator: "Nor Kultursenter Harstad – Janazah-komité",
+    coordinator: "Nor Kultursenter – Janazah-komité",
     phone: "+47 900 00 000",
     email: "post@norkultursenter.no",
     cemeteryNote: {
@@ -1497,15 +1506,15 @@
 
   const DEFAULT_MOSQUE_RENOVATION = {
     visionIntro: {
-      nb: "Målet med helhetsoppgraderingen av Nor Kultursenter Harstad (Strandgata 19) er å forvandle bygget til en moderne, energieffektiv, trygg og fullstendig tilrettelagt moské og kultursenter for alle generasjoner – med respekt for byggets historiske arkitektur i Harstad sentrum.",
-      en: "The goal of the comprehensive renovation of Nor Kultursenter Harstad (Strandgata 19) is to transform the building into a modern, energy-efficient, safe, and fully accessible mosque and community center for all generations, while honoring its historic character in central Harstad.",
+      nb: "Målet med helhetsoppgraderingen av Nor Kultursenter (Strandgata 19) er å forvandle bygget til en moderne, energieffektiv, trygg og fullstendig tilrettelagt moské og kultursenter for alle generasjoner – med respekt for byggets historiske arkitektur i Harstad sentrum.",
+      en: "The goal of the comprehensive renovation of Nor Kultursenter (Strandgata 19) is to transform the building into a modern, energy-efficient, safe, and fully accessible mosque and community center for all generations, while honoring its historic character in central Harstad.",
       ar: "تهدف خطة الصيانة والتطوير الشاملة لمقر مركز نور الثقافي ومسجده في هارستاد (Strandgata 19) إلى تحويل المبنى بالكامل إلى مسجد ومركز ثقافي عصري، دافئ، موفّر للطاقة، وآمن ومُهيّأ لجميع الأجيال وذوي الاحتياجات الخاصة، مع الحفاظ على الطابع التاريخي العريق للمبنى في قلب المدينة.",
-      ur: "نور کلچرل سینٹر ہارسٹاڈ (Strandgata 19) کی جامع مرمت و تزئین کا مقصد اس عمارت کو تمام نسلوں کے لیے ایک جدید، محفوظ، گرم اور توانائی بچانے والی مسجد اور کمیونٹی سینٹر میں تبدیل کرنا ہے۔",
-      fa: "هدف از بازسازی کامل مرکز فرهنگی نور هارستاد (Strandgata 19) تبدیل این ساختمان تاریخی به مسجدی مدرن، گرم، ایمن، کم‌مصرف و مجهز برای همه نسل‌هاست.",
+      ur: "نور کلچرل سینٹر (Strandgata 19) کی جامع مرمت و تزئین کا مقصد اس عمارت کو تمام نسلوں کے لیے ایک جدید، محفوظ، گرم اور توانائی بچانے والی مسجد اور کمیونٹی سینٹر میں تبدیل کرنا ہے۔",
+      fa: "هدف از بازسازی کامل مرکز فرهنگی نور (Strandgata 19) تبدیل این ساختمان تاریخی به مسجدی مدرن، گرم، ایمن، کم‌مصرف و مجهز برای همه نسل‌هاست.",
       ps: "د هارسټاد نور کلتوري مرکز (Strandgata 19) د بشپړې بیارغونې موخه دا ده چې دا تاریخي ودانۍ د ټولو نسلونو لپاره پر عصري، ګرم، خوندي او معیاري جومات او مرکز بدله شي.",
-      so: "Ujeeddada dayactirka guud ee Nor Kultursenter Harstad (Strandgata 19) waa in dhismaha loo beddelo masjid casri ah, diirran, ammaan ah oo u adeega dhammaan jiilasha bulshada Harstad.",
-      tr: "Nor Kultursenter Harstad'ın (Strandgata 19) kapsamlı bakım ve yenileme projesinin amacı, tarihî dokuyu koruyarak binayı tüm nesiller için modern, enerji verimli, güvenli ve engelsiz bir cami ve kültür merkezine dönüştürmektir.",
-      ku: "Armanca nûjenkirin û parastina giştî ya Nor Kultursenter Harstad (Strandgata 19) ew e ku avahî bibe mizgeft û navendeke çandî ya nûjen, germ, ewle û guncav ji bo hemû nifşan."
+      so: "Ujeeddada dayactirka guud ee Nor Kultursenter (Strandgata 19) waa in dhismaha loo beddelo masjid casri ah, diirran, ammaan ah oo u adeega dhammaan jiilasha bulshada Harstad.",
+      tr: "Nor Kultursenter'ın (Strandgata 19) kapsamlı bakım ve yenileme projesinin amacı, tarihî dokuyu koruyarak binayı tüm nesiller için modern, enerji verimli, güvenli ve engelsiz bir cami ve kültür merkezine dönüştürmektir.",
+      ku: "Armanca nûjenkirin û parastina giştî ya Nor Kultursenter (Strandgata 19) ew e ku avahî bibe mizgeft û navendeke çandî ya nûjen, germ, ewle û guncav ji bo hemû nifşan."
     },
     interiorPlanImage: "",
     interiorDesc: {
@@ -1779,15 +1788,15 @@
         ku: "Rapora Salane ya 2026 – Çalakî û Serkeftin"
       },
       summary: {
-        nb: "Samlet årsberetning for Nor Kultursenter Harstad (Org.nr. 995 361 485): barne- og ungdomsarbeid, Koranskolen, integrering og lokal samfunnsinnsats.",
-        en: "Comprehensive annual activity report for Nor Kultursenter Harstad (Org. no. 995 361 485): youth programs, Quran School, integration, and community work.",
+        nb: "Samlet årsberetning for Nor Kultursenter (Org.nr. 995 361 485): barne- og ungdomsarbeid, Koranskolen, integrering og lokal samfunnsinnsats.",
+        en: "Comprehensive annual activity report for Nor Kultursenter (Org. no. 995 361 485): youth programs, Quran School, integration, and community work.",
         ar: "التقرير السنوي الشامل لمركز نور الثقافي بهارستاد (Org.nr. 995 361 485): برامج الأطفال والشباب، مدرسة القرآن، الاندماج، والعمل التطوعي والمجتمعي.",
-        ur: "نور کلچرل سینٹر ہارسٹاڈ کی سالانہ کارکردگی، قرآن اسکول، نوجوانوں اور سماجی سرگرمیوں کا خلاصہ۔",
-        fa: "گزارش جامع سالانه مرکز فرهنگی نور هارستاد شامل مکتب قرآن، جوانان، ادغام و فعالیت‌های اجتماعی.",
+        ur: "نور کلچرل سینٹر کی سالانہ کارکردگی، قرآن اسکول، نوجوانوں اور سماجی سرگرمیوں کا خلاصہ۔",
+        fa: "گزارش جامع سالانه مرکز فرهنگی نور شامل مکتب قرآن، جوانان، ادغام و فعالیت‌های اجتماعی.",
         ps: "د هارسټاد نور کلتوري مرکز کلنی راپور چې د قرآن مدرسه، ځوانان او ټولنیز فعالیتونه رانغاړي.",
-        so: "Warbixinta guud ee sannadka ee Nor Kultursenter Harstad: Dugsiga Quraanka, dhallinyarada iyo is-dhexgalka.",
-        tr: "Nor Kultursenter Harstad (Org.nr. 995 361 485) yıllık faaliyet özeti: Kur'an Okulu, gençlik, uyum ve topluluk çalışmaları.",
-        ku: "Rapora giştî ya salane ya Nor Kultursenter Harstad: Dibistana Quranê, ciwan û çalakiyên civakî."
+        so: "Warbixinta guud ee sannadka ee Nor Kultursenter: Dugsiga Quraanka, dhallinyarada iyo is-dhexgalka.",
+        tr: "Nor Kultursenter (Org.nr. 995 361 485) yıllık faaliyet özeti: Kur'an Okulu, gençlik, uyum ve topluluk çalışmaları.",
+        ku: "Rapora giştî ya salane ya Nor Kultursenter: Dibistana Quranê, ciwan û çalakiyên civakî."
       }
     },
     {
@@ -2910,7 +2919,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.81" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.82" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3902,7 +3911,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=11.81";
+      lnk.href = "css/admin-panel.css?v=11.82";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3913,12 +3922,12 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=11.81")
+          : loadScript("js/firebase-cloud-ext.js?v=11.82")
       );
     };
     // Load cloud storage extension in parallel WITHOUT blocking Admin Panel paint!
     loadCloudExt().catch(() => {});
-    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.81").then((okPanel) => {
+    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.82").then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;
