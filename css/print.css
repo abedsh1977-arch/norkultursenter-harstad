@@ -812,3 +812,22 @@ html[lang="ar"] .nks-print-head-title {
   page-break-after: avoid !important;
   break-after: avoid !important;
 }
+
+/* --- nks-v11.65-strict-rtl-ltr-bidi-isolation-and-bylaws-roman-badge --- */
+bdi[dir="ltr"],
+.nks-ltr-iso {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  display: inline-block;
+}
+.bylaw-roman-badge {
+  display: inline-block;
+  padding: 0 6px;
+  margin-inline-end: 6px;
+  border: 0.9pt solid #c99738;
+  border-radius: 4px;
+  font-size: 9.2pt;
+  font-weight: 800;
+  color: #0b2239;
+  background: #ffffff;
+}

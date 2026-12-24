@@ -1,0 +1,40 @@
+NOR KULTURSENTER HARSTAD — UNIVERSAL RTL BIDI FIX FOR ALL DOCUMENTS + BYLAWS RTL HEADINGS + CMS LIVE PREVIEW & JSON BACKUP (v11.65)
+=========================================================================================================================================
+Total files: 25 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new & fixed in v11.65:
+ 1. UNIVERSAL RTL BIDI ISOLATION ACROSS ALL ISSUED DOCUMENTS (ar, ur, fa, ps):
+    - js/auth-admin.js: Added idempotent U.isolateLtrTokens() (\u2066..\u2069) & U.isolateLtrHtml() (<bdi dir='ltr'>) protecting Org.nr. (995 361 485), phones, dates, emails, URLs, prayer times, and Norwegian addresses from BiDi reversal.
+    - js/app.js, js/greetings-page.js, js/admin-mod-community.js, css/print.css: Applied RTL BiDi isolation across buildPrintLayoutHtml(), buildEncyclopediaBookletHtml(), exportPrintRootAsA4Pdf(), buildMonthlyPrayerA4PdfBlob(), renderMonthlyPlanModal(), shareGreetingCardPng(), greetings.html print, and Members Print report + custom brandLogo across all Canvas PDFs.
+ 2. FIXED BYLAWS RTL CHAPTER HEADINGS & CLAUSES (js/app.js + css/nks-overrides.css + css/print.css):
+    - Root cause: `dir='auto'` on Bylaws <h4> and clauses caused leading Roman numerals (I..IX) and 'NKS' to flip RTL headings/clauses to left-to-right.
+    - Fix: Added formatBylawsHeadingHtml() isolating Roman numerals inside <bdi dir='ltr' class='bylaw-roman-badge'>, explicit dir='rtl'/'ltr' + text-align:start + logical margin-inline-start on screen and in PDF print (also applying cms.bylawsOverrides in printBylawsFallbackPdf!).
+ 3. CMS LIVE PREVIEW BUTTONS & SUPER-ADMIN siteCms JSON BACKUP/RESTORE (js/admin-cms.js + js/app.js + css/nks-overrides.css — ALL 9 LANGS):
+    - Added '👁️ Live Preview' button next to every section in adm-cms opening the visitor modal directly above the Admin Panel (.modal-backdrop.is-cms-preview).
+    - Added Super-Admin one-click Export & validated Import for standalone siteCms JSON backup in the adm-cms top banner.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

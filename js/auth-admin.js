@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "11.64";
+  window.__NKS_VER_AUTH = "11.65";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -44,12 +44,44 @@
     return localStorage.getItem("nks_lang") || "nb";
   }
 
+  const NKS_LTR_TOKEN_RE = /(?:https?:\/\/[^\s<>"'\)]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|(?:Strandgata|Skolegata)\s+\d+[A-Za-z]?(?:\s+[A-Za-z])?(?:,\s*\d{4}\s+Harstad)?|\+\d{1,3}[\s-]?\d{2,4}(?:[\s-]\d{2,4}){1,3}|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}\.\d{1,2}\.\d{2,4}\b|\b\d{2,4}(?:[\s.]\d{2,5}){1,3}\b|\b\d{1,3}:\d{1,3}(?:[–-]\d{1,3})?\b|±\d+)/g;
+
+  function isolateLtrTokens(str) {
+    const raw = String(str == null ? "" : str);
+    if (!raw) return "";
+    const cleaned = raw.replace(/[\u2066\u2069]/g, "");
+    return cleaned.replace(NKS_LTR_TOKEN_RE, (m) => `\u2066${m}\u2069`);
+  }
+
+  function isolateLtrHtml(htmlStr) {
+    const s = String(htmlStr == null ? "" : htmlStr);
+    if (!s) return "";
+    const parts = s.split(/(<[^>]+>)/g);
+    let skipDepth = 0;
+    return parts.map((seg) => {
+      if (!seg) return "";
+      if (seg.startsWith("<")) {
+        if (/^<(?:bdi|code|pre|script|style|svg)\b/i.test(seg) && !/\/>$/.test(seg)) skipDepth++;
+        else if (/^<\/(?:bdi|code|pre|script|style|svg)\b/i.test(seg)) skipDepth = Math.max(0, skipDepth - 1);
+        return seg;
+      }
+      if (skipDepth > 0) return seg;
+      const cleaned = seg.replace(/[\u2066\u2069]/g, "");
+      return cleaned.replace(NKS_LTR_TOKEN_RE, (m) => `<bdi dir="ltr" class="nks-ltr-iso">\u2066${m}\u2069</bdi>`);
+    }).join("");
+  }
+
   function tMain(key) {
     const l = getLang();
     const ov = STORE && STORE.settings && STORE.settings.siteCms && STORE.settings.siteCms.textOverrides && STORE.settings.siteCms.textOverrides.i18n && STORE.settings.siteCms.textOverrides.i18n[key];
-    if (ov && typeof ov === "object" && ov[l] && String(ov[l]).trim()) return String(ov[l]);
-    return (window.NKS_I18N && window.NKS_I18N[l] && window.NKS_I18N[l][key]) ||
-           (window.NKS_I18N && window.NKS_I18N.nb && window.NKS_I18N.nb[key]) || key;
+    let val = (ov && typeof ov === "object" && ov[l] && String(ov[l]).trim())
+      ? String(ov[l])
+      : ((window.NKS_I18N && window.NKS_I18N[l] && window.NKS_I18N[l][key]) ||
+         (window.NKS_I18N && window.NKS_I18N.nb && window.NKS_I18N.nb[key]) || key);
+    if (isRtlCode(l) && (key === "footerOrgNr" || key === "footerEmail" || key === "footerAddress")) {
+      val = isolateLtrTokens(val);
+    }
+    return val;
   }
 
   function tAdm(key) {
@@ -2746,7 +2778,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.64" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.65" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3718,7 +3750,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=11.64";
+      lnk.href = "css/admin-panel.css?v=11.65";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3729,11 +3761,11 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=11.64")
+          : loadScript("js/firebase-cloud-ext.js?v=11.65")
       );
     };
     _adminPanelLoadPromise = Promise.all([
-      loadScript("js/admin-panel.js?v=11.64"),
+      loadScript("js/admin-panel.js?v=11.65"),
       loadCloudExt()
     ]).then(([okPanel]) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
@@ -3832,7 +3864,7 @@
   window.__NKS_ADM_BRIDGE = {
     LANGS, STORE, getStore: () => STORE, ADMIN_PERMISSION_DEFS, ALL_TAB_KEYS, DEFAULT_GREETINGS, DEFAULT_GALLERY_PHOTOS, DEFAULT_JANAZAH_CONFIG, normalizeGalleryCategory, mergeGallerySafe, restoreDefaultGalleryPhotos, cleanupGallerySmart, markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice, logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive, cleanupOrphanCloudUrls,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
-    clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
+    clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, isolateLtrTokens, isolateLtrHtml, formatTranslateWarning,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
     hydrateCommunityToolsDefaults, importMembersSpreadsheet, isLoggedIn, DEFAULT_BOARD_COMMITTEES, getBoardCommitteeByKey, isDeputyBoardMember, isGenericBoardPlaceholderName, isRtlCode, isSafeHttpsUrl,
     isSuperAdmin, logAdminAction, mergeVisibility, normalizeNorwayPhone, openModalById, parseNorwegianFnr,
@@ -4451,7 +4483,7 @@
   };
 
   window.NKS_UTILS = {
-    LANGS, DEFAULT_BOARD_COMMITTEES, getBoardCommitteeByKey, isDeputyBoardMember, isRtlCode, getLang, tMain, tAdm, pickLang, escapeHtml, getHarstadTodayISO, safeMediaUrl, normalizeGalleryCategory, sanitizeUrl, sanitizeHtml, sanitizeVideoEmbedUrl, sanitizePublicSettings, sanitizeCsvCell, isSafeHttpsUrl,
+    LANGS, DEFAULT_BOARD_COMMITTEES, getBoardCommitteeByKey, isDeputyBoardMember, isRtlCode, getLang, tMain, tAdm, pickLang, escapeHtml, isolateLtrTokens, isolateLtrHtml, getHarstadTodayISO, safeMediaUrl, normalizeGalleryCategory, sanitizeUrl, sanitizeHtml, sanitizeVideoEmbedUrl, sanitizePublicSettings, sanitizeCsvCell, isSafeHttpsUrl,
     parseNorwegianFnr, isAtLeast18, wasRegisteredBefore15,
     normalizeNorwayPhone, applyLogoWatermark, needsOverlayWatermark, watermarkImgHtml, autoTranslateToAllLangs, translateOneLang, translateBatchOneLang, getLastTranslateReport, resetTranslateReport, formatTranslateWarning,
     ABOUT_CENTER_I18N, looksLikeNorwegianAbout,

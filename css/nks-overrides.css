@@ -7821,3 +7821,38 @@ html[data-theme="dark"] .qibla-heading-badge.is-aligned {
 html[data-theme="dark"] #qibla-live-status {
   color: #6ee7b7 !important;
 }
+
+/* --- nks-v11.65-cms-live-preview-overlay-bidi-isolation-and-bylaws-rtl --- */
+.modal-backdrop.is-cms-preview {
+  z-index: 2600 !important;
+}
+bdi[dir="ltr"],
+.nks-ltr-iso {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+.bylaw-sublist {
+  margin: 4px 0 10px !important;
+  margin-inline-start: 22px !important;
+  padding: 0 !important;
+}
+.bylaw-roman-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  padding: 1px 7px;
+  margin-inline-end: 7px;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #0b2239;
+  background: #fdf6e4;
+  border: 1px solid #d4b062;
+  vertical-align: middle;
+}
+html[data-theme="dark"] .bylaw-roman-badge {
+  background: #1a3552 !important;
+  color: #f6dc9b !important;
+  border-color: #c99738 !important;
+}
