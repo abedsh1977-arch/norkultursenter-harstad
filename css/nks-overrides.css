@@ -9329,16 +9329,16 @@ html[data-ramadan-theme="emerald_light"] .wisdom-box {
   box-shadow: 0 4px 18px rgba(7, 20, 36, 0.26);
 }
 .ramadan-site-banner.is-theme-navy {
-  background-image: url('../images/ramadan-site-navy.webp?v=11.78') !important;
+  background-image: url('../images/ramadan-site-navy.webp?v=11.79') !important;
   color: #f6dc9b;
 }
 .ramadan-site-banner.is-theme-emerald {
-  background-image: url('../images/ramadan-site-emerald.webp?v=11.78') !important;
+  background-image: url('../images/ramadan-site-emerald.webp?v=11.79') !important;
   color: #fff8e6;
   border-bottom-color: #c99738;
 }
 .ramadan-site-banner.is-theme-pearl {
-  background-image: url('../images/ramadan-site-pearl.webp?v=11.78') !important;
+  background-image: url('../images/ramadan-site-pearl.webp?v=11.79') !important;
   color: #0b2239;
   border-bottom-color: #c99738;
 }
@@ -9915,21 +9915,21 @@ html[data-theme="dark"] .gs-tpl-thumb.is-active {
 /* 4. BESPOKE LUXURY PRAYER & WEATHER CARD BACKGROUNDS FOR ALL 4 SEASONAL THEMES */
 html[data-ramadan-theme="navy_royal"] .prayer-card {
   background-color: #0b1c36 !important;
-  background-image: linear-gradient(180deg, rgba(8, 19, 38, 0.28) 0%, rgba(8, 19, 38, 0.16) 50%, rgba(8, 19, 38, 0.32) 100%), url('../images/prayer-bg-navy.webp?v=11.78') !important;
+  background-image: linear-gradient(180deg, rgba(8, 19, 38, 0.28) 0%, rgba(8, 19, 38, 0.16) 50%, rgba(8, 19, 38, 0.32) 100%), url('../images/prayer-bg-navy.webp?v=11.79') !important;
   background-size: 100% 100% !important;
   background-position: center !important;
   border: 1.5px solid #d4a84e !important;
 }
 html[data-ramadan-theme="emerald_light"] .prayer-card {
   background-color: #0b4125 !important;
-  background-image: linear-gradient(180deg, rgba(7, 45, 25, 0.25) 0%, rgba(7, 45, 25, 0.14) 50%, rgba(7, 45, 25, 0.28) 100%), url('../images/prayer-bg-emerald.webp?v=11.78') !important;
+  background-image: linear-gradient(180deg, rgba(7, 45, 25, 0.25) 0%, rgba(7, 45, 25, 0.14) 50%, rgba(7, 45, 25, 0.28) 100%), url('../images/prayer-bg-emerald.webp?v=11.79') !important;
   background-size: 100% 100% !important;
   background-position: center !important;
   border: 1.5px solid #d4a84e !important;
 }
 html[data-ramadan-theme="eid_emerald"] .prayer-card {
   background-color: #07443b !important;
-  background-image: linear-gradient(180deg, rgba(5, 48, 41, 0.24) 0%, rgba(5, 48, 41, 0.12) 50%, rgba(5, 48, 41, 0.28) 100%), url('../images/prayer-bg-eid.webp?v=11.78') !important;
+  background-image: linear-gradient(180deg, rgba(5, 48, 41, 0.24) 0%, rgba(5, 48, 41, 0.12) 50%, rgba(5, 48, 41, 0.28) 100%), url('../images/prayer-bg-eid.webp?v=11.79') !important;
   background-size: 100% 100% !important;
   background-position: center !important;
   border: 1.5px solid #e5c16c !important;
@@ -9937,7 +9937,7 @@ html[data-ramadan-theme="eid_emerald"] .prayer-card {
 /* Luminous Pearl Ivory Prayer Card — Full High-Contrast Dark Ink Adaptation (WCAG AA+) */
 html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card {
   background-color: #f9f5eb !important;
-  background-image: url('../images/prayer-bg-pearl.webp?v=11.78') !important;
+  background-image: url('../images/prayer-bg-pearl.webp?v=11.79') !important;
   background-size: 100% 100% !important;
   background-position: center !important;
   border: 1.5px solid #c99738 !important;
@@ -9988,4 +9988,146 @@ html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .btn
 /* 5. SQUARE (1:1) PREVIEW FRAME IN GREETING CARD STUDIO */
 .gs-canvas-frame.is-square {
   max-width: 360px;
+}
+
+/* --- nks-v11.79-eid-bar-actions-today-row-fitr-program-strips-and-studio-controls --- */
+.epb-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.epb-act-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(253, 230, 138, 0.55);
+  color: #fffbeb !important;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.14s ease;
+}
+.epb-act-btn:hover {
+  background: rgba(217, 169, 60, 0.36);
+  transform: translateY(-1px);
+}
+.epb-act-btn.is-wa {
+  background: rgba(22, 163, 74, 0.28);
+  border-color: rgba(134, 239, 172, 0.65);
+}
+.epb-act-btn.is-wa:hover {
+  background: rgba(22, 163, 74, 0.44);
+}
+.btn-ram-today-wa {
+  background: rgba(236, 253, 245, 0.94) !important;
+  color: #065f46 !important;
+  border-color: #6ee7b7 !important;
+  font-weight: 700 !important;
+}
+/* Today Row Highlight inside Ramadan Modal (Screen ONLY) */
+.ram-prayer-table tr.is-ram-today {
+  background: rgba(253, 230, 138, 0.55) !important;
+  outline: 2px solid #c99738;
+  outline-offset: -2px;
+}
+.ram-today-pill {
+  display: inline-block;
+  margin-inline-start: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #0F513D;
+  color: #fffbeb;
+  font-size: 0.67rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
+/* Optional Community Iftar / Qiyam Program Strip (Screen ONLY) */
+.ram-program-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 10px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #eefaf4 0%, #fffdf6 100%);
+  border: 1.5px solid #8ac3a9;
+  color: #0b3b2d;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+/* Smart Zakat al-Fitr Reminder Strip (Screen ONLY) */
+.ram-fitr-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1.5px solid #d4a84e;
+  color: #0b2239;
+}
+.ram-fitr-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.84rem;
+  flex: 1;
+  min-width: 210px;
+}
+.ram-fitr-copy strong {
+  color: #7a520b;
+  font-size: 0.9rem;
+}
+.ram-fitr-acts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+/* Studio Font Size / Style / Quick Presets Rows */
+.gs-style-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+.gs-style-group,
+.gs-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.gs-preset-row {
+  margin-bottom: 8px;
+}
+.gs-mini-lbl {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+html[data-theme="dark"] .ram-program-strip {
+  background: #0d3328 !important;
+  border-color: #10b981 !important;
+  color: #d1fae5 !important;
+}
+html[data-theme="dark"] .ram-fitr-strip {
+  background: linear-gradient(135deg, #272212 0%, #1c2432 100%) !important;
+  border-color: #c99738 !important;
+  color: #f1f5f9 !important;
+}
+html[data-theme="dark"] .ram-fitr-copy strong {
+  color: #f6dc9b !important;
+}
+html[data-theme="dark"] .ram-prayer-table tr.is-ram-today {
+  background: rgba(201, 151, 56, 0.28) !important;
 }

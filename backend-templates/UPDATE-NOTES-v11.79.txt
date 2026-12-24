@@ -1,0 +1,41 @@
+NOR KULTURSENTER HARSTAD — SEASONAL RAMADAN & EID PRO SUITE: EID .ICS/MAP/WA + TODAY HIGHLIGHT & SHARE + ZAKAT AL-FITR BAR + PROGRAM STRIP + CARD STUDIO PRO + DEEP LINKS (v11.79)
+====================================================================================================================================================================================
+Total files: 25 (strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+All 10 approved enhancements implemented in v11.79:
+ 1. EID PRAYER CALENDAR (.ics) EXPORT inside #eid-prayer-banner (30-min prior VALARM + Europe/Oslo timezone + venue & note).
+ 2. EID PRAYER MAP LINK & 9-LANGUAGE WHATSAPP SHARE inside #eid-prayer-banner + optional mapUrl field in Admin Panel (adm-settings).
+ 3. GREETING CARD STUDIO FONT SIZE (Small / Medium / Large) with live preview.
+ 4. GREETING CARD STUDIO FONT STYLE (Modern Cairo/Jakarta vs Classic Amiri/Georgia) + CENTER LOGO SHOW/HIDE TOGGLE (ON by default).
+ 5. 3 QUICK GREETING MESSAGE PRESETS (Formal / Family / Short Dua) for Ramadan & Eid in ALL 9 LANGUAGES inside Greeting Card Studio.
+ 6. HIGHLIGHT 'TODAY' ROW + SMOOTH AUTO-SCROLL inside Ramadan Timetable modal (on-screen only — excluded from print & PDF!).
+ 7. DAILY RAMADAN TIMES WHATSAPP SHARE BUTTON (#btn-wa-ramadan-today) inside Ramadan modal header (all 9 languages).
+ 8. SMART ZAKAT AL-FITR REMINDER STRIP below Ramadan Timetable (screen-only, pulls live zakatFitrNok rate, quick links to Zakat Fitr calculator & Vipps Donate, admin toggle showZakatFitrBar).
+ 9. OPTIONAL COMMUNITY IFTAR / QIYAM AL-LAYL PROGRAM STRIP (admin toggle ramadanProgramEnabled + 9-lang auto-translated textarea ramadanProgramNote).
+10. DIRECT SEASONAL DEEP-LINK URLS (?open=ramadan & ?open=cards) + 1-click Copy Link buttons in Admin Panel (adm-settings).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
