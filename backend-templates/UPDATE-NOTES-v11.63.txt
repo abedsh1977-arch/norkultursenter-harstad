@@ -1,0 +1,35 @@
+NOR KULTURSENTER HARSTAD — LIVE QIBLA HEADING ° + EMERALD ALIGNMENT GLOW + CALIBRATE + 9-LANG AUTO-TRANSLATE MOSQUE CAPTIONS (v11.63)
+=========================================================================================================================================
+Total files: 23 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new in v11.63:
+ 1. LIVE QIBLA HEADING INDICATOR, ±5° EMERALD ALIGNMENT GLOW & QUICK CALIBRATE (js/mod-mosque.js + css/nks-overrides.css — ALL 9 LANGS):
+    - Displays live phone heading degrees vs target Qibla angle (Heading: X° • 🕋 146°).
+    - Highlights compass card & badge in emerald green (#0F513D) with aligned confirmation when within ±5° of Qibla.
+    - Added quick '🎯 Calibrate' button with figure-8 guidance and sensor re-initialization (works cleanly in Light & Dark Mode).
+ 2. AUTOMATIC 9-LANGUAGE TRANSLATION FOR MOSQUE PHOTO CAPTIONS (js/admin-mod-community.js):
+    - Saving captions under Current Mosque Photos now automatically translates to all 9 languages via autoTranslateToAllLangs().
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

@@ -683,19 +683,30 @@
       panelHtml = `
         <div class="form-grid-2" style="align-items:center;margin-bottom:16px;">
           <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(mosqueHtml)}</div>
-          <div style="background:#f4f8fc;border:1.5px solid var(--gold);border-radius:14px;padding:16px;text-align:center;">
+          <div id="qibla-compass-box" class="qibla-compass-card">
             <h4 style="margin:0 0 8px;color:var(--andalus-deep);">🧭 ${U.escapeHtml(U.tMain("qiblaTitle"))}</h4>
-            ${(() => {
-              const cmpSrc = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=11.62";
-              return `<img id="qibla-compass-dial" src="${U.escapeHtml(cmpSrc)}" alt="${U.escapeHtml(U.tMain("qiblaTitle"))}" width="142" height="142" loading="eager" decoding="async" style="width:142px;height:142px;object-fit:contain;margin:0 auto 8px;display:block;border-radius:50%;filter:drop-shadow(0 5px 12px rgba(11,34,57,0.22));transition:transform 0.14s ease-out;" />`;
-            })()}
-            <p style="margin:0 0 8px;font-size:0.84rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("qiblaDesc"))}</p>
-            <button type="button" class="btn btn-outline btn-sm" id="btn-qibla-live-compass">🧭 ${U.escapeHtml(({
-              nb: "Aktiver live kompass (mobil)", en: "Enable Live Compass (Mobile)", ar: "تفعيل البوصلة الحية (للهواتف)",
-              ur: "لائیو کمپاس فعال کریں (موبائل)", fa: "فعال‌سازی قطب‌نمای زنده (موبایل)", ps: "ژوندۍ قطب‌نما فعاله کړئ (موبایل)",
-              so: "Daar Kumbaska Tooska ah (Mobil)", tr: "Canlı Pusulayı Aç (Mobil)", ku: "Qibleya Zindî Çalak bike (Mobîl)"
-            })[B.getLang()] || "Enable Live Compass")}</button>
-            <div id="qibla-live-status" style="font-size:0.76rem;color:#0f5132;margin-top:5px;min-height:16px;"></div>
+            <div class="qibla-dial-ring" id="qibla-dial-ring">
+              <div class="qibla-top-pointer" aria-hidden="true">▼</div>
+              ${(() => {
+                const cmpSrc = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=11.63";
+                return `<img id="qibla-compass-dial" src="${U.escapeHtml(cmpSrc)}" alt="${U.escapeHtml(U.tMain("qiblaTitle"))}" width="142" height="142" loading="eager" decoding="async" style="width:142px;height:142px;object-fit:contain;margin:0 auto;display:block;border-radius:50%;filter:drop-shadow(0 5px 12px rgba(11,34,57,0.22));transition:transform 0.14s ease-out;" />`;
+              })()}
+            </div>
+            <div id="qibla-heading-badge" class="qibla-heading-badge" dir="ltr" style="display:none;"></div>
+            <p style="margin:6px 0 8px;font-size:0.84rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("qiblaDesc"))}</p>
+            <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-qibla-live-compass">🧭 ${U.escapeHtml(({
+                nb: "Aktiver live kompass (mobil)", en: "Enable Live Compass (Mobile)", ar: "تفعيل البوصلة الحية (للهواتف)",
+                ur: "لائیو کمپاس فعال کریں (موبائل)", fa: "فعال‌سازی قطب‌نمای زنده (موبایل)", ps: "ژوندۍ قطب‌نما فعاله کړئ (موبایل)",
+                so: "Daar Kumbaska Tooska ah (Mobil)", tr: "Canlı Pusulayı Aç (Mobil)", ku: "Qibleya Zindî Çalak bike (Mobîl)"
+              })[B.getLang()] || "Enable Live Compass")}</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-qibla-calibrate" style="display:none;">🎯 ${U.escapeHtml(({
+                nb: "Kalibrer", en: "Calibrate", ar: "معايرة سريعة",
+                ur: "کیلیبریٹ", fa: "کالیبره", ps: "معیاري کول",
+                so: "Hagaaji", tr: "Kalibre Et", ku: "Kalîbre bike"
+              })[B.getLang()] || "Calibrate")}</button>
+            </div>
+            <div id="qibla-live-status" style="font-size:0.77rem;font-weight:600;color:#0F513D;margin-top:6px;min-height:18px;"></div>
           </div>
         </div>
         ${(() => {
@@ -891,54 +902,71 @@
 
     const qiblaDeg = Math.max(0, Math.min(359, Number(mr && mr.qiblaAngle) || 146));
     const qiblaBtn = document.getElementById("btn-qibla-live-compass");
-    if (qiblaBtn) {
-      qiblaBtn.addEventListener("click", async () => {
-        const stEl = document.getElementById("qibla-live-status");
-        const dial = document.getElementById("qibla-compass-dial");
-        const Q_MSG = {
-          nb: { ok: `✅ Kompass aktivt — hold telefonen flatt mot Qibla (${qiblaDeg}° SØ)`, unsup: `ℹ️ Enheten mangler kompassensor — bruk pilen ovenfor (${qiblaDeg}° SØ).` },
-          en: { ok: `✅ Live compass active — hold phone flat toward Qibla (${qiblaDeg}° SE)`, unsup: `ℹ️ Compass sensor unavailable on this device — follow ${qiblaDeg}° SE above.` },
-          ar: { ok: `✅ البوصلة الحية مفعّلة — أمسك الهاتف أفقياً باتجاه القبلة (${qiblaDeg}° جنوب شرق)`, unsup: `ℹ️ حساس البوصلة غير متاح على هذا الجهاز — اعتمد السهم الثابت (${qiblaDeg}° جنوب شرق).` },
-          ur: { ok: `✅ لائیو کمپاس فعال ہے — فون سیدھا رکھیں (${qiblaDeg}° جنوب مشرق)`, unsup: `ℹ️ اس ڈیوائس پر کمپاس سینسر دستیاب نہیں — اوپر ${qiblaDeg}° سمت دیکھیں۔` },
-          fa: { ok: `✅ قطب‌نما فعال شد — گوشی را صاف نگه دارید (${qiblaDeg}° جنوب شرق)`, unsup: `ℹ️ حسگر قطب‌نما در این دستگاه در دسترس نیست — جهت ${qiblaDeg}° بالا را دنبال کنید.` },
-          ps: { ok: `✅ قطب‌نما فعاله شوه — موبایل هموار ونیسئ (${qiblaDeg}° سویل ختیځ)`, unsup: `ℹ️ دا وسیله قطب‌نما سنسر نلري — پورتنۍ ${qiblaDeg}° لار وکاروئ.` },
-          so: { ok: `✅ Kumbasku wuu shaqaynayaa — qabo telefoonka si siman (${qiblaDeg}° SE)`, unsup: `ℹ️ Qalabkani ma laha dareeme kumbas — raac ${qiblaDeg}° SE.` },
-          tr: { ok: `✅ Canlı pusula aktif — telefonu düz tutun (${qiblaDeg}° GD)`, unsup: `ℹ️ Bu cihazda pusula sensörü yok — yukarıdaki ${qiblaDeg}° GD yönünü izleyin.` },
-          ku: { ok: `✅ Qibleya zindî çalak e — telefonê rast bigire (${qiblaDeg}° Başûrê Rojhilat)`, unsup: `ℹ️ Sensora qibleyê li ser vê cîhazê tune — ${qiblaDeg}° bi kar bîne.` }
-        };
-        const qm = Q_MSG[B.getLang()] || Q_MSG.nb;
-        if (typeof window.DeviceOrientationEvent === "undefined") {
-          if (stEl) stEl.textContent = qm.unsup;
-          return;
+    const calBtn = document.getElementById("btn-qibla-calibrate");
+    const startLiveCompass = async (isRecalibrate) => {
+      const stEl = document.getElementById("qibla-live-status");
+      const dial = document.getElementById("qibla-compass-dial");
+      const boxEl = document.getElementById("qibla-compass-box");
+      const badgeEl = document.getElementById("qibla-heading-badge");
+      const Q_MSG = {
+        nb: { ok: `✅ Kompass aktivt — vend telefonen mot Qibla (${qiblaDeg}°)`, aligned: `🕋 Perfekt! Telefonen peker direkte mot Qibla (${qiblaDeg}°)`, cal: `🎯 Beveg telefonen i et 8-tall (∞) i 3 sekunder for å kalibrere kompasset`, hdg: `Retning`, unsup: `ℹ️ Enheten mangler kompassensor — bruk pilen ovenfor (${qiblaDeg}°)` },
+        en: { ok: `✅ Live compass active — turn phone toward Qibla (${qiblaDeg}°)`, aligned: `🕋 Aligned! Phone is facing Qibla (${qiblaDeg}°)`, cal: `🎯 Move your phone in a figure-8 (∞) for 3 seconds to calibrate`, hdg: `Heading`, unsup: `ℹ️ Compass sensor unavailable on this device — follow the ${qiblaDeg}° arrow above` },
+        ar: { ok: `✅ البوصلة الحية مفعّلة — وجّه الهاتف باتجاه القبلة (${qiblaDeg}°)`, aligned: `🕋 ممتاز! الهاتف متجه بدقة نحو القبلة المشرفة (${qiblaDeg}°)`, cal: `🎯 حرّك الهاتف على شكل رقم 8 (∞) لثلاث ثوانٍ لمعايرة الحساس`, hdg: `الاتجاه`, unsup: `ℹ️ حساس البوصلة غير متاح على هذا الجهاز — اتّبع سهم ${qiblaDeg}° أعلاه` },
+        ur: { ok: `✅ لائیو کمپاس فعال ہے — فون کو قبلہ کی طرف موڑیں (${qiblaDeg}°)`, aligned: `🕋 بالکل درست! فون قبلہ کی سمت میں ہے (${qiblaDeg}°)`, cal: `🎯 کیلیبریشن کے لیے فون کو 3 سیکنڈ تک 8 (∞) کی شکل میں گھمائیں`, hdg: `سمت`, unsup: `ℹ️ اس ڈیوائس پر کمپاس سینسر دستیاب نہیں — اوپر ${qiblaDeg}° تیر دیکھیں` },
+        fa: { ok: `✅ قطب‌نما فعال شد — گوشی را به سمت قبله بچرخانید (${qiblaDeg}°)`, aligned: `🕋 دقیق است! گوشی رو به قبله قرار گرفت (${qiblaDeg}°)`, cal: `🎯 برای کالیبره‌کردن، گوشی را ۳ ثانیه به شکل عدد ۸ (∞) حرکت دهید`, hdg: `زاویه`, unsup: `ℹ️ حسگر قطب‌نما در این دستگاه در دسترس نیست — جهت ${qiblaDeg}° بالا را دنبال کنید` },
+        ps: { ok: `✅ قطب‌نما فعاله شوه — موبایل د قبلې لور ته وګرځوئ (${qiblaDeg}°)`, aligned: `🕋 سم دی! موبایل مستقیم د قبلې پر لور دی (${qiblaDeg}°)`, cal: `🎯 د معیاري کولو لپاره موبایل ۳ ثانیې د ۸ (∞) په بڼه وخوځوئ`, hdg: `لوری`, unsup: `ℹ️ دا وسیله قطب‌نما سنسر نلري — پورتنۍ ${qiblaDeg}° لار وکاروئ` },
+        so: { ok: `✅ Kumbasku wuu shaqaynayaa — u jeedi telefoonka Qiblada (${qiblaDeg}°)`, aligned: `🕋 Waa sax! Telefoonku wuxuu toos u wajahayaa Qiblada (${qiblaDeg}°)`, cal: `🎯 Telefoonka u dhaqaaji qaabka 8 (∞) muddo 3 ilbiriqsi ah si loo hagaajiyo`, hdg: `Jiho`, unsup: `ℹ️ Qalabkani ma laha dareeme kumbas — raac ${qiblaDeg}° kore` },
+        tr: { ok: `✅ Canlı pusula aktif — telefonu Kıbleye çevirin (${qiblaDeg}°)`, aligned: `🕋 Hizalandı! Telefon tam Kıble yönünde (${qiblaDeg}°)`, cal: `🎯 Kalibrasyon için telefonu 3 saniye boyunca 8 (∞) çizerek hareket ettirin`, hdg: `Yön`, unsup: `ℹ️ Bu cihazda pusula sensörü yok — yukarıdaki ${qiblaDeg}° yönünü izleyin` },
+        ku: { ok: `✅ Qibleya zindî çalak e — telefonê ber bi Qibleyê bizivirîne (${qiblaDeg}°)`, aligned: `🕋 Rast e! Telefon rasterast ber bi Qibleyê ye (${qiblaDeg}°)`, cal: `🎯 Ji bo kalîbrasyonê telefonê 3 çirkeyan wekî 8 (∞) bilivîne`, hdg: `Alî`, unsup: `ℹ️ Sensora qibleyê li ser vê cîhazê tune ye — tîra ${qiblaDeg}° bişopîne` }
+      };
+      const qm = Q_MSG[B.getLang()] || Q_MSG.nb;
+      if (typeof window.DeviceOrientationEvent === "undefined") {
+        if (stEl) stEl.textContent = qm.unsup;
+        return;
+      }
+      try {
+        if (typeof window.DeviceOrientationEvent.requestPermission === "function") {
+          const perm = await window.DeviceOrientationEvent.requestPermission();
+          if (perm !== "granted") { if (stEl) stEl.textContent = qm.unsup; return; }
         }
-        try {
-          if (typeof window.DeviceOrientationEvent.requestPermission === "function") {
-            const perm = await window.DeviceOrientationEvent.requestPermission();
-            if (perm !== "granted") { if (stEl) stEl.textContent = qm.unsup; return; }
-          }
-        } catch {
-          if (stEl) stEl.textContent = qm.unsup;
-          return;
+      } catch {
+        if (stEl) stEl.textContent = qm.unsup;
+        return;
+      }
+      stopLiveQiblaCompass();
+      if (calBtn) calBtn.style.display = "inline-flex";
+      if (isRecalibrate && stEl) stEl.textContent = qm.cal;
+      let gotReading = false;
+      const calHintUntil = isRecalibrate ? (Date.now() + 2600) : 0;
+      _qiblaOrientHandler = (ev) => {
+        const heading = typeof ev.webkitCompassHeading === "number"
+          ? ev.webkitCompassHeading
+          : (typeof ev.alpha === "number" ? (360 - ev.alpha) % 360 : null);
+        if (heading === null || !Number.isFinite(heading)) return;
+        gotReading = true;
+        const normH = ((heading % 360) + 360) % 360;
+        const degOffset = (qiblaDeg - 146);
+        if (dial) dial.style.transform = `rotate(${(degOffset - normH).toFixed(1)}deg)`;
+        const delta = Math.abs((((normH - qiblaDeg) + 540) % 360) - 180);
+        const isAligned = delta <= 5;
+        if (boxEl) boxEl.classList.toggle("is-qibla-aligned", isAligned);
+        if (badgeEl) {
+          badgeEl.style.display = "inline-flex";
+          badgeEl.textContent = `${qm.hdg}: ${Math.round(normH)}°  •  🕋 ${qiblaDeg}°`;
+          badgeEl.classList.toggle("is-aligned", isAligned);
         }
-        stopLiveQiblaCompass();
-        let gotReading = false;
-        _qiblaOrientHandler = (ev) => {
-          const heading = typeof ev.webkitCompassHeading === "number"
-            ? ev.webkitCompassHeading
-            : (typeof ev.alpha === "number" ? (360 - ev.alpha) % 360 : null);
-          if (heading === null || !Number.isFinite(heading)) return;
-          gotReading = true;
-          const degOffset = (qiblaDeg - 146);
-          if (dial) dial.style.transform = `rotate(${(degOffset - heading).toFixed(1)}deg)`;
-          if (stEl) stEl.textContent = qm.ok;
-        };
-        window.addEventListener("deviceorientationabsolute", _qiblaOrientHandler, true);
-        window.addEventListener("deviceorientation", _qiblaOrientHandler, true);
-        setTimeout(() => {
-          if (!gotReading && stEl) stEl.textContent = qm.unsup;
-        }, 1600);
-      });
-    }
+        if (stEl && Date.now() >= calHintUntil) {
+          stEl.textContent = isAligned ? qm.aligned : qm.ok;
+        }
+      };
+      window.addEventListener("deviceorientationabsolute", _qiblaOrientHandler, true);
+      window.addEventListener("deviceorientation", _qiblaOrientHandler, true);
+      setTimeout(() => {
+        if (!gotReading && stEl) stEl.textContent = qm.unsup;
+      }, 1600);
+    };
+    if (qiblaBtn) qiblaBtn.addEventListener("click", () => startLiveCompass(false));
+    if (calBtn) calBtn.addEventListener("click", () => startLiveCompass(true));
   }
 
 

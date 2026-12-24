@@ -7744,3 +7744,80 @@ html[data-theme="dark"] .site-footer {
     scroll-margin-top: 8px;
   }
 }
+
+/* ==========================================================================
+   NKS v11.63 — LIVE QIBLA HEADING READOUT & EMERALD ALIGNMENT GLOW (LIGHT + DARK)
+   ========================================================================== */
+.qibla-compass-card {
+  background: #f4f8fc;
+  border: 1.5px solid var(--gold, #c99738);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+.qibla-compass-card.is-qibla-aligned {
+  border-color: #0F513D !important;
+  box-shadow: 0 0 0 3px rgba(15, 81, 61, 0.22), 0 8px 22px rgba(15, 81, 61, 0.16) !important;
+  background: #eefaf4 !important;
+}
+.qibla-dial-ring {
+  position: relative;
+  width: 152px;
+  margin: 0 auto 6px;
+  padding-top: 10px;
+}
+.qibla-top-pointer {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.78rem;
+  line-height: 1;
+  color: #c99738;
+  transition: color 0.2s ease;
+}
+.qibla-compass-card.is-qibla-aligned .qibla-top-pointer {
+  color: #0F513D;
+}
+.qibla-heading-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 4px auto 4px;
+  padding: 3px 11px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: #ffffff;
+  color: #0b2239;
+  border: 1px solid #cbd7e6;
+}
+.qibla-heading-badge.is-aligned {
+  background: #0F513D;
+  color: #ffffff;
+  border-color: #0F513D;
+}
+html[data-theme="dark"] .qibla-compass-card {
+  background: #132d48 !important;
+  border-color: #c99738 !important;
+}
+html[data-theme="dark"] .qibla-compass-card.is-qibla-aligned {
+  background: #0c3528 !important;
+  border-color: #34d399 !important;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.24) !important;
+}
+html[data-theme="dark"] .qibla-heading-badge {
+  background: #0b1c2e !important;
+  color: #f6dc9b !important;
+  border-color: #335275 !important;
+}
+html[data-theme="dark"] .qibla-heading-badge.is-aligned {
+  background: #0F513D !important;
+  color: #ffffff !important;
+  border-color: #34d399 !important;
+}
+html[data-theme="dark"] #qibla-live-status {
+  color: #6ee7b7 !important;
+}

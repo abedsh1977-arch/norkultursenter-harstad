@@ -624,7 +624,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.62" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=11.63" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -1668,7 +1668,7 @@
             ];
             const rawCur = Array.isArray(mr.currentPhotos) ? mr.currentPhotos : defCurPhotos;
             const curPhotos = rawCur.map((e) => typeof e === "string" ? { url: e, caption: "" } : (e && e.url ? { url: e.url, caption: e.caption || "" } : null)).filter(Boolean);
-            const cmpPreview = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=11.62";
+            const cmpPreview = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=11.63";
             return `
               <div id="adm-sec-mosque-current-media" style="background:#f8fbff;border:1.5px solid #cbd7e6;border-radius:12px;padding:12px;margin-bottom:14px;">
                 <h5 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(MC9.head)}</h5>
@@ -1872,28 +1872,40 @@
       });
       const saveMetaBtn = document.getElementById("adm-mq-cur-save-meta");
       if (saveMetaBtn) saveMetaBtn.addEventListener("click", async () => {
-        const degVal = Math.max(0, Math.min(359, parseInt(document.getElementById("adm-mq-qibla-angle").value, 10) || 146));
-        const mapVal = (document.getElementById("adm-mq-maps-url").value || "").trim();
-        mr.qiblaAngle = degVal;
-        mr.mapsUrl = mapVal || "https://maps.google.com/?q=Strandgata+19,+9405+Harstad,+Norway";
-        const curList = getNormCurPhotos();
-        wrap.querySelectorAll(".adm-mq-cur-cap").forEach((inp) => {
-          const pi = parseInt(inp.dataset.pidx, 10);
-          if (curList[pi]) {
+        const origLbl = saveMetaBtn.textContent;
+        saveMetaBtn.disabled = true;
+        saveMetaBtn.textContent = "⏳ ...";
+        try {
+          const degVal = Math.max(0, Math.min(359, parseInt(document.getElementById("adm-mq-qibla-angle").value, 10) || 146));
+          const mapVal = (document.getElementById("adm-mq-maps-url").value || "").trim();
+          mr.qiblaAngle = degVal;
+          mr.mapsUrl = mapVal || "https://maps.google.com/?q=Strandgata+19,+9405+Harstad,+Norway";
+          const curList = getNormCurPhotos();
+          const capInputs = Array.from(wrap.querySelectorAll(".adm-mq-cur-cap"));
+          for (const inp of capInputs) {
+            const pi = parseInt(inp.dataset.pidx, 10);
+            if (!curList[pi]) continue;
             const cVal = (inp.value || "").trim();
-            if (cVal) {
-              const prevObj = (curList[pi].caption && typeof curList[pi].caption === "object") ? { ...curList[pi].caption } : {};
-              prevObj[lang] = cVal;
-              curList[pi].caption = prevObj;
-            } else {
+            if (!cVal) {
               curList[pi].caption = "";
+            } else {
+              const prevVal = pickLang(curList[pi].caption, lang).trim();
+              if (cVal !== prevVal || typeof curList[pi].caption !== "object" || Object.keys(curList[pi].caption || {}).length < 9) {
+                const trMap = typeof autoTranslateToAllLangs === "function"
+                  ? await autoTranslateToAllLangs(cVal, lang)
+                  : { [lang]: cVal };
+                curList[pi].caption = { ...(typeof curList[pi].caption === "object" && curList[pi].caption ? curList[pi].caption : {}), ...trMap, [lang]: cVal };
+              }
             }
           }
-        });
-        mr.currentPhotos = curList;
-        saveStore(false, ["settings"]);
-        if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(saveMetaBtn.dataset.savedToast || "✅", "success", 2600);
-        renderMosqueRenovationEditor();
+          mr.currentPhotos = curList;
+          saveStore(false, ["settings"]);
+          if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(saveMetaBtn.dataset.savedToast || "✅", "success", 2800);
+          renderMosqueRenovationEditor();
+        } finally {
+          saveMetaBtn.disabled = false;
+          saveMetaBtn.textContent = origLbl;
+        }
       });
 
             document.getElementById("adm-mq-int-file").addEventListener("change", (e) => {
