@@ -1184,3 +1184,221 @@ bdi[dir="ltr"],
   padding: 3px 6px !important;
   font-size: 7.5pt !important;
 }
+
+/* --- nks-v11.77-self-contained-zero-crop-ramadan-a4-print --- */
+body.nks-print-sandbox.is-ramadan-print {
+  padding: 5.5mm 6mm !important;
+  background: #ffffff !important;
+}
+.ram-print-a4-page {
+  width: 100% !important;
+  max-width: 198mm !important;
+  margin: 0 auto !important;
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}
+.ram-print-a4-page .ram-a4-sheet {
+  position: relative !important;
+  background: #ffffff !important;
+  border: 1.6pt solid #c99738 !important;
+  border-radius: 6px !important;
+  padding: 5px !important;
+  color: #0b2239 !important;
+  overflow: hidden !important;
+}
+.ram-print-a4-page .ram-hero-banner.has-real-art.is-pano-4x1 {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 46mm !important;
+  min-height: 46mm !important;
+  max-height: 46mm !important;
+  padding: 4px 52px !important;
+  margin-bottom: 4px !important;
+  border: 1pt solid #c99738 !important;
+  border-radius: 5px !important;
+  overflow: hidden !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+.ram-print-a4-page .ram-hero-art-img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: fill !important;
+  z-index: 0 !important;
+}
+.ram-print-a4-page .ram-hero-scrim {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+}
+.ram-print-a4-page .ram-hero-lantern {
+  position: absolute !important;
+  top: 2px !important;
+  width: 22mm !important;
+  height: 22mm !important;
+  object-fit: contain !important;
+  z-index: 2 !important;
+}
+.ram-print-a4-page .ram-hero-lantern.is-start { inset-inline-start: 6mm !important; }
+.ram-print-a4-page .ram-hero-lantern.is-end { inset-inline-end: 6mm !important; }
+.ram-print-a4-page .ram-hero-center {
+  position: relative !important;
+  z-index: 3 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+.ram-print-a4-page .ram-hero-logo-medallion {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  border: 1.2pt solid #c99738 !important;
+  background: #ffffff !important;
+  padding: 2px !important;
+  margin-bottom: 2px !important;
+}
+.ram-print-a4-page .ram-hero-logo {
+  width: 28px !important;
+  height: 28px !important;
+  object-fit: contain !important;
+}
+.ram-print-a4-page .ram-hero-karem-tag {
+  font-size: 7pt !important;
+  font-weight: 800 !important;
+  margin: 0 !important;
+}
+.ram-print-a4-page .ram-hero-title {
+  font-size: 11.5pt !important;
+  font-weight: 800 !important;
+  margin: 1px 0 !important;
+  line-height: 1.2 !important;
+}
+.ram-print-a4-page .ram-hero-sub,
+.ram-print-a4-page .ram-hero-welcome {
+  font-size: 7.2pt !important;
+  line-height: 1.22 !important;
+  margin: 1px auto 0 !important;
+}
+.ram-print-a4-page .ram-table-wrap {
+  position: relative !important;
+  overflow: hidden !important;
+  border: 1pt solid #c99738 !important;
+  border-radius: 4px !important;
+}
+/* CRITICAL PRINT FIX: Pin watermark BEHIND table & restore exact translucent opacity (overrides global #print-root img { opacity: 1 !important })! */
+.ram-print-a4-page .ram-table-wm-layer {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  overflow: hidden !important;
+}
+.ram-print-a4-page .ram-table-wm-layer .ram-wm-orn-img {
+  position: absolute !important;
+  width: 82mm !important;
+  height: 82mm !important;
+  object-fit: contain !important;
+  opacity: var(--ram-wm-op, 0.08) !important;
+}
+.ram-print-a4-page .ram-table-wm-layer .ram-wm-logo-img {
+  position: relative !important;
+  width: 58mm !important;
+  height: 58mm !important;
+  object-fit: contain !important;
+  opacity: var(--ram-wm-op, 0.09) !important;
+}
+.ram-print-a4-page .ram-prayer-table {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  border-collapse: collapse !important;
+  background: transparent !important;
+}
+.ram-print-a4-page .ram-prayer-table th {
+  padding: 2.8px 3px !important;
+  font-size: 7.4pt !important;
+  font-weight: 800 !important;
+  text-align: center !important;
+  border-bottom: 1.2pt solid #c99738 !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+.ram-print-a4-page .ram-prayer-table td {
+  padding: 1.9px 3px !important;
+  font-size: 7.7pt !important;
+  line-height: 1.18 !important;
+  text-align: center !important;
+  border-bottom: 0.5pt solid #d8cfb8 !important;
+  border-inline-end: 0.4pt solid #e6decb !important;
+  background: transparent !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+.ram-print-a4-page .ram-prayer-table tr.is-ram-friday td {
+  background: rgba(232, 248, 240, 0.72) !important;
+}
+.ram-print-a4-page .ram-prayer-table tr.is-ram-qadr td {
+  background: rgba(254, 243, 199, 0.72) !important;
+}
+.ram-print-a4-page .ram-prayer-table td.ram-col-maghrib {
+  background: rgba(251, 240, 211, 0.78) !important;
+  color: #784909 !important;
+  font-weight: 800 !important;
+}
+.ram-print-a4-page .ram-prayer-table td.ram-col-imsak {
+  background: rgba(235, 247, 252, 0.75) !important;
+  color: #154b62 !important;
+  font-weight: 700 !important;
+}
+.ram-print-a4-page .ram-taraweeh-strip {
+  margin-top: 4px !important;
+  padding: 3px 6px !important;
+  border: 0.8pt solid #d8b460 !important;
+  border-radius: 4px !important;
+  text-align: center !important;
+  font-size: 7.3pt !important;
+  font-weight: 700 !important;
+}
+.ram-print-a4-page .ram-sheet-footer {
+  margin-top: 4px !important;
+  padding-top: 4px !important;
+  border-top: 1pt solid #d8be80 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2.5px !important;
+  font-size: 7pt !important;
+}
+.ram-print-a4-page .ram-dua-box {
+  text-align: center !important;
+  padding: 3px 6px !important;
+  border-radius: 4px !important;
+  background: #fffbeb !important;
+  border: 0.7pt solid #e5cc8f !important;
+  font-size: 7.5pt !important;
+}
+.ram-print-a4-page .ram-legend-row {
+  display: flex !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  font-weight: 700 !important;
+  color: #0F513D !important;
+}
+.ram-print-a4-page .ram-meta-foot {
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  color: #475569 !important;
+}

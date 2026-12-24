@@ -1,0 +1,62 @@
+NOR KULTURSENTER HARSTAD — ZERO-CROP 4:1 TIMETABLE & PRINT FIX + 75% GOLD GLASS + MOBILE PRAYER BUTTON FIX + EID THEME + SEASONAL FOOTER + 9-LANG GREETING CARD STUDIO (v11.77)
+===================================================================================================================================================================================
+Total files: 42 (strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is new & fixed in v11.77:
+ 1. FIXED NORMAL A4 PRINT & ZERO-CROP 4:1 TIMETABLE HEADER (css/print.css + js/mod-ramadan.js + js/app.js):
+    - Replaced 2.4:1 cropped headers with exact 4:1 panoramic WebP artworks rendered via real <img> (never disappears in browser print!) + individual hanging 3D lanterns on Pearl Gold.
+    - Moved complete self-contained Ramadan A4 sheet, table, footer, and translucent watermark CSS directly into css/print.css (fixes giant opaque watermark & broken layout in isolated print sandbox!).
+ 2. FIXED MOBILE PRAYER BUTTONS & 75% TRANSPARENT METALLIC GOLD GLASS (css/nks-overrides.css):
+    - Replaced broken mobile 3-column grid on .prayer-share-row with full-width balanced flex row (44px monthly button + 44px WhatsApp icon) matching desktop clarity.
+    - Increased metallic gold button transparency to 75% (alpha 0.25 -> 0.40 on hover) with frosted glass blur & WCAG AA+ text contrast.
+ 3. ZERO-CROP SEASONAL SITE HEADER & MATCHING SEASONAL FOOTER + DEDICATED EID THEME (index.html + js/app.js + js/auth-admin.js + js/admin-mod-governance.js):
+    - Removed duplicate timetable button from seasonal top banner; added individual hanging 3D ornaments (lanterns for Ramadan, crescent-star pendant for Eid — NO lanterns on Eid!).
+    - Styled footer.site-footer to match all 4 seasonal themes (Ramadan Navy/Emerald/Pearl + Eid Emerald-Teal) while preserving Center Logo.
+    - Auto-schedule now supports automatic Ramadan -> Eid theme transition right after Ramadan ends, then reverts cleanly to normal theme.
+ 4. INTERACTIVE 9-LANGUAGE RAMADAN & EID GREETING CARD STUDIO (js/mod-ramadan.js + index.html + js/admin-mod-governance.js):
+    - 5 Ramadan card templates (incl. Minimalist Pearl Dome inspired by user reference) + 3 Eid card templates (zero lanterns).
+    - Full 9-language selector, editable title & message, optional local Sender/Family Name (100% GDPR), live WYSIWYG canvas preview, and 1080x1920 PNG download & WhatsApp share.
+    - Admin Panel controls default Ramadan & Eid card templates and editable 9-language Eid greeting (auto-translated on save).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [NEW] images/card-eid-emerald.webp
+ [NEW] images/card-eid-navy.webp
+ [NEW] images/card-eid-pearl.webp
+ [NEW] images/card-ram-emerald.webp
+ [NEW] images/card-ram-navy.webp
+ [NEW] images/card-ram-pearl-arch.webp
+ [NEW] images/card-ram-pearl-dome.webp
+ [NEW] images/eid-banner-emerald.webp
+ [NEW] images/eid-ornament-3d.webp
+ [MOD] images/ramadan-hdr-emerald.webp
+ [MOD] images/ramadan-hdr-navy.webp
+ [MOD] images/ramadan-hdr-pearl.webp
+ [NEW] images/ramadan-lantern-single.webp
+ [MOD] images/ramadan-site-emerald.webp
+ [MOD] images/ramadan-site-navy.webp
+ [MOD] images/ramadan-site-pearl.webp
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
