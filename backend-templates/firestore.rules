@@ -82,6 +82,31 @@ service cloud.firestore {
       allow update: if false;
     }
 
+    // 4C. GDPR-Safe Anonymous Visitor & Section Analytics (read & reset strictly Super-Admin ONLY)
+    match /nks_stats/{docId} {
+      function isValidStatsDocId() {
+        return docId == 'summary' || docId.matches('^m_20[2-9][0-9]-[01][0-9]$');
+      }
+      allow read, delete: if isSuperAdmin();
+      allow create: if isSuperAdmin() || (
+        isValidStatsDocId()
+        && request.resource.data.keys().size() <= 35
+        && (!('visits' in request.resource.data) || (request.resource.data.visits is int && request.resource.data.visits >= 0 && request.resource.data.visits <= 1))
+        && (!('updatedAt' in request.resource.data) || (request.resource.data.updatedAt is string && request.resource.data.updatedAt.size() <= 40))
+      );
+      allow update: if isSuperAdmin() || (
+        isValidStatsDocId()
+        && request.resource.data.keys().size() <= 90
+        && request.resource.data.diff(resource.data).removedKeys().size() == 0
+        && request.resource.data.diff(resource.data).affectedKeys().size() <= 25
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['visits'])
+            || (request.resource.data.visits is int
+                && request.resource.data.visits == (('visits' in resource.data && resource.data.visits is int) ? resource.data.visits + 1 : 1)))
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['updatedAt'])
+            || (request.resource.data.updatedAt is string && request.resource.data.updatedAt.size() <= 40))
+      );
+    }
+
     // 5. Default deny everything else
     match /{document=**} {
       allow read, write: if false;

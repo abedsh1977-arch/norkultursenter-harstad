@@ -1,0 +1,44 @@
+NOR KULTURSENTER HARSTAD — SUPER-ADMIN-ONLY VISITOR COUNTER & MOST VIEWED SECTIONS ANALYTICS (v11.66)
+=======================================================================================================
+Total files: 25 (0 repeated images; preserves js/firebase-sync.js!)
+
+What is new in v11.66:
+ 1. GDPR-SAFE ANONYMOUS VISITOR & SECTION COUNTER (js/app.js -> Firestore nks_stats):
+    - Zero cookies, zero IP/PII storage; automatically excludes admin sessions and crawlers.
+    - Session deduplication (sessionStorage) + batched writes (1 batch on idle or pagehide) protecting Firebase Spark quota.
+    - Tracks visits (today, monthly, all-time), 31 sections/encyclopedia tracks/interactive guides, 9 languages, and Mobile vs. Desktop.
+ 2. PRIMARY-ADMIN-ONLY ANALYTICS DASHBOARD (index.html + js/auth-admin.js + js/admin-panel.js + js/admin-mod-governance.js + css/nks-overrides.css — ALL 9 LANGS):
+    - Strictly locked behind isPrimaryAdminOnly() (hidden from visitors and delegated sub-admins).
+    - Includes 4 KPI cards, All-Time / Monthly selector, Daily Visits CSS bar chart, ranked Most Viewed Sections table, Language & Device breakdown, A4 Print Report, CSV Export, and Reset.
+ 3. CLOUD EXTENSION & FIRESTORE RULES (js/firebase-cloud-ext.js + backend-templates/firestore.rules):
+    - Added fetchVisitorStatsCloud() & resetVisitorStatsCloud() without touching js/firebase-sync.js.
+    - Updated backend-templates/firestore.rules with strict nks_stats/{docId} rules (read/delete Super-Admin ONLY; validated +1 increments for visitors).
+
+IMPORTANT ONE-TIME ACTIVATION STEP:
+  Copy backend-templates/firestore.rules -> Firebase Console -> Firestore Database -> Rules -> Publish.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [NEW] backend-templates/firestore.rules
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

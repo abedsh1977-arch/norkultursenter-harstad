@@ -261,7 +261,48 @@
     }
   }
 
-  function attachExtensions() {
+  const STATS_COL = "nks_stats";
+
+  async function fetchVisitorStatsCloud() {
+    try {
+      if (!isFirebaseUserSignedIn()) return { ok: false, summary: null, months: [], reason: "not_signed_in" };
+      const db = getDb();
+      if (!db) return { ok: false, summary: null, months: [], reason: "no_db" };
+      const snap = await db.collection(STATS_COL).get();
+      let summary = null;
+      const months = [];
+      snap.forEach((doc) => {
+        const d = doc.data() || {};
+        if (doc.id === "summary") {
+          summary = d;
+        } else if (/^m_\d{4}-\d{2}$/.test(doc.id)) {
+          months.push({ id: doc.id, month: doc.id.slice(2), data: d });
+        }
+      });
+      months.sort((a, b) => b.month.localeCompare(a.month));
+      return { ok: true, summary: summary || {}, months };
+    } catch (err) {
+      return { ok: false, summary: null, months: [], reason: String((err && (err.code || err.message)) || "read_denied") };
+    }
+  }
+
+  async function resetVisitorStatsCloud() {
+    try {
+      if (!isFirebaseUserSignedIn()) return false;
+      const db = getDb();
+      if (!db) return false;
+      const snap = await db.collection(STATS_COL).limit(200).get();
+      if (snap.empty) return true;
+      const batch = db.batch();
+      snap.forEach((doc) => batch.delete(doc.ref));
+      await batch.commit();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+    function attachExtensions() {
     window.NKS_FIREBASE = window.NKS_FIREBASE || {};
     window.NKS_FIREBASE.getResolvedStorageBucket = getResolvedStorageBucket;
     window.NKS_FIREBASE.uploadStorageFile = uploadStorageFile;
@@ -273,7 +314,9 @@
     window.NKS_FIREBASE.clearPubAuditCloud = clearPubAuditCloud;
     window.NKS_FIREBASE.deletePubAuditByIdsCloud = deletePubAuditByIdsCloud;
     window.NKS_FIREBASE.isFirebaseSignedIn = isFirebaseUserSignedIn;
-    window.NKS_FIREBASE.cloudExtVersion = "11.65";
+    window.NKS_FIREBASE.fetchVisitorStatsCloud = fetchVisitorStatsCloud;
+    window.NKS_FIREBASE.resetVisitorStatsCloud = resetVisitorStatsCloud;
+    window.NKS_FIREBASE.cloudExtVersion = "11.66";
   }
 
   attachExtensions();

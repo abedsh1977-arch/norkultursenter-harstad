@@ -7856,3 +7856,105 @@ html[data-theme="dark"] .bylaw-roman-badge {
   color: #f6dc9b !important;
   border-color: #c99738 !important;
 }
+
+/* --- nks-v11.66-super-admin-visitor-stats-dashboard --- */
+.adm-stats-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.adm-stats-kpi {
+  background: #f8fbff;
+  border: 1.5px solid #cbd7e6;
+  border-radius: 12px;
+  padding: 12px 14px;
+  text-align: center;
+}
+.adm-stats-kpi.is-gold {
+  background: #fffbeb;
+  border-color: #d4b062;
+}
+.adm-stats-kpi-lbl {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 4px;
+}
+.adm-stats-kpi-val {
+  font-size: 1.48rem;
+  font-weight: 800;
+  color: #0b2239;
+  line-height: 1.2;
+}
+.adm-stats-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 99px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+.adm-stats-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #0b2239 0%, #c99738 100%);
+}
+.adm-stats-bar-fill.is-teal {
+  background: linear-gradient(90deg, #0F513D 0%, #10b981 100%);
+}
+.adm-stats-daily-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 128px;
+  padding: 14px 4px 2px;
+  overflow-x: auto;
+  border-bottom: 1px solid #cbd7e6;
+}
+.adm-stats-day-col {
+  flex: 1 0 18px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2px;
+}
+.adm-stats-day-val {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #0b2239;
+  min-height: 12px;
+}
+.adm-stats-day-bar {
+  width: 100%;
+  max-width: 16px;
+  border-radius: 4px 4px 0 0;
+  background: #e2e8f0;
+}
+.adm-stats-day-bar.has-val {
+  background: linear-gradient(180deg, #c99738 0%, #0b2239 100%);
+}
+.adm-stats-day-lbl {
+  font-size: 0.64rem;
+  color: #64748b;
+}
+html[data-theme="dark"] .adm-stats-kpi {
+  background: #132d48 !important;
+  border-color: #2c4c6e !important;
+}
+html[data-theme="dark"] .adm-stats-kpi.is-gold {
+  background: #232a18 !important;
+  border-color: #c99738 !important;
+}
+html[data-theme="dark"] .adm-stats-kpi-lbl,
+html[data-theme="dark"] .adm-stats-day-lbl {
+  color: #cbd5e1 !important;
+}
+html[data-theme="dark"] .adm-stats-kpi-val,
+html[data-theme="dark"] .adm-stats-day-val {
+  color: #f6dc9b !important;
+}
+html[data-theme="dark"] .adm-stats-bar-track,
+html[data-theme="dark"] .adm-stats-day-bar {
+  background: #1e3a59 !important;
+}

@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "11.65";
+  window.__NKS_VER_AUTH = "11.66";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -2778,7 +2778,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.65" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.66" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3622,7 +3622,7 @@
   function hasPermission(permKey) {
     const s = getCurrentAdminSession();
     if (!s) return false;
-    if (permKey === "adm-pub-archive") return isPrimaryAdminOnly();
+    if (permKey === "adm-pub-archive" || permKey === "adm-stats") return isPrimaryAdminOnly();
     if (s.isSuperAdmin) return true;
     if (permKey === "adm-users") return false;
     return Array.isArray(s.permissions) && s.permissions.includes(permKey);
@@ -3750,7 +3750,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=11.65";
+      lnk.href = "css/admin-panel.css?v=11.66";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3761,11 +3761,11 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=11.65")
+          : loadScript("js/firebase-cloud-ext.js?v=11.66")
       );
     };
     _adminPanelLoadPromise = Promise.all([
-      loadScript("js/admin-panel.js?v=11.65"),
+      loadScript("js/admin-panel.js?v=11.66"),
       loadCloudExt()
     ]).then(([okPanel]) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);

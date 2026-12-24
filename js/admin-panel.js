@@ -7,7 +7,7 @@
      - js/admin-cms.js            (Universal Site Text Editor)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_ADMIN = "11.65";
+  window.__NKS_VER_ADMIN = "11.66";
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
@@ -35,7 +35,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=11.65" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=11.66" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -406,6 +406,7 @@
     { tab: "adm-cms", anchor: "#adm-cms", ico: "✍️", kw: "نصوص تحرير تعديل شامل cms text editor innhold", labels: { nb: "Universal tekst- & innholdsredigerer (CMS)", en: "Universal Site Text Editor (CMS)", ar: "محرر النصوص والمحتوى الشامل (CMS)", ur: "جامع ویب سائٹ ٹیکسٹ ایڈیٹر", fa: "ویرایشگر جامع متن‌های سایت", ps: "د سایټ جامع متن سموونکی", so: "Tafatiraha Qoraallada Bogga", tr: "Evrensel Site Metin Düzenleyici", ku: "Serrastkerê Nivîsên Malperê" } },
     { tab: "adm-community", anchor: "#adm-annual-archive-box", ico: "📂", kw: "ارشيف أرشيف سنوي مالية شفافية جمعية عمومية årsrapport årsmøte archive financial transparency", labels: { nb: "Årsrapporter & økonomisk åpenhet", en: "Annual Financial & Assembly Archive", ar: "الأرشيف السنوي والشفافية المالية", ur: "سالانہ مالیاتی شفافیت آرکائیو", fa: "آرشیو سالانه و شفافیت مالی", ps: "کلنی مالي شفافیت آرشیف", so: "Kaydka Sanadlaha & Hufnaanta", tr: "Yıllık Rapor & Mali Şeffaflık Arşivi", ku: "Arşîva Salane û Şefafiyeta Darayî" } },
     { tab: "adm-pub-archive", anchor: "#adm-pub-archive", ico: "📜", adminOnly: true, kw: "سجل ارشفة أرشفة منشورات اضافة إضافة تعديل حذف تاريخ audit publications archive log history", labels: { nb: "Publikasjonslogg (Lagt til / Endret / Slettet)", en: "Publications Audit Archive (Add / Edit / Delete)", ar: "سجل أرشفة المنشورات (إضافة / تعديل / حذف — admin فقط)", ur: "اشاعتوں کا آڈٹ آرکائیو (شامل / ترمیم / حذف)", fa: "بایگانی ثبت تغییرات انتشارات (افزودن / ویرایش / حذف)", ps: "د خپرونو د بدلونونو آرشیف (اضافه / سمون / حذف)", so: "Diiwaanka Daabacaadda (Kudar / Beddel / Tirtir)", tr: "Yayın Değişiklik Arşivi (Ekle / Düzenle / Sil)", ku: "Arşîva Guhertinên Weşanan (Zêde / Biguherîne / Jê bibe)" } },
+    { tab: "adm-stats", anchor: "#adm-stats", ico: "📊", adminOnly: true, kw: "احصائيات إحصائيات زوار زيارات مشاهدات عداد الاقسام أكثر مشاهدة stats analytics visitors views counter traffic", labels: { nb: "Besøksstatistikk & mest sette seksjoner (kun admin)", en: "Visitor Counter & Most Viewed Sections (admin only)", ar: "عداد الزيارات وأكثر الأقسام مشاهدةً (admin فقط)", ur: "وزیٹرز کاؤنٹر اور مقبول حصے (صرف admin)", fa: "شمارنده بازدید و بخش‌های پربازدید (فقط admin)", ps: "د لیدونکو شمېرنه او ډېرې کتل شوې برخې (یوازې admin)", so: "Tirada Booqdayaasha & Qaybaha Ugu Badan (admin kaliya)", tr: "Ziyaretçi Sayacı ve En Çok Görüntülenen Bölümler (sadece admin)", ku: "Hejmartina Serdêran û Beşên Herî Zêde (tenê admin)" } },
     { tab: "adm-settings", anchor: "#adm-sec-link-health", ico: "🔗", kw: "روابط فحص معطلة سليمة متاجر صور سحابة links health check broken urls test storage", labels: { nb: "Lenkesjekk (Butikker, tilbud & skybilder)", en: "Link Health Check (Stores, Deals & Cloud Media)", ar: "فحص سلامة الروابط (المتاجر، العروض والصور السحابية)", ur: "لنک ہیلتھ چیک (اسٹورز اور تصاویر)", fa: "بررسی سلامت لینک‌ها (فروشگاه‌ها و تصاویر ابری)", ps: "د لینکونو روغتیا چک (پلورنځي او انځورونه)", so: "Hubinta Xiriiriyeyaasha (Dukaamada & Sawirrada)", tr: "Bağlantı Sağlık Kontrolü (Mağazalar & Görseller)", ku: "Kontrola Lînkan (Firoşgeh û Wêne)" } },
     { tab: "adm-users", anchor: "#adm-sec-storage", ico: "🗜️", adminOnly: true, kw: "مساحة سعة تخزين ضغط صور webp storage meter optimize compress firebase bucket", labels: { nb: "Lagringsmåler & WebP bildeoptimalisering", en: "Storage Meter & 1-Click WebP Image Optimizer", ar: "مقياس سعة التخزين وضغط الصور (WebP)", ur: "اسٹوریج میٹر اور WebP تصویر آپٹیمائزر", fa: "سنجش فضای ذخیره و فشرده‌سازی WebP", ps: "د ذخیره کولو کچه او د انځورونو WebP کمپریس", so: "Cabbirka Kaydka & Hagaajinta Sawirrada", tr: "Depolama Ölçer & WebP Görsel Sıkıştırıcı", ku: "Pîvana Hilanînê & Zexmkirina WebP" } },
     { tab: "adm-users", anchor: "#adm-users", ico: "👤", kw: "مستخدمين مستخدمون صلاحيات مشرفين تدقيق brukere tilgang users rbac audit", labels: { nb: "Brukere, roller, tilgang & logg", en: "Users, Roles, Permissions & Audit Log", ar: "المستخدمون والصلاحيات وسجل التدقيق", ur: "صارفین، اختیارات اور آڈٹ لاگ", fa: "کاربران، دسترسی‌ها و گزارش فعالیت", ps: "کاروونکي، واکونه او د فعالیت راپور", so: "Isticmaalayaasha & Ogolaanshaha", tr: "Kullanıcılar, Yetkiler & Denetim Kaydı", ku: "Bikarhêner, Desthilatî & Tomar" } }
@@ -419,7 +420,7 @@
       forceReRender = true;
     }
     if (!tabId) return;
-    if (tabId === "adm-pub-archive" ? !isPrimaryAdminOnly() : (tabId === "adm-users" ? !isSuperAdmin() : !hasPermission(tabId))) return;
+    if ((tabId === "adm-pub-archive" || tabId === "adm-stats") ? !isPrimaryAdminOnly() : (tabId === "adm-users" ? !isSuperAdmin() : !hasPermission(tabId))) return;
     const tabBtn = document.querySelector(`#admin-tabs .admin-tab-btn[data-adm-tab="${tabId}"]`);
     if (tabBtn) {
       if (hasPermission("adm-news")) captureNewsDraftFromDom();
@@ -474,7 +475,7 @@
           return;
         }
         const allowed = ADM_QUICK_JUMP_INDEX.filter(item => {
-          if (item.adminOnly || item.tab === "adm-pub-archive") return isPrimaryAdminOnly();
+          if (item.adminOnly || item.tab === "adm-pub-archive" || item.tab === "adm-stats") return isPrimaryAdminOnly();
           return item.tab === "adm-users" ? isSuperAdmin() : hasPermission(item.tab);
         });
         const matches = allowed.filter(item => {
@@ -823,6 +824,22 @@
       admPubBtn.textContent = pubTabMap[lang] || pubTabMap.nb;
       admPubBtn.style.display = isPrimaryAdminOnly() ? "" : "none";
     }
+    const admStatsBtn = document.getElementById("adm-tab-stats-btn") || document.querySelector('[data-adm-tab="adm-stats"]');
+    if (admStatsBtn) {
+      const statsTabMap = {
+        nb: "📊 Besøksstatistikk",
+        en: "📊 Visitor Statistics",
+        ar: "📊 إحصائيات الزيارات والأقسام",
+        ur: "📊 وزٹرز اور سیکشن اعداد و شمار",
+        fa: "📊 آمار بازدید و بخش‌ها",
+        ps: "📊 د لیدونکو او برخو احصایه",
+        so: "📊 Tirakoobka Booqdayaasha",
+        tr: "📊 Ziyaretçi İstatistikleri",
+        ku: "📊 Amarên Serdêr û Beşan"
+      };
+      admStatsBtn.textContent = statsTabMap[lang] || statsTabMap.nb;
+      admStatsBtn.style.display = isPrimaryAdminOnly() ? "" : "none";
+    }
     if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.refreshBadge === "function") {
       window.NKS_FIREBASE.refreshBadge();
     }
@@ -845,7 +862,7 @@
   const _ALL_ADMIN_TAB_IDS = [
     "adm-news", "adm-ticker", "adm-dhikr", "adm-greetings", "adm-gallery",
     "adm-quran", "adm-community", "adm-members", "adm-sms",
-    "adm-settings", "adm-cms", "adm-display", "adm-users", "adm-pub-archive"
+    "adm-settings", "adm-cms", "adm-display", "adm-users", "adm-pub-archive", "adm-stats"
   ];
   const _admDirtyTabs = new Set(_ALL_ADMIN_TAB_IDS);
   const _admModPromises = {};
@@ -891,7 +908,7 @@
   const _TAB_TO_MOD = {
     "adm-news": "content", "adm-ticker": "content", "adm-dhikr": "content", "adm-gallery": "content", "adm-greetings": "content",
     "adm-quran": "community", "adm-members": "community", "adm-sms": "community", "adm-community": "community",
-    "adm-settings": "governance", "adm-display": "governance", "adm-users": "governance", "adm-pub-archive": "governance",
+    "adm-settings": "governance", "adm-display": "governance", "adm-users": "governance", "adm-pub-archive": "governance", "adm-stats": "governance",
     "adm-cms": "cms"
   };
 
@@ -904,10 +921,10 @@
     if (isAdminModLoaded(modKey)) return Promise.resolve(true);
     if (_admModPromises[modKey]) return _admModPromises[modKey];
     const fileMap = {
-      content: "js/admin-mod-content.js?v=11.65",
-      community: "js/admin-mod-community.js?v=11.65",
-      governance: "js/admin-mod-governance.js?v=11.65",
-      cms: "js/admin-cms.js?v=11.65"
+      content: "js/admin-mod-content.js?v=11.66",
+      community: "js/admin-mod-community.js?v=11.66",
+      governance: "js/admin-mod-governance.js?v=11.66",
+      cms: "js/admin-cms.js?v=11.66"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(false);
@@ -947,12 +964,13 @@
     else if (tabId === "adm-display" && M.governance) M.governance.renderAdmDisplay();
     else if (tabId === "adm-users" && isSuperAdmin() && M.governance) M.governance.renderAdmUsers();
     else if (tabId === "adm-pub-archive" && isPrimaryAdminOnly() && M.governance) M.governance.renderAdmPubArchive();
+    else if (tabId === "adm-stats" && isPrimaryAdminOnly() && M.governance && typeof M.governance.renderAdmStats === "function") M.governance.renderAdmStats();
     else if (tabId === "adm-cms" && window.__NKS_ADM_CMS && typeof window.__NKS_ADM_CMS.renderAdmCms === "function") window.__NKS_ADM_CMS.renderAdmCms();
   }
 
   function renderSingleAdminTab(tabId, forceRender) {
     if (!isLoggedIn() || !tabId) return Promise.resolve(false);
-    if (tabId === "adm-pub-archive" ? !isPrimaryAdminOnly() : (tabId === "adm-users" ? !isSuperAdmin() : !hasPermission(tabId))) {
+    if ((tabId === "adm-pub-archive" || tabId === "adm-stats") ? !isPrimaryAdminOnly() : (tabId === "adm-users" ? !isSuperAdmin() : !hasPermission(tabId))) {
       const blockedEl = document.getElementById(tabId);
       if (blockedEl) blockedEl.innerHTML = "";
       return Promise.resolve(false);

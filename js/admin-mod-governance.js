@@ -606,7 +606,7 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.65" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.66" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
         <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
@@ -1079,7 +1079,7 @@
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.65" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.66" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -1639,7 +1639,7 @@
 
       const rowsHtml = allRows.map(st => {
         const isVis = st.isCustom ? (st.visible !== false && !hiddenSet.has(st.id)) : (!hiddenSet.has(st.id) && !(cms.weeklyStoreOverrides[st.id] && cms.weeklyStoreOverrides[st.id].hidden));
-        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=11.65";
+        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=11.66";
         return `
           <tr data-wkm-row="${escapeHtml(st.id)}">
             <td style="white-space:nowrap;">
@@ -2826,8 +2826,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.65" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.65" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.66" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.66" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
@@ -5159,11 +5159,326 @@
 
 
   window.__NKS_ADM_MODS = window.__NKS_ADM_MODS || {};
+
+  // =========================================================================
+  // 14E. SUPER-ADMIN-ONLY VISITOR COUNTER & MOST VIEWED SECTIONS (adm-stats)
+  // =========================================================================
+  let _statsCloudCache = null;
+  let _statsSelectedPeriod = "summary"; // "summary" | "m_YYYY-MM"
+  const STATS_UI_9 = {"nb": {"head": "📊 Besøksstatistikk & mest sette seksjoner", "sub": "100 % personvernvennlig (GDPR — ingen informasjonskapsler, ingen IP-lagring, og ekskluderer admin-økter automatisk). Kun synlig for hovedadmin.", "periodAll": "🌐 Totalt (hele perioden)", "periodMonth": "📅 Måned", "btnRefresh": "↻ Oppdater", "btnPrint": "🖨️ Skriv ut A4", "btnCsv": "⬇️ Eksporter CSV", "btnReset": "🗑️ Nullstill statistikk", "resetConfirm": "Er du sikker på at du vil nullstille all lagret besøksstatistikk i skyen? Dette kan ikke angres.", "resetOk": "✅ Besøksstatistikk ble nullstilt.", "kpiToday": "Besøk i dag", "kpiMonth": "Besøk denne måneden", "kpiTotal": "Totalt antall besøk", "kpiMobile": "Andel mobil", "secHead": "🏆 Mest sette seksjoner & sider", "colRank": "#", "colSec": "Seksjon / Side", "colViews": "Visninger", "colShare": "Andel", "langHead": "🌍 Språkfordeling (9 språk)", "devHead": "📱 Enheter (Mobil vs. Datamaskin)", "devMob": "📱 Mobil / Nettbrett", "devDesk": "💻 Datamaskin", "dailyHead": "📈 Daglige besøk i valgt måned", "empty": "Ingen besøksdata registrert ennå for denne perioden. Data samles inn automatisk så snart nye besøkende åpner nettstedet.", "loading": "⏳ Henter statistikk fra skyen...", "rulesWarnHead": "⚠️ Regler for «nks_stats» er ikke publisert i Firebase ennå", "rulesWarnBody": "For å aktivere besøkstelleren sikkert, åpne Firebase Console → Firestore Database → Rules, lim inn den oppdaterte filen backend-templates/firestore.rules og klikk Publish.", "signInWarn": "⚠️ Logg inn med Firebase Super-Admin (e-post) for å lese skystatistikk.", "updatedLbl": "Sist oppdatert"}, "en": {"head": "📊 Visitor Counter & Most Viewed Sections", "sub": "100% GDPR-compliant (zero tracking cookies, zero IP storage, automatically excludes admin sessions). Strictly visible to primary admin only.", "periodAll": "🌐 All-Time Total", "periodMonth": "📅 Month", "btnRefresh": "↻ Refresh", "btnPrint": "🖨️ Print A4", "btnCsv": "⬇️ Export CSV", "btnReset": "🗑️ Reset Stats", "resetConfirm": "Are you sure you want to reset all cloud visitor statistics? This cannot be undone.", "resetOk": "✅ Visitor statistics cleared.", "kpiToday": "Visits Today", "kpiMonth": "This Month", "kpiTotal": "All-Time Visits", "kpiMobile": "Mobile Share", "secHead": "🏆 Most Viewed Sections & Pages", "colRank": "#", "colSec": "Section / Page", "colViews": "Views", "colShare": "Share", "langHead": "🌍 Language Breakdown (9 Languages)", "devHead": "📱 Devices (Mobile vs. Desktop)", "devMob": "📱 Mobile / Tablet", "devDesk": "💻 Desktop", "dailyHead": "📈 Daily Visits in Selected Month", "empty": "No visitor data recorded yet for this period. Anonymous counts are collected automatically as visitors browse the site.", "loading": "⏳ Loading cloud visitor statistics...", "rulesWarnHead": "⚠️ Firestore rule for «nks_stats» is not published yet", "rulesWarnBody": "To activate visitor tracking securely, open Firebase Console → Firestore Database → Rules, paste the updated backend-templates/firestore.rules file, and click Publish.", "signInWarn": "⚠️ Please sign in with Firebase Super-Admin to view cloud statistics.", "updatedLbl": "Last updated"}, "ar": {"head": "📊 عداد الزيارات وأكثر الأقسام مشاهدةً", "sub": "متوافق 100% مع الخصوصية (GDPR — بلا كوكيز تتبّع وبلا حفظ لعناوين IP، ويستبعد تصفّحك كـ admin تلقائياً). يظهر حصراً للمدير الرئيسي (admin) فقط.", "periodAll": "🌐 الإجمالي التراكمي (كل الفترات)", "periodMonth": "📅 شهر", "btnRefresh": "↻ تحديث", "btnPrint": "🖨️ طباعة تقرير A4", "btnCsv": "⬇️ تصدير CSV", "btnReset": "🗑️ تصفير العداد", "resetConfirm": "هل أنت متأكد من تصفير جميع إحصائيات الزيارات المحفوظة في السحابة؟ لا يمكن التراجع عن هذه العملية.", "resetOk": "✅ تم تصفير إحصائيات الزيارات بنجاح.", "kpiToday": "زيارات اليوم", "kpiMonth": "زيارات هذا الشهر", "kpiTotal": "إجمالي الزيارات", "kpiMobile": "نسبة الهواتف", "secHead": "🏆 أكثر الأقسام والنوافذ مشاهدةً", "colRank": "#", "colSec": "القسم / الصفحة", "colViews": "المشاهدات", "colShare": "النسبة", "langHead": "🌍 توزيع اللغات التسع", "devHead": "📱 نوع الجهاز (هاتف مقابل حاسوب)", "devMob": "📱 هاتف / لوحي", "devDesk": "💻 حاسوب", "dailyHead": "📈 الزيارات اليومية خلال الشهر المختار", "empty": "لا توجد بيانات زيارات مسجّلة لهذه الفترة بعد؛ تُجمَع الأرقام تلقائياً بمجرد تصفّح الزوار للموقع.", "loading": "⏳ جارٍ تحميل الإحصائيات من السحابة...", "rulesWarnHead": "⚠️ لم تُنشَر قواعد «nks_stats» في Firebase بعد", "rulesWarnBody": "لتفعيل عداد الزيارات بأمان، افتح Firebase Console ← Firestore Database ← Rules، والصق محتوى الملف المحدَّث backend-templates/firestore.rules ثم اضغط Publish.", "signInWarn": "⚠️ يرجى تسجيل الدخول بحساب Firebase Super-Admin لعرض الإحصائيات السحابية.", "updatedLbl": "آخر تحديث"}, "so": {"head": "📊 Tirada Booqdayaasha & Qaybaha Ugu Badan", "sub": "100% waafaqsan GDPR (cookies ma leh, IP lama kaydiyo, booqashada admin waa laga reebay). Waxaa arka oo keliya admin.", "periodAll": "🌐 Wadarta Guud", "periodMonth": "📅 Bisha", "btnRefresh": "↻ Cusboonaysii", "btnPrint": "🖨️ Daabac A4", "btnCsv": "⬇️ Dhoofi CSV", "btnReset": "🗑️ Eber ka dhig", "resetConfirm": "Ma hubtaa inaad tirtirto dhammaan tirakoobka booqdayaasha?", "resetOk": "✅ Tirakoobka waa la tirtiray.", "kpiToday": "Maanta", "kpiMonth": "Bishan", "kpiTotal": "Wadarta Guud", "kpiMobile": "Mobilka", "secHead": "🏆 Qaybaha Ugu Badan ee la Daawaday", "colRank": "#", "colSec": "Qaybta", "colViews": "Daawashada", "colShare": "Saamiga", "langHead": "🌍 Luqadaha (9 Luqadood)", "devHead": "📱 Qalabka (Mobil vs. Kombiyuutar)", "devMob": "📱 Mobil", "devDesk": "💻 Kombiyuutar", "dailyHead": "📈 Booqashada Maalinlaha ah", "empty": "Weli xog booqasho lama diiwaangelin.", "loading": "⏳ Soo dejinaya tirakoobka...", "rulesWarnHead": "⚠️ Xeerka «nks_stats» weli lagama daabicin Firebase", "rulesWarnBody": "Furo Firebase Console → Firestore Database → Rules oo ku dheji backend-templates/firestore.rules kadibna riix Publish.", "signInWarn": "⚠️ Fadlan ku gal Firebase Super-Admin si aad u aragto tirakoobka.", "updatedLbl": "Cusboonaysiintii u dambeysay"}, "tr": {"head": "📊 Ziyaretçi Sayacı ve En Çok Görüntülenen Bölümler", "sub": "%100 GDPR uyumlu (çerez ve IP kaydı yok, admin oturumları hariç tutulur). Yalnızca ana yöneticiye (admin) görünür.", "periodAll": "🌐 Tüm Zamanlar", "periodMonth": "📅 Ay", "btnRefresh": "↻ Yenile", "btnPrint": "🖨️ A4 Yazdır", "btnCsv": "⬇️ CSV Dışa Aktar", "btnReset": "🗑️ İstatistikleri Sıfırla", "resetConfirm": "Buluttaki tüm ziyaretçi istatistiklerini sıfırlamak istediğinize emin misiniz?", "resetOk": "✅ Ziyaretçi istatistikleri sıfırlandı.", "kpiToday": "Bugünkü Ziyaret", "kpiMonth": "Bu Ay", "kpiTotal": "Toplam Ziyaret", "kpiMobile": "Mobil Oranı", "secHead": "🏆 En Çok Görüntülenen Bölümler", "colRank": "#", "colSec": "Bölüm / Sayfa", "colViews": "Görüntüleme", "colShare": "Oran", "langHead": "🌍 Dil Dağılımı (9 Dil)", "devHead": "📱 Cihazlar (Mobil / Bilgisayar)", "devMob": "📱 Mobil / Tablet", "devDesk": "💻 Bilgisayar", "dailyHead": "📈 Seçili Aydaki Günlük Ziyaretler", "empty": "Bu dönem için henüz ziyaret verisi kaydedilmedi.", "loading": "⏳ İstatistikler yükleniyor...", "rulesWarnHead": "⚠️ «nks_stats» kuralı henüz Firebase'de yayınlanmadı", "rulesWarnBody": "Firebase Console → Firestore Database → Rules bölümüne güncel backend-templates/firestore.rules dosyasını yapıştırıp Publish'e tıklayın.", "signInWarn": "⚠️ Bulut istatistiklerini görmek için Firebase Super-Admin ile giriş yapın.", "updatedLbl": "Son güncelleme"}, "ku": {"head": "📊 Hejmartina Serdêran û Beşên Herî Zêde", "sub": "%100 li gorî GDPR (bê cookie û bê IP, serdana admin nayê hejmartin). Tenê ji bo admin xuya ye.", "periodAll": "🌐 Tevahî (Hemû dem)", "periodMonth": "📅 Meh", "btnRefresh": "↻ Nû bike", "btnPrint": "🖨️ Çap bike A4", "btnCsv": "⬇️ CSV Derxe", "btnReset": "🗑️ Sifir bike", "resetConfirm": "Tu piştrast î ku dixwazî hemû amarên serdêran jê bibî?", "resetOk": "✅ Amarên serdêran hatin sifirkirin.", "kpiToday": "Serdanên Îro", "kpiMonth": "Vê Mehê", "kpiTotal": "Tevahiya Serdanan", "kpiMobile": "Rêjeya Mobîlê", "secHead": "🏆 Beşên Herî Zêde Hatine Dîtin", "colRank": "#", "colSec": "Beş / Rûpel", "colViews": "Dîtin", "colShare": "Rêje", "langHead": "🌍 Belavbûna Zimanan (9 Ziman)", "devHead": "📱 Amûr (Mobîl / Kompîtur)", "devMob": "📱 Mobîl / Tablet", "devDesk": "💻 Kompîtur", "dailyHead": "📈 Serdanên Rojane yên Mehê", "empty": "Hêj daneyên serdanan nehatine tomarkirin.", "loading": "⏳ Amar tên barkirin...", "rulesWarnHead": "⚠️ Rêzika «nks_stats» hêj li Firebase nehatiye weşandin", "rulesWarnBody": "Firebase Console → Firestore Database → Rules veke, backend-templates/firestore.rules lê bike û Publish bitikîne.", "signInWarn": "⚠️ Ji bo dîtina amaran bi Firebase Super-Admin têkeve.", "updatedLbl": "Nûkirina dawî"}, "ur": {"head": "📊 وزٹرز کاؤنٹر اور سب سے زیادہ دیکھے جانے والے حصے", "sub": "100% GDPR کے مطابق (کوئی ٹریکنگ کوکیز یا IP محفوظ نہیں، ایڈمن وزٹس خودکار طور پر خارج)۔ صرف مرکزی admin کے لیے۔", "periodAll": "🌐 مجموعی (تمام مدت)", "periodMonth": "📅 مہینہ", "btnRefresh": "↻ ریفریش", "btnPrint": "🖨️ A4 پرنٹ", "btnCsv": "⬇️ CSV ایکسپورٹ", "btnReset": "🗑️ اعداد و شمار ری سیٹ", "resetConfirm": "کیا آپ واقعی تمام کلاؤڈ وزٹر اعداد و شمار صاف کرنا چاہتے ہیں؟", "resetOk": "✅ اعداد و شمار صاف کر دیے گئے۔", "kpiToday": "آج کے وزٹس", "kpiMonth": "اس ماہ کے وزٹس", "kpiTotal": "مجموعی وزٹس", "kpiMobile": "موبائل تناسب", "secHead": "🏆 سب سے زیادہ دیکھے جانے والے حصے", "colRank": "#", "colSec": "سیکشن / صفحہ", "colViews": "مشاہدات", "colShare": "تناسب", "langHead": "🌍 9 زبانوں کی تقسیم", "devHead": "📱 ڈیوائس (موبائل بمقابلہ کمپیوٹر)", "devMob": "📱 موبائل / ٹیبلیٹ", "devDesk": "💻 کمپیوٹر", "dailyHead": "📈 منتخب ماہ کے یومیہ وزٹس", "empty": "اس مدت کے لیے ابھی کوئی ڈیٹا ریکارڈ نہیں ہوا۔", "loading": "⏳ کلاؤڈ سے اعداد و شمار لوڈ ہو رہے ہیں...", "rulesWarnHead": "⚠️ Firebase میں «nks_stats» کے اصول ابھی شائع نہیں ہوئے", "rulesWarnBody": "Firebase Console ← Firestore Database ← Rules کھولیں، نیا backend-templates/firestore.rules پیسٹ کریں اور Publish پر کلک کریں۔", "signInWarn": "⚠️ اعداد و شمار دیکھنے کے لیے Firebase Super-Admin سے لاگ ان کریں۔", "updatedLbl": "آخری اپ ڈیٹ"}, "fa": {"head": "📊 شمارنده بازدید و پربازدیدترین بخش‌ها", "sub": "۱۰۰٪ منطبق با GDPR (بدون کوکی ردیابی و بدون ذخیره IP، با حذف خودکار بازدیدهای ادمین). فقط برای مدیر اصلی (admin) قابل مشاهده است.", "periodAll": "🌐 مجموع کل (همه دوره‌ها)", "periodMonth": "📅 ماه", "btnRefresh": "↻ بروزرسانی", "btnPrint": "🖨️ چاپ گزارش A4", "btnCsv": "⬇️ خروجی CSV", "btnReset": "🗑️ صفر کردن آمار", "resetConfirm": "آیا مطمئن هستید که می‌خواهید تمام آمار بازدیدهای ابری را پاک کنید؟", "resetOk": "✅ آمار بازدیدها با موفقیت صفر شد.", "kpiToday": "بازدید امروز", "kpiMonth": "بازدید این ماه", "kpiTotal": "کل بازدیدها", "kpiMobile": "سهم موبایل", "secHead": "🏆 پربازدیدترین بخش‌ها و صفحات", "colRank": "#", "colSec": "بخش / صفحه", "colViews": "بازدید", "colShare": "درصد", "langHead": "🌍 توزیع ۹ زبان", "devHead": "📱 نوع دستگاه (موبایل / کامپیوتر)", "devMob": "📱 موبایل / تبلت", "devDesk": "💻 کامپیوتر", "dailyHead": "📈 بازدیدهای روزانه ماه انتخاب‌شده", "empty": "هنوز داده‌ای برای این دوره ثبت نشده است.", "loading": "⏳ در حال دریافت آمار از فضای ابری...", "rulesWarnHead": "⚠️ قوانین «nks_stats» هنوز در Firebase منتشر نشده است", "rulesWarnBody": "در Firebase Console ← Firestore Database ← Rules فایل به‌روزشده backend-templates/firestore.rules را جایگذاری و Publish کنید.", "signInWarn": "⚠️ برای مشاهده آمار ابری با حساب Firebase Super-Admin وارد شوید.", "updatedLbl": "آخرین بروزرسانی"}, "ps": {"head": "📊 د لیدونکو شمېرنه او تر ټولو ډېرې کتل شوې برخې", "sub": "۱۰۰٪ د GDPR مطابق (پرته له کوکیز او IP، د admin لیدنې نه شمېرل کېږي). یوازې د اصلي admin لپاره ښکاري.", "periodAll": "🌐 ټول مجموعي", "periodMonth": "📅 میاشت", "btnRefresh": "↻ تازه کول", "btnPrint": "🖨️ د A4 چاپ", "btnCsv": "⬇️ د CSV صادرول", "btnReset": "🗑️ شمېرنه صفر کول", "resetConfirm": "آیا ډاډه یاست چې د لیدونکو ټوله احصایه پاکه کړئ؟", "resetOk": "✅ د لیدونکو احصایه صفر شوه.", "kpiToday": "د نن لیدنې", "kpiMonth": "د دې میاشتې لیدنې", "kpiTotal": "ټولې لیدنې", "kpiMobile": "د موبایل ونډه", "secHead": "🏆 تر ټولو ډېرې کتل شوې برخې", "colRank": "#", "colSec": "برخه / پاڼه", "colViews": "لیدنې", "colShare": "سلنه", "langHead": "🌍 د ۹ ژبو وېش", "devHead": "📱 وسیله (موبایل / کمپیوټر)", "devMob": "📱 موبایل / ټابلیټ", "devDesk": "💻 کمپیوټر", "dailyHead": "📈 د ټاکل شوې میاشتې ورځنۍ لیدنې", "empty": "تر اوسه د دې مودې لپاره کومه احصایه نشته.", "loading": "⏳ احصایه بارېږي...", "rulesWarnHead": "⚠️ په Firebase کې د «nks_stats» قواعد لا نه دي خپاره شوي", "rulesWarnBody": "Firebase Console ← Firestore Database ← Rules خلاص کړئ، نوی backend-templates/firestore.rules ولګوئ او Publish کلیک کړئ.", "signInWarn": "⚠️ د احصایې لیدلو لپاره د Firebase Super-Admin سره ننوځئ.", "updatedLbl": "وروستی تازه کېدل"}};
+  const STATS_SEC_9 = {"encyclopedia": {"nb": "📚 Islamsk leksikon", "en": "📚 Islamic Encyclopedia", "ar": "📚 الموسوعة الإسلامية", "so": "📚 Qaamuuska Islaamka", "tr": "📚 İslam Ansiklopedisi", "ku": "📚 Ansîklopediya Îslamî", "ur": "📚 اسلامی انسائیکلوپیڈیا", "fa": "📚 دانشنامه اسلامی", "ps": "📚 اسلامي پوهنغونډ"}, "enc_dialogue": {"nb": "✨ Leksikon: Visshet & dialog", "en": "✨ Enc: Horizons of Certainty", "ar": "✨ الموسوعة: آفاق اليقين والحوار", "so": "✨ Qaamuus: Yaqiinta", "tr": "✨ Ans: Yakin & Diyalog", "ku": "✨ Ans: Asoyên Yaqînê", "ur": "✨ موسوعہ: آفاقِ یقین", "fa": "✨ دانشنامه: افق‌های یقین", "ps": "✨ پوهنغونډ: د یقین افقونه"}, "enc_science": {"nb": "🔭 Leksikon: Vitenskapelige tegn", "en": "🔭 Enc: Scientific Signs", "ar": "🔭 الموسوعة: الإعجاز العلمي", "so": "🔭 Qaamuus: Cilmiga", "tr": "🔭 Ans: Bilimsel İşaretler", "ku": "🔭 Ans: Nîşanên Zanistî", "ur": "🔭 موسوعہ: سائنسی اعجاز", "fa": "🔭 دانشنامه: اعجاز علمی", "ps": "🔭 پوهنغونډ: علمي اعجاز"}, "enc_lang": {"nb": "✒️ Leksikon: Språklig mirakel", "en": "✒️ Enc: Linguistic Miracles", "ar": "✒️ الموسوعة: الإعجاز اللغوي", "so": "✒️ Qaamuus: Luqadda", "tr": "✒️ Ans: Dil Mucizesi", "ku": "✒️ Ans: Mucîzeya Zimanî", "ur": "✒️ موسوعہ: لسانی اعجاز", "fa": "✒️ دانشنامه: اعجاز زبانی", "ps": "✒️ پوهنغونډ: ژبنی اعجاز"}, "enc_north": {"nb": "🌌 Leksikon: Nord-Norge & Halal", "en": "🌌 Enc: North Norway & Halal", "ar": "🌌 الموسوعة: شمال النرويج والحلال", "so": "🌌 Qaamuus: Waqooyiga Norway", "tr": "🌌 Ans: Kuzey Norveç", "ku": "🌌 Ans: Bakurê Norwêcê", "ur": "🌌 موسوعہ: شمالی ناروے", "fa": "🌌 دانشنامه: شمال نروژ", "ps": "🌌 پوهنغونډ: شمالي ناروې"}, "enc_foundations": {"nb": "🏛️ Leksikon: Grunnleggende tro", "en": "🏛️ Enc: Foundations of Faith", "ar": "🏛️ الموسوعة: العقيدة والتوحيد", "so": "🏛️ Qaamuus: Aasaaska Diinta", "tr": "🏛️ Ans: İman Esasları", "ku": "🏛️ Ans: Bingehên Îmanê", "ur": "🏛️ موسوعہ: عقیدہ و توحید", "fa": "🏛️ دانشنامه: عقیده و توحید", "ps": "🏛️ پوهنغونډ: عقیده او توحید"}, "guide_islam": {"nb": "✨ Guide: Bli kjent med Islam", "en": "✨ Guide: Discover Islam", "ar": "✨ دليل: تعرّف على الإسلام", "so": "✨ Hage: Baro Islaamka", "tr": "✨ Rehber: İslam'ı Tanı", "ku": "✨ Rêber: Îslamê Nas Bike", "ur": "✨ گائیڈ: تعارفِ اسلام", "fa": "✨ راهنما: آشنایی با اسلام", "ps": "✨ لارښود: اسلام وپېژنئ"}, "guide_wudu": {"nb": "💧 Guide: Wudu steg-for-steg", "en": "💧 Guide: Step-by-Step Wudu", "ar": "💧 دليل: الوضوء المصوّر", "so": "💧 Hage: Weesada", "tr": "💧 Rehber: Abdest", "ku": "💧 Rêber: Destnimêj", "ur": "💧 گائیڈ: وضو", "fa": "💧 راهنما: وضو", "ps": "💧 لارښود: اودس"}, "guide_prayer": {"nb": "🕌 Guide: Bønn steg-for-steg", "en": "🕌 Guide: Step-by-Step Prayer", "ar": "🕌 دليل: الصلاة المصوّرة", "so": "🕌 Hage: Salaadda", "tr": "🕌 Rehber: Namaz", "ku": "🕌 Rêber: Nimêj", "ur": "🕌 گائیڈ: نماز", "fa": "🕌 راهنما: نماز", "ps": "🕌 لارښود: لمونځ"}, "quran_reader": {"nb": "📖 Koranen (Bokvisning)", "en": "📖 Holy Quran Reader", "ar": "📖 القارئ القرآني (المصحف)", "so": "📖 Quraanka Kariimka", "tr": "📖 Kur'an Okuyucu", "ku": "📖 Xwendina Quranê", "ur": "📖 قرآن ریڈر", "fa": "📖 قرآن‌خوان", "ps": "📖 قرآن لوستونکی"}, "mosque": {"nb": "🕌 Vår moské & Qibla", "en": "🕌 Mosque & Qibla Compass", "ar": "🕌 مسجدنا وبوصلة القبلة", "so": "🕌 Masaajidka & Qiblada", "tr": "🕌 Camimiz ve Kıble", "ku": "🕌 Mizgeft û Qible", "ur": "🕌 مسجد اور قبلہ", "fa": "🕌 مسجد ما و قبله‌نما", "ps": "🕌 زموږ جومات او قبله"}, "news": {"nb": "📰 Nyheter & Aktiviteter", "en": "📰 News & Articles", "ar": "📰 الأخبار والأنشطة", "so": "📰 Wararka & Hawlaha", "tr": "📰 Haberler & Etkinlikler", "ku": "📰 Nûçe û Çalakî", "ur": "📰 خبریں اور سرگرمیاں", "fa": "📰 اخبار و فعالیت‌ها", "ps": "📰 خبرونه او فعالیتونه"}, "monthly_plan": {"nb": "📅 Månedlig bønnetabell", "en": "📅 Monthly Prayer Timetable", "ar": "📅 جدول المواقيت الشهري", "so": "📅 Jadwalka Salaadda Bisha", "tr": "📅 Aylık Namaz Takvimi", "ku": "📅 Tabloya Nimêjê ya Mehane", "ur": "📅 ماہانہ اوقاتِ نماز", "fa": "📅 جدول ماهانه اوقات نماز", "ps": "📅 د لمانځه میاشتنی جدول"}, "holidays": {"nb": "🗓️ Helligdager & Skolerute", "en": "🗓️ Holidays & School Calendar", "ar": "🗓️ العطلات والأعياد والمدرسة", "so": "🗓️ Ciidaha & Fasaxyada", "tr": "🗓️ Tatiller & Okul Takvimi", "ku": "🗓️ Cejn û Betlane", "ur": "🗓️ تعطیلات اور اسکول کیلنڈر", "fa": "🗓️ تعطیلات و تقویم مکتب", "ps": "🗓️ رخصتۍ او تعلیمي کال"}, "harstad_guide": {"nb": "🧭 Harstad-guiden & Beredskap", "en": "🧭 Harstad Life Guide", "ar": "🧭 دليل الحياة في هارستاد", "so": "🧭 Hagaha Harstad", "tr": "🧭 Harstad Yaşam Rehberi", "ku": "🧭 Rêbera Harstadê", "ur": "🧭 ہارسٹاڈ لائف گائیڈ", "fa": "🧭 راهنمای زندگی در هارستاد", "ps": "🧭 د هارسټاډ ژوند لارښود"}, "deals": {"nb": "🏷️ Ukens tilbud & Kundeaviser", "en": "🏷️ Weekly Deals & Offers", "ar": "🏷️ العروض الأسبوعية والمتاجر", "so": "🏷️ Qiimo-dhimista Toddobaadka", "tr": "🏷️ Haftalık Fırsatlar", "ku": "🏷️ Erzanî û Pêşniyar", "ur": "🏷️ ہفتہ وار آفرز", "fa": "🏷️ تخفیف‌های هفتگی", "ps": "🏷️ اوونیز تخفیفونه"}, "fuel": {"nb": "⛽ Drivstoffpriser i Harstad", "en": "⛽ Harstad Fuel Prices", "ar": "⛽ أسعار الوقود في هارستاد", "so": "⛽ Qiimaha Shidaalka", "tr": "⛽ Yakıt Fiyatları", "ku": "⛽ Bihayê Sotemeniyê", "ur": "⛽ ایندھن کی قیمتیں", "fa": "⛽ قیمت سوخت در هارستاد", "ps": "⛽ د سون توکو بیې"}, "currency": {"nb": "💱 Valutakalkulator (NOK)", "en": "💱 NOK Currency Converter", "ar": "💱 محوّل العملات (الكرونة)", "so": "💱 Sarifka Lacagta", "tr": "💱 Döviz Çevirici", "ku": "💱 Veguherînera Diravan", "ur": "💱 کرنسی کنورٹر", "fa": "💱 تبدیل ارز", "ps": "💱 د اسعارو تبادله"}, "zakat": {"nb": "🧮 Zakat-kalkulator", "en": "🧮 Zakat & Fitr Calculator", "ar": "🧮 حاسبة الزكاة وزكاة الفطر", "so": "🧮 Xisaabiyaha Zakaada", "tr": "🧮 Zekat Hesaplayıcı", "ku": "🧮 Hesabkerê Zekatê", "ur": "🧮 زکوٰۃ کیلکولیٹر", "fa": "🧮 محاسبه‌گر زکات", "ps": "🧮 د زکات حسابوونکی"}, "janazah": {"nb": "🕊️ Gravferd & Janazah", "en": "🕊️ Janazah & Burial Guide", "ar": "🕊️ دليل الجنازة والدفن", "so": "🕊️ Hagaha Janaasada", "tr": "🕊️ Cenaze Rehberi", "ku": "🕊️ Rêbera Cenazeyê", "ur": "🕊️ جنازہ گائیڈ", "fa": "🕊️ راهنمای جنازه", "ps": "🕊️ د جنازې لارښود"}, "donate": {"nb": "💛 Støtt oss (Vipps / Donasjon)", "en": "💛 Donate & Support", "ar": "💛 التبرع ودعم المركز", "so": "💛 Taageer Xarunta", "tr": "💛 Bağış & Destek", "ku": "💛 Bexş û Piştgirî", "ur": "💛 عطیات و تعاون", "fa": "💛 حمایت و کمک مالی", "ps": "💛 مرسته او ملاتړ"}, "membership": {"nb": "🔐 Medlemskap (BankID)", "en": "🔐 Membership Portal", "ar": "🔐 بوابة العضوية (BankID)", "so": "🔐 Xubinnimada", "tr": "🔐 Üyelik Portalı", "ku": "🔐 Endamtî", "ur": "🔐 رکنیت پورٹل", "fa": "🔐 پورتال عضویت", "ps": "🔐 د غړیتوب پورتال"}, "bylaws": {"nb": "⚖️ Vedtekter", "en": "⚖️ Official Bylaws", "ar": "⚖️ النظام الأساسي", "so": "⚖️ Xeer-hoosaadka", "tr": "⚖️ Resmi Tüzük", "ku": "⚖️ Rêziknameya Fermî", "ur": "⚖️ باضابطہ آئین", "fa": "⚖️ اساسنامه رسمی", "ps": "⚖️ رسمي اساسنامه"}, "gallery": {"nb": "🖼️ Bilde- & Videogalleri", "en": "🖼️ Photo & Video Gallery", "ar": "🖼️ معرض الصور والفيديو", "so": "🖼️ Sawirrada & Fiidiyowyada", "tr": "🖼️ Fotoğraf & Video Galerisi", "ku": "🖼️ Galeriya Wêneyan", "ur": "🖼️ فوٹو اور ویڈیو گیلری", "fa": "🖼️ گالری تصاویر و ویدیو", "ps": "🖼️ د انځورونو او ویډیو ګالري"}, "greetings": {"nb": "💐 Hilsener & Kondolanser", "en": "💐 Greetings & Condolences", "ar": "💐 التهاني والتعازي", "so": "💐 Hambalyo & Tacsi", "tr": "💐 Tebrik & Taziye", "ku": "💐 Pîrozbahî û Sersaxî", "ur": "💐 مبارکباد اور تعزیت", "fa": "💐 تبریک و تسلیت", "ps": "💐 مبارکۍ او تسلیت"}, "quran_school": {"nb": "🎓 Koranskolen", "en": "🎓 Quran School", "ar": "🎓 مدرسة القرآن الكريم", "so": "🎓 Dugsiga Quraanka", "tr": "🎓 Kur'an Okulu", "ku": "🎓 Dibistana Quranê", "ur": "🎓 قرآن اسکول", "fa": "🎓 مکتب قرآن کریم", "ps": "🎓 د قرآن کریم مدرسه"}, "board": {"nb": "👥 Styret & Komiteer", "en": "👥 Board & Committees", "ar": "👥 مجلس الإدارة واللجان", "so": "👥 Guddiga & Guddiyada", "tr": "👥 Yönetim Kurulu", "ku": "👥 Desteya Rêveber", "ur": "👥 مجلسِ منتظمہ", "fa": "👥 هیئت‌مدیره و کمیته‌ها", "ps": "👥 مدیره پلاوی او کمېټې"}, "about": {"nb": "🏛️ Om senteret & Årsarkiv", "en": "🏛️ About & Annual Archive", "ar": "🏛️ عن المركز والأرشيف السنوي", "so": "🏛️ Ku saabsan Xarunta", "tr": "🏛️ Hakkımızda & Yıllık Arşiv", "ku": "🏛️ Derbarê Navendê", "ur": "🏛️ تعارف اور سالانہ آرکائیو", "fa": "🏛️ درباره مرکز و بایگانی", "ps": "🏛️ د مرکز په اړه او آرشیف"}, "contact": {"nb": "✉️ Kontakt oss", "en": "✉️ Contact Us", "ar": "✉️ تواصل معنا", "so": "✉️ Nala soo xiriir", "tr": "✉️ İletişim", "ku": "✉️ Têkilî", "ur": "✉️ رابطہ کریں", "fa": "✉️ تماس با ما", "ps": "✉️ اړیکه"}, "privacy": {"nb": "🔒 Personvern (GDPR)", "en": "🔒 Privacy Policy", "ar": "🔒 سياسة الخصوصية", "so": "🔒 Asturnaanta", "tr": "🔒 Gizlilik Politikası", "ku": "🔒 Nepenîtî", "ur": "🔒 پرائیویسی پالیسی", "fa": "🔒 حریم خصوصی", "ps": "🔒 محرمیت"}, "sitemap": {"nb": "🗺️ Nettstedskart", "en": "🗺️ Sitemap", "ar": "🗺️ خريطة الموقع", "so": "🗺️ Khariidadda Bogga", "tr": "🗺️ Site Haritası", "ku": "🗺️ Nexşeya Malperê", "ur": "🗺️ سائٹ میپ", "fa": "🗺️ نقشه سایت", "ps": "🗺️ د سایټ نقشه"}};
+  const STATS_LANG_NAMES = {
+    nb: "🇳🇴 Norsk", en: "🇬🇧 English", ar: "🇸🇦 العربية", so: "🇸🇴 Soomaali",
+    tr: "🇹🇷 Türkçe", ku: "☀️ Kurdî", ur: "🇵🇰 اردو", fa: "🇦🇫 دری", ps: "🇦🇫 پښتو"
+  };
+
+  function renderAdmStats(forceReload) {
+    const box = document.getElementById("adm-stats");
+    if (!box) return;
+    if (!isPrimaryAdminOnly()) {
+      box.innerHTML = "";
+      return;
+    }
+    const lang = getLang();
+    const ST = STATS_UI_9[lang] || STATS_UI_9.nb;
+    const isRtl = ["ar", "ur", "fa", "ps"].includes(lang);
+
+    if (forceReload || !_statsCloudCache) {
+      box.innerHTML = `<div class="alert-box alert-info">${escapeHtml(ST.loading)}</div>`;
+      if (!window.NKS_FIREBASE || typeof window.NKS_FIREBASE.fetchVisitorStatsCloud !== "function") {
+        box.innerHTML = `<div class="alert-box alert-warn">${escapeHtml(ST.signInWarn)}</div>`;
+        return;
+      }
+      window.NKS_FIREBASE.fetchVisitorStatsCloud().then((res) => {
+        _statsCloudCache = res;
+        renderAdmStats(false);
+      });
+      return;
+    }
+
+    const res = _statsCloudCache;
+    if (!res || !res.ok) {
+      const isDenied = /permission|denied/i.test(String((res && res.reason) || ""));
+      box.innerHTML = `
+        <div class="alert-box alert-warn" style="line-height:1.7;">
+          <strong>${escapeHtml(isDenied ? ST.rulesWarnHead : ST.signInWarn)}</strong>
+          ${isDenied ? `<p style="margin:6px 0 0;font-size:0.86rem;">${escapeHtml(ST.rulesWarnBody)}</p>` : ""}
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-stats-retry" style="margin-top:8px;">${escapeHtml(ST.btnRefresh)}</button>`;
+      document.getElementById("adm-stats-retry")?.addEventListener("click", () => renderAdmStats(true));
+      return;
+    }
+
+    const todayIso = typeof getHarstadTodayISO === "function" ? getHarstadTodayISO() : new Date().toISOString().slice(0, 10);
+    const curMonthId = "m_" + todayIso.slice(0, 7);
+    const curDayKey = "d_" + todayIso.slice(8, 10);
+    const months = Array.isArray(res.months) ? res.months : [];
+    const summaryData = (res.summary && typeof res.summary === "object") ? res.summary : {};
+    const curMonthObj = months.find(m => m.id === curMonthId);
+    const curMonthData = curMonthObj ? curMonthObj.data : {};
+
+    if (_statsSelectedPeriod !== "summary" && !months.some(m => m.id === _statsSelectedPeriod)) {
+      _statsSelectedPeriod = "summary";
+    }
+    const activeDoc = _statsSelectedPeriod === "summary"
+      ? summaryData
+      : ((months.find(m => m.id === _statsSelectedPeriod) || {}).data || {});
+
+    const todayVisits = Number(curMonthData[curDayKey]) || 0;
+    const monthVisits = Number(curMonthData.visits) || 0;
+    const totalVisits = Number(summaryData.visits) || 0;
+    const mobCnt = Number(activeDoc.dev_mobile) || 0;
+    const deskCnt = Number(activeDoc.dev_desktop) || 0;
+    const devTot = mobCnt + deskCnt;
+    const mobPct = devTot > 0 ? Math.round((mobCnt / devTot) * 100) : 0;
+    const deskPct = devTot > 0 ? (100 - mobPct) : 0;
+
+    const secRows = [];
+    Object.keys(activeDoc).forEach((k) => {
+      if (!k.startsWith("sec_")) return;
+      const cnt = Number(activeDoc[k]) || 0;
+      if (cnt <= 0) return;
+      const sk = k.slice(4);
+      const lblObj = STATS_SEC_9[sk];
+      const lbl = lblObj ? (lblObj[lang] || lblObj.nb) : sk;
+      secRows.push({ key: sk, label: lbl, count: cnt });
+    });
+    secRows.sort((a, b) => b.count - a.count);
+    const totalSecViews = secRows.reduce((acc, r) => acc + r.count, 0);
+    const maxSecCount = secRows.length ? secRows[0].count : 1;
+
+    const langRows = [];
+    ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"].forEach((lc) => {
+      const cnt = Number(activeDoc["lang_" + lc]) || 0;
+      if (cnt > 0) langRows.push({ lc, label: STATS_LANG_NAMES[lc] || lc.toUpperCase(), count: cnt });
+    });
+    langRows.sort((a, b) => b.count - a.count);
+    const totalLangViews = langRows.reduce((acc, r) => acc + r.count, 0);
+
+    let dailyChartHtml = "";
+    if (_statsSelectedPeriod !== "summary") {
+      const ym = _statsSelectedPeriod.slice(2);
+      const [yy, mm] = ym.split("-").map(Number);
+      const daysInMo = (yy && mm) ? new Date(yy, mm, 0).getDate() : 31;
+      const dayVals = [];
+      let maxD = 1;
+      for (let d = 1; d <= daysInMo; d++) {
+        const dk = "d_" + String(d).padStart(2, "0");
+        const v = Number(activeDoc[dk]) || 0;
+        if (v > maxD) maxD = v;
+        dayVals.push({ d, v });
+      }
+      dailyChartHtml = `
+        <div class="cms-card" style="margin-top:14px;">
+          <h5 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(ST.dailyHead)} (<span dir="ltr">${escapeHtml(ym)}</span>)</h5>
+          <div class="adm-stats-daily-chart" dir="ltr">
+            ${dayVals.map(it => {
+              const hPct = it.v > 0 ? Math.max(8, Math.round((it.v / maxD) * 100)) : 2;
+              return `<div class="adm-stats-day-col" title="${ym}-${String(it.d).padStart(2, "0")}: ${it.v}"><span class="adm-stats-day-val">${it.v > 0 ? it.v : ""}</span><div class="adm-stats-day-bar ${it.v > 0 ? "has-val" : ""}" style="height:${hPct}%;"></div><span class="adm-stats-day-lbl">${it.d}</span></div>`;
+            }).join("")}
+          </div>
+        </div>`;
+    }
+
+    const updatedStr = activeDoc.updatedAt ? String(activeDoc.updatedAt).replace("T", " ").slice(0, 16) + " UTC" : "—";
+
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(ST.head)}</h4>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <select id="adm-stats-period" class="form-control" style="width:auto;min-width:170px;padding:5px 10px;font-size:0.84rem;">
+            <option value="summary" ${_statsSelectedPeriod === "summary" ? "selected" : ""}>${escapeHtml(ST.periodAll)}</option>
+            ${months.map(m => `<option value="${escapeHtml(m.id)}" ${_statsSelectedPeriod === m.id ? "selected" : ""}>${escapeHtml(ST.periodMonth)}: ${escapeHtml(m.month)} (${Number(m.data.visits) || 0})</option>`).join("")}
+          </select>
+          <button type="button" class="btn btn-outline btn-sm" id="adm-stats-refresh">${escapeHtml(ST.btnRefresh)}</button>
+          <button type="button" class="btn btn-gold btn-sm" id="adm-stats-print">${escapeHtml(ST.btnPrint)}</button>
+          <button type="button" class="btn btn-outline btn-sm" id="adm-stats-csv">${escapeHtml(ST.btnCsv)}</button>
+          <button type="button" class="btn btn-danger btn-sm" id="adm-stats-reset">${escapeHtml(ST.btnReset)}</button>
+        </div>
+      </div>
+
+      <div class="alert-box alert-info" style="font-size:0.83rem;margin-bottom:12px;">
+        🔒 ${escapeHtml(ST.sub)}
+        <span style="margin-inline-start:10px;opacity:0.82;">(${escapeHtml(ST.updatedLbl)}: <bdi dir="ltr">${escapeHtml(updatedStr)}</bdi>)</span>
+      </div>
+
+      <div class="adm-stats-kpis">
+        <div class="adm-stats-kpi">
+          <div class="adm-stats-kpi-lbl">${escapeHtml(ST.kpiToday)}</div>
+          <div class="adm-stats-kpi-val" dir="ltr">${todayVisits.toLocaleString()}</div>
+        </div>
+        <div class="adm-stats-kpi">
+          <div class="adm-stats-kpi-lbl">${escapeHtml(ST.kpiMonth)}</div>
+          <div class="adm-stats-kpi-val" dir="ltr">${monthVisits.toLocaleString()}</div>
+        </div>
+        <div class="adm-stats-kpi is-gold">
+          <div class="adm-stats-kpi-lbl">${escapeHtml(ST.kpiTotal)}</div>
+          <div class="adm-stats-kpi-val" dir="ltr">${totalVisits.toLocaleString()}</div>
+        </div>
+        <div class="adm-stats-kpi">
+          <div class="adm-stats-kpi-lbl">${escapeHtml(ST.kpiMobile)}</div>
+          <div class="adm-stats-kpi-val" dir="ltr">${devTot > 0 ? mobPct + "%" : "—"}</div>
+        </div>
+      </div>
+
+      ${dailyChartHtml}
+
+      <div class="cms-card" style="margin-top:14px;">
+        <h5 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(ST.secHead)} (${secRows.length})</h5>
+        ${secRows.length ? `
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>${escapeHtml(ST.colRank)}</th><th>${escapeHtml(ST.colSec)}</th><th>${escapeHtml(ST.colViews)}</th><th>${escapeHtml(ST.colShare)}</th></tr></thead>
+              <tbody>
+                ${secRows.map((r, idx) => {
+                  const share = totalSecViews > 0 ? Math.round((r.count / totalSecViews) * 100) : 0;
+                  const barW = Math.max(4, Math.round((r.count / maxSecCount) * 100));
+                  return `
+                    <tr>
+                      <td><strong>${idx + 1}</strong></td>
+                      <td style="white-space:normal;min-width:210px;">
+                        <div style="font-weight:700;margin-bottom:4px;">${escapeHtml(r.label)}</div>
+                        <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill" style="width:${barW}%;"></div></div>
+                      </td>
+                      <td dir="ltr" style="font-weight:800;">${r.count.toLocaleString()}</td>
+                      <td dir="ltr">${share}%</td>
+                    </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>` : `<div class="alert-box alert-info" style="margin:0;">${escapeHtml(ST.empty)}</div>`}
+      </div>
+
+      <div class="form-grid-2" style="margin-top:14px;">
+        <div class="cms-card">
+          <h5 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(ST.langHead)}</h5>
+          ${langRows.length ? langRows.map((r) => {
+            const pct = totalLangViews > 0 ? Math.round((r.count / totalLangViews) * 100) : 0;
+            return `
+              <div style="margin-bottom:8px;">
+                <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;margin-bottom:3px;">
+                  <span>${escapeHtml(r.label)}</span>
+                  <span dir="ltr">${r.count.toLocaleString()} (${pct}%)</span>
+                </div>
+                <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill is-teal" style="width:${Math.max(4, pct)}%;"></div></div>
+              </div>`;
+          }).join("") : `<div style="font-size:0.84rem;color:var(--ink-muted);">${escapeHtml(ST.empty)}</div>`}
+        </div>
+
+        <div class="cms-card">
+          <h5 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(ST.devHead)}</h5>
+          ${devTot > 0 ? `
+            <div style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;margin-bottom:4px;">
+                <span>${escapeHtml(ST.devMob)}</span>
+                <span dir="ltr">${mobCnt.toLocaleString()} (${mobPct}%)</span>
+              </div>
+              <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill" style="width:${Math.max(4, mobPct)}%;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;margin-bottom:4px;">
+                <span>${escapeHtml(ST.devDesk)}</span>
+                <span dir="ltr">${deskCnt.toLocaleString()} (${deskPct}%)</span>
+              </div>
+              <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill is-teal" style="width:${Math.max(4, deskPct)}%;"></div></div>
+            </div>` : `<div style="font-size:0.84rem;color:var(--ink-muted);">${escapeHtml(ST.empty)}</div>`}
+        </div>
+      </div>`;
+
+    document.getElementById("adm-stats-period")?.addEventListener("change", (ev) => {
+      _statsSelectedPeriod = ev.target.value || "summary";
+      renderAdmStats(false);
+    });
+    document.getElementById("adm-stats-refresh")?.addEventListener("click", () => renderAdmStats(true));
+    document.getElementById("adm-stats-reset")?.addEventListener("click", async () => {
+      if (!confirm(ST.resetConfirm)) return;
+      if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.resetVisitorStatsCloud === "function") {
+        const ok = await window.NKS_FIREBASE.resetVisitorStatsCloud();
+        if (ok) {
+          _statsCloudCache = null;
+          if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(ST.resetOk, "success", 3200);
+          renderAdmStats(true);
+        }
+      }
+    });
+    document.getElementById("adm-stats-csv")?.addEventListener("click", () => {
+      const periodLbl = _statsSelectedPeriod === "summary" ? "all-time" : _statsSelectedPeriod.slice(2);
+      const rowsCsv = [
+        ["Period", "Category", "Item", "Count", "Share%"],
+        [periodLbl, "Summary", "Total Visits", String(Number(activeDoc.visits) || 0), "100%"],
+        [periodLbl, "Device", "Mobile", String(mobCnt), mobPct + "%"],
+        [periodLbl, "Device", "Desktop", String(deskCnt), deskPct + "%"],
+        ...secRows.map(r => [periodLbl, "Section", r.label, String(r.count), (totalSecViews > 0 ? Math.round((r.count / totalSecViews) * 100) : 0) + "%"]),
+        ...langRows.map(r => [periodLbl, "Language", r.lc, String(r.count), (totalLangViews > 0 ? Math.round((r.count / totalLangViews) * 100) : 0) + "%"])
+      ];
+      const csvText = "\uFEFF" + rowsCsv.map(row => row.map(c => `"${String(sanitizeCsvCell(c)).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+      const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `NKS-Harstad-Stats-${periodLbl}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => { try { URL.revokeObjectURL(url); } catch {} }, 2500);
+    });
+    document.getElementById("adm-stats-print")?.addEventListener("click", () => {
+      const periodTitle = _statsSelectedPeriod === "summary" ? ST.periodAll : `${ST.periodMonth}: ${_statsSelectedPeriod.slice(2)}`;
+      const stripIco = (s) => String(s || "").replace(/^[^\w\u0600-\u06FF]+/u, "").trim();
+      const bodyHtml = `
+        <div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:120px;border:1px solid #cbd7e6;border-radius:6px;padding:8px;text-align:center;">
+            <div style="font-size:8.5pt;color:#475569;">${escapeHtml(ST.kpiToday)}</div>
+            <div style="font-size:14pt;font-weight:800;color:#0b2239;" dir="ltr">${todayVisits}</div>
+          </div>
+          <div style="flex:1;min-width:120px;border:1px solid #cbd7e6;border-radius:6px;padding:8px;text-align:center;">
+            <div style="font-size:8.5pt;color:#475569;">${escapeHtml(ST.kpiMonth)}</div>
+            <div style="font-size:14pt;font-weight:800;color:#0b2239;" dir="ltr">${monthVisits}</div>
+          </div>
+          <div style="flex:1;min-width:120px;border:1px solid #cbd7e6;border-radius:6px;padding:8px;text-align:center;">
+            <div style="font-size:8.5pt;color:#475569;">${escapeHtml(ST.kpiTotal)}</div>
+            <div style="font-size:14pt;font-weight:800;color:#0b2239;" dir="ltr">${totalVisits}</div>
+          </div>
+          <div style="flex:1;min-width:120px;border:1px solid #cbd7e6;border-radius:6px;padding:8px;text-align:center;">
+            <div style="font-size:8.5pt;color:#475569;">${escapeHtml(ST.kpiMobile)}</div>
+            <div style="font-size:14pt;font-weight:800;color:#0b2239;" dir="ltr">${devTot > 0 ? mobPct + "%" : "—"}</div>
+          </div>
+        </div>
+        <h3 style="margin:8px 0 6px;font-size:11pt;color:#0b2239;">${escapeHtml(ST.secHead)}</h3>
+        <table class="print-prayer-table">
+          <thead><tr><th>${escapeHtml(ST.colRank)}</th><th>${escapeHtml(ST.colSec)}</th><th>${escapeHtml(ST.colViews)}</th><th>${escapeHtml(ST.colShare)}</th></tr></thead>
+          <tbody>
+            ${secRows.map((r, idx) => `<tr><td>${idx + 1}</td><td>${escapeHtml(r.label)}</td><td dir="ltr">${r.count}</td><td dir="ltr">${totalSecViews > 0 ? Math.round((r.count / totalSecViews) * 100) : 0}%</td></tr>`).join("")}
+          </tbody>
+        </table>
+        <h3 style="margin:12px 0 6px;font-size:11pt;color:#0b2239;">${escapeHtml(ST.langHead)}</h3>
+        <table class="print-prayer-table">
+          <thead><tr><th>${escapeHtml(ST.langHead)}</th><th>${escapeHtml(ST.colViews)}</th><th>${escapeHtml(ST.colShare)}</th></tr></thead>
+          <tbody>
+            ${langRows.map(r => `<tr><td>${escapeHtml(r.label)}</td><td dir="ltr">${r.count}</td><td dir="ltr">${totalLangViews > 0 ? Math.round((r.count / totalLangViews) * 100) : 0}%</td></tr>`).join("")}
+          </tbody>
+        </table>`;
+      const html = typeof window.NKS_BUILD_PRINT_LAYOUT === "function"
+        ? window.NKS_BUILD_PRINT_LAYOUT({
+            title: `${stripIco(ST.head)} — ${stripIco(periodTitle)}`,
+            bodyHtml,
+            directUrl: "https://norkultursenter.no/",
+            isRtl
+          })
+        : bodyHtml;
+      if (typeof window.NKS_PRINT_OR_PDF === "function") {
+        window.NKS_PRINT_OR_PDF(html, `NKS-Harstad-Stats-${_statsSelectedPeriod === "summary" ? "all" : _statsSelectedPeriod.slice(2)}.pdf`, stripIco(ST.head));
+      }
+    });
+  }
+
+
   window.__NKS_ADM_MODS.governance = {
     renderAdmSettings,
     renderAdmDisplay,
     renderAdmUsers,
     renderAdmPubArchive,
+    renderAdmStats,
     hasUnsavedDisplayChanges: () => _displayPendingChanges > 0,
     resetDisplayPending: () => { _displayPendingChanges = 0; _displayLastSavedMsg = ""; },
     resetAdminUserEdit: () => { editingAdminUserId = null; resettingAdminUserId = null; }
