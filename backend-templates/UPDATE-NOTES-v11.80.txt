@@ -1,0 +1,53 @@
+NOR KULTURSENTER HARSTAD — CRITICAL CRASH/FREEZE FIX + CIRCULAR LOGO SEAL + ALL 4 EID ORNAMENTS + SEASONAL HEADER/FOOTER + FULL-PAGE A4 PRINT + 16:9 CARDS + DIAGNOSTIC TEST (v11.80)
+=========================================================================================================================================================================================
+Total files: 32 (strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+Critical fixes & new features in v11.80:
+ 1. FIXED INFINITE RECURSION CRASH IN loadImgCached() (js/mod-ramadan.js):
+    - Eliminated Maximum call stack size exceeded that broke PDF download, broke Greeting Card Studio, slowed Ramadan tools, and froze the Admin Panel.
+    - Added Promise deduplication + 0.5x fast live preview canvas (instant typing) with full HD export on download/share + bulletproof try/catch error toasts.
+ 2. FIXED ADMIN PANEL MODAL STACKING & FREEZE TRAP (js/app.js + css/nks-overrides.css):
+    - Auto-elevates any preview/tool modal (including #modal-ramadan-plan & #modal-greeting-studio) above #modal-admin-panel (z-index 2620-2680) so closing returns cleanly to Admin Panel with zero forced reload/logout.
+ 3. FIXED SEASONAL HEADER & FOOTER COLOR PARITY FOR ALL 4 THEMES (LIGHT & DARK MODE) (css/nks-overrides.css):
+    - Fixed pearl_gold luminous ivory header/footer (14.5:1 AAA contrast), fixed dark-mode footer override, and unified Navy Royal, Emerald, Pearl Gold, & Eid Emerald-Teal across header, banner, prayer card, & footer.
+ 4. FULL-HEIGHT SINGLE-PAGE A4 RAMADAN PRINT (css/print.css + js/app.js):
+    - Flex full-page A4 sheet (286mm) eliminates bottom whitespace gap while locking all 30 rows + 4:1 header + Taraweeh + Dua + footer on 1 page.
+ 5. APPROVED CIRCULAR LOGO SEAL (images/logo-round.webp) + ALL 4 EID ORNAMENTS (images/eid-ornament-1..4.webp):
+    - Circular seal integrated into Ramadan Timetable medallion (Screen/Print/PDF) & Greeting Card Studio.
+    - All 4 Eid ornaments integrated with Admin Panel picker (All 4 Combined 'mix' default or single 1/2/3/4).
+ 6. APPROVED PROPOSALS INCLUDED:
+    - 16:9 Widescreen Cover format (1920x1080) in Greeting Card Studio (9 languages).
+    - Quick Print & PDF Readiness Test button (#set-ram-diag-btn) inside Admin Panel (9 languages).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [NEW] images/eid-ornament-1.webp
+ [NEW] images/eid-ornament-2.webp
+ [NEW] images/eid-ornament-3.webp
+ [MOD] images/eid-ornament-3d.webp
+ [NEW] images/eid-ornament-4.webp
+ [NEW] images/logo-round.webp
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

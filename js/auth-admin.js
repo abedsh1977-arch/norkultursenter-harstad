@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "11.79";
+  window.__NKS_VER_AUTH = "11.80";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -2099,6 +2099,7 @@
         defaultRamCard: "ram_charcoal",
         defaultEidCard: "eid_emerald",
         showFloatingOrnaments: true,
+        eidOrnamentStyle: "mix",
         showZakatFitrBar: true,
         ramadanProgramEnabled: false,
         ramadanProgramNote: {},
@@ -2148,6 +2149,7 @@
         });
       }
       if (typeof rt.showFloatingOrnaments !== "boolean") rt.showFloatingOrnaments = true;
+      if (!["mix", "1", "2", "3", "4"].includes(String(rt.eidOrnamentStyle || ""))) rt.eidOrnamentStyle = "mix";
       if (typeof rt.showZakatFitrBar !== "boolean") rt.showZakatFitrBar = true;
       if (typeof rt.ramadanProgramEnabled !== "boolean") rt.ramadanProgramEnabled = false;
       if (!rt.ramadanProgramNote || typeof rt.ramadanProgramNote !== "object") rt.ramadanProgramNote = {};
@@ -2904,7 +2906,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.79" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.80" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3896,7 +3898,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=11.79";
+      lnk.href = "css/admin-panel.css?v=11.80";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3907,12 +3909,12 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=11.79")
+          : loadScript("js/firebase-cloud-ext.js?v=11.80")
       );
     };
     // Load cloud storage extension in parallel WITHOUT blocking Admin Panel paint!
     loadCloudExt().catch(() => {});
-    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.79").then((okPanel) => {
+    _adminPanelLoadPromise = loadScript("js/admin-panel.js?v=11.80").then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;

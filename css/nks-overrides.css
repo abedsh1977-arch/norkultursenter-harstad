@@ -9329,16 +9329,16 @@ html[data-ramadan-theme="emerald_light"] .wisdom-box {
   box-shadow: 0 4px 18px rgba(7, 20, 36, 0.26);
 }
 .ramadan-site-banner.is-theme-navy {
-  background-image: url('../images/ramadan-site-navy.webp?v=11.79') !important;
+  background-image: url('../images/ramadan-site-navy.webp?v=11.80') !important;
   color: #f6dc9b;
 }
 .ramadan-site-banner.is-theme-emerald {
-  background-image: url('../images/ramadan-site-emerald.webp?v=11.79') !important;
+  background-image: url('../images/ramadan-site-emerald.webp?v=11.80') !important;
   color: #fff8e6;
   border-bottom-color: #c99738;
 }
 .ramadan-site-banner.is-theme-pearl {
-  background-image: url('../images/ramadan-site-pearl.webp?v=11.79') !important;
+  background-image: url('../images/ramadan-site-pearl.webp?v=11.80') !important;
   color: #0b2239;
   border-bottom-color: #c99738;
 }
@@ -9915,21 +9915,21 @@ html[data-theme="dark"] .gs-tpl-thumb.is-active {
 /* 4. BESPOKE LUXURY PRAYER & WEATHER CARD BACKGROUNDS FOR ALL 4 SEASONAL THEMES */
 html[data-ramadan-theme="navy_royal"] .prayer-card {
   background-color: #0b1c36 !important;
-  background-image: linear-gradient(180deg, rgba(8, 19, 38, 0.28) 0%, rgba(8, 19, 38, 0.16) 50%, rgba(8, 19, 38, 0.32) 100%), url('../images/prayer-bg-navy.webp?v=11.79') !important;
+  background-image: linear-gradient(180deg, rgba(8, 19, 38, 0.28) 0%, rgba(8, 19, 38, 0.16) 50%, rgba(8, 19, 38, 0.32) 100%), url('../images/prayer-bg-navy.webp?v=11.80') !important;
   background-size: 100% 100% !important;
   background-position: center !important;
   border: 1.5px solid #d4a84e !important;
 }
 html[data-ramadan-theme="emerald_light"] .prayer-card {
   background-color: #0b4125 !important;
-  background-image: linear-gradient(180deg, rgba(7, 45, 25, 0.25) 0%, rgba(7, 45, 25, 0.14) 50%, rgba(7, 45, 25, 0.28) 100%), url('../images/prayer-bg-emerald.webp?v=11.79') !important;
+  background-image: linear-gradient(180deg, rgba(7, 45, 25, 0.25) 0%, rgba(7, 45, 25, 0.14) 50%, rgba(7, 45, 25, 0.28) 100%), url('../images/prayer-bg-emerald.webp?v=11.80') !important;
   background-size: 100% 100% !important;
   background-position: center !important;
   border: 1.5px solid #d4a84e !important;
 }
 html[data-ramadan-theme="eid_emerald"] .prayer-card {
   background-color: #07443b !important;
-  background-image: linear-gradient(180deg, rgba(5, 48, 41, 0.24) 0%, rgba(5, 48, 41, 0.12) 50%, rgba(5, 48, 41, 0.28) 100%), url('../images/prayer-bg-eid.webp?v=11.79') !important;
+  background-image: linear-gradient(180deg, rgba(5, 48, 41, 0.24) 0%, rgba(5, 48, 41, 0.12) 50%, rgba(5, 48, 41, 0.28) 100%), url('../images/prayer-bg-eid.webp?v=11.80') !important;
   background-size: 100% 100% !important;
   background-position: center !important;
   border: 1.5px solid #e5c16c !important;
@@ -9937,7 +9937,7 @@ html[data-ramadan-theme="eid_emerald"] .prayer-card {
 /* Luminous Pearl Ivory Prayer Card — Full High-Contrast Dark Ink Adaptation (WCAG AA+) */
 html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card {
   background-color: #f9f5eb !important;
-  background-image: url('../images/prayer-bg-pearl.webp?v=11.79') !important;
+  background-image: url('../images/prayer-bg-pearl.webp?v=11.80') !important;
   background-size: 100% 100% !important;
   background-position: center !important;
   border: 1.5px solid #c99738 !important;
@@ -10130,4 +10130,139 @@ html[data-theme="dark"] .ram-fitr-copy strong {
 }
 html[data-theme="dark"] .ram-prayer-table tr.is-ram-today {
   background: rgba(201, 151, 56, 0.28) !important;
+}
+
+/* --- nks-v11.80-seasonal-header-footer-parity-circular-seal-modal-stack-and-wide-cards --- */
+
+/* 1. ENSURE PREVIEW & STUDIO MODALS ALWAYS STACK CLEANLY ABOVE ADMIN PANEL */
+#modal-ramadan-plan.is-cms-preview { z-index: 2620 !important; }
+#modal-greeting-studio.is-cms-preview,
+#modal-greeting-studio.open { z-index: 2680 !important; }
+
+/* 2. FULL SEASONAL HEADER & FOOTER COLOR PARITY (ALL 4 THEMES, LIGHT & DARK!) */
+html[data-ramadan-theme="navy_royal"] .site-header,
+html[data-theme="dark"][data-ramadan-theme="navy_royal"] .site-header {
+  background: linear-gradient(120deg, #061322 0%, #0b2239 55%, #123354 100%) !important;
+  border-bottom: 3px solid #d4a84e !important;
+}
+html[data-ramadan-theme="navy_royal"] .site-footer,
+html[data-theme="dark"][data-ramadan-theme="navy_royal"] .site-footer {
+  background: linear-gradient(155deg, #061322 0%, #0b2239 55%, #123354 100%) !important;
+  border-top: 4px solid #d4a84e !important;
+}
+
+html[data-ramadan-theme="emerald_light"] .site-header,
+html[data-theme="dark"][data-ramadan-theme="emerald_light"] .site-header {
+  background: linear-gradient(120deg, #07291f 0%, #0f513d 55%, #14664d 100%) !important;
+  border-bottom: 3px solid #d4a84e !important;
+}
+html[data-ramadan-theme="emerald_light"] .site-footer,
+html[data-theme="dark"][data-ramadan-theme="emerald_light"] .site-footer {
+  background: linear-gradient(155deg, #07291f 0%, #0f513d 55%, #14664d 100%) !important;
+  border-top: 4px solid #d4a84e !important;
+}
+
+html[data-ramadan-theme="eid_emerald"] .site-header,
+html[data-theme="dark"][data-ramadan-theme="eid_emerald"] .site-header {
+  background: linear-gradient(120deg, #05322b 0%, #0a5447 52%, #0f6e5c 100%) !important;
+  border-bottom: 3px solid #e5c16c !important;
+}
+html[data-ramadan-theme="eid_emerald"] .site-footer,
+html[data-theme="dark"][data-ramadan-theme="eid_emerald"] .site-footer {
+  background: linear-gradient(155deg, #05322b 0%, #0a5447 55%, #0f6e5c 100%) !important;
+  border-top: 4px solid #e5c16c !important;
+}
+
+/* Pearl Gold Luminous Ivory Header & Footer (Light Mode — 14.5:1 AAA Contrast!) */
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header {
+  background: linear-gradient(120deg, #fdfaf0 0%, #f5ecd6 55%, #efe2c0 100%) !important;
+  color: #0b2239 !important;
+  border-bottom: 3px solid #c99738 !important;
+  box-shadow: 0 4px 18px rgba(154, 108, 18, 0.16) !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .brand-name,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .nav-link,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .nav-dropdown-btn,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .btn-donate-top,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .theme-toggle-btn,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .lang-select {
+  color: #0b2239 !important;
+  text-shadow: none !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .brand-sub {
+  color: #6b4e16 !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .nav-link.active,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .nav-link:hover,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .nav-dropdown-btn:hover {
+  background: rgba(201, 151, 56, 0.18) !important;
+  color: #0b2239 !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .lang-select,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .theme-toggle-btn {
+  background: rgba(255, 253, 247, 0.85) !important;
+  border-color: rgba(180, 134, 45, 0.55) !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer {
+  background: linear-gradient(155deg, #fbf6e8 0%, #f4ead1 55%, #ecddb8 100%) !important;
+  color: #0b2239 !important;
+  border-top: 4px solid #c99738 !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-col h4 {
+  color: #7a520b !important;
+  border-bottom-color: rgba(180, 134, 45, 0.35) !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-meta-list li,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-link-btn,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer p,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-bottom,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .btn-gold,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .btn-footer-install {
+  color: #0b2239 !important;
+  text-shadow: none !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-link-btn:hover {
+  color: #7a520b !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-bottom {
+  border-top-color: rgba(180, 134, 45, 0.35) !important;
+}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .btn-footer-install {
+  background: rgba(255, 253, 247, 0.78) !important;
+  border-color: rgba(180, 134, 45, 0.55) !important;
+}
+/* Pearl Gold Dark Mode graceful dark warm bronze */
+html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .site-header,
+html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .site-footer {
+  background: linear-gradient(155deg, #1b1710 0%, #262015 55%, #31291a 100%) !important;
+  border-color: #d4a84e !important;
+}
+
+/* 3. CIRCULAR LOGO SEAL STYLING + 16:9 WIDE CARD FRAME + EID ORNAMENT PICKER */
+.ram-hero-logo-medallion.is-round-seal {
+  width: 60px;
+  height: 60px;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(11, 34, 57, 0.22);
+}
+.ram-hero-logo.is-round-seal-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 50%;
+  display: block;
+}
+.gs-canvas-frame.is-wide {
+  max-width: 100%;
+}
+.adm-eid-mix-opt span {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #0a5447;
+  padding: 0 6px;
+  white-space: nowrap;
 }
