@@ -1830,6 +1830,22 @@ html[data-theme="dark"] .adm-pure-pal-box{background:var(--dk-surf2,#132d48)!imp
 .adm-sr-bulk-row{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0 4px}
 .adm-sr-bulk-row .btn-sm{padding:3px 9px;font-size:0.73rem}
 html.is-nks-pure-palette #ramadan-site-banner,html.is-nks-pure-palette #seasonal-page-ornaments{display:none!important}
+#hero-carousel .carousel-bottom-controls{top:12px!important;inset-inline-start:14px!important;inset-inline-end:auto!important;z-index:7!important}
+@media (max-width:640px){#hero-carousel .carousel-bottom-controls{top:8px!important;inset-inline-start:10px!important;inset-inline-end:auto!important}}
+.ram-hero-callig-print{display:none!important}
+.ram-hero-art-img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;z-index:0!important;pointer-events:none!important}
+.ram-hero-banner.has-real-art.is-pano-4x1{aspect-ratio:auto!important;min-height:224px!important;padding:22px 96px 20px!important;overflow:hidden!important}
+.ram-hero-banner.has-real-art.is-pano-4x1.is-dark-hdr{background-color:#0b2239!important}
+.ram-hero-banner.has-real-art.is-pano-4x1.is-light-hdr{background-color:#fbf5e6!important}
+.ram-hero-banner.has-real-art.is-pano-4x1 .ram-hero-callig-mask{display:inline-block!important;height:clamp(34px,4.2vw,46px)!important;margin:2px 0!important}
+.ram-hero-banner.has-real-art.is-pano-4x1 .ram-hero-welcome{margin:5px auto 0!important;line-height:1.5!important}
+@media (max-width:720px){
+.ram-hero-banner.has-real-art.is-pano-4x1{min-height:186px!important;padding:16px 16px 15px!important}
+.ram-hero-banner.has-real-art.is-pano-4x1 .ram-hero-callig-mask{height:34px!important;max-width:min(66vw,200px)!important}
+.ram-hero-banner.has-real-art.is-pano-4x1 .ram-hero-title{font-size:1.0rem!important;line-height:1.32!important}
+.ram-hero-banner.has-real-art.is-pano-4x1 .ram-hero-sub{font-size:0.75rem!important;line-height:1.48!important}
+.ram-hero-banner.has-real-art.is-pano-4x1 .ram-hero-welcome{font-size:0.77rem!important;line-height:1.48!important}
+}
 }
 
 /* Top-level @keyframes (strictly outside @layer) */

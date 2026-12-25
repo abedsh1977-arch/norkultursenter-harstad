@@ -1,0 +1,62 @@
+NOR KULTURSENTER — 16 NATIVE 1:1 & 16:9 GREETING CARD ARTWORKS + RAMADAN TIMETABLE HEADER CASCADE FIX + IMMEDIATE THEME ACTIVATION & CLOUD SAVE + HERO CAROUSEL PAUSE BUTTON OPPOSITE GOLDEN WATERMARK (v12.00)
+===================================================================================================================================================================================================================
+Total files: 45 (delta over v11.99; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is fixed & upgraded in v12.00:
+ 1. HERO CAROUSEL PAUSE BUTTON MOVED OPPOSITE GOLDEN WATERMARK LOGO (css/nks-overrides.css):
+    - Repositioned `#hero-carousel .carousel-bottom-controls` (Pause button + slide dots) to `inset-inline-start: 14px` (opposite corner from `#hero-carousel .img-watermark` at `inset-inline-end: 10px`) so it NEVER overlaps or covers the golden logo in either RTL or LTR on desktop or mobile.
+ 2. FIXED RAMADAN TIMETABLE HEADER RENDERING ON MOBILE & DESKTOP (css/nks-overrides.css):
+    - Fixed CSS `@layer` cascade conflict against unlayered `img { display: block; height: auto; }` in `css/styles.css` by enforcing `.ram-hero-callig-print { display: none !important; }` on screen (keeping print.css display on A4 print) and `.ram-hero-art-img { height: 100% !important; width: 100% !important; object-fit: cover !important; }`.
+    - Removed desktop `aspect-ratio: 4 / 1` clipping so the full welcome text & calligraphic header breathe cleanly on both desktop and phones.
+ 3. FIXED THEME SELECTION NOT ACTIVATING OR PERSISTING IN ADMIN PANEL (js/app.js + js/admin-mod-governance.js):
+    - Pure Color Palette Mode (`siteThemePurePalette`) now bypasses Ramadan date scheduling (`autoScheduleTheme`) so year-round color palettes always activate immediately.
+    - Checking Pure Color Palette automatically unchecks Auto-Schedule; clicking 'Quick Apply Now' with a selected theme automatically turns off Auto-Schedule so the theme appears immediately right now.
+    - Both Quick Apply & Full Ramadan Save now flush `await window.NKS_FIREBASE.pushNow(...)` immediately to Firestore so saved themes & palettes persist across reloads.
+ 4. 16 NATIVE 1:1 (1080x1080) & 16:9 (1280x720) WEBP GREETING CARD ARTWORKS (images/card-*-{sq,wide}.webp + js/mod-ramadan.js + scripts/qa-predeploy.mjs):
+    - Integrated all 16 fully closed-frame native artworks (`ram_ruby`, `ram_teal`, `ram_ivory`, `ram_indigo`, `ram_sage`, `eid_ruby`, `eid_turq`, `eid_sapphire`) into `srcSq` & `srcWide` with calibrated frame-safe margins (`sqTop/sqBot/wTop/wBot`) and pre-deploy asset checks.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/nks-seasonal-themes.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [NEW] images/card-eid-ruby-sq.webp
+ [NEW] images/card-eid-ruby-wide.webp
+ [NEW] images/card-eid-sapphire-sq.webp
+ [NEW] images/card-eid-sapphire-wide.webp
+ [NEW] images/card-eid-turq-sq.webp
+ [NEW] images/card-eid-turq-wide.webp
+ [NEW] images/card-ram-indigo-sq.webp
+ [NEW] images/card-ram-indigo-wide.webp
+ [NEW] images/card-ram-ivory-sq.webp
+ [NEW] images/card-ram-ivory-wide.webp
+ [NEW] images/card-ram-ruby-sq.webp
+ [NEW] images/card-ram-ruby-wide.webp
+ [NEW] images/card-ram-sage-sq.webp
+ [NEW] images/card-ram-sage-wide.webp
+ [NEW] images/card-ram-teal-sq.webp
+ [NEW] images/card-ram-teal-wide.webp
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs

@@ -539,6 +539,13 @@ for (let ic = 1; ic <= 10; ic++) {
   if (!fs.existsSync(ip) || fs.statSync(ip).size < 2000) errors.push(`Missing/empty Ramadan icon: images/ramadan-icon-${ic}.webp`);
 }
 
+for (const ck of ['card-ram-ruby', 'card-ram-teal', 'card-ram-ivory', 'card-ram-indigo', 'card-ram-sage', 'card-eid-ruby', 'card-eid-turq', 'card-eid-sapphire']) {
+  for (const sfx of ['sq', 'wide']) {
+    const cp = path.join(ROOT, `images/${ck}-${sfx}.webp`);
+    if (!fs.existsSync(cp) || fs.statSync(cp).size < 8000) errors.push(`Missing/empty native card: images/${ck}-${sfx}.webp`);
+  }
+}
+
 if (errors.length) {
   console.error('❌ Pre-deploy QA FAILED:\n - ' + errors.join('\n - '));
   process.exit(1);
