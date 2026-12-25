@@ -1,0 +1,41 @@
+NOR KULTURSENTER — LIVE FULL-SITE THEME & TIMETABLE PREVIEW BEFORE SAVING (9 LANGUAGES) + LEGACY IMAGE CLEANUP GUIDE (v11.93)
+===============================================================================================================================
+Total files: 27 (delta over v11.92; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is added in v11.93:
+ 1. LIVE FULL-SITE THEME & TIMETABLE PREVIEW BEFORE SAVING (js/app.js + js/mod-ramadan.js + js/admin-mod-governance.js + js/auth-admin.js + css/nks-overrides.css):
+    - Added '👁️ Live Preview on Site (Before Saving)' button next to Quick Apply in Admin Settings (all 9 languages).
+    - Temporarily applies the unsaved Site Theme, Timetable Style, Ornaments, Icon, & Default Cards directly onto the live page via `window.NKS_SET_TEMP_THEME_PREVIEW(...)` WITHOUT touching localStorage or Firestore.
+    - Minimizes the Admin Panel non-destructively (preserving unsaved form inputs) and shows a sleek WCAG AAA floating bar (`#nks-live-theme-preview-bar`) with 3 instant actions: '✅ Save & Apply Now', '↩️ Back to Panel', and '✖️ Cancel & Revert'.
+    - Automatically clears any active temporary preview when saving or closing the Admin Panel.
+ 2. LEGACY UNUSED IMAGES CLEANUP (10 files, 273.7 KB):
+    - Run `node scripts/cleanup-unused-images.mjs` locally or delete these 10 obsolete files from GitHub `images/`:
+      eid-banner-emerald.webp, eid-ornament-3d.webp, prayer-bg-{eid,emerald,navy,pearl}.webp, ramadan-lanterns-3d.webp, ramadan-site-{emerald,navy,pearl}.webp.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
