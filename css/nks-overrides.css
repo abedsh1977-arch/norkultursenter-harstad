@@ -1961,6 +1961,12 @@ mask-image:linear-gradient(to left,#000 0%,#000 90%,transparent 100%)
 html[data-theme="dark"] .nks-mob-back-top{background:var(--dk-ticker,rgba(12,30,50,0.95))!important;border-color:var(--dk-acc,#f6dc9b)!important;color:var(--dk-acc,#f6dc9b)!important}
 }
 @media print{.nks-mob-back-top,.home-gr-mob-more-wrap{display:none!important}}
+.ram-mob-quick-acts{display:none}
+@media (max-width:680px){
+.ram-mob-quick-acts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;margin:0 0 7px!important}
+.ram-mob-quick-acts .btn{height:36px!important;min-height:36px!important;padding:0 8px!important;font-size:0.75rem!important;border-radius:10px!important;justify-content:center!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+}
+@media print{.ram-mob-quick-acts{display:none!important}}
 }
 
 /* Top-level @keyframes (strictly outside @layer) */

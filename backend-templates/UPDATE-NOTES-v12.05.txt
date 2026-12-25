@@ -1,0 +1,36 @@
+NOR KULTURSENTER — VISIBLE MOBILE QUICK-ACTIONS BAR INSIDE RAMADAN TIMETABLE (GREETING CARD, COPY TODAY, SHARE TODAY, PDF) (v12.05)
+=========================================================================================================================================
+Total files: 28 (delta over v12.04; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is added in v12.05:
+ 1. DIRECTLY VISIBLE MOBILE QUICK-ACTIONS STRIP IN RAMADAN TIMETABLE (js/mod-ramadan.js + css/nks-overrides.css):
+    - Added a clean 2x2 uniform-height (36px) action bar (`#ram-mob-quick-acts`) visible on phones (`<= 680px`) right above the timetable view switcher, exposing 1-tap access to: Greeting Card (PNG), Copy Today's Times, Share Today's Times, & PDF Download without having to tap the `...` overflow menu, while keeping the modal header title completely unclipped (hidden on desktop & A4 print).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/nks-seasonal-themes.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
