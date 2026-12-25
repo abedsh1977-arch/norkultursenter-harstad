@@ -1,0 +1,68 @@
+NOR KULTURSENTER — STRICT MOBILE VIEWPORT LOCK & BANNER FRIEZE CLEARANCE + FULLSCREEN CARD WEB SHARE API + COMPACTED CSS + ALL v11.89 THEMES & CARDS (v11.90)
+===============================================================================================================================================================
+Total files: 52 (cumulative over v11.88; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is fixed & added in v11.90 (plus all v11.89 upgrades bundled cleanly):
+ 1. FIXED MOBILE BANNER TOP/BOTTOM FRIEZE OVERLAP (css/nks-overrides.css):
+    - Removed colliding 7px mobile padding rule and enforced 16px top/bottom clearance on <=768px (15px on <=440px) with slimmer 6px mobile diamond friezes, proportional calligraphy/crescent/wordmark scaling so nothing ever touches the top or bottom border lines.
+ 2. FIXED iOS SAFARI HORIZONTAL OVERFLOW & CLIPPED MOBILE HEADER / PRAYER CARD (css/nks-overrides.css):
+    - Enforced `html, body { overflow-x: clip !important; max-width: 100% !important; }` and compact flex-shrinking mobile `.site-header` (`38px` logo, responsive wordmark & language selector) so the entire header, lanterns, banner, and prayer card fit cleanly inside 360px-430px iPhones with zero edge clipping.
+ 3. NATIVE WEB SHARE API INSIDE FULLSCREEN CARD PREVIEW (js/mod-ramadan.js):
+    - Added `📤 Share Directly` (`navigator.share` with PNG File + clean download fallback) and `⬇️ Download PNG` buttons inside the Fullscreen Card Lightbox in all 9 languages.
+ 4. CLEANED & COMPACTED css/nks-overrides.css:
+    - Removed superseded legacy banner/button blocks, compacted CSS whitespace & semantic theme variables (285.6 KB -> 278.1 KB raw) while preserving 100% of all rules & top-level @keyframes.
+ 5. INCLUDES ALL v11.89 UPGRADES IN ONE UPLOAD:
+    - 6 new luxury seasonal themes (10 total), 4 new timetable styles (7 total), 8 new greeting cards (16 total), frosted dynamic card text box, Ramadan modal WCAG AAA fixes, seamless framed banners, Windows PC ticker/lantern motion fix, & Mobile Scroll-Spy.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [NEW] backend-templates/UPDATE-NOTES-v11.89.txt
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [NEW] images/banner-cap-amethyst-l.webp
+ [NEW] images/banner-cap-amethyst-r.webp
+ [NEW] images/banner-cap-bronze-l.webp
+ [NEW] images/banner-cap-bronze-r.webp
+ [NEW] images/banner-cap-lapis-l.webp
+ [NEW] images/banner-cap-lapis-r.webp
+ [NEW] images/banner-cap-rosegold-l.webp
+ [NEW] images/banner-cap-rosegold-r.webp
+ [NEW] images/banner-cap-ruby-l.webp
+ [NEW] images/banner-cap-ruby-r.webp
+ [NEW] images/banner-cap-sage-l.webp
+ [NEW] images/banner-cap-sage-r.webp
+ [NEW] images/card-eid-ruby.webp
+ [NEW] images/card-eid-sapphire.webp
+ [NEW] images/card-eid-turq.webp
+ [NEW] images/card-ram-indigo.webp
+ [NEW] images/card-ram-ivory.webp
+ [NEW] images/card-ram-ruby.webp
+ [NEW] images/card-ram-sage.webp
+ [NEW] images/card-ram-teal.webp
+ [NEW] images/ramadan-hdr-bronze.webp
+ [NEW] images/ramadan-hdr-lapis.webp
+ [NEW] images/ramadan-hdr-ruby.webp
+ [NEW] images/ramadan-hdr-sage.webp
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
