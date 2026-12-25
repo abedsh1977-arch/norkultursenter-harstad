@@ -1865,7 +1865,7 @@ html.is-nks-pure-palette #ramadan-site-banner,html.is-nks-pure-palette #seasonal
 .adm-mob-phone-shell .amp-orn-stage.is-eid .amp-orn-pair img:last-child{height:22px!important}
 .adm-mob-phone-shell .amp-pc-ram-btn img{width:30px!important;height:30px!important;object-fit:contain!important}
 .site-header .header-actions{display:flex!important;align-items:center!important;gap:7px!important}
-.site-header .lang-select,.site-header .btn-theme-toggle,.site-header .btn-install-top,.site-header .btn-donate-top,.site-header .mobile-menu-toggle{height:var(--nks-btn-h-hdr)!important;min-height:var(--nks-btn-h-hdr)!important;border-radius:var(--nks-btn-radius)!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;vertical-align:middle!important}
+.site-header .lang-select,.site-header .btn-theme-toggle,.site-header .btn-install-top,.site-header .btn-donate-top,.site-header .mobile-menu-toggle{height:var(--nks-btn-h-hdr)!important;min-height:var(--nks-btn-h-hdr)!important;border-radius:var(--nks-btn-radius)!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important;line-height:1!important;vertical-align:middle!important}
 .site-header .lang-select{padding:0 10px!important;font-size:0.82rem!important}
 .site-header .btn-theme-toggle{width:var(--nks-btn-h-hdr)!important;min-width:var(--nks-btn-h-hdr)!important;padding:0!important;font-size:0.95rem!important}
 .site-header .btn-install-top,.site-header .btn-donate-top{padding:0 12px!important;font-size:0.82rem!important;gap:6px!important;white-space:nowrap!important}
@@ -1924,6 +1924,20 @@ html[data-theme="dark"] .occasion-actions .btn-wa-share{background:rgba(16,185,1
 #modal-ramadan-plan .modal-head h3{font-size:0.96rem!important}
 #modal-ramadan-plan #lbl-ramadan-modal-title{white-space:normal!important;line-height:1.25!important}
 }
+html,body{overflow-x:clip!important;max-width:100%!important}
+.nks-mob-snap-dots{display:none}
+@media (max-width:680px){
+.site-header .btn-donate-top,.site-header .btn-install-top{display:none!important}
+.site-header .header-inner{max-width:100%!important;overflow:hidden!important}
+#section-pillars,#greetings-section{max-width:100%!important;overflow-x:clip!important}
+#section-pillars .pillars-grid,#greetings-section .occasions-grid{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+.nks-mob-snap-dots{display:flex!important;align-items:center;justify-content:center;gap:7px;margin-top:8px;padding:2px 0}
+.nks-mob-snap-dots .nmsd-dot{width:8px;height:8px;padding:0;border-radius:99px;border:none;background:rgba(11,34,57,0.26);cursor:pointer;transition:width 0.2s ease,background-color 0.2s ease}
+.nks-mob-snap-dots .nmsd-dot.is-active{width:22px;background:#c99738}
+html[data-theme="dark"] .nks-mob-snap-dots .nmsd-dot{background:rgba(246,220,155,0.28)}
+html[data-theme="dark"] .nks-mob-snap-dots .nmsd-dot.is-active{background:#f6dc9b}
+}
+@media print{.nks-mob-snap-dots{display:none!important}}
 }
 
 /* Top-level @keyframes (strictly outside @layer) */

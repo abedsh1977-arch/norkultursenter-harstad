@@ -1,0 +1,72 @@
+NOR KULTURSENTER — PERMANENT BANNER TOP/BOTTOM TRIM & MOBILE OVERFLOW FIX + ALL 16 REMAINING NATIVE 1:1 & 16:9 GREETING CARDS (100% 32/32 COVERAGE) + MOBILE SCROLL-SNAP DOT INDICATORS (v12.02)
+===================================================================================================================================================================================================
+Total files: 55 (delta over v12.01; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is fixed & upgraded in v12.02:
+ 1. FIXED MOBILE HEADER HORIZONTAL OVERFLOW & BANNER TOP/BOTTOM BORDER SEAM (css/nks-overrides.css + css/nks-seasonal-themes.css + images/banner-trim-*.webp):
+    - Removed `display: inline-flex !important` from the shared `.site-header` action rule that forced `.btn-donate-top` / `.btn-install-top` onto narrow mobile screens (causing horizontal overflow) and `.mobile-menu-toggle` onto desktop; explicitly hid donate/install pills under `<= 680px` and locked `overflow-x: clip`.
+    - Restored 100% full opacity on the inner gold border lines of ALL 10 `images/banner-trim-*.webp` strips (which had been faded out by the earlier 5-8px bottom alpha feathering) so top & bottom trims match the side caps pixel-for-pixel in brightness and thickness on desktop & mobile.
+    - Added smooth CSS `mask-image` inner edge feathering on `.ram-sb-cap.is-left` & `.is-right` so side caps melt seamlessly into the banner with ZERO abrupt vertical cut on any phone or desktop width.
+ 2. INTEGRATED ALL 16 REMAINING NATIVE 1:1 (1080x1080) & 16:9 (1280x720) GREETING CARDS (100% 16/16 TEMPLATE COVERAGE!):
+    - Added closed-frame native WebP artworks for `ram_charcoal`, `ram_pearl_dome`, `ram_pearl_arch`, `ram_emerald`, `ram_navy`, `eid_emerald`, `eid_navy`, & `eid_pearl`, wired into `js/mod-ramadan.js` (`srcSq`/`srcWide`) and guarded in `scripts/qa-predeploy.mjs` (32/32 native cards verified).
+ 3. INTERACTIVE MOBILE SCROLL-SNAP DOT INDICATORS (<= 680px) (js/app.js + css/nks-overrides.css):
+    - Added synced clickable gold dot indicators below `#section-pillars` and `#greetings-section` on mobile phones (RTL & LTR compatible, hidden on desktop & print).
+ 4. REMINDER — OPTIONAL LEGACY IMAGE CLEANUP ON GITHUB (273.7 KB):
+    - Run `node scripts/cleanup-unused-images.mjs` locally or delete these 10 obsolete legacy files from `images/`:
+      eid-banner-emerald.webp, eid-ornament-3d.webp, prayer-bg-{eid,emerald,navy,pearl}.webp, ramadan-lanterns-3d.webp, ramadan-site-{emerald,navy,pearl}.webp.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/nks-seasonal-themes.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] images/banner-trim-amethyst.webp
+ [MOD] images/banner-trim-bronze.webp
+ [MOD] images/banner-trim-eid.webp
+ [MOD] images/banner-trim-emerald.webp
+ [MOD] images/banner-trim-lapis.webp
+ [MOD] images/banner-trim-navy.webp
+ [MOD] images/banner-trim-pearl.webp
+ [MOD] images/banner-trim-rosegold.webp
+ [MOD] images/banner-trim-ruby.webp
+ [MOD] images/banner-trim-sage.webp
+ [NEW] images/card-eid-emerald-sq.webp
+ [NEW] images/card-eid-emerald-wide.webp
+ [NEW] images/card-eid-navy-sq.webp
+ [NEW] images/card-eid-navy-wide.webp
+ [NEW] images/card-eid-pearl-sq.webp
+ [NEW] images/card-eid-pearl-wide.webp
+ [NEW] images/card-ram-charcoal-sq.webp
+ [NEW] images/card-ram-charcoal-wide.webp
+ [NEW] images/card-ram-emerald-sq.webp
+ [NEW] images/card-ram-emerald-wide.webp
+ [NEW] images/card-ram-navy-sq.webp
+ [NEW] images/card-ram-navy-wide.webp
+ [NEW] images/card-ram-pearl-arch-sq.webp
+ [NEW] images/card-ram-pearl-arch-wide.webp
+ [NEW] images/card-ram-pearl-dome-sq.webp
+ [NEW] images/card-ram-pearl-dome-wide.webp
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs
