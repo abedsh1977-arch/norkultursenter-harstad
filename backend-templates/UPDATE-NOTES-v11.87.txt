@@ -1,0 +1,68 @@
+NOR KULTURSENTER — 9-LANGUAGE RAMADAN CALLIGRAPHY + 5-SCRIPT BRAND WORDMARK + ALL-MODE TEXT CONTRAST + @LAYER CSS + LOCAL OFFLINE WOFF2 FONTS (v11.87)
+=========================================================================================================================================================
+Total files: 48 (strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is added & fixed in v11.87:
+ 1. 9-LANGUAGE RAMADAN CALLIGRAPHY IN BANNER CENTERPIECE (images/callig-ramadan-{ar,nb,en,so,tr,ku,ur,fa,ps}.webp):
+    - Cleaned user's Arabic 'مبارك عليكم الشهر' calligraphy (removed corner lens badge) + 8 matching language artworks, converted to crisp transparent alpha-mask WebP.
+    - Dynamically colored via CSS `mask-image` to match EVERY active seasonal theme & Dark/Light mode automatically, with accessible `sr-only` text preserved & live 390px Admin preview.
+ 2. 5-SCRIPT CENTER NAME WORDMARK IMAGES (images/wordmark-{ar,latin,ur,fa,ps}.webp):
+    - Processed user's 'مركز نور الثقافي' rounded geometric wordmark + matching wordmarks for Nor Kultursenter (nb/en/so/tr/ku), Urdu, Persian/Dari, & Pashto.
+    - Rendered via theme-adaptive `CSS mask-image` with exact `aspect-ratio` lock across header, seasonal banner, standalone greetings.html, & Admin 390px preview — responsive & distortion-free on 320px-2560px viewports.
+ 3. EXHAUSTIVE ALL-MODE TEXT-COLOR & CONTRAST FIXES (css/nks-overrides.css + index.html + 7 JS modules):
+    - Fixed pale unreadable `.btn-install-top` ('تثبيت التطبيق') button in Pearl Gold Light Mode -> deep navy #0b2239 (13.3:1 AAA).
+    - Fixed hardcoded white `footerJumuahInfo` & footer `.btn-outline`, `.btn-adhan-toggle.is-on`, & dropdown hover in Pearl Gold Light Mode.
+    - Replaced 40+ hardcoded inline dark/light hex colors across app.js, mod-mosque.js, mod-harstad-guide.js, mod-zakat.js, mod-encyclopedia.js, mod-membership-donate.js, mod-contact-janazah.js, & Admin Panel cards with Dark/Light semantic variables.
+ 4. APPROVED PROPOSAL 1 — CSS `@layer` ARCHITECTURE (css/styles.css + css/nks-overrides.css):
+    - Declared `@layer nks-styles, nks-overrides;` for clean, predictable cascade layering.
+ 5. APPROVED PROPOSAL 2 — LOCAL OFFLINE-READY WOFF2 FONTS (52.7 KB total in fonts/ + sw.js):
+    - Added 4 genuine subsetted WOFF2 fonts (wOF2 binary) precached in sw.js for 100% consistent offline Print, PDF, & Greeting Cards across all 9 languages.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [NEW] fonts/nks-arabic-bold.woff2
+ [NEW] fonts/nks-arabic-regular.woff2
+ [NEW] fonts/nks-latin-bold.woff2
+ [NEW] fonts/nks-latin-regular.woff2
+ [NEW] images/callig-ramadan-ar.webp
+ [NEW] images/callig-ramadan-en.webp
+ [NEW] images/callig-ramadan-fa.webp
+ [NEW] images/callig-ramadan-ku.webp
+ [NEW] images/callig-ramadan-nb.webp
+ [NEW] images/callig-ramadan-ps.webp
+ [NEW] images/callig-ramadan-so.webp
+ [NEW] images/callig-ramadan-tr.webp
+ [NEW] images/callig-ramadan-ur.webp
+ [NEW] images/wordmark-ar.webp
+ [NEW] images/wordmark-fa.webp
+ [NEW] images/wordmark-latin.webp
+ [NEW] images/wordmark-ps.webp
+ [NEW] images/wordmark-ur.webp
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-contact-janazah.js
+ [MOD] js/mod-encyclopedia.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/mod-zakat.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

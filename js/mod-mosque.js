@@ -657,7 +657,7 @@
       : 0;
 
     const pdfBlockHtml = mr.planPdfUrl ? `
-      <div style="margin:14px 0;padding:12px 14px;border:1.5px solid #cbd7e6;border-radius:12px;background:#f4f8fc;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <div style="margin:14px 0;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface-soft);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
         <div>
           <strong style="color:#0b2239;display:block;font-size:0.9rem;">${U.escapeHtml(ui.pdfHead)}</strong>
           <small style="color:#475569;">${U.escapeHtml(mr.planPdfName || "NKS-Mosque-Plan.pdf")}</small>
@@ -671,8 +671,8 @@
     const supportCtaHtml = `
       <div class="mq-callout-strip">
         <div style="flex:1 1 260px;">
-          <strong style="color:#0b2239;display:block;font-size:0.94rem;">${U.escapeHtml(ui.supportCtaTitle)}</strong>
-          <span style="font-size:0.83rem;color:#5b503b;">${U.escapeHtml(ui.supportCtaDesc)}</span>
+          <strong style="color:var(--nks-navy-head);display:block;font-size:0.94rem;">${U.escapeHtml(ui.supportCtaTitle)}</strong>
+          <span style="font-size:0.83rem;color:var(--ink-muted);">${U.escapeHtml(ui.supportCtaDesc)}</span>
         </div>
         <button type="button" class="btn btn-gold btn-sm" data-modal="modal-donate">${U.escapeHtml(ui.supportCtaBtn)}</button>
       </div>`;
@@ -688,7 +688,7 @@
             <div class="qibla-dial-ring" id="qibla-dial-ring">
               <div class="qibla-top-pointer" aria-hidden="true">▼</div>
               ${(() => {
-                const cmpSrc = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=11.86";
+                const cmpSrc = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=11.87";
                 return `<img id="qibla-compass-dial" src="${U.escapeHtml(cmpSrc)}" alt="${U.escapeHtml(U.tMain("qiblaTitle"))}" width="142" height="142" loading="eager" decoding="async" style="width:142px;height:142px;object-fit:contain;margin:0 auto;display:block;border-radius:50%;filter:drop-shadow(0 5px 12px rgba(11,34,57,0.22));transition:transform 0.14s ease-out;" />`;
               })()}
             </div>
@@ -706,7 +706,7 @@
                 so: "Hagaaji", tr: "Kalibre Et", ku: "Kalîbre bike"
               })[B.getLang()] || "Calibrate")}</button>
             </div>
-            <div id="qibla-live-status" style="font-size:0.77rem;font-weight:600;color:#0F513D;margin-top:6px;min-height:18px;"></div>
+            <div id="qibla-live-status" style="font-size:0.77rem;font-weight:600;color:var(--nks-success-ink);margin-top:6px;min-height:18px;"></div>
           </div>
         </div>
         ${(() => {
@@ -737,7 +737,7 @@
         </div>
         ${(mqVis.vision !== false || mqVis.plan !== false) ? `
           <div class="mq-callout-strip">
-            <div style="flex:1 1 250px;font-size:0.87rem;font-weight:700;color:#0b2239;">🏗️ ${U.escapeHtml(ui.calloutText)}</div>
+            <div style="flex:1 1 250px;font-size:0.87rem;font-weight:700;color:var(--nks-navy-head);">🏗️ ${U.escapeHtml(ui.calloutText)}</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               ${mqVis.vision !== false ? `<button type="button" class="btn btn-gold btn-sm" data-mq-tab="vision">${U.escapeHtml(ui.calloutBtnVision)}</button>` : ""}
               ${mqVis.plan !== false ? `<button type="button" class="btn btn-outline btn-sm" data-mq-tab="plan">${U.escapeHtml(ui.calloutBtnPlan)}</button>` : ""}
@@ -770,7 +770,7 @@
             <h4>${U.escapeHtml(ui.interiorTitle)}</h4>
           </div>
           ${intVisual}
-          <p style="margin:0 0 10px;font-size:0.9rem;line-height:1.75;color:#1e293b;">${U.escapeHtml(U.pickLang(mr.interiorDesc, B.getLang()))}</p>
+          <p style="margin:0 0 10px;font-size:0.9rem;line-height:1.75;color:var(--ink);">${U.escapeHtml(U.pickLang(mr.interiorDesc, B.getLang()))}</p>
           ${showIntZones ? `<div class="mq-zones-grid">${(ui.interiorZones || []).map(z => `
               <div class="mq-zone-card">
                 <h5>${z.icon} ${U.escapeHtml(z.t)}</h5>
@@ -784,7 +784,7 @@
             <h4>${U.escapeHtml(ui.exteriorTitle)}</h4>
           </div>
           ${extVisual}
-          <p style="margin:0 0 10px;font-size:0.9rem;line-height:1.75;color:#1e293b;">${U.escapeHtml(U.pickLang(mr.exteriorDesc, B.getLang()))}</p>
+          <p style="margin:0 0 10px;font-size:0.9rem;line-height:1.75;color:var(--ink);">${U.escapeHtml(U.pickLang(mr.exteriorDesc, B.getLang()))}</p>
           ${showExtZones ? `<div class="mq-zones-grid">${(ui.exteriorZones || []).map(z => `
               <div class="mq-zone-card">
                 <h5>${z.icon} ${U.escapeHtml(z.t)}</h5>
@@ -821,10 +821,10 @@
                   <span class="mq-status-pill st-${st}">${U.escapeHtml(stLabel(st))}</span>
                 </div>
               </div>
-              <p style="margin:0;font-size:0.86rem;line-height:1.68;color:#334155;">${U.escapeHtml(U.pickLang(ph.desc, B.getLang()))}</p>
+              <p style="margin:0;font-size:0.86rem;line-height:1.68;color:var(--ink-muted);">${U.escapeHtml(U.pickLang(ph.desc, B.getLang()))}</p>
               <div class="mq-phase-meta">
                 <div class="mq-phase-bar"><div class="mq-phase-bar-fill" style="width:${pct}%;"></div></div>
-                <strong style="font-size:0.8rem;color:#0b2239;direction:ltr;">${pct}%</strong>
+                <strong style="font-size:0.8rem;color:var(--nks-navy-head);direction:ltr;">${pct}%</strong>
               </div>
             </div>
           </div>`;
@@ -838,7 +838,7 @@
 
         <div class="mq-overall-box">
           <div class="mq-overall-head">
-            <strong style="color:#0b2239;font-size:0.93rem;">📊 ${U.escapeHtml(ui.overallLbl)}</strong>
+            <strong style="color:var(--nks-navy-head);font-size:0.93rem;">📊 ${U.escapeHtml(ui.overallLbl)}</strong>
             <span class="don-pct-pill">${overallPct}%</span>
           </div>
           <div class="don-prog-track" role="progressbar" aria-valuenow="${overallPct}" aria-valuemin="0" aria-valuemax="100">

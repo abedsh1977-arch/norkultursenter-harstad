@@ -148,7 +148,7 @@
 
   // ---- REDESIGNED BALANCED SINGLE-PAGE A4 NORWEGIAN HTML PRINT BUILDER ----
   function buildOfficialNorwegianFormPrintHtml(docKind, prefill) {
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=11.86";
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=11.87";
     const pf = prefill || {};
     const nbUi = getMemPaperUi("nb");
     const isWd = docKind === "withdraw";
@@ -384,7 +384,7 @@
     ctx.lineWidth = 1.4;
     ctx.strokeRect(26, 26, W - 52, H - 52);
 
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=11.86";
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=11.87";
     const [logoIm, qrIm] = await Promise.all([
       typeof loadImgForPdfCanvas === "function" ? loadImgForPdfCanvas(logoSrc) : Promise.resolve(null),
       typeof loadImgForPdfCanvas === "function" ? loadImgForPdfCanvas(MEM_FORM_QR_DATA_URL) : Promise.resolve(null)
@@ -807,7 +807,7 @@
     const isRtlPrev = ["ar", "ur", "fa", "ps"].includes(viewLang);
     const isWd = docKind === "withdraw";
     const pf = prefill || {};
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=11.86";
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=11.87";
 
     const digitsPrev = (val, n) => {
       const clean = String(val || "").replace(/\D/g, "").slice(0, n);
@@ -822,7 +822,7 @@
           <img src="${U.escapeHtml(logoSrc)}" alt="Nor Kultursenter" width="44" height="44" loading="lazy" decoding="async" />
           <div>
             <strong>NOR KULTURSENTER</strong>
-            <div dir="ltr" style="font-size:0.74rem;color:#475569;">Strandgata 19, 9405 Harstad • Org.nr. 995 361 485 • post@norkultursenter.no</div>
+            <div dir="ltr" style="font-size:0.74rem;color:var(--ink-muted);">Strandgata 19, 9405 Harstad • Org.nr. 995 361 485 • post@norkultursenter.no</div>
           </div>
         </div>
         <span class="mem-prev-badge">${U.escapeHtml(isWd ? "UTMELDING" : "INNMELDING")}</span>
@@ -1005,7 +1005,7 @@
 
     // STEP 2: BANKID VERIFIED -> SHOW REGISTRATION OR WITHDRAWAL FORMS
     const childrenHtml = ms.familyChildrenDraft.map((ch, idx) => `
-      <div style="border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;background:#f8fbff;">
+      <div style="border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;background:var(--surface-soft);">
         <div class="form-grid-2">
           <div class="form-group" style="margin:0;"><label>${U.escapeHtml(U.tMain("lblFirstName"))}</label><input type="text" class="form-control ch-fn" data-idx="${idx}" value="${U.escapeHtml(ch.firstName)}" required /></div>
           <div class="form-group" style="margin:0;"><label>${U.escapeHtml(U.tMain("lblFnr"))}</label><input type="text" class="form-control ch-fnr" data-idx="${idx}" maxlength="11" value="${U.escapeHtml(ch.fnr)}" placeholder="DDMMYYXXXXX" required /></div>
@@ -1900,7 +1900,7 @@
         </div>
 
         <!-- Optional Monthly Donor Pledge Registration -->
-        <details style="margin-top:14px;border:1px solid var(--border);border-radius:12px;padding:12px;background:#f8fbff;">
+        <details style="margin-top:14px;border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--surface-soft);">
           <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.88rem;">${U.escapeHtml(rui.pledgeToggle)}</summary>
           <p style="margin:8px 0 10px;font-size:0.82rem;color:var(--ink-muted);">${U.escapeHtml(rui.pledgeDesc)}</p>
           <form id="rec-pledge-form">
@@ -2068,7 +2068,7 @@
       ${topTabsHtml}
       ${zkPrefillHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=11.86" alt="Vipps" width="66" height="66" loading="lazy" decoding="async" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=11.87" alt="Vipps" width="66" height="66" loading="lazy" decoding="async" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>

@@ -739,7 +739,7 @@
           ${sentViaWebhook ? "" : `<a href="${U.escapeHtml(mailtoHref)}" class="btn btn-primary btn-sm">✉️ ${U.escapeHtml(ct.openMailBtn)}</a>`}
           <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(bodyText)}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
         </div>
-        <pre style="white-space:pre-wrap;margin:6px 0 0;font-size:0.79rem;background:#fff;padding:8px;border-radius:6px;border:1px solid #b7e4c7;max-height:220px;overflow:auto;">${U.escapeHtml(bodyText)}</pre>
+        <pre style="white-space:pre-wrap;margin:6px 0 0;font-size:0.79rem;background:var(--surface-soft);color:var(--ink);padding:8px;border-radius:6px;border:1px solid var(--border);max-height:220px;overflow:auto;">${U.escapeHtml(bodyText)}</pre>
       `;
 
       if (typeof window.NKS_TOAST === "function") {

@@ -968,7 +968,7 @@
     const enumsHtml = showEnumsTable ? `
       <div class="enc-enum-box">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <h4 class="nks-heading-ico" style="margin:0;color:#065f46;font-size:0.96rem;">${nksIcoImg("halal", "nks-ico-inline")}<span>${U.escapeHtml(stripLeadingEmoji(ui.enumTitle || ""))}</span></h4>
+          <h4 class="nks-heading-ico" style="margin:0;color:var(--nks-success-ink);font-size:0.96rem;">${nksIcoImg("halal", "nks-ico-inline")}<span>${U.escapeHtml(stripLeadingEmoji(ui.enumTitle || ""))}</span></h4>
           <input type="search" id="enc-enum-search" class="form-control" style="max-width:300px;padding:6px 10px;font-size:0.84rem;" value="${U.escapeHtml(encState.enumQuery)}" placeholder="${U.escapeHtml(ui.enumSearchPh || "")}" />
         </div>
         <div class="table-responsive">

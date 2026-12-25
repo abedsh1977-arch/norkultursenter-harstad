@@ -183,7 +183,7 @@
           <div class="form-group"><label for="zk-gold">${U.escapeHtml(z.goldValLbl)}</label><input type="number" id="zk-gold" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
           <div class="form-group"><label for="zk-shares">${U.escapeHtml(z.sharesLbl)}</label><input type="number" id="zk-shares" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
           <div class="form-group"><label for="zk-biz">${U.escapeHtml(z.bizLbl)}</label><input type="number" id="zk-biz" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
-          <div class="form-group" style="grid-column:1/-1;"><label for="zk-debt" style="color:#991b1b;">${U.escapeHtml(z.debtLbl)}</label><input type="number" id="zk-debt" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
+          <div class="form-group" style="grid-column:1/-1;"><label for="zk-debt" style="color:var(--nks-danger-ink);">${U.escapeHtml(z.debtLbl)}</label><input type="number" id="zk-debt" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
         </div>
 
         <div class="zk-result-box">

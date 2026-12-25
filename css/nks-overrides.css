@@ -1,3 +1,5 @@
+/* Nor Kultursenter Overrides (v11.87 — @layer Architecture + Deduplicated) */
+@layer nks-overrides {
 /* Nor Kultursenter Overrides (v11.86 — Compacted) */
 .qr-toolbar{display: flex; flex-wrap: wrap; align-items: center; gap: 8px;padding: 10px 12px; margin-bottom: 14px;background: linear-gradient(135deg, #f8f4ea 0%, #eef4fa 100%);border: 1px solid #d9c89e; border-radius: 12px}
 .qr-toolbar select, .qr-toolbar input[type="number"]{padding: 6px 10px; border-radius: 8px; border: 1px solid #c5b68f;background: #fff; font-size: 0.88rem; color: #0b2239; font-weight: 700}
@@ -1536,7 +1538,7 @@ html[data-ramadan-theme] .site-footer .footer-logo-wrap img,html[data-ramadan-th
 .ramadan-site-banner.is-theme-eid .ram-sb-sub { color: #e6fffa; }
 html[data-ramadan-theme] .prayer-card{position: relative;overflow: hidden}
 html[data-ramadan-theme] .prayer-card::before{content: "";position: absolute;inset: 5px;border-radius: 13px;border: 1px solid rgba(228, 184, 82, 0.48);pointer-events: none;z-index: 0}
-html[data-ramadan-theme] .prayer-card::after{content: "";position: absolute;inset: 0;background-image: url('../images/pattern-rajab.svg?v=11.86');background-repeat: repeat;background-size: 185px auto;background-position: center;opacity: 0.08;pointer-events: none;z-index: 0}
+html[data-ramadan-theme] .prayer-card::after{content: "";position: absolute;inset: 0;background-image: url('../images/pattern-rajab.svg?v=11.87');background-repeat: repeat;background-size: 185px auto;background-position: center;opacity: 0.08;pointer-events: none;z-index: 0}
 html[data-ramadan-theme] .prayer-card > *{position: relative;z-index: 1}
 html[data-ramadan-theme="navy_royal"] .prayer-card{background: radial-gradient(circle at 50% 0%, rgba(212, 168, 78, 0.16) 0%, transparent 48%),linear-gradient(165deg, #07152a 0%, #0d2444 52%, #08182e 100%) !important;border: 1.8px solid #d4a84e !important;box-shadow: 0 10px 28px rgba(6, 18, 34, 0.36) !important}
 html[data-ramadan-theme="emerald_light"] .prayer-card{background: radial-gradient(circle at 50% 0%, rgba(212, 168, 78, 0.18) 0%, transparent 48%),linear-gradient(165deg, #072c1b 0%, #0e4c30 52%, #08321e 100%) !important;border: 1.8px solid #d4a84e !important;box-shadow: 0 10px 28px rgba(6, 36, 22, 0.32) !important}
@@ -1744,3 +1746,49 @@ html[data-theme="dark"] .pillar-card{background: #0f243b !important;border-color
 html[data-theme="dark"] .pillar-card h3{color: #f6dc9b !important}
 html[data-theme="dark"] .pillar-card p{color: #cbd5e1 !important}
 html[data-theme="dark"] .site-header .btn-outline{background: rgba(255, 255, 255, 0.10) !important;color: #ffffff !important;border-color: rgba(246, 220, 155, 0.55) !important}
+:root{--surface-soft: #f4f8fc;--nks-danger-ink: #991b1b;--nks-success-ink: #065f46;--nks-wm-grad: linear-gradient(135deg, #ffffff 0%, #f8e8be 100%);--nks-callig-grad: linear-gradient(135deg, #fff5cf 0%, #e7be5b 52%, #cfa03a 100%);--nks-font-ar-local: "Cairo", "NKS Arabic Local", "IBM Plex Sans Arabic", sans-serif;--nks-font-lat-local: "Plus Jakarta Sans", "NKS Latin Local", sans-serif}
+html[data-theme="dark"]{--surface-soft: #132b45;--nks-danger-ink: #fca5a5;--nks-success-ink: #6ee7b7}
+html[data-ramadan-theme="navy_royal"]{--nks-wm-grad: linear-gradient(135deg, #fff6d4 0%, #ebd083 55%, #d4a84e 100%);--nks-callig-grad: linear-gradient(135deg, #fff7d6 0%, #f0c969 50%, #c99738 100%)}
+html[data-ramadan-theme="emerald_light"]{--nks-wm-grad: linear-gradient(135deg, #fffbeb 0%, #f6dc9b 58%, #d9aa42 100%);--nks-callig-grad: linear-gradient(135deg, #fffbeb 0%, #f5cf74 52%, #d4a84e 100%)}
+html[data-ramadan-theme="eid_emerald"]{--nks-wm-grad: linear-gradient(135deg, #fffbeb 0%, #fde68a 55%, #e2b859 100%);--nks-callig-grad: linear-gradient(135deg, #fffbeb 0%, #fde68a 52%, #d4a84e 100%)}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]){--nks-wm-grad: linear-gradient(135deg, #0b2239 0%, #173c63 52%, #7a520b 100%);--nks-callig-grad: linear-gradient(135deg, #0b2239 0%, #6b4506 58%, #966412 100%)}
+html[data-theme="dark"][data-ramadan-theme="pearl_gold"]{--nks-wm-grad: linear-gradient(135deg, #fff7d6 0%, #f2cf78 55%, #d4a84e 100%);--nks-callig-grad: linear-gradient(135deg, #fff6d1 0%, #e8be5a 55%, #c99738 100%)}
+.sr-only{position: absolute !important;width: 1px !important;height: 1px !important;padding: 0 !important;margin: -1px !important;overflow: hidden !important;clip: rect(0, 0, 0, 0) !important;white-space: nowrap !important;border: 0 !important}
+.brand-name-wrap { display: inline-flex; align-items: center; line-height: 1; }
+.nks-wordmark-mask{display: inline-block;flex-shrink: 0;background: var(--nks-wm-grad);-webkit-mask-image: var(--nks-wm-url);mask-image: var(--nks-wm-url);-webkit-mask-repeat: no-repeat;mask-repeat: no-repeat;-webkit-mask-position: center;mask-position: center;-webkit-mask-size: contain;mask-size: contain;aspect-ratio: var(--nks-wm-ar, 9.909);transition: background 0.25s ease}
+.nks-wordmark-mask.is-header-wm{height: clamp(20px, 2.2vw, 27px);max-width: min(50vw, 224px);filter: drop-shadow(0 1px 2px rgba(4, 12, 24, 0.35))}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .nks-wordmark-mask.is-header-wm{filter: drop-shadow(0 1px 1px rgba(255, 253, 247, 0.7))}
+.nks-wordmark-mask.is-banner-wm{height: clamp(14px, 1.45vw, 19px);max-width: min(46vw, 178px);opacity: 0.94}
+.ram-sb-sub-wrap { display: inline-flex; align-items: center; line-height: 1; }
+.ram-sb-callig-mask{display: none;flex-shrink: 0;height: clamp(44px, 4.9vw, 62px);aspect-ratio: var(--nks-callig-ar, 1.8);max-width: min(58vw, 310px);background: var(--nks-callig-grad);-webkit-mask-image: var(--nks-callig-url);mask-image: var(--nks-callig-url);-webkit-mask-repeat: no-repeat;mask-repeat: no-repeat;-webkit-mask-position: center;mask-position: center;-webkit-mask-size: contain;mask-size: contain;filter: drop-shadow(0 2px 6px rgba(4, 12, 24, 0.45))}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .ram-sb-callig-mask{filter: drop-shadow(0 1px 2px rgba(255, 253, 247, 0.85))}
+.ramadan-site-banner.is-ramadan-callig .ram-sb-callig-mask { display: inline-block; }
+.ramadan-site-banner.is-ramadan-callig .ram-sb-title{position: absolute !important;width: 1px !important;height: 1px !important;overflow: hidden !important;clip: rect(0, 0, 0, 0) !important;white-space: nowrap !important}
+.ramadan-site-banner.is-ramadan-callig .ram-sb-center { gap: 6px 14px; }
+.nks-wordmark-mask.is-amp-wm { height: 15px; max-width: 140px; }
+.nks-wordmark-mask.is-amp-sub-wm { height: 11px; max-width: 115px; opacity: 0.92; }
+.ram-sb-callig-mask.is-amp-callig { height: 28px; max-width: 135px; }
+.adm-mob-phone-shell .amp-banner.is-ramadan-callig .ram-sb-callig-mask.is-amp-callig { display: inline-block; }
+.adm-mob-phone-shell .amp-banner.is-ramadan-callig #amp-ban-title { display: none; }
+.adm-mob-phone-shell[data-prev-theme="pearl_gold"][data-prev-mode="light"] .nks-wordmark-mask,.adm-mob-phone-shell[data-prev-theme="pearl_gold"][data-prev-mode="light"] .ram-sb-callig-mask{background: linear-gradient(135deg, #0b2239 0%, #7a520b 100%) !important}
+.adm-mob-phone-shell:not([data-prev-theme="pearl_gold"]) .nks-wordmark-mask,.adm-mob-phone-shell[data-prev-mode="dark"] .nks-wordmark-mask{background: linear-gradient(135deg, #fffbeb 0%, #f6dc9b 100%) !important}
+.adm-mob-phone-shell:not([data-prev-theme="pearl_gold"]) .ram-sb-callig-mask,.adm-mob-phone-shell[data-prev-mode="dark"] .ram-sb-callig-mask{background: linear-gradient(135deg, #fff7d6 0%, #e7be5b 100%) !important}
+@media (max-width: 768px){.nks-wordmark-mask.is-header-wm { height: clamp(16px, 4.4vw, 22px); max-width: min(44vw, 168px); }
+.ram-sb-callig-mask { height: clamp(32px, 9.2vw, 44px); max-width: min(56vw, 210px); }
+.nks-wordmark-mask.is-banner-wm { height: clamp(12px, 3.2vw, 15px); max-width: min(42vw, 138px); }
+.ramadan-site-banner.is-ramadan-callig .ram-site-banner-inner { padding: 7px 46px !important; }
+.ramadan-site-banner.is-ramadan-callig .ram-sb-center { flex-direction: column; gap: 3px; }}
+.footer-jumuah-info { margin: 0; font-size: 0.88rem; color: rgba(255, 255, 255, 0.88); }
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .btn-install-top{color: #0b2239 !important;background: rgba(201, 151, 56, 0.20) !important;border-color: rgba(166, 116, 20, 0.72) !important;text-shadow: none !important}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .btn-install-top span{color: #0b2239 !important;background: transparent !important;border: none !important;text-shadow: none !important}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .btn-install-top:hover,html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .btn-install-top:focus-visible{background: rgba(201, 151, 56, 0.34) !important;border-color: #966412 !important;color: #0b2239 !important}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .dropdown-item { color: #0b2239 !important; }
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .dropdown-item:hover { background: #f5ecd6 !important; color: #6b4506 !important; }
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-jumuah-info { color: #0b2239 !important; }
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .btn-outline{color: #0b2239 !important;border-color: rgba(166, 116, 20, 0.58) !important;background: rgba(255, 253, 247, 0.80) !important}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .btn-adhan-toggle.is-on { color: #065f46 !important; font-weight: 800 !important; }
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .prayer-card .btn-monthly-plan:hover { color: #0b2239 !important; }
+html[data-theme="dark"] #modal-admin-panel [style*="background:#fdfaf3"],html[data-theme="dark"] #modal-admin-panel [style*="background:#fffdf5"],html[data-theme="dark"] #modal-admin-panel [style*="background:#fffdf7"],html[data-theme="dark"] #modal-admin-panel [style*="background:#fafcff"],html[data-theme="dark"] #modal-admin-panel [style*="background:#f8fafc"],html[data-theme="dark"] #modal-admin-panel [style*="background:#ffffff"],html[data-theme="dark"] #modal-admin-panel [style*="background:#fff;"]{background: #122942 !important;color: #edf3f9 !important;border-color: #2c4c6e !important}
+html[data-theme="dark"] #modal-admin-panel [style*="color:#0b2239"],html[data-theme="dark"] #modal-admin-panel [style*="color:#334155"],html[data-theme="dark"] #modal-admin-panel [style*="color:#475569"] { color: #dbe6f2 !important; }
+html[data-theme="dark"] #modal-admin-panel [style*="color:#0F513D"],html[data-theme="dark"] #modal-admin-panel [style*="color:#7a520b"] { color: #f6dc9b !important; }
+}

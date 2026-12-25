@@ -606,7 +606,7 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.86" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=11.87" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
         <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
@@ -711,12 +711,12 @@
         const defN = (DEFAULT_MEMBERSHIP_FROZEN_NOTICE && (DEFAULT_MEMBERSHIP_FROZEN_NOTICE[lang] || DEFAULT_MEMBERSHIP_FROZEN_NOTICE.nb)) || "";
         const curN = (s.membershipFrozenNotice && pickLang(s.membershipFrozenNotice, lang)) || defN;
         return `
-          <div id="adm-sec-membership-portal" style="margin-top:16px;padding:14px;border:1.5px solid #c99738;border-radius:12px;background:#fffdf7;">
+          <div id="adm-sec-membership-portal" style="margin-top:16px;padding:14px;border:1.5px solid #c99738;border-radius:12px;background:var(--surface-soft);">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
               <h4 style="margin:0;color:var(--andalus-deep);font-size:0.96rem;">${escapeHtml(MA.head)}</h4>
               <button type="button" class="btn btn-gold btn-sm" id="set-mem-preview-btn">${escapeHtml(MA.btnPrev)}</button>
             </div>
-            <label style="display:flex;align-items:center;gap:9px;font-weight:800;font-size:0.88rem;color:#0b2239;cursor:pointer;margin-bottom:6px;">
+            <label style="display:flex;align-items:center;gap:9px;font-weight:800;font-size:0.88rem;color:var(--nks-navy-head);cursor:pointer;margin-bottom:6px;">
               <input type="checkbox" id="set-mem-online-frozen" ${isFrozen ? "checked" : ""} style="width:18px;height:18px;accent-color:#0b2239;" />
               <span>${escapeHtml(MA.freezeChk)}</span>
             </label>
@@ -788,7 +788,7 @@
               </div>
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:9px 11px;margin:8px 0 10px;border-radius:9px;background:#ffffff;border:1px solid #cbd7e6;">
-              <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.84rem;color:#0b2239;cursor:pointer;margin:0;">
+              <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.84rem;color:var(--nks-navy-head);cursor:pointer;margin:0;">
                 <input type="checkbox" id="set-ram-show-imsak" ${rt.showImsak ? "checked" : ""} style="width:17px;height:17px;accent-color:#0F513D;" />
                 <span>${escapeHtml(RM.imsakChk)}</span>
               </label>
@@ -836,7 +836,7 @@
                   <option value="eid_emerald" ${rt.siteTheme === "eid_emerald" ? "selected" : ""}>${escapeHtml(RM.thEid)}</option>
                 </select>
                 <div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#ffffff;border:1px solid #cbd7e6;">
-                  <label style="display:flex;align-items:center;gap:7px;font-weight:700;font-size:0.79rem;color:#0b2239;cursor:pointer;margin-bottom:6px;">
+                  <label style="display:flex;align-items:center;gap:7px;font-weight:700;font-size:0.79rem;color:var(--nks-navy-head);cursor:pointer;margin-bottom:6px;">
                     <input type="checkbox" id="set-ram-auto-sched" ${rt.autoScheduleTheme ? "checked" : ""} style="width:16px;height:16px;accent-color:#0F513D;" />
                     <span>${escapeHtml(RM.autoSchChk)}</span>
                   </label>
@@ -867,7 +867,7 @@
                 <div class="adm-ram-icon-picker" id="set-ram-icon-picker">
                   ${["1", "2", "3", "4"].map((ic) => {
                     const curIco = ["1", "2", "3", "4"].includes(String(rt.iconStyle || "")) ? String(rt.iconStyle) : "3";
-                    return `<label class="adm-ram-ico-opt ${curIco === ic ? "is-selected" : ""}"><input type="radio" name="set-ram-icon-radio" value="${ic}" ${curIco === ic ? "checked" : ""} /><img src="images/ramadan-icon-${ic}.webp?v=11.86" alt="#${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
+                    return `<label class="adm-ram-ico-opt ${curIco === ic ? "is-selected" : ""}"><input type="radio" name="set-ram-icon-radio" value="${ic}" ${curIco === ic ? "checked" : ""} /><img src="images/ramadan-icon-${ic}.webp?v=11.87" alt="#${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
                   }).join("")}
                 </div>
                 <label style="font-weight:700;font-size:0.8rem;margin-top:8px;display:block;">${escapeHtml(RM.ramLanLbl)}</label>
@@ -876,7 +876,7 @@
                     const curRl = ["mix", "1", "2"].includes(String(rt.ramadanLanternStyle || "")) ? String(rt.ramadanLanternStyle) : "mix";
                     const mixOpt = `<label class="adm-ram-ico-opt adm-eid-mix-opt ${curRl === "mix" ? "is-selected" : ""}"><input type="radio" name="set-ram-lan-radio" value="mix" ${curRl === "mix" ? "checked" : ""} /><span>${escapeHtml(RM.ramLanMix)}</span></label>`;
                     const numOpts = ["1", "2"].map((rl) =>
-                      `<label class="adm-ram-ico-opt ${curRl === rl ? "is-selected" : ""}"><input type="radio" name="set-ram-lan-radio" value="${rl}" ${curRl === rl ? "checked" : ""} /><img src="images/ramadan-lantern-gold-${rl}.webp?v=11.86" alt="Gold Lantern ${rl}" width="22" height="44" loading="lazy" /></label>`
+                      `<label class="adm-ram-ico-opt ${curRl === rl ? "is-selected" : ""}"><input type="radio" name="set-ram-lan-radio" value="${rl}" ${curRl === rl ? "checked" : ""} /><img src="images/ramadan-lantern-gold-${rl}.webp?v=11.87" alt="Gold Lantern ${rl}" width="22" height="44" loading="lazy" /></label>`
                     ).join("");
                     return mixOpt + numOpts;
                   })()}
@@ -887,7 +887,7 @@
                     const curEo = ["mix", "1", "2", "3", "4"].includes(String(rt.eidOrnamentStyle || "")) ? String(rt.eidOrnamentStyle) : "mix";
                     const mixOpt = `<label class="adm-ram-ico-opt adm-eid-mix-opt ${curEo === "mix" ? "is-selected" : ""}"><input type="radio" name="set-eid-orn-radio" value="mix" ${curEo === "mix" ? "checked" : ""} /><span>${escapeHtml(RM.eidOrnMix)}</span></label>`;
                     const numOpts = ["1", "2", "3", "4"].map((eo) =>
-                      `<label class="adm-ram-ico-opt ${curEo === eo ? "is-selected" : ""}"><input type="radio" name="set-eid-orn-radio" value="${eo}" ${curEo === eo ? "checked" : ""} /><img src="images/eid-ornament-${eo}.webp?v=11.86" alt="Eid Ornament ${eo}" width="38" height="38" loading="lazy" /></label>`
+                      `<label class="adm-ram-ico-opt ${curEo === eo ? "is-selected" : ""}"><input type="radio" name="set-eid-orn-radio" value="${eo}" ${curEo === eo ? "checked" : ""} /><img src="images/eid-ornament-${eo}.webp?v=11.87" alt="Eid Ornament ${eo}" width="38" height="38" loading="lazy" /></label>`
                     ).join("");
                     return mixOpt + numOpts;
                   })()}
@@ -908,17 +908,17 @@
               </div>
               <div class="adm-mob-phone-shell" id="adm-ram-mob-phone" data-prev-theme="${escapeHtml(rt.siteTheme || "off")}" data-prev-mode="light" dir="${["ar","ur","fa","ps"].includes(lang) ? "rtl" : "ltr"}">
                 <div class="amp-header">
-                  <div class="amp-brand"><img src="images/logo-round.webp?v=11.86" alt="" width="24" height="24" /><span>${escapeHtml(tMain("brandName") || "Nor Kultursenter")}</span></div>
+                  <div class="amp-brand"><img src="images/logo-round.webp?v=11.87" alt="" width="24" height="24" /><span class="nks-wordmark-mask is-amp-wm" aria-hidden="true"></span></div>
                   <div class="amp-hdr-btns"><span>☰</span></div>
                 </div>
                 <div class="amp-banner" id="amp-banner" style="display:none;">
-                  <img src="images/banner-cap-navy-l.webp?v=11.86" id="amp-cap-l" class="amp-cap is-l" alt="" />
-                  <img src="images/banner-cap-navy-r.webp?v=11.86" id="amp-cap-r" class="amp-cap is-r" alt="" />
-                  <div class="amp-banner-txt"><strong id="amp-ban-title">رمضان مبارك!</strong><small>${escapeHtml(tMain("footerOrgName") || "Nor Kultursenter")}</small></div>
+                  <img src="images/banner-cap-navy-l.webp?v=11.87" id="amp-cap-l" class="amp-cap is-l" alt="" />
+                  <img src="images/banner-cap-navy-r.webp?v=11.87" id="amp-cap-r" class="amp-cap is-r" alt="" />
+                  <div class="amp-banner-txt"><span class="ram-sb-callig-mask is-amp-callig" id="amp-ban-callig" aria-hidden="true"></span><strong id="amp-ban-title">رمضان مبارك!</strong><span class="nks-wordmark-mask is-amp-sub-wm" aria-hidden="true"></span></div>
                 </div>
                 <div class="amp-orn-stage" id="amp-orn-stage" style="display:none;">
-                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=11.86" id="amp-o1" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=11.86" id="amp-o2" alt="" /></div>
-                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=11.86" id="amp-o3" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=11.86" id="amp-o4" alt="" /></div>
+                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=11.87" id="amp-o1" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=11.87" id="amp-o2" alt="" /></div>
+                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=11.87" id="amp-o3" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=11.87" id="amp-o4" alt="" /></div>
                 </div>
                 <div class="amp-prayer-card" id="amp-prayer-card">
                   <div class="amp-pc-top">
@@ -928,7 +928,7 @@
                   <div class="amp-pc-row"><span>${escapeHtml(tMain("fajr") || "Fajr")}</span><strong dir="ltr">04:58</strong></div>
                   <div class="amp-pc-row is-iftar" id="amp-iftar-row"><span>🌙 ${escapeHtml(tMain("maghrib") || "Maghrib")} <em class="amp-iftar-tag">${escapeHtml(lang === "ar" ? "الإفطار" : "Iftar")}</em></span><strong dir="ltr">18:52</strong></div>
                   <div class="amp-pc-row"><span>${escapeHtml(tMain("isha") || "Isha")}</span><strong dir="ltr">20:30</strong></div>
-                  <div class="amp-pc-ram-btn" id="amp-ram-btn"><img src="images/ramadan-icon-${escapeHtml(["1","2","3","4"].includes(String(rt.iconStyle||"")) ? String(rt.iconStyle) : "3")}.webp?v=11.86" id="amp-ram-ico" alt="" width="34" height="34" /><span>${escapeHtml(tMain("ramadanPlanBtn") || (lang === "ar" ? "إمساكية رمضان" : "Ramadan"))}</span></div>
+                  <div class="amp-pc-ram-btn" id="amp-ram-btn"><img src="images/ramadan-icon-${escapeHtml(["1","2","3","4"].includes(String(rt.iconStyle||"")) ? String(rt.iconStyle) : "3")}.webp?v=11.87" id="amp-ram-ico" alt="" width="34" height="34" /><span>${escapeHtml(tMain("ramadanPlanBtn") || (lang === "ar" ? "إمساكية رمضان" : "Ramadan"))}</span></div>
                 </div>
                 <div class="amp-footer" id="amp-footer">
                   <span>${escapeHtml(tMain("footerOrgName") || "Nor Kultursenter")} • Strandgata 19, Harstad</span>
@@ -983,7 +983,7 @@
               return `
                 <div style="margin:10px 0 12px;padding:11px 12px;border-radius:10px;background:#eefaf6;border:1.5px solid #8ac3a9;">
                   <div style="font-weight:800;font-size:0.88rem;color:#0a4d3f;margin-bottom:6px;">${escapeHtml(RM.epHead)}</div>
-                  <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.83rem;color:#0b2239;cursor:pointer;margin-bottom:8px;">
+                  <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.83rem;color:var(--nks-navy-head);cursor:pointer;margin-bottom:8px;">
                     <input type="checkbox" id="set-eid-pr-enabled" ${ep.enabled ? "checked" : ""} style="width:17px;height:17px;accent-color:#0a5447;" />
                     <span>${escapeHtml(RM.epEnChk)}</span>
                   </label>
@@ -1004,7 +1004,7 @@
                 <input type="checkbox" id="set-ram-show-fitr" ${rt.showZakatFitrBar !== false ? "checked" : ""} style="width:16px;height:16px;accent-color:#c99738;" />
                 <span>${escapeHtml(RM.fitrBarChk)}</span>
               </label>
-              <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.82rem;color:#0b2239;cursor:pointer;margin-bottom:6px;">
+              <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.82rem;color:var(--nks-navy-head);cursor:pointer;margin-bottom:6px;">
                 <input type="checkbox" id="set-ram-prog-en" ${rt.ramadanProgramEnabled ? "checked" : ""} style="width:16px;height:16px;accent-color:#0F513D;" />
                 <span>${escapeHtml(RM.progChk)}</span>
               </label>
@@ -1397,7 +1397,7 @@
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.86" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=11.87" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -1679,9 +1679,10 @@
       const capMap = { navy_royal: "navy", emerald_light: "emerald", pearl_gold: "pearl", eid_emerald: "eid" };
       if (ban) {
         ban.style.display = th !== "off" ? "flex" : "none";
+        ban.classList.toggle("is-ramadan-callig", th !== "off" && !isEid);
         if (th !== "off" && capMap[th]) {
-          if (capL) capL.src = `images/banner-cap-${capMap[th]}-l.webp?v=11.86`;
-          if (capR) capR.src = `images/banner-cap-${capMap[th]}-r.webp?v=11.86`;
+          if (capL) capL.src = `images/banner-cap-${capMap[th]}-l.webp?v=11.87`;
+          if (capR) capR.src = `images/banner-cap-${capMap[th]}-r.webp?v=11.87`;
         }
       }
       if (banTitle) {
@@ -1700,10 +1701,10 @@
           let srcs;
           if (isEid) {
             srcs = selEo === "mix"
-              ? ["1","2","4","3"].map(n => `images/eid-ornament-${n}.webp?v=11.86`)
-              : [selEo,selEo,selEo,selEo].map(n => `images/eid-ornament-${n}.webp?v=11.86`);
+              ? ["1","2","4","3"].map(n => `images/eid-ornament-${n}.webp?v=11.87`)
+              : [selEo,selEo,selEo,selEo].map(n => `images/eid-ornament-${n}.webp?v=11.87`);
           } else {
-            const g1 = "images/ramadan-lantern-gold-1.webp?v=11.86", g2 = "images/ramadan-lantern-gold-2.webp?v=11.86";
+            const g1 = "images/ramadan-lantern-gold-1.webp?v=11.87", g2 = "images/ramadan-lantern-gold-2.webp?v=11.87";
             srcs = selRl === "1" ? [g1,g1,g1,g1] : (selRl === "2" ? [g2,g2,g2,g2] : [g1,g2,g1,g2]);
           }
           ["amp-o1","amp-o2","amp-o3","amp-o4"].forEach((id, i) => {
@@ -1718,7 +1719,7 @@
       const ramBtn = document.getElementById("amp-ram-btn");
       if (ramBtn) ramBtn.style.display = ramEn ? "flex" : "none";
       const ramIco = document.getElementById("amp-ram-ico");
-      if (ramIco) ramIco.src = `images/ramadan-icon-${selIco}.webp?v=11.86`;
+      if (ramIco) ramIco.src = `images/ramadan-icon-${selIco}.webp?v=11.87`;
 
       const stLbl = document.getElementById("amp-status-lbl");
       if (stLbl) {
@@ -2355,7 +2356,7 @@
 
       const rowsHtml = allRows.map(st => {
         const isVis = st.isCustom ? (st.visible !== false && !hiddenSet.has(st.id)) : (!hiddenSet.has(st.id) && !(cms.weeklyStoreOverrides[st.id] && cms.weeklyStoreOverrides[st.id].hidden));
-        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=11.86";
+        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=11.87";
         return `
           <tr data-wkm-row="${escapeHtml(st.id)}">
             <td style="white-space:nowrap;">
@@ -3542,8 +3543,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.86" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.86" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=11.87" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=11.87" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}

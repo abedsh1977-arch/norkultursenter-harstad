@@ -1,11 +1,18 @@
-/* Nor Kultursenter — Early RTL/LTR, Language & Auto/Dark/Light Theme Boot (CSP-safe, zero FOUC) */
+/* Nor Kultursenter — Early RTL/LTR, Language, Auto/Dark/Light Theme & Wordmark/Calligraphy Vars (v11.87) */
 (function () {
   try {
     var l = localStorage.getItem("nks_lang");
-    if (l && /^(nb|en|ar|ur|fa|ps|so|tr|ku)$/.test(l)) {
-      document.documentElement.lang = l;
-      document.documentElement.dir = (l === "ar" || l === "ur" || l === "fa" || l === "ps") ? "rtl" : "ltr";
-    }
+    if (!l || !/^(nb|en|ar|ur|fa|ps|so|tr|ku)$/.test(l)) l = "nb";
+    document.documentElement.lang = l;
+    document.documentElement.dir = (l === "ar" || l === "ur" || l === "fa" || l === "ps") ? "rtl" : "ltr";
+    var wmMap = {"ar": {"file": "ar", "ar": 6.068}, "ur": {"file": "ur", "ar": 5.443}, "fa": {"file": "fa", "ar": 6.943}, "ps": {"file": "ps", "ar": 6.773}, "nb": {"file": "latin", "ar": 9.909}, "en": {"file": "latin", "ar": 9.909}, "so": {"file": "latin", "ar": 9.909}, "tr": {"file": "latin", "ar": 9.909}, "ku": {"file": "latin", "ar": 9.909}};
+    var cgAr = {"ar": 1.8, "nb": 2.043, "en": 1.529, "so": 1.95, "tr": 1.614, "ku": 3.957, "ur": 1.943, "fa": 2.129, "ps": 2.0};
+    var wm = wmMap[l] || wmMap.nb;
+    var rootStyle = document.documentElement.style;
+    rootStyle.setProperty("--nks-wm-url", "url('../images/wordmark-" + wm.file + ".webp?v=11.87')");
+    rootStyle.setProperty("--nks-wm-ar", String(wm.ar));
+    rootStyle.setProperty("--nks-callig-url", "url('../images/callig-ramadan-" + l + ".webp?v=11.87')");
+    rootStyle.setProperty("--nks-callig-ar", String(cgAr[l] || 1.8));
     var pref = localStorage.getItem("nks_theme") || "auto";
     var isDark = pref === "dark" || (pref === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");

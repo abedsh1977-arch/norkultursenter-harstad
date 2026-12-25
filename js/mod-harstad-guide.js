@@ -804,21 +804,21 @@
               <h4 class="nks-heading-ico" style="font-size:1.05rem;">${nksIcoImg("dsb-shield", "nks-ico-inline")}<span>${U.escapeHtml(stripLeadingEmoji(eb.title))}</span></h4>
               <span class="hg-badge is-gold">${U.escapeHtml(eb.badge)}</span>
             </div>
-            <p style="margin-top:8px;font-size:0.9rem;color:#1e293b;">${U.escapeHtml(eb.summary)}</p>
+            <p style="margin-top:8px;font-size:0.9rem;color:var(--ink);">${U.escapeHtml(eb.summary)}</p>
             <ul class="hg-checklist">
               ${eb.items.map(it => `<li>${U.escapeHtml(it)}</li>`).join("")}
             </ul>
-            <p style="font-size:0.8rem;color:#64748b;margin-top:4px;">ℹ️ ${U.escapeHtml(eb.note)}</p>
+            <p style="font-size:0.8rem;color:var(--ink-muted);margin-top:4px;">ℹ️ ${U.escapeHtml(eb.note)}</p>
           </div>
           <div class="hg-actions" style="margin-top:10px;padding-top:10px;border-top:1px dashed #dec07c;">
             <a href="${safeHref(dsbPdf.path)}" download="${U.escapeHtml(dsbPdf.filename)}" class="btn btn-primary btn-sm" aria-label="${U.escapeHtml(eb.cta)}">
-              <img src="images/icon-bylaws.png?v=11.86" class="btn-ico-inline" alt="" width="18" height="18" loading="lazy" decoding="async" />
+              <img src="images/icon-bylaws.png?v=11.87" class="btn-ico-inline" alt="" width="18" height="18" loading="lazy" decoding="async" />
               <span>${U.escapeHtml(eb.cta)}</span>
             </a>
             <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waPrepText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
           </div>
         </div>
-        <h4 style="margin:16px 0 6px;color:#991b1b;font-size:0.95rem;">${U.escapeHtml(g.emHead)}</h4>
+        <h4 style="margin:16px 0 6px;color:var(--nks-danger-ink);font-size:0.95rem;">${U.escapeHtml(g.emHead)}</h4>
         <div class="hg-emergency-strip">
           <div class="hg-em-box"><span class="hg-em-num">110</span><span class="hg-em-lbl">🚒 ${U.escapeHtml(g.emFire)}</span></div>
           <div class="hg-em-box"><span class="hg-em-num">112</span><span class="hg-em-lbl">🚓 ${U.escapeHtml(g.emPol)}</span></div>
@@ -841,7 +841,7 @@
             </div>
           `).join("")}
         </div>
-        <h4 style="margin:16px 0 6px;color:#991b1b;font-size:0.95rem;">${U.escapeHtml(g.emHead)}</h4>
+        <h4 style="margin:16px 0 6px;color:var(--nks-danger-ink);font-size:0.95rem;">${U.escapeHtml(g.emHead)}</h4>
         <div class="hg-emergency-strip">
           <div class="hg-em-box"><span class="hg-em-num">110</span><span class="hg-em-lbl">🚒 ${U.escapeHtml(g.emFire)}</span></div>
           <div class="hg-em-box"><span class="hg-em-num">112</span><span class="hg-em-lbl">🚓 ${U.escapeHtml(g.emPol)}</span></div>

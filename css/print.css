@@ -1,3 +1,32 @@
+@font-face {
+  font-family: "NKS Arabic Local";
+  src: url("../fonts/nks-arabic-regular.woff2?v=11.87") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "NKS Arabic Local";
+  src: url("../fonts/nks-arabic-bold.woff2?v=11.87") format("woff2");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "NKS Latin Local";
+  src: url("../fonts/nks-latin-regular.woff2?v=11.87") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "NKS Latin Local";
+  src: url("../fonts/nks-latin-bold.woff2?v=11.87") format("woff2");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ==========================================================================
    NOR KULTURSENTER HARSTAD — DEDICATED PRINT ARCHITECTURE (v11.35)
    - @page { size: A4 portrait; margin: 0 !important; } suppresses ALL
@@ -562,7 +591,7 @@ table:not(.nks-print-layout) th {
   display: inline-block !important;
   direction: ltr !important;
   unicode-bidi: isolate !important;
-  font-family: "Plus Jakarta Sans", monospace !important;
+  font-family: "Plus Jakarta Sans", "NKS Latin Local", monospace !important;
   font-weight: 700 !important;
   padding: 0 4px !important;
   border: 0.5pt solid #cbd7e6 !important;
@@ -758,7 +787,7 @@ table:not(.nks-print-layout) th {
 html[lang="ar"] .nks-booklet-cover-title,
 html[lang="ar"] .nks-booklet-cover-org,
 html[lang="ar"] .nks-print-head-title {
-  font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif !important;
+  font-family: "Cairo", "NKS Arabic Local", "IBM Plex Sans Arabic", sans-serif !important;
   font-weight: 800 !important;
 }
 .enc-ayah-inline,
@@ -836,7 +865,7 @@ bdi[dir="ltr"],
 .nks-pf-a4 {
   width: 100%;
   box-sizing: border-box;
-  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-family: "Plus Jakarta Sans", "NKS Latin Local", "Segoe UI", Arial, sans-serif;
   color: #000000;
   background: #ffffff;
   font-size: 9.2pt;
