@@ -1,30 +1,30 @@
-/* Nor Kultursenter — Offline-Resilient PWA Service Worker (v11.93) */
-const CACHE_NAME = "nks-harstad-v11-93";
+/* Nor Kultursenter — Offline-Resilient PWA Service Worker (v11.94) */
+const CACHE_NAME = "nks-harstad-v11-94";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./greetings.html",
-  "./manifest.json?v=11.93",
-  "./css/styles.css?v=11.93",
-  "./css/nks-overrides.css?v=11.93",
-  "./css/print.css?v=11.93",
-  "./js/boot-init.js?v=11.93",
-  "./js/translations.js?v=11.93",
-  "./js/tawkit-engine.js?v=11.93",
-  "./js/site-data.js?v=11.93",
-  "./js/auth-admin.js?v=11.93",
-  "./js/responsive-media.js?v=11.93",
-  "./js/app.js?v=11.93",
-  "./js/pwa-install.js?v=11.93",
-  "./js/firebase-sync.js?v=11.93",
-  "./js/sw-register.js?v=11.93",
-  "./images/logo-main.png?v=11.93",
-  "./images/icon-192.png?v=11.93",
-  "./images/apple-touch-icon-180.png?v=11.93",
-  "./fonts/nks-arabic-regular.woff2?v=11.93",
-  "./fonts/nks-arabic-bold.woff2?v=11.93",
-  "./fonts/nks-latin-regular.woff2?v=11.93",
-  "./fonts/nks-latin-bold.woff2?v=11.93"
+  "./manifest.json?v=11.94",
+  "./css/styles.css?v=11.94",
+  "./css/nks-overrides.css?v=11.94",
+  "./css/print.css?v=11.94",
+  "./js/boot-init.js?v=11.94",
+  "./js/translations.js?v=11.94",
+  "./js/tawkit-engine.js?v=11.94",
+  "./js/site-data.js?v=11.94",
+  "./js/auth-admin.js?v=11.94",
+  "./js/responsive-media.js?v=11.94",
+  "./js/app.js?v=11.94",
+  "./js/pwa-install.js?v=11.94",
+  "./js/firebase-sync.js?v=11.94",
+  "./js/sw-register.js?v=11.94",
+  "./images/logo-main.png?v=11.94",
+  "./images/icon-192.png?v=11.94",
+  "./images/apple-touch-icon-180.png?v=11.94",
+  "./fonts/nks-arabic-regular.woff2?v=11.94",
+  "./fonts/nks-arabic-bold.woff2?v=11.94",
+  "./fonts/nks-latin-regular.woff2?v=11.94",
+  "./fonts/nks-latin-bold.woff2?v=11.94"
 ];
 
 self.addEventListener("install", (event) => {

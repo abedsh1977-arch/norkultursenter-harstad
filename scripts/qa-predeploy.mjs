@@ -485,6 +485,49 @@ for (const cssRel of ['css/styles.css', 'css/nks-overrides.css', 'css/print.css'
   }
 }
 
+
+// 17. Automated Unused Image Detector (warns in GitHub Actions if orphaned images accumulate in images/)
+{
+  const imgDir = path.join(ROOT, 'images');
+  if (fs.existsSync(imgDir)) {
+    let corpus = '';
+    for (const f of files) {
+      if (/\.(html|js|mjs|css|json)$/.test(f) && !f.startsWith('backend-templates/') && !f.startsWith('scripts/cleanup-unused-images')) {
+        corpus += '\n' + fs.readFileSync(path.join(ROOT, f), 'utf8');
+      }
+    }
+    const unusedFound = [];
+    const scanImgs = (dir) => {
+      for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, ent.name);
+        if (ent.isDirectory()) { scanImgs(full); continue; }
+        if (!/\.(png|jpe?g|webp|svg)$/i.test(ent.name)) continue;
+        const rel = path.relative(ROOT, full).replace(/\\/g, '/');
+        let used = corpus.includes(ent.name);
+        if (!used && rel.startsWith('images/responsive/')) {
+          const stem = ent.name.replace(/-\d+w\.webp$/, '');
+          if (corpus.includes(stem)) used = true;
+        }
+        if (!used && ent.name.startsWith('icon-')) {
+          const stem = ent.name.replace(/^icon-/, '').replace(/\.(png|webp|svg)$/, '');
+          if (corpus.includes(`"${stem}"`) || corpus.includes(`'${stem}'`)) used = true;
+        }
+        if (!used && /^(?:prayer|wudu)-poster-[a-z]{2}\.webp$/.test(ent.name)) used = true;
+        if (!used && /^(?:ramadan-icon|eid-ornament)-[1-4]\.webp$/.test(ent.name)) used = true;
+        if (!used && /^ramadan-lantern-gold-[12]\.webp$/.test(ent.name)) used = true;
+        if (!used && /^callig-(?:ramadan|eid)-[a-z]{2}\.webp$/.test(ent.name)) used = true;
+        if (!used && /^wordmark-(?:ar|latin|ur|fa|ps)\.webp$/.test(ent.name)) used = true;
+        if (!used && /^banner-(?:cap|trim)-(?:navy|emerald|pearl|eid|ruby|lapis|bronze|sage|amethyst|rosegold)(?:-[lr])?\.webp$/.test(ent.name)) used = true;
+        if (!used) unusedFound.push(rel);
+      }
+    };
+    scanImgs(imgDir);
+    if (unusedFound.length) {
+      console.warn(`⚠️ Unused legacy images detected (${unusedFound.length}) — run 'node scripts/cleanup-unused-images.mjs' to prune:\n - ` + unusedFound.join('\n - '));
+    }
+  }
+}
+
 if (errors.length) {
   console.error('❌ Pre-deploy QA FAILED:\n - ' + errors.join('\n - '));
   process.exit(1);

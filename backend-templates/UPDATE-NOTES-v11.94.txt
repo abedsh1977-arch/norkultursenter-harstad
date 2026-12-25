@@ -1,0 +1,53 @@
+NOR KULTURSENTER — EXACT ARTWORK-MATCHED TOP/BOTTOM BANNER BORDERS & ZERO-DISTORTION MOBILE CAPS (10 THEMES) + COMPLETE SAGE & ROSEGOLD LIGHT-THEME TEXT FIXES + LIVE PREVIEW PREV/NEXT CYCLER + UNUSED IMAGE QA DETECTOR (v11.94)
+=======================================================================================================================================================================================================================================
+Total files: 38 (delta over v11.93; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is fixed & upgraded in v11.94:
+ 1. EXACT ARTWORK-MATCHED TOP & BOTTOM BANNER BORDERS + ZERO-DISTORTION MOBILE CAPS (ALL 10 THEMES):
+    - Extracted 10 exact seamless border trim strips (`images/banner-trim-{navy,emerald,pearl,eid,ruby,lapis,bronze,sage,amethyst,rosegold}.webp`) directly from each theme's real artwork, mirrored cleanly top & bottom (`::before` / `::after`, z-index: 1) behind the side caps (z-index: 2).
+    - Switched `.ram-sb-cap` from `object-fit: contain` to `height: 100%; object-fit: cover` so side caps NEVER shrink vertically or create top/bottom border gaps on iPhone/Android (360px-430px) or desktop.
+ 2. FIXED ALL 9 INVISIBLE/FADED LIGHT-THEME CLASSES ON `sage_zellige` & `eid_rosegold` (WCAG 2.2 AAA):
+    - Fixed invisible white `.digital-clock-time`, `.ws-val` (temperature/sunrise/sunset), `.mobile-menu-toggle` (hamburger icon), `.nav-dropdown-btn`, `.btn-theme-toggle`, and low-contrast `.digital-clock-tz`, `.prayer-countdown`, `.weather-source-link`, `.prayer-footer`, `.prayer-ramadan-countdown`, & mobile `.main-nav` (7.5:1 to 16.5:1 AAA).
+ 3. ACCEPTED PROPOSAL 1 — PREV/NEXT THEME CYCLER (`◀ / ▶`) INSIDE FLOATING LIVE PREVIEW BAR (js/admin-mod-governance.js):
+    - Cycle through all 10 seasonal themes directly on the live homepage with one tap before saving, in all 9 languages.
+ 4. ACCEPTED PROPOSAL 2 — AUTOMATED UNUSED IMAGE DETECTOR IN PRE-DEPLOY QA (scripts/qa-predeploy.mjs):
+    - Added Check #17 to detect and report orphaned legacy images in `images/` during GitHub Actions.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [NEW] images/banner-trim-amethyst.webp
+ [NEW] images/banner-trim-bronze.webp
+ [NEW] images/banner-trim-eid.webp
+ [NEW] images/banner-trim-emerald.webp
+ [NEW] images/banner-trim-lapis.webp
+ [NEW] images/banner-trim-navy.webp
+ [NEW] images/banner-trim-pearl.webp
+ [NEW] images/banner-trim-rosegold.webp
+ [NEW] images/banner-trim-ruby.webp
+ [NEW] images/banner-trim-sage.webp
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs
