@@ -597,7 +597,7 @@
       return "ar";
     }
     if (uiLang && !isRtlLangCode(uiLang)) return uiLang;
-    if (/[æøåÆØÅ]|(og|er|til|med|for|som|hei|takk|forslag|hjelp)/i.test(s)) return "nb";
+    if (/[æøåÆØÅ]|\b(og|er|til|med|for|som|hei|takk|forslag|hjelp)\b/i.test(s)) return "nb";
     if (/[ğışçĞİŞÇ]/.test(s)) return "tr";
     return "en";
   }

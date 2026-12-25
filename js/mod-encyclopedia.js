@@ -1,12 +1,12 @@
 /* ==========================================================================
-   NOR KULTURSENTER — LAZY MODULE: ISLAMIC ENCYCLOPEDIA, QAF AI & BOOKLET ENGINE (v11.83)
+   NOR KULTURSENTER — LAZY MODULE: ISLAMIC ENCYCLOPEDIA, QAF AI & BOOKLET ENGINE (v11.84)
    Extracted from js/app.js so initial homepage load stays lightweight & fast on mobile!
    ========================================================================== */
 (function () {
   const B = window.__NKS_APP_BRIDGE;
   if (!B) return;
   const {
-    S, U, getLang, encState,
+    S, U, getLang, encState, QURAN_SURAHS,
     DOC_PDF_BTN_9, ENCYCLOPEDIA_NAV_FALLBACK, ENC_BOOKLET_9, ENC_CARD_TOOLS_9,
     ENC_LOAD_ERR_9, ENC_MOD_FALLBACK_9, ENC_PAGINATION_UI, IG_HUB_FALLBACK, MOBILE_UI_9,
     buildEncyclopediaSkeletonHtml, buildInteractiveGuidesHubHtml, buildPrintLayoutHtml,
@@ -86,17 +86,6 @@
     return { tocItems, bodyHtml: htmlParts.join("") };
   }
 
-    const THEME_TOGGLE_9 = {
-    nb: { toDark: "Bytt til mørk modus (skånsom om vinteren)", toLight: "Bytt til lys modus" },
-    en: { toDark: "Switch to Dark Mode", toLight: "Switch to Light Mode" },
-    ar: { toDark: "التبديل إلى الوضع الليلي الهادئ", toLight: "التبديل إلى الوضع النهاري" },
-    ur: { toDark: "ڈارک موڈ آن کریں", toLight: "لائٹ موڈ آن کریں" },
-    fa: { toDark: "فعال‌سازی حالت شب", toLight: "فعال‌سازی حالت روز" },
-    ps: { toDark: "د شپې حالت فعال کړئ", toLight: "د ورځې حالت فعال کړئ" },
-    so: { toDark: "U beddel qaabka habeenka", toLight: "U beddel qaabka maalinta" },
-    tr: { toDark: "Karanlık moda geç", toLight: "Aydınlık moda geç" },
-    ku: { toDark: "Biguherîne moda tarî", toLight: "Biguherîne moda ronî" }
-  };
 
   const QURAN_BOOK_NAME_9 = {
     nb: "Koranen", en: "Quran", ar: "", ur: "قرآن", fa: "قرآن", ps: "قرآن", so: "Quraanka", tr: "Kur'an", ku: "Quran"

@@ -1,0 +1,43 @@
+NOR KULTURSENTER — CRITICAL HOTFIX: RESTORE THEME_TOGGLE_9 & ALL BUTTONS + BRIDGE QURAN_SURAHS + CLEAN CSP DEVTOOLS + REGEX FIX (v11.84)
+=========================================================================================================================================
+Total files: 27 (strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+Root cause & fixes in v11.84:
+ 1. CRITICAL FIX — RESTORED ALL SITE BUTTONS (js/app.js + js/mod-encyclopedia.js):
+    - Root cause: When extracting the Encyclopedia UI into lazy js/mod-encyclopedia.js in v11.83, `const THEME_TOGGLE_9` (indented inside that block) was moved out of js/app.js, throwing `Uncaught ReferenceError: THEME_TOGGLE_9 is not defined` inside `initMobileUiReengineering()` -> `bindEvents()` before global button click listeners were attached.
+    - Fix: Restored `THEME_TOGGLE_9` in js/app.js directly above `updateMobileUiLabels()`, removed it from js/mod-encyclopedia.js, and verified with a new exhaustive cross-module identifier gate (0 missing or unbridged identifiers across all 32 JS files!).
+ 2. PROACTIVE FIX — BRIDGED `QURAN_SURAHS` INTO js/mod-encyclopedia.js:
+    - Added `QURAN_SURAHS` to destructured imports from `window.__NKS_APP_BRIDGE` so Quran verse-to-page links inside the Encyclopedia work seamlessly.
+ 3. CODE HYGIENE FIXES (js/app.js + js/mod-contact-janazah.js):
+    - Removed duplicate `setContactTab` property on `window.__NKS_APP_BRIDGE` (keeping the analytics-tracked version).
+    - Replaced literal backspace control chars (`\x08`) in regexes with proper word-boundary `\b`.
+ 4. CLEAN DEVTOOLS CSP (index.html + greetings.html):
+    - Added `https://www.gstatic.com` to `connect-src` so Chrome DevTools stops reporting red CSP blocks on Firebase `.js.map` source maps.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-contact-janazah.js
+ [MOD] js/mod-encyclopedia.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

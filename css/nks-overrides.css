@@ -10074,7 +10074,7 @@ html[data-ramadan-theme] .prayer-card::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url('../images/pattern-rajab.svg?v=11.83');
+  background-image: url('../images/pattern-rajab.svg?v=11.84');
   background-repeat: repeat;
   background-size: 185px auto;
   background-position: center;
