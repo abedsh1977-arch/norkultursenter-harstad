@@ -1,0 +1,49 @@
+NOR KULTURSENTER — ALL-MODE WCAG TEXT-COLOR & GREETING CARD CONTRAST + AUTO SYSTEM DARK MODE + LAZY ADMIN HELPERS + CSS COMPACTION + GITHUB ACTIONS QA GATE (v11.86)
+=========================================================================================================================================================================
+Total files: 29 (strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is fixed & upgraded in v11.86:
+ 1. FIXED PEARL GOLD LIGHT MODE PRAYER CARD INNER WIDGETS (css/nks-overrides.css):
+    - Fixed unreadable pale-pink/mint/sky holiday badges -> deep crimson (#991b1b, 8.2:1 AAA), emerald (#065f46, 7.8:1 AAA), & royal blue (#1e40af, 8.5:1 AAA).
+    - Fixed invisible white weather description ('غائم') & pale wind/feels-like chips -> crisp #0b2239 (14.8:1 AAA) & #1e293b on warm gold pill (11.2:1 AAA).
+    - Harmonized .weather-sun-grid background to warm champagne-gold matching the Pearl card.
+ 2. GREETING CARDS CANVAS & STUDIO MODAL + STANDALONE PAGE CONTRAST (js/mod-ramadan.js + css/nks-overrides.css + js/greetings-page.js):
+    - Added theme-aware soft crisp text-shadow halos on Headline, Subtitle, & Footer across all 8 card templates + translucent backdrop bands for custom uploaded backgrounds.
+    - Fixed Dark Mode text contrast across #modal-greeting-studio controls, .pillar-card, & standalone greetings.html.
+ 3. PROPOSAL 1 — LIGHTER INITIAL HOMEPAGE PAYLOAD (NEW js/admin-helpers.js + js/auth-admin.js + compacted css/nks-overrides.css):
+    - Extracted ADMIN_I18N + watermark/news-card/CSV-import helpers (42 KB raw) into lazy js/admin-helpers.js loaded only when opening Admin Panel.
+    - Safely compacted css/nks-overrides.css (-50.5 KB raw / -10.7 KB gzip) while preserving 100% of every selector & rule.
+ 4. PROPOSAL 2 — AUTOMATED GITHUB ACTIONS QA WORKFLOW (NEW .github/workflows/qa.yml):
+    - Runs `node scripts/qa-predeploy.mjs` automatically on every push/PR to main (now also smoke-testing js/admin-helpers.js).
+ 5. PROPOSAL 3 — AUTO (SYSTEM DEFAULT) DARK MODE (js/boot-init.js + js/app.js + js/greetings-page.js):
+    - Respects device OS `prefers-color-scheme` on first visit with zero flash, live OS change tracking, and clean 3-state toggle (🌓 Auto -> 🌙 Dark -> ☀️ Light) across all 9 languages.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [NEW] .github/workflows/qa.yml
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [NEW] js/admin-helpers.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs

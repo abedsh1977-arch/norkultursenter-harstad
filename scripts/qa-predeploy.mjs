@@ -331,7 +331,8 @@ const bootOrder = [
   'js/mod-membership-donate.js',
   'js/interactive-guides.js',
   'js/mod-ramadan.js',
-  'js/mod-encyclopedia.js'
+  'js/mod-encyclopedia.js',
+  'js/admin-helpers.js'
 ];
 try {
   const makeEl = (tag = 'div') => ({
