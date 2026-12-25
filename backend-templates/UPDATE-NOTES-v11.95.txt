@@ -1,0 +1,55 @@
+NOR KULTURSENTER — THEME-ADAPTIVE DARK MODE FOR ALL 10 THEMES + HARMONIZED TICKER RIBBON + LIVE PREVIEW LIGHT/DARK TOGGLE + VISUAL 11-THEME SWATCH PICKER + ALL v11.94 BANNER & MOBILE FIXES (v11.95)
+=======================================================================================================================================================================================================
+Total files: 39 (cumulative over v11.93 — includes ALL v11.94 & v11.95 updates in one upload; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is added & fixed in v11.95 (plus all v11.94 upgrades bundled cleanly):
+ 1. THEME-ADAPTIVE DARK MODE FOR ALL 10 SEASONAL THEMES (css/nks-overrides.css + js/app.js):
+    - Replaced static cold-blue Dark Mode (`#081829`) with 10 curated semantic dark palettes (`--dk-bg`, `--dk-surf`, `--dk-surf2`, `--dk-ticker`, `--dk-brd`, `--dk-ink`, `--dk-muted`, `--dk-acc`, `--dk-inp`) matching every theme (warm espresso-bronze for Mamluk Bronze, deep velvet crimson for Alhambra Ruby, deep emerald for Emerald/Eid Emerald, royal plum for Eid Amethyst, obsidian gold for Pearl Gold, forest olive for Sage Zellige, dark rose-burgundy for Eid Rosegold, etc. — all 11.4:1 to 14.5:1 WCAG AAA!).
+    - Harmonized `.ticker-ribbon` diagonal stripe (`--rib-stripe`) across Light & Dark modes and fixed `.site-header .lang-select` inside colored dark headers so no cold blue boxes appear on warm/emerald/ruby/amethyst themes.
+    - Synced `<meta name='theme-color'>` in js/app.js to each theme's adaptive dark color.
+ 2. ACCEPTED PROPOSAL 1 — LIGHT/DARK MODE TOGGLE (`☀️ / 🌙`) INSIDE FLOATING LIVE PREVIEW BAR (js/admin-mod-governance.js):
+    - Added `#nks-lpb-mode` toggle button (9 languages) inside `#nks-live-theme-preview-bar` to inspect any theme in both Light and Dark modes before saving, with automatic revert on Cancel.
+ 3. ACCEPTED PROPOSAL 2 — VISUAL 11-THEME COLOR SWATCH CARD PICKER IN ADMIN SETTINGS (js/admin-mod-governance.js + css/nks-overrides.css):
+    - Added a touch-friendly visual swatch strip (`#adm-theme-swatch-grid`) showing every theme's colors and gold accent, bidirectionally synced with `#set-ram-site-theme`, Mobile Preview, & Live Preview.
+ 4. INCLUDES ALL v11.94 UPGRADES IN ONE SINGLE UPLOAD:
+    - 10 exact artwork-matched top/bottom banner border trims (`images/banner-trim-*.webp`), zero-distortion `object-fit: cover` mobile caps, all 9 missing light-theme contrast fixes on `sage_zellige` & `eid_rosegold`, Live Preview Prev/Next cycler (`◀ / ▶`), and Check #17 unused image detector in `scripts/qa-predeploy.mjs`.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [NEW] backend-templates/UPDATE-NOTES-v11.94.txt
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [NEW] images/banner-trim-amethyst.webp
+ [NEW] images/banner-trim-bronze.webp
+ [NEW] images/banner-trim-eid.webp
+ [NEW] images/banner-trim-emerald.webp
+ [NEW] images/banner-trim-lapis.webp
+ [NEW] images/banner-trim-navy.webp
+ [NEW] images/banner-trim-pearl.webp
+ [NEW] images/banner-trim-rosegold.webp
+ [NEW] images/banner-trim-ruby.webp
+ [NEW] images/banner-trim-sage.webp
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs
