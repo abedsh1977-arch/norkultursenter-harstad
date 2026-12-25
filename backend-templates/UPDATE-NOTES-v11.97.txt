@@ -1,0 +1,45 @@
+NOR KULTURSENTER — MOBILE RAMADAN TIMETABLE OVERHAUL (COMPACT/FULL TOGGLE + RESTORED 7 THEMED HEADERS + UNSTRETCHED HERO) + OPTIONAL AUTO-SYNC ICON WITH THEME + ON-DEMAND SEASONAL CSS SPLIT (v11.97)
+=========================================================================================================================================================================================================
+Total files: 29 (delta over v11.96; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is fixed & upgraded in v11.97:
+ 1. MOBILE RAMADAN TIMETABLE OVERHAUL (js/mod-ramadan.js + css/nks-overrides.css):
+    - Added Mobile View Toggle (`📱 Mobile: Fajr & Iftar` vs `📋 Full Table`, 9 languages) visible strictly on screens <= 720px: defaults to a clean 100% edge-to-edge Mobile Compact View showing Ramadan Day, Date, Weekday, [Imsak], Fajr, & Maghrib (Iftar) with ZERO horizontal clipping!
+    - In Full Table mode on mobile: pinned Day column (`position: sticky`), single-line `الجمعة 🕌` (`white-space: nowrap`), and subtle swipe hint (`⟷`). Desktop & A4 Print/PDF always show the complete 9/10-column table.
+    - Removed legacy `!important` override on `.ram-prayer-table th` so ALL 7 timetable templates now display their rich themed table header colors (9.6:1 to 16.0:1 AAA) instead of flat pale white.
+    - Fixed mobile timetable hero distortion (`object-fit: cover` instead of `fill`) and wrapped `🕌 Jumuah: 12:30` in `.ram-nowrap-tok` so the mosque icon never orphans on a separate line.
+ 2. ACCEPTED PROPOSAL 1 — OPTIONAL AUTO-SYNC ICON WITH THEME (`autoSyncIconWithTheme`, 9 languages):
+    - Added '🔄 Auto-match icon with selected theme' checkbox beside the 10-icon picker in Admin Settings (`js/admin-mod-governance.js`, `js/auth-admin.js`, `js/app.js`). Selecting any of the 10 themes automatically selects its matching 3D icon (1-10) while manual icon taps smoothly override.
+ 3. ACCEPTED PROPOSAL 2 — ON-DEMAND SEASONAL CSS SPLIT (`css/nks-seasonal-themes.css`, 94 KB extracted!):
+    - Split all seasonal theme rules cleanly out of `css/nks-overrides.css` (320.8 KB -> 229.6 KB raw; 51.1 KB -> 40.4 KB gzip — saving 91.2 KB raw / 10.7 KB gzip off-season!).
+    - Loaded synchronously with zero FOUC via `js/boot-init.js` when a seasonal theme is active, on-demand via `window.NKS_ENSURE_SEASONAL_CSS()` in `js/app.js` & Admin Settings, and precached in `sw.js`.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [NEW] css/nks-seasonal-themes.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs

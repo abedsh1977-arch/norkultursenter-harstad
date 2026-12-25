@@ -1,4 +1,4 @@
-/* Nor Kultursenter — Early RTL/LTR, Language, Auto/Dark/Light Theme & Wordmark/Calligraphy Vars (v11.88) */
+/* Nor Kultursenter — Early RTL/LTR, Language, Auto/Dark/Light Theme & Wordmark/Calligraphy Vars (v11.97) */
 (function () {
   try {
     var l = localStorage.getItem("nks_lang");
@@ -10,15 +10,23 @@
     var eidAr = {"ar": 2.269, "nb": 1.856, "en": 2.8, "so": 3.45, "tr": 1.994, "ku": 3.619, "ur": 2.294, "fa": 2.112, "ps": 2.5};
     var wm = wmMap[l] || wmMap.nb;
     var rootStyle = document.documentElement.style;
-    rootStyle.setProperty("--nks-wm-url", "url('../images/wordmark-" + wm.file + ".webp?v=11.96')");
+    rootStyle.setProperty("--nks-wm-url", "url('../images/wordmark-" + wm.file + ".webp?v=11.97')");
     rootStyle.setProperty("--nks-wm-ar", String(wm.ar));
-    rootStyle.setProperty("--nks-callig-url", "url('../images/callig-ramadan-" + l + ".webp?v=11.96')");
+    rootStyle.setProperty("--nks-callig-url", "url('../images/callig-ramadan-" + l + ".webp?v=11.97')");
     rootStyle.setProperty("--nks-callig-ar", String(cgAr[l] || 1.8));
-    rootStyle.setProperty("--nks-eid-callig-url", "url('../images/callig-eid-" + l + ".webp?v=11.96')");
+    rootStyle.setProperty("--nks-eid-callig-url", "url('../images/callig-eid-" + l + ".webp?v=11.97')");
     rootStyle.setProperty("--nks-eid-callig-ar", String(eidAr[l] || 2.27));
     var pref = localStorage.getItem("nks_theme") || "auto";
     var isDark = pref === "dark" || (pref === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
     document.documentElement.setAttribute("data-theme-pref", (pref === "dark" || pref === "light") ? pref : "auto");
+    var stCache = localStorage.getItem("nks_season_theme");
+    if (stCache && stCache !== "off" && /^[a-z_]+$/.test(stCache) && !document.getElementById("nks-seasonal-css")) {
+      var sl = document.createElement("link");
+      sl.id = "nks-seasonal-css";
+      sl.rel = "stylesheet";
+      sl.href = "css/nks-seasonal-themes.css?v=11.97";
+      document.head.appendChild(sl);
+    }
   } catch (e) {}
 })();

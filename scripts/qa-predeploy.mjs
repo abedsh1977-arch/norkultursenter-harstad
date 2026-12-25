@@ -437,7 +437,7 @@ try {
 
 
 // 14. CSS @keyframes Top-Level Guard (prevents Safari/WebKit frozen animations from @keyframes inside @layer)
-for (const cssRel of ['css/styles.css', 'css/nks-overrides.css']) {
+for (const cssRel of ['css/styles.css', 'css/nks-overrides.css', 'css/nks-seasonal-themes.css']) {
   const cp = path.join(ROOT, cssRel);
   if (!fs.existsSync(cp)) continue;
   const src = fs.readFileSync(cp, 'utf8');
@@ -476,7 +476,7 @@ for (const cid of expectedCards) {
 
 
 // 16. CSS Functional Pseudo-Class Space Guard (prevents invalid `:not (` / `:is (` rules from silently breaking themes!)
-for (const cssRel of ['css/styles.css', 'css/nks-overrides.css', 'css/print.css']) {
+for (const cssRel of ['css/styles.css', 'css/nks-overrides.css', 'css/nks-seasonal-themes.css', 'css/print.css']) {
   const cp = path.join(ROOT, cssRel);
   if (!fs.existsSync(cp)) continue;
   const src = fs.readFileSync(cp, 'utf8');
