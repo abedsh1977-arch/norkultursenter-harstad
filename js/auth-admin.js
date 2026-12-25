@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "11.90";
+  window.__NKS_VER_AUTH = "11.91";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -2140,21 +2140,21 @@
       if (typeof rt.showImsak !== "boolean") rt.showImsak = false;
       const imsMin = parseInt(rt.imsakOffsetMin, 10);
       rt.imsakOffsetMin = (Number.isFinite(imsMin) && imsMin >= 5 && imsMin <= 30) ? imsMin : 10;
-      if (!["pearl_gold", "emerald_gold", "navy_gold"].includes(rt.timetableStyle)) rt.timetableStyle = "pearl_gold";
+      if (!["pearl_gold", "emerald_gold", "navy_gold", "alhambra_ruby", "damascus_lapis", "mamluk_bronze", "sage_zellige"].includes(rt.timetableStyle)) rt.timetableStyle = "pearl_gold";
       if (!["logo", "ornament", "both", "none"].includes(rt.watermarkMode)) rt.watermarkMode = "logo";
       const wmOp = Number(rt.watermarkOpacity);
       rt.watermarkOpacity = (Number.isFinite(wmOp) && wmOp >= 0.03 && wmOp <= 0.22) ? wmOp : 0.09;
       if (!["1", "2", "3", "4"].includes(String(rt.iconStyle || ""))) rt.iconStyle = "3";
       else rt.iconStyle = String(rt.iconStyle);
-      if (!["off", "navy_royal", "emerald_light", "pearl_gold", "eid_emerald"].includes(rt.siteTheme)) rt.siteTheme = "off";
+      if (!["off", "navy_royal", "emerald_light", "pearl_gold", "alhambra_ruby", "damascus_lapis", "mamluk_bronze", "sage_zellige", "eid_emerald", "eid_amethyst", "eid_rosegold"].includes(rt.siteTheme)) rt.siteTheme = "off";
       if (typeof rt.autoScheduleTheme !== "boolean") rt.autoScheduleTheme = false;
       if (typeof rt.autoSwitchToEid !== "boolean") rt.autoSwitchToEid = true;
       const dBef = parseInt(rt.autoDaysBefore, 10);
       rt.autoDaysBefore = (Number.isFinite(dBef) && dBef >= 0 && dBef <= 14) ? dBef : 3;
       const dAft = parseInt(rt.autoDaysAfter, 10);
       rt.autoDaysAfter = (Number.isFinite(dAft) && dAft >= 0 && dAft <= 14) ? dAft : 4;
-      if (!["ram_charcoal", "ram_pearl_dome", "ram_pearl_arch", "ram_emerald", "ram_navy"].includes(rt.defaultRamCard)) rt.defaultRamCard = "ram_charcoal";
-      if (!["eid_emerald", "eid_navy", "eid_pearl"].includes(rt.defaultEidCard)) rt.defaultEidCard = "eid_emerald";
+      if (!["ram_charcoal", "ram_pearl_dome", "ram_pearl_arch", "ram_emerald", "ram_navy", "ram_ruby", "ram_teal", "ram_ivory", "ram_indigo", "ram_sage"].includes(rt.defaultRamCard)) rt.defaultRamCard = "ram_ruby";
+      if (!["eid_emerald", "eid_navy", "eid_pearl", "eid_ruby", "eid_turq", "eid_sapphire"].includes(rt.defaultEidCard)) rt.defaultEidCard = "eid_emerald";
       if (!rt.eidGreeting || typeof rt.eidGreeting !== "object") {
         rt.eidGreeting = { ...DEFAULT_EID_GREETING };
       } else {
@@ -2922,7 +2922,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=11.90" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=11.91" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3658,7 +3658,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=11.90";
+      lnk.href = "css/admin-panel.css?v=11.91";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3669,13 +3669,13 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=11.90")
+          : loadScript("js/firebase-cloud-ext.js?v=11.91")
       );
     };
     // Load cloud storage extension in parallel WITHOUT blocking Admin Panel paint!
     loadCloudExt().catch(() => {});
-    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=11.90");
-    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=11.90")).then((okPanel) => {
+    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=11.91");
+    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=11.91")).then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;

@@ -1,0 +1,42 @@
+NOR KULTURSENTER — CRITICAL FIX: PERSIST ALL 10 SEASONAL THEMES, 7 TIMETABLE STYLES & 16 CARDS ON SAVE + INDEPENDENT THEME/TIMETABLE CONTROL + MOBILE STUDIO HORIZONTAL TOUCH SCROLL (v11.91)
+================================================================================================================================================================================================
+Total files: 28 (delta over v11.90; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is fixed & upgraded in v11.91:
+ 1. CRITICAL BUG FIX — STOPPED NEW THEMES/STYLES/CARDS FROM REVERTING TO 'OFF' ON SAVE (js/auth-admin.js + js/admin-mod-governance.js):
+    - Root cause: `hydrateCommunityToolsDefaults()` in js/auth-admin.js still carried the old 5-theme / 3-timetable / 8-card whitelist and silently reset all 6 new themes (`alhambra_ruby`, `damascus_lapis`, `mamluk_bronze`, `sage_zellige`, `eid_amethyst`, `eid_rosegold`), 4 new timetable styles, and 8 new default cards back to `'off'`/`'pearl_gold'` immediately on Save & Firestore sync.
+    - Fix: Updated ALL 4 whitelists across js/auth-admin.js & js/admin-mod-governance.js, triggered immediate `window.NKS_REFRESH_UI()` on Save so changes apply live in real time, and added Check #15 in scripts/qa-predeploy.mjs to block any future whitelist drift automatically.
+ 2. FULL INDEPENDENT CONTROL OF SITE THEME & TIMETABLE STYLE AT ANY TIME (js/app.js):
+    - Site Theme (`siteTheme` — 10 luxury options) and Timetable Style (`timetableStyle` — 7 options) can be mixed & changed independently at any date of the year.
+    - Updated `resolveActiveRamadanSiteTheme()` so Auto-Schedule preserves any chosen Eid theme (`eid_amethyst`, `eid_rosegold`, `eid_emerald`) and handles all 7 Ramadan themes seamlessly.
+ 3. MOBILE GREETING STUDIO TOUCH-SCROLL & COMPACT HEADER (js/mod-ramadan.js + css/nks-overrides.css):
+    - Converted format/font/preset rows into sleek single-row horizontal touch scrollers (`<= 520px`), turned the 16-card selector into a smooth snap-scrolling horizontal ribbon, moved the live card preview cleanly to the top on mobile, and fixed the 9:16 active format highlight bug.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs

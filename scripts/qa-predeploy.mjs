@@ -452,6 +452,28 @@ for (const cssRel of ['css/styles.css', 'css/nks-overrides.css']) {
   }
 }
 
+
+// 15. Seasonal Theme / Timetable Style / Greeting Card Whitelist Parity Guard
+// Prevents auth-admin.js hydration from ever silently resetting new themes/styles/cards on Save!
+const expectedSiteThemes = ['alhambra_ruby', 'damascus_lapis', 'mamluk_bronze', 'sage_zellige', 'eid_amethyst', 'eid_rosegold'];
+const expectedTtStyles = ['alhambra_ruby', 'damascus_lapis', 'mamluk_bronze', 'sage_zellige'];
+const expectedCards = ['ram_ruby', 'ram_teal', 'ram_ivory', 'ram_indigo', 'ram_sage', 'eid_ruby', 'eid_turq', 'eid_sapphire'];
+const aaText = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
+const agText = fs.readFileSync(path.join(ROOT, 'js/admin-mod-governance.js'), 'utf8');
+const appTextQa = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
+for (const th of expectedSiteThemes) {
+  if (!aaText.includes(`"${th}"`)) errors.push(`Whitelist drift: js/auth-admin.js missing siteTheme '${th}'`);
+  if (!agText.includes(`"${th}"`)) errors.push(`Whitelist drift: js/admin-mod-governance.js missing siteTheme '${th}'`);
+  if (!appTextQa.includes(`"${th}"`)) errors.push(`Whitelist drift: js/app.js missing siteTheme '${th}'`);
+}
+for (const st of expectedTtStyles) {
+  if (!aaText.includes(`"${st}"`)) errors.push(`Whitelist drift: js/auth-admin.js missing timetableStyle '${st}'`);
+}
+for (const cid of expectedCards) {
+  if (!aaText.includes(`"${cid}"`)) errors.push(`Whitelist drift: js/auth-admin.js missing card '${cid}'`);
+  if (!agText.includes(`"${cid}"`)) errors.push(`Whitelist drift: js/admin-mod-governance.js missing card '${cid}'`);
+}
+
 if (errors.length) {
   console.error('❌ Pre-deploy QA FAILED:\n - ' + errors.join('\n - '));
   process.exit(1);
