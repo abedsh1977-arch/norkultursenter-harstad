@@ -1,0 +1,46 @@
+NOR KULTURSENTER — PURE COLOR PALETTE MODE (YEAR-ROUND WITHOUT SEASONAL BANNER/ORNAMENTS) + REMOVED JANAZAH PHONE OUTSIDE JANAZAH GUIDE + 16-CARD PIXEL-SAFE ZERO-OVERLAP & ASPECT-SAFE 1:1/16:9 ENGINE + LAZY SEASONAL REMINDERS + ADMIN SEARCH/BULK + MOBILE PREVIEW SWIPE (v11.99)
+========================================================================================================================================================================================================================================================================================
+Total files: 28 (delta over v11.98; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is fixed & added in v11.99:
+ 1. PURE COLOR PALETTE MODE FOR YEAR-ROUND SITE THEME ROTATION (js/auth-admin.js + js/app.js + js/admin-mod-governance.js + css/nks-overrides.css):
+    - Added '🎨 Color Palette Only (hide seasonal banner & ornaments — year-round)' toggle (`siteThemePurePalette`, 9 languages) right beneath the 11-theme color swatches in Admin Settings.
+    - Lets Admins apply any of the 10 luxury color palettes across Header, Footer, Prayer Card, Ticker Ribbon, Light/Dark modes, & Theme-Color year-round while completely hiding seasonal banners & hanging lanterns.
+ 2. REMOVED JANAZAH COMMITTEE PHONE BUTTON FROM HARSTAD GUIDE (js/mod-harstad-guide.js):
+    - Removed the Janazah phone button from the Harstad Guide quick-dial bar so it appears strictly inside the dedicated Janazah Guide (`#modal-janazah`).
+ 3. ZERO-OVERLAP 16-CARD ENGINE & ASPECT-SAFE 1:1 / 16:9 FRAMING (js/mod-ramadan.js):
+    - Mapped exact pixel-verified safe zones (`yTop`, `yBot`, `logoPos`, `bgHex`, `accHex`) for EVERY ONE of the 16 templates so the circular seal logo, calligraphy ('مبارك عليكم الشهر' / 'عيدكم مبارك'), and frosted message box NEVER collide with crescents, domes, arches, or lanterns.
+    - Replaced destructive `drawCoverImage` slicing on 1:1 & 16:9 with `drawAspectSafeCardBackdrop()` (preserving side ornament borders + double metallic frame + native `srcSq` / `srcWide` support ready for v12.00 dedicated artworks!).
+ 4. ACCEPTED PROPOSALS FROM v11.98:
+    - Smart Idle Lazy-Loading of `js/seasonal-reminders-data.js` (`37.4 KB gzip` moved off initial homepage boot; loaded via `requestIdleCallback` & on-demand in Admin Reminders).
+    - Admin Seasonal Reminders live Search/Filter input + per-pack '✅ Select All / ☐ Deselect All' buttons (9 languages) + fixed `renderAdmDhikr()` save refresh call.
+    - Touch Swipe Left/Right gesture inside Live Site Preview & Live Full-Timetable Preview on mobile.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/nks-seasonal-themes.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

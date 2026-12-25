@@ -1825,6 +1825,11 @@ html[data-theme="dark"] .adm-sr-pack-win,html[data-theme="dark"] .adm-sr-item-bo
 html[data-theme="dark"] .adm-sr-details summary{color:#f6dc9b!important}
 html[data-theme="dark"] .adm-sr-item-row{background:var(--dk-surf2,#132d48)!important;border-color:var(--dk-brd,#2c4c6e)!important}
 html[data-theme="dark"] .adm-sr-hijri-badge{background:rgba(217,169,60,0.22)!important;color:#fde68a!important;border-color:#d4a84e!important}
+.adm-pure-pal-box{margin-top:8px;padding:9px 11px;border-radius:10px;background:#fffdf5;border:1.4px solid rgba(201,151,56,0.58)}
+html[data-theme="dark"] .adm-pure-pal-box{background:var(--dk-surf2,#132d48)!important;border-color:rgba(246,220,155,0.45)!important}
+.adm-sr-bulk-row{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0 4px}
+.adm-sr-bulk-row .btn-sm{padding:3px 9px;font-size:0.73rem}
+html.is-nks-pure-palette #ramadan-site-banner,html.is-nks-pure-palette #seasonal-page-ornaments{display:none!important}
 }
 
 /* Top-level @keyframes (strictly outside @layer) */

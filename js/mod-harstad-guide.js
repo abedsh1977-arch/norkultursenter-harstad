@@ -812,7 +812,7 @@
           </div>
           <div class="hg-actions" style="margin-top:10px;padding-top:10px;border-top:1px dashed #dec07c;">
             <a href="${safeHref(dsbPdf.path)}" download="${U.escapeHtml(dsbPdf.filename)}" class="btn btn-primary btn-sm" aria-label="${U.escapeHtml(eb.cta)}">
-              <img src="images/icon-bylaws.png?v=11.98" class="btn-ico-inline" alt="" width="18" height="18" loading="lazy" decoding="async" />
+              <img src="images/icon-bylaws.png?v=11.99" class="btn-ico-inline" alt="" width="18" height="18" loading="lazy" decoding="async" />
               <span>${U.escapeHtml(eb.cta)}</span>
             </a>
             <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waPrepText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
@@ -850,8 +850,7 @@
         </div>`;
     }
 
-    const jzPhoneRaw = String((S.get().settings && S.get().settings.janazah && S.get().settings.janazah.phone) || "").trim();
-    const jzPhoneSafe = jzPhoneRaw && !jzPhoneRaw.includes("000 00") ? jzPhoneRaw : "";
+
 
     body.innerHTML = `
       <p class="alert-box alert-info" style="font-size:0.87rem;">${U.escapeHtml(g.intro)}</p>
@@ -875,7 +874,6 @@
           <a href="tel:113" class="hg-dial-pill is-em"><span dir="ltr">113</span><small>${U.escapeHtml(g.emAmb)}</small></a>
           <a href="tel:116117" class="hg-dial-pill is-med"><span dir="ltr">116 117</span><small>${U.escapeHtml(g.emLeg)}</small></a>
           <a href="tel:+4777026000" class="hg-dial-pill"><span dir="ltr">77 02 60 00</span><small>${U.escapeHtml(hgPlus.emKommune)}</small></a>
-          ${jzPhoneSafe ? `<a href="tel:${U.escapeHtml(jzPhoneSafe.replace(/\s+/g, ""))}" class="hg-dial-pill is-gold"><span dir="ltr">${U.escapeHtml(jzPhoneSafe)}</span><small>${U.escapeHtml(hgPlus.emJanazah)}</small></a>` : ""}
         </div>
       </div>
     `;

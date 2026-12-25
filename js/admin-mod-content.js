@@ -129,6 +129,9 @@
 
   // ---- TAB 2B: CUSTOM & SEASONAL DHIKR / REMINDERS (30 Built-in + Custom Scheduled) ----
   function renderAdmDhikr() {
+    if ((!Array.isArray(window.NKS_SEASONAL_REMINDERS) || !window.NKS_SEASONAL_REMINDERS.length) && typeof window.NKS_ENSURE_SEASONAL_REMINDERS === "function") {
+      window.NKS_ENSURE_SEASONAL_REMINDERS().then((ok) => { if (ok) renderAdmDhikr(); });
+    }
     const box = document.getElementById("adm-dhikr");
     if (!box) return;
     const lang = getLang();
@@ -366,15 +369,15 @@
 
       ${(() => {
         const SR_UI_9 = {
-          nb: { head: "🌙 Sesong- & hijri-påminnelser (59 innebygde)", sub: "Godkjenn automatisk publisering etter hijri-dato, eller aktiver/pause en hvilken som helst pakke manuelt når som helst.", hijriNow: "Hijri-dato i dag", modeAuto: "✅ Automatisk (hijri-dato godkjent)", modeForce: "⚡ Publiser manuelt nå (alltid)", modeOff: "⏸️ Deaktivert / pause", prioLbl: "⭐ Eksklusiv sesongprioritet", viewItems: "Vis / velg enkeltpåminnelser", saveBtn: "💾 Lagre sesongpåminnelser", savedOk: "✅ Innstillinger for sesongpåminnelser lagret og aktivert!", stLive: "Aktiv nå", stAutoWait: "Venter på hijri-dato", stOff: "Pauset" },
-          en: { head: "🌙 Seasonal & Hijri Reminders Library (59 Built-in)", sub: "Approve automatic publishing by Hijri date, or manually force-publish / pause any occasion pack at any time.", hijriNow: "Today's Hijri Date", modeAuto: "✅ Auto by Hijri Date (Approved)", modeForce: "⚡ Force-Publish Now (Anytime)", modeOff: "⏸️ Paused / Disabled", prioLbl: "⭐ Exclusive seasonal priority", viewItems: "Inspect / toggle individual reminders", saveBtn: "💾 Save Seasonal Reminders Settings", savedOk: "✅ Seasonal reminders settings saved & applied!", stLive: "Live Now", stAutoWait: "Scheduled (Hijri)", stOff: "Paused" },
-          ar: { head: "🌙 مكتبة التذكيرات الموسمية المرتبطة بالتاريخ الهجري (59 تذكيراً جاهزاً)", sub: "اعتمد النشر التلقائي حسب التاريخ الهجري لكل مناسبة، أو فعّل/أوقف أي حزمة يدوياً في أي وقت (30 رمضان + 6 عيد الفطر + 6 عيد الأضحى + 17 مناسبة خاصة).", hijriNow: "التاريخ الهجري اليوم", modeAuto: "✅ نشر تلقائي بالتاريخ الهجري (معتمد)", modeForce: "⚡ نشر يدوي الآن (في أي وقت)", modeOff: "⏸️ إيقاف / غير معتمد", prioLbl: "⭐ أولوية موسمية حصرية", viewItems: "عرض وتحديد التذكيرات الفردية", saveBtn: "💾 حفظ إعدادات التذكيرات الموسمية", savedOk: "✅ تم حفظ وتطبيق إعدادات التذكيرات الموسمية بنجاح!", stLive: "منشور الآن", stAutoWait: "بانتظار التاريخ الهجري", stOff: "متوقف" },
-          so: { head: "🌙 Xusuusinta Xilliyada & Hijriga (59 diyaar ah)", sub: "Oggolow daabacaadda tooska ah ee taariikhda Hijriga, ama gacanta ku daabac waqti kasta.", hijriNow: "Taariikhda Hijriga maanta", modeAuto: "✅ Toos ah (Hijri la oggolaaday)", modeForce: "⚡ Daabac hadda (waqti kasta)", modeOff: "⏸️ La joojiyay", prioLbl: "⭐ Mudnaan xilliyeed", viewItems: "Eeg / dooro xusuusin gaar ah", saveBtn: "💾 Kaydi xusuusinta xilliyada", savedOk: "✅ Xusuusinta xilliyada waa la kaydiyay!", stLive: "Toos u shaqeynaya", stAutoWait: "Sugaya Hijri", stOff: "Joojisay" },
-          tr: { head: "🌙 Mevsimlik & Hicri Hatırlatmalar Kütüphanesi (59 Hazır)", sub: "Hicri tarihe göre otomatik yayını onaylayın veya herhangi bir paketi istediğiniz zaman manuel yayınlayın.", hijriNow: "Bugünkü Hicri Tarih", modeAuto: "✅ Hicri Tarihe Göre Otomatik (Onaylı)", modeForce: "⚡ Şimdi Manuel Yayınla", modeOff: "⏸️ Duraklatıldı", prioLbl: "⭐ Dönem önceliği", viewItems: "Tek tek hatırlatmaları gör / seç", saveBtn: "💾 Mevsimlik Hatırlatmaları Kaydet", savedOk: "✅ Mevsimlik hatırlatma ayarları kaydedildi!", stLive: "Yayında", stAutoWait: "Hicri tarih bekleniyor", stOff: "Duraklatıldı" },
-          ku: { head: "🌙 Pirtûkxaneya Bîranînên Demsalî û Hicrî (59 Amade)", sub: "Weşana bixweber li gorî dîroka Hicrî pesend bike an her pakêtê di her demê de bi destan çalak bike.", hijriNow: "Dîroka Hicrî ya îro", modeAuto: "✅ Bixweber bi Dîroka Hicrî (Pesendkirî)", modeForce: "⚡ Niha Bi Destan Biweşîne", modeOff: "⏸️ Rawestandî", prioLbl: "⭐ Pêşengiya demsalî", viewItems: "Bîranînên yekane bibîne / hilbijêre", saveBtn: "💾 Mîhengên Demsalî Tomar bike", savedOk: "✅ Mîhengên bîranînên demsalî hatin tomarkirin!", stLive: "Çalak e", stAutoWait: "Li benda Hicrî", stOff: "Rawestandî" },
-          ur: { head: "🌙 موسمی اور ہجری یاددہانی لائبریری (59 تیار اذکار)", sub: "ہجری تاریخ کے مطابق خودکار اشاعت کی منظوری دیں یا کسی بھی وقت دستی طور پر فعال/بند کریں۔", hijriNow: "آج کی ہجری تاریخ", modeAuto: "✅ ہجری تاریخ پر خودکار (منظور شدہ)", modeForce: "⚡ ابھی دستی شائع کریں", modeOff: "⏸️ موقوف / بند", prioLbl: "⭐ خصوصی موسمی ترجیح", viewItems: "انفرادی یاددہانیاں دیکھیں / منتخب کریں", saveBtn: "💾 موسمی یاددہانیاں محفوظ کریں", savedOk: "✅ موسمی یاددہانی کی ترتیبات محفوظ ہو گئیں!", stLive: "فعال", stAutoWait: "ہجری تاریخ کا انتظار", stOff: "بند" },
-          fa: { head: "🌙 کتابخانه یادآوری‌های فصلی و هجری (۵۹ یادآوری آماده)", sub: "انتشار خودکار بر اساس تاریخ هجری را تأیید کنید یا هر بسته را هر زمان به‌صورت دستی منتشر یا متوقف نمایید.", hijriNow: "تاریخ هجری امروز", modeAuto: "✅ انتشار خودکار با تاریخ هجری (تأییدشده)", modeForce: "⚡ انتشار دستی همین الان", modeOff: "⏸️ متوقف / غیرفعال", prioLbl: "⭐ اولویت انحصاری فصلی", viewItems: "مشاهده و انتخاب یادآوری‌های تکی", saveBtn: "💾 ذخیره تنظیمات یادآوری‌های فصلی", savedOk: "✅ تنظیمات یادآوری‌های فصلی ذخیره و اعمال شد!", stLive: "فعال", stAutoWait: "در انتظار تاریخ هجری", stOff: "متوقف" },
-          ps: { head: "🌙 د موسمي او هجري یادونو کتابتون (۵۹ چمتو یادونې)", sub: "د هجري نېټې له مخې اتومات خپرونه تایید کړئ یا هره کڅوړه هر وخت په لاسي ډول فعاله/بنده کړئ.", hijriNow: "د نن هجري نېټه", modeAuto: "✅ په هجري نېټه اتومات (تایید شوی)", modeForce: "⚡ همدا اوس په لاسي خپره کړئ", modeOff: "⏸️ درول شوې", prioLbl: "⭐ ځانګړی موسمي لومړیتوب", viewItems: "جلا یادونې وګورئ / وټاکئ", saveBtn: "💾 موسمي یادونې خوندي کړئ", savedOk: "✅ د موسمي یادونو تنظیمات خوندي شول!", stLive: "فعاله ده", stAutoWait: "د هجري نېټې په تمه", stOff: "بنده" }
+          nb: { head: "🌙 Sesong- & hijri-påminnelser (59 innebygde)", sub: "Godkjenn automatisk publisering etter hijri-dato, eller aktiver/pause en hvilken som helst pakke manuelt når som helst.", hijriNow: "Hijri-dato i dag", modeAuto: "✅ Automatisk (hijri-dato godkjent)", modeForce: "⚡ Publiser manuelt nå (alltid)", modeOff: "⏸️ Deaktivert / pause", prioLbl: "⭐ Eksklusiv sesongprioritet", viewItems: "Vis / velg enkeltpåminnelser", saveBtn: "💾 Lagre sesongpåminnelser", savedOk: "✅ Innstillinger for sesongpåminnelser lagret og aktivert!", stLive: "Aktiv nå", stAutoWait: "Venter på hijri-dato", stOff: "Pauset", searchPh: "🔍 Søk i de 59 påminnelsene...", selAll: "✅ Velg alle", deselAll: "☐ Fjern alle" },
+          en: { head: "🌙 Seasonal & Hijri Reminders Library (59 Built-in)", sub: "Approve automatic publishing by Hijri date, or manually force-publish / pause any occasion pack at any time.", hijriNow: "Today's Hijri Date", modeAuto: "✅ Auto by Hijri Date (Approved)", modeForce: "⚡ Force-Publish Now (Anytime)", modeOff: "⏸️ Paused / Disabled", prioLbl: "⭐ Exclusive seasonal priority", viewItems: "Inspect / toggle individual reminders", saveBtn: "💾 Save Seasonal Reminders Settings", savedOk: "✅ Seasonal reminders settings saved & applied!", stLive: "Live Now", stAutoWait: "Scheduled (Hijri)", stOff: "Paused", searchPh: "🔍 Search all 59 reminders...", selAll: "✅ Select All", deselAll: "☐ Deselect All" },
+          ar: { head: "🌙 مكتبة التذكيرات الموسمية المرتبطة بالتاريخ الهجري (59 تذكيراً جاهزاً)", sub: "اعتمد النشر التلقائي حسب التاريخ الهجري لكل مناسبة، أو فعّل/أوقف أي حزمة يدوياً في أي وقت (30 رمضان + 6 عيد الفطر + 6 عيد الأضحى + 17 مناسبة خاصة).", hijriNow: "التاريخ الهجري اليوم", modeAuto: "✅ نشر تلقائي بالتاريخ الهجري (معتمد)", modeForce: "⚡ نشر يدوي الآن (في أي وقت)", modeOff: "⏸️ إيقاف / غير معتمد", prioLbl: "⭐ أولوية موسمية حصرية", viewItems: "عرض وتحديد التذكيرات الفردية", saveBtn: "💾 حفظ إعدادات التذكيرات الموسمية", savedOk: "✅ تم حفظ وتطبيق إعدادات التذكيرات الموسمية بنجاح!", stLive: "منشور الآن", stAutoWait: "بانتظار التاريخ الهجري", stOff: "متوقف", searchPh: "🔍 ابحث في التذكيرات الـ 59 (آية، حديث، مناسبة)...", selAll: "✅ تحديد الكل", deselAll: "☐ إلغاء الكل" },
+          so: { head: "🌙 Xusuusinta Xilliyada & Hijriga (59 diyaar ah)", sub: "Oggolow daabacaadda tooska ah ee taariikhda Hijriga, ama gacanta ku daabac waqti kasta.", hijriNow: "Taariikhda Hijriga maanta", modeAuto: "✅ Toos ah (Hijri la oggolaaday)", modeForce: "⚡ Daabac hadda (waqti kasta)", modeOff: "⏸️ La joojiyay", prioLbl: "⭐ Mudnaan xilliyeed", viewItems: "Eeg / dooro xusuusin gaar ah", saveBtn: "💾 Kaydi xusuusinta xilliyada", savedOk: "✅ Xusuusinta xilliyada waa la kaydiyay!", stLive: "Toos u shaqeynaya", stAutoWait: "Sugaya Hijri", stOff: "Joojisay", searchPh: "🔍 Ka raadi 59-ka xusuusin...", selAll: "✅ Dooro dhammaan", deselAll: "☐ Ka saar dhammaan" },
+          tr: { head: "🌙 Mevsimlik & Hicri Hatırlatmalar Kütüphanesi (59 Hazır)", sub: "Hicri tarihe göre otomatik yayını onaylayın veya herhangi bir paketi istediğiniz zaman manuel yayınlayın.", hijriNow: "Bugünkü Hicri Tarih", modeAuto: "✅ Hicri Tarihe Göre Otomatik (Onaylı)", modeForce: "⚡ Şimdi Manuel Yayınla", modeOff: "⏸️ Duraklatıldı", prioLbl: "⭐ Dönem önceliği", viewItems: "Tek tek hatırlatmaları gör / seç", saveBtn: "💾 Mevsimlik Hatırlatmaları Kaydet", savedOk: "✅ Mevsimlik hatırlatma ayarları kaydedildi!", stLive: "Yayında", stAutoWait: "Hicri tarih bekleniyor", stOff: "Duraklatıldı", searchPh: "🔍 59 hatırlatma içinde ara...", selAll: "✅ Tümünü Seç", deselAll: "☐ Tümünü Kaldır" },
+          ku: { head: "🌙 Pirtûkxaneya Bîranînên Demsalî û Hicrî (59 Amade)", sub: "Weşana bixweber li gorî dîroka Hicrî pesend bike an her pakêtê di her demê de bi destan çalak bike.", hijriNow: "Dîroka Hicrî ya îro", modeAuto: "✅ Bixweber bi Dîroka Hicrî (Pesendkirî)", modeForce: "⚡ Niha Bi Destan Biweşîne", modeOff: "⏸️ Rawestandî", prioLbl: "⭐ Pêşengiya demsalî", viewItems: "Bîranînên yekane bibîne / hilbijêre", saveBtn: "💾 Mîhengên Demsalî Tomar bike", savedOk: "✅ Mîhengên bîranînên demsalî hatin tomarkirin!", stLive: "Çalak e", stAutoWait: "Li benda Hicrî", stOff: "Rawestandî", searchPh: "🔍 Di 59 bîranînan de bigere...", selAll: "✅ Hemûyan Hilbijêre", deselAll: "☐ Hemûyan Rake" },
+          ur: { head: "🌙 موسمی اور ہجری یاددہانی لائبریری (59 تیار اذکار)", sub: "ہجری تاریخ کے مطابق خودکار اشاعت کی منظوری دیں یا کسی بھی وقت دستی طور پر فعال/بند کریں۔", hijriNow: "آج کی ہجری تاریخ", modeAuto: "✅ ہجری تاریخ پر خودکار (منظور شدہ)", modeForce: "⚡ ابھی دستی شائع کریں", modeOff: "⏸️ موقوف / بند", prioLbl: "⭐ خصوصی موسمی ترجیح", viewItems: "انفرادی یاددہانیاں دیکھیں / منتخب کریں", saveBtn: "💾 موسمی یاددہانیاں محفوظ کریں", savedOk: "✅ موسمی یاددہانی کی ترتیبات محفوظ ہو گئیں!", stLive: "فعال", stAutoWait: "ہجری تاریخ کا انتظار", stOff: "بند", searchPh: "🔍 تمام 59 یاددہانیوں میں تلاش کریں...", selAll: "✅ سب منتخب کریں", deselAll: "☐ سب ہٹائیں" },
+          fa: { head: "🌙 کتابخانه یادآوری‌های فصلی و هجری (۵۹ یادآوری آماده)", sub: "انتشار خودکار بر اساس تاریخ هجری را تأیید کنید یا هر بسته را هر زمان به‌صورت دستی منتشر یا متوقف نمایید.", hijriNow: "تاریخ هجری امروز", modeAuto: "✅ انتشار خودکار با تاریخ هجری (تأییدشده)", modeForce: "⚡ انتشار دستی همین الان", modeOff: "⏸️ متوقف / غیرفعال", prioLbl: "⭐ اولویت انحصاری فصلی", viewItems: "مشاهده و انتخاب یادآوری‌های تکی", saveBtn: "💾 ذخیره تنظیمات یادآوری‌های فصلی", savedOk: "✅ تنظیمات یادآوری‌های فصلی ذخیره و اعمال شد!", stLive: "فعال", stAutoWait: "در انتظار تاریخ هجری", stOff: "متوقف", searchPh: "🔍 جستجو در ۵۹ یادآوری...", selAll: "✅ انتخاب همه", deselAll: "☐ لغو انتخاب همه" },
+          ps: { head: "🌙 د موسمي او هجري یادونو کتابتون (۵۹ چمتو یادونې)", sub: "د هجري نېټې له مخې اتومات خپرونه تایید کړئ یا هره کڅوړه هر وخت په لاسي ډول فعاله/بنده کړئ.", hijriNow: "د نن هجري نېټه", modeAuto: "✅ په هجري نېټه اتومات (تایید شوی)", modeForce: "⚡ همدا اوس په لاسي خپره کړئ", modeOff: "⏸️ درول شوې", prioLbl: "⭐ ځانګړی موسمي لومړیتوب", viewItems: "جلا یادونې وګورئ / وټاکئ", saveBtn: "💾 موسمي یادونې خوندي کړئ", savedOk: "✅ د موسمي یادونو تنظیمات خوندي شول!", stLive: "فعاله ده", stAutoWait: "د هجري نېټې په تمه", stOff: "بنده", searchPh: "🔍 په ۵۹ یادونو کې ولټوئ...", selAll: "✅ ټول وټاکئ", deselAll: "☐ ټول لرې کړئ" }
         };
         const SU = SR_UI_9[lang] || SR_UI_9.nb;
         const packs = Array.isArray(window.NKS_SEASONAL_PACKS) ? window.NKS_SEASONAL_PACKS : [];
@@ -425,6 +428,10 @@
               </div>
               <details class="adm-sr-details">
                 <summary>${escapeHtml(SU.viewItems)} (${enCnt}/${pkItems.length})</summary>
+                <div class="adm-sr-bulk-row">
+                  <button type="button" class="btn btn-outline btn-sm adm-sr-sel-all" data-sr-pack="${escapeHtml(pk.key)}">${escapeHtml(SU.selAll)}</button>
+                  <button type="button" class="btn btn-outline btn-sm adm-sr-desel-all" data-sr-pack="${escapeHtml(pk.key)}">${escapeHtml(SU.deselAll)}</button>
+                </div>
                 <div class="adm-sr-items-list">${itemsHtml}</div>
               </details>
             </div>`;
@@ -438,6 +445,9 @@
               <span class="adm-sr-hijri-badge" dir="ltr">🌙 ${escapeHtml(SU.hijriNow)}: ${hParts.day}/${hParts.month}/${hParts.year} AH</span>
             </div>
             <p style="font-size:0.83rem;color:var(--ink-muted);margin:0 0 12px;">${escapeHtml(SU.sub)}</p>
+            <div style="margin-bottom:10px;">
+              <input type="search" id="adm-sr-search-inp" class="form-control" placeholder="${escapeHtml(SU.searchPh)}" dir="auto" />
+            </div>
             <div class="adm-sr-packs-grid">${packCards}</div>
             <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
               <button type="button" class="btn btn-gold" id="adm-sr-save-btn" data-ok="${escapeHtml(SU.savedOk)}">${escapeHtml(SU.saveBtn)}</button>
@@ -475,6 +485,34 @@
       if (st) { st.style.display = "block"; st.textContent = tAdm("savedOk"); }
     });
 
+    box.querySelectorAll(".adm-sr-sel-all, .adm-sr-desel-all").forEach((b) => {
+      b.addEventListener("click", () => {
+        const card = b.closest(".adm-sr-pack-card");
+        if (!card) return;
+        const val = b.classList.contains("adm-sr-sel-all");
+        card.querySelectorAll(".adm-sr-item-chk").forEach((chk) => { chk.checked = val; });
+      });
+    });
+    document.getElementById("adm-sr-search-inp")?.addEventListener("input", (ev) => {
+      const q = String(ev.target.value || "").trim().toLowerCase();
+      box.querySelectorAll(".adm-sr-pack-card").forEach((card) => {
+        const rows = card.querySelectorAll(".adm-sr-item-row");
+        let matched = 0;
+        rows.forEach((row) => {
+          const hit = !q || row.textContent.toLowerCase().includes(q);
+          row.style.display = hit ? "" : "none";
+          if (hit) matched++;
+        });
+        const det = card.querySelector(".adm-sr-details");
+        if (q) {
+          card.style.display = matched > 0 ? "" : "none";
+          if (det && matched > 0) det.open = true;
+        } else {
+          card.style.display = "";
+          if (det) det.open = false;
+        }
+      });
+    });
     document.getElementById("adm-sr-save-btn")?.addEventListener("click", () => {
       const modes = {};
       const priorities = {};
@@ -498,7 +536,7 @@
       const btn = document.getElementById("adm-sr-save-btn");
       const okMsg = (btn && btn.dataset.ok) || tAdm("savedOk");
       if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(okMsg, "success", 3200);
-      renderAdmReminders();
+      renderAdmDhikr();
       const st2 = document.getElementById("adm-sr-save-status");
       if (st2) { st2.textContent = okMsg; st2.style.display = "inline"; }
     });
@@ -901,7 +939,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.98" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.99" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -1592,7 +1630,7 @@
       return `
       <div class="gallery-card" style="${(p.visible === false || isHiddenByNews) ? "opacity:0.58;" : ""}${editingGalleryPhotoId === p.id ? "outline:2px solid var(--gold);" : ""}">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.98"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.99"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption" style="display:flex;flex-direction:column;gap:6px;">
@@ -1627,7 +1665,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fbff;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.98" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.99" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -1644,7 +1682,7 @@
         </div>
 
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#fdfaf3;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.98" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.99" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -1689,7 +1727,7 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" class="btn btn-gold btn-sm" id="adm-gal-cleanup-btn">${escapeHtml(GP.cleanBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm" id="adm-gal-restore-btn" style="display:inline-flex;align-items:center;gap:6px;">
-            <img src="images/icon-gallery.png?v=11.98" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+            <img src="images/icon-gallery.png?v=11.99" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
             <span>${escapeHtml(gL.restoreBtn)}</span>
           </button>
         </div>
