@@ -1,0 +1,42 @@
+NOR KULTURSENTER — LUXURY MOBILE-FIRST UX OVERHAUL + 40-44px TOUCH TARGETS + MOBILE LOADING SPEED OPTIMIZATIONS (v12.07)
+===========================================================================================================================
+Total files: 28 (delta over v12.06; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is upgraded in v12.07:
+ 1. LUXURY MOBILE-FIRST DESIGN (<= 680px) (css/nks-overrides.css):
+    - Elevated glassmorphic header (`backdrop-filter: blur(12px)`), refined 16-18px card radii, soft ambient shadows, generous breathing room on Prayer Card rows (`min-height: 42px`), crisp 15px mobile body typography, tactile press feedback (`scale(0.97)`), and `overscroll-behavior-y: contain` on modals.
+ 2. EFFORTLESS TOUCH TARGETS (>= 40-44px Apple HIG / WCAG 2.2) (css/nks-overrides.css):
+    - Added global `touch-action: manipulation` on all interactive controls to eliminate 300ms tap delay on mobile.
+    - Upgraded all mobile buttons to comfortable 38-44px tap zones: Header & Modal buttons (`40px`), Wisdom & Occasion actions (`40px`), Ramadan mobile quick-actions (`40px`), News card actions & Filter pills (`38px`), Carousel pause (`38px`), Show More pills (`42px`), and Back-to-Top (`44px`).
+ 3. MOBILE LOADING SPEED OPTIMIZATIONS (index.html + css/nks-overrides.css):
+    - Added `content-visibility: auto; contain-intrinsic-size: auto 420px;` on below-the-fold sections (`#section-pillars`, `#news-section`, `#greetings-section`, `.site-footer`) to skip off-screen layout & paint on initial mobile load.
+    - Added `fetchpriority='high'` on the header brand logo and `preconnect`/`dns-prefetch` for `https://www.gstatic.com` to speed up mobile LCP and Firebase hydration.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/nks-seasonal-themes.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
