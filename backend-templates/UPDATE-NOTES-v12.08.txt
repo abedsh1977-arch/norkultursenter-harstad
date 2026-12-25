@@ -1,0 +1,44 @@
+NOR KULTURSENTER — EXPERT AUDIT UPGRADES PHASE 1: SWR WEATHER CACHE + WISDOM PNG CARD SHARE + 7-DAY WEEKLY PRAYER PRINT + 9-LANG CI GATE #19 + EXTERNAL SCRIPT HARDENING (v12.08)
+====================================================================================================================================================================================
+Total files: 28 (delta over v12.07; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is included in v12.08:
+ 1. STALE-WHILE-REVALIDATE LIVE WEATHER CACHE (js/app.js):
+    - Hydrates Harstad live weather instantly from localStorage (`nks_harstad_wx_swr_v1`, 30-min TTL / 6h stale fallback) before network fetch completes — zero `—°C` flash on weak mobile networks.
+ 2. DAILY WISDOM / REMINDER PNG CARD GENERATOR & WEB SHARE (index.html + js/app.js):
+    - Added `#btn-wisdom-png` (`🎨`) in `.wisdom-actions-group` to render any of the 59+ daily reminders into a 1080x1080 luxury PNG card (Light/Dark & RTL/LTR aware) and share directly via Web Share API or download.
+ 3. 7-DAY WEEKLY PRAYER SUMMARY A4 PRINT (index.html + js/app.js):
+    - Added `#btn-print-weekly-plan` (`🗓️ 7 Days`, 9 languages) inside `#modal-monthly-plan` to print a clean ink-saving 7-day Harstad prayer schedule starting from today.
+ 4. AUTOMATED 9-LANGUAGE CI GATE #19 (scripts/qa-predeploy.mjs):
+    - Added Check #19 verifying 100% 9-language parity across all 59 seasonal reminders before every GitHub deploy.
+ 5. EXTERNAL SCRIPT HARDENING (index.html):
+    - Added `crossorigin='anonymous' referrerpolicy='no-referrer'` to external Firebase SDK script tags.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-seasonal-themes.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs

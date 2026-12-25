@@ -546,6 +546,31 @@ for (const ck of ['card-ram-ruby', 'card-ram-teal', 'card-ram-ivory', 'card-ram-
   }
 }
 
+
+// 19. Automated 9-Language Parity Gate for Seasonal Reminders Library (59 items x 9 languages)
+try {
+  const srPath = path.join(ROOT, 'js/seasonal-reminders-data.js');
+  if (fs.existsSync(srPath)) {
+    const srCode = fs.readFileSync(srPath, 'utf8');
+    const mIt = srCode.match(/window\.NKS_SEASONAL_REMINDERS\s*=\s*(\[[\s\S]*?\]);/);
+    if (mIt) {
+      const srItems = JSON.parse(mIt[1]);
+      const langs9 = ['nb', 'en', 'ar', 'so', 'tr', 'ku', 'ur', 'fa', 'ps'];
+      let missSr = 0;
+      for (const it of srItems) {
+        for (const fk of ['season', 'ref', 'text']) {
+          for (const lc of langs9) {
+            if (!it || !it[fk] || !String(it[fk][lc] || '').trim()) missSr++;
+          }
+        }
+      }
+      if (missSr > 0) errors.push(`js/seasonal-reminders-data.js missing ${missSr} 9-language translation fields!`);
+    }
+  }
+} catch (e) {
+  errors.push(`Check #19 seasonal reminders audit failed: ${e.message}`);
+}
+
 if (errors.length) {
   console.error('❌ Pre-deploy QA FAILED:\n - ' + errors.join('\n - '));
   process.exit(1);
