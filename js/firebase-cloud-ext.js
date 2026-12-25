@@ -328,7 +328,7 @@
     window.NKS_FIREBASE.isFirebaseSignedIn = isFirebaseUserSignedIn;
     window.NKS_FIREBASE.fetchVisitorStatsCloud = fetchVisitorStatsCloud;
     window.NKS_FIREBASE.resetVisitorStatsCloud = resetVisitorStatsCloud;
-    window.NKS_FIREBASE.cloudExtVersion = "11.84";
+    window.NKS_FIREBASE.cloudExtVersion = "11.85";
   }
 
   attachExtensions();

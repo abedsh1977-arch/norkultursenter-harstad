@@ -1,0 +1,44 @@
+NOR KULTURSENTER — UPGRADED PRE-DEPLOY QA ENGINE + LIVE BOOT SMOKE TEST + STALE PRELOAD FIX + 9-LANG ORG NAME CLEANUP + DEAD IMAGE CLEANUP SCRIPT (v11.85)
+===============================================================================================================================================================
+Total files: 28 (strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is upgraded & fixed in v11.85:
+ 1. FIXED & UPGRADED scripts/qa-predeploy.mjs:
+    - Fixed line 1/2 shebang SyntaxError (`#!/usr/bin/env node` moved to line 1).
+    - Upgraded vm sandbox smoke test to actually fire `DOMContentLoaded` listeners (`init()`, `bindEvents()`, `initMobileUiReengineering()`, `applyLanguage()`) so any missing identifier like `THEME_TOGGLE_9` is caught automatically before deployment.
+    - Added `js/mod-encyclopedia.js` + `__NKS_MOD_ENC` + `__NKS_MOD_RAMADAN` + automated Cross-Module Bridge Parity & Zero-Control-Character checks.
+ 2. REMOVED STALE rajab-960w.webp PRELOAD IN index.html:
+    - Eliminates the yellow Console preload warning & saves ~68 KB wasted download on every visit.
+ 3. UNIFIED ORGANIZATION NAME IN js/translations.js (ALL 9 LANGUAGES):
+    - Updated 29 static dictionary strings (`pillar1Title`, `footerOrgName`, `footerCopy`, `boardModalTitle`, `donateModalTitle`) to 'مركز نور الثقافي' / 'Nor Kultursenter' while preserving Harstad strictly in addresses & city-specific labels.
+ 4. ADDED SAFE DEAD-IMAGE CLEANUP SCRIPT (scripts/cleanup-unused-images.mjs):
+    - Lists the 10 verified unused legacy WebP images (273.7 KB) that can be removed cleanly from GitHub.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] js/translations.js
+ [NEW] scripts/cleanup-unused-images.mjs
+ [MOD] scripts/qa-predeploy.mjs

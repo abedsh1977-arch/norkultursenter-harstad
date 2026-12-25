@@ -1,5 +1,5 @@
-import vm from 'node:vm';
 #!/usr/bin/env node
+import vm from 'node:vm';
 /**
  * Nor Kultursenter Harstad — Automated Pre-Deploy Quality, Syntax, Asset & Security Gate
  * Blocks deployment if ANY JS syntax error, zero-byte file, missing local asset/link (404),
@@ -330,7 +330,8 @@ const bootOrder = [
   'js/mod-contact-janazah.js',
   'js/mod-membership-donate.js',
   'js/interactive-guides.js',
-  'js/mod-ramadan.js'
+  'js/mod-ramadan.js',
+  'js/mod-encyclopedia.js'
 ];
 try {
   const makeEl = (tag = 'div') => ({
@@ -365,7 +366,8 @@ try {
     querySelector() { return null; },
     querySelectorAll() { return []; },
     createElement: makeEl,
-    addEventListener() {},
+    _domListeners: [],
+    addEventListener(ev, fn) { if (ev === 'DOMContentLoaded' && typeof fn === 'function') this._domListeners.push(fn); },
     removeEventListener() {}
   };
   const sandbox = {
@@ -397,7 +399,29 @@ try {
     const code = fs.readFileSync(fp, 'utf8');
     vm.runInContext(code, ctx, { filename: relJs, timeout: 4000 });
   }
-  if (!sandbox.NKS_I18N || !sandbox.NKS_I18N.nb || !sandbox.NKS_I18N.fa || !sandbox.NKS_I18N.ps) {
+  // Trigger DOMContentLoaded so init(), bindEvents(), initMobileUiReengineering() & applyLanguage() ACTUALLY execute!
+  docMock.readyState = 'interactive';
+  for (const cb of docMock._domListeners) cb();
+
+  // Cross-Module Bridge Parity & Control-Char Check across all lazy modules
+  const appSrcQa = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
+  const appBridgeKeys = new Set(Object.keys(sandbox.__NKS_APP_BRIDGE || {}));
+  for (const modRel of ['js/mod-encyclopedia.js', 'js/mod-ramadan.js', 'js/mod-mosque.js', 'js/mod-harstad-guide.js', 'js/mod-membership-donate.js', 'js/mod-quran-reader.js', 'js/mod-zakat.js', 'js/mod-contact-janazah.js']) {
+    const mp = path.join(ROOT, modRel);
+    if (!fs.existsSync(mp)) continue;
+    const mSrc = fs.readFileSync(mp, 'utf8');
+    if (/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(mSrc)) errors.push(`Control character detected in ${modRel}`);
+    const mImp = mSrc.match(/const\s*\{([^}]+)\}\s*=\s*B;/s);
+    if (mImp) {
+      const wanted = mImp[1].split(',').map((s) => s.split(':')[0].trim()).filter(Boolean);
+      for (const w of wanted) {
+        if (!appBridgeKeys.has(w)) errors.push(`Bridge parity error: ${modRel} imports '${w}' missing from window.__NKS_APP_BRIDGE`);
+      }
+    }
+  }
+  if (/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(appSrcQa)) errors.push('Control character detected in js/app.js');
+
+    if (!sandbox.NKS_I18N || !sandbox.NKS_I18N.nb || !sandbox.NKS_I18N.fa || !sandbox.NKS_I18N.ps) {
     errors.push('Boot smoke test: window.NKS_I18N missing expected languages after boot');
   }
   if (!sandbox.__NKS_VER_APP || !sandbox.__NKS_VER_AUTH) {
