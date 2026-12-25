@@ -1,0 +1,39 @@
+NOR KULTURSENTER — MOBILE SOCIAL OCCASIONS 'SHOW MORE' EXPANDER (>3 ITEMS) + FLOATING MOBILE BACK-TO-TOP BUTTON (WCAG AAA, 9 LANGUAGES) + FULL END-TO-END AUDIT (v12.04)
+==========================================================================================================================================================================
+Total files: 28 (delta over v12.03; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is added in v12.04:
+ 1. OPTIONAL MOBILE 'SHOW MORE / SHOW FEWER' FOR SOCIAL OCCASIONS (js/app.js + css/nks-overrides.css):
+    - Keeps the clean vertical 1-column stack on mobile (`<= 680px`), displaying the latest 3 occasions immediately and revealing a 9-language '+N Show more / Show fewer' pill whenever > 3 occasions are published (up to 6 inline; desktop stays cleanly capped at 3).
+ 2. FLOATING MOBILE BACK-TO-TOP BUTTON (`#nks-mob-back-top`) (index.html + js/app.js + css/nks-overrides.css):
+    - Appears quietly above the mobile bottom dock (`40x40px`, 15.55:1 / 12.16:1 WCAG AAA, adapts to Dark Mode & all 10 themes) after scrolling past `520px`, hides automatically when any modal or live preview bar is open or on print, and smoothly returns to the top Prayer Times card with one tap.
+    - Piggybacks on the existing `requestAnimationFrame` scroll handler (zero extra scroll listener overhead) with full 9-language `aria-label` & `title` localization.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/nks-seasonal-themes.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js

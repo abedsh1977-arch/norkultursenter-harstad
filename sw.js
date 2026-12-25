@@ -1,32 +1,32 @@
-/* Nor Kultursenter — Offline-Resilient PWA Service Worker (v12.03) */
-const CACHE_NAME = "nks-harstad-v12-03";
+/* Nor Kultursenter — Offline-Resilient PWA Service Worker (v12.04) */
+const CACHE_NAME = "nks-harstad-v12-04";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./greetings.html",
-  "./manifest.json?v=12.03",
-  "./css/styles.css?v=12.03",
-  "./css/nks-overrides.css?v=12.03",
-  "./css/nks-seasonal-themes.css?v=12.03",
-  "./css/print.css?v=12.03",
-  "./js/boot-init.js?v=12.03",
-  "./js/translations.js?v=12.03",
-  "./js/tawkit-engine.js?v=12.03",
-  "./js/site-data.js?v=12.03",
-  "./js/auth-admin.js?v=12.03",
-  "./js/responsive-media.js?v=12.03",
-  "./js/seasonal-reminders-data.js?v=12.03",
-  "./js/app.js?v=12.03",
-  "./js/pwa-install.js?v=12.03",
-  "./js/firebase-sync.js?v=12.03",
-  "./js/sw-register.js?v=12.03",
-  "./images/logo-main.png?v=12.03",
-  "./images/icon-192.png?v=12.03",
-  "./images/apple-touch-icon-180.png?v=12.03",
-  "./fonts/nks-arabic-regular.woff2?v=12.03",
-  "./fonts/nks-arabic-bold.woff2?v=12.03",
-  "./fonts/nks-latin-regular.woff2?v=12.03",
-  "./fonts/nks-latin-bold.woff2?v=12.03"
+  "./manifest.json?v=12.04",
+  "./css/styles.css?v=12.04",
+  "./css/nks-overrides.css?v=12.04",
+  "./css/nks-seasonal-themes.css?v=12.04",
+  "./css/print.css?v=12.04",
+  "./js/boot-init.js?v=12.04",
+  "./js/translations.js?v=12.04",
+  "./js/tawkit-engine.js?v=12.04",
+  "./js/site-data.js?v=12.04",
+  "./js/auth-admin.js?v=12.04",
+  "./js/responsive-media.js?v=12.04",
+  "./js/seasonal-reminders-data.js?v=12.04",
+  "./js/app.js?v=12.04",
+  "./js/pwa-install.js?v=12.04",
+  "./js/firebase-sync.js?v=12.04",
+  "./js/sw-register.js?v=12.04",
+  "./images/logo-main.png?v=12.04",
+  "./images/icon-192.png?v=12.04",
+  "./images/apple-touch-icon-180.png?v=12.04",
+  "./fonts/nks-arabic-regular.woff2?v=12.04",
+  "./fonts/nks-arabic-bold.woff2?v=12.04",
+  "./fonts/nks-latin-regular.woff2?v=12.04",
+  "./fonts/nks-latin-bold.woff2?v=12.04"
 ];
 
 self.addEventListener("install", (event) => {
