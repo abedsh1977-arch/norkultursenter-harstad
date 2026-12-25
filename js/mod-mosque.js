@@ -659,8 +659,8 @@
     const pdfBlockHtml = mr.planPdfUrl ? `
       <div style="margin:14px 0;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface-soft);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
         <div>
-          <strong style="color:#0b2239;display:block;font-size:0.9rem;">${U.escapeHtml(ui.pdfHead)}</strong>
-          <small style="color:#475569;">${U.escapeHtml(mr.planPdfName || "NKS-Mosque-Plan.pdf")}</small>
+          <strong style="color:var(--nks-navy-head);display:block;font-size:0.9rem;">${U.escapeHtml(ui.pdfHead)}</strong>
+          <small style="color:var(--ink-muted);">${U.escapeHtml(mr.planPdfName || "NKS-Mosque-Plan.pdf")}</small>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a href="${safeHref(mr.planPdfUrl, true)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(ui.pdfOpen)}</a>
@@ -688,7 +688,7 @@
             <div class="qibla-dial-ring" id="qibla-dial-ring">
               <div class="qibla-top-pointer" aria-hidden="true">▼</div>
               ${(() => {
-                const cmpSrc = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=11.88";
+                const cmpSrc = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=11.89";
                 return `<img id="qibla-compass-dial" src="${U.escapeHtml(cmpSrc)}" alt="${U.escapeHtml(U.tMain("qiblaTitle"))}" width="142" height="142" loading="eager" decoding="async" style="width:142px;height:142px;object-fit:contain;margin:0 auto;display:block;border-radius:50%;filter:drop-shadow(0 5px 12px rgba(11,34,57,0.22));transition:transform 0.14s ease-out;" />`;
               })()}
             </div>

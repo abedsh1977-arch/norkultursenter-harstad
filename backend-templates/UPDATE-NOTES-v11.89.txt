@@ -1,0 +1,71 @@
+NOR KULTURSENTER — 6 NEW LUXURY SEASONAL THEMES (10 TOTAL) + 8 NEW GREETING CARDS (16 TOTAL) + SLEEK FROSTED CARD TEXT PANEL + COMPLETE RAMADAN MODAL & DARK MODE CONTRAST AAA + FRAMED SEAMLESS BANNERS + PC ANIMATION FIX + STUDIO FILTERS & SCROLL-SPY (v11.89)
+==================================================================================================================================================================================================================================================================
+Total files: 51 (strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is added & fixed in v11.89:
+ 1. 6 BRAND-NEW LUXURY SEASONAL THEMES (10 Total: 7 Ramadan + 3 Eid) + 4 NEW TIMETABLE STYLES (7 Total):
+    - Ramadan: Alhambra Ruby & Gold (alhambra_ruby), Damascus Lapis & Mother-of-Pearl (damascus_lapis), Mamluk Bronze Mashrabiya (mamluk_bronze), & Sage Zellige & Ivory Light (sage_zellige).
+    - Eid: Imperial Amethyst & Champagne Gold (eid_amethyst) & Pearl Rose-Gold Light (eid_rosegold).
+    - Complete Header, Framed Banner, Prayer Card, Footer, Mobile Quick Bar, Admin 390px Live Preview, & 9-Language Admin labels for every theme.
+ 2. 8 NEW LUXURY GREETING CARD TEMPLATES (16 Total: 10 Ramadan + 6 Eid) + RE-ENGINEERED FROSTED MESSAGE BOX:
+    - Slim 68% width, dynamic height hugging the text lines, airy frosted glass transparency (42%-56%) so arches, crescents & lanterns shine clearly.
+    - Added Studio Tone Filter pills (All / Dark / Light) & Fullscreen Lightbox Preview button in all 9 languages.
+ 3. FIXED ALL RAMADAN TIMETABLE MODAL CONTRAST BUGS (WCAG 2.2 AAA):
+    - Fixed dark-on-dark modal header title, Dark Mode light-header text invisibility, Friday/Qadr row contrast, Sheet Footer, & Iftar Dua label.
+ 4. SEAMLESS BANNER COLOR BLEND + TOP & BOTTOM ORNAMENTAL FILIGREE FRAME + CRESCENT DROP-SHADOW:
+    - Matched exact pixel RGB at every cap fade-out edge across all 10 banners + added continuous top/bottom geometric SVG filigree frame + rich grounded shadow under the Arabic 'رمضان كريم' crescent.
+ 5. RESTORED TICKER & LANTERN MOTION ON WINDOWS PCS + MOBILE SCROLL-SPY:
+    - Adjusted `prefers-reduced-motion` so calm ticker scroll and gentle lantern sway stay active on Windows performance-mode PCs while disabling jarring blinks/skeleton flashes.
+    - Added automatic Scroll-Spy highlighting on the Mobile Bottom Quick Bar (`<= 680px`).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [NEW] images/banner-cap-amethyst-l.webp
+ [NEW] images/banner-cap-amethyst-r.webp
+ [NEW] images/banner-cap-bronze-l.webp
+ [NEW] images/banner-cap-bronze-r.webp
+ [NEW] images/banner-cap-lapis-l.webp
+ [NEW] images/banner-cap-lapis-r.webp
+ [NEW] images/banner-cap-rosegold-l.webp
+ [NEW] images/banner-cap-rosegold-r.webp
+ [NEW] images/banner-cap-ruby-l.webp
+ [NEW] images/banner-cap-ruby-r.webp
+ [NEW] images/banner-cap-sage-l.webp
+ [NEW] images/banner-cap-sage-r.webp
+ [NEW] images/card-eid-ruby.webp
+ [NEW] images/card-eid-sapphire.webp
+ [NEW] images/card-eid-turq.webp
+ [NEW] images/card-ram-indigo.webp
+ [NEW] images/card-ram-ivory.webp
+ [NEW] images/card-ram-ruby.webp
+ [NEW] images/card-ram-sage.webp
+ [NEW] images/card-ram-teal.webp
+ [NEW] images/ramadan-hdr-bronze.webp
+ [NEW] images/ramadan-hdr-lapis.webp
+ [NEW] images/ramadan-hdr-ruby.webp
+ [NEW] images/ramadan-hdr-sage.webp
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
