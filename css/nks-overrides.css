@@ -1784,6 +1784,47 @@ html[data-theme="dark"] .ram-table-wrap:not(.is-mob-compact) tbody .ram-col-dayn
 .ram-mob-view-bar,.ram-mob-swipe-hint{display:none!important}
 .ram-table-wrap.is-mob-compact .ram-col-sec{display:table-cell!important}
 }
+.btn-ram-today-copy{background:rgba(255,251,235,0.95)!important;color:#0b2239!important;border-color:#d4a84e!important;font-weight:700!important}
+.ram-jump-today-btn{border-color:#c99738!important;color:#7a520b!important;background:#fffbeb!important;font-weight:800!important}
+html[data-theme="dark"] .ram-jump-today-btn{background:var(--dk-surf2,#132d48)!important;color:#fde68a!important;border-color:#d4a84e!important}
+.ram-prayer-table tr.is-jump-pulse{animation:nksJumpPulse 1.5s ease-out 2}
+body.has-live-tt-preview #modal-ramadan-plan{padding-bottom:96px!important}
+body.has-live-tt-preview #modal-ramadan-plan .ramadan-modal-dialog{max-height:calc(94dvh - 84px)!important}
+@media (max-width:680px){
+.nks-mobile-quick-bar.has-ramadan{grid-template-columns:repeat(5,1fr)!important;padding-inline:3px!important}
+.nks-mobile-quick-bar.has-ramadan .mqb-lbl{font-size:0.64rem!important}
+#modal-ramadan-plan{padding:6px!important;z-index:2250!important;align-items:flex-start!important}
+#modal-ramadan-plan .ramadan-modal-dialog{width:100%!important;max-width:100%!important;max-height:95dvh!important;border-radius:14px!important;margin:auto 0!important}
+#modal-ramadan-plan .modal-body{padding:8px 8px 20px!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+body.has-live-tt-preview #modal-ramadan-plan{padding-bottom:136px!important}
+body.has-live-tt-preview #modal-ramadan-plan .ramadan-modal-dialog{max-height:calc(96dvh - 134px)!important}
+}
+.adm-sr-hijri-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;background:#fef3c7;color:#7a520b;border:1px solid #d4a84e;font-size:0.78rem;font-weight:800}
+.adm-sr-packs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
+.adm-sr-pack-card{border:1.4px solid #cbd7e6;border-radius:12px;padding:11px 12px;background:#ffffff;display:flex;flex-direction:column;gap:8px}
+.adm-sr-pack-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.adm-sr-pack-title{font-size:0.88rem;color:#0b2239;display:block}
+.adm-sr-pack-win{font-size:0.74rem;color:#475569;margin-top:2px;font-weight:600}
+.adm-sr-status-pill{padding:2px 8px;border-radius:99px;font-size:0.7rem;font-weight:800;white-space:nowrap;flex-shrink:0}
+.adm-sr-status-pill.is-live{background:#dcfce7;color:#065f46;border:1px solid #86efac}
+.adm-sr-status-pill.is-wait{background:#fef3c7;color:#7a520b;border:1px solid #f5d06c}
+.adm-sr-status-pill.is-off{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
+.adm-sr-pack-controls{display:flex;flex-direction:column;gap:6px}
+.adm-sr-pack-controls .adm-sr-mode-sel{font-size:0.8rem;padding:6px 8px}
+.adm-sr-prio-lbl{display:inline-flex;align-items:center;gap:6px;font-size:0.77rem;font-weight:700;color:#0b2239;cursor:pointer}
+.adm-sr-details summary{cursor:pointer;font-size:0.77rem;font-weight:800;color:#0f513d;user-select:none}
+.adm-sr-items-list{margin-top:8px;max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-inline-end:4px}
+.adm-sr-item-row{display:flex;align-items:flex-start;gap:7px;padding:6px 8px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;cursor:pointer}
+.adm-sr-item-row input{margin-top:3px;flex-shrink:0}
+.adm-sr-item-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.adm-sr-item-body strong{font-size:0.78rem;color:#0b2239;line-height:1.45}
+.adm-sr-item-body small{font-size:0.72rem;color:#334155;line-height:1.4}
+html[data-theme="dark"] .adm-sr-pack-card{background:var(--dk-surf,#0f243b)!important;border-color:var(--dk-brd,#2c4c6e)!important}
+html[data-theme="dark"] .adm-sr-pack-title,html[data-theme="dark"] .adm-sr-prio-lbl,html[data-theme="dark"] .adm-sr-item-body strong{color:var(--dk-ink,#f1f5f9)!important}
+html[data-theme="dark"] .adm-sr-pack-win,html[data-theme="dark"] .adm-sr-item-body small{color:var(--dk-muted,#cbd5e1)!important}
+html[data-theme="dark"] .adm-sr-details summary{color:#f6dc9b!important}
+html[data-theme="dark"] .adm-sr-item-row{background:var(--dk-surf2,#132d48)!important;border-color:var(--dk-brd,#2c4c6e)!important}
+html[data-theme="dark"] .adm-sr-hijri-badge{background:rgba(217,169,60,0.22)!important;color:#fde68a!important;border-color:#d4a84e!important}
 }
 
 /* Top-level @keyframes (strictly outside @layer) */
@@ -1798,3 +1839,4 @@ html[data-theme="dark"] .ram-table-wrap:not(.is-mob-compact) tbody .ram-col-dayn
 @keyframes nksSkelPulse{0%, 100% { opacity: 0.45; }
 50% { opacity: 0.92; }}
 @keyframes nksSpin{to { transform: rotate(360deg); }}
+@keyframes nksJumpPulse{0%{box-shadow:inset 0 0 0 3px #d4a84e}100%{box-shadow:inset 0 0 0 0 transparent}}

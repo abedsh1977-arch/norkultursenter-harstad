@@ -363,6 +363,88 @@
           <tbody>${rows}</tbody>
         </table>
       </div>
+
+      ${(() => {
+        const SR_UI_9 = {
+          nb: { head: "🌙 Sesong- & hijri-påminnelser (59 innebygde)", sub: "Godkjenn automatisk publisering etter hijri-dato, eller aktiver/pause en hvilken som helst pakke manuelt når som helst.", hijriNow: "Hijri-dato i dag", modeAuto: "✅ Automatisk (hijri-dato godkjent)", modeForce: "⚡ Publiser manuelt nå (alltid)", modeOff: "⏸️ Deaktivert / pause", prioLbl: "⭐ Eksklusiv sesongprioritet", viewItems: "Vis / velg enkeltpåminnelser", saveBtn: "💾 Lagre sesongpåminnelser", savedOk: "✅ Innstillinger for sesongpåminnelser lagret og aktivert!", stLive: "Aktiv nå", stAutoWait: "Venter på hijri-dato", stOff: "Pauset" },
+          en: { head: "🌙 Seasonal & Hijri Reminders Library (59 Built-in)", sub: "Approve automatic publishing by Hijri date, or manually force-publish / pause any occasion pack at any time.", hijriNow: "Today's Hijri Date", modeAuto: "✅ Auto by Hijri Date (Approved)", modeForce: "⚡ Force-Publish Now (Anytime)", modeOff: "⏸️ Paused / Disabled", prioLbl: "⭐ Exclusive seasonal priority", viewItems: "Inspect / toggle individual reminders", saveBtn: "💾 Save Seasonal Reminders Settings", savedOk: "✅ Seasonal reminders settings saved & applied!", stLive: "Live Now", stAutoWait: "Scheduled (Hijri)", stOff: "Paused" },
+          ar: { head: "🌙 مكتبة التذكيرات الموسمية المرتبطة بالتاريخ الهجري (59 تذكيراً جاهزاً)", sub: "اعتمد النشر التلقائي حسب التاريخ الهجري لكل مناسبة، أو فعّل/أوقف أي حزمة يدوياً في أي وقت (30 رمضان + 6 عيد الفطر + 6 عيد الأضحى + 17 مناسبة خاصة).", hijriNow: "التاريخ الهجري اليوم", modeAuto: "✅ نشر تلقائي بالتاريخ الهجري (معتمد)", modeForce: "⚡ نشر يدوي الآن (في أي وقت)", modeOff: "⏸️ إيقاف / غير معتمد", prioLbl: "⭐ أولوية موسمية حصرية", viewItems: "عرض وتحديد التذكيرات الفردية", saveBtn: "💾 حفظ إعدادات التذكيرات الموسمية", savedOk: "✅ تم حفظ وتطبيق إعدادات التذكيرات الموسمية بنجاح!", stLive: "منشور الآن", stAutoWait: "بانتظار التاريخ الهجري", stOff: "متوقف" },
+          so: { head: "🌙 Xusuusinta Xilliyada & Hijriga (59 diyaar ah)", sub: "Oggolow daabacaadda tooska ah ee taariikhda Hijriga, ama gacanta ku daabac waqti kasta.", hijriNow: "Taariikhda Hijriga maanta", modeAuto: "✅ Toos ah (Hijri la oggolaaday)", modeForce: "⚡ Daabac hadda (waqti kasta)", modeOff: "⏸️ La joojiyay", prioLbl: "⭐ Mudnaan xilliyeed", viewItems: "Eeg / dooro xusuusin gaar ah", saveBtn: "💾 Kaydi xusuusinta xilliyada", savedOk: "✅ Xusuusinta xilliyada waa la kaydiyay!", stLive: "Toos u shaqeynaya", stAutoWait: "Sugaya Hijri", stOff: "Joojisay" },
+          tr: { head: "🌙 Mevsimlik & Hicri Hatırlatmalar Kütüphanesi (59 Hazır)", sub: "Hicri tarihe göre otomatik yayını onaylayın veya herhangi bir paketi istediğiniz zaman manuel yayınlayın.", hijriNow: "Bugünkü Hicri Tarih", modeAuto: "✅ Hicri Tarihe Göre Otomatik (Onaylı)", modeForce: "⚡ Şimdi Manuel Yayınla", modeOff: "⏸️ Duraklatıldı", prioLbl: "⭐ Dönem önceliği", viewItems: "Tek tek hatırlatmaları gör / seç", saveBtn: "💾 Mevsimlik Hatırlatmaları Kaydet", savedOk: "✅ Mevsimlik hatırlatma ayarları kaydedildi!", stLive: "Yayında", stAutoWait: "Hicri tarih bekleniyor", stOff: "Duraklatıldı" },
+          ku: { head: "🌙 Pirtûkxaneya Bîranînên Demsalî û Hicrî (59 Amade)", sub: "Weşana bixweber li gorî dîroka Hicrî pesend bike an her pakêtê di her demê de bi destan çalak bike.", hijriNow: "Dîroka Hicrî ya îro", modeAuto: "✅ Bixweber bi Dîroka Hicrî (Pesendkirî)", modeForce: "⚡ Niha Bi Destan Biweşîne", modeOff: "⏸️ Rawestandî", prioLbl: "⭐ Pêşengiya demsalî", viewItems: "Bîranînên yekane bibîne / hilbijêre", saveBtn: "💾 Mîhengên Demsalî Tomar bike", savedOk: "✅ Mîhengên bîranînên demsalî hatin tomarkirin!", stLive: "Çalak e", stAutoWait: "Li benda Hicrî", stOff: "Rawestandî" },
+          ur: { head: "🌙 موسمی اور ہجری یاددہانی لائبریری (59 تیار اذکار)", sub: "ہجری تاریخ کے مطابق خودکار اشاعت کی منظوری دیں یا کسی بھی وقت دستی طور پر فعال/بند کریں۔", hijriNow: "آج کی ہجری تاریخ", modeAuto: "✅ ہجری تاریخ پر خودکار (منظور شدہ)", modeForce: "⚡ ابھی دستی شائع کریں", modeOff: "⏸️ موقوف / بند", prioLbl: "⭐ خصوصی موسمی ترجیح", viewItems: "انفرادی یاددہانیاں دیکھیں / منتخب کریں", saveBtn: "💾 موسمی یاددہانیاں محفوظ کریں", savedOk: "✅ موسمی یاددہانی کی ترتیبات محفوظ ہو گئیں!", stLive: "فعال", stAutoWait: "ہجری تاریخ کا انتظار", stOff: "بند" },
+          fa: { head: "🌙 کتابخانه یادآوری‌های فصلی و هجری (۵۹ یادآوری آماده)", sub: "انتشار خودکار بر اساس تاریخ هجری را تأیید کنید یا هر بسته را هر زمان به‌صورت دستی منتشر یا متوقف نمایید.", hijriNow: "تاریخ هجری امروز", modeAuto: "✅ انتشار خودکار با تاریخ هجری (تأییدشده)", modeForce: "⚡ انتشار دستی همین الان", modeOff: "⏸️ متوقف / غیرفعال", prioLbl: "⭐ اولویت انحصاری فصلی", viewItems: "مشاهده و انتخاب یادآوری‌های تکی", saveBtn: "💾 ذخیره تنظیمات یادآوری‌های فصلی", savedOk: "✅ تنظیمات یادآوری‌های فصلی ذخیره و اعمال شد!", stLive: "فعال", stAutoWait: "در انتظار تاریخ هجری", stOff: "متوقف" },
+          ps: { head: "🌙 د موسمي او هجري یادونو کتابتون (۵۹ چمتو یادونې)", sub: "د هجري نېټې له مخې اتومات خپرونه تایید کړئ یا هره کڅوړه هر وخت په لاسي ډول فعاله/بنده کړئ.", hijriNow: "د نن هجري نېټه", modeAuto: "✅ په هجري نېټه اتومات (تایید شوی)", modeForce: "⚡ همدا اوس په لاسي خپره کړئ", modeOff: "⏸️ درول شوې", prioLbl: "⭐ ځانګړی موسمي لومړیتوب", viewItems: "جلا یادونې وګورئ / وټاکئ", saveBtn: "💾 موسمي یادونې خوندي کړئ", savedOk: "✅ د موسمي یادونو تنظیمات خوندي شول!", stLive: "فعاله ده", stAutoWait: "د هجري نېټې په تمه", stOff: "بنده" }
+        };
+        const SU = SR_UI_9[lang] || SR_UI_9.nb;
+        const packs = Array.isArray(window.NKS_SEASONAL_PACKS) ? window.NKS_SEASONAL_PACKS : [];
+        const allSr = Array.isArray(window.NKS_SEASONAL_REMINDERS) ? window.NKS_SEASONAL_REMINDERS : [];
+        const srCfg = (STORE.settings && STORE.settings.seasonalReminders) || { modes: {}, priorities: {}, disabledIds: [] };
+        const srModes = srCfg.modes || {};
+        const srPrios = srCfg.priorities || {};
+        const disSet = new Set(Array.isArray(srCfg.disabledIds) ? srCfg.disabledIds : []);
+        const hParts = (typeof window.NKS_GET_HARSTAD_HIJRI_PARTS === "function") ? window.NKS_GET_HARSTAD_HIJRI_PARTS() : { day: 1, month: 1, year: 1448, weekday: 0, isoDate: "" };
+        const rtCfg = (STORE.settings && STORE.settings.ramadanTimetable) || {};
+
+        const packCards = packs.map((pk) => {
+          const mode = srModes[pk.key] || (pk.defaultAuto ? "auto" : "disabled");
+          const prio = typeof srPrios[pk.key] === "boolean" ? srPrios[pk.key] : !!pk.defaultPriority;
+          const autoHit = (typeof window.NKS_IS_SEASONAL_PACK_AUTO_MATCHED === "function") && window.NKS_IS_SEASONAL_PACK_AUTO_MATCHED(pk, hParts, rtCfg);
+          const isLive = (mode === "force_on") || (mode === "auto" && autoHit);
+          const stCls = isLive ? "is-live" : (mode === "disabled" ? "is-off" : "is-wait");
+          const stTxt = isLive ? SU.stLive : (mode === "disabled" ? SU.stOff : SU.stAutoWait);
+          const pkItems = allSr.filter((x) => x.pack === pk.key);
+          const enCnt = pkItems.filter((x) => !disSet.has(x.id)).length;
+          const itemsHtml = pkItems.map((it, idx) => `
+            <label class="adm-sr-item-row">
+              <input type="checkbox" class="adm-sr-item-chk" data-sr-id="${escapeHtml(it.id)}" ${!disSet.has(it.id) ? "checked" : ""} />
+              <span class="adm-sr-item-body">
+                <strong>${idx + 1}. ${escapeHtml(it.arabic)}</strong>
+                <small>${escapeHtml(pickLang(it.text, lang))} — <em>${escapeHtml(pickLang(it.ref, lang))}</em></small>
+              </span>
+            </label>`).join("");
+          return `
+            <div class="adm-sr-pack-card" data-sr-pack="${escapeHtml(pk.key)}">
+              <div class="adm-sr-pack-head">
+                <div>
+                  <strong class="adm-sr-pack-title">${pk.icon} ${escapeHtml(pickLang(pk.title, lang))}</strong>
+                  <div class="adm-sr-pack-win">📅 ${escapeHtml(pickLang(pk.window, lang))} • (${enCnt}/${pkItems.length})</div>
+                </div>
+                <span class="adm-sr-status-pill ${stCls}">${escapeHtml(stTxt)}</span>
+              </div>
+              <div class="adm-sr-pack-controls">
+                <select class="form-control adm-sr-mode-sel" data-sr-pack="${escapeHtml(pk.key)}">
+                  <option value="auto" ${mode === "auto" ? "selected" : ""}>${escapeHtml(SU.modeAuto)}</option>
+                  <option value="force_on" ${mode === "force_on" ? "selected" : ""}>${escapeHtml(SU.modeForce)}</option>
+                  <option value="disabled" ${mode === "disabled" ? "selected" : ""}>${escapeHtml(SU.modeOff)}</option>
+                </select>
+                <label class="adm-sr-prio-lbl">
+                  <input type="checkbox" class="adm-sr-prio-chk" data-sr-pack="${escapeHtml(pk.key)}" ${prio ? "checked" : ""} />
+                  <span>${escapeHtml(SU.prioLbl)}</span>
+                </label>
+              </div>
+              <details class="adm-sr-details">
+                <summary>${escapeHtml(SU.viewItems)} (${enCnt}/${pkItems.length})</summary>
+                <div class="adm-sr-items-list">${itemsHtml}</div>
+              </details>
+            </div>`;
+        }).join("");
+
+        return `
+          <hr style="margin:22px 0;border:none;border-top:2px solid rgba(201,151,56,0.35);" />
+          <div class="adm-sr-section" id="adm-sr-section">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(SU.head)}</h4>
+              <span class="adm-sr-hijri-badge" dir="ltr">🌙 ${escapeHtml(SU.hijriNow)}: ${hParts.day}/${hParts.month}/${hParts.year} AH</span>
+            </div>
+            <p style="font-size:0.83rem;color:var(--ink-muted);margin:0 0 12px;">${escapeHtml(SU.sub)}</p>
+            <div class="adm-sr-packs-grid">${packCards}</div>
+            <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold" id="adm-sr-save-btn" data-ok="${escapeHtml(SU.savedOk)}">${escapeHtml(SU.saveBtn)}</button>
+              <span id="adm-sr-save-status" style="font-size:0.82rem;font-weight:700;color:#065f46;display:none;"></span>
+            </div>
+          </div>`;
+      })()}
     `;
 
     function updateDhLangReadiness() {
@@ -391,6 +473,34 @@
       saveStore(false, ["settings"]);
       const st = document.getElementById("adm-dh-status");
       if (st) { st.style.display = "block"; st.textContent = tAdm("savedOk"); }
+    });
+
+    document.getElementById("adm-sr-save-btn")?.addEventListener("click", () => {
+      const modes = {};
+      const priorities = {};
+      const disabledIds = [];
+      box.querySelectorAll(".adm-sr-mode-sel").forEach((sel) => {
+        const pk = sel.getAttribute("data-sr-pack");
+        if (pk) modes[pk] = ["auto", "force_on", "disabled"].includes(sel.value) ? sel.value : "auto";
+      });
+      box.querySelectorAll(".adm-sr-prio-chk").forEach((chk) => {
+        const pk = chk.getAttribute("data-sr-pack");
+        if (pk) priorities[pk] = !!chk.checked;
+      });
+      box.querySelectorAll(".adm-sr-item-chk").forEach((chk) => {
+        const sid = chk.getAttribute("data-sr-id");
+        if (sid && !chk.checked) disabledIds.push(sid);
+      });
+      STORE.settings.seasonalReminders = { modes, priorities, disabledIds };
+      saveStore(false, ["settings"]);
+      if (typeof window.NKS_REFRESH_UI === "function") { try { window.NKS_REFRESH_UI(); } catch {} }
+      logAdminAction("seasonal_reminders", `updated (${Object.keys(modes).length} packs, ${disabledIds.length} excluded)`);
+      const btn = document.getElementById("adm-sr-save-btn");
+      const okMsg = (btn && btn.dataset.ok) || tAdm("savedOk");
+      if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(okMsg, "success", 3200);
+      renderAdmReminders();
+      const st2 = document.getElementById("adm-sr-save-status");
+      if (st2) { st2.textContent = okMsg; st2.style.display = "inline"; }
     });
 
     const resetBtn = document.getElementById("adm-dh-reset");
@@ -791,7 +901,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.97" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=11.98" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -1482,7 +1592,7 @@
       return `
       <div class="gallery-card" style="${(p.visible === false || isHiddenByNews) ? "opacity:0.58;" : ""}${editingGalleryPhotoId === p.id ? "outline:2px solid var(--gold);" : ""}">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.97"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=11.98"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption" style="display:flex;flex-direction:column;gap:6px;">
@@ -1517,7 +1627,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fbff;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.97" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.98" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -1534,7 +1644,7 @@
         </div>
 
         <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#fdfaf3;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.97" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=11.98" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -1579,7 +1689,7 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" class="btn btn-gold btn-sm" id="adm-gal-cleanup-btn">${escapeHtml(GP.cleanBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm" id="adm-gal-restore-btn" style="display:inline-flex;align-items:center;gap:6px;">
-            <img src="images/icon-gallery.png?v=11.97" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+            <img src="images/icon-gallery.png?v=11.98" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
             <span>${escapeHtml(gL.restoreBtn)}</span>
           </button>
         </div>

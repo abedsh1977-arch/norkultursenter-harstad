@@ -174,9 +174,9 @@
 
 /* --- nks-v11.14-settings-subnav-mosque-hub-and-backup-center --- */
 .adm-set-nav-bar {
-  position: sticky;
-  top: 0;
-  z-index: 12;
+  position: relative;
+  top: auto;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;

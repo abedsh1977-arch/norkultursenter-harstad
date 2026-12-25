@@ -1,0 +1,48 @@
+NOR KULTURSENTER — FIXED MOBILE QURAN BUTTON & FULL UNCLIPPED RAMADAN TIMETABLE + LIVE FULL-TIMETABLE PREVIEW & APPROVAL IN ADMIN + 59 HIJRI & SEASONAL REMINDERS (30 RAMADAN + 6 EID AL-FITR + 6 EID AL-ADHA + 17 SPECIAL OCCASIONS) + JUMP-TO-TODAY & COPY TODAY + ADMIN STICKY BAR FIX (v11.98)
+===========================================================================================================================================================================================================================================================================================================
+Total files: 30 (delta over v11.97; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is fixed & added in v11.98:
+ 1. FIXED MOBILE BOTTOM QURAN BUTTON & UNCLIPPED MOBILE RAMADAN TIMETABLE (index.html + js/app.js + css/nks-overrides.css):
+    - Separated `#mqb-quran` (ALWAYS opens Quran Reader) from dedicated `#mqb-ramadan` (5th dock button shown automatically when Ramadan Timetable is active).
+    - Fixed `#modal-ramadan-plan` mobile viewport fitting (`padding: 6px; width: 100%; max-height: 95dvh; z-index: 2250`) so the entire timetable renders cleanly without edge clipping on phones.
+ 2. LIVE FULL-TIMETABLE PREVIEW & APPROVAL BEFORE SAVING IN ADMIN PANEL (js/admin-mod-governance.js + js/app.js + js/mod-ramadan.js):
+    - Added '👁️ Live Preview Full Timetable (Before Saving)' button beneath the timetable style selector with Prev/Next 7-style cycler (`◀ / ▶`), Light/Dark toggle, '✅ Save & Apply Now', '↩️ Back', and '✖️ Cancel & Revert' (all 9 languages).
+ 3. FIXED ADMIN SETTINGS STICKY NAV BAR OVERLAP (css/admin-panel.css):
+    - Switched `.adm-set-nav-bar` from `position: sticky` to clean document flow so category filter pills never overlap Ramadan settings inputs while scrolling.
+ 4. ACCEPTED PROPOSALS — JUMP-TO-TODAY (`📍`) & COPY TODAY'S TIMES (`📋`) IN RAMADAN TIMETABLE (index.html + js/mod-ramadan.js + js/app.js):
+    - Added `📍 Today` quick-scroll button with subtle gold highlight pulse and `📋 Copy Today` clipboard action in all 9 languages.
+ 5. 59 BUILT-IN HIJRI & SEASONAL REMINDERS IN ALL 9 LANGUAGES + ADMIN CONTROL CENTER (js/seasonal-reminders-data.js + js/auth-admin.js + js/app.js + js/admin-mod-content.js):
+    - 30 Ramadan + 6 Eid al-Fitr + 6 Eid al-Adha + 17 Special Occasions (5 Dhul-Hijjah & Arafah, 4 Hijri New Year & Ashura, 4 Rajab & Sha'ban, 4 Blessed Friday Sunnahs).
+    - Full Admin Panel control under 'Dhikr & Reminders': live Harstad Hijri date badge, per-pack Auto-Hijri Approval / Manual Force-Publish Anytime / Pause selector, Exclusive Seasonal Priority toggle, and per-item enable/disable checklist.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/admin-panel.css
+ [MOD] css/nks-overrides.css
+ [MOD] css/nks-seasonal-themes.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [NEW] js/seasonal-reminders-data.js
+ [MOD] js/sw-register.js
