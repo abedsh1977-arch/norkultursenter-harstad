@@ -1,0 +1,42 @@
+NOR KULTURSENTER — CSS DEDUPLICATION & COMPACTION + RESTORED FULL SW.JS + MOBILE RAMADAN QUICK-ACTIONS BAR + LEGACY IMAGE CLEANUP GUIDE (v12.06)
+=================================================================================================================================================
+Total files: 28 (cumulative over v12.04 — replaces v12.05 cleanly; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is included in v12.06:
+ 1. CSS DEDUPLICATION & COMPACTION (css/nks-overrides.css + css/nks-seasonal-themes.css):
+    - Merged adjacent identical @media blocks, stripped inline comments, and removed exact duplicate rules/declarations while preserving 100% cascade order.
+ 2. CRITICAL FIX — RESTORED FULL sw.js (3,753 B) + MOBILE RAMADAN QUICK-ACTIONS BAR (from v12.05):
+    - Replaces v12.05 cleanly with intact Service Worker `sw.js` (`nks-harstad-v12-06`) and the 2x2 mobile quick-actions bar (Greeting Card, Copy Today, Share Today, PDF) inside the Ramadan Timetable.
+ 3. LEGACY UNUSED IMAGE CLEANUP (10 files, 273.7 KB — delete on GitHub or run `node scripts/cleanup-unused-images.mjs`):
+    - images/eid-banner-emerald.webp, images/eid-ornament-3d.webp, images/ramadan-lanterns-3d.webp,
+      images/prayer-bg-eid.webp, images/prayer-bg-emerald.webp, images/prayer-bg-navy.webp, images/prayer-bg-pearl.webp,
+      images/ramadan-site-emerald.webp, images/ramadan-site-navy.webp, images/ramadan-site-pearl.webp.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/nks-seasonal-themes.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
