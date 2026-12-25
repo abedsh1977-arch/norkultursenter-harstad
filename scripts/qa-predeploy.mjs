@@ -474,6 +474,17 @@ for (const cid of expectedCards) {
   if (!agText.includes(`"${cid}"`)) errors.push(`Whitelist drift: js/admin-mod-governance.js missing card '${cid}'`);
 }
 
+
+// 16. CSS Functional Pseudo-Class Space Guard (prevents invalid `:not (` / `:is (` rules from silently breaking themes!)
+for (const cssRel of ['css/styles.css', 'css/nks-overrides.css', 'css/print.css']) {
+  const cp = path.join(ROOT, cssRel);
+  if (!fs.existsSync(cp)) continue;
+  const src = fs.readFileSync(cp, 'utf8');
+  if (/:(?:not|is|where|has|nth-child|nth-of-type|lang)\s+\(/.test(src)) {
+    errors.push(`CSS selector corruption: illegal space inside functional pseudo-class (e.g. ':not (') in ${cssRel}`);
+  }
+}
+
 if (errors.length) {
   console.error('❌ Pre-deploy QA FAILED:\n - ' + errors.join('\n - '));
   process.exit(1);

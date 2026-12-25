@@ -1,28 +1,28 @@
 @layer nks-styles, nks-overrides;
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=11.91") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=11.92") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=11.91") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=11.92") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=11.91") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=11.92") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=11.91") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=11.92") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -144,7 +144,7 @@ button, input, select, textarea {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=11.91");
+  background-image: url("../images/pattern-rajab.svg?v=11.92");
   background-repeat: repeat;
   background-position: center;
   background-size: 205px auto;
@@ -1465,7 +1465,7 @@ img.img-watermark,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=11.91");
+  background-image: url("../images/pattern-rajab.svg?v=11.92");
   background-repeat: repeat;
   background-position: top center;
   background-size: 240px auto;

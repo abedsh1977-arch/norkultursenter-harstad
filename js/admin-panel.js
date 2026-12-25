@@ -7,7 +7,7 @@
      - js/admin-cms.js            (Universal Site Text Editor)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_ADMIN = "11.91";
+  window.__NKS_VER_ADMIN = "11.92";
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
@@ -35,7 +35,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=11.91" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=11.92" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -976,10 +976,10 @@
     if (isAdminModLoaded(modKey)) return Promise.resolve(true);
     if (_admModPromises[modKey]) return _admModPromises[modKey];
     const fileMap = {
-      content: "js/admin-mod-content.js?v=11.91",
-      community: "js/admin-mod-community.js?v=11.91",
-      governance: "js/admin-mod-governance.js?v=11.91",
-      cms: "js/admin-cms.js?v=11.91"
+      content: "js/admin-mod-content.js?v=11.92",
+      community: "js/admin-mod-community.js?v=11.92",
+      governance: "js/admin-mod-governance.js?v=11.92",
+      cms: "js/admin-cms.js?v=11.92"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(false);

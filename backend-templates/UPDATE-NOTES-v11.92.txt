@@ -1,0 +1,61 @@
+NOR KULTURSENTER — CRITICAL FIX: ADMIN SETTINGS CRASH (`curMode`) + 203 BROKEN `:not (` CSS RULES RESTORING ALL 10 THEMES (HEADER, THEME-COLOR, PRAYER CARD, FOOTER) + 3D SCULPTED GOLDEN CRESCENT + FULL UN-FADED BANNER CAPS + QUICK APPLY & MINI TIMETABLE PREVIEW (v11.92)
+=====================================================================================================================================================================================================================================================================================
+Total files: 42 (delta over v11.91; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is fixed & upgraded in v11.92:
+ 1. CRITICAL FIX — ADMIN PANEL SETTINGS TAB CRASH (`curMode is not defined` in js/admin-mod-governance.js):
+    - Fixed missing `const curMode = phone.getAttribute('data-prev-mode') || 'light'` inside `updateRamadanMobilePreview()` so the Settings tab renders 100% of its controls cleanly, and wired Light/Dark preview buttons to live-refresh the crescent artwork.
+ 2. CRITICAL FIX — REPAIRED ALL 203 BROKEN `:not (` CSS SELECTORS + COMPLETE 10-THEME PARITY (css/nks-overrides.css + js/app.js + scripts/qa-predeploy.mjs):
+    - Fixed 203 invalid `:not (` selectors across 92 lines that caused browsers to ignore Pearl Gold, Sage Zellige, and Eid Rose-Gold rules across Header, Prayer Card, Footer, Wordmark/Calligraphy gradients, Quran Reader, and Gallery.
+    - Added full Light & Dark mode parity for all 4 new dark seasonal themes (`alhambra_ruby`, `damascus_lapis`, `mamluk_bronze`, `eid_amethyst`) on Header, Prayer Card (inner titles/badges/weather/buttons), Footer, and Mobile Quick Bar.
+    - Added dynamic `<meta name='theme-color'>` and top chrome background updates in js/app.js so the bar above the header matches every active theme.
+    - Added Check #16 in scripts/qa-predeploy.mjs blocking any future `:not (` / `:is (` space corruption.
+ 3. NEW 3D SCULPTED GOLDEN CRESCENTS (`images/ramadan-crescent-karem-{gold,pearl}.webp`) + SOFT LIFT:
+    - Replaced flat crescent with the approved embossed 3D metallic gold filigree crescent matching the 3D golden lanterns (ivory-gold 'رمضان كريم' for dark themes, deep royal-navy enamel 'رمضان كريم' for light themes) and removed the heavy black drop shadow.
+ 4. RE-SLICED ALL 6 NEW BANNER END-CAPS (`images/banner-cap-{ruby,lapis,bronze,sage,amethyst,rosegold}-{l,r}.webp`):
+    - Preserved 100% of every arch, lantern, starburst, and garland at full opacity with only a tight 32px outer fade seam matched to exact center RGB.
+ 5. ACCEPTED PROPOSALS — QUICK APPLY BUTTON & LIVE MINI TIMETABLE STYLE PREVIEW (js/admin-mod-governance.js):
+    - Added '⚡ Quick Apply Theme & Timetable Now' button (saves theme/timetable/cards immediately without slow 9-language re-translation) + Live Mini Timetable Style Preview strip in all 9 languages.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] images/banner-cap-amethyst-l.webp
+ [MOD] images/banner-cap-amethyst-r.webp
+ [MOD] images/banner-cap-bronze-l.webp
+ [MOD] images/banner-cap-bronze-r.webp
+ [MOD] images/banner-cap-lapis-l.webp
+ [MOD] images/banner-cap-lapis-r.webp
+ [MOD] images/banner-cap-rosegold-l.webp
+ [MOD] images/banner-cap-rosegold-r.webp
+ [MOD] images/banner-cap-ruby-l.webp
+ [MOD] images/banner-cap-ruby-r.webp
+ [MOD] images/banner-cap-sage-l.webp
+ [MOD] images/banner-cap-sage-r.webp
+ [MOD] images/ramadan-crescent-karem-gold.webp
+ [MOD] images/ramadan-crescent-karem-pearl.webp
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs
