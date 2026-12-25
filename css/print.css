@@ -1,27 +1,27 @@
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=11.87") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=11.88") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=11.87") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=11.88") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=11.87") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=11.88") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=11.87") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=11.88") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -1563,4 +1563,13 @@ body.nks-print-sandbox.is-ramadan-print {
   width: auto !important;
   height: 27mm !important;
   top: 1mm !important;
+}
+
+/* v11.88: Print-safe Ramadan Timetable Calligraphy & hide mobile overlays */
+@media print {
+  .nks-mobile-quick-bar, .nks-mob-sticky-prayer { display: none !important; }
+  .ram-hero-callig-mask { display: none !important; }
+  .ram-hero-callig-print { display: inline-block !important; height: 38px !important; width: auto !important; object-fit: contain !important; }
+  .ram-hero-callig-print.is-light-hdr { filter: brightness(0) saturate(100%) invert(12%) sepia(38%) saturate(1850%) hue-rotate(185deg) brightness(94%) contrast(96%) !important; }
+  .ram-hero-callig-print.is-dark-hdr { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55)) !important; }
 }

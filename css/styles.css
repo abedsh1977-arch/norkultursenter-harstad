@@ -1,28 +1,28 @@
 @layer nks-styles, nks-overrides;
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=11.87") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=11.88") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=11.87") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=11.88") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=11.87") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=11.88") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=11.87") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=11.88") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -144,7 +144,7 @@ button, input, select, textarea {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=11.87");
+  background-image: url("../images/pattern-rajab.svg?v=11.88");
   background-repeat: repeat;
   background-position: center;
   background-size: 205px auto;
@@ -454,15 +454,9 @@ html[dir="rtl"] .ticker-track {
   font-size: 0.85rem;
 }
 
-@keyframes tickerScroll {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
 
-@keyframes tickerScrollRtl {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(50%); }
-}
+
+
 
 /* Centered Currency Pill directly beneath the News Ticker (Matches Previous Design) */
 .currency-strip-row {
@@ -1471,7 +1465,7 @@ img.img-watermark,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=11.87");
+  background-image: url("../images/pattern-rajab.svg?v=11.88");
   background-repeat: repeat;
   background-position: top center;
   background-size: 240px auto;
@@ -2094,10 +2088,7 @@ img.img-watermark,
   opacity: 1;
 }
 
-@keyframes nksToastIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+
 
 @media (max-width: 580px) {
   .nks-toast-container {
@@ -2108,4 +2099,18 @@ img.img-watermark,
   }
 }
 
+}
+
+/* Top-level @keyframes (outside @layer for 100% Safari/WebKit compatibility) */
+@keyframes tickerScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes tickerScrollRtl {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(50%); }
+}
+@keyframes nksToastIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
 }

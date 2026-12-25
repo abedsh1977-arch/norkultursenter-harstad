@@ -1,0 +1,60 @@
+NOR KULTURSENTER — 9-LANG 'عيدكم مبارك' EID CALLIGRAPHY + WATERMARK-FREE ARABIC 'رمضان كريم' CRESCENT + CALLIGRAPHY ON CARDS & TIMETABLE PDF + LANTERN SWAY RESTORED + GOLDEN BUTTONS AAA + MOBILE QUICK BAR, STICKY COUNTDOWN & SWIPE-TO-CLOSE (v11.88)
+===========================================================================================================================================================================================================================================================
+Total files: 39 (strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is fixed & upgraded in v11.88:
+ 1. 9-LANGUAGE 'عيدكم مبارك' EID CALLIGRAPHY (images/callig-eid-{ar,nb,en,so,tr,ku,ur,fa,ps}.webp):
+    - Displayed via theme-tinted CSS mask-image in the Eid Banner and Admin 390px Mobile Preview, with all Arabic UI 'عيد مبارك' strings unified to 'عيدكم مبارك'.
+ 2. REDRAWN WATERMARK-FREE ARABIC 'رمضان كريم' CRESCENT EMBLEM (images/ramadan-crescent-karem-{gold,pearl}.webp):
+    - Reconstructed cleanly with 0% stock watermark residue in 2 theme-tuned luxury palettes (champagne-gold + radiant ivory for dark themes; antique gold + deep royal navy for Pearl Gold Light).
+    - Positioned harmoniously inside the Ramadan Banner and stays in Arabic across all 9 languages without changing.
+ 3. CALLIGRAPHY ARTWORK ON GREETING CARDS STUDIO & RAMADAN TIMETABLE (Modal HTML, Print, & A4 PDF):
+    - Replaced plain 'رمضان كريم' / 'عيد مبارك' text with the generated calligraphy masks tinted automatically per template (keeping custom user headline support).
+ 4. RESTORED & UPGRADED LANTERN / EID ORNAMENT SWAY ANIMATION:
+    - Hoisted ALL @keyframes outside @layer in css/styles.css & css/nks-overrides.css (fixing Safari/WebKit frozen animations) + upgraded pendulum sway (±4.6deg, staggered phase) + added automated guard in scripts/qa-predeploy.mjs.
+ 5. FIXED ALL GOLDEN BUTTONS CONTRAST (.btn-gold, .modal-head .btn-gold, #btn-download-bylaws-pdf):
+    - Replaced unreadable white text on pale beige gold with crisp deep navy #0b2239 on rich metallic gold gradient (7.4-12.5:1 AAA across Light & Dark modes).
+ 6. MOBILE UX SUITE (<= 680px):
+    - Thumb-friendly 4-button Mobile Bottom Quick Bar (Prayers, News, Ramadan/Quran, Menu) in all 9 languages & all themes.
+    - Mobile Sticky Mini Prayer Countdown Bar appearing quietly when scrolling past the Prayer Card.
+    - Touch Swipe-to-Close gesture on visitor modal headers (strictly excluding Admin Panel).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [NEW] images/callig-eid-ar.webp
+ [NEW] images/callig-eid-en.webp
+ [NEW] images/callig-eid-fa.webp
+ [NEW] images/callig-eid-ku.webp
+ [NEW] images/callig-eid-nb.webp
+ [NEW] images/callig-eid-ps.webp
+ [NEW] images/callig-eid-so.webp
+ [NEW] images/callig-eid-tr.webp
+ [NEW] images/callig-eid-ur.webp
+ [NEW] images/ramadan-crescent-karem-gold.webp
+ [NEW] images/ramadan-crescent-karem-pearl.webp
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs

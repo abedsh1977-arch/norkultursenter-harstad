@@ -435,6 +435,23 @@ try {
   errors.push(`BOOT SMOKE TEST FAILED: ${bootErr && bootErr.stack ? bootErr.stack.split('\n').slice(0, 3).join(' | ') : String(bootErr)}`);
 }
 
+
+// 14. CSS @keyframes Top-Level Guard (prevents Safari/WebKit frozen animations from @keyframes inside @layer)
+for (const cssRel of ['css/styles.css', 'css/nks-overrides.css']) {
+  const cp = path.join(ROOT, cssRel);
+  if (!fs.existsSync(cp)) continue;
+  const src = fs.readFileSync(cp, 'utf8');
+  let depth = 0;
+  for (let i = 0; i < src.length; i++) {
+    if (src.startsWith('@keyframes', i) && depth > 0) {
+      errors.push(`CSS animation bug: @keyframes nested inside @layer in ${cssRel} (breaks WebKit/Safari!)`);
+      break;
+    }
+    if (src[i] === '{') depth++;
+    else if (src[i] === '}') depth = Math.max(0, depth - 1);
+  }
+}
+
 if (errors.length) {
   console.error('❌ Pre-deploy QA FAILED:\n - ' + errors.join('\n - '));
   process.exit(1);
