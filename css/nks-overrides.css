@@ -1672,7 +1672,7 @@ html,body{overflow-x:clip!important;max-width:100%!important}
 .site-header .brand-sub{font-size:0.65rem!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
 .site-header .header-actions{gap:4px!important;flex-shrink:0!important}
 .site-header .lang-select{padding:5px 6px!important;font-size:0.75rem!important;max-width:94px!important}
-.site-header .theme-toggle-btn{width:33px!important;height:33px!important;min-width:33px!important;padding:0!important;font-size:0.9rem!important}
+.site-header .btn-theme-toggle{width:33px!important;height:33px!important;min-width:33px!important;padding:0!important;font-size:0.9rem!important}
 .site-header .mobile-menu-btn{width:35px!important;height:35px!important;min-width:35px!important;padding:0!important}
 .nks-wordmark-mask.is-banner-wm{height:clamp(10.5px,2.8vw,13.5px)!important;max-width:min(42vw,132px)!important}
 .prayer-card{max-width:100%!important;box-sizing:border-box!important;overflow:hidden!important}
@@ -1845,6 +1845,84 @@ html.is-nks-pure-palette #ramadan-site-banner,html.is-nks-pure-palette #seasonal
 .ram-hero-banner.has-real-art.is-pano-4x1 .ram-hero-title{font-size:1.0rem!important;line-height:1.32!important}
 .ram-hero-banner.has-real-art.is-pano-4x1 .ram-hero-sub{font-size:0.75rem!important;line-height:1.48!important}
 .ram-hero-banner.has-real-art.is-pano-4x1 .ram-hero-welcome{font-size:0.77rem!important;line-height:1.48!important}
+}
+:root{--nks-btn-h-hdr:36px;--nks-btn-h-modal:36px;--nks-btn-h-card:34px;--nks-btn-radius:10px}
+.wa-ico-img{width:20px!important;height:20px!important;object-fit:contain!important;display:block!important}
+.btn-wa-share.wa-sm .wa-ico-img,.btn-ico-action.ico-sm .act-ico-img{width:17px!important;height:17px!important}
+.btn-ico-action .act-ico-img{width:20px!important;height:20px!important;object-fit:contain!important;display:block!important}
+.btn-ico-inline{width:17px!important;height:17px!important;object-fit:contain!important;display:inline-block!important}
+.btn-ramadan-icon-only .ram-btn-3d-ico{width:54px!important;height:54px!important;object-fit:contain!important}
+.adm-ram-ico-opt img{width:44px!important;height:44px!important;object-fit:contain!important}
+.ram-wm-orn-img{width:auto!important;height:340px!important;max-width:78%!important;object-fit:contain!important}
+.ram-wm-logo-img{width:auto!important;height:220px!important;max-width:52%!important;object-fit:contain!important}
+.adm-mob-phone-shell .amp-brand img{width:22px!important;height:22px!important;object-fit:contain!important}
+.adm-mob-phone-shell .amp-cap{height:100%!important;width:auto!important;max-width:30%!important;object-fit:contain!important}
+.adm-mob-phone-shell .amp-orn-pair img{width:auto!important;height:36px!important;max-width:none!important;object-fit:contain!important}
+.adm-mob-phone-shell .amp-orn-pair img:last-child{height:26px!important}
+.adm-mob-phone-shell .amp-orn-stage.is-small .amp-orn-pair img{height:26px!important}
+.adm-mob-phone-shell .amp-orn-stage.is-small .amp-orn-pair img:last-child{height:18px!important}
+.adm-mob-phone-shell .amp-orn-stage.is-eid .amp-orn-pair img{height:30px!important}
+.adm-mob-phone-shell .amp-orn-stage.is-eid .amp-orn-pair img:last-child{height:22px!important}
+.adm-mob-phone-shell .amp-pc-ram-btn img{width:30px!important;height:30px!important;object-fit:contain!important}
+.site-header .header-actions{display:flex!important;align-items:center!important;gap:7px!important}
+.site-header .lang-select,.site-header .btn-theme-toggle,.site-header .btn-install-top,.site-header .btn-donate-top,.site-header .mobile-menu-toggle{height:var(--nks-btn-h-hdr)!important;min-height:var(--nks-btn-h-hdr)!important;border-radius:var(--nks-btn-radius)!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;vertical-align:middle!important}
+.site-header .lang-select{padding:0 10px!important;font-size:0.82rem!important}
+.site-header .btn-theme-toggle{width:var(--nks-btn-h-hdr)!important;min-width:var(--nks-btn-h-hdr)!important;padding:0!important;font-size:0.95rem!important}
+.site-header .btn-install-top,.site-header .btn-donate-top{padding:0 12px!important;font-size:0.82rem!important;gap:6px!important;white-space:nowrap!important}
+.site-header .mobile-menu-toggle{width:var(--nks-btn-h-hdr)!important;min-width:var(--nks-btn-h-hdr)!important;padding:0!important}
+.modal-head > div{display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:wrap}
+.modal-head .btn,.modal-head .btn-sm,.modal-head .btn-pdf-save,.modal-head .btn-ics-cal,.modal-head .btn-wa-share{height:var(--nks-btn-h-modal)!important;min-height:var(--nks-btn-h-modal)!important;padding:0 11px!important;border-radius:var(--nks-btn-radius)!important;font-size:0.8rem!important;line-height:1!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;white-space:nowrap!important;vertical-align:middle!important}
+.modal-head .btn-wa-share{background:rgba(236,253,245,0.94)!important;color:#065f46!important;border:1.3px solid #6ee7b7!important;font-weight:700!important;opacity:1!important;min-width:var(--nks-btn-h-modal)!important}
+.modal-head .btn-wa-share:hover,.modal-head .btn-wa-share:focus-visible{background:#d1fae5!important;border-color:#10b981!important;transform:translateY(-1px)!important}
+html[data-theme="dark"] .modal-head .btn-wa-share{background:rgba(16,185,129,0.18)!important;color:#a7f3d0!important;border-color:rgba(110,231,183,0.5)!important}
+.modal-head .modal-close{width:var(--nks-btn-h-modal)!important;height:var(--nks-btn-h-modal)!important;min-width:var(--nks-btn-h-modal)!important;min-height:var(--nks-btn-h-modal)!important;flex-shrink:0!important}
+.wisdom-actions-group{display:inline-flex!important;align-items:center!important;gap:6px!important}
+.btn-wisdom-action{width:var(--nks-btn-h-card)!important;height:var(--nks-btn-h-card)!important;min-width:var(--nks-btn-h-card)!important;min-height:var(--nks-btn-h-card)!important;border-radius:99px!important;padding:0!important;box-sizing:border-box!important}
+.btn-wisdom-next{height:var(--nks-btn-h-card)!important;min-height:var(--nks-btn-h-card)!important;padding:0 12px!important;border-radius:99px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;box-sizing:border-box!important;white-space:nowrap!important}
+.news-card-actions{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+.news-card-actions .btn-sm{height:var(--nks-btn-h-card)!important;min-height:var(--nks-btn-h-card)!important;padding:0 12px!important;border-radius:9px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}
+.news-card-actions .btn-wa-share,.news-card-actions .btn-ico-action{width:var(--nks-btn-h-card)!important;height:var(--nks-btn-h-card)!important;min-width:var(--nks-btn-h-card)!important;min-height:var(--nks-btn-h-card)!important;padding:0!important;border-radius:9px!important;background:#f8fafc!important;border:1px solid #cbd7e6!important;opacity:1!important}
+html[data-theme="dark"] .news-card-actions .btn-wa-share,html[data-theme="dark"] .news-card-actions .btn-ico-action{background:var(--dk-surf2,#132d48)!important;border-color:var(--dk-brd,#2c4c6e)!important}
+.occasion-actions{display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:wrap!important}
+.btn-occasion-png,.btn-occasion-print{height:32px!important;min-height:32px!important;padding:0 10px!important;border-radius:99px!important;line-height:1!important;box-sizing:border-box!important}
+.occasion-actions .btn-wa-share{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;padding:0!important;border-radius:99px!important;background:rgba(236,253,245,0.92)!important;border:1px solid #86efac!important;opacity:1!important}
+html[data-theme="dark"] .occasion-actions .btn-wa-share{background:rgba(16,185,129,0.16)!important;border-color:rgba(110,231,183,0.45)!important}
+.prayer-share-row .btn-ics-prayer{flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;border-radius:10px!important}
+.admin-tab-btn{min-height:36px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;box-sizing:border-box!important}
+.carousel-pause-btn{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;font-size:0.82rem!important}
+.home-news-mob-more-wrap{display:none}
+@media (max-width:680px){
+:root{--nks-btn-h-hdr:34px;--nks-btn-h-modal:34px;--nks-btn-h-card:38px}
+.site-header .header-actions{gap:5px!important}
+.site-header .lang-select{padding:0 6px!important;font-size:0.74rem!important;max-width:88px!important}
+.site-header .btn-donate-top,.site-header .btn-install-top{padding:0 9px!important;font-size:0.74rem!important}
+.carousel-pause-btn{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important}
+.btn-wisdom-action,.btn-wisdom-next{height:36px!important;min-height:36px!important}
+.btn-wisdom-action{width:36px!important;min-width:36px!important}
+.btn-occasion-png,.btn-occasion-print{height:36px!important;min-height:36px!important;padding:0 11px!important}
+.occasion-actions .btn-wa-share{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}
+#section-quick-icons .quick-icons-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+#section-quick-icons .quick-icon-btn{padding:10px 5px 9px!important;min-height:84px!important;justify-content:center!important}
+#section-quick-icons .quick-icon-btn img{width:34px!important;height:34px!important}
+#section-quick-icons .quick-icon-btn span{font-size:0.73rem!important;line-height:1.22!important}
+#section-pillars .pillars-grid,#greetings-section .occasions-grid{display:grid!important;grid-auto-flow:column!important;grid-template-columns:none!important;grid-auto-columns:minmax(78%,82%)!important;gap:12px!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;padding:2px 2px 10px!important;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+#section-pillars .pillar-card,#greetings-section .occasion-card{scroll-snap-align:start!important}
+#home-news-grid{display:flex!important;flex-direction:column!important;gap:10px!important}
+#home-news-grid .news-card{display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;align-items:stretch!important;border-radius:13px!important;overflow:hidden!important}
+#home-news-grid .news-card.is-mob-extra-news{display:none!important}
+#home-news-grid.is-mob-news-expanded .news-card.is-mob-extra-news{display:grid!important}
+#home-news-grid .news-thumb-wrap{height:100%!important;min-height:108px!important;aspect-ratio:auto!important}
+#home-news-grid .news-cat-tag{font-size:0.64rem!important;padding:2px 6px!important}
+#home-news-grid .news-body{padding:9px 10px!important;gap:4px!important}
+#home-news-grid .news-card-title{font-size:0.86rem!important;line-height:1.32!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0!important}
+#home-news-grid .news-card-excerpt{display:none!important}
+#home-news-grid .news-card-actions{margin-top:auto!important;padding-top:4px!important}
+#home-news-grid .news-card-actions .btn-sm{height:34px!important;min-height:34px!important;font-size:0.75rem!important;padding:0 10px!important}
+#home-news-grid .news-card-actions .btn-wa-share,#home-news-grid .news-card-actions .btn-ico-action{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important}
+.home-news-mob-more-wrap{display:flex!important;justify-content:center!important;margin-top:10px!important}
+.home-news-mob-more-wrap .btn-sm{height:38px!important;min-height:38px!important;padding:0 18px!important;border-radius:99px!important;font-weight:800!important}
+#modal-ramadan-plan .modal-head h3{font-size:0.96rem!important}
+#modal-ramadan-plan #lbl-ramadan-modal-title{white-space:normal!important;line-height:1.25!important}
 }
 }
 

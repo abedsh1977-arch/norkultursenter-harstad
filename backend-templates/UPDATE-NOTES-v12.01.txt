@@ -1,0 +1,49 @@
+NOR KULTURSENTER — DESKTOP LANTERNS & ADMIN MOBILE PREVIEW CASCADE FIX + UNIFIED SITE-WIDE BUTTON SIZING SYSTEM + 100% 9-LANGUAGE PARITY + SMART CONCISE MOBILE LAYOUT (v12.01)
+==================================================================================================================================================================================
+Total files: 29 (delta over v12.00; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is fixed & upgraded in v12.01:
+ 1. FIXED OVERSIZED DESKTOP HANGING LANTERNS & ADMIN 390px MOBILE PREVIEW (css/nks-seasonal-themes.css + css/nks-overrides.css):
+    - Resolved CSS @layer cascade override against unlayered `img { height: auto; }` in `css/styles.css` by enforcing proportional `!important` heights on `.spo-orn` (108px/78px wide desktop, 84px <=1380px, 58px/42px mobile), `.amp-ban-crescent` (24px), `.adm-mob-phone-shell .amp-orn-pair img` (36px/26px; small 26px/18px; eid 30px/22px), `.amp-cap`, `.amp-brand img`, `.amp-pc-ram-btn img`, and all inline icon/watermark images.
+ 2. FIXED DEAD `.theme-toggle-btn` SELECTOR & UNIFIED SITE-WIDE BUTTON SIZING/ALIGNMENT SYSTEM (css/nks-overrides.css + css/nks-seasonal-themes.css + js/app.js):
+    - Corrected all 5 dead `.theme-toggle-btn` selectors to `.btn-theme-toggle` (restoring light-theme contrast on pearl_gold, sage_zellige, eid_rosegold and mobile sizing).
+    - Unified exact heights, border-radii, and baselines across all 6 UI zones: Header actions (36px desktop / 34px mobile), All Modal headers (36px / 34px including framed WhatsApp pill & 36px close button), Wisdom actions (34px pill), News & Occasion card actions (34px / 38px mobile), Prayer ICS button (44px), and Admin tabs (36px).
+    - Freed `#modal-ramadan-plan` mobile header so the full timetable title displays clearly without awkward truncation.
+ 3. 100% 9-LANGUAGE TRANSLATION PARITY COMPLETION (js/seasonal-reminders-data.js + js/admin-mod-governance.js + js/admin-mod-content.js + js/app.js + js/greetings-page.js):
+    - Natively localized all 59 seasonal reminder `ref` citations across Somali, Turkish, Kurdish, Urdu, Dari/Persian, and Pashto.
+    - Replaced all 4 binary `isAr` strings, hardcoded `Fajr/Maghrib/Isha` mini-preview labels, and hardcoded `AH` badge with complete 9-language dictionaries.
+    - Dynamically localized all static HTML `title` & `aria-label` attributes in `index.html` inside `applyLanguage()` and localized `document.title` in `greetings.html`.
+ 4. SMART CONCISE MOBILE VIEW (<= 680px) (css/nks-overrides.css + js/app.js):
+    - Horizontal scroll-snap carousels (`82%` peek) for Pillars & Social Occasions, cutting vertical phone scrolling nearly in half.
+    - Sleek compact horizontal News cards on mobile showing first 3 articles with a 9-language '+3 Show more / Show fewer' toggle button.
+    - Compact equal-height `3x2` Quick Icons grid on mobile + enlarged touch targets (`34-38px`).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/nks-seasonal-themes.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/seasonal-reminders-data.js
+ [MOD] js/sw-register.js
