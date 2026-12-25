@@ -1,0 +1,41 @@
+NOR KULTURSENTER — EXPERT AUDIT UPGRADES PHASE 2: EXPIRED DEALS 1-TAP ARCHIVE + IDLE-LOAD PWA-INSTALL + SW INTEGRITY CI GUARD #20 (v12.09)
+============================================================================================================================================
+Total files: 28 (delta over v12.08; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is included in v12.09:
+ 1. EXPIRED LOCAL DEALS SCANNER & 1-TAP ARCHIVE IN ADMIN PANEL (js/admin-mod-governance.js):
+    - Automatically flags active local deals whose `endDate` has passed with a clear 9-language `⚠️ Expired` badge.
+    - Added `#dl-archive-expired` (`🧹 Archive expired deals`, 9 languages) to deactivate & hide all expired deals in 1 tap with immediate Firestore `pushNow(['settings'])`.
+ 2. CRITICAL-PATH SCRIPT OFFLOADING (index.html + js/boot-init.js):
+    - Moved `js/pwa-install.js` (26.5 KB) off the initial HTML `<script>` chain to `requestIdleCallback` after `window.load`, keeping initial mobile boot leaner with zero risk to core closures.
+ 3. SERVICE WORKER INTEGRITY CI GUARD #20 (scripts/qa-predeploy.mjs):
+    - Added Check #20 verifying `sw.js` is non-empty (`> 2000 B`) and its cache name matches `version.json` before every deploy.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-seasonal-themes.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs

@@ -571,6 +571,22 @@ try {
   errors.push(`Check #19 seasonal reminders audit failed: ${e.message}`);
 }
 
+
+// 20. Service Worker Integrity & Cache Version Parity Guard (prevents 0-byte sw.js regression!)
+try {
+  const swPath = path.join(ROOT, 'sw.js');
+  const verPath = path.join(ROOT, 'version.json');
+  if (!fs.existsSync(swPath) || fs.statSync(swPath).size < 2000) {
+    errors.push('sw.js is missing or truncated (< 2000 bytes)!');
+  } else if (fs.existsSync(verPath)) {
+    const vj = JSON.parse(fs.readFileSync(verPath, 'utf8'));
+    const swC = fs.readFileSync(swPath, 'utf8');
+    if (vj.cache && !swC.includes(vj.cache)) errors.push(`sw.js cache name does not match version.json (${vj.cache})!`);
+  }
+} catch (e) {
+  errors.push(`Check #20 SW guard failed: ${e.message}`);
+}
+
 if (errors.length) {
   console.error('❌ Pre-deploy QA FAILED:\n - ' + errors.join('\n - '));
   process.exit(1);
