@@ -378,7 +378,7 @@
 
     body.innerHTML = `
       <div class="pwa-hero-row">
-        <img src="images/icon-192.png?v=11.95" alt="Nor Kultursenter" class="pwa-hero-icon" width="72" height="72" />
+        <img src="images/icon-192.png?v=11.96" alt="Nor Kultursenter" class="pwa-hero-icon" width="72" height="72" />
         <div class="pwa-hero-copy">
           <strong>Nor Kultursenter</strong>
           <p>${esc(L.subtitle)}</p>

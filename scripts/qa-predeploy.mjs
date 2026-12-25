@@ -513,7 +513,7 @@ for (const cssRel of ['css/styles.css', 'css/nks-overrides.css', 'css/print.css'
           if (corpus.includes(`"${stem}"`) || corpus.includes(`'${stem}'`)) used = true;
         }
         if (!used && /^(?:prayer|wudu)-poster-[a-z]{2}\.webp$/.test(ent.name)) used = true;
-        if (!used && /^(?:ramadan-icon|eid-ornament)-[1-4]\.webp$/.test(ent.name)) used = true;
+        if (!used && /^(?:ramadan-icon-(?:[1-9]|10)|eid-ornament-[1-4])\.webp$/.test(ent.name)) used = true;
         if (!used && /^ramadan-lantern-gold-[12]\.webp$/.test(ent.name)) used = true;
         if (!used && /^callig-(?:ramadan|eid)-[a-z]{2}\.webp$/.test(ent.name)) used = true;
         if (!used && /^wordmark-(?:ar|latin|ur|fa|ps)\.webp$/.test(ent.name)) used = true;
@@ -526,6 +526,17 @@ for (const cssRel of ['css/styles.css', 'css/nks-overrides.css', 'css/print.css'
       console.warn(`⚠️ Unused legacy images detected (${unusedFound.length}) — run 'node scripts/cleanup-unused-images.mjs' to prune:\n - ` + unusedFound.join('\n - '));
     }
   }
+}
+
+
+// 18. Banner Trim & 10-Icon Asset Integrity Guard
+for (const tk of ['navy', 'emerald', 'pearl', 'eid', 'ruby', 'lapis', 'bronze', 'sage', 'amethyst', 'rosegold']) {
+  const tp = path.join(ROOT, `images/banner-trim-${tk}.webp`);
+  if (!fs.existsSync(tp) || fs.statSync(tp).size < 400) errors.push(`Missing/empty banner trim: images/banner-trim-${tk}.webp`);
+}
+for (let ic = 1; ic <= 10; ic++) {
+  const ip = path.join(ROOT, `images/ramadan-icon-${ic}.webp`);
+  if (!fs.existsSync(ip) || fs.statSync(ip).size < 2000) errors.push(`Missing/empty Ramadan icon: images/ramadan-icon-${ic}.webp`);
 }
 
 if (errors.length) {

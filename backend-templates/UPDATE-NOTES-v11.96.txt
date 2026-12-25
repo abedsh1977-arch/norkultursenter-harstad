@@ -1,0 +1,60 @@
+NOR KULTURSENTER — 6 NEW 3D TIMETABLE/EID ICONS (10 TOTAL) + PIXEL-VERIFIED SEAMLESS BANNER TOP/BOTTOM TRIMS (DESKTOP & MOBILE) + UPGRADED ISLAMIC FOOTER FRIEZE + LIGHT-THEME FOOTER AAA FIXES + SOFT LIGHT-MODE SEASONAL TINTS + CUSTOM CARD BG PREVIEW & KB SIZE (v11.96)
+============================================================================================================================================================================================================================================================================
+Total files: 44 (delta over v11.95; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is fixed & upgraded in v11.96:
+ 1. FIXED ALL 10 BANNER TOP & BOTTOM BORDER TRIMS (`images/banner-trim-*.webp`) + MOBILE FIT:
+    - Root cause fixed: re-extracted all 6 new theme trims from their TRUE RGB-verified 2048x512 master banners (`ruby`, `lapis`, `bronze`, `sage`, `amethyst`, `rosegold`) and added smooth inner-edge alpha feathering across all 10 trims so every border melts invisibly into its banner gradient on both desktop and mobile (`<= 768px` & `<= 440px`) with exact `10.5%-11.5%` frame alignment.
+ 2. 6 NEW 3D SCULPTED IMSAKIYA / EID ICONS (`images/ramadan-icon-{5..10}.webp` — 10 TOTAL IN ADMIN PANEL):
+    - Added matching 3D icons for Alhambra Ruby (#5), Damascus Lapis (#6), Mamluk Bronze (#7), Sage Zellige (#8), Eid Amethyst (#9), & Eid Pearl Rose-Gold (#10), wired cleanly across js/auth-admin.js, js/app.js, js/admin-mod-governance.js (5-column desktop / touch-scroll mobile picker), & scripts/qa-predeploy.mjs (Check #18).
+ 3. UPGRADED CRISP GEOMETRIC ISLAMIC FRIEZE AT TOP OF FOOTER + LIGHT-THEME FOOTER TEXT AAA:
+    - Replaced faint/dashed `.site-footer::after` with a crisp `14px` geometric diamond-and-star SVG frieze colored per theme (`gold`, `silver`, `bronze`, `sage`, `rose-burgundy`).
+    - Fixed all 4 missing light-theme footer/header selectors on `sage_zellige` & `eid_rosegold` (`.footer-meta-list li`, `.footer-link-btn`, `.footer-bottom`, `.btn-footer-install`, `.brand-name`) raising contrast from ~1.2:1 to 11.9-13.8:1 AAA.
+ 4. ACCEPTED PROPOSALS — SOFT LIGHT-MODE SEASONAL CARD TINTS + CUSTOM CARD BG THUMBNAIL/KB/DELETE:
+    - Added gentle daytime `--lt-tint`, `--lt-brd`, and `--lt-acc` styling for cards & active filter pills across all 10 themes (all >= 7.0:1 AAA).
+    - Added thumbnail preview, exact WebP file size in KB, and clear `🗑️` delete button for custom Greeting Card backgrounds in Admin Settings (9/9 languages).
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] images/banner-trim-amethyst.webp
+ [MOD] images/banner-trim-bronze.webp
+ [MOD] images/banner-trim-eid.webp
+ [MOD] images/banner-trim-emerald.webp
+ [MOD] images/banner-trim-lapis.webp
+ [MOD] images/banner-trim-navy.webp
+ [MOD] images/banner-trim-pearl.webp
+ [MOD] images/banner-trim-rosegold.webp
+ [MOD] images/banner-trim-ruby.webp
+ [MOD] images/banner-trim-sage.webp
+ [NEW] images/ramadan-icon-10.webp
+ [NEW] images/ramadan-icon-5.webp
+ [NEW] images/ramadan-icon-6.webp
+ [NEW] images/ramadan-icon-7.webp
+ [NEW] images/ramadan-icon-8.webp
+ [NEW] images/ramadan-icon-9.webp
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] scripts/qa-predeploy.mjs
