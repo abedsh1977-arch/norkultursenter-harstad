@@ -9,7 +9,7 @@
    language or automatic CC subtitles, strictly CSP-safe (zero inline handlers).
    ========================================================================== */
 (function () {
-  const VERSION_TAG = "?v=12.02";
+  const VERSION_TAG = "?v=12.03";
   const IG_BOOKLET_LBL_9 = {
     nb: "📖 A4-hefte",
     en: "📖 A4 Booklet",

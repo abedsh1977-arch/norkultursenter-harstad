@@ -1,0 +1,40 @@
+NOR KULTURSENTER — RESTORED VERTICAL STACKED MOBILE LAYOUT FOR PILLARS & SOCIAL OCCASIONS + ADMIN HORIZONTAL SCROLL FADE INDICATOR (v12.03)
+==============================================================================================================================================
+Total files: 28 (delta over v12.02; strictly < 100 GitHub limit; preserves js/firebase-sync.js!)
+
+What is updated in v12.03:
+ 1. RESTORED VERTICAL STACKED MOBILE LAYOUT FOR PILLARS & SOCIAL OCCASIONS (css/nks-overrides.css + js/app.js):
+    - Reverted `#section-pillars .pillars-grid` & `#greetings-section .occasions-grid` on mobile (`<= 680px`) back to clean vertical `1fr` stacking so every card is immediately visible while scrolling down without hidden off-screen cards.
+ 2. ADMIN PANEL MOBILE HORIZONTAL SCROLL FADE INDICATOR (css/nks-overrides.css):
+    - Added a subtle RTL/LTR edge fade mask on `#modal-admin-panel .admin-tabs`, `.adm-theme-swatch-grid`, and `#set-ram-icon-picker` on mobile (`<= 680px`) so admins visually see more options to scroll.
+ 3. DIRECT IMAGE SHARE IN GREETING STUDIO FULLSCREEN PREVIEW:
+    - Confirmed `#btn-gs-fs-share` (Web Share API direct PNG share to WhatsApp/Telegram) is active inside the Greeting Studio fullscreen preview modal.
+
+Included files:
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] manifest.json
+ [MOD] sw.js
+ [MOD] version.json
+ [MOD] css/nks-overrides.css
+ [MOD] css/nks-seasonal-themes.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
