@@ -1030,7 +1030,7 @@
                 <div class="amp-banner" id="amp-banner" style="display:none;">
                   <img src="images/banner-cap-navy-l.webp?v=12.22" id="amp-cap-l" class="amp-cap is-l" alt="" />
                   <img src="images/banner-cap-navy-r.webp?v=12.22" id="amp-cap-r" class="amp-cap is-r" alt="" />
-                  <div class="amp-banner-txt"><div class="amp-banner-callig-row"><img src="images/ramadan-crescent-karem-gold.webp?v=12.22" id="amp-ban-crescent" class="amp-ban-crescent" alt="رمضان كريم" width="24" height="26" /><span class="ram-sb-callig-mask is-amp-callig" id="amp-ban-callig" aria-hidden="true"></span><span class="ram-sb-eid-callig-mask is-amp-callig" id="amp-ban-eid-callig" aria-hidden="true"></span></div><strong id="amp-ban-title">مبارك عليكم الشهر</strong><span class="nks-wordmark-mask is-amp-sub-wm" aria-hidden="true"></span></div>
+                  <div class="amp-banner-txt"><div class="amp-banner-callig-row"><img src="images/ramadan-crescent-karem-gold.webp?v=12.22" id="amp-ban-crescent" class="amp-ban-crescent" alt="رمضان كريم" width="24" height="26" /><span class="ram-sb-callig-mask is-amp-callig" id="amp-ban-callig" aria-hidden="true"></span><span class="ram-sb-eid-callig-mask is-amp-callig" id="amp-ban-eid-callig" aria-hidden="true"></span><span class="civic-callig-mask is-ny-mask is-amp-callig" id="amp-ban-ny-callig" style="display:none;" aria-hidden="true"></span><span class="civic-callig-mask is-mai-mask is-amp-callig" id="amp-ban-mai-callig" style="display:none;" aria-hidden="true"></span></div><strong id="amp-ban-title">مبارك عليكم الشهر</strong><span class="nks-wordmark-mask is-amp-sub-wm" aria-hidden="true"></span></div>
                 </div>
                 <div class="amp-orn-stage" id="amp-orn-stage" style="display:none;">
                   <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=12.22" id="amp-o1" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=12.22" id="amp-o2" alt="" /></div>
@@ -1818,11 +1818,17 @@
       const sel17 = document.querySelector('input[name="set-17mai-icon-radio"]:checked')?.value || "1";
       const selNy = document.querySelector('input[name="set-newyear-icon-radio"]:checked')?.value || "1";
       const isLightPrevTh = (th === "pearl_gold" || th === "sage_zellige" || th === "eid_rosegold");
-      const capMap = { navy_royal: "navy", emerald_light: "emerald", pearl_gold: "pearl", alhambra_ruby: "ruby", damascus_lapis: "lapis", mamluk_bronze: "bronze", sage_zellige: "sage", eid_emerald: "eid", eid_amethyst: "amethyst", eid_rosegold: "rosegold" };
+      const capMap = { navy_royal: "navy", emerald_light: "emerald", pearl_gold: "pearl", alhambra_ruby: "ruby", damascus_lapis: "lapis", mamluk_bronze: "bronze", sage_zellige: "sage", eid_emerald: "eid", eid_amethyst: "amethyst", eid_rosegold: "rosegold", national_17mai: "17mai", national_17mai_gold: "17mai", national_17mai_ivory: "17mai", new_year_gold: "newyear", new_year_indigo: "newyear", new_year_pearl: "newyear" };
       if (ban) {
         ban.style.display = (th !== "off" && !purePal) ? "flex" : "none";
         ban.classList.toggle("is-ramadan-callig", th !== "off" && !isEid && !isCivic);
         ban.classList.toggle("is-eid-callig", isEid);
+        ban.classList.toggle("is-ny-callig", isNewYear);
+        ban.classList.toggle("is-mai-callig", is17Mai);
+        const ampNyC = document.getElementById("amp-ban-ny-callig");
+        const ampMaiC = document.getElementById("amp-ban-mai-callig");
+        if (ampNyC) ampNyC.style.display = isNewYear ? "inline-block" : "none";
+        if (ampMaiC) ampMaiC.style.display = is17Mai ? "inline-block" : "none";
         const ampCr = document.getElementById("amp-ban-crescent");
         if (ampCr) {
           ampCr.style.display = (th !== "off" && !isEid && !isCivic) ? "" : "none";
@@ -1830,9 +1836,9 @@
           const usePCr = (isLightPrevTh && curMode === "light");
           ampCr.src = usePCr ? "images/ramadan-crescent-karem-pearl.webp?v=12.22" : "images/ramadan-crescent-karem-gold.webp?v=12.22";
         }
-        if (capL) capL.style.display = (!isCivic && th !== "off" && capMap[th]) ? "" : "none";
-        if (capR) capR.style.display = (!isCivic && th !== "off" && capMap[th]) ? "" : "none";
-        if (th !== "off" && !isCivic && capMap[th]) {
+        if (capL) capL.style.display = (th !== "off" && capMap[th]) ? "" : "none";
+        if (capR) capR.style.display = (th !== "off" && capMap[th]) ? "" : "none";
+        if (th !== "off" && capMap[th]) {
           if (capL) capL.src = `images/banner-cap-${capMap[th]}-l.webp?v=12.22`;
           if (capR) capR.src = `images/banner-cap-${capMap[th]}-r.webp?v=12.22`;
         }

@@ -10322,16 +10322,16 @@
     stage.innerHTML = `<svg class="pcs-arc-svg" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <defs>
         <radialGradient id="pcsSkyDome" cx="50%" cy="76%" r="74%">
-          <stop offset="0%" stop-color="var(--nks-arc-dome-0, #1f4d78)" stop-opacity="0.96"/>
-          <stop offset="55%" stop-color="var(--nks-arc-dome-1, #0d2948)" stop-opacity="0.98"/>
-          <stop offset="100%" stop-color="var(--nks-arc-dome-2, #061426)" stop-opacity="1"/>
+          <stop offset="0%" class="nks-dome-stop-0" stop-opacity="0.96"/>
+          <stop offset="55%" class="nks-dome-stop-1" stop-opacity="0.98"/>
+          <stop offset="100%" class="nks-dome-stop-2" stop-opacity="1"/>
         </radialGradient>
         <linearGradient id="pcsBrassBand" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="var(--nks-arc-gold-0, #d4a84e)"/><stop offset="28%" stop-color="var(--nks-arc-gold-1, #fff3c4)"/><stop offset="50%" stop-color="#ffffff"/><stop offset="72%" stop-color="var(--nks-arc-gold-1, #fff3c4)"/><stop offset="100%" stop-color="var(--nks-arc-gold-0, #d4a84e)"/>
+          <stop offset="0%" class="nks-gold-stop-0"/><stop offset="28%" class="nks-gold-stop-1"/><stop offset="50%" class="nks-gold-stop-peak"/><stop offset="72%" class="nks-gold-stop-1"/><stop offset="100%" class="nks-gold-stop-0"/>
         </linearGradient>
         <linearGradient id="pcsFjordMtn" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="var(--nks-arc-mtn-0, #2c4c6e)" stop-opacity="0.9"/>
-          <stop offset="100%" stop-color="var(--nks-arc-mtn-1, #091d33)" stop-opacity="0.98"/>
+          <stop offset="0%" class="nks-mtn-stop-0" stop-opacity="0.9"/>
+          <stop offset="100%" class="nks-mtn-stop-1" stop-opacity="0.98"/>
         </linearGradient>
         <clipPath id="pcsDomeClip">
           <path d="M 14 116 A 146 106 0 0 1 306 116 L 306 148 L 14 148 Z"/>
@@ -10347,7 +10347,7 @@
       </g>
       <g clip-path="url(#pcsDomeClip)">
         <path d="M 14 116 L 54 98 L 88 106 L 124 90 L 154 108 L 180 100 L 214 89 L 252 102 L 284 94 L 306 116 Z" fill="url(#pcsFjordMtn)"/>
-        <rect x="14" y="116" width="292" height="32" fill="var(--nks-arc-sub-fill, #061629)" opacity="0.88"/>
+        <rect x="14" y="116" width="292" height="32" class="nks-arc-sub-rect" opacity="0.88"/>
       </g>
       <path d="M 24 116 A 136 102 0 0 1 296 116" fill="none" stroke="url(#pcsBrassBand)" stroke-width="8" stroke-linecap="round" opacity="0.28"/>
       <path d="M 24 116 A 136 102 0 0 1 296 116" fill="none" stroke="url(#pcsBrassBand)" stroke-width="2"/>

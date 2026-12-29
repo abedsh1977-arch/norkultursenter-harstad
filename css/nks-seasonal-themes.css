@@ -588,106 +588,236 @@ html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .civic-
   opacity: 0.72 !important;
 }
 
-/* 3. Unified 16-Theme Sun Arc, Watermark & Mosque TV Variables */
+/* 3. EXACT 16-Theme Sun Arc (.prayer-celestial-strip + .nks-sun-arc-box + SVG Dome), Watermark & Mosque TV Tokens */
 html[data-ramadan-theme] {
-  --nks-sun-arc-bg: radial-gradient(circle at 50% 95%, rgba(201, 151, 56, 0.24), rgba(9, 25, 48, 0.94) 72%);
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 92%, rgba(201, 151, 56, 0.20) 0%, rgba(9, 25, 48, 0.94) 72%);
+  --nks-sun-arc-border: rgba(229, 193, 108, 0.56);
+  --nks-sun-arc-ink: #f6dc9b;
+  --nks-pcs-alt-ink: #ffffff;
+  --nks-pcs-chip-bg: rgba(201, 151, 56, 0.18);
   --nks-wm-grad: linear-gradient(135deg, #fff6d4 0%, #ebd083 55%, #d4a84e 100%);
   --nks-callig-grad: linear-gradient(135deg, #fff8dc 0%, #f5d47a 52%, #d4a032 100%);
 }
-html[data-ramadan-theme="navy_royal"],
-html[data-ramadan-theme="damascus_lapis"],
-html[data-ramadan-theme="new_year_gold"] {
-  --nks-sun-arc-bg: radial-gradient(circle at 50% 95%, rgba(242, 208, 122, 0.24), rgba(8, 22, 42, 0.95) 72%);
-  --nks-arc-dome-0: #1e4b7a; --nks-arc-dome-1: #0c2544; --nks-arc-dome-2: #061324;
-  --nks-arc-mtn-0: #294c73; --nks-arc-mtn-1: #081a30; --nks-arc-sub-fill: #051224;
+
+/* 1. Royal Navy (navy_royal) */
+html[data-ramadan-theme="navy_royal"] {
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 92%, rgba(212, 168, 78, 0.20) 0%, rgba(7, 21, 42, 0.96) 72%), linear-gradient(180deg, #061326 0%, #0d2444 100%);
+  --nks-sun-arc-border: rgba(212, 168, 78, 0.62);
+  --nks-arc-dome-0: #1b4470; --nks-arc-dome-1: #0c2342; --nks-arc-dome-2: #061326;
+  --nks-arc-mtn-0: #284b73; --nks-arc-mtn-1: #081a30; --nks-arc-sub-fill: #051122;
   --mtv-bg: radial-gradient(circle at 50% 0%, #153a66 0%, #071729 68%, #040d18 100%);
-  --mtv-head-bg: #081b33; --mtv-head-ink: #f6dc9b; --mtv-border: rgba(242, 208, 122, 0.56);
+  --mtv-head-bg: #081b33; --mtv-head-ink: #f6dc9b; --mtv-border: rgba(212, 168, 78, 0.56);
 }
-html[data-ramadan-theme="emerald_light"],
+
+/* 2. Damascus Lapis (damascus_lapis) */
+html[data-ramadan-theme="damascus_lapis"] {
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 92%, rgba(219, 234, 254, 0.20) 0%, rgba(11, 32, 62, 0.96) 72%), linear-gradient(180deg, #0a1e3b 0%, #184479 100%);
+  --nks-sun-arc-border: rgba(203, 213, 225, 0.62);
+  --nks-arc-dome-0: #245a99; --nks-arc-dome-1: #133969; --nks-arc-dome-2: #0a1f3d;
+  --nks-arc-mtn-0: #31649e; --nks-arc-mtn-1: #0e294d; --nks-arc-sub-fill: #081b36;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #1b4b85 0%, #0d2444 68%, #071529 100%);
+  --mtv-head-bg: #0b203e; --mtv-head-ink: #dbeafe; --mtv-border: rgba(203, 213, 225, 0.56);
+}
+
+/* 3. Ramadan Emerald (emerald_light) */
+html[data-ramadan-theme="emerald_light"] {
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 92%, rgba(212, 168, 78, 0.20) 0%, rgba(7, 44, 27, 0.96) 72%), linear-gradient(180deg, #062617 0%, #0e4c30 100%);
+  --nks-sun-arc-border: rgba(212, 168, 78, 0.62);
+  --nks-arc-dome-0: #166b46; --nks-arc-dome-1: #0b3f28; --nks-arc-dome-2: #052115;
+  --nks-arc-mtn-0: #1f734e; --nks-arc-mtn-1: #08301e; --nks-arc-sub-fill: #041c11;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #0f5436 0%, #06291a 68%, #03170e 100%);
+  --mtv-head-bg: #072c1b; --mtv-head-ink: #f6dc9b; --mtv-border: rgba(212, 168, 78, 0.56);
+}
+
+/* 4. Eid Emerald-Teal (eid_emerald) */
 html[data-ramadan-theme="eid_emerald"] {
-  --nks-sun-arc-bg: radial-gradient(circle at 50% 95%, rgba(52, 211, 153, 0.22), rgba(5, 36, 28, 0.95) 72%);
-  --nks-arc-dome-0: #12614b; --nks-arc-dome-1: #07382b; --nks-arc-dome-2: #041f18;
-  --nks-arc-mtn-0: #1c6b54; --nks-arc-mtn-1: #062b21; --nks-arc-sub-fill: #041c15;
-  --mtv-bg: radial-gradient(circle at 50% 0%, #0e523e 0%, #05261d 68%, #031712 100%);
-  --mtv-head-bg: #052b21; --mtv-head-ink: #fde68a; --mtv-border: rgba(246, 220, 155, 0.54);
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 92%, rgba(229, 193, 108, 0.22) 0%, rgba(4, 51, 46, 0.96) 72%), linear-gradient(180deg, #032b27 0%, #0a5850 100%);
+  --nks-sun-arc-border: rgba(229, 193, 108, 0.64);
+  --nks-arc-dome-0: #107368; --nks-arc-dome-1: #074740; --nks-arc-dome-2: #032622;
+  --nks-arc-mtn-0: #197a6f; --nks-arc-mtn-1: #053630; --nks-arc-sub-fill: #031f1c;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #0c5e55 0%, #042e29 68%, #021a17 100%);
+  --mtv-head-bg: #04332e; --mtv-head-ink: #fde68a; --mtv-border: rgba(229, 193, 108, 0.58);
 }
-html[data-ramadan-theme="alhambra_ruby"],
-html[data-ramadan-theme="national_17mai_gold"] {
-  --nks-sun-arc-bg: radial-gradient(circle at 50% 95%, rgba(242, 204, 114, 0.24), rgba(56, 8, 22, 0.95) 72%);
-  --nks-arc-dome-0: #6e162c; --nks-arc-dome-1: #3d0917; --nks-arc-dome-2: #21040c;
-  --nks-arc-mtn-0: #7a2238; --nks-arc-mtn-1: #2e0711; --nks-arc-sub-fill: #1c030a;
-  --mtv-bg: radial-gradient(circle at 50% 0%, #5c1225 0%, #2a0610 68%, #180308 100%);
-  --mtv-head-bg: #320813; --mtv-head-ink: #f6dc9b; --mtv-border: rgba(242, 204, 114, 0.56);
+
+/* 5. Alhambra Ruby (alhambra_ruby) */
+html[data-ramadan-theme="alhambra_ruby"] {
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 92%, rgba(229, 193, 108, 0.22) 0%, rgba(41, 5, 17, 0.96) 72%), linear-gradient(180deg, #24040e 0%, #4d0b1e 100%);
+  --nks-sun-arc-border: rgba(212, 168, 78, 0.64);
+  --nks-arc-dome-0: #731430; --nks-arc-dome-1: #420919; --nks-arc-dome-2: #22040d;
+  --nks-arc-mtn-0: #821d3b; --nks-arc-mtn-1: #300612; --nks-arc-sub-fill: #1c030a;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #5c1026 0%, #2b0611 68%, #170309 100%);
+  --mtv-head-bg: #2e0613; --mtv-head-ink: #f6dc9b; --mtv-border: rgba(212, 168, 78, 0.58);
 }
+
+/* 6. Mamluk Bronze (mamluk_bronze) */
 html[data-ramadan-theme="mamluk_bronze"] {
-  --nks-sun-arc-bg: radial-gradient(circle at 50% 95%, rgba(229, 184, 105, 0.24), rgba(46, 25, 11, 0.95) 72%);
-  --nks-arc-dome-0: #6b411c; --nks-arc-dome-1: #3b210c; --nks-arc-dome-2: #211105;
-  --nks-arc-mtn-0: #784b24; --nks-arc-mtn-1: #2b1708; --nks-arc-sub-fill: #1c0e04;
-  --mtv-bg: radial-gradient(circle at 50% 0%, #593516 0%, #2b1709 68%, #180c04 100%);
-  --mtv-head-bg: #301a0a; --mtv-head-ink: #f6dc9b; --mtv-border: rgba(229, 184, 105, 0.54);
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 92%, rgba(244, 200, 100, 0.24) 0%, rgba(46, 24, 11, 0.96) 72%), linear-gradient(180deg, #291509 0%, #61381c 100%);
+  --nks-sun-arc-border: rgba(228, 180, 80, 0.64);
+  --nks-arc-dome-0: #7a4822; --nks-arc-dome-1: #472710; --nks-arc-dome-2: #241307;
+  --nks-arc-mtn-0: #8a5429; --nks-arc-mtn-1: #331b0a; --nks-arc-sub-fill: #1e0f05;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #63391a 0%, #2e180b 68%, #1a0d05 100%);
+  --mtv-head-bg: #301a0b; --mtv-head-ink: #f6dc9b; --mtv-border: rgba(228, 180, 80, 0.58);
 }
-html[data-ramadan-theme="eid_amethyst"],
-html[data-ramadan-theme="new_year_indigo"] {
-  --nks-sun-arc-bg: radial-gradient(circle at 50% 95%, rgba(196, 181, 253, 0.22), rgba(24, 11, 46, 0.95) 72%);
-  --nks-arc-dome-0: #43226e; --nks-arc-dome-1: #231040; --nks-arc-dome-2: #120724;
-  --nks-arc-mtn-0: #522c82; --nks-arc-mtn-1: #1a0b30; --nks-arc-sub-fill: #0f061f;
-  --mtv-bg: radial-gradient(circle at 50% 0%, #371c5c 0%, #180b2e 68%, #0d051a 100%);
-  --mtv-head-bg: #1e0e38; --mtv-head-ink: #f6dc9b; --mtv-border: rgba(227, 185, 99, 0.56);
+
+/* 7. Eid Amethyst (eid_amethyst) */
+html[data-ramadan-theme="eid_amethyst"] {
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 92%, rgba(245, 216, 139, 0.22) 0%, rgba(36, 9, 41, 0.96) 72%), linear-gradient(180deg, #200724 0%, #48134a 100%);
+  --nks-sun-arc-border: rgba(229, 193, 108, 0.64);
+  --nks-arc-dome-0: #611b63; --nks-arc-dome-1: #380d3b; --nks-arc-dome-2: #1c061f;
+  --nks-arc-mtn-0: #702373; --nks-arc-mtn-1: #29092b; --nks-arc-sub-fill: #17041a;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #4d144f 0%, #240928 68%, #130417 100%);
+  --mtv-head-bg: #26092b; --mtv-head-ink: #fde68a; --mtv-border: rgba(229, 193, 108, 0.58);
 }
+
+/* 8. 17. mai Classic Royal (national_17mai) */
 html[data-ramadan-theme="national_17mai"] {
-  --nks-sun-arc-bg: radial-gradient(circle at 50% 95%, rgba(186, 12, 47, 0.28), rgba(0, 32, 91, 0.94) 72%);
-  --nks-arc-dome-0: #0e3a82; --nks-arc-dome-1: #00205b; --nks-arc-dome-2: #001236;
-  --nks-arc-mtn-0: #8f112b; --nks-arc-mtn-1: #001845; --nks-arc-sub-fill: #001030;
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 92%, rgba(186, 12, 47, 0.26) 0%, rgba(0, 27, 77, 0.96) 72%), linear-gradient(180deg, #001845 0%, #0b2d6b 65%, #5c0a1f 100%);
+  --nks-sun-arc-border: rgba(246, 220, 155, 0.62);
+  --nks-arc-dome-0: #11408c; --nks-arc-dome-1: #042159; --nks-arc-dome-2: #001236;
+  --nks-arc-mtn-0: #91102a; --nks-arc-mtn-1: #021842; --nks-arc-sub-fill: #001030;
   --mtv-bg: radial-gradient(circle at 50% 0%, #0b3375 0%, #001b4d 68%, #000f2e 100%);
   --mtv-head-bg: #00205b; --mtv-head-ink: #fff8e6; --mtv-border: rgba(246, 220, 155, 0.62);
 }
-html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]),
-html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]),
-html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]),
-html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]),
-html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) {
-  --nks-sun-arc-bg: radial-gradient(circle at 50% 95%, rgba(201, 151, 56, 0.16), rgba(252, 250, 243, 0.96) 74%);
+
+/* 9. 17. mai Crimson & Gold (national_17mai_gold) */
+html[data-ramadan-theme="national_17mai_gold"] {
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 92%, rgba(242, 204, 114, 0.26) 0%, rgba(82, 8, 25, 0.96) 72%), linear-gradient(180deg, #470716 0%, #691426 60%, #52330a 100%);
+  --nks-sun-arc-border: rgba(242, 204, 114, 0.68);
+  --nks-arc-dome-0: #801b30; --nks-arc-dome-1: #520b1b; --nks-arc-dome-2: #2b050d;
+  --nks-arc-mtn-0: #8c5a18; --nks-arc-mtn-1: #3b0813; --nks-arc-sub-fill: #24040b;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #691426 0%, #3b0713 68%, #21030a 100%);
+  --mtv-head-bg: #470716; --mtv-head-ink: #f6dc9b; --mtv-border: rgba(242, 204, 114, 0.62);
+}
+
+/* 10. 17. mai Ivory Header + Royal Flag Prayer Card (national_17mai_ivory) */
+html[data-ramadan-theme="national_17mai_ivory"] {
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 92%, rgba(212, 168, 78, 0.22) 0%, rgba(0, 32, 91, 0.96) 72%), linear-gradient(180deg, #001c52 0%, #10356e 64%, #6e0b20 100%);
+  --nks-sun-arc-border: rgba(212, 168, 78, 0.68);
+  --nks-arc-dome-0: #16448a; --nks-arc-dome-1: #07245c; --nks-arc-dome-2: #021438;
+  --nks-arc-mtn-0: #8a1029; --nks-arc-mtn-1: #051c47; --nks-arc-sub-fill: #021130;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #10356e 0%, #00205b 68%, #001133 100%);
+  --mtv-head-bg: #00205b; --mtv-head-ink: #fff8e6; --mtv-border: rgba(212, 168, 78, 0.64);
+}
+
+/* 11. New Year Obsidian & Gold (new_year_gold) */
+html[data-ramadan-theme="new_year_gold"] {
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 92%, rgba(242, 208, 122, 0.24) 0%, rgba(11, 13, 20, 0.96) 72%), linear-gradient(180deg, #0a0c12 0%, #1c170d 62%, #33260b 100%);
+  --nks-sun-arc-border: rgba(242, 208, 122, 0.68);
+  --nks-arc-dome-0: #423314; --nks-arc-dome-1: #1e1910; --nks-arc-dome-2: #0b0d14;
+  --nks-arc-mtn-0: #59441a; --nks-arc-mtn-1: #17130c; --nks-arc-sub-fill: #090a0f;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #2e2410 0%, #12110e 68%, #08090d 100%);
+  --mtv-head-bg: #14120d; --mtv-head-ink: #f6dc9b; --mtv-border: rgba(242, 208, 122, 0.64);
+}
+
+/* 12. New Year Arctic Aurora Teal (new_year_indigo — matches teal #052026 -> #0a423e -> #12284a!) */
+html[data-ramadan-theme="new_year_indigo"] {
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 92%, rgba(52, 211, 153, 0.24) 0%, rgba(5, 32, 38, 0.96) 72%), linear-gradient(180deg, #041b21 0%, #0a423e 58%, #102645 100%);
+  --nks-sun-arc-border: rgba(255, 232, 163, 0.64);
+  --nks-arc-dome-0: #0f635c; --nks-arc-dome-1: #083b3a; --nks-arc-dome-2: #041d24;
+  --nks-arc-mtn-0: #175c61; --nks-arc-mtn-1: #06282e; --nks-arc-sub-fill: #04181f;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #0b4a46 0%, #052026 68%, #031317 100%);
+  --mtv-head-bg: #052026; --mtv-head-ink: #ffe8a3; --mtv-border: rgba(255, 232, 163, 0.58);
+}
+
+/* 13. New Year Pearl Header + Slate Charcoal & Gold Prayer Card (new_year_pearl) */
+html[data-ramadan-theme="new_year_pearl"] {
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 92%, rgba(246, 220, 155, 0.22) 0%, rgba(23, 28, 38, 0.96) 72%), linear-gradient(180deg, #141922 0%, #242b38 62%, #3a2d13 100%);
+  --nks-sun-arc-border: rgba(246, 220, 155, 0.64);
+  --nks-arc-dome-0: #353f52; --nks-arc-dome-1: #202736; --nks-arc-dome-2: #12161f;
+  --nks-arc-mtn-0: #4c422c; --nks-arc-mtn-1: #1a202c; --nks-arc-sub-fill: #0f131c;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #283040 0%, #171c26 68%, #0e1118 100%);
+  --mtv-head-bg: #171c26; --mtv-head-ink: #f6dc9b; --mtv-border: rgba(246, 220, 155, 0.58);
+}
+
+/* 14. Pearl Gold — Light Mode Prayer Card (pearl_gold) */
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) {
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 92%, rgba(201, 151, 56, 0.20) 0%, rgba(252, 247, 234, 0.98) 74%), linear-gradient(180deg, #fffdf7 0%, #f5ebd4 100%);
+  --nks-sun-arc-border: rgba(180, 134, 45, 0.58);
+  --nks-sun-arc-ink: #0b2239;
+  --nks-pcs-alt-ink: #0b2239;
+  --nks-pcs-chip-bg: rgba(201, 151, 56, 0.18);
   --nks-wm-grad: linear-gradient(135deg, #0b2239 0%, #173c63 52%, #7a520b 100%);
   --nks-arc-dome-0: #fffdf7; --nks-arc-dome-1: #f5ebd4; --nks-arc-dome-2: #ead8b0;
   --nks-arc-mtn-0: #cbb482; --nks-arc-mtn-1: #9e8249; --nks-arc-sub-fill: #e8d7b2;
-  --nks-arc-gold-0: #8a6110; --nks-arc-gold-1: #c99738; --nks-arc-tick: #6e4b09;
-  --nks-arc-horizon: rgba(110, 75, 9, 0.65); --nks-arc-text: #0b2239; --nks-sun-arc-ink: #0b2239;
+  --nks-arc-gold-0: #8a6110; --nks-arc-gold-1: #c99738; --nks-arc-gold-peak: #f6dc9b;
+  --nks-arc-tick: #6e4b09; --nks-arc-horizon: rgba(110, 75, 9, 0.65); --nks-arc-text: #0b2239;
   --mtv-bg: radial-gradient(circle at 50% 0%, #fffdf7 0%, #f6eedc 70%, #ede0c4 100%);
-  --mtv-head-bg: #f5ecd6; --mtv-head-ink: #0b2239; --mtv-border: rgba(138, 97, 16, 0.45);
-  --mtv-tile-bg: rgba(11, 34, 57, 0.06); --mtv-next-bg: rgba(201, 151, 56, 0.24); --mtv-chip-bg: rgba(255, 253, 247, 0.85);
+  --mtv-head-bg: #f5ecd6; --mtv-head-ink: #0b2239; --mtv-border: rgba(138, 97, 16, 0.48);
+  --mtv-tile-bg: rgba(11, 34, 57, 0.06); --mtv-next-bg: rgba(201, 151, 56, 0.24); --mtv-chip-bg: rgba(255, 253, 247, 0.88);
 }
-html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .mtv-stage,
-html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .mtv-stage,
+
+/* 15. Sage Zellige — Light Mode Prayer Card (sage_zellige) */
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) {
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 92%, rgba(124, 154, 126, 0.22) 0%, rgba(244, 247, 238, 0.98) 74%), linear-gradient(180deg, #fbfcf8 0%, #eaf0e1 100%);
+  --nks-sun-arc-border: rgba(91, 130, 96, 0.56);
+  --nks-sun-arc-ink: #163826;
+  --nks-pcs-alt-ink: #163826;
+  --nks-pcs-chip-bg: rgba(124, 154, 126, 0.20);
+  --nks-wm-grad: linear-gradient(135deg, #163826 0%, #2d5a42 52%, #7a520b 100%);
+  --nks-arc-dome-0: #fbfcf8; --nks-arc-dome-1: #edf2e4; --nks-arc-dome-2: #dce6cf;
+  --nks-arc-mtn-0: #9bb89e; --nks-arc-mtn-1: #6b8e70; --nks-arc-sub-fill: #d8e3ca;
+  --nks-arc-gold-0: #3d6b47; --nks-arc-gold-1: #8a6110; --nks-arc-gold-peak: #c99738;
+  --nks-arc-tick: #2c5236; --nks-arc-horizon: rgba(22, 56, 38, 0.58); --nks-arc-text: #163826;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #fbfcf8 0%, #eff4e7 70%, #e2ebd6 100%);
+  --mtv-head-bg: #eaf0e0; --mtv-head-ink: #163826; --mtv-border: rgba(91, 130, 96, 0.48);
+  --mtv-tile-bg: rgba(22, 56, 38, 0.06); --mtv-next-bg: rgba(124, 154, 126, 0.26); --mtv-chip-bg: rgba(251, 252, 248, 0.88);
+}
+
+/* 16. Eid Rose-Gold — Light Mode Prayer Card (eid_rosegold) */
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) {
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 92%, rgba(200, 142, 125, 0.22) 0%, rgba(253, 247, 243, 0.98) 74%), linear-gradient(180deg, #fffdfb 0%, #f6e7df 100%);
+  --nks-sun-arc-border: rgba(184, 116, 98, 0.56);
+  --nks-sun-arc-ink: #4a1426;
+  --nks-pcs-alt-ink: #4a1426;
+  --nks-pcs-chip-bg: rgba(200, 142, 125, 0.20);
+  --nks-wm-grad: linear-gradient(135deg, #4a1426 0%, #7d2c42 52%, #a86b58 100%);
+  --nks-arc-dome-0: #fffdfb; --nks-arc-dome-1: #f8ece5; --nks-arc-dome-2: #edd9ce;
+  --nks-arc-mtn-0: #cfa091; --nks-arc-mtn-1: #9e6758; --nks-arc-sub-fill: #ebd5ca;
+  --nks-arc-gold-0: #8a4b3d; --nks-arc-gold-1: #c88e7d; --nks-arc-gold-peak: #f5d8c8;
+  --nks-arc-tick: #6e2d3f; --nks-arc-horizon: rgba(74, 20, 38, 0.58); --nks-arc-text: #4a1426;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #fffdfb 0%, #f9efe9 70%, #f1dfd6 100%);
+  --mtv-head-bg: #f6e7df; --mtv-head-ink: #4a1426; --mtv-border: rgba(184, 116, 98, 0.48);
+  --mtv-tile-bg: rgba(74, 20, 38, 0.06); --mtv-next-bg: rgba(200, 142, 125, 0.24); --mtv-chip-bg: rgba(255, 253, 251, 0.88);
+}
+
+/* Light-Card Mosque TV High-Contrast Text Overrides */
 html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .mtv-stage,
 html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .mtv-stage,
 html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .mtv-stage,
-html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .mtv-clock-val,
-html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .mtv-clock-val,
 html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .mtv-clock-val,
 html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .mtv-clock-val,
 html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .mtv-clock-val,
-html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .mtv-next-name,
-html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .mtv-next-name,
 html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .mtv-next-name,
 html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .mtv-next-name,
 html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .mtv-next-name {
-  color: #0b2239 !important;
+  color: var(--mtv-head-ink) !important;
 }
-html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .mtv-dates-greg,
-html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .mtv-dates-greg,
 html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .mtv-dates-greg,
 html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .mtv-dates-greg,
 html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .mtv-dates-greg,
-html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .mtv-next-cd,
-html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .mtv-next-cd,
 html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .mtv-next-cd,
 html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .mtv-next-cd,
 html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .mtv-next-cd {
   color: #7a520b !important;
 }
+
+/* Dark Mode Override for Light Seasonal Themes (Pearl / Sage / Rosegold) */
+html[data-theme="dark"][data-ramadan-theme="pearl_gold"],
+html[data-theme="dark"][data-ramadan-theme="sage_zellige"],
+html[data-theme="dark"][data-ramadan-theme="eid_rosegold"] {
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 92%, rgba(212, 168, 78, 0.22) 0%, rgba(16, 23, 36, 0.96) 72%), linear-gradient(180deg, #101826 0%, #1c283d 100%);
+  --nks-sun-arc-ink: #f6dc9b;
+  --nks-pcs-alt-ink: #ffffff;
+  --nks-arc-dome-0: #2b3a52; --nks-arc-dome-1: #172133; --nks-arc-dome-2: #0c121d;
+  --nks-arc-mtn-0: #3d4d63; --nks-arc-mtn-1: #131c2b; --nks-arc-sub-fill: #0a0f18;
+  --nks-arc-text: #f6dc9b; --nks-arc-tick: #f6dc9b;
+}
 html[data-theme="dark"][data-ramadan-theme] {
   --nks-sun-arc-ink: #f6dc9b;
+  --nks-pcs-alt-ink: #ffffff;
 }
+
+/* Light Header Link Contrast (17. mai Ivory & New Year Pearl Headers) */
 html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .site-header a,
 html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .site-header button,
 html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .nav-link,
@@ -696,6 +826,19 @@ html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .site-header 
 html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .nav-link {
   color: #0b2239 !important;
 }
+
+/* Admin Mobile Phone Preview: Real Calligraphy Masks for New Year & 17. mai */
+.adm-mob-phone-shell .amp-banner.is-ny-callig .civic-callig-mask.is-amp-callig,
+.adm-mob-phone-shell .amp-banner.is-mai-callig .civic-callig-mask.is-amp-callig {
+  display: inline-block !important;
+  height: 26px !important;
+  max-width: 145px !important;
+}
+.adm-mob-phone-shell .amp-banner.is-ny-callig #amp-ban-title,
+.adm-mob-phone-shell .amp-banner.is-mai-callig #amp-ban-title {
+  display: none !important;
+}
+
 @media print {
   #seasonal-page-ornaments,
   .seasonal-page-ornaments,

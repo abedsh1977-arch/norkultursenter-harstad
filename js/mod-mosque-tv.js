@@ -280,14 +280,14 @@
     return `<svg class="mtv-sun-arc-svg" viewBox="0 0 180 74" width="144" height="58" aria-hidden="true">
       <defs>
         <radialGradient id="mtvSkyDome" cx="50%" cy="76%" r="74%">
-          <stop offset="0%" stop-color="var(--nks-arc-dome-0, #1f4d78)" stop-opacity="0.96"/>
-          <stop offset="55%" stop-color="var(--nks-arc-dome-1, #0d2948)" stop-opacity="0.98"/>
-          <stop offset="100%" stop-color="var(--nks-arc-dome-2, #061426)" stop-opacity="1"/>
+          <stop offset="0%" class="nks-dome-stop-0" stop-opacity="0.96"/>
+          <stop offset="55%" class="nks-dome-stop-1" stop-opacity="0.98"/>
+          <stop offset="100%" class="nks-dome-stop-2" stop-opacity="1"/>
         </radialGradient>
         <linearGradient id="mtvGoldArc" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="var(--nks-arc-gold-0, #d4a84e)"/>
-          <stop offset="50%" stop-color="var(--nks-arc-gold-1, #fff3c4)"/>
-          <stop offset="100%" stop-color="var(--nks-arc-gold-0, #d4a84e)"/>
+          <stop offset="0%" class="nks-gold-stop-0"/>
+          <stop offset="50%" class="nks-gold-stop-1"/>
+          <stop offset="100%" class="nks-gold-stop-0"/>
         </linearGradient>
       </defs>
       <path d="M 14 56 A 76 52 0 0 1 166 56 L 166 72 L 14 72 Z" fill="url(#mtvSkyDome)"/>

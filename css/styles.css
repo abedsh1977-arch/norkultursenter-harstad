@@ -3573,3 +3573,38 @@ html[data-nks-emblem-speed="off"] .nks-kinetic-img.is-community-emblem {
     transform: none !important;
   }
 }
+
+/* v12.22 Final Sun-Arc Theme Synchronization (Prayer Card + Astronomy + Mosque TV) */
+.prayer-celestial-strip {
+  background: var(--nks-sun-arc-bg, radial-gradient(ellipse at 50% 92%, rgba(201, 151, 56, 0.18) 0%, rgba(11, 34, 57, 0.92) 66%), linear-gradient(180deg, #071728 0%, #0d2a47 100%)) !important;
+  border-color: var(--nks-sun-arc-border, rgba(229, 193, 108, 0.62)) !important;
+  color: var(--nks-sun-arc-ink, #f6e7c1) !important;
+}
+.prayer-celestial-strip .pcs-cardinals {
+  color: var(--nks-sun-arc-ink, rgba(246, 220, 155, 0.92)) !important;
+}
+.prayer-celestial-strip .pcs-alt-readout {
+  color: var(--nks-pcs-alt-ink, #ffffff) !important;
+}
+.prayer-celestial-strip .pcs-season-chip {
+  background: var(--nks-pcs-chip-bg, rgba(201, 151, 56, 0.18)) !important;
+  border-color: var(--nks-sun-arc-border, rgba(246, 220, 155, 0.36)) !important;
+  color: var(--nks-sun-arc-ink, #f9e4ad) !important;
+}
+.prayer-celestial-strip .pcs-moon-chip {
+  color: var(--nks-pcs-alt-ink, #e6eef7) !important;
+}
+.nks-sun-arc-box {
+  background: var(--nks-sun-arc-bg, radial-gradient(circle at 50% 95%, rgba(201, 151, 56, 0.20), rgba(9, 25, 48, 0.92) 72%)) !important;
+  border-color: var(--nks-sun-arc-border, rgba(201, 151, 56, 0.48)) !important;
+}
+/* Safari/WebKit-guaranteed SVG gradient stop bindings */
+.nks-dome-stop-0 { stop-color: var(--nks-arc-dome-0, #1f4d78); }
+.nks-dome-stop-1 { stop-color: var(--nks-arc-dome-1, #0d2948); }
+.nks-dome-stop-2 { stop-color: var(--nks-arc-dome-2, #061426); }
+.nks-gold-stop-0 { stop-color: var(--nks-arc-gold-0, #d4a84e); }
+.nks-gold-stop-1 { stop-color: var(--nks-arc-gold-1, #fff3c4); }
+.nks-gold-stop-peak { stop-color: var(--nks-arc-gold-peak, #ffffff); }
+.nks-mtn-stop-0 { stop-color: var(--nks-arc-mtn-0, #2c4c6e); }
+.nks-mtn-stop-1 { stop-color: var(--nks-arc-mtn-1, #091d33); }
+.nks-arc-sub-rect { fill: var(--nks-arc-sub-fill, #061629); }

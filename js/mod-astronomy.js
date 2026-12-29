@@ -449,18 +449,18 @@
         <svg class="nks-sun-arc-svg" viewBox="0 0 320 164" width="100%" height="186" role="img" aria-hidden="true">
           <defs>
             <radialGradient id="nksModalSkyDome" cx="50%" cy="76%" r="74%">
-              <stop offset="0%" stop-color="var(--nks-arc-dome-0, #1f4d78)" stop-opacity="0.96"/>
-              <stop offset="55%" stop-color="var(--nks-arc-dome-1, #0d2948)" stop-opacity="0.98"/>
-              <stop offset="100%" stop-color="var(--nks-arc-dome-2, #061426)" stop-opacity="1"/>
+              <stop offset="0%" class="nks-dome-stop-0" stop-opacity="0.96"/>
+              <stop offset="55%" class="nks-dome-stop-1" stop-opacity="0.98"/>
+              <stop offset="100%" class="nks-dome-stop-2" stop-opacity="1"/>
             </radialGradient>
             <linearGradient id="nksModalSunGold" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="var(--nks-arc-gold-0, #d4a84e)" />
-              <stop offset="50%" stop-color="var(--nks-arc-gold-1, #fff3c4)" />
-              <stop offset="100%" stop-color="var(--nks-arc-gold-0, #d4a84e)" />
+              <stop offset="0%" class="nks-gold-stop-0" />
+              <stop offset="50%" class="nks-gold-stop-1" />
+              <stop offset="100%" class="nks-gold-stop-0" />
             </linearGradient>
             <linearGradient id="nksModalFjordMtn" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="var(--nks-arc-mtn-0, #2c4c6e)" stop-opacity="0.9"/>
-              <stop offset="100%" stop-color="var(--nks-arc-mtn-1, #091d33)" stop-opacity="0.98"/>
+              <stop offset="0%" class="nks-mtn-stop-0" stop-opacity="0.9"/>
+              <stop offset="100%" class="nks-mtn-stop-1" stop-opacity="0.98"/>
             </linearGradient>
             <clipPath id="nksModalDomeClip">
               <path d="M 14 122 A 146 110 0 0 1 306 122 L 306 156 L 14 156 Z"/>
@@ -469,7 +469,7 @@
           <path d="M 14 122 A 146 110 0 0 1 306 122 L 306 154 L 14 154 Z" fill="url(#nksModalSkyDome)"/>
           <g clip-path="url(#nksModalDomeClip)">
             <path d="M 14 122 L 54 104 L 88 112 L 124 96 L 154 114 L 180 106 L 214 95 L 252 108 L 284 100 L 306 122 Z" fill="url(#nksModalFjordMtn)"/>
-            <rect x="14" y="122" width="292" height="34" fill="var(--nks-arc-sub-fill, #061629)" opacity="0.88"/>
+            <rect x="14" y="122" width="292" height="34" class="nks-arc-sub-rect" opacity="0.88"/>
           </g>
           <path d="M 24 122 A 136 106 0 0 1 296 122" fill="none" stroke="url(#nksModalSunGold)" stroke-width="8" stroke-linecap="round" opacity="0.28"/>
           <path d="M 24 122 A 136 106 0 0 1 296 122" fill="none" stroke="url(#nksModalSunGold)" stroke-width="2.2"/>
