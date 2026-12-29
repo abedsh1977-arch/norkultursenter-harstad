@@ -1,0 +1,79 @@
+NOR KULTURSENTER — HOTFIX & LAYOUT STABILITY RELEASE (v12.19)
+==============================================================
+Total files: 62 (Cumulative Update-Only delta over v12.09; < 100 GitHub limit; js/firebase-sync.js untouched & excluded!)
+Note: Keep docs/dsb-*.pdf from nks-harstad-v12.10-dsb-pdfs.zip (uploaded once).
+
+Root causes fixed in v12.19:
+ 1. FIXED 17. MAI & NEW YEAR THEMES RESETTING TO 'OFF' ON SAVE (js/auth-admin.js + js/boot-init.js + css/nks-seasonal-themes.css + js/admin-mod-governance.js):
+    - Root cause A: normalizeStore() in js/auth-admin.js had an older whitelist that silently reset rt.siteTheme back to 'off' whenever national_17mai or new_year_gold was saved!
+    - Root cause B: js/boot-init.js regex /^[a-z_]+$/ rejected digits in 'national_17mai', skipping CSS preload on reload -> fixed to /^[a-z0-9_]+$/.
+    - Root cause C: css/nks-seasonal-themes.css rules for national_17mai & new_year_gold lacked !important specificity and full-site coverage -> upgraded to complete !important palettes (header, footer, prayer card, ticker ribbon, mobile quick bar & Admin Panel Mini Phone Preview).
+    - Synced Admin Panel Mini Phone Preview (#adm-ram-mob-phone) to display the 17. mai / New Year banner title and chosen 3D greeting card icon immediately before saving.
+ 2. FIXED HERO CAROUSEL NEWS IMAGE DISTORTION & HORIZONTAL CROPPING (css/styles.css):
+    - Root cause: .hero-grid had align-items: stretch and .hero-carousel had flex: 1 without aspect-ratio, so the taller Prayer Card stretched the 16:9 news carousel vertically into a square and cropped ~25% off the left/right edges of Rajab & news banners.
+    - Fix: Set .hero-grid { align-items: start; } and locked .hero-carousel to crisp aspect-ratio: 16 / 9 (16 / 10 on mobile <= 860px) with flex: 0 0 auto; plus tightened .prayer-celestial-strip padding.
+ 3. CI GUARD #31 & UNIFIED CACHE v12.19 (sw.js nks-harstad-v12-19 + version.json).
+
+Included files:
+ - .github/workflows/nks-qa.yml
+ - backend-templates/contact-email-worker.js
+ - backend-templates/firestore.rules
+ - backend-templates/storage.rules
+ - css/admin-panel.css
+ - css/nks-seasonal-themes.css
+ - css/print.css
+ - css/styles.css
+ - greetings.html
+ - images/card-17mai-ivory.webp
+ - images/card-17mai-royal.webp
+ - images/card-newyear-gold.webp
+ - images/card-newyear-ivory.webp
+ - images/icon-17mai-1.webp
+ - images/icon-17mai-2.webp
+ - images/icon-17mai-3.webp
+ - images/icon-newyear-1.webp
+ - images/icon-newyear-2.webp
+ - images/icon-newyear-3.webp
+ - images/kinetic-pendulum-metal.webp
+ - images/moon-phase-0.webp
+ - images/moon-phase-1.webp
+ - images/moon-phase-2.webp
+ - images/moon-phase-3.webp
+ - images/moon-phase-4.webp
+ - images/moon-phase-5.webp
+ - images/moon-phase-6.webp
+ - images/moon-phase-7.webp
+ - images/sun-3d-gold.webp
+ - index.html
+ - js/admin-cms.js
+ - js/admin-mod-community.js
+ - js/admin-mod-content.js
+ - js/admin-mod-governance.js
+ - js/admin-panel.js
+ - js/app.js
+ - js/auth-admin.js
+ - js/boot-init.js
+ - js/bylaws.js
+ - js/firebase-cloud-ext.js
+ - js/greetings-page.js
+ - js/interactive-guides.js
+ - js/mod-astronomy.js
+ - js/mod-contact-janazah.js
+ - js/mod-encyclopedia.js
+ - js/mod-harstad-guide.js
+ - js/mod-membership-donate.js
+ - js/mod-mosque-tv.js
+ - js/mod-mosque.js
+ - js/mod-quran-reader.js
+ - js/mod-ramadan.js
+ - js/mod-zakat.js
+ - js/pwa-install.js
+ - js/responsive-media.js
+ - js/sw-register.js
+ - js/translations.js
+ - manifest.json
+ - scripts/optimize-legacy-images.mjs
+ - scripts/qa-predeploy.mjs
+ - sw.js
+ - version.json
+ - backend-templates/UPDATE-NOTES-v12.19.txt

@@ -1,28 +1,28 @@
 @layer nks-styles, nks-overrides;
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=12.18") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=12.19") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=12.18") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=12.19") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=12.18") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=12.19") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=12.18") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=12.19") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -144,7 +144,7 @@ button, input, select, textarea {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.18");
+  background-image: url("../images/pattern-rajab.svg?v=12.19");
   background-repeat: repeat;
   background-position: center;
   background-size: 205px auto;
@@ -513,7 +513,7 @@ html[dir="rtl"] .ticker-track {
   display: grid;
   grid-template-columns: 350px minmax(0, 1fr);
   gap: 18px;
-  align-items: stretch;
+  align-items: start;
 }
 
 /* Prayer Times Card — Clean Aesthetic Andalusian Blue Gradient (NO background pattern) */
@@ -743,11 +743,14 @@ html[dir="rtl"] .ticker-track {
 
 .hero-carousel {
   position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 270px;
+  max-height: 455px;
+  flex: 0 0 auto;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--andalus-deep);
-  min-height: 360px;
-  flex: 1;
   box-shadow: var(--shadow-md);
   border: 1px solid rgba(18, 60, 105, 0.18);
 }
@@ -769,6 +772,7 @@ html[dir="rtl"] .ticker-track {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center center;
 }
 
 .carousel-overlay {
@@ -1465,7 +1469,7 @@ img.img-watermark,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.18");
+  background-image: url("../images/pattern-rajab.svg?v=12.19");
   background-repeat: repeat;
   background-position: top center;
   background-size: 240px auto;
@@ -1958,7 +1962,9 @@ img.img-watermark,
     grid-template-columns: 1fr;
   }
   .hero-carousel {
-    min-height: 290px;
+    aspect-ratio: 16 / 10;
+    min-height: 220px;
+    max-height: 320px;
   }
   .pillars-grid, .news-grid, .gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2453,8 +2459,8 @@ html[data-theme="dark"] .nks-astro-card h4 {
 .prayer-celestial-strip {
   position: relative;
   width: 100%;
-  margin-block: 10px 8px;
-  padding: 8px 10px 6px;
+  margin-block: 6px 6px;
+  padding: 6px 9px 4px;
   border-radius: 12px;
   border: 1px solid rgba(227, 185, 99, 0.48);
   background:
@@ -2514,7 +2520,7 @@ html[data-theme="dark"] .nks-astro-card h4 {
 .pcs-arc-stage {
   display: block;
   width: 100%;
-  height: 54px;
+  height: 46px;
 }
 .pcs-arc-svg {
   display: block;

@@ -588,7 +588,7 @@ try {
 }
 
 
-// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.18)
+// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.19)
 try {
   const aaCode = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
   if (!/"BDI"/.test(aaCode)) {
@@ -617,7 +617,7 @@ for (const htmlRel of ['index.html', 'greetings.html']) {
 }
 
 
-// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.18)
+// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.19)
 try {
   const swTxt = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   if (!/AbortController/.test(swTxt) || !/docs.+pdf/i.test(swTxt)) {
@@ -640,7 +640,7 @@ try {
 }
 
 
-// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.18)
+// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.19)
 try {
   const stTxt = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const prTxt = fs.readFileSync(path.join(ROOT, 'css/print.css'), 'utf8');
@@ -669,7 +669,7 @@ try {
 }
 
 
-// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.18)
+// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.19)
 try {
   const stC = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const seaC = fs.readFileSync(path.join(ROOT, 'css/nks-seasonal-themes.css'), 'utf8');
@@ -689,7 +689,7 @@ try {
 }
 
 
-// 26. Phase 5 Lazy Astronomy Module, 9-Language Parity, Admin Visibility & Reduced-Motion Guard (v12.18)
+// 26. Phase 5 Lazy Astronomy Module, 9-Language Parity, Admin Visibility & Reduced-Motion Guard (v12.19)
 try {
   const astPath = path.join(ROOT, 'js/mod-astronomy.js');
   if (!fs.existsSync(astPath) || fs.statSync(astPath).size < 2000) {
@@ -744,7 +744,7 @@ try {
 }
 
 
-// 28. Phase 6 Mosque TV Kiosk, DSB 7-Day Quick Cards, Smart Map Hub & Auto Civic Holiday Guard (v12.18)
+// 28. Phase 6 Mosque TV Kiosk, DSB 7-Day Quick Cards, Smart Map Hub & Auto Civic Holiday Guard (v12.19)
 try {
   const tvPath = path.join(ROOT, 'js/mod-mosque-tv.js');
   if (!fs.existsSync(tvPath) || fs.statSync(tvPath).size < 2500) {
@@ -778,7 +778,7 @@ try {
 }
 
 
-// 29. Phase 7 Mosque TV Admin Notice, GitHub Actions CI Workflow & Responsive WebP Optimizer Guard (v12.18)
+// 29. Phase 7 Mosque TV Admin Notice, GitHub Actions CI Workflow & Responsive WebP Optimizer Guard (v12.19)
 try {
   const wfPath = path.join(ROOT, '.github/workflows/nks-qa.yml');
   if (!fs.existsSync(wfPath) || !/scripts\/qa-predeploy\.mjs/.test(fs.readFileSync(wfPath, 'utf8'))) {
@@ -836,6 +836,29 @@ try {
   }
 } catch (e) {
   errors.push(`Check #30 v12.18 guard failed: ${e.message}`);
+}
+
+
+// 31. v12.19 Civic Theme Sanitizer Whitelist, Boot-Init Digit Regex & 16:9 Hero Carousel Aspect-Ratio Lock Guard
+try {
+  const aaC = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
+  if (!/["']national_17mai["']/.test(aaC) || !/["']new_year_gold["']/.test(aaC) || !/civic17MaiIconStyle/.test(aaC)) {
+    errors.push('Check #31 failed: js/auth-admin.js normalizeStore() missing national_17mai, new_year_gold, or civic icon persistence!');
+  }
+  const biC = fs.readFileSync(path.join(ROOT, 'js/boot-init.js'), 'utf8');
+  if (!/\[a-z0-9_\]\+/.test(biC)) {
+    errors.push('Check #31 failed: js/boot-init.js seasonal CSS preload regex must allow digits for national_17mai!');
+  }
+  const stC = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
+  if (!/\.hero-carousel[\s\S]{0,240}aspect-ratio:\s*16\s*\/\s*9/.test(stC)) {
+    errors.push('Check #31 failed: .hero-carousel missing 16/9 aspect-ratio lock against vertical stretch!');
+  }
+  const seaC = fs.readFileSync(path.join(ROOT, 'css/nks-seasonal-themes.css'), 'utf8');
+  if (!/national_17mai[\s\S]{0,600}!important/.test(seaC) || !/new_year_gold[\s\S]{0,600}!important/.test(seaC)) {
+    errors.push('Check #31 failed: css/nks-seasonal-themes.css missing !important rules for national_17mai or new_year_gold!');
+  }
+} catch (e) {
+  errors.push(`Check #31 v12.19 regression guard failed: ${e.message}`);
 }
 
 if (errors.length) {
