@@ -1,28 +1,28 @@
 @layer nks-styles, nks-overrides;
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=12.20") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=12.21") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=12.20") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=12.21") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=12.20") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=12.21") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=12.20") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=12.21") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -144,7 +144,7 @@ button, input, select, textarea {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.20");
+  background-image: url("../images/pattern-rajab.svg?v=12.21");
   background-repeat: repeat;
   background-position: center;
   background-size: 205px auto;
@@ -1469,7 +1469,7 @@ img.img-watermark,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.20");
+  background-image: url("../images/pattern-rajab.svg?v=12.21");
   background-repeat: repeat;
   background-position: top center;
   background-size: 240px auto;
@@ -3267,4 +3267,85 @@ button,
 #section-pillars {
   content-visibility: auto;
   contain-intrinsic-size: 1px 640px;
+}
+
+/* ==========================================================================
+   v12.21: ASPECT-SAFE GREETING STUDIO FRAMES & ANIMATED 3D CIVIC FLANKS
+   ========================================================================== */
+.gs-tpl-thumb img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+.gs-canvas-frame {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gs-canvas-frame.is-square {
+  max-width: 420px;
+  aspect-ratio: 1 / 1;
+}
+.gs-canvas-frame.is-wide {
+  max-width: 540px;
+  aspect-ratio: 16 / 9;
+}
+#ram-studio-preview-cv {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 12px;
+}
+.civic-ban-flank {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.36));
+}
+.civic-ban-flank.is-mirror {
+  transform: scaleX(-1);
+}
+.civic-ban-flank.is-flag-wave {
+  transform-origin: bottom left;
+  animation: nksFlagWave 3.6s ease-in-out infinite;
+}
+.civic-ban-flank.is-burst-pulse {
+  animation: nksStarburstPulse 4.8s ease-in-out infinite;
+}
+.civic-holiday-banner.is-var-national-17mai-gold {
+  background: linear-gradient(90deg, #5c091c 0%, #7c182c 50%, #6e440e 100%);
+  border-bottom-color: #f2cc72;
+}
+.civic-holiday-banner.is-var-national-17mai-ivory {
+  background: linear-gradient(90deg, #00205b 0%, #10356e 56%, #8f0b25 100%);
+  border-bottom-color: #d4a84e;
+}
+.civic-holiday-banner.is-var-new-year-gold {
+  background: linear-gradient(90deg, #0a0c12 0%, #1c1810 52%, #3d2d0d 100%);
+  border-bottom-color: #f2d07a;
+}
+.civic-holiday-banner.is-var-new-year-indigo {
+  background: linear-gradient(90deg, #052026 0%, #0b4a46 52%, #132a4f 100%);
+  border-bottom-color: #ffe8a3;
+}
+.civic-holiday-banner.is-var-new-year-pearl {
+  background: linear-gradient(90deg, #171c26 0%, #242b38 56%, #3d2f12 100%);
+  border-bottom-color: #d4a84e;
+}
+@media (prefers-reduced-motion: reduce) {
+  .civic-ban-flank,
+  .civic-ban-flank.is-flag-wave,
+  .civic-ban-flank.is-burst-pulse {
+    animation: none !important;
+    transform: none !important;
+  }
 }

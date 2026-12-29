@@ -1,0 +1,104 @@
+NOR KULTURSENTER — v12.21 RELEASE: 6 DISTINCT CIVIC COLOR MODELS, ANIMATED 3D METALLIC ORNAMENTS & FLAGS, ALL 18 ASPECT-SAFE STUDIO CARDS & BOOT ACCELERATION
+==============================================================================================================================================================
+Total files: 84 (Cumulative Update-Only delta over v12.09; < 100 GitHub limit; js/firebase-sync.js untouched & excluded!)
+Note: Keep docs/dsb-*.pdf from nks-harstad-v12.10-dsb-pdfs.zip (uploaded once).
+
+What is new in v12.21:
+ 1. FIXED ALL DISTORTED GREETING CARD STUDIO SIZES (9:16, 1:1 & 16:9 — js/mod-ramadan.js + css/styles.css + 18 WebP Backdrops):
+    - Generated native aspect-ratio backdrops for all 6 civic templates (6 x 9:16 Story, 6 x 1:1 Square, 6 x 16:9 Widescreen = 18 bespoke WebP assets).
+    - Wired src, srcSq & srcWide + calibrated safe text margins and aspect-locked studio preview frames (.gs-canvas-frame & .gs-tpl-thumb).
+ 2. REDESIGNED 6 DISTINCT HIGH-CONTRAST CIVIC THEME PALETTES (css/nks-seasonal-themes.css + js/admin-mod-governance.js):
+    - 17. mai: Royal Navy/Crimson (15.47:1), Regal Burgundy & Bronze Gold (12.4:1), Light Nordic Ivory (14.94:1).
+    - New Year 2027: Celestial Obsidian & Gold (17.6:1), Harstad Arctic Aurora Teal & Platinum (14.8:1), Arctic Pearl & Charcoal Gold (16.5:1).
+ 3. ANIMATED 3D METALLIC HANGING ORNAMENTS, WAVING NORWEGIAN FLAGS & CELEBRATION STARBURSTS (js/app.js + css/nks-seasonal-themes.css + css/styles.css):
+    - Added images/orn-17mai-1..2.webp, images/flag-17mai-3d.webp, images/orn-newyear-1..2.webp & images/burst-newyear-3d.webp.
+    - Activated swaying 3D metallic ornaments on page flanks (#seasonal-page-ornaments) & Admin Mini Phone Preview, plus animated waving 3D flags (nksFlagWave) and metallic celebration bursts (nksStarburstPulse) in #civic-holiday-banner — all disabled automatically under prefers-reduced-motion: reduce & @media print.
+ 4. ACCEPTED AUDIT OPTIMIZATIONS:
+    - Offloaded 27 extended 9-language wisdom items (~61 KB) out of js/translations.js into idle-loaded js/i18n/wisdom-pack.js (preserving 100% synchronous NKS_I18N boot & Check #10B parity).
+    - Added backend-templates/FIREBASE-APP-CHECK-GUIDE.md and CI Guard #33 (scripts/qa-predeploy.mjs + .github/workflows/nks-qa.yml).
+
+Included files:
+ - .github/workflows/nks-qa.yml
+ - backend-templates/FIREBASE-APP-CHECK-GUIDE.md
+ - backend-templates/contact-email-worker.js
+ - backend-templates/firestore.rules
+ - backend-templates/storage.rules
+ - css/admin-panel.css
+ - css/nks-seasonal-themes.css
+ - css/print.css
+ - css/styles.css
+ - greetings.html
+ - images/burst-newyear-3d.webp
+ - images/card-17mai-gold-sq.webp
+ - images/card-17mai-gold-wide.webp
+ - images/card-17mai-gold.webp
+ - images/card-17mai-ivory-sq.webp
+ - images/card-17mai-ivory-wide.webp
+ - images/card-17mai-ivory.webp
+ - images/card-17mai-royal-sq.webp
+ - images/card-17mai-royal-wide.webp
+ - images/card-17mai-royal.webp
+ - images/card-newyear-gold-sq.webp
+ - images/card-newyear-gold-wide.webp
+ - images/card-newyear-gold.webp
+ - images/card-newyear-indigo-sq.webp
+ - images/card-newyear-indigo-wide.webp
+ - images/card-newyear-indigo.webp
+ - images/card-newyear-ivory-sq.webp
+ - images/card-newyear-ivory-wide.webp
+ - images/card-newyear-ivory.webp
+ - images/flag-17mai-3d.webp
+ - images/icon-17mai-1.webp
+ - images/icon-17mai-2.webp
+ - images/icon-17mai-3.webp
+ - images/icon-newyear-1.webp
+ - images/icon-newyear-2.webp
+ - images/icon-newyear-3.webp
+ - images/kinetic-pendulum-metal.webp
+ - images/moon-phase-0.webp
+ - images/moon-phase-1.webp
+ - images/moon-phase-2.webp
+ - images/moon-phase-3.webp
+ - images/moon-phase-4.webp
+ - images/moon-phase-5.webp
+ - images/moon-phase-6.webp
+ - images/moon-phase-7.webp
+ - images/orn-17mai-1.webp
+ - images/orn-17mai-2.webp
+ - images/orn-newyear-1.webp
+ - images/orn-newyear-2.webp
+ - images/sun-3d-gold.webp
+ - index.html
+ - js/admin-cms.js
+ - js/admin-mod-community.js
+ - js/admin-mod-content.js
+ - js/admin-mod-governance.js
+ - js/admin-panel.js
+ - js/app.js
+ - js/auth-admin.js
+ - js/boot-init.js
+ - js/bylaws.js
+ - js/firebase-cloud-ext.js
+ - js/greetings-page.js
+ - js/i18n/wisdom-pack.js
+ - js/interactive-guides.js
+ - js/mod-astronomy.js
+ - js/mod-contact-janazah.js
+ - js/mod-encyclopedia.js
+ - js/mod-harstad-guide.js
+ - js/mod-membership-donate.js
+ - js/mod-mosque-tv.js
+ - js/mod-mosque.js
+ - js/mod-quran-reader.js
+ - js/mod-ramadan.js
+ - js/mod-zakat.js
+ - js/pwa-install.js
+ - js/responsive-media.js
+ - js/sw-register.js
+ - js/translations.js
+ - manifest.json
+ - scripts/optimize-legacy-images.mjs
+ - scripts/qa-predeploy.mjs
+ - sw.js
+ - version.json
+ - backend-templates/UPDATE-NOTES-v12.21.txt
