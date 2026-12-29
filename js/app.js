@@ -1698,7 +1698,7 @@
             <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
               <span class="fuel-brand-badge ${brandClass(st.brand)}">${U.escapeHtml(st.brand || "Fuel")}</span>
               <div style="min-width:0;">
-                <strong style="color:var(--nks-navy-head);font-size:0.95rem;display:block;">${U.escapeHtml(st.name)} ${isCheapest ? `<span class="hg-badge is-green nks-u-32">${U.escapeHtml(ui.cheapestTag)}</span>` : ""}</strong>
+                <strong style="color:var(--nks-navy-head);font-size:0.95rem;display:block;">${U.escapeHtml(st.name)} ${isCheapest ? `<span class="hg-badge is-green" nks-u-32>${U.escapeHtml(ui.cheapestTag)}</span>` : ""}</strong>
                 <small class="nks-u-12">${U.escapeHtml(st.address || "Harstad")}</small>
               </div>
             </div>
@@ -1868,7 +1868,7 @@
         <div class="deals-toolbar">
           <div class="deals-search-row">
             <input type="search" id="deals-search-input" class="form-control" value="${U.escapeHtml(dealsSearchQuery)}" placeholder="${U.escapeHtml(xui.searchPh)}" />
-            <button type="button" class="btn ${dealsFavOnly ?  nks-u-02"btn-primary" : "btn-outline"} btn-sm" id="btn-deals-fav-filter">${U.escapeHtml(xui.favFilter)} (${favSet.size})</button>
+            <button type="button" class="btn ${dealsFavOnly ?  "btn-primary" : "btn-outline"} nks-u-02 btn-sm" id="btn-deals-fav-filter">${U.escapeHtml(xui.favFilter)} (${favSet.size})</button>
           </div>
           <div class="filter-pills nks-u-03">
             ${catKeys.map(ck => `<button type="button" class="filter-pill ${dealsActiveCat === ck ? "active" : ""}" data-deals-cat="${ck}">${U.escapeHtml(catLbl(ck))} (${catCounts[ck] || 0})</button>`).join("")}
@@ -1924,7 +1924,7 @@
         <div class="deals-toolbar nks-u-08">
           <div class="deals-search-row">
             <input type="search" id="deals-search-input" class="form-control" value="${U.escapeHtml(dealsSearchQuery)}" placeholder="${U.escapeHtml(xui.searchPh)}" />
-            <button type="button" class="btn ${dealsFavOnly ?  nks-u-02"btn-primary" : "btn-outline"} btn-sm" id="btn-deals-fav-filter">${U.escapeHtml(xui.favFilter)} (${favSet.size})</button>
+            <button type="button" class="btn ${dealsFavOnly ?  "btn-primary" : "btn-outline"} nks-u-02 btn-sm" id="btn-deals-fav-filter">${U.escapeHtml(xui.favFilter)} (${favSet.size})</button>
           </div>
         </div>` : "";
 
@@ -4022,7 +4022,7 @@
     const safePhoto = U.safeMediaUrl ? U.safeMediaUrl(item.image, "images/greeting-eid.jpg") : (item.image || "images/greeting-eid.jpg");
     const directUrl = `${getSiteOriginUrl()}greetings.html?id=${encodeURIComponent(item.id || "")}`;
     const bodyHtml = `
-      ${isCond ? `<div class="doc-a4-claim nks-u-34">${U.escapeHtml(gx.condLine)}</div>` : ""}
+      ${isCond ? `<div class="doc-a4-claim" nks-u-34>${U.escapeHtml(gx.condLine)}</div>` : ""}
       <h1 class="nks-u-24">${U.escapeHtml(titleStr)}</h1>
       <div class="print-media-wrap">
         <img src="${U.escapeHtml(safePhoto)}" class="print-content-img" alt="${U.escapeHtml(titleStr)}" loading="eager" decoding="sync" />
@@ -5648,7 +5648,7 @@ https://norkultursenter.no/` });
           <td class="nks-u-02">${U.escapeHtml(formatHolidayWeekday(h.iso, currentLang))}</td>
           <td class="nks-u-36"><strong>${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}</strong></td>
           <td>${tagHtml}</td>
-          <td class="nks-u-02">${statusTxt} <button type="button" class="btn-wa-share wa-sm nks-u-32" data-wa-hol-iso="${h.iso}" data-wa-hol-title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button><button type="button" class="btn-ico-action ico-sm" style="margin-inline-start:3px;" data-ics-hol-iso="${h.iso}" data-ics-hol-title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}" title="${U.escapeHtml(getWaIcsUi().icsBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().icsBtn)}">${calIconImgHtml()}</button></td>
+          <td class="nks-u-02">${statusTxt} <button type="button" class="btn-wa-share wa-sm" nks-u-32 data-wa-hol-iso="${h.iso}" data-wa-hol-title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button><button type="button" class="btn-ico-action ico-sm" style="margin-inline-start:3px;" data-ics-hol-iso="${h.iso}" data-ics-hol-title="${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}" title="${U.escapeHtml(getWaIcsUi().icsBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().icsBtn)}">${calIconImgHtml()}</button></td>
         </tr>`);
     });
 

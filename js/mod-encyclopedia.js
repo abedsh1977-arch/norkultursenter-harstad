@@ -833,7 +833,7 @@
         <div class="dlg-search-row">
           <input type="search" id="lang-inline-search" class="form-control" value="${U.escapeHtml(encState.searchQuery)}" placeholder="${U.escapeHtml(langUi.searchPh || ui.searchPh || "")}" />
           <button type="button" class="btn btn-outline btn-sm btn-enc-mob-filters" data-enc-mob-filters="1" aria-expanded="false">${U.escapeHtml((MOBILE_UI_9[getLang()] || MOBILE_UI_9.nb).filters)}</button>
-          <button type="button" class="btn ${encState.favOnly ?  nks-u-02"btn-primary" : "btn-outline"} btn-sm" id="btn-enc-fav-filter">${U.escapeHtml(dlgUi.favFilter || "⭐ Reading List")} (${encFavSet.size})</button>
+          <button type="button" class="btn ${encState.favOnly ?  "btn-primary" : "btn-outline"} nks-u-02 btn-sm" id="btn-enc-fav-filter">${U.escapeHtml(dlgUi.favFilter || "⭐ Reading List")} (${encFavSet.size})</button>
           <button type="button" class="btn btn-sm btn-pdf-save nks-u-02" id="btn-dlg-pdf-track" title="${U.escapeHtml((DOC_PDF_BTN_9[getLang()] || DOC_PDF_BTN_9.nb).title)}">⬇️ PDF</button>
           <button type="button" class="btn btn-outline btn-sm nks-u-02" id="btn-dlg-print-track">${U.escapeHtml(langUi.printAllBtn || "🖨️ Print A4")}</button>
         </div>
@@ -872,7 +872,7 @@
         <div class="dlg-search-row">
           <input type="search" id="sci-inline-search" class="form-control" value="${U.escapeHtml(encState.searchQuery)}" placeholder="${U.escapeHtml(sciUi.searchPh || ui.searchPh || "")}" />
           <button type="button" class="btn btn-outline btn-sm btn-enc-mob-filters" data-enc-mob-filters="1" aria-expanded="false">${U.escapeHtml((MOBILE_UI_9[getLang()] || MOBILE_UI_9.nb).filters)}</button>
-          <button type="button" class="btn ${encState.favOnly ?  nks-u-02"btn-primary" : "btn-outline"} btn-sm" id="btn-enc-fav-filter">${U.escapeHtml(dlgUi.favFilter || "⭐ Reading List")} (${encFavSet.size})</button>
+          <button type="button" class="btn ${encState.favOnly ?  "btn-primary" : "btn-outline"} nks-u-02 btn-sm" id="btn-enc-fav-filter">${U.escapeHtml(dlgUi.favFilter || "⭐ Reading List")} (${encFavSet.size})</button>
           <button type="button" class="btn btn-sm btn-pdf-save nks-u-02" id="btn-dlg-pdf-track" title="${U.escapeHtml((DOC_PDF_BTN_9[getLang()] || DOC_PDF_BTN_9.nb).title)}">⬇️ PDF</button>
           <button type="button" class="btn btn-outline btn-sm nks-u-02" id="btn-dlg-print-track">${U.escapeHtml(sciUi.printAllBtn || "🖨️ Print A4")}</button>
         </div>
@@ -918,7 +918,7 @@
           <input type="search" id="dlg-inline-search" class="form-control" value="${U.escapeHtml(encState.searchQuery)}" placeholder="${U.escapeHtml(dlgUi.searchPh || ui.searchPh || "")}" />
           <button type="button" class="btn btn-gold btn-sm nks-u-02" id="btn-dlg-daily-pick">${U.escapeHtml(dlgUi.dailyPickBtn || "✨ Today's Pick")}</button>
           <button type="button" class="btn btn-outline btn-sm btn-enc-mob-filters" data-enc-mob-filters="1" aria-expanded="false">${U.escapeHtml((MOBILE_UI_9[getLang()] || MOBILE_UI_9.nb).filters)}</button>
-          <button type="button" class="btn ${encState.favOnly ?  nks-u-02"btn-primary" : "btn-outline"} btn-sm" id="btn-enc-fav-filter">${U.escapeHtml(dlgUi.favFilter || "⭐ Reading List")} (${encFavSet.size})</button>
+          <button type="button" class="btn ${encState.favOnly ?  "btn-primary" : "btn-outline"} nks-u-02 btn-sm" id="btn-enc-fav-filter">${U.escapeHtml(dlgUi.favFilter || "⭐ Reading List")} (${encFavSet.size})</button>
           <button type="button" class="btn btn-sm btn-pdf-save nks-u-02" id="btn-dlg-pdf-track" title="${U.escapeHtml((DOC_PDF_BTN_9[getLang()] || DOC_PDF_BTN_9.nb).title)}">⬇️ PDF</button>
           <button type="button" class="btn btn-outline btn-sm nks-u-02" id="btn-dlg-print-track">${U.escapeHtml(dlgUi.printTrackBtn || "🖨️ Print A4")}</button>
         </div>

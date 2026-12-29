@@ -1378,7 +1378,7 @@
                 <input type="text" class="form-control pf-reg-fnr" data-ridx="${ri}" inputmode="numeric" maxlength="11" dir="ltr" placeholder="${U.escapeHtml(ui.colFnr)}" value="${U.escapeHtml(r.fnr || "")}" />
               </div>`).join("")}
           </div>
-          ${pf.rows.length < 8 ? `<button type="button" class="btn btn-outline btn-sm nks-u-08" id="btn-pf-add-row">${U.escapeHtml(ui.addRowBtn)} (${pf.rows.length}/8)</button>` : ""}
+          ${pf.rows.length < 8 ? `<button type="button" class="btn btn-outline btn-sm" nks-u-08 id="btn-pf-add-row">${U.escapeHtml(ui.addRowBtn)} (${pf.rows.length}/8)</button>` : ""}
           <div class="form-grid-2 nks-u-50">
             <div class="form-group nks-u-04"><label>${U.escapeHtml(ui.lblAddr)}</label><input type="text" id="pf-reg-addr" class="form-control" value="${U.escapeHtml(pf.addr || "")}" /></div>
             <div class="form-group nks-u-04"><label>${U.escapeHtml(ui.lblPostnr)}</label><input type="text" id="pf-reg-postnr" class="form-control" inputmode="numeric" maxlength="4" dir="ltr" value="${U.escapeHtml(pf.postnr || "")}" /></div>
@@ -1415,7 +1415,7 @@
               <input type="text" class="form-control pf-wd-kln" data-kidx="${ki}" placeholder="${U.escapeHtml(ui.colLn)}" value="${U.escapeHtml(k.ln || "")}" />
               <input type="text" class="form-control pf-wd-kfnr" data-kidx="${ki}" inputmode="numeric" maxlength="11" dir="ltr" placeholder="${U.escapeHtml(ui.colFnr)}" value="${U.escapeHtml(k.fnr || "")}" />
             </div>`).join("")}
-          ${pf.kids.length < 4 ? `<button type="button" class="btn btn-outline btn-sm nks-u-51" id="btn-pf-add-kid">${U.escapeHtml(ui.addRowBtn)} (${pf.kids.length}/4)</button>` : ""}
+          ${pf.kids.length < 4 ? `<button type="button" class="btn btn-outline btn-sm" nks-u-51 id="btn-pf-add-kid">${U.escapeHtml(ui.addRowBtn)} (${pf.kids.length}/4)</button>` : ""}
           <div class="form-group nks-u-04"><label>${U.escapeHtml(ui.lblReason)}</label><input type="text" id="pf-wd-reason" class="form-control" value="${U.escapeHtml(pf.reason || "")}" /></div>
           <button type="button" class="btn btn-outline btn-sm nks-u-25" id="btn-pf-clear">${U.escapeHtml(ui.btnClearFields)}</button>
         </div>`;
@@ -1438,7 +1438,7 @@
 
       <div class="alert-box alert-info" style="font-size:0.83rem;margin:10px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <span>🇳🇴 ${U.escapeHtml(ui.langRuleNote)}</span>
-        ${lang !== "nb" ? `<button type="button" class="btn btn-outline btn-sm nks-u-02" id="btn-mem-toggle-prev-lang">${U.escapeHtml(ms.membershipPreviewInNo ? ui.togglePrevMine : ui.togglePrevNo)}</button>` : ""}
+        ${lang !== "nb" ? `<button type="button" class="btn btn-outline btn-sm" nks-u-02 id="btn-mem-toggle-prev-lang">${U.escapeHtml(ms.membershipPreviewInNo ? ui.togglePrevMine : ui.togglePrevNo)}</button>` : ""}
       </div>
 
       <div class="mem-paper-actions">

@@ -313,7 +313,7 @@
                 </div>
               </div>
               <div class="nks-a4-page-body">
-                ${isCond ? `<div class="doc-a4-claim nks-u-34">${esc(gx.condLine)}</div>` : ""}
+                ${isCond ? `<div class="doc-a4-claim" nks-u-34>${esc(gx.condLine)}</div>` : ""}
                 <h1 class="nks-u-24">${esc(titleTxt)}</h1>
                 <div class="print-media-wrap">
                   <img src="${esc(imgUrl)}" class="print-content-img" alt="${esc(titleTxt)}" loading="eager" decoding="sync" />
