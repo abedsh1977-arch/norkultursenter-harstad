@@ -42,7 +42,7 @@ html[data-ramadan-theme] .site-footer .footer-logo-wrap img,html[data-ramadan-th
 .ramadan-site-banner.is-theme-eid .ram-sb-sub{color:#e6fffa}
 html[data-ramadan-theme] .prayer-card{position:relative;overflow:hidden}
 html[data-ramadan-theme] .prayer-card::before{content:"";position:absolute;inset:5px;border-radius:13px;border:1px solid rgba(228,184,82,0.48);pointer-events:none;z-index:0}
-html[data-ramadan-theme] .prayer-card::after{content:"";position:absolute;inset:0;background-image:url('../images/pattern-rajab.svg?v=12.19');background-repeat:repeat;background-size:185px auto;background-position:center;opacity:0.08;pointer-events:none;z-index:0}
+html[data-ramadan-theme] .prayer-card::after{content:"";position:absolute;inset:0;background-image:url('../images/pattern-rajab.svg?v=12.20');background-repeat:repeat;background-size:185px auto;background-position:center;opacity:0.08;pointer-events:none;z-index:0}
 html[data-ramadan-theme] .prayer-card > *{position:relative;z-index:1}
 html[data-ramadan-theme="navy_royal"] .prayer-card{background:radial-gradient(circle at 50% 0%,rgba(212,168,78,0.16) 0%,transparent 48%),linear-gradient(165deg,#07152a 0%,#0d2444 52%,#08182e 100%)!important;border:1.8px solid #d4a84e!important;box-shadow:0 10px 28px rgba(6,18,34,0.36)!important}
 html[data-ramadan-theme="emerald_light"] .prayer-card{background:radial-gradient(circle at 50% 0%,rgba(212,168,78,0.18) 0%,transparent 48%),linear-gradient(165deg,#072c1b 0%,#0e4c30 52%,#08321e 100%)!important;border:1.8px solid #d4a84e!important;box-shadow:0 10px 28px rgba(6,36,22,0.32)!important}
@@ -323,16 +323,16 @@ html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .prayer-card .r
 .ram-sb-bg-clip{z-index:2!important}
 .ramadan-site-banner .ram-sb-cap.is-left{left:0!important;object-position:left center!important}
 .ramadan-site-banner .ram-sb-cap.is-right{right:0!important;object-position:right center!important}
-.ramadan-site-banner.is-theme-navy{--ban-trim-url:url('../images/banner-trim-navy.webp?v=12.19');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-emerald{--ban-trim-url:url('../images/banner-trim-emerald.webp?v=12.19');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-pearl{--ban-trim-url:url('../images/banner-trim-pearl.webp?v=12.19');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-eid{--ban-trim-url:url('../images/banner-trim-eid.webp?v=12.19');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-ruby{--ban-trim-url:url('../images/banner-trim-ruby.webp?v=12.19');--ban-trim-h:13.5%}
-.ramadan-site-banner.is-theme-lapis{--ban-trim-url:url('../images/banner-trim-lapis.webp?v=12.19');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-bronze{--ban-trim-url:url('../images/banner-trim-bronze.webp?v=12.19');--ban-trim-h:12.5%}
-.ramadan-site-banner.is-theme-sage{--ban-trim-url:url('../images/banner-trim-sage.webp?v=12.19');--ban-trim-h:14.0%}
-.ramadan-site-banner.is-theme-eid-amethyst{--ban-trim-url:url('../images/banner-trim-amethyst.webp?v=12.19');--ban-trim-h:14.0%}
-.ramadan-site-banner.is-theme-eid-rosegold{--ban-trim-url:url('../images/banner-trim-rosegold.webp?v=12.19');--ban-trim-h:13.0%}
+.ramadan-site-banner.is-theme-navy{--ban-trim-url:url('../images/banner-trim-navy.webp?v=12.20');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-emerald{--ban-trim-url:url('../images/banner-trim-emerald.webp?v=12.20');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-pearl{--ban-trim-url:url('../images/banner-trim-pearl.webp?v=12.20');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-eid{--ban-trim-url:url('../images/banner-trim-eid.webp?v=12.20');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-ruby{--ban-trim-url:url('../images/banner-trim-ruby.webp?v=12.20');--ban-trim-h:13.5%}
+.ramadan-site-banner.is-theme-lapis{--ban-trim-url:url('../images/banner-trim-lapis.webp?v=12.20');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-bronze{--ban-trim-url:url('../images/banner-trim-bronze.webp?v=12.20');--ban-trim-h:12.5%}
+.ramadan-site-banner.is-theme-sage{--ban-trim-url:url('../images/banner-trim-sage.webp?v=12.20');--ban-trim-h:14.0%}
+.ramadan-site-banner.is-theme-eid-amethyst{--ban-trim-url:url('../images/banner-trim-amethyst.webp?v=12.20');--ban-trim-h:14.0%}
+.ramadan-site-banner.is-theme-eid-rosegold{--ban-trim-url:url('../images/banner-trim-rosegold.webp?v=12.20');--ban-trim-h:13.0%}
 html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .ramadan-site-banner.is-theme-pearl::before, html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .ramadan-site-banner.is-theme-pearl::after, html[data-theme="dark"][data-ramadan-theme="sage_zellige"] .ramadan-site-banner.is-theme-sage::before, html[data-theme="dark"][data-ramadan-theme="sage_zellige"] .ramadan-site-banner.is-theme-sage::after, html[data-theme="dark"][data-ramadan-theme="eid_rosegold"] .ramadan-site-banner.is-theme-eid-rosegold::before, html[data-theme="dark"][data-ramadan-theme="eid_rosegold"] .ramadan-site-banner.is-theme-eid-rosegold::after{opacity:0.42!important;filter:invert(1) sepia(0.6) brightness(0.95)!important}
 @media (max-width:768px){.ramadan-site-banner,.ramadan-site-banner.is-ramadan-callig,.ramadan-site-banner.is-eid-callig{min-height:84px!important}
 .ramadan-site-banner .ram-site-banner-inner,.ramadan-site-banner.is-ramadan-callig .ram-site-banner-inner,.ramadan-site-banner.is-eid-callig .ram-site-banner-inner{padding:15px 22%!important;min-height:84px!important}
@@ -562,4 +562,177 @@ html[data-ramadan-theme="new_year_gold"] .ticker-ribbon {
   background: linear-gradient(135deg, #061324 0%, #102d4f 56%, #3c2b0c 100%) !important;
   color: #fff6dc !important;
   border-color: #e5c16c !important;
+}
+
+/* ==========================================================================
+   v12.20: 4 ADDITIONAL CIVIC HOLIDAY SITE MODELS (2 x 17. MAI + 2 x NEW YEAR)
+   ========================================================================== */
+/* Model 2: 17. mai Golden Festive Nordic */
+html[data-ramadan-theme="national_17mai_gold"] {
+  --th-grad: linear-gradient(125deg, #162e58 0%, #5c3d0c 58%, #8f0b25 100%);
+  --th-border: #f2cc72;
+  --rib-stripe: #d4a84e;
+}
+html[data-ramadan-theme="national_17mai_gold"] .site-header,
+html[data-theme="dark"][data-ramadan-theme="national_17mai_gold"] .site-header {
+  background: linear-gradient(110deg, #12284e 0%, #3d2c10 56%, #7d0c24 100%) !important;
+  border-bottom: 3px solid #f2cc72 !important;
+  box-shadow: inset 0 -2px 0 rgba(186, 12, 47, 0.8), 0 4px 18px rgba(18, 40, 78, 0.30) !important;
+}
+html[data-ramadan-theme="national_17mai_gold"] .site-footer,
+html[data-theme="dark"][data-ramadan-theme="national_17mai_gold"] .site-footer {
+  background: linear-gradient(155deg, #102344 0%, #35260e 58%, #630a1c 100%) !important;
+  border-top: 3px solid #f2cc72 !important;
+}
+html[data-ramadan-theme="national_17mai_gold"] .prayer-card,
+html[data-theme="dark"][data-ramadan-theme="national_17mai_gold"] .prayer-card {
+  background: radial-gradient(circle at 50% 0%, rgba(242, 204, 114, 0.24) 0%, transparent 48%), linear-gradient(160deg, #12284e 0%, #382910 56%, #6a0c20 100%) !important;
+  border-color: rgba(242, 204, 114, 0.72) !important;
+}
+html[data-ramadan-theme="national_17mai_gold"] .ticker-ribbon {
+  background: repeating-linear-gradient(90deg, #d4a84e 0 14px, #ba0c2f 14px 26px, #ffffff 26px 30px, #00205b 30px 42px) !important;
+}
+
+/* Model 3: 17. mai Light Ivory & Nordic Ribbon (AAA 14.94:1 contrast in Light Mode) */
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .site-header {
+  background: linear-gradient(120deg, #fcfaf3 0%, #f5eedb 60%, #efe4cb 100%) !important;
+  color: #0b2239 !important;
+  border-bottom: 3px solid #ba0c2f !important;
+  box-shadow: inset 0 -3px 0 #00205b, 0 4px 14px rgba(11, 34, 57, 0.10) !important;
+}
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .site-header .nav-link,
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .site-header .brand-name {
+  color: #0b2239 !important;
+}
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .site-header .brand-sub {
+  color: #8f0b25 !important;
+}
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .site-footer {
+  background: linear-gradient(155deg, #faf6ea 0%, #f2e8cf 100%) !important;
+  color: #0b2239 !important;
+  border-top: 3px solid #ba0c2f !important;
+}
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .site-footer a,
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .site-footer li,
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .site-footer h4,
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .site-footer .footer-link-btn {
+  color: #0b2239 !important;
+}
+html[data-ramadan-theme="national_17mai_ivory"] .prayer-card,
+html[data-theme="dark"][data-ramadan-theme="national_17mai_ivory"] .prayer-card {
+  background: linear-gradient(160deg, #00205b 0%, #10356e 64%, #7a0c23 100%) !important;
+  border-color: #d4a84e !important;
+}
+html[data-theme="dark"][data-ramadan-theme="national_17mai_ivory"] .site-header,
+html[data-theme="dark"][data-ramadan-theme="national_17mai_ivory"] .site-footer {
+  background: linear-gradient(110deg, #0b1833 0%, #162a52 62%, #590a1c 100%) !important;
+  border-color: #ba0c2f !important;
+}
+html[data-ramadan-theme="national_17mai_ivory"] .ticker-ribbon {
+  background: repeating-linear-gradient(90deg, #ba0c2f 0 18px, #ffffff 18px 22px, #00205b 22px 34px, #ffffff 34px 38px) !important;
+}
+
+/* Model 2: New Year 2027 Royal Indigo & Champagne Gold */
+html[data-ramadan-theme="new_year_indigo"] {
+  --th-grad: linear-gradient(125deg, #161b48 0%, #2b1d54 55%, #47244d 100%);
+  --th-border: #f6dc9b;
+  --rib-stripe: #c99738;
+}
+html[data-ramadan-theme="new_year_indigo"] .site-header,
+html[data-theme="dark"][data-ramadan-theme="new_year_indigo"] .site-header {
+  background: linear-gradient(110deg, #12163d 0%, #271a4d 56%, #422048 100%) !important;
+  border-bottom: 3px solid #f6dc9b !important;
+  box-shadow: 0 4px 20px rgba(22, 27, 72, 0.34) !important;
+}
+html[data-ramadan-theme="new_year_indigo"] .site-footer,
+html[data-theme="dark"][data-ramadan-theme="new_year_indigo"] .site-footer {
+  background: linear-gradient(155deg, #0f1333 0%, #221642 58%, #36193b 100%) !important;
+  border-top: 3px solid #f6dc9b !important;
+}
+html[data-ramadan-theme="new_year_indigo"] .prayer-card,
+html[data-theme="dark"][data-ramadan-theme="new_year_indigo"] .prayer-card {
+  background: radial-gradient(circle at 50% 0%, rgba(246, 220, 155, 0.22) 0%, transparent 48%), linear-gradient(160deg, #141942 0%, #291c52 56%, #3f1f47 100%) !important;
+  border-color: rgba(246, 220, 155, 0.68) !important;
+}
+html[data-ramadan-theme="new_year_indigo"] .ticker-ribbon {
+  background: linear-gradient(90deg, #161b48 0%, #f6dc9b 50%, #422048 100%) !important;
+}
+
+/* Model 3: New Year 2027 Pearl Ivory & Antique Gold (AAA 14.94:1 contrast in Light Mode) */
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .site-header {
+  background: linear-gradient(120deg, #fdfaf0 0%, #f6edd6 58%, #ede0bd 100%) !important;
+  color: #0b2239 !important;
+  border-bottom: 3px solid #c99738 !important;
+  box-shadow: 0 4px 14px rgba(156, 109, 18, 0.14) !important;
+}
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .site-header .nav-link,
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .site-header .brand-name {
+  color: #0b2239 !important;
+}
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .site-header .brand-sub {
+  color: #7a520b !important;
+}
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .site-footer {
+  background: linear-gradient(155deg, #fbf6e8 0%, #f2e5c5 100%) !important;
+  color: #0b2239 !important;
+  border-top: 3px solid #c99738 !important;
+}
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .site-footer a,
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .site-footer li,
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .site-footer h4,
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .site-footer .footer-link-btn {
+  color: #0b2239 !important;
+}
+html[data-ramadan-theme="new_year_pearl"] .prayer-card,
+html[data-theme="dark"][data-ramadan-theme="new_year_pearl"] .prayer-card {
+  background: radial-gradient(circle at 50% 0%, rgba(246, 220, 155, 0.22) 0%, transparent 48%), linear-gradient(160deg, #0b2239 0%, #163a5f 58%, #362910 100%) !important;
+  border-color: #d4a84e !important;
+}
+html[data-theme="dark"][data-ramadan-theme="new_year_pearl"] .site-header,
+html[data-theme="dark"][data-ramadan-theme="new_year_pearl"] .site-footer {
+  background: linear-gradient(110deg, #14110b 0%, #261e10 58%, #3a2d14 100%) !important;
+  border-color: #d4a84e !important;
+}
+html[data-ramadan-theme="new_year_pearl"] .ticker-ribbon {
+  background: linear-gradient(90deg, #b88725 0%, #f6dc9b 50%, #b88725 100%) !important;
+}
+
+/* Admin Panel Mini Phone Preview for all 4 new civic models */
+.adm-mob-phone-shell[data-prev-theme="national_17mai_gold"] .amp-header,
+.adm-mob-phone-shell[data-prev-theme="national_17mai_gold"] .amp-banner,
+.adm-mob-phone-shell[data-prev-theme="national_17mai_gold"] .amp-prayer-card,
+.adm-mob-phone-shell[data-prev-theme="national_17mai_gold"] .amp-footer {
+  background: linear-gradient(135deg, #12284e 0%, #3d2c10 56%, #7d0c24 100%) !important;
+  color: #fff6dc !important;
+  border-color: #f2cc72 !important;
+}
+.adm-mob-phone-shell[data-prev-theme="national_17mai_ivory"] .amp-header,
+.adm-mob-phone-shell[data-prev-theme="national_17mai_ivory"] .amp-footer {
+  background: linear-gradient(135deg, #fcfaf3 0%, #efe4cb 100%) !important;
+  color: #0b2239 !important;
+  border-color: #ba0c2f !important;
+}
+.adm-mob-phone-shell[data-prev-theme="national_17mai_ivory"] .amp-banner,
+.adm-mob-phone-shell[data-prev-theme="national_17mai_ivory"] .amp-prayer-card {
+  background: linear-gradient(135deg, #00205b 0%, #7a0c23 100%) !important;
+  color: #ffffff !important;
+}
+.adm-mob-phone-shell[data-prev-theme="new_year_indigo"] .amp-header,
+.adm-mob-phone-shell[data-prev-theme="new_year_indigo"] .amp-banner,
+.adm-mob-phone-shell[data-prev-theme="new_year_indigo"] .amp-prayer-card,
+.adm-mob-phone-shell[data-prev-theme="new_year_indigo"] .amp-footer {
+  background: linear-gradient(135deg, #12163d 0%, #271a4d 56%, #422048 100%) !important;
+  color: #f8fafc !important;
+  border-color: #f6dc9b !important;
+}
+.adm-mob-phone-shell[data-prev-theme="new_year_pearl"] .amp-header,
+.adm-mob-phone-shell[data-prev-theme="new_year_pearl"] .amp-footer {
+  background: linear-gradient(135deg, #fdfaf0 0%, #ede0bd 100%) !important;
+  color: #0b2239 !important;
+  border-color: #c99738 !important;
+}
+.adm-mob-phone-shell[data-prev-theme="new_year_pearl"] .amp-banner,
+.adm-mob-phone-shell[data-prev-theme="new_year_pearl"] .amp-prayer-card {
+  background: linear-gradient(135deg, #0b2239 0%, #362910 100%) !important;
+  color: #fff6dc !important;
 }

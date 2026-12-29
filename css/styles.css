@@ -1,28 +1,28 @@
 @layer nks-styles, nks-overrides;
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=12.19") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=12.20") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=12.19") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=12.20") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=12.19") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=12.20") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=12.19") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=12.20") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -144,7 +144,7 @@ button, input, select, textarea {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.19");
+  background-image: url("../images/pattern-rajab.svg?v=12.20");
   background-repeat: repeat;
   background-position: center;
   background-size: 205px auto;
@@ -1469,7 +1469,7 @@ img.img-watermark,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.19");
+  background-image: url("../images/pattern-rajab.svg?v=12.20");
   background-repeat: repeat;
   background-position: top center;
   background-size: 240px auto;
@@ -2520,7 +2520,7 @@ html[data-theme="dark"] .nks-astro-card h4 {
 .pcs-arc-stage {
   display: block;
   width: 100%;
-  height: 46px;
+  height: 112px;
 }
 .pcs-arc-svg {
   display: block;
@@ -2542,11 +2542,6 @@ html[data-theme="dark"] .nks-astro-card h4 {
   font-weight: 800;
   letter-spacing: 0.02em;
 }
-.nks-astrolabe-rete {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: nksAndalusSpin 58s linear infinite;
-}
 .nks-sun-halo {
   filter: drop-shadow(0 0 6px rgba(246, 212, 118, 0.72));
 }
@@ -2567,24 +2562,6 @@ html[data-theme="dark"] .nks-astro-card h4 {
   display: block;
   width: 100%;
   height: 132px;
-}
-.nks-sun-3d-orb {
-  position: absolute;
-  width: 44px;
-  height: 44px;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  filter: drop-shadow(0 0 10px rgba(246, 212, 118, 0.75));
-}
-.nks-sun-submerged {
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 2px dashed #f6dc9b;
-  background: rgba(201, 151, 56, 0.35);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
 }
 .nks-arc-labels {
   position: absolute;
@@ -2609,12 +2586,6 @@ html[data-theme="dark"] .nks-astro-card h4 {
 }
 .nks-astro-3d-stage {
   padding: 10px 0;
-}
-.nks-astrolabe-3d-img {
-  width: 148px;
-  height: 148px;
-  object-fit: contain;
-  filter: drop-shadow(0 8px 18px rgba(7, 20, 38, 0.35));
 }
 .nks-moon-strip {
   display: grid;
@@ -2642,12 +2613,6 @@ html[data-theme="dark"] .nks-astro-card h4 {
   align-items: center;
   gap: 10px;
 }
-.nks-badge-17mai-mini {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
 .nks-theme-preview-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2667,17 +2632,10 @@ html[data-nks-holiday-preview="new-year-gold"] .site-header {
     margin-block: 8px 6px;
   }
   .pcs-arc-stage {
-    height: 46px;
+    height: 98px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .nks-astrolabe-rete,
-  .nks-astrolabe-3d-img,
-  .nks-andalus-svg {
-    animation: none !important;
-    transform: none !important;
-  }
-}
+
 
 /* ==========================================================================
    v12.16 PHASE 6: MOSQUE TV KIOSK, CIVIC BANNER, DSB QUICK CARDS & MAP HUB
@@ -2799,12 +2757,6 @@ html[data-nks-holiday-preview="new-year-gold"] .site-header {
   display: flex;
   align-items: center;
   gap: 12px;
-}
-.mtv-astrolabe-ico {
-  width: 56px;
-  height: 56px;
-  object-fit: contain;
-  animation: nksAndalusSpin 60s linear infinite;
 }
 .mtv-dates-greg {
   font-size: 1.05rem;
@@ -2978,11 +2930,7 @@ a.hg-em-box {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mtv-astrolabe-ico {
-    animation: none !important;
-    transform: none !important;
   }
-}
 /* ==========================================================================
    v12.17 PHASE 7: MOSQUE TV ADMIN NOTICE BANNER
    ========================================================================== */
@@ -3287,11 +3235,36 @@ html[data-theme="dark"] .nks-astro-qibla-head {
 }
 @media (prefers-reduced-motion: reduce) {
   .nks-kinetic-img,
-  .nks-astrolabe-rete,
-  .nks-astrolabe-3d-img,
   .nks-andalus-svg,
-  .mtv-astrolabe-ico {
-    animation: none !important;
-    transform: none !important;
   }
+
+/* ==========================================================================
+   v12.20: ANDALUSIAN SOLAR OBSERVATORY FRAME, CONTENT-VISIBILITY & TOUCH UX
+   ========================================================================== */
+.prayer-celestial-strip {
+  border: 1.5px solid rgba(229, 193, 108, 0.62);
+  box-shadow: inset 0 0 0 1px rgba(246, 220, 155, 0.16), 0 4px 14px rgba(4, 12, 24, 0.28);
+}
+.prayer-celestial-strip::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 9px;
+  border: 1px solid rgba(229, 193, 108, 0.22);
+  pointer-events: none;
+}
+button,
+[role="button"],
+.nav-link,
+.quick-icon-card,
+.btn,
+.currency-pill,
+.fuel-pill {
+  touch-action: manipulation;
+}
+#news-section,
+#greetings-section,
+#section-pillars {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 640px;
 }

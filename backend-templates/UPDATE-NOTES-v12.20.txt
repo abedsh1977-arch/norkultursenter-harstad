@@ -1,0 +1,84 @@
+NOR KULTURSENTER — COMPREHENSIVE AUDIT REMEDIATION, SOLAR OBSERVATORY ARCH & 6 CIVIC HOLIDAY MODELS (v12.20)
+==============================================================================================================
+Total files: 64 (Cumulative Update-Only delta over v12.09; < 100 GitHub limit; js/firebase-sync.js untouched & excluded!)
+Note: Keep docs/dsb-*.pdf from nks-harstad-v12.10-dsb-pdfs.zip (uploaded once).
+
+What is new in v12.20:
+ 1. ANDALUSIAN SOLAR OBSERVATORY ARCH IN PRAYER CARD (NO ASTROLABE — js/app.js + css/styles.css):
+    - Recreated the museum-grade arched brass degree protractor (90°-0°-90°), constellation sky dome, Harstad fjord mountain horizon, dashed Polar Night arc, and live sculpted 3D Gold Sun (images/sun-3d-gold.webp) with a completely open center (zero astrolabe).
+    - Displays photorealistic current lunar phase (images/moon-phase-0..7.webp), illumination %, and live solar altitude/season in all 9 languages without distorting the 16:9 hero carousel.
+ 2. 6 SELECTABLE CIVIC HOLIDAY SITE MODELS (3 x 17. MAI + 3 x NEW YEAR 2027) & 6 STUDIO CARDS:
+    - 17. mai models: national_17mai (Classic Navy/Crimson), national_17mai_gold (Golden Festive Nordic), national_17mai_ivory (Light Ivory AAA 14.94:1).
+    - New Year 2027 models: new_year_gold (Midnight Gold), new_year_indigo (Royal Indigo & Champagne), new_year_pearl (Light Pearl AAA 14.94:1).
+    - Added images/card-17mai-gold.webp & images/card-newyear-indigo.webp to Greeting Card Studio (3 templates per occasion, 9 languages, 9:16 / 1:1 / 16:9).
+ 3. COMPREHENSIVE AUDIT REMEDIATIONS:
+    - A4 Print Ink-Saving: Hidden #civic-holiday-banner, #nks-kinetic-sculpture, #prayer-celestial-strip & #prayer-civic-card-row in @media print (css/print.css).
+    - Dead Code Removal: Removed 6 retired CSS selectors from css/styles.css and unused buildMiniMoonSvg() from js/app.js.
+    - Mobile Speed & Touch Ergonomics: Added content-visibility: auto to below-the-fold sections and touch-action: manipulation to interactive controls.
+    - CI Guard #32 & unified cache v12.20 (sw.js nks-harstad-v12-20 + version.json).
+
+Included files:
+ - .github/workflows/nks-qa.yml
+ - backend-templates/contact-email-worker.js
+ - backend-templates/firestore.rules
+ - backend-templates/storage.rules
+ - css/admin-panel.css
+ - css/nks-seasonal-themes.css
+ - css/print.css
+ - css/styles.css
+ - greetings.html
+ - images/card-17mai-gold.webp
+ - images/card-17mai-ivory.webp
+ - images/card-17mai-royal.webp
+ - images/card-newyear-gold.webp
+ - images/card-newyear-indigo.webp
+ - images/card-newyear-ivory.webp
+ - images/icon-17mai-1.webp
+ - images/icon-17mai-2.webp
+ - images/icon-17mai-3.webp
+ - images/icon-newyear-1.webp
+ - images/icon-newyear-2.webp
+ - images/icon-newyear-3.webp
+ - images/kinetic-pendulum-metal.webp
+ - images/moon-phase-0.webp
+ - images/moon-phase-1.webp
+ - images/moon-phase-2.webp
+ - images/moon-phase-3.webp
+ - images/moon-phase-4.webp
+ - images/moon-phase-5.webp
+ - images/moon-phase-6.webp
+ - images/moon-phase-7.webp
+ - images/sun-3d-gold.webp
+ - index.html
+ - js/admin-cms.js
+ - js/admin-mod-community.js
+ - js/admin-mod-content.js
+ - js/admin-mod-governance.js
+ - js/admin-panel.js
+ - js/app.js
+ - js/auth-admin.js
+ - js/boot-init.js
+ - js/bylaws.js
+ - js/firebase-cloud-ext.js
+ - js/greetings-page.js
+ - js/interactive-guides.js
+ - js/mod-astronomy.js
+ - js/mod-contact-janazah.js
+ - js/mod-encyclopedia.js
+ - js/mod-harstad-guide.js
+ - js/mod-membership-donate.js
+ - js/mod-mosque-tv.js
+ - js/mod-mosque.js
+ - js/mod-quran-reader.js
+ - js/mod-ramadan.js
+ - js/mod-zakat.js
+ - js/pwa-install.js
+ - js/responsive-media.js
+ - js/sw-register.js
+ - js/translations.js
+ - manifest.json
+ - scripts/optimize-legacy-images.mjs
+ - scripts/qa-predeploy.mjs
+ - sw.js
+ - version.json
+ - backend-templates/UPDATE-NOTES-v12.20.txt

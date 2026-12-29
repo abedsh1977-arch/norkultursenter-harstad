@@ -1,27 +1,27 @@
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=12.19") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=12.20") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=12.19") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=12.20") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=12.19") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=12.20") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=12.19") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=12.20") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -1675,3 +1675,19 @@ body.nks-print-sandbox.is-ramadan-print {
 .nks-u-68 { display:flex;align-items:center;gap:8px;flex-wrap:wrap; }
 .nks-u-69 { cursor:pointer;display:inline-flex;align-items:center;gap:4px; }
 .nks-u-70 { margin:10px 0 0;font-size:0.78rem;color:var(--ink-muted); }
+
+/* v12.20 Audit Remediation: Hide decorative civic banners, kinetic pendulum & dark solar strip in A4 Print */
+@media print {
+  #civic-holiday-banner,
+  .civic-holiday-banner,
+  #nks-kinetic-sculpture,
+  .nks-kinetic-sculpture,
+  #prayer-celestial-strip,
+  .prayer-celestial-strip,
+  #prayer-civic-card-row,
+  .prayer-civic-card-row,
+  #nks-live-theme-preview-bar,
+  .nks-live-preview-bar {
+    display: none !important;
+  }
+}

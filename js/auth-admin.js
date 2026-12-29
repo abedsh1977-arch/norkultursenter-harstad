@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "12.19";
+  window.__NKS_VER_AUTH = "12.20";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -2162,7 +2162,7 @@
       if (!["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].includes(String(rt.iconStyle || ""))) rt.iconStyle = "3";
       else rt.iconStyle = String(rt.iconStyle);
       if (typeof rt.autoSyncIconWithTheme !== "boolean") rt.autoSyncIconWithTheme = false;
-      if (!["off", "navy_royal", "emerald_light", "pearl_gold", "alhambra_ruby", "damascus_lapis", "mamluk_bronze", "sage_zellige", "eid_emerald", "eid_amethyst", "eid_rosegold", "national_17mai", "new_year_gold"].includes(rt.siteTheme)) rt.siteTheme = "off";
+      if (!["off", "navy_royal", "emerald_light", "pearl_gold", "alhambra_ruby", "damascus_lapis", "mamluk_bronze", "sage_zellige", "eid_emerald", "eid_amethyst", "eid_rosegold", "national_17mai", "national_17mai_gold", "national_17mai_ivory", "new_year_gold", "new_year_indigo", "new_year_pearl"].includes(rt.siteTheme)) rt.siteTheme = "off";
       if (!["1", "2", "3"].includes(String(rt.civic17MaiIconStyle || ""))) rt.civic17MaiIconStyle = "1";
       else rt.civic17MaiIconStyle = String(rt.civic17MaiIconStyle);
       if (!["1", "2", "3"].includes(String(rt.civicNewYearIconStyle || ""))) rt.civicNewYearIconStyle = "1";
@@ -3062,7 +3062,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=12.19" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=12.20" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3803,7 +3803,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=12.19";
+      lnk.href = "css/admin-panel.css?v=12.20";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3814,13 +3814,13 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=12.19")
+          : loadScript("js/firebase-cloud-ext.js?v=12.20")
       );
     };
     // Load cloud storage extension in parallel WITHOUT blocking Admin Panel paint!
     loadCloudExt().catch(() => {});
-    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.19");
-    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.19")).then((okPanel) => {
+    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.20");
+    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.20")).then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;

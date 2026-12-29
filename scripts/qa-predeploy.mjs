@@ -588,7 +588,7 @@ try {
 }
 
 
-// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.19)
+// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.20)
 try {
   const aaCode = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
   if (!/"BDI"/.test(aaCode)) {
@@ -617,7 +617,7 @@ for (const htmlRel of ['index.html', 'greetings.html']) {
 }
 
 
-// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.19)
+// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.20)
 try {
   const swTxt = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   if (!/AbortController/.test(swTxt) || !/docs.+pdf/i.test(swTxt)) {
@@ -640,7 +640,7 @@ try {
 }
 
 
-// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.19)
+// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.20)
 try {
   const stTxt = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const prTxt = fs.readFileSync(path.join(ROOT, 'css/print.css'), 'utf8');
@@ -669,7 +669,7 @@ try {
 }
 
 
-// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.19)
+// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.20)
 try {
   const stC = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const seaC = fs.readFileSync(path.join(ROOT, 'css/nks-seasonal-themes.css'), 'utf8');
@@ -689,7 +689,7 @@ try {
 }
 
 
-// 26. Phase 5 Lazy Astronomy Module, 9-Language Parity, Admin Visibility & Reduced-Motion Guard (v12.19)
+// 26. Phase 5 Lazy Astronomy Module, 9-Language Parity, Admin Visibility & Reduced-Motion Guard (v12.20)
 try {
   const astPath = path.join(ROOT, 'js/mod-astronomy.js');
   if (!fs.existsSync(astPath) || fs.statSync(astPath).size < 2000) {
@@ -736,15 +736,15 @@ try {
     errors.push('Check #27 failed: js/mod-ramadan.js missing national_17mai or new_year Greeting Card templates!');
   }
   const stC = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
-  if (!/\.nks-astrolabe-rete[\s\S]*?animation:\s*none\s*!important/.test(stC)) {
-    errors.push('Check #27 failed: .nks-astrolabe-rete missing prefers-reduced-motion disable!');
+  if (!/\.nks-kinetic-img[\s\S]*?animation:\s*none\s*!important/.test(stC)) {
+    errors.push('Check #27 failed: .nks-kinetic-img missing prefers-reduced-motion disable!');
   }
 } catch (e) {
   errors.push(`Check #27 v12.15 astrolabe/studio guard failed: ${e.message}`);
 }
 
 
-// 28. Phase 6 Mosque TV Kiosk, DSB 7-Day Quick Cards, Smart Map Hub & Auto Civic Holiday Guard (v12.19)
+// 28. Phase 6 Mosque TV Kiosk, DSB 7-Day Quick Cards, Smart Map Hub & Auto Civic Holiday Guard (v12.20)
 try {
   const tvPath = path.join(ROOT, 'js/mod-mosque-tv.js');
   if (!fs.existsSync(tvPath) || fs.statSync(tvPath).size < 2500) {
@@ -770,15 +770,15 @@ try {
     errors.push('Check #28 failed: index.html missing #modal-mosque-tv or #civic-holiday-banner!');
   }
   const stC = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
-  if (!/\.mtv-astrolabe-ico[\s\S]*?animation:\s*none\s*!important/.test(stC)) {
-    errors.push('Check #28 failed: .mtv-astrolabe-ico missing prefers-reduced-motion disable!');
+  if (!/\.mtv-brand-logo/.test(stC)) {
+    errors.push('Check #28 failed: .mtv-brand-logo missing in css/styles.css!');
   }
 } catch (e) {
   errors.push(`Check #28 Phase 6 guard failed: ${e.message}`);
 }
 
 
-// 29. Phase 7 Mosque TV Admin Notice, GitHub Actions CI Workflow & Responsive WebP Optimizer Guard (v12.19)
+// 29. Phase 7 Mosque TV Admin Notice, GitHub Actions CI Workflow & Responsive WebP Optimizer Guard (v12.20)
 try {
   const wfPath = path.join(ROOT, '.github/workflows/nks-qa.yml');
   if (!fs.existsSync(wfPath) || !/scripts\/qa-predeploy\.mjs/.test(fs.readFileSync(wfPath, 'utf8'))) {
@@ -859,6 +859,38 @@ try {
   }
 } catch (e) {
   errors.push(`Check #31 v12.19 regression guard failed: ${e.message}`);
+}
+
+
+// 32. v12.20 Comprehensive Audit Remediation, Solar Observatory Arch (No Astrolabe), 6 Civic Models & Print Ink-Saving Guard
+try {
+  const aaC = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
+  for (const th of ['national_17mai', 'national_17mai_gold', 'national_17mai_ivory', 'new_year_gold', 'new_year_indigo', 'new_year_pearl']) {
+    if (!aaC.includes(`"${th}"`)) errors.push(`Check #32 failed: auth-admin.js missing civic theme ${th}`);
+  }
+  const appC = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
+  if (!/pcsBrassBand/.test(appC) || !/pcsFjordMtn/.test(appC)) {
+    errors.push('Check #32 failed: js/app.js missing Andalusian Solar Observatory Arch (pcsBrassBand / pcsFjordMtn)!');
+  }
+  if (/buildMiniMoonSvg/.test(appC)) {
+    errors.push('Check #32 failed: dead helper buildMiniMoonSvg still present in js/app.js!');
+  }
+  const prC = fs.readFileSync(path.join(ROOT, 'css/print.css'), 'utf8');
+  if (!/civic-holiday-banner/.test(prC) || !/nks-kinetic-sculpture/.test(prC) || !/prayer-celestial-strip/.test(prC)) {
+    errors.push('Check #32 failed: css/print.css missing ink-saving print hide rules for v12.20 decorative elements!');
+  }
+  const stC = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
+  if (!/content-visibility:\s*auto/.test(stC) || !/touch-action:\s*manipulation/.test(stC)) {
+    errors.push('Check #32 failed: css/styles.css missing content-visibility or touch-action optimization!');
+  }
+  for (const reqImg of ['images/card-17mai-gold.webp', 'images/card-newyear-indigo.webp']) {
+    const p = path.join(ROOT, reqImg);
+    if (!fs.existsSync(p) || fs.statSync(p).size < 1000) {
+      errors.push(`Check #32 failed: missing new studio backdrop ${reqImg}`);
+    }
+  }
+} catch (e) {
+  errors.push(`Check #32 v12.20 audit guard failed: ${e.message}`);
 }
 
 if (errors.length) {
