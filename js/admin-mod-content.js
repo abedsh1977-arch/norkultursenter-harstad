@@ -939,7 +939,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=12.25" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=12.26" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -1630,7 +1630,7 @@
       return `
       <div class="gallery-card ${(p.visible === false || isHiddenByNews) ? "adm-gal-dim" : ""} ${editingGalleryPhotoId === p.id ? "adm-gal-editing" : ""}">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=12.25"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=12.26"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption adm-u-382">
@@ -1665,7 +1665,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div class="adm-u-390">
-          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.25" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.26" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -1682,7 +1682,7 @@
         </div>
 
         <div class="adm-u-392">
-          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.25" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.26" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -1727,7 +1727,7 @@
         <div class="adm-u-045">
           <button type="button" class="btn btn-gold btn-sm" id="adm-gal-cleanup-btn">${escapeHtml(GP.cleanBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm adm-u-025" id="adm-gal-restore-btn">
-            <img src="images/icon-gallery.png?v=12.25" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+            <img src="images/icon-gallery.png?v=12.26" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
             <span>${escapeHtml(gL.restoreBtn)}</span>
           </button>
         </div>

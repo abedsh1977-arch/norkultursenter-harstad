@@ -1971,7 +1971,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 
 
 /* ==========================================================================
-   v12.25 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
+   v12.26 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
    1. Desktop Quick-Icons placed cleanly inside .hero-right-col below #wisdom-card
    2. Enlarged Mobile Quick-Icons (56px), inline button icons (20px) & 2-col layout
    3. Greeting Studio Mobile Fix (flex-wrap, 3-col cards, fullscreen btn below frame)
@@ -2221,7 +2221,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.25 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
+/* v12.26 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
 .nks-utility-strip-wrap.is-in-hero-col {
   width: 100% !important;
   padding: 6px 0 0 !important;
@@ -2256,7 +2256,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.25 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
+/* v12.26 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
 .nks-prose-block{font-size:0.95rem;line-height:1.8;text-align:start}
 .nks-mp-isl{background:#ecfdf5;font-weight:800}
 .nks-mp-fri{background:#fdf6e7;font-weight:800}
@@ -2362,7 +2362,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 .nks-p-100{margin:2px 0;margin-inline-start:14px;color:var(--ink-muted)}
 .nks-p-101{margin:3px 0 5px;padding:0;padding-inline-start:18px}
 .nks-p-102{margin-top:16px;padding-top:10px;border-top:2px solid #0b2239;font-size:9.5pt;font-weight:700;text-align:center;color:#0b2239}
-.nks-p-103{border-color:var(--gold))}
+.nks-p-103{border-color:var(--gold)}
 .nks-p-104{font-size:0.84rem;text-align:center}
 .nks-p-105{font-size:0.84rem;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 .nks-p-106{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(11,34,57,0.22);font-weight:800;color:var(--andalus-deep)}

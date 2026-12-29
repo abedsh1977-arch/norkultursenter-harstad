@@ -1,27 +1,27 @@
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=12.25") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=12.26") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=12.25") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=12.26") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=12.25") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=12.26") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=12.25") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=12.26") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -1692,7 +1692,7 @@ body.nks-print-sandbox.is-ramadan-print {
   }
 }
 
-/* v12.25 Principal Print Hygiene */
+/* v12.26 Principal Print Hygiene */
 @media print {
   #ramadan-site-banner,
   #eid-prayer-banner,

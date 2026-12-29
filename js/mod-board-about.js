@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY BOARD, ABOUT, ARCHIVE & BYLAWS MODULE (v12.25)
+   NOR KULTURSENTER HARSTAD — LAZY BOARD, ABOUT, ARCHIVE & BYLAWS MODULE (v12.26)
    - Loaded strictly on-demand when opening Board / About / Bylaws (0 KB boot)
    ========================================================================== */
 (function () {
@@ -188,9 +188,7 @@
     }
   }
 
-  let aboutActiveTab = "about"; // "about" | "archive"
-  let archiveYearFilter = "all";
-  let archiveCatFilter = "all";
+  // Shared About/Archive tab & filter state lives in app.js via B
 
   const ANNUAL_ARCHIVE_UI = {
     nb: {
@@ -586,25 +584,25 @@
     const isRtlLang = isRtlLangCode(B.getLang());
     const vis = (S.get().visibility) || {};
     const showArchive = vis.annualArchive !== false;
-    if (!showArchive) aboutActiveTab = "about";
+    if (!showArchive) B.setAboutTab("about");
 
     const ui = ANNUAL_ARCHIVE_UI[B.getLang()] || ANNUAL_ARCHIVE_UI.nb;
     const allDocs = getVisibleAnnualArchiveDocs();
 
     const tabsHtml = showArchive ? `
       <div class="mq-tabs-bar" role="tablist">
-        <button type="button" class="mq-tab-btn ${aboutActiveTab === "about" ? "active" : ""}" data-about-tab="about" role="tab">${U.escapeHtml(ui.tabAbout)}</button>
-        <button type="button" class="mq-tab-btn ${aboutActiveTab === "archive" ? "active" : ""}" data-about-tab="archive" role="tab">${U.escapeHtml(ui.tabArchive)} (${allDocs.length})</button>
-      </div>` : "";
+        <button type="button" class="mq-tab-btn ${B.setAboutTab(== "about" ? "active" : ""}" data-about-tab="about" role="tab">${U.escapeHtml(ui.tabAbout)}</button>
+        <button type="button" class="mq-tab-btn ${B.getAboutTab() === "archive" ? "active" : ""}" data-about-tab="archive" role="tab">${U.escapeHtml(ui.tabArchive)} (${allDocs.length})</button>
+      </div>` : "");
 
     let panelHtml = "";
-    if (aboutActiveTab === "archive" && showArchive) {
-      const years = [...new Set(allDocs.map(d => String(d.year || "")).filter(Boolean))].sort((a, b) => Number(b) - Number(a));
-      if (archiveYearFilter !== "all" && !years.includes(archiveYearFilter)) archiveYearFilter = "all";
+    if (B.setAboutTab(== "archive" && showArchive) {
+      const years = [...new Set(allDocs.map(d => String(d.year || "")).filter(Boolean))].sort((a, b) => Number(b) - Number(a)));
+      if (B.getArchiveYear() !== "all" && !years.includes(B.getArchiveYear())) B.setArchiveYear("all");
 
       const filtered = allDocs.filter(d => {
-        if (archiveYearFilter !== "all" && String(d.year || "") !== archiveYearFilter) return false;
-        if (archiveCatFilter !== "all" && d.category !== archiveCatFilter) return false;
+        if (B.getArchiveYear() !== "all" && String(d.year || "") !== B.getArchiveYear()) return false;
+        if (B.getArchiveCat() !== "all" && d.category !== B.getArchiveCat()) return false;
         return true;
       });
 
@@ -634,7 +632,7 @@
             <div class="aa-card-top">
               <span class="aa-year-pill">${U.escapeHtml(d.year || "—")}</span>
               <span class="aa-cat-badge cat-${U.escapeHtml(d.category || "annual_report")}">${U.escapeHtml(catLbl)}</span>
-              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=12.25" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
+              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=12.26" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
             </div>
             <h4 class="aa-title">${U.escapeHtml(titleTxt)}</h4>
             ${sumTxt ? `<p class="aa-summary">${(isRtlLang && U.isolateLtrHtml) ? U.isolateLtrHtml(U.escapeHtml(sumTxt)) : U.escapeHtml(sumTxt)}</p>` : ""}
@@ -659,17 +657,17 @@
 
         <div class="aa-filters-wrap">
           <div class="filter-pills nks-u-03">
-            <button type="button" class="filter-pill ${archiveYearFilter === "all" ? "active" : ""}" data-aa-year="all">${U.escapeHtml(ui.allYears)} (${allDocs.length})</button>
-            ${years.map(y => `<button type="button" class="filter-pill ${archiveYearFilter === y ? "active" : ""}" data-aa-year="${U.escapeHtml(y)}">${U.escapeHtml(y)}</button>`).join("")}
+            <button type="button" class="filter-pill ${B.setArchiveYear(== "all" ? "active" : ""}" data-aa-year="all">${U.escapeHtml(ui.allYears)} (${allDocs.length})</button>
+            ${years.map(y => `<button type="button" class="filter-pill ${B.getArchiveYear() === y ? "active" : ""}" data-aa-year="${U.escapeHtml(y)}">${U.escapeHtml(y)}</button>`).join("")}
           </div>
           <div class="filter-pills nks-u-03">
-            <button type="button" class="filter-pill ${archiveCatFilter === "all" ? "active" : ""}" data-aa-cat="all">${U.escapeHtml(ui.allCats)}</button>
-            ${catKeys.map(ck => `<button type="button" class="filter-pill ${archiveCatFilter === ck ? "active" : ""}" data-aa-cat="${ck}">${U.escapeHtml((ui.cats && ui.cats[ck]) || ck)}</button>`).join("")}
+            <button type="button" class="filter-pill ${B.setArchiveCat(== "all" ? "active" : ""}" data-aa-cat="all">${U.escapeHtml(ui.allCats)}</button>
+            ${catKeys.map(ck => `<button type="button" class="filter-pill ${B.getArchiveCat() === ck ? "active" : ""}" data-aa-cat="${ck}">${U.escapeHtml((ui.cats && ui.cats[ck]) || ck)}</button>`).join("")}
           </div>
         </div>
 
         <div class="aa-grid">${cardsHtml}</div>
-      `;
+      `));
     } else {
       const contentHtml = resolveAboutPageHtml();
       panelHtml = `
@@ -1128,7 +1126,7 @@
     if (_bylawsLoadPromise) return _bylawsLoadPromise;
     _bylawsLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/bylaws.js?v=12.25";
+      s.src = "js/bylaws.js?v=12.26";
       s.onload = () => {
         const ok = !!window.NKS_BYLAWS;
         if (ok) patchBylawsAdoptionDateEverywhere();
@@ -1303,6 +1301,8 @@
     printAnnualArchiveSummary,
     ensureBylawsLoaded,
     updateBylawsPdfButtonLabel,
-    getVisibleAnnualArchiveDocs
+    getVisibleAnnualArchiveDocs,
+    printBylawsFallbackPdf,
+    patchBylawsAdoptionDateEverywhere
   };
 })();
