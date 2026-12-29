@@ -524,6 +524,12 @@
       const eidArMap = {"ar": 2.269, "nb": 1.856, "en": 2.8, "so": 3.45, "tr": 1.994, "ku": 3.619, "ur": 2.294, "fa": 2.112, "ps": 2.5};
       rs.setProperty("--nks-eid-callig-url", `url('../images/callig-eid-${lang}.webp?v=12.22')`);
       rs.setProperty("--nks-eid-callig-ar", String(eidArMap[lang] || 2.27));
+      const nyArMap = {"ar": 3.331, "nb": 4.0, "en": 4.0, "so": 4.0, "tr": 4.0, "ku": 4.0, "ur": 3.2, "fa": 3.138, "ps": 4.0};
+      rs.setProperty("--nks-ny-callig-url", `url('../images/callig-newyear-${lang}.webp?v=12.22')`);
+      rs.setProperty("--nks-ny-callig-ar", String(nyArMap[lang] || 3.4));
+      const maiArMap = {"ar": 3.425, "nb": 4.0, "en": 4.0, "so": 4.0, "tr": 4.0, "ku": 4.0, "ur": 4.0, "fa": 3.913, "ps": 4.0};
+      rs.setProperty("--nks-mai-callig-url", `url('../images/callig-17mai-${lang}.webp?v=12.22')`);
+      rs.setProperty("--nks-mai-callig-ar", String(maiArMap[lang] || 3.5));
     } catch (_) {}
     if (lang === "ur" && !document.getElementById("nks-urdu-nastaliq-font")) {
       const uf = document.createElement("link");
@@ -4145,15 +4151,9 @@
       }
       if (window.NKS_LUXURY_CARD && typeof window.NKS_LUXURY_CARD.share === "function") {
         await window.NKS_LUXURY_CARD.share({
-          isCond,
-          isEid,
-          isRtl,
-          lang: currentLang,
-          title: titleStr,
-          message: msgStr,
-          badge,
-          condLine: gx.condLine,
-          date: item.date || "",
+          isCond, isEid, isRtl, lang: currentLang,
+          title: titleStr, message: msgStr, badge,
+          condLine: gx.condLine, date: item.date || "",
           logoUrl: getBrandLogoUrl(),
           brandName: U.tMain("brandName") || "Nor Kultursenter",
           doneMsg: gx.pngDone
@@ -7422,6 +7422,10 @@
     } catch {}
     const isPurePalette = rt.siteThemePurePalette === true;
     document.documentElement.classList.toggle("is-nks-pure-palette", th !== "off" && isPurePalette);
+    const ornSzPref = ["medium", "large"].includes(String(rt.ornamentDisplaySize || "")) ? String(rt.ornamentDisplaySize) : "large";
+    const embSpdPref = ["off", "slow", "normal", "fast"].includes(String(rt.emblemSpinSpeed || "")) ? String(rt.emblemSpinSpeed) : "normal";
+    document.documentElement.setAttribute("data-nks-orn-size", ornSzPref);
+    document.documentElement.setAttribute("data-nks-emblem-speed", embSpdPref);
     const isCivicSiteTh = (th.startsWith("national_17mai") || th.startsWith("new_year_"));
     const ban = document.getElementById("ramadan-site-banner");
     if (ban) {
@@ -10301,7 +10305,6 @@
       const y2 = hy + Math.sin(rad) * (rOuter * 0.78);
       ticksSvg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--nks-arc-tick, #fff0bf)" stroke-opacity="${isMaj ? "0.95" : "0.48"}" stroke-width="${isMaj ? 1.25 : 0.75}"/>`;
     }
-
     const fracDay = Math.max(0.06, Math.min(0.94, c.solarHrs / 24));
     const theta = Math.PI * (1 - fracDay);
     const above = c.seasonKey !== "polarNight" && c.altDeg >= 0;
@@ -10334,9 +10337,7 @@
           <path d="M 14 116 A 146 106 0 0 1 306 116 L 306 148 L 14 148 Z"/>
         </clipPath>
       </defs>
-
       <path d="M 14 116 A 146 106 0 0 1 306 116 L 306 146 L 14 146 Z" fill="url(#pcsSkyDome)"/>
-
       <g clip-path="url(#pcsDomeClip)" opacity="0.68">
         <polyline points="68,48 96,40 116,54 104,70" fill="none" stroke="var(--nks-arc-tick, rgba(255,240,191,0.32))" stroke-width="0.8"/>
         <polyline points="206,38 228,50 246,42 258,60" fill="none" stroke="var(--nks-arc-tick, rgba(255,240,191,0.32))" stroke-width="0.8"/>
@@ -10344,28 +10345,23 @@
         <circle cx="116" cy="54" r="1.1" fill="var(--nks-arc-text, #fff6dc)"/><circle cx="160" cy="24" r="1.6" fill="var(--nks-arc-text, #ffe299)"/>
         <circle cx="206" cy="38" r="1.4" fill="var(--nks-arc-text, #ffe299)"/><circle cx="246" cy="42" r="1.4" fill="var(--nks-arc-text, #dbeafe)"/>
       </g>
-
       <g clip-path="url(#pcsDomeClip)">
         <path d="M 14 116 L 54 98 L 88 106 L 124 90 L 154 108 L 180 100 L 214 89 L 252 102 L 284 94 L 306 116 Z" fill="url(#pcsFjordMtn)"/>
         <rect x="14" y="116" width="292" height="32" fill="var(--nks-arc-sub-fill, #061629)" opacity="0.88"/>
       </g>
-
       <path d="M 24 116 A 136 102 0 0 1 296 116" fill="none" stroke="url(#pcsBrassBand)" stroke-width="8" stroke-linecap="round" opacity="0.28"/>
       <path d="M 24 116 A 136 102 0 0 1 296 116" fill="none" stroke="url(#pcsBrassBand)" stroke-width="2"/>
       <path d="M 34 116 A 126 94 0 0 1 286 116" fill="none" stroke="var(--nks-arc-tick, rgba(255,240,191,0.52))" stroke-width="1"/>
       ${ticksSvg}
-
       <text x="160" y="9" text-anchor="middle" fill="var(--nks-arc-text, #fff0bf)" font-size="8.8" font-weight="800">${noonTxt}</text>
       <text x="160" y="21" text-anchor="middle" fill="var(--nks-arc-text, #fff6dc)" font-size="7.4" font-weight="700" opacity="0.88">0°</text>
       <text x="92" y="36" text-anchor="middle" fill="var(--nks-arc-text, #fff0bf)" font-size="7" opacity="0.8">40°</text>
       <text x="228" y="36" text-anchor="middle" fill="var(--nks-arc-text, #fff0bf)" font-size="7" opacity="0.8">40°</text>
       <text x="50" y="76" text-anchor="middle" fill="var(--nks-arc-text, #fff0bf)" font-size="6.8" opacity="0.75">70°</text>
       <text x="270" y="76" text-anchor="middle" fill="var(--nks-arc-text, #fff0bf)" font-size="6.8" opacity="0.75">70°</text>
-
       <line x1="8" y1="116" x2="312" y2="116" stroke="var(--nks-arc-horizon, rgba(255,243,196,0.7))" stroke-width="1.5"/>
       <path d="M 24 116 Q 160 148 296 116" fill="none" stroke="var(--nks-arc-tick, rgba(255,240,191,0.45))" stroke-width="1.2" stroke-dasharray="4 3"/>
       <text x="160" y="143" text-anchor="middle" fill="var(--nks-arc-text, rgba(255,240,191,0.8))" font-size="7.4" font-weight="700">${polarTxt}</text>
-
       <image href="images/sun-3d-gold.webp?v=12.22" class="${sunCls}" x="${(sunX - sunSz / 2).toFixed(1)}" y="${(sunY - sunSz / 2).toFixed(1)}" width="${sunSz}" height="${sunSz}" opacity="${sunOp}" preserveAspectRatio="xMidYMid meet" />
     </svg>`;
   }
@@ -10557,62 +10553,63 @@
       }
     }
 
-    // 2. Top Civic Holiday Banner (Ceremonial Ramadan/Eid calligraphy style + festive flanks; New Year hides duplicate card button)
+    // 2. Top Ceremonial Civic Holiday Banner (Real Calligraphy Masks + Photorealistic Fireworks / 17. mai Ribbon Caps across all 9 languages)
     const ban = document.getElementById("civic-holiday-banner");
     if (!ban) return;
     const isPurePal = rt.siteThemePurePalette === true;
-    if (!activeCivic || (_civicBannerDismissed && isMai) || isPurePal) {
+    if (!activeCivic || isPurePal) {
       ban.classList.add("nks-init-hidden");
       ban.style.display = "none";
       ban.innerHTML = "";
       return;
     }
+    const todayDateObj = new Date();
+    const dynNyYear = todayDateObj.getMonth() === 11 ? (todayDateObj.getFullYear() + 1) : todayDateObj.getFullYear();
+    const rawTitle = (isMai ? cui.maiTitle : cui.nyTitle).replace(/2027|۲۰۲۷/g, String(dynNyYear));
     const civicVariantCls = activeCivic ? `is-var-${activeCivic.replace(/_/g, "-")}` : "";
-    const flankImgSrc = isMai ? "images/flag-17mai-3d.webp?v=12.22" : "images/burst-newyear-3d.webp?v=12.22";
-    const flankAnimCls = isMai ? "is-flag-wave" : "is-burst-pulse";
+    const capPrefix = isMai ? "images/banner-cap-17mai" : "images/banner-cap-newyear";
     const orgLbl = U.tMain("footerOrgName") || "Nor Kultursenter";
-    const isRtlBan = isRtlLangCode(currentLang);
-    ban.className = `civic-holiday-banner ${isMai ? "is-civic-17mai is-ceremonial-eid-layout" : "is-civic-newyear is-ceremonial-eid-layout"} ${civicVariantCls}`;
+    ban.className = `civic-holiday-banner is-ceremonial-mask-banner ${isMai ? "is-civic-17mai is-mai-callig" : "is-civic-newyear is-ny-callig"} ${civicVariantCls}`;
     ban.style.display = "";
-    if (!isMai) {
-      ban.innerHTML = `
-        <div class="container civic-ban-inner is-ny-ceremonial">
-          <div class="civic-ny-flank-group is-start" aria-hidden="true">
-            <img src="${flankImgSrc}" class="civic-ban-flank is-burst-pulse" alt="" width="50" height="50" loading="lazy" decoding="async" />
-            <span class="civic-confetti-cluster">✨🎊</span>
-          </div>
-          <div class="civic-ny-center-stack">
-            <img src="${chosenIconSrc}" class="civic-ban-ico" alt="" width="44" height="44" loading="lazy" decoding="async" />
-            <span class="civic-ny-callig-title ${isRtlBan ? "is-ar-callig" : "is-latin-callig"}">${U.escapeHtml(cui.nyTitle)}</span>
-            <span class="ram-sb-sep" aria-hidden="true">✦</span>
-            <span class="civic-ban-org">${U.escapeHtml(orgLbl)}</span>
-          </div>
-          <div class="civic-ny-flank-group is-end" aria-hidden="true">
-            <span class="civic-confetti-cluster">🎆✨</span>
-            <img src="${flankImgSrc}" class="civic-ban-flank is-mirror is-burst-pulse" alt="" width="50" height="50" loading="lazy" decoding="async" />
-          </div>
-        </div>`;
-    } else {
-      ban.innerHTML = `
-        <div class="container civic-ban-inner is-ny-ceremonial">
-          <div class="civic-ny-flank-group is-start" aria-hidden="true">
-            <img src="${flankImgSrc}" class="civic-ban-flank is-flag-wave" alt="" width="50" height="50" loading="lazy" decoding="async" />
-            <span class="civic-confetti-cluster">🇳🇴✨</span>
-          </div>
-          <div class="civic-ny-center-stack">
-            <img src="${chosenIconSrc}" class="civic-ban-ico" alt="" width="44" height="44" loading="lazy" decoding="async" />
-            <span class="civic-ny-callig-title ${isRtlBan ? "is-ar-callig" : "is-latin-callig"}">${U.escapeHtml(cui.maiTitle)}</span>
-            <span class="ram-sb-sep" aria-hidden="true">✦</span>
-            <span class="civic-ban-org">${U.escapeHtml(orgLbl)}</span>
-          </div>
-          <div class="civic-ny-flank-group is-end" aria-hidden="true">
-            <span class="civic-confetti-cluster">✨🇳🇴</span>
-            <img src="${flankImgSrc}" class="civic-ban-flank is-mirror is-flag-wave" alt="" width="50" height="50" loading="lazy" decoding="async" />
-          </div>
-        </div>`;
-    }
+    ban.innerHTML = `
+      <div class="ram-sb-bg-clip" aria-hidden="true">
+        <img src="${capPrefix}-l.webp?v=12.22" class="ram-sb-cap is-left civic-photo-cap" alt="" width="340" height="200" loading="lazy" decoding="async" />
+        <img src="${capPrefix}-r.webp?v=12.22" class="ram-sb-cap is-right civic-photo-cap" alt="" width="340" height="200" loading="lazy" decoding="async" />
+      </div>
+      <div class="container ram-site-banner-inner">
+        <div class="ram-sb-center civic-sb-center">
+          <span class="civic-callig-mask ${isMai ? "is-mai-mask" : "is-ny-mask"}" aria-hidden="true"></span>
+          <span class="sr-only">${U.escapeHtml(rawTitle)}</span>
+          <span class="ram-sb-sep" aria-hidden="true">✦</span>
+          <span class="ram-sb-sub-wrap">
+            <span class="nks-wordmark-mask is-banner-wm" aria-hidden="true"></span>
+            <span class="ram-sb-sub sr-only">${U.escapeHtml(orgLbl)}</span>
+          </span>
+        </div>
+      </div>`;
   }
   window.NKS_APPLY_CIVIC_THEME = applyCivicHolidayTheme;
+
+  // Off-screen animation pause via IntersectionObserver (saves mobile GPU & battery)
+  (function initOffscreenMotionObserver() {
+    if (typeof IntersectionObserver !== "function") return;
+    const setup = () => {
+      const targets = [
+        document.getElementById("seasonal-page-ornaments"),
+        document.getElementById("nks-kinetic-sculpture"),
+        document.getElementById("civic-holiday-banner")
+      ].filter(Boolean);
+      if (!targets.length) return;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((ent) => {
+          ent.target.classList.toggle("is-offscreen-paused", !ent.isIntersecting);
+        });
+      }, { rootMargin: "80px 0px" });
+      targets.forEach((el) => io.observe(el));
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup, { once: true });
+    else setup();
+  })();
 
   function getMosqueTvSnapshot() {
     if (!window.TawkitEngine) return null;

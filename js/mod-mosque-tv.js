@@ -231,6 +231,7 @@
           <div class="mtv-clock-block">
             <div class="mtv-clock-val" id="mtv-clock-val" dir="ltr">${U.escapeHtml(snap.clockStr)}</div>
             <div class="mtv-clock-meta" dir="ltr">Harstad · 68.8° N · ${snap.celestial.altDeg >= 0 ? "+" : ""}${snap.celestial.altDeg.toFixed(1)}°</div>
+            <div class="mtv-arc-mini-wrap">${buildCompactMtvSunArc(snap.celestial)}</div>
           </div>
           <div class="mtv-top-actions">
             <button type="button" class="btn btn-gold btn-sm" id="btn-mtv-fullscreen">🖥️ <span id="mtv-fs-lbl">${U.escapeHtml(fsLabel)}</span></button>
@@ -262,6 +263,39 @@
     if (fsBtn) {
       fsBtn.addEventListener("click", () => toggleFullscreen(document.getElementById("mtv-kiosk-stage")));
     }
+  }
+
+  function buildCompactMtvSunArc(cel) {
+    const cx = 90, hy = 56, r = 68;
+    const altDeg = Number(cel && cel.altDeg) || 0;
+    const solarHrs = Number(cel && cel.solarHrs);
+    const hrs = Number.isFinite(solarHrs) ? solarHrs : 12;
+    const frac = Math.max(0.08, Math.min(0.92, hrs / 24));
+    const theta = Math.PI * (1 - frac);
+    const above = altDeg >= 0 && (!cel || cel.seasonKey !== "polarNight");
+    const altScale = Math.max(0.2, Math.min(1.0, Math.abs(altDeg) / 42));
+    const sx = cx + Math.cos(theta) * (r * 0.78);
+    const sy = above ? (hy - Math.sin(theta) * (r * 0.56) * (0.45 + 0.55 * altScale)) : (hy + Math.sin(theta) * 14);
+    const sSz = above ? 22 : 16;
+    return `<svg class="mtv-sun-arc-svg" viewBox="0 0 180 74" width="144" height="58" aria-hidden="true">
+      <defs>
+        <radialGradient id="mtvSkyDome" cx="50%" cy="76%" r="74%">
+          <stop offset="0%" stop-color="var(--nks-arc-dome-0, #1f4d78)" stop-opacity="0.96"/>
+          <stop offset="55%" stop-color="var(--nks-arc-dome-1, #0d2948)" stop-opacity="0.98"/>
+          <stop offset="100%" stop-color="var(--nks-arc-dome-2, #061426)" stop-opacity="1"/>
+        </radialGradient>
+        <linearGradient id="mtvGoldArc" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="var(--nks-arc-gold-0, #d4a84e)"/>
+          <stop offset="50%" stop-color="var(--nks-arc-gold-1, #fff3c4)"/>
+          <stop offset="100%" stop-color="var(--nks-arc-gold-0, #d4a84e)"/>
+        </linearGradient>
+      </defs>
+      <path d="M 14 56 A 76 52 0 0 1 166 56 L 166 72 L 14 72 Z" fill="url(#mtvSkyDome)"/>
+      <path d="M 22 56 A 68 48 0 0 1 158 56" fill="none" stroke="url(#mtvGoldArc)" stroke-width="2"/>
+      <path d="M 22 56 Q 90 72 158 56" fill="none" stroke="var(--nks-arc-tick, rgba(255,240,191,0.45))" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="8" y1="56" x2="172" y2="56" stroke="var(--nks-arc-horizon, rgba(255,243,196,0.68))" stroke-width="1.2"/>
+      <image href="images/sun-3d-gold.webp?v=${VER}" class="${above ? "nks-sun-halo" : "nks-sun-sub-img"}" x="${(sx - sSz / 2).toFixed(1)}" y="${(sy - sSz / 2).toFixed(1)}" width="${sSz}" height="${sSz}" opacity="${above ? "1" : "0.56"}" preserveAspectRatio="xMidYMid meet"/>
+    </svg>`;
   }
 
   function renderMosqueTvModal() {

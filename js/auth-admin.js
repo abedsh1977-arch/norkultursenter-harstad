@@ -2128,6 +2128,8 @@
         showFloatingOrnaments: true,
         eidOrnamentStyle: "mix",
         ramadanLanternStyle: "mix",
+      ornamentDisplaySize: "large",
+      emblemSpinSpeed: "normal",
         mobileLanternSize: "normal",
         showZakatFitrBar: true,
         ramadanProgramEnabled: false,
@@ -2186,6 +2188,8 @@
       if (typeof rt.showFloatingOrnaments !== "boolean") rt.showFloatingOrnaments = true;
       if (!["mix", "1", "2", "3", "4"].includes(String(rt.eidOrnamentStyle || ""))) rt.eidOrnamentStyle = "mix";
       if (!["mix", "1", "2"].includes(String(rt.ramadanLanternStyle || ""))) rt.ramadanLanternStyle = "mix";
+    if (!["medium", "large"].includes(String(rt.ornamentDisplaySize || ""))) rt.ornamentDisplaySize = "large";
+    if (!["off", "slow", "normal", "fast"].includes(String(rt.emblemSpinSpeed || ""))) rt.emblemSpinSpeed = "normal";
       if (!["normal", "small", "hidden"].includes(String(rt.mobileLanternSize || ""))) rt.mobileLanternSize = "normal";
       if (typeof rt.showZakatFitrBar !== "boolean") rt.showZakatFitrBar = true;
       if (typeof rt.ramadanProgramEnabled !== "boolean") rt.ramadanProgramEnabled = false;
@@ -4777,7 +4781,6 @@
     ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72);
     ctx.lineWidth = 2; ctx.strokeRect(52, 52, W - 104, H - 104);
 
-    // 4 Corner 8-point Andalusian stars
     const starCol = isCond ? "rgba(203, 213, 225, 0.35)" : "rgba(212, 159, 42, 0.55)";
     [[86, 86], [W - 86, 86], [86, H - 86], [W - 86, H - 86]].forEach(([sx, sy]) => {
       ctx.save(); ctx.beginPath();

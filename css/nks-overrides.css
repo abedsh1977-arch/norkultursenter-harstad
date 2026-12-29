@@ -1968,6 +1968,259 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 .home-news-mob-more-wrap .btn-sm,.home-gr-mob-more-wrap .btn-sm{height:42px!important;min-height:42px!important;padding:0 20px!important}
 .modal-body{overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
 }
+
+
+/* ==========================================================================
+   v12.22 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
+   1. Desktop Quick-Icons placed cleanly inside .hero-right-col below #wisdom-card
+   2. Enlarged Mobile Quick-Icons (56px), inline button icons (20px) & 2-col layout
+   3. Greeting Studio Mobile Fix (flex-wrap, 3-col cards, fullscreen btn below frame)
+   4. Fix all 6 similar modal filter/tab bars (no horizontal clipping) + >=44px WCAG 2.2 touch targets
+   ========================================================================== */
+
+/* 1. Desktop Quick-Icons inside .hero-right-col (balances tall prayer-card cleanly) */
+#section-quick-icons.is-in-hero-col {
+  padding-block: 4px 0 !important;
+  margin-top: 2px !important;
+  width: 100% !important;
+}
+#section-quick-icons.is-in-hero-col .quick-icons-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+#section-quick-icons.is-in-hero-col .quick-icon-btn {
+  padding: 12px 8px 10px !important;
+  min-height: 98px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  text-align: center !important;
+}
+#section-quick-icons.is-in-hero-col .quick-icon-btn img {
+  width: 54px !important;
+  height: 54px !important;
+  object-fit: contain !important;
+}
+#section-quick-icons.is-in-hero-col .quick-icon-btn span {
+  font-size: 0.82rem !important;
+  font-weight: 800 !important;
+  line-height: 1.24 !important;
+}
+
+/* Crisp inline button icons & centered content alignment */
+.btn-ico-inline {
+  width: 20px !important;
+  height: 20px !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+}
+.wa-ico-img,
+.btn-ico-action .act-ico-img {
+  width: 22px !important;
+  height: 22px !important;
+  object-fit: contain !important;
+}
+.btn-wa-share.wa-sm .wa-ico-img,
+.btn-ico-action.ico-sm .act-ico-img {
+  width: 19px !important;
+  height: 19px !important;
+}
+
+/* Greeting Studio Preview Column & Below-Frame Fullscreen Button */
+.gs-preview-col {
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.gs-fullscreen-btn.is-below-frame {
+  position: static !important;
+  bottom: auto !important;
+  inset-inline-end: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-height: 44px !important;
+  padding: 8px 18px !important;
+  border-radius: 99px !important;
+  border: 1.5px solid rgba(201, 151, 56, 0.78) !important;
+  background: #0b2239 !important;
+  color: #fff8e6 !important;
+  font-weight: 800 !important;
+  font-size: 0.86rem !important;
+  cursor: pointer !important;
+}
+
+@media (max-width: 960px) {
+  #section-quick-icons.is-in-hero-col .quick-icons-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+/* Mobile (<=680px): Enlarged Icons, Clean Button Contents, Zero Clipping, >=44px Touch Targets */
+@media (max-width: 680px) {
+  :root {
+    --nks-btn-h-hdr: 44px;
+    --nks-btn-h-modal: 44px;
+    --nks-btn-h-card: 44px;
+  }
+
+  /* Quick Access Icons: 2 spacious columns with 56px icons & legible 0.84rem text */
+  #section-quick-icons .quick-icons-grid,
+  #section-quick-icons.is-in-hero-col .quick-icons-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  #section-quick-icons .quick-icon-btn,
+  #section-quick-icons.is-in-hero-col .quick-icon-btn {
+    padding: 13px 10px 11px !important;
+    min-height: 104px !important;
+    gap: 8px !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  #section-quick-icons .quick-icon-btn img,
+  #section-quick-icons.is-in-hero-col .quick-icon-btn img {
+    width: var(--nks-icon-mobile, 56px) !important;
+    height: var(--nks-icon-mobile, 56px) !important;
+    object-fit: contain !important;
+  }
+  #section-quick-icons .quick-icon-btn span,
+  #section-quick-icons.is-in-hero-col .quick-icon-btn span {
+    font-size: 0.84rem !important;
+    font-weight: 800 !important;
+    line-height: 1.28 !important;
+    text-align: center !important;
+  }
+
+  /* Greeting Studio (New Year / 17. mai / Eid / Ramadan Card Builder): zero clipping! */
+  #modal-greeting-studio .modal-head {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  #modal-greeting-studio .modal-head h3 {
+    white-space: normal !important;
+    line-height: 1.28 !important;
+  }
+  #modal-greeting-studio .gs-hscroll-row,
+  #modal-greeting-studio .gs-occ-tabs,
+  #modal-greeting-studio .gs-style-row,
+  #modal-greeting-studio .gs-style-group,
+  #modal-greeting-studio .gs-preset-row,
+  #modal-greeting-studio .gs-tone-pills,
+  #modal-greeting-studio .gs-action-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    align-items: center !important;
+    gap: 7px !important;
+  }
+  #modal-greeting-studio .gs-hscroll-row .btn,
+  #modal-greeting-studio .gs-tone-pills .btn,
+  #modal-greeting-studio .gs-action-row .btn {
+    min-height: 44px !important;
+    height: auto !important;
+    padding: 8px 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    white-space: normal !important;
+    text-align: center !important;
+    line-height: 1.22 !important;
+    flex: 1 1 auto !important;
+  }
+  #modal-greeting-studio .gs-hscroll-row .gs-style-group {
+    flex: 1 1 100% !important;
+    white-space: normal !important;
+  }
+  #modal-greeting-studio .gs-tpl-grid {
+    display: grid !important;
+    grid-auto-flow: row !important;
+    grid-auto-columns: auto !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    overflow-x: visible !important;
+    gap: 8px !important;
+  }
+  #modal-greeting-studio .gs-tpl-thumb {
+    min-height: 44px !important;
+    padding: 6px !important;
+  }
+  #modal-greeting-studio .gs-canvas-frame {
+    max-width: 264px !important;
+  }
+  #modal-greeting-studio .gs-canvas-frame.is-square {
+    max-width: 290px !important;
+  }
+  #modal-greeting-studio .gs-canvas-frame.is-wide {
+    max-width: 100% !important;
+  }
+
+  /* Fix ALL 6 similar modal filter & tab bars (no clipped buttons on 360-430px) */
+  #modal-encyclopedia .enc-mode-bar,
+  #modal-encyclopedia .filter-pills,
+  #bylaws-cat-filters,
+  #archive-news-filters,
+  #modal-harstad-guide .admin-tabs,
+  #modal-deals .admin-tabs,
+  .ig-switch-pills,
+  .adm-stats-subtabs {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    gap: 7px !important;
+  }
+
+  /* WCAG 2.2 AA >= 44px Touch Targets & Clean Centered Contents across ALL mobile buttons */
+  .filter-pill,
+  .mq-tab-btn,
+  .btn-astro-pill,
+  .btn-mosque-tv-pill,
+  .admin-tab-btn,
+  .btn-wisdom-next,
+  .btn-occasion-png,
+  .btn-occasion-print,
+  .ram-mob-quick-acts .btn,
+  .ram-mob-view-bar .btn-sm,
+  .home-news-mob-more-wrap .btn-sm,
+  .home-gr-mob-more-wrap .btn-sm,
+  .prayer-share-row .btn-monthly-plan,
+  button#btn-open-monthly-plan,
+  #home-news-grid .news-card-actions .btn-sm {
+    min-height: 44px !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 8px 13px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    line-height: 1.24 !important;
+  }
+  .btn-wisdom-action,
+  .occasion-actions .btn-wa-share,
+  #home-news-grid .news-card-actions .btn-wa-share,
+  #home-news-grid .news-card-actions .btn-ico-action,
+  .carousel-pause-btn,
+  .site-header .btn-theme-toggle,
+  .site-header .mobile-menu-toggle,
+  .modal-backdrop.has-mob-actions .nks-mob-act-trigger {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+  .site-header .lang-select {
+    height: 44px !important;
+    min-height: 44px !important;
+    font-size: 0.82rem !important;
+  }
+}
+
 }
 /* Top-level @keyframes (strictly outside @layer) */
 /* Top-level @keyframes (strictly outside @layer for 100% Safari/WebKit & Chrome animation!) */
@@ -1982,50 +2235,3 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 50% { opacity: 0.92; }}
 @keyframes nksSpin{to { transform: rotate(360deg); }}
 @keyframes nksJumpPulse{0%{box-shadow:inset 0 0 0 3px #d4a84e}100%{box-shadow:inset 0 0 0 0 transparent}}
-
-/* v12.22 Principal: Greeting Studio Mobile Layout Fix (wrap tabs/ratios/tones, 3-col cards, fullscreen btn below preview) */
-.gs-preview-col {
-  flex-direction: column !important;
-  align-items: center !important;
-  gap: 10px !important;
-}
-.gs-fullscreen-btn.is-below-frame {
-  position: static !important;
-  bottom: auto !important;
-  inset-inline-end: auto !important;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 8px 16px;
-  border-radius: 99px;
-  border: 1.5px solid rgba(201, 151, 56, 0.72);
-  background: #0b2239;
-  color: #fff8e6;
-  font-weight: 800;
-  font-size: 0.84rem;
-  cursor: pointer;
-}
-@media (max-width: 680px) {
-  #modal-greeting-studio .gs-hscroll-row {
-    flex-wrap: wrap !important;
-    overflow-x: visible !important;
-    gap: 6px !important;
-  }
-  #modal-greeting-studio .gs-hscroll-row .btn,
-  #modal-greeting-studio .gs-tone-pills .btn {
-    min-height: 40px;
-    white-space: normal !important;
-  }
-  #modal-greeting-studio .gs-tpl-grid {
-    display: grid !important;
-    grid-auto-flow: row !important;
-    grid-auto-columns: auto !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    overflow-x: visible !important;
-    gap: 8px !important;
-  }
-  #modal-greeting-studio .gs-canvas-frame {
-    max-width: 260px !important;
-  }
-}

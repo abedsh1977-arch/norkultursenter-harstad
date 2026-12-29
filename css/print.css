@@ -1692,13 +1692,16 @@ body.nks-print-sandbox.is-ramadan-print {
   }
 }
 
-/* v12.22 Principal: Clean A4 Print Hygiene (hide banners, ornaments, kinetic emblem & mobile FAB) */
+/* v12.22 Principal Print Hygiene */
 @media print {
   #ramadan-site-banner,
   #eid-prayer-banner,
   #civic-holiday-banner,
   #nks-mob-back-top,
   #seasonal-page-ornaments,
+  #nks-card-quick-preview,
+  .gs-fullscreen-btn,
+  .gs-fullscreen-lb,
   .nks-kinetic-sculpture {
     display: none !important;
   }
