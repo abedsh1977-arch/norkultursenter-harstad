@@ -1,33 +1,47 @@
-/* Nor Kultursenter — Offline-Resilient PWA Service Worker (v12.10) */
-const CACHE_NAME = "nks-harstad-v12-10";
+/* Nor Kultursenter — Offline-Resilient PWA Service Worker (v12.11) */
+const CACHE_NAME = "nks-harstad-v12-11";
+const NAV_TIMEOUT_MS = 3500;
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./greetings.html",
-  "./manifest.json?v=12.10",
-  "./css/styles.css?v=12.10",
-  "./css/nks-overrides.css?v=12.10",
-  "./css/nks-seasonal-themes.css?v=12.10",
-  "./css/print.css?v=12.10",
-  "./js/boot-init.js?v=12.10",
-  "./js/translations.js?v=12.10",
-  "./js/tawkit-engine.js?v=12.10",
-  "./js/site-data.js?v=12.10",
-  "./js/auth-admin.js?v=12.10",
-  "./js/responsive-media.js?v=12.10",
-  "./js/seasonal-reminders-data.js?v=12.10",
-  "./js/app.js?v=12.10",
-  "./js/pwa-install.js?v=12.10",
-  "./js/firebase-sync.js?v=12.10",
-  "./js/sw-register.js?v=12.10",
-  "./images/logo-main.png?v=12.10",
-  "./images/icon-192.png?v=12.10",
-  "./images/apple-touch-icon-180.png?v=12.10",
-  "./fonts/nks-arabic-regular.woff2?v=12.10",
-  "./fonts/nks-arabic-bold.woff2?v=12.10",
-  "./fonts/nks-latin-regular.woff2?v=12.10",
-  "./fonts/nks-latin-bold.woff2?v=12.10"
+  "./manifest.json?v=12.11",
+  "./css/styles.css?v=12.11",
+  "./css/nks-overrides.css?v=12.11",
+  "./css/print.css?v=12.11",
+  "./js/boot-init.js?v=12.11",
+  "./js/translations.js?v=12.11",
+  "./js/tawkit-engine.js?v=12.11",
+  "./js/site-data.js?v=12.11",
+  "./js/auth-admin.js?v=12.11",
+  "./js/responsive-media.js?v=12.11",
+  "./js/app.js?v=12.11",
+  "./js/firebase-sync.js?v=12.11",
+  "./js/sw-register.js?v=12.11",
+  "./images/logo-main.png?v=12.11",
+  "./images/icon-192.png?v=12.11",
+  "./images/apple-touch-icon-180.png?v=12.11",
+  "./fonts/nks-arabic-regular.woff2?v=12.11",
+  "./fonts/nks-arabic-bold.woff2?v=12.11",
+  "./fonts/nks-latin-regular.woff2?v=12.11",
+  "./fonts/nks-latin-bold.woff2?v=12.11"
 ];
+
+function fetchWithTimeout(req, opts, timeoutMs) {
+  if (typeof AbortController === "undefined") {
+    return fetch(req, opts);
+  }
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  const finalOpts = Object.assign({}, opts || {}, { signal: ctrl.signal });
+  return fetch(req, finalOpts).finally(() => clearTimeout(timer));
+}
+
+function cachePutSafe(req, res) {
+  if (!res || !res.ok || res.status !== 200 || res.type === "opaque") return;
+  const copy = res.clone();
+  caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+}
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
@@ -40,9 +54,9 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
@@ -64,42 +78,71 @@ self.addEventListener("fetch", (event) => {
   // Strictly bypass HTTP Range requests and audio files so Safari/iOS Adhan & Quran playback never stalls
   if (req.headers && req.headers.get("range")) return;
   const url = new URL(req.url);
-  if (/\.(?:mp3|wav|ogg|m4a)$/i.test(url.pathname)) return;
   if (url.origin !== self.location.origin) return;
-  // Never cache version.json or live fuel JSON so updates are detected immediately
+  if (/\.(?:mp3|wav|ogg|m4a)$/i.test(url.pathname)) return;
+  // Bypass multi-MB PDF brochures so iOS Safari ~50 MB SW cache quota is never exhausted
+  if (/\/docs\/[^/]+\.pdf$/i.test(url.pathname)) return;
+
+  // Never cache version.json or live fuel/fx feeds so updates are detected immediately
   if (/(?:^|\/)version\.json$/i.test(url.pathname) || /data\/(?:fuel-prices|fx-rates)\.json$/i.test(url.pathname)) {
     event.respondWith(fetch(req, { cache: "no-store" }));
     return;
   }
-  // Cache-First for immutable versioned JS/CSS assets (?v=...) -> instant mobile open (0ms network after first load!)
-  const isVersionedAsset = url.searchParams.has("v") && /\.(?:js|css)$/i.test(url.pathname);
-  if (isVersionedAsset) {
+
+  // 1. Immutable versioned static assets (?v=...) -> Cache-First (0ms repeat mobile open)
+  const isVersionedImmutable = url.searchParams.has("v")
+    && /\.(?:js|css|woff2|webp|png|jpg|jpeg|svg|json)$/i.test(url.pathname);
+  if (isVersionedImmutable) {
     event.respondWith(
       caches.match(req).then((hit) => {
         if (hit) return hit;
         return fetch(req).then((res) => {
-          if (res && res.ok && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
-          }
+          cachePutSafe(req, res);
           return res;
         });
       })
     );
     return;
   }
-  const isCodeOrHtml = req.mode === "navigate" || /\.(?:html|js|css|json)$/i.test(url.pathname) || url.pathname === "/";
+
+  // 2. HTML navigations -> Network-First with fast 3.5s timeout fallback to cache (beats lie-fi/tunnels)
+  const isNavHtml = req.mode === "navigate" || /\.html$/i.test(url.pathname) || url.pathname === "/";
+  if (isNavHtml) {
+    event.respondWith(
+      fetchWithTimeout(req, { cache: "no-cache" }, NAV_TIMEOUT_MS)
+        .then((res) => {
+          cachePutSafe(req, res);
+          return res;
+        })
+        .catch(() =>
+          caches.match(req).then((hit) => hit || caches.match("./index.html"))
+        )
+    );
+    return;
+  }
+
+  // 3. Unversioned local images/fonts/static assets -> Stale-While-Revalidate (instant paint + silent refresh)
+  const isStaticMedia = /\.(?:webp|png|jpg|jpeg|svg|woff2|ico)$/i.test(url.pathname);
+  if (isStaticMedia) {
+    event.respondWith(
+      caches.match(req).then((hit) => {
+        const netPromise = fetch(req).then((res) => {
+          cachePutSafe(req, res);
+          return res;
+        }).catch(() => hit);
+        return hit || netPromise;
+      })
+    );
+    return;
+  }
+
+  // 4. Default Network-First fallback for remaining same-origin resources
   event.respondWith(
-    fetch(req, isCodeOrHtml ? { cache: "no-cache" } : undefined)
+    fetch(req, { cache: "no-cache" })
       .then((res) => {
-        if (res && res.ok && res.status === 200) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
-        }
+        cachePutSafe(req, res);
         return res;
       })
-      .catch(() =>
-        caches.match(req).then((hit) => hit || (req.mode === "navigate" ? caches.match("./index.html") : undefined))
-      )
+      .catch(() => caches.match(req))
   );
 });

@@ -1,6 +1,6 @@
-/* Nor Kultursenter — Auto-Update SW Registration & Cache Guard (v12.09, CSP-safe) */
+/* Nor Kultursenter — Auto-Update SW Registration & Cache Guard (v12.11, CSP-safe) */
 (function () {
-  const APP_VERSION = "12.10";
+  const APP_VERSION = "12.11";
   const RELOAD_GUARD_KEY = "nks_sw_reloaded_v";
   let reloading = false;
 
@@ -61,8 +61,8 @@
       triggerSingleCleanReload(APP_VERSION);
     });
 
-    window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js?v=12.10", { updateViaCache: "none" })
+    function initServiceWorkerRegistration() {
+      navigator.serviceWorker.register("sw.js?v=12.11", { updateViaCache: "none" })
         .then(function (reg) {
           if (reg && reg.waiting) {
             try { reg.waiting.postMessage({ type: "SKIP_WAITING" }); } catch (e) {}
@@ -86,6 +86,11 @@
       document.addEventListener("visibilitychange", function () {
         if (document.visibilityState === "visible") checkRemoteVersion();
       });
-    });
+    }
+    if (document.readyState === "complete") {
+      initServiceWorkerRegistration();
+    } else {
+      window.addEventListener("load", initServiceWorkerRegistration, { once: true });
+    }
   }
 })();

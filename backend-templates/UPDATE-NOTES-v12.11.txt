@@ -1,0 +1,60 @@
+NOR KULTURSENTER — PHASE 2 COMPLETION RELEASE: BOOT ACCELERATION + SMART SERVICE WORKER + WEAK-NETWORK LAZY RESILIENCE (v12.11)
+===============================================================================================================================
+Total files: 35 (Cumulative Phase 1 + Phase 2 Update-Only delta over v12.09; < 100 GitHub limit; js/firebase-sync.js untouched!)
+Note: Upload nks-harstad-v12.10-dsb-pdfs.zip once for the 7 compressed DSB PDFs in docs/ (saving 12.03 MB).
+
+What is new in v12.11 (Phase 2 completion — builds on all Phase 1 v12.10 upgrades):
+ 1. ENTERPRISE SERVICE WORKER UPGRADE (sw.js — cache nks-harstad-v12-11):
+    - Lean CORE_ASSETS: removed 256 KB of optional/lazy bundles (nks-seasonal-themes.css, seasonal-reminders-data.js, pwa-install.js) from install precache so first-load mobile bandwidth focuses on LCP.
+    - Network-First with 3.5s AbortController timeout for HTML navigations: fresh updates immediately online, instant cache fallback within 3.5s on weak/stalled mobile networks.
+    - Cache-First for immutable ?v=12.11 static assets (JS/CSS/Fonts/Images) and Stale-While-Revalidate for unversioned local media.
+    - Strict Safari/iOS bypass for HTTP Range requests, audio files (.mp3/.wav/.ogg/.m4a), multi-MB /docs/*.pdf brochures (protects iOS 50 MB SW quota), version.json, and live fuel/fx JSON.
+ 2. CRITICAL-PATH BOOT ACCELERATION (index.html, greetings.html, js/boot-init.js, js/sw-register.js):
+    - Added <link rel="preload" as="font"> for local Arabic & Latin WOFF2 fonts and moved external Google Fonts stylesheet to non-blocking CSP-safe injection in js/boot-init.js.
+    - Offloaded js/sw-register.js off the critical HTML <script> chain into window.load alongside idle-loaded js/pwa-install.js.
+    - Converted 8 hidden off-season images and 40+ closed-modal <img> tags in index.html to loading="lazy" decoding="async", and swapped 34.9 KB icon-vipps.png in modal-donate header for 4.0 KB icon-vipps-48.png (-88%).
+ 3. WEAK-NETWORK LAZY SCRIPT RESILIENCE & DEFERRED-DOM HYDRATION SAFETY (js/app.js):
+    - Upgraded loadScriptOnce() to remove failed <script> elements and auto-retry once after 900ms on transient mobile network failures.
+    - Fixed poisoned-promise edge cases in ensureSeasonalRemindersLoaded() and ensureInteractiveGuidesLoaded() so failed loads recover cleanly.
+ 4. CI PRE-DEPLOY GUARD #23 (scripts/qa-predeploy.mjs):
+    - Automated CI verification for SW AbortController timeout, /docs/*.pdf bypass, lean CORE_ASSETS, and lazy-loaded modal images.
+ 5. INCLUDES ALL PHASE 1 (v12.10) UPGRADES:
+    - Complete Org.nr. (995 361 485) RTL <bdi dir="ltr"> isolation across all 9 languages + BDI whitelist in sanitizeHtml().
+    - Hardened Firebase Firestore & Storage rules + Cloudflare Worker X-Idempotency-Key + zero static inline styles in HTML + proactive localStorage quota meter & 1-tap Base64 Cloud migration.
+
+Included files:
+ [MOD] backend-templates/contact-email-worker.js
+ [MOD] backend-templates/firestore.rules
+ [MOD] backend-templates/storage.rules
+ [MOD] css/admin-panel.css
+ [MOD] css/nks-seasonal-themes.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/bylaws.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-contact-janazah.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] js/translations.js
+ [MOD] manifest.json
+ [MOD] scripts/qa-predeploy.mjs
+ [MOD] sw.js
+ [MOD] version.json
+ [NEW] backend-templates/UPDATE-NOTES-v12.11.txt

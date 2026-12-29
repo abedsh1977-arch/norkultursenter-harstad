@@ -588,7 +588,7 @@ try {
 }
 
 
-// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.10)
+// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.11)
 try {
   const aaCode = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
   if (!/"BDI"/.test(aaCode)) {
@@ -614,6 +614,29 @@ for (const htmlRel of ['index.html', 'greetings.html']) {
   if (inl.length > 0) {
     errors.push(`Check #22 failed: ${htmlRel} still contains ${inl.length} inline style="..." attribute(s)!`);
   }
+}
+
+
+// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.11)
+try {
+  const swTxt = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  if (!/AbortController/.test(swTxt) || !/docs.+pdf/i.test(swTxt)) {
+    errors.push('Check #23 failed: sw.js missing navigation timeout (AbortController) or /docs/*.pdf quota bypass!');
+  }
+  if (/CORE_ASSETS\s*=\s*\[[\s\S]*?(?:nks-seasonal-themes\.css|seasonal-reminders-data\.js|pwa-install\.js)/.test(swTxt)) {
+    errors.push('Check #23 failed: sw.js CORE_ASSETS must not pre-cache optional lazy bundles!');
+  }
+  const idxTxt = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const modalPos = idxTxt.indexOf('<div class="modal-backdrop"');
+  if (modalPos > 0) {
+    const mImgs = idxTxt.slice(modalPos).match(/<img\b[^>]*>/g) || [];
+    const eagerModalImgs = mImgs.filter((t) => !/loading="lazy"/.test(t));
+    if (eagerModalImgs.length > 0) {
+      errors.push(`Check #23 failed: ${eagerModalImgs.length} closed-modal <img> tag(s) in index.html missing loading="lazy"!`);
+    }
+  }
+} catch (e) {
+  errors.push(`Check #23 Phase 2 performance guard failed: ${e.message}`);
 }
 
 if (errors.length) {

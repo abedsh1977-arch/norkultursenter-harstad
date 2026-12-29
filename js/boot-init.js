@@ -1,4 +1,4 @@
-/* Nor Kultursenter — Early RTL/LTR, Language, Auto/Dark/Light Theme & Wordmark/Calligraphy Vars (v12.10) */
+/* Nor Kultursenter — Early RTL/LTR, Language, Auto/Dark/Light Theme, Non-Blocking Fonts & Idle Boot (v12.11) */
 (function () {
   try {
     var l = localStorage.getItem("nks_lang");
@@ -10,11 +10,11 @@
     var eidAr = {"ar": 2.269, "nb": 1.856, "en": 2.8, "so": 3.45, "tr": 1.994, "ku": 3.619, "ur": 2.294, "fa": 2.112, "ps": 2.5};
     var wm = wmMap[l] || wmMap.nb;
     var rootStyle = document.documentElement.style;
-    rootStyle.setProperty("--nks-wm-url", "url('../images/wordmark-" + wm.file + ".webp?v=12.10')");
+    rootStyle.setProperty("--nks-wm-url", "url('../images/wordmark-" + wm.file + ".webp?v=12.11')");
     rootStyle.setProperty("--nks-wm-ar", String(wm.ar));
-    rootStyle.setProperty("--nks-callig-url", "url('../images/callig-ramadan-" + l + ".webp?v=12.10')");
+    rootStyle.setProperty("--nks-callig-url", "url('../images/callig-ramadan-" + l + ".webp?v=12.11')");
     rootStyle.setProperty("--nks-callig-ar", String(cgAr[l] || 1.8));
-    rootStyle.setProperty("--nks-eid-callig-url", "url('../images/callig-eid-" + l + ".webp?v=12.10')");
+    rootStyle.setProperty("--nks-eid-callig-url", "url('../images/callig-eid-" + l + ".webp?v=12.11')");
     rootStyle.setProperty("--nks-eid-callig-ar", String(eidAr[l] || 2.27));
     var pref = localStorage.getItem("nks_theme") || "auto";
     var isDark = pref === "dark" || (pref === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
@@ -25,27 +25,54 @@
       var sl = document.createElement("link");
       sl.id = "nks-seasonal-css";
       sl.rel = "stylesheet";
-      sl.href = "css/nks-seasonal-themes.css?v=12.10";
+      sl.href = "css/nks-seasonal-themes.css?v=12.11";
       document.head.appendChild(sl);
     }
   } catch (e) {}
 })();
 
-// v12.09: Idle-load js/pwa-install.js off the critical initial mobile render path
-(function loadPwaInstallOnIdle() {
-  function inject() {
-    if (document.getElementById("nks-pwa-install-script")) return;
-    var s = document.createElement("script");
-    s.id = "nks-pwa-install-script";
-    s.src = "js/pwa-install.js?v=12.10";
-    s.defer = true;
-    document.body.appendChild(s);
+// v12.11 Phase 2: Non-blocking Google Fonts enhancement + idle script offloading (CSP-safe, zero inline handlers)
+(function loadDeferredBootEnhancements() {
+  function injectGoogleFonts() {
+    try {
+      if (document.getElementById("nks-gfonts-css")) return;
+      var gf = document.createElement("link");
+      gf.id = "nks-gfonts-css";
+      gf.rel = "stylesheet";
+      gf.href = "https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap";
+      document.head.appendChild(gf);
+    } catch (e) {}
   }
+
+  function injectScriptOnce(id, src) {
+    try {
+      if (document.getElementById(id)) return;
+      var s = document.createElement("script");
+      s.id = id;
+      s.src = src;
+      s.defer = true;
+      document.body.appendChild(s);
+    } catch (e) {}
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", injectGoogleFonts, { once: true });
+  } else {
+    injectGoogleFonts();
+  }
+
   window.addEventListener("load", function () {
+    // Register Service Worker off critical path immediately after load
+    injectScriptOnce("nks-sw-register-script", "js/sw-register.js?v=12.11");
+    // Idle-load PWA install helper off critical mobile boot path
     if (typeof window.requestIdleCallback === "function") {
-      window.requestIdleCallback(inject, { timeout: 2200 });
+      window.requestIdleCallback(function () {
+        injectScriptOnce("nks-pwa-install-script", "js/pwa-install.js?v=12.11");
+      }, { timeout: 2200 });
     } else {
-      setTimeout(inject, 1400);
+      setTimeout(function () {
+        injectScriptOnce("nks-pwa-install-script", "js/pwa-install.js?v=12.11");
+      }, 1400);
     }
   }, { once: true });
 })();
