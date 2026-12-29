@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY ASTRONOMY, 3D ASTROLABE & SEASONAL STUDIO (v12.15)
+   NOR KULTURSENTER HARSTAD — LAZY ASTRONOMY, 3D ASTROLABE & SEASONAL STUDIO (v12.16)
    - Loaded strictly on-demand (0 KB initial boot, 100% offline math for Harstad 68.798° N)
    - Proposal 1: Lightweight lazy-loaded 3D transparent WebP Astrolabe, Gold Sun & 17. mai Badge
    - Proposal 2: Interactive 24h solar-arc time scrubber & Today / Polar Night / Midnight Sun comparator
@@ -10,7 +10,7 @@
   const B = window.__NKS_APP_BRIDGE;
   if (!B) return;
   const { U, S } = B;
-  const VER = "12.15";
+  const VER = "12.16";
 
   const ASTRO_I18N = {
     nb: {
@@ -420,6 +420,10 @@
   }
 
   function setPreviewTheme(themeName) {
+    if (typeof window.NKS_APPLY_CIVIC_THEME === "function") {
+      window.NKS_APPLY_CIVIC_THEME(themeName || "");
+      return;
+    }
     const html = document.documentElement;
     if (!themeName) html.removeAttribute("data-nks-holiday-preview");
     else html.setAttribute("data-nks-holiday-preview", themeName);

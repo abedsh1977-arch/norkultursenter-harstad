@@ -1,0 +1,67 @@
+NOR KULTURSENTER — PHASE 6 FINAL RELEASE (v12.16): MOSQUE TV KIOSK, DSB 7-DAY QUICK CARDS, SMART HARSTAD MAP HUB & AUTO CIVIC HOLIDAY SCHEDULER
+================================================================================================================================================
+Total files: 47 (Complete Cumulative Phases 1–6 Update-Only delta over v12.09; < 100 GitHub limit; js/firebase-sync.js untouched & excluded!)
+Note: Keep docs/dsb-*.pdf from nks-harstad-v12.10-dsb-pdfs.zip (uploaded once).
+
+What is new in v12.16 (Final Phase 6 completion — builds cumulatively on Phases 1–5 & v12.15):
+ 1. FULLSCREEN MOSQUE TV & JUMUAH KIOSK DISPLAY (js/mod-mosque-tv.js — 0 KB initial boot, 9 languages):
+    - Fullscreen API + Safari/iOS full-viewport fallback + Wake Lock API.
+    - Giant Harstad digital clock, Gregorian & Hijri dates, all 5 prayers + custom Iqamah times, live countdown, Jumuah reminder, and compact metal astrolabe emblem.
+    - Deep links (?open=mosque-tv / ?open=kiosk) & Admin Display toggle 'mosqueTvMode'.
+ 2. INTERACTIVE 7-DAY DSB EMERGENCY QUICK-REFERENCE CARDS (js/mod-harstad-guide.js — 9 languages, offline):
+    - 6 crisp mobile readiness cards (Water 20L, Heat & Light, 7-Day Food, Pharmacy, Cash/Cards, DAB Radio) + direct tel:110, tel:112, tel:113, tel:116117, tel:1412 buttons.
+ 3. SMART HARSTAD COMMUNITY MAP HUB (js/mod-harstad-guide.js — 9 languages, 0 KB map SDKs, 100% CSP):
+    - New 'Map & Places' tab with safe rel='noopener noreferrer' links to Google Maps & Apple Maps for Center, City Hall, UNN Hospital, Transit Terminal, Library & Shopping.
+ 4. AUTOMATIC CIVIC HOLIDAY SCHEDULER T-1 / DAY / T+1 (js/app.js + index.html + css/styles.css):
+    - Auto-activates 17. mai (May 16–18) and New Year (Dec 31–Jan 2) header & dismissible 9-language civic banner linking directly to Greeting Card Studio, restoring cleanly on May 19 / Jan 3.
+    - Never overrides active Ramadan/Eid themes; controlled via 'autoCivicThemes' in buildDefaultVisibility(), mergeVisibility(), and adm-display.
+ 5. CI GUARD #28 (scripts/qa-predeploy.mjs) & UNIFIED CACHE v12.16 (sw.js + version.json).
+
+Included files:
+ - backend-templates/contact-email-worker.js
+ - backend-templates/firestore.rules
+ - backend-templates/storage.rules
+ - css/admin-panel.css
+ - css/nks-seasonal-themes.css
+ - css/print.css
+ - css/styles.css
+ - greetings.html
+ - images/astrolabe-metal-gold.webp
+ - images/badge-17mai-gold.webp
+ - images/card-17mai-ivory.webp
+ - images/card-17mai-royal.webp
+ - images/card-newyear-gold.webp
+ - images/card-newyear-ivory.webp
+ - images/sun-3d-gold.webp
+ - index.html
+ - js/admin-cms.js
+ - js/admin-mod-community.js
+ - js/admin-mod-content.js
+ - js/admin-mod-governance.js
+ - js/admin-panel.js
+ - js/app.js
+ - js/auth-admin.js
+ - js/boot-init.js
+ - js/bylaws.js
+ - js/firebase-cloud-ext.js
+ - js/greetings-page.js
+ - js/interactive-guides.js
+ - js/mod-astronomy.js
+ - js/mod-contact-janazah.js
+ - js/mod-encyclopedia.js
+ - js/mod-harstad-guide.js
+ - js/mod-membership-donate.js
+ - js/mod-mosque-tv.js
+ - js/mod-mosque.js
+ - js/mod-quran-reader.js
+ - js/mod-ramadan.js
+ - js/mod-zakat.js
+ - js/pwa-install.js
+ - js/responsive-media.js
+ - js/sw-register.js
+ - js/translations.js
+ - manifest.json
+ - scripts/qa-predeploy.mjs
+ - sw.js
+ - version.json
+ - backend-templates/UPDATE-NOTES-v12.16.txt

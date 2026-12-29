@@ -558,6 +558,235 @@
 
   const HG_PLUS_I18N = {"nb": {"tNewcomer": "🧳 Ny i Harstad (30 dager)", "tRights": "⚖️ Rettigheter (Skole & Jobb)", "tArctic": "❄️ Arktisk vinter & sol", "emQuickHead": "📞 Hurtignumre i Harstad (trykk for å ringe)", "emKommune": "Harstad kommune", "emJanazah": "Janazah-komité (NKS)", "ncTitle": "🧳 Sjekkliste for nyinnflyttede i Harstad (første 30 dager)", "ncSub": "Huk av det du har fullført – fremdriften lagres lokalt på enheten din.", "ncSteps": [{"id": "skatt", "t": "1. Folkeregister, adresse & D-/fødselsnummer (Skatteetaten)", "d": "Meld flytting og bestill time for ID-kontroll hos Skatteetaten i Harstad for å få skattekort og registrert adresse.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. Velg fastlege & logg inn på Helsenorge", "d": "Velg fastlege for hele familien og sjekk resepter, vaksiner og timer via Helsenorge.no.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. Norsk bankkonto & BankID", "d": "Åpne konto i lokal bank (f.eks. SpareBank 1 Nord-Norge / DNB) og bestill BankID for offentlige tjenester.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. Barnehage, SFO & skole (Harstad kommune)", "d": "Søk barnehageplass eller skoleinnmelding, og informer tidlig om behov for halal-mat og morsmålsopplæring.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV, barnetrygd & introduksjonsprogram", "d": "Søk om barnetrygd og få oversikt over rettigheter, norskkurs og arbeidsveiledning via NAV.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ Muslimers rettigheter i norsk skole, barnehage og arbeidsliv", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 2 helligdager med rett til fri (Eid al-Fitr & Eid al-Adha)", "d": "Etter norsk lov (§ 18) har arbeidstakere som ikke tilhører Den norske kirke rett til fri fra arbeid inntil 2 dager hvert kalenderår ved religiøse høytider. Gi beskjed til arbeidsgiver minst 14 dager i forveien."}, {"badge": "Opplæringsloven", "t": "🏫 Fri fra skole på Eid & tilrettelegging for halal-mat", "d": "Foreldre kan søke om permisjon for barna på Eid. Barnehager og SFO i Harstad legger som hovedregel til rette for halal- eller vegetar-/fiskealternativ når foreldre gir tydelig skriftlig beskjed."}, {"badge": "Dialog & respekt", "t": "🌙 Faste i Ramadan, bønn & kroppsøving", "d": "En vennlig og tidlig dialog med kontaktlærer eller leder gjør det enkelt å finne gode ordninger under Ramadan eller korte bønnepauser."}], "rtLettersHead": "📄 Klare maler på norsk – kopier og send direkte", "rtCopyBtn": "📋 Kopier malen (Norsk)", "rtL1Title": "Mal 1: Søknad til arbeidsgiver om fri på Eid (Trossamfunnsloven § 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "Mal 2: Melding til barnehage / skole om halal-mat og Eid-fri", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ Praktisk guide til vinter og midnattssol i Harstad (68,8° N)", "arcCards": [{"badge": "16. okt – 1. mai", "t": "🚗 Vinterdekk & kjøring i Troms", "d": "I Troms er piggdekk tillatt fra 16. oktober til og med 1. mai (minst 3 mm mønsterdybde). Bruk alltid refleks i mørketiden og hold god avstand på glatt føre."}, {"badge": "Helse i mørketiden", "t": "☀️ D-vitamin, tran & trivsel i polarnatten", "d": "Fra slutten av november til midten av januar står solen under horisonten i Harstad. Velg daglig D-vitamin uten svinegelatin (flytende tran eller vegetabilske D-dråper)."}, {"badge": "Bønn & faste 68,8° N", "t": "🕌 Bønnetider og Ramadan i midnattssol", "d": "Følg alltid senterets lokalt tilpassede bønnetabell (Tawkit Harstad) og les detaljert veiledning i «Muslim i Nord-Norge» i leksikonet."}], "arcEncBtn": "❄️ Åpne «Muslim i Nord-Norge» i leksikonet"}, "en": {"tNewcomer": "🧳 New in Harstad (30 Days)", "tRights": "⚖️ School & Work Rights", "tArctic": "❄️ Arctic Winter & Sun", "emQuickHead": "📞 Quick Call Numbers in Harstad (tap to call)", "emKommune": "Harstad Municipality", "emJanazah": "Janazah Committee (NKS)", "ncTitle": "🧳 Newcomer Checklist in Harstad (First 30 Days)", "ncSub": "Check off completed steps—your progress is saved locally on your device.", "ncSteps": [{"id": "skatt", "t": "1. Tax Office, Address & National ID (Skatteetaten)", "d": "Report your address and book an ID check at Skatteetaten Harstad for your tax card and registration.", "url": "https://www.skatteetaten.no/en/"}, {"id": "fastlege", "t": "2. Choose a Family Doctor (Fastlege) & Helsenorge", "d": "Select your family GP and manage prescriptions and appointments on Helsenorge.no.", "url": "https://www.helsenorge.no/en/"}, {"id": "bankid", "t": "3. Norwegian Bank Account & BankID", "d": "Open a local bank account (SpareBank 1 Nord-Norge / DNB) and activate BankID.", "url": "https://www.bankid.no/en/"}, {"id": "skole", "t": "4. Kindergarten (Barnehage), SFO & School", "d": "Apply via Harstad Kommune and notify staff early about halal meals and mother-tongue support.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV, Child Benefit & Integration Support", "d": "Apply for child benefit (Barnetrygd) and explore Norwegian classes via NAV.", "url": "https://www.nav.no/en/"}], "rtTitle": "⚖️ Muslim Rights in Norwegian Schools, Kindergartens & Workplaces", "rtCards": [{"badge": "Religious Communities Act § 18", "t": "🎉 Right to 2 Days Off for Eid (§ 18)", "d": "Under Norwegian law (§ 18), Muslim employees are entitled to up to 2 days off per calendar year for Eid holidays (notify employer at least 14 days in advance)."}, {"badge": "Education Act", "t": "🏫 School Leave for Eid & Halal Meals", "d": "Parents may request excused leave on Eid. Kindergartens and schools in Harstad accommodate halal, fish, or vegetarian options upon clear written notice."}, {"badge": "Respectful Dialogue", "t": "🌙 Fasting in Ramadan & Quiet Prayer Breaks", "d": "Early, friendly communication with your teacher or manager makes Ramadan and brief prayer breaks easy to arrange."}], "rtLettersHead": "📄 Ready-to-Use Formal Norwegian Letter Templates (Copy & Send)", "rtCopyBtn": "📋 Copy Norwegian Template", "rtL1Title": "Template 1: Eid Leave Request to Employer (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "Template 2: Notice to Kindergarten / School (Halal Food & Eid Leave)", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ Living Through Arctic Winter & Midnight Sun in Harstad (68.8° N)", "arcCards": [{"badge": "Oct 16 – May 1", "t": "🚗 Winter Tires & Ice Driving in Troms", "d": "Studded winter tires are permitted Oct 16 – May 1 (min 3 mm tread). Wear reflectors in the Polar Night and keep safe braking distance."}, {"badge": "Polar Night Health", "t": "☀️ Vitamin D & Well-Being in Winter", "d": "Take daily halal Vitamin D (liquid fish oil or gelatin-free vegan drops) during the dark winter months."}, {"badge": "Prayers at 68.8° N", "t": "🕌 Prayer & Fasting Under the Midnight Sun", "d": "Follow Tawkit Harstad and read the detailed guidance inside 'Muslim in Northern Norway' in our Encyclopedia."}], "arcEncBtn": "❄️ Open 'Muslim in Northern Norway' in Encyclopedia"}, "ar": {"tNewcomer": "🧳 القادم الجديد (أول 30 يوماً)", "tRights": "⚖️ الحقوق (المدرسة والعمل)", "tArctic": "❄️ الشتاء القطبي والشمس", "emQuickHead": "📞 أرقام الطوارئ والخدمات السريعة في هارستاد (اضغط للاتصال)", "emKommune": "بلدية هارستاد", "emJanazah": "منسّق الجنائز (المركز)", "ncTitle": "🧳 دليل القادم الجديد إلى هارستاد (قائمة أول 30 يوماً)", "ncSub": "أشّر على كل خطوة تُنجزها — يُحفظ تقدمك تلقائياً على جهازك.", "ncSteps": [{"id": "skatt", "t": "1. تسجيل العنوان والرقم الوطني / المؤقت (Skatteetaten)", "d": "احجز موعد التحقق من الهوية في مكتب الضرائب بهارستاد لتسجيل العنوان والحصول على بطاقة الضريبة.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. اختيار طبيب العائلة (Fastlege) وفتح Helsenorge", "d": "اختر طبيب العائلة لجميع أفراد الأسرة وتابع المواعيد والوصفات الطبية عبر موقع Helsenorge.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. فتح حساب بنكي نرويجي وتفعيل BankID", "d": "افتح حساباً في أحد البنوك المحلية (مثل SpareBank 1 Nord-Norge أو DNB) لتفعيل BankID الضروري للمعاملات.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. تسجيل الروضة والمدرسة (Barnehage / SFO)", "d": "قدّم عبر موقع بلدية هارستاد وأبلغ الروضة أو المدرسة مبكراً بشأن الطعام الحلال وتعليم اللغة الأم.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. مخصصات الأطفال (Barnetrygd) وبرامج NAV", "d": "قدّم على مخصصات الأطفال وتعرّف على برامج اللغة النرويجية والتوجيه المهني عبر NAV.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ حقوق المسلم في المدرسة والروضة والعمل بالنرويج", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 حق يومَي إجازة دينية في العيدين (الفطر والأضحى)", "d": "يكفل القانون النرويجي (المادة 18 من قانون الطوائف الدينية) للموظف المسلم حق الحصول على إجازة تصل إلى يومين سنوياً للأعياد الدينية بشرط إبلاغ جهة العمل قبل 14 يوماً على الأقل."}, {"badge": "قانون التعليم النرويجي", "t": "🏫 إجازة العيد للطلاب والطعام الحلال في الروضة والمدرسة", "d": "يحق لأولياء الأمور طلب إذن غياب لأبنائهم في يومي العيدين، كما تتعاون رياض الأطفال والمدارس في هارستاد في توفير بدائل السمك أو النباتي أو الحلال عند تقديم إشعار خطي واضح."}, {"badge": "حوار هادئ ومبكر", "t": "🌙 مراعاة الصيام في رمضان والصلاة في الاستراحة", "d": "التواصل اللطيف والمبكر مع المعلم أو المدير يسهّل إيجاد ترتيبات مريحة للصيام أو لاستراحة صلاة هادئة دون أي إشكال."}], "rtLettersHead": "📄 نماذج رسائل رسمية جاهزة باللغة النرويجية (انسخها وأرسلها مباشرة)", "rtCopyBtn": "📋 نسخ النموذج بالنرويجية", "rtL1Title": "نموذج 1: طلب إجازة العيد لجهة العمل (وفق المادة 18 من القانون النرويجي)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "نموذج 2: رسالة للروضة / المدرسة حول الطعام الحلال وإجازة العيد", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ دليل الحياة في الشتاء القطبي وشمس منتصف الليل بهارستاد (68.8° شمالاً)", "arcCards": [{"badge": "16 أكتوبر – 1 مايو", "t": "🚗 إطارات الشتاء والقيادة الآمنة في شمال النرويج (Troms)", "d": "يُسمح بالإطارات المسنّنة (Piggdekk) في ترومس من 16 أكتوبر حتى 1 مايو (عمق نقشة لا يقل عن 3 ملم). احرص على ارتداء العاكس الضوئي (Refleks) في فترة الليل القطبي."}, {"badge": "الصحة في الشتاء القطبي", "t": "☀️ فيتامين D وزيت السمك (Tran) في شهور الظلام", "d": "تغيب الشمس تحت الأفق في هارستاد من أواخر نوفمبر حتى منتصف يناير؛ يُنصح بتناول فيتامين D يومياً (قطرات نباتية أو زيت سمك سائل خالٍ من جيلاتين الخنزير)."}, {"badge": "الصلاة والصيام 68.8° شمالاً", "t": "🕌 التكيف مع مواقيت الصلاة والصيام في الصيف القطبي", "d": "اعتمد دائماً جدول المركز المعايَر لهارستاد (Tawkit Harstad)، وراجع الأحكام الفقهية المفصّلة في قسم «المسلم في شمال النرويج» داخل الموسوعة الإسلامية."}], "arcEncBtn": "❄️ فتح قسم «المسلم في شمال النرويج» في الموسوعة"}, "so": {"tNewcomer": "🧳 Cusub Harstad (30 Maalmood)", "tRights": "⚖️ Xuquuqda (Dugsi & Shaqo)", "tArctic": "❄️ Jiilaalka & Qorraxda", "emQuickHead": "📞 Lambarrada Degdegga ah ee Harstad", "emKommune": "Degmada Harstad", "emJanazah": "Guddiga Janaasada (NKS)", "ncTitle": "🧳 Liiska Qofka Ku Cusub Harstad (30 Maalmood)", "ncSub": "Calaamadee wixii aad dhammayso – qalabkaaga ayuu ku kaydsamaa.", "ncSteps": [{"id": "skatt", "t": "1. Skatteetaten & Cinwaanka", "d": "Ballan ka qabso Skatteetaten si aad u hesho aqoonsiga iyo kaarka canshuurta.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. Dhakhtarka Qoyska (Fastlege) & Helsenorge", "d": "Ka dooro dhakhtarka qoyska bogga Helsenorge.no.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. Akoon Bangi & BankID", "d": "Furo akoon bangi maxalli ah oo hel BankID.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. Xanaanada & Dugsiga", "d": "Ka codso degmada Harstad una sheeg cuntada xalaasha ah.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV & Barnetrygd", "d": "Ka codso lacagta carruurta iyo hagidda shaqada NAV.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ Xuquuqda Muslimiinta ee Dugsiga iyo Shaqada Norway", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 2 Maalmood oo Fasax Ciid ah", "d": "Sharciga Norway (§ 18) wuxuu shaqaalaha Muslimiinta siinayaa xaq 2 maalmood oo fasax ciid ah sanadkii (ogeysiin 14 maalmood ka hor)."}, {"badge": "Sharciga Waxbarashada", "t": "🏫 Fasaxa Ciidda & Cuntada Xalaasha", "d": "Waalidiintu waxay codsan karaan fasax ciid iyo cunto xalaal/kalluun ah xanaanada iyo dugsiga."}], "rtLettersHead": "📄 Foomam Warqado Norwiiji ah oo Diyaar ah", "rtCopyBtn": "📋 Koobiyee (Norwiiji)", "rtL1Title": "Foomka 1: Codsiga Fasaxa Ciidda (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "Foomka 2: Ogeysiiska Cuntada Xalaasha & Ciidda", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ Nolosha Jiilaalka & Qorraxda Habeenka ee Harstad", "arcCards": [{"badge": "16 Okt – 1 May", "t": "🚗 Taayirrada Jiilaalka ee Troms", "d": "Taayirrada barafka waxaa la ogol yahay 16 Okt ilaa 1 May. Xiro iftiimiye (Refleks) xilliga mugdiga."}, {"badge": "Caafimaadka", "t": "☀️ Fitamiin D xilliga jiilaalka", "d": "Qaado Fitamiin D xalaal ah (saliidda kalluunka ama dhibco dhir ah oo aan lahayn jelatiin doofaar)."}], "arcEncBtn": "❄️ Fur «Muslimka Waqooyiga Norway»"}, "tr": {"tNewcomer": "🧳 Harstad'a Yeni Gelenler", "tRights": "⚖️ Okul & İş Hakları", "tArctic": "❄️ Kutup Kışı & Güneş", "emQuickHead": "📞 Harstad Hızlı Arama Numaraları", "emKommune": "Harstad Belediyesi", "emJanazah": "Cenaze Komitesi (NKS)", "ncTitle": "🧳 Harstad'a Yeni Taşınanlar İçin İlk 30 Gün", "ncSub": "Tamamladıklarınızı işaretleyin — cihazınızda otomatik kaydedilir.", "ncSteps": [{"id": "skatt", "t": "1. Adres Kaydı & Kimlik Kontrolü (Skatteetaten)", "d": "Vergi kartı ve nüfus kaydı için Skatteetaten Harstad'dan randevu alın.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. Aile Hekimi (Fastlege) & Helsenorge", "d": "Helsenorge.no üzerinden aile hekiminizi seçin.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. Norveç Banka Hesabı & BankID", "d": "Yerel bankada hesap açıp BankID etkinleştirin.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. Kreş (Barnehage), SFO & Okul", "d": "Harstad Belediyesi üzerinden başvurun; helal yemek hassasiyetinizi yazılı bildirin.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV & Çocuk Yardımı (Barnetrygd)", "d": "Barnetrygd başvurusu ve dil/iş rehberliği için NAV'a başvurun.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ Norveç'te Okul ve İş Hayatında Müslüman Hakları", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 Bayramlarda Yılda 2 Gün İzin Hakkı", "d": "Norveç yasasına (§ 18) göre Müslüman çalışanlar 14 gün önceden bildirerek yılda 2 gün bayram izni hakkına sahiptir."}, {"badge": "Eğitim Kanunu", "t": "🏫 Okulda Bayram İzni & Helal Yemek", "d": "Veliler bayram izni talep edebilir; kreş ve okullara yazılı bildirimle helal/balık/vejetaryen menü sağlanır."}], "rtLettersHead": "📄 Hazır Norveççe Resmi Dilekçe Şablonları", "rtCopyBtn": "📋 Norveççe Kopyala", "rtL1Title": "Şablon 1: İşverene Bayram İzni Dilekçesi (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "Şablon 2: Kreş / Okul Helal Gıda & Bayram Bildirimi", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ Harstad'da Kutup Kışı ve Geceyarısı Güneşi", "arcCards": [{"badge": "16 Eki – 1 May", "t": "🚗 Troms Kış Lastiği & Güvenli Sürüş", "d": "Troms bölgesinde çivili lastikler 16 Ekim – 1 Mayıs arası serbesttir. Karanlık dönemde reflektör takın."}, {"badge": "Kış Sağlığı", "t": "☀️ D Vitamini (Helal Seçenekler)", "d": "Kutup gecesinde domuz jelatini içermeyen sıvı balık yağı (tran) veya bitkisel D vitamini damlaları tercih edin."}], "arcEncBtn": "❄️ «Kuzey Norveç'te Müslüman» Bölümünü Aç"}, "ku": {"tNewcomer": "🧳 Nû li Harstad (30 Roj)", "tRights": "⚖️ Maf (Dibistan & Kar)", "tArctic": "❄️ Zivistana Bakur & Roj", "emQuickHead": "📞 Hejmarên Lezgîn li Harstad", "emKommune": "Şaredariya Harstad", "emJanazah": "Komîteya Cenaze (NKS)", "ncTitle": "🧳 Lîsteya 30 Rojên Yekem li Harstad", "ncSub": "Gavên ku te qedandin nîşan bike.", "ncSteps": [{"id": "skatt", "t": "1. Tomarkirina Navnîşan & Skatteetaten", "d": "Ji bo karta bacê li Skatteetaten randevû bigire.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. Bijîşkê Malbatê (Fastlege)", "d": "Li Helsenorge.no bijîşkê malbatê hilbijêre.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. Hesabê Bankê & BankID", "d": "Hesabê bankê veke û BankID çalak bike.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. Baxçeyê Zarokan & Dibistan", "d": "Li Harstad Kommune serlêdan bike û xwarina helal ragihîne.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV & Barnetrygd", "d": "Ji bo Barnetrygd û kursên ziman serî li NAV bide.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ Mafên Misilmanan li Dibistan û Kar li Norwêcê", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 Mafê 2 Rojên Betlaneya Cejnê", "d": "Li gorî qanûna Norwêcê (§ 18) karkerên Misilman dikarin salê 2 rojan ji bo Cejnan betlane bistînin."}, {"badge": "Qanûna Perwerdeyê", "t": "🏫 Betlaneya Cejnê & Xwarina Helal", "d": "Dê û bav dikarin ji bo Cejnê destûrê û xwarina helal/masî daxwaz bikin."}], "rtLettersHead": "📄 Nimûneyên Nameyên Fermî bi Norwêcî", "rtCopyBtn": "📋 Kopî bike (Norwêcî)", "rtL1Title": "Nimûne 1: Daxwaza Betlaneya Cejnê (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "Nimûne 2: Agahdarkirina Xwarina Helal & Cejnê", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ Rêbera Zivistana Bakur li Harstad", "arcCards": [{"badge": "16 Cot – 1 Gul", "t": "🚗 Tekerên Zivistanê li Troms", "d": "Tekerên zivistanê ji 16 Cotmehê heta 1 Gulanê destûrdar in."}, {"badge": "Tenduristî", "t": "☀️ Vîtamîna D di Zivistanê de", "d": "Vîtamîna D ya helal (bê jelatîna beraz) bikar bîne."}], "arcEncBtn": "❄️ Beşa «Misilman li Bakurê Norwêcê» Veke"}, "ur": {"tNewcomer": "🧳 ہارسٹاڈ میں نئے افراد (30 دن)", "tRights": "⚖️ حقوق (اسکول و ملازمت)", "tArctic": "❄️ قطبی سردی اور سورج", "emQuickHead": "📞 ہارسٹاڈ کے فوری رابطہ نمبرز", "emKommune": "ہارسٹاڈ بلدیہ", "emJanazah": "جنازہ کمیٹی (مرکز)", "ncTitle": "🧳 ہارسٹاڈ میں نئے خاندانوں کے لیے پہلے 30 دن کی چیک لسٹ", "ncSub": "مکمل مراحل پر نشان لگائیں — ریکارڈ آپ کے آلے پر محفوظ رہتا ہے۔", "ncSteps": [{"id": "skatt", "t": "1. پتہ رجسٹریشن اور شناختی نمبر (Skatteetaten)", "d": "ٹیکس کارڈ اور پتے کی رجسٹریشن کے لیے Skatteetaten میں وقت لیں۔", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. فیملی ڈاکٹر (Fastlege) اور Helsenorge", "d": "خاندان کے لیے ڈاکٹر منتخب کریں۔", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. بینک اکاؤنٹ اور BankID", "d": "مقامی بینک میں اکاؤنٹ کھول کر BankID فعال کروائیں۔", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. کنڈرگارٹن (Barnehage) اور اسکول", "d": "بلدیہ کے ذریعے درخواست دیں اور حلال خوراک کی تحریری اطلاع دیں۔", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV اور چائلڈ بینیفٹ (Barnetrygd)", "d": "بچوں کے الاؤنس اور زبان کی رہنمائی کے لیے NAV سے رابطہ کریں۔", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ ناروے کے اسکول اور ملازمت میں مسلمانوں کے حقوق", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 عیدین پر سالانہ 2 دن چھٹی کا حق", "d": "ناروے کے قانون (§ 18) کے تحت مسلم ملازمین 14 دن قبل اطلاع دے کر سال میں 2 دن عید کی چھٹی کے حقدار ہیں۔"}, {"badge": "قانونِ تعلیم", "t": "🏫 اسکول میں عید کی چھٹی اور حلال خوراک", "d": "والدین عید کی رخصت اور کنڈرگارٹن میں حلال/مچھلی/سبزی خوراک کی تحریری درخواست دے سکتے ہیں۔"}], "rtLettersHead": "📄 نارویجن زبان میں تیار رسمی درخواستیں", "rtCopyBtn": "📋 نارویجن نمونہ کاپی کریں", "rtL1Title": "نمونہ 1: آجر کے نام عید کی چھٹی کی درخواست (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "نمونہ 2: اسکول / کنڈرگارٹن کو حلال خوراک اور عید کی اطلاع", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ ہارسٹاڈ میں قطبی سردی اور آدھی رات کا سورج", "arcCards": [{"badge": "16 اکتوبر – 1 مئی", "t": "🚗 ٹرومس میں سردیوں کے ٹائر", "d": "16 اکتوبر سے 1 مئی تک سردیوں کے ٹائر استعمال کریں اور اندھیرے میں ریفلیکٹر پہنیں۔"}, {"badge": "سردیوں کی صحت", "t": "☀️ وٹامن D (حلال انتخاب)", "d": "خنزیر کے جیلاٹن سے پاک حلال وٹامن D (مائع مچھلی کا تیل یا نباتاتی قطرے) لیں۔"}], "arcEncBtn": "❄️ انسائیکلوپیڈیا میں «شمالی ناروے میں مسلمان» کھولیں"}, "fa": {"tNewcomer": "🧳 تازه‌وارد در هارستاد (۳۰ روز)", "tRights": "⚖️ حقوق (مکتب و کار)", "tArctic": "❄️ زمستان قطبی و آفتاب", "emQuickHead": "📞 شماره‌های فوری هارستاد", "emKommune": "شاروالی هارستاد", "emJanazah": "کمیته جنازه (مرکز)", "ncTitle": "🧳 فهرست کارهای ۳۰ روز نخست در هارستاد", "ncSub": "مراحل تکمیل‌شده را تیک بزنید — در دستگاهتان ذخیره می‌شود.", "ncSteps": [{"id": "skatt", "t": "1. ثبت آدرس و شماره شناسایی (Skatteetaten)", "d": "برای کارت مالیاتی و ثبت آدرس در Skatteetaten وقت بگیرید.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. داکتر خانواده (Fastlege) و Helsenorge", "d": "داکتر خانواده را در Helsenorge.no انتخاب کنید.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. حساب بانکی و BankID", "d": "حساب بانکی باز کرده و BankID را فعال کنید.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. کودکستان و مکتب", "d": "از طریق شاروالی ثبت‌نام کنید و موضوع غذای حلال را کتباً اطلاع دهید.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV و کمک‌هزینه اطفال", "d": "برای Barnetrygd و راهنمایی زبان به NAV مراجعه کنید.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ حقوق مسلمانان در مکتب و محیط کار در ناروی", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 حق ۲ روز رخصتی در عیدین", "d": "طبق ماده ۱۸ قانون ناروی، کارمندان مسلمان با اطلاع ۱۴ روز قبل سالانه حق ۲ روز رخصتی عید دارند."}, {"badge": "قانون آموزش", "t": "🏫 رخصتی عید و غذای حلال", "d": "والدین می‌توانند برای روزهای عید مرخصی و گزینه حلال/ماهی/گیاهی درخواست کنند."}], "rtLettersHead": "📄 نمونه‌نامه‌های رسمی آماده به زبان نارویژی", "rtCopyBtn": "📋 کپی نمونه نارویژی", "rtL1Title": "نمونه ۱: درخواست رخصتی عید (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "نمونه ۲: اطلاعیه غذای حلال و عید برای مکتب", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ راهنمای زمستان قطبی و آفتاب نیمه‌شب در هارستاد", "arcCards": [{"badge": "۱۶ اکتبر – ۱ می", "t": "🚗 تایر زمستانی در ترومس", "d": "از ۱۶ اکتبر تا ۱ می استفاده از تایر زمستانی مجاز است. در ماه‌های تاریک Refleks همراه داشته باشید."}, {"badge": "سلامت زمستانی", "t": "☀️ ویتامین D حلال", "d": "از ویتامین D حلال (روغن ماهی مایع یا قطره‌های گیاهی بدون ژلاتین خوک) استفاده کنید."}], "arcEncBtn": "❄️ باز کردن بخش «مسلمان در شمال ناروی»"}, "ps": {"tNewcomer": "🧳 هارسټاد کې نوي کسان (۳۰ ورځې)", "tRights": "⚖️ حقوق (ښوونځی او کار)", "tArctic": "❄️ قطبي ژمی او لمر", "emQuickHead": "📞 په هارسټاد کې بېړنۍ شمېرې", "emKommune": "د هارسټاد ښاروالي", "emJanazah": "د جنازې کمېټه (مرکز)", "ncTitle": "🧳 په هارسټاد کې د لومړیو ۳۰ ورځو لېست", "ncSub": "بشپړ شوي پړاوونه نښاني کړئ.", "ncSteps": [{"id": "skatt", "t": "1. د پتې ثبت او پېژندپاڼه (Skatteetaten)", "d": "د مالیې کارت او پتې ثبتولو لپاره په Skatteetaten کې وخت واخلئ.", "url": "https://www.skatteetaten.no/"}, {"id": "fastlege", "t": "2. د کورنۍ ډاکټر (Fastlege)", "d": "په Helsenorge.no کې د کورنۍ ډاکټر وټاکئ.", "url": "https://www.helsenorge.no/"}, {"id": "bankid", "t": "3. بانکي حساب او BankID", "d": "بانکي حساب خلاص او BankID فعال کړئ.", "url": "https://www.bankid.no/"}, {"id": "skole", "t": "4. وړکتون او ښوونځی", "d": "د ښاروالۍ له لارې غوښتنه وکړئ او د حلال خوړو خبر ورکړئ.", "url": "https://www.harstad.kommune.no/"}, {"id": "nav", "t": "5. NAV او Barnetrygd", "d": "د ماشومانو مرستې او ژبې لارښوونې لپاره NAV ته مراجعه وکړئ.", "url": "https://www.nav.no/"}], "rtTitle": "⚖️ په ناروې کې د ښوونځي او کار په برخه کې حقوق", "rtCards": [{"badge": "Trossamfunnsloven § 18", "t": "🎉 په اخترونو کې د ۲ ورځو رخصتۍ حق", "d": "د ناروې د قانون (۱۸ ماده) له مخې مسلمان کارکوونکي د ۱۴ ورځو مخکې خبرتیا سره په کال کې ۲ ورځې د اختر رخصتۍ حق لري."}, {"badge": "د پوهنې قانون", "t": "🏫 د اختر رخصتي او حلال خواړه", "d": "والدین کولی شي د اختر رخصتي او حلال یا کب/سبزیو خوړو غوښتنه وکړي."}], "rtLettersHead": "📄 په نارویژي ژبه چمتو رسمي لیکونه", "rtCopyBtn": "📋 نارویژي نمونه کاپي کړئ", "rtL1Title": "نمونه ۱: د اختر رخصتۍ غوښتنلیک (§ 18)", "rtL1Text": "Emne: Søknad om fri ved religiøs høytid (Eid) – Trossamfunnsloven § 18\n\nHei [Navn på leder],\n\nJeg viser til lov om tros- og livssynssamfunn § 18 om rett til fri ved religiøse høytider, og ønsker med dette å varsle om at jeg søker fri på [Eid al-Fitr / Eid al-Adha], som forventes å falle på [dato].\n\nJeg melder fra minst 14 dager i forveien slik loven krever, og avtaler gjerne hvordan dagen best kan arbeides inn eller avspaseres.\n\nVennlig hilsen,\n[Ditt fulle navn]", "rtL2Title": "نمونه ۲: ښوونځي ته د حلال خوړو او اختر خبرتیا", "rtL2Text": "Emne: Informasjon om kosthold (halal) og religiøs høytid for [Barnets navn]\n\nHei [Navn på kontaktlærer / pedagogisk leder],\n\nVi ønsker vennligst å informere om at vårt barn [Barnets navn] spiser halal-kost og ikke spiser svinekjøtt, gelatin fra svin eller kjøtt som ikke er halal. Fisk, vegetar og meieriprodukter går helt fint.\n\nVi ønsker også å søke om permisjon i forbindelse med vår religiøse høytid [Eid al-Fitr / Eid al-Adha] den [dato], i tråd med opplæringsloven.\n\nTusen takk for godt samarbeid!\n\nVennlig hilsen,\n[Foreldres navn og telefonnummer]", "arcTitle": "❄️ په هارسټاد کې د قطبي ژمي او نیمې شپې لمر", "arcCards": [{"badge": "۱۶ اکتوبر – ۱ می", "t": "🚗 په ټرومس کې د ژمي ټایرونه", "d": "له ۱۶ اکتوبر تر ۱ می د ژمي ټایرونه اجازه لري او په تیاره میاشتو کې Refleks وکاروئ."}, {"badge": "د ژمي روغتیا", "t": "☀️ حلال ویټامین D", "d": "د خوګ له جلاتین پرته حلال ویټامین D (د کب مایع تیل یا نباتي څاڅکي) وکاروئ."}], "arcEncBtn": "❄️ په موسوعه کې «په شمالي ناروې کې مسلمان» خلاص کړئ"}};
 
+
+  const DSB_QUICK_CARDS_9 = {
+    nb: {
+      head: "⚡ Hurtigkort: 7 dagers egenberedskap (offline)",
+      tabMaps: "🗺️ Kart & Steder",
+      mapsHead: "Smart fellesskapskart — Harstad",
+      mapsIntro: "Direkte ruter til senteret, rådhuset, sykehuset, kollektivknutepunkt og handel i Harstad — uten tunge kartskript.",
+      btnGmaps: "Google Maps ↗",
+      btnAmaps: "Apple Maps ↗",
+      sms1412: "Nød-SMS / Tekst",
+      cards: [
+        { ico: "💧", t: "Drikkevann", d: "20 liter rent vann per person (ca. 3 L per døgn i 7 dager)." },
+        { ico: "🔥", t: "Varme & Lys", d: "Varme klær, sovepose, ved/gassovn, lommelykt og batterier." },
+        { ico: "🥫", t: "Mat (7 dager)", d: "Tørrvarer og hermetikk som tåler romtemperatur uten strøm." },
+        { ico: "🩹", t: "Medisin & Apotek", d: "Førstehjelpsutstyr, faste medisiner for 7 dager og jodtabletter." },
+        { ico: "💳", t: "Betaling & Kontanter", d: "Litt kontanter i små sedler og flere betalingskort." },
+        { ico: "📻", t: "Informasjon (DAB)", d: "Batteridrevet DAB-radio (NRK P1) og fulladet nødlader." }
+      ],
+      places: [
+        { name: "Nor Kultursenter Harstad", addr: "Strandgata 19, 9405 Harstad", tag: "Moské & Senter", q: "Strandgata+19,+9405+Harstad,+Norway" },
+        { name: "Harstad Kommune (Rådhuset)", addr: "Rikard Kaarbøs gate 2, 9405 Harstad", tag: "Kommune", q: "Harstad+R%C3%A5dhus,+Harstad,+Norway" },
+        { name: "UNN Harstad Sykehus", addr: "St. Olavs gate 70, 9406 Harstad", tag: "Sykehus & Akutt", q: "UNN+Harstad,+St.+Olavs+gate+70,+Harstad" },
+        { name: "Harstad Byterminal & Hurtigbåt", addr: "Sjøgata 1, 9405 Harstad", tag: "Buss & Ferge", q: "Harstad+hurtigb%C3%A5tkai,+Harstad,+Norway" },
+        { name: "Harstad Bibliotek & Kulturhus", addr: "Havnegata 1, 9405 Harstad", tag: "Familie & Kultur", q: "Harstad+Kulturhus,+Havnegata+1,+Harstad" },
+        { name: "Bysenteret & Amfi Kanebogen", addr: "Kanebogen / Sentrum, Harstad", tag: "Dagligvare & Tilbud", q: "AMFI+Kanebogen,+Harstad,+Norway" }
+      ]
+    },
+    en: {
+      head: "⚡ Quick Cards: 7-Day Emergency Readiness (Offline)",
+      tabMaps: "🗺️ Map & Places",
+      mapsHead: "Smart Harstad Community Map Links",
+      mapsIntro: "One-tap directions to the Center, City Hall, Hospital, Bus/Boat Terminal, and shopping hubs — zero heavy map SDKs.",
+      btnGmaps: "Google Maps ↗",
+      btnAmaps: "Apple Maps ↗",
+      sms1412: "Emergency SMS",
+      cards: [
+        { ico: "💧", t: "Drinking Water", d: "20 liters clean water per person (approx. 3 L/day for 7 days)." },
+        { ico: "🔥", t: "Heat & Light", d: "Warm layers, sleeping bags, safe backup heat, flashlights & batteries." },
+        { ico: "🥫", t: "7-Day Food", d: "Shelf-stable dry goods and canned food needing no electricity." },
+        { ico: "🩹", t: "Pharmacy & First Aid", d: "First-aid kit, 7-day essential medicines, and iodine tablets." },
+        { ico: "💳", t: "Cash & Payment", d: "Small-denomination NOK cash plus backup payment cards." },
+        { ico: "📻", t: "Radio & Power", d: "Battery DAB radio (NRK P1) and charged power banks." }
+      ],
+      places: [
+        { name: "Nor Kultursenter Harstad", addr: "Strandgata 19, 9405 Harstad", tag: "Center & Mosque", q: "Strandgata+19,+9405+Harstad,+Norway" },
+        { name: "Harstad Municipality (City Hall)", addr: "Rikard Kaarbøs gate 2, 9405 Harstad", tag: "Municipality", q: "Harstad+R%C3%A5dhus,+Harstad,+Norway" },
+        { name: "UNN Harstad Hospital", addr: "St. Olavs gate 70, 9406 Harstad", tag: "Hospital", q: "UNN+Harstad,+St.+Olavs+gate+70,+Harstad" },
+        { name: "Harstad Bus & Express Boat Terminal", addr: "Sjøgata 1, 9405 Harstad", tag: "Transit", q: "Harstad+hurtigb%C3%A5tkai,+Harstad,+Norway" },
+        { name: "Harstad Library & Culture House", addr: "Havnegata 1, 9405 Harstad", tag: "Library & Kids", q: "Harstad+Kulturhus,+Havnegata+1,+Harstad" },
+        { name: "Bysenteret & Amfi Kanebogen", addr: "Kanebogen / Sentrum, Harstad", tag: "Groceries & Deals", q: "AMFI+Kanebogen,+Harstad,+Norway" }
+      ]
+    },
+    ar: {
+      head: "⚡ بطاقات الطوارئ السريعة DSB: خطة 7 أيام (بدون إنترنت)",
+      tabMaps: "🗺️ خريطة هارستاد",
+      mapsHead: "خريطة هارستاد المجتمعية الذكية",
+      mapsIntro: "توجيه مباشر بنقرة واحدة إلى مقر المركز، البلدية، المستشفى، محطة الحافلات، ومتاجر العروض — بخفّة فائقة ودون تحميل خرائط ثقيلة.",
+      btnGmaps: "خرائط Google ↗",
+      btnAmaps: "خرائط Apple ↗",
+      sms1412: "رسائل الطوارئ",
+      cards: [
+        { ico: "💧", t: "مياه الشرب", d: "20 لتراً من الماء النظيف لكل شخص (نحو 3 لترات يومياً لمدة 7 أيام)." },
+        { ico: "🔥", t: "التدفئة والإضاءة", d: "ملابس شتوية دافئة، أكياس نوم، وسيلة تدفئة آمنة، مصباح وبطاريات." },
+        { ico: "🥫", t: "الغذاء لـ 7 أيام", d: "معلّبات ومواد جافة تُحفظ بدرجة حرارة الغرفة دون كهرباء." },
+        { ico: "🩹", t: "الصيدلية والإسعاف", d: "حقيبة إسعافات أولية، الأدوية الدائمة لأسبوع، وأقراص اليود." },
+        { ico: "💳", t: "الدفع والنقد", d: "مبلغ نقدي بفئات صغيرة وبطاقة دفع احتياطية عند انقطاع الشبكة." },
+        { ico: "📻", t: "الراديو والطاقة", d: "راديو DAB بالبطارية (NRK P1) وبنك طاقة مشحون." }
+      ],
+      places: [
+        { name: "مركز نور الثقافي هارستاد", addr: "Strandgata 19, 9405 Harstad", tag: "المركز والمسجد", q: "Strandgata+19,+9405+Harstad,+Norway" },
+        { name: "بلدية هارستاد (Rådhuset)", addr: "Rikard Kaarbøs gate 2, 9405 Harstad", tag: "البلدية", q: "Harstad+R%C3%A5dhus,+Harstad,+Norway" },
+        { name: "مستشفى هارستاد (UNN Harstad)", addr: "St. Olavs gate 70, 9406 Harstad", tag: "المستشفى والطوارئ", q: "UNN+Harstad,+St.+Olavs+gate+70,+Harstad" },
+        { name: "محطة الحافلات والقوارب السريعة", addr: "Sjøgata 1, 9405 Harstad", tag: "المواصلات", q: "Harstad+hurtigb%C3%A5tkai,+Harstad,+Norway" },
+        { name: "مكتبة ودار الثقافة بهارستاد", addr: "Havnegata 1, 9405 Harstad", tag: "العائلة والثقافة", q: "Harstad+Kulturhus,+Havnegata+1,+Harstad" },
+        { name: "مركز المدينة وAmfi Kanebogen", addr: "Kanebogen / Sentrum, Harstad", tag: "متاجر وعروض", q: "AMFI+Kanebogen,+Harstad,+Norway" }
+      ]
+    },
+    so: {
+      head: "⚡ Kaararka Degdegga ah ee DSB: 7 Maalmood (Offline)",
+      tabMaps: "🗺️ Khariidadda",
+      mapsHead: "Khariidadda Bulshada ee Harstad",
+      mapsIntro: "Jiheyn toos ah oo loo aado Xarunta, Degmada, Isbitaalka, Basaska iyo dukaamada Harstad.",
+      btnGmaps: "Google Maps ↗",
+      btnAmaps: "Apple Maps ↗",
+      sms1412: "SMS Degdeg",
+      cards: [
+        { ico: "💧", t: "Biyaha Cabitaanka", d: "20 litir oo biyo nadiif ah qofkiiba (7 maalmood)." },
+        { ico: "🔥", t: "Diirimaad & Iftiin", d: "Dhar diiran, toosh, batariyo iyo kuleyliye ammaan ah." },
+        { ico: "🥫", t: "Cunto 7 Maalmood", d: "Cunto qallalan iyo qasacadeysan oo aan koronto u baahnayn." },
+        { ico: "🩹", t: "Daawo & Gargaar", d: "Gargaarka degdegga ah iyo daawooyinkaaga 7 maalmood." },
+        { ico: "💳", t: "Lacag & Kaarar", d: "Lacag caddaan yar iyo kaarar bangi oo kayd ah." },
+        { ico: "📻", t: "Raadiye & Koronto", d: "Raadiye DAB batari ku shaqeeya (NRK P1) iyo powerbank." }
+      ],
+      places: [
+        { name: "Nor Kultursenter Harstad", addr: "Strandgata 19, 9405 Harstad", tag: "Xarunta & Masaajidka", q: "Strandgata+19,+9405+Harstad,+Norway" },
+        { name: "Harstad Kommune (Rådhuset)", addr: "Rikard Kaarbøs gate 2, 9405 Harstad", tag: "Degmada", q: "Harstad+R%C3%A5dhus,+Harstad,+Norway" },
+        { name: "UNN Harstad Isbitaalka", addr: "St. Olavs gate 70, 9406 Harstad", tag: "Isbitaal", q: "UNN+Harstad,+St.+Olavs+gate+70,+Harstad" },
+        { name: "Terminalka Basaska & Doonta", addr: "Sjøgata 1, 9405 Harstad", tag: "Gaadiidka", q: "Harstad+hurtigb%C3%A5tkai,+Harstad,+Norway" },
+        { name: "Maktabadda & Kulturhus", addr: "Havnegata 1, 9405 Harstad", tag: "Qoyska", q: "Harstad+Kulturhus,+Havnegata+1,+Harstad" },
+        { name: "Bysenteret & Amfi Kanebogen", addr: "Kanebogen / Sentrum, Harstad", tag: "Dukaamada", q: "AMFI+Kanebogen,+Harstad,+Norway" }
+      ]
+    },
+    tr: {
+      head: "⚡ Hızlı Acil Durum Kartları DSB: 7 Günlük Plan (Çevrimdışı)",
+      tabMaps: "🗺️ Harstad Harita",
+      mapsHead: "Akıllı Harstad Topluluk Haritası",
+      mapsIntro: "Merkez, Belediye, Hastane, Otobüs Terminali ve marketlere tek dokunuşla güvenli yol tarifi.",
+      btnGmaps: "Google Maps ↗",
+      btnAmaps: "Apple Maps ↗",
+      sms1412: "Acil SMS",
+      cards: [
+        { ico: "💧", t: "İçme Suyu", d: "Kişi başı 20 litre temiz su (7 gün için günde ~3 L)." },
+        { ico: "🔥", t: "Isınma & Işık", d: "Sıcak giysiler, uyku tulumu, el feneri ve yedek piller." },
+        { ico: "🥫", t: "7 Günlük Gıda", d: "Elektriksiz saklanabilen kuru gıda ve konserveler." },
+        { ico: "🩹", t: "Eczane & İlk Yardım", d: "İlk yardım çantası, 7 günlük düzenli ilaçlar ve iyot tableti." },
+        { ico: "💳", t: "Nakit & Ödeme", d: "Küçük banknotlar halinde nakit ve yedek banka kartları." },
+        { ico: "📻", t: "Radyo & Güç", d: "Pilli DAB radyo (NRK P1) ve dolu powerbank." }
+      ],
+      places: [
+        { name: "Nor Kultursenter Harstad", addr: "Strandgata 19, 9405 Harstad", tag: "Merkez & Cami", q: "Strandgata+19,+9405+Harstad,+Norway" },
+        { name: "Harstad Belediyesi (Rådhuset)", addr: "Rikard Kaarbøs gate 2, 9405 Harstad", tag: "Belediye", q: "Harstad+R%C3%A5dhus,+Harstad,+Norway" },
+        { name: "UNN Harstad Hastanesi", addr: "St. Olavs gate 70, 9406 Harstad", tag: "Hastane", q: "UNN+Harstad,+St.+Olavs+gate+70,+Harstad" },
+        { name: "Harstad Otobüs & Feribot Terminali", addr: "Sjøgata 1, 9405 Harstad", tag: "Ulaşım", q: "Harstad+hurtigb%C3%A5tkai,+Harstad,+Norway" },
+        { name: "Harstad Kütüphane & Kültür Evi", addr: "Havnegata 1, 9405 Harstad", tag: "Aile & Kültür", q: "Harstad+Kulturhus,+Havnegata+1,+Harstad" },
+        { name: "Bysenteret & Amfi Kanebogen", addr: "Kanebogen / Sentrum, Harstad", tag: "Market & Fırsatlar", q: "AMFI+Kanebogen,+Harstad,+Norway" }
+      ]
+    },
+    ku: {
+      head: "⚡ Kartên Lezgîn ên DSB: Plana 7 Rojan (Bê Înternet)",
+      tabMaps: "🗺️ Nexşeya Harstad",
+      mapsHead: "Nexşeya Civaka Harstadê",
+      mapsIntro: "Rêberiya yek-klîk ji bo Navend, Şaredarî, Nexweşxane û termînalên Harstadê.",
+      btnGmaps: "Google Maps ↗",
+      btnAmaps: "Apple Maps ↗",
+      sms1412: "SMS Lezgîn",
+      cards: [
+        { ico: "💧", t: "Ava Vexwarinê", d: "20 lître ava paqij ji bo her kesî (7 rojan)." },
+        { ico: "🔥", t: "Germî & Ronahî", d: "Cilên germ, çira, batarya û germkirina ewle." },
+        { ico: "🥫", t: "Xwarina 7 Rojan", d: "Xwarinên hişk û konserve yên bê kehrebe." },
+        { ico: "🩹", t: "Derman & Alîkarî", d: "Kîta alîkariya pêşîn û dermanên pêwîst ên 7 rojan." },
+        { ico: "💳", t: "Pere & Kart", d: "Pereyê kaş ê hûr û kartên bankê yên yedek." },
+        { ico: "📻", t: "Radyo & Hêz", d: "Radyoya DAB bi batarya (NRK P1) û powerbank." }
+      ],
+      places: [
+        { name: "Nor Kultursenter Harstad", addr: "Strandgata 19, 9405 Harstad", tag: "Navend & Mizgeft", q: "Strandgata+19,+9405+Harstad,+Norway" },
+        { name: "Şaredariya Harstadê", addr: "Rikard Kaarbøs gate 2, 9405 Harstad", tag: "Şaredarî", q: "Harstad+R%C3%A5dhus,+Harstad,+Norway" },
+        { name: "Nexweşxaneya UNN Harstad", addr: "St. Olavs gate 70, 9406 Harstad", tag: "Nexweşxane", q: "UNN+Harstad,+St.+Olavs+gate+70,+Harstad" },
+        { name: "Termînala Otobus û Keştiyan", addr: "Sjøgata 1, 9405 Harstad", tag: "Veguhestin", q: "Harstad+hurtigb%C3%A5tkai,+Harstad,+Norway" },
+        { name: "Pirtûkxane & Mala Çandê", addr: "Havnegata 1, 9405 Harstad", tag: "Malbat", q: "Harstad+Kulturhus,+Havnegata+1,+Harstad" },
+        { name: "Bysenteret & Amfi Kanebogen", addr: "Kanebogen / Sentrum, Harstad", tag: "Bazar & Erzanî", q: "AMFI+Kanebogen,+Harstad,+Norway" }
+      ]
+    },
+    ur: {
+      head: "⚡ فوری ہنگامی کارڈز DSB: 7 دن کا منصوبہ (آف لائن)",
+      tabMaps: "🗺️ ہارسٹاڈ نقشہ",
+      mapsHead: "سمارٹ ہارسٹاڈ کمیونٹی نقشہ لنکس",
+      mapsIntro: "مرکز، میونسپلٹی، ہسپتال، بس ٹرمینل اور مارکیٹوں کے لیے ایک کلک پر محفوظ راستہ۔",
+      btnGmaps: "Google Maps ↗",
+      btnAmaps: "Apple Maps ↗",
+      sms1412: "ہنگامی SMS",
+      cards: [
+        { ico: "💧", t: "پینے کا پانی", d: "فی فرد 20 لیٹر صاف پانی (7 دن کے لیے تقریباً 3 لیٹر روزانہ)۔" },
+        { ico: "🔥", t: "حرارت اور روشنی", d: "گرم کپڑے، سلیپنگ بیگ، ٹارچ اور اضافی بیٹریاں۔" },
+        { ico: "🥫", t: "7 دن کی خوراک", d: "خشک اور ڈبہ بند خوراک جو بجلی کے بغیر محفوظ رہے۔" },
+        { ico: "🩹", t: "ادویات اور ابتدائی طبی امداد", d: "فرسٹ ایڈ کٹ، 7 دن کی ضروری دوائیں اور آیوڈین گولیاں۔" },
+        { ico: "💳", t: "نقدی اور ادائیگی", d: "چھوٹے نوٹوں میں نقد رقم اور متبادل بینک کارڈ۔" },
+        { ico: "📻", t: "ریڈیو اور پاور", d: "بیٹری والا DAB ریڈیو (NRK P1) اور چارج شدہ پاور بینک۔" }
+      ],
+      places: [
+        { name: "نور کلچرل سینٹر ہارسٹاڈ", addr: "Strandgata 19, 9405 Harstad", tag: "مرکز اور مسجد", q: "Strandgata+19,+9405+Harstad,+Norway" },
+        { name: "ہارسٹاڈ میونسپلٹی (Rådhuset)", addr: "Rikard Kaarbøs gate 2, 9405 Harstad", tag: "میونسپلٹی", q: "Harstad+R%C3%A5dhus,+Harstad,+Norway" },
+        { name: "UNN ہارسٹاڈ ہسپتال", addr: "St. Olavs gate 70, 9406 Harstad", tag: "ہسپتال", q: "UNN+Harstad,+St.+Olavs+gate+70,+Harstad" },
+        { name: "ہارسٹاڈ بس اور بوٹ ٹرمینل", addr: "Sjøgata 1, 9405 Harstad", tag: "ٹرانسپورٹ", q: "Harstad+hurtigb%C3%A5tkai,+Harstad,+Norway" },
+        { name: "ہارسٹاڈ لائبریری اور کلچر ہاؤس", addr: "Havnegata 1, 9405 Harstad", tag: "خاندان اور ثقافت", q: "Harstad+Kulturhus,+Havnegata+1,+Harstad" },
+        { name: "Bysenteret & Amfi Kanebogen", addr: "Kanebogen / Sentrum, Harstad", tag: "گروسری اور آفرز", q: "AMFI+Kanebogen,+Harstad,+Norway" }
+      ]
+    },
+    fa: {
+      head: "⚡ کارت‌های اضطراری سریع DSB: برنامه ۷ روزه (آفلاین)",
+      tabMaps: "🗺️ نقشه هارستاد",
+      mapsHead: "نقشه هوشمند مکان‌های کلیدی هارستاد",
+      mapsIntro: "مسیریابی مستقیم با یک کلیک به مرکز، شهرداری، بیمارستان، پایانه اتوبوس و فروشگاه‌ها.",
+      btnGmaps: "Google Maps ↗",
+      btnAmaps: "Apple Maps ↗",
+      sms1412: "پیامک اضطراری",
+      cards: [
+        { ico: "💧", t: "آب آشامیدنی", d: "۲۰ لیتر آب سالم برای هر نفر (حدود ۳ لیتر در روز برای ۷ روز)." },
+        { ico: "🔥", t: "گرمایش و نور", d: "لباس گرم، کیسه خواب، چراغ قوه و باتری یدک." },
+        { ico: "🥫", t: "غذای ۷ روزه", d: "غذاهای خشک و کنسروی قابل نگهداری بدون برق." },
+        { ico: "🩹", t: "دارو و کمک‌های اولیه", d: "جعبه کمک‌های اولیه، داروهای ضروری ۷ روز و قرص ید." },
+        { ico: "💳", t: "پول نقد و کارت", d: "مقداری پول نقد با اسکناس کوچک و کارت بانکی یدک." },
+        { ico: "📻", t: "رادیو و پاوربانک", d: "رادیوی باتری‌خور DAB (NRK P1) و پاوربانک شارژشده." }
+      ],
+      places: [
+        { name: "مرکز فرهنگی نور هارستاد", addr: "Strandgata 19, 9405 Harstad", tag: "مرکز و مسجد", q: "Strandgata+19,+9405+Harstad,+Norway" },
+        { name: "شهرداری هارستاد (Rådhuset)", addr: "Rikard Kaarbøs gate 2, 9405 Harstad", tag: "شهرداری", q: "Harstad+R%C3%A5dhus,+Harstad,+Norway" },
+        { name: "بیمارستان UNN هارستاد", addr: "St. Olavs gate 70, 9406 Harstad", tag: "بیمارستان", q: "UNN+Harstad,+St.+Olavs+gate+70,+Harstad" },
+        { name: "پایانه اتوبوس و کشتی سریع هارستاد", addr: "Sjøgata 1, 9405 Harstad", tag: "حمل‌ونقل", q: "Harstad+hurtigb%C3%A5tkai,+Harstad,+Norway" },
+        { name: "کتابخانه و خانه فرهنگ هارستاد", addr: "Havnegata 1, 9405 Harstad", tag: "خانواده و فرهنگ", q: "Harstad+Kulturhus,+Havnegata+1,+Harstad" },
+        { name: "Bysenteret & Amfi Kanebogen", addr: "Kanebogen / Sentrum, Harstad", tag: "فروشگاه‌ها", q: "AMFI+Kanebogen,+Harstad,+Norway" }
+      ]
+    },
+    ps: {
+      head: "⚡ د DSB چټک بېړني کارتونه: د ۷ ورځو پلان (آفلاین)",
+      tabMaps: "🗺️ د هارسټاډ نقشه",
+      mapsHead: "د هارسټاډ د مهمو ځایونو نقشه",
+      mapsIntro: "مرکز، ښاروالۍ، روغتون، بس ترمینل او پلورنځیو ته په یو کلیک خوندي لارښوونه.",
+      btnGmaps: "Google Maps ↗",
+      btnAmaps: "Apple Maps ↗",
+      sms1412: "بېړنی SMS",
+      cards: [
+        { ico: "💧", t: "د څښاک اوبه", d: "د هر کس لپاره ۲۰ لیتره پاکې اوبه (د ۷ ورځو لپاره)." },
+        { ico: "🔥", t: "تودوخه او رڼا", d: "تودې جامې، څراغ، بیټرۍ او خوندي تودوخه." },
+        { ico: "🥫", t: "د ۷ ورځو خواړه", d: "وچ او قطۍ خواړه چې برېښنا ته اړتیا نه لري." },
+        { ico: "🩹", t: "درمل او مرسته", d: "د لومړنۍ مرستې کڅوړه او د ۷ ورځو اړین درمل." },
+        { ico: "💳", t: "نغدې پیسې او کارت", d: "لږې نغدې پیسې او اضافي بانکي کارتونه." },
+        { ico: "📻", t: "راډیو او برېښنا", d: "په بیټرۍ چلېدونکې DAB راډیو (NRK P1) او پاوربانک." }
+      ],
+      places: [
+        { name: "د هارسټاډ نور کلتوري مرکز", addr: "Strandgata 19, 9405 Harstad", tag: "مرکز او جومات", q: "Strandgata+19,+9405+Harstad,+Norway" },
+        { name: "د هارسټاډ ښاروالي (Rådhuset)", addr: "Rikard Kaarbøs gate 2, 9405 Harstad", tag: "ښاروالي", q: "Harstad+R%C3%A5dhus,+Harstad,+Norway" },
+        { name: "د UNN هارسټاډ روغتون", addr: "St. Olavs gate 70, 9406 Harstad", tag: "روغتون", q: "UNN+Harstad,+St.+Olavs+gate+70,+Harstad" },
+        { name: "د بس او کښتۍ ترمینل", addr: "Sjøgata 1, 9405 Harstad", tag: "ترانسپورت", q: "Harstad+hurtigb%C3%A5tkai,+Harstad,+Norway" },
+        { name: "کتابتون او کلتوري کور", addr: "Havnegata 1, 9405 Harstad", tag: "کورنۍ", q: "Harstad+Kulturhus,+Havnegata+1,+Harstad" },
+        { name: "Bysenteret & Amfi Kanebogen", addr: "Kanebogen / Sentrum, Harstad", tag: "پلورنځي", q: "AMFI+Kanebogen,+Harstad,+Norway" }
+      ]
+    }
+  };
+
   function renderHarstadGuideModal() {
     const body = document.getElementById("harstad-guide-body");
     if (!body) return;
@@ -812,18 +1041,47 @@
           </div>
           <div class="hg-actions" style="margin-top:10px;padding-top:10px;border-top:1px dashed #dec07c;">
             <a href="${safeHref(dsbPdf.path)}" download="${U.escapeHtml(dsbPdf.filename)}" class="btn btn-primary btn-sm" aria-label="${U.escapeHtml(eb.cta)}">
-              <img src="images/icon-bylaws.png?v=12.15" class="btn-ico-inline" alt="" width="18" height="18" loading="lazy" decoding="async" />
+              <img src="images/icon-bylaws.png?v=12.16" class="btn-ico-inline" alt="" width="18" height="18" loading="lazy" decoding="async" />
               <span>${U.escapeHtml(eb.cta)}</span>
             </a>
             <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waPrepText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
           </div>
         </div>
+        <h4 class="hg-dsb-quick-head">${U.escapeHtml((DSB_QUICK_CARDS_9[B.getLang()] || DSB_QUICK_CARDS_9.nb).head)}</h4>
+        <div class="hg-dsb-quick-grid">
+          ${(DSB_QUICK_CARDS_9[B.getLang()] || DSB_QUICK_CARDS_9.nb).cards.map((c) => `
+            <div class="hg-dsb-mini-card">
+              <div class="hg-dsb-mini-top"><span aria-hidden="true">${c.ico}</span><strong>${U.escapeHtml(c.t)}</strong></div>
+              <p>${U.escapeHtml(c.d)}</p>
+            </div>`).join("")}
+        </div>
         <h4 class="nks-u-62">${U.escapeHtml(g.emHead)}</h4>
         <div class="hg-emergency-strip">
-          <div class="hg-em-box"><span class="hg-em-num">110</span><span class="hg-em-lbl">🚒 ${U.escapeHtml(g.emFire)}</span></div>
-          <div class="hg-em-box"><span class="hg-em-num">112</span><span class="hg-em-lbl">🚓 ${U.escapeHtml(g.emPol)}</span></div>
-          <div class="hg-em-box"><span class="hg-em-num">113</span><span class="hg-em-lbl">🚑 ${U.escapeHtml(g.emAmb)}</span></div>
-          <div class="hg-em-box"><span class="hg-em-num">116 117</span><span class="hg-em-lbl">🏥 ${U.escapeHtml(g.emLeg)}</span></div>
+          <a href="tel:110" class="hg-em-box"><span class="hg-em-num" dir="ltr">110</span><span class="hg-em-lbl">🚒 ${U.escapeHtml(g.emFire)}</span></a>
+          <a href="tel:112" class="hg-em-box"><span class="hg-em-num" dir="ltr">112</span><span class="hg-em-lbl">🚓 ${U.escapeHtml(g.emPol)}</span></a>
+          <a href="tel:113" class="hg-em-box"><span class="hg-em-num" dir="ltr">113</span><span class="hg-em-lbl">🚑 ${U.escapeHtml(g.emAmb)}</span></a>
+          <a href="tel:116117" class="hg-em-box"><span class="hg-em-num" dir="ltr">116 117</span><span class="hg-em-lbl">🏥 ${U.escapeHtml(g.emLeg)}</span></a>
+          <a href="tel:1412" class="hg-em-box"><span class="hg-em-num" dir="ltr">1412</span><span class="hg-em-lbl">💬 ${U.escapeHtml((DSB_QUICK_CARDS_9[B.getLang()] || DSB_QUICK_CARDS_9.nb).sms1412)}</span></a>
+        </div>`;
+    } else if (B.getHarstadTab() === "maps") {
+      const mData = DSB_QUICK_CARDS_9[B.getLang()] || DSB_QUICK_CARDS_9.nb;
+      tabContentHtml = `
+        <div class="alert-box alert-info hg-maps-intro"><strong>🗺️ ${U.escapeHtml(mData.mapsHead)}</strong><p>${U.escapeHtml(mData.mapsIntro)}</p></div>
+        <div class="hg-grid">
+          ${mData.places.map((pl) => `
+            <div class="hg-card hg-map-card">
+              <div>
+                <div class="hg-card-head">
+                  <h4>${U.escapeHtml(pl.name)}</h4>
+                  <span class="hg-badge is-gold">${U.escapeHtml(pl.tag)}</span>
+                </div>
+                <p class="hg-map-addr"><bdi dir="ltr" class="nks-ltr-iso">${U.escapeHtml(pl.addr)}</bdi></p>
+              </div>
+              <div class="hg-map-actions">
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=${pl.q}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn btn-primary btn-sm">${U.escapeHtml(mData.btnGmaps)}</a>
+                <a href="https://maps.apple.com/?q=${pl.q}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn btn-outline btn-sm">${U.escapeHtml(mData.btnAmaps)}</a>
+              </div>
+            </div>`).join("")}
         </div>`;
     } else {
       tabContentHtml = `
@@ -864,6 +1122,7 @@
         ${hgVis.arctic !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${B.getHarstadTab() === "arctic" ? "active" : ""}" data-hg-tab="arctic">${nksIcoImg("north-norway", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(hgPlus.tArctic))}</span></button>` : ""}
         ${hgVis.transport !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${B.getHarstadTab() === "transport" ? "active" : ""}" data-hg-tab="transport">${nksIcoImg("fuel", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(g.tTrans))}</span></button>` : ""}
         ${hgVis.preparedness !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${B.getHarstadTab() === "preparedness" ? "active" : ""}" data-hg-tab="preparedness">${nksIcoImg("dsb-shield", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(eb.tabLbl))}</span></button>` : ""}
+        ${hgVis.maps !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${B.getHarstadTab() === "maps" ? "active" : ""}" data-hg-tab="maps"><span aria-hidden="true">🗺️</span><span>${U.escapeHtml(stripLeadingEmoji((DSB_QUICK_CARDS_9[B.getLang()] || DSB_QUICK_CARDS_9.nb).tabMaps))}</span></button>` : ""}
       </div>
       ${tabContentHtml}
       <div class="hg-quick-dial-bar">
@@ -873,6 +1132,7 @@
           <a href="tel:112" class="hg-dial-pill is-em"><span dir="ltr">112</span><small>${U.escapeHtml(g.emPol)}</small></a>
           <a href="tel:113" class="hg-dial-pill is-em"><span dir="ltr">113</span><small>${U.escapeHtml(g.emAmb)}</small></a>
           <a href="tel:116117" class="hg-dial-pill is-med"><span dir="ltr">116 117</span><small>${U.escapeHtml(g.emLeg)}</small></a>
+          <a href="tel:1412" class="hg-dial-pill is-med"><span dir="ltr">1412</span><small>${U.escapeHtml((DSB_QUICK_CARDS_9[B.getLang()] || DSB_QUICK_CARDS_9.nb).sms1412)}</small></a>
           <a href="tel:+4777026000" class="hg-dial-pill"><span dir="ltr">77 02 60 00</span><small>${U.escapeHtml(hgPlus.emKommune)}</small></a>
         </div>
       </div>

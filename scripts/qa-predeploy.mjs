@@ -588,7 +588,7 @@ try {
 }
 
 
-// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.15)
+// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.16)
 try {
   const aaCode = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
   if (!/"BDI"/.test(aaCode)) {
@@ -617,7 +617,7 @@ for (const htmlRel of ['index.html', 'greetings.html']) {
 }
 
 
-// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.15)
+// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.16)
 try {
   const swTxt = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   if (!/AbortController/.test(swTxt) || !/docs.+pdf/i.test(swTxt)) {
@@ -640,7 +640,7 @@ try {
 }
 
 
-// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.15)
+// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.16)
 try {
   const stTxt = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const prTxt = fs.readFileSync(path.join(ROOT, 'css/print.css'), 'utf8');
@@ -669,7 +669,7 @@ try {
 }
 
 
-// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.15)
+// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.16)
 try {
   const stC = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const seaC = fs.readFileSync(path.join(ROOT, 'css/nks-seasonal-themes.css'), 'utf8');
@@ -689,7 +689,7 @@ try {
 }
 
 
-// 26. Phase 5 Lazy Astronomy Module, 9-Language Parity, Admin Visibility & Reduced-Motion Guard (v12.15)
+// 26. Phase 5 Lazy Astronomy Module, 9-Language Parity, Admin Visibility & Reduced-Motion Guard (v12.16)
 try {
   const astPath = path.join(ROOT, 'js/mod-astronomy.js');
   if (!fs.existsSync(astPath) || fs.statSync(astPath).size < 2000) {
@@ -741,6 +741,40 @@ try {
   }
 } catch (e) {
   errors.push(`Check #27 v12.15 astrolabe/studio guard failed: ${e.message}`);
+}
+
+
+// 28. Phase 6 Mosque TV Kiosk, DSB 7-Day Quick Cards, Smart Map Hub & Auto Civic Holiday Guard (v12.16)
+try {
+  const tvPath = path.join(ROOT, 'js/mod-mosque-tv.js');
+  if (!fs.existsSync(tvPath) || fs.statSync(tvPath).size < 2500) {
+    errors.push('Check #28 failed: js/mod-mosque-tv.js is missing or truncated!');
+  } else {
+    const tvC = fs.readFileSync(tvPath, 'utf8');
+    for (const lc of ['nb', 'en', 'ar', 'so', 'tr', 'ku', 'ur', 'fa', 'ps']) {
+      if (!new RegExp(`\\b${lc}:\\s*\\{`).test(tvC)) {
+        errors.push(`Check #28 failed: js/mod-mosque-tv.js missing language '${lc}'!`);
+      }
+    }
+  }
+  const aaC = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
+  if (!/mosqueTvMode:\s*true/.test(aaC) || !/autoCivicThemes:\s*true/.test(aaC)) {
+    errors.push('Check #28 failed: buildDefaultVisibility() missing mosqueTvMode or autoCivicThemes!');
+  }
+  const hgC = fs.readFileSync(path.join(ROOT, 'js/mod-harstad-guide.js'), 'utf8');
+  if (!/DSB_QUICK_CARDS_9/.test(hgC) || !/maps\.apple\.com/.test(hgC)) {
+    errors.push('Check #28 failed: js/mod-harstad-guide.js missing DSB_QUICK_CARDS_9 or Apple/Google Map Hub!');
+  }
+  const idxC = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  if (!/id="modal-mosque-tv"/.test(idxC) || !/id="civic-holiday-banner"/.test(idxC)) {
+    errors.push('Check #28 failed: index.html missing #modal-mosque-tv or #civic-holiday-banner!');
+  }
+  const stC = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
+  if (!/\.mtv-astrolabe-ico[\s\S]*?animation:\s*none\s*!important/.test(stC)) {
+    errors.push('Check #28 failed: .mtv-astrolabe-ico missing prefers-reduced-motion disable!');
+  }
+} catch (e) {
+  errors.push(`Check #28 Phase 6 guard failed: ${e.message}`);
 }
 
 if (errors.length) {

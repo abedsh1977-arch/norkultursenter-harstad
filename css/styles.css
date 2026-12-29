@@ -1,28 +1,28 @@
 @layer nks-styles, nks-overrides;
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=12.15") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=12.16") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=12.15") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=12.16") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=12.15") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=12.16") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=12.15") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=12.16") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -144,7 +144,7 @@ button, input, select, textarea {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.15");
+  background-image: url("../images/pattern-rajab.svg?v=12.16");
   background-repeat: repeat;
   background-position: center;
   background-size: 205px auto;
@@ -1465,7 +1465,7 @@ img.img-watermark,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.15");
+  background-image: url("../images/pattern-rajab.svg?v=12.16");
   background-repeat: repeat;
   background-position: top center;
   background-size: 240px auto;
@@ -2668,6 +2668,311 @@ html[data-nks-holiday-preview="new-year-gold"] .site-header {
   .nks-astrolabe-rete,
   .nks-astrolabe-3d-img,
   .nks-andalus-svg {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   v12.16 PHASE 6: MOSQUE TV KIOSK, CIVIC BANNER, DSB QUICK CARDS & MAP HUB
+   ========================================================================== */
+.prayer-astro-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+}
+.btn-mosque-tv-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 151, 56, 0.5);
+  background: rgba(201, 151, 56, 0.14);
+  color: #f9e4ad;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.btn-mosque-tv-pill:hover,
+.btn-mosque-tv-pill:focus-visible {
+  background: rgba(201, 151, 56, 0.28);
+  border-color: #f6dc9b;
+}
+.civic-holiday-banner {
+  border-bottom: 2px solid var(--gold);
+  padding-block: 8px;
+}
+.civic-holiday-banner.is-civic-17mai {
+  background: linear-gradient(90deg, #00205b 0%, #1b3668 48%, #8f0b25 100%);
+  color: #ffffff;
+  border-bottom-color: #ba0c2f;
+}
+.civic-holiday-banner.is-civic-newyear {
+  background: linear-gradient(90deg, #07192e 0%, #123357 52%, #29200e 100%);
+  color: #fbf3df;
+  border-bottom-color: #d4a84e;
+}
+.civic-ban-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.civic-ban-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.civic-ban-ico {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.civic-ban-title {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+.civic-ban-sub {
+  display: block;
+  font-size: 0.79rem;
+  opacity: 0.92;
+}
+.civic-ban-acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.civic-ban-close {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.mtv-modal-dialog {
+  max-width: 1120px;
+}
+.mtv-stage {
+  background: radial-gradient(circle at 50% 0%, #143963 0%, #071729 68%, #040d18 100%);
+  color: #f8fafc;
+  border: 1.5px solid rgba(227, 185, 99, 0.52);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.mtv-stage:fullscreen {
+  border-radius: 0;
+  border: none;
+  justify-content: space-between;
+  padding: 28px 36px;
+  overflow-y: auto;
+}
+.mtv-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.mtv-brand-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mtv-astrolabe-ico {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  animation: nksAndalusSpin 60s linear infinite;
+}
+.mtv-dates-greg {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #f6dc9b;
+}
+.mtv-dates-hijri {
+  font-size: 0.94rem;
+  color: #e2e8f0;
+}
+.mtv-clock-block {
+  text-align: center;
+}
+.mtv-clock-val {
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.mtv-clock-meta {
+  font-size: 0.8rem;
+  color: #f6dc9b;
+  font-weight: 700;
+}
+.mtv-next-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(201, 151, 56, 0.16);
+  border: 1px solid rgba(246, 220, 155, 0.48);
+}
+.mtv-next-left {
+  display: flex;
+  flex-direction: column;
+}
+.mtv-next-kicker {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: #f6dc9b;
+  font-weight: 700;
+}
+.mtv-next-name {
+  font-size: 1.45rem;
+  color: #ffffff;
+}
+.mtv-next-cd {
+  font-size: clamp(1.7rem, 3.8vw, 2.5rem);
+  font-weight: 900;
+  color: #ffe299;
+  font-variant-numeric: tabular-nums;
+}
+.mtv-jumuah-chip {
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: rgba(7, 23, 41, 0.65);
+  border: 1px solid rgba(246, 220, 155, 0.4);
+  font-size: 0.9rem;
+}
+.mtv-prayers-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.mtv-prayer-tile {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 14px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mtv-prayer-tile.is-next {
+  background: rgba(201, 151, 56, 0.24);
+  border-color: #f6dc9b;
+  box-shadow: 0 0 18px rgba(201, 151, 56, 0.26);
+}
+.mtv-p-name {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #f6dc9b;
+}
+.mtv-p-time {
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.mtv-p-iq {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+.mtv-footer-strip {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+.hg-dsb-quick-head {
+  margin: 14px 0 8px;
+  font-size: 0.98rem;
+  color: var(--andalus-deep);
+}
+html[data-theme="dark"] .hg-dsb-quick-head {
+  color: #f6dc9b;
+}
+.hg-dsb-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.hg-dsb-mini-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.hg-dsb-mini-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 0.88rem;
+}
+.hg-dsb-mini-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+.hg-maps-intro p {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+}
+.hg-map-addr {
+  margin: 6px 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+.hg-map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+a.hg-em-box {
+  text-decoration: none;
+  color: inherit;
+}
+@media (max-width: 780px) {
+  .mtv-prayers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .prayer-astro-row {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mtv-astrolabe-ico {
     animation: none !important;
     transform: none !important;
   }
