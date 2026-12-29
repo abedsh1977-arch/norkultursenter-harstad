@@ -757,106 +757,175 @@ html[data-ramadan-theme="new_year_pearl"] .ticker-ribbon {
   }
 }
 
-/* v12.22 Batch 1: WCAG 2.2 AAA sun-arc label ink on light seasonal themes */
-html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]),
-html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]),
-html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]),
-html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]),
-html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) { --nks-sun-arc-ink: #0b2239; }
-html[data-theme="dark"][data-ramadan-theme] { --nks-sun-arc-ink: #f6dc9b; }
+/* ==========================================================================
+   v12.22 PRINCIPAL MASTER SEASONAL SYNC
+   1. Clearer Enlarged Hanging Ornaments under Header (#seasonal-page-ornaments)
+   2. 16-Theme Unified Sun Arc + Mosque TV + Watermark Tokens + WCAG 2.2 AAA Light Contrast
+   3. Calligraphic New Year & 17. mai Header with Flanking Celebratory Bursts
+   ========================================================================== */
 
-/* v12.22 Complete: New Year ceremonial banner matching Eid/Ramadan + light theme contrast */
-.civic-holiday-banner.is-ceremonial-eid-layout .civic-ban-inner.is-ny-ceremonial {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  text-align: center;
-  padding-block: 8px;
+/* 1. Enlarged Moving Hanging Ornaments under Header (Desktop, Tablet & Mobile) */
+.seasonal-page-ornaments {
+  height: 260px;
 }
-.civic-holiday-banner.is-ceremonial-eid-layout .civic-ban-org {
-  font-weight: 700;
-  opacity: 0.92;
+html[data-ramadan-theme] #seasonal-page-ornaments,
+html[data-ramadan-theme] .seasonal-page-ornaments.is-orn-active {
+  display: flex !important;
+  opacity: 1 !important;
 }
-html[data-ramadan-theme] .mtv-modal-card,
-html[data-ramadan-theme] #mosque-tv-modal .modal-card {
-  border-color: var(--gold, #c99738);
+.seasonal-page-ornaments .spo-orn.is-lg {
+  height: 144px !important;
+}
+.seasonal-page-ornaments .spo-orn.is-sm {
+  height: 104px !important;
+}
+.seasonal-page-ornaments.is-eid-orn .spo-orn.is-lg {
+  height: 112px !important;
+}
+.seasonal-page-ornaments.is-eid-orn .spo-orn.is-sm {
+  height: 82px !important;
+}
+@media (max-width: 1380px) {
+  .seasonal-page-ornaments .spo-orn.is-lg {
+    height: 112px !important;
+  }
+  .seasonal-page-ornaments.is-eid-orn .spo-orn.is-lg {
+    height: 88px !important;
+  }
+}
+@media (max-width: 960px) {
+  .seasonal-page-ornaments .spo-orn.is-lg {
+    height: 78px !important;
+  }
+  .seasonal-page-ornaments .spo-orn.is-sm {
+    display: block !important;
+    height: 56px !important;
+  }
+  .seasonal-page-ornaments.is-eid-orn .spo-orn.is-lg {
+    height: 66px !important;
+  }
+  .seasonal-page-ornaments.is-eid-orn .spo-orn.is-sm {
+    display: block !important;
+    height: 48px !important;
+  }
+  .seasonal-page-ornaments[data-mob-orn="small"] .spo-orn.is-lg {
+    height: 58px !important;
+  }
+  .seasonal-page-ornaments[data-mob-orn="small"] .spo-orn.is-sm {
+    height: 44px !important;
+  }
 }
 
-/* v12.22 V2 Polish: Theme-harmonized Sun-Arc dome palette across all 16 themes + Calligraphic New Year Banner with celebratory flanks */
+/* 2. Unified 16-Theme Sun Arc, Watermark & Mosque TV Variables */
+html[data-ramadan-theme] {
+  --nks-sun-arc-bg: radial-gradient(circle at 50% 95%, rgba(201, 151, 56, 0.24), rgba(9, 25, 48, 0.94) 72%);
+  --nks-wm-grad: linear-gradient(180deg, rgba(11, 34, 57, 0.14), rgba(11, 34, 57, 0.42));
+}
 html[data-ramadan-theme="navy_royal"],
 html[data-ramadan-theme="damascus_lapis"],
 html[data-ramadan-theme="new_year_gold"] {
-  --nks-arc-dome-0: #1e4b7a;
-  --nks-arc-dome-1: #0c2544;
-  --nks-arc-dome-2: #061324;
-  --nks-arc-mtn-0: #294c73;
-  --nks-arc-mtn-1: #081a30;
-  --nks-arc-sub-fill: #051224;
+  --nks-sun-arc-bg: radial-gradient(circle at 50% 95%, rgba(242, 208, 122, 0.24), rgba(8, 22, 42, 0.95) 72%);
+  --nks-arc-dome-0: #1e4b7a; --nks-arc-dome-1: #0c2544; --nks-arc-dome-2: #061324;
+  --nks-arc-mtn-0: #294c73; --nks-arc-mtn-1: #081a30; --nks-arc-sub-fill: #051224;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #153a66 0%, #071729 68%, #040d18 100%);
+  --mtv-head-bg: #081b33; --mtv-head-ink: #f6dc9b; --mtv-border: rgba(242, 208, 122, 0.56);
 }
 html[data-ramadan-theme="emerald_light"],
 html[data-ramadan-theme="eid_emerald"] {
-  --nks-arc-dome-0: #12614b;
-  --nks-arc-dome-1: #07382b;
-  --nks-arc-dome-2: #041f18;
-  --nks-arc-mtn-0: #1c6b54;
-  --nks-arc-mtn-1: #062b21;
-  --nks-arc-sub-fill: #041c15;
+  --nks-sun-arc-bg: radial-gradient(circle at 50% 95%, rgba(52, 211, 153, 0.22), rgba(5, 36, 28, 0.95) 72%);
+  --nks-arc-dome-0: #12614b; --nks-arc-dome-1: #07382b; --nks-arc-dome-2: #041f18;
+  --nks-arc-mtn-0: #1c6b54; --nks-arc-mtn-1: #062b21; --nks-arc-sub-fill: #041c15;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #0e523e 0%, #05261d 68%, #031712 100%);
+  --mtv-head-bg: #052b21; --mtv-head-ink: #fde68a; --mtv-border: rgba(246, 220, 155, 0.54);
 }
 html[data-ramadan-theme="alhambra_ruby"],
 html[data-ramadan-theme="national_17mai_gold"] {
-  --nks-arc-dome-0: #6e162c;
-  --nks-arc-dome-1: #3d0917;
-  --nks-arc-dome-2: #21040c;
-  --nks-arc-mtn-0: #7a2238;
-  --nks-arc-mtn-1: #2e0711;
-  --nks-arc-sub-fill: #1c030a;
+  --nks-sun-arc-bg: radial-gradient(circle at 50% 95%, rgba(242, 204, 114, 0.24), rgba(56, 8, 22, 0.95) 72%);
+  --nks-arc-dome-0: #6e162c; --nks-arc-dome-1: #3d0917; --nks-arc-dome-2: #21040c;
+  --nks-arc-mtn-0: #7a2238; --nks-arc-mtn-1: #2e0711; --nks-arc-sub-fill: #1c030a;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #5c1225 0%, #2a0610 68%, #180308 100%);
+  --mtv-head-bg: #320813; --mtv-head-ink: #f6dc9b; --mtv-border: rgba(242, 204, 114, 0.56);
 }
 html[data-ramadan-theme="mamluk_bronze"] {
-  --nks-arc-dome-0: #6b411c;
-  --nks-arc-dome-1: #3b210c;
-  --nks-arc-dome-2: #211105;
-  --nks-arc-mtn-0: #784b24;
-  --nks-arc-mtn-1: #2b1708;
-  --nks-arc-sub-fill: #1c0e04;
+  --nks-sun-arc-bg: radial-gradient(circle at 50% 95%, rgba(229, 184, 105, 0.24), rgba(46, 25, 11, 0.95) 72%);
+  --nks-arc-dome-0: #6b411c; --nks-arc-dome-1: #3b210c; --nks-arc-dome-2: #211105;
+  --nks-arc-mtn-0: #784b24; --nks-arc-mtn-1: #2b1708; --nks-arc-sub-fill: #1c0e04;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #593516 0%, #2b1709 68%, #180c04 100%);
+  --mtv-head-bg: #301a0a; --mtv-head-ink: #f6dc9b; --mtv-border: rgba(229, 184, 105, 0.54);
 }
 html[data-ramadan-theme="eid_amethyst"],
 html[data-ramadan-theme="new_year_indigo"] {
-  --nks-arc-dome-0: #43226e;
-  --nks-arc-dome-1: #231040;
-  --nks-arc-dome-2: #120724;
-  --nks-arc-mtn-0: #522c82;
-  --nks-arc-mtn-1: #1a0b30;
-  --nks-arc-sub-fill: #0f061f;
+  --nks-sun-arc-bg: radial-gradient(circle at 50% 95%, rgba(196, 181, 253, 0.22), rgba(24, 11, 46, 0.95) 72%);
+  --nks-arc-dome-0: #43226e; --nks-arc-dome-1: #231040; --nks-arc-dome-2: #120724;
+  --nks-arc-mtn-0: #522c82; --nks-arc-mtn-1: #1a0b30; --nks-arc-sub-fill: #0f061f;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #371c5c 0%, #180b2e 68%, #0d051a 100%);
+  --mtv-head-bg: #1e0e38; --mtv-head-ink: #f6dc9b; --mtv-border: rgba(227, 185, 99, 0.56);
 }
 html[data-ramadan-theme="national_17mai"] {
-  --nks-arc-dome-0: #0e3a82;
-  --nks-arc-dome-1: #00205b;
-  --nks-arc-dome-2: #001236;
-  --nks-arc-mtn-0: #8f112b;
-  --nks-arc-mtn-1: #001845;
-  --nks-arc-sub-fill: #001030;
+  --nks-sun-arc-bg: radial-gradient(circle at 50% 95%, rgba(186, 12, 47, 0.28), rgba(0, 32, 91, 0.94) 72%);
+  --nks-arc-dome-0: #0e3a82; --nks-arc-dome-1: #00205b; --nks-arc-dome-2: #001236;
+  --nks-arc-mtn-0: #8f112b; --nks-arc-mtn-1: #001845; --nks-arc-sub-fill: #001030;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #0b3375 0%, #001b4d 68%, #000f2e 100%);
+  --mtv-head-bg: #00205b; --mtv-head-ink: #fff8e6; --mtv-border: rgba(246, 220, 155, 0.62);
 }
 html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]),
 html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]),
 html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]),
 html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]),
 html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) {
-  --nks-arc-dome-0: #fffdf7;
-  --nks-arc-dome-1: #f5ebd4;
-  --nks-arc-dome-2: #ead8b0;
-  --nks-arc-mtn-0: #cbb482;
-  --nks-arc-mtn-1: #9e8249;
-  --nks-arc-sub-fill: #e8d7b2;
-  --nks-arc-gold-0: #8a6110;
-  --nks-arc-gold-1: #c99738;
-  --nks-arc-tick: #6e4b09;
-  --nks-arc-horizon: rgba(110, 75, 9, 0.65);
-  --nks-arc-text: #0b2239;
-  --nks-sun-arc-ink: #0b2239;
+  --nks-sun-arc-bg: radial-gradient(circle at 50% 95%, rgba(201, 151, 56, 0.16), rgba(252, 250, 243, 0.96) 74%);
+  --nks-arc-dome-0: #fffdf7; --nks-arc-dome-1: #f5ebd4; --nks-arc-dome-2: #ead8b0;
+  --nks-arc-mtn-0: #cbb482; --nks-arc-mtn-1: #9e8249; --nks-arc-sub-fill: #e8d7b2;
+  --nks-arc-gold-0: #8a6110; --nks-arc-gold-1: #c99738; --nks-arc-tick: #6e4b09;
+  --nks-arc-horizon: rgba(110, 75, 9, 0.65); --nks-arc-text: #0b2239; --nks-sun-arc-ink: #0b2239;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #fffdf7 0%, #f6eedc 70%, #ede0c4 100%);
+  --mtv-head-bg: #f5ecd6; --mtv-head-ink: #0b2239; --mtv-border: rgba(138, 97, 16, 0.45);
+  --mtv-tile-bg: rgba(11, 34, 57, 0.06); --mtv-next-bg: rgba(201, 151, 56, 0.24); --mtv-chip-bg: rgba(255, 253, 247, 0.85);
+}
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .mtv-stage,
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .mtv-stage,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .mtv-stage,
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .mtv-stage,
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .mtv-stage {
+  color: #0b2239;
+}
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .mtv-clock-val,
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .mtv-clock-val,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .mtv-clock-val,
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .mtv-clock-val,
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .mtv-clock-val,
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .mtv-next-name,
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .mtv-next-name,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .mtv-next-name,
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .mtv-next-name,
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .mtv-next-name {
+  color: #0b2239;
+}
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .mtv-dates-greg,
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .mtv-dates-greg,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .mtv-dates-greg,
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .mtv-dates-greg,
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .mtv-dates-greg,
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .mtv-next-cd,
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .mtv-next-cd,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .mtv-next-cd,
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .mtv-next-cd,
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .mtv-next-cd {
+  color: #7a520b;
+}
+html[data-theme="dark"][data-ramadan-theme] {
+  --nks-sun-arc-ink: #f6dc9b;
+}
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .site-header a,
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .site-header button,
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .nav-link,
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .site-header a,
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .site-header button,
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .nav-link {
+  color: #0b2239;
 }
 
-/* Calligraphic New Year Header + Flanking Celebratory Confetti/Fireworks */
+/* 3. Calligraphic New Year & 17. mai Ceremonial Header with Flanking Confetti/Fireworks */
 .civic-holiday-banner.is-ceremonial-eid-layout .civic-ban-inner.is-ny-ceremonial {
   display: flex;
   align-items: center;
@@ -871,7 +940,7 @@ html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) {
   flex-shrink: 0;
 }
 .civic-confetti-cluster {
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   line-height: 1;
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
 }
@@ -894,15 +963,19 @@ html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) {
 }
 .civic-ny-callig-title.is-ar-callig {
   font-family: "Amiri", "Cairo", serif;
-  font-size: clamp(1.32rem, 3.2vw, 1.82rem);
-  letter-spacing: 0;
+  font-size: clamp(1.36rem, 3.3vw, 1.88rem);
 }
 .civic-ny-callig-title.is-latin-callig {
   font-family: "Playfair Display", "Amiri", Georgia, serif;
-  font-size: clamp(1.12rem, 2.5vw, 1.48rem);
+  font-size: clamp(1.16rem, 2.6vw, 1.54rem);
   letter-spacing: 0.02em;
 }
-html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .civic-ny-callig-title {
+.civic-ban-org {
+  font-weight: 700;
+  opacity: 0.92;
+}
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .civic-ny-callig-title,
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) .civic-ny-callig-title {
   background: linear-gradient(135deg, #7a520b 0%, #b37d19 50%, #5c3c05 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -910,11 +983,15 @@ html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .civic-ny-cal
   filter: drop-shadow(0 1px 2px rgba(255, 253, 247, 0.9));
 }
 @media (max-width: 520px) {
-  .civic-confetti-cluster {
-    font-size: 1rem;
-  }
-  .civic-ny-flank-group .civic-ban-flank {
-    width: 34px;
-    height: 34px;
+  .civic-confetti-cluster { font-size: 1.02rem; }
+  .civic-ny-flank-group .civic-ban-flank { width: 36px; height: 36px; }
+}
+@media print {
+  #seasonal-page-ornaments,
+  .seasonal-page-ornaments,
+  .civic-ban-flank,
+  .civic-holiday-banner {
+    display: none !important;
+    animation: none !important;
   }
 }

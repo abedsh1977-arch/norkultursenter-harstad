@@ -4049,129 +4049,6 @@
     printOrMobilePdf(html, `NKS-Occasion-${item.date || "card"}.pdf`, stripLeadingEmoji(ui.title), { directUrl, shareTitle: titleStr });
   }
 
-
-  async function compressCardCanvasForShare(canvas) {
-    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    const slowNet = Boolean(conn && (conn.saveData || /2g|3g/.test(String(conn.effectiveType || ""))));
-    const mime = slowNet ? "image/webp" : "image/png";
-    const ext = slowNet ? "webp" : "png";
-    const quality = slowNet ? 0.82 : 0.94;
-    let blob = await new Promise((res) => canvas.toBlob(res, mime, quality));
-    if (!blob && mime === "image/webp") {
-      blob = await new Promise((res) => canvas.toBlob(res, "image/png", 0.92));
-      return { blob, ext: "png", mime: "image/png" };
-    }
-    return { blob, ext, mime };
-  }
-
-  function showGreetingCardQuickPreview(canvas, titleStr, onConfirm) {
-    return new Promise((resolve) => {
-      const existing = document.getElementById("nks-card-quick-preview");
-      if (existing) existing.remove();
-      const wrap = document.createElement("div");
-      wrap.id = "nks-card-quick-preview";
-      wrap.className = "modal-backdrop open";
-      wrap.setAttribute("role", "dialog");
-      wrap.setAttribute("aria-modal", "true");
-      wrap.setAttribute("aria-label", titleStr || "Card Preview");
-      const previewUrl = canvas.toDataURL("image/webp", 0.85);
-      const sendLbl = U.tMain("shareBtn") || "Send / Share";
-      const cancelLbl = U.tMain("closeBtn") || "Cancel";
-      wrap.innerHTML = `
-        <div class="modal-card nks-card-preview-box">
-          <div class="modal-head">
-            <h3>${U.escapeHtml(titleStr || "Nor Kultursenter")}</h3>
-            <button type="button" class="modal-close" id="nks-cpv-close" aria-label="${U.escapeHtml(cancelLbl)}">&times;</button>
-          </div>
-          <div class="modal-body nks-card-preview-body">
-            <img src="${previewUrl}" alt="${U.escapeHtml(titleStr || "")}" class="nks-card-preview-img" />
-            <div class="nks-card-preview-acts">
-              <button type="button" class="btn btn-outline" id="nks-cpv-cancel">${U.escapeHtml(cancelLbl)}</button>
-              <button type="button" class="btn btn-gold" id="nks-cpv-send">${U.escapeHtml(sendLbl)}</button>
-            </div>
-          </div>
-        </div>`;
-      document.body.appendChild(wrap);
-      const done = (ok) => { wrap.remove(); resolve(ok); };
-      wrap.querySelector("#nks-cpv-close").addEventListener("click", () => done(false));
-      wrap.querySelector("#nks-cpv-cancel").addEventListener("click", () => done(false));
-      wrap.querySelector("#nks-cpv-send").addEventListener("click", async () => {
-        done(true);
-        if (typeof onConfirm === "function") await onConfirm();
-      });
-    });
-  }
-
-  window.NKS_RENDER_LUXURY_CARD = async function(opts) {
-    const isCond = Boolean(opts && opts.isCond);
-    const isEid = Boolean(opts && opts.isEid);
-    const isRtl = Boolean(opts && opts.isRtl);
-    const titleStr = String((opts && opts.title) || "");
-    const msgStr = String((opts && opts.message) || "");
-    const badge = String((opts && opts.badge) || "");
-    const condLine = String((opts && opts.condLine) || "");
-    const dateStr = String((opts && opts.date) || "");
-    const W = 1080, H = 1080;
-    const cv = document.createElement("canvas");
-    cv.width = W; cv.height = H;
-    const ctx = cv.getContext("2d");
-    ctx.direction = isRtl ? "rtl" : "ltr";
-    const bg = ctx.createLinearGradient(0, 0, W, H);
-    if (isCond) { bg.addColorStop(0, "#0f1e30"); bg.addColorStop(0.55, "#192d45"); bg.addColorStop(1, "#0b1624"); }
-    else if (isEid) { bg.addColorStop(0, "#091d33"); bg.addColorStop(0.5, "#12345a"); bg.addColorStop(1, "#081729"); }
-    else { bg.addColorStop(0, "#fffdf7"); bg.addColorStop(0.52, "#fbf1d8"); bg.addColorStop(1, "#f4e1b4"); }
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    const isDark = isCond || isEid;
-    ctx.strokeStyle = isCond ? "#94a3b8" : "#d49f2a";
-    ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72);
-    ctx.lineWidth = 2; ctx.strokeRect(52, 52, W - 104, H - 104);
-    const logoIm = await loadImgForPdfCanvas(getBrandLogoUrl());
-    if (logoIm) ctx.drawImage(logoIm, W / 2 - 58, 84, 116, 116);
-    const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
-    const heriFam = '"Amiri", "IBM Plex Sans Arabic", Georgia, serif';
-    ctx.textAlign = "center"; ctx.textBaseline = "top";
-    ctx.fillStyle = isDark ? "#f5d787" : "#7a520b";
-    ctx.font = `700 28px ${dispFam}`;
-    ctx.fillText(U.tMain("brandName") || "Nor Kultursenter", W / 2, 214);
-    let y = 278;
-    ctx.fillStyle = isCond ? "#e2e8f0" : (isDark ? "#fae49a" : "#7a520b");
-    ctx.font = `800 27px ${dispFam}`;
-    ctx.fillText(stripLeadingEmoji(badge), W / 2, y);
-    y += 54;
-    if (isCond && condLine) {
-      ctx.fillStyle = "#e2e8f0"; ctx.font = `700 34px ${heriFam}`;
-      ctx.fillText(condLine, W / 2, y); y += 58;
-    }
-    ctx.fillStyle = isDark ? "#ffffff" : "#0b2239";
-    ctx.font = `800 44px ${dispFam}`;
-    wrapCanvasLines(ctx, titleStr, W - 180, 3).forEach((l) => { ctx.fillText(l, W / 2, y); y += 56; });
-    y += 12; ctx.fillStyle = isCond ? "#94a3b8" : "#d49f2a"; ctx.fillRect(W / 2 - 140, y, 280, 4); y += 30;
-    ctx.fillStyle = isDark ? "#e2e8f0" : "#2d3a4b";
-    ctx.font = `500 31px ${isRtl ? heriFam : dispFam}`;
-    wrapCanvasLines(ctx, msgStr, W - 180, 8).forEach((l) => { ctx.fillText(l, W / 2, y); y += 46; });
-    ctx.fillStyle = isDark ? "#cbd5e1" : "#6b5a3c";
-    ctx.font = `700 23px ${dispFam}`;
-    ctx.fillText(`${dateStr ? dateStr + "  •  " : ""}norkultursenter.no`, W / 2, H - 118);
-    return cv;
-  };
-  window.NKS_SHARE_LUXURY_CARD = async function(opts) {
-    const cv = await window.NKS_RENDER_LUXURY_CARD(opts);
-    await showGreetingCardQuickPreview(cv, opts && opts.title, async () => {
-      const { blob, ext, mime } = await compressCardCanvasForShare(cv);
-      if (!blob) return;
-      const fname = `NKS-Harstad-${opts && opts.isCond ? "Condolence" : "Greeting"}-${(opts && opts.date) || "card"}.${ext}`;
-      const fObj = new File([blob], fname, { type: mime });
-      if (navigator.canShare && navigator.canShare({ files: [fObj] })) {
-        await navigator.share({ files: [fObj], title: opts.title, text: opts.message });
-      } else {
-        const u = URL.createObjectURL(blob);
-        const a = document.createElement("a"); a.href = u; a.download = fname;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(u), 5000);
-      }
-    });
-  };
-
   async function shareGreetingCardPng(id) {
     const item = (S.get().greetings || []).find(g => g && g.id === id);
     if (!item) return;
@@ -4261,176 +4138,26 @@
         cV.fillStyle = "rgba(229,213,178,0.75)";
         cV.font = `500 20px ${fSans}`;
         cV.fillText("norkultursenter.no  •  Harstad", Wv / 2, 1852);
-        const blobV = await new Promise((res) => cvV.toBlob(res, "image/png", 0.96));
-        if (blobV) {
-          const fnameV = `NKS-Ramadan-Card-${currentLang}.png`;
-          const fObj = new File([blobV], fnameV, { type: "image/png" });
-          if (navigator.canShare && navigator.canShare({ files: [fObj] })) {
-            await navigator.share({ files: [fObj], title: titleStr, text: msgStr });
-          } else {
-            const a = document.createElement("a");
-            a.href = URL.createObjectURL(blobV);
-            a.download = fnameV;
-            document.body.appendChild(a); a.click(); a.remove();
-            setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-          }
+        if (window.NKS_LUXURY_CARD && typeof window.NKS_LUXURY_CARD.shareCanvasWithPreview === "function") {
+          await window.NKS_LUXURY_CARD.shareCanvasWithPreview(cvV, { isCond: false, isEid: true, lang: currentLang, title: titleStr, message: msgStr, date: item.date || "", doneMsg: gx.pngDone });
           return;
         }
       }
-            const W = 1080, H = 1080;
-      const cv = document.createElement("canvas");
-      cv.width = W; cv.height = H;
-      const ctx = cv.getContext("2d");
-      ctx.direction = isRtl ? "rtl" : "ltr";
-
-      // 1. Tailored rich ceremonial background per occasion type
-      const bg = ctx.createLinearGradient(0, 0, W, H);
-      if (isCond) {
-        bg.addColorStop(0, "#0f1e30");
-        bg.addColorStop(0.55, "#192d45");
-        bg.addColorStop(1, "#0b1624");
-      } else if (isEid) {
-        bg.addColorStop(0, "#091d33");
-        bg.addColorStop(0.5, "#12345a");
-        bg.addColorStop(1, "#081729");
-      } else {
-        bg.addColorStop(0, "#fffdf7");
-        bg.addColorStop(0.52, "#fbf1d8");
-        bg.addColorStop(1, "#f4e1b4");
-      }
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, W, H);
-
-      const isDarkCard = isCond || isEid;
-      const goldGrad = ctx.createLinearGradient(40, 40, W - 40, H - 40);
-      goldGrad.addColorStop(0, "#b07d18");
-      goldGrad.addColorStop(0.35, "#fae49a");
-      goldGrad.addColorStop(0.68, "#d49f2a");
-      goldGrad.addColorStop(1, "#9a6b12");
-      const frameStroke = isCond ? "#94a3b8" : goldGrad;
-
-      // 2. Double Andalusian ornamental frame + 4 corner 8-point stars
-      ctx.strokeStyle = frameStroke;
-      ctx.lineWidth = 6;
-      ctx.strokeRect(36, 36, W - 72, H - 72);
-      ctx.lineWidth = 2;
-      ctx.strokeRect(52, 52, W - 104, H - 104);
-
-      const drawStar = (sx, sy, rOut, rIn, col) => {
-        ctx.save();
-        ctx.beginPath();
-        for (let k = 0; k < 16; k++) {
-          const ang = (k * Math.PI) / 8 - Math.PI / 2;
-          const r = k % 2 === 0 ? rOut : rIn;
-          const px = sx + r * Math.cos(ang), py = sy + r * Math.sin(ang);
-          if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.fillStyle = col;
-        ctx.fill();
-        ctx.restore();
-      };
-      const starCol = isCond ? "rgba(203, 213, 225, 0.35)" : "rgba(212, 159, 42, 0.55)";
-      [[86, 86], [W - 86, 86], [86, H - 86], [W - 86, H - 86]].forEach(([sx, sy]) => drawStar(sx, sy, 20, 9, starCol));
-
-      // 3. Center Logo + Brand Header
-      const logoIm = await loadImgForPdfCanvas(getBrandLogoUrl());
-      if (logoIm) {
-        ctx.drawImage(logoIm, W / 2 - 58, 86, 116, 116);
-      }
-      const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
-      const bodyFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
-      const heriFam = '"Amiri", "IBM Plex Sans Arabic", Georgia, serif';
-
-      ctx.textAlign = "center";
-      ctx.textBaseline = "top";
-      ctx.fillStyle = isDarkCard ? "#f5d787" : "#7a520b";
-      ctx.font = `700 28px ${dispFam}`;
-      ctx.fillText(U.tMain("brandName") || "Nor Kultursenter", W / 2, 218);
-
-      // 4. Occasion Pill Badge
-      const pillTxt = stripLeadingEmoji(badge);
-      ctx.font = `800 26px ${dispFam}`;
-      const pw = Math.min(540, Math.max(220, ctx.measureText(pillTxt).width + 64));
-      const px0 = (W - pw) / 2, py0 = 270;
-      ctx.fillStyle = isCond ? "rgba(148, 163, 184, 0.22)" : (isEid ? "rgba(250, 228, 154, 0.18)" : "#0b2239");
-      ctx.beginPath();
-      ctx.roundRect(px0, py0, pw, 54, 27);
-      ctx.fill();
-      ctx.strokeStyle = isCond ? "#cbd5e1" : "#d9aa42";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      ctx.fillStyle = isCond ? "#f8fafc" : "#fae49a";
-      ctx.fillText(pillTxt, W / 2, py0 + 12);
-
-      // Optional dignified Arabic/localized condolence line
-      let curY = 354;
-      if (isCond) {
-        ctx.fillStyle = "#e2e8f0";
-        ctx.font = `700 34px ${heriFam}`;
-        ctx.fillText(gx.condLine, W / 2, curY);
-        curY += 62;
-      }
-
-      // 5. Occasion Title
-      ctx.fillStyle = isDarkCard ? "#ffffff" : "#0b2239";
-      ctx.font = `800 44px ${dispFam}`;
-      const tLines = wrapCanvasLines(ctx, titleStr, W - 180, 3);
-      tLines.forEach((l) => {
-        ctx.fillText(l, W / 2, curY);
-        curY += 58;
-      });
-
-      // Ornamental Divider
-      curY += 12;
-      ctx.fillStyle = isCond ? "#94a3b8" : "#d49f2a";
-      ctx.fillRect(W / 2 - 140, curY, 280, 4);
-      curY += 34;
-
-      // 6. Message Body
-      ctx.fillStyle = isDarkCard ? "#e2e8f0" : "#2d3a4b";
-      ctx.font = `500 32px ${isRtl ? heriFam : bodyFam}`;
-      const mLines = wrapCanvasLines(ctx, msgStr, W - 180, 8);
-      mLines.forEach((l) => {
-        ctx.fillText(l, W / 2, curY);
-        curY += 48;
-      });
-
-      // 7. Footer bar (Date + norkultursenter.no)
-      ctx.fillStyle = isCond ? "rgba(203, 213, 225, 0.25)" : "rgba(184, 134, 40, 0.3)";
-      ctx.fillRect(110, H - 150, W - 220, 2);
-      ctx.fillStyle = isDarkCard ? "#cbd5e1" : "#6b5a3c";
-      ctx.font = `700 24px ${bodyFam}`;
-      const footTxt = (isRtl && U.isolateLtrTokens) ? U.isolateLtrTokens(`${item.date ? item.date + "  •  " : ""}norkultursenter.no`) : `${item.date ? item.date + "  •  " : ""}norkultursenter.no`;
-      ctx.fillText(footTxt, W / 2, H - 126);
-
-      const blob = await new Promise((res) => cv.toBlob(res, "image/png"));
-      if (!blob) return;
-      const fname = `NKS-Harstad-${isCond ? "Condolence" : "Greeting"}-${item.date || "card"}.png`;
-      let shared = false;
-      try {
-        if (typeof File !== "undefined" && navigator.share && navigator.canShare) {
-          const fObj = new File([blob], fname, { type: "image/png" });
-          if (navigator.canShare({ files: [fObj] })) {
-            await navigator.share({ files: [fObj], title: titleStr, text: `${titleStr}
-${msgStr}
-https://norkultursenter.no/` });
-            shared = true;
-          }
-        }
-      } catch (err) {
-        if (err && err.name === "AbortError") shared = true;
-      }
-      if (!shared) {
-        const u = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = u;
-        a.download = fname;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(u), 5000);
-        if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(gx.pngDone, "success", 3600);
+      if (window.NKS_LUXURY_CARD && typeof window.NKS_LUXURY_CARD.share === "function") {
+        await window.NKS_LUXURY_CARD.share({
+          isCond,
+          isEid,
+          isRtl,
+          lang: currentLang,
+          title: titleStr,
+          message: msgStr,
+          badge,
+          condLine: gx.condLine,
+          date: item.date || "",
+          logoUrl: getBrandLogoUrl(),
+          brandName: U.tMain("brandName") || "Nor Kultursenter",
+          doneMsg: gx.pngDone
+        });
       }
     } catch {}
   }
@@ -10583,7 +10310,7 @@ https://norkultursenter.no/` });
     const sunY = above
       ? (hy - Math.sin(theta) * (rInner * 0.74) * (0.45 + 0.55 * altScale))
       : (hy + Math.sin(theta) * 24 * (0.55 + 0.45 * altScale));
-    const sunSz = above ? 46 : 30;
+    const sunSz = above ? 48 : 30;
     const sunOp = above ? "1" : "0.56";
     const sunCls = above ? "nks-sun-halo" : "nks-sun-sub-img";
     const noonTxt = U.escapeHtml(ui.noon || "Zaval");
@@ -10830,7 +10557,7 @@ https://norkultursenter.no/` });
       }
     }
 
-    // 2. Top Civic Holiday Banner (New Year matches Ramadan/Eid ceremonial layout without duplicate card button)
+    // 2. Top Civic Holiday Banner (Ceremonial Ramadan/Eid calligraphy style + festive flanks; New Year hides duplicate card button)
     const ban = document.getElementById("civic-holiday-banner");
     if (!ban) return;
     const isPurePal = rt.siteThemePurePalette === true;
@@ -10843,61 +10570,46 @@ https://norkultursenter.no/` });
     const civicVariantCls = activeCivic ? `is-var-${activeCivic.replace(/_/g, "-")}` : "";
     const flankImgSrc = isMai ? "images/flag-17mai-3d.webp?v=12.22" : "images/burst-newyear-3d.webp?v=12.22";
     const flankAnimCls = isMai ? "is-flag-wave" : "is-burst-pulse";
-    ban.className = `civic-holiday-banner ${isMai ? "is-civic-17mai" : "is-civic-newyear is-ceremonial-eid-layout"} ${civicVariantCls}`;
+    const orgLbl = U.tMain("footerOrgName") || "Nor Kultursenter";
+    const isRtlBan = isRtlLangCode(currentLang);
+    ban.className = `civic-holiday-banner ${isMai ? "is-civic-17mai is-ceremonial-eid-layout" : "is-civic-newyear is-ceremonial-eid-layout"} ${civicVariantCls}`;
     ban.style.display = "";
     if (!isMai) {
-      const orgLbl = U.tMain("footerOrgName") || "Nor Kultursenter";
-      const isRtlBan = isRtlLangCode(currentLang);
       ban.innerHTML = `
         <div class="container civic-ban-inner is-ny-ceremonial">
           <div class="civic-ny-flank-group is-start" aria-hidden="true">
-            <img src="${flankImgSrc}" class="civic-ban-flank is-burst-pulse" alt="" width="48" height="48" loading="lazy" decoding="async" />
+            <img src="${flankImgSrc}" class="civic-ban-flank is-burst-pulse" alt="" width="50" height="50" loading="lazy" decoding="async" />
             <span class="civic-confetti-cluster">✨🎊</span>
           </div>
           <div class="civic-ny-center-stack">
-            <img src="${chosenIconSrc}" class="civic-ban-ico" alt="" width="42" height="42" loading="lazy" decoding="async" />
+            <img src="${chosenIconSrc}" class="civic-ban-ico" alt="" width="44" height="44" loading="lazy" decoding="async" />
             <span class="civic-ny-callig-title ${isRtlBan ? "is-ar-callig" : "is-latin-callig"}">${U.escapeHtml(cui.nyTitle)}</span>
             <span class="ram-sb-sep" aria-hidden="true">✦</span>
             <span class="civic-ban-org">${U.escapeHtml(orgLbl)}</span>
           </div>
           <div class="civic-ny-flank-group is-end" aria-hidden="true">
             <span class="civic-confetti-cluster">🎆✨</span>
-            <img src="${flankImgSrc}" class="civic-ban-flank is-mirror is-burst-pulse" alt="" width="48" height="48" loading="lazy" decoding="async" />
+            <img src="${flankImgSrc}" class="civic-ban-flank is-mirror is-burst-pulse" alt="" width="50" height="50" loading="lazy" decoding="async" />
           </div>
         </div>`;
     } else {
       ban.innerHTML = `
-        <div class="container civic-ban-inner">
-          <div class="civic-ban-info">
-            <img src="${flankImgSrc}" class="civic-ban-flank ${flankAnimCls}" alt="" width="46" height="46" loading="lazy" decoding="async" />
-            <img src="${chosenIconSrc}" class="civic-ban-ico" alt="" width="44" height="44" loading="lazy" decoding="async" />
-            <div>
-              <strong class="civic-ban-title">${U.escapeHtml(cui.maiTitle)}</strong>
-              <span class="civic-ban-sub">${U.escapeHtml(cui.maiSub)}</span>
-            </div>
+        <div class="container civic-ban-inner is-ny-ceremonial">
+          <div class="civic-ny-flank-group is-start" aria-hidden="true">
+            <img src="${flankImgSrc}" class="civic-ban-flank is-flag-wave" alt="" width="50" height="50" loading="lazy" decoding="async" />
+            <span class="civic-confetti-cluster">🇳🇴✨</span>
           </div>
-          <div class="civic-ban-acts">
-            <img src="${flankImgSrc}" class="civic-ban-flank is-mirror ${flankAnimCls} hide-xs" alt="" width="40" height="40" loading="lazy" decoding="async" />
-            <button type="button" class="btn btn-gold btn-sm" id="btn-civic-open-card">${U.escapeHtml(cui.maiCta)}</button>
-            <button type="button" class="civic-ban-close" id="btn-civic-dismiss" aria-label="Lukk">&times;</button>
+          <div class="civic-ny-center-stack">
+            <img src="${chosenIconSrc}" class="civic-ban-ico" alt="" width="44" height="44" loading="lazy" decoding="async" />
+            <span class="civic-ny-callig-title ${isRtlBan ? "is-ar-callig" : "is-latin-callig"}">${U.escapeHtml(cui.maiTitle)}</span>
+            <span class="ram-sb-sep" aria-hidden="true">✦</span>
+            <span class="civic-ban-org">${U.escapeHtml(orgLbl)}</span>
+          </div>
+          <div class="civic-ny-flank-group is-end" aria-hidden="true">
+            <span class="civic-confetti-cluster">✨🇳🇴</span>
+            <img src="${flankImgSrc}" class="civic-ban-flank is-mirror is-flag-wave" alt="" width="50" height="50" loading="lazy" decoding="async" />
           </div>
         </div>`;
-      const openBtn = document.getElementById("btn-civic-open-card");
-      if (openBtn) {
-        openBtn.addEventListener("click", () => {
-          if (typeof window.NKS_OPEN_GREETING_STUDIO === "function") {
-            window.NKS_OPEN_GREETING_STUDIO(occKey);
-          }
-        });
-      }
-      const disBtn = document.getElementById("btn-civic-dismiss");
-      if (disBtn) {
-        disBtn.addEventListener("click", () => {
-          _civicBannerDismissed = true;
-          ban.classList.add("nks-init-hidden");
-          ban.style.display = "none";
-        });
-      }
     }
   }
   window.NKS_APPLY_CIVIC_THEME = applyCivicHolidayTheme;

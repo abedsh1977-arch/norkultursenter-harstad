@@ -840,7 +840,7 @@ html[lang="ar"] .nks-print-head-title {
     break-inside: avoid;
     page-break-inside: avoid;
   }
-  .nks-a4-body {
+  .nks-a4-page-body {
     padding-bottom: 4mm !important;
   }
 }
@@ -1688,6 +1688,18 @@ body.nks-print-sandbox.is-ramadan-print {
   .prayer-civic-card-row,
   #nks-live-theme-preview-bar,
   .nks-live-preview-bar {
+    display: none !important;
+  }
+}
+
+/* v12.22 Principal: Clean A4 Print Hygiene (hide banners, ornaments, kinetic emblem & mobile FAB) */
+@media print {
+  #ramadan-site-banner,
+  #eid-prayer-banner,
+  #civic-holiday-banner,
+  #nks-mob-back-top,
+  #seasonal-page-ornaments,
+  .nks-kinetic-sculpture {
     display: none !important;
   }
 }

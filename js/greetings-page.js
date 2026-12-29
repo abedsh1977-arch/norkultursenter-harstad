@@ -403,17 +403,20 @@
       }
 
       async function exportStandaloneGreetingPng(item) {
-        if (item && typeof window.NKS_SHARE_LUXURY_CARD === "function") {
+        if (item && window.NKS_LUXURY_CARD && typeof window.NKS_LUXURY_CARD.share === "function") {
           const ui0 = UI_LABELS[lang] || UI_LABELS.nb;
           const gx0 = GP_EXTRA_9[lang] || GP_EXTRA_9.nb;
           const isCond0 = item.type === "condolence";
           const t0 = pickField(item, "title");
           const m0 = pickField(item, "message");
           const isEid0 = !isCond0 && /eid|عيد|عید|ramadan|رمضان|id al/i.test(`${t0} ${item.image || ""}`);
-          return window.NKS_SHARE_LUXURY_CARD({
-            isCond: isCond0, isEid: isEid0, isRtl: ["ar", "ur", "fa", "ps"].includes(lang),
+          return window.NKS_LUXURY_CARD.share({
+            isCond: isCond0, isEid: isEid0, lang,
+            isRtl: ["ar", "ur", "fa", "ps"].includes(lang),
             title: t0, message: m0, badge: isCond0 ? ui0.badgeCo : ui0.badgeGr,
-            condLine: gx0.condLine, date: item.date || ""
+            condLine: gx0.condLine, date: item.date || "",
+            logoUrl: "images/logo-main.png?v=12.22",
+            brandName: (window.NKS_I18N && window.NKS_I18N[lang] && window.NKS_I18N[lang].brandName) || "Nor Kultursenter"
           });
         }
         if (!item) return;

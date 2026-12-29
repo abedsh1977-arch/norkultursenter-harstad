@@ -3351,49 +3351,26 @@ button,
   }
 }
 
-/* v12.22 Batch 1: CSP-safe utility classes replacing .style.cssText */
+/* ==========================================================================
+   v12.22 PRINCIPAL MASTER UPGRADE (Accessibility, Mobile UX, Sun Arc, Icons,
+   Transparent Civic Card Button, 3D Rotating Community Emblem, Mosque TV, Preview)
+   ========================================================================== */
+:root {
+  --nks-icon-mobile: 60px;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #143963 0%, #071729 68%, #040d18 100%);
+  --mtv-head-bg: #0b2239;
+  --mtv-head-ink: #f6dc9b;
+  --mtv-border: rgba(227, 185, 99, 0.56);
+  --mtv-tile-bg: rgba(255, 255, 255, 0.06);
+  --mtv-next-bg: rgba(201, 151, 56, 0.24);
+  --mtv-chip-bg: rgba(7, 23, 41, 0.65);
+}
+
+/* CSP-safe utility classes replacing .style.cssText */
 .nks-sr-copy-ta { position: fixed; top: -9999px; left: -9999px; opacity: 0; pointer-events: none; }
 .nks-a4-print-iframe { position: fixed; left: -10000px; top: 0; width: 210mm; height: 297mm; border: 0; opacity: 0; pointer-events: none; }
 
-/* v12.22 Complete: Enlarged unified sun-arc, luminous gold sun glow, and luxury card quick preview */
-.pcs-arc-stage {
-  height: 136px;
-}
-.nks-sun-arc-box.is-unified-observatory {
-  padding-bottom: 26px;
-}
-.nks-sun-arc-box.is-unified-observatory .nks-sun-arc-svg {
-  height: 156px;
-}
-.nks-sun-halo {
-  filter: drop-shadow(0 0 9px rgba(255, 241, 184, 0.92)) brightness(1.12);
-}
-.nks-card-preview-box {
-  max-width: 440px;
-}
-.nks-card-preview-body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-}
-.nks-card-preview-img {
-  width: 100%;
-  max-width: 340px;
-  height: auto;
-  border-radius: 14px;
-  border: 1.5px solid rgba(201, 151, 56, 0.55);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
-}
-.nks-card-preview-acts {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  width: 100%;
-}
-
-/* v12.22 V2 Polish: Transparent icon-only New Year/Civic card button with shadow & press zoom,
-   enlarged sun-arc, and clear 3D rotating community emblem */
+/* Transparent Icon-Only Greeting Card Button inside Prayer Card (Shadow + Press Zoom) */
 #prayer-civic-card-row {
   display: flex;
   justify-content: center;
@@ -3405,8 +3382,8 @@ button,
 .btn-civic-card-3d.is-civic-17mai,
 .btn-civic-card-3d.is-civic-newyear {
   width: auto !important;
-  min-width: 56px;
-  min-height: 56px;
+  min-width: 58px;
+  min-height: 58px;
   padding: 4px !important;
   border: 0 !important;
   border-radius: 50% !important;
@@ -3433,78 +3410,175 @@ button,
 }
 .btn-civic-card-3d .civic-btn-3d-ico,
 #civic-btn-icon-img {
-  width: 62px !important;
-  height: 62px !important;
+  width: 64px !important;
+  height: 64px !important;
   object-fit: contain;
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.48)) drop-shadow(0 2px 6px rgba(246, 220, 155, 0.42));
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5)) drop-shadow(0 2px 6px rgba(246, 220, 155, 0.45));
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
   will-change: transform;
 }
 .btn-civic-card-3d:hover .civic-btn-3d-ico,
 .btn-civic-card-3d:focus-visible .civic-btn-3d-ico {
-  transform: scale(1.14);
-  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.56)) drop-shadow(0 0 12px rgba(255, 240, 191, 0.65));
+  transform: scale(1.15);
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.58)) drop-shadow(0 0 12px rgba(255, 240, 191, 0.7));
 }
 .btn-civic-card-3d:active .civic-btn-3d-ico {
-  transform: scale(1.24);
-  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.62)) drop-shadow(0 0 16px rgba(255, 243, 196, 0.85));
+  transform: scale(1.26);
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 16px rgba(255, 243, 196, 0.9));
 }
 
-/* Larger Sun Arc across Prayer Card & Astronomy */
+/* Enlarged Theme-Reactive Observatory Sun Arc + Luminous Gold Sun Glow */
 .pcs-arc-stage {
-  height: 158px !important;
+  height: 160px !important;
+}
+.nks-sun-arc-box {
+  background: var(--nks-sun-arc-bg, radial-gradient(circle at 50% 95%, rgba(201, 151, 56, 0.20), rgba(9, 25, 48, 0.92) 72%));
+}
+.nks-sun-arc-box.is-unified-observatory {
+  padding-bottom: 26px;
 }
 .nks-sun-arc-box.is-unified-observatory .nks-sun-arc-svg {
-  height: 184px !important;
+  height: 186px !important;
+}
+.nks-sun-halo {
+  filter: drop-shadow(0 0 10px rgba(255, 243, 190, 0.95)) brightness(1.13);
 }
 
 /* Clear 3D Rotating Community Emblem replacing old pendulum */
 @keyframes nksEmblemSpin3D {
-  0%   { transform: perspective(420px) rotateY(0deg) scale(1); }
-  50%  { transform: perspective(420px) rotateY(180deg) scale(1.04); }
-  100% { transform: perspective(420px) rotateY(360deg) scale(1); }
+  0%   { transform: perspective(460px) rotateY(0deg) scale(1); }
+  50%  { transform: perspective(460px) rotateY(180deg) scale(1.05); }
+  100% { transform: perspective(460px) rotateY(360deg) scale(1); }
 }
 .nks-kinetic-sculpture {
-  width: 88px;
-  height: 88px;
+  width: 90px;
+  height: 90px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .nks-kinetic-img.is-community-emblem {
-  width: 84px !important;
-  height: 84px !important;
+  width: 86px !important;
+  height: 86px !important;
   border-radius: 50%;
   object-fit: contain;
   transform-origin: 50% 50% !important;
-  filter: drop-shadow(0 8px 16px rgba(7, 20, 38, 0.36));
+  filter: drop-shadow(0 8px 18px rgba(7, 20, 38, 0.38));
   animation: nksEmblemSpin3D 9s linear infinite !important;
 }
 .wisdom-card .wisdom-top {
-  padding-inline-end: 94px;
+  padding-inline-end: 98px;
+}
+
+/* Unified Theme-Synced Mosque TV Modal & Stage */
+#modal-mosque-tv .modal-dialog {
+  background: var(--mtv-head-bg);
+  border: 1.5px solid var(--mtv-border);
+  overflow: hidden;
+}
+#modal-mosque-tv .modal-head {
+  background: var(--mtv-head-bg);
+  color: var(--mtv-head-ink);
+  border-bottom: 1px solid var(--mtv-border);
+}
+#modal-mosque-tv .modal-head h3,
+#modal-mosque-tv .modal-close {
+  color: var(--mtv-head-ink);
+}
+#modal-mosque-tv .modal-body {
+  background: transparent;
+}
+.mtv-stage {
+  background: var(--mtv-bg);
+  border-color: var(--mtv-border);
+}
+.mtv-prayer-tile {
+  background: var(--mtv-tile-bg);
+}
+.mtv-prayer-tile.is-next {
+  background: var(--mtv-next-bg);
+  border-color: var(--mtv-head-ink);
+}
+.mtv-jumuah-chip {
+  background: var(--mtv-chip-bg);
+  border-color: var(--mtv-border);
+}
+
+/* Quick Preview Modal for Unified Luxury Greeting/Condolence Cards */
+.nks-card-preview-box {
+  max-width: 440px;
+}
+.nks-card-preview-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.nks-card-preview-img {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  border-radius: 14px;
+  border: 1.5px solid rgba(201, 151, 56, 0.6);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+.nks-card-preview-acts {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  width: 100%;
+}
+
+/* WCAG 2.2 >=44px Touch Targets & Mobile Polish (360 / 390 / 430px) */
+.filter-pill,
+.mq-tab-btn,
+.btn-astro-pill,
+.btn-mosque-tv-pill {
+  min-height: 44px;
 }
 @media (max-width: 680px) {
   .pcs-arc-stage {
-    height: 146px !important;
+    height: 148px !important;
   }
   .nks-sun-arc-box.is-unified-observatory .nks-sun-arc-svg {
-    height: 168px !important;
+    height: 170px !important;
+  }
+  .mtv-prayers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .quick-icon-btn img {
+    width: var(--nks-icon-mobile, 60px);
+    height: var(--nks-icon-mobile, 60px);
+    object-fit: contain;
   }
   .nks-kinetic-sculpture {
-    width: 76px;
-    height: 76px;
+    width: 78px;
+    height: 78px;
   }
   .nks-kinetic-img.is-community-emblem {
-    width: 72px !important;
-    height: 72px !important;
+    width: 74px !important;
+    height: 74px !important;
   }
   .wisdom-card .wisdom-top {
-    padding-inline-end: 82px;
+    padding-inline-end: 86px;
+  }
+  .bottom-nav {
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .wisdom-card {
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 380px) {
+  .mtv-prayers-grid {
+    grid-template-columns: 1fr;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nks-kinetic-img.is-community-emblem {
+  .nks-kinetic-img.is-community-emblem,
+  .btn-civic-card-3d .civic-btn-3d-ico {
     animation: none !important;
+    transition: none !important;
     transform: none !important;
   }
 }

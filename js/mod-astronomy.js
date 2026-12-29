@@ -446,7 +446,7 @@
     const polarTxt = U.escapeHtml(ui.polarNight || "");
     return `
       <div class="nks-sun-arc-box is-unified-observatory">
-        <svg class="nks-sun-arc-svg" viewBox="0 0 320 164" width="100%" height="176" role="img" aria-hidden="true">
+        <svg class="nks-sun-arc-svg" viewBox="0 0 320 164" width="100%" height="186" role="img" aria-hidden="true">
           <defs>
             <radialGradient id="nksModalSkyDome" cx="50%" cy="76%" r="74%">
               <stop offset="0%" stop-color="var(--nks-arc-dome-0, #1f4d78)" stop-opacity="0.96"/>
