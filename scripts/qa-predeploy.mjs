@@ -588,7 +588,7 @@ try {
 }
 
 
-// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.13)
+// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.14)
 try {
   const aaCode = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
   if (!/"BDI"/.test(aaCode)) {
@@ -617,7 +617,7 @@ for (const htmlRel of ['index.html', 'greetings.html']) {
 }
 
 
-// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.13)
+// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.14)
 try {
   const swTxt = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   if (!/AbortController/.test(swTxt) || !/docs.+pdf/i.test(swTxt)) {
@@ -640,7 +640,7 @@ try {
 }
 
 
-// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.13)
+// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.14)
 try {
   const stTxt = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const prTxt = fs.readFileSync(path.join(ROOT, 'css/print.css'), 'utf8');
@@ -669,7 +669,7 @@ try {
 }
 
 
-// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.13)
+// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.14)
 try {
   const stC = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const seaC = fs.readFileSync(path.join(ROOT, 'css/nks-seasonal-themes.css'), 'utf8');
@@ -686,6 +686,32 @@ try {
   }
 } catch (e) {
   errors.push(`Check #25 Phase 4 seasonal/studio guard failed: ${e.message}`);
+}
+
+
+// 26. Phase 5 Lazy Astronomy Module, 9-Language Parity, Admin Visibility & Reduced-Motion Guard (v12.14)
+try {
+  const astPath = path.join(ROOT, 'js/mod-astronomy.js');
+  if (!fs.existsSync(astPath) || fs.statSync(astPath).size < 2000) {
+    errors.push('Check #26 failed: js/mod-astronomy.js is missing or truncated!');
+  } else {
+    const astC = fs.readFileSync(astPath, 'utf8');
+    for (const lc of ['nb', 'en', 'ar', 'so', 'tr', 'ku', 'ur', 'fa', 'ps']) {
+      if (!new RegExp(`\\b${lc}:\\s*\\{`).test(astC)) {
+        errors.push(`Check #26 failed: js/mod-astronomy.js missing language '${lc}'!`);
+      }
+    }
+  }
+  const aaC = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
+  if (!/astronomyTools:\s*true/.test(aaC) || !/andalusEmblem:\s*true/.test(aaC)) {
+    errors.push('Check #26 failed: buildDefaultVisibility() missing astronomyTools or andalusEmblem!');
+  }
+  const stC = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
+  if (!/\.nks-andalus-svg[\s\S]*?animation:\s*none\s*!important/.test(stC)) {
+    errors.push('Check #26 failed: .nks-andalus-svg missing prefers-reduced-motion animation disable!');
+  }
+} catch (e) {
+  errors.push(`Check #26 Phase 5 astronomy guard failed: ${e.message}`);
 }
 
 if (errors.length) {

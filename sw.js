@@ -1,30 +1,30 @@
-/* Nor Kultursenter — Offline-Resilient PWA Service Worker (v12.13) */
-const CACHE_NAME = "nks-harstad-v12-13";
+/* Nor Kultursenter — Offline-Resilient PWA Service Worker (v12.14) */
+const CACHE_NAME = "nks-harstad-v12-14";
 const NAV_TIMEOUT_MS = 3500;
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./greetings.html",
-  "./manifest.json?v=12.13",
-  "./css/styles.css?v=12.13",
-  "./css/nks-overrides.css?v=12.13",
-  "./css/print.css?v=12.13",
-  "./js/boot-init.js?v=12.13",
-  "./js/translations.js?v=12.13",
-  "./js/tawkit-engine.js?v=12.13",
-  "./js/site-data.js?v=12.13",
-  "./js/auth-admin.js?v=12.13",
-  "./js/responsive-media.js?v=12.13",
-  "./js/app.js?v=12.13",
-  "./js/firebase-sync.js?v=12.13",
-  "./js/sw-register.js?v=12.13",
-  "./images/logo-main.png?v=12.13",
-  "./images/icon-192.png?v=12.13",
-  "./images/apple-touch-icon-180.png?v=12.13",
-  "./fonts/nks-arabic-regular.woff2?v=12.13",
-  "./fonts/nks-arabic-bold.woff2?v=12.13",
-  "./fonts/nks-latin-regular.woff2?v=12.13",
-  "./fonts/nks-latin-bold.woff2?v=12.13"
+  "./manifest.json?v=12.14",
+  "./css/styles.css?v=12.14",
+  "./css/nks-overrides.css?v=12.14",
+  "./css/print.css?v=12.14",
+  "./js/boot-init.js?v=12.14",
+  "./js/translations.js?v=12.14",
+  "./js/tawkit-engine.js?v=12.14",
+  "./js/site-data.js?v=12.14",
+  "./js/auth-admin.js?v=12.14",
+  "./js/responsive-media.js?v=12.14",
+  "./js/app.js?v=12.14",
+  "./js/firebase-sync.js?v=12.14",
+  "./js/sw-register.js?v=12.14",
+  "./images/logo-main.png?v=12.14",
+  "./images/icon-192.png?v=12.14",
+  "./images/apple-touch-icon-180.png?v=12.14",
+  "./fonts/nks-arabic-regular.woff2?v=12.14",
+  "./fonts/nks-arabic-bold.woff2?v=12.14",
+  "./fonts/nks-latin-regular.woff2?v=12.14",
+  "./fonts/nks-latin-bold.woff2?v=12.14"
 ];
 
 function fetchWithTimeout(req, opts, timeoutMs) {

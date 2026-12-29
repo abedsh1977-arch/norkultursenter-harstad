@@ -1,0 +1,58 @@
+NOR KULTURSENTER — PHASE 5 RELEASE: LAZY HARSTAD ASTRONOMY MODULE + ARCHITECTURAL ANDALUSIAN STAR EMBLEM + ADMIN DISPLAY CONTROLS (v12.14)
+==========================================================================================================================================
+Total files: 39 (Cumulative Phases 1–5 Update-Only delta over v12.09; < 100 GitHub limit; js/firebase-sync.js untouched!)
+Note: Keep docs/dsb-*.pdf from nks-harstad-v12.10-dsb-pdfs.zip (uploaded once).
+
+What is new in v12.14 (Phase 5 — builds cumulatively on Phases 1–4):
+ 1. LAZY HARSTAD ASTRONOMY & LUNAR PHASE MODULE (js/mod-astronomy.js — 0 KB initial boot, 100% offline):
+    - Computes Harstad (68.798° N) lunar phase, illumination %, lunar age, and crisp inline SVG moon diagram locally with zero external API calls.
+    - Computes Arctic solar daylight/night duration and seasonal status (Polar Night / Midnight Sun / Bright Arctic Nights / Regular Solar Cycle).
+    - Includes Qibla 146° SE quick-launch button opening the Mosque Qibla Compass.
+    - Full 9-language parity (nb, en, ar, so, tr, ku, ur, fa, ps) with <bdi dir="ltr"> numeric isolation.
+ 2. ARCHITECTURAL ANDALUSIAN 8-POINTED GEOMETRIC STAR EMBLEM (SVG < 3 KB):
+    - Crisp Retina-ready Rub el Hizb octagram with royal gold gradient, Light/Dark mode support, and strict prefers-reduced-motion: reduce compliance.
+ 3. ADMIN PANEL DISPLAY CONTROLS (js/auth-admin.js + js/admin-mod-governance.js):
+    - Added explicit boolean toggles 'astronomyTools' and 'andalusEmblem' to buildDefaultVisibility(), mergeVisibility(), and adm-display (all 9 languages, delegatable via hasPermission('adm-display')).
+ 4. CI PRE-DEPLOY GUARD #26 (scripts/qa-predeploy.mjs):
+    - Automated CI verification for js/mod-astronomy.js 9-language parity, visibility defaults, and reduced-motion compliance.
+
+Included files:
+ [MOD] backend-templates/contact-email-worker.js
+ [MOD] backend-templates/firestore.rules
+ [MOD] backend-templates/storage.rules
+ [MOD] css/admin-panel.css
+ [MOD] css/nks-seasonal-themes.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/bylaws.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [NEW] js/mod-astronomy.js
+ [MOD] js/mod-contact-janazah.js
+ [MOD] js/mod-encyclopedia.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-quran-reader.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/mod-zakat.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] js/translations.js
+ [MOD] manifest.json
+ [MOD] scripts/qa-predeploy.mjs
+ [MOD] sw.js
+ [MOD] version.json
+ [NEW] backend-templates/UPDATE-NOTES-v12.14.txt
