@@ -26,7 +26,7 @@
       schematicExteriorNote: "Illustrativ fasadeskisse av senterbygget i Strandgata 19 – kan erstattes med arkitekttegning eller 3D-modell fra kontrollpanelet.",
       zoomHint: "🔍 Klikk på tegningen for å åpne i full størrelse",
       svgMenHall: "Hovedbønnesal (Menn)",
-      svgQibla: "Qibla ${qiblaDeg}° SØ",
+      svgQibla: "Qibla {qiblaDeg}° SØ",
       svgWomenHall: "Bønnesal (Kvinner)",
       svgWudu: "Oppvarmet Wudu & HC",
       svgSchool: "Koranskolen (Klasserom)",
@@ -39,7 +39,7 @@
       svgHeat: "Varmepumpe & Energi",
       svgPark: "Parkering & Barnevogn",
       interiorZones: [
-        { icon: "🕌", t: "Hovedbønnesal (Menn)", d: "Utvidet sal orientert mot Qibla (${qiblaDeg}° SØ) med akustikkplater, varm belysning, nytt teppe og moderne lydanlegg." },
+        { icon: "🕌", t: "Hovedbønnesal (Menn)", d: "Utvidet sal orientert mot Qibla ({qiblaDeg}° SØ) med akustikkplater, varm belysning, nytt teppe og moderne lydanlegg." },
         { icon: "🧕", t: "Bønnesal for kvinner", d: "Skjermet, lys og komfortabel bønnesal med egen inngang, lydoverføring og rolig barnekrok." },
         { icon: "💧", t: "Oppvarmede Wudu- & HC-rom", d: "Moderne, sklisikre og oppvarmede vaskerom for menn og kvinner, inkludert universelt utformet toalett." },
         { icon: "📖", t: "Koranskolens klasserom", d: "Lyse undervisningsrom med tavler og ergonomiske pulter for barn og ungdom i helgene." },
@@ -78,7 +78,7 @@
       schematicExteriorNote: "Illustrative exterior schematic of the center building at Strandgata 19 — replaceable with official architectural drawings from the Admin Panel.",
       zoomHint: "🔍 Click blueprint image to view full size",
       svgMenHall: "Men's Main Prayer Hall",
-      svgQibla: "Qibla ${qiblaDeg}° SE",
+      svgQibla: "Qibla {qiblaDeg}° SE",
       svgWomenHall: "Women's Prayer Hall",
       svgWudu: "Heated Wudu & Accessible WC",
       svgSchool: "Quran School Classrooms",
@@ -91,7 +91,7 @@
       svgHeat: "Heat Pumps & Energy",
       svgPark: "Parking & Stroller Bay",
       interiorZones: [
-        { icon: "🕌", t: "Men's Main Prayer Hall", d: "Expanded Qibla-aligned hall (${qiblaDeg}° SE) with acoustic ceiling panels, warm LED lighting, new prayer carpet, and clear audio." },
+        { icon: "🕌", t: "Men's Main Prayer Hall", d: "Expanded Qibla-aligned hall ({qiblaDeg}° SE) with acoustic ceiling panels, warm LED lighting, new prayer carpet, and clear audio." },
         { icon: "🧕", t: "Women's Prayer Hall", d: "Bright, private hall with dedicated entrance, clear audio link, and a calm family/mother-child corner." },
         { icon: "💧", t: "Heated Wudu & Accessible WC", d: "Modern, slip-resistant heated ablution rooms for men and women plus a wheelchair-accessible restroom." },
         { icon: "📖", t: "Quran School Classrooms", d: "Well-lit classrooms with modern boards and comfortable seating for weekend Quran and Arabic lessons." },
@@ -130,7 +130,7 @@
       schematicExteriorNote: "تصوّر تخطيطي خارجي لمبنى المركز في Strandgata 19 — يمكن استبداله بصورة الواجهة أو المخطط الخارجي من لوحة التحكم.",
       zoomHint: "🔍 اضغط على المخطط لفتحه بالحجم الكامل",
       svgMenHall: "قاعة الصلاة الرئيسية (للرجال)",
-      svgQibla: "اتجاه القبلة ${qiblaDeg}° جنوب شرق",
+      svgQibla: "اتجاه القبلة {qiblaDeg}° جنوب شرق",
       svgWomenHall: "قاعة صلاة النساء المستقلة",
       svgWudu: "مواضئ مدفّأة ودورات مياه (HC)",
       svgSchool: "فصول مدرسة القرآن الكريم",
@@ -143,7 +143,7 @@
       svgHeat: "مضخات التدفئة والطاقة",
       svgPark: "المواقف ومدخل العربات",
       interiorZones: [
-        { icon: "🕌", t: "قاعة الصلاة الرئيسية للرجال", d: "توسعة وتهيئة المصلى باتجاه القبلة (${qiblaDeg}° جنوب شرق) بعزل صوتي وإضاءة دافئة وسجاد جديد ومحراب ونظام صوت متكامل." },
+        { icon: "🕌", t: "قاعة الصلاة الرئيسية للرجال", d: "توسعة وتهيئة المصلى باتجاه القبلة ({qiblaDeg}° جنوب شرق) بعزل صوتي وإضاءة دافئة وسجاد جديد ومحراب ونظام صوت متكامل." },
         { icon: "🧕", t: "قاعة صلاة النساء المستقلة", d: "قاعة مشرقة وهادئة بمدخل مستقل وربط صوتي واضح مع ركن مريح للأمهات والأطفال." },
         { icon: "💧", t: "مرافق الوضوء المدفّأة ودورات المياه", d: "مواضئ حديثة مانعة للانزلاق ومدفّأة للرجال والنساء مع دورة مياه مهيّأة لذوي الاحتياجات الخاصة." },
         { icon: "📖", t: "فصول مدرسة القرآن الكريم", d: "قاعات دراسية مشرقة ومجهّزة بسبورات حديثة ومقاعد مريحة لتعليم القرآن والعربية في عطلة نهاية الأسبوع." },
@@ -182,7 +182,7 @@
       schematicExteriorNote: "بیرونی عمارت کا توضیحی خاکہ – کنٹرول پینل سے تبدیل کیا جا سکتا ہے۔",
       zoomHint: "🔍 مکمل سائز میں دیکھنے کے لیے نقشے پر کلک کریں",
       svgMenHall: "مرکزی نماز ہال (مرد)",
-      svgQibla: "قبلہ ${qiblaDeg}° جنوب مشرق",
+      svgQibla: "قبلہ {qiblaDeg}° جنوب مشرق",
       svgWomenHall: "نماز ہال (خواتین)",
       svgWudu: "گرم وضو خانے اور HC",
       svgSchool: "قرآن اسکول کلاس رومز",
@@ -338,7 +338,7 @@
       schematicExteriorNote: "Tusaalaha wajiga dibadda ee dhismaha xarunta (Strandgata 19) – waxaa lagu beddeli karaa sawirka rasmiga ah.",
       zoomHint: "🔍 Guji sawirka si aad u aragto cabbir buuxa",
       svgMenHall: "Hoolka Salaadda (Ragga)",
-      svgQibla: "Qibla ${qiblaDeg}° SE",
+      svgQibla: "Qibla {qiblaDeg}° SE",
       svgWomenHall: "Hoolka Salaadda (Dumarka)",
       svgWudu: "Weesada Diirran & HC",
       svgSchool: "Fasallada Dugsiga Quraanka",
@@ -390,7 +390,7 @@
       schematicExteriorNote: "Strandgata 19 merkez binası örnek cephe şeması — kontrol panelinden resmî çizimle değiştirilebilir.",
       zoomHint: "🔍 Tam boyutta görmek için çizime tıklayın",
       svgMenHall: "Ana İbadet Salonu (Erkekler)",
-      svgQibla: "Kıble ${qiblaDeg}° GD",
+      svgQibla: "Kıble {qiblaDeg}° GD",
       svgWomenHall: "Kadınlar İbadet Salonu",
       svgWudu: "Isıtmalı Abdesthane & Engelli WC",
       svgSchool: "Kur'an Okulu Sınıfları",
@@ -442,7 +442,7 @@
       schematicExteriorNote: "Nexşeya mînakî ya derve ya avahiya navendê (Strandgata 19) – dikare bi wêneya fermî were guhertin.",
       zoomHint: "🔍 Ji bo mezinbûna temam li ser wêneyê bitikîne",
       svgMenHall: "Salona Nimêjê (Mêr)",
-      svgQibla: "Qible ${qiblaDeg}° BR",
+      svgQibla: "Qible {qiblaDeg}° BR",
       svgWomenHall: "Salona Nimêjê (Jin)",
       svgWudu: "Destnimêja Germ & HC",
       svgSchool: "Polên Dibistana Quranê",
@@ -497,7 +497,12 @@
     };
   }
 
-  function buildInteriorFloorplanSvg(ui) {
+  function fmtQibla(str, mr) {
+    const deg = Math.max(0, Math.min(359, Number(mr && mr.qiblaAngle) || 146));
+    return String(str || "").replace(/\$\{qiblaDeg\}|\{qiblaDeg\}|\u06f1\u06f4\u06f6/g, String(deg));
+  }
+
+  function buildInteriorFloorplanSvg(ui, mr) {
     return `
       <div class="mq-blueprint-svg-wrap">
         <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${U.escapeHtml(ui.interiorTitle)}">
@@ -517,7 +522,7 @@
           <line x1="62" y1="182" x2="330" y2="182" stroke="#86efac" stroke-width="1.2" stroke-dasharray="6,4"/>
           <text x="190" y="106" text-anchor="middle" fill="#0b2239" font-size="16" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">🕌 ${U.escapeHtml(ui.svgMenHall)}</text>
           <rect x="115" y="122" width="150" height="24" rx="12" fill="#0b2239"/>
-          <text x="190" y="138" text-anchor="middle" fill="#f6dc9b" font-size="11.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">🧭 ${U.escapeHtml(ui.svgQibla)}</text>
+          <text x="190" y="138" text-anchor="middle" fill="#f6dc9b" font-size="11.5" font-weight="800" font-family="Cairo,Plus Jakarta Sans,sans-serif">🧭 ${U.escapeHtml(fmtQibla(ui.svgQibla, mr))}</text>
 
           <!-- Women's Prayer Hall (Right-Top) -->
           <rect x="394" y="22" width="212" height="145" rx="10" fill="#fdf6e7" stroke="#c99738" stroke-width="2.2"/>
@@ -759,7 +764,7 @@
       const extImg = mr.exteriorPlanImage ? U.safeMediaUrl(mr.exteriorPlanImage) : "";
       const intVisual = intImg
         ? `<div class="mq-blueprint-frame"><a href="${safeHref(intImg)}" target="_blank" rel="noopener noreferrer" title="${U.escapeHtml(ui.zoomHint)}"><img src="${U.escapeHtml(intImg)}" alt="${U.escapeHtml(ui.interiorTitle)}" loading="lazy" decoding="async" /></a><div class="mq-blueprint-note">${U.escapeHtml(ui.zoomHint)}</div></div>`
-        : (showSvg ? `<div class="mq-blueprint-frame">${buildInteriorFloorplanSvg(ui)}</div>` : "");
+        : (showSvg ? `<div class="mq-blueprint-frame">${buildInteriorFloorplanSvg(ui, mr)}</div>` : "");
       const extVisual = extImg
         ? `<div class="mq-blueprint-frame"><a href="${safeHref(extImg)}" target="_blank" rel="noopener noreferrer" title="${U.escapeHtml(ui.zoomHint)}"><img src="${U.escapeHtml(extImg)}" alt="${U.escapeHtml(ui.exteriorTitle)}" loading="lazy" decoding="async" /></a><div class="mq-blueprint-note">${U.escapeHtml(ui.zoomHint)}</div></div>`
         : (showSvg ? `<div class="mq-blueprint-frame">${buildExteriorElevationSvg(ui)}</div>` : "");
@@ -774,7 +779,7 @@
           ${showIntZones ? `<div class="mq-zones-grid">${(ui.interiorZones || []).map(z => `
               <div class="mq-zone-card">
                 <h5>${z.icon} ${U.escapeHtml(z.t)}</h5>
-                <p>${U.escapeHtml(z.d)}</p>
+                <p>${U.escapeHtml(fmtQibla(z.d, mr))}</p>
               </div>`).join("")}</div>` : ""}
         </section>` : "";
 

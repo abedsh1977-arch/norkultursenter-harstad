@@ -782,3 +782,139 @@ html[data-ramadan-theme] .mtv-modal-card,
 html[data-ramadan-theme] #mosque-tv-modal .modal-card {
   border-color: var(--gold, #c99738);
 }
+
+/* v12.22 V2 Polish: Theme-harmonized Sun-Arc dome palette across all 16 themes + Calligraphic New Year Banner with celebratory flanks */
+html[data-ramadan-theme="navy_royal"],
+html[data-ramadan-theme="damascus_lapis"],
+html[data-ramadan-theme="new_year_gold"] {
+  --nks-arc-dome-0: #1e4b7a;
+  --nks-arc-dome-1: #0c2544;
+  --nks-arc-dome-2: #061324;
+  --nks-arc-mtn-0: #294c73;
+  --nks-arc-mtn-1: #081a30;
+  --nks-arc-sub-fill: #051224;
+}
+html[data-ramadan-theme="emerald_light"],
+html[data-ramadan-theme="eid_emerald"] {
+  --nks-arc-dome-0: #12614b;
+  --nks-arc-dome-1: #07382b;
+  --nks-arc-dome-2: #041f18;
+  --nks-arc-mtn-0: #1c6b54;
+  --nks-arc-mtn-1: #062b21;
+  --nks-arc-sub-fill: #041c15;
+}
+html[data-ramadan-theme="alhambra_ruby"],
+html[data-ramadan-theme="national_17mai_gold"] {
+  --nks-arc-dome-0: #6e162c;
+  --nks-arc-dome-1: #3d0917;
+  --nks-arc-dome-2: #21040c;
+  --nks-arc-mtn-0: #7a2238;
+  --nks-arc-mtn-1: #2e0711;
+  --nks-arc-sub-fill: #1c030a;
+}
+html[data-ramadan-theme="mamluk_bronze"] {
+  --nks-arc-dome-0: #6b411c;
+  --nks-arc-dome-1: #3b210c;
+  --nks-arc-dome-2: #211105;
+  --nks-arc-mtn-0: #784b24;
+  --nks-arc-mtn-1: #2b1708;
+  --nks-arc-sub-fill: #1c0e04;
+}
+html[data-ramadan-theme="eid_amethyst"],
+html[data-ramadan-theme="new_year_indigo"] {
+  --nks-arc-dome-0: #43226e;
+  --nks-arc-dome-1: #231040;
+  --nks-arc-dome-2: #120724;
+  --nks-arc-mtn-0: #522c82;
+  --nks-arc-mtn-1: #1a0b30;
+  --nks-arc-sub-fill: #0f061f;
+}
+html[data-ramadan-theme="national_17mai"] {
+  --nks-arc-dome-0: #0e3a82;
+  --nks-arc-dome-1: #00205b;
+  --nks-arc-dome-2: #001236;
+  --nks-arc-mtn-0: #8f112b;
+  --nks-arc-mtn-1: #001845;
+  --nks-arc-sub-fill: #001030;
+}
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]),
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]),
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]),
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]),
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) {
+  --nks-arc-dome-0: #fffdf7;
+  --nks-arc-dome-1: #f5ebd4;
+  --nks-arc-dome-2: #ead8b0;
+  --nks-arc-mtn-0: #cbb482;
+  --nks-arc-mtn-1: #9e8249;
+  --nks-arc-sub-fill: #e8d7b2;
+  --nks-arc-gold-0: #8a6110;
+  --nks-arc-gold-1: #c99738;
+  --nks-arc-tick: #6e4b09;
+  --nks-arc-horizon: rgba(110, 75, 9, 0.65);
+  --nks-arc-text: #0b2239;
+  --nks-sun-arc-ink: #0b2239;
+}
+
+/* Calligraphic New Year Header + Flanking Celebratory Confetti/Fireworks */
+.civic-holiday-banner.is-ceremonial-eid-layout .civic-ban-inner.is-ny-ceremonial {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 8px;
+}
+.civic-ny-flank-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.civic-confetti-cluster {
+  font-size: 1.25rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
+.civic-ny-center-stack {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  text-align: center;
+}
+.civic-ny-callig-title {
+  font-weight: 800;
+  line-height: 1.25;
+  background: linear-gradient(135deg, #fff6d6 0%, #f6dc9b 45%, #d49f2a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(4, 12, 24, 0.55));
+}
+.civic-ny-callig-title.is-ar-callig {
+  font-family: "Amiri", "Cairo", serif;
+  font-size: clamp(1.32rem, 3.2vw, 1.82rem);
+  letter-spacing: 0;
+}
+.civic-ny-callig-title.is-latin-callig {
+  font-family: "Playfair Display", "Amiri", Georgia, serif;
+  font-size: clamp(1.12rem, 2.5vw, 1.48rem);
+  letter-spacing: 0.02em;
+}
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .civic-ny-callig-title {
+  background: linear-gradient(135deg, #7a520b 0%, #b37d19 50%, #5c3c05 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 2px rgba(255, 253, 247, 0.9));
+}
+@media (max-width: 520px) {
+  .civic-confetti-cluster {
+    font-size: 1rem;
+  }
+  .civic-ny-flank-group .civic-ban-flank {
+    width: 34px;
+    height: 34px;
+  }
+}

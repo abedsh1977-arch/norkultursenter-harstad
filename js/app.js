@@ -10560,98 +10560,85 @@ https://norkultursenter.no/` });
 
     // Graduated Andalusian Brass Protractor & Arctic Fjord Solar Observatory (NO astrolabe — clean open center)
     const cx = 160;
-    const hy = 94;
-    const rOuter = 114;
-    const rInner = 82;
+    const hy = 116;
+    const rOuter = 136;
+    const rInner = 100;
     let ticksSvg = "";
     for (let deg = -80; deg <= 80; deg += 10) {
       const rad = (deg - 90) * Math.PI / 180;
       const isMaj = (deg % 20 === 0);
-      const r1 = rOuter - (isMaj ? 7 : 4);
+      const r1 = rOuter - (isMaj ? 8 : 5);
       const x1 = cx + Math.cos(rad) * r1;
-      const y1 = hy + Math.sin(rad) * (r1 * 0.72);
+      const y1 = hy + Math.sin(rad) * (r1 * 0.78);
       const x2 = cx + Math.cos(rad) * rOuter;
-      const y2 = hy + Math.sin(rad) * (rOuter * 0.72);
-      ticksSvg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${isMaj ? "#f6dc9b" : "rgba(246,220,155,0.45)"}" stroke-width="${isMaj ? 1.15 : 0.7}"/>`;
+      const y2 = hy + Math.sin(rad) * (rOuter * 0.78);
+      ticksSvg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--nks-arc-tick, #fff0bf)" stroke-opacity="${isMaj ? "0.95" : "0.48"}" stroke-width="${isMaj ? 1.25 : 0.75}"/>`;
     }
 
-    // Position sculpted 3D Gold Sun accurately along inner solar orbit (above horizon in daylight/midnight sun, on dashed Polar Night curve below horizon in winter)
     const fracDay = Math.max(0.06, Math.min(0.94, c.solarHrs / 24));
-    const theta = Math.PI * (1 - fracDay); // pi (East left) -> pi/2 (Noon top) -> 0 (West right)
+    const theta = Math.PI * (1 - fracDay);
     const above = c.seasonKey !== "polarNight" && c.altDeg >= 0;
     const altScale = Math.max(0.18, Math.min(1.0, Math.abs(c.altDeg) / 42));
     const sunX = cx + Math.cos(theta) * rInner;
     const sunY = above
-      ? (hy - Math.sin(theta) * (rInner * 0.68) * (0.45 + 0.55 * altScale))
-      : (hy + Math.sin(theta) * 20 * (0.55 + 0.45 * altScale));
-    const sunSz = above ? 36 : 24;
-    const sunOp = above ? "1" : "0.52";
+      ? (hy - Math.sin(theta) * (rInner * 0.74) * (0.45 + 0.55 * altScale))
+      : (hy + Math.sin(theta) * 24 * (0.55 + 0.45 * altScale));
+    const sunSz = above ? 46 : 30;
+    const sunOp = above ? "1" : "0.56";
     const sunCls = above ? "nks-sun-halo" : "nks-sun-sub-img";
     const noonTxt = U.escapeHtml(ui.noon || "Zaval");
     const polarTxt = U.escapeHtml(ui.polarNight || "Polar Night");
 
-    stage.innerHTML = `<svg class="pcs-arc-svg" viewBox="0 0 320 124" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    stage.innerHTML = `<svg class="pcs-arc-svg" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <defs>
-        <radialGradient id="pcsSkyDome" cx="50%" cy="76%" r="72%">
-          <stop offset="0%" stop-color="#1f4d78" stop-opacity="0.95"/>
-          <stop offset="52%" stop-color="#0d2948" stop-opacity="0.98"/>
-          <stop offset="100%" stop-color="#061426" stop-opacity="1"/>
+        <radialGradient id="pcsSkyDome" cx="50%" cy="76%" r="74%">
+          <stop offset="0%" stop-color="var(--nks-arc-dome-0, #1f4d78)" stop-opacity="0.96"/>
+          <stop offset="55%" stop-color="var(--nks-arc-dome-1, #0d2948)" stop-opacity="0.98"/>
+          <stop offset="100%" stop-color="var(--nks-arc-dome-2, #061426)" stop-opacity="1"/>
         </radialGradient>
         <linearGradient id="pcsBrassBand" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#8b6214"/><stop offset="28%" stop-color="#e5c16c"/><stop offset="50%" stop-color="#fff0bf"/><stop offset="72%" stop-color="#e5c16c"/><stop offset="100%" stop-color="#8b6214"/>
+          <stop offset="0%" stop-color="var(--nks-arc-gold-0, #d4a84e)"/><stop offset="28%" stop-color="var(--nks-arc-gold-1, #fff3c4)"/><stop offset="50%" stop-color="#ffffff"/><stop offset="72%" stop-color="var(--nks-arc-gold-1, #fff3c4)"/><stop offset="100%" stop-color="var(--nks-arc-gold-0, #d4a84e)"/>
         </linearGradient>
         <linearGradient id="pcsFjordMtn" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#2c4c6e" stop-opacity="0.9"/>
-          <stop offset="100%" stop-color="#091d33" stop-opacity="0.98"/>
+          <stop offset="0%" stop-color="var(--nks-arc-mtn-0, #2c4c6e)" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="var(--nks-arc-mtn-1, #091d33)" stop-opacity="0.98"/>
         </linearGradient>
         <clipPath id="pcsDomeClip">
-          <path d="M 38 94 A 122 86 0 0 1 282 94 L 282 122 L 38 122 Z"/>
+          <path d="M 14 116 A 146 106 0 0 1 306 116 L 306 148 L 14 148 Z"/>
         </clipPath>
       </defs>
 
-      <!-- Arched Night Sky Dome -->
-      <path d="M 38 94 A 122 86 0 0 1 282 94 L 282 120 L 38 120 Z" fill="url(#pcsSkyDome)"/>
+      <path d="M 14 116 A 146 106 0 0 1 306 116 L 306 146 L 14 146 Z" fill="url(#pcsSkyDome)"/>
 
-      <!-- Subtle Constellations & Arctic Stars inside dome -->
-      <g clip-path="url(#pcsDomeClip)" opacity="0.65">
-        <polyline points="82,42 104,36 122,48 112,62" fill="none" stroke="rgba(246,220,155,0.28)" stroke-width="0.7"/>
-        <polyline points="204,34 222,44 238,38 248,54" fill="none" stroke="rgba(246,220,155,0.28)" stroke-width="0.7"/>
-        <circle cx="82" cy="42" r="1.2" fill="#fff6dc"/><circle cx="104" cy="36" r="1.4" fill="#ffe299"/>
-        <circle cx="122" cy="48" r="1" fill="#fff6dc"/><circle cx="112" cy="62" r="1.1" fill="#dbeafe"/>
-        <circle cx="160" cy="24" r="1.5" fill="#ffe299"/><circle cx="182" cy="32" r="1" fill="#fff6dc"/>
-        <circle cx="204" cy="34" r="1.3" fill="#ffe299"/><circle cx="222" cy="44" r="1.1" fill="#fff6dc"/>
-        <circle cx="238" cy="38" r="1.3" fill="#dbeafe"/><circle cx="248" cy="54" r="1" fill="#fff6dc"/>
+      <g clip-path="url(#pcsDomeClip)" opacity="0.68">
+        <polyline points="68,48 96,40 116,54 104,70" fill="none" stroke="var(--nks-arc-tick, rgba(255,240,191,0.32))" stroke-width="0.8"/>
+        <polyline points="206,38 228,50 246,42 258,60" fill="none" stroke="var(--nks-arc-tick, rgba(255,240,191,0.32))" stroke-width="0.8"/>
+        <circle cx="68" cy="48" r="1.3" fill="var(--nks-arc-text, #fff6dc)"/><circle cx="96" cy="40" r="1.5" fill="var(--nks-arc-text, #ffe299)"/>
+        <circle cx="116" cy="54" r="1.1" fill="var(--nks-arc-text, #fff6dc)"/><circle cx="160" cy="24" r="1.6" fill="var(--nks-arc-text, #ffe299)"/>
+        <circle cx="206" cy="38" r="1.4" fill="var(--nks-arc-text, #ffe299)"/><circle cx="246" cy="42" r="1.4" fill="var(--nks-arc-text, #dbeafe)"/>
       </g>
 
-      <!-- Harstad Arctic Fjord Mountain Silhouette along Horizon -->
       <g clip-path="url(#pcsDomeClip)">
-        <path d="M 38 94 L 68 80 L 96 86 L 128 74 L 154 88 L 178 82 L 210 73 L 242 84 L 268 77 L 282 94 Z" fill="url(#pcsFjordMtn)"/>
-        <rect x="38" y="94" width="244" height="28" fill="#061629" opacity="0.88"/>
+        <path d="M 14 116 L 54 98 L 88 106 L 124 90 L 154 108 L 180 100 L 214 89 L 252 102 L 284 94 L 306 116 Z" fill="url(#pcsFjordMtn)"/>
+        <rect x="14" y="116" width="292" height="32" fill="var(--nks-arc-sub-fill, #061629)" opacity="0.88"/>
       </g>
 
-      <!-- Outer Graduated Antique-Gold Degree Protractor Band -->
-      <path d="M 46 94 A 114 82 0 0 1 274 94" fill="none" stroke="url(#pcsBrassBand)" stroke-width="7.5" stroke-linecap="round" opacity="0.28"/>
-      <path d="M 46 94 A 114 82 0 0 1 274 94" fill="none" stroke="url(#pcsBrassBand)" stroke-width="1.6"/>
-      <path d="M 54 94 A 106 76 0 0 1 266 94" fill="none" stroke="rgba(246,220,155,0.48)" stroke-width="0.9"/>
+      <path d="M 24 116 A 136 102 0 0 1 296 116" fill="none" stroke="url(#pcsBrassBand)" stroke-width="8" stroke-linecap="round" opacity="0.28"/>
+      <path d="M 24 116 A 136 102 0 0 1 296 116" fill="none" stroke="url(#pcsBrassBand)" stroke-width="2"/>
+      <path d="M 34 116 A 126 94 0 0 1 286 116" fill="none" stroke="var(--nks-arc-tick, rgba(255,240,191,0.52))" stroke-width="1"/>
       ${ticksSvg}
 
-      <!-- Noon Crest Marker -->
-      <text x="160" y="9" text-anchor="middle" fill="#f6dc9b" font-size="8.2" font-weight="800">${noonTxt}</text>
-      <text x="160" y="21" text-anchor="middle" fill="#fff6dc" font-size="7" font-weight="700" opacity="0.85">0°</text>
-      <text x="102" y="34" text-anchor="middle" fill="#f6dc9b" font-size="6.8" opacity="0.78">40°</text>
-      <text x="218" y="34" text-anchor="middle" fill="#f6dc9b" font-size="6.8" opacity="0.78">40°</text>
-      <text x="64" y="68" text-anchor="middle" fill="#f6dc9b" font-size="6.5" opacity="0.72">70°</text>
-      <text x="256" y="68" text-anchor="middle" fill="#f6dc9b" font-size="6.5" opacity="0.72">70°</text>
+      <text x="160" y="9" text-anchor="middle" fill="var(--nks-arc-text, #fff0bf)" font-size="8.8" font-weight="800">${noonTxt}</text>
+      <text x="160" y="21" text-anchor="middle" fill="var(--nks-arc-text, #fff6dc)" font-size="7.4" font-weight="700" opacity="0.88">0°</text>
+      <text x="92" y="36" text-anchor="middle" fill="var(--nks-arc-text, #fff0bf)" font-size="7" opacity="0.8">40°</text>
+      <text x="228" y="36" text-anchor="middle" fill="var(--nks-arc-text, #fff0bf)" font-size="7" opacity="0.8">40°</text>
+      <text x="50" y="76" text-anchor="middle" fill="var(--nks-arc-text, #fff0bf)" font-size="6.8" opacity="0.75">70°</text>
+      <text x="270" y="76" text-anchor="middle" fill="var(--nks-arc-text, #fff0bf)" font-size="6.8" opacity="0.75">70°</text>
 
-      <!-- Inner Golden Solar Orbit Above Horizon -->
-      <path d="M 78 94 A 82 56 0 0 1 242 94" fill="none" stroke="url(#pcsBrassBand)" stroke-width="2.4"/>
+      <line x1="8" y1="116" x2="312" y2="116" stroke="var(--nks-arc-horizon, rgba(255,243,196,0.7))" stroke-width="1.5"/>
+      <path d="M 24 116 Q 160 148 296 116" fill="none" stroke="var(--nks-arc-tick, rgba(255,240,191,0.45))" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text x="160" y="143" text-anchor="middle" fill="var(--nks-arc-text, rgba(255,240,191,0.8))" font-size="7.4" font-weight="700">${polarTxt}</text>
 
-      <!-- Horizon Line & Dashed Polar Night Arc Below Horizon -->
-      <line x1="28" y1="94" x2="292" y2="94" stroke="rgba(246,220,155,0.68)" stroke-width="1.2"/>
-      <path d="M 78 94 Q 160 120 242 94" fill="none" stroke="rgba(227,185,99,0.52)" stroke-width="1.25" stroke-dasharray="4 3"/>
-      <text x="160" y="119" text-anchor="middle" fill="rgba(246,220,155,0.82)" font-size="7.4" font-weight="700">${polarTxt}</text>
-
-      <!-- Sculpted 3D Gold Sun Moving Dynamically (Open Center — Zero Astrolabe) -->
       <image href="images/sun-3d-gold.webp?v=12.22" class="${sunCls}" x="${(sunX - sunSz / 2).toFixed(1)}" y="${(sunY - sunSz / 2).toFixed(1)}" width="${sunSz}" height="${sunSz}" opacity="${sunOp}" preserveAspectRatio="xMidYMid meet" />
     </svg>`;
   }
@@ -10860,14 +10847,23 @@ https://norkultursenter.no/` });
     ban.style.display = "";
     if (!isMai) {
       const orgLbl = U.tMain("footerOrgName") || "Nor Kultursenter";
+      const isRtlBan = isRtlLangCode(currentLang);
       ban.innerHTML = `
         <div class="container civic-ban-inner is-ny-ceremonial">
-          <img src="${flankImgSrc}" class="civic-ban-flank ${flankAnimCls}" alt="" width="44" height="44" loading="lazy" decoding="async" />
-          <img src="${chosenIconSrc}" class="civic-ban-ico" alt="" width="44" height="44" loading="lazy" decoding="async" />
-          <strong class="civic-ban-title">${U.escapeHtml(cui.nyTitle)}</strong>
-          <span class="ram-sb-sep" aria-hidden="true">✦</span>
-          <span class="civic-ban-org">${U.escapeHtml(orgLbl)}</span>
-          <img src="${flankImgSrc}" class="civic-ban-flank is-mirror ${flankAnimCls}" alt="" width="44" height="44" loading="lazy" decoding="async" />
+          <div class="civic-ny-flank-group is-start" aria-hidden="true">
+            <img src="${flankImgSrc}" class="civic-ban-flank is-burst-pulse" alt="" width="48" height="48" loading="lazy" decoding="async" />
+            <span class="civic-confetti-cluster">✨🎊</span>
+          </div>
+          <div class="civic-ny-center-stack">
+            <img src="${chosenIconSrc}" class="civic-ban-ico" alt="" width="42" height="42" loading="lazy" decoding="async" />
+            <span class="civic-ny-callig-title ${isRtlBan ? "is-ar-callig" : "is-latin-callig"}">${U.escapeHtml(cui.nyTitle)}</span>
+            <span class="ram-sb-sep" aria-hidden="true">✦</span>
+            <span class="civic-ban-org">${U.escapeHtml(orgLbl)}</span>
+          </div>
+          <div class="civic-ny-flank-group is-end" aria-hidden="true">
+            <span class="civic-confetti-cluster">🎆✨</span>
+            <img src="${flankImgSrc}" class="civic-ban-flank is-mirror is-burst-pulse" alt="" width="48" height="48" loading="lazy" decoding="async" />
+          </div>
         </div>`;
     } else {
       ban.innerHTML = `
