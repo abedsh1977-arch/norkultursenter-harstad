@@ -1,27 +1,27 @@
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=12.11") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=12.12") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=12.11") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=12.12") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=12.11") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=12.12") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=12.11") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=12.12") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -442,7 +442,7 @@ table:not(.nks-print-layout) td {
   font-size: 8.6pt !important;
 }
 table:not(.nks-print-layout) th {
-  background: #f1f5f9 !important;
+  background: #ffffff !important;
   color: #0b2239 !important;
   font-weight: 800 !important;
   border-bottom: 1.5pt solid #0b2239 !important;
@@ -806,13 +806,42 @@ html[lang="ar"] .nks-print-head-title {
   color: #7A520B !important;
 }
 
-/* --- nks-v11.54-force-light-ink-saving-print-even-in-dark-mode --- */
+/* --- nks-v12.12-force-light-ink-saving-print-even-in-dark-mode --- */
 @media print {
+  html,
+  html[data-theme="dark"] {
+    color-scheme: light !important;
+    --bg-warm: #ffffff !important;
+    --surface: #ffffff !important;
+    --surface-soft: #ffffff !important;
+    --ink: #000000 !important;
+    --ink-muted: #334155 !important;
+    --border: #94a3b8 !important;
+    --andalus-light: #ffffff !important;
+    --gold-pale: #ffffff !important;
+    --nks-navy-head: #0b2239 !important;
+    --dk-bg: #ffffff !important;
+    --dk-surf: #ffffff !important;
+    --dk-surf2: #ffffff !important;
+    --dk-ink: #000000 !important;
+    --dk-muted: #334155 !important;
+    --dk-brd: #94a3b8 !important;
+  }
   html[data-theme="dark"],
   html[data-theme="dark"] body,
-  html[data-theme="dark"] .nks-a4-page {
+  html[data-theme="dark"] .nks-a4-page,
+  html[data-theme="dark"] #print-root {
     background: #ffffff !important;
     color: #000000 !important;
+  }
+  thead { display: table-header-group; }
+  tfoot { display: table-footer-group; }
+  tr, .doc-a4-item, .bylaw-chapter, .enc-card, .mq-callout-strip {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .nks-a4-body {
+    padding-bottom: 4mm !important;
   }
 }
 
@@ -1574,3 +1603,75 @@ body.nks-print-sandbox.is-ramadan-print {
   .ram-hero-callig-print.is-light-hdr { filter: brightness(0) saturate(100%) invert(12%) sepia(38%) saturate(1850%) hue-rotate(185deg) brightness(94%) contrast(96%) !important; }
   .ram-hero-callig-print.is-dark-hdr { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55)) !important; }
 }
+
+/* v12.12 Phase 3 Batch 1: CSP-safe reusable utility classes migrated from public JS templates */
+.nks-u-01 { flex:1; }
+.nks-u-02 { white-space:nowrap; }
+.nks-u-03 { margin:0; }
+.nks-u-04 { margin-bottom:6px; }
+.nks-u-05 { margin-top:6px; }
+.nks-u-06 { direction:ltr;unicode-bidi:isolate;text-align:left; }
+.nks-u-07 { margin-bottom:12px; }
+.nks-u-08 { margin-bottom:10px; }
+.nks-u-09 { width:100%; }
+.nks-u-10 { display:flex;gap:8px;flex-wrap:wrap; }
+.nks-u-11 { align-self:flex-start; }
+.nks-u-12 { color:var(--ink-muted); }
+.nks-u-13 { direction:ltr;unicode-bidi:isolate; }
+.nks-u-14 { text-align:center; }
+.nks-u-15 { font-size:0.84rem; }
+.nks-u-16 { width:28%; }
+.nks-u-17 { flex:0 0 auto; }
+.nks-u-18 { margin-top:10px; }
+.nks-u-19 { margin-bottom:14px; }
+.nks-u-20 { margin:0 0 10px;color:var(--andalus-deep); }
+.nks-u-21 { font-weight:700;font-size:0.82rem; }
+.nks-u-22 { font-size:0.85rem;margin-bottom:10px; }
+.nks-u-23 { min-width:0;flex:1; }
+.nks-u-24 { font-size:15.5pt;margin:0 0 10px;color:#0b2239; }
+.nks-u-25 { margin-top:4px; }
+.nks-u-26 { display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap; }
+.nks-u-27 { color:var(--nks-navy-head);font-size:0.93rem; }
+.nks-u-28 { font-size:0.83rem;color:var(--ink-muted); }
+.nks-u-29 { font-family:monospace; }
+.nks-u-30 { font-size:8.3pt; }
+.nks-u-31 { background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35); }
+.nks-u-32 { margin-inline-start:4px; }
+.nks-u-33 { margin:0 0 10px; }
+.nks-u-34 { text-align:center;font-size:12pt;font-weight:700;margin:0 0 10px; }
+.nks-u-35 { font-size:11pt;line-height:1.78;white-space:pre-line;color:#111; }
+.nks-u-36 { white-space:normal;min-width:210px; }
+.nks-u-37 { font-weight:700; }
+.nks-u-38 { flex:1 1 250px; }
+.nks-u-39 { text-align:center;margin-bottom:14px; }
+.nks-u-40 { text-align:start; }
+.nks-u-41 { letter-spacing:1.5px;font-family:monospace; }
+.nks-u-42 { width:7%;text-align:center; }
+.nks-u-43 { width:37%; }
+.nks-u-44 { flex:0 0 23%; }
+.nks-u-45 { width:31%; }
+.nks-u-46 { height:32px; }
+.nks-u-47 { width:36px; }
+.nks-u-48 { margin-top:8px; }
+.nks-u-49 { font-size:0.8rem;margin-bottom:10px; }
+.nks-u-50 { gap:8px; }
+.nks-u-51 { margin-bottom:8px; }
+.nks-u-52 { margin:0 0 10px;color:var(--andalus-deep);font-size:0.95rem; }
+.nks-u-53 { display:flex;flex-direction:column;justify-content:space-between; }
+.nks-u-54 { display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap; }
+.nks-u-55 { font-size:0.82rem;color:var(--ink-muted); }
+.nks-u-56 { font-size:0.86rem;margin-bottom:12px; }
+.nks-u-57 { margin-bottom:4px; }
+.nks-u-58 { margin:0 0 10px;font-size:0.9rem;line-height:1.75;color:var(--ink); }
+.nks-u-59 { margin:10px 0 5px;font-size:11pt;color:#0b2239; }
+.nks-u-60 { margin:0 0 10px;font-size:9.3pt;line-height:1.65; }
+.nks-u-61 { color:#333;margin-top:2px; }
+.nks-u-62 { margin:16px 0 6px;color:var(--nks-danger-ink);font-size:0.95rem; }
+.nks-u-63 { font-size:0.87rem; }
+.nks-u-64 { font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;color:#000; }
+.nks-u-65 { margin:0 0 8px;border-bottom:2px solid #000;padding-bottom:6px; }
+.nks-u-66 { margin:0;font-size:9.5pt;line-height:1.72; }
+.nks-u-67 { margin:0;padding-inline-start:18px;font-size:9.2pt;line-height:1.65; }
+.nks-u-68 { display:flex;align-items:center;gap:8px;flex-wrap:wrap; }
+.nks-u-69 { cursor:pointer;display:inline-flex;align-items:center;gap:4px; }
+.nks-u-70 { margin:10px 0 0;font-size:0.78rem;color:var(--ink-muted); }

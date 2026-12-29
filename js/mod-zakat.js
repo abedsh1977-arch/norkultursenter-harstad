@@ -162,17 +162,17 @@
       body.innerHTML = `
         ${tabsHtml}
         <div class="zk-nisab-bar">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="nks-u-68">
             <strong>${U.escapeHtml(z.nisabBasis)}</strong>
-            <label style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
+            <label class="nks-u-69">
               <input type="radio" name="zk-basis" value="gold" ${zakatNisabBasis === "gold" ? "checked" : ""} /> ${U.escapeHtml(z.optGold)}
             </label>
-            <label style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
+            <label class="nks-u-69">
               <input type="radio" name="zk-basis" value="silver" ${zakatNisabBasis === "silver" ? "checked" : ""} /> ${U.escapeHtml(z.optSilver)}
             </label>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <label for="zk-gram-rate" style="font-weight:700;">${U.escapeHtml(z.rateLbl)}</label>
+          <div class="nks-u-68">
+            <label for="zk-gram-rate" class="nks-u-37">${U.escapeHtml(z.rateLbl)}</label>
             <input type="number" id="zk-gram-rate" class="form-control" style="width:92px;padding:4px 8px;" min="1" step="0.5" value="${defRate}" />
             <span style="font-weight:800;color:var(--andalus-deep);">${U.escapeHtml(z.nisabValLbl)} <strong id="zk-nisab-val" dir="ltr">${formatNokNum(grams * defRate)} NOK</strong></span>
           </div>
@@ -198,13 +198,13 @@
             </div>
           </div>
           <div id="zk-status-line" style="font-size:0.86rem;font-weight:700;margin-bottom:12px;color:#cbd5e1;">${U.escapeHtml(z.statusBelow)}</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div class="nks-u-10">
             <button type="button" class="btn btn-gold btn-sm" id="zk-mal-pay-btn">${U.escapeHtml(z.payDonateBtn)}</button>
-            <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35);" id="zk-copy-btn" data-copy-val="0 NOK">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
-            <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35);" id="zk-reset-btn">${U.escapeHtml(z.resetBtn)}</button>
+            <button type="button" class="btn btn-outline btn-sm nks-u-31" id="zk-copy-btn" data-copy-val="0 NOK">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
+            <button type="button" class="btn btn-outline btn-sm nks-u-31" id="zk-reset-btn">${U.escapeHtml(z.resetBtn)}</button>
           </div>
         </div>
-        <p style="margin:10px 0 0;font-size:0.78rem;color:var(--ink-muted);">${U.escapeHtml(z.noteFx)}</p>
+        <p class="nks-u-70">${U.escapeHtml(z.noteFx)}</p>
       `;
 
       const recalcMal = () => {
@@ -251,7 +251,7 @@
     } else {
       body.innerHTML = `
         ${tabsHtml}
-        <div class="alert-box alert-info" style="font-size:0.87rem;">🌾 ${U.escapeHtml(z.fitrIntro)}</div>
+        <div class="alert-box alert-info nks-u-63">🌾 ${U.escapeHtml(z.fitrIntro)}</div>
         <div class="form-grid-2" style="align-items:end;">
           <div class="form-group">
             <label for="zk-fitr-count">${U.escapeHtml(z.fitrCountLbl)}</label>
@@ -274,12 +274,12 @@
               <span class="zk-stat-val" id="zk-fitr-total" style="font-size:1.45rem;color:#fde68a;">${formatNokNum(zakatFitrPeople * fitrPerPerson)} NOK</span>
             </div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div class="nks-u-10">
             <button type="button" class="btn btn-gold btn-sm" id="zk-fitr-pay-btn" data-zk-amt="${zakatFitrPeople * fitrPerPerson}">${U.escapeHtml(z.payDonateBtn)}</button>
-            <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35);" id="zk-fitr-copy" data-copy-val="${zakatFitrPeople * fitrPerPerson} NOK">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
+            <button type="button" class="btn btn-outline btn-sm nks-u-31" id="zk-fitr-copy" data-copy-val="${zakatFitrPeople * fitrPerPerson} NOK">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
           </div>
         </div>
-        <p style="margin:10px 0 0;font-size:0.78rem;color:var(--ink-muted);">${U.escapeHtml(z.noteFx)}</p>
+        <p class="nks-u-70">${U.escapeHtml(z.noteFx)}</p>
       `;
 
       const recalcFitr = () => {

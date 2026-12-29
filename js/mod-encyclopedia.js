@@ -833,13 +833,13 @@
         <div class="dlg-search-row">
           <input type="search" id="lang-inline-search" class="form-control" value="${U.escapeHtml(encState.searchQuery)}" placeholder="${U.escapeHtml(langUi.searchPh || ui.searchPh || "")}" />
           <button type="button" class="btn btn-outline btn-sm btn-enc-mob-filters" data-enc-mob-filters="1" aria-expanded="false">${U.escapeHtml((MOBILE_UI_9[getLang()] || MOBILE_UI_9.nb).filters)}</button>
-          <button type="button" class="btn ${encState.favOnly ? "btn-primary" : "btn-outline"} btn-sm" id="btn-enc-fav-filter" style="white-space:nowrap;">${U.escapeHtml(dlgUi.favFilter || "⭐ Reading List")} (${encFavSet.size})</button>
-          <button type="button" class="btn btn-sm btn-pdf-save" id="btn-dlg-pdf-track" style="white-space:nowrap;" title="${U.escapeHtml((DOC_PDF_BTN_9[getLang()] || DOC_PDF_BTN_9.nb).title)}">⬇️ PDF</button>
-          <button type="button" class="btn btn-outline btn-sm" id="btn-dlg-print-track" style="white-space:nowrap;">${U.escapeHtml(langUi.printAllBtn || "🖨️ Print A4")}</button>
+          <button type="button" class="btn ${encState.favOnly ?  nks-u-02"btn-primary" : "btn-outline"} btn-sm" id="btn-enc-fav-filter">${U.escapeHtml(dlgUi.favFilter || "⭐ Reading List")} (${encFavSet.size})</button>
+          <button type="button" class="btn btn-sm btn-pdf-save nks-u-02" id="btn-dlg-pdf-track" title="${U.escapeHtml((DOC_PDF_BTN_9[getLang()] || DOC_PDF_BTN_9.nb).title)}">⬇️ PDF</button>
+          <button type="button" class="btn btn-outline btn-sm nks-u-02" id="btn-dlg-print-track">${U.escapeHtml(langUi.printAllBtn || "🖨️ Print A4")}</button>
         </div>
         <div class="dlg-filter-group">
           <div class="dlg-filter-lbl">${U.escapeHtml(langUi.gatesLbl || "Category:")}</div>
-          <div class="filter-pills" style="margin:0;">
+          <div class="filter-pills nks-u-03">
             <button type="button" class="filter-pill ${encState.langGate === "all" ? "active" : ""}" data-lang-gate="all">${U.escapeHtml(langUi.allGates || "All (52)")}</button>
             ${langGateKeys.map(gk => {
               const cnt = langEntriesAll.filter(e => e.gate === gk).length;
@@ -872,13 +872,13 @@
         <div class="dlg-search-row">
           <input type="search" id="sci-inline-search" class="form-control" value="${U.escapeHtml(encState.searchQuery)}" placeholder="${U.escapeHtml(sciUi.searchPh || ui.searchPh || "")}" />
           <button type="button" class="btn btn-outline btn-sm btn-enc-mob-filters" data-enc-mob-filters="1" aria-expanded="false">${U.escapeHtml((MOBILE_UI_9[getLang()] || MOBILE_UI_9.nb).filters)}</button>
-          <button type="button" class="btn ${encState.favOnly ? "btn-primary" : "btn-outline"} btn-sm" id="btn-enc-fav-filter" style="white-space:nowrap;">${U.escapeHtml(dlgUi.favFilter || "⭐ Reading List")} (${encFavSet.size})</button>
-          <button type="button" class="btn btn-sm btn-pdf-save" id="btn-dlg-pdf-track" style="white-space:nowrap;" title="${U.escapeHtml((DOC_PDF_BTN_9[getLang()] || DOC_PDF_BTN_9.nb).title)}">⬇️ PDF</button>
-          <button type="button" class="btn btn-outline btn-sm" id="btn-dlg-print-track" style="white-space:nowrap;">${U.escapeHtml(sciUi.printAllBtn || "🖨️ Print A4")}</button>
+          <button type="button" class="btn ${encState.favOnly ?  nks-u-02"btn-primary" : "btn-outline"} btn-sm" id="btn-enc-fav-filter">${U.escapeHtml(dlgUi.favFilter || "⭐ Reading List")} (${encFavSet.size})</button>
+          <button type="button" class="btn btn-sm btn-pdf-save nks-u-02" id="btn-dlg-pdf-track" title="${U.escapeHtml((DOC_PDF_BTN_9[getLang()] || DOC_PDF_BTN_9.nb).title)}">⬇️ PDF</button>
+          <button type="button" class="btn btn-outline btn-sm nks-u-02" id="btn-dlg-print-track">${U.escapeHtml(sciUi.printAllBtn || "🖨️ Print A4")}</button>
         </div>
         <div class="dlg-filter-group">
           <div class="dlg-filter-lbl">${U.escapeHtml(sciUi.domainsLbl || "Scientific Field:")}</div>
-          <div class="filter-pills" style="margin:0;">
+          <div class="filter-pills nks-u-03">
             <button type="button" class="filter-pill ${encState.sciDomain === "all" ? "active" : ""}" data-sci-domain="all">${U.escapeHtml(sciUi.allDomains || "All Fields")}</button>
             ${sciDomainKeys.map(dk => {
               const cnt = sciEntriesAll.filter(e => e.domain === dk).length;
@@ -916,15 +916,15 @@
       <div class="dlg-filter-panel">
         <div class="dlg-search-row">
           <input type="search" id="dlg-inline-search" class="form-control" value="${U.escapeHtml(encState.searchQuery)}" placeholder="${U.escapeHtml(dlgUi.searchPh || ui.searchPh || "")}" />
-          <button type="button" class="btn btn-gold btn-sm" id="btn-dlg-daily-pick" style="white-space:nowrap;">${U.escapeHtml(dlgUi.dailyPickBtn || "✨ Today's Pick")}</button>
+          <button type="button" class="btn btn-gold btn-sm nks-u-02" id="btn-dlg-daily-pick">${U.escapeHtml(dlgUi.dailyPickBtn || "✨ Today's Pick")}</button>
           <button type="button" class="btn btn-outline btn-sm btn-enc-mob-filters" data-enc-mob-filters="1" aria-expanded="false">${U.escapeHtml((MOBILE_UI_9[getLang()] || MOBILE_UI_9.nb).filters)}</button>
-          <button type="button" class="btn ${encState.favOnly ? "btn-primary" : "btn-outline"} btn-sm" id="btn-enc-fav-filter" style="white-space:nowrap;">${U.escapeHtml(dlgUi.favFilter || "⭐ Reading List")} (${encFavSet.size})</button>
-          <button type="button" class="btn btn-sm btn-pdf-save" id="btn-dlg-pdf-track" style="white-space:nowrap;" title="${U.escapeHtml((DOC_PDF_BTN_9[getLang()] || DOC_PDF_BTN_9.nb).title)}">⬇️ PDF</button>
-          <button type="button" class="btn btn-outline btn-sm" id="btn-dlg-print-track" style="white-space:nowrap;">${U.escapeHtml(dlgUi.printTrackBtn || "🖨️ Print A4")}</button>
+          <button type="button" class="btn ${encState.favOnly ?  nks-u-02"btn-primary" : "btn-outline"} btn-sm" id="btn-enc-fav-filter">${U.escapeHtml(dlgUi.favFilter || "⭐ Reading List")} (${encFavSet.size})</button>
+          <button type="button" class="btn btn-sm btn-pdf-save nks-u-02" id="btn-dlg-pdf-track" title="${U.escapeHtml((DOC_PDF_BTN_9[getLang()] || DOC_PDF_BTN_9.nb).title)}">⬇️ PDF</button>
+          <button type="button" class="btn btn-outline btn-sm nks-u-02" id="btn-dlg-print-track">${U.escapeHtml(dlgUi.printTrackBtn || "🖨️ Print A4")}</button>
         </div>
         <div class="dlg-filter-group">
           <div class="dlg-filter-lbl">${U.escapeHtml(dlgUi.pathsLbl || "")}</div>
-          <div class="filter-pills" style="margin:0;">
+          <div class="filter-pills nks-u-03">
             <button type="button" class="filter-pill ${encState.dialoguePath === "all" ? "active" : ""}" data-dlg-path="all">${U.escapeHtml(dlgUi.allPaths || "All")} (${dlgEntriesAll.length})</button>
             ${["mustafa_mahmoud", "christian_dialogue", "western_misconceptions", "rational_faith"].map(pk => {
               const pCnt = dlgEntriesAll.filter(e => e.path === pk).length;
@@ -934,7 +934,7 @@
         </div>
         <div class="dlg-filter-group">
           <div class="dlg-filter-lbl">${U.escapeHtml(dlgUi.topicsLbl || "")}</div>
-          <div class="filter-pills" style="margin:0;">
+          <div class="filter-pills nks-u-03">
             <button type="button" class="filter-pill ${encState.dialogueTopic === "all" ? "active" : ""}" data-dlg-topic="all">${U.escapeHtml(dlgUi.allTopics || "All Topics")}</button>
             ${Object.keys(dlgUi.topics || {}).map(tk => {
               const tCnt = dlgEntriesAll.filter(e => e.topicTag === tk).length;
@@ -944,7 +944,7 @@
         </div>
         <div class="dlg-filter-group">
           <div class="dlg-filter-lbl">${U.escapeHtml(dlgUi.scholarsLbl || "")}</div>
-          <div class="filter-pills" style="margin:0;">
+          <div class="filter-pills nks-u-03">
             <button type="button" class="filter-pill ${encState.dialogueScholar === "all" ? "active" : ""}" data-dlg-scholar="all">${U.escapeHtml(dlgUi.allScholars || "All Scholars")}</button>
             ${dlgScholars.map(sc => `<button type="button" class="filter-pill ${encState.dialogueScholar === sc.id ? "active" : ""}" data-dlg-scholar="${U.escapeHtml(sc.id)}">🎓 ${U.escapeHtml(U.pickLang(sc.name, getLang()))}</button>`).join("")}
           </div>
@@ -986,9 +986,9 @@
                 const stTxt = en.status === "halal" ? ui.stHalal : (en.status === "avoid" ? ui.stAvoid : ui.stCheck);
                 return `
                   <tr>
-                    <td style="white-space:nowrap;"><strong>${U.escapeHtml(en.code)}</strong></td>
+                    <td class="nks-u-02"><strong>${U.escapeHtml(en.code)}</strong></td>
                     <td><span class="${stCls}">${U.escapeHtml(stTxt || en.status)}</span></td>
-                    <td style="white-space:normal;min-width:210px;">${U.escapeHtml(U.pickLang(en.info, getLang()))}</td>
+                    <td class="nks-u-36">${U.escapeHtml(U.pickLang(en.info, getLang()))}</td>
                   </tr>`;
               }).join("")}
             </tbody>
@@ -1004,7 +1004,7 @@
 
     body.innerHTML = `
       ${guidesFoldHtml}
-      <p class="alert-box alert-info enc-subtitle-mobile-hide" style="font-size:0.86rem;margin-bottom:12px;">${U.escapeHtml(ui.subtitle || "")}</p>
+      <p class="alert-box alert-info enc-subtitle-mobile-hide nks-u-56">${U.escapeHtml(ui.subtitle || "")}</p>
 
       ${(showNorth || showDialogue || showSciMiracles || showLangMiracles) ? `
         <div class="enc-mode-bar">
@@ -1015,11 +1015,11 @@
           ${showNorth ? `<button type="button" class="enc-mode-btn is-north ${isNorthMode ? "active" : ""}" data-enc-cat="north_norway">${nksIcoImg("north-norway", "enc-cat-ico")}<span>${U.escapeHtml(stripLeadingEmoji(ui.modeNorth || "Muslim in Northern Norway"))}</span></button>` : ""}
         </div>` : ""}
 
-      <div style="margin-bottom:10px;">
+      <div class="nks-u-08">
         <input type="search" id="enc-search-input" class="form-control" value="${U.escapeHtml(encState.searchQuery)}" placeholder="${U.escapeHtml(ui.searchPh || "")}" />
       </div>
 
-      <div class="filter-pills" style="margin-bottom:12px;">
+      <div class="filter-pills nks-u-07">
         ${catOrder.map(ck => `
           <button type="button" class="filter-pill filter-pill-ico ${encState.activeCat === ck ? "active" : ""}" data-enc-cat="${ck}">
             ${nksIcoImg(ENC_CAT_ICON_MAP[ck] || "encyclopedia", "enc-cat-ico")}<span>${U.escapeHtml(stripLeadingEmoji(cats[ck] || ck))}${catCounts[ck] ? ` (${catCounts[ck]})` : ""}</span>
@@ -1480,9 +1480,9 @@
               <div class="enc-print-prose" style="font-size:9.6pt;line-height:1.74;color:#111;">${formatEncEssayHtml(U.pickLang(it.body, getLang()))}</div>
               ${buildEncScholarQuoteHtml(it, true)}
               <div style="margin-top:9px;padding-top:6px;border-top:1px dashed #cbd7e6;display:flex;flex-direction:column;gap:3px;">
-                ${scNames ? `<div style="font-size:8.3pt;"><strong>${U.escapeHtml(dlgUi.scholarsTag || "Scholars:")}</strong> ${U.escapeHtml(scNames)}</div>` : ""}
-                ${it.quranRefs ? `<div style="font-size:8.3pt;"><strong>${U.escapeHtml(ui.quranLbl || "Quran:")}</strong> ${U.escapeHtml(it.quranRefs)}</div>` : ""}
-                ${it.hadithRefs ? `<div style="font-size:8.3pt;"><strong>${U.escapeHtml(ui.hadithLbl || "Sunnah:")}</strong> ${U.escapeHtml(it.hadithRefs)}</div>` : ""}
+                ${scNames ? `<div class="nks-u-30"><strong>${U.escapeHtml(dlgUi.scholarsTag || "Scholars:")}</strong> ${U.escapeHtml(scNames)}</div>` : ""}
+                ${it.quranRefs ? `<div class="nks-u-30"><strong>${U.escapeHtml(ui.quranLbl || "Quran:")}</strong> ${U.escapeHtml(it.quranRefs)}</div>` : ""}
+                ${it.hadithRefs ? `<div class="nks-u-30"><strong>${U.escapeHtml(ui.hadithLbl || "Sunnah:")}</strong> ${U.escapeHtml(it.hadithRefs)}</div>` : ""}
                 ${it.sources ? `<div style="font-size:8pt;color:#333;"><strong>${U.escapeHtml(ui.sourceLbl || "Sources:")}</strong> ${U.escapeHtml(it.sources)}</div>` : ""}
               </div>
             </div>`;

@@ -1,0 +1,61 @@
+NOR KULTURSENTER — PHASE 3 RELEASE: WCAG 2.2 MOBILE RTL/LTR + INK-SAVING A4 PRINT + 9-LANG PARITY + PUBLIC JS INLINE-STYLE BATCH 1 (v12.12)
+============================================================================================================================================
+Total files: 38 (Cumulative Phase 1 + 2 + 3 Update-Only delta over v12.09; < 100 GitHub limit; js/firebase-sync.js untouched!)
+Note: Keep docs/dsb-*.pdf from nks-harstad-v12.10-dsb-pdfs.zip (uploaded once).
+
+What is new in v12.12 (Phase 3 — builds cumulatively on Phase 1 v12.10 & Phase 2 v12.11):
+ 1. WCAG 2.2 CONTRAST, FOCUS FLOW & 320px-680px RTL/LTR MOBILE UX (css/styles.css):
+    - Added WCAG AA --gold-ink (#8a6110 light 5.32:1 / #f6dc9b dark 11.70:1) & unified high-contrast :focus-visible keyboard rings.
+    - Upgraded mobile/touch targets (.modal-close, .carousel-nav-btn to 44x44px; .filter-pill, .mq-tab-btn, .admin-tab-btn >= 40px).
+    - Enforced zero horizontal overflow (overflow-x: clip, min-width: 0, overflow-wrap: anywhere for URLs/emails, touch-scrolling tables).
+ 2. A4/PDF INK-SAVING PRINT HYGIENE & DARK-MODE OVERRIDE (css/print.css):
+    - Added color-scheme: light !important and complete Dark-Mode CSS token reset inside @media print so dark-mode printing outputs crisp white/black sheets.
+    - Switched table:not(.nks-print-layout) th to pure white ink-saving monochrome header with 1.5pt bottom rule.
+    - Added thead/tfoot repeating group rules, break-inside: avoid on cards/clauses/rows, and 4mm bottom padding guard against footer clipping.
+ 3. 9-LANGUAGE PARITY & HOLIDAY BOUNDARY HARDENING (js/app.js + full audit):
+    - Verified 100% 9-language parity across NKS_I18N (181 x 9 = 1,629 keys) and all 13 public JS modules (0 incomplete maps).
+    - Wrapped holiday countdown dates (T-1 / Day / T+1) in <bdi dir="ltr" class="nks-ltr-iso"> so dates never reverse in RTL locales.
+ 4. BATCH 1 PUBLIC JS INLINE STYLE MIGRATION (12 public JS modules + css/styles.css + css/print.css):
+    - Migrated 270 repeated static inline style="..." attributes (605 -> 335, -44.6%) into 70 CSP-safe .nks-u-* utility classes.
+ 5. CI PRE-DEPLOY GUARD #24 (scripts/qa-predeploy.mjs):
+    - Locks in WCAG 2.2 tokens/touch-targets, ink-saving dark-mode print reset, and public JS inline-style ceiling (<= 360).
+
+Included files:
+ [MOD] backend-templates/contact-email-worker.js
+ [MOD] backend-templates/firestore.rules
+ [MOD] backend-templates/storage.rules
+ [MOD] css/admin-panel.css
+ [MOD] css/nks-seasonal-themes.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/bylaws.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-contact-janazah.js
+ [MOD] js/mod-encyclopedia.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-quran-reader.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/mod-zakat.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] js/translations.js
+ [MOD] manifest.json
+ [MOD] scripts/qa-predeploy.mjs
+ [MOD] sw.js
+ [MOD] version.json
+ [NEW] backend-templates/UPDATE-NOTES-v12.12.txt

@@ -606,7 +606,7 @@
         <div class="qr-audio-bar">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;justify-content:space-between;">
             <span id="qr-audio-surah-lbl" style="font-size:0.84rem;font-weight:700;color:var(--andalus-deep);">${U.escapeHtml(ui.audioLbl)} — ${U.escapeHtml(curSurah[1])}</span>
-            <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <div class="nks-u-26">
               <select id="qr-reciter-select" aria-label="${U.escapeHtml(qp.reciterLbl)}" style="font-size:0.78rem;padding:3px 7px;border-radius:7px;border:1px solid #cbd7e6;">${reciterOptions}</select>
               <button type="button" class="btn ${quranAudioLoop ? "btn-gold" : "btn-outline"} btn-sm" id="qr-audio-loop" style="padding:3px 8px;font-size:0.76rem;">${U.escapeHtml(quranAudioLoop ? qp.repeatOn : qp.repeatOff)}</button>
               <select id="qr-audio-speed" aria-label="${U.escapeHtml(qp.speedLbl)}" style="font-size:0.78rem;padding:3px 6px;border-radius:7px;border:1px solid #cbd7e6;">
@@ -616,7 +616,7 @@
               </select>
             </div>
           </div>
-          <audio id="qr-surah-audio" data-surah-num="${curSurah[0]}" controls preload="none" ${quranAudioLoop ? "loop" : ""} src="${safeHref(audioSrc)}" style="width:100%;"></audio>
+          <audio id="qr-surah-audio" data-surah-num="${curSurah[0]}" controls preload="none" ${quranAudioLoop ? "loop" : ""} src="${safeHref(audioSrc)}" class="nks-u-09"></audio>
         </div>` : ""}
 
       <div class="qr-top-nav-bar" id="qr-top-nav-bar">

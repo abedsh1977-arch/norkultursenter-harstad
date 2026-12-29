@@ -660,9 +660,9 @@
       <div style="margin:14px 0;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface-soft);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
         <div>
           <strong style="color:var(--nks-navy-head);display:block;font-size:0.9rem;">${U.escapeHtml(ui.pdfHead)}</strong>
-          <small style="color:var(--ink-muted);">${U.escapeHtml(mr.planPdfName || "NKS-Mosque-Plan.pdf")}</small>
+          <small class="nks-u-12">${U.escapeHtml(mr.planPdfName || "NKS-Mosque-Plan.pdf")}</small>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div class="nks-u-10">
           <a href="${safeHref(mr.planPdfUrl, true)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(ui.pdfOpen)}</a>
           <a href="${safeHref(mr.planPdfUrl, true)}" download="${U.escapeHtml(mr.planPdfName || "NKS-Mosque-Plan.pdf")}" class="btn btn-primary btn-sm">${U.escapeHtml(ui.pdfDl)}</a>
         </div>
@@ -672,7 +672,7 @@
       <div class="mq-callout-strip">
         <div style="flex:1 1 260px;">
           <strong style="color:var(--nks-navy-head);display:block;font-size:0.94rem;">${U.escapeHtml(ui.supportCtaTitle)}</strong>
-          <span style="font-size:0.83rem;color:var(--ink-muted);">${U.escapeHtml(ui.supportCtaDesc)}</span>
+          <span class="nks-u-28">${U.escapeHtml(ui.supportCtaDesc)}</span>
         </div>
         <button type="button" class="btn btn-gold btn-sm" data-modal="modal-donate">${U.escapeHtml(ui.supportCtaBtn)}</button>
       </div>`;
@@ -688,7 +688,7 @@
             <div class="qibla-dial-ring" id="qibla-dial-ring">
               <div class="qibla-top-pointer" aria-hidden="true">▼</div>
               ${(() => {
-                const cmpSrc = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=12.11";
+                const cmpSrc = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=12.12";
                 return `<img id="qibla-compass-dial" src="${U.escapeHtml(cmpSrc)}" alt="${U.escapeHtml(U.tMain("qiblaTitle"))}" width="142" height="142" loading="eager" decoding="async" style="width:142px;height:142px;object-fit:contain;margin:0 auto;display:block;border-radius:50%;filter:drop-shadow(0 5px 12px rgba(11,34,57,0.22));transition:transform 0.14s ease-out;" />`;
               })()}
             </div>
@@ -738,7 +738,7 @@
         ${(mqVis.vision !== false || mqVis.plan !== false) ? `
           <div class="mq-callout-strip">
             <div style="flex:1 1 250px;font-size:0.87rem;font-weight:700;color:var(--nks-navy-head);">🏗️ ${U.escapeHtml(ui.calloutText)}</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div class="nks-u-10">
               ${mqVis.vision !== false ? `<button type="button" class="btn btn-gold btn-sm" data-mq-tab="vision">${U.escapeHtml(ui.calloutBtnVision)}</button>` : ""}
               ${mqVis.plan !== false ? `<button type="button" class="btn btn-outline btn-sm" data-mq-tab="plan">${U.escapeHtml(ui.calloutBtnPlan)}</button>` : ""}
             </div>
@@ -770,7 +770,7 @@
             <h4>${U.escapeHtml(ui.interiorTitle)}</h4>
           </div>
           ${intVisual}
-          <p style="margin:0 0 10px;font-size:0.9rem;line-height:1.75;color:var(--ink);">${U.escapeHtml(U.pickLang(mr.interiorDesc, B.getLang()))}</p>
+          <p class="nks-u-58">${U.escapeHtml(U.pickLang(mr.interiorDesc, B.getLang()))}</p>
           ${showIntZones ? `<div class="mq-zones-grid">${(ui.interiorZones || []).map(z => `
               <div class="mq-zone-card">
                 <h5>${z.icon} ${U.escapeHtml(z.t)}</h5>
@@ -784,7 +784,7 @@
             <h4>${U.escapeHtml(ui.exteriorTitle)}</h4>
           </div>
           ${extVisual}
-          <p style="margin:0 0 10px;font-size:0.9rem;line-height:1.75;color:var(--ink);">${U.escapeHtml(U.pickLang(mr.exteriorDesc, B.getLang()))}</p>
+          <p class="nks-u-58">${U.escapeHtml(U.pickLang(mr.exteriorDesc, B.getLang()))}</p>
           ${showExtZones ? `<div class="mq-zones-grid">${(ui.exteriorZones || []).map(z => `
               <div class="mq-zone-card">
                 <h5>${z.icon} ${U.escapeHtml(z.t)}</h5>
@@ -816,7 +816,7 @@
             <div class="mq-phase-body">
               <div class="mq-phase-top">
                 <h5>${U.escapeHtml(U.pickLang(ph.title, B.getLang()))}</h5>
-                <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <div class="nks-u-26">
                   ${ph.timeframe ? `<span class="hg-badge">${U.escapeHtml(ph.timeframe)}</span>` : ""}
                   <span class="mq-status-pill st-${st}">${U.escapeHtml(stLabel(st))}</span>
                 </div>
@@ -838,7 +838,7 @@
 
         <div class="mq-overall-box">
           <div class="mq-overall-head">
-            <strong style="color:var(--nks-navy-head);font-size:0.93rem;">📊 ${U.escapeHtml(ui.overallLbl)}</strong>
+            <strong class="nks-u-27">📊 ${U.escapeHtml(ui.overallLbl)}</strong>
             <span class="don-pct-pill">${overallPct}%</span>
           </div>
           <div class="don-prog-track" role="progressbar" aria-valuenow="${overallPct}" aria-valuemin="0" aria-valuemax="100">
@@ -861,20 +861,20 @@
         <h3 style="margin:0 0 6px;font-size:11pt;color:#0b2239;">${U.escapeHtml(ui.visionBannerTitle)}</h3>
         <p style="margin:0 0 10px;font-size:9.5pt;line-height:1.65;">${U.escapeHtml(U.pickLang(mr.visionIntro, B.getLang()))}</p>
 
-        <h3 style="margin:10px 0 5px;font-size:11pt;color:#0b2239;">${U.escapeHtml(ui.interiorTitle)}</h3>
+        <h3 class="nks-u-59">${U.escapeHtml(ui.interiorTitle)}</h3>
         ${mr.interiorPlanImage ? `<div class="print-media-wrap is-blueprint-wrap"><img src="${U.escapeHtml(U.safeMediaUrl(mr.interiorPlanImage))}" class="print-content-img" alt="" loading="eager" decoding="sync" /></div>` : ""}
-        <p style="margin:0 0 10px;font-size:9.3pt;line-height:1.65;">${U.escapeHtml(U.pickLang(mr.interiorDesc, B.getLang()))}</p>
+        <p class="nks-u-60">${U.escapeHtml(U.pickLang(mr.interiorDesc, B.getLang()))}</p>
 
-        <h3 style="margin:10px 0 5px;font-size:11pt;color:#0b2239;">${U.escapeHtml(ui.exteriorTitle)}</h3>
+        <h3 class="nks-u-59">${U.escapeHtml(ui.exteriorTitle)}</h3>
         ${mr.exteriorPlanImage ? `<div class="print-media-wrap is-blueprint-wrap"><img src="${U.escapeHtml(U.safeMediaUrl(mr.exteriorPlanImage))}" class="print-content-img" alt="" loading="eager" decoding="sync" /></div>` : ""}
-        <p style="margin:0 0 10px;font-size:9.3pt;line-height:1.65;">${U.escapeHtml(U.pickLang(mr.exteriorDesc, B.getLang()))}</p>
+        <p class="nks-u-60">${U.escapeHtml(U.pickLang(mr.exteriorDesc, B.getLang()))}</p>
 
         <h3 style="margin:12px 0 6px;font-size:11pt;color:#0b2239;">${U.escapeHtml(ui.planBannerTitle)} (${overallPct}%)</h3>
         <p style="margin:0 0 8px;font-size:9.3pt;line-height:1.65;">${U.escapeHtml(U.pickLang(mr.planIntro, B.getLang()))}</p>
         ${phases.map((ph, idx) => `
           <div class="doc-a4-item" style="margin-bottom:7px;padding:6px 8px;border:1px solid #cbd7e6;border-radius:6px;font-size:9pt;">
             <strong>${idx + 1}. ${U.escapeHtml(U.pickLang(ph.title, B.getLang()))}</strong> (${U.escapeHtml(ph.timeframe || "")} • ${U.escapeHtml(stLblPrint(ph.status))} • ${Number(ph.progress || 0)}%)
-            <div style="color:#333;margin-top:2px;">${U.escapeHtml(U.pickLang(ph.desc, B.getLang()))}</div>
+            <div class="nks-u-61">${U.escapeHtml(U.pickLang(ph.desc, B.getLang()))}</div>
           </div>`).join("")}`,
       directUrl: `${getSiteOriginUrl()}?open=mosque`,
       isRtl: isRtlLang

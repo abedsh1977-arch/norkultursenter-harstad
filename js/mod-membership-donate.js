@@ -148,7 +148,7 @@
 
   // ---- REDESIGNED BALANCED SINGLE-PAGE A4 NORWEGIAN HTML PRINT BUILDER ----
   function buildOfficialNorwegianFormPrintHtml(docKind, prefill) {
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.11";
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.12";
     const pf = prefill || {};
     const nbUi = getMemPaperUi("nb");
     const isWd = docKind === "withdraw";
@@ -199,7 +199,7 @@
             <td class="nks-pf-num">${i + 1}</td>
             <td>${U.escapeHtml((r.fn || "").toUpperCase())}</td>
             <td>${U.escapeHtml((r.ln || "").toUpperCase())}</td>
-            <td style="letter-spacing:1.5px;font-family:monospace;">${U.escapeHtml((r.fnr || "").replace(/\D/g, "").slice(0, 11))}</td>
+            <td class="nks-u-41">${U.escapeHtml((r.fnr || "").replace(/\D/g, "").slice(0, 11))}</td>
           </tr>`);
       }
       return `
@@ -214,10 +214,10 @@
           <table class="nks-pf-table">
             <thead>
               <tr>
-                <th style="width:7%;text-align:center;">#</th>
-                <th style="width:28%;">Fornavn</th>
-                <th style="width:28%;">Etternavn</th>
-                <th style="width:37%;">Fødselsnummer / Personnummer (11 siffer)</th>
+                <th class="nks-u-42">#</th>
+                <th class="nks-u-16">Fornavn</th>
+                <th class="nks-u-16">Etternavn</th>
+                <th class="nks-u-43">Fødselsnummer / Personnummer (11 siffer)</th>
               </tr>
             </thead>
             <tbody>${tableRows.join("")}</tbody>
@@ -225,16 +225,16 @@
 
           <div class="nks-pf-fields">
             <div class="nks-pf-field-row">
-              <div class="nks-pf-field" style="flex:1;"><span class="nks-pf-lbl">Adresse:</span><div class="nks-pf-linebox">${U.escapeHtml((pf.addr || "").toUpperCase())}</div></div>
+              <div class="nks-pf-field nks-u-01"><span class="nks-pf-lbl">Adresse:</span><div class="nks-pf-linebox">${U.escapeHtml((pf.addr || "").toUpperCase())}</div></div>
             </div>
             <div class="nks-pf-field-row">
-              <div class="nks-pf-field" style="flex:0 0 auto;"><span class="nks-pf-lbl">Postnr. (4 siffer):</span>${boxDigitsHtml(pf.postnr, 4)}</div>
-              <div class="nks-pf-field" style="flex:1;"><span class="nks-pf-lbl">Poststed:</span><div class="nks-pf-linebox">${U.escapeHtml((pf.poststed || "").toUpperCase())}</div></div>
-              <div class="nks-pf-field" style="flex:1;"><span class="nks-pf-lbl">Kommune:</span><div class="nks-pf-linebox">${U.escapeHtml((pf.kommune || "").toUpperCase())}</div></div>
+              <div class="nks-pf-field nks-u-17"><span class="nks-pf-lbl">Postnr. (4 siffer):</span>${boxDigitsHtml(pf.postnr, 4)}</div>
+              <div class="nks-pf-field nks-u-01"><span class="nks-pf-lbl">Poststed:</span><div class="nks-pf-linebox">${U.escapeHtml((pf.poststed || "").toUpperCase())}</div></div>
+              <div class="nks-pf-field nks-u-01"><span class="nks-pf-lbl">Kommune:</span><div class="nks-pf-linebox">${U.escapeHtml((pf.kommune || "").toUpperCase())}</div></div>
             </div>
             <div class="nks-pf-field-row">
-              <div class="nks-pf-field" style="flex:0 0 auto;"><span class="nks-pf-lbl">Mobilnr. (8 siffer):</span>${boxDigitsHtml(pf.mob, 8)}</div>
-              <div class="nks-pf-field" style="flex:1;"><span class="nks-pf-lbl">E-post (valgfritt):</span><div class="nks-pf-linebox">${U.escapeHtml(pf.email || "")}</div></div>
+              <div class="nks-pf-field nks-u-17"><span class="nks-pf-lbl">Mobilnr. (8 siffer):</span>${boxDigitsHtml(pf.mob, 8)}</div>
+              <div class="nks-pf-field nks-u-01"><span class="nks-pf-lbl">E-post (valgfritt):</span><div class="nks-pf-linebox">${U.escapeHtml(pf.email || "")}</div></div>
             </div>
           </div>
 
@@ -245,15 +245,15 @@
           </div>
 
           <div class="nks-pf-sigs">
-            <div class="nks-pf-sig-col" style="flex:0 0 23%;">
+            <div class="nks-pf-sig-col nks-u-44">
               <div class="nks-pf-sig-val">${U.escapeHtml(pf.date || "")}</div>
               <div class="nks-pf-sig-line">Dato</div>
             </div>
-            <div class="nks-pf-sig-col" style="flex:1;">
+            <div class="nks-pf-sig-col nks-u-01">
               <div class="nks-pf-sig-val"></div>
               <div class="nks-pf-sig-line">Underskrift (medlem / foresatt 1)</div>
             </div>
-            <div class="nks-pf-sig-col" style="flex:1;">
+            <div class="nks-pf-sig-col nks-u-01">
               <div class="nks-pf-sig-val"></div>
               <div class="nks-pf-sig-line">Underskrift (foresatt 2 – ved barn under 15 år)</div>
             </div>
@@ -271,7 +271,7 @@
           <td class="nks-pf-num">${i + 1}</td>
           <td>${U.escapeHtml((k.fn || "").toUpperCase())}</td>
           <td>${U.escapeHtml((k.ln || "").toUpperCase())}</td>
-          <td style="letter-spacing:1.5px;font-family:monospace;">${U.escapeHtml((k.fnr || "").replace(/\D/g, "").slice(0, 11))}</td>
+          <td class="nks-u-41">${U.escapeHtml((k.fnr || "").replace(/\D/g, "").slice(0, 11))}</td>
         </tr>`);
     }
     return `
@@ -286,15 +286,15 @@
         <table class="nks-pf-table">
           <thead>
             <tr>
-              <th style="width:31%;">Fornavn (medlem / foresatt)</th>
-              <th style="width:31%;">Etternavn</th>
+              <th class="nks-u-45">Fornavn (medlem / foresatt)</th>
+              <th class="nks-u-45">Etternavn</th>
               <th style="width:38%;">Fødselsnummer (11 siffer)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td style="height:32px;">${U.escapeHtml((pf.fn || "").toUpperCase())}</td>
-              <td style="height:32px;">${U.escapeHtml((pf.ln || "").toUpperCase())}</td>
+              <td class="nks-u-46">${U.escapeHtml((pf.fn || "").toUpperCase())}</td>
+              <td class="nks-u-46">${U.escapeHtml((pf.ln || "").toUpperCase())}</td>
               <td style="height:32px;letter-spacing:1.5px;font-family:monospace;">${U.escapeHtml((pf.fnr || "").replace(/\D/g, "").slice(0, 11))}</td>
             </tr>
           </tbody>
@@ -302,34 +302,34 @@
 
         <div class="nks-pf-fields">
           <div class="nks-pf-field-row">
-            <div class="nks-pf-field" style="flex:1;"><span class="nks-pf-lbl">Adresse:</span><div class="nks-pf-linebox">${U.escapeHtml((pf.addr || "").toUpperCase())}</div></div>
+            <div class="nks-pf-field nks-u-01"><span class="nks-pf-lbl">Adresse:</span><div class="nks-pf-linebox">${U.escapeHtml((pf.addr || "").toUpperCase())}</div></div>
           </div>
           <div class="nks-pf-field-row">
-            <div class="nks-pf-field" style="flex:0 0 auto;"><span class="nks-pf-lbl">Postnr. (4 siffer):</span>${boxDigitsHtml(pf.postnr, 4)}</div>
-            <div class="nks-pf-field" style="flex:1;"><span class="nks-pf-lbl">Poststed:</span><div class="nks-pf-linebox">${U.escapeHtml((pf.poststed || "").toUpperCase())}</div></div>
+            <div class="nks-pf-field nks-u-17"><span class="nks-pf-lbl">Postnr. (4 siffer):</span>${boxDigitsHtml(pf.postnr, 4)}</div>
+            <div class="nks-pf-field nks-u-01"><span class="nks-pf-lbl">Poststed:</span><div class="nks-pf-linebox">${U.escapeHtml((pf.poststed || "").toUpperCase())}</div></div>
           </div>
           <div class="nks-pf-field-row">
-            <div class="nks-pf-field" style="flex:0 0 auto;"><span class="nks-pf-lbl">Mobilnr. (8 siffer):</span>${boxDigitsHtml(pf.mob, 8)}</div>
-            <div class="nks-pf-field" style="flex:1;"><span class="nks-pf-lbl">E-post (for skriftlig bekreftelse):</span><div class="nks-pf-linebox">${U.escapeHtml(pf.email || "")}</div></div>
+            <div class="nks-pf-field nks-u-17"><span class="nks-pf-lbl">Mobilnr. (8 siffer):</span>${boxDigitsHtml(pf.mob, 8)}</div>
+            <div class="nks-pf-field nks-u-01"><span class="nks-pf-lbl">E-post (for skriftlig bekreftelse):</span><div class="nks-pf-linebox">${U.escapeHtml(pf.email || "")}</div></div>
           </div>
         </div>
 
-        <div class="nks-pf-inst" style="margin-top:10px;"><strong>Barn under 15 år som meldes ut sammen med foresatte (valgfritt):</strong></div>
+        <div class="nks-pf-inst nks-u-18"><strong>Barn under 15 år som meldes ut sammen med foresatte (valgfritt):</strong></div>
         <table class="nks-pf-table">
           <thead>
             <tr>
-              <th style="width:7%;text-align:center;">#</th>
-              <th style="width:28%;">Barnets fornavn</th>
-              <th style="width:28%;">Etternavn</th>
-              <th style="width:37%;">Fødselsnummer (11 siffer)</th>
+              <th class="nks-u-42">#</th>
+              <th class="nks-u-16">Barnets fornavn</th>
+              <th class="nks-u-16">Etternavn</th>
+              <th class="nks-u-43">Fødselsnummer (11 siffer)</th>
             </tr>
           </thead>
           <tbody>${kidRows.join("")}</tbody>
         </table>
 
-        <div class="nks-pf-fields" style="margin-top:10px;">
+        <div class="nks-pf-fields nks-u-18">
           <div class="nks-pf-field-row">
-            <div class="nks-pf-field" style="flex:1;"><span class="nks-pf-lbl">Årsak / merknad (valgfritt):</span><div class="nks-pf-linebox" style="min-height:48px;">${U.escapeHtml(pf.reason || "")}</div></div>
+            <div class="nks-pf-field nks-u-01"><span class="nks-pf-lbl">Årsak / merknad (valgfritt):</span><div class="nks-pf-linebox" style="min-height:48px;">${U.escapeHtml(pf.reason || "")}</div></div>
           </div>
         </div>
 
@@ -339,15 +339,15 @@
         </div>
 
         <div class="nks-pf-sigs">
-          <div class="nks-pf-sig-col" style="flex:0 0 23%;">
+          <div class="nks-pf-sig-col nks-u-44">
             <div class="nks-pf-sig-val">${U.escapeHtml(pf.date || "")}</div>
             <div class="nks-pf-sig-line">Dato</div>
           </div>
-          <div class="nks-pf-sig-col" style="flex:1;">
+          <div class="nks-pf-sig-col nks-u-01">
             <div class="nks-pf-sig-val"></div>
             <div class="nks-pf-sig-line">Underskrift (medlem / foresatt 1)</div>
           </div>
-          <div class="nks-pf-sig-col" style="flex:1;">
+          <div class="nks-pf-sig-col nks-u-01">
             <div class="nks-pf-sig-val"></div>
             <div class="nks-pf-sig-line">Underskrift (foresatt 2 – ved barn under 15 år)</div>
           </div>
@@ -384,7 +384,7 @@
     ctx.lineWidth = 1.4;
     ctx.strokeRect(26, 26, W - 52, H - 52);
 
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.11";
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.12";
     const [logoIm, qrIm] = await Promise.all([
       typeof loadImgForPdfCanvas === "function" ? loadImgForPdfCanvas(logoSrc) : Promise.resolve(null),
       typeof loadImgForPdfCanvas === "function" ? loadImgForPdfCanvas(MEM_FORM_QR_DATA_URL) : Promise.resolve(null)
@@ -807,7 +807,7 @@
     const isRtlPrev = ["ar", "ur", "fa", "ps"].includes(viewLang);
     const isWd = docKind === "withdraw";
     const pf = prefill || {};
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.11";
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.12";
 
     const digitsPrev = (val, n) => {
       const clean = String(val || "").replace(/\D/g, "").slice(0, n);
@@ -833,7 +833,7 @@
       const rowHtml = [];
       for (let i = 0; i < 8; i++) {
         const r = rows[i] || {};
-        rowHtml.push(`<tr><td style="text-align:center;">${i + 1}</td><td>${U.escapeHtml((r.fn || "").toUpperCase())}</td><td>${U.escapeHtml((r.ln || "").toUpperCase())}</td><td dir="ltr" style="font-family:monospace;">${U.escapeHtml((r.fnr || "").replace(/\D/g, "").slice(0, 11))}</td></tr>`);
+        rowHtml.push(`<tr><td class="nks-u-14">${i + 1}</td><td>${U.escapeHtml((r.fn || "").toUpperCase())}</td><td>${U.escapeHtml((r.ln || "").toUpperCase())}</td><td dir="ltr" class="nks-u-29">${U.escapeHtml((r.fnr || "").replace(/\D/g, "").slice(0, 11))}</td></tr>`);
       }
       return `
         <div class="mem-paper-sheet" dir="${isRtlPrev ? "rtl" : "ltr"}">
@@ -843,20 +843,20 @@
           <div class="mem-prev-inst">${U.escapeHtml(pv.fCaps)}</div>
           <div class="table-responsive">
             <table class="mem-paper-table">
-              <thead><tr><th style="width:36px;">${U.escapeHtml(pv.colNo)}</th><th>${U.escapeHtml(pv.colFn)}</th><th>${U.escapeHtml(pv.colLn)}</th><th>${U.escapeHtml(pv.colFnr)}</th></tr></thead>
+              <thead><tr><th class="nks-u-47">${U.escapeHtml(pv.colNo)}</th><th>${U.escapeHtml(pv.colFn)}</th><th>${U.escapeHtml(pv.colLn)}</th><th>${U.escapeHtml(pv.colFnr)}</th></tr></thead>
               <tbody>${rowHtml.join("")}</tbody>
             </table>
           </div>
           <div class="mem-prev-fields">
-            <div class="mem-prev-frow"><div class="mem-prev-f" style="flex:1;"><small>${U.escapeHtml(pv.lblAddr)}</small><div class="mem-prev-lbox">${U.escapeHtml((pf.addr || "").toUpperCase())}</div></div></div>
+            <div class="mem-prev-frow"><div class="mem-prev-f nks-u-01"><small>${U.escapeHtml(pv.lblAddr)}</small><div class="mem-prev-lbox">${U.escapeHtml((pf.addr || "").toUpperCase())}</div></div></div>
             <div class="mem-prev-frow">
               <div class="mem-prev-f"><small>${U.escapeHtml(pv.lblPostnr)}</small>${digitsPrev(pf.postnr, 4)}</div>
-              <div class="mem-prev-f" style="flex:1;"><small>${U.escapeHtml(pv.lblPoststed)}</small><div class="mem-prev-lbox">${U.escapeHtml((pf.poststed || "").toUpperCase())}</div></div>
-              <div class="mem-prev-f" style="flex:1;"><small>${U.escapeHtml(pv.lblKommune)}</small><div class="mem-prev-lbox">${U.escapeHtml((pf.kommune || "").toUpperCase())}</div></div>
+              <div class="mem-prev-f nks-u-01"><small>${U.escapeHtml(pv.lblPoststed)}</small><div class="mem-prev-lbox">${U.escapeHtml((pf.poststed || "").toUpperCase())}</div></div>
+              <div class="mem-prev-f nks-u-01"><small>${U.escapeHtml(pv.lblKommune)}</small><div class="mem-prev-lbox">${U.escapeHtml((pf.kommune || "").toUpperCase())}</div></div>
             </div>
             <div class="mem-prev-frow">
               <div class="mem-prev-f"><small>${U.escapeHtml(pv.lblMob)}</small>${digitsPrev(pf.mob, 8)}</div>
-              <div class="mem-prev-f" style="flex:1;"><small>${U.escapeHtml(pv.lblEmail)}</small><div class="mem-prev-lbox" dir="ltr">${U.escapeHtml(pf.email || "")}</div></div>
+              <div class="mem-prev-f nks-u-01"><small>${U.escapeHtml(pv.lblEmail)}</small><div class="mem-prev-lbox" dir="ltr">${U.escapeHtml(pf.email || "")}</div></div>
             </div>
           </div>
           <div class="mem-prev-legal">
@@ -877,7 +877,7 @@
     const kRows = [];
     for (let i = 0; i < 4; i++) {
       const k = kids[i] || {};
-      kRows.push(`<tr><td style="text-align:center;">${i + 1}</td><td>${U.escapeHtml((k.fn || "").toUpperCase())}</td><td>${U.escapeHtml((k.ln || "").toUpperCase())}</td><td dir="ltr" style="font-family:monospace;">${U.escapeHtml((k.fnr || "").replace(/\D/g, "").slice(0, 11))}</td></tr>`);
+      kRows.push(`<tr><td class="nks-u-14">${i + 1}</td><td>${U.escapeHtml((k.fn || "").toUpperCase())}</td><td>${U.escapeHtml((k.ln || "").toUpperCase())}</td><td dir="ltr" class="nks-u-29">${U.escapeHtml((k.fnr || "").replace(/\D/g, "").slice(0, 11))}</td></tr>`);
     }
     return `
       <div class="mem-paper-sheet" dir="${isRtlPrev ? "rtl" : "ltr"}">
@@ -887,26 +887,26 @@
         <div class="table-responsive">
           <table class="mem-paper-table">
             <thead><tr><th>${U.escapeHtml(pv.colFn)}</th><th>${U.escapeHtml(pv.colLn)}</th><th>${U.escapeHtml(pv.colFnr)}</th></tr></thead>
-            <tbody><tr><td>${U.escapeHtml((pf.fn || "").toUpperCase())}</td><td>${U.escapeHtml((pf.ln || "").toUpperCase())}</td><td dir="ltr" style="font-family:monospace;">${U.escapeHtml((pf.fnr || "").replace(/\D/g, "").slice(0, 11))}</td></tr></tbody>
+            <tbody><tr><td>${U.escapeHtml((pf.fn || "").toUpperCase())}</td><td>${U.escapeHtml((pf.ln || "").toUpperCase())}</td><td dir="ltr" class="nks-u-29">${U.escapeHtml((pf.fnr || "").replace(/\D/g, "").slice(0, 11))}</td></tr></tbody>
           </table>
         </div>
         <div class="mem-prev-fields">
-          <div class="mem-prev-frow"><div class="mem-prev-f" style="flex:1;"><small>${U.escapeHtml(pv.lblAddr)}</small><div class="mem-prev-lbox">${U.escapeHtml((pf.addr || "").toUpperCase())}</div></div></div>
+          <div class="mem-prev-frow"><div class="mem-prev-f nks-u-01"><small>${U.escapeHtml(pv.lblAddr)}</small><div class="mem-prev-lbox">${U.escapeHtml((pf.addr || "").toUpperCase())}</div></div></div>
           <div class="mem-prev-frow">
             <div class="mem-prev-f"><small>${U.escapeHtml(pv.lblPostnr)}</small>${digitsPrev(pf.postnr, 4)}</div>
-            <div class="mem-prev-f" style="flex:1;"><small>${U.escapeHtml(pv.lblPoststed)}</small><div class="mem-prev-lbox">${U.escapeHtml((pf.poststed || "").toUpperCase())}</div></div>
+            <div class="mem-prev-f nks-u-01"><small>${U.escapeHtml(pv.lblPoststed)}</small><div class="mem-prev-lbox">${U.escapeHtml((pf.poststed || "").toUpperCase())}</div></div>
             <div class="mem-prev-f"><small>${U.escapeHtml(pv.lblMob)}</small>${digitsPrev(pf.mob, 8)}</div>
           </div>
-          <div class="mem-prev-frow"><div class="mem-prev-f" style="flex:1;"><small>${U.escapeHtml(pv.lblEmail)}</small><div class="mem-prev-lbox" dir="ltr">${U.escapeHtml(pf.email || "")}</div></div></div>
+          <div class="mem-prev-frow"><div class="mem-prev-f nks-u-01"><small>${U.escapeHtml(pv.lblEmail)}</small><div class="mem-prev-lbox" dir="ltr">${U.escapeHtml(pf.email || "")}</div></div></div>
         </div>
-        <div class="mem-prev-inst" style="margin-top:8px;"><strong>${U.escapeHtml(pv.fWdKidsHead)}</strong></div>
+        <div class="mem-prev-inst nks-u-48"><strong>${U.escapeHtml(pv.fWdKidsHead)}</strong></div>
         <div class="table-responsive">
           <table class="mem-paper-table">
-            <thead><tr><th style="width:36px;">${U.escapeHtml(pv.colNo)}</th><th>${U.escapeHtml(pv.colFn)}</th><th>${U.escapeHtml(pv.colLn)}</th><th>${U.escapeHtml(pv.colFnr)}</th></tr></thead>
+            <thead><tr><th class="nks-u-47">${U.escapeHtml(pv.colNo)}</th><th>${U.escapeHtml(pv.colFn)}</th><th>${U.escapeHtml(pv.colLn)}</th><th>${U.escapeHtml(pv.colFnr)}</th></tr></thead>
             <tbody>${kRows.join("")}</tbody>
           </table>
         </div>
-        <div class="mem-prev-fields"><div class="mem-prev-frow"><div class="mem-prev-f" style="flex:1;"><small>${U.escapeHtml(pv.lblReason)}</small><div class="mem-prev-lbox">${U.escapeHtml(pf.reason || "")}</div></div></div></div>
+        <div class="mem-prev-fields"><div class="mem-prev-frow"><div class="mem-prev-f nks-u-01"><small>${U.escapeHtml(pv.lblReason)}</small><div class="mem-prev-lbox">${U.escapeHtml(pf.reason || "")}</div></div></div></div>
         <div class="mem-prev-legal">
           <div>☐ ${U.escapeHtml(pv.chkWdConf)}</div>
           <small>${U.escapeHtml(pv.age15Note)}</small>
@@ -947,7 +947,7 @@
                 <input type="text" id="bid-name" class="form-control" required />
               </div>
               <div id="bid-err" class="alert-box alert-error" style="display:none;"></div>
-              <button type="submit" class="btn btn-primary" style="width:100%;">🔐 ${U.escapeHtml(U.tMain("btnBankIdLogin"))}</button>
+              <button type="submit" class="btn btn-primary nks-u-09">🔐 ${U.escapeHtml(U.tMain("btnBankIdLogin"))}</button>
             </form>
           `}
 
@@ -1007,11 +1007,11 @@
     const childrenHtml = ms.familyChildrenDraft.map((ch, idx) => `
       <div style="border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;background:var(--surface-soft);">
         <div class="form-grid-2">
-          <div class="form-group" style="margin:0;"><label>${U.escapeHtml(U.tMain("lblFirstName"))}</label><input type="text" class="form-control ch-fn" data-idx="${idx}" value="${U.escapeHtml(ch.firstName)}" required /></div>
-          <div class="form-group" style="margin:0;"><label>${U.escapeHtml(U.tMain("lblFnr"))}</label><input type="text" class="form-control ch-fnr" data-idx="${idx}" maxlength="11" value="${U.escapeHtml(ch.fnr)}" placeholder="DDMMYYXXXXX" required /></div>
+          <div class="form-group nks-u-03"><label>${U.escapeHtml(U.tMain("lblFirstName"))}</label><input type="text" class="form-control ch-fn" data-idx="${idx}" value="${U.escapeHtml(ch.firstName)}" required /></div>
+          <div class="form-group nks-u-03"><label>${U.escapeHtml(U.tMain("lblFnr"))}</label><input type="text" class="form-control ch-fnr" data-idx="${idx}" maxlength="11" value="${U.escapeHtml(ch.fnr)}" placeholder="DDMMYYXXXXX" required /></div>
         </div>
         <div class="ch-age-msg" data-idx="${idx}" style="font-size:0.8rem;margin-top:6px;"></div>
-        <button type="button" class="btn btn-danger btn-sm ch-remove" data-idx="${idx}" style="margin-top:6px;">${U.escapeHtml(U.tMain("btnDelete"))}</button>
+        <button type="button" class="btn btn-danger btn-sm ch-remove nks-u-05" data-idx="${idx}">${U.escapeHtml(U.tMain("btnDelete"))}</button>
       </div>
     `).join("");
 
@@ -1024,7 +1024,7 @@
         <button type="button" class="btn btn-outline btn-sm" id="btn-bid-logout">${U.escapeHtml(U.tMain("btnBankIdLogout"))}</button>
       </div>
 
-      <h4 style="margin:0 0 10px;">${U.escapeHtml(U.tMain("memberActionChoose"))}</h4>
+      <h4 class="nks-u-33">${U.escapeHtml(U.tMain("memberActionChoose"))}</h4>
       <div class="admin-tabs">
         <button type="button" class="admin-tab-btn ${ms.membershipActionTab === "register" ? "active" : ""}" data-mem-tab="register">${U.escapeHtml(U.tMain("tabRegisterMember"))}</button>
         <button type="button" class="admin-tab-btn ${ms.membershipActionTab === "withdraw" ? "active" : ""}" data-mem-tab="withdraw">${U.escapeHtml(U.tMain("tabWithdrawMember"))}</button>
@@ -1038,7 +1038,7 @@
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblFnr"))} *</label><input type="text" id="mr-fnr" class="form-control" dir="ltr" value="${U.escapeHtml(maskFnrDisplay(ms.bankIdSession.fnr))}" readonly required /></div>
             <div class="form-group"><label>${U.escapeHtml(MP.appDate)}</label><input type="date" id="mr-date" class="form-control" value="${U.escapeHtml(getTodayHarstadISO())}" readonly required /></div>
             <div class="form-group"><label>${U.escapeHtml(MP.nat)}</label><input type="text" id="mr-nat" class="form-control" placeholder="${U.escapeHtml(MP.natPh)}" required /></div>
-            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblPhone"))} *</label><input type="tel" id="mr-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="+47 ..." required /></div>
+            <div class="form-group"><label>${U.escapeHtml(U.tMain("lblPhone"))} *</label><input type="tel" id="mr-phone" class="form-control nks-u-06" dir="ltr" placeholder="+47 ..." required /></div>
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblEmail"))} *</label><input type="email" id="mr-email" class="form-control" required /></div>
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblAddress"))} *</label><input type="text" id="mr-addr" class="form-control" required /></div>
           </div>
@@ -1047,12 +1047,12 @@
           <h4 style="margin:0 0 6px;color:var(--andalus-deep);">${U.escapeHtml(U.tMain("lblFamilySection"))}</h4>
           <div class="alert-box alert-warn" style="font-size:0.83rem;">⚠️ ${U.escapeHtml(U.tMain("lblAge18Rule"))}</div>
           <div id="children-list-wrap">${childrenHtml}</div>
-          <button type="button" class="btn btn-outline btn-sm" id="btn-add-child" style="margin-bottom:14px;">${U.escapeHtml(U.tMain("btnAddChild"))}</button>
+          <button type="button" class="btn btn-outline btn-sm nks-u-19" id="btn-add-child">${U.escapeHtml(U.tMain("btnAddChild"))}</button>
 
           <div id="mr-confirm-box" class="alert-box alert-warn" style="display:none;margin-bottom:12px;"></div>
           <div id="mr-msg" style="display:none;margin-bottom:12px;"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="submit" id="btn-mr-prepare" class="btn btn-primary" style="flex:1;">${U.escapeHtml(U.tMain("btnSubmitMember"))}</button>
+          <div class="nks-u-10">
+            <button type="submit" id="btn-mr-prepare" class="btn btn-primary nks-u-01">${U.escapeHtml(U.tMain("btnSubmitMember"))}</button>
             <button type="button" id="btn-mr-confirm-final" class="btn btn-gold" style="display:none;flex:1;">✅ ${U.escapeHtml(MP.confirmRegBtn)}</button>
           </div>
         </form>
@@ -1070,8 +1070,8 @@
           </div>
           <div id="mw-confirm-box" class="alert-box alert-warn" style="display:none;margin-bottom:12px;"></div>
           <div id="mw-msg" style="display:none;margin-bottom:12px;"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="submit" id="btn-mw-prepare" class="btn btn-danger" style="flex:1;">${U.escapeHtml(U.tMain("btnSubmitWithdraw"))}</button>
+          <div class="nks-u-10">
+            <button type="submit" id="btn-mw-prepare" class="btn btn-danger nks-u-01">${U.escapeHtml(U.tMain("btnSubmitWithdraw"))}</button>
             <button type="button" id="btn-mw-confirm-final" class="btn btn-gold" style="display:none;flex:1;">✅ ${U.escapeHtml(MP.confirmWBtn)}</button>
           </div>
         </form>
@@ -1319,7 +1319,7 @@
       </div>`;
 
     const channelTabsHtml = `
-      <div class="admin-tabs mem-channel-tabs" style="margin-bottom:14px;">
+      <div class="admin-tabs mem-channel-tabs nks-u-19">
         <button type="button" class="admin-tab-btn ${activeChan === "paper" ? "active" : ""}" data-mem-chan="paper">${U.escapeHtml(ui.tabPaper)}</button>
         <button type="button" class="admin-tab-btn ${activeChan === "online" ? "active" : ""}" data-mem-chan="online">
           ${U.escapeHtml(ui.tabOnline)} ${isOnlineFrozen ? `<span class="mem-frozen-pill">⏸️ ${U.escapeHtml(ui.frozenTag)}</span>` : ""}
@@ -1369,7 +1369,7 @@
       const pf = prefillState;
       prefillFormHtml = `
         <div class="mem-prefill-box">
-          <div class="alert-box alert-info" style="font-size:0.8rem;margin-bottom:10px;">${U.escapeHtml(ui.prefillPrivNote)}</div>
+          <div class="alert-box alert-info nks-u-49">${U.escapeHtml(ui.prefillPrivNote)}</div>
           <div id="mem-pf-reg-rows">
             ${pf.rows.map((r, ri) => `
               <div class="form-grid-3 mem-pf-row" data-ridx="${ri}" style="margin-bottom:6px;gap:6px;">
@@ -1378,35 +1378,35 @@
                 <input type="text" class="form-control pf-reg-fnr" data-ridx="${ri}" inputmode="numeric" maxlength="11" dir="ltr" placeholder="${U.escapeHtml(ui.colFnr)}" value="${U.escapeHtml(r.fnr || "")}" />
               </div>`).join("")}
           </div>
-          ${pf.rows.length < 8 ? `<button type="button" class="btn btn-outline btn-sm" id="btn-pf-add-row" style="margin-bottom:10px;">${U.escapeHtml(ui.addRowBtn)} (${pf.rows.length}/8)</button>` : ""}
-          <div class="form-grid-2" style="gap:8px;">
-            <div class="form-group" style="margin-bottom:6px;"><label>${U.escapeHtml(ui.lblAddr)}</label><input type="text" id="pf-reg-addr" class="form-control" value="${U.escapeHtml(pf.addr || "")}" /></div>
-            <div class="form-group" style="margin-bottom:6px;"><label>${U.escapeHtml(ui.lblPostnr)}</label><input type="text" id="pf-reg-postnr" class="form-control" inputmode="numeric" maxlength="4" dir="ltr" value="${U.escapeHtml(pf.postnr || "")}" /></div>
-            <div class="form-group" style="margin-bottom:6px;"><label>${U.escapeHtml(ui.lblPoststed)}</label><input type="text" id="pf-reg-poststed" class="form-control" value="${U.escapeHtml(pf.poststed || "")}" /></div>
-            <div class="form-group" style="margin-bottom:6px;"><label>${U.escapeHtml(ui.lblKommune)}</label><input type="text" id="pf-reg-kommune" class="form-control" value="${U.escapeHtml(pf.kommune || "")}" /></div>
-            <div class="form-group" style="margin-bottom:6px;"><label>${U.escapeHtml(ui.lblMob)}</label><input type="tel" id="pf-reg-mob" class="form-control" inputmode="numeric" maxlength="8" dir="ltr" value="${U.escapeHtml(pf.mob || "")}" /></div>
-            <div class="form-group" style="margin-bottom:6px;"><label>${U.escapeHtml(ui.lblEmail)}</label><input type="email" id="pf-reg-email" class="form-control" dir="ltr" value="${U.escapeHtml(pf.email || "")}" /></div>
-            <div class="form-group" style="margin-bottom:6px;"><label>${U.escapeHtml(ui.lblDate)}</label><input type="date" id="pf-reg-date" class="form-control" dir="ltr" value="${U.escapeHtml(pf.date || getTodayHarstadISO())}" /></div>
+          ${pf.rows.length < 8 ? `<button type="button" class="btn btn-outline btn-sm nks-u-08" id="btn-pf-add-row">${U.escapeHtml(ui.addRowBtn)} (${pf.rows.length}/8)</button>` : ""}
+          <div class="form-grid-2 nks-u-50">
+            <div class="form-group nks-u-04"><label>${U.escapeHtml(ui.lblAddr)}</label><input type="text" id="pf-reg-addr" class="form-control" value="${U.escapeHtml(pf.addr || "")}" /></div>
+            <div class="form-group nks-u-04"><label>${U.escapeHtml(ui.lblPostnr)}</label><input type="text" id="pf-reg-postnr" class="form-control" inputmode="numeric" maxlength="4" dir="ltr" value="${U.escapeHtml(pf.postnr || "")}" /></div>
+            <div class="form-group nks-u-04"><label>${U.escapeHtml(ui.lblPoststed)}</label><input type="text" id="pf-reg-poststed" class="form-control" value="${U.escapeHtml(pf.poststed || "")}" /></div>
+            <div class="form-group nks-u-04"><label>${U.escapeHtml(ui.lblKommune)}</label><input type="text" id="pf-reg-kommune" class="form-control" value="${U.escapeHtml(pf.kommune || "")}" /></div>
+            <div class="form-group nks-u-04"><label>${U.escapeHtml(ui.lblMob)}</label><input type="tel" id="pf-reg-mob" class="form-control" inputmode="numeric" maxlength="8" dir="ltr" value="${U.escapeHtml(pf.mob || "")}" /></div>
+            <div class="form-group nks-u-04"><label>${U.escapeHtml(ui.lblEmail)}</label><input type="email" id="pf-reg-email" class="form-control" dir="ltr" value="${U.escapeHtml(pf.email || "")}" /></div>
+            <div class="form-group nks-u-04"><label>${U.escapeHtml(ui.lblDate)}</label><input type="date" id="pf-reg-date" class="form-control" dir="ltr" value="${U.escapeHtml(pf.date || getTodayHarstadISO())}" /></div>
           </div>
-          <button type="button" class="btn btn-outline btn-sm" id="btn-pf-clear" style="margin-top:6px;">${U.escapeHtml(ui.btnClearFields)}</button>
+          <button type="button" class="btn btn-outline btn-sm nks-u-05" id="btn-pf-clear">${U.escapeHtml(ui.btnClearFields)}</button>
         </div>`;
     } else if (isPrefill && docKind === "withdraw") {
       const pf = prefillState;
       prefillFormHtml = `
         <div class="mem-prefill-box">
-          <div class="alert-box alert-info" style="font-size:0.8rem;margin-bottom:10px;">${U.escapeHtml(ui.prefillPrivNote)}</div>
+          <div class="alert-box alert-info nks-u-49">${U.escapeHtml(ui.prefillPrivNote)}</div>
           <div class="form-grid-3" style="gap:8px;margin-bottom:8px;">
             <input type="text" id="pf-wd-fn" class="form-control" placeholder="${U.escapeHtml(ui.colFn)}" value="${U.escapeHtml(pf.fn || "")}" />
             <input type="text" id="pf-wd-ln" class="form-control" placeholder="${U.escapeHtml(ui.colLn)}" value="${U.escapeHtml(pf.ln || "")}" />
             <input type="text" id="pf-wd-fnr" class="form-control" inputmode="numeric" maxlength="11" dir="ltr" placeholder="${U.escapeHtml(ui.colFnr)}" value="${U.escapeHtml(pf.fnr || "")}" />
           </div>
-          <div class="form-grid-2" style="gap:8px;">
-            <div class="form-group" style="margin-bottom:6px;"><label>${U.escapeHtml(ui.lblAddr)}</label><input type="text" id="pf-wd-addr" class="form-control" value="${U.escapeHtml(pf.addr || "")}" /></div>
-            <div class="form-group" style="margin-bottom:6px;"><label>${U.escapeHtml(ui.lblPostnr)}</label><input type="text" id="pf-wd-postnr" class="form-control" inputmode="numeric" maxlength="4" dir="ltr" value="${U.escapeHtml(pf.postnr || "")}" /></div>
-            <div class="form-group" style="margin-bottom:6px;"><label>${U.escapeHtml(ui.lblPoststed)}</label><input type="text" id="pf-wd-poststed" class="form-control" value="${U.escapeHtml(pf.poststed || "")}" /></div>
-            <div class="form-group" style="margin-bottom:6px;"><label>${U.escapeHtml(ui.lblMob)}</label><input type="tel" id="pf-wd-mob" class="form-control" inputmode="numeric" maxlength="8" dir="ltr" value="${U.escapeHtml(pf.mob || "")}" /></div>
-            <div class="form-group" style="margin-bottom:6px;"><label>${U.escapeHtml(ui.lblEmail)}</label><input type="email" id="pf-wd-email" class="form-control" dir="ltr" value="${U.escapeHtml(pf.email || "")}" /></div>
-            <div class="form-group" style="margin-bottom:6px;"><label>${U.escapeHtml(ui.lblDate)}</label><input type="date" id="pf-wd-date" class="form-control" dir="ltr" value="${U.escapeHtml(pf.date || getTodayHarstadISO())}" /></div>
+          <div class="form-grid-2 nks-u-50">
+            <div class="form-group nks-u-04"><label>${U.escapeHtml(ui.lblAddr)}</label><input type="text" id="pf-wd-addr" class="form-control" value="${U.escapeHtml(pf.addr || "")}" /></div>
+            <div class="form-group nks-u-04"><label>${U.escapeHtml(ui.lblPostnr)}</label><input type="text" id="pf-wd-postnr" class="form-control" inputmode="numeric" maxlength="4" dir="ltr" value="${U.escapeHtml(pf.postnr || "")}" /></div>
+            <div class="form-group nks-u-04"><label>${U.escapeHtml(ui.lblPoststed)}</label><input type="text" id="pf-wd-poststed" class="form-control" value="${U.escapeHtml(pf.poststed || "")}" /></div>
+            <div class="form-group nks-u-04"><label>${U.escapeHtml(ui.lblMob)}</label><input type="tel" id="pf-wd-mob" class="form-control" inputmode="numeric" maxlength="8" dir="ltr" value="${U.escapeHtml(pf.mob || "")}" /></div>
+            <div class="form-group nks-u-04"><label>${U.escapeHtml(ui.lblEmail)}</label><input type="email" id="pf-wd-email" class="form-control" dir="ltr" value="${U.escapeHtml(pf.email || "")}" /></div>
+            <div class="form-group nks-u-04"><label>${U.escapeHtml(ui.lblDate)}</label><input type="date" id="pf-wd-date" class="form-control" dir="ltr" value="${U.escapeHtml(pf.date || getTodayHarstadISO())}" /></div>
           </div>
           <div style="font-size:0.82rem;font-weight:700;margin:8px 0 5px;">${U.escapeHtml(ui.fWdKidsHead)}</div>
           ${pf.kids.map((k, ki) => `
@@ -1415,9 +1415,9 @@
               <input type="text" class="form-control pf-wd-kln" data-kidx="${ki}" placeholder="${U.escapeHtml(ui.colLn)}" value="${U.escapeHtml(k.ln || "")}" />
               <input type="text" class="form-control pf-wd-kfnr" data-kidx="${ki}" inputmode="numeric" maxlength="11" dir="ltr" placeholder="${U.escapeHtml(ui.colFnr)}" value="${U.escapeHtml(k.fnr || "")}" />
             </div>`).join("")}
-          ${pf.kids.length < 4 ? `<button type="button" class="btn btn-outline btn-sm" id="btn-pf-add-kid" style="margin-bottom:8px;">${U.escapeHtml(ui.addRowBtn)} (${pf.kids.length}/4)</button>` : ""}
-          <div class="form-group" style="margin-bottom:6px;"><label>${U.escapeHtml(ui.lblReason)}</label><input type="text" id="pf-wd-reason" class="form-control" value="${U.escapeHtml(pf.reason || "")}" /></div>
-          <button type="button" class="btn btn-outline btn-sm" id="btn-pf-clear" style="margin-top:4px;">${U.escapeHtml(ui.btnClearFields)}</button>
+          ${pf.kids.length < 4 ? `<button type="button" class="btn btn-outline btn-sm nks-u-51" id="btn-pf-add-kid">${U.escapeHtml(ui.addRowBtn)} (${pf.kids.length}/4)</button>` : ""}
+          <div class="form-group nks-u-04"><label>${U.escapeHtml(ui.lblReason)}</label><input type="text" id="pf-wd-reason" class="form-control" value="${U.escapeHtml(pf.reason || "")}" /></div>
+          <button type="button" class="btn btn-outline btn-sm nks-u-25" id="btn-pf-clear">${U.escapeHtml(ui.btnClearFields)}</button>
         </div>`;
     }
 
@@ -1426,11 +1426,11 @@
       ${channelTabsHtml}
 
       <div class="mem-paper-toolbar">
-        <div class="filter-pills" style="margin:0;">
+        <div class="filter-pills nks-u-03">
           <button type="button" class="filter-pill ${docKind === "register" ? "active" : ""}" data-mem-pdoc="register">${U.escapeHtml(ui.docReg)}</button>
           <button type="button" class="filter-pill ${docKind === "withdraw" ? "active" : ""}" data-mem-pdoc="withdraw">${U.escapeHtml(ui.docWd)}</button>
         </div>
-        <div class="filter-pills" style="margin:0;">
+        <div class="filter-pills nks-u-03">
           <button type="button" class="filter-pill ${!isPrefill ? "active" : ""}" data-mem-fmode="blank">${U.escapeHtml(ui.modeBlank)}</button>
           <button type="button" class="filter-pill ${isPrefill ? "active" : ""}" data-mem-fmode="prefill">${U.escapeHtml(ui.modePrefill)}</button>
         </div>
@@ -1438,7 +1438,7 @@
 
       <div class="alert-box alert-info" style="font-size:0.83rem;margin:10px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <span>🇳🇴 ${U.escapeHtml(ui.langRuleNote)}</span>
-        ${lang !== "nb" ? `<button type="button" class="btn btn-outline btn-sm" id="btn-mem-toggle-prev-lang" style="white-space:nowrap;">${U.escapeHtml(ms.membershipPreviewInNo ? ui.togglePrevMine : ui.togglePrevNo)}</button>` : ""}
+        ${lang !== "nb" ? `<button type="button" class="btn btn-outline btn-sm nks-u-02" id="btn-mem-toggle-prev-lang">${U.escapeHtml(ms.membershipPreviewInNo ? ui.togglePrevMine : ui.togglePrevNo)}</button>` : ""}
       </div>
 
       <div class="mem-paper-actions">
@@ -1809,7 +1809,7 @@
     const vx = VIPPS_EXTRA_I18N[B.getLang()] || VIPPS_EXTRA_I18N.nb;
 
     const topTabsHtml = showRecurring ? `
-      <div class="admin-tabs" style="margin-bottom:14px;">
+      <div class="admin-tabs nks-u-19">
         <button type="button" class="admin-tab-btn ${ms.donateActiveTab === "recurring" ? "active" : ""}" data-donate-tab="recurring">${U.escapeHtml(rui.tabRec)}</button>
         <button type="button" class="admin-tab-btn ${ms.donateActiveTab === "onetime" ? "active" : ""}" data-donate-tab="onetime">${U.escapeHtml(rui.tabOne)}</button>
       </div>` : "";
@@ -1827,7 +1827,7 @@
           <p>${U.escapeHtml(rui.heroDesc)}</p>
         </div>
 
-        <div class="form-grid-2" style="margin-bottom:12px;">
+        <div class="form-grid-2 nks-u-07">
           <div>
             <label style="font-weight:800;font-size:0.86rem;color:var(--andalus-deep);display:block;">${U.escapeHtml(rui.chooseAmt)}</label>
             <div class="rec-amt-pills">
@@ -1849,7 +1849,7 @@
         <div class="form-grid-2">
           <!-- Path 1: Instant Bank Standing Order / AvtaleGiro -->
           <div class="board-card" style="border-color:#c99738;">
-            <h4 style="margin:0 0 10px;color:var(--andalus-deep);font-size:0.95rem;">${U.escapeHtml(rui.bankHead)}</h4>
+            <h4 class="nks-u-52">${U.escapeHtml(rui.bankHead)}</h4>
             <div class="rec-copy-row">
               <div><small>${U.escapeHtml(rui.lblAcc)}</small><strong dir="ltr">${U.escapeHtml(bankAcc)}</strong></div>
               <button type="button" class="btn btn-outline btn-sm" data-copy-val="${U.escapeHtml(bankAcc)}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
@@ -1871,9 +1871,9 @@
           </div>
 
           <!-- Path 2: Vipps Faste Betalinger (Recurring API + Direct Link Ready) -->
-          <div class="board-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div class="board-card nks-u-53">
             <div>
-              <h4 style="margin:0 0 10px;color:var(--andalus-deep);font-size:0.95rem;">${U.escapeHtml(rui.vippsHead)}</h4>
+              <h4 class="nks-u-52">${U.escapeHtml(rui.vippsHead)}</h4>
               ${recCfg.vippsRecurringApiUrl ? `
                 <button type="button" id="btn-start-vipps-recurring-api" class="btn" style="width:100%;background:var(--vipps,#ff5b24);color:#fff;font-weight:800;padding:11px 14px;border-radius:10px;">
                   💛 ${U.escapeHtml(rui.vippsBtnLive)} (<span id="rec-vipps-amt-lbl">${ms.recurringAmount}</span> NOK)
@@ -1887,7 +1887,7 @@
                 <div class="alert-box alert-info" style="font-size:0.82rem;line-height:1.6;">${U.escapeHtml(rui.vippsNotActive)}</div>
               `)}
 
-              <div class="rec-copy-row" style="margin-top:10px;">
+              <div class="rec-copy-row nks-u-18">
                 <div><small>${U.escapeHtml(U.tMain("donateVippsLbl"))}</small><strong style="color:var(--vipps);" dir="ltr">${U.escapeHtml(s.vippsNumber || "123456")}</strong></div>
                 <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(s.vippsNumber || "123456")}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
               </div>
@@ -2026,7 +2026,7 @@
     const activeCampaigns = visDon.donationCampaigns === false ? [] : (s.donationCampaigns || []).filter(c => c && c.active !== false);
 
     const campaignsHtml = activeCampaigns.length ? `
-      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${U.escapeHtml(vx.campHead)}</h4>
+      <h4 class="nks-u-20">${U.escapeHtml(vx.campHead)}</h4>
       <div class="don-campaigns-wrap">
         ${activeCampaigns.map(c => {
           const target = Math.max(1, Number(c.targetNok) || 1);
@@ -2047,7 +2047,7 @@
                 <div class="don-prog-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
                   <div class="don-prog-fill" style="width:${pct}%;"></div>
                 </div>
-                <div class="don-camp-meta" style="margin-top:6px;">
+                <div class="don-camp-meta nks-u-05">
                   <span dir="ltr">${formatNokNum(raised)} / ${formatNokNum(target)} NOK</span>
                   ${cIsUrl
                     ? `<a href="${safeHref(cVipps)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="background:var(--vipps);color:#fff;padding:3px 9px;font-size:0.74rem;">${U.escapeHtml(vx.open)}</a>`
@@ -2067,8 +2067,8 @@
     body.innerHTML = `
       ${topTabsHtml}
       ${zkPrefillHtml}
-      <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=12.11" alt="Vipps" width="66" height="66" loading="lazy" decoding="async" style="width:66px;height:66px;margin:0 auto 6px;" />
+      <div class="nks-u-39">
+        <img src="images/icon-vipps.png?v=12.12" alt="Vipps" width="66" height="66" loading="lazy" decoding="async" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -2077,16 +2077,16 @@
 
       <div class="form-grid-2">
         <div class="board-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="nks-u-54">
             <div>
-              <div style="font-size:0.82rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateVippsLbl"))}</div>
+              <div class="nks-u-55">${U.escapeHtml(U.tMain("donateVippsLbl"))}</div>
               <strong style="font-size:1.35rem;color:var(--vipps);" dir="ltr">${U.escapeHtml(s.vippsNumber || "123456")}</strong>
             </div>
             <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(s.vippsNumber || "123456")}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
           </div>
           ${vippsCode ? `
             <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <div style="min-width:0;flex:1;">
+              <div class="nks-u-23">
                 <div style="font-size:0.8rem;color:var(--ink-muted);">${U.escapeHtml(vx.code)}</div>
                 <code style="font-size:0.88rem;color:var(--andalus-deep);word-break:break-all;font-weight:700;" dir="ltr">${U.escapeHtml(vippsCode)}</code>
               </div>
@@ -2098,10 +2098,10 @@
           ${s.vippsQrImage ? `<div style="text-align:center;margin-top:12px;"><img src="${U.escapeHtml(U.safeMediaUrl ? U.safeMediaUrl(s.vippsQrImage) : s.vippsQrImage)}" alt="Vipps QR" width="165" height="165" loading="lazy" decoding="async" style="width:165px;height:165px;object-fit:contain;margin:0 auto;border:1px solid var(--border);border-radius:10px;" /></div>` : ""}
         </div>
 
-        <div class="board-card" style="display:flex;flex-direction:column;justify-content:space-between;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div class="board-card nks-u-53">
+          <div class="nks-u-54">
             <div>
-              <div style="font-size:0.82rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateBankLbl"))}</div>
+              <div class="nks-u-55">${U.escapeHtml(U.tMain("donateBankLbl"))}</div>
               <strong style="font-size:1.15rem;color:var(--andalus-deep);" dir="ltr">${U.escapeHtml(s.bankAccount || "4750.00.00000")}</strong>
             </div>
             <button type="button" class="btn btn-outline btn-sm" data-copy-val="${U.escapeHtml(s.bankAccount || "4750.00.00000")}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>

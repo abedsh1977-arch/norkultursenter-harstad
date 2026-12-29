@@ -555,7 +555,7 @@
         <div style="font-size:0.9rem;line-height:1.7;">
           <div><strong>${U.escapeHtml(coord)}</strong></div>
           <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:4px;">
-            ${phone ? `<span>${U.escapeHtml(j.phoneLbl)} <a href="tel:${U.escapeHtml(phone)}" dir="ltr" style="direction:ltr;unicode-bidi:isolate;">${U.escapeHtml(phone)}</a></span>` : ""}
+            ${phone ? `<span>${U.escapeHtml(j.phoneLbl)} <a href="tel:${U.escapeHtml(phone)}" dir="ltr" class="nks-u-13">${U.escapeHtml(phone)}</a></span>` : ""}
             <span>${U.escapeHtml(j.emailLbl)} <a href="mailto:${U.escapeHtml(email)}" dir="ltr">${U.escapeHtml(email)}</a></span>
           </div>
         </div>
@@ -581,7 +581,7 @@
       bodyHtml: `
         <p style="font-weight:800;margin:0 0 8px;">${U.escapeHtml(j.contactHead)}: ${U.escapeHtml(coord)} | <span dir="ltr">${U.escapeHtml(phone)}</span> | <span dir="ltr">${U.escapeHtml(email)}</span></p>
         ${cemNote ? `<p style="font-size:9.2pt;margin:0 0 10px;"><strong>${U.escapeHtml(j.cemHead)}:</strong> ${U.escapeHtml(cemNote)}</p>` : ""}
-        ${j.steps.map(st => `<div class="doc-a4-item" style="margin-bottom:9px;font-size:9.5pt;"><strong>${U.escapeHtml(st.t)}</strong><div style="color:#333;margin-top:2px;">${U.escapeHtml(st.d)}</div></div>`).join("")}`,
+        ${j.steps.map(st => `<div class="doc-a4-item" style="margin-bottom:9px;font-size:9.5pt;"><strong>${U.escapeHtml(st.t)}</strong><div class="nks-u-61">${U.escapeHtml(st.d)}</div></div>`).join("")}`,
       directUrl: `${getSiteOriginUrl()}?open=janazah`,
       isRtl
     });
@@ -816,11 +816,11 @@
             </div>
             <div class="form-group">
               <label for="ct-phone">${U.escapeHtml(ct.phone)}</label>
-              <input type="tel" id="ct-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.phonePh)}" required />
+              <input type="tel" id="ct-phone" class="form-control nks-u-06" dir="ltr" placeholder="${U.escapeHtml(ct.phonePh)}" required />
             </div>
             <div class="form-group">
               <label for="ct-email">${U.escapeHtml(ct.email)}</label>
-              <input type="email" id="ct-email" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.emailPh)}" required />
+              <input type="email" id="ct-email" class="form-control nks-u-06" dir="ltr" placeholder="${U.escapeHtml(ct.emailPh)}" required />
             </div>
             <div class="form-group">
               <label for="ct-subject">${U.escapeHtml(ct.subject)}</label>
@@ -835,11 +835,11 @@
             <textarea id="ct-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.msgPh)}" required></textarea>
           </div>
           <div id="ct-feedback" style="display:none;margin-bottom:10px;"></div>
-          <button type="submit" id="btn-ct-submit" class="btn btn-primary" style="width:100%;">✉️ ${U.escapeHtml(ct.sendMsgBtn)}</button>
+          <button type="submit" id="btn-ct-submit" class="btn btn-primary nks-u-09">✉️ ${U.escapeHtml(ct.sendMsgBtn)}</button>
         </form>`;
     } else if (B.getContactTab() === "help") {
       formHtml = `
-        <div class="alert-box alert-warn" style="font-size:0.84rem;">🔒 ${U.escapeHtml(ct.helpNote)}</div>
+        <div class="alert-box alert-warn nks-u-15">🔒 ${U.escapeHtml(ct.helpNote)}</div>
         <form id="help-request-form" novalidate>
           ${hpHtml}
           <div class="form-grid-2">
@@ -849,11 +849,11 @@
             </div>
             <div class="form-group">
               <label for="hlp-phone">${U.escapeHtml(ct.phone)}</label>
-              <input type="tel" id="hlp-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.phonePh)}" required />
+              <input type="tel" id="hlp-phone" class="form-control nks-u-06" dir="ltr" placeholder="${U.escapeHtml(ct.phonePh)}" required />
             </div>
             <div class="form-group">
               <label for="hlp-email">${U.escapeHtml(ct.email)}</label>
-              <input type="email" id="hlp-email" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.emailPh)}" required />
+              <input type="email" id="hlp-email" class="form-control nks-u-06" dir="ltr" placeholder="${U.escapeHtml(ct.emailPh)}" required />
             </div>
             <div class="form-group">
               <label for="hlp-type">${U.escapeHtml(ct.helpType)}</label>
@@ -868,11 +868,11 @@
             <textarea id="hlp-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.helpPh)}" required></textarea>
           </div>
           <div id="hlp-feedback" style="display:none;margin-bottom:10px;"></div>
-          <button type="submit" id="btn-hlp-submit" class="btn btn-gold" style="width:100%;">🤝 ${U.escapeHtml(ct.sendHelpBtn)}</button>
+          <button type="submit" id="btn-hlp-submit" class="btn btn-gold nks-u-09">🤝 ${U.escapeHtml(ct.sendHelpBtn)}</button>
         </form>`;
     } else if (B.getContactTab() === "membership") {
       formHtml = `
-        <div class="alert-box alert-info" style="font-size:0.84rem;">🪪 ${U.escapeHtml(ctr.memNote)}</div>
+        <div class="alert-box alert-info nks-u-15">🪪 ${U.escapeHtml(ctr.memNote)}</div>
         <form id="membership-contact-form" novalidate>
           ${hpHtml}
           <div class="form-grid-2">
@@ -882,11 +882,11 @@
             </div>
             <div class="form-group">
               <label for="memc-phone">${U.escapeHtml(ct.phone)}</label>
-              <input type="tel" id="memc-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.phonePh)}" required />
+              <input type="tel" id="memc-phone" class="form-control nks-u-06" dir="ltr" placeholder="${U.escapeHtml(ct.phonePh)}" required />
             </div>
             <div class="form-group">
               <label for="memc-email">${U.escapeHtml(ct.email)}</label>
-              <input type="email" id="memc-email" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.emailPh)}" required />
+              <input type="email" id="memc-email" class="form-control nks-u-06" dir="ltr" placeholder="${U.escapeHtml(ct.emailPh)}" required />
             </div>
             <div class="form-group">
               <label for="memc-type">${U.escapeHtml(ctr.memType)}</label>
@@ -901,11 +901,11 @@
             <textarea id="memc-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.msgPh)}" required></textarea>
           </div>
           <div id="memc-feedback" style="display:none;margin-bottom:10px;"></div>
-          <button type="submit" id="btn-memc-submit" class="btn btn-primary" style="width:100%;">🪪 ${U.escapeHtml(ctr.sendMemBtn)}</button>
+          <button type="submit" id="btn-memc-submit" class="btn btn-primary nks-u-09">🪪 ${U.escapeHtml(ctr.sendMemBtn)}</button>
         </form>`;
     } else {
       formHtml = `
-        <div class="alert-box alert-info" style="font-size:0.84rem;">💡 ${U.escapeHtml(ct.sugNote)}</div>
+        <div class="alert-box alert-info nks-u-15">💡 ${U.escapeHtml(ct.sugNote)}</div>
         <form id="suggestion-send-form" novalidate>
           ${hpHtml}
           <div class="form-grid-2">
@@ -915,11 +915,11 @@
             </div>
             <div class="form-group">
               <label for="sug-phone">${U.escapeHtml(ct.phone)}</label>
-              <input type="tel" id="sug-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.phonePh)}" required />
+              <input type="tel" id="sug-phone" class="form-control nks-u-06" dir="ltr" placeholder="${U.escapeHtml(ct.phonePh)}" required />
             </div>
             <div class="form-group">
               <label for="sug-email">${U.escapeHtml(ct.email)}</label>
-              <input type="email" id="sug-email" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="${U.escapeHtml(ct.emailPh)}" required />
+              <input type="email" id="sug-email" class="form-control nks-u-06" dir="ltr" placeholder="${U.escapeHtml(ct.emailPh)}" required />
             </div>
             <div class="form-group">
               <label for="sug-area">${U.escapeHtml(ct.sugArea)}</label>
@@ -938,7 +938,7 @@
             <textarea id="sug-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.sugDescPh)}" required></textarea>
           </div>
           <div id="sug-feedback" style="display:none;margin-bottom:10px;"></div>
-          <button type="submit" id="btn-sug-submit" class="btn btn-primary" style="width:100%;">💡 ${U.escapeHtml(ct.sendSugBtn)}</button>
+          <button type="submit" id="btn-sug-submit" class="btn btn-primary nks-u-09">💡 ${U.escapeHtml(ct.sendSugBtn)}</button>
         </form>`;
     }
 

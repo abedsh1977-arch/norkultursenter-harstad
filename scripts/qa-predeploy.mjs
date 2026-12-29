@@ -588,7 +588,7 @@ try {
 }
 
 
-// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.11)
+// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.12)
 try {
   const aaCode = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
   if (!/"BDI"/.test(aaCode)) {
@@ -617,7 +617,7 @@ for (const htmlRel of ['index.html', 'greetings.html']) {
 }
 
 
-// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.11)
+// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.12)
 try {
   const swTxt = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   if (!/AbortController/.test(swTxt) || !/docs.+pdf/i.test(swTxt)) {
@@ -637,6 +637,35 @@ try {
   }
 } catch (e) {
   errors.push(`Check #23 Phase 2 performance guard failed: ${e.message}`);
+}
+
+
+// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.12)
+try {
+  const stTxt = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
+  const prTxt = fs.readFileSync(path.join(ROOT, 'css/print.css'), 'utf8');
+  if (!/--gold-ink\s*:\s*#8a6110/i.test(stTxt) || !/min-width:\s*44px/i.test(stTxt)) {
+    errors.push('Check #24 failed: css/styles.css missing WCAG 2.2 --gold-ink AA token or 44px mobile touch targets!');
+  }
+  if (!/color-scheme:\s*light\s*!important/i.test(prTxt) || !/break-inside:\s*avoid/i.test(prTxt)) {
+    errors.push('Check #24 failed: css/print.css missing dark-mode color-scheme:light override or break-inside:avoid guard!');
+  }
+  const pubMods = [
+    'js/app.js', 'js/mod-membership-donate.js', 'js/mod-encyclopedia.js',
+    'js/mod-ramadan.js', 'js/mod-mosque.js', 'js/mod-harstad-guide.js',
+    'js/mod-contact-janazah.js', 'js/interactive-guides.js', 'js/mod-zakat.js',
+    'js/mod-quran-reader.js', 'js/greetings-page.js', 'js/pwa-install.js'
+  ];
+  let pubInlineTotal = 0;
+  for (const pm of pubMods) {
+    const c = fs.readFileSync(path.join(ROOT, pm), 'utf8');
+    pubInlineTotal += (c.match(/\sstyle="[^"]*"/g) || []).length;
+  }
+  if (pubInlineTotal > 360) {
+    errors.push(`Check #24 failed: public JS inline style count regressed to ${pubInlineTotal} (budget <= 360)!`);
+  }
+} catch (e) {
+  errors.push(`Check #24 Phase 3 UI/Print guard failed: ${e.message}`);
 }
 
 if (errors.length) {

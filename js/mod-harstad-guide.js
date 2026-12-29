@@ -616,9 +616,9 @@
                   <h4>${U.escapeHtml(item.title)}</h4>
                   <span class="hg-badge">${U.escapeHtml(item.badge)}</span>
                 </div>
-                <p style="margin-top:6px;">${U.escapeHtml(item.desc)}</p>
+                <p class="nks-u-05">${U.escapeHtml(item.desc)}</p>
               </div>
-              <a href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.openBtn)}</a>
+              <a href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm nks-u-11">${U.escapeHtml(g.openBtn)}</a>
             </div>
           `).join("")}
         </div>`;
@@ -632,11 +632,11 @@
                   <h4>${U.escapeHtml(item.title)}</h4>
                   <span class="hg-badge ${item.green ? "is-green" : (item.gold ? "is-gold" : "")}">${U.escapeHtml(item.badge)}</span>
                 </div>
-                <p style="margin-top:6px;">${U.escapeHtml(item.desc)}</p>
+                <p class="nks-u-05">${U.escapeHtml(item.desc)}</p>
               </div>
               ${item.modal
-                ? `<button type="button" class="btn btn-gold btn-sm" style="align-self:flex-start;" data-modal="${item.modal}">${U.escapeHtml(g.quranBtn)}</button>`
-                : `<a href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.openBtn)}</a>`}
+                ? `<button type="button" class="btn btn-gold btn-sm nks-u-11" data-modal="${item.modal}">${U.escapeHtml(g.quranBtn)}</button>`
+                : `<a href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nks-u-11">${U.escapeHtml(g.openBtn)}</a>`}
             </div>
           `).join("")}
         </div>`;
@@ -655,8 +655,8 @@
       const origin = getSiteOriginUrl();
 
       tabContentHtml = `
-        <div class="alert-box alert-success" style="font-size:0.85rem;margin-bottom:10px;">${U.escapeHtml(g.lsIntro)}</div>
-        <div class="filter-pills" style="margin-bottom:10px;">
+        <div class="alert-box alert-success nks-u-22">${U.escapeHtml(g.lsIntro)}</div>
+        <div class="filter-pills nks-u-08">
           <button type="button" class="filter-pill ${B.getHarstadFilter() === "all" ? "active" : ""}" data-ls-filter="all">${U.escapeHtml(g.lsAll)} (${allLeisure.length})</button>
           <button type="button" class="filter-pill ${B.getHarstadFilter() === "park" ? "active" : ""}" data-ls-filter="park">${U.escapeHtml(g.lsPark)}</button>
           <button type="button" class="filter-pill ${B.getHarstadFilter() === "beach" ? "active" : ""}" data-ls-filter="beach">${U.escapeHtml(g.lsBeach)}</button>
@@ -683,7 +683,7 @@
                   </div>
                   ${item.address ? `<div style="font-size:0.78rem;font-weight:700;color:var(--andalus-royal);margin-top:4px;">📍 ${U.escapeHtml(item.address)}</div>` : ""}
                   ${item.phone ? `<div style="font-size:0.78rem;font-weight:700;color:var(--andalus-deep);margin-top:2px;">📞 <a href="tel:${U.escapeHtml(item.phone.replace(/\s+/g, ""))}" dir="ltr" style="direction:ltr;unicode-bidi:isolate;color:inherit;text-decoration:underline;">${U.escapeHtml(item.phone)}</a></div>` : ""}
-                  <p style="margin-top:6px;">${U.escapeHtml(noteTxt)}</p>
+                  <p class="nks-u-05">${U.escapeHtml(noteTxt)}</p>
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
                   <a href="${safeHref(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${U.escapeHtml(g.mapBtn)}</a>
@@ -707,9 +707,9 @@
                     <span class="hg-badge is-green">${U.escapeHtml(tLbl)}</span>
                   </div>
                   ${h.address ? `<div style="font-size:0.79rem;font-weight:700;color:var(--andalus-royal);margin-top:4px;">📍 ${U.escapeHtml(h.address)}</div>` : ""}
-                  <p style="margin-top:6px;">${U.escapeHtml(U.pickLang(h.note, B.getLang()))}</p>
+                  <p class="nks-u-05">${U.escapeHtml(U.pickLang(h.note, B.getLang()))}</p>
                 </div>
-                <a href="${safeHref(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.mapBtn)}</a>
+                <a href="${safeHref(mapHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm nks-u-11">${U.escapeHtml(g.mapBtn)}</a>
               </div>`;
           }).join("")}
         </div>
@@ -719,7 +719,7 @@
       try { ncSaved = JSON.parse(localStorage.getItem("nks_hg_newcomer_v1") || "{}"); } catch {}
       const doneCnt = (hgPlus.ncSteps || []).filter(st => ncSaved[st.id]).length;
       tabContentHtml = `
-        <div class="alert-box alert-info" style="font-size:0.86rem;margin-bottom:12px;">
+        <div class="alert-box alert-info nks-u-56">
           <strong>${U.escapeHtml(hgPlus.ncTitle)}</strong> (${doneCnt}/${(hgPlus.ncSteps || []).length})<br/>
           <span>${U.escapeHtml(hgPlus.ncSub)}</span>
         </div>
@@ -733,12 +733,12 @@
                   <p style="margin:0;font-size:0.86rem;">${U.escapeHtml(st.d)}</p>
                 </div>
               </label>
-              ${st.url ? `<a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.openBtn)}</a>` : ""}
+              ${st.url ? `<a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm nks-u-11">${U.escapeHtml(g.openBtn)}</a>` : ""}
             </div>`).join("")}
         </div>`;
     } else if (B.getHarstadTab() === "rights") {
       tabContentHtml = `
-        <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${U.escapeHtml(hgPlus.rtTitle)}</h4>
+        <h4 class="nks-u-20">${U.escapeHtml(hgPlus.rtTitle)}</h4>
         <div class="hg-grid" style="margin-bottom:16px;">
           ${(hgPlus.rtCards || []).map(c => `
             <div class="hg-card">
@@ -747,11 +747,11 @@
                   <h4>${U.escapeHtml(c.t)}</h4>
                   <span class="hg-badge is-gold">${U.escapeHtml(c.badge)}</span>
                 </div>
-                <p style="margin-top:6px;">${U.escapeHtml(c.d)}</p>
+                <p class="nks-u-05">${U.escapeHtml(c.d)}</p>
               </div>
             </div>`).join("")}
         </div>
-        <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${U.escapeHtml(hgPlus.rtLettersHead)}</h4>
+        <h4 class="nks-u-20">${U.escapeHtml(hgPlus.rtLettersHead)}</h4>
         <div class="hg-letters-grid">
           <div class="hg-letter-card">
             <div class="hg-letter-head">
@@ -770,8 +770,8 @@
         </div>`;
     } else if (B.getHarstadTab() === "arctic") {
       tabContentHtml = `
-        <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${U.escapeHtml(hgPlus.arcTitle)}</h4>
-        <div class="hg-grid" style="margin-bottom:14px;">
+        <h4 class="nks-u-20">${U.escapeHtml(hgPlus.arcTitle)}</h4>
+        <div class="hg-grid nks-u-19">
           ${(hgPlus.arcCards || []).map(c => `
             <div class="hg-card">
               <div>
@@ -779,7 +779,7 @@
                   <h4>${U.escapeHtml(c.t)}</h4>
                   <span class="hg-badge is-green">${U.escapeHtml(c.badge)}</span>
                 </div>
-                <p style="margin-top:6px;">${U.escapeHtml(c.d)}</p>
+                <p class="nks-u-05">${U.escapeHtml(c.d)}</p>
               </div>
             </div>`).join("")}
         </div>
@@ -812,13 +812,13 @@
           </div>
           <div class="hg-actions" style="margin-top:10px;padding-top:10px;border-top:1px dashed #dec07c;">
             <a href="${safeHref(dsbPdf.path)}" download="${U.escapeHtml(dsbPdf.filename)}" class="btn btn-primary btn-sm" aria-label="${U.escapeHtml(eb.cta)}">
-              <img src="images/icon-bylaws.png?v=12.11" class="btn-ico-inline" alt="" width="18" height="18" loading="lazy" decoding="async" />
+              <img src="images/icon-bylaws.png?v=12.12" class="btn-ico-inline" alt="" width="18" height="18" loading="lazy" decoding="async" />
               <span>${U.escapeHtml(eb.cta)}</span>
             </a>
             <button type="button" class="btn-wa-share" data-wa-text="${U.escapeHtml(waPrepText)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
           </div>
         </div>
-        <h4 style="margin:16px 0 6px;color:var(--nks-danger-ink);font-size:0.95rem;">${U.escapeHtml(g.emHead)}</h4>
+        <h4 class="nks-u-62">${U.escapeHtml(g.emHead)}</h4>
         <div class="hg-emergency-strip">
           <div class="hg-em-box"><span class="hg-em-num">110</span><span class="hg-em-lbl">🚒 ${U.escapeHtml(g.emFire)}</span></div>
           <div class="hg-em-box"><span class="hg-em-num">112</span><span class="hg-em-lbl">🚓 ${U.escapeHtml(g.emPol)}</span></div>
@@ -837,11 +837,11 @@
                 </div>
                 <p style="margin-top:6px;white-space:pre-line;">${U.escapeHtml(item.desc)}</p>
               </div>
-              ${item.url ? `<a href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="align-self:flex-start;">${U.escapeHtml(g.openBtn)}</a>` : ""}
+              ${item.url ? `<a href="${safeHref(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm nks-u-11">${U.escapeHtml(g.openBtn)}</a>` : ""}
             </div>
           `).join("")}
         </div>
-        <h4 style="margin:16px 0 6px;color:var(--nks-danger-ink);font-size:0.95rem;">${U.escapeHtml(g.emHead)}</h4>
+        <h4 class="nks-u-62">${U.escapeHtml(g.emHead)}</h4>
         <div class="hg-emergency-strip">
           <div class="hg-em-box"><span class="hg-em-num">110</span><span class="hg-em-lbl">🚒 ${U.escapeHtml(g.emFire)}</span></div>
           <div class="hg-em-box"><span class="hg-em-num">112</span><span class="hg-em-lbl">🚓 ${U.escapeHtml(g.emPol)}</span></div>
@@ -853,7 +853,7 @@
 
 
     body.innerHTML = `
-      <p class="alert-box alert-info" style="font-size:0.87rem;">${U.escapeHtml(g.intro)}</p>
+      <p class="alert-box alert-info nks-u-63">${U.escapeHtml(g.intro)}</p>
       <div class="admin-tabs">
         ${hgVis.services !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${B.getHarstadTab() === "services" ? "active" : ""}" data-hg-tab="services">${nksIcoImg("about", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(g.tServ))}</span></button>` : ""}
         ${hgVis.newcomer !== false ? `<button type="button" class="admin-tab-btn admin-tab-ico ${B.getHarstadTab() === "newcomer" ? "active" : ""}" data-hg-tab="newcomer">${nksIcoImg("harstad-guide", "hg-tab-ico")}<span>${U.escapeHtml(stripLeadingEmoji(hgPlus.tNewcomer))}</span></button>` : ""}

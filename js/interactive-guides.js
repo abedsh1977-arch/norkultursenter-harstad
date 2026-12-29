@@ -9,7 +9,7 @@
    language or automatic CC subtitles, strictly CSP-safe (zero inline handlers).
    ========================================================================== */
 (function () {
-  const VERSION_TAG = "?v=12.11";
+  const VERSION_TAG = "?v=12.12";
   const IG_BOOKLET_LBL_9 = {
     nb: "📖 A4-hefte",
     en: "📖 A4 Booklet",
@@ -510,7 +510,7 @@
             <strong>${esc(ui.meaningLbl)}</strong>
             <span>${esc(ui.shahadahMeaning)}</span>
           </div>
-          <div style="margin-top:10px;">
+          <div class="nks-u-18">
             <button type="button" class="btn btn-gold btn-sm ig-speak-btn" data-ig-speak="${esc(shahadahAr)}">${esc(ui.listenBtn)}</button>
           </div>
         </div>
@@ -580,7 +580,7 @@
         <div class="ig-arabic-display is-step" dir="rtl" lang="ar">${esc(st.arabic)}</div>
         ${st.translit ? `<div class="ig-translit-row"><strong>${esc(ui.translitLbl)}</strong> <span dir="ltr">${esc(st.translit)}</span></div>` : ""}
         ${st.meaning[lang] ? `<div class="ig-meaning-row"><strong>${esc(ui.meaningLbl)}</strong> <span>${esc(st.meaning[lang])}</span></div>` : ""}
-        <div style="margin-top:8px;">
+        <div class="nks-u-48">
           <button type="button" class="btn btn-gold btn-sm ig-speak-btn" data-ig-speak="${esc(st.arabic.replace(/[﴿﴾۝]/g, ""))}" ${st.audioUrl ? `data-ig-audio="${esc(st.audioUrl)}"` : ""} ${st.fallbackAudioUrl ? `data-ig-fallback="${esc(st.fallbackAudioUrl)}"` : ""}>${esc(ui.listenBtn)}</button>
         </div>
       </div>` : "";
@@ -709,8 +709,8 @@
     if (stepsForPrint.length) {
       const gTitle = activeGuide === "wudu" ? ui.cardWuduTitle : ui.cardPrayerTitle;
       container.dataset.printHtml = `
-        <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;color:#000;">
-          <h2 style="margin:0 0 8px;border-bottom:2px solid #000;padding-bottom:6px;">${esc(gTitle)} — Nor Kultursenter</h2>
+        <div dir="${isRtl ? "rtl" : "ltr"}" class="nks-u-64">
+          <h2 class="nks-u-65">${esc(gTitle)} — Nor Kultursenter</h2>
           ${stepsForPrint.map(s => `
             <div style="margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #bbb;page-break-inside:avoid;">
               <strong>${s.num}. ${esc(s.title[lang] || s.title.nb)}</strong>
@@ -722,8 +722,8 @@
         </div>`;
     } else {
       container.dataset.printHtml = `
-        <div dir="${isRtl ? "rtl" : "ltr"}" style="font-family:Cairo,Plus Jakarta Sans,sans-serif;padding:5mm;color:#000;">
-          <h2 style="margin:0 0 8px;border-bottom:2px solid #000;padding-bottom:6px;">${esc(ui.islamHeroTitle)} — Nor Kultursenter</h2>
+        <div dir="${isRtl ? "rtl" : "ltr"}" class="nks-u-64">
+          <h2 class="nks-u-65">${esc(ui.islamHeroTitle)} — Nor Kultursenter</h2>
           <p>${esc(ui.islamHeroBody)}</p>
           <p dir="rtl" style="font-size:13pt;font-weight:800;margin:8px 0;">أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ</p>
           <p>${esc(ui.shahadahMeaning)}</p>
@@ -799,11 +799,11 @@
         const shahadahAr = "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ";
         const shahadahTr = "Ash-hadu an lā ilāha illallāh, wa ash-hadu anna Muḥammadan rasūlullāh";
         const islamSections = [
-          { title: ui.islamHeroTitle, html: `<p style="margin:0;font-size:9.5pt;line-height:1.72;">${esc(ui.islamHeroBody)}</p>` },
+          { title: ui.islamHeroTitle, html: `<p class="nks-u-66">${esc(ui.islamHeroBody)}</p>` },
           { title: ui.shahadahTitle, html: `<div class="ig-booklet-ar" dir="rtl" lang="ar">${esc(shahadahAr)}</div><div style="font-size:8.6pt;color:#704c0c;font-style:italic;" dir="ltr">${esc(shahadahTr)}</div><p style="margin:5px 0 0;font-size:9.2pt;line-height:1.65;">${esc(ui.shahadahMeaning)}</p>` },
-          { title: ui.islamCondTitle, html: `<p style="margin:0 0 5px;font-size:9.2pt;">${esc(ui.islamCondIntro)}</p><ul style="margin:0;padding-inline-start:18px;font-size:9.2pt;line-height:1.65;">${(ui.islamConds || []).map(c => `<li>${esc(c)}</li>`).join("")}</ul>` },
-          { title: ui.certTitle, html: `<p style="margin:0;font-size:9.5pt;line-height:1.72;">${esc(ui.certBody)}</p>` },
-          { title: ui.day1Title, html: `<ul style="margin:0;padding-inline-start:18px;font-size:9.2pt;line-height:1.65;">${(ui.day1Steps || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>` }
+          { title: ui.islamCondTitle, html: `<p style="margin:0 0 5px;font-size:9.2pt;">${esc(ui.islamCondIntro)}</p><ul class="nks-u-67">${(ui.islamConds || []).map(c => `<li>${esc(c)}</li>`).join("")}</ul>` },
+          { title: ui.certTitle, html: `<p class="nks-u-66">${esc(ui.certBody)}</p>` },
+          { title: ui.day1Title, html: `<ul class="nks-u-67">${(ui.day1Steps || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>` }
         ];
         tocItems = islamSections.map(sec => sec.title);
         bodyHtml = islamSections.map((sec, idx) => `
@@ -826,7 +826,7 @@
       const pTitle = b.dataset.igPosterTitle || "Nor Kultursenter";
       const pr = document.getElementById("print-root");
       if (!pr || !pUrl) return;
-      const posterBody = `<div style="text-align:center;"><img src="${esc(pUrl)}" class="print-poster-img" alt="${esc(pTitle)}" loading="eager" decoding="sync" /></div>`;
+      const posterBody = `<div class="nks-u-14"><img src="${esc(pUrl)}" class="print-poster-img" alt="${esc(pTitle)}" loading="eager" decoding="sync" /></div>`;
       const pHtml = (typeof window.NKS_BUILD_PRINT_LAYOUT === "function")
         ? window.NKS_BUILD_PRINT_LAYOUT({ title: pTitle, bodyHtml: posterBody, directUrl: "https://norkultursenter.no/?open=guides" })
         : `<div style="text-align:center;color:#000;background:#fff;"><h3 style="margin:0 0 4mm;font-size:13pt;">${esc(pTitle)} — Nor Kultursenter</h3>${posterBody}</div>`;
