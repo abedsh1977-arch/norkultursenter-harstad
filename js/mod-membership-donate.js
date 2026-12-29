@@ -148,7 +148,7 @@
 
   // ---- REDESIGNED BALANCED SINGLE-PAGE A4 NORWEGIAN HTML PRINT BUILDER ----
   function buildOfficialNorwegianFormPrintHtml(docKind, prefill) {
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.09";
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.10";
     const pf = prefill || {};
     const nbUi = getMemPaperUi("nb");
     const isWd = docKind === "withdraw";
@@ -167,7 +167,7 @@
           <img src="${U.escapeHtml(logoSrc)}" alt="Nor Kultursenter" class="nks-pf-logo print-keep-color" width="58" height="58" loading="eager" decoding="sync" />
           <div>
             <div class="nks-pf-org">NOR KULTURSENTER</div>
-            <div class="nks-pf-meta">Strandgata 19, 9405 Harstad &nbsp;•&nbsp; Org.nr. 995 361 485 &nbsp;•&nbsp; post@norkultursenter.no &nbsp;•&nbsp; norkultursenter.no</div>
+            <div class="nks-pf-meta" dir="ltr">Strandgata 19, 9405 Harstad &nbsp;•&nbsp; Org.nr. <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi> &nbsp;•&nbsp; post@norkultursenter.no &nbsp;•&nbsp; norkultursenter.no</div>
           </div>
         </div>
         <div class="nks-pf-doc-tag">${isWd ? "UTMELDING" : "INNMELDING"}</div>
@@ -384,7 +384,7 @@
     ctx.lineWidth = 1.4;
     ctx.strokeRect(26, 26, W - 52, H - 52);
 
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.09";
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.10";
     const [logoIm, qrIm] = await Promise.all([
       typeof loadImgForPdfCanvas === "function" ? loadImgForPdfCanvas(logoSrc) : Promise.resolve(null),
       typeof loadImgForPdfCanvas === "function" ? loadImgForPdfCanvas(MEM_FORM_QR_DATA_URL) : Promise.resolve(null)
@@ -404,7 +404,7 @@
     ctx.fillText("NOR KULTURSENTER", tx, y + 6);
     ctx.fillStyle = "#1e293b";
     ctx.font = `600 17px ${fontSans}`;
-    ctx.fillText("Strandgata 19, 9405 Harstad  •  Org.nr. 995 361 485", tx, y + 44);
+    ctx.fillText(U.isolateLtrTokens ? U.isolateLtrTokens("Strandgata 19, 9405 Harstad  •  Org.nr. 995 361 485") : "Strandgata 19, 9405 Harstad  •  Org.nr. 995 361 485", tx, y + 44);
     ctx.font = `500 15.5px ${fontSans}`;
     ctx.fillStyle = "#475569";
     ctx.fillText("post@norkultursenter.no  •  medlem@norkultursenter.no  •  norkultursenter.no", tx, y + 67);
@@ -807,7 +807,7 @@
     const isRtlPrev = ["ar", "ur", "fa", "ps"].includes(viewLang);
     const isWd = docKind === "withdraw";
     const pf = prefill || {};
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.09";
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.10";
 
     const digitsPrev = (val, n) => {
       const clean = String(val || "").replace(/\D/g, "").slice(0, n);
@@ -822,7 +822,7 @@
           <img src="${U.escapeHtml(logoSrc)}" alt="Nor Kultursenter" width="44" height="44" loading="lazy" decoding="async" />
           <div>
             <strong>NOR KULTURSENTER</strong>
-            <div dir="ltr" style="font-size:0.74rem;color:var(--ink-muted);">Strandgata 19, 9405 Harstad • Org.nr. 995 361 485 • post@norkultursenter.no</div>
+            <div dir="ltr" style="font-size:0.74rem;color:var(--ink-muted);">Strandgata 19, 9405 Harstad • Org.nr. <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi> • post@norkultursenter.no</div>
           </div>
         </div>
         <span class="mem-prev-badge">${U.escapeHtml(isWd ? "UTMELDING" : "INNMELDING")}</span>
@@ -1894,7 +1894,7 @@
               ${s.vippsQrImage ? `<div style="text-align:center;margin-top:8px;"><img src="${U.escapeHtml(U.safeMediaUrl ? U.safeMediaUrl(s.vippsQrImage) : s.vippsQrImage)}" alt="Vipps QR" style="width:128px;height:128px;object-fit:contain;margin:0 auto;border:1px solid var(--border);border-radius:10px;" /></div>` : ""}
             </div>
             <div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);font-size:0.79rem;color:var(--ink-muted);">
-              <strong>${U.escapeHtml(U.tMain("footerOrgName"))}</strong> • ${U.escapeHtml(U.tMain("footerOrgNr"))}
+              <strong>${U.escapeHtml(U.tMain("footerOrgName"))}</strong> • ${U.isolateLtrHtml ? U.isolateLtrHtml(U.escapeHtml(U.tMain("footerOrgNr"))) : U.escapeHtml(U.tMain("footerOrgNr"))}
             </div>
           </div>
         </div>
@@ -2068,7 +2068,7 @@
       ${topTabsHtml}
       ${zkPrefillHtml}
       <div style="text-align:center;margin-bottom:14px;">
-        <img src="images/icon-vipps.png?v=12.09" alt="Vipps" width="66" height="66" loading="lazy" decoding="async" style="width:66px;height:66px;margin:0 auto 6px;" />
+        <img src="images/icon-vipps.png?v=12.10" alt="Vipps" width="66" height="66" loading="lazy" decoding="async" style="width:66px;height:66px;margin:0 auto 6px;" />
         <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
@@ -2108,7 +2108,7 @@
           </div>
           <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);font-size:0.82rem;color:var(--ink-muted);">
             <strong>${U.escapeHtml(U.tMain("footerOrgName"))}</strong><br/>
-            ${U.escapeHtml(U.tMain("footerOrgNr"))}
+            ${U.isolateLtrHtml ? U.isolateLtrHtml(U.escapeHtml(U.tMain("footerOrgNr"))) : U.escapeHtml(U.tMain("footerOrgNr"))}
           </div>
         </div>
       </div>

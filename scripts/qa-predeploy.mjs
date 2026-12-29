@@ -587,6 +587,35 @@ try {
   errors.push(`Check #20 SW guard failed: ${e.message}`);
 }
 
+
+// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.10)
+try {
+  const aaCode = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
+  if (!/"BDI"/.test(aaCode)) {
+    errors.push('js/auth-admin.js sanitizeHtml ALLOWED_TAGS is missing "BDI" (would strip LTR org-number isolation)!');
+  }
+  const rtlOrgChecks = [
+    ['js/auth-admin.js', /ar:\s*`<p>[^`]*<bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485<\/bdi>/],
+    ['js/translations.js', /<bdi dir=\"ltr\" class=\"nks-ltr-iso\">995&nbsp;361&nbsp;485<\/bdi>/],
+    ['js/bylaws.js', /<bdi dir=\"ltr\" class=\"nks-ltr-iso\">995&nbsp;361&nbsp;485<\/bdi>/]
+  ];
+  for (const [rf, rx] of rtlOrgChecks) {
+    const content = fs.readFileSync(path.join(ROOT, rf), 'utf8');
+    if (!rx.test(content)) errors.push(`Check #21 failed: ${rf} missing <bdi dir="ltr"> isolation for org.nr. 995 361 485!`);
+  }
+} catch (e) {
+  errors.push(`Check #21 org-number RTL guard failed: ${e.message}`);
+}
+
+// 22. Zero Static Inline style="..." in HTML Pages Guard (v12.10 CSP Hardening)
+for (const htmlRel of ['index.html', 'greetings.html']) {
+  const htmlTxt = fs.readFileSync(path.join(ROOT, htmlRel), 'utf8');
+  const inl = htmlTxt.match(/\sstyle="[^"]*"/g) || [];
+  if (inl.length > 0) {
+    errors.push(`Check #22 failed: ${htmlRel} still contains ${inl.length} inline style="..." attribute(s)!`);
+  }
+}
+
 if (errors.length) {
   console.error('❌ Pre-deploy QA FAILED:\n - ' + errors.join('\n - '));
   process.exit(1);

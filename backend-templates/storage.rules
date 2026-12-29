@@ -1,21 +1,65 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
-    // Nor Kultursenter Harstad — Public Read CDN, Authenticated Admin Upload Only (Max 10 MB, Images & PDFs)
+    // Nor Kultursenter Harstad — Public Read CDN, Verified Active Admin Write/Delete Only (v12.10)
+    // Blocks anonymous/non-admin authenticated writes and blocks SVG/scriptable uploads (image/svg+xml).
+    function isSuperAdmin() {
+      return request.auth != null && (
+        request.auth.token.superAdmin == true ||
+        (request.auth.token.email != null && request.auth.token.email.lower() == 'abedsh1977@gmail.com')
+      );
+    }
+
+    function isActiveAdmin() {
+      return isSuperAdmin() || (
+        request.auth != null && (
+          request.auth.token.admin == true ||
+          (firestore.exists(/databases/(default)/documents/nks_admins/$(request.auth.uid))
+            && firestore.get(/databases/(default)/documents/nks_admins/$(request.auth.uid)).data.active == true)
+        )
+      );
+    }
+
+    function isAllowedFolder(folder) {
+      return folder in [
+        '_health',
+        'news',
+        'news_pdf',
+        'gallery',
+        'greetings',
+        'deals',
+        'mosque',
+        'mosque_pdf',
+        'archive_pdf',
+        'membership_pdf',
+        'quran',
+        'uploads'
+      ];
+    }
+
+    function isSafeMime(ct) {
+      return ct in [
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+        'image/gif',
+        'image/avif',
+        'application/pdf'
+      ];
+    }
+
     match /nks_uploads/{folder}/{fileName} {
       allow read: if true;
-      allow write, delete: if request.auth != null
-        && (
-          request.resource == null
-          || (
-            request.resource.size < 10 * 1024 * 1024
-            && (
-              request.resource.contentType.matches('image/.*')
-              || request.resource.contentType == 'application/pdf'
-            )
-          )
-        );
+      allow delete: if isActiveAdmin() && isAllowedFolder(folder);
+      allow create, update: if isActiveAdmin()
+        && isAllowedFolder(folder)
+        && fileName.size() <= 160
+        && request.resource != null
+        && request.resource.size > 0
+        && request.resource.size < 10 * 1024 * 1024
+        && isSafeMime(request.resource.contentType);
     }
+
     match /{allPaths=**} {
       allow read, write: if false;
     }

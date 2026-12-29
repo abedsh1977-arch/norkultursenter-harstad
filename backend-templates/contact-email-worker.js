@@ -23,7 +23,7 @@ function corsHeaders(origin) {
   return {
     "Access-Control-Allow-Origin": allow,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, X-Idempotency-Key",
     "Vary": "Origin"
   };
 }
@@ -91,12 +91,17 @@ export default {
       });
     }
 
+    const rawIdem = String(request.headers.get("X-Idempotency-Key") || (payload && payload.idempotencyKey) || "").trim();
+    const safeIdem = /^[A-Za-z0-9._:-]{8,128}$/.test(rawIdem) ? rawIdem : "";
+    const resendHeaders = {
+      "Authorization": `Bearer ${apiKey}`,
+      "Content-Type": "application/json"
+    };
+    if (safeIdem) resendHeaders["Idempotency-Key"] = safeIdem;
+
     const mailRes = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: {
-        "Authorization": `Bearer ${apiKey}`,
-        "Content-Type": "application/json"
-      },
+      headers: resendHeaders,
       body: JSON.stringify({
         from: fromAddr,
         to: [targetEmail],

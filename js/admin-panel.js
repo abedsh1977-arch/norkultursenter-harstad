@@ -7,7 +7,7 @@
      - js/admin-cms.js            (Universal Site Text Editor)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_ADMIN = "12.09";
+  window.__NKS_VER_ADMIN = "12.10";
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
@@ -22,7 +22,7 @@
     isDeputyBoardMember, isGenericBoardPlaceholderName, isLoggedIn, isRtlCode, isSafeHttpsUrl,
     isSuperAdmin, logAdminAction, mergeVisibility, normalizeNorwayPhone, openModalById, parseNorwegianFnr,
     pickLang, resetTranslateReport, safeMediaUrl, sanitizeCsvCell, saveStore, setAdminUsers,
-    syncNewsPhotoToGallery, tAdm, tMain, wasRegisteredBefore15, watermarkImgHtml
+    getStorageQuotaMetrics, migrateAllBase64ToCloud, syncNewsPhotoToGallery, tAdm, tMain, wasRegisteredBefore15, watermarkImgHtml
   } = B;
 
 
@@ -35,7 +35,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=12.09" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=12.10" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -615,9 +615,64 @@
           return `<span class="adm-perf-pill ${allOk ? "is-ok" : "is-warn"}">${allOk ? "🔗" : "⚠️"} ${escapeHtml(lblMap[l] || "Links")}: <strong dir="ltr">${lr.ok}/${lr.total}</strong></span>`;
         } catch { return ""; }
       })()}
+      ${(() => {
+        if (typeof getStorageQuotaMetrics !== "function") return "";
+        const m = getStorageQuotaMetrics();
+        const st9 = {
+          nb: { lbl: "Lager", mig: (n) => `☁️ Flytt ${n} Base64`, migrating: "⏳ Flytter...", done: (n, kb) => `✅ ${n} filer flyttet til Cloud Storage (-${kb} KB)`, none: "✅ Ingen Base64-filer igjen.", err: "⚠️ Kunne ikke koble til Cloud Storage. Sjekk Firebase-innlogging." },
+          en: { lbl: "Storage", mig: (n) => `☁️ Migrate ${n} Base64`, migrating: "⏳ Migrating...", done: (n, kb) => `✅ Migrated ${n} files to Cloud Storage (-${kb} KB)`, none: "✅ No Base64 files left.", err: "⚠️ Cloud Storage migration failed. Verify Firebase sign-in." },
+          ar: { lbl: "التخزين", mig: (n) => `☁️ ترحيل ${n} Base64`, migrating: "⏳ جارٍ الترحيل...", done: (n, kb) => `✅ تم ترحيل ${n} ملفاً إلى Cloud Storage (توفير ${kb} KB)`, none: "✅ لا توجد صور Base64 متبقية.", err: "⚠️ تعذّر الترحيل إلى Cloud Storage. تحقّق من اتصال Firebase." },
+          ur: { lbl: "اسٹوریج", mig: (n) => `☁️ ${n} Base64 منتقل کریں`, migrating: "⏳ منتقلی جاری ہے...", done: (n, kb) => `✅ ${n} فائلیں Cloud Storage میں منتقل ہو گئیں (-${kb} KB)`, none: "✅ کوئی Base64 فائل باقی نہیں۔", err: "⚠️ Cloud Storage منتقلی ناکام رہی۔" },
+          fa: { lbl: "حافظه", mig: (n) => `☁️ انتقال ${n} Base64`, migrating: "⏳ در حال انتقال...", done: (n, kb) => `✅ ${n} فایل به Cloud Storage منتقل شد (-${kb} KB)`, none: "✅ هیچ فایل Base64 باقی نمانده است.", err: "⚠️ انتقال به Cloud Storage ناموفق بود." },
+          ps: { lbl: "ذخیره", mig: (n) => `☁️ ${n} Base64 لېږدول`, migrating: "⏳ لېږد روان دی...", done: (n, kb) => `✅ ${n} فایلونه Cloud Storage ته ولېږدول شول (-${kb} KB)`, none: "✅ هیڅ Base64 فایل پاتې نه دی.", err: "⚠️ Cloud Storage ته لېږد ناکام شو." },
+          so: { lbl: "Kaydka", mig: (n) => `☁️ Wareeji ${n} Base64`, migrating: "⏳ Waa la wareejinayaa...", done: (n, kb) => `✅ ${n} fayl ayaa loo wareejiyay Cloud Storage (-${kb} KB)`, none: "✅ Ma jiro fayl Base64 ah oo hadhay.", err: "⚠️ U-wareejinta Cloud Storage way fashilantay." },
+          tr: { lbl: "Depolama", mig: (n) => `☁️ ${n} Base64 Aktar`, migrating: "⏳ Aktarılıyor...", done: (n, kb) => `✅ ${n} dosya Cloud Storage'a aktarıldı (-${kb} KB)`, none: "✅ Kalan Base64 dosyası yok.", err: "⚠️ Cloud Storage aktarımı başarısız oldu." },
+          ku: { lbl: "Hilanîn", mig: (n) => `☁️ ${n} Base64 Veguheze`, migrating: "⏳ Tê veguhestin...", done: (n, kb) => `✅ ${n} pel bo Cloud Storage hatin veguhestin (-${kb} KB)`, none: "✅ Tu pelê Base64 nemaye.", err: "⚠️ Veguhestina Cloud Storage bi ser neket." }
+        };
+        const stUi = st9[l] || st9.nb;
+        const stCls = m.level === "danger" ? "is-dirty" : (m.level === "warn" ? "is-warn" : "is-ok");
+        const barW = Math.max(4, Math.min(100, m.pct));
+        const migBtnHtml = m.base64Count > 0
+          ? `<button type="button" class="adm-perf-mig-btn" id="adm-perf-migrate-b64-btn" title="Base64: ${m.base64Kb} KB">${escapeHtml(stUi.mig(m.base64Count))}</button>`
+          : "";
+        return `<span class="adm-perf-pill ${stCls} adm-storage-pill" title="localStorage ${m.kb} KB / 5120 KB">💾 ${escapeHtml(stUi.lbl)}: <strong dir="ltr">${m.kb} KB (${m.pct}%)</strong><span class="adm-storage-meter" aria-hidden="true"><span class="adm-storage-meter-fill is-${m.level}" data-pct="${barW}"></span></span></span>${migBtnHtml}`;
+      })()}
       ${dirtyHtml}
       ${pendHtml}
     `;
+    const fillEl = bar.querySelector(".adm-storage-meter-fill");
+    if (fillEl) fillEl.style.width = `${fillEl.getAttribute("data-pct") || "4"}%`;
+    const migBtn = document.getElementById("adm-perf-migrate-b64-btn");
+    if (migBtn && typeof migrateAllBase64ToCloud === "function") {
+      migBtn.addEventListener("click", async () => {
+        const curL = getLang();
+        const msg9 = {
+          nb: { run: "⏳ Flytter...", done: (n, kb) => `✅ ${n} filer flyttet til Cloud Storage (-${kb} KB)`, none: "✅ Ingen Base64-filer igjen.", err: "⚠️ Kunne ikke koble til Cloud Storage. Sjekk Firebase-innlogging." },
+          en: { run: "⏳ Migrating...", done: (n, kb) => `✅ Migrated ${n} files to Cloud Storage (-${kb} KB)`, none: "✅ No Base64 files left.", err: "⚠️ Cloud Storage migration failed. Verify Firebase sign-in." },
+          ar: { run: "⏳ جارٍ الترحيل...", done: (n, kb) => `✅ تم ترحيل ${n} ملفاً إلى Cloud Storage (توفير ${kb} KB)`, none: "✅ لا توجد صور Base64 متبقية.", err: "⚠️ تعذّر الترحيل إلى Cloud Storage. تحقّق من اتصال Firebase." },
+          ur: { run: "⏳ منتقلی جاری ہے...", done: (n, kb) => `✅ ${n} فائلیں Cloud Storage میں منتقل ہو گئیں (-${kb} KB)`, none: "✅ کوئی Base64 فائل باقی نہیں۔", err: "⚠️ Cloud Storage منتقلی ناکام رہی۔" },
+          fa: { run: "⏳ در حال انتقال...", done: (n, kb) => `✅ ${n} فایل به Cloud Storage منتقل شد (-${kb} KB)`, none: "✅ هیچ فایل Base64 باقی نمانده است.", err: "⚠️ انتقال به Cloud Storage ناموفق بود." },
+          ps: { run: "⏳ لېږد روان دی...", done: (n, kb) => `✅ ${n} فایلونه Cloud Storage ته ولېږدول شول (-${kb} KB)`, none: "✅ هیڅ Base64 فایل پاتې نه دی.", err: "⚠️ Cloud Storage ته لېږد ناکام شو." },
+          so: { run: "⏳ Waa la wareejinayaa...", done: (n, kb) => `✅ ${n} fayl ayaa loo wareejiyay Cloud Storage (-${kb} KB)`, none: "✅ Ma jiro fayl Base64 ah oo hadhay.", err: "⚠️ U-wareejinta Cloud Storage way fashilantay." },
+          tr: { run: "⏳ Aktarılıyor...", done: (n, kb) => `✅ ${n} dosya Cloud Storage'a aktarıldı (-${kb} KB)`, none: "✅ Kalan Base64 dosyası yok.", err: "⚠️ Cloud Storage aktarımı başarısız oldu." },
+          ku: { run: "⏳ Tê veguhestin...", done: (n, kb) => `✅ ${n} pel bo Cloud Storage hatin veguhestin (-${kb} KB)`, none: "✅ Tu pelê Base64 nemaye.", err: "⚠️ Veguhestina Cloud Storage bi ser neket." }
+        };
+        const mu = msg9[curL] || msg9.nb;
+        migBtn.disabled = true;
+        migBtn.setAttribute("aria-busy", "true");
+        migBtn.textContent = mu.run;
+        try {
+          const res = await migrateAllBase64ToCloud();
+          if (res.migrated > 0) toast(mu.done(res.migrated, res.freedKb), "success", 5500);
+          else if (res.failed > 0 || !res.ok) toast(mu.err, "warn", 5500);
+          else toast(mu.none, "info", 4000);
+        } catch {
+          toast(mu.err, "warn", 5500);
+        } finally {
+          updateAdminPerfChip(curL);
+        }
+      });
+    }
   }
 
   // ---- CONCURRENT EDIT REVISION GUARD BANNER (9 LANGUAGES) ----
@@ -847,7 +902,7 @@
         ku: "📜 Arşîva Guhertinên Weşanan"
       };
       admPubBtn.textContent = pubTabMap[lang] || pubTabMap.nb;
-      admPubBtn.style.display = isPrimaryAdminOnly() ? "" : "none";
+      const _showPub = isPrimaryAdminOnly(); admPubBtn.classList.toggle("nks-init-hidden", !_showPub); admPubBtn.style.display = _showPub ? "" : "none";
     }
     const admStatsBtn = document.getElementById("adm-tab-stats-btn") || document.querySelector('[data-adm-tab="adm-stats"]');
     if (admStatsBtn) {
@@ -863,7 +918,7 @@
         ku: "📊 Amarên Serdêr û Beşan"
       };
       admStatsBtn.textContent = statsTabMap[lang] || statsTabMap.nb;
-      admStatsBtn.style.display = isPrimaryAdminOnly() ? "" : "none";
+      const _showStats = isPrimaryAdminOnly(); admStatsBtn.classList.toggle("nks-init-hidden", !_showStats); admStatsBtn.style.display = _showStats ? "" : "none";
     }
     if (window.NKS_FIREBASE && typeof window.NKS_FIREBASE.refreshBadge === "function") {
       window.NKS_FIREBASE.refreshBadge();
@@ -976,10 +1031,10 @@
     if (isAdminModLoaded(modKey)) return Promise.resolve(true);
     if (_admModPromises[modKey]) return _admModPromises[modKey];
     const fileMap = {
-      content: "js/admin-mod-content.js?v=12.09",
-      community: "js/admin-mod-community.js?v=12.09",
-      governance: "js/admin-mod-governance.js?v=12.09",
-      cms: "js/admin-cms.js?v=12.09"
+      content: "js/admin-mod-content.js?v=12.10",
+      community: "js/admin-mod-community.js?v=12.10",
+      governance: "js/admin-mod-governance.js?v=12.10",
+      cms: "js/admin-cms.js?v=12.10"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(false);

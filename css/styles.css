@@ -1,28 +1,28 @@
 @layer nks-styles, nks-overrides;
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=12.09") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=12.10") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=12.09") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=12.10") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=12.09") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=12.10") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=12.09") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=12.10") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -144,7 +144,7 @@ button, input, select, textarea {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.09");
+  background-image: url("../images/pattern-rajab.svg?v=12.10");
   background-repeat: repeat;
   background-position: center;
   background-size: 205px auto;
@@ -1465,7 +1465,7 @@ img.img-watermark,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.09");
+  background-image: url("../images/pattern-rajab.svg?v=12.10");
   background-repeat: repeat;
   background-position: top center;
   background-size: 240px auto;
@@ -2114,3 +2114,31 @@ img.img-watermark,
   from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+
+/* v12.10: RTL/LTR numeric isolation & CSP-safe utility classes (zero inline style attrs in HTML) */
+.nks-ltr-iso {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  white-space: nowrap;
+}
+.nks-init-hidden { display: none; }
+.nks-flex-wrap-6 { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.nks-flex-wrap-8 { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.nks-flex-6 { display: flex; gap: 6px; align-items: center; }
+.nks-flex-8 { display: flex; gap: 8px; align-items: center; }
+.nks-inline-flex-4 { display: inline-flex; align-items: center; gap: 4px; }
+.nks-mb-14 { margin-bottom: 14px; }
+.nks-m-0 { margin: 0; }
+.nks-w-full { width: 100%; }
+.nks-flex-1 { flex: 1; }
+.nks-ico-130 { font-size: 1.3rem; }
+.nks-ico-125 { font-size: 1.25rem; }
+.nks-ctrl-year { width: auto; padding: 4px 10px; font-weight: 800; }
+.nks-ctrl-month { width: auto; padding: 5px 9px; }
+.nks-footer-admin-btn { opacity: 0.9; font-weight: 700; cursor: pointer; text-decoration: underline; }
+.nks-pass-vis-btn { height: 40px; padding: 0 11px; font-size: 0.84rem; font-weight: 700; white-space: nowrap; }
+.nks-caps-warn { margin-top: 6px; padding: 6px 10px; font-size: 0.78rem; }
+.nks-adm-user-badge { font-size: 0.76rem; font-weight: 800; padding: 5px 10px; border-radius: 99px; background: #fef3c7; color: #92400e; }
+.nks-fb-sync-badge { font-size: 0.76rem; font-weight: 800; padding: 5px 10px; border-radius: 99px; background: #e8f1f8; color: #0b2239; }
+.nks-adm-preview-btn { background: #eef4fb; color: #0b2239; border-color: #cbd7e6; font-weight: 700; }
+.nks-greetings-main { padding: 26px 0 44px; }

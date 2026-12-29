@@ -429,3 +429,43 @@
   accent-color: #c99738;
   margin: 0;
 }
+
+/* v12.10: Proactive localStorage quota meter & 1-tap Base64 cloud migration button */
+.adm-storage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.adm-storage-meter {
+  display: inline-block;
+  width: 44px;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(15, 23, 42, 0.14);
+  overflow: hidden;
+  vertical-align: middle;
+}
+.adm-storage-meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: #15803d;
+  transition: width 0.25s ease;
+}
+.adm-storage-meter-fill.is-warn { background: #d97706; }
+.adm-storage-meter-fill.is-danger { background: #dc2626; }
+.adm-perf-mig-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  border: 1px solid #c99738;
+  background: #fef9c3;
+  color: #713f12;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.adm-perf-mig-btn:hover { background: #fde68a; }
+.adm-perf-mig-btn:disabled { opacity: 0.65; cursor: wait; }

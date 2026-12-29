@@ -1,0 +1,78 @@
+NOR KULTURSENTER — PHASE 1+2 RELEASE: ORG.NR. RTL FIX + DSB PDF COMPRESSION (-12.03 MB) + SECURITY/CSP/IDEMPOTENCY/QUOTA UPGRADE (v12.10)
+==========================================================================================================================================
+Total files: 42 (Update-Only delta over v12.09; strictly < 100 GitHub limit; preserves js/firebase-sync.js untouched!)
+
+PACKAGING NOTE (v12.10 — Split for Reliable Download < 10 MB):
+  - Package A: nks-harstad-v12.10-phase1-code.zip (35 files, ~0.6 MB) -> Phase 1 Security/CSP/Idempotency/Quota + Org.nr. RTL fix + v12.10 cache bump.
+  - Package B: nks-harstad-v12.10-dsb-pdfs.zip    (7 files,  ~9.2 MB) -> Compressed official DSB PDFs (docs/dsb-*.pdf, saving 12.03 MB).
+  Extract both archives into the same repository root (js/firebase-sync.js remains 100% untouched).
+
+What is included in v12.10:
+ 1. COMPLETE ORGANIZATION NUMBER (995 361 485) RTL ISOLATION FIX:
+    - Added 'BDI' to ALLOWED_TAGS in sanitizeHtml() (js/auth-admin.js) so safeHtml() never strips <bdi dir="ltr">.
+    - Upgraded NKS_LTR_TOKEN_RE, isolateLtrTokens(), and isolateLtrHtml() to enforce non-breaking spaces inside grouped numbers.
+    - Isolated 995 361 485 across ALL surfaces: Footer, About Center (all 9 languages), Annual Archive banner & summaries, GDPR Privacy modal (all 9 languages), Bylaws intro (all 9 languages), Contact modal, Membership print/Canvas/preview forms, and Donate/Vipps footer.
+ 2. COMPRESSED DSB EMERGENCY PDFs (docs/dsb-*.pdf — 7 files):
+    - Replaced all 7 official 20-page DSB brochures, reducing payload from 21.80 MB to 9.78 MB (saving 12.03 MB / 55.2%).
+ 3. FIREBASE SECURITY RULES HARDENING (backend-templates/storage.rules & firestore.rules):
+    - storage.rules: requires verified isActiveAdmin() (Firestore nks_admins lookup or Super-Admin), allowlists 12 exact upload folders, and blocks SVG/scriptable uploads (raster images + PDF only, max 10 MB).
+    - firestore.rules: enforces strict string/int type and length limits on nks_pub_audit.
+ 4. CSP HARDENING & ZERO STATIC INLINE STYLES IN HTML (index.html, greetings.html, css/styles.css):
+    - Migrated all 43 inline style="..." attributes in index.html and 2 in greetings.html to reusable CSS utility classes.
+    - Added style-src-elem 'self' https://fonts.googleapis.com to CSP meta tags to block injected <style> elements.
+ 5. CONTACT FORM IDEMPOTENCY & SAFE RETRY (js/mod-contact-janazah.js + backend-templates/contact-email-worker.js):
+    - Added in-flight mutex, aria-busy state, unique X-Idempotency-Key per submission, exponential retry on network/5xx only, and Resend Idempotency-Key forwarding.
+ 6. PROACTIVE localStorage QUOTA METER & 1-TAP BASE64 CLOUD MIGRATION (js/admin-panel.js + js/auth-admin.js + css/admin-panel.css):
+    - Live 9-language storage meter pill in #admin-perf-telemetry-bar showing KB & % of 5 MB cap with 1-tap Cloud Storage migration button.
+    - Automatic transient cache cleanup on QuotaExceededError in saveStore().
+ 7. CI PRE-DEPLOY GUARDS #21 & #22 (scripts/qa-predeploy.mjs):
+    - Automated guards verifying <bdi> org-number RTL isolation and zero static inline styles in index.html & greetings.html.
+
+Manual Firebase / Cloudflare deployment steps (after uploading ZIP to GitHub):
+  1. Firebase Console -> Firestore -> Rules: paste backend-templates/firestore.rules -> Publish.
+  2. Firebase Console -> Storage -> Rules: paste backend-templates/storage.rules -> Publish.
+  3. Cloudflare Worker (contact-email-worker): update with backend-templates/contact-email-worker.js -> Deploy.
+
+Included files:
+ [MOD] backend-templates/contact-email-worker.js
+ [MOD] backend-templates/firestore.rules
+ [MOD] backend-templates/storage.rules
+ [MOD] css/admin-panel.css
+ [MOD] css/nks-seasonal-themes.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] docs/dsb-ar.pdf
+ [MOD] docs/dsb-en.pdf
+ [MOD] docs/dsb-fa.pdf
+ [MOD] docs/dsb-nb.pdf
+ [MOD] docs/dsb-so.pdf
+ [MOD] docs/dsb-tr.pdf
+ [MOD] docs/dsb-ur.pdf
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/bylaws.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-contact-janazah.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] js/translations.js
+ [MOD] manifest.json
+ [MOD] scripts/qa-predeploy.mjs
+ [MOD] sw.js
+ [MOD] version.json
+ [NEW] backend-templates/UPDATE-NOTES-v12.10.txt

@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "12.09";
+  window.__NKS_VER_AUTH = "12.10";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -44,13 +44,16 @@
     return localStorage.getItem("nks_lang") || "nb";
   }
 
-  const NKS_LTR_TOKEN_RE = /(?:https?:\/\/[^\s<>"'\)]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|(?:Strandgata|Skolegata)\s+\d+[A-Za-z]?(?:\s+[A-Za-z])?(?:,\s*\d{4}\s+Harstad)?|\+\d{1,3}[\s-]?\d{2,4}(?:[\s-]\d{2,4}){1,3}|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}\.\d{1,2}\.\d{2,4}\b|\b\d{2,4}(?:[\s.]\d{2,5}){1,3}\b|\b\d{1,3}:\d{1,3}(?:[–-]\d{1,3})?\b|±\d+)/g;
+  const NKS_LTR_TOKEN_RE = /(?:https?:\/\/[^\s<>"'\)]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|(?:Strandgata|Skolegata)[\s\u00A0]+\d+[A-Za-z]?(?:[\s\u00A0]+[A-Za-z])?(?:,[\s\u00A0]*\d{4}[\s\u00A0]+Harstad)?|\+\d{1,3}[\s\u00A0-]?\d{2,4}(?:[\s\u00A0-]\d{2,4}){1,3}|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}\.\d{1,2}\.\d{2,4}\b|\b\d{2,4}(?:[\s\u00A0.]\d{2,5}){1,3}\b|\b\d{1,3}:\d{1,3}(?:[–-]\d{1,3})?\b|±\d+)/g;
 
   function isolateLtrTokens(str) {
     const raw = String(str == null ? "" : str);
     if (!raw) return "";
     const cleaned = raw.replace(/[\u2066\u2069]/g, "");
-    return cleaned.replace(NKS_LTR_TOKEN_RE, (m) => `\u2066${m}\u2069`);
+    return cleaned.replace(NKS_LTR_TOKEN_RE, (m) => {
+      const safeTok = /^\d{2,4}(?:[\s\u00A0]\d{2,5}){1,3}$/.test(m) ? m.replace(/\s+/g, "\u00A0") : m;
+      return `\u2066${safeTok}\u2069`;
+    });
   }
 
   function isolateLtrHtml(htmlStr) {
@@ -67,7 +70,10 @@
       }
       if (skipDepth > 0) return seg;
       const cleaned = seg.replace(/[\u2066\u2069]/g, "");
-      return cleaned.replace(NKS_LTR_TOKEN_RE, (m) => `<bdi dir="ltr" class="nks-ltr-iso">\u2066${m}\u2069</bdi>`);
+      return cleaned.replace(NKS_LTR_TOKEN_RE, (m) => {
+        const safeTok = /^\d{2,4}(?:[\s\u00A0]\d{2,5}){1,3}$/.test(m) ? m.replace(/\s+/g, "&nbsp;") : m;
+        return `<bdi dir="ltr" class="nks-ltr-iso">\u2066${safeTok}\u2069</bdi>`;
+      });
     }).join("");
   }
 
@@ -177,7 +183,7 @@
     try {
       const doc = new DOMParser().parseFromString(raw, "text/html");
       const ALLOWED_TAGS = new Set([
-        "DIV", "P", "BR", "STRONG", "B", "EM", "I", "U", "SMALL", "SPAN",
+        "DIV", "P", "BR", "STRONG", "B", "EM", "I", "U", "SMALL", "SPAN", "BDI",
         "H1", "H2", "H3", "H4", "H5", "H6", "UL", "OL", "LI", "BLOCKQUOTE",
         "HR", "A", "TABLE", "THEAD", "TBODY", "TR", "TH", "TD"
       ]);
@@ -1044,7 +1050,7 @@
 
 
   const ABOUT_CENTER_I18N = {
-    nb: `<p>Nor Kultursenter (Org.nr. 995 361 485) er et ideelt, religiøst og kulturelt trossamfunn med besøksadresse i Strandgata 19, 9405 Harstad.</p>
+    nb: `<p>Nor Kultursenter (Org.nr. <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi>) er et ideelt, religiøst og kulturelt trossamfunn med besøksadresse i Strandgata 19, 9405 Harstad.</p>
 <p>Senteret har egne bønnesaler for kvinner og menn, undervisningsrom for Koranskolen, og sosiale fellesrom for familier, ungdom og dialog med lokalsamfunnet i Harstad. All virksomhet bygger på åpenhet, frivillighet, demokratisk styring og respekt for både islamske verdier og norsk lovgivning.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Vårt samfunnsoppdrag</h4>
 <p><strong>NOR Kultursenter Harstad ønsker å være mer enn et religiøst samlingssted – integrering, inkludering og fellesskap.</strong></p>
@@ -1060,7 +1066,7 @@
   <li>Bidra til et inkluderende, mangfoldig og bærekraftig lokalsamfunn.</li>
 </ul>
 <p>Gjennom samarbeid med offentlige myndigheter, næringslivet, frivillige organisasjoner og andre lokale aktører ønsker NOR Kultursenter å bidra til en positiv samfunnsutvikling og skape muligheter for alle, uavhengig av bakgrunn, kultur og religion.</p>`,
-    ar: `<p>مركز نور الثقافي في هارستاد (رقم التسجيل: 995 361 485) هو جمعية دينية وثقافية غير ربحية، يقع مقرّها في العنوان: Strandgata 19, 9405 Harstad.</p>
+    ar: `<p>مركز نور الثقافي في هارستاد (رقم التسجيل: <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi>) هو جمعية دينية وثقافية غير ربحية، يقع مقرّها في العنوان: Strandgata 19, 9405 Harstad.</p>
 <p>يضمّ المركز قاعات صلاة مستقلة للرجال والنساء، وقاعات دراسية لمدرسة القرآن الكريم، ومساحات اجتماعية مشتركة للأسر والشباب والحوار مع المجتمع المحلي في هارستاد. وتقوم جميع أنشطة المركز على الشفافية والعمل التطوعي والإدارة الديمقراطية، واحترام القيم الإسلامية والقوانين النرويجية معاً.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">رسالتنا المجتمعية</h4>
 <p><strong>يسعى مركز نور الثقافي في هارستاد إلى أن يكون أكثر من مجرد مكانٍ للقاء الديني — بل منصةً للاندماج والشمول والتعايش المجتمعي.</strong></p>
@@ -1076,7 +1082,7 @@
   <li>المساهمة في بناء مجتمع محلي شامل ومتنوع ومستدام.</li>
 </ul>
 <p>ومن خلال التعاون مع السلطات الرسمية، وقطاع الأعمال، والمنظمات التطوعية، وسائر الجهات المحلية الفاعلة، يطمح مركز نور الثقافي إلى الإسهام في تنمية مجتمعية إيجابية وفتح آفاق وفرص للجميع، بغضّ النظر عن الخلفية أو الثقافة أو الدين.</p>`,
-    en: `<p>Nor Kultursenter (Org. no. 995 361 485) is a non-profit religious and cultural community located at Strandgata 19, 9405 Harstad.</p>
+    en: `<p>Nor Kultursenter (Org. no. <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi>) is a non-profit religious and cultural community located at Strandgata 19, 9405 Harstad.</p>
 <p>The center features separate prayer halls for women and men, classrooms for the Quran School, and welcoming social spaces for families, youth, and dialogue with the local community in Harstad. All activities are built on transparency, volunteerism, democratic governance, and respect for both Islamic values and Norwegian law.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Our Community Mission</h4>
 <p><strong>NOR Kultursenter Harstad aims to be more than a religious gathering place – a hub for integration, inclusion, and community.</strong></p>
@@ -1092,7 +1098,7 @@
   <li>Contribute to an inclusive, diverse, and sustainable local community.</li>
 </ul>
 <p>Through collaboration with public authorities, local businesses, voluntary organizations, and other local partners, NOR Kultursenter seeks to contribute to positive societal development and create opportunities for everyone, regardless of background, culture, or religion.</p>`,
-    fa: `<p>مرکز فرهنگی نور (شماره ثبت: 995 361 485) یک جامعه دینی و فرهنگی غیرانتفاعی است که به آدرس Strandgata 19, 9405 Harstad موقعیت دارد.</p>
+    fa: `<p>مرکز فرهنگی نور (شماره ثبت: <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi>) یک جامعه دینی و فرهنگی غیرانتفاعی است که به آدرس Strandgata 19, 9405 Harstad موقعیت دارد.</p>
 <p>این مرکز دارای تالارهای نماز جداگانه برای مردان و زنان، صنف‌های درسی برای مکتب قرآن کریم، و فضاهای اجتماعی برای خانواده‌ها، جوانان و گفتگو با جامعه محلی هارستاد است. تمامی فعالیت‌ها بر پایه شفافیت، کار داوطلبانه، مدیریت دموکراتیک و احترام به ارزش‌های اسلامی و قوانین ناروی استوار است.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">رسالت اجتماعی ما</h4>
 <p><strong>مرکز فرهنگی نور می‌خواهد فراتر از یک مکان عبادی باشد — پل ادغام، شمولیت و همبستگی اجتماعی.</strong></p>
@@ -1103,7 +1109,7 @@
   <li>ارتقای سلامت روان، آموزش و رشد فردی.</li>
   <li>ایجاد پل دوستی و احترام متقابل میان فرهنگ‌ها و ادیان مختلف.</li>
 </ul>`,
-    ps: `<p>د هارسټاد نور کلتوري مرکز (د ثبت شمېره: 995 361 485) یوه غیرانتفاعي دیني او کلتوري ټولنه ده چې په Strandgata 19, 9405 Harstad کې موقعیت لري.</p>
+    ps: `<p>د هارسټاد نور کلتوري مرکز (د ثبت شمېره: <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi>) یوه غیرانتفاعي دیني او کلتوري ټولنه ده چې په Strandgata 19, 9405 Harstad کې موقعیت لري.</p>
 <p>په دې مرکز کې د نارینه وو او ښځینه وو لپاره جلا د لمانځه سالونونه، د قرآن مدرسې درسي خونې او د کورنیو او ځوانانو لپاره ټولنیزې فضاوې شته. ټول فعالیتونه پر روڼتیا، رضاکارانه کار، دموکراتیک مدیریت او اسلامي ارزښتونو او د ناروې قوانینو ته پر درناوي ولاړ دي.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">زموږ ټولنیز ماموریت</h4>
 <p><strong>د هارسټاد نور کلتوري مرکز غواړي یوازې له عبادتځای څخه پورته د ادغام، ګډون او یووالي مرکز وي.</strong></p>
@@ -1113,7 +1119,7 @@
   <li>د ماشومانو، ځوانانو، ښځو او کورنیو لپاره د خوندي ناستو ځایونو برابرول.</li>
   <li>د زده‌کړې، رواني روغتیا او متقابل درناوي وده.</li>
 </ul>`,
-    ur: `<p>نور کلچرل سینٹر (Org.nr. 995 361 485) ایک غیر منافع بخش دینی و ثقافتی کمیونٹی مرکز ہے جو Strandgata 19, 9405 Harstad میں واقع ہے۔</p>
+    ur: `<p>نور کلچرل سینٹر (Org.nr. <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi>) ایک غیر منافع بخش دینی و ثقافتی کمیونٹی مرکز ہے جو Strandgata 19, 9405 Harstad میں واقع ہے۔</p>
 <p>اس مرکز میں خواتین اور مردوں کے لیے علیحدہ نماز ہال، قرآن اسکول کے لیے تدریسی کمرے، اور خاندانوں، نوجوانوں اور ہارسٹاڈ کی مقامی کمیونٹی کے ساتھ مکالمے کے لیے سماجی مشترکہ کمرے موجود ہیں۔ تمام سرگرمیاں شفافیت، رضاکارانہ خدمت، جمہوری انتظام اور اسلامی اقدار و نارویجن قوانین کے احترام پر مبنی ہیں۔</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">ہمارا سماجی مشن</h4>
 <p><strong>نور کلچرل سینٹر محض ایک دینی اجتماع گاہ سے بڑھ کر انضمام، شمولیت اور باہمی ربط کا مرکز بننا چاہتا ہے۔</strong></p>
@@ -1129,7 +1135,7 @@
   <li>ایک جامع، متنوع اور پائیدار مقامی معاشرے کی تعمیر میں حصہ ڈالنا۔</li>
 </ul>
 <p>سرکاری اداروں، کاروباری طبقے، رضاکارانہ تنظیموں اور دیگر مقامی شراکت داروں کے تعاون سے نور کلچرل سینٹر پس منظر، ثقافت یا مذہب سے بالاتر ہو کر مثبت سماجی ترقی اور سب کے لیے یکساں مواقع پیدا کرنے کا خواہاں ہے۔</p>`,
-    so: `<p>Nor Kultursenter (Org.nr. 995 361 485) waa urur diimeed iyo dhaqameed aan faa'iido doon ahayn oo xaruntiisu tahay Strandgata 19, 9405 Harstad.</p>
+    so: `<p>Nor Kultursenter (Org.nr. <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi>) waa urur diimeed iyo dhaqameed aan faa'iido doon ahayn oo xaruntiisu tahay Strandgata 19, 9405 Harstad.</p>
 <p>Xaruntu waxay leedahay hoolal salaadeed oo u gaar ah dumarka iyo ragga, fasallo waxbarasho oo loogu talagalay Dugsiga Quraanka, iyo goobo bulsho oo ay ku kulmaan qoysaska, dhallinyarada iyo wada-hadalka bulshada deegaanka Harstad. Dhammaan hawlaha waxaa lagu dhisaa daahfurnaan, mutadawacnimo, maamul dimoqraadi ah iyo ixtiraamka qiyamka Islaamka iyo sharciga Norway.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Hadafkeenna Bulsho</h4>
 <p><strong>NOR Kultursenter Harstad waxay doonaysaa inay noqoto wax ka badan goob kulan diimeed – is-dhexgal, ka-qaybgal iyo wada-jir.</strong></p>
@@ -1145,7 +1151,7 @@
   <li>Ka qayb qaadashada bulsho loo dhan yahay, kala duwan oo waarta.</li>
 </ul>
 <p>Anagoo la kaashanayna hay'adaha dowladda, ganacsiga, ururrada mutadawaciinta iyo jilayaasha kale ee deegaanka, NOR Kultursenter waxay doonaysaa inay gacan ka geysato horumar bulsho oo togan isla markaana u abuurto fursado qof kasta, iyadoon loo eegin asalkiisa, dhaqankiisa ama diintiisa.</p>`,
-    tr: `<p>Nor Kultursenter (Org.nr. 995 361 485), Strandgata 19, 9405 Harstad adresinde faaliyet gösteren kâr amacı gütmeyen dinî ve kültürel bir topluluktur.</p>
+    tr: `<p>Nor Kultursenter (Org.nr. <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi>), Strandgata 19, 9405 Harstad adresinde faaliyet gösteren kâr amacı gütmeyen dinî ve kültürel bir topluluktur.</p>
 <p>Merkezde kadınlar ve erkekler için ayrı ibadet salonları, Kur'an Okulu için derslikler ile aileler, gençler ve Harstad yerel toplumuyla diyalog için sosyal ortak alanlar bulunmaktadır. Tüm faaliyetler şeffaflık, gönüllülük, demokratik yönetim ve hem İslami değerlere hem de Norveç yasalarına saygı ilkelerine dayanmaktadır.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Toplumsal Misyonumuz</h4>
 <p><strong>NOR Kultursenter Harstad, yalnızca dinî bir buluşma yeri olmanın ötesinde; uyum, kapsayıcılık ve birliktelik merkezi olmayı hedeflemektedir.</strong></p>
@@ -1161,7 +1167,7 @@
   <li>Kapsayıcı, çeşitliliğe açık ve sürdürülebilir bir yerel topluma katkıda bulunmak.</li>
 </ul>
 <p>Kamu kurumları, iş dünyası, gönüllü kuruluşlar ve diğer yerel paydaşlarla iş birliği içinde NOR Kultursenter, kökeni, kültürü ve dini ne olursa olsun herkes için olumlu bir toplumsal gelişime katkı sunmayı ve fırsatlar oluşturmayı hedeflemektedir.</p>`,
-    ku: `<p>Nor Kultursenter (Org.nr. 995 361 485) civakeke olî û çandî ya ne-qezenc e ku navnîşana wê li Strandgata 19, 9405 Harstad e.</p>
+    ku: `<p>Nor Kultursenter (Org.nr. <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi>) civakeke olî û çandî ya ne-qezenc e ku navnîşana wê li Strandgata 19, 9405 Harstad e.</p>
 <p>Navend xwedî salonên nimêjê yên cuda ji bo jin û mêran, polên xwendinê ji bo Dibistana Quranê, û cihên civakî yên hevpar ji bo malbat, ciwan û diyaloga bi civaka herêmî ya Harstadê re ye. Hemû çalakî li ser zelalî, dilxwazî, rêveberiya demokratîk û rêzgirtina hem li nirxên Îslamî û hem jî li qanûnên Norwêcê hatine avakirin.</p>
 <h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Erka Me ya Civakî</h4>
 <p><strong>NOR Kultursenter Harstad dixwaze ji cihê civîna olî wêdetir bibe – navendeke tevlîbûn, hevgirtin û hevbeşiyê.</strong></p>
@@ -2711,6 +2717,97 @@
     });
   }
 
+
+  function getStorageQuotaMetrics() {
+    let bytes = 0;
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY) || "";
+      bytes = raw.length * 2; // UTF-16 code units in browser localStorage
+    } catch {
+      try { bytes = JSON.stringify(STORE || {}).length * 2; } catch { bytes = 0; }
+    }
+    let base64Count = 0;
+    let base64Bytes = 0;
+    const countDataUrl = (val) => {
+      if (typeof val === "string" && val.startsWith("data:")) {
+        base64Count += 1;
+        base64Bytes += val.length;
+      }
+    };
+    try {
+      ((STORE.gallery && STORE.gallery.photos) || []).forEach((ph) => ph && countDataUrl(ph.src));
+      (STORE.news || []).forEach((nw) => {
+        if (!nw) return;
+        countDataUrl(nw.coverImage);
+        countDataUrl(nw.pdfUrl);
+        if (Array.isArray(nw.inlineImages)) nw.inlineImages.forEach(countDataUrl);
+      });
+      (STORE.greetings || []).forEach((gr) => gr && countDataUrl(gr.image));
+      ((STORE.settings && STORE.settings.deals) || []).forEach((dl) => dl && countDataUrl(dl.image));
+      if (STORE.settings && STORE.settings.mosqueRenovation) {
+        countDataUrl(STORE.settings.mosqueRenovation.interiorPlanImage);
+        countDataUrl(STORE.settings.mosqueRenovation.exteriorPlanImage);
+        countDataUrl(STORE.settings.mosqueRenovation.planPdfUrl);
+      }
+      ((STORE.settings && STORE.settings.annualArchive) || []).forEach((ad) => ad && countDataUrl(ad.pdfUrl));
+      if (STORE.quranSchool && STORE.quranSchool.knight) countDataUrl(STORE.quranSchool.knight.photo);
+    } catch {}
+    const limitBytes = 5 * 1024 * 1024;
+    const kb = Math.round(bytes / 1024);
+    const pct = Math.min(100, Math.round((bytes / limitBytes) * 100));
+    const level = kb >= 1536 ? "danger" : (kb >= 300 ? "warn" : "ok");
+    return { bytes, kb, limitBytes, pct, level, base64Count, base64Kb: Math.round(base64Bytes / 1024) };
+  }
+
+  async function migrateAllBase64ToCloud() {
+    if (!window.NKS_FIREBASE || typeof window.NKS_FIREBASE.uploadDataUrl !== "function") {
+      return { ok: false, reason: "storage_unavailable", migrated: 0, failed: 0, freedKb: 0 };
+    }
+    const bucket = String((STORE.settings && STORE.settings.storageBucket) || "").trim().replace(/^gs:\/\//i, "");
+    let migrated = 0, failed = 0, freedBytes = 0;
+    const touched = new Set();
+    const tryMig = async (obj, key, folder, scopeName, nameHint) => {
+      if (!obj || typeof obj[key] !== "string" || !obj[key].startsWith("data:")) return;
+      const origLen = obj[key].length;
+      const url = await window.NKS_FIREBASE.uploadDataUrl(obj[key], folder, bucket, nameHint);
+      if (url && /^https:\/\//i.test(url)) {
+        obj[key] = url;
+        migrated += 1;
+        freedBytes += Math.max(0, origLen - url.length);
+        touched.add(scopeName);
+      } else {
+        failed += 1;
+      }
+    };
+    for (const ph of ((STORE.gallery && STORE.gallery.photos) || [])) await tryMig(ph, "src", "gallery", "gallery", "photo.webp");
+    for (const nw of (STORE.news || [])) {
+      await tryMig(nw, "coverImage", "news", "news", "cover.webp");
+      await tryMig(nw, "pdfUrl", "news_pdf", "news", (nw && nw.pdfName) || "doc.pdf");
+      if (nw && Array.isArray(nw.inlineImages)) {
+        for (let k = 0; k < nw.inlineImages.length; k++) await tryMig(nw.inlineImages, k, "news", "news", "inline.webp");
+      }
+    }
+    for (const gr of (STORE.greetings || [])) await tryMig(gr, "image", "greetings", "greetings", "greeting.webp");
+    for (const dl of ((STORE.settings && STORE.settings.deals) || [])) await tryMig(dl, "image", "deals", "settings", "deal.webp");
+    if (STORE.settings && STORE.settings.mosqueRenovation) {
+      await tryMig(STORE.settings.mosqueRenovation, "interiorPlanImage", "mosque", "settings", "interior.webp");
+      await tryMig(STORE.settings.mosqueRenovation, "exteriorPlanImage", "mosque", "settings", "exterior.webp");
+      await tryMig(STORE.settings.mosqueRenovation, "planPdfUrl", "mosque_pdf", "settings", STORE.settings.mosqueRenovation.planPdfName || "plan.pdf");
+    }
+    for (const ad of ((STORE.settings && STORE.settings.annualArchive) || [])) {
+      await tryMig(ad, "pdfUrl", "archive_pdf", "settings", (ad && ad.pdfName) || "archive.pdf");
+    }
+    if (STORE.quranSchool && STORE.quranSchool.knight) {
+      await tryMig(STORE.quranSchool.knight, "photo", "quran", "quranSchool", "knight.webp");
+    }
+    const freedKb = migrated > 0 ? Math.max(1, Math.round(freedBytes / 1024)) : 0;
+    if (migrated > 0) {
+      logAdminAction("storage_cloud_migrate", `${migrated} files (-${freedKb} KB)`);
+      saveStore(false, Array.from(touched));
+    }
+    return { ok: migrated > 0 || failed === 0, migrated, failed, freedKb };
+  }
+
   function saveStore(skipCloudPush, patchScope) {
     _admFormDirty = false;
     if (!skipCloudPush && isLoggedIn()) {
@@ -2731,20 +2828,35 @@
             }
           }
         : STORE;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(storeForLocal));
+      const serializedLocal = JSON.stringify(storeForLocal);
+      try {
+        localStorage.setItem(STORAGE_KEY, serializedLocal);
+      } catch (firstErr) {
+        // Auto-reclaim transient local cache keys on QuotaExceededError before retrying once
+        try {
+          ["nks_last_lhc_result", "nks_seen_deals_fp", "nks_harstad_v9_store", "nks_harstad_v8_store"].forEach((k) => {
+            try { localStorage.removeItem(k); } catch {}
+          });
+        } catch {}
+        localStorage.setItem(STORAGE_KEY, serializedLocal);
+      }
     } catch (e) {
       const stFullMap = {
-        nb: "Lagringsplassen i nettleseren er nesten full (store bilder/PDF). Bruk mindre bildefiler.",
-        en: "Browser storage is nearly full (large images/PDF). Please use smaller files.",
-        ar: "مساحة التخزين في المتصفح ممتلئة تقريباً (ملفات صور/PDF كبيرة). يُرجى استخدام ملفات أصغر.",
-        so: "Kaydka biraawsarka wuu buuxsamayaa (sawirro/PDF waaweyn). Isticmaal faylal yar.",
-        tr: "Tarayıcı depolama alanı dolmak üzere (büyük görsel/PDF). Daha küçük dosyalar kullanın.",
-        ku: "Cihê hilanîna gerokê hema tije ye (wêne/PDF mezin). Pelên piçûktir bikar bîne.",
-        ur: "براؤزر کی اسٹوریج تقریباً بھر چکی ہے (بڑی تصاویر/PDF)۔ چھوٹی فائلیں استعمال کریں۔",
-        fa: "فضای ذخیره‌سازی مرورگر تقریباً پر شده است (تصاویر/PDF بزرگ). لطفاً از فایل‌های کوچک‌تر استفاده کنید.",
-        ps: "د براوزر د ذخیره کولو ځای نږدې ډک دی (لوی انځورونه/PDF). مهرباني وکړئ کوچني فایلونه وکاروئ."
+        nb: "Lagringsplassen i nettleseren er nesten full (store bilder/PDF). Bruk knappen for å flytte Base64-bilder til Cloud Storage.",
+        en: "Browser storage is nearly full (large images/PDF). Use the 1-tap Cloud Storage migration button to free space.",
+        ar: "مساحة التخزين في المتصفح ممتلئة تقريباً (صور/PDF كبيرة). استخدم زر الترحيل بنقرة واحدة إلى Cloud Storage لتحرير المساحة.",
+        so: "Kaydka biraawsarka wuu buuxsamayaa (sawirro/PDF waaweyn). Isticmaal badhanka u-wareejinta Cloud Storage.",
+        tr: "Tarayıcı depolama alanı dolmak üzere (büyük görsel/PDF). Alan açmak için Cloud Storage aktarım düğmesini kullanın.",
+        ku: "Cihê hilanîna gerokê hema tije ye (wêne/PDF mezin). Bişkojka veguhestina Cloud Storage bikar bîne.",
+        ur: "براؤزر کی اسٹوریج تقریباً بھر چکی ہے (بڑی تصاویر/PDF)۔ جگہ خالی کرنے کے لیے Cloud Storage منتقلی بٹن استعمال کریں۔",
+        fa: "فضای ذخیره‌سازی مرورگر تقریباً پر شده است (تصاویر/PDF بزرگ). از دکمه انتقال به Cloud Storage استفاده کنید.",
+        ps: "د براوزر د ذخیره کولو ځای نږدې ډک دی (لوی انځورونه/PDF). د Cloud Storage ته د لېږد تڼۍ وکاروئ."
       };
-      alert(stFullMap[getLang()] || stFullMap.nb);
+      if (typeof window.NKS_TOAST === "function") {
+        window.NKS_TOAST(`⚠️ ${stFullMap[getLang()] || stFullMap.nb}`, "warn", 6500);
+      } else {
+        alert(stFullMap[getLang()] || stFullMap.nb);
+      }
     }
     const _admOpenEl = document.getElementById("modal-admin-panel");
     const _admIsOpen = Boolean(_admOpenEl && _admOpenEl.classList.contains("open"));
@@ -2939,7 +3051,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=12.09" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=12.10" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3680,7 +3792,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=12.09";
+      lnk.href = "css/admin-panel.css?v=12.10";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3691,13 +3803,13 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=12.09")
+          : loadScript("js/firebase-cloud-ext.js?v=12.10")
       );
     };
     // Load cloud storage extension in parallel WITHOUT blocking Admin Panel paint!
     loadCloudExt().catch(() => {});
-    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.09");
-    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.09")).then((okPanel) => {
+    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.10");
+    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.10")).then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;
@@ -3799,7 +3911,7 @@
     hydrateCommunityToolsDefaults, importMembersSpreadsheet, isLoggedIn, DEFAULT_BOARD_COMMITTEES, getBoardCommitteeByKey, isDeputyBoardMember, isGenericBoardPlaceholderName, isRtlCode, isSafeHttpsUrl,
     isSuperAdmin, logAdminAction, mergeVisibility, normalizeNorwayPhone, openModalById, parseNorwegianFnr,
     pickLang, resetTranslateReport, safeMediaUrl, sanitizeCsvCell, saveStore, setAdminUsers,
-    syncNewsPhotoToGallery, tAdm, tMain, wasRegisteredBefore15, watermarkImgHtml
+    getStorageQuotaMetrics, migrateAllBase64ToCloud, syncNewsPhotoToGallery, tAdm, tMain, wasRegisteredBefore15, watermarkImgHtml
   };
 
   function bindAdminEvents() {

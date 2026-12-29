@@ -614,7 +614,11 @@
     return clean;
   }
 
+  let _contactSubmitInFlight = false;
+
   async function dispatchBilingualContactEmail(opts) {
+    if (_contactSubmitInFlight) return;
+    _contactSubmitInFlight = true;
     const {
       deptKey, deptTagNb, deptTagAr, fullName, phone, email, topic, titleLine, message,
       fbEl, submitBtn, ct
@@ -638,6 +642,7 @@
     const origBtnHtml = submitBtn ? submitBtn.innerHTML : "";
     if (submitBtn) {
       submitBtn.disabled = true;
+      submitBtn.setAttribute("aria-busy", "true");
       submitBtn.textContent = ct.translatingSend;
     }
     fbEl.className = "alert-box alert-info";
@@ -708,25 +713,44 @@
       const mailtoHref = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(bodyText)}`;
 
       let sentViaWebhook = false;
+      const idempotencyKey = `nks-ct-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
       if (webhookUrl && U.isSafeHttpsUrl && U.isSafeHttpsUrl(webhookUrl)) {
-        try {
-          const r = await fetch(webhookUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              refId,
-              department: deptKey,
-              website_hp: "",
-              subject: mailSubject,
-              body: bodyText,
-              sender: { fullName, phone, email },
-              originalLang: detectedLang,
-              norwegian: { topic: topicNb, title: titleNb, message: msgNb },
-              arabic: { topic: topicAr, title: titleAr, message: msgAr }
-            })
-          });
-          if (r.ok) sentViaWebhook = true;
-        } catch {}
+        const bodyJson = JSON.stringify({
+          refId,
+          idempotencyKey,
+          department: deptKey,
+          website_hp: "",
+          subject: mailSubject,
+          body: bodyText,
+          sender: { fullName, phone, email },
+          originalLang: detectedLang,
+          norwegian: { topic: topicNb, title: titleNb, message: msgNb },
+          arabic: { topic: topicAr, title: titleAr, message: msgAr }
+        });
+        const retryDelays = [0, 800, 1600];
+        for (let attempt = 0; attempt < retryDelays.length; attempt++) {
+          if (retryDelays[attempt] > 0) {
+            await new Promise((res) => setTimeout(res, retryDelays[attempt]));
+          }
+          try {
+            const r = await fetch(webhookUrl, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "X-Idempotency-Key": idempotencyKey
+              },
+              body: bodyJson
+            });
+            if (r.ok) {
+              sentViaWebhook = true;
+              break;
+            }
+            // Do not retry on 4xx client errors (only retry transient 5xx / 429)
+            if (r.status >= 400 && r.status < 500 && r.status !== 429) break;
+          } catch {
+            // Transient network error: retry safely with same X-Idempotency-Key
+          }
+        }
       }
 
       fbEl.className = "alert-box alert-success";
@@ -749,8 +773,10 @@
         window.location.href = mailtoHref;
       }
     } finally {
+      _contactSubmitInFlight = false;
       if (submitBtn) {
         submitBtn.disabled = false;
+        submitBtn.removeAttribute("aria-busy");
         submitBtn.innerHTML = origBtnHtml;
       }
     }
@@ -919,8 +945,8 @@
     body.innerHTML = `
       <div class="alert-box alert-info" style="font-size:0.86rem;">
         <strong>${U.escapeHtml(U.tMain("footerOrgName"))}</strong><br/>
-        ${U.escapeHtml(U.tMain("footerAddress"))}<br/>
-        ${U.escapeHtml(U.tMain("footerEmail"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}
+        ${U.isolateLtrHtml ? U.isolateLtrHtml(U.escapeHtml(U.tMain("footerAddress"))) : U.escapeHtml(U.tMain("footerAddress"))}<br/>
+        ${U.isolateLtrHtml ? U.isolateLtrHtml(`${U.escapeHtml(U.tMain("footerEmail"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}`) : `${U.escapeHtml(U.tMain("footerEmail"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}`}
       </div>
 
       <div class="admin-tabs" id="contact-mode-tabs">

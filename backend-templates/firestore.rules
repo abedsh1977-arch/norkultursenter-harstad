@@ -77,6 +77,13 @@ service cloud.firestore {
     match /nks_pub_audit/{docId} {
       allow create: if isActiveAdmin()
         && request.resource.data.keys().hasAll(['id', 'ts', 'createdAtMs', 'user', 'action', 'section', 'title'])
+        && request.resource.data.keys().size() <= 14
+        && request.resource.data.id is string && request.resource.data.id.size() <= 80
+        && request.resource.data.ts is string && request.resource.data.ts.size() <= 40
+        && request.resource.data.createdAtMs is int
+        && request.resource.data.user is string && request.resource.data.user.size() <= 80
+        && request.resource.data.section is string && request.resource.data.section.size() <= 60
+        && request.resource.data.title is string && request.resource.data.title.size() <= 240
         && request.resource.data.action in ['add', 'edit', 'delete', 'restore'];
       allow read, delete: if isSuperAdmin();
       allow update: if false;
