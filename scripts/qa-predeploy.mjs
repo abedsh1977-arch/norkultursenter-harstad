@@ -588,7 +588,7 @@ try {
 }
 
 
-// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.14)
+// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.15)
 try {
   const aaCode = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
   if (!/"BDI"/.test(aaCode)) {
@@ -617,7 +617,7 @@ for (const htmlRel of ['index.html', 'greetings.html']) {
 }
 
 
-// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.14)
+// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.15)
 try {
   const swTxt = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   if (!/AbortController/.test(swTxt) || !/docs.+pdf/i.test(swTxt)) {
@@ -640,7 +640,7 @@ try {
 }
 
 
-// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.14)
+// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.15)
 try {
   const stTxt = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const prTxt = fs.readFileSync(path.join(ROOT, 'css/print.css'), 'utf8');
@@ -669,7 +669,7 @@ try {
 }
 
 
-// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.14)
+// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.15)
 try {
   const stC = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const seaC = fs.readFileSync(path.join(ROOT, 'css/nks-seasonal-themes.css'), 'utf8');
@@ -689,7 +689,7 @@ try {
 }
 
 
-// 26. Phase 5 Lazy Astronomy Module, 9-Language Parity, Admin Visibility & Reduced-Motion Guard (v12.14)
+// 26. Phase 5 Lazy Astronomy Module, 9-Language Parity, Admin Visibility & Reduced-Motion Guard (v12.15)
 try {
   const astPath = path.join(ROOT, 'js/mod-astronomy.js');
   if (!fs.existsSync(astPath) || fs.statSync(astPath).size < 2000) {
@@ -712,6 +712,35 @@ try {
   }
 } catch (e) {
   errors.push(`Check #26 Phase 5 astronomy guard failed: ${e.message}`);
+}
+
+
+// 27. v12.15 Compact Astrolabe Prayer Header, 3D Lazy WebP Assets, 17. mai / New Year Studio & RTL Org Isolation Guard
+try {
+  const idxC = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  if (!/id="prayer-celestial-strip"/.test(idxC)) {
+    errors.push('Check #27 failed: index.html missing #prayer-celestial-strip compact header!');
+  }
+  const aaC = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
+  if (!/prayerAstrolabeHeader:\s*true/.test(aaC)) {
+    errors.push('Check #27 failed: buildDefaultVisibility() missing prayerAstrolabeHeader!');
+  }
+  for (const reqImg of ['images/astrolabe-metal-gold.webp', 'images/sun-3d-gold.webp', 'images/badge-17mai-gold.webp', 'images/card-17mai-royal.webp', 'images/card-newyear-gold.webp']) {
+    const p = path.join(ROOT, reqImg);
+    if (!fs.existsSync(p) || fs.statSync(p).size < 1000) {
+      errors.push(`Check #27 failed: required v12.15 asset missing or empty: ${reqImg}`);
+    }
+  }
+  const mrC = fs.readFileSync(path.join(ROOT, 'js/mod-ramadan.js'), 'utf8');
+  if (!/national_17mai/.test(mrC) || !/new_year/.test(mrC)) {
+    errors.push('Check #27 failed: js/mod-ramadan.js missing national_17mai or new_year Greeting Card templates!');
+  }
+  const stC = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
+  if (!/\.nks-astrolabe-rete[\s\S]*?animation:\s*none\s*!important/.test(stC)) {
+    errors.push('Check #27 failed: .nks-astrolabe-rete missing prefers-reduced-motion disable!');
+  }
+} catch (e) {
+  errors.push(`Check #27 v12.15 astrolabe/studio guard failed: ${e.message}`);
 }
 
 if (errors.length) {

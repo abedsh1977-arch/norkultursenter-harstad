@@ -1,4 +1,4 @@
-/* Nor Kultursenter — Early RTL/LTR, Language, Auto/Dark/Light Theme, Non-Blocking Fonts & Idle Boot (v12.14) */
+/* Nor Kultursenter — Early RTL/LTR, Language, Auto/Dark/Light Theme, Non-Blocking Fonts & Idle Boot (v12.15) */
 (function () {
   try {
     var l = localStorage.getItem("nks_lang");
@@ -10,11 +10,11 @@
     var eidAr = {"ar": 2.269, "nb": 1.856, "en": 2.8, "so": 3.45, "tr": 1.994, "ku": 3.619, "ur": 2.294, "fa": 2.112, "ps": 2.5};
     var wm = wmMap[l] || wmMap.nb;
     var rootStyle = document.documentElement.style;
-    rootStyle.setProperty("--nks-wm-url", "url('../images/wordmark-" + wm.file + ".webp?v=12.14')");
+    rootStyle.setProperty("--nks-wm-url", "url('../images/wordmark-" + wm.file + ".webp?v=12.15')");
     rootStyle.setProperty("--nks-wm-ar", String(wm.ar));
-    rootStyle.setProperty("--nks-callig-url", "url('../images/callig-ramadan-" + l + ".webp?v=12.14')");
+    rootStyle.setProperty("--nks-callig-url", "url('../images/callig-ramadan-" + l + ".webp?v=12.15')");
     rootStyle.setProperty("--nks-callig-ar", String(cgAr[l] || 1.8));
-    rootStyle.setProperty("--nks-eid-callig-url", "url('../images/callig-eid-" + l + ".webp?v=12.14')");
+    rootStyle.setProperty("--nks-eid-callig-url", "url('../images/callig-eid-" + l + ".webp?v=12.15')");
     rootStyle.setProperty("--nks-eid-callig-ar", String(eidAr[l] || 2.27));
     var pref = localStorage.getItem("nks_theme") || "auto";
     var isDark = pref === "dark" || (pref === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
@@ -25,7 +25,7 @@
       var sl = document.createElement("link");
       sl.id = "nks-seasonal-css";
       sl.rel = "stylesheet";
-      sl.href = "css/nks-seasonal-themes.css?v=12.14";
+      sl.href = "css/nks-seasonal-themes.css?v=12.15";
       document.head.appendChild(sl);
     }
   } catch (e) {}
@@ -63,15 +63,15 @@
 
   window.addEventListener("load", function () {
     // Register Service Worker off critical path immediately after load
-    injectScriptOnce("nks-sw-register-script", "js/sw-register.js?v=12.14");
+    injectScriptOnce("nks-sw-register-script", "js/sw-register.js?v=12.15");
     // Idle-load PWA install helper off critical mobile boot path
     if (typeof window.requestIdleCallback === "function") {
       window.requestIdleCallback(function () {
-        injectScriptOnce("nks-pwa-install-script", "js/pwa-install.js?v=12.14");
+        injectScriptOnce("nks-pwa-install-script", "js/pwa-install.js?v=12.15");
       }, { timeout: 2200 });
     } else {
       setTimeout(function () {
-        injectScriptOnce("nks-pwa-install-script", "js/pwa-install.js?v=12.14");
+        injectScriptOnce("nks-pwa-install-script", "js/pwa-install.js?v=12.15");
       }, 1400);
     }
   }, { once: true });

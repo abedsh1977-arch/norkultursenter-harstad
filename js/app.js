@@ -15,7 +15,7 @@
    - BankID-First Membership Portal (18+ Family Member Rule via DDMMYY + Withdrawal)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_APP = "12.14";
+  window.__NKS_VER_APP = "12.15";
   const U = window.NKS_UTILS;
   const S = window.NKS_STORE;
   const safeMediaUrl = (u, fb) => (U && typeof U.safeMediaUrl === "function") ? U.safeMediaUrl(u, fb || "") : String(u || fb || "");
@@ -39,7 +39,7 @@
   }
 
   function nksIcoImg(iconKey, cls) {
-    return `<img src="images/icon-${iconKey}.png?v=12.14" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
+    return `<img src="images/icon-${iconKey}.png?v=12.15" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
   }
 
   function getSiteCms() {
@@ -75,7 +75,7 @@
   function getBrandLogoUrl() {
     const cms = getSiteCms();
     const custom = cms && cms.brandLogo ? U.safeMediaUrl(cms.brandLogo, "") : "";
-    return custom || "images/logo-main.png?v=12.14";
+    return custom || "images/logo-main.png?v=12.15";
   }
   function applyBrandLogoEverywhere() {
     const src = getBrandLogoUrl();
@@ -512,12 +512,12 @@
       const wmInfo = ({"ar": {"file": "ar", "ar": 6.068}, "ur": {"file": "ur", "ar": 5.443}, "fa": {"file": "fa", "ar": 6.943}, "ps": {"file": "ps", "ar": 6.773}, "nb": {"file": "latin", "ar": 9.909}, "en": {"file": "latin", "ar": 9.909}, "so": {"file": "latin", "ar": 9.909}, "tr": {"file": "latin", "ar": 9.909}, "ku": {"file": "latin", "ar": 9.909}})[lang] || { file: "latin", ar: 9.909 };
       const cgArMap = {"ar": 1.8, "nb": 2.043, "en": 1.529, "so": 1.95, "tr": 1.614, "ku": 3.957, "ur": 1.943, "fa": 2.129, "ps": 2.0};
       const rs = document.documentElement.style;
-      rs.setProperty("--nks-wm-url", `url('../images/wordmark-${wmInfo.file}.webp?v=12.14')`);
+      rs.setProperty("--nks-wm-url", `url('../images/wordmark-${wmInfo.file}.webp?v=12.15')`);
       rs.setProperty("--nks-wm-ar", String(wmInfo.ar));
-      rs.setProperty("--nks-callig-url", `url('../images/callig-ramadan-${lang}.webp?v=12.14')`);
+      rs.setProperty("--nks-callig-url", `url('../images/callig-ramadan-${lang}.webp?v=12.15')`);
       rs.setProperty("--nks-callig-ar", String(cgArMap[lang] || 1.8));
       const eidArMap = {"ar": 2.269, "nb": 1.856, "en": 2.8, "so": 3.45, "tr": 1.994, "ku": 3.619, "ur": 2.294, "fa": 2.112, "ps": 2.5};
-      rs.setProperty("--nks-eid-callig-url", `url('../images/callig-eid-${lang}.webp?v=12.14')`);
+      rs.setProperty("--nks-eid-callig-url", `url('../images/callig-eid-${lang}.webp?v=12.15')`);
       rs.setProperty("--nks-eid-callig-ar", String(eidArMap[lang] || 2.27));
     } catch (_) {}
     if (lang === "ur" && !document.getElementById("nks-urdu-nastaliq-font")) {
@@ -1065,7 +1065,7 @@
       icon: s.icon,
       cat: s.cat,
       url: s.url,
-      defaultImage: DEAL_IMAGE_MAP[s.id] || "images/deals/deal-local-default.webp?v=12.14"
+      defaultImage: DEAL_IMAGE_MAP[s.id] || "images/deals/deal-local-default.webp?v=12.15"
     }));
   };
 
@@ -1092,20 +1092,20 @@
   };
 
   const DEAL_IMAGE_MAP = {
-    wk_etilbudsavis: "images/deals/deal-etilbudsavis.webp?v=12.14",
-    wk_mattilbud: "images/deals/deal-mattilbud.webp?v=12.14",
-    wk_rema: "images/deals/deal-rema.webp?v=12.14",
-    wk_kiwi: "images/deals/deal-kiwi.webp?v=12.14",
-    wk_extra: "images/deals/deal-extra.webp?v=12.14",
-    wk_coop: "images/deals/deal-coop.webp?v=12.14",
-    wk_joker: "images/deals/deal-joker.webp?v=12.14",
-    wk_europris: "images/deals/deal-europris.webp?v=12.14",
-    wk_elkjop: "images/deals/deal-elkjop.webp?v=12.14",
-    wk_bunnpris: "images/deals/deal-bunnpris.webp?v=12.14",
-    wk_coop_mega: "images/deals/deal-coop-mega.webp?v=12.14",
-    wk_coop_marked: "images/deals/deal-coop-marked.webp?v=12.14",
-    wk_clas_ohlson: "images/deals/deal-clas-ohlson.webp?v=12.14",
-    wk_spar: "images/deals/deal-spar.webp?v=12.14"
+    wk_etilbudsavis: "images/deals/deal-etilbudsavis.webp?v=12.15",
+    wk_mattilbud: "images/deals/deal-mattilbud.webp?v=12.15",
+    wk_rema: "images/deals/deal-rema.webp?v=12.15",
+    wk_kiwi: "images/deals/deal-kiwi.webp?v=12.15",
+    wk_extra: "images/deals/deal-extra.webp?v=12.15",
+    wk_coop: "images/deals/deal-coop.webp?v=12.15",
+    wk_joker: "images/deals/deal-joker.webp?v=12.15",
+    wk_europris: "images/deals/deal-europris.webp?v=12.15",
+    wk_elkjop: "images/deals/deal-elkjop.webp?v=12.15",
+    wk_bunnpris: "images/deals/deal-bunnpris.webp?v=12.15",
+    wk_coop_mega: "images/deals/deal-coop-mega.webp?v=12.15",
+    wk_coop_marked: "images/deals/deal-coop-marked.webp?v=12.15",
+    wk_clas_ohlson: "images/deals/deal-clas-ohlson.webp?v=12.15",
+    wk_spar: "images/deals/deal-spar.webp?v=12.15"
   };
 
   const DEALS_EXTRA_I18N = {
@@ -1266,13 +1266,13 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=12.14" class="wa-ico-img" alt="" />';
+    return '<img src="images/icon-whatsapp.png?v=12.15" class="wa-ico-img" alt="" />';
   }
   function printIconImgHtml() {
-    return '<img src="images/icon-print.png?v=12.14" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-print.png?v=12.15" class="act-ico-img" alt="" />';
   }
   function calIconImgHtml() {
-    return '<img src="images/icon-calendar.png?v=12.14" class="act-ico-img" alt="" />';
+    return '<img src="images/icon-calendar.png?v=12.15" class="act-ico-img" alt="" />';
   }
 
   function updateWaIcsLabels() {
@@ -1847,7 +1847,7 @@
           <div class="deals-subhead">${U.escapeHtml(xui.aggHead)}</div>
           <div class="deals-clean-grid is-agg-2col">
             ${aggStores.map(st => {
-              const logoSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=12.14";
+              const logoSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=12.15";
               return `
                 <article class="deal-clean-tile is-agg-tile">
                   <a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="deal-clean-tile-link" aria-label="${U.escapeHtml(st.name)}">
@@ -1886,7 +1886,7 @@
           `🏛️ ${U.tMain("brandName")} – Harstad`,
           `🌐 ${directUrl}`
         ].filter(Boolean).join("\n");
-        const bannerSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=12.14";
+        const bannerSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=12.15";
         return `
           <article class="deal-clean-tile ${isFav ? "is-deal-fav" : ""}">
             <div class="deal-clean-tile-actions">
@@ -1946,7 +1946,7 @@
           `🌐 ${origin}`
         ].filter(Boolean).join("\n");
         const isHl = highlightedDealId && highlightedDealId === d.id;
-        const localImg = U.safeMediaUrl(d.image || "") || "images/deals/deal-local-default.webp?v=12.14";
+        const localImg = U.safeMediaUrl(d.image || "") || "images/deals/deal-local-default.webp?v=12.15";
         return `
           <article class="deal-card deal-ad-card ${isHl ? "is-highlighted" : ""} ${isFav ? "is-deal-fav" : ""}" data-deal-card-id="${U.escapeHtml(d.id)}">
             <div class="deal-ad-banner-wrap">
@@ -2766,7 +2766,7 @@
   <base href="${U.escapeHtml(baseHref)}" />
   <title></title>
   <link rel="stylesheet" href="${fontsHref}" />
-  <link rel="stylesheet" href="css/print.css?v=12.14" />
+  <link rel="stylesheet" href="css/print.css?v=12.15" />
 </head>
 <body class="nks-print-sandbox ${isMonthly ? "is-monthly-print" : ""} ${isRamadan ? "is-ramadan-print" : ""}">${pr.innerHTML}</body>
 </html>`);
@@ -2850,7 +2850,7 @@
       const fontFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
       const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
       const logoIm = await loadImgForPdfCanvas(getBrandLogoUrl());
-      const wmIm = await loadImgForPdfCanvas("images/watermark-shield.png?v=12.14");
+      const wmIm = await loadImgForPdfCanvas("images/watermark-shield.png?v=12.15");
       const safeName = (String(fileName || "NKS-Harstad-Document").replace(/[^A-Za-z0-9._-]+/g, "-") + (String(fileName || "").toLowerCase().endsWith(".pdf") ? "" : ".pdf"));
       const directUrlStr = String((opts && opts.directUrl) || (pr.querySelector(".nks-print-footer-url") && pr.querySelector(".nks-print-footer-url").textContent) || "https://norkultursenter.no/").trim();
       const pagesOut = [];
@@ -3625,6 +3625,7 @@
       ["prayer-adhan-bar", vis.prayerAdhan !== false],
       ["btn-open-monthly-plan", vis.prayerMonthlyBtn !== false],
       ["prayer-ramadan-row", isRamadanTimetableActive() && vis.prayerRamadanBtn !== false],
+      ["prayer-celestial-strip", vis.prayerAstrolabeHeader !== false],
       ["prayer-astro-row", vis.astronomyTools !== false],
       ["btn-footer-monthly-plan", vis.prayerMonthlyBtn !== false]
     ];
@@ -3748,7 +3749,7 @@
       const pTitle = kSet[0] ? pickPillarLangOrDefault(pl.title, kSet[0]) : U.pickLang(pl.title, currentLang);
       const pDesc = kSet[1] ? pickPillarLangOrDefault(pl.desc, kSet[1]) : U.pickLang(pl.desc, currentLang);
       const pBtn = kSet[2] ? pickPillarLangOrDefault(pl.btnLabel, kSet[2]) : U.pickLang(pl.btnLabel, currentLang);
-      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=12.14" : pl.icon) || "images/icon-about.png?v=12.14";
+      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=12.15" : pl.icon) || "images/icon-about.png?v=12.15";
       return `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
         <div class="pillar-main-row">
@@ -3757,7 +3758,7 @@
             <p dir="auto">${U.escapeHtml(pDesc)}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${safeImg(iconRaw, "images/icon-about.png?v=12.14")}" alt="" loading="lazy" />
+            <img src="${safeImg(iconRaw, "images/icon-about.png?v=12.15")}" alt="" loading="lazy" />
           </div>
         </div>
         <div class="pillar-footer-row">
@@ -4065,8 +4066,8 @@
         cV.direction = isRtl ? "rtl" : "ltr";
         const rtCfg = (S.get().settings && S.get().settings.ramadanTimetable) || {};
         const isEidCardItem = /eid|عيد|عید|bayram|ciid|cejn|اختر/.test(lowHay) && !/ramadan|رمضان|remezan|ramazan/.test(lowHay);
-        const ramTplMap = { ram_ruby: "images/card-ram-ruby.webp?v=12.14", ram_teal: "images/card-ram-teal.webp?v=12.14", ram_ivory: "images/card-ram-ivory.webp?v=12.14", ram_indigo: "images/card-ram-indigo.webp?v=12.14", ram_sage: "images/card-ram-sage.webp?v=12.14", ram_charcoal: "images/ramadan-card-bg.webp?v=12.14", ram_pearl_dome: "images/card-ram-pearl-dome.webp?v=12.14", ram_pearl_arch: "images/card-ram-pearl-arch.webp?v=12.14", ram_emerald: "images/card-ram-emerald.webp?v=12.14", ram_navy: "images/card-ram-navy.webp?v=12.14" };
-        const eidTplMap = { eid_ruby: "images/card-eid-ruby.webp?v=12.14", eid_turq: "images/card-eid-turq.webp?v=12.14", eid_sapphire: "images/card-eid-sapphire.webp?v=12.14", eid_emerald: "images/card-eid-emerald.webp?v=12.14", eid_navy: "images/card-eid-navy.webp?v=12.14", eid_pearl: "images/card-eid-pearl.webp?v=12.14" };
+        const ramTplMap = { ram_ruby: "images/card-ram-ruby.webp?v=12.15", ram_teal: "images/card-ram-teal.webp?v=12.15", ram_ivory: "images/card-ram-ivory.webp?v=12.15", ram_indigo: "images/card-ram-indigo.webp?v=12.15", ram_sage: "images/card-ram-sage.webp?v=12.15", ram_charcoal: "images/ramadan-card-bg.webp?v=12.15", ram_pearl_dome: "images/card-ram-pearl-dome.webp?v=12.15", ram_pearl_arch: "images/card-ram-pearl-arch.webp?v=12.15", ram_emerald: "images/card-ram-emerald.webp?v=12.15", ram_navy: "images/card-ram-navy.webp?v=12.15" };
+        const eidTplMap = { eid_ruby: "images/card-eid-ruby.webp?v=12.15", eid_turq: "images/card-eid-turq.webp?v=12.15", eid_sapphire: "images/card-eid-sapphire.webp?v=12.15", eid_emerald: "images/card-eid-emerald.webp?v=12.15", eid_navy: "images/card-eid-navy.webp?v=12.15", eid_pearl: "images/card-eid-pearl.webp?v=12.15" };
         const defaultBg = isEidCardItem ? (eidTplMap[rtCfg.defaultEidCard] || eidTplMap.eid_emerald) : (ramTplMap[rtCfg.defaultRamCard] || ramTplMap.ram_ruby);
         const cardBgSrc = (!isEidCardItem && rtCfg.cardBgCustom && /^data:image\//.test(rtCfg.cardBgCustom)) ? rtCfg.cardBgCustom : defaultBg;
         const isLightCardBg = /(pearl|ivory|sage|turq)/.test(cardBgSrc);
@@ -4326,7 +4327,7 @@ https://norkultursenter.no/` });
           <p class="occasion-msg ${isLong ? "is-clamped" : ""}">${U.escapeHtml(msgStr)}</p>
           ${isLong ? `<button type="button" class="occasion-read-toggle" data-more="${U.escapeHtml(gx.more)}" data-less="${U.escapeHtml(gx.less)}" aria-expanded="false">${U.escapeHtml(gx.more)}</button>` : ""}
           <div class="occasion-foot">
-            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=12.14" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" /><span>${U.escapeHtml(item.date || "")}</span></span>
+            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=12.15" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" /><span>${U.escapeHtml(item.date || "")}</span></span>
             <div class="occasion-card-actions">
               <button type="button" class="btn-occasion-print" data-gr-print="${U.escapeHtml(item.id)}" title="${U.escapeHtml(gx.printTitle)}" aria-label="${U.escapeHtml(gx.printTitle)}">${U.escapeHtml(gx.printBtn)}</button>
               <button type="button" class="btn-occasion-png" data-gr-png="${U.escapeHtml(item.id)}" title="${U.escapeHtml(gx.pngTitle)}" aria-label="${U.escapeHtml(gx.pngTitle)}">${U.escapeHtml(gx.pngBtn)}</button>
@@ -5726,7 +5727,7 @@ https://norkultursenter.no/` });
   // =========================================================================
   // 4C. AUTOMATIC PRAYER-TIME ADHAN ENGINE (audio/athan.mp3 + 9 Languages)
   // =========================================================================
-  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=12.14";
+  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=12.15";
   const ADHAN_SILENT_WAV = "data:audio/wav;base64,UklGRmQBAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
   const ADHAN_PREF_KEY = "nks_adhan_enabled_v1";
   const ADHAN_LAST_KEY = "nks_adhan_last_played_v1";
@@ -5968,7 +5969,7 @@ https://norkultursenter.no/` });
       const pName = U.tMain(prayerKey);
       const n = new Notification(ui.notifTitle.replace("{p}", pName), {
         body: ui.notifBody.replace("{p}", pName).replace("{t}", timeStr || ""),
-        icon: "images/logo-main.png?v=12.14",
+        icon: "images/logo-main.png?v=12.15",
         tag: `nks-adhan-${prayerKey}`
       });
       n.onclick = () => { try { window.focus(); } catch {} };
@@ -6929,7 +6930,7 @@ https://norkultursenter.no/` });
     if (_seasonalRemindersLoadPromise) return _seasonalRemindersLoadPromise;
     _seasonalRemindersLoadPromise = new Promise((resolve) => {
       const sc = document.createElement("script");
-      sc.src = "js/seasonal-reminders-data.js?v=12.14";
+      sc.src = "js/seasonal-reminders-data.js?v=12.15";
       sc.async = true;
       sc.onload = () => {
         const ok = Array.isArray(window.NKS_SEASONAL_REMINDERS) && window.NKS_SEASONAL_REMINDERS.length > 0;
@@ -7148,7 +7149,7 @@ https://norkultursenter.no/` });
         </div>
         <div class="news-body">
           <div class="news-meta">
-            <span class="date-with-ico"><img src="images/icon-calendar.png?v=12.14" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+            <span class="date-with-ico"><img src="images/icon-calendar.png?v=12.15" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
             ${pdfBadge}
           </div>
           <h3 class="news-card-title">${U.escapeHtml(titleStr)}</h3>
@@ -7409,7 +7410,7 @@ https://norkultursenter.no/` });
       bodyEl.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:0.85rem;color:var(--ink-muted);">
           <span class="board-role-badge">${U.escapeHtml(getCategoryLabel(item.category))}</span>
-          <span class="date-with-ico"><img src="images/icon-calendar.png?v=12.14" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
+          <span class="date-with-ico"><img src="images/icon-calendar.png?v=12.15" class="date-ico-inline" alt="" /><span>${U.escapeHtml(item.date)}</span></span>
         </div>
         <div class="article-inline-img-wrap" style="margin-top:0;">
           <img src="${safeImg(item.image, "images/mosque-exterior.jpg")}" class="inline-photo" alt="" />
@@ -7516,7 +7517,7 @@ https://norkultursenter.no/` });
     const lnk = document.createElement("link");
     lnk.id = "nks-seasonal-css";
     lnk.rel = "stylesheet";
-    lnk.href = "css/nks-seasonal-themes.css?v=12.14";
+    lnk.href = "css/nks-seasonal-themes.css?v=12.15";
     const ovLink = document.querySelector('link[href*="nks-overrides.css"]');
     if (ovLink && ovLink.parentNode) ovLink.parentNode.insertBefore(lnk, ovLink.nextSibling);
     else document.head.appendChild(lnk);
@@ -7581,7 +7582,7 @@ https://norkultursenter.no/` });
         if (showCr) {
           const isDarkSite = document.documentElement.getAttribute("data-theme") === "dark";
           const usePearlCr = (isLightSeasonTh && !isDarkSite);
-          const crSrc = usePearlCr ? "images/ramadan-crescent-karem-pearl.webp?v=12.14" : "images/ramadan-crescent-karem-gold.webp?v=12.14";
+          const crSrc = usePearlCr ? "images/ramadan-crescent-karem-pearl.webp?v=12.15" : "images/ramadan-crescent-karem-gold.webp?v=12.15";
           if (crEl.getAttribute("src") !== crSrc) crEl.setAttribute("src", crSrc);
         }
       }
@@ -7606,8 +7607,8 @@ https://norkultursenter.no/` });
         const cPref = capPrefixMap[th] || capPrefixMap.navy_royal;
         const capL = document.getElementById("ram-sb-cap-l");
         const capR = document.getElementById("ram-sb-cap-r");
-        const srcL = `${cPref}-l.webp?v=12.14`;
-        const srcR = `${cPref}-r.webp?v=12.14`;
+        const srcL = `${cPref}-l.webp?v=12.15`;
+        const srcR = `${cPref}-r.webp?v=12.15`;
         if (capL && capL.getAttribute("src") !== srcL) capL.setAttribute("src", srcL);
         if (capR && capR.getAttribute("src") !== srcR) capR.setAttribute("src", srcR);
       }
@@ -7622,19 +7623,19 @@ https://norkultursenter.no/` });
       const est = ["mix", "1", "2", "3", "4"].includes(String(rt.eidOrnamentStyle || "")) ? String(rt.eidOrnamentStyle) : "mix";
       if (est === "mix") {
         ornSrcs = [
-          "images/eid-ornament-1.webp?v=12.14",
-          "images/eid-ornament-2.webp?v=12.14",
-          "images/eid-ornament-4.webp?v=12.14",
-          "images/eid-ornament-3.webp?v=12.14"
+          "images/eid-ornament-1.webp?v=12.15",
+          "images/eid-ornament-2.webp?v=12.15",
+          "images/eid-ornament-4.webp?v=12.15",
+          "images/eid-ornament-3.webp?v=12.15"
         ];
       } else {
-        const s1 = `images/eid-ornament-${est}.webp?v=12.14`;
+        const s1 = `images/eid-ornament-${est}.webp?v=12.15`;
         ornSrcs = [s1, s1, s1, s1];
       }
     } else {
       const rst = ["mix", "1", "2"].includes(String(rt.ramadanLanternStyle || "")) ? String(rt.ramadanLanternStyle) : "mix";
-      const g1 = "images/ramadan-lantern-gold-1.webp?v=12.14";
-      const g2 = "images/ramadan-lantern-gold-2.webp?v=12.14";
+      const g1 = "images/ramadan-lantern-gold-1.webp?v=12.15";
+      const g2 = "images/ramadan-lantern-gold-2.webp?v=12.15";
       ornSrcs = rst === "1" ? [g1, g1, g1, g1] : (rst === "2" ? [g2, g2, g2, g2] : [g1, g2, g1, g2]);
     }
     if (spoWrap) {
@@ -7680,7 +7681,7 @@ https://norkultursenter.no/` });
         if (dateIso) {
           acts.push(`<button type="button" class="epb-act-btn" id="btn-eid-prayer-ics">📅 ${U.escapeHtml(eu.ics)}</button>`);
         }
-        acts.push(`<button type="button" class="epb-act-btn is-wa" id="btn-eid-prayer-wa"><img src="images/icon-whatsapp.png?v=12.14" alt="" width="15" height="15" /> ${U.escapeHtml(eu.wa)}</button>`);
+        acts.push(`<button type="button" class="epb-act-btn is-wa" id="btn-eid-prayer-wa"><img src="images/icon-whatsapp.png?v=12.15" alt="" width="15" height="15" /> ${U.escapeHtml(eu.wa)}</button>`);
         parts.push(`<span class="epb-actions">${acts.join("")}</span>`);
         epInner.innerHTML = parts.join("");
 
@@ -7746,7 +7747,7 @@ https://norkultursenter.no/` });
       const activeThNow = resolveActiveRamadanSiteTheme(rt);
       const autoIc = (rt.autoSyncIconWithTheme === true && activeThNow !== "off" && THEME_DEFAULT_ICON_MAP[activeThNow]) ? THEME_DEFAULT_ICON_MAP[activeThNow] : "";
       const icNum = autoIc || (["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].includes(String(rt.iconStyle || "")) ? String(rt.iconStyle) : "3");
-      const wantSrc = `images/ramadan-icon-${icNum}.webp?v=12.14`;
+      const wantSrc = `images/ramadan-icon-${icNum}.webp?v=12.15`;
       if (icoImg.getAttribute("src") !== wantSrc) icoImg.setAttribute("src", wantSrc);
     }
     const rlNow = RAMADAN_LIVE_9[currentLang] || RAMADAN_LIVE_9.nb;
@@ -7830,7 +7831,7 @@ https://norkultursenter.no/` });
   }
 
   function ensureRamadanModule() {
-    return ensureAppModule("ramadan", "js/mod-ramadan.js?v=12.14", () => !!window.__NKS_MOD_RAMADAN);
+    return ensureAppModule("ramadan", "js/mod-ramadan.js?v=12.15", () => !!window.__NKS_MOD_RAMADAN);
   }
 
   function renderRamadanPlanModal() {
@@ -8048,7 +8049,7 @@ https://norkultursenter.no/` });
     }
     const body = document.getElementById("quran-reader-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji(getQuranUi().modalTitle));
-    ensureAppModule("quran", "js/mod-quran-reader.js?v=12.14", () => !!window.__NKS_MOD_QURAN).then((ok) => {
+    ensureAppModule("quran", "js/mod-quran-reader.js?v=12.15", () => !!window.__NKS_MOD_QURAN).then((ok) => {
       const m = document.getElementById("modal-quran-reader");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_QURAN.render();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -8239,7 +8240,7 @@ https://norkultursenter.no/` });
       window.__NKS_MOD_MOSQUE.shareWhatsApp();
       return;
     }
-    ensureAppModule("mosque", "js/mod-mosque.js?v=12.14", () => !!window.__NKS_MOD_MOSQUE).then((ok) => {
+    ensureAppModule("mosque", "js/mod-mosque.js?v=12.15", () => !!window.__NKS_MOD_MOSQUE).then((ok) => {
       if (ok) window.__NKS_MOD_MOSQUE.shareWhatsApp();
     });
   }
@@ -8249,7 +8250,7 @@ https://norkultursenter.no/` });
     }
     const body = document.getElementById("mosque-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji(U.tMain("mosqueModalTitle")));
-    ensureAppModule("mosque", "js/mod-mosque.js?v=12.14", () => !!window.__NKS_MOD_MOSQUE).then((ok) => {
+    ensureAppModule("mosque", "js/mod-mosque.js?v=12.15", () => !!window.__NKS_MOD_MOSQUE).then((ok) => {
       const m = document.getElementById("modal-mosque");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_MOSQUE.render();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -8382,7 +8383,7 @@ https://norkultursenter.no/` });
     const closeBtn = document.getElementById("gallery-lightbox-close");
 
     const cap = U.pickLang(item.caption, currentLang) || "Nor Kultursenter";
-    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=12.14") : item.src;
+    const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(item.src, "images/logo-main.png?v=12.15") : item.src;
 
     if (headTxt) headTxt.textContent = gUi.lightboxTitle;
     if (imgEl) {
@@ -8498,12 +8499,12 @@ https://norkultursenter.no/` });
       }
       gridEl.innerHTML = items.map((p, idx) => {
         const cap = U.pickLang(p.caption, currentLang) || "Nor Kultursenter";
-        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=12.14") : p.src;
+        const safeSrc = U.safeMediaUrl ? U.safeMediaUrl(p.src, "images/logo-main.png?v=12.15") : p.src;
         return `
         <div class="gallery-card">
           <button type="button" class="gallery-media-btn" data-gal-lightbox-idx="${idx}" aria-label="${U.escapeHtml(gUi.viewPhoto + ": " + cap)}">
             <div class="gallery-media-wrap">
-              <img ${respImgAttrs(safeSrc, "images/logo-main.png?v=12.14", "(max-width: 640px) 90vw, 360px", { width: 400, height: 260 })} alt="${U.escapeHtml(cap)}" />
+              <img ${respImgAttrs(safeSrc, "images/logo-main.png?v=12.15", "(max-width: 640px) 90vw, 360px", { width: 400, height: 260 })} alt="${U.escapeHtml(cap)}" />
               ${U.watermarkImgHtml(p.src, p.cleanWatermark)}
             </div>
           </button>
@@ -8787,7 +8788,7 @@ https://norkultursenter.no/` });
       tabAbout: "🏛️ عن المركز ورسالتنا",
       tabArchive: "📂 الأرشيف السنوي والشفافية",
       bannerTitle: "الأرشيف السنوي للشفافية المالية والجمعية العمومية",
-      bannerDesc: "يضم هذا الأرشيف التقارير السنوية (Årsrapport)، ومحاضر الجمعية العمومية (Generalforsamling)، والتقارير المالية المدقَّقة لمركز نور الثقافي بهارستاد (Org.nr. 995 361 485)؛ تعزيزاً للشفافية أمام الأعضاء وبلدية هارستاد وجهات الدعم والمنح.",
+      bannerDesc: "يضم هذا الأرشيف التقارير السنوية (Årsrapport)، ومحاضر الجمعية العمومية (Generalforsamling)، والتقارير المالية المدقَّقة لمركز نور الثقافي بهارستاد (Org.nr. \u2066995 361 485\u2069)؛ تعزيزاً للشفافية أمام الأعضاء وبلدية هارستاد وجهات الدعم والمنح.",
       allYears: "جميع السنوات",
       allCats: "جميع المستندات",
       cats: {
@@ -8818,7 +8819,7 @@ https://norkultursenter.no/` });
       tabAbout: "🏛️ مرکز کا تعارف",
       tabArchive: "📂 سالانہ شفافیت آرکائیو",
       bannerTitle: "مالی شفافیت اور جنرل اسمبلی کا سالانہ آرکائیو",
-      bannerDesc: "نور کلچرل سینٹر (Org.nr. 995 361 485) کی سرکاری سالانہ رپورٹس، مالیاتی گوشوارے اور جنرل اسمبلی کی کارروائیاں۔",
+      bannerDesc: "نور کلچرل سینٹر (Org.nr. \u2066995 361 485\u2069) کی سرکاری سالانہ رپورٹس، مالیاتی گوشوارے اور جنرل اسمبلی کی کارروائیاں۔",
       allYears: "تمام سال",
       allCats: "تمام دستاویزات",
       cats: {
@@ -8849,7 +8850,7 @@ https://norkultursenter.no/` });
       tabAbout: "🏛️ درباره مرکز و رسالت",
       tabArchive: "📂 آرشیف سالانه و شفافیت",
       bannerTitle: "آرشیف سالانه شفافیت مالی و مجمع عمومی",
-      bannerDesc: "گزارش‌های سالانه (Årsrapport)، صورت‌جلسات مجمع عمومی و گزارش‌های مالی مرکز فرهنگی نور (Org.nr. 995 361 485) برای اعضا، شاروالی هارستاد و نهادهای حمایتی.",
+      bannerDesc: "گزارش‌های سالانه (Årsrapport)، صورت‌جلسات مجمع عمومی و گزارش‌های مالی مرکز فرهنگی نور (Org.nr. \u2066995 361 485\u2069) برای اعضا، شاروالی هارستاد و نهادهای حمایتی.",
       allYears: "همه سال‌ها",
       allCats: "همه اسناد",
       cats: {
@@ -8880,7 +8881,7 @@ https://norkultursenter.no/` });
       tabAbout: "🏛️ د مرکز په اړه",
       tabArchive: "📂 کلنی آرشیف او روڼتیا",
       bannerTitle: "د مالي روڼتیا او عمومي غونډې کلنی آرشیف",
-      bannerDesc: "د هارسټاد نور کلتوري مرکز (Org.nr. 995 361 485) کلني راپورونه، مالي سندونه او د عمومي غونډو راپورونه.",
+      bannerDesc: "د هارسټاد نور کلتوري مرکز (Org.nr. \u2066995 361 485\u2069) کلني راپورونه، مالي سندونه او د عمومي غونډو راپورونه.",
       allYears: "ټول کلونه",
       allCats: "ټول اسناد",
       cats: {
@@ -9161,7 +9162,7 @@ https://norkultursenter.no/` });
             <div class="aa-card-top">
               <span class="aa-year-pill">${U.escapeHtml(d.year || "—")}</span>
               <span class="aa-cat-badge cat-${U.escapeHtml(d.category || "annual_report")}">${U.escapeHtml(catLbl)}</span>
-              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=12.14" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
+              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=12.15" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
             </div>
             <h4 class="aa-title">${U.escapeHtml(titleTxt)}</h4>
             ${sumTxt ? `<p class="aa-summary">${(isRtlLang && U.isolateLtrHtml) ? U.isolateLtrHtml(U.escapeHtml(sumTxt)) : U.escapeHtml(sumTxt)}</p>` : ""}
@@ -9655,7 +9656,7 @@ https://norkultursenter.no/` });
     if (_bylawsLoadPromise) return _bylawsLoadPromise;
     _bylawsLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/bylaws.js?v=12.14";
+      s.src = "js/bylaws.js?v=12.15";
       s.onload = () => {
         const ok = !!window.NKS_BYLAWS;
         if (ok) patchBylawsAdoptionDateEverywhere();
@@ -9828,7 +9829,7 @@ https://norkultursenter.no/` });
     }
     const body = document.getElementById("membership-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji(U.tMain("memModalTitle")));
-    ensureAppModule("mem_donate", "js/mod-membership-donate.js?v=12.14", () => !!window.__NKS_MOD_MEM_DONATE).then((ok) => {
+    ensureAppModule("mem_donate", "js/mod-membership-donate.js?v=12.15", () => !!window.__NKS_MOD_MEM_DONATE).then((ok) => {
       const m = document.getElementById("modal-membership");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_MEM_DONATE.renderMembership();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -9926,10 +9927,10 @@ https://norkultursenter.no/` });
     if (isEncModuleReady(modKey)) return Promise.resolve(true);
     if (_encModPromises[modKey]) return _encModPromises[modKey];
     const fileMap = {
-      core: "js/encyclopedia-data.js?v=12.14",
-      dialogue: "js/encyclopedia-dialogue.js?v=12.14",
-      science: "js/encyclopedia-miracles-science.js?v=12.14",
-      lang: "js/encyclopedia-miracles-lang.js?v=12.14"
+      core: "js/encyclopedia-data.js?v=12.15",
+      dialogue: "js/encyclopedia-dialogue.js?v=12.15",
+      science: "js/encyclopedia-miracles-science.js?v=12.15",
+      lang: "js/encyclopedia-miracles-lang.js?v=12.15"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(true);
@@ -10014,7 +10015,7 @@ https://norkultursenter.no/` });
     if (_igLoadPromise) return _igLoadPromise;
     _igLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/interactive-guides.js?v=12.14";
+      s.src = "js/interactive-guides.js?v=12.15";
       s.onload = () => {
         const ok = !!(window.NKS_INTERACTIVE_GUIDES && window.NKS_INTERACTIVE_GUIDES.renderInto);
         if (!ok) _igLoadPromise = null;
@@ -10054,9 +10055,9 @@ https://norkultursenter.no/` });
           <p>${U.escapeHtml(fb.s)}</p>
         </div>
         <div class="ig-hub-grid">
-          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=12.14" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
-          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=12.14" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
-          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=12.14" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
+          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=12.15" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
+          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=12.15" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
+          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=12.15" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
         </div>
       </div>`;
   }
@@ -10099,7 +10100,7 @@ https://norkultursenter.no/` });
     }
     const body = document.getElementById("donate-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji(U.tMain("donateModalTitle")));
-    ensureAppModule("mem_donate", "js/mod-membership-donate.js?v=12.14", () => !!window.__NKS_MOD_MEM_DONATE).then((ok) => {
+    ensureAppModule("mem_donate", "js/mod-membership-donate.js?v=12.15", () => !!window.__NKS_MOD_MEM_DONATE).then((ok) => {
       const m = document.getElementById("modal-donate");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_MEM_DONATE.renderDonate();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -10275,7 +10276,7 @@ https://norkultursenter.no/` });
 
 
   function ensureEncUiModule() {
-    return ensureAppModule("enc_ui", "js/mod-encyclopedia.js?v=12.14", () => !!window.__NKS_MOD_ENC);
+    return ensureAppModule("enc_ui", "js/mod-encyclopedia.js?v=12.15", () => !!window.__NKS_MOD_ENC);
   }
 
   function renderEncyclopediaModal() {
@@ -10304,7 +10305,7 @@ https://norkultursenter.no/` });
     }
     const body = document.getElementById("harstad-guide-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).guide));
-    ensureAppModule("harstad", "js/mod-harstad-guide.js?v=12.14", () => !!window.__NKS_MOD_HARSTAD).then((ok) => {
+    ensureAppModule("harstad", "js/mod-harstad-guide.js?v=12.15", () => !!window.__NKS_MOD_HARSTAD).then((ok) => {
       const m = document.getElementById("modal-harstad-guide");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_HARSTAD.render();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -10319,7 +10320,7 @@ https://norkultursenter.no/` });
     }
     const body = document.getElementById("janazah-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah));
-    ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=12.14", () => !!window.__NKS_MOD_CONTACT_JANAZAH).then((ok) => {
+    ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=12.15", () => !!window.__NKS_MOD_CONTACT_JANAZAH).then((ok) => {
       const m = document.getElementById("modal-janazah");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_CONTACT_JANAZAH.renderJanazah();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -10342,9 +10343,127 @@ https://norkultursenter.no/` });
     ps: "ستورپوهنه او د سپوږمۍ پړاو"
   };
 
+  const CELESTIAL_HDR_9 = {
+    nb: { east: "Øst", noon: "Zaval", west: "Vest", polarNight: "Mørketid", midnightSun: "Midnattssol", longDay: "Lyse netter", normal: "Solbane · Harstad" },
+    en: { east: "East", noon: "Noon", west: "West", polarNight: "Polar Night", midnightSun: "Midnight Sun", longDay: "Bright Nights", normal: "Sun Arc · Harstad" },
+    ar: { east: "شرق", noon: "زوال", west: "غرب", polarNight: "الليل القطبي", midnightSun: "شمس منتصف الليل", longDay: "ليالٍ مضيئة", normal: "مسار الشمس · هارستاد" },
+    so: { east: "Bari", noon: "Duhur", west: "Galbeed", polarNight: "Habeen Qutbi", midnightSun: "Qorraxda Saqda Dhexe", longDay: "Habeenno Iftiin", normal: "Qorraxda · Harstad" },
+    tr: { east: "Doğu", noon: "Zeval", west: "Batı", polarNight: "Kutup Gecesi", midnightSun: "Gece Yarısı Güneşi", longDay: "Aydınlık Geceler", normal: "Güneş Yayı · Harstad" },
+    ku: { east: "Rojhilat", noon: "Nîvro", west: "Rojava", polarNight: "Şeva Qutbî", midnightSun: "Roja Nîvê Şevê", longDay: "Şevên Ronahî", normal: "Rêça Rojê · Harstad" },
+    ur: { east: "مشرق", noon: "زوال", west: "مغرب", polarNight: "قطبی رات", midnightSun: "نصف شب کا سورج", longDay: "روشن راتیں", normal: "سورج کا قوس · ہارسٹاڈ" },
+    fa: { east: "شرق", noon: "زوال", west: "غرب", polarNight: "شب قطبی", midnightSun: "خورشید نیمه‌شب", longDay: "شب‌های روشن", normal: "قوس خورشید · هارستاد" },
+    ps: { east: "ختیځ", noon: "زوال", west: "لوېدیځ", polarNight: "قطبي شپه", midnightSun: "د نیمې شپې لمر", longDay: "روښانه شپې", normal: "د لمر لاره · هارسټاډ" }
+  };
+
+  function computeHarstadCelestial(nowDate) {
+    const d = nowDate instanceof Date ? nowDate : new Date();
+    const lat = 68.798 * Math.PI / 180;
+    const lon = 16.541;
+    const start = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    const doy = Math.floor((d.getTime() - start.getTime()) / 86400000) + 1;
+    const decl = (23.44 * Math.PI / 180) * Math.sin(2 * Math.PI * (284 + doy) / 365);
+    const utcHrs = d.getUTCHours() + d.getUTCMinutes() / 60;
+    const solarHrs = (utcHrs + lon / 15 + 24) % 24;
+    const ha = (solarHrs - 12) * 15 * Math.PI / 180;
+    const sinAlt = Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(ha);
+    const altDeg = Math.asin(Math.max(-1, Math.min(1, sinAlt))) * 180 / Math.PI;
+    const cosH = -Math.tan(lat) * Math.tan(decl);
+    let seasonKey = "normal";
+    if (cosH >= 1) seasonKey = "polarNight";
+    else if (cosH <= -1) seasonKey = "midnightSun";
+    else if ((2 * Math.acos(cosH) * 180 / Math.PI) * 4 >= 1140) seasonKey = "longDay";
+    const SYNODIC = 29.53058867;
+    const age = (((d.getTime() - Date.UTC(2000, 0, 6, 18, 14, 0)) / 86400000) % SYNODIC + SYNODIC) % SYNODIC;
+    const frac = age / SYNODIC;
+    const illumPct = Math.round(((1 - Math.cos(2 * Math.PI * frac)) / 2) * 100);
+    return { solarHrs, altDeg, seasonKey, frac, illumPct };
+  }
+
+  function buildMiniMoonSvg(frac) {
+    const waxing = frac <= 0.5;
+    const k = Math.cos(2 * Math.PI * frac);
+    const rx = Math.max(0.4, Math.abs(k) * 7);
+    const so = waxing ? 1 : 0;
+    const si = waxing ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0);
+    return `<svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="#0b2239" stroke="#e3b963" stroke-width="1.2"/><path d="M 9 2 A 7 7 0 0 ${so} 9 16 A ${rx.toFixed(1)} 7 0 0 ${si} 9 2 Z" fill="#f8dfa0"/></svg>`;
+  }
+
+  let _lastCelestialKey = "";
+  function renderPrayerCelestialHeader(force) {
+    const stage = document.getElementById("pcs-arc-stage");
+    if (!stage) return;
+    const now = new Date();
+    const vis = (S.get().visibility) || {};
+    const showAstro = vis.andalusEmblem !== false;
+    const key = `${currentLang}::${now.getUTCFullYear()}-${now.getUTCMonth()}-${now.getUTCDate()}-${now.getUTCHours()}-${now.getUTCMinutes()}::${showAstro}`;
+    if (!force && _lastCelestialKey === key) return;
+    _lastCelestialKey = key;
+
+    const c = computeHarstadCelestial(now);
+    const ui = CELESTIAL_HDR_9[currentLang] || CELESTIAL_HDR_9.nb;
+    const sEl = document.getElementById("pcs-season-label");
+    const mEl = document.getElementById("prayer-moon-badge");
+    const eEl = document.getElementById("pcs-lbl-east");
+    const wEl = document.getElementById("pcs-lbl-west");
+    const aEl = document.getElementById("pcs-solar-alt");
+    if (sEl) sEl.textContent = ui[c.seasonKey] || ui.normal;
+    if (eEl) eEl.textContent = ui.east;
+    if (wEl) wEl.textContent = ui.west;
+    if (aEl) aEl.textContent = `${c.altDeg >= 0 ? "+" : ""}${c.altDeg.toFixed(1)}° · 68.8° N`;
+    if (mEl) mEl.innerHTML = `${buildMiniMoonSvg(c.frac)}<bdi dir="ltr" class="nks-ltr-iso">${c.illumPct}%</bdi>`;
+
+    const t = Math.max(0.06, Math.min(0.94, c.solarHrs / 24));
+    const sunX = 24 + t * 272;
+    const above = c.altDeg >= 0;
+    const normAlt = Math.max(-1, Math.min(1, c.altDeg / 45));
+    const sunY = above ? (41 - Math.max(4, normAlt * 33)) : (44 + Math.min(9, Math.abs(normAlt) * 14));
+    const sunVisible = c.seasonKey !== "polarNight" && above;
+
+    const astrolabeMarkup = showAstro ? `
+      <g transform="translate(160, 40)">
+        <circle r="17" fill="url(#pcsMetalBase)" stroke="url(#pcsGoldTrim)" stroke-width="1.6"/>
+        <circle r="13.5" fill="none" stroke="rgba(246,220,155,0.45)" stroke-width="0.7"/>
+        <g class="nks-astrolabe-rete">
+          <circle r="11" fill="none" stroke="#e5c16c" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+          <path d="M0 -11 L2 -2 L11 0 L2 2 L0 11 L-2 2 L-11 0 L-2 -2 Z" fill="none" stroke="#f3d68a" stroke-width="1"/>
+          <line x1="-12" y1="6" x2="12" y2="-6" stroke="#c99738" stroke-width="1.3"/>
+        </g>
+        <circle r="2.4" fill="#e5c16c" stroke="#2c2720" stroke-width="0.8"/>
+      </g>` : "";
+
+    const sunMarkup = sunVisible ? `
+      <g class="nks-sun-halo" transform="translate(${sunX.toFixed(1)}, ${sunY.toFixed(1)})">
+        <circle r="8.2" fill="url(#pcsSunGold)" stroke="#fff0bf" stroke-width="0.9"/>
+        <circle r="3.4" fill="#fff7d6"/>
+      </g>` : `
+      <g transform="translate(${sunX.toFixed(1)}, ${sunY.toFixed(1)})" opacity="0.45">
+        <circle r="4.5" fill="#c99738" stroke="#f6dc9b" stroke-width="0.8" stroke-dasharray="2 1.5"/>
+      </g>`;
+
+    stage.innerHTML = `<svg class="pcs-arc-svg" viewBox="0 0 320 58" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <linearGradient id="pcsGoldTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#8b6214"/><stop offset="50%" stop-color="#f6dc9b"/><stop offset="100%" stop-color="#8b6214"/>
+        </linearGradient>
+        <radialGradient id="pcsMetalBase" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#6b6e74"/><stop offset="55%" stop-color="#3c3730"/><stop offset="100%" stop-color="#1d1b18"/>
+        </radialGradient>
+        <radialGradient id="pcsSunGold" cx="40%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#fff4c4"/><stop offset="55%" stop-color="#e3b146"/><stop offset="100%" stop-color="#9e6d14"/>
+        </radialGradient>
+      </defs>
+      <path d="M 24 42 Q 160 -8 296 42" fill="none" stroke="url(#pcsGoldTrim)" stroke-width="1.8"/>
+      <path d="M 24 42 Q 160 58 296 42" fill="none" stroke="rgba(227,185,99,0.42)" stroke-width="1.1" stroke-dasharray="4 3"/>
+      <line x1="12" y1="42" x2="308" y2="42" stroke="rgba(246,220,155,0.4)" stroke-width="1"/>
+      ${sunMarkup}
+      ${astrolabeMarkup}
+    </svg>`;
+  }
+
   function updateAstronomyButtonLabel() {
     const lbl = document.getElementById("lbl-open-astronomy");
     if (lbl) lbl.textContent = ASTRO_BTN_9[currentLang] || ASTRO_BTN_9.nb;
+    renderPrayerCelestialHeader(true);
     const mAst = document.getElementById("modal-astronomy");
     if (mAst && mAst.classList.contains("open") && window.__NKS_MOD_ASTRONOMY && typeof window.__NKS_MOD_ASTRONOMY.renderModal === "function") {
       window.__NKS_MOD_ASTRONOMY.renderModal();
@@ -10358,7 +10477,7 @@ https://norkultursenter.no/` });
     }
     const body = document.getElementById("astronomy-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml();
-    ensureAppModule("astronomy", "js/mod-astronomy.js?v=12.14", () => !!window.__NKS_MOD_ASTRONOMY).then((ok) => {
+    ensureAppModule("astronomy", "js/mod-astronomy.js?v=12.15", () => !!window.__NKS_MOD_ASTRONOMY).then((ok) => {
       const m = document.getElementById("modal-astronomy");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_ASTRONOMY.renderModal();
     });
@@ -10370,7 +10489,7 @@ https://norkultursenter.no/` });
     }
     const body = document.getElementById("zakat-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).zakat));
-    ensureAppModule("zakat", "js/mod-zakat.js?v=12.14", () => !!window.__NKS_MOD_ZAKAT).then((ok) => {
+    ensureAppModule("zakat", "js/mod-zakat.js?v=12.15", () => !!window.__NKS_MOD_ZAKAT).then((ok) => {
       const m = document.getElementById("modal-zakat");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_ZAKAT.render();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -10399,27 +10518,27 @@ https://norkultursenter.no/` });
     const visSm = (S.get().visibility) || {};
     const svSm = visSm.services || {};
     const links = [
-      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=12.14", svSm.quranReader !== false],
-      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=12.14", svSm.quranSchool !== false],
-      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=12.14", svSm.mosque !== false],
-      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=12.14", svSm.gallery !== false],
-      ["modal-board", "ddBoard", "images/icon-member.png?v=12.14", svSm.board !== false],
-      ["modal-about", "ddAbout", "images/icon-about.png?v=12.14", svSm.about !== false],
-      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=12.14", visSm.annualArchive !== false],
-      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=12.14", svSm.bylaws !== false],
-      ["modal-membership", "navMember", "images/icon-member.png?v=12.14", svSm.membership !== false],
-      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=12.14", svSm.donate !== false],
-      ["modal-news-archive", "navNews", "images/icon-about.png?v=12.14", visSm.news !== false],
-      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=12.14", visSm.prayerMonthlyBtn !== false],
-      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=12.14", visSm.prayerHolidayBar !== false],
-      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=12.14", svSm.encyclopedia !== false],
-      ["modal-deals", "__deals__", "images/icon-deals.png?v=12.14", svSm.deals !== false],
-      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=12.14", visSm.fuelPrices !== false],
-      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=12.14", svSm.harstadGuide !== false],
-      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=12.14", svSm.janazah !== false],
-      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=12.14", svSm.zakat !== false],
-      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=12.14", svSm.privacy !== false],
-      ["modal-contact", "navContact", "images/icon-contact.png?v=12.14", svSm.contact !== false]
+      ["modal-quran-reader", "__quranBook__", "images/icon-quran-book.png?v=12.15", svSm.quranReader !== false],
+      ["modal-quran-school", "ddQuranSchool", "images/icon-quran-book.png?v=12.15", svSm.quranSchool !== false],
+      ["modal-mosque", "ddMosque", "images/icon-mosque.png?v=12.15", svSm.mosque !== false],
+      ["modal-gallery", "ddGallery", "images/icon-gallery.png?v=12.15", svSm.gallery !== false],
+      ["modal-board", "ddBoard", "images/icon-member.png?v=12.15", svSm.board !== false],
+      ["modal-about", "ddAbout", "images/icon-about.png?v=12.15", svSm.about !== false],
+      ["__open_archive__", "__annualArchive__", "images/icon-bylaws.png?v=12.15", visSm.annualArchive !== false],
+      ["modal-bylaws", "ddBylaws", "images/icon-bylaws.png?v=12.15", svSm.bylaws !== false],
+      ["modal-membership", "navMember", "images/icon-member.png?v=12.15", svSm.membership !== false],
+      ["modal-donate", "btnDonate", "images/icon-vipps.png?v=12.15", svSm.donate !== false],
+      ["modal-news-archive", "navNews", "images/icon-about.png?v=12.15", visSm.news !== false],
+      ["modal-monthly-plan", "monthlyPlanBtn", "images/icon-calendar.png?v=12.15", visSm.prayerMonthlyBtn !== false],
+      ["modal-holidays", "__holidays__", "images/icon-calendar.png?v=12.15", visSm.prayerHolidayBar !== false],
+      ["modal-encyclopedia", "__encyclopedia__", "images/icon-encyclopedia.png?v=12.15", svSm.encyclopedia !== false],
+      ["modal-deals", "__deals__", "images/icon-deals.png?v=12.15", svSm.deals !== false],
+      ["modal-fuel", "__fuel__", "images/icon-fuel.png?v=12.15", visSm.fuelPrices !== false],
+      ["modal-harstad-guide", "__harstadGuide__", "images/icon-harstad-guide.png?v=12.15", svSm.harstadGuide !== false],
+      ["modal-janazah", "__janazah__", "images/icon-janazah.png?v=12.15", svSm.janazah !== false],
+      ["modal-zakat", "__zakat__", "images/icon-zakat.png?v=12.15", svSm.zakat !== false],
+      ["modal-privacy", "footerPrivacy", "images/icon-bylaws.png?v=12.15", svSm.privacy !== false],
+      ["modal-contact", "navContact", "images/icon-contact.png?v=12.15", svSm.contact !== false]
     ].filter(x => x[3]);
 
     const getSitemapLabel = (key) => {
@@ -10439,7 +10558,7 @@ https://norkultursenter.no/` });
       <div class="board-grid">
         ${links.map(([mid, key, ico]) => `
           <button type="button" class="btn btn-outline" style="justify-content:flex-start;gap:10px;align-items:center;" ${mid === "__open_archive__" ? 'data-open-about-archive="1"' : `data-modal="${mid}"`}>
-            <img src="${safeImg(ico, "images/icon-about.png?v=12.14")}" class="sm-ico" width="20" height="20" alt="" />
+            <img src="${safeImg(ico, "images/icon-about.png?v=12.15")}" class="sm-ico" width="20" height="20" alt="" />
             <span>${U.escapeHtml(getSitemapLabel(key))}</span>
           </button>
         `).join("")}
@@ -10453,7 +10572,7 @@ https://norkultursenter.no/` });
     }
     const body = document.getElementById("contact-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji(U.tMain("contactModalTitle")));
-    ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=12.14", () => !!window.__NKS_MOD_CONTACT_JANAZAH).then((ok) => {
+    ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=12.15", () => !!window.__NKS_MOD_CONTACT_JANAZAH).then((ok) => {
       const m = document.getElementById("modal-contact");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_CONTACT_JANAZAH.renderContact();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -11600,7 +11719,7 @@ https://norkultursenter.no/` });
       if (img.dataset.fbApplied === "1") return;
       img.dataset.fbApplied = "1";
       img.classList.add("is-fallback-img");
-      img.src = "images/logo-main.png?v=12.14";
+      img.src = "images/logo-main.png?v=12.15";
     }, true);
 
     // Responsive Quran book spread adaptation when rotating phone/tablet (Portrait <-> Landscape)
@@ -11780,9 +11899,11 @@ https://norkultursenter.no/` });
         }, 200);
       } else if (openType === "ramadan") {
         setTimeout(() => openModal("modal-ramadan-plan"), 200);
-      } else if (openType === "cards" || openType === "greeting-studio" || openType === "ramadan-card" || openType === "eid-card") {
+      } else if (openType === "cards" || openType === "greeting-studio" || openType === "ramadan-card" || openType === "eid-card" || openType === "17mai-card" || openType === "newyear-card") {
         const occParam = (sp.get("occasion") || "").toLowerCase();
         if (occParam === "eid" || openType === "eid-card") _pendingStudioOccasion = "eid";
+        else if (occParam === "national_17mai" || occParam === "17mai" || openType === "17mai-card") _pendingStudioOccasion = "national_17mai";
+        else if (occParam === "new_year" || occParam === "newyear" || openType === "newyear-card") _pendingStudioOccasion = "new_year";
         else if (occParam === "ramadan" || openType === "ramadan-card") _pendingStudioOccasion = "ramadan";
         setTimeout(() => openModal("modal-greeting-studio"), 200);
             } else if (openType === "prayers") {
@@ -11793,7 +11914,9 @@ https://norkultursenter.no/` });
       }
     } catch {}
     bindAdhanControls();
+    renderPrayerCelestialHeader(true);
     setInterval(() => renderClockAndPrayers(false), 1000);
+    setInterval(() => renderPrayerCelestialHeader(false), 60000);
   }
 
   window.__NKS_APP_BRIDGE = {
@@ -11933,10 +12056,10 @@ https://norkultursenter.no/` });
     window.NKS_DOWNLOAD_RAMADAN_ICS = () => ensureRamadanModule().then((ok) => { if (ok && typeof window.__NKS_MOD_RAMADAN.downloadIcs === "function") window.__NKS_MOD_RAMADAN.downloadIcs(); });
     window.NKS_DOWNLOAD_RAMADAN_PDF = (lblId) => ensureRamadanModule().then((ok) => { if (ok) return window.__NKS_MOD_RAMADAN.downloadPdf(lblId); });
     window.NKS_ENSURE_BYLAWS = ensureBylawsLoaded;
-  window.NKS_ENSURE_CONTACT_JANAZAH = () => ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=12.14", () => !!window.__NKS_MOD_CONTACT_JANAZAH);
-  window.NKS_ENSURE_ZAKAT = () => ensureAppModule("zakat", "js/mod-zakat.js?v=12.14", () => !!window.__NKS_MOD_ZAKAT);
-  window.NKS_ENSURE_MEM_DONATE = () => ensureAppModule("mem_donate", "js/mod-membership-donate.js?v=12.14", () => !!window.__NKS_MOD_MEM_DONATE);
-    window.NKS_ENSURE_HARSTAD_GUIDE = () => ensureAppModule("harstad", "js/mod-harstad-guide.js?v=12.14", () => !!window.__NKS_MOD_HARSTAD);
+  window.NKS_ENSURE_CONTACT_JANAZAH = () => ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=12.15", () => !!window.__NKS_MOD_CONTACT_JANAZAH);
+  window.NKS_ENSURE_ZAKAT = () => ensureAppModule("zakat", "js/mod-zakat.js?v=12.15", () => !!window.__NKS_MOD_ZAKAT);
+  window.NKS_ENSURE_MEM_DONATE = () => ensureAppModule("mem_donate", "js/mod-membership-donate.js?v=12.15", () => !!window.__NKS_MOD_MEM_DONATE);
+    window.NKS_ENSURE_HARSTAD_GUIDE = () => ensureAppModule("harstad", "js/mod-harstad-guide.js?v=12.15", () => !!window.__NKS_MOD_HARSTAD);
   window.NKS_GET_CMS_CATALOG = function (lang) {
     const l = lang || currentLang;
     const hgCat = (window.__NKS_MOD_HARSTAD && typeof window.__NKS_MOD_HARSTAD.getCatalog === "function")

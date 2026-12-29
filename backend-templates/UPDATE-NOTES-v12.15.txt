@@ -1,0 +1,66 @@
+NOR KULTURSENTER — v12.15 RELEASE: COMPACT ASTROLABE & SUN-ARC HEADER, 3D LAZY WEBP ASSETS, 24H SOLAR SCRUBBER, 17. MAI / NEW YEAR STUDIO & RTL ORG ISOLATION
+================================================================================================================================================================
+Total files: 46 (Cumulative Update-Only delta over v12.09; < 100 GitHub limit; js/firebase-sync.js untouched & excluded!)
+Note: Keep docs/dsb-*.pdf from nks-harstad-v12.10-dsb-pdfs.zip (uploaded once).
+
+What is new in v12.15:
+ 1. COMPACT ANDALUSIAN ASTROLABE & HARSTAD SUN-ARC PRAYER HEADER (#prayer-celestial-strip):
+    - Low-height responsive strip below .prayer-header keeping all 5 prayers above the fold on 320-680px mobile.
+    - Live 9-language Harstad (68.8° N) sun arc with Polar Night submerged dashed arc, Midnight Sun status, mini lunar phase & illumination %, and subtle rotating metal-and-gold astrolabe rete (updated every 60s, outside 1s clock).
+    - Controlled via new admin visibility key 'prayerAstrolabeHeader' in buildDefaultVisibility(), mergeVisibility(), and adm-display (all 9 languages, hasPermission('adm-display')).
+ 2. PROPOSAL 1 — LIGHTWEIGHT LAZY 3D WEBP ASSETS (0 KB initial boot):
+    - images/astrolabe-metal-gold.webp (256x256, < 18 KB), images/sun-3d-gold.webp (160x160, < 16 KB), images/badge-17mai-gold.webp (256x256, < 20 KB) loaded lazily inside modal-astronomy.
+ 3. PROPOSAL 2 — INTERACTIVE 24H SOLAR SCRUBBER & SEASONAL COMPARATOR:
+    - Inside modal-astronomy (js/mod-astronomy.js): 24h range slider + Today / Polar Night (Dec) / Midnight Sun (Jun) simulator + all 8 lunar phase fallbacks.
+ 4. PROPOSAL 3 — 17. MAI & NEW YEAR 2027 GREETING CARD STUDIO TEMPLATES:
+    - Added national_17mai & new_year occasions (4 bespoke WebP backdrops, 9-language headlines/presets, BiDi Canvas rendering & LTR org number isolation) to js/mod-ramadan.js + deep-link support in js/app.js.
+ 5. RTL ORG NUMBER ISOLATION (995 361 485) & CI GUARD #27:
+    - Wrapped all remaining RTL occurrences in Unicode LRI/PDI (\u2066995 361 485\u2069) across js/translations.js, js/app.js, and js/auth-admin.js.
+
+Included files:
+ - backend-templates/contact-email-worker.js
+ - backend-templates/firestore.rules
+ - backend-templates/storage.rules
+ - css/admin-panel.css
+ - css/nks-seasonal-themes.css
+ - css/print.css
+ - css/styles.css
+ - greetings.html
+ - images/astrolabe-metal-gold.webp
+ - images/badge-17mai-gold.webp
+ - images/card-17mai-ivory.webp
+ - images/card-17mai-royal.webp
+ - images/card-newyear-gold.webp
+ - images/card-newyear-ivory.webp
+ - images/sun-3d-gold.webp
+ - index.html
+ - js/admin-cms.js
+ - js/admin-mod-community.js
+ - js/admin-mod-content.js
+ - js/admin-mod-governance.js
+ - js/admin-panel.js
+ - js/app.js
+ - js/auth-admin.js
+ - js/boot-init.js
+ - js/bylaws.js
+ - js/firebase-cloud-ext.js
+ - js/greetings-page.js
+ - js/interactive-guides.js
+ - js/mod-astronomy.js
+ - js/mod-contact-janazah.js
+ - js/mod-encyclopedia.js
+ - js/mod-harstad-guide.js
+ - js/mod-membership-donate.js
+ - js/mod-mosque.js
+ - js/mod-quran-reader.js
+ - js/mod-ramadan.js
+ - js/mod-zakat.js
+ - js/pwa-install.js
+ - js/responsive-media.js
+ - js/sw-register.js
+ - js/translations.js
+ - manifest.json
+ - scripts/qa-predeploy.mjs
+ - sw.js
+ - version.json
+ - backend-templates/UPDATE-NOTES-v12.15.txt

@@ -13,7 +13,7 @@
     triggerScopedDesktopPrint, isMobileOrTabletDevice, HIJRI_MOON_NOTE
   } = B;
 
-  const ART_VER = "12.14";
+  const ART_VER = "12.15";
   const RAM_UI_9 = {"nb": {"title": "Ramadan-bønnetabell", "btnLabel": "Ramadan-bønnetabell (30 dager)", "colRam": "Ramadan", "colDate": "Dato", "colDay": "Dag", "iftarTag": "(Iftar)", "qadrLegend": "✨ Odde netter i de siste 10 dagene (Laylat al-Qadr)", "fridayLegend": "🕌 Fredag (Jumuah)", "iftarDuaLbl": "Dua ved Iftar:", "iftarDuaTr": "Dhahaba az-zama'u wabtallatil-'uruqu wa thabatal-ajru in sha Allah.", "notSet": "Ramadan-tabellen er ikke aktivert ennå. Administrator angir første dag i Ramadan fra kontrollpanelet.", "pdfBusy": "⏳ Lager Ramadan PDF (A4)...", "pdfDone": "✅ Ramadan-bønnetabell (PDF) er klar!", "hijriSuffix": "H", "colImsak": "Imsak", "imsakNote": "⏱️ Imsak = {m} min før Fajr (forsiktighetstid)", "icsBtn": "Kalender (.ics)", "icsDone": "✅ Ramadan-kalender (.ics) for 30 dager ble lastet ned!", "icsSuhoor": "🌙 Suhoor / Fajr (Ramadan dag {d})", "icsIftar": "🌅 Iftar / Maghrib (Ramadan dag {d})", "icsDescSuhoor": "Fajr: {fajr} • Imsak: {imsak} — Nor Kultursenter", "icsDescIftar": "Maghrib (Iftar): {maghrib} — Dua: {dua} — Nor Kultursenter", "taraweehLbl": "🕌 Taraweeh:", "karemTag": "Ramadan Kareem", "cardBusy": "⏳ Lager hilsenkort (PNG)...", "cardDone": "✅ Ramadan-hilsenkort (PNG) er klart!", "cardHeadline": "Velsignet måned", "occRam": "🌙 Ramadan", "occEid": "🎉 Eid al-Fitr / Adha", "lblTpl": "Velg designmal:", "lblLang": "Språk på kortet:", "lblHead": "Overskrift på kortet:", "lblMsg": "Hilsentekst (kan redigeres fritt):", "lblSender": "Avsender / Familienavn (valgfritt — lagres kun lokalt):", "phSender": "F.eks. Familien Alshaikh", "btnDlPng": "⬇️ Last ned kort (PNG)", "btnShareWa": "Del via WhatsApp", "eidHeadline": "Velsignet Eid!", "eidSub": "Taqabbal Allahu minna wa minkum", "fromPrefix": "Med vennlig hilsen:", "tRamCharcoal": "Kullsort & gullmandala", "tRamPearlDome": "Perlehvit kuppel & halvmåne", "tRamPearlArch": "Perlehvit bue & lykter", "tRamEmerald": "Kongelig smaragd & lykter", "tRamNavy": "Midnattsblå & lykter", "tEidEmerald": "Smaragdturkis & stjerner", "tEidNavy": "Midnattsblå & gullstjerner", "tEidPearl": "Perlehvit & sjampanjegull", "tCustom": "Egendefinert (Admin)", "lblFmt": "Format / størrelse:", "fmtVert": "📱 Stående 9:16 (Story)", "fmtSq": "🟦 Kvadratisk 1:1 (Innlegg)", "todayBadge": "I dag", "progHead": "🌙 Ramadan-program (Iftar & Qiyam):", "fitrHead": "💛 Zakat al-Fitr-påminnelse:", "fitrBody": "Veiledende sats i år er {amt} NOK per person — husk å betale før Eid-bønnen.", "btnCalcFitr": "🧮 Beregn Zakat al-Fitr", "btnPayVipps": "💛 Betal via Vipps", "lblFontSz": "Tekststørrelse:", "fsSm": "Liten", "fsMd": "Normal", "fsLg": "Stor", "lblFontFam": "Skrifttype:", "ffMod": "Moderne", "ffCls": "Klassisk", "chkLogo": "Vis senterets logo på kortet", "lblPresets": "Ferdige tekster:", "prFormal": "🏛️ Offisiell", "prFamily": "🏡 Familie", "prDua": "🤲 Kort dua", "pRamFormal": "Ramadan Mubarak! Vi ønsker deg og din familie en velsignet måned fylt med fred, bønn og fellesskap.", "pRamFamily": "Kjære familie og venner, Ramadan Kareem! Måtte denne velsignede måneden bringe lys, varme og glede til hjemmet deres.", "pRamDua": "Måtte Allah akseptere vår faste, våre bønner og gode gjerninger, og fylle hjertene våre med fred. Ramadan Mubarak!", "pEidFormal": "Eid Mubarak! Vi ønsker deg og din familie en gledelig og velsignet Eid. Taqabbal Allahu minna wa minkum!", "pEidFamily": "Kjære familie og venner, riktig god Eid! Måtte feiringen være full av smil, samhold og velsignelse.", "pEidDua": "Taqabbal Allahu minna wa minkum! Måtte Allah velsigne dere med fred, helse og glede. Eid Mubarak!", "waDayTitle": "🌙 Ramadan dag {d} ({date}) — Harstad", "fmtWide": "🖼️ Bredformat 16:9 (Forside)", "pdfErr": "⚠️ Kunne ikke generere PDF — prøv på nytt.", "cardErr": "⚠️ Kunne ikke generere kortet — prøv på nytt.", "diagOk": "✅ Alle bilder, skrifter og PDF-motor er klare!", "diagWarn": "⚠️ Mangler startdato eller bilde — sjekk detaljer:", "tRamRuby": "Rubin Alhambra", "tRamTeal": "Osmansk turkis", "tRamIvory": "Elfenben & smaragd", "tRamIndigo": "Qadr-natt indigo", "tRamSage": "Salvie & zellige", "tEidRuby": "Eid rubin-stjerne", "tEidTurq": "Eid perle & turkis", "tEidSapphire": "Eid safir-lykter", "fltAll": "Alle", "fltDark": "Mørke", "fltLight": "Lyse", "fsBtn": "🔍 Fullskjerm", "fsClose": "Lukk forhåndsvisning", "fsShare": "📤 Del direkte", "fsSave": "⬇️ Last ned PNG", "fsSharedOk": "✅ Kortet ble delt!", "fsSavedFb": "✅ Kortet ble lagret — klart til deling!", "mobCompact": "📱 Mobil (Fajr & Iftar)", "mobFull": "📋 Full tabell (alle)", "mobSwipe": "⟷ Sveip sideveis for resten av tidene", "jumpToday": "📍 I dag", "copyTodayOk": "✅ Dagens tider ble kopiert!", "copyTodayLbl": "Kopier dagens tider"}, "en": {"title": "Ramadan Prayer Timetable", "btnLabel": "Ramadan Prayer Timetable (30 Days)", "colRam": "Ramadan", "colDate": "Date", "colDay": "Day", "iftarTag": "(Iftar)", "qadrLegend": "✨ Odd nights of the last 10 days (Laylat al-Qadr)", "fridayLegend": "🕌 Friday (Jumuah)", "iftarDuaLbl": "Iftar Dua:", "iftarDuaTr": "The thirst is gone, the veins are moistened, and the reward is confirmed, if Allah wills.", "notSet": "The Ramadan timetable has not been activated yet. Admin can set the first day of Ramadan in the Admin Panel.", "pdfBusy": "⏳ Generating Ramadan A4 PDF...", "pdfDone": "✅ Ramadan A4 PDF is ready!", "hijriSuffix": "AH", "colImsak": "Imsak", "imsakNote": "⏱️ Imsak = {m} min before Fajr (precautionary)", "icsBtn": "Calendar (.ics)", "icsDone": "✅ 30-day Ramadan calendar (.ics) downloaded!", "icsSuhoor": "🌙 Suhoor / Fajr (Ramadan Day {d})", "icsIftar": "🌅 Iftar / Maghrib (Ramadan Day {d})", "icsDescSuhoor": "Fajr: {fajr} • Imsak: {imsak} — Nor Kultursenter", "icsDescIftar": "Maghrib (Iftar): {maghrib} — Dua: {dua} — Nor Kultursenter", "taraweehLbl": "🕌 Taraweeh:", "karemTag": "Ramadan Kareem", "cardBusy": "⏳ Creating Greeting Card (PNG)...", "cardDone": "✅ Ramadan Greeting Card (PNG) is ready!", "cardHeadline": "Blessed Month", "occRam": "🌙 Ramadan", "occEid": "🎉 Eid al-Fitr / Adha", "lblTpl": "Choose Design Template:", "lblLang": "Card Language:", "lblHead": "Card Headline:", "lblMsg": "Greeting Message (fully editable):", "lblSender": "Sender / Family Name (optional — stays on your device):", "phSender": "e.g. The Alshaikh Family", "btnDlPng": "⬇️ Download Card (PNG)", "btnShareWa": "Share via WhatsApp", "eidHeadline": "Blessed Eid!", "eidSub": "Taqabbal Allahu minna wa minkum", "fromPrefix": "Warm greetings from:", "tRamCharcoal": "Charcoal & Gold Mandala", "tRamPearlDome": "Pearl Minimal Dome", "tRamPearlArch": "Pearl Ivory Arch", "tRamEmerald": "Royal Emerald & Lanterns", "tRamNavy": "Midnight Navy & Lanterns", "tEidEmerald": "Emerald Teal & Stars", "tEidNavy": "Midnight Sapphire & Stars", "tEidPearl": "Pearl Ivory & Gold", "tCustom": "Custom (Admin)", "lblFmt": "Card Format:", "fmtVert": "📱 Vertical 9:16 (Story)", "fmtSq": "🟦 Square 1:1 (Post)", "todayBadge": "Today", "progHead": "🌙 Ramadan Program (Iftar & Qiyam):", "fitrHead": "💛 Zakat al-Fitr Reminder:", "fitrBody": "This year's recommended rate is {amt} NOK per person — remember to give before Eid prayer.", "btnCalcFitr": "🧮 Calculate Zakat al-Fitr", "btnPayVipps": "💛 Donate via Vipps", "lblFontSz": "Text Size:", "fsSm": "Small", "fsMd": "Medium", "fsLg": "Large", "lblFontFam": "Font Style:", "ffMod": "Modern", "ffCls": "Classic", "chkLogo": "Show Center Logo on card", "lblPresets": "Quick Messages:", "prFormal": "🏛️ Formal", "prFamily": "🏡 Family", "prDua": "🤲 Short Dua", "pRamFormal": "Ramadan Mubarak! Wishing you and your family a blessed month filled with peace, devotion, and community.", "pRamFamily": "Dear family and friends, Ramadan Kareem! May this blessed month fill your home with warmth, mercy, and joy.", "pRamDua": "May Allah accept our fasting, prayers, and good deeds, and grant us peace and forgiveness. Ramadan Mubarak!", "pEidFormal": "Eid Mubarak! Wishing you and your family a joyful and blessed Eid. Taqabbal Allahu minna wa minkum!", "pEidFamily": "Dear family and friends, happy Eid! May your celebration be filled with smiles, love, and lasting blessings.", "pEidDua": "Taqabbal Allahu minna wa minkum! May Allah bless you with peace, health, and happiness. Eid Mubarak!", "waDayTitle": "🌙 Ramadan Day {d} ({date}) — Harstad", "fmtWide": "🖼️ Widescreen 16:9 (Cover)", "pdfErr": "⚠️ Could not generate PDF — please retry.", "cardErr": "⚠️ Could not generate card — please retry.", "diagOk": "✅ All images, fonts & PDF engine are ready!", "diagWarn": "⚠️ Missing start date or asset — check details:", "tRamRuby": "Alhambra Ruby", "tRamTeal": "Ottoman Teal", "tRamIvory": "Ivory & Emerald", "tRamIndigo": "Qadr Indigo", "tRamSage": "Sage Zellige", "tEidRuby": "Eid Ruby Star", "tEidTurq": "Eid Pearl Teal", "tEidSapphire": "Eid Sapphire", "fltAll": "All", "fltDark": "Dark", "fltLight": "Light", "fsBtn": "🔍 Fullscreen", "fsClose": "Close preview", "fsShare": "📤 Share Directly", "fsSave": "⬇️ Download PNG", "fsSharedOk": "✅ Card shared!", "fsSavedFb": "✅ Card saved — ready to share!", "mobCompact": "📱 Mobile (Fajr & Iftar)", "mobFull": "📋 Full Table (All)", "mobSwipe": "⟷ Swipe horizontally for all prayer times", "jumpToday": "📍 Today", "copyTodayOk": "✅ Today's times copied!", "copyTodayLbl": "Copy Today"}, "ar": {"title": "إمساكية ومواقيت شهر رمضان المبارك", "btnLabel": "إمساكية ومواقيت شهر رمضان (30 يوماً)", "colRam": "رمضان", "colDate": "التاريخ", "colDay": "اليوم", "iftarTag": "(الإفطار)", "qadrLegend": "✨ الليالي الوترية من العشر الأواخر (ليلة القدر)", "fridayLegend": "🕌 يوم الجمعة", "iftarDuaLbl": "دعاء الإفطار:", "iftarDuaTr": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ", "notSet": "لم يُعتمَد جدول شهر رمضان بعد؛ يمكن للإدارة تحديد أول يوم في رمضان من لوحة التحكم.", "pdfBusy": "⏳ جارٍ تجهيز إمساكية رمضان PDF (A4)...", "pdfDone": "✅ إمساكية شهر رمضان (PDF) جاهزة!", "hijriSuffix": "هـ", "colImsak": "الإمساك", "imsakNote": "⏱️ الإمساك الاحتياطي = قبل الفجر بـ {m} دقيقة", "icsBtn": "إضافة للتقويم (.ics)", "icsDone": "✅ تم تحميل ملف تقويم رمضان (.ics) لمواعيد السحور والإفطار!", "icsSuhoor": "🌙 السحور والفجر (اليوم {d} من رمضان)", "icsIftar": "🌅 الإفطار والمغرب (اليوم {d} من رمضان)", "icsDescSuhoor": "الفجر: {fajr} • الإمساك: {imsak} — مركز نور الثقافي بهارستاد", "icsDescIftar": "المغرب (الإفطار): {maghrib} — دعاء الإفطار: {dua} — مركز نور الثقافي بهارستاد", "taraweehLbl": "🕌 صلاة التراويح:", "karemTag": "مبارك عليكم الشهر", "cardBusy": "⏳ جارٍ تجهيز بطاقة التهنئة (PNG)...", "cardDone": "✅ بطاقة تهنئة رمضان (PNG) جاهزة!", "cardHeadline": "مبارك عليكم الشهر", "occRam": "🌙 شهر رمضان", "occEid": "🎉 عيد الفطر والأضحى", "lblTpl": "اختر تصميم البطاقة:", "lblLang": "لغة البطاقة:", "lblHead": "عنوان التهنئة:", "lblMsg": "نص التهنئة (قابل للتعديل بكل اللغات):", "lblSender": "اسم المُرسِل أو الأسرة (اختياري — يُعالج محلياً فقط):", "phSender": "مثال: عائلة الشيخ / أبو حسن", "btnDlPng": "⬇️ تنزيل البطاقة (PNG)", "btnShareWa": "مشاركة عبر واتساب", "eidHeadline": "عيدكم مبارك!", "eidSub": "كل عام وأنتم بخير", "fromPrefix": "أطيب التهاني من:", "tRamCharcoal": "الكحلي الداكن والماندالا", "tRamPearlDome": "اللؤلؤي المينيمال والهلال", "tRamPearlArch": "اللؤلؤي العاجي والفوانيس", "tRamEmerald": "الزمردي الملكي والفوانيس", "tRamNavy": "الأزرق الليلي والفوانيس", "tEidEmerald": "الزمردي الفيروزي للعيد", "tEidNavy": "الكحلي الملكي والنجوم", "tEidPearl": "اللؤلؤي العاجي للعيد", "tCustom": "خلفية الإدارة المخصّصة", "lblFmt": "مقاس البطاقة:", "fmtVert": "📱 عمودي 9:16 (حالات)", "fmtSq": "🟦 مربع 1:1 (منشورات)", "todayBadge": "اليوم", "progHead": "🌙 برنامج رمضان (الإفطار الجماعي وقيام الليل):", "fitrHead": "💛 تذكير بزكاة الفطر:", "fitrBody": "قيمة زكاة الفطر المعتمدة هي {amt} كرونة عن كل فرد — بادر بإخراجها قبل صلاة العيد.", "btnCalcFitr": "🧮 حاسبة زكاة الفطر", "btnPayVipps": "💛 الدفع عبر Vipps", "lblFontSz": "حجم الخط:", "fsSm": "صغير", "fsMd": "متوسط", "fsLg": "كبير", "lblFontFam": "نوع الخط:", "ffMod": "عصري", "ffCls": "كلاسيكي", "chkLogo": "إظهار شعار المركز على البطاقة", "lblPresets": "عبارات جاهزة:", "prFormal": "🏛️ رسمية", "prFamily": "🏡 عائلية دافئة", "prDua": "🤲 دعاء مختصر", "pRamFormal": "رمضان مبارك! نهنئكم بحلول شهر رمضان المبارك ونسأل الله أن يجعله شهر خير وبركة وطمأنينة لكم ولأسركم.", "pRamFamily": "أهلي وأحبتي الغالين، مبارك عليكم الشهر الكريم، أعاده الله علينا وعليكم بالصحة والعافية والسكينة وجمعنا دائماً على الخير.", "pRamDua": "اللهم بلّغنا تمام الشهر، وتقبّل منّا الصيام والقيام وصالح الأعمال، واكتب لنا العتق من النار. رمضان كريم!", "pEidFormal": "عيدكم مبارك! نتقدّم إليكم بأطيب التهاني والتبريكات بمناسبة العيد السعيد، تقبّل الله منّا ومنكم صالح الأعمال.", "pEidFamily": "أحبتي وأسرتي الكريمة، كل عام وأنتم بخير وعيدكم مبارك! أدام الله أفراحكم وبارك في أعماركم وأيامكم.", "pEidDua": "تقبّل الله منّا ومنكم، وغفر لنا ولكم، وأعاد علينا وعليكم العيد باليُمن والإيمان والسلامة. عيدكم مبارك!", "waDayTitle": "🌙 مواقيت اليوم {d} من رمضان ({date}) — هارستاد", "fmtWide": "🖼️ غلاف عريض 16:9 (فيسبوك/واتساب)", "pdfErr": "⚠️ تعذّر توليد ملف PDF — حاول مرة أخرى.", "cardErr": "⚠️ تعذّر توليد البطاقة — حاول مرة أخرى.", "diagOk": "✅ جميع الصور والشعار الدائري ومحرك الطباعة والـ PDF جاهزة 100%!", "diagWarn": "⚠️ يرجى مراجعة النواقص قبل النشر:", "eidTab": "عيدكم مبارك", "tRamRuby": "ياقوت الحمراء", "tRamTeal": "فيروزي عثماني", "tRamIvory": "عاجي وزمرد", "tRamIndigo": "ليالي القدر النيلي", "tRamSage": "رخام وزليج مريمي", "tEidRuby": "عيد مخملي عنّابي", "tEidTurq": "عيد لؤلؤي وفيروزي", "tEidSapphire": "عيد ياقوتي نيلي", "fltAll": "الكل", "fltDark": "داكنة", "fltLight": "فاتحة", "fsBtn": "🔍 معاينة كاملة", "fsClose": "إغلاق المعاينة", "fsShare": "📤 مشاركة مباشرة", "fsSave": "⬇️ تحميل PNG", "fsSharedOk": "✅ تمت مشاركة البطاقة بنجاح!", "fsSavedFb": "✅ تم حفظ البطاقة — جاهزة للمشاركة!", "mobCompact": "📱 عرض الهاتف (الفجر والإفطار)", "mobFull": "📋 الجدول الكامل", "mobSwipe": "⟷ مرّر أفقياً لعرض باقي الصلوات", "jumpToday": "📍 اليوم", "copyTodayOk": "✅ تم نسخ أوقات اليوم إلى الحافظة!", "copyTodayLbl": "نسخ أوقات اليوم"}, "so": {"title": "Jadwalka Salaadda Bisha Ramadaan", "btnLabel": "Jadwalka Ramadaan (30 Maalmood)", "colRam": "Ramadaan", "colDate": "Taariikh", "colDay": "Maalin", "iftarTag": "(Afur)", "qadrLegend": "✨ Habeennada tirada is-dhaafka ee 10-ka dambe (Laylatul-Qadri)", "fridayLegend": "🕌 Jimce", "iftarDuaLbl": "Ducada Afurka:", "iftarDuaTr": "Harraadkii wuu tegay, xididdadiina way qoyeen, ajarkina wuu sugnaaday in shaa Allaah.", "notSet": "Jadwalka Ramadaan weli lama hawlgelin. Maamulka ayaa ka dejinaya looxda maamulka.", "pdfBusy": "⏳ Diyaarinaya PDF-ka Ramadaan (A4)...", "pdfDone": "✅ Jadwalka Ramadaan (PDF) waa diyaar!", "hijriSuffix": "H", "colImsak": "Imsak", "imsakNote": "⏱️ Imsak = {m} daqiiqo ka hor Fajr", "icsBtn": "Kalandarka (.ics)", "icsDone": "✅ Kalandarka Ramadaan (.ics) waa la soo dejiyay!", "icsSuhoor": "🌙 Suxuur / Fajr (Ramadaan Maalinta {d})", "icsIftar": "🌅 Afur / Maghrib (Ramadaan Maalinta {d})", "icsDescSuhoor": "Fajr: {fajr} • Imsak: {imsak} — Nor Kultursenter", "icsDescIftar": "Maghrib (Afur): {maghrib} — {dua} — Nor Kultursenter", "taraweehLbl": "🕌 Taraawiix:", "karemTag": "Ramadaan Kariim", "cardBusy": "⏳ Diyaarinaya kaarka hambalyada...", "cardDone": "✅ Kaarka hambalyada Ramadaan waa diyaar!", "cardHeadline": "Bil Barakaysan", "occRam": "🌙 Ramadaan", "occEid": "🎉 Ciidul-Fitr / Adxa", "lblTpl": "Dooro naqshadda kaarka:", "lblLang": "Luqadda kaarka:", "lblHead": "Cinwaanka hambalyada:", "lblMsg": "Fariinta hambalyada (waa la beddeli karaa):", "lblSender": "Magaca diraha / Qoyska (ikhtiyaari):", "phSender": "Tusaale: Qoyska ...", "btnDlPng": "⬇️ Soo deji Kaarka (PNG)", "btnShareWa": "La wadaag WhatsApp", "eidHeadline": "Ciid Barakaysan!", "eidSub": "Taqabbal Allaahu minnaa wa minkum", "fromPrefix": "Hambalyo ka timid:", "tRamCharcoal": "Madow & Dahab", "tRamPearlDome": "Cad-luul & Qubbad", "tRamPearlArch": "Cad-luul & Faynuusyo", "tRamEmerald": "Cagaar Boqortooyo", "tRamNavy": "Buluug Madow", "tEidEmerald": "Cagaar Ciid & Xiddigo", "tEidNavy": "Buluug Ciid & Xiddigo", "tEidPearl": "Cad-luul Ciid", "tCustom": "Gaar ah (Maamulka)", "lblFmt": "Cabbirka kaarka:", "fmtVert": "📱 Taagan 9:16 (Story)", "fmtSq": "🟦 Labajibbaaran 1:1 (Post)", "todayBadge": "Maanta", "progHead": "🌙 Barnaamijka Ramadaan (Afur & Qiyaam):", "fitrHead": "💛 Xusuusin Zakada Fitriga:", "fitrBody": "Qiimaha Zakada Fitrigu waa {amt} NOK qofkiiba — bixi ka hor Salaadda Ciidda.", "btnCalcFitr": "🧮 Xisaabi Zakada Fitriga", "btnPayVipps": "💛 Ku bixi Vipps", "lblFontSz": "Cabbirka qoraalka:", "fsSm": "Yar", "fsMd": "Dhexdhexaad", "fsLg": "Weyn", "lblFontFam": "Nooca farta:", "ffMod": "Casri", "ffCls": "Klasik", "chkLogo": "Muuji astaanta xarunta", "lblPresets": "Fariimo diyaarsan:", "prFormal": "🏛️ Rasmi", "prFamily": "🏡 Qoys", "prDua": "🤲 Duco gaaban", "pRamFormal": "Ramadaan Mubaarak! Waxaan adiga iyo qoyskaaga idiin rajaynaynaa bil barakaysan oo nabad iyo cibaado leh.", "pRamFamily": "Qoyska iyo asxaabta qaaliga ah, Ramadaan Kariim! Alle ha idinku arsaaqo farxad iyo naxariis.", "pRamDua": "Alle ha naga aqbalo soonka, salaadda iyo camalka wanaagsan. Ramadaan Mubaarak!", "pEidFormal": "Ciid Mubaarak! Waxaan idiin rajaynaynaa Ciid farxad iyo barako leh. Taqabbal Allaahu minnaa wa minkum!", "pEidFamily": "Ehelka iyo asxaabta, Ciid wanaagsan! Alle ha idinka dhigo kuwo ku nool nabad iyo raynrayn.", "pEidDua": "Taqabbal Allaahu minnaa wa minkum! Alle ha inoo dambi dhaafo oo ha inoo barakeeyo Ciidda.", "waDayTitle": "🌙 Ramadaan Maalinta {d} ({date}) — Harstad", "fmtWide": "🖼️ Ballac 16:9 (Cover)", "pdfErr": "⚠️ PDF lama samayn karin — isku day mar kale.", "cardErr": "⚠️ Kaarka lama samayn karin — isku day mar kale.", "diagOk": "✅ Dhammaan sawirrada iyo PDF way diyaar yihiin!", "diagWarn": "⚠️ Hubi taariikhda bilowga ama sawirrada:", "tRamRuby": "Yaakuut Alhambra", "tRamTeal": "Fayruus Cusmaani", "tRamIvory": "Caddaan & Sumurud", "tRamIndigo": "Habeen Indigo", "tRamSage": "Marmar & Zellige", "tEidRuby": "Ciid Yaakuut", "tEidTurq": "Ciid Luul & Fayruus", "tEidSapphire": "Ciid Safiir", "fltAll": "Dhammaan", "fltDark": "Madow", "fltLight": "Iftiin", "fsBtn": "🔍 Shaashad buuxda", "fsClose": "Xir", "fsShare": "📤 Wadaag toos ah", "fsSave": "⬇️ Soo dejiso PNG", "fsSharedOk": "✅ Kaarka waa la wadaagay!", "fsSavedFb": "✅ Kaarka waa la kaydiyay!", "mobCompact": "📱 Mobil (Fajr & Afur)", "mobFull": "📋 Jadwalka oo dhan", "mobSwipe": "⟷ Dhinac u jiid si aad u aragto dhammaan", "jumpToday": "📍 Maanta", "copyTodayOk": "✅ Waqtiyada maanta waa la koobiyeeyay!", "copyTodayLbl": "Koobiyee maanta"}, "tr": {"title": "Ramazan İmsakiyesi ve Namaz Vakitleri", "btnLabel": "Ramazan İmsakiyesi (30 Gün)", "colRam": "Ramazan", "colDate": "Tarih", "colDay": "Gün", "iftarTag": "(İftar)", "qadrLegend": "✨ Son 10 günün tek geceleri (Kadir Gecesi)", "fridayLegend": "🕌 Cuma Günü", "iftarDuaLbl": "İftar Duası:", "iftarDuaTr": "Susuzluk gitti, damarlar ıslandı ve inşallah ecir sabit oldu.", "notSet": "Ramazan imsakiyesi henüz etkinleştirilmedi. Yönetici panelden Ramazan'ın ilk gününü seçebilir.", "pdfBusy": "⏳ Ramazan İmsakiyesi PDF (A4) hazırlanıyor...", "pdfDone": "✅ Ramazan İmsakiyesi (PDF) hazır!", "hijriSuffix": "H", "colImsak": "İmsak", "imsakNote": "⏱️ İmsak = Fecir'den {m} dk önce (ihtiyat vakti)", "icsBtn": "Takvime Ekle (.ics)", "icsDone": "✅ 30 günlük Ramazan takvimi (.ics) indirildi!", "icsSuhoor": "🌙 Sahur / İmsak (Ramazan {d}. Gün)", "icsIftar": "🌅 İftar / Akşam (Ramazan {d}. Gün)", "icsDescSuhoor": "Fecir: {fajr} • İmsak: {imsak} — Nor Kultursenter", "icsDescIftar": "İftar (Akşam): {maghrib} — {dua} — Nor Kultursenter", "taraweehLbl": "🕌 Teravih:", "karemTag": "Ramazan-ı Şerif", "cardBusy": "⏳ Tebrik kartı (PNG) hazırlanıyor...", "cardDone": "✅ Ramazan tebrik kartı (PNG) hazır!", "cardHeadline": "Hayırlı Aylar", "occRam": "🌙 Ramazan", "occEid": "🎉 Ramazan / Kurban Bayramı", "lblTpl": "Tasarım şablonu seçin:", "lblLang": "Kart dili:", "lblHead": "Kart başlığı:", "lblMsg": "Tebrik mesajı (serbestçe düzenlenebilir):", "lblSender": "Gönderen / Aile adı (isteğe bağlı — cihazınızda kalır):", "phSender": "Örn. Yılmaz Ailesi", "btnDlPng": "⬇️ Kartı İndir (PNG)", "btnShareWa": "WhatsApp ile Paylaş", "eidHeadline": "Bayramınız Mübarek!", "eidSub": "Sevgi, huzur ve bereketle", "fromPrefix": "Sevgilerle:", "tRamCharcoal": "Antrasit & Altın Mandala", "tRamPearlDome": "İnci Kubbe & Hilal", "tRamPearlArch": "İnci Kemer & Fenerler", "tRamEmerald": "Zümrüt Yeşili & Fenerler", "tRamNavy": "Gece Laciverti & Fenerler", "tEidEmerald": "Turkuaz Zümrüt & Yıldızlar", "tEidNavy": "Safir Lacivert & Yıldızlar", "tEidPearl": "İnci Fildişi & Altın", "tCustom": "Özel (Yönetici)", "lblFmt": "Kart Boyutu:", "fmtVert": "📱 Dikey 9:16 (Hikaye)", "fmtSq": "🟦 Kare 1:1 (Gönderi)", "todayBadge": "Bugün", "progHead": "🌙 Ramazan Programı (İftar & Kıyam):", "fitrHead": "💛 Fitre (Zekât-ı Fıtır) Hatırlatması:", "fitrBody": "Bu yılki tavsiye edilen fitre miktarı kişi başı {amt} NOK'tur — bayram namazından önce ödemeyi unutmayın.", "btnCalcFitr": "🧮 Fitre Hesapla", "btnPayVipps": "💛 Vipps ile Öde", "lblFontSz": "Yazı Boyutu:", "fsSm": "Küçük", "fsMd": "Orta", "fsLg": "Büyük", "lblFontFam": "Yazı Tipi:", "ffMod": "Modern", "ffCls": "Klasik", "chkLogo": "Kartta merkez logosunu göster", "lblPresets": "Hazır Mesajlar:", "prFormal": "🏛️ Resmî", "prFamily": "🏡 Aile", "prDua": "🤲 Kısa Dua", "pRamFormal": "Ramazan Mübarek! Size ve ailenize huzur, bereket ve mağfiret dolu mübarek bir Ramazan diliyoruz.", "pRamFamily": "Değerli ailem ve dostlarım, hayırlı Ramazanlar! Bu mübarek ayın evinize sağlık, huzur ve neşe getirmesini dilerim.", "pRamDua": "Rabbim tuttuğumuz oruçları ve dualarımızı kabul eylesin, gönüllerimize ferahlık versin. Ramazan Mübarek!", "pEidFormal": "Bayramınız Mübarek Olsun! Sevdiklerinizle birlikte sağlık, huzur ve bereket dolu güzel bir bayram dileriz.", "pEidFamily": "Canım ailem ve sevdiklerim, iyi bayramlar! Birlikte nice mutlu, sağlıklı ve huzurlu bayramlara.", "pEidDua": "Allah ibadetlerimizi kabul etsin, bizleri nice bayramlara sağlık ve afiyetle ulaştırsın. Bayramınız mübarek olsun!", "waDayTitle": "🌙 Ramazan {d}. Gün ({date}) — Harstad", "fmtWide": "🖼️ Geniş 16:9 (Kapak)", "pdfErr": "⚠️ PDF oluşturulamadı — tekrar deneyin.", "cardErr": "⚠️ Kart oluşturulamadı — tekrar deneyin.", "diagOk": "✅ Tüm görseller ve PDF motoru hazır!", "diagWarn": "⚠️ Eksik başlangıç tarihi veya görsel:", "tRamRuby": "Elhamra Yakut", "tRamTeal": "Osmanlı Turkuaz", "tRamIvory": "Fildişi & Zümrüt", "tRamIndigo": "Kadir Çivit", "tRamSage": "Mermer & Zellige", "tEidRuby": "Bayram Yakut", "tEidTurq": "Bayram İnci Turkuaz", "tEidSapphire": "Bayram Safir", "fltAll": "Tümü", "fltDark": "Koyu", "fltLight": "Açık", "fsBtn": "🔍 Tam Ekran", "fsClose": "Önizlemeyi kapat", "fsShare": "📤 Doğrudan Paylaş", "fsSave": "⬇️ PNG İndir", "fsSharedOk": "✅ Kart paylaşıldı!", "fsSavedFb": "✅ Kart kaydedildi — paylaşıma hazır!", "mobCompact": "📱 Mobil (İmsak & İftar)", "mobFull": "📋 Tam Tablo (Tümü)", "mobSwipe": "⟷ Tüm vakitler için yana kaydırın", "jumpToday": "📍 Bugün", "copyTodayOk": "✅ Bugünün vakitleri kopyalandı!", "copyTodayLbl": "Bugünü Kopyala"}, "ku": {"title": "Îmsakiye û Demên Nimêjê yên Remezanê", "btnLabel": "Îmsakiyeya Remezanê (30 Roj)", "colRam": "Remezan", "colDate": "Dîrok", "colDay": "Roj", "iftarTag": "(Fitar)", "qadrLegend": "✨ Şevên tak ên 10 rojên dawî (Şeva Qedrê)", "fridayLegend": "🕌 Roja Înê", "iftarDuaLbl": "Duaya Fitarê:", "iftarDuaTr": "Tîbûn çû, damar şil bûn û bi izna Xwedê xelat cih girt.", "notSet": "Tabloya Remezanê hêj nehatiye çalakkirin. Rêveber dikare roja yekem ji panelê destnîşan bike.", "pdfBusy": "⏳ PDF-ya Remezanê (A4) tê amadekirin...", "pdfDone": "✅ PDF-ya Remezanê amade ye!", "hijriSuffix": "H", "colImsak": "Îmsak", "imsakNote": "⏱️ Îmsak = {m} deqîqe berî Fecrê", "icsBtn": "Salname (.ics)", "icsDone": "✅ Salnameya Remezanê (.ics) hat daxistin!", "icsSuhoor": "🌙 Paşîv / Fecr (Roja {d} a Remezanê)", "icsIftar": "🌅 Fitar / Mexrîb (Roja {d} a Remezanê)", "icsDescSuhoor": "Fecr: {fajr} • Îmsak: {imsak} — Nor Kultursenter", "icsDescIftar": "Fitar: {maghrib} — {dua} — Nor Kultursenter", "taraweehLbl": "🕌 Terawîh:", "karemTag": "Remezan Pîroz", "cardBusy": "⏳ Karta pîrozbahiyê (PNG) tê çêkirin...", "cardDone": "✅ Karta pîrozbahiyê ya Remezanê amade ye!", "cardHeadline": "Meha We Pîroz Be", "occRam": "🌙 Remezan", "occEid": "🎉 Cejna Remezan / Qurbanê", "lblTpl": "Şablona kartê hilbijêre:", "lblLang": "Zimanê kartê:", "lblHead": "Sernavê pîrozbahiyê:", "lblMsg": "Peyama pîrozbahiyê (tê guhertin):", "lblSender": "Navê şandîner / Malbatê (bijarte):", "phSender": "Mînak: Malbata ...", "btnDlPng": "⬇️ Kartê Daxe (PNG)", "btnShareWa": "Bi WhatsApp parve bike", "eidHeadline": "Cejna We Pîroz Be!", "eidSub": "Xwedê ji me û we qebûl bike", "fromPrefix": "Silav û pîrozbahî ji:", "tRamCharcoal": "Reş & Mandalaya Zêr", "tRamPearlDome": "Spî-Mircan & Qube", "tRamPearlArch": "Spî-Mircan & Fanûs", "tRamEmerald": "Keskê Zumrûd & Fanûs", "tRamNavy": "Şînê Şevê & Fanûs", "tEidEmerald": "Keskê Cejnê & Stêrk", "tEidNavy": "Şînê Cejnê & Stêrk", "tEidPearl": "Spî-Mircan & Zêr", "tCustom": "Taybet (Rêveber)", "lblFmt": "Pîvana Kartê:", "fmtVert": "📱 Stûnî 9:16 (Çîrok)", "fmtSq": "🟦 Çargoşe 1:1 (Parvekirin)", "todayBadge": "Îro", "progHead": "🌙 Bernameya Remezanê (Fitar & Qiyam):", "fitrHead": "💛 Bîranîna Zekata Fitrê:", "fitrBody": "Rêjeya Zekata Fitrê ya îsal {amt} NOK ji bo her kesî ye — berî nimêja Cejnê bidin.", "btnCalcFitr": "🧮 Zekata Fitrê Hesab bike", "btnPayVipps": "💛 Bi Vipps bide", "lblFontSz": "Mezinahiya nivîsê:", "fsSm": "Biçûk", "fsMd": "Navîn", "fsLg": "Mezin", "lblFontFam": "Cureya nivîsê:", "ffMod": "Nûjen", "ffCls": "Klasîk", "chkLogo": "Logoya navendê li ser kartê nîşan bide", "lblPresets": "Peyamên amade:", "prFormal": "🏛️ Fermî", "prFamily": "🏡 Malbatî", "prDua": "🤲 Duaya kurt", "pRamFormal": "Remezana we pîroz be! Em ji we û malbata we re meheke pîroz û tijî aramî û bereket dixwazin.", "pRamFamily": "Malbat û hevalên delal, Remezana we pîroz! Xwedê dilê we şad û mala we tijî bereket bike.", "pRamDua": "Xwedê rojî, nimêj û kiryarên me yên qenc qebûl bike. Remezana we pîroz be!", "pEidFormal": "Cejna we pîroz be! Em ji we û malbata we re cejneke şad û tijî aramî dixwazin.", "pEidFamily": "Malbat û hezkirî, cejna we pîroz be! Bi hev re ber bi gelek cejnên xweş ve.", "pEidDua": "Xwedê ji me û we qebûl bike û me bigihîne gelek cejnên din bi tenduristî. Cejna we pîroz!", "waDayTitle": "🌙 Roja {d} a Remezanê ({date}) — Harstad", "fmtWide": "🖼️ Fireh 16:9 (Berg)", "pdfErr": "⚠️ PDF nehat çêkirin — dîsa biceribîne.", "cardErr": "⚠️ Kart nehat çêkirin — dîsa biceribîne.", "diagOk": "✅ Hemû wêne û motora PDF amade ne!", "diagWarn": "⚠️ Dîroka destpêkê an wêneyek kêm e:", "tRamRuby": "Yaqûtê Elhemra", "tRamTeal": "Fîrûzî Osmanî", "tRamIvory": "Fîl & Zumrud", "tRamIndigo": "Şeva Nîlî", "tRamSage": "Mermer & Zellige", "tEidRuby": "Cejna Yaqût", "tEidTurq": "Cejna Dûr û Fîrûzî", "tEidSapphire": "Cejna Safîr", "fltAll": "Hemû", "fltDark": "Tarî", "fltLight": "Ronî", "fsBtn": "🔍 Ekrana tevahî", "fsClose": "Bigire", "fsShare": "📤 Rasterast Parve bike", "fsSave": "⬇️ PNG Daxe", "fsSharedOk": "✅ Kart hate parvekirin!", "fsSavedFb": "✅ Kart hate tomarkirin!", "mobCompact": "📱 Mobîl (Fecr û Îftar)", "mobFull": "📋 Tabloya Tevahî", "mobSwipe": "⟷ Ji bo hemû deman ber bi kêlekê bikişîne", "jumpToday": "📍 Îro", "copyTodayOk": "✅ Demên îro hatin kopîkirin!", "copyTodayLbl": "Îro Kopî bike"}, "ur": {"title": "رمضان المبارک کیلنڈر اور اوقاتِ سحر و افطار", "btnLabel": "رمضان اوقاتِ نماز (30 دن)", "colRam": "رمضان", "colDate": "تاریخ", "colDay": "دن", "iftarTag": "(افطار)", "qadrLegend": "✨ آخری عشرے کی طاق راتیں (شبِ قدر)", "fridayLegend": "🕌 جمعۃ المبارک", "iftarDuaLbl": "دعائے افطار:", "iftarDuaTr": "پیاس بجھ گئی، رگیں تر ہو گئیں اور ان شاء اللہ اجر ثابت ہو گیا۔", "notSet": "رمضان کیلنڈر ابھی فعال نہیں کیا گیا۔ ایڈمن پینل سے یکم رمضان کی تاریخ مقرر کریں۔", "pdfBusy": "⏳ رمضان کیلنڈر PDF (A4) تیار ہو رہا ہے...", "pdfDone": "✅ رمضان کیلنڈر (PDF) تیار ہے!", "hijriSuffix": "ھ", "colImsak": "امساک", "imsakNote": "⏱️ احتیاطی امساک = فجر سے {m} منٹ پہلے", "icsBtn": "کیلنڈر (.ics)", "icsDone": "✅ 30 روزہ رمضان کیلنڈر (.ics) ڈاؤن لوڈ ہو گیا!", "icsSuhoor": "🌙 سحری و فجر (رمضان دن {d})", "icsIftar": "🌅 افطار و مغرب (رمضان دن {d})", "icsDescSuhoor": "فجر: {fajr} • امساک: {imsak} — نور کلچرل سینٹر", "icsDescIftar": "مغرب (افطار): {maghrib} — {dua} — نور کلچرل سینٹر", "taraweehLbl": "🕌 نمازِ تراویح:", "karemTag": "رمضان کریم", "cardBusy": "⏳ مبارکباد کارڈ (PNG) تیار ہو رہا ہے...", "cardDone": "✅ رمضان مبارکباد کارڈ (PNG) تیار ہے!", "cardHeadline": "ماہِ مبارک", "occRam": "🌙 رمضان المبارک", "occEid": "🎉 عید الفطر / عید الاضحیٰ", "lblTpl": "کارڈ کا ڈیزائن منتخب کریں:", "lblLang": "کارڈ کی زبان:", "lblHead": "مبارکباد کا عنوان:", "lblMsg": "مبارکباد کا پیغام (قابلِ ترمیم):", "lblSender": "بھیجنے والے یا خاندان کا نام (اختیاری):", "phSender": "مثلاً: آلِ شیخ خاندان", "btnDlPng": "⬇️ کارڈ ڈاؤن لوڈ (PNG)", "btnShareWa": "واٹس ایپ پر شیئر کریں", "eidHeadline": "عید مبارک!", "eidSub": "تقبّل الله منّا ومنكم صالح الأعمال", "fromPrefix": "نیک تمناؤں کے ساتھ:", "tRamCharcoal": "گہرا سرمئی اور سنہری منڈالا", "tRamPearlDome": "موتی سفید گنبد اور ہلال", "tRamPearlArch": "موتی سفید محراب اور فانوس", "tRamEmerald": "شاہی زمرد اور فانوس", "tRamNavy": "شاہی نیلا اور فانوس", "tEidEmerald": "عید زمرد فیروزی اور ستارے", "tEidNavy": "عید نیلا اور سنہری ستارے", "tEidPearl": "عید موتی سفید اور سنہری", "tCustom": "ایڈمن کسٹم ڈیزائن", "lblFmt": "کارڈ کا سائز:", "fmtVert": "📱 عمودی 9:16 (اسٹیٹس)", "fmtSq": "🟦 مربع 1:1 (پوسٹ)", "todayBadge": "آج", "progHead": "🌙 رمضان پروگرام (افطار اور قیام اللیل):", "fitrHead": "💛 صدقہ فطر کی یاد دہانی:", "fitrBody": "اس سال صدقہ فطر کی تجویز کردہ رقم {amt} کرونر فی کس ہے — نمازِ عید سے پہلے ادا فرمائیں۔", "btnCalcFitr": "🧮 فطرانہ کیلکولیٹر", "btnPayVipps": "💛 Vipps سے ادا کریں", "lblFontSz": "خط کا سائز:", "fsSm": "چھوٹا", "fsMd": "درمیانہ", "fsLg": "بڑا", "lblFontFam": "خط کا انداز:", "ffMod": "جدید", "ffCls": "کلاسک", "chkLogo": "کارڈ پر سینٹر کا لوگو دکھائیں", "lblPresets": "تیار پیغامات:", "prFormal": "🏛️ رسمی", "prFamily": "🏡 خاندانی", "prDua": "🤲 مختصر دعا", "pRamFormal": "رمضان مبارک! آپ اور آپ کے اہلِ خانہ کو رحمت، مغفرت اور برکتوں بھرے مہینے کی دلی مبارکباد۔", "pRamFamily": "پیارے گھر والو اور دوستو، رمضان کریم! اللہ تعالیٰ آپ کے گھر کو خوشیوں، سکون اور رحمتوں سے بھر دے۔", "pRamDua": "یا اللہ ہمارے روزے، نمازیں اور نیک اعمال قبول فرما اور ہمیں بخش دے۔ رمضان مبارک!", "pEidFormal": "عید مبارک! آپ اور آپ کے خاندان کو دلی عید مبارک، اللہ تعالیٰ ہماری اور آپ کی عبادات قبول فرمائے۔", "pEidFamily": "پیارے عزیز و اقارب، عید مبارک! دعا ہے کہ یہ عید آپ کے لیے خوشیاں، صحت اور برکتیں لے کر آئے۔", "pEidDua": "تقبّل الله منّا ومنكم! اللہ تعالیٰ آپ کو امن، صحت اور دائمی خوشیاں عطا فرمائے۔ عید مبارک!", "waDayTitle": "🌙 رمضان دن {d} ({date}) — ہارسٹاڈ", "fmtWide": "🖼️ وائڈ 16:9 (فیس بک/واٹس ایپ کور)", "pdfErr": "⚠️ پی ڈی ایف تیار نہیں ہو سکی — دوبارہ کوشش کریں۔", "cardErr": "⚠️ کارڈ تیار نہیں ہو سکا — دوبارہ کوشش کریں۔", "diagOk": "✅ تمام تصاویر، گول لوگو اور پی ڈی ایف انجن 100% تیار ہیں!", "diagWarn": "⚠️ براہِ کرم تفصیلات چیک کریں:", "tRamRuby": "الحمرا یاقوت", "tRamTeal": "عثمانی فیروزی", "tRamIvory": "عاج و زمرد", "tRamIndigo": "شبِ قدر نیلا", "tRamSage": "مرمر و زلیج", "tEidRuby": "عید یاقوت", "tEidTurq": "عید موتی فیروزی", "tEidSapphire": "عید نیلم", "fltAll": "سب", "fltDark": "گہرے", "fltLight": "ہلکے", "fsBtn": "🔍 فل اسکرین", "fsClose": "بند کریں", "fsShare": "📤 براہِ راست شیئر کریں", "fsSave": "⬇️ PNG ڈاؤن لوڈ", "fsSharedOk": "✅ کارڈ شیئر ہو گیا!", "fsSavedFb": "✅ کارڈ محفوظ ہو گیا!", "mobCompact": "📱 موبائل (سحر و افطار)", "mobFull": "📋 مکمل جدول", "mobSwipe": "⟷ باقی اوقات کے لیے دائیں بائیں سلائیڈ کریں", "jumpToday": "📍 آج", "copyTodayOk": "✅ آج کے اوقات کاپی ہو گئے!", "copyTodayLbl": "آج کے اوقات کاپی"}, "fa": {"title": "تقویم اوقات شرعی ماه مبارک رمضان", "btnLabel": "اوقات نماز ماه رمضان (۳۰ روز)", "colRam": "رمضان", "colDate": "تاریخ", "colDay": "روز", "iftarTag": "(افطار)", "qadrLegend": "✨ شب‌های طاق دهه آخر (شب قدر)", "fridayLegend": "🕌 روز جمعه", "iftarDuaLbl": "دعای افطار:", "iftarDuaTr": "تشنگی برطرف شد، رگ‌ها سیراب گشتند و ان‌شاءالله پاداش ثابت گردید.", "notSet": "جدول ماه رمضان هنوز فعال نشده است. مدیر می‌تواند روز اول رمضان را از پنل مدیریت تعیین کند.", "pdfBusy": "⏳ در حال تولید فایل PDF رمضان (A4)...", "pdfDone": "✅ جدول ماه رمضان (PDF) آماده است!", "hijriSuffix": "ق", "colImsak": "امساک", "imsakNote": "⏱️ امساک احتیاطی = {m} دقیقه پیش از فجر", "icsBtn": "افزودن به تقویم (.ics)", "icsDone": "✅ فایل تقویم ۳۰ روزه رمضان (.ics) دانلود شد!", "icsSuhoor": "🌙 سحری و فجر (روز {d} رمضان)", "icsIftar": "🌅 افطار و مغرب (روز {d} رمضان)", "icsDescSuhoor": "فجر: {fajr} • امساک: {imsak} — مرکز فرهنگی نور", "icsDescIftar": "مغرب (افطار): {maghrib} — {dua} — مرکز فرهنگی نور", "taraweehLbl": "🕌 نماز تراویح:", "karemTag": "رمضان کریم", "cardBusy": "⏳ در حال ساخت کارت تبریک (PNG)...", "cardDone": "✅ کارت تبریک رمضان (PNG) آماده است!", "cardHeadline": "ماه مبارک باد", "occRam": "🌙 ماه رمضان", "occEid": "🎉 عید فطر و قربان", "lblTpl": "طرح کارت را انتخاب کنید:", "lblLang": "زبان کارت:", "lblHead": "عنوان تبریک:", "lblMsg": "متن تبریک (قابل ویرایش به همه زبان‌ها):", "lblSender": "نام فرستنده یا خانواده (اختیاری — فقط در دستگاه شما):", "phSender": "مثلاً: خانواده ...", "btnDlPng": "⬇️ دانلود کارت (PNG)", "btnShareWa": "اشتراک در واتساپ", "eidHeadline": "عیدتان مبارک!", "eidSub": "طاعات و عباداتتان قبول درگاه حق", "fromPrefix": "با بهترین آرزوها از:", "tRamCharcoal": "سرمه‌ای تیره و ماندالا", "tRamPearlDome": "مرواریدی مینیمال و هلال", "tRamPearlArch": "مرواریدی و فانوس‌ها", "tRamEmerald": "زمردی شاهانه و فانوس‌ها", "tRamNavy": "سرمه‌ای شب و فانوس‌ها", "tEidEmerald": "فیروزه‌ای عید و ستاره‌ها", "tEidNavy": "سرمه‌ای عید و ستاره‌ها", "tEidPearl": "مرواریدی عید و طلایی", "tCustom": "طرح سفارشی مدیر", "lblFmt": "ابعاد کارت:", "fmtVert": "📱 عمودی ۹:۱۶ (استوری)", "fmtSq": "🟦 مربع ۱:۱ (پست)", "todayBadge": "امروز", "progHead": "🌙 برنامه ماه رمضان (افطاری و شب‌زنده‌داری):", "fitrHead": "💛 یادآوری زکات فطره:", "fitrBody": "مبلغ پیشنهادی فطریه امسال {amt} کرون برای هر نفر است — پیش از نماز عید پرداخت شود.", "btnCalcFitr": "🧮 محاسبه فطریه", "btnPayVipps": "💛 پرداخت با Vipps", "lblFontSz": "اندازه قلم:", "fsSm": "کوچک", "fsMd": "متوسط", "fsLg": "بزرگ", "lblFontFam": "نوع قلم:", "ffMod": "مدرن", "ffCls": "کلاسیک", "chkLogo": "نمایش لوگوی مرکز روی کارت", "lblPresets": "متن‌های آماده:", "prFormal": "🏛️ رسمی", "prFamily": "🏡 خانوادگی", "prDua": "🤲 دعای کوتاه", "pRamFormal": "رمضان مبارک! فرا رسیدن ماه پر برکت رمضان را به شما و خانواده محترمتان صمیمانه تبریک می‌گوییم.", "pRamFamily": "خانواده و دوستان عزیز، رمضان کریم! باشد که این ماه مبارک خانه شما را پر از آرامش و برکت سازد.", "pRamDua": "پروردگارا روزه‌ها، نمازها و طاعات ما را بپذیر و دل‌هایمان را با نور ایمان روشن کن. رمضان مبارک!", "pEidFormal": "عید سعید مبارک! بهترین تبریک‌ها را به شما و خانواده گرامی تقدیم می‌داریم. طاعاتتان قبول درگاه حق.", "pEidFamily": "عزیزان و همراهان گرامی، عیدتان مبارک! برایتان ایامی سرشار از شادی، سلامتی و مهربانی آرزو داریم.", "pEidDua": "تقبّل الله منّا و منکم! خداوند به شما سلامتی، آرامش و برکت فراوان عطا فرماید. عید مبارک!", "waDayTitle": "🌙 اوقات روز {d} رمضان ({date}) — هارستاد", "fmtWide": "🖼️ کاور عریض ۱۶:۹ (فیسبوک/واتساپ)", "pdfErr": "⚠️ خطا در ساخت PDF — دوباره تلاش کنید.", "cardErr": "⚠️ خطا در ساخت کارت — دوباره تلاش کنید.", "diagOk": "✅ همه تصاویر، لوگوی دایره‌ای و موتور PDF کاملاً آماده هستند!", "diagWarn": "⚠️ لطفاً موارد زیر را بررسی کنید:", "tRamRuby": "یاقوت الحمرا", "tRamTeal": "فیروزه‌ای عثمانی", "tRamIvory": "عاجی و زمرد", "tRamIndigo": "نیلی شب قدر", "tRamSage": "مرمر و زلیج", "tEidRuby": "عید یاقوتی", "tEidTurq": "عید مروارید فیروزه‌ای", "tEidSapphire": "عید لاجوردی", "fltAll": "همه", "fltDark": "تیره", "fltLight": "روشن", "fsBtn": "🔍 تمام‌صفحه", "fsClose": "بستن", "fsShare": "📤 اشتراک‌گذاری مستقیم", "fsSave": "⬇️ دانلود PNG", "fsSharedOk": "✅ کارت به اشتراک گذاشته شد!", "fsSavedFb": "✅ کارت ذخیره شد — آماده اشتراک‌گذاری!", "mobCompact": "📱 موبایل (سحر و افطار)", "mobFull": "📋 جدول کامل", "mobSwipe": "⟷ برای مشاهده سایر اوقات به کنار بکشید", "jumpToday": "📍 امروز", "copyTodayOk": "✅ اوقات امروز کپی شد!", "copyTodayLbl": "کپی اوقات امروز"}, "ps": {"title": "د رمضان المبارک د لمانځه او روژه ماتي مهالوېش", "btnLabel": "د رمضان د لمانځه وختونه (۳۰ ورځې)", "colRam": "رمضان", "colDate": "نېټه", "colDay": "ورځ", "iftarTag": "(روژه ماتی)", "qadrLegend": "✨ د وروستۍ لسیزې طاق شپې (د قدر شپه)", "fridayLegend": "🕌 د جمعې ورځ", "iftarDuaLbl": "د روژه ماتي دعا:", "iftarDuaTr": "تنده ماته شوه، رګونه لانده شول او ان شاءالله اجر ثابت شو.", "notSet": "د رمضان مهالوېش لا نه دی فعال شوی. مدیر کولای شي د رمضان لومړۍ ورځ له پینل څخه وټاکي.", "pdfBusy": "⏳ د رمضان PDF (A4) چمتو کېږي...", "pdfDone": "✅ د رمضان مهالوېش (PDF) چمتو شو!", "hijriSuffix": "هـ", "colImsak": "امساک", "imsakNote": "⏱️ احتیاطي امساک = له سهاره {m} دقیقې مخکې", "icsBtn": "کلیزه (.ics)", "icsDone": "✅ د رمضان ۳۰ ورځنۍ کلیزه (.ics) ډاونلوډ شوه!", "icsSuhoor": "🌙 پېشلمی او سهار (د رمضان {d} ورځ)", "icsIftar": "🌅 روژه ماتی او ماښام (د رمضان {d} ورځ)", "icsDescSuhoor": "سهار: {fajr} • امساک: {imsak} — نور کلتوري مرکز", "icsDescIftar": "ماښام (روژه ماتی): {maghrib} — {dua} — نور کلتوري مرکز", "taraweehLbl": "🕌 د تراویح لمونځ:", "karemTag": "رمضان کریم", "cardBusy": "⏳ د مبارکۍ کارت (PNG) چمتو کېږي...", "cardDone": "✅ د رمضان د مبارکۍ کارت (PNG) چمتو شو!", "cardHeadline": "میاشت مو مبارک", "occRam": "🌙 د رمضان میاشت", "occEid": "🎉 کوچنی او لوی اختر", "lblTpl": "د کارت ډیزاین وټاکئ:", "lblLang": "د کارت ژبه:", "lblHead": "د مبارکۍ سرلیک:", "lblMsg": "د مبارکۍ پیغام (د سمون وړ):", "lblSender": "د لېږونکي یا کورنۍ نوم (اختیاري):", "phSender": "لکه: د ... کورنۍ", "btnDlPng": "⬇️ کارت ډاونلوډ (PNG)", "btnShareWa": "په واټساپ شریکول", "eidHeadline": "اختر مو مبارک!", "eidSub": "تقبّل الله منّا ومنكم صالح الأعمال", "fromPrefix": "د نېکو هیلو سره له:", "tRamCharcoal": "تور آبي او طلايي منډالا", "tRamPearlDome": "مرغلري ګنبده او هلال", "tRamPearlArch": "مرغلري محراب او فانوسونه", "tRamEmerald": "شاهي زمردي او فانوسونه", "tRamNavy": "شاهي آبي او فانوسونه", "tEidEmerald": "د اختر فیروزه‌يي او ستوري", "tEidNavy": "د اختر آبي او ستوري", "tEidPearl": "د اختر مرغلري او طلايي", "tCustom": "د مدیر ځانګړی طرح", "lblFmt": "د کارت کچه:", "fmtVert": "📱 ولاړ ۹:۱۶ (سټوري)", "fmtSq": "🟦 مربع ۱:۱ (پوسټ)", "todayBadge": "نن", "progHead": "🌙 د رمضان پروګرام (روژه ماتی او قیام اللیل):", "fitrHead": "💛 د سرسایې (زکات الفطر) یادونه:", "fitrBody": "سږ کال سرسایه د هر کس لپاره {amt} کرونره ده — د اختر له لمانځه مخکې یې ادا کړئ.", "btnCalcFitr": "🧮 د سرسایې محاسبه", "btnPayVipps": "💛 د Vipps له لارې", "lblFontSz": "د لیک کچه:", "fsSm": "وړه", "fsMd": "منځنۍ", "fsLg": "غټه", "lblFontFam": "د لیک بڼه:", "ffMod": "عصري", "ffCls": "کلاسیک", "chkLogo": "پر کارت د مرکز لوګو ښودل", "lblPresets": "چمتو پیغامونه:", "prFormal": "🏛️ رسمي", "prFamily": "🏡 کورنی", "prDua": "🤲 لنډه دعا", "pRamFormal": "رمضان مو مبارک شه! تاسو او ستاسو درنې کورنۍ ته د برکت، رحمت او سولې میاشت هیله کوو.", "pRamFamily": "ګرانې کورنۍ او ملګرو، رمضان کریم! الله دې ستاسو کور له خوښۍ، رحمت او برکت څخه ډک کړي.", "pRamDua": "یا الله زموږ روژې، لمونځونه او نېک عملونه قبول کړه او موږ ته بښنه وکړه. رمضان مبارک!", "pEidFormal": "اختر مو مبارک شه! تاسو او ستاسو درنې کورنۍ ته د نېکمرغه اختر مبارکي وایو. الله دې عبادتونه قبول کړي.", "pEidFamily": "ګرانو خپلوانو او دوستانو، اختر مو بختور! هیله ده دا ورځې مو له خوښۍ او مینې ډکې وي.", "pEidDua": "تقبّل الله منّا ومنکم! الله دې تاسو ته روغتیا، سوله او تلپاتې خوښي درکړي. اختر مو مبارک!", "waDayTitle": "🌙 د رمضان {d} ورځ ({date}) — هارسټاډ", "fmtWide": "🖼️ پراخ پوښ ۱۶:۹ (فیسبوک/واټساپ)", "pdfErr": "⚠️ PDF جوړ نه شو — بیا هڅه وکړئ.", "cardErr": "⚠️ کارت جوړ نه شو — بیا هڅه وکړئ.", "diagOk": "✅ ټول انځورونه، ګرد لوګو او د PDF ماشین ۱۰۰٪ چمتو دي!", "diagWarn": "⚠️ مهرباني وکړئ لاندې موارد وګورئ:", "tRamRuby": "د الحمرا یاقوت", "tRamTeal": "عثماني فیروزي", "tRamIvory": "عاج او زمرد", "tRamIndigo": "د قدر شپه نیلي", "tRamSage": "مرمر او زلیج", "tEidRuby": "د اختر یاقوت", "tEidTurq": "اختر مرغلره فیروزي", "tEidSapphire": "د اختر نیلم", "fltAll": "ټول", "fltDark": "تیاره", "fltLight": "روښانه", "fsBtn": "🔍 بشپړ سکرین", "fsClose": "بندول", "fsShare": "📤 مستقیم شریکول", "fsSave": "⬇️ PNG کښته کول", "fsSharedOk": "✅ کارت شریک شو!", "fsSavedFb": "✅ کارت خوندي شو!", "mobCompact": "📱 موبایل (سحر او روژه مات)", "mobFull": "📋 بشپړ جدول", "mobSwipe": "⟷ د نورو وختونو لپاره څنګ ته کش کړئ", "jumpToday": "📍 نن", "copyTodayOk": "✅ د نن وختونه کاپي شول!", "copyTodayLbl": "د نن وختونه کاپي"}};
   const IFTAR_DUA_AR = "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ";
   const STUDIO_LANGS = [
@@ -187,8 +187,176 @@
       { id: "eid_emerald",    src: `images/card-eid-emerald.webp?v=${ART_VER}`,    srcSq: `images/card-eid-emerald-sq.webp?v=${ART_VER}`,    srcWide: `images/card-eid-emerald-wide.webp?v=${ART_VER}`,    light: false, bgHex: "#045245", accHex: "#e5c16c", yTop: 0.25, yBot: 0.84, sqTop: 0.16, sqBot: 0.86, wTop: 0.16, wBot: 0.85, logoPos: "top",    lblKey: "tEidEmerald" },
       { id: "eid_navy",       src: `images/card-eid-navy.webp?v=${ART_VER}`,       srcSq: `images/card-eid-navy-sq.webp?v=${ART_VER}`,       srcWide: `images/card-eid-navy-wide.webp?v=${ART_VER}`,       light: false, bgHex: "#0a1b35", accHex: "#e5c16c", yTop: 0.21, yBot: 0.81, sqTop: 0.16, sqBot: 0.86, wTop: 0.16, wBot: 0.85, logoPos: "top",    lblKey: "tEidNavy" },
       { id: "eid_pearl",      src: `images/card-eid-pearl.webp?v=${ART_VER}`,      srcSq: `images/card-eid-pearl-sq.webp?v=${ART_VER}`,      srcWide: `images/card-eid-pearl-wide.webp?v=${ART_VER}`,      light: true,  bgHex: "#faf7ed", accHex: "#c99738", yTop: 0.23, yBot: 0.81, sqTop: 0.16, sqBot: 0.86, wTop: 0.15, wBot: 0.86, logoPos: "footer", lblKey: "tEidPearl" }
+    ],
+    national_17mai: [
+      { id: "mai17_royal",    src: `images/card-17mai-royal.webp?v=${ART_VER}`,    light: false, bgHex: "#081c3e", accHex: "#e5c16c", yTop: 0.24, yBot: 0.86, sqTop: 0.16, sqBot: 0.86, wTop: 0.16, wBot: 0.85, logoPos: "footer", lblKey: "t17MaiRoyal" },
+      { id: "mai17_ivory",    src: `images/card-17mai-ivory.webp?v=${ART_VER}`,    light: true,  bgHex: "#faf6ec", accHex: "#ba0c2f", yTop: 0.24, yBot: 0.86, sqTop: 0.16, sqBot: 0.86, wTop: 0.16, wBot: 0.85, logoPos: "footer", lblKey: "t17MaiIvory" }
+    ],
+    new_year: [
+      { id: "ny_gold",        src: `images/card-newyear-gold.webp?v=${ART_VER}`,   light: false, bgHex: "#091930", accHex: "#ecc66c", yTop: 0.24, yBot: 0.86, sqTop: 0.16, sqBot: 0.86, wTop: 0.16, wBot: 0.85, logoPos: "footer", lblKey: "tNyGold" },
+      { id: "ny_ivory",       src: `images/card-newyear-ivory.webp?v=${ART_VER}`,  light: true,  bgHex: "#fcf8ee", accHex: "#c99738", yTop: 0.24, yBot: 0.86, sqTop: 0.16, sqBot: 0.86, wTop: 0.16, wBot: 0.85, logoPos: "footer", lblKey: "tNyIvory" }
     ]
   };
+
+
+  const EXTRA_STUDIO_UI_9 = {
+    nb: {
+      occ17Mai: "🇳🇴 17. mai", occNy: "✨ Nyttår 2027",
+      h17Mai: "Gratulerer med dagen — 17. mai!", hNy: "Godt nytt år 2027!",
+      sub17Mai: "17. mai  •  Nor Kultursenter Harstad (Org.nr. 995 361 485)",
+      subNy: "2027  •  Nor Kultursenter Harstad (Org.nr. 995 361 485)",
+      m17Mai: "Nor Kultursenter Harstad ønsker alle innbyggere, familier og naboer en varm og gledelig 17. mai-feiring!",
+      mNy: "Nor Kultursenter Harstad ønsker alle familier og venner et fredfullt, trygt og velsignet nytt år 2027.",
+      p17F: "Gratulerer med grunnlovsdagen 17. mai! Vi ønsker hele Harstad en fin feiring i fellesskap og glede.",
+      p17Fam: "Hipp hipp hurra! Måtte 17. mai bringe samhold, varme og gode minner til hele familien.",
+      p17D: "Vi ber om fred, samhold og velsignelse for Norge, Harstad og alle som bor her.",
+      pNyF: "Godt nytt år 2027 fra Nor Kultursenter Harstad! Måtte året bringe helse, fred og fremgang.",
+      pNyFam: "Ønsker deg og familien et lyst, varmt og velsignet nytt år 2027.",
+      pNyD: "Måtte det nye året bli fylt med fred, trygghet, takknemlighet og gode gjerninger.",
+      foot17: "Hipp hipp hurra — Fellesskap i Harstad",
+      footNy: "Fred, trygghet og velsignelse i 2027",
+      t17MaiRoyal: "17. mai Kongeblå", t17MaiIvory: "17. mai Elfenben", tNyGold: "Nyttår Gull", tNyIvory: "Nyttår Perle"
+    },
+    en: {
+      occ17Mai: "🇳🇴 17. mai", occNy: "✨ New Year 2027",
+      h17Mai: "Happy Constitution Day — 17. mai!", hNy: "Happy New Year 2027!",
+      sub17Mai: "17. mai  •  Nor Kultursenter Harstad (Org.nr. 995 361 485)",
+      subNy: "2027  •  Nor Kultursenter Harstad (Org.nr. 995 361 485)",
+      m17Mai: "Nor Kultursenter Harstad wishes all residents, families, and neighbors a joyful and warm 17. mai celebration!",
+      mNy: "Nor Kultursenter Harstad wishes all families and friends a peaceful, safe, and blessed New Year 2027.",
+      p17F: "Happy Norwegian Constitution Day! Wishing all of Harstad a wonderful celebration in unity and joy.",
+      p17Fam: "Warmest 17. mai wishes to you and your loved ones — may the day bring joy and togetherness.",
+      p17D: "Wishing peace, harmony, and blessings for Norway, Harstad, and every family here.",
+      pNyF: "Happy New Year 2027 from Nor Kultursenter Harstad! Wishing you health, peace, and prosperity.",
+      pNyFam: "Wishing you and your family a bright, peaceful, and blessed New Year 2027.",
+      pNyD: "May the new year bring peace, gratitude, safety, and good deeds for all.",
+      foot17: "Unity & Celebration in Harstad",
+      footNy: "Peace & Blessings for 2027",
+      t17MaiRoyal: "17. mai Royal", t17MaiIvory: "17. mai Ivory", tNyGold: "New Year Gold", tNyIvory: "New Year Pearl"
+    },
+    ar: {
+      occ17Mai: "🇳🇴 17 مايو", occNy: "✨ السنة الجديدة 2027",
+      h17Mai: "تهنئة باليوم الوطني النرويجي — 17 مايو", hNy: "عام جديد سعيد 2027",
+      sub17Mai: "\u206617. mai\u2069  •  مركز نور الثقافي هارستاد (\u2066995 361 485\u2069)",
+      subNy: "\u20662027\u2069  •  مركز نور الثقافي هارستاد (\u2066995 361 485\u2069)",
+      m17Mai: "يتقدّم مركز نور الثقافي بهارستاد بأطيب التهاني لجميع الأسر والجيران بمناسبة اليوم الوطني النرويجي 17 مايو.",
+      mNy: "يتمنّى مركز نور الثقافي بهارستاد لجميع الأسر والأصدقاء عاماً جديداً مليئاً بالخير والسلام والبركة.",
+      p17F: "أطيب التهاني بمناسبة اليوم الوطني النرويجي 17 مايو، ونتمنى لأهل هارستاد جميعاً يوماً سعيداً عامراً بالمودة والتعايش.",
+      p17Fam: "كل عام وأنتم بخير في يوم 17 مايو، أطيب الأمنيات لكم ولعائلاتكم بيوم بهيج وذكريات جميلة.",
+      p17D: "نسأل الله السلام والرخاء والألفة لهذا البلد ولأهل هارستاد ولجميع الأسر.",
+      pNyF: "عام 2027 سعيد ومبارك من مركز نور الثقافي بهارستاد، مع صادق الأمنيات بالصحة والتوفيق والسلام.",
+      pNyFam: "أطيب التمنيات لكم ولأحبتكم بعام جديد مشرق يعمّه الخير والطمأنينة.",
+      pNyD: "اللهم اجعله عام خيرٍ وبركةٍ وسلامٍ وأمنٍ على الجميع.",
+      foot17: "مودة وتعايش في هارستاد",
+      footNy: "خيرٌ وسلامٌ وبركة في 2027",
+      t17MaiRoyal: "17 مايو ملكي", t17MaiIvory: "17 مايو عاجي", tNyGold: "السنة الجديدة ذهبي", tNyIvory: "السنة الجديدة لؤلؤي"
+    },
+    so: {
+      occ17Mai: "🇳🇴 17. mai", occNy: "✨ Sannadka 2027",
+      h17Mai: "Hambalyo Maalinta Qaranka — 17. mai!", hNy: "Sannad Cusub oo Wanaagsan 2027!",
+      sub17Mai: "17. mai  •  Nor Kultursenter Harstad (995 361 485)",
+      subNy: "2027  •  Nor Kultursenter Harstad (995 361 485)",
+      m17Mai: "Nor Kultursenter Harstad waxay qoysaska iyo deriska ugu hambalyeynaysaa maalinta 17. mai!",
+      mNy: "Nor Kultursenter Harstad waxay idiin rajaynaysaa sannad cusub 2027 oo nabad iyo barwaaqo leh.",
+      p17F: "Hambalyo 17. mai! Waxaan u rajaynaynaa Harstad oo dhan dabaaldeg farxad leh.",
+      p17Fam: "Maalin farxad iyo midnimo leh qoyskaaga oo dhan 17. mai.",
+      p17D: "Waxaan u ducaynaynaa nabad, wadajir iyo barako Harstad iyo Noorwey.",
+      pNyF: "Sannad cusub 2027 oo khayr iyo caafimaad leh oo ka timid Nor Kultursenter.",
+      pNyFam: "Sannad cusub oo farxad iyo nabad u leh qoyskaaga.",
+      pNyD: "Alle ha ka dhigo sannad nabad, raxmad iyo khayr badan.",
+      foot17: "Wadajir & Farxad — Harstad",
+      footNy: "Nabad & Barako 2027",
+      t17MaiRoyal: "17. mai Boqortooyo", t17MaiIvory: "17. mai Cad", tNyGold: "Sannadka Dahab", tNyIvory: "Sannadka Luul"
+    },
+    tr: {
+      occ17Mai: "🇳🇴 17 Mayıs", occNy: "✨ Yeni Yıl 2027",
+      h17Mai: "17 Mayıs Ulusal Günü Kutlu Olsun!", hNy: "Mutlu Yeni Yıllar 2027!",
+      sub17Mai: "17. mai  •  Nor Kultursenter Harstad (995 361 485)",
+      subNy: "2027  •  Nor Kultursenter Harstad (995 361 485)",
+      m17Mai: "Nor Kultursenter Harstad, tüm ailelere ve komşulara huzurlu ve neşeli bir 17 Mayıs diler!",
+      mNy: "Nor Kultursenter Harstad, 2027 yılının sağlık, huzur ve bereket getirmesini diler.",
+      p17F: "Norveç 17 Mayıs Ulusal Günü kutlu olsun! Harstad için birlik ve neşe dolu bir gün dileriz.",
+      p17Fam: "Ailenizle birlikte güzel anılarla dolu bir 17 Mayıs dileriz.",
+      p17D: "Harstad ve Norveç için barış, kardeşlik ve esenlik temenni ederiz.",
+      pNyF: "Nor Kultursenter Harstad'dan 2027 yılı için sağlık, barış ve başarı dilekleriyle.",
+      pNyFam: "Size ve ailenize aydınlık ve huzurlu bir 2027 yılı dileriz.",
+      pNyD: "Yeni yılın tüm insanlığa barış, bereket ve hayırlar getirmesini dileriz.",
+      foot17: "Harstad'da Birlik ve Dostluk",
+      footNy: "2027'de Barış ve Bereket",
+      t17MaiRoyal: "17 Mayıs Lacivert", t17MaiIvory: "17 Mayıs Fildişi", tNyGold: "Yeni Yıl Altın", tNyIvory: "Yeni Yıl İnci"
+    },
+    ku: {
+      occ17Mai: "🇳🇴 17. mai", occNy: "✨ Sala Nû 2027",
+      h17Mai: "Roja Neteweyî ya 17. mai Pîroz Be!", hNy: "Sala Nû ya 2027 Pîroz Be!",
+      sub17Mai: "17. mai  •  Nor Kultursenter Harstad (995 361 485)",
+      subNy: "2027  •  Nor Kultursenter Harstad (995 361 485)",
+      m17Mai: "Navenda Çandî ya Nor li Harstadê roja 17. mai li hemû malbat û cîranan pîroz dike!",
+      mNy: "Navenda Çandî ya Nor sala nû ya 2027 bi aştî, tenduristî û xêrê li we pîroz dike.",
+      p17F: "Roja 17. mai pîroz be! Hêviya rojeke xweş û yekîtiyê ji bo Harstadê.",
+      p17Fam: "17. mai bi şahî û germahî li malbata we pîroz be.",
+      p17D: "Em aştî, hevaltî û xêrê ji bo Harstad û Norwêcê dixwazin.",
+      pNyF: "Sala 2027 bi tenduristî û serkeftinê pîroz be ji Nor Kultursenter Harstad.",
+      pNyFam: "Sala nû ya 2027 bi şahî û aramiyê li we û malbata we pîroz be.",
+      pNyD: "Bila sala nû bibe sala aştî, bereket û karên baş.",
+      foot17: "Yekîtî li Harstadê",
+      footNy: "Aştî û Bereket di 2027an de",
+      t17MaiRoyal: "17. mai Şahane", t17MaiIvory: "17. mai Spî", tNyGold: "Sala Nû Zêrîn", tNyIvory: "Sala Nû Mirwarî"
+    },
+    ur: {
+      occ17Mai: "🇳🇴 17 مئی", occNy: "✨ نیا سال 2027",
+      h17Mai: "ناروے کا قومی دن 17 مئی مبارک!", hNy: "نیا سال 2027 مبارک!",
+      sub17Mai: "\u206617. mai\u2069  •  نور کلچرل سینٹر ہارسٹاڈ (\u2066995 361 485\u2069)",
+      subNy: "\u20662027\u2069  •  نور کلچرل سینٹر ہارسٹاڈ (\u2066995 361 485\u2069)",
+      m17Mai: "نور کلچرل سینٹر ہارسٹاڈ کی جانب سے تمام خاندانوں اور پڑوسیوں کو 17 مئی کی دلی مبارکباد!",
+      mNy: "نور کلچرل سینٹر ہارسٹاڈ آپ سب کو امن، صحت اور برکتوں بھرے نئے سال 2027 کی مبارکباد دیتا ہے۔",
+      p17F: "یومِ دستور 17 مئی مبارک! ہارسٹاڈ کے تمام باسیوں کے لیے خوشیوں اور اتحاد کی دعا۔",
+      p17Fam: "آپ اور آپ کے اہلِ خانہ کو 17 مئی کی پرخلوص مبارکباد۔",
+      p17D: "دعا ہے کہ یہ ملک اور شہر ہارسٹاڈ ہمیشہ امن و محبت کا گہوارہ رہے۔",
+      pNyF: "نور کلچرل سینٹر ہارسٹاڈ کی طرف سے نیا سال 2027 مبارک — صحت و کامیابی کی نیک تمنائیں۔",
+      pNyFam: "آپ اور آپ کے خاندان کے لیے نیا سال خوشیوں اور سکون کا پیغام لائے۔",
+      pNyD: "اللہ نیا سال سب کے لیے خیر، برکت اور سلامتی کا باعث بنائے۔",
+      foot17: "ہارسٹاڈ میں اتحاد اور محبت",
+      footNy: "2027 میں امن اور برکت",
+      t17MaiRoyal: "17 مئی شاہی", t17MaiIvory: "17 مئی عاجی", tNyGold: "نیا سال سنہری", tNyIvory: "نیا سال موتی"
+    },
+    fa: {
+      occ17Mai: "🇳🇴 ۱۷ مه", occNy: "✨ سال نو ۲۰۲۷",
+      h17Mai: "روز ملی نروژ ۱۷ مه خجسته باد!", hNy: "سال نو ۲۰۲۷ مبارک!",
+      sub17Mai: "\u206617. mai\u2069  •  مرکز فرهنگی نور هارستاد (\u2066995 361 485\u2069)",
+      subNy: "\u20662027\u2069  •  مرکز فرهنگی نور هارستاد (\u2066995 361 485\u2069)",
+      m17Mai: "مرکز فرهنگی نور هارستاد روز ملی نروژ (۱۷ مه) را به همه خانواده‌ها و همسایگان شادباش می‌گوید.",
+      mNy: "مرکز فرهنگی نور هارستاد سال نو ۲۰۲۷ را با آرزوی صلح، تندرستی و برکت به همه خانواده‌ها تبریک می‌گوید.",
+      p17F: "روز قانون اساسی ۱۷ مه مبارک! برای تمام ساکنان هارستاد روزی شاد و سرشار از همدلی آرزو می‌کنیم.",
+      p17Fam: "بهترین آرزوها برای شما و خانواده‌تان در روز جشن ۱۷ مه.",
+      p17D: "آرزوی صلح، آرامش و همدلی برای نروژ، هارستاد و همه خانواده‌ها.",
+      pNyF: "سال نو ۲۰۲۷ از سوی مرکز فرهنگی نور هارستاد مبارک — با آرزوی سلامتی و موفقیت.",
+      pNyFam: "برای شما و عزیزانتان سالی روشن، آرام و پرمهر آرزو می‌کنیم.",
+      pNyD: "باشد که سال نو سرشار از صلح، برکت و نیکوکاری برای همگان باشد.",
+      foot17: "همدلی و دوستی در هارستاد",
+      footNy: "صلح و برکت در ۲۰۲۷",
+      t17MaiRoyal: "۱۷ مه سلطنتی", t17MaiIvory: "۱۷ مه عاجی", tNyGold: "سال نو طلایی", tNyIvory: "سال نو مرواریدی"
+    },
+    ps: {
+      occ17Mai: "🇳🇴 ۱۷ مه", occNy: "✨ نوی کال ۲۰۲۷",
+      h17Mai: "د ناروې ملي ورځ ۱۷ مه مو مبارک!", hNy: "نوی کال ۲۰۲۷ مو مبارک!",
+      sub17Mai: "\u206617. mai\u2069  •  د هارسټاډ نور کلتوري مرکز (\u2066995 361 485\u2069)",
+      subNy: "\u20662027\u2069  •  د هارسټاډ نور کلتوري مرکز (\u2066995 361 485\u2069)",
+      m17Mai: "د هارسټاډ نور کلتوري مرکز ټولو کورنیو او ګاونډیانو ته د ۱۷ مې ملي ورځې مبارکي وایي.",
+      mNy: "د هارسټاډ نور کلتوري مرکز ټولو کورنیو او ملګرو ته د سولې او برکت ډک نوی کال ۲۰۲۷ غواړي.",
+      p17F: "د ۱۷ مې ملي ورځ مو مبارک! د هارسټاډ ټولو اوسېدونکو ته د خوښۍ ورځ غواړو.",
+      p17Fam: "تاسو او ستاسو کورنۍ ته د ۱۷ مې له زړه مبارکي وایو.",
+      p17D: "د ناروې او هارسټاډ لپاره د سولې، یووالي او خیر دعا کوو.",
+      pNyF: "د نور کلتوري مرکز له خوا نوی کال ۲۰۲۷ مبارک — د روغتیا او بریا هیله.",
+      pNyFam: "تاسو او ستاسو کورنۍ ته روښانه او ارام نوی کال ۲۰۲۷ غواړو.",
+      pNyD: "الله دې نوی کال د ټولو لپاره د سولې، برکت او نېکو کارونو کال کړي.",
+      foot17: "په هارسټاډ کې یووالی او مینه",
+      footNy: "په ۲۰۲۷ کې سوله او برکت",
+      t17MaiRoyal: "۱۷ مه شاهي", t17MaiIvory: "۱۷ مه سپین", tNyGold: "نوی کال زرین", tNyIvory: "نوی کال مرغلره"
+    }
+  };
+  function getExtraStudioUi(lang) {
+    return EXTRA_STUDIO_UI_9[lang] || EXTRA_STUDIO_UI_9.nb;
+  }
 
   function getRamUi(lang) {
     const l = lang || B.getLang();
@@ -425,8 +593,8 @@
               <img src="${U.escapeHtml(getRoundLogoUrl())}" alt="${U.escapeHtml(orgName)}" class="ram-hero-logo is-round-seal-img print-keep-color" width="56" height="56" loading="eager" decoding="sync" />
             </div>
             <div class="ram-hero-callig-wrap" title="${U.escapeHtml(ui.karemTag)}">
-              <span class="ram-hero-callig-mask ${pal.isLightHdr ? "is-light-hdr" : "is-dark-hdr"}" style="--ram-tt-callig:url('../images/callig-ramadan-${lang}.webp?v=12.14');" aria-hidden="true"></span>
-              <img src="images/callig-ramadan-${lang}.webp?v=12.14" alt="${U.escapeHtml(ui.karemTag)}" class="ram-hero-callig-print ${pal.isLightHdr ? "is-light-hdr" : "is-dark-hdr"}" height="44" />
+              <span class="ram-hero-callig-mask ${pal.isLightHdr ? "is-light-hdr" : "is-dark-hdr"}" style="--ram-tt-callig:url('../images/callig-ramadan-${lang}.webp?v=12.15');" aria-hidden="true"></span>
+              <img src="images/callig-ramadan-${lang}.webp?v=12.15" alt="${U.escapeHtml(ui.karemTag)}" class="ram-hero-callig-print ${pal.isLightHdr ? "is-light-hdr" : "is-dark-hdr"}" height="44" />
             </div>
             <h3 class="ram-hero-title" style="color:${pal.hdrTitleColor};">${U.escapeHtml(ui.title)} — <bdi dir="ltr">${U.escapeHtml(cfg.hijriYear)}</bdi> ${U.escapeHtml(ui.hijriSuffix)}</h3>
             <div class="ram-hero-sub" style="color:${pal.hdrSubColor};">${isoH(`${U.escapeHtml(orgName)} • ${U.escapeHtml(rangeTxt)}`)} • <span class="ram-nowrap-tok">🕌 ${U.escapeHtml(U.tMain("jumuah"))}: <bdi dir="ltr">${U.escapeHtml(jumuahTime)}</bdi></span></div>
@@ -1011,8 +1179,12 @@
     const ui = getRamUi(cardLang);
     const isRtl = isRtlLangCode(cardLang);
     const cfg = getRamadanConfig();
-    const isEid = opts.occasion === "eid";
-    const list = isEid ? CARD_TEMPLATES.eid : CARD_TEMPLATES.ramadan;
+    const occ = opts.occasion || "ramadan";
+    const isEid = occ === "eid";
+    const is17Mai = occ === "national_17mai";
+    const isNy = occ === "new_year";
+    const xUi = getExtraStudioUi(cardLang);
+    const list = CARD_TEMPLATES[occ] || CARD_TEMPLATES.ramadan;
     let tpl = list.find((t) => t.id === opts.templateId) || list[0];
     let bgSrc = (isWide && tpl.srcWide) ? tpl.srcWide : ((isSq && tpl.srcSq) ? tpl.srcSq : tpl.src);
     if (opts.templateId === "custom" && cfg.cardBgCustom) {
@@ -1023,7 +1195,7 @@
     if (document.fonts && document.fonts.ready) {
       try { await document.fonts.ready; } catch {}
     }
-    const calligSrc = `images/callig-${isEid ? "eid" : "ramadan"}-${cardLang}.webp?v=${ART_VER}`;
+    const calligSrc = (is17Mai || isNy) ? "" : `images/callig-${isEid ? "eid" : "ramadan"}-${cardLang}.webp?v=${ART_VER}`;
     const [bgImg, logoImg, cardCalligImg] = await Promise.all([
       loadImgCached(bgSrc),
       loadRoundLogoWithFallback(),
@@ -1107,12 +1279,12 @@
       ctx.restore();
     }
 
-    const defHead = String((isEid ? ui.eidHeadline : ui.cardHeadline) || "").trim();
+    const defHead = String((is17Mai ? xUi.h17Mai : (isNy ? xUi.hNy : (isEid ? ui.eidHeadline : ui.cardHeadline))) || "").trim();
     const headTxt = String(opts.headline || defHead).trim();
     const normH = headTxt.replace(/[!؟?،,.]+/g, "").trim().toLowerCase();
     const normDef = defHead.replace(/[!؟?،,.]+/g, "").trim().toLowerCase();
-    const useCalligArt = Boolean(cardCalligImg) && (!normH || normH === normDef || normH === "رمضان كريم" || normH === "رمضان مبارك" || normH === "عيد مبارك" || normH === "عيدكم مبارك" || normH === "مبارك عليكم الشهر");
-    const subTxt = isEid ? `${cfg.hijriYear} ${ui.hijriSuffix}  •  ${ui.eidSub}` : `${cfg.hijriYear} ${ui.hijriSuffix}  •  ${U.tMain("footerOrgName") || "Nor Kultursenter"}`;
+    const useCalligArt = !is17Mai && !isNy && Boolean(cardCalligImg) && (!normH || normH === normDef || normH === "رمضان كريم" || normH === "رمضان مبارك" || normH === "عيد مبارك" || normH === "عيدكم مبارك" || normH === "مبارك عليكم الشهر");
+    const subTxt = is17Mai ? xUi.sub17Mai : (isNy ? xUi.subNy : (isEid ? `${cfg.hijriYear} ${ui.hijriSuffix}  •  ${ui.eidSub}` : `${cfg.hijriYear} ${ui.hijriSuffix}  •  ${U.tMain("footerOrgName") || "Nor Kultursenter"}`));
     if (tpl.id === "custom") {
       ctx.save();
       ctx.fillStyle = "rgba(8, 18, 30, 0.56)";
@@ -1213,7 +1385,8 @@
 
     ctx.fillStyle = isLight ? "#0f513d" : "#f0cb78";
     ctx.font = `700 ${isSq || isWide ? 22 : 23}px "Cairo", "NKS Arabic Local", "IBM Plex Sans Arabic", sans-serif`;
-    ctx.fillText("تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ صَالِحَ الأَعْمَالِ", W / 2, boxY + boxH - 28, bw - 56);
+    const footBless = is17Mai ? isoT(xUi.foot17) : (isNy ? isoT(xUi.footNy) : "تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ صَالِحَ الأَعْمَالِ");
+    ctx.fillText(footBless, W / 2, boxY + boxH - 28, bw - 56);
     ctx.restore();
 
     const orgName = U.tMain("footerOrgName") || "Nor Kultursenter";
@@ -1246,8 +1419,10 @@
     const ui = getRamUi(siteLang);
     const cfg = getRamadanConfig();
 
-    if (initialOccasion === "ramadan" || initialOccasion === "eid") {
-      _studioState.occasion = initialOccasion;
+    const reqOcc = initialOccasion || window.__NKS_PENDING_STUDIO_OCC || "";
+    if (window.__NKS_PENDING_STUDIO_OCC) window.__NKS_PENDING_STUDIO_OCC = "";
+    if (reqOcc === "ramadan" || reqOcc === "eid" || reqOcc === "national_17mai" || reqOcc === "new_year") {
+      _studioState.occasion = reqOcc;
       _studioState.templateId = "";
       _studioState.headline = "";
       _studioState.message = "";
@@ -1255,33 +1430,39 @@
     if (!_studioState.lang) _studioState.lang = siteLang;
     const cLang = _studioState.lang;
     const cUi = getRamUi(cLang);
-    const isEid = _studioState.occasion === "eid";
-    const tList = isEid ? CARD_TEMPLATES.eid.slice() : CARD_TEMPLATES.ramadan.slice();
-    if (!isEid && cfg.cardBgCustom) {
+    const sXUi = getExtraStudioUi(siteLang);
+    const cXUi = getExtraStudioUi(cLang);
+    const occNow = _studioState.occasion || "ramadan";
+    const isEid = occNow === "eid";
+    const is17Mai = occNow === "national_17mai";
+    const isNy = occNow === "new_year";
+    const tList = (CARD_TEMPLATES[occNow] || CARD_TEMPLATES.ramadan).slice();
+    if (occNow === "ramadan" && cfg.cardBgCustom) {
       tList.push({ id: "custom", src: cfg.cardBgCustom, light: false, layout: "center", lblKey: "tCustom" });
     }
     const filteredTList = tList.filter((t) => _studioState.toneFilter === "all" || (_studioState.toneFilter === "light" ? !!t.light : !t.light));
     const visTList = filteredTList.length ? filteredTList : tList;
     if (!_studioState.templateId || !visTList.some((x) => x.id === _studioState.templateId)) {
-      const prefId = isEid ? (cfg.defaultEidCard || "eid_emerald") : (cfg.defaultRamCard || "ram_ruby");
+      const prefId = is17Mai ? "mai17_royal" : (isNy ? "ny_gold" : (isEid ? (cfg.defaultEidCard || "eid_emerald") : (cfg.defaultRamCard || "ram_ruby")));
       _studioState.templateId = visTList.some((x) => x.id === prefId) ? prefId : visTList[0].id;
     }
     if (!_studioState.headline) {
-      _studioState.headline = isEid ? cUi.eidHeadline : cUi.cardHeadline;
+      _studioState.headline = is17Mai ? cXUi.h17Mai : (isNy ? cXUi.hNy : (isEid ? cUi.eidHeadline : cUi.cardHeadline));
     }
     if (!_studioState.message) {
-      _studioState.message = isEid
+      _studioState.message = is17Mai ? cXUi.m17Mai : (isNy ? cXUi.mNy : (isEid
         ? (U.pickLang(cfg.eidGreeting, cLang) || U.pickLang(U.DEFAULT_EID_GREETING, cLang) || "")
-        : (U.pickLang(cfg.welcome, cLang) || U.pickLang(U.DEFAULT_RAMADAN_WELCOME, cLang) || "");
+        : (U.pickLang(cfg.welcome, cLang) || U.pickLang(U.DEFAULT_RAMADAN_WELCOME, cLang) || "")));
     }
 
     const titleEl = document.getElementById("lbl-greeting-studio-title");
-    if (titleEl) titleEl.textContent = `${isEid ? cUi.occEid : cUi.occRam} — ${ui.lblTpl.replace(":", "")}`;
+    const occTitleStr = is17Mai ? cXUi.occ17Mai : (isNy ? cXUi.occNy : (isEid ? cUi.occEid : cUi.occRam));
+    if (titleEl) titleEl.textContent = `${occTitleStr} — ${ui.lblTpl.replace(":", "")}`;
 
     const thumbsHtml = visTList.map((t) => `
       <button type="button" class="gs-tpl-thumb ${_studioState.templateId === t.id ? "is-active" : ""}" data-gs-tpl="${U.escapeHtml(t.id)}">
-        <img src="${U.escapeHtml(t.src)}" alt="${U.escapeHtml(ui[t.lblKey] || t.id)}" width="72" height="128" loading="lazy" decoding="async" />
-        <span>${U.escapeHtml(ui[t.lblKey] || t.id)}</span>
+        <img src="${U.escapeHtml(t.src)}" alt="${U.escapeHtml(ui[t.lblKey] || sXUi[t.lblKey] || t.id)}" width="72" height="128" loading="lazy" decoding="async" />
+        <span>${U.escapeHtml(ui[t.lblKey] || sXUi[t.lblKey] || t.id)}</span>
       </button>`).join("");
 
     const langOpts = STUDIO_LANGS.map(([code, lbl]) =>
@@ -1291,9 +1472,11 @@
     body.innerHTML = `
       <div class="gs-layout">
         <div class="gs-controls">
-          <div class="gs-occ-tabs" role="tablist">
-            <button type="button" class="btn btn-sm ${!isEid ? "btn-primary" : "btn-outline"}" id="gs-occ-ram">${U.escapeHtml(ui.occRam)}</button>
+          <div class="gs-occ-tabs gs-hscroll-row" role="tablist">
+            <button type="button" class="btn btn-sm ${occNow === "ramadan" ? "btn-primary" : "btn-outline"}" id="gs-occ-ram">${U.escapeHtml(ui.occRam)}</button>
             <button type="button" class="btn btn-sm ${isEid ? "btn-primary" : "btn-outline"}" id="gs-occ-eid">${U.escapeHtml(ui.occEid)}</button>
+            <button type="button" class="btn btn-sm ${is17Mai ? "btn-primary" : "btn-outline"}" id="gs-occ-17mai">${U.escapeHtml(sXUi.occ17Mai)}</button>
+            <button type="button" class="btn btn-sm ${isNy ? "btn-primary" : "btn-outline"}" id="gs-occ-ny">${U.escapeHtml(sXUi.occNy)}</button>
           </div>
           <div class="gs-occ-tabs gs-hscroll-row" style="margin-top:-4px;">
             <span style="font-size:0.78rem;font-weight:700;color:var(--ink-muted);align-self:center;flex-shrink:0;">${U.escapeHtml(ui.lblFmt)}</span>
@@ -1388,6 +1571,8 @@
 
     document.getElementById("gs-occ-ram")?.addEventListener("click", () => renderGreetingStudioModal("ramadan"));
     document.getElementById("gs-occ-eid")?.addEventListener("click", () => renderGreetingStudioModal("eid"));
+    document.getElementById("gs-occ-17mai")?.addEventListener("click", () => renderGreetingStudioModal("national_17mai"));
+    document.getElementById("gs-occ-ny")?.addEventListener("click", () => renderGreetingStudioModal("new_year"));
     const switchFmt = (fmt) => {
       _studioState.format = fmt;
       const bv = document.getElementById("gs-fmt-vert");
@@ -1437,7 +1622,8 @@
           const u = URL.createObjectURL(blob);
           const a = document.createElement("a");
           a.href = u;
-          a.download = `NKS-${_studioState.occasion === "eid" ? "Eid" : "Ramadan"}-Card-${_studioState.lang || "ar"}.png`;
+          const occFileTag = _studioState.occasion === "national_17mai" ? "17Mai" : (_studioState.occasion === "new_year" ? "NewYear2027" : (_studioState.occasion === "eid" ? "Eid" : "Ramadan"));
+          a.download = `NKS-${occFileTag}-Card-${_studioState.lang || "ar"}.png`;
           document.body.appendChild(a); a.click(); a.remove();
           setTimeout(() => URL.revokeObjectURL(u), 2000);
         };
@@ -1448,7 +1634,8 @@
             try {
               const blob = await getPngBlob();
               if (!blob) return;
-              const fName = `NKS-${_studioState.occasion === "eid" ? "Eid" : "Ramadan"}-Card.png`;
+              const occShareTag = _studioState.occasion === "national_17mai" ? "17Mai" : (_studioState.occasion === "new_year" ? "NewYear2027" : (_studioState.occasion === "eid" ? "Eid" : "Ramadan"));
+              const fName = `NKS-${occShareTag}-Card.png`;
               const fileObj = typeof File === "function" ? new File([blob], fName, { type: "image/png" }) : null;
               if (fileObj && navigator.share && (!navigator.canShare || navigator.canShare({ files: [fileObj] }))) {
                 await navigator.share({
@@ -1492,10 +1679,11 @@
       const nl = ev.target.value;
       _studioState.lang = nl;
       const nUi = getRamUi(nl);
-      _studioState.headline = isEid ? nUi.eidHeadline : nUi.cardHeadline;
-      _studioState.message = isEid
+      const nXUi = getExtraStudioUi(nl);
+      _studioState.headline = is17Mai ? nXUi.h17Mai : (isNy ? nXUi.hNy : (isEid ? nUi.eidHeadline : nUi.cardHeadline));
+      _studioState.message = is17Mai ? nXUi.m17Mai : (isNy ? nXUi.mNy : (isEid
         ? (U.pickLang(cfg.eidGreeting, nl) || U.pickLang(U.DEFAULT_EID_GREETING, nl) || "")
-        : (U.pickLang(cfg.welcome, nl) || U.pickLang(U.DEFAULT_RAMADAN_WELCOME, nl) || "");
+        : (U.pickLang(cfg.welcome, nl) || U.pickLang(U.DEFAULT_RAMADAN_WELCOME, nl) || "")));
       const hi = document.getElementById("gs-headline-inp");
       const mi = document.getElementById("gs-msg-inp");
       if (hi) hi.value = _studioState.headline;
@@ -1521,11 +1709,14 @@
     });
     body.querySelectorAll("[data-gs-preset]").forEach((btn) => btn.addEventListener("click", () => {
       const kind = btn.dataset.gsPreset;
-      const cUiNow = getRamUi(_studioState.lang || B.getLang());
-      const keyMap = isEid
-        ? { formal: "pEidFormal", family: "pEidFamily", dua: "pEidDua" }
-        : { formal: "pRamFormal", family: "pRamFamily", dua: "pRamDua" };
-      const txt = cUiNow[keyMap[kind]] || "";
+      const langNow = _studioState.lang || B.getLang();
+      const cUiNow = getRamUi(langNow);
+      const cXNow = getExtraStudioUi(langNow);
+      const txt = is17Mai
+        ? cXNow[({ formal: "p17F", family: "p17Fam", dua: "p17D" })[kind]] || ""
+        : (isNy
+          ? cXNow[({ formal: "pNyF", family: "pNyFam", dua: "pNyD" })[kind]] || ""
+          : cUiNow[(isEid ? { formal: "pEidFormal", family: "pEidFamily", dua: "pEidDua" } : { formal: "pRamFormal", family: "pRamFamily", dua: "pRamDua" })[kind]] || "");
       if (txt) {
         _studioState.message = txt;
         const mi = document.getElementById("gs-msg-inp");
@@ -1554,7 +1745,9 @@
         const blob = await new Promise((res) => cvOut.toBlob(res, "image/png", 0.96));
         if (!blob) return;
         const fTag = _studioState.format === "1:1" ? "Square" : (_studioState.format === "16:9" ? "Cover-16x9" : "Story");
-        const fname = `NKS-${isEid ? "Eid" : "Ramadan"}-Card-${fTag}-${cfg.hijriYear || "1448"}-${_studioState.lang}.png`;
+        const occExpTag = is17Mai ? "17Mai" : (isNy ? "NewYear" : (isEid ? "Eid" : "Ramadan"));
+        const yrExpTag = (is17Mai || isNy) ? "2027" : (cfg.hijriYear || "1448");
+        const fname = `NKS-${occExpTag}-Card-${fTag}-${yrExpTag}-${_studioState.lang}.png`;
         if (preferShare && typeof File !== "undefined" && navigator.share && navigator.canShare) {
           try {
             const fObj = new File([blob], fname, { type: "image/png" });

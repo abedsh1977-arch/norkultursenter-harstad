@@ -1,28 +1,28 @@
 @layer nks-styles, nks-overrides;
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=12.14") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=12.15") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=12.14") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=12.15") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=12.14") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=12.15") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=12.14") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=12.15") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -144,7 +144,7 @@ button, input, select, textarea {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.14");
+  background-image: url("../images/pattern-rajab.svg?v=12.15");
   background-repeat: repeat;
   background-position: center;
   background-size: 205px auto;
@@ -1465,7 +1465,7 @@ img.img-watermark,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.14");
+  background-image: url("../images/pattern-rajab.svg?v=12.15");
   background-repeat: repeat;
   background-position: top center;
   background-size: 240px auto;
@@ -2441,6 +2441,232 @@ html[data-theme="dark"] .nks-astro-card h4 {
   to { transform: rotate(360deg); }
 }
 @media (prefers-reduced-motion: reduce) {
+  .nks-andalus-svg {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   v12.15: COMPACT ANDALUSIAN ASTROLABE & HARSTAD SUN-ARC PRAYER HEADER
+   ========================================================================== */
+.prayer-celestial-strip {
+  position: relative;
+  width: 100%;
+  margin-block: 10px 8px;
+  padding: 8px 10px 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(227, 185, 99, 0.48);
+  background:
+    radial-gradient(ellipse at 50% 92%, rgba(201, 151, 56, 0.18) 0%, rgba(11, 34, 57, 0.92) 66%),
+    linear-gradient(180deg, #071728 0%, #0d2a47 100%);
+  color: #f6e7c1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+  text-align: start;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.prayer-celestial-strip:hover,
+.prayer-celestial-strip:focus-visible {
+  border-color: #f0cb78;
+  box-shadow: 0 0 0 2px rgba(240, 203, 120, 0.28);
+  outline: none;
+}
+.pcs-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+.pcs-season-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(201, 151, 56, 0.18);
+  border: 1px solid rgba(246, 220, 155, 0.34);
+  color: #f9e4ad;
+  font-weight: 700;
+  white-space: nowrap;
+  max-width: 58%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pcs-moon-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #e6eef7;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pcs-moon-chip svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.pcs-arc-stage {
+  display: block;
+  width: 100%;
+  height: 54px;
+}
+.pcs-arc-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pcs-cardinals {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.69rem;
+  color: rgba(246, 220, 155, 0.88);
+  font-weight: 700;
+  padding-inline: 2px;
+}
+.pcs-alt-readout {
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.nks-astrolabe-rete {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nksAndalusSpin 58s linear infinite;
+}
+.nks-sun-halo {
+  filter: drop-shadow(0 0 6px rgba(246, 212, 118, 0.72));
+}
+.nks-astro-mode-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.nks-sun-arc-box {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 151, 56, 0.42);
+  background: radial-gradient(circle at 50% 95%, rgba(201, 151, 56, 0.18), rgba(9, 25, 48, 0.94) 68%);
+  padding-bottom: 22px;
+}
+.nks-sun-arc-svg {
+  display: block;
+  width: 100%;
+  height: 132px;
+}
+.nks-sun-3d-orb {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(246, 212, 118, 0.75));
+}
+.nks-sun-submerged {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px dashed #f6dc9b;
+  background: rgba(201, 151, 56, 0.35);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.nks-arc-labels {
+  position: absolute;
+  inset-inline: 10px;
+  bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #f6dc9b;
+}
+.nks-scrubber-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+}
+.nks-scrubber-bar input[type="range"] {
+  width: 100%;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.nks-astro-3d-stage {
+  padding: 10px 0;
+}
+.nks-astrolabe-3d-img {
+  width: 148px;
+  height: 148px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(7, 20, 38, 0.35));
+}
+.nks-moon-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.nks-moon-mini {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 0.7rem;
+  text-align: center;
+}
+.nks-moon-mini.is-current {
+  border-color: var(--gold);
+  background: var(--gold-pale);
+  font-weight: 800;
+}
+.nks-seasonal-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nks-badge-17mai-mini {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.nks-theme-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+html[data-nks-holiday-preview="national-17mai"] .site-header {
+  border-bottom: 3px solid #ba0c2f;
+  box-shadow: inset 0 -3px 0 #00205b;
+}
+html[data-nks-holiday-preview="new-year-gold"] .site-header {
+  border-bottom: 3px solid #c99738;
+  box-shadow: 0 4px 18px rgba(201, 151, 56, 0.25);
+}
+@media (max-width: 680px) {
+  .prayer-celestial-strip {
+    padding: 7px 8px 5px;
+    margin-block: 8px 6px;
+  }
+  .pcs-arc-stage {
+    height: 46px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nks-astrolabe-rete,
+  .nks-astrolabe-3d-img,
   .nks-andalus-svg {
     animation: none !important;
     transform: none !important;

@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "12.14";
+  window.__NKS_VER_AUTH = "12.15";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -322,6 +322,7 @@
       prayerMonthlyBtn: true,
       prayerRamadanBtn: true,
       prayerAdhan: true,
+      prayerAstrolabeHeader: true,
       astronomyTools: true,
       andalusEmblem: true,
       heroCarousel: true,
@@ -1801,7 +1802,7 @@
       summary: {
         nb: "Samlet årsberetning for Nor Kultursenter (Org.nr. 995 361 485): barne- og ungdomsarbeid, Koranskolen, integrering og lokal samfunnsinnsats.",
         en: "Comprehensive annual activity report for Nor Kultursenter (Org. no. 995 361 485): youth programs, Quran School, integration, and community work.",
-        ar: "التقرير السنوي الشامل لمركز نور الثقافي بهارستاد (Org.nr. 995 361 485): برامج الأطفال والشباب، مدرسة القرآن، الاندماج، والعمل التطوعي والمجتمعي.",
+        ar: "التقرير السنوي الشامل لمركز نور الثقافي بهارستاد (Org.nr. \u2066995 361 485\u2069): برامج الأطفال والشباب، مدرسة القرآن، الاندماج، والعمل التطوعي والمجتمعي.",
         ur: "نور کلچرل سینٹر کی سالانہ کارکردگی، قرآن اسکول، نوجوانوں اور سماجی سرگرمیوں کا خلاصہ۔",
         fa: "گزارش جامع سالانه مرکز فرهنگی نور شامل مکتب قرآن، جوانان، ادغام و فعالیت‌های اجتماعی.",
         ps: "د هارسټاد نور کلتوري مرکز کلنی راپور چې د قرآن مدرسه، ځوانان او ټولنیز فعالیتونه رانغاړي.",
@@ -3053,7 +3054,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=12.14" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=12.15" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3794,7 +3795,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=12.14";
+      lnk.href = "css/admin-panel.css?v=12.15";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3805,13 +3806,13 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=12.14")
+          : loadScript("js/firebase-cloud-ext.js?v=12.15")
       );
     };
     // Load cloud storage extension in parallel WITHOUT blocking Admin Panel paint!
     loadCloudExt().catch(() => {});
-    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.14");
-    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.14")).then((okPanel) => {
+    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.15");
+    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.15")).then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;
