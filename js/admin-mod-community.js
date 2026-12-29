@@ -66,8 +66,8 @@
       <tr>
         <td><strong dir="auto">${escapeHtml(typeof a.name === "object" ? (a.name.ar || pickLang(a.name, lang)) : (a.name || ""))}</strong></td>
         <td>${escapeHtml(pickLang(a.month, lang))}</td>
-        <td style="white-space:normal;min-width:200px;">${escapeHtml(pickLang(a.message, lang))}</td>
-        <td style="white-space:nowrap;">
+        <td class="adm-u-254">${escapeHtml(pickLang(a.message, lang))}</td>
+        <td class="adm-u-017">
           <button type="button" class="btn btn-outline btn-sm adm-edit-kn-arch" data-idx="${idx}">${escapeHtml(tMain("btnEdit"))}</button>
           <button type="button" class="btn btn-danger btn-sm adm-del-kn-arch" data-idx="${idx}">${escapeHtml(tMain("btnDelete"))}</button>
         </td>
@@ -75,9 +75,9 @@
     `).join("");
 
     const archEditFormHtml = editingArchItem ? `
-      <div style="border:1.5px solid var(--gold);border-radius:12px;padding:12px;margin:12px 0;background:#fdfaf3;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <strong style="color:var(--andalus-deep);">${escapeHtml(editArchHead)}</strong>
+      <div class="adm-u-255">
+        <div class="adm-u-256">
+          <strong class="adm-u-257">${escapeHtml(editArchHead)}</strong>
           <button type="button" class="btn btn-outline btn-sm" id="adm-kn-arch-cancel">${escapeHtml(QSL.cancel)}</button>
         </div>
         <div class="form-grid-2">
@@ -123,7 +123,7 @@
 
     box.innerHTML = `
       ${qsVisBarHtml}
-      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("knightHead"))}</h4>
+      <h4 class="adm-u-027">${escapeHtml(tAdm("knightHead"))}</h4>
       <div class="form-grid-2">
         <div class="form-group">
           <label>${escapeHtml(nameNote)}</label>
@@ -142,14 +142,14 @@
         <label>${escapeHtml(tAdm("lblEncouragement"))} (${lang.toUpperCase()})</label>
         <textarea rows="3" id="adm-kn-msg" class="form-control">${escapeHtml(pickLang(kn.message, lang))}</textarea>
       </div>
-      <div id="adm-kn-status" class="alert-box alert-success" style="display:none;"></div>
+      <div id="adm-kn-status" class="alert-box alert-success adm-u-008"></div>
       <button type="button" class="btn btn-gold" id="adm-kn-save">${escapeHtml(tAdm("btnArchiveKnight"))}</button>
 
-      <hr style="margin:20px 0;border:none;border-top:1px solid var(--border);" />
-      <h4 style="margin:0 0 8px;color:var(--andalus-deep);">${escapeHtml(archHead)}</h4>
+      <hr class="adm-u-258" />
+      <h4 class="adm-u-259">${escapeHtml(archHead)}</h4>
       ${archEditFormHtml}
       ${qs.knightArchive.length ? `
-        <div class="table-responsive" style="margin-bottom:16px;">
+        <div class="table-responsive adm-u-260">
           <table class="data-table">
             <thead>
               <tr>
@@ -162,10 +162,10 @@
             <tbody>${archiveRows}</tbody>
           </table>
         </div>
-      ` : `<p style="font-size:0.86rem;color:var(--ink-muted);">${escapeHtml(QSL.emptyArch)}</p>`}
+      ` : `<p class="adm-u-261">${escapeHtml(QSL.emptyArch)}</p>`}
 
-      <hr style="margin:20px 0;border:none;border-top:1px solid var(--border);" />
-      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("quranInfoHead"))}</h4>
+      <hr class="adm-u-258" />
+      <h4 class="adm-u-027">${escapeHtml(tAdm("quranInfoHead"))}</h4>
       <div class="form-group">
         <label>${escapeHtml(tAdm("lblSchedule"))} (${lang.toUpperCase()})</label>
         <input type="text" id="adm-qs-sched" class="form-control" value="${escapeHtml(pickLang(qs.schedule, lang))}" />
@@ -176,9 +176,9 @@
       </div>
       <button type="button" class="btn btn-primary" id="adm-qs-save">${escapeHtml(tMain("btnSave"))}</button>
 
-      <hr style="margin:20px 0;border:none;border-top:1px solid var(--border);" />
-      <div style="border:1.5px solid #c99738;border-radius:12px;padding:12px;background:#fffdf5;">
-        <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(QV.syHead)}</h4>
+      <hr class="adm-u-258" />
+      <div class="adm-u-262">
+        <h4 class="adm-u-027">${escapeHtml(QV.syHead)}</h4>
         <div class="form-grid-2">
           <div class="form-group"><label>${escapeHtml(QV.syTitle)} (${lang.toUpperCase()})</label><input type="text" id="adm-qs-syl-title" class="form-control" value="${escapeHtml(pickLang(syl.title, lang))}" placeholder="سورة النبأ (آيات 1–20)" /></div>
           <div class="form-group"><label>${escapeHtml(QV.syNote)} (${lang.toUpperCase()})</label><input type="text" id="adm-qs-syl-note" class="form-control" value="${escapeHtml(pickLang(syl.note, lang))}" /></div>
@@ -509,12 +509,12 @@
     const L = { ...(MEM_I18N[lang] || MEM_I18N.nb), lblNat: natLbl };
 
     const editFormHtml = editM ? `
-      <div id="adm-mem-edit-card" style="border:2px solid var(--gold);border-radius:12px;padding:14px;margin-bottom:14px;background:#fdfaf3;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-          <strong style="color:var(--andalus-deep);font-size:1rem;">${escapeHtml(L.editHead)}: ${escapeHtml(editM.firstName)} ${escapeHtml(editM.lastName)}</strong>
+      <div id="adm-mem-edit-card" class="adm-u-263">
+        <div class="adm-u-203">
+          <strong class="adm-u-264">${escapeHtml(L.editHead)}: ${escapeHtml(editM.firstName)} ${escapeHtml(editM.lastName)}</strong>
           <button type="button" class="btn btn-outline btn-sm" id="adm-mem-edit-cancel">${escapeHtml(L.cancelEditBtn)}</button>
         </div>
-        <div class="alert-box alert-warn" style="font-size:0.82rem;margin-bottom:10px;">⚠️ ${escapeHtml(L.fnrWarn)}</div>
+        <div class="alert-box alert-warn adm-u-128">⚠️ ${escapeHtml(L.fnrWarn)}</div>
         <div class="form-grid-2">
           <div class="form-group">
             <label>${escapeHtml(tMain("lblFirstName"))}</label>
@@ -525,7 +525,7 @@
             <input type="text" id="em-ln" class="form-control" value="${escapeHtml(editM.lastName || "")}" />
           </div>
           <div class="form-group">
-            <label>${escapeHtml(tMain("lblFnr"))} <span style="color:#b45309;font-weight:700;">(⚠️)</span></label>
+            <label>${escapeHtml(tMain("lblFnr"))} <span class="adm-u-265">(⚠️)</span></label>
             <input type="text" id="em-fnr" class="form-control" maxlength="11" value="${escapeHtml(editM.fnr || "")}" data-orig-fnr="${escapeHtml(editM.fnr || "")}" />
           </div>
           <div class="form-group">
@@ -534,7 +534,7 @@
           </div>
           <div class="form-group">
             <label>${escapeHtml(tMain("lblPhone"))}</label>
-            <input type="tel" id="em-ph" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" value="${escapeHtml(editM.phone || "")}" />
+            <input type="tel" id="em-ph" class="form-control adm-u-132" dir="ltr" value="${escapeHtml(editM.phone || "")}" />
           </div>
           <div class="form-group">
             <label>${escapeHtml(tMain("lblEmail"))}</label>
@@ -561,15 +561,15 @@
             <label>${escapeHtml(L.lblRegDate)}</label>
             <input type="date" id="em-reg" class="form-control" value="${escapeHtml(editM.registeredAt || getHarstadTodayISO())}" />
           </div>
-          <div class="form-group" style="display:flex;align-items:center;padding-top:10px;grid-column:1/-1;">
-            <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;">
+          <div class="form-group adm-u-266">
+            <label class="adm-u-267">
               <input type="checkbox" id="em-conf15" ${editM.confirmedAfter15 ? "checked" : ""} />
               <span>${escapeHtml(L.lblConfirm15)}</span>
             </label>
           </div>
         </div>
-        <div id="adm-mem-edit-err" class="alert-box alert-error" style="display:none;"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <div id="adm-mem-edit-err" class="alert-box alert-error adm-u-008"></div>
+        <div class="adm-u-103">
           <button type="button" class="btn btn-primary" id="adm-mem-edit-save">${escapeHtml(L.applyEditBtn)}</button>
           <button type="button" class="btn btn-outline" id="adm-mem-edit-cancel-2">${escapeHtml(L.cancelEditBtn)}</button>
         </div>
@@ -583,23 +583,23 @@
       const isUnder15 = wasRegisteredBefore15(m);
       const badge15 = isUnder15
         ? (m.confirmedAfter15
-            ? `<span style="background:#d1fae5;color:#065f46;padding:2px 7px;border-radius:99px;font-size:0.74rem;font-weight:700;">✅ ${escapeHtml(tAdm("confirmed15"))}</span>`
-            : `<span style="background:#fef3c7;color:#92400e;padding:2px 7px;border-radius:99px;font-size:0.74rem;font-weight:700;">⚠️ ${escapeHtml(tAdm("needs15Confirm"))}</span>`)
+            ? `<span class="adm-u-268">✅ ${escapeHtml(tAdm("confirmed15"))}</span>`
+            : `<span class="adm-u-269">⚠️ ${escapeHtml(tAdm("needs15Confirm"))}</span>`)
         : "";
       return `
         <tr style="${editingMemberId === m.id ? "background:#fef9c3;" : ""}">
           <td><strong>${escapeHtml(m.firstName)} ${escapeHtml(m.lastName)}</strong><br/>${badge15}</td>
-          <td dir="ltr" style="white-space:nowrap;"><span class="fnr-mask-val" data-fnr-full="${escapeHtml(m.fnr)}" data-fnr-masked="1">${escapeHtml(String(m.fnr || "").length >= 6 ? String(m.fnr).slice(0, 6) + " •••••" : "••••••")}</span> <button type="button" class="btn btn-outline btn-sm btn-toggle-fnr" style="padding:1px 6px;font-size:0.72rem;" title="GDPR: Vis / Skjul">👁️</button></td>
+          <td dir="ltr" class="adm-u-017"><span class="fnr-mask-val" data-fnr-full="${escapeHtml(m.fnr)}" data-fnr-masked="1">${escapeHtml(String(m.fnr || "").length >= 6 ? String(m.fnr).slice(0, 6) + " •••••" : "••••••")}</span> <button type="button" class="btn btn-outline btn-sm btn-toggle-fnr adm-u-270" title="GDPR: Vis / Skjul">👁️</button></td>
           <td>${escapeHtml(m.nationality || "—")}</td>
           <td>${ageNow} / ${ageReg}</td>
-          <td dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;white-space:nowrap;">${escapeHtml(m.phone)}</td>
-          <td style="white-space:normal;min-width:140px;">${escapeHtml(m.address)}</td>
+          <td dir="ltr" class="adm-u-271">${escapeHtml(m.phone)}</td>
+          <td class="adm-u-272">${escapeHtml(m.address)}</td>
           <td>${escapeHtml(m.group || "all")}</td>
-          <td style="white-space:normal;min-width:130px;">${m.status === "withdrawn"
-            ? `<span style="color:var(--danger);font-weight:700;">${escapeHtml(tAdm("statusWithdrawn"))}</span>${m.withdrawnAt ? `<br/><small>📅 ${escapeHtml(m.withdrawnAt)}</small>` : ""}${m.withdrawReason ? `<br/><small style="color:var(--ink-muted);">📝 ${escapeHtml(m.withdrawReason)}</small>` : ""}`
-            : `<span style="color:var(--success);font-weight:700;">${escapeHtml(tAdm("statusActive"))}</span>${m.registeredAt ? `<br/><small>📅 ${escapeHtml(m.registeredAt)}</small>` : ""}`
+          <td class="adm-u-273">${m.status === "withdrawn"
+            ? `<span class="adm-u-274">${escapeHtml(tAdm("statusWithdrawn"))}</span>${m.withdrawnAt ? `<br/><small>📅 ${escapeHtml(m.withdrawnAt)}</small>` : ""}${m.withdrawReason ? `<br/><small class="adm-u-016">📝 ${escapeHtml(m.withdrawReason)}</small>` : ""}`
+            : `<span class="adm-u-275">${escapeHtml(tAdm("statusActive"))}</span>${m.registeredAt ? `<br/><small>📅 ${escapeHtml(m.registeredAt)}</small>` : ""}`
           }</td>
-          <td style="white-space:nowrap;">
+          <td class="adm-u-017">
             <button type="button" class="btn btn-outline btn-sm adm-edit-mem" data-id="${m.id}">${escapeHtml(tMain("btnEdit"))}</button>
             ${isUnder15 && !m.confirmedAfter15 ? `<button type="button" class="btn btn-gold btn-sm adm-conf15-mem" data-id="${m.id}">${escapeHtml(tAdm("markConfirmed"))}</button>` : ""}
             <button type="button" class="btn btn-danger btn-sm adm-del-mem" data-id="${m.id}">${escapeHtml(tMain("btnDelete"))}</button>
@@ -608,34 +608,34 @@
     }).join("");
 
     box.innerHTML = `
-      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("membersHead"))} (${list.length})</h4>
+      <h4 class="adm-u-027">${escapeHtml(tAdm("membersHead"))} (${list.length})</h4>
 
-      <div id="adm-mem-status" class="alert-box alert-success" style="display:none;margin-bottom:10px;"></div>
+      <div id="adm-mem-status" class="alert-box alert-success adm-u-194"></div>
       ${editFormHtml}
 
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center;">
-        <input type="search" id="adm-mem-search" class="form-control" style="flex:1;min-width:220px;" value="${escapeHtml(memberSearchQuery)}" placeholder="${escapeHtml(tMain("searchMembersPh"))}" />
+      <div class="adm-u-276">
+        <input type="search" id="adm-mem-search" class="form-control adm-u-216" value="${escapeHtml(memberSearchQuery)}" placeholder="${escapeHtml(tMain("searchMembersPh"))}" />
         <button type="button" class="btn ${memberFilterMode === "all" ? "btn-primary" : "btn-outline"} btn-sm" id="adm-mem-f-all">${escapeHtml(tMain("allMembersBtn"))} (${(STORE.members || []).length})</button>
         <button type="button" class="btn ${memberFilterMode === "active" ? "btn-primary" : "btn-outline"} btn-sm" id="adm-mem-f-act">✅ ${escapeHtml(tAdm("statusActive"))} (${(STORE.members || []).filter(m => m.status !== "withdrawn").length})</button>
         <button type="button" class="btn ${memberFilterMode === "withdrawn" ? "btn-danger" : "btn-outline"} btn-sm" id="adm-mem-f-wd">${escapeHtml(tAdm("statusWithdrawn"))} (${(STORE.members || []).filter(m => m.status === "withdrawn").length})</button>
         <button type="button" class="btn ${memberFilterMode === "under15" ? "btn-gold" : "btn-outline"} btn-sm" id="adm-mem-f-u15">⚠️ ${escapeHtml(tMain("under15ReportBtn"))} (${(STORE.members || []).filter(m => m.status !== "withdrawn" && wasRegisteredBefore15(m) && !m.confirmedAfter15).length})</button>
-        <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+        <label class="btn btn-outline btn-sm adm-u-277">
           📥 ${escapeHtml(tMain("btnImportExcel"))}
-          <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
+          <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" class="adm-u-008" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=12.21" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=12.23" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
-      <details style="border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:12px;background:#f8fbff;">
-        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-royal);">${escapeHtml(tAdm("btnAddMember"))}</summary>
-        <div class="form-grid-2" style="margin-top:10px;">
+      <details class="adm-u-278">
+        <summary class="adm-u-279">${escapeHtml(tAdm("btnAddMember"))}</summary>
+        <div class="form-grid-2 adm-u-134">
           <div class="form-group"><label>${escapeHtml(tMain("lblFirstName"))}</label><input type="text" id="nm-fn" class="form-control" /></div>
           <div class="form-group"><label>${escapeHtml(tMain("lblLastName"))}</label><input type="text" id="nm-ln" class="form-control" /></div>
           <div class="form-group"><label>${escapeHtml(tMain("lblFnr"))}</label><input type="text" id="nm-fnr" class="form-control" maxlength="11" /></div>
           <div class="form-group"><label>${escapeHtml(L.lblNat)}</label><input type="text" id="nm-nat" class="form-control" placeholder="${escapeHtml(L.natPh)}" /></div>
-          <div class="form-group"><label>${escapeHtml(tMain("lblPhone"))}</label><input type="tel" id="nm-ph" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" placeholder="+47 ..." /></div>
+          <div class="form-group"><label>${escapeHtml(tMain("lblPhone"))}</label><input type="tel" id="nm-ph" class="form-control adm-u-132" dir="ltr" placeholder="+47 ..." /></div>
           <div class="form-group"><label>${escapeHtml(tMain("lblEmail"))}</label><input type="email" id="nm-email" class="form-control" /></div>
           <div class="form-group"><label>${escapeHtml(tMain("lblAddress"))}</label><input type="text" id="nm-addr" class="form-control" /></div>
           <div class="form-group"><label>${escapeHtml(tAdm("colGroup"))}</label><select id="nm-grp" class="form-control">${groupOpts}</select></div>
@@ -779,7 +779,7 @@
       const memTable = `
         <table class="print-prayer-table">
           <thead><tr><th>#</th><th>${escapeHtml(tAdm("colName"))}</th><th>${escapeHtml(tAdm("colFnr"))}</th><th>${escapeHtml(L.lblNat)}</th><th>${escapeHtml(tAdm("colPhone"))}</th><th>${escapeHtml(tAdm("colAddress"))}</th><th>${escapeHtml(tAdm("colStatus"))}</th></tr></thead>
-          <tbody>${list.map((m, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(m.firstName)} ${escapeHtml(m.lastName)}</td><td dir="ltr" style="direction:ltr;unicode-bidi:isolate;white-space:nowrap;">${escapeHtml(m.fnr)}</td><td>${escapeHtml(m.nationality || "—")}</td><td dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;white-space:nowrap;">${escapeHtml(m.phone)}</td><td>${escapeHtml(m.address)}</td><td>${escapeHtml(m.status)}</td></tr>`).join("")}</tbody>
+          <tbody>${list.map((m, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(m.firstName)} ${escapeHtml(m.lastName)}</td><td dir="ltr" class="adm-u-280">${escapeHtml(m.fnr)}</td><td>${escapeHtml(m.nationality || "—")}</td><td dir="ltr" class="adm-u-271">${escapeHtml(m.phone)}</td><td>${escapeHtml(m.address)}</td><td>${escapeHtml(m.status)}</td></tr>`).join("")}</tbody>
         </table>`;
       const memHtml = (typeof window.NKS_BUILD_PRINT_LAYOUT === "function")
         ? window.NKS_BUILD_PRINT_LAYOUT({
@@ -860,7 +860,7 @@
     ];
 
     box.innerHTML = `
-      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("smsHead"))}</h4>
+      <h4 class="adm-u-027">${escapeHtml(tAdm("smsHead"))}</h4>
       <div class="alert-box alert-info">${escapeHtml(tAdm("smsGatewayNote"))}</div>
       <div class="form-group">
         <label>${escapeHtml(tAdm("lblTargetGroup"))}</label>
@@ -870,18 +870,18 @@
       </div>
       <div class="form-group">
         <label>${escapeHtml(tAdm("lblRecipients"))} <strong id="adm-sms-count">0</strong></label>
-        <textarea id="adm-sms-numbers" rows="3" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;font-family:monospace;" readonly></textarea>
+        <textarea id="adm-sms-numbers" rows="3" class="form-control adm-u-281" dir="ltr" readonly></textarea>
       </div>
       <div class="adm-sms-tpl-bar" id="adm-sms-tpls"></div>
       <div class="form-group">
         <label>${escapeHtml(tAdm("lblSmsMsg"))} (<span id="adm-sms-chars">0</span> / <span id="adm-sms-seg-max">160</span> • <strong id="adm-sms-segs">1 SMS</strong>)</label>
         <textarea id="adm-sms-msg" rows="4" class="form-control"></textarea>
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <div class="adm-u-282">
         <button type="button" class="btn btn-outline" id="adm-sms-export">📤 ${escapeHtml(tAdm("btnExportSms"))}</button>
         <button type="button" class="btn btn-primary" id="adm-sms-send">📲 ${escapeHtml(tAdm("btnSendSms"))}</button>
       </div>
-      <div id="adm-sms-status" class="alert-box alert-success" style="display:none;margin-top:12px;"></div>
+      <div id="adm-sms-status" class="alert-box alert-success adm-u-283"></div>
     `;
 
     function getTargetPhones() {
@@ -1177,12 +1177,12 @@
 
     const pillarCardsEditor = (cs.pillars || []).map((pl, idx) => `
       <div style="border:1.5px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;background:${pl.visible !== false ? "#ffffff" : "#f8fafc"};opacity:${pl.visible !== false ? "1" : "0.75"};">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <strong style="color:var(--andalus-royal);display:inline-flex;align-items:center;gap:8px;">
-            <img src="${escapeHtml(pl.icon || "images/icon-about.png")}" style="width:28px;height:28px;object-fit:contain;" />
+        <div class="adm-u-284">
+          <strong class="adm-u-285">
+            <img src="${escapeHtml(pl.icon || "images/icon-about.png")}" class="adm-u-286" />
             #${idx + 1}: ${escapeHtml(pickLang(pl.title, lang))}
           </strong>
-          <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.84rem;font-weight:800;cursor:pointer;color:var(--andalus-deep);">
+          <label class="adm-u-287">
             <input type="checkbox" class="adm-pl-vis" data-idx="${idx}" ${pl.visible !== false ? "checked" : ""} />
             <span>${escapeHtml(L.cardShow)}</span>
           </label>
@@ -1209,7 +1209,7 @@
             <input type="text" class="form-control adm-pl-btn" data-idx="${idx}" value="${escapeHtml(pickLang(pl.btnLabel, lang))}" />
           </div>
         </div>
-        <div class="form-group" style="margin-bottom:0;">
+        <div class="form-group adm-u-214">
           <label>${escapeHtml(L.cardDesc)} (${lang.toUpperCase()})</label>
           <textarea rows="2" class="form-control adm-pl-desc" data-idx="${idx}">${escapeHtml(pickLang(pl.desc, lang))}</textarea>
         </div>
@@ -1240,7 +1240,7 @@
       </div>` : ""}
 
       <!-- 2. Community Overview Heading & 3 Editable Cards -->
-      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">🏛️ ${escapeHtml(L.commHead)}</h4>
+      <h4 class="adm-u-027">🏛️ ${escapeHtml(L.commHead)}</h4>
       <div class="form-grid-2">
         <div class="form-group"><label>${escapeHtml(L.secTitle)} (${lang.toUpperCase()})</label><input type="text" id="adm-cs-title" class="form-control" value="${escapeHtml(pickLang(cs.title, lang))}" /></div>
         <div class="form-group"><label>${escapeHtml(L.secSub)} (${lang.toUpperCase()})</label><input type="text" id="adm-cs-sub" class="form-control" value="${escapeHtml(pickLang(cs.subtitle, lang))}" /></div>
@@ -1248,13 +1248,13 @@
 
       ${pillarCardsEditor}
 
-      <div id="adm-comm-status" class="alert-box alert-success" style="display:none;"></div>
+      <div id="adm-comm-status" class="alert-box alert-success adm-u-008"></div>
       <button type="button" class="btn btn-gold" id="adm-save-comm">${escapeHtml(L.saveComm)}</button>
 
-      <hr style="margin:22px 0;border:none;border-top:1px solid var(--border);" />
+      <hr class="adm-u-104" />
 
       <!-- 3. About & Mosque Modal Texts -->
-      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">📝 ${escapeHtml(L.pagesHead)}</h4>
+      <h4 class="adm-u-027">📝 ${escapeHtml(L.pagesHead)}</h4>
       <div class="form-group">
         <label>${escapeHtml(L.aboutLbl)} (${lang.toUpperCase()})</label>
         <textarea rows="4" id="adm-pg-about" class="form-control">${escapeHtml(htmlToPlain(pickLang(STORE.staticPages.about, lang)))}</textarea>
@@ -1265,7 +1265,7 @@
       </div>
       <button type="button" class="btn btn-primary" id="adm-save-pages">${escapeHtml(L.savePages)}</button>
 
-      <hr style="margin:22px 0;border:none;border-top:1px solid var(--border);" />
+      <hr class="adm-u-104" />
 
       <!-- 4. Unified Mosque Management Hub (Jumuah/Iqamah + Vision/Blueprints + Execution Phases + Archive) -->
       <div id="adm-mosque-hub-bar" class="adm-mq-hub-strip">
@@ -1278,7 +1278,7 @@
       <div id="adm-mosque-prayers-box"></div>
       <div id="adm-mosque-plan-box"></div>
 
-      <hr style="margin:22px 0;border:none;border-top:1px solid var(--border);" />
+      <hr class="adm-u-104" />
 
       <!-- 5. Annual Financial Transparency & General Assembly Archive Manager -->
       <div id="adm-annual-archive-box"></div>
@@ -1411,9 +1411,9 @@
       const curTvNotice = st.mosqueTvNotice ? pickLang(st.mosqueTvNotice, lang) : "";
 
       pWrap.innerHTML = `
-        <details id="adm-sec-mosque-prayers" style="border:1.5px solid #cbd7e6;border-radius:14px;padding:13px 14px;background:#f8fbff;margin-bottom:14px;">
-          <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.94rem;">${escapeHtml(MP.head)} <span class="badge-pill" style="margin-inline-start:6px;background:#fef3c7;color:#92400e;" dir="ltr">${escapeHtml(curJum)}</span></summary>
-          <p style="font-size:0.81rem;color:#475569;margin:8px 0 10px;">${escapeHtml(MP.note)}</p>
+        <details id="adm-sec-mosque-prayers" class="adm-u-288">
+          <summary class="adm-u-289">${escapeHtml(MP.head)} <span class="badge-pill adm-u-290" dir="ltr">${escapeHtml(curJum)}</span></summary>
+          <p class="adm-u-291">${escapeHtml(MP.note)}</p>
           <div class="adm-iq-grid">
             <div class="form-group"><label>${escapeHtml(MP.jum)}</label><input type="text" id="adm-mq-jumuah" class="form-control" dir="ltr" value="${escapeHtml(curJum)}" placeholder="12:30" /></div>
             <div class="form-group"><label>${escapeHtml(MP.fajr)}</label><input type="number" id="adm-iq-fajr" class="form-control" dir="ltr" min="0" max="60" value="${Number(curIq.fajr) || 0}" /></div>
@@ -1422,10 +1422,10 @@
             <div class="form-group"><label>${escapeHtml(MP.maghrib)}</label><input type="number" id="adm-iq-maghrib" class="form-control" dir="ltr" min="0" max="60" value="${Number(curIq.maghrib) || 0}" /></div>
             <div class="form-group"><label>${escapeHtml(MP.isha)}</label><input type="number" id="adm-iq-isha" class="form-control" dir="ltr" min="0" max="60" value="${Number(curIq.isha) || 0}" /></div>
           </div>
-          <div class="form-group" style="margin-top:10px;">
+          <div class="form-group adm-u-134">
             <label for="adm-mq-tv-notice">${escapeHtml(TVN.lbl)}</label>
             <input type="text" id="adm-mq-tv-notice" class="form-control" maxlength="220" dir="auto" value="${escapeHtml(curTvNotice)}" placeholder="${escapeHtml(TVN.ph)}" />
-            <small style="display:block;margin-top:4px;color:#64748b;font-size:0.78rem;">${escapeHtml(TVN.hint)}</small>
+            <small class="adm-u-292">${escapeHtml(TVN.hint)}</small>
           </div>
           <button type="button" class="btn btn-gold btn-sm" id="adm-mq-save-prayers">${escapeHtml(MP.save)}</button>
         </details>
@@ -1607,26 +1607,26 @@
 
       const phaseRows = phases.map((ph, idx) => `
         <tr>
-          <td style="white-space:nowrap;">
+          <td class="adm-u-017">
             <strong>#${idx + 1}</strong> ${escapeHtml(ph.timeframe || "")}
-            <div style="display:inline-flex;gap:3px;margin-inline-start:4px;">
-              <button type="button" class="btn btn-outline btn-sm adm-mv-mqph" data-idx="${idx}" data-dir="-1" ${idx === 0 ? "disabled" : ""} style="padding:1px 5px;">▲</button>
-              <button type="button" class="btn btn-outline btn-sm adm-mv-mqph" data-idx="${idx}" data-dir="1" ${idx === phases.length - 1 ? "disabled" : ""} style="padding:1px 5px;">▼</button>
+            <div class="adm-u-293">
+              <button type="button" class="btn btn-outline btn-sm adm-mv-mqph adm-u-294" data-idx="${idx}" data-dir="-1" ${idx === 0 ? "disabled" : ""}>▲</button>
+              <button type="button" class="btn btn-outline btn-sm adm-mv-mqph adm-u-294" data-idx="${idx}" data-dir="1" ${idx === phases.length - 1 ? "disabled" : ""}>▼</button>
             </div>
           </td>
-          <td style="white-space:normal;min-width:160px;"><strong>${escapeHtml(pickLang(ph.title, lang))}</strong></td>
-          <td style="white-space:nowrap;">
-            <div style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;">
-              <select class="form-control adm-mqph-qst" data-id="${ph.id}" style="width:auto;padding:3px 6px;font-size:0.78rem;">
+          <td class="adm-u-021"><strong>${escapeHtml(pickLang(ph.title, lang))}</strong></td>
+          <td class="adm-u-017">
+            <div class="adm-u-295">
+              <select class="form-control adm-mqph-qst adm-u-296" data-id="${ph.id}">
                 <option value="planned" ${ph.status === "planned" ? "selected" : ""}>${escapeHtml(M.stPlan)}</option>
                 <option value="in_progress" ${ph.status === "in_progress" ? "selected" : ""}>${escapeHtml(M.stProg)}</option>
                 <option value="done" ${ph.status === "done" ? "selected" : ""}>${escapeHtml(M.stDone)}</option>
               </select>
-              <input type="number" class="form-control adm-mqph-qpct" data-id="${ph.id}" min="0" max="100" step="5" value="${Number(ph.progress || 0)}" style="width:68px;padding:3px 6px;font-size:0.8rem;" dir="ltr" />%
-              <button type="button" class="btn btn-gold btn-sm adm-mqph-qsave" data-id="${ph.id}" title="💾" style="padding:3px 8px;">💾</button>
+              <input type="number" class="form-control adm-mqph-qpct adm-u-297" data-id="${ph.id}" min="0" max="100" step="5" value="${Number(ph.progress || 0)}" dir="ltr" />%
+              <button type="button" class="btn btn-gold btn-sm adm-mqph-qsave adm-u-152" data-id="${ph.id}" title="💾">💾</button>
             </div>
           </td>
-          <td style="white-space:nowrap;">
+          <td class="adm-u-017">
             <button type="button" class="btn btn-outline btn-sm adm-edit-mqph" data-id="${ph.id}">${escapeHtml(tMain("btnEdit"))}</button>
             <button type="button" class="btn btn-danger btn-sm adm-del-mqph" data-id="${ph.id}">${escapeHtml(tMain("btnDelete"))}</button>
           </td>
@@ -1648,13 +1648,13 @@
       const ML = MQ_LAY_9[lang] || MQ_LAY_9.nb;
 
       wrap.innerHTML = `
-        <details open style="border:1.5px solid #c99738;border-radius:14px;padding:14px;background:#fffdf6;">
-          <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.96rem;">${escapeHtml(M.head)}</summary>
-          <p class="alert-box alert-info" style="font-size:0.83rem;margin:10px 0 12px;">${escapeHtml(M.intro)}</p>
+        <details open class="adm-u-298">
+          <summary class="adm-u-299">${escapeHtml(M.head)}</summary>
+          <p class="alert-box alert-info adm-u-300">${escapeHtml(M.intro)}</p>
 
-          <div style="border:1px solid #d4be8a;border-radius:11px;padding:11px;background:#ffffff;margin-bottom:14px;">
-            <strong style="display:block;font-size:0.86rem;color:var(--andalus-deep);margin-bottom:8px;">${escapeHtml(ML.head)}</strong>
-            <div class="vis-check-grid" style="margin-bottom:10px;">
+          <div class="adm-u-301">
+            <strong class="adm-u-302">${escapeHtml(ML.head)}</strong>
+            <div class="vis-check-grid adm-u-239">
               <label class="vis-pill"><input type="checkbox" id="mql-visban" ${mqLay.showVisionBanner !== false ? "checked" : ""} /><span>${escapeHtml(ML.visBan)}</span></label>
               <label class="vis-pill"><input type="checkbox" id="mql-int" ${mqLay.showInterior !== false ? "checked" : ""} /><span>${escapeHtml(ML.shInt)}</span></label>
               <label class="vis-pill"><input type="checkbox" id="mql-intz" ${mqLay.showInteriorZones !== false ? "checked" : ""} /><span>${escapeHtml(ML.shIntZ)}</span></label>
@@ -1664,13 +1664,13 @@
               <label class="vis-pill"><input type="checkbox" id="mql-cta" ${mqLay.showSupportCta !== false ? "checked" : ""} /><span>${escapeHtml(ML.shCta)}</span></label>
             </div>
             <div class="form-grid-2">
-              <div class="form-group" style="margin-bottom:6px;"><label>${escapeHtml(ML.ordLbl)}</label>
+              <div class="form-group adm-u-171"><label>${escapeHtml(ML.ordLbl)}</label>
                 <select id="mql-order" class="form-control">
                   <option value="interior_first" ${mqLay.order !== "exterior_first" ? "selected" : ""}>${escapeHtml(ML.ordInt)}</option>
                   <option value="exterior_first" ${mqLay.order === "exterior_first" ? "selected" : ""}>${escapeHtml(ML.ordExt)}</option>
                 </select>
               </div>
-              <div class="form-group" style="margin-bottom:6px;"><label>${escapeHtml(ML.gridLbl)}</label>
+              <div class="form-group adm-u-171"><label>${escapeHtml(ML.gridLbl)}</label>
                 <select id="mql-grid" class="form-control">
                   <option value="stacked" ${mqLay.gridMode !== "side_by_side" ? "selected" : ""}>${escapeHtml(ML.grStk)}</option>
                   <option value="side_by_side" ${mqLay.gridMode === "side_by_side" ? "selected" : ""}>${escapeHtml(ML.grTwo)}</option>
@@ -1700,40 +1700,40 @@
             ];
             const rawCur = Array.isArray(mr.currentPhotos) ? mr.currentPhotos : defCurPhotos;
             const curPhotos = rawCur.map((e) => typeof e === "string" ? { url: e, caption: "" } : (e && e.url ? { url: e.url, caption: e.caption || "" } : null)).filter(Boolean);
-            const cmpPreview = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=12.21";
+            const cmpPreview = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=12.23";
             return `
-              <div id="adm-sec-mosque-current-media" style="background:#f8fbff;border:1.5px solid #cbd7e6;border-radius:12px;padding:12px;margin-bottom:14px;">
-                <h5 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(MC9.head)}</h5>
+              <div id="adm-sec-mosque-current-media" class="adm-u-303">
+                <h5 class="adm-u-027">${escapeHtml(MC9.head)}</h5>
                 <div class="form-group">
-                  <label style="font-weight:700;">${escapeHtml(MC9.photosLbl)} (${curPhotos.length})</label>
-                  <div style="display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;">
+                  <label class="adm-u-038">${escapeHtml(MC9.photosLbl)} (${curPhotos.length})</label>
+                  <div class="adm-u-304">
                     ${curPhotos.length ? curPhotos.map((ph, pi) => `
-                      <div style="width:156px;border:1px solid #cbd7e6;border-radius:9px;overflow:hidden;background:#fff;display:flex;flex-direction:column;">
-                        <img src="${escapeHtml(safeMediaUrl(ph.url))}" alt="" style="width:156px;height:90px;object-fit:cover;display:block;" />
-                        <input type="text" class="form-control adm-mq-cur-cap" data-pidx="${pi}" value="${escapeHtml(pickLang(ph.caption, lang))}" placeholder="${escapeHtml(MC9.capPh)}" style="border:none;border-top:1px solid #e2e8f0;border-radius:0;font-size:0.75rem;padding:4px 6px;" />
-                        <div style="display:flex;border-top:1px solid #e2e8f0;">
-                          <button type="button" class="btn btn-outline btn-sm adm-mq-cur-up" data-pidx="${pi}" ${pi === 0 ? "disabled" : ""} style="flex:1;border-radius:0;padding:3px;font-size:0.74rem;" title="↑">↑</button>
-                          <button type="button" class="btn btn-outline btn-sm adm-mq-cur-dn" data-pidx="${pi}" ${pi === curPhotos.length - 1 ? "disabled" : ""} style="flex:1;border-radius:0;padding:3px;font-size:0.74rem;" title="↓">↓</button>
-                          <button type="button" class="btn btn-danger btn-sm adm-mq-cur-del" data-pidx="${pi}" style="flex:1.4;border-radius:0;padding:3px;font-size:0.74rem;">🗑️</button>
+                      <div class="adm-u-305">
+                        <img src="${escapeHtml(safeMediaUrl(ph.url))}" alt="" class="adm-u-306" />
+                        <input type="text" class="form-control adm-mq-cur-cap adm-u-307" data-pidx="${pi}" value="${escapeHtml(pickLang(ph.caption, lang))}" placeholder="${escapeHtml(MC9.capPh)}" />
+                        <div class="adm-u-308">
+                          <button type="button" class="btn btn-outline btn-sm adm-mq-cur-up adm-u-309" data-pidx="${pi}" ${pi === 0 ? "disabled" : ""} title="↑">↑</button>
+                          <button type="button" class="btn btn-outline btn-sm adm-mq-cur-dn adm-u-309" data-pidx="${pi}" ${pi === curPhotos.length - 1 ? "disabled" : ""} title="↓">↓</button>
+                          <button type="button" class="btn btn-danger btn-sm adm-mq-cur-del adm-u-310" data-pidx="${pi}">🗑️</button>
                         </div>
-                      </div>`).join("") : `<small style="color:var(--ink-muted);">${escapeHtml(MC9.emptyPhotos)}</small>`}
+                      </div>`).join("") : `<small class="adm-u-016">${escapeHtml(MC9.emptyPhotos)}</small>`}
                   </div>
-                  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                    <label class="btn btn-primary btn-sm" style="margin:0;cursor:pointer;">${escapeHtml(MC9.addPhoto)}<input type="file" id="adm-mq-cur-add-file" accept="image/*" style="display:none;" /></label>
+                  <div class="adm-u-142">
+                    <label class="btn btn-primary btn-sm adm-u-311">${escapeHtml(MC9.addPhoto)}<input type="file" id="adm-mq-cur-add-file" accept="image/*" class="adm-u-008" /></label>
                     <button type="button" class="btn btn-outline btn-sm" id="adm-mq-cur-reset">${escapeHtml(MC9.resetPhotos)}</button>
                   </div>
                 </div>
-                <div class="form-group" style="margin-top:12px;padding-top:10px;border-top:1px dashed #cbd7e6;">
-                  <label style="font-weight:700;">${escapeHtml(MC9.compassLbl)}</label>
-                  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px;">
-                    <img src="${escapeHtml(cmpPreview)}" alt="Qibla" style="width:58px;height:58px;object-fit:contain;border-radius:50%;border:1.5px solid #c99738;background:#fff;" />
-                    <input type="file" id="adm-mq-compass-file" accept="image/*" class="form-control" style="max-width:260px;" />
+                <div class="form-group adm-u-312">
+                  <label class="adm-u-038">${escapeHtml(MC9.compassLbl)}</label>
+                  <div class="adm-u-313">
+                    <img src="${escapeHtml(cmpPreview)}" alt="Qibla" class="adm-u-314" />
+                    <input type="file" id="adm-mq-compass-file" accept="image/*" class="form-control adm-u-315" />
                     ${mr.qiblaCompassImage ? `<button type="button" class="btn btn-outline btn-sm" id="adm-mq-compass-clear">${escapeHtml(MC9.compassReset)}</button>` : ""}
                   </div>
                 </div>
-                <div class="form-grid-2" style="margin-top:10px;padding-top:10px;border-top:1px dashed #cbd7e6;">
-                  <div class="form-group" style="margin-bottom:6px;"><label style="font-weight:700;">${escapeHtml(MC9.angleLbl)}</label><input type="number" id="adm-mq-qibla-angle" class="form-control" min="0" max="359" step="1" dir="ltr" value="${escapeHtml(String(mr.qiblaAngle !== undefined && mr.qiblaAngle !== "" ? mr.qiblaAngle : 146))}" /></div>
-                  <div class="form-group" style="margin-bottom:6px;"><label style="font-weight:700;">${escapeHtml(MC9.mapsLbl)}</label><input type="url" id="adm-mq-maps-url" class="form-control" dir="ltr" value="${escapeHtml(mr.mapsUrl || "https://maps.google.com/?q=Strandgata+19,+9405+Harstad,+Norway")}" /></div>
+                <div class="form-grid-2 adm-u-316">
+                  <div class="form-group adm-u-171"><label class="adm-u-038">${escapeHtml(MC9.angleLbl)}</label><input type="number" id="adm-mq-qibla-angle" class="form-control" min="0" max="359" step="1" dir="ltr" value="${escapeHtml(String(mr.qiblaAngle !== undefined && mr.qiblaAngle !== "" ? mr.qiblaAngle : 146))}" /></div>
+                  <div class="form-group adm-u-171"><label class="adm-u-038">${escapeHtml(MC9.mapsLbl)}</label><input type="url" id="adm-mq-maps-url" class="form-control" dir="ltr" value="${escapeHtml(mr.mapsUrl || "https://maps.google.com/?q=Strandgata+19,+9405+Harstad,+Norway")}" /></div>
                 </div>
                 <button type="button" class="btn btn-gold btn-sm" id="adm-mq-cur-save-meta" data-saved-toast="${escapeHtml(MC9.savedToast)}">${escapeHtml(MC9.saveMeta)}</button>
               </div>`;
@@ -1748,12 +1748,12 @@
             <div class="form-group">
               <label>${escapeHtml(M.intImgLbl)}</label>
               <input type="file" id="adm-mq-int-file" accept="image/*" class="form-control" />
-              ${mr.interiorPlanImage ? `<div style="display:flex;align-items:center;gap:8px;margin-top:6px;"><img src="${escapeHtml(safeMediaUrl(mr.interiorPlanImage))}" style="width:130px;height:78px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" /><button type="button" id="adm-mq-int-clear" class="btn btn-danger btn-sm">&times;</button></div>` : ""}
+              ${mr.interiorPlanImage ? `<div class="adm-u-028"><img src="${escapeHtml(safeMediaUrl(mr.interiorPlanImage))}" class="adm-u-317" /><button type="button" id="adm-mq-int-clear" class="btn btn-danger btn-sm">&times;</button></div>` : ""}
             </div>
             <div class="form-group">
               <label>${escapeHtml(M.extImgLbl)}</label>
               <input type="file" id="adm-mq-ext-file" accept="image/*" class="form-control" />
-              ${mr.exteriorPlanImage ? `<div style="display:flex;align-items:center;gap:8px;margin-top:6px;"><img src="${escapeHtml(safeMediaUrl(mr.exteriorPlanImage))}" style="width:130px;height:78px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" /><button type="button" id="adm-mq-ext-clear" class="btn btn-danger btn-sm">&times;</button></div>` : ""}
+              ${mr.exteriorPlanImage ? `<div class="adm-u-028"><img src="${escapeHtml(safeMediaUrl(mr.exteriorPlanImage))}" class="adm-u-317" /><button type="button" id="adm-mq-ext-clear" class="btn btn-danger btn-sm">&times;</button></div>` : ""}
             </div>
           </div>
 
@@ -1776,14 +1776,14 @@
           <div class="form-group">
             <label>${escapeHtml(M.pdfLbl)}</label>
             <input type="file" id="adm-mq-pdf-file" accept="application/pdf" class="form-control" />
-            ${mr.planPdfName ? `<div style="font-size:0.82rem;margin-top:5px;color:var(--success);font-weight:700;">📄 ${escapeHtml(mr.planPdfName)} <button type="button" id="adm-mq-pdf-clear" class="btn btn-danger btn-sm" style="padding:1px 6px;">&times;</button></div>` : ""}
+            ${mr.planPdfName ? `<div class="adm-u-318">📄 ${escapeHtml(mr.planPdfName)} <button type="button" id="adm-mq-pdf-clear" class="btn btn-danger btn-sm adm-u-319">&times;</button></div>` : ""}
           </div>
 
-          <div id="adm-mq-status" class="alert-box alert-success" style="display:none;margin-bottom:10px;"></div>
+          <div id="adm-mq-status" class="alert-box alert-success adm-u-194"></div>
           <button type="button" class="btn btn-gold" id="adm-mq-save-texts">${escapeHtml(M.saveTexts)}</button>
 
-          <hr style="margin:18px 0;border:none;border-top:1px dashed #d4be8a;" />
-          <h4 id="adm-sec-mosque-phases" style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(M.phHead)} (${phases.length})</h4>
+          <hr class="adm-u-117" />
+          <h4 id="adm-sec-mosque-phases" class="adm-u-027">${escapeHtml(M.phHead)} (${phases.length})</h4>
 
           <div class="form-grid-2">
             <div class="form-group"><label>${escapeHtml(M.phTitle)} (${lang.toUpperCase()})</label><input type="text" id="mqph-title" class="form-control" value="${editPh ? escapeHtml(pickLang(editPh.title, lang)) : ""}" /></div>
@@ -1798,7 +1798,7 @@
             <div class="form-group"><label>${escapeHtml(M.phPct)}</label><input type="number" id="mqph-pct" class="form-control" min="0" max="100" step="5" value="${editPh ? Number(editPh.progress || 0) : 0}" /></div>
           </div>
           <div class="form-group"><label>${escapeHtml(M.phDesc)} (${lang.toUpperCase()})</label><textarea rows="2" id="mqph-desc" class="form-control">${editPh ? escapeHtml(pickLang(editPh.desc, lang)) : ""}</textarea></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <div class="adm-u-108">
             <button type="button" class="btn btn-primary btn-sm" id="mqph-save">${escapeHtml(M.phSave)}</button>
             ${editPh ? `<button type="button" class="btn btn-outline btn-sm" id="mqph-cancel">${escapeHtml(M.phNew)}</button>` : ""}
           </div>
@@ -2254,23 +2254,23 @@
         .sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0) || String(b.date || "").localeCompare(String(a.date || "")))
         .map(d => `
           <tr style="${d.visible === false ? "opacity:0.55;background:#f8fafc;" : ""}">
-            ${hasPermission("adm-display") ? `<td style="text-align:center;"><input type="checkbox" class="adm-vis-chk adm-vis-aa-chk" data-id="${escapeHtml(d.id)}" ${d.visible !== false ? "checked" : ""} title="👁️" /></td>` : ""}
-            <td style="font-weight:800;">${escapeHtml(d.year || "")}</td>
+            ${hasPermission("adm-display") ? `<td class="adm-u-020"><input type="checkbox" class="adm-vis-chk adm-vis-aa-chk" data-id="${escapeHtml(d.id)}" ${d.visible !== false ? "checked" : ""} title="👁️" /></td>` : ""}
+            <td class="adm-u-229">${escapeHtml(d.year || "")}</td>
             <td>${escapeHtml(catMap[d.category] || d.category || "")}</td>
-            <td style="white-space:normal;min-width:180px;"><strong>${escapeHtml(pickLang(d.title, lang))}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(d.date || "")}</small></td>
-            <td style="text-align:center;">${d.pdfUrl ? "✅ PDF" : "⏳"}</td>
-            <td style="white-space:nowrap;">
+            <td class="adm-u-320"><strong>${escapeHtml(pickLang(d.title, lang))}</strong><br/><small class="adm-u-016">${escapeHtml(d.date || "")}</small></td>
+            <td class="adm-u-020">${d.pdfUrl ? "✅ PDF" : "⏳"}</td>
+            <td class="adm-u-017">
               <button type="button" class="btn btn-outline btn-sm adm-edit-aa" data-id="${escapeHtml(d.id)}">${escapeHtml(tMain("btnEdit"))}</button>
               <button type="button" class="btn btn-danger btn-sm adm-del-aa" data-id="${escapeHtml(d.id)}">${escapeHtml(tMain("btnDelete"))}</button>
             </td>
           </tr>`).join("");
 
       wrap.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-          <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(L.head)}</h4>
+        <div class="adm-u-203">
+          <h4 class="adm-u-166">${escapeHtml(L.head)}</h4>
           ${ed ? `<button type="button" class="btn btn-outline btn-sm" id="adm-aa-reset">${escapeHtml(L.newBtn)}</button>` : ""}
         </div>
-        <div class="alert-box alert-info" style="font-size:0.83rem;margin-bottom:12px;">ℹ️ ${escapeHtml(L.hint)}</div>
+        <div class="alert-box alert-info adm-u-321">ℹ️ ${escapeHtml(L.hint)}</div>
 
         <div class="form-grid-2">
           <div class="form-group">
@@ -2299,7 +2299,7 @@
         <div class="form-group">
           <label>${escapeHtml(L.pdfUpLbl)}</label>
           <input type="file" id="adm-aa-file" accept="application/pdf" class="form-control" />
-          <div id="adm-aa-file-info" style="font-size:0.8rem;margin-top:4px;color:var(--success);">${curPdfName ? `📄 ${escapeHtml(curPdfName)}` : ""}</div>
+          <div id="adm-aa-file-info" class="adm-u-322">${curPdfName ? `📄 ${escapeHtml(curPdfName)}` : ""}</div>
         </div>
 
         <div class="form-group">
@@ -2311,10 +2311,10 @@
           <textarea rows="2" id="adm-aa-sum" class="form-control">${escapeHtml(ed ? pickLang(ed.summary, lang) : "")}</textarea>
         </div>
 
-        <div id="adm-aa-status" class="alert-box alert-success" style="display:none;margin-bottom:10px;"></div>
+        <div id="adm-aa-status" class="alert-box alert-success adm-u-194"></div>
         <button type="button" class="btn btn-primary" id="adm-aa-save">${escapeHtml(L.saveBtn)}</button>
 
-        <div class="table-responsive" style="margin-top:14px;">
+        <div class="table-responsive adm-u-323">
           <table class="data-table">
             <thead><tr>${hasPermission("adm-display") ? "<th>👁️</th>" : ""}<th>${escapeHtml(L.yearLbl)}</th><th>${escapeHtml(L.catLbl)}</th><th>${escapeHtml(L.colDoc)}</th><th>${escapeHtml(L.colPdf)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
             <tbody>${rowsHtml}</tbody>

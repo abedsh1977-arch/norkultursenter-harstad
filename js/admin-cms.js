@@ -234,15 +234,15 @@
 
     box.innerHTML = `
       <div class="cms-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <h4 style="margin:0;color:var(--andalus-deep);">${esc(tC("dealsTextsHead"))}</h4>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-gold btn-sm cms-live-preview-btn" data-preview-modal="modal-deals">${esc(tC("previewBtn"))}</button><button type="button" class="btn btn-outline btn-sm" data-cms-jump-tab="adm-settings">${esc(tC("openFullDeals"))}</button></div>
+        <div class="adm-u-033">
+          <h4 class="adm-u-166">${esc(tC("dealsTextsHead"))}</h4>
+          <div class="adm-u-045"><button type="button" class="btn btn-gold btn-sm cms-live-preview-btn" data-preview-modal="modal-deals">${esc(tC("previewBtn"))}</button><button type="button" class="btn btn-outline btn-sm" data-cms-jump-tab="adm-settings">${esc(tC("openFullDeals"))}</button></div>
         </div>
         ${renderTextOverrideRowsHtml(cms, "deals", fields, lang)}
       </div>
 
-      <div class="cms-card" style="margin-top:14px;">
-        <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${esc(tC("dealsStoresHead"))}</h4>
+      <div class="cms-card adm-u-323">
+        <h4 class="adm-u-027">${esc(tC("dealsStoresHead"))}</h4>
         <div class="cms-edit-box">
           <div class="form-grid-2">
             <div class="form-group"><label>${esc(tC("stName"))}</label><input type="text" id="cms-ws-name" class="form-control" value="${editObj ? esc(editObj.name) : ""}" /></div>
@@ -260,27 +260,27 @@
           <div class="form-group"><label>${esc(tC("stDesc"))} (${lang.toUpperCase()})</label><textarea id="cms-ws-desc" class="form-control" rows="2">${editObj ? esc(pickLang(editObj.desc, lang)) : ""}</textarea></div>
           <div class="form-group">
             <label>${esc(tC("stImgLbl"))}</label>
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <input type="file" id="cms-ws-img-file" accept="image/*" class="form-control" style="max-width:280px;" />
-              ${(_cmsDraftWsImg || (editObj && editObj.image)) ? `<img src="${esc((core().safeMediaUrl || (x => x))(_cmsDraftWsImg || editObj.image))}" alt="" style="width:68px;height:42px;object-fit:cover;border-radius:6px;border:1px solid #cbd7e6;" /><button type="button" class="btn btn-outline btn-sm" id="cms-ws-img-clear">${esc(tC("stImgClear"))}</button>` : ""}
+            <div class="adm-u-088">
+              <input type="file" id="cms-ws-img-file" accept="image/*" class="form-control adm-u-324" />
+              ${(_cmsDraftWsImg || (editObj && editObj.image)) ? `<img src="${esc((core().safeMediaUrl || (x => x))(_cmsDraftWsImg || editObj.image))}" alt="" class="adm-u-325" /><button type="button" class="btn btn-outline btn-sm" id="cms-ws-img-clear">${esc(tC("stImgClear"))}</button>` : ""}
             </div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div class="adm-u-196">
             <button type="button" class="btn btn-primary btn-sm" id="cms-ws-save">${editObj ? esc(tC("saveBtn")) : esc(tC("addBtn"))}</button>
             ${editObj ? `<button type="button" class="btn btn-outline btn-sm" id="cms-ws-cancel">${esc(tC("cancelBtn"))}</button>` : ""}
           </div>
         </div>
 
-        <div class="table-responsive" style="margin-top:12px;">
+        <div class="table-responsive adm-u-107">
           <table class="data-table">
             <thead><tr><th>👁️</th><th>${esc(tC("stName"))}</th><th>${esc(tC("stDesc"))}</th><th>⚙️</th></tr></thead>
             <tbody>
               ${allStores.map(st => `
                 <tr style="${st.hidden ? "opacity:0.52;" : ""}">
-                  <td style="text-align:center;"><input type="checkbox" class="cms-ws-vis" data-id="${esc(st.id)}" data-bi="${st.isBuiltin ? "1" : "0"}" ${!st.hidden ? "checked" : ""} /></td>
-                  <td><strong>${esc(st.icon || "🛒")} ${esc(st.name)}</strong> ${st.hasOverride ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}<br/><small dir="ltr" style="color:var(--ink-muted);">${esc(st.url)}</small></td>
-                  <td style="white-space:normal;min-width:200px;">${esc(pickLang(st.desc, lang))}</td>
-                  <td style="white-space:nowrap;">
+                  <td class="adm-u-020"><input type="checkbox" class="cms-ws-vis" data-id="${esc(st.id)}" data-bi="${st.isBuiltin ? "1" : "0"}" ${!st.hidden ? "checked" : ""} /></td>
+                  <td><strong>${esc(st.icon || "🛒")} ${esc(st.name)}</strong> ${st.hasOverride ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}<br/><small dir="ltr" class="adm-u-016">${esc(st.url)}</small></td>
+                  <td class="adm-u-254">${esc(pickLang(st.desc, lang))}</td>
+                  <td class="adm-u-017">
                     <button type="button" class="btn btn-outline btn-sm cms-ws-edit" data-id="${esc(st.id)}">${esc(tC("editBtn"))}</button>
                     ${st.isBuiltin && st.hasOverride ? `<button type="button" class="btn btn-outline btn-sm cms-ws-reset" data-id="${esc(st.id)}">${esc(tC("resetBtn"))}</button>` : ""}
                     ${!st.isBuiltin ? `<button type="button" class="btn btn-danger btn-sm cms-ws-del" data-id="${esc(st.id)}">${esc(tC("delBtn"))}</button>` : ""}
@@ -435,16 +435,16 @@
 
     box.innerHTML = `
       <div class="cms-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <h4 style="margin:0;color:var(--andalus-deep);">${esc(tC("hgTextsHead"))}</h4>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-gold btn-sm cms-live-preview-btn" data-preview-modal="modal-harstad-guide">${esc(tC("previewBtn"))}</button><button type="button" class="btn btn-outline btn-sm" data-cms-jump-tab="adm-settings">${esc(tC("openHalalSettings"))}</button></div>
+        <div class="adm-u-033">
+          <h4 class="adm-u-166">${esc(tC("hgTextsHead"))}</h4>
+          <div class="adm-u-045"><button type="button" class="btn btn-gold btn-sm cms-live-preview-btn" data-preview-modal="modal-harstad-guide">${esc(tC("previewBtn"))}</button><button type="button" class="btn btn-outline btn-sm" data-cms-jump-tab="adm-settings">${esc(tC("openHalalSettings"))}</button></div>
         </div>
         ${renderTextOverrideRowsHtml(cms, "harstadGuide", fields, lang)}
       </div>
 
-      <div class="cms-card" style="margin-top:14px;">
-        <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${esc(tC("hgItemsHead"))}</h4>
-        <div class="filter-pills" style="margin-bottom:12px;">
+      <div class="cms-card adm-u-323">
+        <h4 class="adm-u-027">${esc(tC("hgItemsHead"))}</h4>
+        <div class="filter-pills adm-u-156">
           <button type="button" class="filter-pill ${hgSubSec === "services" ? "active" : ""}" data-cms-hgsec="services">${esc(tC("hgSecServ"))}</button>
           <button type="button" class="filter-pill ${hgSubSec === "kids" ? "active" : ""}" data-cms-hgsec="kids">${esc(tC("hgSecKids"))}</button>
           <button type="button" class="filter-pill ${hgSubSec === "leisure" ? "active" : ""}" data-cms-hgsec="leisure">${esc(tC("hgSecLeis"))}</button>
@@ -464,22 +464,22 @@
               : `<div></div>`}
           </div>
           <div class="form-group"><label>${esc(tC("hgDesc"))} (${lang.toUpperCase()})</label><textarea id="cms-hg-desc" class="form-control" rows="2">${editItem ? esc(editItem.desc) : ""}</textarea></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div class="adm-u-196">
             <button type="button" class="btn btn-primary btn-sm" id="cms-hg-save">${editItem ? esc(tC("saveBtn")) : esc(tC("addBtn"))}</button>
             ${editItem ? `<button type="button" class="btn btn-outline btn-sm" id="cms-hg-cancel">${esc(tC("cancelBtn"))}</button>` : ""}
           </div>
         </div>` : ""}
 
-        <div class="table-responsive" style="margin-top:12px;">
+        <div class="table-responsive adm-u-107">
           <table class="data-table">
             <thead><tr><th>👁️</th><th>${esc(tC("hgTitle"))}</th><th>${esc(tC("hgDesc"))}</th><th>⚙️</th></tr></thead>
             <tbody>
               ${items.map(it => `
                 <tr style="${it.hidden ? "opacity:0.52;" : ""}">
-                  <td style="text-align:center;"><input type="checkbox" class="cms-hg-vis" data-key="${esc(it.key)}" data-bi="${it.isBuiltin ? "1" : "0"}" ${!it.hidden ? "checked" : ""} /></td>
-                  <td style="white-space:normal;min-width:160px;"><strong>${esc(it.title)}</strong> ${it.hasOverride ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}<br/><small style="color:var(--ink-muted);">${esc(it.badge || "")}</small></td>
-                  <td style="white-space:normal;min-width:210px;">${esc(it.desc)}</td>
-                  <td style="white-space:nowrap;">
+                  <td class="adm-u-020"><input type="checkbox" class="cms-hg-vis" data-key="${esc(it.key)}" data-bi="${it.isBuiltin ? "1" : "0"}" ${!it.hidden ? "checked" : ""} /></td>
+                  <td class="adm-u-021"><strong>${esc(it.title)}</strong> ${it.hasOverride ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}<br/><small class="adm-u-016">${esc(it.badge || "")}</small></td>
+                  <td class="adm-u-182">${esc(it.desc)}</td>
+                  <td class="adm-u-017">
                     <button type="button" class="btn btn-outline btn-sm cms-hg-edit" data-key="${esc(it.key)}">${esc(tC("editBtn"))}</button>
                     ${it.isBuiltin && it.hasOverride ? `<button type="button" class="btn btn-outline btn-sm cms-hg-reset" data-key="${esc(it.key)}">${esc(tC("resetBtn"))}</button>` : ""}
                     ${!it.isBuiltin ? `<button type="button" class="btn btn-danger btn-sm cms-hg-del" data-key="${esc(it.key)}">${esc(tC("delBtn"))}</button>` : ""}
@@ -635,25 +635,25 @@
 
     box.innerHTML = `
       <div class="cms-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;"><h4 style="margin:0;color:var(--andalus-deep);">${esc(tC("encTextsHead"))}</h4><button type="button" class="btn btn-gold btn-sm cms-live-preview-btn" data-preview-modal="modal-encyclopedia">${esc(tC("previewBtn"))}</button></div>
+        <div class="adm-u-033"><h4 class="adm-u-166">${esc(tC("encTextsHead"))}</h4><button type="button" class="btn btn-gold btn-sm cms-live-preview-btn" data-preview-modal="modal-encyclopedia">${esc(tC("previewBtn"))}</button></div>
         ${renderTextOverrideRowsHtml(cms, "encyclopedia", fields, lang)}
       </div>
 
-      <div class="cms-card" style="margin-top:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <h4 style="margin:0;color:var(--andalus-deep);">${esc(tC("encBuiltHead"))} (${list.length} / ${builtins.length})</h4>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-            <select id="cms-enc-cat-filter" class="form-control" style="width:auto;min-width:160px;">
+      <div class="cms-card adm-u-323">
+        <div class="adm-u-033">
+          <h4 class="adm-u-166">${esc(tC("encBuiltHead"))} (${list.length} / ${builtins.length})</h4>
+          <div class="adm-u-242">
+            <select id="cms-enc-cat-filter" class="form-control adm-u-326">
               <option value="all" ${encCatFilter === "all" ? "selected" : ""}>${esc(tC("encAllCats"))} (${builtins.length})</option>
               ${encCatsList.map(c => `<option value="${esc(c)}" ${encCatFilter === c ? "selected" : ""}>${esc(c)} (${builtins.filter(x => x.cat === c).length})</option>`).join("")}
             </select>
-            <input type="search" id="cms-enc-search" class="form-control" style="max-width:250px;" value="${esc(encQuery)}" placeholder="${esc(tC("encSearchPh"))}" />
+            <input type="search" id="cms-enc-search" class="form-control adm-u-327" value="${esc(encQuery)}" placeholder="${esc(tC("encSearchPh"))}" />
           </div>
         </div>
 
         ${editE ? `
-          <div class="cms-edit-box" style="margin-bottom:12px;">
-            <div style="font-size:0.78rem;color:#475569;margin-bottom:6px;">ID: <code>${esc(editE.id)}</code> • <code>${esc(editE.cat)}</code></div>
+          <div class="cms-edit-box adm-u-156">
+            <div class="adm-u-328">ID: <code>${esc(editE.id)}</code> • <code>${esc(editE.cat)}</code></div>
             <div class="form-group"><label>${esc(tC("hgTitle"))} (${lang.toUpperCase()})</label><input type="text" id="cms-e-title" class="form-control" value="${esc(pickLang(editEov.title || editE.title, lang))}" /></div>
             ${(editE.claim || editEov.claim) ? `<div class="form-group"><label>${esc(tC("encClaimLbl"))} (${lang.toUpperCase()})</label><textarea id="cms-e-claim" class="form-control" rows="2">${esc(pickLang(editEov.claim || editE.claim, lang))}</textarea></div>` : ""}
             <div class="form-group"><label>${esc(tC("hgDesc"))} (${lang.toUpperCase()})</label><textarea id="cms-e-body" class="form-control" rows="7">${esc(pickLang(editEov.body || editE.body, lang))}</textarea></div>
@@ -661,22 +661,22 @@
             <div class="form-group"><label>${esc(tC("encQuran"))}</label><input type="text" id="cms-e-quran" class="form-control" dir="rtl" value="${esc(editEov.quranRefs !== undefined ? editEov.quranRefs : (editE.quranRefs || ""))}" /></div>
             <div class="form-group"><label>${esc(tC("encHadith"))}</label><input type="text" id="cms-e-hadith" class="form-control" dir="rtl" value="${esc(editEov.hadithRefs !== undefined ? editEov.hadithRefs : (editE.hadithRefs || ""))}" /></div>
             <div class="form-group"><label>${esc(tC("encSources"))}</label><input type="text" id="cms-e-sources" class="form-control" value="${esc(editEov.sources !== undefined ? editEov.sources : (editE.sources || ""))}" /></div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div class="adm-u-196">
               <button type="button" class="btn btn-primary btn-sm" id="cms-e-save">${esc(tC("saveBtn"))}</button>
               <button type="button" class="btn btn-outline btn-sm" id="cms-e-cancel">${esc(tC("cancelBtn"))}</button>
             </div>
           </div>` : ""}
 
-        <div class="table-responsive" style="max-height:380px;overflow-y:auto;">
+        <div class="table-responsive adm-u-329">
           <table class="data-table">
             <thead><tr><th>👁️</th><th>#</th><th>${esc(tC("hgTitle"))}</th><th>⚙️</th></tr></thead>
             <tbody>
               ${list.map(e => `
                 <tr style="${e.hidden ? "opacity:0.52;" : ""}">
-                  <td style="text-align:center;"><input type="checkbox" class="cms-e-vis" data-id="${esc(e.id)}" ${!e.hidden ? "checked" : ""} /></td>
+                  <td class="adm-u-020"><input type="checkbox" class="cms-e-vis" data-id="${esc(e.id)}" ${!e.hidden ? "checked" : ""} /></td>
                   <td><code>${esc(e.cat)}</code></td>
-                  <td style="white-space:normal;min-width:220px;"><strong>${esc(e.icon || "📘")} ${esc(pickLang(e.title, lang))}</strong> ${e.hasOverride ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}</td>
-                  <td style="white-space:nowrap;">
+                  <td class="adm-u-235"><strong>${esc(e.icon || "📘")} ${esc(pickLang(e.title, lang))}</strong> ${e.hasOverride ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}</td>
+                  <td class="adm-u-017">
                     <button type="button" class="btn btn-outline btn-sm cms-e-edit" data-id="${esc(e.id)}">${esc(tC("editBtn"))}</button>
                     ${e.hasOverride ? `<button type="button" class="btn btn-outline btn-sm cms-e-reset" data-id="${esc(e.id)}">${esc(tC("resetBtn"))}</button>` : ""}
                   </td>
@@ -686,8 +686,8 @@
         </div>
       </div>
 
-      <div class="cms-card" style="margin-top:14px;">
-        <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${esc(tC("enumHead"))}</h4>
+      <div class="cms-card adm-u-323">
+        <h4 class="adm-u-027">${esc(tC("enumHead"))}</h4>
         <div class="cms-edit-box">
           <div class="form-grid-2">
             <div class="form-group"><label>${esc(tC("enumCode"))}</label><input type="text" id="cms-en-code" class="form-control" value="${editEn ? esc(editEn.code) : ""}" /></div>
@@ -700,22 +700,22 @@
             </div>
           </div>
           <div class="form-group"><label>${esc(tC("enumInfo"))} (${lang.toUpperCase()})</label><textarea id="cms-en-info" class="form-control" rows="2">${editEn ? esc(pickLang(editEn.info, lang)) : ""}</textarea></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div class="adm-u-196">
             <button type="button" class="btn btn-primary btn-sm" id="cms-en-save">${editEn ? esc(tC("saveBtn")) : esc(tC("addBtn"))}</button>
             ${editEn ? `<button type="button" class="btn btn-outline btn-sm" id="cms-en-cancel">${esc(tC("cancelBtn"))}</button>` : ""}
           </div>
         </div>
-        <div class="table-responsive" style="margin-top:10px;">
+        <div class="table-responsive adm-u-134">
           <table class="data-table">
             <thead><tr><th>👁️</th><th>${esc(tC("enumCode"))}</th><th>${esc(tC("enumStatus"))}</th><th>${esc(tC("enumInfo"))}</th><th>⚙️</th></tr></thead>
             <tbody>
               ${allEnums.map(en => `
                 <tr style="${en.hidden ? "opacity:0.52;" : ""}">
-                  <td style="text-align:center;"><input type="checkbox" class="cms-en-vis" data-key="${esc(en.key)}" data-bi="${en.isBuiltin ? "1" : "0"}" ${!en.hidden ? "checked" : ""} /></td>
+                  <td class="adm-u-020"><input type="checkbox" class="cms-en-vis" data-key="${esc(en.key)}" data-bi="${en.isBuiltin ? "1" : "0"}" ${!en.hidden ? "checked" : ""} /></td>
                   <td><strong>${esc(en.code)}</strong> ${en.hasOverride ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}</td>
                   <td>${en.status === "halal" ? esc(tC("stHalal")) : (en.status === "avoid" ? esc(tC("stAvoid")) : esc(tC("stCheck")))}</td>
-                  <td style="white-space:normal;min-width:190px;">${esc(pickLang(en.info, lang))}</td>
-                  <td style="white-space:nowrap;">
+                  <td class="adm-u-019">${esc(pickLang(en.info, lang))}</td>
+                  <td class="adm-u-017">
                     <button type="button" class="btn btn-outline btn-sm cms-en-edit" data-key="${esc(en.key)}">${esc(tC("editBtn"))}</button>
                     ${en.isBuiltin && en.hasOverride ? `<button type="button" class="btn btn-outline btn-sm cms-en-reset" data-key="${esc(en.key)}">${esc(tC("resetBtn"))}</button>` : ""}
                     ${!en.isBuiltin ? `<button type="button" class="btn btn-danger btn-sm cms-en-del" data-key="${esc(en.key)}">${esc(tC("delBtn"))}</button>` : ""}
@@ -880,16 +880,16 @@
 
     box.innerHTML = `
       <div class="cms-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;"><h4 style="margin:0;color:var(--andalus-deep);">${esc(tC("igTextsHead"))}</h4><button type="button" class="btn btn-gold btn-sm cms-live-preview-btn" data-preview-modal="modal-encyclopedia" data-preview-guide="islam">${esc(tC("previewBtn"))}</button></div>
+        <div class="adm-u-033"><h4 class="adm-u-166">${esc(tC("igTextsHead"))}</h4><button type="button" class="btn btn-gold btn-sm cms-live-preview-btn" data-preview-modal="modal-encyclopedia" data-preview-guide="islam">${esc(tC("previewBtn"))}</button></div>
         <div class="cms-fields-stack">
           ${uiFields.map((f) => {
             const curVal = (uiOv[f.key] && pickLang(uiOv[f.key], lang)) || f.defVal || "";
             const hasOv = Boolean(uiOv[f.key] && Object.keys(uiOv[f.key]).length);
             return `
               <div class="cms-field-row">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
-                  <label style="font-weight:700;font-size:0.84rem;color:var(--andalus-deep);">${esc(f.label)} (${lang.toUpperCase()}) ${hasOv ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}</label>
-                  <div style="display:flex;gap:5px;">
+                <div class="adm-u-330">
+                  <label class="adm-u-331">${esc(f.label)} (${lang.toUpperCase()}) ${hasOv ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}</label>
+                  <div class="adm-u-332">
                     <button type="button" class="btn btn-primary btn-sm cms-ig-ui-save" data-ig-key="${esc(f.key)}">${esc(tC("saveBtn"))}</button>
                     ${hasOv ? `<button type="button" class="btn btn-outline btn-sm cms-ig-ui-reset" data-ig-key="${esc(f.key)}">${esc(tC("resetBtn"))}</button>` : ""}
                   </div>
@@ -902,8 +902,8 @@
         </div>
       </div>
 
-      <div class="cms-card" style="margin-top:14px;">
-        <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${esc(tC("igImgsHead"))}</h4>
+      <div class="cms-card adm-u-323">
+        <h4 class="adm-u-027">${esc(tC("igImgsHead"))}</h4>
         <div class="form-grid-2">
           ${[
             ["islamWelcome", tC("igImgWelcome"), "images/guides/islam-welcome.webp"],
@@ -913,11 +913,11 @@
           ].map(([ik, ilbl, defP]) => {
             const curI = (gOv.images && gOv.images[ik]) || "";
             return `
-              <div class="form-group" style="border:1px solid #e2e8f0;border-radius:10px;padding:9px;background:#fafcff;">
-                <label style="font-weight:700;font-size:0.82rem;">${esc(ilbl)} ${curI ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}</label>
-                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:5px;">
-                  <img src="${esc((core().safeMediaUrl || (x => x))(curI || defP))}" alt="" style="width:72px;height:48px;object-fit:cover;border-radius:6px;border:1px solid #cbd7e6;" />
-                  <input type="file" class="form-control cms-ig-global-img" data-img-key="${ik}" accept="image/*" style="max-width:210px;font-size:0.78rem;" />
+              <div class="form-group adm-u-333">
+                <label class="adm-u-058">${esc(ilbl)} ${curI ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}</label>
+                <div class="adm-u-334">
+                  <img src="${esc((core().safeMediaUrl || (x => x))(curI || defP))}" alt="" class="adm-u-335" />
+                  <input type="file" class="form-control cms-ig-global-img adm-u-336" data-img-key="${ik}" accept="image/*" />
                   ${curI ? `<button type="button" class="btn btn-outline btn-sm cms-ig-global-img-clr" data-img-key="${ik}">${esc(tC("resetBtn"))}</button>` : ""}
                 </div>
               </div>`;
@@ -925,23 +925,23 @@
         </div>
       </div>
 
-            <div class="cms-card" style="margin-top:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <h4 style="margin:0;color:var(--andalus-deep);">${esc(tC("igStepsHead"))}</h4>
-          <div class="filter-pills" style="margin:0;">
+            <div class="cms-card adm-u-323">
+        <div class="adm-u-033">
+          <h4 class="adm-u-166">${esc(tC("igStepsHead"))}</h4>
+          <div class="filter-pills adm-u-085">
             <button type="button" class="filter-pill ${igSubKind === "wudu" ? "active" : ""}" data-ig-kind-tab="wudu">${esc(tC("igTabWudu"))}</button>
             <button type="button" class="filter-pill ${igSubKind === "prayer" ? "active" : ""}" data-ig-kind-tab="prayer">${esc(tC("igTabPrayer"))}</button>
           </div>
         </div>
 
         ${editSt ? `
-          <div class="cms-edit-box" style="margin-bottom:12px;">
-            <div style="font-size:0.8rem;color:#475569;margin-bottom:6px;"><strong>#${esc(editSt.num)}</strong> • <code>${esc(igSubKind)}</code></div>
+          <div class="cms-edit-box adm-u-156">
+            <div class="adm-u-337"><strong>#${esc(editSt.num)}</strong> • <code>${esc(igSubKind)}</code></div>
             <div class="form-group">
               <label>${esc(tC("igStepImgLbl"))}</label>
-              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                <img src="${esc((core().safeMediaUrl || (x => x))(_cmsDraftIgStImg === "__CLEAR__" ? editSt.img : (_cmsDraftIgStImg || editStOv.img || editSt.img)))}" alt="" style="width:92px;height:56px;object-fit:cover;border-radius:7px;border:1px solid #cbd7e6;" />
-                <input type="file" id="cms-ig-st-img-file" accept="image/*" class="form-control" style="max-width:260px;" />
+              <div class="adm-u-088">
+                <img src="${esc((core().safeMediaUrl || (x => x))(_cmsDraftIgStImg === "__CLEAR__" ? editSt.img : (_cmsDraftIgStImg || editStOv.img || editSt.img)))}" alt="" class="adm-u-338" />
+                <input type="file" id="cms-ig-st-img-file" accept="image/*" class="form-control adm-u-315" />
                 ${(editStOv.img || (_cmsDraftIgStImg && _cmsDraftIgStImg !== "__CLEAR__")) ? `<button type="button" class="btn btn-outline btn-sm" id="cms-ig-st-img-clear">${esc(tC("stImgClear"))}</button>` : ""}
               </div>
             </div>
@@ -956,7 +956,7 @@
               <div class="form-group"><label>${esc(tC("igProofLbl"))}</label><input type="text" id="cms-ig-st-proof" class="form-control" dir="rtl" value="${esc(editSt.proof || "")}" /></div>
               <div class="form-group"><label>${esc(tC("igSourceLbl"))}</label><input type="text" id="cms-ig-st-source" class="form-control" value="${esc(editSt.source || "")}" /></div>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div class="adm-u-196">
               <button type="button" class="btn btn-primary btn-sm" id="cms-ig-st-save">${esc(tC("saveBtn"))}</button>
               <button type="button" class="btn btn-outline btn-sm" id="cms-ig-st-cancel">${esc(tC("cancelBtn"))}</button>
             </div>
@@ -969,9 +969,9 @@
               ${stepsList.map(st => `
                 <tr>
                   <td><strong>${esc(st.num)}</strong></td>
-                  <td style="white-space:normal;min-width:200px;"><strong>${esc(pickLang(st.title, lang))}</strong> ${st.hasOverride ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}</td>
-                  <td dir="rtl" style="white-space:normal;max-width:200px;font-size:0.84rem;">${esc(st.arabic || "—")}</td>
-                  <td style="white-space:nowrap;">
+                  <td class="adm-u-254"><strong>${esc(pickLang(st.title, lang))}</strong> ${st.hasOverride ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}</td>
+                  <td dir="rtl" class="adm-u-339">${esc(st.arabic || "—")}</td>
+                  <td class="adm-u-017">
                     <button type="button" class="btn btn-outline btn-sm cms-ig-st-edit" data-num="${esc(st.num)}">${esc(tC("editBtn"))}</button>
                     ${st.hasOverride ? `<button type="button" class="btn btn-outline btn-sm cms-ig-st-reset" data-num="${esc(st.num)}">${esc(tC("resetBtn"))}</button>` : ""}
                   </td>
@@ -1101,7 +1101,7 @@
     }
 
     const safeUrl = core().safeMediaUrl || ((x) => x);
-    const curLogo = cms.brandLogo ? safeUrl(cms.brandLogo) : "images/logo-main.png?v=12.21";
+    const curLogo = cms.brandLogo ? safeUrl(cms.brandLogo) : "images/logo-main.png?v=12.23";
     const privDef = (window.NKS_PRIVACY_HTML && (window.NKS_PRIVACY_HTML[lang] || window.NKS_PRIVACY_HTML.nb)) || "";
     const privCur = (cms.privacyHtml && pickLang(cms.privacyHtml, lang)) || privDef;
     const hasPrivOv = Boolean(cms.privacyHtml && Object.keys(cms.privacyHtml).length);
@@ -1173,32 +1173,32 @@
     box.innerHTML = `
       <!-- 1. Brand Logo -->
       <div class="cms-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;"><h4 style="margin:0;color:var(--andalus-deep);">${esc(tC("logoHead"))}</h4><button type="button" class="btn btn-gold btn-sm cms-live-preview-btn" data-preview-modal="modal-about">${esc(tC("previewBtn"))}</button></div>
-        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-          <img src="${esc(curLogo)}" alt="Logo" style="width:68px;height:68px;object-fit:contain;border-radius:12px;border:1.5px solid #c99738;background:#fff;padding:4px;" />
-          <label class="btn btn-primary btn-sm" style="margin:0;cursor:pointer;">${esc(tC("logoUpload"))}<input type="file" id="cms-brand-logo-file" accept="image/*" style="display:none;" /></label>
+        <div class="adm-u-033"><h4 class="adm-u-166">${esc(tC("logoHead"))}</h4><button type="button" class="btn btn-gold btn-sm cms-live-preview-btn" data-preview-modal="modal-about">${esc(tC("previewBtn"))}</button></div>
+        <div class="adm-u-340">
+          <img src="${esc(curLogo)}" alt="Logo" class="adm-u-341" />
+          <label class="btn btn-primary btn-sm adm-u-311">${esc(tC("logoUpload"))}<input type="file" id="cms-brand-logo-file" accept="image/*" class="adm-u-008" /></label>
           ${cms.brandLogo ? `<button type="button" class="btn btn-outline btn-sm" id="cms-brand-logo-reset">${esc(tC("logoReset"))}</button>` : ""}
         </div>
       </div>
 
       <!-- 2. GDPR Privacy Policy -->
-      <div class="cms-card" style="margin-top:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
-          <h4 style="margin:0;color:var(--andalus-deep);">${esc(tC("privHead"))} (${lang.toUpperCase()}) ${hasPrivOv ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}</h4>
-          <div style="display:flex;gap:6px;">
+      <div class="cms-card adm-u-323">
+        <div class="adm-u-342">
+          <h4 class="adm-u-166">${esc(tC("privHead"))} (${lang.toUpperCase()}) ${hasPrivOv ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}</h4>
+          <div class="adm-u-186">
             <button type="button" class="btn btn-gold btn-sm cms-live-preview-btn" data-preview-modal="modal-privacy">${esc(tC("previewBtn"))}</button><button type="button" class="btn btn-primary btn-sm" id="cms-priv-save">${esc(tC("saveBtn"))}</button>
             ${hasPrivOv ? `<button type="button" class="btn btn-outline btn-sm" id="cms-priv-reset">${esc(tC("resetBtn"))}</button>` : ""}
           </div>
         </div>
-        <p style="font-size:0.8rem;color:var(--ink-muted);margin:0 0 8px;">${esc(tC("privHint"))}</p>
+        <p class="adm-u-343">${esc(tC("privHint"))}</p>
         <textarea id="cms-priv-txt" class="form-control" rows="8">${esc(privCur)}</textarea>
       </div>
 
       <!-- 3. Janazah & Burial Guide Texts + Procedural Steps -->
-      <div class="cms-card" style="margin-top:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;"><h4 style="margin:0;color:var(--andalus-deep);">${esc(tC("jzHead"))}</h4><button type="button" class="btn btn-gold btn-sm cms-live-preview-btn" data-preview-modal="modal-janazah">${esc(tC("previewBtn"))}</button></div>
+      <div class="cms-card adm-u-323">
+        <div class="adm-u-033"><h4 class="adm-u-166">${esc(tC("jzHead"))}</h4><button type="button" class="btn btn-gold btn-sm cms-live-preview-btn" data-preview-modal="modal-janazah">${esc(tC("previewBtn"))}</button></div>
         ${renderTextOverrideRowsHtml(cms, "janazah", jzFields, lang)}
-        <h5 style="margin:14px 0 8px;color:var(--andalus-deep);">${esc(tC("jzStepsLbl"))} (${jzSteps.length})</h5>
+        <h5 class="adm-u-344">${esc(tC("jzStepsLbl"))} (${jzSteps.length})</h5>
         <div class="cms-fields-stack">
           ${jzSteps.map((st, idx) => {
             const ov = jzStepOv[String(idx)] || {};
@@ -1206,15 +1206,15 @@
             const curD = (ov.d && pickLang(ov.d, lang)) || st.d || "";
             const hasO = Boolean(ov.t || ov.d);
             return `
-              <div class="cms-field-row" style="border:1px solid #e2e8f0;border-radius:9px;padding:9px;background:#fafcff;">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;">
-                  <strong style="font-size:0.84rem;color:var(--andalus-deep);">#${idx + 1} (${lang.toUpperCase()}) ${hasO ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}</strong>
-                  <div style="display:flex;gap:5px;">
+              <div class="cms-field-row adm-u-345">
+                <div class="adm-u-346">
+                  <strong class="adm-u-347">#${idx + 1} (${lang.toUpperCase()}) ${hasO ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}</strong>
+                  <div class="adm-u-332">
                     <button type="button" class="btn btn-primary btn-sm cms-jz-st-save" data-idx="${idx}">${esc(tC("saveBtn"))}</button>
                     ${hasO ? `<button type="button" class="btn btn-outline btn-sm cms-jz-st-reset" data-idx="${idx}">${esc(tC("resetBtn"))}</button>` : ""}
                   </div>
                 </div>
-                <input type="text" class="form-control cms-jz-st-t" data-idx="${idx}" value="${esc(curT)}" style="margin-bottom:5px;" />
+                <input type="text" class="form-control cms-jz-st-t adm-u-348" data-idx="${idx}" value="${esc(curT)}" />
                 <textarea class="form-control cms-jz-st-d" data-idx="${idx}" rows="2">${esc(curD)}</textarea>
               </div>`;
           }).join("")}
@@ -1222,32 +1222,32 @@
       </div>
 
       <!-- 4. Zakat, Recurring Donate, Contact & Membership Guidance Texts -->
-      <div class="cms-card" style="margin-top:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;"><h4 style="margin:0;color:var(--andalus-deep);">${esc(tC("svcHead"))}</h4><div style="display:flex;gap:5px;flex-wrap:wrap;"><button type="button" class="btn btn-outline btn-sm cms-live-preview-btn" data-preview-modal="modal-zakat">🧮 ${esc(tC("previewBtn"))}</button><button type="button" class="btn btn-outline btn-sm cms-live-preview-btn" data-preview-modal="modal-donate">💛 ${esc(tC("previewBtn"))}</button><button type="button" class="btn btn-outline btn-sm cms-live-preview-btn" data-preview-modal="modal-contact">✉️ ${esc(tC("previewBtn"))}</button><button type="button" class="btn btn-outline btn-sm cms-live-preview-btn" data-preview-modal="modal-membership">🔐 ${esc(tC("previewBtn"))}</button></div></div>
+      <div class="cms-card adm-u-323">
+        <div class="adm-u-033"><h4 class="adm-u-166">${esc(tC("svcHead"))}</h4><div class="adm-u-349"><button type="button" class="btn btn-outline btn-sm cms-live-preview-btn" data-preview-modal="modal-zakat">🧮 ${esc(tC("previewBtn"))}</button><button type="button" class="btn btn-outline btn-sm cms-live-preview-btn" data-preview-modal="modal-donate">💛 ${esc(tC("previewBtn"))}</button><button type="button" class="btn btn-outline btn-sm cms-live-preview-btn" data-preview-modal="modal-contact">✉️ ${esc(tC("previewBtn"))}</button><button type="button" class="btn btn-outline btn-sm cms-live-preview-btn" data-preview-modal="modal-membership">🔐 ${esc(tC("previewBtn"))}</button></div></div>
         ${renderTextOverrideRowsHtml(cms, "zakatPage", zkFields, lang)}
-        <hr style="margin:12px 0;border:none;border-top:1px dashed #cbd7e6;" />
+        <hr class="adm-u-350" />
         ${renderTextOverrideRowsHtml(cms, "donateRecurring", drFields, lang)}
-        <hr style="margin:12px 0;border:none;border-top:1px dashed #cbd7e6;" />
+        <hr class="adm-u-350" />
         ${renderTextOverrideRowsHtml(cms, "contactPage", ctFields, lang)}
-        <hr style="margin:12px 0;border:none;border-top:1px dashed #cbd7e6;" />
+        <hr class="adm-u-350" />
         ${renderTextOverrideRowsHtml(cms, "membershipPortal", mpFields, lang)}
       </div>
 
       <!-- 5. Official Bylaws (Super-Admin Only) -->
-      <div class="cms-card" style="margin-top:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;"><h4 style="margin:0;color:var(--andalus-deep);">${esc(tC("bylHead"))}</h4><button type="button" class="btn btn-gold btn-sm cms-live-preview-btn" data-preview-modal="modal-bylaws">${esc(tC("previewBtn"))}</button></div>
-        ${!isSuper ? `<div class="alert-box alert-warn" style="margin:0;">${esc(tC("bylLock"))}</div>` : `
+      <div class="cms-card adm-u-323">
+        <div class="adm-u-033"><h4 class="adm-u-166">${esc(tC("bylHead"))}</h4><button type="button" class="btn btn-gold btn-sm cms-live-preview-btn" data-preview-modal="modal-bylaws">${esc(tC("previewBtn"))}</button></div>
+        ${!isSuper ? `<div class="alert-box alert-warn adm-u-085">${esc(tC("bylLock"))}</div>` : `
           <div class="form-group">
-            <label style="font-weight:700;">${esc(tC("bylChapLbl"))}</label>
-            <select id="cms-byl-chap-sel" class="form-control" style="max-width:460px;">
+            <label class="adm-u-038">${esc(tC("bylChapLbl"))}</label>
+            <select id="cms-byl-chap-sel" class="form-control adm-u-351">
               ${bylChapters.map(ch => `<option value="${esc(String(ch.roman || ch.num))}" ${String(ch.roman || ch.num) === chKey ? "selected" : ""}>${["ar","ur","fa","ps"].includes(lang) ? "\u200F" : ""}${esc(ch.title)}</option>`).join("")}
             </select>
           </div>
           ${activeCh ? `
-            <div class="cms-field-row" style="margin-bottom:10px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
-                <label style="font-weight:700;font-size:0.84rem;">${esc(tC("bylChapTitle"))} (${lang.toUpperCase()}) ${chOv.title ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}</label>
-                <div style="display:flex;gap:5px;">
+            <div class="cms-field-row adm-u-239">
+              <div class="adm-u-330">
+                <label class="adm-u-352">${esc(tC("bylChapTitle"))} (${lang.toUpperCase()}) ${chOv.title ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}</label>
+                <div class="adm-u-332">
                   <button type="button" class="btn btn-primary btn-sm" id="cms-byl-title-save">${esc(tC("saveBtn"))}</button>
                   ${chOv.title ? `<button type="button" class="btn btn-outline btn-sm" id="cms-byl-title-reset">${esc(tC("resetBtn"))}</button>` : ""}
                 </div>
@@ -1260,9 +1260,9 @@
                 const curTxt = (cOv && pickLang(cOv, lang)) || cl.text || "";
                 return `
                   <div class="cms-field-row">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
-                      <label style="font-weight:700;font-size:0.83rem;">${esc(tC("bylClauseLbl"))} #${esc(cl.num)} (${lang.toUpperCase()}) ${cOv ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}</label>
-                      <div style="display:flex;gap:5px;">
+                    <div class="adm-u-330">
+                      <label class="adm-u-353">${esc(tC("bylClauseLbl"))} #${esc(cl.num)} (${lang.toUpperCase()}) ${cOv ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}</label>
+                      <div class="adm-u-332">
                         <button type="button" class="btn btn-primary btn-sm cms-byl-cl-save" data-cl="${esc(cl.num)}">${esc(tC("saveBtn"))}</button>
                         ${cOv ? `<button type="button" class="btn btn-outline btn-sm cms-byl-cl-reset" data-cl="${esc(cl.num)}">${esc(tC("resetBtn"))}</button>` : ""}
                       </div>
@@ -1433,12 +1433,12 @@
 
     box.innerHTML = `
       <div class="cms-card">
-        <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${esc(tC("glHead"))}</h4>
-        <input type="search" id="cms-gl-search" class="form-control" style="margin-bottom:10px;" value="${esc(globalQuery)}" placeholder="${esc(tC("glSearchPh"))}" />
-        <div class="filter-pills" style="margin-bottom:10px;">
+        <h4 class="adm-u-027">${esc(tC("glHead"))}</h4>
+        <input type="search" id="cms-gl-search" class="form-control adm-u-239" value="${esc(globalQuery)}" placeholder="${esc(tC("glSearchPh"))}" />
+        <div class="filter-pills adm-u-239">
           ${groups.map(g => `<button type="button" class="filter-pill ${globalSecFilter === g ? "active" : ""}" data-cms-glgrp="${g}">${g === "all" ? esc(tC("glFilterAll")) : esc(tC("grp_" + g))}</button>`).join("")}
         </div>
-        <p style="font-size:0.82rem;color:var(--ink-muted);margin:0 0 10px;">${esc(showingTxt)}</p>
+        <p class="adm-u-354">${esc(showingTxt)}</p>
         ${shown.map(f => renderTextOverrideRowsHtml(cms, f.sec, [f], lang)).join("")}
       </div>`;
 
@@ -1474,22 +1474,22 @@
 
     box.innerHTML = `
       <div class="cms-top-banner">
-        <h4 style="margin:0 0 6px;color:var(--andalus-deep);">${esc(tC("head"))}</h4>
-        <p style="margin:0 0 10px;font-size:0.84rem;color:var(--ink-muted);line-height:1.6;">${esc(tC("intro"))}</p>
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-          <label style="display:inline-flex;align-items:center;gap:7px;font-size:0.84rem;font-weight:800;color:var(--andalus-deep);cursor:pointer;">
+        <h4 class="adm-u-205">${esc(tC("head"))}</h4>
+        <p class="adm-u-355">${esc(tC("intro"))}</p>
+        <div class="adm-u-356">
+          <label class="adm-u-357">
             <input type="checkbox" id="cms-auto-tr-chk" checked />
             <span>${esc(tC("autoTrLbl"))}</span>
           </label>
           ${typeof c.isSuperAdmin === "function" && c.isSuperAdmin() ? `
-            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <div class="adm-u-242">
               <button type="button" class="btn btn-outline btn-sm" id="btn-cms-export-json">${esc(tC("exportCmsBtn"))}</button>
-              <label class="btn btn-outline btn-sm" style="margin:0;cursor:pointer;">${esc(tC("importCmsBtn"))}<input type="file" id="inp-cms-import-json" accept="application/json,.json" style="display:none;" /></label>
+              <label class="btn btn-outline btn-sm adm-u-311">${esc(tC("importCmsBtn"))}<input type="file" id="inp-cms-import-json" accept="application/json,.json" class="adm-u-008" /></label>
             </div>` : ""}
         </div>
       </div>
 
-      <div class="filter-pills" style="margin:12px 0;">
+      <div class="filter-pills adm-u-245">
         <button type="button" class="filter-pill ${cmsSubTab === "deals" ? "active" : ""}" data-cms-sub="deals">${esc(tC("stDeals"))}</button>
         <button type="button" class="filter-pill ${cmsSubTab === "guide" ? "active" : ""}" data-cms-sub="guide">${esc(tC("stGuide"))}</button>
         <button type="button" class="filter-pill ${cmsSubTab === "encyclopedia" ? "active" : ""}" data-cms-sub="encyclopedia">${esc(tC("stEnc"))}</button>

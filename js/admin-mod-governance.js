@@ -151,13 +151,13 @@
       const isExp = Boolean(d && d.active !== false && typeof d.endDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.endDate) && d.endDate < todayIsoDeals);
       return `
       <tr style="${(d.visible === false || d.active === false) ? "opacity:0.55;" : ""}">
-        <td style="white-space:normal;min-width:170px;">
-          ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-dl-chk" data-id="${d.id}" ${d.visible !== false && d.active !== false ? "checked" : ""} title="${escapeHtml(tMain("visToggleTitle") || "")}" style="width:15px;height:15px;accent-color:#0f513d;vertical-align:middle;margin-inline-end:6px;cursor:pointer;" />` : ""}
-          <strong>${escapeHtml(d.storeName || "")}</strong>${d.badge ? ` <span style="background:#0b2239;color:#f6dc9b;border-radius:99px;padding:1px 7px;font-size:0.72rem;font-weight:700;">${escapeHtml(d.badge)}</span>` : ""}${isExp ? ` <span style="background:#fef2f2;color:#991b1b;border:1px solid #fecaca;border-radius:99px;padding:1px 7px;font-size:0.7rem;font-weight:800;">${escapeHtml(dlExpUi.badge)}</span>` : ""}
-          <br/><small style="color:var(--ink-muted);">${escapeHtml(pickLang(d.title, lang))}</small>
+        <td class="adm-u-012">
+          ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-dl-chk adm-u-013" data-id="${d.id}" ${d.visible !== false && d.active !== false ? "checked" : ""} title="${escapeHtml(tMain("visToggleTitle") || "")}" />` : ""}
+          <strong>${escapeHtml(d.storeName || "")}</strong>${d.badge ? ` <span class="adm-u-014">${escapeHtml(d.badge)}</span>` : ""}${isExp ? ` <span class="adm-u-015">${escapeHtml(dlExpUi.badge)}</span>` : ""}
+          <br/><small class="adm-u-016">${escapeHtml(pickLang(d.title, lang))}</small>
         </td>
-        <td style="white-space:nowrap;">${escapeHtml(d.startDate || "—")} → ${escapeHtml(d.endDate || "—")}</td>
-        <td style="white-space:nowrap;">
+        <td class="adm-u-017">${escapeHtml(d.startDate || "—")} → ${escapeHtml(d.endDate || "—")}</td>
+        <td class="adm-u-017">
           <button type="button" class="btn btn-outline btn-sm adm-edit-dl" data-id="${d.id}">${escapeHtml(tMain("btnEdit"))}</button>
           <button type="button" class="btn btn-outline btn-sm adm-tog-dl" data-id="${d.id}">${d.active !== false ? "⏸️" : "▶️"}</button>
           <button type="button" class="btn btn-danger btn-sm adm-del-dl" data-id="${d.id}">${escapeHtml(tMain("btnDelete"))}</button>
@@ -354,12 +354,12 @@
     const CML = CT_MAIL_LS_ADM[lang] || CT_MAIL_LS_ADM.nb;
     const lsRows = customLeisure.map(ls => `
       <tr style="${ls.visible === false ? "opacity:0.55;" : ""}">
-        <td style="white-space:normal;min-width:170px;">
-          ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-ls-chk" data-id="${ls.id}" ${ls.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}
-          <strong>${escapeHtml(ls.name || "")}</strong>${ls.address ? `<br/><small style="color:var(--ink-muted);">${escapeHtml(ls.address)}</small>` : ""}
+        <td class="adm-u-012">
+          ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-ls-chk adm-u-018" data-id="${ls.id}" ${ls.visible !== false ? "checked" : ""} title="👁️" />` : ""}
+          <strong>${escapeHtml(ls.name || "")}</strong>${ls.address ? `<br/><small class="adm-u-016">${escapeHtml(ls.address)}</small>` : ""}
         </td>
         <td>${escapeHtml(ls.cat === "beach" ? CML.lsCatBeach : (ls.cat === "kids" ? CML.lsCatKids : CML.lsCatPark))}</td>
-        <td style="white-space:nowrap;">
+        <td class="adm-u-017">
           <button type="button" class="btn btn-outline btn-sm adm-edit-ls" data-id="${ls.id}">${escapeHtml(tMain("btnEdit"))}</button>
           <button type="button" class="btn btn-danger btn-sm adm-del-ls" data-id="${ls.id}">${escapeHtml(tMain("btnDelete"))}</button>
         </td>
@@ -573,12 +573,12 @@
     const encUiCats = (window.NKS_ENCYCLOPEDIA_UI && window.NKS_ENCYCLOPEDIA_UI[lang] && window.NKS_ENCYCLOPEDIA_UI[lang].cats) || { foundations: "Foundations & Tawhid", north_norway: "Nord-Norge", islam_pillars: "Islam", iman_pillars: "Iman", worship: "Worship", family_ethics: "Family" };
     const encRows = customEncList.map(e => `
       <tr style="${e.visible === false ? "opacity:0.55;" : ""}">
-        <td style="white-space:normal;min-width:190px;">
-          ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-enc-chk" data-id="${e.id}" ${e.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}
+        <td class="adm-u-019">
+          ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-enc-chk adm-u-018" data-id="${e.id}" ${e.visible !== false ? "checked" : ""} title="👁️" />` : ""}
           <strong>${escapeHtml(pickLang(e.title, lang))}</strong>
         </td>
         <td>${escapeHtml(encUiCats[e.cat] || e.cat)}</td>
-        <td style="white-space:nowrap;">
+        <td class="adm-u-017">
           <button type="button" class="btn btn-outline btn-sm adm-edit-enc" data-id="${e.id}">${escapeHtml(tMain("btnEdit"))}</button>
           <button type="button" class="btn btn-danger btn-sm adm-del-enc" data-id="${e.id}">${escapeHtml(tMain("btnDelete"))}</button>
         </td>
@@ -599,10 +599,10 @@
       const pct = c.targetNok > 0 ? Math.min(100, Math.round(((Number(c.raisedNok) || 0) / Number(c.targetNok)) * 100)) : 0;
       return `
         <tr>
-          <td style="white-space:normal;min-width:170px;"><strong>${escapeHtml(pickLang(c.title, lang))}</strong></td>
-          <td dir="ltr" style="white-space:nowrap;">${Number(c.raisedNok || 0).toLocaleString()} / ${Number(c.targetNok || 0).toLocaleString()} NOK (${pct}%)</td>
-          <td style="text-align:center;">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-camp-chk" data-id="${c.id}" ${c.active !== false ? "checked" : ""} title="👁️" />` : (c.active !== false ? "✅" : "⏸️")}</td>
-          <td style="white-space:nowrap;">
+          <td class="adm-u-012"><strong>${escapeHtml(pickLang(c.title, lang))}</strong></td>
+          <td dir="ltr" class="adm-u-017">${Number(c.raisedNok || 0).toLocaleString()} / ${Number(c.targetNok || 0).toLocaleString()} NOK (${pct}%)</td>
+          <td class="adm-u-020">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-camp-chk" data-id="${c.id}" ${c.active !== false ? "checked" : ""} title="👁️" />` : (c.active !== false ? "✅" : "⏸️")}</td>
+          <td class="adm-u-017">
             <button type="button" class="btn btn-outline btn-sm adm-edit-camp" data-id="${c.id}">${escapeHtml(tMain("btnEdit"))}</button>
             <button type="button" class="btn btn-outline btn-sm adm-tog-camp" data-id="${c.id}">${c.active !== false ? "⏸️" : "▶️"}</button>
             <button type="button" class="btn btn-danger btn-sm adm-del-camp" data-id="${c.id}">${escapeHtml(tMain("btnDelete"))}</button>
@@ -612,9 +612,9 @@
 
     const halalRows = halalList.map(h => `
       <tr style="${h.visible === false ? "opacity:0.55;" : ""}">
-        <td style="white-space:normal;min-width:160px;">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-hl-chk" data-id="${h.id}" ${h.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}<strong>${escapeHtml(h.name)}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(h.address || "")}</small></td>
+        <td class="adm-u-021">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-hl-chk adm-u-018" data-id="${h.id}" ${h.visible !== false ? "checked" : ""} title="👁️" />` : ""}<strong>${escapeHtml(h.name)}</strong><br/><small class="adm-u-016">${escapeHtml(h.address || "")}</small></td>
         <td>${escapeHtml(h.type === "restaurant" ? CTA.hTypeRes : (h.type === "other" ? CTA.hTypeOth : CTA.hTypeGro))}</td>
-        <td style="white-space:nowrap;">
+        <td class="adm-u-017">
           <button type="button" class="btn btn-outline btn-sm adm-edit-halal" data-id="${h.id}">${escapeHtml(tMain("btnEdit"))}</button>
           <button type="button" class="btn btn-danger btn-sm adm-del-halal" data-id="${h.id}">${escapeHtml(tMain("btnDelete"))}</button>
         </td>
@@ -624,14 +624,14 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=12.22" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=12.23" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
         <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
-        <td>${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-bd-chk" data-id="${b.id}" ${b.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="👁️" />` : ""}<strong>${escapeHtml(pickLang(b.name, lang))}</strong> <span class="board-type-pill ${isDep ? "is-deputy" : "is-regular"}" style="font-size:0.7rem;padding:1px 7px;margin-inline-start:4px;">${_admIco3d(isDep ? "dsb-shield" : "member")}<span>${escapeHtml(ext9(isDep ? "bmDepTag" : "bmRegTag", lang))}</span></span></td>
-        <td>${escapeHtml(pickLang(b.roleBadge, lang))}${(() => { const cm = b.committeeKey ? getBoardCommitteeByKey(b.committeeKey) : null; return cm ? `<div style="margin-top:3px;"><span style="display:inline-flex;align-items:center;gap:4px;font-size:0.72rem;font-weight:700;padding:2px 8px;border-radius:99px;background:#fef8e7;color:#78350f;border:1px solid #e5c166;">${_admIco3d(cm.iconKey || "bylaws")}<span>${cm.num}. ${escapeHtml(pickLang(cm.name, lang))}</span></span></div>` : ""; })()}</td>
+        <td>${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-bd-chk adm-u-018" data-id="${b.id}" ${b.visible !== false ? "checked" : ""} title="👁️" />` : ""}<strong>${escapeHtml(pickLang(b.name, lang))}</strong> <span class="board-type-pill ${isDep ? "is-deputy" : "is-regular"} adm-u-022">${_admIco3d(isDep ? "dsb-shield" : "member")}<span>${escapeHtml(ext9(isDep ? "bmDepTag" : "bmRegTag", lang))}</span></span></td>
+        <td>${escapeHtml(pickLang(b.roleBadge, lang))}${(() => { const cm = b.committeeKey ? getBoardCommitteeByKey(b.committeeKey) : null; return cm ? `<div class="adm-u-023"><span class="adm-u-024">${_admIco3d(cm.iconKey || "bylaws")}<span>${cm.num}. ${escapeHtml(pickLang(cm.name, lang))}</span></span></div>` : ""; })()}</td>
         <td dir="ltr">${escapeHtml(b.email)}</td>
-        <td style="white-space:nowrap;">
+        <td class="adm-u-017">
           <button type="button" class="btn btn-outline btn-sm adm-edit-board" data-id="${b.id}">${escapeHtml(tMain("btnEdit"))}</button>
           <button type="button" class="btn btn-danger btn-sm adm-del-board" data-id="${b.id}">${escapeHtml(tMain("btnDelete"))}</button>
         </td>
@@ -644,9 +644,9 @@
     `;
 
     const catPills = (s.newsCategories || []).map(c => `
-      <span class="filter-pill" style="display:inline-flex;align-items:center;gap:6px;">
+      <span class="filter-pill adm-u-025">
         ${escapeHtml(pickLang(c.labels, lang))} (${c.key})
-        <button type="button" class="adm-del-cat" data-key="${c.key}" style="border:none;background:none;color:var(--danger);cursor:pointer;font-weight:900;">&times;</button>
+        <button type="button" class="adm-del-cat adm-u-026" data-key="${c.key}">&times;</button>
       </span>
     `).join("");
 
@@ -680,7 +680,7 @@
 
       <!-- 1. Donations (Group: finance) -->
       <div class="adm-set-block" data-set-grp="finance"${_sgShow("finance")}>
-      <h4 id="adm-sec-donations" style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("donateMgrHead"))}</h4>
+      <h4 id="adm-sec-donations" class="adm-u-027">${escapeHtml(tAdm("donateMgrHead"))}</h4>
       <div class="form-grid-2">
         <div class="form-group"><label>${escapeHtml(tAdm("lblVippsNum"))}</label><input type="text" id="set-vipps" class="form-control" value="${escapeHtml(s.vippsNumber || "")}" placeholder="123456" /></div>
         <div class="form-group"><label>${escapeHtml(SL.vippsCode)}</label><input type="text" id="set-vipps-code" class="form-control" value="${escapeHtml(s.vippsCode || "")}" placeholder="https://qr.vipps.no/... / #123456" /></div>
@@ -688,18 +688,18 @@
         <div class="form-group">
           <label>${escapeHtml(tAdm("lblVippsQr"))}</label>
           <input type="file" id="set-vipps-qr" accept="image/*" class="form-control" />
-          ${s.vippsQrImage ? `<div style="display:flex;align-items:center;gap:8px;margin-top:6px;"><img src="${escapeHtml(safeMediaUrl(s.vippsQrImage))}" style="width:76px;height:76px;object-fit:contain;border:1px solid var(--border);border-radius:8px;" /><button type="button" id="set-clear-vipps-qr" class="btn btn-danger btn-sm">&times;</button></div>` : ""}
+          ${s.vippsQrImage ? `<div class="adm-u-028"><img src="${escapeHtml(safeMediaUrl(s.vippsQrImage))}" class="adm-u-029" /><button type="button" id="set-clear-vipps-qr" class="btn btn-danger btn-sm">&times;</button></div>` : ""}
         </div>
       </div>
 
-      <hr style="margin:18px 0;border:none;border-top:1px solid var(--border);" />
+      <hr class="adm-u-030" />
       </div>
 
       <!-- 2. Site Constants, News Categories, Tawkit & BankID (Group: core) -->
       <div class="adm-set-block" data-set-grp="core"${_sgShow("core")}>
-      <h4 id="adm-sec-constants" style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("constantsHead"))}</h4>
+      <h4 id="adm-sec-constants" class="adm-u-027">${escapeHtml(tAdm("constantsHead"))}</h4>
       <div class="filter-pills">${catPills}</div>
-      <div style="display:flex;gap:8px;margin-bottom:14px;">
+      <div class="adm-u-031">
         <input type="text" id="set-new-cat" class="form-control" placeholder="${escapeHtml(tAdm("lblNewCat"))}" />
         <button type="button" class="btn btn-outline btn-sm" id="set-add-cat">${escapeHtml(tAdm("btnAddCat"))}</button>
       </div>
@@ -729,33 +729,33 @@
         const defN = (DEFAULT_MEMBERSHIP_FROZEN_NOTICE && (DEFAULT_MEMBERSHIP_FROZEN_NOTICE[lang] || DEFAULT_MEMBERSHIP_FROZEN_NOTICE.nb)) || "";
         const curN = (s.membershipFrozenNotice && pickLang(s.membershipFrozenNotice, lang)) || defN;
         return `
-          <div id="adm-sec-membership-portal" style="margin-top:16px;padding:14px;border:1.5px solid #c99738;border-radius:12px;background:var(--surface-soft);">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-              <h4 style="margin:0;color:var(--andalus-deep);font-size:0.96rem;">${escapeHtml(MA.head)}</h4>
+          <div id="adm-sec-membership-portal" class="adm-u-032">
+            <div class="adm-u-033">
+              <h4 class="adm-u-034">${escapeHtml(MA.head)}</h4>
               <button type="button" class="btn btn-gold btn-sm" id="set-mem-preview-btn">${escapeHtml(MA.btnPrev)}</button>
             </div>
-            <label style="display:flex;align-items:center;gap:9px;font-weight:800;font-size:0.88rem;color:var(--nks-navy-head);cursor:pointer;margin-bottom:6px;">
-              <input type="checkbox" id="set-mem-online-frozen" ${isFrozen ? "checked" : ""} style="width:18px;height:18px;accent-color:#0b2239;" />
+            <label class="adm-u-035">
+              <input type="checkbox" id="set-mem-online-frozen" ${isFrozen ? "checked" : ""} class="adm-u-036" />
               <span>${escapeHtml(MA.freezeChk)}</span>
             </label>
-            <p style="margin:0 0 10px;font-size:0.79rem;color:var(--ink-muted);">${escapeHtml(MA.freezeHint)}</p>
+            <p class="adm-u-037">${escapeHtml(MA.freezeHint)}</p>
             <div class="form-group">
-              <label style="font-weight:700;">${escapeHtml(MA.noticeLbl)} (${lang.toUpperCase()})</label>
+              <label class="adm-u-038">${escapeHtml(MA.noticeLbl)} (${lang.toUpperCase()})</label>
               <textarea id="set-mem-frozen-notice" rows="2" class="form-control">${escapeHtml(curN)}</textarea>
             </div>
             <div class="form-grid-2">
               <div class="form-group">
-                <label style="font-size:0.82rem;font-weight:700;">${escapeHtml(MA.regPdfLbl)}</label>
+                <label class="adm-u-039">${escapeHtml(MA.regPdfLbl)}</label>
                 <input type="file" id="set-mem-reg-pdf" accept="application/pdf" class="form-control" />
-                ${s.membershipPaperPdfUrl ? `<div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:0.79rem;"><span>📄 ${escapeHtml(s.membershipPaperPdfName || "PDF")}</span><button type="button" class="btn btn-outline btn-sm" id="set-mem-reg-pdf-clr">${escapeHtml(MA.btnClear)}</button></div>` : ""}
+                ${s.membershipPaperPdfUrl ? `<div class="adm-u-040"><span>📄 ${escapeHtml(s.membershipPaperPdfName || "PDF")}</span><button type="button" class="btn btn-outline btn-sm" id="set-mem-reg-pdf-clr">${escapeHtml(MA.btnClear)}</button></div>` : ""}
               </div>
               <div class="form-group">
-                <label style="font-size:0.82rem;font-weight:700;">${escapeHtml(MA.wdPdfLbl)}</label>
+                <label class="adm-u-039">${escapeHtml(MA.wdPdfLbl)}</label>
                 <input type="file" id="set-mem-wd-pdf" accept="application/pdf" class="form-control" />
-                ${s.membershipWithdrawPdfUrl ? `<div style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:0.79rem;"><span>📄 ${escapeHtml(s.membershipWithdrawPdfName || "PDF")}</span><button type="button" class="btn btn-outline btn-sm" id="set-mem-wd-pdf-clr">${escapeHtml(MA.btnClear)}</button></div>` : ""}
+                ${s.membershipWithdrawPdfUrl ? `<div class="adm-u-040"><span>📄 ${escapeHtml(s.membershipWithdrawPdfName || "PDF")}</span><button type="button" class="btn btn-outline btn-sm" id="set-mem-wd-pdf-clr">${escapeHtml(MA.btnClear)}</button></div>` : ""}
               </div>
             </div>
-            <div id="set-mem-status" class="alert-box alert-success" style="display:none;margin-bottom:8px;"></div>
+            <div id="set-mem-status" class="alert-box alert-success adm-u-041"></div>
             <button type="button" class="btn btn-primary btn-sm" id="set-mem-portal-save" data-ok-msg="${escapeHtml(MA.savedOk)}">${escapeHtml(MA.btnSave)}</button>
           </div>`;
       })()}
@@ -769,13 +769,13 @@
         const visRamOn = !STORE.visibility || STORE.visibility.prayerRamadanBtn !== false;
         const isLiveVisible = !!(rt.enabled && visRamOn && /^\d{4}-\d{2}-\d{2}$/.test(String(rt.startDate || "").trim()));
         return `
-          <div id="adm-sec-ramadan-timetable" style="margin-top:16px;padding:14px;border:1.5px solid #0F513D;border-radius:12px;background:linear-gradient(135deg,#f2faf6 0%,#fffdf5 100%);">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <h4 style="margin:0;color:#0F513D;font-size:0.98rem;">${escapeHtml(RM.head)}</h4>
+          <div id="adm-sec-ramadan-timetable" class="adm-u-042">
+            <div class="adm-u-033">
+              <div class="adm-u-043">
+                <h4 class="adm-u-044">${escapeHtml(RM.head)}</h4>
                 <span class="ram-status-pill ${isLiveVisible ? "is-live" : "is-hidden"}">${escapeHtml(isLiveVisible ? RM.statusVisible : RM.statusHidden)}</span>
               </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <div class="adm-u-045">
                 <button type="button" class="btn btn-gold btn-sm" id="set-ram-preview-btn">${escapeHtml(RM.btnPrev)}</button>
                 <button type="button" class="btn btn-outline btn-sm" id="set-ram-pdf-btn"><span id="lbl-adm-ram-pdf">${escapeHtml(RM.btnPdf)}</span></button>
                 <button type="button" class="btn btn-outline btn-sm" id="set-ram-ics-btn">${escapeHtml(RM.btnIcs)}</button>
@@ -783,41 +783,41 @@
                 <button type="button" class="btn btn-outline btn-sm" id="set-ram-diag-btn">${escapeHtml(RM.btnDiag)}</button>
               </div>
             </div>
-            <label style="display:flex;align-items:center;gap:9px;font-weight:800;font-size:0.88rem;color:#0F513D;cursor:pointer;margin-bottom:6px;">
-              <input type="checkbox" id="set-ram-enabled" ${(rt.enabled && visRamOn) ? "checked" : ""} style="width:18px;height:18px;accent-color:#0F513D;" />
+            <label class="adm-u-046">
+              <input type="checkbox" id="set-ram-enabled" ${(rt.enabled && visRamOn) ? "checked" : ""} class="adm-u-047" />
               <span>${escapeHtml(RM.enableChk)}</span>
             </label>
-            <p style="margin:0 0 10px;font-size:0.8rem;color:#334155;">${escapeHtml(RM.hint)}</p>
-            <div class="form-grid-3" style="gap:10px;margin-bottom:8px;">
-              <div class="form-group" style="margin-bottom:4px;">
-                <label style="font-weight:700;">${escapeHtml(RM.startLbl)}</label>
+            <p class="adm-u-048">${escapeHtml(RM.hint)}</p>
+            <div class="form-grid-3 adm-u-049">
+              <div class="form-group adm-u-050">
+                <label class="adm-u-038">${escapeHtml(RM.startLbl)}</label>
                 <input type="date" id="set-ram-start" class="form-control" dir="ltr" value="${escapeHtml(rt.startDate || "")}" />
               </div>
-              <div class="form-group" style="margin-bottom:4px;">
-                <label style="font-weight:700;">${escapeHtml(RM.daysLbl)}</label>
+              <div class="form-group adm-u-050">
+                <label class="adm-u-038">${escapeHtml(RM.daysLbl)}</label>
                 <select id="set-ram-days" class="form-control">
                   <option value="30" ${Number(rt.days) !== 29 ? "selected" : ""}>30</option>
                   <option value="29" ${Number(rt.days) === 29 ? "selected" : ""}>29</option>
                 </select>
               </div>
-              <div class="form-group" style="margin-bottom:4px;">
-                <label style="font-weight:700;">${escapeHtml(RM.hijriLbl)}</label>
+              <div class="form-group adm-u-050">
+                <label class="adm-u-038">${escapeHtml(RM.hijriLbl)}</label>
                 <input type="text" id="set-ram-hijri" class="form-control" dir="ltr" maxlength="12" value="${escapeHtml(rt.hijriYear || "1448")}" />
               </div>
             </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:9px 11px;margin:8px 0 10px;border-radius:9px;background:#ffffff;border:1px solid #cbd7e6;">
-              <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.84rem;color:var(--nks-navy-head);cursor:pointer;margin:0;">
-                <input type="checkbox" id="set-ram-show-imsak" ${rt.showImsak ? "checked" : ""} style="width:17px;height:17px;accent-color:#0F513D;" />
+            <div class="adm-u-051">
+              <label class="adm-u-052">
+                <input type="checkbox" id="set-ram-show-imsak" ${rt.showImsak ? "checked" : ""} class="adm-u-053" />
                 <span>${escapeHtml(RM.imsakChk)}</span>
               </label>
-              <div style="display:flex;align-items:center;gap:6px;">
-                <label for="set-ram-imsak-min" style="font-size:0.8rem;font-weight:700;margin:0;color:#475569;">${escapeHtml(RM.imsakMinLbl)}:</label>
-                <input type="number" id="set-ram-imsak-min" class="form-control" dir="ltr" min="5" max="30" step="1" value="${escapeHtml(String(rt.imsakOffsetMin || 10))}" style="width:74px;padding:4px 8px;" />
+              <div class="adm-u-054">
+                <label for="set-ram-imsak-min" class="adm-u-055">${escapeHtml(RM.imsakMinLbl)}:</label>
+                <input type="number" id="set-ram-imsak-min" class="form-control adm-u-056" dir="ltr" min="5" max="30" step="1" value="${escapeHtml(String(rt.imsakOffsetMin || 10))}" />
               </div>
             </div>
-                        <div class="form-grid-3" style="gap:10px;margin:8px 0;">
-              <div class="form-group" style="margin-bottom:4px;">
-                <label style="font-weight:700;font-size:0.82rem;">${escapeHtml(RM.styleLbl)}</label>
+                        <div class="form-grid-3 adm-u-057">
+              <div class="form-group adm-u-050">
+                <label class="adm-u-058">${escapeHtml(RM.styleLbl)}</label>
                 <select id="set-ram-style" class="form-control">
                   <option value="pearl_gold" ${(rt.timetableStyle || "pearl_gold") === "pearl_gold" ? "selected" : ""}>${escapeHtml(RM.stPearl)}</option>
                   <option value="emerald_gold" ${rt.timetableStyle === "emerald_gold" ? "selected" : ""}>${escapeHtml(RM.stEmerald)}</option>
@@ -831,10 +831,10 @@
                   <div class="atmp-hdr" id="atmp-hdr"><span id="atmp-title">${escapeHtml(RM.ttPrevLbl)}</span></div>
                   <div class="atmp-row"><span id="atmp-th-a">${escapeHtml(tMain("fajr") || "Fajr")}</span><span id="atmp-th-mag">${escapeHtml(tMain("maghrib") || "Maghrib")}</span><span id="atmp-th-b">${escapeHtml(tMain("isha") || "Isha")}</span></div>
                 </div>
-                <button type="button" class="btn btn-outline btn-sm" id="set-ram-tt-live-preview" style="margin-top:7px;width:100%;justify-content:center;" data-tag="${escapeHtml(RM.ttLivePrevTag)}" data-save="${escapeHtml(RM.livePrevSave)}" data-back="${escapeHtml(RM.livePrevBack)}" data-cancel="${escapeHtml(RM.livePrevCancel)}" data-prev="${escapeHtml(RM.livePrevPrev)}" data-next="${escapeHtml(RM.livePrevNext)}" data-md-dark="${escapeHtml(RM.livePrevModeDark)}" data-md-light="${escapeHtml(RM.livePrevModeLight)}">${escapeHtml(RM.ttLivePrevBtn)}</button>
+                <button type="button" class="btn btn-outline btn-sm adm-u-059" id="set-ram-tt-live-preview" data-tag="${escapeHtml(RM.ttLivePrevTag)}" data-save="${escapeHtml(RM.livePrevSave)}" data-back="${escapeHtml(RM.livePrevBack)}" data-cancel="${escapeHtml(RM.livePrevCancel)}" data-prev="${escapeHtml(RM.livePrevPrev)}" data-next="${escapeHtml(RM.livePrevNext)}" data-md-dark="${escapeHtml(RM.livePrevModeDark)}" data-md-light="${escapeHtml(RM.livePrevModeLight)}">${escapeHtml(RM.ttLivePrevBtn)}</button>
               </div>
-              <div class="form-group" style="margin-bottom:4px;">
-                <label style="font-weight:700;font-size:0.82rem;">${escapeHtml(RM.wmLbl)}</label>
+              <div class="form-group adm-u-050">
+                <label class="adm-u-058">${escapeHtml(RM.wmLbl)}</label>
                 <select id="set-ram-wm" class="form-control">
                   <option value="logo" ${(rt.watermarkMode || "logo") === "logo" ? "selected" : ""}>${escapeHtml(RM.wmLogo)}</option>
                   <option value="ornament" ${rt.watermarkMode === "ornament" ? "selected" : ""}>${escapeHtml(RM.wmOrn)}</option>
@@ -842,8 +842,8 @@
                   <option value="none" ${rt.watermarkMode === "none" ? "selected" : ""}>${escapeHtml(RM.wmNone)}</option>
                 </select>
               </div>
-              <div class="form-group" style="margin-bottom:4px;">
-                <label style="font-weight:700;font-size:0.82rem;">${escapeHtml(RM.wmOpLbl)}</label>
+              <div class="form-group adm-u-050">
+                <label class="adm-u-058">${escapeHtml(RM.wmOpLbl)}</label>
                 <select id="set-ram-wm-op" class="form-control">
                   <option value="0.06" ${Number(rt.watermarkOpacity) <= 0.07 ? "selected" : ""}>${escapeHtml(RM.wmOpLow)}</option>
                   <option value="0.09" ${(!rt.watermarkOpacity || (Number(rt.watermarkOpacity) > 0.07 && Number(rt.watermarkOpacity) <= 0.11)) ? "selected" : ""}>${escapeHtml(RM.wmOpMid)}</option>
@@ -852,9 +852,9 @@
               </div>
             </div>
 
-            <div class="form-grid-2" style="gap:10px;margin:8px 0;">
-              <div class="form-group" style="margin-bottom:4px;">
-                <label style="font-weight:700;font-size:0.82rem;">${escapeHtml(RM.siteThLbl)}</label>
+            <div class="form-grid-2 adm-u-057">
+              <div class="form-group adm-u-050">
+                <label class="adm-u-058">${escapeHtml(RM.siteThLbl)}</label>
                 <div class="adm-theme-swatch-grid" id="adm-theme-swatch-grid" role="group" aria-label="${escapeHtml(RM.siteThLbl)}">
                   ${[
                     ["off",          "#0b2239", "#155e75", "#d4a84e", RM.swOff],
@@ -902,104 +902,104 @@
                   <option value="new_year_pearl" ${rt.siteTheme === "new_year_pearl" ? "selected" : ""}>${escapeHtml(({ nb: "✨ Nyttår 2027 (3) — Lys Perle & Antikk Gull", en: "✨ New Year 2027 (3) — Light Pearl & Antique Gold", ar: "✨ رأس السنة 2027 (نموذج 3) — اللؤلؤي الفاتح والذهب العتيق", so: "✨ Sannadka 2027 (3) — Luul Cad", tr: "✨ Yeni Yıl 2027 (3) — Açık İnci & Altın", ku: "✨ Sala Nû 2027 (3) — Mirwarî", ur: "✨ نیا سال 2027 (ماڈل 3) — روشن موتی", fa: "✨ سال نو ۲۰۲۷ (مدل ۳) — مرواریدی روشن", ps: "✨ نوی کال ۲۰۲۷ (موډل ۳) — روښانه مرغلره" })[lang] || "✨ Nyttår 2027 (3)")}</option>
                 </select>
                 <div class="adm-pure-pal-box">
-                  <label style="display:flex;align-items:flex-start;gap:7px;font-weight:800;font-size:0.79rem;color:var(--nks-navy-head);cursor:pointer;margin:0;">
-                    <input type="checkbox" id="set-ram-pure-palette" ${rt.siteThemePurePalette ? "checked" : ""} style="width:16px;height:16px;margin-top:2px;accent-color:#c99738;flex-shrink:0;" />
+                  <label class="adm-u-060">
+                    <input type="checkbox" id="set-ram-pure-palette" ${rt.siteThemePurePalette ? "checked" : ""} class="adm-u-061" />
                     <span>${escapeHtml(RM.purePalChk)}</span>
                   </label>
-                  <small style="display:block;margin-top:3px;font-size:0.72rem;color:var(--ink-muted);">${escapeHtml(RM.purePalHint)}</small>
+                  <small class="adm-u-062">${escapeHtml(RM.purePalHint)}</small>
                 </div>
-                <div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div class="adm-u-063">
                   <button type="button" class="btn btn-gold btn-sm" id="set-ram-quick-apply" data-ok-msg="${escapeHtml(RM.quickApplyOk)}" data-auto-off-msg="${escapeHtml(RM.quickAutoOff)}">${escapeHtml(RM.quickApplyBtn)}</button>
                   <button type="button" class="btn btn-outline btn-sm" id="set-ram-live-preview" data-tag="${escapeHtml(RM.livePrevTag)}" data-save="${escapeHtml(RM.livePrevSave)}" data-back="${escapeHtml(RM.livePrevBack)}" data-cancel="${escapeHtml(RM.livePrevCancel)}" data-prev="${escapeHtml(RM.livePrevPrev)}" data-next="${escapeHtml(RM.livePrevNext)}" data-md-dark="${escapeHtml(RM.livePrevModeDark)}" data-md-light="${escapeHtml(RM.livePrevModeLight)}">${escapeHtml(RM.livePrevBtn)}</button>
-                  <span id="set-ram-quick-status" style="font-size:0.78rem;font-weight:700;color:var(--nks-success-ink,#065f46);display:none;"></span>
+                  <span id="set-ram-quick-status" class="adm-u-064"></span>
                 </div>
-                <div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#ffffff;border:1px solid #cbd7e6;">
-                  <label style="display:flex;align-items:center;gap:7px;font-weight:700;font-size:0.79rem;color:var(--nks-navy-head);cursor:pointer;margin-bottom:6px;">
-                    <input type="checkbox" id="set-ram-auto-sched" ${rt.autoScheduleTheme ? "checked" : ""} style="width:16px;height:16px;accent-color:#0F513D;" />
+                <div class="adm-u-065">
+                  <label class="adm-u-066">
+                    <input type="checkbox" id="set-ram-auto-sched" ${rt.autoScheduleTheme ? "checked" : ""} class="adm-u-067" />
                     <span>${escapeHtml(RM.autoSchChk)}</span>
                   </label>
-                  <label style="display:flex;align-items:center;gap:7px;font-weight:700;font-size:0.77rem;color:#7a520b;cursor:pointer;margin-bottom:6px;">
-                    <input type="checkbox" id="set-ram-show-orn" ${rt.showFloatingOrnaments !== false ? "checked" : ""} style="width:15px;height:15px;accent-color:#c99738;" />
+                  <label class="adm-u-068">
+                    <input type="checkbox" id="set-ram-show-orn" ${rt.showFloatingOrnaments !== false ? "checked" : ""} class="adm-u-069" />
                     <span>${escapeHtml(RM.showOrnChk)}</span>
                   </label>
-                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 8px;">
-                    <label for="set-ram-mob-orn-size" style="font-size:0.76rem;font-weight:700;color:#334155;margin:0;">${escapeHtml(RM.mobOrnLbl)}</label>
-                    <select id="set-ram-mob-orn-size" class="form-control" style="width:auto;min-width:150px;padding:3px 8px;font-size:0.77rem;height:auto;">
+                  <div class="adm-u-070">
+                    <label for="set-ram-mob-orn-size" class="adm-u-071">${escapeHtml(RM.mobOrnLbl)}</label>
+                    <select id="set-ram-mob-orn-size" class="form-control adm-u-072">
                       <option value="normal" ${(rt.mobileLanternSize || "normal") === "normal" ? "selected" : ""}>${escapeHtml(RM.mobOrnNorm)}</option>
                       <option value="small" ${rt.mobileLanternSize === "small" ? "selected" : ""}>${escapeHtml(RM.mobOrnSm)}</option>
                       <option value="hidden" ${rt.mobileLanternSize === "hidden" ? "selected" : ""}>${escapeHtml(RM.mobOrnHide)}</option>
                     </select>
                   </div>
-                                    <label style="display:flex;align-items:center;gap:7px;font-weight:700;font-size:0.77rem;color:#0F513D;cursor:pointer;margin-bottom:6px;">
-                    <input type="checkbox" id="set-ram-auto-eid" ${rt.autoSwitchToEid !== false ? "checked" : ""} style="width:15px;height:15px;accent-color:#0F513D;" />
+                                    <label class="adm-u-073">
+                    <input type="checkbox" id="set-ram-auto-eid" ${rt.autoSwitchToEid !== false ? "checked" : ""} class="adm-u-074" />
                     <span>${escapeHtml(RM.autoEidChk)}</span>
                   </label>
-                                    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:0.76rem;color:#475569;">
-                    <label style="display:flex;align-items:center;gap:5px;margin:0;"><span>${escapeHtml(RM.autoBefLbl)}:</span><input type="number" id="set-ram-auto-bef" class="form-control" dir="ltr" min="0" max="14" value="${escapeHtml(String(rt.autoDaysBefore != null ? rt.autoDaysBefore : 3))}" style="width:58px;padding:2px 6px;" /></label>
-                    <label style="display:flex;align-items:center;gap:5px;margin:0;"><span>${escapeHtml(RM.autoAftLbl)}:</span><input type="number" id="set-ram-auto-aft" class="form-control" dir="ltr" min="0" max="14" value="${escapeHtml(String(rt.autoDaysAfter != null ? rt.autoDaysAfter : 4))}" style="width:58px;padding:2px 6px;" /></label>
+                                    <div class="adm-u-075">
+                    <label class="adm-u-076"><span>${escapeHtml(RM.autoBefLbl)}:</span><input type="number" id="set-ram-auto-bef" class="form-control adm-u-077" dir="ltr" min="0" max="14" value="${escapeHtml(String(rt.autoDaysBefore != null ? rt.autoDaysBefore : 3))}" /></label>
+                    <label class="adm-u-076"><span>${escapeHtml(RM.autoAftLbl)}:</span><input type="number" id="set-ram-auto-aft" class="form-control adm-u-077" dir="ltr" min="0" max="14" value="${escapeHtml(String(rt.autoDaysAfter != null ? rt.autoDaysAfter : 4))}" /></label>
                   </div>
                 </div>
               </div>
-              <div class="form-group" style="margin-bottom:4px;">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-                  <label style="font-weight:700;font-size:0.82rem;margin:0;">${escapeHtml(RM.icoLbl)}</label>
-                  <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.75rem;font-weight:700;color:var(--nks-navy-head);cursor:pointer;margin:0;">
-                    <input type="checkbox" id="set-ram-auto-icon" ${rt.autoSyncIconWithTheme ? "checked" : ""} style="width:14px;height:14px;accent-color:#c99738;" />
+              <div class="form-group adm-u-050">
+                <div class="adm-u-078">
+                  <label class="adm-u-079">${escapeHtml(RM.icoLbl)}</label>
+                  <label class="adm-u-080">
+                    <input type="checkbox" id="set-ram-auto-icon" ${rt.autoSyncIconWithTheme ? "checked" : ""} class="adm-u-081" />
                     <span>${escapeHtml(RM.autoIcoChk)}</span>
                   </label>
                 </div>
                 <div class="adm-ram-icon-picker" id="set-ram-icon-picker">
                   ${["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].map((ic) => {
                     const curIco = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].includes(String(rt.iconStyle || "")) ? String(rt.iconStyle) : "3";
-                    return `<label class="adm-ram-ico-opt ${curIco === ic ? "is-selected" : ""}"><input type="radio" name="set-ram-icon-radio" value="${ic}" ${curIco === ic ? "checked" : ""} /><img src="images/ramadan-icon-${ic}.webp?v=12.22" alt="#${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
+                    return `<label class="adm-ram-ico-opt ${curIco === ic ? "is-selected" : ""}"><input type="radio" name="set-ram-icon-radio" value="${ic}" ${curIco === ic ? "checked" : ""} /><img src="images/ramadan-icon-${ic}.webp?v=12.23" alt="#${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
                   }).join("")}
                 </div>
-                <label style="font-weight:700;font-size:0.8rem;margin-top:8px;display:block;">${escapeHtml(RM.ramLanLbl)}</label>
+                <label class="adm-u-082">${escapeHtml(RM.ramLanLbl)}</label>
                 <div class="adm-ram-icon-picker adm-ram-lantern-picker" id="set-ram-lantern-picker">
                   ${(() => {
                     const curRl = ["mix", "1", "2"].includes(String(rt.ramadanLanternStyle || "")) ? String(rt.ramadanLanternStyle) : "mix";
                     const mixOpt = `<label class="adm-ram-ico-opt adm-eid-mix-opt ${curRl === "mix" ? "is-selected" : ""}"><input type="radio" name="set-ram-lan-radio" value="mix" ${curRl === "mix" ? "checked" : ""} /><span>${escapeHtml(RM.ramLanMix)}</span></label>`;
                     const numOpts = ["1", "2"].map((rl) =>
-                      `<label class="adm-ram-ico-opt ${curRl === rl ? "is-selected" : ""}"><input type="radio" name="set-ram-lan-radio" value="${rl}" ${curRl === rl ? "checked" : ""} /><img src="images/ramadan-lantern-gold-${rl}.webp?v=12.22" alt="Gold Lantern ${rl}" width="22" height="44" loading="lazy" /></label>`
+                      `<label class="adm-ram-ico-opt ${curRl === rl ? "is-selected" : ""}"><input type="radio" name="set-ram-lan-radio" value="${rl}" ${curRl === rl ? "checked" : ""} /><img src="images/ramadan-lantern-gold-${rl}.webp?v=12.23" alt="Gold Lantern ${rl}" width="22" height="44" loading="lazy" /></label>`
                     ).join("");
                     return mixOpt + numOpts;
                   })()}
                 </div>
-                <label style="font-weight:700;font-size:0.8rem;margin-top:8px;display:block;">${escapeHtml(RM.eidOrnLbl)}</label>
+                <label class="adm-u-082">${escapeHtml(RM.eidOrnLbl)}</label>
                 <div class="adm-ram-icon-picker adm-eid-orn-picker" id="set-eid-orn-picker">
                   ${(() => {
                     const curEo = ["mix", "1", "2", "3", "4"].includes(String(rt.eidOrnamentStyle || "")) ? String(rt.eidOrnamentStyle) : "mix";
                     const mixOpt = `<label class="adm-ram-ico-opt adm-eid-mix-opt ${curEo === "mix" ? "is-selected" : ""}"><input type="radio" name="set-eid-orn-radio" value="mix" ${curEo === "mix" ? "checked" : ""} /><span>${escapeHtml(RM.eidOrnMix)}</span></label>`;
                     const numOpts = ["1", "2", "3", "4"].map((eo) =>
-                      `<label class="adm-ram-ico-opt ${curEo === eo ? "is-selected" : ""}"><input type="radio" name="set-eid-orn-radio" value="${eo}" ${curEo === eo ? "checked" : ""} /><img src="images/eid-ornament-${eo}.webp?v=12.22" alt="Eid Ornament ${eo}" width="38" height="38" loading="lazy" /></label>`
+                      `<label class="adm-ram-ico-opt ${curEo === eo ? "is-selected" : ""}"><input type="radio" name="set-eid-orn-radio" value="${eo}" ${curEo === eo ? "checked" : ""} /><img src="images/eid-ornament-${eo}.webp?v=12.23" alt="Eid Ornament ${eo}" width="38" height="38" loading="lazy" /></label>`
                     ).join("");
                     return mixOpt + numOpts;
                   })()}
                 </div>
-                <label style="font-weight:700;font-size:0.8rem;margin-top:10px;display:block;">${escapeHtml(({ nb: "🇳🇴 17. mai hilsenkort-ikon (vises kun når temaet er aktivt)", en: "🇳🇴 17. mai Greeting Card Icon (shown only while theme is active)", ar: "🇳🇴 أيقونة بطاقة تهنئة 17 مايو (تظهر فقط مع النمط وتختفي بانتهائه)", so: "🇳🇴 Astaanta Kaarka 17. mai", tr: "🇳🇴 17 Mayıs Tebrik Kartı İkonu", ku: "🇳🇴 Îkona Karta 17. mai", ur: "🇳🇴 17 مئی مبارکباد کارڈ آئیکن", fa: "🇳🇴 آیکون کارت تبریک ۱۷ مه", ps: "🇳🇴 د ۱۷ مې د مبارکۍ کارت آیکون" })[lang] || "🇳🇴 17. mai hilsenkort-ikon")}</label>
+                <label class="adm-u-083">${escapeHtml(({ nb: "🇳🇴 17. mai hilsenkort-ikon (vises kun når temaet er aktivt)", en: "🇳🇴 17. mai Greeting Card Icon (shown only while theme is active)", ar: "🇳🇴 أيقونة بطاقة تهنئة 17 مايو (تظهر فقط مع النمط وتختفي بانتهائه)", so: "🇳🇴 Astaanta Kaarka 17. mai", tr: "🇳🇴 17 Mayıs Tebrik Kartı İkonu", ku: "🇳🇴 Îkona Karta 17. mai", ur: "🇳🇴 17 مئی مبارکباد کارڈ آئیکن", fa: "🇳🇴 آیکون کارت تبریک ۱۷ مه", ps: "🇳🇴 د ۱۷ مې د مبارکۍ کارت آیکون" })[lang] || "🇳🇴 17. mai hilsenkort-ikon")}</label>
                 <div class="adm-ram-icon-picker" id="set-17mai-icon-picker">
                   ${["1", "2", "3"].map((ic) => {
                     const cur17 = ["1", "2", "3"].includes(String(rt.civic17MaiIconStyle || "")) ? String(rt.civic17MaiIconStyle) : "1";
-                    return `<label class="adm-ram-ico-opt ${cur17 === ic ? "is-selected" : ""}"><input type="radio" name="set-17mai-icon-radio" value="${ic}" ${cur17 === ic ? "checked" : ""} /><img src="images/icon-17mai-${ic}.webp?v=12.22" alt="17. mai #${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
+                    return `<label class="adm-ram-ico-opt ${cur17 === ic ? "is-selected" : ""}"><input type="radio" name="set-17mai-icon-radio" value="${ic}" ${cur17 === ic ? "checked" : ""} /><img src="images/icon-17mai-${ic}.webp?v=12.23" alt="17. mai #${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
                   }).join("")}
                 </div>
-                <label style="font-weight:700;font-size:0.8rem;margin-top:8px;display:block;">${escapeHtml(({ nb: "✨ Nyttår hilsenkort-ikon (vises kun når temaet er aktivt)", en: "✨ New Year Greeting Card Icon (shown only while theme is active)", ar: "✨ أيقونة بطاقة تهنئة رأس السنة (تظهر فقط مع النمط وتختفي بانتهائه)", so: "✨ Astaanta Kaarka Sannadka Cusub", tr: "✨ Yeni Yıl Tebrik Kartı İkonu", ku: "✨ Îkona Karta Sala Nû", ur: "✨ نیا سال مبارکباد کارڈ آئیکن", fa: "✨ آیکون کارت تبریک سال نو", ps: "✨ د نوي کال د مبارکۍ کارت آیکون" })[lang] || "✨ Nyttår hilsenkort-ikon")}</label>
+                <label class="adm-u-082">${escapeHtml(({ nb: "✨ Nyttår hilsenkort-ikon (vises kun når temaet er aktivt)", en: "✨ New Year Greeting Card Icon (shown only while theme is active)", ar: "✨ أيقونة بطاقة تهنئة رأس السنة (تظهر فقط مع النمط وتختفي بانتهائه)", so: "✨ Astaanta Kaarka Sannadka Cusub", tr: "✨ Yeni Yıl Tebrik Kartı İkonu", ku: "✨ Îkona Karta Sala Nû", ur: "✨ نیا سال مبارکباد کارڈ آئیکن", fa: "✨ آیکون کارت تبریک سال نو", ps: "✨ د نوي کال د مبارکۍ کارت آیکون" })[lang] || "✨ Nyttår hilsenkort-ikon")}</label>
                 <div class="adm-ram-icon-picker" id="set-newyear-icon-picker">
                   ${["1", "2", "3"].map((ic) => {
                     const curNy = ["1", "2", "3"].includes(String(rt.civicNewYearIconStyle || "")) ? String(rt.civicNewYearIconStyle) : "1";
-                    return `<label class="adm-ram-ico-opt ${curNy === ic ? "is-selected" : ""}"><input type="radio" name="set-newyear-icon-radio" value="${ic}" ${curNy === ic ? "checked" : ""} /><img src="images/icon-newyear-${ic}.webp?v=12.22" alt="New Year #${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
+                    return `<label class="adm-ram-ico-opt ${curNy === ic ? "is-selected" : ""}"><input type="radio" name="set-newyear-icon-radio" value="${ic}" ${curNy === ic ? "checked" : ""} /><img src="images/icon-newyear-${ic}.webp?v=12.23" alt="New Year #${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
                   }).join("")}
                 </div>
-                <div class="form-grid-2" style="gap:10px;margin-top:10px;">
-                  <div class="form-group" style="margin:0;">
-                    <label for="set-ram-orn-display-size" style="font-weight:700;font-size:0.8rem;display:block;">${escapeHtml(({ nb: "🏮 Størrelse på hengende dekorasjoner", en: "🏮 Hanging Ornaments Size", ar: "🏮 حجم الأجسام المتحركة تحت الترويسة", so: "🏮 Cabbirka qurxinta laalaadda", tr: "🏮 Üst Dekorasyon Boyutu", ku: "🏮 Mezinahiya Xemlên Daliqandî", ur: "🏮 ہیڈر کے نیچے آرائش کا سائز", fa: "🏮 اندازه تزئینات متحرک زیر سربرگ", ps: "🏮 د سرلیک لاندې خوځنده ښکلا کچه" })[lang] || "🏮 Hanging Ornaments Size")}</label>
+                <div class="form-grid-2 adm-u-084">
+                  <div class="form-group adm-u-085">
+                    <label for="set-ram-orn-display-size" class="adm-u-086">${escapeHtml(({ nb: "🏮 Størrelse på hengende dekorasjoner", en: "🏮 Hanging Ornaments Size", ar: "🏮 حجم الأجسام المتحركة تحت الترويسة", so: "🏮 Cabbirka qurxinta laalaadda", tr: "🏮 Üst Dekorasyon Boyutu", ku: "🏮 Mezinahiya Xemlên Daliqandî", ur: "🏮 ہیڈر کے نیچے آرائش کا سائز", fa: "🏮 اندازه تزئینات متحرک زیر سربرگ", ps: "🏮 د سرلیک لاندې خوځنده ښکلا کچه" })[lang] || "🏮 Hanging Ornaments Size")}</label>
                     <select id="set-ram-orn-display-size" class="form-control">
                       <option value="large" ${(rt.ornamentDisplaySize || "large") === "large" ? "selected" : ""}>${escapeHtml(({ nb: "Stor og tydelig (Anbefalt)", en: "Large & Clear (Recommended)", ar: "كبير وواضح (موصى به)", so: "Weyn oo cad", tr: "Büyük ve Net", ku: "Mezin û Zelal", ur: "بڑا اور واضح", fa: "بزرگ و واضح (پیشنهادی)", ps: "لوی او روښانه" })[lang] || "Large & Clear")}</option>
                       <option value="medium" ${rt.ornamentDisplaySize === "medium" ? "selected" : ""}>${escapeHtml(({ nb: "Middels / Klassisk", en: "Medium / Classic", ar: "متوسط / كلاسيكي", so: "Dhexdhexaad", tr: "Orta / Klasik", ku: "Navîn / Klasîk", ur: "درمیانہ / کلاسک", fa: "متوسط / کلاسیک", ps: "منځنی / کلاسیک" })[lang] || "Medium")}</option>
                     </select>
                   </div>
-                  <div class="form-group" style="margin:0;">
-                    <label for="set-ram-emblem-spin" style="font-weight:700;font-size:0.8rem;display:block;">${escapeHtml(({ nb: "🔄 Rotasjonshastighet (3D-emblem)", en: "🔄 3D Community Emblem Rotation", ar: "🔄 سرعة دوران شعار المجتمع المجسم", so: "🔄 Xawaaraha wareegga astaanta 3D", tr: "🔄 3D Amblem Dönüş Hızı", ku: "🔄 Leza Zivirîna Logoya 3D", ur: "🔄 3D کمیونٹی لوگو کی گردش", fa: "🔄 سرعت چرخش نشان سه‌بعدی مرکز", ps: "🔄 د 3D نښان د څرخېدو چټکتیا" })[lang] || "🔄 3D Emblem Rotation")}</label>
+                  <div class="form-group adm-u-085">
+                    <label for="set-ram-emblem-spin" class="adm-u-086">${escapeHtml(({ nb: "🔄 Rotasjonshastighet (3D-emblem)", en: "🔄 3D Community Emblem Rotation", ar: "🔄 سرعة دوران شعار المجتمع المجسم", so: "🔄 Xawaaraha wareegga astaanta 3D", tr: "🔄 3D Amblem Dönüş Hızı", ku: "🔄 Leza Zivirîna Logoya 3D", ur: "🔄 3D کمیونٹی لوگو کی گردش", fa: "🔄 سرعت چرخش نشان سه‌بعدی مرکز", ps: "🔄 د 3D نښان د څرخېدو چټکتیا" })[lang] || "🔄 3D Emblem Rotation")}</label>
                     <select id="set-ram-emblem-spin" class="form-control">
                       <option value="normal" ${(rt.emblemSpinSpeed || "normal") === "normal" ? "selected" : ""}>${escapeHtml(({ nb: "Normal (9s)", en: "Normal (9s)", ar: "متوازن (9 ثوانٍ)", so: "Caadi (9s)", tr: "Normal (9sn)", ku: "Asayî (9ç)", ur: "نارمل (9 سیکنڈ)", fa: "معمولی (9 ثانیه)", ps: "عادي (9 ثانیې)" })[lang] || "Normal")}</option>
                       <option value="slow" ${rt.emblemSpinSpeed === "slow" ? "selected" : ""}>${escapeHtml(({ nb: "Rolig (14s)", en: "Slow & Calm (14s)", ar: "هادئ وبطيء (14 ثانية)", so: "Gaabis (14s)", tr: "Yavaş ve Sakin (14sn)", ku: "Hêdî (14ç)", ur: "آہستہ (14 سیکنڈ)", fa: "آرام (14 ثانیه)", ps: "ورو (14 ثانیې)" })[lang] || "Slow")}</option>
@@ -1024,27 +1024,35 @@
               </div>
               <div class="adm-mob-phone-shell" id="adm-ram-mob-phone" data-prev-theme="${escapeHtml(rt.siteTheme || "off")}" data-prev-mode="light" dir="${["ar","ur","fa","ps"].includes(lang) ? "rtl" : "ltr"}">
                 <div class="amp-header">
-                  <div class="amp-brand"><img src="images/logo-round.webp?v=12.22" alt="" width="24" height="24" /><span class="nks-wordmark-mask is-amp-wm" aria-hidden="true"></span></div>
+                  <div class="amp-brand"><img src="images/logo-round.webp?v=12.23" alt="" width="24" height="24" /><span class="nks-wordmark-mask is-amp-wm" aria-hidden="true"></span></div>
                   <div class="amp-hdr-btns"><span>☰</span></div>
                 </div>
-                <div class="amp-banner" id="amp-banner" style="display:none;">
-                  <img src="images/banner-cap-navy-l.webp?v=12.22" id="amp-cap-l" class="amp-cap is-l" alt="" />
-                  <img src="images/banner-cap-navy-r.webp?v=12.22" id="amp-cap-r" class="amp-cap is-r" alt="" />
-                  <div class="amp-banner-txt"><div class="amp-banner-callig-row"><img src="images/ramadan-crescent-karem-gold.webp?v=12.22" id="amp-ban-crescent" class="amp-ban-crescent" alt="رمضان كريم" width="24" height="26" /><span class="ram-sb-callig-mask is-amp-callig" id="amp-ban-callig" aria-hidden="true"></span><span class="ram-sb-eid-callig-mask is-amp-callig" id="amp-ban-eid-callig" aria-hidden="true"></span><span class="civic-callig-mask is-ny-mask is-amp-callig" id="amp-ban-ny-callig" style="display:none;" aria-hidden="true"></span><span class="civic-callig-mask is-mai-mask is-amp-callig" id="amp-ban-mai-callig" style="display:none;" aria-hidden="true"></span></div><strong id="amp-ban-title">مبارك عليكم الشهر</strong><span class="nks-wordmark-mask is-amp-sub-wm" aria-hidden="true"></span></div>
+                <div class="amp-banner adm-u-008" id="amp-banner">
+                  <img src="images/banner-cap-navy-l.webp?v=12.23" id="amp-cap-l" class="amp-cap is-l" alt="" />
+                  <img src="images/banner-cap-navy-r.webp?v=12.23" id="amp-cap-r" class="amp-cap is-r" alt="" />
+                  <div class="amp-banner-txt"><div class="amp-banner-callig-row"><img src="images/ramadan-crescent-karem-gold.webp?v=12.23" id="amp-ban-crescent" class="amp-ban-crescent" alt="رمضان كريم" width="24" height="26" /><span class="ram-sb-callig-mask is-amp-callig" id="amp-ban-callig" aria-hidden="true"></span><span class="ram-sb-eid-callig-mask is-amp-callig" id="amp-ban-eid-callig" aria-hidden="true"></span><span class="civic-callig-mask is-ny-mask is-amp-callig adm-u-008" id="amp-ban-ny-callig" aria-hidden="true"></span><span class="civic-callig-mask is-mai-mask is-amp-callig adm-u-008" id="amp-ban-mai-callig" aria-hidden="true"></span></div><strong id="amp-ban-title">مبارك عليكم الشهر</strong><span class="nks-wordmark-mask is-amp-sub-wm" aria-hidden="true"></span></div>
                 </div>
-                <div class="amp-orn-stage" id="amp-orn-stage" style="display:none;">
-                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=12.22" id="amp-o1" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=12.22" id="amp-o2" alt="" /></div>
-                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=12.22" id="amp-o3" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=12.22" id="amp-o4" alt="" /></div>
+                <div class="amp-orn-stage adm-u-008" id="amp-orn-stage">
+                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=12.23" id="amp-o1" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=12.23" id="amp-o2" alt="" /></div>
+                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=12.23" id="amp-o3" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=12.23" id="amp-o4" alt="" /></div>
                 </div>
                 <div class="amp-prayer-card" id="amp-prayer-card">
                   <div class="amp-pc-top">
                     <div><div class="amp-pc-title">${escapeHtml(tMain("prayerTitle") || "Bønnetider")}</div><div class="amp-pc-hijri">🌙 15 Ramadan 1448</div></div>
                     <div class="amp-pc-clock" dir="ltr">18:45:12</div>
                   </div>
+                  <div class="amp-sun-arc-box" id="amp-sun-arc-box" aria-hidden="true">
+                    <svg class="amp-sun-arc-svg" viewBox="0 0 180 42" width="100%" height="36">
+                      <path d="M 14 34 A 76 28 0 0 1 166 34" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.82"/>
+                      <line x1="8" y1="34" x2="172" y2="34" stroke="currentColor" stroke-width="1" opacity="0.55"/>
+                      <circle cx="90" cy="12" r="5" fill="#f6dc9b"/>
+                    </svg>
+                    <div class="amp-sun-arc-meta"><span>Øst</span><span>Harstad 68.8° N</span><span>Vest</span></div>
+                  </div>
                   <div class="amp-pc-row"><span>${escapeHtml(tMain("fajr") || "Fajr")}</span><strong dir="ltr">04:58</strong></div>
                   <div class="amp-pc-row is-iftar" id="amp-iftar-row"><span>🌙 ${escapeHtml(tMain("maghrib") || "Maghrib")} <em class="amp-iftar-tag">${escapeHtml(({nb:"Iftar",en:"Iftar",ar:"الإفطار",so:"Afur",tr:"İftar",ku:"Îftar",ur:"افطار",fa:"افطار",ps:"روژه مات"})[lang] || "Iftar")}</em></span><strong dir="ltr">18:52</strong></div>
                   <div class="amp-pc-row"><span>${escapeHtml(tMain("isha") || "Isha")}</span><strong dir="ltr">20:30</strong></div>
-                  <div class="amp-pc-ram-btn" id="amp-ram-btn"><img src="images/ramadan-icon-${escapeHtml(["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].includes(String(rt.iconStyle||"")) ? String(rt.iconStyle) : "3")}.webp?v=12.22" id="amp-ram-ico" alt="" width="34" height="34" /><span>${escapeHtml(tMain("ramadanPlanBtn") || (({nb:"Ramadan-plan",en:"Ramadan",ar:"إمساكية رمضان",so:"Ramadaan",tr:"İmsakiye",ku:"Îmsakiye",ur:"رمضان امساکیہ",fa:"امساکیه رمضان",ps:"رمضان مهالوېش"})[lang] || "Ramadan"))}</span></div>
+                  <div class="amp-pc-ram-btn" id="amp-ram-btn"><img src="images/ramadan-icon-${escapeHtml(["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].includes(String(rt.iconStyle||"")) ? String(rt.iconStyle) : "3")}.webp?v=12.23" id="amp-ram-ico" alt="" width="34" height="34" /><span>${escapeHtml(tMain("ramadanPlanBtn") || (({nb:"Ramadan-plan",en:"Ramadan",ar:"إمساكية رمضان",so:"Ramadaan",tr:"İmsakiye",ku:"Îmsakiye",ur:"رمضان امساکیہ",fa:"امساکیه رمضان",ps:"رمضان مهالوېش"})[lang] || "Ramadan"))}</span></div>
                 </div>
                 <div class="amp-footer" id="amp-footer">
                   <span>${escapeHtml(tMain("footerOrgName") || "Nor Kultursenter")} • Strandgata 19, Harstad</span>
@@ -1053,16 +1061,16 @@
               <div class="adm-mob-prev-status" id="amp-status-lbl" data-off-txt="${escapeHtml(RM.mobPrevOff)}"></div>
             </div>
                         <div class="form-group">
-              <label style="font-weight:700;">${escapeHtml(RM.welLbl)} (${lang.toUpperCase()})</label>
+              <label class="adm-u-038">${escapeHtml(RM.welLbl)} (${lang.toUpperCase()})</label>
               <textarea id="set-ram-welcome" rows="2" class="form-control">${escapeHtml(curW)}</textarea>
             </div>
             <div class="form-group">
-              <label style="font-weight:700;">${escapeHtml(RM.eidWelLbl)} (${lang.toUpperCase()})</label>
+              <label class="adm-u-038">${escapeHtml(RM.eidWelLbl)} (${lang.toUpperCase()})</label>
               <textarea id="set-ram-eid-welcome" rows="2" class="form-control">${escapeHtml((rt.eidGreeting && pickLang(rt.eidGreeting, lang)) || (DEFAULT_EID_GREETING && (DEFAULT_EID_GREETING[lang] || DEFAULT_EID_GREETING.nb)) || "")}</textarea>
             </div>
-            <div class="form-grid-2" style="gap:10px;margin-bottom:8px;">
-              <div class="form-group" style="margin-bottom:4px;">
-                <label style="font-weight:700;font-size:0.82rem;">${escapeHtml(RM.defRamCardLbl)}</label>
+            <div class="form-grid-2 adm-u-049">
+              <div class="form-group adm-u-050">
+                <label class="adm-u-058">${escapeHtml(RM.defRamCardLbl)}</label>
                 <select id="set-ram-def-card" class="form-control">
                   <option value="ram_charcoal" ${(rt.defaultRamCard || "ram_charcoal") === "ram_charcoal" ? "selected" : ""}>${escapeHtml(RM.rcChar)}</option>
                   <option value="ram_pearl_dome" ${rt.defaultRamCard === "ram_pearl_dome" ? "selected" : ""}>${escapeHtml(RM.rcDome)}</option>
@@ -1076,8 +1084,8 @@
                   <option value="ram_sage" ${rt.defaultRamCard === "ram_sage" ? "selected" : ""}>${escapeHtml(RM.rcSage)}</option>
                 </select>
               </div>
-              <div class="form-group" style="margin-bottom:4px;">
-                <label style="font-weight:700;font-size:0.82rem;">${escapeHtml(RM.defEidCardLbl)}</label>
+              <div class="form-group adm-u-050">
+                <label class="adm-u-058">${escapeHtml(RM.defEidCardLbl)}</label>
                 <select id="set-eid-def-card" class="form-control">
                   <option value="eid_emerald" ${(rt.defaultEidCard || "eid_emerald") === "eid_emerald" ? "selected" : ""}>${escapeHtml(RM.ecEm)}</option>
                   <option value="eid_navy" ${rt.defaultEidCard === "eid_navy" ? "selected" : ""}>${escapeHtml(RM.ecNav)}</option>
@@ -1089,13 +1097,13 @@
               </div>
             </div>
             <div class="form-group">
-              <label style="font-weight:700;">${escapeHtml(RM.tarLbl)} (${lang.toUpperCase()})</label>
+              <label class="adm-u-038">${escapeHtml(RM.tarLbl)} (${lang.toUpperCase()})</label>
               <textarea id="set-ram-taraweeh" rows="2" class="form-control">${escapeHtml((rt.taraweehNote && pickLang(rt.taraweehNote, lang)) || "")}</textarea>
             </div>
-            <div class="form-group" style="margin-bottom:8px;">
-              <label style="font-weight:700;font-size:0.82rem;">${escapeHtml(RM.cardBgLbl)}</label>
-              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                <input type="file" id="set-ram-card-bg" accept="image/*" class="form-control" style="flex:1;min-width:190px;" />
+            <div class="form-group adm-u-087">
+              <label class="adm-u-058">${escapeHtml(RM.cardBgLbl)}</label>
+              <div class="adm-u-088">
+                <input type="file" id="set-ram-card-bg" accept="image/*" class="form-control adm-u-089" />
               </div>
               ${rt.cardBgCustom ? (() => {
                 const kbSz = Math.max(1, Math.round((String(rt.cardBgCustom).length * 0.75) / 1024));
@@ -1115,54 +1123,54 @@
               const curEpLoc = (ep.location && pickLang(ep.location, lang)) || defEpLoc;
               const curEpNote = (ep.note && pickLang(ep.note, lang)) || "";
               return `
-                <div style="margin:10px 0 12px;padding:11px 12px;border-radius:10px;background:#eefaf6;border:1.5px solid #8ac3a9;">
-                  <div style="font-weight:800;font-size:0.88rem;color:#0a4d3f;margin-bottom:6px;">${escapeHtml(RM.epHead)}</div>
-                  <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.83rem;color:var(--nks-navy-head);cursor:pointer;margin-bottom:8px;">
-                    <input type="checkbox" id="set-eid-pr-enabled" ${ep.enabled ? "checked" : ""} style="width:17px;height:17px;accent-color:#0a5447;" />
+                <div class="adm-u-090">
+                  <div class="adm-u-091">${escapeHtml(RM.epHead)}</div>
+                  <label class="adm-u-092">
+                    <input type="checkbox" id="set-eid-pr-enabled" ${ep.enabled ? "checked" : ""} class="adm-u-093" />
                     <span>${escapeHtml(RM.epEnChk)}</span>
                   </label>
-                  <div class="form-grid-3" style="gap:8px;margin-bottom:6px;">
-                    <div class="form-group" style="margin-bottom:4px;"><label style="font-size:0.78rem;font-weight:700;">${escapeHtml(RM.epDate)}</label><input type="date" id="set-eid-pr-date" class="form-control" dir="ltr" value="${escapeHtml(ep.date || "")}" /></div>
-                    <div class="form-group" style="margin-bottom:4px;"><label style="font-size:0.78rem;font-weight:700;">${escapeHtml(RM.epTakbir)}</label><input type="time" id="set-eid-pr-takbir" class="form-control" dir="ltr" value="${escapeHtml(ep.takbirTime || "08:30")}" /></div>
-                    <div class="form-group" style="margin-bottom:4px;"><label style="font-size:0.78rem;font-weight:700;">${escapeHtml(RM.epTime)}</label><input type="time" id="set-eid-pr-time" class="form-control" dir="ltr" value="${escapeHtml(ep.prayerTime || "09:00")}" /></div>
+                  <div class="form-grid-3 adm-u-094">
+                    <div class="form-group adm-u-050"><label class="adm-u-095">${escapeHtml(RM.epDate)}</label><input type="date" id="set-eid-pr-date" class="form-control" dir="ltr" value="${escapeHtml(ep.date || "")}" /></div>
+                    <div class="form-group adm-u-050"><label class="adm-u-095">${escapeHtml(RM.epTakbir)}</label><input type="time" id="set-eid-pr-takbir" class="form-control" dir="ltr" value="${escapeHtml(ep.takbirTime || "08:30")}" /></div>
+                    <div class="form-group adm-u-050"><label class="adm-u-095">${escapeHtml(RM.epTime)}</label><input type="time" id="set-eid-pr-time" class="form-control" dir="ltr" value="${escapeHtml(ep.prayerTime || "09:00")}" /></div>
                   </div>
-                  <div class="form-grid-2" style="gap:8px;">
-                    <div class="form-group" style="margin-bottom:2px;"><label style="font-size:0.78rem;font-weight:700;">${escapeHtml(RM.epLoc)} (${lang.toUpperCase()})</label><input type="text" id="set-eid-pr-loc" class="form-control" value="${escapeHtml(curEpLoc)}" /></div>
-                    <div class="form-group" style="margin-bottom:2px;"><label style="font-size:0.78rem;font-weight:700;">${escapeHtml(RM.epNote)} (${lang.toUpperCase()})</label><input type="text" id="set-eid-pr-note" class="form-control" value="${escapeHtml(curEpNote)}" /></div>
+                  <div class="form-grid-2 adm-u-096">
+                    <div class="form-group adm-u-097"><label class="adm-u-095">${escapeHtml(RM.epLoc)} (${lang.toUpperCase()})</label><input type="text" id="set-eid-pr-loc" class="form-control" value="${escapeHtml(curEpLoc)}" /></div>
+                    <div class="form-group adm-u-097"><label class="adm-u-095">${escapeHtml(RM.epNote)} (${lang.toUpperCase()})</label><input type="text" id="set-eid-pr-note" class="form-control" value="${escapeHtml(curEpNote)}" /></div>
                   </div>
-                  <div class="form-group" style="margin-top:6px;margin-bottom:2px;"><label style="font-size:0.78rem;font-weight:700;">${escapeHtml(RM.epMapLbl)}</label><input type="url" id="set-eid-pr-map" class="form-control" dir="ltr" placeholder="https://maps.google.com/..." value="${escapeHtml(ep.mapUrl || "")}" /></div>
+                  <div class="form-group adm-u-098"><label class="adm-u-095">${escapeHtml(RM.epMapLbl)}</label><input type="url" id="set-eid-pr-map" class="form-control" dir="ltr" placeholder="https://maps.google.com/..." value="${escapeHtml(ep.mapUrl || "")}" /></div>
                 </div>`;
             })()}
-                        <div style="margin:8px 0 10px;padding:10px 12px;border-radius:10px;background:#ffffff;border:1px solid #cbd7e6;">
-              <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.82rem;color:#7a520b;cursor:pointer;margin-bottom:7px;">
-                <input type="checkbox" id="set-ram-show-fitr" ${rt.showZakatFitrBar !== false ? "checked" : ""} style="width:16px;height:16px;accent-color:#c99738;" />
+                        <div class="adm-u-099">
+              <label class="adm-u-100">
+                <input type="checkbox" id="set-ram-show-fitr" ${rt.showZakatFitrBar !== false ? "checked" : ""} class="adm-u-101" />
                 <span>${escapeHtml(RM.fitrBarChk)}</span>
               </label>
-              <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.82rem;color:var(--nks-navy-head);cursor:pointer;margin-bottom:6px;">
-                <input type="checkbox" id="set-ram-prog-en" ${rt.ramadanProgramEnabled ? "checked" : ""} style="width:16px;height:16px;accent-color:#0F513D;" />
+              <label class="adm-u-102">
+                <input type="checkbox" id="set-ram-prog-en" ${rt.ramadanProgramEnabled ? "checked" : ""} class="adm-u-067" />
                 <span>${escapeHtml(RM.progChk)}</span>
               </label>
-              <div class="form-group" style="margin-bottom:4px;">
-                <label style="font-size:0.78rem;font-weight:700;">${escapeHtml(RM.progLbl)} (${lang.toUpperCase()})</label>
+              <div class="form-group adm-u-050">
+                <label class="adm-u-095">${escapeHtml(RM.progLbl)} (${lang.toUpperCase()})</label>
                 <textarea id="set-ram-prog-note" rows="2" class="form-control">${escapeHtml((rt.ramadanProgramNote && pickLang(rt.ramadanProgramNote, lang)) || "")}</textarea>
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+              <div class="adm-u-103">
                 <button type="button" class="btn btn-outline btn-sm" id="set-ram-copy-url" data-copied="${escapeHtml(RM.copiedOk)}">${escapeHtml(RM.copyRamUrl)}</button>
                 <button type="button" class="btn btn-outline btn-sm" id="set-cards-copy-url" data-copied="${escapeHtml(RM.copiedOk)}">${escapeHtml(RM.copyCardUrl)}</button>
               </div>
             </div>
-                        <div id="set-ram-status" class="alert-box alert-success" style="display:none;margin-bottom:8px;"></div>
+                        <div id="set-ram-status" class="alert-box alert-success adm-u-041"></div>
             <button type="button" class="btn btn-primary btn-sm" id="set-ram-save" data-ok-msg="${escapeHtml(RM.savedOk)}" data-err-date="${escapeHtml(RM.errDate)}">${escapeHtml(RM.btnSave)}</button>
           </div>`;
       })()}
 
-      <hr style="margin:22px 0;border:none;border-top:1px solid var(--border);" />
+      <hr class="adm-u-104" />
       </div>
 
       <!-- 2B. Donation Campaigns with Progress Bars -->
-      <details id="adm-sec-campaigns" data-set-grp="finance" ${editC ? "open" : ""} style="border:1.5px solid #e3cf9d;border-radius:12px;padding:12px;margin-bottom:14px;background:#fdfaf3;">
-        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.campHead)} (${campaigns.length})</summary>
-        <div style="margin-top:12px;">
+      <details id="adm-sec-campaigns" data-set-grp="finance" ${editC ? "open" : ""} class="adm-u-105">
+        <summary class="adm-u-106">${escapeHtml(CTA.campHead)} (${campaigns.length})</summary>
+        <div class="adm-u-107">
           <div class="form-grid-2">
             <div class="form-group"><label>${escapeHtml(CTA.campTitle)} (${lang.toUpperCase()})</label><input type="text" id="dc-title" class="form-control" value="${editC ? escapeHtml(pickLang(editC.title, lang)) : ""}" /></div>
             <div class="form-group"><label>${escapeHtml(CTA.campVipps)}</label><input type="text" id="dc-vipps" class="form-control" dir="ltr" value="${editC ? escapeHtml(editC.vippsCode || "") : ""}" placeholder="123456 / https://qr.vipps.no/..." /></div>
@@ -1170,7 +1178,7 @@
             <div class="form-group"><label>${escapeHtml(CTA.campRaised)}</label><input type="number" id="dc-raised" class="form-control" min="0" step="100" value="${editC ? Number(editC.raisedNok || 0) : 0}" /></div>
           </div>
           <div class="form-group"><label>${escapeHtml(CTA.campDesc)} (${lang.toUpperCase()})</label><textarea id="dc-desc" rows="2" class="form-control">${editC ? escapeHtml(pickLang(editC.desc, lang)) : ""}</textarea></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <div class="adm-u-108">
             <button type="button" class="btn btn-gold btn-sm" id="dc-save">${escapeHtml(CTA.campSave)}</button>
             ${editC ? `<button type="button" class="btn btn-outline btn-sm" id="dc-cancel">${escapeHtml(CTA.campNew)}</button>` : ""}
           </div>
@@ -1184,9 +1192,9 @@
       </details>
 
       <!-- 2C. Zakat & Zakat al-Fitr Calculator Rates -->
-      <details id="adm-sec-zakat" data-set-grp="finance" style="border:1.5px solid #cbd7e6;border-radius:12px;padding:12px;margin-bottom:14px;background:#f8fbff;">
-        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.zakatHead)}</summary>
-        <div class="form-grid-2" style="margin-top:12px;">
+      <details id="adm-sec-zakat" data-set-grp="finance" class="adm-u-109">
+        <summary class="adm-u-106">${escapeHtml(CTA.zakatHead)}</summary>
+        <div class="form-grid-2 adm-u-107">
           <div class="form-group"><label>${escapeHtml(CTA.zGold)}</label><input type="number" id="set-zakat-gold" class="form-control" min="1" step="1" value="${Number(s.zakatGoldNok || 950)}" /></div>
           <div class="form-group"><label>${escapeHtml(CTA.zSilver)}</label><input type="number" id="set-zakat-silver" class="form-control" min="1" step="0.5" value="${Number(s.zakatSilverNok || 12)}" /></div>
           <div class="form-group"><label>${escapeHtml(CTA.zFitr)}</label><input type="number" id="set-zakat-fitr" class="form-control" min="10" step="5" value="${Number(s.zakatFitrNok || 120)}" /></div>
@@ -1195,9 +1203,9 @@
       </details>
 
       <!-- 2D. Harstad Halal Directory Manager -->
-      <details id="adm-sec-halal" data-set-grp="services" ${editH ? "open" : ""} style="border:1.5px solid #a7f3d0;border-radius:12px;padding:12px;margin-bottom:14px;background:#f0fdf4;">
-        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.halalHead)} (${halalList.length})</summary>
-        <div style="margin-top:12px;">
+      <details id="adm-sec-halal" data-set-grp="services" ${editH ? "open" : ""} class="adm-u-110">
+        <summary class="adm-u-106">${escapeHtml(CTA.halalHead)} (${halalList.length})</summary>
+        <div class="adm-u-107">
           <div class="form-grid-2">
             <div class="form-group"><label>${escapeHtml(CTA.hName)}</label><input type="text" id="hl-name" class="form-control" value="${editH ? escapeHtml(editH.name || "") : ""}" /></div>
             <div class="form-group"><label>${escapeHtml(CTA.hType)}</label>
@@ -1211,7 +1219,7 @@
             <div class="form-group"><label>${escapeHtml(CTA.hMap)}</label><input type="url" id="hl-map" class="form-control" dir="ltr" value="${editH ? escapeHtml(editH.mapsUrl || "") : ""}" placeholder="https://maps.google.com/..." /></div>
           </div>
           <div class="form-group"><label>${escapeHtml(CTA.hNote)} (${lang.toUpperCase()})</label><textarea id="hl-note" rows="2" class="form-control">${editH ? escapeHtml(pickLang(editH.note, lang)) : ""}</textarea></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <div class="adm-u-108">
             <button type="button" class="btn btn-primary btn-sm" id="hl-save">${escapeHtml(CTA.hSave)}</button>
             ${editH ? `<button type="button" class="btn btn-outline btn-sm" id="hl-cancel">${escapeHtml(CTA.hNew)}</button>` : ""}
           </div>
@@ -1225,9 +1233,9 @@
       </details>
 
       <!-- 2D-2. Harstad Store Deals & Discounts Manager (7-Lang Auto-Translate + Super-Admin Visibility) -->
-      <details id="adm-sec-deals" data-set-grp="services" ${editD ? "open" : ""} style="border:1.5px solid #f59e0b;border-radius:12px;padding:12px;margin-bottom:14px;background:#fffbeb;">
-        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.dlHead)} (${dealsList.length})</summary>
-        <div style="margin-top:12px;">
+      <details id="adm-sec-deals" data-set-grp="services" ${editD ? "open" : ""} class="adm-u-111">
+        <summary class="adm-u-106">${escapeHtml(CTA.dlHead)} (${dealsList.length})</summary>
+        <div class="adm-u-107">
           <div class="form-grid-2">
             <div class="form-group"><label>${escapeHtml(CTA.dlStore)}</label><input type="text" id="dl-store" class="form-control" value="${editD ? escapeHtml(editD.storeName || "") : ""}" placeholder="Kamils AS / REMA 1000..." /></div>
             <div class="form-group"><label>${escapeHtml(CTA.dlBadge)}</label><input type="text" id="dl-badge" class="form-control" value="${editD ? escapeHtml(editD.badge || "") : ""}" placeholder="-20%" /></div>
@@ -1239,16 +1247,16 @@
             <div class="form-group"><label>${escapeHtml(CTA.dlUrl)}</label><input type="url" id="dl-url" class="form-control" dir="ltr" value="${editD ? escapeHtml(editD.url || "") : ""}" placeholder="https://..." /></div>
             <div class="form-group">
               <label>${escapeHtml(({nb:"🖼️ Annonsebilde (last opp fra mobil eller lim inn URL)",en:"🖼️ Ad Banner Image (upload from phone or paste URL)",ar:"🖼️ صورة الإعلان (ارفع من الجوّال أو الصق رابطاً)",so:"🖼️ Sawirka Xayeysiiska (ka soo geli mobilka ama URL)",tr:"🖼️ İlan Görseli (telefondan yükle veya URL yapıştır)",ku:"🖼️ Wêneyê Reklamê (ji mobîlê bar bike an URL)",ur:"🖼️ اشتہار کی تصویر (موبائل سے اپ لوڈ یا لنک)",fa:"🖼️ تصویر آگهی (آپلود از موبایل یا لینک)",ps:"🖼️ د اعلان انځور (له موبایله پورته کړئ یا لینک)"})[lang] || "🖼️ Ad Banner Image")}</label>
-              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-                <input type="text" id="dl-img" class="form-control" dir="ltr" style="flex:1;min-width:160px;" value="${editD ? escapeHtml(editD.image || "") : ""}" placeholder="https://... / data:image/webp..." />
-                <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0;white-space:nowrap;">📷 ${escapeHtml(({nb:"Velg bilde",en:"Upload photo",ar:"اختر صورة",so:"Dooro sawir",tr:"Fotoğraf seç",ku:"Wêne hilbijêre",ur:"تصویر منتخب کریں",fa:"انتخاب عکس",ps:"انځور وټاکئ"})[lang] || "Upload")}<input type="file" id="dl-img-file" accept="image/*" style="display:none;" /></label>
+              <div class="adm-u-112">
+                <input type="text" id="dl-img" class="form-control adm-u-113" dir="ltr" value="${editD ? escapeHtml(editD.image || "") : ""}" placeholder="https://... / data:image/webp..." />
+                <label class="btn btn-outline btn-sm adm-u-114">📷 ${escapeHtml(({nb:"Velg bilde",en:"Upload photo",ar:"اختر صورة",so:"Dooro sawir",tr:"Fotoğraf seç",ku:"Wêne hilbijêre",ur:"تصویر منتخب کریں",fa:"انتخاب عکس",ps:"انځور وټاکئ"})[lang] || "Upload")}<input type="file" id="dl-img-file" accept="image/*" class="adm-u-008" /></label>
                 <button type="button" class="btn btn-outline btn-sm" id="dl-img-clear" title="Clear">✕</button>
               </div>
-              <div id="dl-img-preview" style="margin-top:6px;">${editD && editD.image ? `<img src="${escapeHtml(editD.image)}" alt="" style="max-height:76px;border-radius:8px;border:1px solid #cbd5e1;" />` : ""}</div>
+              <div id="dl-img-preview" class="adm-u-115">${editD && editD.image ? `<img src="${escapeHtml(editD.image)}" alt="" class="adm-u-116" />` : ""}</div>
             </div>
           </div>
           <div class="form-group"><label>${escapeHtml(CTA.dlDesc)} (${lang.toUpperCase()})</label><textarea id="dl-desc" rows="2" class="form-control">${editD ? escapeHtml(pickLang(editD.desc, lang)) : ""}</textarea></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <div class="adm-u-108">
             <button type="button" class="btn btn-gold btn-sm" id="dl-save">${escapeHtml(CTA.dlSave)}</button>
             <button type="button" class="btn btn-outline btn-sm" id="dl-archive-expired">${escapeHtml(dlExpUi.btn)}${expiredDealsCount > 0 ? ` (${expiredDealsCount})` : ""}</button>
             ${editD ? `<button type="button" class="btn btn-outline btn-sm" id="dl-cancel">${escapeHtml(CTA.dlNew)}</button>` : ""}
@@ -1259,16 +1267,16 @@
               <tbody>${dealRows}</tbody>
             </table>
           </div>
-          <hr style="margin:18px 0;border:none;border-top:1px dashed #d4be8a;" />
+          <hr class="adm-u-117" />
           <div id="adm-weekly-stores-mgr-box"></div>
         </div>
       </details>
 
       <!-- 2B-2. Recurring Monthly Donations (Faste gaver / Vipps Recurring & AvtaleGiro) -->
-      <details id="adm-sec-recurring" data-set-grp="finance" style="border:1.5px solid #c99738;border-radius:12px;padding:12px;margin-bottom:14px;background:#fffdf5;">
-        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(RE.recHead)} (${pledgesList.length})</summary>
-        <div style="margin-top:12px;">
-          <label style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:0.86rem;margin-bottom:10px;cursor:pointer;">
+      <details id="adm-sec-recurring" data-set-grp="finance" class="adm-u-118">
+        <summary class="adm-u-106">${escapeHtml(RE.recHead)} (${pledgesList.length})</summary>
+        <div class="adm-u-107">
+          <label class="adm-u-119">
             <input type="checkbox" id="rec-enabled" ${recCfg.enabled !== false ? "checked" : ""} />
             <span>${escapeHtml(RE.recEnable)}</span>
           </label>
@@ -1278,15 +1286,15 @@
             <div class="form-group"><label>${escapeHtml(RE.recVippsUrl)}</label><input type="url" id="rec-vipps-url" class="form-control" dir="ltr" value="${escapeHtml(recCfg.vippsRecurringUrl || "")}" placeholder="https://..." /></div>
             <div class="form-group"><label>${escapeHtml(RE.recVippsApi)}</label><input type="url" id="rec-vipps-api" class="form-control" dir="ltr" value="${escapeHtml(recCfg.vippsRecurringApiUrl || "")}" placeholder="https://nks-vipps.workers.dev" /></div>
           </div>
-          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.84rem;margin-bottom:12px;cursor:pointer;">
+          <label class="adm-u-120">
             <input type="checkbox" id="rec-tax" ${recCfg.taxDeductibleEnabled ? "checked" : ""} />
             <span>${escapeHtml(RE.recTax)}</span>
           </label>
           <button type="button" class="btn btn-gold btn-sm" id="rec-save-cfg">${escapeHtml(RE.recSave)}</button>
 
           ${pledgesList.length ? `
-            <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;flex-wrap:wrap;gap:6px;">
-              <strong style="font-size:0.86rem;color:var(--andalus-deep);">${escapeHtml(RE.pledgeHead)} (${pledgesList.length})</strong>
+            <div class="adm-u-121">
+              <strong class="adm-u-122">${escapeHtml(RE.pledgeHead)} (${pledgesList.length})</strong>
               <button type="button" class="btn btn-outline btn-sm" id="rec-export-pledges">${escapeHtml(RE.pledgeExport)}</button>
             </div>
             <div class="table-responsive">
@@ -1299,17 +1307,17 @@
       </details>
 
       <!-- 2D-3. Islamic Encyclopedia & Qaf AI Manager -->
-      <details id="adm-sec-encyclopedia" data-set-grp="services" ${editEnc ? "open" : ""} style="border:1.5px solid #1d4e89;border-radius:12px;padding:12px;margin-bottom:14px;background:#f5f9ff;">
-        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(RE.encHead)} (${customEncList.length})</summary>
-        <div style="margin-top:12px;">
+      <details id="adm-sec-encyclopedia" data-set-grp="services" ${editEnc ? "open" : ""} class="adm-u-123">
+        <summary class="adm-u-106">${escapeHtml(RE.encHead)} (${customEncList.length})</summary>
+        <div class="adm-u-107">
           <div class="form-grid-2">
             <div class="form-group"><label>${escapeHtml(RE.qafUrl)}</label><input type="url" id="enc-qaf-url" class="form-control" dir="ltr" value="${escapeHtml(s.qafUrl || "https://qaf.ai/")}" /></div>
             <div class="form-group"><label>${escapeHtml(RE.qafApi)}</label><input type="url" id="enc-qaf-api" class="form-control" dir="ltr" value="${escapeHtml(s.qafApiEndpoint || "")}" placeholder="https://..." /></div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="enc-save-qaf" style="margin-bottom:14px;">${escapeHtml(RE.qafSave)}</button>
+          <button type="button" class="btn btn-primary btn-sm adm-u-124" id="enc-save-qaf">${escapeHtml(RE.qafSave)}</button>
 
-          <hr style="margin:10px 0 12px;border:none;border-top:1px dashed #cbd7e6;" />
-          <strong style="display:block;margin-bottom:8px;color:var(--andalus-deep);font-size:0.88rem;">${escapeHtml(RE.encAddHead)}</strong>
+          <hr class="adm-u-125" />
+          <strong class="adm-u-126">${escapeHtml(RE.encAddHead)}</strong>
           <div class="form-grid-2">
             <div class="form-group"><label>${escapeHtml(RE.encCat)}</label>
               <select id="enc-cat" class="form-control">
@@ -1370,7 +1378,7 @@
               <input type="url" id="enc-video" class="form-control" dir="ltr" value="${editEnc ? escapeHtml(editEnc.videoUrl || "") : ""}" placeholder="https://www.youtube.com/watch?v=..." />
             </div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <div class="adm-u-108">
             <button type="button" class="btn btn-gold btn-sm" id="enc-save-item">${escapeHtml(RE.encSave)}</button>
             ${editEnc ? `<button type="button" class="btn btn-outline btn-sm" id="enc-cancel-item">${escapeHtml(RE.encNew)}</button>` : ""}
           </div>
@@ -1385,25 +1393,25 @@
       </details>
 
       <!-- 2D-4. Department Contact Emails (General, Help, Suggestions + Bilingual Auto-Translation) -->
-      <details id="adm-sec-emails" data-set-grp="core" style="border:1.5px solid #0284c7;border-radius:12px;padding:12px;margin-bottom:14px;background:#f0f9ff;">
-        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CML.emHead)}</summary>
-        <div style="margin-top:12px;">
-          <p class="alert-box alert-info" style="font-size:0.82rem;margin-bottom:10px;">${escapeHtml(CML.emNote)}</p>
+      <details id="adm-sec-emails" data-set-grp="core" class="adm-u-127">
+        <summary class="adm-u-106">${escapeHtml(CML.emHead)}</summary>
+        <div class="adm-u-107">
+          <p class="alert-box alert-info adm-u-128">${escapeHtml(CML.emNote)}</p>
           <div class="form-grid-2">
             <div class="form-group"><label>${escapeHtml(CML.emGen)}</label><input type="email" id="ctm-general" class="form-control" dir="ltr" value="${escapeHtml(ctEmails.general || "post@norkultursenter.no")}" /></div>
             <div class="form-group"><label>${escapeHtml(({nb:"E-post for medlemskap (medlem@)",en:"Membership Inquiries Email (medlem@)",ar:"بريد قسم العضوية (medlem@)",so:"Iimaylka Xubinnimada (medlem@)",tr:"Üyelik Birimi E-postası (medlem@)",ku:"E-nameya Endamtiyê (medlem@)",ur:"رکنیت ڈیسک ای میل (medlem@)",fa:"ایمیل بخش عضویت (medlem@)",ps:"د غړیتوب برخې برېښنالیک (medlem@)"})[lang] || "Membership Email (medlem@)")}</label><input type="email" id="ctm-membership" class="form-control" dir="ltr" value="${escapeHtml(ctEmails.membership || "medlem@norkultursenter.no")}" /></div>
             <div class="form-group"><label>${escapeHtml(CML.emSug)}</label><input type="email" id="ctm-suggestions" class="form-control" dir="ltr" value="${escapeHtml(ctEmails.suggestions || "styre@norkultursenter.no")}" /></div>
             <div class="form-group"><label>${escapeHtml(CML.emHelp)}</label><input type="email" id="ctm-help" class="form-control" dir="ltr" value="${escapeHtml(ctEmails.help || "sosialt@norkultursenter.no")}" /></div>
-            <div class="form-group" style="grid-column:1/-1;"><label>${escapeHtml(CML.emHook)}</label><input type="url" id="ctm-webhook" class="form-control" dir="ltr" value="${escapeHtml(ctEmails.webhookUrl || "")}" placeholder="https://..." /></div>
+            <div class="form-group adm-u-129"><label>${escapeHtml(CML.emHook)}</label><input type="url" id="ctm-webhook" class="form-control" dir="ltr" value="${escapeHtml(ctEmails.webhookUrl || "")}" placeholder="https://..." /></div>
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="ctm-save">${escapeHtml(CML.emSave)}</button>
         </div>
       </details>
 
       <!-- 2D-5. Custom Family Leisure Places in Harstad -->
-      <details id="adm-sec-leisure" data-set-grp="services" ${editLs ? "open" : ""} style="border:1.5px solid #10b981;border-radius:12px;padding:12px;margin-bottom:14px;background:#ecfdf5;">
-        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CML.lsHead)} (${customLeisure.length})</summary>
-        <div style="margin-top:12px;">
+      <details id="adm-sec-leisure" data-set-grp="services" ${editLs ? "open" : ""} class="adm-u-130">
+        <summary class="adm-u-106">${escapeHtml(CML.lsHead)} (${customLeisure.length})</summary>
+        <div class="adm-u-107">
           <div class="form-grid-2">
             <div class="form-group"><label>${escapeHtml(CML.lsName)}</label><input type="text" id="ls-name" class="form-control" value="${editLs ? escapeHtml(editLs.name || "") : ""}" /></div>
             <div class="form-group"><label>${escapeHtml(CML.lsCat)}</label>
@@ -1417,7 +1425,7 @@
             <div class="form-group"><label>${escapeHtml(CML.lsMap)}</label><input type="url" id="ls-map" class="form-control" dir="ltr" value="${editLs ? escapeHtml(editLs.mapsUrl || "") : ""}" placeholder="https://maps.google.com/..." /></div>
           </div>
           <div class="form-group"><label>${escapeHtml(CML.lsNote)} (${lang.toUpperCase()})</label><textarea id="ls-note" rows="2" class="form-control">${editLs ? escapeHtml(pickLang(editLs.note, lang)) : ""}</textarea></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <div class="adm-u-108">
             <button type="button" class="btn btn-gold btn-sm" id="ls-save">${escapeHtml(CML.lsSave)}</button>
             ${editLs ? `<button type="button" class="btn btn-outline btn-sm" id="ls-cancel">${escapeHtml(CML.lsNew)}</button>` : ""}
           </div>
@@ -1432,12 +1440,12 @@
       </details>
 
       <!-- 2E. Janazah Committee Contacts -->
-      <details id="adm-sec-janazah" data-set-grp="services" style="border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;margin-bottom:16px;background:#f8fafc;">
-        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(CTA.janHead)}</summary>
-        <div style="margin-top:12px;">
+      <details id="adm-sec-janazah" data-set-grp="services" class="adm-u-131">
+        <summary class="adm-u-106">${escapeHtml(CTA.janHead)}</summary>
+        <div class="adm-u-107">
           <div class="form-grid-2">
             <div class="form-group"><label>${escapeHtml(CTA.jCoord)}</label><input type="text" id="jz-coord" class="form-control" value="${escapeHtml(jz.coordinator || "")}" /></div>
-            <div class="form-group"><label>${escapeHtml(CTA.jPhone)}</label><input type="tel" id="jz-phone" class="form-control" dir="ltr" style="direction:ltr;unicode-bidi:isolate;text-align:left;" value="${escapeHtml(jz.phone || "")}" /></div>
+            <div class="form-group"><label>${escapeHtml(CTA.jPhone)}</label><input type="tel" id="jz-phone" class="form-control adm-u-132" dir="ltr" value="${escapeHtml(jz.phone || "")}" /></div>
             <div class="form-group"><label>${escapeHtml(CTA.jEmail)}</label><input type="email" id="jz-email" class="form-control" dir="ltr" value="${escapeHtml(jz.email || "")}" /></div>
           </div>
           <div class="form-group"><label>${escapeHtml(CTA.jCem)} (${lang.toUpperCase()})</label><textarea id="jz-cem" rows="2" class="form-control">${escapeHtml(pickLang(jz.cemeteryNote, lang))}</textarea></div>
@@ -1459,10 +1467,10 @@
           ps: { head: "د هارسټاد د تیلو پمپونه او بیې (وړیا Firebase همغږي)", note: "د ډیزل او پټرول 95 بیې دلته یا مستقیم د اصلي پاڼې له کړکۍ تازه کړئ.", st: "پمپ / سټیشن" }
         };
         const FA = FUEL_ADM_I18N[lang] || FUEL_ADM_I18N.nb;
-        return `<details id="adm-sec-fuel" data-set-grp="services" style="border:1.5px solid #c99738;border-radius:12px;padding:12px;margin-bottom:16px;background:#fffdf6;">
-        <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.95rem;">⛽ ${escapeHtml(FA.head)} (${(s.fuelStations || []).length})</summary>
-        <div style="margin-top:10px;">
-          <p class="alert-box alert-info" style="font-size:0.82rem;margin-bottom:10px;">${escapeHtml(FA.note)}</p>
+        return `<details id="adm-sec-fuel" data-set-grp="services" class="adm-u-133">
+        <summary class="adm-u-106">⛽ ${escapeHtml(FA.head)} (${(s.fuelStations || []).length})</summary>
+        <div class="adm-u-134">
+          <p class="alert-box alert-info adm-u-128">${escapeHtml(FA.note)}</p>
           <div class="table-responsive">
             <table class="data-table">
               <thead><tr><th>${escapeHtml(FA.st)}</th><th>Diesel (NOK)</th><th>Bensin 95 (NOK)</th></tr></thead>`;
@@ -1470,36 +1478,36 @@
               <tbody>
                 ${(s.fuelStations || []).map(fs => `
                   <tr>
-                    <td><strong>${escapeHtml(fs.name)}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(fs.address || "")}</small></td>
-                    <td><input type="number" step="0.01" min="12" max="45" class="form-control adm-fs-diesel" data-id="${escapeHtml(fs.id)}" value="${Number(fs.diesel || 0).toFixed(2)}" style="min-width:92px;" dir="ltr" /></td>
-                    <td><input type="number" step="0.01" min="12" max="45" class="form-control adm-fs-petrol" data-id="${escapeHtml(fs.id)}" value="${Number(fs.petrol95 || 0).toFixed(2)}" style="min-width:92px;" dir="ltr" /></td>
+                    <td><strong>${escapeHtml(fs.name)}</strong><br/><small class="adm-u-016">${escapeHtml(fs.address || "")}</small></td>
+                    <td><input type="number" step="0.01" min="12" max="45" class="form-control adm-fs-diesel adm-u-135" data-id="${escapeHtml(fs.id)}" value="${Number(fs.diesel || 0).toFixed(2)}" dir="ltr" /></td>
+                    <td><input type="number" step="0.01" min="12" max="45" class="form-control adm-fs-petrol adm-u-135" data-id="${escapeHtml(fs.id)}" value="${Number(fs.petrol95 || 0).toFixed(2)}" dir="ltr" /></td>
                   </tr>`).join("")}
               </tbody>
             </table>
           </div>
-          <button type="button" class="btn btn-gold btn-sm" id="adm-fuel-save" style="margin-top:10px;">💾 ${escapeHtml(({nb:"Lagre drivstoffpriser",en:"Save Fuel Prices",ar:"حفظ أسعار الوقود",so:"Kaydi qiimaha shidaalka",tr:"Yakıt Fiyatlarını Kaydet",ku:"Bihayên Şewatê Tomar bike",ur:"ایندھن کی قیمتیں محفوظ کریں",fa:"ذخیره قیمت‌های تیل",ps:"د تیلو بیې ثبت کړئ"})[lang] || "Lagre drivstoffpriser")}</button>
+          <button type="button" class="btn btn-gold btn-sm adm-u-134" id="adm-fuel-save">💾 ${escapeHtml(({nb:"Lagre drivstoffpriser",en:"Save Fuel Prices",ar:"حفظ أسعار الوقود",so:"Kaydi qiimaha shidaalka",tr:"Yakıt Fiyatlarını Kaydet",ku:"Bihayên Şewatê Tomar bike",ur:"ایندھن کی قیمتیں محفوظ کریں",fa:"ذخیره قیمت‌های تیل",ps:"د تیلو بیې ثبت کړئ"})[lang] || "Lagre drivstoffpriser")}</button>
         </div>
       </details>
 
       <!-- 2C. Interactive Islamic Guides YouTube Video Links Manager (9 Languages + CC Fallback) -->
-      <details class="vis-group-card" style="margin-bottom:18px;" id="adm-sec-guide-videos" data-set-grp="services"${_sgShow("services")}>
+      <details class="vis-group-card adm-u-136" id="adm-sec-guide-videos" data-set-grp="services"${_sgShow("services")}>
         <summary><span>${escapeHtml(ext9("gvHead", lang))}</span></summary>
-        <div style="margin-top:10px;">
-          <p class="alert-box alert-info" style="font-size:0.82rem;margin-bottom:12px;">${escapeHtml(ext9("gvHint", lang))}</p>
+        <div class="adm-u-134">
+          <p class="alert-box alert-info adm-u-137">${escapeHtml(ext9("gvHint", lang))}</p>
           ${["islam", "wudu", "prayer"].map(gk => {
             const gvObj = (STORE.settings && STORE.settings.guideVideos && STORE.settings.guideVideos[gk]) || {};
             const gTitle = gk === "islam" ? ext9("gvIslam", lang) : (gk === "wudu" ? ext9("gvWudu", lang) : ext9("gvPrayer", lang));
             return `
-              <div style="border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#fafcff;">
-                <strong style="display:block;color:var(--andalus-deep);margin-bottom:8px;">${escapeHtml(gTitle)}</strong>
-                <div class="form-group" style="margin-bottom:8px;">
-                  <label style="font-size:0.8rem;">${escapeHtml(ext9("gvFallback", lang))}</label>
+              <div class="adm-u-138">
+                <strong class="adm-u-139">${escapeHtml(gTitle)}</strong>
+                <div class="form-group adm-u-087">
+                  <label class="adm-u-140">${escapeHtml(ext9("gvFallback", lang))}</label>
                   <input type="text" class="form-control adm-gv-inp" data-gk="${gk}" data-gl="ccFallback" dir="ltr" placeholder="https://youtu.be/... or 11-char ID" value="${escapeHtml(gvObj.ccFallback || "")}" />
                 </div>
-                <div class="form-grid-2" style="gap:8px;">
+                <div class="form-grid-2 adm-u-096">
                   ${LANGS.map(lc => `
-                    <div class="form-group" style="margin-bottom:4px;">
-                      <label style="font-size:0.78rem;">${lc.toUpperCase()}</label>
+                    <div class="form-group adm-u-050">
+                      <label class="adm-u-141">${lc.toUpperCase()}</label>
                       <input type="text" class="form-control adm-gv-inp" data-gk="${gk}" data-gl="${lc}" dir="ltr" placeholder="YouTube URL / ID (${lc})" value="${escapeHtml(gvObj[lc] || "")}" />
                     </div>`).join("")}
                 </div>
@@ -1511,7 +1519,7 @@
 
       <!-- 3. Board of Directors Manager (Group: core) -->
       <div class="adm-set-block" data-set-grp="core"${_sgShow("core")}>
-      <h4 id="adm-sec-board" style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("boardMgrHead"))}</h4>
+      <h4 id="adm-sec-board" class="adm-u-027">${escapeHtml(tAdm("boardMgrHead"))}</h4>
       <div class="form-grid-2">
         <div class="form-group"><label>${escapeHtml(ext9("bmTypeLbl", lang))}</label>
           <select id="bm-type" class="form-control">
@@ -1527,24 +1535,24 @@
       </div>
       <div class="form-group">
         <label>${escapeHtml(ext9("bmCommLbl", lang))}</label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <select id="bm-committee" class="form-control" style="flex:1 1 260px;">
+        <div class="adm-u-142">
+          <select id="bm-committee" class="form-control adm-u-143">
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=12.22" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=12.23" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
         <label>${escapeHtml(tAdm("lblBio"))} (${lang.toUpperCase()})</label>
         <textarea id="bm-bio" rows="3" class="form-control">${editB ? escapeHtml(pickLang(editB.bio, lang)) : ""}</textarea>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <div class="adm-u-142">
         <button type="button" class="btn btn-gold btn-sm" id="bm-save">${editB ? escapeHtml(ext9("bmSaveEdit", lang)) : escapeHtml(tAdm("btnAddBoard"))}</button>
         ${editB ? `<button type="button" class="btn btn-outline btn-sm" id="bm-cancel">${escapeHtml(ext9("bmCancel", lang))}</button>` : ""}
       </div>
 
-      <div class="table-responsive" style="margin-top:12px;">
+      <div class="table-responsive adm-u-107">
         <table class="data-table">
           <thead><tr><th>#</th><th>${escapeHtml(tAdm("colName"))}</th><th>${escapeHtml(tAdm("lblRole"))}</th><th>${escapeHtml(tMain("lblEmail"))}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
           <tbody>${boardRows}</tbody>
@@ -1834,13 +1842,18 @@
           ampCr.style.display = (th !== "off" && !isEid && !isCivic) ? "" : "none";
           const curMode = phone.getAttribute("data-prev-mode") || "light";
           const usePCr = (isLightPrevTh && curMode === "light");
-          ampCr.src = usePCr ? "images/ramadan-crescent-karem-pearl.webp?v=12.22" : "images/ramadan-crescent-karem-gold.webp?v=12.22";
+          ampCr.src = usePCr ? "images/ramadan-crescent-karem-pearl.webp?v=12.23" : "images/ramadan-crescent-karem-gold.webp?v=12.23";
         }
         if (capL) capL.style.display = (th !== "off" && capMap[th]) ? "" : "none";
         if (capR) capR.style.display = (th !== "off" && capMap[th]) ? "" : "none";
         if (th !== "off" && capMap[th]) {
-          if (capL) capL.src = `images/banner-cap-${capMap[th]}-l.webp?v=12.22`;
-          if (capR) capR.src = `images/banner-cap-${capMap[th]}-r.webp?v=12.22`;
+          const prevMd = phone.getAttribute("data-prev-mode") || "light";
+          let capKey = capMap[th];
+          if (th === "new_year_pearl" && prevMd === "light") capKey = "newyear-pearl";
+          else if (th === "new_year_indigo") capKey = "newyear-indigo";
+          else if (th === "national_17mai_ivory" && prevMd === "light") capKey = "17mai-ivory";
+          if (capL) capL.src = `images/banner-cap-${capKey}-l.webp?v=12.23`;
+          if (capR) capR.src = `images/banner-cap-${capKey}-r.webp?v=12.23`;
         }
       }
       if (banTitle) {
@@ -1868,15 +1881,15 @@
         if (visOrn) {
           let srcs;
           if (is17Mai) {
-            srcs = ["images/orn-17mai-1.webp?v=12.22", "images/orn-17mai-2.webp?v=12.22", "images/orn-17mai-1.webp?v=12.22", "images/orn-17mai-2.webp?v=12.22"];
+            srcs = ["images/orn-17mai-1.webp?v=12.23", "images/orn-17mai-2.webp?v=12.23", "images/orn-17mai-1.webp?v=12.23", "images/orn-17mai-2.webp?v=12.23"];
           } else if (isNewYear) {
-            srcs = ["images/orn-newyear-1.webp?v=12.22", "images/orn-newyear-2.webp?v=12.22", "images/orn-newyear-1.webp?v=12.22", "images/orn-newyear-2.webp?v=12.22"];
+            srcs = ["images/orn-newyear-1.webp?v=12.23", "images/orn-newyear-2.webp?v=12.23", "images/orn-newyear-1.webp?v=12.23", "images/orn-newyear-2.webp?v=12.23"];
           } else if (isEid) {
             srcs = selEo === "mix"
-              ? ["1","2","4","3"].map(n => `images/eid-ornament-${n}.webp?v=12.22`)
-              : [selEo,selEo,selEo,selEo].map(n => `images/eid-ornament-${n}.webp?v=12.22`);
+              ? ["1","2","4","3"].map(n => `images/eid-ornament-${n}.webp?v=12.23`)
+              : [selEo,selEo,selEo,selEo].map(n => `images/eid-ornament-${n}.webp?v=12.23`);
           } else {
-            const g1 = "images/ramadan-lantern-gold-1.webp?v=12.22", g2 = "images/ramadan-lantern-gold-2.webp?v=12.22";
+            const g1 = "images/ramadan-lantern-gold-1.webp?v=12.23", g2 = "images/ramadan-lantern-gold-2.webp?v=12.23";
             srcs = selRl === "1" ? [g1,g1,g1,g1] : (selRl === "2" ? [g2,g2,g2,g2] : [g1,g2,g1,g2]);
           }
           ["amp-o1","amp-o2","amp-o3","amp-o4"].forEach((id, i) => {
@@ -1893,8 +1906,8 @@
       const ramIco = document.getElementById("amp-ram-ico");
       if (ramIco) {
         ramIco.src = is17Mai
-          ? `images/icon-17mai-${sel17}.webp?v=12.22`
-          : (isNewYear ? `images/icon-newyear-${selNy}.webp?v=12.22` : `images/ramadan-icon-${selIco}.webp?v=12.22`);
+          ? `images/icon-17mai-${sel17}.webp?v=12.23`
+          : (isNewYear ? `images/icon-newyear-${selNy}.webp?v=12.23` : `images/ramadan-icon-${selIco}.webp?v=12.23`);
       }
 
       const stLbl = document.getElementById("amp-status-lbl");
@@ -2822,10 +2835,10 @@
           const inp = document.getElementById("dl-img");
           const pv = document.getElementById("dl-img-preview");
           if (inp) inp.value = out;
-          if (pv) pv.innerHTML = `<img src="${escapeHtml(out)}" alt="" style="max-height:76px;border-radius:8px;border:1px solid #cbd5e1;" />`;
+          if (pv) pv.innerHTML = `<img src="${escapeHtml(out)}" alt="" class="adm-u-116" />`;
           uploadMediaToCloudOrKeep(out, "deals", "deal.webp").then((finalUrl) => {
             if (inp) inp.value = finalUrl;
-            if (pv) pv.innerHTML = `<img src="${escapeHtml(finalUrl)}" alt="" style="max-height:76px;border-radius:8px;border:1px solid #cbd5e1;" />`;
+            if (pv) pv.innerHTML = `<img src="${escapeHtml(finalUrl)}" alt="" class="adm-u-116" />`;
             const isC = /^https:\/\//i.test(String(finalUrl || ""));
             toast(isC ? "☁️ Firebase Storage OK!" : ("✓ WebP (" + Math.round(out.length / 1024) + " KB)"), "success");
           });
@@ -2984,29 +2997,29 @@
 
       const rowsHtml = allRows.map(st => {
         const isVis = st.isCustom ? (st.visible !== false && !hiddenSet.has(st.id)) : (!hiddenSet.has(st.id) && !(cms.weeklyStoreOverrides[st.id] && cms.weeklyStoreOverrides[st.id].hidden));
-        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=12.22";
+        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=12.23";
         return `
           <tr data-wkm-row="${escapeHtml(st.id)}">
-            <td style="white-space:nowrap;">
-              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <td class="adm-u-017">
+              <label class="adm-u-144">
                 <input type="checkbox" class="wkm-vis-chk" data-id="${escapeHtml(st.id)}" data-custom="${st.isCustom ? "1" : "0"}" ${isVis ? "checked" : ""} />
-                <img src="${escapeHtml(thumbSrc)}" alt="" width="56" height="32" style="width:56px;height:32px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1;background:#fff;" />
+                <img src="${escapeHtml(thumbSrc)}" alt="" width="56" height="32" class="adm-u-145" />
               </label>
             </td>
-            <td style="min-width:130px;">
+            <td class="adm-u-146">
               <strong>${escapeHtml(st.name)}</strong>
-              ${st.isCustom ? `<span class="badge-pill" style="font-size:0.68rem;margin-inline-start:4px;">★</span>` : ""}
+              ${st.isCustom ? `<span class="badge-pill adm-u-147">★</span>` : ""}
             </td>
-            <td style="min-width:210px;">
-              <input type="url" class="form-control wkm-url-inp" data-id="${escapeHtml(st.id)}" dir="ltr" value="${escapeHtml(st.url || "")}" style="padding:4px 7px;font-size:0.78rem;" />
+            <td class="adm-u-148">
+              <input type="url" class="form-control wkm-url-inp adm-u-149" data-id="${escapeHtml(st.id)}" dir="ltr" value="${escapeHtml(st.url || "")}" />
             </td>
-            <td style="white-space:nowrap;">
-              <div style="display:inline-flex;gap:4px;align-items:center;">
-                <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0;padding:3px 7px;" title="${escapeHtml(W.logo)}">📷<input type="file" class="wkm-logo-file" data-id="${escapeHtml(st.id)}" data-custom="${st.isCustom ? "1" : "0"}" accept="image/*" style="display:none;" /></label>
-                <button type="button" class="btn btn-gold btn-sm wkm-save-row" data-id="${escapeHtml(st.id)}" data-custom="${st.isCustom ? "1" : "0"}" style="padding:3px 8px;" title="${escapeHtml(W.saveRow)}">${escapeHtml(W.saveRow)}</button>
+            <td class="adm-u-017">
+              <div class="adm-u-150">
+                <label class="btn btn-outline btn-sm adm-u-151" title="${escapeHtml(W.logo)}">📷<input type="file" class="wkm-logo-file adm-u-008" data-id="${escapeHtml(st.id)}" data-custom="${st.isCustom ? "1" : "0"}" accept="image/*" /></label>
+                <button type="button" class="btn btn-gold btn-sm wkm-save-row adm-u-152" data-id="${escapeHtml(st.id)}" data-custom="${st.isCustom ? "1" : "0"}" title="${escapeHtml(W.saveRow)}">${escapeHtml(W.saveRow)}</button>
                 ${st.isCustom
-                  ? `<button type="button" class="btn btn-danger btn-sm wkm-del-custom" data-id="${escapeHtml(st.id)}" style="padding:3px 7px;">${escapeHtml(W.delLbl)}</button>`
-                  : (st.hasOverride ? `<button type="button" class="btn btn-outline btn-sm wkm-reset-ov" data-id="${escapeHtml(st.id)}" style="padding:3px 7px;" title="${escapeHtml(W.resetLbl)}">↺</button>` : "")
+                  ? `<button type="button" class="btn btn-danger btn-sm wkm-del-custom adm-u-153" data-id="${escapeHtml(st.id)}">${escapeHtml(W.delLbl)}</button>`
+                  : (st.hasOverride ? `<button type="button" class="btn btn-outline btn-sm wkm-reset-ov adm-u-153" data-id="${escapeHtml(st.id)}" title="${escapeHtml(W.resetLbl)}">↺</button>` : "")
                 }
               </div>
             </td>
@@ -3014,16 +3027,16 @@
       }).join("");
 
       wBox.innerHTML = `
-        <h4 id="adm-sec-weekly-stores" style="margin:0 0 6px;color:var(--andalus-deep);font-size:0.93rem;">${escapeHtml(W.head)} (${allRows.length})</h4>
-        <p style="font-size:0.81rem;color:#475569;margin:0 0 10px;">${escapeHtml(W.desc)}</p>
-        <div class="table-responsive" style="margin-bottom:12px;">
+        <h4 id="adm-sec-weekly-stores" class="adm-u-154">${escapeHtml(W.head)} (${allRows.length})</h4>
+        <p class="adm-u-155">${escapeHtml(W.desc)}</p>
+        <div class="table-responsive adm-u-156">
           <table class="data-table">
             <thead><tr><th>${escapeHtml(W.showLbl)}</th><th>${escapeHtml(W.name)}</th><th>${escapeHtml(W.url)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
             <tbody>${rowsHtml}</tbody>
           </table>
         </div>
         <div class="adm-wkm-add-box">
-          <strong style="display:block;font-size:0.84rem;color:var(--andalus-deep);margin-bottom:8px;">${escapeHtml(W.addHead)}</strong>
+          <strong class="adm-u-157">${escapeHtml(W.addHead)}</strong>
           <div class="form-grid-2">
             <div class="form-group"><label>${escapeHtml(W.name)}</label><input type="text" id="wkm-new-name" class="form-control" placeholder="Power Harstad / Obs Bygg..." /></div>
             <div class="form-group"><label>${escapeHtml(W.cat)}</label>
@@ -3037,9 +3050,9 @@
             <div class="form-group"><label>${escapeHtml(W.url)}</label><input type="url" id="wkm-new-url" class="form-control" dir="ltr" placeholder="https://..." /></div>
             <div class="form-group">
               <label>${escapeHtml(W.logo)}</label>
-              <div style="display:flex;gap:6px;align-items:center;">
-                <input type="text" id="wkm-new-img" class="form-control" dir="ltr" style="flex:1;" placeholder="https://... / WebP" />
-                <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0;white-space:nowrap;">${escapeHtml(W.upBtn)}<input type="file" id="wkm-new-img-file" accept="image/*" style="display:none;" /></label>
+              <div class="adm-u-158">
+                <input type="text" id="wkm-new-img" class="form-control adm-u-007" dir="ltr" placeholder="https://... / WebP" />
+                <label class="btn btn-outline btn-sm adm-u-114">${escapeHtml(W.upBtn)}<input type="file" id="wkm-new-img-file" accept="image/*" class="adm-u-008" /></label>
               </div>
             </div>
           </div>
@@ -3048,12 +3061,12 @@
         <div id="adm-sec-link-health" class="adm-lhc-card">
           <div class="adm-lhc-head">
             <div>
-              <strong style="color:var(--andalus-deep);font-size:0.88rem;">🔗 ${escapeHtml(({nb:"Lenkesjekk (Harstad-butikker, tilbud & skybilder)",en:"Link Health Check (Harstad Stores, Deals & Cloud Media)",ar:"فحص سلامة الروابط (متاجر هارستاد، العروض والصور السحابية)",ur:"لنک ہیلتھ چیک (ہارسٹاڈ اسٹورز اور کلاؤڈ تصاویر)",fa:"بررسی سلامت لینک‌ها (فروشگاه‌های هارستاد و تصاویر ابری)",ps:"د لینکونو روغتیا چک (د هارسټاد پلورنځي او انځورونه)",so:"Hubinta Xiriiriyeyaasha (Dukaamada Harstad & Sawirrada)",tr:"Bağlantı Sağlık Kontrolü (Harstad Mağazaları & Medya)",ku:"Kontrola Lînkan (Firoşgehên Harstad & Wêne)"})[lang] || "Link Health Check")}</strong>
-              <div style="font-size:0.78rem;color:#475569;margin-top:2px;">${escapeHtml(({nb:"Kontrollerer tilgjengelighet på alle butikklenker, lokale tilbud og Firebase Storage-bilder med ett klikk.",en:"Checks reachability of all weekly store URLs, local deal links, and Firebase Storage images in one click.",ar:"يفحص بنقرة واحدة استجابة جميع روابط متاجر هارستاد الأسبوعية، روابط العروض المحلية، وصور Firebase Storage.",ur:"ایک کلک میں تمام اسٹور لنکس، آفرز اور کلاؤڈ تصاویر کی دستیابی چیک کریں۔",fa:"با یک کلیک در دسترس بودن همه لینک‌های فروشگاه‌ها، تخفیف‌ها و تصاویر ابری را بررسی می‌کند.",ps:"په یوه کلیک د ټولو پلورنځیو لینکونه، تخفیفونه او کلاوډ انځورونه چک کوي.",so:"Hal gujin ku hubi dhammaan xiriiriyeyaasha dukaamada iyo sawirrada Cloud.",tr:"Tek tıkla tüm mağaza broşür bağlantılarını, yerel fırsatları ve bulut görsellerini kontrol eder.",ku:"Bi yek klîkê hemû lînkên firoşgehan û wêneyên ewr kontrol dike."})[lang] || "")}</div>
+              <strong class="adm-u-159">🔗 ${escapeHtml(({nb:"Lenkesjekk (Harstad-butikker, tilbud & skybilder)",en:"Link Health Check (Harstad Stores, Deals & Cloud Media)",ar:"فحص سلامة الروابط (متاجر هارستاد، العروض والصور السحابية)",ur:"لنک ہیلتھ چیک (ہارسٹاڈ اسٹورز اور کلاؤڈ تصاویر)",fa:"بررسی سلامت لینک‌ها (فروشگاه‌های هارستاد و تصاویر ابری)",ps:"د لینکونو روغتیا چک (د هارسټاد پلورنځي او انځورونه)",so:"Hubinta Xiriiriyeyaasha (Dukaamada Harstad & Sawirrada)",tr:"Bağlantı Sağlık Kontrolü (Harstad Mağazaları & Medya)",ku:"Kontrola Lînkan (Firoşgehên Harstad & Wêne)"})[lang] || "Link Health Check")}</strong>
+              <div class="adm-u-160">${escapeHtml(({nb:"Kontrollerer tilgjengelighet på alle butikklenker, lokale tilbud og Firebase Storage-bilder med ett klikk.",en:"Checks reachability of all weekly store URLs, local deal links, and Firebase Storage images in one click.",ar:"يفحص بنقرة واحدة استجابة جميع روابط متاجر هارستاد الأسبوعية، روابط العروض المحلية، وصور Firebase Storage.",ur:"ایک کلک میں تمام اسٹور لنکس، آفرز اور کلاؤڈ تصاویر کی دستیابی چیک کریں۔",fa:"با یک کلیک در دسترس بودن همه لینک‌های فروشگاه‌ها، تخفیف‌ها و تصاویر ابری را بررسی می‌کند.",ps:"په یوه کلیک د ټولو پلورنځیو لینکونه، تخفیفونه او کلاوډ انځورونه چک کوي.",so:"Hal gujin ku hubi dhammaan xiriiriyeyaasha dukaamada iyo sawirrada Cloud.",tr:"Tek tıkla tüm mağaza broşür bağlantılarını, yerel fırsatları ve bulut görsellerini kontrol eder.",ku:"Bi yek klîkê hemû lînkên firoşgehan û wêneyên ewr kontrol dike."})[lang] || "")}</div>
             </div>
             <button type="button" class="btn btn-gold btn-sm" id="adm-lhc-run-btn">🔎 ${escapeHtml(({nb:"Kjør lenkesjekk nå",en:"Run Link Check Now",ar:"بدء فحص الروابط الآن",ur:"ابھی فحص شروع کریں",fa:"شروع بررسی لینک‌ها",ps:"اوس لینکونه چک کړئ",so:"Bilow Hubinta Hadda",tr:"Kontrolü Şimdi Başlat",ku:"Kontrolê Niha Dest Pê Bike"})[lang] || "Run Check")}</button>
           </div>
-          <div id="adm-lhc-results" style="margin-top:10px;"></div>
+          <div id="adm-lhc-results" class="adm-u-134"></div>
         </div>
       `;
 
@@ -3189,7 +3202,7 @@
         };
         const L9 = LHC_9[lang] || LHC_9.nb;
         if (btn) btn.disabled = true;
-        outEl.innerHTML = `<div class="alert-box alert-info" style="font-size:0.82rem;">${escapeHtml(L9.running)}</div>`;
+        outEl.innerHTML = `<div class="alert-box alert-info adm-u-161">${escapeHtml(L9.running)}</div>`;
 
         // Collect all URLs to check: weekly stores + local deals + Firebase Storage images
         const targets = [];
@@ -3252,7 +3265,7 @@
         } catch {}
         const sumCls = okCnt === results.length ? "alert-success" : "alert-warn";
         outEl.innerHTML = `
-          <div class="alert-box ${sumCls}" style="font-size:0.82rem;margin-bottom:8px;"><strong>${escapeHtml(L9.sum(okCnt, results.length))}</strong></div>
+          <div class="alert-box ${sumCls} adm-u-162"><strong>${escapeHtml(L9.sum(okCnt, results.length))}</strong></div>
           <div class="table-responsive">
             <table class="data-table">
               <tbody>
@@ -3261,10 +3274,10 @@
                   const pillTxt = r.status === "ok" ? L9.ok : (r.status === "https_ok" ? L9.httpsOk : (r.status === "bad" ? L9.bad : L9.fail));
                   return `
                     <tr>
-                      <td style="white-space:nowrap;font-size:0.76rem;color:#475569;">${escapeHtml(r.tag)}</td>
+                      <td class="adm-u-163">${escapeHtml(r.tag)}</td>
                       <td><strong>${escapeHtml(String(r.name || "").slice(0, 48))}</strong></td>
-                      <td style="white-space:nowrap;"><span class="pub-act-pill ${pillCls}">${escapeHtml(pillTxt)}</span></td>
-                      <td style="white-space:nowrap;"><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="padding:2px 7px;font-size:0.74rem;">${escapeHtml(L9.open)}</a></td>
+                      <td class="adm-u-017"><span class="pub-act-pill ${pillCls}">${escapeHtml(pillTxt)}</span></td>
+                      <td class="adm-u-017"><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm adm-u-164">${escapeHtml(L9.open)}</a></td>
                     </tr>`;
                 }).join("")}
               </tbody>
@@ -3805,7 +3818,7 @@
     const pill = (attrs, checked, labelHtml) => `
       <label class="vis-check-pill ${checked ? "is-on" : "is-off"}">
         <input type="checkbox" ${attrs} ${checked ? "checked" : ""} />
-        <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;">${labelHtml}</span>
+        <span class="adm-u-165">${labelHtml}</span>
       </label>`;
 
     // 1. Global Sections
@@ -4012,9 +4025,9 @@
     const isDirtyNow = _displayPendingChanges > 0;
 
     box.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(L.head)}</h4>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <div class="adm-u-033">
+        <h4 class="adm-u-166">${escapeHtml(L.head)}</h4>
+        <div class="adm-u-045">
           ${isSuperAdmin() ? `<button type="button" class="btn btn-outline btn-sm" id="adm-disp-restore-snap">${escapeHtml(DC.btnRestore)}</button>` : ""}
           <button type="button" class="btn btn-gold btn-sm" id="adm-disp-reset-all">${escapeHtml(L.btnResetAll)}</button>
         </div>
@@ -4028,7 +4041,7 @@
       </div>
       <div id="adm-disp-status" class="alert-box alert-${escapeHtml(_displayLastSavedType)}" style="display:${_displayLastSavedMsg ? "block" : "none"};margin-bottom:10px;font-weight:700;">${escapeHtml(_displayLastSavedMsg)}</div>
 
-      <div class="alert-box alert-info" style="font-size:0.84rem;margin-bottom:12px;">${escapeHtml(L.intro)}</div>
+      <div class="alert-box alert-info adm-u-167">${escapeHtml(L.intro)}</div>
 
       ${grp("sections", L.gSections, `${secOn} / ${secDefs.length}`, `
         <div class="vis-group-actions">
@@ -4049,7 +4062,7 @@
           ${svcKeys.map(k => pill(`data-v-svc="${k}"`, vis.services[k] !== false, escapeHtml((L.sv && L.sv[k]) || k))).join("")}
         </div>
         ${((STORE.settings && STORE.settings.fuelStations) || []).length ? `
-          <div style="margin-top:12px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">⛽ ${escapeHtml(ext9("fuelStSub", lang))}</div>
+          <div class="adm-u-168">⛽ ${escapeHtml(ext9("fuelStSub", lang))}</div>
           <div class="vis-check-grid">
             ${((STORE.settings && STORE.settings.fuelStations) || []).map(st => {
               const hiddenFs = new Set(Array.isArray(vis.hiddenFuelStations) ? vis.hiddenFuelStations : []);
@@ -4080,7 +4093,7 @@
           ${pill('data-v-holcat="islamic"', vis.holidays.islamic !== false, escapeHtml(L.holCatIsl))}
         </div>
         ${holCatalog.length ? `
-          <div style="margin-top:12px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.holItemsSub)}</div>
+          <div class="adm-u-168">${escapeHtml(L.holItemsSub)}</div>
           <div class="vis-check-grid">
             ${holCatalog.map(h => {
               const icon = h.kind === "norway" ? "🇳🇴" : (h.kind === "school" ? "🏫" : (h.kind === "eid" ? "🕌" : "🌙"));
@@ -4095,7 +4108,7 @@
           <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="news" data-val="0">${escapeHtml(L.btnNone)}</button>
         </div>
         <div class="vis-check-grid">
-          ${allNews.map(n => pill(`data-v-news="${escapeHtml(n.id)}"`, n.visible !== false, `📰 ${escapeHtml(pickLang(n.title, lang))} <small style="opacity:0.7;">(${escapeHtml(n.date || "")})</small>`)).join("")}
+          ${allNews.map(n => pill(`data-v-news="${escapeHtml(n.id)}"`, n.visible !== false, `📰 ${escapeHtml(pickLang(n.title, lang))} <small class="adm-u-169">(${escapeHtml(n.date || "")})</small>`)).join("")}
         </div>
       `)}
 
@@ -4144,23 +4157,23 @@
           ${pill('data-v-sec="guidePrayer"', vis.guidePrayer !== false, escapeHtml(ext9("gPrayerVis", lang)))}
           ${allCamp.map(c => pill(`data-v-camp="${escapeHtml(c.id)}"`, c.active !== false, `💛 ${escapeHtml(pickLang(c.title, lang))}`)).join("")}
         </div>
-        <div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.hgTabsSub)}</div>
+        <div class="adm-u-170">${escapeHtml(L.hgTabsSub)}</div>
         <div class="vis-check-grid">
           ${hgTabDefs.map(([k, lbl]) => pill(`data-v-hgtab="${k}"`, vis.harstadTabs[k] !== false, escapeHtml(lbl))).join("")}
           ${allHalal.map(h => pill(`data-v-hl="${escapeHtml(h.id)}"`, h.visible !== false, `🥩 ${escapeHtml(h.name)}`)).join("")}
         </div>
-        <div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">🕌 ${escapeHtml(tMain("ddMosque"))}:</div>
+        <div class="adm-u-170">🕌 ${escapeHtml(tMain("ddMosque"))}:</div>
         <div class="vis-check-grid">
           ${pill('data-v-mqtab="current"', vis.mosqueTabs.current !== false, "🕌 " + escapeHtml(({nb:"Dagens moské & Qibla",en:"Current Mosque & Qibla",ar:"الوضع الحالي والقبلة",so:"Masjidka Hadda & Qibla",tr:"Mevcut Cami & Kıble",ku:"Mizgefta Niha & Qible",ur:"موجودہ مسجد اور قبلہ",fa:"وضعیت فعلی و قبله",ps:"اوسنی جومات او قبله"})[lang] || "Current Mosque & Qibla"))}
           ${pill('data-v-mqtab="vision"', vis.mosqueTabs.vision !== false, "🏗️ " + escapeHtml(({nb:"Fremtidsvisjon & plantegninger",en:"Renovation Vision & Plans",ar:"رؤية التطوير والمخططات",so:"Aragtida & Naqshadaha",tr:"Yenileme Vizyonu & Planlar",ku:"Dîtina Paşerojê & Plan",ur:"مرمت کا وژن اور نقشے",fa:"چشم‌انداز و نقشه‌ها",ps:"راتلونکی لید او نقشې"})[lang] || "Renovation Vision & Plans"))}
           ${pill('data-v-mqtab="plan"', vis.mosqueTabs.plan !== false, "📋 " + escapeHtml(({nb:"Gjennomføringsplan & faser",en:"Execution Plan & Phases",ar:"خطة التنفيذ والمراحل",so:"Qorshaha Fulinta & Marxaladaha",tr:"Uygulama Planı & Aşamalar",ku:"Plana Pêkanînê & Qonax",ur:"عملدرآمد کا منصوبہ اور مراحل",fa:"پلان اجرایی و مراحل",ps:"د پلي کولو پلان او مرحلې"})[lang] || "Execution Plan & Phases"))}
         </div>
-        <div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.wkStoresSub)}</div>
+        <div class="adm-u-170">${escapeHtml(L.wkStoresSub)}</div>
         <div class="vis-check-grid">
           ${pill('data-v-sec="dealsWeekly"', vis.dealsWeekly !== false, escapeHtml(L.wkDealsGlobal))}
           ${allWkStores.map(w => pill(`data-v-wkstore="${escapeHtml(w.id)}"`, !hiddenWkSet.has(w.id), `${w.icon} ${escapeHtml(w.name)}`)).join("")}
         </div>
-                ${allDeals.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.dealsSub)}</div><div class="vis-check-grid">${allDeals.map(d => pill(`data-v-deal="${escapeHtml(d.id)}"`, d.visible !== false && d.active !== false, `🏷️ ${escapeHtml(d.storeName || "")} — ${escapeHtml(pickLang(d.title, lang))}`)).join("")}</div>` : ""}
+                ${allDeals.length ? `<div class="adm-u-170">${escapeHtml(L.dealsSub)}</div><div class="vis-check-grid">${allDeals.map(d => pill(`data-v-deal="${escapeHtml(d.id)}"`, d.visible !== false && d.active !== false, `🏷️ ${escapeHtml(d.storeName || "")} — ${escapeHtml(pickLang(d.title, lang))}`)).join("")}</div>` : ""}
       `)}
 
       ${grp("galleryBoard", L.gGalleryBoard, `${gbOn} / ${gbTotal}`, `
@@ -4168,20 +4181,20 @@
           <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="galleryBoard" data-val="1">${escapeHtml(L.btnAll)}</button>
           <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="galleryBoard" data-val="0">${escapeHtml(L.btnNone)}</button>
         </div>
-        <div class="vis-check-grid" style="margin-bottom:6px;">
+        <div class="vis-check-grid adm-u-171">
           ${pill('data-v-sec="autoGalleryNews"', vis.autoGalleryNews !== false, escapeHtml(L.autoGalNews))}
         </div>
-        ${allPh.length ? `<div style="margin-top:8px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.photosSub)}</div><div class="vis-check-grid">${allPh.map(p => pill(`data-v-ph="${escapeHtml(p.id)}"`, p.visible !== false, `🖼️ ${escapeHtml(pickLang(p.caption, lang))}`)).join("")}</div>` : ""}
-        ${allVd.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(L.videosSub)}</div><div class="vis-check-grid">${allVd.map(v => pill(`data-v-vd="${escapeHtml(v.id)}"`, v.visible !== false, `🎬 ${escapeHtml(pickLang(v.title, lang))}`)).join("")}</div>` : ""}
+        ${allPh.length ? `<div class="adm-u-172">${escapeHtml(L.photosSub)}</div><div class="vis-check-grid">${allPh.map(p => pill(`data-v-ph="${escapeHtml(p.id)}"`, p.visible !== false, `🖼️ ${escapeHtml(pickLang(p.caption, lang))}`)).join("")}</div>` : ""}
+        ${allVd.length ? `<div class="adm-u-170">${escapeHtml(L.videosSub)}</div><div class="vis-check-grid">${allVd.map(v => pill(`data-v-vd="${escapeHtml(v.id)}"`, v.visible !== false, `🎬 ${escapeHtml(pickLang(v.title, lang))}`)).join("")}</div>` : ""}
         ${allBd.length ? (() => {
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--andalus-deep);"><img src="images/icon-member.png?v=12.22" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico" style="margin-top:10px;font-size:0.8rem;font-weight:800;color:#0f4c5c;"><img src="images/icon-dsb-shield.png?v=12.22" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico adm-u-173"><img src="images/icon-member.png?v=12.23" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico adm-u-174"><img src="images/icon-dsb-shield.png?v=12.23" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
-        ${allAa.length ? `<div style="margin-top:10px;font-size:0.8rem;font-weight:800;color:var(--ink-muted);">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
+        ${allAa.length ? `<div class="adm-u-170">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
       `)}
     `;
 
@@ -4761,8 +4774,8 @@
       const checked = selectedPerms.has(p.key) ? "checked" : "";
       return `
         <label style="display:flex;align-items:center;gap:8px;padding:9px 11px;border:1.5px solid ${checked ? "var(--andalus-royal)" : "var(--border)"};border-radius:10px;background:${checked ? "#eff6ff" : "#fff"};cursor:pointer;font-size:0.86rem;font-weight:700;color:var(--andalus-deep);transition:all 0.15s;">
-          <input type="checkbox" class="adm-usr-perm" value="${p.key}" ${checked} style="width:17px;height:17px;accent-color:var(--andalus-royal);flex-shrink:0;" />
-          <span style="display:inline-flex;align-items:center;gap:6px;">${renderPermIconHtml(p)} ${escapeHtml(pickLang(p.labels, lang))}</span>
+          <input type="checkbox" class="adm-usr-perm adm-u-175" value="${p.key}" ${checked} />
+          <span class="adm-u-025">${renderPermIconHtml(p)} ${escapeHtml(pickLang(p.labels, lang))}</span>
         </label>`;
     }
 
@@ -4954,26 +4967,26 @@
       const badges = (u.permissions || []).map(k => {
         const def = permLookup[k];
         if (!def) return "";
-        return `<span style="display:inline-block;background:#eef4fb;color:#0b2239;border:1px solid #cbd7e6;border-radius:99px;padding:2px 8px;font-size:0.74rem;font-weight:700;margin:2px;">${renderPermIconHtml(def)} ${escapeHtml(pickLang(def.labels, lang))}</span>`;
+        return `<span class="adm-u-176">${renderPermIconHtml(def)} ${escapeHtml(pickLang(def.labels, lang))}</span>`;
       }).join("");
       const userRealMail = isRealEmail(u.authEmail) ? u.authEmail : (isRealEmail(u.username) ? u.username : "");
       return `
         <tr style="${editingAdminUserId === u.id || resettingAdminUserId === u.id ? "background:#fef9c3;" : ""}">
           <td>
-            <strong dir="ltr" style="display:inline-block;">${escapeHtml(u.username)}</strong>
-            ${u.firebaseUid ? `<span style="display:inline-block;margin-inline-start:5px;padding:1px 6px;border-radius:99px;background:#dcfce7;color:#065f46;font-size:0.68rem;font-weight:800;">☁️ Firebase</span>` : ""}
-            ${u.displayName && u.displayName !== u.username ? `<br/><small style="color:var(--ink-muted);">${escapeHtml(u.displayName)}</small>` : ""}
+            <strong dir="ltr" class="adm-u-177">${escapeHtml(u.username)}</strong>
+            ${u.firebaseUid ? `<span class="adm-u-178">☁️ Firebase</span>` : ""}
+            ${u.displayName && u.displayName !== u.username ? `<br/><small class="adm-u-016">${escapeHtml(u.displayName)}</small>` : ""}
           </td>
-          <td style="white-space:nowrap;">
-            <small style="color:var(--ink-muted);display:block;margin-bottom:4px;">🔒 ${escapeHtml(PW.notStored)}</small>
-            <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">
-              <button type="button" class="btn btn-gold btn-sm adm-reset-pw-open" data-id="${escapeHtml(u.id)}" style="padding:2px 8px;font-size:0.74rem;">${escapeHtml(PW.btnReset)}</button>
-              ${userRealMail ? `<button type="button" class="btn btn-outline btn-sm adm-send-pw-mail" data-email="${escapeHtml(userRealMail)}" style="padding:2px 7px;font-size:0.74rem;">${escapeHtml(PW.btnSendMail)}</button>` : ""}
+          <td class="adm-u-017">
+            <small class="adm-u-179">🔒 ${escapeHtml(PW.notStored)}</small>
+            <div class="adm-u-180">
+              <button type="button" class="btn btn-gold btn-sm adm-reset-pw-open adm-u-181" data-id="${escapeHtml(u.id)}">${escapeHtml(PW.btnReset)}</button>
+              ${userRealMail ? `<button type="button" class="btn btn-outline btn-sm adm-send-pw-mail adm-u-164" data-email="${escapeHtml(userRealMail)}">${escapeHtml(PW.btnSendMail)}</button>` : ""}
             </div>
           </td>
-          <td style="white-space:normal;min-width:210px;">${badges || "—"}</td>
+          <td class="adm-u-182">${badges || "—"}</td>
           <td>${u.active !== false ? "✅" : "⏸️"}</td>
-          <td style="white-space:nowrap;">
+          <td class="adm-u-017">
             <button type="button" class="btn btn-outline btn-sm adm-edit-usr" data-id="${u.id}">${escapeHtml(tMain("btnEdit"))}</button>
             <button type="button" class="btn btn-outline btn-sm adm-tog-usr" data-id="${u.id}">${u.active !== false ? "⏸️" : "▶️"}</button>
             <button type="button" class="btn btn-danger btn-sm adm-del-usr" data-id="${u.id}">${escapeHtml(tMain("btnDelete"))}</button>
@@ -4982,22 +4995,22 @@
     }).join("");
 
     box.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <h4 style="margin:0;color:var(--andalus-deep);">👤 ${escapeHtml(L.head)}</h4>
+      <div class="adm-u-033">
+        <h4 class="adm-u-166">👤 ${escapeHtml(L.head)}</h4>
         ${editU ? `<button type="button" class="btn btn-outline btn-sm" id="adm-usr-cancel">${escapeHtml(L.btnCancel)}</button>` : ""}
       </div>
 
-      <div class="alert-box alert-info" style="font-size:0.85rem;margin-bottom:14px;">
+      <div class="alert-box alert-info adm-u-183">
         🛡️ ${escapeHtml(L.superNote)}
       </div>
 
       <div style="border:1.5px solid ${editU ? "var(--gold)" : "#cbd7e6"};border-radius:12px;padding:14px;background:${editU ? "#fdfaf3" : "#f8fbff"};margin-bottom:18px;">
-        <h5 style="margin:0 0 12px;color:var(--andalus-deep);font-size:0.96rem;">${escapeHtml(editU ? L.formEdit : L.formNew)}</h5>
+        <h5 class="adm-u-184">${escapeHtml(editU ? L.formEdit : L.formNew)}</h5>
 
         <div class="form-grid-2">
           <div class="form-group">
             <label for="adm-usr-name">${escapeHtml(L.lblUser)}</label>
-            <input type="text" id="adm-usr-name" class="form-control" dir="ltr" style="direction:ltr;text-align:left;" placeholder="${escapeHtml(L.phUser)}" value="${editU ? escapeHtml(editU.username) : ""}" autocomplete="off" />
+            <input type="text" id="adm-usr-name" class="form-control adm-u-185" dir="ltr" placeholder="${escapeHtml(L.phUser)}" value="${editU ? escapeHtml(editU.username) : ""}" autocomplete="off" />
           </div>
           <div class="form-group">
             <label for="adm-usr-display">${escapeHtml(L.lblDisplay)}</label>
@@ -5005,78 +5018,78 @@
           </div>
           <div class="form-group">
             <label for="adm-usr-pass">${escapeHtml(editU ? L.lblPassEdit : L.lblPass)}</label>
-            <div style="display:flex;gap:6px;">
-              <input type="password" id="adm-usr-pass" class="form-control" dir="ltr" style="direction:ltr;text-align:left;" placeholder="${escapeHtml(L.phPass)}" autocomplete="new-password" />
+            <div class="adm-u-186">
+              <input type="password" id="adm-usr-pass" class="form-control adm-u-185" dir="ltr" placeholder="${escapeHtml(L.phPass)}" autocomplete="new-password" />
               <button type="button" class="btn btn-outline btn-sm" id="adm-usr-pass-gen" title="${escapeHtml(PW.btnGen)}">🎲</button>
               <button type="button" class="btn btn-outline btn-sm" id="adm-usr-pass-vis" title="👁️">👁️</button>
             </div>
           </div>
-          <div class="form-group" style="display:flex;align-items:center;padding-top:18px;">
-            <label style="display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:0.88rem;cursor:pointer;color:var(--andalus-deep);">
-              <input type="checkbox" id="adm-usr-active" ${(!editU || editU.active !== false) ? "checked" : ""} style="width:17px;height:17px;" />
+          <div class="form-group adm-u-187">
+            <label class="adm-u-188">
+              <input type="checkbox" id="adm-usr-active" ${(!editU || editU.active !== false) ? "checked" : ""} class="adm-u-189" />
               <span>${escapeHtml(L.lblActive)}</span>
             </label>
           </div>
         </div>
 
-        <div style="margin-top:8px;padding-top:12px;border-top:1px dashed var(--border);">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-            <strong style="font-size:0.9rem;color:var(--andalus-deep);">🔐 ${escapeHtml(L.permHead)}</strong>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <div class="adm-u-190">
+          <div class="adm-u-033">
+            <strong class="adm-u-191">🔐 ${escapeHtml(L.permHead)}</strong>
+            <div class="adm-u-045">
               <button type="button" class="btn btn-outline btn-sm" id="adm-usr-sel-all">${escapeHtml(L.btnAll)}</button>
               <button type="button" class="btn btn-outline btn-sm" id="adm-usr-sel-none">${escapeHtml(L.btnNone)}</button>
             </div>
           </div>
 
-          <div style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);margin-bottom:6px;">${escapeHtml(L.permTabsSub)}</div>
-          <div class="form-grid-2" style="gap:8px;margin-bottom:12px;">
+          <div class="adm-u-192">${escapeHtml(L.permTabsSub)}</div>
+          <div class="form-grid-2 adm-u-193">
             ${tabPermsHtml}
           </div>
 
-          <div style="font-size:0.8rem;font-weight:800;color:var(--ink-muted);margin-bottom:6px;">${escapeHtml(L.permToolsSub)}</div>
-          <div class="form-grid-2" style="gap:8px;margin-bottom:12px;">
+          <div class="adm-u-192">${escapeHtml(L.permToolsSub)}</div>
+          <div class="form-grid-2 adm-u-193">
             ${toolPermsHtml}
           </div>
         </div>
 
-        <div id="adm-usr-err" class="alert-box alert-error" style="display:none;margin-bottom:10px;"></div>
-        <div id="adm-usr-status" class="alert-box alert-success" style="display:none;margin-bottom:10px;"></div>
+        <div id="adm-usr-err" class="alert-box alert-error adm-u-194"></div>
+        <div id="adm-usr-status" class="alert-box alert-success adm-u-194"></div>
         <button type="button" class="btn btn-primary" id="adm-usr-save">${escapeHtml(editU ? L.btnSaveEdit : L.btnSaveNew)}</button>
       </div>
 
       ${resetU ? `
         <div id="adm-usr-reset-card" class="adm-pw-reset-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-            <strong style="color:var(--andalus-deep);font-size:0.95rem;">${escapeHtml(PW.resetHead)} <span dir="ltr">${escapeHtml(resetU.username)}</span></strong>
+          <div class="adm-u-033">
+            <strong class="adm-u-195">${escapeHtml(PW.resetHead)} <span dir="ltr">${escapeHtml(resetU.username)}</span></strong>
             <button type="button" class="btn btn-outline btn-sm" id="adm-rst-cancel">${escapeHtml(L.btnCancel)}</button>
           </div>
           <div class="form-grid-2">
             <div class="form-group">
               <label for="adm-rst-new-pw">${escapeHtml(PW.lblNewPw)}</label>
-              <div style="display:flex;gap:6px;">
-                <input type="text" id="adm-rst-new-pw" class="form-control" dir="ltr" style="direction:ltr;text-align:left;" autocomplete="new-password" placeholder="Min 8 chars (A-z + 0-9)" />
+              <div class="adm-u-186">
+                <input type="text" id="adm-rst-new-pw" class="form-control adm-u-185" dir="ltr" autocomplete="new-password" placeholder="Min 8 chars (A-z + 0-9)" />
                 <button type="button" class="btn btn-outline btn-sm" id="adm-rst-gen">${escapeHtml(PW.btnGen)}</button>
               </div>
             </div>
             <div class="form-group">
               <label for="adm-rst-old-pw">${escapeHtml(PW.lblOldPw)}</label>
-              <div style="display:flex;gap:6px;">
-                <input type="password" id="adm-rst-old-pw" class="form-control" dir="ltr" style="direction:ltr;text-align:left;" value="" autocomplete="off" />
+              <div class="adm-u-186">
+                <input type="password" id="adm-rst-old-pw" class="form-control adm-u-185" dir="ltr" value="" autocomplete="off" />
                 <button type="button" class="btn btn-outline btn-sm" id="adm-rst-old-pw-vis" aria-pressed="false" title="👁️">👁️</button>
               </div>
             </div>
           </div>
-          <div id="adm-rst-msg" class="alert-box" style="display:none;margin-bottom:10px;"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div id="adm-rst-msg" class="alert-box adm-u-194"></div>
+          <div class="adm-u-196">
             <button type="button" class="btn btn-primary btn-sm" id="adm-rst-apply">${escapeHtml(PW.btnApplyReset)}</button>
             ${(isRealEmail(resetU.authEmail) || isRealEmail(resetU.username)) ? `<button type="button" class="btn btn-gold btn-sm adm-send-pw-mail" data-email="${escapeHtml(isRealEmail(resetU.authEmail) ? resetU.authEmail : resetU.username)}">${escapeHtml(PW.btnSendMail)}</button>` : ""}
           </div>
         </div>
       ` : ""}
 
-      <div id="adm-usr-pw-feedback" class="alert-box" style="display:none;margin-bottom:10px;"></div>
-      <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:8px;">${escapeHtml(PW.vaultNote)}</div>
-      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(L.listHead)} (${users.length + 1})</h4>
+      <div id="adm-usr-pw-feedback" class="alert-box adm-u-194"></div>
+      <div class="adm-u-197">${escapeHtml(PW.vaultNote)}</div>
+      <h4 class="adm-u-027">${escapeHtml(L.listHead)} (${users.length + 1})</h4>
       <div class="table-responsive">
         <table class="data-table">
           <thead>
@@ -5089,18 +5102,18 @@
             </tr>
           </thead>
           <tbody>
-            <tr style="background:#fdf8ec;">
+            <tr class="adm-u-198">
               <td>
                 <strong dir="ltr">admin</strong>
-                <br/><small dir="ltr" style="color:var(--ink-muted);">abedsh1977@gmail.com</small>
+                <br/><small dir="ltr" class="adm-u-016">abedsh1977@gmail.com</small>
               </td>
-              <td style="white-space:nowrap;">
-                <code dir="ltr" style="font-weight:800;margin-inline-end:6px;">••••••••</code>
-                <button type="button" class="btn btn-outline btn-sm adm-send-pw-mail" data-email="abedsh1977@gmail.com" style="padding:2px 8px;font-size:0.74rem;">${escapeHtml(PW.btnSendMail)}</button>
+              <td class="adm-u-017">
+                <code dir="ltr" class="adm-u-199">••••••••</code>
+                <button type="button" class="btn btn-outline btn-sm adm-send-pw-mail adm-u-181" data-email="abedsh1977@gmail.com">${escapeHtml(PW.btnSendMail)}</button>
               </td>
-              <td style="white-space:normal;"><span style="display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:99px;padding:3px 10px;font-size:0.78rem;font-weight:800;">${escapeHtml(L.superBadge)}</span></td>
+              <td class="adm-u-200"><span class="adm-u-201">${escapeHtml(L.superBadge)}</span></td>
               <td>✅</td>
-              <td><small style="color:var(--ink-muted);font-weight:700;">🔒 ${escapeHtml(L.protectedTxt)}</small></td>
+              <td><small class="adm-u-202">🔒 ${escapeHtml(L.protectedTxt)}</small></td>
             </tr>
             ${userRows}
           </tbody>
@@ -5414,17 +5427,17 @@
     const auditWrap = document.createElement("div");
     auditWrap.style.marginTop = "22px";
     auditWrap.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-        <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(auditTitle)}</h4>
+      <div class="adm-u-203">
+        <h4 class="adm-u-166">${escapeHtml(auditTitle)}</h4>
         ${auditList.length ? `<button type="button" class="btn btn-outline btn-sm" id="adm-clear-audit-log">${escapeHtml(clearLbl)}</button>` : ""}
       </div>
       ${auditList.length ? `
         <div class="table-responsive">
           <table class="data-table">
             <thead><tr><th>🕒</th><th>👤</th><th>⚡</th><th>📝</th></tr></thead>
-            <tbody>${auditList.map(ev => `<tr><td dir="ltr" style="white-space:nowrap;">${escapeHtml(ev.ts)}</td><td><strong>${escapeHtml(ev.user)}</strong></td><td><code>${escapeHtml(ev.action)}</code></td><td style="white-space:normal;">${escapeHtml(ev.detail)}</td></tr>`).join("")}</tbody>
+            <tbody>${auditList.map(ev => `<tr><td dir="ltr" class="adm-u-017">${escapeHtml(ev.ts)}</td><td><strong>${escapeHtml(ev.user)}</strong></td><td><code>${escapeHtml(ev.action)}</code></td><td class="adm-u-200">${escapeHtml(ev.detail)}</td></tr>`).join("")}</tbody>
           </table>
-        </div>` : `<p style="font-size:0.84rem;color:var(--ink-muted);">${escapeHtml(emptyLog)}</p>`}`;
+        </div>` : `<p class="adm-u-204">${escapeHtml(emptyLog)}</p>`}`;
     box.appendChild(auditWrap);
     const clrLogBtn = document.getElementById("adm-clear-audit-log");
     if (clrLogBtn) clrLogBtn.addEventListener("click", () => {
@@ -5605,18 +5618,18 @@
       bkWrap.id = "adm-sec-backup";
       bkWrap.className = "adm-backup-card";
       bkWrap.innerHTML = `
-        <h4 style="margin:0 0 6px;color:var(--andalus-deep);">${escapeHtml(BK.head)}</h4>
-        <p style="font-size:0.83rem;color:#475569;margin:0 0 12px;line-height:1.55;">${escapeHtml(BK.desc)}</p>
-        <label style="display:flex;align-items:center;gap:8px;font-size:0.83rem;font-weight:700;margin-bottom:10px;cursor:pointer;">
+        <h4 class="adm-u-205">${escapeHtml(BK.head)}</h4>
+        <p class="adm-u-206">${escapeHtml(BK.desc)}</p>
+        <label class="adm-u-207">
           <input type="checkbox" id="adm-bk-inc-private" />
           <span>${escapeHtml(BK.incPriv)}</span>
         </label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+        <div class="adm-u-208">
           <button type="button" class="btn btn-gold btn-sm" id="adm-bk-download">${escapeHtml(BK.dlBtn)}</button>
           ${snapMeta ? `<button type="button" class="btn btn-outline btn-sm" id="adm-bk-rollback">${escapeHtml(BK.snapBtn)} <small dir="ltr">(${escapeHtml(String(snapMeta.savedAt).slice(0, 16).replace("T", " "))})</small></button>` : ""}
         </div>
-        <div class="form-group" style="margin-bottom:8px;">
-          <label style="font-size:0.83rem;font-weight:800;">${escapeHtml(BK.upLbl)}</label>
+        <div class="form-group adm-u-087">
+          <label class="adm-u-209">${escapeHtml(BK.upLbl)}</label>
           <input type="file" id="adm-bk-file" accept=".json,application/json" class="form-control" />
         </div>
         <div id="adm-bk-preview"></div>
@@ -5715,8 +5728,8 @@
                     <span>💐 ${escapeHtml(BK.kGr)}: <strong>${cGreet}</strong></span>
                     ${cMem !== null ? `<span>👥 ${escapeHtml(BK.kMem)}: <strong>${cMem}</strong></span>` : ""}
                   </div>
-                  <div class="alert-box alert-warn" style="margin:8px 0;font-size:0.8rem;">🛡️ ${escapeHtml(BK.warnTxt)}</div>
-                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <div class="alert-box alert-warn adm-u-210">🛡️ ${escapeHtml(BK.warnTxt)}</div>
+                  <div class="adm-u-196">
                     <button type="button" class="btn btn-primary btn-sm" id="adm-bk-apply">${escapeHtml(BK.confirmBtn)}</button>
                     <button type="button" class="btn btn-outline btn-sm" id="adm-bk-cancel">${escapeHtml(BK.cancelBtn)}</button>
                   </div>
@@ -5753,7 +5766,7 @@
                 renderAdminPanel();
               });
             } catch {
-              bkPrev.innerHTML = `<div class="alert-box alert-danger" style="font-size:0.82rem;">${escapeHtml(BK.badFile)}</div>`;
+              bkPrev.innerHTML = `<div class="alert-box alert-danger adm-u-161">${escapeHtml(BK.badFile)}</div>`;
             }
           };
           r.readAsText(f, "utf-8");
@@ -5928,8 +5941,8 @@
       stgWrap.id = "adm-sec-storage";
       stgWrap.className = "adm-storage-card";
       stgWrap.innerHTML = `
-        <h4 style="margin:0 0 6px;color:var(--andalus-deep);">${escapeHtml(STG.head)}</h4>
-        <p style="font-size:0.82rem;color:#475569;margin:0 0 10px;line-height:1.5;">${escapeHtml(STG.desc)}</p>
+        <h4 class="adm-u-205">${escapeHtml(STG.head)}</h4>
+        <p class="adm-u-211">${escapeHtml(STG.desc)}</p>
         <div class="adm-stg-meter-head">
           <span><strong>${escapeHtml(STG.usedLbl)}</strong> <span dir="ltr">${escapeHtml(kbStr(lsTotal))} / 5.00 MB (${pctUsed}%)</span></span>
           <span>🖼️ ${escapeHtml(STG.b64Lbl)} <strong dir="ltr">${b64Count} (${escapeHtml(kbStr(b64Bytes))})</strong></span>
@@ -5944,21 +5957,21 @@
           <span>⚙️ ${escapeHtml(STG.kSet)}: <strong dir="ltr">${escapeHtml(kbStr(szSet))}</strong></span>
           <span>🔒 ${escapeHtml(STG.kPrv)}: <strong dir="ltr">${escapeHtml(kbStr(szPrv))}</strong></span>
         </div>
-        <label style="display:flex;align-items:center;gap:8px;font-size:0.83rem;font-weight:800;margin:10px 0 8px;cursor:pointer;color:#0b2239;">
+        <label class="adm-u-212">
           <input type="checkbox" id="adm-storage-enable-chk" ${cloudEnabled ? "checked" : ""} />
           <span>${escapeHtml(STC.enCloud)}</span>
         </label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px;">
+        <div class="adm-u-213">
           <button type="button" class="btn btn-primary btn-sm" id="adm-storage-migrate-btn">${escapeHtml(STC.migBtn)}</button>
           <button type="button" class="btn btn-gold btn-sm" id="adm-storage-optimize-btn">${escapeHtml(STG.optBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm" id="adm-storage-test-btn">${escapeHtml(STC.testBtn)}</button>
           <span class="adm-perf-pill ${curBucket && cloudEnabled ? "is-ok" : ""}">${curBucket && cloudEnabled ? "☁️ " + escapeHtml(STG.fbModeCloud) + " " + escapeHtml(curBucket) : "⚡ " + escapeHtml(STG.fbModeLoc)}</span>
         </div>
-        <div id="adm-storage-opt-status" style="display:none;margin-bottom:10px;"></div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label style="font-size:0.8rem;font-weight:700;">${escapeHtml(STG.fbLbl)}</label>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input type="text" id="adm-storage-bucket-inp" class="form-control" dir="ltr" style="flex:1;min-width:220px;" value="${escapeHtml(curBucket)}" placeholder="norkultursenter-harstad.firebasestorage.app" />
+        <div id="adm-storage-opt-status" class="adm-u-194"></div>
+        <div class="form-group adm-u-214">
+          <label class="adm-u-215">${escapeHtml(STG.fbLbl)}</label>
+          <div class="adm-u-196">
+            <input type="text" id="adm-storage-bucket-inp" class="form-control adm-u-216" dir="ltr" value="${escapeHtml(curBucket)}" placeholder="norkultursenter-harstad.firebasestorage.app" />
             <button type="button" class="btn btn-outline btn-sm" id="adm-storage-bucket-save">${escapeHtml(STG.fbSave)}</button>
           </div>
         </div>
@@ -6301,22 +6314,22 @@
 
     const rowsHtml = filtered.map(ev => `
       <tr>
-        <td dir="ltr" style="white-space:nowrap;font-size:0.78rem;">${escapeHtml(ev.ts || "")}</td>
-        <td style="white-space:nowrap;"><strong>${escapeHtml(ev.user || ev.username || "admin")}</strong></td>
-        <td style="white-space:nowrap;">${actBadge(ev.action)}</td>
-        <td style="white-space:nowrap;font-size:0.8rem;">${escapeHtml((P.sec && P.sec[ev.section]) || ev.section || "")}</td>
-        <td style="white-space:normal;min-width:190px;font-weight:700;color:var(--andalus-deep);">${escapeHtml(ev.title || "—")}</td>
-        <td style="white-space:normal;font-size:0.78rem;color:#475569;">${escapeHtml(ev.detail || "")}</td>
+        <td dir="ltr" class="adm-u-217">${escapeHtml(ev.ts || "")}</td>
+        <td class="adm-u-017"><strong>${escapeHtml(ev.user || ev.username || "admin")}</strong></td>
+        <td class="adm-u-017">${actBadge(ev.action)}</td>
+        <td class="adm-u-218">${escapeHtml((P.sec && P.sec[ev.section]) || ev.section || "")}</td>
+        <td class="adm-u-219">${escapeHtml(ev.title || "—")}</td>
+        <td class="adm-u-220">${escapeHtml(ev.detail || "")}</td>
       </tr>
     `).join("");
 
     box.innerHTML = `
       <div class="pub-arch-header">
         <div>
-          <h4 style="margin:0 0 4px;color:var(--andalus-deep);">${escapeHtml(P.head)} <span dir="ltr">(${allLogs.length})</span></h4>
+          <h4 class="adm-u-221">${escapeHtml(P.head)} <span dir="ltr">(${allLogs.length})</span></h4>
           <span class="pub-arch-lock-badge">${escapeHtml(P.badge)}</span>
         </div>
-        <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+        <div class="adm-u-222">
           <span class="adm-perf-pill ${_pubArchCloudStatus === "synced" ? "is-ok" : (_pubArchCloudStatus === "syncing" ? "is-warn" : "")}">${escapeHtml(
             _pubArchCloudStatus === "synced"
               ? (({nb:"☁️ Skysynkronisert",en:"☁️ Cloud Synced",ar:"☁️ متزامن سحابياً",ur:"☁️ کلاؤڈ ہم آہنگ",fa:"☁️ همگام با ابر",ps:"☁️ له ورېځې سره همغږی",so:"☁️ Cloud Synced",tr:"☁️ Bulutla Eşitlendi",ku:"☁️ Bi Ewr re Hevdeng"})[lang] || "☁️ Cloud Synced")
@@ -6332,7 +6345,7 @@
           <button type="button" class="btn btn-danger btn-sm" id="pub-arch-clear" ${allLogs.length ? "" : "disabled"}>${escapeHtml(P.clearBtn)}</button>
         </div>
       </div>
-      <p style="font-size:0.83rem;color:#475569;margin:8px 0 12px;line-height:1.55;">${escapeHtml(P.desc)}</p>
+      <p class="adm-u-223">${escapeHtml(P.desc)}</p>
 
       <div class="pub-arch-kpis">
         <div class="pub-kpi is-add"><span>➕ ${escapeHtml(P.kAdd)}</span><strong>${cntAdd}</strong></div>
@@ -6366,7 +6379,7 @@
             <thead><tr><th>${escapeHtml(P.colTs)}</th><th>${escapeHtml(P.colUsr)}</th><th>${escapeHtml(P.colAct)}</th><th>${escapeHtml(P.colSec)}</th><th>${escapeHtml(P.colTit)}</th><th>${escapeHtml(P.colDet)}</th></tr></thead>
             <tbody>${rowsHtml}</tbody>
           </table>
-        </div>` : `<div class="alert-box alert-info" style="font-size:0.84rem;">${escapeHtml(P.empty)}</div>`}
+        </div>` : `<div class="alert-box alert-info adm-u-224">${escapeHtml(P.empty)}</div>`}
     `;
 
     const sInp = document.getElementById("pub-arch-search");
@@ -6426,11 +6439,11 @@
           <tbody>
             ${filtered.map(ev => `
               <tr>
-                <td style="white-space:nowrap;" dir="ltr">${escapeHtml(ev.ts || "")}</td>
+                <td class="adm-u-017" dir="ltr">${escapeHtml(ev.ts || "")}</td>
                 <td>${escapeHtml(ev.user || ev.username || "admin")}</td>
                 <td>${escapeHtml(ev.action || "")}</td>
                 <td>${escapeHtml((P.sec && P.sec[ev.section]) || ev.section || "")}</td>
-                <td style="font-weight:700;">${escapeHtml(ev.title || "")}</td>
+                <td class="adm-u-038">${escapeHtml(ev.title || "")}</td>
                 <td>${escapeHtml(ev.detail || "")}</td>
               </tr>`).join("")}
           </tbody>
@@ -6583,11 +6596,11 @@
     if (!res || !res.ok) {
       const isDenied = /permission|denied/i.test(String((res && res.reason) || ""));
       box.innerHTML = `
-        <div class="alert-box alert-warn" style="line-height:1.7;">
+        <div class="alert-box alert-warn adm-u-225">
           <strong>${escapeHtml(isDenied ? ST.rulesWarnHead : ST.signInWarn)}</strong>
-          ${isDenied ? `<p style="margin:6px 0 0;font-size:0.86rem;">${escapeHtml(ST.rulesWarnBody)}</p>` : ""}
+          ${isDenied ? `<p class="adm-u-226">${escapeHtml(ST.rulesWarnBody)}</p>` : ""}
         </div>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-stats-retry" style="margin-top:8px;">${escapeHtml(ST.btnRefresh)}</button>`;
+        <button type="button" class="btn btn-primary btn-sm adm-u-227" id="adm-stats-retry">${escapeHtml(ST.btnRefresh)}</button>`;
       document.getElementById("adm-stats-retry")?.addEventListener("click", () => renderAdmStats(true));
       return;
     }
@@ -6765,8 +6778,8 @@
         dayVals.push({ d, v });
       }
       dailyChartHtml = `
-        <div class="cms-card" style="margin-top:12px;">
-          <h5 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(ST.dailyHead)} (<span dir="ltr">${escapeHtml(ym)}</span>)</h5>
+        <div class="cms-card adm-u-107">
+          <h5 class="adm-u-027">${escapeHtml(ST.dailyHead)} (<span dir="ltr">${escapeHtml(ym)}</span>)</h5>
           <div class="adm-stats-daily-chart" dir="ltr">
             ${dayVals.map(it => {
               const hPct = it.v > 0 ? Math.max(8, Math.round((it.v / maxD) * 100)) : 2;
@@ -6794,7 +6807,7 @@
     if (_statsActiveSubTab === "sections") {
       activePanelHtml = `
         <div class="cms-card">
-          <h5 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(ST.secHead)} (${secRows.length})</h5>
+          <h5 class="adm-u-027">${escapeHtml(ST.secHead)} (${secRows.length})</h5>
           ${secRows.length ? `
             <div class="table-responsive">
               <table class="data-table">
@@ -6806,17 +6819,17 @@
                     return `
                       <tr>
                         <td><strong>${idx + 1}</strong></td>
-                        <td style="white-space:normal;min-width:210px;">
-                          <div style="font-weight:700;margin-bottom:4px;">${escapeHtml(r.label)}</div>
+                        <td class="adm-u-182">
+                          <div class="adm-u-228">${escapeHtml(r.label)}</div>
                           <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill" style="width:${barW}%;"></div></div>
                         </td>
-                        <td dir="ltr" style="font-weight:800;">${r.count.toLocaleString()}</td>
+                        <td dir="ltr" class="adm-u-229">${r.count.toLocaleString()}</td>
                         <td dir="ltr">${share}%</td>
                       </tr>`;
                   }).join("")}
                 </tbody>
               </table>
-            </div>` : `<div class="alert-box alert-info" style="margin:0;">${escapeHtml(ST.empty)}</div>`}
+            </div>` : `<div class="alert-box alert-info adm-u-085">${escapeHtml(ST.empty)}</div>`}
         </div>`;
     } else if (_statsActiveSubTab === "details") {
       activePanelHtml = `
@@ -6826,30 +6839,30 @@
             const grpMax = grp.rows.length ? grp.rows[0].count : 1;
             return `
               <div class="cms-card">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;">
-                  <h5 style="margin:0;color:var(--andalus-deep);font-size:0.93rem;">${escapeHtml(grp.title)}</h5>
+                <div class="adm-u-230">
+                  <h5 class="adm-u-231">${escapeHtml(grp.title)}</h5>
                   <span class="adm-stats-cat-chip" dir="ltr">${grpSum.toLocaleString()}</span>
                 </div>
                 ${grp.rows.length ? grp.rows.map((r) => {
                   const pct = grpSum > 0 ? Math.round((r.count / grpSum) * 100) : 0;
                   const barW = Math.max(5, Math.round((r.count / grpMax) * 100));
                   return `
-                    <div style="margin-bottom:8px;">
-                      <div style="display:flex;justify-content:space-between;gap:6px;font-size:0.82rem;font-weight:700;margin-bottom:3px;">
+                    <div class="adm-u-087">
+                      <div class="adm-u-232">
                         <span>${escapeHtml(r.label)}</span>
-                        <span dir="ltr" style="white-space:nowrap;">${r.count.toLocaleString()} (${pct}%)</span>
+                        <span dir="ltr" class="adm-u-017">${r.count.toLocaleString()} (${pct}%)</span>
                       </div>
                       <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill is-teal" style="width:${barW}%;"></div></div>
                     </div>`;
-                }).join("") : `<div style="font-size:0.82rem;color:var(--ink-muted);">${escapeHtml(ST.subEmpty)}</div>`}
+                }).join("") : `<div class="adm-u-233">${escapeHtml(ST.subEmpty)}</div>`}
               </div>`;
           }).join("")}
         </div>`;
     } else if (_statsActiveSubTab === "topics") {
       activePanelHtml = `
         <div class="cms-card">
-          <h5 style="margin:0 0 4px;color:var(--andalus-deep);">${escapeHtml(ST.topEncHead)}</h5>
-          <p style="margin:0 0 10px;font-size:0.8rem;color:var(--ink-muted);">${escapeHtml(ST.topEncHint)}</p>
+          <h5 class="adm-u-221">${escapeHtml(ST.topEncHead)}</h5>
+          <p class="adm-u-234">${escapeHtml(ST.topEncHint)}</p>
           ${topEncRows.length ? `
             <div class="table-responsive">
               <table class="data-table">
@@ -6861,60 +6874,60 @@
                     return `
                       <tr>
                         <td><strong>${idx + 1}</strong></td>
-                        <td style="white-space:normal;min-width:220px;">
-                          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
-                            <div style="font-weight:700;">${escapeHtml(r.title)} ${r.catLabel ? `<span class="adm-stats-cat-chip">${escapeHtml(r.catLabel)}</span>` : ""}</div>
-                            <button type="button" class="btn btn-outline btn-sm adm-stats-open-enc" data-enc-id="${escapeHtml(r.id)}" style="padding:2px 8px;font-size:0.74rem;white-space:nowrap;">${escapeHtml(ST.openCardBtn)}</button>
+                        <td class="adm-u-235">
+                          <div class="adm-u-236">
+                            <div class="adm-u-038">${escapeHtml(r.title)} ${r.catLabel ? `<span class="adm-stats-cat-chip">${escapeHtml(r.catLabel)}</span>` : ""}</div>
+                            <button type="button" class="btn btn-outline btn-sm adm-stats-open-enc adm-u-237" data-enc-id="${escapeHtml(r.id)}">${escapeHtml(ST.openCardBtn)}</button>
                           </div>
                           <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill is-teal" style="width:${barW}%;"></div></div>
                         </td>
-                        <td dir="ltr" style="font-weight:800;">${r.count.toLocaleString()}</td>
+                        <td dir="ltr" class="adm-u-229">${r.count.toLocaleString()}</td>
                         <td dir="ltr">${share}%</td>
                       </tr>`;
                   }).join("")}
                 </tbody>
               </table>
-            </div>` : `<div class="alert-box alert-info" style="margin:0;">${escapeHtml(ST.topEncEmpty)}</div>`}
+            </div>` : `<div class="alert-box alert-info adm-u-085">${escapeHtml(ST.topEncEmpty)}</div>`}
         </div>`;
     } else {
       activePanelHtml = `
         <div class="form-grid-2">
           <div class="cms-card">
-            <h5 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(ST.langHead)}</h5>
+            <h5 class="adm-u-027">${escapeHtml(ST.langHead)}</h5>
             ${langRows.length ? langRows.map((r) => {
               const pct = totalLangViews > 0 ? Math.round((r.count / totalLangViews) * 100) : 0;
               return `
-                <div style="margin-bottom:8px;">
-                  <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;margin-bottom:3px;">
+                <div class="adm-u-087">
+                  <div class="adm-u-238">
                     <span>${escapeHtml(r.label)}</span>
                     <span dir="ltr">${r.count.toLocaleString()} (${pct}%)</span>
                   </div>
                   <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill is-teal" style="width:${Math.max(4, pct)}%;"></div></div>
                 </div>`;
-            }).join("") : `<div style="font-size:0.84rem;color:var(--ink-muted);">${escapeHtml(ST.empty)}</div>`}
+            }).join("") : `<div class="adm-u-204">${escapeHtml(ST.empty)}</div>`}
           </div>
           <div class="cms-card">
-            <h5 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(ST.devHead)}</h5>
+            <h5 class="adm-u-027">${escapeHtml(ST.devHead)}</h5>
             ${devTot > 0 ? `
-              <div style="margin-bottom:10px;">
-                <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;margin-bottom:4px;">
+              <div class="adm-u-239">
+                <div class="adm-u-240">
                   <span>${escapeHtml(ST.devMob)}</span>
                   <span dir="ltr">${mobCnt.toLocaleString()} (${mobPct}%)</span>
                 </div>
                 <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill" style="width:${Math.max(4, mobPct)}%;"></div></div>
               </div>
               <div>
-                <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;margin-bottom:4px;">
+                <div class="adm-u-240">
                   <span>${escapeHtml(ST.devDesk)}</span>
                   <span dir="ltr">${deskCnt.toLocaleString()} (${deskPct}%)</span>
                 </div>
                 <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill is-teal" style="width:${Math.max(4, deskPct)}%;"></div></div>
-              </div>` : `<div style="font-size:0.84rem;color:var(--ink-muted);">${escapeHtml(ST.empty)}</div>`}
+              </div>` : `<div class="adm-u-204">${escapeHtml(ST.empty)}</div>`}
           </div>
         </div>
-        <div class="cms-card" style="margin-top:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-            <h5 style="margin:0;color:var(--andalus-deep);">${escapeHtml(ST.wkHead)}</h5>
+        <div class="cms-card adm-u-107">
+          <div class="adm-u-241">
+            <h5 class="adm-u-166">${escapeHtml(ST.wkHead)}</h5>
             ${wkPeakRow ? `<span class="adm-stats-growth-pill is-up">⭐ ${escapeHtml(ST.wkPeak)}: ${escapeHtml(wkPeakRow.label)} (${wkPeakRow.count})</span>` : ""}
           </div>
           ${wkTotal > 0 ? `
@@ -6924,7 +6937,7 @@
                 const isPeak = wkPeakRow && r.idx === wkPeakRow.idx;
                 return `<div class="adm-stats-wk-col ${isPeak ? "is-peak" : ""}"><span class="adm-stats-day-val" dir="ltr">${r.count}</span><div class="adm-stats-wk-bar-wrap"><div class="adm-stats-wk-bar ${isPeak ? "is-peak" : ""}" style="height:${hPct}%;"></div></div><span class="adm-stats-wk-lbl">${escapeHtml(r.label)}</span></div>`;
               }).join("")}
-            </div>` : `<div class="alert-box alert-info" style="margin:0;">${escapeHtml(ST.empty)}</div>`}
+            </div>` : `<div class="alert-box alert-info adm-u-085">${escapeHtml(ST.empty)}</div>`}
         </div>
         ${dailyChartHtml}`;
     }
@@ -6932,10 +6945,10 @@
     const updatedStr = activeDoc.updatedAt ? String(activeDoc.updatedAt).replace("T", " ").slice(0, 16) + " UTC" : "—";
 
     box.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-        <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(ST.head)}</h4>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          <select id="adm-stats-period" class="form-control" style="width:auto;min-width:170px;padding:5px 10px;font-size:0.84rem;">
+      <div class="adm-u-203">
+        <h4 class="adm-u-166">${escapeHtml(ST.head)}</h4>
+        <div class="adm-u-242">
+          <select id="adm-stats-period" class="form-control adm-u-243">
             <option value="summary" ${_statsSelectedPeriod === "summary" ? "selected" : ""}>${escapeHtml(ST.periodAll)}</option>
             ${months.map(m => `<option value="${escapeHtml(m.id)}" ${_statsSelectedPeriod === m.id ? "selected" : ""}>${escapeHtml(ST.periodMonth)}: ${escapeHtml(m.month)} (${Number(m.data.visits) || 0})</option>`).join("")}
           </select>
@@ -6946,9 +6959,9 @@
         </div>
       </div>
 
-      <div class="alert-box alert-info" style="font-size:0.82rem;margin-bottom:10px;">
+      <div class="alert-box alert-info adm-u-128">
         🔒 ${escapeHtml(ST.sub)}
-        <span style="margin-inline-start:8px;opacity:0.82;">(${escapeHtml(ST.updatedLbl)}: <bdi dir="ltr">${escapeHtml(updatedStr)}</bdi>)</span>
+        <span class="adm-u-244">(${escapeHtml(ST.updatedLbl)}: <bdi dir="ltr">${escapeHtml(updatedStr)}</bdi>)</span>
       </div>
 
       <div class="adm-stats-kpis">
@@ -6973,7 +6986,7 @@
 
       ${execStripHtml}
 
-      <div class="filter-pills adm-stats-subtabs" style="margin:12px 0;">
+      <div class="filter-pills adm-stats-subtabs adm-u-245">
         <button type="button" class="filter-pill ${_statsActiveSubTab === "sections" ? "active" : ""}" data-stats-sub="sections">${escapeHtml(ST.tabSections)} (${secRows.length})</button>
         <button type="button" class="filter-pill ${_statsActiveSubTab === "details" ? "active" : ""}" data-stats-sub="details">${escapeHtml(ST.tabDetails)} (${totalSubClicks})</button>
         <button type="button" class="filter-pill ${_statsActiveSubTab === "topics" ? "active" : ""}" data-stats-sub="topics">${escapeHtml(ST.tabTopics)} (${topEncRows.length})</button>
@@ -7044,7 +7057,7 @@
       const subTablesHtml = subGroups.filter(g => g.rows.length).map((g) => {
         const gTot = g.rows.reduce((a, r) => a + r.count, 0);
         return `
-          <h3 style="margin:12px 0 5px;font-size:10.5pt;color:#0b2239;">${escapeHtml(g.title)}</h3>
+          <h3 class="adm-u-246">${escapeHtml(g.title)}</h3>
           <table class="print-prayer-table">
             <thead><tr><th>${escapeHtml(ST.colRank)}</th><th>${escapeHtml(ST.colSec)}</th><th>${escapeHtml(ST.colViews)}</th><th>${escapeHtml(ST.colShare)}</th></tr></thead>
             <tbody>
@@ -7053,26 +7066,26 @@
           </table>`;
       }).join("");
       const bodyHtml = `
-        <div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
-          <div style="flex:1;min-width:120px;border:1px solid #cbd7e6;border-radius:6px;padding:8px;text-align:center;">
-            <div style="font-size:8.5pt;color:#475569;">${escapeHtml(ST.kpiToday)}</div>
-            <div style="font-size:14pt;font-weight:800;color:#0b2239;" dir="ltr">${todayVisits}</div>
+        <div class="adm-u-247">
+          <div class="adm-u-248">
+            <div class="adm-u-249">${escapeHtml(ST.kpiToday)}</div>
+            <div class="adm-u-250" dir="ltr">${todayVisits}</div>
           </div>
-          <div style="flex:1;min-width:120px;border:1px solid #cbd7e6;border-radius:6px;padding:8px;text-align:center;">
-            <div style="font-size:8.5pt;color:#475569;">${escapeHtml(_statsSelectedPeriod === "summary" ? ST.kpiMonth : `${ST.periodMonth} (${compareYm})`)}</div>
-            <div style="font-size:14pt;font-weight:800;color:#0b2239;" dir="ltr">${compareMoVisits}</div>
-            ${growthPlainText ? `<div style="font-size:7.6pt;color:#0F513D;font-weight:700;margin-top:2px;">${escapeHtml(growthPlainText)}</div>` : ""}
+          <div class="adm-u-248">
+            <div class="adm-u-249">${escapeHtml(_statsSelectedPeriod === "summary" ? ST.kpiMonth : `${ST.periodMonth} (${compareYm})`)}</div>
+            <div class="adm-u-250" dir="ltr">${compareMoVisits}</div>
+            ${growthPlainText ? `<div class="adm-u-251">${escapeHtml(growthPlainText)}</div>` : ""}
           </div>
-          <div style="flex:1;min-width:120px;border:1px solid #cbd7e6;border-radius:6px;padding:8px;text-align:center;">
-            <div style="font-size:8.5pt;color:#475569;">${escapeHtml(ST.kpiTotal)}</div>
-            <div style="font-size:14pt;font-weight:800;color:#0b2239;" dir="ltr">${totalVisits}</div>
+          <div class="adm-u-248">
+            <div class="adm-u-249">${escapeHtml(ST.kpiTotal)}</div>
+            <div class="adm-u-250" dir="ltr">${totalVisits}</div>
           </div>
-          <div style="flex:1;min-width:120px;border:1px solid #cbd7e6;border-radius:6px;padding:8px;text-align:center;">
-            <div style="font-size:8.5pt;color:#475569;">${escapeHtml(ST.kpiMobile)}</div>
-            <div style="font-size:14pt;font-weight:800;color:#0b2239;" dir="ltr">${devTot > 0 ? mobPct + "%" : "—"}</div>
+          <div class="adm-u-248">
+            <div class="adm-u-249">${escapeHtml(ST.kpiMobile)}</div>
+            <div class="adm-u-250" dir="ltr">${devTot > 0 ? mobPct + "%" : "—"}</div>
           </div>
         </div>
-        <h3 style="margin:8px 0 6px;font-size:11pt;color:#0b2239;">${escapeHtml(ST.secHead)}</h3>
+        <h3 class="adm-u-252">${escapeHtml(ST.secHead)}</h3>
         <table class="print-prayer-table">
           <thead><tr><th>${escapeHtml(ST.colRank)}</th><th>${escapeHtml(ST.colSec)}</th><th>${escapeHtml(ST.colViews)}</th><th>${escapeHtml(ST.colShare)}</th></tr></thead>
           <tbody>
@@ -7081,14 +7094,14 @@
         </table>
         ${subTablesHtml}
         ${topEncRows.length ? `
-          <h3 style="margin:12px 0 6px;font-size:11pt;color:#0b2239;">${escapeHtml(ST.topEncHead)}</h3>
+          <h3 class="adm-u-253">${escapeHtml(ST.topEncHead)}</h3>
           <table class="print-prayer-table">
             <thead><tr><th>${escapeHtml(ST.colRank)}</th><th>${escapeHtml(ST.colTopic)}</th><th>${escapeHtml(ST.colReads)}</th><th>${escapeHtml(ST.colShare)}</th></tr></thead>
             <tbody>
               ${topEncRows.map((r, idx) => `<tr><td>${idx + 1}</td><td>${escapeHtml(r.title)}</td><td dir="ltr">${r.count}</td><td dir="ltr">${totalTopEncReads > 0 ? Math.round((r.count / totalTopEncReads) * 100) : 0}%</td></tr>`).join("")}
             </tbody>
           </table>` : ""}
-        <h3 style="margin:12px 0 6px;font-size:11pt;color:#0b2239;">${escapeHtml(ST.langHead)}</h3>
+        <h3 class="adm-u-253">${escapeHtml(ST.langHead)}</h3>
         <table class="print-prayer-table">
           <thead><tr><th>${escapeHtml(ST.langHead)}</th><th>${escapeHtml(ST.colViews)}</th><th>${escapeHtml(ST.colShare)}</th></tr></thead>
           <tbody>
@@ -7096,7 +7109,7 @@
           </tbody>
         </table>
         ${wkTotal > 0 ? `
-          <h3 style="margin:12px 0 6px;font-size:11pt;color:#0b2239;">${escapeHtml(ST.wkHead)}</h3>
+          <h3 class="adm-u-253">${escapeHtml(ST.wkHead)}</h3>
           <table class="print-prayer-table">
             <thead><tr><th>${escapeHtml(ST.wkHead)}</th><th>${escapeHtml(ST.colViews)}</th><th>${escapeHtml(ST.colShare)}</th></tr></thead>
             <tbody>

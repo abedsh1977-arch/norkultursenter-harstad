@@ -7,7 +7,7 @@
      - js/admin-cms.js            (Universal Site Text Editor)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_ADMIN = "12.22";
+  window.__NKS_VER_ADMIN = "12.23";
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
@@ -35,7 +35,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=12.22" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=12.23" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -219,7 +219,7 @@
           .filter(d => d.group === "tabs" && hasPermission(d.key))
           .map(d => `<span class="adm-perm-chip-inline">${renderPermIconHtml(d)} ${escapeHtml(pickLang(d.labels, lang))}</span>`);
         subBanner.style.display = "block";
-        subBanner.innerHTML = `<strong>${escapeHtml(G.subTitle)}, ${escapeHtml(sess.displayName || sess.username)}</strong> — ${escapeHtml(G.subDesc)} <span style="font-weight:700;color:#1d4e89;">${granted.join(" • ")}</span>`;
+        subBanner.innerHTML = `<strong>${escapeHtml(G.subTitle)}, ${escapeHtml(sess.displayName || sess.username)}</strong> — ${escapeHtml(G.subDesc)} <span class="adm-u-001">${granted.join(" • ")}</span>`;
       } else {
         subBanner.style.display = "none";
       }
@@ -238,7 +238,7 @@
     if (hasPermission("adm-news")) {
       const totalNews = (STORE.news || []).length;
       const draftsCnt = (STORE.news || []).filter(n => n && (n.status === "draft" || (n.publishAt && n.publishAt > getHarstadTodayISO()))).length;
-      cards.push(`<button type="button" class="admin-kpi-card" data-kpi-jump="adm-news"><div><span class="admin-kpi-lbl">${escapeHtml(G.kpiNews)}</span><span class="admin-kpi-val">${totalNews}${draftsCnt ? ` <small style="font-size:0.78rem;color:#b45309;">(${draftsCnt})</small>` : ""}</span></div><span class="admin-kpi-ico">📰</span></button>`);
+      cards.push(`<button type="button" class="admin-kpi-card" data-kpi-jump="adm-news"><div><span class="admin-kpi-lbl">${escapeHtml(G.kpiNews)}</span><span class="admin-kpi-val">${totalNews}${draftsCnt ? ` <small class="adm-u-002">(${draftsCnt})</small>` : ""}</span></div><span class="admin-kpi-ico">📰</span></button>`);
     }
     if (hasPermission("adm-dhikr")) {
       const activeDh = (STORE.customWisdom || []).filter(d => d && d.active !== false).length;
@@ -261,9 +261,9 @@
       const activeCamps = ((STORE.settings && STORE.settings.donationCampaigns) || []).filter(c => c && c.active !== false).length;
       const fuelSt = (STORE.settings && STORE.settings.fuelStations) || [];
       const lastFuelDate = fuelSt.map(st => st && st.updatedAt ? String(st.updatedAt).slice(0, 10) : "").filter(Boolean).sort().pop() || "";
-      cards.push(`<button type="button" class="admin-kpi-card ${urgentDeals > 0 ? "is-alert" : ""}" data-kpi-jump="adm-settings" data-kpi-anchor="#adm-sec-deals"><div><span class="admin-kpi-lbl">${escapeHtml(G.kpiDeals)}</span><span class="admin-kpi-val">${urgentDeals}<small style="font-size:0.74rem;color:#64748b;">/${activeDeals.length}</small></span></div><span class="admin-kpi-ico">🏷️</span></button>`);
+      cards.push(`<button type="button" class="admin-kpi-card ${urgentDeals > 0 ? "is-alert" : ""}" data-kpi-jump="adm-settings" data-kpi-anchor="#adm-sec-deals"><div><span class="admin-kpi-lbl">${escapeHtml(G.kpiDeals)}</span><span class="admin-kpi-val">${urgentDeals}<small class="adm-u-003">/${activeDeals.length}</small></span></div><span class="admin-kpi-ico">🏷️</span></button>`);
       cards.push(`<button type="button" class="admin-kpi-card" data-kpi-jump="adm-settings" data-kpi-anchor="#adm-sec-campaigns"><div><span class="admin-kpi-lbl">${escapeHtml(G.kpiCamp)}</span><span class="admin-kpi-val">${activeCamps}</span></div><span class="admin-kpi-ico">💛</span></button>`);
-      cards.push(`<button type="button" class="admin-kpi-card" data-kpi-jump="adm-settings" data-kpi-anchor="#adm-sec-fuel"><div><span class="admin-kpi-lbl">${escapeHtml(G.kpiFuel)}</span><span class="admin-kpi-val">${fuelSt.length}${lastFuelDate ? ` <small style="font-size:0.68rem;color:#475569;" dir="ltr">${escapeHtml(lastFuelDate.slice(5))}</small>` : ""}</span></div><span class="admin-kpi-ico">⛽</span></button>`);
+      cards.push(`<button type="button" class="admin-kpi-card" data-kpi-jump="adm-settings" data-kpi-anchor="#adm-sec-fuel"><div><span class="admin-kpi-lbl">${escapeHtml(G.kpiFuel)}</span><span class="admin-kpi-val">${fuelSt.length}${lastFuelDate ? ` <small class="adm-u-004" dir="ltr">${escapeHtml(lastFuelDate.slice(5))}</small>` : ""}</span></div><span class="admin-kpi-ico">⛽</span></button>`);
     }
     if (isPrimaryAdminOnly()) {
       const stLbl9 = {
@@ -276,7 +276,7 @@
         ur: "کھولیں ↗", fa: "مشاهده ↗", ps: "خلاص ↗",
         so: "Fur ↗", tr: "Aç ↗", ku: "Veke ↗"
       };
-      cards.push(`<button type="button" class="admin-kpi-card" data-kpi-jump="adm-stats" style="border-color:#c99738;background:#fffbeb;"><div><span class="admin-kpi-lbl">${escapeHtml(stLbl9[lang] || stLbl9.nb)}</span><span class="admin-kpi-val" style="font-size:0.95rem;color:#0F513D;">${escapeHtml(stOpen9[lang] || stOpen9.nb)}</span></div><span class="admin-kpi-ico">📊</span></button>`);
+      cards.push(`<button type="button" class="admin-kpi-card adm-u-005" data-kpi-jump="adm-stats"><div><span class="admin-kpi-lbl">${escapeHtml(stLbl9[lang] || stLbl9.nb)}</span><span class="admin-kpi-val adm-u-006">${escapeHtml(stOpen9[lang] || stOpen9.nb)}</span></div><span class="admin-kpi-ico">📊</span></button>`);
     }
         kpiWrap.innerHTML = cards.join("");
     kpiWrap.style.display = cards.length ? "" : "none";
@@ -369,7 +369,7 @@
       b.style.flexWrap = "wrap";
       b.style.gap = "8px";
       b.innerHTML = `
-        <span style="flex:1;">${escapeHtml(VM.msg(`${expected} ≠ ${issues.join(", ")}`))}</span>
+        <span class="adm-u-007">${escapeHtml(VM.msg(`${expected} ≠ ${issues.join(", ")}`))}</span>
         <button type="button" class="btn btn-gold btn-sm" id="adm-ver-mismatch-reload">${escapeHtml(VM.btn)}</button>
       `;
       document.getElementById("adm-ver-mismatch-reload")?.addEventListener("click", async () => {
@@ -483,7 +483,7 @@
           <input type="search" id="admin-quick-jump-input" class="form-control admin-qj-input" autocomplete="off" />
           <kbd class="admin-qj-kbd" dir="ltr">${escapeHtml(Q.hint)}</kbd>
         </div>
-        <div id="admin-quick-jump-results" class="admin-qj-results" style="display:none;" role="listbox"></div>
+        <div id="admin-quick-jump-results" class="admin-qj-results adm-u-008" role="listbox"></div>
       `;
       tabsWrap.insertAdjacentElement("beforebegin", wrap);
 
@@ -697,8 +697,8 @@
     b.dataset.conflictBanner = "1";
     b.style.display = "flex";
     b.innerHTML = `
-      <span style="flex:1;">${escapeHtml(C.msg(info.by || "admin", info.scope || "settings"))}</span>
-      <span style="display:inline-flex;gap:6px;flex-wrap:wrap;">
+      <span class="adm-u-007">${escapeHtml(C.msg(info.by || "admin", info.scope || "settings"))}</span>
+      <span class="adm-u-009">
         <button type="button" class="btn btn-gold btn-sm" id="adm-conflict-reload">${escapeHtml(C.reload)}</button>
         <button type="button" class="btn btn-outline btn-sm" id="adm-conflict-dismiss">${escapeHtml(C.dismiss)}</button>
       </span>
@@ -1031,10 +1031,10 @@
     if (isAdminModLoaded(modKey)) return Promise.resolve(true);
     if (_admModPromises[modKey]) return _admModPromises[modKey];
     const fileMap = {
-      content: "js/admin-mod-content.js?v=12.22",
-      community: "js/admin-mod-community.js?v=12.22",
-      governance: "js/admin-mod-governance.js?v=12.22",
-      cms: "js/admin-cms.js?v=12.22"
+      content: "js/admin-mod-content.js?v=12.23",
+      community: "js/admin-mod-community.js?v=12.23",
+      governance: "js/admin-mod-governance.js?v=12.23",
+      cms: "js/admin-cms.js?v=12.23"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(false);
@@ -1080,7 +1080,7 @@
     } catch (tabErr) {
       const errSec = document.getElementById(tabId);
       if (errSec) {
-        errSec.innerHTML = `<div class="alert-box alert-error" style="line-height:1.6;"><strong>⚠️ Tab render error (${escapeHtml(tabId)})</strong><div style="font-size:0.82rem;margin-top:4px;" dir="ltr">${escapeHtml(String((tabErr && tabErr.message) || tabErr || "Unknown error"))}</div></div>`;
+        errSec.innerHTML = `<div class="alert-box alert-error adm-u-010"><strong>⚠️ Tab render error (${escapeHtml(tabId)})</strong><div class="adm-u-011" dir="ltr">${escapeHtml(String((tabErr && tabErr.message) || tabErr || "Unknown error"))}</div></div>`;
       }
     }
   }

@@ -1,28 +1,28 @@
 @layer nks-styles, nks-overrides;
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=12.21") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=12.23") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=12.21") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=12.23") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=12.21") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=12.23") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=12.21") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=12.23") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -144,7 +144,7 @@ button, input, select, textarea {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.21");
+  background-image: url("../images/pattern-rajab.svg?v=12.23");
   background-repeat: repeat;
   background-position: center;
   background-size: 205px auto;
@@ -1469,7 +1469,7 @@ img.img-watermark,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.21");
+  background-image: url("../images/pattern-rajab.svg?v=12.23");
   background-repeat: repeat;
   background-position: top center;
   background-size: 240px auto;
@@ -3271,7 +3271,7 @@ button,
 }
 
 /* ==========================================================================
-   v12.21: ASPECT-SAFE GREETING STUDIO FRAMES & ANIMATED 3D CIVIC FLANKS
+   v12.23: ASPECT-SAFE GREETING STUDIO FRAMES & ANIMATED 3D CIVIC FLANKS
    ========================================================================== */
 .gs-tpl-thumb img {
   width: 100%;
@@ -3352,7 +3352,7 @@ button,
 }
 
 /* ==========================================================================
-   v12.22 ULTIMATE PRINCIPAL STYLES
+   v12.23 ULTIMATE PRINCIPAL STYLES
    ========================================================================== */
 :root {
   --nks-icon-mobile: 56px;
@@ -3574,29 +3574,29 @@ html[data-nks-emblem-speed="off"] .nks-kinetic-img.is-community-emblem {
   }
 }
 
-/* v12.22 Final Sun-Arc Theme Synchronization (Prayer Card + Astronomy + Mosque TV) */
+/* v12.23 Default Sun-Arc Custom Property Fallbacks & Safari SVG Gradient Stop Bindings */
 .prayer-celestial-strip {
-  background: var(--nks-sun-arc-bg, radial-gradient(ellipse at 50% 92%, rgba(201, 151, 56, 0.18) 0%, rgba(11, 34, 57, 0.92) 66%), linear-gradient(180deg, #071728 0%, #0d2a47 100%)) !important;
-  border-color: var(--nks-sun-arc-border, rgba(229, 193, 108, 0.62)) !important;
-  color: var(--nks-sun-arc-ink, #f6e7c1) !important;
+  background: var(--nks-sun-arc-bg, radial-gradient(ellipse at 50% 92%, rgba(201, 151, 56, 0.18) 0%, rgba(11, 34, 57, 0.92) 66%), linear-gradient(180deg, #071728 0%, #0d2a47 100%));
+  border-color: var(--nks-sun-arc-border, rgba(229, 193, 108, 0.62));
+  color: var(--nks-sun-arc-ink, #f6e7c1);
 }
 .prayer-celestial-strip .pcs-cardinals {
-  color: var(--nks-sun-arc-ink, rgba(246, 220, 155, 0.92)) !important;
+  color: var(--nks-sun-arc-ink, rgba(246, 220, 155, 0.92));
 }
 .prayer-celestial-strip .pcs-alt-readout {
-  color: var(--nks-pcs-alt-ink, #ffffff) !important;
+  color: var(--nks-pcs-alt-ink, #ffffff);
 }
 .prayer-celestial-strip .pcs-season-chip {
-  background: var(--nks-pcs-chip-bg, rgba(201, 151, 56, 0.18)) !important;
-  border-color: var(--nks-sun-arc-border, rgba(246, 220, 155, 0.36)) !important;
-  color: var(--nks-sun-arc-ink, #f9e4ad) !important;
+  background: var(--nks-pcs-chip-bg, rgba(201, 151, 56, 0.18));
+  border-color: var(--nks-sun-arc-border, rgba(246, 220, 155, 0.36));
+  color: var(--nks-sun-arc-ink, #f9e4ad);
 }
 .prayer-celestial-strip .pcs-moon-chip {
-  color: var(--nks-pcs-alt-ink, #e6eef7) !important;
+  color: var(--nks-pcs-alt-ink, #e6eef7);
 }
 .nks-sun-arc-box {
-  background: var(--nks-sun-arc-bg, radial-gradient(circle at 50% 95%, rgba(201, 151, 56, 0.20), rgba(9, 25, 48, 0.92) 72%)) !important;
-  border-color: var(--nks-sun-arc-border, rgba(201, 151, 56, 0.48)) !important;
+  background: var(--nks-sun-arc-bg, radial-gradient(circle at 50% 95%, rgba(201, 151, 56, 0.20), rgba(9, 25, 48, 0.92) 72%));
+  border-color: var(--nks-sun-arc-border, rgba(201, 151, 56, 0.48));
 }
 /* Safari/WebKit-guaranteed SVG gradient stop bindings */
 .nks-dome-stop-0 { stop-color: var(--nks-arc-dome-0, #1f4d78); }

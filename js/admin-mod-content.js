@@ -296,8 +296,8 @@
       const isCur = l === lang;
       return `
         <details ${isCur ? "open" : ""} style="border:1px solid var(--border);border-radius:10px;padding:9px;margin-bottom:7px;background:${isCur ? "#f7fbff" : "#fff"};">
-          <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);">${escapeHtml(ln)} (${l.toUpperCase()}) ${isCur ? "★" : ""}</summary>
-          <div class="form-grid-2" style="margin-top:8px;">
+          <summary class="adm-u-358">${escapeHtml(ln)} (${l.toUpperCase()}) ${isCur ? "★" : ""}</summary>
+          <div class="form-grid-2 adm-u-227">
             <div class="form-group"><label>${escapeHtml(L.seasonLbl)} (${l.toUpperCase()})</label><input type="text" class="form-control adm-dh-sea" data-lang="${l}" value="${editItem ? escapeHtml((editItem.season && editItem.season[l]) || "") : ""}" /></div>
             <div class="form-group"><label>${escapeHtml(L.refLbl)} (${l.toUpperCase()})</label><input type="text" class="form-control adm-dh-ref" data-lang="${l}" value="${editItem ? escapeHtml((editItem.ref && editItem.ref[l]) || "") : ""}" /></div>
           </div>
@@ -307,10 +307,10 @@
 
     const rows = STORE.customWisdom.map(d => `
       <tr>
-        <td style="white-space:normal;min-width:200px;"><strong>${escapeHtml(d.arabic || "")}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(pickLang(d.text, lang))}</small></td>
+        <td class="adm-u-254"><strong>${escapeHtml(d.arabic || "")}</strong><br/><small class="adm-u-016">${escapeHtml(pickLang(d.text, lang))}</small></td>
         <td>${escapeHtml(pickLang(d.season, lang))}${d.priorityOnly ? " ⭐" : ""}</td>
         <td>${escapeHtml(d.startDate || "∞")} → ${escapeHtml(d.endDate || "∞")}</td>
-        <td style="text-align:center;">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-dh-chk" data-id="${d.id}" ${d.active ? "checked" : ""} title="👁️" />` : (d.active ? "✅" : "⏸️")}</td>
+        <td class="adm-u-020">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-dh-chk" data-id="${d.id}" ${d.active ? "checked" : ""} title="👁️" />` : (d.active ? "✅" : "⏸️")}</td>
         <td>
           <button type="button" class="btn btn-outline btn-sm adm-edit-dh" data-id="${d.id}">${escapeHtml(tMain("btnEdit"))}</button>
           <button type="button" class="btn btn-outline btn-sm adm-tog-dh" data-id="${d.id}">${d.active ? "⏸️" : "▶️"}</button>
@@ -320,18 +320,18 @@
     `).join("");
 
     box.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(L.head)}</h4>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div class="adm-u-033">
+        <h4 class="adm-u-166">${escapeHtml(L.head)}</h4>
+        <div class="adm-u-196">
           <label class="adm-empty-only-lbl"><input type="checkbox" id="adm-dh-empty-only" checked /> <span>${escapeHtml(TRANS_EMPTY_ONLY_9[lang] || TRANS_EMPTY_ONLY_9.nb)}</span></label><button type="button" class="btn btn-gold btn-sm" id="adm-dh-autotrans">${escapeHtml(tAdm("autoTransBtn"))}</button>
           ${editItem ? `<button type="button" class="btn btn-outline btn-sm" id="adm-dh-reset">${escapeHtml(L.newItem)}</button>` : ""}
         </div>
       </div>
 
-      <div class="alert-box alert-info" style="font-size:0.84rem;">✨ ${escapeHtml(L.info)}</div>
+      <div class="alert-box alert-info adm-u-224">✨ ${escapeHtml(L.info)}</div>
 
-      <div style="display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding:10px;border:1px solid var(--border);border-radius:10px;background:#fdfaf3;">
-        <div class="form-group" style="margin:0;flex:1;min-width:200px;">
+      <div class="adm-u-359">
+        <div class="form-group adm-u-360">
           <label>${escapeHtml(L.secLbl)}</label>
           <input type="number" id="adm-dh-speed" class="form-control" min="8" max="300" value="${curSec}" />
         </div>
@@ -348,7 +348,7 @@
         <div class="form-group"><label>${escapeHtml(L.endLbl)}</label><input type="date" id="adm-dh-end" class="form-control" value="${editItem ? escapeHtml(editItem.endDate || "") : ""}" /></div>
       </div>
 
-      <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:700;margin-bottom:12px;cursor:pointer;">
+      <label class="adm-u-361">
         <input type="checkbox" id="adm-dh-prio" ${editItem && editItem.priorityOnly ? "checked" : ""} />
         <span>${escapeHtml(L.prioLbl)}</span>
       </label>
@@ -356,10 +356,10 @@
       <div class="lang-readiness-bar" id="adm-dh-lang-bar"></div>
       ${langFields}
 
-      <div id="adm-dh-status" class="alert-box alert-success" style="display:none;"></div>
+      <div id="adm-dh-status" class="alert-box alert-success adm-u-008"></div>
       <button type="button" class="btn btn-primary" id="adm-dh-save">${escapeHtml(L.saveItem)}</button>
 
-      <h4 style="margin:18px 0 10px;color:var(--andalus-deep);">${escapeHtml(L.listHead)} (${STORE.customWisdom.length})</h4>
+      <h4 class="adm-u-362">${escapeHtml(L.listHead)} (${STORE.customWisdom.length})</h4>
       <div class="table-responsive">
         <table class="data-table">
           <thead><tr><th>${escapeHtml(L.arLbl)}</th><th>${escapeHtml(L.seasonLbl)}</th><th>${escapeHtml(L.startLbl)} / ${escapeHtml(L.endLbl)}</th><th>${escapeHtml(tAdm("lblActive"))}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
@@ -438,20 +438,20 @@
         }).join("");
 
         return `
-          <hr style="margin:22px 0;border:none;border-top:2px solid rgba(201,151,56,0.35);" />
+          <hr class="adm-u-363" />
           <div class="adm-sr-section" id="adm-sr-section">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-              <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(SU.head)}</h4>
+            <div class="adm-u-203">
+              <h4 class="adm-u-166">${escapeHtml(SU.head)}</h4>
               <span class="adm-sr-hijri-badge">🌙 ${escapeHtml(SU.hijriNow)}: <bdi dir="ltr">${hParts.day}/${hParts.month}/${hParts.year}</bdi> ${escapeHtml(["ar","ur","fa","ps"].includes(lang) ? "هـ" : (lang === "tr" ? "H" : "AH"))}</span>
             </div>
-            <p style="font-size:0.83rem;color:var(--ink-muted);margin:0 0 12px;">${escapeHtml(SU.sub)}</p>
-            <div style="margin-bottom:10px;">
+            <p class="adm-u-364">${escapeHtml(SU.sub)}</p>
+            <div class="adm-u-239">
               <input type="search" id="adm-sr-search-inp" class="form-control" placeholder="${escapeHtml(SU.searchPh)}" dir="auto" />
             </div>
             <div class="adm-sr-packs-grid">${packCards}</div>
-            <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="adm-u-365">
               <button type="button" class="btn btn-gold" id="adm-sr-save-btn" data-ok="${escapeHtml(SU.savedOk)}">${escapeHtml(SU.saveBtn)}</button>
-              <span id="adm-sr-save-status" style="font-size:0.82rem;font-weight:700;color:#065f46;display:none;"></span>
+              <span id="adm-sr-save-status" class="adm-u-366"></span>
             </div>
           </div>`;
       })()}
@@ -730,8 +730,8 @@
       const isCur = l === lang;
       return `
         <details ${isCur ? "open" : ""} style="border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;background:${isCur ? "#f7fbff" : "#fff"};">
-          <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);">${escapeHtml(lbl)} (${l.toUpperCase()}) ${isCur ? "★" : ""}</summary>
-          <div style="margin-top:10px;">
+          <summary class="adm-u-358">${escapeHtml(lbl)} (${l.toUpperCase()}) ${isCur ? "★" : ""}</summary>
+          <div class="adm-u-134">
             <div class="form-group">
               <label>${escapeHtml(tAdm("lblTitle"))} (${l.toUpperCase()})</label>
               <input type="text" class="form-control adm-news-title" data-lang="${l}" value="${escapeHtml(tVal)}" />
@@ -752,9 +752,9 @@
     const superCanVis = hasPermission("adm-display");
     const newsListHtml = sortedAdmNews.map(n => `
       <tr style="${n.visible === false ? "opacity:0.55;background:#f8fafc;" : ""}">
-        ${superCanVis ? `<td style="text-align:center;"><input type="checkbox" class="adm-vis-chk adm-vis-news-chk" data-id="${n.id}" ${n.visible !== false ? "checked" : ""} title="👁️" /></td>` : ""}
-        <td><img src="${escapeHtml(safeMediaUrl(n.image, "images/mosque-exterior.jpg"))}" style="width:54px;height:36px;object-fit:cover;border-radius:6px;" /></td>
-        <td style="white-space:normal;min-width:190px;"><strong>${escapeHtml(pickLang(n.title, lang))}</strong>${n.status === "draft" ? ` <span class="news-status-draft">${escapeHtml(({ nb: "📝 Utkast", en: "📝 Draft", ar: "📝 مسودة", so: "📝 Qabyo", tr: "📝 Taslak", ku: "📝 Reşnivîs", ur: "📝 مسودہ", fa: "📝 پیش‌نویس", ps: "📝 مسوده" })[lang] || "📝 Utkast")}</span>` : (n.publishAt && n.publishAt > getHarstadTodayISO() ? ` <span class="news-status-sched">⏰ ${escapeHtml(n.publishAt)}</span>` : "")}</td>
+        ${superCanVis ? `<td class="adm-u-020"><input type="checkbox" class="adm-vis-chk adm-vis-news-chk" data-id="${n.id}" ${n.visible !== false ? "checked" : ""} title="👁️" /></td>` : ""}
+        <td><img src="${escapeHtml(safeMediaUrl(n.image, "images/mosque-exterior.jpg"))}" class="adm-u-367" /></td>
+        <td class="adm-u-019"><strong>${escapeHtml(pickLang(n.title, lang))}</strong>${n.status === "draft" ? ` <span class="news-status-draft">${escapeHtml(({ nb: "📝 Utkast", en: "📝 Draft", ar: "📝 مسودة", so: "📝 Qabyo", tr: "📝 Taslak", ku: "📝 Reşnivîs", ur: "📝 مسودہ", fa: "📝 پیش‌نویس", ps: "📝 مسوده" })[lang] || "📝 Utkast")}</span>` : (n.publishAt && n.publishAt > getHarstadTodayISO() ? ` <span class="news-status-sched">⏰ ${escapeHtml(n.publishAt)}</span>` : "")}</td>
         <td>${escapeHtml(n.category)}</td>
         <td>${escapeHtml(n.date)}</td>
         <td>
@@ -765,9 +765,9 @@
     `).join("");
 
     box.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(tAdm("addNewsHead"))} ${editingItem ? `(#${editingItem.id})` : ""}</h4>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div class="adm-u-033">
+        <h4 class="adm-u-166">${escapeHtml(tAdm("addNewsHead"))} ${editingItem ? `(#${editingItem.id})` : ""}</h4>
+        <div class="adm-u-196">
           <label class="adm-empty-only-lbl"><input type="checkbox" id="adm-news-empty-only" checked /> <span>${escapeHtml(TRANS_EMPTY_ONLY_9[lang] || TRANS_EMPTY_ONLY_9.nb)}</span></label><button type="button" class="btn btn-gold btn-sm" id="adm-news-autotrans">${escapeHtml(tAdm("autoTransBtn"))}</button>
           <button type="button" class="btn btn-outline btn-sm" id="adm-news-reset">${escapeHtml(tAdm("btnNewItem"))}</button>
         </div>
@@ -802,7 +802,7 @@
         <div class="form-group">
           <label>${escapeHtml(tAdm("lblCoverImg"))}</label>
           <input type="file" id="adm-news-cover-file" accept="image/*" class="form-control" />
-          <label style="display:flex;align-items:center;gap:7px;margin-top:6px;font-size:0.79rem;font-weight:700;cursor:pointer;color:#0b2239;">
+          <label class="adm-u-368">
             <input type="checkbox" id="adm-news-hide-hero-title" ${newsDraft.hideHeroTitle ? "checked" : ""} />
             <span>${escapeHtml(({
               nb: "🎨 Ferdigdesignet banner (skjul duplisert tittel over bildet i bildekarusellen)",
@@ -825,24 +825,24 @@
         </div>
       </div>
 
-      <div class="form-group" style="background:#f8fafc;border:1px dashed var(--andalus-royal);border-radius:10px;padding:10px;">
+      <div class="form-group adm-u-369">
         <label>${escapeHtml(tAdm("lblInlineImgs"))}</label>
         <input type="file" id="adm-news-inline-file" accept="image/*" class="form-control" />
-        <div id="adm-news-inline-preview" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"></div>
+        <div id="adm-news-inline-preview" class="adm-u-103"></div>
       </div>
 
       <div class="lang-readiness-bar" id="adm-news-lang-bar"></div>
       ${langInputs}
 
-      <div id="adm-news-preview-wrap" class="adm-preview-box" style="display:none;"></div>
-      <div id="adm-news-status" class="alert-box alert-success" style="display:none;"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <div id="adm-news-preview-wrap" class="adm-preview-box adm-u-008"></div>
+      <div id="adm-news-status" class="alert-box alert-success adm-u-008"></div>
+      <div class="adm-u-142">
         <button type="button" class="btn btn-primary" id="adm-news-save">${escapeHtml(tAdm("btnPublish"))}</button>
         <button type="button" class="btn btn-outline" id="adm-news-live-preview">👁️ ${escapeHtml(ext9("previewBtn", lang))}</button>
       </div>
 
-      <hr style="margin:22px 0;border:none;border-top:1px solid var(--border);" />
-      <h4 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(tAdm("publishedNewsHead"))}</h4>
+      <hr class="adm-u-104" />
+      <h4 class="adm-u-027">${escapeHtml(tAdm("publishedNewsHead"))}</h4>
       <div class="table-responsive">
         <table class="data-table">
           <thead><tr>${superCanVis ? "<th>👁️</th>" : ""}<th>Img</th><th>${escapeHtml(tAdm("lblTitle"))}</th><th>${escapeHtml(tAdm("lblCat"))}</th><th>${escapeHtml(tAdm("lblDate"))}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
@@ -856,7 +856,7 @@
       const wrap = document.getElementById("adm-news-cover-preview");
       if (!wrap) return;
       wrap.innerHTML = draftCoverImg
-        ? `<div style="display:flex;align-items:center;gap:8px;margin-top:6px;"><img src="${escapeHtml(safeMediaUrl(draftCoverImg, "images/mosque-exterior.jpg"))}" style="width:130px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" /><button type="button" id="adm-clear-cover" class="btn btn-danger btn-sm" style="padding:2px 8px;">&times;</button></div>`
+        ? `<div class="adm-u-028"><img src="${escapeHtml(safeMediaUrl(draftCoverImg, "images/mosque-exterior.jpg"))}" class="adm-u-370" /><button type="button" id="adm-clear-cover" class="btn btn-danger btn-sm adm-u-371">&times;</button></div>`
         : "";
       const clr = document.getElementById("adm-clear-cover");
       if (clr) clr.addEventListener("click", () => { draftCoverImg = ""; renderCoverPreview(); });
@@ -866,7 +866,7 @@
       const wrap = document.getElementById("adm-news-pdf-preview");
       if (!wrap) return;
       wrap.innerHTML = draftPdfName
-        ? `<div style="font-size:0.8rem;margin-top:4px;color:var(--success);">📄 ${escapeHtml(draftPdfName)} <button type="button" id="adm-clear-pdf" class="btn btn-danger btn-sm" style="padding:1px 6px;">&times;</button></div>`
+        ? `<div class="adm-u-322">📄 ${escapeHtml(draftPdfName)} <button type="button" id="adm-clear-pdf" class="btn btn-danger btn-sm adm-u-319">&times;</button></div>`
         : "";
       const clr = document.getElementById("adm-clear-pdf");
       if (clr) clr.addEventListener("click", () => { draftPdfUrl = ""; draftPdfName = ""; renderPdfPreview(); });
@@ -876,10 +876,10 @@
       const wrap = document.getElementById("adm-news-inline-preview");
       if (!wrap) return;
       wrap.innerHTML = draftInlineImgs.map((src, idx) => `
-        <div style="display:inline-flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--border);border-radius:8px;padding:6px;background:#fff;">
-          <img src="${escapeHtml(safeMediaUrl(src, "images/mosque-exterior.jpg"))}" style="width:92px;height:62px;object-fit:cover;border-radius:6px;" />
-          <code style="font-size:0.74rem;font-weight:800;">[IMG${idx + 1}]</code>
-          <button type="button" class="btn btn-danger btn-sm adm-rem-inline" data-idx="${idx}" style="padding:2px 7px;font-size:0.72rem;">&times;</button>
+        <div class="adm-u-372">
+          <img src="${escapeHtml(safeMediaUrl(src, "images/mosque-exterior.jpg"))}" class="adm-u-373" />
+          <code class="adm-u-374">[IMG${idx + 1}]</code>
+          <button type="button" class="btn btn-danger btn-sm adm-rem-inline adm-u-375" data-idx="${idx}">&times;</button>
         </div>
       `).join("");
       wrap.querySelectorAll(".adm-rem-inline").forEach(btn => {
@@ -931,15 +931,15 @@
         const pImg = safeMediaUrl(draftCoverImg || "images/mosque-exterior.jpg");
         wrap.style.display = "block";
         wrap.innerHTML = `
-          <div style="font-size:0.78rem;font-weight:800;color:#8a6116;margin-bottom:8px;">👁️ ${escapeHtml(ext9("previewHead", lang))}</div>
-          <article class="news-card" style="max-width:360px;">
+          <div class="adm-u-376">👁️ ${escapeHtml(ext9("previewHead", lang))}</div>
+          <article class="news-card adm-u-377">
             <div class="news-thumb-wrap">
               <img src="${escapeHtml(pImg)}" class="news-thumb" alt="" />
               ${watermarkImgHtml(pImg, draftCoverClean)}
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=12.21" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=12.23" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -1314,13 +1314,13 @@
 
     const rows = STORE.ticker.map(tk => `
       <tr style="${tk.important ? "background:#fff5f5;" : ""}">
-        <td style="white-space:normal;min-width:220px;">
-          ${tk.important ? `<span style="display:inline-block;background:#dc2626;color:#fff;font-size:0.72rem;font-weight:800;padding:2px 7px;border-radius:99px;margin-inline-end:6px;">${escapeHtml(tkImp.badge)}</span>` : ""}
+        <td class="adm-u-235">
+          ${tk.important ? `<span class="adm-u-378">${escapeHtml(tkImp.badge)}</span>` : ""}
           <span style="${tk.important ? "color:#c81e1e;font-weight:400;" : ""}">${escapeHtml(pickLang(tk.text, lang))}</span>
         </td>
         <td>${escapeHtml(tk.startDate || "—")} → ${escapeHtml(tk.endDate || "—")}</td>
-        <td style="text-align:center;">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-tk-chk" data-id="${tk.id}" ${tk.active ? "checked" : ""} title="👁️" />` : (tk.active ? "✅" : "⏸️")}</td>
-        <td style="white-space:nowrap;">
+        <td class="adm-u-020">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-tk-chk" data-id="${tk.id}" ${tk.active ? "checked" : ""} title="👁️" />` : (tk.active ? "✅" : "⏸️")}</td>
+        <td class="adm-u-017">
           <button type="button" class="btn ${tk.important ? "btn-danger" : "btn-outline"} btn-sm adm-imp-tk" data-id="${tk.id}" title="${escapeHtml(tkImp.toggleTitle)}">🚨</button>
           <button type="button" class="btn btn-outline btn-sm adm-edit-tk" data-id="${tk.id}">${escapeHtml(tMain("btnEdit"))}</button>
           <button type="button" class="btn btn-outline btn-sm adm-toggle-tk" data-id="${tk.id}">${tk.active ? "⏸️" : "▶️"}</button>
@@ -1354,9 +1354,9 @@
     const cancelLbl = tkBtn.cancel;
 
     box.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(tAdm("tickerHead"))}${editTk ? ` — ✏️ ${escapeHtml(pickLang(editTk.text, lang))}` : ""}</h4>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div class="adm-u-033">
+        <h4 class="adm-u-166">${escapeHtml(tAdm("tickerHead"))}${editTk ? ` — ✏️ ${escapeHtml(pickLang(editTk.text, lang))}` : ""}</h4>
+        <div class="adm-u-196">
           <label class="adm-empty-only-lbl"><input type="checkbox" id="adm-tk-empty-only" checked /> <span>${escapeHtml(TRANS_EMPTY_ONLY_9[lang] || TRANS_EMPTY_ONLY_9.nb)}</span></label><button type="button" class="btn btn-gold btn-sm" id="adm-tk-autotrans">${escapeHtml(tAdm("autoTransBtn"))}</button>
           ${editTk ? `<button type="button" class="btn btn-outline btn-sm" id="adm-tk-cancel">${escapeHtml(cancelLbl)}</button>` : ""}
         </div>
@@ -1371,15 +1371,15 @@
           <input type="date" id="adm-tk-end" class="form-control" value="${escapeHtml((editTk && editTk.endDate) || "2027-12-31")}" />
         </div>
       </div>
-      <label style="display:flex;align-items:center;gap:9px;font-size:0.88rem;font-weight:800;color:#b91c1c;background:#fef2f2;border:1.5px solid #fecaca;border-radius:10px;padding:9px 12px;margin-bottom:12px;cursor:pointer;">
-        <input type="checkbox" id="adm-tk-important" ${editTk && editTk.important ? "checked" : ""} style="width:17px;height:17px;accent-color:#dc2626;" />
+      <label class="adm-u-379">
+        <input type="checkbox" id="adm-tk-important" ${editTk && editTk.important ? "checked" : ""} class="adm-u-380" />
         <span>${escapeHtml(tkImp.checkbox)}</span>
       </label>
       <div class="form-grid-2">${langFields}</div>
-      <div id="adm-tk-status" class="alert-box alert-success" style="display:none;"></div>
+      <div id="adm-tk-status" class="alert-box alert-success adm-u-008"></div>
       <button type="button" class="btn btn-primary" id="adm-tk-add">${escapeHtml(saveLbl)}</button>
 
-      <div class="table-responsive" style="margin-top:16px;">
+      <div class="table-responsive adm-u-381">
         <table class="data-table">
           <thead><tr><th>${escapeHtml(tAdm("lblTickerText"))}</th><th>${escapeHtml(tAdm("lblStartDate"))} / ${escapeHtml(tAdm("lblEndDate"))}</th><th>${escapeHtml(tAdm("lblActive"))}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
           <tbody>${rows}</tbody>
@@ -1630,24 +1630,24 @@
       return `
       <div class="gallery-card" style="${(p.visible === false || isHiddenByNews) ? "opacity:0.58;" : ""}${editingGalleryPhotoId === p.id ? "outline:2px solid var(--gold);" : ""}">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=12.21"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=12.23"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
-        <div class="gallery-caption" style="display:flex;flex-direction:column;gap:6px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <div class="gallery-caption adm-u-382">
+          <div class="adm-u-383">
+            <span class="adm-u-384">
               ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-ph-chk" data-id="${escapeHtml(p.id)}" ${p.visible !== false ? "checked" : ""} title="${escapeHtml(gL.toggleVis)}" aria-label="${escapeHtml(gL.toggleVis)}" />` : ""}
               <span>${escapeHtml(cap)}</span>
               ${srcBadge}
             </span>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;">
-            <div style="display:inline-flex;gap:4px;">
-              <button type="button" class="btn btn-outline btn-sm adm-mv-ph" data-idx="${pIdx}" data-dir="-1" ${pIdx === 0 ? "disabled" : ""} style="padding:1px 6px;">▲</button>
-              <button type="button" class="btn btn-outline btn-sm adm-mv-ph" data-idx="${pIdx}" data-dir="1" ${pIdx === photosArr.length - 1 ? "disabled" : ""} style="padding:1px 6px;">▼</button>
-              <button type="button" class="btn btn-outline btn-sm adm-edit-ph" data-id="${escapeHtml(p.id)}" style="padding:1px 7px;">✏️</button>
+          <div class="adm-u-385">
+            <div class="adm-u-386">
+              <button type="button" class="btn btn-outline btn-sm adm-mv-ph adm-u-319" data-idx="${pIdx}" data-dir="-1" ${pIdx === 0 ? "disabled" : ""}>▲</button>
+              <button type="button" class="btn btn-outline btn-sm adm-mv-ph adm-u-319" data-idx="${pIdx}" data-dir="1" ${pIdx === photosArr.length - 1 ? "disabled" : ""}>▼</button>
+              <button type="button" class="btn btn-outline btn-sm adm-edit-ph adm-u-387" data-id="${escapeHtml(p.id)}">✏️</button>
             </div>
-            <button type="button" class="btn btn-danger btn-sm adm-del-photo" data-id="${escapeHtml(p.id)}" aria-label="${escapeHtml(gL.delLabel)}" style="padding:1px 8px;">&times;</button>
+            <button type="button" class="btn btn-danger btn-sm adm-del-photo adm-u-388" data-id="${escapeHtml(p.id)}" aria-label="${escapeHtml(gL.delLabel)}">&times;</button>
           </div>
         </div>
       </div>`;
@@ -1655,17 +1655,17 @@
 
     const videoRows = (STORE.gallery.videos || []).map(v => `
       <tr style="${v.visible === false ? "opacity:0.55;" : ""}">
-        <td style="white-space:normal;">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-vid-chk" data-id="${escapeHtml(v.id)}" ${v.visible !== false ? "checked" : ""} style="vertical-align:middle;margin-inline-end:6px;" title="${escapeHtml(gL.toggleVis)}" aria-label="${escapeHtml(gL.toggleVis)}" />` : ""}${escapeHtml(pickLang(v.title, lang))}</td>
+        <td class="adm-u-200">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-vid-chk adm-u-018" data-id="${escapeHtml(v.id)}" ${v.visible !== false ? "checked" : ""} title="${escapeHtml(gL.toggleVis)}" aria-label="${escapeHtml(gL.toggleVis)}" />` : ""}${escapeHtml(pickLang(v.title, lang))}</td>
         <td>${escapeHtml(v.category)}</td>
-        <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;" dir="ltr">${escapeHtml(v.url)}</td>
+        <td class="adm-u-389" dir="ltr">${escapeHtml(v.url)}</td>
         <td><button type="button" class="btn btn-danger btn-sm adm-del-video" data-id="${escapeHtml(v.id)}">${escapeHtml(tMain("btnDelete"))}</button></td>
       </tr>
     `).join("");
 
     box.innerHTML = `
       <div class="form-grid-2">
-        <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fbff;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=12.21" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+        <div class="adm-u-390">
+          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.23" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -1681,8 +1681,8 @@
           <button type="button" class="btn btn-primary btn-sm" id="adm-gal-add-photo">${escapeHtml(tAdm("btnAddPhoto"))}</button>
         </div>
 
-        <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:#fdfaf3;">
-          <h4 style="margin:0 0 10px;color:var(--andalus-deep);display:flex;align-items:center;gap:8px;"><img src="images/icon-gallery.png?v=12.21" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+        <div class="adm-u-392">
+          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.23" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -1700,9 +1700,9 @@
       </div>
 
       ${editP ? `
-        <div style="border:2px solid var(--gold);border-radius:12px;padding:12px;margin:14px 0;background:#fffdf5;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong style="color:var(--andalus-deep);">${escapeHtml(GP.editHead)}</strong>
+        <div class="adm-u-393">
+          <div class="adm-u-256">
+            <strong class="adm-u-257">${escapeHtml(GP.editHead)}</strong>
             <button type="button" class="btn btn-outline btn-sm" id="adm-gal-ed-cancel">${escapeHtml(GP.btnCancel)}</button>
           </div>
           <div class="form-grid-2">
@@ -1719,23 +1719,23 @@
           <button type="button" class="btn btn-primary btn-sm" id="adm-gal-ed-save">${escapeHtml(GP.btnSaveEd)}</button>
         </div>` : ""}
 
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 10px;">
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-          <h4 style="margin:0;">${escapeHtml(tMain("tabPhotos"))} (${(STORE.gallery.photos || []).length})</h4>
-          ${hasPermission("adm-display") ? `<label style="display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;font-weight:700;cursor:pointer;"><input type="checkbox" id="adm-gal-auto-news-chk" ${galVis.autoGalleryNews !== false ? "checked" : ""} /> <span>${escapeHtml(GP.autoNews)}</span></label>` : ""}
+      <div class="adm-u-394">
+        <div class="adm-u-395">
+          <h4 class="adm-u-085">${escapeHtml(tMain("tabPhotos"))} (${(STORE.gallery.photos || []).length})</h4>
+          ${hasPermission("adm-display") ? `<label class="adm-u-396"><input type="checkbox" id="adm-gal-auto-news-chk" ${galVis.autoGalleryNews !== false ? "checked" : ""} /> <span>${escapeHtml(GP.autoNews)}</span></label>` : ""}
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <div class="adm-u-045">
           <button type="button" class="btn btn-gold btn-sm" id="adm-gal-cleanup-btn">${escapeHtml(GP.cleanBtn)}</button>
-          <button type="button" class="btn btn-outline btn-sm" id="adm-gal-restore-btn" style="display:inline-flex;align-items:center;gap:6px;">
-            <img src="images/icon-gallery.png?v=12.21" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+          <button type="button" class="btn btn-outline btn-sm adm-u-025" id="adm-gal-restore-btn">
+            <img src="images/icon-gallery.png?v=12.23" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
             <span>${escapeHtml(gL.restoreBtn)}</span>
           </button>
         </div>
       </div>
-      <div id="adm-gal-status" style="font-size:0.84rem;color:var(--andalus-royal);font-weight:700;margin-bottom:8px;"></div>
+      <div id="adm-gal-status" class="adm-u-397"></div>
       <div class="gallery-grid">${photoCards}</div>
 
-      <h4 style="margin:18px 0 10px;">${escapeHtml(tMain("tabVideos"))} (${(STORE.gallery.videos || []).length})</h4>
+      <h4 class="adm-u-398">${escapeHtml(tMain("tabVideos"))} (${(STORE.gallery.videos || []).length})</h4>
       <div class="table-responsive">
         <table class="data-table">
           <thead><tr><th>${escapeHtml(tAdm("lblTitle"))}</th><th>${escapeHtml(tAdm("lblCat"))}</th><th>URL</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
@@ -2114,12 +2114,12 @@
     const superGrVis = hasPermission("adm-display");
     const rows = STORE.greetings.slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).map(g => `
       <tr style="${g.visible === false ? "opacity:0.55;background:#f8fafc;" : ""}">
-        ${superGrVis ? `<td style="text-align:center;"><input type="checkbox" class="adm-vis-chk adm-vis-gr-chk" data-id="${g.id}" ${g.visible !== false ? "checked" : ""} title="👁️" /></td>` : ""}
-        <td><img src="${escapeHtml(safeMediaUrl(g.image, "images/greeting-eid.jpg"))}" style="width:68px;height:44px;object-fit:cover;border-radius:6px;" /></td>
+        ${superGrVis ? `<td class="adm-u-020"><input type="checkbox" class="adm-vis-chk adm-vis-gr-chk" data-id="${g.id}" ${g.visible !== false ? "checked" : ""} title="👁️" /></td>` : ""}
+        <td><img src="${escapeHtml(safeMediaUrl(g.image, "images/greeting-eid.jpg"))}" class="adm-u-399" /></td>
         <td>${g.type === "condolence" ? "🕊️" : "🎉"}</td>
-        <td style="white-space:normal;min-width:190px;"><strong>${escapeHtml(pickLang(g.title, lang))}</strong><br/><small style="color:var(--ink-muted);">${escapeHtml(pickLang(g.message, lang))}</small></td>
+        <td class="adm-u-019"><strong>${escapeHtml(pickLang(g.title, lang))}</strong><br/><small class="adm-u-016">${escapeHtml(pickLang(g.message, lang))}</small></td>
         <td>${escapeHtml(g.date || "")}</td>
-        <td style="white-space:nowrap;">
+        <td class="adm-u-017">
           <button type="button" class="btn btn-outline btn-sm adm-edit-gr" data-id="${g.id}">${escapeHtml(tMain("btnEdit"))}</button>
           <button type="button" class="btn btn-danger btn-sm adm-del-gr" data-id="${g.id}">${escapeHtml(tMain("btnDelete"))}</button>
         </td>
@@ -2132,11 +2132,11 @@
     const curMsg = editG ? ((editG.message && editG.message[lang]) || pickLang(editG.message, lang)) : "";
 
     box.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <h4 style="margin:0;color:var(--andalus-deep);">${escapeHtml(L.head)}${editG ? ` — ✏️ ${escapeHtml(pickLang(editG.title, lang))}` : ""}</h4>
-      <div class="form-group" style="margin-top:8px;width:100%;max-width:460px;">
+      <div class="adm-u-033">
+        <h4 class="adm-u-166">${escapeHtml(L.head)}${editG ? ` — ✏️ ${escapeHtml(pickLang(editG.title, lang))}` : ""}</h4>
+      <div class="form-group adm-u-400">
         <label>${escapeHtml(L.secTitleLbl)}</label>
-        <div style="display:flex;gap:8px;">
+        <div class="adm-u-401">
           <input type="text" id="adm-gr-section-title" class="form-control" value="${escapeHtml((STORE.settings && STORE.settings.greetingsTitle && STORE.settings.greetingsTitle[lang]) || L.defaultSecTitle)}" />
           <button type="button" class="btn btn-gold btn-sm" id="adm-gr-save-sec-title">${escapeHtml(L.saveSecBtn)}</button>
         </div>
@@ -2159,7 +2159,7 @@
       <div class="form-group">
         <label>${escapeHtml(L.imgLbl)}</label>
         <input type="file" id="adm-gr-file" accept="image/*" class="form-control" />
-        <div id="adm-gr-preview" style="margin-top:6px;"></div>
+        <div id="adm-gr-preview" class="adm-u-115"></div>
       </div>
       <div class="form-group">
         <label>${escapeHtml(L.titleLbl)} (${lang.toUpperCase()})</label>
@@ -2169,10 +2169,10 @@
         <label>${escapeHtml(L.msgLbl)} (${lang.toUpperCase()})</label>
         <textarea rows="2" id="adm-gr-msg" class="form-control">${escapeHtml(curMsg)}</textarea>
       </div>
-      <div id="adm-gr-status" class="alert-box alert-success" style="display:none;"></div>
+      <div id="adm-gr-status" class="alert-box alert-success adm-u-008"></div>
       <button type="button" class="btn btn-primary" id="adm-gr-save">${escapeHtml(L.saveBtn)}</button>
 
-      <h4 style="margin:18px 0 10px;color:var(--andalus-deep);">${escapeHtml(L.listHead)} (${STORE.greetings.length})</h4>
+      <h4 class="adm-u-362">${escapeHtml(L.listHead)} (${STORE.greetings.length})</h4>
       <div class="table-responsive">
         <table class="data-table">
           <thead><tr>${superGrVis ? "<th>👁️</th>" : ""}<th>${escapeHtml(L.colImg)}</th><th>${escapeHtml(L.typeLbl)}</th><th>${escapeHtml(L.titleLbl)}</th><th>${escapeHtml(L.dateLbl)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
@@ -2185,7 +2185,7 @@
       const wrap = document.getElementById("adm-gr-preview");
       if (!wrap) return;
       wrap.innerHTML = draftGreetingImg
-        ? `<div style="display:flex;align-items:center;gap:8px;"><img src="${escapeHtml(safeMediaUrl(draftGreetingImg, "images/greeting-eid.jpg"))}" style="width:150px;height:94px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" /><button type="button" id="adm-gr-clear-img" class="btn btn-danger btn-sm">&times;</button></div>`
+        ? `<div class="adm-u-402"><img src="${escapeHtml(safeMediaUrl(draftGreetingImg, "images/greeting-eid.jpg"))}" class="adm-u-403" /><button type="button" id="adm-gr-clear-img" class="btn btn-danger btn-sm">&times;</button></div>`
         : "";
       const clr = document.getElementById("adm-gr-clear-img");
       if (clr) clr.addEventListener("click", () => {
