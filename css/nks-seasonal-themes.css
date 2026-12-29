@@ -756,3 +756,29 @@ html[data-ramadan-theme="new_year_pearl"] .ticker-ribbon {
     transform: none !important;
   }
 }
+
+/* v12.22 Batch 1: WCAG 2.2 AAA sun-arc label ink on light seasonal themes */
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]),
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]),
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]),
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]),
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) { --nks-sun-arc-ink: #0b2239; }
+html[data-theme="dark"][data-ramadan-theme] { --nks-sun-arc-ink: #f6dc9b; }
+
+/* v12.22 Complete: New Year ceremonial banner matching Eid/Ramadan + light theme contrast */
+.civic-holiday-banner.is-ceremonial-eid-layout .civic-ban-inner.is-ny-ceremonial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding-block: 8px;
+}
+.civic-holiday-banner.is-ceremonial-eid-layout .civic-ban-org {
+  font-weight: 700;
+  opacity: 0.92;
+}
+html[data-ramadan-theme] .mtv-modal-card,
+html[data-ramadan-theme] #mosque-tv-modal .modal-card {
+  border-color: var(--gold, #c99738);
+}

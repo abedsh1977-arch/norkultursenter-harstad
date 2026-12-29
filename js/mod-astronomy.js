@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY ASTRONOMY, 3D GOLD SUN, REAL MOON & LIVE AURORA (v12.21)
+   NOR KULTURSENTER HARSTAD — LAZY ASTRONOMY, 3D GOLD SUN, REAL MOON & LIVE AURORA (v12.22)
    - Loaded strictly on-demand (0 KB initial boot)
    - Panel 1: Interactive Harstad (68.8° N) Sun Arc with sculpted 3D Gold Sun + 24h scrubber
    - Panel 2: Photorealistic telescopic lunar phases (images/moon-phase-0..7.webp)
@@ -10,7 +10,7 @@
   const B = window.__NKS_APP_BRIDGE;
   if (!B) return;
   const { U } = B;
-  const VER = "12.21";
+  const VER = "12.22";
 
   const ASTRO_I18N = {
     nb: {
@@ -425,22 +425,58 @@
   }
 
   function buildInteractiveSunArcHtml(solar, ui) {
-    const sunSize = solar.aboveHorizon ? 48 : 34;
-    const sunOp = solar.aboveHorizon ? "1" : "0.42";
+    const sunSize = solar.aboveHorizon ? 46 : 30;
+    const sunOp = solar.aboveHorizon ? "1" : "0.52";
     const sunCls = solar.aboveHorizon ? "nks-sun-halo" : "nks-sun-sub-img";
+    const cx = 160, hy = 94, rOuter = 114;
+    let ticksSvg = "";
+    for (let deg = -80; deg <= 80; deg += 10) {
+      const rad = (deg - 90) * Math.PI / 180;
+      const isMaj = (deg % 20 === 0);
+      const r1 = rOuter - (isMaj ? 7 : 4);
+      const x1 = cx + Math.cos(rad) * r1;
+      const y1 = hy + Math.sin(rad) * (r1 * 0.72);
+      const x2 = cx + Math.cos(rad) * rOuter;
+      const y2 = hy + Math.sin(rad) * (rOuter * 0.72);
+      ticksSvg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${isMaj ? "#fff0bf" : "rgba(255,240,191,0.48)"}" stroke-width="${isMaj ? 1.15 : 0.7}"/>`;
+    }
+    const noonTxt = U.escapeHtml(ui.noon || "Zaval");
+    const polarTxt = U.escapeHtml(ui.polarNight || "");
     return `
-      <div class="nks-sun-arc-box">
-        <svg class="nks-sun-arc-svg" viewBox="0 0 320 144" width="100%" height="144" role="img" aria-hidden="true">
+      <div class="nks-sun-arc-box is-unified-observatory">
+        <svg class="nks-sun-arc-svg" viewBox="0 0 320 132" width="100%" height="132" role="img" aria-hidden="true">
           <defs>
+            <radialGradient id="nksModalSkyDome" cx="50%" cy="76%" r="72%">
+              <stop offset="0%" stop-color="#1f4d78" stop-opacity="0.95"/>
+              <stop offset="52%" stop-color="#0d2948" stop-opacity="0.98"/>
+              <stop offset="100%" stop-color="#061426" stop-opacity="1"/>
+            </radialGradient>
             <linearGradient id="nksModalSunGold" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#8a6110" />
-              <stop offset="50%" stop-color="#f6dc9b" />
-              <stop offset="100%" stop-color="#8a6110" />
+              <stop offset="0%" stop-color="#d4a84e" />
+              <stop offset="50%" stop-color="#fff3c4" />
+              <stop offset="100%" stop-color="#d4a84e" />
             </linearGradient>
+            <linearGradient id="nksModalFjordMtn" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#2c4c6e" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#091d33" stop-opacity="0.98"/>
+            </linearGradient>
+            <clipPath id="nksModalDomeClip">
+              <path d="M 30 94 A 130 88 0 0 1 290 94 L 290 124 L 30 124 Z"/>
+            </clipPath>
           </defs>
-          <path d="M 24 102 Q 160 -12 296 102" fill="none" stroke="url(#nksModalSunGold)" stroke-width="2.4" />
-          <path d="M 24 102 Q 160 138 296 102" fill="none" stroke="rgba(227,185,99,0.45)" stroke-width="1.5" stroke-dasharray="5 4" />
-          <line x1="12" y1="102" x2="308" y2="102" stroke="rgba(246,220,155,0.55)" stroke-width="1.4" />
+          <path d="M 30 94 A 130 88 0 0 1 290 94 L 290 122 L 30 122 Z" fill="url(#nksModalSkyDome)"/>
+          <g clip-path="url(#nksModalDomeClip)">
+            <path d="M 30 94 L 64 80 L 94 86 L 128 74 L 154 88 L 178 82 L 210 73 L 244 84 L 272 77 L 290 94 Z" fill="url(#nksModalFjordMtn)"/>
+            <rect x="30" y="94" width="260" height="28" fill="#061629" opacity="0.88"/>
+          </g>
+          <path d="M 46 94 A 114 82 0 0 1 274 94" fill="none" stroke="url(#nksModalSunGold)" stroke-width="7.5" stroke-linecap="round" opacity="0.28"/>
+          <path d="M 46 94 A 114 82 0 0 1 274 94" fill="none" stroke="url(#nksModalSunGold)" stroke-width="2"/>
+          <path d="M 54 94 A 106 76 0 0 1 266 94" fill="none" stroke="rgba(255,240,191,0.5)" stroke-width="0.9"/>
+          ${ticksSvg}
+          <path d="M 46 94 Q 160 124 274 94" fill="none" stroke="rgba(255,240,191,0.46)" stroke-width="1.4" stroke-dasharray="5 4" />
+          <line x1="16" y1="94" x2="304" y2="94" stroke="rgba(255,243,196,0.62)" stroke-width="1.4" />
+          <text x="160" y="10" text-anchor="middle" fill="#fff0bf" font-size="8.4" font-weight="800">${noonTxt}</text>
+          ${polarTxt ? `<text x="160" y="116" text-anchor="middle" fill="rgba(255,240,191,0.78)" font-size="7.4" font-weight="700">${polarTxt}</text>` : ""}
           <image href="images/sun-3d-gold.webp?v=${VER}" class="${sunCls}" x="${(solar.sunX - sunSize / 2).toFixed(1)}" y="${(solar.sunY - sunSize / 2).toFixed(1)}" width="${sunSize}" height="${sunSize}" opacity="${sunOp}" preserveAspectRatio="xMidYMid meet" />
         </svg>
         <div class="nks-arc-labels">

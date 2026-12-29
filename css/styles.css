@@ -2571,7 +2571,7 @@ html[data-theme="dark"] .nks-astro-card h4 {
   justify-content: space-between;
   font-size: 0.72rem;
   font-weight: 700;
-  color: #f6dc9b;
+  color: var(--nks-sun-arc-ink, #f6dc9b);
 }
 .nks-scrubber-bar {
   display: flex;
@@ -2929,8 +2929,6 @@ a.hg-em-box {
     grid-template-columns: 1fr;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  }
 /* ==========================================================================
    v12.17 PHASE 7: MOSQUE TV ADMIN NOTICE BANNER
    ========================================================================== */
@@ -3235,8 +3233,11 @@ html[data-theme="dark"] .nks-astro-qibla-head {
 }
 @media (prefers-reduced-motion: reduce) {
   .nks-kinetic-img,
-  .nks-andalus-svg,
+  .nks-andalus-svg {
+    animation: none !important;
+    transform: none !important;
   }
+}
 
 /* ==========================================================================
    v12.20: ANDALUSIAN SOLAR OBSERVATORY FRAME, CONTENT-VISIBILITY & TOUCH UX
@@ -3348,4 +3349,45 @@ button,
     animation: none !important;
     transform: none !important;
   }
+}
+
+/* v12.22 Batch 1: CSP-safe utility classes replacing .style.cssText */
+.nks-sr-copy-ta { position: fixed; top: -9999px; left: -9999px; opacity: 0; pointer-events: none; }
+.nks-a4-print-iframe { position: fixed; left: -10000px; top: 0; width: 210mm; height: 297mm; border: 0; opacity: 0; pointer-events: none; }
+
+/* v12.22 Complete: Enlarged unified sun-arc, luminous gold sun glow, and luxury card quick preview */
+.pcs-arc-stage {
+  height: 136px;
+}
+.nks-sun-arc-box.is-unified-observatory {
+  padding-bottom: 26px;
+}
+.nks-sun-arc-box.is-unified-observatory .nks-sun-arc-svg {
+  height: 156px;
+}
+.nks-sun-halo {
+  filter: drop-shadow(0 0 9px rgba(255, 241, 184, 0.92)) brightness(1.12);
+}
+.nks-card-preview-box {
+  max-width: 440px;
+}
+.nks-card-preview-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.nks-card-preview-img {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  border-radius: 14px;
+  border: 1.5px solid rgba(201, 151, 56, 0.55);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+.nks-card-preview-acts {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  width: 100%;
 }
