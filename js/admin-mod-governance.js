@@ -624,7 +624,7 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=12.28" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=12.29" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr class="${b.visible === false ? "adm-row-dim" : (isDep ? "adm-row-dep" : "")}">
         <td class="${isDep ? "adm-col-dep" : "adm-col-reg"}" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
@@ -951,7 +951,7 @@
                 <div class="adm-ram-icon-picker" id="set-ram-icon-picker">
                   ${["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].map((ic) => {
                     const curIco = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].includes(String(rt.iconStyle || "")) ? String(rt.iconStyle) : "3";
-                    return `<label class="adm-ram-ico-opt ${curIco === ic ? "is-selected" : ""}"><input type="radio" name="set-ram-icon-radio" value="${ic}" ${curIco === ic ? "checked" : ""} /><img src="images/ramadan-icon-${ic}.webp?v=12.28" alt="#${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
+                    return `<label class="adm-ram-ico-opt ${curIco === ic ? "is-selected" : ""}"><input type="radio" name="set-ram-icon-radio" value="${ic}" ${curIco === ic ? "checked" : ""} /><img src="images/ramadan-icon-${ic}.webp?v=12.29" alt="#${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
                   }).join("")}
                 </div>
                 <label class="adm-u-082">${escapeHtml(RM.ramLanLbl)}</label>
@@ -960,7 +960,7 @@
                     const curRl = ["mix", "1", "2"].includes(String(rt.ramadanLanternStyle || "")) ? String(rt.ramadanLanternStyle) : "mix";
                     const mixOpt = `<label class="adm-ram-ico-opt adm-eid-mix-opt ${curRl === "mix" ? "is-selected" : ""}"><input type="radio" name="set-ram-lan-radio" value="mix" ${curRl === "mix" ? "checked" : ""} /><span>${escapeHtml(RM.ramLanMix)}</span></label>`;
                     const numOpts = ["1", "2"].map((rl) =>
-                      `<label class="adm-ram-ico-opt ${curRl === rl ? "is-selected" : ""}"><input type="radio" name="set-ram-lan-radio" value="${rl}" ${curRl === rl ? "checked" : ""} /><img src="images/ramadan-lantern-gold-${rl}.webp?v=12.28" alt="Gold Lantern ${rl}" width="22" height="44" loading="lazy" /></label>`
+                      `<label class="adm-ram-ico-opt ${curRl === rl ? "is-selected" : ""}"><input type="radio" name="set-ram-lan-radio" value="${rl}" ${curRl === rl ? "checked" : ""} /><img src="images/ramadan-lantern-gold-${rl}.webp?v=12.29" alt="Gold Lantern ${rl}" width="22" height="44" loading="lazy" /></label>`
                     ).join("");
                     return mixOpt + numOpts;
                   })()}
@@ -971,7 +971,7 @@
                     const curEo = ["mix", "1", "2", "3", "4"].includes(String(rt.eidOrnamentStyle || "")) ? String(rt.eidOrnamentStyle) : "mix";
                     const mixOpt = `<label class="adm-ram-ico-opt adm-eid-mix-opt ${curEo === "mix" ? "is-selected" : ""}"><input type="radio" name="set-eid-orn-radio" value="mix" ${curEo === "mix" ? "checked" : ""} /><span>${escapeHtml(RM.eidOrnMix)}</span></label>`;
                     const numOpts = ["1", "2", "3", "4"].map((eo) =>
-                      `<label class="adm-ram-ico-opt ${curEo === eo ? "is-selected" : ""}"><input type="radio" name="set-eid-orn-radio" value="${eo}" ${curEo === eo ? "checked" : ""} /><img src="images/eid-ornament-${eo}.webp?v=12.28" alt="Eid Ornament ${eo}" width="38" height="38" loading="lazy" /></label>`
+                      `<label class="adm-ram-ico-opt ${curEo === eo ? "is-selected" : ""}"><input type="radio" name="set-eid-orn-radio" value="${eo}" ${curEo === eo ? "checked" : ""} /><img src="images/eid-ornament-${eo}.webp?v=12.29" alt="Eid Ornament ${eo}" width="38" height="38" loading="lazy" /></label>`
                     ).join("");
                     return mixOpt + numOpts;
                   })()}
@@ -980,14 +980,14 @@
                 <div class="adm-ram-icon-picker" id="set-17mai-icon-picker">
                   ${["1", "2", "3"].map((ic) => {
                     const cur17 = ["1", "2", "3"].includes(String(rt.civic17MaiIconStyle || "")) ? String(rt.civic17MaiIconStyle) : "1";
-                    return `<label class="adm-ram-ico-opt ${cur17 === ic ? "is-selected" : ""}"><input type="radio" name="set-17mai-icon-radio" value="${ic}" ${cur17 === ic ? "checked" : ""} /><img src="images/icon-17mai-${ic}.webp?v=12.28" alt="17. mai #${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
+                    return `<label class="adm-ram-ico-opt ${cur17 === ic ? "is-selected" : ""}"><input type="radio" name="set-17mai-icon-radio" value="${ic}" ${cur17 === ic ? "checked" : ""} /><img src="images/icon-17mai-${ic}.webp?v=12.29" alt="17. mai #${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
                   }).join("")}
                 </div>
                 <label class="adm-u-082">${escapeHtml(({ nb: "✨ Nyttår hilsenkort-ikon (vises kun når temaet er aktivt)", en: "✨ New Year Greeting Card Icon (shown only while theme is active)", ar: "✨ أيقونة بطاقة تهنئة رأس السنة (تظهر فقط مع النمط وتختفي بانتهائه)", so: "✨ Astaanta Kaarka Sannadka Cusub", tr: "✨ Yeni Yıl Tebrik Kartı İkonu", ku: "✨ Îkona Karta Sala Nû", ur: "✨ نیا سال مبارکباد کارڈ آئیکن", fa: "✨ آیکون کارت تبریک سال نو", ps: "✨ د نوي کال د مبارکۍ کارت آیکون" })[lang] || "✨ Nyttår hilsenkort-ikon")}</label>
                 <div class="adm-ram-icon-picker" id="set-newyear-icon-picker">
                   ${["1", "2", "3"].map((ic) => {
                     const curNy = ["1", "2", "3"].includes(String(rt.civicNewYearIconStyle || "")) ? String(rt.civicNewYearIconStyle) : "1";
-                    return `<label class="adm-ram-ico-opt ${curNy === ic ? "is-selected" : ""}"><input type="radio" name="set-newyear-icon-radio" value="${ic}" ${curNy === ic ? "checked" : ""} /><img src="images/icon-newyear-${ic}.webp?v=12.28" alt="New Year #${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
+                    return `<label class="adm-ram-ico-opt ${curNy === ic ? "is-selected" : ""}"><input type="radio" name="set-newyear-icon-radio" value="${ic}" ${curNy === ic ? "checked" : ""} /><img src="images/icon-newyear-${ic}.webp?v=12.29" alt="New Year #${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
                   }).join("")}
                 </div>
                 <div class="form-grid-2 adm-u-084">
@@ -1033,17 +1033,17 @@
               </div>
               <div class="adm-mob-phone-shell" id="adm-ram-mob-phone" data-prev-theme="${escapeHtml(rt.siteTheme || "off")}" data-prev-mode="light" dir="${["ar","ur","fa","ps"].includes(lang) ? "rtl" : "ltr"}">
                 <div class="amp-header">
-                  <div class="amp-brand"><img src="images/logo-round.webp?v=12.28" alt="" width="24" height="24" /><span class="nks-wordmark-mask is-amp-wm" aria-hidden="true"></span></div>
+                  <div class="amp-brand"><img src="images/logo-round.webp?v=12.29" alt="" width="24" height="24" /><span class="nks-wordmark-mask is-amp-wm" aria-hidden="true"></span></div>
                   <div class="amp-hdr-btns"><span>☰</span></div>
                 </div>
                 <div class="amp-banner adm-u-008" id="amp-banner">
-                  <img src="images/banner-cap-navy-l.webp?v=12.28" id="amp-cap-l" class="amp-cap is-l" alt="" />
-                  <img src="images/banner-cap-navy-r.webp?v=12.28" id="amp-cap-r" class="amp-cap is-r" alt="" />
-                  <div class="amp-banner-txt"><div class="amp-banner-callig-row"><img src="images/ramadan-crescent-karem-gold.webp?v=12.28" id="amp-ban-crescent" class="amp-ban-crescent" alt="رمضان كريم" width="24" height="26" /><span class="ram-sb-callig-mask is-amp-callig" id="amp-ban-callig" aria-hidden="true"></span><span class="ram-sb-eid-callig-mask is-amp-callig" id="amp-ban-eid-callig" aria-hidden="true"></span><span class="civic-callig-mask is-ny-mask is-amp-callig adm-u-008" id="amp-ban-ny-callig" aria-hidden="true"></span><bdi dir="ltr" class="civic-ny-year-badge is-amp-year adm-u-008" id="amp-ban-ny-year">2027</bdi><span class="civic-callig-mask is-mai-mask is-amp-callig adm-u-008" id="amp-ban-mai-callig" aria-hidden="true"></span></div><strong id="amp-ban-title">مبارك عليكم الشهر</strong><span class="nks-wordmark-mask is-amp-sub-wm" aria-hidden="true"></span></div>
+                  <img src="images/banner-cap-navy-l.webp?v=12.29" id="amp-cap-l" class="amp-cap is-l" alt="" />
+                  <img src="images/banner-cap-navy-r.webp?v=12.29" id="amp-cap-r" class="amp-cap is-r" alt="" />
+                  <div class="amp-banner-txt"><div class="amp-banner-callig-row"><img src="images/ramadan-crescent-karem-gold.webp?v=12.29" id="amp-ban-crescent" class="amp-ban-crescent" alt="رمضان كريم" width="24" height="26" /><span class="ram-sb-callig-mask is-amp-callig" id="amp-ban-callig" aria-hidden="true"></span><span class="ram-sb-eid-callig-mask is-amp-callig" id="amp-ban-eid-callig" aria-hidden="true"></span><span class="civic-callig-mask is-ny-mask is-amp-callig adm-u-008" id="amp-ban-ny-callig" aria-hidden="true"></span><bdi dir="ltr" class="civic-ny-year-badge is-amp-year adm-u-008" id="amp-ban-ny-year">2027</bdi><span class="civic-callig-mask is-mai-mask is-amp-callig adm-u-008" id="amp-ban-mai-callig" aria-hidden="true"></span></div><strong id="amp-ban-title">مبارك عليكم الشهر</strong><span class="nks-wordmark-mask is-amp-sub-wm" aria-hidden="true"></span></div>
                 </div>
                 <div class="amp-orn-stage adm-u-008" id="amp-orn-stage">
-                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=12.28" id="amp-o1" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=12.28" id="amp-o2" alt="" /></div>
-                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=12.28" id="amp-o3" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=12.28" id="amp-o4" alt="" /></div>
+                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=12.29" id="amp-o1" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=12.29" id="amp-o2" alt="" /></div>
+                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=12.29" id="amp-o3" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=12.29" id="amp-o4" alt="" /></div>
                 </div>
                 <div class="amp-prayer-card" id="amp-prayer-card">
                   <div class="amp-pc-top">
@@ -1061,7 +1061,7 @@
                   <div class="amp-pc-row"><span>${escapeHtml(tMain("fajr") || "Fajr")}</span><strong dir="ltr">04:58</strong></div>
                   <div class="amp-pc-row is-iftar" id="amp-iftar-row"><span>🌙 ${escapeHtml(tMain("maghrib") || "Maghrib")} <em class="amp-iftar-tag">${escapeHtml(({nb:"Iftar",en:"Iftar",ar:"الإفطار",so:"Afur",tr:"İftar",ku:"Îftar",ur:"افطار",fa:"افطار",ps:"روژه مات"})[lang] || "Iftar")}</em></span><strong dir="ltr">18:52</strong></div>
                   <div class="amp-pc-row"><span>${escapeHtml(tMain("isha") || "Isha")}</span><strong dir="ltr">20:30</strong></div>
-                  <div class="amp-pc-ram-btn" id="amp-ram-btn"><img src="images/ramadan-icon-${escapeHtml(["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].includes(String(rt.iconStyle||"")) ? String(rt.iconStyle) : "3")}.webp?v=12.28" id="amp-ram-ico" alt="" width="34" height="34" /><span>${escapeHtml(tMain("ramadanPlanBtn") || (({nb:"Ramadan-plan",en:"Ramadan",ar:"إمساكية رمضان",so:"Ramadaan",tr:"İmsakiye",ku:"Îmsakiye",ur:"رمضان امساکیہ",fa:"امساکیه رمضان",ps:"رمضان مهالوېش"})[lang] || "Ramadan"))}</span></div>
+                  <div class="amp-pc-ram-btn" id="amp-ram-btn"><img src="images/ramadan-icon-${escapeHtml(["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].includes(String(rt.iconStyle||"")) ? String(rt.iconStyle) : "3")}.webp?v=12.29" id="amp-ram-ico" alt="" width="34" height="34" /><span>${escapeHtml(tMain("ramadanPlanBtn") || (({nb:"Ramadan-plan",en:"Ramadan",ar:"إمساكية رمضان",so:"Ramadaan",tr:"İmsakiye",ku:"Îmsakiye",ur:"رمضان امساکیہ",fa:"امساکیه رمضان",ps:"رمضان مهالوېش"})[lang] || "Ramadan"))}</span></div>
                 </div>
                 <div class="amp-footer" id="amp-footer">
                   <span>${escapeHtml(tMain("footerOrgName") || "Nor Kultursenter")} • Strandgata 19, Harstad</span>
@@ -1549,7 +1549,7 @@
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=12.28" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=12.29" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -1853,7 +1853,7 @@
           ampCr.style.display = (th !== "off" && !isEid && !isCivic) ? "" : "none";
           const curMode = phone.getAttribute("data-prev-mode") || "light";
           const usePCr = (isLightPrevTh && curMode === "light");
-          ampCr.src = usePCr ? "images/ramadan-crescent-karem-pearl.webp?v=12.28" : "images/ramadan-crescent-karem-gold.webp?v=12.28";
+          ampCr.src = usePCr ? "images/ramadan-crescent-karem-pearl.webp?v=12.29" : "images/ramadan-crescent-karem-gold.webp?v=12.29";
         }
         if (capL) capL.style.display = (th !== "off" && capMap[th]) ? "" : "none";
         if (capR) capR.style.display = (th !== "off" && capMap[th]) ? "" : "none";
@@ -1863,8 +1863,8 @@
           if (th === "new_year_pearl" && prevMd === "light") capKey = "newyear-pearl";
           else if (th === "new_year_indigo") capKey = "newyear-indigo";
           else if (th === "national_17mai_ivory" && prevMd === "light") capKey = "17mai-ivory";
-          if (capL) capL.src = `images/banner-cap-${capKey}-l.webp?v=12.28`;
-          if (capR) capR.src = `images/banner-cap-${capKey}-r.webp?v=12.28`;
+          if (capL) capL.src = `images/banner-cap-${capKey}-l.webp?v=12.29`;
+          if (capR) capR.src = `images/banner-cap-${capKey}-r.webp?v=12.29`;
         }
       }
       if (banTitle) {
@@ -1892,15 +1892,15 @@
         if (visOrn) {
           let srcs;
           if (is17Mai) {
-            srcs = ["images/orn-17mai-1.webp?v=12.28", "images/orn-17mai-2.webp?v=12.28", "images/orn-17mai-1.webp?v=12.28", "images/orn-17mai-2.webp?v=12.28"];
+            srcs = ["images/orn-17mai-1.webp?v=12.29", "images/orn-17mai-2.webp?v=12.29", "images/orn-17mai-1.webp?v=12.29", "images/orn-17mai-2.webp?v=12.29"];
           } else if (isNewYear) {
-            srcs = ["images/orn-newyear-1.webp?v=12.28", "images/orn-newyear-2.webp?v=12.28", "images/orn-newyear-1.webp?v=12.28", "images/orn-newyear-2.webp?v=12.28"];
+            srcs = ["images/orn-newyear-1.webp?v=12.29", "images/orn-newyear-2.webp?v=12.29", "images/orn-newyear-1.webp?v=12.29", "images/orn-newyear-2.webp?v=12.29"];
           } else if (isEid) {
             srcs = selEo === "mix"
-              ? ["1","2","4","3"].map(n => `images/eid-ornament-${n}.webp?v=12.28`)
-              : [selEo,selEo,selEo,selEo].map(n => `images/eid-ornament-${n}.webp?v=12.28`);
+              ? ["1","2","4","3"].map(n => `images/eid-ornament-${n}.webp?v=12.29`)
+              : [selEo,selEo,selEo,selEo].map(n => `images/eid-ornament-${n}.webp?v=12.29`);
           } else {
-            const g1 = "images/ramadan-lantern-gold-1.webp?v=12.28", g2 = "images/ramadan-lantern-gold-2.webp?v=12.28";
+            const g1 = "images/ramadan-lantern-gold-1.webp?v=12.29", g2 = "images/ramadan-lantern-gold-2.webp?v=12.29";
             srcs = selRl === "1" ? [g1,g1,g1,g1] : (selRl === "2" ? [g2,g2,g2,g2] : [g1,g2,g1,g2]);
           }
           ["amp-o1","amp-o2","amp-o3","amp-o4"].forEach((id, i) => {
@@ -1917,8 +1917,8 @@
       const ramIco = document.getElementById("amp-ram-ico");
       if (ramIco) {
         ramIco.src = is17Mai
-          ? `images/icon-17mai-${sel17}.webp?v=12.28`
-          : (isNewYear ? `images/icon-newyear-${selNy}.webp?v=12.28` : `images/ramadan-icon-${selIco}.webp?v=12.28`);
+          ? `images/icon-17mai-${sel17}.webp?v=12.29`
+          : (isNewYear ? `images/icon-newyear-${selNy}.webp?v=12.29` : `images/ramadan-icon-${selIco}.webp?v=12.29`);
       }
 
       const stLbl = document.getElementById("amp-status-lbl");
@@ -3010,7 +3010,7 @@
 
       const rowsHtml = allRows.map(st => {
         const isVis = st.isCustom ? (st.visible !== false && !hiddenSet.has(st.id)) : (!hiddenSet.has(st.id) && !(cms.weeklyStoreOverrides[st.id] && cms.weeklyStoreOverrides[st.id].hidden));
-        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=12.28";
+        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=12.29";
         return `
           <tr data-wkm-row="${escapeHtml(st.id)}">
             <td class="adm-u-017">
@@ -4203,8 +4203,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico adm-u-173"><img src="images/icon-member.png?v=12.28" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico adm-u-174"><img src="images/icon-dsb-shield.png?v=12.28" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico adm-u-173"><img src="images/icon-member.png?v=12.29" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico adm-u-174"><img src="images/icon-dsb-shield.png?v=12.29" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div class="adm-u-170">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}

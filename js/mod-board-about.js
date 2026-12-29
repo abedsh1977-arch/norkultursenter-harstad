@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY BOARD, ABOUT, ARCHIVE & BYLAWS MODULE (v12.28)
+   NOR KULTURSENTER HARSTAD — LAZY BOARD, ABOUT, ARCHIVE & BYLAWS MODULE (v12.29)
    - Loaded strictly on-demand when opening Board / About / Bylaws (0 KB boot)
    ========================================================================== */
 (function () {
@@ -98,7 +98,7 @@
           ${showCommitteesFeature ? `<button type="button" class="filter-pill filter-pill-ico ${B.getBoardFilter() === "committees" ? "active" : ""}" data-board-filter="committees">${nksIcoImg("bylaws", "board-pill-ico")}<span>${U.escapeHtml(ui.filterCommittees)} (${committeesList.length})</span></button>` : ""}
         </div>
         <span class="board-summary-pill">${U.escapeHtml(summaryText)}</span>
-      </div>`);
+      </div>`;
 
     const regularSectionHtml = showRegular ? `
       <section class="board-section-block is-regular">
@@ -632,7 +632,7 @@
             <div class="aa-card-top">
               <span class="aa-year-pill">${U.escapeHtml(d.year || "—")}</span>
               <span class="aa-cat-badge cat-${U.escapeHtml(d.category || "annual_report")}">${U.escapeHtml(catLbl)}</span>
-              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=12.28" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
+              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=12.29" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
             </div>
             <h4 class="aa-title">${U.escapeHtml(titleTxt)}</h4>
             ${sumTxt ? `<p class="aa-summary">${(isRtlLang && U.isolateLtrHtml) ? U.isolateLtrHtml(U.escapeHtml(sumTxt)) : U.escapeHtml(sumTxt)}</p>` : ""}
@@ -1126,7 +1126,7 @@
     if (_bylawsLoadPromise) return _bylawsLoadPromise;
     _bylawsLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/bylaws.js?v=12.28";
+      s.src = "js/bylaws.js?v=12.29";
       s.onload = () => {
         const ok = !!window.NKS_BYLAWS;
         if (ok) patchBylawsAdoptionDateEverywhere();
