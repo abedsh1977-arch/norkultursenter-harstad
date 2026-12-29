@@ -1,0 +1,58 @@
+NOR KULTURSENTER — PHASE 4 RELEASE: SEASONAL MOTION (WCAG 2.2) + SMART EID BOUNDARY + GREETING CARD STUDIO BiDi/FONTS (v12.13)
+===============================================================================================================================
+Total files: 38 (Cumulative Phase 1 + 2 + 3 + 4 Update-Only delta over v12.09; < 100 GitHub limit; js/firebase-sync.js untouched!)
+Note: Keep docs/dsb-*.pdf from nks-harstad-v12.10-dsb-pdfs.zip (uploaded once).
+
+What is new in v12.13 (Phase 4 — builds cumulatively on Phases 1–3):
+ 1. FULL WCAG 2.2 prefers-reduced-motion: reduce COMPLIANCE (css/nks-seasonal-themes.css & css/styles.css):
+    - Halts hanging lantern sway animations, ticker scrolling, and decorative transitions when OS reduced-motion is active while preserving crisp Andalusian seasonal colors.
+ 2. SMART SEASONAL SWITCHER & EID BOUNDARY GUARD (js/app.js + js/auth-admin.js audit):
+    - Added data-nks-theme-preview attribute tracking for safe Admin live preview without polluting visitor localStorage.
+    - Added automatic T+2 post-Eid expiry guard on the Eid Prayer Banner so outdated Eid announcements auto-hide cleanly after the holiday.
+    - Confirmed explicit typeof === 'boolean' persistence in mergeVisibility() so false toggles never revert to true on reload.
+ 3. GREETING CARD STUDIO UPGRADE FOR ALL 9 LANGUAGES (js/mod-ramadan.js):
+    - Added explicit ctx.direction = isRtl ? 'rtl' : 'ltr' BiDi rendering on Canvas alongside U.isolateLtrTokens() for crisp mixed RTL/digit/Latin names.
+    - Added bounded document.fonts.ready (1200ms timeout guard) before PNG export so Arabic/Urdu/Persian/Pashto fonts never fall back.
+    - Added _gsExportBusy mutex + disabled/aria-busy button lock on download & Web Share buttons to prevent double-tap duplicate exports.
+ 4. CI PRE-DEPLOY GUARD #25 (scripts/qa-predeploy.mjs):
+    - Automated CI checks for prefers-reduced-motion in both stylesheets, explicit boolean mergeVisibility, and Canvas BiDi + fonts.ready.
+
+Included files:
+ [MOD] backend-templates/contact-email-worker.js
+ [MOD] backend-templates/firestore.rules
+ [MOD] backend-templates/storage.rules
+ [MOD] css/admin-panel.css
+ [MOD] css/nks-seasonal-themes.css
+ [MOD] css/print.css
+ [MOD] css/styles.css
+ [MOD] greetings.html
+ [MOD] index.html
+ [MOD] js/admin-cms.js
+ [MOD] js/admin-mod-community.js
+ [MOD] js/admin-mod-content.js
+ [MOD] js/admin-mod-governance.js
+ [MOD] js/admin-panel.js
+ [MOD] js/app.js
+ [MOD] js/auth-admin.js
+ [MOD] js/boot-init.js
+ [MOD] js/bylaws.js
+ [MOD] js/firebase-cloud-ext.js
+ [MOD] js/greetings-page.js
+ [MOD] js/interactive-guides.js
+ [MOD] js/mod-contact-janazah.js
+ [MOD] js/mod-encyclopedia.js
+ [MOD] js/mod-harstad-guide.js
+ [MOD] js/mod-membership-donate.js
+ [MOD] js/mod-mosque.js
+ [MOD] js/mod-quran-reader.js
+ [MOD] js/mod-ramadan.js
+ [MOD] js/mod-zakat.js
+ [MOD] js/pwa-install.js
+ [MOD] js/responsive-media.js
+ [MOD] js/sw-register.js
+ [MOD] js/translations.js
+ [MOD] manifest.json
+ [MOD] scripts/qa-predeploy.mjs
+ [MOD] sw.js
+ [MOD] version.json
+ [NEW] backend-templates/UPDATE-NOTES-v12.13.txt

@@ -1,28 +1,28 @@
 @layer nks-styles, nks-overrides;
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=12.12") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=12.13") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=12.12") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=12.13") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=12.12") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=12.13") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=12.12") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=12.13") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -144,7 +144,7 @@ button, input, select, textarea {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.12");
+  background-image: url("../images/pattern-rajab.svg?v=12.13");
   background-repeat: repeat;
   background-position: center;
   background-size: 205px auto;
@@ -1465,7 +1465,7 @@ img.img-watermark,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.12");
+  background-image: url("../images/pattern-rajab.svg?v=12.13");
   background-repeat: repeat;
   background-position: top center;
   background-size: 240px auto;
@@ -2301,3 +2301,22 @@ main, .modal-box, .modal-body {
 .nks-u-68 { display:flex;align-items:center;gap:8px;flex-wrap:wrap; }
 .nks-u-69 { cursor:pointer;display:inline-flex;align-items:center;gap:4px; }
 .nks-u-70 { margin:10px 0 0;font-size:0.78rem;color:var(--ink-muted); }
+
+/* v12.13 Phase 4: Global WCAG 2.2 prefers-reduced-motion guard */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .ticker-track,
+  .nks-toast {
+    animation: none !important;
+  }
+  .ticker-wrap {
+    overflow-x: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

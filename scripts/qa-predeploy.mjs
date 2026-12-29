@@ -588,7 +588,7 @@ try {
 }
 
 
-// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.12)
+// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.13)
 try {
   const aaCode = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
   if (!/"BDI"/.test(aaCode)) {
@@ -617,7 +617,7 @@ for (const htmlRel of ['index.html', 'greetings.html']) {
 }
 
 
-// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.12)
+// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.13)
 try {
   const swTxt = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   if (!/AbortController/.test(swTxt) || !/docs.+pdf/i.test(swTxt)) {
@@ -640,7 +640,7 @@ try {
 }
 
 
-// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.12)
+// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.13)
 try {
   const stTxt = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const prTxt = fs.readFileSync(path.join(ROOT, 'css/print.css'), 'utf8');
@@ -666,6 +666,26 @@ try {
   }
 } catch (e) {
   errors.push(`Check #24 Phase 3 UI/Print guard failed: ${e.message}`);
+}
+
+
+// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.13)
+try {
+  const stC = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
+  const seaC = fs.readFileSync(path.join(ROOT, 'css/nks-seasonal-themes.css'), 'utf8');
+  if (!/prefers-reduced-motion\s*:\s*reduce/i.test(stC) || !/prefers-reduced-motion\s*:\s*reduce/i.test(seaC)) {
+    errors.push('Check #25 failed: prefers-reduced-motion: reduce missing in css/styles.css or css/nks-seasonal-themes.css!');
+  }
+  const aaC = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
+  if (!/typeof\s+o\[k\]\s*===\s*"boolean"/.test(aaC)) {
+    errors.push('Check #25 failed: mergeVisibility() in js/auth-admin.js missing explicit boolean check!');
+  }
+  const mrC = fs.readFileSync(path.join(ROOT, 'js/mod-ramadan.js'), 'utf8');
+  if (!/ctx\.direction\s*=/.test(mrC) || !/document\.fonts\.ready/.test(mrC)) {
+    errors.push('Check #25 failed: js/mod-ramadan.js Greeting Card Studio missing ctx.direction BiDi or document.fonts.ready guard!');
+  }
+} catch (e) {
+  errors.push(`Check #25 Phase 4 seasonal/studio guard failed: ${e.message}`);
 }
 
 if (errors.length) {
