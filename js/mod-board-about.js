@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY BOARD, ABOUT, ARCHIVE & BYLAWS MODULE (v12.27)
+   NOR KULTURSENTER HARSTAD — LAZY BOARD, ABOUT, ARCHIVE & BYLAWS MODULE (v12.28)
    - Loaded strictly on-demand when opening Board / About / Bylaws (0 KB boot)
    ========================================================================== */
 (function () {
@@ -632,7 +632,7 @@
             <div class="aa-card-top">
               <span class="aa-year-pill">${U.escapeHtml(d.year || "—")}</span>
               <span class="aa-cat-badge cat-${U.escapeHtml(d.category || "annual_report")}">${U.escapeHtml(catLbl)}</span>
-              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=12.27" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
+              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=12.28" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
             </div>
             <h4 class="aa-title">${U.escapeHtml(titleTxt)}</h4>
             ${sumTxt ? `<p class="aa-summary">${(isRtlLang && U.isolateLtrHtml) ? U.isolateLtrHtml(U.escapeHtml(sumTxt)) : U.escapeHtml(sumTxt)}</p>` : ""}
@@ -1126,7 +1126,7 @@
     if (_bylawsLoadPromise) return _bylawsLoadPromise;
     _bylawsLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/bylaws.js?v=12.27";
+      s.src = "js/bylaws.js?v=12.28";
       s.onload = () => {
         const ok = !!window.NKS_BYLAWS;
         if (ok) patchBylawsAdoptionDateEverywhere();
@@ -1170,7 +1170,7 @@
     filtersEl.innerHTML = cats.map(([k, lbl]) =>
       `<button type="button" class="filter-pill ${B.getBylawsCat() === k ? "active" : ""}" data-bylaw-cat="${k}">${U.escapeHtml(lbl)}</button>`
     ).join("") + (B.getLang() !== "nb" ? `
-      <button type="button" class="filter-pill ${B.getBylawsShowOrig() ?  nks-p-103"active" : ""}" id="btn-toggle-bylaws-orig">
+      <button type="button" class="filter-pill nks-p-103 ${B.getBylawsShowOrig() ? "active" : ""}" id="btn-toggle-bylaws-orig">
         ${NO_FLAG_SVG_GLOBAL} ${U.escapeHtml(U.pickLang(window.NKS_BYLAWS.meta.showOriginalBtn, B.getLang()))}
       </button>` : "");
 
@@ -1211,7 +1211,7 @@
       })
       .filter(ch => B.getBylawsCat() === "all" || ch.cat === B.getBylawsCat())
       .filter(ch => {
-        if (!bq) return true);
+        if (!bq) return true;
         const hay = [
           ch.title || "",
           ...(ch.intro || []),

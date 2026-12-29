@@ -608,7 +608,7 @@
             <span class="nks-p-263" id="qr-audio-surah-lbl">${U.escapeHtml(ui.audioLbl)} — ${U.escapeHtml(curSurah[1])}</span>
             <div class="nks-u-26">
               <select class="nks-p-264" id="qr-reciter-select" aria-label="${U.escapeHtml(qp.reciterLbl)}">${reciterOptions}</select>
-              <button type="button" class="btn ${quranAudioLoop ?  nks-p-265"btn-gold" : "btn-outline"} btn-sm" id="qr-audio-loop">${U.escapeHtml(quranAudioLoop ? qp.repeatOn : qp.repeatOff)}</button>
+              <button type="button" class="btn ${quranAudioLoop ? "btn-gold" : "btn-outline"} btn-sm nks-p-265" id="qr-audio-loop">${U.escapeHtml(quranAudioLoop ? qp.repeatOn : qp.repeatOff)}</button>
               <select class="nks-p-266" id="qr-audio-speed" aria-label="${U.escapeHtml(qp.speedLbl)}">
                 <option value="0.75" ${quranAudioSpeed === 0.75 ? "selected" : ""}>0.75x</option>
                 <option value="1" ${quranAudioSpeed === 1 ? "selected" : ""}>1.0x</option>
