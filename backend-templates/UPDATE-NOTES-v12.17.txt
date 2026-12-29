@@ -1,0 +1,65 @@
+NOR KULTURSENTER — FINAL COMPLETE RELEASE (v12.17): MOSQUE TV ADMIN NOTICE, GITHUB ACTIONS QA CI (29 GUARDS) & RESPONSIVE WEBP OPTIMIZER
+=========================================================================================================================================
+Total files: 49 (Complete Cumulative Update-Only delta over v12.09; < 100 GitHub limit; js/firebase-sync.js untouched & excluded!)
+Note: Keep docs/dsb-*.pdf from nks-harstad-v12.10-dsb-pdfs.zip (uploaded once).
+
+What is new in v12.17 (Completes all post-launch automation & optimization proposals on top of Phases 1–6):
+ 1. MOSQUE TV CUSTOM ADMIN NOTICE (js/admin-mod-community.js + js/app.js + js/mod-mosque-tv.js + css/styles.css):
+    - Optional #adm-mq-tv-notice field right inside Mosque Prayer Settings (auto-translated to all 9 languages via autoTranslateToAllLangs & saved atomically to Firestore settings.mosqueTvNotice).
+    - Renders live in a high-contrast WCAG 2.2 gold banner (.mtv-notice-strip) inside Mosque TV Kiosk mode; clears cleanly when left blank.
+ 2. AUTOMATED GITHUB ACTIONS PRE-DEPLOY QA WORKFLOW (.github/workflows/nks-qa.yml + scripts/qa-predeploy.mjs Guard #29):
+    - Automatically executes all 29 QA, security, CSP, 9-language parity, cache & runtime guards on every push/PR to main.
+ 3. RESPONSIVE WEBP IMAGE OPTIMIZATION TOOLING (scripts/optimize-legacy-images.mjs + re-optimized images/badge-17mai-gold.webp):
+    - Ready-to-run Node.js script generating 480w/960w WebP variants in images/responsive/ for legacy repo photos (> 45 KB) and syncing MEDIA_MAP in js/responsive-media.js.
+ 4. UNIFIED CACHE BUMP v12.17 (sw.js nks-harstad-v12-17, version.json & all ?v=12.17 tags).
+
+Included files:
+ - .github/workflows/nks-qa.yml
+ - backend-templates/contact-email-worker.js
+ - backend-templates/firestore.rules
+ - backend-templates/storage.rules
+ - css/admin-panel.css
+ - css/nks-seasonal-themes.css
+ - css/print.css
+ - css/styles.css
+ - greetings.html
+ - images/astrolabe-metal-gold.webp
+ - images/badge-17mai-gold.webp
+ - images/card-17mai-ivory.webp
+ - images/card-17mai-royal.webp
+ - images/card-newyear-gold.webp
+ - images/card-newyear-ivory.webp
+ - images/sun-3d-gold.webp
+ - index.html
+ - js/admin-cms.js
+ - js/admin-mod-community.js
+ - js/admin-mod-content.js
+ - js/admin-mod-governance.js
+ - js/admin-panel.js
+ - js/app.js
+ - js/auth-admin.js
+ - js/boot-init.js
+ - js/bylaws.js
+ - js/firebase-cloud-ext.js
+ - js/greetings-page.js
+ - js/interactive-guides.js
+ - js/mod-astronomy.js
+ - js/mod-contact-janazah.js
+ - js/mod-encyclopedia.js
+ - js/mod-harstad-guide.js
+ - js/mod-membership-donate.js
+ - js/mod-mosque-tv.js
+ - js/mod-mosque.js
+ - js/mod-quran-reader.js
+ - js/mod-ramadan.js
+ - js/mod-zakat.js
+ - js/pwa-install.js
+ - js/responsive-media.js
+ - js/sw-register.js
+ - js/translations.js
+ - manifest.json
+ - scripts/optimize-legacy-images.mjs
+ - scripts/qa-predeploy.mjs
+ - sw.js
+ - version.json
+ - backend-templates/UPDATE-NOTES-v12.17.txt

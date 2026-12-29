@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY MOSQUE TV & JUMUAH KIOSK MODE (v12.16)
+   NOR KULTURSENTER HARSTAD — LAZY MOSQUE TV & JUMUAH KIOSK MODE (v12.18)
    - Loaded strictly on-demand (0 KB initial boot, 100% offline-capable)
    - Fullscreen API with graceful Safari/iOS full-viewport fallback + Wake Lock
    - Giant digital clock, Gregorian & Hijri dates, all 5 Harstad prayers + Iqamah
@@ -10,7 +10,7 @@
   const B = window.__NKS_APP_BRIDGE;
   if (!B) return;
   const { U } = B;
-  const VER = "12.16";
+  const VER = "12.18";
 
   const TV_I18N = {
     nb: {
@@ -194,7 +194,7 @@
     const titleEl = document.getElementById("mosque-tv-modal-title");
     if (titleEl) titleEl.textContent = ui.title;
 
-    const domKey = `${lang}::${snap.todayIso}::${snap.nextKey}::${snap.jumuahTime}::${snap.showIqamah}::${snap.celestial.seasonKey}`;
+    const domKey = `${lang}::${snap.todayIso}::${snap.nextKey}::${snap.jumuahTime}::${snap.showIqamah}::${snap.celestial.seasonKey}::${snap.tvNotice || ""}`;
     const clkEl = document.getElementById("mtv-clock-val");
     const cdEl = document.getElementById("mtv-cd-val");
 
@@ -222,7 +222,7 @@
       <div class="mtv-stage" id="mtv-kiosk-stage">
         <div class="mtv-top-bar">
           <div class="mtv-brand-block">
-            <img src="images/astrolabe-metal-gold.webp?v=${VER}" class="mtv-astrolabe-ico" alt="" width="56" height="56" loading="lazy" decoding="async" />
+            <img src="images/logo-round.webp?v=${VER}" class="mtv-brand-logo" alt="" width="56" height="56" loading="lazy" decoding="async" />
             <div>
               <div class="mtv-dates-greg">${U.escapeHtml(snap.gregStr)}</div>
               <div class="mtv-dates-hijri" dir="auto">🌙 ${U.escapeHtml(snap.hijriStr)}</div>
@@ -250,6 +250,7 @@
           ${cardsHtml}
         </div>
 
+        ${snap.tvNotice ? `<div class="mtv-notice-strip" role="status" aria-live="polite" dir="auto"><span aria-hidden="true">📢</span> <span>${U.escapeHtml(snap.tvNotice)}</span></div>` : ""}
         <div class="mtv-footer-strip">
           <span>🔇 ${U.escapeHtml(ui.silenceNote)}</span>
           <span>${U.escapeHtml(ui.orgLine)}</span>

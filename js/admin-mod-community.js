@@ -624,7 +624,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" style="display:none;" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=12.16" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=12.18" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -1389,13 +1389,26 @@
         tr: { head: "🕌 Cuma Namazı Vakti & İkamet Dakikaları (Ezandan Sonra)", jum: "Cuma Vakti (SS:DD)", fajr: "Sabah (+dk)", dhuhr: "Öğle (+dk)", asr: "İkindi (+dk)", maghrib: "Akşam (+dk)", isha: "Yatsı (+dk)", save: "💾 Cuma & İkamet Vakitlerini Kaydet", note: "Değişiklikler ana sayfadaki namaz kartını otomatik günceller." },
         ku: { head: "🕌 Dema Nimêja Înê & Deqîqeyên Îqametê (Piştî Ezanê)", jum: "Dema Înê", fajr: "Fecr (+deq)", dhuhr: "Nîvro (+deq)", asr: "Esr (+deq)", maghrib: "Mexrîb (+deq)", isha: "Îşa (+deq)", save: "💾 Demên Înê û Îqametê Tomar bike", note: "Guhertin yekser li ser karta nimêjê ya rûpela sereke xuya dibin." }
       };
+      const TVN_9 = {
+        nb: { lbl: "🖥️ Kunngjøring på Moskéskjerm (valgfritt — auto-oversettes til 9 språk)", ph: "F.eks. Fredagsundervisning kl. 18:00 eller felles iftar i salen...", hint: "La feltet stå tomt for å skjule kunngjøringen på moskéskjermen.", saving: "⏳ Lagrer..." },
+        en: { lbl: "🖥️ Mosque TV Kiosk Notice (optional — auto-translated to 9 languages)", ph: "e.g. Friday lecture at 18:00 or community dinner in the main hall...", hint: "Leave blank to hide the notice banner on Mosque TV.", saving: "⏳ Saving..." },
+        ar: { lbl: "🖥️ إعلان مخصّص لشاشة المسجد (اختياري — يُترجم تلقائياً للغات الـ 9)", ph: "مثال: درس الجمعة الساعة 18:00 أو إفطار جماعي في قاعة المركز...", hint: "اترك الحقل فارغاً لإخفاء شريط الإعلان من شاشة المسجد.", saving: "⏳ جاري الحفظ..." },
+        so: { lbl: "🖥️ Ogeysiiska Shaashadda Masaajidka (ikhtiyaari — 9 luqadood)", ph: "Tusaale: Casharka Jimcaha saacadda 18:00 ama afur wadareed...", hint: "Bannaan ka dhaaf si loo qariyo ogeysiiska shaashadda TV-ga.", saving: "⏳ Waa la kaydinayaa..." },
+        tr: { lbl: "🖥️ Cami TV Ekran Duyurusu (isteğe bağlı — 9 dile otomatik çevrilir)", ph: "Örn. Cuma dersi saat 18:00 veya salonda toplu iftar...", hint: "Duyuruyu Cami Ekranından gizlemek için boş bırakın.", saving: "⏳ Kaydediliyor..." },
+        ku: { lbl: "🖥️ Ragihandina Ekrana Mizgeftê (vebijarkî — 9 ziman)", ph: "Mînak: Dersa Înê saet 18:00 an civîna malbatan...", hint: "Vala bihêle da ku li ser ekrana mizgeftê veşêre.", saving: "⏳ Tê tomarkirin..." },
+        ur: { lbl: "🖥️ مسجد ٹی وی اسکرین کا خصوصی اعلان (اختیاری — 9 زبانوں میں خودکار ترجمہ)", ph: "مثلاً: جمعہ کا درس شام 18:00 بجے یا اجتماعی افطار...", hint: "مسجد اسکرین سے اعلان چھپانے کے لیے خالی چھوڑ دیں۔", saving: "⏳ محفوظ ہو رہا ہے..." },
+        fa: { lbl: "🖥️ اعلان اختصاصی نمایشگر مسجد (اختیاری — ترجمه خودکار به ۹ زبان)", ph: "مثلاً: درس جمعه ساعت ۱۸:۰۰ یا افطار جمعی در سالن مرکز...", hint: "برای پنهان کردن اعلان روی نمایشگر مسجد، این بخش را خالی بگذارید.", saving: "⏳ در حال ذخیره..." },
+        ps: { lbl: "🖥️ د جومات سکرین ځانګړی اعلان (اختیاري — ۹ ژبو ته اتومات ژباړه)", ph: "بېلګه: د جمعې درس په ۱۸:۰۰ بجو یا ټولنیز روژه ماتی...", hint: "د اعلان پټولو لپاره دا برخه تشه پرېږدئ.", saving: "⏳ ثبتېږي..." }
+      };
       const MP = MQP_9[lang] || MQP_9.nb;
+      const TVN = TVN_9[lang] || TVN_9.nb;
       const st = STORE.settings || {};
       const baseIq = (window.TawkitEngine && typeof window.TawkitEngine.getIqamahOffsets === "function")
         ? window.TawkitEngine.getIqamahOffsets()
         : { fajr: 20, dhuhr: 15, asr: 15, maghrib: 5, isha: 15 };
       const curIq = { ...baseIq, ...(st.iqamahOffsets || {}) };
       const curJum = st.jumuahTime || "12:30";
+      const curTvNotice = st.mosqueTvNotice ? pickLang(st.mosqueTvNotice, lang) : "";
 
       pWrap.innerHTML = `
         <details id="adm-sec-mosque-prayers" style="border:1.5px solid #cbd7e6;border-radius:14px;padding:13px 14px;background:#f8fbff;margin-bottom:14px;">
@@ -1409,30 +1422,49 @@
             <div class="form-group"><label>${escapeHtml(MP.maghrib)}</label><input type="number" id="adm-iq-maghrib" class="form-control" dir="ltr" min="0" max="60" value="${Number(curIq.maghrib) || 0}" /></div>
             <div class="form-group"><label>${escapeHtml(MP.isha)}</label><input type="number" id="adm-iq-isha" class="form-control" dir="ltr" min="0" max="60" value="${Number(curIq.isha) || 0}" /></div>
           </div>
+          <div class="form-group" style="margin-top:10px;">
+            <label for="adm-mq-tv-notice">${escapeHtml(TVN.lbl)}</label>
+            <input type="text" id="adm-mq-tv-notice" class="form-control" maxlength="220" dir="auto" value="${escapeHtml(curTvNotice)}" placeholder="${escapeHtml(TVN.ph)}" />
+            <small style="display:block;margin-top:4px;color:#64748b;font-size:0.78rem;">${escapeHtml(TVN.hint)}</small>
+          </div>
           <button type="button" class="btn btn-gold btn-sm" id="adm-mq-save-prayers">${escapeHtml(MP.save)}</button>
         </details>
       `;
       const savePrBtn = document.getElementById("adm-mq-save-prayers");
-      if (savePrBtn) savePrBtn.addEventListener("click", () => {
+      if (savePrBtn) savePrBtn.addEventListener("click", async () => {
         const rawJ = (document.getElementById("adm-mq-jumuah").value || "").trim();
         const validJ = /^\d{1,2}:\d{2}$/.test(rawJ) ? rawJ : "12:30";
         const clampIq = (id, def) => {
           const v = Math.round(Number(document.getElementById(id).value));
           return Number.isFinite(v) ? Math.max(0, Math.min(60, v)) : def;
         };
-        STORE.settings = STORE.settings || {};
-        STORE.settings.jumuahTime = validJ;
-        STORE.settings.iqamahOffsets = {
-          fajr: clampIq("adm-iq-fajr", 20),
-          dhuhr: clampIq("adm-iq-dhuhr", 15),
-          asr: clampIq("adm-iq-asr", 15),
-          maghrib: clampIq("adm-iq-maghrib", 5),
-          isha: clampIq("adm-iq-isha", 15)
-        };
-        logAdminAction("mosque_prayers_save", `Jumuah ${validJ}`);
-        saveStore(false, ["settings"]);
-        notifyQuickSaved();
-        renderMosquePrayersEditor();
+        const rawNotice = (document.getElementById("adm-mq-tv-notice")?.value || "").trim();
+        savePrBtn.disabled = true;
+        savePrBtn.setAttribute("aria-busy", "true");
+        savePrBtn.textContent = TVN.saving;
+        try {
+          STORE.settings = STORE.settings || {};
+          STORE.settings.jumuahTime = validJ;
+          STORE.settings.iqamahOffsets = {
+            fajr: clampIq("adm-iq-fajr", 20),
+            dhuhr: clampIq("adm-iq-dhuhr", 15),
+            asr: clampIq("adm-iq-asr", 15),
+            maghrib: clampIq("adm-iq-maghrib", 5),
+            isha: clampIq("adm-iq-isha", 15)
+          };
+          if (!rawNotice) {
+            STORE.settings.mosqueTvNotice = null;
+          } else if (rawNotice !== curTvNotice) {
+            STORE.settings.mosqueTvNotice = typeof autoTranslateToAllLangs === "function"
+              ? await autoTranslateToAllLangs(rawNotice, lang)
+              : { [lang]: rawNotice, nb: rawNotice };
+          }
+          logAdminAction("mosque_prayers_save", `Jumuah ${validJ}${rawNotice ? " + TV Notice" : ""}`);
+          await saveStore(false, ["settings"]);
+          notifyQuickSaved();
+        } finally {
+          renderMosquePrayersEditor();
+        }
       });
     })();
 
@@ -1668,7 +1700,7 @@
             ];
             const rawCur = Array.isArray(mr.currentPhotos) ? mr.currentPhotos : defCurPhotos;
             const curPhotos = rawCur.map((e) => typeof e === "string" ? { url: e, caption: "" } : (e && e.url ? { url: e.url, caption: e.caption || "" } : null)).filter(Boolean);
-            const cmpPreview = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=12.16";
+            const cmpPreview = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=12.18";
             return `
               <div id="adm-sec-mosque-current-media" style="background:#f8fbff;border:1.5px solid #cbd7e6;border-radius:12px;padding:12px;margin-bottom:14px;">
                 <h5 style="margin:0 0 10px;color:var(--andalus-deep);">${escapeHtml(MC9.head)}</h5>

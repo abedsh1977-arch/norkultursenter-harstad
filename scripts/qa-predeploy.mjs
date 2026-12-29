@@ -588,7 +588,7 @@ try {
 }
 
 
-// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.16)
+// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.18)
 try {
   const aaCode = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
   if (!/"BDI"/.test(aaCode)) {
@@ -617,7 +617,7 @@ for (const htmlRel of ['index.html', 'greetings.html']) {
 }
 
 
-// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.16)
+// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.18)
 try {
   const swTxt = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   if (!/AbortController/.test(swTxt) || !/docs.+pdf/i.test(swTxt)) {
@@ -640,7 +640,7 @@ try {
 }
 
 
-// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.16)
+// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.18)
 try {
   const stTxt = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const prTxt = fs.readFileSync(path.join(ROOT, 'css/print.css'), 'utf8');
@@ -669,7 +669,7 @@ try {
 }
 
 
-// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.16)
+// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.18)
 try {
   const stC = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const seaC = fs.readFileSync(path.join(ROOT, 'css/nks-seasonal-themes.css'), 'utf8');
@@ -689,7 +689,7 @@ try {
 }
 
 
-// 26. Phase 5 Lazy Astronomy Module, 9-Language Parity, Admin Visibility & Reduced-Motion Guard (v12.16)
+// 26. Phase 5 Lazy Astronomy Module, 9-Language Parity, Admin Visibility & Reduced-Motion Guard (v12.18)
 try {
   const astPath = path.join(ROOT, 'js/mod-astronomy.js');
   if (!fs.existsSync(astPath) || fs.statSync(astPath).size < 2000) {
@@ -725,7 +725,7 @@ try {
   if (!/prayerAstrolabeHeader:\s*true/.test(aaC)) {
     errors.push('Check #27 failed: buildDefaultVisibility() missing prayerAstrolabeHeader!');
   }
-  for (const reqImg of ['images/astrolabe-metal-gold.webp', 'images/sun-3d-gold.webp', 'images/badge-17mai-gold.webp', 'images/card-17mai-royal.webp', 'images/card-newyear-gold.webp']) {
+  for (const reqImg of ['images/kinetic-pendulum-metal.webp', 'images/sun-3d-gold.webp', 'images/icon-17mai-1.webp', 'images/icon-newyear-1.webp', 'images/card-17mai-royal.webp', 'images/card-newyear-gold.webp']) {
     const p = path.join(ROOT, reqImg);
     if (!fs.existsSync(p) || fs.statSync(p).size < 1000) {
       errors.push(`Check #27 failed: required v12.15 asset missing or empty: ${reqImg}`);
@@ -744,7 +744,7 @@ try {
 }
 
 
-// 28. Phase 6 Mosque TV Kiosk, DSB 7-Day Quick Cards, Smart Map Hub & Auto Civic Holiday Guard (v12.16)
+// 28. Phase 6 Mosque TV Kiosk, DSB 7-Day Quick Cards, Smart Map Hub & Auto Civic Holiday Guard (v12.18)
 try {
   const tvPath = path.join(ROOT, 'js/mod-mosque-tv.js');
   if (!fs.existsSync(tvPath) || fs.statSync(tvPath).size < 2500) {
@@ -775,6 +775,67 @@ try {
   }
 } catch (e) {
   errors.push(`Check #28 Phase 6 guard failed: ${e.message}`);
+}
+
+
+// 29. Phase 7 Mosque TV Admin Notice, GitHub Actions CI Workflow & Responsive WebP Optimizer Guard (v12.18)
+try {
+  const wfPath = path.join(ROOT, '.github/workflows/nks-qa.yml');
+  if (!fs.existsSync(wfPath) || !/scripts\/qa-predeploy\.mjs/.test(fs.readFileSync(wfPath, 'utf8'))) {
+    errors.push('Check #29 failed: .github/workflows/nks-qa.yml missing or does not run scripts/qa-predeploy.mjs!');
+  }
+  const optPath = path.join(ROOT, 'scripts/optimize-legacy-images.mjs');
+  if (!fs.existsSync(optPath) || fs.statSync(optPath).size < 1200) {
+    errors.push('Check #29 failed: scripts/optimize-legacy-images.mjs missing or truncated!');
+  }
+  const comC = fs.readFileSync(path.join(ROOT, 'js/admin-mod-community.js'), 'utf8');
+  if (!/adm-mq-tv-notice/.test(comC) || !/mosqueTvNotice/.test(comC)) {
+    errors.push('Check #29 failed: js/admin-mod-community.js missing #adm-mq-tv-notice or mosqueTvNotice persistence!');
+  }
+  const tvC = fs.readFileSync(path.join(ROOT, 'js/mod-mosque-tv.js'), 'utf8');
+  if (!/mtv-notice-strip/.test(tvC) || !/U\.escapeHtml\(snap\.tvNotice\)/.test(tvC)) {
+    errors.push('Check #29 failed: js/mod-mosque-tv.js missing escaped .mtv-notice-strip rendering!');
+  }
+} catch (e) {
+  errors.push(`Check #29 Phase 7 automation guard failed: ${e.message}`);
+}
+
+
+// 30. v12.18 Photorealistic 8 Moon Phases, Live NOAA Aurora, Unique Kinetic Pendulum & Unified Admin Civic Themes Guard
+try {
+  for (let m = 0; m < 8; m++) {
+    const mp = path.join(ROOT, `images/moon-phase-${m}.webp`);
+    if (!fs.existsSync(mp) || fs.statSync(mp).size < 1000) {
+      errors.push(`Check #30 failed: realistic moon phase asset missing: images/moon-phase-${m}.webp`);
+    }
+  }
+  for (const ic of ['images/icon-17mai-1.webp', 'images/icon-17mai-2.webp', 'images/icon-17mai-3.webp', 'images/icon-newyear-1.webp', 'images/icon-newyear-2.webp', 'images/icon-newyear-3.webp', 'images/kinetic-pendulum-metal.webp']) {
+    const p = path.join(ROOT, ic);
+    if (!fs.existsSync(p) || fs.statSync(p).size < 1000) {
+      errors.push(`Check #30 failed: required v12.18 3D asset missing: ${ic}`);
+    }
+  }
+  const idxC = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  if (!/https:\/\/services\.swpc\.noaa\.gov/.test(idxC)) {
+    errors.push('Check #30 failed: index.html CSP connect-src missing NOAA SWPC aurora API!');
+  }
+  if (!/id="nks-kinetic-sculpture"/.test(idxC) || !/id="prayer-civic-card-row"/.test(idxC)) {
+    errors.push('Check #30 failed: index.html missing #nks-kinetic-sculpture or #prayer-civic-card-row!');
+  }
+  const govC = fs.readFileSync(path.join(ROOT, 'js/admin-mod-governance.js'), 'utf8');
+  if (!/set-17mai-icon-picker/.test(govC) || !/set-newyear-icon-picker/.test(govC) || !/national_17mai/.test(govC)) {
+    errors.push('Check #30 failed: js/admin-mod-governance.js missing unified 17. mai / New Year theme & 3-icon pickers!');
+  }
+  const astC = fs.readFileSync(path.join(ROOT, 'js/mod-astronomy.js'), 'utf8');
+  if (!/btn-astro-refresh-aurora/.test(astC) || !/moon-phase-/.test(astC)) {
+    errors.push('Check #30 failed: js/mod-astronomy.js missing live Aurora refresh button or photorealistic moon-phase assets!');
+  }
+  const stC = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
+  if (!/\.nks-kinetic-img[\s\S]*?animation:\s*none\s*!important/.test(stC)) {
+    errors.push('Check #30 failed: .nks-kinetic-img missing prefers-reduced-motion disable!');
+  }
+} catch (e) {
+  errors.push(`Check #30 v12.18 guard failed: ${e.message}`);
 }
 
 if (errors.length) {

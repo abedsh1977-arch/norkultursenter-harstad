@@ -1,0 +1,88 @@
+NOR KULTURSENTER — COMPLETE DESIGN & FUNCTIONALITY UPGRADE (v12.18)
+====================================================================
+Total files: 62 (Cumulative Update-Only delta over v12.09; < 100 GitHub limit; js/firebase-sync.js untouched & excluded!)
+Note: Keep docs/dsb-*.pdf from nks-harstad-v12.10-dsb-pdfs.zip (uploaded once).
+
+What is new in v12.18 (Addressing every visual, contrast, astronomy & admin theme feedback item):
+ 1. FIXED WCAG 2.2 TEXT CONTRAST ON PRAYER CARD BUTTONS (css/styles.css):
+    - Fixed #btn-open-astronomy dark text bug inside dark/seasonal prayer cards -> crisp high-contrast #fff6dc gold-white across Light, Dark & all Seasonal themes.
+ 2. SPACIOUS ASTRONOMY MODAL (index.html + js/mod-astronomy.js + css/styles.css):
+    - Upgraded #modal-astronomy to modal-xl spacious 3-column layout (Sun Arc | Photorealistic Moon | Live Aurora & Qibla), removing astrolabe & theme controls from astronomy.
+ 3. PHOTOREALISTIC 8 LUNAR PHASES & SCULPTED 3D GOLD SUN (images/moon-phase-0..7.webp + images/sun-3d-gold.webp):
+    - Physically shaded telescopic full moon for all 8 Northern Hemisphere phases (Harstad 68.8° N), used in both Astronomy Modal and Prayer Card Header.
+    - Sculpted 3D Gold Sun rendered on the interactive sun arc in both Prayer Card Header & Astronomy Modal (softly dimmed below dashed horizon during Polar Night).
+ 4. WORKING LIVE AURORA (NORDLYS) TRACKER & REFRESH BUTTON (js/mod-astronomy.js + CSP):
+    - Added https://services.swpc.noaa.gov to CSP connect-src in index.html & greetings.html.
+    - Live NOAA SWPC Kp index + Harstad sky darkness check + working Refresh button + Yr.no & NOAA radar links.
+ 5. UNIQUE LUXURY METALLIC GRAVITY PENDULUM SCULPTURE (images/kinetic-pendulum-metal.webp):
+    - Replaced astrolabe completely (removed from prayer header, astronomy modal, mosque TV & civic banner).
+    - Placed in ONE unique spot (top-end corner of .wisdom-card in Hero right column) with smooth gravity-pendulum sway (stops under prefers-reduced-motion) & Admin Display toggle.
+ 6. UNIFIED ADMIN SEASONAL THEMES (17. MAI & NEW YEAR) + 3-ICON PICKERS (js/admin-mod-governance.js + js/app.js + css/nks-seasonal-themes.css):
+    - Added national_17mai & new_year_gold directly into Admin Panel Seasonal Themes alongside Ramadan & Eid (fixed Quick Apply, Live Preview & Firestore Save).
+    - Added 3 luxury 3D greeting card icons for 17. mai (images/icon-17mai-1..3.webp) & 3 for New Year (images/icon-newyear-1..3.webp) selectable in Admin Panel.
+    - Chosen 3D icon appears on #prayer-civic-card-row & #civic-holiday-banner to open Greeting Card Studio directly — and disappears automatically when the theme ends!
+ 7. CI GUARD #30 & UNIFIED CACHE v12.18 (sw.js nks-harstad-v12-18 + version.json).
+
+Included files:
+ - .github/workflows/nks-qa.yml
+ - backend-templates/contact-email-worker.js
+ - backend-templates/firestore.rules
+ - backend-templates/storage.rules
+ - css/admin-panel.css
+ - css/nks-seasonal-themes.css
+ - css/print.css
+ - css/styles.css
+ - greetings.html
+ - images/card-17mai-ivory.webp
+ - images/card-17mai-royal.webp
+ - images/card-newyear-gold.webp
+ - images/card-newyear-ivory.webp
+ - images/icon-17mai-1.webp
+ - images/icon-17mai-2.webp
+ - images/icon-17mai-3.webp
+ - images/icon-newyear-1.webp
+ - images/icon-newyear-2.webp
+ - images/icon-newyear-3.webp
+ - images/kinetic-pendulum-metal.webp
+ - images/moon-phase-0.webp
+ - images/moon-phase-1.webp
+ - images/moon-phase-2.webp
+ - images/moon-phase-3.webp
+ - images/moon-phase-4.webp
+ - images/moon-phase-5.webp
+ - images/moon-phase-6.webp
+ - images/moon-phase-7.webp
+ - images/sun-3d-gold.webp
+ - index.html
+ - js/admin-cms.js
+ - js/admin-mod-community.js
+ - js/admin-mod-content.js
+ - js/admin-mod-governance.js
+ - js/admin-panel.js
+ - js/app.js
+ - js/auth-admin.js
+ - js/boot-init.js
+ - js/bylaws.js
+ - js/firebase-cloud-ext.js
+ - js/greetings-page.js
+ - js/interactive-guides.js
+ - js/mod-astronomy.js
+ - js/mod-contact-janazah.js
+ - js/mod-encyclopedia.js
+ - js/mod-harstad-guide.js
+ - js/mod-membership-donate.js
+ - js/mod-mosque-tv.js
+ - js/mod-mosque.js
+ - js/mod-quran-reader.js
+ - js/mod-ramadan.js
+ - js/mod-zakat.js
+ - js/pwa-install.js
+ - js/responsive-media.js
+ - js/sw-register.js
+ - js/translations.js
+ - manifest.json
+ - scripts/optimize-legacy-images.mjs
+ - scripts/qa-predeploy.mjs
+ - sw.js
+ - version.json
+ - backend-templates/UPDATE-NOTES-v12.18.txt

@@ -1,63 +1,68 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY ASTRONOMY, 3D ASTROLABE & SEASONAL STUDIO (v12.16)
-   - Loaded strictly on-demand (0 KB initial boot, 100% offline math for Harstad 68.798° N)
-   - Proposal 1: Lightweight lazy-loaded 3D transparent WebP Astrolabe, Gold Sun & 17. mai Badge
-   - Proposal 2: Interactive 24h solar-arc time scrubber & Today / Polar Night / Midnight Sun comparator
-   - Proposal 3: Instant preview & Greeting Card Studio launch for 17. mai & New Year 2027
-   - Full 9-language parity (nb, en, ar, so, tr, ku, ur, fa, ps) & WCAG 2.2 compliance
+   NOR KULTURSENTER HARSTAD — LAZY ASTRONOMY, 3D GOLD SUN, REAL MOON & LIVE AURORA (v12.18)
+   - Loaded strictly on-demand (0 KB initial boot)
+   - Panel 1: Interactive Harstad (68.8° N) Sun Arc with sculpted 3D Gold Sun + 24h scrubber
+   - Panel 2: Photorealistic telescopic lunar phases (images/moon-phase-0..7.webp)
+   - Panel 3: Live NOAA SWPC Kp Aurora tracker for Harstad with working refresh button + Qibla
+   - Full 9-language parity (nb, en, ar, so, tr, ku, ur, fa, ps) & WCAG 2.2
    ========================================================================== */
 (function () {
   const B = window.__NKS_APP_BRIDGE;
   if (!B) return;
-  const { U, S } = B;
-  const VER = "12.16";
+  const { U } = B;
+  const VER = "12.18";
 
   const ASTRO_I18N = {
     nb: {
-      title: "Harstad Astronomi, 3D-Astrolab & Solbane",
-      moonTitle: "Månefase i dag & 8 faser",
+      title: "Harstad Astronomi — Solbane, Månefaser & Nordlys (68.8° N)",
+      solarTitle: "Interaktiv solbane — Harstad",
+      moonTitle: "Månefase i dag & alle 8 faser",
+      auroraTitle: "Nordlys (Aurora) & Qibla — Harstad",
       illum: "Belysning",
       lunarAge: "Månealder",
       days: "dager",
-      solarTitle: "Interaktiv solbane — Harstad (68.8° N)",
       daylight: "Dagslys",
-      night: "Natt",
       altitude: "Solhøyde",
-      hourLbl: "Klokkeslett (24t)",
+      hourLbl: "Simuler klokkeslett (24t)",
       modeToday: "I dag",
       modePolar: "Mørketid (Des)",
       modeMidnight: "Midnattssol (Jun)",
       east: "Øst",
       noon: "Zaval",
       west: "Vest",
-      sunHidden: "Solen er under horisonten (Polarnatt)",
-      sunMidnight: "Midnattssol — synlig 24 timer",
-      auroraTitle: "Nordlys, Himmel & Qibla",
-      auroraDesc: "Sjekk mørketid og klar himmel i Harstad. Org.nr. 995 361 485.",
-      qiblaDesc: "Retning mot Kaba i Mekka fra Strandgata 19, Harstad:",
+      sunHidden: "Solen er under horisonten (Polarnatt — mørketid)",
+      sunMidnight: "Midnattssol — synlig 24 timer over horisonten",
+      kpLbl: "Geomagnetisk indeks (NOAA Kp)",
+      skyLbl: "Himmel i Harstad nå",
+      skyDark: "Mørk arktisk himmel — ideell for nordlys",
+      skyTwilight: "Skumring — moderate forhold",
+      skyBright: "Lyst / Midnattssol — for lyst for nordlys nå",
+      auHigh: "Høy nordlyssjanse i Harstad!",
+      auMod: "God sjanse for nordlys ved klar himmel",
+      auLow: "Rolig solaktivitet (svakt nordlys i nord)",
+      auLoading: "Henter fersk Kp-indeks fra NOAA...",
+      auOffline: "Offline-estimat (trykk oppdater når nettet er tilbake)",
+      auUpdated: "Oppdatert",
+      btnRefreshAurora: "Oppdater nordlysstatus nå",
+      btnYrAurora: "Yr.no Nordlys Harstad ↗",
+      btnNoaaRadar: "NOAA Nordlys-oval ↗",
+      qiblaTitle: "Qibla-retning fra Harstad",
+      qiblaDesc: "Strandgata 19, Harstad (Org.nr. 995 361 485):",
       qiblaBtn: "Åpne Qibla-kompass",
-      emblemTitle: "Historisk metall-astrolab med gullinnlegg",
-      emblemDesc: "3D-metallastrolab med gullgravering lastet ved behov — stopper automatisk ved redusert bevegelse.",
-      seasonalTitle: "17. mai & Nyttår 2027 (Tema & Kort)",
-      btn17Mai: "Forhåndsvis 17. mai",
-      btnNewYear: "Forhåndsvis Nyttår",
-      btnResetTheme: "Tilbakestill",
-      btnCard17Mai: "Lag 17. mai-kort",
-      btnCardNewYear: "Lag Nyttårskort",
       phases: ["Nymåne", "Voksende sigd", "Første kvarter", "Voksende måne", "Fullmåne", "Avtagende måne", "Siste kvarter", "Avtagende sigd"],
       seasons: { polarNight: "Mørketid (Polarnatt)", midnightSun: "Midnattssol", normal: "Normal solgang", longDay: "Lyse netter" }
     },
     en: {
-      title: "Harstad Astronomy, 3D Astrolabe & Sun Arc",
-      moonTitle: "Today's Lunar Phase & 8 Phases",
+      title: "Harstad Astronomy — Sun Arc, Real Moon & Live Aurora (68.8° N)",
+      solarTitle: "Interactive Sun Arc — Harstad",
+      moonTitle: "Today's Moon & All 8 Phases",
+      auroraTitle: "Live Aurora (Nordlys) & Qibla",
       illum: "Illumination",
       lunarAge: "Lunar Age",
       days: "days",
-      solarTitle: "Interactive Sun Arc — Harstad (68.8° N)",
       daylight: "Daylight",
-      night: "Night",
       altitude: "Altitude",
-      hourLbl: "Time of Day (24h)",
+      hourLbl: "Simulate Time (24h)",
       modeToday: "Today",
       modePolar: "Polar Night (Dec)",
       modeMidnight: "Midnight Sun (Jun)",
@@ -66,64 +71,74 @@
       west: "West",
       sunHidden: "Sun below horizon (Polar Night)",
       sunMidnight: "Midnight Sun — visible 24 hours",
-      auroraTitle: "Aurora, Sky & Qibla",
-      auroraDesc: "Track Arctic darkness and evening viewing conditions in Harstad. Org.nr. 995 361 485.",
-      qiblaDesc: "Direction toward the Kaaba in Makkah from Strandgata 19, Harstad:",
+      kpLbl: "Geomagnetic Index (NOAA Kp)",
+      skyLbl: "Harstad Sky Right Now",
+      skyDark: "Dark Arctic sky — ideal for aurora viewing",
+      skyTwilight: "Twilight — fair visibility",
+      skyBright: "Daylight / Midnight Sun — too bright for aurora",
+      auHigh: "High aurora activity over Harstad!",
+      auMod: "Good aurora chance under clear skies",
+      auLow: "Quiet geomagnetic activity (faint northern arc)",
+      auLoading: "Fetching live Kp index from NOAA...",
+      auOffline: "Offline estimate (tap refresh when online)",
+      auUpdated: "Updated",
+      btnRefreshAurora: "Refresh Live Aurora Status",
+      btnYrAurora: "Yr.no Aurora Harstad ↗",
+      btnNoaaRadar: "NOAA Aurora Oval ↗",
+      qiblaTitle: "Qibla Bearing from Harstad",
+      qiblaDesc: "Strandgata 19, Harstad (Org.nr. 995 361 485):",
       qiblaBtn: "Open Qibla Compass",
-      emblemTitle: "Historical Metal & Gold Astrolabe",
-      emblemDesc: "Lazy-loaded 3D dark bronze astrolabe with antique gold inlay — respects prefers-reduced-motion.",
-      seasonalTitle: "17. mai & New Year 2027 (Themes & Cards)",
-      btn17Mai: "Preview 17. mai",
-      btnNewYear: "Preview New Year",
-      btnResetTheme: "Reset",
-      btnCard17Mai: "Create 17. mai Card",
-      btnCardNewYear: "Create New Year Card",
       phases: ["New Moon", "Waxing Crescent", "First Quarter", "Waxing Gibbous", "Full Moon", "Waning Gibbous", "Last Quarter", "Waning Crescent"],
       seasons: { polarNight: "Polar Night", midnightSun: "Midnight Sun", normal: "Regular Solar Cycle", longDay: "Bright Arctic Nights" }
     },
     ar: {
-      title: "فلك هارستاد والأسطرلاب المعدني ومسار الشمس",
-      moonTitle: "طور القمر اليوم والأطوار الثمانية",
+      title: "فلك هارستاد — مسار الشمس والقمر الواقعي والشفق القطبي (68.8° N)",
+      solarTitle: "مسار الشمس التفاعلي — هارستاد",
+      moonTitle: "طور القمر اليوم والأطوار الثمانية الواقعية",
+      auroraTitle: "الشفق القطبي المباشر والقبلة — هارستاد",
       illum: "نسبة الإضاءة",
       lunarAge: "عمر القمر",
       days: "يوماً",
-      solarTitle: "مسار الشمس التفاعلي — هارستاد (68.8° N)",
       daylight: "ساعات النهار",
-      night: "ساعات الليل",
       altitude: "ارتفاع الشمس",
-      hourLbl: "تمرير الوقت (24 ساعة)",
+      hourLbl: "توقيت المحاكاة (24 ساعة)",
       modeToday: "اليوم",
       modePolar: "الليل القطبي (ديسمبر)",
       modeMidnight: "شمس منتصف الليل (يونيو)",
       east: "شرق",
       noon: "زوال",
       west: "غرب",
-      sunHidden: "الشمس تحت الأفق (الليل القطبي)",
+      sunHidden: "الشمس تحت خط الأفق (الليل القطبي)",
       sunMidnight: "شمس منتصف الليل — مرئية 24 ساعة",
-      auroraTitle: "الشفق القطبي وحالة السماء والقبلة",
-      auroraDesc: "متابعة الظلمة القطبية وصفاء سماء هارستاد. الرقم التنظيمي: \u2066995 361 485\u2069.",
-      qiblaDesc: "اتجاه الكعبة المشرفة من مقر المركز في هارستاد:",
+      kpLbl: "مؤشر النشاط المغناطيسي (NOAA Kp)",
+      skyLbl: "حالة السماء في هارستاد الآن",
+      skyDark: "سماء قطبية مظلمة — مثالية لرؤية الشفق",
+      skyTwilight: "شفق مسائي/صباحي — رؤية متوسطة",
+      skyBright: "ضوء نهار / شمس منتصف الليل — لا يُرى الشفق الآن",
+      auHigh: "نشاط قوي للشفق القطبي فوق هارستاد!",
+      auMod: "فرصة جيدة لرؤية الشفق عند صفاء السماء",
+      auLow: "نشاط هادئ حالياً (فرصة ضعيفة نحو الأفق الشمالي)",
+      auLoading: "جاري جلب مؤشر Kp المباشر من NOAA...",
+      auOffline: "تقدير دون اتصال (اضغط تحديث عند توفر الشبكة)",
+      auUpdated: "آخر تحديث",
+      btnRefreshAurora: "تحديث حالة الشفق القطبي الآن",
+      btnYrAurora: "رادار الشفق Yr.no هارستاد ↗",
+      btnNoaaRadar: "خريطة NOAA المباشرة ↗",
+      qiblaTitle: "اتجاه القبلة من هارستاد",
+      qiblaDesc: "مقر المركز — \u2066Strandgata 19\u2069 (\u2066995 361 485\u2069):",
       qiblaBtn: "فتح بوصلة القبلة",
-      emblemTitle: "الأسطرلاب المعدني التاريخي المطعّم بالذهب",
-      emblemDesc: "مجسّم برونزي داكن مطعّم بنقوش ذهبية يُحمَّل عند الطلب فقط ويتوقف تلقائياً عند تفعيل تقليل الحركة.",
-      seasonalTitle: "اليوم الوطني 17 مايو والسنة الجديدة 2027",
-      btn17Mai: "معاينة 17 مايو",
-      btnNewYear: "معاينة السنة الجديدة",
-      btnResetTheme: "استعادة",
-      btnCard17Mai: "بطاقة 17 مايو",
-      btnCardNewYear: "بطاقة السنة الجديدة",
       phases: ["محاق (هلال جديد)", "هلال متزايد", "تربيع أول", "أحدب متزايد", "بدر مكتمل", "أحدب متناقص", "تربيع أخير", "هلال متناقص"],
       seasons: { polarNight: "الليل القطبي", midnightSun: "شمس منتصف الليل", normal: "دورة شمسية اعتيادية", longDay: "ليالٍ قطبية مضيئة" }
     },
     so: {
-      title: "Xiddigiska Harstad, 3D Astrolabe & Qorraxda",
-      moonTitle: "Wejiga Dayaxa Maanta (8 Weji)",
+      title: "Xiddigiska Harstad — Qorraxda, Dayaxa & Ifka Waqooyi (68.8° N)",
+      solarTitle: "Socodka Qorraxda — Harstad",
+      moonTitle: "Wejiga Dayaxa Maanta (8 Sawir)",
+      auroraTitle: "Ifka Waqooyi (Aurora) & Qiblada",
       illum: "Iftiinka",
       lunarAge: "Da'da Dayaxa",
       days: "maalmood",
-      solarTitle: "Socodka Qorraxda — Harstad (68.8° N)",
       daylight: "Maalin",
-      night: "Habeen",
       altitude: "Joogga",
       hourLbl: "Saacadda (24h)",
       modeToday: "Maanta",
@@ -134,32 +149,37 @@
       west: "Galbeed",
       sunHidden: "Qorraxdu waxay ka hooseysaa xariiqda",
       sunMidnight: "Qorraxda Saqda Dhexe — 24 saac",
-      auroraTitle: "Ifka Waqooyi & Qiblada",
-      auroraDesc: "La soco mugdiga qutbiga ee Harstad. Org.nr. 995 361 485.",
-      qiblaDesc: "Jihada Kacbada ee Makka laga bilaabo Strandgata 19, Harstad:",
+      kpLbl: "Tusaha NOAA Kp",
+      skyLbl: "Cirka Harstad hadda",
+      skyDark: "Cir madow — ku habboon ifka waqooyi",
+      skyTwilight: "Fiidnimo — aragti dhexdhexaad ah",
+      skyBright: "Maalin iftiin leh — lama arki karo hadda",
+      auHigh: "Fursad sare oo ifka waqooyi ah!",
+      auMod: "Fursad wanaagsan haddii cirku saafi yahay",
+      auLow: "Dhaqdhaqaaq deggan hadda",
+      auLoading: "Waa la soo rarayaa NOAA Kp...",
+      auOffline: "Xogta offline (riix cusboonaysii)",
+      auUpdated: "La cusboonaysiiyay",
+      btnRefreshAurora: "Cusboonaysii Xaaladda Aurora",
+      btnYrAurora: "Yr.no Nordlys Harstad ↗",
+      btnNoaaRadar: "NOAA Aurora Map ↗",
+      qiblaTitle: "Jihada Qiblada ee Harstad",
+      qiblaDesc: "Strandgata 19, Harstad (Org.nr. 995 361 485):",
       qiblaBtn: "Fur Qibla-ka",
-      emblemTitle: "Astrolabe Bir & Dahab ah",
-      emblemDesc: "Astrolabe 3D ah oo si degan u wareega marka la furo oo keliya.",
-      seasonalTitle: "17. mai & Sannadka Cusub 2027",
-      btn17Mai: "Eeg 17. mai",
-      btnNewYear: "Eeg Sannadka Cusub",
-      btnResetTheme: "Dib u celi",
-      btnCard17Mai: "Kaarka 17. mai",
-      btnCardNewYear: "Kaarka Sannadka",
       phases: ["Dayax Cusub", "Bil Curatay", "Rubuca Koowaad", "Dayax Weynaanaya", "Dayax Buuxa", "Dayax Yaraanaya", "Rubuca Dambe", "Bil Dhammaanaysa"],
       seasons: { polarNight: "Habeenka Qutbiga", midnightSun: "Qorraxda Saqda Dhexe", normal: "Wareegga Caadiga ah", longDay: "Habeenno Iftiin leh" }
     },
     tr: {
-      title: "Harstad Astronomi, 3D Usturlap & Güneş Yayı",
-      moonTitle: "Bugünkü Ay Evresi & 8 Evre",
+      title: "Harstad Astronomi — Güneş, Gerçek Ay & Canlı Aurora (68.8° N)",
+      solarTitle: "Etkileşimli Güneş Yayı — Harstad",
+      moonTitle: "Bugünkü Ay & 8 Gerçek Evre",
+      auroraTitle: "Canlı Kutup Işıkları & Kıble",
       illum: "Aydınlanma",
       lunarAge: "Ay Yaşı",
       days: "gün",
-      solarTitle: "Etkileşimli Güneş Yayı — Harstad (68.8° N)",
       daylight: "Gündüz",
-      night: "Gece",
       altitude: "Yükseklik",
-      hourLbl: "Saat (24s)",
+      hourLbl: "Saat Simülasyonu (24s)",
       modeToday: "Bugün",
       modePolar: "Kutup Gecesi (Ara)",
       modeMidnight: "Gece Yarısı (Haz)",
@@ -168,30 +188,35 @@
       west: "Batı",
       sunHidden: "Güneş ufkun altında (Kutup Gecesi)",
       sunMidnight: "Gece Yarısı Güneşi — 24 saat",
-      auroraTitle: "Kutup Işıkları & Kıble",
-      auroraDesc: "Harstad gökyüzü ve karanlık durumu. Org.nr. 995 361 485.",
-      qiblaDesc: "Strandgata 19, Harstad konumundan Kâbe yönü:",
+      kpLbl: "Jeomanyetik İndeks (NOAA Kp)",
+      skyLbl: "Harstad Gökyüzü Şu An",
+      skyDark: "Karanlık kutup gökyüzü — aurora için ideal",
+      skyTwilight: "Alacakaranlık — orta görüş",
+      skyBright: "Aydınlık / Gece Yarısı Güneşi — aurora görünmez",
+      auHigh: "Harstad üzerinde yüksek aurora aktivitesi!",
+      auMod: "Açık havada iyi aurora şansı",
+      auLow: "Sakin aktivite (kuzey ufkunda hafif)",
+      auLoading: "NOAA canlı Kp verisi alınıyor...",
+      auOffline: "Çevrimdışı tahmin (çevrimiçi yenileyin)",
+      auUpdated: "Güncellendi",
+      btnRefreshAurora: "Aurora Durumunu Şimdi Yenile",
+      btnYrAurora: "Yr.no Aurora Harstad ↗",
+      btnNoaaRadar: "NOAA Aurora Haritası ↗",
+      qiblaTitle: "Harstad Kıble Açısı",
+      qiblaDesc: "Strandgata 19, Harstad (Org.nr. 995 361 485):",
       qiblaBtn: "Kıble Pusulasını Aç",
-      emblemTitle: "Altın İşlemeli Tarihî Metal Usturlap",
-      emblemDesc: "İsteğe bağlı yüklenen 3D bronz ve altın usturlap — hareket azaltmaya duyarlıdır.",
-      seasonalTitle: "17 Mayıs & Yeni Yıl 2027",
-      btn17Mai: "17 Mayıs Önizle",
-      btnNewYear: "Yeni Yıl Önizle",
-      btnResetTheme: "Sıfırla",
-      btnCard17Mai: "17 Mayıs Kartı",
-      btnCardNewYear: "Yeni Yıl Kartı",
       phases: ["Yeni Ay", "İlk Hilal", "İlk Dördün", "Şişkin Ay", "Dolunay", "Azalan Şişkin Ay", "Son Dördün", "Son Hilal"],
       seasons: { polarNight: "Kutup Gecesi", midnightSun: "Gece Yarısı Güneşi", normal: "Normal Güneş Döngüsü", longDay: "Aydınlık Arktik Geceleri" }
     },
     ku: {
-      title: "Stêrnasîya Harstad, Astrolab & Rêça Rojê",
+      title: "Stêrnasîya Harstad — Roj, Heyva Rastî & Aurora (68.8° N)",
+      solarTitle: "Rêça Rojê ya Çalak — Harstad",
       moonTitle: "Qonaxa Heyvê Îro & 8 Qonax",
+      auroraTitle: "Ronahiya Bakur (Aurora) & Qible",
       illum: "Ronahî",
       lunarAge: "Temenê Heyvê",
       days: "roj",
-      solarTitle: "Rêça Rojê ya Çalak — Harstad (68.8° N)",
       daylight: "Roj",
-      night: "Şev",
       altitude: "Bilindahî",
       hourLbl: "Demjimêr (24s)",
       modeToday: "Îro",
@@ -202,30 +227,35 @@
       west: "Rojava",
       sunHidden: "Roj li binê asoyê ye (Şeva Qutbî)",
       sunMidnight: "Roja Nîvê Şevê — 24 saet",
-      auroraTitle: "Ronahiya Bakur & Qible",
-      auroraDesc: "Rewşa ezmanê Harstadê bişopînin. Org.nr. 995 361 485.",
-      qiblaDesc: "Arasteya Kebeyê ji Strandgata 19, Harstad:",
+      kpLbl: "Endeksa NOAA Kp",
+      skyLbl: "Ezmanê Harstadê Niha",
+      skyDark: "Ezmanê tarî — ji bo aurorayê baş e",
+      skyTwilight: "Şefeq — dîtina navîn",
+      skyBright: "Ronahî — niha aurora nayê dîtin",
+      auHigh: "Çalakiya bilind a aurorayê li Harstadê!",
+      auMod: "Derfeta baş li ezmanê zelal",
+      auLow: "Çalakiya aram niha",
+      auLoading: "NOAA Kp tê wergirtin...",
+      auOffline: "Texmîna offline (dîsa nû bike)",
+      auUpdated: "Nûkirin",
+      btnRefreshAurora: "Rewşa Aurorayê Nû Bike",
+      btnYrAurora: "Yr.no Nordlys Harstad ↗",
+      btnNoaaRadar: "NOAA Aurora Map ↗",
+      qiblaTitle: "Arasteya Qibleyê li Harstadê",
+      qiblaDesc: "Strandgata 19, Harstad (Org.nr. 995 361 485):",
       qiblaBtn: "Qiblenamayê Veke",
-      emblemTitle: "Astrolaba Metalî ya Zêrîn",
-      emblemDesc: "Astrolaba 3D ya dîrokî bi zêrînkirin — li gorî kêmkirina tevgerê ye.",
-      seasonalTitle: "17. mai & Sala Nû 2027",
-      btn17Mai: "Pêşdîtina 17. mai",
-      btnNewYear: "Pêşdîtina Sala Nû",
-      btnResetTheme: "Sifir bike",
-      btnCard17Mai: "Karta 17. mai",
-      btnCardNewYear: "Karta Sala Nû",
       phases: ["Heyva Nû", "Hîlala Nû", "Çaryeka Yekem", "Heyva Mezinbûyî", "Heyva Tijî", "Heyva Biçûkbûyî", "Çaryeka Dawî", "Hîlala Dawî"],
       seasons: { polarNight: "Şeva Qutbî", midnightSun: "Roja Nîvê Şevê", normal: "Gerîna Asayî ya Rojê", longDay: "Şevên Ronahî" }
     },
     ur: {
-      title: "ہارسٹاڈ فلکیات، 3D اسطرلاب اور سورج کا قوس",
-      moonTitle: "آج چاند کا مرحلہ اور 8 مراحل",
+      title: "ہارسٹاڈ فلکیات — سورج، حقیقی چاند اور شفقِ قطبی (68.8° N)",
+      solarTitle: "انٹرایکٹو سورج کا قوس — ہارسٹاڈ",
+      moonTitle: "آج کا چاند اور تمام 8 حقیقی مراحل",
+      auroraTitle: "براہِ راست شفقِ قطبی اور قبلہ",
       illum: "روشنی",
       lunarAge: "چاند کی عمر",
       days: "دن",
-      solarTitle: "انٹرایکٹو سورج کا قوس — ہارسٹاڈ (68.8° N)",
       daylight: "دن کا دورانیہ",
-      night: "رات کا دورانیہ",
       altitude: "بلندی",
       hourLbl: "وقت کا سلائیڈر (24 گھنٹے)",
       modeToday: "آج",
@@ -236,32 +266,37 @@
       west: "مغرب",
       sunHidden: "سورج افق سے نیچے (قطبی رات)",
       sunMidnight: "نصف شب کا سورج — 24 گھنٹے",
-      auroraTitle: "شفقِ قطبی اور قبلہ",
-      auroraDesc: "ہارسٹاڈ میں آسمان کی کیفیت اور تاریکی۔ تنظیمی نمبر: \u2066995 361 485\u2069۔",
-      qiblaDesc: "ہارسٹاڈ مرکز سے خانہ کعبہ کی سمت:",
+      kpLbl: "NOAA Kp انڈیکس",
+      skyLbl: "ہارسٹاڈ کا آسمان اس وقت",
+      skyDark: "تاریک قطبی آسمان — شفق دیکھنے کے لیے بہترین",
+      skyTwilight: "شفق کی روشنی — درمیانی کیفیت",
+      skyBright: "دن کی روشنی — اس وقت شفق نظر نہیں آتا",
+      auHigh: "ہارسٹاڈ میں شفقِ قطبی کا شاندار امکان!",
+      auMod: "صاف آسمان میں شفق دیکھنے کا اچھا موقع",
+      auLow: "فی الحال سرگرمی کم ہے",
+      auLoading: "NOAA سے تازہ Kp انڈیکس حاصل کیا جا رہا ہے...",
+      auOffline: "آف لائن اندازہ (انٹرنیٹ پر دوبارہ تازہ کریں)",
+      auUpdated: "تازہ ترین",
+      btnRefreshAurora: "شفقِ قطبی کی صورتحال تازہ کریں",
+      btnYrAurora: "Yr.no شفقِ قطبی ہارسٹاڈ ↗",
+      btnNoaaRadar: "NOAA ریڈار نقشہ ↗",
+      qiblaTitle: "ہارسٹاڈ سے قبلہ کا رخ",
+      qiblaDesc: "\u2066Strandgata 19\u2069 (\u2066995 361 485\u2069):",
       qiblaBtn: "قبلہ کمپاس کھولیں",
-      emblemTitle: "سنہری نقش والا تاریخی دھاتی اسطرلاب",
-      emblemDesc: "تاریخی کانسی اور سنہری نقش والا 3D اسطرلاب جو صرف ضرورت پر لوڈ ہوتا ہے۔",
-      seasonalTitle: "قومی دن 17 مئی اور نیا سال 2027",
-      btn17Mai: "17 مئی پیش نظارہ",
-      btnNewYear: "نیا سال پیش نظارہ",
-      btnResetTheme: "ری سیٹ",
-      btnCard17Mai: "17 مئی کارڈ",
-      btnCardNewYear: "نیا سال کارڈ",
       phases: ["نیا چاند (محاق)", "بڑھتا ہلال", "پہلی تربیع", "بڑھتا چاند", "پورا چاند (بدر)", "گھٹتا چاند", "آخری تربیع", "گھٹتا ہلال"],
       seasons: { polarNight: "قطبی رات", midnightSun: "نصف شب کا سورج", normal: "معمول کا شمسی دور", longDay: "روشن قطبی راتیں" }
     },
     fa: {
-      title: "نجوم هارستاد، اسطرلاب سه‌بعدی و قوس خورشید",
-      moonTitle: "فاز ماه امروز و ۸ فاز ماه",
+      title: "نجوم هارستاد — خورشید، ماه واقعی و شفق قطبی (68.8° N)",
+      solarTitle: "قوس تعاملی خورشید — هارستاد",
+      moonTitle: "فاز ماه امروز و ۸ فاز واقعی ماه",
+      auroraTitle: "شفق قطبی زنده و قبله — هارستاد",
       illum: "درخشندگی",
       lunarAge: "سن ماه",
       days: "روز",
-      solarTitle: "قوس تعاملی خورشید — هارستاد (68.8° N)",
       daylight: "طول روز",
-      night: "طول شب",
       altitude: "ارتفاع خورشید",
-      hourLbl: "لغزنده زمان (۲۴ ساعت)",
+      hourLbl: "شبیه‌سازی زمان (۲۴ ساعت)",
       modeToday: "امروز",
       modePolar: "شب قطبی (دسامبر)",
       modeMidnight: "خورشید نیمه‌شب (ژوئن)",
@@ -270,30 +305,35 @@
       west: "غرب",
       sunHidden: "خورشید زیر افق (شب قطبی)",
       sunMidnight: "خورشید نیمه‌شب — ۲۴ ساعته",
-      auroraTitle: "شفق قطبی، آسمان و قبله",
-      auroraDesc: "بررسی تاریکی قطبی و آسمان هارستاد. شماره ثبت: \u2066995 361 485\u2069.",
-      qiblaDesc: "زاویه قبله به سوی کعبه از مرکز نور هارستاد:",
+      kpLbl: "شاخص ژئومغناطیسی (NOAA Kp)",
+      skyLbl: "وضعیت آسمان هارستاد اکنون",
+      skyDark: "آسمان تاریک قطبی — ایده‌آل برای شفق",
+      skyTwilight: "گرگ‌ومیش — دید متوسط",
+      skyBright: "روز روشن / خورشید نیمه‌شب — شفق دیده نمی‌شود",
+      auHigh: "فعالیت بالای شفق قطبی بر فراز هارستاد!",
+      auMod: "شانس خوب مشاهده شفق در آسمان صاف",
+      auLow: "فعالیت آرام در حال حاضر",
+      auLoading: "در حال دریافت شاخص زنده Kp از NOAA...",
+      auOffline: "برآورد آفلاین (برای بروزرسانی کلیک کنید)",
+      auUpdated: "بروزرسانی",
+      btnRefreshAurora: "بروزرسانی زنده شفق قطبی",
+      btnYrAurora: "رادار شفق Yr.no هارستاد ↗",
+      btnNoaaRadar: "نقشه زنده NOAA ↗",
+      qiblaTitle: "جهت قبله از هارستاد",
+      qiblaDesc: "\u2066Strandgata 19\u2069 (\u2066995 361 485\u2069):",
       qiblaBtn: "باز کردن قطب‌نمای قبله",
-      emblemTitle: "اسطرلاب فلزی تاریخی طلاکوب",
-      emblemDesc: "اسطرلاب برنزی تیره با نقش طلایی سه‌بعدی و بارگذاری تنبل، سازگار با کاهش حرکت.",
-      seasonalTitle: "روز ملی ۱۷ مه و سال نو ۲۰۲۷",
-      btn17Mai: "پیش‌نمایش ۱۷ مه",
-      btnNewYear: "پیش‌نمایش سال نو",
-      btnResetTheme: "بازنشانی",
-      btnCard17Mai: "کارت ۱۷ مه",
-      btnCardNewYear: "کارت سال نو",
       phases: ["ماه نو (محاق)", "هلال افزاینده", "تربیع اول", "کوژ افزاینده", "ماه کامل (بدر)", "کوژ کاهنده", "تربیع آخر", "هلال کاهنده"],
       seasons: { polarNight: "شب قطبی", midnightSun: "خورشید نیمه‌شب", normal: "چرخه عادی خورشید", longDay: "شب‌های روشن قطبی" }
     },
     ps: {
-      title: "د هارسټاډ ستورپوهنه، 3D اسطرلاب او د لمر قوس",
-      moonTitle: "نن د سپوږمۍ پړاو او ۸ پړاوونه",
+      title: "د هارسټاډ ستورپوهنه — لمر، حقیقي سپوږمۍ او شفق قطبي (68.8° N)",
+      solarTitle: "د لمر تعاملي لاره — هارسټاډ",
+      moonTitle: "د نن سپوږمۍ او ۸ حقیقي پړاوونه",
+      auroraTitle: "ژوندی شفق قطبي او قبله — هارسټاډ",
       illum: "روښنایي",
       lunarAge: "د سپوږمۍ عمر",
       days: "ورځې",
-      solarTitle: "د لمر تعاملي لاره — هارسټاډ (68.8° N)",
       daylight: "د ورځې اوږدوالی",
-      night: "د شپې اوږدوالی",
       altitude: "لوړوالی",
       hourLbl: "د وخت سلایډر (۲۴ ساعته)",
       modeToday: "نن",
@@ -304,25 +344,31 @@
       west: "لوېدیځ",
       sunHidden: "لمر تر افق لاندې (قطبي شپه)",
       sunMidnight: "د نیمې شپې لمر — ۲۴ ساعته",
-      auroraTitle: "شفق قطبي، اسمان او قبله",
-      auroraDesc: "په هارسټاډ کې د شپې تیاره او اسمان. د ثبت شمېره: \u2066995 361 485\u2069.",
-      qiblaDesc: "له هارسټاډ مرکز څخه د مکې مکرمې لوری:",
+      kpLbl: "د NOAA Kp شاخص",
+      skyLbl: "اوس د هارسټاډ اسمان",
+      skyDark: "تیاره قطبي اسمان — د شفق لپاره غوره",
+      skyTwilight: "ماښام/سهار — منځنۍ لیدنه",
+      skyBright: "روښانه ورځ — اوس شفق نه لیدل کېږي",
+      auHigh: "په هارسټاډ کې د شفق قطبي لوړ چانس!",
+      auMod: "په صفا اسمان کې د شفق ښه چانس",
+      auLow: "اوس فعالیت ارام دی",
+      auLoading: "له NOAA څخه ژوندی Kp اخیستل کېږي...",
+      auOffline: "آفلاین اټکل (د تازه کولو لپاره کلیک وکړئ)",
+      auUpdated: "تازه شو",
+      btnRefreshAurora: "د شفق قطبي حالت اوس تازه کړئ",
+      btnYrAurora: "Yr.no شفق هارسټاډ ↗",
+      btnNoaaRadar: "د NOAA ژوندۍ نقشه ↗",
+      qiblaTitle: "له هارسټاډ څخه د قبلې لوری",
+      qiblaDesc: "\u2066Strandgata 19\u2069 (\u2066995 361 485\u2069):",
       qiblaBtn: "د قبلې قطب‌نما پرانیزئ",
-      emblemTitle: "په سرو زرو سینګار شوی تاریخي اسطرلاب",
-      emblemDesc: "تاریخي برونزي اسطرلاب د سرو زرو نقشونو سره — یوازې د اړتیا پر مهال لوډ کېږي.",
-      seasonalTitle: "ملي ورځ ۱۷ مه او نوی کال ۲۰۲۷",
-      btn17Mai: "د ۱۷ مې لیدنه",
-      btnNewYear: "د نوي کال لیدنه",
-      btnResetTheme: "بیا تنظیم",
-      btnCard17Mai: "د ۱۷ مې کارت",
-      btnCardNewYear: "د نوي کال کارت",
       phases: ["نوې سپوږمۍ", "مخ پر ودې هلال", "لومړۍ ربعه", "مخ پر بشپړېدو", "بشپړه سپوږمۍ", "مخ پر کمېدو", "وروستۍ ربعه", "کمېدونکی هلال"],
       seasons: { polarNight: "قطبي شپه", midnightSun: "د نیمې شپې لمر", normal: "عادي لمریز دوران", longDay: "روښانه قطبي شپې" }
     }
   };
 
-  let _simMode = "today"; // today | polar | midnight
-  let _simHour = null;    // null = current hour, or 0..23
+  let _simMode = "today";
+  let _simHour = null;
+  let _auroraCache = { kp: null, timeStr: "", fetchedAt: 0, loading: false, offline: false };
 
   function getUi(lang) {
     return ASTRO_I18N[lang] || ASTRO_I18N.nb;
@@ -370,35 +416,21 @@
     const ha = (effHour - 12) * 15 * Math.PI / 180;
     const sinAlt = Math.sin(latRad) * Math.sin(decl) + Math.cos(latRad) * Math.cos(decl) * Math.cos(ha);
     const altDeg = Math.asin(Math.max(-1, Math.min(1, sinAlt))) * 180 / Math.PI;
-    const t = Math.max(0.05, Math.min(0.95, effHour / 24));
+    const t = Math.max(0.06, Math.min(0.94, effHour / 24));
     const sunX = 24 + t * 272;
     const normAlt = Math.max(-1, Math.min(1, altDeg / 45));
     const aboveHorizon = seasonKey === "midnightSun" ? true : (seasonKey === "polarNight" ? false : altDeg >= 0);
-    const sunY = aboveHorizon ? (96 - Math.max(10, normAlt * 72)) : (102 + Math.min(18, Math.abs(normAlt) * 24));
+    const sunY = aboveHorizon ? (102 - Math.max(12, normAlt * 76)) : (108 + Math.min(20, Math.abs(normAlt) * 24));
     return { dayStr: fmt(dayMins), nightStr: fmt(nightMins), seasonKey, altDeg, effHour, sunX, sunY, aboveHorizon };
   }
 
-  function buildMoonSvg(frac, size) {
-    const sz = size || 72;
-    const waxing = frac <= 0.5;
-    const k = Math.cos(2 * Math.PI * frac);
-    const rx = Math.max(0.5, Math.abs(k) * 34);
-    const sweepOuter = waxing ? 1 : 0;
-    const sweepInner = (waxing ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0));
-    const pathD = `M 40 6 A 34 34 0 0 ${sweepOuter} 40 74 A ${rx.toFixed(1)} 34 0 0 ${sweepInner} 40 6 Z`;
-    return `<svg class="nks-moon-svg" viewBox="0 0 80 80" width="${sz}" height="${sz}" role="img" aria-hidden="true">
-      <circle cx="40" cy="40" r="34" fill="#0b2239" stroke="#c99738" stroke-width="2" />
-      <path d="${pathD}" fill="#f6dc9b" />
-    </svg>`;
-  }
-
   function buildInteractiveSunArcHtml(solar, ui) {
-    const sunSvgNode = solar.aboveHorizon
-      ? `<image href="images/sun-3d-gold.webp?v=${VER}" class="nks-sun-halo" x="${(solar.sunX - 22).toFixed(1)}" y="${(solar.sunY - 22).toFixed(1)}" width="44" height="44" preserveAspectRatio="xMidYMid meet" />`
-      : `<circle cx="${solar.sunX.toFixed(1)}" cy="${solar.sunY.toFixed(1)}" r="8" fill="rgba(201,151,56,0.35)" stroke="#f6dc9b" stroke-width="1.8" stroke-dasharray="3 2" />`;
+    const sunSize = solar.aboveHorizon ? 48 : 34;
+    const sunOp = solar.aboveHorizon ? "1" : "0.42";
+    const sunCls = solar.aboveHorizon ? "nks-sun-halo" : "nks-sun-sub-img";
     return `
       <div class="nks-sun-arc-box">
-        <svg class="nks-sun-arc-svg" viewBox="0 0 320 132" width="100%" height="132" role="img" aria-hidden="true">
+        <svg class="nks-sun-arc-svg" viewBox="0 0 320 144" width="100%" height="144" role="img" aria-hidden="true">
           <defs>
             <linearGradient id="nksModalSunGold" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#8a6110" />
@@ -406,10 +438,10 @@
               <stop offset="100%" stop-color="#8a6110" />
             </linearGradient>
           </defs>
-          <path d="M 24 96 Q 160 -10 296 96" fill="none" stroke="url(#nksModalSunGold)" stroke-width="2.4" />
-          <path d="M 24 96 Q 160 128 296 96" fill="none" stroke="rgba(227,185,99,0.45)" stroke-width="1.5" stroke-dasharray="5 4" />
-          <line x1="12" y1="96" x2="308" y2="96" stroke="rgba(246,220,155,0.5)" stroke-width="1.4" />
-          ${sunSvgNode}
+          <path d="M 24 102 Q 160 -12 296 102" fill="none" stroke="url(#nksModalSunGold)" stroke-width="2.4" />
+          <path d="M 24 102 Q 160 138 296 102" fill="none" stroke="rgba(227,185,99,0.45)" stroke-width="1.5" stroke-dasharray="5 4" />
+          <line x1="12" y1="102" x2="308" y2="102" stroke="rgba(246,220,155,0.55)" stroke-width="1.4" />
+          <image href="images/sun-3d-gold.webp?v=${VER}" class="${sunCls}" x="${(solar.sunX - sunSize / 2).toFixed(1)}" y="${(solar.sunY - sunSize / 2).toFixed(1)}" width="${sunSize}" height="${sunSize}" opacity="${sunOp}" preserveAspectRatio="xMidYMid meet" />
         </svg>
         <div class="nks-arc-labels">
           <span>${U.escapeHtml(ui.east)}</span>
@@ -419,14 +451,85 @@
       </div>`;
   }
 
-  function setPreviewTheme(themeName) {
-    if (typeof window.NKS_APPLY_CIVIC_THEME === "function") {
-      window.NKS_APPLY_CIVIC_THEME(themeName || "");
+  function renderAuroraStatusBox(ui, liveSolar) {
+    const box = document.getElementById("nks-aurora-status-box");
+    if (!box) return;
+    const skyKey = liveSolar.altDeg <= -6 ? "dark" : (liveSolar.altDeg <= 0 ? "twilight" : "bright");
+    const skyTxt = skyKey === "dark" ? ui.skyDark : (skyKey === "twilight" ? ui.skyTwilight : ui.skyBright);
+
+    if (_auroraCache.loading) {
+      box.innerHTML = `<div class="nks-au-pill is-loading">⏳ ${U.escapeHtml(ui.auLoading)}</div>`;
       return;
     }
-    const html = document.documentElement;
-    if (!themeName) html.removeAttribute("data-nks-holiday-preview");
-    else html.setAttribute("data-nks-holiday-preview", themeName);
+
+    const kpVal = typeof _auroraCache.kp === "number" ? _auroraCache.kp : 2.3;
+    const isHigh = kpVal >= 4.0 && skyKey !== "bright";
+    const isMod = kpVal >= 2.3 && kpVal < 4.0 && skyKey !== "bright";
+    const pillCls = isHigh ? "is-high" : (isMod ? "is-mod" : "is-low");
+    const verdict = skyKey === "bright" ? ui.skyBright : (isHigh ? ui.auHigh : (isMod ? ui.auMod : ui.auLow));
+    const stampTxt = _auroraCache.offline
+      ? ui.auOffline
+      : (_auroraCache.timeStr ? `${ui.auUpdated}: ${_auroraCache.timeStr}` : "");
+
+    box.innerHTML = `
+      <div class="nks-au-pill ${pillCls}">
+        <span class="nks-au-kp" dir="ltr">Kp ${kpVal.toFixed(1)}</span>
+        <span class="nks-au-verdict">${U.escapeHtml(verdict)}</span>
+      </div>
+      <div class="nks-au-meta">
+        <div><strong>${U.escapeHtml(ui.skyLbl)}:</strong> ${U.escapeHtml(skyTxt)}</div>
+        ${stampTxt ? `<div class="nks-au-stamp">${U.escapeHtml(stampTxt)}</div>` : ""}
+      </div>`;
+  }
+
+  async function fetchLiveAuroraKp(force) {
+    const nowMs = Date.now();
+    if (!force && _auroraCache.kp !== null && (nowMs - _auroraCache.fetchedAt) < 10 * 60 * 1000) {
+      return;
+    }
+    _auroraCache.loading = true;
+    _auroraCache.offline = false;
+    const ui = getUi(B.getLang());
+    const liveSolar = computeHarstadSolarSim("today", null);
+    renderAuroraStatusBox(ui, liveSolar);
+
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 5500) : null;
+    try {
+      const resp = await fetch("https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json", ctrl ? { signal: ctrl.signal } : undefined);
+      if (!resp.ok) throw new Error("NOAA HTTP " + resp.status);
+      const rows = await resp.json();
+      let latestKp = null;
+      if (Array.isArray(rows) && rows.length > 1) {
+        for (let i = rows.length - 1; i >= 1; i--) {
+          const val = parseFloat(rows[i] && rows[i][1]);
+          if (Number.isFinite(val)) {
+            latestKp = val;
+            break;
+          }
+        }
+      }
+      if (latestKp === null) throw new Error("No numeric Kp");
+      const nowD = new Date();
+      _auroraCache = {
+        kp: latestKp,
+        timeStr: `${String(nowD.getHours()).padStart(2, "0")}:${String(nowD.getMinutes()).padStart(2, "0")}`,
+        fetchedAt: Date.now(),
+        loading: false,
+        offline: false
+      };
+    } catch {
+      _auroraCache = {
+        kp: _auroraCache.kp !== null ? _auroraCache.kp : 2.3,
+        timeStr: "",
+        fetchedAt: Date.now(),
+        loading: false,
+        offline: true
+      };
+    } finally {
+      if (timer) clearTimeout(timer);
+      renderAuroraStatusBox(getUi(B.getLang()), computeHarstadSolarSim("today", null));
+    }
   }
 
   function renderAstronomyModal() {
@@ -435,32 +538,33 @@
     if (!body) return;
     const lang = B.getLang();
     const ui = getUi(lang);
-    const vis = (S.get().visibility) || {};
     if (titleEl) titleEl.textContent = ui.title;
 
     const now = new Date();
     const moon = computeLunarMetrics(now);
     const curHour = typeof _simHour === "number" ? _simHour : now.getHours();
     const solar = computeHarstadSolarSim(_simMode, curHour);
+    const liveSolar = computeHarstadSolarSim("today", null);
     const phaseName = (ui.phases && ui.phases[moon.phaseIdx]) || "";
     const seasonLbl = (ui.seasons && ui.seasons[solar.seasonKey]) || "";
     const sunStateNote = solar.seasonKey === "polarNight"
       ? ui.sunHidden
       : (solar.seasonKey === "midnightSun" ? ui.sunMidnight : seasonLbl);
-    const showEmblem = vis.andalusEmblem !== false;
 
     const allPhasesHtml = (ui.phases || []).map((pName, idx) => {
-      const f = idx / 8;
       const active = idx === moon.phaseIdx ? " is-current" : "";
-      return `<div class="nks-moon-mini${active}">${buildMoonSvg(f, 34)}<span>${U.escapeHtml(pName)}</span></div>`;
+      return `<div class="nks-moon-mini${active}">
+        <img src="images/moon-phase-${idx}.webp?v=${VER}" class="nks-moon-photo-mini" alt="${U.escapeHtml(pName)}" width="42" height="42" loading="lazy" decoding="async" />
+        <span>${U.escapeHtml(pName)}</span>
+      </div>`;
     }).join("");
 
     const hourStr = `${String(Math.floor(curHour)).padStart(2, "0")}:00`;
 
     body.innerHTML = `
-      <div class="nks-astro-grid">
-        <section class="nks-astro-card">
-          <h4>☀️ ${U.escapeHtml(ui.solarTitle)}</h4>
+      <div class="nks-astro-grid-3">
+        <section class="nks-astro-card nks-astro-panel">
+          <h4 class="nks-astro-panel-title">☀️ ${U.escapeHtml(ui.solarTitle)}</h4>
           <div class="nks-astro-mode-pills" role="group">
             <button type="button" class="btn btn-sm ${_simMode === "today" ? "btn-primary" : "btn-outline"}" data-astro-mode="today">${U.escapeHtml(ui.modeToday)}</button>
             <button type="button" class="btn btn-sm ${_simMode === "polar" ? "btn-primary" : "btn-outline"}" data-astro-mode="polar">${U.escapeHtml(ui.modePolar)}</button>
@@ -484,10 +588,10 @@
           </div>
         </section>
 
-        <section class="nks-astro-card">
-          <h4>🌙 ${U.escapeHtml(ui.moonTitle)}</h4>
-          <div class="nks-astro-moon-row">
-            ${buildMoonSvg(moon.frac, 72)}
+        <section class="nks-astro-card nks-astro-panel">
+          <h4 class="nks-astro-panel-title">🌙 ${U.escapeHtml(ui.moonTitle)}</h4>
+          <div class="nks-astro-moon-hero">
+            <img src="images/moon-phase-${moon.phaseIdx}.webp?v=${VER}" class="nks-moon-photo-lg" alt="${U.escapeHtml(phaseName)}" width="112" height="112" loading="lazy" decoding="async" />
             <div class="nks-astro-stats">
               <div class="nks-astro-phase-name">${U.escapeHtml(phaseName)}</div>
               <div>${U.escapeHtml(ui.illum)}: <bdi dir="ltr" class="nks-ltr-iso"><strong>${moon.illumPct}%</strong></bdi></div>
@@ -497,39 +601,26 @@
           <div class="nks-moon-strip">${allPhasesHtml}</div>
         </section>
 
-        ${showEmblem ? `
-        <section class="nks-astro-card nks-astro-emblem-card">
-          <h4>✨ ${U.escapeHtml(ui.emblemTitle)}</h4>
-          <div class="nks-andalus-stage nks-astro-3d-stage">
-            <img src="images/astrolabe-metal-gold.webp?v=${VER}" class="nks-andalus-svg nks-astrolabe-3d-img" alt="" width="148" height="148" loading="lazy" decoding="async" />
+        <section class="nks-astro-card nks-astro-panel">
+          <h4 class="nks-astro-panel-title">🌌 ${U.escapeHtml(ui.auroraTitle)}</h4>
+          <div class="nks-au-kicker">${U.escapeHtml(ui.kpLbl)}</div>
+          <div id="nks-aurora-status-box"></div>
+          <div class="nks-au-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-astro-refresh-aurora">🔄 ${U.escapeHtml(ui.btnRefreshAurora)}</button>
+            <a href="https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/1-291568/Norge/Troms/Harstad/Harstad" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn btn-outline btn-sm">${U.escapeHtml(ui.btnYrAurora)}</a>
+            <a href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn btn-outline btn-sm">${U.escapeHtml(ui.btnNoaaRadar)}</a>
           </div>
-          <p class="nks-astro-desc">${U.escapeHtml(ui.emblemDesc)}</p>
-        </section>` : ""}
-
-        <section class="nks-astro-card">
-          <h4>🌌 ${U.escapeHtml(ui.auroraTitle)}</h4>
-          <p class="nks-astro-desc">${U.escapeHtml(ui.auroraDesc)}</p>
-          <p class="nks-astro-desc">${U.escapeHtml(ui.qiblaDesc)} <bdi dir="ltr" class="nks-ltr-iso"><strong>146° SE</strong></bdi></p>
-          <button type="button" class="btn btn-gold btn-sm" id="btn-astro-open-qibla">🧭 ${U.escapeHtml(ui.qiblaBtn)}</button>
-        </section>
-
-        <section class="nks-astro-card">
-          <div class="nks-seasonal-card-head">
-            <img src="images/badge-17mai-gold.webp?v=${VER}" class="nks-badge-17mai-mini" alt="" width="44" height="44" loading="lazy" decoding="async" />
-            <h4>${U.escapeHtml(ui.seasonalTitle)}</h4>
-          </div>
-          <div class="nks-theme-preview-actions">
-            <button type="button" class="btn btn-outline btn-sm" data-nks-preview-theme="national-17mai">${U.escapeHtml(ui.btn17Mai)}</button>
-            <button type="button" class="btn btn-outline btn-sm" data-nks-preview-theme="new-year-gold">${U.escapeHtml(ui.btnNewYear)}</button>
-            <button type="button" class="btn btn-sm" data-nks-preview-theme="">${U.escapeHtml(ui.btnResetTheme)}</button>
-          </div>
-          <div class="nks-theme-preview-actions">
-            <button type="button" class="btn btn-primary btn-sm" data-nks-open-studio="national_17mai">🇳🇴 ${U.escapeHtml(ui.btnCard17Mai)}</button>
-            <button type="button" class="btn btn-gold btn-sm" data-nks-open-studio="new_year">✨ ${U.escapeHtml(ui.btnCardNewYear)}</button>
+          <div class="nks-astro-qibla-box">
+            <div class="nks-astro-qibla-head">🧭 ${U.escapeHtml(ui.qiblaTitle)}</div>
+            <p class="nks-astro-desc">${U.escapeHtml(ui.qiblaDesc)} <bdi dir="ltr" class="nks-ltr-iso"><strong>146° SE</strong></bdi></p>
+            <button type="button" class="btn btn-gold btn-sm" id="btn-astro-open-qibla">🧭 ${U.escapeHtml(ui.qiblaBtn)}</button>
           </div>
         </section>
       </div>
     `;
+
+    renderAuroraStatusBox(ui, liveSolar);
+    fetchLiveAuroraKp(false);
 
     body.querySelectorAll("[data-astro-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -558,6 +649,11 @@
       });
     }
 
+    const refAuBtn = document.getElementById("btn-astro-refresh-aurora");
+    if (refAuBtn) {
+      refAuBtn.addEventListener("click", () => fetchLiveAuroraKp(true));
+    }
+
     const qBtn = document.getElementById("btn-astro-open-qibla");
     if (qBtn) {
       qBtn.addEventListener("click", () => {
@@ -567,24 +663,6 @@
         if (mosqTrigger) mosqTrigger.click();
       });
     }
-
-    body.querySelectorAll("[data-nks-preview-theme]").forEach((btn) => {
-      btn.addEventListener("click", () => setPreviewTheme(btn.getAttribute("data-nks-preview-theme") || ""));
-    });
-
-    body.querySelectorAll("[data-nks-open-studio]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const occ = btn.getAttribute("data-nks-open-studio") || "national_17mai";
-        const mAst = document.getElementById("modal-astronomy");
-        if (mAst) mAst.classList.remove("open");
-        if (typeof window.NKS_OPEN_GREETING_STUDIO === "function") {
-          window.NKS_OPEN_GREETING_STUDIO(occ);
-        } else if (B && typeof B.openModal === "function") {
-          window.__NKS_PENDING_STUDIO_OCC = occ;
-          B.openModal("modal-greeting-studio");
-        }
-      });
-    });
   }
 
   window.__NKS_MOD_ASTRONOMY = {
