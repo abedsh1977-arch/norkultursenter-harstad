@@ -587,7 +587,7 @@
             : `<span class="adm-u-269">⚠️ ${escapeHtml(tAdm("needs15Confirm"))}</span>`)
         : "";
       return `
-        <tr style="${editingMemberId === m.id ? "background:#fef9c3;" : ""}">
+        <tr class="${editingMemberId === m.id ? "adm-row-hl" : ""}">
           <td><strong>${escapeHtml(m.firstName)} ${escapeHtml(m.lastName)}</strong><br/>${badge15}</td>
           <td dir="ltr" class="adm-u-017"><span class="fnr-mask-val" data-fnr-full="${escapeHtml(m.fnr)}" data-fnr-masked="1">${escapeHtml(String(m.fnr || "").length >= 6 ? String(m.fnr).slice(0, 6) + " •••••" : "••••••")}</span> <button type="button" class="btn btn-outline btn-sm btn-toggle-fnr adm-u-270" title="GDPR: Vis / Skjul">👁️</button></td>
           <td>${escapeHtml(m.nationality || "—")}</td>
@@ -624,7 +624,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" class="adm-u-008" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=12.23" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=12.24" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -1176,7 +1176,7 @@
     ];
 
     const pillarCardsEditor = (cs.pillars || []).map((pl, idx) => `
-      <div style="border:1.5px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;background:${pl.visible !== false ? "#ffffff" : "#f8fafc"};opacity:${pl.visible !== false ? "1" : "0.75"};">
+      <div class="adm-pillar-card ${pl.visible !== false ? "" : "is-dim"}">
         <div class="adm-u-284">
           <strong class="adm-u-285">
             <img src="${escapeHtml(pl.icon || "images/icon-about.png")}" class="adm-u-286" />
@@ -1700,7 +1700,7 @@
             ];
             const rawCur = Array.isArray(mr.currentPhotos) ? mr.currentPhotos : defCurPhotos;
             const curPhotos = rawCur.map((e) => typeof e === "string" ? { url: e, caption: "" } : (e && e.url ? { url: e.url, caption: e.caption || "" } : null)).filter(Boolean);
-            const cmpPreview = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=12.23";
+            const cmpPreview = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=12.24";
             return `
               <div id="adm-sec-mosque-current-media" class="adm-u-303">
                 <h5 class="adm-u-027">${escapeHtml(MC9.head)}</h5>
@@ -1967,7 +1967,7 @@
             if (stP) {
               stP.className = "alert-box alert-info";
               stP.style.display = "block";
-              stP.innerHTML = `<div class="adm-up-prog-wrap"><span>☁️ ${escapeHtml(f.name)}</span><strong dir="ltr">${pct}%</strong><div class="adm-up-prog-bar"><div style="width:${pct}%;"></div></div></div>`;
+              stP.innerHTML = `<div class="adm-up-prog-wrap"><span>☁️ ${escapeHtml(f.name)}</span><strong dir="ltr">${pct}%</strong><div class="adm-up-prog-bar"><div data-adm-w="${pct}"></div></div></div>`;
             }
           });
           mr.planPdfName = f.name;
@@ -2253,7 +2253,7 @@
         .slice()
         .sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0) || String(b.date || "").localeCompare(String(a.date || "")))
         .map(d => `
-          <tr style="${d.visible === false ? "opacity:0.55;background:#f8fafc;" : ""}">
+          <tr class="${d.visible === false ? "adm-row-dim-alt" : ""}">
             ${hasPermission("adm-display") ? `<td class="adm-u-020"><input type="checkbox" class="adm-vis-chk adm-vis-aa-chk" data-id="${escapeHtml(d.id)}" ${d.visible !== false ? "checked" : ""} title="👁️" /></td>` : ""}
             <td class="adm-u-229">${escapeHtml(d.year || "")}</td>
             <td>${escapeHtml(catMap[d.category] || d.category || "")}</td>
@@ -2343,7 +2343,7 @@
           draftArchivePdfUrl = await uploadMediaToCloudOrKeep(e2.target.result, "archive_pdf", f.name, (pct) => {
             if (infoEl) {
               infoEl.style.color = "var(--andalus-deep)";
-              infoEl.innerHTML = `<div class="adm-up-prog-wrap"><span>☁️ ${escapeHtml(f.name)}</span><strong dir="ltr">${pct}%</strong><div class="adm-up-prog-bar"><div style="width:${pct}%;"></div></div></div>`;
+              infoEl.innerHTML = `<div class="adm-up-prog-wrap"><span>☁️ ${escapeHtml(f.name)}</span><strong dir="ltr">${pct}%</strong><div class="adm-up-prog-bar"><div data-adm-w="${pct}"></div></div></div>`;
             }
           });
           draftArchivePdfName = f.name;

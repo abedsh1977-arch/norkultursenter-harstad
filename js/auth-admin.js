@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "12.23";
+  window.__NKS_VER_AUTH = "12.24";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -3066,7 +3066,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=12.23" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=12.24" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3807,7 +3807,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=12.23";
+      lnk.href = "css/admin-panel.css?v=12.24";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3818,13 +3818,13 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=12.23")
+          : loadScript("js/firebase-cloud-ext.js?v=12.24")
       );
     };
     // Load cloud storage extension in parallel WITHOUT blocking Admin Panel paint!
     loadCloudExt().catch(() => {});
-    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.23");
-    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.23")).then((okPanel) => {
+    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.24");
+    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.24")).then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;
@@ -4640,7 +4640,7 @@
     }
   };
 
-  /* v12.23 Principal: Unified Luxury Greeting/Condolence Card Renderer + Quick Preview + Weak-Network Compression */
+  /* v12.24 Principal: Unified Luxury Greeting/Condolence Card Renderer + Quick Preview + Weak-Network Compression */
   const NKS_CARD_PREVIEW_UI_9 = {
     nb: { previewTitle: "Forhåndsvisning av kort", send: "📤 Send / Del kort", cancel: "Avbryt", saved: "✅ Kortet er klart!" },
     en: { previewTitle: "Card Quick Preview", send: "📤 Send / Share Card", cancel: "Cancel", saved: "✅ Card ready!" },
@@ -4750,7 +4750,7 @@
     const badge = String((opts && opts.badge) || "").replace(/^[\s\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+/u, "").trim();
     const condLine = String((opts && opts.condLine) || "");
     const dateStr = String((opts && opts.date) || "");
-    const logoUrl = String((opts && opts.logoUrl) || "images/logo-main.png?v=12.23");
+    const logoUrl = String((opts && opts.logoUrl) || "images/logo-main.png?v=12.24");
     const brandName = String((opts && opts.brandName) || "Nor Kultursenter");
 
     if (document.fonts && document.fonts.ready) {

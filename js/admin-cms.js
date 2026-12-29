@@ -276,7 +276,7 @@
             <thead><tr><th>👁️</th><th>${esc(tC("stName"))}</th><th>${esc(tC("stDesc"))}</th><th>⚙️</th></tr></thead>
             <tbody>
               ${allStores.map(st => `
-                <tr style="${st.hidden ? "opacity:0.52;" : ""}">
+                <tr class="${st.hidden ? "adm-row-dim" : ""}">
                   <td class="adm-u-020"><input type="checkbox" class="cms-ws-vis" data-id="${esc(st.id)}" data-bi="${st.isBuiltin ? "1" : "0"}" ${!st.hidden ? "checked" : ""} /></td>
                   <td><strong>${esc(st.icon || "🛒")} ${esc(st.name)}</strong> ${st.hasOverride ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}<br/><small dir="ltr" class="adm-u-016">${esc(st.url)}</small></td>
                   <td class="adm-u-254">${esc(pickLang(st.desc, lang))}</td>
@@ -475,7 +475,7 @@
             <thead><tr><th>👁️</th><th>${esc(tC("hgTitle"))}</th><th>${esc(tC("hgDesc"))}</th><th>⚙️</th></tr></thead>
             <tbody>
               ${items.map(it => `
-                <tr style="${it.hidden ? "opacity:0.52;" : ""}">
+                <tr class="${it.hidden ? "adm-row-dim" : ""}">
                   <td class="adm-u-020"><input type="checkbox" class="cms-hg-vis" data-key="${esc(it.key)}" data-bi="${it.isBuiltin ? "1" : "0"}" ${!it.hidden ? "checked" : ""} /></td>
                   <td class="adm-u-021"><strong>${esc(it.title)}</strong> ${it.hasOverride ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}<br/><small class="adm-u-016">${esc(it.badge || "")}</small></td>
                   <td class="adm-u-182">${esc(it.desc)}</td>
@@ -672,7 +672,7 @@
             <thead><tr><th>👁️</th><th>#</th><th>${esc(tC("hgTitle"))}</th><th>⚙️</th></tr></thead>
             <tbody>
               ${list.map(e => `
-                <tr style="${e.hidden ? "opacity:0.52;" : ""}">
+                <tr class="${e.hidden ? "adm-row-dim" : ""}">
                   <td class="adm-u-020"><input type="checkbox" class="cms-e-vis" data-id="${esc(e.id)}" ${!e.hidden ? "checked" : ""} /></td>
                   <td><code>${esc(e.cat)}</code></td>
                   <td class="adm-u-235"><strong>${esc(e.icon || "📘")} ${esc(pickLang(e.title, lang))}</strong> ${e.hasOverride ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}</td>
@@ -710,7 +710,7 @@
             <thead><tr><th>👁️</th><th>${esc(tC("enumCode"))}</th><th>${esc(tC("enumStatus"))}</th><th>${esc(tC("enumInfo"))}</th><th>⚙️</th></tr></thead>
             <tbody>
               ${allEnums.map(en => `
-                <tr style="${en.hidden ? "opacity:0.52;" : ""}">
+                <tr class="${en.hidden ? "adm-row-dim" : ""}">
                   <td class="adm-u-020"><input type="checkbox" class="cms-en-vis" data-key="${esc(en.key)}" data-bi="${en.isBuiltin ? "1" : "0"}" ${!en.hidden ? "checked" : ""} /></td>
                   <td><strong>${esc(en.code)}</strong> ${en.hasOverride ? `<span class="cms-custom-pill">${esc(tC("customBadge"))}</span>` : ""}</td>
                   <td>${en.status === "halal" ? esc(tC("stHalal")) : (en.status === "avoid" ? esc(tC("stAvoid")) : esc(tC("stCheck")))}</td>
@@ -1101,7 +1101,7 @@
     }
 
     const safeUrl = core().safeMediaUrl || ((x) => x);
-    const curLogo = cms.brandLogo ? safeUrl(cms.brandLogo) : "images/logo-main.png?v=12.23";
+    const curLogo = cms.brandLogo ? safeUrl(cms.brandLogo) : "images/logo-main.png?v=12.24";
     const privDef = (window.NKS_PRIVACY_HTML && (window.NKS_PRIVACY_HTML[lang] || window.NKS_PRIVACY_HTML.nb)) || "";
     const privCur = (cms.privacyHtml && pickLang(cms.privacyHtml, lang)) || privDef;
     const hasPrivOv = Boolean(cms.privacyHtml && Object.keys(cms.privacyHtml).length);

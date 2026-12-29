@@ -1971,7 +1971,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 
 
 /* ==========================================================================
-   v12.23 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
+   v12.24 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
    1. Desktop Quick-Icons placed cleanly inside .hero-right-col below #wisdom-card
    2. Enlarged Mobile Quick-Icons (56px), inline button icons (20px) & 2-col layout
    3. Greeting Studio Mobile Fix (flex-wrap, 3-col cards, fullscreen btn below frame)
@@ -2218,6 +2218,41 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
     height: 44px !important;
     min-height: 44px !important;
     font-size: 0.82rem !important;
+  }
+}
+
+/* v12.24 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
+.nks-utility-strip-wrap.is-in-hero-col {
+  width: 100% !important;
+  padding: 6px 0 0 !important;
+  margin-top: 2px !important;
+  background: transparent !important;
+}
+.nks-utility-strip-wrap.is-in-hero-col #section-currency-bar.currency-strip-row {
+  width: 100% !important;
+  padding: 2px 0 0 !important;
+  gap: 8px !important;
+  justify-content: space-between !important;
+}
+.nks-utility-strip-wrap.is-in-hero-col .currency-pill,
+.nks-utility-strip-wrap.is-in-hero-col .fuel-pill {
+  flex: 1 1 auto !important;
+  min-height: 40px !important;
+  padding: 6px 12px !important;
+  font-size: 0.78rem !important;
+  justify-content: center !important;
+}
+@media (max-width: 680px) {
+  .nks-utility-strip-wrap.is-in-hero-col #section-currency-bar.currency-strip-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 7px !important;
+  }
+  .nks-utility-strip-wrap.is-in-hero-col .currency-pill,
+  .nks-utility-strip-wrap.is-in-hero-col .fuel-pill {
+    width: 100% !important;
+    min-height: 44px !important;
+    font-size: 0.8rem !important;
   }
 }
 

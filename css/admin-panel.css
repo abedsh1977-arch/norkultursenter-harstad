@@ -471,7 +471,7 @@
 .adm-perf-mig-btn:disabled { opacity: 0.65; cursor: wait; }
 
 /* ==========================================================================
-   v12.23 ADMIN CSP UTILITY CLASSES (Migrated from static inline styles)
+   v12.24 ADMIN CSP UTILITY CLASSES (Migrated from static inline styles)
    ========================================================================== */
 .adm-u-001{font-weight:700;color:#1d4e89}
 .adm-u-002{font-size:0.78rem;color:#b45309}
@@ -876,3 +876,30 @@
 .adm-u-401{display:flex;gap:8px}
 .adm-u-402{display:flex;align-items:center;gap:8px}
 .adm-u-403{width:150px;height:94px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
+
+/* v12.24 Admin Dynamic State Classes (0 inline style="..." across all 5 Admin JS files!) */
+.adm-row-dim{opacity:0.55}
+.adm-row-dim-alt{opacity:0.55;background:#f8fafc}
+.adm-row-dep{background:#f8fafc}
+.adm-row-hl{background:#fef9c3}
+.adm-row-imp{background:#fff5f5}
+.adm-col-dep{text-align:center;font-weight:800;color:#0f4c5c}
+.adm-col-reg{text-align:center;font-weight:800;color:#0b2239}
+.adm-disp-msg{margin-bottom:10px;font-weight:700}
+.adm-disp-msg.is-shown{display:block}
+.adm-disp-msg.is-hidden{display:none}
+.adm-chk-box{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1.5px solid var(--border);border-radius:10px;background:#fff;cursor:pointer;font-weight:700;font-size:0.84rem}
+.adm-chk-box.is-checked{border-color:var(--andalus-royal);background:#eff6ff}
+.adm-edit-panel{border:1.5px solid #cbd7e6;border-radius:12px;padding:14px;background:#f8fbff;margin-bottom:18px}
+.adm-edit-panel.is-editing{border-color:var(--gold);background:#fdfaf3}
+.adm-pillar-card{border:1.5px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;background:#ffffff;opacity:1}
+.adm-pillar-card.is-dim{background:#f8fafc;opacity:0.75}
+.adm-det-sm{border:1px solid var(--border);border-radius:10px;padding:9px;margin-bottom:7px;background:#fff}
+.adm-det-md{border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;background:#fff}
+.adm-det-sm.is-cur,.adm-det-md.is-cur{background:#f7fbff}
+.adm-imp-txt{color:#c81e1e;font-weight:400}
+.adm-gal-tag{font-size:0.7rem;padding:1px 6px;border-radius:99px;font-weight:800;background:#e0f2fe;color:#075985}
+.adm-gal-tag.is-hidden{background:#fee2e2;color:#991b1b}
+.adm-gal-dim{opacity:0.58}
+.adm-gal-editing{outline:2px solid var(--gold)}
+.adm-top-bar-box{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:6px 0 10px;font-size:0.8rem;padding:8px 12px}

@@ -150,7 +150,7 @@
     const dealRows = dealsList.map(d => {
       const isExp = Boolean(d && d.active !== false && typeof d.endDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.endDate) && d.endDate < todayIsoDeals);
       return `
-      <tr style="${(d.visible === false || d.active === false) ? "opacity:0.55;" : ""}">
+      <tr class="${(d.visible === false || d.active === false) ? "adm-row-dim" : ""}">
         <td class="adm-u-012">
           ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-dl-chk adm-u-013" data-id="${d.id}" ${d.visible !== false && d.active !== false ? "checked" : ""} title="${escapeHtml(tMain("visToggleTitle") || "")}" />` : ""}
           <strong>${escapeHtml(d.storeName || "")}</strong>${d.badge ? ` <span class="adm-u-014">${escapeHtml(d.badge)}</span>` : ""}${isExp ? ` <span class="adm-u-015">${escapeHtml(dlExpUi.badge)}</span>` : ""}
@@ -353,7 +353,7 @@
     };
     const CML = CT_MAIL_LS_ADM[lang] || CT_MAIL_LS_ADM.nb;
     const lsRows = customLeisure.map(ls => `
-      <tr style="${ls.visible === false ? "opacity:0.55;" : ""}">
+      <tr class="${ls.visible === false ? "adm-row-dim" : ""}">
         <td class="adm-u-012">
           ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-ls-chk adm-u-018" data-id="${ls.id}" ${ls.visible !== false ? "checked" : ""} title="👁️" />` : ""}
           <strong>${escapeHtml(ls.name || "")}</strong>${ls.address ? `<br/><small class="adm-u-016">${escapeHtml(ls.address)}</small>` : ""}
@@ -572,7 +572,7 @@
     const RE = REC_ENC_ADM[lang] || REC_ENC_ADM.nb;
     const encUiCats = (window.NKS_ENCYCLOPEDIA_UI && window.NKS_ENCYCLOPEDIA_UI[lang] && window.NKS_ENCYCLOPEDIA_UI[lang].cats) || { foundations: "Foundations & Tawhid", north_norway: "Nord-Norge", islam_pillars: "Islam", iman_pillars: "Iman", worship: "Worship", family_ethics: "Family" };
     const encRows = customEncList.map(e => `
-      <tr style="${e.visible === false ? "opacity:0.55;" : ""}">
+      <tr class="${e.visible === false ? "adm-row-dim" : ""}">
         <td class="adm-u-019">
           ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-enc-chk adm-u-018" data-id="${e.id}" ${e.visible !== false ? "checked" : ""} title="👁️" />` : ""}
           <strong>${escapeHtml(pickLang(e.title, lang))}</strong>
@@ -611,7 +611,7 @@
     }).join("");
 
     const halalRows = halalList.map(h => `
-      <tr style="${h.visible === false ? "opacity:0.55;" : ""}">
+      <tr class="${h.visible === false ? "adm-row-dim" : ""}">
         <td class="adm-u-021">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-hl-chk adm-u-018" data-id="${h.id}" ${h.visible !== false ? "checked" : ""} title="👁️" />` : ""}<strong>${escapeHtml(h.name)}</strong><br/><small class="adm-u-016">${escapeHtml(h.address || "")}</small></td>
         <td>${escapeHtml(h.type === "restaurant" ? CTA.hTypeRes : (h.type === "other" ? CTA.hTypeOth : CTA.hTypeGro))}</td>
         <td class="adm-u-017">
@@ -624,10 +624,10 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=12.23" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=12.24" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
-      <tr style="${b.visible === false ? "opacity:0.55;" : (isDep ? "background:#f8fafc;" : "")}">
-        <td style="text-align:center;font-weight:800;color:${isDep ? "#0f4c5c" : "#0b2239"};" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
+      <tr class="${b.visible === false ? "adm-row-dim" : (isDep ? "adm-row-dep" : "")}">
+        <td class="${isDep ? "adm-col-dep" : "adm-col-reg"}" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
         <td>${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-bd-chk adm-u-018" data-id="${b.id}" ${b.visible !== false ? "checked" : ""} title="👁️" />` : ""}<strong>${escapeHtml(pickLang(b.name, lang))}</strong> <span class="board-type-pill ${isDep ? "is-deputy" : "is-regular"} adm-u-022">${_admIco3d(isDep ? "dsb-shield" : "member")}<span>${escapeHtml(ext9(isDep ? "bmDepTag" : "bmRegTag", lang))}</span></span></td>
         <td>${escapeHtml(pickLang(b.roleBadge, lang))}${(() => { const cm = b.committeeKey ? getBoardCommitteeByKey(b.committeeKey) : null; return cm ? `<div class="adm-u-023"><span class="adm-u-024">${_admIco3d(cm.iconKey || "bylaws")}<span>${cm.num}. ${escapeHtml(pickLang(cm.name, lang))}</span></span></div>` : ""; })()}</td>
         <td dir="ltr">${escapeHtml(b.email)}</td>
@@ -662,7 +662,7 @@
       ku: { all: "📋 Hemû (13)", fin: "💰 Darayî, Alîkarî & Zekat", svc: "🏪 Xizmetên Harstad, Daxistin & Sotemenî", core: "⚙️ Mîhengên Bingehîn, E-peyam & Lijne", expAll: "📂 Hemûyan Veke", colAll: "📁 Hemûyan Bigire" }
     };
     const SN = SET_NAV_9[lang] || SET_NAV_9.nb;
-    const _sgShow = (g) => (getAdmSettingsGroup() === "all" || getAdmSettingsGroup() === g) ? "" : ' style="display:none;"';
+    const _sgShow = (g) => (getAdmSettingsGroup() === "all" || getAdmSettingsGroup() === g) ? "" : " hidden";
 
     box.innerHTML = `
       <div class="adm-set-nav-bar" role="navigation" aria-label="Settings Sections">
@@ -877,7 +877,7 @@
                   ].map(([val, c1, c2, acc, lbl]) => {
                     const isAct = (rt.siteTheme || "off") === val;
                     return `<button type="button" class="adm-th-swatch ${isAct ? "is-active" : ""}" data-sw-theme="${val}" aria-pressed="${isAct ? "true" : "false"}">
-                      <span class="ats-chip" style="background:linear-gradient(135deg,${c1} 0%,${c2} 100%);border-color:${acc};"><i style="background:${acc};"></i></span>
+                      <span class="ats-chip" data-adm-c1="${c1}" data-adm-c2="${c2}" data-adm-acc="${acc}"><i data-adm-dot="${acc}"></i></span>
                       <span class="ats-lbl">${escapeHtml(lbl)}</span>
                     </button>`;
                   }).join("")}
@@ -951,7 +951,7 @@
                 <div class="adm-ram-icon-picker" id="set-ram-icon-picker">
                   ${["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].map((ic) => {
                     const curIco = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].includes(String(rt.iconStyle || "")) ? String(rt.iconStyle) : "3";
-                    return `<label class="adm-ram-ico-opt ${curIco === ic ? "is-selected" : ""}"><input type="radio" name="set-ram-icon-radio" value="${ic}" ${curIco === ic ? "checked" : ""} /><img src="images/ramadan-icon-${ic}.webp?v=12.23" alt="#${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
+                    return `<label class="adm-ram-ico-opt ${curIco === ic ? "is-selected" : ""}"><input type="radio" name="set-ram-icon-radio" value="${ic}" ${curIco === ic ? "checked" : ""} /><img src="images/ramadan-icon-${ic}.webp?v=12.24" alt="#${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
                   }).join("")}
                 </div>
                 <label class="adm-u-082">${escapeHtml(RM.ramLanLbl)}</label>
@@ -960,7 +960,7 @@
                     const curRl = ["mix", "1", "2"].includes(String(rt.ramadanLanternStyle || "")) ? String(rt.ramadanLanternStyle) : "mix";
                     const mixOpt = `<label class="adm-ram-ico-opt adm-eid-mix-opt ${curRl === "mix" ? "is-selected" : ""}"><input type="radio" name="set-ram-lan-radio" value="mix" ${curRl === "mix" ? "checked" : ""} /><span>${escapeHtml(RM.ramLanMix)}</span></label>`;
                     const numOpts = ["1", "2"].map((rl) =>
-                      `<label class="adm-ram-ico-opt ${curRl === rl ? "is-selected" : ""}"><input type="radio" name="set-ram-lan-radio" value="${rl}" ${curRl === rl ? "checked" : ""} /><img src="images/ramadan-lantern-gold-${rl}.webp?v=12.23" alt="Gold Lantern ${rl}" width="22" height="44" loading="lazy" /></label>`
+                      `<label class="adm-ram-ico-opt ${curRl === rl ? "is-selected" : ""}"><input type="radio" name="set-ram-lan-radio" value="${rl}" ${curRl === rl ? "checked" : ""} /><img src="images/ramadan-lantern-gold-${rl}.webp?v=12.24" alt="Gold Lantern ${rl}" width="22" height="44" loading="lazy" /></label>`
                     ).join("");
                     return mixOpt + numOpts;
                   })()}
@@ -971,7 +971,7 @@
                     const curEo = ["mix", "1", "2", "3", "4"].includes(String(rt.eidOrnamentStyle || "")) ? String(rt.eidOrnamentStyle) : "mix";
                     const mixOpt = `<label class="adm-ram-ico-opt adm-eid-mix-opt ${curEo === "mix" ? "is-selected" : ""}"><input type="radio" name="set-eid-orn-radio" value="mix" ${curEo === "mix" ? "checked" : ""} /><span>${escapeHtml(RM.eidOrnMix)}</span></label>`;
                     const numOpts = ["1", "2", "3", "4"].map((eo) =>
-                      `<label class="adm-ram-ico-opt ${curEo === eo ? "is-selected" : ""}"><input type="radio" name="set-eid-orn-radio" value="${eo}" ${curEo === eo ? "checked" : ""} /><img src="images/eid-ornament-${eo}.webp?v=12.23" alt="Eid Ornament ${eo}" width="38" height="38" loading="lazy" /></label>`
+                      `<label class="adm-ram-ico-opt ${curEo === eo ? "is-selected" : ""}"><input type="radio" name="set-eid-orn-radio" value="${eo}" ${curEo === eo ? "checked" : ""} /><img src="images/eid-ornament-${eo}.webp?v=12.24" alt="Eid Ornament ${eo}" width="38" height="38" loading="lazy" /></label>`
                     ).join("");
                     return mixOpt + numOpts;
                   })()}
@@ -980,14 +980,14 @@
                 <div class="adm-ram-icon-picker" id="set-17mai-icon-picker">
                   ${["1", "2", "3"].map((ic) => {
                     const cur17 = ["1", "2", "3"].includes(String(rt.civic17MaiIconStyle || "")) ? String(rt.civic17MaiIconStyle) : "1";
-                    return `<label class="adm-ram-ico-opt ${cur17 === ic ? "is-selected" : ""}"><input type="radio" name="set-17mai-icon-radio" value="${ic}" ${cur17 === ic ? "checked" : ""} /><img src="images/icon-17mai-${ic}.webp?v=12.23" alt="17. mai #${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
+                    return `<label class="adm-ram-ico-opt ${cur17 === ic ? "is-selected" : ""}"><input type="radio" name="set-17mai-icon-radio" value="${ic}" ${cur17 === ic ? "checked" : ""} /><img src="images/icon-17mai-${ic}.webp?v=12.24" alt="17. mai #${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
                   }).join("")}
                 </div>
                 <label class="adm-u-082">${escapeHtml(({ nb: "✨ Nyttår hilsenkort-ikon (vises kun når temaet er aktivt)", en: "✨ New Year Greeting Card Icon (shown only while theme is active)", ar: "✨ أيقونة بطاقة تهنئة رأس السنة (تظهر فقط مع النمط وتختفي بانتهائه)", so: "✨ Astaanta Kaarka Sannadka Cusub", tr: "✨ Yeni Yıl Tebrik Kartı İkonu", ku: "✨ Îkona Karta Sala Nû", ur: "✨ نیا سال مبارکباد کارڈ آئیکن", fa: "✨ آیکون کارت تبریک سال نو", ps: "✨ د نوي کال د مبارکۍ کارت آیکون" })[lang] || "✨ Nyttår hilsenkort-ikon")}</label>
                 <div class="adm-ram-icon-picker" id="set-newyear-icon-picker">
                   ${["1", "2", "3"].map((ic) => {
                     const curNy = ["1", "2", "3"].includes(String(rt.civicNewYearIconStyle || "")) ? String(rt.civicNewYearIconStyle) : "1";
-                    return `<label class="adm-ram-ico-opt ${curNy === ic ? "is-selected" : ""}"><input type="radio" name="set-newyear-icon-radio" value="${ic}" ${curNy === ic ? "checked" : ""} /><img src="images/icon-newyear-${ic}.webp?v=12.23" alt="New Year #${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
+                    return `<label class="adm-ram-ico-opt ${curNy === ic ? "is-selected" : ""}"><input type="radio" name="set-newyear-icon-radio" value="${ic}" ${curNy === ic ? "checked" : ""} /><img src="images/icon-newyear-${ic}.webp?v=12.24" alt="New Year #${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
                   }).join("")}
                 </div>
                 <div class="form-grid-2 adm-u-084">
@@ -1024,17 +1024,17 @@
               </div>
               <div class="adm-mob-phone-shell" id="adm-ram-mob-phone" data-prev-theme="${escapeHtml(rt.siteTheme || "off")}" data-prev-mode="light" dir="${["ar","ur","fa","ps"].includes(lang) ? "rtl" : "ltr"}">
                 <div class="amp-header">
-                  <div class="amp-brand"><img src="images/logo-round.webp?v=12.23" alt="" width="24" height="24" /><span class="nks-wordmark-mask is-amp-wm" aria-hidden="true"></span></div>
+                  <div class="amp-brand"><img src="images/logo-round.webp?v=12.24" alt="" width="24" height="24" /><span class="nks-wordmark-mask is-amp-wm" aria-hidden="true"></span></div>
                   <div class="amp-hdr-btns"><span>☰</span></div>
                 </div>
                 <div class="amp-banner adm-u-008" id="amp-banner">
-                  <img src="images/banner-cap-navy-l.webp?v=12.23" id="amp-cap-l" class="amp-cap is-l" alt="" />
-                  <img src="images/banner-cap-navy-r.webp?v=12.23" id="amp-cap-r" class="amp-cap is-r" alt="" />
-                  <div class="amp-banner-txt"><div class="amp-banner-callig-row"><img src="images/ramadan-crescent-karem-gold.webp?v=12.23" id="amp-ban-crescent" class="amp-ban-crescent" alt="رمضان كريم" width="24" height="26" /><span class="ram-sb-callig-mask is-amp-callig" id="amp-ban-callig" aria-hidden="true"></span><span class="ram-sb-eid-callig-mask is-amp-callig" id="amp-ban-eid-callig" aria-hidden="true"></span><span class="civic-callig-mask is-ny-mask is-amp-callig adm-u-008" id="amp-ban-ny-callig" aria-hidden="true"></span><span class="civic-callig-mask is-mai-mask is-amp-callig adm-u-008" id="amp-ban-mai-callig" aria-hidden="true"></span></div><strong id="amp-ban-title">مبارك عليكم الشهر</strong><span class="nks-wordmark-mask is-amp-sub-wm" aria-hidden="true"></span></div>
+                  <img src="images/banner-cap-navy-l.webp?v=12.24" id="amp-cap-l" class="amp-cap is-l" alt="" />
+                  <img src="images/banner-cap-navy-r.webp?v=12.24" id="amp-cap-r" class="amp-cap is-r" alt="" />
+                  <div class="amp-banner-txt"><div class="amp-banner-callig-row"><img src="images/ramadan-crescent-karem-gold.webp?v=12.24" id="amp-ban-crescent" class="amp-ban-crescent" alt="رمضان كريم" width="24" height="26" /><span class="ram-sb-callig-mask is-amp-callig" id="amp-ban-callig" aria-hidden="true"></span><span class="ram-sb-eid-callig-mask is-amp-callig" id="amp-ban-eid-callig" aria-hidden="true"></span><span class="civic-callig-mask is-ny-mask is-amp-callig adm-u-008" id="amp-ban-ny-callig" aria-hidden="true"></span><bdi dir="ltr" class="civic-ny-year-badge is-amp-year adm-u-008" id="amp-ban-ny-year">2027</bdi><span class="civic-callig-mask is-mai-mask is-amp-callig adm-u-008" id="amp-ban-mai-callig" aria-hidden="true"></span></div><strong id="amp-ban-title">مبارك عليكم الشهر</strong><span class="nks-wordmark-mask is-amp-sub-wm" aria-hidden="true"></span></div>
                 </div>
                 <div class="amp-orn-stage adm-u-008" id="amp-orn-stage">
-                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=12.23" id="amp-o1" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=12.23" id="amp-o2" alt="" /></div>
-                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=12.23" id="amp-o3" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=12.23" id="amp-o4" alt="" /></div>
+                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=12.24" id="amp-o1" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=12.24" id="amp-o2" alt="" /></div>
+                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=12.24" id="amp-o3" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=12.24" id="amp-o4" alt="" /></div>
                 </div>
                 <div class="amp-prayer-card" id="amp-prayer-card">
                   <div class="amp-pc-top">
@@ -1052,7 +1052,7 @@
                   <div class="amp-pc-row"><span>${escapeHtml(tMain("fajr") || "Fajr")}</span><strong dir="ltr">04:58</strong></div>
                   <div class="amp-pc-row is-iftar" id="amp-iftar-row"><span>🌙 ${escapeHtml(tMain("maghrib") || "Maghrib")} <em class="amp-iftar-tag">${escapeHtml(({nb:"Iftar",en:"Iftar",ar:"الإفطار",so:"Afur",tr:"İftar",ku:"Îftar",ur:"افطار",fa:"افطار",ps:"روژه مات"})[lang] || "Iftar")}</em></span><strong dir="ltr">18:52</strong></div>
                   <div class="amp-pc-row"><span>${escapeHtml(tMain("isha") || "Isha")}</span><strong dir="ltr">20:30</strong></div>
-                  <div class="amp-pc-ram-btn" id="amp-ram-btn"><img src="images/ramadan-icon-${escapeHtml(["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].includes(String(rt.iconStyle||"")) ? String(rt.iconStyle) : "3")}.webp?v=12.23" id="amp-ram-ico" alt="" width="34" height="34" /><span>${escapeHtml(tMain("ramadanPlanBtn") || (({nb:"Ramadan-plan",en:"Ramadan",ar:"إمساكية رمضان",so:"Ramadaan",tr:"İmsakiye",ku:"Îmsakiye",ur:"رمضان امساکیہ",fa:"امساکیه رمضان",ps:"رمضان مهالوېش"})[lang] || "Ramadan"))}</span></div>
+                  <div class="amp-pc-ram-btn" id="amp-ram-btn"><img src="images/ramadan-icon-${escapeHtml(["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].includes(String(rt.iconStyle||"")) ? String(rt.iconStyle) : "3")}.webp?v=12.24" id="amp-ram-ico" alt="" width="34" height="34" /><span>${escapeHtml(tMain("ramadanPlanBtn") || (({nb:"Ramadan-plan",en:"Ramadan",ar:"إمساكية رمضان",so:"Ramadaan",tr:"İmsakiye",ku:"Îmsakiye",ur:"رمضان امساکیہ",fa:"امساکیه رمضان",ps:"رمضان مهالوېش"})[lang] || "Ramadan"))}</span></div>
                 </div>
                 <div class="amp-footer" id="amp-footer">
                   <span>${escapeHtml(tMain("footerOrgName") || "Nor Kultursenter")} • Strandgata 19, Harstad</span>
@@ -1540,7 +1540,7 @@
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=12.23" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=12.24" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -1836,13 +1836,15 @@
         const ampNyC = document.getElementById("amp-ban-ny-callig");
         const ampMaiC = document.getElementById("amp-ban-mai-callig");
         if (ampNyC) ampNyC.style.display = isNewYear ? "inline-block" : "none";
+        const ampNyYr = document.getElementById("amp-ban-ny-year");
+        if (ampNyYr) { const td = new Date(); ampNyYr.textContent = String(td.getMonth() === 11 ? (td.getFullYear() + 1) : td.getFullYear()); ampNyYr.style.display = isNewYear ? "inline-flex" : "none"; }
         if (ampMaiC) ampMaiC.style.display = is17Mai ? "inline-block" : "none";
         const ampCr = document.getElementById("amp-ban-crescent");
         if (ampCr) {
           ampCr.style.display = (th !== "off" && !isEid && !isCivic) ? "" : "none";
           const curMode = phone.getAttribute("data-prev-mode") || "light";
           const usePCr = (isLightPrevTh && curMode === "light");
-          ampCr.src = usePCr ? "images/ramadan-crescent-karem-pearl.webp?v=12.23" : "images/ramadan-crescent-karem-gold.webp?v=12.23";
+          ampCr.src = usePCr ? "images/ramadan-crescent-karem-pearl.webp?v=12.24" : "images/ramadan-crescent-karem-gold.webp?v=12.24";
         }
         if (capL) capL.style.display = (th !== "off" && capMap[th]) ? "" : "none";
         if (capR) capR.style.display = (th !== "off" && capMap[th]) ? "" : "none";
@@ -1852,8 +1854,8 @@
           if (th === "new_year_pearl" && prevMd === "light") capKey = "newyear-pearl";
           else if (th === "new_year_indigo") capKey = "newyear-indigo";
           else if (th === "national_17mai_ivory" && prevMd === "light") capKey = "17mai-ivory";
-          if (capL) capL.src = `images/banner-cap-${capKey}-l.webp?v=12.23`;
-          if (capR) capR.src = `images/banner-cap-${capKey}-r.webp?v=12.23`;
+          if (capL) capL.src = `images/banner-cap-${capKey}-l.webp?v=12.24`;
+          if (capR) capR.src = `images/banner-cap-${capKey}-r.webp?v=12.24`;
         }
       }
       if (banTitle) {
@@ -1881,15 +1883,15 @@
         if (visOrn) {
           let srcs;
           if (is17Mai) {
-            srcs = ["images/orn-17mai-1.webp?v=12.23", "images/orn-17mai-2.webp?v=12.23", "images/orn-17mai-1.webp?v=12.23", "images/orn-17mai-2.webp?v=12.23"];
+            srcs = ["images/orn-17mai-1.webp?v=12.24", "images/orn-17mai-2.webp?v=12.24", "images/orn-17mai-1.webp?v=12.24", "images/orn-17mai-2.webp?v=12.24"];
           } else if (isNewYear) {
-            srcs = ["images/orn-newyear-1.webp?v=12.23", "images/orn-newyear-2.webp?v=12.23", "images/orn-newyear-1.webp?v=12.23", "images/orn-newyear-2.webp?v=12.23"];
+            srcs = ["images/orn-newyear-1.webp?v=12.24", "images/orn-newyear-2.webp?v=12.24", "images/orn-newyear-1.webp?v=12.24", "images/orn-newyear-2.webp?v=12.24"];
           } else if (isEid) {
             srcs = selEo === "mix"
-              ? ["1","2","4","3"].map(n => `images/eid-ornament-${n}.webp?v=12.23`)
-              : [selEo,selEo,selEo,selEo].map(n => `images/eid-ornament-${n}.webp?v=12.23`);
+              ? ["1","2","4","3"].map(n => `images/eid-ornament-${n}.webp?v=12.24`)
+              : [selEo,selEo,selEo,selEo].map(n => `images/eid-ornament-${n}.webp?v=12.24`);
           } else {
-            const g1 = "images/ramadan-lantern-gold-1.webp?v=12.23", g2 = "images/ramadan-lantern-gold-2.webp?v=12.23";
+            const g1 = "images/ramadan-lantern-gold-1.webp?v=12.24", g2 = "images/ramadan-lantern-gold-2.webp?v=12.24";
             srcs = selRl === "1" ? [g1,g1,g1,g1] : (selRl === "2" ? [g2,g2,g2,g2] : [g1,g2,g1,g2]);
           }
           ["amp-o1","amp-o2","amp-o3","amp-o4"].forEach((id, i) => {
@@ -1906,8 +1908,8 @@
       const ramIco = document.getElementById("amp-ram-ico");
       if (ramIco) {
         ramIco.src = is17Mai
-          ? `images/icon-17mai-${sel17}.webp?v=12.23`
-          : (isNewYear ? `images/icon-newyear-${selNy}.webp?v=12.23` : `images/ramadan-icon-${selIco}.webp?v=12.23`);
+          ? `images/icon-17mai-${sel17}.webp?v=12.24`
+          : (isNewYear ? `images/icon-newyear-${selNy}.webp?v=12.24` : `images/ramadan-icon-${selIco}.webp?v=12.24`);
       }
 
       const stLbl = document.getElementById("amp-status-lbl");
@@ -2997,7 +2999,7 @@
 
       const rowsHtml = allRows.map(st => {
         const isVis = st.isCustom ? (st.visible !== false && !hiddenSet.has(st.id)) : (!hiddenSet.has(st.id) && !(cms.weeklyStoreOverrides[st.id] && cms.weeklyStoreOverrides[st.id].hidden));
-        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=12.23";
+        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=12.24";
         return `
           <tr data-wkm-row="${escapeHtml(st.id)}">
             <td class="adm-u-017">
@@ -4039,7 +4041,7 @@
         </div>
         <button type="button" class="btn ${isDirtyNow ? "btn-primary" : "btn-outline"} btn-sm" id="adm-disp-confirm-save">${escapeHtml(DC.btnSave)}</button>
       </div>
-      <div id="adm-disp-status" class="alert-box alert-${escapeHtml(_displayLastSavedType)}" style="display:${_displayLastSavedMsg ? "block" : "none"};margin-bottom:10px;font-weight:700;">${escapeHtml(_displayLastSavedMsg)}</div>
+      <div id="adm-disp-status" class="alert-box alert-${escapeHtml(_displayLastSavedType)} adm-disp-msg ${_displayLastSavedMsg ? "is-shown" : "is-hidden"}">${escapeHtml(_displayLastSavedMsg)}</div>
 
       <div class="alert-box alert-info adm-u-167">${escapeHtml(L.intro)}</div>
 
@@ -4190,8 +4192,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico adm-u-173"><img src="images/icon-member.png?v=12.23" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico adm-u-174"><img src="images/icon-dsb-shield.png?v=12.23" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico adm-u-173"><img src="images/icon-member.png?v=12.24" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico adm-u-174"><img src="images/icon-dsb-shield.png?v=12.24" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div class="adm-u-170">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
@@ -4773,7 +4775,7 @@
     function renderPermBox(p) {
       const checked = selectedPerms.has(p.key) ? "checked" : "";
       return `
-        <label style="display:flex;align-items:center;gap:8px;padding:9px 11px;border:1.5px solid ${checked ? "var(--andalus-royal)" : "var(--border)"};border-radius:10px;background:${checked ? "#eff6ff" : "#fff"};cursor:pointer;font-size:0.86rem;font-weight:700;color:var(--andalus-deep);transition:all 0.15s;">
+        <label class="adm-chk-box ${checked ? "is-checked" : ""}">
           <input type="checkbox" class="adm-usr-perm adm-u-175" value="${p.key}" ${checked} />
           <span class="adm-u-025">${renderPermIconHtml(p)} ${escapeHtml(pickLang(p.labels, lang))}</span>
         </label>`;
@@ -4971,7 +4973,7 @@
       }).join("");
       const userRealMail = isRealEmail(u.authEmail) ? u.authEmail : (isRealEmail(u.username) ? u.username : "");
       return `
-        <tr style="${editingAdminUserId === u.id || resettingAdminUserId === u.id ? "background:#fef9c3;" : ""}">
+        <tr class="${editingAdminUserId === u.id || resettingAdminUserId === u.id ? "adm-row-hl" : ""}">
           <td>
             <strong dir="ltr" class="adm-u-177">${escapeHtml(u.username)}</strong>
             ${u.firebaseUid ? `<span class="adm-u-178">☁️ Firebase</span>` : ""}
@@ -5004,7 +5006,7 @@
         🛡️ ${escapeHtml(L.superNote)}
       </div>
 
-      <div style="border:1.5px solid ${editU ? "var(--gold)" : "#cbd7e6"};border-radius:12px;padding:14px;background:${editU ? "#fdfaf3" : "#f8fbff"};margin-bottom:18px;">
+      <div class="adm-edit-panel ${editU ? "is-editing" : ""}">
         <h5 class="adm-u-184">${escapeHtml(editU ? L.formEdit : L.formNew)}</h5>
 
         <div class="form-grid-2">
@@ -5947,7 +5949,7 @@
           <span><strong>${escapeHtml(STG.usedLbl)}</strong> <span dir="ltr">${escapeHtml(kbStr(lsTotal))} / 5.00 MB (${pctUsed}%)</span></span>
           <span>🖼️ ${escapeHtml(STG.b64Lbl)} <strong dir="ltr">${b64Count} (${escapeHtml(kbStr(b64Bytes))})</strong></span>
         </div>
-        <div class="adm-stg-track"><div class="adm-stg-fill ${meterCls}" style="width:${pctUsed}%;"></div></div>
+        <div class="adm-stg-track"><div class="adm-stg-fill ${meterCls}" data-adm-w="${pctUsed}"></div></div>
         <div class="adm-stg-grid">
           <span>🖼️ ${escapeHtml(STG.kGal)}: <strong dir="ltr">${escapeHtml(kbStr(szGal))}</strong></span>
           <span>📰 ${escapeHtml(STG.kNews)}: <strong dir="ltr">${escapeHtml(kbStr(szNews))}</strong></span>
@@ -6783,7 +6785,7 @@
           <div class="adm-stats-daily-chart" dir="ltr">
             ${dayVals.map(it => {
               const hPct = it.v > 0 ? Math.max(8, Math.round((it.v / maxD) * 100)) : 2;
-              return `<div class="adm-stats-day-col" title="${ym}-${String(it.d).padStart(2, "0")}: ${it.v}"><span class="adm-stats-day-val">${it.v > 0 ? it.v : ""}</span><div class="adm-stats-day-bar ${it.v > 0 ? "has-val" : ""}" style="height:${hPct}%;"></div><span class="adm-stats-day-lbl">${it.d}</span></div>`;
+              return `<div class="adm-stats-day-col" title="${ym}-${String(it.d).padStart(2, "0")}: ${it.v}"><span class="adm-stats-day-val">${it.v > 0 ? it.v : ""}</span><div class="adm-stats-day-bar ${it.v > 0 ? "has-val" : ""}" data-adm-h="${hPct}"></div><span class="adm-stats-day-lbl">${it.d}</span></div>`;
             }).join("")}
           </div>
         </div>`;
@@ -6821,7 +6823,7 @@
                         <td><strong>${idx + 1}</strong></td>
                         <td class="adm-u-182">
                           <div class="adm-u-228">${escapeHtml(r.label)}</div>
-                          <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill" style="width:${barW}%;"></div></div>
+                          <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill" data-adm-w="${barW}"></div></div>
                         </td>
                         <td dir="ltr" class="adm-u-229">${r.count.toLocaleString()}</td>
                         <td dir="ltr">${share}%</td>
@@ -6852,7 +6854,7 @@
                         <span>${escapeHtml(r.label)}</span>
                         <span dir="ltr" class="adm-u-017">${r.count.toLocaleString()} (${pct}%)</span>
                       </div>
-                      <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill is-teal" style="width:${barW}%;"></div></div>
+                      <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill is-teal" data-adm-w="${barW}"></div></div>
                     </div>`;
                 }).join("") : `<div class="adm-u-233">${escapeHtml(ST.subEmpty)}</div>`}
               </div>`;
@@ -6879,7 +6881,7 @@
                             <div class="adm-u-038">${escapeHtml(r.title)} ${r.catLabel ? `<span class="adm-stats-cat-chip">${escapeHtml(r.catLabel)}</span>` : ""}</div>
                             <button type="button" class="btn btn-outline btn-sm adm-stats-open-enc adm-u-237" data-enc-id="${escapeHtml(r.id)}">${escapeHtml(ST.openCardBtn)}</button>
                           </div>
-                          <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill is-teal" style="width:${barW}%;"></div></div>
+                          <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill is-teal" data-adm-w="${barW}"></div></div>
                         </td>
                         <td dir="ltr" class="adm-u-229">${r.count.toLocaleString()}</td>
                         <td dir="ltr">${share}%</td>
@@ -6902,7 +6904,7 @@
                     <span>${escapeHtml(r.label)}</span>
                     <span dir="ltr">${r.count.toLocaleString()} (${pct}%)</span>
                   </div>
-                  <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill is-teal" style="width:${Math.max(4, pct)}%;"></div></div>
+                  <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill is-teal" data-adm-w="${Math.max(4, pct)}"></div></div>
                 </div>`;
             }).join("") : `<div class="adm-u-204">${escapeHtml(ST.empty)}</div>`}
           </div>
@@ -6914,14 +6916,14 @@
                   <span>${escapeHtml(ST.devMob)}</span>
                   <span dir="ltr">${mobCnt.toLocaleString()} (${mobPct}%)</span>
                 </div>
-                <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill" style="width:${Math.max(4, mobPct)}%;"></div></div>
+                <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill" data-adm-w="${Math.max(4, mobPct)}"></div></div>
               </div>
               <div>
                 <div class="adm-u-240">
                   <span>${escapeHtml(ST.devDesk)}</span>
                   <span dir="ltr">${deskCnt.toLocaleString()} (${deskPct}%)</span>
                 </div>
-                <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill is-teal" style="width:${Math.max(4, deskPct)}%;"></div></div>
+                <div class="adm-stats-bar-track"><div class="adm-stats-bar-fill is-teal" data-adm-w="${Math.max(4, deskPct)}"></div></div>
               </div>` : `<div class="adm-u-204">${escapeHtml(ST.empty)}</div>`}
           </div>
         </div>
@@ -6935,7 +6937,7 @@
               ${wkRows.map(r => {
                 const hPct = wkMax > 0 && r.count > 0 ? Math.max(12, Math.round((r.count / wkMax) * 100)) : 4;
                 const isPeak = wkPeakRow && r.idx === wkPeakRow.idx;
-                return `<div class="adm-stats-wk-col ${isPeak ? "is-peak" : ""}"><span class="adm-stats-day-val" dir="ltr">${r.count}</span><div class="adm-stats-wk-bar-wrap"><div class="adm-stats-wk-bar ${isPeak ? "is-peak" : ""}" style="height:${hPct}%;"></div></div><span class="adm-stats-wk-lbl">${escapeHtml(r.label)}</span></div>`;
+                return `<div class="adm-stats-wk-col ${isPeak ? "is-peak" : ""}"><span class="adm-stats-day-val" dir="ltr">${r.count}</span><div class="adm-stats-wk-bar-wrap"><div class="adm-stats-wk-bar ${isPeak ? "is-peak" : ""}" data-adm-h="${hPct}"></div></div><span class="adm-stats-wk-lbl">${escapeHtml(r.label)}</span></div>`;
               }).join("")}
             </div>` : `<div class="alert-box alert-info adm-u-085">${escapeHtml(ST.empty)}</div>`}
         </div>

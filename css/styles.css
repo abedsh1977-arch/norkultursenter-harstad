@@ -1,28 +1,28 @@
 @layer nks-styles, nks-overrides;
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=12.23") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=12.24") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=12.23") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=12.24") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=12.23") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=12.24") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=12.23") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=12.24") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -144,7 +144,7 @@ button, input, select, textarea {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.23");
+  background-image: url("../images/pattern-rajab.svg?v=12.24");
   background-repeat: repeat;
   background-position: center;
   background-size: 205px auto;
@@ -1469,7 +1469,7 @@ img.img-watermark,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.23");
+  background-image: url("../images/pattern-rajab.svg?v=12.24");
   background-repeat: repeat;
   background-position: top center;
   background-size: 240px auto;
@@ -3271,7 +3271,7 @@ button,
 }
 
 /* ==========================================================================
-   v12.23: ASPECT-SAFE GREETING STUDIO FRAMES & ANIMATED 3D CIVIC FLANKS
+   v12.24: ASPECT-SAFE GREETING STUDIO FRAMES & ANIMATED 3D CIVIC FLANKS
    ========================================================================== */
 .gs-tpl-thumb img {
   width: 100%;
@@ -3352,7 +3352,7 @@ button,
 }
 
 /* ==========================================================================
-   v12.23 ULTIMATE PRINCIPAL STYLES
+   v12.24 ULTIMATE PRINCIPAL STYLES
    ========================================================================== */
 :root {
   --nks-icon-mobile: 56px;
@@ -3395,14 +3395,43 @@ button,
   box-shadow: none !important;
   gap: 0 !important;
 }
+#btn-open-civic-card.btn-civic-card-3d,
+.btn-civic-card-3d,
+.btn-civic-card-3d.is-civic-17mai,
+.btn-civic-card-3d.is-civic-newyear {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  border-radius: 14px !important;
+  padding: 4px 10px !important;
+}
 .btn-civic-card-3d .civic-btn-glass-pill,
 #lbl-civic-card-btn {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  clip: auto !important;
   white-space: nowrap !important;
+  display: inline-block !important;
+  padding: 2px 10px !important;
+  border-radius: 99px !important;
+  background: rgba(8, 22, 42, 0.42) !important;
+  border: 1px solid rgba(246, 220, 155, 0.48) !important;
+  color: #fff6dc !important;
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65) !important;
+  transition: transform 0.2s ease, background 0.2s ease !important;
+}
+.btn-civic-card-3d:hover .civic-btn-glass-pill,
+.btn-civic-card-3d:focus-visible .civic-btn-glass-pill {
+  background: rgba(11, 34, 57, 0.68) !important;
+  border-color: #f6dc9b !important;
+  transform: translateY(-1px) !important;
 }
 .btn-civic-card-3d .civic-3d-icon-stage {
   background: transparent !important;
@@ -3450,24 +3479,40 @@ button,
 
 /* Clear 3D Rotating Community Emblem with Admin Speed Presets */
 @keyframes nksEmblemSpin3D {
-  0%   { transform: perspective(460px) rotateY(0deg) scale(1); }
-  50%  { transform: perspective(460px) rotateY(180deg) scale(1.05); }
-  100% { transform: perspective(460px) rotateY(360deg) scale(1); }
+  0%   { transform: perspective(560px) rotateY(0deg) rotateX(6deg) scale(1); }
+  25%  { transform: perspective(560px) rotateY(90deg) rotateX(3deg) scale(1.03); }
+  50%  { transform: perspective(560px) rotateY(180deg) rotateX(-5deg) scale(1.05); }
+  75%  { transform: perspective(560px) rotateY(270deg) rotateX(3deg) scale(1.03); }
+  100% { transform: perspective(560px) rotateY(360deg) rotateX(6deg) scale(1); }
 }
 .nks-kinetic-sculpture {
-  width: 90px;
-  height: 90px;
+  width: 92px;
+  height: 96px;
   display: flex;
   align-items: center;
   justify-content: center;
+  perspective: 600px;
+  transform-style: preserve-3d;
+}
+.nks-kinetic-sculpture::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 62%;
+  height: 8px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(11, 34, 57, 0.34) 0%, transparent 72%);
+  pointer-events: none;
 }
 .nks-kinetic-img.is-community-emblem {
-  width: 86px !important;
-  height: 86px !important;
+  width: 88px !important;
+  height: 88px !important;
   border-radius: 50%;
   object-fit: contain;
   transform-origin: 50% 50% !important;
-  filter: drop-shadow(0 8px 18px rgba(7, 20, 38, 0.38));
+  filter: drop-shadow(0 8px 18px rgba(7, 20, 38, 0.42)) drop-shadow(0 0 8px rgba(212, 168, 78, 0.32));
   animation: nksEmblemSpin3D 9s linear infinite !important;
 }
 html[data-nks-emblem-speed="slow"] .nks-kinetic-img.is-community-emblem {
@@ -3574,7 +3619,7 @@ html[data-nks-emblem-speed="off"] .nks-kinetic-img.is-community-emblem {
   }
 }
 
-/* v12.23 Default Sun-Arc Custom Property Fallbacks & Safari SVG Gradient Stop Bindings */
+/* v12.24 Default Sun-Arc Custom Property Fallbacks & Safari SVG Gradient Stop Bindings */
 .prayer-celestial-strip {
   background: var(--nks-sun-arc-bg, radial-gradient(ellipse at 50% 92%, rgba(201, 151, 56, 0.18) 0%, rgba(11, 34, 57, 0.92) 66%), linear-gradient(180deg, #071728 0%, #0d2a47 100%));
   border-color: var(--nks-sun-arc-border, rgba(229, 193, 108, 0.62));

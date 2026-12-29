@@ -42,7 +42,7 @@ html[data-ramadan-theme] .site-footer .footer-logo-wrap img,html[data-ramadan-th
 .ramadan-site-banner.is-theme-eid .ram-sb-sub{color:#e6fffa}
 html[data-ramadan-theme] .prayer-card{position:relative;overflow:hidden}
 html[data-ramadan-theme] .prayer-card::before{content:"";position:absolute;inset:5px;border-radius:13px;border:1px solid rgba(228,184,82,0.48);pointer-events:none;z-index:0}
-html[data-ramadan-theme] .prayer-card::after{content:"";position:absolute;inset:0;background-image:url('../images/pattern-rajab.svg?v=12.23');background-repeat:repeat;background-size:185px auto;background-position:center;opacity:0.08;pointer-events:none;z-index:0}
+html[data-ramadan-theme] .prayer-card::after{content:"";position:absolute;inset:0;background-image:url('../images/pattern-rajab.svg?v=12.24');background-repeat:repeat;background-size:185px auto;background-position:center;opacity:0.08;pointer-events:none;z-index:0}
 html[data-ramadan-theme] .prayer-card > *{position:relative;z-index:1}
 html[data-ramadan-theme="navy_royal"] .prayer-card{background:radial-gradient(circle at 50% 0%,rgba(212,168,78,0.16) 0%,transparent 48%),linear-gradient(165deg,#07152a 0%,#0d2444 52%,#08182e 100%)!important;border:1.8px solid #d4a84e!important;box-shadow:0 10px 28px rgba(6,18,34,0.36)!important}
 html[data-ramadan-theme="emerald_light"] .prayer-card{background:radial-gradient(circle at 50% 0%,rgba(212,168,78,0.18) 0%,transparent 48%),linear-gradient(165deg,#072c1b 0%,#0e4c30 52%,#08321e 100%)!important;border:1.8px solid #d4a84e!important;box-shadow:0 10px 28px rgba(6,36,22,0.32)!important}
@@ -323,16 +323,16 @@ html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .prayer-card .r
 .ram-sb-bg-clip{z-index:2!important}
 .ramadan-site-banner .ram-sb-cap.is-left{left:0!important;object-position:left center!important}
 .ramadan-site-banner .ram-sb-cap.is-right{right:0!important;object-position:right center!important}
-.ramadan-site-banner.is-theme-navy{--ban-trim-url:url('../images/banner-trim-navy.webp?v=12.23');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-emerald{--ban-trim-url:url('../images/banner-trim-emerald.webp?v=12.23');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-pearl{--ban-trim-url:url('../images/banner-trim-pearl.webp?v=12.23');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-eid{--ban-trim-url:url('../images/banner-trim-eid.webp?v=12.23');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-ruby{--ban-trim-url:url('../images/banner-trim-ruby.webp?v=12.23');--ban-trim-h:13.5%}
-.ramadan-site-banner.is-theme-lapis{--ban-trim-url:url('../images/banner-trim-lapis.webp?v=12.23');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-bronze{--ban-trim-url:url('../images/banner-trim-bronze.webp?v=12.23');--ban-trim-h:12.5%}
-.ramadan-site-banner.is-theme-sage{--ban-trim-url:url('../images/banner-trim-sage.webp?v=12.23');--ban-trim-h:14.0%}
-.ramadan-site-banner.is-theme-eid-amethyst{--ban-trim-url:url('../images/banner-trim-amethyst.webp?v=12.23');--ban-trim-h:14.0%}
-.ramadan-site-banner.is-theme-eid-rosegold{--ban-trim-url:url('../images/banner-trim-rosegold.webp?v=12.23');--ban-trim-h:13.0%}
+.ramadan-site-banner.is-theme-navy{--ban-trim-url:url('../images/banner-trim-navy.webp?v=12.24');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-emerald{--ban-trim-url:url('../images/banner-trim-emerald.webp?v=12.24');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-pearl{--ban-trim-url:url('../images/banner-trim-pearl.webp?v=12.24');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-eid{--ban-trim-url:url('../images/banner-trim-eid.webp?v=12.24');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-ruby{--ban-trim-url:url('../images/banner-trim-ruby.webp?v=12.24');--ban-trim-h:13.5%}
+.ramadan-site-banner.is-theme-lapis{--ban-trim-url:url('../images/banner-trim-lapis.webp?v=12.24');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-bronze{--ban-trim-url:url('../images/banner-trim-bronze.webp?v=12.24');--ban-trim-h:12.5%}
+.ramadan-site-banner.is-theme-sage{--ban-trim-url:url('../images/banner-trim-sage.webp?v=12.24');--ban-trim-h:14.0%}
+.ramadan-site-banner.is-theme-eid-amethyst{--ban-trim-url:url('../images/banner-trim-amethyst.webp?v=12.24');--ban-trim-h:14.0%}
+.ramadan-site-banner.is-theme-eid-rosegold{--ban-trim-url:url('../images/banner-trim-rosegold.webp?v=12.24');--ban-trim-h:13.0%}
 html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .ramadan-site-banner.is-theme-pearl::before, html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .ramadan-site-banner.is-theme-pearl::after, html[data-theme="dark"][data-ramadan-theme="sage_zellige"] .ramadan-site-banner.is-theme-sage::before, html[data-theme="dark"][data-ramadan-theme="sage_zellige"] .ramadan-site-banner.is-theme-sage::after, html[data-theme="dark"][data-ramadan-theme="eid_rosegold"] .ramadan-site-banner.is-theme-eid-rosegold::before, html[data-theme="dark"][data-ramadan-theme="eid_rosegold"] .ramadan-site-banner.is-theme-eid-rosegold::after{opacity:0.42!important;filter:invert(1) sepia(0.6) brightness(0.95)!important}
 @media (max-width:768px){.ramadan-site-banner,.ramadan-site-banner.is-ramadan-callig,.ramadan-site-banner.is-eid-callig{min-height:84px!important}
 .ramadan-site-banner .ram-site-banner-inner,.ramadan-site-banner.is-ramadan-callig .ram-site-banner-inner,.ramadan-site-banner.is-eid-callig .ram-site-banner-inner{padding:15px 22%!important;min-height:84px!important}
@@ -457,7 +457,7 @@ html[data-ramadan-theme]:not([data-theme="dark"]) .filter-pill.active{background
 
 
 /* ==========================================================================
-   v12.23 PRINCIPAL MASTER SEASONAL SYNC (INSIDE @layer nks-overrides!)
+   v12.24 PRINCIPAL MASTER SEASONAL SYNC (INSIDE @layer nks-overrides!)
    1. Enlarged Hanging Moving Ornaments under Header (#seasonal-page-ornaments)
    2. Real Calligraphy Masks (9 languages) + Photorealistic Fireworks & 17. mai Caps
    3. Full 16-Theme Unified Sun Arc + Mosque TV + WCAG 2.2 AAA Light-Theme Contrast
@@ -849,7 +849,7 @@ html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .nav-link {
 }
 
 /* ==========================================================================
-   v12.23 MASTER IN-LAYER CONSOLIDATION (STRICTLY INSIDE @layer nks-overrides!)
+   v12.24 MASTER IN-LAYER CONSOLIDATION (STRICTLY INSIDE @layer nks-overrides!)
    1. All 6 Civic Themes moved INSIDE @layer so they NEVER lose to nks-overrides.css!
    2. WCAG 2.2 AAA (>=7:1) Footer & Header Typography Contrast across ALL 16 Themes
    3. FULL-BOX Sun-Arc Synchronization (.prayer-celestial-strip + #modal-astronomy Solar Box + Mosque TV)
@@ -858,7 +858,7 @@ html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .nav-link {
    ========================================================================== */
 
 /* ==========================================================================
-   v12.23: 6 DISTINCT CIVIC HOLIDAY THEMES + 3D METALLIC ORNAMENTS & FLAGS
+   v12.24: 6 DISTINCT CIVIC HOLIDAY THEMES + 3D METALLIC ORNAMENTS & FLAGS
    ========================================================================== */
 /* 17. mai Model 1: Classic Royal Norwegian Navy & Crimson (15.47:1 AAA) */
 html[data-ramadan-theme="national_17mai"] {
@@ -1478,6 +1478,89 @@ html[data-ramadan-theme] #modal-astronomy .nks-sun-arc-box {
 }
 .adm-mob-phone-shell[data-prev-theme="national_17mai_ivory"][data-prev-mode="light"] .amp-banner .civic-callig-mask {
   background: linear-gradient(135deg, #00205b 0%, #8f0b25 100%) !important;
+}
+
+/* --------------------------------------------------------------------------
+   E. v12.24 NEW YEAR "2027" METALLIC BADGE BESIDE BANNER CALLIGRAPHY
+      + LIGHT-CARD GREETING LABEL CONTRAST + ASTRONOMY MOON & AURORA THEME HARMONY
+   -------------------------------------------------------------------------- */
+.civic-ny-year-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: "Plus Jakarta Sans", "Cairo", sans-serif !important;
+  font-weight: 900 !important;
+  font-size: clamp(1.22rem, 2.5vw, 1.95rem) !important;
+  line-height: 1 !important;
+  letter-spacing: 0.06em !important;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid rgba(246, 220, 155, 0.62) !important;
+  background: linear-gradient(135deg, rgba(255, 248, 220, 0.16) 0%, rgba(212, 160, 50, 0.24) 100%) !important;
+  color: #fff6dc !important;
+  text-shadow: 0 2px 8px rgba(4, 12, 24, 0.65) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 3px 10px rgba(0, 0, 0, 0.28) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .civic-ny-year-badge {
+  background: linear-gradient(135deg, rgba(176, 128, 34, 0.14) 0%, rgba(246, 220, 155, 0.34) 100%) !important;
+  border-color: rgba(138, 94, 16, 0.62) !important;
+  color: #111827 !important;
+  text-shadow: 0 1px 2px rgba(255, 253, 247, 0.9) !important;
+  box-shadow: none !important;
+}
+.civic-ny-year-badge.is-amp-year {
+  font-size: 0.72rem !important;
+  padding: 2px 6px !important;
+  border-width: 1px !important;
+}
+.adm-mob-phone-shell[data-prev-theme="new_year_pearl"][data-prev-mode="light"] .civic-ny-year-badge.is-amp-year {
+  color: #111827 !important;
+  border-color: rgba(138, 94, 16, 0.6) !important;
+  background: rgba(246, 220, 155, 0.42) !important;
+  text-shadow: none !important;
+}
+@media (max-width: 768px) {
+  .civic-ny-year-badge {
+    font-size: clamp(1rem, 4.4vw, 1.32rem) !important;
+    padding: 3px 9px !important;
+  }
+}
+
+/* Light Prayer Card contrast for visible "بطاقات التهنئة" button label */
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .btn-civic-card-3d .civic-btn-glass-pill,
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .btn-civic-card-3d .civic-btn-glass-pill,
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .btn-civic-card-3d .civic-btn-glass-pill {
+  background: rgba(255, 253, 247, 0.88) !important;
+  border-color: var(--nks-sun-arc-border) !important;
+  color: var(--nks-sun-arc-ink) !important;
+  text-shadow: none !important;
+}
+
+/* Proposal 2: Theme-Harmonized Moon (2nd) & Aurora (3rd) Panels inside #modal-astronomy */
+html[data-ramadan-theme] #modal-astronomy .nks-astro-panel:nth-child(2),
+html[data-ramadan-theme] #modal-astronomy .nks-astro-panel:nth-child(3) {
+  border: 1.5px solid var(--nks-sun-arc-border) !important;
+  background: linear-gradient(165deg, var(--surface, #ffffff) 0%, color-mix(in srgb, var(--surface, #ffffff) 91%, var(--mtv-head-bg, #0b2239) 9%) 100%) !important;
+  box-shadow: 0 6px 20px rgba(4, 12, 24, 0.08) !important;
+}
+html[data-theme="dark"][data-ramadan-theme] #modal-astronomy .nks-astro-panel:nth-child(2),
+html[data-theme="dark"][data-ramadan-theme] #modal-astronomy .nks-astro-panel:nth-child(3) {
+  background: linear-gradient(165deg, color-mix(in srgb, var(--mtv-head-bg, #0b2239) 78%, #071426 22%) 0%, color-mix(in srgb, var(--mtv-head-bg, #0b2239) 92%, #000000 8%) 100%) !important;
+  color: #f8fafc !important;
+}
+html[data-ramadan-theme] #modal-astronomy .nks-astro-panel:nth-child(2) .nks-astro-panel-title,
+html[data-ramadan-theme] #modal-astronomy .nks-astro-panel:nth-child(3) .nks-astro-panel-title {
+  border-bottom: 1px solid color-mix(in srgb, var(--nks-sun-arc-border) 55%, transparent) !important;
+  padding-bottom: 6px !important;
+}
+html[data-theme="dark"][data-ramadan-theme] #modal-astronomy .nks-astro-panel:nth-child(2) .nks-astro-panel-title,
+html[data-theme="dark"][data-ramadan-theme] #modal-astronomy .nks-astro-panel:nth-child(3) .nks-astro-panel-title {
+  color: var(--mtv-head-ink, #f6dc9b) !important;
+}
+html[data-ramadan-theme] #modal-astronomy .nks-moon-chip.is-current {
+  border-color: var(--nks-sun-arc-border) !important;
+  box-shadow: 0 0 0 1.5px var(--nks-sun-arc-border) !important;
 }
 
 }

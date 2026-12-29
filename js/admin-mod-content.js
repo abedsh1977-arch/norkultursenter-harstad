@@ -295,7 +295,7 @@
       const ln = (window.NKS_I18N && window.NKS_I18N[l] && window.NKS_I18N[l].langName) || l;
       const isCur = l === lang;
       return `
-        <details ${isCur ? "open" : ""} style="border:1px solid var(--border);border-radius:10px;padding:9px;margin-bottom:7px;background:${isCur ? "#f7fbff" : "#fff"};">
+        <details ${isCur ? "open" : ""} class="adm-det-sm ${isCur ? "is-cur" : ""}">
           <summary class="adm-u-358">${escapeHtml(ln)} (${l.toUpperCase()}) ${isCur ? "★" : ""}</summary>
           <div class="form-grid-2 adm-u-227">
             <div class="form-group"><label>${escapeHtml(L.seasonLbl)} (${l.toUpperCase()})</label><input type="text" class="form-control adm-dh-sea" data-lang="${l}" value="${editItem ? escapeHtml((editItem.season && editItem.season[l]) || "") : ""}" /></div>
@@ -729,7 +729,7 @@
       const bVal = (newsDraft.body && newsDraft.body[l]) || "";
       const isCur = l === lang;
       return `
-        <details ${isCur ? "open" : ""} style="border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;background:${isCur ? "#f7fbff" : "#fff"};">
+        <details ${isCur ? "open" : ""} class="adm-det-md ${isCur ? "is-cur" : ""}">
           <summary class="adm-u-358">${escapeHtml(lbl)} (${l.toUpperCase()}) ${isCur ? "★" : ""}</summary>
           <div class="adm-u-134">
             <div class="form-group">
@@ -751,7 +751,7 @@
     const sortedAdmNews = (STORE.news || []).slice().sort((a, b) => String((b && b.date) || "").localeCompare(String((a && a.date) || "")));
     const superCanVis = hasPermission("adm-display");
     const newsListHtml = sortedAdmNews.map(n => `
-      <tr style="${n.visible === false ? "opacity:0.55;background:#f8fafc;" : ""}">
+      <tr class="${n.visible === false ? "adm-row-dim-alt" : ""}">
         ${superCanVis ? `<td class="adm-u-020"><input type="checkbox" class="adm-vis-chk adm-vis-news-chk" data-id="${n.id}" ${n.visible !== false ? "checked" : ""} title="👁️" /></td>` : ""}
         <td><img src="${escapeHtml(safeMediaUrl(n.image, "images/mosque-exterior.jpg"))}" class="adm-u-367" /></td>
         <td class="adm-u-019"><strong>${escapeHtml(pickLang(n.title, lang))}</strong>${n.status === "draft" ? ` <span class="news-status-draft">${escapeHtml(({ nb: "📝 Utkast", en: "📝 Draft", ar: "📝 مسودة", so: "📝 Qabyo", tr: "📝 Taslak", ku: "📝 Reşnivîs", ur: "📝 مسودہ", fa: "📝 پیش‌نویس", ps: "📝 مسوده" })[lang] || "📝 Utkast")}</span>` : (n.publishAt && n.publishAt > getHarstadTodayISO() ? ` <span class="news-status-sched">⏰ ${escapeHtml(n.publishAt)}</span>` : "")}</td>
@@ -939,7 +939,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=12.23" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=12.24" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -1003,7 +1003,7 @@
         const pvBox = document.getElementById("adm-news-pdf-preview");
         draftPdfName = f.name;
         draftPdfUrl = await uploadMediaToCloudOrKeep(ev.target.result, "news_pdf", f.name, (pct) => {
-          if (pvBox) pvBox.innerHTML = `<div class="adm-up-prog-wrap"><span>☁️ ${escapeHtml(f.name)}</span><strong dir="ltr">${pct}%</strong><div class="adm-up-prog-bar"><div style="width:${pct}%;"></div></div></div>`;
+          if (pvBox) pvBox.innerHTML = `<div class="adm-up-prog-wrap"><span>☁️ ${escapeHtml(f.name)}</span><strong dir="ltr">${pct}%</strong><div class="adm-up-prog-bar"><div data-adm-w="${pct}"></div></div></div>`;
         });
         renderPdfPreview();
       };
@@ -1313,10 +1313,10 @@
     const tkImp = TK_IMP_I18N[lang] || TK_IMP_I18N.nb;
 
     const rows = STORE.ticker.map(tk => `
-      <tr style="${tk.important ? "background:#fff5f5;" : ""}">
+      <tr class="${tk.important ? "adm-row-imp" : ""}">
         <td class="adm-u-235">
           ${tk.important ? `<span class="adm-u-378">${escapeHtml(tkImp.badge)}</span>` : ""}
-          <span style="${tk.important ? "color:#c81e1e;font-weight:400;" : ""}">${escapeHtml(pickLang(tk.text, lang))}</span>
+          <span class="${tk.important ? "adm-imp-txt" : ""}">${escapeHtml(pickLang(tk.text, lang))}</span>
         </td>
         <td>${escapeHtml(tk.startDate || "—")} → ${escapeHtml(tk.endDate || "—")}</td>
         <td class="adm-u-020">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-tk-chk" data-id="${tk.id}" ${tk.active ? "checked" : ""} title="👁️" />` : (tk.active ? "✅" : "⏸️")}</td>
@@ -1625,12 +1625,12 @@
       const linkedN = p.sourceNewsId ? newsMapGal.get(p.sourceNewsId) : null;
       const isHiddenByNews = Boolean(p.sourceNewsId && (!linkedN || linkedN.visible === false || linkedN.status === "draft"));
       const srcBadge = p.sourceNewsId
-        ? `<span style="font-size:0.7rem;padding:1px 6px;border-radius:99px;font-weight:800;background:${isHiddenByNews ? "#fee2e2" : "#e0f2fe"};color:${isHiddenByNews ? "#991b1b" : "#075985"};">${escapeHtml(isHiddenByNews ? GP.linkedHidden : GP.linkedNews)}</span>`
+        ? `<span class="adm-gal-tag ${isHiddenByNews ? "is-hidden" : ""}">${escapeHtml(isHiddenByNews ? GP.linkedHidden : GP.linkedNews)}</span>`
         : "";
       return `
-      <div class="gallery-card" style="${(p.visible === false || isHiddenByNews) ? "opacity:0.58;" : ""}${editingGalleryPhotoId === p.id ? "outline:2px solid var(--gold);" : ""}">
+      <div class="gallery-card ${(p.visible === false || isHiddenByNews) ? "adm-gal-dim" : ""} ${editingGalleryPhotoId === p.id ? "adm-gal-editing" : ""}">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=12.23"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=12.24"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption adm-u-382">
@@ -1654,7 +1654,7 @@
     }).join("");
 
     const videoRows = (STORE.gallery.videos || []).map(v => `
-      <tr style="${v.visible === false ? "opacity:0.55;" : ""}">
+      <tr class="${v.visible === false ? "adm-row-dim" : ""}">
         <td class="adm-u-200">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-vid-chk adm-u-018" data-id="${escapeHtml(v.id)}" ${v.visible !== false ? "checked" : ""} title="${escapeHtml(gL.toggleVis)}" aria-label="${escapeHtml(gL.toggleVis)}" />` : ""}${escapeHtml(pickLang(v.title, lang))}</td>
         <td>${escapeHtml(v.category)}</td>
         <td class="adm-u-389" dir="ltr">${escapeHtml(v.url)}</td>
@@ -1665,7 +1665,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div class="adm-u-390">
-          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.23" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.24" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -1682,7 +1682,7 @@
         </div>
 
         <div class="adm-u-392">
-          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.23" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.24" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -1727,7 +1727,7 @@
         <div class="adm-u-045">
           <button type="button" class="btn btn-gold btn-sm" id="adm-gal-cleanup-btn">${escapeHtml(GP.cleanBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm adm-u-025" id="adm-gal-restore-btn">
-            <img src="images/icon-gallery.png?v=12.23" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+            <img src="images/icon-gallery.png?v=12.24" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
             <span>${escapeHtml(gL.restoreBtn)}</span>
           </button>
         </div>
@@ -2113,7 +2113,7 @@
 
     const superGrVis = hasPermission("adm-display");
     const rows = STORE.greetings.slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).map(g => `
-      <tr style="${g.visible === false ? "opacity:0.55;background:#f8fafc;" : ""}">
+      <tr class="${g.visible === false ? "adm-row-dim-alt" : ""}">
         ${superGrVis ? `<td class="adm-u-020"><input type="checkbox" class="adm-vis-chk adm-vis-gr-chk" data-id="${g.id}" ${g.visible !== false ? "checked" : ""} title="👁️" /></td>` : ""}
         <td><img src="${escapeHtml(safeMediaUrl(g.image, "images/greeting-eid.jpg"))}" class="adm-u-399" /></td>
         <td>${g.type === "condolence" ? "🕊️" : "🎉"}</td>

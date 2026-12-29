@@ -7,7 +7,7 @@
      - js/admin-cms.js            (Universal Site Text Editor)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_ADMIN = "12.23";
+  window.__NKS_VER_ADMIN = "12.24";
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
@@ -35,7 +35,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=12.23" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=12.24" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -323,7 +323,7 @@
     const box = existing || document.createElement("div");
     box.id = "adm-monthly-backup-rem";
     box.className = "alert-box alert-info";
-    box.style.cssText = "display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:6px 0 10px;font-size:0.8rem;padding:8px 12px;";
+    box.classList.add("adm-top-bar-box");
     box.innerHTML = `<span>${escapeHtml(lastIso ? B9.msg(daysSince) : B9.never)}</span><button type="button" class="btn btn-outline btn-sm" id="btn-adm-rem-go-bk">${escapeHtml(B9.btn)}</button>`;
     if (!existing) anchor.insertAdjacentElement("afterend", box);
     document.getElementById("btn-adm-rem-go-bk")?.addEventListener("click", () => {
@@ -1031,10 +1031,10 @@
     if (isAdminModLoaded(modKey)) return Promise.resolve(true);
     if (_admModPromises[modKey]) return _admModPromises[modKey];
     const fileMap = {
-      content: "js/admin-mod-content.js?v=12.23",
-      community: "js/admin-mod-community.js?v=12.23",
-      governance: "js/admin-mod-governance.js?v=12.23",
-      cms: "js/admin-cms.js?v=12.23"
+      content: "js/admin-mod-content.js?v=12.24",
+      community: "js/admin-mod-community.js?v=12.24",
+      governance: "js/admin-mod-governance.js?v=12.24",
+      cms: "js/admin-cms.js?v=12.24"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(false);
@@ -1180,4 +1180,45 @@
     refreshUsersTab: () => { if (isSuperAdmin() && window.__NKS_ADM_MODS.governance && document.getElementById("adm-users") && document.getElementById("adm-users").innerHTML.trim()) window.__NKS_ADM_MODS.governance.renderAdmUsers(); },
     resetAdminUserEdit: () => { if (window.__NKS_ADM_MODS.governance && typeof window.__NKS_ADM_MODS.governance.resetAdminUserEdit === "function") window.__NKS_ADM_MODS.governance.resetAdminUserEdit(); }
   };
+  function applyAdmDynamicVars(rootEl) {
+    const scope = (rootEl && rootEl.querySelectorAll) ? rootEl : document;
+    scope.querySelectorAll("[data-adm-w]").forEach((el) => {
+      const v = Number(el.getAttribute("data-adm-w"));
+      if (Number.isFinite(v)) el.style.width = `${Math.max(0, Math.min(100, v))}%`;
+    });
+    scope.querySelectorAll("[data-adm-h]").forEach((el) => {
+      const v = Number(el.getAttribute("data-adm-h"));
+      if (Number.isFinite(v)) el.style.height = `${Math.max(0, Math.min(100, v))}%`;
+    });
+    scope.querySelectorAll("[data-adm-c1]").forEach((el) => {
+      const c1 = el.getAttribute("data-adm-c1") || "";
+      const c2 = el.getAttribute("data-adm-c2") || "";
+      const acc = el.getAttribute("data-adm-acc") || "";
+      if (c1 && c2) el.style.background = `linear-gradient(135deg,${c1} 0%,${c2} 100%)`;
+      if (acc) el.style.borderColor = acc;
+    });
+    scope.querySelectorAll("[data-adm-dot]").forEach((el) => {
+      const acc = el.getAttribute("data-adm-dot") || "";
+      if (acc) el.style.background = acc;
+    });
+  }
+  window.__NKS_APPLY_ADM_VARS = applyAdmDynamicVars;
+  if (typeof MutationObserver === "function" && !window.__NKS_ADM_VARS_OBS) {
+    window.__NKS_ADM_VARS_OBS = true;
+    const _obs = new MutationObserver((muts) => {
+      for (let i = 0; i < muts.length; i++) {
+        const t = muts[i].target;
+        if (t && t.nodeType === 1 && t.closest && t.closest("#modal-admin")) {
+          applyAdmDynamicVars(t);
+        }
+      }
+    });
+    const _bindObs = () => {
+      const m = document.getElementById("modal-admin");
+      if (m) { applyAdmDynamicVars(m); _obs.observe(m, { childList: true, subtree: true }); }
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", _bindObs, { once: true });
+    else _bindObs();
+  }
+
 })();
