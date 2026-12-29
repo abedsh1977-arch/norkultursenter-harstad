@@ -588,7 +588,7 @@ try {
 }
 
 
-// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.26)
+// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.27)
 try {
   const aaCode = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
   if (!/"BDI"/.test(aaCode)) {
@@ -617,7 +617,7 @@ for (const htmlRel of ['index.html', 'greetings.html']) {
 }
 
 
-// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.26)
+// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.27)
 try {
   const swTxt = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   if (!/AbortController/.test(swTxt) || !/docs.+pdf/i.test(swTxt)) {
@@ -640,7 +640,7 @@ try {
 }
 
 
-// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.26)
+// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.27)
 try {
   const stTxt = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const prTxt = fs.readFileSync(path.join(ROOT, 'css/print.css'), 'utf8');
@@ -669,7 +669,7 @@ try {
 }
 
 
-// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.26)
+// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.27)
 try {
   const stC = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const seaC = fs.readFileSync(path.join(ROOT, 'css/nks-seasonal-themes.css'), 'utf8');
@@ -689,7 +689,7 @@ try {
 }
 
 
-// 26. Phase 5 Lazy Astronomy Module, 9-Language Parity, Admin Visibility & Reduced-Motion Guard (v12.26)
+// 26. Phase 5 Lazy Astronomy Module, 9-Language Parity, Admin Visibility & Reduced-Motion Guard (v12.27)
 try {
   const astPath = path.join(ROOT, 'js/mod-astronomy.js');
   if (!fs.existsSync(astPath) || fs.statSync(astPath).size < 2000) {
@@ -744,7 +744,7 @@ try {
 }
 
 
-// 28. Phase 6 Mosque TV Kiosk, DSB 7-Day Quick Cards, Smart Map Hub & Auto Civic Holiday Guard (v12.26)
+// 28. Phase 6 Mosque TV Kiosk, DSB 7-Day Quick Cards, Smart Map Hub & Auto Civic Holiday Guard (v12.27)
 try {
   const tvPath = path.join(ROOT, 'js/mod-mosque-tv.js');
   if (!fs.existsSync(tvPath) || fs.statSync(tvPath).size < 2500) {
@@ -778,7 +778,7 @@ try {
 }
 
 
-// 29. Phase 7 Mosque TV Admin Notice, GitHub Actions CI Workflow & Responsive WebP Optimizer Guard (v12.26)
+// 29. Phase 7 Mosque TV Admin Notice, GitHub Actions CI Workflow & Responsive WebP Optimizer Guard (v12.27)
 try {
   const wfPath = path.join(ROOT, '.github/workflows/nks-qa.yml');
   if (!fs.existsSync(wfPath) || !/scripts\/qa-predeploy\.mjs/.test(fs.readFileSync(wfPath, 'utf8'))) {
@@ -894,7 +894,7 @@ try {
 }
 
 
-// 33. v12.26 All 18 Aspect-Matched Civic Studio Cards, 6 3D Metallic Ornaments/Flags, Lazy Wisdom Pack & Reduced-Motion Guard
+// 33. v12.27 All 18 Aspect-Matched Civic Studio Cards, 6 3D Metallic Ornaments/Flags, Lazy Wisdom Pack & Reduced-Motion Guard
 try {
   for (const stem of ['card-17mai-royal', 'card-17mai-gold', 'card-17mai-ivory', 'card-newyear-gold', 'card-newyear-indigo', 'card-newyear-ivory']) {
     for (const suf of ['', '-sq', '-wide']) {
@@ -923,8 +923,51 @@ try {
     errors.push('Check #33 failed: css/nks-seasonal-themes.css missing nksFlagWave or nksStarburstPulse keyframes!');
   }
 } catch (e) {
-  errors.push(`Check #33 v12.26 guard failed: ${e.message}`);
+  errors.push(`Check #33 v12.27 guard failed: ${e.message}`);
 }
+
+// 34. v12.27 Cross-Module Bridge Parity, Corrupted Setter-Comparison & Visibility Override Guard
+try {
+  const appTxt = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
+  const mBr = appTxt.match(/window\.__NKS_APP_BRIDGE\s*=\s*\{([\s\S]*?)\n  \};/);
+  if (!mBr) {
+    errors.push('Check #34: window.__NKS_APP_BRIDGE missing in js/app.js');
+  } else {
+    const brBody = mBr[1];
+    for (const fn of fs.readdirSync(path.join(ROOT, 'js'))) {
+      if (!fn.endsWith('.js')) continue;
+      const ft = fs.readFileSync(path.join(ROOT, 'js', fn), 'utf8');
+      if (/\bB\.set[A-Za-z0-9_]+\(\s*==/.test(ft)) {
+        errors.push(`Check #34: Corrupted comparison inside setter call in js/${fn}`);
+      }
+      if (fn.startsWith('mod-')) {
+        const mImp = ft.match(/const\s*\{([\s\S]*?)\}\s*=\s*B;/);
+        if (mImp) {
+          for (const rawTok of mImp[1].replace(/\n/g, ' ').split(',')) {
+            const key = rawTok.trim().split(':')[0].trim();
+            if (key && !new RegExp(`\\b${key}\\b`).test(brBody)) {
+              errors.push(`Check #34: __NKS_APP_BRIDGE missing export "${key}" required by js/${fn}`);
+            }
+          }
+        }
+        const directRe = /\bB\.([A-Za-z0-9_]+)/g;
+        let dm;
+        while ((dm = directRe.exec(ft)) !== null) {
+          if (!new RegExp(`\\b${dm[1]}\\b`).test(brBody)) {
+            errors.push(`Check #34: __NKS_APP_BRIDGE missing direct property "B.${dm[1]}" used by js/${fn}`);
+          }
+        }
+      }
+    }
+  }
+  const ovTxt = fs.readFileSync(path.join(ROOT, 'css/nks-overrides.css'), 'utf8');
+  if (!ovTxt.includes('.nks-vis-hidden')) {
+    errors.push('Check #34: .nks-vis-hidden visibility guard missing in css/nks-overrides.css');
+  }
+} catch (e) {
+  errors.push(`Check #34 v12.27 guard failed: ${e.message}`);
+}
+
 
 if (errors.length) {
   console.error('❌ Pre-deploy QA FAILED:\n - ' + errors.join('\n - '));

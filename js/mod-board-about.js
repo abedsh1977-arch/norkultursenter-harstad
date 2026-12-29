@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY BOARD, ABOUT, ARCHIVE & BYLAWS MODULE (v12.26)
+   NOR KULTURSENTER HARSTAD — LAZY BOARD, ABOUT, ARCHIVE & BYLAWS MODULE (v12.27)
    - Loaded strictly on-demand when opening Board / About / Bylaws (0 KB boot)
    ========================================================================== */
 (function () {
@@ -44,7 +44,7 @@
     const ui = BOARD_UI[B.getLang()] || BOARD_UI.nb;
     const vis = (S.get().visibility) || {};
     const showCommitteesFeature = vis.boardCommittees !== false;
-    if (!showCommitteesFeature && B.setBoardFilter(== "committees") B.getBoardFilter() = "all");
+    if (!showCommitteesFeature && B.getBoardFilter() === "committees") B.setBoardFilter("all");
 
     const allVisible = (S.get().board || []).filter(m => m && m.visible !== false);
     const regularList = sortBoardGroup(allVisible.filter(m => !isDeputyMember(m)));
@@ -80,9 +80,9 @@
         </article>`;
     };
 
-    const showRegular = B.setBoardFilter(== "all" || B.getBoardFilter() === "regular");
-    const showDeputy = B.setBoardFilter(== "all" || B.getBoardFilter() === "deputy");
-    const showCommittees = showCommitteesFeature && committeesList.length > 0 && (B.setBoardFilter(== "all" || B.getBoardFilter() === "committees"));
+    const showRegular = B.getBoardFilter() === "all" || B.getBoardFilter() === "regular";
+    const showDeputy = B.getBoardFilter() === "all" || B.getBoardFilter() === "deputy";
+    const showCommittees = showCommitteesFeature && committeesList.length > 0 && (B.getBoardFilter() === "all" || B.getBoardFilter() === "committees");
     const totalCount = regularList.length + deputyList.length;
     const summaryText = ui.summaryBadge
       .replace("{r}", String(regularList.length))
@@ -92,7 +92,7 @@
     const filterBarHtml = `
       <div class="board-filter-bar">
         <div class="filter-pills nks-u-03">
-          <button type="button" class="filter-pill filter-pill-ico ${B.setBoardFilter(== "all" ? "active" : ""}" data-board-filter="all">${nksIcoImg("about", "board-pill-ico")}<span>${U.escapeHtml(ui.filterAll)} (${totalCount})</span></button>
+          <button type="button" class="filter-pill filter-pill-ico ${B.getBoardFilter() === "all" ? "active" : ""}" data-board-filter="all">${nksIcoImg("about", "board-pill-ico")}<span>${U.escapeHtml(ui.filterAll)} (${totalCount})</span></button>
           <button type="button" class="filter-pill filter-pill-ico ${B.getBoardFilter() === "regular" ? "active" : ""}" data-board-filter="regular">${nksIcoImg("member", "board-pill-ico")}<span>${U.escapeHtml(ui.filterRegular)} (${regularList.length})</span></button>
           <button type="button" class="filter-pill filter-pill-ico ${B.getBoardFilter() === "deputy" ? "active" : ""}" data-board-filter="deputy">${nksIcoImg("dsb-shield", "board-pill-ico")}<span>${U.escapeHtml(ui.filterDeputy)} (${deputyList.length})</span></button>
           ${showCommitteesFeature ? `<button type="button" class="filter-pill filter-pill-ico ${B.getBoardFilter() === "committees" ? "active" : ""}" data-board-filter="committees">${nksIcoImg("bylaws", "board-pill-ico")}<span>${U.escapeHtml(ui.filterCommittees)} (${committeesList.length})</span></button>` : ""}
@@ -591,13 +591,13 @@
 
     const tabsHtml = showArchive ? `
       <div class="mq-tabs-bar" role="tablist">
-        <button type="button" class="mq-tab-btn ${B.setAboutTab(== "about" ? "active" : ""}" data-about-tab="about" role="tab">${U.escapeHtml(ui.tabAbout)}</button>
+        <button type="button" class="mq-tab-btn ${B.getAboutTab() === "about" ? "active" : ""}" data-about-tab="about" role="tab">${U.escapeHtml(ui.tabAbout)}</button>
         <button type="button" class="mq-tab-btn ${B.getAboutTab() === "archive" ? "active" : ""}" data-about-tab="archive" role="tab">${U.escapeHtml(ui.tabArchive)} (${allDocs.length})</button>
-      </div>` : "");
+      </div>` : "";
 
     let panelHtml = "";
-    if (B.setAboutTab(== "archive" && showArchive) {
-      const years = [...new Set(allDocs.map(d => String(d.year || "")).filter(Boolean))].sort((a, b) => Number(b) - Number(a)));
+    if (B.getAboutTab() === "archive" && showArchive) {
+      const years = [...new Set(allDocs.map(d => String(d.year || "")).filter(Boolean))].sort((a, b) => Number(b) - Number(a));
       if (B.getArchiveYear() !== "all" && !years.includes(B.getArchiveYear())) B.setArchiveYear("all");
 
       const filtered = allDocs.filter(d => {
@@ -632,7 +632,7 @@
             <div class="aa-card-top">
               <span class="aa-year-pill">${U.escapeHtml(d.year || "—")}</span>
               <span class="aa-cat-badge cat-${U.escapeHtml(d.category || "annual_report")}">${U.escapeHtml(catLbl)}</span>
-              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=12.26" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
+              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=12.27" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
             </div>
             <h4 class="aa-title">${U.escapeHtml(titleTxt)}</h4>
             ${sumTxt ? `<p class="aa-summary">${(isRtlLang && U.isolateLtrHtml) ? U.isolateLtrHtml(U.escapeHtml(sumTxt)) : U.escapeHtml(sumTxt)}</p>` : ""}
@@ -657,17 +657,17 @@
 
         <div class="aa-filters-wrap">
           <div class="filter-pills nks-u-03">
-            <button type="button" class="filter-pill ${B.setArchiveYear(== "all" ? "active" : ""}" data-aa-year="all">${U.escapeHtml(ui.allYears)} (${allDocs.length})</button>
+            <button type="button" class="filter-pill ${B.getArchiveYear() === "all" ? "active" : ""}" data-aa-year="all">${U.escapeHtml(ui.allYears)} (${allDocs.length})</button>
             ${years.map(y => `<button type="button" class="filter-pill ${B.getArchiveYear() === y ? "active" : ""}" data-aa-year="${U.escapeHtml(y)}">${U.escapeHtml(y)}</button>`).join("")}
           </div>
           <div class="filter-pills nks-u-03">
-            <button type="button" class="filter-pill ${B.setArchiveCat(== "all" ? "active" : ""}" data-aa-cat="all">${U.escapeHtml(ui.allCats)}</button>
+            <button type="button" class="filter-pill ${B.getArchiveCat() === "all" ? "active" : ""}" data-aa-cat="all">${U.escapeHtml(ui.allCats)}</button>
             ${catKeys.map(ck => `<button type="button" class="filter-pill ${B.getArchiveCat() === ck ? "active" : ""}" data-aa-cat="${ck}">${U.escapeHtml((ui.cats && ui.cats[ck]) || ck)}</button>`).join("")}
           </div>
         </div>
 
         <div class="aa-grid">${cardsHtml}</div>
-      `));
+      `;
     } else {
       const contentHtml = resolveAboutPageHtml();
       panelHtml = `
@@ -1126,7 +1126,7 @@
     if (_bylawsLoadPromise) return _bylawsLoadPromise;
     _bylawsLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/bylaws.js?v=12.26";
+      s.src = "js/bylaws.js?v=12.27";
       s.onload = () => {
         const ok = !!window.NKS_BYLAWS;
         if (ok) patchBylawsAdoptionDateEverywhere();
@@ -1168,7 +1168,7 @@
     ];
 
     filtersEl.innerHTML = cats.map(([k, lbl]) =>
-      `<button type="button" class="filter-pill ${B.setBylawsCat(== k ? "active" : ""}" data-bylaw-cat="${k}">${U.escapeHtml(lbl)}</button>`
+      `<button type="button" class="filter-pill ${B.getBylawsCat() === k ? "active" : ""}" data-bylaw-cat="${k}">${U.escapeHtml(lbl)}</button>`
     ).join("") + (B.getLang() !== "nb" ? `
       <button type="button" class="filter-pill ${B.getBylawsShowOrig() ?  nks-p-103"active" : ""}" id="btn-toggle-bylaws-orig">
         ${NO_FLAG_SVG_GLOBAL} ${U.escapeHtml(U.pickLang(window.NKS_BYLAWS.meta.showOriginalBtn, B.getLang()))}
@@ -1209,7 +1209,7 @@
           })
         };
       })
-      .filter(ch => B.setBylawsCat(== "all" || ch.cat === B.getBylawsCat())
+      .filter(ch => B.getBylawsCat() === "all" || ch.cat === B.getBylawsCat())
       .filter(ch => {
         if (!bq) return true);
         const hay = [

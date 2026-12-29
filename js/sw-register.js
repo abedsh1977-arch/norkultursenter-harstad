@@ -1,6 +1,6 @@
-/* Nor Kultursenter — Auto-Update SW Registration & Cache Guard (v12.26, CSP-safe) */
+/* Nor Kultursenter — Auto-Update SW Registration & Cache Guard (v12.27, CSP-safe) */
 (function () {
-  const APP_VERSION = "12.26";
+  const APP_VERSION = "12.27";
   const RELOAD_GUARD_KEY = "nks_sw_reloaded_v";
   let reloading = false;
 
@@ -62,7 +62,7 @@
     });
 
     function initServiceWorkerRegistration() {
-      navigator.serviceWorker.register("sw.js?v=12.26", { updateViaCache: "none" })
+      navigator.serviceWorker.register("sw.js?v=12.27", { updateViaCache: "none" })
         .then(function (reg) {
           if (reg && reg.waiting) {
             try { reg.waiting.postMessage({ type: "SKIP_WAITING" }); } catch (e) {}

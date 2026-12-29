@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY LUXURY GREETING/CONDOLENCE CARD ENGINE (v12.26)
+   NOR KULTURSENTER HARSTAD — LAZY LUXURY GREETING/CONDOLENCE CARD ENGINE (v12.27)
    - Loaded strictly on-demand when exporting/sharing a card (0 KB initial boot)
    ========================================================================== */
 (function () {
@@ -8,7 +8,7 @@
   const isolateLtrTokens = U.isolateLtrTokens || ((s) => String(s || ""));
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
 
-  /* v12.26 Principal: Unified Luxury Greeting/Condolence Card Renderer + Quick Preview + Weak-Network Compression */
+  /* v12.27 Principal: Unified Luxury Greeting/Condolence Card Renderer + Quick Preview + Weak-Network Compression */
   const NKS_CARD_PREVIEW_UI_9 = {
     nb: { previewTitle: "Forhåndsvisning av kort", send: "📤 Send / Del kort", cancel: "Avbryt", saved: "✅ Kortet er klart!" },
     en: { previewTitle: "Card Quick Preview", send: "📤 Send / Share Card", cancel: "Cancel", saved: "✅ Card ready!" },
@@ -118,7 +118,7 @@
     const badge = String((opts && opts.badge) || "").replace(/^[\s\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+/u, "").trim();
     const condLine = String((opts && opts.condLine) || "");
     const dateStr = String((opts && opts.date) || "");
-    const logoUrl = String((opts && opts.logoUrl) || "images/logo-main.png?v=12.26");
+    const logoUrl = String((opts && opts.logoUrl) || "images/logo-main.png?v=12.27");
     const brandName = String((opts && opts.brandName) || "Nor Kultursenter");
 
     if (document.fonts && document.fonts.ready) {
@@ -161,50 +161,103 @@
       ctx.closePath(); ctx.fillStyle = starCol; ctx.fill(); ctx.restore();
     });
 
-    const logoIm = await _nksCardLoadImg(logoUrl);
-    if (logoIm) ctx.drawImage(logoIm, W / 2 - 58, 84, 116, 116);
+    const photoUrl = String((opts && opts.photoUrl) || "").trim();
+    const [logoIm, photoIm] = await Promise.all([
+      _nksCardLoadImg(logoUrl),
+      photoUrl ? _nksCardLoadImg(photoUrl) : Promise.resolve(null)
+    ]);
+    const hasPhoto = Boolean(photoIm && photoIm.naturalWidth > 40 && photoIm.naturalHeight > 40);
 
     const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
     const bodyFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
     const heriFam = '"Amiri", "IBM Plex Sans Arabic", Georgia, serif';
 
+    const logoSz = hasPhoto ? 86 : 116;
+    const logoY = hasPhoto ? 68 : 84;
+    if (logoIm) ctx.drawImage(logoIm, W / 2 - logoSz / 2, logoY, logoSz, logoSz);
+
     ctx.textAlign = "center"; ctx.textBaseline = "top";
     ctx.fillStyle = isDark ? "#f5d787" : "#7a520b";
-    ctx.font = `700 28px ${dispFam}`;
-    ctx.fillText(brandName, W / 2, 216);
+    ctx.font = `700 ${hasPhoto ? 24 : 28}px ${dispFam}`;
+    ctx.fillText(brandName, W / 2, hasPhoto ? 164 : 216);
 
     if (badge) {
-      ctx.font = `800 26px ${dispFam}`;
-      const pw = Math.min(540, Math.max(220, ctx.measureText(badge).width + 64));
-      const px0 = (W - pw) / 2, py0 = 268;
+      ctx.font = `800 ${hasPhoto ? 22 : 26}px ${dispFam}`;
+      const ph = hasPhoto ? 44 : 54;
+      const pw = Math.min(540, Math.max(210, ctx.measureText(badge).width + 58));
+      const px0 = (W - pw) / 2, py0 = hasPhoto ? 202 : 268;
       ctx.fillStyle = isCond ? "rgba(148, 163, 184, 0.22)" : (isEid ? "rgba(250, 228, 154, 0.18)" : "#0b2239");
       ctx.beginPath();
-      if (typeof ctx.roundRect === "function") ctx.roundRect(px0, py0, pw, 54, 27);
-      else ctx.rect(px0, py0, pw, 54);
+      if (typeof ctx.roundRect === "function") ctx.roundRect(px0, py0, pw, ph, ph / 2);
+      else ctx.rect(px0, py0, pw, ph);
       ctx.fill();
       ctx.strokeStyle = isCond ? "#cbd5e1" : "#d9aa42"; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = isCond ? "#f8fafc" : "#fae49a";
-      ctx.fillText(badge, W / 2, py0 + 12);
+      ctx.fillText(badge, W / 2, py0 + (hasPhoto ? 10 : 12));
     }
 
-    let y = 352;
+    let y = hasPhoto ? 266 : 352;
+    if (hasPhoto) {
+      const boxW = 740, boxH = 300;
+      const bx = (W - boxW) / 2, by = y;
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.30)";
+      ctx.shadowBlur = 22;
+      ctx.shadowOffsetY = 8;
+      ctx.beginPath();
+      if (typeof ctx.roundRect === "function") ctx.roundRect(bx, by, boxW, boxH, 20);
+      else ctx.rect(bx, by, boxW, boxH);
+      ctx.fillStyle = isDark ? "#0d1f35" : "#ffffff";
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      if (typeof ctx.roundRect === "function") ctx.roundRect(bx, by, boxW, boxH, 20);
+      else ctx.rect(bx, by, boxW, boxH);
+      ctx.clip();
+      const sRatio = photoIm.naturalWidth / photoIm.naturalHeight;
+      const tRatio = boxW / boxH;
+      let sx = 0, sy = 0, sw = photoIm.naturalWidth, sh = photoIm.naturalHeight;
+      if (sRatio > tRatio) {
+        sw = photoIm.naturalHeight * tRatio;
+        sx = (photoIm.naturalWidth - sw) / 2;
+      } else {
+        sh = photoIm.naturalWidth / tRatio;
+        sy = (photoIm.naturalHeight - sh) / 2;
+      }
+      ctx.drawImage(photoIm, sx, sy, sw, sh, bx, by, boxW, boxH);
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      if (typeof ctx.roundRect === "function") ctx.roundRect(bx, by, boxW, boxH, 20);
+      else ctx.rect(bx, by, boxW, boxH);
+      ctx.strokeStyle = isCond ? "#cbd5e1" : "#d49f2a";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      ctx.restore();
+      y += boxH + 26;
+    }
+
     if (isCond && condLine) {
-      ctx.fillStyle = "#e2e8f0"; ctx.font = `700 34px ${heriFam}`;
-      ctx.fillText(condLine, W / 2, y); y += 60;
+      ctx.fillStyle = "#e2e8f0"; ctx.font = `700 ${hasPhoto ? 28 : 34}px ${heriFam}`;
+      ctx.fillText(condLine, W / 2, y); y += hasPhoto ? 44 : 60;
     }
 
     ctx.fillStyle = isDark ? "#ffffff" : "#0b2239";
-    ctx.font = `800 44px ${dispFam}`;
-    _nksCardWrapLines(ctx, titleStr, W - 180, 3).forEach((l) => { ctx.fillText(l, W / 2, y); y += 56; });
+    ctx.font = `800 ${hasPhoto ? 36 : 44}px ${dispFam}`;
+    _nksCardWrapLines(ctx, titleStr, W - 170, hasPhoto ? 2 : 3).forEach((l) => { ctx.fillText(l, W / 2, y); y += hasPhoto ? 46 : 56; });
 
-    y += 12;
+    y += 8;
     ctx.fillStyle = isCond ? "#94a3b8" : "#d49f2a";
-    ctx.fillRect(W / 2 - 140, y, 280, 4);
-    y += 32;
+    ctx.fillRect(W / 2 - 130, y, 260, 3);
+    y += hasPhoto ? 20 : 32;
 
     ctx.fillStyle = isDark ? "#e2e8f0" : "#2d3a4b";
-    ctx.font = `500 31px ${isRtl ? heriFam : bodyFam}`;
-    _nksCardWrapLines(ctx, msgStr, W - 180, 8).forEach((l) => { ctx.fillText(l, W / 2, y); y += 47; });
+    ctx.font = `500 ${hasPhoto ? 27 : 31}px ${isRtl ? heriFam : bodyFam}`;
+    const maxMsgLines = hasPhoto ? (isCond && condLine ? 4 : 5) : 8;
+    _nksCardWrapLines(ctx, msgStr, W - 170, maxMsgLines).forEach((l) => { ctx.fillText(l, W / 2, y); y += hasPhoto ? 40 : 47; });
 
     ctx.fillStyle = isCond ? "rgba(203, 213, 225, 0.25)" : "rgba(184, 134, 40, 0.3)";
     ctx.fillRect(110, H - 150, W - 220, 2);

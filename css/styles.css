@@ -1,28 +1,28 @@
 @layer nks-styles, nks-overrides;
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=12.26") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=12.27") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=12.26") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=12.27") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=12.26") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=12.27") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=12.26") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=12.27") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -144,7 +144,7 @@ button, input, select, textarea {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.26");
+  background-image: url("../images/pattern-rajab.svg?v=12.27");
   background-repeat: repeat;
   background-position: center;
   background-size: 205px auto;
@@ -1469,7 +1469,7 @@ img.img-watermark,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.26");
+  background-image: url("../images/pattern-rajab.svg?v=12.27");
   background-repeat: repeat;
   background-position: top center;
   background-size: 240px auto;
@@ -3271,7 +3271,7 @@ button,
 }
 
 /* ==========================================================================
-   v12.26: ASPECT-SAFE GREETING STUDIO FRAMES & ANIMATED 3D CIVIC FLANKS
+   v12.27: ASPECT-SAFE GREETING STUDIO FRAMES & ANIMATED 3D CIVIC FLANKS
    ========================================================================== */
 .gs-tpl-thumb img {
   width: 100%;
@@ -3352,7 +3352,7 @@ button,
 }
 
 /* ==========================================================================
-   v12.26 ULTIMATE PRINCIPAL STYLES
+   v12.27 ULTIMATE PRINCIPAL STYLES
    ========================================================================== */
 :root {
   --nks-icon-mobile: 56px;
@@ -3619,7 +3619,7 @@ html[data-nks-emblem-speed="off"] .nks-kinetic-img.is-community-emblem {
   }
 }
 
-/* v12.26 Default Sun-Arc Custom Property Fallbacks & Safari SVG Gradient Stop Bindings */
+/* v12.27 Default Sun-Arc Custom Property Fallbacks & Safari SVG Gradient Stop Bindings */
 .prayer-celestial-strip {
   background: var(--nks-sun-arc-bg, radial-gradient(ellipse at 50% 92%, rgba(201, 151, 56, 0.18) 0%, rgba(11, 34, 57, 0.92) 66%), linear-gradient(180deg, #071728 0%, #0d2a47 100%));
   border-color: var(--nks-sun-arc-border, rgba(229, 193, 108, 0.62));
@@ -3654,7 +3654,7 @@ html[data-nks-emblem-speed="off"] .nks-kinetic-img.is-community-emblem {
 .nks-mtn-stop-1 { stop-color: var(--nks-arc-mtn-1, #091d33); }
 .nks-arc-sub-rect { fill: var(--nks-arc-sub-fill, #061629); }
 
-/* v12.26 TRUE 3D ROTATING GOLDEN SPHERE GLOBE (Seamless 360° Texture Wrap + Larger Clear Emblem!) */
+/* v12.27 TRUE 3D ROTATING GOLDEN SPHERE GLOBE (Seamless 360° Texture Wrap + Larger Clear Emblem!) */
 @keyframes nksGlobeSpin3D {
   0%   { background-position: 0px 0px; }
   100% { background-position: calc(var(--orb-sz, 108px) * -4) 0px; }
@@ -3689,7 +3689,7 @@ html[data-nks-emblem-speed="off"] .nks-kinetic-img.is-community-emblem {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background-image: url("../images/community-emblem-3d.webp?v=12.26");
+  background-image: url("../images/community-emblem-3d.webp?v=12.27");
   background-repeat: repeat-x;
   background-size: calc(var(--orb-sz) * 4) var(--orb-sz);
   background-position: 0px 0px;
@@ -3745,4 +3745,46 @@ html[data-nks-emblem-speed="off"] .nks-globe-3d-tex { animation: none !important
   max-height: 277mm;
   object-fit: contain;
   margin: 0 auto;
+}
+
+/* v12.27 AUTO-REPOSITIONED NON-OVERLAPPING 3D GLOBE INSIDE #wisdom-card + ADMIN SIZE CONTROL */
+#wisdom-card.wisdom-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 14px;
+  align-items: start;
+}
+#wisdom-card .wisdom-top,
+#wisdom-card .wisdom-arabic,
+#wisdom-card .wisdom-translation,
+#wisdom-card .wisdom-footer {
+  grid-column: 1;
+  padding-inline-end: 0 !important;
+  min-width: 0;
+}
+#wisdom-card .wisdom-footer {
+  grid-column: 1 / -1;
+}
+#wisdom-card .nks-kinetic-sculpture.is-globe-3d {
+  position: relative !important;
+  top: auto !important;
+  inset-inline-end: auto !important;
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: center;
+  justify-self: center;
+  --orb-sz: 74px;
+  width: calc(var(--orb-sz) + 6px) !important;
+  height: calc(var(--orb-sz) + 10px) !important;
+  margin-inline-start: 2px;
+}
+html[data-nks-emblem-size="small"] #wisdom-card .nks-kinetic-sculpture.is-globe-3d { --orb-sz: 60px; }
+html[data-nks-emblem-size="large"] #wisdom-card .nks-kinetic-sculpture.is-globe-3d { --orb-sz: 92px; }
+html[data-nks-emblem-size="off"] #wisdom-card .nks-kinetic-sculpture.is-globe-3d { display: none !important; }
+html[data-nks-emblem-size="off"] #wisdom-card.wisdom-card { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 680px) {
+  #wisdom-card.wisdom-card { column-gap: 10px; }
+  #wisdom-card .nks-kinetic-sculpture.is-globe-3d { --orb-sz: 60px; }
+  html[data-nks-emblem-size="small"] #wisdom-card .nks-kinetic-sculpture.is-globe-3d { --orb-sz: 50px; }
+  html[data-nks-emblem-size="large"] #wisdom-card .nks-kinetic-sculpture.is-globe-3d { --orb-sz: 74px; }
 }
