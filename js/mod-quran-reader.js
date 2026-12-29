@@ -292,7 +292,7 @@
         }
       }
       if (!flowOpen) {
-        bodyHtml += `<div class="qr-arabic-flow" style="font-size:${quranFontRem}rem;">`;
+        bodyHtml += `<div class="qr-arabic-flow" data-nks-fs="${quranFontRem}">`;
         flowOpen = true;
       }
       const txt = stripLeadingBismillah(a.text, sNum, a.numberInSurah);
@@ -337,7 +337,7 @@
       const trTxt = trItem ? trItem.text : "";
       itemsHtml += `
         <div class="qr-trans-row">
-          <div class="qr-trans-ar" style="font-size:${quranFontRem}rem;">
+          <div class="qr-trans-ar" data-nks-fs="${quranFontRem}">
             ${U.escapeHtml(arTxt)} <span class="qr-ayah-num">﴿${toArabicIndicDigits(a.numberInSurah)}﴾</span>
           </div>
           ${trTxt ? `<div class="qr-trans-txt" dir="${trDir}"><strong>[${sNum}:${a.numberInSurah}]</strong> ${U.escapeHtml(trTxt)}</div>` : ""}
@@ -554,13 +554,13 @@
           <button type="button" class="btn ${effectiveMode === "trans" ? "btn-primary" : "btn-outline"} btn-sm" id="qr-mode-trans">${U.escapeHtml(ui.modeTrans)}</button>
         </div>
         <div class="qr-toolbar-group">
-          <input type="search" id="qr-surah-search" class="form-control" value="${U.escapeHtml(quranSurahQuery)}" placeholder="${U.escapeHtml(qp.searchPh)}" style="width:160px;padding:4px 8px;font-size:0.78rem;" />
+          <input type="search" id="qr-surah-search" class="form-control nks-p-258" value="${U.escapeHtml(quranSurahQuery)}" placeholder="${U.escapeHtml(qp.searchPh)}" />
           <select id="qr-surah-select" aria-label="${U.escapeHtml(ui.surahLbl)}">${surahOptions}</select>
           <select id="qr-juz-select" aria-label="${U.escapeHtml(qp.juzLbl)}">${juzOptions}</select>
-          <label style="font-size:0.82rem;font-weight:700;display:inline-flex;align-items:center;gap:4px;">
+          <label class="nks-p-259">
             ${U.escapeHtml(ui.pageLbl)}:
-            <input type="number" id="qr-page-input" min="1" max="604" value="${qs.page}" style="width:62px;" />
-            <span style="opacity:0.7;">/ 604</span>
+            <input class="nks-p-260" type="number" id="qr-page-input" min="1" max="604" value="${qs.page}" />
+            <span class="nks-p-261">/ 604</span>
           </label>
         </div>
         ${effectiveMode === "trans" ? `<select id="qr-trans-lang-select">${langOptions}</select>` : ""}
@@ -590,7 +590,7 @@
           <strong>📖 ${U.escapeHtml(qp.khTitle)}: <span id="qr-kh-pct" dir="ltr">${khPct}% (${qs.page}/604)</span></strong>
           <span id="qr-kh-rem">${U.escapeHtml(String(khRemPages) + " " + qp.khRem.replace("{d}", String(khDaily)))}</span>
         </div>
-        <div class="qr-khatmah-track"><div class="qr-khatmah-fill" id="qr-kh-fill" style="width:${khPct}%;"></div></div>
+        <div class="qr-khatmah-track"><div class="qr-khatmah-fill" id="qr-kh-fill" data-nks-w="${khPct}"></div></div>
         ${bookmarks.length ? `
           <div class="qr-bm-row">
             <span class="qr-quick-lbl">🔖 ${U.escapeHtml(qp.bmTitle)}:</span>
@@ -604,12 +604,12 @@
 
       ${qs.showAudio ? `
         <div class="qr-audio-bar">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;justify-content:space-between;">
-            <span id="qr-audio-surah-lbl" style="font-size:0.84rem;font-weight:700;color:var(--andalus-deep);">${U.escapeHtml(ui.audioLbl)} — ${U.escapeHtml(curSurah[1])}</span>
+          <div class="nks-p-262">
+            <span class="nks-p-263" id="qr-audio-surah-lbl">${U.escapeHtml(ui.audioLbl)} — ${U.escapeHtml(curSurah[1])}</span>
             <div class="nks-u-26">
-              <select id="qr-reciter-select" aria-label="${U.escapeHtml(qp.reciterLbl)}" style="font-size:0.78rem;padding:3px 7px;border-radius:7px;border:1px solid #cbd7e6;">${reciterOptions}</select>
-              <button type="button" class="btn ${quranAudioLoop ? "btn-gold" : "btn-outline"} btn-sm" id="qr-audio-loop" style="padding:3px 8px;font-size:0.76rem;">${U.escapeHtml(quranAudioLoop ? qp.repeatOn : qp.repeatOff)}</button>
-              <select id="qr-audio-speed" aria-label="${U.escapeHtml(qp.speedLbl)}" style="font-size:0.78rem;padding:3px 6px;border-radius:7px;border:1px solid #cbd7e6;">
+              <select class="nks-p-264" id="qr-reciter-select" aria-label="${U.escapeHtml(qp.reciterLbl)}">${reciterOptions}</select>
+              <button type="button" class="btn ${quranAudioLoop ?  nks-p-265"btn-gold" : "btn-outline"} btn-sm" id="qr-audio-loop">${U.escapeHtml(quranAudioLoop ? qp.repeatOn : qp.repeatOff)}</button>
+              <select class="nks-p-266" id="qr-audio-speed" aria-label="${U.escapeHtml(qp.speedLbl)}">
                 <option value="0.75" ${quranAudioSpeed === 0.75 ? "selected" : ""}>0.75x</option>
                 <option value="1" ${quranAudioSpeed === 1 ? "selected" : ""}>1.0x</option>
                 <option value="1.25" ${quranAudioSpeed === 1.25 ? "selected" : ""}>1.25x</option>
@@ -628,14 +628,14 @@
       </div>
 
       <div class="qr-book-stage qr-theme-${U.escapeHtml(quranTheme)}" id="qr-book-stage">
-        <div style="text-align:center;padding:48px 16px;font-weight:700;color:var(--andalus-deep);">
+        <div class="nks-p-267">
           📖 ${U.escapeHtml(ui.loading)}
         </div>
       </div>
 
       <div class="qr-nav-bar">
         <button type="button" class="btn btn-primary btn-sm" id="qr-btn-prev" ${qs.page <= 1 ? "disabled" : ""}>${U.escapeHtml(ui.prevPage)}</button>
-        <span style="font-size:0.8rem;color:var(--ink-muted);text-align:center;">${U.escapeHtml(ui.swipeHint)}</span>
+        <span class="nks-p-268">${U.escapeHtml(ui.swipeHint)}</span>
         <button type="button" class="btn btn-primary btn-sm" id="qr-btn-next" ${qs.page >= 604 ? "disabled" : ""}>${U.escapeHtml(ui.nextPage)}</button>
       </div>
     `;
@@ -850,9 +850,9 @@
     } catch (err) {
       if (myToken !== quranRenderToken) return;
       stage.innerHTML = `
-        <div class="alert-box alert-warn" style="text-align:center;padding:22px;">
-          <p style="margin:0 0 12px;font-weight:700;">⚠️ ${U.escapeHtml(ui.errLoad)}</p>
-          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <div class="alert-box alert-warn nks-p-269">
+          <p class="nks-p-270">⚠️ ${U.escapeHtml(ui.errLoad)}</p>
+          <div class="nks-p-271">
             <button type="button" class="btn btn-primary btn-sm" id="qr-retry-btn">↻ ${U.escapeHtml(ui.retry)}</button>
             <a href="${U.escapeHtml(tCfg.qcom(qs.page))}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">${U.escapeHtml(ui.openQcom)}</a>
           </div>

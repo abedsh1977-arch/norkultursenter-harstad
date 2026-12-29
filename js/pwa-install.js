@@ -367,18 +367,18 @@
 
     let actionBlock = "";
     if (installed) {
-      actionBlock = `<div class="alert-box alert-success" style="font-weight:800;margin-bottom:12px;">${esc(L.badgeInstalled)}</div>`;
+      actionBlock = `<div class="alert-box alert-success nks-p-288">${esc(L.badgeInstalled)}</div>`;
     } else if (hasNativePrompt) {
       actionBlock = `
         <div class="pwa-native-cta">
           <span class="pwa-ready-badge">${esc(L.badgeReady)}</span>
-          <button type="button" class="btn btn-gold" id="btn-pwa-trigger-native" style="width:100%;font-size:0.96rem;padding:11px 16px;">${esc(L.btnInstallNow)}</button>
+          <button type="button" class="btn btn-gold nks-p-289" id="btn-pwa-trigger-native">${esc(L.btnInstallNow)}</button>
         </div>`;
     }
 
     body.innerHTML = `
       <div class="pwa-hero-row">
-        <img src="images/icon-192.png?v=12.24" alt="Nor Kultursenter" class="pwa-hero-icon" width="72" height="72" />
+        <img src="images/icon-192.png?v=12.25" alt="Nor Kultursenter" class="pwa-hero-icon" width="72" height="72" />
         <div class="pwa-hero-copy">
           <strong>Nor Kultursenter</strong>
           <p>${esc(L.subtitle)}</p>

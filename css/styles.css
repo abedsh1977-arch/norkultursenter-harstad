@@ -1,28 +1,28 @@
 @layer nks-styles, nks-overrides;
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=12.24") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=12.25") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=12.24") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=12.25") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=12.24") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=12.25") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=12.24") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=12.25") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -144,7 +144,7 @@ button, input, select, textarea {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.24");
+  background-image: url("../images/pattern-rajab.svg?v=12.25");
   background-repeat: repeat;
   background-position: center;
   background-size: 205px auto;
@@ -1469,7 +1469,7 @@ img.img-watermark,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.24");
+  background-image: url("../images/pattern-rajab.svg?v=12.25");
   background-repeat: repeat;
   background-position: top center;
   background-size: 240px auto;
@@ -3271,7 +3271,7 @@ button,
 }
 
 /* ==========================================================================
-   v12.24: ASPECT-SAFE GREETING STUDIO FRAMES & ANIMATED 3D CIVIC FLANKS
+   v12.25: ASPECT-SAFE GREETING STUDIO FRAMES & ANIMATED 3D CIVIC FLANKS
    ========================================================================== */
 .gs-tpl-thumb img {
   width: 100%;
@@ -3352,7 +3352,7 @@ button,
 }
 
 /* ==========================================================================
-   v12.24 ULTIMATE PRINCIPAL STYLES
+   v12.25 ULTIMATE PRINCIPAL STYLES
    ========================================================================== */
 :root {
   --nks-icon-mobile: 56px;
@@ -3619,7 +3619,7 @@ html[data-nks-emblem-speed="off"] .nks-kinetic-img.is-community-emblem {
   }
 }
 
-/* v12.24 Default Sun-Arc Custom Property Fallbacks & Safari SVG Gradient Stop Bindings */
+/* v12.25 Default Sun-Arc Custom Property Fallbacks & Safari SVG Gradient Stop Bindings */
 .prayer-celestial-strip {
   background: var(--nks-sun-arc-bg, radial-gradient(ellipse at 50% 92%, rgba(201, 151, 56, 0.18) 0%, rgba(11, 34, 57, 0.92) 66%), linear-gradient(180deg, #071728 0%, #0d2a47 100%));
   border-color: var(--nks-sun-arc-border, rgba(229, 193, 108, 0.62));
@@ -3653,3 +3653,96 @@ html[data-nks-emblem-speed="off"] .nks-kinetic-img.is-community-emblem {
 .nks-mtn-stop-0 { stop-color: var(--nks-arc-mtn-0, #2c4c6e); }
 .nks-mtn-stop-1 { stop-color: var(--nks-arc-mtn-1, #091d33); }
 .nks-arc-sub-rect { fill: var(--nks-arc-sub-fill, #061629); }
+
+/* v12.25 TRUE 3D ROTATING GOLDEN SPHERE GLOBE (Seamless 360° Texture Wrap + Larger Clear Emblem!) */
+@keyframes nksGlobeSpin3D {
+  0%   { background-position: 0px 0px; }
+  100% { background-position: calc(var(--orb-sz, 108px) * -4) 0px; }
+}
+.nks-kinetic-sculpture.is-globe-3d {
+  --orb-sz: 108px;
+  width: 112px;
+  height: 116px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nks-kinetic-sculpture.is-globe-3d::after {
+  width: 68%;
+  height: 9px;
+  bottom: 0;
+}
+.nks-globe-3d {
+  position: relative;
+  width: var(--orb-sz);
+  height: var(--orb-sz);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(246, 220, 155, 0.86);
+  background: #0b2239;
+  box-shadow:
+    0 10px 22px rgba(7, 20, 38, 0.46),
+    0 0 14px rgba(212, 168, 78, 0.36);
+  isolation: isolate;
+}
+.nks-globe-3d-tex {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-image: url("../images/community-emblem-3d.webp?v=12.25");
+  background-repeat: repeat-x;
+  background-size: calc(var(--orb-sz) * 4) var(--orb-sz);
+  background-position: 0px 0px;
+  animation: nksGlobeSpin3D 16s linear infinite;
+  will-change: background-position;
+}
+.nks-globe-3d-gloss {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 31% 24%, rgba(255, 253, 240, 0.34) 0%, rgba(255, 246, 214, 0.08) 32%, transparent 54%),
+    radial-gradient(circle at 50% 50%, transparent 54%, rgba(4, 12, 24, 0.56) 92%, rgba(2, 8, 18, 0.78) 100%);
+  box-shadow:
+    inset -9px -11px 18px rgba(4, 12, 24, 0.62),
+    inset 6px 6px 12px rgba(255, 246, 216, 0.36);
+}
+html[data-nks-emblem-speed="slow"] .nks-globe-3d-tex { animation-duration: 24s !important; }
+html[data-nks-emblem-speed="fast"] .nks-globe-3d-tex { animation-duration: 9s !important; }
+html[data-nks-emblem-speed="off"] .nks-globe-3d-tex { animation: none !important; background-position: 0px 0px !important; }
+.wisdom-card .wisdom-top { padding-inline-end: 118px; }
+@media (max-width: 680px) {
+  .nks-kinetic-sculpture.is-globe-3d { --orb-sz: 88px; width: 92px; height: 96px; }
+  .wisdom-card .wisdom-top { padding-inline-end: 98px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nks-globe-3d-tex { animation: none !important; background-position: 0px 0px !important; }
+}
+/* Protected js/firebase-sync.js cloud banner subtitle styling under strict style-src-attr 'none' */
+#nks-cloud-banner div > div {
+  font-size: 0.81rem;
+  margin-top: 2px;
+}
+/* Greeting Studio A4 Printable Format Frame */
+.gs-canvas-frame.is-a4 {
+  aspect-ratio: 210 / 297;
+  max-width: 280px;
+}
+.nks-a4-card-print-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: #ffffff;
+}
+.nks-a4-card-print-img {
+  display: block;
+  width: 100%;
+  max-width: 196mm;
+  max-height: 277mm;
+  object-fit: contain;
+  margin: 0 auto;
+}

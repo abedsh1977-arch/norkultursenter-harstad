@@ -549,12 +549,12 @@
       </div>`).join("");
 
     body.innerHTML = `
-      <p style="text-align:center;font-weight:800;color:var(--andalus-deep);font-size:1rem;margin:0 0 12px;">${U.escapeHtml(j.ayah)}</p>
+      <p class="nks-p-110">${U.escapeHtml(j.ayah)}</p>
       <div class="jz-contact-box">
         <h4>${U.escapeHtml(j.contactHead)}</h4>
-        <div style="font-size:0.9rem;line-height:1.7;">
+        <div class="nks-p-111">
           <div><strong>${U.escapeHtml(coord)}</strong></div>
-          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:4px;">
+          <div class="nks-p-112">
             ${phone ? `<span>${U.escapeHtml(j.phoneLbl)} <a href="tel:${U.escapeHtml(phone)}" dir="ltr" class="nks-u-13">${U.escapeHtml(phone)}</a></span>` : ""}
             <span>${U.escapeHtml(j.emailLbl)} <a href="mailto:${U.escapeHtml(email)}" dir="ltr">${U.escapeHtml(email)}</a></span>
           </div>
@@ -562,14 +562,14 @@
       </div>
 
       ${cemNote ? `
-        <div class="alert-box alert-info" style="font-size:0.86rem;line-height:1.65;">
+        <div class="alert-box alert-info nks-p-113">
           <strong>${U.escapeHtml(j.cemHead)}:</strong> ${U.escapeHtml(cemNote)}
         </div>` : ""}
 
-      <h4 style="margin:12px 0 10px;color:var(--andalus-deep);">${U.escapeHtml(j.stepsHead)}</h4>
+      <h4 class="nks-p-114">${U.escapeHtml(j.stepsHead)}</h4>
       <div class="jz-steps">${stepsHtml}</div>
 
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+      <div class="nks-p-115">
         <button type="button" class="btn btn-primary btn-sm" data-modal="modal-contact">${U.escapeHtml(j.btnContact)}</button>
         <button type="button" class="btn btn-outline btn-sm" data-modal="modal-greetings">${U.escapeHtml(j.btnGreetings)}</button>
       </div>
@@ -579,9 +579,9 @@
     body.dataset.printHtml = buildPrintLayoutHtml({
       title: stripLeadingEmoji((COMMUNITY_TOOLS_NAV[B.getLang()] || COMMUNITY_TOOLS_NAV.nb).janazah),
       bodyHtml: `
-        <p style="font-weight:800;margin:0 0 8px;">${U.escapeHtml(j.contactHead)}: ${U.escapeHtml(coord)} | <span dir="ltr">${U.escapeHtml(phone)}</span> | <span dir="ltr">${U.escapeHtml(email)}</span></p>
-        ${cemNote ? `<p style="font-size:9.2pt;margin:0 0 10px;"><strong>${U.escapeHtml(j.cemHead)}:</strong> ${U.escapeHtml(cemNote)}</p>` : ""}
-        ${j.steps.map(st => `<div class="doc-a4-item" style="margin-bottom:9px;font-size:9.5pt;"><strong>${U.escapeHtml(st.t)}</strong><div class="nks-u-61">${U.escapeHtml(st.d)}</div></div>`).join("")}`,
+        <p class="nks-p-116">${U.escapeHtml(j.contactHead)}: ${U.escapeHtml(coord)} | <span dir="ltr">${U.escapeHtml(phone)}</span> | <span dir="ltr">${U.escapeHtml(email)}</span></p>
+        ${cemNote ? `<p class="nks-p-117"><strong>${U.escapeHtml(j.cemHead)}:</strong> ${U.escapeHtml(cemNote)}</p>` : ""}
+        ${j.steps.map(st => `<div class="doc-a4-item nks-p-118"><strong>${U.escapeHtml(st.t)}</strong><div class="nks-u-61">${U.escapeHtml(st.d)}</div></div>`).join("")}`,
       directUrl: `${getSiteOriginUrl()}?open=janazah`,
       isRtl
     });
@@ -759,11 +759,11 @@
       fbEl.innerHTML = `
         <div>✅ ${U.escapeHtml(confirmMsg)}</div>
         <div class="ct-ref-badge"><span>${U.escapeHtml(refLbl)}</span> <strong dir="ltr">${U.escapeHtml(refId)}</strong></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;">
+        <div class="nks-p-119">
           ${sentViaWebhook ? "" : `<a href="${U.escapeHtml(mailtoHref)}" class="btn btn-primary btn-sm">✉️ ${U.escapeHtml(ct.openMailBtn)}</a>`}
           <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(bodyText)}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
         </div>
-        <pre style="white-space:pre-wrap;margin:6px 0 0;font-size:0.79rem;background:var(--surface-soft);color:var(--ink);padding:8px;border-radius:6px;border:1px solid var(--border);max-height:220px;overflow:auto;">${U.escapeHtml(bodyText)}</pre>
+        <pre class="nks-p-120">${U.escapeHtml(bodyText)}</pre>
       `;
 
       if (typeof window.NKS_TOAST === "function") {
@@ -834,7 +834,7 @@
             <label for="ct-msg">${U.escapeHtml(ct.msgLbl)}</label>
             <textarea id="ct-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.msgPh)}" required></textarea>
           </div>
-          <div id="ct-feedback" style="display:none;margin-bottom:10px;"></div>
+          <div class="nks-p-005" id="ct-feedback"></div>
           <button type="submit" id="btn-ct-submit" class="btn btn-primary nks-u-09">✉️ ${U.escapeHtml(ct.sendMsgBtn)}</button>
         </form>`;
     } else if (B.getContactTab() === "help") {
@@ -867,7 +867,7 @@
             <label for="hlp-msg">${U.escapeHtml(ct.helpDesc)}</label>
             <textarea id="hlp-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.helpPh)}" required></textarea>
           </div>
-          <div id="hlp-feedback" style="display:none;margin-bottom:10px;"></div>
+          <div class="nks-p-005" id="hlp-feedback"></div>
           <button type="submit" id="btn-hlp-submit" class="btn btn-gold nks-u-09">🤝 ${U.escapeHtml(ct.sendHelpBtn)}</button>
         </form>`;
     } else if (B.getContactTab() === "membership") {
@@ -900,7 +900,7 @@
             <label for="memc-msg">${U.escapeHtml(ct.msgLbl)}</label>
             <textarea id="memc-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.msgPh)}" required></textarea>
           </div>
-          <div id="memc-feedback" style="display:none;margin-bottom:10px;"></div>
+          <div class="nks-p-005" id="memc-feedback"></div>
           <button type="submit" id="btn-memc-submit" class="btn btn-primary nks-u-09">🪪 ${U.escapeHtml(ctr.sendMemBtn)}</button>
         </form>`;
     } else {
@@ -937,13 +937,13 @@
             <label for="sug-msg">${U.escapeHtml(ct.sugDesc)}</label>
             <textarea id="sug-msg" rows="4" class="form-control" placeholder="${U.escapeHtml(ct.sugDescPh)}" required></textarea>
           </div>
-          <div id="sug-feedback" style="display:none;margin-bottom:10px;"></div>
+          <div class="nks-p-005" id="sug-feedback"></div>
           <button type="submit" id="btn-sug-submit" class="btn btn-primary nks-u-09">💡 ${U.escapeHtml(ct.sendSugBtn)}</button>
         </form>`;
     }
 
     body.innerHTML = `
-      <div class="alert-box alert-info" style="font-size:0.86rem;">
+      <div class="alert-box alert-info nks-p-121">
         <strong>${U.escapeHtml(U.tMain("footerOrgName"))}</strong><br/>
         ${U.isolateLtrHtml ? U.isolateLtrHtml(U.escapeHtml(U.tMain("footerAddress"))) : U.escapeHtml(U.tMain("footerAddress"))}<br/>
         ${U.isolateLtrHtml ? U.isolateLtrHtml(`${U.escapeHtml(U.tMain("footerEmail"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}`) : `${U.escapeHtml(U.tMain("footerEmail"))} • ${U.escapeHtml(U.tMain("footerOrgNr"))}`}
@@ -956,7 +956,7 @@
         <button type="button" class="admin-tab-btn ${B.getContactTab() === "help" ? "active" : ""}" data-ct-tab="help">${U.escapeHtml(ct.tabHelp)}</button>
       </div>
 
-      <p style="margin:0 0 10px;font-size:0.82rem;color:var(--ink-muted);font-weight:600;">ℹ️ ${U.escapeHtml(ct.allReqNote)}</p>
+      <p class="nks-p-122">ℹ️ ${U.escapeHtml(ct.allReqNote)}</p>
       ${formHtml}
     `;
 

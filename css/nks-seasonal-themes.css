@@ -17,9 +17,10 @@ html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .bra
 html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .nav-link.active,html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .nav-link:hover,html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .nav-dropdown-btn:hover{background:rgba(201,151,56,0.18)!important;color:#0b2239!important}
 html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .lang-select,html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-header .btn-theme-toggle{background:rgba(255,253,247,0.85)!important;border-color:rgba(180,134,45,0.55)!important}
 html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer{background:linear-gradient(155deg,#fbf6e8 0%,#f4ead1 55%,#ecddb8 100%)!important;color:#0b2239!important;border-top:4px solid #c99738!important}
-html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-col h4{color:#7a520b!important;border-bottom-color:rgba(180,134,45,0.35)!important}
-html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-meta-list li,html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-link-btn,html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer p,html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-bottom,html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .btn-gold,html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .btn-footer-install{color:#0b2239!important;text-shadow:none!important}
-html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-link-btn:hover{color:#7a520b!important}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-col h4{color:#5c3a04!important;border-bottom-color:rgba(180,134,45,0.35)!important}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-meta-list li,html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-link-btn,html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-col h4 { color: #5c3a04 !important; }
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer p,html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-bottom,html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .btn-gold,html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .btn-footer-install{color:#0b2239!important;text-shadow:none!important}
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-link-btn:hover{color:#5c3a04!important}
 html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-bottom{border-top-color:rgba(180,134,45,0.35)!important}
 html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .btn-footer-install{background:rgba(255,253,247,0.78)!important;border-color:rgba(180,134,45,0.55)!important}
 html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .site-header,html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .site-footer{background:linear-gradient(155deg,#1b1710 0%,#262015 55%,#31291a 100%)!important;border-color:#d4a84e!important}
@@ -42,7 +43,7 @@ html[data-ramadan-theme] .site-footer .footer-logo-wrap img,html[data-ramadan-th
 .ramadan-site-banner.is-theme-eid .ram-sb-sub{color:#e6fffa}
 html[data-ramadan-theme] .prayer-card{position:relative;overflow:hidden}
 html[data-ramadan-theme] .prayer-card::before{content:"";position:absolute;inset:5px;border-radius:13px;border:1px solid rgba(228,184,82,0.48);pointer-events:none;z-index:0}
-html[data-ramadan-theme] .prayer-card::after{content:"";position:absolute;inset:0;background-image:url('../images/pattern-rajab.svg?v=12.24');background-repeat:repeat;background-size:185px auto;background-position:center;opacity:0.08;pointer-events:none;z-index:0}
+html[data-ramadan-theme] .prayer-card::after{content:"";position:absolute;inset:0;background-image:url('../images/pattern-rajab.svg?v=12.25');background-repeat:repeat;background-size:185px auto;background-position:center;opacity:0.08;pointer-events:none;z-index:0}
 html[data-ramadan-theme] .prayer-card > *{position:relative;z-index:1}
 html[data-ramadan-theme="navy_royal"] .prayer-card{background:radial-gradient(circle at 50% 0%,rgba(212,168,78,0.16) 0%,transparent 48%),linear-gradient(165deg,#07152a 0%,#0d2444 52%,#08182e 100%)!important;border:1.8px solid #d4a84e!important;box-shadow:0 10px 28px rgba(6,18,34,0.36)!important}
 html[data-ramadan-theme="emerald_light"] .prayer-card{background:radial-gradient(circle at 50% 0%,rgba(212,168,78,0.18) 0%,transparent 48%),linear-gradient(165deg,#072c1b 0%,#0e4c30 52%,#08321e 100%)!important;border:1.8px solid #d4a84e!important;box-shadow:0 10px 28px rgba(6,36,22,0.32)!important}
@@ -323,16 +324,16 @@ html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .prayer-card .r
 .ram-sb-bg-clip{z-index:2!important}
 .ramadan-site-banner .ram-sb-cap.is-left{left:0!important;object-position:left center!important}
 .ramadan-site-banner .ram-sb-cap.is-right{right:0!important;object-position:right center!important}
-.ramadan-site-banner.is-theme-navy{--ban-trim-url:url('../images/banner-trim-navy.webp?v=12.24');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-emerald{--ban-trim-url:url('../images/banner-trim-emerald.webp?v=12.24');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-pearl{--ban-trim-url:url('../images/banner-trim-pearl.webp?v=12.24');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-eid{--ban-trim-url:url('../images/banner-trim-eid.webp?v=12.24');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-ruby{--ban-trim-url:url('../images/banner-trim-ruby.webp?v=12.24');--ban-trim-h:13.5%}
-.ramadan-site-banner.is-theme-lapis{--ban-trim-url:url('../images/banner-trim-lapis.webp?v=12.24');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-bronze{--ban-trim-url:url('../images/banner-trim-bronze.webp?v=12.24');--ban-trim-h:12.5%}
-.ramadan-site-banner.is-theme-sage{--ban-trim-url:url('../images/banner-trim-sage.webp?v=12.24');--ban-trim-h:14.0%}
-.ramadan-site-banner.is-theme-eid-amethyst{--ban-trim-url:url('../images/banner-trim-amethyst.webp?v=12.24');--ban-trim-h:14.0%}
-.ramadan-site-banner.is-theme-eid-rosegold{--ban-trim-url:url('../images/banner-trim-rosegold.webp?v=12.24');--ban-trim-h:13.0%}
+.ramadan-site-banner.is-theme-navy{--ban-trim-url:url('../images/banner-trim-navy.webp?v=12.25');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-emerald{--ban-trim-url:url('../images/banner-trim-emerald.webp?v=12.25');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-pearl{--ban-trim-url:url('../images/banner-trim-pearl.webp?v=12.25');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-eid{--ban-trim-url:url('../images/banner-trim-eid.webp?v=12.25');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-ruby{--ban-trim-url:url('../images/banner-trim-ruby.webp?v=12.25');--ban-trim-h:13.5%}
+.ramadan-site-banner.is-theme-lapis{--ban-trim-url:url('../images/banner-trim-lapis.webp?v=12.25');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-bronze{--ban-trim-url:url('../images/banner-trim-bronze.webp?v=12.25');--ban-trim-h:12.5%}
+.ramadan-site-banner.is-theme-sage{--ban-trim-url:url('../images/banner-trim-sage.webp?v=12.25');--ban-trim-h:14.0%}
+.ramadan-site-banner.is-theme-eid-amethyst{--ban-trim-url:url('../images/banner-trim-amethyst.webp?v=12.25');--ban-trim-h:14.0%}
+.ramadan-site-banner.is-theme-eid-rosegold{--ban-trim-url:url('../images/banner-trim-rosegold.webp?v=12.25');--ban-trim-h:13.0%}
 html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .ramadan-site-banner.is-theme-pearl::before, html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .ramadan-site-banner.is-theme-pearl::after, html[data-theme="dark"][data-ramadan-theme="sage_zellige"] .ramadan-site-banner.is-theme-sage::before, html[data-theme="dark"][data-ramadan-theme="sage_zellige"] .ramadan-site-banner.is-theme-sage::after, html[data-theme="dark"][data-ramadan-theme="eid_rosegold"] .ramadan-site-banner.is-theme-eid-rosegold::before, html[data-theme="dark"][data-ramadan-theme="eid_rosegold"] .ramadan-site-banner.is-theme-eid-rosegold::after{opacity:0.42!important;filter:invert(1) sepia(0.6) brightness(0.95)!important}
 @media (max-width:768px){.ramadan-site-banner,.ramadan-site-banner.is-ramadan-callig,.ramadan-site-banner.is-eid-callig{min-height:84px!important}
 .ramadan-site-banner .ram-site-banner-inner,.ramadan-site-banner.is-ramadan-callig .ram-site-banner-inner,.ramadan-site-banner.is-eid-callig .ram-site-banner-inner{padding:15px 22%!important;min-height:84px!important}
@@ -457,7 +458,7 @@ html[data-ramadan-theme]:not([data-theme="dark"]) .filter-pill.active{background
 
 
 /* ==========================================================================
-   v12.24 PRINCIPAL MASTER SEASONAL SYNC (INSIDE @layer nks-overrides!)
+   v12.25 PRINCIPAL MASTER SEASONAL SYNC (INSIDE @layer nks-overrides!)
    1. Enlarged Hanging Moving Ornaments under Header (#seasonal-page-ornaments)
    2. Real Calligraphy Masks (9 languages) + Photorealistic Fireworks & 17. mai Caps
    3. Full 16-Theme Unified Sun Arc + Mosque TV + WCAG 2.2 AAA Light-Theme Contrast
@@ -849,7 +850,7 @@ html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .nav-link {
 }
 
 /* ==========================================================================
-   v12.24 MASTER IN-LAYER CONSOLIDATION (STRICTLY INSIDE @layer nks-overrides!)
+   v12.25 MASTER IN-LAYER CONSOLIDATION (STRICTLY INSIDE @layer nks-overrides!)
    1. All 6 Civic Themes moved INSIDE @layer so they NEVER lose to nks-overrides.css!
    2. WCAG 2.2 AAA (>=7:1) Footer & Header Typography Contrast across ALL 16 Themes
    3. FULL-BOX Sun-Arc Synchronization (.prayer-celestial-strip + #modal-astronomy Solar Box + Mosque TV)
@@ -858,7 +859,7 @@ html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .nav-link {
    ========================================================================== */
 
 /* ==========================================================================
-   v12.24: 6 DISTINCT CIVIC HOLIDAY THEMES + 3D METALLIC ORNAMENTS & FLAGS
+   v12.25: 6 DISTINCT CIVIC HOLIDAY THEMES + 3D METALLIC ORNAMENTS & FLAGS
    ========================================================================== */
 /* 17. mai Model 1: Classic Royal Norwegian Navy & Crimson (15.47:1 AAA) */
 html[data-ramadan-theme="national_17mai"] {
@@ -1481,7 +1482,7 @@ html[data-ramadan-theme] #modal-astronomy .nks-sun-arc-box {
 }
 
 /* --------------------------------------------------------------------------
-   E. v12.24 NEW YEAR "2027" METALLIC BADGE BESIDE BANNER CALLIGRAPHY
+   E. v12.25 NEW YEAR "2027" METALLIC BADGE BESIDE BANNER CALLIGRAPHY
       + LIGHT-CARD GREETING LABEL CONTRAST + ASTRONOMY MOON & AURORA THEME HARMONY
    -------------------------------------------------------------------------- */
 .civic-ny-year-badge {
@@ -1561,6 +1562,327 @@ html[data-theme="dark"][data-ramadan-theme] #modal-astronomy .nks-astro-panel:nt
 html[data-ramadan-theme] #modal-astronomy .nks-moon-chip.is-current {
   border-color: var(--nks-sun-arc-border) !important;
   box-shadow: 0 0 0 1.5px var(--nks-sun-arc-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   F. v12.25 AUTHORITATIVE HEADER & FOOTER WCAG 2.2 AAA COLOR MATRIX
+      Guarantees crystal-clear text, wordmark, buttons, dropdowns & mobile nav
+      across ALL 16 seasonal/civic themes in BOTH Light Mode & Dark Mode!
+   -------------------------------------------------------------------------- */
+
+/* 1. CRITICAL FIX: Dark Header Wordmark (--nks-wm-grad) in Light Civic Headers! */
+html[data-ramadan-theme="national_17mai_ivory"]:not([data-theme="dark"]) {
+  --nks-wm-grad: linear-gradient(135deg, #00205b 0%, #10356e 56%, #8f0b25 100%) !important;
+}
+html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) {
+  --nks-wm-grad: linear-gradient(135deg, #111827 0%, #3b2a08 58%, #7a520b 100%) !important;
+}
+/* Dark Mode of ALL 5 Light Themes: restore luminous gold wordmark & crisp white header/footer ink! */
+html[data-theme="dark"][data-ramadan-theme="pearl_gold"],
+html[data-theme="dark"][data-ramadan-theme="sage_zellige"],
+html[data-theme="dark"][data-ramadan-theme="eid_rosegold"],
+html[data-theme="dark"][data-ramadan-theme="national_17mai_ivory"],
+html[data-theme="dark"][data-ramadan-theme="new_year_pearl"] {
+  --nks-wm-grad: linear-gradient(135deg, #fff6d4 0%, #ebd083 55%, #d4a84e 100%) !important;
+}
+
+/* 2. Universal Dropdown Menu, Lang-Select <option>, & Gold CTA Button Contrast Guard (ALL 16 Themes!) */
+html[data-ramadan-theme]:not([data-theme="dark"]) .site-header .dropdown-menu {
+  background: #ffffff !important;
+  border-color: #cbd7e6 !important;
+}
+html[data-ramadan-theme]:not([data-theme="dark"]) .site-header .dropdown-item {
+  color: #0b2239 !important;
+}
+html[data-ramadan-theme]:not([data-theme="dark"]) .site-header .dropdown-item:hover {
+  background: #f1f6fb !important;
+  color: #0b2239 !important;
+}
+html[data-theme="dark"][data-ramadan-theme] .site-header .dropdown-menu {
+  background: #0f243b !important;
+  border-color: #2c4c6e !important;
+}
+html[data-theme="dark"][data-ramadan-theme] .site-header .dropdown-item {
+  color: #f8fafc !important;
+}
+html[data-theme="dark"][data-ramadan-theme] .site-header .dropdown-item:hover {
+  background: #173554 !important;
+  color: #fde68a !important;
+}
+/* Native <select class="lang-select"> <option> guard (prevents white-on-white in Windows/Android!) */
+html[data-ramadan-theme]:not([data-theme="dark"]) .site-header .lang-select option {
+  background: #ffffff !important;
+  color: #0b2239 !important;
+}
+html[data-theme="dark"][data-ramadan-theme] .site-header .lang-select option {
+  background: #0f243b !important;
+  color: #f8fafc !important;
+}
+/* Gold CTA Buttons (.btn-donate-top in Header & .btn-gold in Footer): ALWAYS high-contrast #0b2239 on gold! */
+html[data-ramadan-theme] .site-header .btn-donate-top,
+html[data-theme="dark"][data-ramadan-theme] .site-header .btn-donate-top,
+html[data-ramadan-theme] .site-footer .btn-gold,
+html[data-theme="dark"][data-ramadan-theme] .site-footer .btn-gold {
+  background: linear-gradient(135deg, #ebd07e 0%, #dab042 100%) !important;
+  color: #0b2239 !important;
+  text-shadow: none !important;
+}
+
+/* 3. ALL 11 Dark-Header / Dark-Footer Themes + Dark Mode of ALL 5 Light Themes -> Complete AAA Contrast */
+html[data-ramadan-theme="navy_royal"] .site-header .brand-sub,
+html[data-ramadan-theme="emerald_light"] .site-header .brand-sub,
+html[data-ramadan-theme="alhambra_ruby"] .site-header .brand-sub,
+html[data-ramadan-theme="damascus_lapis"] .site-header .brand-sub,
+html[data-ramadan-theme="mamluk_bronze"] .site-header .brand-sub,
+html[data-ramadan-theme="eid_emerald"] .site-header .brand-sub,
+html[data-ramadan-theme="eid_amethyst"] .site-header .brand-sub,
+html[data-ramadan-theme="national_17mai"] .site-header .brand-sub,
+html[data-ramadan-theme="national_17mai_gold"] .site-header .brand-sub,
+html[data-ramadan-theme="new_year_gold"] .site-header .brand-sub,
+html[data-ramadan-theme="new_year_indigo"] .site-header .brand-sub,
+html[data-theme="dark"][data-ramadan-theme] .site-header .brand-sub {
+  color: #f3e8c8 !important;
+}
+html[data-ramadan-theme="navy_royal"] .site-header .nav-link,
+html[data-ramadan-theme="navy_royal"] .site-header .nav-dropdown-btn,
+html[data-ramadan-theme="navy_royal"] .site-header .lang-select,
+html[data-ramadan-theme="navy_royal"] .site-header .btn-theme-toggle,
+html[data-ramadan-theme="navy_royal"] .site-header .btn-install-top,
+html[data-ramadan-theme="navy_royal"] .site-header .mobile-menu-toggle,
+html[data-ramadan-theme="emerald_light"] .site-header .nav-link,
+html[data-ramadan-theme="emerald_light"] .site-header .nav-dropdown-btn,
+html[data-ramadan-theme="emerald_light"] .site-header .lang-select,
+html[data-ramadan-theme="emerald_light"] .site-header .btn-theme-toggle,
+html[data-ramadan-theme="emerald_light"] .site-header .btn-install-top,
+html[data-ramadan-theme="emerald_light"] .site-header .mobile-menu-toggle,
+html[data-ramadan-theme="alhambra_ruby"] .site-header .nav-link,
+html[data-ramadan-theme="alhambra_ruby"] .site-header .nav-dropdown-btn,
+html[data-ramadan-theme="alhambra_ruby"] .site-header .lang-select,
+html[data-ramadan-theme="alhambra_ruby"] .site-header .btn-theme-toggle,
+html[data-ramadan-theme="alhambra_ruby"] .site-header .btn-install-top,
+html[data-ramadan-theme="alhambra_ruby"] .site-header .mobile-menu-toggle,
+html[data-ramadan-theme="damascus_lapis"] .site-header .nav-link,
+html[data-ramadan-theme="damascus_lapis"] .site-header .nav-dropdown-btn,
+html[data-ramadan-theme="damascus_lapis"] .site-header .lang-select,
+html[data-ramadan-theme="damascus_lapis"] .site-header .btn-theme-toggle,
+html[data-ramadan-theme="damascus_lapis"] .site-header .btn-install-top,
+html[data-ramadan-theme="damascus_lapis"] .site-header .mobile-menu-toggle,
+html[data-ramadan-theme="mamluk_bronze"] .site-header .nav-link,
+html[data-ramadan-theme="mamluk_bronze"] .site-header .nav-dropdown-btn,
+html[data-ramadan-theme="mamluk_bronze"] .site-header .lang-select,
+html[data-ramadan-theme="mamluk_bronze"] .site-header .btn-theme-toggle,
+html[data-ramadan-theme="mamluk_bronze"] .site-header .btn-install-top,
+html[data-ramadan-theme="mamluk_bronze"] .site-header .mobile-menu-toggle,
+html[data-ramadan-theme="eid_emerald"] .site-header .nav-link,
+html[data-ramadan-theme="eid_emerald"] .site-header .nav-dropdown-btn,
+html[data-ramadan-theme="eid_emerald"] .site-header .lang-select,
+html[data-ramadan-theme="eid_emerald"] .site-header .btn-theme-toggle,
+html[data-ramadan-theme="eid_emerald"] .site-header .btn-install-top,
+html[data-ramadan-theme="eid_emerald"] .site-header .mobile-menu-toggle,
+html[data-ramadan-theme="eid_amethyst"] .site-header .nav-link,
+html[data-ramadan-theme="eid_amethyst"] .site-header .nav-dropdown-btn,
+html[data-ramadan-theme="eid_amethyst"] .site-header .lang-select,
+html[data-ramadan-theme="eid_amethyst"] .site-header .btn-theme-toggle,
+html[data-ramadan-theme="eid_amethyst"] .site-header .btn-install-top,
+html[data-ramadan-theme="eid_amethyst"] .site-header .mobile-menu-toggle,
+html[data-ramadan-theme="national_17mai"] .site-header .nav-link,
+html[data-ramadan-theme="national_17mai"] .site-header .nav-dropdown-btn,
+html[data-ramadan-theme="national_17mai"] .site-header .lang-select,
+html[data-ramadan-theme="national_17mai"] .site-header .btn-theme-toggle,
+html[data-ramadan-theme="national_17mai"] .site-header .btn-install-top,
+html[data-ramadan-theme="national_17mai"] .site-header .mobile-menu-toggle,
+html[data-ramadan-theme="national_17mai_gold"] .site-header .nav-link,
+html[data-ramadan-theme="national_17mai_gold"] .site-header .nav-dropdown-btn,
+html[data-ramadan-theme="national_17mai_gold"] .site-header .lang-select,
+html[data-ramadan-theme="national_17mai_gold"] .site-header .btn-theme-toggle,
+html[data-ramadan-theme="national_17mai_gold"] .site-header .btn-install-top,
+html[data-ramadan-theme="national_17mai_gold"] .site-header .mobile-menu-toggle,
+html[data-ramadan-theme="new_year_gold"] .site-header .nav-link,
+html[data-ramadan-theme="new_year_gold"] .site-header .nav-dropdown-btn,
+html[data-ramadan-theme="new_year_gold"] .site-header .lang-select,
+html[data-ramadan-theme="new_year_gold"] .site-header .btn-theme-toggle,
+html[data-ramadan-theme="new_year_gold"] .site-header .btn-install-top,
+html[data-ramadan-theme="new_year_gold"] .site-header .mobile-menu-toggle,
+html[data-ramadan-theme="new_year_indigo"] .site-header .nav-link,
+html[data-ramadan-theme="new_year_indigo"] .site-header .nav-dropdown-btn,
+html[data-ramadan-theme="new_year_indigo"] .site-header .lang-select,
+html[data-ramadan-theme="new_year_indigo"] .site-header .btn-theme-toggle,
+html[data-ramadan-theme="new_year_indigo"] .site-header .btn-install-top,
+html[data-ramadan-theme="new_year_indigo"] .site-header .mobile-menu-toggle,
+html[data-theme="dark"][data-ramadan-theme] .site-header .nav-link,
+html[data-theme="dark"][data-ramadan-theme] .site-header .nav-dropdown-btn,
+html[data-theme="dark"][data-ramadan-theme] .site-header .lang-select,
+html[data-theme="dark"][data-ramadan-theme] .site-header .btn-theme-toggle,
+html[data-theme="dark"][data-ramadan-theme] .site-header .btn-install-top,
+html[data-theme="dark"][data-ramadan-theme] .site-header .mobile-menu-toggle {
+  color: #f8fafc !important;
+}
+
+/* Complete Dark Footer Text & Controls across ALL 11 Dark Themes + Dark Mode of ALL 5 Light Themes */
+html[data-ramadan-theme="navy_royal"] .site-footer,
+html[data-ramadan-theme="navy_royal"] .site-footer p,
+html[data-ramadan-theme="navy_royal"] .site-footer a,
+html[data-ramadan-theme="navy_royal"] .site-footer .footer-meta-list li,
+html[data-ramadan-theme="navy_royal"] .site-footer .footer-link-btn,
+html[data-ramadan-theme="navy_royal"] .site-footer .footer-jumuah-info,
+html[data-ramadan-theme="navy_royal"] .site-footer .footer-bottom,
+html[data-ramadan-theme="navy_royal"] .site-footer .footer-bottom span,
+html[data-ramadan-theme="navy_royal"] .site-footer .footer-bottom button,
+html[data-ramadan-theme="navy_royal"] .site-footer .btn-footer-install,
+html[data-ramadan-theme="emerald_light"] .site-footer,
+html[data-ramadan-theme="emerald_light"] .site-footer p,
+html[data-ramadan-theme="emerald_light"] .site-footer a,
+html[data-ramadan-theme="emerald_light"] .site-footer .footer-meta-list li,
+html[data-ramadan-theme="emerald_light"] .site-footer .footer-link-btn,
+html[data-ramadan-theme="emerald_light"] .site-footer .footer-jumuah-info,
+html[data-ramadan-theme="emerald_light"] .site-footer .footer-bottom,
+html[data-ramadan-theme="emerald_light"] .site-footer .footer-bottom span,
+html[data-ramadan-theme="emerald_light"] .site-footer .footer-bottom button,
+html[data-ramadan-theme="emerald_light"] .site-footer .btn-footer-install,
+html[data-ramadan-theme="alhambra_ruby"] .site-footer,
+html[data-ramadan-theme="alhambra_ruby"] .site-footer p,
+html[data-ramadan-theme="alhambra_ruby"] .site-footer a,
+html[data-ramadan-theme="alhambra_ruby"] .site-footer .footer-meta-list li,
+html[data-ramadan-theme="alhambra_ruby"] .site-footer .footer-link-btn,
+html[data-ramadan-theme="alhambra_ruby"] .site-footer .footer-jumuah-info,
+html[data-ramadan-theme="alhambra_ruby"] .site-footer .footer-bottom,
+html[data-ramadan-theme="alhambra_ruby"] .site-footer .footer-bottom span,
+html[data-ramadan-theme="alhambra_ruby"] .site-footer .footer-bottom button,
+html[data-ramadan-theme="alhambra_ruby"] .site-footer .btn-footer-install,
+html[data-ramadan-theme="damascus_lapis"] .site-footer,
+html[data-ramadan-theme="damascus_lapis"] .site-footer p,
+html[data-ramadan-theme="damascus_lapis"] .site-footer a,
+html[data-ramadan-theme="damascus_lapis"] .site-footer .footer-meta-list li,
+html[data-ramadan-theme="damascus_lapis"] .site-footer .footer-link-btn,
+html[data-ramadan-theme="damascus_lapis"] .site-footer .footer-jumuah-info,
+html[data-ramadan-theme="damascus_lapis"] .site-footer .footer-bottom,
+html[data-ramadan-theme="damascus_lapis"] .site-footer .footer-bottom span,
+html[data-ramadan-theme="damascus_lapis"] .site-footer .footer-bottom button,
+html[data-ramadan-theme="damascus_lapis"] .site-footer .btn-footer-install,
+html[data-ramadan-theme="mamluk_bronze"] .site-footer,
+html[data-ramadan-theme="mamluk_bronze"] .site-footer p,
+html[data-ramadan-theme="mamluk_bronze"] .site-footer a,
+html[data-ramadan-theme="mamluk_bronze"] .site-footer .footer-meta-list li,
+html[data-ramadan-theme="mamluk_bronze"] .site-footer .footer-link-btn,
+html[data-ramadan-theme="mamluk_bronze"] .site-footer .footer-jumuah-info,
+html[data-ramadan-theme="mamluk_bronze"] .site-footer .footer-bottom,
+html[data-ramadan-theme="mamluk_bronze"] .site-footer .footer-bottom span,
+html[data-ramadan-theme="mamluk_bronze"] .site-footer .footer-bottom button,
+html[data-ramadan-theme="mamluk_bronze"] .site-footer .btn-footer-install,
+html[data-ramadan-theme="eid_emerald"] .site-footer,
+html[data-ramadan-theme="eid_emerald"] .site-footer p,
+html[data-ramadan-theme="eid_emerald"] .site-footer a,
+html[data-ramadan-theme="eid_emerald"] .site-footer .footer-meta-list li,
+html[data-ramadan-theme="eid_emerald"] .site-footer .footer-link-btn,
+html[data-ramadan-theme="eid_emerald"] .site-footer .footer-jumuah-info,
+html[data-ramadan-theme="eid_emerald"] .site-footer .footer-bottom,
+html[data-ramadan-theme="eid_emerald"] .site-footer .footer-bottom span,
+html[data-ramadan-theme="eid_emerald"] .site-footer .footer-bottom button,
+html[data-ramadan-theme="eid_emerald"] .site-footer .btn-footer-install,
+html[data-ramadan-theme="eid_amethyst"] .site-footer,
+html[data-ramadan-theme="eid_amethyst"] .site-footer p,
+html[data-ramadan-theme="eid_amethyst"] .site-footer a,
+html[data-ramadan-theme="eid_amethyst"] .site-footer .footer-meta-list li,
+html[data-ramadan-theme="eid_amethyst"] .site-footer .footer-link-btn,
+html[data-ramadan-theme="eid_amethyst"] .site-footer .footer-jumuah-info,
+html[data-ramadan-theme="eid_amethyst"] .site-footer .footer-bottom,
+html[data-ramadan-theme="eid_amethyst"] .site-footer .footer-bottom span,
+html[data-ramadan-theme="eid_amethyst"] .site-footer .footer-bottom button,
+html[data-ramadan-theme="eid_amethyst"] .site-footer .btn-footer-install,
+html[data-ramadan-theme="national_17mai"] .site-footer p,
+html[data-ramadan-theme="national_17mai"] .site-footer a,
+html[data-ramadan-theme="national_17mai"] .site-footer .footer-bottom span,
+html[data-ramadan-theme="national_17mai"] .site-footer .footer-bottom button,
+html[data-ramadan-theme="national_17mai"] .site-footer .btn-footer-install,
+html[data-ramadan-theme="national_17mai_gold"] .site-footer p,
+html[data-ramadan-theme="national_17mai_gold"] .site-footer a,
+html[data-ramadan-theme="national_17mai_gold"] .site-footer .footer-bottom span,
+html[data-ramadan-theme="national_17mai_gold"] .site-footer .footer-bottom button,
+html[data-ramadan-theme="national_17mai_gold"] .site-footer .btn-footer-install,
+html[data-ramadan-theme="new_year_gold"] .site-footer p,
+html[data-ramadan-theme="new_year_gold"] .site-footer a,
+html[data-ramadan-theme="new_year_gold"] .site-footer .footer-bottom span,
+html[data-ramadan-theme="new_year_gold"] .site-footer .footer-bottom button,
+html[data-ramadan-theme="new_year_gold"] .site-footer .btn-footer-install,
+html[data-ramadan-theme="new_year_indigo"] .site-footer p,
+html[data-ramadan-theme="new_year_indigo"] .site-footer a,
+html[data-ramadan-theme="new_year_indigo"] .site-footer .footer-bottom span,
+html[data-ramadan-theme="new_year_indigo"] .site-footer .footer-bottom button,
+html[data-ramadan-theme="new_year_indigo"] .site-footer .btn-footer-install,
+html[data-theme="dark"][data-ramadan-theme] .site-footer,
+html[data-theme="dark"][data-ramadan-theme] .site-footer p,
+html[data-theme="dark"][data-ramadan-theme] .site-footer a,
+html[data-theme="dark"][data-ramadan-theme] .site-footer .footer-meta-list li,
+html[data-theme="dark"][data-ramadan-theme] .site-footer .footer-link-btn,
+html[data-theme="dark"][data-ramadan-theme] .site-footer .footer-jumuah-info,
+html[data-theme="dark"][data-ramadan-theme] .site-footer .footer-bottom,
+html[data-theme="dark"][data-ramadan-theme] .site-footer .footer-bottom span,
+html[data-theme="dark"][data-ramadan-theme] .site-footer .footer-bottom button,
+html[data-theme="dark"][data-ramadan-theme] .site-footer .btn-footer-install {
+  color: #f8fafc !important;
+}
+
+/* 4. Complete Light Footer Contrast for sage_zellige, eid_rosegold & pearl_gold (Light Mode) */
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer p,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer a,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .btn-footer-install,
+html[data-ramadan-theme="pearl_gold"]:not([data-theme="dark"]) .site-footer .footer-bottom {
+  color: #0b2239 !important;
+}
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .site-footer .footer-col h4 {
+  color: #123322 !important;
+  border-bottom-color: rgba(22, 56, 38, 0.25) !important;
+}
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .site-footer,
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .site-footer p,
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .site-footer a,
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .site-footer .footer-meta-list li,
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .site-footer .footer-link-btn,
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .site-footer .footer-jumuah-info,
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .site-footer .footer-bottom,
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .site-footer .footer-bottom span,
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .site-footer .footer-bottom button,
+html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .site-footer .btn-footer-install {
+  color: #163826 !important;
+  text-shadow: none !important;
+}
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .site-footer .footer-col h4 {
+  color: #5c132b !important;
+  border-bottom-color: rgba(74, 20, 38, 0.25) !important;
+}
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .site-footer,
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .site-footer p,
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .site-footer a,
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .site-footer .footer-meta-list li,
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .site-footer .footer-link-btn,
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .site-footer .footer-jumuah-info,
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .site-footer .footer-bottom,
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .site-footer .footer-bottom span,
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .site-footer .footer-bottom button,
+html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .site-footer .btn-footer-install {
+  color: #4a1426 !important;
+  text-shadow: none !important;
+}
+
+/* 5. Theme-Matched Mobile Navigation Drawer (.main-nav) across ALL 16 Themes (<= 960px) */
+@media (max-width: 960px) {
+  html[data-ramadan-theme="emerald_light"] .site-header .main-nav { background: #07291f !important; }
+  html[data-ramadan-theme="eid_emerald"] .site-header .main-nav { background: #05322b !important; }
+  html[data-ramadan-theme="alhambra_ruby"] .site-header .main-nav { background: #2a0612 !important; }
+  html[data-ramadan-theme="damascus_lapis"] .site-header .main-nav { background: #0a1e3b !important; }
+  html[data-ramadan-theme="mamluk_bronze"] .site-header .main-nav { background: #2b170a !important; }
+  html[data-ramadan-theme="eid_amethyst"] .site-header .main-nav { background: #220826 !important; }
+  html[data-ramadan-theme="national_17mai"] .site-header .main-nav { background: #001845 !important; }
+  html[data-ramadan-theme="national_17mai_gold"] .site-header .main-nav { background: #470716 !important; }
+  html[data-ramadan-theme="new_year_gold"] .site-header .main-nav { background: #0a0c12 !important; }
+  html[data-ramadan-theme="new_year_indigo"] .site-header .main-nav { background: #052026 !important; }
+  html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .site-header .main-nav { background: #1b1710 !important; }
+  html[data-theme="dark"][data-ramadan-theme="sage_zellige"] .site-header .main-nav { background: #13281d !important; }
+  html[data-theme="dark"][data-ramadan-theme="eid_rosegold"] .site-header .main-nav { background: #2d111a !important; }
+  html[data-theme="dark"][data-ramadan-theme="national_17mai_ivory"] .site-header .main-nav { background: #0b1833 !important; }
+  html[data-theme="dark"][data-ramadan-theme="new_year_pearl"] .site-header .main-nav { background: #14171f !important; }
+  html[data-ramadan-theme="sage_zellige"]:not([data-theme="dark"]) .site-header .main-nav { background: #f2f5ea !important; }
+  html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .site-header .main-nav { background: #fbf2ec !important; }
 }
 
 }

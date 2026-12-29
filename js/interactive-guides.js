@@ -9,7 +9,7 @@
    language or automatic CC subtitles, strictly CSP-safe (zero inline handlers).
    ========================================================================== */
 (function () {
-  const VERSION_TAG = "?v=12.24";
+  const VERSION_TAG = "?v=12.25";
   const IG_BOOKLET_LBL_9 = {
     nb: "📖 A4-hefte",
     en: "📖 A4 Booklet",
@@ -524,7 +524,7 @@
         <div class="ig-section-card ig-cert-card">
           <div class="ig-cert-flex">
             <img src="${esc(resolveGuideAssetSrc((getGuidesCmsOverrides().images || {}).islamQuran, "images/guides/islam-quran.webp"))}" alt="" class="ig-cert-thumb" loading="lazy" width="320" height="180" />
-            <div style="flex:1 1 240px;">
+            <div class="nks-p-068">
               <h4>${esc(ui.certTitle)}</h4>
               <p>${esc(ui.certBody)}</p>
               <button type="button" class="btn btn-primary btn-sm" data-modal="modal-contact">${esc(ui.contactBtn)}</button>
@@ -564,7 +564,7 @@
         <div class="ig-qibla-strip">${esc(ui.qiblaNote)}</div>
         <div class="ig-prayer-selector">
           <div class="ig-ps-lbl">${esc(ui.selectPrayerLbl)}</div>
-          <div class="filter-pills" style="margin:6px 0 10px;">
+          <div class="filter-pills nks-p-069">
             ${PRAYER_TYPES.map(pt => `<button type="button" class="filter-pill ${pt.id === pObj.id ? "active" : ""}" data-ig-ptype="${pt.id}">${esc(pt.name[lang] || pt.name.nb)} (${pt.rakahs})</button>`).join("")}
           </div>
           <div class="ig-ps-summary">
@@ -621,7 +621,7 @@
             <span class="ig-step-counter">${esc(stepOfTxt)}</span>
             ${rulingBadgeHtml(st.ruling, ui)}
           </div>
-          <div class="ig-progress-track"><div class="ig-progress-fill" style="width:${pct}%;"></div></div>
+          <div class="ig-progress-track"><div class="ig-progress-fill" data-nks-w="${pct}"></div></div>
 
           <div class="ig-dots-row">
             ${steps.map((s, i) => `<button type="button" class="ig-dot-btn ${i === idx ? "active" : (i < idx ? "done" : "")}" data-ig-step="${i}" data-ig-kind="${kind}">${s.num}</button>`).join("")}
@@ -712,12 +712,12 @@
         <div dir="${isRtl ? "rtl" : "ltr"}" class="nks-u-64">
           <h2 class="nks-u-65">${esc(gTitle)} — Nor Kultursenter</h2>
           ${stepsForPrint.map(s => `
-            <div style="margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #bbb;page-break-inside:avoid;">
+            <div class="nks-p-070">
               <strong>${s.num}. ${esc(s.title[lang] || s.title.nb)}</strong>
-              <div style="font-size:9.3pt;margin-top:2px;">${esc(s.desc[lang] || s.desc.nb)}</div>
-              ${s.arabic ? `<div dir="rtl" style="font-weight:700;margin-top:3px;">${esc(s.arabic)}</div>` : ""}
-              ${s.translit ? `<div dir="ltr" style="font-size:8.6pt;color:#333;">${esc(s.translit)}</div>` : ""}
-              <div style="font-size:8pt;color:#444;margin-top:2px;">${esc(s.proof)}</div>
+              <div class="nks-p-071">${esc(s.desc[lang] || s.desc.nb)}</div>
+              ${s.arabic ? `<div class="nks-p-072" dir="rtl">${esc(s.arabic)}</div>` : ""}
+              ${s.translit ? `<div class="nks-p-073" dir="ltr">${esc(s.translit)}</div>` : ""}
+              <div class="nks-p-074">${esc(s.proof)}</div>
             </div>`).join("")}
         </div>`;
     } else {
@@ -725,7 +725,7 @@
         <div dir="${isRtl ? "rtl" : "ltr"}" class="nks-u-64">
           <h2 class="nks-u-65">${esc(ui.islamHeroTitle)} — Nor Kultursenter</h2>
           <p>${esc(ui.islamHeroBody)}</p>
-          <p dir="rtl" style="font-size:13pt;font-weight:800;margin:8px 0;">أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ</p>
+          <p class="nks-p-075" dir="rtl">أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ</p>
           <p>${esc(ui.shahadahMeaning)}</p>
           <ul>${ui.islamConds.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
         </div>`;
@@ -787,12 +787,12 @@
           <div class="ig-booklet-step">
             <img src="${esc(resolveGuideAssetSrc(st.img, ""))}" alt="${esc(pickLangMap(st.title, lang))}" loading="eager" decoding="sync" />
             <div>
-              <h3 style="margin:0 0 4px;font-size:11pt;color:#0b2239;">${idx + 1}. ${esc(pickLangMap(st.title, lang))}</h3>
-              <p style="margin:0 0 5px;font-size:9.2pt;line-height:1.6;">${esc(pickLangMap(st.desc, lang))}</p>
+              <h3 class="nks-p-076">${idx + 1}. ${esc(pickLangMap(st.title, lang))}</h3>
+              <p class="nks-p-077">${esc(pickLangMap(st.desc, lang))}</p>
               ${st.arabic ? `<div class="ig-booklet-ar" dir="rtl" lang="ar">${esc(st.arabic)}</div>` : ""}
-              ${st.translit ? `<div style="font-size:8.4pt;color:#704c0c;font-style:italic;" dir="ltr">${esc(st.translit)}</div>` : ""}
-              ${pickLangMap(st.meaning, lang) ? `<div style="font-size:8.4pt;color:#334155;margin-top:2px;">${esc(pickLangMap(st.meaning, lang))}</div>` : ""}
-              ${st.proof ? `<div style="font-size:8pt;color:#475569;margin-top:3px;">${esc(st.proof)}${st.source ? ` (${esc(st.source)})` : ""}</div>` : ""}
+              ${st.translit ? `<div class="nks-p-078" dir="ltr">${esc(st.translit)}</div>` : ""}
+              ${pickLangMap(st.meaning, lang) ? `<div class="nks-p-079">${esc(pickLangMap(st.meaning, lang))}</div>` : ""}
+              ${st.proof ? `<div class="nks-p-080">${esc(st.proof)}${st.source ? ` (${esc(st.source)})` : ""}</div>` : ""}
             </div>
           </div>`).join("");
       } else {
@@ -800,15 +800,15 @@
         const shahadahTr = "Ash-hadu an lā ilāha illallāh, wa ash-hadu anna Muḥammadan rasūlullāh";
         const islamSections = [
           { title: ui.islamHeroTitle, html: `<p class="nks-u-66">${esc(ui.islamHeroBody)}</p>` },
-          { title: ui.shahadahTitle, html: `<div class="ig-booklet-ar" dir="rtl" lang="ar">${esc(shahadahAr)}</div><div style="font-size:8.6pt;color:#704c0c;font-style:italic;" dir="ltr">${esc(shahadahTr)}</div><p style="margin:5px 0 0;font-size:9.2pt;line-height:1.65;">${esc(ui.shahadahMeaning)}</p>` },
-          { title: ui.islamCondTitle, html: `<p style="margin:0 0 5px;font-size:9.2pt;">${esc(ui.islamCondIntro)}</p><ul class="nks-u-67">${(ui.islamConds || []).map(c => `<li>${esc(c)}</li>`).join("")}</ul>` },
+          { title: ui.shahadahTitle, html: `<div class="ig-booklet-ar" dir="rtl" lang="ar">${esc(shahadahAr)}</div><div class="nks-p-081" dir="ltr">${esc(shahadahTr)}</div><p class="nks-p-082">${esc(ui.shahadahMeaning)}</p>` },
+          { title: ui.islamCondTitle, html: `<p class="nks-p-083">${esc(ui.islamCondIntro)}</p><ul class="nks-u-67">${(ui.islamConds || []).map(c => `<li>${esc(c)}</li>`).join("")}</ul>` },
           { title: ui.certTitle, html: `<p class="nks-u-66">${esc(ui.certBody)}</p>` },
           { title: ui.day1Title, html: `<ul class="nks-u-67">${(ui.day1Steps || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>` }
         ];
         tocItems = islamSections.map(sec => sec.title);
         bodyHtml = islamSections.map((sec, idx) => `
-          <div class="doc-a4-item" style="margin-bottom:12px;border-bottom:1px solid #cbd7e6;padding-bottom:8px;">
-            <h3 style="margin:0 0 5px;font-size:11.5pt;color:#0b2239;">${idx + 1}. ${esc(sec.title)}</h3>
+          <div class="doc-a4-item nks-p-084">
+            <h3 class="nks-p-085">${idx + 1}. ${esc(sec.title)}</h3>
             ${sec.html}
           </div>`).join("");
       }
@@ -829,7 +829,7 @@
       const posterBody = `<div class="nks-u-14"><img src="${esc(pUrl)}" class="print-poster-img" alt="${esc(pTitle)}" loading="eager" decoding="sync" /></div>`;
       const pHtml = (typeof window.NKS_BUILD_PRINT_LAYOUT === "function")
         ? window.NKS_BUILD_PRINT_LAYOUT({ title: pTitle, bodyHtml: posterBody, directUrl: "https://norkultursenter.no/?open=guides" })
-        : `<div style="text-align:center;color:#000;background:#fff;"><h3 style="margin:0 0 4mm;font-size:13pt;">${esc(pTitle)} — Nor Kultursenter</h3>${posterBody}</div>`;
+        : `<div class="nks-p-086"><h3 class="nks-p-087">${esc(pTitle)} — Nor Kultursenter</h3>${posterBody}</div>`;
       if (typeof window.NKS_PRINT_OR_PDF === "function") {
         window.NKS_PRINT_OR_PDF(pHtml, `NKS-Poster-${lang}.pdf`, pTitle, { posterUrl: pUrl, directUrl: "https://norkultursenter.no/?open=guides" });
       } else {

@@ -471,7 +471,7 @@
 .adm-perf-mig-btn:disabled { opacity: 0.65; cursor: wait; }
 
 /* ==========================================================================
-   v12.24 ADMIN CSP UTILITY CLASSES (Migrated from static inline styles)
+   v12.25 ADMIN CSP UTILITY CLASSES (Migrated from static inline styles)
    ========================================================================== */
 .adm-u-001{font-weight:700;color:#1d4e89}
 .adm-u-002{font-size:0.78rem;color:#b45309}
@@ -877,7 +877,7 @@
 .adm-u-402{display:flex;align-items:center;gap:8px}
 .adm-u-403{width:150px;height:94px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
 
-/* v12.24 Admin Dynamic State Classes (0 inline style="..." across all 5 Admin JS files!) */
+/* v12.25 Admin Dynamic State Classes (0 inline style="..." across all 5 Admin JS files!) */
 .adm-row-dim{opacity:0.55}
 .adm-row-dim-alt{opacity:0.55;background:#f8fafc}
 .adm-row-dep{background:#f8fafc}

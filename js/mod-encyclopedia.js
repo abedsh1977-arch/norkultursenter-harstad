@@ -48,13 +48,13 @@
           <div class="lex-print-col"><div class="lex-print-word" dir="rtl">${U.escapeHtml(item.wordB.ar)}</div><div class="lex-print-mean">${U.escapeHtml(U.pickLang(item.wordB.meaning, getLang()))}</div><div class="lex-print-verse" dir="rtl">${U.escapeHtml(item.wordB.verse)}</div></div>
         </div>` : "";
       return `
-        <div class="doc-a4-item" style="margin-bottom:13px;border-bottom:1px solid #cbd7e6;padding-bottom:9px;color:#000;">
-          <h3 style="margin:0 0 6px;font-size:12pt;color:#0b2239;line-height:1.4;">${seqNo}. ${U.escapeHtml(U.pickLang(item.title, getLang()))}</h3>
+        <div class="doc-a4-item nks-p-123">
+          <h3 class="nks-p-124">${seqNo}. ${U.escapeHtml(U.pickLang(item.title, getLang()))}</h3>
           ${lexHtml}
-          ${item.claim ? `<div class="doc-a4-claim" style="font-size:9.3pt;font-weight:700;margin-bottom:6px;">${U.escapeHtml(U.pickLang(item.claim, getLang()))}</div>` : ""}
-          <div class="enc-print-prose" style="font-size:9.4pt;line-height:1.72;color:#111;">${formatEncEssayHtml(U.pickLang(item.body, getLang()))}</div>
+          ${item.claim ? `<div class="doc-a4-claim nks-p-125">${U.escapeHtml(U.pickLang(item.claim, getLang()))}</div>` : ""}
+          <div class="enc-print-prose nks-p-126">${formatEncEssayHtml(U.pickLang(item.body, getLang()))}</div>
           ${buildEncScholarQuoteHtml(item, true)}
-          <div style="margin-top:6px;padding-top:5px;border-top:1px dashed #cbd7e6;font-size:8pt;color:#333;">
+          <div class="nks-p-127">
             ${item.quranRefs ? `<div><strong>${U.escapeHtml(pUi.quranLbl || "Quran:")}</strong> ${U.escapeHtml(item.quranRefs)}</div>` : ""}
             ${item.hadithRefs ? `<div><strong>${U.escapeHtml(pUi.hadithLbl || "Sunnah:")}</strong> ${U.escapeHtml(item.hadithRefs)}</div>` : ""}
             ${item.sources ? `<div><strong>${U.escapeHtml(pUi.sourceLbl || "Sources:")}</strong> ${U.escapeHtml(item.sources)}</div>` : ""}
@@ -531,7 +531,7 @@
         encState.activeGuide = "";
       } else {
         if (!window.NKS_INTERACTIVE_GUIDES || typeof window.NKS_INTERACTIVE_GUIDES.renderInto !== "function") {
-          body.innerHTML = `<div style="text-align:center;padding:38px 16px;font-weight:700;color:var(--andalus-deep);">⏳ ${U.escapeHtml((IG_HUB_FALLBACK[getLang()] || IG_HUB_FALLBACK.nb).h)}...</div>`;
+          body.innerHTML = `<div class="nks-p-128">⏳ ${U.escapeHtml((IG_HUB_FALLBACK[getLang()] || IG_HUB_FALLBACK.nb).h)}...</div>`;
           ensureInteractiveGuidesLoaded().then((ok) => {
             const m = document.getElementById("modal-encyclopedia");
             if (ok && m && m.classList.contains("open")) renderEncyclopediaModal();
@@ -689,7 +689,7 @@
       const docHtml = hasDoc ? `
         <div class="enc-doc-box">
           <div class="enc-doc-badge">${U.escapeHtml(ui.verifiedBadge || "✓ Verified by Quran & Sunnah")}</div>
-          ${qRef ? `<div class="enc-doc-row"><strong>${U.escapeHtml(ui.quranLbl || "📖 Quran:")}</strong> ${formatLocalizedQuranRefHtml(qRef, getLang())}${(() => { const pg = resolveQuranPageFromRef(qRef); return pg ? ` <button type="button" class="btn btn-outline btn-sm dlg-open-quran-ref" data-qr-ref-page="${pg}" style="padding:1px 8px;font-size:0.74rem;margin-inline-start:6px;">${U.escapeHtml(dlgUi.openQuranBtn || "📖 Mushaf")}</button>` : ""; })()}</div>` : ""}
+          ${qRef ? `<div class="enc-doc-row"><strong>${U.escapeHtml(ui.quranLbl || "📖 Quran:")}</strong> ${formatLocalizedQuranRefHtml(qRef, getLang())}${(() => { const pg = resolveQuranPageFromRef(qRef); return pg ? ` <button type="button" class="btn btn-outline btn-sm dlg-open-quran-ref nks-p-129" data-qr-ref-page="${pg}">${U.escapeHtml(dlgUi.openQuranBtn || "📖 Mushaf")}</button>` : ""; })()}</div>` : ""}
           ${hRef ? `<div class="enc-doc-row"><strong>${U.escapeHtml(ui.hadithLbl || "📜 Sunnah:")}</strong> <span dir="rtl" lang="ar">${U.escapeHtml(hRef)}</span></div>` : ""}
           ${sRef ? `<div class="enc-doc-row enc-doc-sources"><strong>${U.escapeHtml(ui.sourceLbl || "📚 Sources:")}</strong> <span>${U.escapeHtml(sRef)}</span></div>` : ""}
         </div>` : "";
@@ -793,7 +793,7 @@
         <details class="enc-item ${isNorthItem ? "is-north" : ""} ${isDlgItem ? "is-dialogue" : ""}" id="enc-card-${U.escapeHtml(item.id)}" ${isOpen ? "open" : ""}>
           <summary>
             <span class="enc-sum-title">${nksIcoImg(ENC_CAT_ICON_MAP[item.cat] || "encyclopedia", "enc-item-ico")}<span>${U.escapeHtml(tStr)}</span></span>
-            <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+            <span class="nks-p-130">
               ${(isSciItem && item.domain && sciUi.domains && sciUi.domains[item.domain]) ? `<span class="sci-domain-pill">${U.escapeHtml(sciUi.domains[item.domain])}</span>` : ""}
               ${(isLangItem && item.gate && langUi.gates && langUi.gates[item.gate]) ? `<span class="lang-gate-pill">${U.escapeHtml(langUi.gates[item.gate])}</span>` : ""}
               ${isRichItem ? `<span class="dlg-read-time">⏱️ ${Math.max(1, Math.round(bStr.split(/\s+/).filter(Boolean).length / 170))} ${U.escapeHtml(dlgUi.readMin || "min")}</span>` : ""}
@@ -815,7 +815,7 @@
         <h4>${U.escapeHtml(langUi.bannerTitle || "✒️ Linguistic & Rhetorical Miracles")}</h4>
         <div class="dlg-charter-verse" dir="rtl" lang="ar">${U.escapeHtml(langUi.bannerVerse || "")}</div>
         <p>${U.escapeHtml(langUi.bannerBody || "")}</p>
-        ${dailyLangGem ? `<button type="button" class="btn btn-gold btn-sm" id="btn-lang-daily-gem" data-gem-id="${U.escapeHtml(dailyLangGem.id)}" style="margin-top:9px;">${U.escapeHtml(langUi.dailyTouchBtn || "✨ Today's Gem")}: ${U.escapeHtml(U.pickLang(dailyLangGem.title, getLang()))}</button>` : ""}
+        ${dailyLangGem ? `<button type="button" class="btn btn-gold btn-sm nks-p-131" id="btn-lang-daily-gem" data-gem-id="${U.escapeHtml(dailyLangGem.id)}">${U.escapeHtml(langUi.dailyTouchBtn || "✨ Today's Gem")}: ${U.escapeHtml(U.pickLang(dailyLangGem.title, getLang()))}</button>` : ""}
       </div>
       ${(() => {
         const pool = encState.langGate === "all" ? langEntriesAll : langEntriesAll.filter(e => e.gate === encState.langGate);
@@ -826,7 +826,7 @@
           <div class="dlg-progress-meta">
             <span>✒️ <strong>${U.escapeHtml(dlgUi.progLbl || "Progress:")}</strong> <span dir="ltr">${rCnt} / ${pool.length} (${pct}%)</span></span>
           </div>
-          <div class="dlg-progress-track"><div class="dlg-progress-fill" style="width:${pct}%;"></div></div>
+          <div class="dlg-progress-track"><div class="dlg-progress-fill" data-nks-w="${pct}"></div></div>
         </div>`;
       })()}
       <div class="dlg-filter-panel">
@@ -865,7 +865,7 @@
           <div class="dlg-progress-meta">
             <span>🔭 <strong>${U.escapeHtml(dlgUi.progLbl || "Progress:")}</strong> <span dir="ltr">${rCnt} / ${pool.length} (${pct}%)</span></span>
           </div>
-          <div class="dlg-progress-track"><div class="dlg-progress-fill" style="width:${pct}%;"></div></div>
+          <div class="dlg-progress-track"><div class="dlg-progress-fill" data-nks-w="${pct}"></div></div>
         </div>`;
       })()}
       <div class="dlg-filter-panel">
@@ -910,7 +910,7 @@
           <div class="dlg-progress-meta">
             <span>📚 <strong>${U.escapeHtml(dlgUi.progLbl || "Progress:")}</strong> <span dir="ltr">${readCnt} / ${trackPool.length} (${pct}%)</span></span>
           </div>
-          <div class="dlg-progress-track"><div class="dlg-progress-fill" style="width:${pct}%;"></div></div>
+          <div class="dlg-progress-track"><div class="dlg-progress-fill" data-nks-w="${pct}"></div></div>
         </div>`;
       })()}
       <div class="dlg-filter-panel">
@@ -967,9 +967,9 @@
 
     const enumsHtml = showEnumsTable ? `
       <div class="enc-enum-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <h4 class="nks-heading-ico" style="margin:0;color:var(--nks-success-ink);font-size:0.96rem;">${nksIcoImg("halal", "nks-ico-inline")}<span>${U.escapeHtml(stripLeadingEmoji(ui.enumTitle || ""))}</span></h4>
-          <input type="search" id="enc-enum-search" class="form-control" style="max-width:300px;padding:6px 10px;font-size:0.84rem;" value="${U.escapeHtml(encState.enumQuery)}" placeholder="${U.escapeHtml(ui.enumSearchPh || "")}" />
+        <div class="nks-p-132">
+          <h4 class="nks-heading-ico nks-p-133">${nksIcoImg("halal", "nks-ico-inline")}<span>${U.escapeHtml(stripLeadingEmoji(ui.enumTitle || ""))}</span></h4>
+          <input type="search" id="enc-enum-search" class="form-control nks-p-134" value="${U.escapeHtml(encState.enumQuery)}" placeholder="${U.escapeHtml(ui.enumSearchPh || "")}" />
         </div>
         <div class="table-responsive">
           <table class="data-table">
@@ -1036,11 +1036,11 @@
           <button type="button" class="btn btn-gold btn-sm" id="btn-enc-ask-qaf">${nksIcoImg("qaf-ai", "nks-ico-inline")} ${U.escapeHtml(stripLeadingEmoji(ui.qafBtn || "Ask Qaf AI ↗"))}</button>
         </div>
         ${showNorth ? `
-          <label style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:0.8rem;color:#fde68a;cursor:pointer;font-weight:700;">
+          <label class="nks-p-135">
             <input type="checkbox" id="enc-qaf-north-ctx" ${isNorthMode ? "checked" : ""} />
             <span>${U.escapeHtml(ui.qafCtx || "")}</span>
           </label>` : ""}
-        <div id="enc-qaf-reply-box" class="enc-qaf-reply" style="display:none;"></div>
+        <div id="enc-qaf-reply-box" class="enc-qaf-reply nks-p-136"></div>
       </div>
       ${isMobEnc ? `</div></details>` : ""}
 
@@ -1057,7 +1057,7 @@
       ${dialogueAskBoxHtml}
       ${enumsHtml}
 
-      <div class="alert-box alert-warn" style="margin-top:16px;font-size:0.82rem;line-height:1.65;">
+      <div class="alert-box alert-warn nks-p-137">
         ${U.escapeHtml(ui.disclaimer || "")}
       </div>
       <div class="enc-back-top-wrap">
@@ -1473,17 +1473,17 @@
           const itemTitle = U.pickLang(it.title, getLang());
           const itemSecLbl = (itemsList.length === 1 && sectionStr) ? `<div class="doc-a4-sec-pill">${U.escapeHtml(sectionStr)}</div>` : "";
           return `
-            <div class="doc-a4-item" style="margin-bottom:14px;border-bottom:1px solid #cbd7e6;padding-bottom:10px;color:#000;">
+            <div class="doc-a4-item nks-p-138">
               ${itemSecLbl}
-              <h3 style="margin:0 0 7px;font-size:12.5pt;color:#0b2239;line-height:1.42;">${U.escapeHtml(itemTitle)}</h3>
-              ${it.claim ? `<div class="doc-a4-claim" style="font-size:9.6pt;font-weight:700;margin-bottom:8px;">${U.escapeHtml(U.pickLang(it.claim, getLang()))}</div>` : ""}
-              <div class="enc-print-prose" style="font-size:9.6pt;line-height:1.74;color:#111;">${formatEncEssayHtml(U.pickLang(it.body, getLang()))}</div>
+              <h3 class="nks-p-139">${U.escapeHtml(itemTitle)}</h3>
+              ${it.claim ? `<div class="doc-a4-claim nks-p-140">${U.escapeHtml(U.pickLang(it.claim, getLang()))}</div>` : ""}
+              <div class="enc-print-prose nks-p-141">${formatEncEssayHtml(U.pickLang(it.body, getLang()))}</div>
               ${buildEncScholarQuoteHtml(it, true)}
-              <div style="margin-top:9px;padding-top:6px;border-top:1px dashed #cbd7e6;display:flex;flex-direction:column;gap:3px;">
+              <div class="nks-p-142">
                 ${scNames ? `<div class="nks-u-30"><strong>${U.escapeHtml(dlgUi.scholarsTag || "Scholars:")}</strong> ${U.escapeHtml(scNames)}</div>` : ""}
                 ${it.quranRefs ? `<div class="nks-u-30"><strong>${U.escapeHtml(ui.quranLbl || "Quran:")}</strong> ${U.escapeHtml(it.quranRefs)}</div>` : ""}
                 ${it.hadithRefs ? `<div class="nks-u-30"><strong>${U.escapeHtml(ui.hadithLbl || "Sunnah:")}</strong> ${U.escapeHtml(it.hadithRefs)}</div>` : ""}
-                ${it.sources ? `<div style="font-size:8pt;color:#333;"><strong>${U.escapeHtml(ui.sourceLbl || "Sources:")}</strong> ${U.escapeHtml(it.sources)}</div>` : ""}
+                ${it.sources ? `<div class="nks-p-143"><strong>${U.escapeHtml(ui.sourceLbl || "Sources:")}</strong> ${U.escapeHtml(it.sources)}</div>` : ""}
               </div>
             </div>`;
         }).join("")}`,
@@ -1657,16 +1657,16 @@
       bodyHtml: `
         <div class="doc-a4-sec-pill">${U.escapeHtml(secHead)} (${fList.length})</div>
         ${fList.map(item => `
-          <div class="doc-a4-item" style="margin-bottom:11px;border-bottom:1px solid #cbd7e6;padding-bottom:8px;color:#000;">
-            <h4 style="margin:0 0 5px;font-size:11pt;color:#0b2239;">${U.escapeHtml(item.icon || "")} ${U.escapeHtml(U.pickLang(item.title, lang))}</h4>
-            ${item.claim ? `<div class="doc-a4-claim" style="font-size:9pt;font-weight:700;margin-bottom:5px;">${U.escapeHtml(U.pickLang(item.claim, lang))}</div>` : ""}
-            <div class="enc-print-prose" style="font-size:9.3pt;line-height:1.68;color:#111;">${formatEncEssayHtml(U.pickLang(item.body, lang))}</div>
+          <div class="doc-a4-item nks-p-144">
+            <h4 class="nks-p-145">${U.escapeHtml(item.icon || "")} ${U.escapeHtml(U.pickLang(item.title, lang))}</h4>
+            ${item.claim ? `<div class="doc-a4-claim nks-p-146">${U.escapeHtml(U.pickLang(item.claim, lang))}</div>` : ""}
+            <div class="enc-print-prose nks-p-147">${formatEncEssayHtml(U.pickLang(item.body, lang))}</div>
             ${buildEncScholarQuoteHtml(item, true)}
-            ${item.quranRefs ? `<div style="font-size:8.2pt;color:#222;margin-top:4px;"><strong>${U.escapeHtml(pUi.quranLbl || "Quran")}:</strong> ${U.escapeHtml(U.pickLang(item.quranRefs, lang))}</div>` : ""}
-            ${item.hadithRefs ? `<div style="font-size:8.2pt;color:#222;margin-top:2px;"><strong>${U.escapeHtml(pUi.hadithLbl || "Sunnah")}:</strong> ${U.escapeHtml(U.pickLang(item.hadithRefs, lang))}</div>` : ""}
-            ${item.sources ? `<div style="font-size:7.8pt;color:#444;margin-top:2px;"><strong>${U.escapeHtml(pUi.sourceLbl || "Sources")}:</strong> ${U.escapeHtml(U.pickLang(item.sources, lang))}</div>` : ""}
+            ${item.quranRefs ? `<div class="nks-p-148"><strong>${U.escapeHtml(pUi.quranLbl || "Quran")}:</strong> ${U.escapeHtml(U.pickLang(item.quranRefs, lang))}</div>` : ""}
+            ${item.hadithRefs ? `<div class="nks-p-149"><strong>${U.escapeHtml(pUi.hadithLbl || "Sunnah")}:</strong> ${U.escapeHtml(U.pickLang(item.hadithRefs, lang))}</div>` : ""}
+            ${item.sources ? `<div class="nks-p-150"><strong>${U.escapeHtml(pUi.sourceLbl || "Sources")}:</strong> ${U.escapeHtml(U.pickLang(item.sources, lang))}</div>` : ""}
           </div>`).join("")}
-        <p style="margin-top:10px;font-size:8pt;color:#475569;">${U.escapeHtml(pUi.disclaimer || "")}</p>`,
+        <p class="nks-p-151">${U.escapeHtml(pUi.disclaimer || "")}</p>`,
       directUrl: encDirect,
       isRtl: pRtl
     });

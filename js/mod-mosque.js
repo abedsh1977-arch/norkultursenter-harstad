@@ -557,7 +557,7 @@
 
   function buildExteriorElevationSvg(ui) {
     return `
-      <div class="mq-blueprint-svg-wrap" style="background:linear-gradient(180deg, #e7f1fa 0%, #f8fafc 74%, #e8e2d5 74%, #ded5c3 100%);">
+      <div class="mq-blueprint-svg-wrap nks-p-235">
         <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${U.escapeHtml(ui.exteriorTitle)}">
           <!-- Roof & Arctic Snow Protection -->
           <polygon points="105,96 380,30 655,96" fill="#0b2239" stroke="#c99738" stroke-width="2.5"/>
@@ -662,9 +662,9 @@
       : 0;
 
     const pdfBlockHtml = mr.planPdfUrl ? `
-      <div style="margin:14px 0;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface-soft);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <div class="nks-p-236">
         <div>
-          <strong style="color:var(--nks-navy-head);display:block;font-size:0.9rem;">${U.escapeHtml(ui.pdfHead)}</strong>
+          <strong class="nks-p-237">${U.escapeHtml(ui.pdfHead)}</strong>
           <small class="nks-u-12">${U.escapeHtml(mr.planPdfName || "NKS-Mosque-Plan.pdf")}</small>
         </div>
         <div class="nks-u-10">
@@ -675,8 +675,8 @@
 
     const supportCtaHtml = `
       <div class="mq-callout-strip">
-        <div style="flex:1 1 260px;">
-          <strong style="color:var(--nks-navy-head);display:block;font-size:0.94rem;">${U.escapeHtml(ui.supportCtaTitle)}</strong>
+        <div class="nks-p-238">
+          <strong class="nks-p-239">${U.escapeHtml(ui.supportCtaTitle)}</strong>
           <span class="nks-u-28">${U.escapeHtml(ui.supportCtaDesc)}</span>
         </div>
         <button type="button" class="btn btn-gold btn-sm" data-modal="modal-donate">${U.escapeHtml(ui.supportCtaBtn)}</button>
@@ -686,32 +686,32 @@
 
     if (B.getMosqueTab() === "current") {
       panelHtml = `
-        <div class="form-grid-2" style="align-items:center;margin-bottom:16px;">
-          <div dir="${isRtlLang ? "rtl" : "ltr"}" style="font-size:0.95rem;line-height:1.8;text-align:${isRtlLang ? "right" : "left"};">${safeHtml(mosqueHtml)}</div>
+        <div class="form-grid-2 nks-p-240">
+          <div dir="${isRtlLang ? "rtl" : "ltr"}" class="nks-prose-block">${safeHtml(mosqueHtml)}</div>
           <div id="qibla-compass-box" class="qibla-compass-card">
-            <h4 style="margin:0 0 8px;color:var(--andalus-deep);">🧭 ${U.escapeHtml(U.tMain("qiblaTitle"))}</h4>
+            <h4 class="nks-p-241">🧭 ${U.escapeHtml(U.tMain("qiblaTitle"))}</h4>
             <div class="qibla-dial-ring" id="qibla-dial-ring">
               <div class="qibla-top-pointer" aria-hidden="true">▼</div>
               ${(() => {
-                const cmpSrc = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=12.24";
-                return `<img id="qibla-compass-dial" src="${U.escapeHtml(cmpSrc)}" alt="${U.escapeHtml(U.tMain("qiblaTitle"))}" width="142" height="142" loading="eager" decoding="async" style="width:142px;height:142px;object-fit:contain;margin:0 auto;display:block;border-radius:50%;filter:drop-shadow(0 5px 12px rgba(11,34,57,0.22));transition:transform 0.14s ease-out;" />`;
+                const cmpSrc = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=12.25";
+                return `<img class="nks-p-242" id="qibla-compass-dial" src="${U.escapeHtml(cmpSrc)}" alt="${U.escapeHtml(U.tMain("qiblaTitle"))}" width="142" height="142" loading="eager" decoding="async" />`;
               })()}
             </div>
-            <div id="qibla-heading-badge" class="qibla-heading-badge" dir="ltr" style="display:none;"></div>
-            <p style="margin:6px 0 8px;font-size:0.84rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("qiblaDesc"))}</p>
-            <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+            <div id="qibla-heading-badge" class="qibla-heading-badge nks-p-136" dir="ltr"></div>
+            <p class="nks-p-243">${U.escapeHtml(U.tMain("qiblaDesc"))}</p>
+            <div class="nks-p-244">
               <button type="button" class="btn btn-outline btn-sm" id="btn-qibla-live-compass">🧭 ${U.escapeHtml(({
                 nb: "Aktiver live kompass (mobil)", en: "Enable Live Compass (Mobile)", ar: "تفعيل البوصلة الحية (للهواتف)",
                 ur: "لائیو کمپاس فعال کریں (موبائل)", fa: "فعال‌سازی قطب‌نمای زنده (موبایل)", ps: "ژوندۍ قطب‌نما فعاله کړئ (موبایل)",
                 so: "Daar Kumbaska Tooska ah (Mobil)", tr: "Canlı Pusulayı Aç (Mobil)", ku: "Qibleya Zindî Çalak bike (Mobîl)"
               })[B.getLang()] || "Enable Live Compass")}</button>
-              <button type="button" class="btn btn-outline btn-sm" id="btn-qibla-calibrate" style="display:none;">🎯 ${U.escapeHtml(({
+              <button type="button" class="btn btn-outline btn-sm nks-p-136" id="btn-qibla-calibrate">🎯 ${U.escapeHtml(({
                 nb: "Kalibrer", en: "Calibrate", ar: "معايرة سريعة",
                 ur: "کیلیبریٹ", fa: "کالیبره", ps: "معیاري کول",
                 so: "Hagaaji", tr: "Kalibre Et", ku: "Kalîbre bike"
               })[B.getLang()] || "Calibrate")}</button>
             </div>
-            <div id="qibla-live-status" style="font-size:0.77rem;font-weight:600;color:var(--nks-success-ink);margin-top:6px;min-height:18px;"></div>
+            <div class="nks-p-245" id="qibla-live-status"></div>
           </div>
         </div>
         ${(() => {
@@ -733,16 +733,16 @@
             const capTxt = U.pickLang(ph.caption, B.getLang()) || "";
             const imgTag = isBuiltIn
               ? `<img ${respImgAttrs(safeSrc, safeSrc, "(max-width: 640px) 92vw, 320px", { width: 640, height: 420 })} alt="${U.escapeHtml(capTxt || "Nor Kultursenter")}" />`
-              : `<img src="${U.escapeHtml(safeSrc)}" alt="${U.escapeHtml(capTxt || "Nor Kultursenter")}" width="640" height="420" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;" />`;
-            return `<div class="gallery-card mq-cur-photo-card" data-mq-lb-idx="${pi}" role="button" tabindex="0" style="cursor:zoom-in;"><div class="gallery-media-wrap">${imgTag}</div>${capTxt ? `<div class="gallery-caption" style="padding:7px 10px;font-size:0.82rem;text-align:center;">${U.escapeHtml(capTxt)}</div>` : ""}</div>`;
+              : `<img class="nks-p-246" src="${U.escapeHtml(safeSrc)}" alt="${U.escapeHtml(capTxt || "Nor Kultursenter")}" width="640" height="420" loading="lazy" decoding="async" />`;
+            return `<div class="gallery-card mq-cur-photo-card nks-p-247" data-mq-lb-idx="${pi}" role="button" tabindex="0"><div class="gallery-media-wrap">${imgTag}</div>${capTxt ? `<div class="gallery-caption nks-p-248">${U.escapeHtml(capTxt)}</div>` : ""}</div>`;
           }).join("")}</div>`;
         })()}
-        <div style="margin-top:14px;text-align:center;">
+        <div class="nks-p-249">
           <a href="${safeHref((mr && mr.mapsUrl) || "https://maps.google.com/?q=Strandgata+19,+9405+Harstad,+Norway")}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">📍 Strandgata 19, 9405 Harstad (Google Maps)</a>
         </div>
         ${(mqVis.vision !== false || mqVis.plan !== false) ? `
           <div class="mq-callout-strip">
-            <div style="flex:1 1 250px;font-size:0.87rem;font-weight:700;color:var(--nks-navy-head);">🏗️ ${U.escapeHtml(ui.calloutText)}</div>
+            <div class="nks-p-250">🏗️ ${U.escapeHtml(ui.calloutText)}</div>
             <div class="nks-u-10">
               ${mqVis.vision !== false ? `<button type="button" class="btn btn-gold btn-sm" data-mq-tab="vision">${U.escapeHtml(ui.calloutBtnVision)}</button>` : ""}
               ${mqVis.plan !== false ? `<button type="button" class="btn btn-outline btn-sm" data-mq-tab="plan">${U.escapeHtml(ui.calloutBtnPlan)}</button>` : ""}
@@ -826,10 +826,10 @@
                   <span class="mq-status-pill st-${st}">${U.escapeHtml(stLabel(st))}</span>
                 </div>
               </div>
-              <p style="margin:0;font-size:0.86rem;line-height:1.68;color:var(--ink-muted);">${U.escapeHtml(U.pickLang(ph.desc, B.getLang()))}</p>
+              <p class="nks-p-251">${U.escapeHtml(U.pickLang(ph.desc, B.getLang()))}</p>
               <div class="mq-phase-meta">
-                <div class="mq-phase-bar"><div class="mq-phase-bar-fill" style="width:${pct}%;"></div></div>
-                <strong style="font-size:0.8rem;color:var(--nks-navy-head);direction:ltr;">${pct}%</strong>
+                <div class="mq-phase-bar"><div class="mq-phase-bar-fill" data-nks-w="${pct}"></div></div>
+                <strong class="nks-p-252">${pct}%</strong>
               </div>
             </div>
           </div>`;
@@ -847,7 +847,7 @@
             <span class="don-pct-pill">${overallPct}%</span>
           </div>
           <div class="don-prog-track" role="progressbar" aria-valuenow="${overallPct}" aria-valuemin="0" aria-valuemax="100">
-            <div class="don-prog-fill" style="width:${overallPct}%;"></div>
+            <div class="don-prog-fill" data-nks-w="${overallPct}"></div>
           </div>
         </div>
 
@@ -863,8 +863,8 @@
     body.dataset.printHtml = buildPrintLayoutHtml({
       title: `${stripLeadingEmoji(U.tMain("mosqueModalTitle"))} — ${U.tMain("brandName")}`,
       bodyHtml: `
-        <h3 style="margin:0 0 6px;font-size:11pt;color:#0b2239;">${U.escapeHtml(ui.visionBannerTitle)}</h3>
-        <p style="margin:0 0 10px;font-size:9.5pt;line-height:1.65;">${U.escapeHtml(U.pickLang(mr.visionIntro, B.getLang()))}</p>
+        <h3 class="nks-p-253">${U.escapeHtml(ui.visionBannerTitle)}</h3>
+        <p class="nks-p-254">${U.escapeHtml(U.pickLang(mr.visionIntro, B.getLang()))}</p>
 
         <h3 class="nks-u-59">${U.escapeHtml(ui.interiorTitle)}</h3>
         ${mr.interiorPlanImage ? `<div class="print-media-wrap is-blueprint-wrap"><img src="${U.escapeHtml(U.safeMediaUrl(mr.interiorPlanImage))}" class="print-content-img" alt="" loading="eager" decoding="sync" /></div>` : ""}
@@ -874,10 +874,10 @@
         ${mr.exteriorPlanImage ? `<div class="print-media-wrap is-blueprint-wrap"><img src="${U.escapeHtml(U.safeMediaUrl(mr.exteriorPlanImage))}" class="print-content-img" alt="" loading="eager" decoding="sync" /></div>` : ""}
         <p class="nks-u-60">${U.escapeHtml(U.pickLang(mr.exteriorDesc, B.getLang()))}</p>
 
-        <h3 style="margin:12px 0 6px;font-size:11pt;color:#0b2239;">${U.escapeHtml(ui.planBannerTitle)} (${overallPct}%)</h3>
-        <p style="margin:0 0 8px;font-size:9.3pt;line-height:1.65;">${U.escapeHtml(U.pickLang(mr.planIntro, B.getLang()))}</p>
+        <h3 class="nks-p-255">${U.escapeHtml(ui.planBannerTitle)} (${overallPct}%)</h3>
+        <p class="nks-p-256">${U.escapeHtml(U.pickLang(mr.planIntro, B.getLang()))}</p>
         ${phases.map((ph, idx) => `
-          <div class="doc-a4-item" style="margin-bottom:7px;padding:6px 8px;border:1px solid #cbd7e6;border-radius:6px;font-size:9pt;">
+          <div class="doc-a4-item nks-p-257">
             <strong>${idx + 1}. ${U.escapeHtml(U.pickLang(ph.title, B.getLang()))}</strong> (${U.escapeHtml(ph.timeframe || "")} • ${U.escapeHtml(stLblPrint(ph.status))} • ${Number(ph.progress || 0)}%)
             <div class="nks-u-61">${U.escapeHtml(U.pickLang(ph.desc, B.getLang()))}</div>
           </div>`).join("")}`,

@@ -148,7 +148,7 @@
 
   // ---- REDESIGNED BALANCED SINGLE-PAGE A4 NORWEGIAN HTML PRINT BUILDER ----
   function buildOfficialNorwegianFormPrintHtml(docKind, prefill) {
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.24";
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.25";
     const pf = prefill || {};
     const nbUi = getMemPaperUi("nb");
     const isWd = docKind === "withdraw";
@@ -181,11 +181,11 @@
           <span>Registrert av: _____________________________</span>
         </div>
         <div class="nks-pf-foot-note">
-          <div style="flex:1;line-height:1.45;">
+          <div class="nks-p-167">
             <div><strong>Innlevering:</strong> Leveres i moskeen (Strandgata 19, 9405 Harstad) eller sendes skannet til <strong>medlem@norkultursenter.no</strong></div>
             <div>Skann QR-koden for å lese veiledning på ditt språk: <strong>norkultursenter.no/?open=membership</strong></div>
           </div>
-          <img src="${MEM_FORM_QR_DATA_URL}" alt="QR" width="46" height="46" style="width:46px;height:46px;flex-shrink:0;border:0.6pt solid #cbd5e1;padding:2px;background:#fff;" />
+          <img class="nks-p-168" src="${MEM_FORM_QR_DATA_URL}" alt="QR" width="46" height="46" />
         </div>
       </div>`;
 
@@ -288,14 +288,14 @@
             <tr>
               <th class="nks-u-45">Fornavn (medlem / foresatt)</th>
               <th class="nks-u-45">Etternavn</th>
-              <th style="width:38%;">Fødselsnummer (11 siffer)</th>
+              <th class="nks-p-169">Fødselsnummer (11 siffer)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td class="nks-u-46">${U.escapeHtml((pf.fn || "").toUpperCase())}</td>
               <td class="nks-u-46">${U.escapeHtml((pf.ln || "").toUpperCase())}</td>
-              <td style="height:32px;letter-spacing:1.5px;font-family:monospace;">${U.escapeHtml((pf.fnr || "").replace(/\D/g, "").slice(0, 11))}</td>
+              <td class="nks-p-170">${U.escapeHtml((pf.fnr || "").replace(/\D/g, "").slice(0, 11))}</td>
             </tr>
           </tbody>
         </table>
@@ -329,7 +329,7 @@
 
         <div class="nks-pf-fields nks-u-18">
           <div class="nks-pf-field-row">
-            <div class="nks-pf-field nks-u-01"><span class="nks-pf-lbl">Årsak / merknad (valgfritt):</span><div class="nks-pf-linebox" style="min-height:48px;">${U.escapeHtml(pf.reason || "")}</div></div>
+            <div class="nks-pf-field nks-u-01"><span class="nks-pf-lbl">Årsak / merknad (valgfritt):</span><div class="nks-pf-linebox nks-p-171">${U.escapeHtml(pf.reason || "")}</div></div>
           </div>
         </div>
 
@@ -384,7 +384,7 @@
     ctx.lineWidth = 1.4;
     ctx.strokeRect(26, 26, W - 52, H - 52);
 
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.24";
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.25";
     const [logoIm, qrIm] = await Promise.all([
       typeof loadImgForPdfCanvas === "function" ? loadImgForPdfCanvas(logoSrc) : Promise.resolve(null),
       typeof loadImgForPdfCanvas === "function" ? loadImgForPdfCanvas(MEM_FORM_QR_DATA_URL) : Promise.resolve(null)
@@ -807,7 +807,7 @@
     const isRtlPrev = ["ar", "ur", "fa", "ps"].includes(viewLang);
     const isWd = docKind === "withdraw";
     const pf = prefill || {};
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.24";
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.25";
 
     const digitsPrev = (val, n) => {
       const clean = String(val || "").replace(/\D/g, "").slice(0, n);
@@ -822,7 +822,7 @@
           <img src="${U.escapeHtml(logoSrc)}" alt="Nor Kultursenter" width="44" height="44" loading="lazy" decoding="async" />
           <div>
             <strong>NOR KULTURSENTER</strong>
-            <div dir="ltr" style="font-size:0.74rem;color:var(--ink-muted);">Strandgata 19, 9405 Harstad • Org.nr. <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi> • post@norkultursenter.no</div>
+            <div class="nks-p-172" dir="ltr">Strandgata 19, 9405 Harstad • Org.nr. <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi> • post@norkultursenter.no</div>
           </div>
         </div>
         <span class="mem-prev-badge">${U.escapeHtml(isWd ? "UTMELDING" : "INNMELDING")}</span>
@@ -927,17 +927,17 @@
       body.innerHTML = `
         <div class="bankid-gate">
           <div class="bankid-badge">🔐 BankID Norge (OIDC)</div>
-          <h4 style="margin:6px 0 8px;color:var(--andalus-deep);">${U.escapeHtml(U.tMain("bankIdStepTitle"))}</h4>
-          <p style="max-width:600px;margin:0 auto 16px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("bankIdStepDesc"))}</p>
+          <h4 class="nks-p-173">${U.escapeHtml(U.tMain("bankIdStepTitle"))}</h4>
+          <p class="nks-p-174">${U.escapeHtml(U.tMain("bankIdStepDesc"))}</p>
 
           ${s.bankIdLiveMode === "live" && s.bankIdIssuerUrl && s.bankIdClientId ? `
-            <div style="max-width:460px;margin:0 auto 14px;">
-              <button type="button" id="btn-bankid-oidc-redirect" class="btn btn-primary" style="width:100%;padding:12px 16px;font-size:1rem;">
+            <div class="nks-p-175">
+              <button type="button" id="btn-bankid-oidc-redirect" class="btn btn-primary nks-p-176">
                 🔐 ${U.escapeHtml(U.tMain("btnBankIdLogin"))} (Live OIDC)
               </button>
             </div>
           ` : `
-            <form id="bankid-login-form" style="max-width:460px;margin:0 auto;text-align:start;">
+            <form class="nks-p-177" id="bankid-login-form">
               <div class="form-group">
                 <label for="bid-fnr">${U.escapeHtml(U.tMain("bankIdFnrLabel"))}</label>
                 <input type="text" id="bid-fnr" class="form-control" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="DDMMYYXXXXX" required />
@@ -946,12 +946,12 @@
                 <label for="bid-name">${U.escapeHtml(U.tMain("bankIdNameLabel"))}</label>
                 <input type="text" id="bid-name" class="form-control" required />
               </div>
-              <div id="bid-err" class="alert-box alert-error" style="display:none;"></div>
+              <div id="bid-err" class="alert-box alert-error nks-p-136"></div>
               <button type="submit" class="btn btn-primary nks-u-09">🔐 ${U.escapeHtml(U.tMain("btnBankIdLogin"))}</button>
             </form>
           `}
 
-          <p style="margin:14px 0 0;font-size:0.77rem;color:var(--ink-muted);">
+          <p class="nks-p-178">
             ${U.escapeHtml(U.tMain("bankIdProtocolNote"))}<br/>
             <code>Issuer: ${U.escapeHtml(s.bankIdIssuerUrl || "https://auth.bankid.no")} | Client: ${U.escapeHtml(s.bankIdClientId || "nks-harstad-oidc")}</code>
           </p>
@@ -1005,12 +1005,12 @@
 
     // STEP 2: BANKID VERIFIED -> SHOW REGISTRATION OR WITHDRAWAL FORMS
     const childrenHtml = ms.familyChildrenDraft.map((ch, idx) => `
-      <div style="border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;background:var(--surface-soft);">
+      <div class="nks-p-179">
         <div class="form-grid-2">
           <div class="form-group nks-u-03"><label>${U.escapeHtml(U.tMain("lblFirstName"))}</label><input type="text" class="form-control ch-fn" data-idx="${idx}" value="${U.escapeHtml(ch.firstName)}" required /></div>
           <div class="form-group nks-u-03"><label>${U.escapeHtml(U.tMain("lblFnr"))}</label><input type="text" class="form-control ch-fnr" data-idx="${idx}" maxlength="11" value="${U.escapeHtml(ch.fnr)}" placeholder="DDMMYYXXXXX" required /></div>
         </div>
-        <div class="ch-age-msg" data-idx="${idx}" style="font-size:0.8rem;margin-top:6px;"></div>
+        <div class="ch-age-msg nks-p-180" data-idx="${idx}"></div>
         <button type="button" class="btn btn-danger btn-sm ch-remove nks-u-05" data-idx="${idx}">${U.escapeHtml(U.tMain("btnDelete"))}</button>
       </div>
     `).join("");
@@ -1019,7 +1019,7 @@
     const MP = typeof mergeUiWithCms === "function" ? mergeUiWithCms("membershipPortal", MEM_PORTAL_I18N[B.getLang()] || MEM_PORTAL_I18N.nb, B.getLang()) : (MEM_PORTAL_I18N[B.getLang()] || MEM_PORTAL_I18N.nb);
 
     body.innerHTML = `
-      <div class="alert-box alert-success" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <div class="alert-box alert-success nks-p-181">
         <span>✅ BankID: <strong>${U.escapeHtml(ms.bankIdSession.firstName)} ${U.escapeHtml(ms.bankIdSession.lastName)}</strong> (<span dir="ltr">${U.escapeHtml(maskFnrDisplay(ms.bankIdSession.fnr))}</span>)</span>
         <button type="button" class="btn btn-outline btn-sm" id="btn-bid-logout">${U.escapeHtml(U.tMain("btnBankIdLogout"))}</button>
       </div>
@@ -1043,17 +1043,17 @@
             <div class="form-group"><label>${U.escapeHtml(U.tMain("lblAddress"))} *</label><input type="text" id="mr-addr" class="form-control" required /></div>
           </div>
 
-          <hr style="margin:14px 0;border:none;border-top:1px solid var(--border);" />
-          <h4 style="margin:0 0 6px;color:var(--andalus-deep);">${U.escapeHtml(U.tMain("lblFamilySection"))}</h4>
-          <div class="alert-box alert-warn" style="font-size:0.83rem;">⚠️ ${U.escapeHtml(U.tMain("lblAge18Rule"))}</div>
+          <hr class="nks-p-182" />
+          <h4 class="nks-p-183">${U.escapeHtml(U.tMain("lblFamilySection"))}</h4>
+          <div class="alert-box alert-warn nks-p-184">⚠️ ${U.escapeHtml(U.tMain("lblAge18Rule"))}</div>
           <div id="children-list-wrap">${childrenHtml}</div>
           <button type="button" class="btn btn-outline btn-sm nks-u-19" id="btn-add-child">${U.escapeHtml(U.tMain("btnAddChild"))}</button>
 
-          <div id="mr-confirm-box" class="alert-box alert-warn" style="display:none;margin-bottom:12px;"></div>
-          <div id="mr-msg" style="display:none;margin-bottom:12px;"></div>
+          <div id="mr-confirm-box" class="alert-box alert-warn nks-p-185"></div>
+          <div class="nks-p-185" id="mr-msg"></div>
           <div class="nks-u-10">
             <button type="submit" id="btn-mr-prepare" class="btn btn-primary nks-u-01">${U.escapeHtml(U.tMain("btnSubmitMember"))}</button>
-            <button type="button" id="btn-mr-confirm-final" class="btn btn-gold" style="display:none;flex:1;">✅ ${U.escapeHtml(MP.confirmRegBtn)}</button>
+            <button type="button" id="btn-mr-confirm-final" class="btn btn-gold nks-p-186">✅ ${U.escapeHtml(MP.confirmRegBtn)}</button>
           </div>
         </form>
       ` : `
@@ -1068,11 +1068,11 @@
             <label>${U.escapeHtml(U.tMain("withdrawReasonLbl"))} *</label>
             <textarea id="mw-reason" rows="3" class="form-control" placeholder="${U.escapeHtml(MP.wReasonPh)}" required></textarea>
           </div>
-          <div id="mw-confirm-box" class="alert-box alert-warn" style="display:none;margin-bottom:12px;"></div>
-          <div id="mw-msg" style="display:none;margin-bottom:12px;"></div>
+          <div id="mw-confirm-box" class="alert-box alert-warn nks-p-185"></div>
+          <div class="nks-p-185" id="mw-msg"></div>
           <div class="nks-u-10">
             <button type="submit" id="btn-mw-prepare" class="btn btn-danger nks-u-01">${U.escapeHtml(U.tMain("btnSubmitWithdraw"))}</button>
-            <button type="button" id="btn-mw-confirm-final" class="btn btn-gold" style="display:none;flex:1;">✅ ${U.escapeHtml(MP.confirmWBtn)}</button>
+            <button type="button" id="btn-mw-confirm-final" class="btn btn-gold nks-p-186">✅ ${U.escapeHtml(MP.confirmWBtn)}</button>
           </div>
         </form>
       `}
@@ -1107,11 +1107,11 @@
         if (val.length === 11) {
           const parsed = U.parseNorwegianFnr(val);
           if (!parsed.valid) {
-            msgBox.innerHTML = `<span style="color:var(--danger);font-weight:700;">❌ ${U.escapeHtml(U.tMain("errFnrInvalid"))}</span>`;
+            msgBox.innerHTML = `<span class="nks-p-187">❌ ${U.escapeHtml(U.tMain("errFnrInvalid"))}</span>`;
           } else if (parsed.ageNow >= 18) {
-            msgBox.innerHTML = `<span style="color:var(--danger);font-weight:800;">⛔ (${parsed.ageNow}) ${U.escapeHtml(U.tMain("errAge18"))}</span>`;
+            msgBox.innerHTML = `<span class="nks-p-188">⛔ (${parsed.ageNow}) ${U.escapeHtml(U.tMain("errAge18"))}</span>`;
           } else {
-            msgBox.innerHTML = `<span style="color:var(--success);font-weight:700;">✅ OK (${parsed.ageNow})</span>`;
+            msgBox.innerHTML = `<span class="nks-p-189">✅ OK (${parsed.ageNow})</span>`;
           }
         } else {
           msgBox.innerHTML = "";
@@ -1309,12 +1309,12 @@
     const welcomeBannerHtml = `
       <div class="mem-welcome-hero">
         <div class="mem-welcome-ico" aria-hidden="true">🤝</div>
-        <div style="flex:1;min-width:0;">
+        <div class="nks-p-190">
           <h4>${U.escapeHtml(ui.welcomeTitle)}</h4>
           <p>${U.escapeHtml(ui.welcomeBody)}</p>
         </div>
       </div>
-      <div class="alert-box alert-warn mem-dual-rule-banner" style="font-size:0.84rem;line-height:1.68;margin-bottom:12px;">
+      <div class="alert-box alert-warn mem-dual-rule-banner nks-p-191">
         ⚠️ <strong>${U.escapeHtml(ui.fRegNb)}</strong>
       </div>`;
 
@@ -1372,7 +1372,7 @@
           <div class="alert-box alert-info nks-u-49">${U.escapeHtml(ui.prefillPrivNote)}</div>
           <div id="mem-pf-reg-rows">
             ${pf.rows.map((r, ri) => `
-              <div class="form-grid-3 mem-pf-row" data-ridx="${ri}" style="margin-bottom:6px;gap:6px;">
+              <div class="form-grid-3 mem-pf-row nks-p-192" data-ridx="${ri}">
                 <input type="text" class="form-control pf-reg-fn" data-ridx="${ri}" placeholder="${U.escapeHtml(ui.colFn)} #${ri + 1}" value="${U.escapeHtml(r.fn || "")}" />
                 <input type="text" class="form-control pf-reg-ln" data-ridx="${ri}" placeholder="${U.escapeHtml(ui.colLn)}" value="${U.escapeHtml(r.ln || "")}" />
                 <input type="text" class="form-control pf-reg-fnr" data-ridx="${ri}" inputmode="numeric" maxlength="11" dir="ltr" placeholder="${U.escapeHtml(ui.colFnr)}" value="${U.escapeHtml(r.fnr || "")}" />
@@ -1395,7 +1395,7 @@
       prefillFormHtml = `
         <div class="mem-prefill-box">
           <div class="alert-box alert-info nks-u-49">${U.escapeHtml(ui.prefillPrivNote)}</div>
-          <div class="form-grid-3" style="gap:8px;margin-bottom:8px;">
+          <div class="form-grid-3 nks-p-193">
             <input type="text" id="pf-wd-fn" class="form-control" placeholder="${U.escapeHtml(ui.colFn)}" value="${U.escapeHtml(pf.fn || "")}" />
             <input type="text" id="pf-wd-ln" class="form-control" placeholder="${U.escapeHtml(ui.colLn)}" value="${U.escapeHtml(pf.ln || "")}" />
             <input type="text" id="pf-wd-fnr" class="form-control" inputmode="numeric" maxlength="11" dir="ltr" placeholder="${U.escapeHtml(ui.colFnr)}" value="${U.escapeHtml(pf.fnr || "")}" />
@@ -1408,9 +1408,9 @@
             <div class="form-group nks-u-04"><label>${U.escapeHtml(ui.lblEmail)}</label><input type="email" id="pf-wd-email" class="form-control" dir="ltr" value="${U.escapeHtml(pf.email || "")}" /></div>
             <div class="form-group nks-u-04"><label>${U.escapeHtml(ui.lblDate)}</label><input type="date" id="pf-wd-date" class="form-control" dir="ltr" value="${U.escapeHtml(pf.date || getTodayHarstadISO())}" /></div>
           </div>
-          <div style="font-size:0.82rem;font-weight:700;margin:8px 0 5px;">${U.escapeHtml(ui.fWdKidsHead)}</div>
+          <div class="nks-p-194">${U.escapeHtml(ui.fWdKidsHead)}</div>
           ${pf.kids.map((k, ki) => `
-            <div class="form-grid-3" style="gap:6px;margin-bottom:6px;">
+            <div class="form-grid-3 nks-p-195">
               <input type="text" class="form-control pf-wd-kfn" data-kidx="${ki}" placeholder="${U.escapeHtml(ui.colFn)} #${ki + 1}" value="${U.escapeHtml(k.fn || "")}" />
               <input type="text" class="form-control pf-wd-kln" data-kidx="${ki}" placeholder="${U.escapeHtml(ui.colLn)}" value="${U.escapeHtml(k.ln || "")}" />
               <input type="text" class="form-control pf-wd-kfnr" data-kidx="${ki}" inputmode="numeric" maxlength="11" dir="ltr" placeholder="${U.escapeHtml(ui.colFnr)}" value="${U.escapeHtml(k.fnr || "")}" />
@@ -1436,7 +1436,7 @@
         </div>
       </div>
 
-      <div class="alert-box alert-info" style="font-size:0.83rem;margin:10px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <div class="alert-box alert-info nks-p-196">
         <span>🇳🇴 ${U.escapeHtml(ui.langRuleNote)}</span>
         ${lang !== "nb" ? `<button type="button" class="btn btn-outline btn-sm nks-u-02" id="btn-mem-toggle-prev-lang">${U.escapeHtml(ms.membershipPreviewInNo ? ui.togglePrevMine : ui.togglePrevNo)}</button>` : ""}
       </div>
@@ -1453,16 +1453,16 @@
         ${buildOnScreenFormPreviewHtml(docKind, previewLang, prefillState)}
       </div>
 
-      <div class="alert-box alert-success" style="margin-top:12px;font-size:0.84rem;line-height:1.65;">
+      <div class="alert-box alert-success nks-p-197">
         <strong>${U.escapeHtml(ui.submitWhereHead)}</strong> ${U.escapeHtml(ui.submitWhereBody)}
       </div>
 
       <div class="mem-newcomer-strip">
-        <div style="flex:1;min-width:220px;">
-          <strong style="display:block;color:var(--andalus-deep);font-size:0.9rem;margin-bottom:3px;">${U.escapeHtml(ui.newcomerHead)}</strong>
-          <span style="font-size:0.82rem;color:var(--ink-muted);line-height:1.55;">${U.escapeHtml(ui.newcomerBody)}</span>
+        <div class="nks-p-198">
+          <strong class="nks-p-199">${U.escapeHtml(ui.newcomerHead)}</strong>
+          <span class="nks-p-200">${U.escapeHtml(ui.newcomerBody)}</span>
         </div>
-        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <div class="nks-p-201">
           <button type="button" class="btn btn-outline btn-sm" id="btn-mem-go-harstad-newcomer">${U.escapeHtml(ui.btnGuide)}</button>
           <button type="button" class="btn btn-outline btn-sm" id="btn-mem-go-quran-school">${U.escapeHtml(ui.btnQuranSch)}</button>
         </div>
@@ -1829,26 +1829,26 @@
 
         <div class="form-grid-2 nks-u-07">
           <div>
-            <label style="font-weight:800;font-size:0.86rem;color:var(--andalus-deep);display:block;">${U.escapeHtml(rui.chooseAmt)}</label>
+            <label class="nks-p-202">${U.escapeHtml(rui.chooseAmt)}</label>
             <div class="rec-amt-pills">
               ${presetAmts.map(a => `<button type="button" class="rec-amt-btn ${ms.recurringAmount === a ? "active" : ""}" data-rec-amt="${a}">${a} NOK</button>`).join("")}
             </div>
             <input type="number" id="rec-custom-amt" class="form-control" min="20" step="10" value="${ms.recurringAmount}" placeholder="${U.escapeHtml(rui.customAmtPh)}" />
           </div>
           <div>
-            <label for="rec-purpose-sel" style="font-weight:800;font-size:0.86rem;color:var(--andalus-deep);display:block;margin-bottom:8px;">${U.escapeHtml(rui.choosePurpose)}</label>
+            <label class="nks-p-203" for="rec-purpose-sel">${U.escapeHtml(rui.choosePurpose)}</label>
             <select id="rec-purpose-sel" class="form-control">
               <option value="mosque" ${ms.recurringPurposeKey === "mosque" ? "selected" : ""}>🕌 ${U.escapeHtml(rui.purposes.mosque)}</option>
               <option value="quran" ${ms.recurringPurposeKey === "quran" ? "selected" : ""}>📖 ${U.escapeHtml(rui.purposes.quran)}</option>
               <option value="relief" ${ms.recurringPurposeKey === "relief" ? "selected" : ""}>🤝 ${U.escapeHtml(rui.purposes.relief)}</option>
             </select>
-            ${recCfg.taxDeductibleEnabled ? `<div class="alert-box alert-info" style="margin-top:10px;font-size:0.8rem;">${U.escapeHtml(rui.taxNote)}</div>` : ""}
+            ${recCfg.taxDeductibleEnabled ? `<div class="alert-box alert-info nks-p-204">${U.escapeHtml(rui.taxNote)}</div>` : ""}
           </div>
         </div>
 
         <div class="form-grid-2">
           <!-- Path 1: Instant Bank Standing Order / AvtaleGiro -->
-          <div class="board-card" style="border-color:#c99738;">
+          <div class="board-card nks-p-205">
             <h4 class="nks-u-52">${U.escapeHtml(rui.bankHead)}</h4>
             <div class="rec-copy-row">
               <div><small>${U.escapeHtml(rui.lblAcc)}</small><strong dir="ltr">${U.escapeHtml(bankAcc)}</strong></div>
@@ -1867,7 +1867,7 @@
                 <div><small>${U.escapeHtml(rui.lblKid)}</small><strong dir="ltr">${U.escapeHtml(recCfg.avtaleGiroKid)}</strong></div>
                 <button type="button" class="btn btn-outline btn-sm" data-copy-val="${U.escapeHtml(recCfg.avtaleGiroKid)}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
               </div>` : ""}
-            <p style="margin:8px 0 0;font-size:0.8rem;color:var(--ink-muted);line-height:1.65;white-space:pre-line;">${U.escapeHtml(rui.bankSteps)}</p>
+            <p class="nks-p-206">${U.escapeHtml(rui.bankSteps)}</p>
           </div>
 
           <!-- Path 2: Vipps Faste Betalinger (Recurring API + Direct Link Ready) -->
@@ -1875,41 +1875,41 @@
             <div>
               <h4 class="nks-u-52">${U.escapeHtml(rui.vippsHead)}</h4>
               ${recCfg.vippsRecurringApiUrl ? `
-                <button type="button" id="btn-start-vipps-recurring-api" class="btn" style="width:100%;background:var(--vipps,#ff5b24);color:#fff;font-weight:800;padding:11px 14px;border-radius:10px;">
+                <button type="button" id="btn-start-vipps-recurring-api" class="btn nks-p-207">
                   💛 ${U.escapeHtml(rui.vippsBtnLive)} (<span id="rec-vipps-amt-lbl">${ms.recurringAmount}</span> NOK)
                 </button>
-                <div id="rec-vipps-api-msg" class="alert-box alert-warn" style="display:none;margin-top:8px;font-size:0.82rem;"></div>
+                <div id="rec-vipps-api-msg" class="alert-box alert-warn nks-p-208"></div>
               ` : (recCfg.vippsRecurringUrl ? `
-                <a href="${safeHref(recCfg.vippsRecurringUrl)}" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%;display:inline-flex;justify-content:center;background:var(--vipps,#ff5b24);color:#fff;font-weight:800;padding:11px 14px;border-radius:10px;">
+                <a href="${safeHref(recCfg.vippsRecurringUrl)}" target="_blank" rel="noopener noreferrer" class="btn nks-p-209">
                   💛 ${U.escapeHtml(rui.vippsBtnLink)}
                 </a>
               ` : `
-                <div class="alert-box alert-info" style="font-size:0.82rem;line-height:1.6;">${U.escapeHtml(rui.vippsNotActive)}</div>
+                <div class="alert-box alert-info nks-p-210">${U.escapeHtml(rui.vippsNotActive)}</div>
               `)}
 
               <div class="rec-copy-row nks-u-18">
-                <div><small>${U.escapeHtml(U.tMain("donateVippsLbl"))}</small><strong style="color:var(--vipps);" dir="ltr">${U.escapeHtml(s.vippsNumber || "123456")}</strong></div>
+                <div><small>${U.escapeHtml(U.tMain("donateVippsLbl"))}</small><strong class="nks-p-211" dir="ltr">${U.escapeHtml(s.vippsNumber || "123456")}</strong></div>
                 <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(s.vippsNumber || "123456")}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
               </div>
-              ${s.vippsQrImage ? `<div style="text-align:center;margin-top:8px;"><img src="${U.escapeHtml(U.safeMediaUrl ? U.safeMediaUrl(s.vippsQrImage) : s.vippsQrImage)}" alt="Vipps QR" style="width:128px;height:128px;object-fit:contain;margin:0 auto;border:1px solid var(--border);border-radius:10px;" /></div>` : ""}
+              ${s.vippsQrImage ? `<div class="nks-p-212"><img class="nks-p-213" src="${U.escapeHtml(U.safeMediaUrl ? U.safeMediaUrl(s.vippsQrImage) : s.vippsQrImage)}" alt="Vipps QR" /></div>` : ""}
             </div>
-            <div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);font-size:0.79rem;color:var(--ink-muted);">
+            <div class="nks-p-214">
               <strong>${U.escapeHtml(U.tMain("footerOrgName"))}</strong> • ${U.isolateLtrHtml ? U.isolateLtrHtml(U.escapeHtml(U.tMain("footerOrgNr"))) : U.escapeHtml(U.tMain("footerOrgNr"))}
             </div>
           </div>
         </div>
 
         <!-- Optional Monthly Donor Pledge Registration -->
-        <details style="margin-top:14px;border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--surface-soft);">
-          <summary style="cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.88rem;">${U.escapeHtml(rui.pledgeToggle)}</summary>
-          <p style="margin:8px 0 10px;font-size:0.82rem;color:var(--ink-muted);">${U.escapeHtml(rui.pledgeDesc)}</p>
+        <details class="nks-p-215">
+          <summary class="nks-p-216">${U.escapeHtml(rui.pledgeToggle)}</summary>
+          <p class="nks-p-217">${U.escapeHtml(rui.pledgeDesc)}</p>
           <form id="rec-pledge-form">
             <div class="form-grid-2">
               <div class="form-group"><label>${U.escapeHtml(rui.pledgeName)}</label><input type="text" id="rec-pl-name" class="form-control" required /></div>
               <div class="form-group"><label>${U.escapeHtml(rui.pledgePhone)}</label><input type="text" id="rec-pl-contact" class="form-control" dir="ltr" required /></div>
             </div>
             <button type="submit" class="btn btn-primary btn-sm">${U.escapeHtml(rui.pledgeBtn)}</button>
-            <div id="rec-pl-feedback" class="alert-box alert-success" style="display:none;margin-top:8px;font-size:0.84rem;"></div>
+            <div id="rec-pl-feedback" class="alert-box alert-success nks-p-218"></div>
           </form>
         </details>
       `;
@@ -2045,13 +2045,13 @@
               </div>
               <div>
                 <div class="don-prog-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
-                  <div class="don-prog-fill" style="width:${pct}%;"></div>
+                  <div class="don-prog-fill" data-nks-w="${pct}"></div>
                 </div>
                 <div class="don-camp-meta nks-u-05">
                   <span dir="ltr">${formatNokNum(raised)} / ${formatNokNum(target)} NOK</span>
                   ${cIsUrl
-                    ? `<a href="${safeHref(cVipps)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="background:var(--vipps);color:#fff;padding:3px 9px;font-size:0.74rem;">${U.escapeHtml(vx.open)}</a>`
-                    : `<button type="button" class="btn btn-gold btn-sm" style="padding:3px 9px;font-size:0.74rem;" data-copy-val="${U.escapeHtml(cVipps)}">📋 Vipps ${U.escapeHtml(cVipps)}</button>`}
+                    ? `<a href="${safeHref(cVipps)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm nks-p-219">${U.escapeHtml(vx.open)}</a>`
+                    : `<button type="button" class="btn btn-gold btn-sm nks-p-220" data-copy-val="${U.escapeHtml(cVipps)}">📋 Vipps ${U.escapeHtml(cVipps)}</button>`}
                 </div>
               </div>
             </div>`;
@@ -2059,8 +2059,8 @@
       </div>` : "";
 
     const zkPrefillHtml = (ms.zakatDonatePrefill && ms.zakatDonatePrefill.amountNok > 0) ? `
-      <div class="alert-box alert-success" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-        <span style="font-size:0.86rem;font-weight:700;">${U.escapeHtml((ZAKAT_PREFILL_BANNER_9[B.getLang()] || ZAKAT_PREFILL_BANNER_9.nb)(formatNokNum(ms.zakatDonatePrefill.amountNok), ms.zakatDonatePrefill.kind))}</span>
+      <div class="alert-box alert-success nks-p-221">
+        <span class="nks-p-222">${U.escapeHtml((ZAKAT_PREFILL_BANNER_9[B.getLang()] || ZAKAT_PREFILL_BANNER_9.nb)(formatNokNum(ms.zakatDonatePrefill.amountNok), ms.zakatDonatePrefill.kind))}</span>
         <button type="button" class="btn btn-gold btn-sm" data-copy-val="${ms.zakatDonatePrefill.amountNok}">📋 ${formatNokNum(ms.zakatDonatePrefill.amountNok)} NOK</button>
       </div>` : "";
 
@@ -2068,8 +2068,8 @@
       ${topTabsHtml}
       ${zkPrefillHtml}
       <div class="nks-u-39">
-        <img src="images/icon-vipps.png?v=12.24" alt="Vipps" width="66" height="66" loading="lazy" decoding="async" style="width:66px;height:66px;margin:0 auto 6px;" />
-        <p style="margin:0 0 10px;font-size:0.9rem;color:var(--ink-muted);">${U.escapeHtml(U.tMain("donateNote"))}</p>
+        <img class="nks-p-223" src="images/icon-vipps.png?v=12.25" alt="Vipps" width="66" height="66" loading="lazy" decoding="async" />
+        <p class="nks-p-224">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
 
@@ -2080,33 +2080,33 @@
           <div class="nks-u-54">
             <div>
               <div class="nks-u-55">${U.escapeHtml(U.tMain("donateVippsLbl"))}</div>
-              <strong style="font-size:1.35rem;color:var(--vipps);" dir="ltr">${U.escapeHtml(s.vippsNumber || "123456")}</strong>
+              <strong class="nks-p-225" dir="ltr">${U.escapeHtml(s.vippsNumber || "123456")}</strong>
             </div>
             <button type="button" class="btn btn-gold btn-sm" data-copy-val="${U.escapeHtml(s.vippsNumber || "123456")}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
           </div>
           ${vippsCode ? `
-            <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="nks-p-226">
               <div class="nks-u-23">
-                <div style="font-size:0.8rem;color:var(--ink-muted);">${U.escapeHtml(vx.code)}</div>
-                <code style="font-size:0.88rem;color:var(--andalus-deep);word-break:break-all;font-weight:700;" dir="ltr">${U.escapeHtml(vippsCode)}</code>
+                <div class="nks-p-227">${U.escapeHtml(vx.code)}</div>
+                <code class="nks-p-228" dir="ltr">${U.escapeHtml(vippsCode)}</code>
               </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <div class="nks-p-229">
                 <button type="button" class="btn btn-outline btn-sm" data-copy-val="${U.escapeHtml(vippsCode)}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
-                ${isVippsUrl ? `<a href="${safeHref(vippsCode)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="background:var(--vipps);color:#fff;">${U.escapeHtml(vx.open)}</a>` : ""}
+                ${isVippsUrl ? `<a href="${safeHref(vippsCode)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm nks-p-230">${U.escapeHtml(vx.open)}</a>` : ""}
               </div>
             </div>` : ""}
-          ${s.vippsQrImage ? `<div style="text-align:center;margin-top:12px;"><img src="${U.escapeHtml(U.safeMediaUrl ? U.safeMediaUrl(s.vippsQrImage) : s.vippsQrImage)}" alt="Vipps QR" width="165" height="165" loading="lazy" decoding="async" style="width:165px;height:165px;object-fit:contain;margin:0 auto;border:1px solid var(--border);border-radius:10px;" /></div>` : ""}
+          ${s.vippsQrImage ? `<div class="nks-p-231"><img class="nks-p-232" src="${U.escapeHtml(U.safeMediaUrl ? U.safeMediaUrl(s.vippsQrImage) : s.vippsQrImage)}" alt="Vipps QR" width="165" height="165" loading="lazy" decoding="async" /></div>` : ""}
         </div>
 
         <div class="board-card nks-u-53">
           <div class="nks-u-54">
             <div>
               <div class="nks-u-55">${U.escapeHtml(U.tMain("donateBankLbl"))}</div>
-              <strong style="font-size:1.15rem;color:var(--andalus-deep);" dir="ltr">${U.escapeHtml(s.bankAccount || "4750.00.00000")}</strong>
+              <strong class="nks-p-233" dir="ltr">${U.escapeHtml(s.bankAccount || "4750.00.00000")}</strong>
             </div>
             <button type="button" class="btn btn-outline btn-sm" data-copy-val="${U.escapeHtml(s.bankAccount || "4750.00.00000")}">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
           </div>
-          <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);font-size:0.82rem;color:var(--ink-muted);">
+          <div class="nks-p-234">
             <strong>${U.escapeHtml(U.tMain("footerOrgName"))}</strong><br/>
             ${U.isolateLtrHtml ? U.isolateLtrHtml(U.escapeHtml(U.tMain("footerOrgNr"))) : U.escapeHtml(U.tMain("footerOrgNr"))}
           </div>

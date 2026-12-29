@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "12.24";
+  window.__NKS_VER_AUTH = "12.25";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -1057,10 +1057,10 @@
   const ABOUT_CENTER_I18N = {
     nb: `<p>Nor Kultursenter (Org.nr. <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi>) er et ideelt, religiøst og kulturelt trossamfunn med besøksadresse i Strandgata 19, 9405 Harstad.</p>
 <p>Senteret har egne bønnesaler for kvinner og menn, undervisningsrom for Koranskolen, og sosiale fellesrom for familier, ungdom og dialog med lokalsamfunnet i Harstad. All virksomhet bygger på åpenhet, frivillighet, demokratisk styring og respekt for både islamske verdier og norsk lovgivning.</p>
-<h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Vårt samfunnsoppdrag</h4>
+<h4 class="nks-p-062">Vårt samfunnsoppdrag</h4>
 <p><strong>NOR Kultursenter Harstad ønsker å være mer enn et religiøst samlingssted – integrering, inkludering og fellesskap.</strong></p>
 <p>Vi ønsker å være en aktiv samfunnsaktør som bidrar til integrering, inkludering, mangfold og et trygt fellesskap i lokalsamfunnet. Gjennom frivillig arbeid, undervisning, kulturelle, sosiale og sportslige aktiviteter ønsker vi å:</p>
-<ul style="margin:6px 0 12px;padding-inline-start:20px;line-height:1.8;">
+<ul class="nks-p-063">
   <li>Fremme integrering og deltakelse i det norske samfunnet.</li>
   <li>Forebygge utenforskap, ensomhet og diskriminering.</li>
   <li>Skape trygge møteplasser for barn, ungdom, kvinner og familier.</li>
@@ -1073,10 +1073,10 @@
 <p>Gjennom samarbeid med offentlige myndigheter, næringslivet, frivillige organisasjoner og andre lokale aktører ønsker NOR Kultursenter å bidra til en positiv samfunnsutvikling og skape muligheter for alle, uavhengig av bakgrunn, kultur og religion.</p>`,
     ar: `<p>مركز نور الثقافي في هارستاد (رقم التسجيل: <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi>) هو جمعية دينية وثقافية غير ربحية، يقع مقرّها في العنوان: Strandgata 19, 9405 Harstad.</p>
 <p>يضمّ المركز قاعات صلاة مستقلة للرجال والنساء، وقاعات دراسية لمدرسة القرآن الكريم، ومساحات اجتماعية مشتركة للأسر والشباب والحوار مع المجتمع المحلي في هارستاد. وتقوم جميع أنشطة المركز على الشفافية والعمل التطوعي والإدارة الديمقراطية، واحترام القيم الإسلامية والقوانين النرويجية معاً.</p>
-<h4 style="margin:14px 0 6px;color:var(--andalus-deep);">رسالتنا المجتمعية</h4>
+<h4 class="nks-p-062">رسالتنا المجتمعية</h4>
 <p><strong>يسعى مركز نور الثقافي في هارستاد إلى أن يكون أكثر من مجرد مكانٍ للقاء الديني — بل منصةً للاندماج والشمول والتعايش المجتمعي.</strong></p>
 <p>نطمح إلى أن نكون فاعلاً مجتمعياً نشطاً يُسهم في الاندماج والشمول والتنوّع وبناء مجتمع محلي آمن ومتماسك. ومن خلال العمل التطوعي، والتعليم، والأنشطة الثقافية والاجتماعية والرياضية، نسعى إلى:</p>
-<ul style="margin:6px 0 12px;padding-inline-start:20px;line-height:1.9;">
+<ul class="nks-p-064">
   <li>تعزيز الاندماج والمشاركة الفاعلة في المجتمع النرويجي.</li>
   <li>الوقاية من التهميش والعزلة والتمييز.</li>
   <li>توفير مساحات لقاء آمنة للأطفال والشباب والنساء والأسر.</li>
@@ -1089,10 +1089,10 @@
 <p>ومن خلال التعاون مع السلطات الرسمية، وقطاع الأعمال، والمنظمات التطوعية، وسائر الجهات المحلية الفاعلة، يطمح مركز نور الثقافي إلى الإسهام في تنمية مجتمعية إيجابية وفتح آفاق وفرص للجميع، بغضّ النظر عن الخلفية أو الثقافة أو الدين.</p>`,
     en: `<p>Nor Kultursenter (Org. no. <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi>) is a non-profit religious and cultural community located at Strandgata 19, 9405 Harstad.</p>
 <p>The center features separate prayer halls for women and men, classrooms for the Quran School, and welcoming social spaces for families, youth, and dialogue with the local community in Harstad. All activities are built on transparency, volunteerism, democratic governance, and respect for both Islamic values and Norwegian law.</p>
-<h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Our Community Mission</h4>
+<h4 class="nks-p-062">Our Community Mission</h4>
 <p><strong>NOR Kultursenter Harstad aims to be more than a religious gathering place – a hub for integration, inclusion, and community.</strong></p>
 <p>We strive to be an active contributor in society that promotes integration, inclusion, diversity, and a safe local community. Through voluntary work, education, and cultural, social, and sports activities, we aim to:</p>
-<ul style="margin:6px 0 12px;padding-inline-start:20px;line-height:1.8;">
+<ul class="nks-p-063">
   <li>Promote integration and active participation in Norwegian society.</li>
   <li>Prevent social exclusion, loneliness, and discrimination.</li>
   <li>Create safe meeting places for children, youth, women, and families.</li>
@@ -1105,9 +1105,9 @@
 <p>Through collaboration with public authorities, local businesses, voluntary organizations, and other local partners, NOR Kultursenter seeks to contribute to positive societal development and create opportunities for everyone, regardless of background, culture, or religion.</p>`,
     fa: `<p>مرکز فرهنگی نور (شماره ثبت: <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi>) یک جامعه دینی و فرهنگی غیرانتفاعی است که به آدرس Strandgata 19, 9405 Harstad موقعیت دارد.</p>
 <p>این مرکز دارای تالارهای نماز جداگانه برای مردان و زنان، صنف‌های درسی برای مکتب قرآن کریم، و فضاهای اجتماعی برای خانواده‌ها، جوانان و گفتگو با جامعه محلی هارستاد است. تمامی فعالیت‌ها بر پایه شفافیت، کار داوطلبانه، مدیریت دموکراتیک و احترام به ارزش‌های اسلامی و قوانین ناروی استوار است.</p>
-<h4 style="margin:14px 0 6px;color:var(--andalus-deep);">رسالت اجتماعی ما</h4>
+<h4 class="nks-p-062">رسالت اجتماعی ما</h4>
 <p><strong>مرکز فرهنگی نور می‌خواهد فراتر از یک مکان عبادی باشد — پل ادغام، شمولیت و همبستگی اجتماعی.</strong></p>
-<ul style="margin:6px 0 12px;padding-inline-start:20px;line-height:1.9;">
+<ul class="nks-p-064">
   <li>تقویت ادغام و مشارکت فعال در جامعه ناروی.</li>
   <li>پیشگیری از انزوا، تنهایی و تبعیض.</li>
   <li>ایجاد فضاهای امن دیدار برای کودکان، جوانان، زنان و خانواده‌ها.</li>
@@ -1116,9 +1116,9 @@
 </ul>`,
     ps: `<p>د هارسټاد نور کلتوري مرکز (د ثبت شمېره: <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi>) یوه غیرانتفاعي دیني او کلتوري ټولنه ده چې په Strandgata 19, 9405 Harstad کې موقعیت لري.</p>
 <p>په دې مرکز کې د نارینه وو او ښځینه وو لپاره جلا د لمانځه سالونونه، د قرآن مدرسې درسي خونې او د کورنیو او ځوانانو لپاره ټولنیزې فضاوې شته. ټول فعالیتونه پر روڼتیا، رضاکارانه کار، دموکراتیک مدیریت او اسلامي ارزښتونو او د ناروې قوانینو ته پر درناوي ولاړ دي.</p>
-<h4 style="margin:14px 0 6px;color:var(--andalus-deep);">زموږ ټولنیز ماموریت</h4>
+<h4 class="nks-p-062">زموږ ټولنیز ماموریت</h4>
 <p><strong>د هارسټاد نور کلتوري مرکز غواړي یوازې له عبادتځای څخه پورته د ادغام، ګډون او یووالي مرکز وي.</strong></p>
-<ul style="margin:6px 0 12px;padding-inline-start:20px;line-height:1.9;">
+<ul class="nks-p-064">
   <li>د ناروې په ټولنه کې د ادغام او فعال ګډون پیاوړتیا.</li>
   <li>د یوازیتوب، انزوا او تبعیض مخنیوی.</li>
   <li>د ماشومانو، ځوانانو، ښځو او کورنیو لپاره د خوندي ناستو ځایونو برابرول.</li>
@@ -1126,10 +1126,10 @@
 </ul>`,
     ur: `<p>نور کلچرل سینٹر (Org.nr. <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi>) ایک غیر منافع بخش دینی و ثقافتی کمیونٹی مرکز ہے جو Strandgata 19, 9405 Harstad میں واقع ہے۔</p>
 <p>اس مرکز میں خواتین اور مردوں کے لیے علیحدہ نماز ہال، قرآن اسکول کے لیے تدریسی کمرے، اور خاندانوں، نوجوانوں اور ہارسٹاڈ کی مقامی کمیونٹی کے ساتھ مکالمے کے لیے سماجی مشترکہ کمرے موجود ہیں۔ تمام سرگرمیاں شفافیت، رضاکارانہ خدمت، جمہوری انتظام اور اسلامی اقدار و نارویجن قوانین کے احترام پر مبنی ہیں۔</p>
-<h4 style="margin:14px 0 6px;color:var(--andalus-deep);">ہمارا سماجی مشن</h4>
+<h4 class="nks-p-062">ہمارا سماجی مشن</h4>
 <p><strong>نور کلچرل سینٹر محض ایک دینی اجتماع گاہ سے بڑھ کر انضمام، شمولیت اور باہمی ربط کا مرکز بننا چاہتا ہے۔</strong></p>
 <p>ہم معاشرے کے ایک فعال رکن کے طور پر انضمام، شمولیت، تنوع اور ایک محفوظ مقامی کمیونٹی کے فروغ میں کردار ادا کرنا چاہتے ہیں۔ رضاکارانہ کام، تعلیم اور ثقافتی، سماجی و کھیلوں کی سرگرمیوں کے ذریعے ہمارے مقاصد ہیں:</p>
-<ul style="margin:6px 0 12px;padding-inline-start:20px;line-height:1.9;">
+<ul class="nks-p-064">
   <li>نارویجن معاشرے میں انضمام اور فعال شرکت کو فروغ دینا۔</li>
   <li>تنہائی، احساسِ محرومی اور امتیاز کی روک تھام کرنا۔</li>
   <li>بچوں، نوجوانوں، خواتین اور خاندانوں کے لیے محفوظ ملاقات گاہیں قائم کرنا۔</li>
@@ -1142,10 +1142,10 @@
 <p>سرکاری اداروں، کاروباری طبقے، رضاکارانہ تنظیموں اور دیگر مقامی شراکت داروں کے تعاون سے نور کلچرل سینٹر پس منظر، ثقافت یا مذہب سے بالاتر ہو کر مثبت سماجی ترقی اور سب کے لیے یکساں مواقع پیدا کرنے کا خواہاں ہے۔</p>`,
     so: `<p>Nor Kultursenter (Org.nr. <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi>) waa urur diimeed iyo dhaqameed aan faa'iido doon ahayn oo xaruntiisu tahay Strandgata 19, 9405 Harstad.</p>
 <p>Xaruntu waxay leedahay hoolal salaadeed oo u gaar ah dumarka iyo ragga, fasallo waxbarasho oo loogu talagalay Dugsiga Quraanka, iyo goobo bulsho oo ay ku kulmaan qoysaska, dhallinyarada iyo wada-hadalka bulshada deegaanka Harstad. Dhammaan hawlaha waxaa lagu dhisaa daahfurnaan, mutadawacnimo, maamul dimoqraadi ah iyo ixtiraamka qiyamka Islaamka iyo sharciga Norway.</p>
-<h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Hadafkeenna Bulsho</h4>
+<h4 class="nks-p-062">Hadafkeenna Bulsho</h4>
 <p><strong>NOR Kultursenter Harstad waxay doonaysaa inay noqoto wax ka badan goob kulan diimeed – is-dhexgal, ka-qaybgal iyo wada-jir.</strong></p>
 <p>Waxaan doonaynaa inaan noqonno jilaa bulsho oo firfircoon oo ka qayb qaata is-dhexgalka, ka-qaybgalka, kala-duwanaanshaha iyo bulsho ammaan ah. Anagoo adeegsanayna shaqo mutadawacnimo, waxbarasho, dhaqan, arrimo bulsho iyo ciyaaro, waxaan hiigsanaynaa:</p>
-<ul style="margin:6px 0 12px;padding-inline-start:20px;line-height:1.8;">
+<ul class="nks-p-063">
   <li>Horumarinta is-dhexgalka iyo ka-qaybgalka bulshada Norway.</li>
   <li>Ka hortagga faquuqa, kalinimada iyo takoorka.</li>
   <li>Abuurista goobo kulan oo ammaan ah oo loogu talagalay carruurta, dhallinyarada, dumarka iyo qoysaska.</li>
@@ -1158,10 +1158,10 @@
 <p>Anagoo la kaashanayna hay'adaha dowladda, ganacsiga, ururrada mutadawaciinta iyo jilayaasha kale ee deegaanka, NOR Kultursenter waxay doonaysaa inay gacan ka geysato horumar bulsho oo togan isla markaana u abuurto fursado qof kasta, iyadoon loo eegin asalkiisa, dhaqankiisa ama diintiisa.</p>`,
     tr: `<p>Nor Kultursenter (Org.nr. <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi>), Strandgata 19, 9405 Harstad adresinde faaliyet gösteren kâr amacı gütmeyen dinî ve kültürel bir topluluktur.</p>
 <p>Merkezde kadınlar ve erkekler için ayrı ibadet salonları, Kur'an Okulu için derslikler ile aileler, gençler ve Harstad yerel toplumuyla diyalog için sosyal ortak alanlar bulunmaktadır. Tüm faaliyetler şeffaflık, gönüllülük, demokratik yönetim ve hem İslami değerlere hem de Norveç yasalarına saygı ilkelerine dayanmaktadır.</p>
-<h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Toplumsal Misyonumuz</h4>
+<h4 class="nks-p-062">Toplumsal Misyonumuz</h4>
 <p><strong>NOR Kultursenter Harstad, yalnızca dinî bir buluşma yeri olmanın ötesinde; uyum, kapsayıcılık ve birliktelik merkezi olmayı hedeflemektedir.</strong></p>
 <p>Yerel toplumda uyum, kapsayıcılık, çeşitlilik ve güvenli bir birlikteliğe katkı sunan aktif bir toplumsal paydaş olmayı arzuluyoruz. Gönüllü çalışmalar, eğitim, kültürel, sosyal ve sportif faaliyetler aracılığıyla şunları amaçlıyoruz:</p>
-<ul style="margin:6px 0 12px;padding-inline-start:20px;line-height:1.8;">
+<ul class="nks-p-063">
   <li>Norveç toplumuna uyumu ve aktif katılımı teşvik etmek.</li>
   <li>Dışlanmayı, yalnızlığı ve ayrımcılığı önlemek.</li>
   <li>Çocuklar, gençler, kadınlar ve aileler için güvenli buluşma alanları oluşturmak.</li>
@@ -1174,10 +1174,10 @@
 <p>Kamu kurumları, iş dünyası, gönüllü kuruluşlar ve diğer yerel paydaşlarla iş birliği içinde NOR Kultursenter, kökeni, kültürü ve dini ne olursa olsun herkes için olumlu bir toplumsal gelişime katkı sunmayı ve fırsatlar oluşturmayı hedeflemektedir.</p>`,
     ku: `<p>Nor Kultursenter (Org.nr. <bdi dir="ltr" class="nks-ltr-iso">995&nbsp;361&nbsp;485</bdi>) civakeke olî û çandî ya ne-qezenc e ku navnîşana wê li Strandgata 19, 9405 Harstad e.</p>
 <p>Navend xwedî salonên nimêjê yên cuda ji bo jin û mêran, polên xwendinê ji bo Dibistana Quranê, û cihên civakî yên hevpar ji bo malbat, ciwan û diyaloga bi civaka herêmî ya Harstadê re ye. Hemû çalakî li ser zelalî, dilxwazî, rêveberiya demokratîk û rêzgirtina hem li nirxên Îslamî û hem jî li qanûnên Norwêcê hatine avakirin.</p>
-<h4 style="margin:14px 0 6px;color:var(--andalus-deep);">Erka Me ya Civakî</h4>
+<h4 class="nks-p-062">Erka Me ya Civakî</h4>
 <p><strong>NOR Kultursenter Harstad dixwaze ji cihê civîna olî wêdetir bibe – navendeke tevlîbûn, hevgirtin û hevbeşiyê.</strong></p>
 <p>Em dixwazin bibin aktorekî civakî yê çalak ku beşdarî tevlîbûn, pirrengî û civakeke ewle li herêmê dibe. Bi rêya xebata dilxwazî, perwerde, çalakiyên çandî, civakî û werzişî em armanc dikin ku:</p>
-<ul style="margin:6px 0 12px;padding-inline-start:20px;line-height:1.8;">
+<ul class="nks-p-063">
   <li>Tevlîbûn û beşdarbûna di civaka Norwêcî de pêş bixin.</li>
   <li>Pêşî li dûrxistin, tenêtî û cudakariyê bigirin.</li>
   <li>Cihên hevdîtinê yên ewle ji bo zarok, ciwan, jin û malbatan ava bikin.</li>
@@ -1197,55 +1197,55 @@
 
   const MOSQUE_PAGE_I18N = {
     nb: `<p>Vår moské ligger sentralt i Harstad i Strandgata 19. Moskeen er åpen for de fem daglige bønnene, fredagsbønn (Jumuah kl. 12:30), tarawih i Ramadan og høytidsbønner.</p>
-<ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.85;">
+<ul class="nks-p-065">
   <li>Separate bønnesaler og vaskerom (wudu) for menn og kvinner.</li>
   <li>Parkering tilgjengelig i umiddelbar nærhet langs Strandgata og sentrum.</li>
   <li>Besøk fra skoleklasser, naboer og foreninger er hjertelig velkommen etter avtale.</li>
 </ul>`,
     ar: `<p>يقع مسجدنا في قلب مدينة هارستاد في العنوان: Strandgata 19. المسجد مفتوح للصلوات الخمس اليومية، وصلاة الجمعة (الساعة 12:30)، وصلاة التراويح في شهر رمضان، وصلوات العيدين.</p>
-<ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.9;">
+<ul class="nks-p-066">
   <li>قاعات صلاة ومرافق وضوء مستقلة للرجال والنساء.</li>
   <li>مواقف سيارات متاحة على بُعد خطوات على امتداد شارع Strandgata وفي وسط المدينة.</li>
   <li>نرحّب ترحيباً حاراً بزيارات الصفوف المدرسية والجيران والجمعيات بالتنسيق المسبق.</li>
 </ul>`,
     en: `<p>Our mosque is centrally located in Harstad at Strandgata 19. The mosque is open for the five daily prayers, Friday prayer (Jumuah at 12:30), Tarawih prayers during Ramadan, and Eid prayers.</p>
-<ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.85;">
+<ul class="nks-p-065">
   <li>Separate prayer halls and ablution (wudu) facilities for men and women.</li>
   <li>Parking available in the immediate vicinity along Strandgata and in the city center.</li>
   <li>Visits from school classes, neighbors, and organizations are warmly welcomed by appointment.</li>
 </ul>`,
     fa: `<p>مسجد ما در قلب شهر هارستاد در آدرس Strandgata 19 واقع است. مسجد برای نمازهای پنج‌گانه روزانه، نماز جمعه (ساعت 12:30)، تراویح در ماه رمضان و نمازهای عیدین باز است.</p>
-<ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.9;">
+<ul class="nks-p-066">
   <li>تالارهای نماز و وضوخانه‌های جداگانه برای مردان و زنان.</li>
   <li>پارکینگ موتر در نزدیکی مسجد در امتداد سرک Strandgata و مرکز شهر.</li>
   <li>از بازدید صنف‌های مکتب، همسایگان و انجمن‌ها با هماهنگی قبلی صمیمانه استقبال می‌کنیم.</li>
 </ul>`,
     ps: `<p>زموږ جومات د هارسټاد په مرکز Strandgata 19 کې موقعیت لري. جومات د پنځه وخته لمونځونو، د جمعې لمانځه (12:30)، د رمضان تراویح او د اخترونو لمونځونو لپاره پرانیستی دی.</p>
-<ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.9;">
+<ul class="nks-p-066">
   <li>د نارینه وو او ښځینه وو لپاره جلا د لمانځه سالونونه او اودس ځایونه.</li>
   <li>د Strandgata په اوږدو او د ښار په مرکز کې نږدې پارکینګ شتون لري.</li>
   <li>د ښوونځیو، ګاونډیانو او ټولنو لیدنو ته له مخکینۍ همغږۍ وروسته تود هرکلی وایو.</li>
 </ul>`,
     ur: `<p>ہماری مسجد ہارسٹاڈ کے وسط میں Strandgata 19 پر واقع ہے۔ مسجد پنج وقتہ نماز، نمازِ جمعہ (12:30 بجے)، رمضان المبارک میں نمازِ تراویح اور عیدین کی نمازوں کے لیے کھلی رہتی ہے۔</p>
-<ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.9;">
+<ul class="nks-p-066">
   <li>مردوں اور خواتین کے لیے علیحدہ نماز ہال اور وضو خانے موجود ہیں۔</li>
   <li>Strandgata اور شہر کے مرکز کے قریب ہی پارکنگ کی سہولت دستیاب ہے۔</li>
   <li>اسکول کے طلبہ، پڑوسیوں اور تنظیموں کے دوروں کا پیشگی وقت طے کر کے خیرمقدم کیا جاتا ہے۔</li>
 </ul>`,
     so: `<p>Masjidkeennu wuxuu ku yaallaa bartamaha magaalada Harstad, Strandgata 19. Masjidku wuxuu u furan yahay shanta salaadood ee maalinlaha ah, salaadda Jimcaha (12:30), taraawiixda bisha Ramadaan iyo salaadaha Ciidda.</p>
-<ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.85;">
+<ul class="nks-p-065">
   <li>Hoolal salaadeed iyo meelo weeso (wudu) oo u kala gaar ah ragga iyo dumarka.</li>
   <li>Baarkin baabuur ayaa laga helaa meel u dhow dhinaca Strandgata iyo bartamaha magaalada.</li>
   <li>Booqashada ardayda dugsiyada, deriska iyo ururrada si diirran ayaa loo soo dhoweynayaa kaddib ballan-qaad.</li>
 </ul>`,
     tr: `<p>Camimiz Harstad'ın merkezinde, Strandgata 19 adresinde yer almaktadır. Camimiz beş vakit namaz, Cuma namazı (12:30), Ramazan ayında teravih ve bayram namazları için açıktır.</p>
-<ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.85;">
+<ul class="nks-p-065">
   <li>Erkekler ve kadınlar için ayrı ibadet salonları ve abdesthaneler bulunmaktadır.</li>
   <li>Strandgata boyunca ve şehir merkezinde hemen yakın çevrede otopark imkânı mevcuttur.</li>
   <li>Okul sınıflarının, komşuların ve derneklerin randevu ile gerçekleştireceği ziyaretler memnuniyetle karşılanır.</li>
 </ul>`,
     ku: `<p>Mizgefta me li navenda Harstadê li Strandgata 19 cih digire. Mizgeft ji bo pênc nimêjên rojane, nimêja Înê (saet 12:30), terawîhê di meha Remezanê de û nimêjên cejnan vekirî ye.</p>
-<ul style="margin:8px 0 0;padding-inline-start:20px;line-height:1.85;">
+<ul class="nks-p-065">
   <li>Salonên nimêjê û cihên destnimêjê yên cuda ji bo mêr û jinan hene.</li>
   <li>Parka otomobîlan li nêzîkî Strandgata û navenda bajêr berdest e.</li>
   <li>Serdanên polên dibistanan, cîranan û komeleyan bi hevrêziya pêşwext bi dilgermî têne pêşwazîkirin.</li>
@@ -3066,7 +3066,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=12.24" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=12.25" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3807,7 +3807,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=12.24";
+      lnk.href = "css/admin-panel.css?v=12.25";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3818,13 +3818,13 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=12.24")
+          : loadScript("js/firebase-cloud-ext.js?v=12.25")
       );
     };
     // Load cloud storage extension in parallel WITHOUT blocking Admin Panel paint!
     loadCloudExt().catch(() => {});
-    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.24");
-    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.24")).then((okPanel) => {
+    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.25");
+    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.25")).then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;
@@ -3904,7 +3904,7 @@
       const l = getLang();
       const loadMap = { nb: "⏳ Laster kontrollpanelet...", en: "⏳ Loading Admin Panel...", ar: "⏳ جارٍ تحميل لوحة التحكم...", so: "⏳ Waxaa la soo furayaa bogga maamulka...", tr: "⏳ Yönetim Paneli yükleniyor...", ku: "⏳ Panela Kontrolê tê barkirin...", ur: "⏳ ایڈمن پینل لوڈ ہو رہا ہے...", fa: "⏳ در حال بارگذاری پنل مدیریت...", ps: "⏳ د اداري پنل بارېدل..." };
       const loadTxt = loadMap[l] || loadMap.nb;
-      activeSec.innerHTML = `<div style="text-align:center;padding:34px 16px;font-weight:700;color:var(--andalus-deep);">${escapeHtml(loadTxt)}</div>`;
+      activeSec.innerHTML = `<div class="nks-p-067">${escapeHtml(loadTxt)}</div>`;
     }
     ensureAdminPanelLoaded().then((ok) => {
       if (ok && window.__NKS_ADM_UI) {
@@ -4640,253 +4640,94 @@
     }
   };
 
-  /* v12.24 Principal: Unified Luxury Greeting/Condolence Card Renderer + Quick Preview + Weak-Network Compression */
-  const NKS_CARD_PREVIEW_UI_9 = {
-    nb: { previewTitle: "Forhåndsvisning av kort", send: "📤 Send / Del kort", cancel: "Avbryt", saved: "✅ Kortet er klart!" },
-    en: { previewTitle: "Card Quick Preview", send: "📤 Send / Share Card", cancel: "Cancel", saved: "✅ Card ready!" },
-    ar: { previewTitle: "معاينة سريعة للبطاقة قبل الإرسال", send: "📤 إرسال / مشاركة البطاقة", cancel: "إلغاء", saved: "✅ البطاقة جاهزة!" },
-    so: { previewTitle: "Hordhac degdeg ah oo kaarka ah", send: "📤 Dir / La wadaag", cancel: "Jooji", saved: "✅ Kaarka waa diyaar!" },
-    tr: { previewTitle: "Kart Hızlı Önizleme", send: "📤 Kartı Gönder / Paylaş", cancel: "İptal", saved: "✅ Kart hazır!" },
-    ku: { previewTitle: "Pêşdîtina Bilez a Kartê", send: "📤 Kartê Bişîne / Parve bike", cancel: "Betal bike", saved: "✅ Kart amade ye!" },
-    ur: { previewTitle: "بھیجنے سے پہلے کارڈ کا فوری جائزہ", send: "📤 کارڈ بھیجیں / شیئر کریں", cancel: "منسوخ", saved: "✅ کارڈ تیار ہے!" },
-    fa: { previewTitle: "پیش‌نمایش سریع کارت پیش از ارسال", send: "📤 ارسال / اشتراک کارت", cancel: "لغو", saved: "✅ کارت آماده است!" },
-    ps: { previewTitle: "له لېږلو مخکې د کارت چټکه کتنه", send: "📤 کارت ولېږئ / شریک کړئ", cancel: "لغوه کول", saved: "✅ کارت چمتو دی!" }
-  };
-
-  function _nksCardLoadImg(src) {
-    return new Promise((resolve) => {
-      if (!src) return resolve(null);
-      const im = new Image();
-      im.crossOrigin = "anonymous";
-      im.onload = () => resolve(im);
-      im.onerror = () => resolve(null);
-      im.src = src;
+  /* v12.25 Lazy Proxy for Unified Luxury Card Renderer (js/mod-luxury-card.js — 0 KB boot!) */
+  let _luxCardPromise = null;
+  function _ensureLuxuryCardMod() {
+    if (window.__NKS_MOD_LUXURY_CARD && window.NKS_LUXURY_CARD && !window.NKS_LUXURY_CARD.__isProxy) {
+      return Promise.resolve(true);
+    }
+    if (_luxCardPromise) return _luxCardPromise;
+    _luxCardPromise = new Promise((resolve) => {
+      const sc = document.createElement("script");
+      sc.src = "js/mod-luxury-card.js?v=12.25";
+      sc.async = true;
+      sc.onload = () => resolve(Boolean(window.__NKS_MOD_LUXURY_CARD));
+      sc.onerror = () => { _luxCardPromise = null; resolve(false); };
+      document.head.appendChild(sc);
     });
+    return _luxCardPromise;
   }
-
-  function _nksCardWrapLines(ctx, text, maxW, maxLines) {
-    const words = String(text || "").trim().split(/\s+/).filter(Boolean);
-    const out = [];
-    let cur = "";
-    for (const w of words) {
-      const test = cur ? (cur + " " + w) : w;
-      if (ctx.measureText(test).width > maxW && cur) {
-        out.push(cur);
-        cur = w;
-        if (out.length >= maxLines) break;
-      } else {
-        cur = test;
-      }
-    }
-    if (cur && out.length < maxLines) out.push(cur);
-    return out;
-  }
-
-  async function _nksCompressCardBlob(canvas) {
-    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    const slowNet = Boolean(conn && (conn.saveData || /slow-2g|2g|3g/i.test(String(conn.effectiveType || ""))));
-    const preferMime = slowNet ? "image/webp" : "image/png";
-    const quality = slowNet ? 0.82 : 0.94;
-    let blob = await new Promise((res) => canvas.toBlob(res, preferMime, quality));
-    if (!blob || (preferMime === "image/webp" && blob.type !== "image/webp")) {
-      blob = await new Promise((res) => canvas.toBlob(res, "image/png", 0.92));
-      return { blob, ext: "png", mime: "image/png" };
-    }
-    return { blob, ext: preferMime === "image/webp" ? "webp" : "png", mime: preferMime };
-  }
-
-  function _nksShowCardQuickPreview(canvas, opts, onConfirm) {
-    return new Promise((resolve) => {
-      const old = document.getElementById("nks-card-quick-preview");
-      if (old) old.remove();
-      const lang = String((opts && opts.lang) || document.documentElement.lang || "nb");
-      const ui = NKS_CARD_PREVIEW_UI_9[lang] || NKS_CARD_PREVIEW_UI_9.nb;
-      const isRtl = RTL_LANGS.has(lang);
-      const wrap = document.createElement("div");
-      wrap.id = "nks-card-quick-preview";
-      wrap.className = "modal-backdrop open";
-      wrap.setAttribute("role", "dialog");
-      wrap.setAttribute("aria-modal", "true");
-      wrap.setAttribute("dir", isRtl ? "rtl" : "ltr");
-      wrap.setAttribute("aria-label", ui.previewTitle);
-      let prevSrc = "";
-      try { prevSrc = canvas.toDataURL("image/webp", 0.84); } catch {}
-      if (!prevSrc || !prevSrc.startsWith("data:image/")) {
-        try { prevSrc = canvas.toDataURL("image/png"); } catch {}
-      }
-      wrap.innerHTML = `
-        <div class="modal-dialog nks-card-preview-box">
-          <div class="modal-head">
-            <h3>${escapeHtml(ui.previewTitle)}</h3>
-            <button type="button" class="modal-close" id="nks-cpv-close" aria-label="${escapeHtml(ui.cancel)}">&times;</button>
-          </div>
-          <div class="modal-body nks-card-preview-body">
-            <img src="${prevSrc}" alt="${escapeHtml((opts && opts.title) || ui.previewTitle)}" class="nks-card-preview-img" width="340" height="340" />
-            <div class="nks-card-preview-acts">
-              <button type="button" class="btn btn-outline" id="nks-cpv-cancel">${escapeHtml(ui.cancel)}</button>
-              <button type="button" class="btn btn-gold" id="nks-cpv-send">${escapeHtml(ui.send)}</button>
-            </div>
-          </div>
-        </div>`;
-      document.body.appendChild(wrap);
-      const close = (ok) => { wrap.remove(); resolve(ok); };
-      wrap.addEventListener("click", (e) => { if (e.target === wrap) close(false); });
-      wrap.querySelector("#nks-cpv-close").addEventListener("click", () => close(false));
-      wrap.querySelector("#nks-cpv-cancel").addEventListener("click", () => close(false));
-      wrap.querySelector("#nks-cpv-send").addEventListener("click", async () => {
-        close(true);
-        if (typeof onConfirm === "function") await onConfirm(ui);
-      });
-    });
-  }
-
-  async function _nksRenderLuxuryCardCanvas(opts) {
-    const isCond = Boolean(opts && opts.isCond);
-    const isEid = Boolean(opts && opts.isEid);
-    const lang = String((opts && opts.lang) || document.documentElement.lang || "nb");
-    const isRtl = typeof (opts && opts.isRtl) === "boolean" ? opts.isRtl : RTL_LANGS.has(lang);
-    const titleStr = String((opts && opts.title) || "");
-    const msgStr = String((opts && opts.message) || "");
-    const badge = String((opts && opts.badge) || "").replace(/^[\s\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+/u, "").trim();
-    const condLine = String((opts && opts.condLine) || "");
-    const dateStr = String((opts && opts.date) || "");
-    const logoUrl = String((opts && opts.logoUrl) || "images/logo-main.png?v=12.24");
-    const brandName = String((opts && opts.brandName) || "Nor Kultursenter");
-
-    if (document.fonts && document.fonts.ready) {
-      try { await document.fonts.ready; } catch {}
-    }
-
-    const W = 1080, H = 1080;
-    const cv = document.createElement("canvas");
-    cv.width = W; cv.height = H;
-    const ctx = cv.getContext("2d");
-    ctx.direction = isRtl ? "rtl" : "ltr";
-
-    const bg = ctx.createLinearGradient(0, 0, W, H);
-    if (isCond) {
-      bg.addColorStop(0, "#0f1e30"); bg.addColorStop(0.55, "#192d45"); bg.addColorStop(1, "#0b1624");
-    } else if (isEid) {
-      bg.addColorStop(0, "#091d33"); bg.addColorStop(0.5, "#12345a"); bg.addColorStop(1, "#081729");
-    } else {
-      bg.addColorStop(0, "#fffdf7"); bg.addColorStop(0.52, "#fbf1d8"); bg.addColorStop(1, "#f4e1b4");
-    }
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-
-    const isDark = isCond || isEid;
-    const goldGrad = ctx.createLinearGradient(40, 40, W - 40, H - 40);
-    goldGrad.addColorStop(0, "#b07d18"); goldGrad.addColorStop(0.35, "#fae49a");
-    goldGrad.addColorStop(0.68, "#d49f2a"); goldGrad.addColorStop(1, "#9a6b12");
-    ctx.strokeStyle = isCond ? "#94a3b8" : goldGrad;
-    ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72);
-    ctx.lineWidth = 2; ctx.strokeRect(52, 52, W - 104, H - 104);
-
-    const starCol = isCond ? "rgba(203, 213, 225, 0.35)" : "rgba(212, 159, 42, 0.55)";
-    [[86, 86], [W - 86, 86], [86, H - 86], [W - 86, H - 86]].forEach(([sx, sy]) => {
-      ctx.save(); ctx.beginPath();
-      for (let k = 0; k < 16; k++) {
-        const ang = (k * Math.PI) / 8 - Math.PI / 2;
-        const rad = k % 2 === 0 ? 20 : 9;
-        const px = sx + rad * Math.cos(ang), py = sy + rad * Math.sin(ang);
-        if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      }
-      ctx.closePath(); ctx.fillStyle = starCol; ctx.fill(); ctx.restore();
-    });
-
-    const logoIm = await _nksCardLoadImg(logoUrl);
-    if (logoIm) ctx.drawImage(logoIm, W / 2 - 58, 84, 116, 116);
-
-    const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
-    const bodyFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
-    const heriFam = '"Amiri", "IBM Plex Sans Arabic", Georgia, serif';
-
-    ctx.textAlign = "center"; ctx.textBaseline = "top";
-    ctx.fillStyle = isDark ? "#f5d787" : "#7a520b";
-    ctx.font = `700 28px ${dispFam}`;
-    ctx.fillText(brandName, W / 2, 216);
-
-    if (badge) {
-      ctx.font = `800 26px ${dispFam}`;
-      const pw = Math.min(540, Math.max(220, ctx.measureText(badge).width + 64));
-      const px0 = (W - pw) / 2, py0 = 268;
-      ctx.fillStyle = isCond ? "rgba(148, 163, 184, 0.22)" : (isEid ? "rgba(250, 228, 154, 0.18)" : "#0b2239");
-      ctx.beginPath();
-      if (typeof ctx.roundRect === "function") ctx.roundRect(px0, py0, pw, 54, 27);
-      else ctx.rect(px0, py0, pw, 54);
-      ctx.fill();
-      ctx.strokeStyle = isCond ? "#cbd5e1" : "#d9aa42"; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = isCond ? "#f8fafc" : "#fae49a";
-      ctx.fillText(badge, W / 2, py0 + 12);
-    }
-
-    let y = 352;
-    if (isCond && condLine) {
-      ctx.fillStyle = "#e2e8f0"; ctx.font = `700 34px ${heriFam}`;
-      ctx.fillText(condLine, W / 2, y); y += 60;
-    }
-
-    ctx.fillStyle = isDark ? "#ffffff" : "#0b2239";
-    ctx.font = `800 44px ${dispFam}`;
-    _nksCardWrapLines(ctx, titleStr, W - 180, 3).forEach((l) => { ctx.fillText(l, W / 2, y); y += 56; });
-
-    y += 12;
-    ctx.fillStyle = isCond ? "#94a3b8" : "#d49f2a";
-    ctx.fillRect(W / 2 - 140, y, 280, 4);
-    y += 32;
-
-    ctx.fillStyle = isDark ? "#e2e8f0" : "#2d3a4b";
-    ctx.font = `500 31px ${isRtl ? heriFam : bodyFam}`;
-    _nksCardWrapLines(ctx, msgStr, W - 180, 8).forEach((l) => { ctx.fillText(l, W / 2, y); y += 47; });
-
-    ctx.fillStyle = isCond ? "rgba(203, 213, 225, 0.25)" : "rgba(184, 134, 40, 0.3)";
-    ctx.fillRect(110, H - 150, W - 220, 2);
-    ctx.fillStyle = isDark ? "#cbd5e1" : "#6b5a3c";
-    ctx.font = `700 24px ${bodyFam}`;
-    const rawFoot = `${dateStr ? dateStr + "  •  " : ""}norkultursenter.no`;
-    ctx.fillText(isRtl ? isolateLtrTokens(rawFoot) : rawFoot, W / 2, H - 126);
-    return cv;
-  }
-
-  async function _nksShareCanvasWithPreview(canvas, opts) {
-    await _nksShowCardQuickPreview(canvas, opts, async (ui) => {
-      const { blob, ext, mime } = await _nksCompressCardBlob(canvas);
-      if (!blob) return;
-      const fname = `NKS-Harstad-${(opts && opts.isCond) ? "Condolence" : "Greeting"}-${(opts && opts.date) || "card"}.${ext}`;
-      let shared = false;
-      try {
-        if (typeof File !== "undefined" && navigator.share && navigator.canShare) {
-          const fObj = new File([blob], fname, { type: mime });
-          if (navigator.canShare({ files: [fObj] })) {
-            await navigator.share({
-              files: [fObj],
-              title: (opts && opts.title) || "Nor Kultursenter",
-              text: `${(opts && opts.title) || ""}\n${(opts && opts.message) || ""}\nhttps://norkultursenter.no/`
-            });
-            shared = true;
-          }
-        }
-      } catch (err) {
-        if (err && err.name === "AbortError") shared = true;
-      }
-      if (!shared) {
-        const u = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = u; a.download = fname;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(u), 5000);
-        if (typeof window.NKS_TOAST === "function") window.NKS_TOAST((opts && opts.doneMsg) || ui.saved, "success", 3600);
-      }
-    });
-  }
-
   window.NKS_LUXURY_CARD = {
-    renderCanvas: _nksRenderLuxuryCardCanvas,
-    shareCanvasWithPreview: _nksShareCanvasWithPreview,
-    compressBlob: _nksCompressCardBlob,
-    share: async function (opts) {
-      const cv = await _nksRenderLuxuryCardCanvas(opts);
-      await _nksShareCanvasWithPreview(cv, opts);
-    }
+    __isProxy: true,
+    renderCanvas: async (opts) => (await _ensureLuxuryCardMod()) ? window.NKS_LUXURY_CARD.renderCanvas(opts) : null,
+    shareCanvasWithPreview: async (cv, opts) => { if (await _ensureLuxuryCardMod()) return window.NKS_LUXURY_CARD.shareCanvasWithPreview(cv, opts); },
+    compressBlob: async (cv) => (await _ensureLuxuryCardMod()) ? window.NKS_LUXURY_CARD.compressBlob(cv) : null,
+    share: async (opts) => { if (await _ensureLuxuryCardMod()) return window.NKS_LUXURY_CARD.share(opts); }
   };
+
+  /* v12.25 Strict CSP (style-src-attr 'none') Unified CSSOM Hydrator */
+  function applyNksDynamicVars(rootEl) {
+    const scope = (rootEl && rootEl.querySelectorAll) ? rootEl : document;
+    scope.querySelectorAll("[data-nks-w]").forEach((el) => {
+      const v = Number(el.getAttribute("data-nks-w"));
+      if (Number.isFinite(v)) el.style.width = `${Math.max(0, Math.min(100, v))}%`;
+    });
+    scope.querySelectorAll("[data-nks-fs]").forEach((el) => {
+      const v = Number(el.getAttribute("data-nks-fs"));
+      if (Number.isFinite(v) && v > 0.4 && v < 4.5) el.style.fontSize = `${v}rem`;
+    });
+    scope.querySelectorAll("[data-nks-ff]").forEach((el) => {
+      const ff = el.getAttribute("data-nks-ff");
+      if (ff) el.style.fontFamily = ff;
+    });
+    scope.querySelectorAll("[data-nks-bg]").forEach((el) => {
+      const v = el.getAttribute("data-nks-bg");
+      if (v) el.style.background = v;
+    });
+    scope.querySelectorAll("[data-nks-bc]").forEach((el) => {
+      const v = el.getAttribute("data-nks-bc");
+      if (v) el.style.borderColor = v;
+    });
+    scope.querySelectorAll("[data-nks-btc]").forEach((el) => {
+      const v = el.getAttribute("data-nks-btc");
+      if (v) el.style.borderTopColor = v;
+    });
+    scope.querySelectorAll("[data-nks-col]").forEach((el) => {
+      const v = el.getAttribute("data-nks-col");
+      if (v) el.style.color = v;
+    });
+    scope.querySelectorAll("[data-nks-op]").forEach((el) => {
+      const v = Number(el.getAttribute("data-nks-op"));
+      if (Number.isFinite(v)) {
+        el.style.setProperty("--ram-wm-op", String(v));
+        if (el.tagName === "IMG") el.style.opacity = String(v);
+      }
+    });
+    scope.querySelectorAll("[data-nks-dua-acc]").forEach((el) => {
+      const v = el.getAttribute("data-nks-dua-acc");
+      if (v) el.style.setProperty("--ram-dua-accent", v);
+    });
+    scope.querySelectorAll("[data-nks-callig-lang]").forEach((el) => {
+      const lg = String(el.getAttribute("data-nks-callig-lang") || "nb").replace(/[^a-z]/g, "");
+      if (lg) el.style.setProperty("--ram-tt-callig", `url('../images/callig-ramadan-${lg}.webp?v=12.25')`);
+    });
+  }
+  window.NKS_APPLY_DYNAMIC_VARS = applyNksDynamicVars;
+  if (typeof MutationObserver === "function" && !window.__NKS_PUB_VARS_OBS) {
+    window.__NKS_PUB_VARS_OBS = true;
+    const _pubObs = new MutationObserver((muts) => {
+      for (let i = 0; i < muts.length; i++) {
+        const t = muts[i].target;
+        if (t && t.nodeType === 1) applyNksDynamicVars(t);
+      }
+    });
+    const _bindPub = () => {
+      if (!document.body) return;
+      applyNksDynamicVars(document.body);
+      _pubObs.observe(document.body, { childList: true, subtree: true });
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", _bindPub, { once: true });
+    else _bindPub();
+  }
 
 })();

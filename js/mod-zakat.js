@@ -173,8 +173,8 @@
           </div>
           <div class="nks-u-68">
             <label for="zk-gram-rate" class="nks-u-37">${U.escapeHtml(z.rateLbl)}</label>
-            <input type="number" id="zk-gram-rate" class="form-control" style="width:92px;padding:4px 8px;" min="1" step="0.5" value="${defRate}" />
-            <span style="font-weight:800;color:var(--andalus-deep);">${U.escapeHtml(z.nisabValLbl)} <strong id="zk-nisab-val" dir="ltr">${formatNokNum(grams * defRate)} NOK</strong></span>
+            <input type="number" id="zk-gram-rate" class="form-control nks-p-279" min="1" step="0.5" value="${defRate}" />
+            <span class="nks-p-280">${U.escapeHtml(z.nisabValLbl)} <strong id="zk-nisab-val" dir="ltr">${formatNokNum(grams * defRate)} NOK</strong></span>
           </div>
         </div>
 
@@ -183,7 +183,7 @@
           <div class="form-group"><label for="zk-gold">${U.escapeHtml(z.goldValLbl)}</label><input type="number" id="zk-gold" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
           <div class="form-group"><label for="zk-shares">${U.escapeHtml(z.sharesLbl)}</label><input type="number" id="zk-shares" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
           <div class="form-group"><label for="zk-biz">${U.escapeHtml(z.bizLbl)}</label><input type="number" id="zk-biz" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
-          <div class="form-group" style="grid-column:1/-1;"><label for="zk-debt" style="color:var(--nks-danger-ink);">${U.escapeHtml(z.debtLbl)}</label><input type="number" id="zk-debt" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
+          <div class="form-group nks-p-281"><label class="nks-p-282" for="zk-debt">${U.escapeHtml(z.debtLbl)}</label><input type="number" id="zk-debt" class="form-control zk-inp" min="0" step="100" placeholder="0" /></div>
         </div>
 
         <div class="zk-result-box">
@@ -194,10 +194,10 @@
             </div>
             <div class="zk-stat">
               <span class="zk-stat-lbl">${U.escapeHtml(z.dueLbl)}</span>
-              <span class="zk-stat-val" id="zk-due-out" style="font-size:1.35rem;color:#fde68a;">0 NOK</span>
+              <span class="zk-stat-val nks-p-283" id="zk-due-out">0 NOK</span>
             </div>
           </div>
-          <div id="zk-status-line" style="font-size:0.86rem;font-weight:700;margin-bottom:12px;color:#cbd5e1;">${U.escapeHtml(z.statusBelow)}</div>
+          <div class="nks-p-284" id="zk-status-line">${U.escapeHtml(z.statusBelow)}</div>
           <div class="nks-u-10">
             <button type="button" class="btn btn-gold btn-sm" id="zk-mal-pay-btn">${U.escapeHtml(z.payDonateBtn)}</button>
             <button type="button" class="btn btn-outline btn-sm nks-u-31" id="zk-copy-btn" data-copy-val="0 NOK">📋 ${U.escapeHtml(U.tMain("btnCopy"))}</button>
@@ -252,12 +252,12 @@
       body.innerHTML = `
         ${tabsHtml}
         <div class="alert-box alert-info nks-u-63">🌾 ${U.escapeHtml(z.fitrIntro)}</div>
-        <div class="form-grid-2" style="align-items:end;">
+        <div class="form-grid-2 nks-p-285">
           <div class="form-group">
             <label for="zk-fitr-count">${U.escapeHtml(z.fitrCountLbl)}</label>
             <div class="zk-fitr-stepper">
               <button type="button" id="zk-fitr-dec" aria-label="-">−</button>
-              <input type="number" id="zk-fitr-count" class="form-control" style="width:90px;text-align:center;font-weight:800;" min="1" max="50" value="${zakatFitrPeople}" />
+              <input type="number" id="zk-fitr-count" class="form-control nks-p-286" min="1" max="50" value="${zakatFitrPeople}" />
               <button type="button" id="zk-fitr-inc" aria-label="+">+</button>
             </div>
           </div>
@@ -271,7 +271,7 @@
           <div class="zk-result-grid">
             <div class="zk-stat">
               <span class="zk-stat-lbl">${U.escapeHtml(z.fitrTotalLbl)}</span>
-              <span class="zk-stat-val" id="zk-fitr-total" style="font-size:1.45rem;color:#fde68a;">${formatNokNum(zakatFitrPeople * fitrPerPerson)} NOK</span>
+              <span class="zk-stat-val nks-p-287" id="zk-fitr-total">${formatNokNum(zakatFitrPeople * fitrPerPerson)} NOK</span>
             </div>
           </div>
           <div class="nks-u-10">
