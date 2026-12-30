@@ -1,32 +1,33 @@
 /* Nor Kultursenter — Offline-Resilient PWA Service Worker (v12.29) */
 const CACHE_NAME = "nks-harstad-v12-29";
 const NAV_TIMEOUT_MS = 3500;
+const MAX_RUNTIME_ENTRIES = 80;
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./greetings.html",
   "./manifest.json?v=12.29",
   "./css/styles.css?v=12.29",
   "./css/nks-overrides.css?v=12.29",
-  "./css/print.css?v=12.29",
   "./js/boot-init.js?v=12.29",
   "./js/translations.js?v=12.29",
-  "./js/i18n/wisdom-pack.js?v=12.29",
   "./js/tawkit-engine.js?v=12.29",
   "./js/site-data.js?v=12.29",
   "./js/auth-admin.js?v=12.29",
   "./js/responsive-media.js?v=12.29",
   "./js/app.js?v=12.29",
   "./js/firebase-sync.js?v=12.29",
-  "./js/sw-register.js?v=12.29",
   "./images/logo-main.png?v=12.29",
-  "./images/icon-192.png?v=12.29",
-  "./images/apple-touch-icon-180.png?v=12.29",
   "./fonts/nks-arabic-regular.woff2?v=12.29",
-  "./fonts/nks-arabic-bold.woff2?v=12.29",
-  "./fonts/nks-latin-regular.woff2?v=12.29",
-  "./fonts/nks-latin-bold.woff2?v=12.29"
+  "./fonts/nks-latin-regular.woff2?v=12.29"
 ];
+
+function offlineResponse() {
+  return new Response("Offline", {
+    status: 503,
+    statusText: "Service Unavailable",
+    headers: { "Content-Type": "text/plain; charset=utf-8" }
+  });
+}
 
 function fetchWithTimeout(req, opts, timeoutMs) {
   if (typeof AbortController === "undefined") {
@@ -38,10 +39,30 @@ function fetchWithTimeout(req, opts, timeoutMs) {
   return fetch(req, finalOpts).finally(() => clearTimeout(timer));
 }
 
+let _trimTimer = null;
+function scheduleCacheTrim() {
+  if (_trimTimer) return;
+  _trimTimer = setTimeout(() => {
+    _trimTimer = null;
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.keys().then((keys) => {
+        if (keys.length <= MAX_RUNTIME_ENTRIES) return;
+        const coreSet = new Set(CORE_ASSETS.map((u) => new URL(u, self.location.href).href));
+        const evictable = keys.filter((r) => !coreSet.has(r.url));
+        const excess = keys.length - MAX_RUNTIME_ENTRIES;
+        return Promise.all(evictable.slice(0, excess).map((r) => cache.delete(r)));
+      })
+    ).catch(() => {});
+  }, 1500);
+}
+
 function cachePutSafe(req, res) {
   if (!res || !res.ok || res.status !== 200 || res.type === "opaque") return;
   const copy = res.clone();
-  caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+  caches.open(CACHE_NAME)
+    .then((c) => c.put(req, copy))
+    .then(() => scheduleCacheTrim())
+    .catch(() => {});
 }
 
 self.addEventListener("install", (event) => {
@@ -86,7 +107,7 @@ self.addEventListener("fetch", (event) => {
 
   // Never cache version.json or live fuel/fx feeds so updates are detected immediately
   if (/(?:^|\/)version\.json$/i.test(url.pathname) || /data\/(?:fuel-prices|fx-rates)\.json$/i.test(url.pathname)) {
-    event.respondWith(fetch(req, { cache: "no-store" }));
+    event.respondWith(fetch(req, { cache: "no-store" }).catch(() => offlineResponse()));
     return;
   }
 
@@ -100,7 +121,7 @@ self.addEventListener("fetch", (event) => {
         return fetch(req).then((res) => {
           cachePutSafe(req, res);
           return res;
-        });
+        }).catch(() => offlineResponse());
       })
     );
     return;
@@ -116,7 +137,7 @@ self.addEventListener("fetch", (event) => {
           return res;
         })
         .catch(() =>
-          caches.match(req).then((hit) => hit || caches.match("./index.html"))
+          caches.match(req).then((hit) => hit || caches.match("./index.html") || offlineResponse())
         )
     );
     return;
@@ -130,7 +151,7 @@ self.addEventListener("fetch", (event) => {
         const netPromise = fetch(req).then((res) => {
           cachePutSafe(req, res);
           return res;
-        }).catch(() => hit);
+        }).catch(() => hit || offlineResponse());
         return hit || netPromise;
       })
     );
@@ -144,6 +165,6 @@ self.addEventListener("fetch", (event) => {
         cachePutSafe(req, res);
         return res;
       })
-      .catch(() => caches.match(req))
+      .catch(() => caches.match(req).then((hit) => hit || offlineResponse()))
   );
 });

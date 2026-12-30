@@ -4357,7 +4357,10 @@
     bindAdminEvents();
   }
   setTimeout(() => { pullFuelFromFirestore(); }, 1200);
-  setInterval(() => { pullFuelFromFirestore(); }, 5 * 60 * 1000);
+  setInterval(() => { if (!document.hidden) pullFuelFromFirestore(); }, 5 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && (Date.now() - _lastFuelPullTs) > 5 * 60 * 1000) pullFuelFromFirestore();
+  });
 
   // Direct Firestore REST sync for `nks_fuel` collection (works seamlessly with GitHub Actions + public visitors)
   const NKS_FUEL_PROJECT_ID = "norkultursenter-harstad";
@@ -4412,9 +4415,13 @@
     return fetch(url, Object.assign({}, opts || {}, { signal: ctrl.signal })).finally(() => clearTimeout(t));
   }
 
+  let _fuelPullPromise = null;
+  let _lastFuelPullTs = 0;
   function pullFuelFromFirestore() {
+    if (_fuelPullPromise) return _fuelPullPromise;
+    _lastFuelPullTs = Date.now();
     const url = `https://firestore.googleapis.com/v1/projects/${NKS_FUEL_PROJECT_ID}/databases/(default)/documents/nks_fuel?pageSize=20`;
-    return _nksFetchTimeout(url, { headers: { Accept: "application/json" }, cache: "no-store" }, 7000)
+    _fuelPullPromise = _nksFetchTimeout(url, { headers: { Accept: "application/json" }, cache: "no-store" }, 7000)
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         const docs = (data && Array.isArray(data.documents)) ? data.documents : [];
@@ -4486,7 +4493,8 @@
         }
         return changed;
       })
-      .catch(() => false);
+      .catch(() => false).finally(() => { _fuelPullPromise = null; });
+    return _fuelPullPromise;
   }
 
   // Expose global store, utils, and admin refresh API for app.js
@@ -4655,59 +4663,90 @@
   };
 
   /* v12.29 Strict CSP (style-src-attr 'none') Unified CSSOM Hydrator */
-  function applyNksDynamicVars(rootEl) {
-    const scope = (rootEl && rootEl.querySelectorAll) ? rootEl : document;
-    scope.querySelectorAll("[data-nks-w]").forEach((el) => {
+  const NKS_DYN_VAR_SEL = "[data-nks-w],[data-nks-fs],[data-nks-ff],[data-nks-bg],[data-nks-bc],[data-nks-btc],[data-nks-col],[data-nks-op],[data-nks-dua-acc],[data-nks-callig-lang]";
+  function _hydrateNksDynEl(el) {
+    if (!el || el.nodeType !== 1 || !el.hasAttribute) return;
+    if (el.hasAttribute("data-nks-w")) {
       const v = Number(el.getAttribute("data-nks-w"));
       if (Number.isFinite(v)) el.style.width = `${Math.max(0, Math.min(100, v))}%`;
-    });
-    scope.querySelectorAll("[data-nks-fs]").forEach((el) => {
+    }
+    if (el.hasAttribute("data-nks-fs")) {
       const v = Number(el.getAttribute("data-nks-fs"));
       if (Number.isFinite(v) && v > 0.4 && v < 4.5) el.style.fontSize = `${v}rem`;
-    });
-    scope.querySelectorAll("[data-nks-ff]").forEach((el) => {
+    }
+    if (el.hasAttribute("data-nks-ff")) {
       const ff = el.getAttribute("data-nks-ff");
       if (ff) el.style.fontFamily = ff;
-    });
-    scope.querySelectorAll("[data-nks-bg]").forEach((el) => {
+    }
+    if (el.hasAttribute("data-nks-bg")) {
       const v = el.getAttribute("data-nks-bg");
       if (v) el.style.background = v;
-    });
-    scope.querySelectorAll("[data-nks-bc]").forEach((el) => {
+    }
+    if (el.hasAttribute("data-nks-bc")) {
       const v = el.getAttribute("data-nks-bc");
       if (v) el.style.borderColor = v;
-    });
-    scope.querySelectorAll("[data-nks-btc]").forEach((el) => {
+    }
+    if (el.hasAttribute("data-nks-btc")) {
       const v = el.getAttribute("data-nks-btc");
       if (v) el.style.borderTopColor = v;
-    });
-    scope.querySelectorAll("[data-nks-col]").forEach((el) => {
+    }
+    if (el.hasAttribute("data-nks-col")) {
       const v = el.getAttribute("data-nks-col");
       if (v) el.style.color = v;
-    });
-    scope.querySelectorAll("[data-nks-op]").forEach((el) => {
+    }
+    if (el.hasAttribute("data-nks-op")) {
       const v = Number(el.getAttribute("data-nks-op"));
       if (Number.isFinite(v)) {
         el.style.setProperty("--ram-wm-op", String(v));
         if (el.tagName === "IMG") el.style.opacity = String(v);
       }
-    });
-    scope.querySelectorAll("[data-nks-dua-acc]").forEach((el) => {
+    }
+    if (el.hasAttribute("data-nks-dua-acc")) {
       const v = el.getAttribute("data-nks-dua-acc");
       if (v) el.style.setProperty("--ram-dua-accent", v);
-    });
-    scope.querySelectorAll("[data-nks-callig-lang]").forEach((el) => {
+    }
+    if (el.hasAttribute("data-nks-callig-lang")) {
       const lg = String(el.getAttribute("data-nks-callig-lang") || "nb").replace(/[^a-z]/g, "");
       if (lg) el.style.setProperty("--ram-tt-callig", `url('../images/callig-ramadan-${lg}.webp?v=12.29')`);
-    });
+    }
+  }
+  function applyNksDynamicVars(rootEl) {
+    const scope = (rootEl && rootEl.querySelectorAll) ? rootEl : document;
+    if (scope !== document && scope.matches && scope.matches(NKS_DYN_VAR_SEL)) {
+      _hydrateNksDynEl(scope);
+    }
+    const list = scope.querySelectorAll(NKS_DYN_VAR_SEL);
+    for (let i = 0; i < list.length; i++) _hydrateNksDynEl(list[i]);
   }
   window.NKS_APPLY_DYNAMIC_VARS = applyNksDynamicVars;
   if (typeof MutationObserver === "function" && !window.__NKS_PUB_VARS_OBS) {
     window.__NKS_PUB_VARS_OBS = true;
+    const _pendingDynNodes = new Set();
+    let _dynRaf = 0;
+    const _flushDynNodes = () => {
+      _dynRaf = 0;
+      _pendingDynNodes.forEach((n) => {
+        if (n && n.isConnected) applyNksDynamicVars(n);
+      });
+      _pendingDynNodes.clear();
+    };
     const _pubObs = new MutationObserver((muts) => {
+      let queued = false;
       for (let i = 0; i < muts.length; i++) {
-        const t = muts[i].target;
-        if (t && t.nodeType === 1) applyNksDynamicVars(t);
+        const added = muts[i].addedNodes;
+        if (!added || !added.length) continue;
+        for (let j = 0; j < added.length; j++) {
+          const nd = added[j];
+          if (nd && nd.nodeType === 1) {
+            _pendingDynNodes.add(nd);
+            queued = true;
+          }
+        }
+      }
+      if (queued && !_dynRaf) {
+        _dynRaf = (typeof requestAnimationFrame === "function")
+          ? requestAnimationFrame(_flushDynNodes)
+          : setTimeout(_flushDynNodes, 16);
       }
     });
     const _bindPub = () => {

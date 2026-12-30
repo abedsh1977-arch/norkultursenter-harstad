@@ -3477,14 +3477,6 @@ button,
   filter: drop-shadow(0 0 10px rgba(255, 243, 190, 0.95)) brightness(1.13);
 }
 
-/* Clear 3D Rotating Community Emblem with Admin Speed Presets */
-@keyframes nksEmblemSpin3D {
-  0%   { transform: perspective(560px) rotateY(0deg) rotateX(6deg) scale(1); }
-  25%  { transform: perspective(560px) rotateY(90deg) rotateX(3deg) scale(1.03); }
-  50%  { transform: perspective(560px) rotateY(180deg) rotateX(-5deg) scale(1.05); }
-  75%  { transform: perspective(560px) rotateY(270deg) rotateX(3deg) scale(1.03); }
-  100% { transform: perspective(560px) rotateY(360deg) rotateX(6deg) scale(1); }
-}
 .nks-kinetic-sculpture {
   width: 92px;
   height: 96px;
@@ -3505,25 +3497,6 @@ button,
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(11, 34, 57, 0.34) 0%, transparent 72%);
   pointer-events: none;
-}
-.nks-kinetic-img.is-community-emblem {
-  width: 88px !important;
-  height: 88px !important;
-  border-radius: 50%;
-  object-fit: contain;
-  transform-origin: 50% 50% !important;
-  filter: drop-shadow(0 8px 18px rgba(7, 20, 38, 0.42)) drop-shadow(0 0 8px rgba(212, 168, 78, 0.32));
-  animation: nksEmblemSpin3D 9s linear infinite !important;
-}
-html[data-nks-emblem-speed="slow"] .nks-kinetic-img.is-community-emblem {
-  animation-duration: 14s !important;
-}
-html[data-nks-emblem-speed="fast"] .nks-kinetic-img.is-community-emblem {
-  animation-duration: 5s !important;
-}
-html[data-nks-emblem-speed="off"] .nks-kinetic-img.is-community-emblem {
-  animation: none !important;
-  transform: none !important;
 }
 .wisdom-card .wisdom-top {
   padding-inline-end: 98px;
@@ -3604,14 +3577,12 @@ html[data-nks-emblem-speed="off"] .nks-kinetic-img.is-community-emblem {
   .nks-sun-arc-box.is-unified-observatory .nks-sun-arc-svg { height: 170px !important; }
   .mtv-prayers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nks-kinetic-sculpture { width: 78px; height: 78px; }
-  .nks-kinetic-img.is-community-emblem { width: 74px !important; height: 74px !important; }
   .wisdom-card .wisdom-top { padding-inline-end: 86px; }
 }
 @media (max-width: 380px) {
   .mtv-prayers-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nks-kinetic-img.is-community-emblem,
   .btn-civic-card-3d .civic-btn-3d-ico {
     animation: none !important;
     transition: none !important;
@@ -3656,8 +3627,8 @@ html[data-nks-emblem-speed="off"] .nks-kinetic-img.is-community-emblem {
 
 /* v12.29 TRUE 3D ROTATING GOLDEN SPHERE GLOBE (Seamless 360° Texture Wrap + Larger Clear Emblem!) */
 @keyframes nksGlobeSpin3D {
-  0%   { background-position: 0px 0px; }
-  100% { background-position: calc(var(--orb-sz, 108px) * -4) 0px; }
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 .nks-kinetic-sculpture.is-globe-3d {
   --orb-sz: 108px;
@@ -3687,14 +3658,16 @@ html[data-nks-emblem-speed="off"] .nks-kinetic-img.is-community-emblem {
 }
 .nks-globe-3d-tex {
   position: absolute;
-  inset: 0;
-  border-radius: 50%;
+  top: 0;
+  left: 0;
+  width: calc(var(--orb-sz) * 8);
+  height: var(--orb-sz);
   background-image: url("../images/community-emblem-3d.webp?v=12.29");
   background-repeat: repeat-x;
   background-size: calc(var(--orb-sz) * 4) var(--orb-sz);
-  background-position: 0px 0px;
+  background-position: 0 0;
   animation: nksGlobeSpin3D 16s linear infinite;
-  will-change: background-position;
+  will-change: transform;
 }
 .nks-globe-3d-gloss {
   position: absolute;
@@ -3710,14 +3683,14 @@ html[data-nks-emblem-speed="off"] .nks-kinetic-img.is-community-emblem {
 }
 html[data-nks-emblem-speed="slow"] .nks-globe-3d-tex { animation-duration: 24s !important; }
 html[data-nks-emblem-speed="fast"] .nks-globe-3d-tex { animation-duration: 9s !important; }
-html[data-nks-emblem-speed="off"] .nks-globe-3d-tex { animation: none !important; background-position: 0px 0px !important; }
+html[data-nks-emblem-speed="off"] .nks-globe-3d-tex { animation: none !important; transform: translate3d(0, 0, 0) !important; }
 .wisdom-card .wisdom-top { padding-inline-end: 118px; }
 @media (max-width: 680px) {
   .nks-kinetic-sculpture.is-globe-3d { --orb-sz: 88px; width: 92px; height: 96px; }
   .wisdom-card .wisdom-top { padding-inline-end: 98px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nks-globe-3d-tex { animation: none !important; background-position: 0px 0px !important; }
+  .nks-globe-3d-tex { animation: none !important; transform: translate3d(0, 0, 0) !important; }
 }
 /* Protected js/firebase-sync.js cloud banner subtitle styling under strict style-src-attr 'none' */
 #nks-cloud-banner div > div {

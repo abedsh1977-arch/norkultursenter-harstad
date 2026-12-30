@@ -335,7 +335,25 @@
     }
   }
 
-    function attachExtensions() {
+  
+  // Optional Firebase App Check (reCAPTCHA v3) Readiness Hook
+  // Activates automatically when window.NKS_FIREBASE_APP_CHECK_KEY is defined and firebase.appCheck is loaded.
+  function initAppCheck(siteKey) {
+    try {
+      const key = String(siteKey || (typeof window !== "undefined" && window.NKS_FIREBASE_APP_CHECK_KEY) || "").trim();
+      if (!key) return false;
+      const app = getFbApp();
+      if (!app || typeof firebase === "undefined" || typeof firebase.appCheck !== "function") return false;
+      if (window.__NKS_APP_CHECK_ACTIVATED) return true;
+      firebase.appCheck(app).activate(key, true);
+      window.__NKS_APP_CHECK_ACTIVATED = true;
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function attachExtensions() {
     window.NKS_FIREBASE = window.NKS_FIREBASE || {};
     window.NKS_FIREBASE.getResolvedStorageBucket = getResolvedStorageBucket;
     window.NKS_FIREBASE.uploadStorageFile = uploadStorageFile;
@@ -349,6 +367,8 @@
     window.NKS_FIREBASE.isFirebaseSignedIn = isFirebaseUserSignedIn;
     window.NKS_FIREBASE.fetchVisitorStatsCloud = fetchVisitorStatsCloud;
     window.NKS_FIREBASE.resetVisitorStatsCloud = resetVisitorStatsCloud;
+    window.NKS_FIREBASE.initAppCheck = initAppCheck;
+    initAppCheck();
     window.NKS_FIREBASE.cloudExtVersion = "12.29";
   }
 
