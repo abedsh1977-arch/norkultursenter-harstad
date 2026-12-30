@@ -471,7 +471,7 @@
 .adm-perf-mig-btn:disabled { opacity: 0.65; cursor: wait; }
 
 /* ==========================================================================
-   v12.34 ADMIN CSP UTILITY CLASSES (Migrated from static inline styles)
+   v12.33 ADMIN CSP UTILITY CLASSES (Migrated from static inline styles)
    ========================================================================== */
 .adm-u-001{font-weight:700;color:#1d4e89}
 .adm-u-002{font-size:0.78rem;color:#b45309}
@@ -877,7 +877,7 @@
 .adm-u-402{display:flex;align-items:center;gap:8px}
 .adm-u-403{width:150px;height:94px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
 
-/* v12.34 Admin Dynamic State Classes (0 inline style="..." across all 5 Admin JS files!) */
+/* v12.33 Admin Dynamic State Classes (0 inline style="..." across all 5 Admin JS files!) */
 .adm-row-dim{opacity:0.55}
 .adm-row-dim-alt{opacity:0.55;background:#f8fafc}
 .adm-row-dep{background:#f8fafc}
@@ -904,7 +904,7 @@
 .adm-gal-editing{outline:2px solid var(--gold)}
 .adm-top-bar-box{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:6px 0 10px;font-size:0.8rem;padding:8px 12px}
 
-/* v12.34 Phase 1: Live 3D Globe Preview in Admin Phone Simulator */
+/* v12.33 Phase 1: Live 3D Globe Preview in Admin Phone Simulator */
 .amp-globe-prev-row {
   display: flex;
   align-items: center;
@@ -930,7 +930,7 @@
 .amp-globe-prev-orb.is-sz-medium { width: 24px; height: 24px; }
 .amp-globe-prev-orb.is-sz-large { width: 32px; height: 32px; }
 
-/* v12.34 Phase 1: Unified Admin Panel Dark Mode Coverage (47 Light Containers & 26 Dark Text Classes) */
+/* v12.33 Phase 1: Unified Admin Panel Dark Mode Coverage (47 Light Containers & 26 Dark Text Classes) */
 html[data-theme="dark"] .adm-u-005, html[data-theme="dark"] .adm-u-014, html[data-theme="dark"] .adm-u-015, html[data-theme="dark"] .adm-u-024, html[data-theme="dark"] .adm-u-042, html[data-theme="dark"] .adm-u-051, html[data-theme="dark"] .adm-u-065, html[data-theme="dark"] .adm-u-090, html[data-theme="dark"] .adm-u-099, html[data-theme="dark"] .adm-u-105, html[data-theme="dark"] .adm-u-109, html[data-theme="dark"] .adm-u-110, html[data-theme="dark"] .adm-u-111, html[data-theme="dark"] .adm-u-118, html[data-theme="dark"] .adm-u-123, html[data-theme="dark"] .adm-u-127, html[data-theme="dark"] .adm-u-130, html[data-theme="dark"] .adm-u-131, html[data-theme="dark"] .adm-u-133, html[data-theme="dark"] .adm-u-138, html[data-theme="dark"] .adm-u-145, html[data-theme="dark"] .adm-u-176, html[data-theme="dark"] .adm-u-198, html[data-theme="dark"] .adm-u-201, html[data-theme="dark"] .adm-u-255, html[data-theme="dark"] .adm-u-262, html[data-theme="dark"] .adm-u-263, html[data-theme="dark"] .adm-u-269, html[data-theme="dark"] .adm-u-278, html[data-theme="dark"] .adm-u-288, html[data-theme="dark"] .adm-u-290, html[data-theme="dark"] .adm-u-298, html[data-theme="dark"] .adm-u-301, html[data-theme="dark"] .adm-u-303, html[data-theme="dark"] .adm-u-305, html[data-theme="dark"] .adm-u-314, html[data-theme="dark"] .adm-u-333, html[data-theme="dark"] .adm-u-341, html[data-theme="dark"] .adm-u-345, html[data-theme="dark"] .adm-u-359, html[data-theme="dark"] .adm-u-369, html[data-theme="dark"] .adm-u-372, html[data-theme="dark"] .adm-u-378, html[data-theme="dark"] .adm-u-379, html[data-theme="dark"] .adm-u-390, html[data-theme="dark"] .adm-u-392, html[data-theme="dark"] .adm-u-393 {
   background: var(--dk-surf2, #132d48) !important;
   border-color: var(--dk-brd, #244161) !important;
@@ -946,140 +946,3 @@ html[data-theme="dark"] .amp-globe-prev-row {
   background: rgba(246, 220, 155, 0.1);
   color: var(--dk-acc, #f6dc9b);
 }
-
-/* ==========================================================================
-   v12.34 EXECUTIVE ADMIN UX: STICKY SAVE BAR, MOBILE NAV, HEALTH HUB,
-   AUTO-SNAPSHOTS, BULK ACTIONS & MEDIA WEBP MANAGER (Light + Dark AAA)
-   ========================================================================== */
-
-/* 1. Floating Sticky Save Bar */
-.adm-sticky-save-bar {
-  display: none;
-  position: sticky;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 45;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 11px 18px;
-  background: linear-gradient(90deg, #0b2239 0%, #15375c 100%);
-  color: #fffdf7;
-  border-top: 2px solid #d4a84e;
-  box-shadow: 0 -6px 20px rgba(8, 22, 38, 0.28);
-}
-.adm-sticky-save-bar.is-visible { display: flex; }
-.adm-ssb-msg { font-weight: 700; font-size: 0.88rem; color: #f6dc9b; }
-.adm-ssb-acts { display: flex; align-items: center; gap: 8px; }
-.adm-sticky-save-bar .btn-outline { color: #f8fafc; border-color: rgba(246, 220, 155, 0.55); background: rgba(255, 255, 255, 0.08); }
-
-/* 2. Mobile Tab Selector & Compact Header Overflow (320px-768px) */
-.adm-mob-tabbar { display: none; margin: 0 0 10px; position: sticky; top: 0; z-index: 18; padding: 6px 0; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
-.adm-mob-tabbar select { min-height: 44px; font-weight: 700; border: 1.5px solid #c99738; border-radius: 10px; background: #fdfaf2; color: #0b2239; }
-.adm-hdr-more-btn { display: none; min-width: 40px; min-height: 36px; font-weight: 900; font-size: 1.05rem; }
-
-@media (max-width: 768px) {
-  .adm-mob-tabbar { display: block; }
-  #admin-tabs.admin-tab-groups { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding-bottom: 6px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
-  #admin-tabs .admin-tab-group { flex: 0 0 auto; min-width: max-content; }
-  #admin-tabs .admin-tab-btn { min-height: 42px; touch-action: manipulation; }
-  .adm-hdr-more-btn { display: inline-flex; align-items: center; justify-content: center; }
-  .adm-hdr-actions:not(.is-mob-expanded) #admin-current-user-badge,
-  .adm-hdr-actions:not(.is-mob-expanded) #btn-admin-preview-site,
-  .adm-hdr-actions:not(.is-mob-expanded) #btn-admin-export-publish { display: none !important; }
-  .adm-health-grid { grid-template-columns: 1fr !important; }
-  .adm-bulk-bar { flex-direction: column; align-items: stretch; }
-}
-@media (max-width: 480px) {
-  .admin-workspace-dialog { width: 100vw !important; max-width: 100vw !important; margin: 0 !important; border-radius: 0 !important; }
-  .admin-workspace-dialog .modal-body { padding: 12px 10px 68px !important; }
-  .adm-sticky-save-bar { padding: 10px 12px; }
-}
-
-/* 3. System Health, Firestore Quota, 9-Lang Audit & Auto-Snapshots Hub */
-.adm-health-hub {
-  margin: 0 0 18px;
-  padding: 16px;
-  border-radius: 14px;
-  border: 1.5px solid #d4b878;
-  background: linear-gradient(180deg, #fffdf8 0%, #f8fafc 100%);
-}
-.adm-health-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-.adm-health-head h4 { margin: 0; font-size: 1rem; color: #0b2239; }
-.adm-health-diag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
-.adm-diag-chip { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 99px; font-size: 0.76rem; font-weight: 700; border: 1px solid #cbd5e1; background: #f1f5f9; color: #0f172a; }
-.adm-diag-chip.is-ok { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
-.adm-diag-chip.is-warn { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
-.adm-health-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
-.adm-health-card { padding: 13px 14px; border-radius: 12px; border: 1px solid #dbe2ea; background: #ffffff; color: #0b2239; }
-.adm-hc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 0.88rem; }
-.adm-quota-val { font-weight: 800; font-size: 0.82rem; padding: 2px 8px; border-radius: 99px; }
-.adm-quota-val.is-ok { background: #ecfdf5; color: #065f46; }
-.adm-quota-val.is-warn { background: #fffbeb; color: #92400e; }
-.adm-quota-val.is-crit { background: #fef2f2; color: #991b1b; }
-.adm-quota-track { height: 10px; border-radius: 99px; background: #e2e8f0; overflow: hidden; margin-bottom: 9px; }
-.adm-quota-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease; background: #10b981; }
-.adm-quota-fill.is-warn { background: #f59e0b; }
-.adm-quota-fill.is-crit { background: #dc2626; }
-.adm-hc-sub { font-size: 0.78rem; color: #475569; margin: 4px 0 6px; }
-.adm-hc-ok { margin: 4px 0; font-size: 0.84rem; font-weight: 700; color: #065f46; }
-.adm-hc-warn { margin: 4px 0 8px; font-size: 0.83rem; color: #92400e; }
-.adm-heavy-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.adm-heavy-chip { font-size: 0.74rem; padding: 2px 8px; border-radius: 8px; background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; }
-.adm-i18n-gap-list { max-height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; margin-bottom: 9px; }
-.adm-i18n-gap-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.76rem; padding: 4px 8px; border-radius: 7px; background: #fffbeb; color: #1e293b; border: 1px solid #fde68a; }
-.adm-i18n-gap-row code { font-weight: 700; color: #92400e; }
-.adm-hc-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.adm-hc-status { font-size: 0.78rem; font-weight: 700; color: #1d4e89; }
-.adm-snap-list { display: flex; flex-direction: column; gap: 7px; }
-.adm-snap-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 8px 10px; border-radius: 9px; border: 1px solid #e2e8f0; background: #f8fafc; }
-.adm-snap-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 0.79rem; color: #1e293b; }
-.adm-snap-meta code { padding: 1px 7px; border-radius: 6px; background: #eef2ff; color: #1e3a8a; font-weight: 700; font-size: 0.74rem; }
-
-/* 4. Bulk Actions Toolbar & Media Base64 -> WebP Manager */
-.adm-bulk-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 8px 0 10px; padding: 8px 12px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0b2239; }
-.adm-bulk-bar.has-selection { border-color: #c99738; background: #fdf8eb; }
-.adm-bulk-all-lbl { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.84rem; cursor: pointer; margin: 0; }
-.adm-bulk-cnt { font-size: 0.8rem; font-weight: 700; color: #334155; }
-.adm-bulk-btns { display: flex; flex-wrap: wrap; gap: 6px; }
-.adm-media-mgr { margin-top: 16px; padding: 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0b2239; }
-.adm-mm-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-.adm-mm-meta { display: inline-block; margin-inline-start: 8px; font-size: 0.78rem; color: #475569; font-weight: 700; }
-.adm-mm-empty { font-size: 0.84rem; font-weight: 700; color: #065f46; }
-.adm-mm-list { display: flex; flex-direction: column; gap: 6px; }
-.adm-mm-row { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; background: #ffffff; border: 1px solid #e2e8f0; font-size: 0.8rem; }
-.adm-mm-row.is-heavy { border-color: #f59e0b; background: #fffbeb; }
-.adm-mm-loc { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; background: #e2e8f0; color: #0f172a; }
-.adm-mm-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.adm-mm-kb { color: #0b2239; }
-.adm-mm-row.is-heavy .adm-mm-kb { color: #92400e; }
-
-/* 5. Full Dark Mode AAA Coverage for v12.34 Admin Additions */
-html[data-theme="dark"] .adm-mob-tabbar { background: var(--dk-surf, #0d2137) !important; border-bottom-color: var(--dk-brd, #244161) !important; }
-html[data-theme="dark"] .adm-mob-tabbar select { background: var(--dk-surf2, #132d48) !important; color: var(--dk-ink, #e8eef5) !important; border-color: var(--dk-acc, #f6dc9b) !important; }
-html[data-theme="dark"] .adm-health-hub { background: linear-gradient(180deg, #0d2137 0%, #091829 100%) !important; border-color: rgba(246, 220, 155, 0.45) !important; }
-html[data-theme="dark"] .adm-health-head h4,
-html[data-theme="dark"] .adm-health-card,
-html[data-theme="dark"] .adm-bulk-bar,
-html[data-theme="dark"] .adm-media-mgr { color: var(--dk-ink, #e8eef5) !important; }
-html[data-theme="dark"] .adm-health-card,
-html[data-theme="dark"] .adm-bulk-bar,
-html[data-theme="dark"] .adm-media-mgr { background: var(--dk-surf2, #132d48) !important; border-color: var(--dk-brd, #244161) !important; }
-html[data-theme="dark"] .adm-bulk-bar.has-selection { background: #1a324d !important; border-color: var(--dk-acc, #f6dc9b) !important; }
-html[data-theme="dark"] .adm-snap-row,
-html[data-theme="dark"] .adm-mm-row { background: #0e243b !important; border-color: #244161 !important; color: #e8eef5 !important; }
-html[data-theme="dark"] .adm-mm-row.is-heavy { background: #2b210e !important; border-color: #d4a84e !important; }
-html[data-theme="dark"] .adm-hc-sub,
-html[data-theme="dark"] .adm-bulk-cnt,
-html[data-theme="dark"] .adm-mm-meta { color: var(--dk-muted, #b8c9dc) !important; }
-html[data-theme="dark"] .adm-snap-meta,
-html[data-theme="dark"] .adm-mm-kb { color: #f8fafc !important; }
-html[data-theme="dark"] .adm-heavy-chip,
-html[data-theme="dark"] .adm-mm-loc,
-html[data-theme="dark"] .adm-diag-chip.is-neutral { background: #1b3857 !important; color: #f1f5f9 !important; border-color: #35587c !important; }
-html[data-theme="dark"] .adm-i18n-gap-row { background: #2b210e !important; border-color: #926d27 !important; color: #fef3c7 !important; }
-html[data-theme="dark"] .adm-i18n-gap-row code,
-html[data-theme="dark"] .adm-mm-row.is-heavy .adm-mm-kb { color: #fde68a !important; }
-html[data-theme="dark"] .adm-snap-meta code { background: #1a3a5c !important; color: #fde68a !important; }

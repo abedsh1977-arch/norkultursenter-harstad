@@ -207,9 +207,7 @@ const helperChecks = [
   ['js/app.js', /function\s+fitQuranStageToViewport\s*\(/, 'fitQuranStageToViewport()'],
   ['js/app.js', /function\s+stopQuranAudio\s*\(/, 'stopQuranAudio()'],
   ['js/admin-panel.js', /function\s+toast\s*\(/, 'toast()'],
-  ['js/admin-mod-settings.js', /function\s+toast\s*\(/, 'toast()'],
-  ['js/admin-mod-display-users.js', /function\s+toast\s*\(/, 'toast()'],
-  ['js/admin-mod-archive-stats.js', /function\s+toast\s*\(/, 'toast()']
+  ['js/admin-mod-governance.js', /function\s+toast\s*\(/, 'toast()']
 ];
 for (const [relFile, rx, label] of helperChecks) {
   const fp = path.join(ROOT, relFile);
@@ -461,11 +459,11 @@ const expectedSiteThemes = ['alhambra_ruby', 'damascus_lapis', 'mamluk_bronze', 
 const expectedTtStyles = ['alhambra_ruby', 'damascus_lapis', 'mamluk_bronze', 'sage_zellige'];
 const expectedCards = ['ram_ruby', 'ram_teal', 'ram_ivory', 'ram_indigo', 'ram_sage', 'eid_ruby', 'eid_turq', 'eid_sapphire'];
 const aaText = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
-const agText = fs.readFileSync(path.join(ROOT, 'js/admin-mod-settings.js'), 'utf8');
+const agText = fs.readFileSync(path.join(ROOT, 'js/admin-mod-governance.js'), 'utf8');
 const appTextQa = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
 for (const th of expectedSiteThemes) {
   if (!aaText.includes(`"${th}"`)) errors.push(`Whitelist drift: js/auth-admin.js missing siteTheme '${th}'`);
-  if (!agText.includes(`"${th}"`)) errors.push(`Whitelist drift: js/admin-mod-settings.js missing siteTheme '${th}'`);
+  if (!agText.includes(`"${th}"`)) errors.push(`Whitelist drift: js/admin-mod-governance.js missing siteTheme '${th}'`);
   if (!appTextQa.includes(`"${th}"`)) errors.push(`Whitelist drift: js/app.js missing siteTheme '${th}'`);
 }
 for (const st of expectedTtStyles) {
@@ -473,7 +471,7 @@ for (const st of expectedTtStyles) {
 }
 for (const cid of expectedCards) {
   if (!aaText.includes(`"${cid}"`)) errors.push(`Whitelist drift: js/auth-admin.js missing card '${cid}'`);
-  if (!agText.includes(`"${cid}"`)) errors.push(`Whitelist drift: js/admin-mod-settings.js missing card '${cid}'`);
+  if (!agText.includes(`"${cid}"`)) errors.push(`Whitelist drift: js/admin-mod-governance.js missing card '${cid}'`);
 }
 
 
@@ -590,7 +588,7 @@ try {
 }
 
 
-// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.34)
+// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.33)
 try {
   const aaCode = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
   if (!/"BDI"/.test(aaCode)) {
@@ -619,7 +617,7 @@ for (const htmlRel of ['index.html', 'greetings.html']) {
 }
 
 
-// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.34)
+// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.33)
 try {
   const swTxt = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   if (!/AbortController/.test(swTxt) || !/docs.+pdf/i.test(swTxt)) {
@@ -642,7 +640,7 @@ try {
 }
 
 
-// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.34)
+// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.33)
 try {
   const stTxt = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const prTxt = fs.readFileSync(path.join(ROOT, 'css/print.css'), 'utf8');
@@ -671,7 +669,7 @@ try {
 }
 
 
-// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.34)
+// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.33)
 try {
   const stC = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const seaC = fs.readFileSync(path.join(ROOT, 'css/nks-seasonal-themes.css'), 'utf8');
@@ -691,7 +689,7 @@ try {
 }
 
 
-// 26. Phase 5 Lazy Astronomy Module, 9-Language Parity, Admin Visibility & Reduced-Motion Guard (v12.34)
+// 26. Phase 5 Lazy Astronomy Module, 9-Language Parity, Admin Visibility & Reduced-Motion Guard (v12.33)
 try {
   const astPath = path.join(ROOT, 'js/mod-astronomy.js');
   if (!fs.existsSync(astPath) || fs.statSync(astPath).size < 2000) {
@@ -746,7 +744,7 @@ try {
 }
 
 
-// 28. Phase 6 Mosque TV Kiosk, DSB 7-Day Quick Cards, Smart Map Hub & Auto Civic Holiday Guard (v12.34)
+// 28. Phase 6 Mosque TV Kiosk, DSB 7-Day Quick Cards, Smart Map Hub & Auto Civic Holiday Guard (v12.33)
 try {
   const tvPath = path.join(ROOT, 'js/mod-mosque-tv.js');
   if (!fs.existsSync(tvPath) || fs.statSync(tvPath).size < 2500) {
@@ -780,7 +778,7 @@ try {
 }
 
 
-// 29. Phase 7 Mosque TV Admin Notice, GitHub Actions CI Workflow & Responsive WebP Optimizer Guard (v12.34)
+// 29. Phase 7 Mosque TV Admin Notice, GitHub Actions CI Workflow & Responsive WebP Optimizer Guard (v12.33)
 try {
   const wfPath = path.join(ROOT, '.github/workflows/nks-qa.yml');
   if (!fs.existsSync(wfPath) || !/scripts\/qa-predeploy\.mjs/.test(fs.readFileSync(wfPath, 'utf8'))) {
@@ -824,9 +822,9 @@ try {
   if (!/id="nks-kinetic-sculpture"/.test(idxC) || !/id="prayer-civic-card-row"/.test(idxC)) {
     errors.push('Check #30 failed: index.html missing #nks-kinetic-sculpture or #prayer-civic-card-row!');
   }
-  const govC = fs.readFileSync(path.join(ROOT, 'js/admin-mod-settings.js'), 'utf8');
+  const govC = fs.readFileSync(path.join(ROOT, 'js/admin-mod-governance.js'), 'utf8');
   if (!/set-17mai-icon-picker/.test(govC) || !/set-newyear-icon-picker/.test(govC) || !/national_17mai/.test(govC)) {
-    errors.push('Check #30 failed: js/admin-mod-settings.js missing unified 17. mai / New Year theme & 3-icon pickers!');
+    errors.push('Check #30 failed: js/admin-mod-governance.js missing unified 17. mai / New Year theme & 3-icon pickers!');
   }
   const astC = fs.readFileSync(path.join(ROOT, 'js/mod-astronomy.js'), 'utf8');
   if (!/btn-astro-refresh-aurora/.test(astC) || !/moon-phase-/.test(astC)) {
@@ -896,7 +894,7 @@ try {
 }
 
 
-// 33. v12.34 All 18 Aspect-Matched Civic Studio Cards, 6 3D Metallic Ornaments/Flags, Lazy Wisdom Pack & Reduced-Motion Guard
+// 33. v12.33 All 18 Aspect-Matched Civic Studio Cards, 6 3D Metallic Ornaments/Flags, Lazy Wisdom Pack & Reduced-Motion Guard
 try {
   for (const stem of ['card-17mai-royal', 'card-17mai-gold', 'card-17mai-ivory', 'card-newyear-gold', 'card-newyear-indigo', 'card-newyear-ivory']) {
     for (const suf of ['', '-sq', '-wide']) {
@@ -925,10 +923,10 @@ try {
     errors.push('Check #33 failed: css/nks-seasonal-themes.css missing nksFlagWave or nksStarburstPulse keyframes!');
   }
 } catch (e) {
-  errors.push(`Check #33 v12.34 guard failed: ${e.message}`);
+  errors.push(`Check #33 v12.33 guard failed: ${e.message}`);
 }
 
-// 34. v12.34 Cross-Module Bridge Parity, Corrupted Setter-Comparison & Visibility Override Guard
+// 34. v12.33 Cross-Module Bridge Parity, Corrupted Setter-Comparison & Visibility Override Guard
 try {
   const appTxt = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
   const mBr = appTxt.match(/window\.__NKS_APP_BRIDGE\s*=\s*\{([\s\S]*?)\n  \};/);
@@ -967,10 +965,10 @@ try {
     errors.push('Check #34: .nks-vis-hidden visibility guard missing in css/nks-overrides.css');
   }
 } catch (e) {
-  errors.push(`Check #34 v12.34 guard failed: ${e.message}`);
+  errors.push(`Check #34 v12.33 guard failed: ${e.message}`);
 }
 
-// 35. v12.34 Full JS Syntax (`node --check`) + Template-Literal Unquoted-Class & Stray-Paren Guard
+// 35. v12.33 Full JS Syntax (`node --check`) + Template-Literal Unquoted-Class & Stray-Paren Guard
 try {
   const { execFileSync } = await import('node:child_process');
   for (const fn of fs.readdirSync(path.join(ROOT, 'js'))) {
@@ -993,13 +991,13 @@ try {
     }
   }
 } catch (e) {
-  errors.push(`Check #35 v12.34 guard failed: ${e.message}`);
+  errors.push(`Check #35 v12.33 guard failed: ${e.message}`);
 }
 
-// 36. v12.34 Holiday Boundary Simulation (T-1 / Day / T+1 / T+2) + Expired Manual Civic Reminder Guard
+// 36. v12.33 Holiday Boundary Simulation (T-1 / Day / T+1 / T+2) + Expired Manual Civic Reminder Guard
 try {
   const appTxt36 = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
-  const govTxt36 = fs.readFileSync(path.join(ROOT, 'js/admin-mod-settings.js'), 'utf8');
+  const govTxt36 = fs.readFileSync(path.join(ROOT, 'js/admin-mod-governance.js'), 'utf8');
   if (!appTxt36.includes('mmdd === "05-16" || mmdd === "05-17" || mmdd === "05-18"')) {
     errors.push('Check #36: Missing 17. mai T-1/Day/T+1 civic boundary window in js/app.js');
   }
@@ -1010,13 +1008,13 @@ try {
     errors.push('Check #36: Missing Ramadan/Eid auto-revert boundary guard in js/app.js');
   }
   if (!govTxt36.includes('adm-civic-exp-rem') || !govTxt36.includes('btn-adm-reset-civic-theme')) {
-    errors.push('Check #36: Missing expired manual civic holiday reminder in js/admin-mod-settings.js');
+    errors.push('Check #36: Missing expired manual civic holiday reminder in js/admin-mod-governance.js');
   }
 } catch (e) {
-  errors.push(`Check #36 v12.34 holiday boundary guard failed: ${e.message}`);
+  errors.push(`Check #36 v12.33 holiday boundary guard failed: ${e.message}`);
 }
 
-// 37. v12.34 Dead CSS Utility Classes, Security Regression & Zero-Byte Artifact Guard
+// 37. v12.33 Dead CSS Utility Classes, Security Regression & Zero-Byte Artifact Guard
 try {
   const ovCss37 = fs.readFileSync(path.join(ROOT, 'css/nks-overrides.css'), 'utf8');
   const stCss37 = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
@@ -1044,10 +1042,10 @@ try {
   const unusedAdmU = admUDefs.filter(c => !allSrc37.includes(c));
   if (unusedAdmU.length) errors.push(`Check #37: Unused .adm-u-* classes in css/admin-panel.css: ${unusedAdmU.slice(0, 6).join(', ')}`);
 } catch (e) {
-  errors.push(`Check #37 v12.34 dead-CSS/security guard failed: ${e.message}`);
+  errors.push(`Check #37 v12.33 dead-CSS/security guard failed: ${e.message}`);
 }
 
-// 38. v12.34 Deep 9-Language Parity, Civic Boot Vars, Multi-Source Greeting Translation & Studio Lang Sync Guard
+// 38. v12.33 Deep 9-Language Parity, Civic Boot Vars, Multi-Source Greeting Translation & Studio Lang Sync Guard
 try {
   const bootTxt38 = fs.readFileSync(path.join(ROOT, 'js/boot-init.js'), 'utf8');
   const appTxt38 = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
@@ -1074,34 +1072,8 @@ try {
     }
   }
 } catch (e) {
-  errors.push(`Check #38 v12.34 i18n guard failed: ${e.message}`);
+  errors.push(`Check #38 v12.33 i18n guard failed: ${e.message}`);
 }
-
-// 39. v12.34 Executive Admin Panel Split (3 Lean Modules), Sticky Save Bar, Health/9-Lang Hub, Snapshots, WebP Manager & Bulk Guard
-try {
-  for (const mf of ['js/admin-mod-settings.js', 'js/admin-mod-display-users.js', 'js/admin-mod-archive-stats.js']) {
-    if (!fs.existsSync(path.join(ROOT, mf))) errors.push(`Check #39: Missing split admin module ${mf}`);
-  }
-  const apTxt39 = fs.readFileSync(path.join(ROOT, 'js/admin-panel.js'), 'utf8');
-  const aaTxt39 = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
-  const asTxt39 = fs.readFileSync(path.join(ROOT, 'js/admin-mod-archive-stats.js'), 'utf8');
-  const mcTxt39 = fs.readFileSync(path.join(ROOT, 'js/admin-mod-content.js'), 'utf8');
-  if (!apTxt39.includes('syncStickySaveBar') || !apTxt39.includes('admin-mob-tab-select')) {
-    errors.push('Check #39: js/admin-panel.js missing Sticky Save Bar or Mobile Tab Selector');
-  }
-  if (!aaTxt39.includes('captureAdminSnapshot') || !aaTxt39.includes('restoreAdminSnapshot')) {
-    errors.push('Check #39: js/auth-admin.js missing Auto-Snapshots engine');
-  }
-  if (!asTxt39.includes('auditStore9LangGaps') || !asTxt39.includes('adm-sys-health-hub')) {
-    errors.push('Check #39: js/admin-mod-archive-stats.js missing System Health & 9-Lang Auditor Hub');
-  }
-  if (!mcTxt39.includes('compressDataUrlToWebp') || !mcTxt39.includes('bindBulkBar')) {
-    errors.push('Check #39: js/admin-mod-content.js missing WebP Media Manager or Bulk Actions');
-  }
-} catch (e) {
-  errors.push(`Check #39 v12.34 admin guard failed: ${e.message}`);
-}
-
 
 
 
