@@ -241,7 +241,7 @@ html[lang="fa"] body,html[lang="ps"] body{font-family:"IBM Plex Sans Arabic","Ca
 .occasion-thumb{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.35s ease}
 .occasion-card:hover .occasion-thumb{transform:scale(1.03)}
 .occasion-pill{position:absolute;bottom:7px;inset-inline-start:7px;z-index:4;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:0.72rem;font-weight:800;letter-spacing:0.1px;box-shadow:0 2px 6px rgba(0,0,0,0.25)}
-.occasion-card.is-greeting .occasion-pill{background:linear-gradient(135deg,#b88628 0%,#d4a646 100%);color:#ffffff}
+.occasion-card.is-greeting .occasion-pill{background:linear-gradient(135deg,#e5be63 0%,#fae49a 100%);color:#0b2239}
 .occasion-card.is-condolence .occasion-pill{background:rgba(30,41,59,0.92);color:#f8fafc;border:1px solid rgba(255,255,255,0.2)}
 .occasion-body{flex:1 1 auto;display:flex;flex-direction:column;padding:11px 14px 12px;gap:6px}
 .occasion-title{margin:0;font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",sans-serif;font-size:0.93rem;font-weight:800;line-height:1.44}
@@ -354,7 +354,7 @@ html[dir="ltr"] body{font-family:"Plus Jakarta Sans","Cairo",system-ui,-apple-sy
 #home-pillars-grid .pillar-btn{display:inline-flex!important;align-items:center!important;gap:6px!important;padding:9px 18px!important;border-radius:12px!important;font-size:0.87rem!important;font-weight:700!important;color:#0b2239!important;background:#ffffff!important;border:1.5px solid rgba(11,34,57,0.24)!important;box-shadow:0 2px 6px rgba(11,34,57,0.04)!important;transition:background 0.2s ease,color 0.2s ease,border-color 0.2s ease,transform 0.18s ease!important;cursor:pointer!important}
 #home-pillars-grid .pillar-btn:hover{background:#0b2239!important;color:#f8e4b0!important;border-color:#0b2239!important;transform:translateY(-1px)!important}
 #home-pillars-grid .pillar-card.gold-top .pillar-btn{border-color:rgba(184,132,36,0.50)!important;color:#704c0c!important;background:#fffdf8!important}
-#home-pillars-grid .pillar-card.gold-top .pillar-btn:hover{background:linear-gradient(135deg,#c99738 0%,#a87920 100%)!important;color:#ffffff!important;border-color:#a87920!important}
+#home-pillars-grid .pillar-card.gold-top .pillar-btn:hover{background:linear-gradient(135deg,#e6c270 0%,#d4a84e 100%)!important;color:#0b2239!important;border-color:#9a6c12!important}
 .news-card{border-radius:18px!important;border:1px solid rgba(11,34,57,0.09)!important;box-shadow:0 8px 22px rgba(11,34,57,0.05)!important;transition:transform 0.22s ease,box-shadow 0.22s ease,border-color 0.22s ease!important}
 .news-card:hover{transform:translateY(-3px)!important;box-shadow:0 16px 32px rgba(11,34,57,0.10)!important;border-color:rgba(201,151,56,0.42)!important}
 .modal-backdrop{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
@@ -992,7 +992,7 @@ html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3,html[lang="ur"] .sectio
 .occasions-band::before{height:4.5px!important;background:linear-gradient(90deg,#0b2239 0%,#b8841c 28%,#fae49a 50%,#b8841c 72%,#0b2239 100%)!important}
 .occasion-card.is-greeting{background:linear-gradient(165deg,#fffefb 0%,#faf1da 100%)!important;border:1.5px solid #ddb85b!important;border-top:4px solid #c99738!important;box-shadow:0 7px 20px rgba(154,108,18,0.13),inset 0 1px 0 rgba(255,250,224,0.85)!important}
 .occasion-card.is-greeting::after{content:"";position:absolute;top:4px;inset-inline-end:6px;width:44px;height:44px;pointer-events:none;opacity:0.22;background-repeat:no-repeat;background-size:contain;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='none' stroke='%23b8841c' stroke-width='2.2' d='M32 6L39 25L58 32L39 39L32 58L25 39L6 32L25 25Z'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23d49f2a'/%3E%3C/svg%3E")}
-.occasion-card.is-greeting .occasion-pill{background:var(--gold-metallic,linear-gradient(135deg,#a67414 0%,#fae49a 50%,#94630d 100%))!important;color:#0b2239!important;border:1px solid #d9aa42!important;box-shadow:0 2px 8px rgba(154,108,18,0.28)!important}
+.occasion-card.is-greeting .occasion-pill{background:linear-gradient(135deg,#e5be63 0%,#fae49a 52%,#d4a646 100%)!important;color:#0b2239!important;border:1px solid #b58420!important;box-shadow:0 2px 8px rgba(154,108,18,0.28)!important}
 .occasion-card.is-condolence{background:linear-gradient(165deg,#fbfdff 0%,#edf2f7 100%)!important;border:1.5px solid #bccad9!important;border-top:4px solid #1e3a5f!important;box-shadow:0 7px 18px rgba(15,23,42,0.09)!important}
 .occasion-card.is-condolence .occasion-pill{background:linear-gradient(135deg,#1b2f47 0%,#334155 100%)!important;color:#f8fafc!important;border:1px solid rgba(255,255,255,0.22)!important}}
 .occasion-msg.is-clamped{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -2005,7 +2005,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 
 
 /* ==========================================================================
-   v12.47 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
+   v12.48 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
    1. Desktop Quick-Icons placed cleanly inside .hero-right-col below #wisdom-card
    2. Enlarged Mobile Quick-Icons (56px), inline button icons (20px) & 2-col layout
    3. Greeting Studio Mobile Fix (flex-wrap, 3-col cards, fullscreen btn below frame)
@@ -2265,7 +2265,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.47 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
+/* v12.48 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
 .nks-utility-strip-wrap.is-in-hero-col {
   width: 100% !important;
   padding: 6px 0 0 !important;
@@ -2300,7 +2300,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.47 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
+/* v12.48 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
 .nks-prose-block{font-size:0.95rem;line-height:1.8;text-align:start}
 .nks-mp-isl{background:#ecfdf5;font-weight:800}
 .nks-mp-fri{background:#fdf6e7;font-weight:800}
@@ -2608,7 +2608,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 @keyframes nksJumpPulse{0%{box-shadow:inset 0 0 0 3px #d4a84e}100%{box-shadow:inset 0 0 0 0 transparent}}
 @keyframes nksDuaFadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 
-/* v12.47 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
+/* v12.48 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
 html[data-theme="dark"] .nks-p-161 {
   background: linear-gradient(145deg, #132d48 0%, #0f243b 100%) !important;
   border-color: #e3b963 !important;
@@ -2657,7 +2657,7 @@ html[data-theme="dark"] textarea::placeholder {
   }
 }
 
-/* v12.47 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
+/* v12.48 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
 .nks-print-size-dlg { max-width: 440px; }
 .nks-ps-sub { margin: 2px 0 12px; font-size: 0.84rem; color: #475569; text-align: center; }
 .nks-ps-thumb-row { display: flex; justify-content: center; margin-bottom: 12px; }
