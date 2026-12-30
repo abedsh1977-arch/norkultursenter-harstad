@@ -42,7 +42,7 @@ html[data-ramadan-theme] .site-footer .footer-logo-wrap img,html[data-ramadan-th
 .ramadan-site-banner.is-theme-eid .ram-sb-sub{color:#e6fffa}
 html[data-ramadan-theme] .prayer-card{position:relative;overflow:hidden}
 html[data-ramadan-theme] .prayer-card::before{content:"";position:absolute;inset:5px;border-radius:13px;border:1px solid rgba(228,184,82,0.48);pointer-events:none;z-index:0}
-html[data-ramadan-theme] .prayer-card::after{content:"";position:absolute;inset:0;background-image:url('../images/pattern-rajab.svg?v=12.36');background-repeat:repeat;background-size:185px auto;background-position:center;opacity:0.08;pointer-events:none;z-index:0}
+html[data-ramadan-theme] .prayer-card::after{content:"";position:absolute;inset:0;background-image:url('../images/pattern-rajab.svg?v=12.37');background-repeat:repeat;background-size:185px auto;background-position:center;opacity:0.08;pointer-events:none;z-index:0}
 html[data-ramadan-theme] .prayer-card > *{position:relative;z-index:1}
 html[data-ramadan-theme="navy_royal"] .prayer-card{background:radial-gradient(circle at 50% 0%,rgba(212,168,78,0.16) 0%,transparent 48%),linear-gradient(165deg,#07152a 0%,#0d2444 52%,#08182e 100%)!important;border:1.8px solid #d4a84e!important;box-shadow:0 10px 28px rgba(6,18,34,0.36)!important}
 html[data-ramadan-theme="emerald_light"] .prayer-card{background:radial-gradient(circle at 50% 0%,rgba(212,168,78,0.18) 0%,transparent 48%),linear-gradient(165deg,#072c1b 0%,#0e4c30 52%,#08321e 100%)!important;border:1.8px solid #d4a84e!important;box-shadow:0 10px 28px rgba(6,36,22,0.32)!important}
@@ -323,16 +323,16 @@ html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .prayer-card .r
 .ram-sb-bg-clip{z-index:2!important}
 .ramadan-site-banner .ram-sb-cap.is-left{left:0!important;object-position:left center!important}
 .ramadan-site-banner .ram-sb-cap.is-right{right:0!important;object-position:right center!important}
-.ramadan-site-banner.is-theme-navy{--ban-trim-url:url('../images/banner-trim-navy.webp?v=12.36');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-emerald{--ban-trim-url:url('../images/banner-trim-emerald.webp?v=12.36');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-pearl{--ban-trim-url:url('../images/banner-trim-pearl.webp?v=12.36');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-eid{--ban-trim-url:url('../images/banner-trim-eid.webp?v=12.36');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-ruby{--ban-trim-url:url('../images/banner-trim-ruby.webp?v=12.36');--ban-trim-h:13.5%}
-.ramadan-site-banner.is-theme-lapis{--ban-trim-url:url('../images/banner-trim-lapis.webp?v=12.36');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-bronze{--ban-trim-url:url('../images/banner-trim-bronze.webp?v=12.36');--ban-trim-h:12.5%}
-.ramadan-site-banner.is-theme-sage{--ban-trim-url:url('../images/banner-trim-sage.webp?v=12.36');--ban-trim-h:14.0%}
-.ramadan-site-banner.is-theme-eid-amethyst{--ban-trim-url:url('../images/banner-trim-amethyst.webp?v=12.36');--ban-trim-h:14.0%}
-.ramadan-site-banner.is-theme-eid-rosegold{--ban-trim-url:url('../images/banner-trim-rosegold.webp?v=12.36');--ban-trim-h:13.0%}
+.ramadan-site-banner.is-theme-navy{--ban-trim-url:url('../images/banner-trim-navy.webp?v=12.37');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-emerald{--ban-trim-url:url('../images/banner-trim-emerald.webp?v=12.37');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-pearl{--ban-trim-url:url('../images/banner-trim-pearl.webp?v=12.37');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-eid{--ban-trim-url:url('../images/banner-trim-eid.webp?v=12.37');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-ruby{--ban-trim-url:url('../images/banner-trim-ruby.webp?v=12.37');--ban-trim-h:13.5%}
+.ramadan-site-banner.is-theme-lapis{--ban-trim-url:url('../images/banner-trim-lapis.webp?v=12.37');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-bronze{--ban-trim-url:url('../images/banner-trim-bronze.webp?v=12.37');--ban-trim-h:12.5%}
+.ramadan-site-banner.is-theme-sage{--ban-trim-url:url('../images/banner-trim-sage.webp?v=12.37');--ban-trim-h:14.0%}
+.ramadan-site-banner.is-theme-eid-amethyst{--ban-trim-url:url('../images/banner-trim-amethyst.webp?v=12.37');--ban-trim-h:14.0%}
+.ramadan-site-banner.is-theme-eid-rosegold{--ban-trim-url:url('../images/banner-trim-rosegold.webp?v=12.37');--ban-trim-h:13.0%}
 html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .ramadan-site-banner.is-theme-pearl::before, html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .ramadan-site-banner.is-theme-pearl::after, html[data-theme="dark"][data-ramadan-theme="sage_zellige"] .ramadan-site-banner.is-theme-sage::before, html[data-theme="dark"][data-ramadan-theme="sage_zellige"] .ramadan-site-banner.is-theme-sage::after, html[data-theme="dark"][data-ramadan-theme="eid_rosegold"] .ramadan-site-banner.is-theme-eid-rosegold::before, html[data-theme="dark"][data-ramadan-theme="eid_rosegold"] .ramadan-site-banner.is-theme-eid-rosegold::after{opacity:0.42!important;filter:invert(1) sepia(0.6) brightness(0.95)!important}
 @media (max-width:768px){.ramadan-site-banner,.ramadan-site-banner.is-ramadan-callig,.ramadan-site-banner.is-eid-callig{min-height:84px!important}
 .ramadan-site-banner .ram-site-banner-inner,.ramadan-site-banner.is-ramadan-callig .ram-site-banner-inner,.ramadan-site-banner.is-eid-callig .ram-site-banner-inner{padding:15px 22%!important;min-height:84px!important}
@@ -457,7 +457,7 @@ html[data-ramadan-theme]:not([data-theme="dark"]) .filter-pill.active{background
 
 
 /* ==========================================================================
-   v12.36 PRINCIPAL MASTER SEASONAL SYNC (INSIDE @layer nks-overrides!)
+   v12.37 PRINCIPAL MASTER SEASONAL SYNC (INSIDE @layer nks-overrides!)
    1. Enlarged Hanging Moving Ornaments under Header (#seasonal-page-ornaments)
    2. Real Calligraphy Masks (9 languages) + Photorealistic Fireworks & 17. mai Caps
    3. Full 16-Theme Unified Sun Arc + Mosque TV + WCAG 2.2 AAA Light-Theme Contrast
@@ -849,7 +849,7 @@ html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .nav-link {
 }
 
 /* ==========================================================================
-   v12.36 MASTER IN-LAYER CONSOLIDATION (STRICTLY INSIDE @layer nks-overrides!)
+   v12.37 MASTER IN-LAYER CONSOLIDATION (STRICTLY INSIDE @layer nks-overrides!)
    1. All 6 Civic Themes moved INSIDE @layer so they NEVER lose to nks-overrides.css!
    2. WCAG 2.2 AAA (>=7:1) Footer & Header Typography Contrast across ALL 16 Themes
    3. FULL-BOX Sun-Arc Synchronization (.prayer-celestial-strip + #modal-astronomy Solar Box + Mosque TV)
@@ -858,7 +858,7 @@ html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .nav-link {
    ========================================================================== */
 
 /* ==========================================================================
-   v12.36: 6 DISTINCT CIVIC HOLIDAY THEMES + 3D METALLIC ORNAMENTS & FLAGS
+   v12.37: 6 DISTINCT CIVIC HOLIDAY THEMES + 3D METALLIC ORNAMENTS & FLAGS
    ========================================================================== */
 /* 17. mai Model 1: Classic Royal Norwegian Navy & Crimson (15.47:1 AAA) */
 html[data-ramadan-theme="national_17mai"] {
@@ -1481,7 +1481,7 @@ html[data-ramadan-theme] #modal-astronomy .nks-sun-arc-box {
 }
 
 /* --------------------------------------------------------------------------
-   E. v12.36 NEW YEAR "2027" METALLIC BADGE BESIDE BANNER CALLIGRAPHY
+   E. v12.37 NEW YEAR "2027" METALLIC BADGE BESIDE BANNER CALLIGRAPHY
       + LIGHT-CARD GREETING LABEL CONTRAST + ASTRONOMY MOON & AURORA THEME HARMONY
    -------------------------------------------------------------------------- */
 .civic-ny-year-badge {
@@ -1564,7 +1564,7 @@ html[data-ramadan-theme] #modal-astronomy .nks-moon-chip.is-current {
 }
 
 /* --------------------------------------------------------------------------
-   F. v12.36 AUTHORITATIVE HEADER & FOOTER WCAG 2.2 AAA COLOR MATRIX
+   F. v12.37 AUTHORITATIVE HEADER & FOOTER WCAG 2.2 AAA COLOR MATRIX
       Guarantees crystal-clear text, wordmark, buttons, dropdowns & mobile nav
       across ALL 16 seasonal/civic themes in BOTH Light Mode & Dark Mode!
    -------------------------------------------------------------------------- */
@@ -1889,7 +1889,7 @@ html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .site-footer .b
 
 
 /* ==========================================================================
-   v12.36 FULL FIRST-CLASS SEASONAL THEMES (INSIDE @layer nks-overrides!)
+   v12.37 FULL FIRST-CLASS SEASONAL THEMES (INSIDE @layer nks-overrides!)
    1. nordlys_winter — Harstad Arctic Winter & Northern Lights (WCAG 2.2 AAA)
    2. eid_adha_gold  — Eid al-Adha & Dhul Hijjah Royal Emerald-Gold (WCAG 2.2 AAA)
    Includes: Full Page, Sun Arc Observatory, Mosque TV, Banner, Prayer Card,
@@ -1980,7 +1980,7 @@ html[data-ramadan-theme="eid_adha_gold"] .site-header .nav-link.active {
   color: #d1fae5 !important;
 }
 .ramadan-site-banner.is-theme-eid-adha {
-  --ban-trim-url: url('../images/banner-trim-eid.webp?v=12.36');
+  --ban-trim-url: url('../images/banner-trim-eid.webp?v=12.37');
   --ban-trim-h: 11.5%;
   background: radial-gradient(ellipse 62% 135% at 50% 45%, #125c53 0%, #072929 72%, #04191b 100%) !important;
   border-bottom: 2px solid #e3b963 !important;
@@ -2144,7 +2144,7 @@ html[data-ramadan-theme="eid_adha_gold"] .site-footer a {
 
 
 /* ==========================================================================
-   v12.36 THREE DISTINCT HIJRI NEW YEAR THEMES (1449 H) — INSIDE @layer!
+   v12.37 THREE DISTINCT HIJRI NEW YEAR THEMES (1449 H) — INSIDE @layer!
    1. hijri_madinah_olive       — Medina Olive-Cypress & Desert Gold (Dark AAA)
    2. hijri_samarkand_turquoise — Samarkand Peacock-Turquoise & Silver-Gold (Jewel AAA)
    3. hijri_quds_sandstone      — Al-Quds Limestone Sandstone & Burnt Terracotta (Light+Dark AAA)
@@ -2560,6 +2560,342 @@ html[data-ramadan-theme="hijri_quds_sandstone"]:not([data-theme="dark"]) .site-f
 .adm-mob-phone-shell[data-prev-theme="hijri_quds_sandstone"][data-prev-mode="dark"] .amp-prayer-card { background: linear-gradient(165deg, #211109 0%, #3d2113 56%, #26140b 100%) !important; color: #fdf6ec !important; border-color: #f6d58e !important; }
 .adm-mob-phone-shell[data-prev-theme="hijri_quds_sandstone"][data-prev-mode="dark"] .amp-pc-title,
 .adm-mob-phone-shell[data-prev-theme="hijri_quds_sandstone"][data-prev-mode="dark"] .amp-pc-clock { color: #f6d58e !important; }
+
+
+/* ==========================================================================
+   v12.37 BATCH 1 ISLAMIC OCCASION THEMES (6 DISTINCT PALETTES — INSIDE @layer!)
+   A. Al-Isra wal-Mi'raj (27 Rajab):
+      1. isra_aqsa_celestial  — Aqsa Celestial Violet & Metallic Gold (AAA)
+      2. isra_miraj_sapphire  — Mi'raj Starlight Sapphire & Silver-Gold (AAA)
+      3. isra_rock_pearl      — Dome of the Rock Pearl & Gold (Light+Dark AAA)
+   B. Mid-Sha'ban (15 Sha'ban):
+      4. shaban_badr_silver   — Laylat al-Badr Night Teal & Lunar Silver (AAA)
+      5. shaban_breeze_jade   — Sha'ban Royal Jade & Antique Gold (AAA)
+      6. shaban_moonlight_silk— Moonlight Silk Ivory & Bronze (Light+Dark AAA)
+   ========================================================================== */
+
+/* 1. Ramadan-Style Calligraphic Masks & 3D Metallic Emblem Polish */
+.ram-sb-isra-callig-mask,
+.ram-sb-shaban-callig-mask {
+  display: none;
+  flex-shrink: 0;
+  height: clamp(36px, 4.4vw, 54px);
+  max-width: min(72vw, 430px);
+  background: var(--nks-callig-grad, linear-gradient(135deg, #fff9e2 0%, #f5d680 52%, #cf9a32 100%));
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  filter: drop-shadow(0 2px 6px rgba(4, 12, 24, 0.50));
+}
+.ram-sb-isra-callig-mask {
+  aspect-ratio: var(--nks-isra-callig-ar, 7.2);
+  -webkit-mask-image: var(--nks-isra-callig-url);
+  mask-image: var(--nks-isra-callig-url);
+}
+.ram-sb-shaban-callig-mask {
+  aspect-ratio: var(--nks-shaban-callig-ar, 7.2);
+  -webkit-mask-image: var(--nks-shaban-callig-url);
+  mask-image: var(--nks-shaban-callig-url);
+}
+.ramadan-site-banner.is-isra-callig .ram-sb-isra-callig-mask,
+.ramadan-site-banner.is-shaban-callig .ram-sb-shaban-callig-mask { display: inline-block !important; }
+.ramadan-site-banner.is-isra-callig .ram-sb-title,
+.ramadan-site-banner.is-shaban-callig .ram-sb-title {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important;
+}
+.ramadan-site-banner.is-isra-callig .ram-sb-crescent,
+.ramadan-site-banner.is-shaban-callig .ram-sb-crescent {
+  width: clamp(46px, 5.2vw, 62px) !important;
+  height: clamp(46px, 5.2vw, 62px) !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.48)) drop-shadow(0 0 12px rgba(244, 208, 111, 0.36)) !important;
+  animation: nksHijriMedallionFloat 4.6s ease-in-out infinite;
+}
+.adm-mob-phone-shell .amp-banner.is-isra-callig .ram-sb-isra-callig-mask.is-amp-callig,
+.adm-mob-phone-shell .amp-banner.is-shaban-callig .ram-sb-shaban-callig-mask.is-amp-callig {
+  display: inline-block !important;
+  height: 21px !important;
+  max-width: 158px !important;
+}
+@media (max-width: 768px) {
+  .ram-sb-isra-callig-mask, .ram-sb-shaban-callig-mask { height: clamp(28px, 7.2vw, 40px); max-width: min(76vw, 290px); }
+}
+
+/* 2. Custom Properties (Calligraphy Gradients, Sun-Arc Observatory & Mosque TV) */
+html[data-ramadan-theme="isra_aqsa_celestial"] {
+  --nks-callig-grad: linear-gradient(135deg, #fffbe8 0%, #f4d06f 52%, #e9d5ff 100%);
+  --nks-wm-grad: linear-gradient(135deg, #fffbe8 0%, #f4d06f 60%, #d4a438 100%);
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 90%, rgba(244, 208, 111, 0.24) 0%, rgba(26, 13, 46, 0.96) 72%), linear-gradient(180deg, #160a26 0%, #2d1650 58%, #1a0d2e 100%);
+  --nks-sun-arc-border: rgba(244, 208, 111, 0.68);
+  --nks-arc-dome-0: #3d206b; --nks-arc-dome-1: #251242; --nks-arc-dome-2: #140924;
+  --nks-arc-mtn-0: #4c2782; --nks-arc-mtn-1: #1d0d36; --nks-arc-sub-fill: #120821;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #371b61 0%, #180b2b 68%, #0f061c 100%);
+  --mtv-head-bg: #160a26; --mtv-head-ink: #f8e4a8; --mtv-border: rgba(244, 208, 111, 0.62);
+}
+html[data-ramadan-theme="isra_miraj_sapphire"] {
+  --nks-callig-grad: linear-gradient(135deg, #ffffff 0%, #f8e4a8 50%, #bae6fd 100%);
+  --nks-wm-grad: linear-gradient(135deg, #ffffff 0%, #bae6fd 52%, #f4d06f 100%);
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 88%, rgba(186, 230, 253, 0.24) 0%, rgba(7, 20, 48, 0.96) 72%), linear-gradient(180deg, #071430 0%, #0e2a5c 56%, #091d42 100%);
+  --nks-sun-arc-border: rgba(186, 230, 253, 0.66);
+  --nks-arc-dome-0: #153c7d; --nks-arc-dome-1: #0c2552; --nks-arc-dome-2: #06132b;
+  --nks-arc-mtn-0: #1c4994; --nks-arc-mtn-1: #091b3d; --nks-arc-sub-fill: #051024;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #123570 0%, #081838 68%, #040d21 100%);
+  --mtv-head-bg: #071430; --mtv-head-ink: #f8e4a8; --mtv-border: rgba(186, 230, 253, 0.60);
+}
+html[data-ramadan-theme="isra_rock_pearl"]:not([data-theme="dark"]) {
+  --nks-callig-grad: linear-gradient(135deg, #191b38 0%, #4b2d73 52%, #9e6c14 100%);
+  --nks-wm-grad: linear-gradient(135deg, #191b38 0%, #4b2d73 55%, #9e6c14 100%);
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 90%, rgba(158, 108, 20, 0.20) 0%, rgba(252, 249, 242, 0.98) 74%), linear-gradient(180deg, #fcf9f2 0%, #ece0c7 100%);
+  --nks-sun-arc-border: rgba(158, 108, 20, 0.58); --nks-sun-arc-ink: #191b38; --nks-pcs-alt-ink: #191b38;
+  --nks-arc-dome-0: #fcf9f2; --nks-arc-dome-1: #f0e4cc; --nks-arc-dome-2: #e2d1b1;
+  --nks-arc-mtn-0: #bda274; --nks-arc-mtn-1: #82612b; --nks-arc-sub-fill: #e3d3b4;
+  --nks-arc-tick: #3b2a54; --nks-arc-horizon: rgba(25, 27, 56, 0.55); --nks-arc-text: #191b38;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #fcf9f2 0%, #f1e5ce 70%, #e4d3b3 100%);
+  --mtv-head-bg: #f1e5ce; --mtv-head-ink: #191b38; --mtv-border: rgba(158, 108, 20, 0.55);
+}
+html[data-theme="dark"][data-ramadan-theme="isra_rock_pearl"] {
+  --nks-callig-grad: linear-gradient(135deg, #fffbe8 0%, #f6dc92 55%, #d6a944 100%);
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 90%, rgba(246, 220, 146, 0.22) 0%, rgba(22, 18, 36, 0.96) 72%), linear-gradient(180deg, #161224 0%, #282040 58%, #19142b 100%);
+  --nks-sun-arc-border: rgba(246, 220, 146, 0.65);
+  --mtv-bg: radial-gradient(circle at 50% 0%, #30264d 0%, #161224 68%, #0e0b17 100%);
+  --mtv-head-bg: #161224; --mtv-head-ink: #f6dc92; --mtv-border: rgba(246, 220, 146, 0.60);
+}
+html[data-ramadan-theme="shaban_badr_silver"] {
+  --nks-callig-grad: linear-gradient(135deg, #ffffff 0%, #e2eef5 52%, #f2d894 100%);
+  --nks-wm-grad: linear-gradient(135deg, #ffffff 0%, #e2eef5 55%, #f2d894 100%);
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 88%, rgba(226, 238, 245, 0.22) 0%, rgba(11, 33, 38, 0.96) 72%), linear-gradient(180deg, #091a1f 0%, #133942 56%, #0b2126 100%);
+  --nks-sun-arc-border: rgba(226, 238, 245, 0.64);
+  --nks-arc-dome-0: #1b4d59; --nks-arc-dome-1: #10323a; --nks-arc-dome-2: #08191e;
+  --nks-arc-mtn-0: #225c6b; --nks-arc-mtn-1: #0c242b; --nks-arc-sub-fill: #07161a;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #17444f 0%, #0b2126 68%, #061317 100%);
+  --mtv-head-bg: #091a1f; --mtv-head-ink: #f2d894; --mtv-border: rgba(226, 238, 245, 0.58);
+}
+html[data-ramadan-theme="shaban_breeze_jade"] {
+  --nks-callig-grad: linear-gradient(135deg, #fffbe8 0%, #ecd080 54%, #d1fae5 100%);
+  --nks-wm-grad: linear-gradient(135deg, #fffbe8 0%, #ecd080 58%, #a7f3d0 100%);
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 88%, rgba(236, 208, 128, 0.24) 0%, rgba(13, 38, 30, 0.96) 72%), linear-gradient(180deg, #0b1f18 0%, #174334 56%, #0d261e 100%);
+  --nks-sun-arc-border: rgba(236, 208, 128, 0.66);
+  --nks-arc-dome-0: #205946; --nks-arc-dome-1: #13382c; --nks-arc-dome-2: #0a1c16;
+  --nks-arc-mtn-0: #266b54; --nks-arc-mtn-1: #0e2b21; --nks-arc-sub-fill: #081712;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #1d5240 0%, #0d261e 68%, #071712 100%);
+  --mtv-head-bg: #0b1f18; --mtv-head-ink: #ecd080; --mtv-border: rgba(236, 208, 128, 0.60);
+}
+html[data-ramadan-theme="shaban_moonlight_silk"]:not([data-theme="dark"]) {
+  --nks-callig-grad: linear-gradient(135deg, #12262e 0%, #234957 52%, #7d5b24 100%);
+  --nks-wm-grad: linear-gradient(135deg, #12262e 0%, #234957 55%, #7d5b24 100%);
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 90%, rgba(125, 91, 36, 0.16) 0%, rgba(248, 250, 248, 0.98) 74%), linear-gradient(180deg, #f8faf8 0%, #e1eaec 100%);
+  --nks-sun-arc-border: rgba(125, 91, 36, 0.55); --nks-sun-arc-ink: #12262e; --nks-pcs-alt-ink: #12262e;
+  --nks-arc-dome-0: #f8faf8; --nks-arc-dome-1: #e8eff0; --nks-arc-dome-2: #d6e2e5;
+  --nks-arc-mtn-0: #9cb3ba; --nks-arc-mtn-1: #5a747d; --nks-arc-sub-fill: #d8e4e7;
+  --nks-arc-tick: #234957; --nks-arc-horizon: rgba(18, 38, 46, 0.55); --nks-arc-text: #12262e;
+  --mtv-bg: radial-gradient(circle at 50% 0%, #f8faf8 0%, #e7eef0 70%, #d8e3e6 100%);
+  --mtv-head-bg: #e7eef0; --mtv-head-ink: #12262e; --mtv-border: rgba(125, 91, 36, 0.55);
+}
+html[data-theme="dark"][data-ramadan-theme="shaban_moonlight_silk"] {
+  --nks-callig-grad: linear-gradient(135deg, #ffffff 0%, #e2eef5 54%, #f2d894 100%);
+  --nks-sun-arc-bg: radial-gradient(ellipse at 50% 90%, rgba(226, 238, 245, 0.22) 0%, rgba(13, 26, 32, 0.96) 72%), linear-gradient(180deg, #0d1a20 0%, #19303b 58%, #0f1f26 100%);
+  --nks-sun-arc-border: rgba(242, 216, 148, 0.62);
+  --mtv-bg: radial-gradient(circle at 50% 0%, #1e3b47 0%, #0d1a20 68%, #081014 100%);
+  --mtv-head-bg: #0d1a20; --mtv-head-ink: #f2d894; --mtv-border: rgba(242, 216, 148, 0.58);
+}
+
+/* 3. Headers & Navigation (All 6 Palettes — Light & Dark AAA) */
+html[data-ramadan-theme="isra_aqsa_celestial"] .site-header,
+html[data-theme="dark"][data-ramadan-theme="isra_aqsa_celestial"] .site-header { background: linear-gradient(135deg, #160a26 0%, #2d1650 54%, #391c63 100%) !important; border-bottom: 2px solid #f4d06f !important; }
+html[data-ramadan-theme="isra_miraj_sapphire"] .site-header,
+html[data-theme="dark"][data-ramadan-theme="isra_miraj_sapphire"] .site-header { background: linear-gradient(135deg, #071430 0%, #0e2a5c 54%, #143978 100%) !important; border-bottom: 2px solid #bae6fd !important; }
+html[data-ramadan-theme="isra_rock_pearl"]:not([data-theme="dark"]) .site-header { background: linear-gradient(135deg, #fcf9f2 0%, #f2e8d4 54%, #e7d8bc 100%) !important; border-bottom: 2px solid #9e6c14 !important; }
+html[data-theme="dark"][data-ramadan-theme="isra_rock_pearl"] .site-header { background: linear-gradient(135deg, #161224 0%, #282040 54%, #322852 100%) !important; border-bottom: 2px solid #f6dc92 !important; }
+html[data-ramadan-theme="shaban_badr_silver"] .site-header,
+html[data-theme="dark"][data-ramadan-theme="shaban_badr_silver"] .site-header { background: linear-gradient(135deg, #091a1f 0%, #133942 54%, #194854 100%) !important; border-bottom: 2px solid #e2eef5 !important; }
+html[data-ramadan-theme="shaban_breeze_jade"] .site-header,
+html[data-theme="dark"][data-ramadan-theme="shaban_breeze_jade"] .site-header { background: linear-gradient(135deg, #0b1f18 0%, #174334 54%, #1f5744 100%) !important; border-bottom: 2px solid #ecd080 !important; }
+html[data-ramadan-theme="shaban_moonlight_silk"]:not([data-theme="dark"]) .site-header { background: linear-gradient(135deg, #f8faf8 0%, #eaeff0 54%, #dce6e8 100%) !important; border-bottom: 2px solid #7d5b24 !important; }
+html[data-theme="dark"][data-ramadan-theme="shaban_moonlight_silk"] .site-header { background: linear-gradient(135deg, #0d1a20 0%, #19303b 54%, #203d4a 100%) !important; border-bottom: 2px solid #f2d894 !important; }
+
+html[data-ramadan-theme="isra_aqsa_celestial"] .site-header .nav-link,
+html[data-ramadan-theme="isra_aqsa_celestial"] .site-header .brand-sub,
+html[data-ramadan-theme="isra_aqsa_celestial"] .site-header .lang-select,
+html[data-ramadan-theme="isra_miraj_sapphire"] .site-header .nav-link,
+html[data-ramadan-theme="isra_miraj_sapphire"] .site-header .brand-sub,
+html[data-ramadan-theme="isra_miraj_sapphire"] .site-header .lang-select,
+html[data-theme="dark"][data-ramadan-theme="isra_rock_pearl"] .site-header .nav-link,
+html[data-theme="dark"][data-ramadan-theme="isra_rock_pearl"] .site-header .brand-sub,
+html[data-theme="dark"][data-ramadan-theme="isra_rock_pearl"] .site-header .lang-select,
+html[data-ramadan-theme="shaban_badr_silver"] .site-header .nav-link,
+html[data-ramadan-theme="shaban_badr_silver"] .site-header .brand-sub,
+html[data-ramadan-theme="shaban_badr_silver"] .site-header .lang-select,
+html[data-ramadan-theme="shaban_breeze_jade"] .site-header .nav-link,
+html[data-ramadan-theme="shaban_breeze_jade"] .site-header .brand-sub,
+html[data-ramadan-theme="shaban_breeze_jade"] .site-header .lang-select,
+html[data-theme="dark"][data-ramadan-theme="shaban_moonlight_silk"] .site-header .nav-link,
+html[data-theme="dark"][data-ramadan-theme="shaban_moonlight_silk"] .site-header .brand-sub,
+html[data-theme="dark"][data-ramadan-theme="shaban_moonlight_silk"] .site-header .lang-select { color: #f8fafc !important; }
+
+html[data-ramadan-theme="isra_rock_pearl"]:not([data-theme="dark"]) .site-header .nav-link,
+html[data-ramadan-theme="isra_rock_pearl"]:not([data-theme="dark"]) .site-header .brand-sub,
+html[data-ramadan-theme="isra_rock_pearl"]:not([data-theme="dark"]) .site-header .lang-select,
+html[data-ramadan-theme="isra_rock_pearl"]:not([data-theme="dark"]) .site-header .mobile-nav-toggle { color: #191b38 !important; }
+
+html[data-ramadan-theme="shaban_moonlight_silk"]:not([data-theme="dark"]) .site-header .nav-link,
+html[data-ramadan-theme="shaban_moonlight_silk"]:not([data-theme="dark"]) .site-header .brand-sub,
+html[data-ramadan-theme="shaban_moonlight_silk"]:not([data-theme="dark"]) .site-header .lang-select,
+html[data-ramadan-theme="shaban_moonlight_silk"]:not([data-theme="dark"]) .site-header .mobile-nav-toggle { color: #12262e !important; }
+
+/* 4. Ceremonial Banners (All 6 Palettes) */
+.ramadan-site-banner.is-theme-isra-aqsa { background: radial-gradient(ellipse 62% 145% at 50% 45%, #3c1f6b 0%, #1d0e36 70%, #130824 100%) !important; border-bottom: 2px solid #f4d06f !important; color: #fdf8ff !important; }
+.ramadan-site-banner.is-theme-isra-miraj { background: radial-gradient(ellipse 62% 145% at 50% 45%, #163d7d 0%, #0b1e46 70%, #06122b 100%) !important; border-bottom: 2px solid #bae6fd !important; color: #f0f9ff !important; }
+html:not([data-theme="dark"]) .ramadan-site-banner.is-theme-isra-rock { background: radial-gradient(ellipse 65% 140% at 50% 50%, #fffdf8 0%, #f2e8d4 68%, #e4d4b4 100%) !important; border-bottom: 2px solid #9e6c14 !important; color: #191b38 !important; }
+html:not([data-theme="dark"]) .ramadan-site-banner.is-theme-isra-rock .ram-sb-cap { filter: sepia(0.85) hue-rotate(-8deg) brightness(0.62) contrast(1.25) !important; opacity: 0.72 !important; }
+html[data-theme="dark"] .ramadan-site-banner.is-theme-isra-rock { background: radial-gradient(ellipse 62% 145% at 50% 45%, #342954 0%, #1b162e 70%, #120e1f 100%) !important; border-bottom: 2px solid #f6dc92 !important; color: #faf6ff !important; }
+
+.ramadan-site-banner.is-theme-shaban-badr { background: radial-gradient(ellipse 62% 145% at 50% 45%, #1c4e59 0%, #0d262c 70%, #08181c 100%) !important; border-bottom: 2px solid #e2eef5 !important; color: #f0f9ff !important; }
+.ramadan-site-banner.is-theme-shaban-breeze { background: radial-gradient(ellipse 62% 145% at 50% 45%, #205c48 0%, #0f2c22 70%, #091c15 100%) !important; border-bottom: 2px solid #ecd080 !important; color: #f2fbf7 !important; }
+html:not([data-theme="dark"]) .ramadan-site-banner.is-theme-shaban-moonlight { background: radial-gradient(ellipse 65% 140% at 50% 50%, #ffffff 0%, #eaeff0 68%, #dae5e8 100%) !important; border-bottom: 2px solid #7d5b24 !important; color: #12262e !important; }
+html:not([data-theme="dark"]) .ramadan-site-banner.is-theme-shaban-moonlight .ram-sb-cap { filter: brightness(0.45) contrast(1.25) !important; opacity: 0.58 !important; }
+html[data-theme="dark"] .ramadan-site-banner.is-theme-shaban-moonlight { background: radial-gradient(ellipse 62% 145% at 50% 45%, #22404d 0%, #102029 70%, #09141a 100%) !important; border-bottom: 2px solid #f2d894 !important; color: #f2f8fa !important; }
+
+/* 5. Prayer Cards, Rows & Footers (All 6 Palettes — Light & Dark AAA) */
+html[data-ramadan-theme="isra_aqsa_celestial"] .prayer-card,
+html[data-theme="dark"][data-ramadan-theme="isra_aqsa_celestial"] .prayer-card { background: radial-gradient(circle at 50% 0%, rgba(244,208,111,0.22) 0%, transparent 62%), linear-gradient(165deg, #160a26 0%, #2d1650 54%, #1a0d2e 100%) !important; border: 1.8px solid #f4d06f !important; color: #fdf8ff !important; }
+html[data-ramadan-theme="isra_miraj_sapphire"] .prayer-card,
+html[data-theme="dark"][data-ramadan-theme="isra_miraj_sapphire"] .prayer-card { background: radial-gradient(circle at 50% 0%, rgba(186,230,253,0.22) 0%, transparent 64%), linear-gradient(165deg, #071430 0%, #0e2a5c 54%, #091d42 100%) !important; border: 1.8px solid #bae6fd !important; color: #f0f9ff !important; }
+html[data-ramadan-theme="isra_rock_pearl"]:not([data-theme="dark"]) .prayer-card { background: linear-gradient(165deg, #fffdf8 0%, #f5ecd9 56%, #ebdcb8 100%) !important; border: 1.8px solid #9e6c14 !important; color: #191b38 !important; }
+html[data-theme="dark"][data-ramadan-theme="isra_rock_pearl"] .prayer-card { background: linear-gradient(165deg, #161224 0%, #282040 54%, #19142b 100%) !important; border: 1.8px solid #f6dc92 !important; color: #faf6ff !important; }
+
+html[data-ramadan-theme="shaban_badr_silver"] .prayer-card,
+html[data-theme="dark"][data-ramadan-theme="shaban_badr_silver"] .prayer-card { background: radial-gradient(circle at 50% 0%, rgba(226,238,245,0.20) 0%, transparent 62%), linear-gradient(165deg, #091a1f 0%, #133942 54%, #0b2126 100%) !important; border: 1.8px solid #e2eef5 !important; color: #f0f9ff !important; }
+html[data-ramadan-theme="shaban_breeze_jade"] .prayer-card,
+html[data-theme="dark"][data-ramadan-theme="shaban_breeze_jade"] .prayer-card { background: radial-gradient(circle at 50% 0%, rgba(236,208,128,0.22) 0%, transparent 62%), linear-gradient(165deg, #0b1f18 0%, #174334 54%, #0d261e 100%) !important; border: 1.8px solid #ecd080 !important; color: #f2fbf7 !important; }
+html[data-ramadan-theme="shaban_moonlight_silk"]:not([data-theme="dark"]) .prayer-card { background: linear-gradient(165deg, #ffffff 0%, #edf2f3 56%, #dde7ea 100%) !important; border: 1.8px solid #7d5b24 !important; color: #12262e !important; }
+html[data-theme="dark"][data-ramadan-theme="shaban_moonlight_silk"] .prayer-card { background: linear-gradient(165deg, #0d1a20 0%, #19303b 54%, #0f1f26 100%) !important; border: 1.8px solid #f2d894 !important; color: #f2f8fa !important; }
+
+html[data-ramadan-theme="isra_aqsa_celestial"] .prayer-card .prayer-title,
+html[data-ramadan-theme="isra_miraj_sapphire"] .prayer-card .prayer-title,
+html[data-theme="dark"][data-ramadan-theme="isra_rock_pearl"] .prayer-card .prayer-title,
+html[data-ramadan-theme="shaban_badr_silver"] .prayer-card .prayer-title,
+html[data-ramadan-theme="shaban_breeze_jade"] .prayer-card .prayer-title,
+html[data-theme="dark"][data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .prayer-title { color: #f8e4a8 !important; }
+
+html[data-ramadan-theme="isra_rock_pearl"]:not([data-theme="dark"]) .prayer-card .prayer-title,
+html[data-ramadan-theme="isra_rock_pearl"]:not([data-theme="dark"]) .prayer-card .prayer-date,
+html[data-ramadan-theme="isra_rock_pearl"]:not([data-theme="dark"]) .prayer-card .hijri-date { color: #191b38 !important; }
+html[data-ramadan-theme="shaban_moonlight_silk"]:not([data-theme="dark"]) .prayer-card .prayer-title,
+html[data-ramadan-theme="shaban_moonlight_silk"]:not([data-theme="dark"]) .prayer-card .prayer-date,
+html[data-ramadan-theme="shaban_moonlight_silk"]:not([data-theme="dark"]) .prayer-card .hijri-date { color: #12262e !important; }
+
+html[data-ramadan-theme="isra_aqsa_celestial"] .prayer-card .prayer-row,
+html[data-ramadan-theme="isra_miraj_sapphire"] .prayer-card .prayer-row,
+html[data-theme="dark"][data-ramadan-theme="isra_rock_pearl"] .prayer-card .prayer-row,
+html[data-ramadan-theme="shaban_badr_silver"] .prayer-card .prayer-row,
+html[data-ramadan-theme="shaban_breeze_jade"] .prayer-card .prayer-row,
+html[data-theme="dark"][data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .prayer-row { background: rgba(255,255,255,0.07) !important; border-color: rgba(244,208,111,0.28) !important; color: #f8fafc !important; }
+html[data-ramadan-theme="isra_rock_pearl"]:not([data-theme="dark"]) .prayer-card .prayer-row { background: rgba(255,253,248,0.82) !important; border-color: rgba(158,108,20,0.34) !important; color: #191b38 !important; }
+html[data-ramadan-theme="shaban_moonlight_silk"]:not([data-theme="dark"]) .prayer-card .prayer-row { background: rgba(255,255,255,0.84) !important; border-color: rgba(125,91,36,0.32) !important; color: #12262e !important; }
+
+html[data-ramadan-theme="isra_aqsa_celestial"] .site-footer,
+html[data-theme="dark"][data-ramadan-theme="isra_aqsa_celestial"] .site-footer { background: linear-gradient(160deg, #130821 0%, #2a144a 58%, #160a26 100%) !important; border-top: 2px solid #f4d06f !important; color: #fdf8ff !important; }
+html[data-ramadan-theme="isra_miraj_sapphire"] .site-footer,
+html[data-theme="dark"][data-ramadan-theme="isra_miraj_sapphire"] .site-footer { background: linear-gradient(160deg, #051026 0%, #0d2754 58%, #071430 100%) !important; border-top: 2px solid #bae6fd !important; color: #f0f9ff !important; }
+html[data-ramadan-theme="isra_rock_pearl"]:not([data-theme="dark"]) .site-footer { background: linear-gradient(160deg, #f4ebda 0%, #eadbc0 58%, #e0cda8 100%) !important; border-top: 2px solid #9e6c14 !important; color: #191b38 !important; }
+html[data-theme="dark"][data-ramadan-theme="isra_rock_pearl"] .site-footer { background: linear-gradient(160deg, #130f1f 0%, #261e3d 58%, #161224 100%) !important; border-top: 2px solid #f6dc92 !important; color: #faf6ff !important; }
+html[data-ramadan-theme="shaban_badr_silver"] .site-footer,
+html[data-theme="dark"][data-ramadan-theme="shaban_badr_silver"] .site-footer { background: linear-gradient(160deg, #07151a 0%, #12363e 58%, #091a1f 100%) !important; border-top: 2px solid #e2eef5 !important; color: #f0f9ff !important; }
+html[data-ramadan-theme="shaban_breeze_jade"] .site-footer,
+html[data-theme="dark"][data-ramadan-theme="shaban_breeze_jade"] .site-footer { background: linear-gradient(160deg, #081812 0%, #153e30 58%, #0b1f18 100%) !important; border-top: 2px solid #ecd080 !important; color: #f2fbf7 !important; }
+html[data-ramadan-theme="shaban_moonlight_silk"]:not([data-theme="dark"]) .site-footer { background: linear-gradient(160deg, #eef3f4 0%, #e1eaec 58%, #d4e0e3 100%) !important; border-top: 2px solid #7d5b24 !important; color: #12262e !important; }
+html[data-theme="dark"][data-ramadan-theme="shaban_moonlight_silk"] .site-footer { background: linear-gradient(160deg, #0a151a 0%, #172d38 58%, #0d1a20 100%) !important; border-top: 2px solid #f2d894 !important; color: #f2f8fa !important; }
+
+html[data-ramadan-theme="isra_aqsa_celestial"] .site-footer h4,
+html[data-ramadan-theme="isra_miraj_sapphire"] .site-footer h4,
+html[data-theme="dark"][data-ramadan-theme="isra_rock_pearl"] .site-footer h4,
+html[data-ramadan-theme="shaban_badr_silver"] .site-footer h4,
+html[data-ramadan-theme="shaban_breeze_jade"] .site-footer h4,
+html[data-theme="dark"][data-ramadan-theme="shaban_moonlight_silk"] .site-footer h4 { color: #f8e4a8 !important; }
+
+html[data-ramadan-theme="isra_aqsa_celestial"] .site-footer .footer-link-btn,
+html[data-ramadan-theme="isra_aqsa_celestial"] .site-footer p,
+html[data-ramadan-theme="isra_aqsa_celestial"] .site-footer a,
+html[data-ramadan-theme="isra_miraj_sapphire"] .site-footer .footer-link-btn,
+html[data-ramadan-theme="isra_miraj_sapphire"] .site-footer p,
+html[data-ramadan-theme="isra_miraj_sapphire"] .site-footer a,
+html[data-theme="dark"][data-ramadan-theme="isra_rock_pearl"] .site-footer .footer-link-btn,
+html[data-theme="dark"][data-ramadan-theme="isra_rock_pearl"] .site-footer p,
+html[data-theme="dark"][data-ramadan-theme="isra_rock_pearl"] .site-footer a,
+html[data-ramadan-theme="shaban_badr_silver"] .site-footer .footer-link-btn,
+html[data-ramadan-theme="shaban_badr_silver"] .site-footer p,
+html[data-ramadan-theme="shaban_badr_silver"] .site-footer a,
+html[data-ramadan-theme="shaban_breeze_jade"] .site-footer .footer-link-btn,
+html[data-ramadan-theme="shaban_breeze_jade"] .site-footer p,
+html[data-ramadan-theme="shaban_breeze_jade"] .site-footer a,
+html[data-theme="dark"][data-ramadan-theme="shaban_moonlight_silk"] .site-footer .footer-link-btn,
+html[data-theme="dark"][data-ramadan-theme="shaban_moonlight_silk"] .site-footer p,
+html[data-theme="dark"][data-ramadan-theme="shaban_moonlight_silk"] .site-footer a { color: #f4f6f8 !important; }
+
+html[data-ramadan-theme="isra_rock_pearl"]:not([data-theme="dark"]) .site-footer h4,
+html[data-ramadan-theme="isra_rock_pearl"]:not([data-theme="dark"]) .site-footer .footer-link-btn,
+html[data-ramadan-theme="isra_rock_pearl"]:not([data-theme="dark"]) .site-footer p,
+html[data-ramadan-theme="isra_rock_pearl"]:not([data-theme="dark"]) .site-footer a { color: #191b38 !important; }
+html[data-ramadan-theme="shaban_moonlight_silk"]:not([data-theme="dark"]) .site-footer h4,
+html[data-ramadan-theme="shaban_moonlight_silk"]:not([data-theme="dark"]) .site-footer .footer-link-btn,
+html[data-ramadan-theme="shaban_moonlight_silk"]:not([data-theme="dark"]) .site-footer p,
+html[data-ramadan-theme="shaban_moonlight_silk"]:not([data-theme="dark"]) .site-footer a { color: #12262e !important; }
+
+@media (max-width: 960px) {
+  html[data-ramadan-theme="isra_aqsa_celestial"] .site-header .main-nav { background: #1a0d2e !important; }
+  html[data-ramadan-theme="isra_miraj_sapphire"] .site-header .main-nav { background: #071430 !important; }
+  html[data-ramadan-theme="isra_rock_pearl"]:not([data-theme="dark"]) .site-header .main-nav { background: #f5ecd9 !important; }
+  html[data-theme="dark"][data-ramadan-theme="isra_rock_pearl"] .site-header .main-nav { background: #161224 !important; }
+  html[data-ramadan-theme="shaban_badr_silver"] .site-header .main-nav { background: #0b2126 !important; }
+  html[data-ramadan-theme="shaban_breeze_jade"] .site-header .main-nav { background: #0d261e !important; }
+  html[data-ramadan-theme="shaban_moonlight_silk"]:not([data-theme="dark"]) .site-header .main-nav { background: #eaeff0 !important; }
+  html[data-theme="dark"][data-ramadan-theme="shaban_moonlight_silk"] .site-header .main-nav { background: #0d1a20 !important; }
+}
+
+/* 6. Admin Mobile Phone Simulator Live Preview (All 6 Palettes!) */
+.adm-mob-phone-shell[data-prev-theme="isra_aqsa_celestial"] .amp-header,
+.adm-mob-phone-shell[data-prev-theme="isra_aqsa_celestial"] .amp-footer,
+.adm-mob-phone-shell[data-prev-theme="isra_aqsa_celestial"] .amp-prayer-card { background: linear-gradient(155deg, #160a26, #2d1650) !important; color: #fdf8ff !important; border-color: #f4d06f !important; }
+.adm-mob-phone-shell[data-prev-theme="isra_aqsa_celestial"] .amp-banner { background: radial-gradient(ellipse 62% 145% at 50% 45%, #3c1f6b, #160a26) !important; color: #f4d06f !important; border-color: #f4d06f !important; }
+
+.adm-mob-phone-shell[data-prev-theme="isra_miraj_sapphire"] .amp-header,
+.adm-mob-phone-shell[data-prev-theme="isra_miraj_sapphire"] .amp-footer,
+.adm-mob-phone-shell[data-prev-theme="isra_miraj_sapphire"] .amp-prayer-card { background: linear-gradient(155deg, #071430, #0e2a5c) !important; color: #f0f9ff !important; border-color: #bae6fd !important; }
+.adm-mob-phone-shell[data-prev-theme="isra_miraj_sapphire"] .amp-banner { background: radial-gradient(ellipse 62% 145% at 50% 45%, #163d7d, #071430) !important; color: #f8e4a8 !important; border-color: #bae6fd !important; }
+
+.adm-mob-phone-shell[data-prev-theme="isra_rock_pearl"][data-prev-mode="light"] .amp-header,
+.adm-mob-phone-shell[data-prev-theme="isra_rock_pearl"][data-prev-mode="light"] .amp-footer,
+.adm-mob-phone-shell[data-prev-theme="isra_rock_pearl"][data-prev-mode="light"] .amp-prayer-card,
+.adm-mob-phone-shell[data-prev-theme="isra_rock_pearl"][data-prev-mode="light"] .amp-banner { background: linear-gradient(155deg, #fcf9f2, #ecdcb8) !important; color: #191b38 !important; border-color: #9e6c14 !important; }
+.adm-mob-phone-shell[data-prev-theme="isra_rock_pearl"][data-prev-mode="light"] .amp-banner .ram-sb-isra-callig-mask { background: linear-gradient(135deg, #191b38, #4b2d73, #9e6c14) !important; }
+.adm-mob-phone-shell[data-prev-theme="isra_rock_pearl"][data-prev-mode="dark"] .amp-header,
+.adm-mob-phone-shell[data-prev-theme="isra_rock_pearl"][data-prev-mode="dark"] .amp-footer,
+.adm-mob-phone-shell[data-prev-theme="isra_rock_pearl"][data-prev-mode="dark"] .amp-prayer-card,
+.adm-mob-phone-shell[data-prev-theme="isra_rock_pearl"][data-prev-mode="dark"] .amp-banner { background: linear-gradient(155deg, #161224, #282040) !important; color: #faf6ff !important; border-color: #f6dc92 !important; }
+
+.adm-mob-phone-shell[data-prev-theme="shaban_badr_silver"] .amp-header,
+.adm-mob-phone-shell[data-prev-theme="shaban_badr_silver"] .amp-footer,
+.adm-mob-phone-shell[data-prev-theme="shaban_badr_silver"] .amp-prayer-card { background: linear-gradient(155deg, #091a1f, #133942) !important; color: #f0f9ff !important; border-color: #e2eef5 !important; }
+.adm-mob-phone-shell[data-prev-theme="shaban_badr_silver"] .amp-banner { background: radial-gradient(ellipse 62% 145% at 50% 45%, #1c4e59, #091a1f) !important; color: #f2d894 !important; border-color: #e2eef5 !important; }
+
+.adm-mob-phone-shell[data-prev-theme="shaban_breeze_jade"] .amp-header,
+.adm-mob-phone-shell[data-prev-theme="shaban_breeze_jade"] .amp-footer,
+.adm-mob-phone-shell[data-prev-theme="shaban_breeze_jade"] .amp-prayer-card { background: linear-gradient(155deg, #0b1f18, #174334) !important; color: #f2fbf7 !important; border-color: #ecd080 !important; }
+.adm-mob-phone-shell[data-prev-theme="shaban_breeze_jade"] .amp-banner { background: radial-gradient(ellipse 62% 145% at 50% 45%, #205c48, #0b1f18) !important; color: #ecd080 !important; border-color: #ecd080 !important; }
+
+.adm-mob-phone-shell[data-prev-theme="shaban_moonlight_silk"][data-prev-mode="light"] .amp-header,
+.adm-mob-phone-shell[data-prev-theme="shaban_moonlight_silk"][data-prev-mode="light"] .amp-footer,
+.adm-mob-phone-shell[data-prev-theme="shaban_moonlight_silk"][data-prev-mode="light"] .amp-prayer-card,
+.adm-mob-phone-shell[data-prev-theme="shaban_moonlight_silk"][data-prev-mode="light"] .amp-banner { background: linear-gradient(155deg, #f8faf8, #dce6e8) !important; color: #12262e !important; border-color: #7d5b24 !important; }
+.adm-mob-phone-shell[data-prev-theme="shaban_moonlight_silk"][data-prev-mode="light"] .amp-banner .ram-sb-shaban-callig-mask { background: linear-gradient(135deg, #12262e, #234957, #7d5b24) !important; }
+.adm-mob-phone-shell[data-prev-theme="shaban_moonlight_silk"][data-prev-mode="dark"] .amp-header,
+.adm-mob-phone-shell[data-prev-theme="shaban_moonlight_silk"][data-prev-mode="dark"] .amp-footer,
+.adm-mob-phone-shell[data-prev-theme="shaban_moonlight_silk"][data-prev-mode="dark"] .amp-prayer-card,
+.adm-mob-phone-shell[data-prev-theme="shaban_moonlight_silk"][data-prev-mode="dark"] .amp-banner { background: linear-gradient(155deg, #0d1a20, #19303b) !important; color: #f2f8fa !important; border-color: #f2d894 !important; }
 
 }
 
