@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "12.33";
+  window.__NKS_VER_AUTH = "12.34";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -2675,8 +2675,9 @@
     if (status === "synced") _admSyncState.lastSavedAt = Date.now();
     if (scopeLbl) _admSyncState.lastScope = scopeLbl;
     window.__NKS_SYNC_STATE = getAdminSyncState();
-    if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.updatePerfChip === "function") {
-      try { window.__NKS_ADM_UI.updatePerfChip(getLang()); } catch {}
+    if (window.__NKS_ADM_UI) {
+      if (typeof window.__NKS_ADM_UI.updatePerfChip === "function") { try { window.__NKS_ADM_UI.updatePerfChip(getLang()); } catch {} }
+      if (typeof window.__NKS_ADM_UI.syncStickySaveBar === "function") { try { window.__NKS_ADM_UI.syncStickySaveBar(); } catch {} }
     }
   }
   function getAdminConflictNotice() {
@@ -2703,14 +2704,16 @@
 
   function markAdminDirty() {
     _admFormDirty = true;
-    if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.updatePerfChip === "function") {
-      try { window.__NKS_ADM_UI.updatePerfChip(getLang()); } catch {}
+    if (window.__NKS_ADM_UI) {
+      if (typeof window.__NKS_ADM_UI.updatePerfChip === "function") { try { window.__NKS_ADM_UI.updatePerfChip(getLang()); } catch {} }
+      if (typeof window.__NKS_ADM_UI.syncStickySaveBar === "function") { try { window.__NKS_ADM_UI.syncStickySaveBar(); } catch {} }
     }
   }
   function clearAdminDirty() {
     _admFormDirty = false;
-    if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.updatePerfChip === "function") {
-      try { window.__NKS_ADM_UI.updatePerfChip(getLang()); } catch {}
+    if (window.__NKS_ADM_UI) {
+      if (typeof window.__NKS_ADM_UI.updatePerfChip === "function") { try { window.__NKS_ADM_UI.updatePerfChip(getLang()); } catch {} }
+      if (typeof window.__NKS_ADM_UI.syncStickySaveBar === "function") { try { window.__NKS_ADM_UI.syncStickySaveBar(); } catch {} }
     }
   }
   function isAdminFormDirty() {
@@ -2825,8 +2828,112 @@
     return { ok: migrated > 0 || failed === 0, migrated, failed, freedKb };
   }
 
+  const NKS_SNAP_KEY = "nks_admin_snapshots_v1";
+  const NKS_SNAP_MAX = 5;
+  let _lastAutoSnapAt = 0;
+
+  function _stripHeavyDataUrls(obj) {
+    try {
+      const clone = JSON.parse(JSON.stringify(obj));
+      const cleanStr = (v) => (typeof v === "string" && v.startsWith("data:") && v.length > 45000) ? "" : v;
+      if (clone.gallery && Array.isArray(clone.gallery.photos)) {
+        clone.gallery.photos = clone.gallery.photos.map(p => p ? { ...p, src: cleanStr(p.src) } : p);
+      }
+      if (Array.isArray(clone.news)) {
+        clone.news = clone.news.map(n => n ? { ...n, image: cleanStr(n.image), coverImage: cleanStr(n.coverImage), pdfUrl: cleanStr(n.pdfUrl) } : n);
+      }
+      if (Array.isArray(clone.greetings)) {
+        clone.greetings = clone.greetings.map(g => g ? { ...g, image: cleanStr(g.image) } : g);
+      }
+      return clone;
+    } catch { return null; }
+  }
+
+  function getAdminSnapshots() {
+    try {
+      const raw = localStorage.getItem(NKS_SNAP_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch { return []; }
+  }
+
+  function captureAdminSnapshot(reasonLabel, force) {
+    try {
+      if (!isLoggedIn()) return false;
+      const now = Date.now();
+      if (!force && (now - _lastAutoSnapAt) < 45000) return false;
+      _lastAutoSnapAt = now;
+      const sess = getCurrentAdminSession();
+      const by = (sess && (sess.displayName || sess.username)) || "admin";
+      const d = new Date(now);
+      const pad = (n) => String(n).padStart(2, "0");
+      const tsLabel = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      const payload = _stripHeavyDataUrls({
+        news: STORE.news || [],
+        ticker: STORE.ticker || [],
+        customWisdom: STORE.customWisdom || [],
+        greetings: STORE.greetings || [],
+        gallery: STORE.gallery || {},
+        board: STORE.board || [],
+        settings: STORE.settings || {},
+        visibility: STORE.visibility || {},
+        quranSchool: STORE.quranSchool || {},
+        communitySection: STORE.communitySection || {}
+      });
+      if (!payload) return false;
+      const entry = {
+        id: "snap_" + now.toString(36),
+        ts: now,
+        tsLabel,
+        by,
+        reason: String(reasonLabel || "Auto-Save").slice(0, 60),
+        counts: {
+          news: (STORE.news || []).length,
+          greetings: (STORE.greetings || []).length,
+          gallery: ((STORE.gallery && STORE.gallery.photos) || []).length,
+          board: (STORE.board || []).length
+        },
+        data: payload
+      };
+      const list = [entry, ...getAdminSnapshots()].slice(0, NKS_SNAP_MAX);
+      for (let keep = list.length; keep >= 1; keep--) {
+        try {
+          localStorage.setItem(NKS_SNAP_KEY, JSON.stringify(list.slice(0, keep)));
+          return true;
+        } catch {}
+      }
+    } catch {}
+    return false;
+  }
+
+  function restoreAdminSnapshot(snapId) {
+    if (!isSuperAdmin()) return false;
+    const list = getAdminSnapshots();
+    const hit = list.find(s => s && s.id === snapId);
+    if (!hit || !hit.data) return false;
+    captureAdminSnapshot("Before Restore", true);
+    const d = hit.data;
+    if (Array.isArray(d.news)) STORE.news = d.news;
+    if (Array.isArray(d.ticker)) STORE.ticker = d.ticker;
+    if (Array.isArray(d.customWisdom)) STORE.customWisdom = d.customWisdom;
+    if (Array.isArray(d.greetings)) STORE.greetings = d.greetings;
+    if (d.gallery && typeof d.gallery === "object") STORE.gallery = d.gallery;
+    if (Array.isArray(d.board)) STORE.board = d.board;
+    if (d.settings && typeof d.settings === "object") STORE.settings = { ...STORE.settings, ...d.settings };
+    if (d.visibility && typeof d.visibility === "object") STORE.visibility = mergeVisibility(d.visibility);
+    if (d.quranSchool && typeof d.quranSchool === "object") STORE.quranSchool = d.quranSchool;
+    if (d.communitySection && typeof d.communitySection === "object") STORE.communitySection = d.communitySection;
+    saveStore(false, "restore");
+    if (typeof logPublicationEvent === "function") {
+      logPublicationEvent("restore", "system", hit.tsLabel || snapId, hit.reason || "Snapshot Restore", snapId);
+    }
+    return true;
+  }
+
   function saveStore(skipCloudPush, patchScope) {
+    if (!skipCloudPush && isLoggedIn() && patchScope !== "restore") captureAdminSnapshot(patchScope ? String(patchScope) : "Save", false);
     _admFormDirty = false;
+    if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.syncStickySaveBar === "function") { try { window.__NKS_ADM_UI.syncStickySaveBar(); } catch {} }
     if (!skipCloudPush && isLoggedIn()) {
       stampSectionRevisions(patchScope);
     }
@@ -3068,7 +3175,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=12.33" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=12.34" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3809,7 +3916,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=12.33";
+      lnk.href = "css/admin-panel.css?v=12.34";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3820,13 +3927,13 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=12.33")
+          : loadScript("js/firebase-cloud-ext.js?v=12.34")
       );
     };
     // Load cloud storage extension in parallel WITHOUT blocking Admin Panel paint!
     loadCloudExt().catch(() => {});
-    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.33");
-    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.33")).then((okPanel) => {
+    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.34");
+    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.34")).then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;
@@ -3928,7 +4035,8 @@
     hydrateCommunityToolsDefaults, importMembersSpreadsheet, isLoggedIn, DEFAULT_BOARD_COMMITTEES, getBoardCommitteeByKey, isDeputyBoardMember, isGenericBoardPlaceholderName, isRtlCode, isSafeHttpsUrl,
     isSuperAdmin, logAdminAction, mergeVisibility, normalizeNorwayPhone, openModalById, parseNorwegianFnr,
     pickLang, resetTranslateReport, safeMediaUrl, sanitizeCsvCell, saveStore, setAdminUsers,
-    getStorageQuotaMetrics, migrateAllBase64ToCloud, syncNewsPhotoToGallery, tAdm, tMain, wasRegisteredBefore15, watermarkImgHtml
+    getStorageQuotaMetrics, migrateAllBase64ToCloud, syncNewsPhotoToGallery, tAdm, tMain, wasRegisteredBefore15, watermarkImgHtml,
+    translateOneLang, captureAdminSnapshot, getAdminSnapshots, restoreAdminSnapshot
   };
 
   function bindAdminEvents() {
@@ -3996,9 +4104,18 @@
       if (tabBtn) {
         const target = tabBtn.dataset.admTab;
         if (!hasPermission(target)) return;
+        const curActiveSec = document.querySelector(".admin-panel-section.active");
+        const curActiveId = curActiveSec ? curActiveSec.id : "";
+        if (curActiveId && curActiveId !== target && (_admFormDirty || (hasPermission("adm-display") && hasUnsavedDisplayChanges()))) {
+          if (!confirmDiscardUnsavedAdminWork()) return;
+          clearAdminDirty();
+          if (typeof resetDisplayPending === "function") resetDisplayPending();
+        }
         if (hasPermission("adm-news")) captureNewsDraftFromDom();
         document.querySelectorAll("#admin-tabs .admin-tab-btn").forEach(b => b.classList.toggle("active", b === tabBtn));
         document.querySelectorAll(".admin-panel-section").forEach(sec => sec.classList.toggle("active", sec.id === target));
+        const mobSel = document.getElementById("admin-mob-tab-select");
+        if (mobSel && mobSel.value !== target) mobSel.value = target;
         // Lazy-render ONLY the newly opened tab if empty or dirty (preserves typed drafts & keeps mobile instant!)
         if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.renderAdminTab === "function") {
           window.__NKS_ADM_UI.renderAdminTab(target);
@@ -4033,6 +4150,16 @@
           e.preventDefault();
           qj.focus();
           qj.select();
+          return;
+        }
+      }
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === "s" || e.key === "S")) {
+        const m = document.getElementById("modal-admin-panel");
+        if (m && m.classList.contains("open") && isLoggedIn()) {
+          e.preventDefault();
+          if (window.__NKS_ADM_UI && typeof window.__NKS_ADM_UI.triggerActiveTabSave === "function") {
+            window.__NKS_ADM_UI.triggerActiveTabSave();
+          }
           return;
         }
       }
@@ -4183,7 +4310,7 @@
           }
         }
 
-        // v12.33 Security Hardening: Legacy local SHA-256 login fallback removed (server-verified Firebase Auth only)
+        // v12.34 Security Hardening: Legacy local SHA-256 login fallback removed (server-verified Firebase Auth only)
 
         // 2. Legacy Fallback: Local Delegated Sub-Users
         const foundUser = getAdminUsers().find(usr => usr && String(usr.username || "").toLowerCase() === lowerU);
@@ -4639,7 +4766,7 @@
     }
   };
 
-  /* v12.33 Lazy Proxy for Unified Luxury Card Renderer (js/mod-luxury-card.js — 0 KB boot!) */
+  /* v12.34 Lazy Proxy for Unified Luxury Card Renderer (js/mod-luxury-card.js — 0 KB boot!) */
   let _luxCardPromise = null;
   function _ensureLuxuryCardMod() {
     if (window.__NKS_MOD_LUXURY_CARD && window.NKS_LUXURY_CARD && !window.NKS_LUXURY_CARD.__isProxy) {
@@ -4648,7 +4775,7 @@
     if (_luxCardPromise) return _luxCardPromise;
     _luxCardPromise = new Promise((resolve) => {
       const sc = document.createElement("script");
-      sc.src = "js/mod-luxury-card.js?v=12.33";
+      sc.src = "js/mod-luxury-card.js?v=12.34";
       sc.async = true;
       sc.onload = () => resolve(Boolean(window.__NKS_MOD_LUXURY_CARD));
       sc.onerror = () => { _luxCardPromise = null; resolve(false); };
@@ -4665,7 +4792,7 @@
     share: async (opts) => { if (await _ensureLuxuryCardMod()) return window.NKS_LUXURY_CARD.share(opts); }
   };
 
-  /* v12.33 Strict CSP (style-src-attr 'none') Unified CSSOM Hydrator */
+  /* v12.34 Strict CSP (style-src-attr 'none') Unified CSSOM Hydrator */
   const NKS_DYN_VAR_SEL = "[data-nks-w],[data-nks-fs],[data-nks-ff],[data-nks-bg],[data-nks-bc],[data-nks-btc],[data-nks-col],[data-nks-op],[data-nks-dua-acc],[data-nks-callig-lang]";
   function _hydrateNksDynEl(el) {
     if (!el || el.nodeType !== 1 || !el.hasAttribute) return;
@@ -4710,7 +4837,7 @@
     }
     if (el.hasAttribute("data-nks-callig-lang")) {
       const lg = String(el.getAttribute("data-nks-callig-lang") || "nb").replace(/[^a-z]/g, "");
-      if (lg) el.style.setProperty("--ram-tt-callig", `url('../images/callig-ramadan-${lg}.webp?v=12.33')`);
+      if (lg) el.style.setProperty("--ram-tt-callig", `url('../images/callig-ramadan-${lg}.webp?v=12.34')`);
     }
   }
   function applyNksDynamicVars(rootEl) {
