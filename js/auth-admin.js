@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "12.39";
+  window.__NKS_VER_AUTH = "12.40";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -2124,6 +2124,8 @@
         autoNordlysWinter: false,
       autoScheduleHijri: false,
       autoHijriTheme: "hijri_madinah_olive",
+      hijriNewYearYear: "",
+      gregorianNewYearYear: "",
       autoScheduleIsra: false,
       autoIsraTheme: "isra_aqsa_celestial",
       autoScheduleShaban: false,
@@ -2188,6 +2190,12 @@
         if (typeof rt.autoNordlysWinter !== "boolean") rt.autoNordlysWinter = false;
       if (typeof rt.autoScheduleHijri !== "boolean") rt.autoScheduleHijri = false;
       if (!["hijri_madinah_olive", "hijri_samarkand_turquoise", "hijri_quds_sandstone"].includes(rt.autoHijriTheme)) rt.autoHijriTheme = "hijri_madinah_olive";
+      const _rawHjNy = String(rt.hijriNewYearYear || "").trim();
+      const _numHjNy = parseInt(_rawHjNy, 10);
+      rt.hijriNewYearYear = (/^\d{4}$/.test(_rawHjNy) && _numHjNy >= 1400 && _numHjNy <= 1600) ? String(_numHjNy) : "";
+      const _rawGrNy = String(rt.gregorianNewYearYear || "").trim();
+      const _numGrNy = parseInt(_rawGrNy, 10);
+      rt.gregorianNewYearYear = (/^\d{4}$/.test(_rawGrNy) && _numGrNy >= 2020 && _numGrNy <= 2150) ? String(_numGrNy) : "";
       if (typeof rt.autoScheduleIsra !== "boolean") rt.autoScheduleIsra = false;
       if (!["isra_aqsa_celestial", "isra_miraj_sapphire", "isra_rock_pearl"].includes(rt.autoIsraTheme)) rt.autoIsraTheme = "isra_aqsa_celestial";
       if (typeof rt.autoScheduleShaban !== "boolean") rt.autoScheduleShaban = false;
@@ -3199,7 +3207,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=12.39" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=12.40" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3940,7 +3948,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=12.39";
+      lnk.href = "css/admin-panel.css?v=12.40";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3951,13 +3959,13 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=12.39")
+          : loadScript("js/firebase-cloud-ext.js?v=12.40")
       );
     };
     // Load cloud storage extension in parallel WITHOUT blocking Admin Panel paint!
     loadCloudExt().catch(() => {});
-    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.39");
-    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.39")).then((okPanel) => {
+    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.40");
+    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.40")).then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;
@@ -4334,7 +4342,7 @@
           }
         }
 
-        // v12.39 Security Hardening: Legacy local SHA-256 login fallback removed (server-verified Firebase Auth only)
+        // v12.40 Security Hardening: Legacy local SHA-256 login fallback removed (server-verified Firebase Auth only)
 
         // 2. Legacy Fallback: Local Delegated Sub-Users
         const foundUser = getAdminUsers().find(usr => usr && String(usr.username || "").toLowerCase() === lowerU);
@@ -4790,7 +4798,7 @@
     }
   };
 
-  /* v12.39 Lazy Proxy for Unified Luxury Card Renderer (js/mod-luxury-card.js — 0 KB boot!) */
+  /* v12.40 Lazy Proxy for Unified Luxury Card Renderer (js/mod-luxury-card.js — 0 KB boot!) */
   let _luxCardPromise = null;
   function _ensureLuxuryCardMod() {
     if (window.__NKS_MOD_LUXURY_CARD && window.NKS_LUXURY_CARD && !window.NKS_LUXURY_CARD.__isProxy) {
@@ -4799,7 +4807,7 @@
     if (_luxCardPromise) return _luxCardPromise;
     _luxCardPromise = new Promise((resolve) => {
       const sc = document.createElement("script");
-      sc.src = "js/mod-luxury-card.js?v=12.39";
+      sc.src = "js/mod-luxury-card.js?v=12.40";
       sc.async = true;
       sc.onload = () => resolve(Boolean(window.__NKS_MOD_LUXURY_CARD));
       sc.onerror = () => { _luxCardPromise = null; resolve(false); };
@@ -4816,7 +4824,7 @@
     share: async (opts) => { if (await _ensureLuxuryCardMod()) return window.NKS_LUXURY_CARD.share(opts); }
   };
 
-  /* v12.39 Strict CSP (style-src-attr 'none') Unified CSSOM Hydrator */
+  /* v12.40 Strict CSP (style-src-attr 'none') Unified CSSOM Hydrator */
   const NKS_DYN_VAR_SEL = "[data-nks-w],[data-nks-fs],[data-nks-ff],[data-nks-bg],[data-nks-bc],[data-nks-btc],[data-nks-col],[data-nks-op],[data-nks-dua-acc],[data-nks-callig-lang]";
   function _hydrateNksDynEl(el) {
     if (!el || el.nodeType !== 1 || !el.hasAttribute) return;
@@ -4861,7 +4869,7 @@
     }
     if (el.hasAttribute("data-nks-callig-lang")) {
       const lg = String(el.getAttribute("data-nks-callig-lang") || "nb").replace(/[^a-z]/g, "");
-      if (lg) el.style.setProperty("--ram-tt-callig", `url('../images/callig-ramadan-${lg}.webp?v=12.39')`);
+      if (lg) el.style.setProperty("--ram-tt-callig", `url('../images/callig-ramadan-${lg}.webp?v=12.40')`);
     }
   }
   function applyNksDynamicVars(rootEl) {
