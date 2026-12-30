@@ -1,28 +1,28 @@
 @layer nks-styles, nks-overrides;
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=12.42") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=12.43") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=12.42") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=12.43") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=12.42") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=12.43") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=12.42") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=12.43") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -144,7 +144,7 @@ button, input, select, textarea {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.42");
+  background-image: url("../images/pattern-rajab.svg?v=12.43");
   background-repeat: repeat;
   background-position: center;
   background-size: 205px auto;
@@ -1469,7 +1469,7 @@ img.img-watermark,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.42");
+  background-image: url("../images/pattern-rajab.svg?v=12.43");
   background-repeat: repeat;
   background-position: top center;
   background-size: 240px auto;
@@ -2932,6 +2932,40 @@ a.hg-em-box {
 /* ==========================================================================
    v12.17 PHASE 7: MOSQUE TV ADMIN NOTICE BANNER
    ========================================================================== */
+.mtv-phase-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 13px 18px;
+  border-radius: 14px;
+  border: 2px solid #d4a84e;
+  background: linear-gradient(135deg, #064e3b 0%, #0b2239 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(6, 78, 59, 0.35);
+}
+.mtv-phase-banner.is-adhan {
+  background: linear-gradient(135deg, #7c2d12 0%, #0b2239 100%);
+  border-color: #f6dc9b;
+}
+.mtv-phase-banner.is-stand {
+  background: linear-gradient(135deg, #065f46 0%, #042f2e 100%);
+  border-color: #6ee7b7;
+}
+.mtv-phase-main { display: flex; flex-direction: column; gap: 3px; text-align: start; }
+.mtv-phase-title { font-size: clamp(1rem, 2.2vw, 1.45rem); font-weight: 800; color: #f6dc9b; }
+.mtv-phase-sub { font-size: clamp(0.84rem, 1.4vw, 1.05rem); font-weight: 700; color: #ffffff; }
+.mtv-phase-cd {
+  font-size: clamp(1.35rem, 3vw, 2.1rem);
+  font-weight: 900;
+  color: #ffffff;
+  background: rgba(11, 34, 57, 0.65);
+  border: 1.5px solid rgba(246, 220, 155, 0.65);
+  padding: 6px 14px;
+  border-radius: 12px;
+  letter-spacing: 0.04em;
+}
 .mtv-notice-strip {
   display: flex;
   align-items: center;
@@ -3271,7 +3305,7 @@ button,
 }
 
 /* ==========================================================================
-   v12.42: ASPECT-SAFE GREETING STUDIO FRAMES & ANIMATED 3D CIVIC FLANKS
+   v12.43: ASPECT-SAFE GREETING STUDIO FRAMES & ANIMATED 3D CIVIC FLANKS
    ========================================================================== */
 .gs-tpl-thumb img {
   width: 100%;
@@ -3352,7 +3386,7 @@ button,
 }
 
 /* ==========================================================================
-   v12.42 ULTIMATE PRINCIPAL STYLES
+   v12.43 ULTIMATE PRINCIPAL STYLES
    ========================================================================== */
 :root {
   --nks-icon-mobile: 56px;
@@ -3590,7 +3624,7 @@ button,
   }
 }
 
-/* v12.42 Default Sun-Arc Custom Property Fallbacks & Safari SVG Gradient Stop Bindings */
+/* v12.43 Default Sun-Arc Custom Property Fallbacks & Safari SVG Gradient Stop Bindings */
 .prayer-celestial-strip {
   background: var(--nks-sun-arc-bg, radial-gradient(ellipse at 50% 92%, rgba(201, 151, 56, 0.18) 0%, rgba(11, 34, 57, 0.92) 66%), linear-gradient(180deg, #071728 0%, #0d2a47 100%));
   border-color: var(--nks-sun-arc-border, rgba(229, 193, 108, 0.62));
@@ -3625,7 +3659,7 @@ button,
 .nks-mtn-stop-1 { stop-color: var(--nks-arc-mtn-1, #091d33); }
 .nks-arc-sub-rect { fill: var(--nks-arc-sub-fill, #061629); }
 
-/* v12.42 TRUE 3D ROTATING GOLDEN SPHERE GLOBE (Seamless 360° Texture Wrap + Larger Clear Emblem!) */
+/* v12.43 TRUE 3D ROTATING GOLDEN SPHERE GLOBE (Seamless 360° Texture Wrap + Larger Clear Emblem!) */
 @keyframes nksGlobeSpin3D {
   0%   { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(-50%, 0, 0); }
@@ -3662,7 +3696,7 @@ button,
   left: 0;
   width: calc(var(--orb-sz) * 8);
   height: var(--orb-sz);
-  background-image: url("../images/community-emblem-3d.webp?v=12.42");
+  background-image: url("../images/community-emblem-3d.webp?v=12.43");
   background-repeat: repeat-x;
   background-size: calc(var(--orb-sz) * 4) var(--orb-sz);
   background-position: 0 0;
@@ -3720,7 +3754,7 @@ html[data-nks-emblem-speed="off"] .nks-globe-3d-tex { animation: none !important
   margin: 0 auto;
 }
 
-/* v12.42 AUTO-REPOSITIONED NON-OVERLAPPING 3D GLOBE INSIDE #wisdom-card + ADMIN SIZE CONTROL */
+/* v12.43 AUTO-REPOSITIONED NON-OVERLAPPING 3D GLOBE INSIDE #wisdom-card + ADMIN SIZE CONTROL */
 #wisdom-card.wisdom-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

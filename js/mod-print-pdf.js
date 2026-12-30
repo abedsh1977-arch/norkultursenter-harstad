@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY A4 PRINT & CANVAS PDF ENGINE (v12.42)
+   NOR KULTURSENTER HARSTAD — LAZY A4 PRINT & CANVAS PDF ENGINE (v12.43)
    - Loaded strictly on-demand on Print / Save PDF (0 KB initial boot)
    ========================================================================== */
 (function () {
@@ -8,7 +8,7 @@
   const {
     S, U, DOC_PDF_UI_9, HIJRI_MOON_NOTE, canvasToJpegPageObj,
     formatHijriMonthRange, formatWeekdayName, getBrandLogoUrl,
-    getIslamicHolidaysOnIso, getMonthlyTableUi, isRtlLangCode,
+    getIslamicHolidaysOnIso, getMonthlyTableUi, getTodayHarstadISO, isRtlLangCode,
     loadImgForPdfCanvas, stripEncMarkdown, waitForPrintRootImages,
     wrapCanvasLines, wrapJpegBytesAsA4PdfBlob, wrapJpegPagesAsA4PdfBlob
   } = B;
@@ -236,8 +236,8 @@
   <base href="${U.escapeHtml(baseHref)}" />
   <title></title>
   <link rel="stylesheet" href="${fontsHref}" />
-  <link rel="stylesheet" href="css/nks-overrides.css?v=12.42" />
-  <link rel="stylesheet" href="css/print.css?v=12.42" />
+  <link rel="stylesheet" href="css/nks-overrides.css?v=12.43" />
+  <link rel="stylesheet" href="css/print.css?v=12.43" />
 </head>
 <body class="nks-print-sandbox ${isMonthly ? "is-monthly-print" : ""} ${isRamadan ? "is-ramadan-print" : ""} ${isCardExact ? "is-card-exact-print" : ""}">${pr.innerHTML}</body>
 </html>`;
@@ -322,7 +322,7 @@
       const fontFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
       const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
       const logoIm = await loadImgForPdfCanvas(getBrandLogoUrl());
-      const wmIm = await loadImgForPdfCanvas("images/watermark-shield.png?v=12.42");
+      const wmIm = await loadImgForPdfCanvas("images/watermark-shield.png?v=12.43");
       const safeName = (String(fileName || "NKS-Harstad-Document").replace(/[^A-Za-z0-9._-]+/g, "-") + (String(fileName || "").toLowerCase().endsWith(".pdf") ? "" : ".pdf"));
       const directUrlStr = String((opts && opts.directUrl) || (pr.querySelector(".nks-print-footer-url") && pr.querySelector(".nks-print-footer-url").textContent) || "https://norkultursenter.no/").trim();
       const pagesOut = [];
@@ -711,10 +711,10 @@
   }
 
 
-  async function buildMonthlyPrayerA4PdfBlob(year, month) {
+  async function renderMonthlyPrayerCanvas(year, month, scaleOpt) {
     const W = 1240;
     const H = 1754;
-    const SCALE = 2.0; // True 300 DPI A4 (2480 x 3508 px) for razor-sharp emblem & print quality
+    const SCALE = Number(scaleOpt) || 2.0; // True 300 DPI A4 (2480 x 3508 px) or 1.5x WhatsApp PNG
     const canvas = document.createElement("canvas");
     canvas.width = Math.round(W * SCALE);
     canvas.height = Math.round(H * SCALE);
@@ -915,6 +915,11 @@
     ctx.font = `600 14.5px ${fontFamily}`;
     ctx.fillText(`🌙 ${moonNote}`, W / 2, 1709);
 
+    return canvas;
+  }
+
+  async function buildMonthlyPrayerA4PdfBlob(year, month) {
+    const canvas = await renderMonthlyPrayerCanvas(year, month, 2.0);
     const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.94);
     const b64 = jpegDataUrl.split(",")[1];
     const binStr = atob(b64);
@@ -923,11 +928,195 @@
     return wrapJpegBytesAsA4PdfBlob(bytes, canvas.width, canvas.height);
   }
 
+  function canvasToPngBlobSafe(canvas) {
+    return new Promise((resolve, reject) => {
+      if (canvas.toBlob) {
+        canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("PNG blob empty"))), "image/png");
+      } else {
+        try {
+          const url = canvas.toDataURL("image/png");
+          const bin = atob(url.split(",")[1]);
+          const arr = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          resolve(new Blob([arr], { type: "image/png" }));
+        } catch (e) { reject(e); }
+      }
+    });
+  }
+
+  async function buildMonthlyPrayerPngBlob(year, month) {
+    const canvas = await renderMonthlyPrayerCanvas(year, month, 1.5);
+    return canvasToPngBlobSafe(canvas);
+  }
+
+  async function buildWeeklyPrayerPngBlob() {
+    const W = 1240;
+    const H = 1040;
+    const SCALE = 1.5;
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(W * SCALE);
+    canvas.height = Math.round(H * SCALE);
+    const ctx = canvas.getContext("2d");
+    ctx.scale(SCALE, SCALE);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    const lang = B.getLang();
+    const isRtl = isRtlLangCode(lang);
+    const fontFamily = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
+    if (document.fonts && document.fonts.ready) {
+      try { await document.fonts.ready; } catch {}
+    }
+
+    // Crisp card background & Royal Andalusian Navy + Gold frame
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#c99738";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(24, 24, W - 48, H - 48);
+    ctx.strokeStyle = "rgba(11, 34, 57, 0.22)";
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(32, 32, W - 64, H - 64);
+
+    // Rich Navy Header for high WhatsApp visual pop
+    const hdrX = 42, hdrY = 42, hdrW = W - 84, hdrH = 162;
+    const hdrGrad = ctx.createLinearGradient(hdrX, hdrY, hdrX + hdrW, hdrY + hdrH);
+    hdrGrad.addColorStop(0, "#07182c");
+    hdrGrad.addColorStop(1, "#123458");
+    ctx.fillStyle = hdrGrad;
+    ctx.fillRect(hdrX, hdrY, hdrW, hdrH);
+    ctx.fillStyle = "#d4a84e";
+    ctx.fillRect(hdrX, hdrY + hdrH - 5, hdrW, 5);
+
+    const logoIm = await loadImgForPdfCanvas(getBrandLogoUrl());
+    if (logoIm) {
+      const logoSz = 116;
+      const lx = isRtl ? hdrX + hdrW - 22 - logoSz : hdrX + 22;
+      const ly = hdrY + Math.round((hdrH - logoSz) / 2);
+      ctx.drawImage(logoIm, lx, ly, logoSz, logoSz);
+    }
+
+    const baseIso = typeof getTodayHarstadISO === "function" ? getTodayHarstadISO() : new Date().toISOString().slice(0, 10);
+    const [sy, sm, sd] = baseIso.split("-").map(Number);
+    const startDt = new Date(Date.UTC(sy, sm - 1, sd, 12, 0, 0));
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      const dt = new Date(startDt.getTime() + i * 86400000);
+      const y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate();
+      days.push({ y, m, d, dt, iso: `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`, t: window.TawkitEngine.computeDay(y, m, d) });
+    }
+    const fmtShort = (o) => `${String(o.d).padStart(2, "0")}.${String(o.m).padStart(2, "0")}.${o.y}`;
+    const rangeStr = `${fmtShort(days[0])} — ${fmtShort(days[6])}`;
+    const jumuahTime = (S.get().settings && S.get().settings.jumuahTime) || "12:30";
+    const wkHead9 = {
+      nb: "7-dagers bønnetider — Harstad", en: "7-Day Prayer Schedule — Harstad", ar: "مواقيت الصلاة لـ 7 أيام — هارستاد",
+      so: "Jadwalka 7-da Maalmood — Harstad", tr: "7 Günlük Namaz Vakitleri — Harstad", ku: "Demên Nimêjê yên 7 Rojan — Harstad",
+      ur: "7 روزہ اوقاتِ نماز — ہارسٹاڈ", fa: "اوقات شرعی ۷ روزه — هارستاد", ps: "د ۷ ورځو د لمانځه وختونه — هارسټاډ"
+    };
+
+    ctx.direction = isRtl ? "rtl" : "ltr";
+    ctx.textAlign = isRtl ? "right" : "left";
+    ctx.textBaseline = "alphabetic";
+    const textX = isRtl ? hdrX + hdrW - 156 : hdrX + 156;
+    const maxW = hdrW - 186;
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `800 34px ${fontFamily}`;
+    ctx.fillText(wkHead9[lang] || wkHead9.nb, textX, hdrY + 58, maxW);
+    ctx.fillStyle = "#f6dc9b";
+    ctx.font = `700 22px ${fontFamily}`;
+    const sub1 = `${rangeStr}   •   ${U.tMain("jumuah")}: ${jumuahTime}`;
+    ctx.fillText(isRtl && U.isolateLtrTokens ? U.isolateLtrTokens(sub1) : sub1, textX, hdrY + 100, maxW);
+    ctx.fillStyle = "#dbeafe";
+    ctx.font = `600 18px ${fontFamily}`;
+    const sub2 = `${U.tMain("footerOrgName")}   •   Strandgata 19   •   norkultursenter.no`;
+    ctx.fillText(isRtl && U.isolateLtrTokens ? U.isolateLtrTokens(sub2) : sub2, textX, hdrY + 136, maxW);
+
+    // 7-Row Spacious High-Readability Table for Mobile WhatsApp Viewing
+    const tableX = 46, tableW = W - 92, startY = 224, headerH = 62, rowH = 92;
+    const mpUi = getMonthlyTableUi(lang);
+    const colWidths = [278, 150, 120, 120, 120, 120, 120, 120];
+    const colTitles = [mpUi.colDate, mpUi.colDay, U.tMain("fajr"), U.tMain("sunriseLabel"), U.tMain("dhuhr"), U.tMain("asr"), U.tMain("maghrib"), U.tMain("isha")];
+    const colOrder = isRtl ? [7, 6, 5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5, 6, 7];
+    const colX = [];
+    let cx = tableX;
+    colOrder.forEach((ci) => { colX[ci] = { x: cx, w: colWidths[ci] }; cx += colWidths[ci]; });
+
+    ctx.fillStyle = "#eef3f8";
+    ctx.fillRect(tableX, startY, tableW, headerH);
+    ctx.strokeStyle = "#cbd7e6";
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(tableX, startY, tableW, headerH);
+    ctx.fillStyle = "#c99738";
+    ctx.fillRect(tableX, startY + headerH - 4, tableW, 4);
+
+    ctx.fillStyle = "#0b2239";
+    ctx.font = `800 22px ${fontFamily}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    colTitles.forEach((lbl, ci) => ctx.fillText(lbl, colX[ci].x + colX[ci].w / 2, startY + headerH / 2 - 1, colX[ci].w - 10));
+
+    days.forEach((day, idx) => {
+      const ry = startY + headerH + idx * rowH;
+      const isFri = day.dt.getUTCDay() === 5;
+      const islHols = getIslamicHolidaysOnIso(day.iso);
+      if (islHols.length) ctx.fillStyle = "#e8f8f0";
+      else if (idx === 0) ctx.fillStyle = "#eff6ff";
+      else if (isFri) ctx.fillStyle = "#fdf5e2";
+      else ctx.fillStyle = (idx % 2 === 1) ? "#f8fafc" : "#ffffff";
+      ctx.fillRect(tableX, ry, tableW, rowH);
+
+      if (islHols.length || isFri || idx === 0) {
+        ctx.fillStyle = islHols.length ? "#059669" : (idx === 0 ? "#1d4ed8" : "#c99738");
+        ctx.fillRect(isRtl ? tableX + tableW - 6 : tableX, ry, 6, rowH);
+      }
+      ctx.strokeStyle = "#d4dee8";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(tableX, ry, tableW, rowH);
+
+      const wkDay = formatWeekdayName(day.y, day.m, day.d, lang);
+      const safeDateLtr = `⁦${fmtShort(day)}⁩`;
+      const holSuffix = islHols.length ? ` • ${U.pickLang(islHols[0].names, lang)}` : "";
+      const vals = [safeDateLtr + holSuffix, wkDay, day.t.fajr, day.t.sunrise, day.t.dhuhr, day.t.asr, day.t.maghrib, day.t.isha];
+      vals.forEach((val, ci) => {
+        ctx.fillStyle = (ci === 0 && islHols.length) ? "#065f46" : "#0b2239";
+        const fSz = ci === 0 ? 21 : (ci === 1 ? 21 : 24);
+        ctx.font = `${(isFri || islHols.length || idx === 0 || ci >= 2) ? "800" : "600"} ${fSz}px ${fontFamily}`;
+        if (ci === 0) {
+          ctx.textAlign = isRtl ? "right" : "left";
+          const padX = isRtl ? colX[ci].x + colX[ci].w - 16 : colX[ci].x + 16;
+          ctx.fillText(val, padX, ry + rowH / 2, colX[ci].w - 28);
+        } else {
+          ctx.textAlign = "center";
+          ctx.fillText(val, colX[ci].x + colX[ci].w / 2, ry + rowH / 2, colX[ci].w - 10);
+        }
+      });
+    });
+
+    ctx.strokeStyle = "#0b2239";
+    ctx.lineWidth = 1.8;
+    ctx.strokeRect(tableX, startY, tableW, headerH + 7 * rowH);
+
+    const moonNote = HIJRI_MOON_NOTE[lang] || HIJRI_MOON_NOTE.nb;
+    ctx.direction = isRtl ? "rtl" : "ltr";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#334155";
+    ctx.font = `700 18px ${fontFamily}`;
+    const ft1 = `${U.tMain("footerOrgName")}  •  ${U.tMain("sourceTawkit")}  •  https://norkultursenter.no`;
+    ctx.fillText(isRtl && U.isolateLtrTokens ? U.isolateLtrTokens(ft1) : ft1, W / 2, 962);
+    ctx.fillStyle = "#64748b";
+    ctx.font = `600 15px ${fontFamily}`;
+    ctx.fillText(`🌙 ${moonNote}`, W / 2, 992);
+
+    return canvasToPngBlobSafe(canvas);
+  }
+
 
   window.__NKS_MOD_PRINT_PDF = {
     paginatePrintDocToA4Sheets,
     triggerScopedDesktopPrint,
     exportPrintRootAsA4Pdf,
-    buildMonthlyPrayerA4PdfBlob
+    buildMonthlyPrayerA4PdfBlob,
+    buildMonthlyPrayerPngBlob,
+    buildWeeklyPrayerPngBlob
   };
 })();

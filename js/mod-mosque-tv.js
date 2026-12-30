@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY MOSQUE TV & JUMUAH KIOSK MODE (v12.42)
+   NOR KULTURSENTER HARSTAD — LAZY MOSQUE TV & JUMUAH KIOSK MODE (v12.43)
    - Loaded strictly on-demand (0 KB initial boot, 100% offline-capable)
    - Fullscreen API with graceful Safari/iOS full-viewport fallback + Wake Lock
    - Giant digital clock, Gregorian & Hijri dates, all 5 Harstad prayers + Iqamah
@@ -10,7 +10,7 @@
   const B = window.__NKS_APP_BRIDGE;
   if (!B) return;
   const { U } = B;
-  const VER = "12.42";
+  const VER = "12.43";
 
   const TV_I18N = {
     nb: {
@@ -22,6 +22,7 @@
       fullscreenOff: "Avslutt fullskjerm",
       closeBtn: "Lukk",
       orgLine: "Nor Kultursenter Harstad · Strandgata 19 · Org.nr. 995 361 485",
+      adhanNowLbl: "🕌 Adhan nå — {p}", iqamahInLbl: "⏳ Iqamah om", iqamahNowLbl: "🕌 Tid for Iqamah — Rett opp rekkene", phonesOffAlert: "📵 Vennligst slå av mobiltelefoner",
       silenceNote: "Vennligst sett mobilen på lydløs i bønnesalen"
     },
     en: {
@@ -33,6 +34,7 @@
       fullscreenOff: "Exit Fullscreen",
       closeBtn: "Close",
       orgLine: "Nor Kultursenter Harstad · Strandgata 19 · Org.nr. 995 361 485",
+      adhanNowLbl: "🕌 Adhan Now — {p}", iqamahInLbl: "⏳ Iqamah in", iqamahNowLbl: "🕌 Time for Iqamah — Straighten the rows", phonesOffAlert: "📵 Please switch off mobile phones",
       silenceNote: "Please keep mobile phones silent inside the prayer hall"
     },
     ar: {
@@ -44,6 +46,7 @@
       fullscreenOff: "إنهاء ملء الشاشة",
       closeBtn: "إغلاق",
       orgLine: "مركز نور الثقافي هارستاد · \u2066Strandgata 19\u2069 · الرقم التنظيمي: \u2066995 361 485\u2069",
+      adhanNowLbl: "🕌 حان الآن موعد أذان صلاة {p}", iqamahInLbl: "⏳ الإقامة بعد", iqamahNowLbl: "🕌 حان وقت الإقامة — سوّوا الصفوف", phonesOffAlert: "📵 يُرجى إغلاق الهواتف المحمولة",
       silenceNote: "يُرجى وضع الهاتف على الوضع الصامت داخل المصلى"
     },
     so: {
@@ -55,6 +58,7 @@
       fullscreenOff: "Ka bax Shaashadda",
       closeBtn: "Xir",
       orgLine: "Nor Kultursenter Harstad · Strandgata 19 · Org.nr. 995 361 485",
+      adhanNowLbl: "🕌 Aadaanka hadda — {p}", iqamahInLbl: "⏳ Iqaamada waxaa ka haray", iqamahNowLbl: "🕌 Waqtigii Iqaamada — Safafka toosiya", phonesOffAlert: "📵 Fadlan dami taleefannada",
       silenceNote: "Fadlan taleefankaaga ka dhig aamusnaan gudaha masaajidka"
     },
     tr: {
@@ -66,6 +70,7 @@
       fullscreenOff: "Tam Ekrandan Çık",
       closeBtn: "Kapat",
       orgLine: "Nor Kultursenter Harstad · Strandgata 19 · Org.nr. 995 361 485",
+      adhanNowLbl: "🕌 Ezan Okunuyor — {p}", iqamahInLbl: "⏳ İkamete kalan", iqamahNowLbl: "🕌 İkamet Vakti — Safları sıklaştıralım", phonesOffAlert: "📵 Lütfen telefonları kapatınız",
       silenceNote: "Lütfen mescid içinde cep telefonlarınızı sessize alınız"
     },
     ku: {
@@ -77,6 +82,7 @@
       fullscreenOff: "Derkeve",
       closeBtn: "Bigire",
       orgLine: "Nor Kultursenter Harstad · Strandgata 19 · Org.nr. 995 361 485",
+      adhanNowLbl: "🕌 Ezan Niha — {p}", iqamahInLbl: "⏳ Îqamet piştî", iqamahNowLbl: "🕌 Dema Îqametê — Rêzan rast bikin", phonesOffAlert: "📵 Ji kerema xwe telefonan bigirin",
       silenceNote: "Ji kerema xwe telefona xwe li mizgeftê bêdeng bikin"
     },
     ur: {
@@ -88,6 +94,7 @@
       fullscreenOff: "فل اسکرین بند کریں",
       closeBtn: "بند کریں",
       orgLine: "نور کلچرل سینٹر ہارسٹاڈ · \u2066Strandgata 19\u2069 · تنظیمی نمبر: \u2066995 361 485\u2069",
+      adhanNowLbl: "🕌 ابھی اذان ہو رہی ہے — {p}", iqamahInLbl: "⏳ اقامت میں باقی وقت", iqamahNowLbl: "🕌 اقامت کا وقت — صفیں سیدھی کریں", phonesOffAlert: "📵 براہِ کرم موبائل فون بند رکھیں",
       silenceNote: "براہِ کرم مسجد میں موبائل فون خاموش رکھیں"
     },
     fa: {
@@ -99,6 +106,7 @@
       fullscreenOff: "خروج از تمام‌صفحه",
       closeBtn: "بستن",
       orgLine: "مرکز فرهنگی نور هارستاد · \u2066Strandgata 19\u2069 · شماره ثبت: \u2066995 361 485\u2069",
+      adhanNowLbl: "🕌 زمان اذان نماز {p}", iqamahInLbl: "⏳ اقامه تا", iqamahNowLbl: "🕌 وقت اقامه نماز — صف‌ها را منظم کنید", phonesOffAlert: "📵 لطفاً تلفن همراه را خاموش کنید",
       silenceNote: "لطفاً تلفن همراه خود را در نمازخانه بی‌صدا قرار دهید"
     },
     ps: {
@@ -110,6 +118,7 @@
       fullscreenOff: "بهر وتل",
       closeBtn: "تړل",
       orgLine: "د هارسټاډ نور کلتوري مرکز · \u2066Strandgata 19\u2069 · د ثبت شمېره: \u2066995 361 485\u2069",
+      adhanNowLbl: "🕌 اوس د {p} اذان دی", iqamahInLbl: "⏳ اقامت تر", iqamahNowLbl: "🕌 د اقامت وخت شو — صفونه برابر کړئ", phonesOffAlert: "📵 مهرباني وکړئ موبایلونه بند کړئ",
       silenceNote: "مهرباني وکړئ په جومات کې خپل موبایل غلی کړئ"
     }
   };
@@ -194,13 +203,16 @@
     const titleEl = document.getElementById("mosque-tv-modal-title");
     if (titleEl) titleEl.textContent = ui.title;
 
-    const domKey = `${lang}::${snap.todayIso}::${snap.nextKey}::${snap.jumuahTime}::${snap.showIqamah}::${snap.celestial.seasonKey}::${snap.tvNotice || ""}`;
+    const ap = snap.activePhase || { phase: "next", key: "", iqCountdown: "" };
+    const domKey = `${lang}::${snap.todayIso}::${snap.nextKey}::${ap.phase}::${ap.key}::${snap.jumuahTime}::${snap.showIqamah}::${snap.celestial.seasonKey}::${snap.tvNotice || ""}`;
     const clkEl = document.getElementById("mtv-clock-val");
     const cdEl = document.getElementById("mtv-cd-val");
+    const phCdEl = document.getElementById("mtv-phase-cd");
 
     if (!forceFull && _lastTvDomKey === domKey && clkEl && cdEl) {
       clkEl.textContent = snap.clockStr;
       cdEl.textContent = snap.nextCountdown;
+      if (phCdEl && ap.iqCountdown) phCdEl.textContent = ap.iqCountdown;
       return;
     }
     _lastTvDomKey = domKey;
@@ -246,6 +258,29 @@
           <div class="mtv-next-cd" id="mtv-cd-val" dir="ltr">${U.escapeHtml(snap.nextCountdown)}</div>
           <div class="mtv-jumuah-chip">🕌 ${U.escapeHtml(ui.jumuahLbl)}: <bdi dir="ltr" class="nks-ltr-iso"><strong>${U.escapeHtml(snap.jumuahTime)}</strong></bdi></div>
         </div>
+
+        ${(() => {
+          if (!ap || ap.phase === "next" || !ap.key) return "";
+          const pName = U.tMain(ap.key);
+          const isAdhanP = ap.phase === "adhan";
+          const isStandP = ap.phase === "stand";
+          const mainTxt = isAdhanP
+            ? String(ui.adhanNowLbl || "🕌 Adhan — {p}").replace("{p}", pName)
+            : (isStandP
+              ? (ui.iqamahNowLbl || "🕌 Iqamah")
+              : `${ui.iqamahInLbl || "⏳ Iqamah"} — ${pName}`);
+          const subTxt = isAdhanP
+            ? (snap.showIqamah && ap.iqCountdown ? `${ui.iqamahInLbl || "⏳ Iqamah"}: ${ap.iqCountdown}  •  ${ui.phonesOffAlert || ""}` : (ui.phonesOffAlert || ""))
+            : (ui.phonesOffAlert || "");
+          return `
+            <div class="mtv-phase-banner is-${U.escapeHtml(ap.phase)}" role="status" aria-live="assertive">
+              <div class="mtv-phase-main">
+                <div class="mtv-phase-title">${U.escapeHtml(mainTxt)}</div>
+                <div class="mtv-phase-sub">${U.escapeHtml(subTxt)}</div>
+              </div>
+              ${(!isStandP && snap.showIqamah && ap.iqCountdown) ? `<div class="mtv-phase-cd" id="mtv-phase-cd" dir="ltr">${U.escapeHtml(ap.iqCountdown)}</div>` : ""}
+            </div>`;
+        })()}
 
         <div class="mtv-prayers-grid">
           ${cardsHtml}

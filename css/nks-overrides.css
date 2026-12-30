@@ -546,7 +546,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .btn-adhan-test{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:8px;border:1px solid rgba(246,220,155,0.5);background:rgba(201,151,56,0.2);color:#f6dc9b;font-family:inherit;font-size:0.75rem;font-weight:800;cursor:pointer;white-space:nowrap;transition:background 0.16s ease,transform 0.14s ease}
 .btn-adhan-test:hover{background:rgba(201,151,56,0.36)}
 .btn-adhan-test.is-playing{background:#b91c1c;border-color:#fca5a5;color:#ffffff}
-.prayer-adhan-playing{margin-top:8px;padding:8px 11px;border-radius:10px;background:linear-gradient(135deg,#c99738 0%,#a6761d 100%);color:#0b2239;font-size:0.82rem;font-weight:800;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;box-shadow:0 4px 14px rgba(201,151,56,0.35)}
+.btn-adhan-ico-only{padding:4px 7px;min-width:30px;justify-content:center}
+.btn-adhan-ico-only.is-active{background:rgba(246,220,155,0.38);border-color:#f6dc9b}
+.prayer-adhan-prefs{margin-top:7px;padding:9px 10px;border-radius:10px;background:#0b2239;color:#ffffff;border:1px solid rgba(246,220,155,0.45);display:flex;flex-direction:column;gap:8px;text-align:start}
+.adhan-prefs-head{font-size:0.75rem;font-weight:700;color:#f6dc9b}
+.adhan-prefs-chips{display:flex;flex-wrap:wrap;gap:5px}
+.adhan-pr-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:99px;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.08);color:#cbd5e1;font-family:inherit;font-size:0.74rem;font-weight:700;cursor:pointer;min-height:30px;transition:background 0.15s ease,border-color 0.15s ease,color 0.15s ease}
+.adhan-pr-chip.is-on{background:#065f46;border-color:#34d399;color:#ffffff}
+.adhan-pr-chip:not(.is-on){text-decoration:line-through;opacity:0.78}
+.adhan-pre10-row{display:flex;align-items:center;gap:7px;font-size:0.76rem;font-weight:700;color:#f8fafc;cursor:pointer;padding-top:6px;border-top:1px solid rgba(246,220,155,0.22)}
+.adhan-pre10-row input{width:16px;height:16px;accent-color:#d4a84e;cursor:pointer;flex-shrink:0}
+.prayer-adhan-playing{margin-top:8px;padding:8px 11px;border-radius:10px;background:linear-gradient(135deg,#c99738 0%,#a6761d 100%);color:#0b2239;font-size:0.82rem;font-weight:800;display:flex;flex-direction:column;gap:7px;box-shadow:0 4px 14px rgba(201,151,56,0.35)}
+.adhan-playing-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;width:100%}
+.adhan-prog-wrap{display:flex;align-items:center;gap:8px;width:100%}
+.adhan-prog-track{flex:1 1 auto;height:4px;border-radius:99px;background:rgba(11,34,57,0.28);overflow:hidden}
+.adhan-prog-fill{height:100%;width:0%;border-radius:99px;background:#0b2239;transition:width 0.25s linear}
+.adhan-prog-time{font-size:0.72rem;font-weight:800;background:#0b2239;color:#f6dc9b;padding:2px 7px;border-radius:6px;white-space:nowrap;flex-shrink:0}
 .adhan-playing-acts{display:inline-flex;align-items:center;gap:6px}
 .btn-adhan-play-now,.btn-adhan-stop{padding:4px 10px;border-radius:7px;border:0;font-family:inherit;font-size:0.75rem;font-weight:800;cursor:pointer}
 .btn-adhan-play-now{background:#065f46;color:#ffffff}
@@ -1988,7 +2003,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 
 
 /* ==========================================================================
-   v12.42 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
+   v12.43 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
    1. Desktop Quick-Icons placed cleanly inside .hero-right-col below #wisdom-card
    2. Enlarged Mobile Quick-Icons (56px), inline button icons (20px) & 2-col layout
    3. Greeting Studio Mobile Fix (flex-wrap, 3-col cards, fullscreen btn below frame)
@@ -2248,7 +2263,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.42 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
+/* v12.43 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
 .nks-utility-strip-wrap.is-in-hero-col {
   width: 100% !important;
   padding: 6px 0 0 !important;
@@ -2283,7 +2298,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.42 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
+/* v12.43 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
 .nks-prose-block{font-size:0.95rem;line-height:1.8;text-align:start}
 .nks-mp-isl{background:#ecfdf5;font-weight:800}
 .nks-mp-fri{background:#fdf6e7;font-weight:800}
@@ -2591,7 +2606,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 @keyframes nksJumpPulse{0%{box-shadow:inset 0 0 0 3px #d4a84e}100%{box-shadow:inset 0 0 0 0 transparent}}
 @keyframes nksDuaFadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 
-/* v12.42 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
+/* v12.43 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
 html[data-theme="dark"] .nks-p-161 {
   background: linear-gradient(145deg, #132d48 0%, #0f243b 100%) !important;
   border-color: #e3b963 !important;
@@ -2640,7 +2655,7 @@ html[data-theme="dark"] textarea::placeholder {
   }
 }
 
-/* v12.42 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
+/* v12.43 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
 .nks-print-size-dlg { max-width: 440px; }
 .nks-ps-sub { margin: 2px 0 12px; font-size: 0.84rem; color: #475569; text-align: center; }
 .nks-ps-thumb-row { display: flex; justify-content: center; margin-bottom: 12px; }
