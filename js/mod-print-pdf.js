@@ -219,20 +219,16 @@
       iframe.className = "nks-a4-print-iframe";
       document.body.appendChild(iframe);
 
-      const idoc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
-      if (!idoc) throw new Error("Iframe document unavailable");
-
       const baseHref = location.href.split("#")[0];
       const fontsHref = "https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap";
-      // Bind load listener BEFORE idoc.open() so cached css/print.css resolves immediately (<100ms)!
+      // Bind load listener BEFORE assigning srcdoc (zero document.write calls!)
       const iframeReady = new Promise((res) => {
         let done = false;
         const fin = () => { if (!done) { done = true; res(); } };
         iframe.addEventListener("load", fin, { once: true });
-        setTimeout(fin, 1400);
+        setTimeout(fin, 1600);
       });
-      idoc.open();
-      idoc.write(`<!DOCTYPE html>
+      iframe.srcdoc = `<!DOCTYPE html>
 <html lang="${U.escapeHtml(docLang)}" dir="${U.escapeHtml(rootDir)}">
 <head>
   <meta charset="UTF-8" />
@@ -240,13 +236,14 @@
   <title></title>
   <link rel="stylesheet" href="${fontsHref}" />
   <link rel="stylesheet" href="css/nks-overrides.css?v=12.29" />
-<link rel="stylesheet" href="css/print.css?v=12.29" />
+  <link rel="stylesheet" href="css/print.css?v=12.29" />
 </head>
 <body class="nks-print-sandbox ${isMonthly ? "is-monthly-print" : ""} ${isRamadan ? "is-ramadan-print" : ""}">${pr.innerHTML}</body>
-</html>`);
-      idoc.close();
+</html>`;
 
       await iframeReady;
+      const idoc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
+      if (!idoc || !idoc.body) throw new Error("Iframe document unavailable");
       if (idoc.fonts && idoc.fonts.ready) {
         try { await Promise.race([idoc.fonts.ready, new Promise(r => setTimeout(r, (isMonthly || isRamadan) ? 350 : 1000))]); } catch {}
       }
@@ -693,7 +690,7 @@
       }
       const blobUrl = URL.createObjectURL(pdfBlob);
       if (isIOS) {
-        window.open(blobUrl, "_blank");
+        window.open(blobUrl, "_blank", "noopener,noreferrer");
       } else {
         const a = document.createElement("a");
         a.href = blobUrl;

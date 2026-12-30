@@ -187,7 +187,7 @@
         "H1", "H2", "H3", "H4", "H5", "H6", "UL", "OL", "LI", "BLOCKQUOTE",
         "HR", "A", "TABLE", "THEAD", "TBODY", "TR", "TH", "TD"
       ]);
-      const ALLOWED_ATTRS = new Set(["dir", "class", "style", "href", "target", "rel", "colspan", "rowspan"]);
+      const ALLOWED_ATTRS = new Set(["dir", "class", "href", "target", "rel", "colspan", "rowspan"]);
       const walk = (node) => {
         const children = Array.from(node.childNodes);
         for (const child of children) {
@@ -3652,7 +3652,7 @@
     const s = getCurrentAdminSession();
     if (!s || !s.isSuperAdmin) return false;
     const u = String(s.username || "admin").trim().toLowerCase();
-    const superEm = String((window.NKS_FIREBASE && window.NKS_FIREBASE.SUPER_ADMIN_EMAIL) || "abedsh1977@gmail.com").toLowerCase();
+    const superEm = String((window.NKS_FIREBASE && window.NKS_FIREBASE.SUPER_ADMIN_EMAIL) || "").toLowerCase();
     return !u || u === "admin" || u === superEm;
   }
 
@@ -4112,7 +4112,7 @@
           tr: "Bu hesap ana yönetici tarafından geçici olarak devre dışı bırakıldı.",
           ku: "Ev hesab bi demkî ji aliyê rêveberê sereke ve hatiye sekinandin."
         };
-        const SUPER_EMAIL = (window.NKS_FIREBASE && window.NKS_FIREBASE.SUPER_ADMIN_EMAIL) || "abedsh1977@gmail.com";
+        const SUPER_EMAIL = String((window.NKS_FIREBASE && window.NKS_FIREBASE.SUPER_ADMIN_EMAIL) || "").toLowerCase();
 
         // 0. Unified Server-Verified Firebase Auth (admin / registered email / sub-admin email or username)
         if (window.firebase && typeof window.firebase.auth === "function") {
@@ -4126,7 +4126,7 @@
               const tok = fbUser ? await fbUser.getIdTokenResult(true) : null;
               const claims = (tok && tok.claims) || {};
               const signedEmail = String((fbUser && fbUser.email) || authEmail).toLowerCase();
-              const isFbSuper = claims.superAdmin === true || signedEmail === SUPER_EMAIL;
+              const isFbSuper = claims.superAdmin === true || (Boolean(SUPER_EMAIL) && signedEmail === SUPER_EMAIL);
 
               let profile = null;
               if (!isFbSuper && fbUser && window.NKS_FIREBASE && typeof window.NKS_FIREBASE.fetchMyAdminProfile === "function") {
@@ -4181,25 +4181,7 @@
           }
         }
 
-        // 1. Legacy Fallback: Local Super-Admin "admin"
-        const pHash = hashUserPassword(p);
-        if (lowerU === "admin" && (pHash === "f39b0f586a4c137bbed97003a64089735c6ecd0c71a14e907a55bd07094227d1" || pHash === "82448ec041c93d165cd4f01933d3ff9af96863bcf9370537f2d80df55c0e7cfc")) {
-          resetFailedLoginAttempts();
-          sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
-          touchAdminSessionActivity();
-          sessionStorage.setItem(ADMIN_USER_SESSION_KEY, JSON.stringify({
-            username: "admin",
-            displayName: "admin",
-            isSuperAdmin: true,
-            firebaseAuth: false,
-            permissions: [...ALL_DELEGATABLE_KEYS, "adm-display", "adm-users"]
-          }));
-          clearAdminDomPanels();
-          closeModalById("modal-admin-login");
-          renderAdminPanel();
-          openModalById("modal-admin-panel");
-          return;
-        }
+        // v12.30 Security Hardening: Legacy local SHA-256 login fallback removed (server-verified Firebase Auth only)
 
         // 2. Legacy Fallback: Local Delegated Sub-Users
         const foundUser = getAdminUsers().find(usr => usr && String(usr.username || "").toLowerCase() === lowerU);
@@ -4423,9 +4405,16 @@
       .catch(() => false);
   }
 
+  function _nksFetchTimeout(url, opts, ms) {
+    if (typeof AbortController === "undefined") return fetch(url, opts);
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), ms || 7000);
+    return fetch(url, Object.assign({}, opts || {}, { signal: ctrl.signal })).finally(() => clearTimeout(t));
+  }
+
   function pullFuelFromFirestore() {
     const url = `https://firestore.googleapis.com/v1/projects/${NKS_FUEL_PROJECT_ID}/databases/(default)/documents/nks_fuel?pageSize=20`;
-    return fetch(url, { headers: { Accept: "application/json" }, cache: "no-store" })
+    return _nksFetchTimeout(url, { headers: { Accept: "application/json" }, cache: "no-store" }, 7000)
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         const docs = (data && Array.isArray(data.documents)) ? data.documents : [];

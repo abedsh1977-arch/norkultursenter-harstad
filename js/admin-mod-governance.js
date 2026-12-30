@@ -4830,7 +4830,7 @@
         resetOkLocal: "✅ Passordet ble oppdatert i kontrollpanelet. Merk: For eldre Firebase-konto uten lagret gammelt passord, bruk «Send tilbakestilling» eller Firebase Console.",
         resetEmailSent: (e) => `✅ Tilbakestillingslenke sendt til ${e}!`,
         resetEmailFail: "⚠️ Kunne ikke sende e-postlenke (kontoen må ha ekte e-postadresse).",
-        superProtectedPw: "Firebase-passord (abedsh1977@gmail.com)",
+        superProtectedPw: "Firebase-passord (Super-Admin)",
         vaultNote: "🔒 Passordhvelvet lagres kun i privat nks_private (kun tilgjengelig for hovedadmin via e-postinnlogging) og eksporteres aldri offentlig."
       },
       en: {
@@ -4849,7 +4849,7 @@
         resetOkLocal: "✅ Password updated in Control Panel. Note: For an older Firebase account without a vaulted old password, use «Send Reset Link» or Firebase Console.",
         resetEmailSent: (e) => `✅ Firebase password reset link sent to ${e}!`,
         resetEmailFail: "⚠️ Could not send reset email (requires a real email address).",
-        superProtectedPw: "Firebase Password (abedsh1977@gmail.com)",
+        superProtectedPw: "Firebase Password (Super-Admin)",
         vaultNote: "🔒 Saved passwords are stored strictly inside private Firestore (nks_private, Super-Admin email auth only) and never exported publicly or to localStorage."
       },
       ar: {
@@ -4868,7 +4868,7 @@
         resetOkLocal: "✅ تم تحديث كلمة المرور في لوحة التحكم. ملاحظة: للحسابات القديمة التي لم تُحفظ كلمتها السابقة في الخزنة الخاصة، استخدم «إرسال رابط التعيين» أو Firebase Console لتحديث كلمة مرور Firebase.",
         resetEmailSent: (e) => `✅ تم إرسال رابط إعادة تعيين كلمة المرور من Firebase إلى ${e}!`,
         resetEmailFail: "⚠️ تعذّر إرسال الرابط (يتطلب حساباً ببريد إلكتروني حقيقي).",
-        superProtectedPw: "كلمة مرور Firebase (abedsh1977@gmail.com)",
+        superProtectedPw: "كلمة مرور Firebase (Super-Admin)",
         vaultNote: "🔒 خزنة كلمات المرور تُحفظ حصرياً داخل المسار الخاص nks_private (مقفول على بريد المدير العام فقط) ولا تُصدَّر نهائياً للعموم أو في site-data.js أو localStorage."
       },
       so: {
@@ -4887,7 +4887,7 @@
         resetOkLocal: "✅ Furaha waa la cusboonaysiiyay. Akoonnada hore ee Firebase isticmaal linkiga iimaylka.",
         resetEmailSent: (e) => `✅ Linkiga dib-u-dejinta waxaa loo diray ${e}!`,
         resetEmailFail: "⚠️ Lama diri karin iimaylka dib-u-dejinta.",
-        superProtectedPw: "Furaha Firebase (abedsh1977@gmail.com)",
+        superProtectedPw: "Furaha Firebase (Super-Admin)",
         vaultNote: "🔒 Furayaasha waxaa lagu kaydiyaa keliya nks_private (Maamulaha Guud keliya)."
       },
       tr: {
@@ -4906,7 +4906,7 @@
         resetOkLocal: "✅ Şifre panelde güncellendi. Eski Firebase hesapları için e-posta sıfırlama bağlantısını kullanın.",
         resetEmailSent: (e) => `✅ Şifre sıfırlama bağlantısı ${e} adresine gönderildi!`,
         resetEmailFail: "⚠️ Sıfırlama bağlantısı gönderilemedi (gerçek e-posta gerekir).",
-        superProtectedPw: "Firebase Şifresi (abedsh1977@gmail.com)",
+        superProtectedPw: "Firebase Şifresi (Super-Admin)",
         vaultNote: "🔒 Şifre kasası yalnızca özel nks_private alanında (Ana Yönetici) saklanır, herkese açık dışa aktarılmaz."
       },
       ku: {
@@ -4925,7 +4925,7 @@
         resetOkLocal: "✅ Şîfre di panelê de hat nûkirin. Ji bo hesabên kevn ên Firebase girêdana e-nameyê bikar bîne.",
         resetEmailSent: (e) => `✅ Girêdana nûkirina şîfreyê ji ${e} re hat şandin!`,
         resetEmailFail: "⚠️ E-nameya nûkirinê nehat şandin.",
-        superProtectedPw: "Şîfreya Firebase (abedsh1977@gmail.com)",
+        superProtectedPw: "Şîfreya Firebase (Super-Admin)",
         vaultNote: "🔒 Xezîneya şîfreyan tenê di nks_private de (Rêveberê Sereke) tê parastin."
       },
       ur: {
@@ -4944,7 +4944,7 @@
         resetOkLocal: "✅ پاس ورڈ پینل میں اپ ڈیٹ ہو گیا۔ پرانے Firebase اکاؤنٹ کے لیے ری سیٹ لنک استعمال کریں۔",
         resetEmailSent: (e) => `✅ پاس ورڈ ری سیٹ لنک ${e} پر بھیج دیا گیا!`,
         resetEmailFail: "⚠️ ری سیٹ ای میل نہیں بھیجی جا سکی (حقیقی ای میل درکار ہے)۔",
-        superProtectedPw: "Firebase پاس ورڈ (abedsh1977@gmail.com)",
+        superProtectedPw: "Firebase پاس ورڈ (Super-Admin)",
         vaultNote: "🔒 پاس ورڈ والٹ صرف نجی nks_private (مرکزی منتظم) میں محفوظ رہتا ہے اور کبھی عوامی نہیں ہوتا۔"
       },
       fa: {
@@ -4963,7 +4963,7 @@
         resetOkLocal: "✅ رمز عبور در پنل به‌روز شد. برای حساب‌های قدیمی Firebase از لینک ایمیل استفاده کنید.",
         resetEmailSent: (e) => `✅ لینک بازنشانی رمز عبور به ${e} ارسال شد!`,
         resetEmailFail: "⚠️ ارسال لینک بازنشانی ممکن نشد (نیاز به ایمیل واقعی).",
-        superProtectedPw: "رمز عبور Firebase (abedsh1977@gmail.com)",
+        superProtectedPw: "رمز عبور Firebase (Super-Admin)",
         vaultNote: "🔒 خزانه رمزها فقط در مسیر خصوصی nks_private (مدیر ارشد) ذخیره می‌شود و هرگز عمومی نمی‌شود."
       },
       ps: {
@@ -4982,7 +4982,7 @@
         resetOkLocal: "✅ پټنوم په پنل کې تازه شو. د زړو Firebase حسابونو لپاره د برېښنالیک لینک وکاروئ.",
         resetEmailSent: (e) => `✅ د پټنوم بیا تنظیمولو لینک ${e} ته ولېږل شو!`,
         resetEmailFail: "⚠️ لینک ونه لېږل شو (اصلي برېښنالیک اړین دی).",
-        superProtectedPw: "د Firebase پټنوم (abedsh1977@gmail.com)",
+        superProtectedPw: "د Firebase پټنوم (Super-Admin)",
         vaultNote: "🔒 د پټنوم خزانه یوازې په خصوصي nks_private (اصلي مدیر) کې ساتل کېږي."
       }
     };
@@ -5133,11 +5133,11 @@
             <tr class="adm-u-198">
               <td>
                 <strong dir="ltr">admin</strong>
-                <br/><small dir="ltr" class="adm-u-016">abedsh1977@gmail.com</small>
+                <br/><small dir="ltr" class="adm-u-016">Super-Admin</small>
               </td>
               <td class="adm-u-017">
                 <code dir="ltr" class="adm-u-199">••••••••</code>
-                <button type="button" class="btn btn-outline btn-sm adm-send-pw-mail adm-u-181" data-email="abedsh1977@gmail.com">${escapeHtml(PW.btnSendMail)}</button>
+                <button type="button" class="btn btn-outline btn-sm adm-send-pw-mail adm-u-181" data-email="Super-Admin">${escapeHtml(PW.btnSendMail)}</button>
               </td>
               <td class="adm-u-200"><span class="adm-u-201">${escapeHtml(L.superBadge)}</span></td>
               <td>✅</td>

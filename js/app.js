@@ -1777,12 +1777,23 @@
 
     body.querySelectorAll("[data-fuel-form]").forEach(form => form.addEventListener("submit", (ev) => {
       ev.preventDefault();
+      if (form.dataset.submitting === "1") return;
       const sid = form.dataset.fuelForm;
       const inp = form.querySelector("input");
+      const btn = form.querySelector('button[type="submit"]');
       const fb = document.getElementById("fuel-feedback-box");
       if (!inp || typeof S.updateFuelPrice !== "function") return;
+      form.dataset.submitting = "1";
+      if (btn) btn.disabled = true;
+      const unlockFuel = () => {
+        setTimeout(() => {
+          form.dataset.submitting = "0";
+          if (btn) btn.disabled = false;
+        }, 650);
+      };
       const res = S.updateFuelPrice(sid, fuelActiveTab, inp.value);
       if (!res.ok) {
+        unlockFuel();
         if (fb) {
           fb.className = "alert-box alert-warn";
           fb.style.display = "block";
@@ -2420,7 +2431,7 @@
         im.onload = () => resolve(im.naturalWidth > 0 ? im : null);
         im.onerror = () => {
           if (!isDataOrLocal && typeof fetch === "function") {
-            fetch(raw, { mode: "cors" })
+            fetchRawWithTimeout(raw, { mode: "cors" }, 7000)
               .then(r => r.ok ? r.blob() : null)
               .then(bl => {
                 if (!bl) { resolve(null); return; }
@@ -2650,7 +2661,7 @@
 
       const blobUrl = URL.createObjectURL(pdfBlob);
       if (isIOS) {
-        window.open(blobUrl, "_blank");
+        window.open(blobUrl, "_blank", "noopener,noreferrer");
       } else {
         const a = document.createElement("a");
         a.href = blobUrl;
@@ -5376,7 +5387,7 @@
     // Primary: Open-Meteo using MET Norway Nordic model (identical backend model to Yr.no, CORS-friendly)
     try {
       const omUrl = "https://api.open-meteo.com/v1/forecast?latitude=68.7983&longitude=16.5416&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,is_day&daily=sunrise,sunset&wind_speed_unit=ms&timezone=Europe%2FOslo&models=metno_seamless";
-      const r = await fetch(omUrl, { referrerPolicy: "no-referrer" });
+      const r = await fetchRawWithTimeout(omUrl, { referrerPolicy: "no-referrer" }, 7000);
       if (r.ok) {
         const d = await r.json();
         if (d && d.current) {
@@ -5409,7 +5420,7 @@
     // Secondary: Direct MET Norway Locationforecast API (Yr.no backend)
     try {
       const metUrl = "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=68.7983&lon=16.5416";
-      const r2 = await fetch(metUrl, { referrerPolicy: "no-referrer" });
+      const r2 = await fetchRawWithTimeout(metUrl, { referrerPolicy: "no-referrer" }, 7000);
       if (r2.ok) {
         const j = await r2.json();
         const ts = j.properties.timeseries[0];
@@ -5434,6 +5445,13 @@
   // =========================================================================
   // 6. LIVE NOK EXCHANGE RATES (Primary: Norges Bank API + Fallbacks + Cache)
   // =========================================================================
+  function fetchRawWithTimeout(url, opts, timeoutMs) {
+    if (typeof AbortController === "undefined") return fetch(url, opts);
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs || 7000);
+    return fetch(url, Object.assign({}, opts || {}, { signal: ctrl.signal })).finally(() => clearTimeout(timer));
+  }
+
   async function fetchJsonWithTimeout(url, timeoutMs) {
     const ms = timeoutMs || 7000;
     const isExtUrl = /^https?:\/\//i.test(String(url || ""));
@@ -9641,7 +9659,7 @@
         (async () => {
           for (const href of candidates) {
             try {
-              const res = await fetch(href, { method: "HEAD" });
+              const res = await fetchRawWithTimeout(href, { method: "HEAD" }, 5000);
               if (res.ok) {
                 const a = document.createElement("a");
                 a.href = href;
@@ -10220,7 +10238,33 @@
     window.NKS_SHARE_RAMADAN_CARD = (lblId) => ensureRamadanModule().then((ok) => { if (ok && typeof window.__NKS_MOD_RAMADAN.shareGreetingCard === "function") return window.__NKS_MOD_RAMADAN.shareGreetingCard(lblId); });
     window.NKS_DOWNLOAD_RAMADAN_ICS = () => ensureRamadanModule().then((ok) => { if (ok && typeof window.__NKS_MOD_RAMADAN.downloadIcs === "function") window.__NKS_MOD_RAMADAN.downloadIcs(); });
     window.NKS_DOWNLOAD_RAMADAN_PDF = (lblId) => ensureRamadanModule().then((ok) => { if (ok) return window.__NKS_MOD_RAMADAN.downloadPdf(lblId); });
-    window.NKS_ENSURE_BYLAWS = ensureBylawsLoaded;
+  
+  // v12.30 Phase 2: 9-Language Offline / Reconnect Status Guard (Weak-Network Resilience)
+  const NKS_NET_UI_9 = {
+    nb: { off: "📡 Ingen internettforbindelse — viser lagret innhold lokalt.", on: "✅ Tilkoblingen er tilbake! Oppdaterer data..." },
+    en: { off: "📡 Offline mode — showing cached local content.", on: "✅ Back online! Refreshing live data..." },
+    ar: { off: "📡 لا يوجد اتصال بالإنترنت — يتم عرض النسخة المحفوظة محلياً.", on: "✅ عاد الاتصال بالإنترنت! جارٍ تحديث البيانات..." },
+    so: { off: "📡 Internet la'aan — waxaa la muujinayaa xogta kaydsan.", on: "✅ Internetkii wuu soo noqday! Xogta waa la cusboonaysiinayaa..." },
+    tr: { off: "📡 Çevrimdışı mod — önbelleğe alınmış içerik gösteriliyor.", on: "✅ Bağlantı geri geldi! Veriler güncelleniyor..." },
+    ku: { off: "📡 Bê înternet — naveroka tomarkirî tê nîşandan.", on: "✅ Girêdan vegeriya! Dane tên nûkirin..." },
+    ur: { off: "📡 انٹرنیٹ دستیاب نہیں — محفوظ شدہ مواد دکھایا جا رہا ہے۔", on: "✅ انٹرنیٹ بحال ہو گیا! ڈیٹا اپ ڈیٹ ہو رہا ہے..." },
+    fa: { off: "📡 اتصال اینترنت قطع است — محتوای ذخیره‌شده نمایش داده می‌شود.", on: "✅ اتصال برقرار شد! در حال بروزرسانی داده‌ها..." },
+    ps: { off: "📡 انټرنېټ نشته — خوندي شوې محتوا ښودل کېږي.", on: "✅ انټرنېټ بېرته وصل شو! معلومات تازه کېږي..." }
+  };
+  if (typeof window !== "undefined" && !window.__NKS_NET_GUARD_BOUND) {
+    window.__NKS_NET_GUARD_BOUND = true;
+    window.addEventListener("offline", () => {
+      const m = NKS_NET_UI_9[currentLang] || NKS_NET_UI_9.nb;
+      if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(m.off, "warn", 5000);
+    });
+    window.addEventListener("online", () => {
+      const m = NKS_NET_UI_9[currentLang] || NKS_NET_UI_9.nb;
+      if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(m.on, "success", 3200);
+      try { if (typeof fetchLiveWeather === "function") fetchLiveWeather(); } catch {}
+    });
+  }
+
+  window.NKS_ENSURE_BYLAWS = ensureBylawsLoaded;
   window.NKS_ENSURE_CONTACT_JANAZAH = () => ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=12.29", () => !!window.__NKS_MOD_CONTACT_JANAZAH);
   window.NKS_ENSURE_ZAKAT = () => ensureAppModule("zakat", "js/mod-zakat.js?v=12.29", () => !!window.__NKS_MOD_ZAKAT);
   window.NKS_ENSURE_MEM_DONATE = () => ensureAppModule("mem_donate", "js/mod-membership-donate.js?v=12.29", () => !!window.__NKS_MOD_MEM_DONATE);

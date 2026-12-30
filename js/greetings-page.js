@@ -266,9 +266,9 @@
             } catch (e) { if (e && e.name === "AbortError") return true; }
           }
           const bu = URL.createObjectURL(pdfBlob);
-          if (isIOS) window.open(bu, "_blank");
+          if (isIOS) window.open(bu, "_blank", "noopener,noreferrer");
           else { const a = document.createElement("a"); a.href = bu; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); }
-          setTimeout(() => URL.revokeObjectURL(bu), 6000);
+          setTimeout(() => { try { URL.revokeObjectURL(bu); } catch {} }, 60000);
           return true;
         } catch { return false; }
       }
@@ -310,13 +310,11 @@
           iframe.setAttribute("aria-hidden", "true");
           iframe.className = "nks-a4-print-iframe";
           document.body.appendChild(iframe);
+          const iframeReady = new Promise(res => { let d = false; const f = () => { if (!d) { d = true; res(); } }; iframe.addEventListener("load", f, { once: true }); setTimeout(f, 1400); });
+          iframe.srcdoc = `<!DOCTYPE html><html lang="${esc(lang)}" dir="${isRtl ? "rtl" : "ltr"}"><head><meta charset="UTF-8" /><base href="${esc(location.href.split("#")[0])}" /><title></title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" /><link rel="stylesheet" href="css/nks-overrides.css?v=12.29" /><link rel="stylesheet" href="css/print.css?v=12.29" /></head><body class="nks-print-sandbox">${sheetHtml}</body></html>`;
+          await iframeReady;
           const idoc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
           if (!idoc) throw new Error("no iframe doc");
-          const iframeReady = new Promise(res => { let d = false; const f = () => { if (!d) { d = true; res(); } }; iframe.addEventListener("load", f, { once: true }); setTimeout(f, 1400); });
-          idoc.open();
-          idoc.write(`<!DOCTYPE html><html lang="${esc(lang)}" dir="${isRtl ? "rtl" : "ltr"}"><head><meta charset="UTF-8" /><base href="${esc(location.href.split("#")[0])}" /><title></title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" /><link rel="stylesheet" href="css/nks-overrides.css?v=12.29" /><link rel="stylesheet" href="css/print.css?v=12.29" /></head><body class="nks-print-sandbox">${sheetHtml}</body></html>`);
-          idoc.close();
-          await iframeReady;
           const imgs = Array.from(idoc.querySelectorAll("img"));
           await Promise.race([
             Promise.all(imgs.map(im => (im.complete && im.naturalWidth > 0) ? Promise.resolve() : new Promise(res => { im.onload = res; im.onerror = res; }))),

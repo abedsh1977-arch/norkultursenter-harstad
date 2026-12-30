@@ -788,7 +788,7 @@
     }
     const blobUrl = URL.createObjectURL(pdfBlob);
     if (isIOS || mode === "print") {
-      window.open(blobUrl, "_blank");
+      window.open(blobUrl, "_blank", "noopener,noreferrer");
     } else {
       const a = document.createElement("a");
       a.href = blobUrl;
@@ -797,7 +797,7 @@
       a.click();
       a.remove();
     }
-    setTimeout(() => { try { URL.revokeObjectURL(blobUrl); } catch {} }, 12000);
+    setTimeout(() => { try { URL.revokeObjectURL(blobUrl); } catch {} }, 60000);
     if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(ui.donePdf, "success", 3200);
   }
 

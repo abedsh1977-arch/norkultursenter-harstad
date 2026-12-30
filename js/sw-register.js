@@ -36,7 +36,9 @@
 
   function checkRemoteVersion() {
     if (!/^https?:$/i.test(location.protocol)) return;
-    fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const tmr = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
+    fetch("version.json?t=" + Date.now(), ctrl ? { cache: "no-store", signal: ctrl.signal } : { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         const remoteVer = data && data.version ? String(data.version).trim() : "";
@@ -53,7 +55,8 @@
           }
         }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => { if (tmr) clearTimeout(tmr); });
   }
 
   if ("serviceWorker" in navigator && /^https?:$/i.test(location.protocol)) {

@@ -1090,9 +1090,9 @@
         } catch (e) { if (e && e.name === "AbortError") return; }
       }
       const blobUrl = URL.createObjectURL(pdfBlob);
-      if (isIOS) window.open(blobUrl, "_blank");
+      if (isIOS) window.open(blobUrl, "_blank", "noopener,noreferrer");
       else { const a = document.createElement("a"); a.href = blobUrl; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); }
-      setTimeout(() => { try { URL.revokeObjectURL(blobUrl); } catch {} }, 12000);
+      setTimeout(() => { try { URL.revokeObjectURL(blobUrl); } catch {} }, 60000);
       if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(ui.pdfDone, "success", 3200);
     } catch (err) {
       console.error("[NKS Ramadan PDF]", err);

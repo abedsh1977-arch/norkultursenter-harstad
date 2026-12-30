@@ -80,13 +80,33 @@
     return hit ? hit[1] : "bin";
   }
 
+  const ALLOWED_UPLOAD_MIMES = new Set(["image/webp", "image/jpeg", "image/png", "application/pdf"]);
+  const MAX_IMAGE_UPLOAD_BYTES = 3 * 1024 * 1024;
+  const MAX_PDF_UPLOAD_BYTES = 8 * 1024 * 1024;
+
   async function uploadStorageFile(fileOrBlob, folderName, customBucket, fileNameHint, onProgress) {
     try {
-      if (!fileOrBlob || !isFirebaseUserSignedIn()) return null;
+      if (window.NKS_FIREBASE) window.NKS_FIREBASE.lastUploadError = "";
+      if (!fileOrBlob || !isFirebaseUserSignedIn()) {
+        if (window.NKS_FIREBASE) window.NKS_FIREBASE.lastUploadError = "auth_required";
+        return null;
+      }
       const stg = getStorageInstance(customBucket);
-      if (!stg) return null;
+      if (!stg) {
+        if (window.NKS_FIREBASE) window.NKS_FIREBASE.lastUploadError = "storage_disabled";
+        return null;
+      }
+      const mime = String(fileOrBlob.type || "").toLowerCase().trim();
+      if (!ALLOWED_UPLOAD_MIMES.has(mime)) {
+        if (window.NKS_FIREBASE) window.NKS_FIREBASE.lastUploadError = "disallowed_mime:" + (mime || "unknown");
+        return null;
+      }
+      const maxBytes = mime === "application/pdf" ? MAX_PDF_UPLOAD_BYTES : MAX_IMAGE_UPLOAD_BYTES;
+      if (typeof fileOrBlob.size === "number" && fileOrBlob.size > maxBytes) {
+        if (window.NKS_FIREBASE) window.NKS_FIREBASE.lastUploadError = "file_too_large";
+        return null;
+      }
       const safeFolder = String(folderName || "uploads").replace(/[^a-z0-9_-]/gi, "").toLowerCase() || "uploads";
-      const mime = fileOrBlob.type || "application/octet-stream";
       const ext = extFromMime(mime, fileNameHint || fileOrBlob.name);
       const fname = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
       const path = `nks_uploads/${safeFolder}/${fname}`;
@@ -111,7 +131,8 @@
       }
       const url = await ref.getDownloadURL();
       return (typeof url === "string" && /^https:\/\//i.test(url)) ? url : null;
-    } catch {
+    } catch (err) {
+      if (window.NKS_FIREBASE) window.NKS_FIREBASE.lastUploadError = String((err && err.message) || err || "upload_failed");
       return null;
     }
   }
