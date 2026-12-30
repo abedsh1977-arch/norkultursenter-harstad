@@ -17,7 +17,7 @@
 .qr-surah-banner{text-align:center;margin:10px 0 10px;padding:7px 14px;border-radius:99px;background:linear-gradient(90deg,#0b2239 0%,#164066 50%,#0b2239 100%);color:#f4d68c;border:1.5px solid #c99738;font-family:"Amiri","Cairo",serif;font-size:1.08rem;font-weight:700;letter-spacing:0.2px}
 .qr-bismillah{text-align:center;font-family:"Amiri Quran","Amiri",serif;font-size:1.35rem;color:#0b2239;margin:4px 0 10px}
 .qr-arabic-flow{font-family:"Amiri Quran","Amiri",serif;color:#161c24;text-align:justify;text-align-last:center;line-height:2.35;direction:rtl}
-.qr-ayah-num{display:inline-block;font-family:"Amiri","Cairo",sans-serif;font-size:0.76em;color:#9e711b;margin:0 3px;font-weight:700}
+.qr-ayah-num{display:inline-block;font-family:"Amiri","Cairo",sans-serif;font-size:0.76em;color:#724d09;margin:0 3px;font-weight:700}
 .qr-trans-list{display:flex;flex-direction:column;gap:10px}
 .qr-trans-row{padding:10px 12px;border-radius:10px;background:#fffefb;border:1px solid #e8dcc0}
 .qr-trans-ar{font-family:"Amiri Quran","Amiri",serif;color:#0b2239;direction:rtl;text-align:right;line-height:2.2;margin-bottom:6px}
@@ -224,7 +224,7 @@ html[lang="fa"] body,html[lang="ps"] body{font-family:"IBM Plex Sans Arabic","Ca
 .occasions-band .section-title{color:#0b2239;font-size:clamp(1.15rem,1.8vw,1.42rem)}
 .occasions-band .section-sub{color:#6b5a3c;font-size:0.88rem}
 .btn-occasions-all{background:#ffffff!important;color:#8a6116!important;border:1.5px solid #cfa248!important;font-weight:800!important;border-radius:999px!important;padding:7px 16px!important;font-size:0.84rem!important;box-shadow:0 2px 8px rgba(184,134,40,0.12);transition:background 0.18s ease,color 0.18s ease,transform 0.18s ease}
-.btn-occasions-all:hover{background:#c99738!important;color:#ffffff!important;transform:translateY(-1px)}
+.btn-occasions-all:hover{background:#dab042!important;color:#0b2239!important;transform:translateY(-1px)}
 .occasions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 @media (max-width:960px){.occasions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.occasions-band{padding:16px 14px 18px;border-radius:16px}
@@ -269,7 +269,7 @@ html[lang="fa"] body,html[lang="ps"] body{font-family:"IBM Plex Sans Arabic","Ca
 .mq-blueprint-frame{position:relative;border-radius:12px;overflow:hidden;border:1.5px solid #cbd7e6;background:#f4f8fc;margin-bottom:12px}
 .mq-blueprint-svg-wrap{padding:12px;background:linear-gradient(180deg,#f8fbff 0%,#eef4fa 100%)}
 .mq-blueprint-svg-wrap svg{width:100%;height:auto;display:block;max-height:310px}
-.mq-blueprint-note{font-size:0.77rem;color:#64748b;text-align:center;padding:6px 10px;background:#f1f5f9;border-top:1px solid #e2e8f0;font-weight:600}
+.mq-blueprint-note{font-size:0.77rem;color:#475569;text-align:center;padding:6px 10px;background:#f1f5f9;border-top:1px solid #e2e8f0;font-weight:600}
 .mq-zones-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px;margin-top:10px}
 .mq-zone-card{background:#f8fbff;border:1px solid #d5e1ee;border-radius:11px;padding:10px 12px}
 .mq-plan-section.is-exterior .mq-zone-card{background:#ffffff;border-color:#e5d2a4}
@@ -282,7 +282,7 @@ html[lang="fa"] body,html[lang="ps"] body{font-family:"IBM Plex Sans Arabic","Ca
 .mq-phase-card.st-done{border-color:#86efac;background:#f3fdf7}
 .mq-phase-card.st-in_progress{border-color:#e3be6a;background:#fffdf5}
 .mq-phase-num{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:#0b2239;color:#f6dc9b;border:1.5px solid #c99738;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:0.88rem;margin-top:2px}
-.mq-phase-card.st-done .mq-phase-num{background:#059669;color:#ffffff;border-color:#047857}
+.mq-phase-card.st-done .mq-phase-num{background:#047857;color:#ffffff;border-color:#065f46}
 .mq-phase-body{flex:1 1 auto;min-width:0}
 .mq-phase-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin-bottom:5px}
 .mq-phase-top h5{margin:0;font-size:0.94rem;color:#0b2239}
@@ -319,7 +319,7 @@ html[lang="fa"] body,html[lang="ps"] body{font-family:"IBM Plex Sans Arabic","Ca
 .fuel-brand-badge.br-unox{background:#eab308;color:#0b2239}
 .fuel-brand-badge.br-circlek{background:#dc2626;color:#ffffff}
 .fuel-brand-badge.br-yx{background:#be123c;color:#ffffff}
-.fuel-brand-badge.br-st1{background:#f59e0b;color:#7c2d12}
+.fuel-brand-badge.br-st1{background:#f59e0b;color:#431407}
 .fuel-price-chip{display:inline-flex;flex-direction:column;align-items:center;padding:5px 12px;border-radius:10px;background:#0b2239;color:#f6dc9b;font-weight:900;font-size:1rem;direction:ltr;min-width:96px}
 .fuel-station-card.is-cheapest .fuel-price-chip{background:#065f46;color:#ffffff}
 .fuel-age-tag{font-size:0.72rem;font-weight:700;color:#059669}
@@ -534,7 +534,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .cms-text-row{padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px;background:#fafcff}
 .cms-text-row.is-custom{border-color:#c99738;background:#fffdf6}
 .cms-text-row-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;font-size:0.82rem}
-.cms-text-row-head code{font-size:0.72rem;color:#64748b;background:#eef2f7;padding:1px 6px;border-radius:6px}
+.cms-text-row-head code{font-size:0.72rem;color:#475569;background:#eef2f7;padding:1px 6px;border-radius:6px}
 .cms-text-row-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
 .cms-custom-pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:0.7rem;font-weight:800;background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
 .prayer-adhan-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(201,151,56,0.35)}
@@ -2476,9 +2476,9 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 .nks-p-204{margin-top:10px;font-size:0.8rem}
 .nks-p-205{border-color:#c99738}
 .nks-p-206{margin:8px 0 0;font-size:0.8rem;color:var(--ink-muted);line-height:1.65;white-space:pre-line}
-.nks-p-207{width:100%;background:var(--vipps,#ff5b24);color:#fff;font-weight:800;padding:11px 14px;border-radius:10px}
+.nks-p-207{width:100%;background:#c73b0a;color:#fff;font-weight:800;padding:11px 14px;border-radius:10px}
 .nks-p-208{display:none;margin-top:8px;font-size:0.82rem}
-.nks-p-209{width:100%;display:inline-flex;justify-content:center;background:var(--vipps,#ff5b24);color:#fff;font-weight:800;padding:11px 14px;border-radius:10px}
+.nks-p-209{width:100%;display:inline-flex;justify-content:center;background:#c73b0a;color:#fff;font-weight:800;padding:11px 14px;border-radius:10px}
 .nks-p-210{font-size:0.82rem;line-height:1.6}
 .nks-p-211{color:var(--vipps)}
 .nks-p-212{text-align:center;margin-top:8px}
@@ -2488,7 +2488,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 .nks-p-216{cursor:pointer;font-weight:800;color:var(--andalus-deep);font-size:0.88rem}
 .nks-p-217{margin:8px 0 10px;font-size:0.82rem;color:var(--ink-muted)}
 .nks-p-218{display:none;margin-top:8px;font-size:0.84rem}
-.nks-p-219{background:var(--vipps);color:#fff;padding:3px 9px;font-size:0.74rem}
+.nks-p-219{background:#c73b0a;color:#fff;padding:3px 9px;font-size:0.74rem}
 .nks-p-220{padding:3px 9px;font-size:0.74rem}
 .nks-p-221{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .nks-p-222{font-size:0.86rem;font-weight:700}
@@ -2499,7 +2499,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 .nks-p-227{font-size:0.8rem;color:var(--ink-muted)}
 .nks-p-228{font-size:0.88rem;color:var(--andalus-deep);word-break:break-all;font-weight:700}
 .nks-p-229{display:flex;gap:6px;flex-wrap:wrap}
-.nks-p-230{background:var(--vipps);color:#fff}
+.nks-p-230{background:#c73b0a;color:#fff}
 .nks-p-231{text-align:center;margin-top:12px}
 .nks-p-232{width:165px;height:165px;object-fit:contain;margin:0 auto;border:1px solid var(--border);border-radius:10px}
 .nks-p-233{font-size:1.15rem;color:var(--andalus-deep)}
@@ -2573,3 +2573,52 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 50% { opacity: 0.92; }}
 @keyframes nksSpin{to { transform: rotate(360deg); }}
 @keyframes nksJumpPulse{0%{box-shadow:inset 0 0 0 3px #d4a84e}100%{box-shadow:inset 0 0 0 0 transparent}}
+
+/* v12.30 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
+html[data-theme="dark"] .nks-p-161 {
+  background: linear-gradient(145deg, #132d48 0%, #0f243b 100%) !important;
+  border-color: #e3b963 !important;
+  color: var(--dk-ink, #e8eef5) !important;
+}
+html[data-theme="dark"] .nks-p-042,
+html[data-theme="dark"] .nks-p-050 {
+  color: var(--dk-acc, #f6dc9b) !important;
+}
+html[data-theme="dark"] .nks-p-044,
+html[data-theme="dark"] .nks-p-045 {
+  color: var(--dk-muted, #b8c9dc) !important;
+}
+html[data-theme="dark"] .mq-blueprint-note {
+  background: var(--dk-surf2, #132d48) !important;
+  color: var(--dk-muted, #b8c9dc) !important;
+  border-top-color: var(--dk-brd, #244161) !important;
+}
+html[data-theme="dark"] .cms-text-row-head code {
+  background: var(--dk-surf2, #132d48) !important;
+  color: var(--dk-acc, #f6dc9b) !important;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #52657a;
+  opacity: 1;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #a8bdd4 !important;
+  opacity: 1;
+}
+@media (max-width: 480px) {
+  .filter-pills,
+  .mq-tabs-bar,
+  .gs-hscroll-row {
+    padding-inline-end: 22px;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  }
+  html[dir="rtl"] .filter-pills,
+  html[dir="rtl"] .mq-tabs-bar,
+  html[dir="rtl"] .gs-hscroll-row {
+    -webkit-mask-image: linear-gradient(to left, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to left, #000 88%, transparent 100%);
+  }
+}

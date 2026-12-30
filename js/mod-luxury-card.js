@@ -177,7 +177,7 @@
     if (logoIm) ctx.drawImage(logoIm, W / 2 - logoSz / 2, logoY, logoSz, logoSz);
 
     ctx.textAlign = "center"; ctx.textBaseline = "top";
-    ctx.fillStyle = isDark ? "#f5d787" : "#7a520b";
+    ctx.fillStyle = isDark ? "#f5d787" : "#623f04";
     ctx.font = `700 ${hasPhoto ? 24 : 28}px ${dispFam}`;
     ctx.fillText(brandName, W / 2, hasPhoto ? 164 : 216);
 
@@ -198,7 +198,7 @@
 
     let y = hasPhoto ? 266 : 352;
     if (hasPhoto) {
-      const boxW = 740, boxH = 300;
+      const boxW = 660, boxH = 260;
       const bx = (W - boxW) / 2, by = y;
       ctx.save();
       ctx.shadowColor = "rgba(0, 0, 0, 0.30)";
@@ -237,7 +237,7 @@
       ctx.lineWidth = 4;
       ctx.stroke();
       ctx.restore();
-      y += boxH + 26;
+      y += boxH + 22;
     }
 
     if (isCond && condLine) {
@@ -247,21 +247,21 @@
 
     ctx.fillStyle = isDark ? "#ffffff" : "#0b2239";
     ctx.font = `800 ${hasPhoto ? 36 : 44}px ${dispFam}`;
-    _nksCardWrapLines(ctx, titleStr, W - 170, hasPhoto ? 2 : 3).forEach((l) => { ctx.fillText(l, W / 2, y); y += hasPhoto ? 46 : 56; });
+    _nksCardWrapLines(ctx, titleStr, W - 240, hasPhoto ? 2 : 3).forEach((l) => { ctx.fillText(l, W / 2, y); y += hasPhoto ? 46 : 56; });
 
     y += 8;
     ctx.fillStyle = isCond ? "#94a3b8" : "#d49f2a";
-    ctx.fillRect(W / 2 - 130, y, 260, 3);
+    ctx.fillRect(W / 2 - 110, y, 220, 3);
     y += hasPhoto ? 20 : 32;
 
     ctx.fillStyle = isDark ? "#e2e8f0" : "#2d3a4b";
     ctx.font = `500 ${hasPhoto ? 27 : 31}px ${isRtl ? heriFam : bodyFam}`;
     const maxMsgLines = hasPhoto ? (isCond && condLine ? 4 : 5) : 8;
-    _nksCardWrapLines(ctx, msgStr, W - 170, maxMsgLines).forEach((l) => { ctx.fillText(l, W / 2, y); y += hasPhoto ? 40 : 47; });
+    _nksCardWrapLines(ctx, msgStr, W - 240, maxMsgLines).forEach((l) => { ctx.fillText(l, W / 2, y); y += hasPhoto ? 40 : 47; });
 
     ctx.fillStyle = isCond ? "rgba(203, 213, 225, 0.25)" : "rgba(184, 134, 40, 0.3)";
     ctx.fillRect(110, H - 150, W - 220, 2);
-    ctx.fillStyle = isDark ? "#cbd5e1" : "#6b5a3c";
+    ctx.fillStyle = isDark ? "#cbd5e1" : "#4a3b22";
     ctx.font = `700 24px ${bodyFam}`;
     const rawFoot = `${dateStr ? dateStr + "  •  " : ""}norkultursenter.no`;
     ctx.fillText(isRtl ? isolateLtrTokens(rawFoot) : rawFoot, W / 2, H - 126);

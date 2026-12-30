@@ -702,30 +702,30 @@
     ku: "📄 PDF Daxe"
   };
 
-  const BYLAWS_ADOPTION_DATE = "06.12.2026";
+  const BYLAWS_ADOPTION_DATE = "06/12/2026";
 
   const BYLAWS_ADOPTION_NOTICE = {
-    nb: "Vedtatt av generalforsamlingen den 06.12.2026",
-    en: "Adopted by the General Assembly on 06.12.2026",
-    ar: "تم اعتماد النظام الأساسي في الجمعية العمومية بتاريخ 06.12.2026",
-    ur: "جنرل اسمبلی کی جانب سے 06.12.2026 کو منظور شدہ",
-    fa: "مصوب مجمع عمومی به تاریخ 06.12.2026",
-    ps: "د عمومي غونډې لخوا په 06.12.2026 نېټه تصویب شوې",
-    so: "Waxaa ansixiyay Golaha Guud taariikhdu markay ahayd 06.12.2026",
-    tr: "06.12.2026 tarihinde Genel Kurul tarafından kabul edilmiştir",
-    ku: "Di 06.12.2026 de ji aliyê Civata Giştî ve hatiye pejirandin"
+    nb: "Vedtatt av generalforsamlingen den 06/12/2026",
+    en: "Adopted by the General Assembly on 06/12/2026",
+    ar: "تم اعتماد النظام الأساسي في الجمعية العمومية بتاريخ 06/12/2026",
+    ur: "جنرل اسمبلی کی جانب سے 06/12/2026 کو منظور شدہ",
+    fa: "مصوب مجمع عمومی به تاریخ 06/12/2026",
+    ps: "د عمومي غونډې لخوا په 06/12/2026 نېټه تصویب شوې",
+    so: "Waxaa ansixiyay Golaha Guud taariikhdu markay ahayd 06/12/2026",
+    tr: "06/12/2026 tarihinde Genel Kurul tarafından kabul edilmiştir",
+    ku: "Di 06/12/2026 de ji aliyê Civata Giştî ve hatiye pejirandin"
   };
 
   const BYLAWS_ADOPTION_FOOTER = {
-    nb: "Nor Kultursenter — Vedtatt av generalforsamlingen den 06.12.2026",
-    en: "Nor Kultursenter — Officially adopted by the General Assembly on 06.12.2026",
-    ar: "مركز نور الثقافي — تم اعتماد هذا النظام الأساسي في اجتماع الجمعية العمومية بتاريخ 06.12.2026",
-    ur: "نور کلچرل سینٹر — جنرل اسمبلی کے اجلاس میں مورخہ 06.12.2026 کو باضابطہ منظور شدہ",
-    fa: "مرکز فرهنگی نور — مصوب رسمی مجمع عمومی به تاریخ 06.12.2026",
-    ps: "د هارسټاد نور کلتوري مرکز — د 06.12.2026 عمومي غونډې لخوا په رسمي توګه تصویب شوې",
-    so: "Nor Kultursenter — Waxaa si rasmi ah u ansixiyay Golaha Guud 06.12.2026",
-    tr: "Nor Kultursenter — 06.12.2026 tarihli Genel Kurul toplantısında resmen kabul edilmiştir",
-    ku: "Nor Kultursenter — Di civîna Civata Giştî ya 06.12.2026 de bi fermî hatiye pejirandin"
+    nb: "Nor Kultursenter — Vedtatt av generalforsamlingen den 06/12/2026",
+    en: "Nor Kultursenter — Officially adopted by the General Assembly on 06/12/2026",
+    ar: "مركز نور الثقافي — تم اعتماد هذا النظام الأساسي في اجتماع الجمعية العمومية بتاريخ 06/12/2026",
+    ur: "نور کلچرل سینٹر — جنرل اسمبلی کے اجلاس میں مورخہ 06/12/2026 کو باضابطہ منظور شدہ",
+    fa: "مرکز فرهنگی نور — مصوب رسمی مجمع عمومی به تاریخ 06/12/2026",
+    ps: "د هارسټاد نور کلتوري مرکز — د 06/12/2026 عمومي غونډې لخوا په رسمي توګه تصویب شوې",
+    so: "Nor Kultursenter — Waxaa si rasmi ah u ansixiyay Golaha Guud 06/12/2026",
+    tr: "Nor Kultursenter — 06/12/2026 tarihli Genel Kurul toplantısında resmen kabul edilmiştir",
+    ku: "Nor Kultursenter — Di civîna Civata Giştî ya 06/12/2026 de bi fermî hatiye pejirandin"
   };
 
   const BYLAWS_ADOPTION_KEYWORDS_RE = /(vedtatt|generalforsamling|ikraft|oppdatert|revidert|gjeldende|adopted|general assembly|effective|approved|الجمعية\s*العمومية|اعتماد|المعتمد|صودق|أُقر|أقر|منظور|ansixiyay|golaha\s*guud|genel\s*kurul|kabul|civata\s*giştî|pejirandin)/i;
@@ -735,6 +735,8 @@
     let out = str
       // Replace placeholder adoption dates (XX.XX.2026, XX.XX.XXXX, DD.MM.2026, __.__.2026, xxxxx, etc.)
       .replace(/\b(?:XX|DD|__)[.\/-](?:XX|MM|__)[.\/-](?:20\d\d|XXXX|YYYY|____|\d\d)\b/gi, BYLAWS_ADOPTION_DATE)
+      .replace(/\b0?6\.12\.2026\b/g, BYLAWS_ADOPTION_DATE)
+      .replace(/x{3,}/gi, BYLAWS_ADOPTION_DATE)
       .replace(/(?:\b|\s)X{3,}(?:[.\/-]X+)*(?:[.\/-](?:20\d\d|\d\d))?\b/gi, (m) => (m.startsWith(" ") ? " " : "") + BYLAWS_ADOPTION_DATE)
       .replace(/_{2,}[.\/-]_{2,}[.\/-](?:20\d\d|_{2,4})/g, BYLAWS_ADOPTION_DATE)
       // Replace explicit previous bylaws draft/revision dates (16.11.2026 / 16.11.26 / 16.11.2025 / Arabic-Indic)
@@ -874,9 +876,29 @@
     return BYLAWS_ADOPTION_FOOTER[lang] || BYLAWS_ADOPTION_FOOTER.nb;
   }
 
+  const BYLAWS_EDITION_BTNS_9 = {
+    nb: { disp: "Utskrift / PDF (visning)", nbReady: "Norsk utgave (06/12/2026)" },
+    en: { disp: "Print / PDF (Current Lang)", nbReady: "Norwegian Edition (06/12/2026)" },
+    ar: { disp: "نسخة بلغة العرض (PDF/طباعة)", nbReady: "النسخة النرويجية الرسمية (06/12/2026)" },
+    so: { disp: "Daabac / PDF (Luqadda hadda)", nbReady: "Nuqulka Noorwiijiga (06/12/2026)" },
+    tr: { disp: "Yazdır / PDF (Mevcut Dil)", nbReady: "Norveççe Resmi Sürüm (06/12/2026)" },
+    ku: { disp: "Çapkirin / PDF (Zimanê niha)", nbReady: "Çapa Norwêcî ya Fermî (06/12/2026)" },
+    ur: { disp: "موجودہ زبان میں نسخہ (PDF/پرنٹ)", nbReady: "نارویجن سرکاری نسخہ (06/12/2026)" },
+    fa: { disp: "نسخه به زبان نمایش (PDF/چاپ)", nbReady: "نسخه رسمی نروژی (06/12/2026)" },
+    ps: { disp: "د اوسنۍ ژبې نسخه (PDF/چاپ)", nbReady: "رسمي ناروېژي نسخه (06/12/2026)" }
+  };
   function updateBylawsPdfButtonLabel() {
+    const lg = B.getLang() || "nb";
+    const ed = BYLAWS_EDITION_BTNS_9[lg] || BYLAWS_EDITION_BTNS_9.nb;
     const btn = document.getElementById("btn-download-bylaws-pdf");
-    if (btn) btn.innerHTML = `${nksIcoImg("bylaws", "btn-ico-inline")} <span>${U.escapeHtml(stripLeadingEmoji(BYLAWS_PDF_LABELS[B.getLang()] || BYLAWS_PDF_LABELS.nb))}</span>`;
+    if (btn) btn.innerHTML = `${nksIcoImg("bylaws", "btn-ico-inline")} <span>${U.escapeHtml(stripLeadingEmoji(BYLAWS_PDF_LABELS[lg] || BYLAWS_PDF_LABELS.nb))}</span>`;
+    const bDisp = document.getElementById("btn-bylaws-print-display");
+    if (bDisp) {
+      bDisp.innerHTML = `${nksIcoImg("print", "btn-ico-inline")} <span>${U.escapeHtml(ed.disp)}</span>`;
+      bDisp.classList.toggle("nks-init-hidden", lg === "nb");
+    }
+    const bNb = document.getElementById("btn-bylaws-print-nb");
+    if (bNb) bNb.innerHTML = `${nksIcoImg("bylaws", "btn-ico-inline")} <span>${U.escapeHtml(ed.nbReady)}</span>`;
   }
 
   function formatBylawsHeadingHtml(titleStr, isRtl) {
@@ -889,15 +911,18 @@
     return iso(U.escapeHtml(raw));
   }
 
-    function printBylawsFallbackPdf() {
+  function generateBylawsEdition(mode, forcePdf) {
     if (!window.NKS_BYLAWS) {
-      ensureBylawsLoaded().then((ok) => { if (ok) printBylawsFallbackPdf(); });
+      ensureBylawsLoaded().then((ok) => { if (ok) generateBylawsEdition(mode, forcePdf); });
       return;
     }
     patchBylawsAdoptionDateEverywhere();
     const pr = document.getElementById("print-root");
     if (!pr || !window.NKS_BYLAWS) return;
-    const activeLang = (B.getBylawsShowOrig() || !window.NKS_BYLAWS.languages[B.getLang()]) ? "nb" : B.getLang();
+    const dispLang = B.getLang() || "nb";
+    if (mode !== "nb" && dispLang !== "nb") restoreCachedBylawsLang(dispLang);
+    const hasDispReady = hasValidBylawsForLang(dispLang);
+    const activeLang = (mode === "nb" || !hasDispReady) ? "nb" : dispLang;
     const bylOvP = (getSiteCms().bylawsOverrides) || {};
     const chapters = (window.NKS_BYLAWS.languages[activeLang] || []).map(ch => {
       const chOv = bylOvP[String(ch.roman || ch.num)];
@@ -917,20 +942,25 @@
     const meta = window.NKS_BYLAWS.meta || {};
     const isRtl = isRtlLangCode(activeLang);
     const bylDirect = `${getSiteOriginUrl()}?open=bylaws`;
+    const cleanTxt = (s) => replaceBylawsOldDates(String(s || ""), activeLang, false);
+    const docHeading = activeLang === "nb"
+      ? "NOR KULTURSENTER — Vedtekter"
+      : `${replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER", activeLang, true)} — ${U.tMain("bylawsModalTitle") || "Vedtekter"}`;
     const bylPrintHtml = buildPrintLayoutHtml({
-      title: replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER", activeLang, true),
+      title: docHeading,
       subtitle: `${U.tMain("footerAddress")} • ${U.tMain("footerOrgNr")} • ${getBylawsAdoptionText(activeLang)}`,
+      metaRightHtml: `<div><strong>${activeLang.toUpperCase()}</strong></div><div dir="ltr">${BYLAWS_ADOPTION_DATE}</div>`,
       bodyHtml: `
         <p class="nks-p-096">${U.escapeHtml(BYLAWS_BISMILLAH_I18N[activeLang] || meta.bismillah || "")}</p>
         ${chapters.map(ch => `
           <div class="doc-a4-item nks-u-07">
-            <h3 class="nks-p-097" dir="${isRtl ? "rtl" : "ltr"}">${formatBylawsHeadingHtml(ch.title, isRtl)}</h3>
-            ${(ch.intro || []).map(p => `<p class="nks-p-098"><em>${U.escapeHtml(p)}</em></p>`).join("")}
+            <h3 class="nks-p-097" dir="${isRtl ? "rtl" : "ltr"}">${formatBylawsHeadingHtml(cleanTxt(ch.title), isRtl)}</h3>
+            ${(ch.intro || []).map(p => `<p class="nks-p-098"><em>${U.escapeHtml(cleanTxt(p))}</em></p>`).join("")}
             ${(ch.clauses || []).map(cl => `
               <div class="nks-p-099">
-                <strong>${cl.num}.</strong> ${U.escapeHtml(cl.text)}
-                ${(cl.notes || []).map(nt => `<div class="nks-p-100">${U.escapeHtml(nt)}</div>`).join("")}
-                ${(cl.sub && cl.sub.length) ? `<ul class="nks-p-101">${cl.sub.map(si => `<li>${U.escapeHtml(si)}</li>`).join("")}</ul>` : ""}
+                <strong>${U.escapeHtml(String(cl.num || ""))}.</strong> ${U.escapeHtml(cleanTxt(cl.text))}
+                ${(cl.notes || []).map(nt => `<div class="nks-p-100">${U.escapeHtml(cleanTxt(nt))}</div>`).join("")}
+                ${(cl.sub && cl.sub.length) ? `<ul class="nks-p-101">${cl.sub.map(si => `<li>${U.escapeHtml(cleanTxt(si))}</li>`).join("")}</ul>` : ""}
               </div>
             `).join("")}
           </div>
@@ -941,7 +971,12 @@
       directUrl: bylDirect,
       isRtl
     });
-    printOrMobilePdf(bylPrintHtml, "NKS-Harstad-Vedtekter.pdf", U.tMain("bylawsModalTitle"), { directUrl: bylDirect });
+    const outFile = `NKS-Harstad-Vedtekter-${activeLang.toUpperCase()}-06-12-2026.pdf`;
+    printOrMobilePdf(bylPrintHtml, outFile, docHeading, { directUrl: bylDirect, forcePdf: Boolean(forcePdf) });
+  }
+
+  function printBylawsFallbackPdf() {
+    generateBylawsEdition(B.getBylawsShowOrig() ? "nb" : "display", false);
   }
 
 
@@ -1303,6 +1338,7 @@
     updateBylawsPdfButtonLabel,
     getVisibleAnnualArchiveDocs,
     printBylawsFallbackPdf,
-    patchBylawsAdoptionDateEverywhere
+    patchBylawsAdoptionDateEverywhere,
+    generateBylawsEdition
   };
 })();

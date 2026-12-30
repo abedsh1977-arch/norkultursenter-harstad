@@ -1208,13 +1208,13 @@
     const _obs = new MutationObserver((muts) => {
       for (let i = 0; i < muts.length; i++) {
         const t = muts[i].target;
-        if (t && t.nodeType === 1 && t.closest && t.closest("#modal-admin")) {
+        if (t && t.nodeType === 1 && t.closest && t.closest("#modal-admin-panel")) {
           applyAdmDynamicVars(t);
         }
       }
     });
     const _bindObs = () => {
-      const m = document.getElementById("modal-admin");
+      const m = document.getElementById("modal-admin-panel");
       if (m) { applyAdmDynamicVars(m); _obs.observe(m, { childList: true, subtree: true }); }
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", _bindObs, { once: true });

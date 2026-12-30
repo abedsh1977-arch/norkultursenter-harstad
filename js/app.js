@@ -3148,27 +3148,32 @@
     const ui = getGreetingsUi();
     const gx = GREETINGS_EXTRA_9[currentLang] || GREETINGS_EXTRA_9.nb;
     const isCond = item.type === "condolence";
+    const isRtl = isRtlLangCode(currentLang);
     const badge = isCond ? ui.badgeCo : ui.badgeGr;
     const titleStr = resolveGreetingField(item, "title");
     const msgStr = resolveGreetingField(item, "message");
     const safePhoto = U.safeMediaUrl ? U.safeMediaUrl(item.image, "images/greeting-eid.jpg") : (item.image || "images/greeting-eid.jpg");
-    const directUrl = `${getSiteOriginUrl()}greetings.html?id=${encodeURIComponent(item.id || "")}`;
-    const bodyHtml = `
-      ${isCond ? `<div class="doc-a4-claim nks-u-34">${U.escapeHtml(gx.condLine)}</div>` : ""}
-      <h1 class="nks-u-24">${U.escapeHtml(titleStr)}</h1>
-      <div class="print-media-wrap">
-        <img src="${U.escapeHtml(safePhoto)}" class="print-content-img" alt="${U.escapeHtml(titleStr)}" loading="eager" decoding="sync" />
-        ${U.watermarkImgHtml(safePhoto, item.cleanWatermark)}
-      </div>
-      <div class="nks-u-35">${U.escapeHtml(msgStr)}</div>
+    const fontFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
+    const compactHtml = `
+      <article class="nks-greeting-compact-print ${isCond ? "is-condolence" : "is-greeting"}" dir="${isRtl ? "rtl" : "ltr"}" data-nks-ff="${fontFam}">
+        <div class="ngcp-badge">${U.escapeHtml(stripLeadingEmoji(badge))}</div>
+        ${isCond ? `<div class="ngcp-cond-line">${U.escapeHtml(gx.condLine)}</div>` : ""}
+        <h1 class="ngcp-title">${U.escapeHtml(titleStr)}</h1>
+        <div class="ngcp-media-wrap">
+          <img src="${U.escapeHtml(safePhoto)}" class="ngcp-img" alt="${U.escapeHtml(titleStr)}" width="640" height="400" loading="eager" decoding="sync" />
+        </div>
+        <p class="ngcp-msg">${U.escapeHtml(msgStr)}</p>
+        <div class="ngcp-foot" dir="ltr">${U.escapeHtml(item.date || "")} • norkultursenter.no</div>
+      </article>
     `;
-    const html = buildPrintLayoutHtml({
-      title: stripLeadingEmoji(ui.title),
-      metaRightHtml: `<div><strong>${U.escapeHtml(stripLeadingEmoji(badge))}</strong></div><div dir="ltr">${U.escapeHtml(item.date || "")}</div>`,
-      bodyHtml,
-      directUrl
-    });
-    printOrMobilePdf(html, `NKS-Occasion-${item.date || "card"}.pdf`, stripLeadingEmoji(ui.title), { directUrl, shareTitle: titleStr });
+    const pr = document.getElementById("print-root");
+    if (!pr) return;
+    pr.innerHTML = compactHtml;
+    if (isMobileOrTabletDevice()) {
+      shareGreetingCardPng(id);
+    } else {
+      triggerScopedDesktopPrint(pr);
+    }
   }
 
   async function shareGreetingCardPng(id) {
@@ -7557,12 +7562,36 @@
     fa: "دانلود PDF (مصوب 06.12.2026)",
     ps: "PDF ډاونلوډ (منظور شوې 06.12.2026)"
   };
+  const BYLAWS_ED_FAST_9 = {
+    nb: { disp: "Utskrift / PDF (visning)", nbReady: "Norsk utgave (06/12/2026)" },
+    en: { disp: "Print / PDF (Current Lang)", nbReady: "Norwegian Edition (06/12/2026)" },
+    ar: { disp: "نسخة بلغة العرض (PDF/طباعة)", nbReady: "النسخة النرويجية الرسمية (06/12/2026)" },
+    so: { disp: "Daabac / PDF (Luqadda hadda)", nbReady: "Nuqulka Noorwiijiga (06/12/2026)" },
+    tr: { disp: "Yazdır / PDF (Mevcut Dil)", nbReady: "Norveççe Resmi Sürüm (06/12/2026)" },
+    ku: { disp: "Çapkirin / PDF (Zimanê niha)", nbReady: "Çapa Norwêcî ya Fermî (06/12/2026)" },
+    ur: { disp: "موجودہ زبان میں نسخہ (PDF/پرنٹ)", nbReady: "نارویجن سرکاری نسخہ (06/12/2026)" },
+    fa: { disp: "نسخه به زبان نمایش (PDF/چاپ)", nbReady: "نسخه رسمی نروژی (06/12/2026)" },
+    ps: { disp: "د اوسنۍ ژبې نسخه (PDF/چاپ)", nbReady: "رسمي ناروېژي نسخه (06/12/2026)" }
+  };
   function updateBylawsPdfButtonLabel() {
     const btn = document.getElementById("btn-download-bylaws-pdf");
-    if (!btn) return;
-    const sp = btn.querySelector("span");
-    const txt = BYLAWS_PDF_LABELS_FAST[currentLang] || BYLAWS_PDF_LABELS_FAST.nb;
-    if (sp) sp.textContent = txt; else btn.textContent = txt;
+    if (btn) {
+      const sp = btn.querySelector("span");
+      const txt = BYLAWS_PDF_LABELS_FAST[currentLang] || BYLAWS_PDF_LABELS_FAST.nb;
+      if (sp) sp.textContent = txt; else btn.textContent = txt;
+    }
+    const ed = BYLAWS_ED_FAST_9[currentLang] || BYLAWS_ED_FAST_9.nb;
+    const bDisp = document.getElementById("btn-bylaws-print-display");
+    if (bDisp) {
+      const sp = bDisp.querySelector("span");
+      if (sp) sp.textContent = ed.disp; else bDisp.textContent = ed.disp;
+      bDisp.classList.toggle("nks-init-hidden", currentLang === "nb");
+    }
+    const bNb = document.getElementById("btn-bylaws-print-nb");
+    if (bNb) {
+      const sp = bNb.querySelector("span");
+      if (sp) sp.textContent = ed.nbReady; else bNb.textContent = ed.nbReady;
+    }
   }
   function ensureBoardAboutModule() {
     return ensureAppModule("board_about", "js/mod-board-about.js?v=12.29", () => !!window.__NKS_MOD_BOARD_ABOUT);
@@ -9581,6 +9610,25 @@
         } else {
           window.location.reload();
         }
+        return;
+      }
+
+      if (e.target.closest("#btn-bylaws-print-display")) {
+        e.preventDefault();
+        ensureBoardAboutModule().then((ok) => {
+          if (ok && window.__NKS_MOD_BOARD_ABOUT && window.__NKS_MOD_BOARD_ABOUT.generateBylawsEdition) {
+            window.__NKS_MOD_BOARD_ABOUT.generateBylawsEdition("display", false);
+          }
+        });
+        return;
+      }
+      if (e.target.closest("#btn-bylaws-print-nb")) {
+        e.preventDefault();
+        ensureBoardAboutModule().then((ok) => {
+          if (ok && window.__NKS_MOD_BOARD_ABOUT && window.__NKS_MOD_BOARD_ABOUT.generateBylawsEdition) {
+            window.__NKS_MOD_BOARD_ABOUT.generateBylawsEdition("nb", false);
+          }
+        });
         return;
       }
 

@@ -292,49 +292,16 @@
         const directUrl = `${location.origin}${location.pathname}?id=${encodeURIComponent(item.id || "")}`;
         const fontFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
         const sheetHtml = `
-          <div class="nks-a4-pages">
-            <section class="nks-a4-page" dir="${isRtl ? "rtl" : "ltr"}" data-nks-ff="${fontFam}">
-              <div class="nks-a4-page-head">
-                <div class="nks-print-header">
-                  <div class="nks-print-header-main">
-                    <img src="${esc((S && S.get && S.get().settings && S.get().settings.siteCms && S.get().settings.siteCms.brandLogo) ? safeUrl(S.get().settings.siteCms.brandLogo, "images/logo-main.png?v=12.29") : "images/logo-main.png?v=12.29")}" class="print-brand-logo print-keep-color" alt="Nor Kultursenter" width="44" height="44" loading="eager" decoding="sync" />
-                    <div class="nks-u-23">
-                      <h2 class="nks-print-head-title">${esc(String(ui.title || "").replace(/^[\s\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+/u, "").trim())}</h2>
-                      <div class="nks-print-head-sub">${(() => {
-                        const oN = (U && U.tMain) ? U.tMain("footerOrgName") : "Nor Kultursenter";
-                        const oA = (U && U.tMain) ? U.tMain("footerAddress") : "Strandgata 19, 9405 Harstad";
-                        const oR = (U && U.tMain) ? U.tMain("footerOrgNr") : "Org.nr. 995 361 485";
-                        const rawSub = `${esc(oN)} • ${esc(oA)} • ${esc(oR)}`;
-                        return (isRtl && U && U.isolateLtrHtml) ? U.isolateLtrHtml(rawSub) : rawSub;
-                      })()}</div>
-                    </div>
-                  </div>
-                  <div class="nks-print-head-meta"><div><strong>${esc(badge)}</strong></div><div dir="ltr">${esc(item.date || "")}</div></div>
-                </div>
-              </div>
-              <div class="nks-a4-page-body">
-                ${isCond ? `<div class="doc-a4-claim nks-u-34">${esc(gx.condLine)}</div>` : ""}
-                <h1 class="nks-u-24">${esc(titleTxt)}</h1>
-                <div class="print-media-wrap">
-                  <img src="${esc(imgUrl)}" class="print-content-img" alt="${esc(titleTxt)}" loading="eager" decoding="sync" />
-                  ${U && U.watermarkImgHtml ? U.watermarkImgHtml(imgUrl, item.cleanWatermark) : ""}
-                </div>
-                <div class="nks-u-35">${esc(msgTxt)}</div>
-              </div>
-              <div class="nks-a4-page-foot">
-                <div class="nks-print-footer">
-                  <span class="nks-print-footer-url" dir="ltr">${esc(directUrl)}</span>
-                  <span class="nks-print-footer-page" dir="ltr">1 / 1</span>
-                  <span class="nks-print-footer-org">${(() => {
-                    const oN = (U && U.tMain) ? U.tMain("footerOrgName") : "Nor Kultursenter";
-                    const oA = (U && U.tMain) ? U.tMain("footerAddress") : "Strandgata 19, 9405 Harstad";
-                    const rawF = `${esc(oN)} • ${esc(oA)}`;
-                    return (isRtl && U && U.isolateLtrHtml) ? U.isolateLtrHtml(rawF) : rawF;
-                  })()}</span>
-                </div>
-              </div>
-            </section>
-          </div>`;
+          <article class="nks-greeting-compact-print ${isCond ? "is-condolence" : "is-greeting"}" dir="${isRtl ? "rtl" : "ltr"}" data-nks-ff="${fontFam}">
+            <div class="ngcp-badge">${esc(String(badge || "").replace(/^[\s\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+/u, "").trim())}</div>
+            ${isCond ? `<div class="ngcp-cond-line">${esc(gx.condLine)}</div>` : ""}
+            <h1 class="ngcp-title">${esc(titleTxt)}</h1>
+            <div class="ngcp-media-wrap">
+              <img src="${esc(imgUrl)}" class="ngcp-img" alt="${esc(titleTxt)}" width="640" height="400" loading="eager" decoding="sync" />
+            </div>
+            <p class="ngcp-msg">${esc(msgTxt)}</p>
+            <div class="ngcp-foot" dir="ltr">${esc(item.date || "")} • norkultursenter.no</div>
+          </article>`;
         try {
           const oldF = document.getElementById("nks-print-sandbox-frame");
           if (oldF) oldF.remove();

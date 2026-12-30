@@ -1063,6 +1063,10 @@
                   <div class="amp-pc-row"><span>${escapeHtml(tMain("isha") || "Isha")}</span><strong dir="ltr">20:30</strong></div>
                   <div class="amp-pc-ram-btn" id="amp-ram-btn"><img src="images/ramadan-icon-${escapeHtml(["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].includes(String(rt.iconStyle||"")) ? String(rt.iconStyle) : "3")}.webp?v=12.29" id="amp-ram-ico" alt="" width="34" height="34" /><span>${escapeHtml(tMain("ramadanPlanBtn") || (({nb:"Ramadan-plan",en:"Ramadan",ar:"إمساكية رمضان",so:"Ramadaan",tr:"İmsakiye",ku:"Îmsakiye",ur:"رمضان امساکیہ",fa:"امساکیه رمضان",ps:"رمضان مهالوېش"})[lang] || "Ramadan"))}</span></div>
                 </div>
+                <div class="amp-globe-prev-row" id="amp-globe-prev-row">
+                  <span class="amp-globe-prev-orb is-sz-${escapeHtml(["off","small","medium","large"].includes(String(rt.emblemSize||"")) ? String(rt.emblemSize) : "medium")}" id="amp-globe-prev" aria-hidden="true"></span>
+                  <span class="amp-globe-prev-lbl" id="amp-globe-prev-lbl">3D Globe</span>
+                </div>
                 <div class="amp-footer" id="amp-footer">
                   <span>${escapeHtml(tMain("footerOrgName") || "Nor Kultursenter")} • Strandgata 19, Harstad</span>
                 </div>
@@ -1921,6 +1925,16 @@
           : (isNewYear ? `images/icon-newyear-${selNy}.webp?v=12.29` : `images/ramadan-icon-${selIco}.webp?v=12.29`);
       }
 
+      const embSzSel = document.getElementById("set-ram-emblem-size");
+      const embSzVal = (embSzSel && ["off", "small", "medium", "large"].includes(embSzSel.value)) ? embSzSel.value : "medium";
+      const gRow = document.getElementById("amp-globe-prev-row");
+      const gOrb = document.getElementById("amp-globe-prev");
+      const gLbl = document.getElementById("amp-globe-prev-lbl");
+      if (gRow) gRow.style.display = embSzVal === "off" ? "none" : "flex";
+      if (gOrb) gOrb.className = "amp-globe-prev-orb is-sz-" + embSzVal;
+      if (gLbl && embSzSel && embSzSel.selectedOptions && embSzSel.selectedOptions[0]) {
+        gLbl.textContent = embSzSel.selectedOptions[0].textContent;
+      }
       const stLbl = document.getElementById("amp-status-lbl");
       if (stLbl) {
         const selOpt = document.getElementById("set-ram-site-theme")?.selectedOptions?.[0]?.textContent || stLbl.dataset.offTxt;
@@ -1956,6 +1970,7 @@
         });
       }
     };
+    document.getElementById("set-ram-emblem-size")?.addEventListener("change", updateRamadanMobilePreview);
     document.getElementById("set-ram-auto-icon")?.addEventListener("change", () => {
       const curTh = document.getElementById("set-ram-site-theme")?.value || "off";
       applyAutoIconForTheme(curTh);

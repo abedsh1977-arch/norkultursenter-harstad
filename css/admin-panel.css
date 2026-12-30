@@ -903,3 +903,46 @@
 .adm-gal-dim{opacity:0.58}
 .adm-gal-editing{outline:2px solid var(--gold)}
 .adm-top-bar-box{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:6px 0 10px;font-size:0.8rem;padding:8px 12px}
+
+/* v12.30 Phase 1: Live 3D Globe Preview in Admin Phone Simulator */
+.amp-globe-prev-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 5px 8px;
+  margin: 4px 8px 0;
+  border-radius: 10px;
+  background: rgba(11, 34, 57, 0.08);
+  border: 1px dashed rgba(201, 151, 56, 0.45);
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+.amp-globe-prev-orb {
+  display: inline-block;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fff3c4 0%, #d4a84e 45%, #7a520b 100%);
+  border: 1.5px solid #f6dc9b;
+  box-shadow: 0 2px 6px rgba(11, 34, 57, 0.25);
+  transition: width 0.2s ease, height 0.2s ease;
+}
+.amp-globe-prev-orb.is-sz-small { width: 18px; height: 18px; }
+.amp-globe-prev-orb.is-sz-medium { width: 24px; height: 24px; }
+.amp-globe-prev-orb.is-sz-large { width: 32px; height: 32px; }
+
+/* v12.30 Phase 1: Unified Admin Panel Dark Mode Coverage (47 Light Containers & 26 Dark Text Classes) */
+html[data-theme="dark"] .adm-u-005, html[data-theme="dark"] .adm-u-014, html[data-theme="dark"] .adm-u-015, html[data-theme="dark"] .adm-u-024, html[data-theme="dark"] .adm-u-042, html[data-theme="dark"] .adm-u-051, html[data-theme="dark"] .adm-u-065, html[data-theme="dark"] .adm-u-090, html[data-theme="dark"] .adm-u-099, html[data-theme="dark"] .adm-u-105, html[data-theme="dark"] .adm-u-109, html[data-theme="dark"] .adm-u-110, html[data-theme="dark"] .adm-u-111, html[data-theme="dark"] .adm-u-118, html[data-theme="dark"] .adm-u-123, html[data-theme="dark"] .adm-u-127, html[data-theme="dark"] .adm-u-130, html[data-theme="dark"] .adm-u-131, html[data-theme="dark"] .adm-u-133, html[data-theme="dark"] .adm-u-138, html[data-theme="dark"] .adm-u-145, html[data-theme="dark"] .adm-u-176, html[data-theme="dark"] .adm-u-198, html[data-theme="dark"] .adm-u-201, html[data-theme="dark"] .adm-u-255, html[data-theme="dark"] .adm-u-262, html[data-theme="dark"] .adm-u-263, html[data-theme="dark"] .adm-u-269, html[data-theme="dark"] .adm-u-278, html[data-theme="dark"] .adm-u-288, html[data-theme="dark"] .adm-u-290, html[data-theme="dark"] .adm-u-298, html[data-theme="dark"] .adm-u-301, html[data-theme="dark"] .adm-u-303, html[data-theme="dark"] .adm-u-305, html[data-theme="dark"] .adm-u-314, html[data-theme="dark"] .adm-u-333, html[data-theme="dark"] .adm-u-341, html[data-theme="dark"] .adm-u-345, html[data-theme="dark"] .adm-u-359, html[data-theme="dark"] .adm-u-369, html[data-theme="dark"] .adm-u-372, html[data-theme="dark"] .adm-u-378, html[data-theme="dark"] .adm-u-379, html[data-theme="dark"] .adm-u-390, html[data-theme="dark"] .adm-u-392, html[data-theme="dark"] .adm-u-393 {
+  background: var(--dk-surf2, #132d48) !important;
+  border-color: var(--dk-brd, #244161) !important;
+  color: var(--dk-ink, #e8eef5) !important;
+}
+html[data-theme="dark"] .adm-u-001, html[data-theme="dark"] .adm-u-003, html[data-theme="dark"] .adm-u-004, html[data-theme="dark"] .adm-u-048, html[data-theme="dark"] .adm-u-055, html[data-theme="dark"] .adm-u-071, html[data-theme="dark"] .adm-u-075, html[data-theme="dark"] .adm-u-155, html[data-theme="dark"] .adm-u-160, html[data-theme="dark"] .adm-u-163, html[data-theme="dark"] .adm-u-176, html[data-theme="dark"] .adm-u-206, html[data-theme="dark"] .adm-u-211, html[data-theme="dark"] .adm-u-212, html[data-theme="dark"] .adm-u-220, html[data-theme="dark"] .adm-u-223, html[data-theme="dark"] .adm-u-246, html[data-theme="dark"] .adm-u-249, html[data-theme="dark"] .adm-u-250, html[data-theme="dark"] .adm-u-252, html[data-theme="dark"] .adm-u-253, html[data-theme="dark"] .adm-u-291, html[data-theme="dark"] .adm-u-292, html[data-theme="dark"] .adm-u-328, html[data-theme="dark"] .adm-u-337, html[data-theme="dark"] .adm-u-368 {
+  color: var(--dk-ink, #e8eef5) !important;
+}
+html[data-theme="dark"] .adm-u-002, html[data-theme="dark"] .adm-u-201, html[data-theme="dark"] .adm-u-265, html[data-theme="dark"] .adm-u-269, html[data-theme="dark"] .adm-u-290 {
+  color: var(--dk-acc, #f6dc9b) !important;
+}
+html[data-theme="dark"] .amp-globe-prev-row {
+  background: rgba(246, 220, 155, 0.1);
+  color: var(--dk-acc, #f6dc9b);
+}

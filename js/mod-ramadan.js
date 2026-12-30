@@ -1252,19 +1252,19 @@
 
     let logoY = 0, headY = 0, subY = 0, footY = 0, zoneTop = 0, zoneBot = 0;
     if (isWide || isSq) {
-      logoY = showLogo ? (safeTop + logoR + 4) : 0;
-      headY = showLogo ? (logoY + logoR + 58) : (safeTop + 56);
+      logoY = showLogo ? (safeTop + logoR + 18) : 0;
+      headY = showLogo ? (logoY + logoR + 54) : (safeTop + 58);
       subY  = headY + 56;
       footY = safeBot - 24;
       zoneTop = subY + 34;
-      zoneBot = footY - 36;
+      zoneBot = footY - 44;
     } else if (isCharcoal) {
       headY = 176;
       subY  = 248;
       footY = 1815;
       logoY = footY - 82;
       zoneTop = 1410;
-      zoneBot = showLogo ? (logoY - logoR - 22) : (footY - 56);
+      zoneBot = showLogo ? (logoY - logoR - 38) : (footY - 56);
     } else if (isDome) {
       headY = 170;
       subY  = 242;
@@ -1274,7 +1274,7 @@
       zoneBot = 1390;
     } else {
       if (showLogo && !logoAtFooter) {
-        logoY = safeTop + logoR + 6;
+        logoY = safeTop + logoR + 18;
         headY = logoY + logoR + 74;
       } else {
         headY = safeTop + 66;
@@ -1283,7 +1283,7 @@
       footY = safeBot - 30;
       if (showLogo && logoAtFooter) {
         logoY = footY - 78;
-        zoneBot = logoY - logoR - 26;
+        zoneBot = logoY - logoR - 38;
       } else {
         zoneBot = footY - 54;
       }
@@ -1333,9 +1333,9 @@
       ctx.shadowColor = isLight ? "rgba(255, 253, 247, 0.96)" : "rgba(4, 10, 20, 0.88)";
       ctx.shadowBlur = isLight ? 10 : 14;
       ctx.shadowOffsetY = 2;
-      ctx.fillStyle = isLight ? "#6b4506" : "#f6dc9b";
+      ctx.fillStyle = isLight ? "#5c3904" : "#f6dc9b";
       ctx.font = `800 ${isSq ? 48 : 54}px ${fontSerif}`;
-      ctx.fillText(isoT(headTxt).slice(0, 46), W / 2, headY, W - 180);
+      ctx.fillText(isoT(headTxt).slice(0, 46), W / 2, headY, W - 240);
       ctx.restore();
     }
     ctx.save();
@@ -1344,7 +1344,7 @@
     ctx.shadowOffsetY = 1;
     ctx.fillStyle = isLight ? "#2c2214" : "#f7eedb";
     ctx.font = `700 ${isSq ? 22 : 24}px ${fontSans}`;
-    ctx.fillText(isoT(subTxt), W / 2, subY, W - 200);
+    ctx.fillText(isoT(subTxt), W / 2, subY, W - 250);
     ctx.restore();
 
     const divY = subY + 26;
