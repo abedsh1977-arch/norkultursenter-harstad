@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER — LAZY ADMIN MODULE: SETTINGS, SEASONS, RAMADAN & DEALS (v12.38)
+   NOR KULTURSENTER — LAZY ADMIN MODULE: SETTINGS, SEASONS, RAMADAN & DEALS (v12.39)
    Tab: adm-settings
    ========================================================================== */
 (function () {
@@ -624,7 +624,7 @@
     const _sortAdmBd = (arr) => arr.slice().sort((a, b) => (Number(a.sortOrder) || 99) - (Number(b.sortOrder) || 99));
     const admRegBoard = _sortAdmBd((STORE.board || []).filter(b => b && !isDeputyBoardMember(b)));
     const admDepBoard = _sortAdmBd((STORE.board || []).filter(b => b && isDeputyBoardMember(b)));
-    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=12.38" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
+    const _admIco3d = (k) => `<img src="images/icon-${k}.png?v=12.39" class="board-badge-ico" alt="" width="16" height="16" loading="lazy" />`;
     const _buildAdmBoardRow = (b, idx, isDep) => `
       <tr class="${b.visible === false ? "adm-row-dim" : (isDep ? "adm-row-dep" : "")}">
         <td class="${isDep ? "adm-col-dep" : "adm-col-reg"}" dir="ltr">#${Number(b.sortOrder) || (idx + 1)}</td>
@@ -884,43 +884,61 @@
                     </button>`;
                   }).join("")}
                 </div>
-                <select id="set-ram-site-theme" class="form-control">
+                                <select id="set-ram-site-theme" class="form-control">
                   <option value="off" ${(rt.siteTheme || "off") === "off" ? "selected" : ""}>${escapeHtml(RM.thOff)}</option>
-                  <option value="navy_royal" ${rt.siteTheme === "navy_royal" ? "selected" : ""}>${escapeHtml(RM.thNavy)}</option>
-                  <option value="emerald_light" ${rt.siteTheme === "emerald_light" ? "selected" : ""}>${escapeHtml(RM.thEmerald)}</option>
-                  <option value="pearl_gold" ${rt.siteTheme === "pearl_gold" ? "selected" : ""}>${escapeHtml(RM.thPearl)}</option>
-                  <option value="alhambra_ruby" ${rt.siteTheme === "alhambra_ruby" ? "selected" : ""}>${escapeHtml(RM.thRuby)}</option>
-                  <option value="damascus_lapis" ${rt.siteTheme === "damascus_lapis" ? "selected" : ""}>${escapeHtml(RM.thLapis)}</option>
-                  <option value="mamluk_bronze" ${rt.siteTheme === "mamluk_bronze" ? "selected" : ""}>${escapeHtml(RM.thBronze)}</option>
-                  <option value="sage_zellige" ${rt.siteTheme === "sage_zellige" ? "selected" : ""}>${escapeHtml(RM.thSage)}</option>
-                  <option value="eid_emerald" ${rt.siteTheme === "eid_emerald" ? "selected" : ""}>${escapeHtml(RM.thEid)}</option>
-                  <option value="eid_amethyst" ${rt.siteTheme === "eid_amethyst" ? "selected" : ""}>${escapeHtml(RM.thEidAmethyst)}</option>
-                  <option value="eid_rosegold" ${rt.siteTheme === "eid_rosegold" ? "selected" : ""}>${escapeHtml(RM.thEidRoseGold)}</option>
-                  <option value="national_17mai" ${rt.siteTheme === "national_17mai" ? "selected" : ""}>${escapeHtml(({ nb: "🇳🇴 17. mai (1) — Klassisk Marineblå & Rød", en: "🇳🇴 17. mai (1) — Classic Royal Navy & Crimson", ar: "🇳🇴 17 مايو (نموذج 1) — الكحلي الملكي والأحمر", so: "🇳🇴 17. mai (1) — Buluug & Cas", tr: "🇳🇴 17 Mayıs (1) — Klasik Lacivert & Kırmızı", ku: "🇳🇴 17. mai (1) — Klasîk", ur: "🇳🇴 17 مئی (ماڈل 1) — شاہی نیلا اور سرخ", fa: "🇳🇴 ۱۷ مه (مدل ۱) — سرمه‌ای و قرمز کلاسیک", ps: "🇳🇴 ۱۷ مه (موډل ۱) — کلاسیک" })[lang] || "🇳🇴 17. mai (1)")}</option>
-                  <option value="national_17mai_gold" ${rt.siteTheme === "national_17mai_gold" ? "selected" : ""}>${escapeHtml(({ nb: "🇳🇴 17. mai (2) — Festlig Gull & Bånd", en: "🇳🇴 17. mai (2) — Golden Festive Nordic", ar: "🇳🇴 17 مايو (نموذج 2) — العنابي الاحتفالي والذهب العتيق", so: "🇳🇴 17. mai (2) — Dahab", tr: "🇳🇴 17 Mayıs (2) — Altın Şenlik", ku: "🇳🇴 17. mai (2) — Zêrîn", ur: "🇳🇴 17 مئی (ماڈل 2) — سنہری تہوار", fa: "🇳🇴 ۱۷ مه (مدل ۲) — طلایی جشن", ps: "🇳🇴 ۱۷ مه (موډل ۲) — زرین" })[lang] || "🇳🇴 17. mai (2)")}</option>
-                  <option value="national_17mai_ivory" ${rt.siteTheme === "national_17mai_ivory" ? "selected" : ""}>${escapeHtml(({ nb: "🇳🇴 17. mai (3) — Lys Elfenben & Flaggbånd", en: "🇳🇴 17. mai (3) — Light Ivory & Nordic Ribbon", ar: "🇳🇴 17 مايو (نموذج 3) — العاجي الفاتح والشريط النرويجي", so: "🇳🇴 17. mai (3) — Cad & Iftiin", tr: "🇳🇴 17 Mayıs (3) — Açık Fildişi", ku: "🇳🇴 17. mai (3) — Spî û Ronahî", ur: "🇳🇴 17 مئی (ماڈل 3) — روشن عاجی", fa: "🇳🇴 ۱۷ مه (مدل ۳) — عاجی روشن", ps: "🇳🇴 ۱۷ مه (موډل ۳) — روښانه سپین" })[lang] || "🇳🇴 17. mai (3)")}</option>
-                  <option value="new_year_gold" ${rt.siteTheme === "new_year_gold" ? "selected" : ""}>${escapeHtml(({ nb: "✨ Nyttår 2027 (1) — Midnatt Gull", en: "✨ New Year 2027 (1) — Midnight Celestial Gold", ar: "✨ رأس السنة 2027 (نموذج 1) — الأسود الفلكي والذهب اللامع", so: "✨ Sannadka 2027 (1) — Dahab", tr: "✨ Yeni Yıl 2027 (1) — Gece Yarısı Altın", ku: "✨ Sala Nû 2027 (1) — Zêrîn", ur: "✨ نیا سال 2027 (ماڈل 1) — سنہری نصف شب", fa: "✨ سال نو ۲۰۲۷ (مدل ۱) — طلایی نیمه‌شب", ps: "✨ نوی کال ۲۰۲۷ (موډل ۱) — زرین" })[lang] || "✨ Nyttår 2027 (1)")}</option>
-                  <option value="new_year_indigo" ${rt.siteTheme === "new_year_indigo" ? "selected" : ""}>${escapeHtml(({ nb: "✨ Nyttår 2027 (2) — Kongeblå Indigo & Champagne", en: "✨ New Year 2027 (2) — Royal Indigo & Champagne", ar: "✨ رأس السنة 2027 (نموذج 2) — شفق هارستاد القطبي والبلاتين", so: "✨ Sannadka 2027 (2) — Buluug", tr: "✨ Yeni Yıl 2027 (2) — Kraliyet Çiviti", ku: "✨ Sala Nû 2027 (2) — Şînê Şahane", ur: "✨ نیا سال 2027 (ماڈل 2) — شاہی انڈیگو", fa: "✨ سال نو ۲۰۲۷ (مدل ۲) — نیلی سلطنتی", ps: "✨ نوی کال ۲۰۲۷ (موډل ۲) — شاهي نیلي" })[lang] || "✨ Nyttår 2027 (2)")}</option>
-                  <option value="new_year_pearl" ${rt.siteTheme === "new_year_pearl" ? "selected" : ""}>${escapeHtml(({ nb: "✨ Nyttår 2027 (3) — Lys Perle & Antikk Gull", en: "✨ New Year 2027 (3) — Light Pearl & Antique Gold", ar: "✨ رأس السنة 2027 (نموذج 3) — اللؤلؤي الفاتح والذهب العتيق", so: "✨ Sannadka 2027 (3) — Luul Cad", tr: "✨ Yeni Yıl 2027 (3) — Açık İnci & Altın", ku: "✨ Sala Nû 2027 (3) — Mirwarî", ur: "✨ نیا سال 2027 (ماڈل 3) — روشن موتی", fa: "✨ سال نو ۲۰۲۷ (مدل ۳) — مرواریدی روشن", ps: "✨ نوی کال ۲۰۲۷ (موډل ۳) — روښانه مرغلره" })[lang] || "✨ Nyttår 2027 (3)")}</option>
-                  <option value="nordlys_winter" ${rt.siteTheme === "nordlys_winter" ? "selected" : ""}>${escapeHtml(({ nb: "🌌 Vinter & Nordlys (Harstad) — Kongeblå & Smaragd", en: "🌌 Winter & Northern Lights (Harstad) — Royal Navy & Aurora", ar: "🌌 الشتاء والشفق القطبي (هارستاد) — كحلي ملكي ولمسة زمردية", so: "🌌 Jiilaalka & Iftiinka Waqooyiga (Harstad)", tr: "🌌 Kış & Kuzey Işıkları (Harstad) — Lacivert & Zümrüt", ku: "🌌 Zivistan & Ronahiya Bakur (Harstad)", ur: "🌌 سردی اور قطبی شفق (ہارسٹاڈ) — شاہی نیلا اور زمرد", fa: "🌌 زمستان و شفق قطبی (هارستاد) — سرمه‌ای شاهانه و زمردی", ps: "🌌 ژمی او قطبي شفق (هارسټاډ) — شاهي نیلي او زمردي" })[lang] || "🌌 Nordlys (Harstad)")}</option>
-                  <option value="eid_adha_gold" ${rt.siteTheme === "eid_adha_gold" ? "selected" : ""}>${escapeHtml(({ nb: "🕌 Eid al-Adha & Dhul Hijjah — Dyp Smaragd & Antikk Gull", en: "🕌 Eid al-Adha & Dhul Hijjah — Deep Emerald & Antique Gold", ar: "🕌 عيد الأضحى والعشر الأوائل — زمردي داكن وذهب عتيق", so: "🕌 Ciidul-Adxa & Dul-Xijjah — Sumurud & Dahab", tr: "🕌 Kurban Bayramı & Zilhicce — Derin Zümrüt & Altın", ku: "🕌 Cejna Qurbanê & Zîlhîce — Zumrud & Zêr", ur: "🕌 عید الاضحیٰ و عشرہ ذوالحجہ — گہرا زمرد اور سنہری", fa: "🕌 عید سعید قربان و دهه ذی‌الحجه — زمردی و طلایی", ps: "🕌 لوی اختر او د ذوالحجې لومړۍ لس ورځې — زمردي او طلايي" })[lang] || "🕌 Eid al-Adha")}</option>
-                  <option value="hijri_madinah_olive" ${rt.siteTheme === "hijri_madinah_olive" ? "selected" : ""}>${escapeHtml(({ nb: "🌿 Hijri nyttår 1449 (1) — Medina-oliven & ørkengull", en: "🌿 Hijri New Year 1449 (1) — Medina Olive & Desert Gold", ar: "🌿 العام الهجري 1449 (نموذج 1) — زيتون المدينة والذهب العتيق", so: "🌿 Sannadka Hijri 1449 (1) — Saytuunka Madiina & Dahab", tr: "🌿 Hicri Yıl 1449 (1) — Medine Zeytini & Antik Altın", ku: "🌿 Sala Hîcrî 1449 (1) — Zeytûna Medîneyê & Zêr", ur: "🌿 ہجری سال 1449 (ماڈل 1) — مدینہ زیتون اور سنہری", fa: "🌿 سال هجری ۱۴۴۹ (مدل ۱) — زیتونی مدینه و طلای عتیق", ps: "🌿 هجري کال ۱۴۴۹ (موډل ۱) — د مدینې زیتون او طلايي" })[lang] || "🌿 Hijri 1449 (1)")}</option>
-                  <option value="hijri_samarkand_turquoise" ${rt.siteTheme === "hijri_samarkand_turquoise" ? "selected" : ""}>${escapeHtml(({ nb: "💠 Hijri nyttår 1449 (2) — Samarkand-turkis & sølvgull", en: "💠 Hijri New Year 1449 (2) — Samarkand Turquoise & Silver-Gold", ar: "💠 العام الهجري 1449 (نموذج 2) — فيروز سمرقند والفضة العاجية", so: "💠 Sannadka Hijri 1449 (2) — Fayruuska Samarkand", tr: "💠 Hicri Yıl 1449 (2) — Semerkant Turkuazı & Gümüş Altın", ku: "💠 Sala Hîcrî 1449 (2) — Fîrûzî ya Semerqendê", ur: "💠 ہجری سال 1449 (ماڈل 2) — سمرقند فیروزی اور چاندی", fa: "💠 سال هجری ۱۴۴۹ (مدل ۲) — فیروزه‌ای سمرقند و نقره‌فام", ps: "💠 هجري کال ۱۴۴۹ (موډل ۲) — د سمرقند فیروزي" })[lang] || "💠 Hijri 1449 (2)")}</option>
-                  <option value="hijri_quds_sandstone" ${rt.siteTheme === "hijri_quds_sandstone" ? "selected" : ""}>${escapeHtml(({ nb: "🏜️ Hijri nyttår 1449 (3) — Jerusalem-sandstein & rav (Lys)", en: "🏜️ Hijri New Year 1449 (3) — Al-Quds Sandstone & Amber (Light)", ar: "🏜️ العام الهجري 1449 (نموذج 3) — حجر القدس والعنبر الفاتح", so: "🏜️ Sannadka Hijri 1449 (3) — Dhagaxa Qudus & Dahab (Iftiin)", tr: "🏜️ Hicri Yıl 1449 (3) — Kudüs Kumtaşı & Kehribar (Açık)", ku: "🏜️ Sala Hîcrî 1449 (3) — Kevirê Qudsê & Kehrîbar (Ronî)", ur: "🏜️ ہجری سال 1449 (ماڈل 3) — قدس سنہری پتھر (ہلکا)", fa: "🏜️ سال هجری ۱۴۴۹ (مدل ۳) — سنگ قدس و کهربای روشن", ps: "🏜️ هجري کال ۱۴۴۹ (موډل ۳) — د قدس ډبره او عنبر (روښانه)" })[lang] || "🏜️ Hijri 1449 (3)")}</option>
-                  <option value="isra_aqsa_celestial" ${rt.siteTheme === "isra_aqsa_celestial" ? "selected" : ""}>${escapeHtml(({ nb: "🕌 Isra & Mi'raj (1) — Al-Aqsa himmelnatt & metallisk gull", en: "🕌 Isra & Mi'raj (1) — Al-Aqsa Celestial Night & Metallic Gold", ar: "🕌 الإسراء والمعراج (نموذج 1) — ليل الأقصى السماوي والذهب المعدني", so: "🕌 Israa & Micraaj (1) — Habeenka Aqsaa & Dahab", tr: "🕌 Miraç Kandili (1) — Mescid-i Aksa Gecesi & Metalik Altın", ku: "🕌 Îsra û Mîrac (1) — Şeva Eqsayê & Zêr", ur: "🕌 شبِ معراج (ماڈل 1) — اقصیٰ شب اور سنہری دھاتی", fa: "🕌 اسراء و معراج (مدل ۱) — شب اقصی و طلای فلزی", ps: "🕌 اسراء او معراج (موډل ۱) — د اقصی شپه او طلايي" })[lang] || "🕌 Isra & Mi'raj (1)")}</option>
-                  <option value="isra_miraj_sapphire" ${rt.siteTheme === "isra_miraj_sapphire" ? "selected" : ""}>${escapeHtml(({ nb: "✨ Isra & Mi'raj (2) — Mi'raj safirhimmel & sølvgull", en: "✨ Isra & Mi'raj (2) — Mi'raj Starlight Sapphire & Silver-Gold", ar: "✨ الإسراء والمعراج (نموذج 2) — سماء المعراج الياقوتية والفضة الذهبية", so: "✨ Israa & Micraaj (2) — Safiir & Qalin-Dahab", tr: "✨ Miraç Kandili (2) — Miraç Safir Gökyüzü & Gümüş Altın", ku: "✨ Îsra û Mîrac (2) — Safîr & Zîv-Zêr", ur: "✨ شبِ معراج (ماڈل 2) — معراج نیلم اور چاندی", fa: "✨ اسراء و معراج (مدل ۲) — یاقوت کبود و نقره‌فام", ps: "✨ اسراء او معراج (موډل ۲) — نیلي اسمان او سپین زر" })[lang] || "✨ Isra & Mi'raj (2)")}</option>
-                  <option value="isra_rock_pearl" ${rt.siteTheme === "isra_rock_pearl" ? "selected" : ""}>${escapeHtml(({ nb: "🏛️ Isra & Mi'raj (3) — Klippedomen perle & gull (Lys)", en: "🏛️ Isra & Mi'raj (3) — Dome of the Rock Pearl & Gold (Light)", ar: "🏛️ الإسراء والمعراج (نموذج 3) — قبة الصخرة اللؤلؤية والذهب (فاتح)", so: "🏛️ Israa & Micraaj (3) — Qubbada Sakhra (Iftiin)", tr: "🏛️ Miraç Kandili (3) — Kubbetü's-Sahra İnci & Altın (Açık)", ku: "🏛️ Îsra û Mîrac (3) — Qubeya Sexre (Ronî)", ur: "🏛️ شبِ معراج (ماڈل 3) — قبۃ الصخرہ موتی (ہلکا)", fa: "🏛️ اسراء و معراج (مدل ۳) — قبةالصخره مرواریدی (روشن)", ps: "🏛️ اسراء او معراج (موډل ۳) — قبة الصخره مرغلره (روښانه)" })[lang] || "🏛️ Isra & Mi'raj (3)")}</option>
-                  <option value="shaban_badr_silver" ${rt.siteTheme === "shaban_badr_silver" ? "selected" : ""}>${escapeHtml(({ nb: "🌕 Midt i Sha'ban (1) — Fullmåne natt-turkis & månesølv", en: "🌕 Mid-Sha'ban (1) — Laylat al-Badr Night Teal & Lunar Silver", ar: "🌕 النصف من شعبان (نموذج 1) — ليلة البدر الفضية والأخضر الليلي", so: "🌕 Bartamaha Shacbaan (1) — Dayax Buuxa & Qalin", tr: "🌕 Berat Kandili (1) — Dolunay Gece Turkuazı & Gümüş", ku: "🌕 Nîvê Şebanê (1) — Heyva Tije & Zîv", ur: "🌕 نصف شعبان (ماڈل 1) — شبِ بدر اور چاندی", fa: "🌕 نیمه شعبان (مدل ۱) — شب بدر نقره‌ای و سبز شبانه", ps: "🌕 د شعبان نیمايي (موډل ۱) — سپوږمۍ او سپین زر" })[lang] || "🌕 Mid-Sha'ban (1)")}</option>
-                  <option value="shaban_breeze_jade" ${rt.siteTheme === "shaban_breeze_jade" ? "selected" : ""}>${escapeHtml(({ nb: "🏮 Midt i Sha'ban (2) — Sha'ban kongejade & antikk gull", en: "🏮 Mid-Sha'ban (2) — Sha'ban Royal Jade & Antique Gold", ar: "🏮 النصف من شعبان (نموذج 2) — نسيم شعبان واليشم الملكي المذهّب", so: "🏮 Bartamaha Shacbaan (2) — Cagaar & Dahab", tr: "🏮 Berat Kandili (2) — Şaban Kraliyet Yeşimi & Antik Altın", ku: "🏮 Nîvê Şebanê (2) — Yeşîm & Zêrê Kevn", ur: "🌕 نصف شعبان (ماڈل 2) — شعبان یشم اور سنہری", fa: "🏮 نیمه شعبان (مدل ۲) — نسیم شعبان و یشم شاهانه", ps: "🏮 د شعبان نیمايي (موډل ۲) — یشم او طلايي" })[lang] || "🏮 Mid-Sha'ban (2)")}</option>
-                  <option value="shaban_moonlight_silk" ${rt.siteTheme === "shaban_moonlight_silk" ? "selected" : ""}>${escapeHtml(({ nb: "🌙 Midt i Sha'ban (3) — Månelys silke & bronse (Lys)", en: "🌙 Mid-Sha'ban (3) — Moonlight Silk Ivory & Bronze (Light)", ar: "🌙 النصف من شعبان (نموذج 3) — ضياء البدر العاجي والبرونز (فاتح)", so: "🌙 Bartamaha Shacbaan (3) — Iftiinka Dayaxa (Iftiin)", tr: "🌙 Berat Kandili (3) — Ay Işığı İpek & Bronz (Açık)", ku: "🌙 Nîvê Şebanê (3) — Ronahiya Heyvê (Ronî)", ur: "🌙 نصف شعبان (ماڈل 3) — چاندنی ریشمی (ہلکا)", fa: "🌙 نیمه شعبان (مدل ۳) — مهتاب ابریشمی روشن", ps: "🌙 د شعبان نیمايي (موډل ۳) — د سپوږمۍ رڼا (روښانه)" })[lang] || "🌙 Mid-Sha'ban (3)")}</option>
-                  <option value="mawlid_rawdah_emerald" ${rt.siteTheme === "mawlid_rawdah_emerald" ? "selected" : ""}>${escapeHtml(({ nb: "🌿 Mawlid al-Nabi (1) — Den grønne kuppel & gull", en: "🌿 Mawlid al-Nabi (1) — Rawdah Green Dome & Metallic Gold", ar: "🌿 المولد النبوي (نموذج 1) — القبة الخضراء والذهب المعدني", so: "🌿 Mawliidka Nebiga (1) — Qubbada Cagaaran & Dahab", tr: "🌿 Mevlid Kandili (1) — Ravza Yeşili & Metalik Altın", ku: "🌿 Mewlûda Pêxember (1) — Qubeya Kesk & Zêr", ur: "🌿 عید میلاد النبی ﷺ (ماڈل 1) — گنبدِ خضرا اور سنہری", fa: "🌿 میلاد پیامبر ﷺ (مدل ۱) — گنبد خضرا و طلای فلزی", ps: "🌿 میلاد النبي ﷺ (موډل ۱) — شنه ګنبده او طلايي" })[lang] || "🌿 Mawlid (1)")}</option>
-                  <option value="mawlid_nur_amber" ${rt.siteTheme === "mawlid_nur_amber" ? "selected" : ""}>${escapeHtml(({ nb: "✨ Mawlid al-Nabi (2) — Profetisk lys rav & antikk gull", en: "✨ Mawlid al-Nabi (2) — Prophetic Light Amber & Antique Gold", ar: "✨ المولد النبوي (نموذج 2) — السراج المنير والعنبر العتيق", so: "✨ Mawliidka Nebiga (2) — Nuur & Dahab", tr: "✨ Mevlid Kandili (2) — Nur Kehribarı & Antik Altın", ku: "✨ Mewlûda Pêxember (2) — Kehrîbar & Zêr", ur: "✨ عید میلاد النبی ﷺ (ماڈل 2) — نورِ عنبر اور سنہری", fa: "✨ میلاد پیامبر ﷺ (مدل ۲) — نور کهربایی و طلای عتیق", ps: "✨ میلاد النبي ﷺ (موډل ۲) — عنبر او زرین" })[lang] || "✨ Mawlid (2)")}</option>
-                  <option value="mawlid_madinah_pearl" ${rt.siteTheme === "mawlid_madinah_pearl" ? "selected" : ""}>${escapeHtml(({ nb: "🏛️ Mawlid al-Nabi (3) — Medina-perle & smaragd (Lys)", en: "🏛️ Mawlid al-Nabi (3) — Madinah Pearl & Emerald (Light)", ar: "🏛️ المولد النبوي (نموذج 3) — لؤلؤ الحرم النبوي الفاتح", so: "🏛️ Mawliidka Nebiga (3) — Luul Madiina (Iftiin)", tr: "🏛️ Mevlid Kandili (3) — Medine İncisi & Zümrüt (Açık)", ku: "🏛️ Mewlûda Pêxember (3) — Mircana Medîneyê (Ronî)", ur: "🏛️ عید میلاد النبی ﷺ (ماڈل 3) — مدینہ موتی (ہلکا)", fa: "🏛️ میلاد پیامبر ﷺ (مدل ۳) — مروارید مدینه (روشن)", ps: "🏛️ میلاد النبي ﷺ (موډل ۳) — د مدینې مرغلره (روښانه)" })[lang] || "🏛️ Mawlid (3)")}</option>
-                  <option value="eid_adha_kiswah" ${rt.siteTheme === "eid_adha_kiswah" ? "selected" : ""}>${escapeHtml(({ nb: "🕋 Eid al-Adha & Arafat (2) — Kaba Kiswah sort & metallisk gull", en: "🕋 Eid al-Adha & Arafah (2) — Kaaba Kiswah Velvet Black & Metallic Gold", ar: "🕋 عيد الأضحى وعرفة (نموذج 2) — كسوة الكعبة المشرفة والذهب المعدني", so: "🕋 Ciidul-Adxa (2) — Kiswada Kacbada & Dahab", tr: "🕋 Kurban Bayramı (2) — Kâbe Kisvesi Siyah & Metalik Altın", ku: "🕋 Cejna Qurbanê (2) — Kisweya Kabeyê & Zêr", ur: "🕋 عید الاضحیٰ (ماڈل 2) — غلافِ کعبہ سیاہ اور سنہری", fa: "🕋 عید قربان (مدل ۲) — کسوه کعبه مشکی و طلای فلزی", ps: "🕋 لوی اختر (موډل ۲) — د کعبې کسوه او طلايي" })[lang] || "🕋 Eid al-Adha (2)")}</option>
-                  <option value="eid_adha_arafah_pearl" ${rt.siteTheme === "eid_adha_arafah_pearl" ? "selected" : ""}>${escapeHtml(({ nb: "⛰️ Eid al-Adha & Arafat (3) — Arafat-lys perle & gull (Lys)", en: "⛰️ Eid al-Adha & Arafah (3) — Arafah Radiant Pearl & Gold (Light)", ar: "⛰️ عيد الأضحى وعرفة (نموذج 3) — نور عرفة والمشاعر الفاتح", so: "⛰️ Ciidul-Adxa & Carafa (3) — Iftiinka Carafa (Iftiin)", tr: "⛰️ Kurban Bayramı & Arefe (3) — Arefe İnci & Altın (Açık)", ku: "⛰️ Cejna Qurbanê & Erefat (3) — Ronahiya Erefatê (Ronî)", ur: "⛰️ عید الاضحیٰ و عرفہ (ماڈل 3) — نورِ عرفہ (ہلکا)", fa: "⛰️ عید قربان و عرفه (مدل ۳) — نور عرفه روشن", ps: "⛰️ لوی اختر او عرفه (موډل ۳) — د عرفې رڼا (روښانه)" })[lang] || "⛰️ Eid al-Adha (3)")}</option>
-                  <option value="ashura_obsidian_bronze" ${rt.siteTheme === "ashura_obsidian_bronze" ? "selected" : ""}>${escapeHtml(({ nb: "🕯️ Ashura 10. Muharram (1) — Obsidian & metallisk bronse", en: "🕯️ Ashura 10 Muharram (1) — Obsidian & Metallic Bronze", ar: "🕯️ يوم عاشوراء (نموذج 1) — خشوع الأوبسيديان والبرونز المعدني", so: "🕯️ Caashuuraa (1) — Madow & Naxaas Dahab", tr: "🕯️ Aşure Günü (1) — Obsidyen & Metalik Bronz", ku: "🕯️ Roja Aşûrayê (1) — Obsîdyen & Bronz", ur: "🕯️ یومِ عاشوراء (ماڈل 1) — اوبسیڈین اور دھاتی کانسی", fa: "🕯️ روز عاشورا (مدل ۱) — ابسیدین و برنز فلزی", ps: "🕯️ د عاشوراء ورځ (موډل ۱) — اوبسیډین او برونز" })[lang] || "🕯️ Ashura (1)")}</option>
-                  <option value="ashura_dusk_slate" ${rt.siteTheme === "ashura_dusk_slate" ? "selected" : ""}>${escapeHtml(({ nb: "🌌 Ashura 10. Muharram (2) — Muharram skumring & sølv", en: "🌌 Ashura 10 Muharram (2) — Muharram Dusk Slate & Lunar Silver", ar: "🌌 يوم عاشوراء (نموذج 2) — سكينة محرم الأردوازية والفضة", so: "🌌 Caashuuraa (2) — Xasilloonida Muxarram & Qalin", tr: "🌌 Aşure Günü (2) — Muharrem Alacakaranlık & Gümüş", ku: "🌌 Roja Aşûrayê (2) — Aramî & Zîv", ur: "🌌 یومِ عاشوراء (ماڈل 2) — سکونِ محرم اور چاندی", fa: "🌌 روز عاشورا (مدل ۲) — سکینه محرم و نقره‌ای", ps: "🌌 د عاشوراء ورځ (موډل ۲) — د محرم سکون او سپین زر" })[lang] || "🌌 Ashura (2)")}</option>
-                  <option value="ashura_parchment_calm" ${rt.siteTheme === "ashura_parchment_calm" ? "selected" : ""}>${escapeHtml(({ nb: "📜 Ashura 10. Muharram (3) — Pergament ro & bronse (Lys)", en: "📜 Ashura 10 Muharram (3) — Calm Parchment & Bronze (Light)", ar: "📜 يوم عاشوراء (نموذج 3) — وقار محرم العاجي الهادئ (فاتح)", so: "📜 Caashuuraa (3) — Cad Xasilloon (Iftiin)", tr: "📜 Aşure Günü (3) — Parşömen Huzur & Bronz (Açık)", ku: "📜 Roja Aşûrayê (3) — Parşomen & Bronz (Ronî)", ur: "📜 یومِ عاشوراء (ماڈل 3) — وقارِ محرم (ہلکا)", fa: "📜 روز عاشورا (مدل ۳) — وقار محرم روشن", ps: "📜 د عاشوراء ورځ (موډل ۳) — د محرم وقار (روښانه)" })[lang] || "📜 Ashura (3)")}</option>
+                  <optgroup label="${escapeHtml(({ nb: "🌙 Ramadan (7 modeller)", en: "🌙 Ramadan (7 styles)", ar: "🌙 شهر رمضان المبارك (7 نماذج)", so: "🌙 Ramadaan (7 naqshadood)", tr: "🌙 Ramazan (7 model)", ku: "🌙 Remezan (7 modêl)", ur: "🌙 رمضان المبارک (7 ماڈل)", fa: "🌙 ماه رمضان (۷ مدل)", ps: "🌙 رمضان المبارک (۷ موډلونه)" })[lang] || "🌙 Ramadan")}">
+                    <option value="navy_royal" ${rt.siteTheme === "navy_royal" ? "selected" : ""}>${escapeHtml(RM.thNavy)}</option>
+                    <option value="emerald_light" ${rt.siteTheme === "emerald_light" ? "selected" : ""}>${escapeHtml(RM.thEmerald)}</option>
+                    <option value="pearl_gold" ${rt.siteTheme === "pearl_gold" ? "selected" : ""}>${escapeHtml(RM.thPearl)}</option>
+                    <option value="alhambra_ruby" ${rt.siteTheme === "alhambra_ruby" ? "selected" : ""}>${escapeHtml(RM.thRuby)}</option>
+                    <option value="damascus_lapis" ${rt.siteTheme === "damascus_lapis" ? "selected" : ""}>${escapeHtml(RM.thLapis)}</option>
+                    <option value="mamluk_bronze" ${rt.siteTheme === "mamluk_bronze" ? "selected" : ""}>${escapeHtml(RM.thBronze)}</option>
+                    <option value="sage_zellige" ${rt.siteTheme === "sage_zellige" ? "selected" : ""}>${escapeHtml(RM.thSage)}</option>
+                  </optgroup>
+                  <optgroup label="${escapeHtml(({ nb: "🎉 Eid al-Fitr (3 modeller)", en: "🎉 Eid al-Fitr (3 styles)", ar: "🎉 عيد الفطر المبارك (3 نماذج)", so: "🎉 Ciidul-Fitr (3 naqshadood)", tr: "🎉 Ramazan Bayramı (3 model)", ku: "🎉 Cejna Remezanê (3 modêl)", ur: "🎉 عید الفطر (3 ماڈل)", fa: "🎉 عید فطر (۳ مدل)", ps: "🎉 کوچنی اختر (۳ موډلونه)" })[lang] || "🎉 Eid al-Fitr")}">
+                    <option value="eid_emerald" ${rt.siteTheme === "eid_emerald" ? "selected" : ""}>${escapeHtml(RM.thEid)}</option>
+                    <option value="eid_amethyst" ${rt.siteTheme === "eid_amethyst" ? "selected" : ""}>${escapeHtml(RM.thEidAmethyst)}</option>
+                    <option value="eid_rosegold" ${rt.siteTheme === "eid_rosegold" ? "selected" : ""}>${escapeHtml(RM.thEidRoseGold)}</option>
+                  </optgroup>
+                  <optgroup label="${escapeHtml(({ nb: "🕋 Eid al-Adha & Arafat (3 modeller)", en: "🕋 Eid al-Adha & Arafah (3 styles)", ar: "🕋 عيد الأضحى ويوم عرفة (3 نماذج)", so: "🕋 Ciidul-Adxa & Carafa (3)", tr: "🕋 Kurban Bayramı & Arefe (3)", ku: "🕋 Cejna Qurbanê & Erefat (3)", ur: "🕋 عید الاضحیٰ و عرفہ (3 ماڈل)", fa: "🕋 عید قربان و عرفه (۳ مدل)", ps: "🕋 لوی اختر او عرفه (۳ موډلونه)" })[lang] || "🕋 Eid al-Adha")}">
+                    <option value="eid_adha_gold" ${rt.siteTheme === "eid_adha_gold" ? "selected" : ""}>${escapeHtml(({ nb: "🕌 Eid al-Adha & Dhul Hijjah — Dyp Smaragd & Antikk Gull", en: "🕌 Eid al-Adha & Dhul Hijjah — Deep Emerald & Antique Gold", ar: "🕌 عيد الأضحى والعشر الأوائل — زمردي داكن وذهب عتيق", so: "🕌 Ciidul-Adxa & Dul-Xijjah — Sumurud & Dahab", tr: "🕌 Kurban Bayramı & Zilhicce — Derin Zümrüt & Altın", ku: "🕌 Cejna Qurbanê & Zîlhîce — Zumrud & Zêr", ur: "🕌 عید الاضحیٰ و عشرہ ذوالحجہ — گہرا زمرد اور سنہری", fa: "🕌 عید سعید قربان و دهه ذی‌الحجه — زمردی و طلایی", ps: "🕌 لوی اختر او د ذوالحجې لومړۍ لس ورځې — زمردي او طلايي" })[lang] || "🕌 Eid al-Adha")}</option>
+                    <option value="eid_adha_kiswah" ${rt.siteTheme === "eid_adha_kiswah" ? "selected" : ""}>${escapeHtml(({ nb: "🕋 Eid al-Adha & Arafat (2) — Kaba Kiswah sort & metallisk gull", en: "🕋 Eid al-Adha & Arafah (2) — Kaaba Kiswah Velvet Black & Metallic Gold", ar: "🕋 عيد الأضحى وعرفة (نموذج 2) — كسوة الكعبة المشرفة والذهب المعدني", so: "🕋 Ciidul-Adxa (2) — Kiswada Kacbada & Dahab", tr: "🕋 Kurban Bayramı (2) — Kâbe Kisvesi Siyah & Metalik Altın", ku: "🕋 Cejna Qurbanê (2) — Kisweya Kabeyê & Zêr", ur: "🕋 عید الاضحیٰ (ماڈل 2) — غلافِ کعبہ سیاہ اور سنہری", fa: "🕋 عید قربان (مدل ۲) — کسوه کعبه مشکی و طلای فلزی", ps: "🕋 لوی اختر (موډل ۲) — د کعبې کسوه او طلايي" })[lang] || "🕋 Eid al-Adha (2)")}</option>
+                    <option value="eid_adha_arafah_pearl" ${rt.siteTheme === "eid_adha_arafah_pearl" ? "selected" : ""}>${escapeHtml(({ nb: "⛰️ Eid al-Adha & Arafat (3) — Arafat-lys perle & gull (Lys)", en: "⛰️ Eid al-Adha & Arafah (3) — Arafah Radiant Pearl & Gold (Light)", ar: "⛰️ عيد الأضحى وعرفة (نموذج 3) — نور عرفة والمشاعر الفاتح", so: "⛰️ Ciidul-Adxa & Carafa (3) — Iftiinka Carafa (Iftiin)", tr: "⛰️ Kurban Bayramı & Arefe (3) — Arefe İnci & Altın (Açık)", ku: "⛰️ Cejna Qurbanê & Erefat (3) — Ronahiya Erefatê (Ronî)", ur: "⛰️ عید الاضحیٰ و عرفہ (ماڈل 3) — نورِ عرفہ (ہلکا)", fa: "⛰️ عید قربان و عرفه (مدل ۳) — نور عرفه روشن", ps: "⛰️ لوی اختر او عرفه (موډل ۳) — د عرفې رڼا (روښانه)" })[lang] || "⛰️ Eid al-Adha (3)")}</option>
+                  </optgroup>
+                  <optgroup label="${escapeHtml(({ nb: "✨ Hijri nyttår 1449 (3 modeller)", en: "✨ Hijri New Year 1449 (3 styles)", ar: "✨ رأس السنة الهجرية 1449 (3 نماذج)", so: "✨ Sannadka Hijri 1449 (3)", tr: "✨ Hicri Yılbaşı 1449 (3)", ku: "✨ Sala Hîcrî 1449 (3)", ur: "✨ ہجری نیا سال 1449 (3 ماڈل)", fa: "✨ سال نو هجری ۱۴۴۹ (۳ مدل)", ps: "✨ هجري نوی کال ۱۴۴۹ (۳ موډلونه)" })[lang] || "✨ Hijri New Year")}">
+                    <option value="hijri_madinah_olive" ${rt.siteTheme === "hijri_madinah_olive" ? "selected" : ""}>${escapeHtml(({ nb: "🌿 Hijri nyttår 1449 (1) — Medina-oliven & ørkengull", en: "🌿 Hijri New Year 1449 (1) — Medina Olive & Desert Gold", ar: "🌿 العام الهجري 1449 (نموذج 1) — زيتون المدينة والذهب العتيق", so: "🌿 Sannadka Hijri 1449 (1) — Saytuunka Madiina & Dahab", tr: "🌿 Hicri Yıl 1449 (1) — Medine Zeytini & Antik Altın", ku: "🌿 Sala Hîcrî 1449 (1) — Zeytûna Medîneyê & Zêr", ur: "🌿 ہجری سال 1449 (ماڈل 1) — مدینہ زیتون اور سنہری", fa: "🌿 سال هجری ۱۴۴۹ (مدل ۱) — زیتونی مدینه و طلای عتیق", ps: "🌿 هجري کال ۱۴۴۹ (موډل ۱) — د مدینې زیتون او طلايي" })[lang] || "🌿 Hijri 1449 (1)")}</option>
+                    <option value="hijri_samarkand_turquoise" ${rt.siteTheme === "hijri_samarkand_turquoise" ? "selected" : ""}>${escapeHtml(({ nb: "💠 Hijri nyttår 1449 (2) — Samarkand-turkis & sølvgull", en: "💠 Hijri New Year 1449 (2) — Samarkand Turquoise & Silver-Gold", ar: "💠 العام الهجري 1449 (نموذج 2) — فيروز سمرقند والفضة العاجية", so: "💠 Sannadka Hijri 1449 (2) — Fayruuska Samarkand", tr: "💠 Hicri Yıl 1449 (2) — Semerkant Turkuazı & Gümüş Altın", ku: "💠 Sala Hîcrî 1449 (2) — Fîrûzî ya Semerqendê", ur: "💠 ہجری سال 1449 (ماڈل 2) — سمرقند فیروزی اور چاندی", fa: "💠 سال هجری ۱۴۴۹ (مدل ۲) — فیروزه‌ای سمرقند و نقره‌فام", ps: "💠 هجري کال ۱۴۴۹ (موډل ۲) — د سمرقند فیروزي" })[lang] || "💠 Hijri 1449 (2)")}</option>
+                    <option value="hijri_quds_sandstone" ${rt.siteTheme === "hijri_quds_sandstone" ? "selected" : ""}>${escapeHtml(({ nb: "🏜️ Hijri nyttår 1449 (3) — Jerusalem-sandstein & rav (Lys)", en: "🏜️ Hijri New Year 1449 (3) — Al-Quds Sandstone & Amber (Light)", ar: "🏜️ العام الهجري 1449 (نموذج 3) — حجر القدس والعنبر الفاتح", so: "🏜️ Sannadka Hijri 1449 (3) — Dhagaxa Qudus & Dahab (Iftiin)", tr: "🏜️ Hicri Yıl 1449 (3) — Kudüs Kumtaşı & Kehribar (Açık)", ku: "🏜️ Sala Hîcrî 1449 (3) — Kevirê Qudsê & Kehrîbar (Ronî)", ur: "🏜️ ہجری سال 1449 (ماڈل 3) — قدس سنہری پتھر (ہلکا)", fa: "🏜️ سال هجری ۱۴۴۹ (مدل ۳) — سنگ قدس و کهربای روشن", ps: "🏜️ هجري کال ۱۴۴۹ (موډل ۳) — د قدس ډبره او عنبر (روښانه)" })[lang] || "🏜️ Hijri 1449 (3)")}</option>
+                  </optgroup>
+                  <optgroup label="${escapeHtml(({ nb: "🕯️ Ashura 10. Muharram (3 modeller)", en: "🕯️ Day of Ashura — 10 Muharram (3 styles)", ar: "🕯️ يوم عاشوراء — 10 محرم (3 نماذج)", so: "🕯️ Maalinta Caashuuraa (3)", tr: "🕯️ Aşure Günü — 10 Muharrem (3)", ku: "🕯️ Roja Aşûrayê (3)", ur: "🕯️ یومِ عاشوراء (3 ماڈل)", fa: "🕯️ روز عاشورا (۳ مدل)", ps: "🕯️ د عاشوراء ورځ (۳ موډلونه)" })[lang] || "🕯️ Day of Ashura")}">
+                    <option value="ashura_obsidian_bronze" ${rt.siteTheme === "ashura_obsidian_bronze" ? "selected" : ""}>${escapeHtml(({ nb: "🕯️ Ashura 10. Muharram (1) — Obsidian & metallisk bronse", en: "🕯️ Ashura 10 Muharram (1) — Obsidian & Metallic Bronze", ar: "🕯️ يوم عاشوراء (نموذج 1) — خشوع الأوبسيديان والبرونز المعدني", so: "🕯️ Caashuuraa (1) — Madow & Naxaas Dahab", tr: "🕯️ Aşure Günü (1) — Obsidyen & Metalik Bronz", ku: "🕯️ Roja Aşûrayê (1) — Obsîdyen & Bronz", ur: "🕯️ یومِ عاشوراء (ماڈل 1) — اوبسیڈین اور دھاتی کانسی", fa: "🕯️ روز عاشورا (مدل ۱) — ابسیدین و برنز فلزی", ps: "🕯️ د عاشوراء ورځ (موډل ۱) — اوبسیډین او برونز" })[lang] || "🕯️ Ashura (1)")}</option>
+                    <option value="ashura_dusk_slate" ${rt.siteTheme === "ashura_dusk_slate" ? "selected" : ""}>${escapeHtml(({ nb: "🌌 Ashura 10. Muharram (2) — Muharram skumring & sølv", en: "🌌 Ashura 10 Muharram (2) — Muharram Dusk Slate & Lunar Silver", ar: "🌌 يوم عاشوراء (نموذج 2) — سكينة محرم الأردوازية والفضة", so: "🌌 Caashuuraa (2) — Xasilloonida Muxarram & Qalin", tr: "🌌 Aşure Günü (2) — Muharrem Alacakaranlık & Gümüş", ku: "🌌 Roja Aşûrayê (2) — Aramî & Zîv", ur: "🌌 یومِ عاشوراء (ماڈل 2) — سکونِ محرم اور چاندی", fa: "🌌 روز عاشورا (مدل ۲) — سکینه محرم و نقره‌ای", ps: "🌌 د عاشوراء ورځ (موډل ۲) — د محرم سکون او سپین زر" })[lang] || "🌌 Ashura (2)")}</option>
+                    <option value="ashura_parchment_calm" ${rt.siteTheme === "ashura_parchment_calm" ? "selected" : ""}>${escapeHtml(({ nb: "📜 Ashura 10. Muharram (3) — Pergament ro & bronse (Lys)", en: "📜 Ashura 10 Muharram (3) — Calm Parchment & Bronze (Light)", ar: "📜 يوم عاشوراء (نموذج 3) — وقار محرم العاجي الهادئ (فاتح)", so: "📜 Caashuuraa (3) — Cad Xasilloon (Iftiin)", tr: "📜 Aşure Günü (3) — Parşömen Huzur & Bronz (Açık)", ku: "📜 Roja Aşûrayê (3) — Parşomen & Bronz (Ronî)", ur: "📜 یومِ عاشوراء (ماڈل 3) — وقارِ محرم (ہلکا)", fa: "📜 روز عاشورا (مدل ۳) — وقار محرم روشن", ps: "📜 د عاشوراء ورځ (موډل ۳) — د محرم وقار (روښانه)" })[lang] || "📜 Ashura (3)")}</option>
+                  </optgroup>
+                  <optgroup label="${escapeHtml(({ nb: "🌿 Mawlid al-Nabi (3 modeller)", en: "🌿 Mawlid al-Nabi (3 styles)", ar: "🌿 المولد النبوي الشريف (3 نماذج)", so: "🌿 Mawliidka Nebiga (3)", tr: "🌿 Mevlid Kandili (3)", ku: "🌿 Mewlûda Pêxember (3)", ur: "🌿 عید میلاد النبی ﷺ (3 ماڈل)", fa: "🌿 میلاد پیامبر ﷺ (۳ مدل)", ps: "🌿 میلاد النبي ﷺ (۳ موډلونه)" })[lang] || "🌿 Mawlid al-Nabi")}">
+                    <option value="mawlid_rawdah_emerald" ${rt.siteTheme === "mawlid_rawdah_emerald" ? "selected" : ""}>${escapeHtml(({ nb: "🌿 Mawlid al-Nabi (1) — Den grønne kuppel & gull", en: "🌿 Mawlid al-Nabi (1) — Rawdah Green Dome & Metallic Gold", ar: "🌿 المولد النبوي (نموذج 1) — القبة الخضراء والذهب المعدني", so: "🌿 Mawliidka Nebiga (1) — Qubbada Cagaaran & Dahab", tr: "🌿 Mevlid Kandili (1) — Ravza Yeşili & Metalik Altın", ku: "🌿 Mewlûda Pêxember (1) — Qubeya Kesk & Zêr", ur: "🌿 عید میلاد النبی ﷺ (ماڈل 1) — گنبدِ خضرا اور سنہری", fa: "🌿 میلاد پیامبر ﷺ (مدل ۱) — گنبد خضرا و طلای فلزی", ps: "🌿 میلاد النبي ﷺ (موډل ۱) — شنه ګنبده او طلايي" })[lang] || "🌿 Mawlid (1)")}</option>
+                    <option value="mawlid_nur_amber" ${rt.siteTheme === "mawlid_nur_amber" ? "selected" : ""}>${escapeHtml(({ nb: "✨ Mawlid al-Nabi (2) — Profetisk lys rav & antikk gull", en: "✨ Mawlid al-Nabi (2) — Prophetic Light Amber & Antique Gold", ar: "✨ المولد النبوي (نموذج 2) — السراج المنير والعنبر العتيق", so: "✨ Mawliidka Nebiga (2) — Nuur & Dahab", tr: "✨ Mevlid Kandili (2) — Nur Kehribarı & Antik Altın", ku: "✨ Mewlûda Pêxember (2) — Kehrîbar & Zêr", ur: "✨ عید میلاد النبی ﷺ (ماڈل 2) — نورِ عنبر اور سنہری", fa: "✨ میلاد پیامبر ﷺ (مدل ۲) — نور کهربایی و طلای عتیق", ps: "✨ میلاد النبي ﷺ (موډل ۲) — عنبر او زرین" })[lang] || "✨ Mawlid (2)")}</option>
+                    <option value="mawlid_madinah_pearl" ${rt.siteTheme === "mawlid_madinah_pearl" ? "selected" : ""}>${escapeHtml(({ nb: "🏛️ Mawlid al-Nabi (3) — Medina-perle & smaragd (Lys)", en: "🏛️ Mawlid al-Nabi (3) — Madinah Pearl & Emerald (Light)", ar: "🏛️ المولد النبوي (نموذج 3) — لؤلؤ الحرم النبوي الفاتح", so: "🏛️ Mawliidka Nebiga (3) — Luul Madiina (Iftiin)", tr: "🏛️ Mevlid Kandili (3) — Medine İncisi & Zümrüt (Açık)", ku: "🏛️ Mewlûda Pêxember (3) — Mircana Medîneyê (Ronî)", ur: "🏛️ عید میلاد النبی ﷺ (ماڈل 3) — مدینہ موتی (ہلکا)", fa: "🏛️ میلاد پیامبر ﷺ (مدل ۳) — مروارید مدینه (روشن)", ps: "🏛️ میلاد النبي ﷺ (موډل ۳) — د مدینې مرغلره (روښانه)" })[lang] || "🏛️ Mawlid (3)")}</option>
+                  </optgroup>
+                  <optgroup label="${escapeHtml(({ nb: "🕌 Al-Isra wal-Mi'raj (3 modeller)", en: "🕌 Al-Isra wal-Mi'raj (3 styles)", ar: "🕌 الإسراء والمعراج (3 نماذج)", so: "🕌 Israa & Micraaj (3)", tr: "🕌 Miraç Kandili (3)", ku: "🕌 Îsra û Mîrac (3)", ur: "🕌 شبِ معراج (3 ماڈل)", fa: "🕌 اسراء و معراج (۳ مدل)", ps: "🕌 اسراء او معراج (۳ موډلونه)" })[lang] || "🕌 Isra & Mi'raj")}">
+                    <option value="isra_aqsa_celestial" ${rt.siteTheme === "isra_aqsa_celestial" ? "selected" : ""}>${escapeHtml(({ nb: "🕌 Isra & Mi'raj (1) — Al-Aqsa himmelnatt & metallisk gull", en: "🕌 Isra & Mi'raj (1) — Al-Aqsa Celestial Night & Metallic Gold", ar: "🕌 الإسراء والمعراج (نموذج 1) — ليل الأقصى السماوي والذهب المعدني", so: "🕌 Israa & Micraaj (1) — Habeenka Aqsaa & Dahab", tr: "🕌 Miraç Kandili (1) — Mescid-i Aksa Gecesi & Metalik Altın", ku: "🕌 Îsra û Mîrac (1) — Şeva Eqsayê & Zêr", ur: "🕌 شبِ معراج (ماڈل 1) — اقصیٰ شب اور سنہری دھاتی", fa: "🕌 اسراء و معراج (مدل ۱) — شب اقصی و طلای فلزی", ps: "🕌 اسراء او معراج (موډل ۱) — د اقصی شپه او طلايي" })[lang] || "🕌 Isra & Mi'raj (1)")}</option>
+                    <option value="isra_miraj_sapphire" ${rt.siteTheme === "isra_miraj_sapphire" ? "selected" : ""}>${escapeHtml(({ nb: "✨ Isra & Mi'raj (2) — Mi'raj safirhimmel & sølvgull", en: "✨ Isra & Mi'raj (2) — Mi'raj Starlight Sapphire & Silver-Gold", ar: "✨ الإسراء والمعراج (نموذج 2) — سماء المعراج الياقوتية والفضة الذهبية", so: "✨ Israa & Micraaj (2) — Safiir & Qalin-Dahab", tr: "✨ Miraç Kandili (2) — Miraç Safir Gökyüzü & Gümüş Altın", ku: "✨ Îsra û Mîrac (2) — Safîr & Zîv-Zêr", ur: "✨ شبِ معراج (ماڈل 2) — معراج نیلم اور چاندی", fa: "✨ اسراء و معراج (مدل ۲) — یاقوت کبود و نقره‌فام", ps: "✨ اسراء او معراج (موډل ۲) — نیلي اسمان او سپین زر" })[lang] || "✨ Isra & Mi'raj (2)")}</option>
+                    <option value="isra_rock_pearl" ${rt.siteTheme === "isra_rock_pearl" ? "selected" : ""}>${escapeHtml(({ nb: "🏛️ Isra & Mi'raj (3) — Klippedomen perle & gull (Lys)", en: "🏛️ Isra & Mi'raj (3) — Dome of the Rock Pearl & Gold (Light)", ar: "🏛️ الإسراء والمعراج (نموذج 3) — قبة الصخرة اللؤلؤية والذهب (فاتح)", so: "🏛️ Israa & Micraaj (3) — Qubbada Sakhra (Iftiin)", tr: "🏛️ Miraç Kandili (3) — Kubbetü's-Sahra İnci & Altın (Açık)", ku: "🏛️ Îsra û Mîrac (3) — Qubeya Sexre (Ronî)", ur: "🏛️ شبِ معراج (ماڈل 3) — قبۃ الصخرہ موتی (ہلکا)", fa: "🏛️ اسراء و معراج (مدل ۳) — قبةالصخره مرواریدی (روشن)", ps: "🏛️ اسراء او معراج (موډل ۳) — قبة الصخره مرغلره (روښانه)" })[lang] || "🏛️ Isra & Mi'raj (3)")}</option>
+                  </optgroup>
+                  <optgroup label="${escapeHtml(({ nb: "🌕 Midt i Sha'ban (3 modeller)", en: "🌕 Mid-Sha'ban Night (3 styles)", ar: "🌕 ليلة النصف من شعبان (3 نماذج)", so: "🌕 Bartamaha Shacbaan (3)", tr: "🌕 Berat Kandili (3)", ku: "🌕 Nîvê Şebanê (3)", ur: "🌕 نصف شعبان (3 ماڈل)", fa: "🌕 نیمه شعبان (۳ مدل)", ps: "🌕 د شعبان نیمايي (۳ موډلونه)" })[lang] || "🌕 Mid-Sha'ban")}">
+                    <option value="shaban_badr_silver" ${rt.siteTheme === "shaban_badr_silver" ? "selected" : ""}>${escapeHtml(({ nb: "🌕 Midt i Sha'ban (1) — Fullmåne natt-turkis & månesølv", en: "🌕 Mid-Sha'ban (1) — Laylat al-Badr Night Teal & Lunar Silver", ar: "🌕 النصف من شعبان (نموذج 1) — ليلة البدر الفضية والأخضر الليلي", so: "🌕 Bartamaha Shacbaan (1) — Dayax Buuxa & Qalin", tr: "🌕 Berat Kandili (1) — Dolunay Gece Turkuazı & Gümüş", ku: "🌕 Nîvê Şebanê (1) — Heyva Tije & Zîv", ur: "🌕 نصف شعبان (ماڈل 1) — شبِ بدر اور چاندی", fa: "🌕 نیمه شعبان (مدل ۱) — شب بدر نقره‌ای و سبز شبانه", ps: "🌕 د شعبان نیمايي (موډل ۱) — سپوږمۍ او سپین زر" })[lang] || "🌕 Mid-Sha'ban (1)")}</option>
+                    <option value="shaban_breeze_jade" ${rt.siteTheme === "shaban_breeze_jade" ? "selected" : ""}>${escapeHtml(({ nb: "🏮 Midt i Sha'ban (2) — Sha'ban kongejade & antikk gull", en: "🏮 Mid-Sha'ban (2) — Sha'ban Royal Jade & Antique Gold", ar: "🏮 النصف من شعبان (نموذج 2) — نسيم شعبان واليشم الملكي المذهّب", so: "🏮 Bartamaha Shacbaan (2) — Cagaar & Dahab", tr: "🏮 Berat Kandili (2) — Şaban Kraliyet Yeşimi & Antik Altın", ku: "🏮 Nîvê Şebanê (2) — Yeşîm & Zêrê Kevn", ur: "🌕 نصف شعبان (ماڈل 2) — شعبان یشم اور سنہری", fa: "🏮 نیمه شعبان (مدل ۲) — نسیم شعبان و یشم شاهانه", ps: "🏮 د شعبان نیمايي (موډل ۲) — یشم او طلايي" })[lang] || "🏮 Mid-Sha'ban (2)")}</option>
+                    <option value="shaban_moonlight_silk" ${rt.siteTheme === "shaban_moonlight_silk" ? "selected" : ""}>${escapeHtml(({ nb: "🌙 Midt i Sha'ban (3) — Månelys silke & bronse (Lys)", en: "🌙 Mid-Sha'ban (3) — Moonlight Silk Ivory & Bronze (Light)", ar: "🌙 النصف من شعبان (نموذج 3) — ضياء البدر العاجي والبرونز (فاتح)", so: "🌙 Bartamaha Shacbaan (3) — Iftiinka Dayaxa (Iftiin)", tr: "🌙 Berat Kandili (3) — Ay Işığı İpek & Bronz (Açık)", ku: "🌙 Nîvê Şebanê (3) — Ronahiya Heyvê (Ronî)", ur: "🌙 نصف شعبان (ماڈل 3) — چاندنی ریشمی (ہلکا)", fa: "🌙 نیمه شعبان (مدل ۳) — مهتاب ابریشمی روشن", ps: "🌙 د شعبان نیمايي (موډل ۳) — د سپوږمۍ رڼا (روښانه)" })[lang] || "🌙 Mid-Sha'ban (3)")}</option>
+                  </optgroup>
+                  <optgroup label="${escapeHtml(({ nb: "🇳🇴 Norske merkedager & vinter (7 modeller)", en: "🇳🇴 Norwegian Civic & Harstad Winter (7 styles)", ar: "🇳🇴 المناسبات النرويجية وشتاء هارستاد (7 نماذج)", so: "🇳🇴 Maalmaha Norway & Jiilaalka (7)", tr: "🇳🇴 Norveç Günleri & Harstad Kışı (7)", ku: "🇳🇴 Rojên Norwêcê & Zivistan (7)", ur: "🇳🇴 ناروے قومی ایام و سردی (7 ماڈل)", fa: "🇳🇴 مناسبت‌های نروژ و زمستان هارستاد (۷ مدل)", ps: "🇳🇴 د ناروې ورځې او ژمی (۷ موډلونه)" })[lang] || "🇳🇴 Civic & Winter")}">
+                    <option value="national_17mai" ${rt.siteTheme === "national_17mai" ? "selected" : ""}>${escapeHtml(({ nb: "🇳🇴 17. mai (1) — Klassisk Marineblå & Rød", en: "🇳🇴 17. mai (1) — Classic Royal Navy & Crimson", ar: "🇳🇴 17 مايو (نموذج 1) — الكحلي الملكي والأحمر", so: "🇳🇴 17. mai (1) — Buluug & Cas", tr: "🇳🇴 17 Mayıs (1) — Klasik Lacivert & Kırmızı", ku: "🇳🇴 17. mai (1) — Klasîk", ur: "🇳🇴 17 مئی (ماڈل 1) — شاہی نیلا اور سرخ", fa: "🇳🇴 ۱۷ مه (مدل ۱) — سرمه‌ای و قرمز کلاسیک", ps: "🇳🇴 ۱۷ مه (موډل ۱) — کلاسیک" })[lang] || "🇳🇴 17. mai (1)")}</option>
+                    <option value="national_17mai_gold" ${rt.siteTheme === "national_17mai_gold" ? "selected" : ""}>${escapeHtml(({ nb: "🇳🇴 17. mai (2) — Festlig Gull & Bånd", en: "🇳🇴 17. mai (2) — Golden Festive Nordic", ar: "🇳🇴 17 مايو (نموذج 2) — العنابي الاحتفالي والذهب العتيق", so: "🇳🇴 17. mai (2) — Dahab", tr: "🇳🇴 17 Mayıs (2) — Altın Şenlik", ku: "🇳🇴 17. mai (2) — Zêrîn", ur: "🇳🇴 17 مئی (ماڈل 2) — سنہری تہوار", fa: "🇳🇴 ۱۷ مه (مدل ۲) — طلایی جشن", ps: "🇳🇴 ۱۷ مه (موډل ۲) — زرین" })[lang] || "🇳🇴 17. mai (2)")}</option>
+                    <option value="national_17mai_ivory" ${rt.siteTheme === "national_17mai_ivory" ? "selected" : ""}>${escapeHtml(({ nb: "🇳🇴 17. mai (3) — Lys Elfenben & Flaggbånd", en: "🇳🇴 17. mai (3) — Light Ivory & Nordic Ribbon", ar: "🇳🇴 17 مايو (نموذج 3) — العاجي الفاتح والشريط النرويجي", so: "🇳🇴 17. mai (3) — Cad & Iftiin", tr: "🇳🇴 17 Mayıs (3) — Açık Fildişi", ku: "🇳🇴 17. mai (3) — Spî û Ronahî", ur: "🇳🇴 17 مئی (ماڈل 3) — روشن عاجی", fa: "🇳🇴 ۱۷ مه (مدل ۳) — عاجی روشن", ps: "🇳🇴 ۱۷ مه (موډل ۳) — روښانه سپین" })[lang] || "🇳🇴 17. mai (3)")}</option>
+                    <option value="new_year_gold" ${rt.siteTheme === "new_year_gold" ? "selected" : ""}>${escapeHtml(({ nb: "✨ Nyttår 2027 (1) — Midnatt Gull", en: "✨ New Year 2027 (1) — Midnight Celestial Gold", ar: "✨ رأس السنة 2027 (نموذج 1) — الأسود الفلكي والذهب اللامع", so: "✨ Sannadka 2027 (1) — Dahab", tr: "✨ Yeni Yıl 2027 (1) — Gece Yarısı Altın", ku: "✨ Sala Nû 2027 (1) — Zêrîn", ur: "✨ نیا سال 2027 (ماڈل 1) — سنہری نصف شب", fa: "✨ سال نو ۲۰۲۷ (مدل ۱) — طلایی نیمه‌شب", ps: "✨ نوی کال ۲۰۲۷ (موډل ۱) — زرین" })[lang] || "✨ Nyttår 2027 (1)")}</option>
+                    <option value="new_year_indigo" ${rt.siteTheme === "new_year_indigo" ? "selected" : ""}>${escapeHtml(({ nb: "✨ Nyttår 2027 (2) — Kongeblå Indigo & Champagne", en: "✨ New Year 2027 (2) — Royal Indigo & Champagne", ar: "✨ رأس السنة 2027 (نموذج 2) — شفق هارستاد القطبي والبلاتين", so: "✨ Sannadka 2027 (2) — Buluug", tr: "✨ Yeni Yıl 2027 (2) — Kraliyet Çiviti", ku: "✨ Sala Nû 2027 (2) — Şînê Şahane", ur: "✨ نیا سال 2027 (ماڈل 2) — شاہی انڈیگو", fa: "✨ سال نو ۲۰۲۷ (مدل ۲) — نیلی سلطنتی", ps: "✨ نوی کال ۲۰۲۷ (موډل ۲) — شاهي نیلي" })[lang] || "✨ Nyttår 2027 (2)")}</option>
+                    <option value="new_year_pearl" ${rt.siteTheme === "new_year_pearl" ? "selected" : ""}>${escapeHtml(({ nb: "✨ Nyttår 2027 (3) — Lys Perle & Antikk Gull", en: "✨ New Year 2027 (3) — Light Pearl & Antique Gold", ar: "✨ رأس السنة 2027 (نموذج 3) — اللؤلؤي الفاتح والذهب العتيق", so: "✨ Sannadka 2027 (3) — Luul Cad", tr: "✨ Yeni Yıl 2027 (3) — Açık İnci & Altın", ku: "✨ Sala Nû 2027 (3) — Mirwarî", ur: "✨ نیا سال 2027 (ماڈل 3) — روشن موتی", fa: "✨ سال نو ۲۰۲۷ (مدل ۳) — مرواریدی روشن", ps: "✨ نوی کال ۲۰۲۷ (موډل ۳) — روښانه مرغلره" })[lang] || "✨ Nyttår 2027 (3)")}</option>
+                    <option value="nordlys_winter" ${rt.siteTheme === "nordlys_winter" ? "selected" : ""}>${escapeHtml(({ nb: "🌌 Vinter & Nordlys (Harstad) — Kongeblå & Smaragd", en: "🌌 Winter & Northern Lights (Harstad) — Royal Navy & Aurora", ar: "🌌 الشتاء والشفق القطبي (هارستاد) — كحلي ملكي ولمسة زمردية", so: "🌌 Jiilaalka & Iftiinka Waqooyiga (Harstad)", tr: "🌌 Kış & Kuzey Işıkları (Harstad) — Lacivert & Zümrüt", ku: "🌌 Zivistan & Ronahiya Bakur (Harstad)", ur: "🌌 سردی اور قطبی شفق (ہارسٹاڈ) — شاہی نیلا اور زمرد", fa: "🌌 زمستان و شفق قطبی (هارستاد) — سرمه‌ای شاهانه و زمردی", ps: "🌌 ژمی او قطبي شفق (هارسټاډ) — شاهي نیلي او زمردي" })[lang] || "🌌 Nordlys (Harstad)")}</option>
+                  </optgroup>
                 </select>
                 ${(() => {
                   const curTh = String(rt.siteTheme || "off");
@@ -1105,6 +1123,62 @@
                       <option value="ashura_parchment_calm" ${rt.autoAshuraTheme === "ashura_parchment_calm" ? "selected" : ""}>${escapeHtml(({ nb: "📜 Pergament ro (3)", en: "📜 Calm Parchment (3)", ar: "📜 وقار محرم العاجي (3)", so: "📜 Cad Xasilloon (3)", tr: "📜 Parşömen Huzur (3)", ku: "📜 Parşomen Ronî (3)", ur: "📜 وقارِ محرم (3)", fa: "📜 وقار محرم (۳)", ps: "📜 د محرم وقار (۳)" })[lang] || "Parchment (3)")}</option>
                     </select>
                   </div>
+                  <div class="adm-season-prio-box" id="adm-season-prio-box">
+                    <div class="adm-sp-head">
+                      <strong>${escapeHtml(({
+                        nb: "🧭 Prioritetsrekkefølge ved overlapp & datotester",
+                        en: "🧭 Season Overlap Priority Order & Date Simulator",
+                        ar: "🧭 لوحة أولوية التداخل بين المواسم ومحاكي التاريخ الهجري والميلادي",
+                        so: "🧭 Mudnaanta xilliyada & tijaabiyaha taariikhda",
+                        tr: "🧭 Sezon Öncelik Sırası ve Tarih Simülatörü",
+                        ku: "🧭 Rêza Pêşîniya Demsalan û Simulasyona Dîrokê",
+                        ur: "🧭 موسمی ترجیحی ترتیب اور ہجری تاریخ سمیولیٹر",
+                        fa: "🧭 اولویت هم‌پوشانی مناسبت‌ها و شبیه‌ساز تاریخ هجری و میلادی",
+                        ps: "🧭 د موسمونو د لومړیتوب ترتیب او د نېټې سمولېټر"
+                      })[lang] || "🧭 Season Priority & Date Simulator")}</strong>
+                    </div>
+                    <div class="adm-sp-chain">
+                      <span class="adm-sp-step is-p1">1. ${escapeHtml(({ nb: "Manuelt / Ramadan & Eid", en: "Manual / Ramadan & Eid", ar: "يدوي / رمضان والعيدين", so: "Gacanta / Ramadaan & Ciid", tr: "Manuel / Ramazan & Bayram", ku: "Destî / Remezan & Cejn", ur: "دستی / رمضان و عید", fa: "دستی / رمضان و عید", ps: "لاسي / رمضان او اختر" })[lang] || "Manual / Ramadan")}</span>
+                      <span class="adm-sp-arrow" aria-hidden="true">→</span>
+                      <span class="adm-sp-step is-p2">2. ${escapeHtml(({ nb: "Islamske merkedager (Hijri)", en: "Islamic Auto-Schedule (Hijri)", ar: "المناسبات الهجرية التلقائية", so: "Maalmaha Islaamka (Hijri)", tr: "Hicri Otomatik Günler", ku: "Rojên Hîcrî (Bixweber)", ur: "اسلامی ہجری شیڈول", fa: "مناسبت‌های هجری خودکار", ps: "اسلامي هجري مهالوېش" })[lang] || "Islamic Hijri")}</span>
+                      <span class="adm-sp-arrow" aria-hidden="true">→</span>
+                      <span class="adm-sp-step is-p3">3. ${escapeHtml(({ nb: "17. mai & Nyttår", en: "17. mai & New Year", ar: "العطل المدنية (17 مايو / السنة الجديدة)", so: "17. mai & Sannadka Cusub", tr: "17 Mayıs & Yeni Yıl", ku: "17 Gulan & Sala Nû", ur: "قومی تعطیلات (17 مئی / نیا سال)", fa: "مناسبت‌های مدنی نروژ", ps: "مدني ورځې (۱۷ مه / نوی کال)" })[lang] || "Civic Holidays")}</span>
+                      <span class="adm-sp-arrow" aria-hidden="true">→</span>
+                      <span class="adm-sp-step is-p4">4. ${escapeHtml(({ nb: "Nordlys (Harstad vinter)", en: "Arctic Winter (Nordlys)", ar: "شتاء الشفق القطبي", so: "Nordlys Jiilaal", tr: "Kuzey Işıkları Kış", ku: "Zivistana Nordlys", ur: "آرکٹک سردی (نارڈلائس)", fa: "زمستان شفق قطبی", ps: "د ژمي شفق قطبي" })[lang] || "Nordlys Winter")}</span>
+                    </div>
+                    <div class="adm-sp-presets" id="adm-sp-presets">
+                      <button type="button" class="btn btn-outline btn-xs adm-sp-chip" data-sim-hm="1" data-sim-hd="1">✨ 1 محرم</button>
+                      <button type="button" class="btn btn-outline btn-xs adm-sp-chip" data-sim-hm="1" data-sim-hd="10">🕯️ 10 محرم</button>
+                      <button type="button" class="btn btn-outline btn-xs adm-sp-chip" data-sim-hm="3" data-sim-hd="12">🌿 12 ربيع 1</button>
+                      <button type="button" class="btn btn-outline btn-xs adm-sp-chip" data-sim-hm="7" data-sim-hd="27">🕌 27 رجب</button>
+                      <button type="button" class="btn btn-outline btn-xs adm-sp-chip" data-sim-hm="8" data-sim-hd="15">🌕 15 شعبان</button>
+                      <button type="button" class="btn btn-outline btn-xs adm-sp-chip" data-sim-hm="12" data-sim-hd="9">🕋 9 ذو الحجة</button>
+                      <button type="button" class="btn btn-outline btn-xs adm-sp-chip" data-sim-iso="2027-05-17">🇳🇴 17. mai</button>
+                      <button type="button" class="btn btn-outline btn-xs adm-sp-chip" data-sim-iso="2027-01-01">🎉 01.01</button>
+                      <button type="button" class="btn btn-outline btn-xs adm-sp-chip" data-sim-iso="2026-12-15">🌌 15.12</button>
+                    </div>
+                    <div class="adm-sp-controls">
+                      <select id="adm-sim-hijri-m" class="form-control adm-sp-sel" aria-label="Hijri Month">
+                        <option value="1">1 — محرم / Muharram</option>
+                        <option value="2">2 — صفر / Safar</option>
+                        <option value="3">3 — ربيع الأول / Rabi' I</option>
+                        <option value="4">4 — ربيع الآخر / Rabi' II</option>
+                        <option value="5">5 — جمادى الأولى / Jumada I</option>
+                        <option value="6">6 — جمادى الآخرة / Jumada II</option>
+                        <option value="7" selected>7 — رجب / Rajab</option>
+                        <option value="8">8 — شعبان / Sha'ban</option>
+                        <option value="9">9 — رمضان / Ramadan</option>
+                        <option value="10">10 — شوال / Shawwal</option>
+                        <option value="11">11 — ذو القعدة / Dhul Qadah</option>
+                        <option value="12">12 — ذو الحجة / Dhul Hijjah</option>
+                      </select>
+                      <input type="number" id="adm-sim-hijri-d" class="form-control adm-sp-day" dir="ltr" min="1" max="30" value="27" aria-label="Hijri Day" />
+                      <input type="date" id="adm-sim-greg-iso" class="form-control adm-sp-date" dir="ltr" value="${escapeHtml(getHarstadTodayISO())}" aria-label="Gregorian Date" />
+                      <button type="button" class="btn btn-gold btn-xs" id="btn-adm-sim-hijri">🧪 ${escapeHtml(({ nb: "Test Hijri i mobil", en: "Simulate Hijri in Phone", ar: "محاكاة الهجري بالهاتف", so: "Tijaabi Hijri", tr: "Hicri Test Et", ku: "Hîcrî Test Bike", ur: "ہجری ٹیسٹ کریں", fa: "شبیه‌سازی هجری", ps: "هجري ازموینه" })[lang] || "Simulate Hijri")}</button>
+                      <button type="button" class="btn btn-outline btn-xs" id="btn-adm-sim-greg">📅 ${escapeHtml(({ nb: "Test dato", en: "Test Date", ar: "محاكاة الميلادي", so: "Tijaabi Taariikh", tr: "Tarih Test", ku: "Dîrok Test", ur: "تاریخ ٹیسٹ", fa: "تست میلادی", ps: "نېټه ازموینه" })[lang] || "Test Date")}</button>
+                    </div>
+                    <div class="adm-sp-result" id="adm-sp-result" aria-live="polite"></div>
+                  </div>
                                     <div class="adm-u-075">
                     <label class="adm-u-076"><span>${escapeHtml(RM.autoBefLbl)}:</span><input type="number" id="set-ram-auto-bef" class="form-control adm-u-077" dir="ltr" min="0" max="14" value="${escapeHtml(String(rt.autoDaysBefore != null ? rt.autoDaysBefore : 3))}" /></label>
                     <label class="adm-u-076"><span>${escapeHtml(RM.autoAftLbl)}:</span><input type="number" id="set-ram-auto-aft" class="form-control adm-u-077" dir="ltr" min="0" max="14" value="${escapeHtml(String(rt.autoDaysAfter != null ? rt.autoDaysAfter : 4))}" /></label>
@@ -1122,7 +1196,7 @@
                 <div class="adm-ram-icon-picker" id="set-ram-icon-picker">
                   ${["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].map((ic) => {
                     const curIco = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].includes(String(rt.iconStyle || "")) ? String(rt.iconStyle) : "3";
-                    return `<label class="adm-ram-ico-opt ${curIco === ic ? "is-selected" : ""}"><input type="radio" name="set-ram-icon-radio" value="${ic}" ${curIco === ic ? "checked" : ""} /><img src="images/ramadan-icon-${ic}.webp?v=12.38" alt="#${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
+                    return `<label class="adm-ram-ico-opt ${curIco === ic ? "is-selected" : ""}"><input type="radio" name="set-ram-icon-radio" value="${ic}" ${curIco === ic ? "checked" : ""} /><img src="images/ramadan-icon-${ic}.webp?v=12.39" alt="#${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
                   }).join("")}
                 </div>
                 <label class="adm-u-082">${escapeHtml(RM.ramLanLbl)}</label>
@@ -1131,7 +1205,7 @@
                     const curRl = ["mix", "1", "2"].includes(String(rt.ramadanLanternStyle || "")) ? String(rt.ramadanLanternStyle) : "mix";
                     const mixOpt = `<label class="adm-ram-ico-opt adm-eid-mix-opt ${curRl === "mix" ? "is-selected" : ""}"><input type="radio" name="set-ram-lan-radio" value="mix" ${curRl === "mix" ? "checked" : ""} /><span>${escapeHtml(RM.ramLanMix)}</span></label>`;
                     const numOpts = ["1", "2"].map((rl) =>
-                      `<label class="adm-ram-ico-opt ${curRl === rl ? "is-selected" : ""}"><input type="radio" name="set-ram-lan-radio" value="${rl}" ${curRl === rl ? "checked" : ""} /><img src="images/ramadan-lantern-gold-${rl}.webp?v=12.38" alt="Gold Lantern ${rl}" width="22" height="44" loading="lazy" /></label>`
+                      `<label class="adm-ram-ico-opt ${curRl === rl ? "is-selected" : ""}"><input type="radio" name="set-ram-lan-radio" value="${rl}" ${curRl === rl ? "checked" : ""} /><img src="images/ramadan-lantern-gold-${rl}.webp?v=12.39" alt="Gold Lantern ${rl}" width="22" height="44" loading="lazy" /></label>`
                     ).join("");
                     return mixOpt + numOpts;
                   })()}
@@ -1142,7 +1216,7 @@
                     const curEo = ["mix", "1", "2", "3", "4"].includes(String(rt.eidOrnamentStyle || "")) ? String(rt.eidOrnamentStyle) : "mix";
                     const mixOpt = `<label class="adm-ram-ico-opt adm-eid-mix-opt ${curEo === "mix" ? "is-selected" : ""}"><input type="radio" name="set-eid-orn-radio" value="mix" ${curEo === "mix" ? "checked" : ""} /><span>${escapeHtml(RM.eidOrnMix)}</span></label>`;
                     const numOpts = ["1", "2", "3", "4"].map((eo) =>
-                      `<label class="adm-ram-ico-opt ${curEo === eo ? "is-selected" : ""}"><input type="radio" name="set-eid-orn-radio" value="${eo}" ${curEo === eo ? "checked" : ""} /><img src="images/eid-ornament-${eo}.webp?v=12.38" alt="Eid Ornament ${eo}" width="38" height="38" loading="lazy" /></label>`
+                      `<label class="adm-ram-ico-opt ${curEo === eo ? "is-selected" : ""}"><input type="radio" name="set-eid-orn-radio" value="${eo}" ${curEo === eo ? "checked" : ""} /><img src="images/eid-ornament-${eo}.webp?v=12.39" alt="Eid Ornament ${eo}" width="38" height="38" loading="lazy" /></label>`
                     ).join("");
                     return mixOpt + numOpts;
                   })()}
@@ -1151,14 +1225,14 @@
                 <div class="adm-ram-icon-picker" id="set-17mai-icon-picker">
                   ${["1", "2", "3"].map((ic) => {
                     const cur17 = ["1", "2", "3"].includes(String(rt.civic17MaiIconStyle || "")) ? String(rt.civic17MaiIconStyle) : "1";
-                    return `<label class="adm-ram-ico-opt ${cur17 === ic ? "is-selected" : ""}"><input type="radio" name="set-17mai-icon-radio" value="${ic}" ${cur17 === ic ? "checked" : ""} /><img src="images/icon-17mai-${ic}.webp?v=12.38" alt="17. mai #${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
+                    return `<label class="adm-ram-ico-opt ${cur17 === ic ? "is-selected" : ""}"><input type="radio" name="set-17mai-icon-radio" value="${ic}" ${cur17 === ic ? "checked" : ""} /><img src="images/icon-17mai-${ic}.webp?v=12.39" alt="17. mai #${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
                   }).join("")}
                 </div>
                 <label class="adm-u-082">${escapeHtml(({ nb: "✨ Nyttår hilsenkort-ikon (vises kun når temaet er aktivt)", en: "✨ New Year Greeting Card Icon (shown only while theme is active)", ar: "✨ أيقونة بطاقة تهنئة رأس السنة (تظهر فقط مع النمط وتختفي بانتهائه)", so: "✨ Astaanta Kaarka Sannadka Cusub", tr: "✨ Yeni Yıl Tebrik Kartı İkonu", ku: "✨ Îkona Karta Sala Nû", ur: "✨ نیا سال مبارکباد کارڈ آئیکن", fa: "✨ آیکون کارت تبریک سال نو", ps: "✨ د نوي کال د مبارکۍ کارت آیکون" })[lang] || "✨ Nyttår hilsenkort-ikon")}</label>
                 <div class="adm-ram-icon-picker" id="set-newyear-icon-picker">
                   ${["1", "2", "3"].map((ic) => {
                     const curNy = ["1", "2", "3"].includes(String(rt.civicNewYearIconStyle || "")) ? String(rt.civicNewYearIconStyle) : "1";
-                    return `<label class="adm-ram-ico-opt ${curNy === ic ? "is-selected" : ""}"><input type="radio" name="set-newyear-icon-radio" value="${ic}" ${curNy === ic ? "checked" : ""} /><img src="images/icon-newyear-${ic}.webp?v=12.38" alt="New Year #${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
+                    return `<label class="adm-ram-ico-opt ${curNy === ic ? "is-selected" : ""}"><input type="radio" name="set-newyear-icon-radio" value="${ic}" ${curNy === ic ? "checked" : ""} /><img src="images/icon-newyear-${ic}.webp?v=12.39" alt="New Year #${ic}" width="44" height="44" loading="lazy" decoding="async" /><span>#${ic}</span></label>`;
                   }).join("")}
                 </div>
                 <div class="form-grid-2 adm-u-084">
@@ -1204,17 +1278,17 @@
               </div>
               <div class="adm-mob-phone-shell" id="adm-ram-mob-phone" data-prev-theme="${escapeHtml(rt.siteTheme || "off")}" data-prev-mode="light" dir="${["ar","ur","fa","ps"].includes(lang) ? "rtl" : "ltr"}">
                 <div class="amp-header">
-                  <div class="amp-brand"><img src="images/logo-round.webp?v=12.38" alt="" width="24" height="24" /><span class="nks-wordmark-mask is-amp-wm" aria-hidden="true"></span></div>
+                  <div class="amp-brand"><img src="images/logo-round.webp?v=12.39" alt="" width="24" height="24" /><span class="nks-wordmark-mask is-amp-wm" aria-hidden="true"></span></div>
                   <div class="amp-hdr-btns"><span>☰</span></div>
                 </div>
                 <div class="amp-banner adm-u-008" id="amp-banner">
-                  <img src="images/banner-cap-navy-l.webp?v=12.38" id="amp-cap-l" class="amp-cap is-l" alt="" />
-                  <img src="images/banner-cap-navy-r.webp?v=12.38" id="amp-cap-r" class="amp-cap is-r" alt="" />
-                  <div class="amp-banner-txt"><div class="amp-banner-callig-row"><img src="images/ramadan-crescent-karem-gold.webp?v=12.38" id="amp-ban-crescent" class="amp-ban-crescent" alt="رمضان كريم" width="24" height="26" /><span class="ram-sb-callig-mask is-amp-callig" id="amp-ban-callig" aria-hidden="true"></span><span class="ram-sb-eid-callig-mask is-amp-callig" id="amp-ban-eid-callig" aria-hidden="true"></span><span class="civic-callig-mask is-ny-mask is-amp-callig adm-u-008" id="amp-ban-ny-callig" aria-hidden="true"></span><bdi dir="ltr" class="civic-ny-year-badge is-amp-year adm-u-008" id="amp-ban-ny-year">2027</bdi><span class="civic-callig-mask is-mai-mask is-amp-callig adm-u-008" id="amp-ban-mai-callig" aria-hidden="true"></span><span class="hijri-year-3d-medallion is-amp-hijri-year adm-u-008" id="amp-ban-hijri-year" aria-hidden="true"></span><span class="ram-sb-hijri-callig-mask is-amp-callig adm-u-008" id="amp-ban-hijri-callig" aria-hidden="true"></span><span class="ram-sb-isra-callig-mask is-amp-callig adm-u-008" id="amp-ban-isra-callig" aria-hidden="true"></span><span class="ram-sb-shaban-callig-mask is-amp-callig adm-u-008" id="amp-ban-shaban-callig" aria-hidden="true"></span><span class="ram-sb-mawlid-callig-mask is-amp-callig adm-u-008" id="amp-ban-mawlid-callig" aria-hidden="true"></span><span class="ram-sb-ashura-callig-mask is-amp-callig adm-u-008" id="amp-ban-ashura-callig" aria-hidden="true"></span></div><strong id="amp-ban-title">مبارك عليكم الشهر</strong><span class="nks-wordmark-mask is-amp-sub-wm" aria-hidden="true"></span></div>
+                  <img src="images/banner-cap-navy-l.webp?v=12.39" id="amp-cap-l" class="amp-cap is-l" alt="" />
+                  <img src="images/banner-cap-navy-r.webp?v=12.39" id="amp-cap-r" class="amp-cap is-r" alt="" />
+                  <div class="amp-banner-txt"><div class="amp-banner-callig-row"><img src="images/ramadan-crescent-karem-gold.webp?v=12.39" id="amp-ban-crescent" class="amp-ban-crescent" alt="رمضان كريم" width="24" height="26" /><span class="ram-sb-callig-mask is-amp-callig" id="amp-ban-callig" aria-hidden="true"></span><span class="ram-sb-eid-callig-mask is-amp-callig" id="amp-ban-eid-callig" aria-hidden="true"></span><span class="civic-callig-mask is-ny-mask is-amp-callig adm-u-008" id="amp-ban-ny-callig" aria-hidden="true"></span><bdi dir="ltr" class="civic-ny-year-badge is-amp-year adm-u-008" id="amp-ban-ny-year">2027</bdi><span class="civic-callig-mask is-mai-mask is-amp-callig adm-u-008" id="amp-ban-mai-callig" aria-hidden="true"></span><span class="hijri-year-3d-medallion is-amp-hijri-year adm-u-008" id="amp-ban-hijri-year" aria-hidden="true"></span><span class="ram-sb-hijri-callig-mask is-amp-callig adm-u-008" id="amp-ban-hijri-callig" aria-hidden="true"></span><span class="ram-sb-isra-callig-mask is-amp-callig adm-u-008" id="amp-ban-isra-callig" aria-hidden="true"></span><span class="ram-sb-shaban-callig-mask is-amp-callig adm-u-008" id="amp-ban-shaban-callig" aria-hidden="true"></span><span class="ram-sb-mawlid-callig-mask is-amp-callig adm-u-008" id="amp-ban-mawlid-callig" aria-hidden="true"></span><span class="ram-sb-ashura-callig-mask is-amp-callig adm-u-008" id="amp-ban-ashura-callig" aria-hidden="true"></span></div><strong id="amp-ban-title">مبارك عليكم الشهر</strong><span class="nks-wordmark-mask is-amp-sub-wm" aria-hidden="true"></span></div>
                 </div>
                 <div class="amp-orn-stage adm-u-008" id="amp-orn-stage">
-                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=12.38" id="amp-o1" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=12.38" id="amp-o2" alt="" /></div>
-                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=12.38" id="amp-o3" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=12.38" id="amp-o4" alt="" /></div>
+                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=12.39" id="amp-o1" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=12.39" id="amp-o2" alt="" /></div>
+                  <div class="amp-orn-pair"><img src="images/ramadan-lantern-gold-1.webp?v=12.39" id="amp-o3" alt="" /><img src="images/ramadan-lantern-gold-2.webp?v=12.39" id="amp-o4" alt="" /></div>
                 </div>
                 <div class="amp-prayer-card" id="amp-prayer-card">
                   <div class="amp-pc-top">
@@ -1232,7 +1306,7 @@
                   <div class="amp-pc-row"><span>${escapeHtml(tMain("fajr") || "Fajr")}</span><strong dir="ltr">04:58</strong></div>
                   <div class="amp-pc-row is-iftar" id="amp-iftar-row"><span>🌙 ${escapeHtml(tMain("maghrib") || "Maghrib")} <em class="amp-iftar-tag">${escapeHtml(({nb:"Iftar",en:"Iftar",ar:"الإفطار",so:"Afur",tr:"İftar",ku:"Îftar",ur:"افطار",fa:"افطار",ps:"روژه مات"})[lang] || "Iftar")}</em></span><strong dir="ltr">18:52</strong></div>
                   <div class="amp-pc-row"><span>${escapeHtml(tMain("isha") || "Isha")}</span><strong dir="ltr">20:30</strong></div>
-                  <div class="amp-pc-ram-btn" id="amp-ram-btn"><img src="images/ramadan-icon-${escapeHtml(["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].includes(String(rt.iconStyle||"")) ? String(rt.iconStyle) : "3")}.webp?v=12.38" id="amp-ram-ico" alt="" width="34" height="34" /><span>${escapeHtml(tMain("ramadanPlanBtn") || (({nb:"Ramadan-plan",en:"Ramadan",ar:"إمساكية رمضان",so:"Ramadaan",tr:"İmsakiye",ku:"Îmsakiye",ur:"رمضان امساکیہ",fa:"امساکیه رمضان",ps:"رمضان مهالوېش"})[lang] || "Ramadan"))}</span></div>
+                  <div class="amp-pc-ram-btn" id="amp-ram-btn"><img src="images/ramadan-icon-${escapeHtml(["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].includes(String(rt.iconStyle||"")) ? String(rt.iconStyle) : "3")}.webp?v=12.39" id="amp-ram-ico" alt="" width="34" height="34" /><span>${escapeHtml(tMain("ramadanPlanBtn") || (({nb:"Ramadan-plan",en:"Ramadan",ar:"إمساكية رمضان",so:"Ramadaan",tr:"İmsakiye",ku:"Îmsakiye",ur:"رمضان امساکیہ",fa:"امساکیه رمضان",ps:"رمضان مهالوېش"})[lang] || "Ramadan"))}</span></div>
                 </div>
                 <div class="amp-globe-prev-row" id="amp-globe-prev-row">
                   <span class="amp-globe-prev-orb is-sz-${escapeHtml(["off","small","medium","large"].includes(String(rt.emblemSize||"")) ? String(rt.emblemSize) : "medium")}" id="amp-globe-prev" aria-hidden="true"></span>
@@ -1724,7 +1798,7 @@
             <option value="" ${!editB || !editB.committeeKey ? "selected" : ""}>${escapeHtml(ext9("bmCommNone", lang))}</option>
             ${(DEFAULT_BOARD_COMMITTEES || []).map(c => `<option value="${escapeHtml(c.key)}" ${editB && editB.committeeKey === c.key ? "selected" : ""}>${c.num}. ${escapeHtml(pickLang(c.name, lang))}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=12.38" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
+          <button type="button" class="btn btn-outline btn-sm filter-pill-ico" id="bm-fill-comm"><img src="images/icon-bylaws.png?v=12.39" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmFillComm", lang))}</span></button>
         </div>
       </div>
       <div class="form-group">
@@ -1986,11 +2060,11 @@
         btn.disabled = false; btn.textContent = oldT;
       }
     });
-    const updateRamadanMobilePreview = () => {
+    const updateRamadanMobilePreview = (overrideTheme) => {
       if (typeof window.NKS_ENSURE_SEASONAL_CSS === "function") window.NKS_ENSURE_SEASONAL_CSS();
       const phone = document.getElementById("adm-ram-mob-phone");
       if (!phone) return;
-      const th = document.getElementById("set-ram-site-theme")?.value || "off";
+      const th = (typeof overrideTheme === "string" && overrideTheme) ? overrideTheme : (document.getElementById("set-ram-site-theme")?.value || "off");
       const purePal = !!(document.getElementById("set-ram-pure-palette")?.checked);
       const showOrn = !purePal && !!(document.getElementById("set-ram-show-orn")?.checked);
       const mobSz = document.getElementById("set-ram-mob-orn-size")?.value || "normal";
@@ -2053,7 +2127,7 @@
           ampCr.style.display = ((th !== "off" && !isEid && !isCivic && !isNordlys && !isHijri) || isEidAdha) ? "" : "none";
           const curMode = phone.getAttribute("data-prev-mode") || "light";
           const usePCr = (isLightPrevTh && curMode === "light");
-          ampCr.src = isMawlid ? "images/icon-mawlid-3d.webp?v=12.38" : (isAshura ? "images/icon-ashura-3d.webp?v=12.38" : (isEidAdha ? "images/icon-adha-3d.webp?v=12.38" : (isIsra ? "images/icon-isra-3d.webp?v=12.38" : (isShaban ? "images/icon-shaban-3d.webp?v=12.38" : (usePCr ? "images/ramadan-crescent-karem-pearl.webp?v=12.38" : "images/ramadan-crescent-karem-gold.webp?v=12.38")))));
+          ampCr.src = isMawlid ? "images/icon-mawlid-3d.webp?v=12.39" : (isAshura ? "images/icon-ashura-3d.webp?v=12.39" : (isEidAdha ? "images/icon-adha-3d.webp?v=12.39" : (isIsra ? "images/icon-isra-3d.webp?v=12.39" : (isShaban ? "images/icon-shaban-3d.webp?v=12.39" : (usePCr ? "images/ramadan-crescent-karem-pearl.webp?v=12.39" : "images/ramadan-crescent-karem-gold.webp?v=12.39")))));
         }
         if (capL) capL.style.display = (th !== "off" && capMap[th]) ? "" : "none";
         if (capR) capR.style.display = (th !== "off" && capMap[th]) ? "" : "none";
@@ -2063,8 +2137,8 @@
           if (th === "new_year_pearl" && prevMd === "light") capKey = "newyear-pearl";
           else if (th === "new_year_indigo") capKey = "newyear-indigo";
           else if (th === "national_17mai_ivory" && prevMd === "light") capKey = "17mai-ivory";
-          if (capL) capL.src = `images/banner-cap-${capKey}-l.webp?v=12.38`;
-          if (capR) capR.src = `images/banner-cap-${capKey}-r.webp?v=12.38`;
+          if (capL) capL.src = `images/banner-cap-${capKey}-l.webp?v=12.39`;
+          if (capR) capR.src = `images/banner-cap-${capKey}-r.webp?v=12.39`;
         }
       }
       if (banTitle) {
@@ -2092,27 +2166,27 @@
         if (visOrn) {
           let srcs;
           if (is17Mai) {
-            srcs = ["images/orn-17mai-1.webp?v=12.38", "images/orn-17mai-2.webp?v=12.38", "images/orn-17mai-1.webp?v=12.38", "images/orn-17mai-2.webp?v=12.38"];
+            srcs = ["images/orn-17mai-1.webp?v=12.39", "images/orn-17mai-2.webp?v=12.39", "images/orn-17mai-1.webp?v=12.39", "images/orn-17mai-2.webp?v=12.39"];
           } else if (isNewYear || isNordlys) {
-            srcs = ["images/orn-newyear-1.webp?v=12.38", "images/orn-newyear-2.webp?v=12.38", "images/orn-newyear-1.webp?v=12.38", "images/orn-newyear-2.webp?v=12.38"];
+            srcs = ["images/orn-newyear-1.webp?v=12.39", "images/orn-newyear-2.webp?v=12.39", "images/orn-newyear-1.webp?v=12.39", "images/orn-newyear-2.webp?v=12.39"];
           } else if (isIsra) {
-            srcs = ["images/orn-isra-1.webp?v=12.38", "images/orn-isra-2.webp?v=12.38", "images/orn-isra-1.webp?v=12.38", "images/orn-isra-2.webp?v=12.38"];
+            srcs = ["images/orn-isra-1.webp?v=12.39", "images/orn-isra-2.webp?v=12.39", "images/orn-isra-1.webp?v=12.39", "images/orn-isra-2.webp?v=12.39"];
           } else if (isShaban) {
-            srcs = ["images/orn-shaban-1.webp?v=12.38", "images/orn-shaban-2.webp?v=12.38", "images/orn-shaban-1.webp?v=12.38", "images/orn-shaban-2.webp?v=12.38"];
+            srcs = ["images/orn-shaban-1.webp?v=12.39", "images/orn-shaban-2.webp?v=12.39", "images/orn-shaban-1.webp?v=12.39", "images/orn-shaban-2.webp?v=12.39"];
           } else if (isMawlid) {
-            srcs = ["images/orn-mawlid-1.webp?v=12.38", "images/orn-mawlid-2.webp?v=12.38", "images/orn-mawlid-1.webp?v=12.38", "images/orn-mawlid-2.webp?v=12.38"];
+            srcs = ["images/orn-mawlid-1.webp?v=12.39", "images/orn-mawlid-2.webp?v=12.39", "images/orn-mawlid-1.webp?v=12.39", "images/orn-mawlid-2.webp?v=12.39"];
           } else if (isEidAdha) {
-            srcs = ["images/orn-adha-1.webp?v=12.38", "images/orn-adha-2.webp?v=12.38", "images/orn-adha-1.webp?v=12.38", "images/orn-adha-2.webp?v=12.38"];
+            srcs = ["images/orn-adha-1.webp?v=12.39", "images/orn-adha-2.webp?v=12.39", "images/orn-adha-1.webp?v=12.39", "images/orn-adha-2.webp?v=12.39"];
           } else if (isAshura) {
-            srcs = ["images/orn-ashura-1.webp?v=12.38", "images/orn-ashura-2.webp?v=12.38", "images/orn-ashura-1.webp?v=12.38", "images/orn-ashura-2.webp?v=12.38"];
+            srcs = ["images/orn-ashura-1.webp?v=12.39", "images/orn-ashura-2.webp?v=12.39", "images/orn-ashura-1.webp?v=12.39", "images/orn-ashura-2.webp?v=12.39"];
           } else if (isHijri) {
-            srcs = ["images/orn-hijri-1.webp?v=12.38", "images/orn-hijri-2.webp?v=12.38", "images/orn-hijri-1.webp?v=12.38", "images/orn-hijri-2.webp?v=12.38"];
+            srcs = ["images/orn-hijri-1.webp?v=12.39", "images/orn-hijri-2.webp?v=12.39", "images/orn-hijri-1.webp?v=12.39", "images/orn-hijri-2.webp?v=12.39"];
           } else if (isEid) {
             srcs = selEo === "mix"
-              ? ["1","2","4","3"].map(n => `images/eid-ornament-${n}.webp?v=12.38`)
-              : [selEo,selEo,selEo,selEo].map(n => `images/eid-ornament-${n}.webp?v=12.38`);
+              ? ["1","2","4","3"].map(n => `images/eid-ornament-${n}.webp?v=12.39`)
+              : [selEo,selEo,selEo,selEo].map(n => `images/eid-ornament-${n}.webp?v=12.39`);
           } else {
-            const g1 = "images/ramadan-lantern-gold-1.webp?v=12.38", g2 = "images/ramadan-lantern-gold-2.webp?v=12.38";
+            const g1 = "images/ramadan-lantern-gold-1.webp?v=12.39", g2 = "images/ramadan-lantern-gold-2.webp?v=12.39";
             srcs = selRl === "1" ? [g1,g1,g1,g1] : (selRl === "2" ? [g2,g2,g2,g2] : [g1,g2,g1,g2]);
           }
           ["amp-o1","amp-o2","amp-o3","amp-o4"].forEach((id, i) => {
@@ -2129,8 +2203,8 @@
       const ramIco = document.getElementById("amp-ram-ico");
       if (ramIco) {
         ramIco.src = is17Mai
-          ? `images/icon-17mai-${sel17}.webp?v=12.38`
-          : (isNewYear ? `images/icon-newyear-${selNy}.webp?v=12.38` : `images/ramadan-icon-${selIco}.webp?v=12.38`);
+          ? `images/icon-17mai-${sel17}.webp?v=12.39`
+          : (isNewYear ? `images/icon-newyear-${selNy}.webp?v=12.39` : `images/ramadan-icon-${selIco}.webp?v=12.39`);
       }
 
       const embSzSel = document.getElementById("set-ram-emblem-size");
@@ -2230,6 +2304,77 @@
         if (bl) { bl.classList.toggle("btn-primary", md === "light"); bl.classList.toggle("btn-outline", md !== "light"); }
         if (bd) { bd.classList.toggle("btn-primary", md === "dark"); bd.classList.toggle("btn-outline", md !== "dark"); }
         updateRamadanMobilePreview();
+      });
+    });
+    const runSeasonDateSimulation = (simOpts) => {
+      const resBox = document.getElementById("adm-sp-result");
+      if (typeof window.NKS_SIMULATE_SEASON_DATE !== "function") return;
+      const draftRt = {
+        ...((STORE.settings && STORE.settings.ramadanTimetable) || {}),
+        siteTheme: document.getElementById("set-ram-site-theme")?.value || "off",
+        autoScheduleTheme: !!(document.getElementById("set-ram-auto-sched")?.checked),
+        autoSwitchToEid: !!(document.getElementById("set-ram-auto-eid")?.checked),
+        autoNordlysWinter: !!(document.getElementById("set-ram-auto-nordlys")?.checked),
+        autoScheduleHijri: !!(document.getElementById("set-ram-auto-hijri")?.checked),
+        autoHijriTheme: document.getElementById("set-ram-auto-hijri-theme")?.value || "hijri_madinah_olive",
+        autoScheduleIsra: !!(document.getElementById("set-ram-auto-isra")?.checked),
+        autoIsraTheme: document.getElementById("set-ram-auto-isra-theme")?.value || "isra_aqsa_celestial",
+        autoScheduleShaban: !!(document.getElementById("set-ram-auto-shaban")?.checked),
+        autoShabanTheme: document.getElementById("set-ram-auto-shaban-theme")?.value || "shaban_badr_silver",
+        autoScheduleMawlid: !!(document.getElementById("set-ram-auto-mawlid")?.checked),
+        autoMawlidTheme: document.getElementById("set-ram-auto-mawlid-theme")?.value || "mawlid_rawdah_emerald",
+        autoScheduleAdha: !!(document.getElementById("set-ram-auto-adha")?.checked),
+        autoAdhaTheme: document.getElementById("set-ram-auto-adha-theme")?.value || "eid_adha_kiswah",
+        autoScheduleAshura: !!(document.getElementById("set-ram-auto-ashura")?.checked),
+        autoAshuraTheme: document.getElementById("set-ram-auto-ashura-theme")?.value || "ashura_obsidian_bronze"
+      };
+      const out = window.NKS_SIMULATE_SEASON_DATE(draftRt, { ...simOpts, ignoreManual: true });
+      updateRamadanMobilePreview(out.theme || "off");
+      if (resBox) {
+        const SIM_LBL_9 = {
+          nb: { act: "✅ Aktivert tema:", std: "⚪ Standard (ingen auto-tema aktivert for denne datoen)", tier: "Prioritet" },
+          en: { act: "✅ Active theme:", std: "⚪ Standard (no auto-theme active on this date — check checkbox above)", tier: "Priority" },
+          ar: { act: "✅ النمط المُفعّل تلقائياً:", std: "⚪ الوضع القياسي (لا يوجد نمط تلقائي مُفعّل لهذا التاريخ — تأكد من تفعيل خيار الجدولة أعلاه)", tier: "الأولوية" },
+          so: { act: "✅ Naqshadda firfircoon:", std: "⚪ Caadi (ma jiro naqshad otomaatig ah)", tier: "Mudnaanta" },
+          tr: { act: "✅ Aktif tema:", std: "⚪ Standart (bu tarih için otomatik tema aktif değil)", tier: "Öncelik" },
+          ku: { act: "✅ Rûpela çalak:", std: "⚪ Standard (ji bo vê dîrokê rûpela bixweber ne çalak e)", tier: "Pêşînî" },
+          ur: { act: "✅ فعال تھیم:", std: "⚪ معیاری (اس تاریخ پر کوئی خودکار تھیم فعال نہیں)", tier: "ترجیح" },
+          fa: { act: "✅ پوسته فعال:", std: "⚪ حالت استاندارد (برای این تاریخ پوسته خودکاری فعال نیست)", tier: "اولویت" },
+          ps: { act: "✅ فعاله بڼه:", std: "⚪ عادي حالت (د دې نېټې لپاره اتومات بڼه فعاله نه ده)", tier: "لومړیتوب" }
+        };
+        const sl = SIM_LBL_9[lang] || SIM_LBL_9.nb;
+        const dateTag = simOpts && simOpts.hijriMonth ? `H ${out.hijriDay}/${out.hijriMonth}` : out.isoDate;
+        resBox.textContent = out.theme !== "off"
+          ? `${sl.act} ${out.theme} (${sl.tier} #${out.tier} · ${dateTag})`
+          : `${sl.std} (${dateTag})`;
+        resBox.classList.toggle("is-active", out.theme !== "off");
+      }
+    };
+    document.getElementById("btn-adm-sim-hijri")?.addEventListener("click", () => {
+      const hm = parseInt(document.getElementById("adm-sim-hijri-m")?.value || "7", 10);
+      const hd = parseInt(document.getElementById("adm-sim-hijri-d")?.value || "27", 10);
+      runSeasonDateSimulation({ hijriMonth: hm, hijriDay: hd });
+    });
+    document.getElementById("btn-adm-sim-greg")?.addEventListener("click", () => {
+      const iso = String(document.getElementById("adm-sim-greg-iso")?.value || getHarstadTodayISO());
+      runSeasonDateSimulation({ isoDate: iso });
+    });
+    document.querySelectorAll("#adm-sp-presets .adm-sp-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const hm = btn.getAttribute("data-sim-hm");
+        const hd = btn.getAttribute("data-sim-hd");
+        const iso = btn.getAttribute("data-sim-iso");
+        if (hm && hd) {
+          const ms = document.getElementById("adm-sim-hijri-m");
+          const ds = document.getElementById("adm-sim-hijri-d");
+          if (ms) ms.value = hm;
+          if (ds) ds.value = hd;
+          runSeasonDateSimulation({ hijriMonth: parseInt(hm, 10), hijriDay: parseInt(hd, 10) });
+        } else if (iso) {
+          const gi = document.getElementById("adm-sim-greg-iso");
+          if (gi) gi.value = iso;
+          runSeasonDateSimulation({ isoDate: iso });
+        }
       });
     });
     const TT_PREV_PALS = {
@@ -3286,7 +3431,7 @@
 
       const rowsHtml = allRows.map(st => {
         const isVis = st.isCustom ? (st.visible !== false && !hiddenSet.has(st.id)) : (!hiddenSet.has(st.id) && !(cms.weeklyStoreOverrides[st.id] && cms.weeklyStoreOverrides[st.id].hidden));
-        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=12.38";
+        const thumbSrc = safeMediaUrl(st.image || "") || st.defaultImage || "images/deals/deal-local-default.webp?v=12.39";
         return `
           <tr data-wkm-row="${escapeHtml(st.id)}">
             <td class="adm-u-017">
