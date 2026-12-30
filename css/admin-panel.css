@@ -471,7 +471,7 @@
 .adm-perf-mig-btn:disabled { opacity: 0.65; cursor: wait; }
 
 /* ==========================================================================
-   v12.32 ADMIN CSP UTILITY CLASSES (Migrated from static inline styles)
+   v12.33 ADMIN CSP UTILITY CLASSES (Migrated from static inline styles)
    ========================================================================== */
 .adm-u-001{font-weight:700;color:#1d4e89}
 .adm-u-002{font-size:0.78rem;color:#b45309}
@@ -877,7 +877,7 @@
 .adm-u-402{display:flex;align-items:center;gap:8px}
 .adm-u-403{width:150px;height:94px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
 
-/* v12.32 Admin Dynamic State Classes (0 inline style="..." across all 5 Admin JS files!) */
+/* v12.33 Admin Dynamic State Classes (0 inline style="..." across all 5 Admin JS files!) */
 .adm-row-dim{opacity:0.55}
 .adm-row-dim-alt{opacity:0.55;background:#f8fafc}
 .adm-row-dep{background:#f8fafc}
@@ -904,7 +904,7 @@
 .adm-gal-editing{outline:2px solid var(--gold)}
 .adm-top-bar-box{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:6px 0 10px;font-size:0.8rem;padding:8px 12px}
 
-/* v12.32 Phase 1: Live 3D Globe Preview in Admin Phone Simulator */
+/* v12.33 Phase 1: Live 3D Globe Preview in Admin Phone Simulator */
 .amp-globe-prev-row {
   display: flex;
   align-items: center;
@@ -930,7 +930,7 @@
 .amp-globe-prev-orb.is-sz-medium { width: 24px; height: 24px; }
 .amp-globe-prev-orb.is-sz-large { width: 32px; height: 32px; }
 
-/* v12.32 Phase 1: Unified Admin Panel Dark Mode Coverage (47 Light Containers & 26 Dark Text Classes) */
+/* v12.33 Phase 1: Unified Admin Panel Dark Mode Coverage (47 Light Containers & 26 Dark Text Classes) */
 html[data-theme="dark"] .adm-u-005, html[data-theme="dark"] .adm-u-014, html[data-theme="dark"] .adm-u-015, html[data-theme="dark"] .adm-u-024, html[data-theme="dark"] .adm-u-042, html[data-theme="dark"] .adm-u-051, html[data-theme="dark"] .adm-u-065, html[data-theme="dark"] .adm-u-090, html[data-theme="dark"] .adm-u-099, html[data-theme="dark"] .adm-u-105, html[data-theme="dark"] .adm-u-109, html[data-theme="dark"] .adm-u-110, html[data-theme="dark"] .adm-u-111, html[data-theme="dark"] .adm-u-118, html[data-theme="dark"] .adm-u-123, html[data-theme="dark"] .adm-u-127, html[data-theme="dark"] .adm-u-130, html[data-theme="dark"] .adm-u-131, html[data-theme="dark"] .adm-u-133, html[data-theme="dark"] .adm-u-138, html[data-theme="dark"] .adm-u-145, html[data-theme="dark"] .adm-u-176, html[data-theme="dark"] .adm-u-198, html[data-theme="dark"] .adm-u-201, html[data-theme="dark"] .adm-u-255, html[data-theme="dark"] .adm-u-262, html[data-theme="dark"] .adm-u-263, html[data-theme="dark"] .adm-u-269, html[data-theme="dark"] .adm-u-278, html[data-theme="dark"] .adm-u-288, html[data-theme="dark"] .adm-u-290, html[data-theme="dark"] .adm-u-298, html[data-theme="dark"] .adm-u-301, html[data-theme="dark"] .adm-u-303, html[data-theme="dark"] .adm-u-305, html[data-theme="dark"] .adm-u-314, html[data-theme="dark"] .adm-u-333, html[data-theme="dark"] .adm-u-341, html[data-theme="dark"] .adm-u-345, html[data-theme="dark"] .adm-u-359, html[data-theme="dark"] .adm-u-369, html[data-theme="dark"] .adm-u-372, html[data-theme="dark"] .adm-u-378, html[data-theme="dark"] .adm-u-379, html[data-theme="dark"] .adm-u-390, html[data-theme="dark"] .adm-u-392, html[data-theme="dark"] .adm-u-393 {
   background: var(--dk-surf2, #132d48) !important;
   border-color: var(--dk-brd, #244161) !important;
