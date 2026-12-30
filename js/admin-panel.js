@@ -7,7 +7,7 @@
      - js/admin-cms.js            (Universal Site Text Editor)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_ADMIN = "12.46";
+  window.__NKS_VER_ADMIN = "12.47";
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
@@ -35,7 +35,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=12.46" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=12.47" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -1036,12 +1036,12 @@
     if (isAdminModLoaded(modKey)) return Promise.resolve(true);
     if (_admModPromises[modKey]) return _admModPromises[modKey];
     const fileMap = {
-      content: "js/admin-mod-content.js?v=12.46",
-      community: "js/admin-mod-community.js?v=12.46",
-      settings: "js/admin-mod-settings.js?v=12.46",
-      display_users: "js/admin-mod-display-users.js?v=12.46",
-      archive_stats: "js/admin-mod-archive-stats.js?v=12.46",
-      cms: "js/admin-cms.js?v=12.46"
+      content: "js/admin-mod-content.js?v=12.47",
+      community: "js/admin-mod-community.js?v=12.47",
+      settings: "js/admin-mod-settings.js?v=12.47",
+      display_users: "js/admin-mod-display-users.js?v=12.47",
+      archive_stats: "js/admin-mod-archive-stats.js?v=12.47",
+      cms: "js/admin-cms.js?v=12.47"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(false);
@@ -1156,7 +1156,7 @@
 
 
   // =========================================================================
-  // v12.46 FLOATING STICKY SAVE BAR + Ctrl+S DISPATCHER + MOBILE ADMIN UX BAR
+  // v12.47 FLOATING STICKY SAVE BAR + Ctrl+S DISPATCHER + MOBILE ADMIN UX BAR
   // =========================================================================
   const STICKY_SAVE_UI_9 = {
     nb: { msg: "Du har ulagrede endringer i denne fanen", save: "💾 Lagre nå (Ctrl+S)", dismiss: "Avvis", mobNav: "Velg fane", more: "⋯ Flere valg" },
