@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY LUXURY GREETING/CONDOLENCE CARD ENGINE (v12.31)
+   NOR KULTURSENTER HARSTAD — LAZY LUXURY GREETING/CONDOLENCE CARD ENGINE (v12.32)
    - Loaded strictly on-demand when exporting/sharing a card (0 KB initial boot)
    ========================================================================== */
 (function () {
@@ -8,7 +8,7 @@
   const isolateLtrTokens = U.isolateLtrTokens || ((s) => String(s || ""));
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
 
-  /* v12.31 Principal: Unified Luxury Greeting/Condolence Card Renderer + Quick Preview + Weak-Network Compression */
+  /* v12.32 Principal: Unified Luxury Greeting/Condolence Card Renderer + Quick Preview + Weak-Network Compression */
   const NKS_CARD_PREVIEW_UI_9 = {
     nb: { previewTitle: "Forhåndsvisning av kort", send: "📤 Send / Del kort", cancel: "Avbryt", saved: "✅ Kortet er klart!" },
     en: { previewTitle: "Card Quick Preview", send: "📤 Send / Share Card", cancel: "Cancel", saved: "✅ Card ready!" },
@@ -118,7 +118,7 @@
     const badge = String((opts && opts.badge) || "").replace(/^[\s\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+/u, "").trim();
     const condLine = String((opts && opts.condLine) || "");
     const dateStr = String((opts && opts.date) || "");
-    const logoUrl = String((opts && opts.logoUrl) || "images/logo-main.png?v=12.31");
+    const logoUrl = String((opts && opts.logoUrl) || "images/logo-main.png?v=12.32");
     const brandName = String((opts && opts.brandName) || "Nor Kultursenter");
 
     if (document.fonts && document.fonts.ready) {
@@ -300,10 +300,85 @@
     });
   }
 
+
+  const NKS_CARD_PRINT_SIZE_UI_9 = {
+    nb: { head: "Velg utskriftsstørrelse for kortet", sub: "Samme genererte designkort uten A4-topptekst", singleTitle: "Standard kort (1 stk)", singleDesc: "Én sentrert kortstørrelse (135×135 mm)", duoTitle: "Postkort A6 (2 stk på 1 A4-ark)", duoDesc: "To identiske kort med klippelinje mellom", cancel: "Avbryt" },
+    en: { head: "Choose Card Print Size", sub: "Exact generated greeting card — no A4 header", singleTitle: "Standard Card (1 copy)", singleDesc: "One centered card (135×135 mm)", duoTitle: "A6 Postcard (2 per A4 sheet)", duoDesc: "Two crisp copies with a light cut line", cancel: "Cancel" },
+    ar: { head: "اختر مقاس طباعة بطاقة التهنئة", sub: "نفس البطاقة الفاخرة المولّدة دون ترويسة A4", singleTitle: "قياسي — بطاقة واحدة (135×135 mm)", singleDesc: "بطاقة واحدة متمركزة بحجم واضح وأنيق", duoTitle: "بطاقة بريدية A6 — بطاقتان في صفحة A4", duoDesc: "نسختان متطابقتان مع خط قصّ خفيف بينهما", cancel: "إلغاء" },
+    so: { head: "Dooro cabbirka daabacaadda kaarka", sub: "Isla kaarka quruxda badan iyadoon madax A4 lahayn", singleTitle: "Caadi — 1 Kaar (135×135 mm)", singleDesc: "Hal kaar oo dhexda ku jira", duoTitle: "Kaar A6 — 2 Kaar hal bog A4 ah", duoDesc: "Laba nuqul oo xariiq jarid u dhexeyso", cancel: "Jooji" },
+    tr: { head: "Kart Yazdırma Boyutunu Seçin", sub: "A4 üst bilgisi olmadan aynı özel tasarım kart", singleTitle: "Standart Kart (1 Adet — 135×135 mm)", singleDesc: "Ortalanmış tek kart boyutu", duoTitle: "A6 Kartpostal (1 A4 Sayfada 2 Kart)", duoDesc: "Ortasında kesim çizgisi olan 2 kopya", cancel: "İptal" },
+    ku: { head: "Mezinahiya Çapkirina Kartê Hilbijêre", sub: "Heman karta taybet bê sernavê A4", singleTitle: "Standart — 1 Kart (135×135 mm)", singleDesc: "Yek kart li navenda rûpelê", duoTitle: "Karta A6 — 2 Kart li ser 1 rûpela A4", duoDesc: "Du nusxe bi xeta birînê di navberê de", cancel: "Betal bike" },
+    ur: { head: "کارڈ پرنٹ سائز منتخب کریں", sub: "A4 ہیڈر کے بغیر وہی خوبصورت کارڈ", singleTitle: "معیاری — ایک کارڈ (135×135 mm)", singleDesc: "صفحے کے وسط میں ایک واضح کارڈ", duoTitle: "پوسٹ کارڈ A6 — ایک A4 پر 2 کارڈ", duoDesc: "درمیان میں کٹ لائن کے ساتھ دو نقول", cancel: "منسوخ" },
+    fa: { head: "اندازه چاپ کارت تبریک را انتخاب کنید", sub: "همان کارت طراحی‌شده بدون سربرگ A4", singleTitle: "استاندارد — ۱ کارت (135×135 mm)", singleDesc: "یک کارت در مرکز صفحه با ابعاد دقیق", duoTitle: "کارت‌پستال A6 — ۲ کارت در یک صفحه A4", duoDesc: "دو نسخه یکسان با خط برش ظریف در میانه", cancel: "انصراف" },
+    ps: { head: "د کارت د چاپ کچه وټاکئ", sub: "همغه جوړ شوی کارت بې له A4 سرلیکه", singleTitle: "معیاري — ۱ کارت (135×135 mm)", singleDesc: "په منځ کې یو منظم کارت", duoTitle: "پوسټ‌کارټ A6 — په یوه A4 کې ۲ کارتونه", duoDesc: "دوه یو شان نسخې له منځني پرې کولو کرښې سره", cancel: "لغوه" }
+  };
+
+  function _nksChooseCardPrintSize(canvas, opts) {
+    return new Promise((resolve) => {
+      try {
+        const lang = (opts && opts.lang) || document.documentElement.lang || "nb";
+        const isRtl = RTL_LANGS.has(lang);
+        const ui = NKS_CARD_PRINT_SIZE_UI_9[lang] || NKS_CARD_PRINT_SIZE_UI_9.nb;
+        const old = document.getElementById("nks-card-print-size-dlg");
+        if (old) old.remove();
+
+        const wrap = document.createElement("div");
+        wrap.id = "nks-card-print-size-dlg";
+        wrap.className = "nks-card-qp-backdrop";
+        wrap.setAttribute("role", "dialog");
+        wrap.setAttribute("aria-modal", "true");
+        wrap.setAttribute("dir", isRtl ? "rtl" : "ltr");
+
+        const thumbSrc = (canvas && typeof canvas.toDataURL === "function") ? canvas.toDataURL("image/jpeg", 0.72) : "";
+        wrap.innerHTML = `
+          <div class="nks-card-qp-dialog nks-print-size-dlg">
+            <div class="nks-card-qp-head">
+              <strong>🖨️ ${_escCardHtml(ui.head)}</strong>
+              <button type="button" class="nks-card-qp-x" aria-label="${_escCardHtml(ui.cancel)}">&times;</button>
+            </div>
+            <p class="nks-ps-sub">${_escCardHtml(ui.sub)}</p>
+            ${thumbSrc ? `<div class="nks-ps-thumb-row"><img src="${thumbSrc}" alt="" class="nks-ps-thumb-img" width="140" height="140" /></div>` : ""}
+            <div class="nks-ps-options">
+              <button type="button" class="nks-ps-opt-btn is-primary" data-ps-choice="single">
+                <span class="nks-ps-opt-ico" aria-hidden="true">🖼️</span>
+                <span class="nks-ps-opt-copy"><strong>${_escCardHtml(ui.singleTitle)}</strong><small>${_escCardHtml(ui.singleDesc)}</small></span>
+              </button>
+              <button type="button" class="nks-ps-opt-btn" data-ps-choice="a6_duo">
+                <span class="nks-ps-opt-ico" aria-hidden="true">🗂️</span>
+                <span class="nks-ps-opt-copy"><strong>${_escCardHtml(ui.duoTitle)}</strong><small>${_escCardHtml(ui.duoDesc)}</small></span>
+              </button>
+            </div>
+            <div class="nks-card-qp-acts">
+              <button type="button" class="btn btn-outline nks-ps-cancel">${_escCardHtml(ui.cancel)}</button>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(wrap);
+
+        const done = (val) => {
+          document.removeEventListener("keydown", onKey);
+          try { wrap.remove(); } catch {}
+          resolve(val);
+        };
+        const onKey = (ev) => { if (ev.key === "Escape") done(null); };
+        document.addEventListener("keydown", onKey);
+        wrap.addEventListener("click", (ev) => { if (ev.target === wrap) done(null); });
+        wrap.querySelector(".nks-card-qp-x")?.addEventListener("click", () => done(null));
+        wrap.querySelector(".nks-ps-cancel")?.addEventListener("click", () => done(null));
+        wrap.querySelectorAll("[data-ps-choice]").forEach((btn) => {
+          btn.addEventListener("click", () => done(btn.getAttribute("data-ps-choice") || "single"));
+        });
+      } catch {
+        resolve("single");
+      }
+    });
+  }
+
   window.NKS_LUXURY_CARD = {
     renderCanvas: _nksRenderLuxuryCardCanvas,
     shareCanvasWithPreview: _nksShareCanvasWithPreview,
     compressBlob: _nksCompressCardBlob,
+    choosePrintSize: _nksChooseCardPrintSize,
     share: async function (opts) {
       const cv = await _nksRenderLuxuryCardCanvas(opts);
       await _nksShareCanvasWithPreview(cv, opts);
