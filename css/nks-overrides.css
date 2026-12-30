@@ -537,7 +537,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .cms-text-row-head code{font-size:0.72rem;color:#475569;background:#eef2f7;padding:1px 6px;border-radius:6px}
 .cms-text-row-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
 .cms-custom-pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:0.7rem;font-weight:800;background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
-.prayer-adhan-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(201,151,56,0.35)}
+.prayer-adhan-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;margin-top:8px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(201,151,56,0.35)}
+.adhan-test-group{display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
 .btn-adhan-toggle{flex:1 1 auto;display:inline-flex;align-items:center;gap:7px;background:transparent;border:0;color:rgba(255,255,255,0.84);font-family:inherit;font-size:0.78rem;font-weight:700;cursor:pointer;padding:3px 4px;text-align:start;transition:color 0.16s ease}
 .btn-adhan-toggle.is-on{color:#f6dc9b}
 .adhan-dot{width:8px;height:8px;border-radius:50%;background:#64748b;flex-shrink:0;transition:background 0.18s ease,box-shadow 0.18s ease}
@@ -1971,7 +1972,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 
 
 /* ==========================================================================
-   v12.40 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
+   v12.41 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
    1. Desktop Quick-Icons placed cleanly inside .hero-right-col below #wisdom-card
    2. Enlarged Mobile Quick-Icons (56px), inline button icons (20px) & 2-col layout
    3. Greeting Studio Mobile Fix (flex-wrap, 3-col cards, fullscreen btn below frame)
@@ -2231,7 +2232,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.40 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
+/* v12.41 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
 .nks-utility-strip-wrap.is-in-hero-col {
   width: 100% !important;
   padding: 6px 0 0 !important;
@@ -2266,7 +2267,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.40 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
+/* v12.41 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
 .nks-prose-block{font-size:0.95rem;line-height:1.8;text-align:start}
 .nks-mp-isl{background:#ecfdf5;font-weight:800}
 .nks-mp-fri{background:#fdf6e7;font-weight:800}
@@ -2573,7 +2574,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 @keyframes nksSpin{to { transform: rotate(360deg); }}
 @keyframes nksJumpPulse{0%{box-shadow:inset 0 0 0 3px #d4a84e}100%{box-shadow:inset 0 0 0 0 transparent}}
 
-/* v12.40 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
+/* v12.41 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
 html[data-theme="dark"] .nks-p-161 {
   background: linear-gradient(145deg, #132d48 0%, #0f243b 100%) !important;
   border-color: #e3b963 !important;
@@ -2622,7 +2623,7 @@ html[data-theme="dark"] textarea::placeholder {
   }
 }
 
-/* v12.40 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
+/* v12.41 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
 .nks-print-size-dlg { max-width: 440px; }
 .nks-ps-sub { margin: 2px 0 12px; font-size: 0.84rem; color: #475569; text-align: center; }
 .nks-ps-thumb-row { display: flex; justify-content: center; margin-bottom: 12px; }
