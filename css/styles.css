@@ -1,28 +1,28 @@
 @layer nks-styles, nks-overrides;
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=12.41") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=12.42") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=12.41") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=12.42") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=12.41") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=12.42") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=12.41") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=12.42") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -144,7 +144,7 @@ button, input, select, textarea {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.41");
+  background-image: url("../images/pattern-rajab.svg?v=12.42");
   background-repeat: repeat;
   background-position: center;
   background-size: 205px auto;
@@ -1469,7 +1469,7 @@ img.img-watermark,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../images/pattern-rajab.svg?v=12.41");
+  background-image: url("../images/pattern-rajab.svg?v=12.42");
   background-repeat: repeat;
   background-position: top center;
   background-size: 240px auto;
@@ -3271,7 +3271,7 @@ button,
 }
 
 /* ==========================================================================
-   v12.41: ASPECT-SAFE GREETING STUDIO FRAMES & ANIMATED 3D CIVIC FLANKS
+   v12.42: ASPECT-SAFE GREETING STUDIO FRAMES & ANIMATED 3D CIVIC FLANKS
    ========================================================================== */
 .gs-tpl-thumb img {
   width: 100%;
@@ -3352,7 +3352,7 @@ button,
 }
 
 /* ==========================================================================
-   v12.41 ULTIMATE PRINCIPAL STYLES
+   v12.42 ULTIMATE PRINCIPAL STYLES
    ========================================================================== */
 :root {
   --nks-icon-mobile: 56px;
@@ -3590,7 +3590,7 @@ button,
   }
 }
 
-/* v12.41 Default Sun-Arc Custom Property Fallbacks & Safari SVG Gradient Stop Bindings */
+/* v12.42 Default Sun-Arc Custom Property Fallbacks & Safari SVG Gradient Stop Bindings */
 .prayer-celestial-strip {
   background: var(--nks-sun-arc-bg, radial-gradient(ellipse at 50% 92%, rgba(201, 151, 56, 0.18) 0%, rgba(11, 34, 57, 0.92) 66%), linear-gradient(180deg, #071728 0%, #0d2a47 100%));
   border-color: var(--nks-sun-arc-border, rgba(229, 193, 108, 0.62));
@@ -3625,7 +3625,7 @@ button,
 .nks-mtn-stop-1 { stop-color: var(--nks-arc-mtn-1, #091d33); }
 .nks-arc-sub-rect { fill: var(--nks-arc-sub-fill, #061629); }
 
-/* v12.41 TRUE 3D ROTATING GOLDEN SPHERE GLOBE (Seamless 360° Texture Wrap + Larger Clear Emblem!) */
+/* v12.42 TRUE 3D ROTATING GOLDEN SPHERE GLOBE (Seamless 360° Texture Wrap + Larger Clear Emblem!) */
 @keyframes nksGlobeSpin3D {
   0%   { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(-50%, 0, 0); }
@@ -3662,7 +3662,7 @@ button,
   left: 0;
   width: calc(var(--orb-sz) * 8);
   height: var(--orb-sz);
-  background-image: url("../images/community-emblem-3d.webp?v=12.41");
+  background-image: url("../images/community-emblem-3d.webp?v=12.42");
   background-repeat: repeat-x;
   background-size: calc(var(--orb-sz) * 4) var(--orb-sz);
   background-position: 0 0;
@@ -3720,7 +3720,7 @@ html[data-nks-emblem-speed="off"] .nks-globe-3d-tex { animation: none !important
   margin: 0 auto;
 }
 
-/* v12.41 AUTO-REPOSITIONED NON-OVERLAPPING 3D GLOBE INSIDE #wisdom-card + ADMIN SIZE CONTROL */
+/* v12.42 AUTO-REPOSITIONED NON-OVERLAPPING 3D GLOBE INSIDE #wisdom-card + ADMIN SIZE CONTROL */
 #wisdom-card.wisdom-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

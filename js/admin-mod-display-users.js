@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER — LAZY ADMIN MODULE: DISPLAY CONTROL & RBAC USERS (v12.41)
+   NOR KULTURSENTER — LAZY ADMIN MODULE: DISPLAY CONTROL & RBAC USERS (v12.42)
    Tabs: adm-display, adm-users
    ========================================================================== */
 (function () {
@@ -337,7 +337,10 @@
     const embLbl9 = { nb: "Kinetisk metallpendel (Tyngdekraft)", en: "Kinetic Metallic Gravity Pendulum", ar: "المجسّم المعدني المتأرجح بالجاذبية", so: "Qalabka Birta ee Cuf-isjiidadka", tr: "Kinetik Metal Yerçekimi Sarkacı", ku: "Pendula Metalî ya Kînetîk", ur: "دھاتی کائنیٹک پینڈولم مجسم", fa: "آونگ فلزی جنبشی گرانشی", ps: "فلزي جنبشي پینډولم مجسم" };
     const prElDefs = [
       ["prayerClock", L.prClock], ["prayerAstrolabeHeader", astroHdrLbl9[lang] || astroHdrLbl9.nb], ["prayerHolidayBar", L.prHolBar],
-      ["prayerWeather", L.prWeather], ["prayerAdhan", ext9("prAdhan", lang)], ["prayerMonthlyBtn", L.prMonthly], ["prayerRamadanBtn", ext9("prRamadan", lang) + ((STORE.settings && STORE.settings.ramadanTimetable && STORE.settings.ramadanTimetable.startDate) ? ` (${STORE.settings.ramadanTimetable.startDate})` : "")],
+      ["prayerWeather", L.prWeather], ["prayerAdhan", ext9("prAdhan", lang)],
+      ["prayerAdhanFajrDedicated", ({ nb: "🌅 Egen Fajr-Adhan-lyd (kun Fajr)", en: "🌅 Dedicated Fajr Adhan Audio (Fajr only)", ar: "🌅 صوت أذان الفجر المخصّص (للفجر فقط)", so: "🌅 Aadaan Gaar ah oo Fajr", tr: "🌅 Özel Sabah Ezanı Sesi (Sadece Sabah)", ku: "🌅 Dengê Taybet ê Ezanê Fecrê", ur: "🌅 مخصوص اذانِ فجر آواز (صرف فجر)", fa: "🌅 صدای اختصاصی اذان صبح (فقط صبح)", ps: "🌅 د سهار ځانګړی اذان (یوازې سهار)" })[lang] || "🌅 Dedicated Fajr Adhan"],
+      ["prayerPostAdhanDua", ({ nb: "🤲 Dua etter Adhan (automatisk kort)", en: "🤲 Post-Adhan Dua (Auto Card)", ar: "🤲 دعاء ما بعد الأذان (بطاقة تلقائية)", so: "🤲 Ducada Aadaanka ka dib", tr: "🤲 Ezan Sonrası Duası (Otomatik Kart)", ku: "🤲 Duaya Piştî Ezanê (Karta Xweber)", ur: "🤲 اذان کے بعد کی دعا (خودکار کارڈ)", fa: "🤲 دعای پس از اذان (کارت خودکار)", ps: "🤲 تر اذان وروسته دعا (اتومات کارت)" })[lang] || "🤲 Post-Adhan Dua"],
+      ["prayerMonthlyBtn", L.prMonthly], ["prayerRamadanBtn", ext9("prRamadan", lang) + ((STORE.settings && STORE.settings.ramadanTimetable && STORE.settings.ramadanTimetable.startDate) ? ` (${STORE.settings.ramadanTimetable.startDate})` : "")],
       ["astronomyTools", astroLbl9[lang] || astroLbl9.nb], ["andalusEmblem", embLbl9[lang] || embLbl9.nb],
       ["mosqueTvMode", ({ nb: "Moskéskjerm (Fullskjerm TV)", en: "Mosque TV Kiosk Mode", ar: "وضع شاشة المسجد والجمعة", so: "Shaashadda Masaajidka (TV)", tr: "Cami TV Ekran Modu", ku: "Ekrana Mizgeftê (TV)", ur: "مسجد ٹی وی اسکرین موڈ", fa: "حالت نمایشگر مسجد", ps: "د جومات سکرین حالت" })[lang] || "Moskéskjerm (Fullskjerm TV)"],
       ["autoCivicThemes", ({ nb: "Automatisk 17. mai & Nyttår-tema", en: "Auto 17. mai & New Year Themes", ar: "تفعيل تلقائي لهوية 17 مايو والسنة الجديدة", so: "Mawduuca 17. mai & Sannadka (Toos)", tr: "Otomatik 17 Mayıs & Yeni Yıl Teması", ku: "Temaya Xweser a 17. mai & Sala Nû", ur: "خودکار 17 مئی اور نیا سال تھیم", fa: "فعال‌سازی خودکار تم ۱۷ مه و سال نو", ps: "د ۱۷ مې او نوي کال اتومات بڼه" })[lang] || "Automatisk 17. mai & Nyttår-tema"]
@@ -667,8 +670,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico adm-u-173"><img src="images/icon-member.png?v=12.41" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico adm-u-174"><img src="images/icon-dsb-shield.png?v=12.41" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico adm-u-173"><img src="images/icon-member.png?v=12.42" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico adm-u-174"><img src="images/icon-dsb-shield.png?v=12.42" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div class="adm-u-170">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}

@@ -1,27 +1,27 @@
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-regular.woff2?v=12.41") format("woff2");
+  src: url("../fonts/nks-arabic-regular.woff2?v=12.42") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Arabic Local";
-  src: url("../fonts/nks-arabic-bold.woff2?v=12.41") format("woff2");
+  src: url("../fonts/nks-arabic-bold.woff2?v=12.42") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-regular.woff2?v=12.41") format("woff2");
+  src: url("../fonts/nks-latin-regular.woff2?v=12.42") format("woff2");
   font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "NKS Latin Local";
-  src: url("../fonts/nks-latin-bold.woff2?v=12.41") format("woff2");
+  src: url("../fonts/nks-latin-bold.woff2?v=12.42") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
@@ -1692,7 +1692,7 @@ body.nks-print-sandbox.is-ramadan-print {
   }
 }
 
-/* v12.41 Principal Print Hygiene */
+/* v12.42 Principal Print Hygiene */
 @media print {
   #ramadan-site-banner,
   #eid-prayer-banner,
@@ -1711,11 +1711,11 @@ body.nks-print-sandbox.is-ramadan-print {
 .nks-a4-card-print-wrap{display:flex;align-items:center;justify-content:center;width:100%;background:#fff;page-break-inside:avoid}
 .nks-a4-card-print-img{display:block;width:100%;max-width:196mm;max-height:277mm;object-fit:contain;margin:0 auto}
 
-/* v12.41 Single-Page A4 Social Greeting Card Photo Fit (Zero Page Overflow / Zero Clipping) */
+/* v12.42 Single-Page A4 Social Greeting Card Photo Fit (Zero Page Overflow / Zero Clipping) */
 .nks-a4-page-body .print-media-wrap{margin:6mm auto;text-align:center;page-break-inside:avoid}
 .nks-a4-page-body .print-content-img{max-width:100%;max-height:92mm;width:auto;height:auto;object-fit:contain;border-radius:8px;border:1pt solid #d4b878}
 
-/* v12.41 Phase 1: Compact Social Greeting/Condolence Card Print (No Admin Header, No Full-Page A4) */
+/* v12.42 Phase 1: Compact Social Greeting/Condolence Card Print (No Admin Header, No Full-Page A4) */
 .nks-greeting-compact-print {
   width: 100%;
   max-width: 148mm;
@@ -1792,7 +1792,7 @@ body.nks-print-sandbox.is-ramadan-print {
   color: #475569 !important;
 }
 
-/* v12.41 Exact Shared Greeting Card Print (Same Artwork & Proportions as Shared PNG — Never Full A4!) */
+/* v12.42 Exact Shared Greeting Card Print (Same Artwork & Proportions as Shared PNG — Never Full A4!) */
 body.nks-print-sandbox.is-card-exact-print {
   background: #ffffff !important;
   margin: 0 !important;
@@ -1833,7 +1833,7 @@ body.nks-print-sandbox.is-card-exact-print {
   max-height: 187mm !important;
 }
 
-/* v12.41 A6 Postcard 2-per-A4 Layout with Light Dashed Cut Guide */
+/* v12.42 A6 Postcard 2-per-A4 Layout with Light Dashed Cut Guide */
 .nks-card-exact-print-wrap.is-a6-duo {
   flex-direction: column;
   justify-content: center;
@@ -1876,7 +1876,7 @@ body.nks-print-sandbox.is-card-exact-print {
   margin: 0;
 }
 
-/* v12.41 Ink-Saving Executive A4 Tables (Zero Colored Header Backgrounds!) */
+/* v12.42 Ink-Saving Executive A4 Tables (Zero Colored Header Backgrounds!) */
 .nks-ink-save-table {
   width: 100% !important;
   border-collapse: collapse !important;
