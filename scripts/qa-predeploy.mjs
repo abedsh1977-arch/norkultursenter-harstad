@@ -588,7 +588,7 @@ try {
 }
 
 
-// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.30)
+// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.31)
 try {
   const aaCode = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
   if (!/"BDI"/.test(aaCode)) {
@@ -617,7 +617,7 @@ for (const htmlRel of ['index.html', 'greetings.html']) {
 }
 
 
-// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.30)
+// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.31)
 try {
   const swTxt = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   if (!/AbortController/.test(swTxt) || !/docs.+pdf/i.test(swTxt)) {
@@ -640,7 +640,7 @@ try {
 }
 
 
-// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.30)
+// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.31)
 try {
   const stTxt = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const prTxt = fs.readFileSync(path.join(ROOT, 'css/print.css'), 'utf8');
@@ -669,7 +669,7 @@ try {
 }
 
 
-// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.30)
+// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.31)
 try {
   const stC = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const seaC = fs.readFileSync(path.join(ROOT, 'css/nks-seasonal-themes.css'), 'utf8');
@@ -689,7 +689,7 @@ try {
 }
 
 
-// 26. Phase 5 Lazy Astronomy Module, 9-Language Parity, Admin Visibility & Reduced-Motion Guard (v12.30)
+// 26. Phase 5 Lazy Astronomy Module, 9-Language Parity, Admin Visibility & Reduced-Motion Guard (v12.31)
 try {
   const astPath = path.join(ROOT, 'js/mod-astronomy.js');
   if (!fs.existsSync(astPath) || fs.statSync(astPath).size < 2000) {
@@ -744,7 +744,7 @@ try {
 }
 
 
-// 28. Phase 6 Mosque TV Kiosk, DSB 7-Day Quick Cards, Smart Map Hub & Auto Civic Holiday Guard (v12.30)
+// 28. Phase 6 Mosque TV Kiosk, DSB 7-Day Quick Cards, Smart Map Hub & Auto Civic Holiday Guard (v12.31)
 try {
   const tvPath = path.join(ROOT, 'js/mod-mosque-tv.js');
   if (!fs.existsSync(tvPath) || fs.statSync(tvPath).size < 2500) {
@@ -778,7 +778,7 @@ try {
 }
 
 
-// 29. Phase 7 Mosque TV Admin Notice, GitHub Actions CI Workflow & Responsive WebP Optimizer Guard (v12.30)
+// 29. Phase 7 Mosque TV Admin Notice, GitHub Actions CI Workflow & Responsive WebP Optimizer Guard (v12.31)
 try {
   const wfPath = path.join(ROOT, '.github/workflows/nks-qa.yml');
   if (!fs.existsSync(wfPath) || !/scripts\/qa-predeploy\.mjs/.test(fs.readFileSync(wfPath, 'utf8'))) {
@@ -894,7 +894,7 @@ try {
 }
 
 
-// 33. v12.30 All 18 Aspect-Matched Civic Studio Cards, 6 3D Metallic Ornaments/Flags, Lazy Wisdom Pack & Reduced-Motion Guard
+// 33. v12.31 All 18 Aspect-Matched Civic Studio Cards, 6 3D Metallic Ornaments/Flags, Lazy Wisdom Pack & Reduced-Motion Guard
 try {
   for (const stem of ['card-17mai-royal', 'card-17mai-gold', 'card-17mai-ivory', 'card-newyear-gold', 'card-newyear-indigo', 'card-newyear-ivory']) {
     for (const suf of ['', '-sq', '-wide']) {
@@ -923,10 +923,10 @@ try {
     errors.push('Check #33 failed: css/nks-seasonal-themes.css missing nksFlagWave or nksStarburstPulse keyframes!');
   }
 } catch (e) {
-  errors.push(`Check #33 v12.30 guard failed: ${e.message}`);
+  errors.push(`Check #33 v12.31 guard failed: ${e.message}`);
 }
 
-// 34. v12.30 Cross-Module Bridge Parity, Corrupted Setter-Comparison & Visibility Override Guard
+// 34. v12.31 Cross-Module Bridge Parity, Corrupted Setter-Comparison & Visibility Override Guard
 try {
   const appTxt = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
   const mBr = appTxt.match(/window\.__NKS_APP_BRIDGE\s*=\s*\{([\s\S]*?)\n  \};/);
@@ -965,10 +965,10 @@ try {
     errors.push('Check #34: .nks-vis-hidden visibility guard missing in css/nks-overrides.css');
   }
 } catch (e) {
-  errors.push(`Check #34 v12.30 guard failed: ${e.message}`);
+  errors.push(`Check #34 v12.31 guard failed: ${e.message}`);
 }
 
-// 35. v12.30 Full JS Syntax (`node --check`) + Template-Literal Unquoted-Class & Stray-Paren Guard
+// 35. v12.31 Full JS Syntax (`node --check`) + Template-Literal Unquoted-Class & Stray-Paren Guard
 try {
   const { execFileSync } = await import('node:child_process');
   for (const fn of fs.readdirSync(path.join(ROOT, 'js'))) {
@@ -977,6 +977,9 @@ try {
     const ft = fs.readFileSync(fp, 'utf8');
     if (/\?\s+(?:nks-p|adm-u)-\d+"/.test(ft) || /class=\s+(?:nks-p|adm-u)-\d+"/.test(ft)) {
       errors.push(`Check #35: Unquoted utility class inside template expression in js/${fn}`);
+    }
+    if (/B\.get[A-Za-z0-9_]+\(\)\s*=[^=]/.test(ft)) {
+      errors.push(`Check #35: Invalid assignment to Bridge getter B.get*() in js/${fn}`);
     }
     if (/return\s+(?:true|false|null)\s*\)\s*;/.test(ft)) {
       errors.push(`Check #35: Stray closing parenthesis on return statement in js/${fn}`);
@@ -988,10 +991,10 @@ try {
     }
   }
 } catch (e) {
-  errors.push(`Check #35 v12.30 guard failed: ${e.message}`);
+  errors.push(`Check #35 v12.31 guard failed: ${e.message}`);
 }
 
-// 36. v12.30 Holiday Boundary Simulation (T-1 / Day / T+1 / T+2) + Expired Manual Civic Reminder Guard
+// 36. v12.31 Holiday Boundary Simulation (T-1 / Day / T+1 / T+2) + Expired Manual Civic Reminder Guard
 try {
   const appTxt36 = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
   const govTxt36 = fs.readFileSync(path.join(ROOT, 'js/admin-mod-governance.js'), 'utf8');
@@ -1008,10 +1011,10 @@ try {
     errors.push('Check #36: Missing expired manual civic holiday reminder in js/admin-mod-governance.js');
   }
 } catch (e) {
-  errors.push(`Check #36 v12.30 holiday boundary guard failed: ${e.message}`);
+  errors.push(`Check #36 v12.31 holiday boundary guard failed: ${e.message}`);
 }
 
-// 37. v12.30 Dead CSS Utility Classes, Security Regression & Zero-Byte Artifact Guard
+// 37. v12.31 Dead CSS Utility Classes, Security Regression & Zero-Byte Artifact Guard
 try {
   const ovCss37 = fs.readFileSync(path.join(ROOT, 'css/nks-overrides.css'), 'utf8');
   const stCss37 = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
@@ -1039,7 +1042,7 @@ try {
   const unusedAdmU = admUDefs.filter(c => !allSrc37.includes(c));
   if (unusedAdmU.length) errors.push(`Check #37: Unused .adm-u-* classes in css/admin-panel.css: ${unusedAdmU.slice(0, 6).join(', ')}`);
 } catch (e) {
-  errors.push(`Check #37 v12.30 dead-CSS/security guard failed: ${e.message}`);
+  errors.push(`Check #37 v12.31 dead-CSS/security guard failed: ${e.message}`);
 }
 
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY BOARD, ABOUT, ARCHIVE & BYLAWS MODULE (v12.30)
+   NOR KULTURSENTER HARSTAD — LAZY BOARD, ABOUT, ARCHIVE & BYLAWS MODULE (v12.31)
    - Loaded strictly on-demand when opening Board / About / Bylaws (0 KB boot)
    ========================================================================== */
 (function () {
@@ -632,7 +632,7 @@
             <div class="aa-card-top">
               <span class="aa-year-pill">${U.escapeHtml(d.year || "—")}</span>
               <span class="aa-cat-badge cat-${U.escapeHtml(d.category || "annual_report")}">${U.escapeHtml(catLbl)}</span>
-              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=12.30" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
+              ${d.date ? `<span class="aa-date date-with-ico"><img src="images/icon-calendar.png?v=12.31" class="date-ico-inline" width="15" height="15" alt="" /><span>${U.escapeHtml(d.date)}</span></span>` : ""}
             </div>
             <h4 class="aa-title">${U.escapeHtml(titleTxt)}</h4>
             ${sumTxt ? `<p class="aa-summary">${(isRtlLang && U.isolateLtrHtml) ? U.isolateLtrHtml(U.escapeHtml(sumTxt)) : U.escapeHtml(sumTxt)}</p>` : ""}
@@ -702,30 +702,30 @@
     ku: "📄 PDF Daxe"
   };
 
-  const BYLAWS_ADOPTION_DATE = "06/12/2026";
+  const BYLAWS_ADOPTION_DATE = "06.12.2026";
 
   const BYLAWS_ADOPTION_NOTICE = {
-    nb: "Vedtatt av generalforsamlingen den 06/12/2026",
-    en: "Adopted by the General Assembly on 06/12/2026",
-    ar: "تم اعتماد النظام الأساسي في الجمعية العمومية بتاريخ 06/12/2026",
-    ur: "جنرل اسمبلی کی جانب سے 06/12/2026 کو منظور شدہ",
-    fa: "مصوب مجمع عمومی به تاریخ 06/12/2026",
-    ps: "د عمومي غونډې لخوا په 06/12/2026 نېټه تصویب شوې",
-    so: "Waxaa ansixiyay Golaha Guud taariikhdu markay ahayd 06/12/2026",
-    tr: "06/12/2026 tarihinde Genel Kurul tarafından kabul edilmiştir",
-    ku: "Di 06/12/2026 de ji aliyê Civata Giştî ve hatiye pejirandin"
+    nb: "Vedtatt av generalforsamlingen den 06.12.2026",
+    en: "Adopted by the General Assembly on 06.12.2026",
+    ar: "تم اعتماد النظام الأساسي في الجمعية العمومية بتاريخ 06.12.2026",
+    ur: "جنرل اسمبلی کی جانب سے 06.12.2026 کو منظور شدہ",
+    fa: "مصوب مجمع عمومی به تاریخ 06.12.2026",
+    ps: "د عمومي غونډې لخوا په 06.12.2026 نېټه تصویب شوې",
+    so: "Waxaa ansixiyay Golaha Guud taariikhdu markay ahayd 06.12.2026",
+    tr: "06.12.2026 tarihinde Genel Kurul tarafından kabul edilmiştir",
+    ku: "Di 06.12.2026 de ji aliyê Civata Giştî ve hatiye pejirandin"
   };
 
   const BYLAWS_ADOPTION_FOOTER = {
-    nb: "Nor Kultursenter — Vedtatt av generalforsamlingen den 06/12/2026",
-    en: "Nor Kultursenter — Officially adopted by the General Assembly on 06/12/2026",
-    ar: "مركز نور الثقافي — تم اعتماد هذا النظام الأساسي في اجتماع الجمعية العمومية بتاريخ 06/12/2026",
-    ur: "نور کلچرل سینٹر — جنرل اسمبلی کے اجلاس میں مورخہ 06/12/2026 کو باضابطہ منظور شدہ",
-    fa: "مرکز فرهنگی نور — مصوب رسمی مجمع عمومی به تاریخ 06/12/2026",
-    ps: "د هارسټاد نور کلتوري مرکز — د 06/12/2026 عمومي غونډې لخوا په رسمي توګه تصویب شوې",
-    so: "Nor Kultursenter — Waxaa si rasmi ah u ansixiyay Golaha Guud 06/12/2026",
-    tr: "Nor Kultursenter — 06/12/2026 tarihli Genel Kurul toplantısında resmen kabul edilmiştir",
-    ku: "Nor Kultursenter — Di civîna Civata Giştî ya 06/12/2026 de bi fermî hatiye pejirandin"
+    nb: "Nor Kultursenter — Vedtatt av generalforsamlingen den 06.12.2026",
+    en: "Nor Kultursenter — Officially adopted by the General Assembly on 06.12.2026",
+    ar: "مركز نور الثقافي — تم اعتماد هذا النظام الأساسي في اجتماع الجمعية العمومية بتاريخ 06.12.2026",
+    ur: "نور کلچرل سینٹر — جنرل اسمبلی کے اجلاس میں مورخہ 06.12.2026 کو باضابطہ منظور شدہ",
+    fa: "مرکز فرهنگی نور — مصوب رسمی مجمع عمومی به تاریخ 06.12.2026",
+    ps: "د هارسټاد نور کلتوري مرکز — د 06.12.2026 عمومي غونډې لخوا په رسمي توګه تصویب شوې",
+    so: "Nor Kultursenter — Waxaa si rasmi ah u ansixiyay Golaha Guud 06.12.2026",
+    tr: "Nor Kultursenter — 06.12.2026 tarihli Genel Kurul toplantısında resmen kabul edilmiştir",
+    ku: "Nor Kultursenter — Di civîna Civata Giştî ya 06.12.2026 de bi fermî hatiye pejirandin"
   };
 
   const BYLAWS_ADOPTION_KEYWORDS_RE = /(vedtatt|generalforsamling|ikraft|oppdatert|revidert|gjeldende|adopted|general assembly|effective|approved|الجمعية\s*العمومية|اعتماد|المعتمد|صودق|أُقر|أقر|منظور|ansixiyay|golaha\s*guud|genel\s*kurul|kabul|civata\s*giştî|pejirandin)/i;
@@ -735,8 +735,9 @@
     let out = str
       // Replace placeholder adoption dates (XX.XX.2026, XX.XX.XXXX, DD.MM.2026, __.__.2026, xxxxx, etc.)
       .replace(/\b(?:XX|DD|__)[.\/-](?:XX|MM|__)[.\/-](?:20\d\d|XXXX|YYYY|____|\d\d)\b/gi, BYLAWS_ADOPTION_DATE)
-      .replace(/\b0?6\.12\.2026\b/g, BYLAWS_ADOPTION_DATE)
-      .replace(/x{3,}/gi, BYLAWS_ADOPTION_DATE)
+      .replace(/\b0?6[.\/-]12[.\/-]2026\b/g, BYLAWS_ADOPTION_DATE)
+      .replace(/(?:x{2,}[.\/-]x{2,}(?:[.\/-](?:x{2,4}|20\d\d))?|x{3,})/gi, BYLAWS_ADOPTION_DATE)
+      .replace(/(\b(?:den|dato|date|on|بتاريخ|تاریخ|نېټه)\s+)x{2,}\b/gi, "$1" + BYLAWS_ADOPTION_DATE)
       .replace(/(?:\b|\s)X{3,}(?:[.\/-]X+)*(?:[.\/-](?:20\d\d|\d\d))?\b/gi, (m) => (m.startsWith(" ") ? " " : "") + BYLAWS_ADOPTION_DATE)
       .replace(/_{2,}[.\/-]_{2,}[.\/-](?:20\d\d|_{2,4})/g, BYLAWS_ADOPTION_DATE)
       // Replace explicit previous bylaws draft/revision dates (16.11.2026 / 16.11.26 / 16.11.2025 / Arabic-Indic)
@@ -877,15 +878,15 @@
   }
 
   const BYLAWS_EDITION_BTNS_9 = {
-    nb: { disp: "Utskrift / PDF (visning)", nbReady: "Norsk utgave (06/12/2026)" },
-    en: { disp: "Print / PDF (Current Lang)", nbReady: "Norwegian Edition (06/12/2026)" },
-    ar: { disp: "نسخة بلغة العرض (PDF/طباعة)", nbReady: "النسخة النرويجية الرسمية (06/12/2026)" },
-    so: { disp: "Daabac / PDF (Luqadda hadda)", nbReady: "Nuqulka Noorwiijiga (06/12/2026)" },
-    tr: { disp: "Yazdır / PDF (Mevcut Dil)", nbReady: "Norveççe Resmi Sürüm (06/12/2026)" },
-    ku: { disp: "Çapkirin / PDF (Zimanê niha)", nbReady: "Çapa Norwêcî ya Fermî (06/12/2026)" },
-    ur: { disp: "موجودہ زبان میں نسخہ (PDF/پرنٹ)", nbReady: "نارویجن سرکاری نسخہ (06/12/2026)" },
-    fa: { disp: "نسخه به زبان نمایش (PDF/چاپ)", nbReady: "نسخه رسمی نروژی (06/12/2026)" },
-    ps: { disp: "د اوسنۍ ژبې نسخه (PDF/چاپ)", nbReady: "رسمي ناروېژي نسخه (06/12/2026)" }
+    nb: { disp: "Utskrift / PDF (visning)", nbReady: "Norsk utgave (06.12.2026)" },
+    en: { disp: "Print / PDF (Current Lang)", nbReady: "Norwegian Edition (06.12.2026)" },
+    ar: { disp: "نسخة بلغة العرض (PDF/طباعة)", nbReady: "النسخة النرويجية الرسمية (06.12.2026)" },
+    so: { disp: "Daabac / PDF (Luqadda hadda)", nbReady: "Nuqulka Noorwiijiga (06.12.2026)" },
+    tr: { disp: "Yazdır / PDF (Mevcut Dil)", nbReady: "Norveççe Resmi Sürüm (06.12.2026)" },
+    ku: { disp: "Çapkirin / PDF (Zimanê niha)", nbReady: "Çapa Norwêcî ya Fermî (06.12.2026)" },
+    ur: { disp: "موجودہ زبان میں نسخہ (PDF/پرنٹ)", nbReady: "نارویجن سرکاری نسخہ (06.12.2026)" },
+    fa: { disp: "نسخه به زبان نمایش (PDF/چاپ)", nbReady: "نسخه رسمی نروژی (06.12.2026)" },
+    ps: { disp: "د اوسنۍ ژبې نسخه (PDF/چاپ)", nbReady: "رسمي ناروېژي نسخه (06.12.2026)" }
   };
   function updateBylawsPdfButtonLabel() {
     const lg = B.getLang() || "nb";
@@ -922,6 +923,15 @@
     const dispLang = B.getLang() || "nb";
     if (mode !== "nb" && dispLang !== "nb") restoreCachedBylawsLang(dispLang);
     const hasDispReady = hasValidBylawsForLang(dispLang);
+    if (mode !== "nb" && dispLang !== "nb" && !hasDispReady) {
+      ensureBylawsLangTranslated(dispLang, false);
+      const trUiWait = BYLAWS_TR_UI[dispLang] || BYLAWS_TR_UI.nb;
+      const progW = _bylawsProgress[dispLang] || { done: 0, total: 9 };
+      if (typeof window.NKS_TOAST === "function") {
+        window.NKS_TOAST(`⏳ ${trUiWait.busy(progW.done, progW.total)}`, "info", 3800);
+      }
+      return;
+    }
     const activeLang = (mode === "nb" || !hasDispReady) ? "nb" : dispLang;
     const bylOvP = (getSiteCms().bylawsOverrides) || {};
     const chapters = (window.NKS_BYLAWS.languages[activeLang] || []).map(ch => {
@@ -942,7 +952,7 @@
     const meta = window.NKS_BYLAWS.meta || {};
     const isRtl = isRtlLangCode(activeLang);
     const bylDirect = `${getSiteOriginUrl()}?open=bylaws`;
-    const cleanTxt = (s) => replaceBylawsOldDates(String(s || ""), activeLang, false);
+    const cleanTxt = (s, isLastCh) => replaceBylawsOldDates(String(s || ""), activeLang, Boolean(isLastCh));
     const docHeading = activeLang === "nb"
       ? "NOR KULTURSENTER — Vedtekter"
       : `${replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER", activeLang, true)} — ${U.tMain("bylawsModalTitle") || "Vedtekter"}`;
@@ -952,19 +962,21 @@
       metaRightHtml: `<div><strong>${activeLang.toUpperCase()}</strong></div><div dir="ltr">${BYLAWS_ADOPTION_DATE}</div>`,
       bodyHtml: `
         <p class="nks-p-096">${U.escapeHtml(BYLAWS_BISMILLAH_I18N[activeLang] || meta.bismillah || "")}</p>
-        ${chapters.map(ch => `
+        ${chapters.map((ch, chIdx) => {
+          const isAdoptOrLast = (chIdx === chapters.length - 1) || (typeof ch.title === "string" && (BYLAWS_ADOPTION_KEYWORDS_RE.test(ch.title) || /^IX\b/i.test(ch.title.trim())));
+          return `
           <div class="doc-a4-item nks-u-07">
-            <h3 class="nks-p-097" dir="${isRtl ? "rtl" : "ltr"}">${formatBylawsHeadingHtml(cleanTxt(ch.title), isRtl)}</h3>
-            ${(ch.intro || []).map(p => `<p class="nks-p-098"><em>${U.escapeHtml(cleanTxt(p))}</em></p>`).join("")}
+            <h3 class="nks-p-097" dir="${isRtl ? "rtl" : "ltr"}">${formatBylawsHeadingHtml(cleanTxt(ch.title, isAdoptOrLast), isRtl)}</h3>
+            ${(ch.intro || []).map(p => `<p class="nks-p-098"><em>${U.escapeHtml(cleanTxt(p, isAdoptOrLast))}</em></p>`).join("")}
             ${(ch.clauses || []).map(cl => `
               <div class="nks-p-099">
-                <strong>${U.escapeHtml(String(cl.num || ""))}.</strong> ${U.escapeHtml(cleanTxt(cl.text))}
-                ${(cl.notes || []).map(nt => `<div class="nks-p-100">${U.escapeHtml(cleanTxt(nt))}</div>`).join("")}
-                ${(cl.sub && cl.sub.length) ? `<ul class="nks-p-101">${cl.sub.map(si => `<li>${U.escapeHtml(cleanTxt(si))}</li>`).join("")}</ul>` : ""}
+                <strong>${U.escapeHtml(String(cl.num || ""))}.</strong> ${U.escapeHtml(cleanTxt(cl.text, isAdoptOrLast))}
+                ${(cl.notes || []).map(nt => `<div class="nks-p-100">${U.escapeHtml(cleanTxt(nt, isAdoptOrLast))}</div>`).join("")}
+                ${(cl.sub && cl.sub.length) ? `<ul class="nks-p-101">${cl.sub.map(si => `<li>${U.escapeHtml(cleanTxt(si, isAdoptOrLast))}</li>`).join("")}</ul>` : ""}
               </div>
             `).join("")}
-          </div>
-        `).join("")}
+          </div>`;
+        }).join("")}
         <div class="nks-p-102">
           ${U.escapeHtml(getBylawsAdoptionFooterText(activeLang))}
         </div>`,
@@ -1161,7 +1173,7 @@
     if (_bylawsLoadPromise) return _bylawsLoadPromise;
     _bylawsLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/bylaws.js?v=12.30";
+      s.src = "js/bylaws.js?v=12.31";
       s.onload = () => {
         const ok = !!window.NKS_BYLAWS;
         if (ok) patchBylawsAdoptionDateEverywhere();
@@ -1257,6 +1269,7 @@
     const meta = window.NKS_BYLAWS.meta || {};
     const cleanOrgTitle = replaceBylawsOldDates(meta.orgTitle || "NOR KULTURSENTER", activeLang, true);
     const cleanLegalNote = replaceBylawsOldDates(U.pickLang(meta.legalNote, activeLang), activeLang, true);
+    const cleanDispTxt = (s, isL) => replaceBylawsOldDates(String(s || ""), activeLang, Boolean(isL));
     const localizedBismillah = BYLAWS_BISMILLAH_I18N[activeLang] || meta.bismillah || "";
     const trUi = BYLAWS_TR_UI[B.getLang()] || BYLAWS_TR_UI.nb;
     const prog = _bylawsProgress[B.getLang()] || { done: 0, total: 9 };
@@ -1284,19 +1297,21 @@
         const isoB = (s) => (isBylRtl && U && typeof U.isolateLtrHtml === "function") ? U.isolateLtrHtml(s) : s;
         return `<div dir="${bylDir}" class="nks-u-40">
         <p class="nks-p-107">${U.escapeHtml(localizedBismillah)}</p>
-        ${chapters.map(ch => `
+        ${chapters.map((ch, chIdx) => {
+          const isL = (chIdx === chapters.length - 1);
+          return `
           <section class="bylaw-chapter" dir="${bylDir}">
-            <h4 dir="${bylDir}" class="nks-u-40">${formatBylawsHeadingHtml(ch.title, isBylRtl)}</h4>
-            ${(ch.intro || []).map(p => `<p class="bylaw-clause" dir="${bylDir}"><em>${isoB(U.escapeHtml(p))}</em></p>`).join("")}
+            <h4 dir="${bylDir}" class="nks-u-40">${formatBylawsHeadingHtml(cleanDispTxt(ch.title, isL), isBylRtl)}</h4>
+            ${(ch.intro || []).map(p => `<p class="bylaw-clause" dir="${bylDir}"><em>${isoB(U.escapeHtml(cleanDispTxt(p, isL)))}</em></p>`).join("")}
             ${(ch.clauses || []).map(cl => `
               <div class="bylaw-clause" dir="${bylDir}">
-                <strong>${cl.num}.</strong> ${isoB(U.escapeHtml(cl.text))}
-                ${(cl.notes || []).map(nt => `<div class="nks-p-108">${isoB(U.escapeHtml(nt))}</div>`).join("")}
-                ${(cl.sub && cl.sub.length) ? `<ul class="bylaw-sublist">${cl.sub.map(si => `<li>${isoB(U.escapeHtml(si))}</li>`).join("")}</ul>` : ""}
+                <strong>${cl.num}.</strong> ${isoB(U.escapeHtml(cleanDispTxt(cl.text, isL)))}
+                ${(cl.notes || []).map(nt => `<div class="nks-p-108">${isoB(U.escapeHtml(cleanDispTxt(nt, isL)))}</div>`).join("")}
+                ${(cl.sub && cl.sub.length) ? `<ul class="bylaw-sublist">${cl.sub.map(si => `<li>${isoB(U.escapeHtml(cleanDispTxt(si, isL)))}</li>`).join("")}</ul>` : ""}
               </div>
             `).join("")}
-          </section>
-        `).join("")}`;
+          </section>`;
+        }).join("")}`;
       })()}
         <div class="alert-box alert-success nks-p-109">
           🏛️ ${U.escapeHtml(getBylawsAdoptionFooterText(activeLang))}

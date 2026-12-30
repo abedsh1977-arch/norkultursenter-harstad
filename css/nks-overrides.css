@@ -1971,7 +1971,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 
 
 /* ==========================================================================
-   v12.30 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
+   v12.31 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
    1. Desktop Quick-Icons placed cleanly inside .hero-right-col below #wisdom-card
    2. Enlarged Mobile Quick-Icons (56px), inline button icons (20px) & 2-col layout
    3. Greeting Studio Mobile Fix (flex-wrap, 3-col cards, fullscreen btn below frame)
@@ -2231,7 +2231,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.30 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
+/* v12.31 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
 .nks-utility-strip-wrap.is-in-hero-col {
   width: 100% !important;
   padding: 6px 0 0 !important;
@@ -2266,7 +2266,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.30 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
+/* v12.31 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
 .nks-prose-block{font-size:0.95rem;line-height:1.8;text-align:start}
 .nks-mp-isl{background:#ecfdf5;font-weight:800}
 .nks-mp-fri{background:#fdf6e7;font-weight:800}
@@ -2573,7 +2573,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 @keyframes nksSpin{to { transform: rotate(360deg); }}
 @keyframes nksJumpPulse{0%{box-shadow:inset 0 0 0 3px #d4a84e}100%{box-shadow:inset 0 0 0 0 transparent}}
 
-/* v12.30 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
+/* v12.31 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
 html[data-theme="dark"] .nks-p-161 {
   background: linear-gradient(145deg, #132d48 0%, #0f243b 100%) !important;
   border-color: #e3b963 !important;

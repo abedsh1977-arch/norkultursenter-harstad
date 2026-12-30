@@ -194,9 +194,9 @@
           ctx.strokeStyle = "#cbd7e6"; ctx.lineWidth = 1.5; ctx.strokeRect(32, 32, W - 64, H - 64);
           ctx.fillStyle = "#0b2239"; ctx.fillRect(M, 48, CW, 3);
           const [logoIm, photoIm, wmIm] = await Promise.all([
-            loadImgGp("images/logo-main.png?v=12.30"),
+            loadImgGp("images/logo-main.png?v=12.31"),
             loadImgGp(imgUrl),
-            loadImgGp("images/watermark-shield.png?v=12.30")
+            loadImgGp("images/watermark-shield.png?v=12.31")
           ]);
           const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
           const bodyFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
@@ -275,10 +275,6 @@
 
       async function printStandaloneGreeting(item) {
         if (!item) return;
-        if (isMobileOrTabletGp()) {
-          const ok = await exportStandaloneGreetingA4Pdf(item);
-          if (ok) return;
-        }
         const ui = UI_LABELS[lang] || UI_LABELS.nb;
         const gx = GP_EXTRA_9[lang] || GP_EXTRA_9.nb;
         const isCond = item.type === "condolence";
@@ -288,20 +284,39 @@
         const badge = isCond ? ui.badgeCo : ui.badgeGr;
         const titleTxt = pickField(item, "title");
         const msgTxt = pickField(item, "message");
-        const imgUrl = safeUrl(item.image, "images/greeting-eid.jpg");
-        const directUrl = `${location.origin}${location.pathname}?id=${encodeURIComponent(item.id || "")}`;
-        const fontFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
+        const isEid = !isCond && /eid|عيد|عید|ramadan|رمضان|id al/i.test(`${titleTxt} ${item.image || ""}`);
+
+        let cv = null;
+        if (window.NKS_LUXURY_CARD && typeof window.NKS_LUXURY_CARD.renderCanvas === "function") {
+          cv = await window.NKS_LUXURY_CARD.renderCanvas({
+            isCond, isEid, isRtl, lang,
+            title: titleTxt, message: msgTxt, badge,
+            condLine: gx.condLine, date: item.date || "",
+            photoUrl: safeUrl(item.image, ""),
+            logoUrl: "images/logo-main.png?v=12.31",
+            brandName: (window.NKS_I18N && window.NKS_I18N[lang] && window.NKS_I18N[lang].brandName) || "Nor Kultursenter"
+          });
+        }
+        if (isMobileOrTabletGp()) {
+          if (cv && window.NKS_LUXURY_CARD && typeof window.NKS_LUXURY_CARD.shareCanvasWithPreview === "function") {
+            await window.NKS_LUXURY_CARD.shareCanvasWithPreview(cv, {
+              isCond, isEid, lang, title: titleTxt, message: msgTxt,
+              date: item.date || "", doneMsg: gx.pngDone
+            });
+            return;
+          }
+          await exportStandaloneGreetingPng(item);
+          return;
+        }
+        if (!cv) {
+          await exportStandaloneGreetingPng(item);
+          return;
+        }
+        const dataUrl = cv.toDataURL("image/png");
         const sheetHtml = `
-          <article class="nks-greeting-compact-print ${isCond ? "is-condolence" : "is-greeting"}" dir="${isRtl ? "rtl" : "ltr"}" data-nks-ff="${fontFam}">
-            <div class="ngcp-badge">${esc(String(badge || "").replace(/^[\s\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+/u, "").trim())}</div>
-            ${isCond ? `<div class="ngcp-cond-line">${esc(gx.condLine)}</div>` : ""}
-            <h1 class="ngcp-title">${esc(titleTxt)}</h1>
-            <div class="ngcp-media-wrap">
-              <img src="${esc(imgUrl)}" class="ngcp-img" alt="${esc(titleTxt)}" width="640" height="400" loading="eager" decoding="sync" />
-            </div>
-            <p class="ngcp-msg">${esc(msgTxt)}</p>
-            <div class="ngcp-foot" dir="ltr">${esc(item.date || "")} • norkultursenter.no</div>
-          </article>`;
+          <div class="nks-card-exact-print-wrap is-square">
+            <img src="${dataUrl}" class="nks-card-exact-print-img" alt="${esc(titleTxt)}" width="1080" height="1080" loading="eager" decoding="sync" />
+          </div>`;
         try {
           const oldF = document.getElementById("nks-print-sandbox-frame");
           if (oldF) oldF.remove();
@@ -311,24 +326,15 @@
           iframe.className = "nks-a4-print-iframe";
           document.body.appendChild(iframe);
           const iframeReady = new Promise(res => { let d = false; const f = () => { if (!d) { d = true; res(); } }; iframe.addEventListener("load", f, { once: true }); setTimeout(f, 1400); });
-          iframe.srcdoc = `<!DOCTYPE html><html lang="${esc(lang)}" dir="${isRtl ? "rtl" : "ltr"}"><head><meta charset="UTF-8" /><base href="${esc(location.href.split("#")[0])}" /><title></title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" /><link rel="stylesheet" href="css/nks-overrides.css?v=12.30" /><link rel="stylesheet" href="css/print.css?v=12.30" /></head><body class="nks-print-sandbox">${sheetHtml}</body></html>`;
+          iframe.srcdoc = `<!DOCTYPE html><html lang="${esc(lang)}" dir="${isRtl ? "rtl" : "ltr"}"><head><meta charset="UTF-8" /><base href="${esc(location.href.split("#")[0])}" /><title></title><link rel="stylesheet" href="css/print.css?v=12.31" /></head><body class="nks-print-sandbox is-card-exact-print">${sheetHtml}</body></html>`;
           await iframeReady;
           const idoc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
           if (!idoc) throw new Error("no iframe doc");
           const imgs = Array.from(idoc.querySelectorAll("img"));
           await Promise.race([
             Promise.all(imgs.map(im => (im.complete && im.naturalWidth > 0) ? Promise.resolve() : new Promise(res => { im.onload = res; im.onerror = res; }))),
-            new Promise(res => setTimeout(res, 2200))
+            new Promise(res => setTimeout(res, 1800))
           ]);
-          idoc.querySelectorAll(".print-media-wrap").forEach((wrap) => {
-            const im = wrap.querySelector("img:not(.img-watermark):not(.print-brand-logo)");
-            if (!im || !im.naturalWidth || !im.naturalHeight) return;
-            const ratio = im.naturalWidth / im.naturalHeight;
-            const maxHmm = ratio < 0.92 ? 102 : 114;
-            const fitWmm = Math.min(188, Math.max(48, maxHmm * ratio));
-            wrap.style.width = fitWmm.toFixed(1) + "mm";
-            wrap.style.maxWidth = "100%";
-          });
           await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
           const iwin = iframe.contentWindow;
           let rm = false;
@@ -381,7 +387,7 @@
             title: t0, message: m0, badge: isCond0 ? ui0.badgeCo : ui0.badgeGr,
             condLine: gx0.condLine, date: item.date || "",
             photoUrl: safeUrl(item.image, ""),
-            logoUrl: "images/logo-main.png?v=12.30",
+            logoUrl: "images/logo-main.png?v=12.31",
             brandName: (window.NKS_I18N && window.NKS_I18N[lang] && window.NKS_I18N[lang].brandName) || "Nor Kultursenter"
           });
         }
@@ -410,7 +416,7 @@
           ctx.strokeStyle = isCond ? "#94a3b8" : "#d49f2a";
           ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72);
           ctx.lineWidth = 2; ctx.strokeRect(52, 52, W - 104, H - 104);
-          const logo = await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = "images/logo-main.png?v=12.30"; });
+          const logo = await new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = "images/logo-main.png?v=12.31"; });
           if (logo) ctx.drawImage(logo, W / 2 - 58, 86, 116, 116);
           const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
           const heriFam = '"Amiri", "IBM Plex Sans Arabic", Georgia, serif';
@@ -516,11 +522,11 @@
                 <p class="occasion-msg ${msgTxt.length > 118 ? "is-clamped" : ""}">${esc(msgTxt)}</p>
                 ${msgTxt.length > 118 ? `<button type="button" class="occasion-read-toggle" data-more="${esc(gx.more)}" data-less="${esc(gx.less)}" aria-expanded="false">${esc(gx.more)}</button>` : ""}
                 <div class="occasion-foot">
-                  <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=12.30" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" /><span>${esc(item.date || "")}</span></span>
+                  <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=12.31" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" /><span>${esc(item.date || "")}</span></span>
                   <div class="occasion-card-actions">
                     <button type="button" class="btn-occasion-print" data-gp-print="${esc(item.id || "")}" title="${esc(gx.printTitle)}" aria-label="${esc(gx.printTitle)}">${esc(gx.printBtn)}</button>
                     <button type="button" class="btn-occasion-png" data-gp-png="${esc(item.id || "")}" title="${esc(gx.pngTitle)}" aria-label="${esc(gx.pngTitle)}">${esc(gx.pngBtn)}</button>
-                    ${(S && S.get().visibility && S.get().visibility.whatsappShare === false) ? "" : `<a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🔗 " + (location.origin + location.pathname) + "?id=" + encodeURIComponent(item.id || "") + "\n🌐 " + (location.origin + location.pathname.replace(/[^/]*$/, "")) + "")}" target="_blank" rel="noopener noreferrer" class="btn-wa-share occasion-wa-btn" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=12.30" class="wa-ico-img" alt="" width="20" height="20" /></a>`}
+                    ${(S && S.get().visibility && S.get().visibility.whatsappShare === false) ? "" : `<a href="https://wa.me/?text=${encodeURIComponent(badge + "\n*" + titleTxt + "*\n" + msgTxt + "\n📅 " + (item.date || "") + "\n🔗 " + (location.origin + location.pathname) + "?id=" + encodeURIComponent(item.id || "") + "\n🌐 " + (location.origin + location.pathname.replace(/[^/]*$/, "")) + "")}" target="_blank" rel="noopener noreferrer" class="btn-wa-share occasion-wa-btn" title="WhatsApp" aria-label="WhatsApp"><img src="images/icon-whatsapp.png?v=12.31" class="wa-ico-img" alt="" width="20" height="20" /></a>`}
                   </div>
                 </div>
               </div>

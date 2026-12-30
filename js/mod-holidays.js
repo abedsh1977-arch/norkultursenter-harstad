@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY HOLIDAYS & SCHOOL CALENDAR MODAL (v12.30)
+   NOR KULTURSENTER HARSTAD — LAZY HOLIDAYS & SCHOOL CALENDAR MODAL (v12.31)
    - Loaded strictly on-demand when opening Holidays modal (0 KB boot)
    ========================================================================== */
 (function () {
@@ -10,7 +10,8 @@
     getHolidaysUi, getTodayHarstadISO, getSmartHolidayYears, getAllHolidaysForYear,
     diffIsoDays, formatHolidayDisplayName, formatHolidayShortDate, formatHolidayWeekday,
     buildPrintLayoutHtml, getSiteOriginUrl, isRtlLangCode, stripLeadingEmoji,
-    waIconImgHtml, calIconImgHtml
+    waIconImgHtml, calIconImgHtml,
+    getHolidaysOnIso, getNextUpcomingHoliday, getWaIcsUi
   } = B;
 
   function renderHolidaysModal() {
