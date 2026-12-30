@@ -7,7 +7,7 @@
      - js/admin-cms.js            (Universal Site Text Editor)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_ADMIN = "12.33";
+  window.__NKS_VER_ADMIN = "12.34";
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
@@ -35,7 +35,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=12.33" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=12.34" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -294,6 +294,8 @@
     // 4. Discreet Admin-Only Performance Telemetry Chip + Quick Jump Search Bar + Version Mismatch Guard
     updateAdminPerfChip(lang);
     renderAdminQuickJumpBar(lang);
+    renderAdminMobileUxBar(lang);
+    syncStickySaveBar();
     checkAdminVersionMismatch(lang);
     checkMonthlyBackupReminder(lang);
   }
@@ -404,6 +406,8 @@
   };
 
   const ADM_QUICK_JUMP_INDEX = [
+    { tab: "adm-stats", anchor: "#adm-sys-health-hub", ico: "🛡️", adminOnly: true, kw: "health quota firestore storage translation i18n snapshot backup restore صحة النظام حجم الترجمة استعادة", labels: { nb: "Systemhelse, kvote, 9-språk & gjenoppretting", en: "System Health, Quota, 9-Lang & Snapshots", ar: "صحة النظام، السعة، فاحص الترجمة والاستعادة", so: "Caafimaadka Nidaamka & 9-Luqadood", tr: "Sistem Sağlığı, Kota, 9 Dil & Yedekler", ku: "Tenduristiya Sîstemê & 9 Ziman", ur: "سسٹم صحت، کوٹہ، 9 زبانیں اور ریسٹور", fa: "سلامت سیستم، سهمیه، ۹ زبان و بازیابی", ps: "د سیستم روغتیا، کچه، ۹ ژبې او بېرته راوستل" } },
+    { tab: "adm-gallery", anchor: "#adm-media-webp-hub", ico: "🗜️", kw: "media base64 webp compress images size ضغط الصور الوسائط", labels: { nb: "Mediebehandler & WebP-komprimering", en: "Media Manager & WebP Compression", ar: "مدير الوسائط وضغط الصور إلى WebP", so: "Maamulka Warbaahinta & WebP", tr: "Medya Yöneticisi & WebP Sıkıştırma", ku: "Rêveberê Medyayê & WebP", ur: "میڈیا مینیجر اور WebP کمپریشن", fa: "مدیریت رسانه و فشرده‌سازی WebP", ps: "د رسنیو مدیر او WebP کمول" } },
     { tab: "adm-community", anchor: "#adm-sec-mosque-phases", ico: "🏗️", kw: "صيانة مراحل انجاز إنجاز نسبة مسجد بناء مخطط داخلي خارجي renovation mosque phases progress vedlikehold faser fremdrift plan blueprint", labels: { nb: "Moské-vedlikehold & gjennomføringsfaser (%)", en: "Mosque Renovation & Execution Phases (%)", ar: "مراحل صيانة المسجد ونسب الإنجاز (%)", ur: "مسجد مرمت اور مراحل کی پیشرفت (%)", fa: "مراحل بازسازی مسجد و درصد پیشرفت (%)", ps: "د جومات د بیارغونې مرحلې او پرمختګ (%)", so: "Dayactirka Masjidka & Marxaladaha (%)", tr: "Cami Yenileme & Uygulama Aşamaları (%)", ku: "Nûjenkirina Mizgeftê & Qonax (%)" } },
     { tab: "adm-community", anchor: "#adm-mosque-plan-box", ico: "📐", kw: "مخطط رؤية مسجدنا تصميم pdf layout vision interior exterior tegning planløsning", labels: { nb: "Moskeens visjon, tegninger & oppsett", en: "Mosque Vision, Floorplans & Layout", ar: "رؤية المسجد والمخطط الداخلي والخارجي", ur: "مسجد کا وژن اور نقشے", fa: "چشم‌انداز و نقشه‌های داخلی و بیرونی مسجد", ps: "د جومات لید او نقشې", so: "Aragtida & Naqshadaha Masjidka", tr: "Cami Vizyonu & Mimari Planlar", ku: "Dîtin û Planên Mizgeftê" } },
     { tab: "adm-settings", anchor: "#adm-sec-fuel", ico: "⛽", kw: "وقود بنزين ديزل محطات اسعار أسعار drivstoff bensin diesel fuel prices stasjoner", labels: { nb: "Drivstoffpriser & stasjoner i Harstad", en: "Harstad Fuel Prices & Stations", ar: "أسعار الوقود ومحطات هارستاد", ur: "ہارسٹاڈ ایندھن کی قیمتیں", fa: "قیمت سوخت و جایگاه‌های هارستاد", ps: "د هارسټاد د تېلو بیې", so: "Qiimaha Shidaalka Harstad", tr: "Harstad Akaryakıt Fiyatları", ku: "Nirxên Sotemeniyê li Harstad" } },
@@ -452,6 +456,7 @@
       document.querySelectorAll("#admin-tabs .admin-tab-btn").forEach(b => b.classList.toggle("active", b === tabBtn));
       document.querySelectorAll(".admin-panel-section").forEach(sec => sec.classList.toggle("active", sec.id === tabId));
     }
+    const _ms = document.getElementById("admin-mob-tab-select"); if (_ms) _ms.value = tabId;
     Promise.resolve(renderSingleAdminTab(tabId, !!forceReRender)).then(() => {
       if (!anchorSelector) return;
       setTimeout(() => {
@@ -946,7 +951,7 @@
     _admPrefetchScheduled = true;
     const runPrefetch = () => {
       if (!isLoggedIn()) return;
-      const order = ["content", "governance", "community", "cms"];
+      const order = ["content", "settings", "display_users", "archive_stats", "community", "cms"];
       let idx = 0;
       const loadNext = () => {
         if (!isLoggedIn() || idx >= order.length) {
@@ -1008,8 +1013,8 @@
   function renderAdmDisplaySafe() {
     if (!hasPermission("adm-display")) return;
     const el = document.getElementById("adm-display");
-    if (window.__NKS_ADM_MODS.governance && typeof window.__NKS_ADM_MODS.governance.renderAdmDisplay === "function" && el && el.innerHTML.trim()) {
-      window.__NKS_ADM_MODS.governance.renderAdmDisplay();
+    if (window.__NKS_ADM_MODS.display_users && typeof window.__NKS_ADM_MODS.display_users.renderAdmDisplay === "function" && el && el.innerHTML.trim()) {
+      window.__NKS_ADM_MODS.display_users.renderAdmDisplay();
     } else {
       _admDirtyTabs.add("adm-display");
     }
@@ -1018,7 +1023,7 @@
   const _TAB_TO_MOD = {
     "adm-news": "content", "adm-ticker": "content", "adm-dhikr": "content", "adm-gallery": "content", "adm-greetings": "content",
     "adm-quran": "community", "adm-members": "community", "adm-sms": "community", "adm-community": "community",
-    "adm-settings": "governance", "adm-display": "governance", "adm-users": "governance", "adm-pub-archive": "governance", "adm-stats": "governance",
+    "adm-settings": "settings", "adm-display": "display_users", "adm-users": "display_users", "adm-pub-archive": "archive_stats", "adm-stats": "archive_stats",
     "adm-cms": "cms"
   };
 
@@ -1031,10 +1036,12 @@
     if (isAdminModLoaded(modKey)) return Promise.resolve(true);
     if (_admModPromises[modKey]) return _admModPromises[modKey];
     const fileMap = {
-      content: "js/admin-mod-content.js?v=12.33",
-      community: "js/admin-mod-community.js?v=12.33",
-      governance: "js/admin-mod-governance.js?v=12.33",
-      cms: "js/admin-cms.js?v=12.33"
+      content: "js/admin-mod-content.js?v=12.34",
+      community: "js/admin-mod-community.js?v=12.34",
+      settings: "js/admin-mod-settings.js?v=12.34",
+      display_users: "js/admin-mod-display-users.js?v=12.34",
+      archive_stats: "js/admin-mod-archive-stats.js?v=12.34",
+      cms: "js/admin-cms.js?v=12.34"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(false);
@@ -1071,11 +1078,11 @@
     }
     else if (tabId === "adm-sms" && M.community) M.community.renderAdmSms();
     else if (tabId === "adm-community" && M.community) M.community.renderAdmCommunity();
-    else if (tabId === "adm-settings" && M.governance) M.governance.renderAdmSettings();
-    else if (tabId === "adm-display" && M.governance) M.governance.renderAdmDisplay();
-    else if (tabId === "adm-users" && isSuperAdmin() && M.governance) M.governance.renderAdmUsers();
-    else if (tabId === "adm-pub-archive" && isPrimaryAdminOnly() && M.governance) M.governance.renderAdmPubArchive();
-    else if (tabId === "adm-stats" && isPrimaryAdminOnly() && M.governance && typeof M.governance.renderAdmStats === "function") M.governance.renderAdmStats();
+    else if (tabId === "adm-settings" && M.settings) M.settings.renderAdmSettings();
+    else if (tabId === "adm-display" && M.display_users) M.display_users.renderAdmDisplay();
+    else if (tabId === "adm-users" && isSuperAdmin() && M.display_users) M.display_users.renderAdmUsers();
+    else if (tabId === "adm-pub-archive" && isPrimaryAdminOnly() && M.archive_stats) M.archive_stats.renderAdmPubArchive();
+    else if (tabId === "adm-stats" && isPrimaryAdminOnly() && M.archive_stats && typeof M.archive_stats.renderAdmStats === "function") M.archive_stats.renderAdmStats();
       else if (tabId === "adm-cms" && window.__NKS_ADM_CMS && typeof window.__NKS_ADM_CMS.renderAdmCms === "function") window.__NKS_ADM_CMS.renderAdmCms();
     } catch (tabErr) {
       const errSec = document.getElementById(tabId);
@@ -1147,6 +1154,151 @@
   })();
 
 
+
+  // =========================================================================
+  // v12.34 FLOATING STICKY SAVE BAR + Ctrl+S DISPATCHER + MOBILE ADMIN UX BAR
+  // =========================================================================
+  const STICKY_SAVE_UI_9 = {
+    nb: { msg: "Du har ulagrede endringer i denne fanen", save: "💾 Lagre nå (Ctrl+S)", dismiss: "Avvis", mobNav: "Velg fane", more: "⋯ Flere valg" },
+    en: { msg: "You have unsaved changes in this tab", save: "💾 Save Now (Ctrl+S)", dismiss: "Dismiss", mobNav: "Jump to tab", more: "⋯ More actions" },
+    ar: { msg: "لديك تعديلات غير محفوظة في هذا التبويب", save: "💾 حفظ الآن (Ctrl+S)", dismiss: "تجاهل", mobNav: "الانتقال السريع لتبويب", more: "⋯ خيارات إضافية" },
+    so: { msg: "Waxaad haysaa isbeddello aan la kaydin", save: "💾 Kaydi Hadda (Ctrl+S)", dismiss: "Iska dhaaf", mobNav: "Dooro qayb", more: "⋯ Ikhtiyaarro" },
+    tr: { msg: "Bu sekmede kaydedilmemiş değişiklikler var", save: "💾 Şimdi Kaydet (Ctrl+S)", dismiss: "Kapat", mobNav: "Sekmeye git", more: "⋯ Diğer işlemler" },
+    ku: { msg: "Di vê tabloyê de guhertinên nehatî tomarkirin hene", save: "💾 Niha Tomar bike (Ctrl+S)", dismiss: "Paşguh bike", mobNav: "Beşek hilbijêre", more: "⋯ Vebijarkên din" },
+    ur: { msg: "اس ٹیب میں غیر محفوظ تبدیلیاں موجود ہیں", save: "💾 ابھی محفوظ کریں (Ctrl+S)", dismiss: "بند کریں", mobNav: "ٹیب منتخب کریں", more: "⋯ مزید اختیارات" },
+    fa: { msg: "تغییرات ذخیره‌نشده‌ای در این تب دارید", save: "💾 ذخیره اکنون (Ctrl+S)", dismiss: "بستن", mobNav: "انتخاب بخش", more: "⋯ گزینه‌های بیشتر" },
+    ps: { msg: "په دې برخه کې ناخوندي بدلونونه شته", save: "💾 اوس خوندي کړئ (Ctrl+S)", dismiss: "پرېږدئ", mobNav: "برخه وټاکئ", more: "⋯ نور انتخابونه" }
+  };
+
+  function triggerActiveTabSave() {
+    const activeSec = document.querySelector("#modal-admin-panel .admin-panel-section.active");
+    if (!activeSec) return false;
+    const directMap = {
+      "adm-news": "#adm-news-save",
+      "adm-ticker": "#adm-tk-add",
+      "adm-dhikr": "#adm-dh-save",
+      "adm-greetings": "#adm-gr-save",
+      "adm-display": "#adm-disp-save-all",
+      "adm-cms": "#adm-cms-save-all"
+    };
+    const sel = directMap[activeSec.id];
+    let btn = sel ? activeSec.querySelector(sel) : null;
+    if (!btn) {
+      const candidates = Array.from(activeSec.querySelectorAll("button.btn-primary:not([disabled])"));
+      btn = candidates.find(b => b.offsetParent !== null) || candidates[0] || null;
+    }
+    if (btn) {
+      btn.click();
+      return true;
+    }
+    return false;
+  }
+
+  function syncStickySaveBar() {
+    const dlg = document.querySelector("#modal-admin-panel .admin-workspace-dialog");
+    if (!dlg) return;
+    let bar = document.getElementById("admin-sticky-save-bar");
+    const lang = getLang();
+    const U9 = STICKY_SAVE_UI_9[lang] || STICKY_SAVE_UI_9.nb;
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "admin-sticky-save-bar";
+      bar.className = "adm-sticky-save-bar";
+      bar.setAttribute("role", "status");
+      bar.setAttribute("aria-live", "polite");
+      bar.innerHTML = `
+        <span class="adm-ssb-msg" id="adm-ssb-msg"></span>
+        <div class="adm-ssb-acts">
+          <button type="button" class="btn btn-gold btn-sm" id="adm-ssb-save"></button>
+          <button type="button" class="btn btn-outline btn-sm" id="adm-ssb-dismiss"></button>
+        </div>
+      `;
+      dlg.appendChild(bar);
+      document.getElementById("adm-ssb-save")?.addEventListener("click", () => {
+        if (!triggerActiveTabSave()) clearAdminDirty();
+      });
+      document.getElementById("adm-ssb-dismiss")?.addEventListener("click", () => {
+        clearAdminDirty();
+        if (window.__NKS_ADM_MODS.display_users && typeof window.__NKS_ADM_MODS.display_users.resetDisplayPending === "function") {
+          window.__NKS_ADM_MODS.display_users.resetDisplayPending();
+        }
+        syncStickySaveBar();
+      });
+    }
+    const msgEl = document.getElementById("adm-ssb-msg");
+    const svEl = document.getElementById("adm-ssb-save");
+    const dsEl = document.getElementById("adm-ssb-dismiss");
+    if (msgEl) msgEl.textContent = "● " + U9.msg;
+    if (svEl) svEl.textContent = U9.save;
+    if (dsEl) dsEl.textContent = U9.dismiss;
+
+    const dispDirty = !!(window.__NKS_ADM_MODS.display_users && typeof window.__NKS_ADM_MODS.display_users.hasUnsavedDisplayChanges === "function" && window.__NKS_ADM_MODS.display_users.hasUnsavedDisplayChanges());
+    const isDirty = isLoggedIn() && (isAdminFormDirty() || dispDirty);
+    bar.classList.toggle("is-visible", isDirty);
+  }
+
+  function renderAdminMobileUxBar(langCode) {
+    const tabsWrap = document.getElementById("admin-tabs");
+    if (!tabsWrap || !tabsWrap.parentNode) return;
+    const l = langCode || getLang();
+    const U9 = STICKY_SAVE_UI_9[l] || STICKY_SAVE_UI_9.nb;
+
+    const hdrActs = document.querySelector("#modal-admin-panel .modal-head .nks-flex-wrap-8");
+    if (hdrActs && !document.getElementById("admin-hdr-more-btn")) {
+      hdrActs.classList.add("adm-hdr-actions");
+      const moreBtn = document.createElement("button");
+      moreBtn.type = "button";
+      moreBtn.id = "admin-hdr-more-btn";
+      moreBtn.className = "btn btn-outline btn-sm adm-hdr-more-btn";
+      moreBtn.setAttribute("aria-expanded", "false");
+      moreBtn.textContent = "⋯";
+      moreBtn.title = U9.more;
+      moreBtn.setAttribute("aria-label", U9.more);
+      const closeBtn = document.getElementById("btn-admin-close-x");
+      if (closeBtn) hdrActs.insertBefore(moreBtn, closeBtn);
+      else hdrActs.appendChild(moreBtn);
+      moreBtn.addEventListener("click", () => {
+        const open = hdrActs.classList.toggle("is-mob-expanded");
+        moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+
+    let mobBar = document.getElementById("admin-mob-tabbar");
+    if (!mobBar) {
+      mobBar = document.createElement("div");
+      mobBar.id = "admin-mob-tabbar";
+      mobBar.className = "adm-mob-tabbar";
+      mobBar.innerHTML = `<label for="admin-mob-tab-select" class="sr-only" id="admin-mob-tab-lbl"></label><select id="admin-mob-tab-select" class="form-control adm-search-ignore"></select>`;
+      tabsWrap.insertAdjacentElement("beforebegin", mobBar);
+      const selEl = document.getElementById("admin-mob-tab-select");
+      if (selEl) {
+        selEl.addEventListener("change", () => {
+          const tabId = selEl.value;
+          const targetBtn = document.querySelector(`#admin-tabs .admin-tab-btn[data-adm-tab="${tabId}"]`);
+          if (targetBtn) targetBtn.click();
+        });
+      }
+    }
+    const lblEl = document.getElementById("admin-mob-tab-lbl");
+    if (lblEl) lblEl.textContent = U9.mobNav;
+    const selEl = document.getElementById("admin-mob-tab-select");
+    if (selEl) {
+      const activeBtn = document.querySelector("#admin-tabs .admin-tab-btn.active[data-adm-tab]");
+      const activeId = activeBtn ? activeBtn.dataset.admTab : "";
+      const grpHtml = Array.from(document.querySelectorAll("#admin-tabs .admin-tab-group")).map(grp => {
+        if (grp.style.display === "none") return "";
+        const gTitle = (grp.querySelector(".admin-tab-group-title")?.textContent || "").trim();
+        const opts = Array.from(grp.querySelectorAll(".admin-tab-btn[data-adm-tab]"))
+          .filter(b => b.style.display !== "none")
+          .map(b => `<option value="${escapeHtml(b.dataset.admTab)}" ${b.dataset.admTab === activeId ? "selected" : ""}>${escapeHtml((b.textContent || "").trim())}</option>`)
+          .join("");
+        return opts ? `<optgroup label="${escapeHtml(gTitle)}">${opts}</optgroup>` : "";
+      }).filter(Boolean).join("");
+      selEl.innerHTML = grpHtml;
+      if (activeId) selEl.value = activeId;
+    }
+  }
+
   // Shared Core API consumed by lazy modules (admin-mod-content / community / governance)
   window.__NKS_ADM_CORE = {
     renderPermIconHtml,
@@ -1175,10 +1327,12 @@
     renderAdminWorkspaceChrome,
     captureNewsDraftFromDom,
     hasUnsavedNewsDraft,
-    hasUnsavedDisplayChanges: () => !!(window.__NKS_ADM_MODS.governance && typeof window.__NKS_ADM_MODS.governance.hasUnsavedDisplayChanges === "function" && window.__NKS_ADM_MODS.governance.hasUnsavedDisplayChanges()),
-    resetDisplayPending: () => { if (window.__NKS_ADM_MODS.governance && typeof window.__NKS_ADM_MODS.governance.resetDisplayPending === "function") window.__NKS_ADM_MODS.governance.resetDisplayPending(); },
-    refreshUsersTab: () => { if (isSuperAdmin() && window.__NKS_ADM_MODS.governance && document.getElementById("adm-users") && document.getElementById("adm-users").innerHTML.trim()) window.__NKS_ADM_MODS.governance.renderAdmUsers(); },
-    resetAdminUserEdit: () => { if (window.__NKS_ADM_MODS.governance && typeof window.__NKS_ADM_MODS.governance.resetAdminUserEdit === "function") window.__NKS_ADM_MODS.governance.resetAdminUserEdit(); }
+    syncStickySaveBar,
+    triggerActiveTabSave,
+    hasUnsavedDisplayChanges: () => !!(window.__NKS_ADM_MODS.display_users && typeof window.__NKS_ADM_MODS.display_users.hasUnsavedDisplayChanges === "function" && window.__NKS_ADM_MODS.display_users.hasUnsavedDisplayChanges()),
+    resetDisplayPending: () => { if (window.__NKS_ADM_MODS.display_users && typeof window.__NKS_ADM_MODS.display_users.resetDisplayPending === "function") window.__NKS_ADM_MODS.display_users.resetDisplayPending(); },
+    refreshUsersTab: () => { if (isSuperAdmin() && window.__NKS_ADM_MODS.display_users && document.getElementById("adm-users") && document.getElementById("adm-users").innerHTML.trim()) window.__NKS_ADM_MODS.display_users.renderAdmUsers(); },
+    resetAdminUserEdit: () => { if (window.__NKS_ADM_MODS.display_users && typeof window.__NKS_ADM_MODS.display_users.resetAdminUserEdit === "function") window.__NKS_ADM_MODS.display_users.resetAdminUserEdit(); }
   };
   function applyAdmDynamicVars(rootEl) {
     const scope = (rootEl && rootEl.querySelectorAll) ? rootEl : document;

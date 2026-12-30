@@ -17,7 +17,7 @@
     isDeputyBoardMember, isGenericBoardPlaceholderName, isLoggedIn, isRtlCode, isSafeHttpsUrl,
     isSuperAdmin, logAdminAction, mergeVisibility, normalizeNorwayPhone, openModalById, parseNorwegianFnr,
     pickLang, resetTranslateReport, safeMediaUrl, sanitizeCsvCell, saveStore, setAdminUsers,
-    syncNewsPhotoToGallery, tAdm, tMain, wasRegisteredBefore15, watermarkImgHtml
+    syncNewsPhotoToGallery, tAdm, tMain, wasRegisteredBefore15, watermarkImgHtml, captureAdminSnapshot
   } = B;
   const C = window.__NKS_ADM_CORE;
   if (!C) return;
@@ -128,6 +128,208 @@
   let editingDhikrId = null;
 
   // ---- TAB 2B: CUSTOM & SEASONAL DHIKR / REMINDERS (30 Built-in + Custom Scheduled) ----
+
+  // =========================================================================
+  // v12.34 BULK ACTIONS (WITH UNDO) & SMART BASE64 -> WEBP MEDIA MANAGER (9 LANGS)
+  // =========================================================================
+  const BULK_MEDIA_UI_9 = {
+    nb: { selAll: "Velg alle", selected: "valgt", show: "👁️ Vis valgte", hide: "🙈 Skjul valgte", del: "🗑️ Slett valgte", delConfirm: "Slette valgte elementer? Du kan angre umiddelbart.", undone: "↩️ Massehandling angret!", done: "✅ Oppdatert", mmHead: "🗜️ Mediebehandler — Base64 til WebP-komprimering", mmNone: "✅ Ingen tunge innebygde Base64-bilder funnet i databasen!", mmFound: "innebygde bilder funnet", mmCompAll: "⚡ Komprimer alle tunge (>60 KB) til WebP", mmCompOne: "🗜️ WebP", mmBusy: "⏳ Komprimerer...", mmSaved: "✅ Sparte", mmColSrc: "Kilde", mmColSz: "Størrelse" },
+    en: { selAll: "Select all", selected: "selected", show: "👁️ Show Selected", hide: "🙈 Hide Selected", del: "🗑️ Delete Selected", delConfirm: "Delete selected items? You can undo immediately.", undone: "↩️ Bulk action undone!", done: "✅ Updated", mmHead: "🗜️ Media Manager — Smart Base64 to WebP Compression", mmNone: "✅ No heavy embedded Base64 images found in STORE!", mmFound: "embedded images found", mmCompAll: "⚡ Compress All Heavy (>60 KB) to WebP", mmCompOne: "🗜️ WebP", mmBusy: "⏳ Compressing...", mmSaved: "✅ Saved", mmColSrc: "Location", mmColSz: "Size" },
+    ar: { selAll: "تحديد الكل", selected: "محدّد", show: "👁️ إظهار المحدّد", hide: "🙈 إخفاء المحدّد", del: "🗑️ حذف المحدّد", delConfirm: "هل تريد حذف العناصر المحدّدة؟ يمكنك التراجع فوراً.", undone: "↩️ تم التراجع عن الإجراء الجماعي!", done: "✅ تم التحديث", mmHead: "🗜️ مدير الوسائط — ضغط صور Base64 الذكي إلى WebP", mmNone: "✅ لا توجد صور Base64 ثقيلة مضمّنة في قاعدة البيانات!", mmFound: "صورة مضمّنة تم رصدها", mmCompAll: "⚡ ضغط كل الصور الثقيلة (>60 KB) إلى WebP", mmCompOne: "🗜️ WebP", mmBusy: "⏳ جارٍ الضغط...", mmSaved: "✅ تم توفير", mmColSrc: "الموضع", mmColSz: "الحجم" },
+    so: { selAll: "Dooro dhammaan", selected: "la doortay", show: "👁️ Muuji", hide: "🙈 Qari", del: "🗑️ Tirtir", delConfirm: "Tirtir waxyaabaha la doortay? Waad ka noqon kartaa isla markiiba.", undone: "↩️ Waa laga noqday!", done: "✅ La cusboonaysiiyay", mmHead: "🗜️ Maamulka Warbaahinta — Base64 ilaa WebP", mmNone: "✅ Ma jiraan sawirro Base64 culus oo ku jira xogta!", mmFound: "sawirro la helay", mmCompAll: "⚡ Dhammaan (>60 KB) u beddel WebP", mmCompOne: "🗜️ WebP", mmBusy: "⏳ Yaraynaya...", mmSaved: "✅ La badbaadiyay", mmColSrc: "Goobta", mmColSz: "Cabbirka" },
+    tr: { selAll: "Tümünü seç", selected: "seçili", show: "👁️ Seçilileri Göster", hide: "🙈 Seçilileri Gizle", del: "🗑️ Seçilileri Sil", delConfirm: "Seçili öğeler silinsin mi? Hemen geri alabilirsiniz.", undone: "↩️ Toplu işlem geri alındı!", done: "✅ Güncellendi", mmHead: "🗜️ Medya Yöneticisi — Base64'ten WebP'ye Sıkıştırma", mmNone: "✅ Veritabanında ağır gömülü Base64 görsel bulunamadı!", mmFound: "gömülü görsel bulundu", mmCompAll: "⚡ Tüm Ağır Görselleri (>60 KB) WebP Yap", mmCompOne: "🗜️ WebP", mmBusy: "⏳ Sıkıştırılıyor...", mmSaved: "✅ Tasarruf", mmColSrc: "Konum", mmColSz: "Boyut" },
+    ku: { selAll: "Hemûyan hilbijêre", selected: "hilbijartî", show: "👁️ Nîşan bide", hide: "🙈 Veşêre", del: "🗑️ Jê bibe", delConfirm: "Tiştên hilbijartî jê bibî? Tu dikarî yekser vegerînî.", undone: "↩️ Kiryar hate betal kirin!", done: "✅ Hate nûkirin", mmHead: "🗜️ Rêveberê Medyayê — Base64 bo WebP", mmNone: "✅ Tu wêneyên Base64 yên giran nehatin dîtin!", mmFound: "wêne hatin dîtin", mmCompAll: "⚡ Hemû yên giran (>60 KB) bike WebP", mmCompOne: "🗜️ WebP", mmBusy: "⏳ Tê kêmkirin...", mmSaved: "✅ Hate parastin", mmColSrc: "Cih", mmColSz: "Mezinahî" },
+    ur: { selAll: "سب منتخب کریں", selected: "منتخب", show: "👁️ منتخب دکھائیں", hide: "🙈 منتخب چھپائیں", del: "🗑️ منتخب حذف کریں", delConfirm: "منتخب اشیاء حذف کریں؟ آپ فوراً واپس لا سکتے ہیں۔", undone: "↩️ اجتماعی عمل واپس ہو گیا!", done: "✅ اپ ڈیٹ ہو گیا", mmHead: "🗜️ میڈیا مینیجر — Base64 سے WebP سمارٹ کمپریشن", mmNone: "✅ ڈیٹا بیس میں کوئی بھاری Base64 تصویر نہیں ملی!", mmFound: "ایمبیڈڈ تصاویر ملیں", mmCompAll: "⚡ تمام بھاری تصاویر (>60 KB) WebP بنائیں", mmCompOne: "🗜️ WebP", mmBusy: "⏳ کمپریس ہو رہا ہے...", mmSaved: "✅ بچت", mmColSrc: "مقام", mmColSz: "سائز" },
+    fa: { selAll: "انتخاب همه", selected: "انتخاب‌شده", show: "👁️ نمایش انتخاب‌شده‌ها", hide: "🙈 مخفی‌کردن", del: "🗑️ حذف انتخاب‌شده‌ها", delConfirm: "موارد انتخاب‌شده حذف شوند؟ امکان بازگردانی فوری وجود دارد.", undone: "↩️ عملیات گروهی بازگردانی شد!", done: "✅ به‌روزرسانی شد", mmHead: "🗜️ مدیریت رسانه — فشرده‌سازی هوشمند Base64 به WebP", mmNone: "✅ هیچ تصویر Base64 سنگینی در پایگاه داده یافت نشد!", mmFound: "تصویر داخلی شناسایی شد", mmCompAll: "⚡ فشرده‌سازی همه تصاویر سنگین (>60 KB) به WebP", mmCompOne: "🗜️ WebP", mmBusy: "⏳ در حال فشرده‌سازی...", mmSaved: "✅ صرفه‌جویی", mmColSrc: "محل", mmColSz: "حجم" },
+    ps: { selAll: "ټول ټاکل", selected: "ټاکل شوي", show: "👁️ ټاکلي ښودل", hide: "🙈 پټول", del: "🗑️ ړنګول", delConfirm: "ټاکل شوي توکي ړنګ کړئ؟ تاسو سملاسي بېرته راوستلی شئ.", undone: "↩️ ډله‌ییز عمل بېرته راوستل شو!", done: "✅ تازه شو", mmHead: "🗜️ د رسنیو مدیر — Base64 نه WebP ته کمول", mmNone: "✅ په ډیټابیس کې درانه Base64 انځورونه ونه موندل شول!", mmFound: "انځورونه وموندل شول", mmCompAll: "⚡ ټول درانه (>60 KB) WebP ته واړوئ", mmCompOne: "🗜️ WebP", mmBusy: "⏳ کمول روان دي...", mmSaved: "✅ سپما", mmColSrc: "ځای", mmColSz: "کچه" }
+  };
+
+  function collectEmbeddedBase64Media() {
+    const list = [];
+    const pushItem = (loc, title, getter, setter) => {
+      const val = getter();
+      if (typeof val === "string" && val.startsWith("data:image/")) {
+        const kb = Math.round((val.length * 0.75) / 102.4) / 10;
+        list.push({ id: "mm_" + list.length, loc, title: String(title || loc).slice(0, 44), kb, heavy: kb > 60, getter, setter });
+      }
+    };
+    ((STORE.gallery && STORE.gallery.photos) || []).forEach((p, idx) => {
+      if (p) pushItem("gallery", pickLang(p.caption, getLang()) || `Photo #${idx + 1}`, () => p.src, (v) => { p.src = v; });
+    });
+    (STORE.news || []).forEach((n) => {
+      if (!n) return;
+      const t = pickLang(n.title, getLang()) || n.id;
+      pushItem("news", t, () => n.image, (v) => { n.image = v; if (n.coverImage && n.coverImage.startsWith("data:image/")) n.coverImage = v; });
+      if (Array.isArray(n.inlineImages)) {
+        n.inlineImages.forEach((_, j) => pushItem("news-inline", `${t} [${j + 1}]`, () => n.inlineImages[j], (v) => { n.inlineImages[j] = v; }));
+      }
+    });
+    (STORE.greetings || []).forEach((g) => {
+      if (g) pushItem("greetings", pickLang(g.title, getLang()) || g.id, () => g.image, (v) => { g.image = v; });
+    });
+    (STORE.board || []).forEach((b) => {
+      if (b) pushItem("board", pickLang(b.name, getLang()) || b.id, () => b.photo, (v) => { b.photo = v; });
+    });
+    list.sort((a, b) => b.kb - a.kb);
+    return list;
+  }
+
+  function compressDataUrlToWebp(dataUrl, maxDim, quality) {
+    return new Promise((resolve) => {
+      try {
+        const im = new Image();
+        im.onload = () => {
+          try {
+            let w = im.naturalWidth || im.width || 800;
+            let h = im.naturalHeight || im.height || 600;
+            const lim = maxDim || 1200;
+            if (w > lim || h > lim) {
+              const r = Math.min(lim / w, lim / h);
+              w = Math.max(1, Math.round(w * r));
+              h = Math.max(1, Math.round(h * r));
+            }
+            const cv = document.createElement("canvas");
+            cv.width = w; cv.height = h;
+            const ctx = cv.getContext("2d");
+            ctx.drawImage(im, 0, 0, w, h);
+            let out = cv.toDataURL("image/webp", quality || 0.80);
+            if (!out || !out.startsWith("data:image/webp")) out = cv.toDataURL("image/jpeg", 0.82);
+            resolve((out && out.length < dataUrl.length) ? out : dataUrl);
+          } catch { resolve(dataUrl); }
+        };
+        im.onerror = () => resolve(dataUrl);
+        im.src = dataUrl;
+      } catch { resolve(dataUrl); }
+    });
+  }
+
+  function buildMediaManagerHtml(lang) {
+    const M = BULK_MEDIA_UI_9[lang] || BULK_MEDIA_UI_9.nb;
+    const items = collectEmbeddedBase64Media();
+    const totalKb = Math.round(items.reduce((acc, x) => acc + x.kb, 0) * 10) / 10;
+    const heavyCnt = items.filter(x => x.heavy).length;
+    return `
+      <div class="adm-media-mgr" id="adm-media-webp-hub">
+        <div class="adm-mm-head">
+          <div>
+            <strong>${escapeHtml(M.mmHead)}</strong>
+            <span class="adm-mm-meta" dir="ltr">${items.length} ${escapeHtml(M.mmFound)} (${totalKb} KB)</span>
+          </div>
+          ${heavyCnt > 0 ? `<button type="button" class="btn btn-gold btn-sm" id="adm-mm-compress-all">${escapeHtml(M.mmCompAll)} (${heavyCnt})</button>` : ""}
+        </div>
+        ${items.length === 0
+          ? `<div class="adm-mm-empty">${escapeHtml(M.mmNone)}</div>`
+          : `<div class="adm-mm-list">
+              ${items.slice(0, 12).map((it, idx) => `
+                <div class="adm-mm-row ${it.heavy ? "is-heavy" : ""}">
+                  <span class="adm-mm-loc">${escapeHtml(it.loc)}</span>
+                  <span class="adm-mm-title">${escapeHtml(it.title)}</span>
+                  <strong class="adm-mm-kb" dir="ltr">${it.kb} KB</strong>
+                  <button type="button" class="btn btn-outline btn-sm adm-mm-comp-one" data-mm-idx="${idx}">${escapeHtml(M.mmCompOne)}</button>
+                </div>`).join("")}
+            </div>`}
+      </div>`;
+  }
+
+  function bindMediaManagerEvents(lang, rerenderFn) {
+    const M = BULK_MEDIA_UI_9[lang] || BULK_MEDIA_UI_9.nb;
+    const items = collectEmbeddedBase64Media();
+    const runCompress = async (targets, btnEl) => {
+      if (!targets.length) return;
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = M.mmBusy; }
+      if (typeof captureAdminSnapshot === "function") captureAdminSnapshot("Before WebP Compress", true);
+      let savedBytes = 0;
+      for (const it of targets) {
+        const before = it.getter();
+        if (!before || !before.startsWith("data:image/")) continue;
+        const after = await compressDataUrlToWebp(before, 1200, 0.80);
+        if (after && after.length < before.length) {
+          savedBytes += (before.length - after.length) * 0.75;
+          it.setter(after);
+        }
+      }
+      saveStore(false, "media");
+      const savedKb = Math.round(savedBytes / 102.4) / 10;
+      toast(`${M.mmSaved} ${savedKb} KB`, "success", 4200);
+      if (typeof rerenderFn === "function") rerenderFn();
+    };
+    document.getElementById("adm-mm-compress-all")?.addEventListener("click", (e) => {
+      runCompress(items.filter(x => x.heavy), e.currentTarget);
+    });
+    document.querySelectorAll(".adm-mm-comp-one").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-mm-idx"));
+        if (Number.isFinite(idx) && items[idx]) runCompress([items[idx]], btn);
+      });
+    });
+  }
+
+  function bindBulkBar(box, scopeKey, itemSelClass, getList, setList, rerenderFn, lang) {
+    const M = BULK_MEDIA_UI_9[lang] || BULK_MEDIA_UI_9.nb;
+    const bar = box.querySelector(`[data-bulk-bar="${scopeKey}"]`);
+    if (!bar) return;
+    const allChk = bar.querySelector(".adm-bulk-all");
+    const cntEl = bar.querySelector(".adm-bulk-cnt");
+    const getChks = () => Array.from(box.querySelectorAll("." + itemSelClass));
+    const getIds = () => getChks().filter(c => c.checked).map(c => c.dataset.bulkId).filter(Boolean);
+    const syncBar = () => {
+      const chks = getChks();
+      const selIds = getIds();
+      if (cntEl) cntEl.textContent = `${selIds.length} ${M.selected}`;
+      bar.classList.toggle("has-selection", selIds.length > 0);
+      bar.querySelectorAll(".adm-bulk-act").forEach(b => { b.disabled = selIds.length === 0; });
+      if (allChk) allChk.checked = chks.length > 0 && selIds.length === chks.length;
+    };
+    if (allChk) {
+      allChk.addEventListener("change", () => {
+        getChks().forEach(c => { c.checked = allChk.checked; });
+        syncBar();
+      });
+    }
+    getChks().forEach(c => c.addEventListener("change", syncBar));
+    const applyVis = (visVal) => {
+      const ids = new Set(getIds());
+      if (!ids.size) return;
+      const prevSnap = JSON.parse(JSON.stringify(getList()));
+      getList().forEach(it => { if (it && ids.has(it.id)) it.visible = visVal; });
+      saveStore(false, [scopeKey]);
+      if (typeof registerAdminUndo === "function") {
+        registerAdminUndo(`${M.done} (${ids.size})`, () => { setList(prevSnap); saveStore(false, [scopeKey]); rerenderFn(); if (typeof window.NKS_REFRESH_ALL === "function") window.NKS_REFRESH_ALL(); toast(M.undone, "info"); });
+      }
+      rerenderFn();
+      if (typeof window.NKS_REFRESH_ALL === "function") window.NKS_REFRESH_ALL();
+    };
+    bar.querySelector('[data-bulk-op="show"]')?.addEventListener("click", () => applyVis(true));
+    bar.querySelector('[data-bulk-op="hide"]')?.addEventListener("click", () => applyVis(false));
+    bar.querySelector('[data-bulk-op="del"]')?.addEventListener("click", () => {
+      const ids = new Set(getIds());
+      if (!ids.size || !window.confirm(M.delConfirm)) return;
+      const prevSnap = JSON.parse(JSON.stringify(getList()));
+      setList(getList().filter(it => !it || !ids.has(it.id)));
+      saveStore(false, [scopeKey]);
+      if (typeof registerAdminUndo === "function") {
+        registerAdminUndo(`${M.del} (${ids.size})`, () => { setList(prevSnap); saveStore(false, [scopeKey]); rerenderFn(); if (typeof window.NKS_REFRESH_ALL === "function") window.NKS_REFRESH_ALL(); toast(M.undone, "info"); });
+      }
+      rerenderFn();
+      if (typeof window.NKS_REFRESH_ALL === "function") window.NKS_REFRESH_ALL();
+    });
+    syncBar();
+  }
+
+  function buildBulkBarHtml(scopeKey, lang) {
+    const M = BULK_MEDIA_UI_9[lang] || BULK_MEDIA_UI_9.nb;
+    return `
+      <div class="adm-bulk-bar" data-bulk-bar="${escapeHtml(scopeKey)}">
+        <label class="adm-bulk-all-lbl"><input type="checkbox" class="adm-bulk-all adm-search-ignore" /> <span>${escapeHtml(M.selAll)}</span></label>
+        <span class="adm-bulk-cnt" dir="ltr">0 ${escapeHtml(M.selected)}</span>
+        <div class="adm-bulk-btns">
+          ${hasPermission("adm-display") ? `<button type="button" class="btn btn-outline btn-sm adm-bulk-act" data-bulk-op="show" disabled>${escapeHtml(M.show)}</button>` : ""}
+          ${hasPermission("adm-display") ? `<button type="button" class="btn btn-outline btn-sm adm-bulk-act" data-bulk-op="hide" disabled>${escapeHtml(M.hide)}</button>` : ""}
+          <button type="button" class="btn btn-danger btn-sm adm-bulk-act" data-bulk-op="del" disabled>${escapeHtml(M.del)}</button>
+        </div>
+      </div>`;
+  }
+
   function renderAdmDhikr() {
     if ((!Array.isArray(window.NKS_SEASONAL_REMINDERS) || !window.NKS_SEASONAL_REMINDERS.length) && typeof window.NKS_ENSURE_SEASONAL_REMINDERS === "function") {
       window.NKS_ENSURE_SEASONAL_REMINDERS().then((ok) => { if (ok) renderAdmDhikr(); });
@@ -752,6 +954,7 @@
     const superCanVis = hasPermission("adm-display");
     const newsListHtml = sortedAdmNews.map(n => `
       <tr class="${n.visible === false ? "adm-row-dim-alt" : ""}">
+        <td class="adm-u-020"><input type="checkbox" class="adm-bulk-news-chk adm-search-ignore" data-bulk-id="${escapeHtml(n.id)}" aria-label="Select" /></td>
         ${superCanVis ? `<td class="adm-u-020"><input type="checkbox" class="adm-vis-chk adm-vis-news-chk" data-id="${n.id}" ${n.visible !== false ? "checked" : ""} title="👁️" /></td>` : ""}
         <td><img src="${escapeHtml(safeMediaUrl(n.image, "images/mosque-exterior.jpg"))}" class="adm-u-367" /></td>
         <td class="adm-u-019"><strong>${escapeHtml(pickLang(n.title, lang))}</strong>${n.status === "draft" ? ` <span class="news-status-draft">${escapeHtml(({ nb: "📝 Utkast", en: "📝 Draft", ar: "📝 مسودة", so: "📝 Qabyo", tr: "📝 Taslak", ku: "📝 Reşnivîs", ur: "📝 مسودہ", fa: "📝 پیش‌نویس", ps: "📝 مسوده" })[lang] || "📝 Utkast")}</span>` : (n.publishAt && n.publishAt > getHarstadTodayISO() ? ` <span class="news-status-sched">⏰ ${escapeHtml(n.publishAt)}</span>` : "")}</td>
@@ -843,9 +1046,10 @@
 
       <hr class="adm-u-104" />
       <h4 class="adm-u-027">${escapeHtml(tAdm("publishedNewsHead"))}</h4>
+      ${buildBulkBarHtml("news", lang)}
       <div class="table-responsive">
         <table class="data-table">
-          <thead><tr>${superCanVis ? "<th>👁️</th>" : ""}<th>Img</th><th>${escapeHtml(tAdm("lblTitle"))}</th><th>${escapeHtml(tAdm("lblCat"))}</th><th>${escapeHtml(tAdm("lblDate"))}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+          <thead><tr><th>☑</th>${superCanVis ? "<th>👁️</th>" : ""}<th>Img</th><th>${escapeHtml(tAdm("lblTitle"))}</th><th>${escapeHtml(tAdm("lblCat"))}</th><th>${escapeHtml(tAdm("lblDate"))}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
           <tbody>${newsListHtml}</tbody>
         </table>
       </div>
@@ -939,7 +1143,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=12.33" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=12.34" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -1212,6 +1416,7 @@
       });
     });
 
+    bindBulkBar(box, "news", "adm-bulk-news-chk", () => STORE.news || [], (arr) => { STORE.news = arr; }, renderAdmNews, lang);
     box.querySelectorAll(".adm-del-news").forEach(btn => {
       btn.addEventListener("click", () => {
         if (!confirm(tAdm("confirmDel"))) return;
@@ -1322,7 +1527,7 @@
         <td class="adm-u-020">${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-tk-chk" data-id="${tk.id}" ${tk.active ? "checked" : ""} title="👁️" />` : (tk.active ? "✅" : "⏸️")}</td>
         <td class="adm-u-017">
           <button type="button" class="btn ${tk.important ? "btn-danger" : "btn-outline"} btn-sm adm-imp-tk" data-id="${tk.id}" title="${escapeHtml(tkImp.toggleTitle)}">🚨</button>
-          <button type="button" class="btn btn-outline btn-sm adm-edit-tk" data-id="${tk.id}">${escapeHtml(tMain("btnEdit"))}</button>
+          <button type="button" class="btn btn-outline btn-sm adm-mv-tk" data-id="${tk.id}" data-dir="-1" title="↑" aria-label="Up">↑</button><button type="button" class="btn btn-outline btn-sm adm-mv-tk" data-id="${tk.id}" data-dir="1" title="↓" aria-label="Down">↓</button><button type="button" class="btn btn-outline btn-sm adm-edit-tk" data-id="${tk.id}">${escapeHtml(tMain("btnEdit"))}</button>
           <button type="button" class="btn btn-outline btn-sm adm-toggle-tk" data-id="${tk.id}">${tk.active ? "⏸️" : "▶️"}</button>
           <button type="button" class="btn btn-danger btn-sm adm-del-tk" data-id="${tk.id}">${escapeHtml(tMain("btnDelete"))}</button>
         </td>
@@ -1505,6 +1710,15 @@
       if (item) { item.active = !item.active; logAdminAction("ticker_toggle", item.id); saveStore(false, ["ticker"]); notifyQuickSaved(); renderAdmTicker(); }
     }));
 
+    box.querySelectorAll(".adm-mv-tk").forEach(btn => btn.addEventListener("click", () => {
+      const idx = (STORE.ticker || []).findIndex(t => t && t.id === btn.dataset.id);
+      const sw = idx + (Number(btn.dataset.dir) || 0);
+      if (idx < 0 || sw < 0 || sw >= STORE.ticker.length) return;
+      const tmp = STORE.ticker[idx]; STORE.ticker[idx] = STORE.ticker[sw]; STORE.ticker[sw] = tmp;
+      saveStore(false, ["ticker"]);
+      renderAdmTicker();
+      if (typeof window.NKS_REFRESH_ALL === "function") window.NKS_REFRESH_ALL();
+    }));
     box.querySelectorAll(".adm-del-tk").forEach(b => b.addEventListener("click", () => {
       if (!confirm(tAdm("confirmDel"))) return;
       const origIdx = (STORE.ticker || []).findIndex(t => t && t.id === b.dataset.id);
@@ -1630,13 +1844,13 @@
       return `
       <div class="gallery-card ${(p.visible === false || isHiddenByNews) ? "adm-gal-dim" : ""} ${editingGalleryPhotoId === p.id ? "adm-gal-editing" : ""}">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=12.33"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=12.34"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption adm-u-382">
           <div class="adm-u-383">
             <span class="adm-u-384">
-              ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-ph-chk" data-id="${escapeHtml(p.id)}" ${p.visible !== false ? "checked" : ""} title="${escapeHtml(gL.toggleVis)}" aria-label="${escapeHtml(gL.toggleVis)}" />` : ""}
+              <input type="checkbox" class="adm-bulk-gal-chk adm-search-ignore" data-bulk-id="${escapeHtml(p.id)}" aria-label="Select" /> ${hasPermission("adm-display") ? `<input type="checkbox" class="adm-vis-chk adm-vis-ph-chk" data-id="${escapeHtml(p.id)}" ${p.visible !== false ? "checked" : ""} title="${escapeHtml(gL.toggleVis)}" aria-label="${escapeHtml(gL.toggleVis)}" />` : ""}
               <span>${escapeHtml(cap)}</span>
               ${srcBadge}
             </span>
@@ -1665,7 +1879,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div class="adm-u-390">
-          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.33" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.34" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -1682,7 +1896,7 @@
         </div>
 
         <div class="adm-u-392">
-          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.33" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.34" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -1727,13 +1941,15 @@
         <div class="adm-u-045">
           <button type="button" class="btn btn-gold btn-sm" id="adm-gal-cleanup-btn">${escapeHtml(GP.cleanBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm adm-u-025" id="adm-gal-restore-btn">
-            <img src="images/icon-gallery.png?v=12.33" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+            <img src="images/icon-gallery.png?v=12.34" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
             <span>${escapeHtml(gL.restoreBtn)}</span>
           </button>
         </div>
       </div>
       <div id="adm-gal-status" class="adm-u-397"></div>
+      ${buildBulkBarHtml("gallery", lang)}
       <div class="gallery-grid">${photoCards}</div>
+      ${buildMediaManagerHtml(lang)}
 
       <h4 class="adm-u-398">${escapeHtml(tMain("tabVideos"))} (${(STORE.gallery.videos || []).length})</h4>
       <div class="table-responsive">
@@ -1827,6 +2043,8 @@
       notifyQuickSaved();
       renderAdmDisplaySafe();
     });
+    bindBulkBar(box, "gallery", "adm-bulk-gal-chk", () => (STORE.gallery && STORE.gallery.photos) || [], (arr) => { STORE.gallery = STORE.gallery || {}; STORE.gallery.photos = arr; }, renderAdmGallery, lang);
+    bindMediaManagerEvents(lang, renderAdmGallery);
     const cleanGalBtn = document.getElementById("adm-gal-cleanup-btn");
     if (cleanGalBtn) cleanGalBtn.addEventListener("click", () => {
       const r = typeof cleanupGallerySmart === "function" ? cleanupGallerySmart() : { fixed: 0, total: (STORE.gallery.photos || []).length };
@@ -2114,6 +2332,7 @@
     const superGrVis = hasPermission("adm-display");
     const rows = STORE.greetings.slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).map(g => `
       <tr class="${g.visible === false ? "adm-row-dim-alt" : ""}">
+        <td class="adm-u-020"><input type="checkbox" class="adm-bulk-gr-chk adm-search-ignore" data-bulk-id="${escapeHtml(g.id)}" aria-label="Select" /></td>
         ${superGrVis ? `<td class="adm-u-020"><input type="checkbox" class="adm-vis-chk adm-vis-gr-chk" data-id="${g.id}" ${g.visible !== false ? "checked" : ""} title="👁️" /></td>` : ""}
         <td><img src="${escapeHtml(safeMediaUrl(g.image, "images/greeting-eid.jpg"))}" class="adm-u-399" /></td>
         <td>${g.type === "condolence" ? "🕊️" : "🎉"}</td>
@@ -2173,9 +2392,10 @@
       <button type="button" class="btn btn-primary" id="adm-gr-save">${escapeHtml(L.saveBtn)}</button>
 
       <h4 class="adm-u-362">${escapeHtml(L.listHead)} (${STORE.greetings.length})</h4>
+      ${buildBulkBarHtml("greetings", lang)}
       <div class="table-responsive">
         <table class="data-table">
-          <thead><tr>${superGrVis ? "<th>👁️</th>" : ""}<th>${escapeHtml(L.colImg)}</th><th>${escapeHtml(L.typeLbl)}</th><th>${escapeHtml(L.titleLbl)}</th><th>${escapeHtml(L.dateLbl)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
+          <thead><tr><th>☑</th>${superGrVis ? "<th>👁️</th>" : ""}<th>${escapeHtml(L.colImg)}</th><th>${escapeHtml(L.typeLbl)}</th><th>${escapeHtml(L.titleLbl)}</th><th>${escapeHtml(L.dateLbl)}</th><th>${escapeHtml(tAdm("colActions"))}</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
@@ -2300,6 +2520,7 @@
       box.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }));
 
+    bindBulkBar(box, "greetings", "adm-bulk-gr-chk", () => STORE.greetings || [], (arr) => { STORE.greetings = arr; }, renderAdmGreetings, lang);
     box.querySelectorAll(".adm-del-gr").forEach(b => b.addEventListener("click", () => {
       if (!confirm(tAdm("confirmDel"))) return;
       const origIdx = (STORE.greetings || []).findIndex(g => g && g.id === b.dataset.id);
