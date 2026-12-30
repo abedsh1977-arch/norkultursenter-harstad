@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY MOSQUE TV & JUMUAH KIOSK MODE (v12.43)
+   NOR KULTURSENTER HARSTAD — LAZY MOSQUE TV & JUMUAH KIOSK MODE (v12.44)
    - Loaded strictly on-demand (0 KB initial boot, 100% offline-capable)
    - Fullscreen API with graceful Safari/iOS full-viewport fallback + Wake Lock
    - Giant digital clock, Gregorian & Hijri dates, all 5 Harstad prayers + Iqamah
@@ -10,7 +10,7 @@
   const B = window.__NKS_APP_BRIDGE;
   if (!B) return;
   const { U } = B;
-  const VER = "12.43";
+  const VER = "12.44";
 
   const TV_I18N = {
     nb: {
@@ -126,6 +126,31 @@
   let _tvTimer = null;
   let _wakeLock = null;
   let _lastTvDomKey = "";
+  let _lastChimeStamp = "";
+
+  function playGentleIqamahChime() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const now = ctx.currentTime;
+      const freqs = [528, 659.25];
+      freqs.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(f, now + idx * 0.28);
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.28);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.28 + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.28 + 0.95);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.28);
+        osc.stop(now + idx * 0.28 + 1.0);
+      });
+      setTimeout(() => { try { ctx.close(); } catch {} }, 1800);
+    } catch {}
+  }
 
   function getTvUi(lang) {
     return TV_I18N[lang] || TV_I18N.nb;
@@ -204,6 +229,13 @@
     if (titleEl) titleEl.textContent = ui.title;
 
     const ap = snap.activePhase || { phase: "next", key: "", iqCountdown: "" };
+    if (snap.iqamahChime && ap.phase === "stand" && ap.key) {
+      const cStamp = `${snap.todayIso}::${ap.key}`;
+      if (_lastChimeStamp !== cStamp) {
+        _lastChimeStamp = cStamp;
+        playGentleIqamahChime();
+      }
+    }
     const domKey = `${lang}::${snap.todayIso}::${snap.nextKey}::${ap.phase}::${ap.key}::${snap.jumuahTime}::${snap.showIqamah}::${snap.celestial.seasonKey}::${snap.tvNotice || ""}`;
     const clkEl = document.getElementById("mtv-clock-val");
     const cdEl = document.getElementById("mtv-cd-val");

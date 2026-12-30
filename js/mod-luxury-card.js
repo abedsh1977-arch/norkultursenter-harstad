@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY LUXURY GREETING/CONDOLENCE CARD ENGINE (v12.43)
+   NOR KULTURSENTER HARSTAD — LAZY LUXURY GREETING/CONDOLENCE CARD ENGINE (v12.44)
    - Loaded strictly on-demand when exporting/sharing a card (0 KB initial boot)
    ========================================================================== */
 (function () {
@@ -8,7 +8,7 @@
   const isolateLtrTokens = U.isolateLtrTokens || ((s) => String(s || ""));
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
 
-  /* v12.43 Principal: Unified Luxury Greeting/Condolence Card Renderer + Quick Preview + Weak-Network Compression */
+  /* v12.44 Principal: Unified Luxury Greeting/Condolence Card Renderer + Quick Preview + Weak-Network Compression */
   const NKS_CARD_PREVIEW_UI_9 = {
     nb: { previewTitle: "Forhåndsvisning av kort", send: "📤 Send / Del kort", cancel: "Avbryt", saved: "✅ Kortet er klart!" },
     en: { previewTitle: "Card Quick Preview", send: "📤 Send / Share Card", cancel: "Cancel", saved: "✅ Card ready!" },
@@ -118,7 +118,7 @@
     const badge = String((opts && opts.badge) || "").replace(/^[\s\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+/u, "").trim();
     const condLine = String((opts && opts.condLine) || "");
     const dateStr = String((opts && opts.date) || "");
-    const logoUrl = String((opts && opts.logoUrl) || "images/logo-main.png?v=12.43");
+    const logoUrl = String((opts && opts.logoUrl) || "images/logo-main.png?v=12.44");
     const brandName = String((opts && opts.brandName) || "Nor Kultursenter");
 
     if (document.fonts && document.fonts.ready) {
@@ -193,7 +193,7 @@
       ctx.fill();
       ctx.strokeStyle = isCond ? "#cbd5e1" : "#d9aa42"; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = isCond ? "#f8fafc" : "#fae49a";
-      ctx.fillText(badge, W / 2, py0 + (hasPhoto ? 10 : 12));
+      ctx.fillText(isRtl ? isolateLtrTokens(badge) : badge, W / 2, py0 + (hasPhoto ? 10 : 12), pw - 24);
     }
 
     let y = hasPhoto ? 266 : 352;
@@ -247,17 +247,30 @@
 
     ctx.fillStyle = isDark ? "#ffffff" : "#0b2239";
     ctx.font = `800 ${hasPhoto ? 36 : 44}px ${dispFam}`;
-    _nksCardWrapLines(ctx, titleStr, W - 240, hasPhoto ? 2 : 3).forEach((l) => { ctx.fillText(l, W / 2, y); y += hasPhoto ? 46 : 56; });
+    const safeTitle = isRtl ? isolateLtrTokens(titleStr) : titleStr;
+    _nksCardWrapLines(ctx, safeTitle, W - 220, hasPhoto ? 2 : 3).forEach((l) => { ctx.fillText(l, W / 2, y, W - 200); y += hasPhoto ? 46 : 54; });
 
     y += 8;
     ctx.fillStyle = isCond ? "#94a3b8" : "#d49f2a";
     ctx.fillRect(W / 2 - 110, y, 220, 3);
-    y += hasPhoto ? 20 : 32;
+    y += hasPhoto ? 18 : 28;
 
-    ctx.fillStyle = isDark ? "#e2e8f0" : "#2d3a4b";
-    ctx.font = `500 ${hasPhoto ? 27 : 31}px ${isRtl ? heriFam : bodyFam}`;
-    const maxMsgLines = hasPhoto ? (isCond && condLine ? 4 : 5) : 8;
-    _nksCardWrapLines(ctx, msgStr, W - 240, maxMsgLines).forEach((l) => { ctx.fillText(l, W / 2, y); y += hasPhoto ? 40 : 47; });
+    // v12.44 Dynamic Bottom-Boundary Clamp: guarantees 0 overlap with footer divider (H - 150)
+    const maxBodyY = H - 174;
+    const availBodyH = Math.max(80, maxBodyY - y);
+    let msgPx = hasPhoto ? 27 : 31;
+    let msgLH = hasPhoto ? 39 : 45;
+    const safeMsg = isRtl ? isolateLtrTokens(msgStr) : msgStr;
+    const maxAllowedLines = Math.max(2, Math.min(hasPhoto ? (isCond && condLine ? 4 : 5) : 8, Math.floor(availBodyH / msgLH)));
+    if (maxAllowedLines < 4 && availBodyH >= 120) {
+      msgPx = 24; msgLH = 35;
+    }
+    const finalMaxLines = Math.max(2, Math.min(hasPhoto ? 5 : 8, Math.floor(availBodyH / msgLH)));
+    ctx.fillStyle = isDark ? "#e2e8f0" : "#1e293b";
+    ctx.font = `500 ${msgPx}px ${isRtl ? heriFam : bodyFam}`;
+    _nksCardWrapLines(ctx, safeMsg, W - 220, finalMaxLines).forEach((l) => {
+      if (y + msgLH <= H - 156) { ctx.fillText(l, W / 2, y, W - 200); y += msgLH; }
+    });
 
     ctx.fillStyle = isCond ? "rgba(203, 213, 225, 0.25)" : "rgba(184, 134, 40, 0.3)";
     ctx.fillRect(110, H - 150, W - 220, 2);

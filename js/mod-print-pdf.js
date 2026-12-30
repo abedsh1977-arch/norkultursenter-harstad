@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY A4 PRINT & CANVAS PDF ENGINE (v12.43)
+   NOR KULTURSENTER HARSTAD — LAZY A4 PRINT & CANVAS PDF ENGINE (v12.44)
    - Loaded strictly on-demand on Print / Save PDF (0 KB initial boot)
    ========================================================================== */
 (function () {
@@ -8,7 +8,7 @@
   const {
     S, U, DOC_PDF_UI_9, HIJRI_MOON_NOTE, canvasToJpegPageObj,
     formatHijriMonthRange, formatWeekdayName, getBrandLogoUrl,
-    getIslamicHolidaysOnIso, getMonthlyTableUi, getTodayHarstadISO, isRtlLangCode,
+    getIslamicHolidaysOnIso, getMonthlyTableUi, getTodayHarstadISO, formatLocalizedDate, formatHijriDate, isRtlLangCode,
     loadImgForPdfCanvas, stripEncMarkdown, waitForPrintRootImages,
     wrapCanvasLines, wrapJpegBytesAsA4PdfBlob, wrapJpegPagesAsA4PdfBlob
   } = B;
@@ -236,8 +236,8 @@
   <base href="${U.escapeHtml(baseHref)}" />
   <title></title>
   <link rel="stylesheet" href="${fontsHref}" />
-  <link rel="stylesheet" href="css/nks-overrides.css?v=12.43" />
-  <link rel="stylesheet" href="css/print.css?v=12.43" />
+  <link rel="stylesheet" href="css/nks-overrides.css?v=12.44" />
+  <link rel="stylesheet" href="css/print.css?v=12.44" />
 </head>
 <body class="nks-print-sandbox ${isMonthly ? "is-monthly-print" : ""} ${isRamadan ? "is-ramadan-print" : ""} ${isCardExact ? "is-card-exact-print" : ""}">${pr.innerHTML}</body>
 </html>`;
@@ -322,7 +322,7 @@
       const fontFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
       const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
       const logoIm = await loadImgForPdfCanvas(getBrandLogoUrl());
-      const wmIm = await loadImgForPdfCanvas("images/watermark-shield.png?v=12.43");
+      const wmIm = await loadImgForPdfCanvas("images/watermark-shield.png?v=12.44");
       const safeName = (String(fileName || "NKS-Harstad-Document").replace(/[^A-Za-z0-9._-]+/g, "-") + (String(fileName || "").toLowerCase().endsWith(".pdf") ? "" : ".pdf"));
       const directUrlStr = String((opts && opts.directUrl) || (pr.querySelector(".nks-print-footer-url") && pr.querySelector(".nks-print-footer-url").textContent) || "https://norkultursenter.no/").trim();
       const pagesOut = [];
@@ -1111,12 +1111,168 @@
   }
 
 
+  async function buildTodayPrayerCardPngBlob() {
+    const W = 1080, H = 1080;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    const lang = B.getLang();
+    const isRtl = isRtlLangCode(lang);
+    const fontFamily = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
+    if (document.fonts && document.fonts.ready) {
+      try { await document.fonts.ready; } catch {}
+    }
+
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, "#071628");
+    bgGrad.addColorStop(0.55, "#0d2642");
+    bgGrad.addColorStop(1, "#061322");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    const glow = ctx.createRadialGradient(W / 2, 160, 20, W / 2, 160, 520);
+    glow.addColorStop(0, "rgba(212, 168, 78, 0.24)");
+    glow.addColorStop(1, "rgba(212, 168, 78, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = "#d4a84e";
+    ctx.lineWidth = 3.5;
+    ctx.strokeRect(28, 28, W - 56, H - 56);
+    ctx.strokeStyle = "rgba(246, 220, 155, 0.42)";
+    ctx.lineWidth = 1.4;
+    ctx.strokeRect(42, 42, W - 84, H - 84);
+    [[42, 42], [W - 42, 42], [42, H - 42], [W - 42, H - 42]].forEach(([cx, cy]) => {
+      ctx.fillStyle = "#f6dc9b";
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 10); ctx.lineTo(cx + 10, cy); ctx.lineTo(cx, cy + 10); ctx.lineTo(cx - 10, cy);
+      ctx.closePath(); ctx.fill();
+    });
+
+    const baseIso = typeof getTodayHarstadISO === "function" ? getTodayHarstadISO() : new Date().toISOString().slice(0, 10);
+    const [sy, sm, sd] = baseIso.split("-").map(Number);
+    const nowDt = new Date(Date.UTC(sy, sm - 1, sd, 12, 0, 0));
+    const t = window.TawkitEngine.computeDay(sy, sm, sd);
+    const baseIq = window.TawkitEngine.getIqamahOffsets();
+    const savedIq = (S.get().settings && S.get().settings.iqamahOffsets) || {};
+    const addM = (hhmm, dm) => {
+      const m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || ""));
+      if (!m) return "";
+      const tot = (parseInt(m[1], 10) * 60 + parseInt(m[2], 10) + (Number(dm) || 0) + 1440) % 1440;
+      return `${String(Math.floor(tot / 60)).padStart(2, "0")}:${String(tot % 60).padStart(2, "0")}`;
+    };
+    const prVis = (S.get().visibility && S.get().visibility.prayers) || {};
+    const showIq = prVis.iqamah !== false;
+    const iqLbl9 = { nb: "Iqamah", en: "Iqamah", ar: "الإقامة", so: "Iqaamah", tr: "İkamet", ku: "Îqamet", ur: "اقامت", fa: "اقامه", ps: "اقامت" };
+    const iqLbl = iqLbl9[lang] || "Iqamah";
+
+    const logoIm = await loadImgForPdfCanvas(getBrandLogoUrl());
+    if (logoIm) {
+      const r = 52, lx = W / 2, ly = 114;
+      ctx.save();
+      ctx.beginPath(); ctx.arc(lx, ly, r, 0, Math.PI * 2); ctx.clip();
+      ctx.drawImage(logoIm, lx - r, ly - r, r * 2, r * 2);
+      ctx.restore();
+      ctx.strokeStyle = "#f6dc9b";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(lx, ly, r + 2, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    ctx.direction = isRtl ? "rtl" : "ltr";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#f6dc9b";
+    ctx.font = `800 40px ${fontFamily}`;
+    ctx.fillText(U.tMain("prayerTitle") || "Bønnetider — Harstad", W / 2, 204, W - 160);
+
+    const gregStr = typeof formatLocalizedDate === "function" ? formatLocalizedDate(nowDt, lang) : baseIso;
+    const hijriStr = typeof formatHijriDate === "function" ? formatHijriDate(nowDt, lang) : "";
+    const dateLine = hijriStr ? `${gregStr}   •   🌙 ${hijriStr}` : gregStr;
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = `700 23px ${fontFamily}`;
+    ctx.fillText(isRtl && U.isolateLtrTokens ? U.isolateLtrTokens(dateLine) : dateLine, W / 2, 250, W - 140);
+
+    ctx.fillStyle = "rgba(212, 168, 78, 0.55)";
+    ctx.fillRect(W / 2 - 160, 278, 320, 2);
+
+    const rows = [
+      { key: "fajr",    lbl: U.tMain("fajr"),         time: t.fajr,    iq: showIq ? addM(t.fajr, Number.isFinite(Number(savedIq.fajr)) ? Number(savedIq.fajr) : baseIq.fajr) : "" },
+      { key: "sunrise", lbl: U.tMain("sunriseLabel"), time: t.sunrise, iq: "" },
+      { key: "dhuhr",   lbl: U.tMain("dhuhr"),        time: t.dhuhr,   iq: showIq ? addM(t.dhuhr, Number.isFinite(Number(savedIq.dhuhr)) ? Number(savedIq.dhuhr) : baseIq.dhuhr) : "" },
+      { key: "asr",     lbl: U.tMain("asr"),          time: t.asr,     iq: showIq ? addM(t.asr, Number.isFinite(Number(savedIq.asr)) ? Number(savedIq.asr) : baseIq.asr) : "" },
+      { key: "maghrib", lbl: U.tMain("maghrib"),      time: t.maghrib, iq: showIq ? addM(t.maghrib, Number.isFinite(Number(savedIq.maghrib)) ? Number(savedIq.maghrib) : baseIq.maghrib) : "" },
+      { key: "isha",    lbl: U.tMain("isha"),         time: t.isha,    iq: showIq ? addM(t.isha, Number.isFinite(Number(savedIq.isha)) ? Number(savedIq.isha) : baseIq.isha) : "" }
+    ];
+
+    const rx = 112, rw = W - 224, rowH = 84, gap = 14, startY = 304;
+    rows.forEach((r) => {
+      const ry = startY + rows.indexOf(r) * (rowH + gap);
+      const isSun = r.key === "sunrise";
+      ctx.save();
+      ctx.fillStyle = isSun ? "rgba(255, 255, 255, 0.05)" : "rgba(255, 255, 255, 0.10)";
+      ctx.strokeStyle = isSun ? "rgba(246, 220, 155, 0.22)" : "rgba(246, 220, 155, 0.44)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      if (typeof ctx.roundRect === "function") ctx.roundRect(rx, ry, rw, rowH, 16);
+      else ctx.rect(rx, ry, rw, rowH);
+      ctx.fill(); ctx.stroke();
+
+      const nameX = isRtl ? (rx + rw - 34) : (rx + 34);
+      const timeX = isRtl ? (rx + 34) : (rx + rw - 34);
+      ctx.textAlign = isRtl ? "right" : "left";
+      ctx.fillStyle = isSun ? "#cbd5e1" : "#ffffff";
+      ctx.font = `800 ${isSun ? 26 : 31}px ${fontFamily}`;
+      ctx.fillText(r.lbl, nameX, ry + rowH / 2, 340);
+
+      ctx.textAlign = isRtl ? "left" : "right";
+      ctx.fillStyle = isSun ? "#f6dc9b" : "#fae8b2";
+      ctx.font = `900 ${isSun ? 29 : 34}px "Plus Jakarta Sans", "Cairo", sans-serif`;
+      const timePosY = r.iq ? (ry + rowH / 2 - 11) : (ry + rowH / 2);
+      ctx.fillText(r.time, timeX, timePosY);
+
+      if (r.iq) {
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = `700 18px ${fontFamily}`;
+        const iqTxt = `${iqLbl}: ${r.iq}`;
+        ctx.fillText(isRtl && U.isolateLtrTokens ? U.isolateLtrTokens(iqTxt) : iqTxt, timeX, ry + rowH / 2 + 21);
+      }
+      ctx.restore();
+    });
+
+    const jumTime = (S.get().settings && S.get().settings.jumuahTime) || "12:30";
+    const jumY = 918;
+    ctx.save();
+    ctx.fillStyle = "rgba(212, 168, 78, 0.22)";
+    ctx.strokeStyle = "#f6dc9b";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") ctx.roundRect(W / 2 - 220, jumY - 26, 440, 52, 26);
+    else ctx.rect(W / 2 - 220, jumY - 26, 440, 52);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `800 24px ${fontFamily}`;
+    const jumLine = `🕌 ${U.tMain("jumuah")}: ${jumTime}`;
+    ctx.fillText(isRtl && U.isolateLtrTokens ? U.isolateLtrTokens(jumLine) : jumLine, W / 2, jumY + 1, 410);
+    ctx.restore();
+
+    ctx.fillStyle = "#f6dc9b";
+    ctx.font = `800 22px ${fontFamily}`;
+    const footLine = `${U.tMain("footerOrgName")}  •  Strandgata 19  •  norkultursenter.no`;
+    ctx.fillText(isRtl && U.isolateLtrTokens ? U.isolateLtrTokens(footLine) : footLine, W / 2, 994, W - 140);
+
+    return canvasToPngBlobSafe(canvas);
+  }
+
   window.__NKS_MOD_PRINT_PDF = {
     paginatePrintDocToA4Sheets,
     triggerScopedDesktopPrint,
     exportPrintRootAsA4Pdf,
     buildMonthlyPrayerA4PdfBlob,
     buildMonthlyPrayerPngBlob,
-    buildWeeklyPrayerPngBlob
+    buildWeeklyPrayerPngBlob,
+    buildTodayPrayerCardPngBlob
   };
 })();

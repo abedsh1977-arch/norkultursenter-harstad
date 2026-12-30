@@ -624,7 +624,7 @@
           <input type="file" id="adm-mem-import-file" accept=".xlsx,.xls,.csv,.tsv" class="adm-u-008" />
         </label>
         <button type="button" class="btn btn-outline btn-sm" id="adm-mem-export">📤 ${escapeHtml(tMain("btnExport"))}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=12.43" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="adm-mem-print"><img src="images/icon-print.png?v=12.44" class="btn-ico-inline" alt="" /> ${escapeHtml(tMain("btnPrint"))}</button>
         <button type="button" class="btn btn-danger btn-sm" id="adm-mem-clear-local">${escapeHtml(L.clearLocalBtn)}</button>
       </div>
 
@@ -1409,6 +1409,20 @@
       const curIq = { ...baseIq, ...(st.iqamahOffsets || {}) };
       const curJum = st.jumuahTime || "12:30";
       const curTvNotice = st.mosqueTvNotice ? pickLang(st.mosqueTvNotice, lang) : "";
+      const curTvAdhanMin = (() => { const n = parseInt(st.mosqueTvAdhanMin, 10); return (Number.isFinite(n) && n >= 1 && n <= 10) ? n : 4; })();
+      const curTvChime = st.mosqueTvIqamahChime === true;
+      const TVP_9 = {
+        nb: { adMin: "⏱️ Varighet på Adhan-varsel på TV (minutter, 1–10)", chime: "🔔 Spill rolig varsellyd ved Iqamah-tid på Moskéskjerm (TV)" },
+        en: { adMin: "⏱️ Mosque TV Adhan banner duration (minutes, 1–10)", chime: "🔔 Play gentle bell chime at Iqamah time on Mosque TV" },
+        ar: { adMin: "⏱️ مدة عرض تنبيه الأذان على شاشة المسجد (بالدقائق، 1–10)", chime: "🔔 تشغيل رنة تنبيه هادئة عند دخول الإقامة على شاشة المسجد فقط" },
+        so: { adMin: "⏱️ Muddada ogeysiiska Aadaanka ee TV-ga (daqiiqo, 1–10)", chime: "🔔 Daar dhawaaq deggan marka Iqaamadu soo gasho (TV)" },
+        tr: { adMin: "⏱️ Cami TV ezan uyarısı süresi (dakika, 1–10)", chime: "🔔 Cami TV'de İkamet vaktinde hafif zil sesi çal" },
+        ku: { adMin: "⏱️ Dema nîşandana ezanê li ser TV-yê (deqîqe, 1–10)", chime: "🔔 Li ser TV-ya mizgeftê di dema Îqametê de dengekî aram bilîze" },
+        ur: { adMin: "⏱️ مسجد ٹی وی پر اذان اطلاع کا دورانیہ (منٹ، 1–10)", chime: "🔔 مسجد ٹی وی پر اقامت کے وقت ہلکی گھنٹی بجائیں" },
+        fa: { adMin: "⏱️ مدت نمایش هشدار اذان در نمایشگر مسجد (دقیقه، ۱–۱۰)", chime: "🔔 پخش زنگ آرام هنگام اقامه فقط در نمایشگر مسجد" },
+        ps: { adMin: "⏱️ د جومات پر سکرین د اذان د خبرتیا موده (دقیقې، ۱–۱۰)", chime: "🔔 یوازې د جومات پر سکرین د اقامت پر مهال ارام زنګ وهل" }
+      };
+      const TVP = TVP_9[lang] || TVP_9.nb;
 
       pWrap.innerHTML = `
         <details id="adm-sec-mosque-prayers" class="adm-u-288">
@@ -1426,6 +1440,18 @@
             <label for="adm-mq-tv-notice">${escapeHtml(TVN.lbl)}</label>
             <input type="text" id="adm-mq-tv-notice" class="form-control" maxlength="220" dir="auto" value="${escapeHtml(curTvNotice)}" placeholder="${escapeHtml(TVN.ph)}" />
             <small class="adm-u-292">${escapeHtml(TVN.hint)}</small>
+          </div>
+          <div class="adm-iq-grid">
+            <div class="form-group">
+              <label for="adm-mq-tv-adhan-min">${escapeHtml(TVP.adMin)}</label>
+              <input type="number" id="adm-mq-tv-adhan-min" class="form-control" dir="ltr" min="1" max="10" step="1" value="${curTvAdhanMin}" />
+            </div>
+            <div class="form-group">
+              <label class="adm-u-073" for="adm-mq-tv-chime">
+                <input type="checkbox" id="adm-mq-tv-chime" class="adm-u-074" ${curTvChime ? "checked" : ""} />
+                <span>${escapeHtml(TVP.chime)}</span>
+              </label>
+            </div>
           </div>
           <button type="button" class="btn btn-gold btn-sm" id="adm-mq-save-prayers">${escapeHtml(MP.save)}</button>
         </details>
@@ -1445,6 +1471,9 @@
         try {
           STORE.settings = STORE.settings || {};
           STORE.settings.jumuahTime = validJ;
+          const _adMinRaw = parseInt(document.getElementById("adm-mq-tv-adhan-min")?.value, 10);
+          STORE.settings.mosqueTvAdhanMin = (Number.isFinite(_adMinRaw) && _adMinRaw >= 1 && _adMinRaw <= 10) ? _adMinRaw : 4;
+          STORE.settings.mosqueTvIqamahChime = Boolean(document.getElementById("adm-mq-tv-chime")?.checked);
           STORE.settings.iqamahOffsets = {
             fajr: clampIq("adm-iq-fajr", 20),
             dhuhr: clampIq("adm-iq-dhuhr", 15),
@@ -1700,7 +1729,7 @@
             ];
             const rawCur = Array.isArray(mr.currentPhotos) ? mr.currentPhotos : defCurPhotos;
             const curPhotos = rawCur.map((e) => typeof e === "string" ? { url: e, caption: "" } : (e && e.url ? { url: e.url, caption: e.caption || "" } : null)).filter(Boolean);
-            const cmpPreview = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=12.43";
+            const cmpPreview = mr.qiblaCompassImage ? safeMediaUrl(mr.qiblaCompassImage) : "images/qibla-compass.webp?v=12.44";
             return `
               <div id="adm-sec-mosque-current-media" class="adm-u-303">
                 <h5 class="adm-u-027">${escapeHtml(MC9.head)}</h5>
