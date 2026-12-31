@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY MODAL STYLESHEET (v12.73)
+   NOR KULTURSENTER HARSTAD — LAZY MODAL STYLESHEET (v12.74)
    - Loaded off critical FCP/LCP path & inserted immediately after nks-overrides.css
    - Preserves exact @layer nks-overrides cascade order before seasonal themes
    ========================================================================== */
@@ -1046,7 +1046,7 @@ html[data-theme="dark"] .ram-a4-sheet{background:#0d1f33!important}
 .gs-tone-pills .btn-sm{padding:3px 10px;font-size:0.74rem}
 .gs-canvas-frame{position:relative}
 .gs-fullscreen-btn{position:absolute;bottom:10px;inset-inline-end:10px;padding:5px 11px;border-radius:99px;border:1.2px solid rgba(246,220,155,0.8);background:rgba(11,34,57,0.86);color:#fffbeb;font-family:inherit;font-size:0.74rem;font-weight:800;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,0.35)}
-.gs-fullscreen-lb{position:fixed;inset:0;z-index:3200;background:rgba(4,10,20,0.92);display:flex;align-items:center;justify-content:center;padding:20px}
+.gs-fullscreen-lb{position:fixed;inset:0;z-index:3200;background:rgba(4,10,20,0.92);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top, 0px) * 1.45 + 64px) 16px calc(env(safe-area-inset-bottom, 0px) + 18px)}
 .gs-fullscreen-lb canvas{max-width:94vw;max-height:90dvh;width:auto;height:auto;border-radius:14px;border:2px solid #d4a84e;box-shadow:0 18px 48px rgba(0,0,0,0.65)}
 .gs-fs-close{position:fixed;top:calc(env(safe-area-inset-top, 0px) * 1.45 + 16px);inset-inline-end:18px;width:44px;height:44px;border-radius:50%;border:1.5px solid #e5c16c;background:#0b2239;color:#fffbeb;font-size:1.5rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .gs-fs-stage{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:94vw;max-height:92dvh}
@@ -1199,5 +1199,64 @@ html[dir="rtl"] #modal-admin-panel .admin-tabs,html[dir="rtl"] #modal-admin-pane
 }
 @media (max-width:680px){
 .ram-mob-quick-acts .btn,.ram-mob-view-bar .btn-sm{height:40px!important;min-height:40px!important}
+}
+
+/* v12.74 Sticky Modal Tab Bars (Dark Mode AAA + Mobile -12px Sync) & One-Handed Quran Bottom Close Button */
+html[data-theme="dark"] #modal-mosque .mq-tabs-bar,
+html[data-theme="dark"] #modal-encyclopedia .enc-mode-bar,
+html[data-theme="dark"] #modal-harstad-guide .admin-tabs,
+html[data-theme="dark"] #modal-deals .admin-tabs,
+html[data-theme="dark"] #modal-fuel .admin-tabs {
+  background: var(--dk-surf, #0f243b) !important;
+  border-bottom-color: var(--dk-brd, #244161) !important;
+}
+@media (max-width: 640px) {
+  #modal-mosque .mq-tabs-bar,
+  #modal-encyclopedia .enc-mode-bar,
+  #modal-harstad-guide .admin-tabs,
+  #modal-deals .admin-tabs,
+  #modal-fuel .admin-tabs {
+    top: -12px !important;
+    margin-top: -12px !important;
+  }
+}
+.qr-mob-close-btn { display: none !important; }
+@media (max-width: 680px) {
+  .qr-mob-close-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+    background: #fff5f5 !important;
+    color: #991b1b !important;
+    border: 1.5px solid #dc2626 !important;
+    font-size: 1.32rem !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    box-shadow: 0 2px 5px rgba(153, 27, 27, 0.16) !important;
+  }
+  html[data-theme="dark"] .qr-mob-close-btn {
+    background: #3b141a !important;
+    color: #fecaca !important;
+    border-color: #f87171 !important;
+  }
+  #modal-quran-reader .qr-top-nav-bar {
+    gap: 4px !important;
+    padding-inline: 6px !important;
+  }
+  #modal-quran-reader .qr-top-nav-btn {
+    padding: 5px 7px !important;
+    font-size: 0.72rem !important;
+  }
+  #modal-quran-reader .qr-top-page-pill {
+    font-size: 0.71rem !important;
+    padding: 2px 6px !important;
+  }
 }
 }
