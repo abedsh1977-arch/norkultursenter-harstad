@@ -2005,7 +2005,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 
 
 /* ==========================================================================
-   v12.49 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
+   v12.50 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
    1. Desktop Quick-Icons placed cleanly inside .hero-right-col below #wisdom-card
    2. Enlarged Mobile Quick-Icons (56px), inline button icons (20px) & 2-col layout
    3. Greeting Studio Mobile Fix (flex-wrap, 3-col cards, fullscreen btn below frame)
@@ -2265,7 +2265,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.49 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
+/* v12.50 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
 .nks-utility-strip-wrap.is-in-hero-col {
   width: 100% !important;
   padding: 6px 0 0 !important;
@@ -2300,7 +2300,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.49 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
+/* v12.50 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
 .nks-prose-block{font-size:0.95rem;line-height:1.8;text-align:start}
 .nks-mp-isl{background:#ecfdf5;font-weight:800}
 .nks-mp-fri{background:#fdf6e7;font-weight:800}
@@ -2608,7 +2608,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 @keyframes nksJumpPulse{0%{box-shadow:inset 0 0 0 3px #d4a84e}100%{box-shadow:inset 0 0 0 0 transparent}}
 @keyframes nksDuaFadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 
-/* v12.49 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
+/* v12.50 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
 html[data-theme="dark"] .nks-p-161 {
   background: linear-gradient(145deg, #132d48 0%, #0f243b 100%) !important;
   border-color: #e3b963 !important;
@@ -2657,7 +2657,7 @@ html[data-theme="dark"] textarea::placeholder {
   }
 }
 
-/* v12.49 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
+/* v12.50 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
 .nks-print-size-dlg { max-width: 440px; }
 .nks-ps-sub { margin: 2px 0 12px; font-size: 0.84rem; color: #475569; text-align: center; }
 .nks-ps-thumb-row { display: flex; justify-content: center; margin-bottom: 12px; }
@@ -2675,4 +2675,49 @@ html[data-theme="dark"] .nks-ps-opt-btn { background: var(--dk-surf2, #132d48) !
 html[data-theme="dark"] .nks-ps-opt-btn.is-primary,
 html[data-theme="dark"] .nks-ps-opt-btn:hover { border-color: var(--dk-acc, #f6dc9b) !important; background: #173757 !important; }
 html[data-theme="dark"] .nks-ps-opt-copy strong { color: var(--dk-acc, #f6dc9b) !important; }
-html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc) !important; }
+html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc) !important; 
+  /* ==========================================================================
+     v12.50 LUXURY 3D METALLIC HOMEPAGE UI ICONS & GREETING STUDIO EMBLEM PICKER
+     ========================================================================== */
+  .nks-ico-3d-ui {
+    display: inline-block !important;
+    width: 20px;
+    height: 20px;
+    object-fit: contain !important;
+    vertical-align: middle;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 4px rgba(4, 12, 24, 0.34));
+    transition: transform 0.16s ease;
+  }
+  .nks-ico-3d-ui.is-theme-ico { width: 22px; height: 22px; }
+  .nks-ico-3d-ui.is-adhan-ico { width: 19px; height: 19px; }
+  .nks-ico-3d-ui.is-png-ico { width: 22px; height: 22px; }
+  .nks-ico-3d-ui.is-astro-ico,
+  .nks-ico-3d-ui.is-tv-ico { width: 24px; height: 24px; }
+  .nks-ico-3d-ui.is-mqb-ico { width: 22px; height: 22px; }
+  .nks-ico-3d-ui.fx-pill-ico { width: 21px; height: 21px; margin-inline-end: 2px; }
+  button:hover > .nks-ico-3d-ui,
+  button:hover .nks-ico-3d-ui.is-astro-ico,
+  button:hover .nks-ico-3d-ui.is-tv-ico { transform: scale(1.08); }
+  .btn-adhan-toggle, .btn-adhan-test { display: inline-flex; align-items: center; gap: 5px; }
+  .gs-emblem-picker-wrap { margin: 8px 0 10px; display: flex; flex-direction: column; gap: 6px; }
+  .gs-emblem-picker { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .gs-emb-opt {
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; min-width: 56px; min-height: 54px; padding: 4px 8px;
+    border-radius: 10px; border: 1.5px solid rgba(11, 34, 57, 0.22);
+    background: #ffffff; color: #0b2239; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+  }
+  .gs-emb-opt img { width: 36px; height: 36px; object-fit: contain; display: block; }
+  .gs-emb-opt.is-selected {
+    border-color: #c99738 !important; background: #fff9eb !important; color: #5c3b07 !important;
+    box-shadow: 0 0 0 2px rgba(201, 151, 56, 0.34);
+  }
+  html[data-theme="dark"] .gs-emb-opt {
+    background: #132d48; border-color: rgba(212, 168, 78, 0.35); color: #f8fafc;
+  }
+  html[data-theme="dark"] .gs-emb-opt.is-selected {
+    background: #1c3a5c !important; border-color: #f6dc9b !important; color: #fde68a !important;
+  }
+}

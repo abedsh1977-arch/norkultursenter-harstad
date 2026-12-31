@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "12.49";
+  window.__NKS_VER_AUTH = "12.50";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -3212,7 +3212,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=12.49" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=12.50" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3637,19 +3637,19 @@
   // Note: "adm-users" (User & Permission Management) is strictly exclusive to Super-Admin "admin".
   const ADMIN_PERMISSION_DEFS = [
     {
-      key: "adm-news", group: "tabs", icon: "📰",
+      key: "adm-news", group: "tabs", icon: "", iconImg: "images/icon-adm-news.webp",
       labels: { nb: "Nyheter & Aktiviteter", en: "News & Activities", ar: "الأخبار والأنشطة", ur: "خبریں اور سرگرمیاں", fa: "اخبار و فعالیت‌ها", ps: "خبرونه او فعالیتونه", so: "Wararka & Hawlaha", tr: "Haberler & Etkinlikler", ku: "Nûçe & Çalakî" }
     },
     {
-      key: "adm-ticker", group: "tabs", icon: "📢",
+      key: "adm-ticker", group: "tabs", icon: "", iconImg: "images/icon-adm-ticker.webp",
       labels: { nb: "Nyhetsstripe", en: "News Ticker", ar: "شريط الأخبار المتحرك", ur: "نیوز ٹکر", fa: "نوار اخبار", ps: "د خبرونو پټۍ", so: "Xariijinta Wararka", tr: "Haber Bandı", ku: "Şerîta Nûçeyan" }
     },
     {
-      key: "adm-dhikr", group: "tabs", icon: "✨",
+      key: "adm-dhikr", group: "tabs", icon: "", iconImg: "images/icon-faith.png",
       labels: { nb: "Dhikr & Påminnelser", en: "Dhikr & Reminders", ar: "الأذكار والتذكيرات", ur: "اذکار اور یاددہانی", fa: "اذکار و یادآوری‌ها", ps: "اذکار او یادونې", so: "Dikri & Xusuusin", tr: "Zikir & Hatırlatmalar", ku: "Zikir & Bîranîn" }
     },
     {
-      key: "adm-quran", group: "tabs", icon: "📖",
+      key: "adm-quran", group: "tabs", icon: "", iconImg: "images/icon-quran-book.png",
       labels: { nb: "Koranskolen & Månedens Ridder", en: "Quran School & Knight of the Month", ar: "مدرسة القرآن الكريم وفارس الشهر", ur: "قرآن اسکول اور مہینے کا ستارہ", fa: "مکتب قرآن و شاگرد ممتاز ماه", ps: "د قرآن مدرسه او د میاشتې غوره زده‌کوونکی", so: "Dugsiga Quraanka", tr: "Kur'an Okulu & Ayın Öğrencisi", ku: "Dibistana Quranê" }
     },
     {
@@ -3657,39 +3657,39 @@
       labels: { nb: "Bilde- & Videogalleri", en: "Photo & Video Gallery", ar: "معرض الصور والفيديو", ur: "تصاویر اور ویڈیو گیلری", fa: "گالری تصاویر و ویدیو", ps: "د انځورونو او ویډیو ګالري", so: "Sawirrada & Muuqaallada", tr: "Fotoğraf & Video Galerisi", ku: "Galeriya Wêne & Vîdyo" }
     },
     {
-      key: "adm-greetings", group: "tabs", icon: "💐",
+      key: "adm-greetings", group: "tabs", icon: "", iconImg: "images/icon-greetings.png",
       labels: { nb: "Hilsener & kondolanser", en: "Greetings & Condolences", ar: "مناسبات اجتماعية (التهاني والتعازي)", ur: "مبارکباد اور تعزیت", fa: "مناسبت‌های اجتماعی (تبریک و تسلیت)", ps: "ټولنیز مناسبتونه (مبارکي او تسلیت)", so: "Hambalyo & Tacsi", tr: "Tebrikler & Taziye", ku: "Pîrozbahî & Sersaxî" }
     },
     {
-      key: "adm-members", group: "tabs", icon: "👥",
+      key: "adm-members", group: "tabs", icon: "", iconImg: "images/icon-member.png",
       labels: { nb: "Medlemsregister", en: "Members Registry", ar: "سجل الأعضاء", ur: "ارکان رجسٹر", fa: "ثبت اعضای مرکز", ps: "د غړو راجستر", so: "Diiwaanka Xubnaha", tr: "Üye Kayıtları", ku: "Tomara Endaman" }
     },
     {
-      key: "adm-sms", group: "tabs", icon: "📲",
+      key: "adm-sms", group: "tabs", icon: "", iconImg: "images/icon-adm-sms.webp",
       labels: { nb: "Masse-SMS", en: "Bulk SMS", ar: "رسائل SMS الجماعية", ur: "گروپ ایس ایم ایس", fa: "پیامک گروهی (SMS)", ps: "ډله‌ییز SMS", so: "Fariin-wadareedka SMS", tr: "Toplu SMS", ku: "SMS a Komî" }
     },
     {
-      key: "adm-community", group: "tabs", icon: "🏛️",
+      key: "adm-community", group: "tabs", icon: "", iconImg: "images/icon-mosque.png",
       labels: { nb: "Fellesskap & Seksjoner", en: "Community & Sections", ar: "نبذة المجتمع وإظهار/إخفاء الأقسام", ur: "کمیونٹی اور سیکشنز", fa: "جامعه و بخش‌ها", ps: "ټولنه او برخې", so: "Bulshada & Qaybaha", tr: "Topluluk & Bölümler", ku: "Civak & Beş" }
     },
     {
-      key: "adm-settings", group: "tabs", icon: "⚙️",
+      key: "adm-settings", group: "tabs", icon: "", iconImg: "images/icon-adm-settings.webp",
       labels: { nb: "Konstanter, Styre & Donasjoner", en: "Constants, Board & Donations", ar: "الثوابت ومجلس الإدارة وبيانات التبرع", ur: "ترتیبات، بورڈ اور عطیات", fa: "ثوابت، هیئت مدیره و کمک‌ها", ps: "ترتیبات، پلاوی او مرستې", so: "Goobta, Guddiga & Tabaruca", tr: "Sabitler, Yönetim & Bağış", ku: "Sabît, Deste & Bexş" }
     },
     {
-      key: "tool-firebase", group: "tools", icon: "☁️",
+      key: "tool-firebase", group: "tools", icon: "", iconImg: "images/icon-adm-cloud.webp",
       labels: { nb: "Manuell Firebase-synkronisering", en: "Manual Firebase Cloud Sync", ar: "مزامنة Firebase السحابية اليدوية", ur: "دستی Firebase ہم آہنگی", fa: "همگام‌سازی دستی Firebase", ps: "د Firebase لاسي همغږي", so: "Mideynta Firebase", tr: "Manuel Firebase Eşitleme", ku: "Hevdemkirina Firebase" }
     },
     {
-      key: "adm-cms", group: "tabs", icon: "✍️",
+      key: "adm-cms", group: "tabs", icon: "", iconImg: "images/icon-adm-cms.webp",
       labels: { nb: "Universell innholds- & tekstredigerer", en: "Universal Site Content & Text Editor", ar: "المحرر الشامل لأقسام ونصوص الموقع", ur: "جامع مواد و متن ایڈیٹر", fa: "ویرایشگر جامع بخش‌ها و متن‌ها", ps: "د سایټ هر اړخیز ایډیټر", so: "Tafatiraha Guud ee Qoraallada", tr: "Evrensel Site İçerik & Metin Editörü", ku: "Edîtorê Giştî yê Malperê" }
     },
     {
-      key: "adm-display", group: "tabs", icon: "👁️",
+      key: "adm-display", group: "tabs", icon: "", iconImg: "images/icon-adm-display.webp",
       labels: { nb: "Visning & innhold (skjul/vis alt)", en: "Display & Visibility Control (All Sections)", ar: "التحكم بإظهار وإخفاء جميع الأقسام والعناصر", ur: "نمائش اور کنٹرول (تمام حصے)", fa: "کنترل نمایش و مخفی‌سازی همه بخش‌ها", ps: "د ټولو برخو د ښودلو او پټولو کنټرول", so: "Xakamaynta Muuqaalka Qaybaha", tr: "Görünüm & Bölüm Kontrolü (Gizle/Göster)", ku: "Kontrola Nîşandan & Veşartinê" }
     },
     {
-      key: "tool-export", group: "tools", icon: "💾",
+      key: "tool-export", group: "tools", icon: "", iconImg: "images/icon-adm-export.webp",
       labels: { nb: "Eksporter sikkerhetskopi (site-data.js)", en: "Export Backup (site-data.js)", ar: "تصدير النسخة الاحتياطية (site-data.js)", ur: "بیک اپ ایکسپورٹ (site-data.js)", fa: "خروجی پشتیبان (site-data.js)", ps: "د بیک اپ صادرول (site-data.js)", so: "Dhoofi kaydka (site-data.js)", tr: "Yedek Dışa Aktar (site-data.js)", ku: "Kopiya Parastinê (site-data.js)" }
     }
   ];
@@ -3953,7 +3953,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=12.49";
+      lnk.href = "css/admin-panel.css?v=12.50";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3964,13 +3964,13 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=12.49")
+          : loadScript("js/firebase-cloud-ext.js?v=12.50")
       );
     };
     // Load cloud storage extension in parallel WITHOUT blocking Admin Panel paint!
     loadCloudExt().catch(() => {});
-    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.49");
-    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.49")).then((okPanel) => {
+    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.50");
+    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.50")).then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;
@@ -4347,7 +4347,7 @@
           }
         }
 
-        // v12.49 Security Hardening: Legacy local SHA-256 login fallback removed (server-verified Firebase Auth only)
+        // v12.50 Security Hardening: Legacy local SHA-256 login fallback removed (server-verified Firebase Auth only)
 
         // 2. Legacy Fallback: Local Delegated Sub-Users
         const foundUser = getAdminUsers().find(usr => usr && String(usr.username || "").toLowerCase() === lowerU);
@@ -4803,7 +4803,7 @@
     }
   };
 
-  /* v12.49 Lazy Proxy for Unified Luxury Card Renderer (js/mod-luxury-card.js — 0 KB boot!) */
+  /* v12.50 Lazy Proxy for Unified Luxury Card Renderer (js/mod-luxury-card.js — 0 KB boot!) */
   let _luxCardPromise = null;
   function _ensureLuxuryCardMod() {
     if (window.__NKS_MOD_LUXURY_CARD && window.NKS_LUXURY_CARD && !window.NKS_LUXURY_CARD.__isProxy) {
@@ -4812,7 +4812,7 @@
     if (_luxCardPromise) return _luxCardPromise;
     _luxCardPromise = new Promise((resolve) => {
       const sc = document.createElement("script");
-      sc.src = "js/mod-luxury-card.js?v=12.49";
+      sc.src = "js/mod-luxury-card.js?v=12.50";
       sc.async = true;
       sc.onload = () => resolve(Boolean(window.__NKS_MOD_LUXURY_CARD));
       sc.onerror = () => { _luxCardPromise = null; resolve(false); };
@@ -4829,7 +4829,7 @@
     share: async (opts) => { if (await _ensureLuxuryCardMod()) return window.NKS_LUXURY_CARD.share(opts); }
   };
 
-  /* v12.49 Strict CSP (style-src-attr 'none') Unified CSSOM Hydrator */
+  /* v12.50 Strict CSP (style-src-attr 'none') Unified CSSOM Hydrator */
   const NKS_DYN_VAR_SEL = "[data-nks-w],[data-nks-fs],[data-nks-ff],[data-nks-bg],[data-nks-bc],[data-nks-btc],[data-nks-col],[data-nks-op],[data-nks-dua-acc],[data-nks-callig-lang]";
   function _hydrateNksDynEl(el) {
     if (!el || el.nodeType !== 1 || !el.hasAttribute) return;
@@ -4874,7 +4874,7 @@
     }
     if (el.hasAttribute("data-nks-callig-lang")) {
       const lg = String(el.getAttribute("data-nks-callig-lang") || "nb").replace(/[^a-z]/g, "");
-      if (lg) el.style.setProperty("--ram-tt-callig", `url('../images/callig-ramadan-${lg}.webp?v=12.49')`);
+      if (lg) el.style.setProperty("--ram-tt-callig", `url('../images/callig-ramadan-${lg}.webp?v=12.50')`);
     }
   }
   function applyNksDynamicVars(rootEl) {

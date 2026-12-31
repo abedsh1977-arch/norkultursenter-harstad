@@ -328,7 +328,7 @@
     const mTitle = document.getElementById("modal-install-app-title");
 
     if (topLbl) topLbl.textContent = L.btnTop;
-    if (ftLbl) ftLbl.textContent = L.btnFooter;
+    if (ftLbl) ftLbl.textContent = String(L.btnFooter || "").replace(/^[\s\uD800-\uDBFF\uDC00-\uDFFF\u2600-\u27BF\uFE0F]+/, "").trim();
     if (mTitle) mTitle.textContent = L.modalTitle;
 
     const vis = (window.NKS_STORE && window.NKS_STORE.get && window.NKS_STORE.get().visibility) || {};
@@ -378,7 +378,7 @@
 
     body.innerHTML = `
       <div class="pwa-hero-row">
-        <img src="images/icon-192.png?v=12.49" alt="Nor Kultursenter" class="pwa-hero-icon" width="72" height="72" />
+        <img src="images/icon-192.png?v=12.50" alt="Nor Kultursenter" class="pwa-hero-icon" width="72" height="72" />
         <div class="pwa-hero-copy">
           <strong>Nor Kultursenter</strong>
           <p>${esc(L.subtitle)}</p>
