@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ==========================================================================
-   NOR KULTURSENTER — LEGACY RESPONSIVE WEBP OPTIMIZER (v12.74)
+   NOR KULTURSENTER — LEGACY RESPONSIVE WEBP OPTIMIZER (v12.75)
    Generates 480w & 960w WebP variants in images/responsive/ for legacy
    images/*.jpg and images/*.png (> 45 KB) and synchronizes MEDIA_MAP in
    js/responsive-media.js automatically.

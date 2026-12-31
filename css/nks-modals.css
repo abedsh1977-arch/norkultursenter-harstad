@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY MODAL STYLESHEET (v12.74)
+   NOR KULTURSENTER HARSTAD — LAZY MODAL STYLESHEET (v12.75)
    - Loaded off critical FCP/LCP path & inserted immediately after nks-overrides.css
    - Preserves exact @layer nks-overrides cascade order before seasonal themes
    ========================================================================== */
@@ -1201,7 +1201,7 @@ html[dir="rtl"] #modal-admin-panel .admin-tabs,html[dir="rtl"] #modal-admin-pane
 .ram-mob-quick-acts .btn,.ram-mob-view-bar .btn-sm{height:40px!important;min-height:40px!important}
 }
 
-/* v12.74 Sticky Modal Tab Bars (Dark Mode AAA + Mobile -12px Sync) & One-Handed Quran Bottom Close Button */
+/* v12.75 Sticky Modal Tab Bars (Dark Mode AAA + Mobile -12px Sync) & One-Handed Quran Bottom Close Button */
 html[data-theme="dark"] #modal-mosque .mq-tabs-bar,
 html[data-theme="dark"] #modal-encyclopedia .enc-mode-bar,
 html[data-theme="dark"] #modal-harstad-guide .admin-tabs,
