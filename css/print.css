@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LEAN DIRECT-PRINT CORE (v12.72)
+   NOR KULTURSENTER HARSTAD — LEAN DIRECT-PRINT CORE (v12.73)
    - Minimal Ctrl+P & dark-to-light ink-saving core (~6 KB vs 52 KB)
    - Heavy A4 booklets, forms, Ramadan & greeting card layouts live in
      lazy css/print-docs.css (0 KB mobile boot fetch!)
@@ -162,7 +162,7 @@ body.nks-print-sandbox img {
   }
 }
 
-/* v12.72 Principal Print Hygiene */
+/* v12.73 Principal Print Hygiene */
 @media print {
   #ramadan-site-banner,
   #eid-prayer-banner,
@@ -183,7 +183,7 @@ body.nks-print-sandbox img {
   .nks-ptr-pill, .nks-sw-update-bar { display: none !important; }
 }
 
-/* v12.72 Ink-Saving Executive A4 Tables (Zero Colored Header Backgrounds!) */
+/* v12.73 Ink-Saving Executive A4 Tables (Zero Colored Header Backgrounds!) */
 .nks-ink-save-table {
   width: 100% !important;
   border-collapse: collapse !important;

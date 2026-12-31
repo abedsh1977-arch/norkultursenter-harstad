@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY MULTI-PROVIDER AUTO-TRANSLATE ENGINE (v12.72)
+   NOR KULTURSENTER HARSTAD — LAZY MULTI-PROVIDER AUTO-TRANSLATE ENGINE (v12.73)
    - Loaded strictly on-demand (0 KB initial mobile boot!)
    - Providers: 1) Google Translate (gtx) -> 2) MyMemory -> 3) Lingva
    ========================================================================== */

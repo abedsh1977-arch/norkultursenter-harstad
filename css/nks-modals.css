@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY MODAL STYLESHEET (v12.72)
+   NOR KULTURSENTER HARSTAD — LAZY MODAL STYLESHEET (v12.73)
    - Loaded off critical FCP/LCP path & inserted immediately after nks-overrides.css
    - Preserves exact @layer nks-overrides cascade order before seasonal themes
    ========================================================================== */
@@ -172,7 +172,8 @@
 .adm-sms-tpl-btn{padding:5px 10px;border-radius:99px;border:1px solid #cbd7e6;background:#f8fbff;color:#0b2239;font-size:0.78rem;font-weight:700;cursor:pointer}
 .adm-sms-tpl-btn:hover{background:#0b2239;color:#f6dc9b;border-color:#c99738}
 @media (max-width:768px){
-#modal-admin-panel .modal-dialog.admin-workspace-dialog{width:100vw!important;max-width:100vw!important;height:100vh!important;max-height:100vh!important;border-radius:0!important}
+#modal-admin-panel.modal-backdrop{padding:calc(env(safe-area-inset-top, 0px) * 1.45 + 8px) 0 0 0!important;background:#0b2239!important;align-items:stretch!important}
+#modal-admin-panel .modal-dialog.admin-workspace-dialog{width:100vw!important;max-width:100vw!important;height:calc(100dvh - env(safe-area-inset-top, 0px) * 1.45 - 8px)!important;max-height:calc(100dvh - env(safe-area-inset-top, 0px) * 1.45 - 8px)!important;border-radius:14px 14px 0 0!important}
 .admin-tab-groups{grid-template-columns:1fr}
 }
 .hg-emergency-card .hg-checklist{margin:10px 0 12px;padding-inline-start:18px;display:grid;gap:7px;font-size:0.9rem;line-height:1.6;color:#0b2239}
@@ -961,8 +962,8 @@ html[data-theme="dark"] .ram-prayer-table tr.is-ram-today{background:rgba(201,15
 #modal-ramadan-plan.has-mob-actions #btn-card-ramadan-png{padding:4px 7px!important}
 }
 @media (max-width:680px){
-#modal-quran-reader.modal-backdrop{padding:0!important;overflow:hidden!important;align-items:stretch!important}
-#modal-quran-reader .modal-dialog{width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;border-top-width:3px!important}
+#modal-quran-reader.modal-backdrop{padding:calc(env(safe-area-inset-top, 0px) * 1.45 + 8px) 0 0 0!important;background:#0b2239!important;overflow:hidden!important;align-items:stretch!important}
+#modal-quran-reader .modal-dialog{width:100vw!important;max-width:100vw!important;height:calc(100dvh - env(safe-area-inset-top, 0px) * 1.45 - 8px)!important;max-height:calc(100dvh - env(safe-area-inset-top, 0px) * 1.45 - 8px)!important;border-radius:14px 14px 0 0!important;border-top-width:3px!important}
 #modal-quran-reader #quran-reader-body{padding:6px 8px 0!important;overflow:hidden!important}
 #modal-quran-reader #qr-book-stage{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-anchor:none!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important}
 #modal-quran-reader .qr-top-nav-bar{order:99!important;flex:0 0 auto!important;margin:5px -8px 0!important;padding:6px 8px max(8px,env(safe-area-inset-bottom))!important;border-radius:0!important;border-inline:none!important;border-bottom:none!important;border-top:1.5px solid #cbd7e6!important;box-shadow:0 -4px 12px rgba(11,34,57,0.08)!important}
@@ -1047,7 +1048,7 @@ html[data-theme="dark"] .ram-a4-sheet{background:#0d1f33!important}
 .gs-fullscreen-btn{position:absolute;bottom:10px;inset-inline-end:10px;padding:5px 11px;border-radius:99px;border:1.2px solid rgba(246,220,155,0.8);background:rgba(11,34,57,0.86);color:#fffbeb;font-family:inherit;font-size:0.74rem;font-weight:800;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,0.35)}
 .gs-fullscreen-lb{position:fixed;inset:0;z-index:3200;background:rgba(4,10,20,0.92);display:flex;align-items:center;justify-content:center;padding:20px}
 .gs-fullscreen-lb canvas{max-width:94vw;max-height:90dvh;width:auto;height:auto;border-radius:14px;border:2px solid #d4a84e;box-shadow:0 18px 48px rgba(0,0,0,0.65)}
-.gs-fs-close{position:fixed;top:16px;inset-inline-end:18px;width:44px;height:44px;border-radius:50%;border:1.5px solid #e5c16c;background:#0b2239;color:#fffbeb;font-size:1.5rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.gs-fs-close{position:fixed;top:calc(env(safe-area-inset-top, 0px) * 1.45 + 16px);inset-inline-end:18px;width:44px;height:44px;border-radius:50%;border:1.5px solid #e5c16c;background:#0b2239;color:#fffbeb;font-size:1.5rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .gs-fs-stage{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:94vw;max-height:92dvh}
 .gs-fs-stage canvas{max-width:92vw;max-height:calc(90dvh - 64px);width:auto;height:auto;border-radius:14px;border:2px solid #d4a84e;box-shadow:0 18px 48px rgba(0,0,0,0.65)}
 .gs-fs-actions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
@@ -1122,8 +1123,8 @@ html[data-theme="dark"] .ram-jump-today-btn{background:var(--dk-surf2,#132d48)!i
 body.has-live-tt-preview #modal-ramadan-plan{padding-bottom:96px!important}
 body.has-live-tt-preview #modal-ramadan-plan .ramadan-modal-dialog{max-height:calc(94dvh - 84px)!important}
 @media (max-width:680px){
-#modal-ramadan-plan{padding:6px!important;z-index:2250!important;align-items:flex-start!important}
-#modal-ramadan-plan .ramadan-modal-dialog{width:100%!important;max-width:100%!important;max-height:95dvh!important;border-radius:14px!important;margin:auto 0!important}
+#modal-ramadan-plan{padding:calc(env(safe-area-inset-top, 0px) * 1.45 + 10px) 6px calc(env(safe-area-inset-bottom, 0px) + 10px) 6px!important;z-index:2250!important;align-items:flex-start!important}
+#modal-ramadan-plan .ramadan-modal-dialog{width:100%!important;max-width:100%!important;max-height:calc(100dvh - env(safe-area-inset-top, 0px) * 1.45 - env(safe-area-inset-bottom, 0px) - 20px)!important;border-radius:14px!important;margin:auto 0!important}
 #modal-ramadan-plan .modal-body{padding:8px 8px 20px!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
 body.has-live-tt-preview #modal-ramadan-plan{padding-bottom:136px!important}
 body.has-live-tt-preview #modal-ramadan-plan .ramadan-modal-dialog{max-height:calc(96dvh - 134px)!important}
