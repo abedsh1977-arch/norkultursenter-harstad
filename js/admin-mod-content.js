@@ -69,6 +69,7 @@
       status: "published",
       publishAt: "",
       hideHeroTitle: false,
+      layoutMode: "auto",
       title,
       excerpt,
       body,
@@ -84,6 +85,7 @@
     d.status = item.status === "draft" ? "draft" : "published";
     d.publishAt = item.publishAt || "";
     d.hideHeroTitle = Boolean(item.hideHeroTitle);
+    d.layoutMode = ["auto", "report", "event", "album"].includes(String(item.layoutMode || "")) ? String(item.layoutMode) : "auto";
     LANGS.forEach(l => {
       const tv = (item.title && item.title[l]) || "";
       const ev = (item.excerpt && item.excerpt[l]) || "";
@@ -113,6 +115,8 @@
     if (pubAtEl) newsDraft.publishAt = pubAtEl.value;
     const hhtEl = document.getElementById("adm-news-hide-hero-title");
     if (hhtEl) newsDraft.hideHeroTitle = !!hhtEl.checked;
+    const layEl = document.getElementById("adm-news-layout-sel");
+    if (layEl) newsDraft.layoutMode = layEl.value || "auto";
     LANGS.forEach(l => {
       const ti = box.querySelector(`.adm-news-title[data-lang="${l}"]`);
       const ei = box.querySelector(`.adm-news-excerpt[data-lang="${l}"]`);
@@ -142,7 +146,7 @@
   // ---- TAB 2B: CUSTOM & SEASONAL DHIKR / REMINDERS (30 Built-in + Custom Scheduled) ----
 
   // =========================================================================
-  // v12.78 BULK ACTIONS (WITH UNDO) & SMART BASE64 -> WEBP MEDIA MANAGER (9 LANGS)
+  // v12.79 BULK ACTIONS (WITH UNDO) & SMART BASE64 -> WEBP MEDIA MANAGER (9 LANGS)
   // =========================================================================
   const BULK_MEDIA_UI_9 = {
     nb: { selAll: "Velg alle", selected: "valgt", show: "👁️ Vis valgte", hide: "🙈 Skjul valgte", del: "🗑️ Slett valgte", delConfirm: "Slette valgte elementer? Du kan angre umiddelbart.", undone: "↩️ Massehandling angret!", done: "✅ Oppdatert", mmHead: "🗜️ Mediebehandler — Base64 til WebP-komprimering", mmNone: "✅ Ingen tunge innebygde Base64-bilder funnet i databasen!", mmFound: "innebygde bilder funnet", mmCompAll: "⚡ Komprimer alle tunge (>60 KB) til WebP", mmCompOne: "🗜️ WebP", mmBusy: "⏳ Komprimerer...", mmSaved: "✅ Sparte", mmColSrc: "Kilde", mmColSz: "Størrelse" },
@@ -1038,6 +1042,32 @@
         </div>
       </div>
 
+      ${(() => {
+        const LAY9 = {
+          nb: { lbl: "📰 Visningsmal for nyheten (bilder & tekst)", auto: "✨ Smart automatisk (anbefalt)", report: "📰 Redaksjonell rapport", event: "📌 Arrangement / plakat (delt topp)", album: "🖼️ Fotoalbum / aktivitet" },
+          en: { lbl: "📰 Article display template (photos & text)", auto: "✨ Smart Auto (recommended)", report: "📰 Editorial Report", event: "📌 Event / Poster (Split Hero)", album: "🖼️ Photo Album / Activity" },
+          ar: { lbl: "📰 قالب عرض الخبر وتنسيق الصور مع النص", auto: "✨ تلقائي ذكي (موصى به)", report: "📰 تقرير صحفي تحريري", event: "📌 إعلان / فعالية (رأس منقسم للبوستر)", album: "🖼️ ألبوم نشاط مصوّر" },
+          so: { lbl: "📰 Qaabka bandhigga warka (sawirrada & qoraalka)", auto: "✨ Otomaatig caqli leh (la taliyay)", report: "📰 Warbixin tifaftiran", event: "📌 Munaasabad / Boor (Qayb sare)", album: "🖼️ Album sawirro" },
+          tr: { lbl: "📰 Haber görünüm şablonu (fotoğraf & metin)", auto: "✨ Akıllı Otomatik (önerilen)", report: "📰 Editöryal Rapor", event: "📌 Etkinlik / Afiş (Bölünmüş Üst)", album: "🖼️ Fotoğraf Albümü" },
+          ku: { lbl: "📰 Şablona nîşandana nûçeyê (wêne & nivîs)", auto: "✨ Otomatîka zîrek (pêşniyarkirî)", report: "📰 Rapora edîtorî", event: "📌 Çalakî / Afîş (Serî dabeşkirî)", album: "🖼️ Albûma wêneyan" },
+          ur: { lbl: "📰 خبر کی نمایش کا سانچہ (تصاویر اور متن)", auto: "✨ سمارٹ خودکار (تجویز کردہ)", report: "📰 اداریاتی رپورٹ", event: "📌 تقریب / پوسٹر (منقسم ہیڈر)", album: "🖼️ تصویری البم" },
+          fa: { lbl: "📰 قالب نمایش خبر (تصاویر و متن)", auto: "✨ هوشمند خودکار (پیشنهادی)", report: "📰 گزارش تحریریه", event: "📌 رویداد / پوستر (سربرگ دوقسمتی)", album: "🖼️ آلبوم تصاویر" },
+          ps: { lbl: "📰 د خبر د ښودنې بڼه (انځورونه او متن)", auto: "✨ هوښیار اتومات (وړاندیز شوی)", report: "📰 اداریاتي راپور", event: "📌 غونډه / پوسټر (وېشل شوې سرلیکه)", album: "🖼️ د انځورونو البوم" }
+        };
+        const L = LAY9[lang] || LAY9.nb;
+        const curLay = newsDraft.layoutMode || "auto";
+        return `
+          <div class="form-group adm-news-layout-wrap">
+            <label for="adm-news-layout-sel">${escapeHtml(L.lbl)}</label>
+            <select id="adm-news-layout-sel" class="form-control">
+              <option value="auto" ${curLay === "auto" ? "selected" : ""}>${escapeHtml(L.auto)}</option>
+              <option value="report" ${curLay === "report" ? "selected" : ""}>${escapeHtml(L.report)}</option>
+              <option value="event" ${curLay === "event" ? "selected" : ""}>${escapeHtml(L.event)}</option>
+              <option value="album" ${curLay === "album" ? "selected" : ""}>${escapeHtml(L.album)}</option>
+            </select>
+          </div>`;
+      })()}
+
       <div class="form-grid-2">
         <div class="form-group">
           <label>${escapeHtml(tAdm("lblCoverImg"))}</label>
@@ -1116,19 +1146,95 @@
     function renderInlinePreview() {
       const wrap = document.getElementById("adm-news-inline-preview");
       if (!wrap) return;
-      wrap.innerHTML = draftInlineImgs.map((src, idx) => `
-        <div class="adm-u-372">
-          <img src="${escapeHtml(safeMediaUrl(src, "images/mosque-exterior.jpg"))}" class="adm-u-373" />
-          <code class="adm-u-374">[IMG${idx + 1}]</code>
-          <button type="button" class="btn btn-danger btn-sm adm-rem-inline adm-u-375" data-idx="${idx}">&times;</button>
-        </div>
-      `).join("");
+      const PM9 = {
+        nb: { auto: "Auto", wide: "Bred", side: "Side", center: "Midt", small: "Liten", capPh: "Bildetekst (valgfritt)..." },
+        en: { auto: "Auto", wide: "Wide", side: "Side", center: "Center", small: "Small", capPh: "Photo caption (optional)..." },
+        ar: { auto: "تلقائي", wide: "عريض", side: "جانبي", center: "وسطي", small: "مصغّر", capPh: "تعليق تحت الصورة (اختياري)..." },
+        so: { auto: "Auto", wide: "Ballaaran", side: "Dhinac", center: "Dhexda", small: "Yar", capPh: "Sharaxaad sawir (ikhtiyaari)..." },
+        tr: { auto: "Oto", wide: "Geniş", side: "Yan", center: "Orta", small: "Küçük", capPh: "Fotoğraf açıklaması (isteğe bağlı)..." },
+        ku: { auto: "Oto", wide: "Fireh", side: "Kêlek", center: "Navîn", small: "Biçûk", capPh: "Şîroveya wêneyê (bijarte)..." },
+        ur: { auto: "خودکار", wide: "چوڑا", side: "پہلو", center: "وسط", small: "چھوٹا", capPh: "تصویر کا عنوان (اختیاری)..." },
+        fa: { auto: "خودکار", wide: "عریض", side: "کنار متن", center: "وسط", small: "کوچک", capPh: "توضیح تصویر (اختیاری)..." },
+        ps: { auto: "اتومات", wide: "پراخ", side: "څنګ", center: "منځ", small: "کوچنی", capPh: "د انځور یادونه (اختیاري)..." }
+      };
+      const pm = PM9[lang] || PM9.nb;
+      const getActiveBodyEl = () => box.querySelector(`.adm-news-body[data-lang="${lang}"]`);
+      const parseMarkerInBody = (num) => {
+        const bEl = getActiveBodyEl();
+        const val = (bEl && bEl.value) || (newsDraft.body && newsDraft.body[lang]) || "";
+        const reM = new RegExp(`\\[IMG${num}(?::(auto|wide|side|center|small))?(?:\\|([^\\]]*))?\\]`, "i");
+        const m = val.match(reM);
+        return { mode: (m && m[1] ? m[1].toLowerCase() : "auto"), cap: (m && m[2] ? m[2].trim() : "") };
+      };
+      const setMarkerInBody = (num, mode, cap) => {
+        const bEl = getActiveBodyEl();
+        if (!bEl) return;
+        const cleanCap = String(cap || "").replace(/[\]\r\n]+/g, " ").trim();
+        const modeSeg = (mode && mode !== "auto") ? `:${mode}` : "";
+        const capSeg = cleanCap ? `|${cleanCap}` : "";
+        const newTok = `[IMG${num}${modeSeg}${capSeg}]`;
+        const reM = new RegExp(`\\[IMG${num}(?::[a-z]+)?(?:\\|[^\\]]*)?\\]`, "i");
+        if (reM.test(bEl.value)) {
+          bEl.value = bEl.value.replace(reM, newTok);
+        } else {
+          bEl.value = (bEl.value ? bEl.value + "\n\n" : "") + newTok;
+        }
+        newsDraft.body[lang] = bEl.value;
+        // Also propagate mode (preserving existing per-language captions) across already-populated languages
+        LANGS.forEach((lg) => {
+          if (lg === lang || !newsDraft.body[lg]) return;
+          const reO = new RegExp(`\\[IMG${num}(?::[a-z]+)?(?:\\|([^\\]]*))?\\]`, "i");
+          if (reO.test(newsDraft.body[lg])) {
+            newsDraft.body[lg] = newsDraft.body[lg].replace(reO, (_, exCap) => {
+              const keepC = exCap ? `|${String(exCap).trim()}` : "";
+              return `[IMG${num}${modeSeg}${keepC}]`;
+            });
+            const oEl = box.querySelector(`.adm-news-body[data-lang="${lg}"]`);
+            if (oEl) oEl.value = newsDraft.body[lg];
+          }
+        });
+      };
+
+      wrap.innerHTML = draftInlineImgs.map((src, idx) => {
+        const num = idx + 1;
+        const cur = parseMarkerInBody(num);
+        const curTok = `[IMG${num}${cur.mode !== "auto" ? ":" + cur.mode : ""}]`;
+        const modes = [["auto", pm.auto], ["wide", pm.wide], ["side", pm.side], ["center", pm.center], ["small", pm.small]];
+        return `
+        <div class="adm-u-372 adm-inline-card">
+          <div class="adm-inline-top">
+            <img src="${escapeHtml(safeMediaUrl(src, "images/mosque-exterior.jpg"))}" class="adm-u-373" alt="" />
+            <code class="adm-u-374">${escapeHtml(curTok)}</code>
+            <button type="button" class="btn btn-danger btn-sm adm-rem-inline adm-u-375" data-idx="${idx}">&times;</button>
+          </div>
+          <div class="adm-inline-modes" role="group">
+            ${modes.map(([mk, ml]) => `<button type="button" class="adm-inline-mode-btn${cur.mode === mk ? " is-active" : ""}" data-inl-num="${num}" data-inl-mode="${mk}">${escapeHtml(ml)}</button>`).join("")}
+          </div>
+          <input type="text" class="form-control adm-inline-cap-inp" data-inl-cap-num="${num}" value="${escapeHtml(cur.cap)}" placeholder="${escapeHtml(pm.capPh)}" maxlength="120" />
+        </div>`;
+      }).join("");
       wrap.querySelectorAll(".adm-rem-inline").forEach(btn => {
         btn.addEventListener("click", () => {
           const i = Number(btn.dataset.idx);
           draftInlineImgs.splice(i, 1);
           draftInlineCleanFlags.splice(i, 1);
           renderInlinePreview();
+        });
+      });
+      wrap.querySelectorAll(".adm-inline-mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const num = Number(btn.dataset.inlNum);
+          const mode = btn.dataset.inlMode || "auto";
+          const capInp = wrap.querySelector(`.adm-inline-cap-inp[data-inl-cap-num="${num}"]`);
+          setMarkerInBody(num, mode, capInp ? capInp.value : "");
+          renderInlinePreview();
+        });
+      });
+      wrap.querySelectorAll(".adm-inline-cap-inp").forEach(inp => {
+        inp.addEventListener("change", () => {
+          const num = Number(inp.dataset.inlCapNum);
+          const cur = parseMarkerInBody(num);
+          setMarkerInBody(num, cur.mode, inp.value);
         });
       });
     }
@@ -1180,7 +1286,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=12.78" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=12.79" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -1196,6 +1302,8 @@
     if (dateEl) dateEl.addEventListener("change", () => { newsDraft.date = dateEl.value; });
     if (stSelEl) stSelEl.addEventListener("change", () => { newsDraft.status = stSelEl.value; });
     if (pubAtEl) pubAtEl.addEventListener("change", () => { newsDraft.publishAt = pubAtEl.value; });
+    const laySelEl = document.getElementById("adm-news-layout-sel");
+    if (laySelEl) laySelEl.addEventListener("change", () => { newsDraft.layoutMode = laySelEl.value || "auto"; });
     box.querySelectorAll(".adm-news-title").forEach(el => {
       el.addEventListener("input", () => { newsDraft.title[el.dataset.lang] = el.value; updateNewsLangReadiness(); });
     });
@@ -1409,6 +1517,7 @@
           image: draftCoverImg || "images/mosque-exterior.jpg",
           cleanWatermark: draftCoverImg ? draftCoverClean : true,
           hideHeroTitle: Boolean(newsDraft.hideHeroTitle),
+          layoutMode: ["auto", "report", "event", "album"].includes(String(newsDraft.layoutMode || "")) ? String(newsDraft.layoutMode) : "auto",
           inlineImages: [...draftInlineImgs],
           inlineCleanFlags: [...draftInlineCleanFlags],
           pdfUrl: draftPdfUrl,
@@ -2016,7 +2125,7 @@
       return `
       <div class="gallery-card ${(p.visible === false || isHiddenByNews) ? "adm-gal-dim" : ""} ${editingGalleryPhotoId === p.id ? "adm-gal-editing" : ""}">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=12.78"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=12.79"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption adm-u-382">
@@ -2051,7 +2160,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div class="adm-u-390">
-          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.78" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.79" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -2068,7 +2177,7 @@
         </div>
 
         <div class="adm-u-392">
-          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.78" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.79" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -2113,7 +2222,7 @@
         <div class="adm-u-045">
           <button type="button" class="btn btn-gold btn-sm" id="adm-gal-cleanup-btn">${escapeHtml(GP.cleanBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm adm-u-025" id="adm-gal-restore-btn">
-            <img src="images/icon-gallery.png?v=12.78" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+            <img src="images/icon-gallery.png?v=12.79" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
             <span>${escapeHtml(gL.restoreBtn)}</span>
           </button>
         </div>

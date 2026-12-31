@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY MULTI-PROVIDER AUTO-TRANSLATE ENGINE (v12.78)
+   NOR KULTURSENTER HARSTAD — LAZY MULTI-PROVIDER AUTO-TRANSLATE ENGINE (v12.79)
    - Loaded strictly on-demand (0 KB initial mobile boot!)
    - Providers: 1) Google Translate (gtx) -> 2) MyMemory -> 3) Lingva
    ========================================================================== */
@@ -195,14 +195,24 @@
     const fromCode = API_LANG_MAP[effectiveSrc] || "en";
     const toCode = API_LANG_MAP[targetLang] || "en";
 
-    // Split around [IMG1], [IMG2], ... tokens so inline image markers are NEVER altered
-    const segments = txt.split(/(\[IMG\d+\])/gi);
+    // Split around [IMG1], [IMG1:wide], [IMG1:side|Caption] tokens so inline image markers are NEVER altered
+    const segments = txt.split(/(\[IMG\d+(?::[a-z]+)?(?:\|[^\]]*)?\])/gi);
     let allOk = true;
     const outSegments = [];
     for (const seg of segments) {
       if (!seg) continue;
-      if (/^\[IMG\d+\]$/i.test(seg)) {
-        outSegments.push(seg.toUpperCase());
+      const imgTok = seg.match(/^\[IMG(\d+)(?::([a-z]+))?(?:\|([^\]]*))?\]$/i);
+      if (imgTok) {
+        const numPart = imgTok[1];
+        const modePart = imgTok[2] ? `:${imgTok[2].toLowerCase()}` : "";
+        const rawCap = (imgTok[3] || "").trim();
+        if (rawCap && (!deadlineAt || Date.now() < deadlineAt)) {
+          const resCap = await translateChunkResilient(rawCap, fromCode, toCode, deadlineAt);
+          if (!resCap.ok) allOk = false;
+          outSegments.push(`[IMG${numPart}${modePart}|${String(resCap.text || rawCap).replace(/[\]\r\n]+/g, " ").trim()}]`);
+        } else {
+          outSegments.push(`[IMG${numPart}${modePart}${rawCap ? "|" + rawCap : ""}]`);
+        }
         continue;
       }
       if (!seg.trim()) {
