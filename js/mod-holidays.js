@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY HOLIDAYS & SCHOOL CALENDAR MODAL (v12.60)
+   NOR KULTURSENTER HARSTAD — LAZY HOLIDAYS & SCHOOL CALENDAR MODAL (v12.61)
    - Loaded strictly on-demand when opening Holidays modal (0 KB boot)
    ========================================================================== */
 (function () {
@@ -70,7 +70,7 @@
     if (todayHits.length) {
       highlightBanner = `
         <div class="alert-box alert-success nks-p-012">
-          🎉 ${todayHits.map(h => `${h.kind === "norway" ? ui.todayNo : (h.kind === "eid" ? ui.todayEid : (h.kind === "school" ? ui.todaySch : ui.todayIsl))} <strong>${U.escapeHtml(formatHolidayDisplayName(h, B.getLang()))}</strong>`).join(" • ")}
+          🎉 ${todayHits.map(h => `${h.kind === "norway" ? '<img src="images/icon-no-emblem-3d.webp?v=12.61" class="nks-ico-no-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> ' + U.escapeHtml(ui.todayNo) : U.escapeHtml(h.kind === "eid" ? ui.todayEid : (h.kind === "school" ? ui.todaySch : ui.todayIsl))} <strong>${U.escapeHtml(formatHolidayDisplayName(h, B.getLang()))}</strong>`).join(" • ")}
         </div>`;
     } else if (nextOverall) {
       const dLeft = diffIsoDays(todayIso, nextOverall.iso);
@@ -89,7 +89,7 @@
     const filterPillsHtml = `
       <div class="filter-pills nks-u-07" id="holidays-filter-pills">
         <button type="button" class="filter-pill ${B.getHolidaysFilter() === "all" ? "active" : ""}" data-hol-filter="all">${U.escapeHtml(ui.filterAll)} (${countBase.length})</button>
-        <button type="button" class="filter-pill ${B.getHolidaysFilter() === "norway" ? "active" : ""}" data-hol-filter="norway">${U.escapeHtml(ui.filterNo)} (${noCount})</button>
+        <button type="button" class="filter-pill ${B.getHolidaysFilter() === "norway" ? "active" : ""}" data-hol-filter="norway"><img src="images/icon-no-emblem-3d.webp?v=12.61" class="nks-ico-no-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> <span>${U.escapeHtml(ui.filterNo)} (${noCount})</span></button>
         <button type="button" class="filter-pill ${B.getHolidaysFilter() === "school" ? "active" : ""}" data-hol-filter="school">${U.escapeHtml(ui.filterSch)} (${schCount})</button>
         <button type="button" class="filter-pill ${B.getHolidaysFilter() === "islamic" ? "active" : ""}" data-hol-filter="islamic">${U.escapeHtml(ui.filterIsl)} (${islCount})</button>
         <button type="button" class="filter-pill hol-toggle-upcoming ${B.getHolidaysUpcoming() ? "active" : ""}" id="btn-hol-toggle-upcoming">${U.escapeHtml(ui.upcomingOnly)}</button>
@@ -116,7 +116,7 @@
       const isNext = !isToday && h.iso === nextInViewIso;
       const rowCls = isToday ? "hol-row-today" : (isNext ? "hol-row-next" : (isPast ? "hol-row-past" : ""));
       const tagHtml = h.kind === "norway"
-        ? `<span class="hol-badge-no">${U.escapeHtml(ui.tagNo)}</span>`
+        ? `<span class="hol-badge-no"><img src="images/icon-no-emblem-3d.webp?v=12.61" class="nks-ico-no-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> <span>${U.escapeHtml(ui.tagNo)}</span></span>`
         : (h.kind === "eid"
             ? `<span class="hol-badge-eid">${U.escapeHtml(ui.tagEid)}</span>`
             : (h.kind === "school"
