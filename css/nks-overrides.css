@@ -2005,7 +2005,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 
 
 /* ==========================================================================
-   v12.52 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
+   v12.53 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
    1. Desktop Quick-Icons placed cleanly inside .hero-right-col below #wisdom-card
    2. Enlarged Mobile Quick-Icons (56px), inline button icons (20px) & 2-col layout
    3. Greeting Studio Mobile Fix (flex-wrap, 3-col cards, fullscreen btn below frame)
@@ -2265,7 +2265,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.52 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
+/* v12.53 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
 .nks-utility-strip-wrap.is-in-hero-col {
   width: 100% !important;
   padding: 6px 0 0 !important;
@@ -2300,7 +2300,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.52 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
+/* v12.53 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
 .nks-prose-block{font-size:0.95rem;line-height:1.8;text-align:start}
 .nks-mp-isl{background:#ecfdf5;font-weight:800}
 .nks-mp-fri{background:#fdf6e7;font-weight:800}
@@ -2608,7 +2608,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 @keyframes nksJumpPulse{0%{box-shadow:inset 0 0 0 3px #d4a84e}100%{box-shadow:inset 0 0 0 0 transparent}}
 @keyframes nksDuaFadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 
-/* v12.52 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
+/* v12.53 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
 html[data-theme="dark"] .nks-p-161 {
   background: linear-gradient(145deg, #132d48 0%, #0f243b 100%) !important;
   border-color: #e3b963 !important;
@@ -2657,7 +2657,7 @@ html[data-theme="dark"] textarea::placeholder {
   }
 }
 
-/* v12.52 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
+/* v12.53 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
 .nks-print-size-dlg { max-width: 440px; }
 .nks-ps-sub { margin: 2px 0 12px; font-size: 0.84rem; color: #475569; text-align: center; }
 .nks-ps-thumb-row { display: flex; justify-content: center; margin-bottom: 12px; }
@@ -2678,7 +2678,7 @@ html[data-theme="dark"] .nks-ps-opt-copy strong { color: var(--dk-acc, #f6dc9b) 
 html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc) !important; }
 
 /* ==========================================================================
-   v12.52 LUXURY 3D METALLIC HOMEPAGE UI ICONS, 3D WEATHER & STUDIO EMBLEM PICKER
+   v12.53 LUXURY 3D METALLIC HOMEPAGE UI ICONS, 3D WEATHER & STUDIO EMBLEM PICKER
      ========================================================================== */
   .nks-ico-3d-ui {
     display: inline-block !important;
@@ -2731,7 +2731,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
 }
 
 
-/* v12.52 Gold Metallic Bezel on Realistic Moon Phase + Inline Weather Chip SVGs + Unified PNG Button Flex */
+/* v12.53 Gold Metallic Bezel on Realistic Moon Phase + Inline Weather Chip SVGs + Unified PNG Button Flex */
 .pcs-moon-photo {
   border-radius: 50% !important;
   border: 1.6px solid rgba(236, 198, 114, 0.92) !important;
