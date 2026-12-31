@@ -573,10 +573,7 @@ html[data-theme="dark"] .ig-hero-card,html[data-theme="dark"] .ig-stepper-card,h
 html[data-theme="dark"] .alert-box.alert-info{background:#112942!important;color:#dbeafe!important;border-color:#2b4e73!important}
 html[data-theme="dark"] .alert-box.alert-warn{background:#2b2110!important;color:#fde68a!important;border-color:#7a520b!important}
 html[data-theme="dark"] .site-footer{background:#061220!important;border-top:1px solid #1e3a59!important}
-@media (max-width:680px){#bylaws-cat-filters,#archive-news-filters,#modal-harstad-guide .admin-tabs,#modal-deals .admin-tabs,.ig-switch-pills{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;gap:6px!important;padding-bottom:4px!important}
-#bylaws-cat-filters::-webkit-scrollbar,#archive-news-filters::-webkit-scrollbar,#modal-harstad-guide .admin-tabs::-webkit-scrollbar,#modal-deals .admin-tabs::-webkit-scrollbar,.ig-switch-pills::-webkit-scrollbar{display:none!important}
-#bylaws-cat-filters > button,#archive-news-filters > button,#modal-harstad-guide .admin-tabs > button,#modal-deals .admin-tabs > button,.ig-switch-pills > button{flex:0 0 auto!important;white-space:nowrap!important}
-.ig-topbar{gap:6px!important;padding-bottom:8px!important}
+@media (max-width:680px){.ig-topbar{gap:6px!important;padding-bottom:8px!important}
 .ig-stepper-card{scroll-margin-top:8px}}
 html[data-theme="dark"] #qibla-live-status{color:#6ee7b7!important}
 .modal-backdrop.is-cms-preview{z-index:2600!important}
@@ -826,7 +823,7 @@ html[data-theme="dark"] .nks-mob-sticky-prayer{background:var(--dk-ticker)!impor
 .site-footer > .container{padding-top:16px!important}
 #set-ram-icon-picker{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important}
 @media (max-width:540px){
-#set-ram-icon-picker{display:flex!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;gap:6px!important;padding-bottom:4px!important}
+#set-ram-icon-picker{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;overflow-x:visible!important;gap:5px!important}
 }
 .ram-nowrap-tok{display:inline-block;white-space:nowrap}
 .ram-col-wday{white-space:nowrap!important}
@@ -969,7 +966,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 }
 
 /* ==========================================================================
-   v12.75 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
+   v12.76 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
    1. Desktop Quick-Icons placed cleanly inside .hero-right-col below #wisdom-card
    2. Enlarged Mobile Quick-Icons (56px), inline button icons (20px) & 2-col layout
    3. Greeting Studio Mobile Fix (flex-wrap, 3-col cards, fullscreen btn below frame)
@@ -1229,7 +1226,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.75 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
+/* v12.76 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
 .nks-utility-strip-wrap.is-in-hero-col {
   width: 100% !important;
   padding: 6px 0 0 !important;
@@ -1264,7 +1261,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.75 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
+/* v12.76 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
 .nks-prose-block{font-size:0.95rem;line-height:1.8;text-align:start}
 .nks-mp-isl{background:#ecfdf5;font-weight:800}
 .nks-mp-fri{background:#fdf6e7;font-weight:800}
@@ -1573,7 +1570,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 @keyframes nksDuaFadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 
 @layer nks-overrides {
-/* v12.75 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
+/* v12.76 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
 html[data-theme="dark"] .nks-p-161 {
   background: linear-gradient(145deg, #132d48 0%, #0f243b 100%) !important;
   border-color: #e3b963 !important;
@@ -1606,23 +1603,9 @@ html[data-theme="dark"] textarea::placeholder {
   color: #a8bdd4 !important;
   opacity: 1;
 }
-@media (max-width: 480px) {
-  .filter-pills,
-  .mq-tabs-bar,
-  .gs-hscroll-row {
-    padding-inline-end: 22px;
-    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
-    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
-  }
-  html[dir="rtl"] .filter-pills,
-  html[dir="rtl"] .mq-tabs-bar,
-  html[dir="rtl"] .gs-hscroll-row {
-    -webkit-mask-image: linear-gradient(to left, #000 88%, transparent 100%);
-    mask-image: linear-gradient(to left, #000 88%, transparent 100%);
-  }
-}
+/* v12.76: Edge-fade mask removed — all mobile button/tab/filter bars wrap cleanly with zero hidden items */
 
-/* v12.75 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
+/* v12.76 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
 .nks-print-size-dlg { max-width: 440px; }
 .nks-ps-sub { margin: 2px 0 12px; font-size: 0.84rem; color: #475569; text-align: center; }
 .nks-ps-thumb-row { display: flex; justify-content: center; margin-bottom: 12px; }
@@ -1643,7 +1626,7 @@ html[data-theme="dark"] .nks-ps-opt-copy strong { color: var(--dk-acc, #f6dc9b) 
 html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc) !important; }
 
 /* ==========================================================================
-   v12.75 LUXURY 3D METALLIC HOMEPAGE UI ICONS, 3D WEATHER & STUDIO EMBLEM PICKER
+   v12.76 LUXURY 3D METALLIC HOMEPAGE UI ICONS, 3D WEATHER & STUDIO EMBLEM PICKER
      ========================================================================== */
   .nks-ico-3d-ui {
     display: inline-block !important;
@@ -1696,7 +1679,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
 }
 
 
-/* v12.75 Gold Metallic Bezel on Realistic Moon Phase + Inline Weather Chip SVGs + Unified PNG Button Flex */
+/* v12.76 Gold Metallic Bezel on Realistic Moon Phase + Inline Weather Chip SVGs + Unified PNG Button Flex */
 .pcs-moon-photo {
   border-radius: 50% !important;
   border: 1.6px solid rgba(236, 198, 114, 0.92) !important;
@@ -1709,7 +1692,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
 .btn-occasion-png { display: inline-flex; align-items: center; gap: 5px; }
 
 /* ==========================================================================
-   v12.75 EXPERT SITE-WIDE BUTTON & ICON ALIGNMENT SYSTEM (Desktop + Mobile)
+   v12.76 EXPERT SITE-WIDE BUTTON & ICON ALIGNMENT SYSTEM (Desktop + Mobile)
    1. Fixes Monthly Plan button text crushed by #btn-prayer-today-png on mobile
    2. Symmetrical Prayer Card rows (Share Row, Adhan Bar, Astronomy/TV, Holiday)
    3. Unified Header, Wisdom, Occasions, News, Footer & Mobile Dock buttons
@@ -2027,7 +2010,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
 }
 
 /* ==========================================================================
-   v12.75 ACCEPTED PROPOSALS:
+   v12.76 ACCEPTED PROPOSALS:
    1. Crisp 1-line Short Label on Monthly Plan button for narrow phones (<= 420px)
    2. Unified Symmetrical 40px Modal Header Action Buttons on Mobile (<= 680px)
    ========================================================================== */
@@ -2078,7 +2061,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
   }
 }
 
-  /* v12.75 3D Metallic Norwegian Emblem Inline Badge & Filter Alignment (RTL + LTR) */
+  /* v12.76 3D Metallic Norwegian Emblem Inline Badge & Filter Alignment (RTL + LTR) */
   .nks-ico-no-3d,
   .nks-ico-hol-3d {
     display: inline-block !important;
@@ -2112,7 +2095,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
     vertical-align: middle !important;
   }
 
-  /* v12.75 Root-Cause iOS 26 PWA Zero-Fog Fixed Mobile Header, Dynamic color-scheme & Anti-Zoom Polish */
+  /* v12.76 Root-Cause iOS 26 PWA Zero-Fog Fixed Mobile Header, Dynamic color-scheme & Anti-Zoom Polish */
   html {
     color-scheme: dark;
     background-color: var(--nks-status-bg, #0b2239);
@@ -2165,7 +2148,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
     }
   }
 
-  /* v12.75 Accepted Proposals (#1 Dock Sync, #2 Anchor Scroll Clearance) + Mobile GPU/Paint Acceleration */
+  /* v12.76 Accepted Proposals (#1 Dock Sync, #2 Anchor Scroll Clearance) + Mobile GPU/Paint Acceleration */
   #prayer-card,
   .prayer-card,
   #news-section,
@@ -2200,7 +2183,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
     }
   }
 
-  /* v12.75 Off-Screen GPU Animation Suspension (IntersectionObserver battery saver) */
+  /* v12.76 Off-Screen GPU Animation Suspension (IntersectionObserver battery saver) */
   .nks-anim-paused,
   .nks-anim-paused *,
   .nks-anim-paused::before,
@@ -2210,7 +2193,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
     animation-play-state: paused !important;
   }
 
-  /* v12.75 Mobile Hero Carousel Arrow Clearance (Fixes '<' overlap with Generelt pill) + Instant SW Update Banner */
+  /* v12.76 Mobile Hero Carousel Arrow Clearance (Fixes '<' overlap with Generelt pill) + Instant SW Update Banner */
   @media (max-width: 680px) {
     #hero-carousel .carousel-nav-btn {
       top: 34% !important;
@@ -2278,7 +2261,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
     cursor: pointer;
   }
 
-  /* v12.75 Native-Feel Mobile PWA Pull-to-Refresh Indicator (WCAG 2.2 AAA 15.55:1) */
+  /* v12.76 Native-Feel Mobile PWA Pull-to-Refresh Indicator (WCAG 2.2 AAA 15.55:1) */
   .nks-ptr-pill {
     position: fixed;
     top: calc(64px + env(safe-area-inset-top, 0px));
@@ -2318,7 +2301,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
     .nks-ptr-pill { display: none !important; }
   }
 
-  /* v12.75 Root-Cause Fix: Mobile Modal Top Safe-Area Clearance (Works even on cached iOS 26 PWA icons!) + AAA Close Button */
+  /* v12.76 Root-Cause Fix: Mobile Modal Top Safe-Area Clearance (Works even on cached iOS 26 PWA icons!) + AAA Close Button */
   @media (max-width: 768px) {
     .modal-backdrop {
       backdrop-filter: none !important;
@@ -2369,7 +2352,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
     }
   }
 
-  /* v12.75 All-Sections Mobile Audit Fixes: Scrollable Mobile Nav, Compact Greetings Modal Head & Dock-Clear Toasts */
+  /* v12.76 All-Sections Mobile Audit Fixes: Scrollable Mobile Nav, Compact Greetings Modal Head & Dock-Clear Toasts */
   @media (max-width: 960px) {
     .main-nav.open {
       max-height: calc(100dvh - 60px - env(safe-area-inset-top, 0px)) !important;
@@ -2414,7 +2397,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
     }
   }
 
-  /* v12.75 Native iOS Sheet Grab-Handle & Swipe-Down Feedback on Mobile Visitor Modals (Admin Panel Excluded) */
+  /* v12.76 Native iOS Sheet Grab-Handle & Swipe-Down Feedback on Mobile Visitor Modals (Admin Panel Excluded) */
   @media (max-width: 768px) {
     .modal-backdrop:not(#modal-admin-panel) .modal-head {
       padding-top: 15px !important;
@@ -2452,5 +2435,49 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
   }
   @media print {
     .modal-head::before { display: none !important; }
+  }
+
+  /* v12.76 Smart Adaptive Mobile Button Deck — Homepage & Universal Filter Chip Matrix (0 Hidden Side-Scroll Buttons!) */
+  @media (max-width: 680px) {
+    .filter-pills,
+    #home-news-filters,
+    #archive-news-filters,
+    #greetings-home-filters,
+    #bylaws-cat-filters,
+    #holidays-filter-pills,
+    .ig-switch-pills,
+    .adm-stats-subtabs,
+    .adm-set-nav-pills,
+    .rec-amt-pills,
+    .fx-conv-presets {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      overflow-x: visible !important;
+      gap: 6px !important;
+      padding-inline-end: 0 !important;
+      -webkit-mask-image: none !important;
+      mask-image: none !important;
+    }
+    .filter-pills > .filter-pill,
+    #home-news-filters > button,
+    #archive-news-filters > button,
+    #greetings-home-filters > button,
+    #bylaws-cat-filters > button,
+    #holidays-filter-pills > button,
+    .ig-switch-pills > button,
+    .adm-stats-subtabs > button,
+    .adm-set-nav-pills > button,
+    .rec-amt-pills > button,
+    .fx-conv-presets > button {
+      flex: 1 1 auto !important;
+      min-height: 40px !important;
+      height: auto !important;
+      padding: 7px 11px !important;
+      white-space: normal !important;
+      text-align: center !important;
+      justify-content: center !important;
+      line-height: 1.24 !important;
+      font-size: 0.8rem !important;
+    }
   }
 }

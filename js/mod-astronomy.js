@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY ASTRONOMY, 3D GOLD SUN, REAL MOON & LIVE AURORA (v12.75)
+   NOR KULTURSENTER HARSTAD — LAZY ASTRONOMY, 3D GOLD SUN, REAL MOON & LIVE AURORA (v12.76)
    - Loaded strictly on-demand (0 KB initial boot)
    - Panel 1: Interactive Harstad (68.8° N) Sun Arc with sculpted 3D Gold Sun + 24h scrubber
    - Panel 2: Photorealistic telescopic lunar phases (images/moon-phase-0..7.webp)
@@ -10,7 +10,7 @@
   const B = window.__NKS_APP_BRIDGE;
   if (!B) return;
   const { U } = B;
-  const VER = "12.75";
+  const VER = "12.76";
 
   const ASTRO_I18N = {
     nb: {
