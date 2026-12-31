@@ -1,24 +1,24 @@
-/* Nor Kultursenter — Offline-Resilient PWA Service Worker (v12.59) */
-const CACHE_NAME = "nks-harstad-v12-59";
+/* Nor Kultursenter — Offline-Resilient PWA Service Worker (v12.60) */
+const CACHE_NAME = "nks-harstad-v12-60";
 const NAV_TIMEOUT_MS = 3500;
 const MAX_RUNTIME_ENTRIES = 80;
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json?v=12.59",
-  "./css/styles.css?v=12.59",
-  "./css/nks-overrides.css?v=12.59",
-  "./js/boot-init.js?v=12.59",
-  "./js/translations.js?v=12.59",
-  "./js/tawkit-engine.js?v=12.59",
-  "./js/site-data.js?v=12.59",
-  "./js/auth-admin.js?v=12.59",
-  "./js/responsive-media.js?v=12.59",
-  "./js/app.js?v=12.59",
-  "./js/firebase-sync.js?v=12.59",
-  "./images/logo-main.png?v=12.59",
-  "./fonts/nks-arabic-regular.woff2?v=12.59",
-  "./fonts/nks-latin-regular.woff2?v=12.59"
+  "./manifest.json?v=12.60",
+  "./css/styles.css?v=12.60",
+  "./css/nks-overrides.css?v=12.60",
+  "./js/boot-init.js?v=12.60",
+  "./js/translations.js?v=12.60",
+  "./js/tawkit-engine.js?v=12.60",
+  "./js/site-data.js?v=12.60",
+  "./js/auth-admin.js?v=12.60",
+  "./js/responsive-media.js?v=12.60",
+  "./js/app.js?v=12.60",
+  "./js/firebase-sync.js?v=12.60",
+  "./images/logo-main.png?v=12.60",
+  "./fonts/nks-arabic-regular.woff2?v=12.60",
+  "./fonts/nks-latin-regular.woff2?v=12.60"
 ];
 
 function offlineResponse() {
