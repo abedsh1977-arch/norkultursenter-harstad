@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER — LAZY ADMIN MODULE: DISPLAY CONTROL & RBAC USERS (v12.62)
+   NOR KULTURSENTER — LAZY ADMIN MODULE: DISPLAY CONTROL & RBAC USERS (v12.63)
    Tabs: adm-display, adm-users
    ========================================================================== */
 (function () {
@@ -568,15 +568,15 @@
           <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="holidays" data-val="0">${escapeHtml(L.btnNone)}</button>
         </div>
         <div class="vis-check-grid">
-          ${pill('data-v-holcat="norway"', vis.holidays.norway !== false, '<img src="images/icon-no-emblem-3d.webp?v=12.62" class="nks-ico-no-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> ' + escapeHtml(L.holCatNo))}
-          ${pill('data-v-holcat="school"', vis.holidays.school !== false, '<img src="images/icon-kids-edu.png?v=12.62" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> ' + escapeHtml(L.holCatSch))}
-          ${pill('data-v-holcat="islamic"', vis.holidays.islamic !== false, '<img src="images/ramadan-icon-3.webp?v=12.62" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> ' + escapeHtml(L.holCatIsl))}
+          ${pill('data-v-holcat="norway"', vis.holidays.norway !== false, '<img src="images/icon-no-emblem-3d.webp?v=12.63" class="nks-ico-no-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> ' + escapeHtml(L.holCatNo))}
+          ${pill('data-v-holcat="school"', vis.holidays.school !== false, '<img src="images/icon-kids-edu.png?v=12.63" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> ' + escapeHtml(L.holCatSch))}
+          ${pill('data-v-holcat="islamic"', vis.holidays.islamic !== false, '<img src="images/ramadan-icon-3.webp?v=12.63" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> ' + escapeHtml(L.holCatIsl))}
         </div>
         ${holCatalog.length ? `
           <div class="adm-u-168">${escapeHtml(L.holItemsSub)}</div>
           <div class="vis-check-grid">
             ${holCatalog.map(h => {
-              const icon = h.kind === "norway" ? '<img src="images/icon-no-emblem-3d.webp?v=12.62" class="nks-ico-no-3d nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : (h.kind === "school" ? '<img src="images/icon-kids-edu.png?v=12.62" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : (h.kind === "eid" ? '<img src="images/icon-mosque.png?v=12.62" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : '<img src="images/ramadan-icon-3.webp?v=12.62" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />'));
+              const icon = h.kind === "norway" ? '<img src="images/icon-no-emblem-3d.webp?v=12.63" class="nks-ico-no-3d nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : (h.kind === "school" ? '<img src="images/icon-kids-edu.png?v=12.63" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : (h.kind === "eid" ? '<img src="images/icon-mosque.png?v=12.63" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : '<img src="images/ramadan-icon-3.webp?v=12.63" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />'));
               return pill(`data-v-holkey="${escapeHtml(h.holKey)}"`, !hiddenHolSet.has(h.holKey), `${icon} ${escapeHtml(h.label)}`);
             }).join("")}
           </div>` : ""}
@@ -670,8 +670,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico adm-u-173"><img src="images/icon-member.png?v=12.62" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico adm-u-174"><img src="images/icon-dsb-shield.png?v=12.62" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico adm-u-173"><img src="images/icon-member.png?v=12.63" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico adm-u-174"><img src="images/icon-dsb-shield.png?v=12.63" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div class="adm-u-170">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}
