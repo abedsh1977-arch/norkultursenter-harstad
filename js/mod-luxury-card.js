@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY LUXURY GREETING/CONDOLENCE CARD ENGINE (v12.79)
+   NOR KULTURSENTER HARSTAD — LAZY LUXURY GREETING/CONDOLENCE CARD ENGINE (v12.80)
    - Loaded strictly on-demand when exporting/sharing a card (0 KB initial boot)
    ========================================================================== */
 (function () {
@@ -8,7 +8,7 @@
   const isolateLtrTokens = U.isolateLtrTokens || ((s) => String(s || ""));
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
 
-  /* v12.79 Principal: Unified Luxury Greeting/Condolence Card Renderer + Quick Preview + Weak-Network Compression */
+  /* v12.80 Principal: Unified Luxury Greeting/Condolence Card Renderer + Quick Preview + Weak-Network Compression */
   const NKS_CARD_PREVIEW_UI_9 = {
     nb: { previewTitle: "Forhåndsvisning av kort", send: "📤 Send / Del kort", cancel: "Avbryt", saved: "✅ Kortet er klart!" },
     en: { previewTitle: "Card Quick Preview", send: "📤 Send / Share Card", cancel: "Cancel", saved: "✅ Card ready!" },
@@ -111,6 +111,7 @@
   async function _nksRenderLuxuryCardCanvas(opts) {
     const isCond = Boolean(opts && opts.isCond);
     const isEid = Boolean(opts && opts.isEid);
+    const isNews = Boolean(opts && opts.isNews);
     const lang = String((opts && opts.lang) || document.documentElement.lang || "nb");
     const isRtl = typeof (opts && opts.isRtl) === "boolean" ? opts.isRtl : RTL_LANGS.has(lang);
     const titleStr = String((opts && opts.title) || "");
@@ -118,7 +119,7 @@
     const badge = String((opts && opts.badge) || "").replace(/^[\s\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+/u, "").trim();
     const condLine = String((opts && opts.condLine) || "");
     const dateStr = String((opts && opts.date) || "");
-    const logoUrl = String((opts && opts.logoUrl) || "images/logo-main.png?v=12.79");
+    const logoUrl = String((opts && opts.logoUrl) || "images/logo-main.png?v=12.80");
     const brandName = String((opts && opts.brandName) || "Nor Kultursenter");
 
     if (document.fonts && document.fonts.ready) {
@@ -136,14 +137,14 @@
     const bg = ctx.createLinearGradient(0, 0, W, H);
     if (isCond) {
       bg.addColorStop(0, "#0f1e30"); bg.addColorStop(0.55, "#192d45"); bg.addColorStop(1, "#0b1624");
-    } else if (isEid) {
-      bg.addColorStop(0, "#091d33"); bg.addColorStop(0.5, "#12345a"); bg.addColorStop(1, "#081729");
+    } else if (isEid || isNews) {
+      bg.addColorStop(0, "#07182b"); bg.addColorStop(0.52, "#113255"); bg.addColorStop(1, "#061322");
     } else {
       bg.addColorStop(0, "#fffdf7"); bg.addColorStop(0.52, "#fbf1d8"); bg.addColorStop(1, "#f4e1b4");
     }
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
-    const isDark = isCond || isEid;
+    const isDark = isCond || isEid || isNews;
     const goldGrad = ctx.createLinearGradient(40, 40, W - 40, H - 40);
     goldGrad.addColorStop(0, "#b07d18"); goldGrad.addColorStop(0.35, "#fae49a");
     goldGrad.addColorStop(0.68, "#d49f2a"); goldGrad.addColorStop(1, "#9a6b12");
@@ -215,7 +216,7 @@
       const ph = hasPhoto ? 44 : 52;
       const pw = Math.min(560, Math.max(220, ctx.measureText(badge).width + 68));
       const px0 = (W - pw) / 2, py0 = y;
-      ctx.fillStyle = isCond ? "rgba(148, 163, 184, 0.22)" : (isEid ? "rgba(250, 228, 154, 0.18)" : "#0b2239");
+      ctx.fillStyle = isCond ? "rgba(148, 163, 184, 0.22)" : ((isEid || isNews) ? "rgba(250, 228, 154, 0.18)" : "#0b2239");
       ctx.beginPath();
       if (typeof ctx.roundRect === "function") ctx.roundRect(px0, py0, pw, ph, ph / 2);
       else ctx.rect(px0, py0, pw, ph);
@@ -337,7 +338,8 @@
     await _nksShowCardQuickPreview(canvas, opts, async (ui) => {
       const { blob, ext, mime } = await _nksCompressCardBlob(canvas);
       if (!blob) return;
-      const fname = `NKS-Harstad-${(opts && opts.isCond) ? "Condolence" : "Greeting"}-${(opts && opts.date) || "card"}.${ext}`;
+      const kindTag = (opts && opts.filePrefix) ? String(opts.filePrefix).replace(/[^A-Za-z0-9_-]+/g, "") : ((opts && opts.isCond) ? "Condolence" : "Greeting");
+      const fname = `NKS-Harstad-${kindTag}-${(opts && opts.date) || "card"}.${ext}`;
       let shared = false;
       try {
         if (typeof File !== "undefined" && navigator.share && navigator.canShare) {

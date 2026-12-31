@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY MODAL STYLESHEET (v12.79)
+   NOR KULTURSENTER HARSTAD — LAZY MODAL STYLESHEET (v12.80)
    - Loaded off critical FCP/LCP path & inserted immediately after nks-overrides.css
    - Preserves exact @layer nks-overrides cascade order before seasonal themes
    ========================================================================== */
@@ -548,7 +548,7 @@
 #modal-quran-reader .qr-toolbar{gap:5px;padding:7px 8px}
 #modal-quran-reader .qr-quick-bar,#modal-quran-reader .qr-khatmah-bar{padding:6px 8px;font-size:0.78rem}
 #modal-encyclopedia .enc-subtitle-mobile-hide{display:none!important}
-/* v12.79: Encyclopedia mode & filter bars upgraded to Smart Adaptive Button Deck below */
+/* v12.80: Encyclopedia mode & filter bars upgraded to Smart Adaptive Button Deck below */
 }
 .enc-mobile-fold{border:1px solid #d5e2ef;border-radius:12px;background:#f8fbff;margin-bottom:8px;overflow:hidden}
 .enc-mobile-fold > summary{list-style:none;cursor:pointer;padding:8px 12px;font-size:0.84rem;font-weight:800;color:#0b2239;display:flex;align-items:center;justify-content:space-between;gap:8px;user-select:none}
@@ -1046,7 +1046,7 @@ html[data-theme="dark"] .ram-a4-sheet{background:#0d1f33!important}
 #modal-greeting-studio .modal-head{padding:8px 10px!important;gap:6px!important;flex-wrap:nowrap!important}
 #modal-greeting-studio .modal-head h3{font-size:0.9rem!important;min-width:0!important;flex:1 1 auto!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 #modal-greeting-studio .gs-layout{gap:12px!important}
-/* v12.79: Greeting Studio controls & templates upgraded to full visible grids below */
+/* v12.80: Greeting Studio controls & templates upgraded to full visible grids below */
 #modal-greeting-studio .gs-preview-col{order:-1}
 #modal-greeting-studio .gs-canvas-frame{max-width:250px!important}
 }
@@ -1176,7 +1176,7 @@ html[data-theme="dark"] .adm-pure-pal-box{background:var(--dk-surf2,#132d48)!imp
 .ram-mob-quick-acts .btn,.ram-mob-view-bar .btn-sm{height:40px!important;min-height:40px!important}
 }
 
-/* v12.79 Sticky Modal Tab Bars (Dark Mode AAA + Mobile -12px Sync) & One-Handed Quran Bottom Close Button */
+/* v12.80 Sticky Modal Tab Bars (Dark Mode AAA + Mobile -12px Sync) & One-Handed Quran Bottom Close Button */
 html[data-theme="dark"] #modal-mosque .mq-tabs-bar,
 html[data-theme="dark"] #modal-encyclopedia .enc-mode-bar,
 html[data-theme="dark"] #modal-harstad-guide .admin-tabs,
@@ -1236,7 +1236,7 @@ html[data-theme="dark"] #modal-fuel .admin-tabs {
 }
 
 /* ==========================================================================
-   v12.79 SMART ADAPTIVE MOBILE BUTTON DECK (ZERO HIDDEN SIDE-SCROLL BUTTONS!)
+   v12.80 SMART ADAPTIVE MOBILE BUTTON DECK (ZERO HIDDEN SIDE-SCROLL BUTTONS!)
    Level 1: Executive Segmented 2-Col Grid Trays (Odd Last Tab Spans 100%)
    Level 2: Auto-Fill Balanced Chip Matrix (Edge-to-Edge Wrap, Zero Fade Mask)
    Level 3: Complete Visual Picker Grids (Greeting Templates, Swatches, Icons)
@@ -1428,7 +1428,7 @@ html[data-theme="dark"] .enc-mode-btn.active {
 }
 
 /* ==========================================================================
-   v12.79 EDITORIAL ARTICLE READER, SMART IMAGE-TEXT COMPOSITION,
+   v12.80 EDITORIAL ARTICLE READER, SMART IMAGE-TEXT COMPOSITION,
    BENTO PHOTO MOSAICS, SPLIT POSTER HERO & PREV/NEXT NAV (Light + Dark AAA)
    ========================================================================== */
 #article-modal-body {
@@ -1665,11 +1665,20 @@ html[data-theme="dark"] .art-lead-deck {
 
 /* Editorial Reading Column + Font Comfort Steps */
 .article-content-block.is-editorial {
-  max-width: 72ch;
+  max-width: 820px;
   margin: 0 auto;
   font-size: 1rem;
   line-height: 1.88;
   color: #1e293b;
+  word-break: normal !important;
+  hyphens: none !important;
+}
+.article-content-block.is-editorial p,
+.article-content-block.is-editorial li,
+.article-content-block.is-editorial blockquote {
+  word-break: normal !important;
+  overflow-wrap: break-word;
+  hyphens: none !important;
 }
 html[data-theme="dark"] .article-content-block.is-editorial {
   color: #e8eef5 !important;
@@ -1774,37 +1783,86 @@ html[data-theme="dark"] .art-fig-btn {
 .art-fig-small {
   width: min(100%, 42%);
 }
-@media (min-width: 720px) {
-  .art-fig-side.is-side-start {
-    float: inline-start;
-    width: 44%;
-    margin: 4px 0 14px;
-    margin-inline-end: 20px;
-  }
-  .art-fig-side.is-side-end {
-    float: inline-end;
-    width: 44%;
-    margin: 4px 0 14px;
-    margin-inline-start: 20px;
-  }
-  .art-fig-small {
-    float: inline-end;
-    width: 34%;
-    margin: 4px 0 12px;
-    margin-inline-start: 18px;
-  }
+/* v12.80 ZERO-FLOAT Editorial Story Rows (Guaranteed >= 60% text width, ZERO mid-word breaks!) */
+.art-story-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(230px, 0.86fr);
+  gap: 20px;
+  align-items: center;
+  margin: 18px auto;
+  width: 100%;
+}
+.art-story-row.is-mode-small {
+  grid-template-columns: minmax(0, 1.75fr) minmax(190px, 0.65fr);
+}
+.art-story-row.is-rev .art-story-media {
+  order: -1;
+}
+.art-story-text {
+  min-width: 0;
+}
+.art-story-text > p:last-child,
+.art-story-text > ul:last-child {
+  margin-bottom: 0;
+}
+.art-story-media {
+  margin: 0 !important;
+  width: 100% !important;
+}
+.art-story-row .art-story-media .art-fig-btn > img.inline-photo {
+  width: 100% !important;
+  height: 258px !important;
+  max-height: 280px !important;
+  object-fit: cover !important;
+  object-position: center 24% !important;
+}
+.art-story-row.is-portrait-poster .art-story-media .art-fig-btn > img.inline-photo {
+  height: auto !important;
+  max-height: 310px !important;
+  object-fit: contain !important;
+}
+.art-story-row.is-promoted-wide {
+  grid-template-columns: 1fr !important;
+  gap: 12px !important;
+}
+.art-story-row.is-promoted-wide .art-story-media {
+  order: -1 !important;
+}
+.art-story-row.is-promoted-wide .art-story-media .art-fig-btn > img.inline-photo {
+  height: auto !important;
+  max-height: 440px !important;
+  object-fit: cover !important;
 }
 @media (max-width: 719px) {
-  .art-fig-side,
+  .art-story-row,
+  .art-story-row.is-mode-small {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .art-story-row .art-story-media {
+    order: -1 !important;
+  }
+  .art-story-row .art-story-media .art-fig-btn > img.inline-photo {
+    height: auto !important;
+    max-height: 360px !important;
+  }
   .art-fig-center,
   .art-fig-small {
-    float: none !important;
     width: 100% !important;
     margin: 14px auto !important;
   }
-  .art-fig-side .art-fig-btn > img.inline-photo {
-    max-height: 440px !important;
-  }
+}
+.art-comfort-btn.is-card-btn {
+  gap: 5px;
+  padding: 0 10px;
+  background: linear-gradient(135deg, #fffdf6 0%, #fef3c7 100%);
+  border-color: #d4a84e;
+  color: #5c3904;
+}
+html[data-theme="dark"] .art-comfort-btn.is-card-btn {
+  background: linear-gradient(135deg, #2b2110 0%, #1d2d44 100%) !important;
+  border-color: #f6dc9b !important;
+  color: #fef3c7 !important;
 }
 .art-fig-cap {
   margin-top: 6px;

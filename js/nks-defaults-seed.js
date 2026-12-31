@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY STATIC DEFAULTS SEED (v12.79)
+   NOR KULTURSENTER HARSTAD — LAZY STATIC DEFAULTS SEED (v12.80)
    - Loaded strictly on-demand when opening secondary modals or Admin Panel (0 KB boot!)
    ========================================================================== */
 (function () {
