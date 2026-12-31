@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — FULL-REPO IMAGE & ASSET HYGIENE AUDITOR (v12.76)
+   NOR KULTURSENTER HARSTAD — FULL-REPO IMAGE & ASSET HYGIENE AUDITOR (v12.77)
    Zero-dependency Node.js CLI scanner for the full GitHub repository:
    1. Detects unreferenced / orphaned image files in images/ (dynamic-pattern aware)
    2. Detects legacy .jpg / .png (> 45 KB) missing responsive WebP variants in MEDIA_MAP
@@ -79,7 +79,7 @@ missingResponsive.sort((a, b) => b.bytes - a.bytes);
 oversized.sort((a, b) => b.bytes - a.bytes);
 
 const report = {
-  version: '12.76',
+  version: '12.77',
   totalImages: imgFiles.length,
   totalMB: Number((totalBytes / (1024 * 1024)).toFixed(2)),
   orphanedCount: orphaned.length,
@@ -94,7 +94,7 @@ const report = {
 if (AS_JSON) {
   console.log(JSON.stringify(report, null, 2));
 } else {
-  console.log(`NKS Repo Asset Audit (v12.76): ${report.totalImages} images (${report.totalMB} MB)`);
+  console.log(`NKS Repo Asset Audit (v12.77): ${report.totalImages} images (${report.totalMB} MB)`);
   console.log(`  Orphaned / unreferenced : ${report.orphanedCount} (${report.orphanedReclaimableKB} KB reclaimable)`);
   console.log(`  Legacy >45KB non-WebP   : ${report.missingResponsiveCount} (run: node scripts/optimize-legacy-images.mjs)`);
   console.log(`  Oversized >150KB        : ${report.oversizedCount}`);

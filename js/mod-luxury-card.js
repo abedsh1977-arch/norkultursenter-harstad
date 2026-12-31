@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY LUXURY GREETING/CONDOLENCE CARD ENGINE (v12.76)
+   NOR KULTURSENTER HARSTAD — LAZY LUXURY GREETING/CONDOLENCE CARD ENGINE (v12.77)
    - Loaded strictly on-demand when exporting/sharing a card (0 KB initial boot)
    ========================================================================== */
 (function () {
@@ -8,7 +8,7 @@
   const isolateLtrTokens = U.isolateLtrTokens || ((s) => String(s || ""));
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
 
-  /* v12.76 Principal: Unified Luxury Greeting/Condolence Card Renderer + Quick Preview + Weak-Network Compression */
+  /* v12.77 Principal: Unified Luxury Greeting/Condolence Card Renderer + Quick Preview + Weak-Network Compression */
   const NKS_CARD_PREVIEW_UI_9 = {
     nb: { previewTitle: "Forhåndsvisning av kort", send: "📤 Send / Del kort", cancel: "Avbryt", saved: "✅ Kortet er klart!" },
     en: { previewTitle: "Card Quick Preview", send: "📤 Send / Share Card", cancel: "Cancel", saved: "✅ Card ready!" },
@@ -118,7 +118,7 @@
     const badge = String((opts && opts.badge) || "").replace(/^[\s\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+/u, "").trim();
     const condLine = String((opts && opts.condLine) || "");
     const dateStr = String((opts && opts.date) || "");
-    const logoUrl = String((opts && opts.logoUrl) || "images/logo-main.png?v=12.76");
+    const logoUrl = String((opts && opts.logoUrl) || "images/logo-main.png?v=12.77");
     const brandName = String((opts && opts.brandName) || "Nor Kultursenter");
 
     if (document.fonts && document.fonts.ready) {
@@ -129,6 +129,8 @@
     const cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
     const ctx = cv.getContext("2d");
+    ctx.imageSmoothingEnabled = true;
+    try { ctx.imageSmoothingQuality = "high"; } catch {}
     ctx.direction = isRtl ? "rtl" : "ltr";
 
     const bg = ctx.createLinearGradient(0, 0, W, H);
@@ -173,21 +175,45 @@
     const bodyFam = isNast ? '"Noto Nastaliq Urdu", "Amiri", "Cairo", serif' : (isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif');
     const heriFam = isNast ? '"Noto Nastaliq Urdu", "Amiri", "Cairo", serif' : '"Amiri", "IBM Plex Sans Arabic", Georgia, serif';
 
-    const logoSz = hasPhoto ? 82 : 110;
-    const logoY = hasPhoto ? 66 : 82;
-    if (logoIm) ctx.drawImage(logoIm, W / 2 - logoSz / 2, logoY, logoSz, logoSz);
+    const logoSz = hasPhoto ? 100 : 126;
+    const logoR = logoSz / 2;
+    const logoY = hasPhoto ? 58 : 70;
+    const logoCy = logoY + logoR;
+    if (logoIm) {
+      ctx.save();
+      ctx.shadowColor = isDark ? "rgba(0, 0, 0, 0.50)" : "rgba(11, 34, 57, 0.20)";
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetY = 4;
+      ctx.fillStyle = isDark ? "#0d1f35" : "#fffdf7";
+      ctx.beginPath(); ctx.arc(W / 2, logoCy, logoR + 2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath(); ctx.arc(W / 2, logoCy, logoR, 0, Math.PI * 2); ctx.clip();
+      ctx.drawImage(logoIm, W / 2 - logoR, logoY, logoSz, logoSz);
+      ctx.restore();
+
+      ctx.save();
+      ctx.strokeStyle = isCond ? "#cbd5e1" : "#d49f2a";
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(W / 2, logoCy, logoR + 2, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = isCond ? "rgba(203, 213, 225, 0.36)" : "rgba(212, 159, 42, 0.36)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(W / 2, logoCy, logoR + 7, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
 
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillStyle = isDark ? "#f5d787" : "#623f04";
-    ctx.font = `700 ${hasPhoto ? (isNast ? 22 : 24) : (isNast ? 25 : 28)}px ${dispFam}`;
-    const brandY = hasPhoto ? 172 : 220;
+    ctx.font = `700 ${hasPhoto ? (isNast ? 22 : 25) : (isNast ? 26 : 29)}px ${dispFam}`;
+    const brandY = hasPhoto ? 184 : 226;
     ctx.fillText(isRtl ? isolateLtrTokens(brandName) : brandName, W / 2, brandY, W - 180);
 
-    let y = hasPhoto ? 202 : 258;
+    let y = hasPhoto ? 214 : 264;
     if (badge) {
       ctx.font = `800 ${hasPhoto ? (isNast ? 20 : 22) : (isNast ? 23 : 26)}px ${dispFam}`;
       const ph = hasPhoto ? 44 : 52;
-      const pw = Math.min(560, Math.max(210, ctx.measureText(badge).width + 64));
+      const pw = Math.min(560, Math.max(220, ctx.measureText(badge).width + 68));
       const px0 = (W - pw) / 2, py0 = y;
       ctx.fillStyle = isCond ? "rgba(148, 163, 184, 0.22)" : (isEid ? "rgba(250, 228, 154, 0.18)" : "#0b2239");
       ctx.beginPath();
@@ -197,12 +223,12 @@
       ctx.strokeStyle = isCond ? "#cbd5e1" : "#d9aa42"; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = isCond ? "#f8fafc" : "#fae49a";
       ctx.fillText(isRtl ? isolateLtrTokens(badge) : badge, W / 2, py0 + ph / 2, pw - 28);
-      y = py0 + ph + (hasPhoto ? 18 : 26);
+      y = py0 + ph + (hasPhoto ? 20 : 28);
     }
 
     if (hasPhoto) {
       const boxW = 660;
-      const boxH = (isCond && condLine) ? 232 : 264;
+      const boxH = (isCond && condLine) ? 220 : 250;
       const bx = (W - boxW) / 2, by = y;
       ctx.save();
       ctx.shadowColor = "rgba(0, 0, 0, 0.30)";
@@ -252,11 +278,11 @@
       y += cLH + 8;
     }
 
-    // Dynamic title + message budget solver strictly bounded above H - 150 footer divider (0 overlap in all 9 langs!)
+    // Dynamic Bottom-Boundary Clamp & title + message budget solver strictly bounded above footer divider (0 overlap in all 9 langs!)
     const safeTitle = isRtl ? isolateLtrTokens(titleStr) : titleStr;
     const safeMsg = isRtl ? isolateLtrTokens(msgStr) : msgStr;
-    const footDivY = H - 150;
-    const maxBodyBot = footDivY - 16;
+    const footDivY = H - 146;
+    const maxBodyBot = footDivY - 20;
 
     let tPx = hasPhoto ? (isNast ? 30 : 34) : (isNast ? 36 : 42);
     let tLH = Math.round(tPx * (isNast ? 1.56 : 1.32));
@@ -283,7 +309,7 @@
     const maxCapLines = hasPhoto ? (isCond && condLine ? 4 : 5) : 7;
     for (let att = 0; att < 5; att++) {
       msgPx = Math.max(18, Math.round((hasPhoto ? (isNast ? 23 : 26) : (isNast ? 27 : 31)) * msgScale));
-      msgLH = Math.max(28, Math.round(msgPx * (isNast ? 1.72 : 1.44)));
+      msgLH = Math.max(30, Math.round(msgPx * (isNast ? 1.82 : 1.54)));
       ctx.font = `500 ${msgPx}px ${isRtl ? heriFam : bodyFam}`;
       msgLines = _nksCardWrapLines(ctx, safeMsg, W - 210, maxCapLines);
       if (msgLines.length * msgLH <= availBodyH) break;

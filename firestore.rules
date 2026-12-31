@@ -1,0 +1,147 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Super-Admin helper: verified Super-Admin email or Custom Claim
+    function isSuperAdmin() {
+      return request.auth != null && (
+        request.auth.token.superAdmin == true ||
+        (request.auth.token.email_verified == true
+          && request.auth.token.email != null
+          && request.auth.token.email.lower() == 'abedsh1977@gmail.com')
+      );
+    }
+
+    // Single-read Active Admin & Instant Revocation check
+    function isActiveAdmin() {
+      return isSuperAdmin() || (
+        request.auth != null && (
+          exists(/databases/$(database)/documents/nks_admins/$(request.auth.uid))
+            ? get(/databases/$(database)/documents/nks_admins/$(request.auth.uid)).data.active == true
+            : request.auth.token.admin == true
+        )
+      );
+    }
+
+    // Valid ISO-8601 date prefix (2020..2099, month 01..12, day 01..31)
+    function isValidIsoStamp(s) {
+      return s is string
+        && s.size() >= 10 && s.size() <= 40
+        && s.matches('^20[2-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01]).*');
+    }
+
+    // 1. Public site metadata (with PII-leak guard), sharded news & gallery
+    match /nks_public/{docId} {
+      allow read: if true;
+      allow write: if isActiveAdmin()
+        && !request.resource.data.keys().hasAny(['members', 'pledges', 'fnr', 'birthNumber', 'auditLogs']);
+    }
+
+    match /nks_news/{docId} {
+      allow read: if true;
+      allow write: if isActiveAdmin();
+    }
+
+    match /nks_gallery/{docId} {
+      allow read: if true;
+      allow write: if isActiveAdmin();
+    }
+
+    // 2. Delegated admin profiles & instant revocation registry
+    match /nks_admins/{uid} {
+      allow read: if isSuperAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow write: if isSuperAdmin();
+    }
+
+    // 3. Harstad Community Fuel Prices (6 official stations, clean reporter & calendar date guard)
+    match /nks_fuel/{stationId} {
+      allow read: if true;
+      allow create, delete: if isActiveAdmin();
+      allow update: if isActiveAdmin() || (
+        stationId in [
+          'fs_unox_seljestad',
+          'fs_circlek_harstad',
+          'fs_yx_harstad',
+          'fs_st1_bergseng',
+          'fs_st1_asby',
+          'fs_circlek_kanebogen'
+        ]
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['diesel', 'petrol95', 'updatedAt', 'updatedBy'])
+        && request.resource.data.diesel is number
+        && request.resource.data.diesel >= 12 && request.resource.data.diesel <= 45
+        && request.resource.data.petrol95 is number
+        && request.resource.data.petrol95 >= 12 && request.resource.data.petrol95 <= 45
+        && (request.resource.data.diesel != resource.data.diesel || request.resource.data.petrol95 != resource.data.petrol95)
+        && isValidIsoStamp(request.resource.data.updatedAt)
+        && request.resource.data.updatedBy is string
+        && request.resource.data.updatedBy.matches('^[^<>\r\n]{0,40}$')
+      );
+    }
+
+    // 4. Strictly private GDPR members, pledges, audit logs & snapshots (Super-Admin ONLY)
+    match /nks_private/{docId} {
+      allow read, write: if isSuperAdmin();
+    }
+
+    // 4B. Publications Audit Archive (strict 10-field schema matching pushPubAuditEntry)
+    match /nks_pub_audit/{docId} {
+      allow create: if isActiveAdmin()
+        && request.resource.data.keys().hasAll(['id', 'ts', 'createdAtMs', 'user', 'action', 'section', 'title'])
+        && request.resource.data.keys().hasOnly(['id', 'ts', 'createdAtMs', 'user', 'username', 'action', 'section', 'title', 'itemId', 'detail'])
+        && request.resource.data.id is string && request.resource.data.id.size() <= 80
+        && request.resource.data.ts is string && request.resource.data.ts.size() <= 40
+        && request.resource.data.createdAtMs is int
+        && request.resource.data.createdAtMs >= 1700000000000 && request.resource.data.createdAtMs <= 4102444800000
+        && request.resource.data.user is string && request.resource.data.user.size() <= 80
+        && (!('username' in request.resource.data) || (request.resource.data.username is string && request.resource.data.username.size() <= 80))
+        && request.resource.data.section is string && request.resource.data.section.size() <= 60
+        && request.resource.data.title is string && request.resource.data.title.size() <= 240
+        && (!('itemId' in request.resource.data) || (request.resource.data.itemId is string && request.resource.data.itemId.size() <= 80))
+        && (!('detail' in request.resource.data) || (request.resource.data.detail is string && request.resource.data.detail.size() <= 240))
+        && request.resource.data.action in ['add', 'edit', 'delete', 'restore'];
+      allow read, delete: if isSuperAdmin();
+      allow update: if false;
+    }
+
+    // 4C. GDPR-Safe Anonymous Visitor & Section Analytics (strict calendar regex + non-negative bounds)
+    match /nks_stats/{docId} {
+      function isValidStatsDocId() {
+        return docId == 'summary'
+          || docId == 'enc_topics'
+          || docId == 'sub_sections'
+          || docId.matches('^m_20[2-9][0-9]-(0[1-9]|1[0-2])$')
+          || docId.matches('^et_20[2-9][0-9]-(0[1-9]|1[0-2])$')
+          || docId.matches('^ss_20[2-9][0-9]-(0[1-9]|1[0-2])$');
+      }
+      function isWideStatsDoc() {
+        return docId == 'enc_topics'
+          || docId == 'sub_sections'
+          || docId.matches('^et_20[2-9][0-9]-(0[1-9]|1[0-2])$')
+          || docId.matches('^ss_20[2-9][0-9]-(0[1-9]|1[0-2])$');
+      }
+      allow read, delete: if isSuperAdmin();
+      allow create: if isSuperAdmin() || (
+        isValidStatsDocId()
+        && request.resource.data.keys().size() <= 25
+        && 'updatedAt' in request.resource.data
+        && isValidIsoStamp(request.resource.data.updatedAt)
+        && (!('visits' in request.resource.data) || (request.resource.data.visits is int && request.resource.data.visits >= 0 && request.resource.data.visits <= 1))
+      );
+      allow update: if isSuperAdmin() || (
+        isValidStatsDocId()
+        && request.resource.data.keys().size() <= (isWideStatsDoc() ? 180 : 75)
+        && request.resource.data.diff(resource.data).removedKeys().size() == 0
+        && request.resource.data.diff(resource.data).affectedKeys().size() <= 21
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['visits'])
+            || (request.resource.data.visits is int
+                && request.resource.data.visits == (('visits' in resource.data && resource.data.visits is int) ? resource.data.visits + 1 : 1)))
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['updatedAt'])
+            || isValidIsoStamp(request.resource.data.updatedAt))
+      );
+    }
+
+    // 5. Default deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
