@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY A4 PRINT & CANVAS PDF ENGINE (v12.82)
+   NOR KULTURSENTER HARSTAD — LAZY A4 PRINT & CANVAS PDF ENGINE (v12.83)
    - Loaded strictly on-demand on Print / Save PDF (0 KB initial boot)
    ========================================================================== */
 (function () {
@@ -236,9 +236,9 @@
   <base href="${U.escapeHtml(baseHref)}" />
   <title></title>
   <link rel="stylesheet" href="${fontsHref}" />
-  <link rel="stylesheet" href="css/nks-overrides.css?v=12.82" />
-  <link rel="stylesheet" href="css/print.css?v=12.82" />
-  <link rel="stylesheet" href="css/print-docs.css?v=12.82" />
+  <link rel="stylesheet" href="css/nks-overrides.css?v=12.83" />
+  <link rel="stylesheet" href="css/print.css?v=12.83" />
+  <link rel="stylesheet" href="css/print-docs.css?v=12.83" />
 </head>
 <body class="nks-print-sandbox ${isMonthly ? "is-monthly-print" : ""} ${isRamadan ? "is-ramadan-print" : ""} ${isCardExact ? "is-card-exact-print" : ""}">${pr.innerHTML}</body>
 </html>`;
@@ -324,7 +324,7 @@
       const fontFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
       const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
       const logoIm = await loadImgForPdfCanvas(getBrandLogoUrl());
-      const wmIm = await loadImgForPdfCanvas("images/watermark-shield.png?v=12.82");
+      const wmIm = await loadImgForPdfCanvas("images/watermark-shield.png?v=12.83");
       const safeName = (String(fileName || "NKS-Harstad-Document").replace(/[^A-Za-z0-9._-]+/g, "-") + (String(fileName || "").toLowerCase().endsWith(".pdf") ? "" : ".pdf"));
       const directUrlStr = String((opts && opts.directUrl) || (pr.querySelector(".nks-print-footer-url") && pr.querySelector(".nks-print-footer-url").textContent) || "https://norkultursenter.no/").trim();
       const pagesOut = [];
@@ -1146,7 +1146,7 @@
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, W, H);
 
-    // Metallic double frame + 4 corner 8-point stars (matches v12.82 Luxury Cards!)
+    // Metallic double frame + 4 corner 8-point stars (matches v12.83 Luxury Cards!)
     const goldStroke = ctx.createLinearGradient(28, 28, W - 28, H - 28);
     goldStroke.addColorStop(0, "#b07d18");
     goldStroke.addColorStop(0.35, "#fae49a");
