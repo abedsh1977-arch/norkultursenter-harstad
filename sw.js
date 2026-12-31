@@ -1,32 +1,32 @@
-/* Nor Kultursenter — Offline-Resilient PWA Service Worker (v12.64) */
-const CACHE_NAME = "nks-harstad-v12-64";
+/* Nor Kultursenter — Offline-Resilient PWA Service Worker (v12.65) */
+const CACHE_NAME = "nks-harstad-v12-65";
 const NAV_TIMEOUT_MS = 3500;
 const MAX_RUNTIME_ENTRIES = 80;
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json?v=12.64",
-  "./css/styles.css?v=12.64",
-  "./css/nks-overrides.css?v=12.64",
-  "./js/boot-init.js?v=12.64",
-  "./js/translations.js?v=12.64",
-  "./js/tawkit-engine.js?v=12.64",
-  "./js/site-data.js?v=12.64",
-  "./js/auth-admin.js?v=12.64",
-  "./js/responsive-media.js?v=12.64",
-  "./js/app.js?v=12.64",
-  "./js/firebase-sync.js?v=12.64",
-  "./images/logo-main.png?v=12.64",
-  "./fonts/nks-arabic-regular.woff2?v=12.64",
-  "./fonts/nks-latin-regular.woff2?v=12.64"
+  "./manifest.json?v=12.65",
+  "./css/styles.css?v=12.65",
+  "./css/nks-overrides.css?v=12.65",
+  "./js/boot-init.js?v=12.65",
+  "./js/translations.js?v=12.65",
+  "./js/tawkit-engine.js?v=12.65",
+  "./js/site-data.js?v=12.65",
+  "./js/auth-admin.js?v=12.65",
+  "./js/responsive-media.js?v=12.65",
+  "./js/app.js?v=12.65",
+  "./js/firebase-sync.js?v=12.65",
+  "./images/logo-main.png?v=12.65",
+  "./fonts/nks-arabic-regular.woff2?v=12.65",
+  "./fonts/nks-latin-regular.woff2?v=12.65"
 ];
 
-function offlineResponse() {
-  return new Response("Offline", {
-    status: 503,
-    statusText: "Service Unavailable",
-    headers: { "Content-Type": "text/plain; charset=utf-8" }
-  });
+function offlineResponse(isHtmlNav) {
+  if (isHtmlNav) {
+    const html = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>غير متصل — Nor Kultursenter</title><style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#0b2239;color:#f8fafc;font-family:system-ui,sans-serif;padding:24px;text-align:center}.box{max-width:400px;background:#102d4b;border:1px solid rgba(218,176,66,.45);border-radius:18px;padding:28px 22px}h1{margin:0 0 8px;font-size:1.25rem;color:#f6dc9b}p{margin:0 0 18px;font-size:.92rem;color:#cbd5e1;line-height:1.6}button{background:#dab042;color:#0b2239;border:0;border-radius:10px;padding:11px 20px;font-weight:800;font-size:1rem;cursor:pointer}</style></head><body><div class="box"><h1>أنت غير متصل بالإنترنت</h1><p>تعذّر تحميل هذه الصفحة الآن. تحقق من الاتصال ثم أعد المحاولة.</p><button type="button" onclick="location.reload()">إعادة المحاولة</button></div></body></html>';
+    return new Response(html, { status: 503, statusText: "Service Unavailable", headers: { "Content-Type": "text/html; charset=utf-8" } });
+  }
+  return new Response("Offline", { status: 503, statusText: "Service Unavailable", headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }
 
 function fetchWithTimeout(req, opts, timeoutMs) {
@@ -137,7 +137,7 @@ self.addEventListener("fetch", (event) => {
           return res;
         })
         .catch(() =>
-          caches.match(req).then((hit) => hit || caches.match("./index.html") || offlineResponse())
+          caches.match(req).then((hit) => hit || caches.match("./index.html") || offlineResponse(true))
         )
     );
     return;
