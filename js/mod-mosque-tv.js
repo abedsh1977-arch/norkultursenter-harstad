@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY MOSQUE TV & JUMUAH KIOSK MODE (v12.53)
+   NOR KULTURSENTER HARSTAD — LAZY MOSQUE TV & JUMUAH KIOSK MODE (v12.54)
    - Loaded strictly on-demand (0 KB initial boot, 100% offline-capable)
    - Fullscreen API with graceful Safari/iOS full-viewport fallback + Wake Lock
    - Giant digital clock, Gregorian & Hijri dates, all 5 Harstad prayers + Iqamah
@@ -10,7 +10,7 @@
   const B = window.__NKS_APP_BRIDGE;
   if (!B) return;
   const { U } = B;
-  const VER = "12.53";
+  const VER = "12.54";
 
   const TV_I18N = {
     nb: {
