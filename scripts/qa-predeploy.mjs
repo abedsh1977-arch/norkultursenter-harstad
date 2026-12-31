@@ -590,7 +590,7 @@ try {
 }
 
 
-// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.63)
+// 21. Organization Number RTL Isolation & <bdi> Sanitizer Parity Guard (v12.64)
 try {
   const aaCode = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
   if (!/"BDI"/.test(aaCode)) {
@@ -619,7 +619,7 @@ for (const htmlRel of ['index.html', 'greetings.html']) {
 }
 
 
-// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.63)
+// 23. Phase 2 Boot-Performance, SW Timeout/Quota & Lazy-Modal Image Guard (v12.64)
 try {
   const swTxt = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   if (!/AbortController/.test(swTxt) || !/docs.+pdf/i.test(swTxt)) {
@@ -642,7 +642,7 @@ try {
 }
 
 
-// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.63)
+// 24. Phase 3 WCAG 2.2 Touch/Contrast, Ink-Saving A4 Print & Public JS Inline-Style Ceiling Guard (v12.64)
 try {
   const stTxt = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const prTxt = fs.readFileSync(path.join(ROOT, 'css/print.css'), 'utf8');
@@ -671,7 +671,7 @@ try {
 }
 
 
-// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.63)
+// 25. Phase 4 Seasonal Motion, Explicit Boolean Visibility & Greeting Card Canvas Guard (v12.64)
 try {
   const stC = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
   const seaC = fs.readFileSync(path.join(ROOT, 'css/nks-seasonal-themes.css'), 'utf8');
@@ -691,7 +691,7 @@ try {
 }
 
 
-// 26. Phase 5 Lazy Astronomy Module, 9-Language Parity, Admin Visibility & Reduced-Motion Guard (v12.63)
+// 26. Phase 5 Lazy Astronomy Module, 9-Language Parity, Admin Visibility & Reduced-Motion Guard (v12.64)
 try {
   const astPath = path.join(ROOT, 'js/mod-astronomy.js');
   if (!fs.existsSync(astPath) || fs.statSync(astPath).size < 2000) {
@@ -746,7 +746,7 @@ try {
 }
 
 
-// 28. Phase 6 Mosque TV Kiosk, DSB 7-Day Quick Cards, Smart Map Hub & Auto Civic Holiday Guard (v12.63)
+// 28. Phase 6 Mosque TV Kiosk, DSB 7-Day Quick Cards, Smart Map Hub & Auto Civic Holiday Guard (v12.64)
 try {
   const tvPath = path.join(ROOT, 'js/mod-mosque-tv.js');
   if (!fs.existsSync(tvPath) || fs.statSync(tvPath).size < 2500) {
@@ -780,7 +780,7 @@ try {
 }
 
 
-// 29. Phase 7 Mosque TV Admin Notice, GitHub Actions CI Workflow & Responsive WebP Optimizer Guard (v12.63)
+// 29. Phase 7 Mosque TV Admin Notice, GitHub Actions CI Workflow & Responsive WebP Optimizer Guard (v12.64)
 try {
   const wfPath = path.join(ROOT, '.github/workflows/nks-qa.yml');
   if (!fs.existsSync(wfPath) || !/scripts\/qa-predeploy\.mjs/.test(fs.readFileSync(wfPath, 'utf8'))) {
@@ -896,7 +896,7 @@ try {
 }
 
 
-// 33. v12.63 All 18 Aspect-Matched Civic Studio Cards, 6 3D Metallic Ornaments/Flags, Lazy Wisdom Pack & Reduced-Motion Guard
+// 33. v12.64 All 18 Aspect-Matched Civic Studio Cards, 6 3D Metallic Ornaments/Flags, Lazy Wisdom Pack & Reduced-Motion Guard
 try {
   for (const stem of ['card-17mai-royal', 'card-17mai-gold', 'card-17mai-ivory', 'card-newyear-gold', 'card-newyear-indigo', 'card-newyear-ivory']) {
     for (const suf of ['', '-sq', '-wide']) {
@@ -925,10 +925,10 @@ try {
     errors.push('Check #33 failed: css/nks-seasonal-themes.css missing nksFlagWave or nksStarburstPulse keyframes!');
   }
 } catch (e) {
-  errors.push(`Check #33 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #33 v12.64 guard failed: ${e.message}`);
 }
 
-// 34. v12.63 Cross-Module Bridge Parity, Corrupted Setter-Comparison & Visibility Override Guard
+// 34. v12.64 Cross-Module Bridge Parity, Corrupted Setter-Comparison & Visibility Override Guard
 try {
   const appTxt = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
   const mBr = appTxt.match(/window\.__NKS_APP_BRIDGE\s*=\s*\{([\s\S]*?)\n  \};/);
@@ -967,10 +967,10 @@ try {
     errors.push('Check #34: .nks-vis-hidden visibility guard missing in css/nks-overrides.css');
   }
 } catch (e) {
-  errors.push(`Check #34 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #34 v12.64 guard failed: ${e.message}`);
 }
 
-// 35. v12.63 Full JS Syntax (`node --check`) + Template-Literal Unquoted-Class & Stray-Paren Guard
+// 35. v12.64 Full JS Syntax (`node --check`) + Template-Literal Unquoted-Class & Stray-Paren Guard
 try {
   const { execFileSync } = await import('node:child_process');
   for (const fn of fs.readdirSync(path.join(ROOT, 'js'))) {
@@ -993,10 +993,10 @@ try {
     }
   }
 } catch (e) {
-  errors.push(`Check #35 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #35 v12.64 guard failed: ${e.message}`);
 }
 
-// 36. v12.63 Holiday Boundary Simulation (T-1 / Day / T+1 / T+2) + Expired Manual Civic Reminder Guard
+// 36. v12.64 Holiday Boundary Simulation (T-1 / Day / T+1 / T+2) + Expired Manual Civic Reminder Guard
 try {
   const appTxt36 = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
   const govTxt36 = fs.readFileSync(path.join(ROOT, 'js/admin-mod-settings.js'), 'utf8');
@@ -1013,10 +1013,10 @@ try {
     errors.push('Check #36: Missing expired manual civic holiday reminder in js/admin-mod-settings.js');
   }
 } catch (e) {
-  errors.push(`Check #36 v12.63 holiday boundary guard failed: ${e.message}`);
+  errors.push(`Check #36 v12.64 holiday boundary guard failed: ${e.message}`);
 }
 
-// 37. v12.63 Dead CSS Utility Classes, Security Regression & Zero-Byte Artifact Guard
+// 37. v12.64 Dead CSS Utility Classes, Security Regression & Zero-Byte Artifact Guard
 try {
   const ovCss37 = fs.readFileSync(path.join(ROOT, 'css/nks-overrides.css'), 'utf8');
   const stCss37 = fs.readFileSync(path.join(ROOT, 'css/styles.css'), 'utf8');
@@ -1044,10 +1044,10 @@ try {
   const unusedAdmU = admUDefs.filter(c => !allSrc37.includes(c));
   if (unusedAdmU.length) errors.push(`Check #37: Unused .adm-u-* classes in css/admin-panel.css: ${unusedAdmU.slice(0, 6).join(', ')}`);
 } catch (e) {
-  errors.push(`Check #37 v12.63 dead-CSS/security guard failed: ${e.message}`);
+  errors.push(`Check #37 v12.64 dead-CSS/security guard failed: ${e.message}`);
 }
 
-// 38. v12.63 Deep 9-Language Parity, Civic Boot Vars, Multi-Source Greeting Translation & Studio Lang Sync Guard
+// 38. v12.64 Deep 9-Language Parity, Civic Boot Vars, Multi-Source Greeting Translation & Studio Lang Sync Guard
 try {
   const bootTxt38 = fs.readFileSync(path.join(ROOT, 'js/boot-init.js'), 'utf8');
   const appTxt38 = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
@@ -1074,10 +1074,10 @@ try {
     }
   }
 } catch (e) {
-  errors.push(`Check #38 v12.63 i18n guard failed: ${e.message}`);
+  errors.push(`Check #38 v12.64 i18n guard failed: ${e.message}`);
 }
 
-// 39. v12.63 Executive Admin Panel Split (3 Lean Modules), Sticky Save Bar, Health/9-Lang Hub, Snapshots, WebP Manager & Bulk Guard
+// 39. v12.64 Executive Admin Panel Split (3 Lean Modules), Sticky Save Bar, Health/9-Lang Hub, Snapshots, WebP Manager & Bulk Guard
 try {
   for (const mf of ['js/admin-mod-settings.js', 'js/admin-mod-display-users.js', 'js/admin-mod-archive-stats.js']) {
     if (!fs.existsSync(path.join(ROOT, mf))) errors.push(`Check #39: Missing split admin module ${mf}`);
@@ -1099,10 +1099,10 @@ try {
     errors.push('Check #39: js/admin-mod-content.js missing WebP Media Manager or Bulk Actions');
   }
 } catch (e) {
-  errors.push(`Check #39 v12.63 admin guard failed: ${e.message}`);
+  errors.push(`Check #39 v12.64 admin guard failed: ${e.message}`);
 }
 
-// 40. v12.63 Three Distinct Hijri New Year Themes (1449 H), 9 Callig Masks, 3D Medallion, Ornaments & Caps Guard
+// 40. v12.64 Three Distinct Hijri New Year Themes (1449 H), 9 Callig Masks, 3D Medallion, Ornaments & Caps Guard
 try {
   const hijriThemes = ['hijri_madinah_olive', 'hijri_samarkand_turquoise', 'hijri_quds_sandstone'];
   const aa40 = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
@@ -1125,10 +1125,10 @@ try {
     if (!fs.existsSync(path.join(ROOT, f))) errors.push(`Check #40: Missing ${f}`);
   }
 } catch (e) {
-  errors.push(`Check #40 v12.63 Hijri themes guard failed: ${e.message}`);
+  errors.push(`Check #40 v12.64 Hijri themes guard failed: ${e.message}`);
 }
 
-// 41. v12.63 Hijri New Year Greeting Card Studio (3 Templates x 3 Aspect Ratios) & Auto 1 Muharram T-1/Day/T+1 Guard
+// 41. v12.64 Hijri New Year Greeting Card Studio (3 Templates x 3 Aspect Ratios) & Auto 1 Muharram T-1/Day/T+1 Guard
 try {
   for (const stem of ['card-hijri-olive', 'card-hijri-turquoise', 'card-hijri-sandstone']) {
     for (const sfx of ['', '-sq', '-wide']) {
@@ -1148,10 +1148,10 @@ try {
     errors.push('Check #41: Missing 1 Muharram T-1/Day/T+1 auto-scheduling wiring');
   }
 } catch (e) {
-  errors.push(`Check #41 v12.63 Hijri Studio & Auto-Schedule guard failed: ${e.message}`);
+  errors.push(`Check #41 v12.64 Hijri Studio & Auto-Schedule guard failed: ${e.message}`);
 }
 
-// 42. v12.63 Batch 1: Al-Isra wal-Mi'raj (27 Rajab) & Mid-Sha'ban (15 Sha'ban) — 6 Themes, 46 Sculpted 3D Metallic Assets & Auto-Schedule Guard
+// 42. v12.64 Batch 1: Al-Isra wal-Mi'raj (27 Rajab) & Mid-Sha'ban (15 Sha'ban) — 6 Themes, 46 Sculpted 3D Metallic Assets & Auto-Schedule Guard
 try {
   const b1Themes = ['isra_aqsa_celestial', 'isra_miraj_sapphire', 'isra_rock_pearl', 'shaban_badr_silver', 'shaban_breeze_jade', 'shaban_moonlight_silk'];
   const aa42 = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
@@ -1181,10 +1181,10 @@ try {
     }
   }
 } catch (e) {
-  errors.push(`Check #42 v12.63 Batch 1 guard failed: ${e.message}`);
+  errors.push(`Check #42 v12.64 Batch 1 guard failed: ${e.message}`);
 }
 
-// 43. v12.63 Batch 3: Mawlid al-Nabi (3/3), Eid al-Adha & Arafah (3/3), Day of Ashura (3/3) + Calendar Events Guard
+// 43. v12.64 Batch 3: Mawlid al-Nabi (3/3), Eid al-Adha & Arafah (3/3), Day of Ashura (3/3) + Calendar Events Guard
 try {
   const b3Themes = ['mawlid_rawdah_emerald', 'mawlid_nur_amber', 'mawlid_madinah_pearl', 'eid_adha_kiswah', 'eid_adha_arafah_pearl', 'ashura_obsidian_bronze', 'ashura_dusk_slate', 'ashura_parchment_calm'];
   const aa43 = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
@@ -1209,10 +1209,10 @@ try {
     if (!fs.existsSync(path.join(ROOT, `images/${fn}`))) errors.push(`Check #43: Missing images/${fn}`);
   }
 } catch (e) {
-  errors.push(`Check #43 v12.63 Batch 3 guard failed: ${e.message}`);
+  errors.push(`Check #43 v12.64 Batch 3 guard failed: ${e.message}`);
 }
 
-// 44. v12.63 Audit Remediation, Categorized <optgroup> Selector & Season Priority Date Simulator Guard
+// 44. v12.64 Audit Remediation, Categorized <optgroup> Selector & Season Priority Date Simulator Guard
 try {
   const ams44 = fs.readFileSync(path.join(ROOT, 'js/admin-mod-settings.js'), 'utf8');
   const app44 = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
@@ -1231,10 +1231,10 @@ try {
     }
   }
 } catch (e) {
-  errors.push(`Check #44 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #44 v12.64 guard failed: ${e.message}`);
 }
 
-// 45. v12.63 Dynamic Admin-Configurable Hijri & Gregorian New Year Controls Guard
+// 45. v12.64 Dynamic Admin-Configurable Hijri & Gregorian New Year Controls Guard
 try {
   const aa45 = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
   const app45 = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
@@ -1253,10 +1253,10 @@ try {
     errors.push('Check #45: Greeting Studio still has hardcoded NewYear2027 or missing getDynamicNewYearCardYear in js/mod-ramadan.js');
   }
 } catch (e) {
-  errors.push(`Check #45 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #45 v12.64 guard failed: ${e.message}`);
 }
 
-// 46. v12.63 Dedicated Fajr Adhan Audio (audio/athan-fajr.mp3), Exclusive Fajr Routing & 9-Language UI Guard
+// 46. v12.64 Dedicated Fajr Adhan Audio (audio/athan-fajr.mp3), Exclusive Fajr Routing & 9-Language UI Guard
 try {
   const fajrAudioPath = path.join(ROOT, 'audio/athan-fajr.mp3');
   if (!fs.existsSync(fajrAudioPath) || fs.statSync(fajrAudioPath).size < 100000) {
@@ -1274,10 +1274,10 @@ try {
     errors.push('Check #46: Incomplete 9-language Fajr Adhan labels in ADHAN_UI');
   }
 } catch (e) {
-  errors.push(`Check #46 v12.63 Fajr Adhan guard failed: ${e.message}`);
+  errors.push(`Check #46 v12.64 Fajr Adhan guard failed: ${e.message}`);
 }
 
-// 47. v12.63 Admin Dedicated Fajr & Post-Adhan Dua Toggles, Volume Slider & 9-Language Post-Adhan Dua Card Guard
+// 47. v12.64 Admin Dedicated Fajr & Post-Adhan Dua Toggles, Volume Slider & 9-Language Post-Adhan Dua Card Guard
 try {
   const aa47 = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
   const adu47 = fs.readFileSync(path.join(ROOT, 'js/admin-mod-display-users.js'), 'utf8');
@@ -1296,10 +1296,10 @@ try {
     errors.push('Check #47: Incomplete Volume Slider or 9-language Post-Adhan Dua implementation in js/app.js');
   }
 } catch (e) {
-  errors.push(`Check #47 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #47 v12.64 guard failed: ${e.message}`);
 }
 
-// 48. v12.63 Per-Prayer Adhan, 10-Min Pre-Alert, Progress Bar, Instant Dua, Mosque TV Iqamah Phase, Admin Year Consistency & PNG Schedule Export Guard
+// 48. v12.64 Per-Prayer Adhan, 10-Min Pre-Alert, Progress Bar, Instant Dua, Mosque TV Iqamah Phase, Admin Year Consistency & PNG Schedule Export Guard
 try {
   const idx48 = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const app48 = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
@@ -1310,7 +1310,7 @@ try {
     if (!idx48.includes(`id="${id48}"`)) errors.push(`Check #48: Missing #${id48} in index.html`);
   }
   if (!app48.includes('ADHAN_PRAYERS_KEY') || !app48.includes('ADHAN_PRE10_KEY') || !app48.includes('updateAdhanProgressUI') || !app48.includes('downloadPrayerSchedulePng')) {
-    errors.push('Check #48: Missing v12.63 Adhan/PNG hooks in js/app.js');
+    errors.push('Check #48: Missing v12.64 Adhan/PNG hooks in js/app.js');
   }
   if (!tv48.includes('mtv-phase-banner') || (tv48.match(/iqamahInLbl:/g) || []).length < 9) {
     errors.push('Check #48: Missing Mosque TV Adhan/Iqamah phase banner or 9-lang strings in js/mod-mosque-tv.js');
@@ -1322,10 +1322,10 @@ try {
     errors.push('Check #48: Missing Ramadan consistency check or quick Studio launch buttons in js/admin-mod-settings.js');
   }
 } catch (e) {
-  errors.push(`Check #48 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #48 v12.64 guard failed: ${e.message}`);
 }
 
-// 49. v12.63 Admin Settings Scope Hotfix (_effHjYr/_effGrYr), 9 Light-Theme AAA Contrast, Greeting Auto-Fit, Mosque TV Chime/Duration & Today 1:1 PNG Guard
+// 49. v12.64 Admin Settings Scope Hotfix (_effHjYr/_effGrYr), 9 Light-Theme AAA Contrast, Greeting Auto-Fit, Mosque TV Chime/Duration & Today 1:1 PNG Guard
 try {
   const ams49 = fs.readFileSync(path.join(ROOT, 'js/admin-mod-settings.js'), 'utf8');
   const pEffHj = ams49.indexOf('const _effHjYr =');
@@ -1358,10 +1358,10 @@ try {
     errors.push('Check #49: Missing Today 1:1 Prayer Card PNG button or generator');
   }
 } catch (e) {
-  errors.push(`Check #49 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #49 v12.64 guard failed: ${e.message}`);
 }
 
-// 50. v12.63 Museum-Grade 3D PBR Metallic Ornaments, Unique Architectural Banner Caps, Compact Monumental Calligraphy & Aref Ruqaa Font Guard
+// 50. v12.64 Museum-Grade 3D PBR Metallic Ornaments, Unique Architectural Banner Caps, Compact Monumental Calligraphy & Aref Ruqaa Font Guard
 try {
   const app50 = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
   const mr50 = fs.readFileSync(path.join(ROOT, 'js/mod-ramadan.js'), 'utf8');
@@ -1386,10 +1386,10 @@ try {
     }
   }
 } catch (e) {
-  errors.push(`Check #50 v12.63 luxury 3D metallic guard failed: ${e.message}`);
+  errors.push(`Check #50 v12.64 luxury 3D metallic guard failed: ${e.message}`);
 }
 
-// 51. v12.63 Authentic Studio 3D Metallic Assets (33 WebP), Classical Arabic Thuluth Masks (5), Greeting Studio 3D Integration & Admin Zoom Guard
+// 51. v12.64 Authentic Studio 3D Metallic Assets (33 WebP), Classical Arabic Thuluth Masks (5), Greeting Studio 3D Integration & Admin Zoom Guard
 try {
   const mr51 = fs.readFileSync(path.join(ROOT, 'js/mod-ramadan.js'), 'utf8');
   const ams51 = fs.readFileSync(path.join(ROOT, 'js/admin-mod-settings.js'), 'utf8');
@@ -1416,10 +1416,10 @@ try {
     }
   }
 } catch (e) {
-  errors.push(`Check #51 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #51 v12.64 guard failed: ${e.message}`);
 }
 
-// 52. v12.63 Symmetrical 1:1 3D Metallic Badges (5), Zero-Halo Shaban/Hijri/NewYear Ornaments, 10 Nastaliq Masks (ur/fa) & Greeting Studio 3D Toggle Guard
+// 52. v12.64 Symmetrical 1:1 3D Metallic Badges (5), Zero-Halo Shaban/Hijri/NewYear Ornaments, 10 Nastaliq Masks (ur/fa) & Greeting Studio 3D Toggle Guard
 try {
   const mr52 = fs.readFileSync(path.join(ROOT, 'js/mod-ramadan.js'), 'utf8');
   if (!mr52.includes('gs-show-orn-3d-chk') || !mr52.includes('opts.showOrn3d !== false')) {
@@ -1440,14 +1440,14 @@ try {
   ]) {
     const p52 = path.join(ROOT, 'images', fn);
     if (!fs.existsSync(p52) || fs.statSync(p52).size < 12000) {
-      errors.push(`Check #52: Missing or undersized v12.63 studio 3D asset images/${fn}`);
+      errors.push(`Check #52: Missing or undersized v12.64 studio 3D asset images/${fn}`);
     }
   }
 } catch (e) {
-  errors.push(`Check #52 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #52 v12.64 guard failed: ${e.message}`);
 }
 
-// 53. v12.63 Comprehensive Audit Remediation: WCAG 2.2 AAA Contrast Fixes, 46 Monumental Non-Arabic Calligraphy Masks, 48 Clean Luxury Card Backdrops & Nastaliq Guard
+// 53. v12.64 Comprehensive Audit Remediation: WCAG 2.2 AAA Contrast Fixes, 46 Monumental Non-Arabic Calligraphy Masks, 48 Clean Luxury Card Backdrops & Nastaliq Guard
 try {
   const ov53 = fs.readFileSync(path.join(ROOT, 'css/nks-overrides.css'), 'utf8');
   const seas53 = fs.readFileSync(path.join(ROOT, 'css/nks-seasonal-themes.css'), 'utf8');
@@ -1470,10 +1470,10 @@ try {
     }
   }
 } catch (e) {
-  errors.push(`Check #53 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #53 v12.64 guard failed: ${e.message}`);
 }
 
-// 54. v12.63 Standard 'off' Precedence, Mobile Ornament Flow (No Overlap), 35-Theme Mobile Quick Bar AAA Contrast & Hijri 1:1 Badge Guard
+// 54. v12.64 Standard 'off' Precedence, Mobile Ornament Flow (No Overlap), 35-Theme Mobile Quick Bar AAA Contrast & Hijri 1:1 Badge Guard
 try {
   const seas54 = fs.readFileSync(path.join(ROOT, 'css/nks-seasonal-themes.css'), 'utf8');
   const app54 = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
@@ -1495,10 +1495,10 @@ try {
     errors.push('Check #54: Missing or undersized 1:1 images/icon-hijri-3d.webp');
   }
 } catch (e) {
-  errors.push(`Check #54 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #54 v12.64 guard failed: ${e.message}`);
 }
 
-// 55. v12.63 Luxury 3D Metallic Homepage Icons (16), Realistic 3D Admin Icons (8+6), 7 Islamic Occasion Selectable Icon Pickers (15 new badges) & Greeting Studio Emblem Picker Guard
+// 55. v12.64 Luxury 3D Metallic Homepage Icons (16), Realistic 3D Admin Icons (8+6), 7 Islamic Occasion Selectable Icon Pickers (15 new badges) & Greeting Studio Emblem Picker Guard
 try {
   const idx55 = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const aa55 = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
@@ -1518,7 +1518,7 @@ try {
   ]) {
     const p55 = path.join(ROOT, 'images', fn);
     if (!fs.existsSync(p55) || fs.statSync(p55).size < 2500) {
-      errors.push(`Check #55: Missing or undersized v12.63 3D asset images/${fn}`);
+      errors.push(`Check #55: Missing or undersized v12.64 3D asset images/${fn}`);
     }
   }
   if (!idx55.includes('icon-ui-bell-3d.webp') || !idx55.includes('icon-ui-astro-3d.webp') || !idx55.includes('icon-ui-tv-3d.webp')) {
@@ -1535,10 +1535,10 @@ try {
     errors.push('Check #55: Legacy flat emoji tabs remain in ADMIN_PERMISSION_DEFS (js/auth-admin.js)');
   }
 } catch (e) {
-  errors.push(`Check #55 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #55 v12.64 guard failed: ${e.message}`);
 }
 
-// 56. v12.63 Dynamic 3D Metallic Weather Icons (8 WebP) & Greeting Studio localStorage Preference Persistence Guard
+// 56. v12.64 Dynamic 3D Metallic Weather Icons (8 WebP) & Greeting Studio localStorage Preference Persistence Guard
 try {
   const idx56 = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const app56 = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
@@ -1559,10 +1559,10 @@ try {
     errors.push('Check #56: Missing localStorage persistence for Greeting Studio emblem/ornaments in js/mod-ramadan.js');
   }
 } catch (e) {
-  errors.push(`Check #56 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #56 v12.64 guard failed: ${e.message}`);
 }
 
-// 57. v12.63 Unified PNG Export 3D Icon, Gold Moon Bezel, Inline Weather SVGs & 11-Light-Theme AAA Contrast Guard
+// 57. v12.64 Unified PNG Export 3D Icon, Gold Moon Bezel, Inline Weather SVGs & 11-Light-Theme AAA Contrast Guard
 try {
   const idx57 = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const app57 = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
@@ -1584,10 +1584,10 @@ try {
     }
   }
 } catch (e) {
-  errors.push(`Check #57 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #57 v12.64 guard failed: ${e.message}`);
 }
 
-// 58. v12.63 Pure Palette Banner Collapse Guard (Mobile & Desktop)
+// 58. v12.64 Pure Palette Banner Collapse Guard (Mobile & Desktop)
 try {
   const seas58 = fs.readFileSync(path.join(ROOT, 'css/nks-seasonal-themes.css'), 'utf8');
   const app58 = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
@@ -1595,10 +1595,10 @@ try {
     errors.push('Check #58: Missing Pure Palette banner collapse guard in css/nks-seasonal-themes.css or js/app.js');
   }
 } catch (e) {
-  errors.push(`Check #58 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #58 v12.64 guard failed: ${e.message}`);
 }
 
-// 59. v12.63 Root-Cause Mobile Pure-Palette Banner Flash & Empty-Bar Guard
+// 59. v12.64 Root-Cause Mobile Pure-Palette Banner Flash & Empty-Bar Guard
 try {
   const boot59 = fs.readFileSync(path.join(ROOT, 'js/boot-init.js'), 'utf8');
   const seas59 = fs.readFileSync(path.join(ROOT, 'css/nks-seasonal-themes.css'), 'utf8');
@@ -1606,10 +1606,10 @@ try {
     errors.push('Check #59: Missing early pure-palette boot guard or hidden banner collapse rule');
   }
 } catch (e) {
-  errors.push(`Check #59 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #59 v12.64 guard failed: ${e.message}`);
 }
 
-// 60. v12.63 AST Reduced-Motion Leak Guard, Civic Banner Collapse, Boot Store Key & Cascade Layer Integrity
+// 60. v12.64 AST Reduced-Motion Leak Guard, Civic Banner Collapse, Boot Store Key & Cascade Layer Integrity
 try {
   const boot60 = fs.readFileSync(path.join(ROOT, 'js/boot-init.js'), 'utf8');
   const app60 = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
@@ -1643,10 +1643,10 @@ try {
     }
   }
 } catch (e) {
-  errors.push(`Check #60 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #60 v12.64 guard failed: ${e.message}`);
 }
 
-// 61. v12.63 Pure-Palette Greeting Card Button Hide & Mobile Site-Wide Button Alignment Guard
+// 61. v12.64 Pure-Palette Greeting Card Button Hide & Mobile Site-Wide Button Alignment Guard
 try {
   const app61 = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
   const ov61 = fs.readFileSync(path.join(ROOT, 'css/nks-overrides.css'), 'utf8');
@@ -1661,13 +1661,13 @@ try {
     errors.push('Check #61: Legacy 3-col .prayer-share-row rule still present (crushes Monthly Plan text on mobile)');
   }
   if (!ov61.includes('.prayer-share-row > .btn-prayer-today-png') || !ov61.includes('.prayer-adhan-bar .adhan-test-group')) {
-    errors.push('Check #61: Missing v12.63 mobile button alignment rules in css/nks-overrides.css');
+    errors.push('Check #61: Missing v12.64 mobile button alignment rules in css/nks-overrides.css');
   }
 } catch (e) {
-  errors.push(`Check #61 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #61 v12.64 guard failed: ${e.message}`);
 }
 
-// 62. v12.63 Unified Social Greeting Photo Card, 0-Collision Greeting Studio Solver, Wisdom/Prayer PNG Bidi & Mobile Short-Label/Modal-Head Guard
+// 62. v12.64 Unified Social Greeting Photo Card, 0-Collision Greeting Studio Solver, Wisdom/Prayer PNG Bidi & Mobile Short-Label/Modal-Head Guard
 try {
   const app62 = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
   const ram62 = fs.readFileSync(path.join(ROOT, 'js/mod-ramadan.js'), 'utf8');
@@ -1686,10 +1686,10 @@ try {
     errors.push('Check #62: Missing short Monthly Plan label or unified 40px modal-head CSS in css/nks-overrides.css');
   }
 } catch (e) {
-  errors.push(`Check #62 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #62 v12.64 guard failed: ${e.message}`);
 }
 
-// 63. v12.63 All-35-Theme Top/Bottom Trims, Nordlys 9-Lang Calligraphy + 3D Assets, Flag-Free 17. mai Luxury Assets & 35-Theme WCAG AAA Guard
+// 63. v12.64 All-35-Theme Top/Bottom Trims, Nordlys 9-Lang Calligraphy + 3D Assets, Flag-Free 17. mai Luxury Assets & 35-Theme WCAG AAA Guard
 try {
   const idx63 = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const boot63 = fs.readFileSync(path.join(ROOT, 'js/boot-init.js'), 'utf8');
@@ -1712,14 +1712,14 @@ try {
   for (const assetFn of ['banner-cap-nordlys-l.webp', 'banner-cap-nordlys-r.webp', 'orn-nordlys-1.webp', 'orn-nordlys-2.webp', 'banner-cap-17mai-l.webp', 'banner-cap-17mai-r.webp', 'banner-cap-17mai-ivory-l.webp', 'banner-cap-17mai-ivory-r.webp', 'orn-17mai-1.webp', 'orn-17mai-2.webp', 'icon-17mai-1.webp', 'icon-17mai-2.webp', 'icon-17mai-3.webp', 'callig-nordlys-ar.webp', 'callig-nordlys-nb.webp', 'callig-nordlys-ur.webp']) {
     const p63 = path.join(ROOT, 'images', assetFn);
     if (!fs.existsSync(p63) || fs.statSync(p63).size < 1000) {
-      errors.push(`Check #63: Missing or undersized v12.63 luxury asset images/${assetFn}`);
+      errors.push(`Check #63: Missing or undersized v12.64 luxury asset images/${assetFn}`);
     }
   }
 } catch (e) {
-  errors.push(`Check #63 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #63 v12.64 guard failed: ${e.message}`);
 }
 
-// 64. v12.63 Studio 3D Metallic Nordlys & 17. mai Pendants, Seamless Friezes & Thuluth Nordlys Calligraphy Guard
+// 64. v12.64 Studio 3D Metallic Nordlys & 17. mai Pendants, Seamless Friezes & Thuluth Nordlys Calligraphy Guard
 try {
   const boot64 = fs.readFileSync(path.join(ROOT, 'js/boot-init.js'), 'utf8');
   const app64 = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
@@ -1727,8 +1727,8 @@ try {
   if (!boot64.includes('"ar": 2.425') || !app64.includes('"ar": 2.425')) {
     errors.push('Check #64: Missing monumental Thuluth Nordlys aspect ratio (2.425) in boot-init.js / app.js');
   }
-  if (!seas64.includes('v12.63 STUDIO 3D METALLIC PENDANTS') || !seas64.includes('--ban-trim-h: 16% !important')) {
-    errors.push('Check #64: Missing v12.63 studio 3D trim/pendant polish rules in css/nks-seasonal-themes.css');
+  if (!seas64.includes('v12.64 STUDIO 3D METALLIC PENDANTS') || !seas64.includes('--ban-trim-h: 16% !important')) {
+    errors.push('Check #64: Missing v12.64 studio 3D trim/pendant polish rules in css/nks-seasonal-themes.css');
   }
   for (const fn64 of [
     'callig-nordlys-ar.webp', 'orn-nordlys-1.webp', 'orn-nordlys-2.webp',
@@ -1744,10 +1744,10 @@ try {
     }
   }
 } catch (e) {
-  errors.push(`Check #64 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #64 v12.64 guard failed: ${e.message}`);
 }
 
-// 65. v12.63 All-35 Studio Macro Metallic Friezes + 9-Language Nordlys Greeting Card Studio (3 Templates x 3 Formats) Guard
+// 65. v12.64 All-35 Studio Macro Metallic Friezes + 9-Language Nordlys Greeting Card Studio (3 Templates x 3 Formats) Guard
 try {
   const ram65 = fs.readFileSync(path.join(ROOT, 'js/mod-ramadan.js'), 'utf8');
   const app65 = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
@@ -1758,8 +1758,8 @@ try {
   if (!app65.includes('isNordlysCardActive') || !app65.includes('icon-nordlys-3d.webp')) {
     errors.push('Check #65: Missing Nordlys Prayer Card Greeting Card button wiring in js/app.js');
   }
-  if (!seas65.includes('v12.63 MACRO-CLARITY STUDIO 3D METALLIC FRIEZE POLISH')) {
-    errors.push('Check #65: Missing v12.63 macro frieze height polish in css/nks-seasonal-themes.css');
+  if (!seas65.includes('v12.64 MACRO-CLARITY STUDIO 3D METALLIC FRIEZE POLISH')) {
+    errors.push('Check #65: Missing v12.64 macro frieze height polish in css/nks-seasonal-themes.css');
   }
   for (const trim65 of [
     'banner-trim-hijri.webp', 'banner-trim-isra.webp', 'banner-trim-shaban.webp',
@@ -1784,10 +1784,10 @@ try {
     errors.push('Check #65: Missing images/icon-nordlys-3d.webp');
   }
 } catch (e) {
-  errors.push(`Check #65 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #65 v12.64 guard failed: ${e.message}`);
 }
 
-// 66. v12.63 Automated Numeric WCAG 2.2 Luminance Contrast Gate (All 35 Themes) + Flag-Free 3D Norway Emblem + Nordlys 3-Icon Picker Guard
+// 66. v12.64 Automated Numeric WCAG 2.2 Luminance Contrast Gate (All 35 Themes) + Flag-Free 3D Norway Emblem + Nordlys 3-Icon Picker Guard
 try {
   const _hexToLum = (hex) => {
     const h = String(hex || '').replace('#', '');
@@ -1853,14 +1853,14 @@ try {
   for (const fn66 of ['icon-no-emblem-3d.webp', 'icon-nordlys-3d.webp', 'icon-nordlys-2.webp', 'icon-nordlys-3.webp']) {
     const p66 = path.join(ROOT, 'images', fn66);
     if (!fs.existsSync(p66) || fs.statSync(p66).size < 10000) {
-      errors.push(`Check #66: Missing or undersized v12.63 3D emblem images/${fn66}`);
+      errors.push(`Check #66: Missing or undersized v12.64 3D emblem images/${fn66}`);
     }
   }
 } catch (e) {
-  errors.push(`Check #66 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #66 v12.64 guard failed: ${e.message}`);
 }
 
-// 67. v12.63 Deadlock-Proof News Publish/Translation Engine, Unified 3D Holiday Category Icons & 17. mai 4th Emblem Guard
+// 67. v12.64 Deadlock-Proof News Publish/Translation Engine, Unified 3D Holiday Category Icons & 17. mai 4th Emblem Guard
 try {
   const aa67  = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
   const amc67 = fs.readFileSync(path.join(ROOT, 'js/admin-mod-content.js'), 'utf8');
@@ -1879,10 +1879,10 @@ try {
     errors.push('Check #67: Missing 4th Norway 3D medallion emblem option for 17. mai in js/mod-ramadan.js');
   }
 } catch (e) {
-  errors.push(`Check #67 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #67 v12.64 guard failed: ${e.message}`);
 }
 
-// 68. v12.63 Live Translation Progress + 4s Instant-Skip + Universal Admin Save Locks + Orphan CSS Cleanup Guard
+// 68. v12.64 Live Translation Progress + 4s Instant-Skip + Universal Admin Save Locks + Orphan CSS Cleanup Guard
 try {
   const aa68  = fs.readFileSync(path.join(ROOT, 'js/auth-admin.js'), 'utf8');
   const amc68 = fs.readFileSync(path.join(ROOT, 'js/admin-mod-content.js'), 'utf8');
@@ -1897,8 +1897,23 @@ try {
     errors.push('Check #68: Orphaned .no-flag-svg CSS rule still present in css/nks-overrides.css');
   }
 } catch (e) {
-  errors.push(`Check #68 v12.63 guard failed: ${e.message}`);
+  errors.push(`Check #68 v12.64 guard failed: ${e.message}`);
 }
+
+// 69. v12.64 Shared __NKS_ADM_CORE.runResilientTranslateBatch + Retry-Failed-Only Button + Sticky Save Bar Lock Guard
+try {
+  const ap69  = fs.readFileSync(path.join(ROOT, 'js/admin-panel.js'), 'utf8');
+  const amc69 = fs.readFileSync(path.join(ROOT, 'js/admin-mod-content.js'), 'utf8');
+  if (!ap69.includes('runResilientTranslateBatch') || !ap69.includes('btn.dataset.saving === "1"')) {
+    errors.push('Check #69: Missing shared runResilientTranslateBatch or Sticky Save Bar lock in js/admin-panel.js');
+  }
+  if (!amc69.includes('RETRY_FAILED_UI_9') || !amc69.includes('failedNewsLangs')) {
+    errors.push('Check #69: Missing 1-click Retry-Failed-Languages-Only button in js/admin-mod-content.js');
+  }
+} catch (e) {
+  errors.push(`Check #69 v12.64 guard failed: ${e.message}`);
+}
+
 
 
 

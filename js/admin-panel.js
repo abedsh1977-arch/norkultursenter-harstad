@@ -7,7 +7,7 @@
      - js/admin-cms.js            (Universal Site Text Editor)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_ADMIN = "12.63";
+  window.__NKS_VER_ADMIN = "12.64";
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
@@ -35,7 +35,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=12.63" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=12.64" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -1036,12 +1036,12 @@
     if (isAdminModLoaded(modKey)) return Promise.resolve(true);
     if (_admModPromises[modKey]) return _admModPromises[modKey];
     const fileMap = {
-      content: "js/admin-mod-content.js?v=12.63",
-      community: "js/admin-mod-community.js?v=12.63",
-      settings: "js/admin-mod-settings.js?v=12.63",
-      display_users: "js/admin-mod-display-users.js?v=12.63",
-      archive_stats: "js/admin-mod-archive-stats.js?v=12.63",
-      cms: "js/admin-cms.js?v=12.63"
+      content: "js/admin-mod-content.js?v=12.64",
+      community: "js/admin-mod-community.js?v=12.64",
+      settings: "js/admin-mod-settings.js?v=12.64",
+      display_users: "js/admin-mod-display-users.js?v=12.64",
+      archive_stats: "js/admin-mod-archive-stats.js?v=12.64",
+      cms: "js/admin-cms.js?v=12.64"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(false);
@@ -1156,7 +1156,7 @@
 
 
   // =========================================================================
-  // v12.63 FLOATING STICKY SAVE BAR + Ctrl+S DISPATCHER + MOBILE ADMIN UX BAR
+  // v12.64 FLOATING STICKY SAVE BAR + Ctrl+S DISPATCHER + MOBILE ADMIN UX BAR
   // =========================================================================
   const STICKY_SAVE_UI_9 = {
     nb: { msg: "Du har ulagrede endringer i denne fanen", save: "💾 Lagre nå (Ctrl+S)", dismiss: "Avvis", mobNav: "Velg fane", more: "⋯ Flere valg" },
@@ -1188,6 +1188,7 @@
       btn = candidates.find(b => b.offsetParent !== null) || candidates[0] || null;
     }
     if (btn) {
+      if (btn.disabled || btn.dataset.saving === "1" || btn.dataset.busy === "1") return true;
       btn.click();
       return true;
     }
@@ -1233,6 +1234,9 @@
     if (dsEl) dsEl.textContent = U9.dismiss;
 
     const dispDirty = !!(window.__NKS_ADM_MODS.display_users && typeof window.__NKS_ADM_MODS.display_users.hasUnsavedDisplayChanges === "function" && window.__NKS_ADM_MODS.display_users.hasUnsavedDisplayChanges());
+    const activeSecNow = document.querySelector("#modal-admin-panel .admin-panel-section.active");
+    const activeSaving = Boolean(activeSecNow && activeSecNow.querySelector('button[data-saving="1"], button[data-busy="1"]'));
+    if (svEl) svEl.disabled = activeSaving;
     const isDirty = isLoggedIn() && (isAdminFormDirty() || dispDirty);
     bar.classList.toggle("is-visible", isDirty);
   }
@@ -1299,6 +1303,125 @@
     }
   }
 
+
+  const TRANS_PROGRESS_UI_9 = {
+    nb: { skipBtn: "⚡ Lagre nå uten å vente på oversettelse", skipping: "⚡ Lagrer umiddelbart..." },
+    en: { skipBtn: "⚡ Save now without waiting for translation", skipping: "⚡ Saving immediately..." },
+    ar: { skipBtn: "⚡ حفظ فوري بدون انتظار الترجمة", skipping: "⚡ جارٍ الحفظ الفوري..." },
+    so: { skipBtn: "⚡ Kaydi hadda adigoon sugin turjumaadda", skipping: "⚡ Hadda ayaa la kaydinayaa..." },
+    tr: { skipBtn: "⚡ Çeviriyi beklemeden hemen kaydet", skipping: "⚡ Hemen kaydediliyor..." },
+    ku: { skipBtn: "⚡ Bêyî benda wergerê niha tomar bike", skipping: "⚡ Niha tê tomarkirin..." },
+    ur: { skipBtn: "⚡ ترجمے کا انتظار کیے بغیر فوراً محفوظ کریں", skipping: "⚡ فوراً محفوظ ہو رہا ہے..." },
+    fa: { skipBtn: "⚡ ذخیره فوری بدون انتظار برای ترجمه", skipping: "⚡ در حال ذخیره فوری..." },
+    ps: { skipBtn: "⚡ له ژباړې پرته سمدستي ثبت کړئ", skipping: "⚡ سمدستي ثبتېږي..." }
+  };
+
+  // v12.64 Shared Deadlock-Proof Multi-Field Translator (available to ALL admin modules via __NKS_ADM_CORE!)
+  async function runResilientTranslateBatch(entries, srcLang, statusEl, uiLang, opts) {
+    const out = {};
+    const neededEntries = (entries || []).filter(e => e && e.needed && String(e.text || "").trim());
+    if (!neededEntries.length) return out;
+
+    const allowSkip = Boolean(opts && opts.allowSkip);
+    const maxTotalMs = (opts && Number(opts.maxTotalMs) > 2000) ? Number(opts.maxTotalMs) : 13000;
+    const L9 = TRANS_PROGRESS_UI_9[uiLang] || TRANS_PROGRESS_UI_9.nb;
+    const baseTxt = tAdm("translating");
+
+    let resolveSkip = null;
+    const skipSignal = {
+      skipped: false,
+      promise: new Promise((res) => { resolveSkip = res; })
+    };
+
+    const uniqTexts = [];
+    const seenTxt = new Set();
+    neededEntries.forEach(e => {
+      const t = String(e.text || "").trim();
+      if (!seenTxt.has(t)) { seenTxt.add(t); uniqTexts.push(t); }
+    });
+
+    const perTxtDone = new Map();
+    const totalSteps = Math.max(1, uniqTexts.length * (LANGS.length - 1));
+    let skipShown = false;
+    let skipTimer = null;
+
+    const paintStatus = () => {
+      if (!statusEl) return;
+      let doneSum = 0;
+      perTxtDone.forEach((v) => { doneSum += v; });
+      const pctDone = Math.min(doneSum, totalSteps);
+      const langDone = Math.min(LANGS.length - 1, Math.floor((pctDone / totalSteps) * (LANGS.length - 1)));
+      const label = skipSignal.skipped ? L9.skipping : `${baseTxt} (${langDone}/${LANGS.length - 1})`;
+      statusEl.className = "alert-box alert-info";
+      statusEl.style.display = "block";
+      let txtSpan = statusEl.querySelector(".adm-tr-prog-txt");
+      if (!txtSpan) {
+        statusEl.textContent = "";
+        const row = document.createElement("div");
+        row.className = "adm-tr-prog-row";
+        txtSpan = document.createElement("span");
+        txtSpan.className = "adm-tr-prog-txt";
+        row.appendChild(txtSpan);
+        statusEl.appendChild(row);
+      }
+      txtSpan.textContent = label;
+      if (allowSkip && skipShown && !skipSignal.skipped && !statusEl.querySelector(".adm-tr-skip-btn")) {
+        const row = statusEl.querySelector(".adm-tr-prog-row") || statusEl;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-outline btn-sm adm-tr-skip-btn";
+        btn.textContent = L9.skipBtn;
+        btn.addEventListener("click", () => {
+          skipSignal.skipped = true;
+          btn.disabled = true;
+          paintStatus();
+          if (resolveSkip) resolveSkip("skipped");
+        });
+        row.appendChild(btn);
+      }
+    };
+
+    paintStatus();
+    if (allowSkip && statusEl) {
+      skipTimer = setTimeout(() => {
+        if (!skipSignal.skipped) { skipShown = true; paintStatus(); }
+      }, 4000);
+    }
+
+    const uniqPromises = new Map();
+    uniqTexts.forEach((t) => {
+      perTxtDone.set(t, 0);
+      uniqPromises.set(t, autoTranslateToAllLangs(t, srcLang, {
+        maxTotalMs,
+        skipSignal,
+        onProgress: (d) => {
+          perTxtDone.set(t, d);
+          paintStatus();
+        }
+      }));
+    });
+
+    try {
+      const allP = Promise.all(uniqTexts.map(async (t) => [t, await uniqPromises.get(t)]));
+      const settled = await Promise.race([
+        allP,
+        skipSignal.promise.then(() => null),
+        new Promise((r) => setTimeout(() => r(null), maxTotalMs + 1500))
+      ]);
+      const byTxt = new Map();
+      if (Array.isArray(settled)) {
+        settled.forEach(([t, map]) => byTxt.set(t, map));
+      }
+      neededEntries.forEach(e => {
+        const t = String(e.text || "").trim();
+        out[e.key] = byTxt.get(t) || null;
+      });
+    } finally {
+      if (skipTimer) clearTimeout(skipTimer);
+    }
+    return out;
+  }
+
   // Shared Core API consumed by lazy modules (admin-mod-content / community / governance)
   window.__NKS_ADM_CORE = {
     renderPermIconHtml,
@@ -1315,7 +1438,9 @@
     getAdmSettingsGroup,
     setAdmSettingsGroup,
     getMemberFilterMode,
-    setMemberFilterMode
+    setMemberFilterMode,
+    runResilientTranslateBatch,
+    syncStickySaveBar
   };
 
   window.__NKS_ADM_UI = {

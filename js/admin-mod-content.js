@@ -11,7 +11,7 @@
     markAdminDirty, clearAdminDirty, isAdminFormDirty, getAdminSyncState, getAdminConflictNotice, clearAdminConflictNotice,
     logPublicationEvent, isPrimaryAdminOnly, uploadMediaToCloudOrKeep, mergeCloudPubAuditItems, isCloudStorageUploadActive, cleanupOrphanCloudUrls,
     applyLogoWatermark, autoTranslateToAllLangs, buildDefaultCommunitySection, buildDefaultVisibility,
-    clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning,
+    clearAdminDomPanels, closeModalById, enforceAdminPermissions, escapeHtml, formatTranslateWarning, getLastTranslateReport, translateOneLang,
     getAdminUsers, getCurrentAdminSession, getHarstadTodayISO, getLang, hashUserPassword, hasPermission,
     hydrateCommunityToolsDefaults, importMembersSpreadsheet, DEFAULT_BOARD_COMMITTEES, getBoardCommitteeByKey,
     isDeputyBoardMember, isGenericBoardPlaceholderName, isLoggedIn, isRtlCode, isSafeHttpsUrl,
@@ -25,126 +25,20 @@
     renderPermIconHtml, ext9, notifyQuickSaved, renderAdminWorkspaceChrome,
     jumpToAdminTarget, registerAdminUndo, updateAdminPerfChip, renderAdminPanel,
     renderSingleAdminTab, markAdminTabDirty, renderAdmDisplaySafe,
-    getAdmSettingsGroup, setAdmSettingsGroup, getMemberFilterMode, setMemberFilterMode
+    getAdmSettingsGroup, setAdmSettingsGroup, getMemberFilterMode, setMemberFilterMode, runResilientTranslateBatch, syncStickySaveBar
   } = C;
 
-  const TRANS_PROGRESS_UI_9 = {
-    nb: { skipBtn: "⚡ Lagre nå uten å vente på oversettelse", skipping: "⚡ Lagrer umiddelbart..." },
-    en: { skipBtn: "⚡ Save now without waiting for translation", skipping: "⚡ Saving immediately..." },
-    ar: { skipBtn: "⚡ حفظ فوري بدون انتظار الترجمة", skipping: "⚡ جارٍ الحفظ الفوري..." },
-    so: { skipBtn: "⚡ Kaydi hadda adigoon sugin turjumaadda", skipping: "⚡ Hadda ayaa la kaydinayaa..." },
-    tr: { skipBtn: "⚡ Çeviriyi beklemeden hemen kaydet", skipping: "⚡ Hemen kaydediliyor..." },
-    ku: { skipBtn: "⚡ Bêyî benda wergerê niha tomar bike", skipping: "⚡ Niha tê tomarkirin..." },
-    ur: { skipBtn: "⚡ ترجمے کا انتظار کیے بغیر فوراً محفوظ کریں", skipping: "⚡ فوراً محفوظ ہو رہا ہے..." },
-    fa: { skipBtn: "⚡ ذخیره فوری بدون انتظار برای ترجمه", skipping: "⚡ در حال ذخیره فوری..." },
-    ps: { skipBtn: "⚡ له ژباړې پرته سمدستي ثبت کړئ", skipping: "⚡ سمدستي ثبتېږي..." }
+  const RETRY_FAILED_UI_9 = {
+    nb: { btn: "🔄 Oversett kun feilede språk", busy: "⏳ Oversetter feilede språk...", ok: "✅ Alle feilede språk ble oversatt og lagret!" },
+    en: { btn: "🔄 Retry failed languages only", busy: "⏳ Retrying failed languages...", ok: "✅ All failed languages translated and saved!" },
+    ar: { btn: "🔄 إعادة ترجمة اللغات المتعثّرة فقط", busy: "⏳ جارٍ إعادة ترجمة اللغات المتعثّرة...", ok: "✅ تم إكمال ترجمة اللغات المتعثّرة وحفظها!" },
+    so: { btn: "🔄 Ku celi luqadaha fashilmay oo keliya", busy: "⏳ Dib u turjumaya...", ok: "✅ Dhammaan luqadaha waa la turjumay oo la kaydiyay!" },
+    tr: { btn: "🔄 Yalnızca başarısız dilleri yeniden çevir", busy: "⏳ Yeniden çevriliyor...", ok: "✅ Eksik diller çevrildi ve kaydedildi!" },
+    ku: { btn: "🔄 Tenê zimanên biserneketî dîsa wergerîne", busy: "⏳ Dîsa tê wergerandin...", ok: "✅ Hemû ziman hatin wergerandin û tomarkirin!" },
+    ur: { btn: "🔄 صرف ناکام زبانوں کا دوبارہ ترجمہ کریں", busy: "⏳ دوبارہ ترجمہ ہو رہا ہے...", ok: "✅ تمام باقی زبانوں کا ترجمہ محفوظ ہو گیا!" },
+    fa: { btn: "🔄 ترجمه مجدد فقط زبان‌های ناموفق", busy: "⏳ در حال ترجمه مجدد...", ok: "✅ همه زبان‌های باقی‌مانده ترجمه و ذخیره شدند!" },
+    ps: { btn: "🔄 یوازې پاتې ژبې بیا وژباړئ", busy: "⏳ بیا ژباړل کېږي...", ok: "✅ ټولې پاتې ژبې وژباړل شوې او ثبت شوې!" }
   };
-
-  // v12.63 Shared Deadlock-Proof Multi-Field Translator with Live Progress (X/8) & 4s Instant-Skip Hatch
-  async function runResilientTranslateBatch(entries, srcLang, statusEl, uiLang, opts) {
-    const out = {};
-    const neededEntries = (entries || []).filter(e => e && e.needed && String(e.text || "").trim());
-    if (!neededEntries.length) return out;
-
-    const allowSkip = Boolean(opts && opts.allowSkip);
-    const maxTotalMs = (opts && Number(opts.maxTotalMs) > 2000) ? Number(opts.maxTotalMs) : 13000;
-    const L9 = TRANS_PROGRESS_UI_9[uiLang] || TRANS_PROGRESS_UI_9.nb;
-    const baseTxt = tAdm("translating");
-
-    let resolveSkip = null;
-    const skipSignal = {
-      skipped: false,
-      promise: new Promise((res) => { resolveSkip = res; })
-    };
-
-    const uniqTexts = [];
-    const seenTxt = new Set();
-    neededEntries.forEach(e => {
-      const t = String(e.text || "").trim();
-      if (!seenTxt.has(t)) { seenTxt.add(t); uniqTexts.push(t); }
-    });
-
-    const perTxtDone = new Map();
-    const totalSteps = Math.max(1, uniqTexts.length * (LANGS.length - 1));
-    let skipShown = false;
-    let skipTimer = null;
-
-    const paintStatus = () => {
-      if (!statusEl) return;
-      let doneSum = 0;
-      perTxtDone.forEach((v) => { doneSum += v; });
-      const pctDone = Math.min(doneSum, totalSteps);
-      const langDone = Math.min(LANGS.length - 1, Math.floor((pctDone / totalSteps) * (LANGS.length - 1)));
-      const label = skipSignal.skipped ? L9.skipping : `${baseTxt} (${langDone}/${LANGS.length - 1})`;
-      statusEl.className = "alert-box alert-info";
-      statusEl.style.display = "block";
-      let txtSpan = statusEl.querySelector(".adm-tr-prog-txt");
-      if (!txtSpan) {
-        statusEl.textContent = "";
-        const row = document.createElement("div");
-        row.className = "adm-tr-prog-row";
-        txtSpan = document.createElement("span");
-        txtSpan.className = "adm-tr-prog-txt";
-        row.appendChild(txtSpan);
-        statusEl.appendChild(row);
-      }
-      txtSpan.textContent = label;
-      if (allowSkip && skipShown && !skipSignal.skipped && !statusEl.querySelector(".adm-tr-skip-btn")) {
-        const row = statusEl.querySelector(".adm-tr-prog-row") || statusEl;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn btn-outline btn-sm adm-tr-skip-btn";
-        btn.textContent = L9.skipBtn;
-        btn.addEventListener("click", () => {
-          skipSignal.skipped = true;
-          btn.disabled = true;
-          paintStatus();
-          if (resolveSkip) resolveSkip("skipped");
-        });
-        row.appendChild(btn);
-      }
-    };
-
-    paintStatus();
-    if (allowSkip && statusEl) {
-      skipTimer = setTimeout(() => {
-        if (!skipSignal.skipped) { skipShown = true; paintStatus(); }
-      }, 4000);
-    }
-
-    const uniqPromises = new Map();
-    uniqTexts.forEach((t) => {
-      perTxtDone.set(t, 0);
-      uniqPromises.set(t, autoTranslateToAllLangs(t, srcLang, {
-        maxTotalMs,
-        skipSignal,
-        onProgress: (d) => {
-          perTxtDone.set(t, d);
-          paintStatus();
-        }
-      }));
-    });
-
-    try {
-      const allP = Promise.all(uniqTexts.map(async (t) => [t, await uniqPromises.get(t)]));
-      const settled = await Promise.race([
-        allP,
-        skipSignal.promise.then(() => null),
-        new Promise((r) => setTimeout(() => r(null), maxTotalMs + 1500))
-      ]);
-      const byTxt = new Map();
-      if (Array.isArray(settled)) {
-        settled.forEach(([t, map]) => byTxt.set(t, map));
-      }
-      neededEntries.forEach(e => {
-        const t = String(e.text || "").trim();
-        out[e.key] = byTxt.get(t) || null;
-      });
-    } finally {
-      if (skipTimer) clearTimeout(skipTimer);
-    }
-    return out;
-  }
 
   const TRANS_EMPTY_ONLY_9 = {
     nb: "Kun tomme felt", en: "Empty fields only", ar: "الفارغ فقط",
@@ -248,7 +142,7 @@
   // ---- TAB 2B: CUSTOM & SEASONAL DHIKR / REMINDERS (30 Built-in + Custom Scheduled) ----
 
   // =========================================================================
-  // v12.63 BULK ACTIONS (WITH UNDO) & SMART BASE64 -> WEBP MEDIA MANAGER (9 LANGS)
+  // v12.64 BULK ACTIONS (WITH UNDO) & SMART BASE64 -> WEBP MEDIA MANAGER (9 LANGS)
   // =========================================================================
   const BULK_MEDIA_UI_9 = {
     nb: { selAll: "Velg alle", selected: "valgt", show: "👁️ Vis valgte", hide: "🙈 Skjul valgte", del: "🗑️ Slett valgte", delConfirm: "Slette valgte elementer? Du kan angre umiddelbart.", undone: "↩️ Massehandling angret!", done: "✅ Oppdatert", mmHead: "🗜️ Mediebehandler — Base64 til WebP-komprimering", mmNone: "✅ Ingen tunge innebygde Base64-bilder funnet i databasen!", mmFound: "innebygde bilder funnet", mmCompAll: "⚡ Komprimer alle tunge (>60 KB) til WebP", mmCompOne: "🗜️ WebP", mmBusy: "⏳ Komprimerer...", mmSaved: "✅ Sparte", mmColSrc: "Kilde", mmColSz: "Størrelse" },
@@ -1286,7 +1180,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=12.63" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=12.64" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -1441,6 +1335,7 @@
       const origSaveLabel = saveBtn.textContent;
       saveBtn.dataset.saving = "1";
       saveBtn.disabled = true;
+      if (typeof syncStickySaveBar === "function") syncStickySaveBar();
       try {
         const tChanged = !!editingNewsId && srcT !== String((orig.title && orig.title[srcLang]) || "").trim();
         const eChanged = !!editingNewsId && srcE !== String((orig.excerpt && orig.excerpt[srcLang]) || "").trim();
@@ -1553,11 +1448,68 @@
         saveStore(false, ["news", "gallery"]);
         try { renderAdminWorkspaceChrome(); } catch {}
         renderAdmNews();
+        const repNews = (typeof getLastTranslateReport === "function") ? getLastTranslateReport() : { hadFallback: false, failedLangs: [] };
+        const failedNewsLangs = Array.isArray(repNews.failedLangs) ? repNews.failedLangs.filter(l => l && l !== srcLang) : [];
         const st = document.getElementById("adm-news-status");
         if (st) {
           st.className = warn ? "alert-box alert-warn" : "alert-box alert-success";
           st.style.display = "block";
-          st.textContent = warn || ("✅ " + tAdm("savedOk"));
+          st.textContent = "";
+          const row = document.createElement("div");
+          row.className = "adm-tr-prog-row";
+          const txtEl = document.createElement("span");
+          txtEl.textContent = warn || ("✅ " + tAdm("savedOk"));
+          row.appendChild(txtEl);
+          if (warn && failedNewsLangs.length && typeof translateOneLang === "function") {
+            const R9 = RETRY_FAILED_UI_9[lang] || RETRY_FAILED_UI_9.nb;
+            const retryBtn = document.createElement("button");
+            retryBtn.type = "button";
+            retryBtn.className = "btn btn-outline btn-sm adm-tr-skip-btn";
+            retryBtn.textContent = `${R9.btn} (${failedNewsLangs.map(x => x.toUpperCase()).join(", ")})`;
+            const savedRecId = record.id;
+            const savedSrcLang = srcLang;
+            retryBtn.addEventListener("click", async () => {
+              if (retryBtn.dataset.busy === "1") return;
+              retryBtn.dataset.busy = "1";
+              retryBtn.disabled = true;
+              retryBtn.textContent = R9.busy;
+              try {
+                const targetRec = (STORE.news || []).find(n => n && n.id === savedRecId);
+                if (!targetRec) return;
+                const deadlineAt = Date.now() + 13000;
+                const sT = String((targetRec.title && targetRec.title[savedSrcLang]) || "").trim();
+                const sE = String((targetRec.excerpt && targetRec.excerpt[savedSrcLang]) || sT).trim();
+                const sB = String((targetRec.body && targetRec.body[savedSrcLang]) || sE || sT).trim();
+                const stillFailed = [];
+                for (const fl of failedNewsLangs) {
+                  if (Date.now() >= deadlineAt) { stillFailed.push(fl); continue; }
+                  let okAll = true;
+                  try {
+                    const rT = sT ? await translateOneLang(sT, savedSrcLang, fl, deadlineAt) : { ok: true, text: "" };
+                    const rE = (sE && sE !== sT) ? await translateOneLang(sE, savedSrcLang, fl, deadlineAt) : rT;
+                    const rB = (sB && sB !== sE && sB !== sT) ? await translateOneLang(sB, savedSrcLang, fl, deadlineAt) : (sB === sE ? rE : rT);
+                    if (rT && rT.ok && rT.text) targetRec.title[fl] = rT.text; else okAll = false;
+                    if (rE && rE.ok && rE.text) targetRec.excerpt[fl] = rE.text; else okAll = false;
+                    if (rB && rB.ok && rB.text) targetRec.body[fl] = rB.text; else okAll = false;
+                  } catch { okAll = false; }
+                  if (!okAll) stillFailed.push(fl);
+                }
+                saveStore(false, ["news"]);
+                if (!stillFailed.length) {
+                  st.className = "alert-box alert-success";
+                  st.textContent = R9.ok;
+                } else {
+                  txtEl.textContent = `${R9.btn} (${stillFailed.map(x => x.toUpperCase()).join(", ")})`;
+                  retryBtn.disabled = false;
+                  retryBtn.textContent = `${R9.btn} (${stillFailed.map(x => x.toUpperCase()).join(", ")})`;
+                }
+              } finally {
+                delete retryBtn.dataset.busy;
+              }
+            });
+            row.appendChild(retryBtn);
+          }
+          st.appendChild(row);
         }
         if (typeof window.NKS_TOAST === "function" && (warn || !window.NKS_FIREBASE || !window.NKS_FIREBASE.isReady())) {
           window.NKS_TOAST(warn || ("✅ " + tAdm("savedOk")), warn ? "warn" : "success", warn ? 7000 : 4500);
@@ -1575,6 +1527,7 @@
         saveBtn.disabled = false;
         saveBtn.textContent = origSaveLabel;
         delete saveBtn.dataset.saving;
+        if (typeof syncStickySaveBar === "function") syncStickySaveBar();
       }
     });
 
@@ -2063,7 +2016,7 @@
       return `
       <div class="gallery-card ${(p.visible === false || isHiddenByNews) ? "adm-gal-dim" : ""} ${editingGalleryPhotoId === p.id ? "adm-gal-editing" : ""}">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=12.63"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=12.64"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption adm-u-382">
@@ -2098,7 +2051,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div class="adm-u-390">
-          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.63" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.64" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -2115,7 +2068,7 @@
         </div>
 
         <div class="adm-u-392">
-          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.63" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.64" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -2160,7 +2113,7 @@
         <div class="adm-u-045">
           <button type="button" class="btn btn-gold btn-sm" id="adm-gal-cleanup-btn">${escapeHtml(GP.cleanBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm adm-u-025" id="adm-gal-restore-btn">
-            <img src="images/icon-gallery.png?v=12.63" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+            <img src="images/icon-gallery.png?v=12.64" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
             <span>${escapeHtml(gL.restoreBtn)}</span>
           </button>
         </div>

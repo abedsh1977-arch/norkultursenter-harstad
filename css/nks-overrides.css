@@ -2003,7 +2003,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 
 
 /* ==========================================================================
-   v12.63 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
+   v12.64 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
    1. Desktop Quick-Icons placed cleanly inside .hero-right-col below #wisdom-card
    2. Enlarged Mobile Quick-Icons (56px), inline button icons (20px) & 2-col layout
    3. Greeting Studio Mobile Fix (flex-wrap, 3-col cards, fullscreen btn below frame)
@@ -2263,7 +2263,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.63 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
+/* v12.64 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
 .nks-utility-strip-wrap.is-in-hero-col {
   width: 100% !important;
   padding: 6px 0 0 !important;
@@ -2298,7 +2298,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.63 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
+/* v12.64 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
 .nks-prose-block{font-size:0.95rem;line-height:1.8;text-align:start}
 .nks-mp-isl{background:#ecfdf5;font-weight:800}
 .nks-mp-fri{background:#fdf6e7;font-weight:800}
@@ -2607,7 +2607,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 @keyframes nksDuaFadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 
 @layer nks-overrides {
-/* v12.63 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
+/* v12.64 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
 html[data-theme="dark"] .nks-p-161 {
   background: linear-gradient(145deg, #132d48 0%, #0f243b 100%) !important;
   border-color: #e3b963 !important;
@@ -2656,7 +2656,7 @@ html[data-theme="dark"] textarea::placeholder {
   }
 }
 
-/* v12.63 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
+/* v12.64 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
 .nks-print-size-dlg { max-width: 440px; }
 .nks-ps-sub { margin: 2px 0 12px; font-size: 0.84rem; color: #475569; text-align: center; }
 .nks-ps-thumb-row { display: flex; justify-content: center; margin-bottom: 12px; }
@@ -2677,7 +2677,7 @@ html[data-theme="dark"] .nks-ps-opt-copy strong { color: var(--dk-acc, #f6dc9b) 
 html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc) !important; }
 
 /* ==========================================================================
-   v12.63 LUXURY 3D METALLIC HOMEPAGE UI ICONS, 3D WEATHER & STUDIO EMBLEM PICKER
+   v12.64 LUXURY 3D METALLIC HOMEPAGE UI ICONS, 3D WEATHER & STUDIO EMBLEM PICKER
      ========================================================================== */
   .nks-ico-3d-ui {
     display: inline-block !important;
@@ -2730,7 +2730,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
 }
 
 
-/* v12.63 Gold Metallic Bezel on Realistic Moon Phase + Inline Weather Chip SVGs + Unified PNG Button Flex */
+/* v12.64 Gold Metallic Bezel on Realistic Moon Phase + Inline Weather Chip SVGs + Unified PNG Button Flex */
 .pcs-moon-photo {
   border-radius: 50% !important;
   border: 1.6px solid rgba(236, 198, 114, 0.92) !important;
@@ -2743,7 +2743,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
 .btn-occasion-png { display: inline-flex; align-items: center; gap: 5px; }
 
 /* ==========================================================================
-   v12.63 EXPERT SITE-WIDE BUTTON & ICON ALIGNMENT SYSTEM (Desktop + Mobile)
+   v12.64 EXPERT SITE-WIDE BUTTON & ICON ALIGNMENT SYSTEM (Desktop + Mobile)
    1. Fixes Monthly Plan button text crushed by #btn-prayer-today-png on mobile
    2. Symmetrical Prayer Card rows (Share Row, Adhan Bar, Astronomy/TV, Holiday)
    3. Unified Header, Wisdom, Occasions, News, Footer & Mobile Dock buttons
@@ -3061,7 +3061,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
 }
 
 /* ==========================================================================
-   v12.63 ACCEPTED PROPOSALS:
+   v12.64 ACCEPTED PROPOSALS:
    1. Crisp 1-line Short Label on Monthly Plan button for narrow phones (<= 420px)
    2. Unified Symmetrical 40px Modal Header Action Buttons on Mobile (<= 680px)
    ========================================================================== */
@@ -3112,7 +3112,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
   }
 }
 
-  /* v12.63 3D Metallic Norwegian Emblem Inline Badge & Filter Alignment (RTL + LTR) */
+  /* v12.64 3D Metallic Norwegian Emblem Inline Badge & Filter Alignment (RTL + LTR) */
   .nks-ico-no-3d,
   .nks-ico-hol-3d {
     display: inline-block !important;
