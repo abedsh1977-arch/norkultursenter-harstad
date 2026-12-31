@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY HOLIDAYS & SCHOOL CALENDAR MODAL (v12.71)
+   NOR KULTURSENTER HARSTAD — LAZY HOLIDAYS & SCHOOL CALENDAR MODAL (v12.72)
    - Loaded strictly on-demand when opening Holidays modal (0 KB boot)
    ========================================================================== */
 (function () {
@@ -70,7 +70,7 @@
     if (todayHits.length) {
       highlightBanner = `
         <div class="alert-box alert-success nks-p-012">
-          🎉 ${todayHits.map(h => `${h.kind === "norway" ? '<img src="images/icon-no-emblem-3d.webp?v=12.71" class="nks-ico-no-3d nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> ' + U.escapeHtml(ui.todayNo) : (h.kind === "eid" ? '<img src="images/icon-mosque.png?v=12.71" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> ' + U.escapeHtml(ui.todayEid) : (h.kind === "school" ? '<img src="images/icon-kids-edu.png?v=12.71" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> ' + U.escapeHtml(ui.todaySch) : '<img src="images/ramadan-icon-3.webp?v=12.71" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> ' + U.escapeHtml(ui.todayIsl)))} <strong>${U.escapeHtml(formatHolidayDisplayName(h, B.getLang()))}</strong>`).join(" • ")}
+          🎉 ${todayHits.map(h => `${h.kind === "norway" ? '<img src="images/icon-no-emblem-3d.webp?v=12.72" class="nks-ico-no-3d nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> ' + U.escapeHtml(ui.todayNo) : (h.kind === "eid" ? '<img src="images/icon-mosque.png?v=12.72" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> ' + U.escapeHtml(ui.todayEid) : (h.kind === "school" ? '<img src="images/icon-kids-edu.png?v=12.72" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> ' + U.escapeHtml(ui.todaySch) : '<img src="images/ramadan-icon-3.webp?v=12.72" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> ' + U.escapeHtml(ui.todayIsl)))} <strong>${U.escapeHtml(formatHolidayDisplayName(h, B.getLang()))}</strong>`).join(" • ")}
         </div>`;
     } else if (nextOverall) {
       const dLeft = diffIsoDays(todayIso, nextOverall.iso);
@@ -89,9 +89,9 @@
     const filterPillsHtml = `
       <div class="filter-pills nks-u-07" id="holidays-filter-pills">
         <button type="button" class="filter-pill ${B.getHolidaysFilter() === "all" ? "active" : ""}" data-hol-filter="all">${U.escapeHtml(ui.filterAll)} (${countBase.length})</button>
-        <button type="button" class="filter-pill ${B.getHolidaysFilter() === "norway" ? "active" : ""}" data-hol-filter="norway"><img src="images/icon-no-emblem-3d.webp?v=12.71" class="nks-ico-no-3d nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> <span>${U.escapeHtml(ui.filterNo)} (${noCount})</span></button>
-        <button type="button" class="filter-pill ${B.getHolidaysFilter() === "school" ? "active" : ""}" data-hol-filter="school"><img src="images/icon-kids-edu.png?v=12.71" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> <span>${U.escapeHtml(ui.filterSch)} (${schCount})</span></button>
-        <button type="button" class="filter-pill ${B.getHolidaysFilter() === "islamic" ? "active" : ""}" data-hol-filter="islamic"><img src="images/ramadan-icon-3.webp?v=12.71" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> <span>${U.escapeHtml(ui.filterIsl)} (${islCount})</span></button>
+        <button type="button" class="filter-pill ${B.getHolidaysFilter() === "norway" ? "active" : ""}" data-hol-filter="norway"><img src="images/icon-no-emblem-3d.webp?v=12.72" class="nks-ico-no-3d nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> <span>${U.escapeHtml(ui.filterNo)} (${noCount})</span></button>
+        <button type="button" class="filter-pill ${B.getHolidaysFilter() === "school" ? "active" : ""}" data-hol-filter="school"><img src="images/icon-kids-edu.png?v=12.72" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> <span>${U.escapeHtml(ui.filterSch)} (${schCount})</span></button>
+        <button type="button" class="filter-pill ${B.getHolidaysFilter() === "islamic" ? "active" : ""}" data-hol-filter="islamic"><img src="images/ramadan-icon-3.webp?v=12.72" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> <span>${U.escapeHtml(ui.filterIsl)} (${islCount})</span></button>
         <button type="button" class="filter-pill hol-toggle-upcoming ${B.getHolidaysUpcoming() ? "active" : ""}" id="btn-hol-toggle-upcoming">${U.escapeHtml(ui.upcomingOnly)}</button>
       </div>`;
 
@@ -116,12 +116,12 @@
       const isNext = !isToday && h.iso === nextInViewIso;
       const rowCls = isToday ? "hol-row-today" : (isNext ? "hol-row-next" : (isPast ? "hol-row-past" : ""));
       const tagHtml = h.kind === "norway"
-        ? `<span class="hol-badge-no"><img src="images/icon-no-emblem-3d.webp?v=12.71" class="nks-ico-no-3d nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> <span>${U.escapeHtml(ui.tagNo)}</span></span>`
+        ? `<span class="hol-badge-no"><img src="images/icon-no-emblem-3d.webp?v=12.72" class="nks-ico-no-3d nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> <span>${U.escapeHtml(ui.tagNo)}</span></span>`
         : (h.kind === "eid"
-            ? `<span class="hol-badge-eid"><img src="images/icon-mosque.png?v=12.71" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> <span>${U.escapeHtml(ui.tagEid)}</span></span>`
+            ? `<span class="hol-badge-eid"><img src="images/icon-mosque.png?v=12.72" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> <span>${U.escapeHtml(ui.tagEid)}</span></span>`
             : (h.kind === "school"
-                ? `<span class="hol-badge-sch"><img src="images/icon-kids-edu.png?v=12.71" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> <span>${U.escapeHtml(ui.tagSch)}</span></span>`
-                : `<span class="hol-badge-isl"><img src="images/ramadan-icon-3.webp?v=12.71" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> <span>${U.escapeHtml(ui.tagIsl)}</span></span>`));
+                ? `<span class="hol-badge-sch"><img src="images/icon-kids-edu.png?v=12.72" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> <span>${U.escapeHtml(ui.tagSch)}</span></span>`
+                : `<span class="hol-badge-isl"><img src="images/ramadan-icon-3.webp?v=12.72" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> <span>${U.escapeHtml(ui.tagIsl)}</span></span>`));
       const statusTxt = isToday
         ? `<span class="nks-p-014">${U.escapeHtml(ui.todayBadge)}</span>`
         : (isPast
