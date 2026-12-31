@@ -42,7 +42,7 @@ html[data-ramadan-theme] .site-footer .footer-logo-wrap img,html[data-ramadan-th
 .ramadan-site-banner.is-theme-eid .ram-sb-sub{color:#e6fffa}
 html[data-ramadan-theme] .prayer-card{position:relative;overflow:hidden}
 html[data-ramadan-theme] .prayer-card::before{content:"";position:absolute;inset:5px;border-radius:13px;border:1px solid rgba(228,184,82,0.48);pointer-events:none;z-index:0}
-html[data-ramadan-theme] .prayer-card::after{content:"";position:absolute;inset:0;background-image:url('../images/pattern-rajab.svg?v=12.50');background-repeat:repeat;background-size:185px auto;background-position:center;opacity:0.08;pointer-events:none;z-index:0}
+html[data-ramadan-theme] .prayer-card::after{content:"";position:absolute;inset:0;background-image:url('../images/pattern-rajab.svg?v=12.52');background-repeat:repeat;background-size:185px auto;background-position:center;opacity:0.08;pointer-events:none;z-index:0}
 html[data-ramadan-theme] .prayer-card > *{position:relative;z-index:1}
 html[data-ramadan-theme="navy_royal"] .prayer-card{background:radial-gradient(circle at 50% 0%,rgba(212,168,78,0.16) 0%,transparent 48%),linear-gradient(165deg,#07152a 0%,#0d2444 52%,#08182e 100%)!important;border:1.8px solid #d4a84e!important;box-shadow:0 10px 28px rgba(6,18,34,0.36)!important}
 html[data-ramadan-theme="emerald_light"] .prayer-card{background:radial-gradient(circle at 50% 0%,rgba(212,168,78,0.18) 0%,transparent 48%),linear-gradient(165deg,#072c1b 0%,#0e4c30 52%,#08321e 100%)!important;border:1.8px solid #d4a84e!important;box-shadow:0 10px 28px rgba(6,36,22,0.32)!important}
@@ -323,16 +323,16 @@ html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .prayer-card .r
 .ram-sb-bg-clip{z-index:2!important}
 .ramadan-site-banner .ram-sb-cap.is-left{left:0!important;object-position:left center!important}
 .ramadan-site-banner .ram-sb-cap.is-right{right:0!important;object-position:right center!important}
-.ramadan-site-banner.is-theme-navy{--ban-trim-url:url('../images/banner-trim-navy.webp?v=12.50');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-emerald{--ban-trim-url:url('../images/banner-trim-emerald.webp?v=12.50');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-pearl{--ban-trim-url:url('../images/banner-trim-pearl.webp?v=12.50');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-eid{--ban-trim-url:url('../images/banner-trim-eid.webp?v=12.50');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-ruby{--ban-trim-url:url('../images/banner-trim-ruby.webp?v=12.50');--ban-trim-h:13.5%}
-.ramadan-site-banner.is-theme-lapis{--ban-trim-url:url('../images/banner-trim-lapis.webp?v=12.50');--ban-trim-h:11.0%}
-.ramadan-site-banner.is-theme-bronze{--ban-trim-url:url('../images/banner-trim-bronze.webp?v=12.50');--ban-trim-h:12.5%}
-.ramadan-site-banner.is-theme-sage{--ban-trim-url:url('../images/banner-trim-sage.webp?v=12.50');--ban-trim-h:14.0%}
-.ramadan-site-banner.is-theme-eid-amethyst{--ban-trim-url:url('../images/banner-trim-amethyst.webp?v=12.50');--ban-trim-h:14.0%}
-.ramadan-site-banner.is-theme-eid-rosegold{--ban-trim-url:url('../images/banner-trim-rosegold.webp?v=12.50');--ban-trim-h:13.0%}
+.ramadan-site-banner.is-theme-navy{--ban-trim-url:url('../images/banner-trim-navy.webp?v=12.52');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-emerald{--ban-trim-url:url('../images/banner-trim-emerald.webp?v=12.52');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-pearl{--ban-trim-url:url('../images/banner-trim-pearl.webp?v=12.52');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-eid{--ban-trim-url:url('../images/banner-trim-eid.webp?v=12.52');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-ruby{--ban-trim-url:url('../images/banner-trim-ruby.webp?v=12.52');--ban-trim-h:13.5%}
+.ramadan-site-banner.is-theme-lapis{--ban-trim-url:url('../images/banner-trim-lapis.webp?v=12.52');--ban-trim-h:11.0%}
+.ramadan-site-banner.is-theme-bronze{--ban-trim-url:url('../images/banner-trim-bronze.webp?v=12.52');--ban-trim-h:12.5%}
+.ramadan-site-banner.is-theme-sage{--ban-trim-url:url('../images/banner-trim-sage.webp?v=12.52');--ban-trim-h:14.0%}
+.ramadan-site-banner.is-theme-eid-amethyst{--ban-trim-url:url('../images/banner-trim-amethyst.webp?v=12.52');--ban-trim-h:14.0%}
+.ramadan-site-banner.is-theme-eid-rosegold{--ban-trim-url:url('../images/banner-trim-rosegold.webp?v=12.52');--ban-trim-h:13.0%}
 html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .ramadan-site-banner.is-theme-pearl::before, html[data-theme="dark"][data-ramadan-theme="pearl_gold"] .ramadan-site-banner.is-theme-pearl::after, html[data-theme="dark"][data-ramadan-theme="sage_zellige"] .ramadan-site-banner.is-theme-sage::before, html[data-theme="dark"][data-ramadan-theme="sage_zellige"] .ramadan-site-banner.is-theme-sage::after, html[data-theme="dark"][data-ramadan-theme="eid_rosegold"] .ramadan-site-banner.is-theme-eid-rosegold::before, html[data-theme="dark"][data-ramadan-theme="eid_rosegold"] .ramadan-site-banner.is-theme-eid-rosegold::after{opacity:0.42!important;filter:invert(1) sepia(0.6) brightness(0.95)!important}
 @media (max-width:768px){.ramadan-site-banner,.ramadan-site-banner.is-ramadan-callig,.ramadan-site-banner.is-eid-callig{min-height:84px!important}
 .ramadan-site-banner .ram-site-banner-inner,.ramadan-site-banner.is-ramadan-callig .ram-site-banner-inner,.ramadan-site-banner.is-eid-callig .ram-site-banner-inner{padding:15px 22%!important;min-height:84px!important}
@@ -457,7 +457,7 @@ html[data-ramadan-theme]:not([data-theme="dark"]) .filter-pill.active{background
 
 
 /* ==========================================================================
-   v12.50 PRINCIPAL MASTER SEASONAL SYNC (INSIDE @layer nks-overrides!)
+   v12.52 PRINCIPAL MASTER SEASONAL SYNC (INSIDE @layer nks-overrides!)
    1. Enlarged Hanging Moving Ornaments under Header (#seasonal-page-ornaments)
    2. Real Calligraphy Masks (9 languages) + Photorealistic Fireworks & 17. mai Caps
    3. Full 16-Theme Unified Sun Arc + Mosque TV + WCAG 2.2 AAA Light-Theme Contrast
@@ -852,7 +852,7 @@ html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .nav-link {
 }
 
 /* ==========================================================================
-   v12.50 MASTER IN-LAYER CONSOLIDATION (STRICTLY INSIDE @layer nks-overrides!)
+   v12.52 MASTER IN-LAYER CONSOLIDATION (STRICTLY INSIDE @layer nks-overrides!)
    1. All 6 Civic Themes moved INSIDE @layer so they NEVER lose to nks-overrides.css!
    2. WCAG 2.2 AAA (>=7:1) Footer & Header Typography Contrast across ALL 16 Themes
    3. FULL-BOX Sun-Arc Synchronization (.prayer-celestial-strip + #modal-astronomy Solar Box + Mosque TV)
@@ -861,7 +861,7 @@ html[data-ramadan-theme="new_year_pearl"]:not([data-theme="dark"]) .nav-link {
    ========================================================================== */
 
 /* ==========================================================================
-   v12.50: 6 DISTINCT CIVIC HOLIDAY THEMES + 3D METALLIC ORNAMENTS & FLAGS
+   v12.52: 6 DISTINCT CIVIC HOLIDAY THEMES + 3D METALLIC ORNAMENTS & FLAGS
    ========================================================================== */
 /* 17. mai Model 1: Classic Royal Norwegian Navy & Crimson (15.47:1 AAA) */
 html[data-ramadan-theme="national_17mai"] {
@@ -1484,7 +1484,7 @@ html[data-ramadan-theme] #modal-astronomy .nks-sun-arc-box {
 }
 
 /* --------------------------------------------------------------------------
-   E. v12.50 NEW YEAR "2027" METALLIC BADGE BESIDE BANNER CALLIGRAPHY
+   E. v12.52 NEW YEAR "2027" METALLIC BADGE BESIDE BANNER CALLIGRAPHY
       + LIGHT-CARD GREETING LABEL CONTRAST + ASTRONOMY MOON & AURORA THEME HARMONY
    -------------------------------------------------------------------------- */
 .civic-ny-year-badge {
@@ -1567,7 +1567,7 @@ html[data-ramadan-theme] #modal-astronomy .nks-moon-chip.is-current {
 }
 
 /* --------------------------------------------------------------------------
-   F. v12.50 AUTHORITATIVE HEADER & FOOTER WCAG 2.2 AAA COLOR MATRIX
+   F. v12.52 AUTHORITATIVE HEADER & FOOTER WCAG 2.2 AAA COLOR MATRIX
       Guarantees crystal-clear text, wordmark, buttons, dropdowns & mobile nav
       across ALL 16 seasonal/civic themes in BOTH Light Mode & Dark Mode!
    -------------------------------------------------------------------------- */
@@ -1892,7 +1892,7 @@ html[data-ramadan-theme="eid_rosegold"]:not([data-theme="dark"]) .site-footer .b
 
 
 /* ==========================================================================
-   v12.50 FULL FIRST-CLASS SEASONAL THEMES (INSIDE @layer nks-overrides!)
+   v12.52 FULL FIRST-CLASS SEASONAL THEMES (INSIDE @layer nks-overrides!)
    1. nordlys_winter — Harstad Arctic Winter & Northern Lights (WCAG 2.2 AAA)
    2. eid_adha_gold  — Eid al-Adha & Dhul Hijjah Royal Emerald-Gold (WCAG 2.2 AAA)
    Includes: Full Page, Sun Arc Observatory, Mosque TV, Banner, Prayer Card,
@@ -1983,7 +1983,7 @@ html[data-ramadan-theme="eid_adha_gold"] .site-header .nav-link.active {
   color: #d1fae5 !important;
 }
 .ramadan-site-banner.is-theme-eid-adha {
-  --ban-trim-url: url('../images/banner-trim-eid.webp?v=12.50');
+  --ban-trim-url: url('../images/banner-trim-eid.webp?v=12.52');
   --ban-trim-h: 11.5%;
   background: radial-gradient(ellipse 62% 135% at 50% 45%, #125c53 0%, #072929 72%, #04191b 100%) !important;
   border-bottom: 2px solid #e3b963 !important;
@@ -2147,7 +2147,7 @@ html[data-ramadan-theme="eid_adha_gold"] .site-footer a {
 
 
 /* ==========================================================================
-   v12.50 THREE DISTINCT HIJRI NEW YEAR THEMES (1449 H) — INSIDE @layer!
+   v12.52 THREE DISTINCT HIJRI NEW YEAR THEMES (1449 H) — INSIDE @layer!
    1. hijri_madinah_olive       — Medina Olive-Cypress & Desert Gold (Dark AAA)
    2. hijri_samarkand_turquoise — Samarkand Peacock-Turquoise & Silver-Gold (Jewel AAA)
    3. hijri_quds_sandstone      — Al-Quds Limestone Sandstone & Burnt Terracotta (Light+Dark AAA)
@@ -2566,7 +2566,7 @@ html[data-ramadan-theme="hijri_quds_sandstone"]:not([data-theme="dark"]) .site-f
 
 
 /* ==========================================================================
-   v12.50 BATCH 1 ISLAMIC OCCASION THEMES (6 DISTINCT PALETTES — INSIDE @layer!)
+   v12.52 BATCH 1 ISLAMIC OCCASION THEMES (6 DISTINCT PALETTES — INSIDE @layer!)
    A. Al-Isra wal-Mi'raj (27 Rajab):
       1. isra_aqsa_celestial  — Aqsa Celestial Violet & Metallic Gold (AAA)
       2. isra_miraj_sapphire  — Mi'raj Starlight Sapphire & Silver-Gold (AAA)
@@ -2902,7 +2902,7 @@ html[data-ramadan-theme="shaban_moonlight_silk"]:not([data-theme="dark"]) .site-
 
 
 /* ==========================================================================
-   v12.50 BATCH 3 ISLAMIC OCCASION THEMES (8 NEW PALETTES — ALL OCCASIONS 3/3!)
+   v12.52 BATCH 3 ISLAMIC OCCASION THEMES (8 NEW PALETTES — ALL OCCASIONS 3/3!)
    ========================================================================== */
 .ram-sb-mawlid-callig-mask,
 .ram-sb-ashura-callig-mask {
@@ -3014,7 +3014,7 @@ html[data-ramadan-theme="ashura_parchment_calm"]:not([data-theme="dark"]) .site-
 
 
 /* ==========================================================================
-   v12.50 AUDIT REMEDIATION (INSIDE @layer nks-overrides!)
+   v12.52 AUDIT REMEDIATION (INSIDE @layer nks-overrides!)
    - Explicit .prayer-card .prayer-row glass/light surfaces for all 8 Batch 3 themes
    - Explicit .prayer-date & .hijri-date dark-ink contrast on 3 Light Batch 3 themes
    - Explicit <=960px mobile .site-header .main-nav drawer backgrounds (0 fallback clashes!)
@@ -3148,7 +3148,7 @@ html[data-ramadan-theme="ashura_parchment_calm"]:not([data-theme="dark"]) .praye
   }
 
   /* ==========================================================================
-     v12.50 COMPREHENSIVE FONT-COLOR & WCAG 2.2 AAA CONTRAST REMEDIATION
+     v12.52 COMPREHENSIVE FONT-COLOR & WCAG 2.2 AAA CONTRAST REMEDIATION
      Guarantees >= 7.5:1 legibility on ALL 9 Light Prayer-Card Themes for:
      Digital Clock, Adhan Bar, Adhan Test/Fajr/Dua/Prefs Buttons, Holiday Pill,
      Monthly Plan Button & Today's Square PNG Card Button (INSIDE @layer!)
@@ -3329,7 +3329,7 @@ html[data-ramadan-theme="ashura_parchment_calm"]:not([data-theme="dark"]) .praye
   }
 
   /* ==========================================================================
-     v12.50 LUXURY 3D PBR METALLIC ORNAMENTS, UNIQUE CAPS & MONUMENTAL CALLIGRAPHY
+     v12.52 LUXURY 3D PBR METALLIC ORNAMENTS, UNIQUE CAPS & MONUMENTAL CALLIGRAPHY
      - Matches Ramadan & Eid monumental calligraphic height & presence
      - Preserves true 24K Gold / Sterling Silver / Antique Bronze specular luster
      - Authentic calligraphic Aref Ruqaa & Cinzel Decorative banner titles
@@ -3393,7 +3393,7 @@ html[data-ramadan-theme="ashura_parchment_calm"]:not([data-theme="dark"]) .praye
   }
 
   /* ==========================================================================
-     v12.50 MONUMENTAL NON-ARABIC CALLIGRAPHY SIZING, LTR CHANCERY/CINZEL POLISH
+     v12.52 MONUMENTAL NON-ARABIC CALLIGRAPHY SIZING, LTR CHANCERY/CINZEL POLISH
      & EXPLICIT LIGHT-MODE CONTRAST GUARD (WCAG 2.2 AAA >= 8:1)
      ========================================================================== */
   .ram-sb-hijri-callig-mask,
@@ -3428,7 +3428,7 @@ html[data-ramadan-theme="ashura_parchment_calm"]:not([data-theme="dark"]) .praye
   }
 
   /* ==========================================================================
-     v12.50 CRITICAL REMEDIATION (INSIDE @layer nks-overrides!)
+     v12.52 CRITICAL REMEDIATION (INSIDE @layer nks-overrides!)
      1. Mobile Hanging Ornaments (<= 960px): STRICT normal-flow ribbon ABOVE
         Prayer Card — NEVER absolute/overlapping over Prayer Card title/date!
      2. Mobile Bottom Quick Bar (.nks-mobile-quick-bar .mqb-btn): WCAG 2.2 AAA
@@ -3522,5 +3522,370 @@ html[data-ramadan-theme="ashura_parchment_calm"]:not([data-theme="dark"]) .praye
   html[data-ramadan-theme="ashura_parchment_calm"]:not([data-theme="dark"]) .nks-mobile-quick-bar .mqb-btn.is-active {
     color: #7a520b !important;
     background: rgba(201, 151, 56, 0.18) !important;
+  }
+
+  /* ==========================================================================
+     v12.52 EXHAUSTIVE WCAG 2.2 AAA (>= 8:1) FONT-COLOR REMEDIATION
+     Covers ALL 11 Light Seasonal/Civic Themes (including Mawlid Pearl, 17. mai
+     Ivory & New Year Pearl) for:
+       1. Prayer Card: Astronomy, Mosque TV, Monthly Plan, Source/Footnote,
+          Adhan Bar, Weather Chips & Holiday Pill
+       2. Header & Install App Top Button (#btn-install-app-top)
+       3. Footer & Install App Footer Button (#btn-footer-install-app)
+     ========================================================================== */
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .btn-astro-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .btn-astro-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .btn-astro-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .btn-astro-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .btn-astro-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .btn-astro-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .btn-astro-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .btn-astro-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .btn-astro-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .btn-astro-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .btn-astro-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .btn-mosque-tv-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .btn-mosque-tv-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .btn-mosque-tv-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .btn-mosque-tv-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .btn-mosque-tv-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .btn-mosque-tv-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .btn-mosque-tv-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .btn-mosque-tv-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .btn-mosque-tv-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .btn-mosque-tv-pill,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .btn-mosque-tv-pill {
+    background: rgba(255, 255, 255, 0.88) !important;
+    color: #0b2239 !important;
+    border: 1.5px solid rgba(11, 34, 57, 0.28) !important;
+    box-shadow: 0 2px 6px rgba(11, 34, 57, 0.08) !important;
+  }
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .btn-astro-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .btn-astro-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .btn-astro-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .btn-astro-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .btn-astro-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .btn-astro-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .btn-astro-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .btn-astro-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .btn-astro-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .btn-astro-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .btn-astro-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .btn-mosque-tv-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .btn-mosque-tv-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .btn-mosque-tv-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .btn-mosque-tv-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .btn-mosque-tv-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .btn-mosque-tv-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .btn-mosque-tv-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .btn-mosque-tv-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .btn-mosque-tv-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .btn-mosque-tv-pill span,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .btn-mosque-tv-pill span {
+    color: #0b2239 !important;
+    font-weight: 700 !important;
+  }
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .btn-astro-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .btn-astro-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .btn-astro-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .btn-astro-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .btn-astro-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .btn-astro-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .btn-astro-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .btn-astro-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .btn-astro-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .btn-astro-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .btn-astro-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .btn-mosque-tv-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .btn-mosque-tv-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .btn-mosque-tv-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .btn-mosque-tv-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .btn-mosque-tv-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .btn-mosque-tv-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .btn-mosque-tv-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .btn-mosque-tv-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .btn-mosque-tv-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .btn-mosque-tv-pill:hover,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .btn-mosque-tv-pill:hover {
+    background: #ffffff !important;
+    border-color: #9a6d1a !important;
+    color: #07192b !important;
+  }
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .btn-monthly-plan,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .btn-monthly-plan,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .btn-monthly-plan,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .btn-monthly-plan,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .btn-monthly-plan,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .btn-monthly-plan,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .btn-monthly-plan,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .btn-monthly-plan,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .btn-monthly-plan,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .btn-monthly-plan,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .btn-monthly-plan {
+    background: linear-gradient(135deg, #0b2239 0%, #153a5f 100%) !important;
+    color: #ffffff !important;
+    border: 1.5px solid #9a6d1a !important;
+  }
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .btn-monthly-plan span,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .btn-monthly-plan span,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .btn-monthly-plan span,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .btn-monthly-plan span,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .btn-monthly-plan span,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .btn-monthly-plan span,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .btn-monthly-plan span,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .btn-monthly-plan span,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .btn-monthly-plan span,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .btn-monthly-plan span,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .btn-monthly-plan span {
+    color: #ffffff !important;
+  }
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .prayer-footnote,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .prayer-footnote,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .prayer-footnote,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .prayer-footnote,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .prayer-footnote,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .prayer-footnote,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .prayer-footnote,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .prayer-footnote,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .prayer-footnote,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .prayer-footnote,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .prayer-footnote,
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .prayer-source-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .prayer-source-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .prayer-source-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .prayer-source-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .prayer-source-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .prayer-source-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .prayer-source-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .prayer-source-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .prayer-source-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .prayer-source-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .prayer-source-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .prayer-source,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .prayer-source,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .prayer-source,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .prayer-source,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .prayer-source,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .prayer-source,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .prayer-source,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .prayer-source,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .prayer-source,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .prayer-source,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .prayer-source,
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .prayer-card-footer,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .prayer-card-footer,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .prayer-card-footer,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .prayer-card-footer,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .prayer-card-footer,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .prayer-card-footer,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .prayer-card-footer,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .prayer-card-footer,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .prayer-card-footer,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .prayer-card-footer,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .prayer-card-footer,
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .prayer-card-footer a,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .prayer-card-footer a,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .prayer-card-footer a,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .prayer-card-footer a,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .prayer-card-footer a,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .prayer-card-footer a,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .prayer-card-footer a,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .prayer-card-footer a,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .prayer-card-footer a,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .prayer-card-footer a,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .prayer-card-footer a,
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .prayer-meta-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .prayer-meta-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .prayer-meta-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .prayer-meta-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .prayer-meta-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .prayer-meta-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .prayer-meta-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .prayer-meta-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .prayer-meta-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .prayer-meta-note,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .prayer-meta-note {
+    color: #1e293b !important;
+    opacity: 0.96 !important;
+    font-weight: 600 !important;
+  }
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .btn-adhan-toggle,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .btn-adhan-toggle,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .btn-adhan-toggle,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .btn-adhan-toggle,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .btn-adhan-toggle,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .btn-adhan-toggle,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .btn-adhan-toggle,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .btn-adhan-toggle,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .btn-adhan-toggle,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .btn-adhan-toggle,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .btn-adhan-toggle,
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .btn-adhan-test,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .btn-adhan-test,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .btn-adhan-test,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .btn-adhan-test,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .btn-adhan-test,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .btn-adhan-test,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .btn-adhan-test,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .btn-adhan-test,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .btn-adhan-test,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .btn-adhan-test,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .btn-adhan-test,
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .btn-prayer-today-png,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .btn-prayer-today-png,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .btn-prayer-today-png,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .btn-prayer-today-png,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .btn-prayer-today-png,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .btn-prayer-today-png,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .btn-prayer-today-png,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .btn-prayer-today-png,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .btn-prayer-today-png,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .btn-prayer-today-png,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .btn-prayer-today-png {
+    background: rgba(255, 255, 255, 0.88) !important;
+    color: #0b2239 !important;
+    border: 1.5px solid rgba(11, 34, 57, 0.26) !important;
+  }
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .btn-adhan-toggle span,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .btn-adhan-toggle span,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .btn-adhan-toggle span,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .btn-adhan-toggle span,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .btn-adhan-toggle span,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .btn-adhan-toggle span,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .btn-adhan-toggle span,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .btn-adhan-toggle span,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .btn-adhan-toggle span,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .btn-adhan-toggle span,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .btn-adhan-toggle span,
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .btn-adhan-test span,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .btn-adhan-test span,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .btn-adhan-test span,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .btn-adhan-test span,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .btn-adhan-test span,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .btn-adhan-test span,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .btn-adhan-test span,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .btn-adhan-test span,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .btn-adhan-test span,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .btn-adhan-test span,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .btn-adhan-test span {
+    color: #0b2239 !important;
+  }
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .weather-condition-bar,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .weather-condition-bar,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .weather-condition-bar,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .weather-condition-bar,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .weather-condition-bar,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .weather-condition-bar,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .weather-condition-bar,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .weather-condition-bar,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .weather-condition-bar,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .weather-condition-bar,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .weather-condition-bar,
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .weather-status,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .weather-status,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .weather-status,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .weather-status,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .weather-status,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .weather-status,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .weather-status,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .weather-status,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .weather-status,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .weather-status,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .weather-status,
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .yr-wx-desc,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .yr-wx-desc,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .yr-wx-desc,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .yr-wx-desc,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .yr-wx-desc,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .yr-wx-desc,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .yr-wx-desc,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .yr-wx-desc,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .yr-wx-desc,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .yr-wx-desc,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .yr-wx-desc,
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .wx-metric-chip,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .wx-metric-chip,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .wx-metric-chip,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .wx-metric-chip,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .wx-metric-chip,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .wx-metric-chip,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .wx-metric-chip,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .wx-metric-chip,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .wx-metric-chip,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .wx-metric-chip,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .wx-metric-chip,
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .prayer-card .weather-source-link,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .prayer-card .weather-source-link,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .prayer-card .weather-source-link,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .prayer-card .weather-source-link,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .prayer-card .weather-source-link,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .prayer-card .weather-source-link,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .prayer-card .weather-source-link,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .prayer-card .weather-source-link,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .prayer-card .weather-source-link,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .prayer-card .weather-source-link,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .prayer-card .weather-source-link {
+    color: #0b2239 !important;
+  }
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .site-header .btn-install-top,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .site-header .btn-install-top,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .site-header .btn-install-top,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .site-header .btn-install-top,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .site-header .btn-install-top,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .site-header .btn-install-top,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .site-header .btn-install-top,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .site-header .btn-install-top,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .site-header .btn-install-top,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .site-header .btn-install-top,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .site-header .btn-install-top,
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .site-header .btn-install-top span,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .site-header .btn-install-top span,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .site-header .btn-install-top span,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .site-header .btn-install-top span,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .site-header .btn-install-top span,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .site-header .btn-install-top span,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .site-header .btn-install-top span,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .site-header .btn-install-top span,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .site-header .btn-install-top span,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .site-header .btn-install-top span,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .site-header .btn-install-top span {
+    background: #0b2239 !important;
+    color: #ffffff !important;
+    border-color: #9a6d1a !important;
+  }
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .site-footer .btn-footer-install,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .site-footer .btn-footer-install,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .site-footer .btn-footer-install,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .site-footer .btn-footer-install,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .site-footer .btn-footer-install,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .site-footer .btn-footer-install,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .site-footer .btn-footer-install,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .site-footer .btn-footer-install,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .site-footer .btn-footer-install,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .site-footer .btn-footer-install,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .site-footer .btn-footer-install,
+  html:not([data-theme="dark"])[data-ramadan-theme="pearl_gold"] .site-footer .btn-footer-install span,
+  html:not([data-theme="dark"])[data-ramadan-theme="sage_zellige"] .site-footer .btn-footer-install span,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_rosegold"] .site-footer .btn-footer-install span,
+  html:not([data-theme="dark"])[data-ramadan-theme="national_17mai_ivory"] .site-footer .btn-footer-install span,
+  html:not([data-theme="dark"])[data-ramadan-theme="new_year_pearl"] .site-footer .btn-footer-install span,
+  html:not([data-theme="dark"])[data-ramadan-theme="hijri_quds_sandstone"] .site-footer .btn-footer-install span,
+  html:not([data-theme="dark"])[data-ramadan-theme="isra_rock_pearl"] .site-footer .btn-footer-install span,
+  html:not([data-theme="dark"])[data-ramadan-theme="shaban_moonlight_silk"] .site-footer .btn-footer-install span,
+  html:not([data-theme="dark"])[data-ramadan-theme="mawlid_madinah_pearl"] .site-footer .btn-footer-install span,
+  html:not([data-theme="dark"])[data-ramadan-theme="eid_adha_arafah_pearl"] .site-footer .btn-footer-install span,
+  html:not([data-theme="dark"])[data-ramadan-theme="ashura_parchment_calm"] .site-footer .btn-footer-install span {
+    background: #0b2239 !important;
+    color: #ffffff !important;
+    border: 1.5px solid #9a6d1a !important;
+  }
+  /* Dark-mode & Dark-theme Header/Footer Install App Button AAA contrast */
+  html[data-theme="dark"] .site-header .btn-install-top,
+  html[data-theme="dark"] .site-header .btn-install-top span,
+  html[data-theme="dark"] .site-footer .btn-footer-install,
+  html[data-theme="dark"] .site-footer .btn-footer-install span {
+    background: rgba(246, 220, 155, 0.14) !important;
+    color: #fef3c7 !important;
+    border-color: rgba(246, 220, 155, 0.55) !important;
   }
 }
