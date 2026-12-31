@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY MODAL STYLESHEET (v12.83)
+   NOR KULTURSENTER HARSTAD — LAZY MODAL STYLESHEET (v12.84)
    - Loaded off critical FCP/LCP path & inserted immediately after nks-overrides.css
    - Preserves exact @layer nks-overrides cascade order before seasonal themes
    ========================================================================== */
@@ -548,7 +548,7 @@
 #modal-quran-reader .qr-toolbar{gap:5px;padding:7px 8px}
 #modal-quran-reader .qr-quick-bar,#modal-quran-reader .qr-khatmah-bar{padding:6px 8px;font-size:0.78rem}
 #modal-encyclopedia .enc-subtitle-mobile-hide{display:none!important}
-/* v12.83: Encyclopedia mode & filter bars upgraded to Smart Adaptive Button Deck below */
+/* v12.84: Encyclopedia mode & filter bars upgraded to Smart Adaptive Button Deck below */
 }
 .enc-mobile-fold{border:1px solid #d5e2ef;border-radius:12px;background:#f8fbff;margin-bottom:8px;overflow:hidden}
 .enc-mobile-fold > summary{list-style:none;cursor:pointer;padding:8px 12px;font-size:0.84rem;font-weight:800;color:#0b2239;display:flex;align-items:center;justify-content:space-between;gap:8px;user-select:none}
@@ -1046,7 +1046,7 @@ html[data-theme="dark"] .ram-a4-sheet{background:#0d1f33!important}
 #modal-greeting-studio .modal-head{padding:8px 10px!important;gap:6px!important;flex-wrap:nowrap!important}
 #modal-greeting-studio .modal-head h3{font-size:0.9rem!important;min-width:0!important;flex:1 1 auto!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 #modal-greeting-studio .gs-layout{gap:12px!important}
-/* v12.83: Greeting Studio controls & templates upgraded to full visible grids below */
+/* v12.84: Greeting Studio controls & templates upgraded to full visible grids below */
 #modal-greeting-studio .gs-preview-col{order:-1}
 #modal-greeting-studio .gs-canvas-frame{max-width:250px!important}
 }
@@ -1176,7 +1176,7 @@ html[data-theme="dark"] .adm-pure-pal-box{background:var(--dk-surf2,#132d48)!imp
 .ram-mob-quick-acts .btn,.ram-mob-view-bar .btn-sm{height:40px!important;min-height:40px!important}
 }
 
-/* v12.83 Sticky Modal Tab Bars (Dark Mode AAA + Mobile -12px Sync) & One-Handed Quran Bottom Close Button */
+/* v12.84 Sticky Modal Tab Bars (Dark Mode AAA + Mobile -12px Sync) & One-Handed Quran Bottom Close Button */
 html[data-theme="dark"] #modal-mosque .mq-tabs-bar,
 html[data-theme="dark"] #modal-encyclopedia .enc-mode-bar,
 html[data-theme="dark"] #modal-harstad-guide .admin-tabs,
@@ -1236,7 +1236,7 @@ html[data-theme="dark"] #modal-fuel .admin-tabs {
 }
 
 /* ==========================================================================
-   v12.83 SMART ADAPTIVE MOBILE BUTTON DECK (ZERO HIDDEN SIDE-SCROLL BUTTONS!)
+   v12.84 SMART ADAPTIVE MOBILE BUTTON DECK (ZERO HIDDEN SIDE-SCROLL BUTTONS!)
    Level 1: Executive Segmented 2-Col Grid Trays (Odd Last Tab Spans 100%)
    Level 2: Auto-Fill Balanced Chip Matrix (Edge-to-Edge Wrap, Zero Fade Mask)
    Level 3: Complete Visual Picker Grids (Greeting Templates, Swatches, Icons)
@@ -1428,7 +1428,7 @@ html[data-theme="dark"] .enc-mode-btn.active {
 }
 
 /* ==========================================================================
-   v12.83 EDITORIAL ARTICLE READER, SMART IMAGE-TEXT COMPOSITION,
+   v12.84 EDITORIAL ARTICLE READER, SMART IMAGE-TEXT COMPOSITION,
    BENTO PHOTO MOSAICS, SPLIT POSTER HERO & PREV/NEXT NAV (Light + Dark AAA)
    ========================================================================== */
 #article-modal-body {
@@ -1783,7 +1783,7 @@ html[data-theme="dark"] .art-fig-btn {
 .art-fig-small {
   width: min(100%, 42%);
 }
-/* v12.83 ZERO-FLOAT Editorial Story Rows (Guaranteed >= 60% text width, ZERO mid-word breaks!) */
+/* v12.84 ZERO-FLOAT Editorial Story Rows (Guaranteed >= 60% text width, ZERO mid-word breaks!) */
 .art-story-row {
   display: grid;
   grid-template-columns: minmax(0, 1.48fr) minmax(230px, 0.86fr);
