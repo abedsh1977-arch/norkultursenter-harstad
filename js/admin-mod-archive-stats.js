@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER — LAZY ADMIN MODULE: ARCHIVE, STATS, SYSTEM HEALTH & SNAPSHOTS (v12.80)
+   NOR KULTURSENTER — LAZY ADMIN MODULE: ARCHIVE, STATS, SYSTEM HEALTH & SNAPSHOTS (v12.81)
    Tabs: adm-pub-archive, adm-stats
    ========================================================================== */
 (function () {
@@ -37,7 +37,7 @@
 
 
   // =========================================================================
-  // v12.80 EXECUTIVE SYSTEM HEALTH, FIRESTORE QUOTA, 9-LANG AUDITOR & AUTO-SNAPSHOTS
+  // v12.81 EXECUTIVE SYSTEM HEALTH, FIRESTORE QUOTA, 9-LANG AUDITOR & AUTO-SNAPSHOTS
   // (Super-Admin ONLY — 0 KB public boot impact!)
   // =========================================================================
   const HEALTH_UI_9 = {
@@ -321,7 +321,7 @@
         </div>
 
         <div class="adm-health-diag-row">
-          <span class="adm-diag-chip is-ok" dir="ltr">v12.80</span>
+          <span class="adm-diag-chip is-ok" dir="ltr">v12.81</span>
           <span class="adm-diag-chip ${swActive ? "is-ok" : "is-warn"}">${escapeHtml(H.diagSw)}: ${swActive ? "ON" : "—"}</span>
           <span class="adm-diag-chip ${fbSynced ? "is-ok" : "is-warn"}">${escapeHtml(H.diagFb)}: ${fbSynced ? "ON" : "LOCAL"}</span>
           <span class="adm-diag-chip ${acActive ? "is-ok" : "is-neutral"}">${escapeHtml(H.diagAc)}: ${acActive ? "ON" : "CFG"}</span>

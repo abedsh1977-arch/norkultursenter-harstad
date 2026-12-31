@@ -146,7 +146,7 @@
   // ---- TAB 2B: CUSTOM & SEASONAL DHIKR / REMINDERS (30 Built-in + Custom Scheduled) ----
 
   // =========================================================================
-  // v12.80 BULK ACTIONS (WITH UNDO) & SMART BASE64 -> WEBP MEDIA MANAGER (9 LANGS)
+  // v12.81 BULK ACTIONS (WITH UNDO) & SMART BASE64 -> WEBP MEDIA MANAGER (9 LANGS)
   // =========================================================================
   const BULK_MEDIA_UI_9 = {
     nb: { selAll: "Velg alle", selected: "valgt", show: "👁️ Vis valgte", hide: "🙈 Skjul valgte", del: "🗑️ Slett valgte", delConfirm: "Slette valgte elementer? Du kan angre umiddelbart.", undone: "↩️ Massehandling angret!", done: "✅ Oppdatert", mmHead: "🗜️ Mediebehandler — Base64 til WebP-komprimering", mmNone: "✅ Ingen tunge innebygde Base64-bilder funnet i databasen!", mmFound: "innebygde bilder funnet", mmCompAll: "⚡ Komprimer alle tunge (>60 KB) til WebP", mmCompOne: "🗜️ WebP", mmBusy: "⏳ Komprimerer...", mmSaved: "✅ Sparte", mmColSrc: "Kilde", mmColSz: "Størrelse" },
@@ -1123,14 +1123,16 @@
     `;
 
     // Helper functions to update ONLY media previews without touching any typed text or date!
+    let draftCoverMeta = "";
     function renderCoverPreview() {
       const wrap = document.getElementById("adm-news-cover-preview");
       if (!wrap) return;
+      const metaHtml = draftCoverMeta ? `<div class="adm-cover-ratio-badge" id="adm-cover-ratio-badge">${escapeHtml(draftCoverMeta)}</div>` : "";
       wrap.innerHTML = draftCoverImg
-        ? `<div class="adm-u-028"><img src="${escapeHtml(safeMediaUrl(draftCoverImg, "images/mosque-exterior.jpg"))}" class="adm-u-370" /><button type="button" id="adm-clear-cover" class="btn btn-danger btn-sm adm-u-371">&times;</button></div>`
+        ? `<div class="adm-u-028"><img src="${escapeHtml(safeMediaUrl(draftCoverImg, "images/mosque-exterior.jpg"))}" class="adm-u-370" id="adm-cover-prev-img" /><button type="button" id="adm-clear-cover" class="btn btn-danger btn-sm adm-u-371">&times;</button></div>${metaHtml}`
         : "";
       const clr = document.getElementById("adm-clear-cover");
-      if (clr) clr.addEventListener("click", () => { draftCoverImg = ""; renderCoverPreview(); });
+      if (clr) clr.addEventListener("click", () => { draftCoverImg = ""; draftCoverMeta = ""; renderCoverPreview(); });
     }
 
     function renderPdfPreview() {
@@ -1270,27 +1272,76 @@
     if (prevBtn) {
       prevBtn.addEventListener("click", () => {
         captureNewsDraftFromDom();
+        const ED_PV9 = {
+          nb: "📰 Åpne full redaksjonell leservisning",
+          en: "📰 Open Full Editorial Reader Preview",
+          ar: "📰 معاينة المقال الكامل (القارئ التحريري v12.81)",
+          so: "📰 Fur muuqaalka akhriska buuxa",
+          tr: "📰 Tam Editöryal Okuyucu Önizlemesini Aç",
+          ku: "📰 Pêşdîtina xwendevanê edîtorî veke",
+          ur: "📰 مکمل اداریاتی ریڈر پیش منظر کھولیں",
+          fa: "📰 بازکردن پیش‌نمایش کامل خوانشگر تحریریه",
+          ps: "📰 د بشپړ اداریاتي لوستونکي مخکتنه پرانیزئ"
+        };
+        const buildDraftRec = () => {
+          const tObj = {}, eObj = {}, bObj = {};
+          const fallbackT = (newsDraft.title[lang] || "").trim() || "—";
+          const fallbackE = (newsDraft.excerpt[lang] || "").trim() || (newsDraft.body[lang] || "").trim().slice(0, 160);
+          const fallbackB = (newsDraft.body[lang] || "").trim() || fallbackE;
+          LANGS.forEach(l => {
+            tObj[l] = (newsDraft.title[l] || "").trim() || fallbackT;
+            eObj[l] = (newsDraft.excerpt[l] || "").trim() || fallbackE;
+            bObj[l] = (newsDraft.body[l] || "").trim() || fallbackB;
+          });
+          return {
+            id: "draft_preview_" + Date.now(),
+            category: newsDraft.category || "general",
+            date: newsDraft.date || getHarstadTodayISO(),
+            image: draftCoverImg || "images/mosque-exterior.jpg",
+            cleanWatermark: draftCoverImg ? draftCoverClean : true,
+            layoutMode: newsDraft.layoutMode || "auto",
+            inlineImages: [...draftInlineImgs],
+            inlineCleanFlags: [...draftInlineCleanFlags],
+            pdfUrl: draftPdfUrl,
+            pdfName: draftPdfName,
+            title: tObj,
+            excerpt: eObj,
+            body: bObj
+          };
+        };
         const wrap = document.getElementById("adm-news-preview-wrap");
-        if (!wrap) return;
-        if (wrap.style.display === "block") { wrap.style.display = "none"; return; }
-        const pTitle = (newsDraft.title[lang] || "").trim() || "—";
-        const pExc = (newsDraft.excerpt[lang] || "").trim() || (newsDraft.body[lang] || "").trim().slice(0, 140);
-        const pImg = safeMediaUrl(draftCoverImg || "images/mosque-exterior.jpg");
-        wrap.style.display = "block";
-        wrap.innerHTML = `
-          <div class="adm-u-376">👁️ ${escapeHtml(ext9("previewHead", lang))}</div>
-          <article class="news-card adm-u-377">
-            <div class="news-thumb-wrap">
-              <img src="${escapeHtml(pImg)}" class="news-thumb" alt="" />
-              ${watermarkImgHtml(pImg, draftCoverClean)}
-              <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
+        if (wrap) {
+          const pTitle = (newsDraft.title[lang] || "").trim() || "—";
+          const pExc = (newsDraft.excerpt[lang] || "").trim() || (newsDraft.body[lang] || "").trim().slice(0, 140);
+          const pImg = safeMediaUrl(draftCoverImg || "images/mosque-exterior.jpg");
+          wrap.style.display = "block";
+          wrap.innerHTML = `
+            <div class="adm-u-376 adm-pv-head-row">
+              <span>👁️ ${escapeHtml(ext9("previewHead", lang))}</span>
+              <button type="button" class="btn btn-gold btn-sm" id="adm-news-open-ed-preview">${escapeHtml(ED_PV9[lang] || ED_PV9.nb)}</button>
             </div>
-            <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=12.80" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
-              <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
-              <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
-            </div>
-          </article>`;
+            <article class="news-card adm-u-377">
+              <div class="news-thumb-wrap">
+                <img src="${escapeHtml(pImg)}" class="news-thumb" alt="" />
+                ${watermarkImgHtml(pImg, draftCoverClean)}
+                <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
+              </div>
+              <div class="news-body">
+                <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=12.81" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+                <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
+                <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
+              </div>
+            </article>`;
+          document.getElementById("adm-news-open-ed-preview")?.addEventListener("click", () => {
+            if (typeof window.NKS_PREVIEW_ARTICLE_DRAFT === "function") {
+              window.NKS_PREVIEW_ARTICLE_DRAFT(buildDraftRec());
+            }
+          });
+        }
+        // Immediately launch the full v12.81 Editorial Reader Preview above Admin Panel!
+        if (typeof window.NKS_PREVIEW_ARTICLE_DRAFT === "function") {
+          window.NKS_PREVIEW_ARTICLE_DRAFT(buildDraftRec());
+        }
       });
     }
 
@@ -1314,11 +1365,58 @@
       el.addEventListener("input", () => { newsDraft.body[el.dataset.lang] = el.value; });
     });
 
-    // Cover image upload + automatic top-left watermark (updates preview ONLY, keeps all text!)
+    // Cover image upload + automatic watermark + Auto Aspect-Safe WebP Resize & 9-Lang Ratio Guidance (v12.81)
     const covInput = document.getElementById("adm-news-cover-file");
     if (covInput) covInput.addEventListener("change", (e) => {
-      if (e.target.files[0]) applyLogoWatermark(e.target.files[0], async (dataUrl) => {
-        draftCoverImg = await uploadMediaToCloudOrKeep(dataUrl, "news", "cover.webp");
+      const f0 = e.target.files && e.target.files[0];
+      if (!f0) return;
+      const CR9 = {
+        nb: { wide: "16:9 bredformat — ideelt for forsidekort", sq: "Kvadratisk — tilpasses pent automatisk", port: "Stående plakat — åpnes automatisk i delt toppvisning" },
+        en: { wide: "16:9 landscape — ideal for homepage lead card", sq: "Square — adapts cleanly automatically", port: "Portrait poster — auto Split-Hero layout in reader" },
+        ar: { wide: "نسبة عريضة 16:9 — مثالية للبطاقة الرئيسية والغلاف", sq: "مربّعة — تتكيف تلقائياً بتوازن أنيق", port: "عمودية / بوستر — ستظهر تلقائياً برأس منقسم كامل دون قصّ" },
+        so: { wide: "16:9 ballaaran — ku habboon bogga hore", sq: "Afar-gees — si fiican ayey u habboonaanaysaa", port: "Boor taagan — qaab qaybsan oo otomaatig ah" },
+        tr: { wide: "16:9 yatay — ana sayfa kartı için ideal", sq: "Kare — otomatik dengeli uyum", port: "Dikey afiş — okuyucuda otomatik bölünmüş başlık" },
+        ku: { wide: "16:9 fireh — îdeal ji bo karta sereke", sq: "Çargoşe — bi awayekî xweser digunce", port: "Afîşa stûnî — pêşandana serî ya dabeşkirî" },
+        ur: { wide: "16:9 چوڑا — ہوم پیج کارڈ کے لیے بہترین", sq: "مربع — خودکار متوازن نمایش", port: "عمودی پوسٹر — ریڈر میں خودکار منقسم ہیڈر" },
+        fa: { wide: "عریض ۱۶:۹ — ایده‌آل برای کارت اصلی", sq: "مربعی — تطبیق هوشمند خودکار", port: "پوستر عمودی — نمایش خودکار سربرگ دوقسمتی" },
+        ps: { wide: "۱۶:۹ پراخ — د اصلي کارت لپاره غوره", sq: "مربع — اتومات متوازن ترتیب", port: "عمودي پوسټر — په لوستونکي کې وېشل شوې سرلیکه" }
+      };
+      const optimizeNewsCover = (dataUrl) => new Promise((resolve) => {
+        const im = new Image();
+        im.onload = () => {
+          const nw = im.naturalWidth || 1200;
+          const nh = im.naturalHeight || 675;
+          const maxEdge = 1360;
+          let tw = nw, th = nh;
+          if (Math.max(nw, nh) > maxEdge) {
+            const sc = maxEdge / Math.max(nw, nh);
+            tw = Math.round(nw * sc);
+            th = Math.round(nh * sc);
+          }
+          let outUrl = dataUrl;
+          try {
+            const cv = document.createElement("canvas");
+            cv.width = tw; cv.height = th;
+            const c2 = cv.getContext("2d");
+            c2.imageSmoothingEnabled = true;
+            c2.imageSmoothingQuality = "high";
+            c2.drawImage(im, 0, 0, tw, th);
+            const webp = cv.toDataURL("image/webp", 0.84);
+            if (webp && webp.startsWith("data:image/webp") && webp.length < dataUrl.length) outUrl = webp;
+          } catch {}
+          const kb = Math.max(1, Math.round((outUrl.length * 0.75) / 1024));
+          const ar = tw / Math.max(1, th);
+          const cg = CR9[lang] || CR9.nb;
+          const tip = ar >= 1.32 ? `✅ ${tw}×${th} (~${kb} KB) • ${cg.wide}` : (ar < 0.88 ? `📌 ${tw}×${th} (~${kb} KB) • ${cg.port}` : `✨ ${tw}×${th} (~${kb} KB) • ${cg.sq}`);
+          resolve({ url: outUrl, tip });
+        };
+        im.onerror = () => resolve({ url: dataUrl, tip: "" });
+        im.src = dataUrl;
+      });
+      applyLogoWatermark(f0, async (dataUrl) => {
+        const opt = await optimizeNewsCover(dataUrl);
+        draftCoverMeta = opt.tip;
+        draftCoverImg = await uploadMediaToCloudOrKeep(opt.url, "news", "cover.webp");
         draftCoverClean = true;
         renderCoverPreview();
       });
@@ -2125,7 +2223,7 @@
       return `
       <div class="gallery-card ${(p.visible === false || isHiddenByNews) ? "adm-gal-dim" : ""} ${editingGalleryPhotoId === p.id ? "adm-gal-editing" : ""}">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=12.80"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=12.81"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption adm-u-382">
@@ -2160,7 +2258,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div class="adm-u-390">
-          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.80" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.81" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -2177,7 +2275,7 @@
         </div>
 
         <div class="adm-u-392">
-          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.80" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.81" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -2222,7 +2320,7 @@
         <div class="adm-u-045">
           <button type="button" class="btn btn-gold btn-sm" id="adm-gal-cleanup-btn">${escapeHtml(GP.cleanBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm adm-u-025" id="adm-gal-restore-btn">
-            <img src="images/icon-gallery.png?v=12.80" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+            <img src="images/icon-gallery.png?v=12.81" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
             <span>${escapeHtml(gL.restoreBtn)}</span>
           </button>
         </div>

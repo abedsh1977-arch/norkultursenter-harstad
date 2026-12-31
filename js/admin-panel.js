@@ -7,7 +7,7 @@
      - js/admin-cms.js            (Universal Site Text Editor)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_ADMIN = "12.80";
+  window.__NKS_VER_ADMIN = "12.81";
   const B = window.__NKS_ADM_BRIDGE;
   if (!B) return;
   const {
@@ -35,7 +35,7 @@
   function renderPermIconHtml(def) {
     if (!def) return "";
     if (def.iconImg) {
-      return `<img src="${escapeHtml(def.iconImg)}?v=12.80" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
+      return `<img src="${escapeHtml(def.iconImg)}?v=12.81" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />`;
     }
     return escapeHtml(def.icon || "");
   }
@@ -1036,12 +1036,12 @@
     if (isAdminModLoaded(modKey)) return Promise.resolve(true);
     if (_admModPromises[modKey]) return _admModPromises[modKey];
     const fileMap = {
-      content: "js/admin-mod-content.js?v=12.80",
-      community: "js/admin-mod-community.js?v=12.80",
-      settings: "js/admin-mod-settings.js?v=12.80",
-      display_users: "js/admin-mod-display-users.js?v=12.80",
-      archive_stats: "js/admin-mod-archive-stats.js?v=12.80",
-      cms: "js/admin-cms.js?v=12.80"
+      content: "js/admin-mod-content.js?v=12.81",
+      community: "js/admin-mod-community.js?v=12.81",
+      settings: "js/admin-mod-settings.js?v=12.81",
+      display_users: "js/admin-mod-display-users.js?v=12.81",
+      archive_stats: "js/admin-mod-archive-stats.js?v=12.81",
+      cms: "js/admin-cms.js?v=12.81"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(false);
@@ -1146,6 +1146,7 @@
       if (t.type === "search" || t.id === "admin-quick-jump-input" || t.classList.contains("adm-search-ignore")) return;
       if (t.closest("#adm-display")) return; // adm-display tracks its own _displayPendingChanges
       if (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT") {
+        if (ev && ev.target) window.__NKS_LAST_ADM_EDIT_EL = ev.target;
         markAdminDirty();
       }
     };
@@ -1156,7 +1157,7 @@
 
 
   // =========================================================================
-  // v12.80 FLOATING STICKY SAVE BAR + Ctrl+S DISPATCHER + MOBILE ADMIN UX BAR
+  // v12.81 FLOATING STICKY SAVE BAR + Ctrl+S DISPATCHER + MOBILE ADMIN UX BAR
   // =========================================================================
   const STICKY_SAVE_UI_9 = {
     nb: { msg: "Du har ulagrede endringer i denne fanen", save: "💾 Lagre nå (Ctrl+S)", dismiss: "Avvis", mobNav: "Velg fane", more: "⋯ Flere valg" },
@@ -1183,6 +1184,17 @@
     };
     const sel = directMap[activeSec.id];
     let btn = sel ? activeSec.querySelector(sel) : null;
+    if (!btn && activeSec.id === "adm-settings") {
+      // Context-aware Settings dispatch: if the admin edited inside the Seasonal/Auto-Themes card, click its dedicated save button!
+      const lastEl = window.__NKS_LAST_ADM_EDIT_EL;
+      if (lastEl && lastEl.isConnected && activeSec.contains(lastEl)) {
+        if (lastEl.closest && lastEl.closest(".adm-u-065")) {
+          btn = activeSec.querySelector("#set-ram-save-auto-sched") || activeSec.querySelector("#set-ram-quick-apply");
+        } else if (lastEl.id && lastEl.id.startsWith("set-ram-")) {
+          btn = activeSec.querySelector("#set-ram-quick-apply") || activeSec.querySelector("#set-ram-save");
+        }
+      }
+    }
     if (!btn) {
       const candidates = Array.from(activeSec.querySelectorAll("button.btn-primary:not([disabled])"));
       btn = candidates.find(b => b.offsetParent !== null) || candidates[0] || null;
@@ -1316,7 +1328,7 @@
     ps: { skipBtn: "⚡ له ژباړې پرته سمدستي ثبت کړئ", skipping: "⚡ سمدستي ثبتېږي..." }
   };
 
-  // v12.80 Shared Deadlock-Proof Multi-Field Translator (available to ALL admin modules via __NKS_ADM_CORE!)
+  // v12.81 Shared Deadlock-Proof Multi-Field Translator (available to ALL admin modules via __NKS_ADM_CORE!)
   async function runResilientTranslateBatch(entries, srcLang, statusEl, uiLang, opts) {
     const out = {};
     const neededEntries = (entries || []).filter(e => e && e.needed && String(e.text || "").trim());
