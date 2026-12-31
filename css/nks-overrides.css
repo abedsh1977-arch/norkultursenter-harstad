@@ -1856,7 +1856,7 @@ html[data-theme="dark"] .adm-sr-hijri-badge{background:rgba(217,169,60,0.22)!imp
 html[data-theme="dark"] .adm-pure-pal-box{background:var(--dk-surf2,#132d48)!important;border-color:rgba(246,220,155,0.45)!important}
 .adm-sr-bulk-row{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0 4px}
 .adm-sr-bulk-row .btn-sm{padding:3px 9px;font-size:0.73rem}
-html.is-nks-pure-palette #ramadan-site-banner,html.is-nks-pure-palette #seasonal-page-ornaments{display:none!important}
+html.is-nks-pure-palette #ramadan-site-banner,html.is-nks-pure-palette #civic-holiday-banner,html.is-nks-pure-palette .civic-holiday-banner,html.is-nks-pure-palette #seasonal-page-ornaments{display:none!important;min-height:0!important;height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important}
 #hero-carousel .carousel-bottom-controls{top:12px!important;inset-inline-start:14px!important;inset-inline-end:auto!important;z-index:7!important}
 @media (max-width:640px){#hero-carousel .carousel-bottom-controls{top:8px!important;inset-inline-start:10px!important;inset-inline-end:auto!important}}
 .ram-hero-callig-print{display:none!important}
@@ -2005,7 +2005,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 
 
 /* ==========================================================================
-   v12.54 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
+   v12.55 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
    1. Desktop Quick-Icons placed cleanly inside .hero-right-col below #wisdom-card
    2. Enlarged Mobile Quick-Icons (56px), inline button icons (20px) & 2-col layout
    3. Greeting Studio Mobile Fix (flex-wrap, 3-col cards, fullscreen btn below frame)
@@ -2265,7 +2265,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.54 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
+/* v12.55 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
 .nks-utility-strip-wrap.is-in-hero-col {
   width: 100% !important;
   padding: 6px 0 0 !important;
@@ -2300,7 +2300,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.54 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
+/* v12.55 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
 .nks-prose-block{font-size:0.95rem;line-height:1.8;text-align:start}
 .nks-mp-isl{background:#ecfdf5;font-weight:800}
 .nks-mp-fri{background:#fdf6e7;font-weight:800}
@@ -2608,7 +2608,8 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 @keyframes nksJumpPulse{0%{box-shadow:inset 0 0 0 3px #d4a84e}100%{box-shadow:inset 0 0 0 0 transparent}}
 @keyframes nksDuaFadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 
-/* v12.54 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
+@layer nks-overrides {
+/* v12.55 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
 html[data-theme="dark"] .nks-p-161 {
   background: linear-gradient(145deg, #132d48 0%, #0f243b 100%) !important;
   border-color: #e3b963 !important;
@@ -2657,7 +2658,7 @@ html[data-theme="dark"] textarea::placeholder {
   }
 }
 
-/* v12.54 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
+/* v12.55 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
 .nks-print-size-dlg { max-width: 440px; }
 .nks-ps-sub { margin: 2px 0 12px; font-size: 0.84rem; color: #475569; text-align: center; }
 .nks-ps-thumb-row { display: flex; justify-content: center; margin-bottom: 12px; }
@@ -2678,7 +2679,7 @@ html[data-theme="dark"] .nks-ps-opt-copy strong { color: var(--dk-acc, #f6dc9b) 
 html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc) !important; }
 
 /* ==========================================================================
-   v12.54 LUXURY 3D METALLIC HOMEPAGE UI ICONS, 3D WEATHER & STUDIO EMBLEM PICKER
+   v12.55 LUXURY 3D METALLIC HOMEPAGE UI ICONS, 3D WEATHER & STUDIO EMBLEM PICKER
      ========================================================================== */
   .nks-ico-3d-ui {
     display: inline-block !important;
@@ -2731,7 +2732,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
 }
 
 
-/* v12.54 Gold Metallic Bezel on Realistic Moon Phase + Inline Weather Chip SVGs + Unified PNG Button Flex */
+/* v12.55 Gold Metallic Bezel on Realistic Moon Phase + Inline Weather Chip SVGs + Unified PNG Button Flex */
 .pcs-moon-photo {
   border-radius: 50% !important;
   border: 1.6px solid rgba(236, 198, 114, 0.92) !important;
@@ -2742,3 +2743,4 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
 .wx-chip-svg { display: inline-block; vertical-align: -2px; flex-shrink: 0; opacity: 0.92; }
 .nks-ico-3d-ui.is-png-sm { width: 17px; height: 17px; }
 .btn-occasion-png { display: inline-flex; align-items: center; gap: 5px; }
+}

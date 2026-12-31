@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY LUXURY GREETING/CONDOLENCE CARD ENGINE (v12.54)
+   NOR KULTURSENTER HARSTAD — LAZY LUXURY GREETING/CONDOLENCE CARD ENGINE (v12.55)
    - Loaded strictly on-demand when exporting/sharing a card (0 KB initial boot)
    ========================================================================== */
 (function () {
@@ -8,7 +8,7 @@
   const isolateLtrTokens = U.isolateLtrTokens || ((s) => String(s || ""));
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
 
-  /* v12.54 Principal: Unified Luxury Greeting/Condolence Card Renderer + Quick Preview + Weak-Network Compression */
+  /* v12.55 Principal: Unified Luxury Greeting/Condolence Card Renderer + Quick Preview + Weak-Network Compression */
   const NKS_CARD_PREVIEW_UI_9 = {
     nb: { previewTitle: "Forhåndsvisning av kort", send: "📤 Send / Del kort", cancel: "Avbryt", saved: "✅ Kortet er klart!" },
     en: { previewTitle: "Card Quick Preview", send: "📤 Send / Share Card", cancel: "Cancel", saved: "✅ Card ready!" },
@@ -118,7 +118,7 @@
     const badge = String((opts && opts.badge) || "").replace(/^[\s\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]+/u, "").trim();
     const condLine = String((opts && opts.condLine) || "");
     const dateStr = String((opts && opts.date) || "");
-    const logoUrl = String((opts && opts.logoUrl) || "images/logo-main.png?v=12.54");
+    const logoUrl = String((opts && opts.logoUrl) || "images/logo-main.png?v=12.55");
     const brandName = String((opts && opts.brandName) || "Nor Kultursenter");
 
     if (document.fonts && document.fonts.ready) {
@@ -255,7 +255,7 @@
     ctx.fillRect(W / 2 - 110, y, 220, 3);
     y += hasPhoto ? 18 : 28;
 
-    // v12.54 Dynamic Bottom-Boundary Clamp: guarantees 0 overlap with footer divider (H - 150)
+    // v12.55 Dynamic Bottom-Boundary Clamp: guarantees 0 overlap with footer divider (H - 150)
     const maxBodyY = H - 174;
     const availBodyH = Math.max(80, maxBodyY - y);
     let msgPx = hasPhoto ? 27 : 31;
