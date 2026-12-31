@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY A4 PRINT & CANVAS PDF ENGINE (v12.56)
+   NOR KULTURSENTER HARSTAD — LAZY A4 PRINT & CANVAS PDF ENGINE (v12.57)
    - Loaded strictly on-demand on Print / Save PDF (0 KB initial boot)
    ========================================================================== */
 (function () {
@@ -236,8 +236,8 @@
   <base href="${U.escapeHtml(baseHref)}" />
   <title></title>
   <link rel="stylesheet" href="${fontsHref}" />
-  <link rel="stylesheet" href="css/nks-overrides.css?v=12.56" />
-  <link rel="stylesheet" href="css/print.css?v=12.56" />
+  <link rel="stylesheet" href="css/nks-overrides.css?v=12.57" />
+  <link rel="stylesheet" href="css/print.css?v=12.57" />
 </head>
 <body class="nks-print-sandbox ${isMonthly ? "is-monthly-print" : ""} ${isRamadan ? "is-ramadan-print" : ""} ${isCardExact ? "is-card-exact-print" : ""}">${pr.innerHTML}</body>
 </html>`;
@@ -322,7 +322,7 @@
       const fontFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
       const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
       const logoIm = await loadImgForPdfCanvas(getBrandLogoUrl());
-      const wmIm = await loadImgForPdfCanvas("images/watermark-shield.png?v=12.56");
+      const wmIm = await loadImgForPdfCanvas("images/watermark-shield.png?v=12.57");
       const safeName = (String(fileName || "NKS-Harstad-Document").replace(/[^A-Za-z0-9._-]+/g, "-") + (String(fileName || "").toLowerCase().endsWith(".pdf") ? "" : ".pdf"));
       const directUrlStr = String((opts && opts.directUrl) || (pr.querySelector(".nks-print-footer-url") && pr.querySelector(".nks-print-footer-url").textContent) || "https://norkultursenter.no/").trim();
       const pagesOut = [];
@@ -1190,7 +1190,7 @@
 
     const gregStr = typeof formatLocalizedDate === "function" ? formatLocalizedDate(nowDt, lang) : baseIso;
     const hijriStr = typeof formatHijriDate === "function" ? formatHijriDate(nowDt, lang) : "";
-    const dateLine = hijriStr ? `${gregStr}   •   🌙 ${hijriStr}` : gregStr;
+    const dateLine = hijriStr ? `${gregStr}   •   ${hijriStr}` : gregStr;
     ctx.fillStyle = "#e2e8f0";
     ctx.font = `700 23px ${fontFamily}`;
     ctx.fillText(isRtl && U.isolateLtrTokens ? U.isolateLtrTokens(dateLine) : dateLine, W / 2, 250, W - 140);
@@ -1222,22 +1222,25 @@
 
       const nameX = isRtl ? (rx + rw - 34) : (rx + 34);
       const timeX = isRtl ? (rx + 34) : (rx + rw - 34);
+      ctx.direction = isRtl ? "rtl" : "ltr";
       ctx.textAlign = isRtl ? "right" : "left";
       ctx.fillStyle = isSun ? "#cbd5e1" : "#ffffff";
       ctx.font = `800 ${isSun ? 26 : 31}px ${fontFamily}`;
-      ctx.fillText(r.lbl, nameX, ry + rowH / 2, 340);
+      ctx.fillText(r.lbl, nameX, ry + rowH / 2, 420);
 
+      ctx.direction = "ltr";
       ctx.textAlign = isRtl ? "left" : "right";
       ctx.fillStyle = isSun ? "#f6dc9b" : "#fae8b2";
       ctx.font = `900 ${isSun ? 29 : 34}px "Plus Jakarta Sans", "Cairo", sans-serif`;
-      const timePosY = r.iq ? (ry + rowH / 2 - 11) : (ry + rowH / 2);
-      ctx.fillText(r.time, timeX, timePosY);
+      const timePosY = r.iq ? (ry + rowH / 2 - 12) : (ry + rowH / 2);
+      ctx.fillText(r.time, timeX, timePosY, 220);
 
       if (r.iq) {
+        ctx.direction = isRtl ? "rtl" : "ltr";
         ctx.fillStyle = "#cbd5e1";
         ctx.font = `700 18px ${fontFamily}`;
         const iqTxt = `${iqLbl}: ${r.iq}`;
-        ctx.fillText(isRtl && U.isolateLtrTokens ? U.isolateLtrTokens(iqTxt) : iqTxt, timeX, ry + rowH / 2 + 21);
+        ctx.fillText(isRtl && U.isolateLtrTokens ? U.isolateLtrTokens(iqTxt) : iqTxt, timeX, ry + rowH / 2 + 22, 320);
       }
       ctx.restore();
     });
@@ -1254,7 +1257,7 @@
     ctx.fill(); ctx.stroke();
     ctx.fillStyle = "#ffffff";
     ctx.font = `800 24px ${fontFamily}`;
-    const jumLine = `🕌 ${U.tMain("jumuah")}: ${jumTime}`;
+    const jumLine = `${U.tMain("jumuah")}: ${jumTime}`;
     ctx.fillText(isRtl && U.isolateLtrTokens ? U.isolateLtrTokens(jumLine) : jumLine, W / 2, jumY + 1, 410);
     ctx.restore();
 

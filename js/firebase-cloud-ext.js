@@ -369,7 +369,7 @@
     window.NKS_FIREBASE.resetVisitorStatsCloud = resetVisitorStatsCloud;
     window.NKS_FIREBASE.initAppCheck = initAppCheck;
     initAppCheck();
-    window.NKS_FIREBASE.cloudExtVersion = "12.56";
+    window.NKS_FIREBASE.cloudExtVersion = "12.57";
   }
 
   attachExtensions();
