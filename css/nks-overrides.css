@@ -1103,8 +1103,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #modal-admin-panel .adm-mob-tab-bar{display:flex!important;align-items:center!important;gap:8px!important;margin:0 0 10px!important;padding:6px 8px!important;background:#f4f8fc!important;border:1px solid #cbd7e6!important;border-radius:10px!important}
 #modal-admin-panel .adm-mob-tab-bar select{flex:1 1 auto!important;font-weight:700!important;color:#0b2239!important;padding:7px 10px!important;border-radius:8px!important;border:1px solid #c99738!important;background:#ffffff!important}
 #modal-admin-panel .admin-tabs{display:none!important}
-.prayer-share-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
-.prayer-share-row > button,.prayer-share-row > a{width:100%!important;justify-content:center!important;padding-inline:6px!important;font-size:0.78rem!important}}
+}
 @media (max-width:480px){#btn-install-app-top{display:none!important}
 .header-actions{gap:5px!important}
 .btn-donate-top{padding:6px 9px!important;font-size:0.76rem!important}}
@@ -1856,7 +1855,7 @@ html[data-theme="dark"] .adm-sr-hijri-badge{background:rgba(217,169,60,0.22)!imp
 html[data-theme="dark"] .adm-pure-pal-box{background:var(--dk-surf2,#132d48)!important;border-color:rgba(246,220,155,0.45)!important}
 .adm-sr-bulk-row{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0 4px}
 .adm-sr-bulk-row .btn-sm{padding:3px 9px;font-size:0.73rem}
-html.is-nks-pure-palette #ramadan-site-banner,html.is-nks-pure-palette #civic-holiday-banner,html.is-nks-pure-palette .civic-holiday-banner,html.is-nks-pure-palette #seasonal-page-ornaments{display:none!important;min-height:0!important;height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important}
+html.is-nks-pure-palette #ramadan-site-banner,html.is-nks-pure-palette #civic-holiday-banner,html.is-nks-pure-palette .civic-holiday-banner,html.is-nks-pure-palette #seasonal-page-ornaments,html.is-nks-pure-palette #prayer-civic-card-row,html.is-nks-pure-palette .prayer-civic-card-row{display:none!important;min-height:0!important;height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important}
 #hero-carousel .carousel-bottom-controls{top:12px!important;inset-inline-start:14px!important;inset-inline-end:auto!important;z-index:7!important}
 @media (max-width:640px){#hero-carousel .carousel-bottom-controls{top:8px!important;inset-inline-start:10px!important;inset-inline-end:auto!important}}
 .ram-hero-callig-print{display:none!important}
@@ -2005,7 +2004,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 
 
 /* ==========================================================================
-   v12.55 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
+   v12.56 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
    1. Desktop Quick-Icons placed cleanly inside .hero-right-col below #wisdom-card
    2. Enlarged Mobile Quick-Icons (56px), inline button icons (20px) & 2-col layout
    3. Greeting Studio Mobile Fix (flex-wrap, 3-col cards, fullscreen btn below frame)
@@ -2265,7 +2264,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.55 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
+/* v12.56 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
 .nks-utility-strip-wrap.is-in-hero-col {
   width: 100% !important;
   padding: 6px 0 0 !important;
@@ -2300,7 +2299,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.55 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
+/* v12.56 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
 .nks-prose-block{font-size:0.95rem;line-height:1.8;text-align:start}
 .nks-mp-isl{background:#ecfdf5;font-weight:800}
 .nks-mp-fri{background:#fdf6e7;font-weight:800}
@@ -2609,7 +2608,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 @keyframes nksDuaFadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 
 @layer nks-overrides {
-/* v12.55 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
+/* v12.56 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
 html[data-theme="dark"] .nks-p-161 {
   background: linear-gradient(145deg, #132d48 0%, #0f243b 100%) !important;
   border-color: #e3b963 !important;
@@ -2658,7 +2657,7 @@ html[data-theme="dark"] textarea::placeholder {
   }
 }
 
-/* v12.55 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
+/* v12.56 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
 .nks-print-size-dlg { max-width: 440px; }
 .nks-ps-sub { margin: 2px 0 12px; font-size: 0.84rem; color: #475569; text-align: center; }
 .nks-ps-thumb-row { display: flex; justify-content: center; margin-bottom: 12px; }
@@ -2679,7 +2678,7 @@ html[data-theme="dark"] .nks-ps-opt-copy strong { color: var(--dk-acc, #f6dc9b) 
 html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc) !important; }
 
 /* ==========================================================================
-   v12.55 LUXURY 3D METALLIC HOMEPAGE UI ICONS, 3D WEATHER & STUDIO EMBLEM PICKER
+   v12.56 LUXURY 3D METALLIC HOMEPAGE UI ICONS, 3D WEATHER & STUDIO EMBLEM PICKER
      ========================================================================== */
   .nks-ico-3d-ui {
     display: inline-block !important;
@@ -2732,7 +2731,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
 }
 
 
-/* v12.55 Gold Metallic Bezel on Realistic Moon Phase + Inline Weather Chip SVGs + Unified PNG Button Flex */
+/* v12.56 Gold Metallic Bezel on Realistic Moon Phase + Inline Weather Chip SVGs + Unified PNG Button Flex */
 .pcs-moon-photo {
   border-radius: 50% !important;
   border: 1.6px solid rgba(236, 198, 114, 0.92) !important;
@@ -2743,4 +2742,322 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
 .wx-chip-svg { display: inline-block; vertical-align: -2px; flex-shrink: 0; opacity: 0.92; }
 .nks-ico-3d-ui.is-png-sm { width: 17px; height: 17px; }
 .btn-occasion-png { display: inline-flex; align-items: center; gap: 5px; }
+
+/* ==========================================================================
+   v12.56 EXPERT SITE-WIDE BUTTON & ICON ALIGNMENT SYSTEM (Desktop + Mobile)
+   1. Fixes Monthly Plan button text crushed by #btn-prayer-today-png on mobile
+   2. Symmetrical Prayer Card rows (Share Row, Adhan Bar, Astronomy/TV, Holiday)
+   3. Unified Header, Wisdom, Occasions, News, Footer & Mobile Dock buttons
+   ========================================================================== */
+
+/* Desktop & Universal Prayer Share Row: full-flex Monthly Plan + symmetrical 40px PNG & WhatsApp */
+.prayer-share-row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+.prayer-share-row > .btn-monthly-plan,
+.prayer-share-row > button#btn-open-monthly-plan {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 40px !important;
+  height: auto !important;
+  max-height: none !important;
+  padding: 7px 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  line-height: 1.24 !important;
+  text-align: center !important;
+}
+.prayer-share-row > .btn-monthly-plan span {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+.prayer-share-row > .btn-prayer-today-png,
+.prayer-share-row > .btn-wa-prayer {
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  min-width: 40px !important;
+  max-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 10px !important;
+}
+.prayer-share-row > .btn-wa-prayer .wa-ico-img {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+/* Desktop Prayer Astronomy & Mosque TV Row: equal height, crisp alignment */
+.prayer-astro-row {
+  align-items: stretch !important;
+  gap: 8px !important;
+}
+.prayer-astro-row > .btn-astro-pill,
+.prayer-astro-row > .btn-mosque-tv-pill {
+  min-height: 42px !important;
+  height: 100% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+}
+
+/* Unified Tablet & Mobile Header Controls (eliminates 33px/44px jump at 768px -> 680px) */
+@media (max-width: 768px) {
+  .site-header .header-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+  .site-header .lang-select {
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 8px !important;
+    font-size: 0.78rem !important;
+    max-width: 96px !important;
+    border-radius: 10px !important;
+  }
+  .site-header .btn-theme-toggle,
+  .site-header .mobile-menu-toggle {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 10px !important;
+  }
+}
+
+/* Comprehensive Mobile Button & Icon Layout Polish (<= 680px, 320px-680px RTL + LTR) */
+@media (max-width: 680px) {
+  /* 1. Prayer Share Row: Monthly Plan text 100% visible & prominent + 2 symmetrical 44px square icons */
+  .prayer-share-row {
+    gap: 8px !important;
+  }
+  .prayer-share-row > .btn-monthly-plan,
+  .prayer-share-row > button#btn-open-monthly-plan {
+    min-height: 44px !important;
+    padding: 8px 12px !important;
+    font-size: 0.84rem !important;
+    font-weight: 800 !important;
+  }
+  html[dir="rtl"] .prayer-share-row > .btn-monthly-plan,
+  html[dir="rtl"] .prayer-share-row > button#btn-open-monthly-plan {
+    font-size: 0.84rem !important;
+    padding: 8px 10px !important;
+  }
+  .prayer-share-row > .btn-prayer-today-png,
+  .prayer-share-row > .btn-wa-prayer {
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+  }
+  .prayer-share-row > .btn-wa-prayer .wa-ico-img {
+    width: 26px !important;
+    height: 26px !important;
+  }
+
+  /* 2. Prayer Adhan Bar: clean 2-row stack + symmetrical 4-col action grid (>= 42px touch targets) */
+  .prayer-adhan-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding: 9px 10px !important;
+  }
+  .prayer-adhan-bar .btn-adhan-toggle {
+    width: 100% !important;
+    min-height: 36px !important;
+    padding: 4px 6px !important;
+    justify-content: flex-start !important;
+    font-size: 0.84rem !important;
+  }
+  .prayer-adhan-bar .adhan-test-group {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px 44px !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+  .prayer-adhan-bar .btn-adhan-test {
+    width: 100% !important;
+    min-height: 42px !important;
+    height: 42px !important;
+    padding: 0 8px !important;
+    justify-content: center !important;
+    font-size: 0.8rem !important;
+    border-radius: 10px !important;
+  }
+  .prayer-adhan-bar .btn-adhan-test.btn-adhan-ico-only {
+    padding: 0 !important;
+    min-width: 44px !important;
+    width: 44px !important;
+  }
+
+  /* 3. Prayer Astronomy & Mosque TV Row: balanced 2-col equal-height pills */
+  .prayer-astro-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    align-items: stretch !important;
+  }
+  .prayer-astro-row > .btn-astro-pill,
+  .prayer-astro-row > .btn-mosque-tv-pill {
+    width: 100% !important;
+    min-height: 46px !important;
+    height: 100% !important;
+    padding: 8px 9px !important;
+    font-size: 0.78rem !important;
+    line-height: 1.24 !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  /* 4. Prayer Holiday Bar & Mini Pill */
+  .prayer-holiday-bar {
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  .prayer-holiday-bar .btn-holidays-mini {
+    min-height: 38px !important;
+    padding: 6px 11px !important;
+    font-size: 0.76rem !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* 5. Wisdom Card Footer: ref above, single clean action row below */
+  #wisdom-card .wisdom-footer {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+  #wisdom-card .wisdom-actions-group {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 7px !important;
+    width: 100% !important;
+  }
+  #wisdom-card .btn-wisdom-action {
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 !important;
+  }
+  #wisdom-card .btn-wisdom-next {
+    flex: 1 1 auto !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 12px !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+  }
+
+  /* 6. Social Greetings / Occasions Card Actions (index.html + greetings.html) */
+  .occasion-foot {
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  .occasion-card-actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+    margin-inline-start: auto !important;
+  }
+  .occasion-card-actions .btn-occasion-print,
+  .occasion-card-actions .btn-wa-share {
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 99px !important;
+  }
+  .occasion-card-actions .btn-occasion-png {
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 12px !important;
+    font-size: 0.78rem !important;
+    white-space: nowrap !important;
+  }
+
+  /* 7. News Card Actions: uniform 38px horizontal baseline */
+  #home-news-grid .news-card-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+  #home-news-grid .news-card-actions .btn-sm {
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 12px !important;
+    font-size: 0.78rem !important;
+  }
+  #home-news-grid .news-card-actions .btn-wa-share,
+  #home-news-grid .news-card-actions .btn-ico-action {
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 !important;
+  }
+
+  /* 8. Footer Action Buttons: balanced full-width 44px stack */
+  .site-footer .footer-actions-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .site-footer .footer-actions-row > button {
+    width: 100% !important;
+    min-height: 44px !important;
+    justify-content: center !important;
+    padding: 9px 14px !important;
+  }
+
+  /* 9. Mobile Bottom Quick Bar: crisp centered 52px dock */
+  .nks-mobile-quick-bar .mqb-btn {
+    min-height: 52px !important;
+    gap: 3px !important;
+  }
+}
+
+@media (max-width: 350px) {
+  .prayer-astro-row {
+    grid-template-columns: 1fr !important;
+  }
+  .prayer-adhan-bar .adhan-test-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .prayer-adhan-bar .btn-adhan-test.btn-adhan-ico-only {
+    width: 100% !important;
+  }
+}
 }
