@@ -11,24 +11,11 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "12.68";
+  window.__NKS_VER_AUTH = "12.69";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
 
-  (function augmentExtraWisdom30() {
-    const extra = [{"arabic": "« وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ »", "season": {"nb": "Tillit til Allah", "en": "Trust in Allah", "ar": "التوكل واليقين", "so": "Tala-saarashada Alle", "tr": "Tevekkül ve Güven", "ku": "Piştgiriya bi Xwedê", "ur": "توکل اور یقین", "fa": "توکل و یقین", "ps": "پر الله توکل"}, "text": {"nb": "Gjør din beste innsats i arbeid, studier og familie, og overlat resultatet med ro i hjertet til Allah.", "en": "Give your sincere effort in work, studies, and family, then entrust the outcome to Allah with a calm heart.", "ar": "ابذل أسبابك بإخلاص في عملك ودراستك وأسرتك، ثم فوّض النتائج إلى الله بقلب مطمئن لا يقلق.", "so": "Dadaal si daacad ah shaqadaada iyo waxbarashadaada, natiijadana u tala-saaro Alle adigoo qalbigu deggen yahay.", "tr": "İşinde, eğitiminde ve ailende elinden geleni yap; sonucu huzurlu bir kalple Allah'a emanet et.", "ku": "Di kar, xwendin û malbata xwe de hewla xwe ya herî baş bide û encamê bi dilrehetî bispêre Xwedê.", "ur": "اپنے کام، تعلیم اور خاندان میں خلوص سے محنت کریں اور نتیجہ مطمئن دل کے ساتھ اللہ کے سپرد کر دیں۔", "fa": "در کار، تحصیل و خانواده با اخلاص تلاش کن و نتیجه را با دل آرام به خداوند بسپار.", "ps": "په کار، زده‌کړه او کورنۍ کې په اخلاص هڅه وکړه او پایله په آرام زړه الله ته وسپاره."}, "ref": {"nb": "Surah At-Talaq – vers 3", "en": "Surah At-Talaq – Verse 3", "ar": "سورة الطلاق – الآية 3", "so": "Suuradda At-Talaaq – Aayadda 3", "tr": "Talâk Suresi – 3. Ayet", "ku": "Sûreya Telaq – Ayeta 3", "ur": "سورۃ الطلاق – آیت 3", "fa": "سوره طلاق – آیه ۳", "ps": "سورت الطلاق – ۳ آیت"}}, {"arabic": "« أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ »", "season": {"nb": "Indre ro", "en": "Peace of Heart", "ar": "طمأنينة القلب", "so": "Xasilloonida Qalbiga", "tr": "Kalbin Huzuru", "ku": "Aramiya Dilî", "ur": "دل کا اطمینان", "fa": "آرامش دل", "ps": "د زړه ډاډمنتیا"}, "text": {"nb": "I en travel hverdag eller lange vinterdager i nord finner hjertet ekte hvile gjennom bønn, rolig dhikr og kontakt med Allah.", "en": "Amid busy routines or long northern winters, the heart finds true serenity in prayer, quiet dhikr, and remembering Allah.", "ar": "وسط ضغوط الحياة وأيام الشتاء الطويلة، يجد القلب سكينته الحقيقية في الصلاة والذكر الهادئ والصلة بالله.", "so": "Xilliyada mashquulka ama jiilaalka dheer ee waqooyiga, qalbigu wuxuu xasillooni dhab ah ka helaa xuska Alle.", "tr": "Yoğun hayatın ve uzun kuzey kışlarının ortasında kalp gerçek huzuru namazda ve sakin zikirde bulur.", "ku": "Di nav mijûliya rojane û zivistanên dirêj ên bakur de, dil aramiya rastîn di zikrê Xwedê de dibîne.", "ur": "مصروف زندگی اور شمال کی طویل سردیوں میں دل کو حقیقی سکون نماز اور ذکرِ الٰہی سے ملتا ہے۔", "fa": "در میان مشغله‌های روزمره و زمستان‌های طولانی شمال، دل آرامش حقیقی خود را در یاد خدا می‌یابد.", "ps": "د ورځنیو بوختیاوو او د شمال د اوږدو ژمیو په منځ کې زړه ریښتینی سکون د الله په یاد کې مومي."}, "ref": {"nb": "Surah Ar-Ra'd – vers 28", "en": "Surah Ar-Ra'd – Verse 28", "ar": "سورة الرعد – الآية 28", "so": "Suuradda Ar-Racd – Aayadda 28", "tr": "Ra'd Suresi – 28. Ayet", "ku": "Sûreya Re'd – Ayeta 28", "ur": "سورۃ الرعد – آیت 28", "fa": "سوره رعد – آیه ۲۸", "ps": "سورت الرعد – ۲۸ آیت"}}, {"arabic": "« فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا »", "season": {"nb": "Håp i motgang", "en": "Hope in Hardship", "ar": "الفرج والتفاؤل", "so": "Rajo Xilliga Adag", "tr": "Zorlukta Umut", "ku": "Hêvî di Tengasiyê de", "ur": "مشکل کے ساتھ آسانی", "fa": "امید در سختی", "ps": "په سختۍ کې امید"}, "text": {"nb": "Ingen vanskelighet varer evig; sammen med enhver prøvelse følger lettelse, vekst og nye muligheter fra Allah.", "en": "No hardship lasts forever; alongside every trial comes ease, growth, and new doors opened by Allah.", "ar": "لا يدوم ضيق ولا تستمر شدة؛ فمع كل عسر يسران وفرج قريب وحكمة يفتح الله بها أبواب الخير.", "so": "Dhib kastaa ma waarayo; culays kasta waxaa la socda fudayd iyo albaabbo khayr ah oo Alle furo.", "tr": "Hiçbir zorluk kalıcı değildir; her sıkıntının yanında Allah'ın açtığı kolaylık ve yeni kapılar vardır.", "ku": "Tu tengasiyek herdemî nîne; bi her zehmetiyê re hêsanî û deriyên nû yên xêrê hene.", "ur": "کوئی مشکل ہمیشہ نہیں رہتی؛ ہر تنگی کے ساتھ اللہ کی طرف سے آسانی اور نئے دروازے کھلتے ہیں۔", "fa": "هیچ سختی همیشگی نیست؛ همراه هر دشواری، آسانی و گشایش الهی در راه است.", "ps": "هیڅ سختي تلپاتې نه ده؛ له هرې ستونزې سره د الله له لوري آسانتیا او نوي فرصتونه مل دي."}, "ref": {"nb": "Surah Ash-Sharh – vers 5–6", "en": "Surah Ash-Sharh – Verses 5–6", "ar": "سورة الشرح – الآيتان 5–6", "so": "Suuradda Ash-Sharx – Aayadaha 5–6", "tr": "İnşirah Suresi – 5–6. Ayetler", "ku": "Sûreya Şerh – Ayetên 5–6", "ur": "سورۃ الشرح – آیات 5–6", "fa": "سوره شرح – آیات ۵–۶", "ps": "سورت الشرح – ۵–۶ آیتونه"}}, {"arabic": "« لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ »", "season": {"nb": "Takknemlighet", "en": "Gratitude", "ar": "شكر النعم", "so": "Mahadnaqa", "tr": "Şükür ve Bereket", "ku": "Spasdarî", "ur": "شکر گزاری", "fa": "شکرگزاری", "ps": "د نعمتونو شکر"}, "text": {"nb": "Start dagen med å takke for helse, trygghet, familie og daglig brød – takknemlighet bevarer og øker velsignelsen.", "en": "Begin each day grateful for health, safety, family, and sustenance—gratitude preserves and multiplies blessings.", "ar": "ابدأ يومك بحمد الله على نعمة الصحة والأمن والأسرة والرزق؛ فالشكر قيدٌ للنعم الموجودة ومفتاحٌ للزيادة والبركة.", "so": "Ku bilow maalintaada mahadnaqa caafimaadka, nabadda iyo qoyska – mahadnaqu wuxuu kordhiyaa barakada.", "tr": "Güne sağlık, huzur, aile ve rızık için şükrederek başla; şükür nimeti korur ve bereketi artırır.", "ku": "Roja xwe bi spasdariya tenduristî, ewlehî û malbatê dest pê bike; spasdarî bereketê zêde dike.", "ur": "دن کا آغاز صحت، امن اور خاندان کی نعمتوں پر شکر سے کریں؛ شکر نعمتوں میں برکت اور اضافہ لاتا ہے۔", "fa": "روزت را با شکر نعمت سلامتی، امنیت و خانواده آغاز کن؛ شکرگزاری برکت را پایدار و افزون می‌سازد.", "ps": "ورځ د روغتیا، امن او کورنۍ پر نعمتونو په شکر پیل کړه؛ شکر نعمتونه ساتي او برکت زیاتوي."}, "ref": {"nb": "Surah Ibrahim – vers 7", "en": "Surah Ibrahim – Verse 7", "ar": "سورة إبراهيم – الآية 7", "so": "Suuradda Ibraahiim – Aayadda 7", "tr": "İbrahim Suresi – 7. Ayet", "ku": "Sûreya Îbrahîm – Ayeta 7", "ur": "سورۃ ابراہیم – آیت 7", "fa": "سوره ابراهیم – آیه ۷", "ps": "سورت ابراهیم – ۷ آیت"}}, {"arabic": "« وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا »", "season": {"nb": "Ære foreldre", "en": "Honoring Parents", "ar": "برّ الوالدين", "so": "Baarrinimada Waalidka", "tr": "Anne-Babaya İyilik", "ku": "Rêzgirtina Dê û Bavan", "ur": "والدین سے حسنِ سلوک", "fa": "نیکی به پدر و مادر", "ps": "له مور او پلار سره نېکي"}, "text": {"nb": "Ring foreldrene dine, lytt med kjærlighet og be for dem – godhet mot mor og far er en av de største dørene til velsignelse.", "en": "Call your parents, listen with warmth, and pray for them—kindness to parents is one of the greatest doors to blessing.", "ar": "اتصل بوالديك، وأحسن الإصغاء إليهما، وأكثر من الدعاء لهما في حياتهما وبعد مماتهما؛ فبرّهما أعظم أبواب التوفيق والرضا.", "so": "La hadal waalidkaa, u naxariiso una ducee – baarrinimada waalidku waa albaabka ugu weyn ee barakada.", "tr": "Anne ve babanı ara, gönüllerini al ve onlar için dua et; anne-babaya iyilik en büyük bereket kapısıdır.", "ku": "Bi dê û bavê xwe re têkilî dayne, bi dilovanî guhdar bike û ji bo wan dua bike.", "ur": "اپنے والدین سے محبت سے بات کریں، ان کی خدمت کریں اور دعا کریں؛ والدین کا احترام کامیابی اور برکت کی کنجی ہے۔", "fa": "با پدر و مادرت به مهربانی سخن بگو، جویای حالشان باش و برایشان دعا کن؛ نیکی به والدین بزرگ‌ترین درِ برکت است.", "ps": "له مور او پلار سره په مهربانۍ خبرې وکړه، پوښتنه یې کوه او دعا ورته کوه؛ د والدینو خدمت د برکت لویه دروازه ده."}, "ref": {"nb": "Surah Al-Isra – vers 23", "en": "Surah Al-Isra – Verse 23", "ar": "سورة الإسراء – الآية 23", "so": "Suuradda Al-Israa – Aayadda 23", "tr": "İsrâ Suresi – 23. Ayet", "ku": "Sûreya Îsra – Ayeta 23", "ur": "سورۃ الاسراء – آیت 23", "fa": "سوره اسراء – آیه ۲۳", "ps": "سورت الاسراء – ۲۳ آیت"}}, {"arabic": "« وَقُولُوا لِلنَّاسِ حُسْنًا »", "season": {"nb": "Gode ord", "en": "Kind Speech", "ar": "الكلمة الطيبة", "so": "Hadalka Wanaagsan", "tr": "Güzel Söz", "ku": "Gotina Baş", "ur": "اچھی بات کہنا", "fa": "سخن نیکو", "ps": "ښه خبره"}, "text": {"nb": "Et vennlig ord til familie, kolleger og naboer bygger tillit, heler hjerter og gir belønning som en veldedighet.", "en": "A gentle word to family, colleagues, and neighbors builds trust, heals hearts, and counts as charity.", "ar": "الكلمة الطيبة لأهلك وزملائك وجيرانك تبني الثقة وتُصلح القلوب وتُكتب لك صدقةً جارية الأثر.", "so": "Erayga wanaagsan ee qoyska, saaxiibbada iyo derisku wuxuu dhisaa kalsooni wuxuuna u dhigmaa sadaqo.", "tr": "Aileye, iş arkadaşlarına ve komşulara söylenen güzel bir söz güven inşa eder ve sadaka sevabı kazandırır.", "ku": "Gotineke xweş ji bo malbat, heval û cîranan baweriyê ava dike û wek sedeqeyê tê nivîsandin.", "ur": "اہلِ خانہ، ساتھیوں اور پڑوسیوں سے میٹھے بول بولنا اعتماد بڑھاتا ہے اور صدقہ کا ثواب رکھتا ہے۔", "fa": "سخن نیکو با خانواده، همکاران و همسایگان اعتماد می‌سازد، دل‌ها را آرام می‌کند و پاداش صدقه دارد.", "ps": "له کورنۍ، همکارانو او ګاونډیانو سره نرمه او ښه خبره باور جوړوي او د صدقې ثواب لري."}, "ref": {"nb": "Surah Al-Baqarah – vers 83", "en": "Surah Al-Baqarah – Verse 83", "ar": "سورة البقرة – الآية 83", "so": "Suuradda Al-Baqarah – Aayadda 83", "tr": "Bakara Suresi – 83. Ayet", "ku": "Sûreya Beqere – Ayeta 83", "ur": "سورۃ البقرہ – آیت 83", "fa": "سوره بقره – آیه ۸۳", "ps": "سورت البقره – ۸۳ آیت"}}, {"arabic": "« مَا مِنْ شَيْءٍ أَثْقَلُ فِي الْمِيزَانِ مِنْ حُسْنِ الْخُلُقِ »", "season": {"nb": "God karakter", "en": "Good Character", "ar": "حسن الخلق", "so": "Dhaqanka Wanaagsan", "tr": "Güzel Ahlak", "ku": "Exlaqê Baş", "ur": "حسنِ اخلاق", "fa": "خوش‌اخلاقی", "ps": "غوره اخلاق"}, "text": {"nb": "Vår vakreste presentasjon av islam i hverdagen er ærlighet, høflighet, punktlighet og respekt i møte med alle mennesker.", "en": "Our finest representation of Islam in daily life is honesty, courtesy, punctuality, and respect toward everyone.", "ar": "أجمل صورة نُقدّم بها ديننا في المجتمع هي الصدق والأمانة واللطف والالتزام بالمواعيد وحسن المعاملة مع الجميع.", "so": "Muuqaalka ugu quruxda badan ee Islaamka waa daacadnimo, ixtiraam iyo la-dhaqanka wanaagsan ee dadka oo dhan.", "tr": "Günlük hayatta İslam'ın en güzel temsili dürüstlük, nezaket, dakiklik ve herkese saygı göstermektir.", "ku": "Xweşiktirîn nîşandana Îslamê di jiyana rojane de rastgoî, rêzgirtin û exlaqê baş e.", "ur": "روزمرہ زندگی میں اسلام کی سب سے خوبصورت نمائندگی سچائی، شائستگی، وقت کی پابندی اور سب کے احترام میں ہے۔", "fa": "زیباترین معرفی اسلام در زندگی روزمره، صداقت، ادب، وقت‌شناسی و خوش‌رفتاری با همه انسان‌هاست.", "ps": "په ورځني ژوند کې د اسلام تر ټولو ښکلې بڼه ریښتینولي، ادب، وخت‌پالنه او له ټولو سره ښه چلند دی."}, "ref": {"nb": "Sunan Abi Dawud & At-Tirmidhi", "en": "Sunan Abi Dawud & At-Tirmidhi", "ar": "رواه أبو داود والترمذي", "so": "Sunan Abii Daa'uud & At-Tirmidi", "tr": "Ebû Dâvûd & Tirmizî", "ku": "Ebû Dawûd û Tirmizî", "ur": "سنن ابی داؤد و ترمذی", "fa": "سنن ابوداوود و ترمذی", "ps": "سنن ابي داود او ترمذي"}}, {"arabic": "« تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ »", "season": {"nb": "Smil & varme", "en": "A Warm Smile", "ar": "البشاشة والابتسامة", "so": "Dhoolla-caddaynta", "tr": "Tebessüm Sadakadır", "ku": "Kenîn Sedeqe ye", "ur": "مسکراہٹ صدقہ ہے", "fa": "لبخند صدقه است", "ps": "موسکا صدقه ده"}, "text": {"nb": "Et oppriktig smil koster ingenting, men sprer varme i hjemmet, i moskeen og på arbeidsplassen.", "en": "A sincere smile costs nothing, yet spreads warmth at home, in the mosque, and at work.", "ar": "الابتسامة الصادقة لا تكلّف شيئاً، لكنها تنشر المودة والدفء في بيتك وفي المسجد وفي مكان عملك.", "so": "Dhoolla-caddaynta daacadda ahi waxba kuma kacdo, laakiin waxay faafisaa diirimaad iyo jacayl.", "tr": "Samimi bir tebessüm hiçbir şeye mal olmaz ama evde, camide ve iş yerinde sıcaklık yayar.", "ku": "Kenîneke ji dil tu lêçûnekê naxwaze, lê germahî û hezkirinê belav dike.", "ur": "سچی مسکراہٹ پر کوئی خرچ نہیں آتا، مگر یہ گھر، مسجد اور کام کی جگہ پر محبت اور گرمجوشی پھیلاتی ہے۔", "fa": "لبخند صمیمانه هیچ هزینه‌ای ندارد، اما در خانه، مسجد و محل کار مهربانی و گرما می‌بخشد.", "ps": "ریښتینې موسکا هیڅ لګښت نه لري، خو په کور، جومات او کار ځای کې مینه او صمیمیت خپروي."}, "ref": {"nb": "Sunan At-Tirmidhi", "en": "Sunan At-Tirmidhi", "ar": "رواه الترمذي", "so": "Sunan At-Tirmidi", "tr": "Tirmizî", "ku": "Tirmizî", "ur": "سنن الترمذی", "fa": "سنن ترمذی", "ps": "سنن ترمذي"}}, {"arabic": "« وَالْكَاظِمِينَ الْغَيْظَ وَالْعَافِينَ عَنِ النَّاسِ »", "season": {"nb": "Tilgivelse & ro", "en": "Self-Control & Forgiveness", "ar": "كظم الغيظ والعفو", "so": "Dulqaadka & Cafiska", "tr": "Öfkeyi Yutmak ve Affetmek", "ku": "Sebir û Efûkirin", "ur": "غصہ پینا اور معاف کرنا", "fa": "فروبردن خشم و بخشش", "ps": "د غوسې زغمل او بښنه"}, "text": {"nb": "Ekte styrke er å bevare roen når man blir sint og velge tilgivelse fremfor bitterhet.", "en": "True strength lies in staying calm when provoked and choosing forgiveness over resentment.", "ar": "القوة الحقيقية ليست في سرعة الغضب، بل في ضبط النفس عند الانفعال واختيار العفو وسلامة الصدر.", "so": "Awoodda dhabta ahi waa inaad is-dejiso marka aad xanaaqdo oo aad doorato cafis.", "tr": "Gerçek güç öfkelendiğinde sakin kalabilmek ve kırgınlık yerine affetmeyi seçebilmektir.", "ku": "Hêza rastîn ew e ku dema hêrs dibî aram bimînî û efûkirinê hilbijêrî.", "ur": "اصل طاقت غصے کے وقت خود پر قابو پانا اور کینے کے بجائے معاف کرنے کا راستہ اختیار کرنا ہے۔", "fa": "قدرت واقعی در حفظ آرامش هنگام خشم و انتخاب بخشش به جای کینه است.", "ps": "ریښتینی ځواک د غوسې پر مهال ځان کنټرولول او د کینې پر ځای بښنه غوره کول دي."}, "ref": {"nb": "Surah Ali 'Imran – vers 134", "en": "Surah Ali 'Imran – Verse 134", "ar": "سورة آل عمران – الآية 134", "so": "Suuradda Aala Cimraan – Aayadda 134", "tr": "Âl-i İmrân Suresi – 134. Ayet", "ku": "Sûreya Alî Îmran – Ayeta 134", "ur": "سورۃ آلِ عمران – آیت 134", "fa": "سوره آل عمران – آیه ۱۳۴", "ps": "سورت آل عمران – ۱۳۴ آیت"}}, {"arabic": "« وَقُل رَّبِّ زِدْنِي عِلْمًا »", "season": {"nb": "Kunnskap & læring", "en": "Seeking Knowledge", "ar": "طلب العلم", "so": "Barashada Cilmiga", "tr": "İlim ve Öğrenme", "ku": "Zanîn û Fêrbûn", "ur": "علم کی طلب", "fa": "طلب علم", "ps": "د علم زده‌کړه"}, "text": {"nb": "Oppmuntre barna til leseglede og nysgjerrighet, og lær selv noe nyttig hver uke – kunnskap løfter individ og samfunn.", "en": "Encourage children to love learning, and learn something beneficial yourself each week—knowledge uplifts individuals and society.", "ar": "شجّع أبناءك على حب القراءة والتعلّم، واحرص أنت أيضاً على تعلّم مهارة أو علم نافع كل أسبوع؛ فالعلم يرفع الفرد والمجتمع.", "so": "Ku dhiirrigeli carruurta jacaylka waxbarashada, adiguna baro wax faa'iido leh usbuuc kasta.", "tr": "Çocuklara okuma ve öğrenme sevgisi aşıla; sen de her hafta faydalı bir bilgi öğren. İlim toplumu yüceltir.", "ku": "Zarokan ji bo hezkirina xwendinê teşwîq bike û her hefte tiştekî bikêr fêr bibe.", "ur": "بچوں میں مطالعے اور علم کا شوق پیدا کریں اور خود بھی ہر ہفتے کچھ نیا سیکھیں؛ علم فرد اور معاشرے کو بلند کرتا ہے۔", "fa": "فرزندان را به مطالعه و یادگیری تشویق کن و خود نیز هر هفته چیز مفیدی بیاموز؛ علم انسان و جامعه را اعتلا می‌بخشد.", "ps": "ماشومان مطالعې او زده‌کړې ته وهڅوه او خپله هم هره اونۍ یو ګټور شی زده کړه؛ علم فرد او ټولنه لوړوي."}, "ref": {"nb": "Surah Taha – vers 114", "en": "Surah Taha – Verse 114", "ar": "سورة طه – الآية 114", "so": "Suuradda Daaha – Aayadda 114", "tr": "Tâhâ Suresi – 114. Ayet", "ku": "Sûreya Taha – Ayeta 114", "ur": "سورۃ طٰہٰ – آیت 114", "fa": "سوره طه – آیه ۱۱۴", "ps": "سورت طه – ۱۱۴ آیت"}}, {"arabic": "« إِنَّ اللَّهَ يُحِبُّ إِذَا عَمِلَ أَحَدُكُمْ عَمَلًا أَنْ يُتْقِنَهُ »", "season": {"nb": "Kvalitet & yrkesstolthet", "en": "Excellence in Work", "ar": "إتقان العمل", "so": "Hufnaanta Shaqada", "tr": "İşi Güzel Yapmak", "ku": "Başkirina Karî", "ur": "کام میں مہارت اور خلوص", "fa": "اتقان و کیفیت در کار", "ps": "په کار کې مهارت"}, "text": {"nb": "Utfør både jobb, skolearbeid og frivillig innsats med nøyaktighet og integritet – kvalitet i arbeidet er en form for tilbedelse.", "en": "Carry out work, studies, and volunteering with precision and integrity—striving for excellence is an act of worship.", "ar": "أدِّ عملك الوظيفي ودراستك وعملك التطوعي بدقة وإخلاص وأمانة؛ فإتقان العمل عبادة ورسالة حضارية.", "so": "Shaqadaada, waxbarashadaada iyo mutadawacnimadaada u qabo si hufan oo daacad ah.", "tr": "İşini, derslerini ve gönüllü çalışmalarını titizlik ve dürüstlükle yap; işi en güzel şekilde yapmak ibadettir.", "ku": "Karê xwe, xwendin û xebata dilxwaz bi dilsozî û kalîte pêk bîne; başkirina karî îbadet e.", "ur": "اپنی ملازمت، پڑھائی اور رضاکارانہ خدمت پوری دیانت اور مہارت سے انجام دیں؛ کام میں عمدگی عبادت ہے۔", "fa": "کار، تحصیل و فعالیت داوطلبانه‌ات را با دقت، امانت‌داری و کیفیت بالا انجام ده؛ اتقان در کار عبادت است.", "ps": "خپله دنده، زده‌کړه او رضاکارانه کار په پوره دقت او امانتدارۍ ترسره کړه؛ په کار کې ښه والی عبادت دی."}, "ref": {"nb": "Hadith – Al-Bayhaqi / At-Tabarani", "en": "Hadith – Al-Bayhaqi / At-Tabarani", "ar": "رواه البيهقي والطبراني", "so": "Xadiis – Al-Bayhaqi / At-Tabaraani", "tr": "Beyhakî / Taberânî", "ku": "Beyheqî / Teberanî", "ur": "رواہ البیہقی والطبرانی", "fa": "روایت بیهقی و طبرانی", "ps": "بیهقي او طبراني"}}, {"arabic": "« يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَكُونُوا مَعَ الصَّادِقِينَ »", "season": {"nb": "Ærlighet & tillit", "en": "Honesty & Integrity", "ar": "الصدق والأمانة", "so": "Runta & Daacadnimada", "tr": "Doğruluk ve Dürüstlük", "ku": "Rastgoî û Bawerî", "ur": "سچائی اور دیانتداری", "fa": "صداقت و راستی", "ps": "ریښتینولي او امانت"}, "text": {"nb": "Hold løfter, snakk sant i smått og stort, og omgi deg med ærlige og rettskafne venner.", "en": "Keep your promises, speak truthfully in small and great matters, and keep company with honest people.", "ar": "الزم الصدق في حديثك ووعودك ومعاملاتك المالية واليومية، واختر لنفسك ولأبنائك صحبة الصادقين.", "so": "Ilaali ballamaha, runta ku hadal arrimaha yar iyo kuwa waaweyn, lana saaxiib dadka daacadda ah.", "tr": "Sözünü tut, küçük büyük her meselede doğru ol ve dürüst insanlarla dostluk kur.", "ku": "Sozên xwe biparêze, di her karî de rastgo be û hevaltiya mirovên rast bike.", "ur": "وعدہ پورا کریں، چھوٹے بڑے ہر معاملے میں سچ بولیں اور سچے لوگوں کی صحبت اختیار کریں۔", "fa": "به عهدت وفا کن، در امور کوچک و بزرگ راستگو باش و با انسان‌های صادق همنشین شو.", "ps": "په ژمنه وفا وکړه، په کوچنیو او لویو چارو کې رښتیا وایه او له رښتینو خلکو سره ملګرتیا کوه."}, "ref": {"nb": "Surah At-Tawbah – vers 119", "en": "Surah At-Tawbah – Verse 119", "ar": "سورة التوبة – الآية 119", "so": "Suuradda At-Tawbah – Aayadda 119", "tr": "Tevbe Suresi – 119. Ayet", "ku": "Sûreya Tewbe – Ayeta 119", "ur": "سورۃ التوبہ – آیت 119", "fa": "سوره توبه – آیه ۱۱۹", "ps": "سورت التوبه – ۱۱۹ آیت"}}, {"arabic": "« مَنْ أَحَبَّ أَنْ يُبْسَطَ لَهُ فِي رِزْقِهِ وَيُنْسَأَ لَهُ فِي أَثَرِهِ فَلْيَصِلْ رَحِمَهُ »", "season": {"nb": "Familiebånd", "en": "Ties of Kinship", "ar": "صلة الرحم", "so": "Xiriirinta Qaraabada", "tr": "Sıla-i Rahim", "ku": "Têkiliyên Xizman", "ur": "صلہ رحمی", "fa": "صله رحم", "ps": "خپلوي پالل"}, "text": {"nb": "Selv om familien bor langt unna, gir en kort telefonsamtale eller hilsen til slektninger stor velsignelse i liv og hjem.", "en": "Even when family lives far away, a brief call or message to relatives brings immense blessing to your life and home.", "ar": "حتى مع بُعد المسافات والغربة، فإن مكالمة قصيرة أو رسالة دافئة لأهلك وأرحامك سببٌ لبسط الرزق والبركة في العمر.", "so": "Xitaa haddii qaraabadu fog tahay, wicitaan gaaban ama salaan diirran waxay keentaa barako weyn.", "tr": "Ailen uzakta olsa bile akrabalarına yapacağın kısa bir telefon veya mesaj ömrüne ve rızkına bereket katar.", "ku": "Her çiqas xizmên te dûr bin jî, peywendiyeke kurt an silavek bereketa mezin tîne.", "ur": "رشتہ دار دور بھی ہوں تو ایک مختصر فون کال یا پیغام زندگی اور رزق میں بڑی برکت کا سبب بنتا ہے۔", "fa": "حتی اگر بستگانت دور هستند، یک تماس کوتاه یا پیام محبت‌آمیز سبب برکت فراوان در عمر و روزی می‌شود.", "ps": "که څه هم خپلوان لرې وي، یوه لنډه ټیلیفوني اړیکه یا سلام په عمر او روزۍ کې لوی برکت راولي."}, "ref": {"nb": "Sahih al-Bukhari & Muslim", "en": "Sahih al-Bukhari & Muslim", "ar": "متفق عليه (البخاري ومسلم)", "so": "Saxiixul Bukhaari & Muslim", "tr": "Buhârî & Müslim", "ku": "Buxarî û Muslim", "ur": "صحیح بخاری و مسلم", "fa": "صحیح بخاری و مسلم", "ps": "صحیح بخاري او مسلم"}}, {"arabic": "« مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُحْسِنْ إِلَى جَارِهِ »", "season": {"nb": "Godt naboskap", "en": "Good Neighborliness", "ar": "الإحسان إلى الجار", "so": "Deris-wanaagga", "tr": "Komşu Hakkı", "ku": "Cîrantiya Baş", "ur": "پڑوسیوں سے حسنِ سلوک", "fa": "نیکی به همسایه", "ps": "له ګاونډي سره ښه چلند"}, "text": {"nb": "Vær en hjelpsom, rolig og imøtekommende nabo i Harstad – et godt naboskap er en sentral del av islamsk tro.", "en": "Be a considerate, helpful, and welcoming neighbor in Harstad—good neighborliness is at the heart of Islamic faith.", "ar": "كن جاراً متعاوناً هادئاً وبشوشاً مع جيرانك في هارستاد؛ فإكرام الجار وكفّ الأذى عنه من صميم الإيمان.", "so": "Noqo deris naxariis leh oo caawiya deriskiisa Harstad – deris-wanaaggu waa qeyb muhiim ah oo iimaanka ka mid ah.", "tr": "Harstad'da yardımsever, saygılı ve güler yüzlü bir komşu ol; güzel komşuluk imanın gereğidir.", "ku": "Li Harstadê cîranekî alîkar û rêzdar be; cîrantiya baş beşeke bingehîn a baweriyê ye.", "ur": "ہارسٹاڈ میں اپنے پڑوسیوں کے ساتھ ملنسار، مددگار اور بااخلاق رہیں؛ اچھا پڑوس ایمان کا اہم حصہ ہے۔", "fa": "در هارستاد همسایه‌ای مهربان، آرام و یاری‌رسان باش؛ خوش‌رفتاری با همسایه نشانه ایمان است.", "ps": "په هارسټاد کې مهربان، آرام او مرستندوی ګاونډی اوسه؛ له ګاونډي سره ښه چلند د ایمان نښه ده."}, "ref": {"nb": "Sahih al-Bukhari & Muslim", "en": "Sahih al-Bukhari & Muslim", "ar": "متفق عليه (البخاري ومسلم)", "so": "Saxiixul Bukhaari & Muslim", "tr": "Buhârî & Müslim", "ku": "Buxarî û Muslim", "ur": "صحیح بخاری و مسلم", "fa": "صحیح بخاری و مسلم", "ps": "صحیح بخاري او مسلم"}}, {"arabic": "« فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا »", "season": {"nb": "Tilgivelse (Istighfar)", "en": "Seeking Forgiveness", "ar": "فضل الاستغفار", "so": "Dambi-dhaaf Dalbasho", "tr": "İstiğfarın Fazileti", "ku": "Îstîxfar û Bexşîn", "ur": "استغفار کی فضیلت", "fa": "فضیلت استغفار", "ps": "د استغفار فضیلت"}, "text": {"nb": "Gjør «Astaghfirullah» til en daglig vane mens du går eller kjører – istighfar letter bekymringer og åpner dører til velsignelse.", "en": "Make “Astaghfirullah” a daily habit while walking or commuting—seeking forgiveness eases worries and opens doors of mercy.", "ar": "اجعل «أستغفر الله العظيم وأتوب إليه» رفيقاً لك في مشيك وطريقك؛ فالاستغفار يفتح أبواب الرزق ويشرح الصدر ويزيل الهمّ.", "so": "Ka dhig «Astaghfirullah» caado maalinle ah markaad socoto – istiqfaartu waxay fududaysaa welwelka.", "tr": "Yürürken veya yoldayken 'Estağfirullah' demeyi alışkanlık haline getir; istiğfar sıkıntıları hafifletir ve rahmet kapılarını açar.", "ku": "'Estexfirullah' bike adeteke rojane; îstîxfar xeman sivik dike û deriyên bereketê vedike.", "ur": "چلتے پھرتے «استغفراللہ» کو روزانہ کا معمول بنائیں؛ استغفار پریشانیاں دور کرتا اور برکت کے دروازے کھولتا ہے۔", "fa": "«استغفرالله» را در مسیر روزانه عادت خود ساز؛ استغفار غم‌ها را می‌زداید و درهای رحمت و روزی را می‌گشاید.", "ps": "په ورځني تګ راتګ کې «استغفرالله» خپل عادت وګرځوه؛ استغفار غمونه لرې کوي او د رحمت دروازې پرانیزي."}, "ref": {"nb": "Surah Nuh – vers 10", "en": "Surah Nuh – Verse 10", "ar": "سورة نوح – الآية 10", "so": "Suuradda Nuux – Aayadda 10", "tr": "Nûh Suresi – 10. Ayet", "ku": "Sûreya Nûh – Ayeta 10", "ur": "سورۃ نوح – آیت 10", "fa": "سوره نوح – آیه ۱۰", "ps": "سورت نوح – ۱۰ آیت"}}, {"arabic": "« اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ »", "season": {"nb": "Morgen- & kveldsdhikr", "en": "Morning & Evening Dhikr", "ar": "سيد الاستغفار", "so": "Sayyidul Istiqfaar", "tr": "Seyyidü'l-İstiğfar", "ku": "Seyîdul Îstîxfar", "ur": "سید الاستغفار", "fa": "سیدالاستغفار", "ps": "سیدالاستغفار"}, "text": {"nb": "Si Sayyid al-Istighfar med overbevisning morgen og kveld – den fremste bønnen om tilgivelse som Profeten ﷺ lærte oss.", "en": "Recite Sayyid al-Istighfar with conviction each morning and evening—the finest supplication for forgiveness taught by the Prophet ﷺ.", "ar": "حافظ على قراءة سيد الاستغفار بيقين كل صباح ومساء؛ فهو أعظم صيغ الاستغفار التي علّمنا إياها النبي ﷺ.", "so": "Akhri Sayyidul Istiqfaar subax iyo galab adigoo qalbiga ka aaminsan – waa ducada dambi-dhaafka ugu fadliga badan.", "tr": "Seyyidü'l-İstiğfar'ı sabah ve akşam gönülden oku; Peygamberimizin ﷺ öğrettiği en faziletli tövbe duasıdır.", "ku": "Seyîdul Îstîxfar sibeh û êvaran bi bawerî bixwîne; ew baştirîn duaya bexşînê ye.", "ur": "صبح و شام یقین کے ساتھ سید الاستغفار پڑھنے کا اہتمام کریں؛ یہ نبی ﷺ کی سکھائی ہوئی سب سے افضل استغفار ہے۔", "fa": "سیدالاستغفار را هر صبح و شام با حضور قلب بخوان؛ برترین دعای آمرزش که پیامبر ﷺ آموخته است.", "ps": "سهار او ماښام په کلک یقین سیدالاستغفار وایه؛ دا د بښنې تر ټولو غوره دعا ده چې نبي ﷺ ښودلې ده."}, "ref": {"nb": "Sahih al-Bukhari", "en": "Sahih al-Bukhari", "ar": "رواه البخاري", "so": "Saxiixul Bukhaari", "tr": "Sahîh-i Buhârî", "ku": "Sehîha Buxarî", "ur": "صحیح البخاری", "fa": "صحیح بخاری", "ps": "صحیح بخاري"}}, {"arabic": "« إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا »", "season": {"nb": "Fredag & Salawat", "en": "Friday & Salawat", "ar": "الصلاة على النبي ﷺ", "so": "Jimcaha & Salliga Nebiga", "tr": "Cuma ve Salavat", "ku": "În û Selewat", "ur": "درود شریف اور جمعہ", "fa": "صلوات و روز جمعه", "ps": "درود شریف او جمعه"}, "text": {"nb": "Send mye velsignelse (Salawat) over Profeten Muhammed ﷺ, særlig på fredager – for hver gang sender Allah ti velsignelser tilbake.", "en": "Send abundant blessings (Salawat) upon Prophet Muhammad ﷺ, especially on Fridays—for each one, Allah sends ten blessings in return.", "ar": "أكثر من الصلاة والسلام على نبينا محمد ﷺ كل يوم وخصوصاً ليلة الجمعة ويومها؛ فمن صلى عليه واحدة صلى الله عليه بها عشراً.", "so": "Badi salliga Nebi Muxammed ﷺ gaar ahaan maalinta Jimcaha – hal mar oo aad ku salliso Alle toban jeer ayuu kuu naxariistaa.", "tr": "Özellikle Cuma günleri Peygamber Efendimize ﷺ bolca salavat getir; bir salavata Allah on rahmetle karşılık verir.", "ku": "Bi taybetî roja Înê gelek selewatan li ser Pêxember ﷺ bîne; ji bo her selewatekê Xwedê deh rehmetan dişîne.", "ur": "خصوصاً جمعہ کے دن نبی کریم ﷺ پر کثرت سے درود بھیجیں؛ ایک درود کے بدلے اللہ دس رحمتیں نازل فرماتا ہے۔", "fa": "به‌ویژه در روز جمعه بر پیامبر اکرم ﷺ فراوان صلوات بفرست؛ برای هر صلوات، خداوند ده رحمت بر تو می‌فرستد.", "ps": "په ځانګړي ډول د جمعې په ورځ پر نبي کریم ﷺ ډېر درود وایه؛ د یوه درود په بدل کې الله لس رحمتونه نازلوي."}, "ref": {"nb": "Surah Al-Ahzab – vers 56", "en": "Surah Al-Ahzab – Verse 56", "ar": "سورة الأحزاب – الآية 56", "so": "Suuradda Al-Axzaab – Aayadda 56", "tr": "Ahzâb Suresi – 56. Ayet", "ku": "Sûreya Ehzab – Ayeta 56", "ur": "سورۃ الاحزاب – آیت 56", "fa": "سوره احزاب – آیه ۵۶", "ps": "سورت الاحزاب – ۵۶ آیت"}}, {"arabic": "« أَفْضَلُ الصَّلَاةِ بَعْدَ الْفَرِيضَةِ صَلَاةُ اللَّيْلِ »", "season": {"nb": "Nattbønn & Witr", "en": "Night Prayer & Witr", "ar": "قيام الليل والوتر", "so": "Salaadda Habeenkii & Witriga", "tr": "Gece Namazı ve Vitir", "ku": "Nimêja Şevê û Witr", "ur": "تہجد اور وتر", "fa": "نماز شب و وتر", "ps": "د شپې لمونځ او وتر"}, "text": {"nb": "Avslutt ikke natten uten å be Witr, om så bare én eller tre rak'ah – en stille stund med Allah før søvn fyller hjertet med lys.", "en": "Do not end your night without praying Witr, even one or three rak'ahs—a quiet moment with Allah before sleep fills the heart with light.", "ar": "لا تترك صلاة الوتر قبل نومك ولو بركعة أو ثلاث ركعات؛ فخلوة هادئة مع الله في جوف الليل تملأ القلب نوراً وسكينة.", "so": "Ha seexan adigoon tukan salaadda Witriga xitaa hal rakcad – waa xilli deggan oo qalbiga nuur geliya.", "tr": "Geceyi en azından vitir namazını kılmadan bitirme; uykudan önce Allah ile baş başa kalmak kalbe nur verir.", "ku": "Şevê bê nimêja witrê neqedîne, tew ku yek rekat be jî; kêliyeke aram bi Xwedê re dil ronî dike.", "ur": "سونے سے پہلے نمازِ وتر کا اہتمام ضرور کریں خواہ ایک یا تین رکعت ہی ہوں؛ رات کی تنہائی کی عبادت دل کو نور بخشتی ہے۔", "fa": "شب را بدون نماز وتر به پایان نرسان هرچند یک یا سه رکعت باشد؛ خلوت آرام با خدا دل را سرشار از نور می‌کند.", "ps": "له خوب مخکې د وتر لمونځ مه پرېږده که څه هم یو یا درې رکعته وي؛ د شپې ارامه عبادت زړه ته رڼا ورکوي."}, "ref": {"nb": "Sahih Muslim", "en": "Sahih Muslim", "ar": "رواه مسلم", "so": "Saxiix Muslim", "tr": "Sahîh-i Müslim", "ku": "Sehîha Muslim", "ur": "صحیح مسلم", "fa": "صحیح مسلم", "ps": "صحیح مسلم"}}, {"arabic": "« مَّثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنبَتَتْ سَبْعَ سَنَابِلَ »", "season": {"nb": "Gavmildhet & Sadaqah", "en": "Charity & Generosity", "ar": "الصدقة والإنفاق", "so": "Sadaqada & Deeqsinimada", "tr": "Sadaka ve İnfak", "ku": "Sedeqe û Bêxşîn", "ur": "صدقہ اور انفاق", "fa": "صدقه و انفاق", "ps": "صدقه او خیرات"}, "text": {"nb": "Veldedighet minker aldri formuen; selv et lite månedlig bidrag til moskeen eller trengende vokser til stor belønning.", "en": "Charity never decreases wealth; even a modest regular gift to the mosque or those in need multiplies into lasting reward.", "ar": "ما نقص مال من صدقة؛ حتى المساهمة اليسيرة المنتظمة في عمارة المسجد أو تفريج كربة محتاج يُضاعفها الله أضعافاً كثيرة.", "so": "Sadaqadu ma yareyso maalka; xitaa tabaruc yar oo joogto ah wuxuu dhalaa ajar weyn.", "tr": "Sadaka malı eksiltmez; camiye veya ihtiyaç sahiplerine yapılan küçük ama düzenli bir katkı bile kat kat berekete dönüşür.", "ku": "Sedeqe malê kêm nake; tew alîkariyeke piçûk a birêkûpêk jî xêreke mezin tîne.", "ur": "صدقہ مال کو کم نہیں کرتا؛ مسجد یا مستحقین کے لیے تھوڑا سا باقاعدہ تعاون بھی بہت بڑے اجر کا باعث بنتا ہے۔", "fa": "صدقه هرگز از مال نمی‌کاهد؛ حتی کمک اندک ولی منظم به مسجد یا نیازمندان با پاداش چندبرابر بازمی‌گردد.", "ps": "صدقه مال نه کموي؛ حتی جومات یا اړمنو ته کوچنۍ دوامداره مرسته هم په لوی اجر بدلېږي."}, "ref": {"nb": "Surah Al-Baqarah – vers 261", "en": "Surah Al-Baqarah – Verse 261", "ar": "سورة البقرة – الآية 261", "so": "Suuradda Al-Baqarah – Aayadda 261", "tr": "Bakara Suresi – 261. Ayet", "ku": "Sûreya Beqere – Ayeta 261", "ur": "سورۃ البقرہ – آیت 261", "fa": "سوره بقره – آیه ۲۶۱", "ps": "سورت البقره – ۲۶۱ آیت"}}, {"arabic": "« وَلَا يَغْتَب بَّعْضُكُم بَعْضًا »", "season": {"nb": "Vokt tungen", "en": "Guarding the Tongue", "ar": "حفظ اللسان", "so": "Ilaalinta Carrabka", "tr": "Dili Korumak ve Gıybetten Kaçınmak", "ku": "Parastina Zimanî", "ur": "زبان کی حفاظت", "fa": "پاسداری از زبان", "ps": "د ژبې ساتنه"}, "text": {"nb": "Unngå baksnakking i sosiale sammenkomster og på nettet – forsvar din bror eller søster i deres fravær og bevar fellesskapets varme.", "en": "Avoid backbiting in gatherings and online—defend others in their absence and protect the unity of our community.", "ar": "صُن لسانك عن الغيبة في المجالس ومجموعات التواصل، ودافع عن عرض أخيك في غيابه لتدوم المحبة والألفة في الجالية.", "so": "Ka fogow xanta shirarka iyo baraha bulshada – difaac walaalkaa marka uusan joogin si midnimadu u waarto.", "tr": "Sohbetlerde ve sosyal medyada gıybetten uzak dur; gıyabında kardeşinin onurunu koru ki birlik güçlensin.", "ku": "Li civînan û înternetê ji xîbetê dûr bisekine; li neamadebûna birayê xwe parastina wî bike.", "ur": "مجالس اور سوشل میڈیا پر غیبت سے بچیں؛ کسی کی غیر موجودگی میں اس کا دفاع کریں تاکہ کمیونٹی میں اتحاد قائم رہے۔", "fa": "در مجالس و شبکه‌های اجتماعی از غیبت بپرهیز و در غیاب دیگران آبروی آنان را حفظ کن تا همبستگی جامعه پایدار بماند.", "ps": "په مجلسونو او ټولنیزو شبکو کې له غیبت څخه ډډه وکړه او د نورو غیاب کې یې عزت وساته."}, "ref": {"nb": "Surah Al-Hujurat – vers 12", "en": "Surah Al-Hujurat – Verse 12", "ar": "سورة الحجرات – الآية 12", "so": "Suuradda Al-Xujuraat – Aayadda 12", "tr": "Hucurât Suresi – 12. Ayet", "ku": "Sûreya Hucurat – Ayeta 12", "ur": "سورۃ الحجرات – آیت 12", "fa": "سوره حجرات – آیه ۱۲", "ps": "سورت الحجرات – ۱۲ آیت"}}, {"arabic": "« إِنَّ الرِّفْقَ لَا يَكُونُ فِي شَيْءٍ إِلَّا زَانَهُ »", "season": {"nb": "Mildhet i familien", "en": "Gentleness at Home", "ar": "الرفق واللين", "so": "Naxariista Qoyska", "tr": "Ailede Merhamet ve Yumuşaklık", "ku": "Nermî di Malbatê de", "ur": "نرمی اور شفقت", "fa": "نرمی و مهربانی", "ps": "نرمي او مهرباني"}, "text": {"nb": "Møt ektefelle og barn med tålmodighet og vennlighet – mildhet gjør hjemmet til et trygt og kjærlig sted å vokse opp i.", "en": "Treat your spouse and children with patience and gentleness—kindness turns the home into a safe haven of love.", "ar": "عامل زوجك وأبناءك بالرفق واللين وسعة الصدر؛ فما دخل الرفق بيتاً إلا زيّنه بالسكينة والمودة.", "so": "Ula dhaqan xaaskaaga iyo carruurtaada dulqaad iyo naxariis – naxariistu waxay guriga ka dhigtaa meel ammaan ah.", "tr": "Eşine ve çocuklarına sabır ve yumuşaklıkla yaklaş; merhamet girdiği her evi huzur ve sevgiyle güzelleştirir.", "ku": "Bi hevjîn û zarokên xwe re bi sebir û nermî tevbigere; nermî malê dike cihê aramî û hezkirinê.", "ur": "اپنے شریکِ حیات اور بچوں سے نرمی اور صبر کا برتاؤ کریں؛ نرمی گھر کو محبت اور سکون کا گہوارہ بنا دیتی ہے۔", "fa": "با همسر و فرزندان با صبر و مهربانی رفتار کن؛ نرمی خانه را به پناهگاهی امن و پرمهر تبدیل می‌کند.", "ps": "له خپلې کورنۍ او ماشومانو سره په صبر او نرمۍ چلند وکړه؛ نرمي کور د سکون او مینې ځای ګرځوي."}, "ref": {"nb": "Sahih Muslim", "en": "Sahih Muslim", "ar": "رواه مسلم", "so": "Saxiix Muslim", "tr": "Sahîh-i Müslim", "ku": "Sehîha Muslim", "ur": "صحیح مسلم", "fa": "صحیح مسلم", "ps": "صحیح مسلم"}}, {"arabic": "« رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا »", "season": {"nb": "Bønn for familien", "en": "Prayer for Family", "ar": "الدعاء للأهل والذرية", "so": "Ducada Qoyska", "tr": "Aile ve Evlatlar İçin Dua", "ku": "Duaya ji bo Malbatê", "ur": "اہلِ خانہ اور اولاد کے لیے دعا", "fa": "دعا برای خانواده و فرزندان", "ps": "د کورنۍ او اولاد لپاره دعا"}, "text": {"nb": "Be jevnlig denne koranske bønnen for ektefelle og barn, og vær et godt forbilde i bønn, tale og oppførsel.", "en": "Make this Quranic supplication regularly for your spouse and children, and lead them by loving example.", "ar": "أكثر من هذا الدعاء القرآني لأهلك وأبنائك في سجودك وخلوتك، وكن قدوةً صالحةً لهم في الصلاة والخلق والمعاملة.", "so": "Ku celceli ducadan Quraanka ah ee qoyska iyo carruurta, uguna noqo tusaale wanaagsan.", "tr": "Eşin ve evlatların için bu Kur'an duasını sıkça oku; namazda, sözde ve davranışta onlara güzel örnek ol.", "ku": "Vê duaya Qur'anî ji bo malbat û zarokên xwe pir bixwîne û ji wan re bibe mînakeke baş.", "ur": "اپنے اہلِ خانہ اور اولاد کے لیے یہ قرآنی دعا کثرت سے مانگیں اور اخلاق و عبادت میں ان کے لیے بہترین نمونہ بنیں۔", "fa": "این دعای قرآنی را همواره برای همسر و فرزندان بخوان و در نماز و اخلاق الگوی نیکویی برای آنان باش.", "ps": "دا قرآني دعا تل د خپلې کورنۍ او اولاد لپاره کوه او په لمانځه او اخلاقو کې ورته غوره بېلګه شه."}, "ref": {"nb": "Surah Al-Furqan – vers 74", "en": "Surah Al-Furqan – Verse 74", "ar": "سورة الفرقان – الآية 74", "so": "Suuradda Al-Furqaan – Aayadda 74", "tr": "Furkân Suresi – 74. Ayet", "ku": "Sûreya Furqan – Ayeta 74", "ur": "سورۃ الفرقان – آیت 74", "fa": "سوره فرقان – آیه ۷۴", "ps": "سورت الفرقان – ۷۴ آیت"}}, {"arabic": "« أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ »", "season": {"nb": "Gode vaner", "en": "Consistent Good Habits", "ar": "المداومة على الخير", "so": "Joogtaynta Camalka Wanaagsan", "tr": "İyilikte Süreklilik", "ku": "Berdewamiya Qenciyê", "ur": "نیکی میں استقامت", "fa": "تداوم در کار نیک", "ps": "په نېکۍ کې دوام"}, "text": {"nb": "To sider fra Koranen hver dag, eller en fast god gjerning hver uke, bygger et sterkt åndelig fundament over tid.", "en": "Two pages of the Quran daily, or one steady good deed each week, builds a lasting spiritual foundation.", "ar": "قراءة صفحتين من القرآن يومياً أو المحافظة على وردٍ ثابت وصدقةٍ منتظمة خيرٌ وأبقى من حماسٍ مؤقت ثم انقطاع.", "so": "Laba bog oo Quraan ah maalin kasta ama camal wanaagsan oo joogto ah ayaa dhisa iimaan adag.", "tr": "Her gün iki sayfa Kur'an okumak veya düzenli bir iyiliği sürdürmek, zamanla sağlam bir manevi temel oluşturur.", "ku": "Xwendina du rûpelên Qur'anê her roj an qenciyeke birêkûpêk bingeheke ruhanî ya xurt ava dike.", "ur": "روزانہ قرآنِ کریم کے دو صفحات یا ہفتہ وار ایک مستقل نیکی عارضی جوش سے کہیں بہتر اور پائیدار ہے۔", "fa": "خواندن دو صفحه قرآن در روز یا پایبندی به یک کار نیک منظم، بنیانی استوار و ماندگار برای روح می‌سازد.", "ps": "هره ورځ د قرآن دوه پاڼې لوستل یا په یوه منظمه نېکۍ دوام کول له لنډمهالې هڅې ډېر غوره دی."}, "ref": {"nb": "Sahih al-Bukhari & Muslim", "en": "Sahih al-Bukhari & Muslim", "ar": "متفق عليه (البخاري ومسلم)", "so": "Saxiixul Bukhaari & Muslim", "tr": "Buhârî & Müslim", "ku": "Buxarî û Muslim", "ur": "صحیح بخاری و مسلم", "fa": "صحیح بخاری و مسلم", "ps": "صحیح بخاري او مسلم"}}, {"arabic": "« أَنَا عِنْدَ ظَنِّ عَبْدِي بِي »", "season": {"nb": "Optimisme & håp", "en": "Good Expectation of Allah", "ar": "حسن الظن بالله", "so": "Rajo-wanaagga Alle", "tr": "Allah'a Hüsn-i Zan", "ku": "Hêviya Baş ji Xwedê", "ur": "اللہ سے حسنِ ظن", "fa": "حسن ظن به خداوند", "ps": "پر الله ښه ګومان"}, "text": {"nb": "Ha gode forventninger til Allah og møt fremtiden med håp – optimisme gir mot og kraft til å handle konstruktivt.", "en": "Hold high hopes in Allah's mercy and face the future with optimism—faith-driven hope gives strength to act.", "ar": "أحسن الظن بربك وتفاءل بالخير دائماً؛ فالتفاؤل الصادق يمنحك طاقةً إيجابيةً ويفتح لك آفاق السعي والنجاح.", "so": "Ku qab Alle rajo wanaagsan – rajo-wanaaggu wuxuu ku siiyaa geesinimo iyo awood aad ku horumarto.", "tr": "Allah'ın rahmetine daima hüsn-i zan besle; umut ve iyimserlik insana azim ve güç verir.", "ku": "Herdem hêviya xêrê ji Xwedê bike; geşbînî hêz û wêrekiyê dide mirov.", "ur": "ہمیشہ اللہ کی رحمت سے اچھی امید رکھیں؛ مثبت سوچ اور حسنِ ظن انسان کو آگے بڑھنے کی ہمت دیتا ہے۔", "fa": "همواره به رحمت خداوند خوش‌بین باش؛ امید و حسن ظن به انسان نیرو و انگیزه تلاش می‌دهد.", "ps": "تل د الله له رحمته ښه هیله ولره؛ نېک ګومان او هیله انسان ته د پرمختګ ځواک ورکوي."}, "ref": {"nb": "Hadith Qudsi – Bukhari & Muslim", "en": "Hadith Qudsi – Bukhari & Muslim", "ar": "حديث قدسي (البخاري ومسلم)", "so": "Xadiis Qudsi – Bukhaari & Muslim", "tr": "Kudsî Hadis – Buhârî & Müslim", "ku": "Hedîsa Qudsî – Buxarî û Muslim", "ur": "حدیث قدسی – بخاری و مسلم", "fa": "حدیث قدسی – بخاری و مسلم", "ps": "حدیث قدسي – بخاري او مسلم"}}, {"arabic": "« بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ »", "season": {"nb": "Beskyttelsesdhikr", "en": "Dhikr of Protection", "ar": "أذكار الصباح والمساء", "so": "Dikriga Ilaalinta", "tr": "Sabah-Akşam Korunma Zikri", "ku": "Zikrê Parastinê", "ur": "صبح و شام کی حفاظت کی دعا", "fa": "ذکر حفاظت صبح و شام", "ps": "د سهار او ماښام د ساتنې ذکر"}, "text": {"nb": "Les denne bønnen tre ganger om morgenen og tre ganger om kvelden, og lær den til barna dine før de går til skolen.", "en": "Recite this supplication three times in the morning and evening, and teach it to your children before heading to school.", "ar": "ردّد هذا الذكر ثلاث مرات صباحاً وثلاثاً مساءً، وعلّمه لأبنائك قبل خروجهم للمدرسة؛ فهو حصنٌ وحفظٌ بإذن الله.", "so": "Akhri ducadan saddex jeer subaxdii iyo galabtii, barna carruurtaada ka hor inta aysan dugsiga aadin.", "tr": "Bu zikri sabah ve akşam üçer kez oku, çocuklarına okula gitmeden önce öğret; Allah'ın izniyle koruyucu bir kalkandır.", "ku": "Vî zikrî sibeh û êvaran sê caran bixwîne û berî ku zarok biçin dibistanê fêrî wan bike.", "ur": "اس دعا کو صبح و شام تین تین مرتبہ پڑھیں اور بچوں کو اسکول جاتے وقت یاد کروائیں؛ یہ اللہ کے اذن سے حفاظت کا حصار ہے۔", "fa": "این ذکر را صبح و شام سه بار بخوان و پیش از رفتن فرزندان به مکتب به آنان بیاموز؛ مایه حفظ و آرامش است.", "ps": "دا ذکر سهار او ماښام درې درې ځله وایه او ماشومانو ته یې له ښوونځي مخکې ورزده کړه؛ د الله په اذن د ساتنې کلا ده."}, "ref": {"nb": "Sunan Abi Dawud & At-Tirmidhi", "en": "Sunan Abi Dawud & At-Tirmidhi", "ar": "رواه أبو داود والترمذي", "so": "Sunan Abii Daa'uud & At-Tirmidi", "tr": "Ebû Dâvûd & Tirmizî", "ku": "Ebû Dawûd û Tirmizî", "ur": "سنن ابی داؤد و ترمذی", "fa": "سنن ابوداوود و ترمذی", "ps": "سنن ابي داود او ترمذي"}}, {"arabic": "« اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ »", "season": {"nb": "Mot bekymring & slapphet", "en": "Relief from Anxiety", "ar": "دعاء تفريج الهمّ", "so": "Ducada Ka-hortagga Welwelka", "tr": "Üzüntü ve Tembellikten Sığınma", "ku": "Duaya li dijî Xem û Tembeliyê", "ur": "غم اور سستی سے پناہ", "fa": "دعا برای رفع غم و سستی", "ps": "له غم او سستۍ پناه"}, "text": {"nb": "En kraftfull profetisk bønn for mental styrke, indre ro og ny energi mot stress, bekymring og utsettelse.", "en": "A powerful prophetic prayer for mental resilience, peace of mind, and renewed energy against worry and procrastination.", "ar": "دعاء نبوي جامع يُعين على تجاوز القلق والتوتر والكسل، ويمنح النفس همّةً ونشاطاً وراحة بال.", "so": "Duco nebi oo awood leh oo kaa caawisa ka gudbidda welwelka, murugada iyo caajiska.", "tr": "Kaygı, stres ve tembelliğe karşı zihinsel güç ve taze enerji veren kapsamlı bir peygamber duasıdır.", "ku": "Duayeke pêxemberî ya bi hêz e li dijî xemgînî, stres û tembeliyê.", "ur": "پریشانی، ذہنی دباؤ اور سستی سے نجات اور نئی ہمت و توانائی کے لیے ایک جامع نبوی دعا۔", "fa": "دعای جامع نبوی برای رهایی از اضطراب، اندوه و سستی و یافتن آرامش و انگیزه تازه.", "ps": "د اندېښنې، خپګان او سستۍ څخه د خلاصون او نوې انرژۍ لپاره جامع نبوي دعا."}, "ref": {"nb": "Sahih al-Bukhari", "en": "Sahih al-Bukhari", "ar": "رواه البخاري", "so": "Saxiixul Bukhaari", "tr": "Sahîh-i Buhârî", "ku": "Sehîha Buxarî", "ur": "صحیح البخاری", "fa": "صحیح بخاری", "ps": "صحیح بخاري"}}, {"arabic": "« اللَّهُمَّ بَارِكْ لِأُمَّتِي فِي بُكُورِهَا »", "season": {"nb": "Morgenens velsignelse", "en": "Blessing of Early Morning", "ar": "بركة البكور", "so": "Barakada Aroorta Hore", "tr": "Erken Kalkmanın Bereketi", "ku": "Bereketa Sibeha Zû", "ur": "صبح سویرے کی برکت", "fa": "برکت سحرخیزی", "ps": "د سهار وختي برکت"}, "text": {"nb": "Tidlig start etter Fajr gir klarere tanker, mer ro i familien og større utbytte i både studier og arbeid.", "en": "Starting early after Fajr brings mental clarity, peaceful family mornings, and greater productivity in study and work.", "ar": "البدء المبكر بعد صلاة الفجر يجمع لك صفاء الذهن وبركة الوقت وإنجازاً مضاعفاً في الدراسة والعمل.", "so": "Bilaabidda subaxda hore kaddib salaadda Subax waxay keentaa maskax furan iyo barako waqtiga ah.", "tr": "Sabah namazından sonra güne erken başlamak zihin açıklığı, aile huzuru ve iş/eğitimde bereket getirir.", "ku": "Destpêkirina zû piştî nimêja sibê hişê zelal û bereketa demê tîne.", "ur": "فجر کے بعد دن کا جلد آغاز ذہنی یکسوئی، گھر میں سکون اور تعلیم و کاروبار میں غیر معمولی برکت لاتا ہے۔", "fa": "آغاز زودهنگام روز پس از نماز فجر، ذهن را شفاف و زمان را در کار و تحصیل پربرکت می‌سازد.", "ps": "د سهار له لمانځه وروسته وختي کار پیلول ذهن صفا کوي او په زده‌کړه او کار کې برکت راولي."}, "ref": {"nb": "Sunan Abi Dawud & At-Tirmidhi", "en": "Sunan Abi Dawud & At-Tirmidhi", "ar": "رواه أبو داود والترمذي", "so": "Sunan Abii Daa'uud & At-Tirmidi", "tr": "Ebû Dâvûd & Tirmizî", "ku": "Ebû Dawûd û Tirmizî", "ur": "سنن ابی داؤد و ترمذی", "fa": "سنن ابوداوود و ترمذی", "ps": "سنن ابي داود او ترمذي"}}, {"arabic": "« مَثَلُ الْمُؤْمِنِينَ فِي تَوَادِّهِمْ وَتَرَاحُمِهِمْ وَتَعَاطُفِهِمْ مَثَلُ الْجَسَدِ »", "season": {"nb": "Fellesskap & omsorg", "en": "Community Care", "ar": "التراحم والتكافل", "so": "Is-garab-istaagga Bulshada", "tr": "Dayanışma ve Merhamet", "ku": "Hevgirtin û Dilovanî", "ur": "باہمی ہمدردی اور تعاون", "fa": "همدلی و همبستگی", "ps": "ټولنیزه خواخوږي"}, "text": {"nb": "Spør etter en venn du ikke har sett i moskeen på en stund, besøk de syke og støtt nye familier i Harstad.", "en": "Check on a friend you haven't seen at the mosque lately, visit the sick, and welcome newly arrived families in Harstad.", "ar": "تفقّد من غاب عن المسجد، وزُر المريض، وساعد الأسر الجديدة في هارستاد؛ فبالتراحم والتكافل نكون كالجسد الواحد.", "so": "Weydii saaxiibka aadan muddo ku arag masjidka, booqo bukaanka, soo dhoweeyna qoysaska cusub ee Harstad.", "tr": "Camide bir süredir göremediğin kardeşini ara, hastaları ziyaret et ve Harstad'a yeni taşınan ailelere destek ol.", "ku": "Li hevalê ku demek e li mizgeftê nedîtiye bipirse, serdana nexweşan bike û alîkariya malbatên nû bike.", "ur": "مسجد میں غیر حاضر ساتھی کی خیریت دریافت کریں، بیماروں کی عیادت کریں اور ہارسٹاڈ میں آنے والے نئے خاندانوں کی مدد کریں۔", "fa": "جویای حال دوستی باش که مدتی در مسجد ندیده‌ای، از بیماران عیادت کن و خانواده‌های تازه‌وارد هارستاد را یاری رسان.", "ps": "د هغه ملګري پوښتنه وکړه چې له ډېرې مودې په جومات کې نه دی لیدل شوی، د ناروغانو پوښتنه کوه او له نویو کورنیو سره مرسته وکړه."}, "ref": {"nb": "Sahih al-Bukhari & Muslim", "en": "Sahih al-Bukhari & Muslim", "ar": "متفق عليه (البخاري ومسلم)", "so": "Saxiixul Bukhaari & Muslim", "tr": "Buhârî & Müslim", "ku": "Buxarî û Muslim", "ur": "صحیح بخاری و مسلم", "fa": "صحیح بخاری و مسلم", "ps": "صحیح بخاري او مسلم"}}, {"arabic": "« أَفْشُوا السَّلَامَ بَيْنَكُمْ »", "season": {"nb": "Fred & samhold", "en": "Spreading Peace", "ar": "إفشاء السلام", "so": "Faafinta Salaanta", "tr": "Selamı Yaymak", "ku": "Belavkirina Silavê", "ur": "سلام کو عام کرنا", "fa": "گسترش سلام و دوستی", "ps": "د سلام خپرول"}, "text": {"nb": "Hils varmt på både kjente og ukjente når du kommer inn i moskeen eller møter folk på gaten – fredshilsenen åpner hjerter.", "en": "Greet warmly both those you know and those you don't when entering the mosque—spreading peace opens hearts.", "ar": "ألقِ السلام بحرارة على من تعرف ومن لا تعرف عند دخول المسجد وفي طريقك؛ فإفشاء السلام يزرع المحبة ويُذهب الجفاء.", "so": "Si diirran u salaan qofkaad taqaan iyo kan aadan aqoonba markaad masjidka gasho – salaantu waxay furtaa quluubta.", "tr": "Camiye girdiğinde tanıdığına da tanımadığına da içtenlikle selam ver; selamı yaymak kalpler arasında sevgi doğurur.", "ku": "Dema dikevî mizgeftê bi dilgermî silavê li kesên nas û nenas bike; belavkirina silavê dilan nêzîk dike.", "ur": "مسجد میں داخل ہوتے وقت جاننے اور نہ جاننے والے سب کو خندہ پیشانی سے سلام کریں؛ سلام محبت پیدا کرتا ہے۔", "fa": "هنگام ورود به مسجد به آشنا و ناآشنا با گرمی سلام کن؛ گسترش سلام دل‌ها را به هم نزدیک می‌سازد.", "ps": "جومات ته د ننوتلو پر مهال اشنا او نااشنا ټولو ته په توده توګه سلام واچوه؛ سلام زړونه سره نږدې کوي."}, "ref": {"nb": "Sahih Muslim", "en": "Sahih Muslim", "ar": "رواه مسلم", "so": "Saxiix Muslim", "tr": "Sahîh-i Müslim", "ku": "Sehîha Muslim", "ur": "صحیح مسلم", "fa": "صحیح مسلم", "ps": "صحیح مسلم"}}, {"arabic": "« يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ »", "season": {"nb": "Tid & ettertanke", "en": "Valuing Time", "ar": "اغتنام الوقت ومحاسبة النفس", "so": "Qiimeynta Waqtiga", "tr": "Zamanı Değerlendirmek", "ku": "Nirxandina Demê", "ur": "وقت کی قدر اور محاسبہ", "fa": "قدر زمان و خودارزیابی", "ps": "د وخت قدر او محاسبه"}, "text": {"nb": "Ta noen stille minutter hver kveld til å reflektere over dagen din: hva gjorde jeg godt i dag, og hvordan kan jeg bli litt bedre i morgen?", "en": "Take a quiet few minutes each evening to reflect: what good did I send forward today, and how can I grow tomorrow?", "ar": "خصّص دقائق هادئة كل مساء لمحاسبة نفسك بصدق: ما الخير الذي قدّمته اليوم؟ وكيف أكون غداً أقرب إلى الله وأنفع للناس؟", "so": "Qaado daqiiqado deggan fiidkii si aad naftaada u xisaabiso: khayr kee baan maanta sameeyay?", "tr": "Her akşam birkaç sakin dakika ayırıp kendini muhasebe et: Bugün yarına hangi iyiliği hazırladım?", "ku": "Her êvar çend deqeyên aram ji bo lêpirsîna xwe veqetîne: min îro çi xêr ji bo sibê şand?", "ur": "ہر شام چند پرسکون لمحے اپنے محاسبے کے لیے نکالیں کہ آج میں نے آخرت اور انسانیت کے لیے کیا خیر آگے بھیجا؟", "fa": "هر شب چند دقیقه آرام به خودارزیابی اختصاص بده: امروز چه کار نیکی برای فردا پیش فرستادم؟", "ps": "هره شپه څو آرامې دقیقې له خپل ځان سره محاسبه وکړه: نن مې د سبا لپاره کومه نېکي وړاندې کړه؟"}, "ref": {"nb": "Surah Al-Hashr – vers 18", "en": "Surah Al-Hashr – Verse 18", "ar": "سورة الحشر – الآية 18", "so": "Suuradda Al-Xashr – Aayadda 18", "tr": "Haşr Suresi – 18. Ayet", "ku": "Sûreya Heşr – Ayeta 18", "ur": "سورۃ الحشر – آیت 18", "fa": "سوره حشر – آیه ۱۸", "ps": "سورت الحشر – ۱۸ آیت"}}];
-    window.NKS_WISDOM_ITEMS = Array.isArray(window.NKS_WISDOM_ITEMS) ? window.NKS_WISDOM_ITEMS : [];
-    const norm = (s) => String(s || '').replace(/[\u064B-\u065F\u0670\s«»"'()۝]+/g, '');
-    const existing = new Set(window.NKS_WISDOM_ITEMS.map(x => norm(x && x.arabic)));
-    extra.forEach(item => {
-      const k = norm(item.arabic);
-      if (k && !existing.has(k)) {
-        window.NKS_WISDOM_ITEMS.push(item);
-        existing.add(k);
-      }
-    });
-  })();
   const STORAGE_KEY = "nks_harstad_v10_store";
   const ADMIN_SESSION_KEY = "nks_admin_logged_in";
   const ADMIN_USER_SESSION_KEY = "nks_admin_session_user";
@@ -3218,7 +3205,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=12.68" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=12.69" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3252,7 +3239,6 @@
   // Providers: 1) Google Translate (gtx) -> 2) MyMemory -> 3) Lingva
   // Protects [IMG1]/[IMG2] tokens & reports any offline/partial fallback clearly
   // =========================================================================
-  const API_LANG_MAP = { nb: "no", en: "en", ar: "ar", ur: "ur", fa: "fa", ps: "ps", so: "so", tr: "tr", ku: "ku" };
   let _transFailedLangs = new Set();
 
   function resetTranslateReport() {
@@ -3282,362 +3268,49 @@
     return map[lang] || map.nb;
   }
 
-  function detectSourceLang(text, hintLang) {
-    const s = String(text || "");
-    const hasAr = /[\u0600-\u06FF]/.test(s);
-    if (hasAr) {
-      if (hintLang === "ps" || /[ټډړڼځڅښږېۍ]/.test(s)) return "ps";
-      if (hintLang === "ur" || /[ٹڈڑںےھ]/.test(s)) return "ur";
-      if (hintLang === "fa" || (/[پچژگ]/.test(s) && !/[ٹڈڑںےھټډړڼځڅښږېۍ]/.test(s))) return "fa";
-      return "ar";
-    }
-    if (hintLang && !isRtlCode(hintLang)) return hintLang;
-    if (/[êîûÊÎÛ]|\b(ji|bo|û|bi|li|ye|ne|em|hûn)\b/i.test(s)) return "ku";
-    if (/[æøåÆØÅ]|\b(og|er|til|med|for|som|av|vi|vårt|senteret|harstad)\b/i.test(s)) return "nb";
-    if (/[ğışçĞİŞÇ]/.test(s)) return "tr";
-    return "en";
+  window.__NKS_TR_HOST = {
+    LANGS,
+    isRtlCode,
+    sha256Hex,
+    addFailedLang: (t) => _transFailedLangs.add(t),
+    resetFailed: resetTranslateReport
+  };
+  let _trToolsPromise = null;
+  function ensureTranslateToolsLoaded() {
+    if (window.__NKS_TRANSLATE_TOOLS) return Promise.resolve(true);
+    if (_trToolsPromise) return _trToolsPromise;
+    _trToolsPromise = new Promise((resolve) => {
+      const sc = document.createElement("script");
+      sc.src = "js/nks-translate-tools.js?v=12.69";
+      sc.async = true;
+      sc.onload = () => resolve(Boolean(window.__NKS_TRANSLATE_TOOLS));
+      sc.onerror = () => { _trToolsPromise = null; resolve(false); };
+      document.head.appendChild(sc);
+    });
+    return _trToolsPromise;
   }
-
-  function splitIntoTransChunks(text, maxLen) {
-    const lines = String(text || "").split(/\n/);
-    const chunks = [];
-    let buf = "";
-    for (const line of lines) {
-      if ((buf ? buf.length + 1 : 0) + line.length <= maxLen) {
-        buf = buf ? (buf + "\n" + line) : line;
-      } else {
-        if (buf) { chunks.push(buf); buf = ""; }
-        if (line.length <= maxLen) {
-          buf = line;
-        } else {
-          const words = line.split(/\s+/);
-          let wbuf = "";
-          for (const w of words) {
-            if ((wbuf ? wbuf.length + 1 : 0) + w.length <= maxLen) {
-              wbuf = wbuf ? (wbuf + " " + w) : w;
-            } else {
-              if (wbuf) chunks.push(wbuf);
-              wbuf = w;
-            }
-          }
-          if (wbuf) buf = wbuf;
-        }
-      }
-    }
-    if (buf) chunks.push(buf);
-    return chunks.length ? chunks : [String(text || "")];
-  }
-
-  async function fetchTransJson(url, timeoutMs) {
-    const ms = timeoutMs || 7000;
-    if (typeof AbortController === "undefined") {
-      const r = await fetch(url, { referrerPolicy: "no-referrer" });
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return await r.json();
-    }
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), ms);
-    try {
-      const r = await fetch(url, { signal: ctrl.signal, referrerPolicy: "no-referrer" });
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return await r.json();
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  const _transMemoCache = {};
-  function getTransCacheKey(fromCode, toCode, txt) {
-    return `${fromCode}>${toCode}::${txt.slice(0, 120)}::${txt.length}`;
-  }
-  function readTransCache(k) {
-    if (_transMemoCache[k]) return _transMemoCache[k];
-    try {
-      const v = sessionStorage.getItem("nks_tr_" + sha256Hex(k).slice(0, 16));
-      if (v) { _transMemoCache[k] = v; return v; }
-    } catch {}
-    return "";
-  }
-  function writeTransCache(k, val) {
-    _transMemoCache[k] = val;
-    try { sessionStorage.setItem("nks_tr_" + sha256Hex(k).slice(0, 16), val); } catch {}
-  }
-
-  const _transInFlight = new Map();
-  const _transProviderDownUntil = { google: 0, mymemory: 0, lingva: 0, lingva2: 0 };
-  const _transProviderFails = { google: 0, mymemory: 0, lingva: 0, lingva2: 0 };
-  function _isTransProvOpen(p) { return Date.now() >= (_transProviderDownUntil[p] || 0); }
-  function _markTransProvFail(p) {
-    _transProviderFails[p] = (_transProviderFails[p] || 0) + 1;
-    if (_transProviderFails[p] >= 2) {
-      _transProviderDownUntil[p] = Date.now() + 60000;
-      _transProviderFails[p] = 0;
-    }
-  }
-  function _markTransProvOk(p) { _transProviderFails[p] = 0; _transProviderDownUntil[p] = 0; }
-
-  async function translateChunkResilient(chunk, fromCode, toCode, deadlineAt) {
-    const cleanChunk = String(chunk || "");
-    if (!cleanChunk.trim() || fromCode === toCode) return { ok: true, text: cleanChunk };
-    const cKey = getTransCacheKey(fromCode, toCode, cleanChunk.trim());
-    const cached = readTransCache(cKey);
-    if (cached) return { ok: true, text: cached };
-    if (typeof navigator !== "undefined" && navigator.onLine === false) return { ok: false, text: cleanChunk };
-    if (deadlineAt && Date.now() >= deadlineAt) return { ok: false, text: cleanChunk };
-    if (_transInFlight.has(cKey)) return _transInFlight.get(cKey);
-
-    const _rem = (cap) => {
-      if (!deadlineAt) return cap;
-      const left = deadlineAt - Date.now();
-      return left > 350 ? Math.min(cap, left) : 0;
-    };
-
-    const p = (async () => {
-      // 1. Primary: Google Translate public endpoint (CORS-friendly, fast, all 9 languages)
-      const gMs = _rem(4500);
-      if (gMs && _isTransProvOpen("google")) {
-        try {
-          const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(fromCode)}&tl=${encodeURIComponent(toCode)}&dt=t&q=${encodeURIComponent(cleanChunk)}`;
-          const gj = await fetchTransJson(gUrl, gMs);
-          if (Array.isArray(gj) && Array.isArray(gj[0])) {
-            const joined = gj[0].map(seg => (Array.isArray(seg) && typeof seg[0] === "string") ? seg[0] : "").join("").trim();
-            if (joined) { _markTransProvOk("google"); writeTransCache(cKey, joined); return { ok: true, text: joined }; }
-          }
-          _markTransProvFail("google");
-        } catch { _markTransProvFail("google"); }
-      }
-
-      // 2. Fallback 1: MyMemory Translation API
-      const mMs = _rem(3800);
-      if (mMs && _isTransProvOpen("mymemory")) {
-        try {
-          const mUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(cleanChunk.slice(0, 480))}&langpair=${encodeURIComponent(fromCode)}|${encodeURIComponent(toCode)}`;
-          const mj = await fetchTransJson(mUrl, mMs);
-          const mt = mj && mj.responseData && mj.responseData.translatedText;
-          if (mt && typeof mt === "string" && mt.trim() && !/MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID LANGUAGE/i.test(mt)) {
-            _markTransProvOk("mymemory");
-            writeTransCache(cKey, mt.trim());
-            return { ok: true, text: mt.trim() };
-          }
-          _markTransProvFail("mymemory");
-        } catch { _markTransProvFail("mymemory"); }
-      }
-
-      // 3. Fallback 2: Lingva Translate (primary + lunar mirror allowed in CSP)
-      const l1Ms = _rem(3500);
-      if (l1Ms && _isTransProvOpen("lingva")) {
-        try {
-          const lUrl = `https://lingva.ml/api/v1/${encodeURIComponent(fromCode)}/${encodeURIComponent(toCode)}/${encodeURIComponent(cleanChunk)}`;
-          const lj = await fetchTransJson(lUrl, l1Ms);
-          if (lj && typeof lj.translation === "string" && lj.translation.trim()) {
-            _markTransProvOk("lingva");
-            writeTransCache(cKey, lj.translation.trim());
-            return { ok: true, text: lj.translation.trim() };
-          }
-          _markTransProvFail("lingva");
-        } catch { _markTransProvFail("lingva"); }
-      }
-
-      const l2Ms = _rem(3500);
-      if (l2Ms && _isTransProvOpen("lingva2")) {
-        try {
-          const l2Url = `https://lingva.lunar.icu/api/v1/${encodeURIComponent(fromCode)}/${encodeURIComponent(toCode)}/${encodeURIComponent(cleanChunk)}`;
-          const l2j = await fetchTransJson(l2Url, l2Ms);
-          if (l2j && typeof l2j.translation === "string" && l2j.translation.trim()) {
-            _markTransProvOk("lingva2");
-            writeTransCache(cKey, l2j.translation.trim());
-            return { ok: true, text: l2j.translation.trim() };
-          }
-          _markTransProvFail("lingva2");
-        } catch { _markTransProvFail("lingva2"); }
-      }
-
-      return { ok: false, text: cleanChunk };
-    })();
-
-    _transInFlight.set(cKey, p);
-    try { return await p; } finally { _transInFlight.delete(cKey); }
-  }
-
   async function translateOneLang(sourceText, srcLang, targetLang, deadlineAt) {
-    const txt = String(sourceText || "").trim();
-    if (!txt) return { ok: true, text: "" };
-    const effectiveSrc = detectSourceLang(txt, srcLang);
-    if (targetLang === effectiveSrc) return { ok: true, text: txt };
-
-    const fromCode = API_LANG_MAP[effectiveSrc] || "en";
-    const toCode = API_LANG_MAP[targetLang] || "en";
-
-    // Split around [IMG1], [IMG2], ... tokens so inline image markers are NEVER altered
-    const segments = txt.split(/(\[IMG\d+\])/gi);
-    let allOk = true;
-    const outSegments = [];
-    for (const seg of segments) {
-      if (!seg) continue;
-      if (/^\[IMG\d+\]$/i.test(seg)) {
-        outSegments.push(seg.toUpperCase());
-        continue;
-      }
-      if (!seg.trim()) {
-        outSegments.push(seg);
-        continue;
-      }
-      const chunks = splitIntoTransChunks(seg, 420);
-      const translatedParts = [];
-      for (const ch of chunks) {
-        if (deadlineAt && Date.now() >= deadlineAt) {
-          allOk = false;
-          translatedParts.push(ch);
-          continue;
-        }
-        const resChunk = await translateChunkResilient(ch, fromCode, toCode, deadlineAt);
-        if (!resChunk.ok) allOk = false;
-        translatedParts.push(resChunk.text);
-      }
-      outSegments.push(translatedParts.join("\n"));
+    const ok = await ensureTranslateToolsLoaded();
+    if (ok && window.__NKS_TRANSLATE_TOOLS) {
+      return window.__NKS_TRANSLATE_TOOLS.translateOneLang(sourceText, srcLang, targetLang, deadlineAt);
     }
-    return { ok: allOk, text: outSegments.join("") };
+    return { text: String(sourceText || ""), ok: false };
   }
-
-
   async function translateBatchOneLang(texts, srcLang, targetLang) {
-    if (!Array.isArray(texts) || !texts.length) return { ok: true, items: [] };
-    const results = texts.map(t => String(t || ""));
-    const nonEmptyIndices = [];
-    for (let i = 0; i < results.length; i++) {
-      if (results[i].trim()) nonEmptyIndices.push(i);
+    const ok = await ensureTranslateToolsLoaded();
+    if (ok && window.__NKS_TRANSLATE_TOOLS) {
+      return window.__NKS_TRANSLATE_TOOLS.translateBatchOneLang(texts, srcLang, targetLang);
     }
-    if (!nonEmptyIndices.length) return { ok: true, items: results };
-
-    const firstSample = results[nonEmptyIndices[0]];
-    const effectiveSrc = detectSourceLang(firstSample, srcLang);
-    if (targetLang === effectiveSrc) return { ok: true, items: results };
-
-    const fromCode = API_LANG_MAP[effectiveSrc] || "en";
-    const toCode = API_LANG_MAP[targetLang] || "en";
-    const SEP = "\n§§§\n";
-
-    // Group texts into ~1050-char batches for Google Translate (10x faster than 1-by-1)
-    const batches = [];
-    let curBatch = [];
-    let curLen = 0;
-    for (const idx of nonEmptyIndices) {
-      const txt = results[idx].trim();
-      const cKey = getTransCacheKey(fromCode, toCode, txt);
-      const cached = readTransCache(cKey);
-      if (cached) {
-        results[idx] = cached;
-        continue;
-      }
-      if (curBatch.length && (curLen + txt.length + SEP.length > 1050 || curBatch.length >= 8)) {
-        batches.push(curBatch);
-        curBatch = [];
-        curLen = 0;
-      }
-      curBatch.push(idx);
-      curLen += txt.length + SEP.length;
-    }
-    if (curBatch.length) batches.push(curBatch);
-
-    let anySuccess = batches.length === 0;
-    let anyFail = false;
-    let cursor = 0;
-    async function worker() {
-      while (cursor < batches.length) {
-        const bIndices = batches[cursor++];
-        if (bIndices.length === 1) {
-          const i = bIndices[0];
-          const r = await translateOneLang(results[i], effectiveSrc, targetLang);
-          if (r && r.ok && r.text) { results[i] = r.text; anySuccess = true; }
-          else anyFail = true;
-          continue;
-        }
-        const joined = bIndices.map(i => results[i].trim().replace(/\n+/g, " ")).join(SEP);
-        let batchOk = false;
-        try {
-          const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(fromCode)}&tl=${encodeURIComponent(toCode)}&dt=t&q=${encodeURIComponent(joined)}`;
-          const gj = await fetchTransJson(gUrl, 8500);
-          if (Array.isArray(gj) && Array.isArray(gj[0])) {
-            const trJoined = gj[0].map(seg => (Array.isArray(seg) && typeof seg[0] === "string") ? seg[0] : "").join("");
-            const parts = trJoined.split(/\s*§{2,4}\s*/).map(s => s.trim());
-            if (parts.length === bIndices.length && parts.every(Boolean)) {
-              bIndices.forEach((origIdx, k) => {
-                const origTxt = results[origIdx].trim();
-                writeTransCache(getTransCacheKey(fromCode, toCode, origTxt), parts[k]);
-                results[origIdx] = parts[k];
-              });
-              batchOk = true;
-              anySuccess = true;
-            }
-          }
-        } catch {}
-
-        if (!batchOk) {
-          await Promise.all(bIndices.map(async (i) => {
-            const r = await translateOneLang(results[i], effectiveSrc, targetLang);
-            if (r && r.ok && r.text) { results[i] = r.text; anySuccess = true; }
-            else anyFail = true;
-          }));
-        }
-      }
-    }
-    await Promise.all([worker(), worker(), worker()]);
-    return { ok: anySuccess && !anyFail, partial: anySuccess, items: results };
+    return Array.isArray(texts) ? texts.slice() : [];
   }
-
   async function autoTranslateToAllLangs(sourceText, srcLang, opts) {
+    const ok = await ensureTranslateToolsLoaded();
+    if (ok && window.__NKS_TRANSLATE_TOOLS) {
+      return window.__NKS_TRANSLATE_TOOLS.autoTranslateToAllLangs(sourceText, srcLang, opts);
+    }
+    const clean = String(sourceText || "").trim();
     const res = {};
-    const txt = String(sourceText || "").trim();
-    LANGS.forEach(l => { res[l] = txt; });
-    if (!txt) return res;
-
-    const effectiveSrc = detectSourceLang(txt, srcLang);
-    const maxTotalMs = (opts && Number(opts.maxTotalMs) > 2000) ? Number(opts.maxTotalMs) : 13000;
-    const deadlineAt = Date.now() + maxTotalMs;
-    const onProgress = (opts && typeof opts.onProgress === "function") ? opts.onProgress : null;
-    const skipSignal = (opts && opts.skipSignal && typeof opts.skipSignal === "object") ? opts.skipSignal : null;
-    const isSkipped = () => Boolean(skipSignal && skipSignal.skipped);
-    const targets = LANGS.filter(t => t !== effectiveSrc);
-    const doneTargets = new Set();
-    let completed = 0;
-
-    if (onProgress) { try { onProgress(0, targets.length); } catch {} }
-
-    let cursor = 0;
-    async function langWorker() {
-      while (cursor < targets.length) {
-        if (isSkipped()) break;
-        const target = targets[cursor++];
-        if (Date.now() >= deadlineAt || isSkipped()) {
-          _transFailedLangs.add(target);
-          continue;
-        }
-        try {
-          const r = await translateOneLang(txt, effectiveSrc, target, deadlineAt);
-          if (!isSkipped()) {
-            res[target] = (r && r.text) ? r.text : txt;
-            doneTargets.add(target);
-            if (!r || !r.ok) _transFailedLangs.add(target);
-          }
-        } catch {
-          _transFailedLangs.add(target);
-        } finally {
-          completed++;
-          if (onProgress && !isSkipped()) {
-            try { onProgress(Math.min(completed, targets.length), targets.length); } catch {}
-          }
-        }
-      }
-    }
-
-    const poolSize = Math.min(3, targets.length);
-    const runPool = Promise.all(Array.from({ length: poolSize }, () => langWorker()));
-    const racers = [runPool, new Promise((r) => setTimeout(r, maxTotalMs + 400))];
-    if (skipSignal && skipSignal.promise && typeof skipSignal.promise.then === "function") {
-      racers.push(skipSignal.promise);
-    }
-    await Promise.race(racers);
-    targets.forEach((t) => { if (!doneTargets.has(t)) _transFailedLangs.add(t); });
+    LANGS.forEach((l) => { res[l] = clean; });
     return res;
   }
 
@@ -4061,7 +3734,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=12.68";
+      lnk.href = "css/admin-panel.css?v=12.69";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -4072,13 +3745,13 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=12.68")
+          : loadScript("js/firebase-cloud-ext.js?v=12.69")
       );
     };
     // Load cloud storage extension in parallel WITHOUT blocking Admin Panel paint!
     loadCloudExt().catch(() => {});
-    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.68");
-    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.68")).then((okPanel) => {
+    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.69");
+    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.69")).then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;
@@ -4455,7 +4128,7 @@
           }
         }
 
-        // v12.68 Security Hardening: Legacy local SHA-256 login fallback removed (server-verified Firebase Auth only)
+        // v12.69 Security Hardening: Legacy local SHA-256 login fallback removed (server-verified Firebase Auth only)
 
         // 2. Legacy Fallback: Local Delegated Sub-Users
         const foundUser = getAdminUsers().find(usr => usr && String(usr.username || "").toLowerCase() === lowerU);
@@ -4911,7 +4584,7 @@
     }
   };
 
-  /* v12.68 Lazy Proxy for Unified Luxury Card Renderer (js/mod-luxury-card.js — 0 KB boot!) */
+  /* v12.69 Lazy Proxy for Unified Luxury Card Renderer (js/mod-luxury-card.js — 0 KB boot!) */
   let _luxCardPromise = null;
   function _ensureLuxuryCardMod() {
     if (window.__NKS_MOD_LUXURY_CARD && window.NKS_LUXURY_CARD && !window.NKS_LUXURY_CARD.__isProxy) {
@@ -4920,7 +4593,7 @@
     if (_luxCardPromise) return _luxCardPromise;
     _luxCardPromise = new Promise((resolve) => {
       const sc = document.createElement("script");
-      sc.src = "js/mod-luxury-card.js?v=12.68";
+      sc.src = "js/mod-luxury-card.js?v=12.69";
       sc.async = true;
       sc.onload = () => resolve(Boolean(window.__NKS_MOD_LUXURY_CARD));
       sc.onerror = () => { _luxCardPromise = null; resolve(false); };
@@ -4937,7 +4610,7 @@
     share: async (opts) => { if (await _ensureLuxuryCardMod()) return window.NKS_LUXURY_CARD.share(opts); }
   };
 
-  /* v12.68 Strict CSP (style-src-attr 'none') Unified CSSOM Hydrator */
+  /* v12.69 Strict CSP (style-src-attr 'none') Unified CSSOM Hydrator */
   const NKS_DYN_VAR_SEL = "[data-nks-w],[data-nks-fs],[data-nks-ff],[data-nks-bg],[data-nks-bc],[data-nks-btc],[data-nks-col],[data-nks-op],[data-nks-dua-acc],[data-nks-callig-lang]";
   function _hydrateNksDynEl(el) {
     if (!el || el.nodeType !== 1 || !el.hasAttribute) return;
@@ -4982,7 +4655,7 @@
     }
     if (el.hasAttribute("data-nks-callig-lang")) {
       const lg = String(el.getAttribute("data-nks-callig-lang") || "nb").replace(/[^a-z]/g, "");
-      if (lg) el.style.setProperty("--ram-tt-callig", `url('../images/callig-ramadan-${lg}.webp?v=12.68')`);
+      if (lg) el.style.setProperty("--ram-tt-callig", `url('../images/callig-ramadan-${lg}.webp?v=12.69')`);
     }
   }
   function applyNksDynamicVars(rootEl) {

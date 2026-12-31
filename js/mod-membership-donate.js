@@ -148,7 +148,7 @@
 
   // ---- REDESIGNED BALANCED SINGLE-PAGE A4 NORWEGIAN HTML PRINT BUILDER ----
   function buildOfficialNorwegianFormPrintHtml(docKind, prefill) {
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.68";
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.69";
     const pf = prefill || {};
     const nbUi = getMemPaperUi("nb");
     const isWd = docKind === "withdraw";
@@ -384,7 +384,7 @@
     ctx.lineWidth = 1.4;
     ctx.strokeRect(26, 26, W - 52, H - 52);
 
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.68";
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.69";
     const [logoIm, qrIm] = await Promise.all([
       typeof loadImgForPdfCanvas === "function" ? loadImgForPdfCanvas(logoSrc) : Promise.resolve(null),
       typeof loadImgForPdfCanvas === "function" ? loadImgForPdfCanvas(MEM_FORM_QR_DATA_URL) : Promise.resolve(null)
@@ -807,7 +807,7 @@
     const isRtlPrev = ["ar", "ur", "fa", "ps"].includes(viewLang);
     const isWd = docKind === "withdraw";
     const pf = prefill || {};
-    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.68";
+    const logoSrc = typeof getBrandLogoUrl === "function" ? getBrandLogoUrl() : "images/logo-main.png?v=12.69";
 
     const digitsPrev = (val, n) => {
       const clean = String(val || "").replace(/\D/g, "").slice(0, n);
@@ -1437,7 +1437,7 @@
       </div>
 
       <div class="alert-box alert-info nks-p-196">
-        <span class="nks-no-inline-wrap"><img src="images/icon-no-emblem-3d.webp?v=12.68" class="nks-ico-no-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> <span>${U.escapeHtml(ui.langRuleNote)}</span></span>
+        <span class="nks-no-inline-wrap"><img src="images/icon-no-emblem-3d.webp?v=12.69" class="nks-ico-no-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> <span>${U.escapeHtml(ui.langRuleNote)}</span></span>
         ${lang !== "nb" ? `<button type="button" class="btn btn-outline btn-sm nks-u-02" id="btn-mem-toggle-prev-lang">${U.escapeHtml(ms.membershipPreviewInNo ? ui.togglePrevMine : ui.togglePrevNo)}</button>` : ""}
       </div>
 
@@ -2068,7 +2068,7 @@
       ${topTabsHtml}
       ${zkPrefillHtml}
       <div class="nks-u-39">
-        <img class="nks-p-223" src="images/icon-vipps.png?v=12.68" alt="Vipps" width="66" height="66" loading="lazy" decoding="async" />
+        <img class="nks-p-223" src="images/icon-vipps.png?v=12.69" alt="Vipps" width="66" height="66" loading="lazy" decoding="async" />
         <p class="nks-p-224">${U.escapeHtml(U.tMain("donateNote"))}</p>
         ${(!visDon.services || visDon.services.zakat !== false) ? `<button type="button" class="btn btn-outline btn-sm" data-modal="modal-zakat">${U.escapeHtml(vx.zakatCta)}</button>` : ""}
       </div>
