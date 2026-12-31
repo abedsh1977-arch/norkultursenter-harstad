@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY A4 PRINT & CANVAS PDF ENGINE (v12.77)
+   NOR KULTURSENTER HARSTAD — LAZY A4 PRINT & CANVAS PDF ENGINE (v12.78)
    - Loaded strictly on-demand on Print / Save PDF (0 KB initial boot)
    ========================================================================== */
 (function () {
@@ -236,9 +236,9 @@
   <base href="${U.escapeHtml(baseHref)}" />
   <title></title>
   <link rel="stylesheet" href="${fontsHref}" />
-  <link rel="stylesheet" href="css/nks-overrides.css?v=12.77" />
-  <link rel="stylesheet" href="css/print.css?v=12.77" />
-  <link rel="stylesheet" href="css/print-docs.css?v=12.77" />
+  <link rel="stylesheet" href="css/nks-overrides.css?v=12.78" />
+  <link rel="stylesheet" href="css/print.css?v=12.78" />
+  <link rel="stylesheet" href="css/print-docs.css?v=12.78" />
 </head>
 <body class="nks-print-sandbox ${isMonthly ? "is-monthly-print" : ""} ${isRamadan ? "is-ramadan-print" : ""} ${isCardExact ? "is-card-exact-print" : ""}">${pr.innerHTML}</body>
 </html>`;
@@ -324,7 +324,7 @@
       const fontFam = isRtl ? '"IBM Plex Sans Arabic", "Cairo", sans-serif' : '"Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
       const dispFam = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
       const logoIm = await loadImgForPdfCanvas(getBrandLogoUrl());
-      const wmIm = await loadImgForPdfCanvas("images/watermark-shield.png?v=12.77");
+      const wmIm = await loadImgForPdfCanvas("images/watermark-shield.png?v=12.78");
       const safeName = (String(fileName || "NKS-Harstad-Document").replace(/[^A-Za-z0-9._-]+/g, "-") + (String(fileName || "").toLowerCase().endsWith(".pdf") ? "" : ".pdf"));
       const directUrlStr = String((opts && opts.directUrl) || (pr.querySelector(".nks-print-footer-url") && pr.querySelector(".nks-print-footer-url").textContent) || "https://norkultursenter.no/").trim();
       const pagesOut = [];
@@ -1120,38 +1120,53 @@
     canvas.height = H;
     const ctx = canvas.getContext("2d");
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "high";
+    try { ctx.imageSmoothingQuality = "high"; } catch {}
     const lang = B.getLang();
     const isRtl = isRtlLangCode(lang);
-    const fontFamily = isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif';
+    const isNast = (lang === "ur" || lang === "fa");
+    const fontFamily = isNast
+      ? '"Noto Nastaliq Urdu", "Amiri", "Cairo", serif'
+      : (isRtl ? '"Cairo", "IBM Plex Sans Arabic", sans-serif' : '"Plus Jakarta Sans", "Cairo", sans-serif');
     if (document.fonts && document.fonts.ready) {
       try { await document.fonts.ready; } catch {}
     }
 
+    // Deep royal navy backdrop with warm celestial zenith glow
     const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-    bgGrad.addColorStop(0, "#071628");
-    bgGrad.addColorStop(0.55, "#0d2642");
-    bgGrad.addColorStop(1, "#061322");
+    bgGrad.addColorStop(0, "#061425");
+    bgGrad.addColorStop(0.50, "#0d2744");
+    bgGrad.addColorStop(1, "#05111f");
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    const glow = ctx.createRadialGradient(W / 2, 160, 20, W / 2, 160, 520);
-    glow.addColorStop(0, "rgba(212, 168, 78, 0.24)");
+    const glow = ctx.createRadialGradient(W / 2, 130, 18, W / 2, 130, 540);
+    glow.addColorStop(0, "rgba(229, 193, 108, 0.28)");
+    glow.addColorStop(0.55, "rgba(212, 168, 78, 0.08)");
     glow.addColorStop(1, "rgba(212, 168, 78, 0)");
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, W, H);
 
-    ctx.strokeStyle = "#d4a84e";
-    ctx.lineWidth = 3.5;
+    // Metallic double frame + 4 corner 8-point stars (matches v12.78 Luxury Cards!)
+    const goldStroke = ctx.createLinearGradient(28, 28, W - 28, H - 28);
+    goldStroke.addColorStop(0, "#b07d18");
+    goldStroke.addColorStop(0.35, "#fae49a");
+    goldStroke.addColorStop(0.68, "#d4a84e");
+    goldStroke.addColorStop(1, "#9a6b12");
+    ctx.strokeStyle = goldStroke;
+    ctx.lineWidth = 4;
     ctx.strokeRect(28, 28, W - 56, H - 56);
-    ctx.strokeStyle = "rgba(246, 220, 155, 0.42)";
+    ctx.strokeStyle = "rgba(246, 220, 155, 0.44)";
     ctx.lineWidth = 1.4;
     ctx.strokeRect(42, 42, W - 84, H - 84);
-    [[42, 42], [W - 42, 42], [42, H - 42], [W - 42, H - 42]].forEach(([cx, cy]) => {
-      ctx.fillStyle = "#f6dc9b";
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - 10); ctx.lineTo(cx + 10, cy); ctx.lineTo(cx, cy + 10); ctx.lineTo(cx - 10, cy);
-      ctx.closePath(); ctx.fill();
+    [[64, 64], [W - 64, 64], [64, H - 64], [W - 64, H - 64]].forEach(([sx, sy]) => {
+      ctx.save(); ctx.beginPath();
+      for (let k = 0; k < 16; k++) {
+        const ang = (k * Math.PI) / 8 - Math.PI / 2;
+        const rad = k % 2 === 0 ? 13 : 6;
+        const px = sx + rad * Math.cos(ang), py = sy + rad * Math.sin(ang);
+        if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath(); ctx.fillStyle = "rgba(246, 220, 155, 0.65)"; ctx.fill(); ctx.restore();
     });
 
     const baseIso = typeof getTodayHarstadISO === "function" ? getTodayHarstadISO() : new Date().toISOString().slice(0, 10);
@@ -1171,34 +1186,77 @@
     const iqLbl9 = { nb: "Iqamah", en: "Iqamah", ar: "الإقامة", so: "Iqaamah", tr: "İkamet", ku: "Îqamet", ur: "اقامت", fa: "اقامه", ps: "اقامت" };
     const iqLbl = iqLbl9[lang] || "Iqamah";
 
+    // Enlarged metallic double-ringed circular logo (116px diameter + soft halo)
     const logoIm = await loadImgForPdfCanvas(getBrandLogoUrl());
     if (logoIm) {
-      const r = 52, lx = W / 2, ly = 114;
+      const r = 56, lx = W / 2, ly = 110;
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.56)";
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 5;
+      ctx.fillStyle = "#0b2239";
+      ctx.beginPath(); ctx.arc(lx, ly, r + 2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
       ctx.save();
       ctx.beginPath(); ctx.arc(lx, ly, r, 0, Math.PI * 2); ctx.clip();
       ctx.drawImage(logoIm, lx - r, ly - r, r * 2, r * 2);
       ctx.restore();
+
+      ctx.save();
       ctx.strokeStyle = "#f6dc9b";
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(lx, ly, r + 2, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = "rgba(246, 220, 155, 0.40)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(lx, ly, r + 7, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
     }
+
+    // Pattern-shield glass header pill for crisp title & date
+    ctx.save();
+    ctx.fillStyle = "rgba(6, 15, 28, 0.42)";
+    ctx.strokeStyle = "rgba(246, 220, 155, 0.24)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") ctx.roundRect(112, 178, W - 224, 96, 20);
+    else ctx.rect(112, 178, W - 224, 96);
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
 
     ctx.direction = isRtl ? "rtl" : "ltr";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillStyle = "#f6dc9b";
-    ctx.font = `800 40px ${fontFamily}`;
-    ctx.fillText(U.tMain("prayerTitle") || "Bønnetider — Harstad", W / 2, 204, W - 160);
+    ctx.save();
+    ctx.shadowColor = "rgba(4, 10, 20, 0.88)";
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 2;
+    const hGrd = ctx.createLinearGradient(W / 2, 190, W / 2, 232);
+    hGrd.addColorStop(0, "#fff8dc");
+    hGrd.addColorStop(1, "#e5b84f");
+    ctx.fillStyle = hGrd;
+    ctx.font = `800 ${isNast ? 34 : 38}px ${fontFamily}`;
+    ctx.fillText(U.tMain("prayerTitle") || "Bønnetider — Harstad", W / 2, 208, W - 260);
+    ctx.restore();
 
     const gregStr = typeof formatLocalizedDate === "function" ? formatLocalizedDate(nowDt, lang) : baseIso;
     const hijriStr = typeof formatHijriDate === "function" ? formatHijriDate(nowDt, lang) : "";
     const dateLine = hijriStr ? `${gregStr}   •   ${hijriStr}` : gregStr;
-    ctx.fillStyle = "#e2e8f0";
-    ctx.font = `700 23px ${fontFamily}`;
-    ctx.fillText(isRtl && U.isolateLtrTokens ? U.isolateLtrTokens(dateLine) : dateLine, W / 2, 250, W - 140);
+    ctx.fillStyle = "#e8eef5";
+    ctx.font = `700 ${isNast ? 20 : 22}px ${fontFamily}`;
+    ctx.fillText(isRtl && U.isolateLtrTokens ? U.isolateLtrTokens(dateLine) : dateLine, W / 2, 250, W - 250);
 
-    ctx.fillStyle = "rgba(212, 168, 78, 0.55)";
-    ctx.fillRect(W / 2 - 160, 278, 320, 2);
+    // Diamond-centered gold hairline divider
+    ctx.save();
+    ctx.strokeStyle = "rgba(232, 194, 108, 0.56)";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(W / 2 - 148, 290); ctx.lineTo(W / 2 - 14, 290); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(W / 2 + 14, 290); ctx.lineTo(W / 2 + 148, 290); ctx.stroke();
+    ctx.fillStyle = "#f6dc9b";
+    ctx.beginPath();
+    ctx.moveTo(W / 2, 285); ctx.lineTo(W / 2 + 6, 290); ctx.lineTo(W / 2, 295); ctx.lineTo(W / 2 - 6, 290);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
 
     const rows = [
       { key: "fajr",    lbl: U.tMain("fajr"),         time: t.fajr,    iq: showIq ? addM(t.fajr, Number.isFinite(Number(savedIq.fajr)) ? Number(savedIq.fajr) : baseIq.fajr) : "" },
@@ -1209,25 +1267,35 @@
       { key: "isha",    lbl: U.tMain("isha"),         time: t.isha,    iq: showIq ? addM(t.isha, Number.isFinite(Number(savedIq.isha)) ? Number(savedIq.isha) : baseIq.isha) : "" }
     ];
 
-    const rx = 112, rw = W - 224, rowH = 84, gap = 14, startY = 304;
-    rows.forEach((r) => {
-      const ry = startY + rows.indexOf(r) * (rowH + gap);
+    const rx = 112, rw = W - 224, rowH = 82, gap = 14, startY = 310;
+    rows.forEach((r, idx) => {
+      const ry = startY + idx * (rowH + gap);
       const isSun = r.key === "sunrise";
       ctx.save();
-      ctx.fillStyle = isSun ? "rgba(255, 255, 255, 0.05)" : "rgba(255, 255, 255, 0.10)";
-      ctx.strokeStyle = isSun ? "rgba(246, 220, 155, 0.22)" : "rgba(246, 220, 155, 0.44)";
+      ctx.fillStyle = isSun ? "rgba(255, 255, 255, 0.05)" : "rgba(255, 255, 255, 0.11)";
+      ctx.strokeStyle = isSun ? "rgba(246, 220, 155, 0.22)" : "rgba(246, 220, 155, 0.48)";
       ctx.lineWidth = 1.6;
       ctx.beginPath();
       if (typeof ctx.roundRect === "function") ctx.roundRect(rx, ry, rw, rowH, 16);
       else ctx.rect(rx, ry, rw, rowH);
       ctx.fill(); ctx.stroke();
 
-      const nameX = isRtl ? (rx + rw - 34) : (rx + 34);
-      const timeX = isRtl ? (rx + 34) : (rx + rw - 34);
+      // Subtle vertical gold accent bar at logical start
+      if (!isSun) {
+        ctx.fillStyle = "#e5b84f";
+        const barX = isRtl ? (rx + rw - 10) : (rx + 4);
+        ctx.beginPath();
+        if (typeof ctx.roundRect === "function") ctx.roundRect(barX, ry + 16, 5, rowH - 32, 3);
+        else ctx.rect(barX, ry + 16, 5, rowH - 32);
+        ctx.fill();
+      }
+
+      const nameX = isRtl ? (rx + rw - 32) : (rx + 32);
+      const timeX = isRtl ? (rx + 32) : (rx + rw - 32);
       ctx.direction = isRtl ? "rtl" : "ltr";
       ctx.textAlign = isRtl ? "right" : "left";
       ctx.fillStyle = isSun ? "#cbd5e1" : "#ffffff";
-      ctx.font = `800 ${isSun ? 26 : 31}px ${fontFamily}`;
+      ctx.font = `800 ${isSun ? (isNast ? 23 : 26) : (isNast ? 27 : 31)}px ${fontFamily}`;
       ctx.fillText(r.lbl, nameX, ry + rowH / 2, 420);
 
       ctx.direction = "ltr";
@@ -1240,33 +1308,44 @@
       if (r.iq) {
         ctx.direction = isRtl ? "rtl" : "ltr";
         ctx.fillStyle = "#cbd5e1";
-        ctx.font = `700 18px ${fontFamily}`;
+        ctx.font = `700 ${isNast ? 16 : 18}px ${fontFamily}`;
         const iqTxt = `${iqLbl}: ${r.iq}`;
-        ctx.fillText(isRtl && U.isolateLtrTokens ? U.isolateLtrTokens(iqTxt) : iqTxt, timeX, ry + rowH / 2 + 22, 320);
+        ctx.fillText(isRtl && U.isolateLtrTokens ? U.isolateLtrTokens(iqTxt) : iqTxt, timeX, ry + rowH / 2 + 21, 320);
       }
       ctx.restore();
     });
 
     const jumTime = (S.get().settings && S.get().settings.jumuahTime) || "12:30";
-    const jumY = 918;
+    const jumY = 914;
     ctx.save();
-    ctx.fillStyle = "rgba(212, 168, 78, 0.22)";
+    ctx.fillStyle = "rgba(212, 168, 78, 0.24)";
     ctx.strokeStyle = "#f6dc9b";
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
-    if (typeof ctx.roundRect === "function") ctx.roundRect(W / 2 - 220, jumY - 26, 440, 52, 26);
-    else ctx.rect(W / 2 - 220, jumY - 26, 440, 52);
+    if (typeof ctx.roundRect === "function") ctx.roundRect(W / 2 - 230, jumY - 26, 460, 52, 26);
+    else ctx.rect(W / 2 - 230, jumY - 26, 460, 52);
     ctx.fill(); ctx.stroke();
     ctx.fillStyle = "#ffffff";
-    ctx.font = `800 24px ${fontFamily}`;
+    ctx.font = `800 ${isNast ? 22 : 24}px ${fontFamily}`;
     const jumLine = `${U.tMain("jumuah")}: ${jumTime}`;
-    ctx.fillText(isRtl && U.isolateLtrTokens ? U.isolateLtrTokens(jumLine) : jumLine, W / 2, jumY + 1, 410);
+    ctx.fillText(isRtl && U.isolateLtrTokens ? U.isolateLtrTokens(jumLine) : jumLine, W / 2, jumY + 1, 420);
     ctx.restore();
 
+    // Clean separated luxury footer pill
+    ctx.save();
+    ctx.fillStyle = "rgba(6, 15, 28, 0.44)";
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") ctx.roundRect(140, 956, W - 280, 62, 16);
+    else ctx.rect(140, 956, W - 280, 62);
+    ctx.fill();
     ctx.fillStyle = "#f6dc9b";
-    ctx.font = `800 22px ${fontFamily}`;
-    const footLine = `${U.tMain("footerOrgName")}  •  Strandgata 19  •  norkultursenter.no`;
-    ctx.fillText(isRtl && U.isolateLtrTokens ? U.isolateLtrTokens(footLine) : footLine, W / 2, 994, W - 140);
+    ctx.font = `800 ${isNast ? 20 : 22}px ${fontFamily}`;
+    ctx.fillText(isRtl && U.isolateLtrTokens ? U.isolateLtrTokens(U.tMain("footerOrgName") || "Nor Kultursenter") : (U.tMain("footerOrgName") || "Nor Kultursenter"), W / 2, 976, W - 300);
+    ctx.direction = "ltr";
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText("Strandgata 19  •  norkultursenter.no", W / 2, 1004, W - 300);
+    ctx.restore();
 
     return canvasToPngBlobSafe(canvas);
   }
