@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER — LAZY ADMIN MODULE: DISPLAY CONTROL & RBAC USERS (v12.61)
+   NOR KULTURSENTER — LAZY ADMIN MODULE: DISPLAY CONTROL & RBAC USERS (v12.62)
    Tabs: adm-display, adm-users
    ========================================================================== */
 (function () {
@@ -75,7 +75,7 @@
         prClock: "🕒 Digital klokke (Harstad)", prHolBar: "🗓️ Helligdagsstripe i bønnekortet",
         prWeather: "⛅ Vær, soloppgang & solnedgang", prMonthly: "📅 Knapp for Månedsplan (utskrift)",
         prIqamah: "⏱️ Iqamah-tider (+min)",
-        holCatNo: "Alle offentlige helligdager (Norge)", holCatSch: "🏫 Hele skoleruta & skoleferier", holCatIsl: "🌙 Alle islamske høytider & merkedager",
+        holCatNo: "Alle offentlige helligdager (Norge)", holCatSch: "Hele skoleruta & skoleferier", holCatIsl: "Alle islamske høytider & merkedager",
         holItemsSub: "Enkeltdager (fjern hake for å skjule en spesifikk dag):",
         builtinDhikr: "✨ Vis de 30 innebygde påminnelsene",
         campGlobal: "🎯 Vis donasjonskampanjer i «Støtt oss»",
@@ -108,7 +108,7 @@
         prClock: "🕒 Live Digital Clock", prHolBar: "🗓️ Holiday Indicator inside Prayer Card",
         prWeather: "⛅ Weather, Sunrise & Sunset", prMonthly: "📅 Monthly Plan Print Button",
         prIqamah: "⏱️ Iqamah Offset Times (+min)",
-        holCatNo: "All Norwegian Public Holidays", holCatSch: "🏫 All School Calendar Dates", holCatIsl: "🌙 All Islamic Eids & Occasions",
+        holCatNo: "All Norwegian Public Holidays", holCatSch: "All School Calendar Dates", holCatIsl: "All Islamic Eids & Occasions",
         holItemsSub: "Individual Dates (uncheck to hide a specific date):",
         builtinDhikr: "✨ Show 30 Built-in Reminders",
         campGlobal: "🎯 Show Fundraising Campaigns in Donate Modal",
@@ -141,7 +141,7 @@
         prClock: "🕒 الساعة الرقمية الحية", prHolBar: "🗓️ شريط العطلات داخل بطاقة الصلاة",
         prWeather: "⛅ الطقس والشروق والغروب", prMonthly: "📅 زر «الخطة الشهرية للطباعة»",
         prIqamah: "⏱️ أوقات الإقامة (+دقيقة)",
-        holCatNo: "جميع العطلات الرسمية في النرويج", holCatSch: "🏫 جميع تواريخ الدراسة والعطل المدرسية", holCatIsl: "🌙 جميع الأعياد والمناسبات الإسلامية",
+        holCatNo: "جميع العطلات الرسمية في النرويج", holCatSch: "جميع تواريخ الدراسة والعطل المدرسية", holCatIsl: "جميع الأعياد والمناسبات الإسلامية",
         holItemsSub: "التحكم التفصيلي بكل عطلة ومناسبة (أزل التحديد لإخفائها):",
         builtinDhikr: "✨ عرض الأذكار والتذكيرات الـ 30 الجاهزة",
         campGlobal: "🎯 عرض حملات التبرع بشريط التقدّم في نافذة التبرع",
@@ -166,7 +166,7 @@
         secPillars: "🏛️ کمیونٹی سیکشن", secNews: "📰 خبریں اور سرگرمیاں", secGreetings: "💐 مبارکباد اور تعزیت", secDealsAlert: "🏷️ ہوم پیج پر آفرز الرٹ", autoGalNews: "🖼️ خبروں کی تصاویر خودکار گیلری میں محفوظ کریں", dealsSub: "مقامی آفرز:", wkDealsGlobal: "📰 ہفتہ وار دکانوں کے اشتہارات دکھائیں", wkStoresSub: "ہفتہ وار دکانیں:",
         prClock: "🕒 ڈیجیٹل گھڑی", prHolBar: "🗓️ تعطیلات بار", prWeather: "⛅ موسم اور طلوع/غروب",
         prMonthly: "📅 ماہانہ شیڈول بٹن", prIqamah: "⏱️ اقامت کے اوقات",
-        holCatNo: "تمام سرکاری تعطیلات", holCatSch: "🏫 تمام اسکول تعطیلات", holCatIsl: "🌙 تمام اسلامی عیدیں",
+        holCatNo: "تمام سرکاری تعطیلات", holCatSch: "تمام اسکول تعطیلات", holCatIsl: "تمام اسلامی عیدیں",
         holItemsSub: "انفرادی تعطیلات:", builtinDhikr: "✨ 30 پہلے سے موجود اذکار دکھائیں",
         campGlobal: "🎯 عطیات مہمات دکھائیں", hgTabsSub: "ہارسٹاڈ گائیڈ ٹیبز:",
         hgTabServ: "🏛️ خدمات", hgTabKids: "🎿 بچے اور BUA", hgTabLeisure: "🏖️ خاندانی تفریح اور پارکس", hgTabHalal: "🥩 حلال", hgTabTrans: "🚌 ٹرانسپورٹ",
@@ -189,7 +189,7 @@
         secPillars: "🏛️ بخش جامعه", secNews: "📰 اخبار و فعالیت‌ها", secGreetings: "💐 مناسبت‌های اجتماعی", secDealsAlert: "🏷️ اعلان تخفیف در صفحه اصلی", autoGalNews: "🖼️ ذخیره خودکار تصاویر اخبار در گالری", dealsSub: "تخفیف‌های محلی:", wkDealsGlobal: "📰 نمایش مجله‌های تخفیف هفتگی", wkStoresSub: "فروشگاه‌های هفتگی:",
         prClock: "🕒 ساعت دیجیتال", prHolBar: "🗓️ نوار رخصتی‌ها", prWeather: "⛅ آب‌وهوا و طلوع/غروب",
         prMonthly: "📅 دکمه جدول ماهانه", prIqamah: "⏱️ اوقات اقامت",
-        holCatNo: "همه رخصتی‌های رسمی ناروی", holCatSch: "🏫 همه رخصتی‌های مکاتب", holCatIsl: "🌙 همه اعیاد اسلامی",
+        holCatNo: "همه رخصتی‌های رسمی ناروی", holCatSch: "همه رخصتی‌های مکاتب", holCatIsl: "همه اعیاد اسلامی",
         holItemsSub: "مناسبت‌های فردی:", builtinDhikr: "✨ نمایش ۳۰ ذکر آماده",
         campGlobal: "🎯 نمایش کمپاین‌های کمک مالی", hgTabsSub: "تب‌های راهنمای هارستاد:",
         hgTabServ: "🏛️ خدمات", hgTabKids: "🎿 کودکان و BUA", hgTabLeisure: "🏖️ تفریح خانواده و پارک", hgTabHalal: "🥩 حلال", hgTabTrans: "🚌 ترانسپورت",
@@ -212,7 +212,7 @@
         secPillars: "🏛️ د ټولنې برخه", secNews: "📰 خبرونه او فعالیتونه", secGreetings: "💐 ټولنیز مناسبتونه", secDealsAlert: "🏷️ د تخفیف خبرتیا", autoGalNews: "🖼️ د خبرونو انځورونه اتومات ګالري کې خوندي کول", dealsSub: "سیمه‌ییز تخفیفونه:", wkDealsGlobal: "📰 اوونیز تخفیفونه ښودل", wkStoresSub: "اوونیز پلورنځي:",
         prClock: "🕒 ډیجیټل ساعت", prHolBar: "🗓️ د رخصتیو پټۍ", prWeather: "⛅ هوا او لمر ختل/لوېدل",
         prMonthly: "📅 میاشتنی مهالوېش", prIqamah: "⏱️ د اقامت وختونه",
-        holCatNo: "ټولې رسمي رخصتۍ", holCatSch: "🏫 د ښوونځیو رخصتۍ", holCatIsl: "🌙 ټول اسلامي اخترونه",
+        holCatNo: "ټولې رسمي رخصتۍ", holCatSch: "د ښوونځیو رخصتۍ", holCatIsl: "ټول اسلامي اخترونه",
         holItemsSub: "جلا رخصتۍ:", builtinDhikr: "✨ ۳۰ چمتو اذکار ښودل",
         campGlobal: "🎯 د مرستو کمپاینونه ښودل", hgTabsSub: "د هارسټاد لارښود برخې:",
         hgTabServ: "🏛️ خدمات", hgTabKids: "🎿 ماشومان او BUA", hgTabLeisure: "🏖️ کورنۍ تفریح او پارکونه", hgTabHalal: "🥩 حلال", hgTabTrans: "🚌 ترانسپورت",
@@ -235,7 +235,7 @@
         secPillars: "🏛️ Qaybta Bulshada", secNews: "📰 Wararka & Hawlaha", secGreetings: "💐 Hambalyo & Tacsi", secDealsAlert: "🏷️ Ogeysiiska Qiimo-dhimista", autoGalNews: "🖼️ Ku kaydi sawirrada wararka si toos ah", dealsSub: "Qiimo-dhimista Maxalliga ah:", wkDealsGlobal: "📰 Muuji wargeysyada toddobaadkan", wkStoresSub: "Dukaamada Toddobaadkan:",
         prClock: "🕒 Saacadda", prHolBar: "🗓️ Xariijinta Fasaxyada", prWeather: "⛅ Cimilada & Qorraxda",
         prMonthly: "📅 Qorshaha Bisha", prIqamah: "⏱️ Iqaamada",
-        holCatNo: "Fasaxyada Norway", holCatSch: "🏫 Jadwalka Dugsiga", holCatIsl: "🌙 Ciidaha Islaamka",
+        holCatNo: "Fasaxyada Norway", holCatSch: "Jadwalka Dugsiga", holCatIsl: "Ciidaha Islaamka",
         holItemsSub: "Maalmaha gaarka ah:", builtinDhikr: "✨ Muuji 30-ka xusuusin",
         campGlobal: "🎯 Muuji Ololayaasha Tabaruca", hgTabsSub: "Qaybaha Hagaha Harstad:",
         hgTabServ: "🏛️ Adeegyada", hgTabKids: "🎿 Carruurta & BUA", hgTabLeisure: "🏖️ Madadaalada Qoyska", hgTabHalal: "🥩 Xalaal", hgTabTrans: "🚌 Gaadiidka",
@@ -258,7 +258,7 @@
         secPillars: "🏛️ Topluluk Bölümü", secNews: "📰 Haberler & Etkinlikler", secGreetings: "💐 Tebrikler & Taziye", secDealsAlert: "🏷️ Ana Sayfa İndirim Uyarısı", autoGalNews: "🖼️ Haber görsellerini galeriye otomatik kaydet", dealsSub: "Yerel Fırsatlar:", wkDealsGlobal: "📰 Haftalık Mağaza Kataloglarını Göster", wkStoresSub: "Haftalık Katalog Mağazaları:",
         prClock: "🕒 Dijital Saat", prHolBar: "🗓️ Tatil Bildirim Şeridi", prWeather: "⛅ Hava Durumu & Güneş",
         prMonthly: "📅 Aylık İmsakiye Düğmesi", prIqamah: "⏱️ Kamet Süreleri",
-        holCatNo: "Norveç Resmi Tatilleri", holCatSch: "🏫 Okul Takvimi", holCatIsl: "🌙 Dini Bayramlar",
+        holCatNo: "Norveç Resmi Tatilleri", holCatSch: "Okul Takvimi", holCatIsl: "Dini Bayramlar",
         holItemsSub: "Tekil Tatil ve Özel Günler:", builtinDhikr: "✨ 30 Hazır Hatırlatmayı Göster",
         campGlobal: "🎯 Bağış Kampanyalarını Göster", hgTabsSub: "Harstad Rehberi Sekmeleri:",
         hgTabServ: "🏛️ Kamu Hizmetleri", hgTabKids: "🎿 Çocuklar & BUA", hgTabLeisure: "🏖️ Aile Parkları & Plajlar", hgTabHalal: "🥩 Helal", hgTabTrans: "🚌 Ulaşım & Kış",
@@ -281,7 +281,7 @@
         secPillars: "🏛️ Beşa Civakê", secNews: "📰 Nûçe & Çalakî", secGreetings: "💐 Pîrozbahî & Sersaxî", secDealsAlert: "🏷️ Hişyariya Daxistinan li Serûpelê", autoGalNews: "🖼️ Wêneyên nûçeyan bixweber li galeriyê tomar bike", dealsSub: "Daxistinên Herêmî:", wkDealsGlobal: "📰 Katalogên Heftane Nîşan Bide", wkStoresSub: "Firoşgehên Kataloga Heftane:",
         prClock: "🕒 Saeta Dîjîtal", prHolBar: "🗓️ Şerîta Betlaneyan", prWeather: "⛅ Hewa & Roj",
         prMonthly: "📅 Plana Mehane", prIqamah: "⏱️ Îqame",
-        holCatNo: "Betlaneyên Norwêcê", holCatSch: "🏫 Salnameya Dibistanê", holCatIsl: "🌙 Cejnên Îslamî",
+        holCatNo: "Betlaneyên Norwêcê", holCatSch: "Salnameya Dibistanê", holCatIsl: "Cejnên Îslamî",
         holItemsSub: "Rojên Taybet:", builtinDhikr: "✨ 30 Bîranînên Amade Nîşan Bide",
         campGlobal: "🎯 Kampanyayên Bexşê Nîşan Bide", hgTabsSub: "Beşên Rêbera Harstad:",
         hgTabServ: "🏛️ Xizmet", hgTabKids: "🎿 Zarok & BUA", hgTabLeisure: "🏖️ Şahiyên Malbatê & Park", hgTabHalal: "🥩 Helal", hgTabTrans: "🚌 Veguhastin",
@@ -568,15 +568,15 @@
           <button type="button" class="btn btn-outline btn-sm vis-bulk-btn" data-bulk="holidays" data-val="0">${escapeHtml(L.btnNone)}</button>
         </div>
         <div class="vis-check-grid">
-          ${pill('data-v-holcat="norway"', vis.holidays.norway !== false, '<img src="images/icon-no-emblem-3d.webp?v=12.61" class="nks-ico-no-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> ' + escapeHtml(L.holCatNo))}
-          ${pill('data-v-holcat="school"', vis.holidays.school !== false, escapeHtml(L.holCatSch))}
-          ${pill('data-v-holcat="islamic"', vis.holidays.islamic !== false, escapeHtml(L.holCatIsl))}
+          ${pill('data-v-holcat="norway"', vis.holidays.norway !== false, '<img src="images/icon-no-emblem-3d.webp?v=12.62" class="nks-ico-no-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> ' + escapeHtml(L.holCatNo))}
+          ${pill('data-v-holcat="school"', vis.holidays.school !== false, '<img src="images/icon-kids-edu.png?v=12.62" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> ' + escapeHtml(L.holCatSch))}
+          ${pill('data-v-holcat="islamic"', vis.holidays.islamic !== false, '<img src="images/ramadan-icon-3.webp?v=12.62" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" /> ' + escapeHtml(L.holCatIsl))}
         </div>
         ${holCatalog.length ? `
           <div class="adm-u-168">${escapeHtml(L.holItemsSub)}</div>
           <div class="vis-check-grid">
             ${holCatalog.map(h => {
-              const icon = h.kind === "norway" ? '<img src="images/icon-no-emblem-3d.webp?v=12.61" class="nks-ico-no-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : (h.kind === "school" ? "🏫" : (h.kind === "eid" ? "🕌" : "🌙"));
+              const icon = h.kind === "norway" ? '<img src="images/icon-no-emblem-3d.webp?v=12.62" class="nks-ico-no-3d nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : (h.kind === "school" ? '<img src="images/icon-kids-edu.png?v=12.62" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : (h.kind === "eid" ? '<img src="images/icon-mosque.png?v=12.62" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : '<img src="images/ramadan-icon-3.webp?v=12.62" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />'));
               return pill(`data-v-holkey="${escapeHtml(h.holKey)}"`, !hiddenHolSet.has(h.holKey), `${icon} ${escapeHtml(h.label)}`);
             }).join("")}
           </div>` : ""}
@@ -670,8 +670,8 @@
           const dispReg = allBd.filter(b => b && !isDeputyBoardMember(b));
           const dispDep = allBd.filter(b => b && isDeputyBoardMember(b));
           return `
-            ${dispReg.length ? `<div class="nks-heading-ico adm-u-173"><img src="images/icon-member.png?v=12.61" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
-            ${dispDep.length ? `<div class="nks-heading-ico adm-u-174"><img src="images/icon-dsb-shield.png?v=12.61" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispReg.length ? `<div class="nks-heading-ico adm-u-173"><img src="images/icon-member.png?v=12.62" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmRegHead", lang))} (${dispReg.length})</span></div><div class="vis-check-grid">${dispReg.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
+            ${dispDep.length ? `<div class="nks-heading-ico adm-u-174"><img src="images/icon-dsb-shield.png?v=12.62" class="board-badge-ico" alt="" width="16" height="16" /><span>${escapeHtml(ext9("bmDepHead", lang))} (${dispDep.length})</span></div><div class="vis-check-grid">${dispDep.map(b => pill(`data-v-bd="${escapeHtml(b.id)}"`, b.visible !== false, `${escapeHtml(pickLang(b.name, lang))}`)).join("")}</div>` : ""}
           `;
         })() : ""}
         ${allAa.length ? `<div class="adm-u-170">${escapeHtml(ext9("annArchSub", lang))}</div><div class="vis-check-grid">${allAa.map(a => pill(`data-v-aa="${escapeHtml(a.id)}"`, a.visible !== false, `📂 ${escapeHtml(a.year || "")} — ${escapeHtml(pickLang(a.title, lang))}`)).join("")}</div>` : ""}

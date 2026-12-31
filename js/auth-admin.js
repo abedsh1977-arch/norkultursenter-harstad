@@ -11,7 +11,7 @@
    - Board of Directors (with Qualifications/Bio), Donations (Vipps/Bank/QR), Constants
    ========================================================================== */
 (function () {
-  window.__NKS_VER_AUTH = "12.61";
+  window.__NKS_VER_AUTH = "12.62";
   const LANGS = ["nb", "en", "ar", "so", "tr", "ku", "ur", "fa", "ps"];
   const RTL_LANGS = new Set(["ar", "ur", "fa", "ps"]);
   function isRtlCode(l) { return RTL_LANGS.has(l); }
@@ -3218,7 +3218,7 @@
 
   function watermarkImgHtml(src) {
     return needsOverlayWatermark(src)
-      ? `<img src="images/watermark-shield.png?v=12.61" class="img-watermark" alt="" />`
+      ? `<img src="images/watermark-shield.png?v=12.62" class="img-watermark" alt="" />`
       : "";
   }
 
@@ -3231,11 +3231,19 @@
     });
   }
   async function syncNewsPhotoToGallery(record, primaryLang) {
-    if (window.__NKS_ADM_HELPERS && typeof window.__NKS_ADM_HELPERS.syncNewsPhotoToGallery === "function") {
-      return window.__NKS_ADM_HELPERS.syncNewsPhotoToGallery(record, primaryLang);
-    }
-    const ok = await ensureAdminPanelLoaded();
-    if (ok && window.__NKS_ADM_HELPERS) return window.__NKS_ADM_HELPERS.syncNewsPhotoToGallery(record, primaryLang);
+    const _run = async () => {
+      try {
+        if (window.__NKS_ADM_HELPERS && typeof window.__NKS_ADM_HELPERS.syncNewsPhotoToGallery === "function") {
+          return await window.__NKS_ADM_HELPERS.syncNewsPhotoToGallery(record, primaryLang);
+        }
+        const ok = await ensureAdminPanelLoaded();
+        if (ok && window.__NKS_ADM_HELPERS && typeof window.__NKS_ADM_HELPERS.syncNewsPhotoToGallery === "function") {
+          return await window.__NKS_ADM_HELPERS.syncNewsPhotoToGallery(record, primaryLang);
+        }
+      } catch {}
+      return false;
+    };
+    return Promise.race([_run(), new Promise((res) => setTimeout(() => res(false), 3500))]);
   }
 
 
@@ -3355,46 +3363,103 @@
     try { sessionStorage.setItem("nks_tr_" + sha256Hex(k).slice(0, 16), val); } catch {}
   }
 
-  async function translateChunkResilient(chunk, fromCode, toCode) {
+  const _transInFlight = new Map();
+  const _transProviderDownUntil = { google: 0, mymemory: 0, lingva: 0, lingva2: 0 };
+  const _transProviderFails = { google: 0, mymemory: 0, lingva: 0, lingva2: 0 };
+  function _isTransProvOpen(p) { return Date.now() >= (_transProviderDownUntil[p] || 0); }
+  function _markTransProvFail(p) {
+    _transProviderFails[p] = (_transProviderFails[p] || 0) + 1;
+    if (_transProviderFails[p] >= 2) {
+      _transProviderDownUntil[p] = Date.now() + 60000;
+      _transProviderFails[p] = 0;
+    }
+  }
+  function _markTransProvOk(p) { _transProviderFails[p] = 0; _transProviderDownUntil[p] = 0; }
+
+  async function translateChunkResilient(chunk, fromCode, toCode, deadlineAt) {
     const cleanChunk = String(chunk || "");
     if (!cleanChunk.trim() || fromCode === toCode) return { ok: true, text: cleanChunk };
     const cKey = getTransCacheKey(fromCode, toCode, cleanChunk.trim());
     const cached = readTransCache(cKey);
     if (cached) return { ok: true, text: cached };
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return { ok: false, text: cleanChunk };
+    if (deadlineAt && Date.now() >= deadlineAt) return { ok: false, text: cleanChunk };
+    if (_transInFlight.has(cKey)) return _transInFlight.get(cKey);
 
-    // 1. Primary: Google Translate public endpoint (CORS-friendly, fast, all 9 languages)
-    try {
-      const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(fromCode)}&tl=${encodeURIComponent(toCode)}&dt=t&q=${encodeURIComponent(cleanChunk)}`;
-      const gj = await fetchTransJson(gUrl, 7000);
-      if (Array.isArray(gj) && Array.isArray(gj[0])) {
-        const joined = gj[0].map(seg => (Array.isArray(seg) && typeof seg[0] === "string") ? seg[0] : "").join("").trim();
-        if (joined) { writeTransCache(cKey, joined); return { ok: true, text: joined }; }
+    const _rem = (cap) => {
+      if (!deadlineAt) return cap;
+      const left = deadlineAt - Date.now();
+      return left > 350 ? Math.min(cap, left) : 0;
+    };
+
+    const p = (async () => {
+      // 1. Primary: Google Translate public endpoint (CORS-friendly, fast, all 9 languages)
+      const gMs = _rem(4500);
+      if (gMs && _isTransProvOpen("google")) {
+        try {
+          const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(fromCode)}&tl=${encodeURIComponent(toCode)}&dt=t&q=${encodeURIComponent(cleanChunk)}`;
+          const gj = await fetchTransJson(gUrl, gMs);
+          if (Array.isArray(gj) && Array.isArray(gj[0])) {
+            const joined = gj[0].map(seg => (Array.isArray(seg) && typeof seg[0] === "string") ? seg[0] : "").join("").trim();
+            if (joined) { _markTransProvOk("google"); writeTransCache(cKey, joined); return { ok: true, text: joined }; }
+          }
+          _markTransProvFail("google");
+        } catch { _markTransProvFail("google"); }
       }
-    } catch {}
 
-    // 2. Fallback 1: MyMemory Translation API
-    try {
-      const mUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(cleanChunk.slice(0, 480))}&langpair=${encodeURIComponent(fromCode)}|${encodeURIComponent(toCode)}`;
-      const mj = await fetchTransJson(mUrl, 6500);
-      const mt = mj && mj.responseData && mj.responseData.translatedText;
-      if (mt && typeof mt === "string" && mt.trim() && !/MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID LANGUAGE/i.test(mt)) {
-        { writeTransCache(cKey, mt.trim()); return { ok: true, text: mt.trim() }; }
+      // 2. Fallback 1: MyMemory Translation API
+      const mMs = _rem(3800);
+      if (mMs && _isTransProvOpen("mymemory")) {
+        try {
+          const mUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(cleanChunk.slice(0, 480))}&langpair=${encodeURIComponent(fromCode)}|${encodeURIComponent(toCode)}`;
+          const mj = await fetchTransJson(mUrl, mMs);
+          const mt = mj && mj.responseData && mj.responseData.translatedText;
+          if (mt && typeof mt === "string" && mt.trim() && !/MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID LANGUAGE/i.test(mt)) {
+            _markTransProvOk("mymemory");
+            writeTransCache(cKey, mt.trim());
+            return { ok: true, text: mt.trim() };
+          }
+          _markTransProvFail("mymemory");
+        } catch { _markTransProvFail("mymemory"); }
       }
-    } catch {}
 
-    // 3. Fallback 2: Lingva Translate public API
-    try {
-      const lUrl = `https://lingva.ml/api/v1/${encodeURIComponent(fromCode)}/${encodeURIComponent(toCode)}/${encodeURIComponent(cleanChunk)}`;
-      const lj = await fetchTransJson(lUrl, 6500);
-      if (lj && typeof lj.translation === "string" && lj.translation.trim()) {
-        { writeTransCache(cKey, lj.translation.trim()); return { ok: true, text: lj.translation.trim() }; }
+      // 3. Fallback 2: Lingva Translate (primary + lunar mirror allowed in CSP)
+      const l1Ms = _rem(3500);
+      if (l1Ms && _isTransProvOpen("lingva")) {
+        try {
+          const lUrl = `https://lingva.ml/api/v1/${encodeURIComponent(fromCode)}/${encodeURIComponent(toCode)}/${encodeURIComponent(cleanChunk)}`;
+          const lj = await fetchTransJson(lUrl, l1Ms);
+          if (lj && typeof lj.translation === "string" && lj.translation.trim()) {
+            _markTransProvOk("lingva");
+            writeTransCache(cKey, lj.translation.trim());
+            return { ok: true, text: lj.translation.trim() };
+          }
+          _markTransProvFail("lingva");
+        } catch { _markTransProvFail("lingva"); }
       }
-    } catch {}
 
-    return { ok: false, text: cleanChunk };
+      const l2Ms = _rem(3500);
+      if (l2Ms && _isTransProvOpen("lingva2")) {
+        try {
+          const l2Url = `https://lingva.lunar.icu/api/v1/${encodeURIComponent(fromCode)}/${encodeURIComponent(toCode)}/${encodeURIComponent(cleanChunk)}`;
+          const l2j = await fetchTransJson(l2Url, l2Ms);
+          if (l2j && typeof l2j.translation === "string" && l2j.translation.trim()) {
+            _markTransProvOk("lingva2");
+            writeTransCache(cKey, l2j.translation.trim());
+            return { ok: true, text: l2j.translation.trim() };
+          }
+          _markTransProvFail("lingva2");
+        } catch { _markTransProvFail("lingva2"); }
+      }
+
+      return { ok: false, text: cleanChunk };
+    })();
+
+    _transInFlight.set(cKey, p);
+    try { return await p; } finally { _transInFlight.delete(cKey); }
   }
 
-  async function translateOneLang(sourceText, srcLang, targetLang) {
+  async function translateOneLang(sourceText, srcLang, targetLang, deadlineAt) {
     const txt = String(sourceText || "").trim();
     if (!txt) return { ok: true, text: "" };
     const effectiveSrc = detectSourceLang(txt, srcLang);
@@ -3420,7 +3485,12 @@
       const chunks = splitIntoTransChunks(seg, 420);
       const translatedParts = [];
       for (const ch of chunks) {
-        const resChunk = await translateChunkResilient(ch, fromCode, toCode);
+        if (deadlineAt && Date.now() >= deadlineAt) {
+          allOk = false;
+          translatedParts.push(ch);
+          continue;
+        }
+        const resChunk = await translateChunkResilient(ch, fromCode, toCode, deadlineAt);
         if (!resChunk.ok) allOk = false;
         translatedParts.push(resChunk.text);
       }
@@ -3515,27 +3585,41 @@
     return { ok: anySuccess && !anyFail, partial: anySuccess, items: results };
   }
 
-  async function autoTranslateToAllLangs(sourceText, srcLang) {
+  async function autoTranslateToAllLangs(sourceText, srcLang, opts) {
     const res = {};
     const txt = String(sourceText || "").trim();
     LANGS.forEach(l => { res[l] = txt; });
     if (!txt) return res;
 
     const effectiveSrc = detectSourceLang(txt, srcLang);
+    const maxTotalMs = (opts && Number(opts.maxTotalMs) > 2000) ? Number(opts.maxTotalMs) : 13000;
+    const deadlineAt = Date.now() + maxTotalMs;
+    const targets = LANGS.filter(t => t !== effectiveSrc);
+    const doneTargets = new Set();
 
-    await Promise.all(LANGS.map(async (target) => {
-      if (target === effectiveSrc) {
-        res[target] = txt;
-        return;
+    let cursor = 0;
+    async function langWorker() {
+      while (cursor < targets.length) {
+        const target = targets[cursor++];
+        if (Date.now() >= deadlineAt) {
+          _transFailedLangs.add(target);
+          continue;
+        }
+        try {
+          const r = await translateOneLang(txt, effectiveSrc, target, deadlineAt);
+          res[target] = (r && r.text) ? r.text : txt;
+          doneTargets.add(target);
+          if (!r || !r.ok) _transFailedLangs.add(target);
+        } catch {
+          _transFailedLangs.add(target);
+        }
       }
-      try {
-        const r = await translateOneLang(txt, effectiveSrc, target);
-        res[target] = r.text || txt;
-        if (!r.ok) _transFailedLangs.add(target);
-      } catch {
-        _transFailedLangs.add(target);
-      }
-    }));
+    }
+
+    const poolSize = Math.min(3, targets.length);
+    const runPool = Promise.all(Array.from({ length: poolSize }, () => langWorker()));
+    await Promise.race([runPool, new Promise((r) => setTimeout(r, maxTotalMs + 400))]);
+    targets.forEach((t) => { if (!doneTargets.has(t)) _transFailedLangs.add(t); });
     return res;
   }
 
@@ -3959,7 +4043,7 @@
       const lnk = document.createElement("link");
       lnk.id = "nks-admin-panel-css";
       lnk.rel = "stylesheet";
-      lnk.href = "css/admin-panel.css?v=12.61";
+      lnk.href = "css/admin-panel.css?v=12.62";
       document.head.appendChild(lnk);
     }
     const loadCloudExt = () => {
@@ -3970,13 +4054,13 @@
       return pStg.then(() =>
         (window.NKS_FIREBASE && window.NKS_FIREBASE.cloudExtVersion)
           ? Promise.resolve(true)
-          : loadScript("js/firebase-cloud-ext.js?v=12.61")
+          : loadScript("js/firebase-cloud-ext.js?v=12.62")
       );
     };
     // Load cloud storage extension in parallel WITHOUT blocking Admin Panel paint!
     loadCloudExt().catch(() => {});
-    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.61");
-    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.61")).then((okPanel) => {
+    const pHelpers = window.__NKS_ADM_HELPERS ? Promise.resolve(true) : loadScript("js/admin-helpers.js?v=12.62");
+    _adminPanelLoadPromise = pHelpers.then(() => loadScript("js/admin-panel.js?v=12.62")).then((okPanel) => {
       const ready = !!(okPanel && window.__NKS_ADM_UI && window.__NKS_ADM_UI.renderAdminPanel);
       if (!ready) _adminPanelLoadPromise = null;
       return ready;
@@ -4353,7 +4437,7 @@
           }
         }
 
-        // v12.61 Security Hardening: Legacy local SHA-256 login fallback removed (server-verified Firebase Auth only)
+        // v12.62 Security Hardening: Legacy local SHA-256 login fallback removed (server-verified Firebase Auth only)
 
         // 2. Legacy Fallback: Local Delegated Sub-Users
         const foundUser = getAdminUsers().find(usr => usr && String(usr.username || "").toLowerCase() === lowerU);
@@ -4809,7 +4893,7 @@
     }
   };
 
-  /* v12.61 Lazy Proxy for Unified Luxury Card Renderer (js/mod-luxury-card.js — 0 KB boot!) */
+  /* v12.62 Lazy Proxy for Unified Luxury Card Renderer (js/mod-luxury-card.js — 0 KB boot!) */
   let _luxCardPromise = null;
   function _ensureLuxuryCardMod() {
     if (window.__NKS_MOD_LUXURY_CARD && window.NKS_LUXURY_CARD && !window.NKS_LUXURY_CARD.__isProxy) {
@@ -4818,7 +4902,7 @@
     if (_luxCardPromise) return _luxCardPromise;
     _luxCardPromise = new Promise((resolve) => {
       const sc = document.createElement("script");
-      sc.src = "js/mod-luxury-card.js?v=12.61";
+      sc.src = "js/mod-luxury-card.js?v=12.62";
       sc.async = true;
       sc.onload = () => resolve(Boolean(window.__NKS_MOD_LUXURY_CARD));
       sc.onerror = () => { _luxCardPromise = null; resolve(false); };
@@ -4835,7 +4919,7 @@
     share: async (opts) => { if (await _ensureLuxuryCardMod()) return window.NKS_LUXURY_CARD.share(opts); }
   };
 
-  /* v12.61 Strict CSP (style-src-attr 'none') Unified CSSOM Hydrator */
+  /* v12.62 Strict CSP (style-src-attr 'none') Unified CSSOM Hydrator */
   const NKS_DYN_VAR_SEL = "[data-nks-w],[data-nks-fs],[data-nks-ff],[data-nks-bg],[data-nks-bc],[data-nks-btc],[data-nks-col],[data-nks-op],[data-nks-dua-acc],[data-nks-callig-lang]";
   function _hydrateNksDynEl(el) {
     if (!el || el.nodeType !== 1 || !el.hasAttribute) return;
@@ -4880,7 +4964,7 @@
     }
     if (el.hasAttribute("data-nks-callig-lang")) {
       const lg = String(el.getAttribute("data-nks-callig-lang") || "nb").replace(/[^a-z]/g, "");
-      if (lg) el.style.setProperty("--ram-tt-callig", `url('../images/callig-ramadan-${lg}.webp?v=12.61')`);
+      if (lg) el.style.setProperty("--ram-tt-callig", `url('../images/callig-ramadan-${lg}.webp?v=12.62')`);
     }
   }
   function applyNksDynamicVars(rootEl) {

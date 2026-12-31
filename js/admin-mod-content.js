@@ -130,7 +130,7 @@
   // ---- TAB 2B: CUSTOM & SEASONAL DHIKR / REMINDERS (30 Built-in + Custom Scheduled) ----
 
   // =========================================================================
-  // v12.61 BULK ACTIONS (WITH UNDO) & SMART BASE64 -> WEBP MEDIA MANAGER (9 LANGS)
+  // v12.62 BULK ACTIONS (WITH UNDO) & SMART BASE64 -> WEBP MEDIA MANAGER (9 LANGS)
   // =========================================================================
   const BULK_MEDIA_UI_9 = {
     nb: { selAll: "Velg alle", selected: "valgt", show: "👁️ Vis valgte", hide: "🙈 Skjul valgte", del: "🗑️ Slett valgte", delConfirm: "Slette valgte elementer? Du kan angre umiddelbart.", undone: "↩️ Massehandling angret!", done: "✅ Oppdatert", mmHead: "🗜️ Mediebehandler — Base64 til WebP-komprimering", mmNone: "✅ Ingen tunge innebygde Base64-bilder funnet i databasen!", mmFound: "innebygde bilder funnet", mmCompAll: "⚡ Komprimer alle tunge (>60 KB) til WebP", mmCompOne: "🗜️ WebP", mmBusy: "⏳ Komprimerer...", mmSaved: "✅ Sparte", mmColSrc: "Kilde", mmColSz: "Størrelse" },
@@ -1143,7 +1143,7 @@
               <span class="news-cat-tag">${escapeHtml(newsDraft.category || "general")}</span>
             </div>
             <div class="news-body">
-              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=12.61" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
+              <div class="news-meta"><span class="date-with-ico"><img src="images/icon-calendar.png?v=12.62" class="date-ico-inline" alt="" /><span>${escapeHtml(newsDraft.date || getHarstadTodayISO())}</span></span></div>
               <h3 class="news-card-title">${escapeHtml(pTitle)}</h3>
               <p class="news-card-excerpt">${escapeHtml(pExc)}</p>
             </div>
@@ -1217,33 +1217,50 @@
     // Auto-translate button (refreshes ALL other 6 languages from active display language!)
     const autoBtn = document.getElementById("adm-news-autotrans");
     if (autoBtn) autoBtn.addEventListener("click", async () => {
+      if (autoBtn.dataset.busy === "1") return;
       captureNewsDraftFromDom();
       const st = document.getElementById("adm-news-status");
       const srcT = (newsDraft.title[lang] || "").trim();
       const srcE = (newsDraft.excerpt[lang] || "").trim();
       const srcB = (newsDraft.body[lang] || "").trim();
       if (!srcT && !srcB) return;
-      resetTranslateReport();
-      if (st) { st.className = "alert-box alert-info"; st.style.display = "block"; st.textContent = tAdm("translating"); }
-      const [trT, trE, trB] = await Promise.all([
-        srcT ? autoTranslateToAllLangs(srcT, lang) : null,
-        srcE ? autoTranslateToAllLangs(srcE, lang) : null,
-        srcB ? autoTranslateToAllLangs(srcB, lang) : null
-      ]);
-      const onlyEmptyNw = !!(document.getElementById("adm-news-empty-only") && document.getElementById("adm-news-empty-only").checked);
-      LANGS.forEach(l => {
-        if (l === lang) return;
-        const ti = box.querySelector(`.adm-news-title[data-lang="${l}"]`);
-        const ei = box.querySelector(`.adm-news-excerpt[data-lang="${l}"]`);
-        const bi = box.querySelector(`.adm-news-body[data-lang="${l}"]`);
-        if (ti && trT && (!onlyEmptyNw || !ti.value.trim())) { ti.value = trT[l]; newsDraft.title[l] = trT[l]; }
-        if (ei && trE && (!onlyEmptyNw || !ei.value.trim())) { ei.value = trE[l]; newsDraft.excerpt[l] = trE[l]; }
-        if (bi && trB && (!onlyEmptyNw || !bi.value.trim())) { bi.value = trB[l]; newsDraft.body[l] = trB[l]; }
-      });
-      const warn = formatTranslateWarning(lang);
-      if (st) {
-        st.className = warn ? "alert-box alert-warn" : "alert-box alert-success";
-        st.textContent = warn || tAdm("transDone");
+      autoBtn.dataset.busy = "1";
+      autoBtn.disabled = true;
+      try {
+        resetTranslateReport();
+        if (st) { st.className = "alert-box alert-info"; st.style.display = "block"; st.textContent = tAdm("translating"); }
+        const uniqMap = new Map();
+        const getTr = (txt) => {
+          if (!txt) return Promise.resolve(null);
+          if (!uniqMap.has(txt)) uniqMap.set(txt, autoTranslateToAllLangs(txt, lang, { maxTotalMs: 13000 }));
+          return uniqMap.get(txt);
+        };
+        const [trT, trE, trB] = await Promise.all([getTr(srcT), getTr(srcE), getTr(srcB)]);
+        const onlyEmptyNw = !!(document.getElementById("adm-news-empty-only") && document.getElementById("adm-news-empty-only").checked);
+        LANGS.forEach(l => {
+          if (l === lang) return;
+          const ti = box.querySelector(`.adm-news-title[data-lang="${l}"]`);
+          const ei = box.querySelector(`.adm-news-excerpt[data-lang="${l}"]`);
+          const bi = box.querySelector(`.adm-news-body[data-lang="${l}"]`);
+          if (ti && trT && (!onlyEmptyNw || !ti.value.trim())) { ti.value = trT[l]; newsDraft.title[l] = trT[l]; }
+          if (ei && trE && (!onlyEmptyNw || !ei.value.trim())) { ei.value = trE[l]; newsDraft.excerpt[l] = trE[l]; }
+          if (bi && trB && (!onlyEmptyNw || !bi.value.trim())) { bi.value = trB[l]; newsDraft.body[l] = trB[l]; }
+        });
+        const warn = formatTranslateWarning(lang);
+        if (st) {
+          st.className = warn ? "alert-box alert-warn" : "alert-box alert-success";
+          st.style.display = "block";
+          st.textContent = warn || tAdm("transDone");
+        }
+      } catch (err) {
+        if (st) {
+          st.className = "alert-box alert-warn";
+          st.style.display = "block";
+          st.textContent = formatTranslateWarning(lang) || ("⚠️ " + String((err && err.message) || "Translation error"));
+        }
+      } finally {
+        autoBtn.disabled = false;
+        delete autoBtn.dataset.busy;
       }
     });
 
@@ -1261,9 +1278,10 @@
       renderAdmNews();
     });
 
-    // Save / Publish News (auto-translates new posts AND auto re-translates edited posts!)
+    // Save / Publish News (auto-translates new posts AND auto re-translates edited posts — deadlock-proof!)
     const saveBtn = document.getElementById("adm-news-save");
     if (saveBtn) saveBtn.addEventListener("click", async () => {
+      if (saveBtn.dataset.saving === "1") return;
       captureNewsDraftFromDom();
       const orig = newsDraft._orig || { title: {}, excerpt: {}, body: {} };
       const titleObj = {}, excerptObj = {}, bodyObj = {};
@@ -1278,106 +1296,152 @@
       const srcB = (newsDraft.body[srcLang] || "").trim();
       if (!srcT && !srcB) return;
 
-      const tChanged = !!editingNewsId && srcT !== String((orig.title && orig.title[srcLang]) || "").trim();
-      const eChanged = !!editingNewsId && srcE !== String((orig.excerpt && orig.excerpt[srcLang]) || "").trim();
-      const bChanged = !!editingNewsId && srcB !== String((orig.body && orig.body[srcLang]) || "").trim();
+      const origSaveLabel = saveBtn.textContent;
+      saveBtn.dataset.saving = "1";
+      saveBtn.disabled = true;
+      try {
+        const tChanged = !!editingNewsId && srcT !== String((orig.title && orig.title[srcLang]) || "").trim();
+        const eChanged = !!editingNewsId && srcE !== String((orig.excerpt && orig.excerpt[srcLang]) || "").trim();
+        const bChanged = !!editingNewsId && srcB !== String((orig.body && orig.body[srcLang]) || "").trim();
 
-      const anyTEmpty = LANGS.some(l => l !== srcLang && !(newsDraft.title[l] || "").trim());
-      const anyEEmpty = LANGS.some(l => l !== srcLang && !(newsDraft.excerpt[l] || "").trim());
-      const anyBEmpty = LANGS.some(l => l !== srcLang && !(newsDraft.body[l] || "").trim());
+        const anyTEmpty = LANGS.some(l => l !== srcLang && !(newsDraft.title[l] || "").trim());
+        const anyEEmpty = LANGS.some(l => l !== srcLang && !(newsDraft.excerpt[l] || "").trim());
+        const anyBEmpty = LANGS.some(l => l !== srcLang && !(newsDraft.body[l] || "").trim());
 
-      const needT = (tChanged || anyTEmpty) && !!srcT;
-      const needE = (eChanged || anyEEmpty || tChanged) && !!(srcE || srcT);
-      const needB = (bChanged || anyBEmpty) && !!(srcB || srcE || srcT);
+        const effT = srcT;
+        const effE = srcE || srcT;
+        const effB = srcB || srcE || srcT;
+        const needT = (tChanged || anyTEmpty) && !!effT;
+        const needE = (eChanged || anyEEmpty || tChanged) && !!effE;
+        const needB = (bChanged || anyBEmpty) && !!effB;
 
-      resetTranslateReport();
-      if (needT || needE || needB) {
-        const st = document.getElementById("adm-news-status");
-        if (st) { st.className = "alert-box alert-info"; st.style.display = "block"; st.textContent = tAdm("translating"); }
-      }
-
-      const [autoT, autoE, autoB] = await Promise.all([
-        needT ? autoTranslateToAllLangs(srcT, srcLang) : null,
-        needE ? autoTranslateToAllLangs(srcE || srcT, srcLang) : null,
-        needB ? autoTranslateToAllLangs(srcB || srcE || srcT, srcLang) : null
-      ]);
-
-      LANGS.forEach(l => {
-        const tv = (newsDraft.title[l] || "").trim();
-        const ev = (newsDraft.excerpt[l] || "").trim();
-        const bv = (newsDraft.body[l] || "").trim();
-        if (l === srcLang) {
-          titleObj[l] = tv || srcT;
-          excerptObj[l] = ev || srcE || titleObj[l];
-          bodyObj[l] = bv || srcB || excerptObj[l];
-        } else {
-          const origT = String((orig.title && orig.title[l]) || "").trim();
-          const origE = String((orig.excerpt && orig.excerpt[l]) || "").trim();
-          const origB = String((orig.body && orig.body[l]) || "").trim();
-          const manT = !!editingNewsId && tv && tv !== origT;
-          const manE = !!editingNewsId && ev && ev !== origE;
-          const manB = !!editingNewsId && bv && bv !== origB;
-
-          titleObj[l] = manT ? tv : ((tChanged || !tv) && autoT ? autoT[l] : (tv || srcT));
-          excerptObj[l] = manE ? ev : ((eChanged || tChanged || !ev) && autoE ? autoE[l] : (ev || titleObj[l]));
-          bodyObj[l] = manB ? bv : ((bChanged || !bv) && autoB ? autoB[l] : (bv || excerptObj[l]));
+        resetTranslateReport();
+        if (needT || needE || needB) {
+          saveBtn.textContent = "⏳ " + tAdm("translating");
+          const stPre = document.getElementById("adm-news-status");
+          if (stPre) { stPre.className = "alert-box alert-info"; stPre.style.display = "block"; stPre.textContent = tAdm("translating"); }
         }
-      });
 
-      if (!Object.values(titleObj).some(Boolean)) return;
+        // Deduplicate identical texts (e.g. empty excerpt = title) & enforce hard 13s deadline so save NEVER hangs!
+        let autoT = null, autoE = null, autoB = null;
+        try {
+          const uniqTrans = new Map();
+          const trOnce = (txt) => {
+            if (!txt) return Promise.resolve(null);
+            if (!uniqTrans.has(txt)) uniqTrans.set(txt, autoTranslateToAllLangs(txt, srcLang, { maxTotalMs: 13000 }));
+            return uniqTrans.get(txt);
+          };
+          const transBatch = Promise.all([
+            needT ? trOnce(effT) : Promise.resolve(null),
+            needE ? trOnce(effE) : Promise.resolve(null),
+            needB ? trOnce(effB) : Promise.resolve(null)
+          ]);
+          const resTriple = await Promise.race([
+            transBatch,
+            new Promise((r) => setTimeout(() => r([null, null, null]), 14500))
+          ]);
+          autoT = resTriple[0];
+          autoE = resTriple[1];
+          autoB = resTriple[2];
+        } catch {}
 
-      const warn = formatTranslateWarning(lang);
-      const existingNewsRef = editingNewsId ? STORE.news.find(n => n.id === editingNewsId) : null;
-      const record = {
-        id: editingNewsId || ("n_" + Date.now()),
-        visible: existingNewsRef ? (existingNewsRef.visible !== false) : true,
-        status: newsDraft.status === "draft" ? "draft" : "published",
-        publishAt: newsDraft.publishAt || "",
-        category: newsDraft.category || "general",
-        date: newsDraft.date || getHarstadTodayISO(),
-        image: draftCoverImg || "images/mosque-exterior.jpg",
-        cleanWatermark: draftCoverImg ? draftCoverClean : true,
-        hideHeroTitle: Boolean(newsDraft.hideHeroTitle),
-        inlineImages: [...draftInlineImgs],
-        inlineCleanFlags: [...draftInlineCleanFlags],
-        pdfUrl: draftPdfUrl,
-        pdfName: draftPdfName,
-        title: titleObj,
-        excerpt: excerptObj,
-        body: bodyObj
-      };
+        LANGS.forEach(l => {
+          const tv = (newsDraft.title[l] || "").trim();
+          const ev = (newsDraft.excerpt[l] || "").trim();
+          const bv = (newsDraft.body[l] || "").trim();
+          if (l === srcLang) {
+            titleObj[l] = tv || srcT;
+            excerptObj[l] = ev || srcE || titleObj[l];
+            bodyObj[l] = bv || srcB || excerptObj[l];
+          } else {
+            const origT = String((orig.title && orig.title[l]) || "").trim();
+            const origE = String((orig.excerpt && orig.excerpt[l]) || "").trim();
+            const origB = String((orig.body && orig.body[l]) || "").trim();
+            const manT = !!editingNewsId && tv && tv !== origT;
+            const manE = !!editingNewsId && ev && ev !== origE;
+            const manB = !!editingNewsId && bv && bv !== origB;
 
-      const _isEditNews = Boolean(editingNewsId);
-      if (editingNewsId) {
-        const idx = STORE.news.findIndex(n => n.id === editingNewsId);
-        if (idx >= 0) STORE.news[idx] = record;
-      } else {
-        STORE.news.unshift(record);
-      }
-      logPublicationEvent(_isEditNews ? "edit" : "add", "news", pickLang(record.title, getLang()) || pickLang(record.title, "nb") || record.id, record.id, record.category || "");
-      STORE.news.sort((a, b) => String((b && b.date) || "").localeCompare(String((a && a.date) || "")));
-      await syncNewsPhotoToGallery(record, srcLang);
+            titleObj[l] = manT ? tv : ((tChanged || !tv) && autoT ? autoT[l] : (tv || srcT));
+            excerptObj[l] = manE ? ev : ((eChanged || tChanged || !ev) && autoE ? autoE[l] : (ev || titleObj[l]));
+            bodyObj[l] = manB ? bv : ((bChanged || !bv) && autoB ? autoB[l] : (bv || excerptObj[l]));
+          }
+        });
 
-      editingNewsId = null;
-      newsDraft = createEmptyNewsDraft();
-      draftCoverImg = "";
-      draftCoverClean = false;
-      draftInlineImgs = [];
-      draftInlineCleanFlags = [];
-      draftPdfUrl = "";
-      draftPdfName = "";
-      logAdminAction("news_save", pickLang(record.title, "nb") || record.id);
-      saveStore(false, ["news", "gallery"]);
-      renderAdminWorkspaceChrome();
-      renderAdmNews();
-      const st = document.getElementById("adm-news-status");
-      if (st) {
-        st.className = warn ? "alert-box alert-warn" : "alert-box alert-success";
-        st.style.display = "block";
-        st.textContent = warn || ("✅ " + tAdm("savedOk"));
-      }
-      if (typeof window.NKS_TOAST === "function" && (warn || !window.NKS_FIREBASE || !window.NKS_FIREBASE.isReady())) {
-        window.NKS_TOAST(warn || ("✅ " + tAdm("savedOk")), warn ? "warn" : "success", warn ? 7000 : 4500);
+        if (!Object.values(titleObj).some(Boolean)) return;
+
+        const warn = formatTranslateWarning(lang);
+        const existingNewsRef = editingNewsId ? STORE.news.find(n => n.id === editingNewsId) : null;
+        const record = {
+          id: editingNewsId || ("n_" + Date.now()),
+          visible: existingNewsRef ? (existingNewsRef.visible !== false) : true,
+          status: newsDraft.status === "draft" ? "draft" : "published",
+          publishAt: newsDraft.publishAt || "",
+          category: newsDraft.category || "general",
+          date: newsDraft.date || getHarstadTodayISO(),
+          image: draftCoverImg || "images/mosque-exterior.jpg",
+          cleanWatermark: draftCoverImg ? draftCoverClean : true,
+          hideHeroTitle: Boolean(newsDraft.hideHeroTitle),
+          inlineImages: [...draftInlineImgs],
+          inlineCleanFlags: [...draftInlineCleanFlags],
+          pdfUrl: draftPdfUrl,
+          pdfName: draftPdfName,
+          title: titleObj,
+          excerpt: excerptObj,
+          body: bodyObj
+        };
+
+        const _isEditNews = Boolean(editingNewsId);
+        if (editingNewsId) {
+          const idx = STORE.news.findIndex(n => n.id === editingNewsId);
+          if (idx >= 0) STORE.news[idx] = record;
+        } else {
+          STORE.news.unshift(record);
+        }
+        try {
+          logPublicationEvent(_isEditNews ? "edit" : "add", "news", pickLang(record.title, getLang()) || pickLang(record.title, "nb") || record.id, record.id, record.category || "");
+        } catch {}
+        STORE.news.sort((a, b) => String((b && b.date) || "").localeCompare(String((a && a.date) || "")));
+        try {
+          await Promise.race([
+            Promise.resolve(syncNewsPhotoToGallery(record, srcLang)),
+            new Promise((r) => setTimeout(r, 3500))
+          ]);
+        } catch {}
+
+        editingNewsId = null;
+        newsDraft = createEmptyNewsDraft();
+        draftCoverImg = "";
+        draftCoverClean = false;
+        draftInlineImgs = [];
+        draftInlineCleanFlags = [];
+        draftPdfUrl = "";
+        draftPdfName = "";
+        try { logAdminAction("news_save", pickLang(record.title, "nb") || record.id); } catch {}
+        saveStore(false, ["news", "gallery"]);
+        try { renderAdminWorkspaceChrome(); } catch {}
+        renderAdmNews();
+        const st = document.getElementById("adm-news-status");
+        if (st) {
+          st.className = warn ? "alert-box alert-warn" : "alert-box alert-success";
+          st.style.display = "block";
+          st.textContent = warn || ("✅ " + tAdm("savedOk"));
+        }
+        if (typeof window.NKS_TOAST === "function" && (warn || !window.NKS_FIREBASE || !window.NKS_FIREBASE.isReady())) {
+          window.NKS_TOAST(warn || ("✅ " + tAdm("savedOk")), warn ? "warn" : "success", warn ? 7000 : 4500);
+        }
+      } catch (err) {
+        const stErr = document.getElementById("adm-news-status");
+        const errMsg = "⚠️ " + String((err && err.message) || "Save failed");
+        if (stErr) {
+          stErr.className = "alert-box alert-warn";
+          stErr.style.display = "block";
+          stErr.textContent = errMsg;
+        }
+        if (typeof window.NKS_TOAST === "function") window.NKS_TOAST(errMsg, "warn", 6500);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = origSaveLabel;
+        delete saveBtn.dataset.saving;
       }
     });
 
@@ -1844,7 +1908,7 @@
       return `
       <div class="gallery-card ${(p.visible === false || isHiddenByNews) ? "adm-gal-dim" : ""} ${editingGalleryPhotoId === p.id ? "adm-gal-editing" : ""}">
         <div class="gallery-media-wrap">
-          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=12.61"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
+          <img src="${escapeHtml(safeMediaUrl(p.src, "images/logo-main.png?v=12.62"))}" loading="lazy" width="400" height="260" alt="${escapeHtml(cap)}" />
           ${watermarkImgHtml(p.src, p.cleanWatermark)}
         </div>
         <div class="gallery-caption adm-u-382">
@@ -1879,7 +1943,7 @@
     box.innerHTML = `
       <div class="form-grid-2">
         <div class="adm-u-390">
-          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.61" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
+          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.62" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryPhotoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-gal-cat" class="form-control">${catOpts}</select>
@@ -1896,7 +1960,7 @@
         </div>
 
         <div class="adm-u-392">
-          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.61" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
+          <h4 class="adm-u-391"><img src="images/icon-gallery.png?v=12.62" class="nks-ico-inline" alt="" width="20" height="20" loading="lazy" /><span>${escapeHtml(tAdm("galleryVideoHead"))}</span></h4>
           <div class="form-group">
             <label>${escapeHtml(tAdm("lblCat"))}</label>
             <select id="adm-vid-cat" class="form-control">${catOpts}</select>
@@ -1941,7 +2005,7 @@
         <div class="adm-u-045">
           <button type="button" class="btn btn-gold btn-sm" id="adm-gal-cleanup-btn">${escapeHtml(GP.cleanBtn)}</button>
           <button type="button" class="btn btn-outline btn-sm adm-u-025" id="adm-gal-restore-btn">
-            <img src="images/icon-gallery.png?v=12.61" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
+            <img src="images/icon-gallery.png?v=12.62" class="nks-ico-inline" alt="" width="16" height="16" loading="lazy" />
             <span>${escapeHtml(gL.restoreBtn)}</span>
           </button>
         </div>
