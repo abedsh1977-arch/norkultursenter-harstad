@@ -1,8 +1,28 @@
-/* Nor Kultursenter — Auto-Update SW Registration & Cache Guard (v12.69, CSP-safe) */
+/* Nor Kultursenter — Auto-Update SW Registration, 9-Language Instant Update Bar & Cache Guard (v12.70, CSP-safe) */
 (function () {
-  const APP_VERSION = "12.69";
+  const APP_VERSION = "12.70";
   const RELOAD_GUARD_KEY = "nks_sw_reloaded_v";
   let reloading = false;
+  let pendingWorker = null;
+
+  const SW_UPD_UI_9 = {
+    nb: { msg: "✨ En ny versjon av appen er klar!", btn: "Oppdater nå", close: "Lukk" },
+    en: { msg: "✨ A new version of the app is ready!", btn: "Update now", close: "Close" },
+    ar: { msg: "✨ يتوفر تحديث جديد للتطبيق الآن!", btn: "تحديث فوري", close: "إغلاق" },
+    so: { msg: "✨ Nooc cusub oo app-ka ah ayaa diyaar ah!", btn: "Cusbooneysii hadda", close: "Xir" },
+    tr: { msg: "✨ Uygulamanın yeni sürümü hazır!", btn: "Şimdi güncelle", close: "Kapat" },
+    ku: { msg: "✨ Guhertoyeke nû ya sepanê amade ye!", btn: "Niha nû bike", close: "Bigire" },
+    ur: { msg: "✨ ایپ کا نیا ورژن دستیاب ہے!", btn: "ابھی اپ ڈیٹ کریں", close: "بند کریں" },
+    fa: { msg: "✨ نسخه جدید برنامه آماده است!", btn: "به‌روزرسانی فوری", close: "بستن" },
+    ps: { msg: "✨ د اپلیکیشن نوې نسخه چمتو ده!", btn: "اوس تازه کړئ", close: "تړل" }
+  };
+
+  function getActiveLang() {
+    try {
+      const l = document.documentElement.lang || localStorage.getItem("nks_lang") || "nb";
+      return SW_UPD_UI_9[l] ? l : "nb";
+    } catch (e) { return "nb"; }
+  }
 
   function triggerSingleCleanReload(targetVer) {
     if (reloading) return;
@@ -13,6 +33,58 @@
     } catch (e) {}
     reloading = true;
     window.location.reload();
+  }
+
+  function showInstantUpdateBanner(targetVer, worker) {
+    if (worker) pendingWorker = worker;
+    if (!document.body || document.getElementById("nks-sw-update-bar")) return;
+    const ui = SW_UPD_UI_9[getActiveLang()] || SW_UPD_UI_9.nb;
+    const bar = document.createElement("div");
+    bar.id = "nks-sw-update-bar";
+    bar.className = "nks-sw-update-bar";
+    bar.setAttribute("role", "status");
+    bar.setAttribute("aria-live", "polite");
+
+    const msg = document.createElement("span");
+    msg.className = "nks-sw-upd-msg";
+    msg.textContent = ui.msg;
+
+    const acts = document.createElement("div");
+    acts.className = "nks-sw-upd-acts";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "nks-sw-upd-btn";
+    btn.id = "btn-nks-sw-update-now";
+    btn.textContent = ui.btn;
+    btn.addEventListener("click", function () {
+      btn.disabled = true;
+      if (pendingWorker) {
+        try { pendingWorker.postMessage({ type: "SKIP_WAITING" }); } catch (e) {}
+      }
+      if ("caches" in window) {
+        caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k)))).finally(() => {
+          triggerSingleCleanReload(targetVer || String(Date.now()));
+        });
+      } else {
+        triggerSingleCleanReload(targetVer || String(Date.now()));
+      }
+    });
+
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "nks-sw-upd-close";
+    closeBtn.setAttribute("aria-label", ui.close);
+    closeBtn.textContent = "×";
+    closeBtn.addEventListener("click", function () {
+      if (bar.parentNode) bar.parentNode.removeChild(bar);
+    });
+
+    acts.appendChild(btn);
+    acts.appendChild(closeBtn);
+    bar.appendChild(msg);
+    bar.appendChild(acts);
+    document.body.appendChild(bar);
   }
 
   async function forceRefreshCache() {
@@ -43,16 +115,7 @@
       .then((data) => {
         const remoteVer = data && data.version ? String(data.version).trim() : "";
         if (remoteVer && remoteVer !== APP_VERSION) {
-          try {
-            if (sessionStorage.getItem(RELOAD_GUARD_KEY) === remoteVer) return;
-          } catch (e) {}
-          if ("caches" in window) {
-            caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k)))).finally(() => {
-              triggerSingleCleanReload(remoteVer);
-            });
-          } else {
-            triggerSingleCleanReload(remoteVer);
-          }
+          showInstantUpdateBanner(remoteVer, pendingWorker);
         }
       })
       .catch(() => {})
@@ -65,10 +128,10 @@
     });
 
     function initServiceWorkerRegistration() {
-      navigator.serviceWorker.register("sw.js?v=12.69", { updateViaCache: "none" })
+      navigator.serviceWorker.register("sw.js?v=12.70", { updateViaCache: "none" })
         .then(function (reg) {
           if (reg && reg.waiting) {
-            try { reg.waiting.postMessage({ type: "SKIP_WAITING" }); } catch (e) {}
+            showInstantUpdateBanner("waiting", reg.waiting);
           }
           if (reg) {
             reg.addEventListener("updatefound", function () {
@@ -76,7 +139,7 @@
               if (!nw) return;
               nw.addEventListener("statechange", function () {
                 if (nw.state === "installed" && navigator.serviceWorker.controller) {
-                  try { nw.postMessage({ type: "SKIP_WAITING" }); } catch (e) {}
+                  showInstantUpdateBanner("installed", nw);
                 }
               });
             });

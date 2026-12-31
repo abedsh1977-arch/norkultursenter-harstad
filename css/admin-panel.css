@@ -471,7 +471,7 @@
 .adm-perf-mig-btn:disabled { opacity: 0.65; cursor: wait; }
 
 /* ==========================================================================
-   v12.69 ADMIN CSP UTILITY CLASSES (Migrated from static inline styles)
+   v12.70 ADMIN CSP UTILITY CLASSES (Migrated from static inline styles)
    ========================================================================== */
 .adm-u-001{font-weight:700;color:#1d4e89}
 .adm-u-002{font-size:0.78rem;color:#b45309}
@@ -877,7 +877,7 @@
 .adm-u-402{display:flex;align-items:center;gap:8px}
 .adm-u-403{width:150px;height:94px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
 
-/* v12.69 Admin Dynamic State Classes (0 inline style="..." across all 5 Admin JS files!) */
+/* v12.70 Admin Dynamic State Classes (0 inline style="..." across all 5 Admin JS files!) */
 .adm-row-dim{opacity:0.55}
 .adm-row-dim-alt{opacity:0.55;background:#f8fafc}
 .adm-row-dep{background:#f8fafc}
@@ -904,7 +904,7 @@
 .adm-gal-editing{outline:2px solid var(--gold)}
 .adm-top-bar-box{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:6px 0 10px;font-size:0.8rem;padding:8px 12px}
 
-/* v12.69 Phase 1: Live 3D Globe Preview in Admin Phone Simulator */
+/* v12.70 Phase 1: Live 3D Globe Preview in Admin Phone Simulator */
 .amp-globe-prev-row {
   display: flex;
   align-items: center;
@@ -930,7 +930,7 @@
 .amp-globe-prev-orb.is-sz-medium { width: 24px; height: 24px; }
 .amp-globe-prev-orb.is-sz-large { width: 32px; height: 32px; }
 
-/* v12.69 Phase 1: Unified Admin Panel Dark Mode Coverage (47 Light Containers & 26 Dark Text Classes) */
+/* v12.70 Phase 1: Unified Admin Panel Dark Mode Coverage (47 Light Containers & 26 Dark Text Classes) */
 html[data-theme="dark"] .adm-u-005, html[data-theme="dark"] .adm-u-014, html[data-theme="dark"] .adm-u-015, html[data-theme="dark"] .adm-u-024, html[data-theme="dark"] .adm-u-042, html[data-theme="dark"] .adm-u-051, html[data-theme="dark"] .adm-u-065, html[data-theme="dark"] .adm-u-090, html[data-theme="dark"] .adm-u-099, html[data-theme="dark"] .adm-u-105, html[data-theme="dark"] .adm-u-109, html[data-theme="dark"] .adm-u-110, html[data-theme="dark"] .adm-u-111, html[data-theme="dark"] .adm-u-118, html[data-theme="dark"] .adm-u-123, html[data-theme="dark"] .adm-u-127, html[data-theme="dark"] .adm-u-130, html[data-theme="dark"] .adm-u-131, html[data-theme="dark"] .adm-u-133, html[data-theme="dark"] .adm-u-138, html[data-theme="dark"] .adm-u-145, html[data-theme="dark"] .adm-u-176, html[data-theme="dark"] .adm-u-198, html[data-theme="dark"] .adm-u-201, html[data-theme="dark"] .adm-u-255, html[data-theme="dark"] .adm-u-262, html[data-theme="dark"] .adm-u-263, html[data-theme="dark"] .adm-u-269, html[data-theme="dark"] .adm-u-278, html[data-theme="dark"] .adm-u-288, html[data-theme="dark"] .adm-u-290, html[data-theme="dark"] .adm-u-298, html[data-theme="dark"] .adm-u-301, html[data-theme="dark"] .adm-u-303, html[data-theme="dark"] .adm-u-305, html[data-theme="dark"] .adm-u-314, html[data-theme="dark"] .adm-u-333, html[data-theme="dark"] .adm-u-341, html[data-theme="dark"] .adm-u-345, html[data-theme="dark"] .adm-u-359, html[data-theme="dark"] .adm-u-369, html[data-theme="dark"] .adm-u-372, html[data-theme="dark"] .adm-u-378, html[data-theme="dark"] .adm-u-379, html[data-theme="dark"] .adm-u-390, html[data-theme="dark"] .adm-u-392, html[data-theme="dark"] .adm-u-393 {
   background: var(--dk-surf2, #132d48) !important;
   border-color: var(--dk-brd, #244161) !important;
@@ -948,7 +948,7 @@ html[data-theme="dark"] .amp-globe-prev-row {
 }
 
 /* ==========================================================================
-   v12.69 EXECUTIVE ADMIN UX: STICKY SAVE BAR, MOBILE NAV, HEALTH HUB,
+   v12.70 EXECUTIVE ADMIN UX: STICKY SAVE BAR, MOBILE NAV, HEALTH HUB,
    AUTO-SNAPSHOTS, BULK ACTIONS & MEDIA WEBP MANAGER (Light + Dark AAA)
    ========================================================================== */
 
@@ -1056,7 +1056,7 @@ html[data-theme="dark"] .amp-globe-prev-row {
 .adm-mm-kb { color: #0b2239; }
 .adm-mm-row.is-heavy .adm-mm-kb { color: #92400e; }
 
-/* 5. Full Dark Mode AAA Coverage for v12.69 Admin Additions */
+/* 5. Full Dark Mode AAA Coverage for v12.70 Admin Additions */
 html[data-theme="dark"] .adm-mob-tabbar { background: var(--dk-surf, #0d2137) !important; border-bottom-color: var(--dk-brd, #244161) !important; }
 html[data-theme="dark"] .adm-mob-tabbar select { background: var(--dk-surf2, #132d48) !important; color: var(--dk-ink, #e8eef5) !important; border-color: var(--dk-acc, #f6dc9b) !important; }
 html[data-theme="dark"] .adm-health-hub { background: linear-gradient(180deg, #0d2137 0%, #091829 100%) !important; border-color: rgba(246, 220, 155, 0.45) !important; }
@@ -1084,7 +1084,7 @@ html[data-theme="dark"] .adm-i18n-gap-row code,
 html[data-theme="dark"] .adm-mm-row.is-heavy .adm-mm-kb { color: #fde68a !important; }
 html[data-theme="dark"] .adm-snap-meta code { background: #1a3a5c !important; color: #fde68a !important; }
 
-/* v12.69 Unified Season Overlap Priority Matrix & Hijri/Gregorian Date Simulator (Light + Dark AAA) */
+/* v12.70 Unified Season Overlap Priority Matrix & Hijri/Gregorian Date Simulator (Light + Dark AAA) */
 .adm-season-prio-box { margin-top: 10px; padding: 12px 14px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; }
 .adm-sp-head { font-size: 0.84rem; color: #0b2239; margin-bottom: 8px; }
 .adm-sp-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
@@ -1113,7 +1113,7 @@ html[data-theme="dark"] .adm-sp-arrow { color: #cbd5e1; }
 html[data-theme="dark"] .adm-sp-result { background: #0d2137; color: #e2e8f0; }
 html[data-theme="dark"] .adm-sp-result.is-active { background: #064e3b; color: #d1fae5; border-color: #34d399; }
 
-/* v12.69 Dynamic Hijri & Gregorian New Year Override Controls (Light + Dark WCAG 2.2 AAA) */
+/* v12.70 Dynamic Hijri & Gregorian New Year Override Controls (Light + Dark WCAG 2.2 AAA) */
 .adm-year-ctrl-box {
   margin-top: 10px;
   padding: 11px 13px;
@@ -1135,7 +1135,7 @@ html[data-theme="dark"] .adm-yc-head,
 html[data-theme="dark"] .adm-yc-item label { color: #f6dc9b !important; }
 html[data-theme="dark"] .adm-yc-sub { color: #e2e8f0 !important; }
 
-/* v12.69 Ramadan Year Consistency Alert & Quick Greeting Studio Launch Buttons (Light + Dark AAA) */
+/* v12.70 Ramadan Year Consistency Alert & Quick Greeting Studio Launch Buttons (Light + Dark AAA) */
 .adm-yc-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .adm-yc-studio-btn { font-size: 0.75rem !important; padding: 5px 10px !important; min-height: 32px; }
 .adm-yc-warn {
@@ -1155,7 +1155,7 @@ html[data-theme="dark"] .adm-yc-sub { color: #e2e8f0 !important; }
 }
 html[data-theme="dark"] .adm-yc-warn { background: #451a03 !important; border-color: #f59e0b !important; color: #fef3c7 !important; }
 
-/* v12.69 Admin Phone Simulator Quick Zoom Lightbox (2x Full-Detail 3D Ornament & Calligraphy Inspection) */
+/* v12.70 Admin Phone Simulator Quick Zoom Lightbox (2x Full-Detail 3D Ornament & Calligraphy Inspection) */
 .adm-mob-prev-wrap.is-zoomed {
   position: fixed !important;
   inset: 0 !important;
@@ -1194,7 +1194,7 @@ html[data-theme="dark"] .adm-yc-warn { background: #451a03 !important; border-co
 .adm-mob-prev-wrap.is-zoomed .is-amp-callig { height: 46px !important; max-width: 240px !important; }
 
 
-/* v12.69 Collapsible 7-Occasion Islamic 3D Icon Pickers in Admin Settings (Light + Dark AAA) */
+/* v12.70 Collapsible 7-Occasion Islamic 3D Icon Pickers in Admin Settings (Light + Dark AAA) */
 .adm-isl-ico-details { margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; }
 .adm-isl-ico-summary { cursor: pointer; font-weight: 800; font-size: 0.84rem; color: #0b2239; user-select: none; }
 .adm-isl-ico-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
@@ -1204,13 +1204,13 @@ html[data-theme="dark"] .adm-isl-ico-details { background: #10263e !important; b
 html[data-theme="dark"] .adm-isl-ico-summary, html[data-theme="dark"] .adm-isl-ico-lbl { color: #f8fafc !important; }
 html[data-theme="dark"] .adm-isl-ico-card { background: #132d48 !important; border-color: #2a4a6e !important; }
 
-/* v12.69 Live Translation Progress Row & 4s Instant-Skip Save Button (Light + Dark WCAG 2.2 AAA) */
+/* v12.70 Live Translation Progress Row & 4s Instant-Skip Save Button (Light + Dark WCAG 2.2 AAA) */
 .adm-tr-prog-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .adm-tr-prog-txt { font-weight: 700; }
 .adm-tr-skip-btn { font-size: 0.78rem !important; padding: 4px 10px !important; min-height: 32px; background: #ffffff; color: #0b2239; border: 1px solid #0b2239; font-weight: 700; }
 html[data-theme="dark"] .adm-tr-skip-btn { background: #132d48 !important; color: #fef3c7 !important; border-color: #f6dc9b !important; }
 
-/* v12.69 Admin Mobile PWA Safe-Area, 100dvh & Overscroll Containment */
+/* v12.70 Admin Mobile PWA Safe-Area, 100dvh & Overscroll Containment */
 @media (max-width: 768px) {
   #modal-admin-panel .modal-dialog { max-height: 100dvh; overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
   .adm-sticky-save-bar { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important; }

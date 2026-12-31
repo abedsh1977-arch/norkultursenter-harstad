@@ -15,7 +15,7 @@
    - BankID-First Membership Portal (18+ Family Member Rule via DDMMYY + Withdrawal)
    ========================================================================== */
 (function () {
-  window.__NKS_VER_APP = "12.69";
+  window.__NKS_VER_APP = "12.70";
   const U = window.NKS_UTILS;
   const S = window.NKS_STORE;
   const safeMediaUrl = (u, fb) => (U && typeof U.safeMediaUrl === "function") ? U.safeMediaUrl(u, fb || "") : String(u || fb || "");
@@ -31,7 +31,7 @@
   };
   const safeHtml = (h) => (U && typeof U.sanitizeHtml === "function") ? U.sanitizeHtml(h) : U.escapeHtml(String(h || ""));
   const isRtlLangCode = (l) => l === "ar" || l === "ur" || l === "fa" || l === "ps";
-  const NO_FLAG_SVG_GLOBAL = '<img src="images/icon-no-emblem-3d.webp?v=12.69" class="nks-ico-no-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />';
+  const NO_FLAG_SVG_GLOBAL = '<img src="images/icon-no-emblem-3d.webp?v=12.70" class="nks-ico-no-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />';
   const maskFnrDisplay = (fnr) => { const c = String(fnr || "").replace(/\D/g, ""); return c.length === 11 ? `${c.slice(0, 6)} •••••` : String(fnr || ""); };
 
   function stripLeadingEmoji(str) {
@@ -39,7 +39,7 @@
   }
 
   function nksIcoImg(iconKey, cls) {
-    return `<img src="images/icon-${iconKey}.png?v=12.69" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
+    return `<img src="images/icon-${iconKey}.png?v=12.70" class="${cls || "nks-ico-inline"}" alt="" width="20" height="20" loading="lazy" />`;
   }
 
   function getSiteCms() {
@@ -75,7 +75,7 @@
   function getBrandLogoUrl() {
     const cms = getSiteCms();
     const custom = cms && cms.brandLogo ? U.safeMediaUrl(cms.brandLogo, "") : "";
-    return custom || "images/logo-main.png?v=12.69";
+    return custom || "images/logo-main.png?v=12.70";
   }
   function applyBrandLogoEverywhere() {
     const src = getBrandLogoUrl();
@@ -88,15 +88,21 @@
 
     function getDealsUi(lang) {
     const l = lang || currentLang;
-    return mergeUiWithCms("deals", DEALS_UI[l] || DEALS_UI.nb, l);
+    const full = window.__NKS_MOD_FUEL_DEALS && window.__NKS_MOD_FUEL_DEALS.DEALS_UI;
+    const base = Object.assign({}, DEALS_PILL_UI_9[l] || DEALS_PILL_UI_9.nb, (full && (full[l] || full.nb)) || {});
+    return mergeUiWithCms("deals", base, l);
   }
   function getFuelUi(lang) {
     const l = lang || currentLang;
-    return mergeUiWithCms("fuel", FUEL_UI[l] || FUEL_UI.nb, l);
+    const full = window.__NKS_MOD_FUEL_DEALS && window.__NKS_MOD_FUEL_DEALS.FUEL_UI;
+    const base = Object.assign({}, FUEL_PILL_UI_9[l] || FUEL_PILL_UI_9.nb, (full && (full[l] || full.nb)) || {});
+    return mergeUiWithCms("fuel", base, l);
   }
   function getHolidaysUi(lang) {
     const l = lang || currentLang;
-    return mergeUiWithCms("holidays", HOLIDAYS_UI[l] || HOLIDAYS_UI.nb, l);
+    const full = window.__NKS_MOD_HOLIDAYS && window.__NKS_MOD_HOLIDAYS.HOLIDAYS_UI;
+    const base = Object.assign({}, HOLIDAY_BAR_UI_9[l] || HOLIDAY_BAR_UI_9.nb, (full && (full[l] || full.nb)) || {});
+    return mergeUiWithCms("holidays", base, l);
   }
   function getGreetingsUi(lang) {
     const l = lang || currentLang;
@@ -520,36 +526,36 @@
       const wmInfo = ({"ar": {"file": "ar", "ar": 6.068}, "ur": {"file": "ur", "ar": 5.443}, "fa": {"file": "fa", "ar": 6.943}, "ps": {"file": "ps", "ar": 6.773}, "nb": {"file": "latin", "ar": 9.909}, "en": {"file": "latin", "ar": 9.909}, "so": {"file": "latin", "ar": 9.909}, "tr": {"file": "latin", "ar": 9.909}, "ku": {"file": "latin", "ar": 9.909}})[lang] || { file: "latin", ar: 9.909 };
       const cgArMap = {"ar": 1.8, "nb": 2.043, "en": 1.529, "so": 1.95, "tr": 1.614, "ku": 3.957, "ur": 1.943, "fa": 2.129, "ps": 2.0};
       const rs = document.documentElement.style;
-      rs.setProperty("--nks-wm-url", `url('../images/wordmark-${wmInfo.file}.webp?v=12.69')`);
+      rs.setProperty("--nks-wm-url", `url('../images/wordmark-${wmInfo.file}.webp?v=12.70')`);
       rs.setProperty("--nks-wm-ar", String(wmInfo.ar));
-      rs.setProperty("--nks-callig-url", `url('../images/callig-ramadan-${lang}.webp?v=12.69')`);
+      rs.setProperty("--nks-callig-url", `url('../images/callig-ramadan-${lang}.webp?v=12.70')`);
       rs.setProperty("--nks-callig-ar", String(cgArMap[lang] || 1.8));
       const eidArMap = {"ar": 2.269, "nb": 1.856, "en": 2.8, "so": 3.45, "tr": 1.994, "ku": 3.619, "ur": 2.294, "fa": 2.112, "ps": 2.5};
-      rs.setProperty("--nks-eid-callig-url", `url('../images/callig-eid-${lang}.webp?v=12.69')`);
+      rs.setProperty("--nks-eid-callig-url", `url('../images/callig-eid-${lang}.webp?v=12.70')`);
       rs.setProperty("--nks-eid-callig-ar", String(eidArMap[lang] || 2.27));
       const nyArMap = {"ar": 3.331, "nb": 2.061, "en": 2.45, "so": 2.65, "tr": 1.611, "ku": 2.025, "ur": 1.35, "fa": 1.296, "ps": 1.861};
-      rs.setProperty("--nks-ny-callig-url", `url('../images/callig-newyear-${lang}.webp?v=12.69')`);
+      rs.setProperty("--nks-ny-callig-url", `url('../images/callig-newyear-${lang}.webp?v=12.70')`);
       rs.setProperty("--nks-ny-callig-ar", String(nyArMap[lang] || 3.4));
       const maiArMap = {"ar": 3.425, "nb": 2.468, "en": 2.311, "so": 2.343, "tr": 2.393, "ku": 2.364, "ur": 1.396, "fa": 1.607, "ps": 1.829};
-      rs.setProperty("--nks-mai-callig-url", `url('../images/callig-17mai-${lang}.webp?v=12.69')`);
+      rs.setProperty("--nks-mai-callig-url", `url('../images/callig-17mai-${lang}.webp?v=12.70')`);
       rs.setProperty("--nks-mai-callig-ar", String(maiArMap[lang] || 3.5));
       const hijriArMap = {"ar": 1.514, "ur": 1.289, "fa": 1.193, "ps": 2.486, "nb": 1.968, "en": 2.439, "so": 2.396, "tr": 2.532, "ku": 2.407};
-      rs.setProperty("--nks-hijri-callig-url", `url('../images/callig-hijri-${lang}.webp?v=12.69')`);
+      rs.setProperty("--nks-hijri-callig-url", `url('../images/callig-hijri-${lang}.webp?v=12.70')`);
       rs.setProperty("--nks-hijri-callig-ar", String(hijriArMap[lang] || 5.8));
       const israArMap = {"ar": 1.079, "ur": 2.761, "fa": 3.346, "ps": 2.65, "nb": 2.143, "en": 2.143, "so": 2.418, "tr": 2.65, "ku": 2.546};
-      rs.setProperty("--nks-isra-callig-url", `url('../images/callig-isra-${lang}.webp?v=12.69')`);
+      rs.setProperty("--nks-isra-callig-url", `url('../images/callig-isra-${lang}.webp?v=12.70')`);
       rs.setProperty("--nks-isra-callig-ar", String(israArMap[lang] || 7.2));
       const shabanArMap = {"ar": 1.443, "ur": 2.632, "fa": 1.882, "ps": 2.65, "nb": 1.846, "en": 2.554, "so": 2.161, "tr": 2.65, "ku": 2.486};
-      rs.setProperty("--nks-shaban-callig-url", `url('../images/callig-shaban-${lang}.webp?v=12.69')`);
+      rs.setProperty("--nks-shaban-callig-url", `url('../images/callig-shaban-${lang}.webp?v=12.70')`);
       rs.setProperty("--nks-shaban-callig-ar", String(shabanArMap[lang] || 7.2));
       const mawlidArMap = {"ar": 1.3, "ur": 2.289, "fa": 2.15, "ps": 2.268, "nb": 1.939, "en": 1.939, "so": 2.186, "tr": 2.65, "ku": 2.65};
-      rs.setProperty("--nks-mawlid-callig-url", `url('../images/callig-mawlid-${lang}.webp?v=12.69')`);
+      rs.setProperty("--nks-mawlid-callig-url", `url('../images/callig-mawlid-${lang}.webp?v=12.70')`);
       rs.setProperty("--nks-mawlid-callig-ar", String(mawlidArMap[lang] || 7.2));
       const ashuraArMap = {"ar": 1.539, "ur": 2.279, "fa": 3.114, "ps": 2.461, "nb": 2.65, "en": 2.65, "so": 2.504, "tr": 2.65, "ku": 2.65};
-      rs.setProperty("--nks-ashura-callig-url", `url('../images/callig-ashura-${lang}.webp?v=12.69')`);
+      rs.setProperty("--nks-ashura-callig-url", `url('../images/callig-ashura-${lang}.webp?v=12.70')`);
       rs.setProperty("--nks-ashura-callig-ar", String(ashuraArMap[lang] || 7.5));
       const nordlysArMap = {"ar": 2.425, "nb": 1.711, "en": 1.779, "so": 2.214, "tr": 1.596, "ku": 1.861, "ur": 2.211, "fa": 2.211, "ps": 3.382};
-      rs.setProperty("--nks-nordlys-callig-url", `url('../images/callig-nordlys-${lang}.webp?v=12.69')`);
+      rs.setProperty("--nks-nordlys-callig-url", `url('../images/callig-nordlys-${lang}.webp?v=12.70')`);
       rs.setProperty("--nks-nordlys-callig-ar", String(nordlysArMap[lang] || 3.2));
     } catch (_) {}
     if (lang === "ur" && !document.getElementById("nks-urdu-nastaliq-font")) {
@@ -711,401 +717,44 @@
     ku: { waBtn: "Li WhatsApp Parve bike", waShort: "WhatsApp", waPdf: "WhatsApp (PDF)", dlPdf: "PDF Tomar bike", dlPdfDone: "Plana mehane ya PDF amade ye.", waPdfBusy: "PDF tê amadekirin...", waPdfFallback: "Pelê PDF hat daxistin — di peyama WhatsAppê de pêve bike.", icsBtn: "Li Salnameyê Zêde bike (.ics)", icsAll: "Hemûyan Zêde bike (.ics)", icsShort: "Salname", dlPng: "PNG (Meh)", dlWeekPng: "7 Roj PNG", pngBusy: "⏳ PNG tê çêkirin...", pngDone: "✅ Wêneya tabloya nimêjê (PNG) amade ye!", todayPngTip: "Demên nimêjê yên îro wekî wêne (PNG 1:1) daxe / parve bike" }
   };
 
-  const DEALS_UI = {
-    nb: {
-      iconLabel: "Tilbud i Harstad",
-      alertLabel: "Nye ukens tilbud i Harstad",
-      modalTitle: "Tilbud & kundeaviser i Harstad",
-      tabWeekly: "📰 Ukens kundeaviser",
-      tabLocal: "⭐ Lokale & utvalgte tilbud",
-      weekPrefix: "Uke",
-      weeklyIntro: "Direkte offisielle lenker til ukens ferske kundeaviser og tilbud i Harstad-butikker (oppdateres automatisk hver mandag hos butikkene).",
-      localIntro: "Spesialtilbud og lokale rabatter lagt inn av styret (f.eks. Kamils AS og sesongtilbud).",
-      empty: "Ingen ekstra lokale tilbud lagt inn akkurat nå – sjekk fanen «Ukens kundeaviser» for alle ukens tilbud i Harstad.",
-      openWeeklyBtn: "Åpne ukens tilbud ↗",
-      mapBtn: "📍 Google Maps ↗",
-      linkBtn: "🔗 Åpne tilbud ↗",
-      catAll: "Alle butikker",
-      catGro: "Dagligvare",
-      catHome: "Hjem & fritid",
-      catTech: "Elektronikk",
-      endsIn: (d) => d <= 0 ? "⏳ Siste dag i dag!" : (d === 1 ? "⏳ Slutter i morgen" : `⏳ Slutter om ${d} dager`)
-    },
-    en: {
-      iconLabel: "Harstad Deals",
-      alertLabel: "New weekly deals in Harstad",
-      modalTitle: "Harstad Deals & Weekly Flyers",
-      tabWeekly: "📰 This Week's Flyers",
-      tabLocal: "⭐ Local & Featured Deals",
-      weekPrefix: "Week",
-      weeklyIntro: "Direct official links to this week's flyers and store deals in Harstad (refreshed every Monday by the stores).",
-      localIntro: "Special and local Harstad offers added by the center board (e.g. Kamils AS and seasonal discounts).",
-      empty: "No extra local deals added right now — check the «This Week's Flyers» tab for all active weekly offers in Harstad.",
-      openWeeklyBtn: "Open Weekly Deals ↗",
-      mapBtn: "📍 Google Maps ↗",
-      linkBtn: "🔗 Open Deal ↗",
-      catAll: "All Stores",
-      catGro: "Groceries",
-      catHome: "Home & Everyday",
-      catTech: "Electronics",
-      endsIn: (d) => d <= 0 ? "⏳ Last day today!" : (d === 1 ? "⏳ Ends tomorrow" : `⏳ Ends in ${d} days`)
-    },
-    ar: {
-      iconLabel: "عروض هارستاد",
-      alertLabel: "صدرت عروض الأسبوع الجديد في هارستاد",
-      modalTitle: "عروض وتخفيضات متاجر هارستاد",
-      tabWeekly: "📰 نشرات هذا الأسبوع في هارستاد",
-      tabLocal: "⭐ عروض مختارة ومحلية",
-      weekPrefix: "الأسبوع",
-      weeklyIntro: "روابط رسمية ومباشرة لنشرات وعروض هذا الأسبوع في أشهر متاجر هارستاد ومنصات العروض النرويجية (تتجدد تلقائياً كل يوم إثنين).",
-      localIntro: "عروض محلية وخاصة في هارستاد تُضيفها إدارة المركز (مثل Kamils AS وعروض المواسم ورمضان).",
-      empty: "لا توجد عروض محلية مضافة يدوياً حالياً — يمكنك تصفح جميع نشرات هذا الأسبوع مباشرة من تبويب «نشرات هذا الأسبوع في هارستاد».",
-      openWeeklyBtn: "فتح عروض الأسبوع ↗",
-      mapBtn: "📍 الموقع على الخريطة ↗",
-      linkBtn: "🔗 رابط العرض ↗",
-      catAll: "جميع المتاجر",
-      catGro: "سوبرماركت ومواد غذائية",
-      catHome: "المنزل واللوازم",
-      catTech: "إلكترونيات",
-      endsIn: (d) => d <= 0 ? "⏳ اليوم الأخير للعرض!" : (d === 1 ? "⏳ ينتهي غداً" : (d === 2 ? "⏳ ينتهي خلال يومين" : (d <= 10 ? `⏳ ينتهي خلال ${d} أيام` : `⏳ ينتهي خلال ${d} يوماً`)))
-    },
-    ur: {
-      iconLabel: "ہارسٹاڈ آفرز",
-      alertLabel: "ہارسٹاڈ میں اس ہفتے کی نئی رعایتیں",
-      modalTitle: "ہارسٹاڈ دکانوں کی ہفتہ وار آفرز",
-      tabWeekly: "📰 اس ہفتے کے اشتہارات",
-      tabLocal: "⭐ مقامی اور خصوصی آفرز",
-      weekPrefix: "ہفتہ",
-      weeklyIntro: "ہارسٹاڈ کی مشہور دکانوں کی ہفتہ وار رعایتوں کے براہِ راست سرکاری لنکس (ہر پیر کو نئی آفرز)۔",
-      localIntro: "مرکز کی انتظامیہ کی جانب سے شامل کردہ مقامی اور موسمی آفرز۔",
-      empty: "اس وقت کوئی اضافی مقامی آفر شامل نہیں — اس ہفتے کی تمام آفرز پہلے ٹیب میں دیکھیں۔",
-      openWeeklyBtn: "اس ہفتے کی آفرز کھولیں ↗",
-      mapBtn: "📍 گوگل میپس ↗",
-      linkBtn: "🔗 آفر کھولیں ↗",
-      catAll: "تمام دکانیں",
-      catGro: "گروسری",
-      catHome: "گھریلو سامان",
-      catTech: "الیکٹرانکس",
-      endsIn: (d) => d <= 0 ? "⏳ آج آخری دن!" : (d === 1 ? "⏳ کل ختم ہو رہی ہے" : `⏳ ${d} دن باقی`)
-    },
-    fa: {
-      iconLabel: "تخفیف‌های هارستاد",
-      alertLabel: "تخفیف‌های جدید این هفته در هارستاد",
-      modalTitle: "تخفیف‌ها و مجله‌های هفتگی هارستاد",
-      tabWeekly: "📰 مجله‌های این هفته",
-      tabLocal: "⭐ تخفیف‌های محلی و ویژه",
-      weekPrefix: "هفته",
-      weeklyIntro: "لینک‌های رسمی و مستقیم مجله‌های تخفیف این هفته فروشگاه‌های هارستاد (هر دوشنبه تازه‌سازی می‌شود).",
-      localIntro: "تخفیف‌های ویژه و محلی هارستاد که توسط هیئت مدیره مرکز افزوده می‌شود (مانند Kamils AS).",
-      empty: "اکنون تخفیف محلی جداگانه‌ای ثبت نشده — همه تخفیف‌های این هفته را در تب نخست ببینید.",
-      openWeeklyBtn: "باز کردن تخفیف هفته ↗",
-      mapBtn: "📍 گوگل مپس ↗",
-      linkBtn: "🔗 باز کردن لینک ↗",
-      catAll: "همه فروشگاه‌ها",
-      catGro: "مواد غذایی",
-      catHome: "لوازم منزل",
-      catTech: "الکترونیک",
-      endsIn: (d) => d <= 0 ? "⏳ امروز روز آخر است!" : (d === 1 ? "⏳ فردا پایان می‌یابد" : `⏳ ${d} روز باقی مانده`)
-    },
-    ps: {
-      iconLabel: "د هارسټاد تخفیفونه",
-      alertLabel: "په هارسټاد کې د دې اونۍ نوي تخفیفونه",
-      modalTitle: "د هارسټاد پلورنځیو تخفیفونه او اوونیزې خبرتیاوې",
-      tabWeekly: "📰 د دې اونۍ مجلې",
-      tabLocal: "⭐ سیمه‌ییز او ځانګړي تخفیفونه",
-      weekPrefix: "اونۍ",
-      weeklyIntro: "د هارسټاد د مشهورو پلورنځیو د دې اونۍ تخفیفونو رسمي مستقیم لینکونه (هره دوشنبه تازه کېږي).",
-      localIntro: "ځانګړي او سیمه‌ییز تخفیفونه چې د مرکز ادارې لخوا ورزیات شوي دي (لکه Kamils AS).",
-      empty: "اوس مهال اضافي سیمه‌ییز تخفیف نشته — د دې اونۍ ټول تخفیفونه په لومړۍ برخه کې وګورئ.",
-      openWeeklyBtn: "د اونۍ تخفیف پرانیزئ ↗",
-      mapBtn: "📍 ګوګل نقشه ↗",
-      linkBtn: "🔗 تخفیف پرانیزئ ↗",
-      catAll: "ټول پلورنځي",
-      catGro: "خوراکي توکي",
-      catHome: "د کور سامان",
-      catTech: "برېښنایي توکي",
-      endsIn: (d) => d <= 0 ? "⏳ نن وروستۍ ورځ ده!" : (d === 1 ? "⏳ سبا پای ته رسېږي" : `⏳ ${d} ورځې پاتې دي`)
-    },
-    so: {
-      iconLabel: "Qiimo-dhimis",
-      alertLabel: "Qiimo-dhimiska toddobaadkan ee Harstad",
-      modalTitle: "Qiimo-dhimista Dukaamada Harstad",
-      tabWeekly: "📰 Wargeysyada Toddobaadkan",
-      tabLocal: "⭐ Qiimo-dhimis Gaar ah",
-      weekPrefix: "Usbuuca",
-      weeklyIntro: "Xiriiriyayaal rasmi ah oo toos u furaya qiimo-dhimiska toddobaadkan ee dukaamada Harstad (Isniin kasta).",
-      localIntro: "Qiimo-dhimis maxalli ah oo uu soo geliyay guddiga xarunta.",
-      empty: "Hadda ma jiraan qiimo-dhimis maxalli ah — ka eeg qaybta «Wargeysyada Toddobaadkan».",
-      openWeeklyBtn: "Fur qiimo-dhimiska ↗",
-      mapBtn: "📍 Google Maps ↗",
-      linkBtn: "🔗 Fur ↗",
-      catAll: "Dhammaan dukaamada",
-      catGro: "Raashinka",
-      catHome: "Guriga",
-      catTech: "Elektroonigga",
-      endsIn: (d) => d <= 0 ? "⏳ Maalinta ugu dambaysa!" : (d === 1 ? "⏳ Berri ayay dhammaanaysaa" : `⏳ ${d} maalmood ayaa haray`)
-    },
-    tr: {
-      iconLabel: "Harstad Fırsatları",
-      alertLabel: "Harstad'da bu haftanın yeni indirimleri",
-      modalTitle: "Harstad Haftalık İndirim & Fırsatlar",
-      tabWeekly: "📰 Bu Haftanın Katalogları",
-      tabLocal: "⭐ Yerel & Özel Fırsatlar",
-      weekPrefix: "Hafta",
-      weeklyIntro: "Harstad'daki mağazaların her Pazartesi yenilenen haftalık indirim kataloglarına doğrudan resmî bağlantılar.",
-      localIntro: "Merkez yönetimi tarafından eklenen yerel ve dönemsel özel indirimler.",
-      empty: "Şu anda eklenmiş yerel fırsat yok — tüm haftalık kataloglar için ilk sekmeye bakın.",
-      openWeeklyBtn: "Haftalık Fırsatları Aç ↗",
-      mapBtn: "📍 Google Maps ↗",
-      linkBtn: "🔗 Fırsatı Aç ↗",
-      catAll: "Tüm Mağazalar",
-      catGro: "Market",
-      catHome: "Ev & Yaşam",
-      catTech: "Elektronik",
-      endsIn: (d) => d <= 0 ? "⏳ Bugün son gün!" : (d === 1 ? "⏳ Yarın sona eriyor" : `⏳ ${d} gün kaldı`)
-    },
-    ku: {
-      iconLabel: "Daxistinên Harstad",
-      alertLabel: "Daxistinên vê hefteyê li Harstad",
-      modalTitle: "Daxistinên Heftane yên Harstad",
-      tabWeekly: "📰 Katalogên Vê Hefteyê",
-      tabLocal: "⭐ Daxistinên Herêmî",
-      weekPrefix: "Hefte",
-      weeklyIntro: "Girêdanên fermî yên katalogên daxistinan ên vê hefteyê li firoşgehên Harstadê (her Duşemê nû dibin).",
-      localIntro: "Daxistinên taybet ên ku ji aliyê rêveberiya navendê ve hatine zêdekirin.",
-      empty: "Niha daxistineke herêmî ya zêde tune ye — katalogên heftane di beşa yekem de bibîne.",
-      openWeeklyBtn: "Daxistinan Veke ↗",
-      mapBtn: "📍 Google Maps ↗",
-      linkBtn: "🔗 Pêşniyarê Veke ↗",
-      catAll: "Hemû Firoşgeh",
-      catGro: "Market",
-      catHome: "Mal û Jiyan",
-      catTech: "Elektronîk",
-      endsIn: (d) => d <= 0 ? "⏳ Îro roja dawî ye!" : (d === 1 ? "⏳ Sibê diqede" : `⏳ ${d} roj man`)
-    }
+  const DEALS_PILL_UI_9 = {
+    nb: { iconLabel: "Tilbud i Harstad", modalTitle: "Tilbud & kundeaviser i Harstad", alertLabel: "Nye ukens tilbud i Harstad", weekPrefix: "Uke" },
+    en: { iconLabel: "Harstad Deals", modalTitle: "Harstad Deals & Weekly Flyers", alertLabel: "New weekly deals in Harstad", weekPrefix: "Week" },
+    ar: { iconLabel: "عروض هارستاد", modalTitle: "عروض وتخفيضات متاجر هارستاد", alertLabel: "صدرت عروض الأسبوع الجديد في هارستاد", weekPrefix: "الأسبوع" },
+    so: { iconLabel: "Qiimo-dhimis", modalTitle: "Qiimo-dhimista Dukaamada Harstad", alertLabel: "Qiimo-dhimiska toddobaadkan ee Harstad", weekPrefix: "Usbuuca" },
+    tr: { iconLabel: "Harstad Fırsatları", modalTitle: "Harstad Haftalık İndirim & Fırsatlar", alertLabel: "Harstad'da bu haftanın yeni indirimleri", weekPrefix: "Hafta" },
+    ku: { iconLabel: "Daxistinên Harstad", modalTitle: "Daxistinên Heftane yên Harstad", alertLabel: "Daxistinên vê hefteyê li Harstad", weekPrefix: "Hefte" },
+    ur: { iconLabel: "ہارسٹاڈ آفرز", modalTitle: "ہارسٹاڈ دکانوں کی ہفتہ وار آفرز", alertLabel: "ہارسٹاڈ میں اس ہفتے کی نئی رعایتیں", weekPrefix: "ہفتہ" },
+    fa: { iconLabel: "تخفیف‌های هارستاد", modalTitle: "تخفیف‌ها و مجله‌های هفتگی هارستاد", alertLabel: "تخفیف‌های جدید این هفته در هارستاد", weekPrefix: "هفته" },
+    ps: { iconLabel: "د هارسټاد تخفیفونه", modalTitle: "د هارسټاد پلورنځیو تخفیفونه او اوونیزې خبرتیاوې", alertLabel: "په هارسټاد کې د دې اونۍ نوي تخفیفونه", weekPrefix: "اونۍ" },
   };
 
-  const WEEKLY_DEAL_STORES = [
-    {
-      id: "wk_etilbudsavis", name: "eTilbudsavis — Harstad", cat: "all", icon: "📲",
-      url: "https://etilbudsavis.no/",
-      desc: {
-        nb: "Samler ukens kundeaviser fra alle store kjeder i Harstad og Norge på ett sted.",
-        en: "All weekly store flyers across Harstad and Norway gathered in one place.",
-        ar: "تطبيق ومنصة شاملة تجمع نشرات العروض الأسبوعية لجميع متاجر هارستاد والنرويج في مكان واحد.",
-        ur: "ہارسٹاڈ اور ناروے کی تمام بڑی دکانوں کے ہفتہ وار اشتہارات ایک جگہ۔",
-        fa: "مجله‌های تخفیف هفتگی همه فروشگاه‌های هارستاد و ناروی در یک جا.",
-        ps: "د هارسټاد او ناروې د ټولو لویو پلورنځیو اوونیز تخفیفونه په یو ځای کې.",
-        so: "Hal meel ka hel dhammaan wargeysyada qiimo-dhimiska Harstad iyo Norway.",
-        tr: "Harstad ve Norveç'teki tüm büyük mağazaların haftalık broşürleri tek yerde.",
-        ku: "Hemû katalogên heftane yên firoşgehên Harstad û Norwêcê li yek cihî."
-      }
-    },
-    {
-      id: "wk_mattilbud", name: "Mattilbud — Dagligvare", cat: "all", icon: "🛒",
-      url: "https://mattilbud.no/",
-      desc: {
-        nb: "Sammenlign ukens mattilbud på tvers av REMA 1000, KIWI, Extra, Coop og Joker.",
-        en: "Compare this week's grocery deals across REMA 1000, KIWI, Extra, Coop, and Joker.",
-        ar: "مقارنة سريعة لأفضل عروض المواد الغذائية هذا الأسبوع بين REMA 1000 وKIWI وExtra وCoop وJoker.",
-        ur: "REMA 1000، KIWI، Extra اور Coop کی ہفتہ وار گروسری قیمتوں کا موازنہ کریں۔",
-        fa: "مقایسه سریع تخفیف‌های مواد غذایی این هفته بین REMA 1000، KIWI، Extra و Coop.",
-        ps: "د REMA 1000، KIWI، Extra او Coop د دې اونۍ خوراکي بیو چټک پرتله.",
-        so: "Isbarbardhig qiimo-dhimiska raashinka ee REMA 1000, KIWI, Extra iyo Coop.",
-        tr: "REMA 1000, KIWI, Extra, Coop ve Joker haftalık gıda indirimlerini karşılaştırın.",
-        ku: "Daxistinên xwarinê yên REMA 1000, KIWI, Extra û Coop bi hev re berawird bike."
-      }
-    },
-    {
-      id: "wk_rema", name: "REMA 1000", cat: "gro", icon: "🔵",
-      url: "https://www.rema.no/kampanjer/",
-      desc: {
-        nb: "Ukens kundeavis og lave priser hos REMA 1000 i Harstad (bl.a. sentrum, Kanebogen og Seljestad).",
-        en: "This week's circular and everyday offers at REMA 1000 branches in Harstad.",
-        ar: "نشرة عروض هذا الأسبوع في فروع REMA 1000 بمدينة هارستاد (المركز وكانبوغن وغيرها).",
-        ur: "ہارسٹاڈ میں REMA 1000 کی اس ہفتے کی رعایتیں۔",
-        fa: "تخفیف‌های این هفته فروشگاه‌های REMA 1000 در هارستاد.",
-        ps: "په هارسټاد کې د REMA 1000 د دې اونۍ تخفیفونه.",
-        so: "Qiimo-dhimiska toddobaadkan ee REMA 1000 Harstad.",
-        tr: "Harstad REMA 1000 şubelerinin bu haftaki indirim kataloğu.",
-        ku: "Kataloga daxistinan a vê hefteyê ya REMA 1000 li Harstad."
-      }
-    },
-    {
-      id: "wk_kiwi", name: "KIWI", cat: "gro", icon: "🟢",
-      url: "https://kiwi.no/kundeavis",
-      desc: {
-        nb: "Ukens tilbud, frukt & grønt og Trumf-fordeler hos KIWI i Harstad.",
-        en: "Weekly deals, fresh produce, and Trumf savings at KIWI in Harstad.",
-        ar: "عروض الأسبوع والخضار والفواكه الطازجة ومزايا Trumf في متاجر KIWI بهارستاد.",
-        ur: "ہارسٹاڈ میں KIWI کے ہفتہ وار پھل، سبزیاں اور آفرز۔",
-        fa: "تخفیف‌های هفته و میوه و سبزیجات تازه در KIWI هارستاد.",
-        ps: "په هارسټاد کې د KIWI اوونیز تخفیفونه او تازه مېوې او سبزیجات.",
-        so: "Qiimo-dhimiska toddobaadkan iyo khudaarta cusub ee KIWI Harstad.",
-        tr: "Harstad KIWI şubelerinde haftalık indirimler ve taze ürünler.",
-        ku: "Daxistinên heftane û fêkî û sebzeyên teze li KIWI Harstad."
-      }
-    },
-    {
-      id: "wk_extra", name: "Coop Extra", cat: "gro", icon: "🔴",
-      url: "https://www.coop.no/extra/tilbud",
-      desc: {
-        nb: "Ukens kundeavis og medlemskupp hos Extra i Harstad.",
-        en: "Weekly flyer and Coop member specials at Extra stores in Harstad.",
-        ar: "نشرة هذا الأسبوع وعروض أعضاء Coop في فروع Coop Extra بهارستاد.",
-        ur: "ہارسٹاڈ میں Coop Extra کے ہفتہ وار ممبر آفرز۔",
-        fa: "مجله تخفیف این هفته در شعبات Coop Extra هارستاد.",
-        ps: "په هارسټاد کې د Coop Extra د دې اونۍ تخفیفونه.",
-        so: "Qiimo-dhimiska toddobaadkan ee Coop Extra Harstad.",
-        tr: "Harstad Coop Extra mağazalarının haftalık broşürü ve üye fırsatları.",
-        ku: "Kataloga vê hefteyê ya Coop Extra li Harstad."
-      }
-    },
-    {
-      id: "wk_coop", name: "Coop Obs & Coop Prix", cat: "gro", icon: "🛍️",
-      url: "https://www.coop.no/kundeavis",
-      desc: {
-        nb: "Alle ukens kundeaviser fra Coop Obs, Coop Prix og Coop Mega (inkl. familiepakker).",
-        en: "Weekly flyers from Coop Obs, Coop Prix, and Coop Mega including family packs.",
-        ar: "نشرات الأسبوع من Coop Obs وCoop Prix وCoop Mega بما فيها عروض العبوات العائلية.",
-        ur: "Coop Obs اور Coop Prix کی ہفتہ وار فیملی آفرز۔",
-        fa: "تخفیف‌های این هفته Coop Obs و Coop Prix و بسته‌های خانوادگی.",
-        ps: "د Coop Obs او Coop Prix اوونیز کورني تخفیفونه.",
-        so: "Wargeysyada toddobaadkan ee Coop Obs iyo Coop Prix.",
-        tr: "Coop Obs, Coop Prix ve Coop Mega haftalık aile paketi fırsatları.",
-        ku: "Katalogên heftane yên Coop Obs û Coop Prix."
-      }
-    },
-    {
-      id: "wk_joker", name: "Joker", cat: "gro", icon: "🟠",
-      url: "https://joker.no/finn-butikk/joker-bysenteret",
-      desc: {
-        nb: "Ukens tilbud, Joker-kupp og søndagsåpne nærbutikktilbud hos Joker i Harstad.",
-        en: "Weekly deals, Joker specials, and convenient local offers at Joker in Harstad.",
-        ar: "عروض الأسبوع والتخفيضات المختارة في متاجر Joker بهارستاد (مفيد أيضاً للتسوق أيام الأحد).",
-        ur: "ہارسٹاڈ میں Joker اسٹور کی ہفتہ وار رعایتیں اور اتوار کو کھلی دکان کی آفرز۔",
-        fa: "تخفیف‌های این هفته فروشگاه Joker در هارستاد (یکشنبه‌ها نیز باز).",
-        ps: "په هارسټاد کې د Joker پلورنځي اوونیز تخفیفونه.",
-        so: "Qiimo-dhimiska toddobaadkan iyo dalabyada gaarka ah ee Joker Harstad.",
-        tr: "Harstad Joker marketlerinde haftalık indirimler ve Pazar günleri açık yerel fırsatlar.",
-        ku: "Daxistinên heftane û pêşniyarên taybet li firoşgehên Joker li Harstad."
-      }
-    },
-    {
-      id: "wk_europris", name: "Europris", cat: "home", icon: "🏠",
-      url: "https://www.europris.no/kundeavis",
-      desc: {
-        nb: "Ukens kupp på husholdning, rengjøring, kjøkkenutstyr og sesongvarer i Harstad.",
-        en: "Weekly bargains on household goods, cleaning supplies, kitchenware, and seasonal items.",
-        ar: "عروض الأسبوع على مستلزمات المنزل والمنظفات وأدوات المطبخ واللوازم الموسمية في هارستاد.",
-        ur: "گھریلو اشیاء، صفائی اور کچن کے سامان پر ہفتہ وار رعایتیں۔",
-        fa: "تخفیف‌های هفته بر لوازم منزل، نظافت و آشپزخانه در Europris هارستاد.",
-        ps: "په Europris هارسټاد کې د کور او پخلنځي پر توکو اوونیز تخفیفونه.",
-        so: "Qiimo-dhimiska alaabta guriga iyo jikada ee Europris Harstad.",
-        tr: "Harstad Europris'te ev, temizlik ve mutfak ürünlerinde haftalık fırsatlar.",
-        ku: "Daxistinên heftane yên kelûpelên malê li Europris Harstad."
-      }
-    },
-    {
-      id: "wk_elkjop", name: "Elkjøp", cat: "tech", icon: "⚡",
-      url: "https://www.elkjop.no/kampanje/ukens-tilbud",
-      desc: {
-        nb: "Ukens kampanjer på elektronikk, hvitevarer og småelektrisk i Harstad.",
-        en: "Weekly deals on electronics, home appliances, and tech in Harstad.",
-        ar: "عروض الأسبوع على الإلكترونيات والأجهزة المنزلية والهواتف في Elkjøp بهارستاد.",
-        ur: "الیکٹرانکس اور گھریلو آلات پر ہفتہ وار مہمات۔",
-        fa: "تخفیف‌های این هفته لوازم برقی و الکترونیکی در Elkjøp هارستاد.",
-        ps: "په Elkjøp هارسټاد کې پر برېښنایي وسایلو اوونیز تخفیفونه.",
-        so: "Qiimo-dhimiska qalabka korontada iyo elektiroonigga ee Elkjøp.",
-        tr: "Elektronik ve beyaz eşyada haftalık Elkjøp kampanyaları.",
-        ku: "Kampanyayên heftane yên elektronîk û amûrên malê li Elkjøp."
-      }
-    },
-    {
-      id: "wk_bunnpris", name: "Bunnpris", cat: "gro", icon: "🟡",
-      url: "https://www.bunnpris.no/butikker/bunnpris-havnegata",
-      desc: {
-        nb: "Ukens tilbud og søndagsåpne kupp hos Bunnpris i Harstad.",
-        en: "This week's grocery offers and deals at Bunnpris branches in Harstad.",
-        ar: "عروض الأسبوع والتخفيضات الغذائية في فروع Bunnpris بمدينة هارستاد.",
-        ur: "ہارسٹاڈ میں Bunnpris کی اس ہفتے کی گروسری آفرز۔",
-        fa: "تخفیف‌های هفتگی مواد غذایی در شعب Bunnpris هارستاد.",
-        ps: "په هارسټاد کې د Bunnpris اوونیز خوراکي تخفیفونه.",
-        so: "Qiimo-dhimiska toddobaadlaha ah ee Bunnpris Harstad.",
-        tr: "Harstad Bunnpris şubelerinde haftanın gıda indirimleri.",
-        ku: "Daxistinên heftane yên Bunnpris li Harstad."
-      }
-    },
-    {
-      id: "wk_coop_mega", name: "Coop Mega", cat: "gro", icon: "🟢",
-      url: "https://www.coop.no/coop-mega/kundeavis-fra-coop-mega",
-      desc: {
-        nb: "Ukens kundeavis og ferskvaretilbud hos Coop Mega i Harstad sentrum (Bertheus).",
-        en: "Weekly circular and fresh produce deals at Coop Mega in Harstad city center.",
-        ar: "نشرة الأسبوع وعروض المنتجات الطازجة في Coop Mega بوسط مدينة هارستاد.",
-        ur: "ہارسٹاڈ سٹی سینٹر میں Coop Mega کی ہفتہ وار رعایتیں۔",
-        fa: "مجله تخفیف هفتگی Coop Mega در مرکز شهر هارستاد.",
-        ps: "د هارسټاد په مرکز کې د Coop Mega اوونیز تخفیفونه.",
-        so: "Qiimo-dhimiska toddobaadlaha ee Coop Mega bartamaha Harstad.",
-        tr: "Harstad merkezdeki Coop Mega haftalık broşür ve taze ürün fırsatları.",
-        ku: "Kataloga heftane ya Coop Mega li navenda Harstad."
-      }
-    },
-    {
-      id: "wk_coop_marked", name: "Coop Marked", cat: "gro", icon: "🔴",
-      url: "https://www.coop.no/coop-marked-matkroken/kundeavisen",
-      desc: {
-        nb: "Ukens tilbud hos Coop Marked-nærbutikkene i Harstad kommune.",
-        en: "Weekly local deals at Coop Marked neighborhood stores in Harstad municipality.",
-        ar: "عروض الأسبوع في متاجر القرب Coop Marked في بلدية هارستاد.",
-        ur: "ہارسٹاڈ میونسپلٹی میں Coop Marked کی ہفتہ وار آفرز۔",
-        fa: "تخفیف‌های هفتگی فروشگاه‌های محلی Coop Marked در هارستاد.",
-        ps: "په هارسټاد کې د Coop Marked محلي پلورنځیو اوونیز تخفیفونه.",
-        so: "Qiimo-dhimiska dukaamada xaafadda Coop Marked ee Harstad.",
-        tr: "Harstad bölgesindeki Coop Marked mağazalarının haftalık fırsatları.",
-        ku: "Daxistinên heftane yên Coop Marked li herêma Harstad."
-      }
-    },
-    {
-      id: "wk_clas_ohlson", name: "Clas Ohlson", cat: "home", icon: "🔷",
-      url: "https://www.clasohlson.com/no/tilbudsavis",
-      desc: {
-        nb: "Ukens tilbud på hjem, verktøy, kjøkken og elektronikk hos Clas Ohlson på AMFI Kanebogen i Harstad.",
-        en: "Weekly offers on home, tools, kitchen, and gadgets at Clas Ohlson (AMFI Kanebogen, Harstad).",
-        ar: "عروض الأسبوع على مستلزمات المنزل والأدوات والمطبخ في Clas Ohlson بمجمع AMFI Kanebogen بهارستاد.",
-        ur: "ہارسٹاڈ AMFI Kanebogen میں Clas Ohlson پر گھریلو اور الیکٹرانک اشیا کی رعایتیں۔",
-        fa: "تخفیف‌های هفتگی لوازم منزل و ابزار در Clas Ohlson هارستاد (AMFI Kanebogen).",
-        ps: "په هارسټاد AMFI Kanebogen کې د Clas Ohlson د کور او وسایلو اوونیز تخفیفونه.",
-        so: "Qiimo-dhimiska qalabka guriga ee Clas Ohlson (AMFI Kanebogen, Harstad).",
-        tr: "Harstad AMFI Kanebogen Clas Ohlson'da ev, el aletleri ve teknoloji fırsatları.",
-        ku: "Daxistinên amûrên malê li Clas Ohlson (AMFI Kanebogen, Harstad)."
-      }
-    },
-    {
-      id: "wk_spar", name: "EUROSPAR / SPAR", cat: "gro", icon: "🌲",
-      url: "https://spar.no/kundeavis",
-      desc: {
-        nb: "Ukens tilbudsavis fra EUROSPAR Seljestad & SPAR — ferskvare, middagstips og dagligvare.",
-        en: "Weekly offers from EUROSPAR Seljestad (Harstad) & SPAR — fresh food and groceries.",
-        ar: "النشرة الأسبوعية لمتجر يوروسبار (EUROSPAR Seljestad) في هارستاد — مواد غذائية وطازجة.",
-        ur: "یورو اسپار (EUROSPAR) ہارسٹاڈ کے ہفتہ وار کھانے پینے کے نرخ اور آفرز۔",
-        fa: "تخفیف‌های هفتگی EUROSPAR هارستاد — مواد غذایی و تازه‌خوری.",
-        ps: "د هارسټاد EUROSPAR اونیز تخفیفونه — خوراکي توکي.",
-        so: "Qiimo-dhimista toddobaadlaha ah ee EUROSPAR Seljestad (Harstad).",
-        tr: "EUROSPAR Seljestad (Harstad) haftalık market ve taze gıda indirimleri.",
-        ku: "Daxistinên heftane yên EUROSPAR Seljestad (Harstad)."
-      }
-    }
+  const WEEKLY_DEAL_STORES_META = [
+    { id: "wk_etilbudsavis", name: "eTilbudsavis — Harstad", cat: "all", icon: "📲", url: "https://etilbudsavis.no/" },
+    { id: "wk_mattilbud", name: "Mattilbud — Dagligvare", cat: "all", icon: "🛒", url: "https://mattilbud.no/" },
+    { id: "wk_rema", name: "REMA 1000", cat: "gro", icon: "🔵", url: "https://www.rema.no/kampanjer/" },
+    { id: "wk_kiwi", name: "KIWI", cat: "gro", icon: "🟢", url: "https://kiwi.no/kundeavis" },
+    { id: "wk_extra", name: "Coop Extra", cat: "gro", icon: "🔴", url: "https://www.coop.no/extra/tilbud" },
+    { id: "wk_coop", name: "Coop Obs & Coop Prix", cat: "gro", icon: "🛍️", url: "https://www.coop.no/kundeavis" },
+    { id: "wk_joker", name: "Joker", cat: "gro", icon: "🟠", url: "https://joker.no/finn-butikk/joker-bysenteret" },
+    { id: "wk_europris", name: "Europris", cat: "home", icon: "🏠", url: "https://www.europris.no/kundeavis" },
+    { id: "wk_elkjop", name: "Elkjøp", cat: "tech", icon: "⚡", url: "https://www.elkjop.no/kampanje/ukens-tilbud" },
+    { id: "wk_bunnpris", name: "Bunnpris", cat: "gro", icon: "🟡", url: "https://www.bunnpris.no/butikker/bunnpris-havnegata" },
+    { id: "wk_coop_mega", name: "Coop Mega", cat: "gro", icon: "🟢", url: "https://www.coop.no/coop-mega/kundeavis-fra-coop-mega" },
+    { id: "wk_coop_marked", name: "Coop Marked", cat: "gro", icon: "🔴", url: "https://www.coop.no/coop-marked-matkroken/kundeavisen" },
+    { id: "wk_clas_ohlson", name: "Clas Ohlson", cat: "home", icon: "🔷", url: "https://www.clasohlson.com/no/tilbudsavis" },
+    { id: "wk_spar", name: "EUROSPAR / SPAR", cat: "gro", icon: "🌲", url: "https://spar.no/kundeavis" }
   ];
 
   window.NKS_GET_WEEKLY_DEAL_STORES = function () {
-    return WEEKLY_DEAL_STORES.map(s => ({
+    const srcList = (window.__NKS_MOD_FUEL_DEALS && window.__NKS_MOD_FUEL_DEALS.WEEKLY_DEAL_STORES) || WEEKLY_DEAL_STORES_META;
+    return srcList.map(s => ({
       id: s.id,
       name: s.name,
       icon: s.icon,
       cat: s.cat,
       url: s.url,
-      defaultImage: DEAL_IMAGE_MAP[s.id] || "images/deals/deal-local-default.webp?v=12.69"
+      defaultImage: DEAL_IMAGE_MAP[s.id] || "images/deals/deal-local-default.webp?v=12.70"
     }));
   };
 
@@ -1114,54 +763,28 @@
   let dealsSearchQuery = "";
   let dealsFavOnly = false;
 
-  const DEAL_BRAND_META = {
-    wk_etilbudsavis: { code: "eT", bg: "#0b2239", fg: "#f6dc9b", border: "#c99738" },
-    wk_mattilbud: { code: "MT", bg: "#0f766e", fg: "#ffffff", border: "#5eead4" },
-    wk_rema: { code: "R1000", bg: "#00509e", fg: "#ffffff", border: "#60a5fa" },
-    wk_kiwi: { code: "KIWI", bg: "#2e8b22", fg: "#ffffff", border: "#86efac" },
-    wk_extra: { code: "EXTRA", bg: "#c8102e", fg: "#ffffff", border: "#fca5a5" },
-    wk_coop: { code: "COOP", bg: "#b91c1c", fg: "#fef08a", border: "#f87171" },
-    wk_joker: { code: "JOKER", bg: "#15803d", fg: "#fef08a", border: "#4ade80" },
-    wk_europris: { code: "EP", bg: "#ea580c", fg: "#ffffff", border: "#fdba74" },
-    wk_elkjop: { code: "ELK", bg: "#1e3a8a", fg: "#ffffff", border: "#93c5fd" },
-    wk_bunnpris: { code: "BP", bg: "#e6b600", fg: "#0f172a", border: "#fde047" },
-    wk_coop_mega: { code: "MEGA", bg: "#2e6b2d", fg: "#ffffff", border: "#86efac" },
-    wk_coop_marked: { code: "CM", bg: "#c8102e", fg: "#ffffff", border: "#fca5a5" },
-    wk_clas_ohlson: { code: "CO", bg: "#0098bc", fg: "#ffffff", border: "#7dd3fc" },
-    wk_spar: { code: "SPAR", bg: "#e01424", fg: "#ffffff", border: "#86efac" }
-  };
 
   const DEAL_IMAGE_MAP = {
-    wk_etilbudsavis: "images/deals/deal-etilbudsavis.webp?v=12.69",
-    wk_mattilbud: "images/deals/deal-mattilbud.webp?v=12.69",
-    wk_rema: "images/deals/deal-rema.webp?v=12.69",
-    wk_kiwi: "images/deals/deal-kiwi.webp?v=12.69",
-    wk_extra: "images/deals/deal-extra.webp?v=12.69",
-    wk_coop: "images/deals/deal-coop.webp?v=12.69",
-    wk_joker: "images/deals/deal-joker.webp?v=12.69",
-    wk_europris: "images/deals/deal-europris.webp?v=12.69",
-    wk_elkjop: "images/deals/deal-elkjop.webp?v=12.69",
-    wk_bunnpris: "images/deals/deal-bunnpris.webp?v=12.69",
-    wk_coop_mega: "images/deals/deal-coop-mega.webp?v=12.69",
-    wk_coop_marked: "images/deals/deal-coop-marked.webp?v=12.69",
-    wk_clas_ohlson: "images/deals/deal-clas-ohlson.webp?v=12.69",
-    wk_spar: "images/deals/deal-spar.webp?v=12.69"
+    wk_etilbudsavis: "images/deals/deal-etilbudsavis.webp?v=12.70",
+    wk_mattilbud: "images/deals/deal-mattilbud.webp?v=12.70",
+    wk_rema: "images/deals/deal-rema.webp?v=12.70",
+    wk_kiwi: "images/deals/deal-kiwi.webp?v=12.70",
+    wk_extra: "images/deals/deal-extra.webp?v=12.70",
+    wk_coop: "images/deals/deal-coop.webp?v=12.70",
+    wk_joker: "images/deals/deal-joker.webp?v=12.70",
+    wk_europris: "images/deals/deal-europris.webp?v=12.70",
+    wk_elkjop: "images/deals/deal-elkjop.webp?v=12.70",
+    wk_bunnpris: "images/deals/deal-bunnpris.webp?v=12.70",
+    wk_coop_mega: "images/deals/deal-coop-mega.webp?v=12.70",
+    wk_coop_marked: "images/deals/deal-coop-marked.webp?v=12.70",
+    wk_clas_ohlson: "images/deals/deal-clas-ohlson.webp?v=12.70",
+    wk_spar: "images/deals/deal-spar.webp?v=12.70"
   };
 
-  const DEALS_EXTRA_I18N = {
-    nb: { searchPh: "🔎 Søk etter butikk eller tilbud...", aggHead: "⭐ Samleplattformer for alle kundeaviser", storesHead: "🏪 Butikkjeder i Harstad", favFilter: "⭐ Favoritter", pinStore: "Fest som favoritt", unpinStore: "Fjern favoritt", noMatch: "Ingen butikker eller tilbud matcher søket ditt.", urgentTag: "🔥 Haster" },
-    en: { searchPh: "🔎 Search stores or deals...", aggHead: "⭐ All-in-One Weekly Flyer Platforms", storesHead: "🏪 Harstad Store Chains", favFilter: "⭐ Favorites", pinStore: "Pin favorite store", unpinStore: "Remove favorite", noMatch: "No stores or deals match your filter.", urgentTag: "🔥 Ending soon" },
-    ar: { searchPh: "🔎 ابحث عن متجر أو عرض في هارستاد...", aggHead: "⭐ منصّات مقارنة جميع نشرات العروض الأسبوعية", storesHead: "🏪 سلاسل المتاجر في هارستاد", favFilter: "⭐ المفضّلة", pinStore: "تثبيت في المفضلة", unpinStore: "إزالة من المفضلة", noMatch: "لا توجد متاجر أو عروض مطابقة لبحثك.", urgentTag: "🔥 ينتهي قريباً" },
-    so: { searchPh: "🔎 Raadi dukaan ama qiimo-dhimis...", aggHead: "⭐ Goobaha Isku-darka Qiimo-dhimiska", storesHead: "🏪 Dukaamada Harstad", favFilter: "⭐ La jecel yahay", pinStore: "Ku dar kuwa la jecel yahay", unpinStore: "Ka saar", noMatch: "Wax u dhigma lama helin.", urgentTag: "🔥 Dhammaanaya" },
-    tr: { searchPh: "🔎 Mağaza veya indirim ara...", aggHead: "⭐ Tüm Broşürleri Karşılaştıran Platformlar", storesHead: "🏪 Harstad Mağaza Zincirleri", favFilter: "⭐ Favoriler", pinStore: "Favorilere ekle", unpinStore: "Favorilerden çıkar", noMatch: "Aramanızla eşleşen mağaza veya fırsat yok.", urgentTag: "🔥 Bitmek üzere" },
-    ku: { searchPh: "🔎 Li firoşgeh an daxistinê bigere...", aggHead: "⭐ Platformên Berawirdkirina Hemû Katalogan", storesHead: "🏪 Zincîreyên Firoşgehan li Harstad", favFilter: "⭐ Bijarte", pinStore: "Li bijartiyan zêde bike", unpinStore: "Ji bijartiyan rake", noMatch: "Tu encam nehat dîtin.", urgentTag: "🔥 Zû diqede" },
-    ur: { searchPh: "🔎 اسٹور یا رعایت تلاش کریں...", aggHead: "⭐ تمام ہفتہ وار اشتہارات کے جامع پلیٹ فارمز", storesHead: "🏪 ہارسٹاڈ کے بڑے اسٹورز", favFilter: "⭐ پسندیدہ", pinStore: "پسندیدہ میں شامل کریں", unpinStore: "پسندیدہ سے ہٹائیں", noMatch: "کوئی مماثل اسٹور یا آفر نہیں ملی۔", urgentTag: "🔥 جلد ختم" },
-    fa: { searchPh: "🔎 جستجوی فروشگاه یا تخفیف...", aggHead: "⭐ پلتفرم‌های جامع مقایسه همه تخفیف‌ها", storesHead: "🏪 فروشگاه‌های زنجیره‌ای هارستاد", favFilter: "⭐ برگزیده‌ها", pinStore: "افزودن به برگزیده‌ها", unpinStore: "حذف از برگزیده‌ها", noMatch: "موردی مطابق جستجوی شما یافت نشد.", urgentTag: "🔥 رو به پایان" },
-    ps: { searchPh: "🔎 پلورنځی یا تخفیف ولټوئ...", aggHead: "⭐ د ټولو اوونیزو تخفیفونو جامع پلیټفارمونه", storesHead: "🏪 د هارسټاد لوی پلورنځي", favFilter: "⭐ خوښ شوي", pinStore: "په خوښ شویو کې ثبت کړئ", unpinStore: "لرې کړئ", noMatch: "ستاسو له لټون سره سم څه ونه موندل شول.", urgentTag: "🔥 ژر پای ته رسېږي" }
-  };
 
   function getDealsExtraUi() {
-    return DEALS_EXTRA_I18N[currentLang] || DEALS_EXTRA_I18N.nb;
+    const fullEx = window.__NKS_MOD_FUEL_DEALS && window.__NKS_MOD_FUEL_DEALS.DEALS_EXTRA_I18N;
+    return (fullEx && (fullEx[currentLang] || fullEx.nb)) || {};
   }
   function loadDealFavs() {
     try {
@@ -1200,7 +823,8 @@
     const cms = getSiteCms();
     const ovMap = cms.weeklyStoreOverrides || {};
     const customList = Array.isArray(cms.customWeeklyStores) ? cms.customWeeklyStores : [];
-    const mergedBuiltins = WEEKLY_DEAL_STORES
+    const srcBuiltins = (window.__NKS_MOD_FUEL_DEALS && window.__NKS_MOD_FUEL_DEALS.WEEKLY_DEAL_STORES) || WEEKLY_DEAL_STORES_META;
+    const mergedBuiltins = srcBuiltins
       .filter(st => !hidden.has(st.id) && !(ovMap[st.id] && ovMap[st.id].hidden))
       .map(st => {
         const ov = ovMap[st.id];
@@ -1306,13 +930,13 @@
   }
 
   function waIconImgHtml() {
-    return '<img src="images/icon-whatsapp.png?v=12.69" class="wa-ico-img" alt="" width="20" height="20" loading="lazy" decoding="async" />';
+    return '<img src="images/icon-whatsapp.png?v=12.70" class="wa-ico-img" alt="" width="20" height="20" loading="lazy" decoding="async" />';
   }
   function printIconImgHtml() {
-    return '<img src="images/icon-print.png?v=12.69" class="act-ico-img" alt="" width="18" height="18" loading="lazy" decoding="async" />';
+    return '<img src="images/icon-print.png?v=12.70" class="act-ico-img" alt="" width="18" height="18" loading="lazy" decoding="async" />';
   }
   function calIconImgHtml() {
-    return '<img src="images/icon-calendar.png?v=12.69" class="act-ico-img" alt="" width="18" height="18" loading="lazy" decoding="async" />';
+    return '<img src="images/icon-calendar.png?v=12.70" class="act-ico-img" alt="" width="18" height="18" loading="lazy" decoding="async" />';
   }
 
   function updateWaIcsLabels() {
@@ -1409,223 +1033,16 @@
   // =========================================================================
   let fuelActiveTab = "diesel"; // "diesel" | "petrol95"
 
-  const FUEL_UI = {
-    nb: {
-      pillLbl: "Harstad",
-      pillD: "Diesel",
-      pillP: "Bensin 95",
-      modalTitle: "⛽ Drivstoffpriser i Harstad",
-      tabDiesel: "🛢️ Diesel",
-      tabPetrol: "⛽ Bensin 95",
-      lowest: "Lavest",
-      spread: "Forskjell",
-      highest: "Høyest",
-      cheapestTag: "⭐ Billigst nå",
-      updateBtn: "Oppdater",
-      pricePh: "kr/L",
-      mapBtn: "📍 Kart ↗",
-      intro: "Gratis fellesskapstjeneste for Harstad – oppdater prisen du ser ved pumpen med ett klikk (synkroniseres automatisk via Firebase uten kostnad).",
-      appBtn: "📱 Åpne DrivstoffAppen ↗",
-      updatedOk: "✅ Prisen er oppdatert for alle i Harstad!",
-      errRange: "⚠️ Oppgi en gyldig pris mellom 12 og 45 kr/L.",
-      errCooldown: "⏳ Vent 30 sekunder før du oppdaterer samme stasjon på nytt.",
-      justNow: "Akkurat nå",
-      minsAgo: (m) => `${m} min siden`,
-      hoursAgo: (h) => `${h} t siden`,
-      staleTag: (h) => `⚠️ ${Math.floor(h / 24)}d+ siden (kan være utdatert)`
-    },
-    en: {
-      pillLbl: "Harstad",
-      pillD: "Diesel",
-      pillP: "Petrol 95",
-      modalTitle: "⛽ Harstad Fuel Prices",
-      tabDiesel: "🛢️ Diesel",
-      tabPetrol: "⛽ Petrol 95",
-      lowest: "Lowest",
-      spread: "Spread",
-      highest: "Highest",
-      cheapestTag: "⭐ Cheapest now",
-      updateBtn: "Update",
-      pricePh: "NOK/L",
-      mapBtn: "📍 Map ↗",
-      intro: "Free community fuel tracker for Harstad — update the pump price you see with one tap (synced live via Firebase at zero cost).",
-      appBtn: "📱 Open DrivstoffAppen ↗",
-      updatedOk: "✅ Price updated live for Harstad!",
-      errRange: "⚠️ Please enter a valid price between 12 and 45 NOK/L.",
-      errCooldown: "⏳ Please wait 30 seconds before updating the same station again.",
-      justNow: "Just now",
-      minsAgo: (m) => `${m}m ago`,
-      hoursAgo: (h) => `${h} hr ago`,
-      staleTag: (h) => `⚠️ ${Math.floor(h / 24)}d+ ago (likely outdated)`
-    },
-    ar: {
-      pillLbl: "وقود هارستاد",
-      pillD: "ديزل",
-      pillP: "بنزين 95",
-      modalTitle: "⛽ أسعار الوقود في هارستاد",
-      tabDiesel: "🛢️ ديزل (Diesel)",
-      tabPetrol: "⛽ بنزين 95 (Bensin)",
-      lowest: "الأقل",
-      spread: "الفرق",
-      highest: "الأعلى",
-      cheapestTag: "⭐ الأرخص حالياً",
-      updateBtn: "تحديث السعر",
-      pricePh: "السعر",
-      mapBtn: "📍 الخريطة ↗",
-      intro: "خدمة مجانية 100% لأبناء الجالية في هارستاد — يمكن لأي عضو أو مشرف تحديث سعر المحطة التي يمرّ بها بضغطة واحدة (تتزامن فوراً عبر Firebase بدون أي تكلفة).",
-      appBtn: "📱 فتح تطبيق DrivstoffAppen ↗",
-      updatedOk: "✅ تم تحديث سعر المحطة بنجاح للجميع في هارستاد!",
-      errRange: "⚠️ يُرجى إدخال سعر منطقي بين 12 و 45 كرونة للتر.",
-      errCooldown: "⏳ يُرجى الانتظار 30 ثانية قبل إعادة تحديث نفس المحطة.",
-      justNow: "الآن",
-      minsAgo: (m) => `منذ ${m} د`,
-      hoursAgo: (h) => h === 1 ? "منذ ساعة" : (h === 2 ? "منذ ساعتين" : `منذ ${h} ساعات`),
-      staleTag: (h) => `⚠️ منذ أكثر من ${Math.floor(h / 24)} يوم (قد يكون قديماً)`
-    },
-    ur: {
-      pillLbl: "ہارسٹاڈ ایندھن",
-      pillD: "ڈیزل",
-      pillP: "پیٹرول 95",
-      modalTitle: "⛽ ہارسٹاڈ ایندھن کی قیمتیں",
-      tabDiesel: "🛢️ ڈیزل (Diesel)",
-      tabPetrol: "⛽ پیٹرول 95",
-      lowest: "کم ترین",
-      spread: "فرق",
-      highest: "زیادہ ترین",
-      cheapestTag: "⭐ سب سے سستا",
-      updateBtn: "اپ ڈیٹ",
-      pricePh: "NOK",
-      mapBtn: "📍 نقشہ ↗",
-      intro: "ہارسٹاڈ کمیونٹی کے لیے 100% مفت سروس — پمپ پر دیکھی گئی قیمت ایک کلک میں اپ ڈیٹ کریں (Firebase کے ذریعے مفت ہم آہنگی)۔",
-      appBtn: "📱 DrivstoffAppen کھولیں ↗",
-      updatedOk: "✅ قیمت کامیابی سے اپ ڈیٹ ہو گئی!",
-      errRange: "⚠️ 12 سے 45 NOK کے درمیان درست قیمت درج کریں۔",
-      errCooldown: "⏳ اسی اسٹیشن کو دوبارہ اپ ڈیٹ کرنے سے پہلے 30 سیکنڈ انتظار کریں۔",
-      justNow: "ابھی",
-      minsAgo: (m) => `${m} منٹ پہلے`,
-      hoursAgo: (h) => `${h} گھنٹے پہلے`,
-      staleTag: (h) => `⚠️ ${Math.floor(h / 24)} دن+ پرانی قیمت`
-    },
-    fa: {
-      pillLbl: "تیل هارستاد",
-      pillD: "دیزل",
-      pillP: "پطرول 95",
-      modalTitle: "⛽ قیمت تیل در هارستاد",
-      tabDiesel: "🛢️ دیزل (Diesel)",
-      tabPetrol: "⛽ پطرول 95 (Bensin)",
-      lowest: "کمترین",
-      spread: "تفاوت",
-      highest: "بیشترین",
-      cheapestTag: "⭐ ارزان‌ترین",
-      updateBtn: "به‌روزرسانی",
-      pricePh: "NOK",
-      mapBtn: "📍 نقشه ↗",
-      intro: "خدمت ۱۰۰٪ رایگان برای جامعه هارستاد — قیمتی را که در تانک تیل می‌بینید با یک کلیک به‌روزرسانی کنید (همگام‌سازی رایگان با Firebase).",
-      appBtn: "📱 باز کردن DrivstoffAppen ↗",
-      updatedOk: "✅ قیمت با موفقیت برای همه در هارستاد به‌روزرسانی شد!",
-      errRange: "⚠️ لطفاً قیمت معتبری بین 12 تا 45 کرون وارد کنید.",
-      errCooldown: "⏳ لطفاً ۳۰ ثانیه پیش از به‌روزرسانی مجدد همان ایستگاه صبر کنید.",
-      justNow: "هم‌اکنون",
-      minsAgo: (m) => `${m} دقیقه پیش`,
-      hoursAgo: (h) => `${h} ساعت پیش`,
-      staleTag: (h) => `⚠️ بیش از ${Math.floor(h / 24)} روز پیش (ممکن است قدیمی باشد)`
-    },
-    ps: {
-      pillLbl: "د هارسټاد تیل",
-      pillD: "ډیزل",
-      pillP: "پټرول 95",
-      modalTitle: "⛽ په هارسټاد کې د تیلو بیې",
-      tabDiesel: "🛢️ ډیزل (Diesel)",
-      tabPetrol: "⛽ پټرول 95 (Bensin)",
-      lowest: "تر ټولو ټیټ",
-      spread: "توپیر",
-      highest: "تر ټولو لوړ",
-      cheapestTag: "⭐ تر ټولو ارزانه",
-      updateBtn: "تازه کول",
-      pricePh: "NOK",
-      mapBtn: "📍 نقشه ↗",
-      intro: "د هارسټاد ټولنې لپاره ۱۰۰٪ وړیا خدمت — د تانک بیه په یوه کلیک تازه کړئ (د Firebase له لارې وړیا همغږي).",
-      appBtn: "📱 DrivstoffAppen پرانیزئ ↗",
-      updatedOk: "✅ بیه په بریالیتوب سره تازه شوه!",
-      errRange: "⚠️ مهرباني وکړئ د 12 او 45 کرون ترمنځ سمه بیه ولیکئ.",
-      errCooldown: "⏳ مهرباني وکړئ د همدې پمپ بیا تازه کولو دمخه ۳۰ ثانیې صبر وکړئ.",
-      justNow: "همدا اوس",
-      minsAgo: (m) => `${m} دقیقې مخکې`,
-      hoursAgo: (h) => `${h} ساعته مخکې`,
-      staleTag: (h) => `⚠️ ${Math.floor(h / 24)} ورځې+ مخکې (کیدای شي زوړ وي)`
-    },
-    so: {
-      pillLbl: "Shidaalka Harstad",
-      pillD: "Diesel",
-      pillP: "Bensin 95",
-      modalTitle: "⛽ Qiimaha Shidaalka Harstad",
-      tabDiesel: "🛢️ Diesel",
-      tabPetrol: "⛽ Bensin 95",
-      lowest: "Ugu hooseeya",
-      spread: "Farqiga",
-      highest: "Ugu sarreeya",
-      cheapestTag: "⭐ Ugu jaban",
-      updateBtn: "Cusboonaysii",
-      pricePh: "KR",
-      mapBtn: "📍 Khariidad ↗",
-      intro: "Adeeg bulsho oo 100% bilaash ah oo loogu talagalay Harstad – hal gujis ku cusboonaysii qiimaha kaalinta (Firebase bilaash ah).",
-      appBtn: "📱 Fur DrivstoffAppen ↗",
-      updatedOk: "✅ Qiimaha waa la cusboonaysiiyay!",
-      errRange: "⚠️ Geli qiimo sax ah oo u dhexeeya 12 ilaa 45 NOK.",
-      errCooldown: "⏳ Sug 30 ilbiriqsi ka hor intaadan mar kale cusboonaysiin.",
-      justNow: "Hadda",
-      minsAgo: (m) => `${m} daqiiqo kahor`,
-      hoursAgo: (h) => `${h} saac kahor`,
-      staleTag: (h) => `⚠️ ${Math.floor(h / 24)} maalin+ kahor (waa duugoobi karaa)`
-    },
-    tr: {
-      pillLbl: "Harstad Yakıt",
-      pillD: "Dizel",
-      pillP: "Benzin 95",
-      modalTitle: "⛽ Harstad Akaryakıt Fiyatları",
-      tabDiesel: "🛢️ Dizel (Diesel)",
-      tabPetrol: "⛽ Benzin 95",
-      lowest: "En Düşük",
-      spread: "Fark",
-      highest: "En Yüksek",
-      cheapestTag: "⭐ En Ucuz",
-      updateBtn: "Güncelle",
-      pricePh: "NOK",
-      mapBtn: "📍 Harita ↗",
-      intro: "Harstad topluluğu için %100 ücretsiz takip — istasyonda gördüğünüz fiyatı tek tıkla güncelleyin (Firebase ile ücretsiz senkronize edilir).",
-      appBtn: "📱 DrivstoffAppen'i Aç ↗",
-      updatedOk: "✅ Fiyat Harstad için güncellendi!",
-      errRange: "⚠️ Lütfen 12 ile 45 NOK arasında geçerli bir fiyat girin.",
-      errCooldown: "⏳ Aynı istasyonu tekrar güncellemeden önce 30 saniye bekleyin.",
-      justNow: "Şimdi",
-      minsAgo: (m) => `${m} dk önce`,
-      hoursAgo: (h) => `${h} sa önce`,
-      staleTag: (h) => `⚠️ ${Math.floor(h / 24)} gün+ önce (güncel olmayabilir)`
-    },
-    ku: {
-      pillLbl: "Şewata Harstad",
-      pillD: "Dîzel",
-      pillP: "Benzîn 95",
-      modalTitle: "⛽ Bihayên Şewatê li Harstad",
-      tabDiesel: "🛢️ Dîzel (Diesel)",
-      tabPetrol: "⛽ Benzîn 95",
-      lowest: "Herî Kêm",
-      spread: "Cudahî",
-      highest: "Herî Zêde",
-      cheapestTag: "⭐ Herî Erzan",
-      updateBtn: "Nû bike",
-      pricePh: "NOK",
-      mapBtn: "📍 Nexşe ↗",
-      intro: "Xizmeta civakî ya %100 belaş ji bo Harstad – bihayê îstasyonê bi klîkekê nû bike (bi Firebase belaş tê hevdemkirin).",
-      appBtn: "📱 DrivstoffAppen Veke ↗",
-      updatedOk: "✅ Biha ji bo Harstad hat nûkirin!",
-      errRange: "⚠️ Bihayekî rast di navbera 12 û 45 NOK de binivîse.",
-      errCooldown: "⏳ Berî nûkirina heman îstasyonê 30 çirkeyan bisekine.",
-      justNow: "Niha",
-      minsAgo: (m) => `${m} xulek berê`,
-      hoursAgo: (h) => `${h} saet berê`,
-      staleTag: (h) => `⚠️ ${Math.floor(h / 24)} roj+ berê (dibe ku kevn be)`
-    }
+  const FUEL_PILL_UI_9 = {
+    nb: { pillLbl: "Harstad", pillD: "Diesel", pillP: "Bensin 95", modalTitle: "⛽ Drivstoffpriser i Harstad" },
+    en: { pillLbl: "Harstad", pillD: "Diesel", pillP: "Petrol 95", modalTitle: "⛽ Harstad Fuel Prices" },
+    ar: { pillLbl: "وقود هارستاد", pillD: "ديزل", pillP: "بنزين 95", modalTitle: "⛽ أسعار الوقود في هارستاد" },
+    so: { pillLbl: "Shidaalka Harstad", pillD: "Diesel", pillP: "Bensin 95", modalTitle: "⛽ Qiimaha Shidaalka Harstad" },
+    tr: { pillLbl: "Harstad Yakıt", pillD: "Dizel", pillP: "Benzin 95", modalTitle: "⛽ Harstad Akaryakıt Fiyatları" },
+    ku: { pillLbl: "Şewata Harstad", pillD: "Dîzel", pillP: "Benzîn 95", modalTitle: "⛽ Bihayên Şewatê li Harstad" },
+    ur: { pillLbl: "ہارسٹاڈ ایندھن", pillD: "ڈیزل", pillP: "پیٹرول 95", modalTitle: "⛽ ہارسٹاڈ ایندھن کی قیمتیں" },
+    fa: { pillLbl: "تیل هارستاد", pillD: "دیزل", pillP: "پطرول 95", modalTitle: "⛽ قیمت تیل در هارستاد" },
+    ps: { pillLbl: "د هارسټاد تیل", pillD: "ډیزل", pillP: "پټرول 95", modalTitle: "⛽ په هارسټاد کې د تیلو بیې" },
   };
 
   function getFuelStationsList() {
@@ -1674,7 +1091,7 @@
   }
 
   function ensureFuelDealsModule() {
-    return ensureAppModule("fuel_deals", "js/mod-fuel-deals.js?v=12.69", () => !!window.__NKS_MOD_FUEL_DEALS);
+    return ensureAppModule("fuel_deals", "js/mod-fuel-deals.js?v=12.70", () => !!window.__NKS_MOD_FUEL_DEALS);
   }
   function shareFuelWhatsApp() {
     ensureFuelDealsModule().then((ok) => {
@@ -2124,7 +1541,7 @@
   }
 
   function ensurePrintPdfModule() {
-    return ensureAppModule("print_pdf", "js/mod-print-pdf.js?v=12.69", () => !!window.__NKS_MOD_PRINT_PDF);
+    return ensureAppModule("print_pdf", "js/mod-print-pdf.js?v=12.70", () => !!window.__NKS_MOD_PRINT_PDF);
   }
   async function triggerScopedDesktopPrint(pr) {
     const ok = await ensurePrintPdfModule();
@@ -2503,7 +1920,7 @@
       const pTitle = kSet[0] ? pickPillarLangOrDefault(pl.title, kSet[0]) : U.pickLang(pl.title, currentLang);
       const pDesc = kSet[1] ? pickPillarLangOrDefault(pl.desc, kSet[1]) : U.pickLang(pl.desc, currentLang);
       const pBtn = kSet[2] ? pickPillarLangOrDefault(pl.btnLabel, kSet[2]) : U.pickLang(pl.btnLabel, currentLang);
-      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=12.69" : pl.icon) || "images/icon-about.png?v=12.69";
+      const iconRaw = (pl.icon === "images/icon-quran.svg" ? "images/icon-quran-book.png?v=12.70" : pl.icon) || "images/icon-about.png?v=12.70";
       return `
       <article class="pillar-card ${pl.goldTop ? "gold-top" : ""}">
         <div class="pillar-main-row">
@@ -2512,7 +1929,7 @@
             <p dir="auto">${U.escapeHtml(pDesc)}</p>
           </div>
           <div class="pillar-icon-badge">
-            <img src="${safeImg(iconRaw, "images/icon-about.png?v=12.69")}" alt="" width="44" height="44" loading="lazy" decoding="async" />
+            <img src="${safeImg(iconRaw, "images/icon-about.png?v=12.70")}" alt="" width="44" height="44" loading="lazy" decoding="async" />
           </div>
         </div>
         <div class="pillar-footer-row">
@@ -2811,7 +2228,7 @@
       try { await document.fonts.ready; } catch {}
     }
 
-    // v12.69 Unified Social Occasion Card: ALWAYS preserve item.image via NKS_LUXURY_CARD (no Eid template hijack!)
+    // v12.70 Unified Social Occasion Card: ALWAYS preserve item.image via NKS_LUXURY_CARD (no Eid template hijack!)
     if (window.NKS_LUXURY_CARD && typeof window.NKS_LUXURY_CARD.renderCanvas === "function") {
       const safePhoto = U.safeMediaUrl ? U.safeMediaUrl(item.image, "") : (item.image || "");
       const cvSq = await window.NKS_LUXURY_CARD.renderCanvas({
@@ -2909,10 +2326,10 @@
           <p class="occasion-msg ${isLong ? "is-clamped" : ""}">${U.escapeHtml(msgStr)}</p>
           ${isLong ? `<button type="button" class="occasion-read-toggle" data-more="${U.escapeHtml(gx.more)}" data-less="${U.escapeHtml(gx.less)}" aria-expanded="false">${U.escapeHtml(gx.more)}</button>` : ""}
           <div class="occasion-foot">
-            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=12.69" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" /><span>${U.escapeHtml(item.date || "")}</span></span>
+            <span class="occasion-date date-with-ico"><img src="images/icon-calendar.png?v=12.70" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" /><span>${U.escapeHtml(item.date || "")}</span></span>
             <div class="occasion-card-actions">
               <button type="button" class="btn-occasion-print" data-gr-print="${U.escapeHtml(item.id)}" title="${U.escapeHtml(gx.printTitle)}" aria-label="${U.escapeHtml(gx.printTitle)}">${U.escapeHtml(gx.printBtn)}</button>
-              <button type="button" class="btn-occasion-png" data-gr-png="${U.escapeHtml(item.id)}" title="${U.escapeHtml(gx.pngTitle)}" aria-label="${U.escapeHtml(gx.pngTitle)}"><img src="images/icon-ui-card-png-3d.webp?v=12.69" class="nks-ico-3d-ui is-png-sm" alt="" width="17" height="17" loading="lazy" decoding="async" /> <span>${U.escapeHtml(stripLeadingEmoji(gx.pngBtn))}</span></button>
+              <button type="button" class="btn-occasion-png" data-gr-png="${U.escapeHtml(item.id)}" title="${U.escapeHtml(gx.pngTitle)}" aria-label="${U.escapeHtml(gx.pngTitle)}"><img src="images/icon-ui-card-png-3d.webp?v=12.70" class="nks-ico-3d-ui is-png-sm" alt="" width="17" height="17" loading="lazy" decoding="async" /> <span>${U.escapeHtml(stripLeadingEmoji(gx.pngBtn))}</span></button>
               <button type="button" class="btn-wa-share occasion-wa-btn" data-wa-greeting="${U.escapeHtml(item.id)}" title="${U.escapeHtml(getWaIcsUi().waBtn)}" aria-label="${U.escapeHtml(getWaIcsUi().waBtn)}">${waIconImgHtml()}</button>
             </div>
           </div>
@@ -3354,295 +2771,16 @@
   const _holidaysYearCache = {};
   let _lastHolidayBarKey = "";
 
-  const HOLIDAYS_UI = {
-    nb: {
-      btnMini: "Offentlige helligdager",
-      modalTitle: "🗓️ Helligdager, høytider & skoleruta i Norge",
-      todayNo: "Helligdag i dag:",
-      todayEid: "Høytid i dag:",
-      todayIsl: "Islamsk merkedag:",
-      todaySch: "Skoleruta i dag:",
-      nextPrefix: "⏳ Neste:",
-      todayBadge: "🎉 I dag!",
-      tomorrow: "I morgen",
-      inDays: (n) => `Om ${n} dager`,
-      passed: "Passert",
-      filterAll: "Alle",
-      filterNo: "Offentlige helligdager (Norge)",
-      filterIsl: "Islamske høytider",
-      filterSch: "Skoleruta & skoleferier",
-      autoLbl: "Automatisk",
-      upcomingOnly: "⏳ Kun kommende",
-      yearDividerLbl: (y, cnt) => `📅 År ${y} (${cnt})`,
-      colDate: "Dato",
-      colDay: "Dag",
-      colName: "Helligdag / Høytid / Skoleruta",
-      colType: "Kategori",
-      colStatus: "Status",
-      tagNo: "Offentlig fridag",
-      tagEid: "Islamsk høytid",
-      tagIsl: "Merkedag",
-      tagSch: "Skoleruta",
-      legalTip: "⚖️ Trossamfunnsloven § 18 (Rett til fri): Arbeidstakere og elever som ikke tilhører Den norske kirke har rett til inntil 2 fridager per år ved egne religiøse høytider (som Id al-Fitr og Id al-Adha), ved varsel minst 14 dager i forveien.",
-      moonNote: "🌙 Islamske datoer er beregnet etter Umm al-Qura-kalenderen og kan variere med ±1 dag ved måneobservasjon.",
-      schoolNote: "🏫 Skolestart og skoleferier følger standard norsk skolerute for Harstad / Troms (vinterferie uke 9, høstferie uke 40) og kan variere med noen dager mellom kommuner og planleggingsdager."
-    },
-    en: {
-      btnMini: "Public Holidays",
-      modalTitle: "🗓️ Norwegian Public Holidays, School Calendar & Eids",
-      todayNo: "Public Holiday:",
-      todayEid: "Eid Mubarak:",
-      todayIsl: "Islamic Occasion:",
-      todaySch: "School Calendar:",
-      nextPrefix: "⏳ Next:",
-      todayBadge: "🎉 Today!",
-      tomorrow: "Tomorrow",
-      inDays: (n) => `In ${n} days`,
-      passed: "Passed",
-      filterAll: "All",
-      filterNo: "Public Holidays (Norway)",
-      filterIsl: "Islamic Eids & Occasions",
-      filterSch: "School Start & Holidays",
-      autoLbl: "Auto",
-      upcomingOnly: "⏳ Upcoming Only",
-      yearDividerLbl: (y, cnt) => `📅 Year ${y} (${cnt})`,
-      colDate: "Date",
-      colDay: "Day",
-      colName: "Holiday / School Date",
-      colType: "Category",
-      colStatus: "Status",
-      tagNo: "Public Holiday",
-      tagEid: "Islamic Eid",
-      tagIsl: "Islamic Day",
-      tagSch: "School Calendar",
-      legalTip: "⚖️ Norwegian Religious Communities Act § 18: Employees and students outside the Church of Norway are entitled to up to 2 days off per year for their own religious holidays (such as Eid al-Fitr & Eid al-Adha) with at least 14 days' notice.",
-      moonNote: "🌙 Islamic dates follow the Umm al-Qura calendar and may shift by ±1 day depending on moon sighting.",
-      schoolNote: "🏫 School start and holiday dates follow the standard Harstad / Troms school calendar (winter break week 9, autumn break week 40) and may vary slightly by municipality or planning days."
-    },
-    ar: {
-      btnMini: "العطلات الرسمية",
-      modalTitle: "🗓️ العطلات الرسمية والأعياد والتقويم المدرسي في النرويج",
-      todayNo: "عطلة رسمية اليوم:",
-      todayEid: "عيدكم مبارك اليوم:",
-      todayIsl: "مناسبة إسلامية اليوم:",
-      todaySch: "التقويم المدرسي اليوم:",
-      nextPrefix: "⏳ القادمة:",
-      todayBadge: "🎉 اليوم!",
-      tomorrow: "غداً",
-      inDays: (n) => n === 2 ? "بعد يومين" : (n >= 3 && n <= 10 ? `بعد ${n} أيام` : `بعد ${n} يوماً`),
-      passed: "مضى",
-      filterAll: "الكل",
-      filterNo: "العطلات الرسمية في النرويج",
-      filterIsl: "الأعياد والمناسبات الإسلامية",
-      filterSch: "الدراسة والعطل المدرسية",
-      autoLbl: "تلقائي",
-      upcomingOnly: "⏳ القادمة فقط",
-      yearDividerLbl: (y, cnt) => `📅 عام ${y} (${cnt})`,
-      colDate: "التاريخ",
-      colDay: "اليوم",
-      colName: "العطلة / المناسبة / المدرسة",
-      colType: "التصنيف",
-      colStatus: "الحالة",
-      tagNo: "عطلة رسمية",
-      tagEid: "عيد إسلامي",
-      tagIsl: "مناسبة إسلامية",
-      tagSch: "التقويم المدرسي",
-      legalTip: "⚖️ حق الإجازة في الأعياد الدينية في النرويج (Trossamfunnsloven § 18): يحق للموظفين والطلاب المسلمين في النرويج الحصول على يومي إجازة سنوياً في أعيادهم الدينية (مثل عيد الفطر وعيد الأضحى) بشرط إشعار جهة العمل أو المدرسة قبل 14 يوماً على الأقل.",
-      moonNote: "🌙 التواريخ الإسلامية محسوبة وفق تقويم أم القرى وقد تختلف بمقدار ±1 يوم حسب ثبوت رؤية الهلال.",
-      schoolNote: "🏫 تواريخ بداية الدراسة وبداية العطل المدرسية محسوبة وفق التقويم المدرسي القياسي لبلدية هارستاد ومقاطعة ترومس (العطلة الشتوية الأسبوع 9، والعطلة الخريفية الأسبوع 40)، وقد تختلف بفارق أيام قليلة حسب البلدية أو أيام التخطيط المدرسي."
-    },
-    ur: {
-      btnMini: "سرکاری تعطیلات",
-      modalTitle: "🗓️ ناروے کی سرکاری تعطیلات، اسکول کیلنڈر اور عیدیں",
-      todayNo: "آج سرکاری تعطیل:",
-      todayEid: "عید مبارک:",
-      todayIsl: "اسلامی موقع:",
-      todaySch: "اسکول کیلنڈر:",
-      nextPrefix: "⏳ آئندہ:",
-      todayBadge: "🎉 آج!",
-      tomorrow: "کل",
-      inDays: (n) => `${n} دن بعد`,
-      passed: "گزر چکا",
-      filterAll: "سب",
-      filterNo: "ناروے کی سرکاری تعطیلات",
-      filterIsl: "اسلامی عیدیں اور مواقع",
-      filterSch: "اسکول اور تعطیلات",
-      autoLbl: "خودکار",
-      upcomingOnly: "⏳ صرف آئندہ",
-      yearDividerLbl: (y, cnt) => `📅 سال ${y} (${cnt})`,
-      colDate: "تاریخ",
-      colDay: "دن",
-      colName: "تعطیل / موقع / اسکول",
-      colType: "قسم",
-      colStatus: "حیثیت",
-      tagNo: "سرکاری تعطیل",
-      tagEid: "اسلامی عید",
-      tagIsl: "اسلامی دن",
-      tagSch: "اسکول کیلنڈر",
-      legalTip: "⚖️ ناروے کا قانون (Trossamfunnsloven § 18): ملازمین اور طلبہ کو اپنے مذہبی تہواروں (عید الفطر اور عید الاضحیٰ) پر سال میں 2 دن کی چھٹی کا قانونی حق حاصل ہے (کم از کم 14 دن پہلے اطلاع کے ساتھ)۔",
-      moonNote: "🌙 اسلامی تاریخیں ام القریٰ کیلنڈر کے مطابق ہیں اور چاند نظر آنے کے مطابق ±1 دن کا فرق ہو سکتا ہے۔",
-      schoolNote: "🏫 اسکول کے آغاز اور تعطیلات کی تاریخیں ہارسٹاڈ / ٹرومس کے معیاری اسکول کیلنڈر کے مطابق ہیں اور میونسپلٹی کے حساب سے معمولی فرق ہو سکتا ہے۔"
-    },
-    fa: {
-      btnMini: "رخصتی‌های رسمی",
-      modalTitle: "🗓️ رخصتی‌های رسمی ناروی، تقویم مکتب و اعیاد اسلامی",
-      todayNo: "امروز رخصتی رسمی است:",
-      todayEid: "عید مبارک امروز:",
-      todayIsl: "مناسبت اسلامی امروز:",
-      todaySch: "تقویم مکتب امروز:",
-      nextPrefix: "⏳ بعدی:",
-      todayBadge: "🎉 امروز!",
-      tomorrow: "فردا",
-      inDays: (n) => `تا ${n} روز دیگر`,
-      passed: "گذشته",
-      filterAll: "همه",
-      filterNo: "رخصتی‌های رسمی ناروی",
-      filterIsl: "اعیاد و مناسبت‌های اسلامی",
-      filterSch: "شروع و رخصتی‌های مکاتب",
-      autoLbl: "خودکار",
-      upcomingOnly: "⏳ فقط آینده",
-      yearDividerLbl: (y, cnt) => `📅 سال ${y} (${cnt})`,
-      colDate: "تاریخ",
-      colDay: "روز",
-      colName: "رخصتی / مناسبت / مکتب",
-      colType: "دسته",
-      colStatus: "وضعیت",
-      tagNo: "رخصتی رسمی",
-      tagEid: "عید اسلامی",
-      tagIsl: "مناسبت اسلامی",
-      tagSch: "تقویم مکتب",
-      legalTip: "⚖️ قانون ناروی (Trossamfunnsloven § 18): کارمندان و شاگردان مسلمان حق قانونی دارند سالانه تا ۲ روز برای اعیاد دینی خود (عید فطر و عید قربان) با اطلاع‌دهی حداقل ۱۴ روز قبل رخصتی بگیرند.",
-      moonNote: "🌙 تاریخ‌های اسلامی مطابق تقویم ام‌القری محاسبه شده و ممکن است با رؤیت هلال ±۱ روز تفاوت داشته باشد.",
-      schoolNote: "🏫 تاریخ‌های شروع و رخصتی مکاتب مطابق تقویم معیاری هارستاد / ترومس (رخصتی زمستانی هفته ۹، رخصتی خزانی هفته ۴۰) است."
-    },
-    ps: {
-      btnMini: "رسمي رخصتۍ",
-      modalTitle: "🗓️ د ناروې رسمي رخصتۍ، د ښوونځیو تقویم او اخترونه",
-      todayNo: "نن رسمي رخصتي ده:",
-      todayEid: "اختر مو مبارک:",
-      todayIsl: "اسلامي مناسبت:",
-      todaySch: "د ښوونځي تقویم:",
-      nextPrefix: "⏳ راتلونکې:",
-      todayBadge: "🎉 نن!",
-      tomorrow: "سبا",
-      inDays: (n) => `${n} ورځې وروسته`,
-      passed: "تېر شوی",
-      filterAll: "ټول",
-      filterNo: "د ناروې رسمي رخصتۍ",
-      filterIsl: "اسلامي اخترونه او ورځې",
-      filterSch: "ښوونځی او رخصتۍ",
-      autoLbl: "اتومات",
-      upcomingOnly: "⏳ یوازې راتلونکې",
-      yearDividerLbl: (y, cnt) => `📅 کال ${y} (${cnt})`,
-      colDate: "نېټه",
-      colDay: "ورځ",
-      colName: "رخصتي / مناسبت / ښوونځی",
-      colType: "کټګوري",
-      colStatus: "حالت",
-      tagNo: "رسمي رخصتي",
-      tagEid: "اسلامي اختر",
-      tagIsl: "اسلامي ورځ",
-      tagSch: "د ښوونځي تقویم",
-      legalTip: "⚖️ د ناروې قانون (Trossamfunnsloven § 18): مسلمان کارکوونکي او زده‌کوونکي قانوني حق لري چې په کال کې تر ۲ ورځو پورې د خپلو اخترونو (کوچنی او لوی اختر) لپاره رخصتي واخلي (لږ تر لږه ۱۴ ورځې مخکې خبر ورکول).",
-      moonNote: "🌙 اسلامي نېټې د ام‌القری تقویم له مخې دي او د میاشتې لیدو پر بنسټ ±۱ ورځ توپیر کولی شي.",
-      schoolNote: "🏫 د ښوونځي پیل او رخصتۍ د هارسټاد / ترومس د معیاري تقویم (د ژمي رخصتي ۹مه اونۍ، د مني رخصتي ۴۰مه اونۍ) له مخې دي."
-    },
-    so: {
-      btnMini: "Maalmaha Fasaxa",
-      modalTitle: "🗓️ Fasaxyada Norway, Dugsiyada & Ciidaha",
-      todayNo: "Maalin fasax ah:",
-      todayEid: "Ciid Mubarak:",
-      todayIsl: "Maalin Islaami ah:",
-      todaySch: "Jadwalka Dugsiga:",
-      nextPrefix: "⏳ Xiga:",
-      todayBadge: "🎉 Maanta!",
-      tomorrow: "Berri",
-      inDays: (n) => `${n} maalmood kadib`,
-      passed: "Dhammaaday",
-      filterAll: "Dhammaan",
-      filterNo: "Fasaxyada Rasmiga ah (Norway)",
-      filterIsl: "Ciidaha & Maalmaha Islaamka",
-      filterSch: "Dugsiyada & Fasaxyada Dugsiga",
-      autoLbl: "Toos",
-      upcomingOnly: "⏳ Kuwa soo socda",
-      yearDividerLbl: (y, cnt) => `📅 Sannadka ${y} (${cnt})`,
-      colDate: "Taariikhda",
-      colDay: "Maalinta",
-      colName: "Fasaxa / Dugsiga",
-      colType: "Nooca",
-      colStatus: "Xaaladda",
-      tagNo: "Fasax Rasmi ah",
-      tagEid: "Ciid Islaami ah",
-      tagIsl: "Maalin Islaami ah",
-      tagSch: "Jadwalka Dugsiga",
-      legalTip: "⚖️ Sharciga Norway (Trossamfunnsloven § 18): Shaqaalaha iyo ardayda Muslimiinta waxay xaq u leeyihiin ilaa 2 maalmood oo fasax ah sannadkii maalmaha Ciidda (iyadoo la ogeysiinayo ugu yaraan 14 maalmood ka hor).",
-      moonNote: "🌙 Taariikhaha Islaamku waxay ku xiran yihiin aragga bisha (±1 maalin).",
-      schoolNote: "🏫 Taariikhaha dugsigu waxay raacaan jadwalka Harstad / Troms waxayna ku kala duwanaan karaan dhowr maalmood degmooyinka."
-    },
-    tr: {
-      btnMini: "Resmi Tatiller",
-      modalTitle: "🗓️ Norveç Resmi Tatilleri, Okul Takvimi & Bayramlar",
-      todayNo: "Bugün Resmi Tatil:",
-      todayEid: "Bayramınız Mübarek:",
-      todayIsl: "Dini Gün:",
-      todaySch: "Okul Takvimi:",
-      nextPrefix: "⏳ Sıradaki:",
-      todayBadge: "🎉 Bugün!",
-      tomorrow: "Yarın",
-      inDays: (n) => `${n} gün sonra`,
-      passed: "Geçti",
-      filterAll: "Tümü",
-      filterNo: "Norveç Resmi Tatilleri",
-      filterIsl: "İslami Bayramlar & Günler",
-      filterSch: "Okul Başlangıcı & Tatilleri",
-      autoLbl: "Otomatik",
-      upcomingOnly: "⏳ Sadece Yaklaşanlar",
-      yearDividerLbl: (y, cnt) => `📅 ${y} Yılı (${cnt})`,
-      colDate: "Tarih",
-      colDay: "Gün",
-      colName: "Tatil / Okul Günü",
-      colType: "Kategori",
-      colStatus: "Durum",
-      tagNo: "Resmi Tatil",
-      tagEid: "Dini Bayram",
-      tagIsl: "Mübarek Gün",
-      tagSch: "Okul Takvimi",
-      legalTip: "⚖️ Norveç Dini Topluluklar Yasası § 18: Çalışanlar ve öğrenciler kendi dini bayramlarında (Ramazan ve Kurban Bayramı) en az 14 gün önceden bildirmek şartıyla yılda 2 güne kadar izin hakkına sahiptir.",
-      moonNote: "🌙 Dini günler hilal görülmesine göre ±1 gün değişiklik gösterebilir.",
-      schoolNote: "🏫 Okul başlangıç ve tatil tarihleri Harstad / Troms standart okul takvimine (kış tatili 9. hafta, sonbahar tatili 40. hafta) göredir; belediyelere göre birkaç gün değişebilir."
-    },
-    ku: {
-      btnMini: "Betlaneyên Fermî",
-      modalTitle: "🗓️ Betlaneyên Norwêcê, Salnameya Dibistanê û Cejn",
-      todayNo: "Îro Betlane ye:",
-      todayEid: "Cejna we Pîroz be:",
-      todayIsl: "Roja Îslamî:",
-      todaySch: "Salnameya Dibistanê:",
-      nextPrefix: "⏳ Ya Bê:",
-      todayBadge: "🎉 Îro!",
-      tomorrow: "Sibê",
-      inDays: (n) => `Piştî ${n} rojan`,
-      passed: "Derbas bû",
-      filterAll: "Hemû",
-      filterNo: "Betlaneyên Fermî (Norwêc)",
-      filterIsl: "Cejn û Rojên Îslamî",
-      filterSch: "Dibistan û Betlaneyên Dibistanê",
-      autoLbl: "Xweber",
-      upcomingOnly: "⏳ Tenê Yên Bê",
-      yearDividerLbl: (y, cnt) => `📅 Sala ${y} (${cnt})`,
-      colDate: "Dîrok",
-      colDay: "Roj",
-      colName: "Betlane / Dibistan",
-      colType: "Beş",
-      colStatus: "Rewş",
-      tagNo: "Betlaneya Fermî",
-      tagEid: "Cejna Îslamî",
-      tagIsl: "Roja Îslamî",
-      tagSch: "Salnameya Dibistanê",
-      legalTip: "⚖️ Qanûna Norwêcê (Trossamfunnsloven § 18): Karker û xwendekarên misilman mafê heta 2 rojên betlaneyê di salê de di cejnên xwe yên olî de hene (bi agahdarkirina herî kêm 14 roj berê).",
-      moonNote: "🌙 Dîrokên Îslamî li gorî dîtina heyvê dikarin ±1 roj biguherin.",
-      schoolNote: "🏫 Dîrokên destpêka dibistanê û betlaneyan li gorî salnameya Harstad / Troms ne û dibe ku li gorî şaredariyan çend rojan biguherin."
-    }
+  const HOLIDAY_BAR_UI_9 = {
+    nb: { btnMini: "Offentlige helligdager", modalTitle: "🗓️ Helligdager, høytider & skoleruta i Norge", todayNo: "Helligdag i dag:", todayEid: "Høytid i dag:", todaySch: "Skoleruta i dag:", todayIsl: "Islamsk merkedag:", nextPrefix: "⏳ Neste:", tomorrow: "I morgen", inDays: (n) => `Om ${n} dager` },
+    en: { btnMini: "Public Holidays", modalTitle: "🗓️ Norwegian Public Holidays, School Calendar & Eids", todayNo: "Public Holiday:", todayEid: "Eid Mubarak:", todaySch: "School Calendar:", todayIsl: "Islamic Occasion:", nextPrefix: "⏳ Next:", tomorrow: "Tomorrow", inDays: (n) => `In ${n} days` },
+    ar: { btnMini: "العطلات الرسمية", modalTitle: "🗓️ العطلات الرسمية والأعياد والتقويم المدرسي في النرويج", todayNo: "عطلة رسمية اليوم:", todayEid: "عيدكم مبارك اليوم:", todaySch: "التقويم المدرسي اليوم:", todayIsl: "مناسبة إسلامية اليوم:", nextPrefix: "⏳ القادمة:", tomorrow: "غداً", inDays: (n) => n === 2 ? "بعد يومين" : (n >= 3 && n <= 10 ? `بعد ${n} أيام` : `بعد ${n} يوماً`) },
+    so: { btnMini: "Maalmaha Fasaxa", modalTitle: "🗓️ Fasaxyada Norway, Dugsiyada & Ciidaha", todayNo: "Maalin fasax ah:", todayEid: "Ciid Mubarak:", todaySch: "Jadwalka Dugsiga:", todayIsl: "Maalin Islaami ah:", nextPrefix: "⏳ Xiga:", tomorrow: "Berri", inDays: (n) => `${n} maalmood kadib` },
+    tr: { btnMini: "Resmi Tatiller", modalTitle: "🗓️ Norveç Resmi Tatilleri, Okul Takvimi & Bayramlar", todayNo: "Bugün Resmi Tatil:", todayEid: "Bayramınız Mübarek:", todaySch: "Okul Takvimi:", todayIsl: "Dini Gün:", nextPrefix: "⏳ Sıradaki:", tomorrow: "Yarın", inDays: (n) => `${n} gün sonra` },
+    ku: { btnMini: "Betlaneyên Fermî", modalTitle: "🗓️ Betlaneyên Norwêcê, Salnameya Dibistanê û Cejn", todayNo: "Îro Betlane ye:", todayEid: "Cejna we Pîroz be:", todaySch: "Salnameya Dibistanê:", todayIsl: "Roja Îslamî:", nextPrefix: "⏳ Ya Bê:", tomorrow: "Sibê", inDays: (n) => `Piştî ${n} rojan` },
+    ur: { btnMini: "سرکاری تعطیلات", modalTitle: "🗓️ ناروے کی سرکاری تعطیلات، اسکول کیلنڈر اور عیدیں", todayNo: "آج سرکاری تعطیل:", todayEid: "عید مبارک:", todaySch: "اسکول کیلنڈر:", todayIsl: "اسلامی موقع:", nextPrefix: "⏳ آئندہ:", tomorrow: "کل", inDays: (n) => `${n} دن بعد` },
+    fa: { btnMini: "رخصتی‌های رسمی", modalTitle: "🗓️ رخصتی‌های رسمی ناروی، تقویم مکتب و اعیاد اسلامی", todayNo: "امروز رخصتی رسمی است:", todayEid: "عید مبارک امروز:", todaySch: "تقویم مکتب امروز:", todayIsl: "مناسبت اسلامی امروز:", nextPrefix: "⏳ بعدی:", tomorrow: "فردا", inDays: (n) => `تا ${n} روز دیگر` },
+    ps: { btnMini: "رسمي رخصتۍ", modalTitle: "🗓️ د ناروې رسمي رخصتۍ، د ښوونځیو تقویم او اخترونه", todayNo: "نن رسمي رخصتي ده:", todayEid: "اختر مو مبارک:", todaySch: "د ښوونځي تقویم:", todayIsl: "اسلامي مناسبت:", nextPrefix: "⏳ راتلونکې:", tomorrow: "سبا", inDays: (n) => `${n} ورځې وروسته` },
   };
 
   function computeGregorianEasterUTC(year) {
@@ -4120,7 +3258,7 @@
       bar.classList.add(hasEid ? "is-today-eid" : (hasNo ? "is-today-no" : (hasSch ? "is-today-sch" : "is-today-no")));
       statusEl.innerHTML = todayList.map(h => {
         const prefix = h.kind === "norway" ? ui.todayNo : (h.kind === "eid" ? ui.todayEid : (h.kind === "school" ? ui.todaySch : ui.todayIsl));
-        const hIco = h.kind === "norway" ? '<img src="images/icon-no-emblem-3d.webp?v=12.69" class="nks-ico-no-3d nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : (h.kind === "eid" ? '<img src="images/icon-mosque.png?v=12.69" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : (h.kind === "school" ? '<img src="images/icon-kids-edu.png?v=12.69" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : '<img src="images/ramadan-icon-3.webp?v=12.69" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />'));
+        const hIco = h.kind === "norway" ? '<img src="images/icon-no-emblem-3d.webp?v=12.70" class="nks-ico-no-3d nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : (h.kind === "eid" ? '<img src="images/icon-mosque.png?v=12.70" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : (h.kind === "school" ? '<img src="images/icon-kids-edu.png?v=12.70" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : '<img src="images/ramadan-icon-3.webp?v=12.70" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />'));
         return `<div class="prayer-holiday-today-badge"><span class="nks-no-inline-wrap">${hIco}<span>${U.escapeHtml(prefix)}</span></span> <span>${U.escapeHtml(formatHolidayDisplayName(h, currentLang))}</span></div>`;
       }).join("");
     } else {
@@ -4128,8 +3266,8 @@
       if (nextH) {
         const daysLeft = diffIsoDays(todayIso, nextH.iso);
         const countdownTxt = daysLeft === 1 ? ui.tomorrow : ui.inDays(daysLeft);
-        const NO_FLAG_SVG = '<img src="images/icon-no-emblem-3d.webp?v=12.69" class="nks-ico-no-3d nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />';
-        const icon = nextH.kind === "norway" ? NO_FLAG_SVG : (nextH.kind === "eid" ? '<img src="images/icon-mosque.png?v=12.69" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : (nextH.kind === "school" ? '<img src="images/icon-kids-edu.png?v=12.69" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : '<img src="images/ramadan-icon-3.webp?v=12.69" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />'));
+        const NO_FLAG_SVG = '<img src="images/icon-no-emblem-3d.webp?v=12.70" class="nks-ico-no-3d nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />';
+        const icon = nextH.kind === "norway" ? NO_FLAG_SVG : (nextH.kind === "eid" ? '<img src="images/icon-mosque.png?v=12.70" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : (nextH.kind === "school" ? '<img src="images/icon-kids-edu.png?v=12.70" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />' : '<img src="images/ramadan-icon-3.webp?v=12.70" class="nks-ico-hol-3d" alt="" width="18" height="18" loading="lazy" decoding="async" />'));
         statusEl.innerHTML = `<span class="prayer-holiday-next-hint">${U.escapeHtml(ui.nextPrefix)} ${icon} <strong>${U.escapeHtml(U.pickLang(nextH.names, currentLang))}</strong> (<bdi dir="ltr" class="nks-ltr-iso">${U.escapeHtml(formatHolidayShortDate(nextH.iso, currentLang))}</bdi> • ${U.escapeHtml(countdownTxt)})</span>`;
       } else {
         statusEl.innerHTML = "";
@@ -4147,7 +3285,7 @@
   }
 
   function ensureHolidaysModule() {
-    return ensureAppModule("holidays", "js/mod-holidays.js?v=12.69", () => !!window.__NKS_MOD_HOLIDAYS);
+    return ensureAppModule("holidays", "js/mod-holidays.js?v=12.70", () => !!window.__NKS_MOD_HOLIDAYS);
   }
   function renderHolidaysModal() {
     if (window.__NKS_MOD_HOLIDAYS) { window.__NKS_MOD_HOLIDAYS.renderHolidaysModal(); return; }
@@ -4175,8 +3313,8 @@
   // =========================================================================
   // 4C. AUTOMATIC PRAYER-TIME ADHAN ENGINE (Regular + Dedicated Fajr + Per-Prayer + 10-Min Pre-Alert + Progress + Volume + Post-Adhan Dua)
   // =========================================================================
-  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=12.69";
-  const ADHAN_FAJR_AUDIO_SRC = "audio/athan-fajr.mp3?v=12.69";
+  const ADHAN_AUDIO_SRC = "audio/athan.mp3?v=12.70";
+  const ADHAN_FAJR_AUDIO_SRC = "audio/athan-fajr.mp3?v=12.70";
   const ADHAN_SILENT_WAV = "data:audio/wav;base64,UklGRmQBAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
   const ADHAN_PREF_KEY = "nks_adhan_enabled_v1";
   const ADHAN_LAST_KEY = "nks_adhan_last_played_v1";
@@ -4547,7 +3685,7 @@
       const pName = U.tMain(prayerKey);
       const n = new Notification(ui.notifTitle.replace("{p}", pName), {
         body: ui.notifBody.replace("{p}", pName).replace("{t}", timeStr || ""),
-        icon: "images/logo-main.png?v=12.69",
+        icon: "images/logo-main.png?v=12.70",
         tag: `nks-adhan-${prayerKey}`
       });
       n.onclick = () => { try { window.focus(); } catch {} };
@@ -4565,7 +3703,7 @@
       if (typeof Notification !== "undefined" && Notification.permission === "granted") {
         const n = new Notification((ui.pre10NotifTitle || "⏰ {p}").replace("{p}", pName), {
           body: (ui.pre10NotifBody || "{p} ({t})").replace("{p}", pName).replace("{t}", timeStr || ""),
-          icon: "images/logo-main.png?v=12.69",
+          icon: "images/logo-main.png?v=12.70",
           tag: `nks-pre10-${prayerKey}`
         });
         n.onclick = () => { try { window.focus(); } catch {} };
@@ -5103,7 +4241,7 @@
                 : (info.night
                   ? "icon-wx-night-aurora-3d.webp"
                   : (info.kind === "clear" ? "icon-wx-sun-3d.webp" : "icon-wx-partly-3d.webp"))))));
-      const svgHtml = `<img src="images/${wx3dFile}?v=12.69" class="yr-wx-3d-img" alt="" width="36" height="36" loading="eager" decoding="async" />`;
+      const svgHtml = `<img src="images/${wx3dFile}?v=12.70" class="yr-wx-3d-img" alt="" width="36" height="36" loading="eager" decoding="async" />`;
       const descText = U.tMain(info.key) + (isWindy ? ` • ${wxMeta.windy}` : "");
 
       const pills = [];
@@ -5361,7 +4499,7 @@
   }
 
   function ensureExtrasModule() {
-    return ensureAppModule("extras", "js/mod-extras.js?v=12.69", () => !!window.__NKS_MOD_EXTRAS);
+    return ensureAppModule("extras", "js/mod-extras.js?v=12.70", () => !!window.__NKS_MOD_EXTRAS);
   }
   function renderCurrencyModal() {
     if (window.__NKS_MOD_EXTRAS) return window.__NKS_MOD_EXTRAS.renderCurrency();
@@ -5596,7 +4734,7 @@
     if (_seasonalRemindersLoadPromise) return _seasonalRemindersLoadPromise;
     _seasonalRemindersLoadPromise = new Promise((resolve) => {
       const sc = document.createElement("script");
-      sc.src = "js/seasonal-reminders-data.js?v=12.69";
+      sc.src = "js/seasonal-reminders-data.js?v=12.70";
       sc.async = true;
       sc.onload = () => {
         const ok = Array.isArray(window.NKS_SEASONAL_REMINDERS) && window.NKS_SEASONAL_REMINDERS.length > 0;
@@ -5815,7 +4953,7 @@
         </div>
         <div class="news-body">
           <div class="news-meta">
-            <span class="date-with-ico"><img src="images/icon-calendar.png?v=12.69" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" decoding="async" /><span>${U.escapeHtml(item.date)}</span></span>
+            <span class="date-with-ico"><img src="images/icon-calendar.png?v=12.70" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" decoding="async" /><span>${U.escapeHtml(item.date)}</span></span>
             ${pdfBadge}
           </div>
           <h3 class="news-card-title">${U.escapeHtml(titleStr)}</h3>
@@ -6076,7 +5214,7 @@
       bodyEl.innerHTML = `
         <div class="nks-p-034">
           <span class="board-role-badge">${U.escapeHtml(getCategoryLabel(item.category))}</span>
-          <span class="date-with-ico"><img src="images/icon-calendar.png?v=12.69" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" decoding="async" /><span>${U.escapeHtml(item.date)}</span></span>
+          <span class="date-with-ico"><img src="images/icon-calendar.png?v=12.70" class="date-ico-inline" alt="" width="15" height="15" loading="lazy" decoding="async" /><span>${U.escapeHtml(item.date)}</span></span>
         </div>
         <div class="article-inline-img-wrap nks-p-035">
           <img src="${safeImg(item.image, "images/mosque-exterior.jpg")}" class="inline-photo" width="640" height="400" alt="" loading="lazy" decoding="async" />
@@ -6285,7 +5423,7 @@
       if (diff >= days && diff < (days + aft)) {
         return rt.autoSwitchToEid !== false ? (rawTh.startsWith("eid_") ? rawTh : "eid_emerald") : rawTh;
       }
-      // v12.69 Audit Fix: Outside Ramadan/Eid window, seamlessly fall through to year-round Islamic/Nordlys auto-schedules!
+      // v12.70 Audit Fix: Outside Ramadan/Eid window, seamlessly fall through to year-round Islamic/Nordlys auto-schedules!
       if (diff < -bef || diff >= (days + aft)) {
         return resolveYearRoundAutoTheme(rt, simCtx).theme;
       }
@@ -6349,7 +5487,7 @@
     const lnk = document.createElement("link");
     lnk.id = "nks-seasonal-css";
     lnk.rel = "stylesheet";
-    lnk.href = "css/nks-seasonal-themes.css?v=12.69";
+    lnk.href = "css/nks-seasonal-themes.css?v=12.70";
     if (!document.getElementById("nks-callig-fonts-css")) {
       const cf = document.createElement("link");
       cf.id = "nks-callig-fonts-css";
@@ -6473,6 +5611,11 @@
         ashura_dusk_slate: isDarkNow ? "#0d141c" : "#121c26",
         ashura_parchment_calm: isDarkNow ? "#161412" : "#f8f6f2"
       };
+      const LIGHT_HDR_TH = new Set(["pearl_gold","sage_zellige","eid_rosegold","national_17mai_ivory","new_year_pearl","hijri_quds_sandstone","isra_rock_pearl","shaban_moonlight_silk","mawlid_madinah_pearl","eid_adha_arafah_pearl","ashura_parchment_calm"]);
+      const isLightHdrNow = !isDarkNow && LIGHT_HDR_TH.has(th);
+      document.documentElement.setAttribute("data-nks-hdr-tone", isLightHdrNow ? "light" : "dark");
+      const metaSb = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+      if (metaSb) metaSb.setAttribute("content", isLightHdrNow ? "default" : "black");
       const hex = tcMap[th] || tcMap.off;
       const metaTc = document.querySelector('meta[name="theme-color"]');
       if (metaTc) metaTc.setAttribute("content", hex);
@@ -6592,7 +5735,7 @@
           const usePearlCr = (isLightSeasonTh && !isDarkSite);
           const _pickBanIco = (k, def1, pk) => {
             const v = ["1", "2", "3"].includes(String(rt[pk] || "")) ? String(rt[pk]) : "1";
-            return v === "1" ? `images/${def1}?v=12.69` : `images/icon-${k}-${v}.webp?v=12.69`;
+            return v === "1" ? `images/${def1}?v=12.70` : `images/icon-${k}-${v}.webp?v=12.70`;
           };
           const crSrc = isMawlidTh
             ? _pickBanIco("mawlid", "icon-mawlid-3d.webp", "mawlidIconStyle")
@@ -6604,7 +5747,7 @@
                   ? _pickBanIco("isra", "icon-isra-3d.webp", "israIconStyle")
                   : (isShabanTh
                     ? _pickBanIco("shaban", "icon-shaban-3d.webp", "shabanIconStyle")
-                    : (usePearlCr ? "images/ramadan-crescent-karem-pearl.webp?v=12.69" : "images/ramadan-crescent-karem-gold.webp?v=12.69")))));
+                    : (usePearlCr ? "images/ramadan-crescent-karem-pearl.webp?v=12.70" : "images/ramadan-crescent-karem-gold.webp?v=12.70")))));
           if (crEl.getAttribute("src") !== crSrc) crEl.setAttribute("src", crSrc);
         }
       }
@@ -6736,8 +5879,8 @@
         const cPref = capPrefixMap[th] || capPrefixMap.navy_royal;
         const capL = document.getElementById("ram-sb-cap-l");
         const capR = document.getElementById("ram-sb-cap-r");
-        const srcL = `${cPref}-l.webp?v=12.69`;
-        const srcR = `${cPref}-r.webp?v=12.69`;
+        const srcL = `${cPref}-l.webp?v=12.70`;
+        const srcR = `${cPref}-r.webp?v=12.70`;
         if (capL && capL.getAttribute("src") !== srcL) capL.setAttribute("src", srcL);
         if (capR && capR.getAttribute("src") !== srcR) capR.setAttribute("src", srcR);
       }
@@ -6753,32 +5896,32 @@
       const mobSz = ["normal", "small", "hidden"].includes(String(effRt.mobileLanternSize || "")) ? String(effRt.mobileLanternSize) : "normal";
       let srcs;
       if (effTh.startsWith("national_17mai")) {
-        srcs = ["images/orn-17mai-1.webp?v=12.69", "images/orn-17mai-2.webp?v=12.69", "images/orn-17mai-1.webp?v=12.69", "images/orn-17mai-2.webp?v=12.69"];
+        srcs = ["images/orn-17mai-1.webp?v=12.70", "images/orn-17mai-2.webp?v=12.70", "images/orn-17mai-1.webp?v=12.70", "images/orn-17mai-2.webp?v=12.70"];
       } else if (effTh === "nordlys_winter") {
-        srcs = ["images/orn-nordlys-1.webp?v=12.69", "images/orn-nordlys-2.webp?v=12.69", "images/orn-nordlys-1.webp?v=12.69", "images/orn-nordlys-2.webp?v=12.69"];
+        srcs = ["images/orn-nordlys-1.webp?v=12.70", "images/orn-nordlys-2.webp?v=12.70", "images/orn-nordlys-1.webp?v=12.70", "images/orn-nordlys-2.webp?v=12.70"];
       } else if (effTh.startsWith("new_year_")) {
-        srcs = ["images/orn-newyear-1.webp?v=12.69", "images/orn-newyear-2.webp?v=12.69", "images/orn-newyear-1.webp?v=12.69", "images/orn-newyear-2.webp?v=12.69"];
+        srcs = ["images/orn-newyear-1.webp?v=12.70", "images/orn-newyear-2.webp?v=12.70", "images/orn-newyear-1.webp?v=12.70", "images/orn-newyear-2.webp?v=12.70"];
       } else if (effTh.startsWith("isra_")) {
-        srcs = ["images/orn-isra-1.webp?v=12.69", "images/orn-isra-2.webp?v=12.69", "images/orn-isra-1.webp?v=12.69", "images/orn-isra-2.webp?v=12.69"];
+        srcs = ["images/orn-isra-1.webp?v=12.70", "images/orn-isra-2.webp?v=12.70", "images/orn-isra-1.webp?v=12.70", "images/orn-isra-2.webp?v=12.70"];
       } else if (effTh.startsWith("shaban_")) {
-        srcs = ["images/orn-shaban-1.webp?v=12.69", "images/orn-shaban-2.webp?v=12.69", "images/orn-shaban-1.webp?v=12.69", "images/orn-shaban-2.webp?v=12.69"];
+        srcs = ["images/orn-shaban-1.webp?v=12.70", "images/orn-shaban-2.webp?v=12.70", "images/orn-shaban-1.webp?v=12.70", "images/orn-shaban-2.webp?v=12.70"];
       } else if (effTh.startsWith("mawlid_")) {
-        srcs = ["images/orn-mawlid-1.webp?v=12.69", "images/orn-mawlid-2.webp?v=12.69", "images/orn-mawlid-1.webp?v=12.69", "images/orn-mawlid-2.webp?v=12.69"];
+        srcs = ["images/orn-mawlid-1.webp?v=12.70", "images/orn-mawlid-2.webp?v=12.70", "images/orn-mawlid-1.webp?v=12.70", "images/orn-mawlid-2.webp?v=12.70"];
       } else if (effTh.startsWith("eid_adha_")) {
-        srcs = ["images/orn-adha-1.webp?v=12.69", "images/orn-adha-2.webp?v=12.69", "images/orn-adha-1.webp?v=12.69", "images/orn-adha-2.webp?v=12.69"];
+        srcs = ["images/orn-adha-1.webp?v=12.70", "images/orn-adha-2.webp?v=12.70", "images/orn-adha-1.webp?v=12.70", "images/orn-adha-2.webp?v=12.70"];
       } else if (effTh.startsWith("ashura_")) {
-        srcs = ["images/orn-ashura-1.webp?v=12.69", "images/orn-ashura-2.webp?v=12.69", "images/orn-ashura-1.webp?v=12.69", "images/orn-ashura-2.webp?v=12.69"];
+        srcs = ["images/orn-ashura-1.webp?v=12.70", "images/orn-ashura-2.webp?v=12.70", "images/orn-ashura-1.webp?v=12.70", "images/orn-ashura-2.webp?v=12.70"];
       } else if (effTh.startsWith("hijri_")) {
-        srcs = ["images/orn-hijri-1.webp?v=12.69", "images/orn-hijri-2.webp?v=12.69", "images/orn-hijri-1.webp?v=12.69", "images/orn-hijri-2.webp?v=12.69"];
+        srcs = ["images/orn-hijri-1.webp?v=12.70", "images/orn-hijri-2.webp?v=12.70", "images/orn-hijri-1.webp?v=12.70", "images/orn-hijri-2.webp?v=12.70"];
       } else if (effTh.startsWith("eid_")) {
         const est = ["mix", "1", "2", "3", "4"].includes(String(effRt.eidOrnamentStyle || "")) ? String(effRt.eidOrnamentStyle) : "mix";
         srcs = est === "mix"
-          ? ["images/eid-ornament-1.webp?v=12.69", "images/eid-ornament-2.webp?v=12.69", "images/eid-ornament-4.webp?v=12.69", "images/eid-ornament-3.webp?v=12.69"]
-          : [`images/eid-ornament-${est}.webp?v=12.69`, `images/eid-ornament-${est}.webp?v=12.69`, `images/eid-ornament-${est}.webp?v=12.69`, `images/eid-ornament-${est}.webp?v=12.69`];
+          ? ["images/eid-ornament-1.webp?v=12.70", "images/eid-ornament-2.webp?v=12.70", "images/eid-ornament-4.webp?v=12.70", "images/eid-ornament-3.webp?v=12.70"]
+          : [`images/eid-ornament-${est}.webp?v=12.70`, `images/eid-ornament-${est}.webp?v=12.70`, `images/eid-ornament-${est}.webp?v=12.70`, `images/eid-ornament-${est}.webp?v=12.70`];
       } else {
         const rst = ["mix", "1", "2"].includes(String(effRt.ramadanLanternStyle || "")) ? String(effRt.ramadanLanternStyle) : "mix";
-        const g1 = "images/ramadan-lantern-gold-1.webp?v=12.69";
-        const g2 = "images/ramadan-lantern-gold-2.webp?v=12.69";
+        const g1 = "images/ramadan-lantern-gold-1.webp?v=12.70";
+        const g2 = "images/ramadan-lantern-gold-2.webp?v=12.70";
         srcs = rst === "1" ? [g1, g1, g1, g1] : (rst === "2" ? [g2, g2, g2, g2] : [g1, g2, g1, g2]);
       }
       spoWrapEl.classList.toggle("nks-init-hidden", !showO);
@@ -6828,7 +5971,7 @@
         if (dateIso) {
           acts.push(`<button type="button" class="epb-act-btn" id="btn-eid-prayer-ics">📅 ${U.escapeHtml(eu.ics)}</button>`);
         }
-        acts.push(`<button type="button" class="epb-act-btn is-wa" id="btn-eid-prayer-wa"><img src="images/icon-whatsapp.png?v=12.69" alt="" width="15" height="15" /> ${U.escapeHtml(eu.wa)}</button>`);
+        acts.push(`<button type="button" class="epb-act-btn is-wa" id="btn-eid-prayer-wa"><img src="images/icon-whatsapp.png?v=12.70" alt="" width="15" height="15" /> ${U.escapeHtml(eu.wa)}</button>`);
         parts.push(`<span class="epb-actions">${acts.join("")}</span>`);
         epInner.innerHTML = parts.join("");
 
@@ -6894,7 +6037,7 @@
       const activeThNow = resolveActiveRamadanSiteTheme(rt);
       const autoIc = (rt.autoSyncIconWithTheme === true && activeThNow !== "off" && THEME_DEFAULT_ICON_MAP[activeThNow]) ? THEME_DEFAULT_ICON_MAP[activeThNow] : "";
       const icNum = autoIc || (["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].includes(String(rt.iconStyle || "")) ? String(rt.iconStyle) : "3");
-      const wantSrc = `images/ramadan-icon-${icNum}.webp?v=12.69`;
+      const wantSrc = `images/ramadan-icon-${icNum}.webp?v=12.70`;
       if (icoImg.getAttribute("src") !== wantSrc) icoImg.setAttribute("src", wantSrc);
     }
     const rlNow = RAMADAN_LIVE_9[currentLang] || RAMADAN_LIVE_9.nb;
@@ -6979,7 +6122,7 @@
   }
 
   function ensureRamadanModule() {
-    return ensureAppModule("ramadan", "js/mod-ramadan.js?v=12.69", () => !!window.__NKS_MOD_RAMADAN);
+    return ensureAppModule("ramadan", "js/mod-ramadan.js?v=12.70", () => !!window.__NKS_MOD_RAMADAN);
   }
 
   function renderRamadanPlanModal() {
@@ -7195,7 +6338,7 @@
     }
     const body = document.getElementById("quran-reader-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji(getQuranUi().modalTitle));
-    ensureAppModule("quran", "js/mod-quran-reader.js?v=12.69", () => !!window.__NKS_MOD_QURAN).then((ok) => {
+    ensureAppModule("quran", "js/mod-quran-reader.js?v=12.70", () => !!window.__NKS_MOD_QURAN).then((ok) => {
       const m = document.getElementById("modal-quran-reader");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_QURAN.render();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -7282,7 +6425,7 @@
       window.__NKS_MOD_MOSQUE.shareWhatsApp();
       return;
     }
-    ensureAppModule("mosque", "js/mod-mosque.js?v=12.69", () => !!window.__NKS_MOD_MOSQUE).then((ok) => {
+    Promise.all([(typeof window.NKS_ENSURE_DEFAULTS_SEED === "function" ? window.NKS_ENSURE_DEFAULTS_SEED() : Promise.resolve(true)), ensureAppModule("mosque", "js/mod-mosque.js?v=12.70", () => !!window.__NKS_MOD_MOSQUE)]).then((r) => Boolean(r[1])).then((ok) => {
       if (ok) window.__NKS_MOD_MOSQUE.shareWhatsApp();
     });
   }
@@ -7292,7 +6435,7 @@
     }
     const body = document.getElementById("mosque-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji(U.tMain("mosqueModalTitle")));
-    ensureAppModule("mosque", "js/mod-mosque.js?v=12.69", () => !!window.__NKS_MOD_MOSQUE).then((ok) => {
+    Promise.all([(typeof window.NKS_ENSURE_DEFAULTS_SEED === "function" ? window.NKS_ENSURE_DEFAULTS_SEED() : Promise.resolve(true)), ensureAppModule("mosque", "js/mod-mosque.js?v=12.70", () => !!window.__NKS_MOD_MOSQUE)]).then((r) => Boolean(r[1])).then((ok) => {
       const m = document.getElementById("modal-mosque");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_MOSQUE.render();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -7366,7 +6509,7 @@
     }
   }
   function ensureBoardAboutModule() {
-    return ensureAppModule("board_about", "js/mod-board-about.js?v=12.69", () => !!window.__NKS_MOD_BOARD_ABOUT);
+    return Promise.all([(typeof window.NKS_ENSURE_DEFAULTS_SEED === "function" ? window.NKS_ENSURE_DEFAULTS_SEED() : Promise.resolve(true)), ensureAppModule("board_about", "js/mod-board-about.js?v=12.70", () => !!window.__NKS_MOD_BOARD_ABOUT)]).then((r) => Boolean(r[1]));
   }
   function renderBoardModal() {
     if (window.__NKS_MOD_BOARD_ABOUT) { window.__NKS_MOD_BOARD_ABOUT.renderBoardModal(); return; }
@@ -7416,7 +6559,7 @@
     }
     const body = document.getElementById("membership-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji(U.tMain("memModalTitle")));
-    ensureAppModule("mem_donate", "js/mod-membership-donate.js?v=12.69", () => !!window.__NKS_MOD_MEM_DONATE).then((ok) => {
+    Promise.all([(typeof window.NKS_ENSURE_DEFAULTS_SEED === "function" ? window.NKS_ENSURE_DEFAULTS_SEED() : Promise.resolve(true)), ensureAppModule("mem_donate", "js/mod-membership-donate.js?v=12.70", () => !!window.__NKS_MOD_MEM_DONATE)]).then((r) => Boolean(r[1])).then((ok) => {
       const m = document.getElementById("modal-membership");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_MEM_DONATE.renderMembership();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -7514,10 +6657,10 @@
     if (isEncModuleReady(modKey)) return Promise.resolve(true);
     if (_encModPromises[modKey]) return _encModPromises[modKey];
     const fileMap = {
-      core: "js/encyclopedia-data.js?v=12.69",
-      dialogue: "js/encyclopedia-dialogue.js?v=12.69",
-      science: "js/encyclopedia-miracles-science.js?v=12.69",
-      lang: "js/encyclopedia-miracles-lang.js?v=12.69"
+      core: "js/encyclopedia-data.js?v=12.70",
+      dialogue: "js/encyclopedia-dialogue.js?v=12.70",
+      science: "js/encyclopedia-miracles-science.js?v=12.70",
+      lang: "js/encyclopedia-miracles-lang.js?v=12.70"
     };
     const src = fileMap[modKey];
     if (!src) return Promise.resolve(true);
@@ -7602,7 +6745,7 @@
     if (_igLoadPromise) return _igLoadPromise;
     _igLoadPromise = new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "js/interactive-guides.js?v=12.69";
+      s.src = "js/interactive-guides.js?v=12.70";
       s.onload = () => {
         const ok = !!(window.NKS_INTERACTIVE_GUIDES && window.NKS_INTERACTIVE_GUIDES.renderInto);
         if (!ok) _igLoadPromise = null;
@@ -7642,9 +6785,9 @@
           <p>${U.escapeHtml(fb.s)}</p>
         </div>
         <div class="ig-hub-grid">
-          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=12.69" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
-          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=12.69" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
-          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=12.69" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
+          ${showI ? `<button type="button" class="ig-hub-card" data-ig-open="islam"><img src="images/guides/islam-welcome.webp?v=12.70" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("faith")} <span>${U.escapeHtml(stripLeadingEmoji(fb.i))}</span></strong><span>${U.escapeHtml(fb.is)}</span></div></button>` : ""}
+          ${showW ? `<button type="button" class="ig-hub-card" data-ig-open="wudu"><img src="images/guides/wudu-1-hands.webp?v=12.70" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("wudu")} <span>${U.escapeHtml(stripLeadingEmoji(fb.w))}</span></strong><span>${U.escapeHtml(fb.ws)}</span></div></button>` : ""}
+          ${showP ? `<button type="button" class="ig-hub-card" data-ig-open="prayer"><img src="images/guides/prayer-1-takbir.webp?v=12.70" alt="" loading="lazy" width="320" height="180" /><div class="ig-hub-card-body"><strong class="ig-card-title-row">${nksIcoImg("kaaba")} <span>${U.escapeHtml(stripLeadingEmoji(fb.p))}</span></strong><span>${U.escapeHtml(fb.ps)}</span></div></button>` : ""}
         </div>
       </div>`;
   }
@@ -7686,7 +6829,7 @@
     }
     const body = document.getElementById("donate-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji(U.tMain("donateModalTitle")));
-    ensureAppModule("mem_donate", "js/mod-membership-donate.js?v=12.69", () => !!window.__NKS_MOD_MEM_DONATE).then((ok) => {
+    Promise.all([(typeof window.NKS_ENSURE_DEFAULTS_SEED === "function" ? window.NKS_ENSURE_DEFAULTS_SEED() : Promise.resolve(true)), ensureAppModule("mem_donate", "js/mod-membership-donate.js?v=12.70", () => !!window.__NKS_MOD_MEM_DONATE)]).then((r) => Boolean(r[1])).then((ok) => {
       const m = document.getElementById("modal-donate");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_MEM_DONATE.renderDonate();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -7862,7 +7005,7 @@
 
 
   function ensureEncUiModule() {
-    return ensureAppModule("enc_ui", "js/mod-encyclopedia.js?v=12.69", () => !!window.__NKS_MOD_ENC);
+    return ensureAppModule("enc_ui", "js/mod-encyclopedia.js?v=12.70", () => !!window.__NKS_MOD_ENC);
   }
 
   function renderEncyclopediaModal() {
@@ -7891,7 +7034,7 @@
     }
     const body = document.getElementById("harstad-guide-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).guide));
-    ensureAppModule("harstad", "js/mod-harstad-guide.js?v=12.69", () => !!window.__NKS_MOD_HARSTAD).then((ok) => {
+    Promise.all([(typeof window.NKS_ENSURE_DEFAULTS_SEED === "function" ? window.NKS_ENSURE_DEFAULTS_SEED() : Promise.resolve(true)), ensureAppModule("harstad", "js/mod-harstad-guide.js?v=12.70", () => !!window.__NKS_MOD_HARSTAD)]).then((r) => Boolean(r[1])).then((ok) => {
       const m = document.getElementById("modal-harstad-guide");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_HARSTAD.render();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -7906,7 +7049,7 @@
     }
     const body = document.getElementById("janazah-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).janazah));
-    ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=12.69", () => !!window.__NKS_MOD_CONTACT_JANAZAH).then((ok) => {
+    ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=12.70", () => !!window.__NKS_MOD_CONTACT_JANAZAH).then((ok) => {
       const m = document.getElementById("modal-janazah");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_CONTACT_JANAZAH.renderJanazah();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -7986,7 +7129,7 @@
     if (eEl) eEl.textContent = ui.east;
     if (wEl) wEl.textContent = ui.west;
     if (aEl) aEl.textContent = `${c.altDeg >= 0 ? "+" : ""}${c.altDeg.toFixed(1)}° · 68.8° N`;
-    if (mEl) mEl.innerHTML = `<img src="images/moon-phase-${c.phaseIdx}.webp?v=12.69" class="pcs-moon-photo" alt="" width="20" height="20" loading="lazy" decoding="async" /><bdi dir="ltr" class="nks-ltr-iso">${c.illumPct}%</bdi>`;
+    if (mEl) mEl.innerHTML = `<img src="images/moon-phase-${c.phaseIdx}.webp?v=12.70" class="pcs-moon-photo" alt="" width="20" height="20" loading="lazy" decoding="async" /><bdi dir="ltr" class="nks-ltr-iso">${c.illumPct}%</bdi>`;
 
     // Graduated Andalusian Brass Protractor & Arctic Fjord Solar Observatory (NO astrolabe — clean open center)
     const cx = 160;
@@ -8061,7 +7204,7 @@
       <line x1="8" y1="116" x2="312" y2="116" stroke="var(--nks-arc-horizon, rgba(255,243,196,0.7))" stroke-width="1.5"/>
       <path d="M 24 116 Q 160 148 296 116" fill="none" stroke="var(--nks-arc-tick, rgba(255,240,191,0.45))" stroke-width="1.2" stroke-dasharray="4 3"/>
       <text x="160" y="143" text-anchor="middle" fill="var(--nks-arc-text, rgba(255,240,191,0.8))" font-size="7.4" font-weight="700">${polarTxt}</text>
-      <image href="images/sun-3d-gold.webp?v=12.69" class="${sunCls}" x="${(sunX - sunSz / 2).toFixed(1)}" y="${(sunY - sunSz / 2).toFixed(1)}" width="${sunSz}" height="${sunSz}" opacity="${sunOp}" preserveAspectRatio="xMidYMid meet" />
+      <image href="images/sun-3d-gold.webp?v=12.70" class="${sunCls}" x="${(sunX - sunSz / 2).toFixed(1)}" y="${(sunY - sunSz / 2).toFixed(1)}" width="${sunSz}" height="${sunSz}" opacity="${sunOp}" preserveAspectRatio="xMidYMid meet" />
     </svg>`;
   }
 
@@ -8071,7 +7214,7 @@
     const tvLbl = document.getElementById("lbl-open-mosque-tv");
     if (tvLbl) tvLbl.textContent = MOSQUE_TV_BTN_9[currentLang] || MOSQUE_TV_BTN_9.nb;
 
-    // v12.69 Mobile Battery & GPU Guard: Pause off-screen continuous animations automatically
+    // v12.70 Mobile Battery & GPU Guard: Pause off-screen continuous animations automatically
     if (typeof IntersectionObserver === "function" && !window.__nksAnimIoBound) {
       window.__nksAnimIoBound = true;
       const animTargets = [
@@ -8113,7 +7256,7 @@
     }
     const body = document.getElementById("astronomy-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml();
-    ensureAppModule("astronomy", "js/mod-astronomy.js?v=12.69", () => !!window.__NKS_MOD_ASTRONOMY).then((ok) => {
+    ensureAppModule("astronomy", "js/mod-astronomy.js?v=12.70", () => !!window.__NKS_MOD_ASTRONOMY).then((ok) => {
       const m = document.getElementById("modal-astronomy");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_ASTRONOMY.renderModal();
     });
@@ -8286,7 +7429,7 @@
     const hasIslamicOccCard = isHijriCardActive || isIsraCardActive || isShabanCardActive || isMawlidCardActive || isAshuraCardActive || isAdhaCardActive || isEidFitrCardActive || isNordlysCardActive;
     const _pickOccIco = (k, def1, prefKey) => {
       const v = ["1", "2", "3"].includes(String(rt[prefKey] || "")) ? String(rt[prefKey]) : "1";
-      return v === "1" ? `images/${def1}?v=12.69` : `images/icon-${k}-${v}.webp?v=12.69`;
+      return v === "1" ? `images/${def1}?v=12.70` : `images/icon-${k}-${v}.webp?v=12.70`;
     };
     const chosenIconSrc = isNordlysCardActive
       ? _pickOccIco("nordlys", "icon-nordlys-3d.webp", "nordlysIconStyle")
@@ -8304,7 +7447,7 @@
                 ? _pickOccIco("shaban", "icon-shaban-3d.webp", "shabanIconStyle")
                 : (isHijriCardActive
                   ? _pickOccIco("hijri", "icon-hijri-3d.webp", "hijriIconStyle")
-                  : (isMai ? `images/icon-17mai-${maiIco}.webp?v=12.69` : `images/icon-newyear-${nyIco}.webp?v=12.69`))))))));
+                  : (isMai ? `images/icon-17mai-${maiIco}.webp?v=12.70` : `images/icon-newyear-${nyIco}.webp?v=12.70`))))))));
     const occKey = isNordlysCardActive ? "nordlys_winter" : (isMawlidCardActive ? "mawlid_nabi" : (isAshuraCardActive ? "ashura_day" : ((isAdhaCardActive || isEidFitrCardActive) ? "eid" : (isIsraCardActive ? "isra_miraj" : (isShabanCardActive ? "mid_shaban" : (isHijriCardActive ? "hijri_new_year" : (isMai ? "national_17mai" : "new_year")))))));
     _activeCivicOccKey = (activeCivic || hasIslamicOccCard) ? occKey : "";
 
@@ -8365,8 +7508,8 @@
     ban.style.removeProperty("margin");
     ban.innerHTML = `
       <div class="ram-sb-bg-clip" aria-hidden="true">
-        <img src="${capPrefix}-l.webp?v=12.69" class="ram-sb-cap is-left civic-photo-cap" alt="" width="340" height="200" loading="lazy" decoding="async" />
-        <img src="${capPrefix}-r.webp?v=12.69" class="ram-sb-cap is-right civic-photo-cap" alt="" width="340" height="200" loading="lazy" decoding="async" />
+        <img src="${capPrefix}-l.webp?v=12.70" class="ram-sb-cap is-left civic-photo-cap" alt="" width="340" height="200" loading="lazy" decoding="async" />
+        <img src="${capPrefix}-r.webp?v=12.70" class="ram-sb-cap is-right civic-photo-cap" alt="" width="340" height="200" loading="lazy" decoding="async" />
       </div>
       <div class="container ram-site-banner-inner">
         <div class="ram-sb-center civic-sb-center">
@@ -8481,7 +7624,7 @@
     }
     const body = document.getElementById("mosque-tv-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml();
-    ensureAppModule("mosqueTv", "js/mod-mosque-tv.js?v=12.69", () => !!window.__NKS_MOD_MOSQUE_TV).then((ok) => {
+    ensureAppModule("mosqueTv", "js/mod-mosque-tv.js?v=12.70", () => !!window.__NKS_MOD_MOSQUE_TV).then((ok) => {
       const m = document.getElementById("modal-mosque-tv");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_MOSQUE_TV.renderModal();
     });
@@ -8493,7 +7636,7 @@
     }
     const body = document.getElementById("zakat-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji((COMMUNITY_TOOLS_NAV[currentLang] || COMMUNITY_TOOLS_NAV.nb).zakat));
-    ensureAppModule("zakat", "js/mod-zakat.js?v=12.69", () => !!window.__NKS_MOD_ZAKAT).then((ok) => {
+    ensureAppModule("zakat", "js/mod-zakat.js?v=12.70", () => !!window.__NKS_MOD_ZAKAT).then((ok) => {
       const m = document.getElementById("modal-zakat");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_ZAKAT.render();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -8533,7 +7676,7 @@
     }
     const body = document.getElementById("contact-modal-body");
     if (body) body.innerHTML = buildEncyclopediaSkeletonHtml(stripLeadingEmoji(U.tMain("contactModalTitle")));
-    ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=12.69", () => !!window.__NKS_MOD_CONTACT_JANAZAH).then((ok) => {
+    ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=12.70", () => !!window.__NKS_MOD_CONTACT_JANAZAH).then((ok) => {
       const m = document.getElementById("modal-contact");
       if (ok && m && m.classList.contains("open")) window.__NKS_MOD_CONTACT_JANAZAH.renderContact();
       else if (!ok && body) body.innerHTML = `<div class="alert-box alert-warn">${U.escapeHtml((ENC_LOAD_ERR_9[currentLang] || ENC_LOAD_ERR_9.nb).enc)}</div>`;
@@ -8755,7 +7898,7 @@
       syncThemeColorMeta();
       document.documentElement.setAttribute("data-theme-pref", cleanPref);
       if (themeToggleBtn) {
-        const _tIco = darkOn ? "images/icon-ui-sun-3d.webp?v=12.69" : "images/icon-ui-moon-3d.webp?v=12.69"; themeToggleBtn.innerHTML = `<img src="${_tIco}" class="nks-ico-3d-ui is-theme-ico" alt="" width="22" height="22" decoding="async" />`;
+        const _tIco = darkOn ? "images/icon-ui-sun-3d.webp?v=12.70" : "images/icon-ui-moon-3d.webp?v=12.70"; themeToggleBtn.innerHTML = `<img src="${_tIco}" class="nks-ico-3d-ui is-theme-ico" alt="" width="22" height="22" decoding="async" />`;
         themeToggleBtn.setAttribute("aria-pressed", darkOn ? "true" : "false");
         const tm9 = THEME_TOGGLE_9[currentLang] || THEME_TOGGLE_9.nb;
         const lbl = cleanPref === "auto" ? tm9.auto : (cleanPref === "dark" ? tm9.toDark : tm9.toLight);
@@ -9022,7 +8165,7 @@
     if (holPrint) holPrint.addEventListener("click", () => {
       const body = document.getElementById("holidays-modal-body");
       if (body && body.dataset.printHtml) {
-        printOrMobilePdf(body.dataset.printHtml, "NKS-Harstad-Holidays.pdf", stripLeadingEmoji((HOLIDAYS_UI[currentLang] || HOLIDAYS_UI.nb).modalTitle), { directUrl: `${getSiteOriginUrl()}?open=holidays` });
+        printOrMobilePdf(body.dataset.printHtml, "NKS-Harstad-Holidays.pdf", stripLeadingEmoji(getHolidaysUi().modalTitle), { directUrl: `${getSiteOriginUrl()}?open=holidays` });
       }
     });
 
@@ -9175,7 +8318,7 @@
     if (holPdf) holPdf.addEventListener("click", () => {
       const body = document.getElementById("holidays-modal-body");
       if (body && body.dataset.printHtml) {
-        printOrMobilePdf(body.dataset.printHtml, "NKS-Harstad-Holidays.pdf", stripLeadingEmoji((HOLIDAYS_UI[currentLang] || HOLIDAYS_UI.nb).modalTitle), { directUrl: `${getSiteOriginUrl()}?open=holidays`, forcePdf: true });
+        printOrMobilePdf(body.dataset.printHtml, "NKS-Harstad-Holidays.pdf", stripLeadingEmoji(getHolidaysUi().modalTitle), { directUrl: `${getSiteOriginUrl()}?open=holidays`, forcePdf: true });
       }
     });
     const encPdf = document.getElementById("btn-pdf-encyclopedia");
@@ -9782,7 +8925,7 @@
       if (img.dataset.fbApplied === "1") return;
       img.dataset.fbApplied = "1";
       img.classList.add("is-fallback-img");
-      img.src = "images/logo-main.png?v=12.69";
+      img.src = "images/logo-main.png?v=12.70";
     }, true);
 
     // Responsive Quran book spread adaptation when rotating phone/tablet (Portrait <-> Landscape)
@@ -10098,7 +9241,7 @@
     getGalleryMode: () => galleryMode,
     getGalleryCat: () => galleryCat,
     getSortedNews, buildNewsCardHtml, safeImg, getVerbatimKnightName,
-    getQuranUi, HOLIDAYS_UI, ANNUAL_ARCHIVE_FOOTER_9,
+    getQuranUi, HOLIDAYS_UI: HOLIDAY_BAR_UI_9, ANNUAL_ARCHIVE_FOOTER_9,
     openQuranSchoolContact: () => {
       contactActiveTab = "message";
       contactPreselectSubIdx = 1;
@@ -10189,7 +9332,7 @@
     window.NKS_DOWNLOAD_RAMADAN_ICS = () => ensureRamadanModule().then((ok) => { if (ok && typeof window.__NKS_MOD_RAMADAN.downloadIcs === "function") window.__NKS_MOD_RAMADAN.downloadIcs(); });
     window.NKS_DOWNLOAD_RAMADAN_PDF = (lblId) => ensureRamadanModule().then((ok) => { if (ok) return window.__NKS_MOD_RAMADAN.downloadPdf(lblId); });
   
-  // v12.69 Phase 2: 9-Language Offline / Reconnect Status Guard (Weak-Network Resilience)
+  // v12.70 Phase 2: 9-Language Offline / Reconnect Status Guard (Weak-Network Resilience)
   const NKS_NET_UI_9 = {
     nb: { off: "📡 Ingen internettforbindelse — viser lagret innhold lokalt.", on: "✅ Tilkoblingen er tilbake! Oppdaterer data..." },
     en: { off: "📡 Offline mode — showing cached local content.", on: "✅ Back online! Refreshing live data..." },
@@ -10215,23 +9358,25 @@
   }
 
   window.NKS_ENSURE_BYLAWS = ensureBylawsLoaded;
-  window.NKS_ENSURE_CONTACT_JANAZAH = () => ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=12.69", () => !!window.__NKS_MOD_CONTACT_JANAZAH);
-  window.NKS_ENSURE_ZAKAT = () => ensureAppModule("zakat", "js/mod-zakat.js?v=12.69", () => !!window.__NKS_MOD_ZAKAT);
-  window.NKS_ENSURE_MEM_DONATE = () => ensureAppModule("mem_donate", "js/mod-membership-donate.js?v=12.69", () => !!window.__NKS_MOD_MEM_DONATE);
-    window.NKS_ENSURE_HARSTAD_GUIDE = () => ensureAppModule("harstad", "js/mod-harstad-guide.js?v=12.69", () => !!window.__NKS_MOD_HARSTAD);
+  window.NKS_ENSURE_CONTACT_JANAZAH = () => ensureAppModule("contact_janazah", "js/mod-contact-janazah.js?v=12.70", () => !!window.__NKS_MOD_CONTACT_JANAZAH);
+  window.NKS_ENSURE_ZAKAT = () => ensureAppModule("zakat", "js/mod-zakat.js?v=12.70", () => !!window.__NKS_MOD_ZAKAT);
+  window.NKS_ENSURE_MEM_DONATE = () => Promise.all([(typeof window.NKS_ENSURE_DEFAULTS_SEED === "function" ? window.NKS_ENSURE_DEFAULTS_SEED() : Promise.resolve(true)), ensureAppModule("mem_donate", "js/mod-membership-donate.js?v=12.70", () => !!window.__NKS_MOD_MEM_DONATE)]).then((r) => Boolean(r[1]));
+    window.NKS_ENSURE_HARSTAD_GUIDE = () => ensureAppModule("harstad", "js/mod-harstad-guide.js?v=12.70", () => !!window.__NKS_MOD_HARSTAD);
+  window.NKS_ENSURE_FUEL_DEALS = ensureFuelDealsModule;
+  window.NKS_ENSURE_HOLIDAYS = ensureHolidaysModule;
   window.NKS_GET_CMS_CATALOG = function (lang) {
     const l = lang || currentLang;
     const hgCat = (window.__NKS_MOD_HARSTAD && typeof window.__NKS_MOD_HARSTAD.getCatalog === "function")
       ? window.__NKS_MOD_HARSTAD.getCatalog(l)
       : { harstadGuide: {}, egenberedskap: {}, leisureBuiltins: [] };
     return {
-      dealsUi: DEALS_UI[l] || DEALS_UI.nb,
-      weeklyStores: WEEKLY_DEAL_STORES,
+      dealsUi: getDealsUi(l),
+      weeklyStores: (window.__NKS_MOD_FUEL_DEALS && window.__NKS_MOD_FUEL_DEALS.WEEKLY_DEAL_STORES) || WEEKLY_DEAL_STORES_META,
       harstadGuide: hgCat.harstadGuide,
       egenberedskap: hgCat.egenberedskap,
       leisureBuiltins: hgCat.leisureBuiltins,
-      fuelUi: FUEL_UI[l] || FUEL_UI.nb,
-      holidaysUi: HOLIDAYS_UI[l] || HOLIDAYS_UI.nb,
+      fuelUi: getFuelUi(l),
+      holidaysUi: getHolidaysUi(l),
       greetingsUi: GREETINGS_UI[l] || GREETINGS_UI.nb
     };
   };

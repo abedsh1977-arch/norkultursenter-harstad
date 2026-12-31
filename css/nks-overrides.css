@@ -2002,7 +2002,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 
 
 /* ==========================================================================
-   v12.69 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
+   v12.70 PRINCIPAL CASCADE-LAYER FIX (INSIDE @layer nks-overrides!)
    1. Desktop Quick-Icons placed cleanly inside .hero-right-col below #wisdom-card
    2. Enlarged Mobile Quick-Icons (56px), inline button icons (20px) & 2-col layout
    3. Greeting Studio Mobile Fix (flex-wrap, 3-col cards, fullscreen btn below frame)
@@ -2262,7 +2262,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.69 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
+/* v12.70 Currency & Fuel Utility Bar nested cleanly beneath #section-quick-icons */
 .nks-utility-strip-wrap.is-in-hero-col {
   width: 100% !important;
   padding: 6px 0 0 !important;
@@ -2297,7 +2297,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
   }
 }
 
-/* v12.69 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
+/* v12.70 Public Strict-CSP Utility Classes (enables style-src-attr 'none'!) */
 .nks-prose-block{font-size:0.95rem;line-height:1.8;text-align:start}
 .nks-mp-isl{background:#ecfdf5;font-weight:800}
 .nks-mp-fri{background:#fdf6e7;font-weight:800}
@@ -2606,7 +2606,7 @@ body{font-size:15px!important;-webkit-font-smoothing:antialiased;text-rendering:
 @keyframes nksDuaFadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 
 @layer nks-overrides {
-/* v12.69 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
+/* v12.70 Phase 1: WCAG 2.2 AA/AAA Dark-Mode .nks-p-* Fixes, ::placeholder Contrast & Mobile Scroller Cues */
 html[data-theme="dark"] .nks-p-161 {
   background: linear-gradient(145deg, #132d48 0%, #0f243b 100%) !important;
   border-color: #e3b963 !important;
@@ -2655,7 +2655,7 @@ html[data-theme="dark"] textarea::placeholder {
   }
 }
 
-/* v12.69 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
+/* v12.70 Greeting Card Print Size Chooser Dialog (Light + Dark WCAG 2.2 AAA) */
 .nks-print-size-dlg { max-width: 440px; }
 .nks-ps-sub { margin: 2px 0 12px; font-size: 0.84rem; color: #475569; text-align: center; }
 .nks-ps-thumb-row { display: flex; justify-content: center; margin-bottom: 12px; }
@@ -2676,7 +2676,7 @@ html[data-theme="dark"] .nks-ps-opt-copy strong { color: var(--dk-acc, #f6dc9b) 
 html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc) !important; }
 
 /* ==========================================================================
-   v12.69 LUXURY 3D METALLIC HOMEPAGE UI ICONS, 3D WEATHER & STUDIO EMBLEM PICKER
+   v12.70 LUXURY 3D METALLIC HOMEPAGE UI ICONS, 3D WEATHER & STUDIO EMBLEM PICKER
      ========================================================================== */
   .nks-ico-3d-ui {
     display: inline-block !important;
@@ -2729,7 +2729,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
 }
 
 
-/* v12.69 Gold Metallic Bezel on Realistic Moon Phase + Inline Weather Chip SVGs + Unified PNG Button Flex */
+/* v12.70 Gold Metallic Bezel on Realistic Moon Phase + Inline Weather Chip SVGs + Unified PNG Button Flex */
 .pcs-moon-photo {
   border-radius: 50% !important;
   border: 1.6px solid rgba(236, 198, 114, 0.92) !important;
@@ -2742,7 +2742,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
 .btn-occasion-png { display: inline-flex; align-items: center; gap: 5px; }
 
 /* ==========================================================================
-   v12.69 EXPERT SITE-WIDE BUTTON & ICON ALIGNMENT SYSTEM (Desktop + Mobile)
+   v12.70 EXPERT SITE-WIDE BUTTON & ICON ALIGNMENT SYSTEM (Desktop + Mobile)
    1. Fixes Monthly Plan button text crushed by #btn-prayer-today-png on mobile
    2. Symmetrical Prayer Card rows (Share Row, Adhan Bar, Astronomy/TV, Holiday)
    3. Unified Header, Wisdom, Occasions, News, Footer & Mobile Dock buttons
@@ -3060,7 +3060,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
 }
 
 /* ==========================================================================
-   v12.69 ACCEPTED PROPOSALS:
+   v12.70 ACCEPTED PROPOSALS:
    1. Crisp 1-line Short Label on Monthly Plan button for narrow phones (<= 420px)
    2. Unified Symmetrical 40px Modal Header Action Buttons on Mobile (<= 680px)
    ========================================================================== */
@@ -3111,7 +3111,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
   }
 }
 
-  /* v12.69 3D Metallic Norwegian Emblem Inline Badge & Filter Alignment (RTL + LTR) */
+  /* v12.70 3D Metallic Norwegian Emblem Inline Badge & Filter Alignment (RTL + LTR) */
   .nks-ico-no-3d,
   .nks-ico-hol-3d {
     display: inline-block !important;
@@ -3145,11 +3145,16 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
     vertical-align: middle !important;
   }
 
-  /* v12.69 Root-Cause iOS 18/26 PWA Safe-Area, Zero-Haze Header & Anti-Zoom Polish */
+  /* v12.70 Root-Cause iOS 26 PWA Zero-Fog Fixed Mobile Header, Dynamic color-scheme & Anti-Zoom Polish */
   html {
+    color-scheme: dark;
     background-color: var(--nks-status-bg, #0b2239);
   }
+  html[data-nks-hdr-tone="light"] {
+    color-scheme: light;
+  }
   html[data-theme="dark"] {
+    color-scheme: dark;
     background-color: var(--nks-status-bg, #081829) !important;
   }
   body {
@@ -3165,6 +3170,24 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
     isolation: isolate;
   }
   @media (max-width: 768px) {
+    .site-header {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      z-index: 900 !important;
+    }
+    body {
+      padding-top: calc(60px + env(safe-area-inset-top, 0px)) !important;
+    }
+  }
+  @media print {
+    .site-header { position: static !important; }
+    body { padding-top: 0 !important; }
+    .nks-sw-update-bar { display: none !important; }
+  }
+  @media (max-width: 768px) {
     .nks-mob-sticky-prayer {
       top: calc(66px + env(safe-area-inset-top, 0px)) !important;
     }
@@ -3175,7 +3198,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
     }
   }
 
-  /* v12.69 Accepted Proposals (#1 Dock Sync, #2 Anchor Scroll Clearance) + Mobile GPU/Paint Acceleration */
+  /* v12.70 Accepted Proposals (#1 Dock Sync, #2 Anchor Scroll Clearance) + Mobile GPU/Paint Acceleration */
   #prayer-card,
   .prayer-card,
   #news-section,
@@ -3210,7 +3233,7 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
     }
   }
 
-  /* v12.69 Off-Screen GPU Animation Suspension (IntersectionObserver battery saver) */
+  /* v12.70 Off-Screen GPU Animation Suspension (IntersectionObserver battery saver) */
   .nks-anim-paused,
   .nks-anim-paused *,
   .nks-anim-paused::before,
@@ -3218,5 +3241,73 @@ html[data-theme="dark"] .nks-ps-opt-copy small { color: var(--dk-muted, #b8c9dc)
   .nks-anim-paused *::before,
   .nks-anim-paused *::after {
     animation-play-state: paused !important;
+  }
+
+  /* v12.70 Mobile Hero Carousel Arrow Clearance (Fixes '<' overlap with Generelt pill) + Instant SW Update Banner */
+  @media (max-width: 680px) {
+    #hero-carousel .carousel-nav-btn {
+      top: 34% !important;
+      width: 36px !important;
+      height: 36px !important;
+      min-width: 36px !important;
+      min-height: 36px !important;
+      font-size: 0.96rem !important;
+    }
+    #hero-carousel .carousel-prev { inset-inline-start: 8px !important; }
+    #hero-carousel .carousel-next { inset-inline-end: 8px !important; }
+    #hero-carousel .carousel-pause-btn {
+      width: 34px !important;
+      height: 34px !important;
+      min-width: 34px !important;
+      min-height: 34px !important;
+    }
+  }
+  .nks-sw-update-bar {
+    position: fixed;
+    inset-inline: 12px;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    z-index: 3600;
+    max-width: 460px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: #0b2239;
+    color: #fffbeb;
+    border: 1.5px solid #e3b963;
+    box-shadow: 0 10px 28px rgba(4, 12, 24, 0.45);
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  @media (min-width: 681px) {
+    .nks-sw-update-bar { bottom: 18px; }
+  }
+  .nks-sw-upd-msg { flex: 1 1 auto; line-height: 1.35; }
+  .nks-sw-upd-acts { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .nks-sw-upd-btn {
+    border: 0;
+    border-radius: 9px;
+    padding: 7px 12px;
+    min-height: 36px;
+    background: #e3b963;
+    color: #0b2239;
+    font-weight: 800;
+    font-size: 0.8rem;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .nks-sw-upd-close {
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 9px;
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    color: #f8fafc;
+    font-size: 1.05rem;
+    line-height: 1;
+    cursor: pointer;
   }
 }

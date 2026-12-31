@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOR KULTURSENTER HARSTAD — LAZY FUEL PRICES & LOCAL DEALS MODULE (v12.69)
+   NOR KULTURSENTER HARSTAD — LAZY FUEL PRICES & LOCAL DEALS MODULE (v12.70)
    - Loaded strictly on-demand when opening Fuel or Deals modal (0 KB boot)
    ========================================================================== */
 (function () {
@@ -244,7 +244,7 @@
           <div class="deals-subhead">${U.escapeHtml(xui.aggHead)}</div>
           <div class="deals-clean-grid is-agg-2col">
             ${aggStores.map(st => {
-              const logoSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=12.69";
+              const logoSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=12.70";
               return `
                 <article class="deal-clean-tile is-agg-tile">
                   <a href="${safeHref(st.url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="deal-clean-tile-link" aria-label="${U.escapeHtml(st.name)}">
@@ -283,7 +283,7 @@
           `🏛️ ${U.tMain("brandName")} – Harstad`,
           `🌐 ${directUrl}`
         ].filter(Boolean).join("\n");
-        const bannerSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=12.69";
+        const bannerSrc = U.safeMediaUrl(st.image || "") || DEAL_IMAGE_MAP[st.id] || "images/deals/deal-local-default.webp?v=12.70";
         return `
           <article class="deal-clean-tile ${isFav ? "is-deal-fav" : ""}">
             <div class="deal-clean-tile-actions">
@@ -343,7 +343,7 @@
           `🌐 ${origin}`
         ].filter(Boolean).join("\n");
         const isHl = B.getHighlightedDealId() && B.getHighlightedDealId() === d.id;
-        const localImg = U.safeMediaUrl(d.image || "") || "images/deals/deal-local-default.webp?v=12.69";
+        const localImg = U.safeMediaUrl(d.image || "") || "images/deals/deal-local-default.webp?v=12.70";
         return `
           <article class="deal-card deal-ad-card ${isHl ? "is-highlighted" : ""} ${isFav ? "is-deal-fav" : ""}" data-deal-card-id="${U.escapeHtml(d.id)}">
             <div class="deal-ad-banner-wrap">
@@ -420,7 +420,626 @@
   }
 
 
+  const DEALS_UI = {
+    nb: {
+      iconLabel: "Tilbud i Harstad",
+      alertLabel: "Nye ukens tilbud i Harstad",
+      modalTitle: "Tilbud & kundeaviser i Harstad",
+      tabWeekly: "📰 Ukens kundeaviser",
+      tabLocal: "⭐ Lokale & utvalgte tilbud",
+      weekPrefix: "Uke",
+      weeklyIntro: "Direkte offisielle lenker til ukens ferske kundeaviser og tilbud i Harstad-butikker (oppdateres automatisk hver mandag hos butikkene).",
+      localIntro: "Spesialtilbud og lokale rabatter lagt inn av styret (f.eks. Kamils AS og sesongtilbud).",
+      empty: "Ingen ekstra lokale tilbud lagt inn akkurat nå – sjekk fanen «Ukens kundeaviser» for alle ukens tilbud i Harstad.",
+      openWeeklyBtn: "Åpne ukens tilbud ↗",
+      mapBtn: "📍 Google Maps ↗",
+      linkBtn: "🔗 Åpne tilbud ↗",
+      catAll: "Alle butikker",
+      catGro: "Dagligvare",
+      catHome: "Hjem & fritid",
+      catTech: "Elektronikk",
+      endsIn: (d) => d <= 0 ? "⏳ Siste dag i dag!" : (d === 1 ? "⏳ Slutter i morgen" : `⏳ Slutter om ${d} dager`)
+    },
+    en: {
+      iconLabel: "Harstad Deals",
+      alertLabel: "New weekly deals in Harstad",
+      modalTitle: "Harstad Deals & Weekly Flyers",
+      tabWeekly: "📰 This Week's Flyers",
+      tabLocal: "⭐ Local & Featured Deals",
+      weekPrefix: "Week",
+      weeklyIntro: "Direct official links to this week's flyers and store deals in Harstad (refreshed every Monday by the stores).",
+      localIntro: "Special and local Harstad offers added by the center board (e.g. Kamils AS and seasonal discounts).",
+      empty: "No extra local deals added right now — check the «This Week's Flyers» tab for all active weekly offers in Harstad.",
+      openWeeklyBtn: "Open Weekly Deals ↗",
+      mapBtn: "📍 Google Maps ↗",
+      linkBtn: "🔗 Open Deal ↗",
+      catAll: "All Stores",
+      catGro: "Groceries",
+      catHome: "Home & Everyday",
+      catTech: "Electronics",
+      endsIn: (d) => d <= 0 ? "⏳ Last day today!" : (d === 1 ? "⏳ Ends tomorrow" : `⏳ Ends in ${d} days`)
+    },
+    ar: {
+      iconLabel: "عروض هارستاد",
+      alertLabel: "صدرت عروض الأسبوع الجديد في هارستاد",
+      modalTitle: "عروض وتخفيضات متاجر هارستاد",
+      tabWeekly: "📰 نشرات هذا الأسبوع في هارستاد",
+      tabLocal: "⭐ عروض مختارة ومحلية",
+      weekPrefix: "الأسبوع",
+      weeklyIntro: "روابط رسمية ومباشرة لنشرات وعروض هذا الأسبوع في أشهر متاجر هارستاد ومنصات العروض النرويجية (تتجدد تلقائياً كل يوم إثنين).",
+      localIntro: "عروض محلية وخاصة في هارستاد تُضيفها إدارة المركز (مثل Kamils AS وعروض المواسم ورمضان).",
+      empty: "لا توجد عروض محلية مضافة يدوياً حالياً — يمكنك تصفح جميع نشرات هذا الأسبوع مباشرة من تبويب «نشرات هذا الأسبوع في هارستاد».",
+      openWeeklyBtn: "فتح عروض الأسبوع ↗",
+      mapBtn: "📍 الموقع على الخريطة ↗",
+      linkBtn: "🔗 رابط العرض ↗",
+      catAll: "جميع المتاجر",
+      catGro: "سوبرماركت ومواد غذائية",
+      catHome: "المنزل واللوازم",
+      catTech: "إلكترونيات",
+      endsIn: (d) => d <= 0 ? "⏳ اليوم الأخير للعرض!" : (d === 1 ? "⏳ ينتهي غداً" : (d === 2 ? "⏳ ينتهي خلال يومين" : (d <= 10 ? `⏳ ينتهي خلال ${d} أيام` : `⏳ ينتهي خلال ${d} يوماً`)))
+    },
+    ur: {
+      iconLabel: "ہارسٹاڈ آفرز",
+      alertLabel: "ہارسٹاڈ میں اس ہفتے کی نئی رعایتیں",
+      modalTitle: "ہارسٹاڈ دکانوں کی ہفتہ وار آفرز",
+      tabWeekly: "📰 اس ہفتے کے اشتہارات",
+      tabLocal: "⭐ مقامی اور خصوصی آفرز",
+      weekPrefix: "ہفتہ",
+      weeklyIntro: "ہارسٹاڈ کی مشہور دکانوں کی ہفتہ وار رعایتوں کے براہِ راست سرکاری لنکس (ہر پیر کو نئی آفرز)۔",
+      localIntro: "مرکز کی انتظامیہ کی جانب سے شامل کردہ مقامی اور موسمی آفرز۔",
+      empty: "اس وقت کوئی اضافی مقامی آفر شامل نہیں — اس ہفتے کی تمام آفرز پہلے ٹیب میں دیکھیں۔",
+      openWeeklyBtn: "اس ہفتے کی آفرز کھولیں ↗",
+      mapBtn: "📍 گوگل میپس ↗",
+      linkBtn: "🔗 آفر کھولیں ↗",
+      catAll: "تمام دکانیں",
+      catGro: "گروسری",
+      catHome: "گھریلو سامان",
+      catTech: "الیکٹرانکس",
+      endsIn: (d) => d <= 0 ? "⏳ آج آخری دن!" : (d === 1 ? "⏳ کل ختم ہو رہی ہے" : `⏳ ${d} دن باقی`)
+    },
+    fa: {
+      iconLabel: "تخفیف‌های هارستاد",
+      alertLabel: "تخفیف‌های جدید این هفته در هارستاد",
+      modalTitle: "تخفیف‌ها و مجله‌های هفتگی هارستاد",
+      tabWeekly: "📰 مجله‌های این هفته",
+      tabLocal: "⭐ تخفیف‌های محلی و ویژه",
+      weekPrefix: "هفته",
+      weeklyIntro: "لینک‌های رسمی و مستقیم مجله‌های تخفیف این هفته فروشگاه‌های هارستاد (هر دوشنبه تازه‌سازی می‌شود).",
+      localIntro: "تخفیف‌های ویژه و محلی هارستاد که توسط هیئت مدیره مرکز افزوده می‌شود (مانند Kamils AS).",
+      empty: "اکنون تخفیف محلی جداگانه‌ای ثبت نشده — همه تخفیف‌های این هفته را در تب نخست ببینید.",
+      openWeeklyBtn: "باز کردن تخفیف هفته ↗",
+      mapBtn: "📍 گوگل مپس ↗",
+      linkBtn: "🔗 باز کردن لینک ↗",
+      catAll: "همه فروشگاه‌ها",
+      catGro: "مواد غذایی",
+      catHome: "لوازم منزل",
+      catTech: "الکترونیک",
+      endsIn: (d) => d <= 0 ? "⏳ امروز روز آخر است!" : (d === 1 ? "⏳ فردا پایان می‌یابد" : `⏳ ${d} روز باقی مانده`)
+    },
+    ps: {
+      iconLabel: "د هارسټاد تخفیفونه",
+      alertLabel: "په هارسټاد کې د دې اونۍ نوي تخفیفونه",
+      modalTitle: "د هارسټاد پلورنځیو تخفیفونه او اوونیزې خبرتیاوې",
+      tabWeekly: "📰 د دې اونۍ مجلې",
+      tabLocal: "⭐ سیمه‌ییز او ځانګړي تخفیفونه",
+      weekPrefix: "اونۍ",
+      weeklyIntro: "د هارسټاد د مشهورو پلورنځیو د دې اونۍ تخفیفونو رسمي مستقیم لینکونه (هره دوشنبه تازه کېږي).",
+      localIntro: "ځانګړي او سیمه‌ییز تخفیفونه چې د مرکز ادارې لخوا ورزیات شوي دي (لکه Kamils AS).",
+      empty: "اوس مهال اضافي سیمه‌ییز تخفیف نشته — د دې اونۍ ټول تخفیفونه په لومړۍ برخه کې وګورئ.",
+      openWeeklyBtn: "د اونۍ تخفیف پرانیزئ ↗",
+      mapBtn: "📍 ګوګل نقشه ↗",
+      linkBtn: "🔗 تخفیف پرانیزئ ↗",
+      catAll: "ټول پلورنځي",
+      catGro: "خوراکي توکي",
+      catHome: "د کور سامان",
+      catTech: "برېښنایي توکي",
+      endsIn: (d) => d <= 0 ? "⏳ نن وروستۍ ورځ ده!" : (d === 1 ? "⏳ سبا پای ته رسېږي" : `⏳ ${d} ورځې پاتې دي`)
+    },
+    so: {
+      iconLabel: "Qiimo-dhimis",
+      alertLabel: "Qiimo-dhimiska toddobaadkan ee Harstad",
+      modalTitle: "Qiimo-dhimista Dukaamada Harstad",
+      tabWeekly: "📰 Wargeysyada Toddobaadkan",
+      tabLocal: "⭐ Qiimo-dhimis Gaar ah",
+      weekPrefix: "Usbuuca",
+      weeklyIntro: "Xiriiriyayaal rasmi ah oo toos u furaya qiimo-dhimiska toddobaadkan ee dukaamada Harstad (Isniin kasta).",
+      localIntro: "Qiimo-dhimis maxalli ah oo uu soo geliyay guddiga xarunta.",
+      empty: "Hadda ma jiraan qiimo-dhimis maxalli ah — ka eeg qaybta «Wargeysyada Toddobaadkan».",
+      openWeeklyBtn: "Fur qiimo-dhimiska ↗",
+      mapBtn: "📍 Google Maps ↗",
+      linkBtn: "🔗 Fur ↗",
+      catAll: "Dhammaan dukaamada",
+      catGro: "Raashinka",
+      catHome: "Guriga",
+      catTech: "Elektroonigga",
+      endsIn: (d) => d <= 0 ? "⏳ Maalinta ugu dambaysa!" : (d === 1 ? "⏳ Berri ayay dhammaanaysaa" : `⏳ ${d} maalmood ayaa haray`)
+    },
+    tr: {
+      iconLabel: "Harstad Fırsatları",
+      alertLabel: "Harstad'da bu haftanın yeni indirimleri",
+      modalTitle: "Harstad Haftalık İndirim & Fırsatlar",
+      tabWeekly: "📰 Bu Haftanın Katalogları",
+      tabLocal: "⭐ Yerel & Özel Fırsatlar",
+      weekPrefix: "Hafta",
+      weeklyIntro: "Harstad'daki mağazaların her Pazartesi yenilenen haftalık indirim kataloglarına doğrudan resmî bağlantılar.",
+      localIntro: "Merkez yönetimi tarafından eklenen yerel ve dönemsel özel indirimler.",
+      empty: "Şu anda eklenmiş yerel fırsat yok — tüm haftalık kataloglar için ilk sekmeye bakın.",
+      openWeeklyBtn: "Haftalık Fırsatları Aç ↗",
+      mapBtn: "📍 Google Maps ↗",
+      linkBtn: "🔗 Fırsatı Aç ↗",
+      catAll: "Tüm Mağazalar",
+      catGro: "Market",
+      catHome: "Ev & Yaşam",
+      catTech: "Elektronik",
+      endsIn: (d) => d <= 0 ? "⏳ Bugün son gün!" : (d === 1 ? "⏳ Yarın sona eriyor" : `⏳ ${d} gün kaldı`)
+    },
+    ku: {
+      iconLabel: "Daxistinên Harstad",
+      alertLabel: "Daxistinên vê hefteyê li Harstad",
+      modalTitle: "Daxistinên Heftane yên Harstad",
+      tabWeekly: "📰 Katalogên Vê Hefteyê",
+      tabLocal: "⭐ Daxistinên Herêmî",
+      weekPrefix: "Hefte",
+      weeklyIntro: "Girêdanên fermî yên katalogên daxistinan ên vê hefteyê li firoşgehên Harstadê (her Duşemê nû dibin).",
+      localIntro: "Daxistinên taybet ên ku ji aliyê rêveberiya navendê ve hatine zêdekirin.",
+      empty: "Niha daxistineke herêmî ya zêde tune ye — katalogên heftane di beşa yekem de bibîne.",
+      openWeeklyBtn: "Daxistinan Veke ↗",
+      mapBtn: "📍 Google Maps ↗",
+      linkBtn: "🔗 Pêşniyarê Veke ↗",
+      catAll: "Hemû Firoşgeh",
+      catGro: "Market",
+      catHome: "Mal û Jiyan",
+      catTech: "Elektronîk",
+      endsIn: (d) => d <= 0 ? "⏳ Îro roja dawî ye!" : (d === 1 ? "⏳ Sibê diqede" : `⏳ ${d} roj man`)
+    }
+  };
+
+  const WEEKLY_DEAL_STORES = [
+    {
+      id: "wk_etilbudsavis", name: "eTilbudsavis — Harstad", cat: "all", icon: "📲",
+      url: "https://etilbudsavis.no/",
+      desc: {
+        nb: "Samler ukens kundeaviser fra alle store kjeder i Harstad og Norge på ett sted.",
+        en: "All weekly store flyers across Harstad and Norway gathered in one place.",
+        ar: "تطبيق ومنصة شاملة تجمع نشرات العروض الأسبوعية لجميع متاجر هارستاد والنرويج في مكان واحد.",
+        ur: "ہارسٹاڈ اور ناروے کی تمام بڑی دکانوں کے ہفتہ وار اشتہارات ایک جگہ۔",
+        fa: "مجله‌های تخفیف هفتگی همه فروشگاه‌های هارستاد و ناروی در یک جا.",
+        ps: "د هارسټاد او ناروې د ټولو لویو پلورنځیو اوونیز تخفیفونه په یو ځای کې.",
+        so: "Hal meel ka hel dhammaan wargeysyada qiimo-dhimiska Harstad iyo Norway.",
+        tr: "Harstad ve Norveç'teki tüm büyük mağazaların haftalık broşürleri tek yerde.",
+        ku: "Hemû katalogên heftane yên firoşgehên Harstad û Norwêcê li yek cihî."
+      }
+    },
+    {
+      id: "wk_mattilbud", name: "Mattilbud — Dagligvare", cat: "all", icon: "🛒",
+      url: "https://mattilbud.no/",
+      desc: {
+        nb: "Sammenlign ukens mattilbud på tvers av REMA 1000, KIWI, Extra, Coop og Joker.",
+        en: "Compare this week's grocery deals across REMA 1000, KIWI, Extra, Coop, and Joker.",
+        ar: "مقارنة سريعة لأفضل عروض المواد الغذائية هذا الأسبوع بين REMA 1000 وKIWI وExtra وCoop وJoker.",
+        ur: "REMA 1000، KIWI، Extra اور Coop کی ہفتہ وار گروسری قیمتوں کا موازنہ کریں۔",
+        fa: "مقایسه سریع تخفیف‌های مواد غذایی این هفته بین REMA 1000، KIWI، Extra و Coop.",
+        ps: "د REMA 1000، KIWI، Extra او Coop د دې اونۍ خوراکي بیو چټک پرتله.",
+        so: "Isbarbardhig qiimo-dhimiska raashinka ee REMA 1000, KIWI, Extra iyo Coop.",
+        tr: "REMA 1000, KIWI, Extra, Coop ve Joker haftalık gıda indirimlerini karşılaştırın.",
+        ku: "Daxistinên xwarinê yên REMA 1000, KIWI, Extra û Coop bi hev re berawird bike."
+      }
+    },
+    {
+      id: "wk_rema", name: "REMA 1000", cat: "gro", icon: "🔵",
+      url: "https://www.rema.no/kampanjer/",
+      desc: {
+        nb: "Ukens kundeavis og lave priser hos REMA 1000 i Harstad (bl.a. sentrum, Kanebogen og Seljestad).",
+        en: "This week's circular and everyday offers at REMA 1000 branches in Harstad.",
+        ar: "نشرة عروض هذا الأسبوع في فروع REMA 1000 بمدينة هارستاد (المركز وكانبوغن وغيرها).",
+        ur: "ہارسٹاڈ میں REMA 1000 کی اس ہفتے کی رعایتیں۔",
+        fa: "تخفیف‌های این هفته فروشگاه‌های REMA 1000 در هارستاد.",
+        ps: "په هارسټاد کې د REMA 1000 د دې اونۍ تخفیفونه.",
+        so: "Qiimo-dhimiska toddobaadkan ee REMA 1000 Harstad.",
+        tr: "Harstad REMA 1000 şubelerinin bu haftaki indirim kataloğu.",
+        ku: "Kataloga daxistinan a vê hefteyê ya REMA 1000 li Harstad."
+      }
+    },
+    {
+      id: "wk_kiwi", name: "KIWI", cat: "gro", icon: "🟢",
+      url: "https://kiwi.no/kundeavis",
+      desc: {
+        nb: "Ukens tilbud, frukt & grønt og Trumf-fordeler hos KIWI i Harstad.",
+        en: "Weekly deals, fresh produce, and Trumf savings at KIWI in Harstad.",
+        ar: "عروض الأسبوع والخضار والفواكه الطازجة ومزايا Trumf في متاجر KIWI بهارستاد.",
+        ur: "ہارسٹاڈ میں KIWI کے ہفتہ وار پھل، سبزیاں اور آفرز۔",
+        fa: "تخفیف‌های هفته و میوه و سبزیجات تازه در KIWI هارستاد.",
+        ps: "په هارسټاد کې د KIWI اوونیز تخفیفونه او تازه مېوې او سبزیجات.",
+        so: "Qiimo-dhimiska toddobaadkan iyo khudaarta cusub ee KIWI Harstad.",
+        tr: "Harstad KIWI şubelerinde haftalık indirimler ve taze ürünler.",
+        ku: "Daxistinên heftane û fêkî û sebzeyên teze li KIWI Harstad."
+      }
+    },
+    {
+      id: "wk_extra", name: "Coop Extra", cat: "gro", icon: "🔴",
+      url: "https://www.coop.no/extra/tilbud",
+      desc: {
+        nb: "Ukens kundeavis og medlemskupp hos Extra i Harstad.",
+        en: "Weekly flyer and Coop member specials at Extra stores in Harstad.",
+        ar: "نشرة هذا الأسبوع وعروض أعضاء Coop في فروع Coop Extra بهارستاد.",
+        ur: "ہارسٹاڈ میں Coop Extra کے ہفتہ وار ممبر آفرز۔",
+        fa: "مجله تخفیف این هفته در شعبات Coop Extra هارستاد.",
+        ps: "په هارسټاد کې د Coop Extra د دې اونۍ تخفیفونه.",
+        so: "Qiimo-dhimiska toddobaadkan ee Coop Extra Harstad.",
+        tr: "Harstad Coop Extra mağazalarının haftalık broşürü ve üye fırsatları.",
+        ku: "Kataloga vê hefteyê ya Coop Extra li Harstad."
+      }
+    },
+    {
+      id: "wk_coop", name: "Coop Obs & Coop Prix", cat: "gro", icon: "🛍️",
+      url: "https://www.coop.no/kundeavis",
+      desc: {
+        nb: "Alle ukens kundeaviser fra Coop Obs, Coop Prix og Coop Mega (inkl. familiepakker).",
+        en: "Weekly flyers from Coop Obs, Coop Prix, and Coop Mega including family packs.",
+        ar: "نشرات الأسبوع من Coop Obs وCoop Prix وCoop Mega بما فيها عروض العبوات العائلية.",
+        ur: "Coop Obs اور Coop Prix کی ہفتہ وار فیملی آفرز۔",
+        fa: "تخفیف‌های این هفته Coop Obs و Coop Prix و بسته‌های خانوادگی.",
+        ps: "د Coop Obs او Coop Prix اوونیز کورني تخفیفونه.",
+        so: "Wargeysyada toddobaadkan ee Coop Obs iyo Coop Prix.",
+        tr: "Coop Obs, Coop Prix ve Coop Mega haftalık aile paketi fırsatları.",
+        ku: "Katalogên heftane yên Coop Obs û Coop Prix."
+      }
+    },
+    {
+      id: "wk_joker", name: "Joker", cat: "gro", icon: "🟠",
+      url: "https://joker.no/finn-butikk/joker-bysenteret",
+      desc: {
+        nb: "Ukens tilbud, Joker-kupp og søndagsåpne nærbutikktilbud hos Joker i Harstad.",
+        en: "Weekly deals, Joker specials, and convenient local offers at Joker in Harstad.",
+        ar: "عروض الأسبوع والتخفيضات المختارة في متاجر Joker بهارستاد (مفيد أيضاً للتسوق أيام الأحد).",
+        ur: "ہارسٹاڈ میں Joker اسٹور کی ہفتہ وار رعایتیں اور اتوار کو کھلی دکان کی آفرز۔",
+        fa: "تخفیف‌های این هفته فروشگاه Joker در هارستاد (یکشنبه‌ها نیز باز).",
+        ps: "په هارسټاد کې د Joker پلورنځي اوونیز تخفیفونه.",
+        so: "Qiimo-dhimiska toddobaadkan iyo dalabyada gaarka ah ee Joker Harstad.",
+        tr: "Harstad Joker marketlerinde haftalık indirimler ve Pazar günleri açık yerel fırsatlar.",
+        ku: "Daxistinên heftane û pêşniyarên taybet li firoşgehên Joker li Harstad."
+      }
+    },
+    {
+      id: "wk_europris", name: "Europris", cat: "home", icon: "🏠",
+      url: "https://www.europris.no/kundeavis",
+      desc: {
+        nb: "Ukens kupp på husholdning, rengjøring, kjøkkenutstyr og sesongvarer i Harstad.",
+        en: "Weekly bargains on household goods, cleaning supplies, kitchenware, and seasonal items.",
+        ar: "عروض الأسبوع على مستلزمات المنزل والمنظفات وأدوات المطبخ واللوازم الموسمية في هارستاد.",
+        ur: "گھریلو اشیاء، صفائی اور کچن کے سامان پر ہفتہ وار رعایتیں۔",
+        fa: "تخفیف‌های هفته بر لوازم منزل، نظافت و آشپزخانه در Europris هارستاد.",
+        ps: "په Europris هارسټاد کې د کور او پخلنځي پر توکو اوونیز تخفیفونه.",
+        so: "Qiimo-dhimiska alaabta guriga iyo jikada ee Europris Harstad.",
+        tr: "Harstad Europris'te ev, temizlik ve mutfak ürünlerinde haftalık fırsatlar.",
+        ku: "Daxistinên heftane yên kelûpelên malê li Europris Harstad."
+      }
+    },
+    {
+      id: "wk_elkjop", name: "Elkjøp", cat: "tech", icon: "⚡",
+      url: "https://www.elkjop.no/kampanje/ukens-tilbud",
+      desc: {
+        nb: "Ukens kampanjer på elektronikk, hvitevarer og småelektrisk i Harstad.",
+        en: "Weekly deals on electronics, home appliances, and tech in Harstad.",
+        ar: "عروض الأسبوع على الإلكترونيات والأجهزة المنزلية والهواتف في Elkjøp بهارستاد.",
+        ur: "الیکٹرانکس اور گھریلو آلات پر ہفتہ وار مہمات۔",
+        fa: "تخفیف‌های این هفته لوازم برقی و الکترونیکی در Elkjøp هارستاد.",
+        ps: "په Elkjøp هارسټاد کې پر برېښنایي وسایلو اوونیز تخفیفونه.",
+        so: "Qiimo-dhimiska qalabka korontada iyo elektiroonigga ee Elkjøp.",
+        tr: "Elektronik ve beyaz eşyada haftalık Elkjøp kampanyaları.",
+        ku: "Kampanyayên heftane yên elektronîk û amûrên malê li Elkjøp."
+      }
+    },
+    {
+      id: "wk_bunnpris", name: "Bunnpris", cat: "gro", icon: "🟡",
+      url: "https://www.bunnpris.no/butikker/bunnpris-havnegata",
+      desc: {
+        nb: "Ukens tilbud og søndagsåpne kupp hos Bunnpris i Harstad.",
+        en: "This week's grocery offers and deals at Bunnpris branches in Harstad.",
+        ar: "عروض الأسبوع والتخفيضات الغذائية في فروع Bunnpris بمدينة هارستاد.",
+        ur: "ہارسٹاڈ میں Bunnpris کی اس ہفتے کی گروسری آفرز۔",
+        fa: "تخفیف‌های هفتگی مواد غذایی در شعب Bunnpris هارستاد.",
+        ps: "په هارسټاد کې د Bunnpris اوونیز خوراکي تخفیفونه.",
+        so: "Qiimo-dhimiska toddobaadlaha ah ee Bunnpris Harstad.",
+        tr: "Harstad Bunnpris şubelerinde haftanın gıda indirimleri.",
+        ku: "Daxistinên heftane yên Bunnpris li Harstad."
+      }
+    },
+    {
+      id: "wk_coop_mega", name: "Coop Mega", cat: "gro", icon: "🟢",
+      url: "https://www.coop.no/coop-mega/kundeavis-fra-coop-mega",
+      desc: {
+        nb: "Ukens kundeavis og ferskvaretilbud hos Coop Mega i Harstad sentrum (Bertheus).",
+        en: "Weekly circular and fresh produce deals at Coop Mega in Harstad city center.",
+        ar: "نشرة الأسبوع وعروض المنتجات الطازجة في Coop Mega بوسط مدينة هارستاد.",
+        ur: "ہارسٹاڈ سٹی سینٹر میں Coop Mega کی ہفتہ وار رعایتیں۔",
+        fa: "مجله تخفیف هفتگی Coop Mega در مرکز شهر هارستاد.",
+        ps: "د هارسټاد په مرکز کې د Coop Mega اوونیز تخفیفونه.",
+        so: "Qiimo-dhimiska toddobaadlaha ee Coop Mega bartamaha Harstad.",
+        tr: "Harstad merkezdeki Coop Mega haftalık broşür ve taze ürün fırsatları.",
+        ku: "Kataloga heftane ya Coop Mega li navenda Harstad."
+      }
+    },
+    {
+      id: "wk_coop_marked", name: "Coop Marked", cat: "gro", icon: "🔴",
+      url: "https://www.coop.no/coop-marked-matkroken/kundeavisen",
+      desc: {
+        nb: "Ukens tilbud hos Coop Marked-nærbutikkene i Harstad kommune.",
+        en: "Weekly local deals at Coop Marked neighborhood stores in Harstad municipality.",
+        ar: "عروض الأسبوع في متاجر القرب Coop Marked في بلدية هارستاد.",
+        ur: "ہارسٹاڈ میونسپلٹی میں Coop Marked کی ہفتہ وار آفرز۔",
+        fa: "تخفیف‌های هفتگی فروشگاه‌های محلی Coop Marked در هارستاد.",
+        ps: "په هارسټاد کې د Coop Marked محلي پلورنځیو اوونیز تخفیفونه.",
+        so: "Qiimo-dhimiska dukaamada xaafadda Coop Marked ee Harstad.",
+        tr: "Harstad bölgesindeki Coop Marked mağazalarının haftalık fırsatları.",
+        ku: "Daxistinên heftane yên Coop Marked li herêma Harstad."
+      }
+    },
+    {
+      id: "wk_clas_ohlson", name: "Clas Ohlson", cat: "home", icon: "🔷",
+      url: "https://www.clasohlson.com/no/tilbudsavis",
+      desc: {
+        nb: "Ukens tilbud på hjem, verktøy, kjøkken og elektronikk hos Clas Ohlson på AMFI Kanebogen i Harstad.",
+        en: "Weekly offers on home, tools, kitchen, and gadgets at Clas Ohlson (AMFI Kanebogen, Harstad).",
+        ar: "عروض الأسبوع على مستلزمات المنزل والأدوات والمطبخ في Clas Ohlson بمجمع AMFI Kanebogen بهارستاد.",
+        ur: "ہارسٹاڈ AMFI Kanebogen میں Clas Ohlson پر گھریلو اور الیکٹرانک اشیا کی رعایتیں۔",
+        fa: "تخفیف‌های هفتگی لوازم منزل و ابزار در Clas Ohlson هارستاد (AMFI Kanebogen).",
+        ps: "په هارسټاد AMFI Kanebogen کې د Clas Ohlson د کور او وسایلو اوونیز تخفیفونه.",
+        so: "Qiimo-dhimiska qalabka guriga ee Clas Ohlson (AMFI Kanebogen, Harstad).",
+        tr: "Harstad AMFI Kanebogen Clas Ohlson'da ev, el aletleri ve teknoloji fırsatları.",
+        ku: "Daxistinên amûrên malê li Clas Ohlson (AMFI Kanebogen, Harstad)."
+      }
+    },
+    {
+      id: "wk_spar", name: "EUROSPAR / SPAR", cat: "gro", icon: "🌲",
+      url: "https://spar.no/kundeavis",
+      desc: {
+        nb: "Ukens tilbudsavis fra EUROSPAR Seljestad & SPAR — ferskvare, middagstips og dagligvare.",
+        en: "Weekly offers from EUROSPAR Seljestad (Harstad) & SPAR — fresh food and groceries.",
+        ar: "النشرة الأسبوعية لمتجر يوروسبار (EUROSPAR Seljestad) في هارستاد — مواد غذائية وطازجة.",
+        ur: "یورو اسپار (EUROSPAR) ہارسٹاڈ کے ہفتہ وار کھانے پینے کے نرخ اور آفرز۔",
+        fa: "تخفیف‌های هفتگی EUROSPAR هارستاد — مواد غذایی و تازه‌خوری.",
+        ps: "د هارسټاد EUROSPAR اونیز تخفیفونه — خوراکي توکي.",
+        so: "Qiimo-dhimista toddobaadlaha ah ee EUROSPAR Seljestad (Harstad).",
+        tr: "EUROSPAR Seljestad (Harstad) haftalık market ve taze gıda indirimleri.",
+        ku: "Daxistinên heftane yên EUROSPAR Seljestad (Harstad)."
+      }
+    }
+  ];
+
+  const DEALS_EXTRA_I18N = {
+    nb: { searchPh: "🔎 Søk etter butikk eller tilbud...", aggHead: "⭐ Samleplattformer for alle kundeaviser", storesHead: "🏪 Butikkjeder i Harstad", favFilter: "⭐ Favoritter", pinStore: "Fest som favoritt", unpinStore: "Fjern favoritt", noMatch: "Ingen butikker eller tilbud matcher søket ditt.", urgentTag: "🔥 Haster" },
+    en: { searchPh: "🔎 Search stores or deals...", aggHead: "⭐ All-in-One Weekly Flyer Platforms", storesHead: "🏪 Harstad Store Chains", favFilter: "⭐ Favorites", pinStore: "Pin favorite store", unpinStore: "Remove favorite", noMatch: "No stores or deals match your filter.", urgentTag: "🔥 Ending soon" },
+    ar: { searchPh: "🔎 ابحث عن متجر أو عرض في هارستاد...", aggHead: "⭐ منصّات مقارنة جميع نشرات العروض الأسبوعية", storesHead: "🏪 سلاسل المتاجر في هارستاد", favFilter: "⭐ المفضّلة", pinStore: "تثبيت في المفضلة", unpinStore: "إزالة من المفضلة", noMatch: "لا توجد متاجر أو عروض مطابقة لبحثك.", urgentTag: "🔥 ينتهي قريباً" },
+    so: { searchPh: "🔎 Raadi dukaan ama qiimo-dhimis...", aggHead: "⭐ Goobaha Isku-darka Qiimo-dhimiska", storesHead: "🏪 Dukaamada Harstad", favFilter: "⭐ La jecel yahay", pinStore: "Ku dar kuwa la jecel yahay", unpinStore: "Ka saar", noMatch: "Wax u dhigma lama helin.", urgentTag: "🔥 Dhammaanaya" },
+    tr: { searchPh: "🔎 Mağaza veya indirim ara...", aggHead: "⭐ Tüm Broşürleri Karşılaştıran Platformlar", storesHead: "🏪 Harstad Mağaza Zincirleri", favFilter: "⭐ Favoriler", pinStore: "Favorilere ekle", unpinStore: "Favorilerden çıkar", noMatch: "Aramanızla eşleşen mağaza veya fırsat yok.", urgentTag: "🔥 Bitmek üzere" },
+    ku: { searchPh: "🔎 Li firoşgeh an daxistinê bigere...", aggHead: "⭐ Platformên Berawirdkirina Hemû Katalogan", storesHead: "🏪 Zincîreyên Firoşgehan li Harstad", favFilter: "⭐ Bijarte", pinStore: "Li bijartiyan zêde bike", unpinStore: "Ji bijartiyan rake", noMatch: "Tu encam nehat dîtin.", urgentTag: "🔥 Zû diqede" },
+    ur: { searchPh: "🔎 اسٹور یا رعایت تلاش کریں...", aggHead: "⭐ تمام ہفتہ وار اشتہارات کے جامع پلیٹ فارمز", storesHead: "🏪 ہارسٹاڈ کے بڑے اسٹورز", favFilter: "⭐ پسندیدہ", pinStore: "پسندیدہ میں شامل کریں", unpinStore: "پسندیدہ سے ہٹائیں", noMatch: "کوئی مماثل اسٹور یا آفر نہیں ملی۔", urgentTag: "🔥 جلد ختم" },
+    fa: { searchPh: "🔎 جستجوی فروشگاه یا تخفیف...", aggHead: "⭐ پلتفرم‌های جامع مقایسه همه تخفیف‌ها", storesHead: "🏪 فروشگاه‌های زنجیره‌ای هارستاد", favFilter: "⭐ برگزیده‌ها", pinStore: "افزودن به برگزیده‌ها", unpinStore: "حذف از برگزیده‌ها", noMatch: "موردی مطابق جستجوی شما یافت نشد.", urgentTag: "🔥 رو به پایان" },
+    ps: { searchPh: "🔎 پلورنځی یا تخفیف ولټوئ...", aggHead: "⭐ د ټولو اوونیزو تخفیفونو جامع پلیټفارمونه", storesHead: "🏪 د هارسټاد لوی پلورنځي", favFilter: "⭐ خوښ شوي", pinStore: "په خوښ شویو کې ثبت کړئ", unpinStore: "لرې کړئ", noMatch: "ستاسو له لټون سره سم څه ونه موندل شول.", urgentTag: "🔥 ژر پای ته رسېږي" }
+  };
+
+  const FUEL_UI = {
+    nb: {
+      pillLbl: "Harstad",
+      pillD: "Diesel",
+      pillP: "Bensin 95",
+      modalTitle: "⛽ Drivstoffpriser i Harstad",
+      tabDiesel: "🛢️ Diesel",
+      tabPetrol: "⛽ Bensin 95",
+      lowest: "Lavest",
+      spread: "Forskjell",
+      highest: "Høyest",
+      cheapestTag: "⭐ Billigst nå",
+      updateBtn: "Oppdater",
+      pricePh: "kr/L",
+      mapBtn: "📍 Kart ↗",
+      intro: "Gratis fellesskapstjeneste for Harstad – oppdater prisen du ser ved pumpen med ett klikk (synkroniseres automatisk via Firebase uten kostnad).",
+      appBtn: "📱 Åpne DrivstoffAppen ↗",
+      updatedOk: "✅ Prisen er oppdatert for alle i Harstad!",
+      errRange: "⚠️ Oppgi en gyldig pris mellom 12 og 45 kr/L.",
+      errCooldown: "⏳ Vent 30 sekunder før du oppdaterer samme stasjon på nytt.",
+      justNow: "Akkurat nå",
+      minsAgo: (m) => `${m} min siden`,
+      hoursAgo: (h) => `${h} t siden`,
+      staleTag: (h) => `⚠️ ${Math.floor(h / 24)}d+ siden (kan være utdatert)`
+    },
+    en: {
+      pillLbl: "Harstad",
+      pillD: "Diesel",
+      pillP: "Petrol 95",
+      modalTitle: "⛽ Harstad Fuel Prices",
+      tabDiesel: "🛢️ Diesel",
+      tabPetrol: "⛽ Petrol 95",
+      lowest: "Lowest",
+      spread: "Spread",
+      highest: "Highest",
+      cheapestTag: "⭐ Cheapest now",
+      updateBtn: "Update",
+      pricePh: "NOK/L",
+      mapBtn: "📍 Map ↗",
+      intro: "Free community fuel tracker for Harstad — update the pump price you see with one tap (synced live via Firebase at zero cost).",
+      appBtn: "📱 Open DrivstoffAppen ↗",
+      updatedOk: "✅ Price updated live for Harstad!",
+      errRange: "⚠️ Please enter a valid price between 12 and 45 NOK/L.",
+      errCooldown: "⏳ Please wait 30 seconds before updating the same station again.",
+      justNow: "Just now",
+      minsAgo: (m) => `${m}m ago`,
+      hoursAgo: (h) => `${h} hr ago`,
+      staleTag: (h) => `⚠️ ${Math.floor(h / 24)}d+ ago (likely outdated)`
+    },
+    ar: {
+      pillLbl: "وقود هارستاد",
+      pillD: "ديزل",
+      pillP: "بنزين 95",
+      modalTitle: "⛽ أسعار الوقود في هارستاد",
+      tabDiesel: "🛢️ ديزل (Diesel)",
+      tabPetrol: "⛽ بنزين 95 (Bensin)",
+      lowest: "الأقل",
+      spread: "الفرق",
+      highest: "الأعلى",
+      cheapestTag: "⭐ الأرخص حالياً",
+      updateBtn: "تحديث السعر",
+      pricePh: "السعر",
+      mapBtn: "📍 الخريطة ↗",
+      intro: "خدمة مجانية 100% لأبناء الجالية في هارستاد — يمكن لأي عضو أو مشرف تحديث سعر المحطة التي يمرّ بها بضغطة واحدة (تتزامن فوراً عبر Firebase بدون أي تكلفة).",
+      appBtn: "📱 فتح تطبيق DrivstoffAppen ↗",
+      updatedOk: "✅ تم تحديث سعر المحطة بنجاح للجميع في هارستاد!",
+      errRange: "⚠️ يُرجى إدخال سعر منطقي بين 12 و 45 كرونة للتر.",
+      errCooldown: "⏳ يُرجى الانتظار 30 ثانية قبل إعادة تحديث نفس المحطة.",
+      justNow: "الآن",
+      minsAgo: (m) => `منذ ${m} د`,
+      hoursAgo: (h) => h === 1 ? "منذ ساعة" : (h === 2 ? "منذ ساعتين" : `منذ ${h} ساعات`),
+      staleTag: (h) => `⚠️ منذ أكثر من ${Math.floor(h / 24)} يوم (قد يكون قديماً)`
+    },
+    ur: {
+      pillLbl: "ہارسٹاڈ ایندھن",
+      pillD: "ڈیزل",
+      pillP: "پیٹرول 95",
+      modalTitle: "⛽ ہارسٹاڈ ایندھن کی قیمتیں",
+      tabDiesel: "🛢️ ڈیزل (Diesel)",
+      tabPetrol: "⛽ پیٹرول 95",
+      lowest: "کم ترین",
+      spread: "فرق",
+      highest: "زیادہ ترین",
+      cheapestTag: "⭐ سب سے سستا",
+      updateBtn: "اپ ڈیٹ",
+      pricePh: "NOK",
+      mapBtn: "📍 نقشہ ↗",
+      intro: "ہارسٹاڈ کمیونٹی کے لیے 100% مفت سروس — پمپ پر دیکھی گئی قیمت ایک کلک میں اپ ڈیٹ کریں (Firebase کے ذریعے مفت ہم آہنگی)۔",
+      appBtn: "📱 DrivstoffAppen کھولیں ↗",
+      updatedOk: "✅ قیمت کامیابی سے اپ ڈیٹ ہو گئی!",
+      errRange: "⚠️ 12 سے 45 NOK کے درمیان درست قیمت درج کریں۔",
+      errCooldown: "⏳ اسی اسٹیشن کو دوبارہ اپ ڈیٹ کرنے سے پہلے 30 سیکنڈ انتظار کریں۔",
+      justNow: "ابھی",
+      minsAgo: (m) => `${m} منٹ پہلے`,
+      hoursAgo: (h) => `${h} گھنٹے پہلے`,
+      staleTag: (h) => `⚠️ ${Math.floor(h / 24)} دن+ پرانی قیمت`
+    },
+    fa: {
+      pillLbl: "تیل هارستاد",
+      pillD: "دیزل",
+      pillP: "پطرول 95",
+      modalTitle: "⛽ قیمت تیل در هارستاد",
+      tabDiesel: "🛢️ دیزل (Diesel)",
+      tabPetrol: "⛽ پطرول 95 (Bensin)",
+      lowest: "کمترین",
+      spread: "تفاوت",
+      highest: "بیشترین",
+      cheapestTag: "⭐ ارزان‌ترین",
+      updateBtn: "به‌روزرسانی",
+      pricePh: "NOK",
+      mapBtn: "📍 نقشه ↗",
+      intro: "خدمت ۱۰۰٪ رایگان برای جامعه هارستاد — قیمتی را که در تانک تیل می‌بینید با یک کلیک به‌روزرسانی کنید (همگام‌سازی رایگان با Firebase).",
+      appBtn: "📱 باز کردن DrivstoffAppen ↗",
+      updatedOk: "✅ قیمت با موفقیت برای همه در هارستاد به‌روزرسانی شد!",
+      errRange: "⚠️ لطفاً قیمت معتبری بین 12 تا 45 کرون وارد کنید.",
+      errCooldown: "⏳ لطفاً ۳۰ ثانیه پیش از به‌روزرسانی مجدد همان ایستگاه صبر کنید.",
+      justNow: "هم‌اکنون",
+      minsAgo: (m) => `${m} دقیقه پیش`,
+      hoursAgo: (h) => `${h} ساعت پیش`,
+      staleTag: (h) => `⚠️ بیش از ${Math.floor(h / 24)} روز پیش (ممکن است قدیمی باشد)`
+    },
+    ps: {
+      pillLbl: "د هارسټاد تیل",
+      pillD: "ډیزل",
+      pillP: "پټرول 95",
+      modalTitle: "⛽ په هارسټاد کې د تیلو بیې",
+      tabDiesel: "🛢️ ډیزل (Diesel)",
+      tabPetrol: "⛽ پټرول 95 (Bensin)",
+      lowest: "تر ټولو ټیټ",
+      spread: "توپیر",
+      highest: "تر ټولو لوړ",
+      cheapestTag: "⭐ تر ټولو ارزانه",
+      updateBtn: "تازه کول",
+      pricePh: "NOK",
+      mapBtn: "📍 نقشه ↗",
+      intro: "د هارسټاد ټولنې لپاره ۱۰۰٪ وړیا خدمت — د تانک بیه په یوه کلیک تازه کړئ (د Firebase له لارې وړیا همغږي).",
+      appBtn: "📱 DrivstoffAppen پرانیزئ ↗",
+      updatedOk: "✅ بیه په بریالیتوب سره تازه شوه!",
+      errRange: "⚠️ مهرباني وکړئ د 12 او 45 کرون ترمنځ سمه بیه ولیکئ.",
+      errCooldown: "⏳ مهرباني وکړئ د همدې پمپ بیا تازه کولو دمخه ۳۰ ثانیې صبر وکړئ.",
+      justNow: "همدا اوس",
+      minsAgo: (m) => `${m} دقیقې مخکې`,
+      hoursAgo: (h) => `${h} ساعته مخکې`,
+      staleTag: (h) => `⚠️ ${Math.floor(h / 24)} ورځې+ مخکې (کیدای شي زوړ وي)`
+    },
+    so: {
+      pillLbl: "Shidaalka Harstad",
+      pillD: "Diesel",
+      pillP: "Bensin 95",
+      modalTitle: "⛽ Qiimaha Shidaalka Harstad",
+      tabDiesel: "🛢️ Diesel",
+      tabPetrol: "⛽ Bensin 95",
+      lowest: "Ugu hooseeya",
+      spread: "Farqiga",
+      highest: "Ugu sarreeya",
+      cheapestTag: "⭐ Ugu jaban",
+      updateBtn: "Cusboonaysii",
+      pricePh: "KR",
+      mapBtn: "📍 Khariidad ↗",
+      intro: "Adeeg bulsho oo 100% bilaash ah oo loogu talagalay Harstad – hal gujis ku cusboonaysii qiimaha kaalinta (Firebase bilaash ah).",
+      appBtn: "📱 Fur DrivstoffAppen ↗",
+      updatedOk: "✅ Qiimaha waa la cusboonaysiiyay!",
+      errRange: "⚠️ Geli qiimo sax ah oo u dhexeeya 12 ilaa 45 NOK.",
+      errCooldown: "⏳ Sug 30 ilbiriqsi ka hor intaadan mar kale cusboonaysiin.",
+      justNow: "Hadda",
+      minsAgo: (m) => `${m} daqiiqo kahor`,
+      hoursAgo: (h) => `${h} saac kahor`,
+      staleTag: (h) => `⚠️ ${Math.floor(h / 24)} maalin+ kahor (waa duugoobi karaa)`
+    },
+    tr: {
+      pillLbl: "Harstad Yakıt",
+      pillD: "Dizel",
+      pillP: "Benzin 95",
+      modalTitle: "⛽ Harstad Akaryakıt Fiyatları",
+      tabDiesel: "🛢️ Dizel (Diesel)",
+      tabPetrol: "⛽ Benzin 95",
+      lowest: "En Düşük",
+      spread: "Fark",
+      highest: "En Yüksek",
+      cheapestTag: "⭐ En Ucuz",
+      updateBtn: "Güncelle",
+      pricePh: "NOK",
+      mapBtn: "📍 Harita ↗",
+      intro: "Harstad topluluğu için %100 ücretsiz takip — istasyonda gördüğünüz fiyatı tek tıkla güncelleyin (Firebase ile ücretsiz senkronize edilir).",
+      appBtn: "📱 DrivstoffAppen'i Aç ↗",
+      updatedOk: "✅ Fiyat Harstad için güncellendi!",
+      errRange: "⚠️ Lütfen 12 ile 45 NOK arasında geçerli bir fiyat girin.",
+      errCooldown: "⏳ Aynı istasyonu tekrar güncellemeden önce 30 saniye bekleyin.",
+      justNow: "Şimdi",
+      minsAgo: (m) => `${m} dk önce`,
+      hoursAgo: (h) => `${h} sa önce`,
+      staleTag: (h) => `⚠️ ${Math.floor(h / 24)} gün+ önce (güncel olmayabilir)`
+    },
+    ku: {
+      pillLbl: "Şewata Harstad",
+      pillD: "Dîzel",
+      pillP: "Benzîn 95",
+      modalTitle: "⛽ Bihayên Şewatê li Harstad",
+      tabDiesel: "🛢️ Dîzel (Diesel)",
+      tabPetrol: "⛽ Benzîn 95",
+      lowest: "Herî Kêm",
+      spread: "Cudahî",
+      highest: "Herî Zêde",
+      cheapestTag: "⭐ Herî Erzan",
+      updateBtn: "Nû bike",
+      pricePh: "NOK",
+      mapBtn: "📍 Nexşe ↗",
+      intro: "Xizmeta civakî ya %100 belaş ji bo Harstad – bihayê îstasyonê bi klîkekê nû bike (bi Firebase belaş tê hevdemkirin).",
+      appBtn: "📱 DrivstoffAppen Veke ↗",
+      updatedOk: "✅ Biha ji bo Harstad hat nûkirin!",
+      errRange: "⚠️ Bihayekî rast di navbera 12 û 45 NOK de binivîse.",
+      errCooldown: "⏳ Berî nûkirina heman îstasyonê 30 çirkeyan bisekine.",
+      justNow: "Niha",
+      minsAgo: (m) => `${m} xulek berê`,
+      hoursAgo: (h) => `${h} saet berê`,
+      staleTag: (h) => `⚠️ ${Math.floor(h / 24)} roj+ berê (dibe ku kevn be)`
+    }
+  };
+
   window.__NKS_MOD_FUEL_DEALS = {
+    DEALS_UI, WEEKLY_DEAL_STORES, DEALS_EXTRA_I18N, FUEL_UI,
     shareFuelWhatsApp,
     renderFuelModal,
     renderDealsModal

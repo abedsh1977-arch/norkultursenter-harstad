@@ -1094,6 +1094,9 @@
     if (!window.__NKS_MOD_ZAKAT && typeof window.NKS_ENSURE_ZAKAT === "function") needLoads.push(window.NKS_ENSURE_ZAKAT());
     if (!window.__NKS_MOD_MEM_DONATE && typeof window.NKS_ENSURE_MEM_DONATE === "function") needLoads.push(window.NKS_ENSURE_MEM_DONATE());
     if (!window.NKS_BYLAWS && typeof window.NKS_ENSURE_BYLAWS === "function") needLoads.push(window.NKS_ENSURE_BYLAWS());
+    if (!window.__NKS_MOD_FUEL_DEALS && typeof window.NKS_ENSURE_FUEL_DEALS === "function") needLoads.push(window.NKS_ENSURE_FUEL_DEALS());
+    if (!window.__NKS_MOD_HOLIDAYS && typeof window.NKS_ENSURE_HOLIDAYS === "function") needLoads.push(window.NKS_ENSURE_HOLIDAYS());
+    if (!window.__NKS_DEFAULTS_SEED && typeof window.NKS_ENSURE_DEFAULTS_SEED === "function") needLoads.push(window.NKS_ENSURE_DEFAULTS_SEED());
     if (needLoads.length) {
       box.innerHTML = `<div class="alert-box alert-info">${esc(tC("loadingMod"))}</div>`;
       Promise.all(needLoads).then(() => renderAdmCms());
@@ -1101,7 +1104,7 @@
     }
 
     const safeUrl = core().safeMediaUrl || ((x) => x);
-    const curLogo = cms.brandLogo ? safeUrl(cms.brandLogo) : "images/logo-main.png?v=12.69";
+    const curLogo = cms.brandLogo ? safeUrl(cms.brandLogo) : "images/logo-main.png?v=12.70";
     const privDef = (window.NKS_PRIVACY_HTML && (window.NKS_PRIVACY_HTML[lang] || window.NKS_PRIVACY_HTML.nb)) || "";
     const privCur = (cms.privacyHtml && pickLang(cms.privacyHtml, lang)) || privDef;
     const hasPrivOv = Boolean(cms.privacyHtml && Object.keys(cms.privacyHtml).length);
