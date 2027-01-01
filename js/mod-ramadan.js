@@ -2773,15 +2773,18 @@
   if (typeof window === "undefined") return;
   window.NKS_RAMADAN_SYNC_HELPER = {
     getSyncedRow: function (isoDate, imsakOffsetMin) {
-      var eng = window.NKS_TAWKIT;
-      if (!eng || typeof eng.getPrayerTimesForDate !== "function") return null;
-      var row = eng.getPrayerTimesForDate(isoDate);
+      var eng = window.TawkitEngine;
+      if (!eng || typeof eng.computeDay !== "function") return null;
+      var parts = String(isoDate || "").split("-").map(Number);
+      if (parts.length !== 3) return null;
+      var dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      var row = eng.computeDay(dt);
       if (!row) return null;
       var off = Number.isFinite(Number(imsakOffsetMin)) ? Number(imsakOffsetMin) : 10;
       return {
         date: row.date,
         fajr: row.fajr,
-        imsak: eng.addMinutes(row.fajr, -Math.abs(off)),
+        imsak: typeof eng.addMinutes === "function" ? eng.addMinutes(row.fajr, -Math.abs(off)) : row.fajr,
         sunrise: row.sunrise,
         dhuhr: row.dhuhr,
         asr: row.asr,
