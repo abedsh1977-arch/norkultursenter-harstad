@@ -2767,3 +2767,27 @@
     UI: RAM_UI_9
   };
 })();
+
+
+(function () {
+  if (typeof window === "undefined") return;
+  window.NKS_RAMADAN_SYNC_HELPER = {
+    getSyncedRow: function (isoDate, imsakOffsetMin) {
+      var eng = window.NKS_TAWKIT;
+      if (!eng || typeof eng.getPrayerTimesForDate !== "function") return null;
+      var row = eng.getPrayerTimesForDate(isoDate);
+      if (!row) return null;
+      var off = Number.isFinite(Number(imsakOffsetMin)) ? Number(imsakOffsetMin) : 10;
+      return {
+        date: row.date,
+        fajr: row.fajr,
+        imsak: eng.addMinutes(row.fajr, -Math.abs(off)),
+        sunrise: row.sunrise,
+        dhuhr: row.dhuhr,
+        asr: row.asr,
+        maghrib: row.maghrib,
+        isha: row.isha
+      };
+    }
+  };
+})();
