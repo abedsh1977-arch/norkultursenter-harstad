@@ -1,10 +1,13 @@
-# Harstad 2027 Prayer Times & Ramadan Imsakiya Package
+Harstad Prayer Times 2027 - Direct Drop-in Package (v2)
 
-Contents:
-1. `harstad_prayer_times_2027_q1.json` — Verified local schedules for 2027-01 (31 days), 2027-02 (28 days), and 2027-03 (31 days, including DST shift on 2027-03-28).
-2. `harstad-prayer-times-sync.js` — Module that loads local months first, falls back to online API only for missing months, supports adding future months locally, and syncs Ramadan Imsakiya from Fajr & Maghrib. No source labels are rendered.
+Files included:
+1. harstad_prayer_times_2027_q1.json     -> Local verified schedules for 2027-01, 2027-02, 2027-03.
+2. harstad-prayer-auto-apply.js          -> Self-contained script that applies local times automatically,
+                                            falls back to online schedule for missing months, and syncs
+                                            Ramadan Imsakiya from Fajr & Maghrib.
+3. README-APPLY.txt                      -> This instructions file.
 
-Pre-deploy checks:
-- Confirm `js/firebase-sync.js` and existing auth/rules are untouched.
-- Wire Ramadan Imsakiya screen to `buildRamadanImsakiya(...)` instead of hardcoded arrays.
-- Verify RTL/LTR layout, mobile viewports (320-680px), and print/A4 layout.
+Upload instructions:
+- Extract the ZIP and upload the files to your site root (or /js/ folder).
+- No source labels are shown on the site.
+- If your site uses a Service Worker cache, bump its cache version once after uploading.
