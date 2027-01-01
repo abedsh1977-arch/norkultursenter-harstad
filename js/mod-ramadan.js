@@ -2776,9 +2776,8 @@
       var eng = window.TawkitEngine;
       if (!eng || typeof eng.computeDay !== "function") return null;
       var parts = String(isoDate || "").split("-").map(Number);
-      if (parts.length !== 3) return null;
-      var dt = new Date(parts[0], parts[1] - 1, parts[2]);
-      var row = eng.computeDay(dt);
+      if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+      var row = eng.computeDay(parts[0], parts[1], parts[2]);
       if (!row) return null;
       var off = Number.isFinite(Number(imsakOffsetMin)) ? Number(imsakOffsetMin) : 10;
       return {
